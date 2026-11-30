@@ -1412,10 +1412,15 @@
     pointer-events: none;
 }
 
+/* Safari sizes an SVG grid item from its viewBox unless it stretches to its cell. */
 .volt-wired__shell-button svg {
     display: block;
     width: 100%;
-    height: 100%;
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    align-self: stretch;
+    justify-self: stretch;
     overflow: hidden;
     image-rendering: pixelated;
 }
