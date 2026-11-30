@@ -1086,6 +1086,13 @@ html[data-volt-touch='on'] .volt-wired :is(.volt-wired__advanced-toggle, .volt-w
     padding: 6px 4px !important;
 }
 
+html[data-volt-touch='on'] .volt-wired .volt-wired__section-toggle {
+    width: 40px;
+    margin-top: 0;
+    -webkit-mask-position: center;
+    mask-position: center;
+}
+
 html[data-volt-touch='on'] .volt-wired .volt-wired__give-var--trigger-variable {
     width: 100%;
 }

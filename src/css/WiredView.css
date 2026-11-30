@@ -2996,9 +2996,9 @@
 }
 
 /* VariableFx presets: named selector rows, folded advanced sections and the change-only radio attachment. */
-.volt-wired .volt-wired__section-toggle { display: flex; align-items: center; gap: 5px; padding: 0; border: 0; background: none; cursor: pointer; }
-.volt-wired__section-toggle > span:first-child { width: 8px; height: 8px; background: url('../assets/images/wired/native/arrow-right.png') center no-repeat; }
-.volt-wired__section-toggle > span:first-child.is-expanded { background-image: url('../assets/images/wired/native/arrow-down.png'); }
+/* expand_collapse_region: a 16x12 region with the white 16x10 chevron at y 1, tinted 0x999999. */
+.volt-wired .volt-wired__section-toggle { display: block; flex: 0 0 auto; width: 16px; height: 12px; margin-top: 2px; padding: 0; border: 0; background: #999; cursor: pointer; -webkit-mask: url('../assets/images/wired/native/section_collapse_down.png') 0 1px no-repeat; mask: url('../assets/images/wired/native/section_collapse_down.png') 0 1px no-repeat; }
+.volt-wired .volt-wired__section-toggle.is-expanded { -webkit-mask-image: url('../assets/images/wired/native/section_collapse_up.png'); mask-image: url('../assets/images/wired/native/section_collapse_up.png'); }
 .volt-wired-fx-editor__visualization, .volt-wired-fx-editor__change-settings { display: flex; flex-direction: column; gap: 5px; padding: 5px 6px; border: 1px solid #818181; border-radius: 3px; margin: 0; min-width: 0; background: #d9d9d9; }
 .volt-wired-fx-editor__named-row { display: flex; align-items: center; gap: 5px; min-width: 0; }
 .volt-wired-fx-editor__named-row > :first-child { flex-shrink: 0; }
