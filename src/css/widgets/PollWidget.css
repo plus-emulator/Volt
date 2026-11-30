@@ -131,14 +131,15 @@
 
 .volt-poll-answer-entity {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 6px;
     min-height: 32px;
     padding: 2px 7px;
     cursor: pointer;
 
     input {
-        margin-top: 3px;
+        flex-shrink: 0;
+        margin: 0;
     }
 
     span {
