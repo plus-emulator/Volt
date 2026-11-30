@@ -90,7 +90,6 @@ export const CampaignView: FC<{}> = (props) => {
         <>
             {calendarData && isCalendarOpen && (
                 <CalendarView
-                    campaignName={calendarData.campaignName}
                     currentDay={calendarData.currentDay}
                     missedDays={calendarData.missedDays}
                     numDays={calendarData.campaignDays}

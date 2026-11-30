@@ -1,0 +1,130 @@
+/* AIR campaign_calendar layout. Content coordinates start under the 33px frame title. */
+.volt-campaign-calendar.volt-card-shell.volt-card-frame-3 {
+    height: 640px;
+    min-height: 640px !important;
+    max-height: 640px !important;
+}
+
+.volt-campaign-calendar-content {
+    position: absolute;
+    top: 33px;
+    left: 0;
+    width: 100%;
+    height: 607px;
+    overflow: hidden;
+    background: #0e0f1f;
+    user-select: none;
+    image-rendering: pixelated;
+}
+
+.volt-calendar-spinner {
+    position: absolute;
+    top: 121px;
+    left: 0;
+    width: 100%;
+    height: 447px;
+    overflow: hidden;
+}
+
+.volt-calendar-itemlist {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    gap: 4px;
+}
+
+.volt-calendar-day {
+    position: relative;
+    flex: 0 0 202px;
+    width: 202px;
+    height: 447px;
+    background-repeat: no-repeat;
+}
+
+.volt-calendar-present {
+    position: absolute;
+    top: 115px;
+    left: 7px;
+    width: 192px;
+    height: 192px;
+    cursor: pointer;
+}
+
+.volt-calendar-bitmap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 192px;
+    height: 192px;
+    background-position: center;
+    background-repeat: no-repeat;
+    pointer-events: none;
+}
+
+.volt-calendar-lock {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 47px;
+    height: 51px;
+    background-position: center;
+    background-repeat: no-repeat;
+    pointer-events: none;
+}
+
+/* Linear gradients of 0x0f1020 that dim the days on each side of the selected one. */
+.volt-calendar-shade {
+    position: absolute;
+    top: 0;
+    height: 447px;
+    pointer-events: none;
+}
+
+.volt-calendar-shade.is-left {
+    left: 0;
+    background: linear-gradient(to right, rgba(15, 16, 32, 0.6), rgba(15, 16, 32, 0.2));
+}
+
+.volt-calendar-shade.is-right {
+    right: 0;
+    background: linear-gradient(to right, rgba(15, 16, 32, 0.2), rgba(15, 16, 32, 0.6));
+}
+
+.volt-calendar-icon {
+    position: absolute;
+    top: 32px;
+    left: 31px;
+    width: 47px;
+    height: 51px;
+    background-repeat: no-repeat;
+}
+
+.volt-calendar-info {
+    position: absolute;
+    top: 28px;
+    left: 95px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: 500px;
+    max-height: 120px;
+}
+
+.volt-calendar-arrow {
+    position: absolute;
+    top: 325px;
+    width: 33px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    cursor: pointer;
+}
+
+.volt-calendar-force-open {
+    position: absolute !important;
+    top: 0;
+    left: 0;
+}

@@ -1,153 +1,171 @@
-import { FC, useState } from 'react';
-import { Permission } from '../../api/permissions';
+import { GetSessionDataManager } from '@volt/renderer';
+import { FC, useEffect, useRef, useState } from 'react';
 import { CalendarItemState, ICalendarItem, LocalizeText } from '../../api';
-import { Button, Column, Grid, VoltCardContentView, VoltCardHeaderView, VoltCardView, Text } from '../../common';
+import { Permission } from '../../api/permissions';
+import backIcon from '../../assets/images/campaign/back.png';
+import forwardIcon from '../../assets/images/campaign/forward.png';
+import adventIcon from '../../assets/images/campaign/icon_advent.png';
+import { VoltCardHeaderView, VoltCardView } from '../../common';
+import { AirSkinButton } from '../../common/air/AirSkinButton';
+import { NativeText } from '../../common/native-text/NativeText';
 import { useHasPermission } from '../../hooks';
+import '../../css/campaign/CalendarView.css';
 import { CalendarItemView } from './CalendarItemView';
 
 interface CalendarViewProps {
     onClose(): void;
     openPackage(id: number, asStaff: boolean): void;
     receivedProducts: Map<number, ICalendarItem>;
-    campaignName: string;
     currentDay: number;
     numDays: number;
     openedDays: number[];
     missedDays: number[];
 }
 
-const TOTAL_SHOWN_ITEMS = 5;
+// Sizes from the AIR campaign_calendar layout.
+const ITEM_WIDTH = 202;
+const ITEM_GAP = 4;
+const ARROW_MARGIN = 4;
+const ARROW_WIDTH = 33;
+const STAGE_MARGIN = 150;
+const BACKGROUND_COLOR = 0x0e0f1f;
 
-export const CalendarView: FC<CalendarViewProps> = (props) => {
-    const {
-        onClose = null,
-        campaignName = null,
-        currentDay = null,
-        numDays = null,
-        missedDays = null,
-        openedDays = null,
-        openPackage = null,
-        receivedProducts = null
-    } = props;
+const itemListWidth = (count: number) => count * ITEM_WIDTH + Math.max(0, count - 1) * ITEM_GAP;
+
+const getScrollerWidth = () => itemListWidth(Math.max(1, Math.floor((window.innerWidth - STAGE_MARGIN) / (ITEM_WIDTH + ITEM_GAP))));
+
+const STATE_MESSAGES: Record<number, string> = {
+    [CalendarItemState.STATE_UNLOCKED]: 'campaign.calendar.info.unlocked',
+    [CalendarItemState.STATE_LOCKED_AVAILABLE]: 'campaign.calendar.info.available.desktop',
+    [CalendarItemState.STATE_LOCKED_EXPIRED]: 'campaign.calendar.info.expired',
+    [CalendarItemState.STATE_LOCKED_FUTURE]: 'campaign.calendar.info.future'
+};
+
+export const CalendarView: FC<CalendarViewProps> = ({ onClose, openPackage, receivedProducts, currentDay, numDays, openedDays, missedDays }) => {
     const [selectedDay, setSelectedDay] = useState(currentDay);
-    const [index, setIndex] = useState(Math.max(0, selectedDay - 1));
+    const [scrollerWidth, setScrollerWidth] = useState(getScrollerWidth);
+    const [receivedDay, setReceivedDay] = useState(-1);
+    const knownProducts = useRef(receivedProducts);
     const isModerator = useHasPermission(Permission.CampaignCalendarForce);
+
+    useEffect(() => {
+        const onResize = () => setScrollerWidth(getScrollerWidth());
+
+        window.addEventListener('resize', onResize);
+
+        return () => window.removeEventListener('resize', onResize);
+    }, []);
+
+    useEffect(() => {
+        const newDay = [...receivedProducts.keys()].find((day) => !knownProducts.current.has(day));
+
+        knownProducts.current = receivedProducts;
+
+        if (newDay !== undefined) setReceivedDay(newDay);
+    }, [receivedProducts]);
 
     const getDayState = (day: number) => {
         if (openedDays.includes(day)) return CalendarItemState.STATE_UNLOCKED;
 
         if (day > currentDay) return CalendarItemState.STATE_LOCKED_FUTURE;
 
-        if (missedDays.includes(day)) return CalendarItemState.STATE_LOCKED_EXPIRED;
-
-        return CalendarItemState.STATE_LOCKED_AVAILABLE;
+        return missedDays.includes(day) ? CalendarItemState.STATE_LOCKED_EXPIRED : CalendarItemState.STATE_LOCKED_AVAILABLE;
     };
 
-    const dayMessage = (day: number) => {
-        const state = getDayState(day);
+    const selectDay = (day: number) => {
+        if (day < 0 || day >= numDays) return;
 
-        switch (state) {
-            case CalendarItemState.STATE_UNLOCKED:
-                return LocalizeText('campaign.calendar.info.unlocked');
-            case CalendarItemState.STATE_LOCKED_FUTURE:
-                return LocalizeText('campaign.calendar.info.future');
-            case CalendarItemState.STATE_LOCKED_EXPIRED:
-                return LocalizeText('campaign.calendar.info.expired');
-            default:
-                return LocalizeText('campaign.calendar.info.available.desktop');
-        }
+        setSelectedDay(day);
+        setReceivedDay(-1);
     };
 
-    const onClickNext = () => {
-        const nextDay = selectedDay + 1;
+    const onClickDay = (day: number) => {
+        if (day !== selectedDay) return selectDay(day);
 
-        if (nextDay === numDays) return;
-
-        setSelectedDay(nextDay);
-
-        if (index + TOTAL_SHOWN_ITEMS < nextDay + 1) setIndex(index + 1);
+        openPackage(day, false);
     };
 
-    const onClickPrev = () => {
-        const prevDay = selectedDay - 1;
+    const selectedState = getDayState(selectedDay);
+    const receivedProduct = receivedDay === selectedDay ? receivedProducts.get(receivedDay) : null;
+    const heading = receivedProduct
+        ? LocalizeText('campaign.calendar.heading.product.received')
+        : LocalizeText('campaign.calendar.heading.day', ['number'], [(selectedDay + 1).toString()]);
+    const body = receivedProduct
+        ? (GetSessionDataManager().getProductData(receivedProduct.productName)?.name ?? receivedProduct.productName)
+        : LocalizeText(STATE_MESSAGES[selectedState]);
 
-        if (prevDay < 0) return;
-
-        setSelectedDay(prevDay);
-
-        if (index > prevDay) setIndex(index - 1);
-    };
-
-    const onClickItem = (item: number) => {
-        if (selectedDay === item) {
-            const state = getDayState(item);
-
-            if (state === CalendarItemState.STATE_LOCKED_AVAILABLE) openPackage(item, false);
-
-            return;
-        }
-
-        setSelectedDay(item);
-    };
-
-    const forceOpen = () => {
-        const id = selectedDay;
-        const state = getDayState(id);
-
-        if (state !== CalendarItemState.STATE_UNLOCKED) openPackage(id, true);
-    };
+    // AIR centres the selected day; its offset sums the gaps before it minus one, which keeps the client's 4px lean.
+    const maxScroll = Math.max(0, itemListWidth(numDays) - scrollerWidth);
+    const scroll = Math.min(maxScroll, Math.max(0, itemListWidth(selectedDay) - (scrollerWidth - ITEM_WIDTH) * 0.5));
+    const leftShadeWidth = Math.max(1, itemListWidth(selectedDay) - scroll);
+    const rightShadeWidth = Math.max(1, scrollerWidth - (leftShadeWidth + ITEM_WIDTH + ITEM_GAP));
 
     return (
-        <VoltCardView className="volt-campaign-calendar" theme="primary-slim">
-            <VoltCardHeaderView headerText={LocalizeText(`campaign.calendar.${campaignName}.title`)} onCloseClick={onClose} />
-            <VoltCardContentView>
-                <Grid alignItems="center" fullHeight={false} justifyContent="between">
-                    <Column size={1} />
-                    <Column size={10}>
-                        <div className="flex items-center gap-1 justify-between">
-                            <div className="flex flex-col gap-1">
-                                <Text fontSize={3}>{LocalizeText('campaign.calendar.heading.day', ['number'], [(selectedDay + 1).toString()])}</Text>
-                                <Text>{dayMessage(selectedDay)}</Text>
-                            </div>
-                            <div>
-                                {isModerator && (
-                                    <Button variant="danger" onClick={forceOpen}>
-                                        Force open
-                                    </Button>
-                                )}
-                            </div>
-                        </div>
-                    </Column>
-                    <Column size={1} />
-                </Grid>
-                <div className="flex h-full gap-2">
-                    <div className="flex items-center justify-center">
-                        <div className="campaign-spritesheet prev cursor-pointer" onClick={onClickPrev} />
+        <VoltCardView
+            className="volt-campaign-calendar"
+            frameStyle={3}
+            isResizable={false}
+            nativeShadow
+            style={{ width: scrollerWidth }}
+            uniqueKey="campaign-calendar"
+        >
+            <VoltCardHeaderView headerText="" onCloseClick={onClose} />
+            <div className="volt-campaign-calendar-content">
+                <div className="volt-calendar-spinner">
+                    <div className="volt-calendar-itemlist" style={{ transform: `translateX(${-scroll}px)` }}>
+                        {Array.from({ length: numDays }, (_, day) => (
+                            <CalendarItemView
+                                key={day}
+                                day={day}
+                                product={receivedProducts.get(day) ?? null}
+                                selected={day === selectedDay}
+                                state={getDayState(day)}
+                                onClick={onClickDay}
+                            />
+                        ))}
                     </div>
-                    <Column center fullWidth>
-                        <Grid fit columnCount={TOTAL_SHOWN_ITEMS} gap={1}>
-                            {[...Array(TOTAL_SHOWN_ITEMS)].map((e, i) => {
-                                const day = index + i;
-
-                                return (
-                                    <Column key={i} overflow="hidden">
-                                        <CalendarItemView
-                                            active={selectedDay === day}
-                                            itemId={day}
-                                            product={receivedProducts.has(day) ? receivedProducts.get(day) : null}
-                                            state={getDayState(day)}
-                                            onClick={onClickItem}
-                                        />
-                                    </Column>
-                                );
-                            })}
-                        </Grid>
-                    </Column>
-                    <div className="flex items-center justify-center">
-                        <div className="campaign-spritesheet next cursor-pointer" onClick={onClickNext} />
-                    </div>
+                    <div className="volt-calendar-shade is-left" style={{ width: leftShadeWidth }} />
+                    <div className="volt-calendar-shade is-right" style={{ width: rightShadeWidth }} />
                 </div>
-            </VoltCardContentView>
+                <div className="volt-calendar-icon" style={{ backgroundImage: `url(${adventIcon})` }} />
+                <div className="volt-calendar-info">
+                    <NativeText
+                        transparent
+                        background={BACKGROUND_COLOR}
+                        maxWidth={500}
+                        overrides={{ size: 20, color: 0x7ecaed }}
+                        text={heading}
+                        textStyle="ubuntu_condensed_title"
+                    />
+                    <NativeText transparent background={BACKGROUND_COLOR} maxWidth={500} overrides={{ color: 0xffffff }} text={body} textStyle="u_regular" />
+                </div>
+                <button
+                    aria-label="Back"
+                    className="volt-calendar-arrow"
+                    style={{ left: ARROW_MARGIN, backgroundImage: `url(${backIcon})` }}
+                    type="button"
+                    onMouseDown={() => selectDay(selectedDay - 1)}
+                />
+                <button
+                    aria-label="Forward"
+                    className="volt-calendar-arrow"
+                    style={{ left: scrollerWidth - ARROW_MARGIN - ARROW_WIDTH, backgroundImage: `url(${forwardIcon})` }}
+                    type="button"
+                    onMouseDown={() => selectDay(selectedDay + 1)}
+                />
+                {isModerator && (
+                    <AirSkinButton
+                        caption="FORCE OPEN"
+                        className="volt-calendar-force-open"
+                        disabled={selectedState === CalendarItemState.STATE_UNLOCKED}
+                        height={30}
+                        kind="green"
+                        widthMax={120}
+                        widthMin={120}
+                        onClick={() => openPackage(selectedDay, true)}
+                    />
+                )}
+            </div>
         </VoltCardView>
     );
 };
