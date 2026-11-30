@@ -1,0 +1,90 @@
+{
+    "energy": [
+        2,
+        1
+    ],
+    "food": [
+        2,
+        0
+    ],
+    "poison": [
+        -1,
+        1
+    ],
+    "health": [
+        2,
+        -1
+    ],
+    "honor": [
+        2,
+        0
+    ],
+    "reputation": [
+        -1,
+        0
+    ],
+    "cooldown": [
+        0,
+        1
+    ],
+    "timeleft": [
+        0,
+        1
+    ],
+    "burning": [
+        -1,
+        0
+    ],
+    "droplet": [
+        -1,
+        0
+    ],
+    "battery": [
+        -2,
+        0
+    ],
+    "repairing": [
+        4,
+        -1
+    ],
+    "stealth": [
+        1,
+        0
+    ],
+    "gems": [
+        1,
+        1
+    ],
+    "star_power": [
+        0,
+        -1
+    ],
+    "magic": [
+        0,
+        1
+    ],
+    "mana": [
+        0,
+        1
+    ],
+    "cash": [
+        0,
+        0
+    ],
+    "fish": [
+        0,
+        0
+    ],
+    "wooden_logs": [
+        0,
+        0
+    ],
+    "misc_heart": [
+        0,
+        0
+    ],
+    "misc_skull": [
+        3,
+        0
+    ]
+}
