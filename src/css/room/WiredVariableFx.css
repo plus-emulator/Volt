@@ -10,23 +10,17 @@
 
 .volt-wired-fx-overlay__entity {
     position: absolute;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    transform: translateX(-50%);
-    will-change: left, top;
+    left: 0;
+    top: 0;
+    transform-origin: 0 0;
+    will-change: transform;
 }
 
-.volt-wired-fx-overlay__bosses {
+.volt-wired-fx-overlay__item {
     position: absolute;
-    top: 12px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
+    left: 0;
+    top: 0;
+    will-change: transform, opacity;
 }
 
 .volt-wired-fx {

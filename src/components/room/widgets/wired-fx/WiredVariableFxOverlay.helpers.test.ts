@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { groupWiredVariableFxStatuses } from './WiredVariableFxOverlay.helpers';
+import { groupWiredVariableFxStatuses, pairWiredVariableFxStatuses } from './WiredVariableFxOverlay.helpers';
 
 const config = (configId: number, category: number) => ({
     configId,
@@ -33,16 +33,15 @@ const entry = (configId: number, userEntity: boolean, entityId: number, variable
 };
 
 describe('WiredVariableFxOverlay helpers', () => {
-    it('piles statuses per avatar or furni, sends boss bars to the top and skips unknown configs', () => {
+    it('piles statuses per avatar or furni, boss bars included, and skips unknown configs', () => {
         const configs = { 7: config(7, 1), 8: config(8, 0), 9: config(9, 4) };
         const statuses = Object.fromEntries([entry(8, true, 100), entry(7, true, 100), entry(7, false, 500), entry(9, true, 100), entry(42, true, 100)]);
 
-        const groups = groupWiredVariableFxStatuses(configs, statuses);
+        const groups = groupWiredVariableFxStatuses(pairWiredVariableFxStatuses(configs, statuses));
 
-        expect(groups.bosses.map((drawn) => drawn.config.configId)).toEqual([9]);
-        expect(groups.entities.map((group) => group.entityKey)).toEqual(['f:500', 'u:100']);
-        expect(groups.entities[1].drawn.map((drawn) => drawn.config.configId)).toEqual([7, 8]);
-        expect(groups.entities[0].userEntity).toBe(false);
-        expect(groups.entities[0].entityId).toBe(500);
+        expect(groups.map((group) => group.entityKey)).toEqual(['f:500', 'u:100']);
+        expect(groups[1].drawn.map((drawn) => drawn.config.configId)).toEqual([7, 8, 9]);
+        expect(groups[0].userEntity).toBe(false);
+        expect(groups[0].entityId).toBe(500);
     });
 });
