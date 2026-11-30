@@ -385,7 +385,9 @@ export const useCatalogEffects = (): void => {
 
         state.resetPlacedOfferData(true);
 
-        const purchasableOffer = state.purchasableOffer;
+        // A search result tile only stands in for its offer; the full offer the server sent on select has the price and page.
+        const purchasableOffer =
+            state.purchasableOffer && state.currentOffer?.offerId === state.purchasableOffer.offerId ? state.currentOffer : state.purchasableOffer;
 
         if (!purchasableOffer) {
             state.resetObjectMover();
@@ -417,13 +419,13 @@ export const useCatalogEffects = (): void => {
             return;
         }
 
+        let pageId = purchasableOffer.page?.pageId ?? -1;
+
+        // Search results have no page; the first page that sells the offer names it.
+        if (pageId < 0) pageId = state.getNodesByOfferId(purchasableOffer.offerId, true)?.[0]?.pageId ?? -1;
+
         // AIR HabboCatalog.onObjectPlacedInRoom, BUILDERS_CLUB (HabboCatalog.as:3121-3146): the server places the furni itself.
         if (state.currentType === CatalogType.BUILDER) {
-            let pageId = purchasableOffer.page?.pageId ?? -1;
-
-            // Search results have no page; the first Builders Club page that sells the offer names it.
-            if (pageId < 0) pageId = state.getNodesByOfferId(purchasableOffer.offerId, true)?.[0]?.pageId ?? -1;
-
             switch (event.category) {
                 case RoomObjectCategory.FLOOR:
                     SendMessageComposer(
@@ -456,7 +458,7 @@ export const useCatalogEffects = (): void => {
                 event.y,
                 event.direction,
                 purchasableOffer,
-                state.pageId,
+                pageId,
                 state.moverPurchaseOptions
             )
         );
