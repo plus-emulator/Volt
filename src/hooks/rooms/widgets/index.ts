@@ -16,7 +16,7 @@ export * from './useFurniChooserWidget';
 export * from './usePetPackageWidget';
 export * from './usePollActions';
 export * from './usePollSubscriptions';
-export * from './usePollWidget';
+export * from './usePollSessions';
 export * from './useUserChooserActions';
 export * from './useUserChooserState';
 export * from './useUserChooserWidget';

@@ -23,6 +23,7 @@ import { FurnitureWidgetsView } from './furniture/FurnitureWidgetsView';
 import { FurnitureLabelSettingsView } from './furniture-label/FurnitureLabelSettingsView';
 import { FurnitureLabelWidgetView } from './furniture-label/FurnitureLabelWidgetView';
 import { PetPackageWidgetView } from './pet-package/PetPackageWidgetView';
+import { PollWidgetView } from './poll/PollWidgetView';
 import { RoomKeybindView } from './RoomKeybindView';
 import { RoomFilterWordsWidgetView } from './room-filter-words/RoomFilterWordsWidgetView';
 import { RoomThumbnailWidgetView } from './room-thumbnail/RoomThumbnailWidgetView';
@@ -230,6 +231,9 @@ export const RoomWidgetsView: FC<{}> = (props) => {
             </WidgetErrorBoundary>
             <WidgetErrorBoundary name="UserChooserWidget">
                 <UserChooserWidgetView />
+            </WidgetErrorBoundary>
+            <WidgetErrorBoundary name="PollWidget">
+                <PollWidgetView />
             </WidgetErrorBoundary>
             <WidgetErrorBoundary name="WordQuizWidget">
                 <WordQuizWidgetView />
