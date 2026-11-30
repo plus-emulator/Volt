@@ -2,10 +2,11 @@ import { IWiredVariableFxConfig, IWiredVariableFxStatus, IWiredVariableFxStatusK
 import { WIRED_FX_SHOW_MODE } from '../../api/wired/WiredVariableFx';
 import { createVoltStore } from '../../state/createVoltStore';
 
-/** A drawn value with when it last changed, which the "show when changing" mode counts from. */
+/** A drawn value with when it first arrived (its place in the stack) and when it last changed. */
 export interface IWiredVariableFxStatusEntry {
     key: string;
     status: IWiredVariableFxStatus;
+    createdAt?: number;
     changedAt: number;
     visibleUntil?: number;
     previousValue: bigint | number | null;
@@ -65,12 +66,13 @@ export const useWiredVariableFxStore = createVoltStore<WiredVariableFxState & Wi
         set((state) => {
             if (!statuses?.length && !initializeAll) return state;
 
-            const next: Record<string, IWiredVariableFxStatusEntry> = initializeAll ? {} : { ...state.statuses };
+            const next: Record<string, IWiredVariableFxStatusEntry> = { ...state.statuses };
 
+            // "Initialize all" only marks every sent status as an initialization; statuses not in the packet stay.
             for (const received of statuses ?? []) {
                 const status = initializeAll && !received.initialize ? { ...received, initialize: true } : received;
                 const key = wiredVariableFxStatusKey(status);
-                const previous = initializeAll ? null : state.statuses[key];
+                const previous = state.statuses[key];
                 const mask = !previous ? 1 : status.value > previous.status.value ? 2 : status.value < previous.status.value ? 4 : 8;
                 const config = state.configs[status.configId];
                 const reveal = !status.initialize && !!config && config.showMode === WIRED_FX_SHOW_MODE.WHEN_CHANGES && (config.updateMask & mask) !== 0;
@@ -78,6 +80,7 @@ export const useWiredVariableFxStore = createVoltStore<WiredVariableFxState & Wi
                 next[key] = {
                     key,
                     status,
+                    createdAt: previous?.createdAt ?? now,
                     // Only selected update kinds extend visibility; initialization never reveals it.
                     changedAt: reveal ? now : previous?.changedAt ?? 0,
                     visibleUntil: reveal ? now + config.showDurationMs : previous?.visibleUntil ?? 0,

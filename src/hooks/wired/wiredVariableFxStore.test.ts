@@ -49,7 +49,7 @@ describe('wiredVariableFxStore', () => {
         expect(state.statuses['7|user:20|u|100'].previousValue).toBeNull();
     });
 
-    it('a full sync replaces every status and a diff only touches the ones sent', () => {
+    it('a full sync initializes the statuses it sends and a diff only touches the ones sent', () => {
         const store = useWiredVariableFxStore.getState();
         store.applyConfigs([config(7)]);
         store.applyStatuses(true, [status(7, 100, 60), status(7, 101, 20)], 1000);
@@ -64,7 +64,8 @@ describe('wiredVariableFxStore', () => {
 
         store.applyStatuses(true, [status(7, 100, 58)], 3000);
         state = useWiredVariableFxStore.getState();
-        expect(Object.keys(state.statuses)).toEqual(['7|user:20|u|100']);
+        expect(Object.keys(state.statuses).sort()).toEqual(['7|user:20|u|100', '7|user:20|u|101']);
+        expect(state.statuses['7|user:20|u|100'].status.initialize).toBe(true);
     });
 
     it('an initialize status keeps the old change time and a same value does not count as a change', () => {
