@@ -13,7 +13,7 @@ vi.mock('../../../../hooks', () => ({
 }));
 vi.mock('../../../../api', async importOriginal => ({ ...await importOriginal<object>(), localizeWithFallback: (_key: string, fallback: string) => fallback }));
 vi.mock('../../../../common', () => ({ VoltCardView: ({ children }: PropsWithChildren) => <div>{children}</div>, Text: ({ children }: PropsWithChildren) => <span>{children}</span> }));
-vi.mock('../WiredText', () => ({ WiredText: ({ text }: { text: string }) => <span>{text}</span> }));
+vi.mock('../WiredText', async (importOriginal) => ({ ...(await importOriginal<typeof import('../WiredText')>()), WiredText: ({ text }: { text: string }) => <span>{text}</span> }));
 vi.mock('../WiredDropdown', () => ({ WiredDropdown: (props: { caption: string; value: number; disabled?: boolean; options: {id: number;label: string}[]; onChange: (value: number) => void }) => (
     <select aria-label={props.caption} value={props.value} disabled={props.disabled} onChange={event => props.onChange(Number(event.target.value))}>
         {props.options.map(option => <option key={option.id} value={option.id}>{option.label}</option>)}

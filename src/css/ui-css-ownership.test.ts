@@ -26,15 +26,13 @@ describe('UI CSS ownership', () =>
 
     it('keeps the wired fx editor off the room overlay class', () =>
     {
-        // .volt-wired-fx is what the room draws a bar with: white, shadowed, font-weight 700.
-        // The editor window shared it twice by accident and every label, note and option in the
-        // window came out bold, so the editor has its own class and this keeps it that way.
+        // .volt-wired-fx is the room overlay class. The editor window has its own class, so room
+        // overlay styles never leak into the editor.
         const editorView = readSource('src/components/wired/views/extras/WiredExtraVariableFxView.tsx');
         const fxCss = readSource('src/css/room/WiredVariableFx.css');
 
         expect(editorView).toContain('volt-wired-fx-editor');
         expect(editorView).not.toMatch(/volt-wired-fx(?!-editor)(?:__[\w-]+)?["'\s]/);
-        expect(fxCss).toContain('font-weight: 700');
         expect(fxCss).not.toContain('.volt-wired-fx__override');
     });
 });

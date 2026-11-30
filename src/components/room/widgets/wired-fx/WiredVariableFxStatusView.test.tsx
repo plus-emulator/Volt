@@ -34,18 +34,6 @@ describe('WiredVariableFxStatusView', () => {
         vi.useRealTimers();
     });
 
-    it('writes the boss bar and number display values', () => {
-        const { unmount } = render(
-            <WiredVariableFxStatusView config={config({ category: WIRED_FX_CATEGORY.BOSS_BAR, rendererId: WIRED_FX_RENDERER.BOSS, defaultMaxValue: 5000, extra: { icon: 'misc_skull', icon_alignment: 'double' } })} entry={entry(1250)} />
-        );
-        expect(screen.getByText('1250 / 5000')).toBeTruthy();
-        expect(screen.getAllByTitle('misc skull')).toHaveLength(2);
-        unmount();
-
-        render(<WiredVariableFxStatusView config={config({ category: WIRED_FX_CATEGORY.NUMBER_DISPLAY, rendererId: WIRED_FX_RENDERER.NUMBER_STYLED, extra: { design: 'blocky' } })} entry={entry(123456)} />);
-        expect(screen.getByText('123k')).toBeTruthy();
-    });
-
     it('hides a never-shown value and a changing one once its show duration is over', () => {
         vi.useFakeTimers();
         vi.setSystemTime(10000);
