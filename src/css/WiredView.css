@@ -2999,7 +2999,7 @@
 .volt-wired .volt-wired__section-toggle { display: flex; align-items: center; gap: 5px; padding: 0; border: 0; background: none; cursor: pointer; }
 .volt-wired__section-toggle > span:first-child { width: 8px; height: 8px; background: url('../assets/images/wired/native/arrow-right.png') center no-repeat; }
 .volt-wired__section-toggle > span:first-child.is-expanded { background-image: url('../assets/images/wired/native/arrow-down.png'); }
-.volt-wired-fx-editor__visualization, .volt-wired-fx-editor__change-settings { display: flex; flex-direction: column; gap: 5px; padding: 5px 6px; border: 1px solid #aaa; border-radius: 3px; margin: 0; min-width: 0; }
+.volt-wired-fx-editor__visualization, .volt-wired-fx-editor__change-settings { display: flex; flex-direction: column; gap: 5px; padding: 5px 6px; border: 1px solid #818181; border-radius: 3px; margin: 0; min-width: 0; background: #d9d9d9; }
 .volt-wired-fx-editor__named-row { display: flex; align-items: center; gap: 5px; min-width: 0; }
 .volt-wired-fx-editor__named-row > :first-child { flex-shrink: 0; }
 .volt-wired-fx-editor__named-row > .volt-wired__dropdown, .volt-wired-fx-editor__named-row > select, .volt-wired-fx-editor__named-row > .habbo-dropmenu { flex: 1; min-width: 0; }
@@ -3019,11 +3019,11 @@
 .volt-wired-fx-preview__label { position: absolute; top: 6px; left: 6px; opacity: .65; }
 .volt-wired-fx-preview__zoom { position: absolute; top: 6px; right: 6px; opacity: .65; }
 .volt-wired-fx-preview__viewport { position: absolute; width: 280px; height: 96px; left: 50%; top: 8px; transform: translateX(-50%); display: flex; align-items: center; justify-content: center; pointer-events: none; }
-.volt-wired-fx-preview__randomize { position: absolute; right: 5px; bottom: 5px; border: 0; padding: 0; background: none; cursor: pointer; }
-.volt-wired-fx-preview__randomize img { display: block; image-rendering: pixelated; }
+.volt-wired__icon-button.volt-wired-fx-preview__randomize { position: absolute; right: 5px; bottom: 5px; width: 25px; height: 25px; }
 
 /* NamedDropdownPreset aligns every visible visualization caption to the longest one. */
-.volt-wired-fx-editor__style-content { display: flex; flex-direction: column; gap: 5px; padding: 5px; }
+/* createSurroundingBorderContainerPreset: the preview and the settings sit in one inset panel, 5px inside its border. */
+.volt-wired-fx-editor__style-content { display: flex; flex-direction: column; gap: 5px; padding: 5px; border: 1px solid #bebebe; border-radius: 4px; background: #e2e2e2; box-shadow: inset 2px 2px 3px rgba(0, 0, 0, 0.07); }
 .volt-wired-fx-editor__visualization { display: grid; grid-template-columns: max-content minmax(0, 1fr); }
 .volt-wired-fx-editor__visualization > .volt-wired__native-text { grid-column: 1 / -1; }
 .volt-wired-fx-editor__visualization > .volt-wired-fx-editor__named-row { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; }
@@ -3414,20 +3414,29 @@
     pointer-events: none;
 }
 
-/* AIR hierarchical_dropdown_xml: a 24px border-105 field, 22px rows, branch columns beside their row. */
+/* The closed field is drawn like every other wired dropdown (dropmenu_100); the open list keeps 22px rows and branch columns. */
 .volt-wired-hdropdown {
     position: relative;
     isolation: isolate;
     display: block;
     box-sizing: border-box;
     width: 100%;
-    height: 24px;
+    height: 22px;
     margin: 0;
     padding: 0;
-    border: 1px solid transparent;
-    background: transparent;
+    border: 0;
+    background: url('../assets/images/wired/native/dropdown_left.png') 0 0 no-repeat,
+        url('../assets/images/wired/native/dropdown_right.png') 100% 0 no-repeat,
+        url('../assets/images/wired/native/dropdown_mid.png') 6px 0 / calc(100% - 30px) 22px no-repeat;
     text-align: left;
     cursor: pointer;
+    image-rendering: pixelated;
+}
+
+.volt-wired-hdropdown:enabled:hover {
+    background: url('../assets/images/wired/native/dropdown_left_hover.png') 0 0 no-repeat,
+        url('../assets/images/wired/native/dropdown_right_hover.png') 100% 0 no-repeat,
+        url('../assets/images/wired/native/dropdown_mid_hover.png') 6px 0 / calc(100% - 30px) 22px no-repeat;
 }
 
 .volt-wired-hdropdown:disabled {
@@ -3437,21 +3446,12 @@
 
 .volt-wired-hdropdown__label {
     position: absolute;
-    left: 7px;
+    left: 10px;
     top: 3px;
-    right: 22px;
+    right: 30px;
     height: 16px;
     overflow: hidden;
     white-space: nowrap;
-}
-
-.volt-wired-hdropdown__arrow {
-    position: absolute;
-    right: 7px;
-    top: 9px;
-    border-top: 5px solid #777;
-    border-left: 5px solid transparent;
-    border-right: 5px solid transparent;
 }
 
 .volt-wired-hdropdown__popup {

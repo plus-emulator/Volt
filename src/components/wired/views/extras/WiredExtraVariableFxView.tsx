@@ -40,7 +40,7 @@ import { WiredDropdown } from '../WiredDropdown';
 import { WiredHierarchicalDropdown } from '../WiredHierarchicalDropdown';
 import { WiredRadioGroup, WiredCheckboxOption } from '../WiredOptions';
 import { WiredNumberInput } from '../WiredNumberInput';
-import { WiredText } from '../WiredText';
+import { WiredSurfaceContext, WiredText } from '../WiredText';
 import { WiredSourceTypeSelector } from '../WiredSourceTypeSelector';
 import { WiredVariableFxPreviewView } from './WiredVariableFxPreviewView';
 import { WiredVariableFxAudienceView } from './WiredVariableFxAudienceView';
@@ -66,6 +66,9 @@ interface IFxVariableTokens {
     overrideMax: string;
     audience: string;
 }
+
+/** The fill of the bordered settings boxes; native text is composited on it. */
+const WIRED_FX_BORDER_SURFACE_COLOR = 0xd9d9d9;
 
 const VISIBILITY_OPTIONS: IFxOption[] = [
     { value: WIRED_FX_VISIBILITY.EVERYONE, key: 'wiredfurni.params.variablefx.visibility.everyone', fallback: 'Everyone' },
@@ -268,6 +271,7 @@ export const WiredExtraVariableFxView: FC<WiredExtraVariableFxViewProps> = (prop
     const sourceControls = <WiredSourceTypeSelector types={['furni', 'user']} value={params.source === WIRED_FX_SOURCE.FURNI ? 'furni' : 'user'}
         onChange={type => chooseSource(type === 'furni' ? WIRED_FX_SOURCE.FURNI : WIRED_FX_SOURCE.USER)} />;
     const changeControls = (
+        <WiredSurfaceContext.Provider value={WIRED_FX_BORDER_SURFACE_COLOR}>
         <fieldset className="volt-wired-fx-editor__change-settings" disabled={params.showMode !== WIRED_FX_SHOW_MODE.WHEN_CHANGES}>
             <div className="volt-wired-fx-editor__update-mask">
                 {[[1, 'Created variable'], [2, 'Increased variable'], [4, 'Decreased variable'], [8, 'Unchanged variable']].map(([bit, label], index) => (
@@ -287,6 +291,7 @@ export const WiredExtraVariableFxView: FC<WiredExtraVariableFxViewProps> = (prop
                 checked={params.showOnMouseHover === 1} disabled={params.showMode !== WIRED_FX_SHOW_MODE.WHEN_CHANGES}
                 onChange={checked => patch({ showOnMouseHover: checked ? 1 : 0 })} last />
         </fieldset>
+        </WiredSurfaceContext.Provider>
     );
 
     return (
@@ -301,6 +306,7 @@ export const WiredExtraVariableFxView: FC<WiredExtraVariableFxViewProps> = (prop
                     onChange={styleId => chooseStyle(parseInt(styleId, 10))} />}>
                 <div className="volt-wired-fx-editor__style-content">
                 <WiredVariableFxPreviewView key={`${trigger?.id}-${category}`} params={params} category={category} icon={icon} />
+                <WiredSurfaceContext.Provider value={WIRED_FX_BORDER_SURFACE_COLOR}>
                 <div className="volt-wired-fx-editor__visualization">
                     <WiredText bold text={localizeWithFallback('wiredfurni.params.variablefx.visualization', 'Visualization')} />
                     {categoryHasColor && select(localizeWithFallback('wiredfurni.params.variablefx.visualization.color', 'Colour'), params.colorId, style.colorIds.map(colourOption), colorId => patch({ colorId }), 'fx-color', style.colorIds.length <= 1)}
@@ -324,6 +330,7 @@ export const WiredExtraVariableFxView: FC<WiredExtraVariableFxViewProps> = (prop
                             WIRED_FX_NUMBER_ALIGNMENTS.map((alignment, value) => ({ value, key: `wiredfurni.params.variablefx.icon_alignment.${alignment}`, fallback: alignment })), categoryExtra => patch({ categoryExtra }))}
                     </>}
                 </div>
+                </WiredSurfaceContext.Provider>
                 </div>
             </WiredSection>
             {usesRange && <WiredSection title={localizeWithFallback('wiredfurni.params.variablefx.value_range', 'Value range')}>
