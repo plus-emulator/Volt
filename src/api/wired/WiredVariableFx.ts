@@ -744,10 +744,6 @@ const exactFx = (value: FxScalar): bigint => {
     return BigInt(value);
 };
 
-/** `value - base`, exact when either side is a bigint. */
-export const subtractWiredVariableFx = (value: FxScalar, base: FxScalar): FxScalar =>
-    anyBigint(value, base) ? exactFx(value) - exactFx(base) : (value as number) - (base as number);
-
 /** The range a status is drawn against: its own pair when the server sent one, the config's otherwise. */
 export const resolveWiredVariableFxRange = (config: IWiredVariableFxConfigLike, status: IWiredVariableFxStatusLike): { min: FxScalar; max: FxScalar } => {
     const hasOverrides = status.overrideMinValue !== null && status.overrideMaxValue !== null && status.overrideMinValue !== undefined && status.overrideMaxValue !== undefined;
@@ -838,8 +834,6 @@ export const resolveWiredVariableFxColor = (config: IWiredVariableFxConfigLike, 
 
     return config.category === WIRED_FX_CATEGORY.STATUS_BAR ? progressColor(config, status) : null;
 };
-
-export const wiredVariableFxWidthPx = (widthId: number): number => (WIRED_FX_WIDTHS.find((entry) => entry.id === widthId) ?? WIRED_FX_WIDTHS[2]).px;
 
 /** Compact numbers so a boss bar reads "1.2k / 5k" instead of overflowing. */
 export const formatWiredVariableFxValue = (input: FxScalar): string => {

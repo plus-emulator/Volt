@@ -1,13 +1,16 @@
-/** AIR variablefx.animation.AnimatedScalar, configured by BarVariableFxRendererBase. */
+/** AIR variablefx.animation.AnimatedScalar; the defaults are the ones BarVariableFxRendererBase uses. */
 export class WiredBarScalar {
     value = 0;
     private target = 0;
     private velocity = 0;
     private updatedAt = 0;
-    private readonly acceleration = .00001;
-    private readonly braking = .000008;
-    private readonly maxSpeed = .003;
-    private readonly epsilon = .0001;
+
+    constructor(
+        private readonly acceleration = .00001,
+        private readonly maxSpeed = .003,
+        private readonly epsilon = .0001,
+        private readonly braking = .000008
+    ) {}
 
     snap(value: number, now: number) { this.updatedAt = now; this.value = this.target = value; this.velocity = 0; }
     setTarget(value: number, now: number) {

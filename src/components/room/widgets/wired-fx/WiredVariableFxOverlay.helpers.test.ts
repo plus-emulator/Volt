@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { groupWiredVariableFxStatuses, wiredVariableFxIconGlyph, wiredVariableFxSegmentFills } from './WiredVariableFxOverlay.helpers';
+import { groupWiredVariableFxStatuses } from './WiredVariableFxOverlay.helpers';
 
 const config = (configId: number, category: number) => ({
     configId,
@@ -44,20 +44,5 @@ describe('WiredVariableFxOverlay helpers', () => {
         expect(groups.entities[1].drawn.map((drawn) => drawn.config.configId)).toEqual([7, 8]);
         expect(groups.entities[0].userEntity).toBe(false);
         expect(groups.entities[0].entityId).toBe(500);
-    });
-
-    it('lights whole segments and one partial one', () => {
-        expect(wiredVariableFxSegmentFills(0.5, 4)).toEqual([1, 1, 0, 0]);
-        expect(wiredVariableFxSegmentFills(0.625, 4)).toEqual([1, 1, 0.5, 0]);
-        expect(wiredVariableFxSegmentFills(2, 3)).toEqual([1, 1, 1]);
-        expect(wiredVariableFxSegmentFills(-1, 2)).toEqual([0, 0]);
-        expect(wiredVariableFxSegmentFills(0.5, 0)).toEqual([0.5]);
-    });
-
-    it('has a glyph for every named icon and none for no icon', () => {
-        expect(wiredVariableFxIconGlyph('misc_heart')).toBe('♥');
-        expect(wiredVariableFxIconGlyph('misc_skull')).toBe('☠');
-        expect(wiredVariableFxIconGlyph('something_new')).toBe('●');
-        expect(wiredVariableFxIconGlyph('')).toBe('');
     });
 });
