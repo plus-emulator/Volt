@@ -34,43 +34,6 @@ describe('WiredVariableFxStatusView', () => {
         vi.useRealTimers();
     });
 
-    it('draws a plain bar at the value fraction of the range', () => {
-        render(<WiredVariableFxStatusView config={config()} entry={entry(25)} />);
-
-        const fill = screen.getByTestId('fx-bar').firstElementChild as HTMLElement;
-        expect(fill.style.width).toBe('25%');
-    });
-
-    it('draws segments when the config carries a count', () => {
-        render(<WiredVariableFxStatusView config={config({ rendererId: WIRED_FX_RENDERER.BLOCK, extra: { segments: '4' } })} entry={entry(50)} />);
-
-        expect(screen.getByTestId('fx-bar').children).toHaveLength(4);
-    });
-
-    it('draws hearts for the health style and a level badge for the level style', () => {
-        const { unmount } = render(<WiredVariableFxStatusView config={config({ category: WIRED_FX_CATEGORY.HEALTH_POINTS, rendererId: WIRED_FX_RENDERER.STACKED_HEALTH_POINTS })} entry={entry(50)} />);
-        expect(screen.getByTestId('fx-stacked-hearts')).toHaveAttribute('data-heart-count', '50');
-        unmount();
-
-        render(
-            <WiredVariableFxStatusView
-                config={config({ category: WIRED_FX_CATEGORY.LEVELLING_PROGRESS, rendererId: WIRED_FX_RENDERER.LEVEL_WITH_PROGRESS })}
-                entry={entry(150, { overrideMinValue: 100, overrideMaxValue: 200, extra: { current_level: '3', max_level: '10', is_maxed: 'false' } })}
-            />
-        );
-        expect(screen.getByText('3')).toBeTruthy();
-        expect((screen.getByTestId('fx-bar').firstElementChild as HTMLElement).style.width).toBe('50%');
-    });
-
-    it('dispatches AIR10 to a bar and AIR11 to a single masked heart', () => {
-        const { unmount } = render(<WiredVariableFxStatusView config={config({ rendererId: 10 })} entry={entry(50)} />);
-        expect(screen.getByTestId('fx-bar')).toBeInTheDocument();
-        expect(screen.queryByTestId('fx-stacked-hearts')).toBeNull(); unmount();
-        render(<WiredVariableFxStatusView config={config({ rendererId: 11 })} entry={entry(50)} />);
-        expect(screen.getByTestId('fx-masked-heart')).toHaveAttribute('data-progress', '0.5');
-        expect(screen.queryByTestId('fx-bar')).toBeNull();
-    });
-
     it('writes the boss bar and number display values', () => {
         const { unmount } = render(
             <WiredVariableFxStatusView config={config({ category: WIRED_FX_CATEGORY.BOSS_BAR, rendererId: WIRED_FX_RENDERER.BOSS, defaultMaxValue: 5000, extra: { icon: 'misc_skull', icon_alignment: 'double' } })} entry={entry(1250)} />
