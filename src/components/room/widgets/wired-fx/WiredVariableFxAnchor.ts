@@ -1,4 +1,4 @@
-import { GetRoomEngine, IRoomObjectSprite, RoomObjectCategory } from '@volt/renderer';
+import { GetRoomEngine, IRoomObjectSprite, RoomObjectCategory, RoomObjectUserType } from '@volt/renderer';
 import { WIRED_FX_STACK_GAP } from './WiredFxStackMotion';
 
 /** Where a pile of fx stands on screen: `x`, `y` is the bottom center in page pixels, `scale` the room zoom, `depth` the holder's screen y. */
@@ -60,7 +60,12 @@ export const furnitureStackAnchor = (sprites: readonly IRoomObjectSprite[]): { x
 export const getWiredVariableFxAnchor = (roomId: number, entityId: number, userEntity: boolean): IWiredVariableFxAnchor | null => {
     const engine = GetRoomEngine();
     const category = userEntity ? RoomObjectCategory.UNIT : RoomObjectCategory.FLOOR;
-    const visualization = engine.getRoomObject(roomId, entityId, category)?.visualization as { sprites?: IRoomObjectSprite[]; posture?: string } | undefined;
+    const roomObject = engine.getRoomObject(roomId, entityId, category);
+
+    // Pets are drawn without an fx pile; bots are avatars and keep theirs.
+    if (userEntity && roomObject?.type === RoomObjectUserType.PET) return null;
+
+    const visualization = roomObject?.visualization as { sprites?: IRoomObjectSprite[]; posture?: string } | undefined;
     const location = visualization ? engine.getRoomObjectScreenLocation(roomId, entityId, category, 1) : null;
 
     if (!location) return null;
