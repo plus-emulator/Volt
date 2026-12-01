@@ -5,6 +5,7 @@ import { ErrorBoundary } from 'react-error-boundary';
 import { StartVoltLayout } from './api/touch';
 import { App } from './App';
 import { LoadingView } from './components/loading/LoadingView';
+import { startPlugins } from './plugins/startPlugins';
 
 const queryClient = new QueryClient({
     defaultOptions: {
@@ -130,7 +131,7 @@ import './css/touch/TouchQuests.css';
 import './css/common/ClassicScrollbar.css';
 
 // bootstrap.ts mounts the app once the configuration has loaded.
-export const mountApp = () => {
+export const mountApp = (deployBaseUrl: string) => {
     document.documentElement.classList.add('has-classic-scrollbar');
     StartVoltLayout();
 
@@ -150,4 +151,6 @@ export const mountApp = () => {
             </QueryClientProvider>
         </StrictMode>
     );
+
+    startPlugins(deployBaseUrl).catch((error) => console.error('[plugins] the plugins did not start', error));
 };

@@ -12,6 +12,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { FC, useEffect, useState } from 'react';
 import { NativeTextHaloFilter } from '../common';
 import { useVoltEventReducer } from '../hooks';
+import { PluginWindowsView } from '../plugins/PluginViews';
 import { AchievementsView } from './achievements/AchievementsView';
 import { AvatarEditorView } from './avatar-editor/AvatarEditorView';
 import { BadgeLeaderboardView } from './badge-leaderboard/BadgeLeaderboardView';
@@ -186,6 +187,7 @@ export const MainView: FC<{}> = (props) =>
             <FloorplanEditorView />
             <TraxEditorView />
             <ExternalPluginLoader />
+            <PluginWindowsView />
             <InstallPromptView />
         </>
     );

@@ -10,6 +10,7 @@ import { Flex, LayoutAvatarImageView, LayoutItemCountView } from '../../common';
 import { useAchievements, useBuildHeight, useDailyTasks, useFriends, useHasPermission, useInventoryUnseenTracker, useMessageEvent, useMessenger, useVoltEvent, useOpenIssueCount, useRewardTracks, useSessionInfo, useWiredTools } from '../../hooks';
 import { useGroupForumUnreadStore } from '../../state/groupForumUnreadStore';
 import { usePerkAllowed } from '../../state/perkAllowancesStore';
+import { runPluginHandler, usePluginToolbarItems } from '../../plugins/PluginViews';
 import { AIR_RAISED_CHAT_BOTTOM } from './bottomDockLayout';
 import { ToolbarItemView } from './ToolbarItemView';
 import { ToolbarMeView } from './ToolbarMeView';
@@ -84,6 +85,7 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = props =>
     const isMod = useHasPermission(Permission.ModerationTool);
     const openIssueCount = useOpenIssueCount();
     const openTicketsCount = isMod ? openIssueCount : 0;
+    const pluginItems = usePluginToolbarItems();
     const visibilityVariant = 'visible';
     const layout = useVoltLayout();
     const touchLayout = IsTouchLayout(layout);
@@ -390,6 +392,17 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = props =>
                             <ToolbarItemView icon="camera" onClick={() => CreateLinkEvent('camera/toggle')} className="tb-icon" />
                         </motion.div>
                     )}
+                    {pluginItems.map((item) => (
+                        <motion.div key={item.id} variants={itemVariants} className="relative tb-slot" data-volt-plugin={item.pluginId} data-toolbar-tooltip={item.label}>
+                            <img
+                                src={item.icon}
+                                alt={item.label}
+                                className="tb-icon absolute left-[4px] top-[1px] h-[37px] w-[37px] object-contain"
+                                onClick={() => runPluginHandler(item.pluginId, item.onClick)}
+                            />
+                            <ToolbarUnseenCountView count={item.badge} />
+                        </motion.div>
+                    ))}
                     <img src={dividerImg} alt="" className="tb-divider" />
                     {!leftCollapsed && (
                         <>

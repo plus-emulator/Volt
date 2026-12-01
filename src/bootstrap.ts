@@ -464,7 +464,7 @@ if (ssoTicket) {
 
 appModule
     .then(({ mountApp }) => {
-        mountApp();
+        mountApp(deployBaseUrl());
         setBootDebug('boot: app mounted');
     })
     .catch((error) => {
