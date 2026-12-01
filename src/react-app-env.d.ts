@@ -43,3 +43,6 @@ interface Window {
 interface ImportMeta {
     glob: (pattern: string, options?: { eager?: boolean; import?: string; query?: string }) => Record<string, string>;
 }
+
+// Built by the volt-open-access plugin in vite.config.mjs.
+declare module 'volt-open-access:*';

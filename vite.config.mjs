@@ -150,6 +150,61 @@ const preloadAppBundle = () =>
     };
 };
 
+// Plugins get the whole Renderer and Volt's shared code (the open access). Importing a barrel
+// namespace would keep every export in the start chunks, so each open-access module instead
+// re-exports the leaf modules behind the barrel. Leaves the start does not use then land in
+// chunks that load only with plugins.
+const OPEN_ACCESS_PREFIX = 'volt-open-access:';
+
+const voltOpenAccess = () =>
+{
+    const reexportPattern = /^export\s+(\*|\{[^}]*\})\s+from\s+['"]([^'"]+)['"];?\s*$/gm;
+    const localExportPattern = /^export\s+(?!\*|\{|type\s)/m;
+
+    const flatten = async (context, file, lines, seen) =>
+    {
+        if(seen.has(file)) return;
+        seen.add(file);
+
+        const code = readFileSync(file, 'utf8').replace(/^\uFEFF/, '');
+        const reexports = [ ...code.matchAll(reexportPattern) ];
+
+        if(!reexports.length || localExportPattern.test(code))
+        {
+            lines.push(`export * from ${ JSON.stringify(file) };`);
+            return;
+        }
+
+        for(const [ , names, specifier ] of reexports)
+        {
+            const resolved = await context.resolve(specifier, file);
+
+            if(!resolved) throw new Error(`[volt-open-access] cannot resolve ${ specifier } from ${ file }`);
+            if(names === '*') await flatten(context, resolved.id, lines, seen);
+            else lines.push(`export ${ names } from ${ JSON.stringify(resolved.id) };`);
+        }
+    };
+
+    return {
+        name: 'volt-open-access',
+        resolveId(id)
+        {
+            if(id.startsWith(OPEN_ACCESS_PREFIX)) return `\0${ id }`;
+        },
+        async load(id)
+        {
+            if(!id.startsWith(`\0${ OPEN_ACCESS_PREFIX }`)) return;
+
+            const barrel = await this.resolve(id.slice(OPEN_ACCESS_PREFIX.length + 1), resolve(import.meta.dirname, 'src/index.tsx'));
+            const lines = [];
+
+            await flatten(this, barrel.id, lines, new Set());
+
+            return lines.join('\n');
+        }
+    };
+};
+
 // Where the dev server forwards /api/* (login, maintenance, auth). The
 // emulator serves that HTTP API on its WebSocket port. Resolution order:
 //   1. AUTH_PROXY_TARGET (cmd: set AUTH_PROXY_TARGET=...; PowerShell:
@@ -276,7 +331,8 @@ export default defineConfig({
             }
         }),
         voltAssetsServer(),
-        preloadAppBundle()
+        preloadAppBundle(),
+        voltOpenAccess()
     ],
     define: {
         __VOLT_JSON_MODE__: JSON.stringify(voltJsonMode)
