@@ -1,4 +1,5 @@
 import { FC, useEffect, useRef } from 'react';
+import { markWiredFxCanvasDrawn } from './WiredFxCanvasDraws';
 import { WiredBarScalar } from './WiredBarScalar';
 import { WiredHeartFade } from './WiredStackedHearts';
 
@@ -61,6 +62,7 @@ export const WiredStackedHeartsView: FC<{ count: number; widthId: number; color:
                     ctx.globalAlpha = Math.round((model.opacities[i] + 1e-9) * 255) / 255;
                     ctx.drawImage(heart, (i % perRow) * 15, (rows - Math.floor(i / perRow) - 1) * 15);
                 }
+                markWiredFxCanvasDrawn(target);
                 if (model.active) timer = requestAnimationFrame(draw);
             };
             draw(performance.now());
@@ -104,7 +106,7 @@ export const WiredMaskedHeartView: FC<{ progress: number; color: string; metalli
                 if (cancelled || !node.current) return;
                 model.update(now);
                 const filled = Math.max(0, Math.min(19, Math.trunc(model.value * 19)));
-                if (filled !== lastFilled) { drawFrame(filled); lastFilled = filled; }
+                if (filled !== lastFilled) { drawFrame(filled); lastFilled = filled; markWiredFxCanvasDrawn(node.current); }
                 if (model.needsUpdate(19)) timer = requestAnimationFrame(draw);
             };
             draw(performance.now());

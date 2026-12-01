@@ -1,5 +1,6 @@
 import { IWiredVariableFxConfig, IWiredVariableFxStatus } from '@volt/renderer';
 import { FC, useEffect, useRef, useState } from 'react';
+import { markWiredFxCanvasDrawn } from './WiredFxCanvasDraws';
 import { loadWiredFxAssets, WiredFxAssetProvider, wiredFxAssets } from './WiredFxAssets';
 import { wiredFxColorTypeName, wiredFxWidthName } from './WiredFxColor';
 import { WiredFxRenderer, WiredFxRendererContext } from './WiredFxRenderer';
@@ -73,6 +74,7 @@ export const WiredFxCanvasView: FC<WiredFxCanvasViewProps> = (props) => {
                     target.width = active.frame.width;
                     target.height = active.frame.height;
                     target.getContext('2d').drawImage(active.frame.bitmapData, 0, 0);
+                    markWiredFxCanvasDrawn(target);
                 }
 
                 if (active.needsUpdate(time) || active.isContinuous) frame = requestAnimationFrame(draw);

@@ -1,8 +1,8 @@
-import { GetRoomEngine, GetTicker, RoomEngineObjectEvent, RoomObjectCategory, RoomObjectVariable } from '@volt/renderer';
+import { GetRoomEngine, GetTicker, IRoomObjectVariableFxPile, RoomEngineObjectEvent, RoomObjectCategory } from '@volt/renderer';
 import { FC, useEffect, useMemo, useRef, useState } from 'react';
 import { wiredVariableFxVisibleUntil } from '../../../../api';
 import { useRoom, useVoltEvent, useWiredVariableFxEvents, useWiredVariableFxStore } from '../../../../hooks';
-import { getWiredVariableFxAnchor } from './WiredVariableFxAnchor';
+import { IWiredFxPileLayer, WiredFxPileCanvas } from './WiredFxPileCanvas';
 import { IWiredFxStackItem, layoutWiredFxStack, WIRED_FX_FADE_OUT_MS, WiredFxStackEntry } from './WiredFxStackMotion';
 import {
     groupWiredVariableFxStatuses,
@@ -21,7 +21,7 @@ interface WiredVariableFxEntityViewProps {
     items: IWiredVariableFxPresence[];
 }
 
-/** One pile of fx that follows its avatar or floor furni every frame, fading and sliding like the room's own sprites. */
+/** One pile of fx, fading and sliding like Habbo's, drawn by the room renderer just in front of its avatar or floor furni. */
 const WiredVariableFxEntityView: FC<WiredVariableFxEntityViewProps> = (props) => {
     const { roomId, userEntity, entityId, items } = props;
     const elementRef = useRef<HTMLDivElement>(null);
@@ -29,22 +29,30 @@ const WiredVariableFxEntityView: FC<WiredVariableFxEntityViewProps> = (props) =>
 
     useEffect(() => {
         const category = userEntity ? RoomObjectCategory.UNIT : RoomObjectCategory.FLOOR;
+        const pileCanvas = new WiredFxPileCanvas();
+        let sent: IRoomObjectVariableFxPile | null | undefined;
+        let sentTo: unknown = null;
+
+        // Sends again when the room object is created again, and keeps trying until it exists.
+        const send = (pile: IRoomObjectVariableFxPile | null) => {
+            const engine = GetRoomEngine();
+            const visualization = engine.getRoomObject(roomId, entityId, category)?.visualization ?? null;
+
+            if (pile === sent && visualization === sentTo) return;
+
+            sentTo = visualization;
+            sent = engine.setRoomObjectVariableFxPile(roomId, entityId, category, pile) ? pile : undefined;
+        };
 
         const update = () => {
             const element = elementRef.current;
 
             if (!element) return;
 
-            const anchor = getWiredVariableFxAnchor(roomId, entityId, userEntity);
-
-            if (!anchor) {
-                element.style.visibility = 'hidden';
-                return;
-            }
-
             const now = performance.now();
             const children = Array.from(element.children) as HTMLElement[];
-            const stack: IWiredFxStackItem[] = children.map((child) => {
+            const sources = children.map((child) => child.querySelector('canvas'));
+            const stack: IWiredFxStackItem[] = children.map((child, index) => {
                 const key = child.dataset.fxKey ?? '';
                 const shown = child.dataset.fxShown === '1';
                 let entry = motions.current.get(key);
@@ -56,37 +64,19 @@ const WiredVariableFxEntityView: FC<WiredVariableFxEntityViewProps> = (props) =>
 
                 entry.fadeTo(shown, Number(child.dataset.fxSince) || now);
 
-                return { entry, shown, width: child.offsetWidth, height: child.offsetHeight };
+                return { entry, shown, width: sources[index]?.width ?? 0, height: sources[index]?.height ?? 0 };
             });
-            const placements = layoutWiredFxStack(stack, now);
+            const layers: IWiredFxPileLayer[] = [];
 
-            children.forEach((child, index) => {
-                const placement = placements[index];
-
-                if (!placement) {
-                    child.style.visibility = 'hidden';
-                    return;
-                }
-
-                child.style.transform = `translate(${placement.left}px, ${placement.top}px)`;
-                child.style.opacity = `${placement.alpha / 255}`;
-                child.style.visibility = '';
+            layoutWiredFxStack(stack, now).forEach((placement, index) => {
+                if (placement && sources[index]) layers.push({ source: sources[index], left: placement.left, top: placement.top, alpha: placement.alpha });
             });
 
             for (const key of motions.current.keys()) {
                 if (!children.some((child) => child.dataset.fxKey === key)) motions.current.delete(key);
             }
 
-            const wiredTransparency = GetRoomEngine()
-                .getRoomObject(roomId, entityId, category)
-                ?.model?.getValue<number>(RoomObjectVariable.FURNITURE_WIRED_TRANSPARENCY);
-            const shown = wiredTransparency == null || Number.isNaN(wiredTransparency) ? 1 : 1 - Math.max(0, Math.min(100, wiredTransparency)) / 100;
-
-            element.style.transform = `translate(${anchor.x}px, ${anchor.y}px) scale(${anchor.scale})`;
-            // A pile over a nearer holder draws over one further back.
-            element.style.zIndex = `${Math.round(anchor.depth)}`;
-            element.style.opacity = `${shown}`;
-            element.style.visibility = shown <= 0 ? 'hidden' : 'visible';
+            send(pileCanvas.compose(layers));
         };
 
         update();
@@ -94,13 +84,14 @@ const WiredVariableFxEntityView: FC<WiredVariableFxEntityViewProps> = (props) =>
 
         return () => {
             GetTicker().remove(update);
+            GetRoomEngine().setRoomObjectVariableFxPile(roomId, entityId, category, null);
         };
     }, [roomId, userEntity, entityId]);
 
     return (
-        <div ref={elementRef} className="volt-wired-fx-overlay__entity" style={{ visibility: 'hidden' }} data-testid="fx-entity">
+        <div ref={elementRef} data-testid="fx-entity">
             {items.map((item) => (
-                <div key={item.entry.key} className="volt-wired-fx-overlay__item" style={{ visibility: 'hidden' }} data-fx-key={item.entry.key} data-fx-shown={item.shown ? '1' : '0'} data-fx-since={item.since}>
+                <div key={item.entry.key} data-fx-key={item.entry.key} data-fx-shown={item.shown ? '1' : '0'} data-fx-since={item.since}>
                     <WiredVariableFxStatusView config={item.config} entry={item.entry} />
                 </div>
             ))}
@@ -138,7 +129,8 @@ const useWiredVariableFxHover = (roomId: number | undefined): ReadonlySet<string
 
 /**
  * Draws the room's wired variable fx (health points, progress, levels, status and boss bars,
- * numbers) as piles above the avatars and furni holding the variables. What to draw comes from
+ * numbers) as piles above the avatars and furni holding the variables. The fx canvases stay off
+ * screen; the room renderer draws each composed pile. What to draw comes from
  * the four fx packets through the store.
  */
 export const WiredVariableFxOverlayView: FC<{}> = () => {
@@ -191,7 +183,7 @@ export const WiredVariableFxOverlayView: FC<{}> = () => {
     if (!roomSession || !groups.length) return null;
 
     return (
-        <div className="volt-wired-fx-overlay" data-testid="fx-overlay">
+        <div className="volt-wired-fx-overlay" data-testid="fx-overlay" hidden>
             {groups.map((group) => (
                 <WiredVariableFxEntityView key={group.entityKey} roomId={roomSession.roomId} userEntity={group.userEntity} entityId={group.entityId} items={group.drawn} />
             ))}
