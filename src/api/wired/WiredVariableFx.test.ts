@@ -67,10 +67,11 @@ describe('WiredVariableFx helpers', () => {
         expect(wiredVariableFxSegmentRenderer(WIRED_FX_CATEGORY.PROGRESS_BAR, WIRED_FX_RENDERER.BLOCK, 0)).toBe(WIRED_FX_RENDERER.BLOCK);
     });
 
-    it('draws against the status range when the server sent one and repairs an empty one', () => {
+    it('draws against the status range when the server sent one and keeps an empty one empty', () => {
         expect(resolveWiredVariableFxRange(config(), status())).toEqual({ min: 0, max: 100 });
         expect(resolveWiredVariableFxRange(config(), status({ overrideMinValue: 10, overrideMaxValue: 40 }))).toEqual({ min: 10, max: 40 });
-        expect(resolveWiredVariableFxRange(config({ defaultMaxValue: 0 }), status())).toEqual({ min: 0, max: 1 });
+        expect(resolveWiredVariableFxRange(config({ defaultMaxValue: 0 }), status())).toEqual({ min: 0, max: 0 });
+        expect(wiredVariableFxProgress(5, 0, 0)).toBe(0);
         expect(wiredVariableFxProgress(25, 0, 100)).toBe(0.25);
         expect(wiredVariableFxProgress(500, 0, 100)).toBe(1);
         expect(wiredVariableFxProgress(-5, 0, 100)).toBe(0);
