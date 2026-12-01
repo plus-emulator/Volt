@@ -56,14 +56,18 @@ export const WiredVariableFxPreviewView: FC<{ params: IWiredVariableFxParams; ca
     const [sample, setSample] = useState(initialState);
     const [zoom, setZoom] = useState(1);
     const frame = useRef<HTMLDivElement>(null);
-    const extra: Record<string, string> = { segments: String(params.segments), sub_renderer: String(params.categoryExtra), icon, icon_alignment: WIRED_FX_NUMBER_ALIGNMENTS[params.categoryExtra] ?? 'left' };
+    // The style's own extras, then segments, the level bar and the number icon only where the category uses them.
+    const extra: Record<string, string> = {};
     if (category === WIRED_FX_CATEGORY.STATUS_BAR) {
         const theme = WIRED_FX_STATUS_BAR_THEMES[params.styleId];
-        if (theme) Object.assign(extra, { icon: theme.icon, color: theme.color ?? '', metallic: String(theme.metallic) });
+        if (theme) Object.assign(extra, theme.color === null ? { icon: theme.icon } : { icon: theme.icon, color: theme.color, metallic: String(theme.metallic) });
     }
     if (category === WIRED_FX_CATEGORY.HEALTH_POINTS && params.styleId === 0) extra.icon = 'misc_heart';
     if (category === WIRED_FX_CATEGORY.BOSS_BAR && params.styleId === 0) Object.assign(extra, { icon: 'misc_skull', icon_alignment: 'double' });
     if (category === WIRED_FX_CATEGORY.BOSS_BAR && params.styleId === 2) Object.assign(extra, { icon: 'xmas26.snowman', icon_alignment: 'double', color: '#3C5B92', metallic: 'true' });
+    if (params.segments > 0) extra.segments = String(params.segments);
+    if (category === WIRED_FX_CATEGORY.LEVELLING_PROGRESS) extra.sub_renderer = String(params.categoryExtra);
+    if (category === WIRED_FX_CATEGORY.NUMBER_DISPLAY) Object.assign(extra, { icon, icon_alignment: WIRED_FX_NUMBER_ALIGNMENTS[params.categoryExtra] ?? 'left' });
     if (category === WIRED_FX_CATEGORY.NUMBER_DISPLAY) extra.design = ['freeze_style', 'shalimar', 'blocky'][params.styleId] ?? 'freeze_style';
     const config: IWiredVariableFxConfig = { configId: 0, userFx: params.source === 1, showMode: 0, updateMask: 15, showOnMouseHover: false, showDurationMs: 0,
         category, styleId: params.styleId, colorId: params.colorId, widthId: params.widthId, rendererId: params.rendererId,

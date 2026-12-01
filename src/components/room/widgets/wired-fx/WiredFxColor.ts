@@ -57,7 +57,7 @@ export const wiredFxColorTypeName = (colorId: number): string => {
 
     const palette = WIRED_FX_PALETTE.find((entry) => entry.id === colorId);
 
-    return palette ? palette.key.slice(palette.key.lastIndexOf('.') + 1).toUpperCase() : 'NOT_APPLICABLE';
+    return palette ? palette.name.toUpperCase() : 'NOT_APPLICABLE';
 };
 
 export const readWiredFxExtra = (extra: WiredFxExtra, key: string): string | null => {
@@ -80,12 +80,18 @@ export const resolveWiredFxColor = (typeName: string): WiredFxPaintColor => {
     return entry ? { typeName, rgb: entry[0], isMetallic: entry[1] } : { typeName: 'NOT_APPLICABLE', rgb: 0xffffff, isMetallic: false };
 };
 
-/** AIR ignores a "metallic" extra; only the colour type decides it. */
+const parseWiredFxBoolean = (value: string | null): boolean | null => {
+    const text = (value ?? '').toLowerCase();
+
+    return text === 'true' ? true : text === 'false' ? false : null;
+};
+
+/** The "color" and "metallic" extras override the colour type. */
 export const resolveWiredFxPaintColor = (typeName: string, extra?: WiredFxExtra): WiredFxPaintColor => {
     const color = resolveWiredFxColor(typeName);
     const override = parseWiredFxRgb(readWiredFxExtra(extra, 'color'));
 
-    return { typeName: color.typeName, rgb: override ?? color.rgb, isMetallic: color.isMetallic };
+    return { typeName: color.typeName, rgb: override ?? color.rgb, isMetallic: parseWiredFxBoolean(readWiredFxExtra(extra, 'metallic')) ?? color.isMetallic };
 };
 
 const rgbFromHsv = (hue: number, saturation: number, value: number): number => {
@@ -139,4 +145,4 @@ export const isWiredFxDynamicPaintColor = (typeName: string): boolean => resolve
 
 /** The width name AIR uses for one of the server's width ids. */
 export const wiredFxWidthName = (widthId: number): string =>
-    ({ 0: 'extra_small', 1: 'small', 2: 'medium', 3: 'large', 4: 'extra_large', 100: 'big_mahoosive_chonky' })[widthId] ?? 'not_applicable';
+    ({ [-1]: 'not_applicable', 0: 'extra_small', 1: 'small', 2: 'medium', 3: 'large', 4: 'extra_large', 100: 'big_mahoosive_chonky' })[widthId] ?? 'medium';

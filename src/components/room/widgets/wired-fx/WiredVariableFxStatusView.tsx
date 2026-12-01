@@ -1,8 +1,9 @@
 import { IWiredVariableFxConfig } from '@volt/renderer';
 import { FC } from 'react';
-import { resolveWiredVariableFxColor, resolveWiredVariableFxRange, WIRED_FX_RENDERER, wiredVariableFxProgress } from '../../../../api';
+import { resolveWiredVariableFxRange, WIRED_FX_RENDERER, wiredVariableFxProgress } from '../../../../api';
 import { IWiredVariableFxStatusEntry } from '../../../../hooks';
 import { WiredFxCanvasView } from './WiredFxCanvasView';
+import { resolveWiredFxTargetPaintColor, wiredFxColorTypeName } from './WiredFxColor';
 import { hasWiredFxRenderer } from './WiredFxRendererRegistry';
 import { WiredMaskedHeartView, WiredStackedHeartsView } from './WiredNativeHeartsView';
 import { stackedHeartCount } from './WiredStackedHearts';
@@ -28,8 +29,9 @@ export const WiredVariableFxStatusView: FC<WiredVariableFxStatusViewProps> = (pr
         );
     }
 
-    const color = resolveWiredVariableFxColor(config, status) ?? '#df291e';
-    const metallic = config.colorId >= 100 && config.colorId <= 104;
+    const paint = resolveWiredFxTargetPaintColor(wiredFxColorTypeName(config.colorId), config.extra, progress, status.extra);
+    const color = `#${paint.rgb.toString(16).padStart(6, '0')}`;
+    const metallic = paint.isMetallic;
 
     switch (config.rendererId) {
         case WIRED_FX_RENDERER.STACKED_HEALTH_POINTS:
