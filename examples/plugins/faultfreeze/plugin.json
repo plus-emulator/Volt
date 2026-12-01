@@ -1,0 +1,6 @@
+{
+    "id": "faultfreeze",
+    "name": "Fault: endless loop in the entry file",
+    "version": "1.0.0",
+    "api": "1.0"
+}

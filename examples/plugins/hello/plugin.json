@@ -1,0 +1,8 @@
+{
+    "id": "hello",
+    "name": "Hello",
+    "version": "1.0.0",
+    "authors": ["Volt"],
+    "api": "1.0",
+    "texts": { "en": "texts/en.json" }
+}
