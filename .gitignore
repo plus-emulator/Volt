@@ -58,3 +58,7 @@ Thumbs.db
 AGENTS.md
 CLAUDE.md
 /docs/
+
+# Built by packages/plugin-sdk and examples/plugins
+/packages/plugin-sdk/standins/
+/examples/plugins/dist/
