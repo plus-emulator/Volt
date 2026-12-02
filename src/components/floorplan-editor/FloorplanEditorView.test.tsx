@@ -43,7 +43,18 @@ import {
     RoomVisualizationSettingsEvent,
     UpdateFloorPropertiesMessageComposer
 } from '@volt/renderer';
+import { useFloorplanEditorStore } from '../../state/floorplanEditorStore';
+import { FloorplanEditorJobs } from './FloorplanEditorJobs';
 import { FloorplanEditorView } from './FloorplanEditorView';
+
+// The links and the floor data of the room are jobs of the editor. They run next to the window, as in the shell, so they also work when a theme draws the window.
+const renderEditor = () =>
+    render(
+        <>
+            <FloorplanEditorJobs />
+            <FloorplanEditorView />
+        </>
+    );
 
 // The Button component in this codebase renders as a <div> (via Base), not <button>.
 // VoltCardView portals everything into #draggable-windows-container.
@@ -57,6 +68,7 @@ describe('FloorplanEditorView container', () => {
     beforeEach(() => {
         vi.useFakeTimers();
         messageHandlers.clear();
+        useFloorplanEditorStore.setState({ isVisible: false, heightMap: null, visualization: null });
         voltHandlers.clear();
         sendMessageComposer.mockClear();
         (AddLinkEventTracker as ReturnType<typeof vi.fn>).mockClear();
@@ -66,14 +78,14 @@ describe('FloorplanEditorView container', () => {
     afterEach(() => { cleanup(); vi.useRealTimers(); });
 
     const openEditor = () => {
-        render(<FloorplanEditorView />);
+        renderEditor();
         // Trigger link tracker: 'floor-editor/show' to make editor visible
         const tracker = (AddLinkEventTracker as ReturnType<typeof vi.fn>).mock.calls[0][0];
         act(() => tracker.linkReceived('floor-editor/show'));
     };
 
     it('registers a link tracker on mount with floor-editor/ prefix', () => {
-        render(<FloorplanEditorView />);
+        renderEditor();
         expect(AddLinkEventTracker).toHaveBeenCalledTimes(1);
         const tracker = (AddLinkEventTracker as ReturnType<typeof vi.fn>).mock.calls[0][0];
         expect(tracker.eventUrlPrefix).toBe('floor-editor/');
@@ -174,7 +186,7 @@ describe('FloorplanEditorView container', () => {
     });
 
     it('RoomEngineEvent.DISPOSED hides the editor', () => {
-        render(<FloorplanEditorView />);
+        renderEditor();
         const tracker = (AddLinkEventTracker as ReturnType<typeof vi.fn>).mock.calls[0][0];
         act(() => tracker.linkReceived('floor-editor/show'));
         // Editor should be visible — VoltCardHeaderView renders the title
@@ -186,7 +198,7 @@ describe('FloorplanEditorView container', () => {
     });
 
     it('cleans up the link tracker on unmount', () => {
-        const { unmount } = render(<FloorplanEditorView />);
+        const { unmount } = renderEditor();
         expect(RemoveLinkEventTracker).not.toHaveBeenCalled();
         unmount();
         expect(RemoveLinkEventTracker).toHaveBeenCalledTimes(1);
