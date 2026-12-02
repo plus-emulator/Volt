@@ -2974,9 +2974,14 @@ input[type='radio']:active {
     background: var(--lg-hairline);
 }
 
+/* The title and the 20 px close button share the middle line of the 26 px header, with room above the line under it. */
 .hfl-title {
     background: transparent;
-    translate: 0 2px;
+    translate: 0 -1px;
+}
+
+.hfl-close {
+    top: 3px;
 }
 
 .hfl-category {
@@ -2986,8 +2991,13 @@ input[type='radio']:active {
 
 .hfl-search-strip,
 .hfl-request-strip {
-    background: var(--lg-card-sunken);
+    background: var(--lg-card-soft);
     box-shadow: inset 0 1px 0 var(--lg-hairline), inset 0 -1px 0 var(--lg-hairline);
+}
+
+/* An open strip sits right under the category bar, which already draws the line between them. */
+:is(.search-mode, .requests-mode, .collapsed-mode) :is(.hfl-search-strip, .hfl-request-strip) {
+    box-shadow: inset 0 -1px 0 var(--lg-hairline);
 }
 
 /* The white arrow rasters of the strips are drawn dark on the light strips; they are 9 px. */
@@ -3026,11 +3036,23 @@ input[type='radio']:active {
 }
 
 .hfl-footer-border,
-.hfl-search-form,
-.hfl-request-footer {
+.hfl-search-form::before,
+.hfl-request-footer::before {
     border-radius: var(--lg-radius-sm);
     background: var(--lg-card-soft);
     box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+/* The search and request cards keep the same 5 px gap to the window edge as the footer card of the list. */
+.hfl-search-form::before,
+.hfl-request-footer::before {
+    content: '';
+    position: absolute;
+    inset: 5px;
+}
+
+.hfl-search-form {
+    background: transparent;
 }
 
 .hfl-footer-button,
