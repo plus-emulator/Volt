@@ -3850,6 +3850,20 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
         color: var(--lg-text-muted) !important;
     }
 
+    /* The issue handler draws its left column in the blue of the frame, with white titles on it. */
+    .native0-frame [class='native0-box'][style*='rgb(65, 141, 176)'] {
+        border-radius: var(--lg-radius-card) !important;
+        background-color: var(--lg-card-sunken) !important;
+    }
+
+    .native0-frame:has([style*='rgb(65, 141, 176)']) .native0-text[style*='color: rgb(255, 255, 255)'] {
+        color: var(--lg-text) !important;
+    }
+
+    .native0-frame:has([style*='rgb(65, 141, 176)']) .native0-text[style*='color: rgb(255, 255, 255)'] .has-glow {
+        text-shadow: none !important;
+    }
+
     /* The zebra rows of the user info use the pale blue of the chatlog. */
     .native0-frame [style*='rgb(162, 214, 234)'] {
         background-color: #c3ecfa !important;
@@ -4050,6 +4064,21 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
     background: transparent;
     color: var(--lg-text);
     outline: 0;
+}
+
+/* Rows of the open drop-down lists: the grey square hover of the drawing becomes the rounded soft blue of the theme. */
+.native100-dropmenu__item > .native-skin {
+    opacity: 0;
+}
+
+.native100-dropmenu__item:hover {
+    border-radius: 6px;
+    background: var(--lg-select-hover);
+}
+
+/* The labels of the mod action window are white text rasters made for the blue frame; on glass they are drawn dark. */
+.native0-frame[aria-label^='Mod action'] .native0-client > div > span > canvas {
+    filter: brightness(0.15);
 }
 
 /* A button with only underlined text is a link and gets no pill. */
