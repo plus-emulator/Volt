@@ -1,7 +1,7 @@
 import { GetConfiguration } from '@volt/renderer';
 import type { VoltPlugin } from '../../packages/plugin-sdk';
-import { GetLocalStorage, SetLocalStorage } from '../api';
-import { createPluginApi, PluginInstance } from './createPluginApi';
+import { createPluginApi, PluginInstance, pluginFileUrl } from './createPluginApi';
+import { FreezeCheck, openFreezeCheck } from './freezeCheck';
 import { publicParts } from './PluginViews';
 import { hotelReady } from './pluginParts';
 import { shareModules } from './shareModules';
@@ -9,10 +9,10 @@ import { shareModules } from './shareModules';
 const API_VERSION = { major: 1, minor: 0 };
 const ID_PATTERN = /^[a-z][a-z0-9]{2,23}$/;
 const RESERVED_IDS = ['core', 'volt'];
-const ENTRY_TIME_LIMIT_MS = 10_000;
+const LOAD_TIME_LIMIT_MS = 10_000;
 const ACTIVATE_TIME_LIMIT_MS = 3_000;
-const STARTING_KEY = 'volt.plugins.starting';
-const SWITCHED_OFF_KEY = 'volt.plugins.switchedOff';
+/** A background tab draws no frames, so a start mark also goes after this time. */
+const FRAME_TIME_LIMIT_MS = 1_000;
 
 interface PluginManifest {
     id: string;
@@ -27,12 +27,6 @@ interface LoadedPlugin {
     baseUrl: string;
     entryUrl: string;
     texts: Record<string, string>;
-}
-
-/** Set while a plugin starts. A mark that the last page load left behind means that page froze or crashed during the start. */
-interface StartMark {
-    entry: string;
-    alone: boolean;
 }
 
 const readEnabledIds = (): string[] => {
@@ -54,30 +48,40 @@ const readEnabledIds = (): string[] => {
         .sort();
 };
 
-const fetchJson = async (url: string) => {
-    const response = await fetch(url, { cache: 'no-cache' });
+const fetchJson = async (url: string, signal: AbortSignal) => {
+    try {
+        const response = await fetch(url, { cache: 'no-cache', signal });
 
-    if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
-    return response.json();
+        return await response.json();
+    } catch (error) {
+        throw new Error(`${url}: ${error?.name === 'TimeoutError' ? `no answer in ${LOAD_TIME_LIMIT_MS / 1000} seconds` : error?.message}`);
+    }
 };
+
+const isTextTable = (value: unknown): value is Record<string, string> =>
+    typeof value === 'object' && value !== null && !Array.isArray(value) && Object.values(value).every((text) => typeof text === 'string');
 
 const loadPlugin = async (id: string, deployBaseUrl: string): Promise<LoadedPlugin> => {
     const baseUrl = new URL(`plugins/${id}/`, deployBaseUrl).href;
-    const manifest: PluginManifest = await fetchJson(new URL('plugin.json', baseUrl).href);
+    const signal = AbortSignal.timeout(LOAD_TIME_LIMIT_MS);
+    const manifest: PluginManifest = await fetchJson(new URL('plugin.json', baseUrl).href, signal);
 
     if (manifest?.id !== id) throw new Error(`plugin.json has the id "${manifest?.id}"`);
-    if (typeof manifest.entry !== 'string' || !manifest.entry) throw new Error('plugin.json has no entry file');
 
-    const [major, minor] = String(manifest.api).split('.').map(Number);
+    const entryUrl = pluginFileUrl(manifest.entry, baseUrl, 'the entry file');
+    const version = /^(\d+)\.(\d+)$/.exec(String(manifest.api));
 
-    if (major !== API_VERSION.major || !(minor <= API_VERSION.minor))
+    if (!version || Number(version[1]) !== API_VERSION.major || Number(version[2]) > API_VERSION.minor)
         throw new Error(`it needs plugin API ${manifest.api}, and Volt has ${API_VERSION.major}.${API_VERSION.minor}`);
 
     const textsFile = manifest.texts?.en;
-    const texts = textsFile ? await fetchJson(new URL(textsFile, baseUrl).href) : {};
+    const texts = textsFile === undefined ? {} : await fetchJson(pluginFileUrl(textsFile, baseUrl, 'the texts file'), signal);
 
-    return { manifest, baseUrl, entryUrl: new URL(manifest.entry, baseUrl).href, texts };
+    if (!isTextTable(texts)) throw new Error(`the texts file ${textsFile} must be an object of strings`);
+
+    return { manifest, baseUrl, entryUrl, texts };
 };
 
 const preloadModule = (url: string) => {
@@ -88,46 +92,19 @@ const preloadModule = (url: string) => {
     document.head.appendChild(link);
 };
 
-const readMarks = () => GetLocalStorage<Record<string, StartMark>>(STARTING_KEY) ?? {};
-
-const setMark = (id: string, mark: StartMark | null) => {
-    const { [id]: previous, ...marks } = readMarks();
-
-    SetLocalStorage(STARTING_KEY, mark ? { ...marks, [id]: mark } : marks);
-};
-
-/**
- * A plugin marked by the last load is a suspect and starts alone, after the others. A plugin
- * that was marked while it started alone is switched off on this device until its entry file changes.
- */
-const sortBySuspicion = (plugins: LoadedPlugin[]) => {
-    const marks = readMarks();
-    const switchedOff = GetLocalStorage<Record<string, string>>(SWITCHED_OFF_KEY) ?? {};
-    const stillOff: Record<string, string> = {};
-    const trusted: LoadedPlugin[] = [];
-    const suspects: LoadedPlugin[] = [];
-
-    for (const plugin of plugins) {
-        const { id, entry } = plugin.manifest;
-        const mark = marks[id]?.entry === entry ? marks[id] : null;
-
-        if (switchedOff[id] === entry || mark?.alone) {
-            stillOff[id] = entry;
-            console.error(`[plugins] ${id} is off on this device: the page froze or crashed twice while it started. A new version of it starts again.`);
-        } else (mark ? suspects : trusted).push(plugin);
-    }
-
-    SetLocalStorage(SWITCHED_OFF_KEY, stillOff);
-    SetLocalStorage(STARTING_KEY, {});
-
-    return { trusted, suspects };
-};
-
 const timeLimit = (ms: number) => new Promise<'timeout'>((resolve) => setTimeout(() => resolve('timeout'), ms));
 
 const afterNextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
 
-const runPlugin = async ({ manifest, baseUrl, entryUrl, texts }: LoadedPlugin, alone: boolean) => {
+/** Fails after `ms`. A late result or error of `promise` is then ignored. */
+const withTimeLimit = <T>(promise: Promise<T>, ms: number, message: string) =>
+    new Promise<T>((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error(message)), ms);
+
+        promise.then(resolve, reject).finally(() => clearTimeout(timer));
+    });
+
+const runPlugin = async ({ manifest, baseUrl, entryUrl, texts }: LoadedPlugin, alone: boolean, freezeCheck: FreezeCheck) => {
     const plugin: PluginInstance = { id: manifest.id, baseUrl, texts, cleanups: [], stopped: false };
     let definition: VoltPlugin | undefined;
 
@@ -149,12 +126,14 @@ const runPlugin = async ({ manifest, baseUrl, entryUrl, texts }: LoadedPlugin, a
             .forEach((cleanup) => cleanup());
     };
 
-    setMark(plugin.id, { entry: manifest.entry, alone });
+    freezeCheck.setMark(plugin.id, { entry: manifest.entry, alone });
 
     try {
-        const module = await Promise.race([import(/* @vite-ignore */ entryUrl), timeLimit(ENTRY_TIME_LIMIT_MS)]);
-
-        if (module === 'timeout') throw new Error(`the entry file did not load in ${ENTRY_TIME_LIMIT_MS / 1000} seconds`);
+        const module = await withTimeLimit(
+            import(/* @vite-ignore */ entryUrl),
+            LOAD_TIME_LIMIT_MS,
+            `the entry file did not load in ${LOAD_TIME_LIMIT_MS / 1000} seconds`
+        );
 
         definition = module.default;
 
@@ -172,8 +151,8 @@ const runPlugin = async ({ manifest, baseUrl, entryUrl, texts }: LoadedPlugin, a
         stop('it failed to start', error);
     }
 
-    await afterNextFrame();
-    setMark(plugin.id, null);
+    await Promise.race([afterNextFrame(), timeLimit(FRAME_TIME_LIMIT_MS)]);
+    freezeCheck.setMark(plugin.id, null);
 };
 
 /** Loads the plugins named in the config. Nothing in the start of Volt waits for this. */
@@ -187,25 +166,35 @@ export const startPlugins = async (deployBaseUrl: string) => {
 
     if (!ids.length) return;
 
-    const shared = shareModules(publicParts);
-    const loaded = await Promise.all(
-        ids.map((id) =>
-            loadPlugin(id, deployBaseUrl).catch((error) => {
+    const freezeCheck = await openFreezeCheck();
+    const ready = Promise.all([shareModules(publicParts), hotelReady]);
+    const suspects: LoadedPlugin[] = [];
+
+    await Promise.all(
+        ids.map(async (id) => {
+            const plugin = await loadPlugin(id, deployBaseUrl).catch((error) => {
                 console.error(`[plugins] ${id} skipped: ${error?.message ?? error}`);
                 return null;
-            })
-        )
+            });
+
+            if (!plugin) return;
+
+            const state = freezeCheck.classify(id, plugin.manifest.entry);
+
+            if (state === 'off') {
+                console.error(`[plugins] ${id} is off on this device: the page froze or crashed twice while it started. A new version of it starts again.`);
+                return;
+            }
+
+            preloadModule(plugin.entryUrl);
+            await ready;
+
+            if (state === 'suspect') suspects.push(plugin);
+            else await runPlugin(plugin, false, freezeCheck);
+        })
     );
-    const plugins = loaded.filter((plugin) => plugin !== null);
 
-    plugins.forEach((plugin) => preloadModule(plugin.entryUrl));
-    await Promise.all([shared, hotelReady]);
+    suspects.sort((a, b) => a.manifest.id.localeCompare(b.manifest.id));
 
-    const { trusted, suspects } = sortBySuspicion(plugins);
-
-    window.addEventListener('pagehide', () => SetLocalStorage(STARTING_KEY, {}));
-
-    await Promise.all(trusted.map((plugin) => runPlugin(plugin, false)));
-
-    for (const plugin of suspects) await runPlugin(plugin, true);
+    for (const plugin of suspects) await runPlugin(plugin, true, freezeCheck);
 };
