@@ -3740,6 +3740,16 @@ input[type='radio']:active {
     transform: scale(0.97);
 }
 
+/* The home button keeps the 4 px gap to the top of the card that it has in Volt. */
+.volt-room-info__quick-actions {
+    translate: 0 3px;
+}
+
+/* The camera button stays clear of the round corner of the room picture. */
+.volt-room-info__camera {
+    translate: -2px -2px;
+}
+
 /* Buttons, lists and boxes of the room settings: the theme's shapes instead of the pixel skins. */
 @layer volt-theme-force {
     :is(.volt-room-settings, .volt-ros-confirm, .volt-ros-filter) .ros-button,
@@ -3757,9 +3767,9 @@ input[type='radio']:active {
     transition: transform var(--lg-motion) var(--lg-ease);
 }
 
-/* The 32 px tall fit buttons are rounded squares, not ovals. */
-:is(.volt-room-settings, .volt-ros-confirm, .volt-ros-filter) .ros-button.ros-button-fit {
-    border-radius: 12px;
+/* The text pictures have more room below the letters than above, so the labels move down to the middle. */
+:is(.volt-room-settings, .volt-ros-confirm, .volt-ros-filter) .ros-button-label {
+    translate: 0 1px;
 }
 
 :is(.volt-room-settings, .volt-ros-confirm, .volt-ros-filter) .ros-button:hover {
@@ -3810,11 +3820,34 @@ input[type='radio']:active {
     padding-top: 3px;
 }
 
+/* The text of a 20 px field sits on its middle line, and on the line of the label beside it. */
+.volt-room-settings .ros-input.ros-input-20 {
+    padding-bottom: 2px;
+}
+
 /* A label starts 15 px after its check box or radio button; 14 px controls leave a gap before the letters. */
 .volt-room-settings :is(.ros-check, .ros-radio) {
     width: 14px;
     height: 14px;
     min-width: 14px;
+}
+
+/* Volt places the boxes of each tab a little differently. These moves give every box the same gap to its label,
+   and on the Access tab the radio buttons and the check boxes share one column. */
+.volt-room-settings :is(#ros-allow-pets, #ros-allow-food, #ros-mute-pets) {
+    translate: -1px 0;
+}
+
+.volt-room-settings .ros-radio {
+    translate: -3px 0;
+}
+
+.volt-room-settings .ros-at:has(> .ros-radio) + .ros-native {
+    translate: -2px 0;
+}
+
+.volt-room-settings :is(#ros-hide-walls, #ros-door-tile, #ros-idle-sleep, #ros-idle-autokick) {
+    translate: 4px 0;
 }
 
 .volt-room-settings .ros-check {
@@ -3824,6 +3857,43 @@ input[type='radio']:active {
 
 .volt-room-settings .ros-radio:checked {
     background: radial-gradient(circle, #ffffff 0 2.5px, var(--lg-select) 3px);
+}
+
+/* The white card sits in the middle of the window, with the same gap on both sides. The error layer and the wide
+   tabs move with it. */
+.volt-room-settings .ros-viewport {
+    left: 7px;
+}
+
+.volt-room-settings .ros-overlay {
+    left: 13px;
+}
+
+.volt-room-settings .ros-tab.ros-tab-wide {
+    margin-left: 2px;
+}
+
+/* Rows of the rights lists: the light rows and the soft blue selection of the theme. */
+.volt-room-settings .ros-user-row {
+    border-radius: 6px;
+    background: var(--lg-card-soft);
+}
+
+.volt-room-settings .ros-user-row.is-odd {
+    background: var(--lg-card);
+}
+
+.volt-room-settings .ros-user-row.is-selected {
+    background: var(--lg-select-soft);
+}
+
+.volt-room-settings .ros-user-row:hover {
+    background: var(--lg-select-hover);
+}
+
+/* The filter field and its label sit in the middle of their card. */
+.volt-room-settings .ros-search {
+    height: 39px;
 }
 
 .volt-room-settings .ros-viewport {
