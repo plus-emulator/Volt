@@ -37,7 +37,8 @@
 
     /* Glass with blur behind it, and the solid fill that stands in for it. */
     --lg-glass: rgba(246, 247, 251, 0.84);
-    --lg-glass-solid: rgba(244, 245, 249, 0.97);
+    /* Opaque: a nearly solid fill shows sharp ghosts of what lies behind it. */
+    --lg-glass-solid: #f4f5f9;
     --lg-window-fill: var(--lg-glass-solid);
     --lg-blur: none;
     --lg-bar: rgba(250, 251, 253, 0.9);
@@ -900,7 +901,7 @@ input[type='radio']:active {
     content: '';
     position: absolute;
     z-index: -1;
-    inset: -2px -8px -2px 0;
+    inset: -1px -8px -1px 0;
     border-radius: 16px;
     background: var(--lg-top-light), var(--lg-bar);
     box-shadow: var(--lg-edge), var(--lg-shadow-bar);
@@ -948,10 +949,15 @@ input[type='radio']:active {
     filter: none;
 }
 
+/* Tooltips are light like every other surface, and keep a gap to the group below them. */
 [data-toolbar-tooltip]::after {
+    border-color: transparent;
+    border-image: none;
     border-radius: 8px;
-    background: var(--lg-bar-dark);
-    box-shadow: none;
+    background: var(--lg-card) border-box;
+    box-shadow: 0 0 0 1px var(--lg-hairline-strong), 0 4px 10px rgba(16, 22, 40, 0.18);
+    color: var(--lg-text);
+    translate: 0 -5px;
 }
 
 .tb-nav-clip .tb-slot:active .tb-icon {
@@ -965,11 +971,12 @@ input[type='radio']:active {
     }
 }
 
+/* The menu lies over the chat field, so it is opaque. */
 .volt-toolbar-me-popup {
     border: 0;
     border-image: none;
     border-radius: 16px;
-    background: var(--lg-bar);
+    background: var(--lg-glass-solid);
     box-shadow: var(--lg-edge), var(--lg-shadow-bar);
 }
 
@@ -978,13 +985,21 @@ input[type='radio']:active {
     translate: 3px -6px;
 }
 
-.volt-toolbar-me-popup::after {
+/* An open toolbar menu covers the tooltip of its icon; the see-through menu must not show it as a patch. */
+:root:has(.volt-toolbar-me-popup) .tb-nav-clip [data-toolbar-tooltip]::after {
     display: none;
 }
 
+/* The hover fill keeps the same 5 px gap to the top and the bottom of the menu. */
 .volt-toolbar-me-popup .tbme-item {
+    align-self: flex-start;
+    height: 43px;
     border-radius: var(--lg-radius-sm);
     color: var(--lg-text);
+}
+
+.volt-toolbar-me-popup .tbme-item > span:last-of-type {
+    top: 29px;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1053,15 +1068,115 @@ input[type='radio']:active {
     border-image: none;
 }
 
+/* The sticky note is drawn as one small vector, so it stays sharp and inside the round end of the pill. */
 [data-volt-part='chat-field'] .habbicon-chat-trigger {
     border-radius: var(--lg-radius-full);
-    background-position: center;
-    background-size: 26px auto;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M3.5 4.5h19v12.5l-6.5 6.5H3.5z' fill='%23eba65c' stroke='%23a3612a' stroke-linejoin='round'/%3E%3Cpath d='M4 17h18l-6.3 6H4z' fill='%23f5cf55'/%3E%3Cpath d='M16 23.5V17h6.5' fill='%23fff4cc' stroke='%23a3612a' stroke-linejoin='round'/%3E%3Cpath d='M17.5 9.5V3.4a1.9 1.9 0 0 1 3.8 0v7.1a2.9 2.9 0 0 1-5.8 0V5.5' fill='none' stroke='%237d8fa3' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E") center / 26px 26px no-repeat;
     transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+[data-volt-part='chat-field'] .habbicon-chat-trigger::before,
+[data-volt-part='chat-field'] .habbicon-chat-trigger::after {
+    display: none;
+}
+
+/* The help button is the white round help button of the window headers, centred in the 38 px pill. */
+[data-volt-part='chat-field'] .swf-chat-help-button,
+[data-volt-part='chat-field'] .swf-chat-help-button:is(:hover, :active) {
+    top: 9px;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7.6 7.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.7v.4' fill='none' stroke='%233b4150' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='14.6' r='1.1' fill='%233b4150'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    image-rendering: auto;
+}
+
+[data-volt-part='chat-field'] .swf-chat-help-button:hover {
+    background-color: var(--lg-select-hover);
+}
+
+[data-volt-part='chat-field'] .swf-chat-help-button:active {
+    background-color: var(--lg-card-sunken);
+}
+
+/* The arrow and the style icon sit in the middle of the style pill. */
+[data-volt-part='chat-field'] .swf-chat-style-arrow {
+    left: 13px;
+}
+
+[data-volt-part='chat-field'] .swf-chat-style-icon {
+    left: 28px;
 }
 
 [data-volt-part='chat-field'] .habbicon-chat-trigger:active {
     transform: scale(0.94);
+}
+
+/* The chat style menu: the light glass of the menus. The picked style has a blue ring; the text size is a segmented control. */
+.swf-chat-style-menu {
+    padding-bottom: 6px;
+}
+
+.swf-chat-style-menu::before {
+    border: 0;
+    border-image: none;
+    border-radius: 14px;
+    background: var(--lg-top-light), var(--lg-glass-solid);
+    box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+}
+
+.swf-chat-style-option {
+    border-radius: 8px;
+}
+
+.swf-chat-style-option:hover {
+    background: var(--lg-select-hover);
+}
+
+.swf-chat-style-option.is-active,
+.swf-chat-style-option.is-active:hover {
+    border-image: none;
+    background: var(--lg-select-soft);
+}
+
+/* The ring lies above the preview, which fills the whole cell. */
+.swf-chat-style-option.is-active::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 2px var(--lg-select);
+    pointer-events: none;
+}
+
+.swf-chat-font-row {
+    margin: 0;
+    color: var(--lg-text-muted);
+}
+
+.swf-chat-font-row::before {
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: rgba(28, 34, 52, 0.06);
+    opacity: 1;
+}
+
+.swf-chat-font-option {
+    padding: 0;
+    border-radius: var(--lg-radius-full);
+    color: var(--lg-text-muted);
+    text-align: center;
+}
+
+.swf-chat-font-option:hover {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.swf-chat-font-option.is-active,
+.swf-chat-font-option.is-active:hover {
+    border-image: none;
+    background: var(--lg-card);
+    box-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), inset 0 0 0 1px var(--lg-hairline);
+    color: var(--lg-text);
 }
 
 /* ------------------------------------------------------------------ */
@@ -1101,6 +1216,12 @@ input[type='radio']:active {
     border-radius: 14px;
     background: var(--lg-top-light), var(--lg-bar);
     box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+}
+
+/* The two big buttons start and end with the column of small buttons beside them. */
+[data-volt-part='purse'] .volt-purse__col--primary {
+    top: 8px;
+    gap: 5px;
 }
 
 [data-volt-part='purse'] :is(.volt-purse__btn--join, .volt-purse__btn--earnings) {
@@ -1175,6 +1296,11 @@ input[type='radio']:active {
     opacity: 0;
 }
 
+/* The 19 px icon sits in the middle of the 25 px bar. */
+.volt-event-info:not(.is-expanded) .volt-event-info__icon {
+    top: 3px;
+}
+
 .volt-event-info:not(.is-expanded)::after {
     content: '';
     position: absolute;
@@ -1231,7 +1357,7 @@ input[type='radio']:active {
 [data-volt-part='friend-bar'] .friend-bar-add-tab {
     border: 0;
     border-image: none;
-    border-radius: 12px;
+    border-radius: 10px;
     background: var(--lg-card);
     box-shadow: inset 0 0 0 1px var(--lg-hairline);
     transition: transform var(--lg-motion) var(--lg-ease);
@@ -1241,8 +1367,9 @@ input[type='radio']:active {
     transform: scale(0.97);
 }
 
+/* The head sticks out of the tab, but stays inside the toolbar group. */
 [data-volt-part='friend-bar'] .friend-bar-add-tab__icon {
-    top: -6px;
+    top: -3px;
     left: 3px;
 }
 
@@ -1336,7 +1463,7 @@ input[type='radio']:active {
 
 [data-volt-part='room-tools'] .room-tools-collapse-arrow {
     top: calc(50% - 5px);
-    left: 11px;
+    left: 9px;
     width: 7px;
     height: 7px;
     border-bottom: 2px solid rgba(28, 34, 52, 0.5);
@@ -1355,6 +1482,90 @@ input[type='radio']:active {
 
 [data-volt-part='room-tools'] .room-tool-row:hover {
     filter: none;
+}
+
+/* Zoom and room history buttons: white buttons with small dark icons, like the other light controls. */
+@layer volt-theme-force {
+    [data-volt-part='room-tools'] .room-history-controls .volt-icon {
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+        background-size: 12px 12px !important;
+    }
+
+    [data-volt-part='room-tools'] .room-history-controls .room-history-open {
+        background-size: 18px 18px !important;
+    }
+}
+
+[data-volt-part='room-tools'] .room-tools-zoom-button {
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card) center / 10px 10px no-repeat;
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    filter: none;
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+[data-volt-part='room-tools'] .room-tools-zoom-in {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 1.5v7M1.5 5h7' stroke='%233b4150' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+[data-volt-part='room-tools'] .room-tools-zoom-out {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 5h7' stroke='%233b4150' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+[data-volt-part='room-tools'] .room-tools-zoom-button:hover:not(:disabled) {
+    background-color: var(--lg-select-hover);
+    filter: none;
+}
+
+[data-volt-part='room-tools'] .room-tools-zoom-button:active:not(:disabled) {
+    transform: scale(0.9);
+}
+
+[data-volt-part='room-tools'] .room-history-controls .volt-icon {
+    top: 5px;
+    height: 26px;
+    border-radius: 8px;
+    background-color: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+[data-volt-part='room-tools'] .room-history-controls .cursor-pointer:hover {
+    background-color: var(--lg-select-hover);
+    filter: none;
+}
+
+[data-volt-part='room-tools'] .room-history-controls .cursor-pointer:active {
+    transform: scale(0.94);
+}
+
+[data-volt-part='room-tools'] .room-history-controls .room-history-open {
+    left: 42px;
+}
+
+[data-volt-part='room-tools'] .room-history-controls .icon-room-history-back-enabled {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M7.5 2.5 4 6l3.5 3.5' fill='none' stroke='%233b4150' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+[data-volt-part='room-tools'] .room-history-controls .icon-room-history-back-disabled {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M7.5 2.5 4 6l3.5 3.5' fill='none' stroke='%23b4b9c2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+[data-volt-part='room-tools'] .room-history-controls .icon-room-history-next-enabled {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4.5 2.5 8 6 4.5 9.5' fill='none' stroke='%233b4150' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+[data-volt-part='room-tools'] .room-history-controls .icon-room-history-next-disabled {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4.5 2.5 8 6 4.5 9.5' fill='none' stroke='%23b4b9c2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+[data-volt-part='room-tools'] .room-history-controls .icon-room-history-enabled {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M9 2.5 15 5.8v6.4L9 15.5l-6-3.3V5.8z' fill='%23f3d9a4' stroke='%233b4150' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cpath d='M3 5.8 9 9l6-3.2M9 9v6.5' fill='none' stroke='%233b4150' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+[data-volt-part='room-tools'] .room-history-controls .icon-room-history-disabled {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M9 2.5 15 5.8v6.4L9 15.5l-6-3.3V5.8zM3 5.8 9 9l6-3.2M9 9v6.5' fill='none' stroke='%23b4b9c2' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 /* ------------------------------------------------------------------ */
