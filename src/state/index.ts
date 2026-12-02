@@ -15,4 +15,5 @@ export * from './userSettings';
 export * from './useSharedHook';
 export * from './variablesExplorer';
 export * from './voltBubblesHiddenStore';
+export * from './wiredCreatorToolsLinkStore';
 export * from './wiredTransactionLogsStore';

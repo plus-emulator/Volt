@@ -1,8 +1,7 @@
-import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@volt/renderer';
-import { FC, useCallback, useEffect, useRef, useState } from 'react';
+import { FC, useCallback, useEffect, useState } from 'react';
 import { ensureWiredTextsLoaded } from '../../api/wired/loadWiredTexts';
 import { lazyWindow } from '../../common/lazyWindow';
-import { useWiredMenuErrors } from '../../hooks';
+import { useWiredCreatorToolsLinkStore } from '../../state/wiredCreatorToolsLinkStore';
 import { useWiredCreatorToolsUiStore } from './wiredCreatorToolsUiStore';
 
 const LazyWiredCreatorToolsContent = lazyWindow(async () => {
@@ -14,67 +13,38 @@ const LazyWiredCreatorToolsContent = lazyWindow(async () => {
 export const WiredCreatorToolsView: FC<{}> = () => {
     const isVisible = useWiredCreatorToolsUiStore((s) => s.isVisible);
     const setIsVisible = useWiredCreatorToolsUiStore((s) => s.setIsVisible);
+    const pendingLink = useWiredCreatorToolsLinkStore((s) => s.pendingLink);
+    const clearLink = useWiredCreatorToolsLinkStore((s) => s.clearLink);
+    const setIsReady = useWiredCreatorToolsLinkStore((s) => s.setIsReady);
     const [hasMounted, setHasMounted] = useState(false);
-    const [isContentReady, setIsContentReady] = useState(false);
-    const [initialLink, setInitialLink] = useState<string | null>(null);
-    const isContentReadyRef = useRef(false);
-
-    useWiredMenuErrors();
 
     useEffect(() => {
         if (isVisible) setHasMounted(true);
     }, [isVisible]);
 
     useEffect(() => {
-        if (isContentReady) return;
+        if (pendingLink !== null) setHasMounted(true);
+    }, [pendingLink]);
 
-        const handleDeferredLink = (url: string) => {
-            if (isContentReadyRef.current) return;
+    // Without the tools, the job keeps the links again.
+    useEffect(() => () => setIsReady(false), [setIsReady]);
 
-            setInitialLink(url);
-            setHasMounted(true);
-        };
-
-        const toolsTracker: ILinkEventTracker = {
-            eventUrlPrefix: 'wired-tools/',
-            linkReceived: handleDeferredLink
-        };
-        const menuTracker: ILinkEventTracker = {
-            eventUrlPrefix: 'wiredmenu/',
-            linkReceived: handleDeferredLink
-        };
-
-        AddLinkEventTracker(toolsTracker);
-        AddLinkEventTracker(menuTracker);
-
-        return () => {
-            RemoveLinkEventTracker(toolsTracker);
-            RemoveLinkEventTracker(menuTracker);
-        };
-    }, [isContentReady]);
-
-    const handleReady = useCallback(() => {
-        isContentReadyRef.current = true;
-        setIsContentReady(true);
-    }, []);
-
-    const clearInitialLink = useCallback(() => setInitialLink(null), []);
+    const handleReady = useCallback(() => setIsReady(true), [setIsReady]);
 
     const handleChunkError = useCallback(() => {
-        isContentReadyRef.current = false;
-        setIsContentReady(false);
+        setIsReady(false);
         setHasMounted(false);
-        setInitialLink(null);
+        clearLink();
         setIsVisible(false);
-    }, [setIsVisible]);
+    }, [setIsReady, clearLink, setIsVisible]);
 
-    if (!hasMounted) return null;
+    if (!hasMounted && pendingLink === null) return null;
 
     return (
         <LazyWiredCreatorToolsContent
-            initialLink={initialLink}
+            initialLink={pendingLink}
             onChunkError={handleChunkError}
-            onInitialLinkHandled={clearInitialLink}
+            onInitialLinkHandled={clearLink}
             onReady={handleReady}
         />
     );

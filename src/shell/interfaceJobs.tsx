@@ -15,12 +15,14 @@ import { TraxEditorJobs } from '../components/trax-editor/TraxEditorJobs';
 import { UserProfileJobs } from '../components/user-profile/UserProfileJobs';
 import { UserSettingsJobs } from '../components/user-settings/UserSettingsJobs';
 import { VoltbubbleHiddenJobs } from '../components/voltbubblehidden/VoltbubbleHiddenJobs';
+import { WiredCreatorToolsJobs } from '../components/wired-tools/WiredCreatorToolsJobs';
 import { WiredTransactionLogsJobs } from '../components/wired-tools/WiredTransactionLogsJobs';
 
 /** Work that parts do for the whole client: links, data that comes once, and events others need. It runs whatever parts the theme draws. */
 const JOBS: readonly (readonly [name: string, job: FC<{}>])[] = [
     ['toolbar', ToolbarJobs],
     ['room', RoomJobs],
+    ['wired-creator-tools', WiredCreatorToolsJobs],
     ['wired-transaction-logs', WiredTransactionLogsJobs],
     ['navigator', NavigatorJobs],
     ['navigator-windows', NavigatorWindowsJobs],
