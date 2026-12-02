@@ -1002,6 +1002,184 @@ input[type='radio']:active {
 }
 
 /* ------------------------------------------------------------------ */
+/* Notices, bubbles and alerts: the same light glass as the bars       */
+/* ------------------------------------------------------------------ */
+
+/* The notice bubble at the right side (room entry, badges, plugins). Its text is a white text raster, drawn dark. */
+.volt-native-bubble {
+    color: var(--lg-text);
+}
+
+.volt-native-bubble-chrome {
+    border: 0;
+    border-image: none;
+    border-radius: 12px;
+    background: var(--lg-top-light), var(--lg-bar);
+    box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+}
+
+.volt-native-bubble-text canvas {
+    filter: brightness(0.15);
+}
+
+/* Friend online: the dark pill and the dark disc are small pictures. The pill becomes glass; the disc is inverted and
+   turned back to its green, so it is light and keeps the green ring of "online". */
+.volt-friendonline-notification__content {
+    border-radius: 17px;
+    background: var(--lg-top-light), var(--lg-bar);
+    box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+}
+
+.volt-friendonline-notification__left,
+.volt-friendonline-notification__right {
+    opacity: 0;
+}
+
+.volt-friendonline-notification__middle {
+    background-image: none !important;
+}
+
+.volt-friendonline-notification__message {
+    color: var(--lg-text);
+    text-shadow: none;
+}
+
+.volt-friendonline-notification__circle-inner {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+/* Club gift: glass with dark text. The gift button is the main action, a yellow pill. */
+.volt-native-club-gift {
+    color: var(--lg-text);
+}
+
+.volt-native-club-gift-chrome {
+    border: 0;
+    border-image: none;
+    border-radius: 12px;
+    background: var(--lg-top-light), var(--lg-bar);
+    box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+}
+
+.volt-native-club-gift-button,
+.volt-native-club-gift-button:is(:hover, :active) {
+    border-color: transparent;
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-accent) border-box;
+    box-shadow: 0 0 0 1px var(--lg-accent-edge);
+    color: #2a2000;
+}
+
+.volt-native-club-gift-button:hover {
+    background-color: var(--lg-accent-hover);
+}
+
+.volt-native-club-gift-button:active {
+    background-color: var(--lg-accent-pressed);
+    translate: 0 1px;
+}
+
+.volt-native-club-gift-later {
+    color: var(--lg-text-soft);
+}
+
+.volt-native-club-gift-later:hover {
+    color: var(--lg-focus);
+}
+
+/* Collectible opened: the two dark skin borders and the dark header give way to the glass; the rarity button keeps its colour. */
+.volt-collectibles-nft-opening {
+    border-radius: 12px;
+    background: var(--lg-top-light), var(--lg-bar);
+    box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+    color: var(--lg-text);
+}
+
+.volt-collectibles-nft-opening > .volt-collectibles-abs:nth-child(-n + 2),
+.volt-collectibles-nft-opening-header-fill {
+    display: none;
+}
+
+/* The message of the day uses the old dialog frame, drawn from pieces of a dark picture. It gets the light window
+   look: glass, a white card for the messages, a white OK pill and the round red close button. */
+.volt-native-motd {
+    border-radius: var(--lg-radius-frame);
+    background: var(--lg-top-light), var(--lg-glass-solid);
+    box-shadow: var(--lg-edge), var(--lg-shadow-window);
+}
+
+.volt-native-motd > svg,
+.volt-native-motd .volt-native-motd-border > svg,
+.volt-native-motd .friends-dialog-button-skin {
+    display: none;
+}
+
+/* The title bar takes its stripes and its dark title fill from the inline style of the frame tint. */
+.volt-native-motd .friends-dialog-titlebar {
+    background: none !important;
+}
+
+.volt-native-motd .friends-dialog-title {
+    background: transparent !important;
+    color: var(--lg-text) !important;
+}
+
+.volt-native-motd .friends-dialog-close {
+    top: -2px;
+    right: 4px;
+    width: 18px;
+    height: 18px;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-danger) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 1.5l7 7M8.5 1.5l-7 7' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / 8px 8px no-repeat;
+    box-shadow: inset 0 0 0 1px rgba(120, 0, 0, 0.18);
+}
+
+.volt-native-motd .friends-dialog-close:hover {
+    background-color: var(--lg-danger-hover);
+}
+
+.volt-native-motd .volt-native-motd-border {
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-native-motd .volt-native-motd-item {
+    color: var(--lg-text);
+}
+
+.volt-native-motd .friends-dialog-button {
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    color: var(--lg-text);
+}
+
+.volt-native-motd .friends-dialog-button:hover {
+    background: var(--lg-select-hover);
+}
+
+.volt-native-motd .friends-dialog-button:active {
+    background: var(--lg-card-sunken);
+    translate: 0 1px;
+}
+
+/* Popup notices draw a blue title bar of the old frame. The light windows have no coloured title bar. */
+.volt-native-popup-tint {
+    display: none;
+}
+
+.volt-card-shell.volt-card-frame-3.volt-native-confirm.is-danger::after {
+    content: none;
+}
+
+/* The separator above the buttons of an alert is one hairline. */
+.volt-native-alert-separator {
+    background: linear-gradient(var(--lg-hairline-strong) 50%, transparent 50%);
+}
+
+/* ------------------------------------------------------------------ */
 /* Toolbar: two floating groups that hug their items, the toolbar on   */
 /* the left and the friend bar on the right. The items keep their      */
 /* order. Bars that are always on screen have no blur.                 */
