@@ -8571,6 +8571,18 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     box-shadow: inset 0 0 0 1px #2f6982;
 }
 
+/* While ingredients are missing the craft button is faded, as in the standard look. */
+.volt-crafting__craft:disabled::before,
+.volt-crafting__craft:disabled:hover::before {
+    border-color: var(--lg-hairline);
+    background: var(--lg-card-soft);
+    box-shadow: none;
+}
+
+.volt-crafting__craft:disabled .air-skin-button__caption {
+    opacity: 0.38;
+}
+
 /* High score board: the light glass of the windows with a white score list. The cup stays. */
 .volt-high-score {
     color: var(--lg-text);
