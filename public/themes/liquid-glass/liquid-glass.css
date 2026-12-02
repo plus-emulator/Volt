@@ -220,9 +220,13 @@ html[data-lg-blur='off'] {
     text-shadow: none;
 }
 
-/* In the slim header the title box starts at the top of the close button; this puts both on one middle line. */
+/* In the slim header and in alerts the title box starts at the top of the close button; this puts both on one middle line. */
 .theme-primary-slim > [data-volt-part='window-header'] [data-volt-part='window-title'] {
     translate: 0 2px;
+}
+
+.volt-alert > [data-volt-part='window-header'] [data-volt-part='window-title'] {
+    translate: 0 1px;
 }
 
 [data-volt-part='window-close'] {
@@ -2539,6 +2543,7 @@ input[type='radio']:active {
 
 .hfl-title {
     background: transparent;
+    translate: 0 2px;
 }
 
 .hfl-category {
@@ -2561,6 +2566,7 @@ input[type='radio']:active {
 .hfl-section-header,
 .hfl-friend,
 .hfl-request {
+    border-radius: 6px;
     background: var(--lg-card-soft);
 }
 
@@ -2571,6 +2577,7 @@ input[type='radio']:active {
 
 .hfl-search-heading,
 .hfl-search-result {
+    border-radius: 6px;
     background: var(--lg-card-sunken);
 }
 
@@ -2616,6 +2623,19 @@ input[type='radio']:active {
 .hfl-search-form input {
     border: 1px solid var(--lg-hairline-strong);
     border-radius: 8px;
+}
+
+/* The search field has the height of its button, and the icon and caption sit in the middle of the button. */
+.hfl-search-form input {
+    height: 21px;
+}
+
+.hfl-search-form button > i {
+    translate: 5px 0;
+}
+
+.hfl-search-form button > span:not(.hfl-native-button-skin) {
+    translate: 5px 2px;
 }
 
 .hfl-info-text {
@@ -2696,6 +2716,13 @@ input[type='radio']:active {
     .native0-button:active {
         background: var(--lg-card-sunken) !important;
     }
+
+    /* Volt places the caption with a left offset measured for a narrower text; centred over the whole button it sits in the middle. */
+    .native0-button__label > .native0-text__line {
+        left: 0 !important;
+        width: 100% !important;
+        text-align: center !important;
+    }
 }
 
 .native-frame__chrome {
@@ -2755,6 +2782,57 @@ input[type='radio']:active {
 
 .native0-button[data-native-enabled='false'] {
     background: var(--lg-card-soft);
+}
+
+/* Plain boxes (no other class) are drawn with CSS. Inside a clipping wrapper they fit its width; their skin was cut off at the right. */
+.native0-frame [class='native0-box'] {
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.native0-client > div > [class='native0-box'] {
+    max-width: 100%;
+}
+
+.native0-frame [class='native0-box'] > canvas.native-skin,
+.native0-dropmenu > canvas.native-skin {
+    opacity: 0;
+}
+
+.native0-dropmenu {
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card) var(--lg-chevron-down) right 9px center / 10px 10px no-repeat;
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+/* The second header button of a list ran 7 px past the list edge; it ends 3 px before it, like the gap between the buttons. */
+.native0-list .native0-button + .native0-button {
+    max-width: 100px;
+}
+
+/* The resize corner is the small mark of the other windows, inside the round corner. */
+.native0-scaler > canvas.native-skin {
+    opacity: 0;
+}
+
+.native0-scaler::after {
+    content: '';
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid rgba(28, 34, 52, 0.28);
+    border-bottom: 2px solid rgba(28, 34, 52, 0.28);
+    border-bottom-right-radius: 4px;
+}
+
+.native0-frame textarea.native0-input {
+    padding: 2px 5px;
+    border-color: var(--lg-hairline-strong);
+    border-radius: 8px;
+    background: var(--lg-card);
 }
 
 /* ------------------------------------------------------------------ */
