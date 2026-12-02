@@ -4414,15 +4414,15 @@ input[type='radio']:active {
     }
 
     :is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn-premium::before {
-        background: #b265ce !important;
+        background: #9450b3 !important;
     }
 
     :is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn-premium:hover:not(:disabled)::before {
-        background: #bf78d8 !important;
+        background: #9a58b8 !important;
     }
 
     :is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn-premium:active:not(:disabled)::before {
-        background: #9f52bb !important;
+        background: #8446a2 !important;
     }
 }
 
@@ -4448,13 +4448,13 @@ input[type='radio']:active {
     transition: transform var(--lg-motion) var(--lg-ease);
 }
 
-/* The task list scroll bar: the slim grey thumb of the other lists, without a track. */
+/* The task list scroll bar: the 7 px grey thumb of the other lists, without a track. */
 .volt-reward-track .volt-reward-track-scrollbar::before {
     border-image: none;
 }
 
 .volt-reward-track .volt-reward-track-scrollbar-lift::before {
-    inset: 1px 2px;
+    inset: 1px;
     border: 0;
     border-image: none;
     border-radius: var(--lg-radius-full);
@@ -4467,6 +4467,109 @@ input[type='radio']:active {
 
 :is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn:active:not(:disabled) {
     transform: scale(0.97);
+}
+
+/* The inside of the reward track uses the shapes of the theme: the two panels are soft cards, the tasks and levels white
+   rounded cards like the quest cards, the bars light pills with a teal fill like the achievements. */
+@layer volt-theme-force {
+    .volt-reward-track :is(.volt-reward-track-tasks, .volt-reward-track-task-info, .volt-reward-track-task, .volt-reward-track-task-reward, .volt-reward-track-tip, .volt-reward-track-level, .volt-reward-track-points, .volt-reward-track-hint)::before,
+    .volt-reward-track :is(.volt-reward-track-mini-bar, .volt-reward-track-mini-bar-fill, .volt-reward-track-main-bar)::before,
+    .volt-reward-track .volt-reward-track-main-bar-fill {
+        border: 0 !important;
+        border-image: none !important;
+    }
+}
+
+.volt-reward-track :is(.volt-reward-track-tasks, .volt-reward-track-task-info)::before {
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-reward-track :is(.volt-reward-track-task, .volt-reward-track-level, .volt-reward-track-hint, .volt-reward-track-tip, .volt-reward-track-points)::before {
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.volt-reward-track .volt-reward-track-task:hover:not([data-selected="true"])::before {
+    background: var(--lg-select-hover);
+}
+
+.volt-reward-track :is(.volt-reward-track-task[data-selected="true"], .volt-reward-track-level[data-active="true"])::before {
+    background: var(--lg-select-soft);
+    box-shadow: inset 0 0 0 2px var(--lg-select);
+}
+
+.volt-reward-track .volt-reward-track-task-reward::before {
+    border-radius: 8px;
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+/* The title of the levels sits on the rule line, so it gets the fill of its panel. */
+.volt-reward-track .volt-reward-track-levels-title {
+    background: var(--lg-card-soft);
+}
+
+.volt-reward-track .volt-reward-track-levels-rule {
+    background: var(--lg-hairline-strong);
+}
+
+.volt-reward-track :is(.volt-reward-track-mini-bar, .volt-reward-track-main-bar)::before {
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card-sunken);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.volt-reward-track .volt-reward-track-main-bar::before {
+    background: var(--lg-card);
+}
+
+.volt-reward-track .volt-reward-track-mini-bar-fill::before,
+.volt-reward-track .volt-reward-track-main-bar-fill {
+    border-radius: var(--lg-radius-full);
+    background: #00b4c0;
+}
+
+.volt-reward-track .volt-reward-track-mini-bar-fill[data-complete="true"]::before {
+    background: var(--lg-on);
+}
+
+.volt-reward-track :is(.volt-reward-track-mini-bar-gloss, .volt-reward-track-main-bar-gloss) {
+    display: none;
+}
+
+/* This title is live text, the titles of the other windows are text pictures. It gets their size, weight and colour. */
+@layer volt-theme-force {
+    .volt-reward-track > [data-volt-part='window-header'] [data-volt-part='window-title'] {
+        font-size: 12px !important;
+        letter-spacing: 0 !important;
+        color: #272727 !important;
+    }
+}
+
+.volt-reward-track > [data-volt-part='window-header'] [data-volt-part='window-title'] {
+    translate: 0 -1px;
+}
+
+/* The part of the main bar that shows the fill is cut round, so the fill ends in a round end too. */
+.volt-reward-track .volt-reward-track-main-bar-progress {
+    border-radius: var(--lg-radius-full);
+}
+
+/* A level that is not reached yet: a white knob with a hairline, in place of the black outlined one. */
+.volt-reward-track .volt-reward-track-indicator img[src*='not-available'] {
+    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='7.5' fill='%23fff' stroke='%231c2234' stroke-opacity='.35'/%3E%3C/svg%3E");
+}
+
+/* Buttons are 28 px pills; the first filter tab has its label on the line of the other two. */
+:is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn::before {
+    inset: 1px 0;
+}
+
+.volt-reward-track .volt-reward-track-filter:nth-child(1) {
+    padding: 6px 7px;
 }
 
 /* ------------------------------------------------------------------ */
