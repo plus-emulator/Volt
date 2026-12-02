@@ -1,4 +1,4 @@
-import { CSSProperties, FC, ReactNode, Suspense, useLayoutEffect, useMemo, useState } from 'react';
+import { CSSProperties, FC, ReactNode, Suspense, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import type { ScreenPlace } from '../../packages/plugin-sdk';
 import { ContextMenuListItemView } from '../components/room/widgets/context-menu/ContextMenuListItemView';
@@ -129,8 +129,11 @@ export const PluginMeMenuItemsView: FC<{ onClose: () => void }> = ({ onClose }) 
  * Shows a menu only when no `menu.open` hook cancelled it. Without hooks it shows the menu at once.
  * `of` names the menus it guards: the menu of an avatar, or the furni panel.
  */
-export const PluginMenuGate: FC<{ info: unknown; of: 'avatar' | 'furni'; children: ReactNode }> = ({ info, of, children }) => {
+export const PluginMenuGate: FC<{ info: unknown; of: 'avatar' | 'furni'; onCancel?: () => void; children: ReactNode }> = ({ info, of, onCancel, children }) => {
     const [answer, setAnswer] = useState<{ info: unknown; show: boolean } | null>(null);
+    const cancel = useRef(onCancel);
+
+    cancel.current = onCancel;
     const menu = useMemo(() => describeMenu(info), [info]);
     const isHooked = !!menu && (menu.menu === 'furni') === (of === 'furni') && hasHooks('menu.open');
 
@@ -139,7 +142,14 @@ export const PluginMenuGate: FC<{ info: unknown; of: 'avatar' | 'furni'; childre
 
         let isCurrent = true;
 
-        beforeMenuOpens(menu, (show) => isCurrent && setAnswer({ info, show }));
+        beforeMenuOpens(menu, (show) => {
+            if (!isCurrent) return;
+
+            setAnswer({ info, show });
+
+            // The owner of the menu holds its open state, so it hears that the menu never opened.
+            if (!show) cancel.current?.();
+        });
 
         return () => {
             isCurrent = false;

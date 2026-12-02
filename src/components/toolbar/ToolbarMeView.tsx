@@ -13,7 +13,7 @@ type ToolbarMeViewProps = PropsWithChildren<{
 }>;
 
 export const ToolbarMeView: FC<ToolbarMeViewProps> = (props) => (
-    <PluginMenuGate info="me" of="avatar">
+    <PluginMenuGate info="me" of="avatar" onCancel={() => props.setMeExpanded(false)}>
         <ToolbarMeMenuView {...props} />
     </PluginMenuGate>
 );
