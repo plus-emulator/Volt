@@ -5,13 +5,11 @@ import { localizeWithFallback, NotificationBubbleType, Permission } from '../api
 import { NativeConfirmView } from '../components/notification-center/views/native/NativeConfirmView';
 import { NativeSimpleAlertView } from '../components/notification-center/views/native/NativeSimpleAlertView';
 import { useHasPermission, useNotificationActions } from '../hooks';
-import { hotelReady, markHotelReady, PluginDialog, PluginWindow, setPluginWindowOpen, sortToolbarItems, usePluginParts } from './pluginParts';
+import { hotelReady, markHotelReady, PLUGIN_STATUS_LINK, PluginDialog, PluginWindow, setPluginWindowOpen, sortToolbarItems, usePluginParts } from './pluginParts';
 import { getPlugin, reportPluginError } from './pluginRuntime';
 import { PluginStatusView } from './PluginStatusView';
 import { PluginStatusEntry, usePluginStatus } from './pluginStatus';
 import { PluginScopeContext, publicParts } from './publicParts';
-
-export const PLUGIN_STATUS_LINK = 'volt/plugin-status';
 
 const { Window, Text, LoadingSpinner } = publicParts;
 

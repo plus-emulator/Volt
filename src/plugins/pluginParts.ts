@@ -1,6 +1,9 @@
 import { ComponentType } from 'react';
 import { createVoltStore } from '../state/createVoltStore';
 
+/** The link that opens the plugin status window for staff. */
+export const PLUGIN_STATUS_LINK = 'volt/plugin-status';
+
 export interface PluginWindow {
     pluginId: string;
     component: ComponentType;

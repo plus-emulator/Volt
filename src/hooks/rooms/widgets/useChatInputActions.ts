@@ -17,6 +17,7 @@ import {
 import { useCallback } from 'react';
 import { HasPermission, Permission } from '../../../api/permissions';
 import { CanOpenUserChooser, ChatMessageTypeEnum, GetClubMemberLevel, GetConfigurationValue, LocalizeText, SendMessageComposer } from '../../../api';
+import { PLUGIN_STATUS_LINK } from '../../../plugins/pluginParts';
 import { useNotification } from '../../notification';
 import { useWiredToolsActions } from '../../wired-tools/useWiredToolsActions';
 import { useRoom } from '../useRoom';
@@ -263,7 +264,7 @@ export const useChatInputActions = () => {
                     case ':clientplugins':
                         if (!HasPermission(Permission.ModerationTool)) break;
 
-                        CreateLinkEvent('volt/plugin-status');
+                        CreateLinkEvent(PLUGIN_STATUS_LINK);
                         return null;
                     case ':settings':
                         if (roomSession && (roomSession.isRoomOwner || HasPermission(Permission.RoomOwnerAny))) {
