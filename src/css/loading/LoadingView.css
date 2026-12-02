@@ -137,3 +137,17 @@
     color: #7ecaee;
     font-size: 16px;
 }
+
+.classic-loading-screen__safe-start {
+    position: absolute;
+    bottom: 56px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #7ecaee;
+    font-size: 14px;
+    text-decoration: underline;
+    cursor: pointer;
+}

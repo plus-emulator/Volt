@@ -1,6 +1,8 @@
+import { GetConfiguration } from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
 import splashBackground from '@/assets/images/loading/splash_bg.png';
 import splashTop from '@/assets/images/loading/splash_top.png';
+import { isSafeMode, startWithoutPlugins } from '../../plugins/loading';
 
 // Classic JS client loading screen (75_classic-js HabboAirLauncher: eSe + JRe).
 
@@ -29,6 +31,19 @@ const BAR_TICK_MS = 750;
 // The loading screen opens once the bootstrap is done, so real progress fills the last 40%.
 const BOOTSTRAP_PROGRESS = 0.6;
 
+/** The loading screen offers a start without plugins when the start takes longer than this. */
+const SAFE_START_DELAY_MS = 15_000;
+
+const hasPluginsOrTheme = () => {
+    try {
+        const plugins = GetConfiguration().getValue<unknown>('plugins.enabled', []);
+
+        return (Array.isArray(plugins) && plugins.length > 0) || !!GetConfiguration().getValue<unknown>('theme.active', '');
+    } catch {
+        return false;
+    }
+};
+
 const randomBetween = (min: number, max: number) => Math.floor(Math.random() * (max - min + 1)) + min;
 
 interface LoadingViewProps {
@@ -44,6 +59,16 @@ export const LoadingView: FC<LoadingViewProps> = (props) => {
     const [firstMessageIndex] = useState(() => randomBetween(0, REVOLVING_MESSAGES.length - 1));
     const [messageIndex, setMessageIndex] = useState(firstMessageIndex);
     const [barProgress, setBarProgress] = useState<number | null>(null);
+    const [canStartSafe] = useState(() => !isSafeMode() && hasPluginsOrTheme());
+    const [isSlow, setIsSlow] = useState(false);
+
+    useEffect(() => {
+        if (!canStartSafe) return;
+
+        const timer = window.setTimeout(() => setIsSlow(true), SAFE_START_DELAY_MS);
+
+        return () => window.clearTimeout(timer);
+    }, [canStartSafe]);
 
     useEffect(() => {
         if (isError) return;
@@ -101,6 +126,11 @@ export const LoadingView: FC<LoadingViewProps> = (props) => {
             </div>
             {!isError && <div className="classic-loading-screen__percent">{percent}%</div>}
             {isError && <div className="classic-loading-screen__error">{message}</div>}
+            {canStartSafe && (isError || isSlow) && (
+                <button type="button" className="classic-loading-screen__safe-start" onClick={startWithoutPlugins}>
+                    Start without plugins
+                </button>
+            )}
             {isError && backToHotelUrl && (
                 <a className="classic-loading-screen__back" href={backToHotelUrl}>Back to Hotel</a>
             )}
