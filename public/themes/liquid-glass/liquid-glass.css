@@ -3408,15 +3408,52 @@ input[type='radio']:active {
         background: var(--lg-danger-pressed) !important;
     }
 
-    .native0-button:hover {
+    /* The title and the close button have the size and the place they have in the other windows. */
+    .native0-close {
+        top: -1px !important;
+        right: 2px !important;
+        left: auto !important;
+        width: 20px !important;
+        height: 20px !important;
+    }
+
+    .native0-header__caption {
+        top: -3px !important;
+        height: 20px !important;
+    }
+
+    .native0-header__caption .native0-text__line {
+        font: 700 13px/20px var(--lg-font) !important;
+        letter-spacing: -0.01em !important;
+    }
+
+    .native0-button:hover::before {
         background: var(--lg-select-hover) !important;
     }
 
-    .native0-button:active {
+    .native0-button:active::before {
         background: var(--lg-card-sunken) !important;
     }
 
+    /* The blue column behind the chatlog scroll bar. */
+    .native0-frame [class='native0-box'][style*='rgb(65, 132, 176)'] {
+        display: none !important;
+    }
+
+    .native0-frame .native0-text[style*='color: rgb(128, 128, 128)'] {
+        color: var(--lg-text-muted) !important;
+    }
+
+    /* The zebra rows of the user info use the pale blue of the chatlog. */
+    .native0-frame [style*='rgb(162, 214, 234)'] {
+        background-color: #c3ecfa !important;
+    }
+
     /* Volt places the caption with a left offset measured for a narrower text; centred over the whole button it sits in the middle. */
+    .native0-button__label {
+        width: 100% !important;
+    }
+
     .native0-button__label > .native0-text__line {
         left: 0 !important;
         width: 100% !important;
@@ -3473,14 +3510,121 @@ input[type='radio']:active {
     transform: rotate(-45deg);
 }
 
+/* The pill is 1 px shorter at the top and the bottom than its box, so stacked buttons keep a gap. */
 .native0-button {
+    background: none;
+}
+
+.native0-button::before {
+    content: '';
+    position: absolute;
+    inset: 1px 0;
     border-radius: var(--lg-radius-full);
     background: var(--lg-card);
     box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
 }
 
-.native0-button[data-native-enabled='false'] {
+.native0-button[data-native-enabled='false']::before {
     background: var(--lg-card-soft);
+}
+
+/* A check box keeps only the inside of its drawing, where the tick is; the box is drawn here. */
+.native0-checkbox::before {
+    content: '';
+    position: absolute;
+    inset: 0 1px 1px 0;
+    border-radius: 4px;
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.native0-checkbox > canvas.native-skin {
+    clip-path: inset(3px);
+}
+
+.native0-checkbox[data-native-enabled='false'] {
+    opacity: 0.5;
+}
+
+/* A tab keeps only the inside of its drawing (white when selected, grey when not) as a pill. */
+.native0-tab > canvas.native-skin {
+    clip-path: inset(3px 3px 4px round var(--lg-radius-full));
+}
+
+.native0-tab::after {
+    content: '';
+    position: absolute;
+    inset: 3px 3px 4px;
+    border-radius: var(--lg-radius-full);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    pointer-events: none;
+}
+
+.native0-tab__label {
+    color: var(--lg-text);
+}
+
+/* The event box of the room tool is always empty. */
+.native0-frame[aria-label='Room Info'] [class='native0-box']:not(:has(> :not(canvas))) {
+    visibility: hidden;
+}
+
+/* The scroll bar: a slim thumb and two small arrows, like the scroll bars of the other windows. */
+.native0-scrollbar canvas.native-skin {
+    opacity: 0;
+}
+
+.native0-scrollbar > .native0-scrollbar__part:is(:nth-child(2), :nth-child(4)) {
+    border-radius: 6px;
+    background: var(--lg-chevron-up) center / 10px 10px no-repeat;
+}
+
+.native0-scrollbar > .native0-scrollbar__part:nth-child(4) {
+    background-image: var(--lg-chevron-down);
+}
+
+.native0-scrollbar > .native0-scrollbar__part:is(:nth-child(2), :nth-child(4)):hover {
+    background-color: rgba(28, 34, 52, 0.07);
+}
+
+.native0-scrollbar > .native0-scrollbar__part:is(:nth-child(2), :nth-child(4)):active {
+    background-color: rgba(28, 34, 52, 0.14);
+}
+
+.native0-scrollbar__part > .native0-scrollbar__part::before {
+    content: '';
+    position: absolute;
+    inset: 1px 5px;
+    border-radius: var(--lg-radius-full);
+    background: rgba(28, 34, 52, 0.28);
+}
+
+.native0-scrollbar__part > .native0-scrollbar__part:hover::before {
+    background: rgba(28, 34, 52, 0.42);
+}
+
+.native0-scrollbar__part > .native0-scrollbar__part:active::before {
+    background: rgba(28, 34, 52, 0.55);
+}
+
+/* The user info table is 2 px taller than its window; the window grows so the table keeps the inner margin at the bottom. */
+.native0-frame[aria-label='User Info'] {
+    height: 233px !important;
+}
+
+/* The chatlog: the rows reach the scroll bar, and the header row of a room is a light bar with dark text. */
+.native0-frame:has([style*='rgb(65, 132, 176)']) .native0-list > div > canvas.native0-rows {
+    width: 100%;
+}
+
+.native0-list > div > div:has(> .native0-button) {
+    background: var(--lg-card-sunken);
+    box-shadow: 0 1px 0 var(--lg-card-sunken);
+}
+
+.native0-list > div > div:has(> .native0-button) > div:first-child canvas {
+    mix-blend-mode: multiply;
+    filter: grayscale(1) invert(1) brightness(2.2);
 }
 
 /* Plain boxes (no other class) are drawn with CSS. Inside a clipping wrapper they fit its width; their skin was cut off at the right. */
