@@ -18,6 +18,7 @@ export * from './helpWindowStore';
 export * from './inventoryWindowStore';
 export * from './modToolsPanelStore';
 export * from './perkAllowancesStore';
+export * from './questsWindowStore';
 export * from './recyclerStore';
 export * from './traxEditorWindowStore';
 export * from './userProfileStore';

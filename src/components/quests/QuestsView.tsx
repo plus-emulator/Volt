@@ -1,16 +1,14 @@
 import {
-    AddLinkEventTracker,
     CreateLinkEvent,
     GetSessionDataManager,
-    ILinkEventTracker,
-    QuestMessageData,
-    RemoveLinkEventTracker
+    QuestMessageData
 } from '@volt/renderer';
 import { FC, useCallback, useEffect, useState } from 'react';
 import { IsTouchLayout, localizeWithFallback, useVoltLayout } from '../../api';
 import { ClassicScrollAreaView, VoltCardHeaderView, VoltCardView } from '../../common';
 import { NativeText } from '../../common/native-text/NativeText';
 import { useQuests } from '../../hooks';
+import { useQuestsWindowStore } from '../../state';
 import { AchievementText } from '../achievements/AchievementText';
 import { useAirScrollInput } from '../achievements/useAirScrollInput';
 import { GetHcButton } from './GetHcButton';
@@ -37,74 +35,19 @@ const FrameTitle: FC<{ text: string }> = ({ text }) => (
  */
 export const QuestsView: FC<{}> = () => {
     const isTouch = IsTouchLayout(useVoltLayout());
-    const [isVisible, setIsVisible] = useState(false);
+    const isVisible = useQuestsWindowStore((state) => state.isVisible);
+    const setIsVisible = useQuestsWindowStore((state) => state.setVisible);
     const [position, setPosition] = useState<{ x: number; y: number }>(null);
-    const [detailsQuest, setDetailsQuest] = useState<QuestMessageData>(null);
+    const detailsQuest = useQuestsWindowStore((state) => state.detailsQuest);
+    const setDetailsQuest = useQuestsWindowStore((state) => state.setDetailsQuest);
     const [detailsPosition, setDetailsPosition] = useState<{ x: number; y: number }>(null);
     const [detailsBlockHeight, setDetailsBlockHeight] = useState(114);
     const [listViewport, setListViewport] = useState<HTMLDivElement>(null);
-    const { quests = [], openRequests = 0, trackedQuest = null, requestQuests = null, acceptQuest = null, rejectQuest = null } = useQuests();
+    const { quests = [], acceptQuest = null, rejectQuest = null } = useQuests();
 
     useAirScrollInput(listViewport, { wheelStep: LIST_WHEEL_STEP, arrowStep: LIST_ARROW_STEP });
 
     const hasClub = GetSessionDataManager().clubLevel > 0;
-
-    const show = useCallback(() => {
-        setIsVisible(true);
-        requestQuests && requestQuests();
-    }, [requestQuests]);
-
-    useEffect(() => {
-        const linkTracker: ILinkEventTracker = {
-            linkReceived: (url: string) => {
-                const parts = url.split('/');
-
-                if (parts.length < 2) return;
-
-                switch (parts[1]) {
-                    case 'show':
-                        show();
-                        return;
-                    case 'hide':
-                        setIsVisible(false);
-                        return;
-                    case 'toggle':
-                        setIsVisible((prevValue) => {
-                            if (!prevValue) requestQuests && requestQuests();
-
-                            return !prevValue;
-                        });
-                        return;
-                    case 'details':
-                        // The tracker's Details link toggles the window: a second click hides it.
-                        setDetailsQuest((prevValue) => (prevValue ? null : trackedQuest));
-                        return;
-                }
-            },
-            eventUrlPrefix: 'quests/'
-        };
-
-        const engineTracker: ILinkEventTracker = {
-            linkReceived: (url: string) => {
-                const parts = url.split('/');
-
-                if (parts.length >= 2 && parts[1] === 'quests') show();
-            },
-            eventUrlPrefix: 'questengine/'
-        };
-
-        AddLinkEventTracker(linkTracker);
-        AddLinkEventTracker(engineTracker);
-
-        return () => {
-            RemoveLinkEventTracker(linkTracker);
-            RemoveLinkEventTracker(engineTracker);
-        };
-    }, [show, requestQuests, trackedQuest]);
-
-    useEffect(() => {
-        if (openRequests > 0) setIsVisible(true);
-    }, [openRequests]);
 
     useEffect(() => {
         if (isVisible && !position) setPosition(centered(WINDOW_WIDTH, WINDOW_HEIGHT));
@@ -113,14 +56,6 @@ export const QuestsView: FC<{}> = () => {
     useEffect(() => {
         if (detailsQuest && !detailsPosition) setDetailsPosition(centered(DETAILS_WIDTH, DETAILS_HEIGHT));
     }, [detailsQuest, detailsPosition]);
-
-    useEffect(() => {
-        if (!detailsQuest) return;
-
-        const current = quests.find((quest) => quest.id === detailsQuest.id);
-
-        if (current && current !== detailsQuest) setDetailsQuest(current);
-    }, [quests, detailsQuest]);
 
     /** List entry: the official list sends the accept and stays open. */
     const onAccept = useCallback((quest: QuestMessageData) => acceptQuest && acceptQuest(quest.id), [acceptQuest]);
@@ -132,7 +67,7 @@ export const QuestsView: FC<{}> = () => {
             setDetailsQuest(null);
             setIsVisible(false);
         },
-        [acceptQuest]
+        [acceptQuest, setDetailsQuest, setIsVisible]
     );
 
     /** Cancelling only sends the reject; neither window closes until the server answers. */
