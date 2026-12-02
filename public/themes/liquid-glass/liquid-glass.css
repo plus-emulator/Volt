@@ -5207,6 +5207,8 @@ html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-touch-title :is(st
 /* bars. The touch sizes and places stay; no blur.                     */
 /* ------------------------------------------------------------------ */
 
+/* These parts keep their transparent touch borders, and an inset edge would show inside them, so they only have
+   the outer hairline. */
 html[data-volt-touch='on'] :is(
     .volt-room-chip,
     .volt-room-chip-menu,
@@ -5220,12 +5222,14 @@ html[data-volt-touch='on'] :is(
     border-image: none;
     border-radius: 16px;
     background: var(--lg-top-light), var(--lg-bar);
-    box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+    background-origin: border-box;
+    box-shadow: var(--lg-shadow-bar);
     color: var(--lg-text);
 }
 
 html[data-volt-touch='on'] .volt-room-chip-menu {
     background: var(--lg-top-light), var(--lg-glass-solid);
+    background-origin: border-box;
 }
 
 html[data-volt-touch='on'] .volt-purse-compact {
@@ -5334,6 +5338,21 @@ html[data-volt-touch='on'] .volt-room-touch-btn {
 
 html[data-volt-touch='on'] .volt-room-touch-btn:active:not(:disabled) {
     background-color: var(--lg-select-soft);
+}
+
+/* The notice bubbles under the purse. Their texts are white text rasters, so they are drawn dark. */
+html[data-volt-touch='on'] .volt-native-bubble-chrome {
+    border-color: transparent;
+    border-image: none;
+    border-radius: 12px;
+    background: var(--lg-top-light), var(--lg-bar);
+    background-clip: border-box;
+    background-origin: border-box;
+    box-shadow: var(--lg-shadow-bar);
+}
+
+html[data-volt-touch='on'] .volt-native-bubble-text canvas {
+    filter: brightness(0.15);
 }
 
 /* The walk stick: a see-through light disc with a white knob. */
@@ -5449,6 +5468,11 @@ html[data-volt-touch='on'] .volt-touch-chat-slot {
         border: 8px solid transparent !important;
         background-clip: padding-box !important;
     }
+
+    /* The phone catalogue moves its close button 6 px in; the circle stays where it is in the other windows. */
+    html[data-volt-device='phone'] .draggable-window .volt-card-shell.volt-card-frame-3.volt-catalog-window > .volt-card-header-shell .volt-card-close-button {
+        right: 0 !important;
+    }
 }
 
 html[data-volt-touch='on'] .volt-avatar-editor .volt-avatar-editor-title {
@@ -5463,6 +5487,13 @@ html[data-volt-touch='on'] .volt-avatar-editor .volt-avatar-editor-title {
 html[data-volt-touch='on'] .volt-avatar-editor .volt-avatar-editor-main {
     border-top-color: var(--lg-hairline);
     background: var(--lg-card);
+}
+
+/* In phone portrait and on tablets the tab pills would hang over the top edge of the white card, so the band above
+   it is taller. */
+html:is([data-volt-layout='phone-portrait'], [data-volt-device='tablet']) .volt-avatar-editor .volt-avatar-editor-nameplate {
+    height: 101px;
+    min-height: 101px;
 }
 
 html[data-volt-touch='on'] .volt-avatar-editor .avatar-editor-palette-color {
@@ -5495,6 +5526,7 @@ html[data-volt-touch='on'] .volt-avatar-editor .avatar-editor-palette-item.is-se
 /* ------------------------------------------------------------------ */
 
 :root {
+    --lg-close-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='m9.5 9.5 9 9m0-9-9 9' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
     --lg-magnifier: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='6.8' cy='6.8' r='4.6' fill='none' stroke='%236b7280' stroke-width='1.8'/%3E%3Cpath d='m10.3 10.3 3.6 3.6' stroke='%236b7280' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
@@ -5678,7 +5710,7 @@ html[data-volt-touch='on'] .volt-friends-touch .vft-close::before {
     width: 28px;
     height: 28px;
     border-radius: var(--lg-radius-full);
-    background: var(--lg-danger) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='m9.5 9.5 9 9m0-9-9 9' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / 28px 28px no-repeat;
+    background: var(--lg-danger) var(--lg-close-cross) center / 28px 28px no-repeat;
     box-shadow: inset 0 0 0 1px rgba(120, 0, 0, 0.18);
     transition: scale var(--lg-motion) var(--lg-ease);
 }
@@ -5790,6 +5822,151 @@ html[data-volt-touch='on'] .volt-friends-touch .vft-button {
 html[data-volt-touch='on'] .volt-friends-touch .vft-button:active:not(:disabled) {
     background: var(--lg-card-sunken);
     transform: scale(0.97);
+}
+
+/* ------------------------------------------------------------------ */
+/* Touch layout: the info sheet of users and furni and the placement   */
+/* bar: light glass, white cards and pill buttons.                     */
+/* ------------------------------------------------------------------ */
+
+html[data-volt-touch='on'] .volt-touch-infosheet {
+    border-image: none;
+    border-radius: 16px 16px 0 0;
+    background: var(--lg-top-light), var(--lg-glass-solid);
+    box-shadow: var(--lg-edge), var(--lg-shadow-window);
+    color: var(--lg-text);
+    image-rendering: auto;
+}
+
+html[data-volt-device='tablet'] .volt-touch-infosheet {
+    border-radius: var(--lg-radius-window);
+}
+
+html[data-volt-layout='phone-landscape'] .volt-touch-infosheet {
+    border-radius: var(--lg-radius-window) 0 0 var(--lg-radius-window);
+}
+
+html[data-volt-touch='on'] .volt-touch-infosheet::before {
+    background: rgba(28, 34, 52, 0.22);
+}
+
+html[data-volt-touch='on'] .volt-touch-infosheet__title {
+    color: var(--lg-text);
+}
+
+html[data-volt-touch='on'] .volt-touch-infosheet__close {
+    background: none;
+}
+
+html[data-volt-touch='on'] .volt-touch-infosheet__close::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-danger) var(--lg-close-cross) center / 28px 28px no-repeat;
+    box-shadow: inset 0 0 0 1px rgba(120, 0, 0, 0.18);
+    transition: scale var(--lg-motion) var(--lg-ease);
+}
+
+html[data-volt-touch='on'] .volt-touch-infosheet__close:active::before {
+    background-color: var(--lg-danger-pressed);
+    scale: 0.9;
+}
+
+html[data-volt-touch='on'] .volt-touch-infosheet__body {
+    background: transparent;
+}
+
+html[data-volt-touch='on'] :is(.volt-touch-infosheet__figure, .volt-touch-infosheet__preview, .volt-touch-infosheet__motto, .volt-touch-infosheet__badge, .volt-touch-infosheet__details) {
+    border-image: none;
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+html[data-volt-touch='on'] :is(.volt-touch-infosheet__figure, .volt-touch-infosheet__details) {
+    background: var(--lg-card-sunken);
+}
+
+html[data-volt-touch='on'] .volt-touch-infosheet__badge {
+    border-radius: var(--lg-radius-sm);
+}
+
+html[data-volt-touch='on'] .volt-touch-infosheet__details,
+html[data-volt-touch='on'] .volt-touch-infosheet__details :is(span, div, p, a, b, strong, label) {
+    color: var(--lg-text-soft);
+}
+
+html[data-volt-touch='on'] :is(.volt-touch-infosheet__description, .volt-touch-infosheet__motto) {
+    color: var(--lg-text-soft);
+}
+
+html[data-volt-touch='on'] :is(.volt-touch-infosheet__meta, .volt-touch-infosheet__motto.is-placeholder) {
+    color: var(--lg-text-muted);
+}
+
+html[data-volt-touch='on'] .volt-touch-infosheet__meta b {
+    color: var(--lg-text);
+}
+
+html[data-volt-touch='on'] .volt-touch-infosheet__motto-input {
+    border-color: var(--lg-hairline-strong);
+    border-radius: var(--lg-radius-sm);
+    color: var(--lg-text);
+}
+
+html[data-volt-touch='on'] .volt-touch-black-button,
+html[data-volt-touch='on'] .volt-touch-infosheet .volt-touch-black-button {
+    border-width: 0;
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    color: var(--lg-text);
+    font-family: var(--lg-font);
+    image-rendering: auto;
+}
+
+html[data-volt-touch='on'] .volt-touch-black-button:active {
+    background: var(--lg-card-sunken);
+}
+
+html[data-volt-touch='on'] .volt-touch-placement__hint {
+    border-image: none;
+    border-radius: 14px;
+    background: var(--lg-top-light), var(--lg-bar);
+    box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+    color: var(--lg-text);
+}
+
+html[data-volt-touch='on'] .volt-touch-placement__bar {
+    border-top-color: var(--lg-hairline-strong);
+    background: var(--lg-bar);
+}
+
+html[data-volt-device='tablet'] .volt-touch-placement__bar {
+    border: 0;
+    border-radius: 16px;
+    box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+}
+
+html[data-volt-touch='on'] .volt-touch-placement__place {
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-accent);
+    box-shadow: inset 0 0 0 1px var(--lg-accent-edge);
+    color: var(--lg-text);
+    image-rendering: auto;
+}
+
+html[data-volt-touch='on'] .volt-touch-placement__place:active {
+    background: var(--lg-accent-pressed);
+}
+
+html[data-volt-touch='on'] .volt-touch-placement__place:disabled {
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+    color: var(--lg-text-muted);
 }
 
 /* ------------------------------------------------------------------ */
