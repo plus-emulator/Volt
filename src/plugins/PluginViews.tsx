@@ -6,7 +6,10 @@ import { NativeConfirmView } from '../components/notification-center/views/nativ
 import { NativeSimpleAlertView } from '../components/notification-center/views/native/NativeSimpleAlertView';
 import { useHasPermission, useNotificationActions } from '../hooks';
 import { hotelReady, markHotelReady, PLUGIN_STATUS_LINK, PluginDialog, PluginWindow, setPluginWindowOpen, sortToolbarItems, usePluginParts } from './pluginParts';
+import { escapeHtml } from './pluginExtensions';
 import { getPlugin, reportPluginError } from './pluginRuntime';
+import { PluginSettingsWindowsView } from './PluginSlots';
+import { PluginStateHost } from './PluginStateHost';
 import { PluginStatusView } from './PluginStatusView';
 import { PluginStatusEntry, ServerLink, usePluginStatus } from './pluginStatus';
 import { PluginScopeContext, publicParts } from './publicParts';
@@ -42,9 +45,6 @@ const PluginWindowView: FC<{ windowId: string; window: PluginWindow }> = ({ wind
         </PluginScopeContext>
     );
 };
-
-/** A message from a plugin is plain text, never HTML. */
-const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`);
 
 const PromptField: FC<{ dialog: PluginDialog; value: string; onChange: (value: string) => void }> = ({ dialog, value, onChange }) => {
     const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
@@ -139,6 +139,7 @@ export const PluginWindowsView: FC<{}> = () => {
     const dialogs = usePluginParts((state) => state.dialogs);
     const isStatusOpen = usePluginParts((state) => state.isStatusOpen);
     const isStaff = useHasPermission(Permission.ModerationTool);
+    const hasPlugins = usePluginStatus((state) => Object.keys(state.plugins).length > 0);
 
     useEffect(() => markHotelReady(), []);
 
@@ -159,7 +160,13 @@ export const PluginWindowsView: FC<{}> = () => {
 
     return (
         <>
+            {hasPlugins && (
+                <Suspense fallback={null}>
+                    <PluginStateHost />
+                </Suspense>
+            )}
             {Object.entries(windows).map(([windowId, window]) => window.isOpen && <PluginWindowView key={windowId} windowId={windowId} window={window} />)}
+            <PluginSettingsWindowsView />
             {dialogs.map((dialog) => (
                 <PluginDialogView key={dialog.key} dialog={dialog} />
             ))}

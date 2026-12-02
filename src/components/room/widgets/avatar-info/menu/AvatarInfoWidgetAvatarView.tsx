@@ -31,6 +31,7 @@ import { useFriends, useHasPermission, useHelp, useIsUserIgnored, useMessageEven
 import { ContextMenuHeaderView } from '../../context-menu/ContextMenuHeaderView';
 import { ContextMenuListItemView } from '../../context-menu/ContextMenuListItemView';
 import { ContextMenuView } from '../../context-menu/ContextMenuView';
+import { PluginMenuItemsView } from '../../../../../plugins/PluginSlots';
 import { useWiredContextMenuItems, WiredContextMenuItemsView } from './WiredContextMenuItemsView';
 
 interface AvatarInfoWidgetAvatarViewProps {
@@ -285,6 +286,7 @@ export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (
                 {mode === MODE_NORMAL && (
                     <>
                         <WiredContextMenuItemsView items={wiredMenu.items} onClick={wiredMenu.click} onClose={onClose} />
+                        <PluginMenuItemsView info={avatarInfo} onClose={onClose} />
                         {canRequestFriend(avatarInfo.webID) && (
                             <ContextMenuListItemView onClick={(event) => processAction('friend')}>
                                 {LocalizeText('infostand.button.friend')}

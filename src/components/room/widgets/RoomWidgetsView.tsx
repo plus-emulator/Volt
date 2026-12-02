@@ -34,6 +34,7 @@ import { VariableLeaderboardOverlayView } from './variable-leaderboard/VariableL
 import { WalkStickView } from './walk-stick/WalkStickView';
 import { WiredLinkWidgetView } from './wired-link/WiredLinkWidgetView';
 import { WordQuizWidgetView } from './word-quiz/WordQuizWidgetView';
+import { PluginScreenPartsView } from '../../../plugins/PluginSlots';
 
 // Level 5 is 16x, the top AIR zoom step (RoomDesktop ROOM_ZOOM_SCALES), as on the zoom buttons.
 const MAX_ZOOM_SHIFT = 4;
@@ -247,6 +248,7 @@ export const RoomWidgetsView: FC<{}> = (props) => {
             <WidgetErrorBoundary name="WiredLink">
                 <WiredLinkWidgetView />
             </WidgetErrorBoundary>
+            <PluginScreenPartsView place="room" />
         </WidgetErrorBoundary>
     );
 };

@@ -1,6 +1,6 @@
 import type { ComponentType, CSSProperties, FC, ReactNode } from 'react';
 
-/** The stable plugin API. Version 1.1. Everything a plugin adds through it is removed when the plugin stops. */
+/** The stable plugin API. Version 1.2. Everything a plugin adds through it is removed when the plugin stops. */
 export interface VoltPluginApi {
     /** The plugin id. Every id the plugin gives starts with it and a dot, every link with it and a slash. */
     readonly id: string;
@@ -15,6 +15,28 @@ export interface VoltPluginApi {
     readonly timers: PluginTimers;
     /** Since API 1.1. */
     readonly messages: PluginMessages;
+    /** Since API 1.2. */
+    readonly menus: PluginMenus;
+    /** Since API 1.2. */
+    readonly roomTools: PluginRoomTools;
+    /** Since API 1.2. */
+    readonly chat: PluginChat;
+    /** Since API 1.2. */
+    readonly settings: PluginSettings;
+    /** Since API 1.2. */
+    readonly screen: PluginScreen;
+    /** Since API 1.2. */
+    readonly notifications: PluginNotifications;
+    /** Since API 1.2. */
+    readonly sounds: PluginSounds;
+    /** Since API 1.2. */
+    readonly state: PluginStateApi;
+    /** Since API 1.2. */
+    readonly gameData: PluginGameData;
+    /** Since API 1.2. */
+    readonly events: PluginEvents;
+    /** Since API 1.2. */
+    readonly hooks: PluginHooks;
     /** A text of the hotel or of the plugin. `%name%` in the text is replaced by `values.name`. The hotel texts win. */
     text(key: string, values?: Record<string, string | number>): string;
     /** The address of a file in the plugin folder, for example `volt.asset('img/icon.png')`. */
@@ -146,6 +168,321 @@ export interface PluginMessages {
     request<T = unknown>(name: string, body?: object): Promise<T>;
 }
 
+/** The menus a plugin can add entries to. `own-avatar` is the menu of the own avatar in the room, `me` the menu of the "me" button. */
+export type MenuName = 'user' | 'own-avatar' | 'pet' | 'bot' | 'furni' | 'me';
+
+/** A player in the room. */
+export interface AvatarTarget {
+    userId: number;
+    name: string;
+    /** The number of the avatar in this room. */
+    roomIndex: number;
+    figure: string;
+    motto: string;
+}
+
+export interface PetTarget {
+    petId: number;
+    name: string;
+    roomIndex: number;
+    petType: number;
+    ownerId: number;
+    ownerName: string;
+}
+
+export interface BotTarget {
+    botId: number;
+    name: string;
+    roomIndex: number;
+    /** True for a bot that a player owns and can control. */
+    isRentable: boolean;
+}
+
+/** A furni in the room. Its menu is the panel that shows when the player clicks it. */
+export interface FurniTarget {
+    id: number;
+    kind: 'floor' | 'wall';
+    /** The furni type in the furni data, or -1 when Volt cannot find it. */
+    typeId: number;
+    name: string;
+    ownerId: number;
+}
+
+export interface MeTarget {
+    userId: number;
+    name: string;
+}
+
+export interface MenuTargets {
+    user: AvatarTarget;
+    'own-avatar': AvatarTarget;
+    pet: PetTarget;
+    bot: BotTarget;
+    furni: FurniTarget;
+    me: MeTarget;
+}
+
+export interface MenuEntry<M extends MenuName = MenuName> {
+    id: string;
+    menu: M;
+    /** A text key or a plain text. */
+    label: string;
+    /** Image address. Only the "me" menu shows it. */
+    icon?: string;
+    /** Lower numbers come first. Equal numbers keep the order of the plugin ids. */
+    order?: number;
+    /** Leave it out to show the entry for every target. */
+    isVisible?(target: MenuTargets[M]): boolean;
+    /** Gets who or what the menu is for. Volt closes the menu after the click. */
+    onClick(target: MenuTargets[M]): void;
+}
+
+/** Entries in the menus of the room and in the "me" menu. Plugin entries come after the entries of Volt. */
+export interface PluginMenus {
+    add<M extends MenuName>(entry: MenuEntry<M>): PluginHandle;
+}
+
+export interface RoomTool {
+    id: string;
+    /** Image address, usually from `volt.asset()`. */
+    icon: string;
+    /** A text key or a plain text. */
+    label: string;
+    order?: number;
+    onClick(): void;
+}
+
+/** Entries in the room tools panel, after the tools of Volt. */
+export interface PluginRoomTools {
+    add(tool: RoomTool): PluginHandle;
+}
+
+/**
+ * Chat commands that only need the client. The command is `:` and the plugin id, or `:` and the plugin id with a hyphen
+ * and a word, for example `:battlepass` or `:battlepass-top`. So a command of Volt or of the emulator is never taken over.
+ */
+export interface PluginChat {
+    /** `args` are the words after the command. The text does not go to the room. */
+    registerCommand(command: string, handler: (args: string[], text: string) => void): PluginHandle;
+}
+
+export interface SettingsTab {
+    id: string;
+    /** A text key or a plain text. It is the entry in the settings menu and the title of the window. */
+    label: string;
+    order?: number;
+    /** Draws the content of the window with the public interface parts. Volt draws the window frame. */
+    component: ComponentType;
+}
+
+/** A page in the settings of the player, and values that stay in the browser, separate for each plugin. */
+export interface PluginSettings {
+    addTab(tab: SettingsTab): PluginHandle;
+    get<T>(key: string, fallback: T): T;
+    /** Saves the value and draws again every part that reads it with `use`. False when the browser blocks storage or the plugin is over its storage limit. */
+    set(key: string, value: unknown): boolean;
+    /** A React hook: the value, drawn again when it changes. */
+    use<T>(key: string, fallback: T): T;
+}
+
+/** The fixed places for small parts: under the purse, in the room view, and on the hotel view. */
+export type ScreenPlace = 'purse' | 'room' | 'hotel-view';
+
+export interface ScreenPart {
+    id: string;
+    place: ScreenPlace;
+    order?: number;
+    component: ComponentType;
+}
+
+export interface PluginScreen {
+    /** An error while the part draws removes only that part, and it counts as an error of the plugin. */
+    add(part: ScreenPart): PluginHandle;
+}
+
+export interface BubbleOptions {
+    message: string;
+    /** Image address, usually from `volt.asset()`. */
+    image?: string;
+    /** A Volt link that opens when the player clicks the bubble. */
+    link?: string;
+}
+
+export interface NotificationAlertOptions {
+    message: string;
+    title?: string;
+    /** A Volt link for the button of the alert. */
+    link?: string;
+    linkText?: string;
+}
+
+/** Notifications in the look of Volt. All texts are plain text. */
+export interface PluginNotifications {
+    bubble(options: BubbleOptions): void;
+    alert(options: NotificationAlertOptions): void;
+}
+
+export interface PluginSounds {
+    /** A sound of the hotel by its name, for example `credits`. Like every sound of Volt, it plays only after the first click of the player. */
+    play(name: string): void;
+    /** A sound file in the plugin folder, at the system volume of the player. Volt stops it when the plugin stops. */
+    playFile(path: string): void;
+}
+
+/** A value that a plugin can read at any time with `get`, or with `use` in a React part, which draws again when it changes. */
+export interface StateValue<T> {
+    get(): T;
+    use(): T;
+}
+
+export interface PlayerState {
+    userId: number;
+    name: string;
+    figure: string;
+    gender: string;
+    motto: string;
+    clubLevel: number;
+}
+
+export interface RoomState {
+    roomId: number;
+    /** Empty until the room data arrives. */
+    name: string;
+    ownerId: number;
+    ownerName: string;
+    isOwner: boolean;
+    /** 0 for a visitor, 4 for the owner. */
+    controllerLevel: number;
+}
+
+export interface CurrenciesState {
+    credits: number;
+    /** Other currencies by their type, for example 0 for duckets and 5 for diamonds. */
+    points: Readonly<Record<number, number>>;
+}
+
+export interface InventoryFurni {
+    typeId: number;
+    kind: 'floor' | 'wall';
+    name: string;
+    count: number;
+}
+
+export interface InventoryState {
+    /** False until Volt loaded the inventory. Reading it asks Volt to load it. */
+    loaded: boolean;
+    furni: readonly InventoryFurni[];
+    badges: readonly string[];
+}
+
+/** Read only. A plugin cannot change any of these values. */
+export interface PluginStateApi {
+    player: StateValue<PlayerState | null>;
+    /** The keys of the permissions the player has, for example `moderation.tool`. */
+    permissions: StateValue<readonly string[]>;
+    room: StateValue<RoomState | null>;
+    currencies: StateValue<CurrenciesState>;
+    inventory: StateValue<InventoryState>;
+    /** A value of the client config. Config values do not change while the page runs. */
+    config<T>(key: string, fallback: T): T;
+}
+
+export interface FurniInfo {
+    typeId: number;
+    kind: 'floor' | 'wall';
+    className: string;
+    name: string;
+    description: string;
+    iconUrl: string;
+}
+
+export interface BadgeInfo {
+    code: string;
+    name: string;
+    description: string;
+    imageUrl: string;
+}
+
+export interface CurrencyInfo {
+    type: number;
+    name: string;
+    iconUrl: string;
+}
+
+/** Names and pictures from the game data of the hotel. */
+export interface PluginGameData {
+    /** Null when the furni data has no such type. */
+    furni(typeId: number, kind?: 'floor' | 'wall'): FurniInfo | null;
+    badge(code: string): BadgeInfo;
+    /** -1 is credits. */
+    currency(type: number): CurrencyInfo;
+}
+
+export interface AvatarClicked {
+    kind: 'user' | 'pet' | 'bot' | 'rentable-bot';
+    /** The user id, pet id or bot id. */
+    id: number;
+    name: string;
+    roomIndex: number;
+    isOwn: boolean;
+}
+
+export interface ChatReceived {
+    roomIndex: number;
+    /** The user id, or -1 for a pet or a bot. */
+    userId: number;
+    name: string;
+    text: string;
+    kind: 'chat' | 'shout' | 'whisper';
+}
+
+/** What a plugin gets after something happened. */
+export interface PluginEventValues {
+    'room.entered': { roomId: number };
+    'room.left': { roomId: number };
+    'avatar.clicked': AvatarClicked;
+    'furni.clicked': FurniTarget;
+    'chat.received': ChatReceived;
+    /** -1 is credits. */
+    'purse.changed': { currency: number; amount: number; previous: number };
+}
+
+export type PluginEventName = keyof PluginEventValues;
+
+export interface PluginEvents {
+    on<N extends PluginEventName>(name: N, handler: (value: Readonly<PluginEventValues[N]>) => void): PluginHandle;
+}
+
+/** What a plugin gets before something happens. The fields a hook can change are named in the field comments. */
+export interface PluginHookValues {
+    /** A hook can change `text`. */
+    'chat.send': { text: string; kind: 'chat' | 'shout' | 'whisper'; recipient: string };
+    /** A hook can change `link`. Links of the plugin system itself (`volt/...`) do not pass hooks. */
+    'link.open': { link: string };
+    /** A hook can only cancel. */
+    'menu.open': { [M in MenuName]: { menu: M; target: Readonly<MenuTargets[M]> } }[MenuName];
+    /** A hook can change `message` and `title`. A changed text is shown as plain text. */
+    'notification.show': { kind: 'bubble' | 'alert'; message: string; title: string };
+}
+
+export type PluginHookName = keyof PluginHookValues;
+
+/** Return nothing to go on, false to cancel, or the value with changes. A promise counts only when it is done in 500 ms. */
+export type HookAnswer<T> = void | boolean | Partial<T> | Promise<void | boolean | Partial<T>>;
+
+export interface HookOptions {
+    /** Lower numbers run first. Equal numbers keep the order of the plugin ids. */
+    order?: number;
+}
+
+/**
+ * Handlers that run before an action, in order. Each one gets the value the one before it gave.
+ * A hook that throws, fails or does not answer in 500 ms counts as an error, and the action goes on as if the hook was not there.
+ */
+export interface PluginHooks {
+    on<N extends PluginHookName>(name: N, handler: (value: Readonly<PluginHookValues[N]>) => HookAnswer<PluginHookValues[N]>, options?: HookOptions): PluginHandle;
+}
+
 export interface PluginStore<T> {
     use(): T;
     get(): T;
@@ -172,7 +509,7 @@ export interface PluginManifest {
     /** 1 to 32 characters for a plugin with `messages`. */
     version?: string;
     authors?: string[];
-    /** The plugin API the plugin needs, for example `1.1`. */
+    /** The plugin API the plugin needs, for example `1.2`. */
     api: string;
     /** The built entry file. The build writes its hashed name. */
     entry: string;

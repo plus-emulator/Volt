@@ -1,0 +1,378 @@
+import { GetConfiguration, GetLocalizationManager, GetRoomEngine, GetSessionDataManager, GetSoundManager } from '@volt/renderer';
+import { ComponentType, useCallback, useSyncExternalStore } from 'react';
+import { useStore } from 'zustand';
+import type {
+    MenuEntry,
+    MenuName,
+    PluginChat,
+    PluginEvents,
+    PluginGameData,
+    PluginHandle,
+    PluginHooks,
+    PluginMenus,
+    PluginNotifications,
+    PluginRoomTools,
+    PluginScreen,
+    PluginSettings,
+    PluginSounds,
+    PluginStateApi,
+    ScreenPlace,
+    StateValue,
+    VoltPluginApi
+} from '../../packages/plugin-sdk';
+import { LocalizeBadgeName, PlaySound } from '../api';
+import { LocalizeBadgeDescription } from '../api/utils/LocalizeBadgeDescription';
+import { folderFileUrl, versionedUrl } from './loading';
+import { addChatCommand, COMMAND_RULE, escapeHtml, installLinkHooks, isOwnCommand } from './pluginExtensions';
+import { addEventListener, addHook, isEventName } from './pluginHooks';
+import { addRecord, removeRecord, usePluginParts } from './pluginParts';
+import { guard, PluginInstance, reportPluginError } from './pluginRuntime';
+import { notificationActions, pluginState, PluginStateValues } from './pluginState';
+import { addPluginProblem } from './pluginStatus';
+
+type ExtensionApi = Pick<
+    VoltPluginApi,
+    'menus' | 'roomTools' | 'chat' | 'settings' | 'screen' | 'notifications' | 'sounds' | 'state' | 'gameData' | 'events' | 'hooks'
+>;
+
+interface PluginTools {
+    plugin: PluginInstance;
+    record: (undo: () => void) => () => void;
+    ownId: (id: string) => string;
+    text: (key: string) => string;
+    storage: VoltPluginApi['storage'];
+}
+
+const INERT_HANDLE: PluginHandle = { remove: () => {} };
+const MENU_NAMES: readonly MenuName[] = ['user', 'own-avatar', 'pet', 'bot', 'furni', 'me'];
+const SCREEN_PLACES: readonly ScreenPlace[] = ['purse', 'room', 'hotel-view'];
+const HOOK_NAMES = ['chat.send', 'link.open', 'menu.open', 'notification.show'];
+const SOUND_NAME = /^[A-Za-z0-9_.-]{1,64}$/;
+const LONGEST_NOTIFICATION = 1000;
+
+const checkFunction = (value: unknown, name: string) => {
+    if (typeof value !== 'function') throw new TypeError(`${name} needs a function`);
+};
+
+const checkOrder = (order: unknown, name: string) => {
+    if (order !== undefined && !Number.isFinite(order)) throw new TypeError(`${name}: order must be a number`);
+
+    return (order as number) ?? 0;
+};
+
+const checkText = (value: unknown, name: string, isOptional = false) => {
+    if (isOptional && value === undefined) return undefined;
+
+    if (typeof value !== 'string') throw new TypeError(`${name} must be a text`);
+
+    return value;
+};
+
+const stateValue = <K extends keyof PluginStateValues>(key: K, onRead?: () => void): StateValue<PluginStateValues[K]> => ({
+    get: () => {
+        onRead?.();
+        return pluginState.getState()[key];
+    },
+    use: () => {
+        onRead?.();
+        return useStore(pluginState, (state) => state[key]);
+    }
+});
+
+/** A read can happen while a part draws, so the request to load waits until the drawing is done. */
+const wantInventory = () => {
+    if (!pluginState.getState().isInventoryWanted) queueMicrotask(() => pluginState.setState({ isInventoryWanted: true }));
+};
+
+/** The values of `volt.settings` of each plugin, so every part that reads one draws again when it changes. */
+const settingsListeners = new Map<string, Set<() => void>>();
+
+/** The extension points of plugin API 1.2. Everything is recorded, so it goes away when the plugin stops. */
+export const createExtensionApi = ({ plugin, record, ownId, text, storage }: PluginTools): ExtensionApi => {
+    const { id: pluginId } = plugin;
+    const add = <Key extends 'menuEntries' | 'roomTools' | 'screenParts' | 'settingsTabs'>(key: Key, id: string, value: Parameters<typeof addRecord<Key>>[2], kind: string) => {
+        if (plugin.stopped) return INERT_HANDLE;
+
+        if (usePluginParts.getState()[key][id]) {
+            console.warn(`[plugins] ${pluginId}: the ${kind} ${id} already exists`);
+            return INERT_HANDLE;
+        }
+
+        addRecord(key, id, value);
+
+        return { remove: record(() => removeRecord(key, id)) };
+    };
+
+    const menus: PluginMenus = {
+        add: <M extends MenuName>(entry: MenuEntry<M>) => {
+            const id = ownId(entry?.id);
+
+            if (!MENU_NAMES.includes(entry.menu)) throw new TypeError(`menus.add(): menu must be one of ${MENU_NAMES.join(', ')}`);
+
+            checkText(entry.label, 'menus.add(): label');
+            checkText(entry.icon, 'menus.add(): icon', true);
+            checkFunction(entry.onClick, 'menus.add(): onClick');
+
+            const isVisible = entry.isVisible;
+
+            if (isVisible !== undefined) checkFunction(isVisible, 'menus.add(): isVisible');
+
+            return add(
+                'menuEntries',
+                id,
+                {
+                    id,
+                    pluginId,
+                    menu: entry.menu,
+                    label: text(entry.label),
+                    icon: entry.icon,
+                    order: checkOrder(entry.order, 'menus.add()'),
+                    isVisible: (target) => {
+                        if (!isVisible || plugin.stopped) return !plugin.stopped;
+
+                        try {
+                            return isVisible(target as never) !== false;
+                        } catch (error) {
+                            // A menu draws while it asks this, so the error counts after the drawing.
+                            queueMicrotask(() => reportPluginError(plugin, `the menu entry ${id}`, error));
+                            return false;
+                        }
+                    },
+                    onClick: guard(plugin, `the menu entry ${id}`, entry.onClick as (target: object) => void)
+                },
+                'menu entry'
+            );
+        }
+    };
+
+    const roomTools: PluginRoomTools = {
+        add: (tool) => {
+            const id = ownId(tool?.id);
+
+            checkText(tool.icon, 'roomTools.add(): icon');
+            checkText(tool.label, 'roomTools.add(): label');
+            checkFunction(tool.onClick, 'roomTools.add(): onClick');
+
+            return add(
+                'roomTools',
+                id,
+                { id, pluginId, icon: tool.icon, label: text(tool.label), order: checkOrder(tool.order, 'roomTools.add()'), onClick: guard(plugin, 'click', tool.onClick) },
+                'room tool'
+            );
+        }
+    };
+
+    const chat: PluginChat = {
+        registerCommand: (command, handler) => {
+            if (!isOwnCommand(pluginId, command)) throw new Error(`The command "${command}" is not allowed: ${COMMAND_RULE}`);
+
+            checkFunction(handler, 'chat.registerCommand()');
+
+            if (plugin.stopped) return INERT_HANDLE;
+
+            const remove = addChatCommand(plugin, command, handler);
+
+            if (!remove) {
+                console.warn(`[plugins] ${pluginId}: the command ${command} already exists`);
+                return INERT_HANDLE;
+            }
+
+            return { remove: record(remove) };
+        }
+    };
+
+    const settingsKey = (key: string) => {
+        if (typeof key !== 'string' || !key) throw new TypeError('A settings key must be a text');
+
+        return `settings.${key}`;
+    };
+
+    const listeners = (key: string) => {
+        const name = `${pluginId}.${key}`;
+
+        if (!settingsListeners.has(name)) settingsListeners.set(name, new Set());
+
+        return settingsListeners.get(name);
+    };
+
+    const settings: PluginSettings = {
+        addTab: (tab) => {
+            const id = ownId(tab?.id);
+
+            checkText(tab.label, 'settings.addTab(): label');
+            checkFunction(tab.component, 'settings.addTab(): component');
+
+            return add(
+                'settingsTabs',
+                id,
+                { id, pluginId, label: text(tab.label), order: checkOrder(tab.order, 'settings.addTab()'), component: tab.component as ComponentType, isOpen: false },
+                'settings tab'
+            );
+        },
+        get: (key, fallback) => storage.get(settingsKey(key), fallback),
+        set: (key, value) => {
+            const isSaved = storage.set(settingsKey(key), value);
+
+            if (isSaved) listeners(key).forEach((listener) => listener());
+
+            return isSaved;
+        },
+        use: <T>(key: string, fallback: T) => {
+            const name = settingsKey(key);
+            const subscribe = useCallback(
+                (listener: () => void) => {
+                    listeners(key).add(listener);
+
+                    return () => listeners(key).delete(listener);
+                },
+                [key]
+            );
+            // The saved JSON text is the snapshot, so an unchanged value never draws again.
+            const stored = useSyncExternalStore(subscribe, () => JSON.stringify(storage.get(name, null)));
+
+            return stored === 'null' ? fallback : (JSON.parse(stored) as T);
+        }
+    };
+
+    const screen: PluginScreen = {
+        add: (part) => {
+            const id = ownId(part?.id);
+
+            if (!SCREEN_PLACES.includes(part.place)) throw new TypeError(`screen.add(): place must be one of ${SCREEN_PLACES.join(', ')}`);
+
+            checkFunction(part.component, 'screen.add(): component');
+
+            return add(
+                'screenParts',
+                id,
+                { id, pluginId, place: part.place, order: checkOrder(part.order, 'screen.add()'), component: part.component as ComponentType },
+                'screen part'
+            );
+        }
+    };
+
+    const notificationText = (value: unknown, name: string, isOptional = false) => {
+        const checked = checkText(value, name, isOptional);
+
+        return checked === undefined ? null : escapeHtml(checked.slice(0, LONGEST_NOTIFICATION));
+    };
+
+    const notifications: PluginNotifications = {
+        bubble: (options) => {
+            const message = notificationText(options?.message, 'notifications.bubble(): message');
+            const image = checkText(options.image, 'notifications.bubble(): image', true) ?? null;
+            const link = checkText(options.link, 'notifications.bubble(): link', true) ?? null;
+
+            if (!plugin.stopped) notificationActions?.bubble(message, image, link);
+        },
+        alert: (options) => {
+            const message = notificationText(options?.message, 'notifications.alert(): message');
+            const title = notificationText(options.title, 'notifications.alert(): title', true);
+            const link = checkText(options.link, 'notifications.alert(): link', true) ?? null;
+            const linkText = notificationText(options.linkText, 'notifications.alert(): linkText', true);
+
+            if (!plugin.stopped) notificationActions?.alert(message, title, link, linkText);
+        }
+    };
+
+    const sounds: PluginSounds = {
+        play: (name) => {
+            if (typeof name !== 'string' || !SOUND_NAME.test(name)) throw new TypeError('sounds.play() needs the name of a sound of the hotel');
+
+            if (!plugin.stopped) PlaySound(name);
+        },
+        playFile: (path) => {
+            const url = versionedUrl(folderFileUrl(path, plugin.baseUrl, 'sounds.playFile()'), plugin.version);
+
+            if (plugin.stopped) return;
+
+            const audio = new Audio(url);
+            const stop = record(() => audio.pause());
+
+            audio.volume = Math.min(1, Math.max(0, GetSoundManager()?.getVolumesSnapshot().system ?? 1));
+            audio.addEventListener('ended', stop);
+            audio.play().catch((error: unknown) => {
+                stop();
+                addPluginProblem(pluginId, 'sound', new Error(`${path}: ${(error as Error)?.message ?? error}`), false);
+            });
+        }
+    };
+
+    const state: PluginStateApi = {
+        player: stateValue('player'),
+        permissions: stateValue('permissions'),
+        room: stateValue('room'),
+        currencies: stateValue('currencies'),
+        inventory: stateValue('inventory', wantInventory),
+        config: (key, fallback) => {
+            if (typeof key !== 'string') throw new TypeError('state.config() needs a key');
+
+            return GetConfiguration().getValue(key, fallback);
+        }
+    };
+
+    const gameData: PluginGameData = {
+        furni: (typeId, kind = 'floor') => {
+            const session = GetSessionDataManager();
+            const data = kind === 'wall' ? session.getWallItemData(typeId) : session.getFloorItemData(typeId);
+
+            if (!data) return null;
+
+            const engine = GetRoomEngine();
+
+            return {
+                typeId,
+                kind,
+                className: data.className,
+                name: data.name,
+                description: data.description,
+                iconUrl: (kind === 'wall' ? engine.getFurnitureWallIconUrl(typeId) : engine.getFurnitureFloorIconUrl(typeId)) ?? ''
+            };
+        },
+        badge: (code) => {
+            checkText(code, 'gameData.badge()');
+
+            return { code, name: LocalizeBadgeName(code), description: LocalizeBadgeDescription(code), imageUrl: GetSessionDataManager().getBadgeUrl(code) };
+        },
+        currency: (type) => {
+            const key = type === -1 ? 'purse_coins' : `achievements.activitypoint.${type}`;
+            const localization = GetLocalizationManager();
+
+            return {
+                type,
+                name: localization.hasValue(key) ? localization.getValue(key, false) : String(type),
+                iconUrl: String(GetConfiguration().getValue<string>('currency.asset.icon.url', '')).replace('%type%', String(type))
+            };
+        }
+    };
+
+    const events: PluginEvents = {
+        on: (name, handler) => {
+            if (!isEventName(name)) throw new TypeError(`events.on(): there is no event "${name}"`);
+
+            checkFunction(handler, 'events.on()');
+
+            if (plugin.stopped) return INERT_HANDLE;
+
+            return { remove: record(addEventListener(plugin, name, handler as (value: never) => unknown)) };
+        }
+    };
+
+    const hooks: PluginHooks = {
+        on: (name, handler, options) => {
+            if (!HOOK_NAMES.includes(name)) throw new TypeError(`hooks.on(): there is no hook "${name}"`);
+
+            checkFunction(handler, 'hooks.on()');
+
+            const order = checkOrder(options?.order, 'hooks.on()');
+
+            if (plugin.stopped) return INERT_HANDLE;
+
+            if (name === 'link.open') installLinkHooks();
+
+            return { remove: record(addHook(plugin, name, handler as (value: never) => unknown, order)) };
+        }
+    };
+
+    return { menus, roomTools, chat, settings, screen, notifications, sounds, state, gameData, events, hooks };
+};

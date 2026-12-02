@@ -4,8 +4,9 @@ import { GetConfigurationValue, IsTabletLayout, IsTouchLayout, LocalizeText, Sen
 import { localizeWithFallback } from '../../../../api/utils/localizeWithFallback';
 import { useAchievements, useMessageEvent, useNavigatorData, useVoltEvent, useRoom } from '../../../../hooks';
 import { classNames } from '../../../../layout';
+import { usePluginRoomTools } from '../../../../plugins/PluginSlots';
 import { getRoomHistoryList, useRoomToolsHistoryStore } from './roomToolsHistoryStore';
-import { RoomToolsTouchView } from './RoomToolsTouchView';
+import { RoomToolsTouchTool, RoomToolsTouchView } from './RoomToolsTouchView';
 import { applyRoomZoom, getLogicalRoomZoomScale, getNearestZoomScale, getNextZoomScale } from './roomZoom.helpers';
 
 // UI flag 2 (SessionDataManager.setRoomToolsState): set while the room tools are expanded; new users start collapsed.
@@ -28,6 +29,7 @@ export const RoomToolsWidgetView: FC<{}> = (props) => {
     const historyIndex = useRoomToolsHistoryStore((state) => state.index);
     const { navigatorData } = useNavigatorData();
     const { hasWiredAchievements } = useAchievements();
+    const pluginTools = usePluginRoomTools();
     const { roomSession = null } = useRoom();
     const layout = useVoltLayout();
 
@@ -112,6 +114,8 @@ export const RoomToolsWidgetView: FC<{}> = (props) => {
                 if (entry) TryVisitRoom(entry.roomId);
                 return;
             }
+            default:
+                pluginTools.find((tool) => tool.id === action)?.onClick();
         }
     };
 
@@ -141,7 +145,7 @@ export const RoomToolsWidgetView: FC<{}> = (props) => {
         updateZoomScale();
     });
 
-    const tools = [
+    const tools: RoomToolsTouchTool[] = [
         ...(hasWiredAchievements
             ? [{ action: 'achievements', icon: 'icon-room-achievements', label: localizeWithFallback('room.achievements.button.text', 'Achievements') }]
             : []),
@@ -150,7 +154,8 @@ export const RoomToolsWidgetView: FC<{}> = (props) => {
         ...(navigatorData.canRate || hasLikedRoom
             ? [{ action: 'like_room', icon: 'icon-like-room', label: LocalizeText('room.like.button.text'), disabled: hasLikedRoom }]
             : []),
-        { action: 'toggle_room_link', icon: 'icon-room-link', label: LocalizeText('navigator.embed.caption') }
+        { action: 'toggle_room_link', icon: 'icon-room-link', label: LocalizeText('navigator.embed.caption') },
+        ...pluginTools.map((tool) => ({ action: tool.id, icon: '', iconUrl: tool.icon, label: tool.label }))
     ];
 
     const toggleTools = () => {
@@ -217,7 +222,7 @@ export const RoomToolsWidgetView: FC<{}> = (props) => {
                             onClick={() => !tool.disabled && handleToolClick(tool.action)}
                         >
                             <div className="room-tool-icon">
-                                <div className={classNames('volt-icon', tool.icon)} />
+                                {tool.iconUrl ? <img alt="" src={tool.iconUrl} /> : <div className={classNames('volt-icon', tool.icon)} />}
                             </div>
                             <span className="room-tool-label">{tool.label}</span>
                         </div>

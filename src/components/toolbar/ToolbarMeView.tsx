@@ -4,14 +4,21 @@ import { DispatchUiEvent, GetConfigurationValue, GetRoomSession, GetUserProfile,
 import { GetVoltLayout, IsTouchLayout } from '../../api/touch';
 import { Flex, LayoutItemCountView } from '../../common';
 import { GuideToolEvent } from '../../events';
+import { PluginMeMenuItemsView, PluginMenuGate } from '../../plugins/PluginSlots';
 import { useGroupForumUnreadStore } from '../../state/groupForumUnreadStore';
 
-export const ToolbarMeView: FC<
-    PropsWithChildren<{
-        useGuideTool: boolean;
-        setMeExpanded: Dispatch<SetStateAction<boolean>>;
-    }>
-> = (props) =>
+type ToolbarMeViewProps = PropsWithChildren<{
+    useGuideTool: boolean;
+    setMeExpanded: Dispatch<SetStateAction<boolean>>;
+}>;
+
+export const ToolbarMeView: FC<ToolbarMeViewProps> = (props) => (
+    <PluginMenuGate info="me" of="avatar">
+        <ToolbarMeMenuView {...props} />
+    </PluginMenuGate>
+);
+
+const ToolbarMeMenuView: FC<ToolbarMeViewProps> = (props) =>
 {
     const { useGuideTool = false, setMeExpanded = null, children = null } = props;
     const elementRef = useRef<HTMLDivElement>(null);
@@ -94,6 +101,7 @@ export const ToolbarMeView: FC<
                     <span>{localizeWithFallback('memenu.collectibles', 'Collectibles')}</span>
                 </div>
             )}
+            <PluginMeMenuItemsView onClose={() => setMeExpanded(false)} />
             {children}
         </Flex>
     );

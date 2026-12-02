@@ -30,6 +30,7 @@ import { useAvatarEditor, useRoom, useWiredTools } from '../../../../../hooks';
 import { ContextMenuHeaderView } from '../../context-menu/ContextMenuHeaderView';
 import { ContextMenuListItemView } from '../../context-menu/ContextMenuListItemView';
 import { ContextMenuView } from '../../context-menu/ContextMenuView';
+import { PluginMenuItemsView } from '../../../../../plugins/PluginSlots';
 import { useWiredContextMenuItems, WiredContextMenuItemsView } from './WiredContextMenuItemsView';
 
 interface AvatarInfoWidgetOwnAvatarViewProps {
@@ -223,6 +224,7 @@ export const AvatarInfoWidgetOwnAvatarView: FC<AvatarInfoWidgetOwnAvatarViewProp
                 {mode === MODE_NORMAL && (
                     <>
                         <WiredContextMenuItemsView items={wiredMenu.items} onClick={wiredMenu.click} onClose={onClose} />
+                        <PluginMenuItemsView info={avatarInfo} onClose={onClose} />
                         {avatarInfo.allowNameChange && (
                             <ContextMenuListItemView classNames={['air-avatar-menu-item--link']} onClick={() => processAction('change_name')}>
                                 {LocalizeText('widget.avatar.change_name')}

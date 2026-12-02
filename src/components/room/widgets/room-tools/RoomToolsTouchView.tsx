@@ -8,6 +8,8 @@ import { classNames } from '../../../../layout';
 export interface RoomToolsTouchTool {
     action: string;
     icon: string;
+    /** An image address instead of an icon class, for a tool of a plugin. */
+    iconUrl?: string;
     label: string;
     disabled?: boolean;
 }
@@ -137,7 +139,7 @@ export const RoomToolsTouchView: FC<RoomToolsTouchViewProps> = (props) => {
                                 onClick={() => runTool(tool.action)}
                             >
                                 <span className="volt-room-chip-menu__icon">
-                                    <span className={classNames('volt-icon', tool.icon)} />
+                                    {tool.iconUrl ? <img alt="" src={tool.iconUrl} /> : <span className={classNames('volt-icon', tool.icon)} />}
                                 </span>
                                 <span className="volt-room-chip-menu__label">{tool.label}</span>
                             </button>

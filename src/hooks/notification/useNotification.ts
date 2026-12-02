@@ -59,6 +59,7 @@ import { AchievementNotificationBubbleItem } from '../../api/notification/Achiev
 import { localizeWithFallback } from '../../api/utils/localizeWithFallback';
 import { useMessageEvent } from '../events';
 import { useHotelAlertToastStore } from './hotelAlertToastStore';
+import { beforeNotification } from '../../plugins/pluginExtensions';
 
 const cleanText = (text: string) => (text && text.length ? text.replace(/\\r/g, '\r') : '');
 
@@ -155,18 +156,20 @@ const useNotificationStore = () => {
 
             if (!type || !type.length) type = NotificationAlertType.DEFAULT;
 
-            const alertItem = new NotificationAlertItem(
-                [cleanText(message)],
-                type,
-                clickUrl,
-                clickUrlText,
-                title,
-                imageUrl,
-                timeoutSeconds,
-                data
-            );
+            beforeNotification('alert', message, title, clickUrl, (shownMessage, shownTitle) => {
+                const alertItem = new NotificationAlertItem(
+                    [cleanText(shownMessage)],
+                    type,
+                    clickUrl,
+                    clickUrlText,
+                    shownTitle,
+                    imageUrl,
+                    timeoutSeconds,
+                    data
+                );
 
-            setAlerts((prevValue) => prependSingleAlert(prevValue, alertItem));
+                setAlerts((prevValue) => prependSingleAlert(prevValue, alertItem));
+            });
         },
         []
     );
@@ -177,9 +180,11 @@ const useNotificationStore = () => {
         (message: string, type: string, imageUrl: string = null, internalLink: string = null, senderName: string = '', nftOpening: NotificationNftOpening = null) => {
             if (bubblesDisabled) return;
 
-            const notificationItem = new NotificationBubbleItem(message, type, imageUrl, internalLink, senderName, nftOpening);
+            beforeNotification('bubble', message, '', internalLink, (shownMessage) => {
+                const notificationItem = new NotificationBubbleItem(shownMessage, type, imageUrl, internalLink, senderName, nftOpening);
 
-            setBubbleAlerts((prevValue) => prependSingleBubble(prevValue, notificationItem));
+                setBubbleAlerts((prevValue) => prependSingleBubble(prevValue, notificationItem));
+            });
         },
         [bubblesDisabled]
     );

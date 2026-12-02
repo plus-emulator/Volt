@@ -3,6 +3,7 @@ import { FC } from 'react';
 import { AvatarInfoUser } from '../../../../../api';
 import { ContextMenuHeaderView } from '../../context-menu/ContextMenuHeaderView';
 import { ContextMenuView } from '../../context-menu/ContextMenuView';
+import { PluginMenuItemsView, usePluginMenuItems } from '../../../../../plugins/PluginSlots';
 import { useWiredContextMenuItems, WiredContextMenuItemsView } from './WiredContextMenuItemsView';
 
 interface AvatarInfoWidgetBotViewProps {
@@ -13,8 +14,9 @@ interface AvatarInfoWidgetBotViewProps {
 /** A plain bot has no menu of its own; it gets one only to show the room's wired context menu items. */
 export const AvatarInfoWidgetBotView: FC<AvatarInfoWidgetBotViewProps> = ({ avatarInfo = null, onClose = null }) => {
     const wiredMenu = useWiredContextMenuItems(avatarInfo);
+    const pluginItems = usePluginMenuItems(avatarInfo);
 
-    if (!wiredMenu.items.length) return null;
+    if (!wiredMenu.items.length && !pluginItems.length) return null;
 
     return (
         <ContextMenuView
@@ -31,6 +33,7 @@ export const AvatarInfoWidgetBotView: FC<AvatarInfoWidgetBotViewProps> = ({ avat
             <ContextMenuHeaderView>{avatarInfo.name}</ContextMenuHeaderView>
             <div className="air-avatar-menu-buttons">
                 <WiredContextMenuItemsView items={wiredMenu.items} onClick={wiredMenu.click} onClose={onClose} />
+                <PluginMenuItemsView info={avatarInfo} onClose={onClose} />
             </div>
         </ContextMenuView>
     );

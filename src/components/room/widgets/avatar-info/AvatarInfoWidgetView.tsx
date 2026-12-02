@@ -25,6 +25,7 @@ import {
 } from '../../../../api';
 import { Column } from '../../../../common';
 import { useAvatarInfoWidget, useFurniPickupGuard, useMonsterPlantBreedingWidget, useVoltEvent, useRoom, useUiEvent } from '../../../../hooks';
+import { PluginMenuGate } from '../../../../plugins/PluginSlots';
 import { NativeConfirmView } from '../../../notification-center/views/native/NativeConfirmView';
 import { AvatarInfoBreedMonsterPlantsConfirmView } from './AvatarInfoBreedMonsterPlantsConfirmView';
 import { AvatarInfoBreedPetView } from './AvatarInfoBreedPetView';
@@ -278,10 +279,14 @@ export const AvatarInfoWidgetView: FC<{}> = (props) => {
                     userName={GetSessionDataManager().userName}
                 />
             )}
-            {getMenuView()}
+            <PluginMenuGate info={activeNameBubble ? null : avatarInfo} of="avatar">
+                {getMenuView()}
+            </PluginMenuGate>
             {avatarInfo && (
                 <Column alignItems="end" className="absolute right-[5px] bottom-[57px] pointer-events-none z-30 text-white">
-                    {getInfostandView()}
+                    <PluginMenuGate info={avatarInfo} of="furni">
+                        {getInfostandView()}
+                    </PluginMenuGate>
                 </Column>
             )}
             {nameBubbles.length > 0 &&

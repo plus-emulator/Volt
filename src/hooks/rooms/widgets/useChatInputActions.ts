@@ -17,6 +17,7 @@ import {
 import { useCallback } from 'react';
 import { HasPermission, Permission } from '../../../api/permissions';
 import { CanOpenUserChooser, ChatMessageTypeEnum, GetClubMemberLevel, GetConfigurationValue, LocalizeText, SendMessageComposer } from '../../../api';
+import { beforeChatSend, runPluginCommand } from '../../../plugins/pluginExtensions';
 import { PLUGIN_STATUS_LINK } from '../../../plugins/pluginParts';
 import { useNotification } from '../../notification';
 import { useWiredToolsActions } from '../../wired-tools/useWiredToolsActions';
@@ -275,6 +276,8 @@ export const useChatInputActions = () => {
                 }
             }
 
+            if (runPluginCommand(text)) return null;
+
             if (!roomSession) return null;
 
             const preserveTrailingSpaces = (message: string) => {
@@ -299,7 +302,7 @@ export const useChatInputActions = () => {
                 }
             };
 
-            dispatchChatMessage(text);
+            beforeChatSend(text, chatType, recipientName, dispatchChatMessage);
 
             return null;
         },

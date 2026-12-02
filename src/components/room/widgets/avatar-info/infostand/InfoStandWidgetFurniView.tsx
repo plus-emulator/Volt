@@ -56,6 +56,7 @@ import { HasPermission, Permission } from '../../../../../api/permissions';
 import { useFurniPickupGuard, useHasPermission, useMessageEvent, useVoltEvent, useRoom, useWiredTools } from '../../../../../hooks';
 import { useWiredLabelsStore } from '../../../../../hooks/rooms/widgets/useWiredLabelsState';
 import { VoltInput } from '../../../../../layout';
+import { usePluginMenuItems } from '../../../../../plugins/PluginSlots';
 import { ImagePositionEditorView } from './ImagePositionEditorView';
 import { TouchInfoSheetView, TouchSheetButton } from './TouchInfoSheetView';
 
@@ -141,6 +142,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
     const playTestMode = !!accountPreferences?.playTestMode;
     const hasWiredLabel = useWiredLabelsStore((state) => !!avatarInfo && state.labels[avatarInfo.id] !== undefined);
     const openWiredLabelSettings = useWiredLabelsStore((state) => state.openSettings);
+    const pluginItems = usePluginMenuItems(avatarInfo);
 
     const externalImagePhotoUrl = useMemo(() => {
         if (!avatarInfo || !roomSession) return null;
@@ -697,6 +699,8 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
     if (customKeys.length > 0 && customValues.length > 0 && customKeys.length === customValues.length) {
         actions.push({ key: 'save_custom', label: LocalizeText('save'), onClick: () => processButtonAction('save_custom_variables') });
     }
+
+    for (const item of pluginItems) actions.push({ key: item.id, label: item.label, onClick: item.onClick });
 
     const positionEditor = showPositionEditor && (
         <ImagePositionEditorView

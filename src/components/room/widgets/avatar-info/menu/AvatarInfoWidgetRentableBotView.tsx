@@ -24,6 +24,7 @@ import { VoltInput } from '../../../../../layout';
 import { ContextMenuHeaderView } from '../../context-menu/ContextMenuHeaderView';
 import { ContextMenuListItemView } from '../../context-menu/ContextMenuListItemView';
 import { ContextMenuView } from '../../context-menu/ContextMenuView';
+import { PluginMenuItemsView } from '../../../../../plugins/PluginSlots';
 import { useWiredContextMenuItems, WiredContextMenuItemsView } from './WiredContextMenuItemsView';
 
 interface AvatarInfoWidgetRentableBotViewProps {
@@ -163,6 +164,7 @@ export const AvatarInfoWidgetRentableBotView: FC<AvatarInfoWidgetRentableBotView
             <ContextMenuHeaderView>{avatarInfo.name}</ContextMenuHeaderView>
             <div className="air-avatar-menu-buttons">
                 {mode === MODE_NORMAL && <WiredContextMenuItemsView items={wiredMenu.items} onClick={wiredMenu.click} onClose={onClose} />}
+                {mode === MODE_NORMAL && <PluginMenuItemsView info={avatarInfo} onClose={onClose} />}
                 {mode === MODE_NORMAL && canControl && (
                     <>
                         {avatarInfo.botSkills.indexOf(BotSkillsEnum.DONATE_TO_ALL) >= 0 && (

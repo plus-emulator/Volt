@@ -13,6 +13,7 @@ import { loadNativeFont, measureNativeText } from '../../common/native-text/Nati
 import { NativeText } from '../../common/native-text/NativeText';
 import { nativeTextStyles } from '../../common/native-text/NativeTextStyles';
 import { usePurse } from '../../hooks';
+import { openPluginSettings, PluginScreenPartsView, usePluginSettingsTabs } from '../../plugins/PluginSlots';
 import { CurrencyView } from './views/CurrencyView';
 import { SeasonalView } from './views/SeasonalView';
 
@@ -39,6 +40,7 @@ const useHelpLabelWidth = (text: string) => {
 export const PurseView: FC<{}> = (props) => {
     const { purse = null, hcDisabled = false } = usePurse();
     const [settingsMenuOpen, setSettingsMenuOpen] = useState(false);
+    const pluginSettingsTabs = usePluginSettingsTabs();
     const isPhone = IsPhoneLayout(useVoltLayout());
     const [isCompactOpen, setIsCompactOpen] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
@@ -254,6 +256,19 @@ export const PurseView: FC<{}> = (props) => {
                             {localizeWithFallback('word_filter.settings.title', 'Word filter')}
                         </button>
                     )}
+                    {pluginSettingsTabs.map((tab) => (
+                        <button
+                            key={tab.id}
+                            type="button"
+                            className="volt-purse-menu__item"
+                            onClick={() => {
+                                openPluginSettings(tab.id);
+                                setSettingsMenuOpen(false);
+                            }}
+                        >
+                            {tab.label}
+                        </button>
+                    ))}
                 </div>
             )}
             {seasonalCurrencies.length > 0 && (
@@ -263,6 +278,7 @@ export const PurseView: FC<{}> = (props) => {
                     ))}
                 </div>
             )}
+            <PluginScreenPartsView place="purse" />
         </Column>
     );
 };

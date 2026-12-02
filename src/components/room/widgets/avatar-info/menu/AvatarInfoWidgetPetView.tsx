@@ -14,6 +14,7 @@ import { useHasPermission, useRoom, useSessionInfo } from '../../../../../hooks'
 import { ContextMenuHeaderView } from '../../context-menu/ContextMenuHeaderView';
 import { ContextMenuListItemView } from '../../context-menu/ContextMenuListItemView';
 import { ContextMenuView } from '../../context-menu/ContextMenuView';
+import { PluginMenuItemsView } from '../../../../../plugins/PluginSlots';
 import { useWiredContextMenuItems, WiredContextMenuItemsView } from './WiredContextMenuItemsView';
 
 interface AvatarInfoWidgetPetViewProps {
@@ -112,6 +113,7 @@ export const AvatarInfoWidgetPetView: FC<AvatarInfoWidgetPetViewProps> = (props)
             <ContextMenuHeaderView>{avatarInfo.name}</ContextMenuHeaderView>
             <div className="air-avatar-menu-buttons">
                 <WiredContextMenuItemsView items={wiredMenu.items} onClick={wiredMenu.click} onClose={onClose} />
+                <PluginMenuItemsView info={avatarInfo} onClose={onClose} />
                 {mode === MODE_NORMAL && petRespectRemaining > 0 && (
                     <ContextMenuListItemView onClick={(event) => processAction('respect')}>
                         {LocalizeText('infostand.button.petrespect', ['count'], [petRespectRemaining.toString()])}

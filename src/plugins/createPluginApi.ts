@@ -14,6 +14,7 @@ import type {
     VoltPluginApi
 } from '../../packages/plugin-sdk';
 import { localizeWithFallback } from '../api';
+import { createExtensionApi } from './createExtensionApi';
 import { addLayeredStyle, folderFileUrl, versionedUrl } from './loading';
 import { PluginDialog, removeRecord, setPluginWindowOpen, usePluginParts } from './pluginParts';
 import { createMessagesApi } from './pluginMessages';
@@ -164,7 +165,7 @@ export const createPluginApi = (plugin: PluginInstance): VoltPluginApi => {
     };
     let isLinkTrackerAdded = false;
 
-    return {
+    const core: Omit<VoltPluginApi, keyof ReturnType<typeof createExtensionApi>> = {
         id: pluginId,
         version: plugin.version,
         windows: {
@@ -359,4 +360,6 @@ export const createPluginApi = (plugin: PluginInstance): VoltPluginApi => {
             };
         }
     };
+
+    return { ...core, ...createExtensionApi({ plugin, record, ownId, text, storage: core.storage }) };
 };
