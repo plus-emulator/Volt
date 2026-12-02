@@ -1,0 +1,60 @@
+/* The harbor theme. It draws the whole interface, so it only styles its own parts. */
+
+.harbor-landing {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 30%, #2d5f8a, #0b1d33);
+    color: #f3efe3;
+    font-family: Georgia, serif;
+}
+
+.harbor-landing h1 {
+    margin: 0 0 8px;
+    font-size: 56px;
+}
+
+.harbor-bar {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 52px;
+    padding: 0 12px;
+    background: #f3efe3;
+    border-bottom: 3px solid #b8862e;
+    font-family: Georgia, serif;
+}
+
+.harbor-bar button {
+    height: 32px;
+    padding: 0 12px;
+    border: 2px solid #0b1d33;
+    background: #ffffff;
+    color: #0b1d33;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.harbor-bar__friends {
+    color: #0b1d33;
+    font-size: 13px;
+}
+
+.harbor-bar__chat {
+    display: flex;
+    align-items: center;
+    width: 420px;
+    height: 38px;
+}
+
+.harbor-bar__friend-bar {
+    margin-left: auto;
+}

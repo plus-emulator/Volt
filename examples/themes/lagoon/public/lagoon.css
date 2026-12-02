@@ -1,0 +1,59 @@
+/* The lagoon theme. Theme CSS is outside every layer, so these rules win over Volt CSS without !important. */
+
+.lagoon-toolbar {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 48px;
+    padding: 0 10px;
+    background: linear-gradient(#1f7a80, #0f4c52);
+    border-top: 2px solid #7cc9cf;
+    font-family: Ubuntu, Arial, sans-serif;
+}
+
+.lagoon-toolbar button {
+    height: 30px;
+    padding: 0 10px;
+    border: 1px solid #bfe9ec;
+    border-radius: 6px;
+    background: #2f9aa1;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.lagoon-toolbar__name {
+    color: #e8f6f7;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.lagoon-toolbar__chat {
+    display: flex;
+    align-items: center;
+    width: 420px;
+    height: 38px;
+    margin-left: 12px;
+}
+
+.lagoon-toolbar__friends {
+    margin-left: auto;
+}
+
+.lagoon-settings {
+    width: 300px;
+}
+
+.lagoon-settings__row {
+    display: grid;
+    grid-template-columns: 110px 1fr 32px;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+}

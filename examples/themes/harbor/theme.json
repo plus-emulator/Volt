@@ -1,0 +1,8 @@
+{
+    "id": "harbor",
+    "name": "Harbor",
+    "version": "1.0.0",
+    "authors": ["Volt"],
+    "contract": "1.1",
+    "styles": ["harbor.css"]
+}

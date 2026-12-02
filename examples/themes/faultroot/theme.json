@@ -1,0 +1,7 @@
+{
+    "id": "faultroot",
+    "name": "Fault: a root that throws or never draws",
+    "version": "1.0.0",
+    "authors": ["Volt"],
+    "contract": "1.1"
+}
