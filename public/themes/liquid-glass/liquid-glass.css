@@ -4506,6 +4506,59 @@ input[type='radio']:active {
 }
 
 /* ------------------------------------------------------------------ */
+/* Touch layout: the tabs of the full-screen catalogue and navigator    */
+/* keep their touch height and become pills like on desktop.            */
+/* ------------------------------------------------------------------ */
+
+@layer volt-theme-force {
+    html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-tabs-shell .volt-card-tab-item,
+    html[data-volt-device='phone'] :is(.volt-navigator-air__tab, .volt-navigator-air__tab:hover),
+    html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-tabs-shell .volt-card-tab-item.volt-card-tab-item-active,
+    html[data-volt-device='phone'] :is(.volt-navigator-air__tab.is-active, .volt-navigator-air__tab.is-active:hover) {
+        height: 34px !important;
+        min-height: 34px !important;
+        max-height: 34px !important;
+        margin: 0 2px 0 0 !important;
+        padding-top: 5px !important;
+        border-width: 0 !important;
+        border-color: transparent !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-tab) !important;
+    }
+
+    html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-tabs-shell .volt-card-tab-item.volt-card-tab-item-active,
+    html[data-volt-device='phone'] :is(.volt-navigator-air__tab.is-active, .volt-navigator-air__tab.is-active:hover) {
+        border-image: none !important;
+        background: var(--lg-card) !important;
+        box-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), 0 0 0 1px var(--lg-hairline) !important;
+    }
+}
+
+/* The phone navigator tabs size to their label, so the label takes part in the layout and is centred. */
+@layer volt-theme-force {
+    html[data-volt-device='phone'] .volt-navigator-air__tab {
+        padding: 0 14px !important;
+    }
+
+    html[data-volt-device='phone'] .volt-navigator-air__tab .volt-navigator-air__tab-label {
+        position: static !important;
+    }
+}
+
+/* A window that fills the screen has no rounded corners. */
+@layer volt-theme-force {
+    .draggable-window[data-volt-window='screen'] [data-volt-part='window'] {
+        border-radius: 0 !important;
+    }
+}
+
+/* The page title of the full-screen catalogue is white text, made for the old dark title bar. */
+html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-touch-title :is(strong, span) {
+    color: var(--lg-text);
+}
+
+/* ------------------------------------------------------------------ */
 /* Motion                                                              */
 /* ------------------------------------------------------------------ */
 
