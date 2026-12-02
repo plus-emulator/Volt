@@ -180,7 +180,7 @@ export const createPluginApi = (plugin: PluginInstance): VoltPluginApi => {
                     return;
                 }
 
-                usePluginParts.setState((state) => ({ windows: { ...state.windows, [id]: { pluginId, component, isOpen: false } } }));
+                usePluginParts.setState((state) => ({ windows: { ...state.windows, [id]: { pluginId, plugin, component, isOpen: false } } }));
                 record(() => removeRecord('windows', id));
             },
             open: (id: string) => showWindow(id, () => true),

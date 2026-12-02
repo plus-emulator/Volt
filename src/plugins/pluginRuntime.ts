@@ -6,6 +6,8 @@ export const MAX_PLUGIN_ERRORS = 3;
 
 export interface PluginInstance {
     readonly id: string;
+    /** Each start of a plugin has its own number, so Volt can tell a new start from the one before it. */
+    readonly run: number;
     /** The plugin folder, ending with a slash. */
     readonly baseUrl: string;
     readonly version: string;
@@ -20,8 +22,7 @@ export interface PluginInstance {
 }
 
 const plugins = new Map<string, PluginInstance>();
-
-export const getPlugin = (id: string) => plugins.get(id);
+let lastRun = 0;
 
 /** `state` is `waiting` when the plugin stops because its server part stopped. */
 export const stopPlugin = (plugin: PluginInstance, reason: string, error?: unknown, state: PluginState = 'stopped') => {
@@ -122,7 +123,7 @@ export const createPluginInstance = (
     texts: Readonly<Record<string, string>>,
     messages: number | undefined
 ): PluginInstance => {
-    const plugin: PluginInstance = { id, baseUrl, version, texts, messages, cleanups: [], stopped: false, errors: 0 };
+    const plugin: PluginInstance = { id, run: ++lastRun, baseUrl, version, texts, messages, cleanups: [], stopped: false, errors: 0 };
 
     listenForPageErrors();
     plugins.set(id, plugin);

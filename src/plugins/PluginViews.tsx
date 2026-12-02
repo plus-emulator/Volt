@@ -7,7 +7,7 @@ import { NativeSimpleAlertView } from '../components/notification-center/views/n
 import { useHasPermission, useNotificationActions } from '../hooks';
 import { hotelReady, markHotelReady, PLUGIN_STATUS_LINK, PluginDialog, PluginWindow, setPluginWindowOpen, sortToolbarItems, usePluginParts } from './pluginParts';
 import { escapeHtml } from './pluginExtensions';
-import { getPlugin, reportPluginError } from './pluginRuntime';
+import { reportPluginError } from './pluginRuntime';
 import { PluginSettingsWindowsView } from './PluginSlots';
 import { PluginStateHost } from './PluginStateHost';
 import { PluginStatusView } from './PluginStatusView';
@@ -17,8 +17,8 @@ import { PluginScopeContext, publicParts } from './publicParts';
 const { Window, Text, LoadingSpinner } = publicParts;
 
 const PluginWindowView: FC<{ windowId: string; window: PluginWindow }> = ({ windowId, window }) => {
-    const { pluginId, component: Component } = window;
-    const scope = useMemo(() => ({ plugin: getPlugin(pluginId) ?? null, windowId, close: () => setPluginWindowOpen(windowId, () => false) }), [pluginId, windowId]);
+    const { pluginId, plugin, component: Component } = window;
+    const scope = useMemo(() => ({ plugin, windowId, close: () => setPluginWindowOpen(windowId, () => false) }), [plugin, windowId]);
 
     return (
         <PluginScopeContext value={scope}>
@@ -165,7 +165,7 @@ export const PluginWindowsView: FC<{}> = () => {
                     <PluginStateHost />
                 </Suspense>
             )}
-            {Object.entries(windows).map(([windowId, window]) => window.isOpen && <PluginWindowView key={windowId} windowId={windowId} window={window} />)}
+            {Object.entries(windows).map(([windowId, window]) => window.isOpen && <PluginWindowView key={`${windowId}:${window.plugin.run}`} windowId={windowId} window={window} />)}
             <PluginSettingsWindowsView />
             {dialogs.map((dialog) => (
                 <PluginDialogView key={dialog.key} dialog={dialog} />

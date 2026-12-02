@@ -205,7 +205,7 @@ export const createExtensionApi = ({ plugin, record, ownId, text, storage }: Plu
             return add(
                 'settingsTabs',
                 id,
-                { id, pluginId, label: text(tab.label), order: checkOrder(tab.order, 'settings.addTab()'), component: tab.component as ComponentType, isOpen: false },
+                { id, pluginId, plugin, label: text(tab.label), order: checkOrder(tab.order, 'settings.addTab()'), component: tab.component as ComponentType, isOpen: false },
                 'settings tab'
             );
         },
@@ -245,7 +245,7 @@ export const createExtensionApi = ({ plugin, record, ownId, text, storage }: Plu
             return add(
                 'screenParts',
                 id,
-                { id, pluginId, place: part.place, order: checkOrder(part.order, 'screen.add()'), component: part.component as ComponentType },
+                { id, pluginId, plugin, place: part.place, order: checkOrder(part.order, 'screen.add()'), component: part.component as ComponentType },
                 'screen part'
             );
         }

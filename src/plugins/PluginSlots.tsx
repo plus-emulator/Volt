@@ -5,7 +5,7 @@ import { ContextMenuListItemView } from '../components/room/widgets/context-menu
 import { beforeMenuOpens, describeMenu, MenuInfo } from './pluginExtensions';
 import { hasHooks } from './pluginHooks';
 import { PluginPanel, PluginSettingsTab, setSettingsTabOpen, sortByOrder, usePluginParts } from './pluginParts';
-import { getPlugin, reportPluginError } from './pluginRuntime';
+import { reportPluginError } from './pluginRuntime';
 import { PluginScopeContext, publicParts } from './publicParts';
 
 const { Window, LoadingSpinner } = publicParts;
@@ -17,8 +17,8 @@ const PluginPanelView: FC<{ panel: PluginPanel; kind: string; close?: () => void
     close,
     frame = (content) => content
 }) => {
-    const { id, pluginId, component: Component } = panel;
-    const scope = useMemo(() => ({ plugin: getPlugin(pluginId) ?? null, windowId: id, close: close ?? (() => {}) }), [pluginId, id, close]);
+    const { id, plugin, component: Component } = panel;
+    const scope = useMemo(() => ({ plugin, windowId: id, close: close ?? (() => {}) }), [plugin, id, close]);
 
     return (
         <PluginScopeContext value={scope}>
@@ -50,7 +50,7 @@ export const PluginScreenPartsView: FC<{ place: ScreenPlace }> = ({ place }) => 
     return (
         <div data-volt-plugin-place={place} style={PLACE_STYLES[place]}>
             {list.map((part) => (
-                <div key={part.id} data-volt-plugin={part.pluginId}>
+                <div key={`${part.id}:${part.plugin.run}`} data-volt-plugin={part.pluginId}>
                     <PluginPanelView panel={part} kind="screen part" />
                 </div>
             ))}
@@ -188,7 +188,7 @@ export const PluginSettingsWindowsView: FC<{}> = () => {
 
     return (
         <>
-            {tabs.map((tab) => tab.isOpen && <PluginSettingsWindowView key={tab.id} tab={tab} />)}
+            {tabs.map((tab) => tab.isOpen && <PluginSettingsWindowView key={`${tab.id}:${tab.plugin.run}`} tab={tab} />)}
         </>
     );
 };

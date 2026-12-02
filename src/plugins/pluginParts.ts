@@ -1,12 +1,15 @@
 import { ComponentType } from 'react';
 import type { MenuName, ScreenPlace } from '../../packages/plugin-sdk';
 import { createVoltStore } from '../state/createVoltStore';
+import type { PluginInstance } from './pluginRuntime';
 
 /** The link that opens the plugin status window for staff. */
 export const PLUGIN_STATUS_LINK = 'volt/plugin-status';
 
 export interface PluginWindow {
     pluginId: string;
+    /** The start of the plugin that added the window. */
+    plugin: PluginInstance;
     component: ComponentType;
     isOpen: boolean;
 }
@@ -65,6 +68,7 @@ export interface PluginRoomTool {
 export interface PluginPanel {
     id: string;
     pluginId: string;
+    plugin: PluginInstance;
     order: number;
     component: ComponentType;
 }
