@@ -174,6 +174,16 @@ html[data-lg-blur='off'] {
         letter-spacing: -0.01em !important;
     }
 
+    /* The title line starts at the top of the 20 px close button; with a 20 px line both share one middle line. */
+    .volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-title {
+        height: 20px !important;
+        line-height: 20px !important;
+    }
+
+    .volt-inventory-window.volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-title {
+        top: 2px !important;
+    }
+
     [data-volt-part='window-close'] {
         width: 20px !important;
         height: 20px !important;
@@ -220,14 +230,7 @@ html[data-lg-blur='off'] {
     text-shadow: none;
 }
 
-/* In the slim header and in alerts the title box starts at the top of the close button; this puts both on one middle line. */
-.theme-primary-slim > [data-volt-part='window-header'] [data-volt-part='window-title'] {
-    translate: 0 2px;
-}
 
-.volt-alert > [data-volt-part='window-header'] [data-volt-part='window-title'] {
-    translate: 0 1px;
-}
 
 [data-volt-part='window-close'] {
     border: 0;
@@ -370,6 +373,11 @@ html[data-lg-blur='off'] {
 
 [data-volt-part='tab'] .volt-card-tab-item-label {
     line-height: 25px;
+}
+
+/* A label drawn as a text picture sits at the top of the line; 5 px lower its letters are in the middle of the pill. */
+[data-volt-part='tab'] .volt-card-tab-item-label > [data-native-text] {
+    top: 5px;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1653,7 +1661,8 @@ input[type='radio']:active {
     }
 
     .volt-navigator-air__room-popover-thumbnail,
-    .volt-navigator-air__tile-thumb {
+    .volt-navigator-air__tile-thumb,
+    .volt-room-info__thumbnail {
         border-radius: 8px !important;
     }
 
@@ -1867,7 +1876,8 @@ input[type='radio']:active {
 
 /* The black thumbnail border is an important utility of Volt. It is clipped away and a hairline is drawn inside. */
 .volt-navigator-air__room-popover-thumbnail,
-.volt-navigator-air__tile-thumb {
+.volt-navigator-air__tile-thumb,
+.volt-room-info__thumbnail {
     box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
     clip-path: inset(1px round 7px);
 }
@@ -3004,6 +3014,11 @@ input[type='radio']:active {
         background: var(--lg-card) !important;
     }
 
+    /* The white content is a card with four round corners, not only the two at the bottom. */
+    [data-volt-part='window'].volt-room-info.volt-card-frame-3 > .volt-room-info__content {
+        border-radius: var(--lg-radius-card) !important;
+    }
+
     .volt-room-info .volt-room-info__action {
         border: 0 !important;
         border-image: none !important;
@@ -3032,6 +3047,92 @@ input[type='radio']:active {
 
 .volt-room-info .volt-room-info__action:active {
     transform: scale(0.97);
+}
+
+/* Buttons, lists and boxes of the room settings: the theme's shapes instead of the pixel skins. */
+@layer volt-theme-force {
+    :is(.volt-room-settings, .volt-ros-confirm, .volt-ros-filter) .ros-button,
+    :is(.volt-room-settings, .volt-ros-confirm, .volt-ros-filter) .ros-button:is(:hover, :active, :disabled) {
+        border-image-source: none !important;
+    }
+}
+
+:is(.volt-room-settings, .volt-ros-confirm, .volt-ros-filter) .ros-button {
+    border-color: transparent;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card) border-box;
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    image-rendering: auto;
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+/* The 32 px tall fit buttons are rounded squares, not ovals. */
+:is(.volt-room-settings, .volt-ros-confirm, .volt-ros-filter) .ros-button.ros-button-fit {
+    border-radius: 12px;
+}
+
+:is(.volt-room-settings, .volt-ros-confirm, .volt-ros-filter) .ros-button:hover {
+    background-color: var(--lg-select-hover);
+}
+
+:is(.volt-room-settings, .volt-ros-confirm, .volt-ros-filter) .ros-button:active:not(:disabled) {
+    background-color: var(--lg-card-sunken);
+    transform: scale(0.97);
+}
+
+:is(.volt-room-settings, .volt-ros-confirm, .volt-ros-filter) .ros-button:disabled {
+    background-color: var(--lg-card-soft);
+    color: var(--lg-text-muted);
+}
+
+.volt-ros-confirm .ros-button.ros-button-red {
+    background-color: var(--lg-danger);
+    box-shadow: inset 0 0 0 1px rgba(120, 0, 0, 0.2);
+}
+
+.volt-ros-confirm .ros-button.ros-button-red:hover {
+    background-color: var(--lg-danger-hover);
+}
+
+:is(.volt-room-settings, .volt-ros-confirm, .volt-ros-filter) .ros-list-border,
+.volt-room-settings .ros-bc-locked {
+    border-image: none;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.volt-room-settings .ros-search {
+    border-image: none;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+/* Text keeps a gap to the round edge of its field. */
+.volt-room-settings .ros-input {
+    padding-right: 7px;
+    padding-left: 7px;
+}
+
+.volt-room-settings .ros-textarea {
+    padding-top: 3px;
+}
+
+/* A label starts 15 px after its check box or radio button; 14 px controls leave a gap before the letters. */
+.volt-room-settings :is(.ros-check, .ros-radio) {
+    width: 14px;
+    height: 14px;
+    min-width: 14px;
+}
+
+.volt-room-settings .ros-check {
+    border-radius: 4px;
+    background-size: 10px 10px;
+}
+
+.volt-room-settings .ros-radio:checked {
+    background: radial-gradient(circle, #ffffff 0 2.5px, var(--lg-select) 3px);
 }
 
 .volt-room-settings .ros-viewport {
@@ -3791,6 +3892,11 @@ input[type='radio']:active {
 
 .volt-avatar-editor-wardrobe-slots::before {
     display: none;
+}
+
+/* The title picture sits 1 px higher than in the other windows. */
+.volt-avatar-editor-title {
+    top: 3px;
 }
 
 /* The name on the band is a white text raster; on the glass it is drawn dark. */
