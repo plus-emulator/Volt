@@ -47,8 +47,8 @@ export const FloorplanImportExport: FC<Props> = ({ state, dispatch, onClose, onS
             {showLoad ? (
                 <VoltCardHeaderView headerText={LocalizeText('floor.plan.editor.import.export')} onCloseClick={onClose} />
             ) : (
-                <div className="volt-card-header-shell drag-handler">
-                    <span className="volt-card-title">
+                <div className="volt-card-header-shell drag-handler" data-volt-part="window-header">
+                    <span className="volt-card-title" data-volt-part="window-title">
                         {isTouch ? (
                             LocalizeText('floor.plan.editor.import.export')
                         ) : (
@@ -58,6 +58,7 @@ export const FloorplanImportExport: FC<Props> = ({ state, dispatch, onClose, onS
                     <button
                         aria-label={LocalizeText('generic.close')}
                         className="volt-card-close-button"
+                        data-volt-part="window-close"
                         type="button"
                         onClick={onClose}
                         onPointerDown={(event) => event.stopPropagation()}

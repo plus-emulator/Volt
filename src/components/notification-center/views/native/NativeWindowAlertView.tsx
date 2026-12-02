@@ -66,16 +66,16 @@ export const NativeWindowAlertView: FC<NativeWindowAlertViewProps> = ({ title, m
 
     return (
         <DraggableWindow dragStyle={{ filter: 'drop-shadow(2.828px 2.828px 2px rgba(0, 0, 0, 0.349))' }} handleSelector=".volt-card-header-shell" offsetTop={growth / 2}>
-            <section ref={frameRef} aria-label={title} className="volt-alert volt-card-shell volt-card-frame-3 volt-native-confirm volt-native-window-alert" role="alertdialog">
-                <div className="volt-card-header-shell">
-                    <span className="volt-card-title">
+            <section ref={frameRef} aria-label={title} className="volt-alert volt-card-shell volt-card-frame-3 volt-native-confirm volt-native-window-alert" data-volt-part="window" role="alertdialog">
+                <div className="volt-card-header-shell" data-volt-part="window-header">
+                    <span className="volt-card-title" data-volt-part="window-title">
                         <CenteredField width={278}>
                             <NativeText background={0x377998} overrides={{ color: 0xffffff }} text={title} textStyle="u_frame_title" />
                         </CenteredField>
                     </span>
-                    <button aria-label={LocalizeText('generic.close')} className="volt-card-close-button" type="button" onClick={onClose} />
+                    <button aria-label={LocalizeText('generic.close')} className="volt-card-close-button" data-volt-part="window-close" type="button" onClick={onClose} />
                 </div>
-                <div className="volt-native-window-alert-body">
+                <div className="volt-native-window-alert-body" data-volt-part="window-content">
                     <div className="volt-native-window-alert-text">
                         <NativeText text={message} textStyle="u_regular" background={0xe9e9e1} maxWidth={210} />
                     </div>

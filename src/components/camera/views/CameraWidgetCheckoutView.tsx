@@ -321,13 +321,13 @@ export const CameraWidgetCheckoutView: FC<CameraWidgetCheckoutViewProps> = (prop
 
     return (
         <VoltCardView className="volt-camera-checkout" frameStyle={3} isResizable={false} theme="primary-slim">
-            <div className="volt-card-header-shell">
-                <span className="volt-card-title">
+            <div className="volt-card-header-shell" data-volt-part="window-header">
+                <span className="volt-card-title" data-volt-part="window-title">
                     <CameraCenteredText background={0x484949} color={0xffffff} text={LocalizeText('camera.confirm_phase.title')} textStyle="u_frame_title" width={340} />
                 </span>
-                <button aria-label={LocalizeText('generic.close')} className="volt-card-close-button" type="button" onClick={() => processAction('close')} />
+                <button aria-label={LocalizeText('generic.close')} className="volt-card-close-button" data-volt-part="window-close" type="button" onClick={() => processAction('close')} />
             </div>
-            <div className="volt-camera-checkout__list">
+            <div className="volt-camera-checkout__list" data-volt-part="window-content">
                 <div ref={productImageContainerRef} className={`volt-camera-checkout__image${hasRenderingFailed ? ' is-failed' : ''}`}>
                     {!isImageLoaded && !hasRenderingFailed && (
                         <div className="volt-camera-checkout__loading">

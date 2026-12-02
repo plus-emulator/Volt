@@ -284,8 +284,8 @@ export const NavigatorRoomCreatorView: FC = () => {
 
     return (
         <VoltCardView key={showVersion} uniqueKey="navigator-room-creator" handleSelector=".volt-room-creator-air__caption" frameStyle={3} isResizable={false} touchPresentation="full" dragStyle={{ filter: 'drop-shadow(2.828px 2.828px 2px rgba(0, 0, 0, 0.349))' }} initialPosition={position} unconstrainedPosition={true} onPositionChange={onPositionChange} className="volt-room-creator-air" role="dialog" aria-label={LocalizeText('navigator.createroom.title')}>
-            <div className="volt-card-header-shell volt-room-creator-air__caption">
-                <span className="volt-card-title volt-room-creator-air__title">
+            <div className="volt-card-header-shell volt-room-creator-air__caption" data-volt-part="window-header">
+                <span className="volt-card-title volt-room-creator-air__title" data-volt-part="window-title">
                     <NativeCenteredField className="volt-room-creator-air__title-field" width={565}>
                         <NativeText
                             text={LocalizeText('navigator.createroom.title')}
@@ -296,7 +296,7 @@ export const NavigatorRoomCreatorView: FC = () => {
                         />
                     </NativeCenteredField>
                 </span>
-                <button type="button" className="volt-card-close-button volt-room-creator-air__close" aria-label={LocalizeText('generic.close')} onClick={closeCreator} />
+                <button type="button" className="volt-card-close-button volt-room-creator-air__close" data-volt-part="window-close" aria-label={LocalizeText('generic.close')} onClick={closeCreator} />
             </div>
 
             <span className="volt-room-creator-air__label volt-room-creator-air__label--name">

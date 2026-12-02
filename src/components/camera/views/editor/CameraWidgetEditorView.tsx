@@ -260,8 +260,8 @@ export const CameraWidgetEditorView: FC<CameraWidgetEditorViewProps> = (props) =
 
     return (
         <VoltCardView className="volt-camera-editor" frameStyle={3} isResizable={false} style={{ resize: 'none' }}>
-            <div className="volt-card-header-shell">
-                <span className="volt-card-title">
+            <div className="volt-card-header-shell" data-volt-part="window-header">
+                <span className="volt-card-title" data-volt-part="window-title">
                     <CameraCenteredText
                         background={0x484949}
                         color={0xffffff}
@@ -271,9 +271,9 @@ export const CameraWidgetEditorView: FC<CameraWidgetEditorViewProps> = (props) =
                     />
                 </span>
                 <button aria-label={LocalizeText('generic.help')} className="volt-camera-editor__help" type="button" onClick={() => CreateLinkEvent('habbopages/camera')} />
-                <button aria-label={LocalizeText('generic.close')} className="volt-card-close-button" type="button" onClick={() => processAction('close')} />
+                <button aria-label={LocalizeText('generic.close')} className="volt-card-close-button" data-volt-part="window-close" type="button" onClick={() => processAction('close')} />
             </div>
-            <div className="volt-camera-editor__layout">
+            <div className="volt-camera-editor__layout" data-volt-part="window-content">
                 <div className="volt-camera-editor__effect-tabs" role="tablist">
                     {TABS.map((tab) => (
                         <button

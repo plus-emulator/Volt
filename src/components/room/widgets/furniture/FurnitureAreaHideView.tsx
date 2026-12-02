@@ -147,11 +147,12 @@ export const FurnitureAreaHideView: FC<{}> = () => {
                 touchPresentation="half"
                 uniqueKey="area-hide"
             >
-                <div className="volt-card-header-shell drag-handler">
-                    <span className="volt-card-title">{LocalizeText('widget.areahide.title')}</span>
+                <div className="volt-card-header-shell drag-handler" data-volt-part="window-header">
+                    <span className="volt-card-title" data-volt-part="window-title">{LocalizeText('widget.areahide.title')}</span>
                     <button
                         aria-label={LocalizeText('generic.close')}
                         className="volt-card-close-button"
+                        data-volt-part="window-close"
                         type="button"
                         onClick={onClose}
                         onPointerDown={(event) => event.stopPropagation()}

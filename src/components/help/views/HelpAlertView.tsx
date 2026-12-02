@@ -20,14 +20,14 @@ export const HelpAlertView: FC<{ message: string; onClose: () => void }> = ({ me
 
     return (
         <NativeModalView>
-            <section aria-label={title} aria-modal="true" className="volt-alert volt-card-shell volt-card-frame-3 volt-native-confirm volt-help-alert" role="alertdialog">
-                <div className="volt-card-header-shell">
-                    <span className="volt-card-title">
+            <section aria-label={title} aria-modal="true" className="volt-alert volt-card-shell volt-card-frame-3 volt-native-confirm volt-help-alert" data-volt-part="window" role="alertdialog">
+                <div className="volt-card-header-shell" data-volt-part="window-header">
+                    <span className="volt-card-title" data-volt-part="window-title">
                         <HelpFrameTitle text={title} width={278} />
                     </span>
-                    <button aria-label={LocalizeText('generic.close')} className="volt-card-close-button" type="button" onClick={onClose} />
+                    <button aria-label={LocalizeText('generic.close')} className="volt-card-close-button" data-volt-part="window-close" type="button" onClick={onClose} />
                 </div>
-                <div className="volt-help-alert-body">
+                <div className="volt-help-alert-body" data-volt-part="window-content">
                     <div className="volt-help-alert-text">
                         <HelpText text={message} maxWidth={210} />
                     </div>

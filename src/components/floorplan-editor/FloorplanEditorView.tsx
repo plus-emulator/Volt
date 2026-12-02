@@ -311,8 +311,8 @@ const OfficialFloorplanEditor: FC = () => {
                     touchPresentation="full"
                     isResizable
                 >
-                    <div className="volt-card-header-shell drag-handler">
-                        <span className="volt-card-title">
+                    <div className="volt-card-header-shell drag-handler" data-volt-part="window-header">
+                        <span className="volt-card-title" data-volt-part="window-title">
                             {isTouch ? (
                                 LocalizeText('floor.plan.editor.title')
                             ) : (
@@ -329,6 +329,7 @@ const OfficialFloorplanEditor: FC = () => {
                         <button
                             aria-label={LocalizeText('generic.close')}
                             className="volt-card-close-button"
+                            data-volt-part="window-close"
                             type="button"
                             onClick={hideEditor}
                             onPointerDown={(event) => event.stopPropagation()}

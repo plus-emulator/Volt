@@ -75,13 +75,14 @@ export const NativeSimpleAlertView: FC<NativeSimpleAlertViewProps> = (props) => 
                 aria-label={caption}
                 aria-modal="true"
                 className={`volt-alert volt-card-shell volt-card-frame-3 volt-native-alert is-simple${hasImage ? ' has-image' : ''}`}
+                data-volt-part="window"
                 role="alertdialog"
                 style={{ width: hasImage ? imageWidth + 320 : 310 }}
             >
-                <div className="volt-card-header-shell">
-                    <span className="volt-card-title">{caption}</span>
+                <div className="volt-card-header-shell" data-volt-part="window-header">
+                    <span className="volt-card-title" data-volt-part="window-title">{caption}</span>
                 </div>
-                <div className="volt-native-alert-list">
+                <div className="volt-native-alert-list" data-volt-part="window-content">
                     <div className="volt-native-alert-row">
                         {hasImage && (
                             <img

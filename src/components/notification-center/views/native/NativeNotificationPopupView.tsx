@@ -27,14 +27,15 @@ export const NativeNotificationPopupView: FC<NativeNotificationPopupViewProps> =
                 aria-label={title}
                 aria-modal="true"
                 className={`volt-alert volt-card-shell volt-card-frame-3 volt-native-alert is-popup`}
+                data-volt-part="window"
                 role="dialog"
             >
                 <div aria-hidden="true" className="volt-native-popup-tint" />
-                <div className="volt-card-header-shell">
-                    <span className="volt-card-title">{title}</span>
-                    <button aria-label={title} className="volt-card-close-button" type="button" onClick={onClose} />
+                <div className="volt-card-header-shell" data-volt-part="window-header">
+                    <span className="volt-card-title" data-volt-part="window-title">{title}</span>
+                    <button aria-label={title} className="volt-card-close-button" data-volt-part="window-close" type="button" onClick={onClose} />
                 </div>
-                <div className="volt-native-popup-list">
+                <div className="volt-native-popup-list" data-volt-part="window-content">
                     {hasImage && <img alt="" className="volt-native-popup-illustration" src={imageUrl} onError={() => setImageFailed(true)} />}
                     <div className="volt-native-popup-column">
                         <div className="volt-native-popup-message" dangerouslySetInnerHTML={{ __html: SanitizeHtml(message.replace(/\r\n|\r|\n/g, '<br />')) }} />

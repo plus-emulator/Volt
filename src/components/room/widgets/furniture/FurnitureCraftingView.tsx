@@ -112,14 +112,15 @@ export const FurnitureCraftingView: FC<{}> = () => {
                 aria-label={LocalizeText('crafting.title')}
                 aria-modal="true"
                 className="volt-card-shell volt-card-frame-3 volt-crafting"
+                data-volt-part="window"
                 role="dialog"
                 style={tintedFrameStyle}
             >
-                <div className="volt-card-header-shell">
-                    <span className="volt-card-title">{LocalizeText('crafting.title')}</span>
-                    <div className="volt-card-close-button" onClick={close} />
+                <div className="volt-card-header-shell" data-volt-part="window-header">
+                    <span className="volt-card-title" data-volt-part="window-title">{LocalizeText('crafting.title')}</span>
+                    <div className="volt-card-close-button" data-volt-part="window-close" onClick={close} />
                 </div>
-                <div className="volt-crafting__content">
+                <div className="volt-crafting__content" data-volt-part="window-content">
                     <img alt="" className="volt-crafting__background" draggable={false} src={craftBackground} />
                     <div className="volt-crafting__abs" style={at(398, 198, 131, 101)}>
                         {!!icon?.iconUrl && <PivotBitmap height={101} src={icon.iconUrl} width={131} zoom={2} />}

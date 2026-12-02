@@ -30,12 +30,12 @@ export const NativeConfirmView: FC<NativeConfirmViewProps> = ({ title, message, 
 
     return (
         <DraggableWindow dragStyle={{ filter: 'drop-shadow(2.828px 2.828px 2px rgba(0, 0, 0, 0.349))' }} handleSelector=".volt-card-header-shell" offsetTop={growth / 2}>
-            <section ref={frameRef} aria-label={title} className={`volt-alert volt-card-shell volt-card-frame-3 volt-native-confirm ${danger ? 'is-danger' : ''}`} role="dialog">
-                <div className="volt-card-header-shell">
+            <section ref={frameRef} aria-label={title} className={`volt-alert volt-card-shell volt-card-frame-3 volt-native-confirm ${danger ? 'is-danger' : ''}`} data-volt-part="window" role="dialog">
+                <div className="volt-card-header-shell" data-volt-part="window-header">
                     <WiredMenuLabel align="center" className="volt-native-confirm-title" color={0xffffff} text={title} textStyle="u_frame_title" width={286} />
-                    <button aria-label={cancelText} className="volt-card-close-button" type="button" onClick={onCancel} />
+                    <button aria-label={cancelText} className="volt-card-close-button" data-volt-part="window-close" type="button" onClick={onCancel} />
                 </div>
-                <div className="volt-native-confirm-body">
+                <div className="volt-native-confirm-body" data-volt-part="window-content">
                     <div className="volt-native-confirm-text">
                         <NativeText nativeResolution transparent background={0xe9e9e1} maxWidth={253} text={message} textStyle="u_regular" />
                         {children}
