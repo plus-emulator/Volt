@@ -2812,6 +2812,352 @@ input[type='radio']:active {
 }
 
 /* ------------------------------------------------------------------ */
+/* Reward track                                                        */
+/* ------------------------------------------------------------------ */
+
+@layer volt-theme-force {
+    .volt-reward-track .volt-reward-track-filter::before,
+    .volt-reward-track .volt-reward-track-filter:hover:not([data-active="true"])::before {
+        border: 0 !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: rgba(28, 34, 52, 0.06) !important;
+    }
+
+    .volt-reward-track .volt-reward-track-filter:hover:not([data-active="true"])::before {
+        background: rgba(255, 255, 255, 0.7) !important;
+    }
+
+    .volt-reward-track .volt-reward-track-filter[data-active="true"] {
+        color: var(--lg-text) !important;
+    }
+
+    .volt-reward-track .volt-reward-track-filter[data-active="true"]::before {
+        border: 0 !important;
+        border-image: none !important;
+        background: var(--lg-card) !important;
+        box-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), inset 0 0 0 1px var(--lg-hairline) !important;
+    }
+
+    :is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn::before {
+        border: 0 !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
+    }
+
+    :is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn:hover:not(:disabled)::before {
+        background: var(--lg-select-hover) !important;
+    }
+
+    :is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn:active:not(:disabled)::before {
+        background: var(--lg-card-sunken) !important;
+    }
+
+    :is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn:disabled::before {
+        background: var(--lg-card-soft) !important;
+    }
+
+    :is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn-premium::before {
+        background: #b265ce !important;
+        box-shadow: inset 0 0 0 1px rgba(80, 20, 110, 0.25) !important;
+    }
+
+    :is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn-premium:hover:not(:disabled)::before {
+        background: #bf78d8 !important;
+    }
+
+    :is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn-premium:active:not(:disabled)::before {
+        background: #9f52bb !important;
+    }
+
+    :is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn {
+        transition: transform 120ms var(--lg-ease) !important;
+    }
+
+    :is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn:active:not(:disabled) {
+        transform: scale(0.97) !important;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Cursed dragon adoption: the dark artwork stays; pill buttons        */
+/* ------------------------------------------------------------------ */
+
+@layer volt-theme-force {
+    .volt-cursed-dragon-content .volt-cursed-dragon-adopt {
+        border-color: transparent !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: #2b9196 border-box !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+        transition: transform 120ms var(--lg-ease) !important;
+    }
+
+    .volt-cursed-dragon-choice.is-purple .volt-cursed-dragon-adopt {
+        background: #8456a8 border-box !important;
+    }
+
+    .volt-cursed-dragon-content .volt-cursed-dragon-adopt:hover:not(:disabled) {
+        filter: brightness(1.1) !important;
+    }
+
+    .volt-cursed-dragon-content .volt-cursed-dragon-adopt:active:not(:disabled) {
+        transform: scale(0.97) !important;
+    }
+
+    .volt-cursed-dragon-content .volt-cursed-dragon-adopt:disabled {
+        opacity: 0.5 !important;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Avatar editor                                                       */
+/* The teal name band becomes part of the glass; the part area and the */
+/* wardrobe are light cards.                                           */
+/* ------------------------------------------------------------------ */
+
+@layer volt-theme-force {
+    .volt-avatar-editor-stage,
+    .volt-avatar-editor-nameplate,
+    .volt-avatar-editor-wardrobe {
+        background: transparent !important;
+    }
+
+    .volt-avatar-editor-wardrobe {
+        box-shadow: inset 1px 0 var(--lg-hairline) !important;
+    }
+
+    .volt-avatar-editor-stage::before {
+        left: 6px !important;
+        width: 476px !important;
+        border-radius: var(--lg-radius-card) !important;
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
+    }
+
+    .volt-avatar-editor .avatar-editor-tabs .volt-avatar-editor-main-tab {
+        height: 32px !important;
+        min-height: 32px !important;
+        max-height: 32px !important;
+        border-radius: 10px !important;
+        background: transparent !important;
+    }
+
+    .volt-avatar-editor .avatar-editor-tabs .volt-avatar-editor-main-tab:hover {
+        background: rgba(255, 255, 255, 0.6) !important;
+    }
+
+    .volt-avatar-editor .avatar-editor-tabs .volt-avatar-editor-main-tab.volt-card-tab-item-active {
+        background: var(--lg-card) !important;
+        box-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), inset 0 0 0 1px var(--lg-hairline) !important;
+    }
+
+    .volt-avatar-editor .volt-avatar-editor-save {
+        border-color: transparent !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-accent) border-box !important;
+        box-shadow: 0 0 0 1px var(--lg-accent-edge) !important;
+        transition: transform 120ms var(--lg-ease) !important;
+    }
+
+    .volt-avatar-editor .volt-avatar-editor-save:hover {
+        background: var(--lg-accent-hover) border-box !important;
+    }
+
+    .volt-avatar-editor .volt-avatar-editor-save:active {
+        background: var(--lg-accent-pressed) border-box !important;
+        transform: scale(0.97) !important;
+    }
+
+    .volt-avatar-editor .volt-avatar-editor-save:disabled {
+        background: var(--lg-card-soft) border-box !important;
+        box-shadow: 0 0 0 1px var(--lg-hairline) !important;
+    }
+
+    .volt-avatar-editor-wardrobe-slots {
+        border-radius: var(--lg-radius-card) !important;
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
+    }
+
+    .volt-avatar-editor-wardrobe-slots::before {
+        display: none !important;
+    }
+}
+
+/* The name on the band is a white text raster; on the glass it is drawn dark. */
+.volt-avatar-editor-name-text canvas {
+    filter: brightness(0.15);
+}
+
+/* ------------------------------------------------------------------ */
+/* Wired creator tools                                                 */
+/* ------------------------------------------------------------------ */
+
+@layer volt-theme-force {
+    .volt-wired-menu__tab {
+        top: 2px !important;
+        height: 28px !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: rgba(28, 34, 52, 0.06) !important;
+        image-rendering: auto !important;
+    }
+
+    .volt-wired-menu__tab-caption {
+        top: 7px !important;
+    }
+
+    .volt-wired-menu__tab:hover {
+        background: rgba(255, 255, 255, 0.6) !important;
+    }
+
+    .volt-wired-menu__tab.is-active {
+        background: var(--lg-card) !important;
+        box-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), inset 0 0 0 1px var(--lg-hairline) !important;
+    }
+
+    /* The title band keeps the Wired colour, as a rounded card. */
+    .volt-wired-menu__header {
+        background: transparent !important;
+        clip-path: inset(0 6px round var(--lg-radius-card)) !important;
+    }
+
+    .volt-wired-menu__header-inner {
+        inset: 0 !important;
+        width: auto !important;
+        height: auto !important;
+        background: #2f5a6b !important;
+    }
+
+    .volt-wired-menu__button {
+        border-color: transparent !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) border-box !important;
+        box-shadow: 0 0 0 1px var(--lg-hairline-strong) !important;
+        image-rendering: auto !important;
+    }
+
+    .volt-wired-menu__button:hover:enabled {
+        background: var(--lg-select-hover) border-box !important;
+    }
+
+    .volt-wired-menu__button:is(:active:enabled, .is-selected) {
+        background: var(--lg-card-sunken) border-box !important;
+    }
+
+    .volt-wired-menu__button:disabled {
+        background: var(--lg-card-soft) border-box !important;
+        box-shadow: 0 0 0 1px var(--lg-hairline) !important;
+    }
+
+    .volt-wired-menu__button.is-danger {
+        background: var(--lg-danger) border-box !important;
+        box-shadow: 0 0 0 1px rgba(120, 0, 0, 0.2) !important;
+    }
+
+    .volt-wired-menu__button.is-danger:hover:enabled {
+        background: var(--lg-danger-hover) border-box !important;
+    }
+
+    .volt-wired-menu__button.is-danger:active:enabled {
+        background: var(--lg-danger-pressed) border-box !important;
+    }
+
+    .volt-wired-menu__button.is-danger:disabled {
+        background: #f2a3a3 border-box !important;
+    }
+
+    .volt-wired-menu__table-border {
+        border: 1px solid var(--lg-hairline-strong) !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-sm) !important;
+        background: var(--lg-card) !important;
+    }
+
+    .volt-wired-menu__dropdown {
+        border-color: transparent !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) var(--lg-chevron-down) right 9px center / 10px 10px no-repeat !important;
+        background-origin: border-box !important;
+        box-shadow: 0 0 0 1px var(--lg-hairline-strong) !important;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Camera: a dark smoked body like the purse, the viewfinder rounded   */
+/* ------------------------------------------------------------------ */
+
+@layer volt-theme-force {
+    .volt-camera-capture__body {
+        border-radius: 18px !important;
+        background: var(--lg-smoke-light), rgba(28, 31, 40, 0.96) !important;
+        box-shadow: var(--lg-smoke-edge), var(--lg-shadow-window) !important;
+    }
+
+    .volt-camera-capture__body::before {
+        top: 36px !important;
+        left: 9px !important;
+        width: 320px !important;
+        height: 320px !important;
+        border-radius: var(--lg-radius-card) !important;
+        background: none !important;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16) !important;
+    }
+
+    .volt-camera-capture .volt-camera-viewfinder {
+        border-radius: var(--lg-radius-card) !important;
+    }
+
+    .volt-camera-capture__close {
+        width: 20px !important;
+        height: 20px !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-danger) !important;
+    }
+
+    .volt-camera-capture__close:hover {
+        background: var(--lg-danger-hover) !important;
+    }
+
+    .volt-camera-capture__close:active {
+        background: var(--lg-danger-pressed) !important;
+    }
+
+    .volt-camera-capture__close::before,
+    .volt-camera-capture__close::after {
+        content: '' !important;
+        position: absolute !important;
+        inset: 0 !important;
+        width: 10px !important;
+        height: 2px !important;
+        margin: auto !important;
+        border-radius: 2px !important;
+        background: #ffffff !important;
+        transform: rotate(45deg) !important;
+    }
+
+    .volt-camera-capture__close::after {
+        transform: rotate(-45deg) !important;
+    }
+
+    .volt-camera-capture__help {
+        width: 20px !important;
+        height: 20px !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: rgba(255, 255, 255, 0.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7.6 7.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.7v.4' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='14.6' r='1.1' fill='%23ffffff'/%3E%3C/svg%3E") center / 18px 18px no-repeat !important;
+    }
+
+    .volt-camera-capture__help:hover {
+        background-color: rgba(255, 255, 255, 0.24) !important;
+    }
+}
+
+/* ------------------------------------------------------------------ */
 /* Motion                                                              */
 /* ------------------------------------------------------------------ */
 
