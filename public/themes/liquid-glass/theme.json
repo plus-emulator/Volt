@@ -17,7 +17,7 @@
         "--volt-card-focus": "#63c5e9",
         "--volt-card-radius": "16px",
         "--volt-toolbar-background": "rgba(250, 251, 253, 0.9)",
-        "--volt-hud-strip": "rgba(250, 251, 253, 0.92)",
+        "--volt-hud-strip": "#f4f5f9",
         "--habbo-text": "#2a2f3a",
         "--habbo-text-muted": "#5f6673",
         "--habbo-tab": "rgba(28, 34, 52, 0.12)",
