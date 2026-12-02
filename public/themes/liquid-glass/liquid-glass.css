@@ -911,6 +911,11 @@ input[type='radio']:active {
         box-shadow: var(--lg-edge), var(--lg-shadow-bar) !important;
     }
 
+    /* The toolbar group floats 6 px higher, so the menu above it moves up as well. */
+    .volt-toolbar-me-popup {
+        translate: 3px -6px !important;
+    }
+
     .volt-toolbar-me-popup::after {
         display: none !important;
     }
@@ -3322,6 +3327,30 @@ input[type='radio']:active {
 
 .volt-group-native .volt-group-native__text.is-title canvas {
     filter: invert(1);
+}
+
+/* ------------------------------------------------------------------ */
+/* Command list (:commands)                                            */
+/* ------------------------------------------------------------------ */
+
+@layer volt-theme-force {
+    .notification-command-row {
+        border-radius: 8px !important;
+        background: var(--lg-card) !important;
+    }
+
+    .notification-command-row:nth-child(even) {
+        background: var(--lg-card-soft) !important;
+    }
+
+    .notification-command-row:hover {
+        background: var(--lg-select-hover) !important;
+        border-color: var(--lg-select-edge) !important;
+    }
+
+    .notification-command-row:active {
+        background: var(--lg-select-soft) !important;
+    }
 }
 
 /* ------------------------------------------------------------------ */
