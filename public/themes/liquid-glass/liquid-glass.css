@@ -9185,6 +9185,45 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 }
 
 /* ------------------------------------------------------------------ */
+/* Doorbell and password prompt                                        */
+/* ------------------------------------------------------------------ */
+
+/* Cancel and Deny are red in the standard look; here they are white pills like Cancel in the other windows.
+   The owner list has one row per visitor, so its Accept buttons are white pills too. */
+:is(.volt-navigator-doorbell, .volt-widget-doorbell) .air-skin-button[data-air-kind='red']::before,
+.volt-widget-doorbell .air-skin-button[data-air-kind='shiny-thick-green']::before {
+    border-color: var(--lg-hairline-strong);
+    background: var(--lg-card);
+    box-shadow: inset 0 -1px 0 rgba(28, 34, 52, 0.06);
+}
+
+:is(.volt-navigator-doorbell, .volt-widget-doorbell) .air-skin-button[data-air-kind='red']:hover::before,
+.volt-widget-doorbell .air-skin-button[data-air-kind='shiny-thick-green']:hover::before {
+    background: #f7f8fa;
+}
+
+:is(.volt-navigator-doorbell, .volt-widget-doorbell) .air-skin-button[data-air-kind='red']:active::before,
+.volt-widget-doorbell .air-skin-button[data-air-kind='shiny-thick-green']:active::before {
+    background: var(--lg-card-sunken);
+}
+
+:is(.volt-navigator-doorbell, .volt-widget-doorbell) .air-skin-button[data-air-kind='red'] .air-skin-button__caption {
+    filter: brightness(0);
+    opacity: 0.82;
+}
+
+/* Try password waits for a password: faded, as in the standard look. */
+.volt-navigator-doorbell .air-skin-button.is-disabled::before {
+    border-color: var(--lg-hairline);
+    background: var(--lg-card-soft);
+    box-shadow: none;
+}
+
+.volt-navigator-doorbell .air-skin-button.is-disabled .air-skin-button__caption {
+    opacity: 0.38;
+}
+
+/* ------------------------------------------------------------------ */
 /* Touch layout: the tabs of the full-screen catalogue and navigator    */
 /* keep their touch height and become pills like on desktop.            */
 /* ------------------------------------------------------------------ */
