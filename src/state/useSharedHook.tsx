@@ -1,4 +1,5 @@
 import { ReactNode, Suspense, useLayoutEffect, useSyncExternalStore } from 'react';
+import { ErrorBoundary } from 'react-error-boundary';
 import { useStore } from 'zustand';
 import { createStore, StoreApi } from 'zustand/vanilla';
 
@@ -6,6 +7,8 @@ type SourceHook<T> = () => T;
 
 interface SharedHookResource<T> {
     Host: () => null;
+    /** The hook threw. Its readers go on with the last state, or an empty one, instead of waiting for ever. */
+    fail(): void;
     ready: boolean;
     readyPromise: Promise<void>;
     request(): void;
@@ -45,8 +48,19 @@ const createSharedHookResource = <T,>(useSourceHook: SourceHook<T>): SharedHookR
         resolveReady = resolve;
     });
     const store = createStore<T>(() => ({}) as T);
+    const markReady = () => {
+        if (resource.ready) return;
+
+        resource.ready = true;
+        resolveReady();
+        // Readiness changes the registry as well as the promise. Notify
+        // its external-store subscribers so dependent hosts can render
+        // together, without a Suspense retry delay for each boot layer.
+        queueRegistryChange();
+    };
     const resource: SharedHookResource<T> = {
         Host: null,
+        fail: markReady,
         ready: false,
         readyPromise,
         request: () => {
@@ -63,15 +77,7 @@ const createSharedHookResource = <T,>(useSourceHook: SourceHook<T>): SharedHookR
 
         useLayoutEffect(() => {
             store.setState(snapshot, true);
-
-            if (!resource.ready) {
-                resource.ready = true;
-                resolveReady();
-                // Readiness changes the registry as well as the promise. Notify
-                // its external-store subscribers so dependent hosts can render
-                // together, without a Suspense retry delay for each boot layer.
-                queueRegistryChange();
-            }
+            markReady();
         }, [snapshot]);
 
         return null;
@@ -102,6 +108,8 @@ export const registerSharedHook = <T,>(useSourceHook: SourceHook<T>) => {
 };
 
 export const useSharedHook = <T,>(useSourceHook: SourceHook<T>): T => {
+    if (typeof useSourceHook !== 'function') throw new TypeError('useSharedHook needs a hook function');
+
     const resource = getSharedHookResource(useSourceHook);
 
     resource.request();
@@ -119,10 +127,20 @@ export const SharedHookRegistry = ({ children, fallback = null }: { children: Re
             {[...requestedResources].map((resource, index) => {
                 const Host = resource.Host;
 
+                // A theme or plugin can share its own hook, so each one has its own guard: an error stays inside that hook.
                 return (
-                    <Suspense fallback={null} key={index}>
-                        <Host />
-                    </Suspense>
+                    <ErrorBoundary
+                        fallback={null}
+                        key={index}
+                        onError={(error) => {
+                            console.error('[shared hooks] a shared hook stopped after an error', error);
+                            resource.fail();
+                        }}
+                    >
+                        <Suspense fallback={null}>
+                            <Host />
+                        </Suspense>
+                    </ErrorBoundary>
                 );
             })}
             <Suspense fallback={fallback}>{children}</Suspense>
