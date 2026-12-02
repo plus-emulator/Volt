@@ -9195,6 +9195,11 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     background: var(--lg-card);
 }
 
+/* Group badges are pixel art: drawn sharp when scaled, as in the standard look. */
+:is(.volt-extended-profile, .volt-extended-profile-groups) .group-badge {
+    image-rendering: var(--volt-pixel-art, pixelated);
+}
+
 .volt-profile-badge-details::before {
     border: 1px solid var(--lg-hairline);
     border-image: none;
