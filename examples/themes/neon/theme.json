@@ -79,11 +79,9 @@
         "--volt-card-tabs-background": "#f1eaf5",
         "--volt-card-text": "#170e1c",
         "--volt-card-title": "#f1eaf5",
-        "--volt-dock-width": "480px",
         "--volt-hud-strip": "rgba(49, 28, 59, 0.78)",
         "--volt-reward-track-text": "#170d1c",
-        "--volt-toolbar-background": "rgba(49, 28, 59, 0.6392156862745098)",
-        "--volt-touch-target": "48px"
+        "--volt-toolbar-background": "rgba(49, 28, 59, 0.6392156862745098)"
     },
     "images": {
         "button": {

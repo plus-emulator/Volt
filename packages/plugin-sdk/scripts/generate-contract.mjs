@@ -31,7 +31,8 @@ const codeReferences = text => [ ...references(text), ...[ ...text.matchAll(TAIL
 
 // Internal switches of Volt. A theme value on the page root would break them.
 // --volt-native-text-halo points at an SVG filter that Volt draws itself.
-const INTERNAL_VARIABLES = new Set([ '--volt-native-text-halo' ]);
+// --volt-dock-width and --volt-touch-target size the touch layout in rules with !important.
+const INTERNAL_VARIABLES = new Set([ '--volt-native-text-halo', '--volt-dock-width', '--volt-touch-target' ]);
 
 /** A rule for the page root element itself, such as `:root` or `html[data-volt-device='phone']`. */
 const isRootRule = rule => rule.selectors.every(selector => /^(:root|html)(\[[^\]]*\])*$/.test(selector));
@@ -64,11 +65,12 @@ const readRootVariables = (cssFiles, codeFiles, setAtRunTime) =>
 
         dependencies.set(decl.prop, [ ...(dependencies.get(decl.prop) ?? []), ...references(decl.value) ]);
 
+        // A theme value on the page root loses to a Volt declaration with !important on any element.
+        if(decl.important) important.add(decl.prop);
+
         if(decl.parent.type !== 'rule' || !isRootRule(decl.parent)) return;
 
         // Volt sets a switch again on the page root per device or in a media query. A theme value there would win over it.
-        if(decl.important) important.add(decl.prop);
-
         if(decl.parent.selector === ':root' && decl.parent.parent.type === 'root')
         {
             rootValues.set(decl.prop, decl.value);

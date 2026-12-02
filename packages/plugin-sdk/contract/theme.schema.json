@@ -113,11 +113,9 @@
                     "--volt-card-tabs-background",
                     "--volt-card-text",
                     "--volt-card-title",
-                    "--volt-dock-width",
                     "--volt-hud-strip",
                     "--volt-reward-track-text",
-                    "--volt-toolbar-background",
-                    "--volt-touch-target"
+                    "--volt-toolbar-background"
                 ]
             },
             "additionalProperties": {

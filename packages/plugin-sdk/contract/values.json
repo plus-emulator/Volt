@@ -73,11 +73,9 @@
         "--volt-card-tabs-background",
         "--volt-card-text",
         "--volt-card-title",
-        "--volt-dock-width",
         "--volt-hud-strip",
         "--volt-reward-track-text",
-        "--volt-toolbar-background",
-        "--volt-touch-target"
+        "--volt-toolbar-background"
     ],
     "standard": {
         "--catalog-builder-select": "#ff8d00",
@@ -151,10 +149,8 @@
         "--volt-card-tabs-background": "#ffffff",
         "--volt-card-text": "var(--habbo-text, #151515)",
         "--volt-card-title": "#ffffff",
-        "--volt-dock-width": "448px",
         "--volt-hud-strip": "rgba(46, 45, 41, 0.78)",
         "--volt-reward-track-text": "#000000",
-        "--volt-toolbar-background": "rgba(46, 45, 41, 0.6392156862745098)",
-        "--volt-touch-target": "44px"
+        "--volt-toolbar-background": "rgba(46, 45, 41, 0.6392156862745098)"
     }
 }
