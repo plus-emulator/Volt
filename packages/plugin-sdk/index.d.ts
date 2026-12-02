@@ -273,6 +273,88 @@ export declare const ScrollArea: FC<ScrollAreaProps>;
 export declare const ProgressBar: FC<ProgressBarProps>;
 export declare const LoadingSpinner: FC<{}>;
 
+export interface DropdownOption<T extends string | number> {
+    value: T;
+    label: string;
+}
+
+export interface DropdownProps<T extends string | number> {
+    options: DropdownOption<T>[];
+    value: T;
+    onChange(value: T): void;
+    disabled?: boolean;
+}
+
+export interface GridProps {
+    /** Columns of equal width. Without it the parts fill the row. */
+    columns?: number;
+    gap?: 0 | 1 | 2 | 3;
+    children?: ReactNode;
+}
+
+export interface FormGroupProps {
+    label?: string;
+    children?: ReactNode;
+}
+
+export interface SliderProps {
+    value: number;
+    onChange(value: number): void;
+    min?: number;
+    max?: number;
+    step?: number;
+    disabled?: boolean;
+}
+
+export interface AvatarImageProps {
+    figure: string;
+    gender?: 'M' | 'F';
+    /** 0 to 7. 2 looks to the front right. */
+    direction?: number;
+    headOnly?: boolean;
+    scale?: number;
+}
+
+export interface FurniImageProps {
+    typeId: number;
+    kind?: 'floor' | 'wall';
+    direction?: number;
+}
+
+export interface BadgeImageProps {
+    code: string;
+    /** A group badge code instead of a badge code. */
+    isGroup?: boolean;
+    grayscale?: boolean;
+    scale?: number;
+}
+
+export interface PetImageProps {
+    typeId: number;
+    paletteId?: number;
+    /** A colour as a number, for example 0xffffff. */
+    color?: number;
+    direction?: number;
+    headOnly?: boolean;
+}
+
+export interface CurrencyIconProps {
+    /** -1 is credits. */
+    type: number;
+    big?: boolean;
+}
+
+export declare function Dropdown<T extends string | number>(props: DropdownProps<T>): ReactNode;
+export declare const Grid: FC<GridProps>;
+/** A group of fields with a label above them. */
+export declare const FormGroup: FC<FormGroupProps>;
+export declare const Slider: FC<SliderProps>;
+export declare const AvatarImage: FC<AvatarImageProps>;
+export declare const FurniImage: FC<FurniImageProps>;
+export declare const BadgeImage: FC<BadgeImageProps>;
+export declare const PetImage: FC<PetImageProps>;
+export declare const CurrencyIcon: FC<CurrencyIconProps>;
+
 /** The parts of the Volt interface that a theme can replace, with the props Volt gives each one. */
 export interface PartProps {
     'core.toolbar': { isInRoom: boolean };

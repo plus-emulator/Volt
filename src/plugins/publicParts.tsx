@@ -1,22 +1,37 @@
-import { ChangeEvent, createContext, FC, useContext, useEffect } from 'react';
+import { ChangeEvent, createContext, FC, ReactNode, useContext, useEffect } from 'react';
 import type {
+    AvatarImageProps,
+    BadgeImageProps,
     ButtonProps,
     CheckboxProps,
+    CurrencyIconProps,
+    DropdownProps,
     FlexProps,
+    FormGroupProps,
+    FurniImageProps,
+    GridProps,
     InputProps,
+    PetImageProps,
     PlaceProps,
     ProgressBarProps,
     ScrollAreaProps,
+    SliderProps,
     TabsProps,
     TextProps,
     WindowProps
 } from '../../packages/plugin-sdk';
 import { localizeWithFallback } from '../api';
 import {
-    Button as VoltButton,
     ClassicScrollAreaView,
+    LayoutAvatarImageView,
+    LayoutBadgeImageView,
+    LayoutCurrencyIcon,
+    LayoutFurniImageView,
     LayoutLoadingSpinnerView,
+    LayoutPetImageView,
     LayoutProgressBar,
+    Slider as VoltSlider,
+    Button as VoltButton,
     Text as VoltText,
     VoltCardContentView,
     VoltCardHeaderView,
@@ -24,6 +39,7 @@ import {
     VoltCardTabsView,
     VoltCardView
 } from '../common';
+import { HabboDropMenuView } from '../common/dropmenu/HabboDropMenuView';
 import { isPlaceName, PlaceView } from '../shell/namedPlaces';
 import { guard, PluginInstance } from './pluginRuntime';
 import { addPluginProblem, addThemeProblem, usePluginStatus } from './pluginStatus';
@@ -163,6 +179,57 @@ const LoadingSpinner: FC<{}> = () => (
     </div>
 );
 
+const Dropdown = <T extends string | number>({ options, value, onChange, disabled }: DropdownProps<T>): ReactNode => {
+    const change = useGuarded('input', onChange);
+    const list = (Array.isArray(options) ? options : []).map((option) => ({ value: option.value, label: String(option.label) }));
+    const selected = list.find((option) => option.value === value);
+
+    return <HabboDropMenuView label={selected?.label ?? ''} options={list} value={value} disabled={disabled} onSelect={(next: T) => change?.(next)} />;
+};
+
+const Grid: FC<GridProps> = ({ columns, gap = 1, children }) => (
+    <div
+        className={`grid ${GAP_CLASSES[gap] ?? 'gap-1'}`}
+        style={{ gridTemplateColumns: columns > 0 ? `repeat(${Math.floor(columns)}, minmax(0, 1fr))` : 'repeat(auto-fill, minmax(40px, 1fr))' }}
+    >
+        {children}
+    </div>
+);
+
+const FormGroup: FC<FormGroupProps> = ({ label, children }) => (
+    <div className="form-group flex flex-col gap-1">
+        {label !== undefined && <VoltText bold>{String(label)}</VoltText>}
+        {children}
+    </div>
+);
+
+const Slider: FC<SliderProps> = ({ value, onChange, min = 0, max = 100, step = 1, disabled }) => {
+    const change = useGuarded('input', onChange);
+
+    return <VoltSlider value={Number(value) || 0} min={min} max={max} step={step} disabled={disabled} onChange={(next: number | number[]) => change?.(Array.isArray(next) ? next[0] : next)} />;
+};
+
+/** A head fills its parent, so it gets a box of its own. */
+const AvatarImage: FC<AvatarImageProps> = ({ figure, gender = 'M', direction = 2, headOnly, scale = 1 }) => {
+    const image = <LayoutAvatarImageView figure={String(figure ?? '')} gender={gender === 'F' ? 'F' : 'M'} direction={direction} headOnly={headOnly} scale={scale} />;
+
+    return headOnly ? <div style={{ position: 'relative', width: 54 * scale, height: 62 * scale }}>{image}</div> : image;
+};
+
+const FurniImage: FC<FurniImageProps> = ({ typeId, kind = 'floor', direction = 2 }) => (
+    <LayoutFurniImageView productType={kind === 'wall' ? 'i' : 's'} productClassId={Number(typeId)} direction={direction} />
+);
+
+const BadgeImage: FC<BadgeImageProps> = ({ code, isGroup, grayscale, scale = 1 }) => (
+    <LayoutBadgeImageView badgeCode={String(code ?? '')} isGroup={isGroup} isGrayscale={grayscale} scale={scale} />
+);
+
+const PetImage: FC<PetImageProps> = ({ typeId, paletteId = 0, color = 0xffffff, direction = 2, headOnly }) => (
+    <LayoutPetImageView typeId={Number(typeId)} paletteId={paletteId} petColor={color} direction={direction} headOnly={headOnly} />
+);
+
+const CurrencyIcon: FC<CurrencyIconProps> = ({ type, big }) => <LayoutCurrencyIcon type={Number(type)} big={big} />;
+
 /** Only a theme part takes a named place. In a plugin window, or with a name that is not a place, it is a plain element. */
 const Place: FC<PlaceProps> = ({ name, id, className, style }) => {
     const { plugin } = useContext(PluginScopeContext);
@@ -188,4 +255,26 @@ const Place: FC<PlaceProps> = ({ name, id, className, style }) => {
 };
 
 /** The public interface parts of the stable API. Each one is a thin cover over the part Volt uses itself. */
-export const publicParts = { Window, Button, Text, Tabs, Input, Checkbox, Flex, Column, ScrollArea, ProgressBar, LoadingSpinner, Place };
+export const publicParts = {
+    Window,
+    Button,
+    Text,
+    Tabs,
+    Input,
+    Checkbox,
+    Flex,
+    Column,
+    ScrollArea,
+    ProgressBar,
+    LoadingSpinner,
+    Place,
+    Dropdown,
+    Grid,
+    FormGroup,
+    Slider,
+    AvatarImage,
+    FurniImage,
+    BadgeImage,
+    PetImage,
+    CurrencyIcon
+};
