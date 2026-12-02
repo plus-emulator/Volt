@@ -36,9 +36,11 @@
     --lg-select-ring: 0 0 0 2px var(--lg-select);
     /* The darker blue of the selections, with 3 to 1 against the glass. */
     --lg-focus: #1c7fa8;
-    /* A tab that is not selected is a light tint of the glass, so it stays visible on every backdrop. */
-    --lg-tab: rgba(28, 34, 52, 0.08);
-    --lg-tab-hover: rgba(255, 255, 255, 0.7);
+    /* Tabs are opaque, so every tab of a row has the same shade whatever lies behind the glass. Hover is darker, so it never looks selected. */
+    --lg-tab: #e3e5ea;
+    --lg-tab-hover: #d8dadf;
+    /* A selected tab: a white pill with a soft shadow and a hairline ring outside its edge, so it keeps the size of the others. */
+    --lg-tab-selected-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), 0 0 0 1px var(--lg-hairline);
 
     /* Glass with blur behind it, and the solid fill that stands in for it. */
     --lg-glass: rgba(246, 247, 251, 0.96);
@@ -365,12 +367,12 @@ html[data-lg-blur='off'] {
 
     [data-volt-part='tab']:is(.active, .is-active, .volt-card-tab-item-active, [aria-selected='true']) {
         background: var(--lg-card) !important;
-        box-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), inset 0 0 0 1px var(--lg-hairline) !important;
+        box-shadow: var(--lg-tab-selected-shadow) !important;
         color: var(--lg-text) !important;
     }
 
-    /* A tab with a measured width has no room for a wide padding once its text is bold. */
-    [data-volt-part='tab'][style*='width'] {
+    /* A tab with a measured width has no room for a wide padding once its text is bold. Touch tabs are wider. */
+    html:not([data-volt-touch='on']) [data-volt-part='tab'][style*='width'] {
         padding: 0 4px 1px !important;
     }
 }
@@ -396,6 +398,23 @@ html[data-lg-blur='off'] {
 
 [data-volt-part='tab'] .volt-card-tab-item-label {
     line-height: 25px;
+}
+
+/* A count on a tab stands after its label, so it never covers a letter. */
+@layer volt-theme-force {
+    [data-volt-part='tab'] > .layout-item-count {
+        position: relative !important;
+        top: auto !important;
+        right: auto !important;
+        min-width: 15px !important;
+        height: 15px !important;
+        margin-left: 5px !important;
+        padding: 0 4px !important;
+        border: 0 !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-danger) !important;
+        font: 700 9px/15px var(--lg-font) !important;
+    }
 }
 
 /* A label drawn as a text picture sits at the top of the line; 5 px lower its letters are in the middle of the pill. */
@@ -1548,7 +1567,7 @@ html:not([data-volt-touch='on']) [data-volt-part='chat-field'].swf-chat-input {
 .swf-chat-font-option.is-active:hover {
     border-image: none;
     background: var(--lg-card);
-    box-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), inset 0 0 0 1px var(--lg-hairline);
+    box-shadow: var(--lg-tab-selected-shadow);
     color: var(--lg-text);
 }
 
@@ -2069,7 +2088,7 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
     .volt-navigator-air__tab {
         min-height: 26px !important;
         max-height: 26px !important;
-        margin: 0 1px !important;
+        margin: 0 !important;
     }
 
     .volt-navigator-air__help {
@@ -3723,7 +3742,7 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
 
 .messenger-window .messenger-avatar-tab.active > .messenger-native-border {
     background: var(--lg-card);
-    box-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), inset 0 0 0 1px var(--lg-hairline);
+    box-shadow: var(--lg-tab-selected-shadow);
 }
 
 .messenger-window .messenger-btn:not(.send):not(.close-btn)::after {
@@ -5462,7 +5481,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 .volt-reward-track .volt-reward-track-filter[data-active="true"]::before {
     border: 0;
     border-image: none;
-    box-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), inset 0 0 0 1px var(--lg-hairline);
+    box-shadow: var(--lg-tab-selected-shadow);
 }
 
 :is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn::before {
@@ -5745,7 +5764,11 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 }
 
 .volt-avatar-editor .avatar-editor-tabs .volt-avatar-editor-main-tab.volt-card-tab-item-active {
-    box-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), inset 0 0 0 1px var(--lg-hairline);
+    box-shadow: var(--lg-tab-selected-shadow);
+}
+
+.volt-avatar-editor-wardrobe-header > span {
+    color: var(--lg-text-muted);
 }
 
 .volt-avatar-editor .volt-avatar-editor-save {
@@ -7546,7 +7569,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     html[data-volt-device='phone'] :is(.volt-navigator-air__tab.is-active, .volt-navigator-air__tab.is-active:hover) {
         border-image: none !important;
         background: var(--lg-card) !important;
-        box-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), 0 0 0 1px var(--lg-hairline) !important;
+        box-shadow: var(--lg-tab-selected-shadow) !important;
     }
 }
 
@@ -8156,7 +8179,7 @@ html[data-volt-touch='on'] .volt-friends-touch .vft-tab:active {
 html[data-volt-touch='on'] .volt-friends-touch .vft-tab.is-active {
     height: 34px;
     background: var(--lg-card);
-    box-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), inset 0 0 0 1px var(--lg-hairline);
+    box-shadow: var(--lg-tab-selected-shadow);
     color: var(--lg-text);
 }
 
