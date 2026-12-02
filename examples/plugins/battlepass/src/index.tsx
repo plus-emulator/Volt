@@ -1,4 +1,4 @@
-import { definePlugin } from 'volt-plugin-sdk';
+import { type ConfirmOptions, definePlugin } from 'volt-plugin-sdk';
 import { type Answer, isCurrentSeason, type PassState, type Price, readyCount, type Season, tierForSale, type Track } from './pass';
 import { PassWindow } from './PassWindow';
 import { PurseBar } from './PurseBar';
@@ -9,7 +9,7 @@ export default definePlugin({
     activate(volt) {
         const season = volt.store<Season | null>(null);
         const pass = volt.store<PassState | null>(null);
-        /** What waits for an answer of the server part: a card such as `Gold:3`, `gold-pass` or `level`. */
+        /** What waits for the player or for an answer of the server part: a card such as `Gold:3`, `gold-pass` or `level`. */
         const busy = volt.store<string | null>(null);
         const title = volt.text('battlepass.title');
 
@@ -58,7 +58,33 @@ export default definePlugin({
 
         const priceText = (price: Price) => volt.text('battlepass.price', { amount: price.amount.toLocaleString(), currency: volt.gameData.currency(price.currency).name });
 
-        /** Spending asks first. The request names the confirmed price, so the server part never takes another one. */
+        /**
+         * Spending asks first. `busy` stays set while the dialog is open, so no second dialog, claim or purchase starts. After a yes,
+         * the season must be the same and `refusal` must find nothing. Else the player sees why, and nothing is sent. `busy` is free
+         * again only until `ask` takes it, and no click can come in between.
+         */
+        const confirmPurchase = async (what: string, options: ConfirmOptions, refusal: () => string | null) => {
+            if (busy.get() !== null) return false;
+
+            const seasonId = season.get()?.id;
+
+            busy.set(what);
+
+            try {
+                if (!(await volt.dialogs.confirm({ ...options, confirmText: volt.text('battlepass.buy') }))) return false;
+
+                const current = season.get();
+                const error = current?.id !== seasonId || !isCurrentSeason(current, pass.get()) ? 'season_over' : refusal();
+
+                if (error) await showError(error);
+
+                return !error;
+            } finally {
+                busy.set(null);
+            }
+        };
+
+        /** The request names the confirmed price, so the server part never takes another one. */
         const buyGoldPass = async (fromLockedCard = false) => {
             const price = season.get()?.goldPass;
 
@@ -72,7 +98,7 @@ export default definePlugin({
 
             const message = volt.text(fromLockedCard ? 'battlepass.gold.offer' : 'battlepass.gold.confirm', { price: priceText(price) });
 
-            if (await volt.dialogs.confirm({ title: volt.text('battlepass.gold.title'), message, confirmText: volt.text('battlepass.buy') }))
+            if (await confirmPurchase('gold-pass', { title: volt.text('battlepass.gold.title'), message }, () => (pass.get()?.goldPass ? 'already_active' : null)))
                 await ask('gold-pass', 'battlepass.buy_gold_pass', { price });
         };
 
@@ -87,7 +113,7 @@ export default definePlugin({
             const level = tier.level;
             const message = volt.text('battlepass.level.confirm', { level, price: priceText(price) });
 
-            if (await volt.dialogs.confirm({ title: volt.text('battlepass.level_up'), message, confirmText: volt.text('battlepass.buy') }))
+            if (await confirmPurchase('level', { title: volt.text('battlepass.level_up'), message }, () => (pass.get()?.level === level - 1 ? null : 'already_reached')))
                 await ask('level', 'battlepass.buy_level', { level, price });
         };
 
