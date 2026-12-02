@@ -248,6 +248,11 @@ html[data-lg-blur='off'] {
     transform: rotate(-45deg);
 }
 
+/* The help alerts place their title 1 px higher than the other windows. */
+.volt-help-alert > [data-volt-part='window-header'] [data-volt-part='window-title'] {
+    translate: 0 1px;
+}
+
 /* The help button next to the close button: a white round button with a question mark. */
 @layer volt-theme-force {
     [data-volt-part='window-header'] .volt-card-header-info-habbopages:hover {
