@@ -186,7 +186,7 @@ const Card = ({ volt, tier, track, state, waiting, claim, buyGoldPass }: { volt:
             data-state={cardOf}
             data-reached={tier.xpNeeded <= state.xp || undefined}
             data-waiting={isWaiting || undefined}
-            disabled={!click || (waiting !== null && cardOf === 'ready')}
+            disabled={!click || waiting !== null}
             onClick={click}
         >
             <div className="battlepass-card__rewards" data-count={shown.length + (more > 0 ? 1 : 0)}>
@@ -207,7 +207,9 @@ const Card = ({ volt, tier, track, state, waiting, claim, buyGoldPass }: { volt:
             </div>
             <div className="battlepass-card__footer" ref={footerRef}>
                 {cardOf === 'ready' ? (
-                    <Button variant="secondary">{volt.text('battlepass.claim')}</Button>
+                    <Button variant="secondary" disabled={waiting !== null}>
+                        {volt.text('battlepass.claim')}
+                    </Button>
                 ) : (
                     <div>{footer ? volt.text(footer) : volt.text('battlepass.tier.xp', { xp: tier.xpNeeded.toLocaleString() })}</div>
                 )}

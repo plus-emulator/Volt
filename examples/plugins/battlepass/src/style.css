@@ -418,6 +418,10 @@
     cursor: pointer;
 }
 
+.battlepass-card:disabled {
+    cursor: default;
+}
+
 /* A touch screen keeps a hover after a tap, so only a pointer that can hover shows it. */
 @media (hover: hover) {
     .battlepass-card:not(:disabled):hover {
