@@ -115,7 +115,11 @@ const loadFrameImage = (url: string): Promise<HTMLImageElement> => {
 
 // The frame raster at width x height: fixed corners, the stretched edges and the opaque fill, like border-image-slice "33 10 10 10 fill".
 const drawFrame = (image: HTMLImageElement, [top, right, bottom, left]: ImageSlice, width: number, height: number): HTMLCanvasElement | null => {
-    if (!isFrameSizeSupported(width, height)) return null;
+    const sourceWidth = image.naturalWidth;
+    const sourceHeight = image.naturalHeight;
+
+    // A theme can give border sizes that do not fit its image; the window then keeps its fallback shadow.
+    if (!isFrameSizeSupported(width, height) || left + right > sourceWidth || top + bottom > sourceHeight) return null;
 
     const canvas = document.createElement('canvas');
 
@@ -126,8 +130,6 @@ const drawFrame = (image: HTMLImageElement, [top, right, bottom, left]: ImageSli
 
     if (!context) return null;
 
-    const sourceWidth = image.naturalWidth;
-    const sourceHeight = image.naturalHeight;
     const sourceX = [0, left, sourceWidth - right, sourceWidth];
     const sourceY = [0, top, sourceHeight - bottom, sourceHeight];
     const targetX = [0, left, width - right, width];
@@ -137,16 +139,23 @@ const drawFrame = (image: HTMLImageElement, [top, right, bottom, left]: ImageSli
 
     for (let row = 0; row < 3; row++) {
         for (let column = 0; column < 3; column++) {
+            const sourceCellWidth = sourceX[column + 1] - sourceX[column];
+            const sourceCellHeight = sourceY[row + 1] - sourceY[row];
+            const targetCellWidth = targetX[column + 1] - targetX[column];
+            const targetCellHeight = targetY[row + 1] - targetY[row];
+
+            if (sourceCellWidth <= 0 || sourceCellHeight <= 0 || targetCellWidth <= 0 || targetCellHeight <= 0) continue;
+
             context.drawImage(
                 image,
                 sourceX[column],
                 sourceY[row],
-                sourceX[column + 1] - sourceX[column],
-                sourceY[row + 1] - sourceY[row],
+                sourceCellWidth,
+                sourceCellHeight,
                 targetX[column],
                 targetY[row],
-                targetX[column + 1] - targetX[column],
-                targetY[row + 1] - targetY[row]
+                targetCellWidth,
+                targetCellHeight
             );
         }
     }
