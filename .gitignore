@@ -57,7 +57,8 @@ Thumbs.db
 # Agent instructions and internal docs are not part of the repository
 AGENTS.md
 CLAUDE.md
-/docs/
+/docs/*
+!/docs/plugins/
 
 # Built by packages/plugin-sdk and examples/build.mjs
 /packages/plugin-sdk/standins/

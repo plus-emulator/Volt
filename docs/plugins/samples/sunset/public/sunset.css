@@ -1,0 +1,15 @@
+/* Theme CSS loads outside every layer, so these rules win over the CSS of Volt and of plugins. */
+[data-volt-part="window-header"] {
+    font-style: italic;
+}
+
+[data-volt-plugin="battlepass"] [data-volt-part="button"] {
+    filter: hue-rotate(-60deg);
+}
+
+/* A rule of Volt with !important needs !important inside this layer. */
+@layer volt-theme-force {
+    [data-volt-part="tab"] {
+        text-transform: uppercase !important;
+    }
+}

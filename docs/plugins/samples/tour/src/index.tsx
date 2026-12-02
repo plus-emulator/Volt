@@ -1,0 +1,207 @@
+import { useState } from 'react';
+import { Button, Checkbox, Column, definePlugin, FurniImage, Text, WiredNumberField, Window } from 'volt-plugin-sdk';
+import type { VoltPluginApi } from 'volt-plugin-sdk';
+
+const windowsAndToolbar = (volt: VoltPluginApi) => {
+    // #region windows
+    volt.windows.register('tour.main', () => {
+        const [count, setCount] = useState(0);
+
+        return (
+            <Window title={volt.text('tour.title')} width={300}>
+                <Column gap={2}>
+                    <Text>{`Clicks: ${count}`}</Text>
+                    <Button onClick={() => setCount(count + 1)}>Click</Button>
+                </Column>
+            </Window>
+        );
+    });
+    // #endregion windows
+
+    // #region toolbar
+    const button = volt.toolbar.add({
+        id: 'tour.button',
+        icon: volt.asset('img/icon.png'),
+        label: 'tour.title',
+        order: 10,
+        onClick: () => volt.windows.toggle('tour.main')
+    });
+
+    button.setBadge(3);
+    // #endregion toolbar
+};
+
+const dialogs = async (volt: VoltPluginApi) => {
+    // #region dialogs
+    if (await volt.dialogs.confirm({ title: 'Tour', message: 'Do you want a name?' })) {
+        const name = await volt.dialogs.prompt({ title: 'Tour', message: 'Your name?', maxLength: 20 });
+
+        await volt.dialogs.alert({ title: 'Tour', message: name ? `Hello ${name}` : 'No name.' });
+    }
+    // #endregion dialogs
+};
+
+const links = (volt: VoltPluginApi) => {
+    // #region links
+    volt.links.register('tour/open', () => volt.windows.open('tour.main'));
+    volt.links.open('navigator/toggle');
+    // #endregion links
+};
+
+const textsFilesAndCss = (volt: VoltPluginApi) => {
+    // #region texts
+    const greeting = volt.text('tour.hello', { name: 'Ann' });
+    const icon = volt.asset('img/icon.png');
+
+    volt.styles.add('.tour-big { font-size: 16px; }');
+    volt.styles.load('tour.css');
+    // #endregion texts
+
+    return { greeting, icon };
+};
+
+const storageAndTimers = (volt: VoltPluginApi) => {
+    // #region storage
+    const visits = volt.storage.get('visits', 0) + 1;
+
+    volt.storage.set('visits', visits);
+    // #endregion storage
+
+    // #region timers
+    const timer = volt.timers.every(60_000, () => console.info('[tour] one more minute'));
+
+    volt.timers.after(5_000, () => timer.cancel());
+    // #endregion timers
+};
+
+const menusAndTools = (volt: VoltPluginApi) => {
+    // #region menus
+    volt.menus.add({
+        id: 'tour.wave',
+        menu: 'user',
+        label: 'tour.wave',
+        isVisible: (user) => user.userId > 0,
+        onClick: (user) => volt.notifications.bubble({ message: `You wave at ${user.name}.` })
+    });
+    // #endregion menus
+
+    // #region room-tools
+    volt.roomTools.add({ id: 'tour.tool', icon: volt.asset('img/icon.png'), label: 'tour.tool', onClick: () => volt.windows.open('tour.main') });
+    // #endregion room-tools
+
+    // #region chat
+    volt.chat.registerCommand(':tour-roll', (args) => {
+        const sides = Number(args[0]) || 6;
+
+        volt.notifications.bubble({ message: `You rolled ${1 + Math.floor(Math.random() * sides)}.` });
+    });
+    // #endregion chat
+};
+
+const settingsAndScreen = (volt: VoltPluginApi) => {
+    // #region settings
+    volt.settings.addTab({
+        id: 'tour.settings',
+        label: 'tour.settings',
+        component: () => {
+            const isLoud = volt.settings.use('loud', false);
+
+            return <Checkbox checked={isLoud} label="Loud sounds" onChange={(value) => volt.settings.set('loud', value)} />;
+        }
+    });
+    // #endregion settings
+
+    // #region screen
+    volt.screen.add({
+        id: 'tour.purse',
+        place: 'purse',
+        component: () => {
+            const { credits } = volt.state.currencies.use();
+
+            return <Text small>{`Credits: ${credits}`}</Text>;
+        }
+    });
+    // #endregion screen
+};
+
+const notificationsAndSounds = (volt: VoltPluginApi) => {
+    // #region notifications
+    volt.notifications.bubble({ message: 'Welcome to the tour.', image: volt.asset('img/icon.png'), link: 'tour/open' });
+    volt.notifications.alert({ title: 'Tour', message: 'This is an alert.', link: 'tour/open', linkText: 'Open' });
+    // #endregion notifications
+
+    // #region sounds
+    volt.sounds.play('credits');
+    volt.sounds.playFile('sounds/ding.wav');
+    // #endregion sounds
+};
+
+const stateAndGameData = (volt: VoltPluginApi) => {
+    // #region state
+    const RoomName = () => {
+        const room = volt.state.room.use();
+
+        return <Text>{room ? room.name : 'Not in a room'}</Text>;
+    };
+    const player = volt.state.player.get();
+    const isStaff = volt.state.permissions.get().includes('moderation.tool');
+    const hotelName = volt.state.config('hotel.name', 'Hotel');
+    // #endregion state
+
+    // #region game-data
+    const Reward = ({ typeId }: { typeId: number }) => {
+        const furni = volt.gameData.furni(typeId);
+
+        return (
+            <Column gap={1}>
+                <FurniImage typeId={typeId} />
+                <Text>{furni?.name ?? 'Unknown furni'}</Text>
+            </Column>
+        );
+    };
+    const badgeName = volt.gameData.badge('ADM').name;
+    // #endregion game-data
+
+    return { RoomName, Reward, player, isStaff, hotelName, badgeName };
+};
+
+const eventsAndHooks = (volt: VoltPluginApi) => {
+    // #region events
+    volt.events.on('room.entered', ({ roomId }) => console.info(`[tour] room ${roomId}`));
+    volt.events.on('chat.received', (chat) => {
+        if (chat.text.includes('tour')) volt.notifications.bubble({ message: `${chat.name} talks about the tour.` });
+    });
+    // #endregion events
+
+    // #region hooks
+    volt.hooks.on('chat.send', (chat) => {
+        if (chat.text.includes('password')) return false;
+
+        return { text: chat.text.replaceAll(':)', '(smile)') };
+    });
+    // #endregion hooks
+};
+
+const wired = (volt: VoltPluginApi) => {
+    // #region wired
+    volt.wired.registerEditor('tour.points', ({ values, change }) => (
+        <WiredNumberField label="Points" value={values.numbers[0] ?? 1} min={1} max={100} onChange={(points) => change({ numbers: [points] })} />
+    ));
+    // #endregion wired
+};
+
+export default definePlugin({
+    activate(volt) {
+        windowsAndToolbar(volt);
+        links(volt);
+        textsFilesAndCss(volt);
+        storageAndTimers(volt);
+        menusAndTools(volt);
+        settingsAndScreen(volt);
+        notificationsAndSounds(volt);
+        stateAndGameData(volt);
+        eventsAndHooks(volt);
+        wired(volt);
+        volt.chat.registerCommand(':tour-dialogs', () => void dialogs(volt));
+    }
+});

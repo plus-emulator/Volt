@@ -32,6 +32,7 @@ export default definePlugin({
             return text === key ? volt.text('battlepass.error.other') : text;
         };
 
+        // #region request
         /** The server part checks the claim and gives the reward once. It sends the new state before its answer. */
         const claim = async (level: number) => {
             if (claiming.get() !== null) return;
@@ -51,11 +52,13 @@ export default definePlugin({
                 claiming.set(null);
             }
         };
+        // #endregion request
 
         const confirmAndClaim = async (level: number) => {
             if (await volt.dialogs.confirm({ title: volt.text('battlepass.title'), message: volt.text('battlepass.claim.confirm', { level }) })) await claim(level);
         };
 
+        // #region on
         volt.messages.on<Season>('battlepass.season', (body) => {
             season.set(body);
             showBadge();
@@ -70,6 +73,7 @@ export default definePlugin({
             if (before && before.seasonId === body.seasonId && body.level > before.level)
                 volt.notifications.bubble({ message: volt.text('battlepass.tier_reached', { level: body.level }), image: volt.asset('img/tier.png'), link: 'battlepass/open' });
         });
+        // #endregion on
 
         volt.windows.register('battlepass.main', () => <PassWindow volt={volt} season={season} pass={pass} claiming={claiming} claim={confirmAndClaim} />);
         volt.screen.add({ id: 'battlepass.purse', place: 'purse', component: () => <PurseBar volt={volt} season={season} pass={pass} /> });

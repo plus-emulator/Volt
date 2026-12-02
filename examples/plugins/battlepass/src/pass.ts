@@ -24,6 +24,7 @@ export interface Season {
     tiers: Tier[];
 }
 
+// #region state-type
 /** `battlepass.state`: the progress of the player in the season `seasonId`. */
 export interface PassState {
     seasonId: number;
@@ -31,6 +32,7 @@ export interface PassState {
     level: number;
     claimed: number[];
 }
+// #endregion state-type
 
 /** The answer to `battlepass.claim`. `error` is a code such as `already_claimed`. */
 export interface ClaimResult {
