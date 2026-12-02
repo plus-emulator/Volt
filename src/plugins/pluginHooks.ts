@@ -41,16 +41,20 @@ const withTimeLimit = (answer: PromiseLike<unknown>) =>
     new Promise<{ answer?: unknown; error?: unknown }>((resolve) => {
         const timer = window.setTimeout(() => resolve({ error: new Error(`no answer in ${HOOK_TIME_LIMIT_MS} ms`) }), HOOK_TIME_LIMIT_MS);
 
-        answer.then(
-            (value) => {
+        const fail = (error: unknown) => {
+            window.clearTimeout(timer);
+            resolve({ error: error ?? new Error('the hook failed') });
+        };
+
+        // The answer of a plugin can be any object with a `then`, and that `then` can throw.
+        try {
+            answer.then((value) => {
                 window.clearTimeout(timer);
                 resolve({ answer: value });
-            },
-            (error: unknown) => {
-                window.clearTimeout(timer);
-                resolve({ error: error ?? new Error('the hook failed') });
-            }
-        );
+            }, fail);
+        } catch (error) {
+            fail(error);
+        }
     });
 
 let depth = 0;
