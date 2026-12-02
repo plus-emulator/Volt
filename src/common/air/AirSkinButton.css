@@ -21,7 +21,9 @@
     inset: 0;
     z-index: -1;
     box-sizing: border-box;
-    border: var(--air-skin-cap) solid transparent;
+    border-width: var(--air-skin-cap);
+    border-style: solid;
+    border-color: transparent;
     border-image: var(--air-skin) var(--air-skin-slice) fill / var(--air-skin-cap) stretch;
     content: '';
     image-rendering: pixelated;

@@ -1,5 +1,5 @@
 import { ButtonHTMLAttributes, CSSProperties, FC, ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { getThemeImage, ThemeImageName } from '../../plugins/themeImages';
+import { getThemeImage, ImageSlice, ThemeImageName } from '../../plugins/themeImages';
 import { resolveLineMetrics, roundTiesEven } from '../native-text/Air32NativeTextRenderer';
 import { loadNativeFont, measureNativeText, NativeFontStyle } from '../native-text/NativeFont';
 import { NativeText } from '../native-text/NativeText';
@@ -79,25 +79,48 @@ const THEME_BUTTONS: Partial<Record<AirButtonKindName, ThemeImageName>> = {
     red: 'button.red'
 };
 
+/** The uncoloured kind whose theme image replaces the base of a coloured kind. */
+const BASE_KINDS: Partial<Record<AirButtonKindName, AirButtonKindName>> = { green: 'shiny', 'shiny-thick-green': 'shiny-thick' };
+
 const STATE_NAMES: Record<SkinState, string> = { default: '', hover: '.hover', pressed: '.pressed', disabled: '.disabled' };
 
-const withThemeSkin = (name: AirButtonKindName): AirButtonKind => {
-    const kind: AirButtonKind = AIR_BUTTONS[name];
+interface SkinImages {
+    skin: Record<SkinState, string>;
+    slice: ImageSlice;
+}
+
+interface ThemedAirButton extends AirButtonKind {
+    slice: ImageSlice;
+    /** The base with the theme images in place, for a kind that has a base. */
+    themedBase?: SkinImages;
+}
+
+const themedSkin = (name: AirButtonKindName, skin: Record<SkinState, string>, cap: number): SkinImages => {
     const image = THEME_BUTTONS[name];
     const theme = (state: SkinState) => (image ? getThemeImage(`${image}${STATE_NAMES[state]}` as ThemeImageName) : null);
+    const slice = theme('default')?.slice ?? [cap, cap, cap, cap];
 
-    if (!Object.keys(STATE_NAMES).some((state: SkinState) => theme(state))) return kind;
+    if (!Object.keys(STATE_NAMES).some((state: SkinState) => theme(state))) return { skin, slice };
 
-    const skin = Object.fromEntries(Object.keys(STATE_NAMES).map((state: SkinState) => [state, theme(state)?.url ?? kind.skin[state]])) as Record<SkinState, string>;
+    return {
+        skin: Object.fromEntries(Object.keys(STATE_NAMES).map((state: SkinState) => [state, theme(state)?.url ?? skin[state]])) as Record<SkinState, string>,
+        slice
+    };
+};
 
-    return { ...kind, skin, cap: theme('default')?.slice?.[0] ?? kind.cap };
+const withThemeSkin = (name: AirButtonKindName): ThemedAirButton => {
+    const kind: AirButtonKind = AIR_BUTTONS[name];
+    const { skin, slice } = themedSkin(name, kind.skin, kind.cap);
+    const themedBase = kind.base ? themedSkin(BASE_KINDS[name], kind.base, kind.cap) : undefined;
+
+    return { ...kind, skin, slice, themedBase };
 };
 
 const stretched = new Map<string, Promise<string>>();
 
 /** Stretch the middle rows with the 16.16 fixed-point sampling used by AIR's BitmapData.draw. */
-function stretchSkin(url: string, cap: number, height: number): Promise<string> {
-    const key = `${url}|${cap}|${height}`;
+function stretchSkin(url: string, top: number, bottom: number, height: number): Promise<string> {
+    const key = `${url}|${top}|${bottom}|${height}`;
     if (!stretched.has(key)) {
         stretched.set(
             key,
@@ -106,23 +129,23 @@ function stretchSkin(url: string, cap: number, height: number): Promise<string> 
                 image.crossOrigin = 'anonymous';
                 image.onload = () => {
                     try {
-                        const middle = image.height - cap * 2;
-                        const target = height - cap * 2;
+                        const middle = image.height - top - bottom;
+                        const target = height - top - bottom;
                         if (middle <= 1 || target <= 0 || middle === target) return resolve(url);
                         const canvas = document.createElement('canvas');
                         canvas.width = image.width;
                         canvas.height = height;
                         const context = canvas.getContext('2d');
                         if (!context) return resolve(url);
-                        context.drawImage(image, 0, 0, image.width, cap, 0, 0, image.width, cap);
+                        context.drawImage(image, 0, 0, image.width, top, 0, 0, image.width, top);
                         const unit = 65536;
                         const step = roundTiesEven(middle * unit / target);
                         const first = roundTiesEven(step / 2);
                         for (let row = 0; row < target; row++) {
-                            const source = cap + Math.floor((first + row * step) / unit);
-                            context.drawImage(image, 0, source, image.width, 1, 0, cap + row, image.width, 1);
+                            const source = top + Math.floor((first + row * step) / unit);
+                            context.drawImage(image, 0, source, image.width, 1, 0, top + row, image.width, 1);
                         }
-                        context.drawImage(image, 0, image.height - cap, image.width, cap, 0, height - cap, image.width, cap);
+                        context.drawImage(image, 0, image.height - bottom, image.width, bottom, 0, height - bottom, image.width, bottom);
                         canvas.toBlob((blob) => resolve(blob ? URL.createObjectURL(blob) : url));
                     } catch {
                         resolve(url);
@@ -136,23 +159,28 @@ function stretchSkin(url: string, cap: number, height: number): Promise<string> 
     return stretched.get(key);
 }
 
-function useStretchedSkin(kind: AirButtonKind, height: number, skinColor?: number) {
+/** The images a button draws: a layout colour multiplies the uncoloured base when the kind has one. */
+const drawnSkin = (kind: ThemedAirButton, skinColor?: number): SkinImages =>
+    skinColor !== undefined && kind.themedBase ? kind.themedBase : { skin: kind.skin, slice: kind.slice };
+
+function useStretchedSkin(images: SkinImages, height: number, skinColor?: number) {
     const [urls, setUrls] = useState<Record<SkinState, string>>(null);
 
     useEffect(() => {
         let disposed = false;
         const states: SkinState[] = ['default', 'hover', 'pressed', 'disabled'];
+        const [top, , bottom] = images.slice;
         const source = (state: SkinState) =>
-            skinColor === undefined ? Promise.resolve(kind.skin[state]) : TintSkinImage((kind.base ?? kind.skin)[state], skinColor & 0xffffff);
-        Promise.all(states.map((state) => source(state).then((url) => stretchSkin(url, kind.cap, height))))
+            skinColor === undefined ? Promise.resolve(images.skin[state]) : TintSkinImage(images.skin[state], skinColor & 0xffffff);
+        Promise.all(states.map((state) => source(state).then((url) => stretchSkin(url, top, bottom, height))))
             .then((list) => !disposed && setUrls(Object.fromEntries(states.map((state, index) => [state, list[index]])) as Record<SkinState, string>))
             .catch(() => !disposed && setUrls(null));
         return () => {
             disposed = true;
         };
-    }, [kind, height, skinColor]);
+    }, [images, height, skinColor]);
 
-    return urls ?? (skinColor === undefined ? kind.skin : null);
+    return urls ?? (skinColor === undefined ? images.skin : null);
 }
 
 /** An auto-sized label text field: floor(textWidth + 4) by floor(textHeight + 4), the TextField gutters included. */
@@ -219,7 +247,8 @@ export function useAirButton<T extends HTMLElement>({
     const labelHeight = field ? field.height + top + bottom : air.height;
     const ref = useRef<T>(null);
     const [renderedHeight, setRenderedHeight] = useState(height ?? air.height);
-    const skins = useStretchedSkin(air, renderedHeight, skinColor);
+    const images = useMemo(() => drawnSkin(air, skinColor), [air, skinColor]);
+    const skins = useStretchedSkin(images, renderedHeight, skinColor);
     const textStyleDefinition = nativeTextStyles[fontStyle] as NativeFontStyle;
     const color = air.color ?? textStyleDefinition.color;
     // LabelRenderer draws a label with antiAliasType advanced in its own text colour, so a Volter caption sits on whole pixels.
@@ -241,8 +270,8 @@ export function useAirButton<T extends HTMLElement>({
     }, []);
 
     const style = {
-        '--air-skin-cap': `${air.cap}px`,
-        '--air-skin-slice': air.cap,
+        '--air-skin-cap': images.slice.map((size) => `${size}px`).join(' '),
+        '--air-skin-slice': images.slice.join(' '),
         '--air-skin': skins ? `url("${skins.default}")` : 'none',
         '--air-skin-hover': skins ? `url("${skins.hover}")` : 'none',
         '--air-skin-pressed': skins ? `url("${skins.pressed}")` : 'none',
@@ -302,6 +331,7 @@ export const AirSkinButton: FC<AirSkinButtonProps> = ({
             ref={air.ref}
             className={`air-skin-button ${className}`.trim()}
             data-air-kind={air.kind}
+            data-volt-part="button"
             style={{ ...air.style, ...style }}
             type={type}
         >
