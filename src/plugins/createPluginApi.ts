@@ -26,6 +26,15 @@ import { createWiredApi } from './wiredApi';
 const STORAGE_LIMIT_BYTES = 256 * 1024;
 const PROMPT_MAX_LENGTH = 1000;
 
+/** The CSS of a plugin, parsed on its own and written again rule by rule, so a stray brace cannot end the layer it goes into. */
+const parsedRules = (css: string) => {
+    const sheet = new CSSStyleSheet();
+
+    sheet.replaceSync(css);
+
+    return Array.from(sheet.cssRules, (rule) => rule.cssText).join('\n');
+};
+
 /** The browser keeps local storage as UTF-16 text: two bytes for each code unit of a key or a value. */
 const storedBytes = (key: string, value: string) => (key.length + value.length) * 2;
 
@@ -264,7 +273,7 @@ export const createPluginApi = (plugin: PluginInstance): VoltPluginApi => {
 
                 if (plugin.stopped) return INERT_HANDLE;
 
-                return { remove: record(addLayeredStyle(pluginId, `@layer volt-plugins {\n${css}\n}`)) };
+                return { remove: record(addLayeredStyle(pluginId, `@layer volt-plugins {\n${parsedRules(css)}\n}`)) };
             },
             load: (path: string): PluginHandle => {
                 const url = versionedUrl(folderFileUrl(path, plugin.baseUrl, 'styles.load()'), plugin.version);
