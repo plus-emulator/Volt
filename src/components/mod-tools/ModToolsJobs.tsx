@@ -1,8 +1,38 @@
-import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker, RoomEngineEvent, RoomId, RoomObjectCategory, RoomObjectType, UserClassificationMessageEvent } from '@volt/renderer';
+import {
+    AddLinkEventTracker,
+    ILinkEventTracker,
+    IssueDeletedMessageEvent,
+    IssueInfoMessageEvent,
+    IssuePickFailedMessageEvent,
+    ModeratorInitMessageEvent,
+    ModeratorToolPreferencesEvent,
+    RemoveLinkEventTracker,
+    RoomEngineEvent,
+    RoomId,
+    RoomObjectCategory,
+    RoomObjectType,
+    UserClassificationMessageEvent
+} from '@volt/renderer';
 import { FC, useEffect, useRef } from 'react';
 import { GetRoomSession } from '../../api';
 import { Permission } from '../../api/permissions';
-import { MOD_WINDOW_SIZE, useHasPermission, useMessageEvent, useModAlertStore, useModTools, useModWindowTrackerStore, useObjectSelectedEvent, useVoltEvent } from '../../hooks';
+import {
+    MOD_WINDOW_SIZE,
+    onIssueDeleted,
+    onIssueInfo,
+    pickNext,
+    releaseBundle,
+    showModAlert,
+    useHasPermission,
+    useIssueManager,
+    useIssueManagerStore,
+    useMessageEvent,
+    useModAlertStore,
+    useModTools,
+    useModWindowTrackerStore,
+    useObjectSelectedEvent,
+    useVoltEvent
+} from '../../hooks';
 import { ModToolsClassifiedUser, useModToolsPanelStore } from '../../state/modToolsPanelStore';
 import { resetStores } from '../../state/resetStores';
 
@@ -58,6 +88,73 @@ const handleModToolsLink = (url: string, canUseModTools: boolean) => {
     }
 };
 
+/** Classic GI.update: the browser re-reads its lists every 15 seconds (`_rd13dc7dad9d4b9`). */
+const ISSUE_UPDATE_INTERVAL = 15000;
+
+/**
+ * Classic ModerationMessageHandler / IssueManager wiring: issue messages feed the manager (and the init message's issue list), a failed pick retries or alerts,
+ * and the tick keeps the browser rows current while the tools are needed. The toolbar badge and the new ticket sound read the manager, so it runs with any part.
+ */
+const useIssueManagerJobs = () => {
+    const context = useIssueManager();
+    const isNeeded = useModToolsPanelStore((state) => state.loadRequests > 0);
+
+    useMessageEvent<ModeratorInitMessageEvent>(ModeratorInitMessageEvent, (event) => {
+        for (const issue of event.getParser()?.data?.issues ?? []) onIssueInfo(issue, context);
+    });
+
+    // vT: the handler window's saved geometry (_r5a5d3ab441458f)
+    useMessageEvent<ModeratorToolPreferencesEvent>(ModeratorToolPreferencesEvent, (event) => {
+        const parser = event.getParser();
+
+        if (parser) useIssueManagerStore.setState({ preferences: { x: parser.windowX, y: parser.windowY, width: parser.windowWidth, height: parser.windowHeight } });
+    });
+
+    useMessageEvent<IssueInfoMessageEvent>(IssueInfoMessageEvent, (event) => {
+        const issue = event.getParser()?.issueData;
+
+        if (issue) onIssueInfo(issue, context);
+    });
+
+    useMessageEvent<IssueDeletedMessageEvent>(IssueDeletedMessageEvent, (event) => {
+        const parser = event.getParser();
+
+        if (parser) onIssueDeleted(parser.issueId);
+    });
+
+    // _rc6201b5d59dcf6: when another moderator already holds an issue, its bundle is released again and, with retries on, the next open issue is picked; otherwise the alert shows
+    useMessageEvent<IssuePickFailedMessageEvent>(IssuePickFailedMessageEvent, (event) => {
+        const parser = event.getParser();
+
+        if (!parser) return;
+
+        let heldByOthers = false;
+
+        for (const issue of parser.issues ?? []) {
+            if (issue.pickerUserId !== -1 && issue.pickerUserId !== context.userId) heldByOthers = true;
+
+            for (const bundle of useIssueManagerStore.getState().bundles.values()) {
+                if (bundle.contains(issue.issueId)) {
+                    context.closeHandler(bundle.id);
+                    releaseBundle(bundle.id, context);
+                    break;
+                }
+            }
+        }
+
+        if (heldByOthers && parser.retryEnabled && parser.retryCount < 10) pickNext('pick failed retry', context, parser.retryEnabled, parser.retryCount);
+        else showModAlert('Issue picking failed', 'Error');
+    });
+
+    useEffect(() => {
+        if (!isNeeded) return;
+
+        const timer = window.setInterval(() => useIssueManagerStore.setState((state) => ({ version: state.version + 1 })), ISSUE_UPDATE_INTERVAL);
+
+        return () => window.clearInterval(timer);
+    }, [isNeeded]);
+};
+
 // Classic v75 ModerationManager / StartPanelCtrl (fme): the panel opens when the moderator init message arrives, the room and chatlog buttons follow the
 // room entered / left events, the user button follows the last selected avatar and stays enabled after the room is left.
 /** Work the moderation tools do for others: the `mod-tools/` links, the panel state and the classification window. It runs also when a theme replaces the tools. */
@@ -70,6 +167,8 @@ export const ModToolsJobs: FC<{}> = () => {
     const canUseModToolsRef = useRef(canUseModTools);
     const settingsRef = useRef<typeof settings>(null);
     const settingsSeenRef = useRef(false);
+
+    useIssueManagerJobs();
 
     useEffect(() => {
         canUseModToolsRef.current = canUseModTools;
