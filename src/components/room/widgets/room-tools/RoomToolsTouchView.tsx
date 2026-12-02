@@ -81,7 +81,7 @@ export const RoomToolsTouchView: FC<RoomToolsTouchViewProps> = (props) => {
     );
 
     return (
-        <div className={classNames('volt-room-hud', showColumn && 'has-column')}>
+        <div className={classNames('volt-room-hud', showColumn && 'has-column')} data-volt-part="room-tools">
             {showColumn && (
                 <div className="volt-room-tools-column">
                     {tools

@@ -350,7 +350,7 @@ export const ChatInputView: FC<{}> = (props) => {
         return createPortal(
             <div className="volt-touch-chat" data-chat-mode={touchMode}>
                 {touchMode === 'whisper' && <ChatInputTouchPeopleView people={people} whisperTarget={whisperTarget} selectWhisperTarget={setWhisperTarget} />}
-                <div className="volt-touch-chat-bar">
+                <div className="volt-touch-chat-bar" data-volt-part="chat-field">
                     <button
                         className="volt-touch-chat-mode"
                         type="button"
@@ -403,7 +403,7 @@ export const ChatInputView: FC<{}> = (props) => {
         // left cap via a negative margin. With justify-between, hiding an optional
         // trailing button (habbicons disabled) redistributes the slack between the
         // trigger and the bubble, exposing the cap and opening a gap.
-        <div className="volt-chat-input-container swf-chat-input relative flex w-full items-center justify-start overflow-visible">
+        <div className="volt-chat-input-container swf-chat-input relative flex w-full items-center justify-start overflow-visible" data-volt-part="chat-field">
             <ChatInputStyleSelectorView chatStyleId={chatStyleId} chatStyleIds={selectableChatStyleIds} selectChatStyleId={updateChatStyleId} />
             {!floodBlocked && (
                 <div className="flex-1 items-center input-sizer swf-chat-input-sizer" {...hoverRegionProps}>

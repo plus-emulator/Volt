@@ -98,7 +98,7 @@ export const FriendBarView: FC<{ onlineFriends: MessengerFriend[]; requestsCount
     const deselect = (key: string) => setSelectedKey(prev => (prev === key ? null : prev));
 
     return (
-        <div className="friend-bar">
+        <div className="friend-bar" data-volt-part="friend-bar">
             {showPaging && (
                 <button
                     type="button"

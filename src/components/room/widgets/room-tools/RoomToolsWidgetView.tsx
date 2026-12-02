@@ -193,6 +193,7 @@ export const RoomToolsWidgetView: FC<{}> = (props) => {
     return (
         <div
             className={classNames('volt-room-tools-container', !isToolsOpen && 'is-collapsed')}
+            data-volt-part="room-tools"
             style={{ '--room-tools-height': `${windowHeight}px` } as CSSProperties}
         >
             <div className="volt-room-tools">
