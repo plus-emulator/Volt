@@ -10,6 +10,8 @@ const ERROR_REPORT = 'volt.error';
 const SIGNALS_PER_WINDOW = 10;
 const SIGNAL_WINDOW_MS = 65_000;
 const PARTS_PER_READY_SIGNAL = 64;
+/** The emulator drops a larger message from a client. */
+const LARGEST_SIGNAL_BYTES = 8192;
 const LONGEST_ERROR_KIND = 32;
 const LONGEST_ERROR_TEXT = 200;
 const MAX_INT = 0x7fffffff;
@@ -105,10 +107,21 @@ const flushReady = () => {
         return;
     }
 
-    const entries = [...readyQueue.values()].slice(0, PARTS_PER_READY_SIGNAL);
+    // Parts that do not fit in this signal go in the next one.
+    const entries: { part: ReadyPart; onSent: () => void }[] = [];
+    const parts: ReadyPart[] = [];
+
+    for (const entry of readyQueue.values()) {
+        const next = [...parts, { id: entry.part.id, version: entry.part.version, messages: entry.part.messages }];
+
+        if (entries.length && (next.length > PARTS_PER_READY_SIGNAL || encoder.encode(JSON.stringify({ parts: next })).byteLength > LARGEST_SIGNAL_BYTES)) break;
+
+        entries.push(entry);
+        parts.push(next.at(-1));
+    }
 
     readyLimit.take();
-    sendJson(READY_SIGNAL, { parts: entries.map(({ part }) => ({ id: part.id, version: part.version, messages: part.messages })) });
+    sendJson(READY_SIGNAL, { parts });
     console.info(`[plugins] ready signal: ${entries.map(({ part }) => part.id).join(', ')}`);
 
     for (const { part, onSent } of entries) {
