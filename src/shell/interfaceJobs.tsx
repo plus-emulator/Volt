@@ -2,6 +2,7 @@ import { FC } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import { CatalogJobs } from '../components/catalog/CatalogJobs';
 import { FriendsJobs } from '../components/friends/FriendsJobs';
+import { GroupsJobs } from '../components/groups/GroupsJobs';
 import { InventoryJobs } from '../components/inventory/InventoryJobs';
 import { NavigatorJobs } from '../components/navigator/NavigatorJobs';
 import { RoomJobs } from '../components/room/RoomJobs';
@@ -18,7 +19,8 @@ const JOBS: readonly (readonly [name: string, job: FC<{}>])[] = [
     ['catalog', CatalogJobs],
     ['friends', FriendsJobs],
     ['user-settings', UserSettingsJobs],
-    ['user-profile', UserProfileJobs]
+    ['user-profile', UserProfileJobs],
+    ['groups', GroupsJobs]
 ];
 
 /** Each job has its own guard, so one failed job does not stop the client or the other jobs. */
