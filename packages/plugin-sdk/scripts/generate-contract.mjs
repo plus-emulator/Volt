@@ -25,6 +25,9 @@ const IMAGE_VARIABLE = /^--volt-image-/;
 
 const VAR_REFERENCE = /var\(\s*(--[\w-]+)/g;
 const references = text => [ ...text.matchAll(VAR_REFERENCE) ].map(match => match[1]);
+// The Tailwind short form in class names, such as text-(--name) or bg-(color:--name).
+const TAILWIND_REFERENCE = /-\((?:[a-z-]+:)?(--[\w-]+)\)/g;
+const codeReferences = text => [ ...references(text), ...[ ...text.matchAll(TAILWIND_REFERENCE) ].map(match => match[1]) ];
 
 // Internal switches of Volt. A theme value on the page root would break them.
 // --volt-native-text-halo points at an SVG filter that Volt draws itself.
@@ -36,7 +39,7 @@ const isRootRule = rule => rule.selectors.every(selector => /^(:root|html)(\[[^\
 const readRootVariables = (cssFiles, codeFiles, setAtRunTime) =>
 {
     const roots = postcss.root();
-    const usedByCode = codeFiles.flatMap(file => references(readFileSync(file, 'utf8')));
+    const usedByCode = codeFiles.flatMap(file => codeReferences(readFileSync(file, 'utf8')));
     const dependencies = new Map();
     const used = new Set();
     const switched = new Set();
