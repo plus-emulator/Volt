@@ -79,16 +79,18 @@
     }
 }
 
+/* These selectors have the weight of the blur rule above and come later, so they win. */
 @media (prefers-reduced-transparency: reduce) {
-    html {
-        --lg-blur: none !important;
-        --lg-window-fill: var(--lg-glass-solid) !important;
+    html[lang],
+    html:not([lang]) {
+        --lg-blur: none;
+        --lg-window-fill: var(--lg-glass-solid);
     }
 }
 
 html[data-lg-blur='off'] {
-    --lg-blur: none !important;
-    --lg-window-fill: var(--lg-glass-solid) !important;
+    --lg-blur: none;
+    --lg-window-fill: var(--lg-glass-solid);
 }
 
 /* ------------------------------------------------------------------ */
@@ -303,6 +305,10 @@ html[data-lg-blur='off'] {
 
 [data-volt-part='window-content'] {
     border-radius: 0 0 var(--lg-radius-window) var(--lg-radius-window);
+}
+
+.volt-card-shell hr {
+    border-top-color: var(--lg-hairline-strong);
 }
 
 /* ------------------------------------------------------------------ */
@@ -3039,8 +3045,10 @@ input[type='radio']:active {
 
 /* Help captions are white text on black, laid over the button with the blend mode screen.
    Inverted and laid over with multiply, they are dark text on the yellow and white pills. The rasters are small. */
-.volt-help .help-action:not(.help-action--red, .help-action--gray) [data-native-text] {
-    mix-blend-mode: multiply !important;
+@layer volt-theme-force {
+    .volt-help .help-action:not(.help-action--red, .help-action--gray) [data-native-text] {
+        mix-blend-mode: multiply !important;
+    }
 }
 
 .volt-help .help-action:not(.help-action--red, .help-action--gray) [data-native-text] canvas {
@@ -4259,6 +4267,11 @@ input[type='radio']:active {
     box-shadow: inset -1px 0 0 var(--lg-hairline);
 }
 
+/* The tray beside the panel was a dark strip; only the handle stands there now. */
+.volt-chat-history-tray-bar {
+    background: transparent;
+}
+
 .volt-chat-history-time {
     color: var(--lg-text-muted);
     text-shadow: none;
@@ -4309,6 +4322,12 @@ input[type='radio']:active {
     clip-path: inset(0 5px round var(--lg-radius-card));
 }
 
+/* A clipped text still cuts long lines at its sides, but leaves room below for the descenders of a big heading. */
+.volt-group-native__text.is-clipped {
+    overflow: visible;
+    clip-path: inset(0 0 -6px 0);
+}
+
 .volt-group-native__field:not(.is-plain) {
     border-color: var(--lg-hairline-strong);
     border-radius: 8px;
@@ -4339,9 +4358,11 @@ input[type='radio']:active {
 }
 
 /* The window caption is white text on black, laid over with the blend mode screen. Inverted and laid over with multiply, it is dark on the glass. */
-.volt-group-native .volt-group-native__text.is-title,
-.volt-group-native .volt-group-native__text.is-title [style*='screen'] {
-    mix-blend-mode: multiply !important;
+@layer volt-theme-force {
+    .volt-group-native .volt-group-native__text.is-title,
+    .volt-group-native .volt-group-native__text.is-title [style*='screen'] {
+        mix-blend-mode: multiply !important;
+    }
 }
 
 .volt-group-native .volt-group-native__text.is-title canvas {
@@ -4361,6 +4382,21 @@ input[type='radio']:active {
     .notification-command-row:active {
         background: var(--lg-select-soft) !important;
     }
+
+    /* Close only closes the list; it is a plain white pill, not the yellow main action. */
+    .volt-alert-command-list .habbo-btn-primary {
+        background: var(--lg-card) border-box !important;
+        box-shadow: 0 0 0 1px var(--lg-hairline-strong) !important;
+        color: var(--lg-text) !important;
+    }
+
+    .volt-alert-command-list .habbo-btn-primary:hover {
+        background: var(--lg-select-hover) border-box !important;
+    }
+}
+
+.notification-command-search::placeholder {
+    color: var(--lg-text-muted);
 }
 
 .notification-command-row {
@@ -4376,18 +4412,21 @@ input[type='radio']:active {
 /* Motion                                                              */
 /* ------------------------------------------------------------------ */
 
-@media (prefers-reduced-motion: reduce) {
-    .air-skin-button,
-    [data-volt-part='tab'],
-    [data-volt-part='window-close'],
-    :is(.habbo-btn-secondary, .habbo-btn-slice, .habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green, .habbo-btn-danger) {
-        transition: none !important;
-    }
+/* The press motion of tabs is a forced rule, so turning it off is forced as well. */
+@layer volt-theme-force {
+    @media (prefers-reduced-motion: reduce) {
+        .air-skin-button,
+        [data-volt-part='tab'],
+        [data-volt-part='window-close'],
+        :is(.habbo-btn-secondary, .habbo-btn-slice, .habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green, .habbo-btn-danger) {
+            transition: none !important;
+        }
 
-    .air-skin-button:active,
-    [data-volt-part='tab']:active,
-    input[type='checkbox']:active,
-    input[type='radio']:active {
-        transform: none !important;
+        .air-skin-button:active,
+        [data-volt-part='tab']:active,
+        input[type='checkbox']:active,
+        input[type='radio']:active {
+            transform: none !important;
+        }
     }
 }
