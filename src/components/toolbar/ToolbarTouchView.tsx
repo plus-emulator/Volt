@@ -228,7 +228,7 @@ export const ToolbarTouchView: FC<ToolbarTouchViewProps> = (props) => {
     ];
 
     return (
-        <div ref={toolbarRef} className={`volt-touch-toolbar volt-touch-toolbar--${layout}`}>
+        <div ref={toolbarRef} className={`volt-touch-toolbar volt-touch-toolbar--${layout}`} data-volt-part="toolbar">
             <AnimatePresence>
                 {isMeExpanded && (
                     <motion.div

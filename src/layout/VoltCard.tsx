@@ -46,6 +46,7 @@ const VoltCardRoot = ({
                     !className?.includes('volt-card-frame-') && !className?.includes('volt-wired') && 'volt-card-frame-3',
                     className
                 )}
+                data-volt-part="window"
                 {...rest}
             >
                 {children}
@@ -74,11 +75,15 @@ const VoltCardHeader = ({ ref, headerText = '', onCloseClick = null, className =
                 'volt-card-header-shell relative flex items-center justify-center flex-col drag-handler min-h-card-header max-h-card-header',
                 className
             )}
+            data-volt-part="window-header"
         >
             <div className="flex items-center justify-center w-full ">
-                <span className="volt-card-title text-white">{headerText}</span>
+                <span className="volt-card-title text-white" data-volt-part="window-title">
+                    {headerText}
+                </span>
                 <div
                     className="volt-card-close-button absolute flex items-center justify-center cursor-pointer"
+                    data-volt-part="window-close"
                     onClick={onCloseClick}
                     onMouseDownCapture={onMouseDown}
                 />
@@ -94,7 +99,7 @@ type VoltCardContentProps = {
 
 const VoltCardContent = ({ ref, isLoading = false, className = null, children = null, ...rest }: VoltCardContentProps) => {
     return (
-        <div ref={ref} className={classNames('volt-card-content-shell flex flex-col overflow-auto p-[10px] h-full', className)} {...rest}>
+        <div ref={ref} className={classNames('volt-card-content-shell flex flex-col overflow-auto p-[10px] h-full', className)} data-volt-part="window-content" {...rest}>
             {isLoading && <div className="absolute top-0 left-0 z-10 opacity-50 size-full bg-muted" />}
             {children}
         </div>
@@ -110,6 +115,7 @@ const VoltCardTabs = ({ ref, className = null, ...rest }: VoltCardTabsProps) => 
         <div
             ref={ref}
             className={classNames('volt-card-tabs-shell justify-center gap-1 flex min-h-card-tabs max-h-card-tabs px-2 pt-1', className)}
+            data-volt-part="window-tabs"
             {...rest}
         />
     );
@@ -130,6 +136,7 @@ const VoltCardTabItem = ({ ref, isActive = false, count = 0, className = null, c
                 isActive && 'volt-card-tab-item-active -mb-px',
                 className
             )}
+            data-volt-part="tab"
             {...rest}
         >
             <div className="flex items-center justify-center shrink-0">{children}</div>
