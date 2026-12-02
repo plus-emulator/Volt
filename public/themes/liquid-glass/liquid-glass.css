@@ -4036,9 +4036,14 @@ input[type='radio']:active {
 /* ------------------------------------------------------------------ */
 
 @layer volt-theme-force {
+    /* The tabs end where the white card starts, so the icons keep the place they have in Volt, above the card. */
+    .volt-avatar-editor .avatar-editor-tabs.volt-card-tabs-shell {
+        padding: 0 !important;
+    }
+
     .volt-avatar-editor .avatar-editor-tabs .volt-avatar-editor-main-tab {
-        min-height: 32px !important;
-        max-height: 32px !important;
+        min-height: 30px !important;
+        max-height: 30px !important;
         border-radius: 10px !important;
         background: transparent !important;
     }
@@ -4072,6 +4077,11 @@ input[type='radio']:active {
     }
 }
 
+/* The glass frame draws the edge; the pixel frame Volt lays over the window is not needed. */
+.volt-avatar-editor.volt-card-frame-3::after {
+    display: none;
+}
+
 .volt-avatar-editor-stage,
 .volt-avatar-editor-nameplate,
 .volt-avatar-editor-wardrobe {
@@ -4091,7 +4101,16 @@ input[type='radio']:active {
 }
 
 .volt-avatar-editor .avatar-editor-tabs .volt-avatar-editor-main-tab {
-    height: 32px;
+    height: 30px;
+}
+
+.volt-avatar-editor .avatar-editor-tabs.volt-card-tabs-shell {
+    align-items: flex-start;
+}
+
+/* The save button keeps the same free space below it as on its right side. */
+.volt-avatar-editor .volt-avatar-editor-save {
+    top: 431px;
 }
 
 .volt-avatar-editor .avatar-editor-tabs .volt-avatar-editor-main-tab.volt-card-tab-item-active {
