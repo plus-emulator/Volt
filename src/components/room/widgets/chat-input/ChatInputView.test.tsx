@@ -1,5 +1,6 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { PlaceView } from '../../../../shell/namedPlaces';
 import { ChatInputView } from './ChatInputView';
 
 const mocks = vi.hoisted(() => ({
@@ -55,13 +56,15 @@ vi.mock('../../../../hooks', async () => {
 vi.mock('./ChatInputHabbiconSelectorView', () => ({ ChatInputHabbiconSelectorView: () => null }));
 vi.mock('./ChatInputStyleSelectorView', () => ({ ChatInputStyleSelectorView: () => null }));
 
+// The chat field draws into the named place of the toolbar, so the test draws that place as the toolbar does.
 const renderChatInput = () => {
-    const target = document.createElement('div');
-
-    target.id = 'toolbar-chat-input-container';
-    document.body.appendChild(target);
-
-    const view = render(<ChatInputView />);
+    const view = render(
+        <>
+            <PlaceView name="toolbar.chat-field" standard={false} id="toolbar-chat-input-container" />
+            <ChatInputView />
+        </>
+    );
+    const target = document.getElementById('toolbar-chat-input-container') as HTMLElement;
 
     return { ...view, target };
 };
@@ -76,7 +79,6 @@ beforeEach(() => {
 afterEach(() => {
     cleanup();
     vi.useRealTimers();
-    document.getElementById('toolbar-chat-input-container')?.remove();
     mocks.createLinkEvent.mockClear();
     mocks.sendChat.mockClear();
     mocks.floodBlocked = false;
