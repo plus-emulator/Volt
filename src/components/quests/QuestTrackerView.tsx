@@ -4,13 +4,8 @@ import { getQuestDescription, getQuestImageUrl, getQuestingImageUrl, getQuestNam
 import { useQuests } from '../../hooks';
 import { AchievementText } from '../achievements/AchievementText';
 import { AirAchievementProgressBar } from '../achievements/AirAchievementProgressBar';
+import { playQuestCompletion } from './questCompletion';
 import '../../css/quests/QuestTracker.css';
-
-/** The official check animation: one engine tick per frame (13 frames over success_pic_1..6), then a 1 s close wait. */
-const COMPLETION_FRAMES = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 4];
-const COMPLETION_FRAME_MS = 17;
-const COMPLETION_CLOSE_WAIT_MS = 1000;
-const NEXT_QUEST_TIMEOUT_MS = 600;
 
 /** QuestTracker layout: the 195x135 `quest_tracker_with_bar` bitmap (window 192x132) with its fields on top. */
 const BODY_COLOR = 0x292929;
@@ -20,11 +15,12 @@ const BODY_COLOR = 0x292929;
  * accepted: quest name, image, description, progress bar and the "Details" link (in room only).
  */
 export const QuestTrackerView: FC<{}> = () => {
-    const { trackedQuest = null, completion = null, isInRoom = false, requestNextQuest = null, clearTrackedQuest = null } = useQuests();
+    const { trackedQuest = null, completion = null, isInRoom = false } = useQuests();
     const [frame, setFrame] = useState(-1);
 
     const completing = completion && trackedQuest && completion.quest.id === trackedQuest.id;
 
+    // The quests jobs go on to the next quest when the animation ends.
     useEffect(() => {
         if (!completing) {
             setFrame(-1);
@@ -32,43 +28,8 @@ export const QuestTrackerView: FC<{}> = () => {
             return;
         }
 
-        let index = 0;
-        let cancelled = false;
-        let timeout = 0;
-
-        setFrame(COMPLETION_FRAMES[0]);
-
-        const step = () => {
-            if (cancelled) return;
-
-            index++;
-
-            if (index < COMPLETION_FRAMES.length) {
-                setFrame(COMPLETION_FRAMES[index]);
-                timeout = window.setTimeout(step, COMPLETION_FRAME_MS);
-
-                return;
-            }
-
-            timeout = window.setTimeout(() => {
-                if (cancelled) return;
-
-                if (!completion.showDialog) {
-                    requestNextQuest && requestNextQuest();
-                    timeout = window.setTimeout(() => !cancelled && clearTrackedQuest && clearTrackedQuest(), NEXT_QUEST_TIMEOUT_MS);
-                } else {
-                    clearTrackedQuest && clearTrackedQuest();
-                }
-            }, COMPLETION_CLOSE_WAIT_MS);
-        };
-
-        timeout = window.setTimeout(step, COMPLETION_FRAME_MS);
-
-        return () => {
-            cancelled = true;
-            window.clearTimeout(timeout);
-        };
-    }, [completing, completion, requestNextQuest, clearTrackedQuest]);
+        return playQuestCompletion(setFrame, () => undefined);
+    }, [completing, completion]);
 
     if (!trackedQuest || (!trackedQuest.accepted && !completing)) return null;
 

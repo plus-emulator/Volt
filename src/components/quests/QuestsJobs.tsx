@@ -3,14 +3,19 @@ import { FC, useEffect, useEffectEvent } from 'react';
 import { useQuests } from '../../hooks';
 import { useQuestsWindowStore } from '../../state';
 import { resetStores } from '../../state/resetStores';
+import { playQuestCompletion } from './questCompletion';
+
+const NEXT_QUEST_TIMEOUT_MS = 600;
 
 /**
  * Work the quests window does for others: the `quests/` and `questengine/quests` links, the server's request to open
- * the window, and the shown details quest kept up to date. It runs also when a theme replaces the quests window.
+ * the window, the shown details quest kept up to date, and the next quest after the tracker showed a completion. It runs also when a theme
+ * replaces the quests window or the right side.
  */
 export const QuestsJobs: FC<{}> = () => {
     const detailsQuest = useQuestsWindowStore((state) => state.detailsQuest);
-    const { quests = [], openRequests = 0, trackedQuest = null, requestQuests = null } = useQuests();
+    const { quests = [], openRequests = 0, trackedQuest = null, completion = null, requestQuests = null, requestNextQuest = null, clearTrackedQuest = null } = useQuests();
+    const completing = completion && trackedQuest && completion.quest.id === trackedQuest.id;
 
     const show = useEffectEvent(() => {
         useQuestsWindowStore.getState().setVisible(true);
@@ -78,6 +83,30 @@ export const QuestsJobs: FC<{}> = () => {
 
         if (current && current !== detailsQuest) useQuestsWindowStore.getState().setDetailsQuest(current);
     }, [quests, detailsQuest]);
+
+    // A quest without a dialog asks for the next quest of its chain after the check animation; with a dialog the dialog takes over.
+    useEffect(() => {
+        if (!completing) return;
+
+        let timeout = 0;
+
+        const stop = playQuestCompletion(
+            () => undefined,
+            () => {
+                if (!completion.showDialog) {
+                    requestNextQuest && requestNextQuest();
+                    timeout = window.setTimeout(() => clearTrackedQuest && clearTrackedQuest(), NEXT_QUEST_TIMEOUT_MS);
+                } else {
+                    clearTrackedQuest && clearTrackedQuest();
+                }
+            }
+        );
+
+        return () => {
+            stop();
+            window.clearTimeout(timeout);
+        };
+    }, [completing, completion, requestNextQuest, clearTrackedQuest]);
 
     useEffect(() => () => resetStores(useQuestsWindowStore), []);
 
