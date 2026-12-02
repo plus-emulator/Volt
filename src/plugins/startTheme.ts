@@ -95,7 +95,7 @@ const addStyles = (themeId: string, urls: string[]) =>
         )
     );
 
-const createThemeApi = (themeId: string, baseUrl: string): VoltThemeApi => ({
+const createThemeApi = (themeId: string, baseUrl: string, version: string): VoltThemeApi => ({
     id: themeId,
     parts: {
         replace: (id, component) => {
@@ -113,10 +113,10 @@ const createThemeApi = (themeId: string, baseUrl: string): VoltThemeApi => ({
             undoSteps.push(() => usePartReplacements.setState((state) => ({ parts: Object.fromEntries(Object.entries(state.parts).filter(([partId]) => partId !== id)) })));
         }
     },
-    asset: (path) => folderFileUrl(path, baseUrl, 'theme.asset()')
+    asset: (path) => versionedUrl(folderFileUrl(path, baseUrl, 'theme.asset()'), version)
 });
 
-const runThemeCode = async (themeId: string, baseUrl: string, entry: string) => {
+const runThemeCode = async (themeId: string, baseUrl: string, version: string, entry: string) => {
     const freezeKey = `theme:${themeId}`;
     const freezeCheck = await openFreezeCheck();
 
@@ -155,7 +155,7 @@ const runThemeCode = async (themeId: string, baseUrl: string, entry: string) => 
 
     if (typeof definition?.activate !== 'function') throw new Error('the entry file has no default export with activate()');
 
-    await definition.activate(createThemeApi(themeId, baseUrl));
+    await definition.activate(createThemeApi(themeId, baseUrl, version));
 };
 
 const loadTheme = async (themeId: string, deployBaseUrl: string) => {
@@ -178,7 +178,7 @@ const loadTheme = async (themeId: string, deployBaseUrl: string) => {
         styleFileUrls(manifest.styles, baseUrl).map((url) => versionedUrl(url, version))
     );
 
-    if (manifest.entry !== undefined) await runThemeCode(themeId, baseUrl, manifest.entry);
+    if (manifest.entry !== undefined) await runThemeCode(themeId, baseUrl, version, manifest.entry);
 
     await styles;
 
