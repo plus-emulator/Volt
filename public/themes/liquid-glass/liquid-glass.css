@@ -3686,6 +3686,13 @@ input[type='radio']:active {
         width: 369px !important;
         height: 72px !important;
         border-radius: var(--lg-radius-card) !important;
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
+    }
+
+    /* The text box is shorter than the title, so it cut the tails of letters like "p". */
+    .volt-achievements-air .air-achievements-category-header > .air-achievement-text {
+        overflow: visible !important;
     }
 
     .volt-achievements-air .air-achievement-tile::before {
@@ -3732,6 +3739,47 @@ input[type='radio']:active {
     display: none;
 }
 
+/* The header of a category is a white card: its white texts are drawn dark, the back arrow is a round white button. */
+.volt-achievements-air .air-achievements-category-header > .air-achievement-text canvas {
+    filter: brightness(0.15);
+}
+
+.volt-achievements-air .air-achievements-back {
+    top: 20px;
+    left: 15px;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 4 4 8l4 4m4-8L8 8l4 4' fill='none' stroke='%233b4150' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 20px 20px no-repeat;
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    image-rendering: auto;
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+.volt-achievements-air .air-achievements-back:hover {
+    background-color: var(--lg-select-hover);
+}
+
+.volt-achievements-air .air-achievements-back:active {
+    background-color: var(--lg-card-sunken);
+    transform: scale(0.94);
+}
+
+.volt-achievements-air .air-achievements-back:focus-visible {
+    box-shadow: inset 0 0 0 1px var(--lg-select-edge), 0 0 0 2px rgba(99, 197, 233, 0.4);
+}
+
+/* The category tiles have the same gap across and down; the grid stays centred in the window. */
+.volt-achievements-air .air-achievements-categories {
+    margin-left: 22px;
+    column-gap: 5px;
+}
+
+/* The total bar is centred in the window, on the centre line of the score below it. */
+.volt-achievements-air .air-achievements-total-progress {
+    left: 66px;
+}
+
 /* Six 62 px columns are wider than the 367 px list and cut the last column; 61 px columns fit. */
 .volt-achievements-air .air-achievements-list-grid {
     grid-template-columns: repeat(var(--air-achievement-columns), 61px);
@@ -3770,6 +3818,21 @@ input[type='radio']:active {
 
 .air-achievement-progress :is(.air-achievement-progress__left, .air-achievement-progress__track, .air-achievement-progress__right) {
     background-image: none;
+}
+
+/* The fill is a teal pill inside the track with the same gap all round, so it follows the round ends. Any progress
+   shows at least as a round dot; no progress shows no fill. */
+.air-achievement-progress :is(.air-achievement-progress__fill-background, .air-achievement-progress__fill-cap) {
+    display: none;
+}
+
+.air-achievement-progress .air-achievement-progress__fill {
+    border-radius: var(--lg-radius-full);
+    background: #00b4c0;
+}
+
+.air-achievement-progress .air-achievement-progress__fill:not([style*='width: 0px']) {
+    min-width: 17px;
 }
 
 .air-achievement-progress .air-achievement-text canvas {
