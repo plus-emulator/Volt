@@ -1,5 +1,4 @@
 import {
-    AddLinkEventTracker,
     ClaimAllEarningsRewardsComposer,
     ClaimEarningsRewardComposer,
     EarningsCenterEvent,
@@ -8,9 +7,7 @@ import {
     GetSessionDataManager,
     IEarningsEntry,
     IEarningsReward,
-    ILinkEventTracker,
     VoltEventType,
-    RemoveLinkEventTracker,
     RequestEarningsCenterComposer
 } from '@volt/renderer';
 import { CSSProperties, FC, ReactElement, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -31,6 +28,7 @@ import imgSurprise from '../../assets/images/vault/surprise.png';
 import { LayoutCurrencyIcon, VoltCardHeaderView, VoltCardView } from '../../common';
 import { NativeText } from '../../common/native-text/NativeText';
 import { useMessageEvent, useNotification, useVoltEvent, usePurse } from '../../hooks';
+import { useVaultWindowStore } from '../../state';
 
 const localizeWithFallback = (key: string, fallback: string) =>
 {
@@ -199,14 +197,12 @@ const VaultButton: FC<VaultButtonProps> = ({ label, disabled, kind, style, onCli
 
 export const VaultView: FC<{}> = () =>
 {
-    const [isVisible, setIsVisible] = useState(false);
+    const isVisible = useVaultWindowStore((state) => state.isVisible);
+    const changeVisibility = useVaultWindowStore((state) => state.setVisible);
     const [entries, setEntries] = useState<IEarningsEntry[]>([]);
     const [pending, setPending] = useState<ReadonlySet<string>>(new Set());
     const pendingRef = useRef<ReadonlySet<string>>(pending);
     const entriesRef = useRef<IEarningsEntry[]>(entries);
-    const isVisibleRef = useRef(isVisible);
-    // Bumped whenever the window opens or closes: a confirm dialog or a captured callback from an earlier opening must not send anything.
-    const openIdRef = useRef(0);
     // The categories a claim-all covers; it is released once every one of them answered.
     const allExpectedRef = useRef<Set<string>>(new Set());
     const { getCurrencyAmount } = usePurse();
@@ -262,24 +258,14 @@ export const VaultView: FC<{}> = () =>
         setPending(next);
     }, []);
 
-    // Every way of opening or closing goes through here so the refs a captured callback reads change in the same task as the click, not after the next commit.
-    const changeVisibility = useCallback((next: boolean | ((current: boolean) => boolean)) =>
+    // A closed window forgets claims that were in flight. The store calls this in the same task as the close, not after the next commit.
+    useEffect(() => useVaultWindowStore.subscribe((state, previous) =>
     {
-        const value = typeof next === 'function' ? next(isVisibleRef.current) : next;
+        if (state.isVisible || !previous.isVisible) return;
 
-        if (value === isVisibleRef.current) return;
-
-        isVisibleRef.current = value;
-        openIdRef.current += 1;
-        setIsVisible(value);
-
-        // A closed window forgets claims that were in flight.
-        if (!value)
-        {
-            allExpectedRef.current = new Set();
-            commitPending(new Set());
-        }
-    }, [commitPending]);
+        allExpectedRef.current = new Set();
+        commitPending(new Set());
+    }), [commitPending]);
 
     // A dropped connection ends every dialog that was asked before it, even when the same user comes back.
     useVoltEvent(
@@ -288,7 +274,7 @@ export const VaultView: FC<{}> = () =>
         {
             if (GetCommunication().connection.connectionState.phase === 'connected') return;
 
-            openIdRef.current += 1;
+            useVaultWindowStore.getState().bumpOpenId();
             allExpectedRef.current = new Set();
             commitPending(new Set());
         }, [commitPending])
@@ -341,37 +327,6 @@ export const VaultView: FC<{}> = () =>
         }, [commitPending])
     );
 
-    useEffect(() =>
-    {
-        const linkTracker: ILinkEventTracker = {
-            linkReceived: (url: string) =>
-            {
-                const parts = url.split('/');
-
-                if (parts.length < 3) return;
-                if (parts[2] !== 'vault') return;
-
-                switch (parts[1])
-                {
-                    case 'open':
-                        changeVisibility(true);
-                        return;
-                    case 'close':
-                        changeVisibility(false);
-                        return;
-                    case 'toggle':
-                        changeVisibility((current) => !current);
-                        return;
-                }
-            },
-            eventUrlPrefix: 'habboUI/'
-        };
-
-        AddLinkEventTracker(linkTracker);
-
-        return () => RemoveLinkEventTracker(linkTracker);
-    }, [changeVisibility]);
-
     // Ask the server for fresh earnings every time the window opens.
     useEffect(() =>
     {
@@ -381,10 +336,15 @@ export const VaultView: FC<{}> = () =>
     // What a claim asked for: it only counts while the window is still the same opening, the same signed-in user and the same connection.
     const captureAsk = useCallback(() =>
     {
-        const openId = openIdRef.current;
+        const openId = useVaultWindowStore.getState().openId;
         const userId = GetSessionDataManager().userId;
 
-        return () => isVisibleRef.current && openIdRef.current === openId && GetSessionDataManager().userId === userId;
+        return () =>
+        {
+            const { isVisible, openId: currentOpenId } = useVaultWindowStore.getState();
+
+            return isVisible && currentOpenId === openId && GetSessionDataManager().userId === userId;
+        };
     }, []);
 
     // v75 asks before a claim that would push the duckets over the soft limit (earning.exceeding_limit). The approval is for the numbers shown when it was

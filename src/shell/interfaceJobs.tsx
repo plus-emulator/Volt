@@ -26,6 +26,7 @@ import { ToolbarJobs } from '../components/toolbar/ToolbarJobs';
 import { TraxEditorJobs } from '../components/trax-editor/TraxEditorJobs';
 import { UserProfileJobs } from '../components/user-profile/UserProfileJobs';
 import { UserSettingsJobs } from '../components/user-settings/UserSettingsJobs';
+import { VaultJobs } from '../components/vault/VaultJobs';
 import { VoltbubbleHiddenJobs } from '../components/voltbubblehidden/VoltbubbleHiddenJobs';
 import { WiredCreatorToolsJobs } from '../components/wired-tools/WiredCreatorToolsJobs';
 import { WiredTransactionLogsJobs } from '../components/wired-tools/WiredTransactionLogsJobs';
@@ -51,6 +52,7 @@ const JOBS: readonly (readonly [name: string, job: FC<{}>])[] = [
     ['collectibles-reward-box', CollectiblesRewardBoxJobs],
     ['friends', FriendsJobs],
     ['user-settings', UserSettingsJobs],
+    ['vault', VaultJobs],
     ['user-profile', UserProfileJobs],
     ['groups', GroupsJobs],
     ['group-forum', GroupForumJobs],
