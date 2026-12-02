@@ -6,6 +6,7 @@ import { GroupsJobs } from '../components/groups/GroupsJobs';
 import { GroupForumJobs } from '../components/groups/views/forums/GroupForumJobs';
 import { InventoryJobs } from '../components/inventory/InventoryJobs';
 import { NavigatorJobs } from '../components/navigator/NavigatorJobs';
+import { NavigatorWindowsJobs } from '../components/navigator/NavigatorWindowsJobs';
 import { RoomJobs } from '../components/room/RoomJobs';
 import { ToolbarJobs } from '../components/toolbar/ToolbarJobs';
 import { UserProfileJobs } from '../components/user-profile/UserProfileJobs';
@@ -16,6 +17,7 @@ const JOBS: readonly (readonly [name: string, job: FC<{}>])[] = [
     ['toolbar', ToolbarJobs],
     ['room', RoomJobs],
     ['navigator', NavigatorJobs],
+    ['navigator-windows', NavigatorWindowsJobs],
     ['inventory', InventoryJobs],
     ['catalog', CatalogJobs],
     ['friends', FriendsJobs],

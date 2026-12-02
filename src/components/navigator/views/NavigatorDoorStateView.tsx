@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { FC, useState } from 'react';
 import { CreateRoomSession, DoorStateType, GoToDesktop, LocalizeText } from '../../../api';
 import { Button, VoltCardContentView, VoltCardHeaderView, VoltCardView, Text } from '../../../common';
 import { useDoorState } from '../../../hooks';
@@ -33,11 +33,6 @@ export const NavigatorDoorStateView: FC<{}> = (props) => {
         CreateRoomSession(snapshot.roomInfo.roomId, password);
         setSnapshot((prev) => ({ ...prev, state: DoorStateType.STATE_PENDING_SERVER }));
     };
-
-    useEffect(() => {
-        if (snapshot.state !== DoorStateType.STATE_NO_ANSWER) return;
-        GoToDesktop();
-    }, [snapshot.state]);
 
     if (snapshot.state === DoorStateType.NONE) return null;
     if (VISIBLE_STATES.indexOf(snapshot.state) === -1) return null;

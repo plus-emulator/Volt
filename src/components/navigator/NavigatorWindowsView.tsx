@@ -5,10 +5,9 @@ import { NavigatorDoorStateView } from './views/NavigatorDoorStateView';
 import { NavigatorRoomCreatorView } from './views/NavigatorRoomCreatorView';
 import { NavigatorRoomInfoView } from './views/NavigatorRoomInfoView';
 import { NavigatorRoomLinkView } from './views/NavigatorRoomLinkView';
-import { NavigatorRoomSettingsView } from './views/room-settings/NavigatorRoomSettingsView';
 import { NavigatorRoomInfoPopupView } from './views/search/NavigatorRoomInfoPopupView';
 
-/** The windows that open from the navigator and from other places: room creator, door bell, room info, link and settings. */
+/** The windows that open from the navigator and from other places: room creator, door bell, room info and link. The room settings window runs in `NavigatorWindowsJobs`. */
 export const NavigatorWindowsView: FC<{}> = () => {
     const { isRoomInfoOpen, isRoomLinkOpen } = useNavigatorUiState();
 
@@ -31,9 +30,6 @@ export const NavigatorWindowsView: FC<{}> = () => {
                     <NavigatorRoomLinkView onCloseClick={() => useNavigatorUiStore.getState().setRoomLinkOpen(false)} />
                 </WidgetErrorBoundary>
             )}
-            <WidgetErrorBoundary name="NavigatorRoomSettings">
-                <NavigatorRoomSettingsView />
-            </WidgetErrorBoundary>
         </>
     );
 };
