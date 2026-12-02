@@ -2,26 +2,17 @@
     "version": "1.0",
     "about": "CSS variables on the page root that a theme can set in \"tokens\".",
     "names": [
-        "--habbo-blue",
-        "--habbo-blue-dark",
         "--habbo-blue-header",
         "--habbo-blue-header-border",
-        "--habbo-blue-highlight",
-        "--habbo-frame-border",
-        "--habbo-grid-active",
         "--habbo-surface",
         "--habbo-tab",
         "--habbo-text",
-        "--habbo-text-muted",
         "--volt-card-focus",
         "--volt-card-radius",
         "--volt-card-surface",
         "--volt-card-text",
         "--volt-dock-width",
         "--volt-hud-strip",
-        "--volt-native-text-halo",
-        "--volt-pixel-art",
-        "--volt-toolbar-height",
         "--volt-touch-target"
     ]
 }

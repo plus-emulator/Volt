@@ -1,5 +1,5 @@
 // Writes the contract lists of the SDK from the Volt source, so they cannot drift from it:
-// the value names and image names (CSS variables on :root that Volt reads and does not set at run time),
+// the value names and image names (CSS variables on :root that a style of Volt reads, and that Volt does not set at run time or switch itself),
 // the public part names (data-volt-part),
 // and the ids of the parts a theme can replace with the named places they hold.
 // A theme states the contract version it is made for. Inside one version, names are only added.
@@ -20,24 +20,59 @@ export const contractDir = join(sdkRoot, 'contract');
 const walk = dir => readdirSync(dir).flatMap(name => statSync(join(dir, name)).isDirectory() ? walk(join(dir, name)) : [ join(dir, name) ]);
 const IMAGE_VALUE = /url\(\s*["']?[^"')]*\.(png|gif|jpe?g|webp|svg)["']?\s*\)|data:image\//i;
 
-const readRootVariables = (files, isRead, setAtRunTime) =>
+const VAR_REFERENCE = /var\(\s*(--[\w-]+)/g;
+const references = text => [ ...text.matchAll(VAR_REFERENCE) ].map(match => match[1]);
+
+// Internal switches of Volt. A theme value on the page root would break them.
+// --volt-native-text-halo points at an SVG filter that Volt draws itself.
+const INTERNAL_VARIABLES = new Set([ '--volt-native-text-halo' ]);
+
+/** A rule for the page root element itself, such as `:root` or `html[data-volt-device='phone']`. */
+const isRootRule = rule => rule.selectors.every(selector => /^(:root|html)(\[[^\]]*\])*$/.test(selector));
+
+const readRootVariables = (cssFiles, codeFiles, setAtRunTime) =>
 {
+    const roots = postcss.root();
+    const usedByCode = codeFiles.flatMap(file => references(readFileSync(file, 'utf8')));
+    const dependencies = new Map();
+    const used = new Set();
+    const switched = new Set();
+    const rootValues = new Map();
+
+    for(const file of cssFiles) roots.append(postcss.parse(readFileSync(file, 'utf8'), { from: file }));
+
+    // A variable counts only when a real style reads it, directly or through other variables.
+    const markUsed = name =>
+    {
+        if(used.has(name)) return;
+
+        used.add(name);
+        (dependencies.get(name) ?? []).forEach(markUsed);
+    };
+
+    roots.walkDecls(decl =>
+    {
+        if(!decl.prop.startsWith('--')) return;
+
+        dependencies.set(decl.prop, [ ...(dependencies.get(decl.prop) ?? []), ...references(decl.value) ]);
+
+        if(decl.parent.type !== 'rule' || !isRootRule(decl.parent)) return;
+
+        // Volt sets a switch again on the page root per device or in a media query. A theme value there would win over it.
+        if(decl.parent.selector === ':root' && decl.parent.parent.type === 'root') rootValues.set(decl.prop, decl.value);
+        else switched.add(decl.prop);
+    });
+    roots.walkDecls(decl => decl.prop.startsWith('--') || references(decl.value).forEach(markUsed));
+    usedByCode.forEach(markUsed);
+
     const values = new Set();
     const images = new Set();
 
-    for(const file of files)
+    for(const [ name, value ] of rootValues)
     {
-        postcss.parse(readFileSync(file, 'utf8'), { from: file }).walkRules(rule =>
-        {
-            if(!rule.selectors.includes(':root')) return;
+        if(name.startsWith('--tw-') || setAtRunTime.has(name) || INTERNAL_VARIABLES.has(name) || switched.has(name) || !used.has(name)) continue;
 
-            rule.each(node =>
-            {
-                if(node.type !== 'decl' || !node.prop.startsWith('--') || node.prop.startsWith('--tw-') || setAtRunTime.has(node.prop) || !isRead(node.prop)) return;
-
-                (IMAGE_VALUE.test(node.value) ? images : values).add(node.prop);
-            });
-        });
+        (IMAGE_VALUE.test(value) ? images : values).add(name);
     }
 
     return { values: [ ...values ].sort(), images: [ ...images ].sort() };
@@ -45,9 +80,6 @@ const readRootVariables = (files, isRead, setAtRunTime) =>
 
 // Volt writes these on the page root itself, so a theme value would not last.
 const readRunTimeVariables = files => new Set(files.flatMap(file => [ ...readFileSync(file, 'utf8').matchAll(/setProperty\(\s*['"](--[\w-]+)['"]/g) ].map(match => match[1])));
-
-// A variable that no CSS or code reads changes nothing, so it is no theme value.
-const readUsedVariables = files => new Set(files.flatMap(file => [ ...readFileSync(file, 'utf8').matchAll(/var\(\s*(--[\w-]+)/g) ].map(match => match[1])));
 
 const readPartNames = files => [ ...new Set(files.flatMap(file => [ ...readFileSync(file, 'utf8').matchAll(/data-volt-part="([a-z][a-z0-9-]*)"/g) ].map(match => match[1]))) ].sort();
 
@@ -84,8 +116,7 @@ export const buildContract = () =>
 {
     const files = walk(srcRoot);
     const code = files.filter(file => /\.tsx?$/.test(file) && !/\.test\.tsx?$/.test(file));
-    const used = readUsedVariables([ ...code, ...files.filter(file => file.endsWith('.css')) ]);
-    const { values, images } = readRootVariables(files.filter(file => file.endsWith('.css')), name => used.has(name), readRunTimeVariables(code));
+    const { values, images } = readRootVariables(files.filter(file => file.endsWith('.css')), code, readRunTimeVariables(code));
     const json = data => `${ JSON.stringify({ version: CONTRACT_VERSION, ...data }, null, 4) }\n`;
 
     return {
