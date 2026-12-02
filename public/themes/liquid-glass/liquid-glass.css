@@ -19,7 +19,7 @@
     --lg-accent-pressed: #f4c443;
     --lg-accent-edge: rgba(150, 100, 0, 0.22);
     --lg-danger: #dc2626;
-    --lg-danger-hover: #e02f2f;
+    --lg-danger-hover: #ef4444;
     --lg-danger-pressed: #b91c1c;
     --lg-on: #2fb65a;
     --lg-info: #3b82f6;
@@ -424,8 +424,10 @@ html[data-lg-blur='off'] {
     image-rendering: auto;
 }
 
+/* The picked label is drawn heavier with a thin stroke, not with the bold font, so its tab keeps its width and the row
+   does not move when the pick changes. */
 [data-volt-part='tab']:is(.active, .is-active, .volt-card-tab-item-active, [aria-selected='true']) {
-    font-weight: 700;
+    -webkit-text-stroke: 0.45px currentColor;
 }
 
 [data-volt-part='tab'] .volt-card-tab-item-label {
@@ -468,7 +470,7 @@ html[data-lg-blur='off'] {
 }
 
 .air-skin-button:hover::before {
-    background: #f7f8fa;
+    background: var(--lg-select-hover);
 }
 
 .air-skin-button:active,
@@ -499,6 +501,24 @@ html[data-lg-blur='off'] {
 
 .air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']):active::before {
     background: var(--lg-accent-pressed);
+}
+
+/* A plugin may make every button green. Green buttons side by side in a plugin window have no single main action,
+   so they stay plain white pills. */
+[data-volt-plugin] .air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']):is(:has(~ .air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green'])), .air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']) ~ *) {
+    &::before {
+        border-color: var(--lg-hairline-strong);
+        background: var(--lg-card);
+        box-shadow: inset 0 -1px 0 rgba(28, 34, 52, 0.06);
+    }
+
+    &:hover::before {
+        background: var(--lg-select-hover);
+    }
+
+    &:active::before {
+        background: var(--lg-card-sunken);
+    }
 }
 
 /* The caption of these buttons is a white text raster. On yellow it is drawn dark. The raster is small, so the filter is cheap. */
@@ -550,7 +570,7 @@ html[data-lg-blur='off'] {
     }
 
     :is(.habbo-btn-secondary, .habbo-btn-slice):hover {
-        background: #f7f8fa !important;
+        background: var(--lg-select-hover) border-box !important;
     }
 
     :is(.habbo-btn-secondary, .habbo-btn-slice):is(.active, :active) {
