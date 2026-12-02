@@ -7714,7 +7714,9 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
         box-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), inset 0 0 0 1px var(--lg-hairline) !important;
     }
 
+    /* The disc keeps a gap to the round edge of its row. */
     .playlist-editor-pane .border-2 {
+        padding: 2px 6px !important;
         border: 1px solid var(--lg-hairline-strong) !important;
         border-radius: var(--lg-radius-sm) !important;
         background: var(--lg-card) !important;
