@@ -85,6 +85,8 @@ export const THEME_IMAGES = {
     'toolbar.icon.friends': { variable: '--volt-image-toolbar-icon-friends' },
     'toolbar.icon.friend-search': { variable: '--volt-image-toolbar-icon-friend-search' },
     'toolbar.icon.messenger': { variable: '--volt-image-toolbar-icon-messenger' },
+    'toolbar.icon.messenger.unread': { variable: '--volt-image-toolbar-icon-messenger-unread' },
+    'toolbar.icon.messenger.unread.blink': { variable: '--volt-image-toolbar-icon-messenger-unread-blink' },
     'toolbar.icon.mod-tools': { variable: '--volt-image-toolbar-icon-mod-tools' },
     'toolbar.icon.build-height': { variable: '--volt-image-toolbar-icon-build-height' }
 } as const satisfies Record<string, ThemeImageDefinition>;

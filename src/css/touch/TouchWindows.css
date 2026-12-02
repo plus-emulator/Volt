@@ -289,6 +289,23 @@ html[data-volt-touch='on'] .draggable-window .volt-card-shell.volt-card-frame-3 
     filter: brightness(0.85) !important;
 }
 
+/* A theme frame and close button replace the touch pictures. The frame keeps the touch header height. */
+html[data-volt-touch='on'][data-volt-images~='window.frame'] .draggable-window .volt-card-shell.volt-card-frame-3,
+html[data-volt-touch='on'][data-volt-images~='window.frame'] .draggable-window[data-volt-window='sheet']:not([data-volt-sheet-size='half']) .volt-card-shell.volt-card-frame-3 {
+    --volt-card-frame-3: var(--volt-image-window-frame);
+}
+
+html[data-volt-touch='on'][data-volt-images~='window.frame'] .draggable-window .volt-card-shell.volt-card-frame-3::before,
+html[data-volt-touch='on'][data-volt-images~='window.frame'] .draggable-window[data-volt-window='sheet']:not([data-volt-sheet-size='half']) .volt-card-shell.volt-card-frame-3::before {
+    border-image-slice: var(--volt-card-frame-3-slice) fill !important;
+}
+
+html[data-volt-touch='on'][data-volt-images~='window.close'] .draggable-window .volt-card-shell.volt-card-frame-3 {
+    --volt-card-close-3: var(--volt-image-window-close);
+    --volt-card-close-3-hover: var(--volt-image-window-close-hover);
+    --volt-card-close-3-pressed: var(--volt-image-window-close-pressed);
+}
+
 html[data-volt-touch='on'] .draggable-window .volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-header-info-habbopages {
     position: absolute !important;
     top: 0 !important;

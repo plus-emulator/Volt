@@ -1087,6 +1087,12 @@
     pointer-events: none;
 }
 
+/* The red title bar is a Volt picture, so it is not drawn over a theme frame. NativeConfirmView colours a theme frame base. */
+html[data-volt-images~='window.frame'] .volt-card-shell.volt-card-frame-3.volt-native-confirm.is-danger::after,
+html[data-volt-images~='window.frame.base'] .volt-card-shell.volt-card-frame-3.volt-native-confirm.is-danger::after {
+    content: none;
+}
+
 /* simple_alert_xml: content origin (1,30); list at (10,8); frame height is list height + 40 */
 .volt-card-shell.volt-card-frame-3.volt-native-alert.is-simple {
     width: 310px;

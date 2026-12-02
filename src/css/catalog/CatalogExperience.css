@@ -398,6 +398,31 @@
     background-image: var(--volt-image-scrollbar-down-pressed);
 }
 
+/* Some views draw their own arrows. A theme that gives the arrows draws them in those views too. */
+html[data-volt-images~='scrollbar.up'] .volt-classic-scrollbar .volt-classic-scrollbar-button.is-up {
+    background-image: var(--volt-image-scrollbar-up);
+}
+
+html[data-volt-images~='scrollbar.up'] .volt-classic-scrollbar .volt-classic-scrollbar-button.is-up:hover {
+    background-image: var(--volt-image-scrollbar-up-hover);
+}
+
+html[data-volt-images~='scrollbar.up'] .volt-classic-scrollbar .volt-classic-scrollbar-button.is-up:active {
+    background-image: var(--volt-image-scrollbar-up-pressed);
+}
+
+html[data-volt-images~='scrollbar.down'] .volt-classic-scrollbar .volt-classic-scrollbar-button.is-down {
+    background-image: var(--volt-image-scrollbar-down);
+}
+
+html[data-volt-images~='scrollbar.down'] .volt-classic-scrollbar .volt-classic-scrollbar-button.is-down:hover {
+    background-image: var(--volt-image-scrollbar-down-hover);
+}
+
+html[data-volt-images~='scrollbar.down'] .volt-classic-scrollbar .volt-classic-scrollbar-button.is-down:active {
+    background-image: var(--volt-image-scrollbar-down-pressed);
+}
+
 .volt-classic-scrollbar-track {
     position: relative;
     min-height: 0;

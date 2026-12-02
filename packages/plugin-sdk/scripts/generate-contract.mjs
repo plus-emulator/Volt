@@ -228,7 +228,7 @@ export const buildContract = async () =>
             standard: Object.fromEntries(root.values.map(name => [ name, root.rootValues.get(name) ]))
         }),
         'images.json': json({
-            about: 'Images that a theme replaces in "images". A sliced image takes border sizes (top, right, bottom, left); the others keep the size of the standard image. Each image is also the CSS variable on the page root. Volt draws the images in "drawnWhenGiven" in more places when a theme gives them.',
+            about: 'Images that a theme replaces in "images". A sliced image takes border sizes (top, right, bottom, left); the others keep the size of the standard image. Each image is also the CSS variable on the page root. Volt draws the images in "drawnWhenGiven" in more places when a theme gives them. Pictures outside this list stay Volt pictures under a theme; change them with theme CSS. These include the horizontal scroll bar, the disabled scroll bar arrows and tracks, the AIR scroll bar when a theme gives no scroll bar images, the touch window frames and close button when a theme gives no window frame or close image, the touch help button, and the red title bar of danger dialogs when a theme gives no window frame.',
             images: Object.fromEntries(imageNames.map(name => [ name, images[name].slice ? { variable: images[name].variable, slice: images[name].slice } : { variable: images[name].variable } ])),
             drawnWhenGiven: root.drawnWhenGiven
         }),

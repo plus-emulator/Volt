@@ -375,3 +375,56 @@
 .has-classic-scrollbar .has-air-scrollbar[data-scrollable="false"]::-webkit-scrollbar-button:single-button:vertical:increment {
     background-image: url("../../assets/images/habbo-skin/slices/scroll-down-3-disabled.png") !important;
 }
+
+/* A theme that gives the scroll bar images draws them on the AIR scroll bar too. */
+html[data-volt-images~='scrollbar.track'] .has-air-scrollbar::-webkit-scrollbar-track:vertical,
+html[data-volt-images~='scrollbar.track'] .has-air-scrollbar[data-scrollable="false"]::-webkit-scrollbar-track:vertical {
+    background: var(--volt-image-scrollbar-track) repeat-y !important;
+}
+
+html[data-volt-images~='scrollbar.thumb.middle'] .has-air-scrollbar::-webkit-scrollbar-thumb:vertical {
+    min-height: 12px !important;
+    border-image-source: none !important;
+    background: var(--volt-image-scrollbar-thumb-top) center top no-repeat,
+        var(--volt-image-scrollbar-thumb-bottom) center bottom no-repeat,
+        var(--volt-image-scrollbar-thumb-middle) center repeat-y !important;
+}
+
+html[data-volt-images~='scrollbar.thumb.middle'] .has-air-scrollbar::-webkit-scrollbar-thumb:vertical:hover:not(:active) {
+    border-image-source: none !important;
+    background-image: var(--volt-image-scrollbar-thumb-top), var(--volt-image-scrollbar-thumb-bottom), var(--volt-image-scrollbar-thumb-middle-hover) !important;
+}
+
+html[data-volt-images~='scrollbar.thumb.middle'] .has-air-scrollbar::-webkit-scrollbar-thumb:vertical:active {
+    border-image-source: none !important;
+    background-image: var(--volt-image-scrollbar-thumb-top-pressed), var(--volt-image-scrollbar-thumb-bottom-pressed),
+        var(--volt-image-scrollbar-thumb-middle-pressed) !important;
+}
+
+html[data-volt-images~='scrollbar.up'] .has-air-scrollbar::-webkit-scrollbar-button:single-button:vertical:decrement,
+html[data-volt-images~='scrollbar.up'] .has-air-scrollbar::-webkit-scrollbar-button:single-button:vertical:decrement:disabled,
+html[data-volt-images~='scrollbar.up'] .has-air-scrollbar[data-scrollable="false"]::-webkit-scrollbar-button:single-button:vertical:decrement {
+    background-image: var(--volt-image-scrollbar-up) !important;
+}
+
+html[data-volt-images~='scrollbar.up'] .has-air-scrollbar::-webkit-scrollbar-button:single-button:vertical:decrement:hover:not(:active) {
+    background-image: var(--volt-image-scrollbar-up-hover) !important;
+}
+
+html[data-volt-images~='scrollbar.up'] .has-air-scrollbar::-webkit-scrollbar-button:single-button:vertical:decrement:active {
+    background-image: var(--volt-image-scrollbar-up-pressed) !important;
+}
+
+html[data-volt-images~='scrollbar.down'] .has-air-scrollbar::-webkit-scrollbar-button:single-button:vertical:increment,
+html[data-volt-images~='scrollbar.down'] .has-air-scrollbar::-webkit-scrollbar-button:single-button:vertical:increment:disabled,
+html[data-volt-images~='scrollbar.down'] .has-air-scrollbar[data-scrollable="false"]::-webkit-scrollbar-button:single-button:vertical:increment {
+    background-image: var(--volt-image-scrollbar-down) !important;
+}
+
+html[data-volt-images~='scrollbar.down'] .has-air-scrollbar::-webkit-scrollbar-button:single-button:vertical:increment:hover:not(:active) {
+    background-image: var(--volt-image-scrollbar-down-hover) !important;
+}
+
+html[data-volt-images~='scrollbar.down'] .has-air-scrollbar::-webkit-scrollbar-button:single-button:vertical:increment:active {
+    background-image: var(--volt-image-scrollbar-down-pressed) !important;
+}

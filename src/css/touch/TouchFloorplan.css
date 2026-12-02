@@ -39,6 +39,11 @@ html[data-volt-touch='on'] .draggable-window[data-volt-window='sheet']:not([data
     --volt-card-frame-3: url('../../assets/images/habbo-skin/touch/frame-touch-48.png');
 }
 
+html[data-volt-touch='on'][data-volt-images~='window.frame'] .volt-floorplan-window.volt-card-shell.volt-card-frame-3,
+html[data-volt-touch='on'][data-volt-images~='window.frame'] .draggable-window[data-volt-window='sheet']:not([data-volt-sheet-size='half']) .volt-floorplan-window.volt-card-shell.volt-card-frame-3 {
+    --volt-card-frame-3: var(--volt-image-window-frame);
+}
+
 html[data-volt-touch='on'] .volt-floorplan-window.volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-title {
     top: 50% !important;
     right: 80px !important;
@@ -836,6 +841,11 @@ html[data-volt-touch='on'] .volt-floorplan-import.is-touch-import.volt-card-shel
     width: 38px !important;
     height: var(--volt-touch-header, 44px) !important;
     background: url('../../assets/images/habbo-skin/touch/close-touch.png') left 4px center / 27px 28px no-repeat !important;
+}
+
+html[data-volt-touch='on'][data-volt-images~='window.close'] .volt-floorplan-window.volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-close-button,
+html[data-volt-touch='on'][data-volt-images~='window.close'] .volt-floorplan-import.is-touch-import.volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-close-button {
+    background-image: var(--volt-image-window-close) !important;
 }
 
 html[data-volt-touch='on'] .volt-floorplan-import.is-touch-import .volt-card-content-shell {

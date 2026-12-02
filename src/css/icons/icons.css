@@ -203,12 +203,12 @@
 }
 
 .volt-icon.icon-message.is-notify-0 {
-    background-image: url("@/assets/images/toolbar/air/messenger-notify-0.png");
+    background-image: var(--volt-image-toolbar-icon-messenger-unread-blink);
 }
 
 .volt-icon.icon-message.is-notify-1,
 .volt-icon.icon-message.is-unseen {
-    background-image: url("@/assets/images/toolbar/air/messenger-notify-1.png");
+    background-image: var(--volt-image-toolbar-icon-messenger-unread);
 }
 
 .volt-icon.icon-wired-trigger {

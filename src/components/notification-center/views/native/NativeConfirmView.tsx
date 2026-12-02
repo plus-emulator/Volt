@@ -1,9 +1,11 @@
 import { FC, ReactNode, useLayoutEffect, useRef, useState } from 'react';
-import { DraggableWindow } from '../../../../common';
+import { DraggableWindow, useTintedFrame } from '../../../../common';
 import { NativeText } from '../../../../common/native-text/NativeText';
 import { WiredMenuLabel } from '../../../../common/native-text/WiredMenuLabel';
+import { getThemeImage } from '../../../../plugins/themeImages';
 
 const FRAME_HEIGHT = 165;
+const DANGER_TITLE_COLOR = 0xd43d59;
 
 export interface NativeConfirmViewProps {
     title: string;
@@ -22,6 +24,8 @@ export interface NativeConfirmViewProps {
 export const NativeConfirmView: FC<NativeConfirmViewProps> = ({ title, message, confirmText, cancelText, onConfirm, onCancel, danger = false, children = null }) => {
     const frameRef = useRef<HTMLElement>(null);
     const [growth, setGrowth] = useState(0);
+    // Volt draws its own red title bar; a theme frame base is coloured instead (NotificationCenterView.css).
+    const themeDangerFrame = useTintedFrame(danger && getThemeImage('window.frame.base') ? DANGER_TITLE_COLOR : null);
 
     // The window is centred at its layout height (165) and a longer text only grows it downwards.
     useLayoutEffect(() => {
@@ -30,7 +34,7 @@ export const NativeConfirmView: FC<NativeConfirmViewProps> = ({ title, message, 
 
     return (
         <DraggableWindow dragStyle={{ filter: 'drop-shadow(2.828px 2.828px 2px rgba(0, 0, 0, 0.349))' }} handleSelector=".volt-card-header-shell" offsetTop={growth / 2}>
-            <section ref={frameRef} aria-label={title} className={`volt-alert volt-card-shell volt-card-frame-3 volt-native-confirm ${danger ? 'is-danger' : ''}`} data-volt-part="window" role="dialog">
+            <section ref={frameRef} aria-label={title} className={`volt-alert volt-card-shell volt-card-frame-3 volt-native-confirm ${danger ? 'is-danger' : ''}`} data-volt-part="window" role="dialog" style={themeDangerFrame}>
                 <div className="volt-card-header-shell" data-volt-part="window-header">
                     <WiredMenuLabel align="center" className="volt-native-confirm-title" color={0xffffff} text={title} textStyle="u_frame_title" width={286} />
                     <button aria-label={cancelText} className="volt-card-close-button" data-volt-part="window-close" type="button" onClick={onCancel} />

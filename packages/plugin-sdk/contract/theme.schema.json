@@ -1525,6 +1525,48 @@
                         }
                     ]
                 },
+                "toolbar.icon.messenger.unread": {
+                    "oneOf": [
+                        {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        {
+                            "type": "object",
+                            "properties": {
+                                "file": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            },
+                            "required": [
+                                "file"
+                            ],
+                            "additionalProperties": false
+                        }
+                    ]
+                },
+                "toolbar.icon.messenger.unread.blink": {
+                    "oneOf": [
+                        {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        {
+                            "type": "object",
+                            "properties": {
+                                "file": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            },
+                            "required": [
+                                "file"
+                            ],
+                            "additionalProperties": false
+                        }
+                    ]
+                },
                 "toolbar.icon.mod-tools": {
                     "oneOf": [
                         {
