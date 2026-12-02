@@ -105,3 +105,26 @@ export interface PlaceProps {
 
 /** Marks where Volt draws the part that belongs in this place. Without it, Volt puts the chat field at its standard place. */
 export declare const Place: FC<PlaceProps>;
+
+/** The object that the theme code gets. */
+export interface VoltThemeApi {
+    /** The theme id. */
+    readonly id: string;
+    readonly parts: ThemeParts;
+    /** The address of a file in the theme folder. */
+    asset(path: string): string;
+}
+
+export interface ThemeParts {
+    /**
+     * Draws `component` in the place of the Volt part `id`. When it throws while it draws, Volt draws its own part again.
+     * Volt uses only the parts that are replaced before the interface is drawn.
+     */
+    replace<Id extends PartId>(id: Id, component: ComponentType<PartProps[Id]>): void;
+}
+
+export interface VoltTheme {
+    activate(theme: VoltThemeApi): void | Promise<void>;
+}
+
+export declare function defineTheme(theme: VoltTheme): VoltTheme;

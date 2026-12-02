@@ -19,6 +19,7 @@ import { LoadingView } from './components/loading/LoadingView';
 import { MainView } from './components/MainView';
 import { ReconnectView } from './components/reconnect/ReconnectView';
 import { clearRoomToolsHistory } from './components/room/widgets/room-tools/roomToolsHistoryStore';
+import { themeReady } from './plugins/startTheme';
 import {
     ClearStoredChatHistory,
     getConnectionFailureAction,
@@ -205,7 +206,8 @@ export const App: FC<{}> = (props) => {
 
                 const [renderer] = await Promise.all([
                     startHotelRuntime(width, height, bumpProgress),
-                    communicationInitRef.current
+                    communicationInitRef.current,
+                    themeReady
                 ]);
                 bumpProgress(98);
 

@@ -68,7 +68,7 @@ const readCrashMarks = async (ownKey: string) => {
 };
 
 /** The check is off when the browser blocks local storage or Web Locks. Plugins then start without it. */
-export const openFreezeCheck = async (): Promise<FreezeCheck> => {
+const open = async (): Promise<FreezeCheck> => {
     const pageId = `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`;
     const marksKey = PAGE_MARKS_PREFIX + pageId;
     const marks: Record<string, StartMark> = {};
@@ -118,3 +118,8 @@ export const openFreezeCheck = async (): Promise<FreezeCheck> => {
         }
     };
 };
+
+let opened: Promise<FreezeCheck> | undefined;
+
+/** One check per page: the plugins and the theme code share it. */
+export const openFreezeCheck = () => (opened ??= open());
