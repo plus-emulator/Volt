@@ -2751,6 +2751,98 @@ input[type='radio']:active {
 }
 
 /* ------------------------------------------------------------------ */
+/* Messenger: white pills, light rounded notices and field             */
+/* ------------------------------------------------------------------ */
+
+.messenger-window .messenger-native-border svg,
+.messenger-window .messenger-submit-skin,
+.messenger-window .messenger-plain-curves {
+    display: none;
+}
+
+.messenger-window .messenger-notification > .messenger-native-border {
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.messenger-window .messenger-avatar-tab > .messenger-native-border {
+    border-radius: var(--lg-radius-sm);
+}
+
+.messenger-window .messenger-avatar-tab:hover > .messenger-native-border {
+    background: var(--lg-select-hover);
+}
+
+.messenger-window .messenger-avatar-tab.active > .messenger-native-border {
+    background: var(--lg-card);
+    box-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), inset 0 0 0 1px var(--lg-hairline);
+}
+
+.messenger-window .messenger-btn:not(.send):not(.close-btn)::after {
+    border: 0;
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.messenger-window .messenger-btn:not(.send):not(.close-btn):hover::after {
+    background: var(--lg-select-hover);
+}
+
+.messenger-window .messenger-btn:not(.send):not(.close-btn):active::after {
+    background: var(--lg-card-sunken);
+}
+
+/* The note button is as tall as the field, so it is a rounded square. */
+.messenger-window .messenger-btn.habbicon::after {
+    border-radius: var(--lg-radius-sm);
+}
+
+/* Closing one conversation is a light round button; the red one closes the window. */
+.messenger-window .messenger-btn.close-btn,
+.messenger-window .messenger-btn.close-btn:is(:hover, :active) {
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2.5 2.5l5 5M7.5 2.5l-5 5' stroke='%233b4150' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / 10px 10px no-repeat;
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.messenger-window .messenger-btn.close-btn:hover {
+    background-color: var(--lg-select-hover);
+}
+
+.messenger-window .messenger-input-row > .messenger-native-border {
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.messenger-window .messenger-input-row input {
+    left: 10px;
+    width: calc(100% - 94px);
+    text-overflow: ellipsis;
+}
+
+/* The Say button: its skin had a glow margin of 12 px; the pill is drawn where the skin's button was. */
+.messenger-window .messenger-btn.send::before {
+    content: '';
+    position: absolute;
+    inset: 12px 11px;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.messenger-window .messenger-btn.send:hover::before {
+    background: var(--lg-select-hover);
+}
+
+.messenger-window .messenger-btn.send:active::before {
+    background: var(--lg-card-sunken);
+}
+
+/* ------------------------------------------------------------------ */
 /* Mod tools and other windows built from the native layout            */
 /* ------------------------------------------------------------------ */
 
