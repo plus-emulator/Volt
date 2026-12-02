@@ -11,11 +11,11 @@ A client part with a server part has `messages` in its `plugin.json`. It also ne
 {
     "id": "battlepass",
     "name": "Battle Pass",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "authors": ["Volt"],
     "api": "1.2",
     "texts": { "en": "texts/en.json", "de": "texts/de.json", "nl": "texts/nl.json" },
-    "messages": 1
+    "messages": 2
 }
 ```
 
@@ -36,12 +36,14 @@ Write the types of the messages yourself. A property of a C# record is the same 
 
 <!-- sample: examples/plugins/battlepass/src/pass.ts#state-type -->
 ```ts
-/** `battlepass.state`: the progress of the player in the season `seasonId`. */
+/** `battlepass.state`: the progress of the player in the season `seasonId`, and the tiers claimed on each track. */
 export interface PassState {
     seasonId: number;
     xp: number;
     level: number;
-    claimed: number[];
+    goldPass: boolean;
+    freeClaimed: number[];
+    goldClaimed: number[];
 }
 ```
 
@@ -56,11 +58,14 @@ volt.messages.on<Season>('battlepass.season', (body) => {
 
 volt.messages.on<PassState>('battlepass.state', (body) => {
     const before = pass.get();
+    const sameSeason = before?.seasonId === body.seasonId;
 
     pass.set(body);
     showBadge();
 
-    if (before && before.seasonId === body.seasonId && body.level > before.level)
+    if (sameSeason && body.goldPass && !before.goldPass)
+        volt.notifications.bubble({ message: volt.text('battlepass.gold.received'), image: volt.asset('img/tier.png'), link: 'battlepass/open' });
+    else if (sameSeason && body.level > before.level)
         volt.notifications.bubble({ message: volt.text('battlepass.tier_reached', { level: body.level }), image: volt.asset('img/tier.png'), link: 'battlepass/open' });
 });
 ```
@@ -71,28 +76,26 @@ volt.messages.on<PassState>('battlepass.state', (body) => {
 
 <!-- sample: examples/plugins/battlepass/src/index.tsx#request -->
 ```tsx
-/** The server part checks the claim and gives the reward once. It sends the new state before its answer. */
-const claim = async (level: number) => {
-    if (claiming.get() !== null) return;
+/** The server part checks every request and answers with a code when it refuses. It sends the new state before its answer. */
+const ask = async (what: string, name: string, body: object) => {
+    if (busy.get() !== null) return;
 
-    claiming.set(level);
+    busy.set(what);
 
     try {
-        const result = await volt.messages.request<ClaimResult>('battlepass.claim', { level });
+        const answer = await volt.messages.request<Answer>(name, body);
 
-        if (result.ok) {
-            volt.sounds.play('credits');
-            volt.notifications.bubble({ message: volt.text('battlepass.claim.done', { level }), image: volt.asset('img/tier.png') });
-        } else await volt.dialogs.alert({ title: volt.text('battlepass.title'), message: errorText(result.error) });
+        if (answer.ok) volt.sounds.play('credits');
+        else await showError(answer.error);
     } catch {
-        await volt.dialogs.alert({ title: volt.text('battlepass.title'), message: volt.text('battlepass.error.no_answer') });
+        await showError('no_answer');
     } finally {
-        claiming.set(null);
+        busy.set(null);
     }
 };
 ```
 
-The client part never decides. The server part checks each message: here it checks the tier and gives each reward only once, also when the player sends the same claim twice.
+The client part never decides. The server part checks each message: here it checks the tier, the track and the gold pass, gives each reward only once, and takes a price only once, also when the player sends the same request twice. A purchase names the price that the player confirmed, so the server part never takes another price.
 
 ## Rules and limits
 

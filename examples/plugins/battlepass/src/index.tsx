@@ -1,15 +1,17 @@
 import { definePlugin } from 'volt-plugin-sdk';
-import { claimableTiers, type ClaimResult, isCurrentSeason, type PassState, type Season } from './pass';
+import { type Answer, isCurrentSeason, type PassState, type Price, readyCount, type Season, type Track } from './pass';
 import { PassWindow } from './PassWindow';
 import { PurseBar } from './PurseBar';
 import './style.css';
 
-/** The client part of the battle pass. The server part keeps the points and gives the rewards; this part only shows them. */
+/** The client part of the battle pass. The server part keeps the points, sells the gold pass and gives the rewards; this part only shows them. */
 export default definePlugin({
     activate(volt) {
         const season = volt.store<Season | null>(null);
         const pass = volt.store<PassState | null>(null);
-        const claiming = volt.store<number | null>(null);
+        /** What waits for an answer of the server part: a card such as `Gold:3`, `gold-pass` or `level`. */
+        const busy = volt.store<string | null>(null);
+        const title = volt.text('battlepass.title');
 
         const button = volt.toolbar.add({
             id: 'battlepass.button',
@@ -22,40 +24,68 @@ export default definePlugin({
             const current = season.get();
             const state = pass.get();
 
-            button.setBadge(current && isCurrentSeason(current, state) ? claimableTiers(current, state).length : 0);
+            button.setBadge(current && isCurrentSeason(current, state) ? readyCount(current, state) : 0);
         };
 
-        const errorText = (code: string) => {
+        const showError = async (code: string) => {
             const key = `battlepass.error.${code}`;
             const text = volt.text(key);
 
-            return text === key ? volt.text('battlepass.error.other') : text;
+            await volt.dialogs.alert({ title, message: text === key ? volt.text('battlepass.error.other') : text });
         };
 
         // #region request
-        /** The server part checks the claim and gives the reward once. It sends the new state before its answer. */
-        const claim = async (level: number) => {
-            if (claiming.get() !== null) return;
+        /** The server part checks every request and answers with a code when it refuses. It sends the new state before its answer. */
+        const ask = async (what: string, name: string, body: object) => {
+            if (busy.get() !== null) return;
 
-            claiming.set(level);
+            busy.set(what);
 
             try {
-                const result = await volt.messages.request<ClaimResult>('battlepass.claim', { level });
+                const answer = await volt.messages.request<Answer>(name, body);
 
-                if (result.ok) {
-                    volt.sounds.play('credits');
-                    volt.notifications.bubble({ message: volt.text('battlepass.claim.done', { level }), image: volt.asset('img/tier.png') });
-                } else await volt.dialogs.alert({ title: volt.text('battlepass.title'), message: errorText(result.error) });
+                if (answer.ok) volt.sounds.play('credits');
+                else await showError(answer.error);
             } catch {
-                await volt.dialogs.alert({ title: volt.text('battlepass.title'), message: volt.text('battlepass.error.no_answer') });
+                await showError('no_answer');
             } finally {
-                claiming.set(null);
+                busy.set(null);
             }
         };
         // #endregion request
 
-        const confirmAndClaim = async (level: number) => {
-            if (await volt.dialogs.confirm({ title: volt.text('battlepass.title'), message: volt.text('battlepass.claim.confirm', { level }) })) await claim(level);
+        const claim = (level: number, track: Track) => ask(`${track}:${level}`, 'battlepass.claim', { level, track });
+
+        const priceText = (price: Price) => volt.text('battlepass.price', { amount: price.amount.toLocaleString(), currency: volt.gameData.currency(price.currency).name });
+
+        /** Spending asks first. The request names the confirmed price, so the server part never takes another one. */
+        const buyGoldPass = async (fromLockedCard = false) => {
+            const price = season.get()?.goldPass;
+
+            if (!price || busy.get() !== null) return;
+
+            if (price.amount <= 0) {
+                await volt.dialogs.alert({ title, message: volt.text('battlepass.gold.not_sold') });
+
+                return;
+            }
+
+            const message = volt.text(fromLockedCard ? 'battlepass.gold.offer' : 'battlepass.gold.confirm', { price: priceText(price) });
+
+            if (await volt.dialogs.confirm({ title: volt.text('battlepass.gold.title'), message, confirmText: volt.text('battlepass.buy') }))
+                await ask('gold-pass', 'battlepass.buy_gold_pass', { price });
+        };
+
+        const buyLevel = async () => {
+            const price = season.get()?.level;
+            const level = (pass.get()?.level ?? 0) + 1;
+
+            if (!price || price.amount <= 0 || busy.get() !== null) return;
+
+            const message = volt.text('battlepass.level.confirm', { level, price: priceText(price) });
+
+            if (await volt.dialogs.confirm({ title: volt.text('battlepass.level_up'), message, confirmText: volt.text('battlepass.buy') }))
+                await ask('level', 'battlepass.buy_level', { level, price });
         };
 
         // #region on
@@ -66,24 +96,29 @@ export default definePlugin({
 
         volt.messages.on<PassState>('battlepass.state', (body) => {
             const before = pass.get();
+            const sameSeason = before?.seasonId === body.seasonId;
 
             pass.set(body);
             showBadge();
 
-            if (before && before.seasonId === body.seasonId && body.level > before.level)
+            if (sameSeason && body.goldPass && !before.goldPass)
+                volt.notifications.bubble({ message: volt.text('battlepass.gold.received'), image: volt.asset('img/tier.png'), link: 'battlepass/open' });
+            else if (sameSeason && body.level > before.level)
                 volt.notifications.bubble({ message: volt.text('battlepass.tier_reached', { level: body.level }), image: volt.asset('img/tier.png'), link: 'battlepass/open' });
         });
         // #endregion on
 
-        volt.windows.register('battlepass.main', () => <PassWindow volt={volt} season={season} pass={pass} claiming={claiming} claim={confirmAndClaim} />);
+        volt.windows.register('battlepass.main', () => (
+            <PassWindow volt={volt} season={season} pass={pass} busy={busy} claim={claim} buyGoldPass={buyGoldPass} buyLevel={buyLevel} />
+        ));
         volt.screen.add({ id: 'battlepass.purse', place: 'purse', component: () => <PurseBar volt={volt} season={season} pass={pass} /> });
         volt.links.register('battlepass/open', () => volt.windows.open('battlepass.main'));
 
-        // `:battlepass-claim 2` asks for tier 2 without the window, so the refusal of the server part can be seen.
+        // `:battlepass-claim 2 gold` asks for a tier without the window, so a refusal of the server part can be seen.
         volt.chat.registerCommand(':battlepass-claim', (args) => {
             const level = Number(args[0]);
 
-            if (Number.isInteger(level) && level > 0) void claim(level);
+            if (Number.isInteger(level) && level > 0) void claim(level, args[1]?.toLowerCase() === 'gold' ? 'Gold' : 'Free');
         });
     }
 });

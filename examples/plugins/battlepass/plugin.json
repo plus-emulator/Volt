@@ -1,9 +1,9 @@
 {
     "id": "battlepass",
     "name": "Battle Pass",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "authors": ["Volt"],
     "api": "1.2",
     "texts": { "en": "texts/en.json", "de": "texts/de.json", "nl": "texts/nl.json" },
-    "messages": 1
+    "messages": 2
 }

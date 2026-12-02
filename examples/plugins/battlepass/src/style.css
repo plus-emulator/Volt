@@ -1,35 +1,540 @@
-/* The Tailwind classes of the plugin, and the look of the bar under the purse. Colours come from values of Volt, so a theme changes them. */
+/*
+ * The battle pass reads the values of the theme for surfaces, text, edges and selections, so a theme changes it.
+ * It has two colours of its own, one per track. A theme can set them: --battlepass-gold and --battlepass-free.
+ */
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 
-.battlepass-tier + .battlepass-tier {
-    border-top: 1px solid var(--habbo-surface);
+.battlepass,
+.battlepass-purse {
+    --bp-gold: var(--battlepass-gold, #e0a100);
+    --bp-free: var(--battlepass-free, var(--habbo-blue, #418db0));
+    --bp-panel: var(--habbo-panel, #f7f7f2);
+    --bp-text: var(--volt-card-text, #151515);
+    --bp-muted: var(--habbo-text-muted, #666666);
+    --bp-edge: var(--catalog-standard-border, #9d9d96);
+    --bp-edge-strong: var(--catalog-standard-border-dark, #6f6f6a);
+    --bp-select: var(--habbo-select, #63c5e9);
+    --bp-radius: max(6px, calc(var(--volt-card-radius, 6px) / 2));
+    --bp-column: 100px;
+    --bp-gap: 8px;
+    --bp-card: 112px;
+    --bp-line: 32px;
+    --bp-visible: 7;
 }
 
-.battlepass-reward-picture {
+.battlepass {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--bp-text);
+    font-size: 12px;
+    line-height: 16px;
+}
+
+.battlepass * {
+    box-sizing: border-box;
+}
+
+.battlepass-icon {
+    flex: none;
+    display: block;
+}
+
+/* Header */
+
+.battlepass-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 60px;
+    padding: 8px 12px;
+    border: 1px solid var(--bp-edge);
+    border-radius: var(--bp-radius);
+    background: var(--bp-panel);
+}
+
+.battlepass-season {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    flex: 0 1 auto;
+}
+
+.battlepass-season__name {
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.battlepass-season__ends {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--bp-muted);
+    white-space: nowrap;
+}
+
+.battlepass-level {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 auto;
+    min-width: 200px;
+}
+
+.battlepass-level__badge {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 2px solid var(--bp-free);
+    border-radius: 50%;
+    background: var(--bp-panel);
+    font-size: 15px;
+    line-height: 1;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.battlepass-level__bar {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+}
+
+.battlepass-level__caption {
+    color: var(--bp-muted);
+    white-space: nowrap;
+}
+
+.battlepass-action {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+}
+
+.battlepass-price {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-weight: 700;
+}
+
+.battlepass-gold {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+}
+
+.battlepass-ticket {
+    flex: none;
+    display: block;
+}
+
+.battlepass-ticket {
+    --bp-ticket: var(--bp-gold);
+}
+
+.battlepass-label[data-track="Free"] .battlepass-ticket {
+    --bp-ticket: var(--bp-free);
+}
+
+.battlepass-ticket__body {
+    fill: var(--bp-ticket);
+    stroke: color-mix(in srgb, var(--bp-ticket) 60%, #000000);
+    stroke-width: 1;
+}
+
+.battlepass-ticket__star {
+    fill: color-mix(in srgb, var(--bp-ticket) 25%, #ffffff);
+}
+
+.battlepass-gold__none {
+    color: var(--bp-muted);
+}
+
+.battlepass-gold__active {
+    display: flex;
+    align-items: center;
+    height: 26px;
+    padding: 0 10px;
+    border: 1px solid var(--bp-gold);
+    border-radius: 13px;
+    background: color-mix(in srgb, var(--bp-gold) 18%, var(--bp-panel));
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Tracks */
+
+.battlepass-tracks {
+    position: relative;
+    display: flex;
+    gap: 8px;
+}
+
+.battlepass-labels {
+    display: grid;
+    grid-template-rows: var(--bp-card) var(--bp-line) var(--bp-card);
+    flex: none;
+    width: 92px;
+    padding: 4px 0;
+}
+
+.battlepass-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 6px;
+    border: 1px solid var(--bp-track);
+    border-radius: var(--bp-radius);
+    background: color-mix(in srgb, var(--bp-track) 16%, var(--bp-panel));
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.battlepass-label[data-track="Gold"],
+.battlepass-card[data-track="Gold"] {
+    --bp-track: var(--bp-gold);
+    --bp-on-track: var(--bp-text);
+}
+
+.battlepass-label[data-track="Free"],
+.battlepass-card[data-track="Free"] {
+    --bp-track: var(--bp-free);
+    --bp-on-track: #ffffff;
+}
+
+/* The scroller shows whole tier columns only, and stops on a column. */
+.battlepass-scroller {
+    flex: none;
+    width: calc(var(--bp-visible) * (var(--bp-column) + var(--bp-gap)) - var(--bp-gap) + 8px);
+    padding: 4px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 4px;
+    scrollbar-width: none;
+}
+
+.battlepass-scroller::-webkit-scrollbar {
+    display: none;
+}
+
+.battlepass-arrow {
+    position: absolute;
+    top: calc(4px + var(--bp-card) + (var(--bp-line) - 24px) / 2);
+    z-index: 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    border: 2px solid var(--bp-edge-strong);
+    border-radius: 50%;
+    background: var(--bp-panel);
+    color: var(--bp-text);
+    cursor: pointer;
+}
+
+.battlepass-arrow[data-side="left"] {
+    left: 100px;
+}
+
+.battlepass-arrow[data-side="right"] {
+    right: 0;
+}
+
+.battlepass-arrow:hover {
+    border-color: var(--bp-select);
+}
+
+.battlepass-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--battlepass-tiers), var(--bp-column));
+    grid-template-rows: var(--bp-card) var(--bp-line) var(--bp-card);
+    column-gap: var(--bp-gap);
+    width: max-content;
+}
+
+.battlepass-card[data-track="Gold"] {
+    grid-row: 1;
+    scroll-snap-align: start;
+}
+
+.battlepass-card[data-track="Free"] {
+    grid-row: 3;
+}
+
+/* Cards */
+
+.battlepass-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: var(--bp-column);
+    height: var(--bp-card);
+    margin: 0;
+    padding: 6px;
+    border: 1px solid var(--bp-edge);
+    border-radius: var(--bp-radius);
+    background: var(--bp-panel);
+    color: var(--bp-text);
+    font: inherit;
+    text-align: center;
+    cursor: default;
+}
+
+.battlepass-card[data-state="empty"] {
+    border-style: dashed;
+    background: transparent;
+}
+
+.battlepass-card[data-state="later"] .battlepass-card__rewards,
+.battlepass-card[data-state="locked"]:not([data-reached]) .battlepass-card__rewards {
+    opacity: 0.55;
+}
+
+.battlepass-card[data-state="claimed"] {
+    background: color-mix(in srgb, var(--bp-track) 8%, var(--bp-panel));
+}
+
+.battlepass-card[data-state="claimed"] .battlepass-card__rewards {
+    opacity: 0.7;
+}
+
+.battlepass-card[data-state="ready"] {
+    border: 2px solid var(--bp-track);
+    padding: 5px;
+    background: color-mix(in srgb, var(--bp-track) 14%, var(--bp-panel));
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--bp-track) 30%, transparent);
+    cursor: pointer;
+    animation: battlepass-ready 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes battlepass-ready {
+    to {
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--bp-track) 45%, transparent);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .battlepass-card[data-state="ready"] {
+        animation: none;
+    }
+}
+
+.battlepass-card[data-state="locked"] {
+    cursor: pointer;
+}
+
+.battlepass-card:not(:disabled):hover {
+    border-color: var(--bp-select);
+}
+
+.battlepass-card[data-state="ready"]:not(:disabled):hover {
+    background: color-mix(in srgb, var(--bp-track) 22%, var(--bp-panel));
+}
+
+.battlepass-card:focus-visible {
+    outline: 2px solid var(--bp-select);
+    outline-offset: 1px;
+}
+
+.battlepass-card[data-waiting] {
+    opacity: 0.7;
+}
+
+.battlepass-card__rewards {
+    display: flex;
+    flex: none;
+    align-items: stretch;
+    justify-content: center;
+    gap: 4px;
+    height: 76px;
+}
+
+.battlepass-card__footer {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 20px;
+    margin-top: 4px;
+    border-radius: 10px;
+    color: var(--bp-muted);
+    font-size: 11px;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.battlepass-card[data-state="ready"] .battlepass-card__footer {
+    background: var(--bp-track);
+    color: var(--bp-on-track);
+    font-weight: 700;
+}
+
+.battlepass-card[data-state="claimed"] .battlepass-card__footer {
+    color: var(--bp-text);
+    font-weight: 700;
+}
+
+.battlepass-card[data-state="claimed"] .battlepass-icon {
+    color: var(--bp-track);
+}
+
+/* Rewards */
+
+.battlepass-reward {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+}
+
+.battlepass-reward__picture {
+    display: flex;
+    flex: none;
+    height: 46px;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 0;
     overflow: hidden;
 }
+
+.battlepass-reward__picture img {
+    display: block;
+    max-width: none;
+    image-rendering: pixelated;
+}
+
+/* A currency icon is pixel art, so it grows by a whole number only. */
+.battlepass-reward[data-kind="Credits"] .battlepass-reward__picture > *,
+.battlepass-reward[data-kind="Duckets"] .battlepass-reward__picture > *,
+.battlepass-reward[data-kind="Diamonds"] .battlepass-reward__picture > * {
+    transform: scale(2);
+    image-rendering: pixelated;
+}
+
+.battlepass-reward__label {
+    display: -webkit-box;
+    flex: none;
+    height: 26px;
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 13px;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.battlepass-reward[data-small] .battlepass-reward__label {
+    font-size: 11px;
+    -webkit-line-clamp: 1;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* The tier line */
+
+.battlepass-line {
+    position: relative;
+    grid-row: 2;
+    grid-column: 1 / -1;
+    align-self: center;
+    height: 8px;
+    border: 1px solid var(--bp-edge);
+    border-radius: 4px;
+    background: var(--bp-panel);
+    overflow: hidden;
+}
+
+.battlepass-line__fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    background: var(--bp-free);
+}
+
+.battlepass-point {
+    position: relative;
+    grid-row: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.battlepass-point > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--bp-edge-strong);
+    border-radius: 50%;
+    background: var(--bp-panel);
+    color: var(--bp-muted);
+    font-size: 11px;
+    line-height: 1;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.battlepass-point[data-reached] > div {
+    border-color: var(--bp-free);
+    background: var(--bp-free);
+    color: #ffffff;
+}
+
+/* The bar under the purse. It sits on the HUD, so it takes the strip of the HUD and the text colour of a window title. */
 
 .battlepass-purse {
     display: flex;
     align-items: center;
     gap: 6px;
-    min-width: 150px;
-    padding: 3px 8px;
-    border: 2px solid var(--habbo-purse-divider);
-    border-radius: 6px;
-    background: rgba(28, 28, 28, 0.85);
-    color: #ffffff;
+    min-width: 160px;
+    height: 26px;
+    margin: 0;
+    padding: 0 8px;
+    border: 1px solid color-mix(in srgb, var(--volt-card-title, #ffffff) 22%, transparent);
+    border-radius: var(--bp-radius);
+    background: var(--volt-hud-strip, rgba(46, 45, 41, 0.78));
+    color: var(--volt-card-title, #ffffff);
+    font: inherit;
     cursor: pointer;
+}
+
+.battlepass-purse img {
+    display: block;
+    flex: none;
 }
 
 .battlepass-purse__level {
     font-size: 12px;
+    line-height: 16px;
     font-weight: 700;
     white-space: nowrap;
 }
