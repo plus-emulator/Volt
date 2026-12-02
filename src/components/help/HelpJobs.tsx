@@ -1,6 +1,7 @@
 import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@volt/renderer';
 import { FC, useEffect, useRef } from 'react';
 import { ReportState, ReportType } from '../../api';
+import { WidgetErrorBoundary } from '../../common';
 import { useHelp } from '../../hooks';
 import { useHelpWindowStore } from '../../state';
 import { NameChangeView } from './views/name-change/NameChangeView';
@@ -69,5 +70,10 @@ export const HelpJobs: FC<{}> = () => {
 
     useEffect(() => () => resetStores(useHelpWindowStore), []);
 
-    return <NameChangeView />;
+    // The window has its own guard, so an error in it does not stop the help work.
+    return (
+        <WidgetErrorBoundary name="NameChange">
+            <NameChangeView />
+        </WidgetErrorBoundary>
+    );
 };

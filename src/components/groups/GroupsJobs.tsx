@@ -1,6 +1,7 @@
 import { AddLinkEventTracker, GroupPurchasedEvent, GroupSettingsComposer, HabboGroupJoinFailedMessageEvent, ILinkEventTracker, RemoveLinkEventTracker } from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
 import { GetGroupInformation, LocalizeText, SendMessageComposer, TryVisitRoom } from '../../api';
+import { WidgetErrorBoundary } from '../../common';
 import { useGroup, useGroupMemberRemovalSink, useMessageEvent } from '../../hooks';
 import { useGroupsWindowStore } from '../../state';
 import { GroupInformationStandaloneView } from './views/GroupInformationStandaloneView';
@@ -82,13 +83,28 @@ export const GroupsJobs: FC<{}> = () => {
 
     useEffect(() => () => resetStores(useGroupsWindowStore), []);
 
+    // Each window has its own guard, so an error in one of them does not stop the group work or the other windows.
     return (
         <>
-            {!isCreatorVisible && <GroupManagerView />}
-            <GroupMembersView />
-            <GroupInformationStandaloneView />
-            <GroupInvitationView />
-            {joinFailure && <GroupNativeAlertView alert={joinFailure} onClose={() => setJoinFailure(null)} />}
+            {!isCreatorVisible && (
+                <WidgetErrorBoundary name="GroupManager">
+                    <GroupManagerView />
+                </WidgetErrorBoundary>
+            )}
+            <WidgetErrorBoundary name="GroupMembers">
+                <GroupMembersView />
+            </WidgetErrorBoundary>
+            <WidgetErrorBoundary name="GroupInformationStandalone">
+                <GroupInformationStandaloneView />
+            </WidgetErrorBoundary>
+            <WidgetErrorBoundary name="GroupInvitation">
+                <GroupInvitationView />
+            </WidgetErrorBoundary>
+            {joinFailure && (
+                <WidgetErrorBoundary name="GroupNativeAlert">
+                    <GroupNativeAlertView alert={joinFailure} onClose={() => setJoinFailure(null)} />
+                </WidgetErrorBoundary>
+            )}
         </>
     );
 };
