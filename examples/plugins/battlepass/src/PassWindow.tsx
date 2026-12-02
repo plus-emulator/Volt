@@ -60,9 +60,12 @@ const EndsIn = ({ volt, endsAt }: { volt: VoltPluginApi; endsAt: string }) => {
     }, [volt]);
 
     const left = timeLeft(endsAt, now);
-    const text = left.isOver
-        ? volt.text('battlepass.season_over')
-        : volt.text('battlepass.ends_in', { time: volt.text(left.days > 0 ? 'battlepass.time.days' : 'battlepass.time.hours', { days: left.days, hours: left.hours }) });
+
+    if (!left) return null;
+
+    const { days, hours, minutes } = left;
+    const time = volt.text(days > 0 ? 'battlepass.time.days' : hours > 0 ? 'battlepass.time.hours' : 'battlepass.time.minutes', { days, hours, minutes });
+    const text = left.isOver ? volt.text('battlepass.season_over') : volt.text('battlepass.ends_in', { time });
 
     return (
         <div className="battlepass-season__ends">

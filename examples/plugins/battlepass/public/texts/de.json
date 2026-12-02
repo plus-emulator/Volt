@@ -3,6 +3,7 @@
     "battlepass.ends_in": "Saison endet in %time%",
     "battlepass.time.days": "%days% T. %hours% Std.",
     "battlepass.time.hours": "%hours% Std.",
+    "battlepass.time.minutes": "%minutes% Min.",
     "battlepass.season_over": "Die Saison ist vorbei",
     "battlepass.tier": "Stufe %level%",
     "battlepass.next_tier": "Nächste: Stufe %level%",

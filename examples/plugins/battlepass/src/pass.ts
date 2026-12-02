@@ -106,9 +106,13 @@ export const lineFill = (season: Season, xp: number, column: number, gap: number
     return next === 0 ? part * centre(0) : centre(next - 1) + part * (column + gap);
 };
 
-/** The days and hours until a date, never below zero. */
+/** The days and hours until a date, never below zero, and the minutes for the last hour. Null when the date cannot be read. */
 export const timeLeft = (endsAt: string, now: number) => {
-    const hours = Math.max(0, Math.floor((Date.parse(endsAt) - now) / 3_600_000));
+    const left = Date.parse(endsAt) - now;
 
-    return { days: Math.floor(hours / 24), hours: hours % 24, isOver: Date.parse(endsAt) <= now };
+    if (Number.isNaN(left)) return null;
+
+    const hours = Math.floor(Math.max(0, left) / 3_600_000);
+
+    return { days: Math.floor(hours / 24), hours: hours % 24, minutes: Math.ceil(Math.max(0, left) / 60_000), isOver: left <= 0 };
 };
