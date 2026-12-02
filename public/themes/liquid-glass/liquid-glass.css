@@ -8469,18 +8469,24 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 /* ------------------------------------------------------------------ */
 
 /* Two green buttons in the standard look; only the last one stays the yellow main action. */
-.volt-mannequin .air-skin-button:not(:last-child)::before {
+:is(.volt-mannequin, .volt-engraving-lock) .air-skin-button:not(:last-child)::before {
     border-color: var(--lg-hairline-strong);
     background: var(--lg-card);
     box-shadow: inset 0 -1px 0 rgba(28, 34, 52, 0.06);
 }
 
-.volt-mannequin .air-skin-button:not(:last-child):hover::before {
+:is(.volt-mannequin, .volt-engraving-lock) .air-skin-button:not(:last-child):hover::before {
     background: #f7f8fa;
 }
 
-.volt-mannequin .air-skin-button:not(:last-child):active::before {
+:is(.volt-mannequin, .volt-engraving-lock) .air-skin-button:not(:last-child):active::before {
     background: var(--lg-card-sunken);
+}
+
+/* Both buttons of the friend furni lock share the row; in the standard look the second one runs out of the window. */
+.volt-engraving-lock .flex.gap-1 > .air-skin-button {
+    flex: 1 1 0;
+    min-width: 0;
 }
 
 /* The buttons of the furni dialogs (gift, Wired link, furni label): pills like the other buttons. */
