@@ -159,7 +159,7 @@ const themeSchema = (values, images) =>
         required: [ 'id', 'contract' ],
         properties: {
             $schema: { type: 'string' },
-            id: { type: 'string', pattern: '^[a-z][a-z0-9]{2,23}$', not: { enum: [ 'core', 'volt' ] } },
+            id: { type: 'string', pattern: '^[a-z][a-z0-9]*(-[a-z0-9]+)*$', minLength: 3, maxLength: 24, not: { enum: [ 'core', 'volt' ] } },
             name: { type: 'string' },
             version: { type: 'string' },
             authors: { type: 'array', items: { type: 'string' } },

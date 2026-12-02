@@ -1,5 +1,5 @@
 import { GetConfiguration } from '@volt/renderer';
-import { fetchJson, isSafeMode, isValidId } from './loading';
+import { fetchJson, isSafeMode, isValidId, isValidThemeId } from './loading';
 
 /** The plugin or theme that an author serves from the own computer with `volt-plugin dev`. */
 export interface DevTarget {
@@ -37,7 +37,9 @@ const readDevUrl = () => {
 const readStatus = async (baseUrl: string, ms: number) => {
     const status = await fetchJson(new URL('volt-dev.json', baseUrl).href, AbortSignal.timeout(ms));
 
-    if ((status?.kind !== 'plugin' && status?.kind !== 'theme') || !isValidId(status.id) || !Number.isInteger(status.build))
+    const isValidKindId = status?.kind === 'theme' ? isValidThemeId(status.id) : status?.kind === 'plugin' && isValidId(status.id);
+
+    if (!isValidKindId || !Number.isInteger(status.build))
         throw new Error('volt-dev.json has no valid kind, id and build');
 
     return status as Omit<DevTarget, 'baseUrl'>;

@@ -6,6 +6,13 @@ export const isValidId = (value: unknown): value is string => typeof value === '
 
 export const ID_RULE = 'an id has 3 to 24 lower-case letters and digits, starts with a letter, and is not "core" or "volt"';
 
+/** A theme runs only in Volt, so its id may also join words with a hyphen, such as liquid-glass. */
+export const THEME_ID_PATTERN = /^(?=.{3,24}$)[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
+
+export const isValidThemeId = (value: unknown): value is string => typeof value === 'string' && THEME_ID_PATTERN.test(value) && !RESERVED_IDS.includes(value);
+
+export const THEME_ID_RULE = 'a theme id has 3 to 24 lower-case letters, digits and single hyphens between words, starts with a letter, and is not "core" or "volt"';
+
 export const LOAD_TIME_LIMIT_MS = 10_000;
 /** A background tab draws no frames, so a start mark also goes after this time. */
 const FRAME_TIME_LIMIT_MS = 1_000;

@@ -12,6 +12,7 @@ const sdkPackage = JSON.parse(readFileSync(join(sdkRoot, 'package.json'), 'utf8'
 const readJson = file => JSON.parse(readFileSync(file, 'utf8'));
 
 const ID_PATTERN = /^[a-z][a-z0-9]{2,23}$/;
+const THEME_ID_PATTERN = /^(?=.{3,24}$)[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const RESERVED_IDS = [ 'core', 'volt' ];
 const DEV_PORT = 5590;
 
@@ -108,7 +109,8 @@ const create = args =>
     const sdk = sdkOption.endsWith('.tgz') && existsSync(sdkOption.replace(/^file:/, '')) ? `file:${ resolve(sdkOption.replace(/^file:/, '')) }` : sdkOption;
 
     if(kind !== 'plugin' && kind !== 'theme') fail('use: volt-plugin create plugin <id>, or volt-plugin create theme <id>');
-    if(!ID_PATTERN.test(id ?? '') || RESERVED_IDS.includes(id)) fail(`"${ id ?? '' }" is not a valid id: 3 to 24 lower-case letters and digits, the first one a letter, not "core" or "volt"`);
+    if(kind === 'theme' ? !THEME_ID_PATTERN.test(id ?? '') : !ID_PATTERN.test(id ?? '')) fail(`"${ id ?? '' }" is not a valid id: 3 to 24 lower-case letters and digits${ kind === 'theme' ? ' (a theme may join words with a hyphen)' : '' }, the first one a letter, not "core" or "volt"`);
+    if(RESERVED_IDS.includes(id)) fail(`"${ id }" is a reserved id`);
     if(args.length) fail(`unknown option ${ args[0] }`);
     if(existsSync(folder) && readdirSync(folder).length) fail(`the folder ${ folder } is not empty`);
 

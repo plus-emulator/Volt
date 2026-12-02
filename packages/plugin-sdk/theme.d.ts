@@ -15,7 +15,7 @@ export type ThemeImageFile<Name extends ThemeImageName = ThemeImageName> =
 
 /** The theme.json file of a theme folder `themes/<id>/`. */
 export interface VoltThemeManifest {
-    /** The folder name: 3 to 24 lower-case letters and digits, starting with a letter. */
+    /** The folder name: 3 to 24 lower-case letters and digits, starting with a letter. A hyphen may join two words, as in `liquid-glass`. */
     id: string;
     name?: string;
     version?: string;

@@ -6,7 +6,7 @@ import type { VoltTheme, VoltThemeApi } from '../../packages/plugin-sdk';
 import { isPartId, usePartReplacements } from '../shell/interfaceParts';
 import { getDevTarget, watchDevBuilds } from './devMode';
 import { openFreezeCheck } from './freezeCheck';
-import { afterNextFrame, fetchJson, folderFileUrl, ID_RULE, isSafeMode, isValidId, LOAD_TIME_LIMIT_MS, styleFileUrls, versionedUrl, withTimeLimit } from './loading';
+import { afterNextFrame, fetchJson, folderFileUrl, isSafeMode, isValidThemeId, LOAD_TIME_LIMIT_MS, styleFileUrls, THEME_ID_RULE, versionedUrl, withTimeLimit } from './loading';
 import { hotelReady } from './pluginParts';
 import { addThemeProblem, clearThemeStatus, setThemeStatus, usePluginStatus } from './pluginStatus';
 import { publicParts } from './publicParts';
@@ -290,9 +290,9 @@ const readThemeId = () => {
 
     if (value === '' || value === null) return null;
 
-    if (!isValidId(value)) {
+    if (!isValidThemeId(value)) {
         const shownId = typeof value === 'string' ? value : JSON.stringify(value);
-        const problem = `"${shownId}" in theme.active is not a valid theme id: ${ID_RULE}`;
+        const problem = `"${shownId}" in theme.active is not a valid theme id: ${THEME_ID_RULE}`;
 
         console.error(`[theme] ${problem}`);
         setThemeStatus(shownId, { state: 'failed' });
