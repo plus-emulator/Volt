@@ -4,6 +4,7 @@ export * from './buildersClubStore';
 export * from './cameraWindowStore';
 export * from './chatHistoryWindowStore';
 export * from './createVoltStore';
+export * from './cursedDragonAdoptionStore';
 export * from './floorplanEditorStore';
 export * from './friendsWindows';
 export * from './gameCenterWindowStore';
