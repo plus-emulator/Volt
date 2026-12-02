@@ -1,7 +1,7 @@
 import { GetConfiguration } from '@volt/renderer';
 import { ComponentType } from 'react';
 import { version as CONTRACT_VERSION } from '../../packages/plugin-sdk/contract/parts.json';
-import type { PartId, VoltTheme, VoltThemeApi } from '../../packages/plugin-sdk';
+import type { VoltTheme, VoltThemeApi } from '../../packages/plugin-sdk';
 import { isPartId, usePartReplacements } from '../shell/interfaceParts';
 import { openFreezeCheck } from './freezeCheck';
 import { afterNextFrame, fetchJson, folderFileUrl, ID_PATTERN, isSafeMode, LOAD_TIME_LIMIT_MS, RESERVED_IDS, styleFileUrls, versionedUrl, withTimeLimit } from './loading';
@@ -26,8 +26,23 @@ export const themeReady = new Promise<void>((resolve) => {
     resolveThemeReady = resolve;
 });
 
-/** Theme code may replace parts only until the interface is drawn. */
+let resolveThemeStarted: () => void;
+
+/** Resolves when the start mark of the theme code is gone, or with `themeReady` when no theme code runs. Plugins start after this. */
+export const themeStarted = new Promise<void>((resolve) => {
+    resolveThemeStarted = resolve;
+});
+
+/** Theme code may replace parts only until the interface is drawn. A theme load that is still busy then changes nothing more. */
 let isSettled = false;
+
+/** What the theme changed on the page, in order. Volt undoes all of it when the theme fails or is too late. */
+const undoSteps: (() => void)[] = [];
+
+/** Set when the theme code gets its start mark. `themeStarted` then resolves when the mark goes. */
+let isMarked = false;
+
+const undoTheme = () => undoSteps.splice(0).reverse().forEach((undo) => undo());
 
 const checkContract = (contract: unknown) => {
     const [major, minor] = CONTRACT_VERSION.split('.').map(Number);
@@ -48,7 +63,12 @@ const applyTokens = (tokens: unknown) => {
             continue;
         }
 
-        document.documentElement.style.setProperty(name, value);
+        const { style } = document.documentElement;
+        const before = style.getPropertyValue(name);
+        const priority = style.getPropertyPriority(name);
+
+        style.setProperty(name, value);
+        undoSteps.push(() => (before ? style.setProperty(name, before, priority) : style.removeProperty(name)));
     }
 };
 
@@ -70,11 +90,12 @@ const addStyles = (themeId: string, urls: string[]) =>
                         resolve();
                     };
                     document.head.appendChild(link);
+                    undoSteps.push(() => link.remove());
                 })
         )
     );
 
-const createThemeApi = (themeId: string, baseUrl: string, replaced: PartId[]): VoltThemeApi => ({
+const createThemeApi = (themeId: string, baseUrl: string): VoltThemeApi => ({
     id: themeId,
     parts: {
         replace: (id, component) => {
@@ -88,8 +109,8 @@ const createThemeApi = (themeId: string, baseUrl: string, replaced: PartId[]): V
                 return;
             }
 
-            replaced.push(id);
             usePartReplacements.setState((state) => ({ parts: { ...state.parts, [id]: component as ComponentType<any> } }));
+            undoSteps.push(() => usePartReplacements.setState((state) => ({ parts: Object.fromEntries(Object.entries(state.parts).filter(([partId]) => partId !== id)) })));
         }
     },
     asset: (path) => folderFileUrl(path, baseUrl, 'theme.asset()')
@@ -98,6 +119,9 @@ const createThemeApi = (themeId: string, baseUrl: string, replaced: PartId[]): V
 const runThemeCode = async (themeId: string, baseUrl: string, entry: string) => {
     const freezeKey = `theme:${themeId}`;
     const freezeCheck = await openFreezeCheck();
+
+    if (isSettled) return;
+
     const state = freezeCheck.classify(freezeKey, entry);
 
     if (state === 'off') {
@@ -109,33 +133,37 @@ const runThemeCode = async (themeId: string, baseUrl: string, entry: string) => 
         return;
     }
 
-    const replaced: PartId[] = [];
+    const clearMark = () => {
+        freezeCheck.setMark(freezeKey, null);
+        resolveThemeStarted();
+    };
 
     freezeCheck.setMark(freezeKey, { entry, alone: state === 'suspect' });
-    // A freeze can also happen while the replaced parts draw for the first time, so the mark stays until then.
-    hotelReady.then(afterNextFrame).then(() => freezeCheck.setMark(freezeKey, null));
+    isMarked = true;
+    // A freeze can also happen while the replaced parts draw for the first time, so the mark stays until then. When the theme fails, it goes at once.
+    undoSteps.push(clearMark);
+    hotelReady.then(afterNextFrame).then(clearMark);
 
-    try {
-        await shareModules(publicParts);
+    await shareModules(publicParts);
 
-        const module = await import(/* @vite-ignore */ folderFileUrl(entry, baseUrl, 'the entry file'));
-        const definition: VoltTheme = module.default;
+    if (isSettled) return;
 
-        if (typeof definition?.activate !== 'function') throw new Error('the entry file has no default export with activate()');
+    const module = await import(/* @vite-ignore */ folderFileUrl(entry, baseUrl, 'the entry file'));
+    const definition: VoltTheme = module.default;
 
-        await definition.activate(createThemeApi(themeId, baseUrl, replaced));
-    } catch (error) {
-        usePartReplacements.setState((current) => ({
-            parts: Object.fromEntries(Object.entries(current.parts).filter(([id]) => !replaced.includes(id as PartId)))
-        }));
-        throw error;
-    }
+    if (isSettled) return;
+
+    if (typeof definition?.activate !== 'function') throw new Error('the entry file has no default export with activate()');
+
+    await definition.activate(createThemeApi(themeId, baseUrl));
 };
 
 const loadTheme = async (themeId: string, deployBaseUrl: string) => {
     const startedAt = performance.now();
     const baseUrl = new URL(`themes/${themeId}/`, deployBaseUrl).href;
     const manifest: ThemeManifest = await fetchJson(new URL('theme.json', baseUrl).href, AbortSignal.timeout(LOAD_TIME_LIMIT_MS));
+
+    if (isSettled) return;
 
     if (manifest?.id !== themeId) throw new Error(`theme.json has the id "${manifest?.id}"`);
 
@@ -153,6 +181,8 @@ const loadTheme = async (themeId: string, deployBaseUrl: string) => {
     if (manifest.entry !== undefined) await runThemeCode(themeId, baseUrl, manifest.entry);
 
     await styles;
+
+    if (isSettled) return;
 
     if (usePluginStatus.getState().theme?.state === 'loading') setThemeStatus(themeId, { state: 'running', loadMs: performance.now() - startedAt });
 
@@ -191,9 +221,13 @@ export const startTheme = async (deployBaseUrl: string) => {
             console.error(`[theme] ${themeId}: Volt draws its own interface, because ${error?.message ?? error}`, error);
             addThemeProblem(themeId, 'load', error);
             setThemeStatus(themeId, { state: 'failed' });
+            isSettled = true;
+            undoTheme();
         });
     } finally {
         isSettled = true;
         resolveThemeReady();
+
+        if (!isMarked) resolveThemeStarted();
     }
 };

@@ -2,6 +2,8 @@
 export const ID_PATTERN = /^[a-z][a-z0-9]{2,23}$/;
 export const RESERVED_IDS = ['core', 'volt'];
 export const LOAD_TIME_LIMIT_MS = 10_000;
+/** A background tab draws no frames, so a start mark also goes after this time. */
+const FRAME_TIME_LIMIT_MS = 1_000;
 
 const SAFE_START_KEY = 'volt.plugins.safeStart';
 /** A start without plugins that the player asked for counts for this long, so it survives the way back through the hotel website. */
@@ -80,7 +82,9 @@ export const styleFileUrls = (styles: unknown, baseUrl: string) => {
 
 export const timeLimit = (ms: number) => new Promise<'timeout'>((resolve) => setTimeout(() => resolve('timeout'), ms));
 
-export const afterNextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+/** Resolves after the next drawn frame, or after the frame time limit in a tab that draws no frames. */
+export const afterNextFrame = () =>
+    Promise.race([new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))), timeLimit(FRAME_TIME_LIMIT_MS)]);
 
 /** Fails after `ms`. A late result or error of `promise` is then ignored. */
 export const withTimeLimit = <T>(promise: Promise<T>, ms: number, message: string) =>

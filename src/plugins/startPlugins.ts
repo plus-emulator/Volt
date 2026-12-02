@@ -23,11 +23,10 @@ import { addPluginProblem, describeServerLink, ServerLink, ServerLinkStatus, set
 import { publicParts } from './publicParts';
 import { getServerList, listenForServerPlugins, onServerList, signalReady } from './serverLink';
 import { shareModules } from './shareModules';
+import { themeStarted } from './startTheme';
 
 const API_VERSION = { major: 1, minor: 1 };
 const ACTIVATE_TIME_LIMIT_MS = 3_000;
-/** A background tab draws no frames, so a start mark also goes after this time. */
-const FRAME_TIME_LIMIT_MS = 1_000;
 /** Client parts that need a server part stay off when no list of server plugins comes in this time after the hotel is on screen. */
 const LIST_TIME_LIMIT_MS = 10_000;
 const LONGEST_VERSION = 32;
@@ -204,7 +203,7 @@ const runPlugin = async ({ manifest, version, entryUrl, styleUrls, loadMs }: Loa
         fail(error);
     }
 
-    await Promise.race([afterNextFrame(), timeLimit(FRAME_TIME_LIMIT_MS)]);
+    await afterNextFrame();
     freezeCheck.setMark(plugin.id, null);
 };
 
@@ -264,7 +263,8 @@ export const startPlugins = async (deployBaseUrl: string) => {
     ids.forEach((id) => setPluginStatus(id, { state: 'loading' }));
 
     const freezeCheck = await openFreezeCheck();
-    const ready = Promise.all([shareModules(publicParts), hotelReady]);
+    // A plugin starts only after the theme code drew its first frame, so a freeze is never blamed on the wrong one.
+    const ready = Promise.all([shareModules(publicParts), hotelReady, themeStarted]);
     const suspects: LoadedPlugin[] = [];
     let listKnown: () => void;
     const isListKnown = new Promise<void>((resolve) => (listKnown = resolve));
