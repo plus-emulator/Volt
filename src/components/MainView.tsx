@@ -42,7 +42,6 @@ import { NavigatorJobs } from './navigator/NavigatorJobs';
 import { NavigatorWindowsView } from './navigator/NavigatorWindowsView';
 import { VoltbubbleHiddenView } from './voltbubblehidden/VoltbubbleHiddenView';
 import { HabboPagesViewer } from './habbopages/HabboPagesViewer';
-import { ExternalPluginLoader } from './plugins/ExternalPluginLoader';
 import { DailyTasksView } from './quests/DailyTasksView';
 import { QuestCompletedView } from './quests/QuestCompletedView';
 import { QuestsView } from './quests/QuestsView';
@@ -197,7 +196,6 @@ export const MainView: FC<{}> = (props) =>
             <SnowWarView />
             <FloorplanEditorView />
             <TraxEditorView />
-            <ExternalPluginLoader />
             <PluginWindowsView />
             <InstallPromptView />
         </>

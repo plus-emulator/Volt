@@ -4,7 +4,6 @@ import { GetConfigurationValue, IsTabletLayout, IsTouchLayout, LocalizeText, Sen
 import { localizeWithFallback } from '../../../../api/utils/localizeWithFallback';
 import { useAchievements, useMessageEvent, useNavigatorData, useVoltEvent, useRoom } from '../../../../hooks';
 import { classNames } from '../../../../layout';
-import { getRegisteredPlugins, IVoltPlugin, subscribePlugins } from '../../../plugins/VoltPluginApi';
 import { getRoomHistoryList, useRoomToolsHistoryStore } from './roomToolsHistoryStore';
 import { RoomToolsTouchView } from './RoomToolsTouchView';
 import { applyRoomZoom, getLogicalRoomZoomScale, getNearestZoomScale, getNextZoomScale } from './roomZoom.helpers';
@@ -27,16 +26,10 @@ export const RoomToolsWidgetView: FC<{}> = (props) => {
     const [isOpenHistory, setIsOpenHistory] = useState<boolean>(false);
     const historyEntries = useRoomToolsHistoryStore((state) => state.entries);
     const historyIndex = useRoomToolsHistoryStore((state) => state.index);
-    const [plugins, setPlugins] = useState<IVoltPlugin[]>([]);
     const { navigatorData } = useNavigatorData();
     const { hasWiredAchievements } = useAchievements();
     const { roomSession = null } = useRoom();
     const layout = useVoltLayout();
-
-    useEffect(() => {
-        setPlugins(getRegisteredPlugins());
-        return subscribePlugins(() => setPlugins(getRegisteredPlugins()));
-    }, []);
 
     const getLogicalZoomScale = () => {
         if (!roomSession) return 1;
@@ -171,8 +164,7 @@ export const RoomToolsWidgetView: FC<{}> = (props) => {
     const canZoomOut = getNextZoomScale(zoomScale, -1) !== getNearestZoomScale(zoomScale);
 
     // room_tools_toolbar_xml: the window is as tall as its visible list items (zoom 30, buttons 25, history 43).
-    const toolCount = tools.length + plugins.length;
-    const windowHeight = 30 + toolCount * 25 + 43;
+    const windowHeight = 30 + tools.length * 25 + 43;
     const historyOpen = isOpenHistory && isToolsOpen;
 
     if (IsTouchLayout(layout)) {
@@ -180,7 +172,6 @@ export const RoomToolsWidgetView: FC<{}> = (props) => {
             <RoomToolsTouchView
                 showColumn={IsTabletLayout(layout)}
                 tools={tools}
-                plugins={plugins}
                 zoomText={LocalizeText('room.zoom.text', ['zoom_level'], [getZoomText(zoomScale)])}
                 canZoomIn={canZoomIn}
                 canZoomOut={canZoomOut}
@@ -229,14 +220,6 @@ export const RoomToolsWidgetView: FC<{}> = (props) => {
                                 <div className={classNames('volt-icon', tool.icon)} />
                             </div>
                             <span className="room-tool-label">{tool.label}</span>
-                        </div>
-                    ))}
-                    {plugins.map((plugin) => (
-                        <div key={plugin.name} className="room-tool-row" title={plugin.label} onClick={() => plugin.onOpen()}>
-                            <div className="room-tool-icon">
-                                <div className={classNames('volt-icon', plugin.icon || 'icon-cog')} />
-                            </div>
-                            <span className="room-tool-label">{plugin.label}</span>
                         </div>
                     ))}
                     <div className="room-history-controls">

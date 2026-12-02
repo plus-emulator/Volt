@@ -4,7 +4,6 @@ import { LocalizeText, TryVisitRoom } from '../../../../api';
 import { localizeWithFallback } from '../../../../api/utils/localizeWithFallback';
 import { useNavigatorData, useNavigatorFavourite, useRoomUserListSnapshot } from '../../../../hooks';
 import { classNames } from '../../../../layout';
-import { IVoltPlugin } from '../../../plugins/VoltPluginApi';
 
 export interface RoomToolsTouchTool {
     action: string;
@@ -16,7 +15,6 @@ export interface RoomToolsTouchTool {
 interface RoomToolsTouchViewProps {
     showColumn: boolean;
     tools: RoomToolsTouchTool[];
-    plugins: IVoltPlugin[];
     zoomText: string;
     canZoomIn: boolean;
     canZoomOut: boolean;
@@ -31,7 +29,7 @@ interface RoomToolsTouchViewProps {
 const COLUMN_ACTIONS = ['settings', 'chat_history', 'like_room', 'toggle_room_link'];
 
 export const RoomToolsTouchView: FC<RoomToolsTouchViewProps> = (props) => {
-    const { showColumn, tools, plugins, zoomText, canZoomIn, canZoomOut, canGoBack, canGoNext, hasHistory, isHistoryOpen, roomHistory, onTool } = props;
+    const { showColumn, tools, zoomText, canZoomIn, canZoomOut, canGoBack, canGoNext, hasHistory, isHistoryOpen, roomHistory, onTool } = props;
     const [isOpen, setIsOpen] = useState(false);
     const chipRef = useRef<HTMLDivElement>(null);
     const { navigatorData } = useNavigatorData();
@@ -152,22 +150,6 @@ export const RoomToolsTouchView: FC<RoomToolsTouchViewProps> = (props) => {
                                 <span className="volt-room-chip-menu__label">{favouriteLabel}</span>
                             </button>
                         )}
-                        {plugins.map((plugin) => (
-                            <button
-                                key={plugin.name}
-                                type="button"
-                                className="volt-room-chip-menu__row"
-                                onClick={() => {
-                                    plugin.onOpen();
-                                    setIsOpen(false);
-                                }}
-                            >
-                                <span className="volt-room-chip-menu__icon">
-                                    <span className={classNames('volt-icon', plugin.icon || 'icon-cog')} />
-                                </span>
-                                <span className="volt-room-chip-menu__label">{plugin.label}</span>
-                            </button>
-                        ))}
                         <div className="volt-room-chip-menu__row volt-room-chip-menu__row--history">
                             <button
                                 type="button"

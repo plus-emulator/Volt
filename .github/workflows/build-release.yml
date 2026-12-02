@@ -81,9 +81,10 @@ jobs:
         run: corepack yarn vite build
 
       # The installer's update command checks the download against SHA256SUMS.
+      # plugins/ and themes/ belong to the hotel, so a release never ships files there.
       - name: Package dist
         run: |
-          (cd Volt/dist && zip -qr ../../volt-client.zip .)
+          (cd Volt/dist && zip -qr ../../volt-client.zip . -x 'plugins/*' 'themes/*')
           sha256sum volt-client.zip > SHA256SUMS
 
       - name: Publish release
