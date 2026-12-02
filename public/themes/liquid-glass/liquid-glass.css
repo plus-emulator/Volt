@@ -4817,16 +4817,40 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
         background: var(--lg-card-sunken) !important;
     }
 
-    .volt-help .help-action--red::before,
-    .volt-help .help-action--red:hover::before {
+    .volt-help .help-action--red::before {
         background: var(--lg-danger) !important;
         box-shadow: inset 0 0 0 1px rgba(120, 0, 0, 0.2) !important;
     }
 
-    .volt-help .help-action--gray::before,
+    .volt-help .help-action--red:hover::before {
+        background: var(--lg-danger-hover) !important;
+    }
+
+    .volt-help .help-action--red:active::before {
+        background: var(--lg-danger-pressed) !important;
+    }
+
+    /* Back is a plain action: a white pill. */
+    .volt-help .help-action--gray::before {
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
+    }
+
     .volt-help .help-action--gray:hover::before {
-        background: #8a909c !important;
+        background: var(--lg-select-hover) !important;
+    }
+
+    .volt-help .help-action--gray:active::before {
+        background: var(--lg-card-sunken) !important;
+    }
+
+    /* The text field is drawn by its frame below, so the field itself is see-through and its hint shows. */
+    .volt-help .help-input-skin textarea {
+        border-width: 0 !important;
+        border-radius: 0 !important;
+        background-color: transparent !important;
         box-shadow: none !important;
+        outline: 0 !important;
     }
 
     .volt-help .help-action:disabled::before {
@@ -4865,6 +4889,75 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
     translate: 0 1px;
 }
 
+/* The band with the reported user or room is a white card inside the window, with dark texts. */
+.volt-help .help-reported-user {
+    top: 4px;
+    left: 8px;
+    width: 430px;
+    height: 84px;
+    border: 0;
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.volt-help .help-reported-name {
+    color: var(--lg-text);
+}
+
+.volt-help .help-reported-user canvas {
+    filter: brightness(0.15);
+}
+
+.volt-help :is(.help-reported-title, .help-change-user) {
+    color: var(--lg-text-muted);
+}
+
+.volt-help .help-change-user:hover {
+    color: var(--lg-text);
+}
+
+/* The players of a report are rows with the hover and the soft blue choice of the other lists. */
+.volt-help .help-user-row {
+    border-radius: var(--lg-radius-sm);
+}
+
+.volt-help .help-user-row:hover {
+    background: var(--lg-select-hover);
+}
+
+.volt-help .help-user-row:has(> .help-user-selection) {
+    background: var(--lg-select-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-select-edge);
+}
+
+.volt-help .help-user-selection {
+    display: none;
+}
+
+/* The text field of a report: one rounded frame with the edge and the focus of the other fields. */
+.volt-help .help-input-bitmap {
+    display: none;
+}
+
+.volt-help .help-input-skin {
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-control-edge);
+}
+
+.volt-help .help-input-skin:has(textarea:focus) {
+    box-shadow: var(--lg-field-focus);
+}
+
+.volt-help .help-input-skin textarea {
+    padding: 2px 0 0 3px;
+}
+
+.volt-help .help-input-skin :is(.help-message-text, .help-message-placeholder) {
+    translate: 3px 2px;
+}
+
 /* The banner text of the floor plan editor is a white text raster; on the white card it is drawn dark. */
 .volt-floorplan-window .fp-bc-subtitle canvas {
     filter: brightness(0.15);
@@ -4873,12 +4966,12 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
 /* Help captions are white text on black, laid over the button with the blend mode screen.
    Inverted and laid over with multiply, they are dark text on the yellow and white pills. The rasters are small. */
 @layer volt-theme-force {
-    .volt-help .help-action:not(.help-action--red, .help-action--gray) [data-native-text] {
+    .volt-help .help-action:not(.help-action--red) [data-native-text] {
         mix-blend-mode: multiply !important;
     }
 }
 
-.volt-help .help-action:not(.help-action--red, .help-action--gray) [data-native-text] canvas {
+.volt-help .help-action:not(.help-action--red) [data-native-text] canvas {
     filter: invert(1);
 }
 
