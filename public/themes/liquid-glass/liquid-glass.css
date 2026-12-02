@@ -1976,6 +1976,10 @@ html:not([data-volt-touch='on']) div:has(> .volt-right-side__purse) {
     [data-volt-part='room-tools'] .room-tool-row:hover {
         background: var(--lg-select-soft) !important;
     }
+
+    [data-volt-part='room-tools'] .room-tool-row:active {
+        background: var(--lg-card-sunken) !important;
+    }
 }
 
 /* 5 px above the toolbar group, as the standard look keeps it above its bar. */
