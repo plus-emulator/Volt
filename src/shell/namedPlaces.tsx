@@ -3,7 +3,7 @@ import type { PlaceName } from '../../packages/plugin-sdk';
 import { createVoltStore } from '../state/createVoltStore';
 
 /** The places a part holds for another part. The contract lists these names. */
-export const PLACE_NAMES = ['toolbar.chat-field', 'toolbar.friend-bar'] as const satisfies readonly PlaceName[];
+export const PLACE_NAMES = ['toolbar.chat-field', 'toolbar.friend-bar', 'room.canvas'] as const satisfies readonly PlaceName[];
 
 export const isPlaceName = (name: unknown): name is PlaceName => (PLACE_NAMES as readonly unknown[]).includes(name);
 
@@ -28,7 +28,7 @@ export const usePlaceElement = (name: PlaceName) =>
 
 export const usePartDrawsPlace = (name: PlaceName) => usePlaces((state) => state.entries[name]?.some((entry) => !entry.standard) ?? false);
 
-type PlaceViewProps = { name: PlaceName; standard: boolean } & Omit<HTMLAttributes<HTMLDivElement>, 'children'>;
+type PlaceViewProps = { name: PlaceName; standard: boolean } & HTMLAttributes<HTMLDivElement>;
 
 export const PlaceView: FC<PlaceViewProps> = ({ name, standard, ...rest }) => {
     const register = useCallback(

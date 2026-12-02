@@ -13,11 +13,7 @@ import { useVoltEventReducer } from '../hooks';
 import { PluginWindowsView } from '../plugins/PluginViews';
 import { InterfaceJobs } from '../shell/interfaceJobs';
 import { InterfacePart } from '../shell/interfaceParts';
-import { usePartDrawsPlace } from '../shell/namedPlaces';
-import { ToolbarChatFrame } from './toolbar/ToolbarView';
-
-/** Volt draws the chat field at its standard place while the toolbar of a theme has no place for it. */
-const StandardChatPlace: FC<{}> = () => (usePartDrawsPlace('toolbar.chat-field') ? null : <ToolbarChatFrame standard={true} />);
+import { StandardCanvasPlace, StandardPlaces } from '../shell/standardPlaces';
 
 /** The shell: what always runs, whatever root and parts the theme draws. The loading, error and lost-connection screens and the window layer are outside it, in `App`. */
 export const MainView: FC<{}> = (props) =>
@@ -104,8 +100,9 @@ export const MainView: FC<{}> = (props) =>
             <div className="hidden" data-localization-version={localizationVersion} />
             <NativeTextHaloFilter />
             <InterfaceJobs />
+            <StandardCanvasPlace />
             <InterfacePart id="core.root" isInRoom={!landingViewVisible} />
-            {!landingViewVisible && <StandardChatPlace />}
+            <StandardPlaces isInRoom={!landingViewVisible} />
             <PluginWindowsView />
         </>
     );

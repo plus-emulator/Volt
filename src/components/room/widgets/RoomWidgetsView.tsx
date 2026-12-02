@@ -1,16 +1,8 @@
-import {
-    RoomEngineObjectEvent,
-    RoomEngineRoomAdEvent,
-    RoomEngineTriggerWidgetEvent,
-    RoomEngineUseProductEvent,
-    RoomId,
-    RoomSessionErrorMessageEvent,
-    RoomZoomEvent
-} from '@volt/renderer';
+import { RoomEngineObjectEvent, RoomEngineRoomAdEvent, RoomEngineTriggerWidgetEvent, RoomEngineUseProductEvent, RoomId } from '@volt/renderer';
 import { FC } from 'react';
-import { DispatchUiEvent, LocalizeText, NotificationAlertType, RoomWidgetUpdateRoomObjectEvent } from '../../../api';
+import { DispatchUiEvent, RoomWidgetUpdateRoomObjectEvent } from '../../../api';
 import { WidgetErrorBoundary } from '../../../common';
-import { useNotification, useObjectRemoveConfirm, usePollSubscriptions, useRoom, useVoltEvent } from '../../../hooks';
+import { usePollSubscriptions, useRoom, useVoltEvent } from '../../../hooks';
 import { AvatarInfoWidgetView } from './avatar-info/AvatarInfoWidgetView';
 import { BuildHeightWidgetView } from './BuildHeightWidgetView';
 import { ChatWidgetView } from './chat/ChatWidgetView';
@@ -28,7 +20,6 @@ import { RoomKeybindView } from './RoomKeybindView';
 import { RoomFilterWordsWidgetView } from './room-filter-words/RoomFilterWordsWidgetView';
 import { RoomThumbnailWidgetView } from './room-thumbnail/RoomThumbnailWidgetView';
 import { RoomToolsWidgetView } from './room-tools/RoomToolsWidgetView';
-import { applyRoomZoom } from './room-tools/roomZoom.helpers';
 import { TouchPlacementView } from './touch-placement/TouchPlacementView';
 import { VariableLeaderboardOverlayView } from './variable-leaderboard/VariableLeaderboardOverlayView';
 import { WalkStickView } from './walk-stick/WalkStickView';
@@ -36,23 +27,10 @@ import { WiredLinkWidgetView } from './wired-link/WiredLinkWidgetView';
 import { WordQuizWidgetView } from './word-quiz/WordQuizWidgetView';
 import { PluginScreenPartsView } from '../../../plugins/PluginSlots';
 
-// Level 5 is 16x, the top AIR zoom step (RoomDesktop ROOM_ZOOM_SCALES), as on the zoom buttons.
-const MAX_ZOOM_SHIFT = 4;
-
 export const RoomWidgetsView: FC<{}> = (props) => {
     const { roomSession = null } = useRoom();
-    const { simpleAlert = null } = useNotification();
 
     usePollSubscriptions();
-    useObjectRemoveConfirm();
-
-    useVoltEvent<RoomZoomEvent>(RoomZoomEvent.ROOM_ZOOM, (event) => {
-        const level = Number.isFinite(event.level) ? Math.floor(event.level) : 1;
-        const logicalScale = level < 1 ? 0.5 : 1 << Math.min(level - 1, MAX_ZOOM_SHIFT);
-        // A ctrl+alt(+shift) click zooms around the pointer (AIR handleRoomCanvasMouseEvent).
-        applyRoomZoom(event.roomId, logicalScale, event.isFlipForced, event.point ?? null);
-    });
-
     useVoltEvent<RoomEngineObjectEvent>(
         [
             RoomEngineTriggerWidgetEvent.REQUEST_TEASER,
@@ -110,71 +88,6 @@ export const RoomWidgetsView: FC<{}> = (props) => {
             if (updateEvent instanceof RoomWidgetUpdateRoomObjectEvent) dispatchEvent = !RoomId.isRoomPreviewerId(updateEvent.roomId);
 
             if (dispatchEvent) DispatchUiEvent(updateEvent);
-        }
-    );
-
-    useVoltEvent<RoomSessionErrorMessageEvent>(
-        [
-            RoomSessionErrorMessageEvent.RSEME_KICKED,
-            RoomSessionErrorMessageEvent.RSEME_PETS_FORBIDDEN_IN_HOTEL,
-            RoomSessionErrorMessageEvent.RSEME_PETS_FORBIDDEN_IN_FLAT,
-            RoomSessionErrorMessageEvent.RSEME_MAX_PETS,
-            RoomSessionErrorMessageEvent.RSEME_MAX_NUMBER_OF_OWN_PETS,
-            RoomSessionErrorMessageEvent.RSEME_NO_FREE_TILES_FOR_PET,
-            RoomSessionErrorMessageEvent.RSEME_SELECTED_TILE_NOT_FREE_FOR_PET,
-            RoomSessionErrorMessageEvent.RSEME_BOTS_FORBIDDEN_IN_HOTEL,
-            RoomSessionErrorMessageEvent.RSEME_BOTS_FORBIDDEN_IN_FLAT,
-            RoomSessionErrorMessageEvent.RSEME_BOT_LIMIT_REACHED,
-            RoomSessionErrorMessageEvent.RSEME_SELECTED_TILE_NOT_FREE_FOR_BOT,
-            RoomSessionErrorMessageEvent.RSEME_BOT_NAME_NOT_ACCEPTED
-        ],
-        (event) => {
-            let errorTitle = LocalizeText('error.title');
-            let errorMessage: string = '';
-
-            switch (event.type) {
-                case RoomSessionErrorMessageEvent.RSEME_MAX_PETS:
-                    errorMessage = LocalizeText('room.error.max_pets');
-                    break;
-                case RoomSessionErrorMessageEvent.RSEME_MAX_NUMBER_OF_OWN_PETS:
-                    errorMessage = LocalizeText('room.error.max_own_pets');
-                    break;
-                case RoomSessionErrorMessageEvent.RSEME_KICKED:
-                    errorMessage = LocalizeText('room.error.kicked');
-                    errorTitle = LocalizeText('generic.alert.title');
-                    break;
-                case RoomSessionErrorMessageEvent.RSEME_PETS_FORBIDDEN_IN_HOTEL:
-                    errorMessage = LocalizeText('room.error.pets.forbidden_in_hotel');
-                    break;
-                case RoomSessionErrorMessageEvent.RSEME_PETS_FORBIDDEN_IN_FLAT:
-                    errorMessage = LocalizeText('room.error.pets.forbidden_in_flat');
-                    break;
-                case RoomSessionErrorMessageEvent.RSEME_NO_FREE_TILES_FOR_PET:
-                    errorMessage = LocalizeText('room.error.pets.no_free_tiles');
-                    break;
-                case RoomSessionErrorMessageEvent.RSEME_SELECTED_TILE_NOT_FREE_FOR_PET:
-                    errorMessage = LocalizeText('room.error.pets.selected_tile_not_free');
-                    break;
-                case RoomSessionErrorMessageEvent.RSEME_BOTS_FORBIDDEN_IN_HOTEL:
-                    errorMessage = LocalizeText('room.error.bots.forbidden_in_hotel');
-                    break;
-                case RoomSessionErrorMessageEvent.RSEME_BOTS_FORBIDDEN_IN_FLAT:
-                    errorMessage = LocalizeText('room.error.bots.forbidden_in_flat');
-                    break;
-                case RoomSessionErrorMessageEvent.RSEME_BOT_LIMIT_REACHED:
-                    errorMessage = LocalizeText('room.error.max_bots');
-                    break;
-                case RoomSessionErrorMessageEvent.RSEME_SELECTED_TILE_NOT_FREE_FOR_BOT:
-                    errorMessage = LocalizeText('room.error.bots.selected_tile_not_free');
-                    break;
-                case RoomSessionErrorMessageEvent.RSEME_BOT_NAME_NOT_ACCEPTED:
-                    errorMessage = LocalizeText('room.error.bots.name.not.accepted');
-                    break;
-                default:
-                    return;
-            }
-
-            simpleAlert(errorMessage, NotificationAlertType.DEFAULT, null, null, errorTitle);
         }
     );
 

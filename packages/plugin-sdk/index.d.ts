@@ -746,8 +746,11 @@ export interface PartProps {
 
 export type PartId = keyof PartProps;
 
-/** A place in a part where Volt draws another part. A theme part draws it with `<Place name="..." />`. */
-export type PlaceName = 'toolbar.chat-field' | 'toolbar.friend-bar';
+/**
+ * A place in a part where Volt draws another part. A theme part draws it with `<Place name="..." />`.
+ * `room.canvas` is where Volt puts the game canvas of the room. Without a place, Volt draws each one at its standard place.
+ */
+export type PlaceName = 'toolbar.chat-field' | 'toolbar.friend-bar' | 'room.canvas';
 
 export interface PlaceProps {
     name: PlaceName;
@@ -757,7 +760,7 @@ export interface PlaceProps {
 }
 
 /**
- * Marks where Volt draws the part that belongs in this place. Without it, Volt puts the chat field at its standard place.
+ * Marks where Volt draws the part that belongs in this place. Without it, Volt draws that part at its standard place.
  * Only a theme part takes a place. In a plugin window it is a plain element, and the plugin gets a warning.
  */
 export declare const Place: FC<PlaceProps>;
