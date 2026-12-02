@@ -266,6 +266,19 @@ const voltCssLayers = () => ({
     }
 });
 
+// The contract lists of the SDK are made from the source. A build fails while they are out of date.
+const voltContractCheck = () => ({
+    name: 'volt-contract-check',
+    apply: 'build',
+    async buildStart()
+    {
+        const { staleContractFiles } = await import('./packages/plugin-sdk/scripts/generate-contract.mjs');
+        const stale = staleContractFiles();
+
+        if(stale.length) this.error(`The SDK contract lists ${ stale.join(', ') } differ from the source. Run node packages/plugin-sdk/scripts/generate-contract.mjs`);
+    }
+});
+
 // Where the dev server forwards /api/* (login, maintenance, auth). The
 // emulator serves that HTTP API on its WebSocket port. Resolution order:
 //   1. AUTH_PROXY_TARGET (cmd: set AUTH_PROXY_TARGET=...; PowerShell:
@@ -394,7 +407,8 @@ export default defineConfig({
         voltAssetsServer(),
         preloadAppBundle(),
         voltOpenAccess(),
-        voltCssLayers()
+        voltCssLayers(),
+        voltContractCheck()
     ],
     define: {
         __VOLT_JSON_MODE__: JSON.stringify(voltJsonMode)

@@ -1,0 +1,11 @@
+{
+    "version": "1.0",
+    "about": "Values of data-volt-part on the building blocks of Volt. Theme CSS should select these, not Volt classes.",
+    "names": [
+        "part-failed",
+        "toolbar",
+        "toolbar-item",
+        "window",
+        "window-header"
+    ]
+}
