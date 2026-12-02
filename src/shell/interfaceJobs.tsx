@@ -16,6 +16,7 @@ import { SnowWarJobs } from '../components/game-center/views/snowwar/SnowWarJobs
 import { GroupsJobs } from '../components/groups/GroupsJobs';
 import { GroupForumJobs } from '../components/groups/views/forums/GroupForumJobs';
 import { GuideToolJobs } from '../components/guide-tool/GuideToolJobs';
+import { HabboPagesJobs } from '../components/habbopages/HabboPagesJobs';
 import { HelpJobs } from '../components/help/HelpJobs';
 import { InventoryJobs } from '../components/inventory/InventoryJobs';
 import { ModToolsJobs } from '../components/mod-tools/ModToolsJobs';
@@ -64,6 +65,7 @@ const JOBS: readonly (readonly [name: string, job: FC<{}>])[] = [
     ['group-forum', GroupForumJobs],
     ['camera', CameraWidgetJobs],
     ['help', HelpJobs],
+    ['habbo-pages', HabboPagesJobs],
     ['guide-tool', GuideToolJobs],
     ['game-center', GameCenterJobs],
     ['snow-war', SnowWarJobs],

@@ -3,15 +3,10 @@ import { FC, MouseEvent, useMemo } from 'react';
 import { CreateLinkEvent, OpenUrl } from '../../api';
 import { ClassicScrollAreaView, VoltCardHeaderView, VoltCardView } from '../../common';
 import { NativeText } from '../../common/native-text/NativeText';
+import type { HabboPageContent } from '../../state';
 import { NativeHabbopageContent } from './NativeHabbopageContent';
 
 const INTERNAL_LINK_PREFIX = '#habbopages/';
-
-export interface HabboPageContent {
-    dimensions: { width: number; height: number } | null;
-    header: string;
-    markup: string;
-}
 
 const sanitizePageMarkup = (markup: string) =>
     DOMPurify.sanitize(markup.replaceAll('event:habbopages/', INTERNAL_LINK_PREFIX), {

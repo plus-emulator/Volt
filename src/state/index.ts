@@ -15,6 +15,7 @@ export * from './groupForumUnreadStore';
 export * from './groupForumWindowStore';
 export * from './groupsWindowStore';
 export * from './guideToolStore';
+export * from './habboPagesStore';
 export * from './helpWindowStore';
 export * from './inventoryWindowStore';
 export * from './modToolsPanelStore';
