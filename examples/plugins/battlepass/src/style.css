@@ -1,0 +1,38 @@
+/* The Tailwind classes of the plugin, and the look of the bar under the purse. Colours come from values of Volt, so a theme changes them. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+.battlepass-tier + .battlepass-tier {
+    border-top: 1px solid var(--habbo-surface);
+}
+
+.battlepass-reward-picture {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    overflow: hidden;
+}
+
+.battlepass-purse {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 150px;
+    padding: 3px 8px;
+    border: 2px solid var(--habbo-purse-divider);
+    border-radius: 6px;
+    background: rgba(28, 28, 28, 0.85);
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.battlepass-purse [data-volt-part] {
+    color: inherit;
+}
+
+.battlepass-purse__bar {
+    flex: 1;
+    min-width: 60px;
+}

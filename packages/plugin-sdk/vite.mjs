@@ -3,7 +3,7 @@
 // theme.json with the hashed name of the entry file and of the CSS file that the build makes.
 import { existsSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { join, relative, sep } from 'node:path';
+import { join, relative, resolve, sep } from 'node:path';
 
 const standins = join(import.meta.dirname, 'standins');
 const STANDIN_FILES = {
@@ -84,8 +84,11 @@ const findEntry = root =>
     return entry;
 };
 
-const defineConfig = ({ root, outDir = join(root, 'dist') }, manifestFile) =>
+const defineConfig = (options, manifestFile) =>
 {
+    const root = resolve(options.root);
+    const outDir = resolve(options.outDir ?? join(root, 'dist'));
+
     if(!existsSync(join(standins, 'renderer.js'))) throw new Error('The SDK stand-ins are missing. Run node packages/plugin-sdk/scripts/generate-standins.mjs first.');
 
     const manifestPath = join(root, manifestFile);
