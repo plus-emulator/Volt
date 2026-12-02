@@ -1,11 +1,12 @@
-import { AddLinkEventTracker, FollowFriendMessageComposer, GetSessionDataManager, GroupInformationComposer, ILinkEventTracker, RemoveLinkEventTracker } from '@volt/renderer';
-import { CSSProperties, FC, KeyboardEvent, PointerEvent, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { FollowFriendMessageComposer, GetSessionDataManager, GroupInformationComposer } from '@volt/renderer';
+import { CSSProperties, FC, KeyboardEvent, PointerEvent, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { GetUserProfile, IsTouchLayout, LocalizeText, ReportType, SendMessageComposer, useHabbiconCatalog, useVoltLayout } from '../../../../api';
 import SubmitSkin from '../../../../assets/images/friends/messenger-submit.png';
 import { HabbiconsDmIcon } from '../../../../assets/images/habbicons';
 import { DraggableWindow, DraggableWindowPosition, LayoutAvatarImageView, LayoutBadgeImageView } from '../../../../common';
-import { useFriends, useHelp, useMessenger } from '../../../../hooks';
+import { useFriends, useHelp, useMessenger, useMessengerWindow } from '../../../../hooks';
+import { useFriendsWindowsStore } from '../../../../state/friendsWindows';
 import './FriendsMessengerView.css';
 import { FriendsMessengerHabbiconPickerView } from './FriendsMessengerHabbiconPickerView';
 import { MessengerAvatarView, MessengerBorderView } from './messenger-thread/FriendsMessengerThreadGroup';
@@ -49,12 +50,10 @@ export const FriendsMessengerView: FC = () => {
     const habbiconRef = useRef<HTMLButtonElement>(null);
     const messagesBox = useRef<HTMLDivElement>(null);
     const [visibleAvatarCount, setVisibleAvatarCount] = useState(7);
-    const [isVisible, setIsVisible] = useState(false);
-    const [lastThreadId, setLastThreadId] = useState(-1);
     const [messageText, setMessageText] = useState('');
     const [pickerPosition, setPickerPosition] = useState<{ left: number; top: number }>(null);
     const [avatarStartIndex, setAvatarStartIndex] = useState(0);
-    const { visibleThreads, activeThread, getMessageThread, sendMessage, sendHabbiconMessage, setActiveThreadId, closeThread } = useMessenger();
+    const { visibleThreads, activeThread, sendMessage, sendHabbiconMessage, setActiveThreadId, closeThread } = useMessenger();
     const { getFriend } = useFriends();
     const { report } = useHelp();
     const habbiconCatalog = useHabbiconCatalog();
@@ -67,27 +66,20 @@ export const FriendsMessengerView: FC = () => {
         const input = inputRef.current.getBoundingClientRect();
         setPickerPosition({ left: isTouch ? Math.max(8, Math.min(button.left, window.innerWidth - 264)) : button.left, top: input.top - 4 });
     };
-    const hideMessenger = useCallback(() => {
-        if (activeThread?.threadId) setLastThreadId(activeThread.threadId);
-        setPickerPosition(null);
-        setActiveThreadId(-1);
-        setIsVisible(false);
-    }, [activeThread?.threadId, setActiveThreadId]);
-    const showMessenger = useCallback((threadId?: number) => {
-        const previous = visibleThreads.find((thread) => thread.threadId === lastThreadId);
-        const id = threadId ?? activeThread?.threadId ?? previous?.threadId ?? visibleThreads[0]?.threadId;
-        if (!id) return;
-        setActiveThreadId(id, threadId !== undefined);
-        setIsVisible(true);
-    }, [visibleThreads, lastThreadId, activeThread?.threadId, setActiveThreadId]);
+    const { isVisible, hideMessenger } = useMessengerWindow();
+    const [wasVisible, setWasVisible] = useState(isVisible);
+
+    // A closed messenger opens again without the emoji picker.
+    if (wasVisible !== isVisible) {
+        setWasVisible(isVisible);
+        if (!isVisible) setPickerPosition(null);
+    }
+
     const closeConversation = () => {
         if (!activeThread) return;
         closeThread(activeThread.threadId);
         setPickerPosition(null);
-        if (visibleThreads.length === 1) {
-            setLastThreadId(-1);
-            setIsVisible(false);
-        }
+        if (visibleThreads.length === 1) useFriendsWindowsStore.setState({ lastThreadId: -1, isMessengerVisible: false });
     };
     const startResize = (event: PointerEvent<HTMLDivElement>) => {
         const element = windowRef.current;
@@ -126,28 +118,6 @@ export const FriendsMessengerView: FC = () => {
         event.preventDefault();
         send();
     };
-
-    useEffect(() => {
-        const linkTracker: ILinkEventTracker = {
-            linkReceived: (url) => {
-                const parts = url.split('/');
-                if (parts.length !== 2) return;
-                if (parts[1] === 'open') showMessenger();
-                else if (parts[1] === 'toggle') {
-                    if (isVisible) hideMessenger();
-                    else showMessenger();
-                } else {
-                    const participantId = parseInt(parts[1]);
-                    if (!getFriend(participantId)) return;
-                    const thread = getMessageThread(participantId);
-                    if (thread) showMessenger(thread.threadId);
-                }
-            },
-            eventUrlPrefix: 'friends-messenger/'
-        };
-        AddLinkEventTracker(linkTracker);
-        return () => RemoveLinkEventTracker(linkTracker);
-    }, [getFriend, getMessageThread, showMessenger, hideMessenger, isVisible]);
 
     useLayoutEffect(() => {
         if (isVisible && messagesBox.current) messagesBox.current.scrollTop = messagesBox.current.scrollHeight;

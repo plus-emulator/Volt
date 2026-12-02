@@ -1,5 +1,6 @@
 import { FC } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
+import { FriendsJobs } from '../components/friends/FriendsJobs';
 import { NavigatorJobs } from '../components/navigator/NavigatorJobs';
 import { RoomJobs } from '../components/room/RoomJobs';
 import { ToolbarJobs } from '../components/toolbar/ToolbarJobs';
@@ -10,6 +11,7 @@ const JOBS: readonly (readonly [name: string, job: FC<{}>])[] = [
     ['toolbar', ToolbarJobs],
     ['room', RoomJobs],
     ['navigator', NavigatorJobs],
+    ['friends', FriendsJobs],
     ['user-settings', UserSettingsJobs]
 ];
 

@@ -1,11 +1,11 @@
-import { AddLinkEventTracker, ILinkEventTracker, RemoveFriendComposer, RemoveLinkEventTracker, SendRoomInviteComposer } from '@volt/renderer';
+import { RemoveFriendComposer, SendRoomInviteComposer } from '@volt/renderer';
 import { CSSProperties, FC, PointerEvent, ReactNode, RefObject, useCallback, useEffect, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { GetConfigurationValue, GetOptionalConfigurationValue, IsPhoneLayout, LocalizeText, MessengerFriend, MessengerRequest, OpenUrl, SendMessageComposer, useVoltLayout } from '../../../../api';
 import thumbDefault from '../../../../assets/images/habbo-skin/slices/scroll-thumb-v.png';
 import thumbPressed from '../../../../assets/images/habbo-skin/slices/scroll-thumb-v-pressed.png';
 import { DraggableWindow, DraggableWindowPosition } from '../../../../common';
 import { getClassicScrollbarMetrics } from '../../../../common/scroll-area/classicScrollbar.helpers';
-import { useFriends, useNotificationActions } from '../../../../hooks';
+import { useFriends, useFriendsListWindow, useNotificationActions } from '../../../../hooks';
 import './FriendsListView.css';
 import { FriendsRemoveConfirmationView } from './FriendsListRemoveConfirmationView';
 import { FRIENDS_DIALOG_SIZES, FriendsDialogSnapshot, FriendsRoomInviteView } from './FriendsListRoomInviteView';
@@ -95,12 +95,10 @@ const FriendsListScrollView = ({ children, positionRef }: { children: ReactNode;
 };
 
 export const FriendsListView: FC<{}> = (props) => {
-    const [isVisible, setIsVisible] = useState(false);
     const [selectedFriendsIds, setSelectedFriendsIds] = useState<number[]>([]);
     const [roomInviteSnapshot, setRoomInviteSnapshot] = useState<FriendsDialogSnapshot>(null);
     const [removeConfirmationSnapshot, setRemoveConfirmationSnapshot] = useState<FriendsDialogSnapshot>(null);
     const nextDialogKeyRef = useRef(0);
-    const [activePanel, setActivePanel] = useState<'friends' | 'requests' | 'search' | null>('friends');
     const [isFriendSearchOpen, setIsFriendSearchOpen] = useState(false);
     const [friendSearchValue, setFriendSearchValue] = useState('');
     const [appliedFriendSearch, setAppliedFriendSearch] = useState('');
@@ -108,13 +106,15 @@ export const FriendsListView: FC<{}> = (props) => {
     const [width, setWidth] = useState(230);
     const [tabHeight, setTabHeight] = useState(252);
     const [hoverInfo, setHoverInfo] = useState('');
-    const initializedRef = useRef(false);
+    const [isInitialized, setIsInitialized] = useState(false);
+    const [wasVisible, setWasVisible] = useState(false);
     const filterRef = useRef<HTMLInputElement>(null);
     const lastInviteRef = useRef(-Infinity);
     const friendScrollPositionRef = useRef(0);
     const { simpleAlert } = useNotificationActions();
     const [closedCategories, setClosedCategories] = useState(() => new Set([-1]));
-    const { onlineFriends = [], offlineFriends = [], requestRows: requests = [], searchResults, settings, friendListReceived = false, requestFriend = null, requestResponse = null, clearRequestOutcomes } = useFriends();
+    const { onlineFriends = [], offlineFriends = [], requestRows: requests = [], searchResults, settings, friendListReceived = false, requestResponse = null } = useFriends();
+    const { isVisible, activePanel, changeVisibility, changePanel } = useFriendsListWindow();
     const categoryManagementEnabled = GetConfigurationValue<boolean>('friendship.category.management.enabled', false) && GetConfigurationValue<number>('spaweb', 0) !== 1;
     const friendListReceivedRef = useRef(false);
     const isPhone = IsPhoneLayout(useVoltLayout());
@@ -135,20 +135,15 @@ export const FriendsListView: FC<{}> = (props) => {
         });
     }, [friendListReceived, onlineFriends.length]);
 
-    const changeVisibility = useCallback((visible: boolean) => {
-        if (isVisible && !visible && activePanel === 'requests') clearRequestOutcomes();
-        if (visible && !initializedRef.current) {
-            initializedRef.current = true;
+    // The first opening sizes the tab to the request rows, and closing clears the tip.
+    if (wasVisible !== isVisible) {
+        setWasVisible(isVisible);
+        if (isVisible && !isInitialized) {
+            setIsInitialized(true);
             setTabHeight(350 - 62 - 18 * (requests.length ? 3 : 2));
         }
-        if (!visible) setHoverInfo('');
-        setIsVisible(visible);
-    }, [isVisible, activePanel, clearRequestOutcomes, requests.length]);
-
-    const changePanel = useCallback((panel: 'friends' | 'requests' | 'search' | null) => {
-        if (isVisible && activePanel === 'requests' && panel !== 'requests') clearRequestOutcomes();
-        setActivePanel(panel);
-    }, [isVisible, activePanel, clearRequestOutcomes]);
+        if (!isVisible) setHoverInfo('');
+    }
 
     const windowRef = useRef<HTMLDivElement>(null);
     const resizeStart = useRef<{ x: number; y: number; width: number; tabHeight: number; scaleX: number; scaleY: number } | null>(null);
@@ -298,46 +293,6 @@ export const FriendsListView: FC<{}> = (props) => {
 
         setRemoveConfirmationSnapshot(null);
     };
-
-    useEffect(() => {
-        const linkTracker: ILinkEventTracker = {
-            linkReceived: (url: string) => {
-                const parts = url.split('/');
-
-                if (parts.length < 2) return;
-
-                switch (parts[1]) {
-                    case 'show':
-                        changeVisibility(true);
-                        return;
-                    case 'hide':
-                        changeVisibility(false);
-                        return;
-                    case 'toggle':
-                        changeVisibility(!isVisible);
-                        return;
-                    case 'search':
-                        // Friend bar search icon: opens the list on its search tab, closes it when already there.
-                        if (isVisible && activePanel === 'search') {
-                            changeVisibility(false);
-                            return;
-                        }
-                        changePanel('search');
-                        changeVisibility(true);
-                        return;
-                    case 'request':
-                        if (parts.length < 4) return;
-
-                        requestFriend(parseInt(parts[2]), parts[3]);
-                }
-            },
-            eventUrlPrefix: 'friends/'
-        };
-
-        AddLinkEventTracker(linkTracker);
-
-        return () => RemoveLinkEventTracker(linkTracker);
-    }, [requestFriend, changeVisibility, changePanel, isVisible, activePanel]);
 
     useEffect(() => {
         if (activePanel === 'requests' && !requests.length) changePanel('friends');

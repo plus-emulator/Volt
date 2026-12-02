@@ -1,5 +1,6 @@
 export * from './buildersClubStore';
 export * from './createVoltStore';
+export * from './friendsWindows';
 export * from './groupForumUnreadStore';
 export * from './perkAllowancesStore';
 export * from './recyclerStore';
