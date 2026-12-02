@@ -3833,6 +3833,14 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
         background: var(--lg-card-sunken) !important;
     }
 
+    .furniture-exchange-credit .native0-button:has(.native0-button__label .is-bold):hover::before {
+        background: var(--lg-accent-hover) !important;
+    }
+
+    .furniture-exchange-credit .native0-button:has(.native0-button__label .is-bold):active::before {
+        background: var(--lg-accent-pressed) !important;
+    }
+
     /* The blue column behind the chatlog scroll bar. */
     .native0-frame [class='native0-box'][style*='rgb(65, 132, 176)'] {
         display: none !important;
@@ -3924,6 +3932,17 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
 
 .native0-button[data-native-enabled='false']::before {
     background: var(--lg-card-soft);
+}
+
+/* A button with only underlined text is a link and gets no pill. */
+.native0-button:not(:has(> canvas)):has(.is-underline)::before {
+    display: none;
+}
+
+/* The bold button of the credit exchange is its main action. */
+.furniture-exchange-credit .native0-button:has(.native0-button__label .is-bold)::before {
+    background: var(--lg-accent);
+    box-shadow: inset 0 0 0 1px var(--lg-accent-edge), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 /* A check box keeps only the inside of its drawing, where the tick is; the box is drawn here. */
@@ -6319,11 +6338,17 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     filter: none;
 }
 
-.volt-dimmer :is(.volt-dimmer__box, .volt-dimmer__panel) {
+.volt-dimmer :is(.volt-dimmer__box, .volt-dimmer__panel),
+.volt-toner .volt-toner__panel {
     border: 1px solid var(--lg-hairline-strong);
     border-image: none;
     border-radius: var(--lg-radius-card);
     background: var(--lg-card);
+}
+
+.volt-toner .volt-toner__preview {
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
 }
 
 @layer volt-theme-force {
@@ -6826,6 +6851,75 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 
 .volt-furni-gift .fnd-gift-card-image {
     visibility: hidden;
+}
+
+/* High score board: the light glass of the windows with a white score list. The cup stays. */
+.volt-high-score {
+    color: var(--lg-text);
+    font-family: var(--lg-font);
+}
+
+.volt-high-score__skin {
+    border: 0;
+    border-radius: var(--lg-radius-frame);
+    background: var(--lg-top-light), var(--lg-glass-solid);
+    box-shadow: var(--lg-edge), var(--lg-shadow-window);
+}
+
+.volt-high-score__pointer {
+    top: 332px;
+    background: var(--lg-glass-solid);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.volt-high-score__title {
+    background: none;
+    color: var(--lg-text);
+}
+
+.volt-high-score__header-users,
+.volt-high-score__header-score {
+    background: var(--lg-card-sunken);
+    box-shadow: inset 0 1px 0 var(--lg-hairline), inset 0 -1px 0 var(--lg-hairline);
+    color: var(--lg-text-soft);
+    font-weight: 700;
+}
+
+.volt-high-score__header-users {
+    padding-left: 8px;
+    border-radius: var(--lg-radius-sm) 0 0 0;
+    box-shadow: inset 1px 1px 0 var(--lg-hairline), inset 0 -1px 0 var(--lg-hairline);
+}
+
+/* The score cell ends on the right edge of the list below it. */
+.volt-high-score__header-score {
+    width: 69px;
+    padding-right: 8px;
+    border-radius: 0 var(--lg-radius-sm) 0 0;
+    box-shadow: inset -1px 1px 0 var(--lg-hairline), inset 0 -1px 0 var(--lg-hairline), inset 1px 0 0 var(--lg-hairline);
+}
+
+.volt-high-score__list {
+    border: 1px solid var(--lg-hairline);
+    border-top: 0;
+    border-radius: 0 0 var(--lg-radius-sm) var(--lg-radius-sm);
+    background: var(--lg-card);
+}
+
+.volt-high-score__entry {
+    color: var(--lg-text);
+}
+
+.volt-high-score__users {
+    left: 8px;
+}
+
+.volt-high-score__score {
+    right: 7px;
+}
+
+.volt-high-score__footer {
+    color: var(--lg-text-muted);
 }
 
 /* ------------------------------------------------------------------ */
