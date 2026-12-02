@@ -4060,11 +4060,26 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
     background: none;
 }
 
+/* Bars as wide as the window or the list get their focus ring inside, so the edges do not cut it. The small profile
+   button keeps its ring close, clear of the name beside it. */
+@layer volt-theme-force {
+    .habbo-friend-list :is(.hfl-category-current, .hfl-search-strip, .hfl-section-toggle):focus-visible {
+        outline-offset: -2px !important;
+        border-radius: 6px !important;
+    }
+
+    .habbo-friend-list .hfl-native-profile:focus-visible {
+        outline-offset: 0 !important;
+        border-radius: 4px !important;
+    }
+}
+
+/* The grip stays clear of the round window corner, which cuts what lies outside it. */
 .hfl-resize-handle::after {
     content: '';
     position: absolute;
-    right: 4px;
-    bottom: 3px;
+    right: 6px;
+    bottom: 6px;
     width: 7px;
     height: 7px;
     border-right: 2px solid rgba(28, 34, 52, 0.28);
@@ -4224,6 +4239,24 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
 
 .messenger-window .messenger-btn.send:active::before {
     background: var(--lg-card-sunken);
+}
+
+/* The buttons draw their pill inside a larger box, so the focus ring goes on the pill. The avatar tabs lie in a bar that
+   cuts what lies outside them, so their ring lies inside. */
+@layer volt-theme-force {
+    .messenger-window .messenger-btn:not(.close-btn):focus-visible,
+    .messenger-window .messenger-avatar-tab:focus-visible {
+        outline: 0 !important;
+    }
+}
+
+.messenger-window .messenger-btn:not(.send):not(.close-btn):focus-visible::after,
+.messenger-window .messenger-btn.send:focus-visible::before {
+    box-shadow: 0 0 0 2px var(--lg-focus);
+}
+
+.messenger-window .messenger-avatar-tab:focus-visible > .messenger-native-border {
+    box-shadow: inset 0 0 0 2px var(--lg-focus);
 }
 
 /* ------------------------------------------------------------------ */
