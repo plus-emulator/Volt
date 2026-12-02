@@ -5301,8 +5301,17 @@ input[type='radio']:active {
     }
 }
 
+/* The khaki banner becomes a white card, and its white texts are drawn dark on it. */
 .volt-group-native__header {
-    clip-path: inset(0 5px round var(--lg-radius-card));
+    left: 6px;
+    width: 380px;
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-group-native__client > .volt-group-native__text canvas {
+    filter: brightness(0.15);
 }
 
 /* A clipped text still cuts long lines at its sides, but leaves room below for the descenders of a big heading. */
@@ -5311,9 +5320,30 @@ input[type='radio']:active {
     clip-path: inset(0 0 -6px 0);
 }
 
+/* A one line field is a pill like the select of the same height. */
 .volt-group-native__field:not(.is-plain) {
     border-color: var(--lg-hairline-strong);
-    border-radius: 8px;
+    border-radius: var(--lg-radius-full);
+}
+
+.volt-group-native__field.is-multiline:not(.is-plain) {
+    border-radius: var(--lg-radius-sm);
+}
+
+/* Text keeps a gap to the round ends of its field, also when Volt shows it as a text picture. */
+.volt-group-native__field:not(.is-multiline) .volt-group-native__input {
+    padding-right: 10px;
+    padding-left: 10px;
+}
+
+.volt-group-native__field:not(.is-multiline) .volt-group-native__field-text {
+    top: 3px;
+    left: 7px;
+}
+
+.volt-group-native__field.is-multiline .volt-group-native__input {
+    padding-right: 6px;
+    padding-left: 6px;
 }
 
 .volt-group-native__box:is(.is-white, .is-cc, .is-gray)::before {
@@ -5334,6 +5364,20 @@ input[type='radio']:active {
 
 .volt-group-native__button:active:not(:disabled) {
     transform: scale(0.97);
+}
+
+/* The button label sits in the middle of its pill, on the line of the Cancel link, and the button ends where the
+   fields above it end. */
+.volt-group-native__button > .volt-group-native__text {
+    translate: 0 1px;
+}
+
+.volt-group-native__footer > .volt-group-native__text.is-link {
+    translate: 0 -1px;
+}
+
+.volt-group-native__footer > .volt-group-native__button {
+    translate: -4px 0;
 }
 
 .volt-group-native__button:disabled {
