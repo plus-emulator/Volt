@@ -6884,16 +6884,20 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     box-shadow: var(--lg-tab-selected-shadow);
 }
 
-/* The title band is a white card with the same ends as the tab row above it. */
+/* The tab row and the title band below it stand in the middle of the window; the band is a white card with the ends of the tab row. */
+.volt-wired-menu__tabs {
+    translate: 2px 0;
+}
+
 .volt-wired-menu__header {
     background: transparent;
-    clip-path: inset(0 11px 0 7px round var(--lg-radius-card));
+    clip-path: inset(0 9px round var(--lg-radius-card));
 }
 
 .volt-wired-menu__header::after {
     content: '';
     position: absolute;
-    inset: 0 11px 0 7px;
+    inset: 0 9px;
     border-radius: var(--lg-radius-card);
     box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
     pointer-events: none;
@@ -6901,7 +6905,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 
 /* The Discord button moves inside the band, clear of the round corner. */
 .volt-wired-menu__discord {
-    translate: -11px 2px;
+    translate: -9px 2px;
 }
 
 .volt-wired-menu__header-inner {
@@ -6929,9 +6933,17 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
 }
 
-/* The logs list shows whole rows of 20 px. */
+/* The logs list, the variable picker and the property list show whole rows of 20 px. */
 .volt-wired-menu__table-contents > .volt-wired-menu__table-items[style*='height: 122px'] {
     height: 120px !important;
+}
+
+.volt-wired-menu__table-contents > .volt-wired-menu__table-items[style*='height: 209px'] {
+    height: 200px !important;
+}
+
+.volt-wired-menu__table-contents > .volt-wired-menu__table-items[style*='height: 154px'] {
+    height: 140px !important;
 }
 
 .volt-wired-menu__button {
@@ -6966,6 +6978,70 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     background: var(--lg-card) var(--lg-chevron-down) right 9px center / 10px 10px no-repeat;
     background-origin: border-box;
     box-shadow: 0 0 0 1px var(--lg-hairline-strong);
+}
+
+/* The logs windows: the info box is a white card, the fields are the fields of the theme without the old black
+   box around them, and the page buttons are white pills like the other buttons of the Wired tools. */
+.volt-wired-logs__box::before {
+    border: 1px solid var(--lg-hairline-strong);
+    border-image: none;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card);
+}
+
+.volt-wired-logs__box:has(> .volt-wired-logs__input)::before {
+    display: none;
+}
+
+.volt-wired-logs .volt-wired-logs__input input {
+    inset: -4px -6px -3px;
+    width: auto;
+    height: auto;
+    padding: 0 10px;
+}
+
+/* An empty table and a hint are drawn at half strength; a little stronger they read at 4.5 to 1 on the white card and the glass. */
+@layer volt-theme-force {
+    .volt-wired-menu__table.is-disabled span[style*='opacity: 0.5'],
+    .volt-wired-menu__half {
+        opacity: 0.7 !important;
+    }
+}
+
+/* A caption drawn as a text picture has its capitals 1 px lower than live text; it moves up to the middle of the select. */
+:is(.volt-wired-logs, .volt-wired-txlogs, .volt-wired-menu) .habbo-dropmenu-caption.is-native {
+    translate: 0 -1px;
+}
+
+:is(.volt-wired-menu__page-input, .volt-wired-txlogs__page-input) {
+    border: 0;
+    background: transparent;
+}
+
+:is(.volt-wired-menu__page-input, .volt-wired-txlogs__page-input) > input {
+    padding: 0;
+    text-align: center;
+}
+
+:is(.volt-wired-menu__page-button, .volt-wired-txlogs__page-button) {
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card) border-box;
+    box-shadow: 0 0 0 1px var(--lg-hairline-strong);
+    image-rendering: auto;
+}
+
+:is(.volt-wired-menu__page-button, .volt-wired-txlogs__page-button):hover:enabled {
+    background: var(--lg-select-hover) border-box;
+}
+
+:is(.volt-wired-menu__page-button, .volt-wired-txlogs__page-button):active:enabled {
+    background: var(--lg-card-sunken) border-box;
+}
+
+:is(.volt-wired-menu__page-button, .volt-wired-txlogs__page-button):disabled {
+    background: var(--lg-card-soft) border-box;
+    box-shadow: 0 0 0 1px var(--lg-hairline);
 }
 
 /* ------------------------------------------------------------------ */
