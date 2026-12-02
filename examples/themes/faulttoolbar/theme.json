@@ -1,0 +1,10 @@
+{
+    "id": "faulttoolbar",
+    "name": "Fault: toolbar error while drawing",
+    "version": "1.0.0",
+    "authors": ["Volt"],
+    "contract": "1.0",
+    "tokens": {
+        "--volt-card-surface": "#f1eaf6"
+    }
+}

@@ -1,0 +1,13 @@
+{
+    "id": "sample",
+    "name": "Sample",
+    "version": "1.0.0",
+    "authors": ["Volt"],
+    "contract": "1.0",
+    "tokens": {
+        "--volt-card-surface": "#f1eaf6",
+        "--volt-card-text": "#3a1650",
+        "--habbo-tab": "#c79be6"
+    },
+    "styles": ["sample.css"]
+}

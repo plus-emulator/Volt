@@ -1,6 +1,6 @@
-// Vite settings for a Volt plugin. The build takes React, the Renderer and Volt's shared code
-// from Volt at run time through the stand-ins, builds for production, and writes plugin.json
-// with the hashed name of the entry file.
+// Vite settings for a Volt plugin or theme. The build takes React, the Renderer and Volt's shared code
+// from Volt at run time through the stand-ins, builds for production, and writes plugin.json or
+// theme.json with the hashed name of the entry file.
 import { existsSync, readFileSync, realpathSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
@@ -42,12 +42,11 @@ const noSharedSource = root => ({
 
 const exactly = specifier => new RegExp(`^${ specifier.replace(/[/.-]/g, '\\$&') }$`);
 
-/** `root` holds plugin.json, src/index.tsx and an optional public/ folder. */
-export const definePluginConfig = ({ root, outDir = join(root, 'dist') }) =>
+const defineConfig = ({ root, outDir = join(root, 'dist') }, manifestFile) =>
 {
     if(!existsSync(join(standins, 'renderer.js'))) throw new Error('The SDK stand-ins are missing. Run node packages/plugin-sdk/scripts/generate-standins.mjs first.');
 
-    const manifest = JSON.parse(readFileSync(join(root, 'plugin.json'), 'utf8'));
+    const manifest = JSON.parse(readFileSync(join(root, manifestFile), 'utf8'));
 
     return {
         root,
@@ -73,8 +72,14 @@ export const definePluginConfig = ({ root, outDir = join(root, 'dist') }) =>
             {
                 const entry = Object.values(bundle).find(file => file.type === 'chunk' && file.isEntry);
 
-                this.emitFile({ type: 'asset', fileName: 'plugin.json', source: `${ JSON.stringify({ ...manifest, entry: entry.fileName }, null, 4) }\n` });
+                this.emitFile({ type: 'asset', fileName: manifestFile, source: `${ JSON.stringify({ ...manifest, entry: entry.fileName }, null, 4) }\n` });
             }
         } ]
     };
 };
+
+/** `root` holds plugin.json, src/index.tsx and an optional public/ folder. */
+export const definePluginConfig = options => defineConfig(options, 'plugin.json');
+
+/** `root` holds theme.json, src/index.tsx and a public/ folder for the CSS files and images that theme.json names. */
+export const defineThemeConfig = options => defineConfig(options, 'theme.json');

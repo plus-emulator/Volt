@@ -1,0 +1,16 @@
+{
+    "extends": "../../tsconfig.json",
+    "compilerOptions": {
+        "paths": {
+            "volt-plugin-sdk": ["../../packages/plugin-sdk/index.d.ts"],
+            "volt-plugin-sdk/renderer": ["../../packages/plugin-sdk/renderer.d.ts"],
+            "volt-plugin-sdk/volt": ["../../packages/plugin-sdk/volt.d.ts"],
+            "@/*": ["../../src/*"],
+            "@layout/*": ["../../src/layout/*"],
+            "pixi.js": ["../../../Volt-Renderer/node_modules/pixi.js"],
+            "@volt/renderer": ["../../../Volt-Renderer/index.ts"],
+            "@volt/*": ["../../../Volt-Renderer/packages/*/src/index.ts"]
+        }
+    },
+    "include": ["*/src", "../../src/react-app-env.d.ts"]
+}

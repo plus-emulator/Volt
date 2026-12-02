@@ -1,0 +1,98 @@
+/* The sample theme. Theme CSS is outside every layer, so these rules win over Volt CSS without !important. */
+
+.sample-toolbar {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 48px;
+    padding: 0 12px;
+    background: linear-gradient(#5a2a78, #3a1650);
+    border-top: 2px solid #c79be6;
+    font-family: Ubuntu, Arial, sans-serif;
+}
+
+.sample-toolbar__buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.sample-toolbar__button {
+    height: 32px;
+    padding: 0 12px;
+    border: 1px solid #e0c4f2;
+    border-radius: 16px;
+    background: #8d52b4;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.sample-toolbar__button:hover {
+    background: #a668cf;
+}
+
+.sample-toolbar__chat {
+    display: flex;
+    align-items: center;
+    width: 471px;
+    height: 38px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.sample-navigator {
+    width: 340px;
+    height: 420px;
+}
+
+.sample-navigator__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.sample-navigator__tabs button {
+    padding: 2px 8px;
+    border: 1px solid #7b3fa0;
+    border-radius: 10px;
+    background: #ffffff;
+    font-size: 11px;
+}
+
+.sample-navigator__tabs button.is-active {
+    background: #7b3fa0;
+    color: #ffffff;
+}
+
+.sample-navigator__rooms {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    overflow-y: auto;
+}
+
+.sample-navigator__rooms button {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 8px;
+    border: 1px solid #d6c2e4;
+    background: #ffffff;
+    font-size: 12px;
+    text-align: left;
+}
+
+.sample-navigator__users {
+    color: #7b3fa0;
+    font-weight: 700;
+}
+
+/* Public part names: every Volt window header of the VoltCard kind gets the theme colour. */
+[data-volt-part='window-header'] {
+    background: #7b3fa0;
+}
