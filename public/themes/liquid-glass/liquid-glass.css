@@ -6135,9 +6135,37 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     }
 }
 
-/* The introduction is part of the light window, with dark text. The dungeon picture starts below it. */
+/* The introduction is part of the light window, with dark text. The dungeon picture below it is a rounded picture
+   inside the window, with the free space of the other cards. */
 .volt-cursed-dragon-content .volt-cursed-dragon-scene {
-    clip-path: inset(180px 0 0);
+    clip-path: inset(184px 8px 8px round var(--lg-radius-card));
+}
+
+.volt-cursed-dragon-intro-line,
+.volt-cursed-dragon-choice-line {
+    display: none;
+}
+
+/* The question and the two name cards are white cards on the picture. */
+.volt-cursed-dragon-dragon-scene .volt-cursed-dragon-border {
+    border-color: transparent;
+    border-image: none;
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card) border-box;
+    box-shadow: 0 0 0 1px var(--lg-hairline);
+    opacity: 1;
+}
+
+.volt-cursed-dragon-choice-hint {
+    color: var(--lg-text);
+}
+
+.volt-cursed-dragon-choice.is-blue .volt-cursed-dragon-choice-name {
+    color: #237a7f;
+}
+
+.volt-cursed-dragon-choice.is-purple .volt-cursed-dragon-choice-name {
+    color: #8456a8;
 }
 
 .volt-cursed-dragon-introduction::before {
