@@ -2,8 +2,7 @@
  * Liquid glass: the interface of Volt with a light glass look.
  *
  * Speed rules of this file:
- * - Only the window frame is blurred (one blurred surface per window). Bars, menus and inner areas use solid fills.
- * - No blur on touch devices, small screens, with reduced transparency, or without backdrop-filter.
+ * - No blur. Windows, bars, menus and inner areas use solid fills, so every surface has one tone over any room.
  * - Only transform and opacity animate. One shadow per surface. No filter on large areas.
  *
  * Rules that must beat an !important rule of Volt go into the layer volt-theme-force.
@@ -46,13 +45,10 @@
     /* A selected tab: a white pill with a soft shadow and a hairline ring outside its edge, so it keeps the size of the others. */
     --lg-tab-selected-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), 0 0 0 1px var(--lg-hairline);
 
-    /* Glass with blur behind it, and the solid fill that stands in for it. */
-    --lg-glass: rgba(246, 247, 251, 0.96);
-    /* Opaque: a nearly solid fill shows sharp ghosts of what lies behind it. */
+    /* Opaque: a nearly solid fill shows sharp ghosts of what lies behind it, and a see-through window gets darker over a
+       dark room than the bars next to it. Windows and bars share this one fill. */
     --lg-glass-solid: #f4f5f9;
     --lg-window-fill: var(--lg-glass-solid);
-    --lg-blur: none;
-    /* Bars are always on screen and have no blur, so they are opaque: a see-through fill shows sharp shapes. They share the fill of the windows. */
     --lg-bar: var(--lg-glass-solid);
     --lg-bar-dark: rgba(30, 33, 42, 0.86);
 
@@ -78,30 +74,6 @@
     }
 }
 
-/* Blur only where it is cheap enough and asked for. */
-@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-    @media (hover: hover) and (pointer: fine) and (min-width: 992px) {
-        html:not([data-volt-touch='on']) {
-            --lg-blur: blur(18px) saturate(1.1);
-            --lg-window-fill: var(--lg-glass);
-        }
-    }
-}
-
-/* These selectors have the weight of the blur rule above and come later, so they win. */
-@media (prefers-reduced-transparency: reduce) {
-    html[lang],
-    html:not([lang]) {
-        --lg-blur: none;
-        --lg-window-fill: var(--lg-glass-solid);
-    }
-}
-
-html[data-lg-blur='off'] {
-    --lg-blur: none;
-    --lg-window-fill: var(--lg-glass-solid);
-}
-
 /* ------------------------------------------------------------------ */
 /* Window frame                                                        */
 /* The frame keeps the size and the inner layout of Volt. Only the     */
@@ -109,7 +81,7 @@ html[data-lg-blur='off'] {
 /* ------------------------------------------------------------------ */
 
 @layer volt-theme-force {
-    /* A filter on a parent hides the room from the blur, and a large filter costs a pass per frame. The frame has its own shadow. */
+    /* A large filter costs a pass per frame. The frame has its own shadow. */
     .draggable-window {
         filter: none !important;
     }
@@ -132,10 +104,6 @@ html[data-lg-blur='off'] {
         border-radius: 0 0 calc(var(--lg-radius-frame) - 4px) calc(var(--lg-radius-frame) - 4px) !important;
     }
 
-    [data-volt-part='window'] [data-volt-part='window'] {
-        -webkit-backdrop-filter: none !important;
-        backdrop-filter: none !important;
-    }
 }
 
 .volt-native-frame-shadow {
@@ -148,8 +116,6 @@ html[data-lg-blur='off'] {
 }
 
 [data-volt-part='window'] {
-    -webkit-backdrop-filter: var(--lg-blur);
-    backdrop-filter: var(--lg-blur);
     color: var(--lg-text);
     image-rendering: auto;
 }
