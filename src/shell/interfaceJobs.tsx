@@ -3,12 +3,14 @@ import { ErrorBoundary } from 'react-error-boundary';
 import { NavigatorJobs } from '../components/navigator/NavigatorJobs';
 import { RoomJobs } from '../components/room/RoomJobs';
 import { ToolbarJobs } from '../components/toolbar/ToolbarJobs';
+import { UserSettingsJobs } from '../components/user-settings/UserSettingsJobs';
 
 /** Work that parts do for the whole client: links, data that comes once, and events others need. It runs whatever parts the theme draws. */
 const JOBS: readonly (readonly [name: string, job: FC<{}>])[] = [
     ['toolbar', ToolbarJobs],
     ['room', RoomJobs],
-    ['navigator', NavigatorJobs]
+    ['navigator', NavigatorJobs],
+    ['user-settings', UserSettingsJobs]
 ];
 
 /** Each job has its own guard, so one failed job does not stop the client or the other jobs. */

@@ -1,28 +1,15 @@
-import {
-    AddLinkEventTracker,
-    ILinkEventTracker,
-    VoltSettingsEvent,
-    RemoveLinkEventTracker,
-    UserSettingsCameraFollowComposer,
-    UserSettingsEvent,
-    UserSettingsOnlineIndicatorComposer,
-    UserSettingsRoomInvitesComposer,
-    UserSettingsSoundComposer
-} from '@volt/renderer';
-import { FC, useEffect, useRef, useState } from 'react';
-import { DispatchMainEvent, DispatchUiEvent, GetConfigurationValue, localizeWithFallback, SendMessageComposer } from '../../api';
+import { UserSettingsCameraFollowComposer, UserSettingsOnlineIndicatorComposer, UserSettingsRoomInvitesComposer } from '@volt/renderer';
+import { FC } from 'react';
+import { DispatchMainEvent, GetConfigurationValue, localizeWithFallback, SendMessageComposer } from '../../api';
 import { HabboDropMenuView } from '../../common/dropmenu/HabboDropMenuView';
-import { useMessageEvent, useWiredTools } from '../../hooks';
+import { useWiredTools } from '../../hooks';
+import { UserSettingsSection, useUserSettingsStore } from '../../state/userSettings';
 import { useChatPreferences } from '../../hooks/useChatPreferences';
 import { AirSettingsVolumeRow } from './AirSettingsVolumeRow';
 import { CustomWordFilterSettingsView } from './CustomWordFilterSettingsView';
 import { SettingsWindow } from './SettingsWindow';
 
-type SettingsSection = 'audio' | 'chat' | 'other' | 'wordfilter';
 type VolumeAction = 'system_volume' | 'furni_volume' | 'trax_volume';
-
-const SECTIONS: SettingsSection[] = ['audio', 'chat', 'other', 'wordfilter'];
-const CLOSED: Record<SettingsSection, boolean> = { audio: false, chat: false, other: false, wordfilter: false };
 
 const clampVolume = (value: number) => Math.max(0, Math.min(100, Number(value)));
 
@@ -42,14 +29,13 @@ const DropMenu: FC<{ label: string; left: number; top: number; width: number; va
 };
 
 export const UserSettingsView: FC<{}> = () => {
-    const [open, setOpen] = useState<Record<SettingsSection, boolean>>(CLOSED);
-    const [userSettings, setUserSettings] = useState<VoltSettingsEvent>(null);
-    const [onlineIndicatorPreference, setOnlineIndicatorPreference] = useState<number>(null);
+    const open = useUserSettingsStore((state) => state.open);
+    const userSettings = useUserSettingsStore((state) => state.settings);
+    const onlineIndicatorPreference = useUserSettingsStore((state) => state.onlineIndicatorPreference);
     const { accountPreferences, updateAccountPreferences } = useWiredTools();
     const { chatPreferences, updateChatPreferences } = useChatPreferences();
-    const wasAudioOpenRef = useRef(false);
 
-    const close = (section: SettingsSection) => setOpen((previous) => ({ ...previous, [section]: false }));
+    const close = (section: UserSettingsSection) => useUserSettingsStore.getState().setOpen((previous) => ({ ...previous, [section]: false }));
 
     const processAction = (type: string, value?: boolean | number) => {
         const clone = userSettings.clone();
@@ -74,7 +60,7 @@ export const UserSettingsView: FC<{}> = () => {
                 break;
         }
 
-        setUserSettings(clone);
+        useUserSettingsStore.getState().setSettings(clone);
         DispatchMainEvent(clone);
     };
 
@@ -84,75 +70,9 @@ export const UserSettingsView: FC<{}> = () => {
     const changeVolume = (type: VolumeAction, value: number) => processAction(type, value);
 
     const saveOnlineIndicator = (value: number) => {
-        setOnlineIndicatorPreference(value);
+        useUserSettingsStore.getState().setOnlineIndicatorPreference(value);
         SendMessageComposer(new UserSettingsOnlineIndicatorComposer(value));
     };
-
-    useMessageEvent<UserSettingsEvent>(UserSettingsEvent, (event) => {
-        const parser = event.getParser();
-        const settingsEvent = new VoltSettingsEvent();
-
-        settingsEvent.volumeSystem = parser.volumeSystem;
-        settingsEvent.volumeFurni = parser.volumeFurni;
-        settingsEvent.volumeTrax = parser.volumeTrax;
-        settingsEvent.oldChat = parser.oldChat;
-        settingsEvent.roomInvites = parser.roomInvites;
-        settingsEvent.cameraFollow = parser.cameraFollow;
-        settingsEvent.flags = parser.flags;
-        settingsEvent.chatType = parser.chatType;
-        settingsEvent.wiredMenuButton = parser.wiredMenuButton;
-        settingsEvent.wiredInspectButton = parser.wiredInspectButton;
-        settingsEvent.playTestMode = parser.playTestMode;
-        settingsEvent.profileVisible = parser.profileVisible;
-
-        setUserSettings(settingsEvent);
-        setOnlineIndicatorPreference(parser.onlineIndicatorPreference);
-        DispatchMainEvent(settingsEvent);
-    });
-
-    useEffect(() => {
-        const linkTracker: ILinkEventTracker = {
-            linkReceived: (url: string) => {
-                const parts = url.split('/');
-
-                if (parts.length < 2) return;
-
-                const section = SECTIONS.find((value) => value === parts[2]);
-
-                switch (parts[1]) {
-                    case 'show':
-                        if (section) setOpen((previous) => ({ ...previous, [section]: true }));
-                        return;
-                    case 'hide':
-                        setOpen(section ? (previous) => ({ ...previous, [section]: false }) : CLOSED);
-                        return;
-                    case 'toggle':
-                        if (section) setOpen((previous) => ({ ...previous, [section]: !previous[section] }));
-                        return;
-                }
-            },
-            eventUrlPrefix: 'user-settings/'
-        };
-
-        AddLinkEventTracker(linkTracker);
-
-        return () => RemoveLinkEventTracker(linkTracker);
-    }, []);
-
-    useEffect(() => {
-        if (userSettings) DispatchUiEvent(userSettings);
-    }, [userSettings]);
-
-    // Closing the sound window (Back, hide or toggle) is its dispose: send the current volumes once.
-    useEffect(() => {
-        if (wasAudioOpenRef.current && !open.audio && userSettings) {
-            SendMessageComposer(
-                new UserSettingsSoundComposer(Math.round(userSettings.volumeSystem), Math.round(userSettings.volumeFurni), Math.round(userSettings.volumeTrax))
-            );
-        }
-
-        wasAudioOpenRef.current = open.audio;
-    }, [open.audio, userSettings]);
 
     if (!userSettings || !chatPreferences) return null;
 
