@@ -6734,6 +6734,101 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 }
 
 /* ------------------------------------------------------------------ */
+/* Furni windows                                                       */
+/* ------------------------------------------------------------------ */
+
+/* Two green buttons in the standard look; only the last one stays the yellow main action. */
+.volt-mannequin .air-skin-button:not(:last-child)::before {
+    border-color: var(--lg-hairline-strong);
+    background: var(--lg-card);
+    box-shadow: inset 0 -1px 0 rgba(28, 34, 52, 0.06);
+}
+
+.volt-mannequin .air-skin-button:not(:last-child):hover::before {
+    background: #f7f8fa;
+}
+
+.volt-mannequin .air-skin-button:not(:last-child):active::before {
+    background: var(--lg-card-sunken);
+}
+
+/* The buttons of the furni dialogs (gift, Wired link, furni label): pills like the other buttons. */
+.fnd-button,
+.fnd-button.fnd-button-thick {
+    border: 1px solid var(--lg-hairline-strong);
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card);
+    box-shadow: inset 0 -1px 0 rgba(28, 34, 52, 0.06);
+    color: var(--lg-text);
+    font-family: var(--lg-font);
+    image-rendering: auto;
+}
+
+.fnd-button:hover,
+.fnd-button.fnd-button-thick:hover {
+    border-image: none;
+    background: #f7f8fa;
+}
+
+.fnd-button:active,
+.fnd-button.fnd-button-thick:active {
+    border-image: none;
+    background: var(--lg-card-sunken);
+    translate: 0 1px;
+}
+
+.fnd-button:disabled {
+    border-image: none;
+    border-color: var(--lg-hairline);
+    background: var(--lg-card-soft);
+    color: var(--lg-text-muted);
+    translate: none;
+}
+
+.fnd-button.fnd-button-thick.fnd-button-green {
+    border-color: var(--lg-accent-edge);
+    border-image: none;
+    background: var(--lg-accent);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    color: var(--lg-text);
+}
+
+.fnd-button.fnd-button-thick.fnd-button-green:hover {
+    border-image: none;
+    background: var(--lg-accent-hover);
+}
+
+.fnd-button.fnd-button-thick.fnd-button-green:active {
+    border-image: none;
+    background: var(--lg-accent-pressed);
+}
+
+.volt-furni-gift .fnd-gift-content {
+    background: transparent;
+}
+
+.volt-furni-gift .fnd-gift-warning {
+    border-radius: var(--lg-radius-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-furni-gift .fnd-gift-warning-body {
+    border-radius: 9px;
+}
+
+/* The card picture of the standard look is drawn as a card: the sender on the left, the message on white. */
+.volt-furni-gift .fnd-gift-card {
+    border-radius: var(--lg-radius-card);
+    background: linear-gradient(90deg, var(--lg-card-sunken) 0 72px, var(--lg-card) 72px);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-furni-gift .fnd-gift-card-image {
+    visibility: hidden;
+}
+
+/* ------------------------------------------------------------------ */
 /* Touch layout: the tabs of the full-screen catalogue and navigator    */
 /* keep their touch height and become pills like on desktop.            */
 /* ------------------------------------------------------------------ */
