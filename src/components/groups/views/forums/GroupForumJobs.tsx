@@ -11,7 +11,7 @@ import { FC, useEffect } from 'react';
 import { GetConfigurationValue } from '../../../../api';
 import { useMessageEvent } from '../../../../hooks';
 import { useGroupForumUnreadStore } from '../../../../state';
-import { onForumData, onForumsList, onForumThreadUpdated, onGroupForumLink, pollGroupForumUnreadCount } from './groupForumController';
+import { onForumData, onForumsList, onForumThreadUpdated, onGroupForumLink, pollGroupForumUnreadCount, resetGroupForum } from './groupForumController';
 
 // startPollingForUnreadForumsCount: every groupforum.poll.period seconds, 300 when not configured.
 const DEFAULT_POLL_PERIOD = 300;
@@ -47,6 +47,8 @@ export const GroupForumJobs: FC<{}> = () =>
     });
 
     useMessageEvent<ForumsListMessageEvent>(ForumsListMessageEvent, (event) => onForumsList(event.getParser()));
+
+    useEffect(() => resetGroupForum, []);
 
     useEffect(() =>
     {

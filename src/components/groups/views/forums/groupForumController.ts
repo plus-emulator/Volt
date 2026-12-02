@@ -36,6 +36,7 @@ let requestedListCode = -1;
 
 const getState = () => useGroupForumWindowStore.getState();
 const setState = useGroupForumWindowStore.setState;
+const firstState = useGroupForumWindowStore.getState();
 const setUnreadForumsCount = (count: number) => useGroupForumUnreadStore.getState().setUnreadForumsCount(count);
 
 /** ForumsListData.unreadForumsCount: the listed forums with unread messages. */
@@ -161,6 +162,17 @@ const openLinkedThread = (id: number, linkedThreadId: number, messageIndex: numb
     initForum(id);
     pendingThread = { groupId: id, threadId: linkedThreadId, messageIndex };
     SendMessageComposer(new GetThreadMessageComposer(id, linkedThreadId));
+};
+
+/** Forgets everything about the forum. The forum jobs call it when they stop, so the next start of the interface begins with a closed forum and no open questions. */
+export const resetGroupForum = () =>
+{
+    requestedGroup = -1;
+    seenMessageId = 0;
+    pendingThread = null;
+    lastReadIndexByThread = new Map();
+    requestedListCode = -1;
+    setState(firstState, true);
 };
 
 // closeMainView: the window is gone, so the forum is marked read and answers for it are no longer wanted.
