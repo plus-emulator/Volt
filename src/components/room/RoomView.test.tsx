@@ -2,6 +2,7 @@ import { cleanup, render } from '@testing-library/react';
 import { FC, ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DispatchMouseEvent, DispatchWheelEvent } from '../../api';
+import { RoomJobs } from './RoomJobs';
 import { RoomView } from './RoomView';
 
 const renderer = vi.hoisted(() => ({ canvas: null as HTMLCanvasElement }));
@@ -33,10 +34,21 @@ vi.mock('framer-motion', () => ({
 }));
 
 vi.mock('./spectator/RoomSpectatorView', () => ({ RoomSpectatorView: () => null }));
+vi.mock('./widgets/room-tools/roomZoom.helpers', () => ({ applyRoomZoom: vi.fn() }));
 vi.mock('./widgets/RoomWidgetsView', () => ({ RoomWidgetsView: () => null }));
 vi.mock('./widgets/wired-fx/WiredVariableFxOverlayView', () => ({ WiredVariableFxOverlayView: () => null }));
 
 const dispatched = () => vi.mocked(DispatchMouseEvent).mock.calls.map(([event]) => event.type);
+
+// The input of the canvas is a job of the room. It runs next to the room view, as in the shell, so it also works when a theme draws the room.
+const renderRoom = (other?: ReactNode) =>
+    render(
+        <>
+            <RoomJobs />
+            <RoomView />
+            {other}
+        </>
+    );
 
 beforeEach(() => {
     renderer.canvas = document.createElement('canvas');
@@ -48,12 +60,7 @@ afterEach(() => cleanup());
 
 describe('RoomView canvas input', () => {
     it('ends a press on the room that is released over the UI (AIR WME_UP_OUTSIDE)', () => {
-        const { getByTestId } = render(
-            <>
-                <RoomView />
-                <button data-testid="toolbar" />
-            </>
-        );
+        const { getByTestId } = renderRoom(<button data-testid="toolbar" />);
         const canvas = renderer.canvas;
 
         canvas.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, clientX: 10, clientY: 10, buttons: 1 }));
@@ -64,7 +71,7 @@ describe('RoomView canvas input', () => {
     });
 
     it('forwards a release on the canvas only once', () => {
-        render(<RoomView />);
+        renderRoom();
 
         const canvas = renderer.canvas;
 
@@ -76,7 +83,7 @@ describe('RoomView canvas input', () => {
     });
 
     it('ignores releases elsewhere when the room was not pressed', () => {
-        render(<RoomView />);
+        renderRoom();
 
         document.body.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }));
 
@@ -84,7 +91,7 @@ describe('RoomView canvas input', () => {
     });
 
     it('releases the press at the last pointer position when the window loses focus', () => {
-        render(<RoomView />);
+        renderRoom();
 
         const canvas = renderer.canvas;
 
@@ -98,7 +105,7 @@ describe('RoomView canvas input', () => {
     });
 
     it('forwards double-clicks and wheel events from the canvas', () => {
-        render(<RoomView />);
+        renderRoom();
 
         const canvas = renderer.canvas;
         const wheel = new WheelEvent('wheel', { deltaY: -100, ctrlKey: true, cancelable: true });
@@ -111,7 +118,7 @@ describe('RoomView canvas input', () => {
     });
 
     it('stops listening to the window and the wheel once the room view is gone', () => {
-        const { unmount } = render(<RoomView />);
+        const { unmount } = renderRoom();
 
         const canvas = renderer.canvas;
 
