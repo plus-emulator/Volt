@@ -145,10 +145,10 @@ html[data-lg-blur='off'] {
 [data-volt-part='window'].volt-card-frame-3 > .volt-card-resize-handle::after {
     content: '';
     position: absolute;
-    right: 5px;
-    bottom: 4px;
-    width: 8px;
-    height: 8px;
+    right: 4px;
+    bottom: 3px;
+    width: 7px;
+    height: 7px;
     border-right: 2px solid rgba(28, 34, 52, 0.28);
     border-bottom: 2px solid rgba(28, 34, 52, 0.28);
     border-bottom-right-radius: 4px;
@@ -296,21 +296,22 @@ html[data-lg-blur='off'] {
 @layer volt-theme-force {
     [data-volt-part='window-tabs'] {
         gap: 2px !important;
-        padding: 3px 3px 0 !important;
+        padding: 3px 6px 4px !important;
         background: transparent !important;
     }
 
+    /* The label sits 1 px above the middle of the line box: Ubuntu has a tall ascent, so this centres the letters. */
     [data-volt-part='tab'] {
         align-items: center !important;
-        min-height: 28px !important;
-        max-height: 28px !important;
+        min-height: 26px !important;
+        max-height: 26px !important;
         min-width: 0 !important;
-        padding: 0 12px !important;
+        padding: 0 12px 1px !important;
         border-radius: var(--lg-radius-full) !important;
         background: rgba(28, 34, 52, 0.06) !important;
         background-image: none !important;
         color: var(--lg-text-muted) !important;
-        line-height: 28px !important;
+        line-height: 25px !important;
     }
 
     [data-volt-part='tab']:hover {
@@ -330,7 +331,7 @@ html[data-lg-blur='off'] {
 
     /* A tab with a measured width has no room for a wide padding once its text is bold. */
     [data-volt-part='tab'][style*='width'] {
-        padding: 0 4px !important;
+        padding: 0 4px 1px !important;
     }
 }
 
@@ -340,7 +341,8 @@ html[data-lg-blur='off'] {
 }
 
 [data-volt-part='tab'] {
-    height: 28px;
+    height: 26px;
+    flex-shrink: 1;
     border: 0;
     box-shadow: none;
     font-family: var(--lg-font);
@@ -354,7 +356,7 @@ html[data-lg-blur='off'] {
 }
 
 [data-volt-part='tab'] .volt-card-tab-item-label {
-    line-height: 28px;
+    line-height: 25px;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1801,7 +1803,7 @@ input[type='radio']:active {
     }
 
     .volt-catalog-window .volt-catalog-standard-button > .volt-catalog-buy-caption {
-        top: 3px !important;
+        top: 0 !important;
         left: 0 !important;
     }
 
@@ -1813,6 +1815,27 @@ input[type='radio']:active {
         background: var(--lg-card-sunken) !important;
         transform: scale(0.97) !important;
     }
+}
+
+/* A hovered or selected row of the page list ends before the scroll bar and keeps a gap to the card edge. */
+.volt-catalog-window .volt-catalog-navigation-item::before {
+    left: 0;
+    width: calc(100% - 3px);
+}
+
+/* "Select an item" is a prompt, not a button: a soft sunken pill. */
+.volt-catalog-window .volt-catalog-purchase-selection-prompt::before {
+    border: 0;
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card-sunken);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+/* The tab caption is an 18 px text raster placed 9 px below the top of a 30 px tab. In the 26 px pill it sits 4 px
+   below the top, so the letters are in the middle. */
+.volt-catalog-window .volt-catalog-tab-label {
+    top: 4px;
 }
 
 /* A dense solid frame: the catalog is large, and what is behind it must not tint it. */
@@ -2251,10 +2274,10 @@ input[type='radio']:active {
 .hfl-resize-handle::after {
     content: '';
     position: absolute;
-    right: 5px;
-    bottom: 4px;
-    width: 8px;
-    height: 8px;
+    right: 4px;
+    bottom: 3px;
+    width: 7px;
+    height: 7px;
     border-right: 2px solid rgba(28, 34, 52, 0.28);
     border-bottom: 2px solid rgba(28, 34, 52, 0.28);
     border-bottom-right-radius: 4px;
