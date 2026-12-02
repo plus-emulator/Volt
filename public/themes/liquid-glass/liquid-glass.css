@@ -7223,6 +7223,58 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 }
 
 /* ------------------------------------------------------------------ */
+/* Guide tool                                                          */
+/* ------------------------------------------------------------------ */
+
+/* The request card keeps a gap to the buttons under it; the window keeps its height. */
+.volt-guide-tool .volt-card-panel {
+    padding-top: 6px;
+    padding-bottom: 6px;
+    margin-bottom: 4px;
+}
+
+/* Green buttons are yellow in this theme; only the wide main button of each step stays yellow. Visit and Invite keep a gap. */
+.volt-guide-tool :is(.inline-flex, .flex.gap-1:not(.volt-card-panel)) > .air-skin-button[data-air-kind='shiny-thick-green']:not(.w-full)::before {
+    border-color: var(--lg-hairline-strong);
+    background: var(--lg-card);
+    box-shadow: inset 0 -1px 0 rgba(28, 34, 52, 0.06);
+}
+
+.volt-guide-tool :is(.inline-flex, .flex.gap-1:not(.volt-card-panel)) > .air-skin-button[data-air-kind='shiny-thick-green']:not(.w-full):hover::before {
+    background: #f7f8fa;
+}
+
+.volt-guide-tool :is(.inline-flex, .flex.gap-1:not(.volt-card-panel)) > .air-skin-button[data-air-kind='shiny-thick-green']:not(.w-full):active::before {
+    background: var(--lg-card-sunken);
+}
+
+.volt-guide-tool .inline-flex > .air-skin-button + .air-skin-button {
+    margin-left: 4px;
+}
+
+/* The forum and skill links of the helper menu are plain buttons, faded while they cannot be used. */
+.volt-guide-tool .flex.gap-2.justify-between > .air-skin-button::before {
+    border-color: var(--lg-hairline-strong);
+    background: var(--lg-card);
+    box-shadow: inset 0 -1px 0 rgba(28, 34, 52, 0.06);
+}
+
+.volt-guide-tool .flex.gap-2.justify-between > .air-skin-button.is-disabled::before {
+    border-color: var(--lg-hairline);
+    background: var(--lg-card-soft);
+}
+
+.volt-guide-tool .flex.gap-2.justify-between > .air-skin-button.is-disabled .air-skin-button__caption {
+    opacity: 0.38;
+}
+
+/* The Yes and No buttons of the feedback share their row; in the standard look No runs out of the window. */
+.volt-guide-tool .flex.gap-1 > .air-skin-button.w-full {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+/* ------------------------------------------------------------------ */
 /* Name change                                                         */
 /* ------------------------------------------------------------------ */
 
