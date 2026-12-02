@@ -13,10 +13,11 @@
     --lg-text: #20242d;
     --lg-text-soft: #3b4150;
     --lg-text-muted: #6b7280;
-    --lg-accent: #ffc83d;
-    --lg-accent-hover: #ffd25c;
-    --lg-accent-pressed: #f2b51f;
-    --lg-accent-edge: rgba(150, 100, 0, 0.28);
+    /* Yellow is only for the one main action of a window. Selections use the soft blue of Volt. */
+    --lg-accent: #ffd45e;
+    --lg-accent-hover: #ffdc7a;
+    --lg-accent-pressed: #f4c443;
+    --lg-accent-edge: rgba(150, 100, 0, 0.22);
     --lg-danger: #ef4444;
     --lg-danger-hover: #f25a5a;
     --lg-danger-pressed: #d93636;
@@ -28,10 +29,14 @@
     --lg-card-sunken: #eceef2;
     --lg-hairline: rgba(28, 34, 52, 0.12);
     --lg-hairline-strong: rgba(28, 34, 52, 0.2);
-    --lg-select-ring: 0 0 0 2px var(--lg-accent);
+    --lg-select: #63c5e9;
+    --lg-select-edge: rgba(30, 140, 190, 0.5);
+    --lg-select-soft: #e4f4fb;
+    --lg-select-hover: #f0f8fc;
+    --lg-select-ring: 0 0 0 2px var(--lg-select);
 
     /* Glass with blur behind it, and the solid fill that stands in for it. */
-    --lg-glass: rgba(246, 247, 251, 0.74);
+    --lg-glass: rgba(246, 247, 251, 0.84);
     --lg-glass-solid: rgba(244, 245, 249, 0.97);
     --lg-window-fill: var(--lg-glass-solid);
     --lg-blur: none;
@@ -231,8 +236,8 @@ html[data-lg-blur='off'] {
     }
 
     .volt-card-row:hover {
-        background: #fffbea !important;
-        border-color: rgba(200, 150, 20, 0.35) !important;
+        background: var(--lg-select-hover) !important;
+        border-color: var(--lg-select-edge) !important;
     }
 
     .volt-card-shell :where(.border, .border-muted, .border-card-grid-item-border, .border-white, .border-white\/10, .border-white\/20, .border-white\/30),
@@ -242,7 +247,7 @@ html[data-lg-blur='off'] {
 }
 
 /* ------------------------------------------------------------------ */
-/* Tabs: pill chips, the selected one yellow                           */
+/* Tabs: a segmented control. The selected tab is a white pill.        */
 /* ------------------------------------------------------------------ */
 
 @layer volt-theme-force {
@@ -263,10 +268,10 @@ html[data-lg-blur='off'] {
         padding: 0 12px !important;
         border: 0 !important;
         border-radius: var(--lg-radius-full) !important;
-        background: var(--lg-card) !important;
+        background: rgba(255, 255, 255, 0.42) !important;
         background-image: none !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
-        color: var(--lg-text-soft) !important;
+        box-shadow: inset 0 0 0 1px rgba(28, 34, 52, 0.07) !important;
+        color: var(--lg-text-muted) !important;
         font-family: var(--lg-font) !important;
         font-size: 12px !important;
         line-height: 28px !important;
@@ -275,7 +280,8 @@ html[data-lg-blur='off'] {
     }
 
     [data-volt-part='tab']:hover {
-        background: #fff8e0 !important;
+        background: rgba(255, 255, 255, 0.72) !important;
+        color: var(--lg-text-soft) !important;
     }
 
     [data-volt-part='tab']:active {
@@ -283,9 +289,10 @@ html[data-lg-blur='off'] {
     }
 
     [data-volt-part='tab']:is(.active, .is-active, .volt-card-tab-item-active, [aria-selected='true']) {
-        background: var(--lg-accent) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-accent-edge) !important;
-        color: #2a2000 !important;
+        background: var(--lg-card) !important;
+        box-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), inset 0 0 0 1px var(--lg-hairline) !important;
+        color: var(--lg-text) !important;
+        font-weight: 700 !important;
     }
 
     [data-volt-part='tab'] .volt-card-tab-item-label {
@@ -455,8 +462,8 @@ html[data-lg-blur='off'] {
 
     .volt-card-shell :is(input[type='text'], input[type='search'], input:not([type]), textarea, select):focus,
     .volt-card-shell .form-control:focus {
-        border-color: rgba(200, 150, 20, 0.7) !important;
-        outline: 2px solid rgba(255, 200, 61, 0.45) !important;
+        border-color: var(--lg-select-edge) !important;
+        outline: 2px solid rgba(99, 197, 233, 0.4) !important;
         outline-offset: 0 !important;
     }
 }
@@ -493,8 +500,8 @@ input[type='radio'],
 
 input[type='radio']:checked,
 .form-check-input[type='radio']:checked {
-    border-color: var(--lg-accent-edge);
-    background: radial-gradient(circle, #2a2000 0 3px, var(--lg-accent) 3.5px);
+    border-color: var(--lg-select-edge);
+    background: radial-gradient(circle, #ffffff 0 3px, var(--lg-select) 3.5px);
 }
 
 input[type='checkbox']:active,
@@ -543,6 +550,52 @@ input[type='radio']:active {
         display: none !important;
         width: 0 !important;
         height: 0 !important;
+    }
+}
+
+/* Volt draws its own scroll bars in many windows. They get the same slim rounded thumb. */
+@layer volt-theme-force {
+    .volt-classic-scrollbar-track {
+        background: none !important;
+    }
+
+    .volt-classic-scrollbar-thumb {
+        box-sizing: border-box !important;
+        border: 0 solid transparent !important;
+        border-width: 1px 5px !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: rgba(28, 34, 52, 0.28) padding-box !important;
+    }
+
+    .volt-classic-scrollbar-thumb:hover {
+        background: rgba(28, 34, 52, 0.42) padding-box !important;
+    }
+
+    .volt-classic-scrollbar-thumb:active {
+        background: rgba(28, 34, 52, 0.55) padding-box !important;
+    }
+
+    .volt-classic-scrollbar-thumb::before,
+    .volt-classic-scrollbar-thumb::after {
+        display: none !important;
+    }
+
+    .volt-classic-scrollbar-button {
+        border: 0 !important;
+        border-radius: 6px !important;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 6.5 5 3.5l3 3' fill='none' stroke='%236b7280' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px 10px no-repeat !important;
+    }
+
+    .volt-classic-scrollbar-button.is-down {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5 5 6.5l3-3' fill='none' stroke='%236b7280' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    }
+
+    .volt-classic-scrollbar-button:hover {
+        background-color: rgba(28, 34, 52, 0.07) !important;
+    }
+
+    .volt-classic-scrollbar-button:active {
+        background-color: rgba(28, 34, 52, 0.14) !important;
     }
 }
 
@@ -595,7 +648,7 @@ input[type='radio']:active {
     }
 
     [data-volt-part='menu'] .volt-context-menu-header:hover {
-        color: #a77a00 !important;
+        color: #1c7fa8 !important;
     }
 
     [data-volt-part='menu-item'] {
@@ -613,7 +666,7 @@ input[type='radio']:active {
     }
 
     [data-volt-part='menu-item']:hover {
-        background: #fff6d6 !important;
+        background: var(--lg-select-soft) !important;
     }
 
     [data-volt-part='menu-item']:active {
@@ -662,21 +715,55 @@ input[type='radio']:active {
 }
 
 /* ------------------------------------------------------------------ */
-/* Toolbar: a rounded bar that floats. The items keep their places.    */
-/* Bars that are always on screen have no blur: a solid light fill.    */
+/* Toolbar: two floating groups that hug their items, the toolbar on   */
+/* the left and the friend bar on the right. The items keep their      */
+/* order. Bars that are always on screen have no blur.                 */
 /* ------------------------------------------------------------------ */
 
 @layer volt-theme-force {
     [data-volt-part='toolbar'].volt-toolbar-hobba {
-        left: 4px !important;
-        bottom: 3px !important;
-        width: calc(100% - 8px) !important;
-        height: 48px !important;
         border: 0 !important;
         border-image: none !important;
-        border-radius: 16px !important;
-        background: var(--lg-top-light), var(--lg-bar) !important;
-        box-shadow: var(--lg-edge), var(--lg-shadow-bar) !important;
+        background: none !important;
+        box-shadow: none !important;
+    }
+
+    .tb-nav-clip.tb-left-dock {
+        left: 6px !important;
+        bottom: 6px !important;
+    }
+
+    .tb-nav-clip.tb-right-dock {
+        right: 6px !important;
+        bottom: 5px !important;
+    }
+
+    .tb-nav-clip:is(.tb-left-dock, .tb-right-dock)::before {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        inset: -2px -8px -2px 0;
+        border-radius: 16px;
+        background: var(--lg-top-light), var(--lg-bar);
+        box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+        pointer-events: none;
+    }
+
+    .tb-nav-clip.tb-right-dock::before {
+        inset: 0 0 0 -2px;
+    }
+
+    .tb-friendtools-line {
+        display: none !important;
+    }
+
+    /* The hotel view keeps a grey band for the full-width bar. The groups float, so the art moves down into that band. */
+    .landing-backdrop::after {
+        display: none !important;
+    }
+
+    :is(.landing-backdrop-gradient, .landing-backdrop img, .hotelview-avatar) {
+        translate: 0 38px;
     }
 
     .tb-collapse--left,
@@ -742,7 +829,7 @@ input[type='radio']:active {
     }
 
     .volt-toolbar-me-popup .tbme-item:hover {
-        background: rgba(255, 200, 61, 0.22) !important;
+        background: var(--lg-select-soft) !important;
     }
 }
 
@@ -817,31 +904,35 @@ input[type='radio']:active {
 }
 
 /* ------------------------------------------------------------------ */
-/* Purse                                                               */
+/* Purse: the dark tone of Volt as smoked glass, with the number      */
+/* colours of Volt, which are made for a dark background.              */
 /* ------------------------------------------------------------------ */
 
 :root {
-    --habbo-purse-credit: #a77a00;
-    --habbo-purse-diamond: #0c86a6;
-    --habbo-purse-ducket: #a2449e;
-    --habbo-purse-hc-text: #0d7c86;
-    --habbo-purse-divider: rgba(28, 34, 52, 0.14);
+    --lg-smoke: rgba(28, 31, 40, 0.86);
+    --lg-smoke-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+    --lg-smoke-light: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 30px);
+    --habbo-purse-divider: rgba(255, 255, 255, 0.14);
 }
 
 @layer volt-theme-force {
     [data-volt-part='purse'] .volt-purse__chrome {
         border: 0 !important;
         border-image: none !important;
-        border-radius: 16px !important;
-        background: var(--lg-top-light), var(--lg-bar) !important;
-        box-shadow: var(--lg-edge), var(--lg-shadow-bar) !important;
+        border-radius: 14px !important;
+        background: var(--lg-smoke-light), var(--lg-smoke) !important;
+        box-shadow: var(--lg-smoke-edge), var(--lg-shadow-bar) !important;
+    }
+
+    [data-volt-part='purse'] :is(.volt-purse__btn--join, .volt-purse__btn--earnings) {
+        transition: transform 120ms var(--lg-ease);
     }
 
     [data-volt-part='purse'] :is(.volt-purse__btn--join, .volt-purse__btn--earnings)::before {
-        border: 1px solid var(--lg-hairline) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
         border-image: none !important;
-        border-radius: var(--lg-radius-sm) !important;
-        background: var(--lg-card) !important;
+        border-radius: 7px !important;
+        background: rgba(255, 255, 255, 0.07) !important;
         opacity: 1 !important;
     }
 
@@ -850,7 +941,7 @@ input[type='radio']:active {
     }
 
     [data-volt-part='purse'] :is(.volt-purse__btn--join, .volt-purse__btn--earnings):hover::before {
-        background: #fff8e0 !important;
+        background: rgba(255, 255, 255, 0.14) !important;
     }
 
     [data-volt-part='purse'] :is(.volt-purse__btn--join, .volt-purse__btn--earnings):active {
@@ -861,32 +952,33 @@ input[type='radio']:active {
     [data-volt-part='purse'] :is(.volt-purse__btn--help, .volt-purse__btn--logout, .volt-purse__btn--settings) {
         border: 0 !important;
         border-image: none !important;
-        border-radius: var(--lg-radius-full) !important;
+        border-radius: 7px !important;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14) !important;
         transition: transform 120ms var(--lg-ease);
     }
 
     [data-volt-part='purse'] .volt-purse__btn--help {
-        background: var(--lg-info) !important;
+        background: #3d8fd6 !important;
     }
 
     [data-volt-part='purse'] .volt-purse__btn--help:hover {
-        background: #5592f7 !important;
+        background: #4f9de0 !important;
     }
 
     [data-volt-part='purse'] .volt-purse__btn--logout {
-        background: var(--lg-danger) !important;
+        background: #d9433f !important;
     }
 
     [data-volt-part='purse'] .volt-purse__btn--logout:hover {
-        background: var(--lg-danger-hover) !important;
+        background: #e5554f !important;
     }
 
     [data-volt-part='purse'] .volt-purse__btn--settings {
-        background: #5b6272 !important;
+        background: #4f5563 !important;
     }
 
     [data-volt-part='purse'] .volt-purse__btn--settings:hover {
-        background: #6b7282 !important;
+        background: #5f6575 !important;
     }
 
     [data-volt-part='purse'] :is(.volt-purse__btn--help, .volt-purse__btn--logout, .volt-purse__btn--settings):active {
@@ -904,16 +996,16 @@ input[type='radio']:active {
 }
 
 /* ------------------------------------------------------------------ */
-/* Right side: promotions and notices                                  */
+/* Right side: promotions and notices, smoked glass like the purse     */
 /* ------------------------------------------------------------------ */
 
 @layer volt-theme-force {
     .volt-new-feature-promo-border {
         border: 0 !important;
         border-image: none !important;
-        border-radius: 14px !important;
-        background: var(--lg-bar) !important;
-        box-shadow: var(--lg-edge), var(--lg-shadow-bar) !important;
+        border-radius: 12px !important;
+        background: var(--lg-smoke-light), var(--lg-smoke) !important;
+        box-shadow: var(--lg-smoke-edge), var(--lg-shadow-bar) !important;
     }
 }
 
@@ -922,11 +1014,6 @@ input[type='radio']:active {
     .tb-collapse--friendbar-right {
         background: none !important;
     }
-}
-
-/* The promotion text is a white text raster. On the light fill it is drawn dark; the raster is small. */
-.volt-new-feature-promo-desc canvas {
-    filter: brightness(0.15);
 }
 
 /* ------------------------------------------------------------------ */
@@ -1036,7 +1123,7 @@ input[type='radio']:active {
     }
 
     [data-volt-part='room-tools'] .room-tool-row:hover {
-        background: rgba(255, 200, 61, 0.24);
+        background: var(--lg-select-soft);
         filter: none !important;
     }
 }
@@ -1112,7 +1199,7 @@ input[type='radio']:active {
     }
 
     .volt-navigator-air__help:hover {
-        background-color: #fff8e0 !important;
+        background-color: var(--lg-select-hover) !important;
     }
 
     .volt-navigator-air__help,
@@ -1148,7 +1235,7 @@ input[type='radio']:active {
     }
 
     .volt-navigator-air__search-refresh:hover .volt-navigator-air__search-refresh-skin {
-        background: #fff8e0;
+        background: var(--lg-select-hover);
     }
 
     .volt-navigator-air__search-refresh:active {
@@ -1169,6 +1256,197 @@ input[type='radio']:active {
     .volt-navigator-air__resize {
         background: none !important;
     }
+}
+
+/* ------------------------------------------------------------------ */
+/* Catalog                                                             */
+/* The inside is one piece with the frame: white cards on the frame,   */
+/* blue selections, one yellow main action (Buy).                      */
+/* ------------------------------------------------------------------ */
+
+@layer volt-theme-force {
+    /* A dense solid frame: the catalog is large, and what is behind it must not tint it. */
+    [data-volt-part='window'].volt-catalog-window {
+        background: var(--lg-top-light), var(--lg-glass-solid) !important;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    .volt-catalog-window .volt-catalog-standard-header {
+        box-shadow: none !important;
+        clip-path: inset(0 7px round var(--lg-radius-card));
+    }
+
+    .volt-catalog-window :is(.volt-catalog-navigation-shell, .volt-catalog-grid-shell, .volt-catalog-colour-grid-shell)::before {
+        border: 1px solid var(--lg-hairline) !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-card);
+        background: var(--lg-card);
+    }
+
+    .volt-catalog-window .volt-catalog-navigation-item::before,
+    .volt-catalog-window .volt-catalog-navigation-node.is-child .volt-catalog-navigation-item::before {
+        border-radius: 8px;
+        background: var(--lg-select) !important;
+    }
+
+    .volt-catalog-window .volt-catalog-search-shell {
+        border-radius: var(--lg-radius-full);
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    }
+
+    .volt-catalog-window :is(.volt-catalog-search-shell, .volt-cfp-voucher-input) input {
+        border: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        outline: 0 !important;
+    }
+
+    .volt-catalog-window .volt-catalog-search-input {
+        left: 8px !important;
+    }
+
+    .volt-catalog-window .volt-catalog-search-helper {
+        left: 8px !important;
+    }
+
+    /* Tiles: the selected tile is white with a blue ring. */
+    .volt-catalog-window .volt-catalog-grid-density-standard .layout-grid-item:not(.is-active):hover::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        border-radius: var(--lg-radius-sm);
+        background: var(--lg-select-hover);
+        pointer-events: none;
+    }
+
+    .volt-catalog-window .volt-catalog-grid-density-standard .layout-grid-item.is-active::before {
+        border: 0 !important;
+        border-radius: var(--lg-radius-sm) !important;
+        background: var(--lg-select-soft) !important;
+        box-shadow: inset 0 0 0 2px var(--lg-select) !important;
+    }
+
+    .volt-catalog-window .layout-grid-item.is-active:not(.has-highlight) {
+        border-color: var(--lg-select) !important;
+        border-radius: var(--lg-radius-sm) !important;
+    }
+
+    .volt-catalog-window .layout-grid-item:not(.has-highlight) {
+        border-radius: var(--lg-radius-sm) !important;
+    }
+
+    .volt-catalog-window .volt-catalog-offer-preview {
+        border-radius: var(--lg-radius-card);
+    }
+
+    .volt-catalog-window .volt-catalog-air-price-display::before {
+        border: 1px solid var(--lg-hairline-strong) !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-full);
+        background: var(--lg-card);
+    }
+
+    .volt-catalog-window .volt-catalog-standard-button {
+        border: 0 !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
+        color: var(--lg-text) !important;
+        image-rendering: auto !important;
+        transition: transform 120ms var(--lg-ease);
+    }
+
+    .volt-catalog-window .volt-catalog-standard-button:hover {
+        background: var(--lg-select-hover) !important;
+    }
+
+    .volt-catalog-window .volt-catalog-standard-button:active {
+        background: var(--lg-card-sunken) !important;
+        transform: scale(0.97);
+    }
+
+    .volt-catalog-window .volt-catalog-standard-button:is(:disabled, .pointer-events-none) {
+        background: var(--lg-card-soft) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
+        color: var(--lg-text-muted) !important;
+    }
+
+    .volt-catalog-window .volt-catalog-standard-buy-button:not(:disabled, .pointer-events-none) {
+        background: var(--lg-accent) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-accent-edge) !important;
+    }
+
+    .volt-catalog-window .volt-catalog-standard-buy-button:not(:disabled, .pointer-events-none):hover {
+        background: var(--lg-accent-hover) !important;
+    }
+
+    .volt-catalog-window .volt-catalog-standard-buy-button:not(:disabled, .pointer-events-none):active {
+        background: var(--lg-accent-pressed) !important;
+    }
+
+    /* The border of 5 px held the caption in place; the caption keeps its place with a padding of the same size. */
+    .volt-catalog-window :is(.volt-catalog-standard-buy-button, .volt-catalog-standard-gift-button) {
+        padding: 0 13px !important;
+    }
+
+    .volt-catalog-window .volt-catalog-standard-button > .volt-catalog-buy-caption {
+        top: 3px;
+        left: 0;
+    }
+
+    .volt-catalog-window .volt-catalog-standard-button > :is(.volt-catalog-buy-caption, .volt-catalog-gift-caption) {
+        translate: 0 2px;
+    }
+
+    /* Front page: the voucher box is a white card. */
+    .volt-catalog-window .volt-cfp-voucher::before {
+        border: 1px solid var(--lg-hairline) !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-card);
+        background: var(--lg-card);
+    }
+
+    .volt-catalog-window .volt-cfp-voucher-input {
+        border-image: none !important;
+        border-radius: var(--lg-radius-full);
+        background: var(--lg-card);
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    }
+
+    .volt-catalog-window .volt-cfp-voucher-input input {
+        margin-left: 8px !important;
+        width: 200px !important;
+    }
+
+    .volt-catalog-window .volt-cfp-voucher-button {
+        border-image: none !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
+        transition: transform 120ms var(--lg-ease);
+    }
+
+    .volt-catalog-window .volt-cfp-voucher-button:hover {
+        background: var(--lg-select-hover) !important;
+    }
+
+    .volt-catalog-window .volt-cfp-voucher-button:active {
+        background: var(--lg-card-sunken) !important;
+        transform: scale(0.97);
+    }
+
+    .volt-catalog-window :is(.volt-cfp-item-image, .volt-cfp-item-region) {
+        border-radius: var(--lg-radius-card);
+    }
+}
+
+/* The buy caption is a white text raster. On yellow it is drawn dark; the raster is small. */
+.volt-catalog-window .volt-catalog-standard-buy-button:not(:disabled, .pointer-events-none) .volt-catalog-buy-caption canvas {
+    filter: brightness(0.15);
 }
 
 /* ------------------------------------------------------------------ */
