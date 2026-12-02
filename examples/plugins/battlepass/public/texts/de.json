@@ -46,6 +46,7 @@
     "battlepass.error.already_active": "Du hast den Goldpass schon.",
     "battlepass.error.already_reached": "Du hast diese Stufe schon erreicht.",
     "battlepass.error.last_tier": "Du hast die letzte Stufe schon erreicht.",
+    "battlepass.error.reward_failed": "Das konnte gerade nicht vergeben werden. Bitte versuche es noch einmal. Nichts wird doppelt gegeben oder genommen.",
     "battlepass.error.no_answer": "Das Hotel hat nicht geantwortet. Bitte versuche es noch einmal.",
     "battlepass.error.other": "Das hat nicht geklappt. Bitte versuche es noch einmal.",
     "battlepass.scroll.back": "Frühere Stufen",

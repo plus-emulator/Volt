@@ -46,6 +46,7 @@
     "battlepass.error.already_active": "Je hebt de goudpas al.",
     "battlepass.error.already_reached": "Je hebt dit niveau al bereikt.",
     "battlepass.error.last_tier": "Je hebt het laatste niveau al bereikt.",
+    "battlepass.error.reward_failed": "Dit kon nu niet worden gegeven. Probeer het opnieuw. Niets wordt twee keer gegeven of afgenomen.",
     "battlepass.error.no_answer": "Het hotel heeft niet geantwoord. Probeer het opnieuw.",
     "battlepass.error.other": "Dit is niet gelukt. Probeer het opnieuw.",
     "battlepass.scroll.back": "Eerdere niveaus",

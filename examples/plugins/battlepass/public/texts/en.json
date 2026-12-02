@@ -46,6 +46,7 @@
     "battlepass.error.already_active": "You already have the gold pass.",
     "battlepass.error.already_reached": "You already reached this tier.",
     "battlepass.error.last_tier": "You already reached the last tier.",
+    "battlepass.error.reward_failed": "This could not be given right now. Please try again. Nothing is given or taken twice.",
     "battlepass.error.no_answer": "The hotel did not answer. Please try again.",
     "battlepass.error.other": "This did not work. Please try again.",
     "battlepass.scroll.back": "Earlier tiers",
