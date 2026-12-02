@@ -45,7 +45,7 @@ const EntryView: FC<{ kind: string; entry: PluginStatusEntry }> = ({ kind, entry
             </Text>
         )}
         {entry.problems.map((problem) => (
-            <Text key={`${problem.time}:${problem.message}`} small variant={problem.isError ? 'danger' : 'gray'}>
+            <Text key={problem.id} small variant={problem.isError ? 'danger' : 'gray'}>
                 {`${new Date(problem.time).toLocaleTimeString()} ${problem.kind}: ${problem.message}`}
             </Text>
         ))}

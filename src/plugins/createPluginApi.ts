@@ -162,6 +162,7 @@ export const createPluginApi = (plugin: PluginInstance): VoltPluginApi => {
             if (best) links.get(best)(link);
         }
     };
+    let isLinkTrackerAdded = false;
 
     return {
         id: pluginId,
@@ -239,7 +240,8 @@ export const createPluginApi = (plugin: PluginInstance): VoltPluginApi => {
                     return INERT_HANDLE;
                 }
 
-                if (!links.size) {
+                if (!isLinkTrackerAdded) {
+                    isLinkTrackerAdded = true;
                     AddLinkEventTracker(linkTracker);
                     record(() => RemoveLinkEventTracker(linkTracker));
                 }

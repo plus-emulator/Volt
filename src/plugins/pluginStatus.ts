@@ -28,6 +28,8 @@ export interface ServerLinkStatus {
 }
 
 export interface PluginProblem {
+    /** Unique in the session, so two equal problems in the same millisecond still have their own key. */
+    id: number;
     time: number;
     /** Where it happened, for example `click`, `draw` or `timer`. */
     kind: string;
@@ -59,6 +61,8 @@ interface PluginStatusState {
 
 const KEPT_PROBLEMS = 10;
 
+let nextProblemId = 1;
+
 /** What staff see in the plugin status window. */
 export const usePluginStatus = createVoltStore<PluginStatusState>()(() => ({ plugins: {}, theme: null }));
 
@@ -74,7 +78,7 @@ const describe = (error: unknown) => (error instanceof Error ? error.message : S
 
 const withProblem = (entry: PluginStatusEntry, kind: string, error: unknown, isError: boolean): PluginStatusEntry => ({
     ...entry,
-    problems: [...entry.problems, { time: Date.now(), kind, message: describe(error), isError }].slice(-KEPT_PROBLEMS)
+    problems: [...entry.problems, { id: nextProblemId++, time: Date.now(), kind, message: describe(error), isError }].slice(-KEPT_PROBLEMS)
 });
 
 export const countPluginMessage = (id: string, direction: 'in' | 'out') =>
