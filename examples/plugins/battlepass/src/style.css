@@ -10,6 +10,8 @@
 .battlepass-purse {
     --bp-gold: var(--battlepass-gold, #e0a100);
     --bp-free: var(--battlepass-free, var(--habbo-blue, #418db0));
+    /* The fill under white tier numbers: dark enough to read them. */
+    --bp-free-strong: color-mix(in srgb, var(--bp-free) 80%, #000000);
     --bp-panel: var(--habbo-panel, #f7f7f2);
     --bp-text: var(--volt-card-text, #151515);
     --bp-muted: var(--habbo-text-muted, #666666);
@@ -382,8 +384,12 @@
     background: color-mix(in srgb, var(--bp-track) 10%, var(--bp-panel));
 }
 
-.battlepass-card[data-state="claimed"] .battlepass-reward {
+.battlepass-card[data-state="claimed"] .battlepass-reward__picture {
     opacity: 0.35;
+}
+
+.battlepass-card[data-state="claimed"] .battlepass-reward__label {
+    color: var(--bp-muted);
 }
 
 .battlepass-card__claimed {
@@ -602,7 +608,7 @@
     top: 0;
     bottom: 0;
     left: 0;
-    background: var(--bp-free);
+    background: var(--bp-free-strong);
 }
 
 .battlepass-point {
@@ -635,8 +641,8 @@
 }
 
 .battlepass-point[data-reached] > div {
-    border-color: var(--bp-free);
-    background: var(--bp-free);
+    border-color: var(--bp-free-strong);
+    background: var(--bp-free-strong);
     color: #ffffff;
 }
 
@@ -706,7 +712,7 @@
     margin: 0;
     padding: 0 8px;
     border: 1px solid color-mix(in srgb, var(--volt-card-title, #ffffff) 22%, transparent);
-    border-radius: var(--bp-radius);
+    border-radius: var(--volt-card-radius, 6px);
     background: var(--volt-hud-strip, rgba(46, 45, 41, 0.78));
     color: var(--volt-card-title, #ffffff);
     font: inherit;
