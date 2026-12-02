@@ -1,5 +1,5 @@
 import { GetConfiguration } from '@volt/renderer';
-import type { VoltPlugin } from '../../packages/plugin-sdk';
+import type { PluginManifest, VoltPlugin } from '../../packages/plugin-sdk';
 import { createPluginApi } from './createPluginApi';
 import { FreezeCheck, openFreezeCheck } from './freezeCheck';
 import {
@@ -18,25 +18,19 @@ import {
     withTimeLimit
 } from './loading';
 import { hotelReady } from './pluginParts';
-import { createPluginInstance, stopPlugin } from './pluginRuntime';
-import { addPluginProblem, setPluginStatus } from './pluginStatus';
+import { createPluginInstance, PluginInstance, reportToServer, stopPlugin } from './pluginRuntime';
+import { addPluginProblem, describeServerLink, ServerLink, ServerLinkStatus, setPluginStatus } from './pluginStatus';
 import { publicParts } from './publicParts';
+import { getServerList, listenForServerPlugins, onServerList, signalReady } from './serverLink';
 import { shareModules } from './shareModules';
 
-const API_VERSION = { major: 1, minor: 0 };
+const API_VERSION = { major: 1, minor: 1 };
 const ACTIVATE_TIME_LIMIT_MS = 3_000;
 /** A background tab draws no frames, so a start mark also goes after this time. */
 const FRAME_TIME_LIMIT_MS = 1_000;
-
-interface PluginManifest {
-    id: string;
-    name?: string;
-    version?: string;
-    api: string;
-    entry: string;
-    styles?: string[];
-    texts?: Record<string, string>;
-}
+/** Client parts that need a server part stay off when no list of server plugins comes in this time after the hotel is on screen. */
+const LIST_TIME_LIMIT_MS = 10_000;
+const LONGEST_VERSION = 32;
 
 interface LoadedPlugin {
     manifest: PluginManifest;
@@ -45,8 +39,19 @@ interface LoadedPlugin {
     entryUrl: string;
     styleUrls: string[];
     texts: Record<string, string>;
+    messages?: number;
     /** Time for the manifest and the texts. Waiting for the hotel view does not count. */
     loadMs: number;
+}
+
+/** A client part that needs its server part. It runs only while the list of server plugins has that plugin with the same `messages` number. */
+interface LinkedPart {
+    loaded: LoadedPlugin;
+    messages: number;
+    /** The current start. Null while the list does not allow a start. */
+    run: PluginInstance | null;
+    /** The start counter of the server plugin that the current start belongs to. */
+    start: number;
 }
 
 const readEnabledIds = (): string[] => {
@@ -90,12 +95,19 @@ const loadPlugin = async (id: string, deployBaseUrl: string): Promise<LoadedPlug
     if (!api || Number(api[1]) !== API_VERSION.major || Number(api[2]) > API_VERSION.minor)
         throw new Error(`it needs plugin API ${manifest.api}, and Volt has ${API_VERSION.major}.${API_VERSION.minor}`);
 
+    const { messages } = manifest;
+
+    if (messages !== undefined && !(Number.isInteger(messages) && messages >= 0 && messages <= 0x7fffffff)) throw new Error('messages must be a whole number from 0');
+
+    if (messages !== undefined && !(version.length >= 1 && version.length <= LONGEST_VERSION))
+        throw new Error(`a plugin with messages needs a version of 1 to ${LONGEST_VERSION} characters`);
+
     const textsFile = manifest.texts?.en;
     const texts = textsFile === undefined ? {} : await fetchJson(versionedUrl(folderFileUrl(textsFile, baseUrl, 'the texts file'), version), signal);
 
     if (!isTextTable(texts)) throw new Error(`the texts file ${textsFile} must be an object of strings`);
 
-    return { manifest, version, baseUrl, entryUrl, styleUrls, texts, loadMs: performance.now() - startedAt };
+    return { manifest, version, baseUrl, entryUrl, styleUrls, texts, messages, loadMs: performance.now() - startedAt };
 };
 
 const preloadModule = (url: string) => {
@@ -129,9 +141,26 @@ const entrySize = (url: string) => {
     return timing?.decodedBodySize || undefined;
 };
 
-const runPlugin = async ({ manifest, version, baseUrl, entryUrl, styleUrls, texts, loadMs }: LoadedPlugin, alone: boolean, freezeCheck: FreezeCheck) => {
+const createRun = ({ manifest, baseUrl, version, texts, messages }: LoadedPlugin) => createPluginInstance(manifest.id, baseUrl, version, texts, messages);
+
+const setServerLink = (id: string, link: ServerLink, messages: number, serverMessages?: number) =>
+    setPluginStatus(id, { server: { link, messages, serverMessages } });
+
+/** Sends the ready signal once for this start, when `activate` is done. */
+const signalWhenActive = (plugin: PluginInstance, activation: Promise<unknown>) =>
+    activation.then(
+        () => {
+            const { id, version, messages } = plugin;
+
+            if (plugin.stopped || messages === undefined) return;
+
+            plugin.cleanups.push(signalReady({ id, version, messages }, () => plugin.stopped || setServerLink(id, 'ready', messages)));
+        },
+        () => {}
+    );
+
+const runPlugin = async ({ manifest, version, entryUrl, styleUrls, loadMs }: LoadedPlugin, plugin: PluginInstance, alone: boolean, freezeCheck: FreezeCheck) => {
     const startedAt = performance.now();
-    const plugin = createPluginInstance(manifest.id, baseUrl, version, texts);
 
     freezeCheck.setMark(plugin.id, { entry: manifest.entry, alone });
     plugin.cleanups.push(addPluginStyles(plugin.id, styleUrls));
@@ -139,6 +168,7 @@ const runPlugin = async ({ manifest, version, baseUrl, entryUrl, styleUrls, text
 
     const fail = (error: unknown) => {
         addPluginProblem(plugin.id, 'start', error);
+        reportToServer(plugin, 'start', error);
         stopPlugin(plugin, 'it failed to start', error);
     };
 
@@ -155,6 +185,8 @@ const runPlugin = async ({ manifest, version, baseUrl, entryUrl, styleUrls, text
         if (typeof definition.deactivate === 'function') plugin.deactivate = () => definition.deactivate();
 
         const activation = Promise.resolve().then(() => definition.activate(createPluginApi(plugin)));
+
+        signalWhenActive(plugin, activation);
 
         setPluginStatus(plugin.id, { sizeBytes: entrySize(entryUrl) });
 
@@ -176,6 +208,45 @@ const runPlugin = async ({ manifest, version, baseUrl, entryUrl, styleUrls, text
     freezeCheck.setMark(plugin.id, null);
 };
 
+const linkedParts = new Map<string, LinkedPart>();
+let isListOverdue = false;
+
+const stopRun = (part: LinkedPart, reason: string) => {
+    const { run } = part;
+
+    part.run = null;
+
+    if (run) stopPlugin(run, reason, undefined, 'waiting');
+};
+
+/** Starts, stops or starts again a client part, so that it follows the list of server plugins. */
+const followServer = (part: LinkedPart, freezeCheck: FreezeCheck, alone = false) => {
+    const { id } = part.loaded.manifest;
+
+    // A start that stopped by itself, after errors or in its start, stays off for this session.
+    if (part.run?.stopped) return Promise.resolve();
+
+    const list = getServerList();
+    const server = list?.get(id);
+    const link: ServerLink = !list ? (isListOverdue ? 'no-list' : 'waiting') : !server ? 'missing' : server.messages !== part.messages ? 'mismatch' : 'starting';
+    const status: ServerLinkStatus = { link, messages: part.messages, serverMessages: server?.messages };
+
+    if (link !== 'starting') {
+        stopRun(part, describeServerLink(status));
+        setPluginStatus(id, { state: 'waiting', server: status });
+        return Promise.resolve();
+    }
+
+    if (part.run && part.start === server.start) return Promise.resolve();
+
+    stopRun(part, 'the server plugin started again');
+    part.start = server.start;
+    part.run = createRun(part.loaded);
+    setPluginStatus(id, { state: 'loading', server: status });
+
+    return runPlugin(part.loaded, part.run, alone, freezeCheck);
+};
+
 /** Loads the plugins named in the config. Nothing in the start of Volt waits for this. */
 export const startPlugins = async (deployBaseUrl: string) => {
     const ids = readEnabledIds();
@@ -189,11 +260,40 @@ export const startPlugins = async (deployBaseUrl: string) => {
 
     if (!ids.length) return;
 
+    listenForServerPlugins();
     ids.forEach((id) => setPluginStatus(id, { state: 'loading' }));
 
     const freezeCheck = await openFreezeCheck();
     const ready = Promise.all([shareModules(publicParts), hotelReady]);
     const suspects: LoadedPlugin[] = [];
+    let listKnown: () => void;
+    const isListKnown = new Promise<void>((resolve) => (listKnown = resolve));
+    const followAll = () => linkedParts.forEach((part) => void followServer(part, freezeCheck));
+
+    onServerList(() => {
+        listKnown();
+        followAll();
+    });
+    hotelReady.then(() =>
+        window.setTimeout(() => {
+            if (getServerList()) return;
+
+            console.warn(`[plugins] no list of server plugins came in ${LIST_TIME_LIMIT_MS / 1000} seconds`);
+            isListOverdue = true;
+            listKnown();
+            followAll();
+        }, LIST_TIME_LIMIT_MS)
+    );
+
+    const startPart = (plugin: LoadedPlugin, alone: boolean) => {
+        if (plugin.messages === undefined) return runPlugin(plugin, createRun(plugin), alone, freezeCheck);
+
+        const part: LinkedPart = { loaded: plugin, messages: plugin.messages, run: null, start: -1 };
+
+        linkedParts.set(plugin.manifest.id, part);
+
+        return followServer(part, freezeCheck, alone);
+    };
 
     await Promise.all(
         ids.map(async (id) => {
@@ -221,12 +321,16 @@ export const startPlugins = async (deployBaseUrl: string) => {
             await ready;
 
             if (state === 'suspect') suspects.push(plugin);
-            else await runPlugin(plugin, false, freezeCheck);
+            else await startPart(plugin, false);
         })
     );
 
     suspects.sort((a, b) => a.manifest.id.localeCompare(b.manifest.id));
 
-    for (const plugin of suspects) await runPlugin(plugin, true, freezeCheck);
-};
+    // A suspect starts alone. One that needs its server part first waits until Volt knows the list.
+    for (const plugin of suspects) {
+        if (plugin.messages !== undefined) await isListKnown;
 
+        await startPart(plugin, true);
+    }
+};

@@ -1,6 +1,6 @@
 import type { ComponentType, CSSProperties, FC, ReactNode } from 'react';
 
-/** The stable plugin API. Version 1.0. Everything a plugin adds through it is removed when the plugin stops. */
+/** The stable plugin API. Version 1.1. Everything a plugin adds through it is removed when the plugin stops. */
 export interface VoltPluginApi {
     /** The plugin id. Every id the plugin gives starts with it and a dot, every link with it and a slash. */
     readonly id: string;
@@ -13,6 +13,8 @@ export interface VoltPluginApi {
     readonly styles: PluginStyles;
     readonly storage: PluginStorage;
     readonly timers: PluginTimers;
+    /** Since API 1.1. */
+    readonly messages: PluginMessages;
     /** A text of the hotel or of the plugin. `%name%` in the text is replaced by `values.name`. The hotel texts win. */
     text(key: string, values?: Record<string, string | number>): string;
     /** The address of a file in the plugin folder, for example `volt.asset('img/icon.png')`. */
@@ -127,6 +129,23 @@ export interface PluginTimers {
     after(ms: number, callback: () => void): PluginTimer;
 }
 
+/**
+ * Named JSON messages between the client part and the server part of the plugin. The plugin needs `messages` in `plugin.json`.
+ * A name is the plugin id, a dot, then 1 to 64 letters, digits, dots, hyphens or underscores, for example `battlepass.claim`.
+ * The server part sends its first data when `activate` is done, so add the handlers in `activate`.
+ */
+export interface PluginMessages {
+    /** Calls `handler` with the body of each message with this name from the server part. */
+    on<T = unknown>(name: string, handler: (body: T) => void): PluginHandle;
+    /** Sends a message to the server part. Throws, and sends nothing, when the name is not the plugin's own or the JSON body is over 8 KB. */
+    send(name: string, body?: object): void;
+    /**
+     * Sends a question and gives the body of the answer. Rejects when the name is not the plugin's own, the JSON body is
+     * over 8 KB, or no answer comes in 5 seconds, for example because the server handler failed.
+     */
+    request<T = unknown>(name: string, body?: object): Promise<T>;
+}
+
 export interface PluginStore<T> {
     use(): T;
     get(): T;
@@ -144,6 +163,29 @@ export interface VoltPlugin {
 }
 
 export declare function definePlugin(plugin: VoltPlugin): VoltPlugin;
+
+/** The file `plugin.json` in the plugin folder. The folder name is the id. */
+export interface PluginManifest {
+    /** 3 to 24 lower-case letters and digits, the first one a letter. */
+    id: string;
+    name?: string;
+    /** 1 to 32 characters for a plugin with `messages`. */
+    version?: string;
+    authors?: string[];
+    /** The plugin API the plugin needs, for example `1.1`. */
+    api: string;
+    /** The built entry file. The build writes its hashed name. */
+    entry: string;
+    styles?: string[];
+    /** Text files by language, for example `{ "en": "texts/en.json" }`. */
+    texts?: Record<string, string>;
+    /**
+     * A plugin with this whole number needs its server part, the server plugin with the same id. Volt starts it only while
+     * the server plugin runs with the same `messages` number. Raise it in both parts when the messages change in a way
+     * that the other part cannot read.
+     */
+    messages?: number;
+}
 
 export interface WindowProps {
     title: string;

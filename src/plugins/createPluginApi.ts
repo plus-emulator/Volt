@@ -16,6 +16,7 @@ import type {
 import { localizeWithFallback } from '../api';
 import { addLayeredStyle, folderFileUrl, versionedUrl } from './loading';
 import { PluginDialog, removeRecord, setPluginWindowOpen, usePluginParts } from './pluginParts';
+import { createMessagesApi } from './pluginMessages';
 import { guard, PluginInstance } from './pluginRuntime';
 import { addPluginProblem } from './pluginStatus';
 
@@ -338,6 +339,7 @@ export const createPluginApi = (plugin: PluginInstance): VoltPluginApi => {
                 return { cancel };
             }
         },
+        messages: createMessagesApi(plugin, record),
         text,
         asset: (path: string) => versionedUrl(folderFileUrl(path, plugin.baseUrl, 'volt.asset()'), plugin.version),
         store: <T>(initial: T): PluginStore<T> => {

@@ -1,4 +1,5 @@
-import { addPluginProblem, setPluginStatus } from './pluginStatus';
+import { addPluginProblem, PluginState, setPluginStatus } from './pluginStatus';
+import { reportClientError } from './serverLink';
 
 /** After this many errors in one session Volt stops the plugin for the rest of the session. */
 export const MAX_PLUGIN_ERRORS = 3;
@@ -9,6 +10,8 @@ export interface PluginInstance {
     readonly baseUrl: string;
     readonly version: string;
     readonly texts: Readonly<Record<string, string>>;
+    /** The `messages` number of `plugin.json`. Only a plugin with a server part has one. */
+    readonly messages?: number;
     /** Undo steps for everything the plugin added, run in reverse order when it stops. */
     readonly cleanups: (() => void)[];
     stopped: boolean;
@@ -20,10 +23,11 @@ const plugins = new Map<string, PluginInstance>();
 
 export const getPlugin = (id: string) => plugins.get(id);
 
-export const stopPlugin = (plugin: PluginInstance, reason: string, error?: unknown) => {
+/** `state` is `waiting` when the plugin stops because its server part stopped. */
+export const stopPlugin = (plugin: PluginInstance, reason: string, error?: unknown, state: PluginState = 'stopped') => {
     if (plugin.stopped) return;
 
-    console.error(`[plugins] ${plugin.id} stopped: ${reason}`, ...(error === undefined ? [] : [error]));
+    (state === 'stopped' ? console.error : console.info)(`[plugins] ${plugin.id} stopped: ${reason}`, ...(error === undefined ? [] : [error]));
     plugin.stopped = true;
 
     try {
@@ -41,7 +45,19 @@ export const stopPlugin = (plugin: PluginInstance, reason: string, error?: unkno
         }
     }
 
-    setPluginStatus(plugin.id, { state: 'stopped' });
+    setPluginStatus(plugin.id, { state });
+};
+
+const describe = (error: unknown) => (error instanceof Error ? error.message : String(error));
+
+/** The errors of a client part with a server part also go to the emulator, where the owner sees them in `plugins info`. */
+export const reportToServer = (plugin: PluginInstance, kind: string, error: unknown) => {
+    if (plugin.messages === undefined) return;
+
+    const windowKind = /^the window (.+)$/.exec(kind);
+
+    if (windowKind) reportClientError(plugin.id, 'render', `${windowKind[1]}: ${describe(error)}`);
+    else reportClientError(plugin.id, kind === 'start' ? 'activate' : kind, describe(error));
 };
 
 /** Counts an error of a running plugin and stops the plugin at the limit. */
@@ -50,6 +66,7 @@ export const reportPluginError = (plugin: PluginInstance, kind: string, error: u
 
     console.error(`[plugins] ${plugin.id}: an error in ${kind}`, error);
     addPluginProblem(plugin.id, kind, error);
+    reportToServer(plugin, kind, error);
     plugin.errors++;
 
     if (plugin.errors >= MAX_PLUGIN_ERRORS) stopPlugin(plugin, `${MAX_PLUGIN_ERRORS} errors in this session`);
@@ -98,8 +115,14 @@ const listenForPageErrors = () => {
     });
 };
 
-export const createPluginInstance = (id: string, baseUrl: string, version: string, texts: Readonly<Record<string, string>>): PluginInstance => {
-    const plugin: PluginInstance = { id, baseUrl, version, texts, cleanups: [], stopped: false, errors: 0 };
+export const createPluginInstance = (
+    id: string,
+    baseUrl: string,
+    version: string,
+    texts: Readonly<Record<string, string>>,
+    messages: number | undefined
+): PluginInstance => {
+    const plugin: PluginInstance = { id, baseUrl, version, texts, messages, cleanups: [], stopped: false, errors: 0 };
 
     listenForPageErrors();
     plugins.set(id, plugin);

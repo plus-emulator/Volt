@@ -6,8 +6,25 @@ import { createVoltStore } from '../state/createVoltStore';
  * failed: a file did not load, so it never ran.
  * stopped: it ran, and Volt stopped it after an error.
  * safe: the player started Volt without plugins.
+ * waiting: it needs its server part, and the list of server plugins does not allow a start now. `server` says why.
  */
-export type PluginState = 'loading' | 'running' | 'stopped' | 'off' | 'failed' | 'safe';
+export type PluginState = 'loading' | 'running' | 'stopped' | 'off' | 'failed' | 'safe' | 'waiting';
+
+/**
+ * The link of a client part to its server part.
+ * waiting: no list of server plugins yet. no-list: no list came in time.
+ * missing: the server plugin is not in the list. mismatch: it has another `messages` number.
+ * starting: `activate` runs. ready: the ready signal went to the emulator.
+ */
+export type ServerLink = 'waiting' | 'no-list' | 'missing' | 'mismatch' | 'starting' | 'ready';
+
+export interface ServerLinkStatus {
+    link: ServerLink;
+    /** The `messages` number of the client part. */
+    messages: number;
+    /** The `messages` number of the server plugin, when the list has it. */
+    serverMessages?: number;
+}
 
 export interface PluginProblem {
     time: number;
@@ -25,6 +42,10 @@ export interface PluginStatusEntry {
     state: PluginState;
     loadMs?: number;
     sizeBytes?: number;
+    /** Only for a client part that needs its server part. */
+    server?: ServerLinkStatus;
+    messagesIn?: number;
+    messagesOut?: number;
     problems: readonly PluginProblem[];
 }
 
@@ -53,6 +74,14 @@ const withProblem = (entry: PluginStatusEntry, kind: string, error: unknown, isE
     problems: [...entry.problems, { time: Date.now(), kind, message: describe(error), isError }].slice(-KEPT_PROBLEMS)
 });
 
+export const countPluginMessage = (id: string, direction: 'in' | 'out') =>
+    usePluginStatus.setState((state) => {
+        const entry = state.plugins[id] ?? newEntry(id);
+        const key = direction === 'in' ? 'messagesIn' : 'messagesOut';
+
+        return { plugins: { ...state.plugins, [id]: { ...entry, [key]: (entry[key] ?? 0) + 1 } } };
+    });
+
 export const addPluginProblem = (id: string, kind: string, error: unknown, isError = true) =>
     usePluginStatus.setState((state) => ({ plugins: { ...state.plugins, [id]: withProblem(state.plugins[id] ?? newEntry(id), kind, error, isError) } }));
 
@@ -65,16 +94,30 @@ const STATE_TEXT: Record<PluginState, string> = {
     stopped: 'stopped',
     off: 'off on this device',
     failed: 'failed to load',
-    safe: 'off: started without plugins'
+    safe: 'off: started without plugins',
+    waiting: 'waits for its server part'
+};
+
+const LINK_TEXT: Record<ServerLink, string> = {
+    waiting: 'waits for the list of server plugins',
+    'no-list': 'no list of server plugins came from the emulator',
+    missing: 'the server plugin is not running',
+    mismatch: 'the server plugin has another messages number',
+    starting: 'starting',
+    ready: 'ready'
 };
 
 export const describeState = (state: PluginState) => STATE_TEXT[state];
+
+export const describeServerLink = ({ link, messages, serverMessages }: ServerLinkStatus) =>
+    `server part: ${LINK_TEXT[link]}` + (link === 'mismatch' ? ` (${serverMessages} on the server, ${messages} here)` : `, messages ${messages}`);
 
 const formatEntry = (kind: string, entry: PluginStatusEntry) =>
     [
         `${kind} ${entry.id} ${entry.version ?? '-'}: ${describeState(entry.state)}` +
             (entry.loadMs === undefined ? '' : `, loaded in ${Math.round(entry.loadMs)} ms`) +
             (entry.sizeBytes ? `, ${entry.sizeBytes} bytes` : ''),
+        ...(entry.server ? [`  ${describeServerLink(entry.server)}, ${entry.messagesIn ?? 0} messages in, ${entry.messagesOut ?? 0} out`] : []),
         ...entry.problems.map(
             (problem) => `  ${new Date(problem.time).toISOString()} ${problem.isError ? 'error' : 'warning'} (${problem.kind}): ${problem.message}`
         )
