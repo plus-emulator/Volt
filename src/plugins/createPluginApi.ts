@@ -24,6 +24,9 @@ import { addPluginProblem } from './pluginStatus';
 const STORAGE_LIMIT_BYTES = 256 * 1024;
 const PROMPT_MAX_LENGTH = 1000;
 
+/** The browser keeps local storage as UTF-16 text: two bytes for each code unit of a key or a value. */
+const storedBytes = (key: string, value: string) => (key.length + value.length) * 2;
+
 const INERT_HANDLE: PluginHandle = { remove: () => {} };
 const INERT_TIMER: PluginTimer = { cancel: () => {} };
 
@@ -290,9 +293,9 @@ export const createPluginApi = (plugin: PluginInstance): VoltPluginApi => {
                 try {
                     const used = storedKeys()
                         .filter((other) => other !== name)
-                        .reduce((total, other) => total + other.length + (localStorage.getItem(other)?.length ?? 0), 0);
+                        .reduce((total, other) => total + storedBytes(other, localStorage.getItem(other) ?? ''), 0);
 
-                    if (used + name.length + stored.length > STORAGE_LIMIT_BYTES) {
+                    if (used + storedBytes(name, stored) > STORAGE_LIMIT_BYTES) {
                         addPluginProblem(pluginId, 'storage', new Error(`storage.set("${key}") is over the limit of ${STORAGE_LIMIT_BYTES} bytes`), false);
                         return false;
                     }
