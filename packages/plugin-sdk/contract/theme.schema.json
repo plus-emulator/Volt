@@ -1,6 +1,6 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "title": "theme.json of a Volt theme (contract 1.0)",
+    "title": "theme.json of a Volt theme (contract 1.1)",
     "type": "object",
     "required": [
         "id",
