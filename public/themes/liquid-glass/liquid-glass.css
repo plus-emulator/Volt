@@ -2498,6 +2498,51 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
     top: 5px;
 }
 
+/* The list cards and rows clip what lies outside them, so the focus ring of their controls lies inside the edge. */
+@layer volt-theme-force {
+    .volt-navigator-air :is(.volt-navigator-air__category-toggle, .volt-navigator-air__row, .volt-navigator-air__room-info, .volt-navigator-air__action):focus-visible {
+        outline-offset: -2px !important;
+    }
+
+    .volt-navigator-air :is(.volt-navigator-air__category-toggle, .volt-navigator-air__row):focus-visible {
+        border-radius: 6px !important;
+    }
+
+    .volt-navigator-air .volt-navigator-air__room-info:focus-visible {
+        outline-offset: 0 !important;
+        border-radius: var(--lg-radius-full) !important;
+    }
+
+    .volt-navigator-air .volt-navigator-air__action:focus-visible {
+        outline-offset: 1px !important;
+        border-radius: var(--lg-radius-card) !important;
+    }
+}
+
+/* A closed category card has the height and the button places of an open empty one. */
+.volt-navigator-air__category.is-collapsed {
+    min-height: 32px;
+}
+
+.volt-navigator-air__category.is-collapsed :is(.volt-navigator-air__category-header, .volt-navigator-air__category-toggle) {
+    height: 30px;
+    min-height: 30px;
+}
+
+.volt-navigator-air__category.is-collapsed .volt-navigator-air__category-toggle img {
+    top: 6px;
+}
+
+.volt-navigator-air__category.is-collapsed .volt-navigator-air__category-controls {
+    right: 6px;
+}
+
+/* The main area clips, but leaves room for the ring of the action banners at its edge. */
+.volt-navigator-air__main {
+    overflow: clip;
+    overflow-clip-margin: 4px;
+}
+
 /* The help button keeps 4 px to the close button, as in the other windows of this theme. */
 .volt-navigator-air__help {
     right: 27px;
@@ -2509,8 +2554,10 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
     height: 20px;
 }
 
-/* A long text stops before the pencil button. */
+/* A long text stops before the pencil button. The field is a block, so it does not sit on a text line of the box
+   around it, and typed text stands on the line of the hint. */
 .volt-navigator-air__search-input {
+    display: block;
     padding-right: 30px;
     padding-left: 10px;
 }
@@ -2636,10 +2683,16 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
     display: none;
 }
 
+/* The bubble sits 4 px lower, so next to the first room it stays clear of the close button; the arrow keeps pointing
+   at the info icon. */
+.volt-navigator-air__room-bubble {
+    translate: 0 4px;
+}
+
 .volt-navigator-air__room-bubble::before {
     width: 10px;
     height: 10px;
-    margin-top: -5px;
+    margin-top: -9px;
     background: var(--lg-glass-solid);
     box-shadow: -1px 1px 0 rgba(28, 34, 52, 0.16);
     transform: rotate(45deg);
@@ -2736,13 +2789,15 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
     box-shadow: inset 0 0 0 2px var(--lg-select);
 }
 
-/* Keyboard focus is a ring inside the tile, so the card does not cut it. */
-.volt-room-creator-air__thumbnail:focus-visible {
-    outline: 0;
+/* Keyboard focus is one round ring inside the tile, so the card does not cut it. */
+@layer volt-theme-force {
+    .volt-room-creator-air .volt-room-creator-air__thumbnail:focus-visible {
+        outline: 0 !important;
+    }
 }
 
 .volt-room-creator-air__thumbnail:focus-visible .volt-room-creator-air__thumbnail-bg {
-    outline: 2px solid var(--lg-select-edge);
+    outline: 2px solid var(--lg-focus);
     outline-offset: -4px;
 }
 
@@ -4793,6 +4848,11 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
 .habbopages .volt-classic-scroll-area-viewport {
     border-radius: var(--lg-radius-card);
     box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+/* Only the white card shows; the beige backing of the old page frame stays out of its round corners. */
+.habbopages .habbopages__viewport {
+    background: transparent;
 }
 
 @layer volt-theme-force {
