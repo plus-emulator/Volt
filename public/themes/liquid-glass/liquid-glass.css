@@ -448,6 +448,30 @@ html[data-lg-blur='off'] {
     }
 }
 
+/* The buttons of alerts and notices. The border keeps its width, so the caption keeps its place. */
+@layer volt-theme-force {
+    .volt-native-button {
+        border-color: transparent !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) border-box !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
+        filter: none !important;
+        -webkit-text-stroke: 0 !important;
+        color: var(--lg-text) !important;
+        transition: transform 120ms var(--lg-ease) !important;
+    }
+
+    .volt-native-button:hover {
+        background: var(--lg-select-hover) border-box !important;
+    }
+
+    .volt-native-button:active {
+        background: var(--lg-card-sunken) border-box !important;
+        transform: scale(0.96) !important;
+    }
+}
+
 /* ------------------------------------------------------------------ */
 /* Fields, check boxes and radio buttons                               */
 /* ------------------------------------------------------------------ */
@@ -1705,7 +1729,7 @@ input[type='radio']:active {
         box-shadow: var(--lg-shadow-bar) !important;
     }
 
-    .volt-inventory-window .volt-inventory-filter-input {
+    .volt-inventory-window .volt-inventory-filter-search input.volt-inventory-filter-input {
         left: 7px !important;
         border: 0 !important;
         background: transparent !important;
@@ -1767,6 +1791,446 @@ input[type='radio']:active {
     .volt-inventory-window .volt-inventory-thumb > .bg-red-700 {
         border-radius: 6px !important;
     }
+}
+
+/* ------------------------------------------------------------------ */
+/* Friends list                                                        */
+/* The blue pixel frame becomes the glass frame; the inner parts are   */
+/* light panels.                                                       */
+/* ------------------------------------------------------------------ */
+
+:root {
+    --lg-chevron-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 6.5 5 3.5l3 3' fill='none' stroke='%236b7280' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+@layer volt-theme-force {
+    [data-volt-part='window'].habbo-friend-list {
+        border-radius: var(--lg-radius-frame) !important;
+    }
+
+    .habbo-friend-list::before,
+    .habbo-friend-list::after,
+    .hfl-titlebar::before {
+        display: none !important;
+    }
+
+    .hfl-titlebar::after {
+        background: var(--lg-hairline) !important;
+    }
+
+    .hfl-title {
+        background: transparent !important;
+    }
+
+    .hfl-category {
+        background: var(--lg-card-soft) !important;
+        box-shadow: inset 0 -1px 0 var(--lg-hairline) !important;
+    }
+
+    .hfl-category:hover,
+    .hfl-request-strip:hover,
+    .hfl-search-strip:hover {
+        background: var(--lg-select-soft) !important;
+    }
+
+    .hfl-category:hover .hfl-category-current,
+    .hfl-search-strip,
+    .hfl-request-strip,
+    :is(.hfl-search-strip, .hfl-request-strip):hover {
+        color: var(--lg-text) !important;
+    }
+
+    .hfl-search-strip,
+    .hfl-request-strip {
+        background: var(--lg-card-sunken) !important;
+        box-shadow: inset 0 1px 0 var(--lg-hairline), inset 0 -1px 0 var(--lg-hairline) !important;
+    }
+
+    /* The white arrow rasters of the strips are drawn dark on the light strips; they are 9 px. */
+    .hfl-category:hover .hfl-category-current::after,
+    :is(.hfl-search-strip, .hfl-request-strip)::after {
+        filter: brightness(0) !important;
+    }
+
+    .hfl-section-header,
+    .hfl-friend,
+    .hfl-request {
+        background: var(--lg-card-soft) !important;
+    }
+
+    .hfl-section-header.alternate,
+    .hfl-friend.alternate,
+    .hfl-request:nth-child(even) {
+        background: var(--lg-card) !important;
+    }
+
+    .hfl-friend:hover {
+        background: var(--lg-select-hover) !important;
+    }
+
+    .hfl-friend.selected {
+        background: var(--lg-select-soft) !important;
+    }
+
+    .search-mode .hfl-content,
+    .hfl-search-results {
+        background: var(--lg-card-soft) !important;
+    }
+
+    .hfl-search-heading,
+    .hfl-search-result {
+        background: var(--lg-card-sunken) !important;
+    }
+
+    .hfl-search-heading.alternate,
+    .hfl-search-result.alternate {
+        background: var(--lg-card) !important;
+    }
+
+    /* Footer and button skins are drawn with pixel images; they become a light card and white pills. */
+    .hfl-native-border-skin,
+    .hfl-native-button-skin {
+        display: none !important;
+    }
+
+    .hfl-footer-border,
+    .hfl-search-form,
+    .hfl-request-footer {
+        border-radius: var(--lg-radius-sm) !important;
+        background: var(--lg-card-soft) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
+    }
+
+    .hfl-footer-button,
+    .hfl-search-form button,
+    .hfl-request-footer button {
+        border-radius: 8px !important;
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
+        transition: transform 120ms var(--lg-ease) !important;
+    }
+
+    .hfl-footer-button:hover:not(:disabled),
+    .hfl-search-form button:hover,
+    .hfl-request-footer button:hover {
+        background: var(--lg-select-hover) !important;
+    }
+
+    .hfl-footer-button:active:not(:disabled),
+    .hfl-search-form button:active,
+    .hfl-request-footer button:active {
+        background: var(--lg-card-sunken) !important;
+        transform: scale(0.95) !important;
+    }
+
+    .hfl-footer-button:disabled {
+        opacity: 0.5 !important;
+    }
+
+    .hfl-footer-search input,
+    .hfl-search-form input {
+        border: 1px solid var(--lg-hairline-strong) !important;
+        border-radius: 8px !important;
+    }
+
+    .hfl-info-text {
+        color: var(--lg-text-soft) !important;
+    }
+
+    .hfl-edit-categories {
+        border: 0 !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
+    }
+
+    .hfl-edit-categories-icon {
+        top: 5px !important;
+        left: 6px !important;
+    }
+
+    .hfl-edit-categories > span {
+        top: 4px !important;
+        left: 22px !important;
+    }
+
+    .hfl-resize-handle {
+        background: none !important;
+    }
+
+    .hfl-resize-handle::after {
+        content: '' !important;
+        position: absolute !important;
+        right: 5px !important;
+        bottom: 4px !important;
+        width: 8px !important;
+        height: 8px !important;
+        border-right: 2px solid rgba(28, 34, 52, 0.28) !important;
+        border-bottom: 2px solid rgba(28, 34, 52, 0.28) !important;
+        border-bottom-right-radius: 4px !important;
+    }
+
+    /* The scroll bar drawn by the list. */
+    .hfl-native-scroll-track {
+        background: none !important;
+    }
+
+    .hfl-native-scroll-thumb svg {
+        display: none !important;
+    }
+
+    .hfl-native-scroll-thumb {
+        box-sizing: border-box !important;
+        border: 0 solid transparent !important;
+        border-width: 1px 5px !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: rgba(28, 34, 52, 0.28) padding-box !important;
+    }
+
+    .hfl-native-scroll-up,
+    .hfl-native-scroll-up:is(:active, :disabled) {
+        background: var(--lg-chevron-up) center / 10px 10px no-repeat !important;
+    }
+
+    .hfl-native-scroll-down,
+    .hfl-native-scroll-down:is(:active, :disabled) {
+        background: var(--lg-chevron-down) center / 10px 10px no-repeat !important;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Mod tools and other windows built from the native layout            */
+/* ------------------------------------------------------------------ */
+
+@layer volt-theme-force {
+    [data-volt-part='window'].native-frame {
+        border-radius: var(--lg-radius-frame) !important;
+    }
+
+    .native-frame__chrome {
+        display: none !important;
+    }
+
+    /* The sub windows of the mod tools draw their frame, header, close button and buttons into small canvases.
+       Those canvases are hidden and drawn with CSS. Tabs, check boxes and list rows keep their canvases, because
+       their state is only drawn there. */
+    .native0-frame {
+        border-radius: var(--lg-radius-frame) !important;
+        background: var(--lg-top-light), var(--lg-glass-solid) !important;
+        box-shadow: var(--lg-edge), var(--lg-shadow-window) !important;
+        filter: none !important;
+    }
+
+    .native0-frame > canvas.native-skin,
+    .native0-header > canvas.native-skin,
+    .native0-close > canvas.native-skin,
+    .native0-button > canvas.native-skin,
+    .native0-header__caption-bg {
+        opacity: 0 !important;
+    }
+
+    .native0-header__caption .native0-text__line {
+        color: var(--lg-text) !important;
+        text-shadow: none !important;
+    }
+
+    .native0-close {
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-danger) !important;
+    }
+
+    .native0-close:hover {
+        background: var(--lg-danger-hover) !important;
+    }
+
+    .native0-close:active {
+        background: var(--lg-danger-pressed) !important;
+    }
+
+    .native0-close::before,
+    .native0-close::after {
+        content: '' !important;
+        position: absolute !important;
+        inset: 0 !important;
+        width: 8px !important;
+        height: 2px !important;
+        margin: auto !important;
+        border-radius: 2px !important;
+        background: #ffffff !important;
+        transform: rotate(45deg) !important;
+    }
+
+    .native0-close::after {
+        transform: rotate(-45deg) !important;
+    }
+
+    .native0-button {
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
+    }
+
+    .native0-button:hover {
+        background: var(--lg-select-hover) !important;
+    }
+
+    .native0-button:active {
+        background: var(--lg-card-sunken) !important;
+    }
+
+    .native0-button[data-native-enabled='false'] {
+        background: var(--lg-card-soft) !important;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Settings windows: light glass with dark text                        */
+/* ------------------------------------------------------------------ */
+
+@layer volt-theme-force {
+    [data-volt-part='window'].us-window {
+        border-radius: var(--lg-radius-frame) !important;
+    }
+
+    .us-chrome {
+        display: none !important;
+    }
+
+    .us-window,
+    .us-title,
+    .us-text,
+    .us-check-row,
+    .air-settings-volume-row,
+    .air-settings-volume-row__label {
+        color: var(--lg-text) !important;
+    }
+
+    .us-line {
+        background: var(--lg-hairline) !important;
+    }
+
+    .us-button {
+        border: 0 !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
+        color: var(--lg-text) !important;
+        transition: transform 120ms var(--lg-ease) !important;
+    }
+
+    .us-button:hover {
+        background: var(--lg-select-hover) !important;
+    }
+
+    .us-button:active {
+        background: var(--lg-card-sunken) !important;
+        transform: scale(0.96) !important;
+    }
+
+    .us-button:disabled {
+        background: var(--lg-card-soft) !important;
+        color: var(--lg-text-muted) !important;
+    }
+
+    .us-window input.us-check {
+        border: 1px solid var(--lg-hairline-strong) !important;
+        border-radius: 5px !important;
+        background: var(--lg-card) !important;
+    }
+
+    .us-window input.us-check:checked {
+        border-color: rgba(20, 110, 50, 0.4) !important;
+        background: var(--lg-on) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.6-5' fill='none' stroke='%23fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 11px 11px no-repeat !important;
+    }
+
+    .us-filter-input-box,
+    .us-filter-list-box {
+        border: 1px solid var(--lg-hairline-strong) !important;
+        border-image: none !important;
+        border-radius: 8px !important;
+        background: var(--lg-card) !important;
+    }
+}
+
+/* The white speaker and the white scale of the volume rows are small rasters. On the light glass they are drawn dark. */
+.air-settings-volume-row:not(.is-muted) .air-settings-volume-row__speaker--off,
+.air-settings-volume-row.is-muted .air-settings-volume-row__speaker--on,
+.air-settings-volume-row__slider::before {
+    filter: brightness(0.3);
+}
+
+/* ------------------------------------------------------------------ */
+/* Help                                                                */
+/* ------------------------------------------------------------------ */
+
+@layer volt-theme-force {
+    .volt-help .help-action::before {
+        border: 0 !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-accent) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-accent-edge) !important;
+        filter: none !important;
+    }
+
+    .volt-help .help-action:hover::before {
+        background: var(--lg-accent-hover) !important;
+    }
+
+    .volt-help .help-action:active::before {
+        background: var(--lg-accent-pressed) !important;
+    }
+
+    /* The choices of the first page are plain actions. */
+    .volt-help .help-action--thick::before {
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
+    }
+
+    .volt-help .help-action--thick:hover::before {
+        background: var(--lg-select-hover) !important;
+    }
+
+    .volt-help .help-action--thick:active::before {
+        background: var(--lg-card-sunken) !important;
+    }
+
+    .volt-help .help-action--red::before,
+    .volt-help .help-action--red:hover::before {
+        background: var(--lg-danger) !important;
+        box-shadow: inset 0 0 0 1px rgba(120, 0, 0, 0.2) !important;
+    }
+
+    .volt-help .help-action--gray::before,
+    .volt-help .help-action--gray:hover::before {
+        background: #8a909c !important;
+        box-shadow: none !important;
+    }
+
+    .volt-help .help-action:disabled::before {
+        background: var(--lg-card-soft) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
+    }
+
+    .volt-help .help-action {
+        transition: transform 120ms var(--lg-ease) !important;
+    }
+
+    .volt-help .help-action:active {
+        transform: scale(0.98) !important;
+    }
+}
+
+/* Help captions are white text on black, laid over the button with the blend mode screen.
+   Inverted and laid over with multiply, they are dark text on the yellow and white pills. The rasters are small. */
+.volt-help .help-action:not(.help-action--red, .help-action--gray) [data-native-text] {
+    mix-blend-mode: multiply !important;
+}
+
+.volt-help .help-action:not(.help-action--red, .help-action--gray) [data-native-text] canvas {
+    filter: invert(1);
 }
 
 /* ------------------------------------------------------------------ */
