@@ -660,6 +660,13 @@
         border-radius: var(--lg-radius-full) !important;
     }
 
+    /* Tabs stand close together and often in a clipped row, so their ring lies inside the pill. ":focus" gives the rule
+       the weight of the ring rule above. */
+    :is([data-volt-part='tab'], [role='tab']):focus-visible:focus {
+        border-radius: var(--lg-radius-full) !important;
+        outline-offset: -2px !important;
+    }
+
     :is(a, [class*='link']):focus-visible {
         border-radius: 6px !important;
     }
