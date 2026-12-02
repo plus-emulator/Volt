@@ -1,9 +1,9 @@
-import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@volt/renderer';
-import { useEffect, useEffectEvent, useState } from 'react';
+import { useState } from 'react';
 import { CreateLinkEvent, GetConfigurationValue, GetGroupInformation, GetSessionDataManager, GetUserProfile } from '../../api';
 import { buySnowWarTokens, SnowWarEngineState, SnowWarHookState } from '../../api/snowwar';
 import { lazyWindow } from '../../common/lazyWindow';
 import { useNotificationActions, useSnowWar } from '../../hooks';
+import { useGameCenterWindowStore } from '../../state/gameCenterWindowStore';
 
 const LazySnowWarGamesMainView = lazyWindow(
     () => import('./views/snowwar/SnowWarGamesMainView').then((module) => ({ default: module.SnowWarGamesMainView })),
@@ -21,50 +21,13 @@ const LazySnowWarLeaderboardView = lazyWindow(
 export const GameCenterView = () =>
 {
     const snowWar: SnowWarHookState = useSnowWar();
-    const { state, account, blockLength, lobby, loading, results, leaderboard, refreshStatus, requestTokenOffers, play, leaveLobby, requestLeaderboard, closeLeaderboard } = snowWar;
+    const { state, account, blockLength, lobby, loading, results, leaderboard, play, leaveLobby, requestLeaderboard, closeLeaderboard } = snowWar;
     const { showConfirm } = useNotificationActions();
-    const [ mainVisible, setMainVisible ] = useState(false);
+    const mainVisible = useGameCenterWindowStore(store => store.isMainVisible);
+    const setMainVisible = useGameCenterWindowStore(store => store.setIsMainVisible);
     const [ leaderboardVisible, setLeaderboardVisible ] = useState(false);
     const lobbyVisible = !!lobby && !loading && !results;
     const inGame = state !== SnowWarEngineState.INACTIVE || !!loading || !!results;
-    const [ phase, setPhase ] = useState({ lobbyVisible, inGame });
-
-    // createLobby opens the window on the lobby; gameStarted / gameOver close it (adjusted while rendering).
-    if(phase.lobbyVisible !== lobbyVisible || phase.inGame !== inGame)
-    {
-        setPhase({ lobbyVisible, inGame });
-
-        if(inGame && !phase.inGame) setMainVisible(false);
-        else if(lobbyVisible && !phase.lobbyVisible) setMainVisible(true);
-    }
-
-    // toggleVisibility; opening checks the directory and the account's games
-    // (Game2CheckGameDirectoryStatus + Game2GetAccountGameStatus) and fetches the token offers.
-    const toggleMain = useEffectEvent(() =>
-    {
-        if(!mainVisible)
-        {
-            refreshStatus();
-            requestTokenOffers();
-        }
-
-        setMainVisible(!mainVisible);
-    });
-
-    useEffect(() =>
-    {
-        const linkTracker: ILinkEventTracker = {
-            linkReceived: (url: string) =>
-            {
-                if(url.split('/')[1] === 'toggle') toggleMain();
-            },
-            eventUrlPrefix: 'games/'
-        };
-
-        AddLinkEventTracker(linkTracker);
-
-        return () => RemoveLinkEventTracker(linkTracker);
-    }, []);
 
     const closeMain = () =>
     {

@@ -2,6 +2,7 @@ export * from './buildersClubStore';
 export * from './cameraWindowStore';
 export * from './createVoltStore';
 export * from './friendsWindows';
+export * from './gameCenterWindowStore';
 export * from './groupForumUnreadStore';
 export * from './groupForumWindowStore';
 export * from './groupsWindowStore';

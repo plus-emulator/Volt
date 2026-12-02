@@ -3,6 +3,7 @@ import { ErrorBoundary } from 'react-error-boundary';
 import { CameraWidgetJobs } from '../components/camera/CameraWidgetJobs';
 import { CatalogJobs } from '../components/catalog/CatalogJobs';
 import { FriendsJobs } from '../components/friends/FriendsJobs';
+import { GameCenterJobs } from '../components/game-center/GameCenterJobs';
 import { GroupsJobs } from '../components/groups/GroupsJobs';
 import { GroupForumJobs } from '../components/groups/views/forums/GroupForumJobs';
 import { GuideToolJobs } from '../components/guide-tool/GuideToolJobs';
@@ -40,6 +41,7 @@ const JOBS: readonly (readonly [name: string, job: FC<{}>])[] = [
     ['camera', CameraWidgetJobs],
     ['help', HelpJobs],
     ['guide-tool', GuideToolJobs],
+    ['game-center', GameCenterJobs],
     ['trax-editor', TraxEditorJobs]
 ];
 
