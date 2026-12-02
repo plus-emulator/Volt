@@ -13,6 +13,7 @@ import {
 } from '@volt/renderer';
 import type { AvatarClicked, ChatReceived, FurniTarget, MenuName, MenuTargets, PluginHookValues } from '../../packages/plugin-sdk';
 import { AvatarInfoFurni, AvatarInfoPet, AvatarInfoRentableBot, AvatarInfoUser, ChatMessageTypeEnum, GetRoomSession } from '../api';
+import { getPlainNotificationText } from '../components/notification-center/views/native/getPlainNotificationText';
 import { PLUGIN_STATUS_LINK } from './pluginParts';
 import { defineEventSource, emitPluginEvent, hasHooks, runHooks } from './pluginHooks';
 import { guard, PluginInstance } from './pluginRuntime';
@@ -51,8 +52,18 @@ const furniTarget = (id: number, category: number, name: string, ownerId: number
 
 export type MenuInfo = AvatarInfoUser | AvatarInfoPet | AvatarInfoRentableBot | AvatarInfoFurni | 'me';
 
-/** The menu and the plain data a plugin gets for an object that Volt shows a menu for. */
-export const describeMenu = (info: unknown): { [M in MenuName]: { menu: M; target: MenuTargets[M] } }[MenuName] | null => {
+type DescribedMenu = { [M in MenuName]: { menu: M; target: MenuTargets[M] } }[MenuName];
+
+/** The menu and the plain data a plugin gets for an object that Volt shows a menu for. Every plugin gets the same target, so it is frozen. */
+export const describeMenu = (info: unknown): DescribedMenu | null => {
+    const menu = readMenu(info);
+
+    if (menu) Object.freeze(menu.target);
+
+    return menu;
+};
+
+const readMenu = (info: unknown): DescribedMenu | null => {
     if (info === 'me') {
         const session = GetSessionDataManager();
 
@@ -109,7 +120,8 @@ export const beforeChatSend = (text: string, chatType: number, recipient: string
 };
 
 /**
- * Runs the `notification.show` hooks, then `show` with the texts. A text that a hook changed is plain text.
+ * Runs the `notification.show` hooks, then `show` with the texts. A hook reads and writes plain text.
+ * A message with markup of the hotel goes to the hooks as it came, and a message that no hook changed is shown as it came.
  * Notices of the plugin system itself skip the hooks, so a plugin cannot hide them.
  */
 export const beforeNotification = (
@@ -124,20 +136,14 @@ export const beforeNotification = (
         return;
     }
 
+    const read = getPlainNotificationText(message ?? '').text ?? message ?? '';
+
     runHooks(
         'notification.show',
-        { kind, message: message ?? '', title: title ?? '' },
-        (answer, value) => {
-            const nextMessage = changedText(answer, 'message', value.message);
-            const nextTitle = changedText(answer, 'title', value.title);
-
-            return {
-                ...value,
-                message: nextMessage === value.message ? nextMessage : escapeHtml(nextMessage),
-                title: nextTitle === value.title ? nextTitle : escapeHtml(nextTitle)
-            };
-        },
-        (value) => value && show(value.message, value.title)
+        { kind, message: read, title: title ?? '' },
+        (answer, value) => ({ ...value, message: changedText(answer, 'message', value.message), title: changedText(answer, 'title', value.title) }),
+        // Volt draws the message as markup and the title as plain text.
+        (value) => value && show(value.message === read ? message : escapeHtml(value.message), value.title)
     );
 };
 

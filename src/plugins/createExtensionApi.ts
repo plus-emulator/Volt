@@ -1,5 +1,5 @@
 import { GetConfiguration, GetLocalizationManager, GetRoomEngine, GetSessionDataManager, GetSoundManager } from '@volt/renderer';
-import { ComponentType, useCallback, useSyncExternalStore } from 'react';
+import { ComponentType, useCallback, useMemo, useSyncExternalStore } from 'react';
 import { useStore } from 'zustand';
 import type {
     MenuEntry,
@@ -20,7 +20,7 @@ import type {
     StateValue,
     VoltPluginApi
 } from '../../packages/plugin-sdk';
-import { LocalizeBadgeName, PlaySound } from '../api';
+import { LocalizeBadgeName, localizeWithFallback, PlaySound } from '../api';
 import { LocalizeBadgeDescription } from '../api/utils/LocalizeBadgeDescription';
 import { folderFileUrl, versionedUrl } from './loading';
 import { addChatCommand, COMMAND_RULE, escapeHtml, installLinkHooks, isOwnCommand } from './pluginExtensions';
@@ -49,6 +49,7 @@ const SCREEN_PLACES: readonly ScreenPlace[] = ['purse', 'room', 'hotel-view'];
 const HOOK_NAMES = ['chat.send', 'link.open', 'menu.open', 'notification.show'];
 const SOUND_NAME = /^[A-Za-z0-9_.-]{1,64}$/;
 const LONGEST_NOTIFICATION = 1000;
+const NOT_SAVED = Symbol('not saved');
 
 const checkFunction = (value: unknown, name: string) => {
     if (typeof value !== 'function') throw new TypeError(`${name} needs a function`);
@@ -227,10 +228,14 @@ export const createExtensionApi = ({ plugin, record, ownId, text, storage }: Plu
                 },
                 [key]
             );
-            // The saved JSON text is the snapshot, so an unchanged value never draws again.
-            const stored = useSyncExternalStore(subscribe, () => JSON.stringify(storage.get(name, null)));
+            // The saved JSON text is the snapshot, so an unchanged value never draws again. No JSON text is empty, so that stands for "nothing saved".
+            const stored = useSyncExternalStore(subscribe, () => {
+                const saved = storage.get<unknown>(name, NOT_SAVED);
 
-            return stored === 'null' ? fallback : (JSON.parse(stored) as T);
+                return saved === NOT_SAVED ? '' : JSON.stringify(saved);
+            });
+
+            return useMemo(() => (stored === '' ? fallback : (JSON.parse(stored) as T)), [stored, fallback]);
         }
     };
 
@@ -251,27 +256,27 @@ export const createExtensionApi = ({ plugin, record, ownId, text, storage }: Plu
         }
     };
 
-    const notificationText = (value: unknown, name: string, isOptional = false) => {
-        const checked = checkText(value, name, isOptional);
-
-        return checked === undefined ? null : escapeHtml(checked.slice(0, LONGEST_NOTIFICATION));
-    };
+    const notificationText = (value: unknown, name: string, isOptional = false) => checkText(value, name, isOptional)?.slice(0, LONGEST_NOTIFICATION) ?? null;
+    /** Volt draws a message as markup, so the text of a plugin is escaped. A title and a link label are drawn as plain text. */
+    const messageText = (value: unknown, name: string) => escapeHtml(notificationText(value, name));
 
     const notifications: PluginNotifications = {
         bubble: (options) => {
-            const message = notificationText(options?.message, 'notifications.bubble(): message');
+            const message = messageText(options?.message, 'notifications.bubble(): message');
             const image = checkText(options.image, 'notifications.bubble(): image', true) ?? null;
             const link = checkText(options.link, 'notifications.bubble(): link', true) ?? null;
 
             if (!plugin.stopped) notificationActions?.bubble(message, image, link);
         },
         alert: (options) => {
-            const message = notificationText(options?.message, 'notifications.alert(): message');
+            const message = messageText(options?.message, 'notifications.alert(): message');
             const title = notificationText(options.title, 'notifications.alert(): title', true);
             const link = checkText(options.link, 'notifications.alert(): link', true) ?? null;
-            const linkText = notificationText(options.linkText, 'notifications.alert(): linkText', true);
+            // An alert opens a link of Volt only with this prefix, and draws the button of a link only with a label.
+            const alertLink = !link || /^(event:|https?:\/\/)/i.test(link) ? link : `event:${link}`;
+            const linkText = notificationText(options.linkText, 'notifications.alert(): linkText', true) ?? (link ? localizeWithFallback('generic.ok', 'OK') : null);
 
-            if (!plugin.stopped) notificationActions?.alert(message, title, link, linkText);
+            if (!plugin.stopped) notificationActions?.alert(message, title, alertLink, linkText);
         }
     };
 

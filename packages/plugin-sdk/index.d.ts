@@ -260,8 +260,8 @@ export interface PluginRoomTools {
 }
 
 /**
- * Chat commands that only need the client. The command is `:` and the plugin id, or `:` and the plugin id with a hyphen
- * and a word, for example `:battlepass` or `:battlepass-top`. So a command of Volt or of the emulator is never taken over.
+ * Chat commands that only need the client. The command is `:`, the plugin id, a hyphen and a word of 1 to 24 lower-case
+ * letters or digits, for example `:battlepass-top`. So a command of Volt or of the emulator is never taken over.
  */
 export interface PluginChat {
     /** `args` are the words after the command. The text does not go to the room. */

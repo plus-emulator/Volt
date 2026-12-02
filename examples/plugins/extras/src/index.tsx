@@ -83,7 +83,7 @@ export default definePlugin({
         });
         volt.chat.registerCommand(':extras-alert', (args) => {
             log('command :extras-alert');
-            volt.notifications.alert({ title: volt.text('extras.title'), message: args.join(' ') || '<b>This is plain text.</b>' });
+            volt.notifications.alert({ title: volt.text('extras.title'), message: args.join(' ') || '<b>This is plain text.</b>', link: 'help/show', linkText: 'Help & more' });
         });
 
         volt.settings.addTab({

@@ -14,6 +14,16 @@ import {
 } from '../hooks';
 import { pluginState, setNotificationActions } from './pluginState';
 
+/** Plugins share these values, so no plugin may change what another one reads. */
+const frozen = <T,>(value: T): T => {
+    if (value && typeof value === 'object' && !Object.isFrozen(value)) {
+        Object.values(value).forEach(frozen);
+        Object.freeze(value);
+    }
+
+    return value;
+};
+
 const usePlayer = (): PlayerState | null => {
     const user = useUserDataSnapshot();
     const { userInfo } = useSessionInfo();
@@ -21,7 +31,7 @@ const usePlayer = (): PlayerState | null => {
     return useMemo(
         () =>
             user?.userId > 0
-                ? { userId: user.userId, name: user.userName, figure: user.figure, gender: user.gender, motto: userInfo?.motto ?? '', clubLevel: user.clubLevel }
+                ? frozen({ userId: user.userId, name: user.userName, figure: user.figure, gender: user.gender, motto: userInfo?.motto ?? '', clubLevel: user.clubLevel })
                 : null,
         [user, userInfo]
     );
@@ -30,7 +40,7 @@ const usePlayer = (): PlayerState | null => {
 const usePermissionKeys = () => {
     const permissions = useUserPermissions();
 
-    return useMemo(() => [...(permissions?.entries() ?? [])].filter(([, value]) => value === 1).map(([key]) => key).sort(), [permissions]);
+    return useMemo(() => frozen([...(permissions?.entries() ?? [])].filter(([, value]) => value === 1).map(([key]) => key).sort()), [permissions]);
 };
 
 const useRoomState = (): RoomState | null => {
@@ -46,14 +56,14 @@ const useRoomState = (): RoomState | null => {
 
         const known = data?.roomId === roomId;
 
-        return { roomId, name: known ? data.roomName : '', ownerId: known ? data.ownerId : 0, ownerName: known ? data.ownerName : '', isOwner, controllerLevel };
+        return frozen({ roomId, name: known ? data.roomName : '', ownerId: known ? data.ownerId : 0, ownerName: known ? data.ownerName : '', isOwner, controllerLevel });
     }, [roomId, data, isOwner, controllerLevel]);
 };
 
 const useCurrencies = (): CurrenciesState => {
     const { purse } = usePurse();
 
-    return useMemo(() => ({ credits: purse?.credits ?? 0, points: Object.fromEntries(purse?.activityPoints?.entries() ?? []) }), [purse]);
+    return useMemo(() => frozen({ credits: purse?.credits ?? 0, points: Object.fromEntries(purse?.activityPoints?.entries() ?? []) }), [purse]);
 };
 
 const useInventory = (): InventoryState => {
@@ -72,11 +82,12 @@ const useInventory = (): InventoryState => {
     }, [isWanted, requestInitialization, badgeCodes, requestBadges]);
 
     return useMemo(
-        () => ({
-            loaded: isInitialized,
-            furni: (groupItems ?? []).map((item) => ({ typeId: item.type, kind: item.isWallItem ? 'wall' : 'floor', name: item.name, count: item.getTotalCount() })),
-            badges: [...(badgeCodes ?? [])]
-        }),
+        () =>
+            frozen<InventoryState>({
+                loaded: isInitialized,
+                furni: (groupItems ?? []).map((item) => ({ typeId: item.type, kind: item.isWallItem ? 'wall' : 'floor', name: item.name, count: item.getTotalCount() })),
+                badges: [...(badgeCodes ?? [])]
+            }),
         [isInitialized, groupItems, badgeCodes]
     );
 };
