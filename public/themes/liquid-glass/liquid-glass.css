@@ -1958,6 +1958,74 @@ html:not([data-volt-touch='on']) div:has(> .volt-right-side__purse) {
     color: var(--lg-text);
 }
 
+/* The tab of a friend: the white tab of "Find new friends", with the name dark and in the same type. Open, the card is
+   the white card of the open "Find new friends" tab. */
+@layer volt-theme-force {
+    [data-volt-part='friend-bar'] .friend-bar-friend :is(.friend-bar-tab, .friend-bar-actions) {
+        border: 0 !important;
+        border-image: none !important;
+        border-radius: 10px !important;
+        text-shadow: none !important;
+    }
+
+    [data-volt-part='friend-bar'] .friend-bar-friend .friend-bar-actions {
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline), var(--lg-shadow-bar) !important;
+    }
+
+    [data-volt-part='friend-bar'] .friend-bar-friend .friend-bar-text {
+        color: var(--lg-text) !important;
+        font: 700 12px/13px var(--lg-font) !important;
+        text-shadow: none !important;
+    }
+}
+
+/* The 36 px tabs sit in the middle of the 50 px group. */
+[data-volt-part='friend-bar'] .friend-bar-list {
+    translate: 0 -1px;
+}
+
+[data-volt-part='friend-bar'] .friend-bar-friend:not(.is-selected) .friend-bar-tab {
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+[data-volt-part='friend-bar'] .friend-bar-friend:not(.is-selected) .friend-bar-text {
+    padding-top: 0;
+}
+
+[data-volt-part='friend-bar'] .friend-bar-friend:not(.is-selected) .friend-bar-tab:hover {
+    background: var(--lg-select-hover);
+}
+
+[data-volt-part='friend-bar'] .friend-bar-friend .friend-bar-tab:active {
+    translate: 0 1px;
+}
+
+[data-volt-part='friend-bar'] .friend-bar-friend .friend-bar-actions {
+    left: 0;
+}
+
+[data-volt-part='friend-bar'] .friend-bar-friend.is-selected .friend-bar-tab {
+    left: -3px;
+    background: none;
+    box-shadow: none;
+}
+
+/* Open, the name starts after the head, where the closed tab has it. */
+[data-volt-part='friend-bar'] .friend-bar-friend.is-selected .friend-bar-text {
+    padding: 0 6px 0 39px;
+    text-align: left;
+}
+
+[data-volt-part='friend-bar'] .friend-bar-action-icon {
+    border-radius: 6px;
+}
+
+[data-volt-part='friend-bar'] .friend-bar-action-icon:hover {
+    background: var(--lg-select-hover);
+}
+
 [data-volt-part='friend-bar'] .friend-bar-add-tab__button {
     top: 122px;
     left: 7px;
