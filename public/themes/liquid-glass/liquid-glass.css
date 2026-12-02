@@ -3247,6 +3247,11 @@ input[type='radio']:active {
         color: var(--lg-text-muted) !important;
     }
 
+    /* The Save caption is white text on black, laid over with screen; inverted and laid over with multiply it is dark on yellow. */
+    .volt-floorplan-window .fp-bc-btn.is-save [data-native-text] {
+        mix-blend-mode: multiply !important;
+    }
+
     .fp-skin-bar.is-vertical .fp-skin-bar-thumb {
         border-width: 1px 5px !important;
     }
@@ -3376,6 +3381,15 @@ input[type='radio']:active {
 
 .volt-floorplan-window .fp-bc-btn.is-save {
     color: #2a2000;
+}
+
+.volt-floorplan-window .fp-bc-btn.is-save [data-native-text] canvas {
+    filter: invert(1);
+}
+
+/* The label box is lower than its text picture and cut the descenders. */
+.fp-bc-height-label {
+    overflow: visible;
 }
 
 .volt-floorplan-window .fp-bc-btn.is-save:disabled {
@@ -3996,6 +4010,41 @@ input[type='radio']:active {
 
 .volt-avatar-editor-wardrobe-slots::before {
     display: none;
+}
+
+/* The picked part is a soft blue disc with a blue ring; the hover disc has the same shape. */
+.volt-avatar-editor .avatar-parts::before {
+    inset: 2px;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-select-soft);
+}
+
+.volt-avatar-editor .avatar-parts.part-selected::before {
+    box-shadow: inset 0 0 0 2px var(--lg-select);
+}
+
+/* The wardrobe button is a white rounded button; while the wardrobe is open it is soft blue. */
+.volt-avatar-editor-wardrobe-toggle,
+.volt-avatar-editor-wardrobe-toggle:is(:hover, :active, :disabled) {
+    border-width: 0;
+    border-image-source: none;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card) border-box;
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    image-rendering: auto;
+}
+
+.volt-avatar-editor-wardrobe-toggle:hover {
+    background-color: var(--lg-select-hover);
+}
+
+.volt-avatar-editor-wardrobe-toggle.is-open {
+    background-color: var(--lg-select-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-select-edge);
+}
+
+.volt-avatar-editor-wardrobe-toggle:active {
+    background-color: var(--lg-card-sunken);
 }
 
 /* The title picture sits 1 px higher than in the other windows. */
