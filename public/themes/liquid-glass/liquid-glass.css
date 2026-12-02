@@ -9803,14 +9803,20 @@ html[data-volt-touch='on'] .volt-touch-chat-slot {
         background-clip: padding-box !important;
     }
 
-    /* The phone catalogue moves its close button 6 px in; the circle stays where it is in the other windows. */
-    html[data-volt-device='phone'] .draggable-window .volt-card-shell.volt-card-frame-3.volt-catalog-window > .volt-card-header-shell .volt-card-close-button {
+    /* The 44 px touch area ends at the right edge of the window, so every circle is 8 px from the top and the right edge. */
+    html[data-volt-touch='on'] .draggable-window .volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-close-button {
         right: 0 !important;
     }
 }
 
 html[data-volt-touch='on'] .volt-avatar-editor .volt-avatar-editor-title {
     top: 50%;
+}
+
+/* The title picture of a help page sits in the middle of the 44 px touch header, level with the close button. Its letters
+   start 3 px below the top of the 18 px picture. */
+html[data-volt-touch='on'] .habbopages__native-title {
+    top: 14px;
 }
 
 /* ------------------------------------------------------------------ */
@@ -9897,7 +9903,7 @@ html[data-volt-touch='on'] .volt-avatar-editor .avatar-editor-palette-item.is-se
 /* ------------------------------------------------------------------ */
 
 :root {
-    --lg-close-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='m9.5 9.5 9 9m0-9-9 9' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    --lg-close-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='m11.2 11.2 5.6 5.6m0-5.6-5.6 5.6' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
     --lg-magnifier: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='6.8' cy='6.8' r='4.6' fill='none' stroke='%236b7280' stroke-width='1.8'/%3E%3Cpath d='m10.3 10.3 3.6 3.6' stroke='%236b7280' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
@@ -10070,13 +10076,13 @@ html[data-volt-touch='on'] .volt-friends-touch .vft-close {
 html[data-volt-touch='on'] .volt-friends-touch .vft-close::before {
     content: '';
     position: absolute;
-    top: 10px;
+    top: 8px;
     left: 8px;
     width: 28px;
     height: 28px;
     border-radius: var(--lg-radius-full);
     background: var(--lg-danger) var(--lg-close-cross) center / 28px 28px no-repeat;
-    box-shadow: inset 0 0 0 1px rgba(120, 0, 0, 0.18);
+    box-shadow: inset 0 0 0 1px rgba(120, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     transition: scale var(--lg-motion) var(--lg-ease);
 }
 
@@ -10223,13 +10229,14 @@ html[data-volt-touch='on'] .volt-touch-infosheet__close {
     background: none;
 }
 
+/* The close button starts 1 px below the top of the sheet, so the circle is 7 px into it: 8 px from the sheet edges. */
 html[data-volt-touch='on'] .volt-touch-infosheet__close::before {
     content: '';
     position: absolute;
-    inset: 8px;
+    inset: 7px 8px 9px;
     border-radius: var(--lg-radius-full);
     background: var(--lg-danger) var(--lg-close-cross) center / 28px 28px no-repeat;
-    box-shadow: inset 0 0 0 1px rgba(120, 0, 0, 0.18);
+    box-shadow: inset 0 0 0 1px rgba(120, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     transition: scale var(--lg-motion) var(--lg-ease);
 }
 
