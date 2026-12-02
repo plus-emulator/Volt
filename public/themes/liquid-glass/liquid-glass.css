@@ -7383,6 +7383,79 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 }
 
 /* ------------------------------------------------------------------ */
+/* User profile                                                        */
+/* ------------------------------------------------------------------ */
+
+/* The badge box and the group box are light cards, not the grey boxes of the standard look. */
+.volt-extended-profile__badges::before,
+.volt-extended-profile-groups__details::before {
+    border: 1px solid var(--lg-hairline);
+    border-image: none;
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card-sunken);
+    filter: none;
+}
+
+.volt-extended-profile__relationship-box::before {
+    border: 1px solid var(--lg-hairline-strong);
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card);
+}
+
+/* The lines around the summary bar end with the content, not 12 px past it at the window edge. */
+.volt-extended-profile__summary-bar::before,
+.volt-extended-profile__summary-bar::after {
+    width: 100%;
+    background: var(--lg-hairline-strong);
+}
+
+.volt-extended-profile__summary-button::before,
+.volt-extended-profile__summary-button:last-child::after {
+    background: var(--lg-hairline-strong);
+}
+
+.volt-extended-profile__friend-button,
+.volt-extended-profile__block-button {
+    border: 1px solid var(--lg-hairline-strong);
+    border-image: none;
+    border-radius: 8px;
+    background: var(--lg-card);
+}
+
+.volt-extended-profile__friend-button:hover,
+.volt-extended-profile__block-button:hover {
+    border-image: none;
+    background: var(--lg-select-hover);
+}
+
+.volt-extended-profile__friend-button:active,
+.volt-extended-profile__block-button:active {
+    border-image: none;
+    background: var(--lg-card-sunken);
+}
+
+.volt-extended-profile__block-button img {
+    left: 3px;
+    top: 3px;
+}
+
+/* The group details sit on the light card, not on a grey block of their own. */
+.volt-extended-profile .volt-profile-group-info,
+.volt-extended-profile-groups .volt-profile-group-info {
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card);
+}
+
+.volt-profile-badge-details::before {
+    border: 1px solid var(--lg-hairline);
+    border-image: none;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card);
+    box-shadow: var(--lg-shadow-bar);
+}
+
+/* ------------------------------------------------------------------ */
 /* Name change                                                         */
 /* ------------------------------------------------------------------ */
 
