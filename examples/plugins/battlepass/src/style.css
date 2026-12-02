@@ -45,8 +45,9 @@
 
 .battlepass-header {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 16px;
+    gap: 8px 16px;
     min-height: 60px;
     padding: 8px 12px;
     border: 1px solid var(--bp-edge);
@@ -220,8 +221,8 @@
 
 /* The scroller shows whole tier columns only, and stops on a column. */
 .battlepass-scroller {
-    flex: none;
-    width: calc(var(--bp-visible) * (var(--bp-column) + var(--bp-gap)) - var(--bp-gap) + 8px);
+    flex: 1 0 auto;
+    width: calc(var(--bp-visible) * (100px + var(--bp-gap)) - var(--bp-gap) + 8px);
     padding: 4px;
     overflow-x: auto;
     overflow-y: hidden;
@@ -260,9 +261,6 @@
     right: 0;
 }
 
-.battlepass-arrow:hover {
-    border-color: var(--bp-select);
-}
 
 .battlepass-grid {
     display: grid;
@@ -323,33 +321,27 @@
     border: 2px solid var(--bp-track);
     padding: 5px;
     background: color-mix(in srgb, var(--bp-track) 14%, var(--bp-panel));
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--bp-track) 30%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--bp-track) 35%, transparent);
     cursor: pointer;
-    animation: battlepass-ready 1.6s ease-in-out infinite alternate;
-}
-
-@keyframes battlepass-ready {
-    to {
-        box-shadow: 0 0 0 3px color-mix(in srgb, var(--bp-track) 45%, transparent);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .battlepass-card[data-state="ready"] {
-        animation: none;
-    }
 }
 
 .battlepass-card[data-state="locked"] {
     cursor: pointer;
 }
 
-.battlepass-card:not(:disabled):hover {
-    border-color: var(--bp-select);
-}
+/* A touch screen keeps a hover after a tap, so only a pointer that can hover shows it. */
+@media (hover: hover) {
+    .battlepass-card:not(:disabled):hover {
+        border-color: var(--bp-select);
+    }
 
-.battlepass-card[data-state="ready"]:not(:disabled):hover {
-    background: color-mix(in srgb, var(--bp-track) 22%, var(--bp-panel));
+    .battlepass-card[data-state="ready"]:not(:disabled):hover {
+        background: color-mix(in srgb, var(--bp-track) 22%, var(--bp-panel));
+    }
+
+    .battlepass-arrow:hover {
+        border-color: var(--bp-select);
+    }
 }
 
 .battlepass-card:focus-visible {
@@ -361,13 +353,14 @@
     opacity: 0.7;
 }
 
+/* Border, padding, rewards, gap and footer add up to the card height. */
 .battlepass-card__rewards {
     display: flex;
     flex: none;
     align-items: stretch;
     justify-content: center;
     gap: 4px;
-    height: 76px;
+    height: 74px;
 }
 
 .battlepass-card__footer {
@@ -400,6 +393,16 @@
     color: var(--bp-track);
 }
 
+/* A gold reward of a reached tier waits only for the gold pass. */
+.battlepass-card[data-state="locked"][data-reached] .battlepass-card__footer {
+    color: var(--bp-text);
+    font-weight: 700;
+}
+
+.battlepass-card[data-state="locked"][data-reached] .battlepass-icon {
+    color: var(--bp-gold);
+}
+
 /* Rewards */
 
 .battlepass-reward {
@@ -407,7 +410,7 @@
     flex: 1 1 0;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
+    gap: 2px;
     min-width: 0;
 }
 
@@ -451,7 +454,6 @@
 }
 
 .battlepass-reward[data-small] .battlepass-reward__label {
-    font-size: 11px;
     -webkit-line-clamp: 1;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -459,11 +461,13 @@
 
 /* The tier line */
 
+/* The line runs from the start to the point of the last tier. */
 .battlepass-line {
     position: relative;
     grid-row: 2;
     grid-column: 1 / -1;
     align-self: center;
+    width: calc(100% - var(--bp-column) / 2);
     height: 8px;
     border: 1px solid var(--bp-edge);
     border-radius: 4px;
@@ -516,7 +520,7 @@
     align-items: center;
     gap: 6px;
     min-width: 160px;
-    height: 26px;
+    height: 30px;
     margin: 0;
     padding: 0 8px;
     border: 1px solid color-mix(in srgb, var(--volt-card-title, #ffffff) 22%, transparent);
@@ -542,4 +546,34 @@
 .battlepass-purse__bar {
     flex: 1;
     min-width: 60px;
+}
+
+/* A short screen, such as a phone on its side, gets lower cards, so the whole window fits. */
+@media (max-height: 480px) {
+    .battlepass,
+    .battlepass-purse {
+        --bp-card: 100px;
+        --bp-line: 28px;
+    }
+
+    .battlepass-header {
+        min-height: 52px;
+        padding-block: 6px;
+    }
+
+    .battlepass-card {
+        padding: 5px;
+    }
+
+    .battlepass-card[data-state="ready"] {
+        padding: 4px;
+    }
+
+    .battlepass-card__rewards {
+        height: 64px;
+    }
+
+    .battlepass-reward__picture {
+        height: 36px;
+    }
 }

@@ -18,6 +18,26 @@ interface PassWindowProps {
 /** The size of a tier column. The CSS reads the same numbers. */
 const COLUMN = 100;
 const GAP = 8;
+const MOST_VISIBLE = 7;
+/** The frame of the window, its padding, the label column and the screen edge, around the tier columns. */
+const AROUND_COLUMNS = 140;
+
+/** How many tier columns fit on the screen, so a phone shows fewer columns instead of a cut window. */
+const fitColumns = () => Math.max(2, Math.min(MOST_VISIBLE, Math.floor((window.innerWidth - AROUND_COLUMNS + GAP) / (COLUMN + GAP))));
+
+const useVisibleColumns = () => {
+    const [visible, setVisible] = useState(fitColumns);
+
+    useEffect(() => {
+        const onResize = () => setVisible(fitColumns());
+
+        window.addEventListener('resize', onResize);
+
+        return () => window.removeEventListener('resize', onResize);
+    }, []);
+
+    return visible;
+};
 const MOST_REWARDS_IN_A_CARD = 3;
 
 const PriceTag = ({ price }: { price: Price }) => (
@@ -148,8 +168,10 @@ const Arrow = ({ side, onClick }: { side: 'left' | 'right'; onClick(): void }) =
 
 const Tracks = ({ volt, season, state, waiting, claim, buyGoldPass }: { volt: VoltPluginApi; season: Season; state: PassState; waiting: string | null } & Pick<PassWindowProps, 'claim' | 'buyGoldPass'>) => {
     const scroller = useRef<HTMLDivElement>(null);
+    const visibleColumns = useVisibleColumns();
+    const [column, setColumn] = useState(COLUMN);
     const [ends, setEnds] = useState({ left: false, right: false });
-    const fill = lineFill(season, state.xp, COLUMN, GAP);
+    const fill = lineFill(season, state.xp, column, GAP);
 
     const showArrows = () => {
         const element = scroller.current;
@@ -157,20 +179,43 @@ const Tracks = ({ volt, season, state, waiting, claim, buyGoldPass }: { volt: Vo
         if (element) setEnds({ left: element.scrollLeft > 1, right: element.scrollLeft + element.clientWidth < element.scrollWidth - 1 });
     };
 
-    const page = (direction: number) => scroller.current?.scrollBy({ left: direction * (scroller.current.clientWidth - COLUMN), behavior: 'smooth' });
+    const page = (direction: number) => scroller.current?.scrollBy({ left: direction * (scroller.current.clientWidth - column), behavior: 'smooth' });
 
-    // Opens at the tier the player works on now.
+    // Opens at the tier the player works on now. A reward that waits to be claimed is in view too, when both fit.
+    const [firstColumn] = useState(() => {
+        const current = Math.min(state.level, season.tiers.length - 1);
+        const firstReady = season.tiers.findIndex((tier) => cardState(tier, 'Free', state) === 'ready' || cardState(tier, 'Gold', state) === 'ready');
+        const half = Math.floor(visibleColumns / 2);
+
+        return Math.max(0, firstReady === -1 ? current - half : Math.max(Math.min(firstReady, current - half), current - visibleColumns + 1));
+    });
+
+    useLayoutEffect(() => {
+        if (scroller.current) scroller.current.scrollLeft = firstColumn * (column + GAP);
+        showArrows();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [column]);
+
+    // A window that is wider than its columns, as on a phone, makes the columns wider, so they fill it.
     useLayoutEffect(() => {
         const element = scroller.current;
 
         if (!element) return;
 
-        const index = Math.min(state.level, season.tiers.length - 1);
+        const measure = () => {
+            const room = element.clientWidth - 8 - GAP * (visibleColumns - 1);
 
-        element.scrollLeft = Math.max(0, index * (COLUMN + GAP) + COLUMN / 2 - element.clientWidth / 2);
-        showArrows();
+            setColumn(Math.max(COLUMN, Math.floor(room / visibleColumns)));
+            showArrows();
+        };
+        const observer = new ResizeObserver(measure);
+
+        measure();
+        observer.observe(element);
+
+        return () => observer.disconnect();
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
+    }, [visibleColumns]);
 
     // A mouse wheel moves the tiers sideways.
     useEffect(() => {
@@ -191,7 +236,7 @@ const Tracks = ({ volt, season, state, waiting, claim, buyGoldPass }: { volt: Vo
     }, []);
 
     return (
-        <div className="battlepass-tracks">
+        <div className="battlepass-tracks" style={{ '--bp-visible': visibleColumns, '--bp-column': `${column}px` } as CSSProperties}>
             <div className="battlepass-labels">
                 <div className="battlepass-label" data-track="Gold">
                     <TicketIcon />
