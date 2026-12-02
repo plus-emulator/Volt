@@ -528,16 +528,17 @@ html[data-lg-blur='off'] {
 }
 
 .air-skin-button[data-air-kind='black']:hover::before {
-    background: var(--lg-card);
+    background: var(--lg-select-hover);
 }
 
 .air-skin-button[data-air-kind='black']:active::before {
     background: var(--lg-card-sunken);
 }
 
-/* The caption is white with a dark shadow. Inverted, the text is dark and the shadow fades into the light pill. */
+/* The caption is white with a dark shadow. The filter keeps the white as dark text and drops the shadow, so no grey
+   halo stays around the letters on the light pill. */
 .air-skin-button[data-air-kind='black'] .air-skin-button__caption {
-    filter: invert(0.85);
+    filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='0 0 0 0 .125 0 0 0 0 .141 0 0 0 0 .176 .333 .333 .334 1 -1'/%3E%3C/filter%3E%3C/svg%3E#t");
 }
 
 @layer volt-theme-force {
