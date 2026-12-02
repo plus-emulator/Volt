@@ -67,6 +67,7 @@ CLAUDE.md
 /packages/plugin-sdk/standard-images/
 /examples/dist/
 
-# The plugins and themes of a hotel are not part of a Volt release
+# The plugins and themes of a hotel are not part of a Volt release. Volt ships its own standard themes.
 /public/plugins/
-/public/themes/
+/public/themes/*
+!/public/themes/liquid-glass/
