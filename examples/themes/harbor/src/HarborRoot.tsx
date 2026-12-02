@@ -1,6 +1,5 @@
 import { type PartProps, Place, VoltPart } from 'volt-plugin-sdk';
-import { GetSessionDataManager } from 'volt-plugin-sdk/renderer';
-import { CreateLinkEvent, useFriends, VisitDesktop } from 'volt-plugin-sdk/volt';
+import { CreateLinkEvent, useFriends, useSessionInfo, VisitDesktop } from 'volt-plugin-sdk/volt';
 
 const HarborBar = ({ isInRoom }: { isInRoom: boolean }) => {
     const { onlineFriends = [] } = useFriends();
@@ -31,15 +30,21 @@ const HarborBar = ({ isInRoom }: { isInRoom: boolean }) => {
     );
 };
 
+const HarborLanding = () => {
+    const { userInfo } = useSessionInfo();
+
+    return (
+        <div className="harbor-landing" data-harbor="landing">
+            <h1>Harbor</h1>
+            <p>Welcome back, {userInfo?.username}.</p>
+        </div>
+    );
+};
+
 /** The root of the harbor theme: its own bar and landing page, with the room, the navigator, the inventory and the friends of Volt. */
 export const HarborRoot = ({ isInRoom }: PartProps['core.root']) => (
     <>
-        {!isInRoom && (
-            <div className="harbor-landing" data-harbor="landing">
-                <h1>Harbor</h1>
-                <p>Welcome back, {GetSessionDataManager().userName}.</p>
-            </div>
-        )}
+        {!isInRoom && <HarborLanding />}
         <VoltPart id="core.room" />
         <HarborBar isInRoom={isInRoom} />
         <VoltPart id="core.navigator" />
