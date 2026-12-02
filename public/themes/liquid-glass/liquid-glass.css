@@ -3741,7 +3741,7 @@ input[type='radio']:active {
 }
 
 .fp-bc-banner::before {
-    left: 6px;
+    left: 10px;
     right: 7px;
     border-radius: var(--lg-radius-card);
     background: var(--lg-card);
@@ -3768,6 +3768,21 @@ input[type='radio']:active {
 .fp-bc-map::before,
 .fp-bc-preview-stage {
     clip-path: inset(0 round 10px);
+}
+
+/* The black map stays inside the hairline of its card. */
+.fp-bc-map::before {
+    clip-path: inset(0 0 0 1px round 10px);
+}
+
+.fp-bc-scroll {
+    clip-path: inset(0 0 0 1px);
+}
+
+/* The scroll bar of the preview starts and ends at the same height as the one of the map. */
+.fp-bc-side > .fp-bc-preview-vbar {
+    top: 132px;
+    bottom: 13px;
 }
 
 .fp-bc-preview-stage {
@@ -3854,6 +3869,11 @@ input[type='radio']:active {
     transform: scale(0.97);
 }
 
+/* The text picture has more room below the letters than above, so the label moves down to the middle. */
+.fp-bc-btn-label {
+    translate: 0 1px;
+}
+
 .volt-floorplan-window .fp-bc-btn.is-save {
     color: #2a2000;
 }
@@ -3902,8 +3922,9 @@ input[type='radio']:active {
     background: var(--lg-chevron-down) center / 10px 10px no-repeat;
 }
 
+/* Turned a quarter, so x and y of the position are swapped: the arrow moves 2 px right, out of the round corner of the card. */
 .fp-skin-bar.is-horizontal .fp-skin-bar-dec {
-    background: var(--lg-chevron-up) center / 10px 10px no-repeat;
+    background: var(--lg-chevron-up) calc(50% + 1px) calc(50% + 2px) / 10px 10px no-repeat;
     rotate: -90deg;
 }
 
