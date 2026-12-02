@@ -1,0 +1,6 @@
+{
+    "wirer.check.title": "This editor comes from the client part of Wirer.",
+    "wirer.check.state": "When the stack runs, the condition",
+    "wirer.check.fails": "fails",
+    "wirer.check.passes": "passes"
+}
