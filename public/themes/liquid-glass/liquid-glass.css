@@ -4232,6 +4232,29 @@ input[type='radio']:active {
     background-color: var(--lg-card);
 }
 
+/* "Buy more HC" is the one yellow action of this window. "Redeem gifts" is a white pill with the same height. */
+@layer volt-theme-force {
+    .volt-hc-center .bg-success\/90 .habbo-btn-primary {
+        height: 28px !important;
+        background: var(--lg-card) border-box !important;
+        box-shadow: 0 0 0 1px var(--lg-hairline-strong) !important;
+        color: var(--lg-text) !important;
+    }
+
+    .volt-hc-center .bg-success\/90 .habbo-btn-primary:hover {
+        background: var(--lg-select-hover) border-box !important;
+    }
+
+    .volt-hc-center .bg-success\/90 .habbo-btn-primary:is(.active, :active) {
+        background: var(--lg-card-sunken) border-box !important;
+    }
+}
+
+/* The link on the blue card keeps the near black of Volt; the soft text colour of the theme is too weak on blue. */
+.volt-hc-center .bg-primary .mt-auto > span {
+    color: #151515;
+}
+
 /* ------------------------------------------------------------------ */
 /* Quests                                                              */
 /* ------------------------------------------------------------------ */
