@@ -4290,9 +4290,11 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
         height: 20px !important;
     }
 
+    /* Normal letter spacing and a wider word gap, so the long titles of these windows read as separate words. */
     .native0-header__caption .native0-text__line {
         font: 700 13px/20px var(--lg-font) !important;
-        letter-spacing: -0.01em !important;
+        letter-spacing: 0 !important;
+        word-spacing: 1px;
     }
 
     .native0-button:hover::before {
@@ -4325,10 +4327,11 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
         color: var(--lg-text-muted) !important;
     }
 
-    /* The issue handler draws its left column in the blue of the frame, with white titles on it. */
+    /* The issue handler draws its left column in the blue of the frame, with white titles on it. Its cards are
+       taller than the column, so the column is not drawn and the cards lie on the glass like in other windows. */
     .native0-frame [class='native0-box'][style*='rgb(65, 141, 176)'] {
-        border-radius: var(--lg-radius-card) !important;
-        background-color: var(--lg-card-sunken) !important;
+        background-color: transparent !important;
+        box-shadow: none !important;
     }
 
     .native0-frame:has([style*='rgb(65, 141, 176)']) .native0-text[style*='color: rgb(255, 255, 255)'] {
@@ -4358,6 +4361,20 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
 
 .native-frame__chrome {
     display: none;
+}
+
+/* A row of the mod tools under the mouse shows its frame: the soft blue of the theme in place of the grey box. */
+.native-region > .native-border > canvas.native-skin {
+    opacity: 0;
+}
+
+.native-region > .native-border {
+    border-radius: 8px;
+    background: var(--lg-select-hover);
+}
+
+.native-region:active > .native-border {
+    background: var(--lg-card-sunken);
 }
 
 /* The sub windows of the mod tools draw their frame, header, close button and buttons into small canvases.
@@ -4444,10 +4461,18 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
 }
 
 .native3-close {
-    width: 20px;
-    height: 20px;
     border-radius: var(--lg-radius-full);
     background: var(--lg-danger);
+}
+
+/* Some of these windows give the close button a 19 px width; it is a 20 px circle 9 px from the right edge. */
+@layer volt-theme-force {
+    .native3-close {
+        right: 9px !important;
+        left: auto !important;
+        width: 20px !important;
+        height: 20px !important;
+    }
 }
 
 .native3-close:hover {
@@ -4551,9 +4576,34 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
     opacity: 0;
 }
 
-.native100-dropmenu__item:hover {
+.native100-dropmenu__item:hover,
+.native0-dropmenu__item.is-hover {
     border-radius: 6px;
     background: var(--lg-select-hover);
+}
+
+/* The other select of these windows is the same pill as the template select, and both open lists are rounded cards. */
+.native100-dropmenu > canvas.native-skin,
+.native100-dropmenu__list > canvas.native-skin,
+.native0-dropmenu__list > canvas.native-skin {
+    opacity: 0;
+}
+
+.native100-dropmenu {
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card) var(--lg-chevron-down) right 9px center / 10px 10px no-repeat;
+    box-shadow: inset 0 0 0 1px var(--lg-control-edge);
+}
+
+.native100-dropmenu:hover {
+    background-color: var(--lg-select-hover);
+}
+
+.native100-dropmenu__list,
+.native0-dropmenu__list {
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card);
+    box-shadow: 0 0 0 1px var(--lg-hairline), var(--lg-shadow-bar);
 }
 
 /* The labels of the mod action window are white text rasters made for the blue frame; on glass they are drawn dark. */
@@ -4564,6 +4614,26 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
 /* A button with only underlined text is a link and gets no pill. */
 .native0-button:not(:has(> canvas)):has(.is-underline)::before {
     display: none;
+}
+
+/* Close as useless is the danger action of the issue handler, red as in the standard look. */
+.native0-frame[aria-label='Issue handling'] .native0-button[style^='left: 0px; top: 0px; width: 110px']::before {
+    background: var(--lg-danger);
+    box-shadow: inset 0 0 0 1px rgba(120, 0, 0, 0.2);
+}
+
+@layer volt-theme-force {
+    .native0-frame[aria-label='Issue handling'] .native0-button[style^='left: 0px; top: 0px; width: 110px']:hover::before {
+        background: var(--lg-danger-hover) !important;
+    }
+
+    .native0-frame[aria-label='Issue handling'] .native0-button[style^='left: 0px; top: 0px; width: 110px']:active::before {
+        background: var(--lg-danger-pressed) !important;
+    }
+
+    .native0-frame[aria-label='Issue handling'] .native0-button[style^='left: 0px; top: 0px; width: 110px'] .native0-button__label {
+        color: #ffffff !important;
+    }
 }
 
 /* The bold button of the credit exchange is its main action. */
@@ -4579,7 +4649,7 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
     inset: 0 1px 1px 0;
     border-radius: 4px;
     background: var(--lg-card);
-    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    box-shadow: inset 0 0 0 1px var(--lg-control-edge);
 }
 
 .native0-checkbox > canvas.native-skin {
@@ -4590,27 +4660,40 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
     opacity: 0.5;
 }
 
-/* A tab keeps only the inside of its drawing (white when selected, grey when not) as a pill. */
-.native0-tab > canvas.native-skin {
-    clip-path: inset(3px 3px 4px round var(--lg-radius-full));
+/* A tab knows its state only in its drawing: the selected tab is opaque white, a tab under the mouse is white
+   with a dark edge, the others are grey and 60 % see-through. Made light and drawn over this darker pill, they give
+   the white pill of the theme, a white pill with a light edge and the grey tab. */
+.native0-tab {
+    border-radius: var(--lg-radius-full);
+    background: #cacfdc;
+    clip-path: inset(1px round var(--lg-radius-full));
 }
 
-.native0-tab::after {
-    content: '';
-    position: absolute;
-    inset: 3px 3px 4px;
-    border-radius: var(--lg-radius-full);
-    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
-    pointer-events: none;
+/* In the layout the tabs touch the list box; as pills they keep a 2 px gap above it. */
+.native0-tab {
+    translate: 0 -3px;
+}
+
+.native0-tab > canvas.native-skin {
+    filter: contrast(0.123) brightness(1.78);
+    clip-path: inset(1px round var(--lg-radius-full));
 }
 
 .native0-tab__label {
     color: var(--lg-text);
+    font: 400 12px/14px var(--lg-font);
 }
 
 /* The event box of the room tool is always empty. */
 .native0-frame[aria-label='Room Info'] [class='native0-box']:not(:has(> :not(canvas))) {
     visibility: hidden;
+}
+
+/* The card above the empty event box reaches down to the next card, so no hole is left between them. */
+@layer volt-theme-force {
+    .native0-frame[aria-label='Room Info']:has(.native0-client > div > [class='native0-box']:nth-child(3) > canvas:only-child) .native0-client > div > [class='native0-box']:nth-child(2) {
+        height: 96px !important;
+    }
 }
 
 /* The scroll bar: a slim thumb and two small arrows, like the scroll bars of the other windows. */
@@ -4651,19 +4734,56 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
     background: rgba(28, 34, 52, 0.55);
 }
 
-/* The user info table is 2 px taller than its window; the window grows so the table keeps the inner margin at the bottom. */
+/* The user info table is 1 px taller than its clip and its card. The clip, the card and the window grow, so the last
+   row is whole and the card keeps the same white margin above the first row and below the last row. */
 .native0-frame[aria-label='User Info'] {
-    height: 233px !important;
+    height: 236px !important;
 }
 
-/* The chatlog: the rows reach the scroll bar, and the header row of a room is a light bar with dark text. */
+.native0-frame[aria-label='User Info'] .native0-client > .native0-box {
+    height: 205px !important;
+}
+
+.native0-frame[aria-label='User Info'] .native0-client > .native0-box > div {
+    height: 195px !important;
+}
+
+/* The chatlog: the rows reach the scroll bar, and the header row of a room is a light bar with dark text.
+   The row picture is only stretched to the side, so each colour band stays under its row. */
 .native0-frame:has([style*='rgb(65, 132, 176)']) .native0-list > div > canvas.native0-rows {
     width: 100%;
+    height: 100%;
 }
 
 .native0-list > div > div:has(> .native0-button) {
     background: var(--lg-card-sunken);
     box-shadow: 0 1px 0 var(--lg-card-sunken);
+}
+
+/* An issue row with its pick button is a list row, not a room bar: it keeps its stripe. */
+.native0-frame[aria-label='Issue browser'] .native0-list > div > div:has(> .native0-button) {
+    background: none;
+    box-shadow: none;
+}
+
+/* The stripes of these lists are drawn in other blues; these filters turn them into the pale blue of the chatlog and keep white. */
+.native0-frame[aria-label='Issue browser'] canvas.native0-rows {
+    filter: contrast(0.667) brightness(1.2) saturate(0.94);
+}
+
+.native0-frame[aria-label^='Room visits'] canvas.native0-rows,
+.native0-frame[aria-label='Issue handling'] .native0-client > div:nth-child(2) canvas.native0-rows {
+    filter: contrast(0.379) brightness(1.45) saturate(1.39);
+}
+
+/* The messages start at the top of their card; the first stripe keeps clear of its edge and round corners. */
+.native0-frame[aria-label='Issue handling'] .native0-client > div:nth-child(2) canvas.native0-rows {
+    clip-path: inset(1px 1px 0 round 9px 9px 0 0);
+}
+
+/* The room name sits in the middle of its bar. */
+.native0-list > div > div:has(> .native0-button) > div:first-child {
+    translate: 0 1px;
 }
 
 .native0-list > div > div:has(> .native0-button) > div:first-child canvas {
@@ -4685,6 +4805,22 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
 .native0-frame [class='native0-box'] > canvas.native-skin,
 .native0-dropmenu > canvas.native-skin {
     opacity: 0;
+}
+
+/* A long text in the select or in its open list ends with an ellipsis before the chevron or the list edge. */
+.native0-dropmenu > .native0-text {
+    right: 26px;
+}
+
+.native0-dropmenu__item > .native0-text {
+    right: 7px;
+}
+
+.native0-dropmenu > .native0-text > .native0-text__line,
+.native0-dropmenu__item > .native0-text > .native0-text__line {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .native0-dropmenu {
