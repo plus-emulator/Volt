@@ -9783,6 +9783,29 @@ html[data-volt-touch='on'] .volt-touch-chat-slot {
     border-top-color: var(--lg-hairline-strong);
 }
 
+/* While the chat bar has focus it shows the inner blue edge of the desktop chat field. */
+html[data-volt-touch='on'] .volt-touch-chat-bar:focus-within {
+    box-shadow: inset 0 0 0 1px var(--lg-select-edge), inset 0 0 0 3px rgba(99, 197, 233, 0.3), var(--lg-shadow-bar);
+}
+
+/* The keyboard focus ring follows the round shape of Send and of the style button and stays inside the bar. */
+@layer volt-theme-force {
+    html[data-volt-touch='on'] .volt-touch-chat-bar :is(.volt-touch-chat-send, .habbicon-chat-trigger):focus-visible {
+        outline: 0 !important;
+    }
+
+    html[data-volt-touch='on'] .volt-touch-chat-bar .habbicon-chat-trigger:focus-visible {
+        border-radius: var(--lg-radius-full) !important;
+        outline: 2px solid var(--lg-focus) !important;
+        outline-offset: -5px !important;
+    }
+}
+
+html[data-volt-touch='on'] .volt-touch-chat-send:focus-visible::before {
+    outline: 2px solid var(--lg-focus);
+    outline-offset: 1px;
+}
+
 /* ------------------------------------------------------------------ */
 /* Touch layout: window headers. The title sits in the middle of the   */
 /* 44 px header. The close and help buttons keep their 44 px touch     */
@@ -10043,6 +10066,37 @@ html[data-volt-device='phone'] .volt-navigator-air__action {
 
 html[data-volt-device='phone'] .volt-navigator-air__action:active {
     background: var(--lg-card-sunken);
+}
+
+/* The room list and the action row clip what lies outside them, so the keyboard focus ring of their buttons is drawn
+   inside the button. The pictures of the action buttons lie over the button, so their ring is drawn above them. */
+@layer volt-theme-force {
+    html[data-volt-touch='on'] .volt-navigator-air .volt-navigator-air__category-toggle:focus-visible {
+        border-radius: var(--lg-radius-sm) !important;
+        outline-offset: -2px !important;
+    }
+
+    html[data-volt-touch='on'] .volt-navigator-air .volt-navigator-air__action:focus-visible {
+        outline: 0 !important;
+    }
+
+    html[data-volt-touch='on'] .volt-navigator-air .volt-navigator-air__action:focus-visible::after {
+        content: '' !important;
+        display: block !important;
+    }
+}
+
+html[data-volt-touch='on'] .volt-navigator-air .volt-navigator-air__action:focus-visible::after {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    border-radius: var(--lg-radius-card);
+    box-shadow: inset 0 0 0 2px var(--lg-focus);
+    pointer-events: none;
+}
+
+html[data-volt-device='phone'] .volt-navigator-air .volt-navigator-air__action:focus-visible::after {
+    border-radius: inherit;
 }
 
 /* ------------------------------------------------------------------ */
