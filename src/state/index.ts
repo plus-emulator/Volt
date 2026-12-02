@@ -2,6 +2,7 @@ export * from './avatarEditorWindowStore';
 export * from './badgeLeaderboardWindowStore';
 export * from './buildersClubStore';
 export * from './cameraWindowStore';
+export * from './campaignCalendarStore';
 export * from './chatHistoryWindowStore';
 export * from './collectiblesHubStore';
 export * from './collectiblesRewardBoxStore';

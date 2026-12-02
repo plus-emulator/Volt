@@ -4,6 +4,7 @@ import { AchievementsJobs } from '../components/achievements/AchievementsJobs';
 import { AvatarEditorJobs } from '../components/avatar-editor/AvatarEditorJobs';
 import { BadgeLeaderboardJobs } from '../components/badge-leaderboard/BadgeLeaderboardJobs';
 import { CameraWidgetJobs } from '../components/camera/CameraWidgetJobs';
+import { CampaignJobs } from '../components/campaign/CampaignJobs';
 import { CatalogJobs } from '../components/catalog/CatalogJobs';
 import { ChatHistoryJobs } from '../components/chat-history/ChatHistoryJobs';
 import { CollectiblesHubJobs } from '../components/collectibles/CollectiblesHubJobs';
@@ -69,6 +70,7 @@ const JOBS: readonly (readonly [name: string, job: FC<{}>])[] = [
     ['habbo-pages', HabboPagesJobs],
     ['guide-tool', GuideToolJobs],
     ['hc-center', HcCenterJobs],
+    ['campaign', CampaignJobs],
     ['game-center', GameCenterJobs],
     ['snow-war', SnowWarJobs],
     ['floorplan-editor', FloorplanEditorJobs],

@@ -1,23 +1,20 @@
 import {
-    AddLinkEventTracker,
-    CampaignCalendarData,
-    CampaignCalendarDataMessageEvent,
     CampaignCalendarDoorOpenedMessageEvent,
-    ILinkEventTracker,
     OpenCampaignCalendarDoorAsStaffComposer,
-    OpenCampaignCalendarDoorComposer,
-    RemoveLinkEventTracker
+    OpenCampaignCalendarDoorComposer
 } from '@volt/renderer';
-import { FC, useEffect, useState } from 'react';
+import { FC, useState } from 'react';
 import { CalendarItem, SendMessageComposer } from '../../api';
 import { useMessageEvent } from '../../hooks';
+import { useCampaignCalendarStore } from '../../state';
 import { CalendarView } from './CalendarView';
 
 export const CampaignView: FC<{}> = (props) => {
-    const [calendarData, setCalendarData] = useState<CampaignCalendarData>(null);
+    const calendarData = useCampaignCalendarStore((state) => state.calendarData);
     const [lastOpenAttempt, setLastOpenAttempt] = useState<number>(-1);
     const [receivedProducts, setReceivedProducts] = useState<Map<number, CalendarItem>>(new Map());
-    const [isCalendarOpen, setCalendarOpen] = useState(false);
+    const isCalendarOpen = useCampaignCalendarStore((state) => state.isCalendarOpen);
+    const setCalendarOpen = useCampaignCalendarStore((state) => state.setCalendarOpen);
 
     const openPackage = (id: number, asStaff = false) => {
         if (!calendarData) return;
@@ -31,14 +28,6 @@ export const CampaignView: FC<{}> = (props) => {
         }
     };
 
-    useMessageEvent<CampaignCalendarDataMessageEvent>(CampaignCalendarDataMessageEvent, (event) => {
-        const parser = event.getParser();
-
-        if (!parser) return;
-
-        setCalendarData(parser.calendarData);
-    });
-
     useMessageEvent<CampaignCalendarDoorOpenedMessageEvent>(CampaignCalendarDoorOpenedMessageEvent, (event) => {
         const parser = event.getParser();
 
@@ -47,12 +36,11 @@ export const CampaignView: FC<{}> = (props) => {
         const lastAttempt = lastOpenAttempt;
 
         if (parser.doorOpened) {
-            setCalendarData((prev) => {
-                const copy = prev.clone();
-                copy.openedDays.push(lastOpenAttempt);
+            const store = useCampaignCalendarStore.getState();
+            const copy = store.calendarData.clone();
+            copy.openedDays.push(lastOpenAttempt);
 
-                return copy;
-            });
+            store.setCalendarData(copy);
 
             setReceivedProducts((prev) => {
                 const copy = new Map(prev);
@@ -64,27 +52,6 @@ export const CampaignView: FC<{}> = (props) => {
 
         setLastOpenAttempt(-1);
     });
-
-    useEffect(() => {
-        const linkTracker: ILinkEventTracker = {
-            linkReceived: (url: string) => {
-                const value = url.split('/');
-
-                if (value.length < 2) return;
-
-                switch (value[1]) {
-                    case 'calendar':
-                        setCalendarOpen(true);
-                        break;
-                }
-            },
-            eventUrlPrefix: 'openView/'
-        };
-
-        AddLinkEventTracker(linkTracker);
-
-        return () => RemoveLinkEventTracker(linkTracker);
-    }, []);
 
     return (
         <>
