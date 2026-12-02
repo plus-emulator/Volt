@@ -5242,9 +5242,9 @@ input[type='radio']:active {
     }
 }
 
-/* 26 px tabs keep a 2 px gap to the band below them. */
+/* 26 px tabs keep a 5 px gap to the band below them, room for the shadow of the selected tab. */
 .volt-wired-menu__tab {
-    top: 2px;
+    top: -1px;
     height: 26px;
     border-radius: var(--lg-radius-full);
     background: rgba(28, 34, 52, 0.06);
@@ -5257,29 +5257,61 @@ input[type='radio']:active {
 }
 
 .volt-wired-menu__tab-caption {
-    top: 6px;
+    top: 5px;
 }
 
 .volt-wired-menu__tab.is-active {
     box-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), inset 0 0 0 1px var(--lg-hairline);
 }
 
-/* The title band keeps the Wired colour, as a rounded card. */
+/* The title band is a white card with the same ends as the tab row above it. */
 .volt-wired-menu__header {
     background: transparent;
-    clip-path: inset(0 6px round var(--lg-radius-card));
+    clip-path: inset(0 11px 0 7px round var(--lg-radius-card));
 }
 
-/* The band is clipped 6 px in on both sides; the Discord button moves inside it, clear of the round corner. */
+.volt-wired-menu__header::after {
+    content: '';
+    position: absolute;
+    inset: 0 11px 0 7px;
+    border-radius: var(--lg-radius-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    pointer-events: none;
+}
+
+/* The Discord button moves inside the band, clear of the round corner. */
 .volt-wired-menu__discord {
-    translate: -7px 2px;
+    translate: -11px 2px;
 }
 
 .volt-wired-menu__header-inner {
     inset: 0;
     width: auto;
     height: auto;
-    background: #2f5a6b;
+    background: var(--lg-card);
+}
+
+/* The box lines and the title are drawn white for the dark band; on the white card they are dark. */
+.volt-wired-menu__box-lines {
+    opacity: 0.06;
+    filter: brightness(0);
+}
+
+.volt-wired-menu__header-title canvas {
+    filter: brightness(0.15);
+}
+
+/* The statistics box is a white card like the logs table. */
+.volt-wired-menu__panel {
+    clip-path: none;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+/* The logs list shows whole rows of 20 px. */
+.volt-wired-menu__table-contents > .volt-wired-menu__table-items[style*='height: 122px'] {
+    height: 120px !important;
 }
 
 .volt-wired-menu__button {
