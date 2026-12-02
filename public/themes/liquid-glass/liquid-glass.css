@@ -5815,6 +5815,133 @@ input[type='radio']:active {
 }
 
 /* ------------------------------------------------------------------ */
+/* Room dimmer and background toner                                    */
+/* ------------------------------------------------------------------ */
+
+.volt-dimmer {
+    border-radius: var(--lg-radius-frame);
+    background: var(--lg-top-light), var(--lg-glass-solid);
+    box-shadow: var(--lg-edge), var(--lg-shadow-window);
+    filter: none;
+}
+
+.volt-dimmer::before {
+    border-image: none;
+}
+
+.volt-dimmer__header {
+    background: none;
+}
+
+/* The title shares its middle line with the close button. */
+.volt-dimmer__title {
+    top: 2px;
+}
+
+/* The preset tabs are pills; the selected one is white. */
+.volt-dimmer .volt-dimmer__tabs[class] {
+    background: none;
+}
+
+.volt-dimmer .volt-dimmer__tab {
+    top: 22px;
+    height: 20px;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-tab);
+}
+
+.volt-dimmer .volt-dimmer__tab:hover {
+    background: var(--lg-tab-hover);
+}
+
+.volt-dimmer__tabs.is-tab-1 ~ .volt-dimmer__tab:nth-of-type(1),
+.volt-dimmer__tabs.is-tab-2 ~ .volt-dimmer__tab:nth-of-type(2),
+.volt-dimmer__tabs.is-tab-3 ~ .volt-dimmer__tab:nth-of-type(3) {
+    background: var(--lg-card);
+    box-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-dimmer .volt-dimmer__info {
+    color: var(--lg-text-muted);
+}
+
+.volt-dimmer__title > span {
+    background: transparent;
+    box-shadow: none;
+}
+
+.volt-dimmer__title-text {
+    color: var(--lg-text);
+    filter: none;
+}
+
+.volt-dimmer :is(.volt-dimmer__box, .volt-dimmer__panel) {
+    border: 1px solid var(--lg-hairline-strong);
+    border-image: none;
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card);
+}
+
+@layer volt-theme-force {
+    .volt-dimmer__close {
+        top: 0 !important;
+        right: 4px !important;
+        left: auto !important;
+        width: 20px !important;
+        height: 20px !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-danger) !important;
+    }
+
+    .volt-dimmer__close:hover {
+        background: var(--lg-danger-hover) !important;
+    }
+
+    .volt-dimmer__close:active {
+        background: var(--lg-danger-pressed) !important;
+    }
+
+    :is(.volt-dimmer__button, .volt-toner__button) {
+        border-image: none !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) padding-box !important;
+        box-shadow: 0 0 0 1px var(--lg-hairline-strong) !important;
+        background-clip: border-box !important;
+        color: var(--lg-text) !important;
+    }
+
+    :is(.volt-dimmer__button, .volt-toner__button):hover:not(:disabled) {
+        background: var(--lg-select-hover) !important;
+    }
+
+    :is(.volt-dimmer__button, .volt-toner__button):active:not(:disabled) {
+        background: var(--lg-card-sunken) !important;
+    }
+
+    :is(.volt-dimmer__button, .volt-toner__button):disabled {
+        background: var(--lg-card-soft) !important;
+        color: var(--lg-text-muted) !important;
+    }
+}
+
+.volt-dimmer__close::before,
+.volt-dimmer__close::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 10px;
+    height: 2px;
+    margin: auto;
+    border-radius: 2px;
+    background: #ffffff;
+    transform: rotate(45deg);
+}
+
+.volt-dimmer__close::after {
+    transform: rotate(-45deg);
+}
+
+/* ------------------------------------------------------------------ */
 /* Group information, members and forum                                */
 /* ------------------------------------------------------------------ */
 
