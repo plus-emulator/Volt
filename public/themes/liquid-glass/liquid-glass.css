@@ -1063,20 +1063,21 @@ input[type='radio']:active {
 }
 
 /* ------------------------------------------------------------------ */
-/* Purse: the dark tone of Volt as smoked glass, with the number      */
-/* colours of Volt, which are made for a dark background.              */
+/* Purse: the layout of Volt on the same light glass as the toolbar,   */
+/* with darker tones of the purse colours, so they read on light.      */
 /* ------------------------------------------------------------------ */
 
 :root {
-    --lg-smoke: rgba(28, 31, 40, 0.86);
-    --lg-smoke-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
-    --lg-smoke-light: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 30px);
-    --habbo-purse-divider: rgba(255, 255, 255, 0.14);
+    --habbo-purse-credit: #8f6c00;
+    --habbo-purse-diamond: #0a7896;
+    --habbo-purse-ducket: #9b3f98;
+    --habbo-purse-hc-text: #087780;
+    --habbo-purse-divider: var(--lg-hairline);
 }
 
 @layer volt-theme-force {
     [data-volt-part='purse'] :is(.volt-purse__btn--join, .volt-purse__btn--earnings):hover::before {
-        background: rgba(255, 255, 255, 0.14) !important;
+        background: var(--lg-select-soft) !important;
     }
 
     [data-volt-part='purse'] .volt-purse__btn--help:hover {
@@ -1084,11 +1085,11 @@ input[type='radio']:active {
     }
 
     [data-volt-part='purse'] .volt-purse__btn--logout:hover {
-        background: #e5554f !important;
+        background: var(--lg-danger-hover) !important;
     }
 
     [data-volt-part='purse'] .volt-purse__btn--settings:hover {
-        background: #5f6575 !important;
+        background: #6b7282 !important;
     }
 }
 
@@ -1096,8 +1097,8 @@ input[type='radio']:active {
     border: 0;
     border-image: none;
     border-radius: 14px;
-    background: var(--lg-smoke-light), var(--lg-smoke);
-    box-shadow: var(--lg-smoke-edge), var(--lg-shadow-bar);
+    background: var(--lg-top-light), var(--lg-bar);
+    box-shadow: var(--lg-edge), var(--lg-shadow-bar);
 }
 
 [data-volt-part='purse'] :is(.volt-purse__btn--join, .volt-purse__btn--earnings) {
@@ -1105,10 +1106,10 @@ input[type='radio']:active {
 }
 
 [data-volt-part='purse'] :is(.volt-purse__btn--join, .volt-purse__btn--earnings)::before {
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--lg-hairline);
     border-image: none;
-    border-radius: 7px;
-    background: rgba(255, 255, 255, 0.07);
+    border-radius: 8px;
+    background: var(--lg-card);
     opacity: 1;
 }
 
@@ -1125,7 +1126,7 @@ input[type='radio']:active {
     border: 0;
     border-image: none;
     border-radius: 7px;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 0 0 1px rgba(28, 34, 52, 0.12);
     transition: transform var(--lg-motion) var(--lg-ease);
 }
 
@@ -1134,19 +1135,21 @@ input[type='radio']:active {
 }
 
 [data-volt-part='purse'] .volt-purse__btn--logout {
-    background: #d9433f;
+    background: var(--lg-danger);
 }
 
 [data-volt-part='purse'] .volt-purse__btn--settings {
-    background: #4f5563;
+    background: #5b6272;
 }
 
 [data-volt-part='purse'] :is(.volt-purse__btn--help, .volt-purse__btn--logout, .volt-purse__btn--settings):active {
     transform: scale(0.94);
 }
 
+/* The 19 px buttons lost the 3 px skin border, so the label and the icon are centred again in the whole button. */
 [data-volt-part='purse'] .volt-purse__btn--help .volt-purse__help-label {
-    top: 1px;
+    top: 0;
+    line-height: 19px;
 }
 
 [data-volt-part='purse'] .volt-purse__btn--icon .volt-purse__btn-img {
@@ -1155,13 +1158,37 @@ input[type='radio']:active {
 }
 
 /* ------------------------------------------------------------------ */
-/* Right side: promotions and notices, smoked glass like the purse     */
+/* Right side: promotions and notices, the same light glass            */
 /* ------------------------------------------------------------------ */
 
-/* The room event bar under the notices is one small picture with its arrow inside; it is darkened to match the smoked notices. */
-.volt-event-info__bg {
+/* The room event bar is one small dark picture with its arrow inside. Closed, the theme draws the bar and the arrow
+   itself; the whole bar stays the place to click. Open, the picture holds the form, so it is drawn inverted. */
+.volt-event-info:not(.is-expanded) {
+    border-radius: 12px;
+    background: var(--lg-top-light), var(--lg-bar);
+    box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+}
+
+.volt-event-info:not(.is-expanded) .volt-event-info__bg {
+    opacity: 0;
+}
+
+.volt-event-info:not(.is-expanded)::after {
+    content: '';
+    position: absolute;
+    top: 9px;
+    right: 10px;
+    width: 6px;
+    height: 6px;
+    border-bottom: 2px solid rgba(28, 34, 52, 0.55);
+    border-left: 2px solid rgba(28, 34, 52, 0.55);
+    transform: rotate(45deg);
+    pointer-events: none;
+}
+
+.volt-event-info.is-expanded .volt-event-info__bg {
     border-radius: 8px;
-    filter: brightness(0.4) saturate(0.6);
+    filter: invert(0.94) grayscale(0.4);
 }
 
 @layer volt-theme-force {
@@ -1173,8 +1200,14 @@ input[type='radio']:active {
 
 .volt-new-feature-promo-border {
     border-radius: 12px;
-    background: var(--lg-smoke-light), var(--lg-smoke);
-    box-shadow: var(--lg-smoke-edge), var(--lg-shadow-bar);
+    background: var(--lg-top-light), var(--lg-bar);
+    box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+}
+
+/* The notice texts are white text rasters, made for the dark notice. On the light glass they are drawn dark; they are small. */
+.volt-new-feature-promo-desc canvas,
+.volt-event-info__text canvas {
+    filter: brightness(0.15);
 }
 
 .tb-collapse--friendbar-left,
@@ -1268,15 +1301,40 @@ input[type='radio']:active {
     text-decoration: none;
 }
 
+/* The handle keeps its full height as the place to click, and draws a small tab like the chat history handle. */
 [data-volt-part='room-tools'] .room-tools-collapse-toggle {
     border: 0;
     border-image: none;
-    border-radius: 0 12px 12px 0;
+    background: none;
+    box-shadow: none;
+}
+
+[data-volt-part='room-tools'] .room-tools-collapse-toggle::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 5px;
+    width: 18px;
+    height: 42px;
+    border-radius: 0 10px 10px 0;
     background: var(--lg-bar);
     box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+    transform: translateY(-50%);
+}
+
+[data-volt-part='room-tools']:not(.is-collapsed) .room-tools-collapse-toggle::before {
+    display: none;
+}
+
+/* Closed, the panel slides out of the screen and only its edge would stay; the handle alone shows. */
+[data-volt-part='room-tools'].is-collapsed .volt-room-tools {
+    background: none;
+    box-shadow: none;
 }
 
 [data-volt-part='room-tools'] .room-tools-collapse-arrow {
+    top: calc(50% - 5px);
+    left: 11px;
     width: 7px;
     height: 7px;
     border-bottom: 2px solid rgba(28, 34, 52, 0.5);
@@ -2753,8 +2811,7 @@ input[type='radio']:active {
 }
 
 /* ------------------------------------------------------------------ */
-/* User and furni info panels (infostand): smoked glass like the purse */
-/* Their text rasters are white, made for a dark panel.                */
+/* User and furni info panels (infostand): the same light glass       */
 /* ------------------------------------------------------------------ */
 
 @layer volt-theme-force {
@@ -2782,28 +2839,46 @@ input[type='radio']:active {
     border: 0;
     border-image: none;
     border-radius: 14px;
-    background: var(--lg-smoke-light), var(--lg-smoke);
-    box-shadow: var(--lg-smoke-edge), var(--lg-shadow-bar);
+    background: var(--lg-top-light), var(--lg-bar);
+    box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+}
+
+/* The avatar well is a dark picture; on the light panel it is a soft sunken card. */
+.volt-infostand .volt-infostand__avatar-well {
+    border-radius: 10px;
+    background: var(--lg-card-sunken);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+/* The white house icon of the header is a small picture; on the light panel it is drawn dark. */
+.volt-infostand .volt-infostand__home img {
+    filter: brightness(0.3);
+}
+
+/* The texts of the panels are white, made for the dark panel. */
+:is(.volt-infostand, .volt-furni-infostand, .volt-pet-infostand) :is(span, div, p, a, b, strong, button, h1, h2, h3, h4, h5) {
+    color: var(--lg-text-soft);
+    text-shadow: none;
 }
 
 .volt-infostand .volt-infostand__rule,
 .volt-furni-infostand .volt-furni-infostand__rule {
-    background: rgba(255, 255, 255, 0.12);
+    background: var(--lg-hairline);
 }
 
 .volt-furni-infostand--temporary::before {
-    background: var(--lg-smoke-light), rgba(20, 43, 68, 0.9);
+    background: var(--lg-top-light), rgba(232, 243, 251, 0.95);
 }
 
 .volt-furni-infostand--builders-club::before {
-    background: var(--lg-smoke-light), rgba(51, 28, 0, 0.88);
+    background: var(--lg-top-light), rgba(251, 241, 227, 0.95);
 }
 
 .volt-infostand .volt-infostand__motto--box::before {
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--lg-hairline);
     border-image: none;
     border-radius: 8px;
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--lg-card);
 }
 
 .volt-infostand .volt-infostand__close,
@@ -3348,7 +3423,7 @@ input[type='radio']:active {
 }
 
 /* ------------------------------------------------------------------ */
-/* Camera: a dark smoked body like the purse, the viewfinder rounded   */
+/* Camera: the body is the same light glass; the viewfinder stays dark */
 /* ------------------------------------------------------------------ */
 
 @layer volt-theme-force {
@@ -3361,14 +3436,19 @@ input[type='radio']:active {
     }
 
     .volt-camera-capture__help:hover {
-        background-color: rgba(255, 255, 255, 0.24) !important;
+        background-color: var(--lg-select-hover) !important;
     }
 }
 
 .volt-camera-capture__body {
     border-radius: 18px;
-    background: var(--lg-smoke-light), rgba(28, 31, 40, 0.96);
-    box-shadow: var(--lg-smoke-edge), var(--lg-shadow-window);
+    background: var(--lg-top-light), var(--lg-glass-solid);
+    box-shadow: var(--lg-edge), var(--lg-shadow-window);
+}
+
+/* The camera title is a white text raster; on the light body it is drawn dark. */
+.volt-camera-capture__title canvas {
+    filter: brightness(0.15);
 }
 
 .volt-camera-capture__body::before {
@@ -3378,7 +3458,7 @@ input[type='radio']:active {
     height: 320px;
     border-radius: var(--lg-radius-card);
     background: none;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
 }
 
 .volt-camera-capture .volt-camera-viewfinder {
@@ -3413,22 +3493,37 @@ input[type='radio']:active {
     width: 20px;
     height: 20px;
     border-radius: var(--lg-radius-full);
-    background: rgba(255, 255, 255, 0.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7.6 7.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.7v.4' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='14.6' r='1.1' fill='%23ffffff'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
+    background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7.6 7.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.7v.4' fill='none' stroke='%233b4150' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='14.6' r='1.1' fill='%233b4150'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
 }
 
 /* ------------------------------------------------------------------ */
-/* Chat history: the dark side panel as smoked glass                   */
+/* Chat history: the side panel in the same light glass                */
 /* ------------------------------------------------------------------ */
 
 .volt-chat-history-content {
-    background: rgba(28, 31, 40, 0.78);
-    box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.1);
+    background: var(--lg-glass-solid);
+    box-shadow: inset -1px 0 0 var(--lg-hairline);
+}
+
+.volt-chat-history-time {
+    color: var(--lg-text-muted);
+    text-shadow: none;
 }
 
 .volt-chat-history-handle {
     border-radius: 0 10px 10px 0;
-    background: var(--lg-smoke);
-    box-shadow: var(--lg-smoke-edge);
+    background: var(--lg-bar);
+    box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+}
+
+.volt-chat-history-handle::before {
+    border-color: rgba(28, 34, 52, 0.55);
+}
+
+.volt-chat-history-handle:hover {
+    filter: none;
+    background: #ffffff;
 }
 
 .volt-chat-history-room-info {
