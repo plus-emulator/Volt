@@ -32,8 +32,10 @@
     --lg-select: #63c5e9;
     --lg-select-edge: rgba(30, 140, 190, 0.5);
     --lg-select-soft: #e4f4fb;
-    --lg-select-hover: #f0f8fc;
+    --lg-select-hover: #e6f4fb;
     --lg-select-ring: 0 0 0 2px var(--lg-select);
+    /* The darker blue of the selections, with 3 to 1 against the glass. */
+    --lg-focus: #1c7fa8;
     /* A tab that is not selected is a light tint of the glass, so it stays visible on every backdrop. */
     --lg-tab: rgba(28, 34, 52, 0.08);
     --lg-tab-hover: rgba(255, 255, 255, 0.7);
@@ -184,6 +186,16 @@ html[data-lg-blur='off'] {
 
     .volt-inventory-window.volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-title {
         top: 2px !important;
+    }
+
+    /* The close button keeps the same 9 px to the right edge in every window, clear of the round corner. */
+    .volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-close-button {
+        right: 3px !important;
+    }
+
+    .volt-card-shell:not(.volt-card-frame-3) > .volt-card-header-shell .volt-card-close-button,
+    .habbo-friend-list .hfl-close {
+        right: 9px !important;
     }
 
     [data-volt-part='window-close'] {
@@ -347,7 +359,7 @@ html[data-lg-blur='off'] {
     }
 
     [data-volt-part='tab']:active {
-        transform: scale(0.96) !important;
+        translate: 0 1px !important;
     }
 
     [data-volt-part='tab']:is(.active, .is-active, .volt-card-tab-item-active, [aria-selected='true']) {
@@ -375,7 +387,6 @@ html[data-lg-blur='off'] {
     font-family: var(--lg-font);
     font-size: 12px;
     image-rendering: auto;
-    transition: transform var(--lg-motion) var(--lg-ease);
 }
 
 [data-volt-part='tab']:is(.active, .is-active, .volt-card-tab-item-active, [aria-selected='true']) {
@@ -395,10 +406,6 @@ html[data-lg-blur='off'] {
 /* Buttons: white pills, yellow for the main action, red for danger    */
 /* ------------------------------------------------------------------ */
 
-.air-skin-button {
-    transition: transform var(--lg-motion) var(--lg-ease);
-}
-
 .air-skin-button::before {
     border: 1px solid var(--lg-hairline-strong);
     border-image: none;
@@ -414,7 +421,7 @@ html[data-lg-blur='off'] {
 
 .air-skin-button:active,
 .air-skin-button.active {
-    transform: scale(0.96);
+    translate: 0 1px;
 }
 
 .air-skin-button:active::before,
@@ -545,11 +552,10 @@ html[data-lg-blur='off'] {
     font-size: 12px;
     font-weight: 500;
     image-rendering: auto;
-    transition: transform var(--lg-motion) var(--lg-ease);
 }
 
 :is(.habbo-btn-secondary, .habbo-btn-slice, .habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green, .habbo-btn-danger, .habbo-btn-black):active {
-    transform: scale(0.96);
+    translate: 0 1px;
 }
 
 /* The button row of an alert keeps a gap to the round bottom edge of the frame. */
@@ -577,11 +583,31 @@ html[data-lg-blur='off'] {
     filter: none;
     -webkit-text-stroke: 0;
     color: var(--lg-text);
-    transition: transform var(--lg-motion) var(--lg-ease);
 }
 
 .volt-native-button:active {
-    transform: scale(0.96);
+    translate: 0 1px;
+}
+
+/* Keyboard focus: one ring for every control. It follows the round shape and keeps a gap, so it reads on glass and on colour. */
+@layer volt-theme-force {
+    :focus-visible:not(input:is([type='text'], [type='search'], [type='password'], [type='number'], [type='email'], :not([type])), textarea, canvas, .habbo-dropmenu[aria-expanded='true']) {
+        outline: 2px solid var(--lg-focus) !important;
+        outline-offset: 1px !important;
+    }
+
+    /* List rows and tiles draw their rounded fill inside a square box, so the ring gets the round shape here. */
+    :is([role='treeitem'], [role='option'], [role='row'], [role='listitem']):focus-visible {
+        border-radius: var(--lg-radius-sm) !important;
+    }
+
+    :is([role='combobox'], .air-skin-button):focus-visible {
+        border-radius: var(--lg-radius-full) !important;
+    }
+
+    :is(a, [class*='link']):focus-visible {
+        border-radius: 6px !important;
+    }
 }
 
 /* ------------------------------------------------------------------ */
@@ -614,14 +640,15 @@ html[data-lg-blur='off'] {
     image-rendering: auto;
 }
 
+/* 15 px like the standard look, so the labels of Volt stay in the middle of their box. */
 input[type='checkbox'],
 .form-check-input[type='checkbox'] {
-    width: 18px;
-    height: 18px;
-    min-width: 18px;
+    width: 15px;
+    height: 15px;
+    min-width: 15px;
     border: 1px solid var(--lg-hairline-strong);
-    border-radius: 6px;
-    background: var(--lg-card) no-repeat center / 12px 12px;
+    border-radius: 5px;
+    background: var(--lg-card) no-repeat center / 11px 11px;
     image-rendering: auto;
     transition: transform var(--lg-motion) var(--lg-ease);
 }
@@ -667,6 +694,12 @@ input[type='radio']:active {
 
     .habbo-dropmenu.habbo-dropmenu:hover {
         background-color: var(--lg-select-hover) !important;
+    }
+
+    /* The caption is in the middle at every field height: its capitals are 7 px high and start 3 px below its top. */
+    .habbo-dropmenu.habbo-dropmenu .habbo-dropmenu-caption {
+        top: calc(50% - 6.5px) !important;
+        top: round(calc(50% - 6.5px), 1px) !important;
     }
 
     .habbo-dropmenu-popup {
@@ -818,7 +851,6 @@ input[type='radio']:active {
         box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
         color: var(--lg-text) !important;
         text-shadow: none !important;
-        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     [data-volt-part='menu-item'] + [data-volt-part='menu-item'] {
@@ -835,7 +867,7 @@ input[type='radio']:active {
     }
 
     [data-volt-part='menu-item']:active {
-        transform: scale(0.97) !important;
+        translate: 0 1px !important;
     }
 
     [data-volt-part='menu-item']::before {
@@ -1039,7 +1071,7 @@ input[type='radio']:active {
 }
 
 .tb-nav-clip .tb-slot:active .tb-icon {
-    transform: scale(0.94);
+    translate: 0 1px;
 }
 
 /* The me menu above the toolbar. */
@@ -1302,10 +1334,6 @@ input[type='radio']:active {
     gap: 5px;
 }
 
-[data-volt-part='purse'] :is(.volt-purse__btn--join, .volt-purse__btn--earnings) {
-    transition: transform var(--lg-motion) var(--lg-ease);
-}
-
 [data-volt-part='purse'] :is(.volt-purse__btn--join, .volt-purse__btn--earnings)::before {
     border: 1px solid var(--lg-hairline);
     border-image: none;
@@ -1320,7 +1348,7 @@ input[type='radio']:active {
 
 [data-volt-part='purse'] :is(.volt-purse__btn--join, .volt-purse__btn--earnings):active {
     filter: none;
-    transform: scale(0.97);
+    translate: 0 1px;
 }
 
 [data-volt-part='purse'] :is(.volt-purse__btn--help, .volt-purse__btn--logout, .volt-purse__btn--settings) {
@@ -1328,7 +1356,6 @@ input[type='radio']:active {
     border-image: none;
     border-radius: 7px;
     box-shadow: inset 0 0 0 1px rgba(28, 34, 52, 0.12);
-    transition: transform var(--lg-motion) var(--lg-ease);
 }
 
 [data-volt-part='purse'] .volt-purse__btn--help {
@@ -1344,7 +1371,7 @@ input[type='radio']:active {
 }
 
 [data-volt-part='purse'] :is(.volt-purse__btn--help, .volt-purse__btn--logout, .volt-purse__btn--settings):active {
-    transform: scale(0.94);
+    translate: 0 1px;
 }
 
 /* The 19 px buttons lost the 3 px skin border, so the label and the icon are centred again in the whole button. */
@@ -1438,11 +1465,10 @@ input[type='radio']:active {
     border-radius: 10px;
     background: var(--lg-card);
     box-shadow: inset 0 0 0 1px var(--lg-hairline);
-    transition: transform var(--lg-motion) var(--lg-ease);
 }
 
 [data-volt-part='friend-bar'] .friend-bar-add-tab:active {
-    transform: scale(0.97);
+    translate: 0 1px;
 }
 
 /* The head sticks out of the tab, but stays inside the toolbar group. */
@@ -7109,18 +7135,9 @@ html[data-volt-touch='on'] .volt-touch-placement__place:disabled {
 /* Motion                                                              */
 /* ------------------------------------------------------------------ */
 
-/* The press motion of tabs is a forced rule, so turning it off is forced as well. */
+/* With less motion, a pressed check box or radio button keeps its size. Pressed buttons and tabs only move down 1 px. */
 @layer volt-theme-force {
     @media (prefers-reduced-motion: reduce) {
-        .air-skin-button,
-        [data-volt-part='tab'],
-        [data-volt-part='window-close'],
-        :is(.habbo-btn-secondary, .habbo-btn-slice, .habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green, .habbo-btn-danger) {
-            transition: none !important;
-        }
-
-        .air-skin-button:active,
-        [data-volt-part='tab']:active,
         input[type='checkbox']:active,
         input[type='radio']:active {
             transform: none !important;
