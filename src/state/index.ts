@@ -4,6 +4,7 @@ export * from './buildersClubStore';
 export * from './cameraWindowStore';
 export * from './chatHistoryWindowStore';
 export * from './collectiblesHubStore';
+export * from './collectiblesRewardBoxStore';
 export * from './createVoltStore';
 export * from './cursedDragonAdoptionStore';
 export * from './floorplanEditorStore';
