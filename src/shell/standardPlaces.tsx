@@ -8,8 +8,9 @@ import { PlaceView, usePartDrawsPlace, usePlaceElement } from './namedPlaces';
 
 // Volt draws a place at its standard spot only while no part draws it.
 
-/** Behind every part, so the room fills the page under the interface. */
-export const StandardCanvasPlace: FC<{}> = () => (usePartDrawsPlace('room.canvas') ? null : <PlaceView name="room.canvas" standard={true} className="w-full h-full" />);
+/** Behind every part and out of the flow, so the room fills the page under the interface and a root of a theme starts at the top. */
+export const StandardCanvasPlace: FC<{}> = () =>
+    usePartDrawsPlace('room.canvas') ? null : <PlaceView name="room.canvas" standard={true} className="absolute inset-0 -z-10 w-full h-full" />;
 
 const StandardChatPlace: FC<{}> = () => (usePartDrawsPlace('toolbar.chat-field') ? null : <ToolbarChatFrame standard={true} />);
 
