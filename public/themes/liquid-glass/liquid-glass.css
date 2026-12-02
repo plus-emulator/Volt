@@ -5529,13 +5529,16 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
         box-shadow: inset 0 0 0 2px var(--lg-select) !important;
     }
 
+    /* A pressed tile moves 1 px down like the buttons; a scaled tile would blur its pixel art. */
     .volt-achievements-air .air-achievements-category-tile:active {
-        transform: scale(0.97) !important;
+        transform: none !important;
+        translate: 0 1px !important;
     }
 
+    /* The header card, the badge grid and the details card share the left and the right edge. */
     .volt-achievements-air .air-achievements-category-header::before {
-        left: 10px !important;
-        width: 369px !important;
+        left: 12px !important;
+        width: 362px !important;
         height: 72px !important;
         border-radius: var(--lg-radius-card) !important;
         background: var(--lg-card) !important;
@@ -5569,6 +5572,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     }
 
     .volt-achievements-air .air-achievement-details::before {
+        width: 362px !important;
         border: 1px solid var(--lg-hairline) !important;
         border-image: none !important;
         border-radius: var(--lg-radius-card) !important;
@@ -5598,7 +5602,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 
 .volt-achievements-air .air-achievements-back {
     top: 20px;
-    left: 15px;
+    left: 20px;
     width: 32px;
     height: 32px;
     border-radius: var(--lg-radius-full);
@@ -5619,6 +5623,16 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 
 .volt-achievements-air .air-achievements-back:focus-visible {
     box-shadow: inset 0 0 0 1px var(--lg-select-edge), 0 0 0 2px rgba(99, 197, 233, 0.4);
+}
+
+.volt-achievements-air .air-achievement-details {
+    translate: -3px 0;
+}
+
+/* The content of a hovered tile stays in its place. */
+.volt-achievements-air .air-achievements-category-tile:is(:hover, :focus-visible) .air-achievements-category-content {
+    top: 1px;
+    left: 1px;
 }
 
 /* The category tiles have the same gap across and down; the grid stays centred in the window. */
