@@ -105,6 +105,8 @@ let hasThemeLook = false;
 const lookListeners = new Set<() => void>();
 
 const setThemeLook = (value: boolean) => {
+    if (hasThemeLook === value) return;
+
     hasThemeLook = value;
     for (const listener of [...lookListeners]) listener();
 };
