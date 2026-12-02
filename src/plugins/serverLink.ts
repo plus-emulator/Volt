@@ -196,7 +196,8 @@ const receive = (event: PluginMessageEvent) => {
     }
 
     if (name === PLUGIN_LIST) {
-        takeList(data);
+        // The list is never an answer, so its request number is always 0.
+        if (requestId === 0) takeList(data);
         return;
     }
 
