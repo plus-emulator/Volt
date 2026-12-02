@@ -5655,6 +5655,165 @@ input[type='radio']:active {
 }
 
 /* ------------------------------------------------------------------ */
+/* Group information, members and forum                                */
+/* ------------------------------------------------------------------ */
+
+/* The window caption is white text on black, laid over with screen. Inverted and laid over with multiply, it is dark on the glass. */
+@layer volt-theme-force {
+    .volt-card-shell:not(.volt-group-native) > .volt-group-native__text.is-title {
+        mix-blend-mode: multiply !important;
+    }
+}
+
+.volt-card-shell:not(.volt-group-native) > .volt-group-native__text.is-title canvas {
+    filter: invert(1);
+}
+
+.volt-group-members__entry::before {
+    border: 0;
+    border-image: none;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+/* The head stays inside the rounded tile. */
+.volt-group-members__head {
+    left: 1px;
+}
+
+.volt-forum__client::before {
+    background: transparent;
+}
+
+/* The help button of the forum is the round white help button of the other windows. */
+.volt-forum__help {
+    width: 20px;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7.6 7.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.7v.4' fill='none' stroke='%233b4150' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='14.6' r='1.1' fill='%233b4150'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    image-rendering: auto;
+}
+
+.volt-forum__help:hover {
+    background-color: var(--lg-select-hover);
+}
+
+.volt-forum__list::before {
+    border: 1px solid var(--lg-hairline-strong);
+    border-image: none;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card);
+}
+
+.volt-forum__button::before {
+    border: 0;
+    border-radius: var(--lg-radius-full);
+}
+
+.volt-forum__button:is(.is-grey, .is-plain)::before {
+    border-image: none;
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.volt-forum__button:is(.is-grey, .is-plain):hover:not(:disabled)::before {
+    background: var(--lg-select-hover);
+}
+
+.volt-forum__button:is(.is-grey, .is-plain):active:not(:disabled)::before {
+    background: var(--lg-card-sunken);
+}
+
+.volt-forum__button:is(.is-grey, .is-plain):disabled::before {
+    background: var(--lg-card-soft);
+}
+
+.volt-forum__button:is(.is-grey, .is-plain):disabled > * {
+    opacity: 0.5;
+}
+
+/* The blue button keeps its white label, so it stays blue: a darker blue for the contrast of the label. */
+.volt-forum__button.is-blue::before {
+    border-image: none;
+    background: #0b7ea3;
+    box-shadow: inset 0 0 0 1px rgba(0, 40, 70, 0.25);
+}
+
+.volt-forum__button.is-blue:hover:not(:disabled)::before {
+    background: #0a8db6;
+}
+
+.volt-forum__button.is-blue:active:not(:disabled)::before {
+    background: #096a8a;
+}
+
+.volt-forum__button.is-blue:disabled::before {
+    background: #7fb8cb;
+}
+
+/* ------------------------------------------------------------------ */
+/* Daily tasks: the task colours stay, the outlines are theme edges     */
+/* ------------------------------------------------------------------ */
+
+.air-dt-surface {
+    border-radius: 8px;
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    clip-path: none;
+}
+
+.air-dt-surface::before {
+    border-radius: 7px;
+    clip-path: none;
+}
+
+.air-dt-reward-title {
+    box-shadow: none;
+}
+
+.air-dt-reward-title::before {
+    border-radius: 8px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Chooser (users and furni)                                           */
+/* ------------------------------------------------------------------ */
+
+/* The search field draws its own pill; the box around it is not drawn. */
+.air-chooser__search {
+    border-color: transparent;
+    border-image: none;
+}
+
+.air-chooser__table {
+    border: 1px solid var(--lg-hairline-strong);
+    border-image: none;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card);
+}
+
+.air-chooser__footer {
+    color: var(--lg-text-muted);
+}
+
+/* ------------------------------------------------------------------ */
+/* Trax machine                                                        */
+/* ------------------------------------------------------------------ */
+
+/* Without a song the composer is an empty white card. */
+@layer volt-theme-force {
+    .volt-card-shell [style*='rgb(85, 101, 111)']:has(> .flex-1:only-child) {
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
+    }
+
+    .volt-card-shell [style*='rgb(85, 101, 111)'] > .flex-1:only-child [style*='color: rgba(255, 255, 255, 0.6)'] {
+        color: var(--lg-text-muted) !important;
+    }
+}
+
+/* ------------------------------------------------------------------ */
 /* Touch layout: the tabs of the full-screen catalogue and navigator    */
 /* keep their touch height and become pills like on desktop.            */
 /* ------------------------------------------------------------------ */
