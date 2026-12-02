@@ -30,11 +30,11 @@ export const WiredFurniSelectorView: FC<{}> = () => {
 };
 
 /** The native "pick furnis" section: the caption is the section title, the explanation the soft body text. */
-export const WiredFurniSelectorSection: FC<{ title?: string; hideInstructions?: boolean }> = ({ title, hideInstructions = false }) => {
+export const WiredFurniSelectorSection: FC<{ title?: string; hideInstructions?: boolean; limit?: number }> = ({ title, hideInstructions = false, limit: ownLimit }) => {
     const { trigger = null, furniIds = [], secondaryFurniIds = [], activePickSlot = 0 } = useWired();
 
     const count = (activePickSlot === 1 ? secondaryFurniIds : furniIds).length;
-    const limit = trigger?.maximumItemSelectionCount ?? 0;
+    const limit = ownLimit ?? trigger?.maximumItemSelectionCount ?? 0;
     const rawCaption = LocalizeText('wiredfurni.pickfurnis.caption', ['count', 'limit'], [count.toString(), limit.toString()]);
     const caption = /\d+\s*\/\s*\d+/.test(rawCaption) ? rawCaption : rawCaption.replace(/\[\s*\//, `[${count}/`);
 

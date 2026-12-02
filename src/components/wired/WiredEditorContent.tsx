@@ -1,9 +1,11 @@
 import { ConditionDefinition, TriggerDefinition, WiredActionDefinition, WiredAddonDefinition, WiredSelectorDefinition, WiredVariableDefinition } from '@volt/renderer';
 import { FC, Fragment, ReactNode, useCallback, useEffect, useMemo, useState } from 'react';
 import { useWired } from '../../hooks';
+import { isPluginCode } from '../../plugins/wiredEditors';
 import { WiredTouchCollapseContext } from './views/WiredNativeContext';
 import { NativeWiredActionLayoutView, NativeWiredAddonLayoutView, NativeWiredSelectorLayoutView, NativeWiredVariableLayoutView } from './views/WiredNativeLayoutViews';
 import { WiredConditionLayoutView } from './views/conditions/WiredConditionLayoutView';
+import { pluginWiredKind, WiredPluginEditorView } from './views/plugin/WiredPluginEditorView';
 import { WiredTriggerLayoutView } from './views/triggers/WiredTriggerLayoutView';
 
 export const WiredEditorContent: FC<{}> = () => {
@@ -34,8 +36,11 @@ export const WiredEditorContent: FC<{}> = () => {
     if (!trigger) return null;
 
     let content: ReactNode = null;
+    const pluginKind = isPluginCode(trigger.code) ? pluginWiredKind(trigger) : null;
 
-    if (trigger instanceof WiredActionDefinition) {
+    if (pluginKind) {
+        content = <Fragment key={`wired-plugin-${pluginKind}-${trigger.id}-${trigger.code}`}><WiredPluginEditorView kind={pluginKind} /></Fragment>;
+    } else if (trigger instanceof WiredActionDefinition) {
         content = <Fragment key={`wired-action-${trigger.id}-${trigger.code}`}>{NativeWiredActionLayoutView(trigger.code)}</Fragment>;
     } else if (trigger instanceof WiredSelectorDefinition) {
         content = <Fragment key={`wired-selector-${trigger.id}-${trigger.code}`}>{NativeWiredSelectorLayoutView(trigger.code)}</Fragment>;

@@ -55,7 +55,7 @@ const describe = (error: unknown) => (error instanceof Error ? error.message : S
 export const reportToServer = (plugin: PluginInstance, kind: string, error: unknown) => {
     if (plugin.messages === undefined) return;
 
-    const windowKind = /^the window (.+)$/.exec(kind);
+    const windowKind = /^the (?:window|Wired editor) (.+)$/.exec(kind);
 
     if (windowKind) reportClientError(plugin.id, 'render', `${windowKind[1]}: ${describe(error)}`);
     else reportClientError(plugin.id, kind === 'start' ? 'activate' : kind, describe(error));
