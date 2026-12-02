@@ -12,6 +12,7 @@ import {
 } from '@volt/renderer';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useGroupForumUnreadStore } from '../../../../state/groupForumUnreadStore';
+import { GroupForumJobs } from './GroupForumJobs';
 import { GroupForumView } from './GroupForumView';
 
 const state = vi.hoisted(() => ({
@@ -173,6 +174,15 @@ const forumData = (groupId: number) => ({
     }
 });
 
+// The links, the answers of the server and the unread count are jobs of the forum. They run next to the window, as in the shell, so they also work when a theme draws the window.
+const renderForum = () =>
+    render(
+        <>
+            <GroupForumJobs />
+            <GroupForumView />
+        </>
+    );
+
 const sent = (type: unknown) => state.send.mock.calls.map(([composer]) => composer).filter((composer) => composer instanceof (type as any));
 
 beforeEach(() => {
@@ -196,7 +206,7 @@ afterEach(() => {
 describe('GroupForumView forums list', () => {
     it('asks for the unread forums count at start and on every poll, and for the "My Forums" page while the window is open', () => {
         state.pollPeriod = 60;
-        render(<GroupForumView />);
+        renderForum();
 
         expect(state.send.mock.calls.map(([composer]) => composer)).toEqual([new GetUnreadForumsCountMessageComposer()]);
 
@@ -216,7 +226,7 @@ describe('GroupForumView forums list', () => {
     });
 
     it('opens the window with the list it asked for, drops any other list and counts the unread "My Forums"', () => {
-        render(<GroupForumView />);
+        renderForum();
 
         link('groupforum/list/my');
         expect(sent(GetForumsListMessageComposer)).toEqual([new GetForumsListMessageComposer(2, 0, 20)]);
@@ -232,7 +242,7 @@ describe('GroupForumView forums list', () => {
     });
 
     it('keeps the unread count of an unrequested "My Forums" answer without showing it', () => {
-        render(<GroupForumView />);
+        renderForum();
 
         dispatch(ForumsListMessageEvent, forumsList(2, [forum(5, 3)]));
         expect(useGroupForumUnreadStore.getState().unreadForumsCount).toBe(1);
@@ -243,7 +253,7 @@ describe('GroupForumView forums list', () => {
     });
 
     it('shows "1 / 0" for an empty list with every page button disabled', () => {
-        render(<GroupForumView />);
+        renderForum();
 
         link('groupforum/list/my');
         dispatch(ForumsListMessageEvent, forumsList(2, []));
@@ -253,7 +263,7 @@ describe('GroupForumView forums list', () => {
     });
 
     it('pages by asking for the list again from the page start', () => {
-        render(<GroupForumView />);
+        renderForum();
 
         link('groupforum/list/popular');
         dispatch(ForumsListMessageEvent, forumsList(1, [forum(1, 0)], 45, 20));
@@ -266,7 +276,7 @@ describe('GroupForumView forums list', () => {
     });
 
     it('marks every unread forum read, zeroes the count and closes the window on "Mark As Read"', () => {
-        render(<GroupForumView />);
+        renderForum();
 
         link('groupforum/list/my');
         dispatch(ForumsListMessageEvent, forumsList(2, [forum(5, 3, 12), forum(6, 0, 7), forum(7, 1, 2)]));
@@ -282,7 +292,7 @@ describe('GroupForumView forums list', () => {
     });
 
     it('opens a forum from its header or message counts, and the badge asks for the group details instead', () => {
-        render(<GroupForumView />);
+        renderForum();
 
         link('groupforum/list/my');
         dispatch(ForumsListMessageEvent, forumsList(2, [forum(5, 0)]));
@@ -296,7 +306,7 @@ describe('GroupForumView forums list', () => {
     });
 
     it('goes back to the list a forum was opened from, but closes the window of a forum opened by a link', () => {
-        render(<GroupForumView />);
+        renderForum();
 
         link('groupforum/list/active');
         dispatch(ForumsListMessageEvent, forumsList(0, [forum(5, 0)], 30, 20));
@@ -318,7 +328,7 @@ describe('GroupForumView forums list', () => {
     });
 
     it('opens a thread at the first message after the last one seen (onGoToFirstUnread)', () => {
-        render(<GroupForumView />);
+        renderForum();
 
         link('groupforum/5');
         dispatch(ForumDataMessageEvent, forumData(5));
@@ -337,7 +347,7 @@ describe('GroupForumView forums list', () => {
     });
 
     it('goes back to the first page of the thread list after posting a thread (onPostThreadMessage)', () => {
-        render(<GroupForumView />);
+        renderForum();
 
         link('groupforum/5');
         dispatch(ForumDataMessageEvent, forumData(5));
