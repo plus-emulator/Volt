@@ -5383,7 +5383,7 @@ input[type='radio']:active {
 
 .volt-camera-capture__body::before {
     top: 36px;
-    left: 9px;
+    left: 10px;
     width: 320px;
     height: 320px;
     border-radius: var(--lg-radius-card);
@@ -5391,8 +5391,18 @@ input[type='radio']:active {
     box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
 }
 
+/* The picture sits in the middle of the 340 px body: 10 px glass on both sides. */
 .volt-camera-capture .volt-camera-viewfinder {
+    left: 10px;
     border-radius: var(--lg-radius-card);
+}
+
+.volt-camera-capture__crosshair {
+    left: 11px;
+}
+
+.volt-camera-capture__flash {
+    left: 10px;
 }
 
 .volt-camera-capture__close {
@@ -5446,9 +5456,19 @@ input[type='radio']:active {
     text-shadow: none;
 }
 
+/* The time stands on the line of the text beside it: the room name, or the first line of the chat bubble. */
+.volt-chat-history-row > .volt-chat-history-time {
+    translate: 0 3px;
+}
+
+.volt-chat-history-chat-row > .volt-chat-history-time {
+    translate: 0 8px;
+}
+
+/* The handle has the fill of the panel it opens. */
 .volt-chat-history-handle {
     border-radius: 0 10px 10px 0;
-    background: var(--lg-bar);
+    background: var(--lg-glass-solid);
     box-shadow: var(--lg-edge), var(--lg-shadow-bar);
 }
 
