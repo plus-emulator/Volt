@@ -2,7 +2,7 @@ import { FC, useState } from 'react';
 import { localizeWithFallback } from '../api';
 import { Button, ClassicScrollAreaView, Text, VoltCardContentView, VoltCardHeaderView, VoltCardView } from '../common';
 import { isSafeMode } from './loading';
-import { describeServerLink, describeState, formatStatusReport, PluginStatusEntry, usePluginStatus } from './pluginStatus';
+import { describeServerLink, describeState, describeThemeSource, formatStatusReport, PluginStatusEntry, usePluginStatus } from './pluginStatus';
 
 const STATE_VARIANTS = { running: 'success', loading: 'gray', safe: 'gray', waiting: 'gray' } as const;
 const LINK_VARIANTS = { ready: 'success', 'no-list': 'danger', mismatch: 'danger' } as const;
@@ -37,6 +37,11 @@ const EntryView: FC<{ kind: string; entry: PluginStatusEntry }> = ({ kind, entry
         {(entry.loadMs !== undefined || !!entry.sizeBytes) && (
             <Text small variant="gray">
                 {[entry.loadMs !== undefined && `${Math.round(entry.loadMs)} ms`, !!entry.sizeBytes && `${(entry.sizeBytes / 1024).toFixed(1)} KB`].filter(Boolean).join(', ')}
+            </Text>
+        )}
+        {entry.source && (
+            <Text small variant="gray">
+                {describeThemeSource(entry.source)}
             </Text>
         )}
         {entry.server && (

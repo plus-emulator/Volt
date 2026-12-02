@@ -1,5 +1,7 @@
 {
     "plugins.enabled": [],
+    "theme.active": "",
+    "theme.choices": ["liquid-glass"],
     "landing.view.background_gradient_top.uri": "",
     "landing.view.background_gradient.uri": "",
     "landing.view.background_left.uri": "",

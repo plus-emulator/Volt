@@ -51,6 +51,8 @@ export interface PluginStatusEntry {
     messagesOut?: number;
     /** Only for the theme: the ids of its parts that failed. Volt draws its own part there for the rest of the session. */
     failedParts?: readonly string[];
+    /** Only for the theme: development mode, the pick of the player, or the default of the hotel. */
+    source?: 'development' | 'player' | 'hotel';
     problems: readonly PluginProblem[];
 }
 
@@ -73,6 +75,9 @@ export const setPluginStatus = (id: string, change: Partial<Omit<PluginStatusEnt
 
 export const setThemeStatus = (id: string, change: Partial<Omit<PluginStatusEntry, 'id' | 'problems'>>) =>
     usePluginStatus.setState((state) => ({ theme: { ...(state.theme?.id === id ? state.theme : newEntry(id)), ...change } }));
+
+/** The player picked the standard look, so no theme runs. */
+export const clearThemeStatus = () => usePluginStatus.setState({ theme: null });
 
 const describe = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
@@ -129,12 +134,21 @@ export const describeState = (state: PluginState) => STATE_TEXT[state];
 export const describeServerLink = ({ link, messages, serverMessages }: ServerLinkStatus) =>
     `server part: ${LINK_TEXT[link]}` + (link === 'mismatch' ? ` (${serverMessages} on the server, ${messages} here)` : `, messages ${messages}`);
 
+const THEME_SOURCES: Record<NonNullable<PluginStatusEntry['source']>, string> = {
+    development: 'from development mode',
+    player: 'picked by the player on this device',
+    hotel: 'the default of the hotel'
+};
+
+export const describeThemeSource = (source: NonNullable<PluginStatusEntry['source']>) => THEME_SOURCES[source];
+
 const formatEntry = (kind: string, entry: PluginStatusEntry) =>
     [
         `${kind} ${entry.id} ${entry.version ?? '-'}: ${describeState(entry.state)}` +
             (entry.loadMs === undefined ? '' : `, loaded in ${Math.round(entry.loadMs)} ms`) +
             (entry.sizeBytes ? `, ${entry.sizeBytes} bytes` : ''),
         ...(entry.server ? [`  ${describeServerLink(entry.server)}, ${entry.messagesIn ?? 0} messages in, ${entry.messagesOut ?? 0} out`] : []),
+        ...(entry.source ? [`  ${describeThemeSource(entry.source)}`] : []),
         ...entry.problems.map(
             (problem) => `  ${new Date(problem.time).toISOString()} ${problem.isError ? 'error' : 'warning'} (${problem.kind}): ${problem.message}`
         )

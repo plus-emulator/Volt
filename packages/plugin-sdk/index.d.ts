@@ -888,6 +888,9 @@ export interface PlaceProps {
  */
 export declare const Place: FC<PlaceProps>;
 
+/** A drop-down with the themes that the hotel offers and the pick of the player, as in the settings of Volt. It draws nothing when the hotel offers no choice. */
+export declare const ThemePicker: FC<{}>;
+
 export type VoltPartProps<Id extends PartId = PartId> = { id: Id } & PartProps[Id];
 
 /**
@@ -906,6 +909,31 @@ export interface VoltThemeApi {
     readonly parts: ThemeParts;
     /** The address of a file in the theme folder. */
     asset(path: string): string;
+    /** The themes the player can pick. A theme that replaces the settings window or the root should offer the pick, for example with `ThemePicker`. */
+    readonly choices: ThemeChoices;
+}
+
+export interface ThemeOption {
+    /** A theme id, or `standard` for the standard look of Volt. */
+    id: string;
+    /** The name from theme.json, or the id while the name loads. Volt translates the name of `standard` itself. */
+    name: string;
+}
+
+export interface ThemeChoiceState {
+    /** The standard look and each theme of `theme.choices`. Empty when the hotel offers no choice. */
+    options: readonly ThemeOption[];
+    /** The id of the option that is picked now. */
+    current: string;
+    /** A text for the player, for example when the picked theme failed and Volt shows the standard look. */
+    notice: string | null;
+}
+
+export interface ThemeChoices {
+    /** A React hook: the options, the pick and the notice. It draws again when they change. */
+    use(): ThemeChoiceState;
+    /** Picks a theme id, or `standard`. Volt takes back the running theme and applies the new one at once. The pick is kept on this device. */
+    pick(id: string): void;
 }
 
 export interface ThemeParts {

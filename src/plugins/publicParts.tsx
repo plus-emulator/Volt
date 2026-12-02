@@ -23,6 +23,7 @@ import type {
     WindowProps
 } from '../../packages/plugin-sdk';
 import { localizeWithFallback } from '../api';
+import { pickTheme, STANDARD_THEME, useThemeChoice } from './themeChoice';
 import {
     ClassicScrollAreaView,
     LayoutAvatarImageView,
@@ -283,6 +284,23 @@ const VoltPart = <Id extends PartId>(props: VoltPartProps<Id>) => {
 
     return <AnyInterfacePart {...props} />;
 };
+/** The themes that the hotel offers and the pick of the player, for a theme that draws its own settings. Nothing when the hotel offers no choice. */
+const ThemePicker: FC<{}> = () => {
+    const { options, current, notice } = useThemeChoice();
+
+    if (!options.length) return null;
+
+    return (
+        <div className="flex flex-col gap-1" data-volt-part="theme-picker">
+            <Dropdown
+                options={options.map((option) => ({ value: option.id, label: option.id === STANDARD_THEME ? localizeWithFallback('volt.theme.standard', 'Standard') : option.name }))}
+                value={current}
+                onChange={pickTheme}
+            />
+            {notice && <VoltText variant="danger">{notice}</VoltText>}
+        </div>
+    );
+};
 
 /** The public interface parts of the stable API. Each one is a thin cover over the part Volt uses itself. */
 export const publicParts = {
@@ -307,5 +325,6 @@ export const publicParts = {
     BadgeImage,
     PetImage,
     CurrencyIcon,
-    VoltPart
+    VoltPart,
+    ThemePicker
 };

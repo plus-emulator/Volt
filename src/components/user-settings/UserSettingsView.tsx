@@ -5,6 +5,7 @@ import { HabboDropMenuView } from '../../common/dropmenu/HabboDropMenuView';
 import { useWiredTools } from '../../hooks';
 import { UserSettingsSection, useUserSettingsStore } from '../../state/userSettings';
 import { useChatPreferences } from '../../hooks/useChatPreferences';
+import { pickTheme, STANDARD_THEME, useThemeChoice } from '../../plugins/themeChoice';
 import { AirSettingsVolumeRow } from './AirSettingsVolumeRow';
 import { CustomWordFilterSettingsView } from './CustomWordFilterSettingsView';
 import { SettingsWindow } from './SettingsWindow';
@@ -34,6 +35,7 @@ export const UserSettingsView: FC<{}> = () => {
     const onlineIndicatorPreference = useUserSettingsStore((state) => state.onlineIndicatorPreference);
     const { accountPreferences, updateAccountPreferences } = useWiredTools();
     const { chatPreferences, updateChatPreferences } = useChatPreferences();
+    const themeChoice = useThemeChoice();
 
     const close = (section: UserSettingsSection) => useUserSettingsStore.getState().setOpen((previous) => ({ ...previous, [section]: false }));
 
@@ -245,6 +247,27 @@ export const UserSettingsView: FC<{}> = () => {
                             width={222}
                             onSelect={saveOnlineIndicator}
                         />
+                        {themeChoice.options.length > 0 && (
+                            <>
+                                <div className="us-text us-label">{localizeWithFallback('volt.theme.title', 'Theme')}</div>
+                                <DropMenu
+                                    label={localizeWithFallback('volt.theme.title', 'Theme')}
+                                    left={0}
+                                    options={themeChoice.options.map((option) =>
+                                        option.id === STANDARD_THEME ? localizeWithFallback('volt.theme.standard', 'Standard') : option.name
+                                    )}
+                                    top={0}
+                                    value={Math.max(0, themeChoice.options.findIndex((option) => option.id === themeChoice.current))}
+                                    width={222}
+                                    onSelect={(index) => pickTheme(themeChoice.options[index].id)}
+                                />
+                                {themeChoice.notice && (
+                                    <div className="us-text us-text--multi" data-volt-theme-notice="" style={{ width: 222 }}>
+                                        {themeChoice.notice}
+                                    </div>
+                                )}
+                            </>
+                        )}
                     </div>
                     <button className="us-button us-other-back" type="button" onClick={() => close('other')}>
                         {backLabel}

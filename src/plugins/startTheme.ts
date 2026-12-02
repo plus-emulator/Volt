@@ -1,5 +1,6 @@
 import { GetConfiguration } from '@volt/renderer';
 import { ComponentType } from 'react';
+import { localizeWithFallback } from '../api';
 import { version as CONTRACT_VERSION } from '../../packages/plugin-sdk/contract/parts.json';
 import type { VoltTheme, VoltThemeApi } from '../../packages/plugin-sdk';
 import { isPartId, usePartReplacements } from '../shell/interfaceParts';
@@ -7,9 +8,10 @@ import { getDevTarget, watchDevBuilds } from './devMode';
 import { openFreezeCheck } from './freezeCheck';
 import { afterNextFrame, fetchJson, folderFileUrl, ID_RULE, isSafeMode, isValidId, LOAD_TIME_LIMIT_MS, styleFileUrls, versionedUrl, withTimeLimit } from './loading';
 import { hotelReady } from './pluginParts';
-import { addThemeProblem, setThemeStatus, usePluginStatus } from './pluginStatus';
+import { addThemeProblem, clearThemeStatus, setThemeStatus, usePluginStatus } from './pluginStatus';
 import { publicParts } from './publicParts';
 import { shareModules } from './shareModules';
+import { offerThemes, pickTheme, readThemeChoices, setThemeSwitcher, STANDARD_THEME, storeThemeChoice, takeStoredChoice, useThemeChoice } from './themeChoice';
 import { isThemeImageName, markThemeLook, setThemeImage, THEME_IMAGES, ThemeImageName } from './themeImages';
 
 interface ThemeManifest {
@@ -39,10 +41,10 @@ export const themeStarted = new Promise<void>((resolve) => {
 /** Theme code may replace parts only until the interface is drawn. A theme load that is still busy then changes nothing more. */
 let isSettled = false;
 
-/** True while development mode applies a new build of the theme. It may then replace parts of the drawn interface. */
-let isDevReload = false;
+/** True while Volt applies a theme to the drawn interface: a pick of the player, or a new build in development mode. It may then replace parts. */
+let isRunTimeLoad = false;
 
-const isLate = () => isSettled && !isDevReload;
+const isLate = () => isSettled && !isRunTimeLoad;
 
 /** What the theme changed on the page, in order. Volt undoes all of it when the theme fails or is too late. */
 const undoSteps: (() => void)[] = [];
@@ -196,7 +198,8 @@ const createThemeApi = (themeId: string, baseUrl: string, version: string): Volt
             undoSteps.push(() => usePartReplacements.setState((state) => ({ parts: Object.fromEntries(Object.entries(state.parts).filter(([partId]) => partId !== id)) })));
         }
     },
-    asset: (path) => versionedUrl(folderFileUrl(path, baseUrl, 'theme.asset()'), version)
+    asset: (path) => versionedUrl(folderFileUrl(path, baseUrl, 'theme.asset()'), version),
+    choices: { use: () => useThemeChoice(), pick: pickTheme }
 });
 
 const runThemeCode = async (themeId: string, baseUrl: string, version: string, entry: string) => {
@@ -293,44 +296,89 @@ const readThemeId = () => {
     return value;
 };
 
-/** Takes back the theme and applies the new build of development mode, with the theme code. */
-const reloadDevTheme = async (themeId: string, baseUrl: string) => {
-    isDevReload = true;
-    undoTheme();
-    setThemeStatus(themeId, { state: 'loading', failedParts: [] });
+/** Where the running theme comes from. The status window shows it. */
+type ThemeSource = 'development' | 'player' | 'hotel';
 
-    try {
-        await withTimeLimit(loadTheme(themeId, baseUrl), LOAD_TIME_LIMIT_MS, `it was not ready after ${LOAD_TIME_LIMIT_MS / 1000} seconds`);
-        console.info(`[theme] development mode: ${themeId} applied again`);
-    } catch (error) {
-        console.error(`[theme] development mode: the new build of ${themeId} failed, so Volt draws its own interface`, error);
-        addThemeProblem(themeId, 'load', error);
-        setThemeStatus(themeId, { state: 'failed' });
+/** Loads run one after the other, so two quick picks never mix their parts. */
+let runTimeLoads = Promise.resolve();
+
+/**
+ * Takes back the running theme and applies another one while the interface is on screen, with its code.
+ * Null applies the standard look. Gives the error when the theme failed; Volt then shows the standard look.
+ */
+const applyAtRunTime = (themeId: string | null, baseUrl: string, source: ThemeSource) =>
+    (runTimeLoads = runTimeLoads.then(async () => {
+        isRunTimeLoad = true;
         undoTheme();
-    } finally {
-        isDevReload = false;
+
+        try {
+            if (!themeId) {
+                clearThemeStatus();
+                return null;
+            }
+
+            setThemeStatus(themeId, { state: 'loading', failedParts: [], source });
+            await withTimeLimit(loadTheme(themeId, baseUrl), LOAD_TIME_LIMIT_MS, `it was not ready after ${LOAD_TIME_LIMIT_MS / 1000} seconds`);
+            console.info(`[theme] ${themeId} applied while the client runs`);
+            return null;
+        } catch (error) {
+            console.error(`[theme] ${themeId}: Volt draws its own interface, because ${error?.message ?? error}`, error);
+            addThemeProblem(themeId, 'load', error);
+            setThemeStatus(themeId, { state: 'failed' });
+            undoTheme();
+            return error;
+        } finally {
+            isRunTimeLoad = false;
+        }
+    }));
+
+const themeFolder = (themeId: string, deployBaseUrl: string) => new URL(`themes/${themeId}/`, deployBaseUrl).href;
+
+/** A pick in the settings. It applies at once. In safe mode it is only kept, for the next start. */
+const switchTheme = async (choice: string, deployBaseUrl: string) => {
+    storeThemeChoice(choice);
+    useThemeChoice.setState({ current: choice, notice: null });
+
+    if (isSafeMode()) {
+        useThemeChoice.setState({ notice: localizeWithFallback('volt.theme.safe', 'Volt runs without plugins and themes now. The theme shows at the next normal start.') });
+        return;
     }
+
+    const themeId = choice === STANDARD_THEME ? null : choice;
+    const error = await applyAtRunTime(themeId, themeId ? themeFolder(themeId, deployBaseUrl) : '', 'player');
+
+    if (error && useThemeChoice.getState().current === choice)
+        useThemeChoice.setState({ notice: localizeWithFallback('volt.theme.failed', 'This theme did not work, so you see the standard look. You can pick another theme.') });
 };
 
-/** Applies the theme named in the config, or the theme of development mode. Errors and a slow theme never stop Volt: it then draws its own interface. */
+/**
+ * Applies the theme of this player: the theme of development mode, else the pick of the player when the hotel offers it, else `theme.active`.
+ * Errors and a slow theme never stop Volt: it then draws its own interface.
+ */
 export const startTheme = async (deployBaseUrl: string) => {
     try {
         const configuredId = readThemeId();
+        const choices = readThemeChoices();
+        const stored = takeStoredChoice(choices);
         const devTarget = getDevTarget();
         const dev = devTarget && (await devTarget.then((target) => (target?.kind === 'theme' ? target : null)));
-        const themeId = dev?.id ?? configuredId;
+        const themeId = dev?.id ?? (stored ? (stored === STANDARD_THEME ? null : stored) : configuredId);
+        const source: ThemeSource = dev ? 'development' : stored ? 'player' : 'hotel';
+
+        offerThemes(choices, configuredId, stored ?? configuredId ?? STANDARD_THEME, deployBaseUrl);
+        setThemeSwitcher((choice) => void switchTheme(choice, deployBaseUrl));
 
         if (!themeId) return;
 
         if (isSafeMode()) {
             console.info('[theme] safe mode: Volt starts with the standard look');
-            setThemeStatus(themeId, { state: 'safe' });
+            setThemeStatus(themeId, { state: 'safe', source });
             return;
         }
 
-        setThemeStatus(themeId, { state: 'loading' });
+        setThemeStatus(themeId, { state: 'loading', source });
 
-        const baseUrl = dev?.baseUrl ?? new URL(`themes/${themeId}/`, deployBaseUrl).href;
+        const baseUrl = dev?.baseUrl ?? themeFolder(themeId, deployBaseUrl);
 
         await withTimeLimit(loadTheme(themeId, baseUrl), LOAD_TIME_LIMIT_MS, `it was not ready after ${LOAD_TIME_LIMIT_MS / 1000} seconds`).catch((error) => {
             console.error(`[theme] ${themeId}: Volt draws its own interface, because ${error?.message ?? error}`, error);
@@ -338,9 +386,11 @@ export const startTheme = async (deployBaseUrl: string) => {
             setThemeStatus(themeId, { state: 'failed' });
             isSettled = true;
             undoTheme();
+
+            if (source === 'player') useThemeChoice.setState({ notice: localizeWithFallback('volt.theme.failed', 'This theme did not work, so you see the standard look. You can pick another theme.') });
         });
 
-        if (dev) watchDevBuilds(dev, () => reloadDevTheme(themeId, baseUrl));
+        if (dev) watchDevBuilds(dev, () => applyAtRunTime(themeId, baseUrl, 'development').then(() => {}));
     } finally {
         isSettled = true;
         resolveThemeReady();
