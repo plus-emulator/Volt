@@ -10200,6 +10200,11 @@ html[data-volt-touch='on'] .volt-friends-touch .vft-field input::placeholder {
     color: var(--lg-text-muted);
 }
 
+/* The search tab has its own search button beside the field, so the field has no magnifier, as in Volt. */
+html[data-volt-touch='on'] .volt-friends-touch .vft-search input {
+    background-image: none;
+}
+
 html[data-volt-touch='on'] .volt-friends-touch .vft-list {
     margin: 0 8px 5px;
     border-radius: var(--lg-radius-card);
