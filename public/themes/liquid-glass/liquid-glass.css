@@ -5942,6 +5942,40 @@ input[type='radio']:active {
 }
 
 /* ------------------------------------------------------------------ */
+/* Jukebox playlist editor                                             */
+/* ------------------------------------------------------------------ */
+
+/* The two pane titles are light cards with dark text, in place of the green and blue bars. */
+@layer volt-theme-force {
+    .playlist-editor-pane > :is(.bg-success, .bg-primary) {
+        border-radius: var(--lg-radius-card) !important;
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
+    }
+
+    .playlist-editor-pane .playlist-bottom .btn {
+        border-color: transparent !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) border-box !important;
+        box-shadow: 0 0 0 1px var(--lg-hairline-strong) !important;
+        color: var(--lg-text) !important;
+    }
+
+    .playlist-editor-pane .playlist-bottom .btn:hover {
+        background: var(--lg-select-hover) border-box !important;
+    }
+
+    .playlist-editor-pane .playlist-bottom .btn:active {
+        background: var(--lg-card-sunken) border-box !important;
+    }
+}
+
+.playlist-editor-pane .playlist-bottom .btn + .btn {
+    margin-left: 6px;
+}
+
+/* ------------------------------------------------------------------ */
 /* Group information, members and forum                                */
 /* ------------------------------------------------------------------ */
 
