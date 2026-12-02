@@ -50,6 +50,8 @@ export interface WiredBaseViewProps {
     /** AIR advancedAlwaysVisible: the footer is the expanded AdvancedSettingsWrapperPreset (advancedBackgroundColor) with no toggle. */
     advancedAlwaysVisible?: boolean;
     selectionPreview?: ReactNode;
+    /** A pick limit below the one of the editor packet. */
+    pickLimit?: number;
     /** False keeps furni picking on but leaves its section out, for views that show it elsewhere. */
     showSelection?: boolean;
     /** Children are native sections (WiredSection) that bring their own splitters instead of one padded body. */
@@ -75,6 +77,7 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
         footerCollapsible = true,
         advancedAlwaysVisible = false,
         selectionPreview = null,
+        pickLimit = null,
         showSelection = true,
         nativeLayout = false,
         delay = null,
@@ -259,7 +262,7 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
     const supportsFurniPicking = requiresFurni > WiredFurniType.STUFF_SELECTION_OPTION_NONE;
     const isTouchCollapsed = isTouch && (areaSelectionActive || roomPickCollapsed);
     const activePickCount = (activePickSlot === 1 ? secondaryFurniIds : furniIds).length;
-    const activePickLimit = trigger?.maximumItemSelectionCount ?? 0;
+    const activePickLimit = pickLimit ?? trigger?.maximumItemSelectionCount ?? 0;
     const pickCountText = activePickLimit > 0 ? `${activePickCount}/${activePickLimit}` : `${activePickCount}`;
 
     const advancedLabel = LocalizeText(showFooter ? 'wiredfurni.params.sources.collapse' : 'wiredfurni.params.sources.expand');

@@ -68,8 +68,14 @@ export const PluginWiredTeamField: FC<{ label: string; value: number; onChange: 
     );
 };
 
-export const PluginWiredTextField: FC<{ label: string; value: string; maxLength?: number; onChange: (text: string) => void }> = ({ label, value, maxLength = 0, onChange }) => (
+export const PluginWiredTextField: FC<{ label: string; value: string; maxLength?: number; disabled?: boolean; onChange: (text: string) => void }> = ({
+    label,
+    value,
+    maxLength = 0,
+    disabled = false,
+    onChange
+}) => (
     <WiredSection title={String(label)}>
-        <WiredTextInput maxLength={maxLength} value={value ?? ''} onChange={onChange} />
+        <WiredTextInput disabled={disabled} maxLength={maxLength} value={value ?? ''} onChange={onChange} />
     </WiredSection>
 );
