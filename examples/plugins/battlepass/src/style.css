@@ -28,8 +28,10 @@
     cursor: pointer;
 }
 
-.battlepass-purse [data-volt-part] {
-    color: inherit;
+.battlepass-purse__level {
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
 .battlepass-purse__bar {

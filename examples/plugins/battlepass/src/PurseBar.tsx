@@ -1,4 +1,4 @@
-import { ProgressBar, Text } from 'volt-plugin-sdk';
+import { ProgressBar } from 'volt-plugin-sdk';
 import type { PluginStore, VoltPluginApi } from 'volt-plugin-sdk';
 import { isCurrentSeason, type PassState, type Season, tierProgress } from './pass';
 
@@ -14,9 +14,7 @@ export const PurseBar = ({ volt, season: seasonStore, pass }: { volt: VoltPlugin
     return (
         <button type="button" className="battlepass-purse" title={volt.text('battlepass.title')} onClick={() => volt.windows.open('battlepass.main')}>
             <img src={volt.asset('img/star.png')} alt="" />
-            <Text small bold>
-                {volt.text('battlepass.purse', { level: state.level })}
-            </Text>
+            <span className="battlepass-purse__level">{volt.text('battlepass.purse', { level: state.level })}</span>
             <span className="battlepass-purse__bar">
                 <ProgressBar value={progress.value} max={progress.max} />
             </span>
