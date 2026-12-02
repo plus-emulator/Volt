@@ -1,21 +1,16 @@
 import {
-    AddLinkEventTracker,
-    FloorHeightMapEvent,
     GetOccupiedTilesMessageComposer,
     GetRoomEntryTileMessageComposer,
-    ILinkEventTracker,
-    PerkAllowancesMessageEvent,
-    RemoveLinkEventTracker,
-    RoomEngineEvent,
     RoomEntryTileMessageEvent,
     RoomOccupiedTilesMessageEvent,
-    RoomVisualizationSettingsEvent,
     UpdateFloorPropertiesMessageComposer
 } from '@volt/renderer';
 import { FC, useEffect, useMemo, useRef, useState } from 'react';
 import { CreateLinkEvent, GetRoomSession, LocalizeText, Permission, SendMessageComposer, useVoltLayout } from '../../api';
 import { VoltCardContentView, VoltCardView } from '../../common';
-import { useHasPermission, useMessageEvent, useNotification, useVoltEvent } from '../../hooks';
+import { useHasPermission, useMessageEvent, useNotification } from '../../hooks';
+import { useFloorplanEditorStore } from '../../state/floorplanEditorStore';
+import { usePerkAllowed } from '../../state/perkAllowancesStore';
 import { AIR_FLOOR_ASSETS } from './air/airAssets';
 import { airHeightHex } from './air/airHeightColor';
 import { FloorplanEditorLegacyView } from './FloorplanEditorLegacyView';
@@ -82,7 +77,10 @@ export const FloorplanEditorView: FC<Props> = ({ externalSession }) => {
 const OfficialFloorplanEditor: FC = () => {
     const layout = useVoltLayout();
     const isTouch = layout !== 'desktop';
-    const [roomVisible, setRoomVisible] = useState(false);
+    const roomVisible = useFloorplanEditorStore((state) => state.isVisible);
+    const hideEditor = useFloorplanEditorStore((state) => state.hide);
+    const heightMap = useFloorplanEditorStore((state) => state.heightMap);
+    const visualization = useFloorplanEditorStore((state) => state.visualization);
     const [importExportVisible, setImportExportVisible] = useState(false);
     const [zoom, setZoom] = useState<1 | 2>(1);
     const [panMode, setPanMode] = useState(false);
@@ -103,7 +101,7 @@ const OfficialFloorplanEditor: FC = () => {
     const canSave = canSaveAnyRoom || !!GetRoomSession()?.isRoomOwner;
     const importCanSave = canSave;
     const { simpleAlert } = useNotification();
-    const [largeFloorPlans, setLargeFloorPlans] = useState(false);
+    const largeFloorPlans = usePerkAllowed('BUILDER_AT_WORK');
     const lastReceivedRef = useRef('');
     const planRef = useRef(plan);
     const previewStageRef = useRef<HTMLDivElement>(null);
@@ -124,8 +122,6 @@ const OfficialFloorplanEditor: FC = () => {
         ...liveState,
         brush: { h: drawingHeight, action: ACTION_FOR_MODE[drawMode] }
     }), [liveState, drawingHeight, drawMode]);
-
-    useVoltEvent<RoomEngineEvent>(RoomEngineEvent.DISPOSED, () => setRoomVisible(false));
 
     useEffect(() => {
         if (!roomVisible) return;
@@ -165,12 +161,6 @@ const OfficialFloorplanEditor: FC = () => {
         if (previewTimerRef.current !== null) window.clearInterval(previewTimerRef.current);
     }, []);
 
-    useMessageEvent<PerkAllowancesMessageEvent>(PerkAllowancesMessageEvent, (event) => {
-        const parser = event.getParser() as { isAllowed?: (code: string) => boolean; isPerkAllowed?: (code: string) => boolean } | undefined;
-
-        setLargeFloorPlans(Boolean(parser?.isAllowed?.('BUILDER_AT_WORK') || parser?.isPerkAllowed?.('BUILDER_AT_WORK')));
-    });
-
     useMessageEvent<RoomOccupiedTilesMessageEvent>(RoomOccupiedTilesMessageEvent, (event) => {
         const occupied = event.getParser().blockedTilesMap ?? [];
 
@@ -188,47 +178,31 @@ const OfficialFloorplanEditor: FC = () => {
         }));
     });
 
-    useMessageEvent<FloorHeightMapEvent>(FloorHeightMapEvent, (event) => {
-        const parser = event.getParser();
-        const loaded = loadOfficialMap(parser.model ?? '');
+    // FloorplanEditorJobs keeps the floor data of the room; each message is a new object, so each one is applied once.
+    useEffect(() => {
+        if (!heightMap) return;
 
-        lastReceivedRef.current = parser.model ?? '';
+        const loaded = loadOfficialMap(heightMap.model);
+
+        lastReceivedRef.current = heightMap.model;
         setPlan((current) => ({ ...loaded, reserved: current.reserved, entryX: current.entryX, entryY: current.entryY, entryDir: current.entryDir }));
         setPreviewPlan({ ...loaded, entryX: planRef.current.entryX, entryY: planRef.current.entryY, entryDir: planRef.current.entryDir });
-        fixedWallsWireRef.current = parser.wallHeight;
-        if (parser.wallHeight !== -1) setFixedWallsHeight(parser.wallHeight);
-        setWallsFixed(parser.wallHeight !== -1);
-    });
+        fixedWallsWireRef.current = heightMap.wallHeight;
+        if (heightMap.wallHeight !== -1) setFixedWallsHeight(heightMap.wallHeight);
+        setWallsFixed(heightMap.wallHeight !== -1);
+    }, [heightMap]);
 
-    useMessageEvent<RoomVisualizationSettingsEvent>(RoomVisualizationSettingsEvent, (event) => {
-        const parser = event.getParser();
-        const wall = asThickness(thicknessSelection(parser.thicknessWall));
-        const floor = asThickness(thicknessSelection(parser.thicknessFloor));
+    useEffect(() => {
+        if (!visualization) return;
+
+        const wall = asThickness(thicknessSelection(visualization.thicknessWall));
+        const floor = asThickness(thicknessSelection(visualization.thicknessFloor));
 
         setWallDrop(wall);
         setFloorDrop(floor);
         setCommittedWall(wall);
         setCommittedFloor(floor);
-    });
-
-    useEffect(() => {
-        const linkTracker: ILinkEventTracker = {
-            linkReceived: (url: string) => {
-                const parts = url.split('/');
-
-                if (parts.length < 2) return;
-
-                if (parts[1] === 'show') setRoomVisible(true);
-                else if (parts[1] === 'hide') setRoomVisible(false);
-                else if (parts[1] === 'toggle') setRoomVisible((value) => !value);
-            },
-            eventUrlPrefix: 'floor-editor/'
-        };
-
-        AddLinkEventTracker(linkTracker);
-
-        return () => RemoveLinkEventTracker(linkTracker);
-    }, []);
+    }, [visualization]);
 
     const acceptPlan = (next: OfficialFloorPlan, limited: boolean) => {
         setPlan(next);
@@ -356,7 +330,7 @@ const OfficialFloorplanEditor: FC = () => {
                             aria-label={LocalizeText('generic.close')}
                             className="volt-card-close-button"
                             type="button"
-                            onClick={() => setRoomVisible(false)}
+                            onClick={hideEditor}
                             onPointerDown={(event) => event.stopPropagation()}
                         />
                     </div>
@@ -615,7 +589,7 @@ const OfficialFloorplanEditor: FC = () => {
                                         if (importExportVisible) { setImportExportVisible(false); return; }
                                         setImportExportVisible(true);
                                     }}><span className="fp-bc-btn-label"><FloorplanNativeText background={0xffffff} color={0x000000} style={{ mixBlendMode: 'multiply' }} text={LocalizeText('floor.plan.editor.import.export')} textStyle="button_shiny_bold" /></span></button>
-                                    <button type="button" className="fp-bc-btn" data-testid="floorplan-cancel" onClick={() => setRoomVisible(false)}><span className="fp-bc-btn-label"><FloorplanNativeText background={0xffffff} color={0x000000} style={{ mixBlendMode: 'multiply' }} text={LocalizeText('floor.plan.editor.cancel')} textStyle="button_shiny_bold" /></span></button>
+                                    <button type="button" className="fp-bc-btn" data-testid="floorplan-cancel" onClick={hideEditor}><span className="fp-bc-btn-label"><FloorplanNativeText background={0xffffff} color={0x000000} style={{ mixBlendMode: 'multiply' }} text={LocalizeText('floor.plan.editor.cancel')} textStyle="button_shiny_bold" /></span></button>
                                     <button type="button" className="fp-bc-btn is-save" data-testid="floorplan-save" disabled={!canSave} onClick={saveFloorChanges}><span className="fp-bc-btn-label"><FloorplanNativeText background={0x000000} color={0xffffff} style={{ mixBlendMode: 'screen' }} text={LocalizeText('floor.plan.editor.save')} textStyle="button_shiny_bold" /></span></button>
                                 </div>
                             </div>

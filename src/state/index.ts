@@ -1,6 +1,7 @@
 export * from './buildersClubStore';
 export * from './cameraWindowStore';
 export * from './createVoltStore';
+export * from './floorplanEditorStore';
 export * from './friendsWindows';
 export * from './gameCenterWindowStore';
 export * from './groupForumUnreadStore';
