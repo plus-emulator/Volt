@@ -12,6 +12,7 @@ import { NativeTextHaloFilter } from '../common';
 import { useVoltEventReducer } from '../hooks';
 import { PluginWindowsView } from '../plugins/PluginViews';
 import { InterfaceJobs } from '../shell/interfaceJobs';
+// The shell takes the part from the file with the list of parts, so the list is loaded before the first part draws.
 import { InterfacePart } from '../shell/interfaceParts';
 import { StandardCanvasPlace, StandardPlaces } from '../shell/standardPlaces';
 

@@ -43,7 +43,7 @@ import {
     VoltCardView
 } from '../common';
 import { HabboDropMenuView } from '../common/dropmenu/HabboDropMenuView';
-import { InterfacePart, isPartId } from '../shell/interfaceParts';
+import { InterfacePart, isPartId } from '../shell/interfacePart';
 import { isPlaceName, PlaceView } from '../shell/namedPlaces';
 import { guard, PluginInstance } from './pluginRuntime';
 import { addPluginProblem, addThemeProblem, usePluginStatus } from './pluginStatus';

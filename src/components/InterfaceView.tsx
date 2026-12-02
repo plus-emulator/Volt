@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { FC } from 'react';
 import type { PartProps } from '../../packages/plugin-sdk';
-import { InterfacePart } from '../shell/interfaceParts';
+import { InterfacePart } from '../shell/interfacePart';
 
 /** The interface of Volt: the root part. A theme can draw its own root, and the shell around it stays. */
 export const InterfaceView: FC<PartProps['core.root']> = ({ isInRoom }) => (
