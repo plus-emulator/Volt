@@ -147,7 +147,7 @@ export default definePlugin({
         volt.chat.registerCommand(':battlepass-claim', (args) => {
             const level = Number(args[0]);
 
-            if (Number.isInteger(level) && level > 0) void claim(level, args[1]?.toLowerCase() === 'gold' ? 'Gold' : 'Free');
+            if (Number.isInteger(level) && level > 0) return claim(level, args[1]?.toLowerCase() === 'gold' ? 'Gold' : 'Free');
         });
     }
 });
