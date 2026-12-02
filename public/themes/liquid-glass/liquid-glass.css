@@ -5655,6 +5655,153 @@ input[type='radio']:active {
 }
 
 /* ------------------------------------------------------------------ */
+/* Wired box editors (trigger, effect, condition and plugin boxes)      */
+/* ------------------------------------------------------------------ */
+
+/* The frame is the glass window; the grey skin and its drop shadow filter are not drawn. */
+.volt-wired.volt-wired--official.volt-wired--style-illumina {
+    filter: none;
+}
+
+.volt-wired.volt-wired--official.volt-wired--style-illumina::before {
+    border-image: none;
+}
+
+.volt-wired--official .volt-wired__banner-canvas {
+    opacity: 0;
+}
+
+.volt-wired--official .volt-wired__summary-title {
+    text-shadow: none;
+}
+
+.volt-wired--official .volt-wired__splitter {
+    background: linear-gradient(to bottom, var(--lg-hairline-strong) 0 1px, transparent 1px);
+}
+
+.volt-wired--official .volt-wired__shell-caption {
+    top: 9px;
+    color: var(--lg-text);
+    font-family: var(--lg-font);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 20px;
+    text-shadow: none;
+}
+
+.volt-wired--official .volt-wired__shell-close {
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-danger);
+    box-shadow: inset 0 0 0 1px rgba(120, 0, 0, 0.18);
+}
+
+.volt-wired--official .volt-wired__shell-close::before,
+.volt-wired--official .volt-wired__shell-close::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 10px;
+    height: 2px;
+    margin: auto;
+    border-radius: 2px;
+    background: #ffffff;
+    transform: rotate(45deg);
+}
+
+.volt-wired--official .volt-wired__shell-close::after {
+    transform: rotate(-45deg);
+}
+
+.volt-wired--official .volt-wired__shell-close:hover {
+    background: var(--lg-danger-hover);
+}
+
+.volt-wired--official .volt-wired__shell-close:active {
+    background: var(--lg-danger-pressed);
+}
+
+.volt-wired--official .volt-wired__shell-menu-toggle {
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 7h8M6 10h8M6 13h8' fill='none' stroke='%233b4150' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / 20px 20px no-repeat;
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.volt-wired--official .volt-wired__shell-menu-toggle:hover {
+    background-color: var(--lg-select-hover);
+}
+
+.volt-wired--official .volt-wired__shell-menu-toggle:active {
+    background-color: var(--lg-card-sunken);
+}
+
+/* Fields: a white pill in place of the skin; the field inside it has no frame of its own. */
+.volt-wired--official .volt-wired__input-box::before {
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.volt-wired--official .volt-wired__input-box.is-invalid::before {
+    filter: none;
+    box-shadow: inset 0 0 0 1px var(--lg-danger);
+}
+
+@layer volt-theme-force {
+    .volt-wired--official .volt-wired__input-box input.volt-wired__input-field {
+        border: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        outline: 0 !important;
+    }
+
+    .volt-wired--native-layout .volt-wired__section--body :is(input[type='text'], input[type='number'], .form-control):not(.volt-wired__input-field) {
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
+        image-rendering: auto !important;
+    }
+
+    /* Radio buttons and check boxes keep the size of the native rows, so the rows keep their places. */
+    .volt-wired .volt-wired__option input[type='radio'] {
+        width: 12px !important;
+        height: 12px !important;
+        min-width: 12px !important;
+        margin: 2px 0 !important;
+    }
+
+    .volt-wired .volt-wired__option input[type='checkbox'] {
+        width: 18px !important;
+        height: 18px !important;
+        min-width: 18px !important;
+        margin: 1px 0 2px !important;
+    }
+}
+
+/* Buttons: white pills in place of the skin. */
+.volt-wired--official .volt-wired__shell-button {
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    text-shadow: none;
+}
+
+.volt-wired--official .volt-wired__shell-button :is(.volt-wired__shell-button-skin, .volt-wired__shell-button-etching, .volt-wired__shell-button-curve) {
+    display: none;
+}
+
+.volt-wired--official .volt-wired__shell-button:enabled:hover {
+    background: var(--lg-select-hover);
+}
+
+.volt-wired--official .volt-wired__shell-button:enabled:active {
+    background: var(--lg-card-sunken);
+}
+
+.volt-wired--official .volt-wired__shell-button:disabled {
+    background: var(--lg-card-soft);
+}
+
+/* ------------------------------------------------------------------ */
 /* Group information, members and forum                                */
 /* ------------------------------------------------------------------ */
 
