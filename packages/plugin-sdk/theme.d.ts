@@ -28,7 +28,8 @@ export interface VoltThemeManifest {
     images?: { [Name in ThemeImageName]?: ThemeImageFile<Name> };
     /**
      * Level 3: CSS files. They load outside every CSS layer, so a normal rule wins over Volt and plugin CSS.
-     * To win over a Volt rule with `!important`, write the rule with `!important` inside `@layer volt-theme-force { ... }`.
+     * A Volt or plugin rule with `!important` wins over a theme rule with `!important` outside the layers.
+     * To win over such a rule, write the rule with `!important` inside `@layer volt-theme-force { ... }`.
      * Select the public part names, such as `[data-volt-part='window-header']`, not the classes of Volt.
      */
     styles?: string[];

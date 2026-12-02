@@ -1,6 +1,8 @@
 // The order of the CSS cascade layers. A later layer wins over an earlier one; CSS outside every
-// layer (theme CSS) wins over all of them. For `!important` the order turns around, so a theme
-// that must beat a Volt `!important` rule writes its own `!important` rule in `volt-theme-force`.
+// layer (theme CSS) wins over all of them. For `!important` the order turns around: an earlier layer
+// wins, and every layer wins over CSS outside the layers. So a Volt or plugin `!important` rule beats a
+// theme `!important` rule outside the layers. A theme that must beat one writes its own `!important`
+// rule in `volt-theme-force`.
 const VOLT_LAYER = 'volt';
 const TAILWIND_LAYERS = [ 'properties', 'theme', 'base', 'components', 'utilities' ];
 const LAYERS = [ 'volt-theme-force', ...TAILWIND_LAYERS, VOLT_LAYER, 'volt-plugins' ];
