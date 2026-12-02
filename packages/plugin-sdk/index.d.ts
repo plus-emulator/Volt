@@ -291,7 +291,10 @@ export interface PlaceProps {
     style?: CSSProperties;
 }
 
-/** Marks where Volt draws the part that belongs in this place. Without it, Volt puts the chat field at its standard place. */
+/**
+ * Marks where Volt draws the part that belongs in this place. Without it, Volt puts the chat field at its standard place.
+ * Only a theme part takes a place. In a plugin window it is a plain element, and the plugin gets a warning.
+ */
 export declare const Place: FC<PlaceProps>;
 
 /** The object that the theme code gets. */

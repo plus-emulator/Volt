@@ -1,9 +1,10 @@
-import { ChangeEvent, createContext, FC, useContext } from 'react';
+import { ChangeEvent, createContext, FC, useContext, useEffect } from 'react';
 import type {
     ButtonProps,
     CheckboxProps,
     FlexProps,
     InputProps,
+    PlaceProps,
     ProgressBarProps,
     ScrollAreaProps,
     TabsProps,
@@ -23,8 +24,9 @@ import {
     VoltCardTabsView,
     VoltCardView
 } from '../common';
-import { Place } from '../shell/namedPlaces';
+import { isPlaceName, PlaceView } from '../shell/namedPlaces';
 import { guard, PluginInstance } from './pluginRuntime';
+import { addPluginProblem, addThemeProblem, usePluginStatus } from './pluginStatus';
 
 interface PluginScope {
     plugin: PluginInstance | null;
@@ -160,6 +162,30 @@ const LoadingSpinner: FC<{}> = () => (
         <VoltText variant="gray">{localizeWithFallback('generic.loading', 'Loading...')}</VoltText>
     </div>
 );
+
+/** Only a theme part takes a named place. In a plugin window, or with a name that is not a place, it is a plain element. */
+const Place: FC<PlaceProps> = ({ name, id, className, style }) => {
+    const { plugin } = useContext(PluginScopeContext);
+    const problem = plugin ? `<Place name="${name}"> is only for themes, so it takes no place in a plugin window` : isPlaceName(name) ? null : `"${name}" is not the name of a place`;
+
+    useEffect(() => {
+        if (!problem) return;
+
+        const themeId = usePluginStatus.getState().theme?.id;
+
+        if (plugin) {
+            console.warn(`[plugins] ${plugin.id}: ${problem}`);
+            addPluginProblem(plugin.id, 'place', new Error(problem), false);
+        } else if (themeId) {
+            console.warn(`[theme] ${themeId}: ${problem}`);
+            addThemeProblem(themeId, 'place', new Error(problem), false);
+        }
+    }, [plugin, problem]);
+
+    if (problem) return <div id={id} className={className} style={style} />;
+
+    return <PlaceView name={name} standard={false} id={id} className={className} style={style} />;
+};
 
 /** The public interface parts of the stable API. Each one is a thin cover over the part Volt uses itself. */
 export const publicParts = { Window, Button, Text, Tabs, Input, Checkbox, Flex, Column, ScrollArea, ProgressBar, LoadingSpinner, Place };

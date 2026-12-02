@@ -1,9 +1,11 @@
 import { FC, HTMLAttributes, useCallback } from 'react';
-import type { PlaceName, PlaceProps } from '../../packages/plugin-sdk';
+import type { PlaceName } from '../../packages/plugin-sdk';
 import { createVoltStore } from '../state/createVoltStore';
 
 /** The places a part holds for another part. The contract lists these names. */
 export const PLACE_NAMES = ['toolbar.chat-field', 'toolbar.friend-bar'] as const satisfies readonly PlaceName[];
+
+export const isPlaceName = (name: unknown): name is PlaceName => (PLACE_NAMES as readonly unknown[]).includes(name);
 
 interface PlaceEntry {
     element: HTMLElement;
@@ -45,5 +47,3 @@ export const PlaceView: FC<PlaceViewProps> = ({ name, standard, ...rest }) => {
     return <div ref={register} data-volt-place={name} {...rest} />;
 };
 
-/** The public `Place` part of the SDK. */
-export const Place: FC<PlaceProps> = ({ name, id, className, style }) => <PlaceView name={name} standard={false} id={id} className={className} style={style} />;
