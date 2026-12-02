@@ -2,7 +2,8 @@
  * Liquid glass: the interface of Volt with a light glass look.
  *
  * Speed rules of this file:
- * - No blur. Windows, bars, menus and inner areas use solid fills, so every surface has one tone over any room.
+ * - Only the window frame is blurred (one blurred surface per window). Bars, menus and inner areas use solid fills.
+ * - No blur on touch devices, with reduced transparency, or without backdrop-filter. There windows are solid.
  * - Only transform and opacity animate. One shadow per surface. No filter on large areas.
  *
  * Rules that must beat an !important rule of Volt go into the layer volt-theme-force.
@@ -11,7 +12,8 @@
 :root {
     --lg-text: #20242d;
     --lg-text-soft: #3b4150;
-    --lg-text-muted: #5f6673;
+    /* 4.5 to 1 on the window glass over a black room. */
+    --lg-text-muted: #4b5160;
     /* Yellow is only for the one main action of a window. Selections use the soft blue of Volt. */
     --lg-accent: #ffd45e;
     --lg-accent-hover: #ffdc7a;
@@ -38,18 +40,21 @@
     --lg-select-soft: #e4f4fb;
     --lg-select-hover: #e6f4fb;
     --lg-select-ring: 0 0 0 2px var(--lg-select);
-    /* The darker blue of the selections, with 3 to 1 against the glass. */
-    --lg-focus: #1c7fa8;
+    /* The darker blue of the selections, with 3 to 1 against the glass over a black room. */
+    --lg-focus: #1a7499;
     /* Tabs are opaque, so every tab of a row has the same shade whatever lies behind the glass. Hover is darker, so it never looks selected. */
     --lg-tab: #e3e5ea;
     --lg-tab-hover: #d8dadf;
     /* A selected tab: a white pill with a soft shadow and a hairline ring outside its edge, so it keeps the size of the others. */
     --lg-tab-selected-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), 0 0 0 1px var(--lg-hairline);
 
-    /* Opaque: a nearly solid fill shows sharp ghosts of what lies behind it, and a see-through window gets darker over a
-       dark room than the bars next to it. Windows and bars share this one fill. */
+    /* Windows are slightly see-through glass with blur behind it; the room shows softly through them. Without blur
+       they are solid, because a see-through fill without blur shows sharp ghosts of what lies behind it. */
+    --lg-glass: rgba(246, 247, 251, 0.82);
     --lg-glass-solid: #f4f5f9;
+    --lg-blur: none;
     --lg-window-fill: var(--lg-glass-solid);
+    /* Bars are always on screen and have no blur, so they are solid. */
     --lg-bar: var(--lg-glass-solid);
     --lg-bar-dark: rgba(30, 33, 42, 0.86);
 
@@ -78,6 +83,25 @@
     }
 }
 
+/* Blur only where it is cheap enough: a desktop with a fine pointer and a browser with backdrop-filter. */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    @media (hover: hover) and (pointer: fine) {
+        html:not([data-volt-touch='on']) {
+            --lg-blur: blur(24px) saturate(1.6);
+            --lg-window-fill: var(--lg-glass);
+        }
+    }
+}
+
+/* These selectors have the weight of the blur rule above and come later, so they win. */
+@media (prefers-reduced-transparency: reduce) {
+    html[lang],
+    html:not([lang]) {
+        --lg-blur: none;
+        --lg-window-fill: var(--lg-glass-solid);
+    }
+}
+
 /* ------------------------------------------------------------------ */
 /* Window frame                                                        */
 /* The frame keeps the size and the inner layout of Volt. Only the     */
@@ -103,6 +127,12 @@
         border-radius: var(--lg-radius-frame) !important;
     }
 
+    /* A window inside a window is not blurred again. */
+    [data-volt-part='window'] [data-volt-part='window'] {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+
     [data-volt-part='window'].volt-card-frame-3 > [data-volt-part='window-content']:last-child,
     [data-volt-part='window'].volt-card-frame-3 > [data-volt-part='window-content']:nth-last-child(2) {
         border-radius: 0 0 calc(var(--lg-radius-frame) - 4px) calc(var(--lg-radius-frame) - 4px) !important;
@@ -125,6 +155,8 @@
 }
 
 [data-volt-part='window'] {
+    -webkit-backdrop-filter: var(--lg-blur);
+    backdrop-filter: var(--lg-blur);
     color: var(--lg-text);
     image-rendering: auto;
 }
@@ -1361,7 +1393,9 @@ input[type='radio']:active {
    look: glass, a white card for the messages, a white OK pill and the round red close button. */
 .volt-native-motd {
     border-radius: var(--lg-radius-frame);
-    background: var(--lg-top-light), var(--lg-glass-solid);
+    background: var(--lg-top-light), var(--lg-window-fill);
+    -webkit-backdrop-filter: var(--lg-blur);
+    backdrop-filter: var(--lg-blur);
     box-shadow: var(--lg-edge), var(--lg-shadow-window);
 }
 
@@ -2998,10 +3032,6 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
 /* ------------------------------------------------------------------ */
 
 @layer volt-theme-force {
-    [data-volt-part='window'].volt-catalog-window {
-        background: var(--lg-top-light), var(--lg-glass-solid) !important;
-        backdrop-filter: none !important;
-    }
 
     /* The tab row starts at the left edge of the page header and the page list below it. */
     .volt-catalog-window .volt-catalog-tabs-shell {
@@ -3304,10 +3334,6 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
     top: 4px;
 }
 
-/* A dense solid frame: the catalog is large, and what is behind it must not tint it. */
-[data-volt-part='window'].volt-catalog-window {
-    -webkit-backdrop-filter: none;
-}
 
 .volt-catalog-window .volt-catalog-standard-header {
     box-shadow: none;
@@ -4556,7 +4582,9 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
        their state is only drawn there. */
 .native0-frame {
     border-radius: var(--lg-radius-frame);
-    background: var(--lg-top-light), var(--lg-glass-solid);
+    background: var(--lg-top-light), var(--lg-window-fill);
+    -webkit-backdrop-filter: var(--lg-blur);
+    backdrop-filter: var(--lg-blur);
     box-shadow: var(--lg-edge), var(--lg-shadow-window);
     filter: none;
 }
@@ -4618,7 +4646,9 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
    buttons into canvases. Those are hidden and drawn with CSS; the white text rasters are drawn dark. */
 .native3-frame {
     border-radius: var(--lg-radius-frame);
-    background: var(--lg-top-light), var(--lg-glass-solid);
+    background: var(--lg-top-light), var(--lg-window-fill);
+    -webkit-backdrop-filter: var(--lg-blur);
+    backdrop-filter: var(--lg-blur);
     box-shadow: var(--lg-edge), var(--lg-shadow-window);
     filter: none;
 }
@@ -5066,6 +5096,7 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
     }
 }
 
+/* The frame of the settings windows is drawn by an inner layer, so that layer carries the blur. */
 [data-volt-part='window'].us-window {
     overflow: visible;
     -webkit-backdrop-filter: none;
@@ -5077,8 +5108,10 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
     border: 0;
     border-image: none;
     border-radius: var(--lg-radius-frame);
-    background: var(--lg-top-light), var(--lg-glass-solid);
+    background: var(--lg-top-light), var(--lg-window-fill);
     box-shadow: var(--lg-edge), var(--lg-shadow-window);
+    -webkit-backdrop-filter: var(--lg-blur);
+    backdrop-filter: var(--lg-blur);
 }
 
 .us-window,
@@ -7317,7 +7350,9 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 
 .volt-camera-capture__body {
     border-radius: 18px;
-    background: var(--lg-top-light), var(--lg-glass-solid);
+    background: var(--lg-top-light), var(--lg-window-fill);
+    -webkit-backdrop-filter: var(--lg-blur);
+    backdrop-filter: var(--lg-blur);
     box-shadow: var(--lg-edge), var(--lg-shadow-window);
 }
 
@@ -7770,7 +7805,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 }
 
 [data-volt-status] [class~='text-(--habbo-success)'] {
-    color: #0b6b1e;
+    color: #0a601b;
 }
 
 /* ------------------------------------------------------------------ */
@@ -8085,7 +8120,9 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 
 .volt-dimmer {
     border-radius: var(--lg-radius-frame);
-    background: var(--lg-top-light), var(--lg-glass-solid);
+    background: var(--lg-top-light), var(--lg-window-fill);
+    -webkit-backdrop-filter: var(--lg-blur);
+    backdrop-filter: var(--lg-blur);
     box-shadow: var(--lg-edge), var(--lg-shadow-window);
     filter: none;
 }

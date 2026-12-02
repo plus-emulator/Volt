@@ -19,7 +19,7 @@
         "--volt-toolbar-background": "rgba(250, 251, 253, 0.9)",
         "--volt-hud-strip": "#f4f5f9",
         "--habbo-text": "#2a2f3a",
-        "--habbo-text-muted": "#5f6673",
+        "--habbo-text-muted": "#4b5160",
         "--habbo-tab": "rgba(28, 34, 52, 0.12)",
         "--habbo-select": "#63c5e9",
         "--habbo-select-outer": "#82d1ed",
@@ -46,7 +46,7 @@
         "--catalog-standard-select": "#63c5e9",
         "--catalog-standard-select-outer": "#82d1ed",
         "--catalog-standard-text": "#20242d",
-        "--catalog-standard-muted": "#5f6673",
+        "--catalog-standard-muted": "#4b5160",
         "--notification-command-search-bg": "#ffffff",
         "--notification-command-search-border": "rgba(28, 34, 52, 0.2)"
     },
