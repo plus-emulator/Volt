@@ -51,6 +51,8 @@ interface LinkedPart {
     run: PluginInstance | null;
     /** The start counter of the server plugin that the current start belongs to. */
     start: number;
+    /** A suspect of the freeze check starts alone, until one start of it is done. */
+    alone: boolean;
 }
 
 const readEnabledIds = (): string[] => {
@@ -251,7 +253,7 @@ const stopRun = (part: LinkedPart, reason: string) => {
 };
 
 /** Starts, stops or starts again a client part, so that it follows the list of server plugins. */
-const followServer = (part: LinkedPart, freezeCheck: FreezeCheck, alone = false) => {
+const followServer = (part: LinkedPart, freezeCheck: FreezeCheck) => {
     const { id } = part.loaded.manifest;
 
     // A start that stopped by itself, after errors or in its start, stays off for this session.
@@ -271,11 +273,16 @@ const followServer = (part: LinkedPart, freezeCheck: FreezeCheck, alone = false)
     if (part.run && part.start === server.start) return Promise.resolve();
 
     stopRun(part, 'the server plugin started again');
+
+    const run = createRun(part.loaded);
+
     part.start = server.start;
-    part.run = createRun(part.loaded);
+    part.run = run;
     setPluginStatus(id, { state: 'loading', server: status });
 
-    return runPlugin(part.loaded, part.run, alone, freezeCheck);
+    return runPlugin(part.loaded, run, part.alone, freezeCheck).then(() => {
+        if (!run.stopped) part.alone = false;
+    });
 };
 
 /** Loads the plugins named in the config. Nothing in the start of Volt waits for this. */
@@ -300,12 +307,20 @@ export const startPlugins = async (deployBaseUrl: string) => {
     const suspects: LoadedPlugin[] = [];
     let listKnown: () => void;
     const isListKnown = new Promise<void>((resolve) => (listKnown = resolve));
-    const followAll = () => linkedParts.forEach((part) => void followServer(part, freezeCheck));
+    /** The other parts start together. Then each suspect starts alone, so the freeze check can blame it. */
+    const followAll = async () => {
+        const parts = [...linkedParts.values()];
 
-    onServerList(() => {
-        listKnown();
-        followAll();
-    });
+        await Promise.all(parts.filter((part) => !part.alone).map((part) => followServer(part, freezeCheck)));
+
+        for (const part of parts.filter((part) => part.alone)) await followServer(part, freezeCheck);
+    };
+
+    onServerList(() => void followAll().then(listKnown));
+
+    // The first list can come while the freeze check opens.
+    if (getServerList()) listKnown();
+
     hotelReady.then(() =>
         window.setTimeout(() => {
             if (getServerList()) return;
@@ -313,19 +328,18 @@ export const startPlugins = async (deployBaseUrl: string) => {
             if (linkedParts.size) console.warn(`[plugins] no list of server plugins came in ${LIST_TIME_LIMIT_MS / 1000} seconds`);
 
             isListOverdue = true;
-            listKnown();
-            followAll();
+            void followAll().then(listKnown);
         }, LIST_TIME_LIMIT_MS)
     );
 
     const startPart = (plugin: LoadedPlugin, alone: boolean) => {
         if (plugin.messages === undefined) return runPlugin(plugin, createRun(plugin), alone, freezeCheck);
 
-        const part: LinkedPart = { loaded: plugin, messages: plugin.messages, run: null, start: -1 };
+        const part: LinkedPart = { loaded: plugin, messages: plugin.messages, run: null, start: -1, alone };
 
         linkedParts.set(plugin.manifest.id, part);
 
-        return followServer(part, freezeCheck, alone);
+        return followServer(part, freezeCheck);
     };
 
     await Promise.all(
