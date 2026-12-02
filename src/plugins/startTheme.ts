@@ -106,6 +106,10 @@ const checkImageFile = (themeId: string, name: string, url: string) => {
 
     image.onerror = () => addThemeProblem(themeId, 'file', new Error(`the image ${name} (${url}) did not load`), false);
     image.src = url;
+    // A theme that Volt took back reports nothing more.
+    undoSteps.push(() => {
+        image.onerror = null;
+    });
 };
 
 const applyImages = (themeId: string, images: unknown, baseUrl: string, version: string) => {
@@ -185,11 +189,13 @@ const createThemeApi = (themeId: string, baseUrl: string, version: string): Volt
         replace: (id, component) => {
             if (!isPartId(id)) throw new Error(`"${id}" is not the id of a part`);
 
-            if (typeof component !== 'function' && (typeof component !== 'object' || component === null))
+            // A component is a function, or an object of React such as `memo(...)` or `lazy(...)`.
+            if (typeof component !== 'function' && !(typeof component === 'object' && component !== null && '$$typeof' in component))
                 throw new TypeError(`parts.replace("${id}") needs a component`);
 
             if (isLate()) {
                 console.error(`[theme] ${themeId}: ${id} is replaced after the interface was drawn, so Volt keeps its own part`);
+                addThemeProblem(themeId, 'replace', new Error(`${id} is replaced after the interface was drawn, so Volt keeps its own part`), false);
                 return;
             }
 
@@ -256,7 +262,9 @@ const loadTheme = async (themeId: string, baseUrl: string) => {
     setThemeStatus(themeId, { version: version || undefined });
     checkContract(manifest.contract);
     // Text rasters are drawn on the standard colour behind them. A theme can change that colour.
-    if (manifest.tokens !== undefined || manifest.images !== undefined || manifest.styles !== undefined) undoSteps.push(markThemeLook());
+    const hasEntries = (value: unknown) => (Array.isArray(value) ? value.length > 0 : isPlainObject(value) && Object.keys(value).length > 0);
+
+    if (hasEntries(manifest.tokens) || hasEntries(manifest.images) || hasEntries(manifest.styles) || manifest.entry !== undefined) undoSteps.push(markThemeLook());
 
     applyTokens(manifest.tokens);
     applyImages(themeId, manifest.images, baseUrl, version);
