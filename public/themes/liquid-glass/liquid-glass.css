@@ -7701,6 +7701,107 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     background: var(--lg-card-soft);
 }
 
+/* The menu of an editor is a rounded card like the open lists of the theme, with soft blue rows and theme check boxes. */
+.volt-wired__shell-menu--illumina {
+    padding: 4px;
+    border: 0;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card);
+    box-shadow: 0 0 0 1px var(--lg-hairline), var(--lg-shadow-bar);
+    color: var(--lg-text);
+}
+
+.volt-wired__shell-menu--illumina .volt-wired__shell-menu-item {
+    border-radius: 6px;
+    background: transparent;
+}
+
+.volt-wired__shell-menu--illumina .volt-wired__shell-menu-item:enabled:is(:hover, :focus-visible) {
+    background: var(--lg-select-hover);
+}
+
+.volt-wired__shell-menu--illumina .volt-wired__shell-menu-item:enabled:active {
+    background: var(--lg-card-sunken);
+}
+
+.volt-wired__shell-menu--illumina .volt-wired__shell-menu-item:focus-visible {
+    outline: 2px solid var(--lg-focus);
+    outline-offset: -2px;
+}
+
+.volt-wired__shell-menu--illumina .volt-wired__shell-menu-item:disabled {
+    color: var(--lg-text-muted);
+    opacity: 0.7;
+}
+
+.volt-wired__shell-menu--illumina .volt-wired__shell-menu-spacer {
+    background: transparent;
+}
+
+.volt-wired__shell-menu--illumina .volt-wired__shell-menu-spacer::before {
+    background: var(--lg-hairline);
+}
+
+.volt-wired__shell-menu--illumina .volt-wired__shell-menu-check {
+    top: 3px;
+    left: 8px;
+    width: 15px;
+    height: 15px;
+    border: 1px solid var(--lg-control-edge);
+    border-radius: 5px;
+    background: var(--lg-card);
+}
+
+.volt-wired__shell-menu--illumina .volt-wired__shell-menu-check.is-checked {
+    border-color: rgba(20, 110, 50, 0.4);
+    background: var(--lg-on) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.6-5' fill='none' stroke='%23fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 11px 11px no-repeat;
+}
+
+/* The message box is a field of the theme: the drawn box is hidden and the text area inside it has no frame of its own. */
+.volt-wired .volt-wired__textarea > canvas.native-skin {
+    opacity: 0;
+}
+
+.volt-wired .volt-wired__textarea {
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-control-edge);
+}
+
+.volt-wired .volt-wired__textarea:focus-within {
+    box-shadow: var(--lg-field-focus);
+}
+
+@layer volt-theme-force {
+    .volt-wired .volt-wired__textarea > textarea.volt-wired__textarea-field {
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        outline: 0 !important;
+    }
+}
+
+/* The small icon button beside a field (pulse mode, pop-out) is a white rounded square like the other icon buttons. */
+.volt-wired .volt-wired__mini-icon-btn > canvas.native-skin {
+    opacity: 0;
+}
+
+@layer volt-theme-force {
+    .volt-wired .volt-wired__mini-icon-btn {
+        border-radius: 6px !important;
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
+    }
+
+    .volt-wired .volt-wired__mini-icon-btn:hover:enabled {
+        background: var(--lg-select-hover) !important;
+    }
+
+    .volt-wired .volt-wired__mini-icon-btn:active:enabled {
+        background: var(--lg-card-sunken) !important;
+    }
+}
+
 /* ------------------------------------------------------------------ */
 /* Room dimmer and background toner                                    */
 /* ------------------------------------------------------------------ */
