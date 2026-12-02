@@ -99,29 +99,17 @@ html[data-lg-blur='off'] {
         filter: none !important;
     }
 
-    .volt-native-frame-shadow {
-        display: none !important;
-    }
-
     [data-volt-part='window'] {
         border: 0 !important;
         border-radius: var(--lg-radius-window) !important;
         background: var(--lg-top-light), var(--lg-window-fill) !important;
         box-shadow: var(--lg-edge), var(--lg-shadow-window) !important;
         filter: none !important;
-        -webkit-backdrop-filter: var(--lg-blur) !important;
-        backdrop-filter: var(--lg-blur) !important;
-        color: var(--lg-text) !important;
-        image-rendering: auto !important;
     }
 
     /* The Habbo frame leaves only 3 px around the content, so its corners are smaller. */
     [data-volt-part='window'].volt-card-frame-3 {
         border-radius: var(--lg-radius-frame) !important;
-    }
-
-    [data-volt-part='window'].volt-card-frame-3::before {
-        display: none !important;
     }
 
     [data-volt-part='window'].volt-card-frame-3 > [data-volt-part='window-content']:last-child,
@@ -133,22 +121,37 @@ html[data-lg-blur='off'] {
         -webkit-backdrop-filter: none !important;
         backdrop-filter: none !important;
     }
+}
 
-    [data-volt-part='window'].volt-card-frame-3 > .volt-card-resize-handle {
-        background: none !important;
-    }
+.volt-native-frame-shadow {
+    display: none;
+}
 
-    [data-volt-part='window'].volt-card-frame-3 > .volt-card-resize-handle::after {
-        content: '' !important;
-        position: absolute !important;
-        right: 5px !important;
-        bottom: 4px !important;
-        width: 8px !important;
-        height: 8px !important;
-        border-right: 2px solid rgba(28, 34, 52, 0.28) !important;
-        border-bottom: 2px solid rgba(28, 34, 52, 0.28) !important;
-        border-bottom-right-radius: 4px !important;
-    }
+[data-volt-part='window'] {
+    -webkit-backdrop-filter: var(--lg-blur);
+    backdrop-filter: var(--lg-blur);
+    color: var(--lg-text);
+    image-rendering: auto;
+}
+
+[data-volt-part='window'].volt-card-frame-3::before {
+    display: none;
+}
+
+[data-volt-part='window'].volt-card-frame-3 > .volt-card-resize-handle {
+    background: none;
+}
+
+[data-volt-part='window'].volt-card-frame-3 > .volt-card-resize-handle::after {
+    content: '';
+    position: absolute;
+    right: 5px;
+    bottom: 4px;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid rgba(28, 34, 52, 0.28);
+    border-bottom: 2px solid rgba(28, 34, 52, 0.28);
+    border-bottom-right-radius: 4px;
 }
 
 /* ------------------------------------------------------------------ */
@@ -157,34 +160,22 @@ html[data-lg-blur='off'] {
 
 @layer volt-theme-force {
     [data-volt-part='window-header'] {
-        border: 0 !important;
         border-radius: var(--lg-radius-window) var(--lg-radius-window) 0 0 !important;
         background: transparent !important;
-        box-shadow: none !important;
-    }
-
-    [data-volt-part='window-header']::before {
-        display: none !important;
     }
 
     [data-volt-part='window-title'] {
-        color: var(--lg-text) !important;
         font-family: var(--lg-font) !important;
         font-size: 13px !important;
-        font-weight: 700 !important;
         letter-spacing: -0.01em !important;
-        text-shadow: none !important;
     }
 
     [data-volt-part='window-close'] {
         width: 20px !important;
         height: 20px !important;
-        border: 0 !important;
         border-radius: var(--lg-radius-full) !important;
         background: var(--lg-danger) !important;
         box-shadow: inset 0 0 0 1px rgba(120, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
-        filter: none !important;
-        transition: scale var(--lg-motion) var(--lg-ease) !important;
     }
 
     [data-volt-part='window-close']:hover {
@@ -208,28 +199,39 @@ html[data-lg-blur='off'] {
         border-radius: 2px !important;
         background: #ffffff !important;
     }
+}
 
-    [data-volt-part='window-close']::before {
-        transform: rotate(45deg) !important;
-    }
+[data-volt-part='window-header'] {
+    border: 0;
+    box-shadow: none;
+}
 
-    [data-volt-part='window-close']::after {
-        transform: rotate(-45deg) !important;
-    }
+[data-volt-part='window-header']::before {
+    display: none;
+}
+
+[data-volt-part='window-title'] {
+    color: var(--lg-text);
+    font-weight: 700;
+    text-shadow: none;
+}
+
+[data-volt-part='window-close'] {
+    border: 0;
+    filter: none;
+    transition: scale var(--lg-motion) var(--lg-ease);
+}
+
+[data-volt-part='window-close']::before {
+    transform: rotate(45deg);
+}
+
+[data-volt-part='window-close']::after {
+    transform: rotate(-45deg);
 }
 
 /* The help button next to the close button: a white round button with a question mark. */
 @layer volt-theme-force {
-    [data-volt-part='window-header'] .volt-card-header-info-habbopages {
-        width: 20px !important;
-        height: 20px !important;
-        border: 0 !important;
-        border-radius: var(--lg-radius-full) !important;
-        background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7.6 7.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.7v.4' fill='none' stroke='%233b4150' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='14.6' r='1.1' fill='%233b4150'/%3E%3C/svg%3E") center / 18px 18px no-repeat !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
-        image-rendering: auto !important;
-    }
-
     [data-volt-part='window-header'] .volt-card-header-info-habbopages:hover {
         background-color: var(--lg-select-hover) !important;
     }
@@ -239,6 +241,16 @@ html[data-lg-blur='off'] {
     }
 }
 
+[data-volt-part='window-header'] .volt-card-header-info-habbopages {
+    width: 20px;
+    height: 20px;
+    border: 0;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7.6 7.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.7v.4' fill='none' stroke='%233b4150' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='14.6' r='1.1' fill='%233b4150'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    image-rendering: auto;
+}
+
 /* ------------------------------------------------------------------ */
 /* Content                                                             */
 /* ------------------------------------------------------------------ */
@@ -246,7 +258,6 @@ html[data-lg-blur='off'] {
 @layer volt-theme-force {
     [data-volt-part='window-content'] {
         background: transparent !important;
-        border-radius: 0 0 var(--lg-radius-window) var(--lg-radius-window) !important;
         color: var(--lg-text) !important;
     }
 
@@ -274,6 +285,10 @@ html[data-lg-blur='off'] {
     }
 }
 
+[data-volt-part='window-content'] {
+    border-radius: 0 0 var(--lg-radius-window) var(--lg-radius-window);
+}
+
 /* ------------------------------------------------------------------ */
 /* Tabs: a segmented control. The selected tab is a white pill.        */
 /* ------------------------------------------------------------------ */
@@ -282,8 +297,6 @@ html[data-lg-blur='off'] {
     [data-volt-part='window-tabs'] {
         gap: 2px !important;
         padding: 3px 3px 0 !important;
-        align-items: center !important;
-        border: 0 !important;
         background: transparent !important;
     }
 
@@ -291,20 +304,13 @@ html[data-lg-blur='off'] {
         align-items: center !important;
         min-height: 28px !important;
         max-height: 28px !important;
-        height: 28px !important;
         min-width: 0 !important;
         padding: 0 12px !important;
-        border: 0 !important;
         border-radius: var(--lg-radius-full) !important;
         background: rgba(28, 34, 52, 0.06) !important;
         background-image: none !important;
-        box-shadow: none !important;
         color: var(--lg-text-muted) !important;
-        font-family: var(--lg-font) !important;
-        font-size: 12px !important;
         line-height: 28px !important;
-        image-rendering: auto !important;
-        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     [data-volt-part='tab']:hover {
@@ -320,17 +326,35 @@ html[data-lg-blur='off'] {
         background: var(--lg-card) !important;
         box-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), inset 0 0 0 1px var(--lg-hairline) !important;
         color: var(--lg-text) !important;
-        font-weight: 700 !important;
     }
 
     /* A tab with a measured width has no room for a wide padding once its text is bold. */
     [data-volt-part='tab'][style*='width'] {
         padding: 0 4px !important;
     }
+}
 
-    [data-volt-part='tab'] .volt-card-tab-item-label {
-        line-height: 28px !important;
-    }
+[data-volt-part='window-tabs'] {
+    align-items: center;
+    border: 0;
+}
+
+[data-volt-part='tab'] {
+    height: 28px;
+    border: 0;
+    box-shadow: none;
+    font-family: var(--lg-font);
+    font-size: 12px;
+    image-rendering: auto;
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+[data-volt-part='tab']:is(.active, .is-active, .volt-card-tab-item-active, [aria-selected='true']) {
+    font-weight: 700;
+}
+
+[data-volt-part='tab'] .volt-card-tab-item-label {
+    line-height: 28px;
 }
 
 /* ------------------------------------------------------------------ */
@@ -411,26 +435,13 @@ html[data-lg-blur='off'] {
 @layer volt-theme-force {
     :is(.habbo-btn-secondary, .habbo-btn-slice, .habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green, .habbo-btn-danger),
     .habbo-btn-black.habbo-btn-black:not(.air-skin-button) {
-        border-color: transparent !important;
         border-image: none !important;
         border-radius: 14px !important;
-        background: var(--lg-card) border-box !important;
-        box-shadow: 0 0 0 1px var(--lg-hairline-strong) !important;
-        color: var(--lg-text) !important;
-        font-family: var(--lg-font) !important;
-        font-size: 12px !important;
-        font-weight: 500 !important;
         text-shadow: none !important;
-        image-rendering: auto !important;
-        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     :is(.habbo-btn-secondary, .habbo-btn-slice):hover {
         background: #f7f8fa !important;
-    }
-
-    :is(.habbo-btn-secondary, .habbo-btn-slice, .habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green, .habbo-btn-danger, .habbo-btn-black):active {
-        transform: scale(0.96) !important;
     }
 
     :is(.habbo-btn-secondary, .habbo-btn-slice):is(.active, :active) {
@@ -476,28 +487,48 @@ html[data-lg-blur='off'] {
     }
 }
 
+:is(.habbo-btn-secondary, .habbo-btn-slice, .habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green, .habbo-btn-danger),
+.habbo-btn-black.habbo-btn-black:not(.air-skin-button) {
+    border-color: transparent;
+    background: var(--lg-card) border-box;
+    box-shadow: 0 0 0 1px var(--lg-hairline-strong);
+    color: var(--lg-text);
+    font-family: var(--lg-font);
+    font-size: 12px;
+    font-weight: 500;
+    image-rendering: auto;
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+:is(.habbo-btn-secondary, .habbo-btn-slice, .habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green, .habbo-btn-danger, .habbo-btn-black):active {
+    transform: scale(0.96);
+}
+
 /* The buttons of alerts and notices. The border keeps its width, so the caption keeps its place. */
 @layer volt-theme-force {
-    .volt-native-button {
-        border-color: transparent !important;
-        border-image: none !important;
-        border-radius: var(--lg-radius-full) !important;
-        background: var(--lg-card) border-box !important;
-        box-shadow: 0 0 0 1px var(--lg-hairline-strong) !important;
-        filter: none !important;
-        -webkit-text-stroke: 0 !important;
-        color: var(--lg-text) !important;
-        transition: transform var(--lg-motion) var(--lg-ease) !important;
-    }
-
     .volt-native-button:hover {
         background: var(--lg-select-hover) border-box !important;
     }
 
     .volt-native-button:active {
         background: var(--lg-card-sunken) border-box !important;
-        transform: scale(0.96) !important;
     }
+}
+
+.volt-native-button {
+    border-color: transparent;
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card) border-box;
+    box-shadow: 0 0 0 1px var(--lg-hairline-strong);
+    filter: none;
+    -webkit-text-stroke: 0;
+    color: var(--lg-text);
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+.volt-native-button:active {
+    transform: scale(0.96);
 }
 
 /* ------------------------------------------------------------------ */
@@ -507,14 +538,11 @@ html[data-lg-blur='off'] {
 @layer volt-theme-force {
     .volt-card-shell :is(input[type='text'], input[type='number'], input[type='search'], input[type='password'], input:not([type]), textarea, select),
     .volt-card-shell .form-control {
-        border: 1px solid var(--lg-hairline-strong) !important;
-        border-image: none !important;
+        border-color: var(--lg-hairline-strong) !important;
         border-radius: var(--lg-radius-sm) !important;
         background-color: var(--lg-card) !important;
         box-shadow: inset 0 1px 2px rgba(28, 34, 52, 0.06) !important;
         color: var(--lg-text) !important;
-        font-family: var(--lg-font) !important;
-        image-rendering: auto !important;
     }
 
     .volt-card-shell :is(input[type='text'], input[type='search'], input:not([type]), textarea, select):focus,
@@ -523,6 +551,14 @@ html[data-lg-blur='off'] {
         outline: 2px solid rgba(99, 197, 233, 0.4) !important;
         outline-offset: 0 !important;
     }
+}
+
+.volt-card-shell :is(input[type='text'], input[type='number'], input[type='search'], input[type='password'], input:not([type]), textarea, select),
+.volt-card-shell .form-control {
+    border: 1px solid var(--lg-hairline-strong);
+    border-image: none;
+    font-family: var(--lg-font);
+    image-rendering: auto;
 }
 
 input[type='checkbox'],
@@ -574,15 +610,10 @@ input[type='radio']:active {
         border-radius: var(--lg-radius-full) !important;
         background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5 5 6.5l3-3' fill='none' stroke='%233b4150' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 9px center / 10px 10px no-repeat !important;
         color: var(--lg-text) !important;
-        image-rendering: auto !important;
     }
 
     .habbo-dropmenu.habbo-dropmenu:hover {
         background-color: var(--lg-select-hover) !important;
-    }
-
-    .habbo-dropmenu .habbo-dropmenu-arrow {
-        opacity: 0 !important;
     }
 
     .habbo-dropmenu-popup {
@@ -591,12 +622,6 @@ input[type='radio']:active {
         border-radius: var(--lg-radius-sm) !important;
         background: var(--lg-card) !important;
         box-shadow: var(--lg-shadow-bar) !important;
-        overflow: hidden !important;
-    }
-
-    .habbo-dropmenu-item {
-        border-radius: 6px !important;
-        background: transparent !important;
     }
 
     .habbo-dropmenu-item:is(:hover, .is-active) {
@@ -606,6 +631,23 @@ input[type='radio']:active {
     .habbo-dropmenu-item:is(.is-selected, :active) {
         background: var(--lg-card-sunken) !important;
     }
+}
+
+.habbo-dropmenu.habbo-dropmenu {
+    image-rendering: auto;
+}
+
+.habbo-dropmenu .habbo-dropmenu-arrow {
+    opacity: 0;
+}
+
+.habbo-dropmenu-popup {
+    overflow: hidden;
+}
+
+.habbo-dropmenu-item {
+    border-radius: 6px;
+    background: transparent;
 }
 
 /* ------------------------------------------------------------------ */
@@ -654,16 +696,9 @@ input[type='radio']:active {
 
 /* Volt draws its own scroll bars in many windows. They get the same slim rounded thumb. */
 @layer volt-theme-force {
-    .volt-classic-scrollbar-track {
-        background: none !important;
-    }
-
     .volt-classic-scrollbar-thumb {
-        box-sizing: border-box !important;
-        border: 0 solid transparent !important;
+        border: solid transparent !important;
         border-width: 1px 5px !important;
-        border-radius: var(--lg-radius-full) !important;
-        background: rgba(28, 34, 52, 0.28) padding-box !important;
     }
 
     .volt-classic-scrollbar-thumb:hover {
@@ -672,17 +707,6 @@ input[type='radio']:active {
 
     .volt-classic-scrollbar-thumb:active {
         background: rgba(28, 34, 52, 0.55) padding-box !important;
-    }
-
-    .volt-classic-scrollbar-thumb::before,
-    .volt-classic-scrollbar-thumb::after {
-        display: none !important;
-    }
-
-    .volt-classic-scrollbar-button {
-        border: 0 !important;
-        border-radius: 6px !important;
-        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 6.5 5 3.5l3 3' fill='none' stroke='%236b7280' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px 10px no-repeat !important;
     }
 
     .volt-classic-scrollbar-button.is-down {
@@ -698,6 +722,27 @@ input[type='radio']:active {
     }
 }
 
+.volt-classic-scrollbar-track {
+    background: none;
+}
+
+.volt-classic-scrollbar-thumb {
+    box-sizing: border-box;
+    border-radius: var(--lg-radius-full);
+    background: rgba(28, 34, 52, 0.28) padding-box;
+}
+
+.volt-classic-scrollbar-thumb::before,
+.volt-classic-scrollbar-thumb::after {
+    display: none;
+}
+
+.volt-classic-scrollbar-button {
+    border: 0;
+    border-radius: 6px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 6.5 5 3.5l3 3' fill='none' stroke='%236b7280' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px 10px no-repeat;
+}
+
 /* ------------------------------------------------------------------ */
 /* Menus and notifications: solid light fills, no blur                 */
 /* ------------------------------------------------------------------ */
@@ -711,43 +756,6 @@ input[type='radio']:active {
         color: var(--lg-text) !important;
         text-shadow: none !important;
         image-rendering: auto !important;
-    }
-
-    [data-volt-part='menu']:is(.volt-avatar-action-menu--classic, .volt-avatar-action-menu--own) {
-        background: none !important;
-        box-shadow: none !important;
-    }
-
-    [data-volt-part='menu']:is(.volt-avatar-action-menu--classic, .volt-avatar-action-menu--own)::before {
-        inset: 4px 2px 6px !important;
-        border: 0 !important;
-        border-image: none !important;
-        border-radius: 14px !important;
-        background: var(--lg-bar) !important;
-        box-shadow: var(--lg-edge), var(--lg-shadow-bar) !important;
-    }
-
-    [data-volt-part='menu']:is(.volt-avatar-action-menu--classic, .volt-avatar-action-menu--own)::after {
-        bottom: 2px !important;
-        width: 10px !important;
-        height: 10px !important;
-        background: var(--lg-bar) !important;
-        box-shadow: 1px 1px 0 rgba(28, 34, 52, 0.12) !important;
-        transform: rotate(45deg) !important;
-    }
-
-    [data-volt-part='menu'] .volt-context-menu-header {
-        border-bottom-color: var(--lg-hairline) !important;
-        color: var(--lg-text) !important;
-        text-shadow: none !important;
-    }
-
-    [data-volt-part='menu'] .volt-context-menu-header::after {
-        background: var(--lg-hairline) !important;
-    }
-
-    [data-volt-part='menu'] .volt-context-menu-header:hover {
-        color: #1c7fa8 !important;
     }
 
     [data-volt-part='menu-item'] {
@@ -776,20 +784,6 @@ input[type='radio']:active {
         display: none !important;
     }
 
-    [data-volt-part='menu-item'].disabled {
-        color: var(--lg-text-muted) !important;
-        background: var(--lg-card-soft) !important;
-    }
-
-    [data-volt-part='menu'] .volt-context-menu-footer {
-        background: transparent !important;
-        color: var(--lg-text-soft) !important;
-    }
-
-    [data-volt-part='menu'] .volt-context-menu-footer .fa-icon {
-        text-shadow: none !important;
-    }
-
     [data-volt-part='notification'] {
         border: 0 !important;
         border-radius: 14px !important;
@@ -799,18 +793,72 @@ input[type='radio']:active {
         text-shadow: none !important;
     }
 
-    [data-volt-part='notification'].volt-swf-notification-bubble {
-        margin-right: 4px !important;
-    }
-
     [data-volt-part='notification'] :is(.btn, button) {
         border-color: transparent !important;
         border-image: none !important;
         border-radius: 12px !important;
         background: var(--lg-card) border-box !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
         color: var(--lg-text) !important;
     }
+}
+
+[data-volt-part='menu']:is(.volt-avatar-action-menu--classic, .volt-avatar-action-menu--own) {
+    background: none;
+    box-shadow: none;
+}
+
+[data-volt-part='menu']:is(.volt-avatar-action-menu--classic, .volt-avatar-action-menu--own)::before {
+    inset: 4px 2px 6px;
+    border: 0;
+    border-image: none;
+    border-radius: 14px;
+    background: var(--lg-bar);
+    box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+}
+
+[data-volt-part='menu']:is(.volt-avatar-action-menu--classic, .volt-avatar-action-menu--own)::after {
+    bottom: 2px;
+    width: 10px;
+    height: 10px;
+    background: var(--lg-bar);
+    box-shadow: 1px 1px 0 rgba(28, 34, 52, 0.12);
+    transform: rotate(45deg);
+}
+
+[data-volt-part='menu'] .volt-context-menu-header {
+    border-bottom-color: var(--lg-hairline);
+    color: var(--lg-text);
+    text-shadow: none;
+}
+
+[data-volt-part='menu'] .volt-context-menu-header::after {
+    background: var(--lg-hairline);
+}
+
+[data-volt-part='menu'] .volt-context-menu-header:hover {
+    color: #1c7fa8;
+}
+
+[data-volt-part='menu-item'].disabled {
+    color: var(--lg-text-muted);
+    background: var(--lg-card-soft);
+}
+
+[data-volt-part='menu'] .volt-context-menu-footer {
+    background: transparent;
+    color: var(--lg-text-soft);
+}
+
+[data-volt-part='menu'] .volt-context-menu-footer .fa-icon {
+    text-shadow: none;
+}
+
+[data-volt-part='notification'].volt-swf-notification-bubble {
+    margin-right: 4px;
+}
+
+[data-volt-part='notification'] :is(.btn, button) {
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
 }
 
 /* ------------------------------------------------------------------ */
@@ -820,82 +868,82 @@ input[type='radio']:active {
 /* ------------------------------------------------------------------ */
 
 @layer volt-theme-force {
-    [data-volt-part='toolbar'].volt-toolbar-hobba {
-        border: 0 !important;
-        border-image: none !important;
-        background: none !important;
-        box-shadow: none !important;
-    }
-
-    .tb-nav-clip.tb-left-dock {
-        left: 6px !important;
-        bottom: 6px !important;
-    }
-
-    .tb-nav-clip.tb-right-dock {
-        right: 6px !important;
-        bottom: 5px !important;
-    }
-
-    .tb-nav-clip:is(.tb-left-dock, .tb-right-dock)::before {
-        content: '' !important;
-        position: absolute !important;
-        z-index: -1 !important;
-        inset: -2px -8px -2px 0 !important;
-        border-radius: 16px !important;
-        background: var(--lg-top-light), var(--lg-bar) !important;
-        box-shadow: var(--lg-edge), var(--lg-shadow-bar) !important;
-        pointer-events: none !important;
-    }
-
     .tb-nav-clip.tb-right-dock::before {
         inset: 0 0 0 -2px !important;
-    }
-
-    .tb-friendtools-line {
-        display: none !important;
-    }
-
-    /* The hotel view keeps a grey band for the full-width bar. The groups float, so the art moves down into that band. */
-    .landing-backdrop::after {
-        display: none !important;
-    }
-
-    :is(.landing-backdrop-gradient, .landing-backdrop img, .hotelview-avatar) {
-        translate: 0 38px !important;
-    }
-
-    .tb-collapse--left,
-    .tb-collapse--right {
-        background: none !important;
-    }
-
-    .tb-collapse::before {
-        top: 19px !important;
-        left: 5px !important;
-        width: 7px !important;
-        height: 7px !important;
-        border-bottom: 2px solid rgba(28, 34, 52, 0.45) !important;
-        border-left: 2px solid rgba(28, 34, 52, 0.45) !important;
-        background: none !important;
-        filter: none !important;
-        transform: rotate(45deg) !important;
-    }
-
-    .tb-collapse--right::before {
-        left: 3px !important;
-        transform: rotate(-135deg) !important;
     }
 
     .tb-collapse:hover::before {
         border-color: rgba(28, 34, 52, 0.75) !important;
     }
+}
 
-    .tb-divider,
-    .tb-friendtools-line {
-        opacity: 0.25 !important;
-        filter: none !important;
-    }
+[data-volt-part='toolbar'].volt-toolbar-hobba {
+    border: 0;
+    border-image: none;
+    background: none;
+    box-shadow: none;
+}
+
+.tb-nav-clip.tb-left-dock {
+    left: 6px;
+    bottom: 6px;
+}
+
+.tb-nav-clip.tb-right-dock {
+    right: 6px;
+    bottom: 5px;
+}
+
+.tb-nav-clip:is(.tb-left-dock, .tb-right-dock)::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -2px -8px -2px 0;
+    border-radius: 16px;
+    background: var(--lg-top-light), var(--lg-bar);
+    box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+    pointer-events: none;
+}
+
+.tb-friendtools-line {
+    display: none;
+}
+
+/* The hotel view keeps a grey band for the full-width bar. The groups float, so the art moves down into that band. */
+.landing-backdrop::after {
+    display: none;
+}
+
+:is(.landing-backdrop-gradient, .landing-backdrop img, .hotelview-avatar) {
+    translate: 0 38px;
+}
+
+.tb-collapse--left,
+.tb-collapse--right {
+    background: none;
+}
+
+.tb-collapse::before {
+    top: 19px;
+    left: 5px;
+    width: 7px;
+    height: 7px;
+    border-bottom: 2px solid rgba(28, 34, 52, 0.45);
+    border-left: 2px solid rgba(28, 34, 52, 0.45);
+    background: none;
+    filter: none;
+    transform: rotate(45deg);
+}
+
+.tb-collapse--right::before {
+    left: 3px;
+    transform: rotate(-135deg);
+}
+
+.tb-divider,
+.tb-friendtools-line {
+    opacity: 0.25;
+    filter: none;
 }
 
 [data-toolbar-tooltip]::after {
@@ -910,31 +958,31 @@ input[type='radio']:active {
 
 /* The me menu above the toolbar. */
 @layer volt-theme-force {
-    .volt-toolbar-me-popup {
-        border: 0 !important;
-        border-image: none !important;
-        border-radius: 16px !important;
-        background: var(--lg-bar) !important;
-        box-shadow: var(--lg-edge), var(--lg-shadow-bar) !important;
-    }
-
-    /* The toolbar group floats 6 px higher, so the menu above it moves up as well. */
-    .volt-toolbar-me-popup {
-        translate: 3px -6px !important;
-    }
-
-    .volt-toolbar-me-popup::after {
-        display: none !important;
-    }
-
-    .volt-toolbar-me-popup .tbme-item {
-        border-radius: var(--lg-radius-sm) !important;
-        color: var(--lg-text) !important;
-    }
-
     .volt-toolbar-me-popup .tbme-item:hover {
         background: var(--lg-select-soft) !important;
     }
+}
+
+.volt-toolbar-me-popup {
+    border: 0;
+    border-image: none;
+    border-radius: 16px;
+    background: var(--lg-bar);
+    box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+}
+
+/* The toolbar group floats 6 px higher, so the menu above it moves up as well. */
+.volt-toolbar-me-popup {
+    translate: 3px -6px;
+}
+
+.volt-toolbar-me-popup::after {
+    display: none;
+}
+
+.volt-toolbar-me-popup .tbme-item {
+    border-radius: var(--lg-radius-sm);
+    color: var(--lg-text);
 }
 
 /* ------------------------------------------------------------------ */
@@ -946,43 +994,14 @@ input[type='radio']:active {
         border-radius: var(--lg-radius-full) !important;
         background: var(--lg-top-light), var(--lg-bar) !important;
         box-shadow: var(--lg-edge), var(--lg-shadow-bar) !important;
-        image-rendering: auto !important;
-    }
-
-    [data-volt-part='chat-field'] .swf-chat-style-trigger {
-        background: none !important;
-    }
-
-    [data-volt-part='chat-field'] .swf-chat-style-trigger::before {
-        content: '' !important;
-        position: absolute !important;
-        left: 6px !important;
-        top: 5px !important;
-        width: 46px !important;
-        height: 28px !important;
-        border-radius: var(--lg-radius-full) !important;
-        background: var(--lg-card-sunken) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
-        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     [data-volt-part='chat-field'] .swf-chat-style-trigger:hover::before {
         background: #e3e6ec !important;
     }
 
-    [data-volt-part='chat-field'] .swf-chat-style-trigger:active::before {
-        transform: scale(0.94) !important;
-    }
-
-    [data-volt-part='chat-field'] .swf-chat-style-arrow,
-    [data-volt-part='chat-field'] .swf-chat-style-icon {
-        z-index: 1 !important;
-    }
-
     [data-volt-part='chat-field'] .swf-chat-input-sizer::before,
     [data-volt-part='chat-field'] .swf-chat-flood::before {
-        border: 0 !important;
-        border-image: none !important;
         background: none !important;
     }
 
@@ -994,17 +1013,53 @@ input[type='radio']:active {
     [data-volt-part='chat-field'] .swf-chat-input-field::placeholder {
         color: var(--lg-text-muted) !important;
     }
+}
 
-    [data-volt-part='chat-field'] .habbicon-chat-trigger {
-        border-radius: var(--lg-radius-full) !important;
-        background-position: center !important;
-        background-size: 26px auto !important;
-        transition: transform var(--lg-motion) var(--lg-ease) !important;
-    }
+[data-volt-part='chat-field'].swf-chat-input {
+    image-rendering: auto;
+}
 
-    [data-volt-part='chat-field'] .habbicon-chat-trigger:active {
-        transform: scale(0.94) !important;
-    }
+[data-volt-part='chat-field'] .swf-chat-style-trigger {
+    background: none;
+}
+
+[data-volt-part='chat-field'] .swf-chat-style-trigger::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 5px;
+    width: 46px;
+    height: 28px;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card-sunken);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+[data-volt-part='chat-field'] .swf-chat-style-trigger:active::before {
+    transform: scale(0.94);
+}
+
+[data-volt-part='chat-field'] .swf-chat-style-arrow,
+[data-volt-part='chat-field'] .swf-chat-style-icon {
+    z-index: 1;
+}
+
+[data-volt-part='chat-field'] .swf-chat-input-sizer::before,
+[data-volt-part='chat-field'] .swf-chat-flood::before {
+    border: 0;
+    border-image: none;
+}
+
+[data-volt-part='chat-field'] .habbicon-chat-trigger {
+    border-radius: var(--lg-radius-full);
+    background-position: center;
+    background-size: 26px auto;
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+[data-volt-part='chat-field'] .habbicon-chat-trigger:active {
+    transform: scale(0.94);
 }
 
 /* ------------------------------------------------------------------ */
@@ -1020,83 +1075,83 @@ input[type='radio']:active {
 }
 
 @layer volt-theme-force {
-    [data-volt-part='purse'] .volt-purse__chrome {
-        border: 0 !important;
-        border-image: none !important;
-        border-radius: 14px !important;
-        background: var(--lg-smoke-light), var(--lg-smoke) !important;
-        box-shadow: var(--lg-smoke-edge), var(--lg-shadow-bar) !important;
-    }
-
-    [data-volt-part='purse'] :is(.volt-purse__btn--join, .volt-purse__btn--earnings) {
-        transition: transform var(--lg-motion) var(--lg-ease) !important;
-    }
-
-    [data-volt-part='purse'] :is(.volt-purse__btn--join, .volt-purse__btn--earnings)::before {
-        border: 1px solid rgba(255, 255, 255, 0.1) !important;
-        border-image: none !important;
-        border-radius: 7px !important;
-        background: rgba(255, 255, 255, 0.07) !important;
-        opacity: 1 !important;
-    }
-
-    [data-volt-part='purse'] :is(.volt-purse__btn--join, .volt-purse__btn--earnings):hover {
-        filter: none !important;
-    }
-
     [data-volt-part='purse'] :is(.volt-purse__btn--join, .volt-purse__btn--earnings):hover::before {
         background: rgba(255, 255, 255, 0.14) !important;
-    }
-
-    [data-volt-part='purse'] :is(.volt-purse__btn--join, .volt-purse__btn--earnings):active {
-        filter: none !important;
-        transform: scale(0.97) !important;
-    }
-
-    [data-volt-part='purse'] :is(.volt-purse__btn--help, .volt-purse__btn--logout, .volt-purse__btn--settings) {
-        border: 0 !important;
-        border-image: none !important;
-        border-radius: 7px !important;
-        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14) !important;
-        transition: transform var(--lg-motion) var(--lg-ease) !important;
-    }
-
-    [data-volt-part='purse'] .volt-purse__btn--help {
-        background: #3d8fd6 !important;
     }
 
     [data-volt-part='purse'] .volt-purse__btn--help:hover {
         background: #4f9de0 !important;
     }
 
-    [data-volt-part='purse'] .volt-purse__btn--logout {
-        background: #d9433f !important;
-    }
-
     [data-volt-part='purse'] .volt-purse__btn--logout:hover {
         background: #e5554f !important;
-    }
-
-    [data-volt-part='purse'] .volt-purse__btn--settings {
-        background: #4f5563 !important;
     }
 
     [data-volt-part='purse'] .volt-purse__btn--settings:hover {
         background: #5f6575 !important;
     }
+}
 
-    [data-volt-part='purse'] :is(.volt-purse__btn--help, .volt-purse__btn--logout, .volt-purse__btn--settings):active {
-        transform: scale(0.94) !important;
-    }
+[data-volt-part='purse'] .volt-purse__chrome {
+    border: 0;
+    border-image: none;
+    border-radius: 14px;
+    background: var(--lg-smoke-light), var(--lg-smoke);
+    box-shadow: var(--lg-smoke-edge), var(--lg-shadow-bar);
+}
 
-    [data-volt-part='purse'] .volt-purse__btn--help .volt-purse__help-label {
-        top: 1px !important;
-    }
+[data-volt-part='purse'] :is(.volt-purse__btn--join, .volt-purse__btn--earnings) {
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
 
-    [data-volt-part='purse'] .volt-purse__btn--icon .volt-purse__btn-img {
-        top: 2px !important;
-        left: 17px !important;
-    }
+[data-volt-part='purse'] :is(.volt-purse__btn--join, .volt-purse__btn--earnings)::before {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-image: none;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.07);
+    opacity: 1;
+}
+
+[data-volt-part='purse'] :is(.volt-purse__btn--join, .volt-purse__btn--earnings):hover {
+    filter: none;
+}
+
+[data-volt-part='purse'] :is(.volt-purse__btn--join, .volt-purse__btn--earnings):active {
+    filter: none;
+    transform: scale(0.97);
+}
+
+[data-volt-part='purse'] :is(.volt-purse__btn--help, .volt-purse__btn--logout, .volt-purse__btn--settings) {
+    border: 0;
+    border-image: none;
+    border-radius: 7px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+[data-volt-part='purse'] .volt-purse__btn--help {
+    background: #3d8fd6;
+}
+
+[data-volt-part='purse'] .volt-purse__btn--logout {
+    background: #d9433f;
+}
+
+[data-volt-part='purse'] .volt-purse__btn--settings {
+    background: #4f5563;
+}
+
+[data-volt-part='purse'] :is(.volt-purse__btn--help, .volt-purse__btn--logout, .volt-purse__btn--settings):active {
+    transform: scale(0.94);
+}
+
+[data-volt-part='purse'] .volt-purse__btn--help .volt-purse__help-label {
+    top: 1px;
+}
+
+[data-volt-part='purse'] .volt-purse__btn--icon .volt-purse__btn-img {
+    top: 2px;
+    left: 17px;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1113,17 +1168,18 @@ input[type='radio']:active {
     .volt-new-feature-promo-border {
         border: 0 !important;
         border-image: none !important;
-        border-radius: 12px !important;
-        background: var(--lg-smoke-light), var(--lg-smoke) !important;
-        box-shadow: var(--lg-smoke-edge), var(--lg-shadow-bar) !important;
     }
 }
 
-@layer volt-theme-force {
-    .tb-collapse--friendbar-left,
-    .tb-collapse--friendbar-right {
-        background: none !important;
-    }
+.volt-new-feature-promo-border {
+    border-radius: 12px;
+    background: var(--lg-smoke-light), var(--lg-smoke);
+    box-shadow: var(--lg-smoke-edge), var(--lg-shadow-bar);
+}
+
+.tb-collapse--friendbar-left,
+.tb-collapse--friendbar-right {
+    background: none;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1131,51 +1187,51 @@ input[type='radio']:active {
 /* ------------------------------------------------------------------ */
 
 @layer volt-theme-force {
-    [data-volt-part='friend-bar'] .friend-bar-add-tab {
-        border: 0 !important;
-        border-image: none !important;
-        border-radius: 12px !important;
-        background: var(--lg-card) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
-        transition: transform var(--lg-motion) var(--lg-ease) !important;
-    }
-
-    [data-volt-part='friend-bar'] .friend-bar-add-tab:active {
-        transform: scale(0.97) !important;
-    }
-
-    [data-volt-part='friend-bar'] .friend-bar-add-tab__icon {
-        top: -6px !important;
-        left: 3px !important;
-    }
-
-    [data-volt-part='friend-bar'] .friend-bar-add-tab__title {
-        top: 4px !important;
-        left: 36px !important;
-        color: var(--lg-text) !important;
-    }
-
     [data-volt-part='friend-bar'] .friend-bar-add-tab.is-selected {
         background: var(--lg-card) !important;
         box-shadow: inset 0 0 0 1px var(--lg-hairline), var(--lg-shadow-bar) !important;
     }
+}
 
-    [data-volt-part='friend-bar'] .friend-bar-add-tab__text {
-        top: 34px !important;
-        left: 7px !important;
-        border-radius: var(--lg-radius-sm) !important;
-        background: var(--lg-card-soft) !important;
-        color: var(--lg-text) !important;
-    }
+[data-volt-part='friend-bar'] .friend-bar-add-tab {
+    border: 0;
+    border-image: none;
+    border-radius: 12px;
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
 
-    [data-volt-part='friend-bar'] .friend-bar-add-tab__button {
-        top: 102px !important;
-        left: 7px !important;
-        border: 1px solid var(--lg-accent-edge) !important;
-        border-image: none !important;
-        border-radius: var(--lg-radius-full) !important;
-        background: var(--lg-accent) !important;
-    }
+[data-volt-part='friend-bar'] .friend-bar-add-tab:active {
+    transform: scale(0.97);
+}
+
+[data-volt-part='friend-bar'] .friend-bar-add-tab__icon {
+    top: -6px;
+    left: 3px;
+}
+
+[data-volt-part='friend-bar'] .friend-bar-add-tab__title {
+    top: 4px;
+    left: 36px;
+    color: var(--lg-text);
+}
+
+[data-volt-part='friend-bar'] .friend-bar-add-tab__text {
+    top: 34px;
+    left: 7px;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card-soft);
+    color: var(--lg-text);
+}
+
+[data-volt-part='friend-bar'] .friend-bar-add-tab__button {
+    top: 102px;
+    left: 7px;
+    border: 1px solid var(--lg-accent-edge);
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-accent);
 }
 
 /* ------------------------------------------------------------------ */
@@ -1183,59 +1239,62 @@ input[type='radio']:active {
 /* ------------------------------------------------------------------ */
 
 @layer volt-theme-force {
-    [data-volt-part='room-tools'] .volt-room-tools {
-        border-radius: 0 16px 16px 0 !important;
-        background: var(--lg-top-light), var(--lg-bar) !important;
-        box-shadow: var(--lg-edge), var(--lg-shadow-bar) !important;
-        color: var(--lg-text) !important;
-    }
-
-    [data-volt-part='room-tools'] .volt-room-tools::before {
-        display: none !important;
-    }
-
-    [data-volt-part='room-tools'] :is(.room-tools-zoom-row, .room-tool-row) {
-        opacity: 1 !important;
-        color: var(--lg-text-soft) !important;
-    }
-
-    [data-volt-part='room-tools'] .room-tools-zoom-row::after {
-        background: var(--lg-hairline) !important;
-    }
-
-    [data-volt-part='room-tools'] .room-tool-label {
-        text-decoration: none !important;
-    }
-
-    [data-volt-part='room-tools'] .room-tools-collapse-toggle {
-        border: 0 !important;
-        border-image: none !important;
-        border-radius: 0 12px 12px 0 !important;
-        background: var(--lg-bar) !important;
-        box-shadow: var(--lg-edge), var(--lg-shadow-bar) !important;
-    }
-
-    [data-volt-part='room-tools'] .room-tools-collapse-arrow {
-        width: 7px !important;
-        height: 7px !important;
-        border-bottom: 2px solid rgba(28, 34, 52, 0.5) !important;
-        border-left: 2px solid rgba(28, 34, 52, 0.5) !important;
-        background: none !important;
-        transform: rotate(-135deg) !important;
-    }
-
-    [data-volt-part='room-tools']:not(.is-collapsed) .room-tools-collapse-arrow {
-        transform: rotate(45deg) !important;
-    }
-
-    [data-volt-part='room-tools'] .room-tool-row {
-        border-radius: 8px !important;
-    }
-
     [data-volt-part='room-tools'] .room-tool-row:hover {
         background: var(--lg-select-soft) !important;
-        filter: none !important;
     }
+}
+
+[data-volt-part='room-tools'] .volt-room-tools {
+    border-radius: 0 16px 16px 0;
+    background: var(--lg-top-light), var(--lg-bar);
+    box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+    color: var(--lg-text);
+}
+
+[data-volt-part='room-tools'] .volt-room-tools::before {
+    display: none;
+}
+
+[data-volt-part='room-tools'] :is(.room-tools-zoom-row, .room-tool-row) {
+    opacity: 1;
+    color: var(--lg-text-soft);
+}
+
+[data-volt-part='room-tools'] .room-tools-zoom-row::after {
+    background: var(--lg-hairline);
+}
+
+[data-volt-part='room-tools'] .room-tool-label {
+    text-decoration: none;
+}
+
+[data-volt-part='room-tools'] .room-tools-collapse-toggle {
+    border: 0;
+    border-image: none;
+    border-radius: 0 12px 12px 0;
+    background: var(--lg-bar);
+    box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+}
+
+[data-volt-part='room-tools'] .room-tools-collapse-arrow {
+    width: 7px;
+    height: 7px;
+    border-bottom: 2px solid rgba(28, 34, 52, 0.5);
+    border-left: 2px solid rgba(28, 34, 52, 0.5);
+    background: none;
+    transform: rotate(-135deg);
+}
+
+[data-volt-part='room-tools']:not(.is-collapsed) .room-tools-collapse-arrow {
+    transform: rotate(45deg);
+}
+
+[data-volt-part='room-tools'] .room-tool-row {
+    border-radius: 8px;
+}
+
+[data-volt-part='room-tools'] .room-tool-row:hover {
+    filter: none;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1246,11 +1305,9 @@ input[type='radio']:active {
     filter: brightness(0.15);
 }
 
-@layer volt-theme-force {
-    [data-volt-part='window-header'] :is(span, h1, h2, h3, h4) {
-        color: var(--lg-text) !important;
-        text-shadow: none !important;
-    }
+[data-volt-part='window-header'] :is(span, h1, h2, h3, h4) {
+    color: var(--lg-text);
+    text-shadow: none;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1258,52 +1315,17 @@ input[type='radio']:active {
 /* ------------------------------------------------------------------ */
 
 @layer volt-theme-force {
-    .volt-navigator-air {
-        filter: none !important;
-    }
-
     .volt-navigator-air__skin {
         border-image: none !important;
     }
 
-    .volt-navigator-air__skin::before {
-        display: none !important;
-    }
-
-    .volt-navigator-air__skin::after {
-        inset: 32px -6px -5px !important;
-        border-radius: 0 0 calc(var(--lg-radius-frame) - 4px) calc(var(--lg-radius-frame) - 4px) !important;
-        background: var(--lg-card-soft) !important;
-        box-shadow: inset 0 1px 0 var(--lg-hairline) !important;
-        clip-path: none !important;
-    }
-
-    .volt-navigator-air__tab-shelf {
-        background: transparent !important;
-    }
-
-    .volt-navigator-air__tab-shelf::after {
-        display: none !important;
-    }
-
     .volt-navigator-air__tab {
-        height: 26px !important;
         min-height: 26px !important;
         max-height: 26px !important;
         margin: 2px 1px 0 !important;
-        padding: 0 !important;
-    }
-
-    .volt-navigator-air__tab-label {
-        top: 5px !important;
-    }
-
-    .volt-navigator-air__tab.is-active .volt-navigator-air__tab-label {
-        top: 5px !important;
     }
 
     .volt-navigator-air__help {
-        right: 30px !important;
         background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7.6 7.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.7v.4' fill='none' stroke='%233b4150' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='14.6' r='1.1' fill='%233b4150'/%3E%3C/svg%3E") center / 18px 18px no-repeat !important;
         box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
     }
@@ -1316,7 +1338,6 @@ input[type='radio']:active {
     .volt-navigator-air__help:hover,
     .volt-navigator-air__help:active {
         width: 20px !important;
-        height: 20px !important;
         border-radius: var(--lg-radius-full) !important;
     }
 
@@ -1327,130 +1348,24 @@ input[type='radio']:active {
         box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
     }
 
-    .volt-navigator-air__search-input {
-        padding-left: 10px !important;
-    }
-
-    .volt-navigator-air__search-placeholder {
-        left: 10px !important;
-    }
-
-    .volt-navigator-air__search-refresh-skin {
-        border: 0 !important;
-        border-image: none !important;
-        border-radius: 9px !important;
-        background: var(--lg-card) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
-        filter: none !important;
-    }
-
     .volt-navigator-air__search-refresh:hover .volt-navigator-air__search-refresh-skin {
         background: var(--lg-select-hover) !important;
-    }
-
-    .volt-navigator-air__search-refresh:active {
-        transform: scale(0.94) !important;
-    }
-
-    .volt-navigator-air__category {
-        border-radius: var(--lg-radius-card) !important;
-        background: var(--lg-card) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
-        overflow: hidden !important;
-    }
-
-    .volt-navigator-air__busy-mask {
-        background: rgba(244, 245, 248, 0.5) !important;
-    }
-
-    .volt-navigator-air__resize {
-        background: none !important;
-    }
-
-    /* Rooms: rounded rows and tiles. */
-    .volt-navigator-air__row {
-        clip-path: inset(0 round 6px) !important;
     }
 
     .volt-navigator-air__row:hover {
         background: var(--lg-select-hover) !important;
     }
 
-    .volt-navigator-air__tile {
-        clip-path: inset(0 round var(--lg-radius-card)) !important;
-        background: var(--lg-card-soft) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
-    }
-
     .volt-navigator-air__tile:hover {
         background: var(--lg-select-hover) !important;
     }
 
-    .volt-navigator-air__tile::after {
-        display: none !important;
-    }
-
-    /* Create room and the second action: banners with rounded corners. */
-    .volt-navigator-air__action-border {
-        border: 0 !important;
-        border-image: none !important;
-        border-radius: var(--lg-radius-card) !important;
-        background: var(--lg-card) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
-    }
-
-    .volt-navigator-air__action-content {
-        border-radius: 10px !important;
-    }
-
-    .volt-navigator-air__action {
-        transition: transform var(--lg-motion) var(--lg-ease) !important;
-    }
-
-    .volt-navigator-air__action:active {
-        transform: scale(0.98) !important;
-    }
-
-    /* Room info bubble of the navigator. */
-    .volt-navigator-air__room-bubble {
-        border-radius: 16px !important;
-        background: var(--lg-top-light), var(--lg-glass-solid) !important;
-        box-shadow: var(--lg-edge), var(--lg-shadow-window) !important;
-        color: var(--lg-text) !important;
-    }
-
-    .volt-navigator-air__room-bubble-skin,
-    .volt-navigator-air__room-popover-header-skin {
-        display: none !important;
-    }
-
     .volt-navigator-air__room-bubble::before {
         left: -5px !important;
-        width: 12px !important;
-        height: 12px !important;
-        margin-top: -6px !important;
-        background: var(--lg-glass-solid) !important;
-        box-shadow: -1px 1px 0 rgba(28, 34, 52, 0.12) !important;
-        transform: rotate(45deg) !important;
-    }
-
-    .volt-navigator-air__room-popover-header {
-        border-radius: var(--lg-radius-card) !important;
-        background: var(--lg-card) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
     }
 
     .volt-navigator-air__room-popover-thumbnail {
         border-color: var(--lg-hairline-strong) !important;
-        border-radius: 8px !important;
-    }
-
-    .volt-navigator-air__room-bubble .volt-navigator-air__tag {
-        border-radius: var(--lg-radius-full) !important;
-    }
-
-    /* Room creation window. */
-    .volt-room-creator-air__field {
         border-radius: 8px !important;
     }
 
@@ -1459,7 +1374,6 @@ input[type='radio']:active {
         border-radius: 8px !important;
         background: transparent !important;
         box-shadow: none !important;
-        outline-offset: 0 !important;
     }
 
     .volt-room-creator-air__button {
@@ -1468,8 +1382,6 @@ input[type='radio']:active {
         border-radius: var(--lg-radius-full) !important;
         background: var(--lg-card) !important;
         box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
-        color: var(--lg-text) !important;
-        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     .volt-room-creator-air__button:hover {
@@ -1478,12 +1390,6 @@ input[type='radio']:active {
 
     .volt-room-creator-air__button:active {
         background: var(--lg-card-sunken) !important;
-        transform: scale(0.97) !important;
-    }
-
-    .volt-room-creator-air__button--create {
-        background: var(--lg-accent) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-accent-edge) !important;
     }
 
     .volt-room-creator-air__button--create:hover {
@@ -1494,35 +1400,8 @@ input[type='radio']:active {
         background: var(--lg-accent-pressed) !important;
     }
 
-    .volt-room-creator-air__layouts {
-        border-radius: var(--lg-radius-card) !important;
-        background: var(--lg-card) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
-        overflow: hidden !important;
-    }
-
-    .volt-room-creator-air__thumbnail-pic {
-        border-radius: 10px !important;
-    }
-
     .volt-room-creator-air__thumbnail.is-selected .volt-room-creator-air__thumbnail-pic {
         box-shadow: inset 0 0 0 2px var(--lg-select), 0 0 0 2px var(--lg-select) !important;
-    }
-
-    .volt-room-creator-air__scroll-track {
-        background: none !important;
-    }
-
-    .volt-room-creator-air__scroll-thumb svg {
-        display: none !important;
-    }
-
-    .volt-room-creator-air__scroll-thumb {
-        border: 0 solid transparent !important;
-        border-width: 1px 5px !important;
-        border-radius: var(--lg-radius-full) !important;
-        background: rgba(28, 34, 52, 0.28) padding-box !important;
-        box-sizing: border-box !important;
     }
 
     .volt-room-creator-air__scroll-thumb:hover {
@@ -1540,6 +1419,206 @@ input[type='radio']:active {
     }
 }
 
+.volt-navigator-air {
+    filter: none;
+}
+
+.volt-navigator-air__skin::before {
+    display: none;
+}
+
+.volt-navigator-air__skin::after {
+    inset: 32px -6px -5px;
+    border-radius: 0 0 calc(var(--lg-radius-frame) - 4px) calc(var(--lg-radius-frame) - 4px);
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 1px 0 var(--lg-hairline);
+    clip-path: none;
+}
+
+.volt-navigator-air__tab-shelf {
+    background: transparent;
+}
+
+.volt-navigator-air__tab-shelf::after {
+    display: none;
+}
+
+.volt-navigator-air__tab {
+    height: 26px;
+    padding: 0;
+}
+
+.volt-navigator-air__tab-label {
+    top: 5px;
+}
+
+.volt-navigator-air__tab.is-active .volt-navigator-air__tab-label {
+    top: 5px;
+}
+
+.volt-navigator-air__help {
+    right: 30px;
+}
+
+.volt-navigator-air__help,
+.volt-navigator-air__help:hover,
+.volt-navigator-air__help:active {
+    height: 20px;
+}
+
+.volt-navigator-air__search-input {
+    padding-left: 10px;
+}
+
+.volt-navigator-air__search-placeholder {
+    left: 10px;
+}
+
+.volt-navigator-air__search-refresh-skin {
+    border: 0;
+    border-image: none;
+    border-radius: 9px;
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    filter: none;
+}
+
+.volt-navigator-air__search-refresh:active {
+    transform: scale(0.94);
+}
+
+.volt-navigator-air__category {
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+    overflow: hidden;
+}
+
+.volt-navigator-air__busy-mask {
+    background: rgba(244, 245, 248, 0.5);
+}
+
+.volt-navigator-air__resize {
+    background: none;
+}
+
+/* Rooms: rounded rows and tiles. */
+.volt-navigator-air__row {
+    clip-path: inset(0 round 6px);
+}
+
+.volt-navigator-air__tile {
+    clip-path: inset(0 round var(--lg-radius-card));
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-navigator-air__tile::after {
+    display: none;
+}
+
+/* Create room and the second action: banners with rounded corners. */
+.volt-navigator-air__action-border {
+    border: 0;
+    border-image: none;
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.volt-navigator-air__action-content {
+    border-radius: 10px;
+}
+
+.volt-navigator-air__action {
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+.volt-navigator-air__action:active {
+    transform: scale(0.98);
+}
+
+/* Room info bubble of the navigator. */
+.volt-navigator-air__room-bubble {
+    border-radius: 16px;
+    background: var(--lg-top-light), var(--lg-glass-solid);
+    box-shadow: var(--lg-edge), var(--lg-shadow-window);
+    color: var(--lg-text);
+}
+
+.volt-navigator-air__room-bubble-skin,
+.volt-navigator-air__room-popover-header-skin {
+    display: none;
+}
+
+.volt-navigator-air__room-bubble::before {
+    width: 12px;
+    height: 12px;
+    margin-top: -6px;
+    background: var(--lg-glass-solid);
+    box-shadow: -1px 1px 0 rgba(28, 34, 52, 0.12);
+    transform: rotate(45deg);
+}
+
+.volt-navigator-air__room-popover-header {
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-navigator-air__room-bubble .volt-navigator-air__tag {
+    border-radius: var(--lg-radius-full);
+}
+
+/* Room creation window. */
+.volt-room-creator-air__field {
+    border-radius: 8px;
+}
+
+.volt-room-creator-air .volt-room-creator-air__input {
+    outline-offset: 0;
+}
+
+.volt-room-creator-air__button {
+    color: var(--lg-text);
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+.volt-room-creator-air__button:active {
+    transform: scale(0.97);
+}
+
+.volt-room-creator-air__button--create {
+    background: var(--lg-accent);
+    box-shadow: inset 0 0 0 1px var(--lg-accent-edge);
+}
+
+.volt-room-creator-air__layouts {
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+    overflow: hidden;
+}
+
+.volt-room-creator-air__thumbnail-pic {
+    border-radius: 10px;
+}
+
+.volt-room-creator-air__scroll-track {
+    background: none;
+}
+
+.volt-room-creator-air__scroll-thumb svg {
+    display: none;
+}
+
+.volt-room-creator-air__scroll-thumb {
+    border: 0 solid transparent;
+    border-radius: var(--lg-radius-full);
+    background: rgba(28, 34, 52, 0.28) padding-box;
+    box-sizing: border-box;
+}
+
 /* ------------------------------------------------------------------ */
 /* Catalog                                                             */
 /* The inside is one piece with the frame: white cards on the frame,   */
@@ -1547,16 +1626,9 @@ input[type='radio']:active {
 /* ------------------------------------------------------------------ */
 
 @layer volt-theme-force {
-    /* A dense solid frame: the catalog is large, and what is behind it must not tint it. */
     [data-volt-part='window'].volt-catalog-window {
         background: var(--lg-top-light), var(--lg-glass-solid) !important;
-        -webkit-backdrop-filter: none !important;
         backdrop-filter: none !important;
-    }
-
-    .volt-catalog-window .volt-catalog-standard-header {
-        box-shadow: none !important;
-        clip-path: inset(0 7px round var(--lg-radius-card)) !important;
     }
 
     .volt-catalog-window :is(.volt-catalog-navigation-shell, .volt-catalog-grid-shell, .volt-catalog-colour-grid-shell)::before {
@@ -1579,10 +1651,8 @@ input[type='radio']:active {
     }
 
     .volt-catalog-window :is(.volt-catalog-search-shell, .volt-cfp-voucher-input) input {
-        border: 0 !important;
         background: transparent !important;
         box-shadow: none !important;
-        outline: 0 !important;
     }
 
     .volt-catalog-window .volt-catalog-search-input {
@@ -1593,15 +1663,12 @@ input[type='radio']:active {
         left: 8px !important;
     }
 
-    /* Tiles: the selected tile is white with a blue ring. */
     .volt-catalog-window .volt-catalog-grid-density-standard .layout-grid-item:not(.is-active):hover::before {
-        content: '' !important;
         position: absolute !important;
         inset: 0 !important;
         z-index: 0 !important;
         border-radius: var(--lg-radius-sm) !important;
         background: var(--lg-select-hover) !important;
-        pointer-events: none !important;
     }
 
     .volt-catalog-window .volt-catalog-grid-density-standard .layout-grid-item.is-active::before {
@@ -1680,38 +1747,6 @@ input[type='radio']:active {
         left: 0 !important;
     }
 
-    .volt-catalog-window .volt-catalog-standard-button > :is(.volt-catalog-buy-caption, .volt-catalog-gift-caption) {
-        translate: 0 2px !important;
-    }
-
-    /* Front page: the voucher box is a white card. */
-    .volt-catalog-window .volt-cfp-voucher::before {
-        border: 1px solid var(--lg-hairline) !important;
-        border-image: none !important;
-        border-radius: var(--lg-radius-card) !important;
-        background: var(--lg-card) !important;
-    }
-
-    .volt-catalog-window .volt-cfp-voucher-input {
-        border-image: none !important;
-        border-radius: var(--lg-radius-full) !important;
-        background: var(--lg-card) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
-    }
-
-    .volt-catalog-window .volt-cfp-voucher-input input {
-        margin-left: 8px !important;
-        width: 200px !important;
-    }
-
-    .volt-catalog-window .volt-cfp-voucher-button {
-        border-image: none !important;
-        border-radius: var(--lg-radius-full) !important;
-        background: var(--lg-card) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
-        transition: transform var(--lg-motion) var(--lg-ease) !important;
-    }
-
     .volt-catalog-window .volt-cfp-voucher-button:hover {
         background: var(--lg-select-hover) !important;
     }
@@ -1720,34 +1755,73 @@ input[type='radio']:active {
         background: var(--lg-card-sunken) !important;
         transform: scale(0.97) !important;
     }
+}
 
-    .volt-catalog-window :is(.volt-cfp-item-image, .volt-cfp-item-region) {
-        border-radius: var(--lg-radius-card) !important;
-    }
+/* A dense solid frame: the catalog is large, and what is behind it must not tint it. */
+[data-volt-part='window'].volt-catalog-window {
+    -webkit-backdrop-filter: none;
+}
+
+.volt-catalog-window .volt-catalog-standard-header {
+    box-shadow: none;
+    clip-path: inset(0 7px round var(--lg-radius-card));
+}
+
+.volt-catalog-window :is(.volt-catalog-search-shell, .volt-cfp-voucher-input) input {
+    border: 0;
+    outline: 0;
+}
+
+/* Tiles: the selected tile is white with a blue ring. */
+.volt-catalog-window .volt-catalog-grid-density-standard .layout-grid-item:not(.is-active):hover::before {
+    content: '';
+    pointer-events: none;
+}
+
+.volt-catalog-window .volt-catalog-standard-button > :is(.volt-catalog-buy-caption, .volt-catalog-gift-caption) {
+    translate: 0 2px;
+}
+
+/* Front page: the voucher box is a white card. */
+.volt-catalog-window .volt-cfp-voucher::before {
+    border: 1px solid var(--lg-hairline);
+    border-image: none;
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card);
+}
+
+.volt-catalog-window .volt-cfp-voucher-input {
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.volt-catalog-window .volt-cfp-voucher-input input {
+    margin-left: 8px;
+    width: 200px;
+}
+
+.volt-catalog-window .volt-cfp-voucher-button {
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+.volt-catalog-window :is(.volt-cfp-item-image, .volt-cfp-item-region) {
+    border-radius: var(--lg-radius-card);
 }
 
 /* Purchase confirmation and gift dialogs of the catalog. */
 @layer volt-theme-force {
-    .volt-catalog-purchase-confirm-preview::before,
-    .volt-catalog-gift-product-border::before,
-    .volt-catalog-gift-name-border::before {
-        border: 1px solid var(--lg-hairline-strong) !important;
-        border-image: none !important;
-        border-radius: var(--lg-radius-card) !important;
-        background: var(--lg-card) !important;
-    }
-
-    .volt-catalog-gift-name-border::before {
-        border-radius: var(--lg-radius-full) !important;
-    }
-
     .volt-catalog-purchase-confirm-button.is-cancel,
     .volt-catalog-purchase-confirm-button.is-buy {
         border-image: none !important;
         border-radius: var(--lg-radius-full) !important;
         background: var(--lg-card) border-box !important;
         box-shadow: 0 0 0 1px var(--lg-hairline-strong) !important;
-        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     .volt-catalog-purchase-confirm-button.is-cancel:hover {
@@ -1772,22 +1846,10 @@ input[type='radio']:active {
         background: var(--lg-accent-pressed) border-box !important;
     }
 
-    .volt-catalog-purchase-confirm-button:active:not(:disabled) {
-        transform: scale(0.97) !important;
-    }
-
     .volt-catalog-purchase-confirm-button:disabled {
         background: var(--lg-card-soft) border-box !important;
         box-shadow: 0 0 0 1px var(--lg-hairline) !important;
         color: var(--lg-text-muted) !important;
-    }
-
-    .volt-catalog-gift-submit::before {
-        border: 0 !important;
-        border-image: none !important;
-        border-radius: var(--lg-radius-full) !important;
-        background: var(--lg-accent) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-accent-edge) !important;
     }
 
     .volt-catalog-gift-submit:hover::before {
@@ -1797,11 +1859,41 @@ input[type='radio']:active {
     .volt-catalog-gift-submit:active::before {
         background: var(--lg-accent-pressed) !important;
     }
+}
 
-    .volt-catalog-gift-submit:disabled::before {
-        background: var(--lg-card-soft) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
-    }
+.volt-catalog-purchase-confirm-preview::before,
+.volt-catalog-gift-product-border::before,
+.volt-catalog-gift-name-border::before {
+    border: 1px solid var(--lg-hairline-strong);
+    border-image: none;
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card);
+}
+
+.volt-catalog-gift-name-border::before {
+    border-radius: var(--lg-radius-full);
+}
+
+.volt-catalog-purchase-confirm-button.is-cancel,
+.volt-catalog-purchase-confirm-button.is-buy {
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+.volt-catalog-purchase-confirm-button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.volt-catalog-gift-submit::before {
+    border: 0;
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-accent);
+    box-shadow: inset 0 0 0 1px var(--lg-accent-edge);
+}
+
+.volt-catalog-gift-submit:disabled::before {
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
 }
 
 /* The buy caption is a white text raster. On yellow it is drawn dark; the raster is small. */
@@ -1818,20 +1910,6 @@ input[type='radio']:active {
 }
 
 @layer volt-theme-force {
-    .volt-inventory-window .volt-inventory-body {
-        border-radius: var(--lg-radius-card) !important;
-        background: var(--lg-card-soft) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
-    }
-
-    .volt-inventory-window .volt-inventory-tabs-shell::after {
-        display: none !important;
-    }
-
-    .volt-inventory-window .volt-inventory-filter-bar::before {
-        display: none !important;
-    }
-
     .volt-inventory-window :is(.volt-inventory-filter-search, .volt-inventory-filter-choice)::before,
     .volt-inventory-filter-menu::before {
         border: 1px solid var(--lg-hairline-strong) !important;
@@ -1840,15 +1918,7 @@ input[type='radio']:active {
         background: var(--lg-card) !important;
     }
 
-    .volt-inventory-filter-menu::before {
-        border-color: var(--lg-hairline) !important;
-        border-radius: var(--lg-radius-sm) !important;
-        box-shadow: var(--lg-shadow-bar) !important;
-    }
-
     .volt-inventory-window .volt-inventory-filter-search input.volt-inventory-filter-input {
-        left: 7px !important;
-        border: 0 !important;
         background: transparent !important;
         box-shadow: none !important;
         outline: 0 !important;
@@ -1856,8 +1926,6 @@ input[type='radio']:active {
 
     .volt-inventory-window .volt-inventory-filter-select {
         background: var(--lg-chevron-down) right 8px center / 10px 10px no-repeat transparent !important;
-        color: var(--lg-text) !important;
-        image-rendering: auto !important;
     }
 
     .volt-inventory-window .volt-inventory-filter-select:hover {
@@ -1865,28 +1933,8 @@ input[type='radio']:active {
         border-radius: var(--lg-radius-full) !important;
     }
 
-    .volt-inventory-filter-menu {
-        padding: 4px 6px !important;
-    }
-
-    .volt-inventory-filter-option {
-        border-radius: 6px !important;
-        background: transparent !important;
-    }
-
-    .volt-inventory-filter-option[aria-selected='true'] {
-        background: var(--lg-card-sunken) !important;
-    }
-
     .volt-inventory-filter-option:is(.is-active, :hover) {
         background: var(--lg-select-soft) !important;
-    }
-
-    /* Tiles: white with a hairline, the selected tile with a blue ring. */
-    .volt-inventory-thumb::before {
-        border: 1px solid var(--lg-hairline) !important;
-        border-radius: 9px !important;
-        background: var(--lg-card) !important;
     }
 
     .volt-inventory-thumb:hover::before {
@@ -1897,17 +1945,67 @@ input[type='radio']:active {
         border-color: var(--lg-select-edge) !important;
         background: var(--lg-select-soft) !important;
     }
+}
 
-    .volt-inventory-thumb.is-selected::after {
-        inset: 1px !important;
-        border-radius: 9px !important;
-        background: none !important;
-        box-shadow: inset 0 0 0 2px var(--lg-select) !important;
-    }
+.volt-inventory-window .volt-inventory-body {
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
 
-    .volt-inventory-window .volt-inventory-thumb > .bg-red-700 {
-        border-radius: 6px !important;
-    }
+.volt-inventory-window .volt-inventory-tabs-shell::after {
+    display: none;
+}
+
+.volt-inventory-window .volt-inventory-filter-bar::before {
+    display: none;
+}
+
+.volt-inventory-filter-menu::before {
+    border-color: var(--lg-hairline);
+    border-radius: var(--lg-radius-sm);
+    box-shadow: var(--lg-shadow-bar);
+}
+
+.volt-inventory-window .volt-inventory-filter-search input.volt-inventory-filter-input {
+    left: 7px;
+    border: 0;
+}
+
+.volt-inventory-window .volt-inventory-filter-select {
+    color: var(--lg-text);
+    image-rendering: auto;
+}
+
+.volt-inventory-filter-menu {
+    padding: 4px 6px;
+}
+
+.volt-inventory-filter-option {
+    border-radius: 6px;
+    background: transparent;
+}
+
+.volt-inventory-filter-option[aria-selected='true'] {
+    background: var(--lg-card-sunken);
+}
+
+/* Tiles: white with a hairline, the selected tile with a blue ring. */
+.volt-inventory-thumb::before {
+    border: 1px solid var(--lg-hairline);
+    border-radius: 9px;
+    background: var(--lg-card);
+}
+
+.volt-inventory-thumb.is-selected::after {
+    inset: 1px;
+    border-radius: 9px;
+    background: none;
+    box-shadow: inset 0 0 0 2px var(--lg-select);
+}
+
+.volt-inventory-window .volt-inventory-thumb > .bg-red-700 {
+    border-radius: 6px;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1925,25 +2023,6 @@ input[type='radio']:active {
         border-radius: var(--lg-radius-frame) !important;
     }
 
-    .habbo-friend-list::before,
-    .habbo-friend-list::after,
-    .hfl-titlebar::before {
-        display: none !important;
-    }
-
-    .hfl-titlebar::after {
-        background: var(--lg-hairline) !important;
-    }
-
-    .hfl-title {
-        background: transparent !important;
-    }
-
-    .hfl-category {
-        background: var(--lg-card-soft) !important;
-        box-shadow: inset 0 -1px 0 var(--lg-hairline) !important;
-    }
-
     .hfl-category:hover,
     .hfl-request-strip:hover,
     .hfl-search-strip:hover {
@@ -1955,24 +2034,6 @@ input[type='radio']:active {
     .hfl-request-strip,
     :is(.hfl-search-strip, .hfl-request-strip):hover {
         color: var(--lg-text) !important;
-    }
-
-    .hfl-search-strip,
-    .hfl-request-strip {
-        background: var(--lg-card-sunken) !important;
-        box-shadow: inset 0 1px 0 var(--lg-hairline), inset 0 -1px 0 var(--lg-hairline) !important;
-    }
-
-    /* The white arrow rasters of the strips are drawn dark on the light strips; they are 9 px. */
-    .hfl-category:hover .hfl-category-current::after,
-    :is(.hfl-search-strip, .hfl-request-strip)::after {
-        filter: brightness(0) !important;
-    }
-
-    .hfl-section-header,
-    .hfl-friend,
-    .hfl-request {
-        background: var(--lg-card-soft) !important;
     }
 
     .hfl-section-header.alternate,
@@ -1989,44 +2050,6 @@ input[type='radio']:active {
         background: var(--lg-select-soft) !important;
     }
 
-    .search-mode .hfl-content,
-    .hfl-search-results {
-        background: var(--lg-card-soft) !important;
-    }
-
-    .hfl-search-heading,
-    .hfl-search-result {
-        background: var(--lg-card-sunken) !important;
-    }
-
-    .hfl-search-heading.alternate,
-    .hfl-search-result.alternate {
-        background: var(--lg-card) !important;
-    }
-
-    /* Footer and button skins are drawn with pixel images; they become a light card and white pills. */
-    .hfl-native-border-skin,
-    .hfl-native-button-skin {
-        display: none !important;
-    }
-
-    .hfl-footer-border,
-    .hfl-search-form,
-    .hfl-request-footer {
-        border-radius: var(--lg-radius-sm) !important;
-        background: var(--lg-card-soft) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
-    }
-
-    .hfl-footer-button,
-    .hfl-search-form button,
-    .hfl-request-footer button {
-        border-radius: 8px !important;
-        background: var(--lg-card) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
-        transition: transform var(--lg-motion) var(--lg-ease) !important;
-    }
-
     .hfl-footer-button:hover:not(:disabled),
     .hfl-search-form button:hover,
     .hfl-request-footer button:hover {
@@ -2037,72 +2060,6 @@ input[type='radio']:active {
     .hfl-search-form button:active,
     .hfl-request-footer button:active {
         background: var(--lg-card-sunken) !important;
-        transform: scale(0.95) !important;
-    }
-
-    .hfl-footer-button:disabled {
-        opacity: 0.5 !important;
-    }
-
-    .hfl-footer-search input,
-    .hfl-search-form input {
-        border: 1px solid var(--lg-hairline-strong) !important;
-        border-radius: 8px !important;
-    }
-
-    .hfl-info-text {
-        color: var(--lg-text-soft) !important;
-    }
-
-    .hfl-edit-categories {
-        border: 0 !important;
-        border-image: none !important;
-        border-radius: var(--lg-radius-full) !important;
-        background: var(--lg-card) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
-    }
-
-    .hfl-edit-categories-icon {
-        top: 5px !important;
-        left: 6px !important;
-    }
-
-    .hfl-edit-categories > span {
-        top: 4px !important;
-        left: 22px !important;
-    }
-
-    .hfl-resize-handle {
-        background: none !important;
-    }
-
-    .hfl-resize-handle::after {
-        content: '' !important;
-        position: absolute !important;
-        right: 5px !important;
-        bottom: 4px !important;
-        width: 8px !important;
-        height: 8px !important;
-        border-right: 2px solid rgba(28, 34, 52, 0.28) !important;
-        border-bottom: 2px solid rgba(28, 34, 52, 0.28) !important;
-        border-bottom-right-radius: 4px !important;
-    }
-
-    /* The scroll bar drawn by the list. */
-    .hfl-native-scroll-track {
-        background: none !important;
-    }
-
-    .hfl-native-scroll-thumb svg {
-        display: none !important;
-    }
-
-    .hfl-native-scroll-thumb {
-        box-sizing: border-box !important;
-        border: 0 solid transparent !important;
-        border-width: 1px 5px !important;
-        border-radius: var(--lg-radius-full) !important;
-        background: rgba(28, 34, 52, 0.28) padding-box !important;
     }
 
     .hfl-native-scroll-up,
@@ -2116,6 +2073,151 @@ input[type='radio']:active {
     }
 }
 
+.habbo-friend-list::before,
+.habbo-friend-list::after,
+.hfl-titlebar::before {
+    display: none;
+}
+
+.hfl-titlebar::after {
+    background: var(--lg-hairline);
+}
+
+.hfl-title {
+    background: transparent;
+}
+
+.hfl-category {
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 -1px 0 var(--lg-hairline);
+}
+
+.hfl-search-strip,
+.hfl-request-strip {
+    background: var(--lg-card-sunken);
+    box-shadow: inset 0 1px 0 var(--lg-hairline), inset 0 -1px 0 var(--lg-hairline);
+}
+
+/* The white arrow rasters of the strips are drawn dark on the light strips; they are 9 px. */
+.hfl-category:hover .hfl-category-current::after,
+:is(.hfl-search-strip, .hfl-request-strip)::after {
+    filter: brightness(0);
+}
+
+.hfl-section-header,
+.hfl-friend,
+.hfl-request {
+    background: var(--lg-card-soft);
+}
+
+.search-mode .hfl-content,
+.hfl-search-results {
+    background: var(--lg-card-soft);
+}
+
+.hfl-search-heading,
+.hfl-search-result {
+    background: var(--lg-card-sunken);
+}
+
+.hfl-search-heading.alternate,
+.hfl-search-result.alternate {
+    background: var(--lg-card);
+}
+
+/* Footer and button skins are drawn with pixel images; they become a light card and white pills. */
+.hfl-native-border-skin,
+.hfl-native-button-skin {
+    display: none;
+}
+
+.hfl-footer-border,
+.hfl-search-form,
+.hfl-request-footer {
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.hfl-footer-button,
+.hfl-search-form button,
+.hfl-request-footer button {
+    border-radius: 8px;
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+.hfl-footer-button:active:not(:disabled),
+.hfl-search-form button:active,
+.hfl-request-footer button:active {
+    transform: scale(0.95);
+}
+
+.hfl-footer-button:disabled {
+    opacity: 0.5;
+}
+
+.hfl-footer-search input,
+.hfl-search-form input {
+    border: 1px solid var(--lg-hairline-strong);
+    border-radius: 8px;
+}
+
+.hfl-info-text {
+    color: var(--lg-text-soft);
+}
+
+.hfl-edit-categories {
+    border: 0;
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.hfl-edit-categories-icon {
+    top: 5px;
+    left: 6px;
+}
+
+.hfl-edit-categories > span {
+    top: 4px;
+    left: 22px;
+}
+
+.hfl-resize-handle {
+    background: none;
+}
+
+.hfl-resize-handle::after {
+    content: '';
+    position: absolute;
+    right: 5px;
+    bottom: 4px;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid rgba(28, 34, 52, 0.28);
+    border-bottom: 2px solid rgba(28, 34, 52, 0.28);
+    border-bottom-right-radius: 4px;
+}
+
+/* The scroll bar drawn by the list. */
+.hfl-native-scroll-track {
+    background: none;
+}
+
+.hfl-native-scroll-thumb svg {
+    display: none;
+}
+
+.hfl-native-scroll-thumb {
+    box-sizing: border-box;
+    border: 0 solid transparent;
+    border-radius: var(--lg-radius-full);
+    background: rgba(28, 34, 52, 0.28) padding-box;
+}
+
 /* ------------------------------------------------------------------ */
 /* Mod tools and other windows built from the native layout            */
 /* ------------------------------------------------------------------ */
@@ -2123,38 +2225,6 @@ input[type='radio']:active {
 @layer volt-theme-force {
     [data-volt-part='window'].native-frame {
         border-radius: var(--lg-radius-frame) !important;
-    }
-
-    .native-frame__chrome {
-        display: none !important;
-    }
-
-    /* The sub windows of the mod tools draw their frame, header, close button and buttons into small canvases.
-       Those canvases are hidden and drawn with CSS. Tabs, check boxes and list rows keep their canvases, because
-       their state is only drawn there. */
-    .native0-frame {
-        border-radius: var(--lg-radius-frame) !important;
-        background: var(--lg-top-light), var(--lg-glass-solid) !important;
-        box-shadow: var(--lg-edge), var(--lg-shadow-window) !important;
-        filter: none !important;
-    }
-
-    .native0-frame > canvas.native-skin,
-    .native0-header > canvas.native-skin,
-    .native0-close > canvas.native-skin,
-    .native0-button > canvas.native-skin,
-    .native0-header__caption-bg {
-        opacity: 0 !important;
-    }
-
-    .native0-header__caption .native0-text__line {
-        color: var(--lg-text) !important;
-        text-shadow: none !important;
-    }
-
-    .native0-close {
-        border-radius: var(--lg-radius-full) !important;
-        background: var(--lg-danger) !important;
     }
 
     .native0-close:hover {
@@ -2165,29 +2235,6 @@ input[type='radio']:active {
         background: var(--lg-danger-pressed) !important;
     }
 
-    .native0-close::before,
-    .native0-close::after {
-        content: '' !important;
-        position: absolute !important;
-        inset: 0 !important;
-        width: 8px !important;
-        height: 2px !important;
-        margin: auto !important;
-        border-radius: 2px !important;
-        background: #ffffff !important;
-        transform: rotate(45deg) !important;
-    }
-
-    .native0-close::after {
-        transform: rotate(-45deg) !important;
-    }
-
-    .native0-button {
-        border-radius: var(--lg-radius-full) !important;
-        background: var(--lg-card) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
-    }
-
     .native0-button:hover {
         background: var(--lg-select-hover) !important;
     }
@@ -2195,10 +2242,65 @@ input[type='radio']:active {
     .native0-button:active {
         background: var(--lg-card-sunken) !important;
     }
+}
 
-    .native0-button[data-native-enabled='false'] {
-        background: var(--lg-card-soft) !important;
-    }
+.native-frame__chrome {
+    display: none;
+}
+
+/* The sub windows of the mod tools draw their frame, header, close button and buttons into small canvases.
+       Those canvases are hidden and drawn with CSS. Tabs, check boxes and list rows keep their canvases, because
+       their state is only drawn there. */
+.native0-frame {
+    border-radius: var(--lg-radius-frame);
+    background: var(--lg-top-light), var(--lg-glass-solid);
+    box-shadow: var(--lg-edge), var(--lg-shadow-window);
+    filter: none;
+}
+
+.native0-frame > canvas.native-skin,
+.native0-header > canvas.native-skin,
+.native0-close > canvas.native-skin,
+.native0-button > canvas.native-skin,
+.native0-header__caption-bg {
+    opacity: 0;
+}
+
+.native0-header__caption .native0-text__line {
+    color: var(--lg-text);
+    text-shadow: none;
+}
+
+.native0-close {
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-danger);
+}
+
+.native0-close::before,
+.native0-close::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 8px;
+    height: 2px;
+    margin: auto;
+    border-radius: 2px;
+    background: #ffffff;
+    transform: rotate(45deg);
+}
+
+.native0-close::after {
+    transform: rotate(-45deg);
+}
+
+.native0-button {
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.native0-button[data-native-enabled='false'] {
+    background: var(--lg-card-soft);
 }
 
 /* ------------------------------------------------------------------ */
@@ -2210,65 +2312,68 @@ input[type='radio']:active {
         border-radius: var(--lg-radius-frame) !important;
     }
 
-    .us-chrome {
-        display: none !important;
-    }
-
-    .us-window,
-    .us-title,
-    .us-text,
-    .us-check-row,
-    .air-settings-volume-row,
-    .air-settings-volume-row__label {
-        color: var(--lg-text) !important;
-    }
-
-    .us-line {
-        background: var(--lg-hairline) !important;
-    }
-
-    .us-button {
-        border: 0 !important;
-        border-image: none !important;
-        border-radius: var(--lg-radius-full) !important;
-        background: var(--lg-card) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
-        color: var(--lg-text) !important;
-        transition: transform var(--lg-motion) var(--lg-ease) !important;
-    }
-
     .us-button:hover {
         background: var(--lg-select-hover) !important;
     }
 
     .us-button:active {
         background: var(--lg-card-sunken) !important;
-        transform: scale(0.96) !important;
     }
+}
 
-    .us-button:disabled {
-        background: var(--lg-card-soft) !important;
-        color: var(--lg-text-muted) !important;
-    }
+.us-chrome {
+    display: none;
+}
 
-    .us-window input.us-check {
-        border: 1px solid var(--lg-hairline-strong) !important;
-        border-radius: 5px !important;
-        background: var(--lg-card) !important;
-    }
+.us-window,
+.us-title,
+.us-text,
+.us-check-row,
+.air-settings-volume-row,
+.air-settings-volume-row__label {
+    color: var(--lg-text);
+}
 
-    .us-window input.us-check:checked {
-        border-color: rgba(20, 110, 50, 0.4) !important;
-        background: var(--lg-on) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.6-5' fill='none' stroke='%23fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 11px 11px no-repeat !important;
-    }
+.us-line {
+    background: var(--lg-hairline);
+}
 
-    .us-filter-input-box,
-    .us-filter-list-box {
-        border: 1px solid var(--lg-hairline-strong) !important;
-        border-image: none !important;
-        border-radius: 8px !important;
-        background: var(--lg-card) !important;
-    }
+.us-button {
+    border: 0;
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    color: var(--lg-text);
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+.us-button:active {
+    transform: scale(0.96);
+}
+
+.us-button:disabled {
+    background: var(--lg-card-soft);
+    color: var(--lg-text-muted);
+}
+
+.us-window input.us-check {
+    border: 1px solid var(--lg-hairline-strong);
+    border-radius: 5px;
+    background: var(--lg-card);
+}
+
+.us-window input.us-check:checked {
+    border-color: rgba(20, 110, 50, 0.4);
+    background: var(--lg-on) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.6-5' fill='none' stroke='%23fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 11px 11px no-repeat;
+}
+
+.us-filter-input-box,
+.us-filter-list-box {
+    border: 1px solid var(--lg-hairline-strong);
+    border-image: none;
+    border-radius: 8px;
+    background: var(--lg-card);
 }
 
 /* The white speaker and the white scale of the volume rows are small rasters. On the light glass they are drawn dark. */
@@ -2283,15 +2388,6 @@ input[type='radio']:active {
 /* ------------------------------------------------------------------ */
 
 @layer volt-theme-force {
-    .volt-help .help-action::before {
-        border: 0 !important;
-        border-image: none !important;
-        border-radius: var(--lg-radius-full) !important;
-        background: var(--lg-accent) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-accent-edge) !important;
-        filter: none !important;
-    }
-
     .volt-help .help-action:hover::before {
         background: var(--lg-accent-hover) !important;
     }
@@ -2328,16 +2424,28 @@ input[type='radio']:active {
 
     .volt-help .help-action:disabled::before {
         background: var(--lg-card-soft) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
     }
+}
 
-    .volt-help .help-action {
-        transition: transform var(--lg-motion) var(--lg-ease) !important;
-    }
+.volt-help .help-action::before {
+    border: 0;
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-accent);
+    box-shadow: inset 0 0 0 1px var(--lg-accent-edge);
+    filter: none;
+}
 
-    .volt-help .help-action:active {
-        transform: scale(0.98) !important;
-    }
+.volt-help .help-action:disabled::before {
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-help .help-action {
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+.volt-help .help-action:active {
+    transform: scale(0.98);
 }
 
 /* The banner text of the floor plan editor is a white text raster; on the white card it is drawn dark. */
@@ -2361,18 +2469,12 @@ input[type='radio']:active {
 
 @layer volt-theme-force {
     .volt-room-info.volt-card-frame-3 > .volt-room-info__content {
-        border-radius: var(--lg-radius-card) !important;
         background: var(--lg-card) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
     }
 
     .volt-room-info .volt-room-info__action {
         border: 0 !important;
         border-image: none !important;
-        border-radius: var(--lg-radius-full) !important;
-        background: var(--lg-card) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
-        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     .volt-room-info .volt-room-info__action:hover {
@@ -2381,14 +2483,29 @@ input[type='radio']:active {
 
     .volt-room-info .volt-room-info__action:active {
         background: var(--lg-card-sunken) !important;
-        transform: scale(0.97) !important;
     }
+}
 
-    .volt-room-settings .ros-viewport {
-        border-radius: var(--lg-radius-card) !important;
-        background: var(--lg-card) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
-    }
+.volt-room-info.volt-card-frame-3 > .volt-room-info__content {
+    border-radius: var(--lg-radius-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-room-info .volt-room-info__action {
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+.volt-room-info .volt-room-info__action:active {
+    transform: scale(0.97);
+}
+
+.volt-room-settings .ros-viewport {
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
 }
 
 /* ------------------------------------------------------------------ */
@@ -2396,51 +2513,6 @@ input[type='radio']:active {
 /* ------------------------------------------------------------------ */
 
 @layer volt-theme-force {
-    .fp-bc-banner {
-        background: transparent !important;
-    }
-
-    .fp-bc-banner::before {
-        left: 6px !important;
-        right: 7px !important;
-        border-radius: var(--lg-radius-card) !important;
-        background: var(--lg-card) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
-    }
-
-    .volt-floorplan-window.volt-card-frame-3 .fp-bc-subtitle {
-        color: var(--lg-text) !important;
-    }
-
-    .fp-bc-area {
-        color: var(--lg-text-muted) !important;
-    }
-
-    .fp-bc-heightmap::before,
-    .fp-bc-side::before {
-        border: 1px solid var(--lg-hairline) !important;
-        border-image: none !important;
-        border-radius: var(--lg-radius-card) !important;
-        background: var(--lg-card) !important;
-        clip-path: none !important;
-    }
-
-    .fp-bc-map::before,
-    .fp-bc-preview-stage {
-        clip-path: inset(0 round 10px) !important;
-    }
-
-    .fp-bc-preview-stage {
-        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
-    }
-
-    /* Draw tools: rounded tiles, the selected tool with a blue ring. */
-    .fp-bc .fp-tool:not(.is-extra) {
-        border-radius: var(--lg-radius-sm) !important;
-        background: var(--lg-card-soft) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
-    }
-
     .fp-bc .fp-tool:not(.is-extra):hover {
         background: var(--lg-select-hover) !important;
     }
@@ -2451,17 +2523,6 @@ input[type='radio']:active {
         box-shadow: inset 0 0 0 2px var(--lg-select) !important;
     }
 
-    .fp-bc .fp-tool-divider,
-    .fp-bc .fp-bc-vdivider {
-        opacity: 0.3 !important;
-    }
-
-    .fp-bc-dir-btn {
-        border-radius: var(--lg-radius-full) !important;
-        background: var(--lg-card) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
-    }
-
     .fp-bc-dir-btn:hover {
         background: var(--lg-select-hover) !important;
     }
@@ -2470,29 +2531,8 @@ input[type='radio']:active {
         background: var(--lg-card-sunken) !important;
     }
 
-    .fp-bc-dir-btn:disabled {
-        opacity: 0.5 !important;
-    }
-
-    .fp-bc .fp-bc-check {
-        border: 1px solid var(--lg-hairline-strong) !important;
-        border-radius: 5px !important;
-        background: var(--lg-card) !important;
-        width: 16px !important;
-        height: 16px !important;
-    }
-
     .fp-bc .fp-bc-check.is-on {
-        border-color: rgba(20, 110, 50, 0.4) !important;
         background: var(--lg-on) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.6-5' fill='none' stroke='%23fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 11px 11px no-repeat !important;
-    }
-
-    .fp-bc-thickness-menu .fp-bc-drop {
-        border-color: transparent !important;
-        border-image: none !important;
-        border-radius: var(--lg-radius-full) !important;
-        background: var(--lg-card) border-box !important;
-        box-shadow: 0 0 0 1px var(--lg-hairline-strong) !important;
     }
 
     .fp-bc-thickness-menu .fp-bc-drop::after,
@@ -2504,39 +2544,6 @@ input[type='radio']:active {
         background: var(--lg-select-hover) border-box !important;
     }
 
-    .fp-bc-drop-list {
-        border: 1px solid var(--lg-hairline) !important;
-        border-image: none !important;
-        border-radius: var(--lg-radius-sm) !important;
-        background: var(--lg-card) !important;
-        box-shadow: var(--lg-shadow-bar) !important;
-    }
-
-    .fp-bc-drop-item {
-        border-radius: 6px !important;
-        background: transparent !important;
-    }
-
-    .fp-bc-drop-item.is-highlighted {
-        background: var(--lg-select-soft) !important;
-    }
-
-    .fp-bc-drop-item[aria-selected="true"] {
-        background: var(--lg-card-sunken) !important;
-    }
-
-    /* Footer buttons: white pills, Save is the yellow main action. */
-    .fp-bc-btn,
-    .fp-bc-footer .fp-bc-btn {
-        border-color: transparent !important;
-        border-image: none !important;
-        border-radius: var(--lg-radius-full) !important;
-        background: var(--lg-card) border-box !important;
-        box-shadow: 0 0 0 1px var(--lg-hairline-strong) !important;
-        image-rendering: auto !important;
-        transition: transform var(--lg-motion) var(--lg-ease) !important;
-    }
-
     .fp-bc-btn:hover,
     .fp-bc-footer .fp-bc-btn:hover {
         background: var(--lg-select-hover) border-box !important;
@@ -2545,13 +2552,11 @@ input[type='radio']:active {
     .fp-bc-btn:active,
     .fp-bc-footer .fp-bc-btn:active {
         background: var(--lg-card-sunken) border-box !important;
-        transform: scale(0.97) !important;
     }
 
     .volt-floorplan-window .fp-bc-btn.is-save {
         background: var(--lg-accent) border-box !important;
         box-shadow: 0 0 0 1px var(--lg-accent-edge) !important;
-        color: #2a2000 !important;
     }
 
     .volt-floorplan-window .fp-bc-btn.is-save:hover {
@@ -2564,27 +2569,7 @@ input[type='radio']:active {
 
     .volt-floorplan-window .fp-bc-btn.is-save:disabled {
         background: var(--lg-card-soft) border-box !important;
-        box-shadow: 0 0 0 1px var(--lg-hairline) !important;
         color: var(--lg-text-muted) !important;
-    }
-
-    /* Scroll bars drawn by the editor. */
-    .fp-skin-bar,
-    .fp-skin-bar-track,
-    .fp-skin-bar-track:is(.is-pressed, .is-passive) {
-        background: none !important;
-    }
-
-    .fp-skin-bar-cap,
-    .fp-skin-bar-mid {
-        display: none !important;
-    }
-
-    .fp-skin-bar-thumb {
-        box-sizing: border-box !important;
-        border: 0 solid transparent !important;
-        border-radius: var(--lg-radius-full) !important;
-        background: rgba(28, 34, 52, 0.28) padding-box !important;
     }
 
     .fp-skin-bar.is-vertical .fp-skin-bar-thumb {
@@ -2594,32 +2579,177 @@ input[type='radio']:active {
     .fp-skin-bar.is-horizontal .fp-skin-bar-thumb {
         border-width: 5px 1px !important;
     }
+}
 
-    .fp-skin-bar-thumb:is(.is-hover, .is-pressed) {
-        background-color: rgba(28, 34, 52, 0.45) !important;
-    }
+.fp-bc-banner {
+    background: transparent;
+}
 
-    .fp-skin-bar.is-vertical .fp-skin-bar-dec {
-        background: var(--lg-chevron-up) center / 10px 10px no-repeat !important;
-    }
+.fp-bc-banner::before {
+    left: 6px;
+    right: 7px;
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
 
-    .fp-skin-bar.is-vertical .fp-skin-bar-inc {
-        background: var(--lg-chevron-down) center / 10px 10px no-repeat !important;
-    }
+.volt-floorplan-window.volt-card-frame-3 .fp-bc-subtitle {
+    color: var(--lg-text);
+}
 
-    .fp-skin-bar.is-horizontal .fp-skin-bar-dec {
-        background: var(--lg-chevron-up) center / 10px 10px no-repeat !important;
-        rotate: -90deg;
-    }
+.fp-bc-area {
+    color: var(--lg-text-muted);
+}
 
-    .fp-skin-bar.is-horizontal .fp-skin-bar-inc {
-        background: var(--lg-chevron-down) center / 10px 10px no-repeat !important;
-        rotate: -90deg;
-    }
+.fp-bc-heightmap::before,
+.fp-bc-side::before {
+    border: 1px solid var(--lg-hairline);
+    border-image: none;
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card);
+    clip-path: none;
+}
 
-    .fp-skin-bar :is(.fp-skin-bar-dec, .fp-skin-bar-inc).is-passive {
-        opacity: 0.35 !important;
-    }
+.fp-bc-map::before,
+.fp-bc-preview-stage {
+    clip-path: inset(0 round 10px);
+}
+
+.fp-bc-preview-stage {
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+/* Draw tools: rounded tiles, the selected tool with a blue ring. */
+.fp-bc .fp-tool:not(.is-extra) {
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.fp-bc .fp-tool-divider,
+.fp-bc .fp-bc-vdivider {
+    opacity: 0.3;
+}
+
+.fp-bc-dir-btn {
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.fp-bc-dir-btn:disabled {
+    opacity: 0.5;
+}
+
+.fp-bc .fp-bc-check {
+    border: 1px solid var(--lg-hairline-strong);
+    border-radius: 5px;
+    background: var(--lg-card);
+    width: 16px;
+    height: 16px;
+}
+
+.fp-bc .fp-bc-check.is-on {
+    border-color: rgba(20, 110, 50, 0.4);
+}
+
+.fp-bc-thickness-menu .fp-bc-drop {
+    border-color: transparent;
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card) border-box;
+    box-shadow: 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.fp-bc-drop-list {
+    border: 1px solid var(--lg-hairline);
+    border-image: none;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card);
+    box-shadow: var(--lg-shadow-bar);
+}
+
+.fp-bc-drop-item {
+    border-radius: 6px;
+    background: transparent;
+}
+
+.fp-bc-drop-item.is-highlighted {
+    background: var(--lg-select-soft);
+}
+
+.fp-bc-drop-item[aria-selected="true"] {
+    background: var(--lg-card-sunken);
+}
+
+/* Footer buttons: white pills, Save is the yellow main action. */
+.fp-bc-btn,
+.fp-bc-footer .fp-bc-btn {
+    border-color: transparent;
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card) border-box;
+    box-shadow: 0 0 0 1px var(--lg-hairline-strong);
+    image-rendering: auto;
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+.fp-bc-btn:active,
+.fp-bc-footer .fp-bc-btn:active {
+    transform: scale(0.97);
+}
+
+.volt-floorplan-window .fp-bc-btn.is-save {
+    color: #2a2000;
+}
+
+.volt-floorplan-window .fp-bc-btn.is-save:disabled {
+    box-shadow: 0 0 0 1px var(--lg-hairline);
+}
+
+/* Scroll bars drawn by the editor. */
+.fp-skin-bar,
+.fp-skin-bar-track,
+.fp-skin-bar-track:is(.is-pressed, .is-passive) {
+    background: none;
+}
+
+.fp-skin-bar-cap,
+.fp-skin-bar-mid {
+    display: none;
+}
+
+.fp-skin-bar-thumb {
+    box-sizing: border-box;
+    border: 0 solid transparent;
+    border-radius: var(--lg-radius-full);
+    background: rgba(28, 34, 52, 0.28) padding-box;
+}
+
+.fp-skin-bar-thumb:is(.is-hover, .is-pressed) {
+    background-color: rgba(28, 34, 52, 0.45);
+}
+
+.fp-skin-bar.is-vertical .fp-skin-bar-dec {
+    background: var(--lg-chevron-up) center / 10px 10px no-repeat;
+}
+
+.fp-skin-bar.is-vertical .fp-skin-bar-inc {
+    background: var(--lg-chevron-down) center / 10px 10px no-repeat;
+}
+
+.fp-skin-bar.is-horizontal .fp-skin-bar-dec {
+    background: var(--lg-chevron-up) center / 10px 10px no-repeat;
+    rotate: -90deg;
+}
+
+.fp-skin-bar.is-horizontal .fp-skin-bar-inc {
+    background: var(--lg-chevron-down) center / 10px 10px no-repeat;
+    rotate: -90deg;
+}
+
+.fp-skin-bar :is(.fp-skin-bar-dec, .fp-skin-bar-inc).is-passive {
+    opacity: 0.35;
 }
 
 /* ------------------------------------------------------------------ */
@@ -2628,44 +2758,6 @@ input[type='radio']:active {
 /* ------------------------------------------------------------------ */
 
 @layer volt-theme-force {
-    .volt-infostand::before,
-    .volt-furni-infostand::before {
-        border: 0 !important;
-        border-image: none !important;
-        border-radius: 14px !important;
-        background: var(--lg-smoke-light), var(--lg-smoke) !important;
-        box-shadow: var(--lg-smoke-edge), var(--lg-shadow-bar) !important;
-    }
-
-    .volt-infostand .volt-infostand__rule,
-    .volt-furni-infostand .volt-furni-infostand__rule {
-        background: rgba(255, 255, 255, 0.12) !important;
-    }
-
-    .volt-furni-infostand--temporary::before {
-        background: var(--lg-smoke-light), rgba(20, 43, 68, 0.9) !important;
-    }
-
-    .volt-furni-infostand--builders-club::before {
-        background: var(--lg-smoke-light), rgba(51, 28, 0, 0.88) !important;
-    }
-
-    .volt-infostand .volt-infostand__motto--box::before {
-        border: 1px solid rgba(255, 255, 255, 0.1) !important;
-        border-image: none !important;
-        border-radius: 8px !important;
-        background: rgba(255, 255, 255, 0.08) !important;
-    }
-
-    .volt-infostand .volt-infostand__close,
-    .volt-furni-infostand__close {
-        width: 16px !important;
-        height: 16px !important;
-        border-radius: var(--lg-radius-full) !important;
-        background: var(--lg-danger) !important;
-        transition: scale var(--lg-motion) var(--lg-ease) !important;
-    }
-
     .volt-infostand .volt-infostand__close:hover,
     .volt-furni-infostand__close:hover {
         background: var(--lg-danger-hover) !important;
@@ -2674,35 +2766,6 @@ input[type='radio']:active {
     .volt-infostand .volt-infostand__close:active,
     .volt-furni-infostand__close:active {
         background: var(--lg-danger-pressed) !important;
-        scale: 0.9 !important;
-    }
-
-    .volt-infostand .volt-infostand__close::before,
-    .volt-infostand .volt-infostand__close::after,
-    .volt-furni-infostand__close::before,
-    .volt-furni-infostand__close::after {
-        content: '' !important;
-        position: absolute !important;
-        inset: 0 !important;
-        width: 8px !important;
-        height: 2px !important;
-        margin: auto !important;
-        border-radius: 2px !important;
-        background: #ffffff !important;
-        transform: rotate(45deg) !important;
-    }
-
-    .volt-infostand .volt-infostand__close::after,
-    .volt-furni-infostand__close::after {
-        transform: rotate(-45deg) !important;
-    }
-
-    .volt-furni-infostand__shop {
-        border-color: transparent !important;
-        border-image: none !important;
-        border-radius: var(--lg-radius-full) !important;
-        background: var(--lg-card) border-box !important;
-        box-shadow: 0 0 0 1px var(--lg-hairline-strong) !important;
     }
 
     .volt-furni-infostand__shop:hover {
@@ -2714,25 +2777,85 @@ input[type='radio']:active {
     }
 }
 
+.volt-infostand::before,
+.volt-furni-infostand::before {
+    border: 0;
+    border-image: none;
+    border-radius: 14px;
+    background: var(--lg-smoke-light), var(--lg-smoke);
+    box-shadow: var(--lg-smoke-edge), var(--lg-shadow-bar);
+}
+
+.volt-infostand .volt-infostand__rule,
+.volt-furni-infostand .volt-furni-infostand__rule {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.volt-furni-infostand--temporary::before {
+    background: var(--lg-smoke-light), rgba(20, 43, 68, 0.9);
+}
+
+.volt-furni-infostand--builders-club::before {
+    background: var(--lg-smoke-light), rgba(51, 28, 0, 0.88);
+}
+
+.volt-infostand .volt-infostand__motto--box::before {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-image: none;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.volt-infostand .volt-infostand__close,
+.volt-furni-infostand__close {
+    width: 16px;
+    height: 16px;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-danger);
+    transition: scale var(--lg-motion) var(--lg-ease);
+}
+
+.volt-infostand .volt-infostand__close:active,
+.volt-furni-infostand__close:active {
+    scale: 0.9;
+}
+
+.volt-infostand .volt-infostand__close::before,
+.volt-infostand .volt-infostand__close::after,
+.volt-furni-infostand__close::before,
+.volt-furni-infostand__close::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 8px;
+    height: 2px;
+    margin: auto;
+    border-radius: 2px;
+    background: #ffffff;
+    transform: rotate(45deg);
+}
+
+.volt-infostand .volt-infostand__close::after,
+.volt-furni-infostand__close::after {
+    transform: rotate(-45deg);
+}
+
+.volt-furni-infostand__shop {
+    border-color: transparent;
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card) border-box;
+    box-shadow: 0 0 0 1px var(--lg-hairline-strong);
+}
+
 /* ------------------------------------------------------------------ */
 /* Achievements                                                        */
 /* ------------------------------------------------------------------ */
 
 @layer volt-theme-force {
-    .volt-achievements-air .air-achievements-category-bg {
-        border-radius: var(--lg-radius-card) !important;
-        background: var(--lg-card) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
-    }
-
     .volt-achievements-air .air-achievements-category-tile:is(:hover, :focus-visible) .air-achievements-category-bg {
         background: var(--lg-select-hover) !important;
         box-shadow: inset 0 0 0 2px var(--lg-select) !important;
-    }
-
-    .volt-achievements-air .air-achievements-category-tile {
-        border-radius: var(--lg-radius-card) !important;
-        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     .volt-achievements-air .air-achievements-category-tile:active {
@@ -2746,19 +2869,11 @@ input[type='radio']:active {
         border-radius: var(--lg-radius-card) !important;
     }
 
-    .volt-achievements-air .air-achievements-category-header::after {
-        display: none !important;
-    }
-
-    /* Badge tiles: white, the selected tile with a blue ring, an unseen one soft green. */
     .volt-achievements-air .air-achievement-tile::before {
-        inset: 2px !important;
         width: auto !important;
         height: auto !important;
         border-radius: var(--lg-radius-sm) !important;
         background: var(--lg-card) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
-        filter: none !important;
     }
 
     .volt-achievements-air .air-achievement-tile:hover::before {
@@ -2783,30 +2898,50 @@ input[type='radio']:active {
     }
 }
 
+.volt-achievements-air .air-achievements-category-bg {
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-achievements-air .air-achievements-category-tile {
+    border-radius: var(--lg-radius-card);
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+.volt-achievements-air .air-achievements-category-header::after {
+    display: none;
+}
+
+/* Badge tiles: white, the selected tile with a blue ring, an unseen one soft green. */
+.volt-achievements-air .air-achievement-tile::before {
+    inset: 2px;
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+    filter: none;
+}
+
 /* ------------------------------------------------------------------ */
 /* Windows built from utility classes (HC center and similar):         */
 /* rounded inner blocks                                                */
 /* ------------------------------------------------------------------ */
 
-@layer volt-theme-force {
-    .volt-card-shell.theme-primary-slim .bg-muted\/50 {
-        background: transparent !important;
-    }
+.volt-card-shell.theme-primary-slim .bg-muted\/50 {
+    background: transparent;
+}
 
-    .volt-card-shell .bg-card-grid-item\/30 {
-        border-radius: var(--lg-radius-card) !important;
-        background: var(--lg-card) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
-    }
+.volt-card-shell .bg-card-grid-item\/30 {
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
 
-    .volt-card-shell [data-volt-part='window-content'] > :is(.border.border-card-grid-item-border, .bg-success\/90, .bg-primary) {
-        overflow: hidden !important;
-        border-radius: var(--lg-radius-card) !important;
-    }
+.volt-card-shell [data-volt-part='window-content'] > :is(.border.border-card-grid-item-border, .bg-success\/90, .bg-primary) {
+    overflow: hidden;
+    border-radius: var(--lg-radius-card);
+}
 
-    .volt-card-shell [data-volt-part='window-content'] > .border.border-card-grid-item-border {
-        background-color: var(--lg-card) !important;
-    }
+.volt-card-shell [data-volt-part='window-content'] > .border.border-card-grid-item-border {
+    background-color: var(--lg-card);
 }
 
 /* ------------------------------------------------------------------ */
@@ -2814,20 +2949,6 @@ input[type='radio']:active {
 /* ------------------------------------------------------------------ */
 
 @layer volt-theme-force {
-    .air-quest-round {
-        --air-round-fill: var(--lg-card) !important;
-        clip-path: inset(0 round var(--lg-radius-card)) !important;
-        background: var(--lg-hairline-strong) !important;
-    }
-
-    .air-quest-round::before {
-        clip-path: inset(0 round 11px) !important;
-    }
-
-    .air-quest-block[data-accepted='true'] {
-        --air-round-fill: #fff6e0 !important;
-    }
-
     .air-quest-block-header {
         --air-round-fill: #7a8190 !important;
         clip-path: inset(0 round 8px) !important;
@@ -2838,47 +2959,6 @@ input[type='radio']:active {
         clip-path: inset(0 round 7px) !important;
     }
 
-    .air-quest-block[data-accepted='true'] .air-quest-block-header {
-        --air-round-fill: #d9a032 !important;
-    }
-
-    .air-quest-campaign {
-        border-radius: var(--lg-radius-card) !important;
-        background: var(--lg-hairline-strong) !important;
-    }
-
-    .air-quest-campaign-top {
-        border-radius: 11px !important;
-        background: var(--lg-card) !important;
-    }
-
-    .air-quest-campaign-bottom {
-        border-radius: 0 0 11px 11px !important;
-        background: var(--lg-card-soft) !important;
-    }
-
-    .air-quest-entry[data-accepted='true'] .air-quest-campaign {
-        background: rgba(190, 140, 30, 0.45) !important;
-    }
-
-    .air-quest-entry[data-accepted='true'] .air-quest-campaign-top {
-        background: #fff6e0 !important;
-    }
-
-    .air-quest-entry[data-accepted='true'] .air-quest-campaign-bottom {
-        background: #ffecc0 !important;
-    }
-
-    .air-quest-accept,
-    .air-quest-get-hc {
-        border-color: transparent !important;
-        border-image: none !important;
-        border-radius: var(--lg-radius-full) !important;
-        background: var(--lg-card) border-box !important;
-        box-shadow: 0 0 0 1px var(--lg-hairline-strong) !important;
-        transition: transform var(--lg-motion) var(--lg-ease) !important;
-    }
-
     .air-quest-accept:hover,
     .air-quest-get-hc:hover {
         background: var(--lg-select-hover) border-box !important;
@@ -2887,7 +2967,6 @@ input[type='radio']:active {
     .air-quest-accept:active,
     .air-quest-get-hc:active {
         background: var(--lg-card-sunken) border-box !important;
-        transform: scale(0.97) !important;
     }
 
     .air-quest-get-hc.air-quest-get-hc-green,
@@ -2896,15 +2975,75 @@ input[type='radio']:active {
         box-shadow: 0 0 0 1px var(--lg-accent-edge) !important;
     }
 
-    /* The caption is drawn twice, in two bands around a seam of the old skin. One whole caption is enough. */
-    .air-quest-button-seam,
-    .air-quest-button-band + .air-quest-button-band {
-        display: none !important;
-    }
-
     .air-quest-button-band {
         clip-path: none !important;
     }
+}
+
+.air-quest-round {
+    --air-round-fill: var(--lg-card);
+    clip-path: inset(0 round var(--lg-radius-card));
+    background: var(--lg-hairline-strong);
+}
+
+.air-quest-round::before {
+    clip-path: inset(0 round 11px);
+}
+
+.air-quest-block[data-accepted='true'] {
+    --air-round-fill: #fff6e0;
+}
+
+.air-quest-block[data-accepted='true'] .air-quest-block-header {
+    --air-round-fill: #d9a032;
+}
+
+.air-quest-campaign {
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-hairline-strong);
+}
+
+.air-quest-campaign-top {
+    border-radius: 11px;
+    background: var(--lg-card);
+}
+
+.air-quest-campaign-bottom {
+    border-radius: 0 0 11px 11px;
+    background: var(--lg-card-soft);
+}
+
+.air-quest-entry[data-accepted='true'] .air-quest-campaign {
+    background: rgba(190, 140, 30, 0.45);
+}
+
+.air-quest-entry[data-accepted='true'] .air-quest-campaign-top {
+    background: #fff6e0;
+}
+
+.air-quest-entry[data-accepted='true'] .air-quest-campaign-bottom {
+    background: #ffecc0;
+}
+
+.air-quest-accept,
+.air-quest-get-hc {
+    border-color: transparent;
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card) border-box;
+    box-shadow: 0 0 0 1px var(--lg-hairline-strong);
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+.air-quest-accept:active,
+.air-quest-get-hc:active {
+    transform: scale(0.97);
+}
+
+/* The caption is drawn twice, in two bands around a seam of the old skin. One whole caption is enough. */
+.air-quest-button-seam,
+.air-quest-button-band + .air-quest-button-band {
+    display: none;
 }
 
 /* ------------------------------------------------------------------ */
@@ -2924,15 +3063,8 @@ input[type='radio']:active {
         background: rgba(255, 255, 255, 0.7) !important;
     }
 
-    .volt-reward-track .volt-reward-track-filter[data-active="true"] {
-        color: var(--lg-text) !important;
-    }
-
     .volt-reward-track .volt-reward-track-filter[data-active="true"]::before {
-        border: 0 !important;
-        border-image: none !important;
         background: var(--lg-card) !important;
-        box-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), inset 0 0 0 1px var(--lg-hairline) !important;
     }
 
     :is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn::before {
@@ -2940,7 +3072,6 @@ input[type='radio']:active {
         border-image: none !important;
         border-radius: var(--lg-radius-full) !important;
         background: var(--lg-card) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
     }
 
     :is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn:hover:not(:disabled)::before {
@@ -2957,7 +3088,6 @@ input[type='radio']:active {
 
     :is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn-premium::before {
         background: #b265ce !important;
-        box-shadow: inset 0 0 0 1px rgba(80, 20, 110, 0.25) !important;
     }
 
     :is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn-premium:hover:not(:disabled)::before {
@@ -2967,14 +3097,32 @@ input[type='radio']:active {
     :is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn-premium:active:not(:disabled)::before {
         background: #9f52bb !important;
     }
+}
 
-    :is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn {
-        transition: transform var(--lg-motion) var(--lg-ease) !important;
-    }
+.volt-reward-track .volt-reward-track-filter[data-active="true"] {
+    color: var(--lg-text);
+}
 
-    :is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn:active:not(:disabled) {
-        transform: scale(0.97) !important;
-    }
+.volt-reward-track .volt-reward-track-filter[data-active="true"]::before {
+    border: 0;
+    border-image: none;
+    box-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), inset 0 0 0 1px var(--lg-hairline);
+}
+
+:is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn::before {
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+:is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn-premium::before {
+    box-shadow: inset 0 0 0 1px rgba(80, 20, 110, 0.25);
+}
+
+:is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn {
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+:is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn:active:not(:disabled) {
+    transform: scale(0.97);
 }
 
 /* ------------------------------------------------------------------ */
@@ -2982,30 +3130,30 @@ input[type='radio']:active {
 /* ------------------------------------------------------------------ */
 
 @layer volt-theme-force {
-    .volt-cursed-dragon-content .volt-cursed-dragon-adopt {
-        border-color: transparent !important;
-        border-image: none !important;
-        border-radius: var(--lg-radius-full) !important;
-        background: #2b9196 border-box !important;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
-        transition: transform var(--lg-motion) var(--lg-ease) !important;
-    }
-
     .volt-cursed-dragon-choice.is-purple .volt-cursed-dragon-adopt {
         background: #8456a8 border-box !important;
     }
+}
 
-    .volt-cursed-dragon-content .volt-cursed-dragon-adopt:hover:not(:disabled) {
-        filter: brightness(1.1) !important;
-    }
+.volt-cursed-dragon-content .volt-cursed-dragon-adopt {
+    border-color: transparent;
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: #2b9196 border-box;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
 
-    .volt-cursed-dragon-content .volt-cursed-dragon-adopt:active:not(:disabled) {
-        transform: scale(0.97) !important;
-    }
+.volt-cursed-dragon-content .volt-cursed-dragon-adopt:hover:not(:disabled) {
+    filter: brightness(1.1);
+}
 
-    .volt-cursed-dragon-content .volt-cursed-dragon-adopt:disabled {
-        opacity: 0.5 !important;
-    }
+.volt-cursed-dragon-content .volt-cursed-dragon-adopt:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.volt-cursed-dragon-content .volt-cursed-dragon-adopt:disabled {
+    opacity: 0.5;
 }
 
 /* ------------------------------------------------------------------ */
@@ -3015,26 +3163,7 @@ input[type='radio']:active {
 /* ------------------------------------------------------------------ */
 
 @layer volt-theme-force {
-    .volt-avatar-editor-stage,
-    .volt-avatar-editor-nameplate,
-    .volt-avatar-editor-wardrobe {
-        background: transparent !important;
-    }
-
-    .volt-avatar-editor-wardrobe {
-        box-shadow: inset 1px 0 var(--lg-hairline) !important;
-    }
-
-    .volt-avatar-editor-stage::before {
-        left: 6px !important;
-        width: 476px !important;
-        border-radius: var(--lg-radius-card) !important;
-        background: var(--lg-card) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
-    }
-
     .volt-avatar-editor .avatar-editor-tabs .volt-avatar-editor-main-tab {
-        height: 32px !important;
         min-height: 32px !important;
         max-height: 32px !important;
         border-radius: 10px !important;
@@ -3047,16 +3176,13 @@ input[type='radio']:active {
 
     .volt-avatar-editor .avatar-editor-tabs .volt-avatar-editor-main-tab.volt-card-tab-item-active {
         background: var(--lg-card) !important;
-        box-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), inset 0 0 0 1px var(--lg-hairline) !important;
     }
 
     .volt-avatar-editor .volt-avatar-editor-save {
-        border-color: transparent !important;
         border-image: none !important;
         border-radius: var(--lg-radius-full) !important;
         background: var(--lg-accent) border-box !important;
         box-shadow: 0 0 0 1px var(--lg-accent-edge) !important;
-        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     .volt-avatar-editor .volt-avatar-editor-save:hover {
@@ -3065,23 +3191,57 @@ input[type='radio']:active {
 
     .volt-avatar-editor .volt-avatar-editor-save:active {
         background: var(--lg-accent-pressed) border-box !important;
-        transform: scale(0.97) !important;
     }
 
     .volt-avatar-editor .volt-avatar-editor-save:disabled {
         background: var(--lg-card-soft) border-box !important;
         box-shadow: 0 0 0 1px var(--lg-hairline) !important;
     }
+}
 
-    .volt-avatar-editor-wardrobe-slots {
-        border-radius: var(--lg-radius-card) !important;
-        background: var(--lg-card) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
-    }
+.volt-avatar-editor-stage,
+.volt-avatar-editor-nameplate,
+.volt-avatar-editor-wardrobe {
+    background: transparent;
+}
 
-    .volt-avatar-editor-wardrobe-slots::before {
-        display: none !important;
-    }
+.volt-avatar-editor-wardrobe {
+    box-shadow: inset 1px 0 var(--lg-hairline);
+}
+
+.volt-avatar-editor-stage::before {
+    left: 6px;
+    width: 476px;
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-avatar-editor .avatar-editor-tabs .volt-avatar-editor-main-tab {
+    height: 32px;
+}
+
+.volt-avatar-editor .avatar-editor-tabs .volt-avatar-editor-main-tab.volt-card-tab-item-active {
+    box-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-avatar-editor .volt-avatar-editor-save {
+    border-color: transparent;
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+.volt-avatar-editor .volt-avatar-editor-save:active {
+    transform: scale(0.97);
+}
+
+.volt-avatar-editor-wardrobe-slots {
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-avatar-editor-wardrobe-slots::before {
+    display: none;
 }
 
 /* The name on the band is a white text raster; on the glass it is drawn dark. */
@@ -3094,47 +3254,12 @@ input[type='radio']:active {
 /* ------------------------------------------------------------------ */
 
 @layer volt-theme-force {
-    .volt-wired-menu__tab {
-        top: 2px !important;
-        height: 28px !important;
-        border-radius: var(--lg-radius-full) !important;
-        background: rgba(28, 34, 52, 0.06) !important;
-        image-rendering: auto !important;
-    }
-
-    .volt-wired-menu__tab-caption {
-        top: 7px !important;
-    }
-
     .volt-wired-menu__tab:hover {
         background: rgba(255, 255, 255, 0.6) !important;
     }
 
     .volt-wired-menu__tab.is-active {
         background: var(--lg-card) !important;
-        box-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), inset 0 0 0 1px var(--lg-hairline) !important;
-    }
-
-    /* The title band keeps the Wired colour, as a rounded card. */
-    .volt-wired-menu__header {
-        background: transparent !important;
-        clip-path: inset(0 6px round var(--lg-radius-card)) !important;
-    }
-
-    .volt-wired-menu__header-inner {
-        inset: 0 !important;
-        width: auto !important;
-        height: auto !important;
-        background: #2f5a6b !important;
-    }
-
-    .volt-wired-menu__button {
-        border-color: transparent !important;
-        border-image: none !important;
-        border-radius: var(--lg-radius-full) !important;
-        background: var(--lg-card) border-box !important;
-        box-shadow: 0 0 0 1px var(--lg-hairline-strong) !important;
-        image-rendering: auto !important;
     }
 
     .volt-wired-menu__button:hover:enabled {
@@ -3143,11 +3268,6 @@ input[type='radio']:active {
 
     .volt-wired-menu__button:is(:active:enabled, .is-selected) {
         background: var(--lg-card-sunken) border-box !important;
-    }
-
-    .volt-wired-menu__button:disabled {
-        background: var(--lg-card-soft) border-box !important;
-        box-shadow: 0 0 0 1px var(--lg-hairline) !important;
     }
 
     .volt-wired-menu__button.is-danger {
@@ -3162,26 +3282,69 @@ input[type='radio']:active {
     .volt-wired-menu__button.is-danger:active:enabled {
         background: var(--lg-danger-pressed) border-box !important;
     }
+}
 
-    .volt-wired-menu__button.is-danger:disabled {
-        background: #f2a3a3 border-box !important;
-    }
+.volt-wired-menu__tab {
+    top: 2px;
+    height: 28px;
+    border-radius: var(--lg-radius-full);
+    background: rgba(28, 34, 52, 0.06);
+    image-rendering: auto;
+}
 
-    .volt-wired-menu__table-border {
-        border: 1px solid var(--lg-hairline-strong) !important;
-        border-image: none !important;
-        border-radius: var(--lg-radius-sm) !important;
-        background: var(--lg-card) !important;
-    }
+.volt-wired-menu__tab-caption {
+    top: 7px;
+}
 
-    .volt-wired-menu__dropdown {
-        border-color: transparent !important;
-        border-image: none !important;
-        border-radius: var(--lg-radius-full) !important;
-        background: var(--lg-card) var(--lg-chevron-down) right 9px center / 10px 10px no-repeat !important;
-        background-origin: border-box !important;
-        box-shadow: 0 0 0 1px var(--lg-hairline-strong) !important;
-    }
+.volt-wired-menu__tab.is-active {
+    box-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), inset 0 0 0 1px var(--lg-hairline);
+}
+
+/* The title band keeps the Wired colour, as a rounded card. */
+.volt-wired-menu__header {
+    background: transparent;
+    clip-path: inset(0 6px round var(--lg-radius-card));
+}
+
+.volt-wired-menu__header-inner {
+    inset: 0;
+    width: auto;
+    height: auto;
+    background: #2f5a6b;
+}
+
+.volt-wired-menu__button {
+    border-color: transparent;
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card) border-box;
+    box-shadow: 0 0 0 1px var(--lg-hairline-strong);
+    image-rendering: auto;
+}
+
+.volt-wired-menu__button:disabled {
+    background: var(--lg-card-soft) border-box;
+    box-shadow: 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-wired-menu__button.is-danger:disabled {
+    background: #f2a3a3 border-box;
+}
+
+.volt-wired-menu__table-border {
+    border: 1px solid var(--lg-hairline-strong);
+    border-image: none;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card);
+}
+
+.volt-wired-menu__dropdown {
+    border-color: transparent;
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card) var(--lg-chevron-down) right 9px center / 10px 10px no-repeat;
+    background-origin: border-box;
+    box-shadow: 0 0 0 1px var(--lg-hairline-strong);
 }
 
 /* ------------------------------------------------------------------ */
@@ -3189,33 +3352,6 @@ input[type='radio']:active {
 /* ------------------------------------------------------------------ */
 
 @layer volt-theme-force {
-    .volt-camera-capture__body {
-        border-radius: 18px !important;
-        background: var(--lg-smoke-light), rgba(28, 31, 40, 0.96) !important;
-        box-shadow: var(--lg-smoke-edge), var(--lg-shadow-window) !important;
-    }
-
-    .volt-camera-capture__body::before {
-        top: 36px !important;
-        left: 9px !important;
-        width: 320px !important;
-        height: 320px !important;
-        border-radius: var(--lg-radius-card) !important;
-        background: none !important;
-        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16) !important;
-    }
-
-    .volt-camera-capture .volt-camera-viewfinder {
-        border-radius: var(--lg-radius-card) !important;
-    }
-
-    .volt-camera-capture__close {
-        width: 20px !important;
-        height: 20px !important;
-        border-radius: var(--lg-radius-full) !important;
-        background: var(--lg-danger) !important;
-    }
-
     .volt-camera-capture__close:hover {
         background: var(--lg-danger-hover) !important;
     }
@@ -3224,54 +3360,79 @@ input[type='radio']:active {
         background: var(--lg-danger-pressed) !important;
     }
 
-    .volt-camera-capture__close::before,
-    .volt-camera-capture__close::after {
-        content: '' !important;
-        position: absolute !important;
-        inset: 0 !important;
-        width: 10px !important;
-        height: 2px !important;
-        margin: auto !important;
-        border-radius: 2px !important;
-        background: #ffffff !important;
-        transform: rotate(45deg) !important;
-    }
-
-    .volt-camera-capture__close::after {
-        transform: rotate(-45deg) !important;
-    }
-
-    .volt-camera-capture__help {
-        width: 20px !important;
-        height: 20px !important;
-        border-radius: var(--lg-radius-full) !important;
-        background: rgba(255, 255, 255, 0.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7.6 7.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.7v.4' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='14.6' r='1.1' fill='%23ffffff'/%3E%3C/svg%3E") center / 18px 18px no-repeat !important;
-    }
-
     .volt-camera-capture__help:hover {
         background-color: rgba(255, 255, 255, 0.24) !important;
     }
+}
+
+.volt-camera-capture__body {
+    border-radius: 18px;
+    background: var(--lg-smoke-light), rgba(28, 31, 40, 0.96);
+    box-shadow: var(--lg-smoke-edge), var(--lg-shadow-window);
+}
+
+.volt-camera-capture__body::before {
+    top: 36px;
+    left: 9px;
+    width: 320px;
+    height: 320px;
+    border-radius: var(--lg-radius-card);
+    background: none;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+.volt-camera-capture .volt-camera-viewfinder {
+    border-radius: var(--lg-radius-card);
+}
+
+.volt-camera-capture__close {
+    width: 20px;
+    height: 20px;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-danger);
+}
+
+.volt-camera-capture__close::before,
+.volt-camera-capture__close::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 10px;
+    height: 2px;
+    margin: auto;
+    border-radius: 2px;
+    background: #ffffff;
+    transform: rotate(45deg);
+}
+
+.volt-camera-capture__close::after {
+    transform: rotate(-45deg);
+}
+
+.volt-camera-capture__help {
+    width: 20px;
+    height: 20px;
+    border-radius: var(--lg-radius-full);
+    background: rgba(255, 255, 255, 0.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7.6 7.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.7v.4' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='14.6' r='1.1' fill='%23ffffff'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
 }
 
 /* ------------------------------------------------------------------ */
 /* Chat history: the dark side panel as smoked glass                   */
 /* ------------------------------------------------------------------ */
 
-@layer volt-theme-force {
-    .volt-chat-history-content {
-        background: rgba(28, 31, 40, 0.78) !important;
-        box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.1) !important;
-    }
+.volt-chat-history-content {
+    background: rgba(28, 31, 40, 0.78);
+    box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.1);
+}
 
-    .volt-chat-history-handle {
-        border-radius: 0 10px 10px 0 !important;
-        background: var(--lg-smoke) !important;
-        box-shadow: var(--lg-smoke-edge) !important;
-    }
+.volt-chat-history-handle {
+    border-radius: 0 10px 10px 0;
+    background: var(--lg-smoke);
+    box-shadow: var(--lg-smoke-edge);
+}
 
-    .volt-chat-history-room-info {
-        border-radius: 8px !important;
-    }
+.volt-chat-history-room-info {
+    border-radius: 8px;
 }
 
 /* ------------------------------------------------------------------ */
@@ -3279,15 +3440,6 @@ input[type='radio']:active {
 /* ------------------------------------------------------------------ */
 
 @layer volt-theme-force {
-    .volt-group-native__header {
-        clip-path: inset(0 5px round var(--lg-radius-card)) !important;
-    }
-
-    .volt-group-native__field:not(.is-plain) {
-        border-color: var(--lg-hairline-strong) !important;
-        border-radius: 8px !important;
-    }
-
     .volt-group-native .volt-group-native__field input.volt-group-native__input,
     .volt-group-native .volt-group-native__field textarea.volt-group-native__input {
         border: 0 !important;
@@ -3296,34 +3448,46 @@ input[type='radio']:active {
         outline: 0 !important;
     }
 
-    .volt-group-native__box:is(.is-white, .is-cc, .is-gray)::before {
-        border: 1px solid var(--lg-hairline-strong) !important;
-        border-image: none !important;
-        border-radius: var(--lg-radius-sm) !important;
-        background: var(--lg-card) !important;
-    }
-
-    .volt-group-native__button {
-        border-color: transparent !important;
-        border-image: none !important;
-        border-radius: var(--lg-radius-full) !important;
-        background: var(--lg-card) border-box !important;
-        box-shadow: 0 0 0 1px var(--lg-hairline-strong) !important;
-        transition: transform var(--lg-motion) var(--lg-ease) !important;
-    }
-
     .volt-group-native__button:hover:not(:disabled) {
         background: var(--lg-select-hover) border-box !important;
     }
 
     .volt-group-native__button:active:not(:disabled) {
         background: var(--lg-card-sunken) border-box !important;
-        transform: scale(0.97) !important;
     }
+}
 
-    .volt-group-native__button:disabled {
-        opacity: 0.5 !important;
-    }
+.volt-group-native__header {
+    clip-path: inset(0 5px round var(--lg-radius-card));
+}
+
+.volt-group-native__field:not(.is-plain) {
+    border-color: var(--lg-hairline-strong);
+    border-radius: 8px;
+}
+
+.volt-group-native__box:is(.is-white, .is-cc, .is-gray)::before {
+    border: 1px solid var(--lg-hairline-strong);
+    border-image: none;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card);
+}
+
+.volt-group-native__button {
+    border-color: transparent;
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card) border-box;
+    box-shadow: 0 0 0 1px var(--lg-hairline-strong);
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+.volt-group-native__button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.volt-group-native__button:disabled {
+    opacity: 0.5;
 }
 
 /* The window caption is white text on black, laid over with the blend mode screen. Inverted and laid over with multiply, it is dark on the glass. */
@@ -3341,15 +3505,6 @@ input[type='radio']:active {
 /* ------------------------------------------------------------------ */
 
 @layer volt-theme-force {
-    .notification-command-row {
-        border-radius: 8px !important;
-        background: var(--lg-card) !important;
-    }
-
-    .notification-command-row:nth-child(even) {
-        background: var(--lg-card-soft) !important;
-    }
-
     .notification-command-row:hover {
         background: var(--lg-select-hover) !important;
         border-color: var(--lg-select-edge) !important;
@@ -3358,6 +3513,15 @@ input[type='radio']:active {
     .notification-command-row:active {
         background: var(--lg-select-soft) !important;
     }
+}
+
+.notification-command-row {
+    border-radius: 8px;
+    background: var(--lg-card);
+}
+
+.notification-command-row:nth-child(even) {
+    background: var(--lg-card-soft);
 }
 
 /* ------------------------------------------------------------------ */
