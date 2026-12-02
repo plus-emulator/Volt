@@ -23,6 +23,8 @@ themes/
 
 ## Settings in ui-config.json
 
+These keys are top-level keys of `ui-config.json`, next to the other settings of the hotel.
+
 | Key | Value | Standard |
 |---|---|---|
 | `plugins.enabled` | The ids of the plugins that run. To switch a plugin off, remove its id. | `[]`: no plugins |

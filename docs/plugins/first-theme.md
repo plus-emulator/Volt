@@ -24,7 +24,7 @@ The project has every name of the [contract](contract.md) with its standard valu
 | `src/index.tsx` | The code of the theme, with the list of the parts it can replace. |
 | `src/style.css` | The Tailwind classes of the theme code. |
 
-A fresh project looks like the standard look of Volt. Change what you need and remove the rest: each value and image that you remove keeps its standard value, also in later Volt versions. You can remove the whole `images` block and the files in `public/img/` that you do not use; files that `theme.json` does not name only make the build larger.
+A fresh project looks like the standard look of Volt. Change what you need and remove the rest: each value and image that you remove keeps its standard value, also in later Volt versions. You can also keep them: a value or image with its standard value changes nothing. To make the build smaller, remove the whole `images` block and the files in `public/img/` that you do not change.
 
 To see what a value changes, set it to a loud colour such as `#ff00ff`, and look at the hotel. [Development mode](development-mode.md) shows each change at once.
 
@@ -152,11 +152,13 @@ export const SunsetToolbar = ({ isInRoom }: PartProps['core.toolbar']) => {
 };
 ```
 
+- `CreateLinkEvent` opens a link of Volt, the same links that hotel texts use. Some of them: `navigator/toggle`, `navigator/goto/home`, `catalog/toggle/normal`, `inventory/toggle`, `friends/toggle`, `avatar-editor/toggle`, `user-settings/show/audio` and `user-settings/show/other`. `VisitDesktop` leaves the room and goes back to the hotel view.
 - `CreateLinkEvent` and `VisitDesktop` come from open access: `volt-plugin-sdk/volt` has the hooks, helpers, stores and components of Volt, and `volt-plugin-sdk/renderer` has the Renderer. Open access can change in a Volt update, so check your theme after each update.
 - `Place` marks where Volt draws a part that belongs in this part: here the chat field and the friend bar. Without it, Volt draws them at their standard place.
 - Each part gets the props of `PartProps` in the SDK. `core.toolbar` and `core.root` get `isInRoom`, which is false while the hotel view shows. The other parts get no props.
 - `VoltPart` draws a part of Volt where your part wants it, for example `<VoltPart id="core.inventory" />` in a theme that replaces `core.root`.
 - Volt keeps the work of each part, such as packets and links, outside the part. So a replaced part only draws.
+- A window part, such as `core.navigator` or `core.user-settings`, draws only while its window is open. It reads that from the store of Volt through open access, as the part of Volt does. The best start is a copy of the component of Volt: point its imports at `volt-plugin-sdk/volt` and copy its images into the theme. The example theme `lagoon` in the Volt repository replaces `core.user-settings` in this way.
 - A theme can do everything a plugin can do. Its code gets the theme API (`theme`), not the `volt` object.
 - The toolbar of Volt also draws the toolbar buttons of plugins. A theme toolbar does not draw them, because there is no named place for them yet. A theme that replaces the toolbar should tell the owner which plugins lose their button.
 

@@ -24,7 +24,7 @@ The project has these files:
 
 | File | What it is |
 |---|---|
-| `plugin.json` | The manifest: id, name, version, the plugin API it needs, and the text files. The build adds the entry file. |
+| `plugin.json` | The manifest: id, name, version, authors (an empty list is fine), the plugin API it needs, and the text files. The build adds the entry file. |
 | `src/index.tsx` | The code. Its default export is the plugin. |
 | `src/style.css` | The Tailwind classes of the plugin. |
 | `public/` | Files that the build copies as they are: texts, images and sounds. |
@@ -128,7 +128,7 @@ Volt loads the language of the hotel (`base.locale`), else its base language (`d
 npm run build
 ```
 
-The build checks the types and writes the plugin into `dist/`:
+The build checks the types and writes the plugin into `dist/`. It prints nothing when it works, and the errors when it fails:
 
 - `index-<hash>.js`: the code. The name changes with each build, so a browser never runs an old copy. The build writes the name into `dist/plugin.json` as `entry`.
 - `style-<hash>.css`: the Tailwind classes. The build adds it to `styles` in `dist/plugin.json`.
