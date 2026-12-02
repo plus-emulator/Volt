@@ -5407,6 +5407,19 @@ input[type='radio']:active {
 }
 
 /* ------------------------------------------------------------------ */
+/* Plugin status                                                       */
+/* ------------------------------------------------------------------ */
+
+/* The small texts sit on the glass, not on a white card, so they are darker than elsewhere to read at 4.5 to 1. */
+[data-volt-status] [class~='text-[#6b7280]'] {
+    color: var(--lg-text-soft);
+}
+
+[data-volt-status] [class~='text-(--habbo-success)'] {
+    color: #0b6b1e;
+}
+
+/* ------------------------------------------------------------------ */
 /* Command list (:commands)                                            */
 /* ------------------------------------------------------------------ */
 
