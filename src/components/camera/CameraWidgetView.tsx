@@ -1,45 +1,24 @@
-import {
-    AddLinkEventTracker,
-    GetRoomEngine,
-    GetSessionDataManager,
-    ILinkEventTracker,
-    RemoveLinkEventTracker,
-    RoomEngineEvent,
-    RoomGeometry,
-    RoomSessionEvent
-} from '@volt/renderer';
-import { FC, useCallback, useEffect, useMemo, useState } from 'react';
-import { CameraEffectSelection, deleteTrustedCamera, GetConfigurationValue, LocalizeText, NotificationAlertType } from '../../api';
+import { GetSessionDataManager } from '@volt/renderer';
+import { FC, useMemo, useState } from 'react';
+import { CameraEffectSelection, deleteTrustedCamera, GetConfigurationValue, LocalizeText } from '../../api';
 import { lazyWindow } from '../../common/lazyWindow';
-import { useAchievements, useCamera, useNotification, useRoom, useVoltEvent } from '../../hooks';
+import { useAchievements, useCamera, useNotification } from '../../hooks';
+import { useCameraWindowStore } from '../../state/cameraWindowStore';
 import { getCameraAchievementLevel } from './CameraAirUtilities';
+import { useCameraWindowActions } from './useCameraWindowActions';
 
 const MODE_NONE: number = 0;
-const MODE_CAPTURE: number = 1;
 const MODE_EDITOR: number = 2;
 const MODE_CHECKOUT: number = 3;
-const CAMERA_CANVAS_ID = 1;
-const DEFAULT_ROOM_ZOOM = 1;
-const ROOM_ZOOM_EPSILON = 0.001;
 
 const LazyCameraWidgetContent = lazyWindow(
     () => import('./CameraWidgetContent').then((module) => ({ default: module.CameraWidgetContent })),
     'CameraWidget'
 );
 
-const getLogicalRoomZoom = (roomId: number): number => {
-    const roomEngine = GetRoomEngine();
-    const displayScale = roomEngine.getRoomInstanceRenderingCanvasScale(roomId, CAMERA_CANVAS_ID);
-    const geometry = roomEngine.getRoomInstanceGeometry(roomId, CAMERA_CANVAS_ID);
-    const geometryScale = geometry?.scale ?? RoomGeometry.SCALE_ZOOMED_IN;
-
-    return displayScale * (geometryScale / RoomGeometry.SCALE_ZOOMED_IN);
-};
-
-const isDefaultRoomZoom = (roomId: number): boolean => Math.abs(getLogicalRoomZoom(roomId) - DEFAULT_ROOM_ZOOM) <= ROOM_ZOOM_EPSILON;
-
 export const CameraWidgetView: FC<{}> = () => {
-    const [mode, setMode] = useState<number>(MODE_NONE);
+    const mode = useCameraWindowStore((state) => state.mode);
+    const setMode = useCameraWindowStore((state) => state.setMode);
     const [checkoutEffects, setCheckoutEffects] = useState<CameraEffectSelection[]>([]);
     const [checkoutZoom, setCheckoutZoom] = useState(false);
     const {
@@ -51,32 +30,11 @@ export const CameraWidgetView: FC<{}> = () => {
         setCameraRoll = null,
         price = { credits: 0, duckets: 0, publishDucketPrice: 0 }
     } = useCamera();
-    const { achievementCategories = [], ensureAchievementsInitialized = null } = useAchievements();
+    const { achievementCategories = [] } = useAchievements();
     const { simpleAlert = null } = useNotification();
-    const { roomSession = null } = useRoom();
+    const { openCamera, closeCamera } = useCameraWindowActions();
 
     const myLevel = useMemo(() => getCameraAchievementLevel(achievementCategories), [achievementCategories]);
-
-    useEffect(() => {
-        if (roomSession && ensureAchievementsInitialized) ensureAchievementsInitialized();
-    }, [roomSession, ensureAchievementsInitialized]);
-
-    const openCamera = useCallback(() => {
-        if (!roomSession) return;
-
-        if (!isDefaultRoomZoom(roomSession.roomId)) {
-            simpleAlert(LocalizeText('camera.zoom.missing.body'), NotificationAlertType.WINDOW, null, null, LocalizeText('camera.zoom.missing.header'));
-            return;
-        }
-
-        setSelectedPictureIndex(-1);
-        setMode(MODE_CAPTURE);
-    }, [roomSession, setSelectedPictureIndex, simpleAlert]);
-
-    const closeCamera = useCallback(() => {
-        setSelectedPictureIndex(-1);
-        setMode(MODE_NONE);
-    }, [setSelectedPictureIndex]);
 
     const checkoutPictureUrl = (pictureUrl: string, effects: CameraEffectSelection[] = [], zoom = false) => {
         if (GetSessionDataManager().isSafetyLocked) {
@@ -124,46 +82,6 @@ export const CameraWidgetView: FC<{}> = () => {
                 return;
         }
     };
-
-    useVoltEvent<RoomSessionEvent>(RoomSessionEvent.ENDED, () => {
-        closeCamera();
-    });
-
-    useVoltEvent<RoomEngineEvent>(RoomEngineEvent.ROOM_ZOOMED, (event) => {
-        if (!roomSession || event.roomId !== roomSession.roomId || isDefaultRoomZoom(event.roomId)) return;
-
-        closeCamera();
-    });
-
-    useEffect(() => {
-        const linkTracker: ILinkEventTracker = {
-            linkReceived: (url: string) => {
-                const parts = url.split('/');
-
-                if (parts.length < 2) return;
-
-                switch (parts[1]) {
-                    case 'show':
-                        openCamera();
-                        return;
-                    case 'hide':
-                        closeCamera();
-                        return;
-                    case 'toggle':
-                        setSelectedPictureIndex(-1);
-
-                        if (mode === MODE_NONE) openCamera();
-                        else setMode(MODE_NONE);
-                        return;
-                }
-            },
-            eventUrlPrefix: 'camera/'
-        };
-
-        AddLinkEventTracker(linkTracker);
-
-        return () => RemoveLinkEventTracker(linkTracker);
-    }, [mode, openCamera, closeCamera, setSelectedPictureIndex]);
 
     if (mode === MODE_NONE) return null;
 

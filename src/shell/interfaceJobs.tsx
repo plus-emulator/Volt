@@ -1,5 +1,6 @@
 import { FC } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
+import { CameraWidgetJobs } from '../components/camera/CameraWidgetJobs';
 import { CatalogJobs } from '../components/catalog/CatalogJobs';
 import { FriendsJobs } from '../components/friends/FriendsJobs';
 import { GroupsJobs } from '../components/groups/GroupsJobs';
@@ -36,6 +37,7 @@ const JOBS: readonly (readonly [name: string, job: FC<{}>])[] = [
     ['user-profile', UserProfileJobs],
     ['groups', GroupsJobs],
     ['group-forum', GroupForumJobs],
+    ['camera', CameraWidgetJobs],
     ['help', HelpJobs],
     ['guide-tool', GuideToolJobs],
     ['trax-editor', TraxEditorJobs]

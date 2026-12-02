@@ -1,4 +1,5 @@
 export * from './buildersClubStore';
+export * from './cameraWindowStore';
 export * from './createVoltStore';
 export * from './friendsWindows';
 export * from './groupForumUnreadStore';
