@@ -278,7 +278,8 @@ export const startPlugins = async (deployBaseUrl: string) => {
         window.setTimeout(() => {
             if (getServerList()) return;
 
-            console.warn(`[plugins] no list of server plugins came in ${LIST_TIME_LIMIT_MS / 1000} seconds`);
+            if (linkedParts.size) console.warn(`[plugins] no list of server plugins came in ${LIST_TIME_LIMIT_MS / 1000} seconds`);
+
             isListOverdue = true;
             listKnown();
             followAll();
