@@ -2024,6 +2024,25 @@ input[type='radio']:active {
         backdrop-filter: none !important;
     }
 
+    /* The tab row starts at the left edge of the page header and the page list below it. */
+    .volt-catalog-window .volt-catalog-tabs-shell {
+        padding-left: 8px !important;
+    }
+
+    /* Each tab grows from the width of its label, so a long label such as "Memberships" keeps room at the round ends. */
+    .volt-catalog-window .volt-catalog-tabs-shell > [data-volt-part='tab'] {
+        flex: 1 1 auto !important;
+        width: auto !important;
+        padding: 0 10px 1px !important;
+    }
+
+    .volt-catalog-window .volt-catalog-tabs-shell .volt-catalog-tab-label {
+        position: relative !important;
+        left: 0 !important;
+        display: inline-block !important;
+        vertical-align: top !important;
+    }
+
     .volt-catalog-window :is(.volt-catalog-navigation-shell, .volt-catalog-grid-shell, .volt-catalog-colour-grid-shell)::before {
         border: 1px solid var(--lg-hairline) !important;
         border-image: none !important;
@@ -2037,6 +2056,19 @@ input[type='radio']:active {
         background: var(--lg-select) !important;
     }
 
+    /* A hovered row is a soft blue with the normal label, so it never looks like the selected row. */
+    .volt-catalog-window .volt-catalog-navigation-item:hover:not(.is-active)::before {
+        background: var(--lg-select-soft) !important;
+    }
+
+    .volt-catalog-window .volt-catalog-navigation-item:hover:not(.is-active) .volt-catalog-navigation-label-normal {
+        display: inline-block !important;
+    }
+
+    .volt-catalog-window .volt-catalog-navigation-item:hover:not(.is-active) .volt-catalog-navigation-label-selected {
+        display: none !important;
+    }
+
     .volt-catalog-window .volt-catalog-search-shell {
         border-radius: var(--lg-radius-full) !important;
         background: var(--lg-card) !important;
@@ -2048,6 +2080,21 @@ input[type='radio']:active {
         box-shadow: none !important;
     }
 
+    /* A bare field inside a drawn pill or frame shows its focus on that pill or frame, not as a second ring inside it. */
+    .volt-catalog-window :is(.volt-catalog-search-shell, .volt-cfp-voucher-input) input:focus,
+    .volt-catalog-window input.volt-catalog-standard-spinner-value:focus {
+        outline: 0 !important;
+    }
+
+    .volt-catalog-window :is(.volt-catalog-search-shell, .volt-cfp-voucher-input):focus-within {
+        box-shadow: inset 0 0 0 1px var(--lg-select-edge), 0 0 0 2px rgba(99, 197, 233, 0.4) !important;
+    }
+
+    .volt-catalog-standard-spinner-input-frame:focus-within::before {
+        border-color: var(--lg-select-edge) !important;
+        box-shadow: 0 0 0 2px rgba(99, 197, 233, 0.4) !important;
+    }
+
     .volt-catalog-window .volt-catalog-search-input {
         left: 8px !important;
     }
@@ -2056,12 +2103,25 @@ input[type='radio']:active {
         left: 8px !important;
     }
 
+    /* The hover fill has the box of the selected ring of the same tile. */
     .volt-catalog-window .volt-catalog-grid-density-standard .layout-grid-item:not(.is-active):hover::before {
         position: absolute !important;
-        inset: 0 !important;
+        top: 0 !important;
+        left: 0 !important;
         z-index: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
         border-radius: var(--lg-radius-sm) !important;
         background: var(--lg-select-hover) !important;
+    }
+
+    .volt-catalog-window .volt-catalog-grid-density-standard .layout-grid-item.uses-single-price-template:not(.is-active):hover::before {
+        height: 62px !important;
+    }
+
+    .volt-catalog-window .volt-catalog-grid-density-standard .layout-grid-item.uses-base-grid-template:not(.is-active):hover::before {
+        width: 36px !important;
+        height: 36px !important;
     }
 
     .volt-catalog-window .volt-catalog-grid-density-standard .layout-grid-item.is-active::before {
@@ -2080,8 +2140,10 @@ input[type='radio']:active {
         border-radius: var(--lg-radius-sm) !important;
     }
 
+    /* A light backing: a black one shows as a dark fringe in the smoothed pixels of the round corners. */
     .volt-catalog-window .volt-catalog-offer-preview {
         border-radius: var(--lg-radius-card) !important;
+        background-color: var(--lg-card-sunken) !important;
     }
 
     .volt-catalog-window .volt-catalog-air-price-display::before {
@@ -2140,6 +2202,29 @@ input[type='radio']:active {
         left: 0 !important;
     }
 
+    /* The bottom row: the two buttons and the "Select an item" prompt fill the width of the cards above and end on
+       the bottom edge of the page list. Buttons of the catalogue and its dialogs are 28 px high. */
+    .volt-catalog-window .volt-catalog-purchase-row .volt-catalog-offer-actions {
+        width: 360px !important;
+        height: 28px !important;
+        margin: 2px 0 0 !important;
+        gap: 8px !important;
+    }
+
+    /* On the room event page the Buy button ends at the right edge of the fields above it. */
+    .volt-catalog-window .volt-catalog-roomads-purchase > .volt-catalog-offer-actions {
+        width: 330px !important;
+        height: 28px !important;
+        margin: 1px 0 0 10px !important;
+    }
+
+    .volt-catalog-window :is(.volt-catalog-purchase-row, .volt-catalog-roomads-purchase) :is(.volt-catalog-standard-buy-button, .volt-catalog-standard-gift-button) {
+        width: 176px !important;
+        min-width: 176px !important;
+        height: 28px !important;
+        min-height: 28px !important;
+    }
+
     /* The quantity field: a white rounded field with a hairline, the number in its middle. */
     .volt-catalog-standard-spinner-input-frame::before {
         border-width: 1px !important;
@@ -2182,7 +2267,40 @@ input[type='radio']:active {
     width: 100%;
 }
 
-/* "Select an item" is a prompt, not a button: a soft sunken pill. */
+/* Small texts need 4.5 to 1. The labels are text pictures, so they are darkened: the white label of the selected row
+   becomes dark on the blue, the blue sub rows and the grey search hint a darker tone of their colour. */
+.volt-catalog-window .volt-catalog-navigation-label-selected canvas {
+    filter: brightness(0.15);
+}
+
+.volt-catalog-window .volt-catalog-navigation-node.is-child .volt-catalog-navigation-label-normal canvas {
+    filter: brightness(0.8);
+}
+
+.volt-catalog-window .volt-catalog-search-helper canvas {
+    filter: brightness(0.6);
+}
+
+.volt-catalog-window .volt-catalog-navigation-item.is-active .volt-catalog-navigation-caret {
+    background-color: var(--lg-text-soft);
+}
+
+/* "Select an item" is a prompt, not a button: a soft sunken pill with the size and place of the two buttons. */
+.volt-catalog-window .volt-catalog-purchase-selection-prompt {
+    height: 28px;
+    margin-top: 2px;
+}
+
+.volt-catalog-window .volt-catalog-purchase-selection-text {
+    top: 4px;
+}
+
+/* A smaller grip keeps a clear gap to the controls that end in the corner of the page. */
+[data-volt-part='window'].volt-catalog-window > .volt-card-resize-handle::after {
+    width: 5px;
+    height: 5px;
+}
+
 .volt-catalog-window .volt-catalog-purchase-selection-prompt::before {
     border: 0;
     border-image: none;
@@ -2222,9 +2340,58 @@ input[type='radio']:active {
     translate: 0 2px;
 }
 
+.volt-catalog-window :is(.volt-catalog-purchase-row, .volt-catalog-roomads-purchase) .volt-catalog-standard-button > :is(.volt-catalog-buy-caption, .volt-catalog-gift-caption) {
+    translate: 0 5px;
+}
+
 .volt-catalog-window .volt-catalog-standard-spinner-value {
     left: 4px;
     text-align: center;
+}
+
+/* The quantity row: a 24 px field with the same gap to the cards above and to the buttons below, and the price ending on
+   the right edge of the Buy button. */
+.volt-catalog-window .volt-catalog-price-row {
+    bottom: 32px;
+    height: 24px;
+}
+
+.volt-catalog-window :is(.volt-catalog-spinner-slot, .volt-catalog-total-price-slot, .volt-catalog-standard-spinner, .volt-catalog-standard-spinner-input-frame) {
+    height: 24px;
+}
+
+.volt-catalog-window .volt-catalog-total-price-value {
+    left: 88px;
+}
+
+/* The amount sits on the line of the word "Price". */
+.volt-catalog-window .volt-catalog-total-price-value .volt-catalog-standard-price-text {
+    margin-top: 2px;
+}
+
+/* Front page: the blocks share the left and right edges of the page list and the page of the other pages. The promo
+   pictures are larger than their boxes and centred, so a wider box shows more of the same crisp picture. */
+.volt-catalog-window .volt-catalog-layout-container > .volt-cfp {
+    left: 0;
+    width: 554px;
+}
+
+.volt-catalog-window .volt-cfp-list {
+    left: 194px;
+}
+
+.volt-catalog-window .volt-cfp-list .volt-cfp-item-image {
+    right: 0;
+}
+
+.volt-catalog-window .volt-cfp-voucher {
+    left: 194px;
+    width: 360px;
+}
+
+.volt-catalog-window .volt-cfp-voucher-button {
+    left: auto;
+    right: 10px;
 }
 
 /* Front page: the voucher box is a white card. */
@@ -2247,10 +2414,14 @@ input[type='radio']:active {
     width: 200px;
 }
 
-/* The Redeem button has the height of the code field beside it. */
+/* The code field and the Redeem button beside it are 24 px high, like the other one-line fields of the catalogue. */
+.volt-catalog-window .volt-cfp-voucher-input {
+    height: 24px;
+}
+
 .volt-catalog-window .volt-cfp-voucher-button {
-    height: 25px;
-    padding: 3px 8px 4px;
+    height: 24px;
+    padding: 2px 8px 4px;
     border-image: none;
     border-radius: var(--lg-radius-full);
     background: var(--lg-card);
@@ -2264,8 +2435,13 @@ input[type='radio']:active {
 
 /* Purchase confirmation and gift dialogs of the catalog. */
 @layer volt-theme-force {
+    /* 26 px and the 1 px ring outside: 28 px like the other buttons of the catalogue. */
     .volt-catalog-purchase-confirm-button.is-cancel,
     .volt-catalog-purchase-confirm-button.is-buy {
+        height: 26px !important;
+        min-height: 26px !important;
+        max-height: 26px !important;
+        padding: 0 0 2px !important;
         border-image: none !important;
         border-radius: var(--lg-radius-full) !important;
         background: var(--lg-card) border-box !important;
@@ -2334,6 +2510,14 @@ input[type='radio']:active {
     border-radius: var(--lg-radius-full);
 }
 
+.volt-catalog-gift-name-border {
+    height: 24px;
+}
+
+.volt-catalog-gift-name-input {
+    top: 2px;
+}
+
 .volt-catalog-gift-name-border:focus-within::before {
     border-color: var(--lg-select-edge);
     box-shadow: 0 0 0 2px rgba(99, 197, 233, 0.4);
@@ -2350,6 +2534,38 @@ input[type='radio']:active {
 
 .volt-catalog-window .volt-catalog-roomads-input:focus-within {
     outline-color: var(--lg-select-edge);
+}
+
+/* The one-line name field is a pill like the other one-line fields. The description moves up by the height it frees,
+   so the gaps between the labels and the fields stay the same. */
+.volt-catalog-window .volt-catalog-roomads-input.is-name {
+    height: 24px;
+    border-width: 0;
+    border-radius: var(--lg-radius-full);
+}
+
+.volt-catalog-window .volt-catalog-roomads-input.is-name input {
+    top: 1px;
+    left: 8px;
+    width: calc(100% - 16px);
+}
+
+.volt-catalog-roomads-label.is-description {
+    top: 140px;
+}
+
+.volt-catalog-roomads-input.is-description {
+    top: 159px;
+    height: 153px;
+}
+
+.volt-catalog-roomads-layout > .volt-catalog-roomads-categories {
+    width: 330px;
+}
+
+/* The caption picture of these two drop-downs sits 1 px low in the 24 px pill. */
+.volt-catalog-roomads-layout .habbo-dropmenu-caption.is-native {
+    translate: 0 -1px;
 }
 
 /* The swatches stand on the glass; Volt's grey band behind them is wider than the row. */
@@ -2377,6 +2593,107 @@ input[type='radio']:active {
 .volt-catalog-gift-submit:disabled::before {
     background: var(--lg-card-soft);
     box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-catalog-gift-submit {
+    top: 403px;
+    left: 166px;
+    height: 28px;
+}
+
+/* Gift dialog: the parts stand on the glass of the window, without the grey panel of the old skin, and with the same
+   free space on the left and the right. */
+@layer volt-theme-force {
+    .volt-card-shell.volt-catalog-gift .volt-catalog-gift-content.container-fluid {
+        left: 8px !important;
+    }
+
+    .volt-catalog-gift-arrow::before,
+    .volt-catalog-window button.volt-catalog-preview-btn::before {
+        border-image: none !important;
+    }
+}
+
+/* The arrows of the furni preview: the same white round buttons as in the gift dialog. */
+.volt-catalog-window button.volt-catalog-preview-btn::before {
+    inset: 0 1px 0 0;
+    border: 0;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.volt-catalog-window button.volt-catalog-preview-btn:hover::before {
+    background: var(--lg-select-hover);
+}
+
+.volt-catalog-window button.volt-catalog-preview-btn:active::before {
+    background: var(--lg-card-sunken);
+}
+
+.volt-catalog-window button.volt-catalog-preview-btn:disabled::before {
+    background: var(--lg-card-soft);
+}
+
+.volt-catalog-gift-content::before {
+    display: none;
+}
+
+/* The gift tag is a white card; the avatar stands on a soft panel at its left. The old tag picture is moved out of view. */
+.volt-catalog-gift-card {
+    object-position: -9999px 0;
+    border-radius: var(--lg-radius-card);
+    background: linear-gradient(90deg, var(--lg-card-soft) 72px, var(--lg-card) 72px);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+/* Arrow buttons: white round buttons, the same as the arrows of the furni preview. */
+.volt-catalog-gift-arrow::before {
+    border: 0;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.volt-catalog-gift-arrow:hover::before {
+    background: var(--lg-select-hover);
+}
+
+.volt-catalog-gift-arrow:active::before {
+    background: var(--lg-card-sunken);
+}
+
+.volt-catalog-gift-arrow:disabled::before {
+    background: var(--lg-card-soft);
+}
+
+/* Colour swatches: a row as wide as the cards above it; rounded, with a hairline; the picked one has a blue ring inside
+   its edge. */
+.volt-catalog-gift-palette {
+    left: 9px;
+}
+
+.volt-catalog-gift-palette-grid {
+    gap: 4px;
+}
+
+.volt-catalog-gift-palette-border,
+.volt-catalog-gift-palette-selection {
+    display: none;
+}
+
+.volt-catalog-gift-palette-color {
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 1px rgba(28, 34, 52, 0.2);
+    mask: none;
+}
+
+.volt-catalog-gift-palette-item:has(> .volt-catalog-gift-palette-selection) .volt-catalog-gift-palette-color {
+    box-shadow: inset 0 0 0 2px var(--lg-select), inset 0 0 0 3px var(--lg-card);
+}
+
+.volt-catalog-gift-palette-item:active {
+    transform: scale(0.94);
 }
 
 /* The buy caption is a white text raster. On yellow, and on the light disabled pill, it is drawn dark; the raster is small. */
