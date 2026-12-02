@@ -7519,8 +7519,8 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 }
 
 .volt-dimmer .volt-dimmer__tab {
-    top: 22px;
-    height: 20px;
+    top: 23px;
+    height: 19px;
     border-radius: var(--lg-radius-full);
     background: var(--lg-tab);
 }
@@ -7603,6 +7603,34 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
         background: var(--lg-card-soft) !important;
         color: var(--lg-text-muted) !important;
     }
+
+    /* "Background only" is the check box of the theme, not the square pixel picture. */
+    .volt-dimmer .volt-dimmer__checkbox {
+        box-sizing: border-box;
+        border: 1px solid var(--lg-control-edge) !important;
+        border-radius: 5px !important;
+        background: var(--lg-card) !important;
+    }
+
+    .volt-dimmer .volt-dimmer__checkbox.is-checked {
+        border-color: rgba(20, 110, 50, 0.4) !important;
+        background: var(--lg-on) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.6-5' fill='none' stroke='%23fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / 11px 11px !important;
+    }
+}
+
+/* Turn on and Turn off have the height and the line of Apply to room. */
+.volt-dimmer .volt-dimmer__toggle {
+    top: 190px;
+    height: 24px;
+}
+
+/* The preset tabs keep a gap to each other and to the title above them. */
+.volt-dimmer .volt-dimmer__tab:nth-of-type(2) {
+    translate: 3px 0;
+}
+
+.volt-dimmer .volt-dimmer__tab:nth-of-type(3) {
+    translate: 6px 0;
 }
 
 .volt-dimmer__close::before,
