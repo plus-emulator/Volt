@@ -34,6 +34,7 @@ Contract version: **1.1**. Written by `node scripts/check-plugin-docs.mjs --writ
 | `--habbo-blue-header` | `#0e3f52` |
 | `--habbo-blue-header-border` | `#376275` |
 | `--habbo-close` | `#921911` |
+| `--habbo-danger` | `#a81a12` |
 | `--habbo-frame-surface` | `#e9e9e1` |
 | `--habbo-nav-border` | `#eceae0` |
 | `--habbo-panel` | `#f7f7f2` |
@@ -44,6 +45,7 @@ Contract version: **1.1**. Written by `node scripts/check-plugin-docs.mjs --writ
 | `--habbo-purse-hc-text` | `#00c1c4` |
 | `--habbo-select` | `#63c5e9` |
 | `--habbo-select-outer` | `#82d1ed` |
+| `--habbo-success` | `#00800b` |
 | `--habbo-surface` | `#dfdfdf` |
 | `--habbo-surface-warm` | `#ecece4` |
 | `--habbo-tab` | `#b6bec5` |
@@ -86,13 +88,11 @@ Contract version: **1.1**. Written by `node scripts/check-plugin-docs.mjs --writ
 | `--volt-card-tabs-background` | `#ffffff` |
 | `--volt-card-text` | `var(--habbo-text, #151515)` |
 | `--volt-card-title` | `#ffffff` |
-| `--volt-dock-width` | `448px` |
 | `--volt-hud-strip` | `rgba(46, 45, 41, 0.78)` |
 | `--volt-reward-track-text` | `#000000` |
 | `--volt-toolbar-background` | `rgba(46, 45, 41, 0.6392156862745098)` |
-| `--volt-touch-target` | `44px` |
 
-### Images (74)
+### Images (76)
 
 A sliced image takes border sizes: top, right, bottom, left. An image with "more places" is also drawn in more places when a theme gives it.
 
@@ -127,18 +127,18 @@ A sliced image takes border sizes: top, right, bottom, left. An image with "more
 | `field` | 6 6 6 6 |  |
 | `radio` | - |  |
 | `radio.checked` | - |  |
-| `scrollbar.down` | - |  |
+| `scrollbar.down` | - | more places |
 | `scrollbar.down.hover` | - |  |
 | `scrollbar.down.pressed` | - |  |
 | `scrollbar.thumb.bottom` | - |  |
 | `scrollbar.thumb.bottom.pressed` | - |  |
-| `scrollbar.thumb.middle` | - |  |
+| `scrollbar.thumb.middle` | - | more places |
 | `scrollbar.thumb.middle.hover` | - |  |
 | `scrollbar.thumb.middle.pressed` | - |  |
 | `scrollbar.thumb.top` | - |  |
 | `scrollbar.thumb.top.pressed` | - |  |
-| `scrollbar.track` | - |  |
-| `scrollbar.up` | - |  |
+| `scrollbar.track` | - | more places |
+| `scrollbar.up` | - | more places |
 | `scrollbar.up.hover` | - |  |
 | `scrollbar.up.pressed` | - |  |
 | `tab.hover.left` | - |  |
@@ -161,6 +161,8 @@ A sliced image takes border sizes: top, right, bottom, left. An image with "more
 | `toolbar.icon.hotel-view` | - |  |
 | `toolbar.icon.inventory` | - |  |
 | `toolbar.icon.messenger` | - |  |
+| `toolbar.icon.messenger.unread` | - |  |
+| `toolbar.icon.messenger.unread.blink` | - |  |
 | `toolbar.icon.mod-tools` | - |  |
 | `toolbar.icon.navigator` | - |  |
 | `toolbar.icon.progression` | - |  |
@@ -169,15 +171,15 @@ A sliced image takes border sizes: top, right, bottom, left. An image with "more
 | `window.close` | - | more places |
 | `window.close.hover` | - |  |
 | `window.close.pressed` | - |  |
-| `window.frame` | 33 10 10 10 |  |
-| `window.frame.base` | 33 10 10 10 |  |
+| `window.frame` | 33 10 10 10 | more places |
+| `window.frame.base` | 33 10 10 10 | more places |
 | `window.header` | 0 0 0 0 | more places |
 
-### Part names (16)
+### Part names (19)
 
 Values of `data-volt-part`. Select these in theme CSS.
 
-`button`, `menu`, `menu-item`, `notification`, `part-failed`, `purse`, `tab`, `theme-picker`, `toolbar`, `toolbar-item`, `window`, `window-close`, `window-content`, `window-header`, `window-tabs`, `window-title`
+`button`, `chat-field`, `friend-bar`, `menu`, `menu-item`, `notification`, `part-failed`, `purse`, `room-tools`, `tab`, `theme-picker`, `toolbar`, `toolbar-item`, `window`, `window-close`, `window-content`, `window-header`, `window-tabs`, `window-title`
 
 ### Parts a theme can replace (44)
 
