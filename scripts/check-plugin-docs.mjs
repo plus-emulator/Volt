@@ -143,12 +143,14 @@ const checkContractPage = isWrite =>
 const checkNames = () =>
 {
     const exports = read(join(sdk, 'index.js'));
-    const partList = /export const \{([^}]+)\}/.exec(exports)[1].split(',').map(name => name.trim()).filter(Boolean);
+    const partList = [ ...exports.matchAll(/^export const (\w+) = \/\* @__PURE__ \*\/ pick\(/gm) ].map(match => match[1]);
     const partsPage = read(join(docs, 'interface-parts.md'));
     const types = read(join(sdk, 'index.d.ts'));
     const api = /export interface VoltPluginApi \{([\s\S]*?)\n\}/.exec(types)[1];
     const members = [ ...api.matchAll(/^\s+(?:readonly )?(\w+)[(:<]/gm) ].map(match => match[1]);
     const allPages = pages.map(page => read(join(docs, page))).join('\n');
+
+    if(partList.length < 20) problems.push('the public parts of packages/plugin-sdk/index.js could not be read');
 
     for(const name of partList) if(!partsPage.includes(`\`${ name }\``)) problems.push(`interface-parts.md does not name the public part ${ name }`);
     for(const member of members) if(!allPages.includes(`volt.${ member }`)) problems.push(`no page names volt.${ member }`);

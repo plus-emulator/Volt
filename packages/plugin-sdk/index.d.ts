@@ -891,7 +891,8 @@ export declare const Place: FC<PlaceProps>;
 /** A drop-down with the themes that the hotel offers and the pick of the player, as in the settings of Volt. It draws nothing when the hotel offers no choice. */
 export declare const ThemePicker: FC<{}>;
 
-export type VoltPartProps<Id extends PartId = PartId> = { id: Id } & PartProps[Id];
+/** The props of `VoltPart`: the id and the props of that part. Without a type argument it is a union, one member for each part. */
+export type VoltPartProps<Id extends PartId = PartId> = Id extends PartId ? { id: Id } & PartProps[Id] : never;
 
 /**
  * Draws the part with this id where a theme part wants it, with the guard and the fall-back of Volt.
