@@ -102,6 +102,17 @@ export default definePlugin({
                 await ask('gold-pass', 'battlepass.buy_gold_pass', { price });
         };
 
+        /** Why the tier `level` is no longer for sale, or null. The owner can change the tiers while the dialog is open. */
+        const levelRefusal = (level: number) => {
+            const current = season.get();
+            const state = pass.get();
+
+            if (!current || !state) return 'season_over';
+            if (state.level >= level) return 'already_reached';
+
+            return tierForSale(current, state)?.level === level ? null : 'unknown_tier';
+        };
+
         const buyLevel = async () => {
             const current = season.get();
             const state = pass.get();
@@ -113,7 +124,7 @@ export default definePlugin({
             const level = tier.level;
             const message = volt.text('battlepass.level.confirm', { level, price: priceText(price) });
 
-            if (await confirmPurchase('level', { title: volt.text('battlepass.level_up'), message }, () => (pass.get()?.level === level - 1 ? null : 'already_reached')))
+            if (await confirmPurchase('level', { title: volt.text('battlepass.level_up'), message }, () => levelRefusal(level)))
                 await ask('level', 'battlepass.buy_level', { level, price });
         };
 
