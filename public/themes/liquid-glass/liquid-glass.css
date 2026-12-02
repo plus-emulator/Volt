@@ -51,39 +51,6 @@
 
     --lg-font: Ubuntu, 'Segoe UI', system-ui, sans-serif;
     --lg-ease: cubic-bezier(0.23, 1, 0.32, 1);
-
-    /* Volt draws these images. The theme draws the same parts with CSS. */
-    --volt-image-window-frame: none;
-    --volt-image-window-frame-base: none;
-    --volt-image-window-close: none;
-    --volt-image-window-close-hover: none;
-    --volt-image-window-close-pressed: none;
-    --volt-image-tab-left: none;
-    --volt-image-tab-middle: none;
-    --volt-image-tab-right: none;
-    --volt-image-tab-hover-left: none;
-    --volt-image-tab-hover-middle: none;
-    --volt-image-tab-hover-right: none;
-    --volt-image-tab-selected-left: none;
-    --volt-image-tab-selected-middle: none;
-    --volt-image-tab-selected-right: none;
-    --volt-image-button: none;
-    --volt-image-button-hover: none;
-    --volt-image-button-pressed: none;
-    --volt-image-button-disabled: none;
-    --volt-image-button-green: none;
-    --volt-image-button-green-hover: none;
-    --volt-image-button-green-pressed: none;
-    --volt-image-button-green-disabled: none;
-    --volt-image-button-red: none;
-    --volt-image-button-red-hover: none;
-    --volt-image-button-red-pressed: none;
-    --volt-image-button-red-disabled: none;
-    --volt-image-field: none;
-    --volt-image-checkbox: none;
-    --volt-image-checkbox-checked: none;
-    --volt-image-radio: none;
-    --volt-image-radio-checked: none;
 }
 
 /* Blur only where it is cheap enough and asked for. */
@@ -141,7 +108,7 @@ html[data-lg-blur='off'] {
         border-radius: var(--lg-radius-frame) !important;
     }
 
-    .volt-card-shell.volt-card-frame-3::before {
+    [data-volt-part='window'].volt-card-frame-3::before {
         display: none !important;
     }
 
@@ -155,11 +122,11 @@ html[data-lg-blur='off'] {
         backdrop-filter: none;
     }
 
-    .volt-card-shell.volt-card-frame-3 > .volt-card-resize-handle {
+    [data-volt-part='window'].volt-card-frame-3 > .volt-card-resize-handle {
         background: none !important;
     }
 
-    .volt-card-shell.volt-card-frame-3 > .volt-card-resize-handle::after {
+    [data-volt-part='window'].volt-card-frame-3 > .volt-card-resize-handle::after {
         content: '';
         position: absolute;
         right: 5px;
@@ -188,8 +155,7 @@ html[data-lg-blur='off'] {
         display: none !important;
     }
 
-    [data-volt-part='window-title'],
-    .volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-title {
+    [data-volt-part='window-title'] {
         color: var(--lg-text) !important;
         font-family: var(--lg-font) !important;
         font-size: 13px !important;
@@ -198,9 +164,7 @@ html[data-lg-blur='off'] {
         text-shadow: none !important;
     }
 
-    [data-volt-part='window-close'],
-    .volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-close-button {
-        top: 50% !important;
+    [data-volt-part='window-close'] {
         width: 20px !important;
         height: 20px !important;
         border: 0 !important;
@@ -208,29 +172,20 @@ html[data-lg-blur='off'] {
         background: var(--lg-danger) !important;
         box-shadow: inset 0 0 0 1px rgba(120, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
         filter: none !important;
-        transform: translateY(-50%) !important;
-        transition: transform 120ms var(--lg-ease);
+        transition: scale 120ms var(--lg-ease);
     }
 
-    .volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-close-button {
-        right: 2px !important;
-    }
-
-    [data-volt-part='window-close']:hover,
-    .volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-close-button:hover {
+    [data-volt-part='window-close']:hover {
         background: var(--lg-danger-hover) !important;
     }
 
-    [data-volt-part='window-close']:active,
-    .volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-close-button:active {
+    [data-volt-part='window-close']:active {
         background: var(--lg-danger-pressed) !important;
-        transform: translateY(-50%) scale(0.9) !important;
+        scale: 0.9;
     }
 
     [data-volt-part='window-close']::before,
-    [data-volt-part='window-close']::after,
-    .volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-close-button::before,
-    .volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-close-button::after {
+    [data-volt-part='window-close']::after {
         content: '' !important;
         display: block !important;
         position: absolute !important;
@@ -242,13 +197,11 @@ html[data-lg-blur='off'] {
         background: #ffffff !important;
     }
 
-    [data-volt-part='window-close']::before,
-    .volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-close-button::before {
+    [data-volt-part='window-close']::before {
         transform: rotate(45deg) !important;
     }
 
-    [data-volt-part='window-close']::after,
-    .volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-close-button::after {
+    [data-volt-part='window-close']::after {
         transform: rotate(-45deg) !important;
     }
 }
@@ -311,6 +264,7 @@ html[data-lg-blur='off'] {
         border: 0 !important;
         border-radius: var(--lg-radius-full) !important;
         background: var(--lg-card) !important;
+        background-image: none !important;
         box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
         color: var(--lg-text-soft) !important;
         font-family: var(--lg-font) !important;
@@ -328,8 +282,7 @@ html[data-lg-blur='off'] {
         transform: scale(0.96);
     }
 
-    [data-volt-part='tab'].active,
-    [data-volt-part='tab'].volt-card-tab-item-active {
+    [data-volt-part='tab']:is(.active, .is-active, .volt-card-tab-item-active, [aria-selected='true']) {
         background: var(--lg-accent) !important;
         box-shadow: inset 0 0 0 1px var(--lg-accent-edge) !important;
         color: #2a2000 !important;
@@ -1085,6 +1038,136 @@ input[type='radio']:active {
     [data-volt-part='room-tools'] .room-tool-row:hover {
         background: rgba(255, 200, 61, 0.24);
         filter: none !important;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Window titles drawn as white text rasters: drawn dark on the glass  */
+/* ------------------------------------------------------------------ */
+
+[data-volt-part='window-header'] canvas {
+    filter: brightness(0.15);
+}
+
+@layer volt-theme-force {
+    [data-volt-part='window-header'] :is(span, h1, h2, h3, h4) {
+        color: var(--lg-text) !important;
+        text-shadow: none !important;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Navigator                                                           */
+/* ------------------------------------------------------------------ */
+
+@layer volt-theme-force {
+    .volt-navigator-air {
+        filter: none !important;
+    }
+
+    .volt-navigator-air__skin {
+        border-image: none !important;
+    }
+
+    .volt-navigator-air__skin::before {
+        display: none;
+    }
+
+    .volt-navigator-air__skin::after {
+        inset: 32px -6px -5px !important;
+        border-radius: 0 0 calc(var(--lg-radius-frame) - 4px) calc(var(--lg-radius-frame) - 4px);
+        background: var(--lg-card-soft) !important;
+        box-shadow: inset 0 1px 0 var(--lg-hairline);
+        clip-path: none !important;
+    }
+
+    .volt-navigator-air__tab-shelf {
+        background: transparent !important;
+    }
+
+    .volt-navigator-air__tab-shelf::after {
+        display: none;
+    }
+
+    .volt-navigator-air__tab {
+        height: 26px !important;
+        min-height: 26px !important;
+        max-height: 26px !important;
+        margin: 2px 1px 0 !important;
+        padding: 0 !important;
+    }
+
+    .volt-navigator-air__tab-label {
+        top: 5px !important;
+    }
+
+    .volt-navigator-air__tab.is-active .volt-navigator-air__tab-label {
+        top: 5px !important;
+    }
+
+    .volt-navigator-air__help {
+        right: 30px !important;
+        background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7.6 7.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.7v.4' fill='none' stroke='%233b4150' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='14.6' r='1.1' fill='%233b4150'/%3E%3C/svg%3E") center / 18px 18px no-repeat !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
+    }
+
+    .volt-navigator-air__help:hover {
+        background-color: #fff8e0 !important;
+    }
+
+    .volt-navigator-air__help,
+    .volt-navigator-air__help:hover,
+    .volt-navigator-air__help:active {
+        width: 20px !important;
+        height: 20px !important;
+        border-radius: var(--lg-radius-full) !important;
+    }
+
+    .volt-navigator-air__search-field {
+        border-image: none !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
+    }
+
+    .volt-navigator-air__search-input {
+        padding-left: 10px !important;
+    }
+
+    .volt-navigator-air__search-placeholder {
+        left: 10px !important;
+    }
+
+    .volt-navigator-air__search-refresh-skin {
+        border: 0 !important;
+        border-image: none !important;
+        border-radius: 9px;
+        background: var(--lg-card);
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+        filter: none !important;
+    }
+
+    .volt-navigator-air__search-refresh:hover .volt-navigator-air__search-refresh-skin {
+        background: #fff8e0;
+    }
+
+    .volt-navigator-air__search-refresh:active {
+        transform: scale(0.94);
+    }
+
+    .volt-navigator-air__category {
+        border-radius: var(--lg-radius-card);
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline);
+        overflow: hidden;
+    }
+
+    .volt-navigator-air__busy-mask {
+        background: rgba(244, 245, 248, 0.5) !important;
+    }
+
+    .volt-navigator-air__resize {
+        background: none !important;
     }
 }
 
