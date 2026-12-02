@@ -9448,12 +9448,29 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     }
 }
 
-/* The letters of the text pictures sit high in their picture, so the top padding is larger than the bottom one. */
+/* The catalogue tabs never shrink below their label; when they do not fit, the row scrolls sideways. The 34 px pills
+   sit 3 px from the top and the bottom of the 40 px row, so they lie on whole pixels. */
 @layer volt-theme-force {
-    html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-tabs-shell :is(.volt-card-tab-item, .volt-card-tab-item.volt-card-tab-item-active) {
-        padding-top: 11px !important;
+    html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-tabs-shell {
+        padding-top: 3px !important;
+        padding-bottom: 3px !important;
     }
 
+    html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-tabs-shell > [data-volt-part='tab'] {
+        flex: 1 0 auto !important;
+        padding: 0 14px !important;
+    }
+}
+
+/* The letters of the catalogue tab picture end 6 px above its foot, so the 18 px picture sits 9 px below the top of
+   the 34 px pill. */
+html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-tabs-shell .volt-catalog-tab-label {
+    top: 1px;
+    line-height: 18px;
+}
+
+/* The letters of the text pictures sit high in their picture, so the top padding is larger than the bottom one. */
+@layer volt-theme-force {
     html[data-volt-device='phone'] :is(.volt-navigator-air__tab, .volt-navigator-air__tab.is-active:hover) {
         padding-top: 9px !important;
     }
@@ -10280,6 +10297,287 @@ html[data-volt-touch='on'] .volt-touch-placement__place:disabled {
     background: var(--lg-card-soft);
     box-shadow: inset 0 0 0 1px var(--lg-hairline);
     color: var(--lg-text-muted);
+}
+
+/* ------------------------------------------------------------------ */
+/* Touch layout: catalogue. The touch layout of Volt keeps its places   */
+/* and sizes; its parts get the light glass, white cards and pills.     */
+/* ------------------------------------------------------------------ */
+
+/* The buy area keeps the touch sizes of Volt: 44 px buttons over the full width, the Buy button the wider one. */
+@layer volt-theme-force {
+    html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-purchase-row .volt-catalog-offer-actions {
+        width: 100% !important;
+        height: 44px !important;
+        margin: 0 !important;
+    }
+
+    html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-purchase-row :is(.volt-catalog-standard-buy-button, .volt-catalog-standard-gift-button) {
+        width: auto !important;
+        min-width: 96px !important;
+        height: 44px !important;
+        min-height: 44px !important;
+    }
+
+    html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-purchase-row .volt-catalog-standard-buy-button {
+        min-width: 120px !important;
+    }
+
+    html[data-volt-touch='on'] .volt-catalog-window :is(.volt-catalog-buy-caption, .volt-catalog-gift-caption).is-touch {
+        color: var(--lg-text) !important;
+    }
+
+    html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-standard-button:disabled :is(.volt-catalog-buy-caption, .volt-catalog-gift-caption).is-touch {
+        color: var(--lg-text-muted) !important;
+    }
+}
+
+html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-buy-caption.is-touch {
+    text-shadow: none;
+}
+
+html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-standard-button > :is(.volt-catalog-buy-caption, .volt-catalog-gift-caption) {
+    translate: revert-layer;
+}
+
+html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-price-row {
+    bottom: revert-layer;
+    height: revert-layer;
+}
+
+html[data-volt-touch='on'] .volt-catalog-window :is(.volt-catalog-spinner-slot, .volt-catalog-total-price-slot, .volt-catalog-standard-spinner, .volt-catalog-standard-spinner-input-frame) {
+    height: revert-layer;
+}
+
+html[data-volt-touch='on'] .volt-catalog-window :is(.volt-catalog-total-price-value, .volt-catalog-standard-spinner-value) {
+    left: revert-layer;
+}
+
+/* The search field: a white pill with one edge and the magnifier, the text after the magnifier as in Volt. The edge is
+   the inset line of the desktop field, so the parts inside move 1 px down to stay in the middle. */
+@layer volt-theme-force {
+    html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-search-shell {
+        background: var(--lg-card) var(--lg-magnifier) 12px center / 16px 16px no-repeat !important;
+    }
+
+    html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-search-input {
+        left: 30px !important;
+    }
+
+    html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-search-helper {
+        left: 32px !important;
+    }
+}
+
+html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-search-shell {
+    border: 0;
+}
+
+html[data-volt-touch='on'] .volt-catalog-window :is(.volt-catalog-search-input, .volt-catalog-search-pen) {
+    top: 1px;
+}
+
+html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-search-helper {
+    top: 14px;
+}
+
+/* Phone front page: the pictures and the voucher box keep the full width of the screen and the 44 px field and button
+   of the touch layout; the sizes of the desktop page do not apply. */
+html[data-volt-device='phone'] .volt-catalog-window .volt-catalog-layout-container > .volt-cfp,
+html[data-volt-device='phone'] .volt-catalog-window .volt-cfp-voucher {
+    left: revert-layer;
+    width: revert-layer;
+}
+
+html[data-volt-device='phone'] .volt-catalog-window .volt-cfp-list {
+    left: revert-layer;
+}
+
+html[data-volt-device='phone'] .volt-catalog-window .volt-cfp-item {
+    border-radius: var(--lg-radius-card);
+}
+
+html[data-volt-device='phone'] .volt-catalog-window .volt-cfp-voucher-input {
+    height: revert-layer;
+}
+
+html[data-volt-device='phone'] .volt-catalog-window .volt-cfp-voucher-button {
+    right: revert-layer;
+    height: revert-layer;
+    padding: revert-layer;
+}
+
+/* The search result line is a soft blue note with dark text, not a dark blue bar. */
+@layer volt-theme-force {
+    html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-touch-results {
+        color: var(--lg-text) !important;
+    }
+}
+
+html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-touch-results {
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-select-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-select-edge);
+}
+
+/* The amount buttons: white rounded buttons with a drawn minus and plus. */
+html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-touch-stepper,
+html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-touch-stepper:is(:active, :disabled) {
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M15 22h14' stroke='%2320242d' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center / 44px 44px no-repeat;
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    image-rendering: auto;
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-touch-stepper.is-plus,
+html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-touch-stepper.is-plus:is(:active, :disabled) {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M15 22h14M22 15v14' stroke='%2320242d' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-touch-stepper:active:not(:disabled) {
+    background-color: var(--lg-card-sunken);
+    transform: scale(0.94);
+}
+
+html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-touch-stepper:disabled {
+    background-color: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+    opacity: 0.45;
+}
+
+/* Tiles: white with a hairline; the picked tile is soft blue with a blue ring, as on desktop. */
+html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-grid-density-standard [role='option']::before {
+    border: 1px solid var(--lg-hairline);
+    border-image: none;
+    border-radius: 9px;
+    background: var(--lg-card);
+}
+
+html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-grid-density-standard [role='option'][aria-selected='true']::before {
+    background: var(--lg-select-soft);
+}
+
+html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-grid-density-standard [role='option'][aria-selected='true']::after {
+    inset: 1px;
+    border: 0;
+    border-image: none;
+    border-radius: 9px;
+    box-shadow: inset 0 0 0 2px var(--lg-select);
+}
+
+/* The page list: white rows with hairlines; the picked row is a rounded blue fill with a gap to the edges. */
+@layer volt-theme-force {
+    html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-navigation-item {
+        border-bottom-color: var(--lg-hairline) !important;
+    }
+
+    html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-navigation-item::before {
+        width: auto !important;
+    }
+}
+
+html[data-volt-device='phone'] .volt-catalog-window .volt-catalog-navigation-item {
+    background: var(--lg-card);
+}
+
+html[data-volt-device='phone'] .volt-catalog-window .volt-catalog-navigation-node.is-child .volt-catalog-navigation-item {
+    background: var(--lg-card-soft);
+}
+
+html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-navigation-item::before,
+html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-navigation-node.is-child .volt-catalog-navigation-item::before {
+    inset: 3px 6px;
+}
+
+html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-navigation-hint {
+    color: var(--lg-text-muted);
+}
+
+html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-navigation-item.is-active .volt-catalog-navigation-hint {
+    color: var(--lg-text-soft);
+}
+
+html[data-volt-device='phone'] .volt-catalog-window .volt-catalog-navigation-item.is-leaf::after {
+    background-color: var(--lg-text-muted);
+}
+
+/* Phone: the furni panel is a white card; the lines around the preview and the buy area are hairlines. */
+html[data-volt-layout='phone-landscape'] .volt-catalog-window .volt-catalog-phone-detail {
+    border-color: var(--lg-hairline);
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card);
+}
+
+html[data-volt-device='phone'] .volt-catalog-window .volt-catalog-phone-detail .volt-catalog-product-view {
+    border-bottom-color: var(--lg-hairline);
+}
+
+html[data-volt-device='phone'] .volt-catalog-window .volt-catalog-phone-checkout {
+    border-top-color: var(--lg-hairline);
+    background: transparent;
+}
+
+/* Tablet: the buy area is a white card with a hairline. */
+html[data-volt-device='tablet'] .volt-catalog-window .volt-catalog-default-layout::after {
+    border: 1px solid var(--lg-hairline);
+    border-image: none;
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card);
+}
+
+/* The phone title bar: back and search are white round buttons in the 44 px touch area, like the close button. */
+html[data-volt-device='phone'] .volt-catalog-touch-title-bar > :is(.volt-catalog-touch-back, .volt-catalog-touch-search) {
+    position: relative;
+    background: none;
+}
+
+html[data-volt-device='phone'] .volt-catalog-touch-title-bar > :is(.volt-catalog-touch-back, .volt-catalog-touch-search)::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: calc(50% - 14px);
+    width: 28px;
+    height: 28px;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card) center / 28px 28px no-repeat;
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    transition: scale var(--lg-motion) var(--lg-ease);
+}
+
+html[data-volt-device='phone'] .volt-catalog-touch-title-bar > .volt-catalog-touch-back::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M19.5 14H9m4.5-4.5L9 14l4.5 4.5' fill='none' stroke='%2320242d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+html[data-volt-device='phone'] .volt-catalog-touch-title-bar > .volt-catalog-touch-search::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Ccircle cx='12.5' cy='12.5' r='4.8' fill='none' stroke='%2320242d' stroke-width='2'/%3E%3Cpath d='m16.2 16.2 3.6 3.6' stroke='%2320242d' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+html[data-volt-device='phone'] .volt-catalog-touch-title-bar > button:active {
+    filter: none;
+}
+
+html[data-volt-device='phone'] .volt-catalog-touch-title-bar > button:active::before {
+    background-color: var(--lg-card-sunken);
+    scale: 0.9;
+}
+
+/* The phone rotate button of the preview: the same white round button. */
+@layer volt-theme-force {
+    html[data-volt-device='phone'] .volt-catalog-window .volt-catalog-preview-controls button.volt-catalog-preview-btn {
+        background: none !important;
+    }
+}
+
+html[data-volt-device='phone'] .volt-catalog-window .volt-catalog-preview-controls button.volt-catalog-preview-btn::before {
+    content: '';
+    display: block;
+    inset: 8px;
+    background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M19 14a5 5 0 1 1-1.5-3.6' fill='none' stroke='%2320242d' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M18.3 7v3.6h-3.6' fill='none' stroke='%2320242d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 28px 28px no-repeat;
+}
+
+html[data-volt-device='phone'] .volt-catalog-window .volt-catalog-preview-controls button.volt-catalog-preview-btn:active:not(:disabled) {
+    filter: none;
 }
 
 /* ------------------------------------------------------------------ */
