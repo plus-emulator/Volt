@@ -613,9 +613,9 @@
     translate: 0 1px;
 }
 
-/* The button row of an alert keeps a gap to the round bottom edge of the frame. */
+/* The button row of an alert keeps the same 10 px to the round bottom edge as to the sides of the frame. */
 .volt-native-alert-bottom {
-    margin-bottom: 4px;
+    margin-bottom: 8px;
 }
 
 /* The buttons of alerts and notices. The border keeps its width, so the caption keeps its place. */
