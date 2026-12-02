@@ -748,9 +748,10 @@ export type PartId = keyof PartProps;
 
 /**
  * A place in a part where Volt draws another part. A theme part draws it with `<Place name="..." />`.
- * `room.canvas` is where Volt puts the game canvas of the room. Without a place, Volt draws each one at its standard place.
+ * `room.canvas` is where Volt puts the game canvas of the room, and `right-side.notifications` is where the alerts, bubbles and confirms go.
+ * Without a place, Volt draws each one at its standard place.
  */
-export type PlaceName = 'toolbar.chat-field' | 'toolbar.friend-bar' | 'room.canvas';
+export type PlaceName = 'toolbar.chat-field' | 'toolbar.friend-bar' | 'room.canvas' | 'right-side.notifications';
 
 export interface PlaceProps {
     name: PlaceName;

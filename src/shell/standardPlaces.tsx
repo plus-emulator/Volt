@@ -1,7 +1,9 @@
 import { FC } from 'react';
+import { createPortal } from 'react-dom';
 import { IsTouchLayout, useVoltLayout } from '../api';
+import { NotificationCenterView } from '../components/notification-center/NotificationCenterView';
 import { ToolbarChatFrame } from '../components/toolbar/ToolbarView';
-import { PlaceView, usePartDrawsPlace } from './namedPlaces';
+import { PlaceView, usePartDrawsPlace, usePlaceElement } from './namedPlaces';
 
 // Volt draws a place at its standard spot only while no part draws it.
 
@@ -24,9 +26,26 @@ const StandardFriendBarPlace: FC<{}> = () => {
     );
 };
 
+/** At the top right, where the right side column of Volt has it. */
+const StandardNotificationsPlace: FC<{}> = () =>
+    usePartDrawsPlace('right-side.notifications') ? null : (
+        <div className="pointer-events-none absolute top-[60px] right-1 z-10 flex w-[230px] flex-col items-end gap-[2px]">
+            <PlaceView name="right-side.notifications" standard={true} className="contents" />
+        </div>
+    );
+
+/** Alerts, bubbles and confirms of the whole client. They go into the place `right-side.notifications`, so they show with any right side or root a theme draws. */
+const Notifications: FC<{}> = () => {
+    const element = usePlaceElement('right-side.notifications');
+
+    return element ? createPortal(<NotificationCenterView />, element) : null;
+};
+
 export const StandardPlaces: FC<{ isInRoom: boolean }> = ({ isInRoom }) => (
     <>
         {isInRoom && <StandardChatPlace />}
         <StandardFriendBarPlace />
+        <StandardNotificationsPlace />
+        <Notifications />
     </>
 );

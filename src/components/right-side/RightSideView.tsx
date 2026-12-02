@@ -4,11 +4,11 @@ import { Column } from '../../common';
 import { OfferView } from '../catalog/views/targeted-offer/OfferView';
 import { GroupRoomInformationView } from '../groups/views/GroupRoomInformationView';
 import { NewFeatureNotificationsView } from '../new-feature/NewFeatureNotificationsView';
-import { NotificationCenterView } from '../notification-center/NotificationCenterView';
 import { PurseView } from '../purse/PurseView';
 import { QuestTrackerView } from '../quests/QuestTrackerView';
 import { MysteryBoxExtensionView } from '../room/widgets/mysterybox/MysteryBoxExtensionView';
 import { RoomPromotesWidgetView } from '../room/widgets/room-promotes/RoomPromotesWidgetView';
+import { PlaceView } from '../../shell/namedPlaces';
 
 export const RightSideView: FC<{}> = (props) => {
     const isPhone = IsPhoneLayout(useVoltLayout());
@@ -39,7 +39,7 @@ export const RightSideView: FC<{}> = (props) => {
                     <RoomPromotesWidgetView />
                     <MysteryBoxExtensionView />
                 </div>
-                <NotificationCenterView />
+                <PlaceView name="right-side.notifications" standard={false} className="contents" />
             </Column>
         </div>
     );

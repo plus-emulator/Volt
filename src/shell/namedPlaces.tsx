@@ -3,7 +3,7 @@ import type { PlaceName } from '../../packages/plugin-sdk';
 import { createVoltStore } from '../state/createVoltStore';
 
 /** The places a part holds for another part. The contract lists these names. */
-export const PLACE_NAMES = ['toolbar.chat-field', 'toolbar.friend-bar', 'room.canvas'] as const satisfies readonly PlaceName[];
+export const PLACE_NAMES = ['toolbar.chat-field', 'toolbar.friend-bar', 'room.canvas', 'right-side.notifications'] as const satisfies readonly PlaceName[];
 
 export const isPlaceName = (name: unknown): name is PlaceName => (PLACE_NAMES as readonly unknown[]).includes(name);
 

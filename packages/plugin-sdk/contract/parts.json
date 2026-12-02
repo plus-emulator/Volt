@@ -48,6 +48,7 @@
         "core.wired-transaction-logs"
     ],
     "places": [
+        "right-side.notifications",
         "room.canvas",
         "toolbar.chat-field",
         "toolbar.friend-bar"
