@@ -1,4 +1,5 @@
 import { CSSProperties, FC, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { isThemeLookActive } from '../../plugins/themeImages';
 import { compositeAir32RetainedToOpaque, resolveLineMetrics, roundTiesEven } from './Air32NativeTextRenderer';
 import { renderCanvasSpacedText, supportsCanvasSpacedText } from './CanvasSpacedText';
 import { loadNativeFont, measureNativeText, NativeFontStyle, supportsNativeText } from './NativeFont';
@@ -126,7 +127,7 @@ export const NativeText: FC<NativeTextProps> = ({
     style,
     nativeResolution = false,
     onRaster,
-    transparent = false,
+    transparent: transparentProp = false,
     width: fixedWidth,
     tinted: tintedProp,
     ariaHidden = false,
@@ -138,6 +139,7 @@ export const NativeText: FC<NativeTextProps> = ({
 {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const [size, setSize] = useState<{ width: number; height: number; trim?: number }>(null);
+    const transparent = transparentProp || isThemeLookActive();
     const fontStyle = { ...nativeTextStyles[textStyle], ...overrides, background };
     const tinted = tintedProp ?? fontStyle.tinted ?? false;
     const styleKey = JSON.stringify(fontStyle);

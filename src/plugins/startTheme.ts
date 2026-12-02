@@ -9,7 +9,7 @@ import { hotelReady } from './pluginParts';
 import { addThemeProblem, setThemeStatus, usePluginStatus } from './pluginStatus';
 import { publicParts } from './publicParts';
 import { shareModules } from './shareModules';
-import { isThemeImageName, setThemeImage, THEME_IMAGES, ThemeImageName } from './themeImages';
+import { isThemeImageName, markThemeLook, setThemeImage, THEME_IMAGES, ThemeImageName } from './themeImages';
 
 interface ThemeManifest {
     id: string;
@@ -248,6 +248,9 @@ const loadTheme = async (themeId: string, deployBaseUrl: string) => {
 
     setThemeStatus(themeId, { version: version || undefined });
     checkContract(manifest.contract);
+    // Text rasters are drawn on the standard colour behind them. A theme can change that colour.
+    if (manifest.tokens !== undefined || manifest.images !== undefined || manifest.styles !== undefined) undoSteps.push(markThemeLook());
+
     applyTokens(manifest.tokens);
     applyImages(themeId, manifest.images, baseUrl, version);
 

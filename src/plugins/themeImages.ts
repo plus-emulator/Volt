@@ -99,6 +99,20 @@ export interface ThemeImage {
 
 const themeImages = new Map<ThemeImageName, ThemeImage>();
 
+let hasThemeLook = false;
+
+/** True while a theme changes the look with values, images or CSS. Text rasters then keep a transparent background. */
+export const isThemeLookActive = () => hasThemeLook;
+
+/** Marks that a theme changes the look. Returns the undo. */
+export const markThemeLook = () => {
+    hasThemeLook = true;
+
+    return () => {
+        hasThemeLook = false;
+    };
+};
+
 export const isThemeImageName = (name: string): name is ThemeImageName => Object.hasOwn(THEME_IMAGES, name);
 
 /** The theme file for a named image, or null when Volt draws its own image. For code that draws an image itself, such as a canvas. */
