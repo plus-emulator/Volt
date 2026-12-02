@@ -5,6 +5,7 @@ import { defineConfig, parseAst } from 'vite';
 import sirv from 'sirv';
 import stripJsonComments from 'strip-json-comments';
 import { isValidJsonMode } from './scripts/json-mode.mjs';
+import cssLayers from './scripts/css-layers.cjs';
 
 const legacyRendererRoot = resolve(import.meta.dirname, '..', 'renderer');
 // Checkouts cloned before a repository rename keep their old folder name, which
@@ -243,6 +244,28 @@ const voltOpenAccess = () =>
     };
 };
 
+// postcss.config.js puts Volt's CSS into the `volt` layer. The page declares the order of all layers
+// before any CSS loads, and each built CSS file declares it again for pages that load it another way.
+const voltCssLayers = () => ({
+    name: 'volt-css-layers',
+    enforce: 'post',
+    transformIndexHtml: () => [ { tag: 'style', children: cssLayers.LAYER_ORDER, injectTo: 'head-prepend' } ],
+    generateBundle(options, bundle)
+    {
+        for(const file of Object.values(bundle).filter(file => file.type === 'asset' && file.fileName.endsWith('.css')))
+        {
+            const source = String(file.source);
+            const unknown = [ ...source.matchAll(/@layer\s+([\w.,\s-]+?)\s*[;{]/g) ]
+                .flatMap(match => match[1].split(',').map(name => name.trim().split('.')[0]))
+                .filter(name => !cssLayers.LAYERS.includes(name));
+
+            if(unknown.length) this.error(`${ file.fileName } uses the CSS layer "${ unknown[0] }", which is not in the layer order of scripts/css-layers.cjs`);
+
+            file.source = `${ cssLayers.LAYER_ORDER }\n${ source }`;
+        }
+    }
+});
+
 // Where the dev server forwards /api/* (login, maintenance, auth). The
 // emulator serves that HTTP API on its WebSocket port. Resolution order:
 //   1. AUTH_PROXY_TARGET (cmd: set AUTH_PROXY_TARGET=...; PowerShell:
@@ -370,7 +393,8 @@ export default defineConfig({
         }),
         voltAssetsServer(),
         preloadAppBundle(),
-        voltOpenAccess()
+        voltOpenAccess(),
+        voltCssLayers()
     ],
     define: {
         __VOLT_JSON_MODE__: JSON.stringify(voltJsonMode)

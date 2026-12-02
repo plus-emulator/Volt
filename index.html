@@ -15,10 +15,12 @@
     <!-- The loading screen's photo frame paints with the page, before any script runs.
          LoadingView draws the same frame in the same place once React mounts. -->
     <style>
-        html, body { margin: 0; background: #0e151c; }
-        .boot-loading-screen { position: fixed; inset: 0; overflow: hidden; background: #0e151c; }
-        .boot-loading-screen__photo { position: absolute; top: calc(50% - 250px); left: calc(50% - 250px); width: 500px; height: 434px; }
-        .boot-loading-screen__photo img { position: absolute; top: 0; left: 0; pointer-events: none; }
+        @layer volt {
+            html, body { margin: 0; background: #0e151c; }
+            .boot-loading-screen { position: fixed; inset: 0; overflow: hidden; background: #0e151c; }
+            .boot-loading-screen__photo { position: absolute; top: calc(50% - 250px); left: calc(50% - 250px); width: 500px; height: 434px; }
+            .boot-loading-screen__photo img { position: absolute; top: 0; left: 0; pointer-events: none; }
+        }
     </style>
 </head>
 <body>
