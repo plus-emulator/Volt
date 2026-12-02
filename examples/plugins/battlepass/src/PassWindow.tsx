@@ -2,7 +2,7 @@ import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from
 import { Button, LoadingSpinner, Text, Window } from 'volt-plugin-sdk';
 import type { PluginStore, VoltPluginApi } from 'volt-plugin-sdk';
 import { ClockIcon, PadlockIcon, TickIcon, TicketIcon } from './Icons';
-import { cardState, isCurrentSeason, lineFill, type PassState, type Price, rewardsOf, type Season, type Tier, tierProgress, timeLeft, type Track } from './pass';
+import { cardState, isCurrentSeason, lineFill, type PassState, type Price, rewardsOf, type Season, type Tier, tierForSale, tierProgress, timeLeft, type Track } from './pass';
 import { PixelPicture, RewardItem } from './RewardItem';
 import { XpBar } from './XpBar';
 
@@ -97,7 +97,7 @@ const Header = ({ volt, season, state, isBusy, buyGoldPass, buyLevel }: { volt: 
                     <XpBar value={progress.value} max={progress.max} />
                 </div>
             </div>
-            {season.level.amount > 0 && progress.next && (
+            {season.level.amount > 0 && tierForSale(season, state) && (
                 <>
                     <div className="battlepass-divider" />
                     <div className="battlepass-buy">

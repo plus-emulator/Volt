@@ -1,5 +1,5 @@
 import { definePlugin } from 'volt-plugin-sdk';
-import { type Answer, isCurrentSeason, type PassState, type Price, readyCount, type Season, type Track } from './pass';
+import { type Answer, isCurrentSeason, type PassState, type Price, readyCount, type Season, tierForSale, type Track } from './pass';
 import { PassWindow } from './PassWindow';
 import { PurseBar } from './PurseBar';
 import './style.css';
@@ -77,11 +77,14 @@ export default definePlugin({
         };
 
         const buyLevel = async () => {
-            const price = season.get()?.level;
-            const level = (pass.get()?.level ?? 0) + 1;
+            const current = season.get();
+            const state = pass.get();
+            const price = current?.level;
+            const tier = current && state ? tierForSale(current, state) : null;
 
-            if (!price || price.amount <= 0 || busy.get() !== null) return;
+            if (!price || price.amount <= 0 || !tier || busy.get() !== null) return;
 
+            const level = tier.level;
             const message = volt.text('battlepass.level.confirm', { level, price: priceText(price) });
 
             if (await volt.dialogs.confirm({ title: volt.text('battlepass.level_up'), message, confirmText: volt.text('battlepass.buy') }))

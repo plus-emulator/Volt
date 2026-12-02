@@ -86,6 +86,9 @@ export const tierProgress = (season: Season, xp: number) => {
     return next ? { value: xp - from, max: next.xpNeeded - from, next } : { value: 1, max: 1, next };
 };
 
+/** The tier that the player can buy. The server part sells only the tier number right after the current one. */
+export const tierForSale = (season: Season, state: PassState) => season.tiers.find((tier) => tier.level === state.level + 1) ?? null;
+
 /**
  * How far the tier line is filled, in pixels from its start. The point of a tier sits in the middle of its column, and a player
  * between two tiers fills the line part of the way between their two points.
