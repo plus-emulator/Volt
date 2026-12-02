@@ -90,6 +90,8 @@ export const createMessagesApi = (plugin: PluginInstance, record: (undo: () => v
 
     return {
         on: <T>(name: string, handler: (body: T) => void): PluginHandle => {
+            if (plugin.messages === undefined) throw new Error(`messages.on(): ${pluginId} has no server part. Add "messages" to its plugin.json.`);
+
             const ownedName = ownName(name, 'messages.on()');
 
             if (typeof handler !== 'function') throw new TypeError('messages.on() needs a function');

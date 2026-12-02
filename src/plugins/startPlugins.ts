@@ -119,6 +119,8 @@ const loadPlugin = async (id: string, deployBaseUrl: string): Promise<LoadedPlug
 
     if (messages !== undefined && !(Number.isInteger(messages) && messages >= 0 && messages <= 0x7fffffff)) throw new Error('messages must be a whole number from 0');
 
+    if (messages !== undefined && Number(api[2]) < 1) throw new Error(`a plugin with messages needs plugin API 1.1 or newer, not ${manifest.api}`);
+
     if (messages !== undefined && !(version.length >= 1 && version.length <= LONGEST_VERSION))
         throw new Error(`a plugin with messages needs a version of 1 to ${LONGEST_VERSION} characters`);
 
