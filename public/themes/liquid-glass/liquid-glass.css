@@ -8724,8 +8724,21 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 }
 
 /* ------------------------------------------------------------------ */
-/* Daily tasks: the task colours stay, the outlines are theme edges     */
+/* Daily tasks: white cards with light title bands, like the quests     */
 /* ------------------------------------------------------------------ */
+
+/* The task colours come from the task; the theme draws every task in its own card colours. */
+@layer volt-theme-force {
+    .air-dt-task {
+        --air-dt-card: var(--lg-card) !important;
+        --air-dt-bar: #e4e6ec !important;
+        --air-dt-reward-bar: #e4e6ec !important;
+    }
+
+    .air-dt-reward-amount {
+        background: var(--lg-text-muted) !important;
+    }
+}
 
 .air-dt-surface {
     border-radius: 8px;
@@ -8739,12 +8752,39 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     clip-path: none;
 }
 
+.air-dt-card {
+    border-radius: var(--lg-radius-card);
+}
+
+.air-dt-card::before {
+    border-radius: 11px;
+}
+
 .air-dt-reward-title {
     box-shadow: none;
 }
 
 .air-dt-reward-title::before {
     border-radius: 8px;
+}
+
+/* The task name and its help mark are white text pictures made for the orange band; on the light band they are dark. */
+.air-dt-name canvas {
+    filter: brightness(0.15);
+}
+
+/* The reward title is drawn brown for the warm band; on the light band it is neutral dark. */
+.air-dt-reward-title canvas {
+    filter: grayscale(1) brightness(0.6);
+}
+
+/* The progress pill is as wide as the reward band above it, with its text in the middle. */
+.air-dt-progress {
+    width: 110px;
+}
+
+.air-dt-progress .air-achievement-text {
+    translate: -2px 0;
 }
 
 /* ------------------------------------------------------------------ */
