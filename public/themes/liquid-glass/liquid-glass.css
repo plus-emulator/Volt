@@ -4090,18 +4090,29 @@ input[type='radio']:active {
     .volt-wired-menu__button.is-danger:active:enabled {
         background: var(--lg-danger-pressed) border-box !important;
     }
+
+    /* The picked variable is soft blue like other selections; its grey is an inline style. */
+    .volt-wired-menu__picker-row.is-selected {
+        background: var(--lg-select-soft) !important;
+    }
 }
 
+/* 26 px tabs keep a 2 px gap to the band below them. */
 .volt-wired-menu__tab {
     top: 2px;
-    height: 28px;
+    height: 26px;
     border-radius: var(--lg-radius-full);
     background: rgba(28, 34, 52, 0.06);
     image-rendering: auto;
 }
 
+.volt-wired-menu__picker-row.is-selected {
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 1px var(--lg-select-edge);
+}
+
 .volt-wired-menu__tab-caption {
-    top: 7px;
+    top: 6px;
 }
 
 .volt-wired-menu__tab.is-active {
@@ -4112,6 +4123,11 @@ input[type='radio']:active {
 .volt-wired-menu__header {
     background: transparent;
     clip-path: inset(0 6px round var(--lg-radius-card));
+}
+
+/* The band is clipped 6 px in on both sides; the Discord button moves inside it, clear of the round corner. */
+.volt-wired-menu__discord {
+    translate: -7px 2px;
 }
 
 .volt-wired-menu__header-inner {
@@ -4179,7 +4195,11 @@ input[type='radio']:active {
     box-shadow: var(--lg-edge), var(--lg-shadow-window);
 }
 
-/* The camera title is a white text raster; on the light body it is drawn dark. */
+/* The camera title is a white text raster laid over with screen; on the light body it is drawn dark and laid over normally. */
+.volt-camera-capture__title {
+    mix-blend-mode: normal;
+}
+
 .volt-camera-capture__title canvas {
     filter: brightness(0.15);
 }
