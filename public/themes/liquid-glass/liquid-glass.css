@@ -1098,7 +1098,15 @@ input[type='radio']:active {
 
 /* The notice bubble at the right side (room entry, badges, plugins). Its text is a white text raster, drawn dark. */
 .volt-native-bubble {
+    width: 100%;
     color: var(--lg-text);
+}
+
+/* The bubbles line up with the cards above them and keep the same 5 px gap. */
+.volt-native-bubble-slot {
+    width: 192px;
+    min-height: 67px;
+    margin-right: -1px;
 }
 
 .volt-native-bubble-chrome {
