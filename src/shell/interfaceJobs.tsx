@@ -27,6 +27,7 @@ import { NavigatorWindowsJobs } from '../components/navigator/NavigatorWindowsJo
 import { DailyTasksJobs } from '../components/quests/DailyTasksJobs';
 import { QuestsJobs } from '../components/quests/QuestsJobs';
 import { RewardTrackJobs } from '../components/quests/RewardTrackJobs';
+import { RightSideJobs } from '../components/right-side/RightSideJobs';
 import { RoomJobs } from '../components/room/RoomJobs';
 import { ToolbarJobs } from '../components/toolbar/ToolbarJobs';
 import { TraxEditorJobs } from '../components/trax-editor/TraxEditorJobs';
@@ -57,6 +58,7 @@ const JOBS: readonly (readonly [name: string, job: FC<{}>])[] = [
     ['collectibles-hub', CollectiblesHubJobs],
     ['collectibles-reward-box', CollectiblesRewardBoxJobs],
     ['friends', FriendsJobs],
+    ['right-side', RightSideJobs],
     ['user-settings', UserSettingsJobs],
     ['vault', VaultJobs],
     ['quests', QuestsJobs],

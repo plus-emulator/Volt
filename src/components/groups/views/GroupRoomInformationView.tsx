@@ -1,124 +1,15 @@
-import {
-    DesktopViewEvent,
-    GetGuestRoomResultEvent,
-    GetSessionDataManager,
-    GroupInformationComposer,
-    GroupInformationEvent,
-    GroupInformationParser,
-    GroupPurchasedEvent,
-    GroupRemoveMemberComposer,
-    HabboGroupDeactivatedMessageEvent,
-    RoomEntryInfoMessageEvent
-} from '@volt/renderer';
-import { FC, useEffect, useRef, useState } from 'react';
-import { GetGroupInformation, GetGroupManager, GetRoomSession, GroupMembershipType, GroupType, LocalizeText, SendMessageComposer, TryJoinGroup } from '../../../api';
+import { GetSessionDataManager, GroupRemoveMemberComposer } from '@volt/renderer';
+import { FC } from 'react';
+import { GetGroupInformation, GetGroupManager, GroupMembershipType, GroupType, LocalizeText, SendMessageComposer, TryJoinGroup } from '../../../api';
 import groupBaseIcon from '../../../assets/images/groups/swf/group_base_icon.png';
 import { Button, Flex, LayoutBadgeImageView, Text } from '../../../common';
-import { useMessageEvent, useNotification } from '../../../hooks';
+import { useNotification } from '../../../hooks';
+import { useGroupRoomInformationStore } from './groupRoomInformationStore';
 
 export const GroupRoomInformationView: FC<{}> = (props) => {
-    const expectedGroupIdRef = useRef<number>(0);
-    const requestRetryCountRef = useRef<number>(0);
-    const requestRetryTimeoutRef = useRef<ReturnType<typeof setTimeout>>(null);
-    const [groupInformation, setGroupInformation] = useState<GroupInformationParser>(null);
-    const [isOpen, setIsOpen] = useState<boolean>(true);
+    const groupInformation = useGroupRoomInformationStore((state) => state.groupInformation);
+    const isOpen = useGroupRoomInformationStore((state) => state.isOpen);
     const { showConfirm = null } = useNotification();
-
-    const clearRequestRetryTimeout = () => {
-        if (!requestRetryTimeoutRef.current) return;
-
-        clearTimeout(requestRetryTimeoutRef.current);
-        requestRetryTimeoutRef.current = null;
-    };
-
-    const scheduleGroupInfoRetry = (groupId: number) => {
-        if (requestRetryCountRef.current >= 2) return;
-
-        clearRequestRetryTimeout();
-
-        requestRetryTimeoutRef.current = setTimeout(() => {
-            requestRetryTimeoutRef.current = null;
-
-            if (expectedGroupIdRef.current !== groupId) return;
-            if (groupInformation && groupInformation.id === groupId) return;
-
-            requestRetryCountRef.current++;
-            SendMessageComposer(new GroupInformationComposer(groupId, false));
-            scheduleGroupInfoRetry(groupId);
-        }, 700);
-    };
-
-    const requestGroupInformation = (groupId: number) => {
-        if (groupId <= 0) return;
-
-        requestRetryCountRef.current = 0;
-        clearRequestRetryTimeout();
-
-        SendMessageComposer(new GroupInformationComposer(groupId, false));
-        scheduleGroupInfoRetry(groupId);
-    };
-
-    const resetGroupState = () => {
-        expectedGroupIdRef.current = 0;
-        requestRetryCountRef.current = 0;
-        clearRequestRetryTimeout();
-        setGroupInformation(null);
-    };
-
-    const setRequestedGroupId = (groupId: number) => {
-        expectedGroupIdRef.current = groupId;
-    };
-
-    useMessageEvent<DesktopViewEvent>(DesktopViewEvent, (event) => {
-        resetGroupState();
-    });
-
-    useMessageEvent<RoomEntryInfoMessageEvent>(RoomEntryInfoMessageEvent, (event) => {
-        resetGroupState();
-    });
-
-    useMessageEvent<GetGuestRoomResultEvent>(GetGuestRoomResultEvent, (event) => {
-        const parser = event.getParser();
-
-        if (!parser.roomEnter) return;
-
-        if (parser.data.habboGroupId > 0) {
-            setRequestedGroupId(parser.data.habboGroupId);
-            requestGroupInformation(parser.data.habboGroupId);
-        } else {
-            resetGroupState();
-        }
-    });
-
-    useMessageEvent<GroupPurchasedEvent>(GroupPurchasedEvent, (event) =>
-    {
-        const parser = event.getParser();
-
-        if (GetRoomSession()?.roomId !== parser.roomId) return;
-
-        setRequestedGroupId(parser.guildId);
-        setIsOpen(true);
-        requestGroupInformation(parser.guildId);
-    });
-
-    useMessageEvent<HabboGroupDeactivatedMessageEvent>(HabboGroupDeactivatedMessageEvent, (event) => {
-        const parser = event.getParser();
-
-        if (!groupInformation || (parser.groupId !== groupInformation.id && parser.groupId !== expectedGroupIdRef.current)) return;
-
-        resetGroupState();
-    });
-
-    useMessageEvent<GroupInformationEvent>(GroupInformationEvent, (event) => {
-        const parser = event.getParser();
-
-        if (parser.id !== expectedGroupIdRef.current) return;
-
-        clearRequestRetryTimeout();
-        setGroupInformation(parser);
-    });
-
-    useEffect(() => () => clearRequestRetryTimeout(), []);
 
     const leaveGroup = () => {
         showConfirm(
@@ -165,7 +56,7 @@ export const GroupRoomInformationView: FC<{}> = (props) => {
 
     return (
         <div className={`volt-group-room-info pointer-events-auto mt-[6px] overflow-hidden ${isOpen ? 'is-open' : 'is-closed'}`}>
-            <div className="volt-group-room-info__contracted" onClick={() => setIsOpen((value) => !value)}>
+            <div className="volt-group-room-info__contracted" onClick={() => useGroupRoomInformationStore.setState((state) => ({ isOpen: !state.isOpen }))}>
                 <img src={groupBaseIcon} alt="" className="volt-group-room-info__base-icon" draggable={false} />
                 <Text variant="white" className="volt-group-room-info__title">
                     {LocalizeText('group.homeroominfo.title')}

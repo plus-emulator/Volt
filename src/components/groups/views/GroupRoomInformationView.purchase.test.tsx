@@ -2,6 +2,7 @@ import { act, cleanup, render, screen } from '@testing-library/react';
 import { CatalogGroupsComposer, GroupInformationComposer, GroupInformationEvent, GroupPurchasedEvent, GuildMembershipsMessageEvent, MessageEvent } from '@volt/renderer';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useUserGroups } from '../../../hooks/groups/useUserGroups';
+import { GroupRoomInformationJobs } from './GroupRoomInformationJobs';
 import { GroupRoomInformationView } from './GroupRoomInformationView';
 
 const state = vi.hoisted(() => ({
@@ -113,7 +114,7 @@ describe('group purchase sidebar refresh', () =>
 
     it('shows a newly purchased home-room group and refreshes memberships without re-entering', () =>
     {
-        render(<><GroupRoomInformationView /><MembershipList /></>);
+        render(<><GroupRoomInformationJobs /><GroupRoomInformationView /><MembershipList /></>);
         expect(screen.queryByText('Test group')).toBeNull();
         state.send.mockClear();
 
@@ -135,7 +136,7 @@ describe('group purchase sidebar refresh', () =>
 
     it('does not show a different room’s group in the current room sidebar', () =>
     {
-        render(<GroupRoomInformationView />);
+        render(<><GroupRoomInformationJobs /><GroupRoomInformationView /></>);
         dispatch(GroupPurchasedEvent, { roomId: 43, guildId: 99 });
         dispatch(GroupInformationEvent, { id: 99, title: 'Other room group' });
         expect(state.send).not.toHaveBeenCalled();
