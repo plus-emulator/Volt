@@ -1,6 +1,7 @@
 import { FC } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import { AvatarEditorJobs } from '../components/avatar-editor/AvatarEditorJobs';
+import { BadgeLeaderboardJobs } from '../components/badge-leaderboard/BadgeLeaderboardJobs';
 import { CameraWidgetJobs } from '../components/camera/CameraWidgetJobs';
 import { CatalogJobs } from '../components/catalog/CatalogJobs';
 import { ChatHistoryJobs } from '../components/chat-history/ChatHistoryJobs';
@@ -34,6 +35,7 @@ const JOBS: readonly (readonly [name: string, job: FC<{}>])[] = [
     ['wired-transaction-logs', WiredTransactionLogsJobs],
     ['chat-history', ChatHistoryJobs],
     ['avatar-editor', AvatarEditorJobs],
+    ['badge-leaderboard', BadgeLeaderboardJobs],
     ['navigator', NavigatorJobs],
     ['navigator-windows', NavigatorWindowsJobs],
     ['voltbubble-hidden', VoltbubbleHiddenJobs],

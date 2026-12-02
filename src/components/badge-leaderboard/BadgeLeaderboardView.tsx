@@ -1,4 +1,3 @@
-import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@volt/renderer';
 import { CSSProperties, FC, Ref, RefObject, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
     BadgeLeaderboardEntry,
@@ -22,6 +21,7 @@ import {
 } from '../../assets/images/leaderboard_badge';
 import { DraggableWindow, DraggableWindowPosition } from '../../common';
 import { NativeText } from '../../common/native-text/NativeText';
+import { useBadgeLeaderboardWindowStore } from '../../state';
 import { BadgeLeaderboardFace } from './BadgeLeaderboardFace';
 import {
     getAssetsFor,
@@ -30,15 +30,12 @@ import {
     getSupportedRarities,
     LEADERBOARD_TEXT_FALLBACKS,
     LeaderboardRarity,
-    LeaderboardTarget,
     normalizeTarget,
-    PAGE_SIZE,
-    parseLeaderboardLink
+    PAGE_SIZE
 } from './badgeLeaderboardPages';
 
 // BadgeLeaderboardDataServer: a chunk older than a minute is requested again.
 const STALE_AFTER_MS = 60000;
-const DEFAULT_TARGET: LeaderboardTarget = { type: 0, rarity: -1, page: 0 };
 // hidden_dropdown: 19px per option inside 6px of padding and border, 139px for the default seven options and one row taller with the uncommon board.
 const MENU_ITEM_HEIGHT = 19;
 const MENU_CHROME = 6;
@@ -240,15 +237,17 @@ const EntryRow: FC<EntryRowProps> = ({ entry, emblem, isOwn, isEven, onProfile }
 
 export const BadgeLeaderboardView: FC<{}> = () =>
 {
-    const [isVisible, setIsVisible] = useState(false);
+    const isVisible = useBadgeLeaderboardWindowStore((state) => state.isVisible);
+    const setIsVisible = useBadgeLeaderboardWindowStore((state) => state.setVisible);
     // The board asked for (a link, the menu or the pager); it is normalized against the rarities known now, so a link that names the uncommon board before the
     // response says the hotel has one shows it as soon as that is known.
-    const [request, setRequest] = useState<{ type: number; rarity: number; page: number }>(DEFAULT_TARGET);
-    const [version, setVersion] = useState(0);
+    const request = useBadgeLeaderboardWindowStore((state) => state.request);
+    const version = useBadgeLeaderboardWindowStore((state) => state.version);
+    const show = useBadgeLeaderboardWindowStore((state) => state.show);
     const [loadError, setLoadError] = useState<string>(null);
     const [, setLoadedAt] = useState(0);
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const lastFetchRef = useRef(0);
+    const isMenuOpen = useBadgeLeaderboardWindowStore((state) => state.isMenuOpen);
+    const setIsMenuOpen = useBadgeLeaderboardWindowStore((state) => state.setMenuOpen);
     const titleRef = useRef<HTMLDivElement>(null);
 
     const response = getCachedBadgeLeaderboard();
@@ -256,77 +255,18 @@ export const BadgeLeaderboardView: FC<{}> = () =>
     const supported = useMemo(() => getSupportedRarities(hasUncommon), [hasUncommon]);
     const target = useMemo(() => normalizeTarget(request.type, request.rarity, request.page, supported), [request, supported]);
 
-    // Opening, switching category and paging all go through native showBadgeLeaderboard(type, rarity, page).
-    const show = useCallback(
-        (type: number, rarity: number, page: number) =>
-        {
-            setRequest({ type, rarity, page });
-            setIsMenuOpen(false);
-            setIsVisible(true);
-            setVersion((value) => value + 1);
-        },
-        []
-    );
-
-    useEffect(() =>
-    {
-        const linkReceived = (url: string) =>
-        {
-            const nativeLink = parseLeaderboardLink(url);
-
-            if (nativeLink)
-            {
-                show(nativeLink.type, nativeLink.rarity, nativeLink.page);
-
-                return;
-            }
-
-            const parts = url.split('/');
-
-            if (parts.length < 2) return;
-
-            switch (parts[1])
-            {
-                case 'show':
-                    show(0, -1, 0);
-                    return;
-                case 'hide':
-                    setIsVisible(false);
-                    return;
-                case 'toggle':
-                    setIsVisible((value) => !value);
-                    return;
-                case 'refresh':
-                    lastFetchRef.current = 0;
-                    setVersion((value) => value + 1);
-                    return;
-            }
-        };
-        const trackers: ILinkEventTracker[] = [
-            { linkReceived, eventUrlPrefix: 'badge-leaderboard/' },
-            { linkReceived, eventUrlPrefix: 'badge_leaderboard/' }
-        ];
-
-        for (const tracker of trackers) AddLinkEventTracker(tracker);
-
-        return () =>
-        {
-            for (const tracker of trackers) RemoveLinkEventTracker(tracker);
-        };
-    }, [show]);
-
     useEffect(() =>
     {
         if (!isVisible) return;
 
         let cancelled = false;
 
-        if (getCachedBadgeLeaderboard() && Date.now() - lastFetchRef.current <= STALE_AFTER_MS) return;
+        if (getCachedBadgeLeaderboard() && Date.now() - useBadgeLeaderboardWindowStore.getState().lastFetchAt <= STALE_AFTER_MS) return;
 
         fetchBadgeLeaderboard(true)
             .then(() =>
             {
-                lastFetchRef.current = Date.now();
+                useBadgeLeaderboardWindowStore.getState().setLastFetchAt(Date.now());
 
                 if (!cancelled)
                 {
