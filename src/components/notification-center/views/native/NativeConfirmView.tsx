@@ -17,11 +17,13 @@ export interface NativeConfirmViewProps {
     danger?: boolean;
     /** Drawn below the message, for example the text field of a question. */
     children?: ReactNode;
+    /** Keeps the dialog above the other windows, also after a click on one of them. */
+    stayOnTop?: boolean;
 }
 
 // habbo_window_confirm_xml (HabboWindowManagerCom): 300x165 frame, text at (16,14) 253x72, underlined cancel link at (20,102) and
 // a thick OK button at (196,98). The header close button answers as cancel. Not modal; opened centred.
-export const NativeConfirmView: FC<NativeConfirmViewProps> = ({ title, message, confirmText, cancelText, onConfirm, onCancel, danger = false, children = null }) => {
+export const NativeConfirmView: FC<NativeConfirmViewProps> = ({ title, message, confirmText, cancelText, onConfirm, onCancel, danger = false, children = null, stayOnTop = false }) => {
     const frameRef = useRef<HTMLElement>(null);
     const [growth, setGrowth] = useState(0);
     // Volt draws its own red title bar; a theme frame base is coloured instead (NotificationCenterView.css).
@@ -33,7 +35,7 @@ export const NativeConfirmView: FC<NativeConfirmViewProps> = ({ title, message, 
     }, [message]);
 
     return (
-        <DraggableWindow dragStyle={{ filter: 'drop-shadow(2.828px 2.828px 2px rgba(0, 0, 0, 0.349))' }} handleSelector=".volt-card-header-shell" offsetTop={growth / 2}>
+        <DraggableWindow dragStyle={{ filter: 'drop-shadow(2.828px 2.828px 2px rgba(0, 0, 0, 0.349))' }} handleSelector=".volt-card-header-shell" offsetTop={growth / 2} stayOnTop={stayOnTop}>
             <section ref={frameRef} aria-label={title} className={`volt-alert volt-card-shell volt-card-frame-3 volt-native-confirm ${danger ? 'is-danger' : ''}`} data-volt-part="window" role="dialog" style={themeDangerFrame}>
                 <div className="volt-card-header-shell" data-volt-part="window-header">
                     <WiredMenuLabel align="center" className="volt-native-confirm-title" color={0xffffff} text={title} textStyle="u_frame_title" width={286} />

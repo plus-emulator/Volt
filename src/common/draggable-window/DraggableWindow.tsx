@@ -37,6 +37,8 @@ export interface DraggableWindowProps {
     onPositionChange?: (position: { x: number; y: number }) => void;
     /** How the window shows on phones and tablets. */
     touchPresentation?: TouchPresentation;
+    /** Keeps the window above the other windows, also after a click on one of them. For a dialog that waits for an answer. */
+    stayOnTop?: boolean;
     children?: ReactNode;
 }
 
@@ -54,7 +56,8 @@ export const DraggableWindow: FC<DraggableWindowProps> = (props) => {
         constrainToViewport = false,
         unconstrainedPosition = false,
         onPositionChange,
-        touchPresentation = 'auto'
+        touchPresentation = 'auto',
+        stayOnTop = false
     } = props;
     const [delta, setDelta] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
     const [offset, setOffset] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
@@ -70,9 +73,13 @@ export const DraggableWindow: FC<DraggableWindowProps> = (props) => {
     const isTablet = layout === 'tablet-landscape' || layout === 'tablet-portrait';
     const bringToTop = useCallback(() => {
         let zIndex = 400;
-        for (const existingWindow of CURRENT_WINDOWS) {
-            zIndex += 1;
-            existingWindow.style.zIndex = zIndex.toString();
+        // The windows that stay on top get their numbers last.
+        for (const staysOnTop of [false, true]) {
+            for (const existingWindow of CURRENT_WINDOWS) {
+                if (existingWindow.hasAttribute('data-stay-on-top') !== staysOnTop) continue;
+                zIndex += 1;
+                existingWindow.style.zIndex = zIndex.toString();
+            }
         }
     }, []);
 
@@ -307,6 +314,7 @@ export const DraggableWindow: FC<DraggableWindowProps> = (props) => {
             ref={elementRef}
             className="absolute draggable-window"
             data-window-key={uniqueKey ?? undefined}
+            data-stay-on-top={stayOnTop ? '' : undefined}
             data-native-position={hasInitialPosition ? '' : undefined}
             data-volt-window={touch.mode}
             data-volt-sheet-size={touch.mode === 'sheet' ? touch.sheetSize : undefined}

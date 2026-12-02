@@ -50,7 +50,7 @@ button.setBadge(3);
 
 ## Dialogs: `volt.dialogs`
 
-A question with confirm and cancel, a question with a text field, and a notice. They look like the dialogs of Volt.
+A question with confirm and cancel, a question with a text field, and a notice. They look like the dialogs of Volt. A dialog stays above every window until the player answers, so a click on a window never hides it.
 
 <!-- sample: docs/plugins/samples/tour/src/index.tsx#dialogs -->
 ```tsx

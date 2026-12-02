@@ -75,6 +75,7 @@ const PluginDialogView: FC<{ dialog: PluginDialog }> = ({ dialog }) => {
             confirmText={dialog.confirmText}
             danger={dialog.danger}
             message={dialog.message}
+            stayOnTop
             title={dialog.title}
             onCancel={() => dialog.answer(dialog.kind === 'confirm' ? false : null)}
             onConfirm={() => dialog.answer(dialog.kind === 'confirm' ? true : value)}
