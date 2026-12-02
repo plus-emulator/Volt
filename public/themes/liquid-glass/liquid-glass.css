@@ -8716,10 +8716,13 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     background: var(--lg-select-hover);
 }
 
-.youtube-tv-widget .layout-grid-item.active {
-    border-color: var(--lg-select-edge);
-    background: var(--lg-select-soft);
-    box-shadow: inset 0 0 0 1px var(--lg-select);
+/* The chosen tile has an important beige fill in the standard look. */
+@layer volt-theme-force {
+    .youtube-tv-widget .layout-grid-item.is-grid-active {
+        border-color: var(--lg-select-edge) !important;
+        background: var(--lg-select-soft) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-select) !important;
+    }
 }
 
 /* ------------------------------------------------------------------ */
