@@ -56,7 +56,8 @@ export const createMessagesApi = (plugin: PluginInstance, record: (undo: () => v
         countPluginMessage(pluginId, 'out');
     };
 
-    if (plugin.messages !== undefined) {
+    // A stopped start must not take the route of the start that followed it.
+    if (plugin.messages !== undefined && !plugin.stopped) {
         record(
             setMessageRoute(pluginId, (name, requestId, body) => {
                 if (plugin.stopped) return;

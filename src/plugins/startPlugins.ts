@@ -177,14 +177,21 @@ const signalWhenActive = (plugin: PluginInstance, activation: Promise<unknown>) 
         () => {}
     );
 
+/** The start that holds the freeze mark of each plugin. An older start that ends late must not clear the mark of a newer one. */
+const markHolders = new Map<string, PluginInstance>();
+
 const runPlugin = async ({ manifest, version, entryUrl, styleUrls, loadMs }: LoadedPlugin, plugin: PluginInstance, alone: boolean, freezeCheck: FreezeCheck) => {
     const startedAt = performance.now();
 
+    markHolders.set(plugin.id, plugin);
     freezeCheck.setMark(plugin.id, { entry: manifest.entry, alone });
     plugin.cleanups.push(addPluginStyles(plugin.id, styleUrls));
     checkStyleFiles(plugin.id, styleUrls);
 
+    // A start that Volt stopped while it loaded, for example because its server part stopped, does nothing more.
     const fail = (error: unknown) => {
+        if (plugin.stopped) return;
+
         addPluginProblem(plugin.id, 'start', error);
         reportToServer(plugin, 'start', error);
         stopPlugin(plugin, 'it failed to start', error);
@@ -198,17 +205,19 @@ const runPlugin = async ({ manifest, version, entryUrl, styleUrls, loadMs }: Loa
         );
         const definition: VoltPlugin = module.default;
 
+        if (plugin.stopped) return;
+
         if (typeof definition?.activate !== 'function') throw new Error('the entry file has no default export with activate()');
 
         if (typeof definition.deactivate === 'function') plugin.deactivate = () => definition.deactivate();
 
-        const activation = Promise.resolve().then(() => definition.activate(createPluginApi(plugin)));
+        const activation = Promise.resolve().then(() => (plugin.stopped ? undefined : definition.activate(createPluginApi(plugin))));
 
         signalWhenActive(plugin, activation);
 
         setPluginStatus(plugin.id, { sizeBytes: entrySize(entryUrl) });
 
-        if ((await Promise.race([activation, timeLimit(ACTIVATE_TIME_LIMIT_MS)])) === 'timeout') {
+        if ((await Promise.race([activation, timeLimit(ACTIVATE_TIME_LIMIT_MS)])) === 'timeout' && !plugin.stopped) {
             console.warn(`[plugins] ${plugin.id}: activate() is not done after ${ACTIVATE_TIME_LIMIT_MS / 1000} seconds`);
             addPluginProblem(plugin.id, 'start', new Error(`activate() is not done after ${ACTIVATE_TIME_LIMIT_MS / 1000} seconds`), false);
             activation.catch(fail);
@@ -220,10 +229,14 @@ const runPlugin = async ({ manifest, version, entryUrl, styleUrls, loadMs }: Loa
         }
     } catch (error) {
         fail(error);
-    }
+    } finally {
+        await afterNextFrame();
 
-    await afterNextFrame();
-    freezeCheck.setMark(plugin.id, null);
+        if (markHolders.get(plugin.id) === plugin) {
+            markHolders.delete(plugin.id);
+            freezeCheck.setMark(plugin.id, null);
+        }
+    }
 };
 
 const linkedParts = new Map<string, LinkedPart>();
