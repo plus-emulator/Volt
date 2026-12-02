@@ -12,12 +12,14 @@ import type {
     GridProps,
     InputProps,
     PetImageProps,
+    PartId,
     PlaceProps,
     ProgressBarProps,
     ScrollAreaProps,
     SliderProps,
     TabsProps,
     TextProps,
+    VoltPartProps,
     WindowProps
 } from '../../packages/plugin-sdk';
 import { localizeWithFallback } from '../api';
@@ -40,6 +42,7 @@ import {
     VoltCardView
 } from '../common';
 import { HabboDropMenuView } from '../common/dropmenu/HabboDropMenuView';
+import { InterfacePart, isPartId } from '../shell/interfaceParts';
 import { isPlaceName, PlaceView } from '../shell/namedPlaces';
 import { guard, PluginInstance } from './pluginRuntime';
 import { addPluginProblem, addThemeProblem, usePluginStatus } from './pluginStatus';
@@ -254,6 +257,33 @@ const Place: FC<PlaceProps> = ({ name, id, className, style }) => {
     return <PlaceView name={name} standard={false} id={id} className={className} style={style} />;
 };
 
+const AnyInterfacePart = InterfacePart as FC<VoltPartProps>;
+
+/** Only a theme draws Volt parts. In a plugin window, or with an id that is not a part, it draws nothing. */
+const VoltPart = <Id extends PartId>(props: VoltPartProps<Id>) => {
+    const { id } = props;
+    const { plugin } = useContext(PluginScopeContext);
+    const problem = plugin ? `<VoltPart id="${id}"> is only for themes, so it draws nothing in a plugin window` : isPartId(id) ? null : `"${id}" is not the id of a part`;
+
+    useEffect(() => {
+        if (!problem) return;
+
+        const themeId = usePluginStatus.getState().theme?.id;
+
+        if (plugin) {
+            console.warn(`[plugins] ${plugin.id}: ${problem}`);
+            addPluginProblem(plugin.id, 'part', new Error(problem), false);
+        } else if (themeId) {
+            console.warn(`[theme] ${themeId}: ${problem}`);
+            addThemeProblem(themeId, 'part', new Error(problem), false);
+        }
+    }, [plugin, problem]);
+
+    if (problem) return null;
+
+    return <AnyInterfacePart {...props} />;
+};
+
 /** The public interface parts of the stable API. Each one is a thin cover over the part Volt uses itself. */
 export const publicParts = {
     Window,
@@ -276,5 +306,6 @@ export const publicParts = {
     FurniImage,
     BadgeImage,
     PetImage,
-    CurrencyIcon
+    CurrencyIcon,
+    VoltPart
 };

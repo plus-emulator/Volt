@@ -692,8 +692,13 @@ export declare const BadgeImage: FC<BadgeImageProps>;
 export declare const PetImage: FC<PetImageProps>;
 export declare const CurrencyIcon: FC<CurrencyIconProps>;
 
-/** The parts of the Volt interface that a theme can replace, with the props Volt gives each one. */
+/**
+ * The parts of the Volt interface that a theme can replace, with the props Volt gives each one.
+ * `isInRoom` is false while the hotel view shows.
+ */
 export interface PartProps {
+    /** The whole interface inside the shell. The loading, error and lost-connection screens and the window layer stay with Volt. */
+    'core.root': { isInRoom: boolean };
     'core.toolbar': { isInRoom: boolean };
     'core.navigator': {};
 }
@@ -715,6 +720,15 @@ export interface PlaceProps {
  * Only a theme part takes a place. In a plugin window it is a plain element, and the plugin gets a warning.
  */
 export declare const Place: FC<PlaceProps>;
+
+export type VoltPartProps<Id extends PartId = PartId> = { id: Id } & PartProps[Id];
+
+/**
+ * Draws the part with this id where a theme part wants it, with the guard and the fall-back of Volt.
+ * It draws the theme part when the theme replaced that id, and else the Volt part. Inside the theme part of the same id it draws the Volt part.
+ * Only for themes. In a plugin window it draws nothing, and the plugin gets a warning.
+ */
+export declare function VoltPart<Id extends PartId>(props: VoltPartProps<Id>): ReactNode;
 
 /** The object that the theme code gets. */
 export interface VoltThemeApi {

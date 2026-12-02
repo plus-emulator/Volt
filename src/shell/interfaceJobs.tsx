@@ -1,0 +1,18 @@
+import { FC } from 'react';
+import { ErrorBoundary } from 'react-error-boundary';
+import { NavigatorJobs } from '../components/navigator/NavigatorJobs';
+import { ToolbarJobs } from '../components/toolbar/ToolbarJobs';
+
+/** Work that parts do for the whole client: links, data that comes once, and events others need. It runs whatever parts the theme draws. */
+const JOBS: readonly (readonly [name: string, job: FC<{}>])[] = [
+    ['toolbar', ToolbarJobs],
+    ['navigator', NavigatorJobs]
+];
+
+/** Each job has its own guard, so one failed job does not stop the client or the other jobs. */
+export const InterfaceJobs: FC<{}> = () =>
+    JOBS.map(([name, Job]) => (
+        <ErrorBoundary key={name} fallback={null} onError={(error) => console.error(`[jobs] ${name}: the job stopped after an error`, error)}>
+            <Job />
+        </ErrorBoundary>
+    ));

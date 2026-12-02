@@ -1,4 +1,3 @@
-import { HabbiconHubView } from './room/widgets/chat-input/HabbiconHubView';
 import {
     AddLinkEventTracker,
     GetCommunication,
@@ -8,60 +7,19 @@ import {
     RemoveLinkEventTracker,
     RoomSessionEvent
 } from '@volt/renderer';
-import { AnimatePresence, motion } from 'framer-motion';
 import { FC, useEffect, useState } from 'react';
 import { NativeTextHaloFilter } from '../common';
 import { useVoltEventReducer } from '../hooks';
 import { PluginWindowsView } from '../plugins/PluginViews';
+import { InterfaceJobs } from '../shell/interfaceJobs';
 import { InterfacePart } from '../shell/interfaceParts';
 import { usePartDrawsPlace } from '../shell/namedPlaces';
-import { AchievementsView } from './achievements/AchievementsView';
-import { AvatarEditorView } from './avatar-editor/AvatarEditorView';
-import { BadgeLeaderboardView } from './badge-leaderboard/BadgeLeaderboardView';
-import { CameraWidgetView } from './camera/CameraWidgetView';
-import { CampaignView } from './campaign/CampaignView';
-import { CatalogView } from './catalog/CatalogView';
-import { ChatHistoryView } from './chat-history/ChatHistoryView';
-import { CollectiblesHubView } from './collectibles/CollectiblesHubView';
-import { CollectiblesRewardBoxView } from './collectibles/CollectiblesRewardBoxView';
-import { CursedDragonAdoptionView } from './cursed-dragon-adoption/CursedDragonAdoptionView';
-import { FloorplanEditorView } from './floorplan-editor/FloorplanEditorView';
-import { FriendsView } from './friends/FriendsView';
-import { GameCenterView } from './game-center/GameCenterView';
-import { SnowWarView } from './game-center/views/snowwar/SnowWarView';
-import { GroupsView } from './groups/GroupsView';
-import { GroupForumView } from './groups/views/forums/GroupForumView';
-import { GuideToolView } from './guide-tool/GuideToolView';
-import { HcCenterView } from './hc-center/HcCenterView';
-import { HelpView } from './help/HelpView';
-import { HotelView } from './hotel-view/HotelView';
-import { InstallPromptView } from './install-prompt/InstallPromptView';
-import { InventoryView } from './inventory/InventoryView';
-import { ModToolsView } from './mod-tools/ModToolsView';
-import { NavigatorJobs } from './navigator/NavigatorJobs';
-import { NavigatorWindowsView } from './navigator/NavigatorWindowsView';
-import { VoltbubbleHiddenView } from './voltbubblehidden/VoltbubbleHiddenView';
-import { HabboPagesViewer } from './habbopages/HabboPagesViewer';
-import { DailyTasksView } from './quests/DailyTasksView';
-import { QuestCompletedView } from './quests/QuestCompletedView';
-import { QuestsView } from './quests/QuestsView';
-import { RewardTrackView } from './quests/RewardTrackView';
-import { RightSideView } from './right-side/RightSideView';
-import { RoomView } from './room/RoomView';
-import { ToolbarJobs } from './toolbar/ToolbarJobs';
 import { ToolbarChatFrame } from './toolbar/ToolbarView';
-import { TraxEditorView } from './trax-editor/TraxEditorView';
-import { UserProfileView } from './user-profile/UserProfileView';
-import { UserSettingsView } from './user-settings/UserSettingsView';
-import { VariablesExplorerView } from './variables-explorer/VariablesExplorerView';
-import { VaultView } from './vault/VaultView';
-import { WiredView } from './wired/WiredView';
-import { WiredTransactionLogsView } from './wired-tools/WiredTransactionLogsView';
-import { WiredCreatorToolsView } from './wired-tools/WiredCreatorToolsView';
 
 /** Volt draws the chat field at its standard place while the toolbar of a theme has no place for it. */
 const StandardChatPlace: FC<{}> = () => (usePartDrawsPlace('toolbar.chat-field') ? null : <ToolbarChatFrame standard={true} />);
 
+/** The shell: what always runs, whatever root and parts the theme draws. The loading, error and lost-connection screens and the window layer are outside it, in `App`. */
 export const MainView: FC<{}> = (props) =>
 {
     const [isReady, setIsReady] = useState(false);
@@ -145,59 +103,10 @@ export const MainView: FC<{}> = (props) =>
         <>
             <div className="hidden" data-localization-version={localizationVersion} />
             <NativeTextHaloFilter />
-            <AnimatePresence>
-                {landingViewVisible && (
-                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                        <HotelView />
-                    </motion.div>
-                )}
-            </AnimatePresence>
-            <ToolbarJobs />
-            <InterfacePart id="core.toolbar" isInRoom={!landingViewVisible} />
+            <InterfaceJobs />
+            <InterfacePart id="core.root" isInRoom={!landingViewVisible} />
             {!landingViewVisible && <StandardChatPlace />}
-            <ModToolsView />
-            <WiredCreatorToolsView />
-            <WiredTransactionLogsView />
-            <VariablesExplorerView />
-            <RoomView />
-            <ChatHistoryView />
-            <WiredView />
-            <AvatarEditorView />
-            <BadgeLeaderboardView />
-            <AchievementsView />
-            <HabbiconHubView />
-            <NavigatorJobs />
-            <InterfacePart id="core.navigator" />
-            <NavigatorWindowsView />
-            <VoltbubbleHiddenView />
-            <InventoryView />
-            <CatalogView />
-            <CursedDragonAdoptionView />
-            <CollectiblesHubView />
-            <CollectiblesRewardBoxView />
-            <FriendsView />
-            <RightSideView />
-            <UserSettingsView />
-            <VaultView />
-            <QuestsView />
-            <QuestCompletedView />
-            <DailyTasksView />
-            <RewardTrackView />
-            <UserProfileView />
-            <GroupsView />
-            <GroupForumView />
-            <CameraWidgetView />
-            <HelpView />
-            <HabboPagesViewer />
-            <GuideToolView />
-            <HcCenterView />
-            <CampaignView />
-            <GameCenterView />
-            <SnowWarView />
-            <FloorplanEditorView />
-            <TraxEditorView />
             <PluginWindowsView />
-            <InstallPromptView />
         </>
     );
 };

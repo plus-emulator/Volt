@@ -3,6 +3,7 @@
     "about": "Ids of the parts a theme can replace, and the names of the places that parts hold for other parts.",
     "parts": [
         "core.navigator",
+        "core.root",
         "core.toolbar"
     ],
     "places": [

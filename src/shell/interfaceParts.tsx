@@ -1,7 +1,8 @@
-import { ComponentType, FC, Suspense, useEffect } from 'react';
+import { ComponentType, createContext, FC, Suspense, useContext, useEffect } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import type { PartId, PartProps } from '../../packages/plugin-sdk';
 import { localizeWithFallback } from '../api';
+import { InterfaceView } from '../components/InterfaceView';
 import { NavigatorView } from '../components/navigator/NavigatorView';
 import { ToolbarView } from '../components/toolbar/ToolbarView';
 import { failThemePart, usePluginStatus } from '../plugins/pluginStatus';
@@ -9,6 +10,7 @@ import { createVoltStore } from '../state/createVoltStore';
 
 /** The parts of the interface that a theme can replace. The ids are part of the contract. */
 export const VOLT_PARTS: { readonly [Id in PartId]: ComponentType<PartProps[Id]> } = {
+    'core.root': InterfaceView,
     'core.toolbar': ToolbarView,
     'core.navigator': NavigatorView
 };
@@ -40,12 +42,16 @@ const PartWait: FC<{ id: PartId }> = ({ id }) => {
     return null;
 };
 
+/** The id of the theme part that is drawing, so that part can draw the Volt part of its own id inside itself. */
+const ThemePartContext = createContext<PartId | null>(null);
+
 type InterfacePartProps<Id extends PartId> = { id: Id } & PartProps[Id];
 
 /** Draws a part, or the part a theme put in its place. Each one has its own guard, so an error stays inside the part. A failed theme part stays replaced by the Volt part. */
 export const InterfacePart = <Id extends PartId>({ id, ...props }: InterfacePartProps<Id>) => {
     const Replacement: ComponentType<any> = usePartReplacements((state) => state.parts[id]);
     const hasFailed = usePluginStatus((state) => state.theme?.failedParts?.includes(id) ?? false);
+    const isInsideOwnReplacement = useContext(ThemePartContext) === id;
     const VoltPart = VOLT_PARTS[id] as ComponentType<any>;
     // The keys keep the guard of the Volt part apart from the guard of the theme part, so it does not take over a caught error.
     const voltPart = (
@@ -54,7 +60,7 @@ export const InterfacePart = <Id extends PartId>({ id, ...props }: InterfacePart
         </ErrorBoundary>
     );
 
-    if (!Replacement || hasFailed) return voltPart;
+    if (!Replacement || hasFailed || isInsideOwnReplacement) return voltPart;
 
     const onThemePartError = (error: Error) => {
         console.error(`[theme] ${id}: the theme part failed to draw, so Volt draws its own part`, error);
@@ -64,7 +70,9 @@ export const InterfacePart = <Id extends PartId>({ id, ...props }: InterfacePart
     return (
         <ErrorBoundary key="theme" fallback={null} onError={onThemePartError}>
             <Suspense fallback={<PartWait id={id} />}>
-                <Replacement {...props} />
+                <ThemePartContext value={id}>
+                    <Replacement {...props} />
+                </ThemePartContext>
             </Suspense>
         </ErrorBoundary>
     );
