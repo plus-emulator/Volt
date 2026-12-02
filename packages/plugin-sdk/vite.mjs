@@ -1,8 +1,8 @@
 // Vite settings for a Volt plugin. The build takes React, the Renderer and Volt's shared code
 // from Volt at run time through the stand-ins, builds for production, and writes plugin.json
 // with the hashed name of the entry file.
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, readFileSync, realpathSync } from 'node:fs';
+import { join, relative, sep } from 'node:path';
 
 const standins = join(import.meta.dirname, 'standins');
 const STANDIN_FILES = {
@@ -15,6 +15,30 @@ const STANDIN_FILES = {
     'react-dom': 'react-dom.js',
     'react-dom/client': 'react-dom-client.js'
 };
+
+const voltRoot = join(import.meta.dirname, '../..');
+// Volt shares this code with plugins at run time. A bundled copy would be a second Volt or Renderer with its own state.
+const sharedSourceFolders = [ join(voltRoot, 'src'), join(voltRoot, '../Volt-Renderer') ].filter(existsSync).map(folder => `${ realpathSync(folder) }${ sep }`);
+const SHARED_SPECIFIER = /^(@volt\/|@\/|@layout\/)/;
+
+const noSharedSource = root => ({
+    name: 'volt-plugin-no-shared-source',
+    enforce: 'pre',
+    async resolveId(source, importer, options)
+    {
+        if(!importer) return null;
+
+        const fail = () => this.error(`${ relative(root, importer) } imports "${ source }". A plugin must not bundle Volt or Renderer code. Import it from "volt-plugin-sdk", "volt-plugin-sdk/renderer" or "volt-plugin-sdk/volt" instead.`);
+
+        if(SHARED_SPECIFIER.test(source)) fail();
+
+        const resolved = await this.resolve(source, importer, { ...options, skipSelf: true });
+
+        if(resolved && sharedSourceFolders.some(folder => resolved.id.startsWith(folder))) fail();
+
+        return resolved;
+    }
+});
 
 const exactly = specifier => new RegExp(`^${ specifier.replace(/[/.-]/g, '\\$&') }$`);
 
@@ -43,7 +67,7 @@ export const definePluginConfig = ({ root, outDir = join(root, 'dist') }) =>
             lib: { entry: join(root, 'src/index.tsx'), formats: [ 'es' ] },
             rollupOptions: { output: { entryFileNames: 'index-[hash].js', chunkFileNames: '[name]-[hash].js' } }
         },
-        plugins: [ {
+        plugins: [ noSharedSource(root), {
             name: 'volt-plugin-manifest',
             generateBundle(options, bundle)
             {
