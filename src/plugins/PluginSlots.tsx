@@ -66,7 +66,9 @@ export interface PluginMenuItem {
 /** The plugin entries of the menu that Volt shows for this object, in order. */
 export const usePluginMenuItems = (info: MenuInfo | null): PluginMenuItem[] => {
     const entries = usePluginParts((state) => state.menuEntries);
-    const menu = useMemo(() => describeMenu(info), [info]);
+    const hasEntries = Object.keys(entries).length > 0;
+    // Without a plugin entry there is nothing to ask, so Volt does not read the object for plugins at all.
+    const menu = useMemo(() => (hasEntries ? describeMenu(info) : null), [hasEntries, info]);
 
     return useMemo(() => {
         if (!menu) return [];
