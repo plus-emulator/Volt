@@ -321,7 +321,10 @@ export const startPlugins = async (deployBaseUrl: string) => {
         for (const part of parts.filter((part) => part.alone)) await followServer(part, freezeCheck);
     };
 
-    onServerList(() => void followAll().then(listKnown));
+    // One round at a time: a second list must not start a suspect while another suspect still starts.
+    let rounds = Promise.resolve();
+
+    onServerList(() => void (rounds = rounds.then(followAll).then(listKnown, listKnown)));
 
     // The first list can come while the freeze check opens.
     if (getServerList()) listKnown();
