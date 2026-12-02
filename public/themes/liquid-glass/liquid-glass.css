@@ -1835,6 +1835,39 @@ html:not([data-volt-touch='on']) [data-volt-part='chat-field'].swf-chat-input {
     left: 17px;
 }
 
+/* The settings menu under the gear button: the light glass of the purse, dark text and the hover fill of the menus.
+   It keeps the 5 px gap of the cards on the right side. */
+.volt-purse-menu {
+    margin-top: 3px;
+}
+
+.volt-purse-menu::before {
+    border: 0;
+    border-image: none;
+    border-radius: 12px;
+    background: var(--lg-top-light), var(--lg-bar);
+    box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+}
+
+.volt-purse-menu::after {
+    display: none;
+}
+
+.volt-purse-menu__item {
+    width: calc(100% - 7px);
+    padding-left: 6px;
+    border-radius: 6px;
+    color: var(--lg-text);
+}
+
+.volt-purse-menu__item:hover {
+    background: var(--lg-select-soft);
+}
+
+.volt-purse-menu__item:active {
+    background: var(--lg-card-sunken);
+}
+
 /* ------------------------------------------------------------------ */
 /* Right side: promotions and notices, the same light glass            */
 /* ------------------------------------------------------------------ */
