@@ -2,11 +2,7 @@ import { CSSProperties, FC, MouseEvent, ReactNode } from 'react';
 import borderSix from '../../assets/images/collectibles/border-6-base.png';
 import loadingIcon from '../../assets/images/collectibles/loading.png';
 import borderColorless from '../../assets/images/habbo-skin/slices/border-colorless-base.png';
-import shinyDefault from '../../assets/images/habbo-skin/slices/button-shiny-default.png';
-import shinyDisabled from '../../assets/images/habbo-skin/slices/button-shiny-disabled.png';
-import shinyHover from '../../assets/images/habbo-skin/slices/button-shiny-hover.png';
-import shinyPressed from '../../assets/images/habbo-skin/slices/button-shiny-pressed.png';
-import { useTintedSkin } from '../../common';
+import { useTintedShinyButton, useTintedSkin } from '../../common';
 
 export const at = (left: number, top: number, width: number, height: number, extra: CSSProperties = null): CSSProperties => ({
     left,
@@ -113,11 +109,9 @@ interface ShinyButtonProps {
 
 /** button style 3 / 5: button_shiny in the window colour. */
 export const ShinyButton: FC<ShinyButtonProps> = ({ caption, color = 0xffffff, disabled = false, whiteCaption = true, style, onClick }) => {
-    const normal = useTintedSkin(shinyDefault, color);
-    const hover = useTintedSkin(shinyHover, color);
-    const pressed = useTintedSkin(shinyPressed, color);
-    const disabledSkin = useTintedSkin(shinyDisabled, color);
+    const { normal, hover, pressed, disabled: disabledSkin, border } = useTintedShinyButton(color);
     const skin = {
+        ...border,
         '--volt-collectibles-button': normal ?? 'none',
         '--volt-collectibles-button-hover': hover ?? normal ?? 'none',
         '--volt-collectibles-button-pressed': pressed ?? normal ?? 'none',

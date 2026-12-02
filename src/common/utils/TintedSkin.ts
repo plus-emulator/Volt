@@ -1,4 +1,8 @@
 import { CSSProperties, useEffect, useState } from 'react';
+import shinyDefault from '../../assets/images/habbo-skin/slices/button-shiny-default.png';
+import shinyDisabled from '../../assets/images/habbo-skin/slices/button-shiny-disabled.png';
+import shinyHover from '../../assets/images/habbo-skin/slices/button-shiny-hover.png';
+import shinyPressed from '../../assets/images/habbo-skin/slices/button-shiny-pressed.png';
 import frameBase from '../../assets/images/habbo-skin/slices/frame-ubuntu-3-base.png';
 import { getThemeImage, THEME_IMAGES } from '../../plugins/themeImages';
 
@@ -106,4 +110,23 @@ export const useTintedFrame = (color: number | null, isShown = true): CSSPropert
         '--volt-card-frame-3-slice': slice.join(' '),
         '--volt-card-frame-3-width': slice.map(size => `${ size }px`).join(' ')
     } as CSSProperties;
+};
+
+/**
+ * The four states of the shiny button, the grey skin or the one of the theme, multiplied by `color`. `border` holds the border
+ * sizes of the theme image and is empty without a theme image.
+ */
+export const useTintedShinyButton = (color: number) =>
+{
+    const image = (state: '' | '.hover' | '.pressed' | '.disabled', standard: string) => getThemeImage(`button.shiny${ state }`)?.url ?? standard;
+    const normal = useTintedSkin(image('', shinyDefault), color);
+    const hover = useTintedSkin(image('.hover', shinyHover), color);
+    const pressed = useTintedSkin(image('.pressed', shinyPressed), color);
+    const disabled = useTintedSkin(image('.disabled', shinyDisabled), color);
+    const slice = getThemeImage('button.shiny')?.slice;
+    const border: CSSProperties = slice
+        ? { borderWidth: slice.map(size => `${ size }px`).join(' '), borderImageSlice: `${ slice.join(' ') } fill`, borderImageWidth: slice.map(size => `${ size }px`).join(' ') }
+        : {};
+
+    return { normal, hover, pressed, disabled, border };
 };

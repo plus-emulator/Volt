@@ -6,11 +6,7 @@ import bluePackage from '../../assets/images/cursed-dragon-adoption/blue_package
 import evilFrank from '../../assets/images/cursed-dragon-adoption/evil_frank.png';
 import purplePackage from '../../assets/images/cursed-dragon-adoption/purple_package.png';
 import borderColorless from '../../assets/images/habbo-skin/slices/border-colorless-base.png';
-import shinyDefault from '../../assets/images/habbo-skin/slices/button-shiny-default.png';
-import shinyDisabled from '../../assets/images/habbo-skin/slices/button-shiny-disabled.png';
-import shinyHover from '../../assets/images/habbo-skin/slices/button-shiny-hover.png';
-import shinyPressed from '../../assets/images/habbo-skin/slices/button-shiny-pressed.png';
-import { useTintedFrame, useTintedSkin, VoltCardHeaderView, VoltCardView } from '../../common';
+import { useTintedFrame, useTintedShinyButton, useTintedSkin, VoltCardHeaderView, VoltCardView } from '../../common';
 import { useNotification } from '../../hooks';
 import { useCursedDragonAdoptionStore } from '../../state';
 import { CLAIM_STATE_AVAILABLE, CLAIM_STATE_CLAIMED, CLAIM_STATE_CLAIMING, getCurrentClaimId } from './CursedDragonAdoptionJobs';
@@ -38,11 +34,9 @@ const ColoredBorder: FC<{ color: number; style: CSSProperties }> = ({ color, sty
 /** button style 6 (button_shiny with the window colour), 162x32. */
 const AdoptButton: FC<{ color: number; caption: string; disabled: boolean; onClick: () => void }> = ({ color, caption, disabled, onClick }) =>
 {
-    const normal = useTintedSkin(shinyDefault, color);
-    const hover = useTintedSkin(shinyHover, color);
-    const pressed = useTintedSkin(shinyPressed, color);
-    const disabledSkin = useTintedSkin(shinyDisabled, color);
+    const { normal, hover, pressed, disabled: disabledSkin, border } = useTintedShinyButton(color);
     const style = {
+        ...border,
         '--volt-cursed-dragon-button': normal ?? 'none',
         '--volt-cursed-dragon-button-hover': hover ?? normal ?? 'none',
         '--volt-cursed-dragon-button-pressed': pressed ?? normal ?? 'none',
