@@ -1,5 +1,6 @@
 import { FC } from 'react';
 import { createPortal } from 'react-dom';
+import { ErrorBoundary } from 'react-error-boundary';
 import { IsTouchLayout, useVoltLayout } from '../api';
 import { NotificationCenterView } from '../components/notification-center/NotificationCenterView';
 import { ToolbarChatFrame } from '../components/toolbar/ToolbarView';
@@ -38,7 +39,14 @@ const StandardNotificationsPlace: FC<{}> = () =>
 const Notifications: FC<{}> = () => {
     const element = usePlaceElement('right-side.notifications');
 
-    return element ? createPortal(<NotificationCenterView />, element) : null;
+    return element
+        ? createPortal(
+              <ErrorBoundary fallback={null} onError={(error) => console.error('[shell] the notifications stopped after an error', error)}>
+                  <NotificationCenterView />
+              </ErrorBoundary>,
+              element
+          )
+        : null;
 };
 
 export const StandardPlaces: FC<{ isInRoom: boolean }> = ({ isInRoom }) => (
