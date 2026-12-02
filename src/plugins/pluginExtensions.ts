@@ -218,18 +218,21 @@ const listen = <T>(type: string, handler: (event: T) => void) => {
     return () => GetEventDispatcher().removeEventListener(type, listener);
 };
 
-const AVATAR_KINDS: Record<number, AvatarClicked['kind']> = {
-    [RoomObjectType.USER]: 'user',
-    [RoomObjectType.PET]: 'pet',
-    [RoomObjectType.BOT]: 'bot',
-    [RoomObjectType.RENTABLE_BOT]: 'rentable-bot'
-};
+// Volt loads this file also without plugins, so these tables read the Renderer only when an event comes.
+const avatarKind = (type: number): AvatarClicked['kind'] | undefined =>
+    ({
+        [RoomObjectType.USER]: 'user',
+        [RoomObjectType.PET]: 'pet',
+        [RoomObjectType.BOT]: 'bot',
+        [RoomObjectType.RENTABLE_BOT]: 'rentable-bot'
+    } as Record<number, AvatarClicked['kind']>)[type];
 
-const CHAT_RECEIVED_KINDS: Record<number, ChatReceived['kind']> = {
-    [RoomSessionChatEvent.CHAT_TYPE_SPEAK]: 'chat',
-    [RoomSessionChatEvent.CHAT_TYPE_SHOUT]: 'shout',
-    [RoomSessionChatEvent.CHAT_TYPE_WHISPER]: 'whisper'
-};
+const chatReceivedKind = (type: number): ChatReceived['kind'] | undefined =>
+    ({
+        [RoomSessionChatEvent.CHAT_TYPE_SPEAK]: 'chat',
+        [RoomSessionChatEvent.CHAT_TYPE_SHOUT]: 'shout',
+        [RoomSessionChatEvent.CHAT_TYPE_WHISPER]: 'whisper'
+    } as Record<number, ChatReceived['kind']>)[type];
 
 defineEventSource('room.entered', () => listen<RoomSessionEvent>(RoomSessionEvent.CREATED, (event) => emitPluginEvent('room.entered', { roomId: event.session.roomId })));
 
@@ -241,10 +244,10 @@ defineEventSource('avatar.clicked', () =>
 
         const user = GetRoomSession()?.userDataManager.getUserDataByIndex(event.objectId);
 
-        if (!user || !AVATAR_KINDS[user.type]) return;
+        if (!user || !avatarKind(user.type)) return;
 
         emitPluginEvent('avatar.clicked', {
-            kind: AVATAR_KINDS[user.type],
+            kind: avatarKind(user.type),
             id: user.webID,
             name: user.name,
             roomIndex: user.roomIndex,
@@ -271,7 +274,7 @@ defineEventSource('furni.clicked', () =>
 
 defineEventSource('chat.received', () =>
     listen<RoomSessionChatEvent>(RoomSessionChatEvent.CHAT_EVENT, (event) => {
-        const kind = CHAT_RECEIVED_KINDS[event.chatType];
+        const kind = chatReceivedKind(event.chatType);
 
         if (!kind) return;
 
