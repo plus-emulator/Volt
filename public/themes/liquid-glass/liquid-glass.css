@@ -3708,9 +3708,17 @@ input[type='radio']:active {
 /* Settings windows: light glass with dark text                        */
 /* ------------------------------------------------------------------ */
 
+/* Volt draws these windows on an inner frame 2 px in from the left, and places the controls for that frame.
+   The glass goes on that frame, so the padding is the same on both sides. It is solid: the window covers the purse. */
 @layer volt-theme-force {
     [data-volt-part='window'].us-window {
-        border-radius: var(--lg-radius-frame) !important;
+        background: none !important;
+        box-shadow: none !important;
+    }
+
+    /* Ubuntu bold needs the normal letter gaps here, or the word gaps close up. */
+    [data-volt-part='window-title'].us-title {
+        letter-spacing: 0 !important;
     }
 
     .us-button:hover {
@@ -3722,8 +3730,19 @@ input[type='radio']:active {
     }
 }
 
+[data-volt-part='window'].us-window {
+    overflow: visible;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
 .us-chrome {
-    display: none;
+    inset: 0 0 0 2px;
+    border: 0;
+    border-image: none;
+    border-radius: var(--lg-radius-frame);
+    background: var(--lg-top-light), var(--lg-glass-solid);
+    box-shadow: var(--lg-edge), var(--lg-shadow-window);
 }
 
 .us-window,
@@ -3746,11 +3765,16 @@ input[type='radio']:active {
     background: var(--lg-card);
     box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
     color: var(--lg-text);
-    transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+/* The same label height in every settings window. */
+.us-window .us-button {
+    padding-top: 0;
+    padding-bottom: 2px;
 }
 
 .us-button:active {
-    transform: scale(0.96);
+    translate: 0 1px;
 }
 
 .us-button:disabled {
@@ -3779,9 +3803,13 @@ input[type='radio']:active {
 
 /* The white speaker and the white scale of the volume rows are small rasters. On the light glass they are drawn dark. */
 .air-settings-volume-row:not(.is-muted) .air-settings-volume-row__speaker--off,
-.air-settings-volume-row.is-muted .air-settings-volume-row__speaker--on,
-.air-settings-volume-row__slider::before {
+.air-settings-volume-row.is-muted .air-settings-volume-row__speaker--on {
     filter: brightness(0.3);
+}
+
+/* The scale has white digits with a dark shadow. Inverted, the digits are dark and the shadow fades into the glass. */
+.air-settings-volume-row__slider::before {
+    filter: invert(1);
 }
 
 /* ------------------------------------------------------------------ */
