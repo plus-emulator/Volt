@@ -1726,6 +1726,11 @@ input[type='radio']:active {
         box-shadow: none !important;
     }
 
+    /* The same corner as the windows with a narrow frame: the band around the body is 3 px here too. */
+    [data-volt-part='window'].volt-navigator-air {
+        border-radius: var(--lg-radius-frame) !important;
+    }
+
     .volt-room-creator-air__button {
         border: 0 !important;
         border-image: none !important;
@@ -1755,10 +1760,6 @@ input[type='radio']:active {
         background: var(--lg-accent-pressed) !important;
     }
 
-    .volt-room-creator-air__thumbnail.is-selected .volt-room-creator-air__thumbnail-pic {
-        box-shadow: inset 0 0 0 2px var(--lg-select), 0 0 0 2px var(--lg-select) !important;
-    }
-
     .volt-room-creator-air__scroll-thumb:hover {
         background-color: rgba(28, 34, 52, 0.42) !important;
     }
@@ -1783,7 +1784,7 @@ input[type='radio']:active {
 }
 
 .volt-navigator-air__skin::after {
-    inset: 34px -6px -5px;
+    inset: 34px -6px -6px;
     border-radius: 0 0 calc(var(--lg-radius-frame) - 4px) calc(var(--lg-radius-frame) - 4px);
     background: var(--lg-card-soft);
     box-shadow: inset 0 1px 0 var(--lg-hairline);
@@ -1825,12 +1826,21 @@ input[type='radio']:active {
     height: 20px;
 }
 
+/* A long text stops before the pencil button. */
 .volt-navigator-air__search-input {
+    padding-right: 30px;
     padding-left: 10px;
 }
 
+/* The pencil keeps clear of the round end of the field. */
+.volt-navigator-air__search-clear {
+    translate: -3px -2px;
+}
+
+/* The hint is drawn grey on white; darker, it reads at 4.5 to 1. */
 .volt-navigator-air__search-placeholder {
     left: 10px;
+    filter: brightness(0.68);
 }
 
 .volt-navigator-air__search-refresh-skin {
@@ -1857,8 +1867,14 @@ input[type='radio']:active {
     background: rgba(244, 245, 248, 0.5);
 }
 
+/* The same small corner mark as the other windows that can be resized. */
 .volt-navigator-air__resize {
-    background: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7'%3E%3Cpath d='M6 0v2a4 4 0 0 1-4 4H0' fill='none' stroke='rgba(28,34,52,0.28)' stroke-width='2'/%3E%3C/svg%3E") right 4px bottom 4px / 7px 7px no-repeat;
+}
+
+/* The white header of a category would cover the hairline of its card. */
+.volt-navigator-air__category-header {
+    background: transparent;
 }
 
 /* Rooms: rounded rows and tiles. A row keeps the same 4 px gap to both sides of its card. */
@@ -1867,6 +1883,15 @@ input[type='radio']:active {
     min-width: 380px;
     max-width: 380px;
     clip-path: inset(0 round 6px);
+}
+
+/* The user count keeps the same 3 px gap to the round start of the row as the info button to its end. */
+.volt-navigator-air__usercount {
+    left: 3px;
+}
+
+.volt-navigator-air__row-name {
+    left: 47px;
 }
 
 .volt-navigator-air__tile {
@@ -1903,7 +1928,17 @@ input[type='radio']:active {
 /* Room info bubble of the navigator. As in Volt, the body starts 7 px in, so the pointer has room and does
    not cover the info button it points at. */
 .volt-navigator-air__room-bubble {
+    padding: 12px 11px 4px 18px;
     color: var(--lg-text);
+}
+
+/* The bubble shows at most three properties and three actions, so it ends 60 px under them, not 80. */
+.volt-navigator-air__room-popover-details {
+    height: 60px;
+}
+
+.volt-navigator-air__room-popover-bottom.is-empty {
+    height: 1px;
 }
 
 .volt-navigator-air__room-bubble-skin {
@@ -1935,6 +1970,11 @@ input[type='radio']:active {
     clip-path: inset(1px round 7px);
 }
 
+/* The info button of a tile ends where the picture above it ends, as the name starts where the picture starts. */
+.volt-navigator-air__tile-name .volt-navigator-air__room-info {
+    translate: -3px 0;
+}
+
 /* The room name sits on the same middle line as the info button beside it. */
 .volt-navigator-air__tile-name > span {
     translate: 0 3px;
@@ -1950,18 +1990,32 @@ input[type='radio']:active {
     border-radius: var(--lg-radius-full);
 }
 
-/* Room creation window. */
+/* Room creation window. The fields keep the pixel font of the selects, so their text stays crisp, and the name
+   field has the height of the selects. */
 .volt-room-creator-air__field {
     border-radius: 8px;
 }
 
+.volt-room-creator-air__field--name {
+    height: 21px;
+}
+
+.volt-room-creator-air.volt-card-shell .volt-room-creator-air__input {
+    font-family: Volter, monospace;
+}
+
+.volt-room-creator-air__dropmenu .habbo-dropmenu-caption {
+    translate: 0 -1px;
+}
+
+/* The text starts where the text of the selects starts. */
 .volt-room-creator-air .volt-room-creator-air__input {
-    padding: 0 11px;
+    padding: 0 13px;
     outline-offset: 0;
 }
 
 .volt-room-creator-air .volt-room-creator-air__input--multiline {
-    padding: 4px 11px;
+    padding: 4px 13px;
 }
 
 .volt-room-creator-air__button {
@@ -1985,8 +2039,53 @@ input[type='radio']:active {
     overflow: hidden;
 }
 
-.volt-room-creator-air__thumbnail-pic {
+/* Layout tiles: light cards with the same gap on every side. The picked layout has a soft blue fill and a ring
+   inside its edge, so the ring never touches a neighbour. */
+.volt-room-creator-air__thumbnail {
+    height: 98px;
+}
+
+.volt-room-creator-air__thumbnail-bg {
+    border: 0;
+    border-image: none;
     border-radius: 10px;
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-room-creator-air__thumbnail:hover .volt-room-creator-air__thumbnail-bg {
+    background: var(--lg-select-hover);
+}
+
+.volt-room-creator-air__thumbnail.is-selected .volt-room-creator-air__thumbnail-bg {
+    background: var(--lg-select-soft);
+    box-shadow: inset 0 0 0 2px var(--lg-select);
+}
+
+/* Keyboard focus is a ring inside the tile, so the card does not cut it. */
+.volt-room-creator-air__thumbnail:focus-visible {
+    outline: 0;
+}
+
+.volt-room-creator-air__thumbnail:focus-visible .volt-room-creator-air__thumbnail-bg {
+    outline: 2px solid var(--lg-select-edge);
+    outline-offset: -4px;
+}
+
+.volt-room-creator-air__thumbnail .volt-room-creator-air__thumbnail-tiles,
+.volt-room-creator-air__thumbnail.is-selected .volt-room-creator-air__thumbnail-tiles {
+    background: transparent;
+    color: var(--lg-text);
+}
+
+/* The picked tile draws its label and icon white for the old dark fill. On the light fill they are drawn black,
+   with the same icon as the other tiles. */
+.volt-room-creator-air__thumbnail.is-selected .volt-room-creator-air__thumbnail-tiles canvas {
+    filter: brightness(0);
+}
+
+.volt-room-creator-air__thumbnail.is-selected .volt-room-creator-air__thumbnail-tile-icon {
+    content: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAKCAYAAAC5Sw6hAAAASklEQVR42q2SyQkAIBDE7L+1KWo8PvMQzCoKeYgSwmqzfWQsT+geCiQtSAiCQEIooH2EWFA8T8lTUdhmUywINGwsuH1+EIRvH7IDVgyx5IX8eL8AAAAASUVORK5CYII=");
 }
 
 /* The tiles keep a gap to the card edges, so the ring of the picked layout stays inside the card. */
