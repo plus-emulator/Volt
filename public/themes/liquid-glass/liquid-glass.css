@@ -4008,11 +4008,39 @@ input[type='radio']:active {
     }
 }
 
+/* The introduction is part of the light window, with dark text. The dungeon picture starts below it. */
+.volt-cursed-dragon-content .volt-cursed-dragon-scene {
+    clip-path: inset(180px 0 0);
+}
+
+.volt-cursed-dragon-introduction::before {
+    display: none;
+}
+
+.volt-cursed-dragon-eyebrow {
+    color: #6d4f8c;
+}
+
+.volt-cursed-dragon-title {
+    color: var(--lg-text);
+}
+
+.volt-cursed-dragon-body {
+    color: var(--lg-text-soft);
+}
+
+/* The half-clear statue was made for the dark panel; on the light glass it is drawn whole. */
+.volt-cursed-dragon-evil-frank {
+    opacity: 1;
+}
+
+/* The 5 px border of the old skin is a padding here, so the top light sits on the edge of the pill. */
 .volt-cursed-dragon-content .volt-cursed-dragon-adopt {
-    border-color: transparent;
+    padding: 5px 10px 6px;
+    border: 0;
     border-image: none;
     border-radius: var(--lg-radius-full);
-    background: #2b9196 border-box;
+    background: #237a7f;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
     transition: transform var(--lg-motion) var(--lg-ease);
 }
