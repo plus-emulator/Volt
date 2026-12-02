@@ -450,9 +450,23 @@ html[data-lg-blur='off'] {
     background: var(--lg-danger-pressed);
 }
 
+/* The black buttons float over the room (furni actions); they are light glass pills like the bars, with a dark caption. */
 .air-skin-button[data-air-kind='black']::before {
-    border-color: rgba(0, 0, 0, 0.3);
-    background: #2b2f38;
+    border: 0;
+    background: var(--lg-top-light), var(--lg-bar);
+    box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+}
+
+.air-skin-button[data-air-kind='black']:hover::before {
+    background: var(--lg-card);
+}
+
+.air-skin-button[data-air-kind='black']:active::before {
+    background: var(--lg-card-sunken);
+}
+
+.air-skin-button[data-air-kind='black'] .air-skin-button__caption {
+    filter: brightness(0.15);
 }
 
 @layer volt-theme-force {
@@ -800,6 +814,11 @@ input[type='radio']:active {
         margin-top: 2px !important;
     }
 
+    /* Sign tiles stand in a grid with its own gaps. */
+    .air-avatar-menu-signs-grid > [data-volt-part='menu-item'] {
+        margin-top: 0 !important;
+    }
+
     [data-volt-part='menu-item']:hover {
         background: var(--lg-select-soft) !important;
     }
@@ -853,6 +872,11 @@ input[type='radio']:active {
     transform: rotate(45deg);
 }
 
+/* Six rows of 24 px fit the 152 px grid; with 25 px rows the last row was cut by the Back button. */
+[data-volt-part='menu'] .air-avatar-menu-signs-grid {
+    grid-template-rows: repeat(6, 24px);
+}
+
 [data-volt-part='menu'] .volt-context-menu-header {
     border-bottom-color: var(--lg-hairline);
     color: var(--lg-text);
@@ -879,6 +903,24 @@ input[type='radio']:active {
 
 [data-volt-part='menu'] .volt-context-menu-footer .fa-icon {
     text-shadow: none;
+}
+
+/* The fold arrow of the avatar menu is a white picture; on the light menu it is a dark chevron. */
+[data-volt-part='menu']:is(.volt-avatar-action-menu--classic, .volt-avatar-action-menu--own) .volt-context-menu-footer::before {
+    top: 4px;
+    left: 45px;
+    width: 10px;
+    background: var(--lg-chevron-down) center / 10px 10px no-repeat;
+    image-rendering: auto;
+}
+
+[data-volt-part='menu']:is(.volt-avatar-action-menu--classic, .volt-avatar-action-menu--own).menu-hidden .volt-context-menu-footer::before {
+    top: 6px;
+    background: var(--lg-chevron-up) center / 10px 10px no-repeat;
+}
+
+[data-volt-part='menu']:is(.volt-avatar-action-menu--classic, .volt-avatar-action-menu--own) .volt-context-menu-footer:hover::before {
+    opacity: 0.7;
 }
 
 [data-volt-part='notification'].volt-swf-notification-bubble {
@@ -3449,6 +3491,12 @@ input[type='radio']:active {
     background: var(--lg-top-light), rgba(251, 241, 227, 0.95);
 }
 
+/* A motto of one line sits in the middle of its box; a longer motto still grows the box. */
+.volt-infostand .volt-infostand__motto--box {
+    display: flex;
+    align-items: center;
+}
+
 .volt-infostand .volt-infostand__motto--box::before {
     border: 1px solid var(--lg-hairline);
     border-image: none;
@@ -3456,10 +3504,12 @@ input[type='radio']:active {
     background: var(--lg-card);
 }
 
+/* The close button sits 3 px lower than Volt places it, on the middle line of the name beside it. */
 .volt-infostand .volt-infostand__close,
 .volt-furni-infostand__close {
     width: 16px;
     height: 16px;
+    translate: 0 3px;
     border-radius: var(--lg-radius-full);
     background: var(--lg-danger);
     transition: scale var(--lg-motion) var(--lg-ease);
