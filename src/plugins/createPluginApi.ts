@@ -1,20 +1,32 @@
-import { GetLocalizationManager } from '@volt/renderer';
+import { AddLinkEventTracker, CreateLinkEvent, GetLocalizationManager, ILinkEventTracker, RemoveLinkEventTracker } from '@volt/renderer';
 import { ComponentType } from 'react';
 import { useStore } from 'zustand';
 import { createStore } from 'zustand/vanilla';
-import type { PluginStore, ToolbarItem, ToolbarItemHandle, VoltPluginApi } from '../../packages/plugin-sdk';
-import { folderFileUrl } from './loading';
-import { setPluginWindowOpen, usePluginParts } from './pluginParts';
+import type {
+    AlertOptions,
+    ConfirmOptions,
+    PluginHandle,
+    PluginStore,
+    PluginTimer,
+    PromptOptions,
+    ToolbarItem,
+    ToolbarItemHandle,
+    VoltPluginApi
+} from '../../packages/plugin-sdk';
+import { localizeWithFallback } from '../api';
+import { addLayeredStyle, folderFileUrl, versionedUrl } from './loading';
+import { PluginDialog, removeRecord, setPluginWindowOpen, usePluginParts } from './pluginParts';
+import { guard, PluginInstance } from './pluginRuntime';
+import { addPluginProblem } from './pluginStatus';
 
-export interface PluginInstance {
-    readonly id: string;
-    /** The plugin folder, ending with a slash. */
-    readonly baseUrl: string;
-    readonly texts: Readonly<Record<string, string>>;
-    /** Undo steps for everything the plugin added, run in reverse order when it stops. */
-    readonly cleanups: (() => void)[];
-    stopped: boolean;
-}
+/** The most a plugin may keep in the local storage of the browser, so it cannot fill the space that Volt needs. */
+const STORAGE_LIMIT_BYTES = 256 * 1024;
+const PROMPT_MAX_LENGTH = 1000;
+
+const INERT_HANDLE: PluginHandle = { remove: () => {} };
+const INERT_TIMER: PluginTimer = { cancel: () => {} };
+
+let nextDialogKey = 1;
 
 const fillText = (template: string, values?: Record<string, string | number>) =>
     values ? template.replace(/%(\w+)%/g, (match, name: string) => (Object.hasOwn(values, name) ? String(values[name]) : match)) : template;
@@ -30,11 +42,46 @@ const checkToolbarItem = (item: ToolbarItem) => {
     if (!isValid) throw new TypeError('toolbar.add() needs { id: string, icon: string, label: string, onClick: function, order?: number }');
 };
 
+const checkFunction = (value: unknown, name: string) => {
+    if (typeof value !== 'function') throw new TypeError(`${name} needs a function`);
+};
+
+const checkDelay = (ms: unknown, name: string) => {
+    if (typeof ms !== 'number' || !Number.isFinite(ms) || ms < 0) throw new TypeError(`${name} needs a time in milliseconds`);
+};
+
+const optionalText = (value: unknown, name: string) => {
+    if (value !== undefined && typeof value !== 'string') throw new TypeError(`${name} must be a text`);
+
+    return value as string | undefined;
+};
+
 export const createPluginApi = (plugin: PluginInstance): VoltPluginApi => {
+    const { id: pluginId } = plugin;
     const ownId = (id: string) => {
-        if (!id.startsWith(`${plugin.id}.`)) throw new Error(`The id "${id}" must start with "${plugin.id}."`);
+        if (typeof id !== 'string' || !id.startsWith(`${pluginId}.`)) throw new Error(`The id "${id}" must start with "${pluginId}."`);
 
         return id;
+    };
+
+    /** Records an undo step. It runs once, when the plugin removes the part or when the plugin stops. */
+    const record = (undo: () => void) => {
+        let isDone = false;
+        const run = () => {
+            if (isDone) return;
+
+            isDone = true;
+
+            const index = plugin.cleanups.indexOf(run);
+
+            if (index >= 0) plugin.cleanups.splice(index, 1);
+
+            undo();
+        };
+
+        plugin.cleanups.push(run);
+
+        return run;
     };
 
     const text = (key: string, values?: Record<string, string | number>) => {
@@ -48,81 +95,251 @@ export const createPluginApi = (plugin: PluginInstance): VoltPluginApi => {
         if (!plugin.stopped) setPluginWindowOpen(ownId(id), isOpen);
     };
 
+    const openDialog = <T>(kind: PluginDialog['kind'], options: ConfirmOptions & PromptOptions, cancelValue: T) =>
+        new Promise<T>((resolve) => {
+            if (typeof options?.message !== 'string') throw new TypeError(`dialogs.${kind}() needs { message: string }`);
+
+            const title = optionalText(options.title, 'title') ?? localizeWithFallback('notifications.broadcast.title', 'Notice');
+            const confirmText =
+                optionalText(options.confirmText, 'confirmText') ?? (kind === 'alert' ? localizeWithFallback('generic.ok', 'OK') : localizeWithFallback('generic.confirm', 'Confirm'));
+            const cancelText = optionalText(options.cancelText, 'cancelText') ?? localizeWithFallback('generic.cancel', 'Cancel');
+            const value = optionalText(options.value, 'value') ?? '';
+            const maxLength = Math.min(PROMPT_MAX_LENGTH, Math.max(1, Math.floor(Number(options.maxLength) || PROMPT_MAX_LENGTH)));
+
+            if (plugin.stopped) return;
+
+            const key = nextDialogKey++;
+            const close = record(() => usePluginParts.setState((state) => ({ dialogs: state.dialogs.filter((dialog) => dialog.key !== key) })));
+            const dialog: PluginDialog = {
+                key,
+                pluginId,
+                kind,
+                title,
+                message: options.message,
+                confirmText,
+                cancelText,
+                danger: options.danger === true,
+                value,
+                maxLength,
+                answer: (answer) => {
+                    close();
+
+                    if (!plugin.stopped) resolve((answer ?? cancelValue) as T);
+                }
+            };
+
+            usePluginParts.setState((state) => ({ dialogs: [...state.dialogs, dialog] }));
+        });
+
+    const storageKey = (key: string) => {
+        if (typeof key !== 'string' || !key) throw new TypeError('A storage key must be a text');
+
+        return `volt.plugin.${pluginId}.${key}`;
+    };
+
+    const storedKeys = () => {
+        const prefix = `volt.plugin.${pluginId}.`;
+
+        try {
+            return Object.keys(localStorage).filter((key) => key.startsWith(prefix));
+        } catch {
+            return [];
+        }
+    };
+
+    const links = new Map<string, (link: string) => void>();
+    const linkTracker: ILinkEventTracker = {
+        eventUrlPrefix: `${pluginId}/`,
+        linkReceived: (link: string) => {
+            let best = '';
+
+            for (const registered of links.keys()) if ((link === registered || link.startsWith(`${registered}/`)) && registered.length > best.length) best = registered;
+
+            if (best) links.get(best)(link);
+        }
+    };
+
     return {
-        id: plugin.id,
+        id: pluginId,
+        version: plugin.version,
         windows: {
             register: (id: string, component: ComponentType) => {
+                ownId(id);
+                checkFunction(component, 'windows.register()');
+
                 if (plugin.stopped) return;
 
-                const { windows } = usePluginParts.getState();
-
-                if (windows[ownId(id)]) {
-                    console.warn(`[plugins] ${plugin.id}: the window ${id} already exists`);
+                if (usePluginParts.getState().windows[id]) {
+                    console.warn(`[plugins] ${pluginId}: the window ${id} already exists`);
                     return;
                 }
 
-                usePluginParts.setState({ windows: { ...windows, [id]: { pluginId: plugin.id, component, isOpen: false } } });
-                plugin.cleanups.push(() =>
-                    usePluginParts.setState((state) => {
-                        const { [id]: removed, ...windows } = state.windows;
-
-                        return { windows };
-                    })
-                );
+                usePluginParts.setState((state) => ({ windows: { ...state.windows, [id]: { pluginId, component, isOpen: false } } }));
+                record(() => removeRecord('windows', id));
             },
             open: (id: string) => showWindow(id, () => true),
             close: (id: string) => showWindow(id, () => false),
-            toggle: (id: string) => showWindow(id, (current) => !current)
+            toggle: (id: string) => showWindow(id, (current) => !current),
+            isOpen: (id: string) => usePluginParts.getState().windows[ownId(id)]?.isOpen ?? false
+        },
+        dialogs: {
+            confirm: (options: ConfirmOptions) => openDialog('confirm', options, false),
+            alert: (options: AlertOptions) => openDialog<void>('alert', options, undefined),
+            prompt: (options: PromptOptions) => openDialog<string | null>('prompt', options, null)
         },
         toolbar: {
             add: (item: ToolbarItem): ToolbarItemHandle => {
                 checkToolbarItem(item);
 
                 const id = ownId(item.id);
-                const inert: ToolbarItemHandle = { setBadge: () => {}, remove: () => {} };
 
-                if (plugin.stopped) return inert;
+                if (plugin.stopped) return { setBadge: () => {}, remove: () => {} };
 
                 if (usePluginParts.getState().toolbarItems[id]) {
-                    console.warn(`[plugins] ${plugin.id}: the toolbar button ${id} already exists`);
-                    return inert;
+                    console.warn(`[plugins] ${pluginId}: the toolbar button ${id} already exists`);
+                    return { setBadge: () => {}, remove: () => {} };
                 }
-
-                let isAdded = true;
-
-                const remove = () => {
-                    if (!isAdded) return;
-
-                    isAdded = false;
-                    usePluginParts.setState((state) => {
-                        const { [id]: removed, ...toolbarItems } = state.toolbarItems;
-
-                        return { toolbarItems };
-                    });
-                };
 
                 usePluginParts.setState((state) => ({
                     toolbarItems: {
                         ...state.toolbarItems,
-                        [id]: { id, pluginId: plugin.id, icon: item.icon, label: text(item.label), order: item.order ?? 0, badge: 0, onClick: item.onClick }
+                        [id]: { id, pluginId, icon: item.icon, label: text(item.label), order: item.order ?? 0, badge: 0, onClick: guard(plugin, 'click', item.onClick) }
                     }
                 }));
-                plugin.cleanups.push(remove);
+
+                const remove = record(() => removeRecord('toolbarItems', id));
 
                 return {
                     setBadge: (badge: number) => {
-                        if (!isAdded) return;
+                        const count = Math.max(0, Math.floor(Number(badge) || 0));
 
                         usePluginParts.setState((state) =>
-                            state.toolbarItems[id] ? { toolbarItems: { ...state.toolbarItems, [id]: { ...state.toolbarItems[id], badge } } } : state
+                            state.toolbarItems[id] ? { toolbarItems: { ...state.toolbarItems, [id]: { ...state.toolbarItems[id], badge: count } } } : state
                         );
                     },
                     remove
                 };
             }
         },
+        links: {
+            register: (link: string, handler: (link: string) => void): PluginHandle => {
+                if (typeof link !== 'string' || !link.startsWith(`${pluginId}/`) || link.endsWith('/'))
+                    throw new Error(`The link "${link}" must start with "${pluginId}/" and must not end with "/"`);
+
+                checkFunction(handler, 'links.register()');
+
+                if (plugin.stopped) return INERT_HANDLE;
+
+                if (links.has(link)) {
+                    console.warn(`[plugins] ${pluginId}: the link ${link} already has a handler`);
+                    return INERT_HANDLE;
+                }
+
+                if (!links.size) {
+                    AddLinkEventTracker(linkTracker);
+                    record(() => RemoveLinkEventTracker(linkTracker));
+                }
+
+                links.set(link, guard(plugin, 'link', handler));
+
+                return { remove: record(() => links.delete(link)) };
+            },
+            open: (link: string) => {
+                if (typeof link !== 'string') throw new TypeError('links.open() needs a text');
+
+                if (!plugin.stopped) CreateLinkEvent(link);
+            }
+        },
+        styles: {
+            add: (css: string): PluginHandle => {
+                if (typeof css !== 'string') throw new TypeError('styles.add() needs CSS text');
+
+                if (plugin.stopped) return INERT_HANDLE;
+
+                return { remove: record(addLayeredStyle(pluginId, `@layer volt-plugins {\n${css}\n}`)) };
+            },
+            load: (path: string): PluginHandle => {
+                const url = versionedUrl(folderFileUrl(path, plugin.baseUrl, 'styles.load()'), plugin.version);
+
+                if (plugin.stopped) return INERT_HANDLE;
+
+                return { remove: record(addLayeredStyle(pluginId, `@import ${JSON.stringify(url)} layer(volt-plugins);`)) };
+            }
+        },
+        storage: {
+            get: <T>(key: string, fallback: T): T => {
+                const name = storageKey(key);
+
+                try {
+                    const stored = localStorage.getItem(name);
+
+                    return stored === null ? fallback : JSON.parse(stored);
+                } catch {
+                    return fallback;
+                }
+            },
+            set: (key: string, value: unknown) => {
+                const name = storageKey(key);
+                const stored = JSON.stringify(value);
+
+                if (stored === undefined) throw new TypeError('storage.set() needs a value that JSON can save');
+
+                if (plugin.stopped) return false;
+
+                try {
+                    const used = storedKeys()
+                        .filter((other) => other !== name)
+                        .reduce((total, other) => total + other.length + (localStorage.getItem(other)?.length ?? 0), 0);
+
+                    if (used + name.length + stored.length > STORAGE_LIMIT_BYTES) {
+                        addPluginProblem(pluginId, 'storage', new Error(`storage.set("${key}") is over the limit of ${STORAGE_LIMIT_BYTES} bytes`), false);
+                        return false;
+                    }
+
+                    localStorage.setItem(name, stored);
+                    return true;
+                } catch {
+                    return false;
+                }
+            },
+            remove: (key: string) => {
+                const name = storageKey(key);
+
+                try {
+                    if (!plugin.stopped) localStorage.removeItem(name);
+                } catch {}
+            },
+            keys: () => storedKeys().map((key) => key.slice(`volt.plugin.${pluginId}.`.length))
+        },
+        timers: {
+            every: (ms: number, callback: () => void): PluginTimer => {
+                checkDelay(ms, 'timers.every()');
+                checkFunction(callback, 'timers.every()');
+
+                if (plugin.stopped) return INERT_TIMER;
+
+                const timer = window.setInterval(guard(plugin, 'timer', callback), ms);
+
+                return { cancel: record(() => window.clearInterval(timer)) };
+            },
+            after: (ms: number, callback: () => void): PluginTimer => {
+                checkDelay(ms, 'timers.after()');
+                checkFunction(callback, 'timers.after()');
+
+                if (plugin.stopped) return INERT_TIMER;
+
+                const run = guard(plugin, 'timer', callback);
+                const timer = window.setTimeout(() => {
+                    cancel();
+                    run();
+                }, ms);
+                const cancel = record(() => window.clearTimeout(timer));
+
+                return { cancel };
+            }
+        },
         text,
-        asset: (path: string) => folderFileUrl(path, plugin.baseUrl, 'volt.asset()'),
+        asset: (path: string) => versionedUrl(folderFileUrl(path, plugin.baseUrl, 'volt.asset()'), plugin.version),
         store: <T>(initial: T): PluginStore<T> => {
             const store = createStore<T>(() => initial);
 

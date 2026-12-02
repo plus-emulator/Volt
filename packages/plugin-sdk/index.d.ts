@@ -1,27 +1,72 @@
 import type { ComponentType, CSSProperties, FC, ReactNode } from 'react';
 
-/** The stable plugin API. Version 1.0. */
+/** The stable plugin API. Version 1.0. Everything a plugin adds through it is removed when the plugin stops. */
 export interface VoltPluginApi {
-    /** The plugin id. Every id the plugin gives starts with it and a dot. */
+    /** The plugin id. Every id the plugin gives starts with it and a dot, every link with it and a slash. */
     readonly id: string;
+    /** The version from `plugin.json`. */
+    readonly version: string;
     readonly windows: PluginWindows;
+    readonly dialogs: PluginDialogs;
     readonly toolbar: PluginToolbar;
-    /** A text of the hotel or of the plugin. `%name%` in the text is replaced by `values.name`. */
+    readonly links: PluginLinks;
+    readonly styles: PluginStyles;
+    readonly storage: PluginStorage;
+    readonly timers: PluginTimers;
+    /** A text of the hotel or of the plugin. `%name%` in the text is replaced by `values.name`. The hotel texts win. */
     text(key: string, values?: Record<string, string | number>): string;
-    /** The address of a file in the plugin folder. */
+    /** The address of a file in the plugin folder, for example `volt.asset('img/icon.png')`. */
     asset(path: string): string;
     /** A value that plugin windows can read with `use()` and draw again when it changes. */
     store<T>(initial: T): PluginStore<T>;
 }
 
 export interface PluginWindows {
+    /** The component draws the window. Use `Window` as its outer part. */
     register(id: string, component: ComponentType): void;
     open(id: string): void;
     close(id: string): void;
     toggle(id: string): void;
+    isOpen(id: string): boolean;
+}
+
+export interface ConfirmOptions {
+    message: string;
+    title?: string;
+    confirmText?: string;
+    cancelText?: string;
+    /** Draws the dialog in red, for an action that cannot be undone. */
+    danger?: boolean;
+}
+
+export interface AlertOptions {
+    message: string;
+    title?: string;
+}
+
+export interface PromptOptions {
+    message: string;
+    title?: string;
+    /** The text in the field when the dialog opens. */
+    value?: string;
+    /** At most 1000. */
+    maxLength?: number;
+    confirmText?: string;
+    cancelText?: string;
+}
+
+/** Dialogs in the look of Volt. All texts are plain text. */
+export interface PluginDialogs {
+    /** True when the player confirms, false when the player cancels. */
+    confirm(options: ConfirmOptions): Promise<boolean>;
+    /** Done when the player closes the notice. */
+    alert(options: AlertOptions): Promise<void>;
+    /** The text the player typed, or null when the player cancels. */
+    prompt(options: PromptOptions): Promise<string | null>;
 }
 
 export interface PluginToolbar {
+    /** On a touch device the button is in the menu of the own avatar. */
     add(item: ToolbarItem): ToolbarItemHandle;
 }
 
@@ -42,12 +87,56 @@ export interface ToolbarItemHandle {
     remove(): void;
 }
 
+export interface PluginHandle {
+    remove(): void;
+}
+
+export interface PluginLinks {
+    /**
+     * Calls `handler` for the link and for every longer link below it: `battlepass/open` also gets `battlepass/open/3`.
+     * The link starts with the plugin id and a slash.
+     */
+    register(link: string, handler: (link: string) => void): PluginHandle;
+    /** Opens any Volt link, for example `navigator/toggle` or a link of another plugin. */
+    open(link: string): void;
+}
+
+/** CSS of the plugin. It goes into the `volt-plugins` layer: it wins over Volt CSS, and theme CSS wins over it. */
+export interface PluginStyles {
+    add(css: string): PluginHandle;
+    /** Loads a CSS file from the plugin folder. */
+    load(path: string): PluginHandle;
+}
+
+/** Values saved in the browser of the player, separate for each plugin. At most 256 KB for each plugin. */
+export interface PluginStorage {
+    get<T>(key: string, fallback: T): T;
+    /** False when the browser blocks storage or the plugin is over its limit. */
+    set(key: string, value: unknown): boolean;
+    remove(key: string): void;
+    keys(): string[];
+}
+
+export interface PluginTimer {
+    cancel(): void;
+}
+
+/** Timers that Volt stops when the plugin stops. */
+export interface PluginTimers {
+    every(ms: number, callback: () => void): PluginTimer;
+    after(ms: number, callback: () => void): PluginTimer;
+}
+
 export interface PluginStore<T> {
     use(): T;
     get(): T;
     set(value: T | ((previous: T) => T)): void;
 }
 
+/**
+ * Errors in the handlers that a plugin gives to Volt are caught. After 3 errors in one session Volt stops the plugin
+ * and removes everything it added.
+ */
 export interface VoltPlugin {
     activate(volt: VoltPluginApi): void | Promise<void>;
     /** Only for things the plugin made outside the API. Volt removes everything it added through the API. */
@@ -66,11 +155,58 @@ export interface WindowProps {
 export interface ButtonProps {
     onClick?(): void;
     disabled?: boolean;
+    variant?: 'primary' | 'secondary' | 'danger';
     children?: ReactNode;
 }
 
 export interface TextProps {
     bold?: boolean;
+    small?: boolean;
+    center?: boolean;
+    variant?: 'normal' | 'gray' | 'danger' | 'success';
+    children?: ReactNode;
+}
+
+export interface TabItem {
+    id: string;
+    label: string;
+    /** A number on the tab. 0 hides it. */
+    count?: number;
+}
+
+export interface TabsProps {
+    tabs: TabItem[];
+    active: string;
+    onChange(id: string): void;
+}
+
+export interface InputProps {
+    value: string;
+    onChange(value: string): void;
+    placeholder?: string;
+    maxLength?: number;
+    type?: 'text' | 'number';
+    disabled?: boolean;
+}
+
+export interface CheckboxProps {
+    checked: boolean;
+    onChange(checked: boolean): void;
+    label?: string;
+    disabled?: boolean;
+}
+
+export interface FlexProps {
+    column?: boolean;
+    gap?: 0 | 1 | 2 | 3;
+    center?: boolean;
+    wrap?: boolean;
+    children?: ReactNode;
+}
+
+export interface ScrollAreaProps {
+    height?: number;
+    maxHeight?: number;
     children?: ReactNode;
 }
 
@@ -80,10 +216,20 @@ export interface ProgressBarProps {
     text?: string;
 }
 
+/** The frame of a Volt window, with a title and a close button. It can be dragged and remembers its position. */
 export declare const Window: FC<WindowProps>;
 export declare const Button: FC<ButtonProps>;
+/** Text is always plain text, never HTML. */
 export declare const Text: FC<TextProps>;
+export declare const Tabs: FC<TabsProps>;
+/** A text field. */
+export declare const Input: FC<InputProps>;
+export declare const Checkbox: FC<CheckboxProps>;
+export declare const Flex: FC<FlexProps>;
+export declare const Column: FC<Omit<FlexProps, 'column'>>;
+export declare const ScrollArea: FC<ScrollAreaProps>;
 export declare const ProgressBar: FC<ProgressBarProps>;
+export declare const LoadingSpinner: FC<{}>;
 
 /** The parts of the Volt interface that a theme can replace, with the props Volt gives each one. */
 export interface PartProps {

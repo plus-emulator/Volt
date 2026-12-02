@@ -10,7 +10,7 @@ import { LayoutAvatarImageView, LayoutItemCountView } from '../../common';
 import { useAchievements, useBuildHeight, useDailyTasks, useFriends, useHasPermission, useInventoryUnseenTracker, useMessenger, useVoltEvent, useOpenIssueCount, useRewardTracks, useSessionInfo, useWiredTools } from '../../hooks';
 import { useGroupForumUnreadStore } from '../../state/groupForumUnreadStore';
 import { usePerkAllowed } from '../../state/perkAllowancesStore';
-import { runPluginHandler, usePluginToolbarItems } from '../../plugins/PluginViews';
+import { usePluginToolbarItems } from '../../plugins/PluginViews';
 import { PlaceView } from '../../shell/namedPlaces';
 import { AIR_RAISED_CHAT_BOTTOM } from './bottomDockLayout';
 import { ToolbarItemView } from './ToolbarItemView';
@@ -364,7 +364,7 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = props =>
                                 src={item.icon}
                                 alt={item.label}
                                 className="tb-icon absolute left-[4px] top-[1px] h-[37px] w-[37px] object-contain"
-                                onClick={() => runPluginHandler(item.pluginId, item.onClick)}
+                                onClick={() => item.onClick()}
                             />
                             <ToolbarUnseenCountView count={item.badge} />
                         </motion.div>

@@ -1,79 +1,35 @@
-import { createContext, FC, Suspense, useContext, useEffect, useMemo } from 'react';
+import { FC, KeyboardEvent, Suspense, useEffect, useMemo, useState } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
-import type { ButtonProps, ProgressBarProps, TextProps, WindowProps } from '../../packages/plugin-sdk';
 import { localizeWithFallback } from '../api';
-import { Button, LayoutLoadingSpinnerView, LayoutProgressBar, Text, VoltCardContentView, VoltCardHeaderView, VoltCardView } from '../common';
-import { Place } from '../shell/namedPlaces';
-import { markHotelReady, PluginWindow, setPluginWindowOpen, sortToolbarItems, usePluginParts } from './pluginParts';
+import { NativeConfirmView } from '../components/notification-center/views/native/NativeConfirmView';
+import { NativeSimpleAlertView } from '../components/notification-center/views/native/NativeSimpleAlertView';
+import { markHotelReady, PluginDialog, PluginWindow, setPluginWindowOpen, sortToolbarItems, usePluginParts } from './pluginParts';
+import { getPlugin, reportPluginError } from './pluginRuntime';
+import { PluginScopeContext, publicParts } from './publicParts';
 
-interface PluginScope {
-    pluginId: string;
-    windowId: string;
-    close: () => void;
-}
-
-const PluginScopeContext = createContext<PluginScope>({ pluginId: '', windowId: '', close: () => {} });
-
-/** A plugin handler that throws or rejects must not break the Volt part that calls it. */
-export const runPluginHandler = (pluginId: string, handler: (() => unknown) | undefined) => {
-    const fail = (error: unknown) => console.error(`[plugins] ${pluginId}: a click handler failed`, error);
-
-    try {
-        const result = handler?.();
-
-        if (result instanceof Promise) result.catch(fail);
-    } catch (error) {
-        fail(error);
-    }
-};
-
-const PluginWindowFrame: FC<WindowProps> = ({ title, width, height, children }) => {
-    const { pluginId, windowId, close } = useContext(PluginScopeContext);
-
-    return (
-        <VoltCardView uniqueKey={windowId} isResizable={false} style={{ width, height }} data-volt-plugin={pluginId}>
-            <VoltCardHeaderView headerText={title} onCloseClick={close} />
-            <VoltCardContentView gap={2}>{children}</VoltCardContentView>
-        </VoltCardView>
-    );
-};
-
-const PluginButton: FC<ButtonProps> = ({ onClick, disabled, children }) => {
-    const { pluginId } = useContext(PluginScopeContext);
-
-    return (
-        <Button disabled={disabled} onClick={() => runPluginHandler(pluginId, onClick)}>
-            {children}
-        </Button>
-    );
-};
-
-const PluginText: FC<TextProps> = ({ bold, children }) => <Text bold={bold}>{children}</Text>;
-
-const PluginProgressBar: FC<ProgressBarProps> = ({ value, max = 100, text }) => <LayoutProgressBar progress={value} maxProgress={max} text={text} />;
-
-/** The public interface parts of the stable API. */
-export const publicParts = { Window: PluginWindowFrame, Button: PluginButton, Text: PluginText, ProgressBar: PluginProgressBar, Place };
+const { Window, Text, LoadingSpinner } = publicParts;
 
 const PluginWindowView: FC<{ windowId: string; window: PluginWindow }> = ({ windowId, window }) => {
     const { pluginId, component: Component } = window;
-    const scope = useMemo(() => ({ pluginId, windowId, close: () => setPluginWindowOpen(windowId, () => false) }), [pluginId, windowId]);
+    const scope = useMemo(() => ({ plugin: getPlugin(pluginId) ?? null, windowId, close: () => setPluginWindowOpen(windowId, () => false) }), [pluginId, windowId]);
 
     return (
         <PluginScopeContext value={scope}>
             <ErrorBoundary
                 fallback={
-                    <PluginWindowFrame title={pluginId}>
-                        <PluginText>{localizeWithFallback('plugins.window.failed', 'This window stopped after an error.')}</PluginText>
-                    </PluginWindowFrame>
+                    <Window title={pluginId}>
+                        <Text>{localizeWithFallback('plugins.window.failed', 'This window stopped after an error.')}</Text>
+                    </Window>
                 }
-                onError={(error) => console.error(`[plugins] ${pluginId}: the window ${windowId} failed to draw`, error)}
+                onError={(error) => {
+                    if (scope.plugin) reportPluginError(scope.plugin, `the window ${windowId}`, error);
+                }}
             >
                 <Suspense
                     fallback={
-                        <PluginWindowFrame title={pluginId}>
-                            <LayoutLoadingSpinnerView />
-                        </PluginWindowFrame>
+                        <Window title={pluginId}>
+                            <LoadingSpinner />
+                        </Window>
                     }
                 >
                     <Component />
@@ -83,13 +39,64 @@ const PluginWindowView: FC<{ windowId: string; window: PluginWindow }> = ({ wind
     );
 };
 
-/** Draws the open plugin windows. Plugins start once this view is on screen. */
+/** A message from a plugin is plain text, never HTML. */
+const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`);
+
+const PromptField: FC<{ dialog: PluginDialog; value: string; onChange: (value: string) => void }> = ({ dialog, value, onChange }) => {
+    const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+        if (event.key === 'Enter') dialog.answer(value);
+        else if (event.key === 'Escape') dialog.answer(null);
+    };
+
+    return (
+        <input
+            autoFocus
+            className="form-control form-control-sm mt-2 w-full"
+            maxLength={dialog.maxLength}
+            type="text"
+            value={value}
+            onChange={(event) => onChange(event.target.value)}
+            onKeyDown={onKeyDown}
+        />
+    );
+};
+
+const PluginDialogView: FC<{ dialog: PluginDialog }> = ({ dialog }) => {
+    const [value, setValue] = useState(dialog.value);
+
+    if (dialog.kind === 'alert')
+        return <NativeSimpleAlertView caption={dialog.title} message={escapeHtml(dialog.message)} onClose={() => dialog.answer(null)} />;
+
+    return (
+        <NativeConfirmView
+            cancelText={dialog.cancelText}
+            confirmText={dialog.confirmText}
+            danger={dialog.danger}
+            message={dialog.message}
+            title={dialog.title}
+            onCancel={() => dialog.answer(dialog.kind === 'confirm' ? false : null)}
+            onConfirm={() => dialog.answer(dialog.kind === 'confirm' ? true : value)}
+        >
+            {dialog.kind === 'prompt' && <PromptField dialog={dialog} value={value} onChange={setValue} />}
+        </NativeConfirmView>
+    );
+};
+
+/** Draws the open plugin windows and dialogs. Plugins start once this view is on screen. */
 export const PluginWindowsView: FC<{}> = () => {
     const windows = usePluginParts((state) => state.windows);
+    const dialogs = usePluginParts((state) => state.dialogs);
 
     useEffect(() => markHotelReady(), []);
 
-    return <>{Object.entries(windows).map(([windowId, window]) => window.isOpen && <PluginWindowView key={windowId} windowId={windowId} window={window} />)}</>;
+    return (
+        <>
+            {Object.entries(windows).map(([windowId, window]) => window.isOpen && <PluginWindowView key={windowId} windowId={windowId} window={window} />)}
+            {dialogs.map((dialog) => (
+                <PluginDialogView key={dialog.key} dialog={dialog} />
+            ))}
+        </>
+    );
 };
 
 export const usePluginToolbarItems = () => {

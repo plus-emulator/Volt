@@ -1,4 +1,4 @@
-import { FC, useLayoutEffect, useRef, useState } from 'react';
+import { FC, ReactNode, useLayoutEffect, useRef, useState } from 'react';
 import { DraggableWindow } from '../../../../common';
 import { NativeText } from '../../../../common/native-text/NativeText';
 import { WiredMenuLabel } from '../../../../common/native-text/WiredMenuLabel';
@@ -13,11 +13,13 @@ export interface NativeConfirmViewProps {
     onConfirm: () => void;
     onCancel: () => void;
     danger?: boolean;
+    /** Drawn below the message, for example the text field of a question. */
+    children?: ReactNode;
 }
 
 // habbo_window_confirm_xml (HabboWindowManagerCom): 300x165 frame, text at (16,14) 253x72, underlined cancel link at (20,102) and
 // a thick OK button at (196,98). The header close button answers as cancel. Not modal; opened centred.
-export const NativeConfirmView: FC<NativeConfirmViewProps> = ({ title, message, confirmText, cancelText, onConfirm, onCancel, danger = false }) => {
+export const NativeConfirmView: FC<NativeConfirmViewProps> = ({ title, message, confirmText, cancelText, onConfirm, onCancel, danger = false, children = null }) => {
     const frameRef = useRef<HTMLElement>(null);
     const [growth, setGrowth] = useState(0);
 
@@ -36,6 +38,7 @@ export const NativeConfirmView: FC<NativeConfirmViewProps> = ({ title, message, 
                 <div className="volt-native-confirm-body">
                     <div className="volt-native-confirm-text">
                         <NativeText nativeResolution transparent background={0xe9e9e1} maxWidth={253} text={message} textStyle="u_regular" />
+                        {children}
                     </div>
                     <button className="volt-native-link volt-native-confirm-cancel" type="button" onClick={onCancel}>
                         <NativeText nativeResolution transparent background={0xe9e9e1} overrides={{ underline: true }} text={cancelText} textStyle="u_regular" />

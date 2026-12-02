@@ -4,6 +4,7 @@ import type { PartId, PartProps } from '../../packages/plugin-sdk';
 import { localizeWithFallback } from '../api';
 import { NavigatorView } from '../components/navigator/NavigatorView';
 import { ToolbarView } from '../components/toolbar/ToolbarView';
+import { addThemeProblem, usePluginStatus } from '../plugins/pluginStatus';
 import { createVoltStore } from '../state/createVoltStore';
 
 /** The parts of the interface that a theme can replace. The ids are part of the contract. */
@@ -37,8 +38,16 @@ export const InterfacePart = <Id extends PartId>({ id, ...props }: InterfacePart
 
     if (!Replacement) return voltPart;
 
+    const onThemePartError = (error: Error) => {
+        console.error(`[theme] ${id}: the theme part failed to draw, so Volt draws its own part`, error);
+
+        const theme = usePluginStatus.getState().theme;
+
+        if (theme) addThemeProblem(theme.id, id, error);
+    };
+
     return (
-        <ErrorBoundary fallback={voltPart} onError={(error) => console.error(`[theme] ${id}: the theme part failed to draw, so Volt draws its own part`, error)}>
+        <ErrorBoundary fallback={voltPart} onError={onThemePartError}>
             <Suspense fallback={null}>
                 <Replacement {...props} />
             </Suspense>

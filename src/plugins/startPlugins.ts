@@ -1,9 +1,11 @@
 import { GetConfiguration } from '@volt/renderer';
 import type { VoltPlugin } from '../../packages/plugin-sdk';
-import { createPluginApi, PluginInstance } from './createPluginApi';
+import { createPluginApi } from './createPluginApi';
 import { FreezeCheck, openFreezeCheck } from './freezeCheck';
 import {
+    addLayeredStyle,
     afterNextFrame,
+    clearSafeStartMark,
     fetchJson,
     folderFileUrl,
     ID_PATTERN,
@@ -12,10 +14,13 @@ import {
     RESERVED_IDS,
     styleFileUrls,
     timeLimit,
+    versionedUrl,
     withTimeLimit
 } from './loading';
-import { publicParts } from './PluginViews';
 import { hotelReady } from './pluginParts';
+import { createPluginInstance, stopPlugin } from './pluginRuntime';
+import { addPluginProblem, setPluginStatus } from './pluginStatus';
+import { publicParts } from './publicParts';
 import { shareModules } from './shareModules';
 
 const API_VERSION = { major: 1, minor: 0 };
@@ -25,6 +30,7 @@ const FRAME_TIME_LIMIT_MS = 1_000;
 
 interface PluginManifest {
     id: string;
+    name?: string;
     version?: string;
     api: string;
     entry: string;
@@ -34,10 +40,13 @@ interface PluginManifest {
 
 interface LoadedPlugin {
     manifest: PluginManifest;
+    version: string;
     baseUrl: string;
     entryUrl: string;
     styleUrls: string[];
     texts: Record<string, string>;
+    /** Time for the manifest and the texts. Waiting for the hotel view does not count. */
+    loadMs: number;
 }
 
 const readEnabledIds = (): string[] => {
@@ -63,25 +72,30 @@ const isTextTable = (value: unknown): value is Record<string, string> =>
     typeof value === 'object' && value !== null && !Array.isArray(value) && Object.values(value).every((text) => typeof text === 'string');
 
 const loadPlugin = async (id: string, deployBaseUrl: string): Promise<LoadedPlugin> => {
+    const startedAt = performance.now();
     const baseUrl = new URL(`plugins/${id}/`, deployBaseUrl).href;
     const signal = AbortSignal.timeout(LOAD_TIME_LIMIT_MS);
     const manifest: PluginManifest = await fetchJson(new URL('plugin.json', baseUrl).href, signal);
 
     if (manifest?.id !== id) throw new Error(`plugin.json has the id "${manifest?.id}"`);
 
-    const entryUrl = folderFileUrl(manifest.entry, baseUrl, 'the entry file');
-    const styleUrls = styleFileUrls(manifest.styles, baseUrl);
-    const version = /^(\d+)\.(\d+)$/.exec(String(manifest.api));
+    const version = typeof manifest.version === 'string' ? manifest.version : '';
 
-    if (!version || Number(version[1]) !== API_VERSION.major || Number(version[2]) > API_VERSION.minor)
+    setPluginStatus(id, { name: typeof manifest.name === 'string' ? manifest.name : undefined, version: version || undefined });
+
+    const entryUrl = folderFileUrl(manifest.entry, baseUrl, 'the entry file');
+    const styleUrls = styleFileUrls(manifest.styles, baseUrl).map((url) => versionedUrl(url, version));
+    const api = /^(\d+)\.(\d+)$/.exec(String(manifest.api));
+
+    if (!api || Number(api[1]) !== API_VERSION.major || Number(api[2]) > API_VERSION.minor)
         throw new Error(`it needs plugin API ${manifest.api}, and Volt has ${API_VERSION.major}.${API_VERSION.minor}`);
 
     const textsFile = manifest.texts?.en;
-    const texts = textsFile === undefined ? {} : await fetchJson(folderFileUrl(textsFile, baseUrl, 'the texts file'), signal);
+    const texts = textsFile === undefined ? {} : await fetchJson(versionedUrl(folderFileUrl(textsFile, baseUrl, 'the texts file'), version), signal);
 
     if (!isTextTable(texts)) throw new Error(`the texts file ${textsFile} must be an object of strings`);
 
-    return { manifest, baseUrl, entryUrl, styleUrls, texts };
+    return { manifest, version, baseUrl, entryUrl, styleUrls, texts, loadMs: performance.now() - startedAt };
 };
 
 const preloadModule = (url: string) => {
@@ -92,43 +106,41 @@ const preloadModule = (url: string) => {
     document.head.appendChild(link);
 };
 
+/** A CSS file that does not load is reported. The plugin still runs. */
+const checkStyleFiles = (pluginId: string, urls: string[]) =>
+    urls.forEach((url) =>
+        fetch(url, { signal: AbortSignal.timeout(LOAD_TIME_LIMIT_MS) })
+            .then((response) => {
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            })
+            .catch((error) => {
+                console.error(`[plugins] ${pluginId}: the CSS file ${url} did not load`, error);
+                addPluginProblem(pluginId, 'file', new Error(`${url}: ${error?.message ?? error}`), false);
+            })
+    );
+
 /** Plugin CSS goes into the `volt-plugins` layer, so it wins over Volt CSS and theme CSS wins over it. */
-const addPluginStyles = (pluginId: string, urls: string[]) => {
-    if (!urls.length) return () => {};
+const addPluginStyles = (pluginId: string, urls: string[]) =>
+    urls.length ? addLayeredStyle(pluginId, urls.map((url) => `@import ${JSON.stringify(url)} layer(volt-plugins);`).join('\n')) : () => {};
 
-    const style = document.createElement('style');
+const entrySize = (url: string) => {
+    const timing = performance.getEntriesByName(url).at(-1) as PerformanceResourceTiming | undefined;
 
-    style.dataset.voltPlugin = pluginId;
-    style.textContent = urls.map((url) => `@import ${JSON.stringify(url)} layer(volt-plugins);`).join('\n');
-    document.head.appendChild(style);
-
-    return () => style.remove();
+    return timing?.decodedBodySize || undefined;
 };
 
-const runPlugin = async ({ manifest, baseUrl, entryUrl, styleUrls, texts }: LoadedPlugin, alone: boolean, freezeCheck: FreezeCheck) => {
-    const plugin: PluginInstance = { id: manifest.id, baseUrl, texts, cleanups: [], stopped: false };
-    let definition: VoltPlugin | undefined;
-
-    const stop = (reason: string, error: unknown) => {
-        if (plugin.stopped) return;
-
-        console.error(`[plugins] ${plugin.id} stopped: ${reason}`, error);
-        plugin.stopped = true;
-
-        try {
-            definition?.deactivate?.();
-        } catch (deactivateError) {
-            console.error(`[plugins] ${plugin.id}: deactivate() failed`, deactivateError);
-        }
-
-        plugin.cleanups
-            .splice(0)
-            .reverse()
-            .forEach((cleanup) => cleanup());
-    };
+const runPlugin = async ({ manifest, version, baseUrl, entryUrl, styleUrls, texts, loadMs }: LoadedPlugin, alone: boolean, freezeCheck: FreezeCheck) => {
+    const startedAt = performance.now();
+    const plugin = createPluginInstance(manifest.id, baseUrl, version, texts);
 
     freezeCheck.setMark(plugin.id, { entry: manifest.entry, alone });
     plugin.cleanups.push(addPluginStyles(plugin.id, styleUrls));
+    checkStyleFiles(plugin.id, styleUrls);
+
+    const fail = (error: unknown) => {
+        addPluginProblem(plugin.id, 'start', error);
+        stopPlugin(plugin, 'it failed to start', error);
+    };
 
     try {
         const module = await withTimeLimit(
@@ -136,21 +148,28 @@ const runPlugin = async ({ manifest, baseUrl, entryUrl, styleUrls, texts }: Load
             LOAD_TIME_LIMIT_MS,
             `the entry file did not load in ${LOAD_TIME_LIMIT_MS / 1000} seconds`
         );
-
-        definition = module.default;
+        const definition: VoltPlugin = module.default;
 
         if (typeof definition?.activate !== 'function') throw new Error('the entry file has no default export with activate()');
 
+        if (typeof definition.deactivate === 'function') plugin.deactivate = () => definition.deactivate();
+
         const activation = Promise.resolve().then(() => definition.activate(createPluginApi(plugin)));
+
+        setPluginStatus(plugin.id, { sizeBytes: entrySize(entryUrl) });
 
         if ((await Promise.race([activation, timeLimit(ACTIVATE_TIME_LIMIT_MS)])) === 'timeout') {
             console.warn(`[plugins] ${plugin.id}: activate() is not done after ${ACTIVATE_TIME_LIMIT_MS / 1000} seconds`);
-            activation.catch((error) => stop('activate() failed', error));
-        } else if (!plugin.stopped) {
-            console.info(`[plugins] ${plugin.id} ${manifest.version ?? ''} started`);
+            addPluginProblem(plugin.id, 'start', new Error(`activate() is not done after ${ACTIVATE_TIME_LIMIT_MS / 1000} seconds`), false);
+            activation.catch(fail);
+        }
+
+        if (!plugin.stopped) {
+            setPluginStatus(plugin.id, { state: 'running', loadMs: loadMs + performance.now() - startedAt });
+            console.info(`[plugins] ${plugin.id} ${version} started`);
         }
     } catch (error) {
-        stop('it failed to start', error);
+        fail(error);
     }
 
     await Promise.race([afterNextFrame(), timeLimit(FRAME_TIME_LIMIT_MS)]);
@@ -159,14 +178,18 @@ const runPlugin = async ({ manifest, baseUrl, entryUrl, styleUrls, texts }: Load
 
 /** Loads the plugins named in the config. Nothing in the start of Volt waits for this. */
 export const startPlugins = async (deployBaseUrl: string) => {
+    const ids = readEnabledIds();
+
     if (isSafeMode()) {
         console.info('[plugins] safe mode: Volt starts without plugins');
+        ids.forEach((id) => setPluginStatus(id, { state: 'safe' }));
+        hotelReady.then(clearSafeStartMark);
         return;
     }
 
-    const ids = readEnabledIds();
-
     if (!ids.length) return;
+
+    ids.forEach((id) => setPluginStatus(id, { state: 'loading' }));
 
     const freezeCheck = await openFreezeCheck();
     const ready = Promise.all([shareModules(publicParts), hotelReady]);
@@ -176,6 +199,8 @@ export const startPlugins = async (deployBaseUrl: string) => {
         ids.map(async (id) => {
             const plugin = await loadPlugin(id, deployBaseUrl).catch((error) => {
                 console.error(`[plugins] ${id} skipped: ${error?.message ?? error}`);
+                addPluginProblem(id, 'load', error);
+                setPluginStatus(id, { state: 'failed' });
                 return null;
             });
 
@@ -184,7 +209,11 @@ export const startPlugins = async (deployBaseUrl: string) => {
             const state = freezeCheck.classify(id, plugin.manifest.entry);
 
             if (state === 'off') {
-                console.error(`[plugins] ${id} is off on this device: the page froze or crashed twice while it started. A new version of it starts again.`);
+                const reason = 'the page froze or crashed twice while it started. A new version of it starts again.';
+
+                console.error(`[plugins] ${id} is off on this device: ${reason}`);
+                addPluginProblem(id, 'start', new Error(`Off on this device: ${reason}`));
+                setPluginStatus(id, { state: 'off' });
                 return;
             }
 
@@ -200,3 +229,4 @@ export const startPlugins = async (deployBaseUrl: string) => {
 
     for (const plugin of suspects) await runPlugin(plugin, true, freezeCheck);
 };
+

@@ -3,8 +3,44 @@ export const ID_PATTERN = /^[a-z][a-z0-9]{2,23}$/;
 export const RESERVED_IDS = ['core', 'volt'];
 export const LOAD_TIME_LIMIT_MS = 10_000;
 
-/** `?safe=1` starts Volt without plugins and with the standard look. */
-export const isSafeMode = () => new URLSearchParams(window.location.search).get('safe') === '1';
+const SAFE_START_KEY = 'volt.plugins.safeStart';
+/** A start without plugins that the player asked for counts for this long, so it survives the way back through the hotel website. */
+const SAFE_START_MS = 30 * 60 * 1000;
+
+const readSafeMode = () => {
+    if (new URLSearchParams(window.location.search).get('safe') === '1') return true;
+
+    try {
+        const requestedAt = Number(localStorage.getItem(SAFE_START_KEY));
+
+        return Number.isFinite(requestedAt) && Date.now() - requestedAt < SAFE_START_MS;
+    } catch {
+        return false;
+    }
+};
+
+let safeMode: boolean | undefined;
+
+/** `?safe=1`, or the button "start without plugins", starts Volt without plugins and with the standard look. */
+export const isSafeMode = () => (safeMode ??= readSafeMode());
+
+/** Loads the page again without plugins and theme. The mark stays until a start without plugins reaches the hotel. */
+export const startWithoutPlugins = () => {
+    try {
+        localStorage.setItem(SAFE_START_KEY, String(Date.now()));
+    } catch {}
+
+    const url = new URL(window.location.href);
+
+    url.searchParams.set('safe', '1');
+    window.location.assign(url.href);
+};
+
+export const clearSafeStartMark = () => {
+    try {
+        localStorage.removeItem(SAFE_START_KEY);
+    } catch {}
+};
 
 export const fetchJson = async (url: string, signal: AbortSignal) => {
     try {
@@ -53,3 +89,25 @@ export const withTimeLimit = <T>(promise: Promise<T>, ms: number, message: strin
 
         promise.then(resolve, reject).finally(() => clearTimeout(timer));
     });
+
+/** Adds the version of the manifest to a file address, so a web server that keeps files too long still sends a new version. */
+export const versionedUrl = (url: string, version: string) => {
+    if (!version) return url;
+
+    const versioned = new URL(url);
+
+    versioned.searchParams.set('v', version);
+
+    return versioned.href;
+};
+
+/** Adds a style element for a plugin and returns the function that removes it. */
+export const addLayeredStyle = (pluginId: string, css: string) => {
+    const style = document.createElement('style');
+
+    style.dataset.voltPlugin = pluginId;
+    style.textContent = css;
+    document.head.appendChild(style);
+
+    return () => style.remove();
+};

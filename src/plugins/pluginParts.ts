@@ -14,16 +14,33 @@ export interface PluginToolbarItem {
     label: string;
     order: number;
     badge: number;
+    /** Guarded: it never throws. */
     onClick: () => void;
+}
+
+export interface PluginDialog {
+    key: number;
+    pluginId: string;
+    kind: 'confirm' | 'alert' | 'prompt';
+    title: string;
+    message: string;
+    confirmText: string;
+    cancelText: string;
+    danger: boolean;
+    value: string;
+    maxLength: number;
+    /** The value of the prompt, true or false for a confirm, null for cancel. */
+    answer: (value: string | boolean | null) => void;
 }
 
 interface PluginPartsState {
     windows: Readonly<Record<string, PluginWindow>>;
     toolbarItems: Readonly<Record<string, PluginToolbarItem>>;
+    dialogs: readonly PluginDialog[];
 }
 
-/** The windows and toolbar buttons that plugins added. Volt draws them. */
-export const usePluginParts = createVoltStore<PluginPartsState>()(() => ({ windows: {}, toolbarItems: {} }));
+/** The windows, toolbar buttons and dialogs that plugins added. Volt draws them. */
+export const usePluginParts = createVoltStore<PluginPartsState>()(() => ({ windows: {}, toolbarItems: {}, dialogs: [] }));
 
 export const setPluginWindowOpen = (id: string, nextIsOpen: (isOpen: boolean) => boolean) =>
     usePluginParts.setState((state) => {
@@ -33,6 +50,13 @@ export const setPluginWindowOpen = (id: string, nextIsOpen: (isOpen: boolean) =>
         if (!window || window.isOpen === isOpen) return state;
 
         return { windows: { ...state.windows, [id]: { ...window, isOpen } } };
+    });
+
+export const removeRecord = <Key extends 'windows' | 'toolbarItems'>(key: Key, id: string) =>
+    usePluginParts.setState((state) => {
+        const { [id]: removed, ...rest } = state[key];
+
+        return { [key]: rest } as Pick<PluginPartsState, Key>;
     });
 
 export const sortToolbarItems = (items: Readonly<Record<string, PluginToolbarItem>>) =>

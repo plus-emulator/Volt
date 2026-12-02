@@ -4,9 +4,10 @@ import { version as CONTRACT_VERSION } from '../../packages/plugin-sdk/contract/
 import type { PartId, VoltTheme, VoltThemeApi } from '../../packages/plugin-sdk';
 import { isPartId, usePartReplacements } from '../shell/interfaceParts';
 import { openFreezeCheck } from './freezeCheck';
-import { afterNextFrame, fetchJson, folderFileUrl, ID_PATTERN, isSafeMode, LOAD_TIME_LIMIT_MS, RESERVED_IDS, styleFileUrls, withTimeLimit } from './loading';
-import { publicParts } from './PluginViews';
+import { afterNextFrame, fetchJson, folderFileUrl, ID_PATTERN, isSafeMode, LOAD_TIME_LIMIT_MS, RESERVED_IDS, styleFileUrls, versionedUrl, withTimeLimit } from './loading';
 import { hotelReady } from './pluginParts';
+import { addThemeProblem, setThemeStatus, usePluginStatus } from './pluginStatus';
+import { publicParts } from './publicParts';
 import { shareModules } from './shareModules';
 
 interface ThemeManifest {
@@ -65,6 +66,7 @@ const addStyles = (themeId: string, urls: string[]) =>
                     link.onload = () => resolve();
                     link.onerror = () => {
                         console.error(`[theme] ${themeId}: the CSS file ${url} did not load`);
+                        addThemeProblem(themeId, 'file', new Error(`the CSS file ${url} did not load`), false);
                         resolve();
                     };
                     document.head.appendChild(link);
@@ -99,7 +101,11 @@ const runThemeCode = async (themeId: string, baseUrl: string, entry: string) => 
     const state = freezeCheck.classify(freezeKey, entry);
 
     if (state === 'off') {
-        console.error(`[theme] the code of ${themeId} is off on this device: the page froze or crashed twice while it started. A new version of it starts again.`);
+        const reason = 'the page froze or crashed twice while it started. A new version of it starts again.';
+
+        console.error(`[theme] the code of ${themeId} is off on this device: ${reason}`);
+        addThemeProblem(themeId, 'start', new Error(`The theme code is off on this device: ${reason}`));
+        setThemeStatus(themeId, { state: 'off' });
         return;
     }
 
@@ -127,20 +133,30 @@ const runThemeCode = async (themeId: string, baseUrl: string, entry: string) => 
 };
 
 const loadTheme = async (themeId: string, deployBaseUrl: string) => {
+    const startedAt = performance.now();
     const baseUrl = new URL(`themes/${themeId}/`, deployBaseUrl).href;
     const manifest: ThemeManifest = await fetchJson(new URL('theme.json', baseUrl).href, AbortSignal.timeout(LOAD_TIME_LIMIT_MS));
 
     if (manifest?.id !== themeId) throw new Error(`theme.json has the id "${manifest?.id}"`);
 
+    const version = typeof manifest.version === 'string' ? manifest.version : '';
+
+    setThemeStatus(themeId, { version: version || undefined });
     checkContract(manifest.contract);
     applyTokens(manifest.tokens);
 
-    const styles = addStyles(themeId, styleFileUrls(manifest.styles, baseUrl));
+    const styles = addStyles(
+        themeId,
+        styleFileUrls(manifest.styles, baseUrl).map((url) => versionedUrl(url, version))
+    );
 
     if (manifest.entry !== undefined) await runThemeCode(themeId, baseUrl, manifest.entry);
 
     await styles;
-    console.info(`[theme] ${themeId} ${manifest.version ?? ''} applied`);
+
+    if (usePluginStatus.getState().theme?.state === 'loading') setThemeStatus(themeId, { state: 'running', loadMs: performance.now() - startedAt });
+
+    console.info(`[theme] ${themeId} ${version} applied`);
 };
 
 const readThemeId = () => {
@@ -159,18 +175,23 @@ const readThemeId = () => {
 /** Applies the theme named in the config. Errors and a slow theme never stop Volt: it then draws its own interface. */
 export const startTheme = async (deployBaseUrl: string) => {
     try {
-        if (isSafeMode()) {
-            console.info('[theme] safe mode: Volt starts with the standard look');
-            return;
-        }
-
         const themeId = readThemeId();
 
         if (!themeId) return;
 
-        await withTimeLimit(loadTheme(themeId, deployBaseUrl), LOAD_TIME_LIMIT_MS, `it was not ready after ${LOAD_TIME_LIMIT_MS / 1000} seconds`).catch((error) =>
-            console.error(`[theme] ${themeId}: Volt draws its own interface, because ${error?.message ?? error}`, error)
-        );
+        if (isSafeMode()) {
+            console.info('[theme] safe mode: Volt starts with the standard look');
+            setThemeStatus(themeId, { state: 'safe' });
+            return;
+        }
+
+        setThemeStatus(themeId, { state: 'loading' });
+
+        await withTimeLimit(loadTheme(themeId, deployBaseUrl), LOAD_TIME_LIMIT_MS, `it was not ready after ${LOAD_TIME_LIMIT_MS / 1000} seconds`).catch((error) => {
+            console.error(`[theme] ${themeId}: Volt draws its own interface, because ${error?.message ?? error}`, error);
+            addThemeProblem(themeId, 'load', error);
+            setThemeStatus(themeId, { state: 'failed' });
+        });
     } finally {
         isSettled = true;
         resolveThemeReady();
