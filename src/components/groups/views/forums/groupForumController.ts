@@ -1,0 +1,298 @@
+import {
+    ExtendedForumData,
+    ForumData,
+    GetForumsListMessageComposer,
+    GetForumsListMessageParser,
+    GetForumStatsMessageComposer,
+    GetThreadMessageComposer,
+    GetUnreadForumsCountMessageComposer,
+    GuildForumThread,
+    UpdateForumReadMarkerEntry,
+    UpdateForumReadMarkerMessageComposer
+} from '@volt/renderer';
+import { LocalizeText, SendMessageComposer } from '../../../../api';
+import { GroupForumsListData, useGroupForumUnreadStore, useGroupForumWindowStore } from '../../../../state';
+import { FORUM_PAGE_SIZE } from './GroupForumLayout';
+
+// GroupForumController.FORUMS_LIST_CODE_ACTIVE / _POPULAR / _MY_FORUMS and their names in "groupforum/list/<name>".
+export const GROUP_FORUM_LIST_CODES: Record<string, number> = { active: 0, popular: 1, my: 2 };
+export const MY_FORUMS = 2;
+
+// A forum opened by a link to one of its messages (groupforum/<group>/<thread>/<message index>): the thread is fetched first, then its page opens and scrolls to the message.
+interface PendingThread {
+    groupId: number;
+    threadId: number;
+    messageIndex: number;
+}
+
+// GroupForumController: the group whose data was asked for (var_1421) and the newest message the reader has seen in it (var_535).
+let requestedGroup = -1;
+let seenMessageId = 0;
+let pendingThread: PendingThread = null;
+// _lastReadMessageIndexByThread: the index of the newest message the reader has seen per thread of the open forum.
+let lastReadIndexByThread = new Map<number, number>();
+// _requestedForumsListCode: the list asked for last; -1 while a forum is asked for or the window is closed.
+let requestedListCode = -1;
+
+const getState = () => useGroupForumWindowStore.getState();
+const setState = useGroupForumWindowStore.setState;
+const setUnreadForumsCount = (count: number) => useGroupForumUnreadStore.getState().setUnreadForumsCount(count);
+
+/** ForumsListData.unreadForumsCount: the listed forums with unread messages. */
+const countUnreadForums = (forums: ForumData[]) => forums.filter((forum) => forum.unreadMessages > 0).length;
+
+/** ForumsListData.updateUnreadMessages: the entry of the open forum takes its data and what the reader has seen of it. */
+const updateUnreadMessages = (list: GroupForumsListData, forum: ExtendedForumData, lastReadMessageId: number) =>
+{
+    const entry = list.forums.find((listed) => listed.groupId === forum.groupId);
+
+    if (!entry) return;
+
+    entry.updateFrom(forum);
+    entry.lastReadMessageId = lastReadMessageId;
+};
+
+/** startPollingForUnreadForumsCount: while the window is open the first page of "My Forums" is asked for instead of the count; its answer updates the count too. */
+export const pollGroupForumUnreadCount = () =>
+    SendMessageComposer(getState().isVisible ? new GetForumsListMessageComposer(MY_FORUMS, 0, FORUM_PAGE_SIZE) : new GetUnreadForumsCountMessageComposer());
+
+// markForumAsRead: only when the reader has seen newer messages than the stored marker, or by force ("Mark read"), which marks the whole forum.
+export const markForumAsRead = (force: boolean = false) =>
+{
+    const data = getState().forumData;
+    const seen = seenMessageId;
+
+    if (data && (force || seen > data.lastReadMessageId))
+    {
+        const entry = force ? new UpdateForumReadMarkerEntry(data.groupId, Math.max(data.totalMessages, seen), seen === 0) : new UpdateForumReadMarkerEntry(data.groupId, seen, false);
+
+        SendMessageComposer(new UpdateForumReadMarkerMessageComposer(entry));
+    }
+
+    seenMessageId = 0;
+    lastReadIndexByThread = new Map();
+};
+
+// updateUnreadMessageCounts: the thread remembers the index of the message seen; a newer seen message also updates the forums list the
+// forum was opened from, and with it the "My Forums" count.
+export const onForumMessagesSeen = (messageId: number, seenThreadId: number, messageIndex: number) =>
+{
+    if (messageId > seenMessageId)
+    {
+        seenMessageId = messageId;
+
+        const { forumsList: list, forumData: forum } = getState();
+
+        if (list && forum)
+        {
+            updateUnreadMessages(list, forum, messageId);
+
+            if (list.listCode === MY_FORUMS) setUnreadForumsCount(countUnreadForums(list.forums));
+        }
+    }
+
+    lastReadIndexByThread.set(seenThreadId, messageIndex);
+};
+
+// getThreadLastReadMessageIndex: what was seen this session, else what the server counts as read.
+export const getThreadLastReadMessageIndex = (thread: GuildForumThread) =>
+{
+    const seenIndex = lastReadIndexByThread.get(thread.threadId);
+
+    if (seenIndex !== undefined) return seenIndex;
+
+    return thread.totalMessages - thread.unreadMessagesCount - 1;
+};
+
+// initForum: the previous forum is marked read before another one is asked for.
+const initForum = (id: number) =>
+{
+    markForumAsRead();
+    requestedListCode = -1;
+    requestedGroup = id;
+    seenMessageId = 0;
+    setState({ groupId: id, threadId: 0, currentThread: null, forumData: null, threadsPage: 0, compose: null, isSettingsOpen: false, isVisible: true });
+    SendMessageComposer(new GetForumStatsMessageComposer(id));
+};
+
+// openGroupForum. A forum opened by a link forgets the forums list (linkReceived: var_406 = null), so its "Mark As Read" closes the window;
+// one opened from the list goes back to that list.
+export const openForum = (id: number, fromList: boolean = false) =>
+{
+    pendingThread = null;
+
+    if (!fromList) setState({ forumsList: null });
+
+    setState({ mode: 'threads' });
+    initForum(id);
+};
+
+export const openForumThreadAt = (thread: GuildForumThread, start: { pageIndex: number; scrollIndex: number } = { pageIndex: 0, scrollIndex: 0 }) =>
+    setState({ threadId: thread.threadId, currentThread: thread, threadStart: start, mode: 'thread' });
+
+// ThreadListView.onGoToFirstUnread: the thread opens at the message after the last one seen (goToMessageIndex).
+export const openThreadAtFirstUnread = (thread: GuildForumThread) =>
+{
+    const messageIndex = Math.max(0, Math.min(getThreadLastReadMessageIndex(thread) + 1, thread.totalMessages - 1));
+
+    openForumThreadAt(thread, { pageIndex: Math.floor(messageIndex / FORUM_PAGE_SIZE), scrollIndex: messageIndex % FORUM_PAGE_SIZE });
+};
+
+// GroupForumController.onPostThreadMessage: the new thread counts as seen, the forums list counts it, and the forum goes to the first
+// page of its thread list.
+export const onForumThreadCreated = (thread: GuildForumThread) =>
+{
+    setState({ compose: null });
+
+    const { forumData: forum, groupId } = getState();
+
+    if (!forum || forum.groupId !== groupId) return;
+
+    onForumMessagesSeen(thread.lastMessageId, thread.threadId, thread.totalMessages - 1);
+    getState().forumsList?.forums.find((listed) => listed.groupId === groupId)?.addNewThread(thread);
+
+    setState((state) => ({ threadId: 0, currentThread: null, threadsPage: 0, threadsReload: state.threadsReload + 1, mode: 'threads' }));
+};
+
+// linkReceived "groupforum/<group>/<thread>[/<message index>]": initForum, GetThread, then the page that holds the message.
+const openLinkedThread = (id: number, linkedThreadId: number, messageIndex: number) =>
+{
+    setState({ forumsList: null, mode: 'threads' });
+    initForum(id);
+    pendingThread = { groupId: id, threadId: linkedThreadId, messageIndex };
+    SendMessageComposer(new GetThreadMessageComposer(id, linkedThreadId));
+};
+
+// closeMainView: the window is gone, so the forum is marked read and answers for it are no longer wanted.
+export const closeForum = () =>
+{
+    markForumAsRead();
+    requestedListCode = -1;
+    requestedGroup = -1;
+    pendingThread = null;
+    setState({ forumData: null, isVisible: false, compose: null, isSettingsOpen: false });
+};
+
+// openForumsList: the forum that was open is marked read first, then the list is asked for; the window shows it when it arrives.
+export const openForumsList = (listCode: number, startIndex: number = 0) =>
+{
+    markForumAsRead();
+    requestedListCode = listCode;
+    requestedGroup = -1;
+    pendingThread = null;
+    SendMessageComposer(new GetForumsListMessageComposer(listCode, startIndex, FORUM_PAGE_SIZE));
+};
+
+// markForumsAsRead (the list's back_button "Mark As Read"): every listed forum with unread messages is marked read as a whole and the
+// unread forums count drops to 0, then the window closes.
+export const markForumsAsRead = () =>
+{
+    const entries = (getState().forumsList?.forums ?? []).filter((forum) => forum.unreadMessages > 0).map((forum) => new UpdateForumReadMarkerEntry(forum.groupId, forum.totalMessages, true));
+
+    if (entries.length)
+    {
+        SendMessageComposer(new UpdateForumReadMarkerMessageComposer(...entries));
+        setUnreadForumsCount(0);
+    }
+
+    closeForum();
+};
+
+// The thread list's back button (back_button in a thread list): the forum is marked read, then the list it came from opens again, or the window closes.
+export const leaveForumThreads = () =>
+{
+    markForumAsRead(true);
+
+    const list = getState().forumsList;
+
+    if (list) openForumsList(list.listCode, list.startIndex);
+    else closeForum();
+};
+
+export const backToForumThreads = () => setState({ mode: 'threads', threadId: 0, currentThread: null });
+
+/** onForumData: an answer for any other group than the one asked for last is dropped, a refusal included. */
+export const onForumData = (data: ExtendedForumData) =>
+{
+    if (data.groupId !== requestedGroup) return;
+
+    // A forum without read permission is refused with an alert instead of a window (the error is a localization key).
+    if (data.readPermissionError && data.readPermissionError.length > 0)
+    {
+        requestedGroup = 0;
+        pendingThread = null;
+        setState({
+            isVisible: false,
+            forumData: null,
+            denied: {
+                title: LocalizeText('notification.forums.error.access_denied.title'),
+                message: LocalizeText(`groupforum.view.error.${data.readPermissionError}`, ['operation', 'OPERATION'], [LocalizeText('groupforum.view.error.operation_read'), LocalizeText('groupforum.view.error.operation_read')])
+            }
+        });
+
+        return;
+    }
+
+    seenMessageId = data.lastReadMessageId;
+    setState({ forumData: data });
+};
+
+/** The thread a link asked for arrived: its page opens and scrolls to the linked message. */
+export const onForumThreadUpdated = (groupId: number, thread: GuildForumThread) =>
+{
+    const pending = pendingThread;
+
+    if (!pending || groupId !== pending.groupId || thread.threadId !== pending.threadId || requestedGroup !== pending.groupId) return;
+
+    pendingThread = null;
+    openForumThreadAt(thread, { pageIndex: Math.floor(pending.messageIndex / FORUM_PAGE_SIZE), scrollIndex: pending.messageIndex % FORUM_PAGE_SIZE });
+};
+
+/** onForumsList: a "My Forums" answer sets the unread forums count, whoever asked for it; a list other than the one asked for last is dropped. */
+export const onForumsList = (parser: GetForumsListMessageParser) =>
+{
+    const list: GroupForumsListData = { listCode: parser.listCode, totalAmount: parser.totalAmount, startIndex: parser.startIndex, forums: parser.forums };
+    const forum = getState().forumData;
+
+    if (forum && seenMessageId > 0) updateUnreadMessages(list, forum, seenMessageId);
+
+    if (list.listCode === MY_FORUMS) setUnreadForumsCount(countUnreadForums(list.forums));
+
+    if (list.listCode !== requestedListCode) return;
+
+    setState({ forumData: null, forumsList: list, threadId: 0, currentThread: null, compose: null, isSettingsOpen: false, mode: 'list', isVisible: true });
+};
+
+/** The `groupforum/` links: toggle, show, hide, list/<active|popular|my>, <group> and <group>/<thread>[/<message index>]. */
+export const onGroupForumLink = (url: string) =>
+{
+    const parts = url.split('/');
+
+    if (parts.length < 2) return;
+
+    switch (parts[1])
+    {
+        case 'toggle':
+            if (getState().isVisible) closeForum();
+            else openForumsList(MY_FORUMS);
+            return;
+        case 'show':
+            setState({ isVisible: true });
+            return;
+        case 'list':
+            // linkReceived: only "groupforum/list/<active|popular|my>".
+            if (parts.length === 3 && parts[2] in GROUP_FORUM_LIST_CODES) openForumsList(GROUP_FORUM_LIST_CODES[parts[2]]);
+            return;
+        case 'hide':
+            closeForum();
+            return;
+        default: {
+            const id = parseInt(parts[1]);
+
+            if (isNaN(id) || id <= 0) return;
+
+            if (parts.length === 2) openForum(id);
+            else openLinkedThread(id, parseInt(parts[2]) || 0, parts.length > 3 ? parseInt(parts[3]) || 0 : 0);
+        }
+    }
+};

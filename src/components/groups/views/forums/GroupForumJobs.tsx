@@ -1,0 +1,61 @@
+import {
+    AddLinkEventTracker,
+    ForumDataMessageEvent,
+    ForumsListMessageEvent,
+    ILinkEventTracker,
+    RemoveLinkEventTracker,
+    UnreadForumsCountMessageEvent,
+    UpdateThreadMessageEvent
+} from '@volt/renderer';
+import { FC, useEffect } from 'react';
+import { GetConfigurationValue } from '../../../../api';
+import { useMessageEvent } from '../../../../hooks';
+import { useGroupForumUnreadStore } from '../../../../state';
+import { onForumData, onForumsList, onForumThreadUpdated, onGroupForumLink, pollGroupForumUnreadCount } from './groupForumController';
+
+// startPollingForUnreadForumsCount: every groupforum.poll.period seconds, 300 when not configured.
+const DEFAULT_POLL_PERIOD = 300;
+
+/**
+ * Work the group forum does for others: the `groupforum/` links, the forum answers and the unread forums count the toolbar shows.
+ * It runs also when a theme replaces the forum window, which reads `useGroupForumWindowStore`.
+ */
+export const GroupForumJobs: FC<{}> = () =>
+{
+    // Once at start, then every poll period.
+    useEffect(() =>
+    {
+        const configuredPeriod = Number(GetConfigurationValue<number>('groupforum.poll.period', DEFAULT_POLL_PERIOD));
+        const period = configuredPeriod > 0 ? configuredPeriod : DEFAULT_POLL_PERIOD;
+
+        pollGroupForumUnreadCount();
+
+        const interval = window.setInterval(pollGroupForumUnreadCount, period * 1000);
+
+        return () => window.clearInterval(interval);
+    }, []);
+
+    useMessageEvent<ForumDataMessageEvent>(ForumDataMessageEvent, (event) => onForumData(event.getParser().extendedForumData));
+
+    useMessageEvent<UnreadForumsCountMessageEvent>(UnreadForumsCountMessageEvent, (event) => useGroupForumUnreadStore.getState().setUnreadForumsCount(event.getParser().count));
+
+    useMessageEvent<UpdateThreadMessageEvent>(UpdateThreadMessageEvent, (event) =>
+    {
+        const parser = event.getParser();
+
+        onForumThreadUpdated(parser.groupId, parser.thread);
+    });
+
+    useMessageEvent<ForumsListMessageEvent>(ForumsListMessageEvent, (event) => onForumsList(event.getParser()));
+
+    useEffect(() =>
+    {
+        const linkTracker: ILinkEventTracker = { linkReceived: onGroupForumLink, eventUrlPrefix: 'groupforum/' };
+
+        AddLinkEventTracker(linkTracker);
+
+        return () => RemoveLinkEventTracker(linkTracker);
+    }, []);
+
+    return null;
+};

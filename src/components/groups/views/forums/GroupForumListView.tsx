@@ -1,18 +1,13 @@
-import { CreateLinkEvent, ForumData } from '@volt/renderer';
+import { CreateLinkEvent } from '@volt/renderer';
 import { FC } from 'react';
 import { GetGroupInformation, LocalizeText } from '../../../../api';
 import { ClassicScrollAreaView, LayoutBadgeImageView } from '../../../../common';
 import { SubpixelText } from '../../../../common/native-text/SubpixelText';
+import type { GroupForumsListData } from '../../../../state';
 import { flatText, GroupText } from '../GroupNativeLayout';
 import { FORUM_PAGE_SIZE, FORUM_SURFACE, stripTags, ForumButton, forumAge, ForumPager } from './GroupForumLayout';
 
-/** ForumsListData: one answer to GetForumsList, as the forum window shows it. */
-export interface GroupForumsListData {
-    listCode: number;
-    totalAmount: number;
-    startIndex: number;
-    forums: ForumData[];
-}
+export type { GroupForumsListData } from '../../../../state';
 
 interface GroupForumListViewProps {
     list: GroupForumsListData;
