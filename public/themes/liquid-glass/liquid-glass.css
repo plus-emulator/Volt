@@ -3934,6 +3934,124 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
     background: var(--lg-card-soft);
 }
 
+/* Style 3 windows (pet package, area hide, alerts of the mod tools) draw frame, close button and
+   buttons into canvases. Those are hidden and drawn with CSS; the white text rasters are drawn dark. */
+.native3-frame {
+    border-radius: var(--lg-radius-frame);
+    background: var(--lg-top-light), var(--lg-glass-solid);
+    box-shadow: var(--lg-edge), var(--lg-shadow-window);
+    filter: none;
+}
+
+.native3-frame > canvas.native-skin,
+.native3-close > canvas.native-skin,
+.native3-button > canvas.native-skin {
+    opacity: 0;
+}
+
+.native3-title canvas,
+.native3-button__label canvas {
+    filter: brightness(0.15);
+}
+
+.native3-close {
+    width: 20px;
+    height: 20px;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-danger);
+}
+
+.native3-close:hover {
+    background: var(--lg-danger-hover);
+}
+
+.native3-close:active {
+    background: var(--lg-danger-pressed);
+}
+
+.native3-close::before,
+.native3-close::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 8px;
+    height: 2px;
+    margin: auto;
+    border-radius: 2px;
+    background: #ffffff;
+    transform: rotate(45deg);
+}
+
+.native3-close::after {
+    transform: rotate(-45deg);
+}
+
+.native3-button::before {
+    content: '';
+    position: absolute;
+    inset: 1px 0;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.native3-button:hover::before {
+    background: #f7f8fa;
+}
+
+.native3-button:active::before {
+    background: var(--lg-card-sunken);
+}
+
+/* The one button of the pet package is its main action. */
+.volt-pet-package .native3-button::before {
+    background: var(--lg-accent);
+    box-shadow: inset 0 0 0 1px var(--lg-accent-edge), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.volt-pet-package .native3-button:hover::before {
+    background: var(--lg-accent-hover);
+}
+
+.volt-pet-package .native3-button:active::before {
+    background: var(--lg-accent-pressed);
+}
+
+/* The dark header band of the pet package is a light card; its texts are white rasters. */
+.volt-pet-package .native3-client > div[style*='rgb(55, 98, 117)'] {
+    background: none !important;
+}
+
+.volt-pet-package .native3-client > div[style*='rgb(55, 98, 117)'] > div[style*='rgb(14, 63, 82)'] {
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card-sunken) !important;
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-pet-package .native3-client > div > span > canvas {
+    filter: brightness(0.15);
+}
+
+.volt-pet-package .native0-box > canvas.native-skin {
+    opacity: 0;
+}
+
+.volt-pet-package .native0-box {
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.volt-pet-package .native0-box:focus-within {
+    box-shadow: inset 0 0 0 1px var(--lg-select-edge), 0 0 0 2px rgba(99, 197, 233, 0.4);
+}
+
+.volt-pet-package .volt-pet-package__input {
+    background: transparent;
+    color: var(--lg-text);
+    outline: 0;
+}
+
 /* A button with only underlined text is a link and gets no pill. */
 .native0-button:not(:has(> canvas)):has(.is-underline)::before {
     display: none;
@@ -6920,6 +7038,36 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 
 .volt-high-score__footer {
     color: var(--lg-text-muted);
+}
+
+/* Video TV: the empty player is a light bar, the playlists are white tiles inside the window. */
+.youtube-tv-widget .empty-video {
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card-sunken);
+    color: var(--lg-text-muted);
+}
+
+.youtube-tv-widget .playlist-container {
+    box-sizing: border-box;
+    width: 100%;
+    color: var(--lg-text);
+}
+
+.youtube-tv-widget .layout-grid-item {
+    border: 1px solid var(--lg-hairline-strong);
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card);
+    color: var(--lg-text);
+}
+
+.youtube-tv-widget .layout-grid-item:hover {
+    background: var(--lg-select-hover);
+}
+
+.youtube-tv-widget .layout-grid-item.active {
+    border-color: var(--lg-select-edge);
+    background: var(--lg-select-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-select);
 }
 
 /* ------------------------------------------------------------------ */
