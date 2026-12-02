@@ -4383,11 +4383,11 @@ input[type='radio']:active {
         border: 0 !important;
         border-image: none !important;
         border-radius: var(--lg-radius-full) !important;
-        background: rgba(28, 34, 52, 0.06) !important;
+        background: var(--lg-tab) !important;
     }
 
     .volt-reward-track .volt-reward-track-filter:hover:not([data-active="true"])::before {
-        background: rgba(255, 255, 255, 0.7) !important;
+        background: var(--lg-tab-hover) !important;
     }
 
     .volt-reward-track .volt-reward-track-filter[data-active="true"]::before {
