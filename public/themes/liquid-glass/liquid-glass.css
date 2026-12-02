@@ -4311,6 +4311,11 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
         background: var(--lg-accent-pressed) !important;
     }
 
+    /* The card starts right under the short header; the close button sits on the middle line of the title, clear of the card. */
+    .furniture-exchange-credit .native0-close {
+        top: -3px !important;
+    }
+
     /* The blue column behind the chatlog scroll bar. */
     .native0-frame [class='native0-box'][style*='rgb(65, 132, 176)'] {
         display: none !important;
