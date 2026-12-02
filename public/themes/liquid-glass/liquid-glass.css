@@ -5734,9 +5734,9 @@ input[type='radio']:active {
     background-color: var(--lg-card-sunken);
 }
 
-/* Fields: a white pill in place of the skin; the field inside it has no frame of its own. */
+/* Fields: a white rounded box in place of the skin; the field inside it has no frame of its own. */
 .volt-wired--official .volt-wired__input-box::before {
-    border-radius: var(--lg-radius-full);
+    border-radius: 10px;
     background: var(--lg-card);
     box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
 }
@@ -5747,7 +5747,7 @@ input[type='radio']:active {
 }
 
 @layer volt-theme-force {
-    .volt-wired--official .volt-wired__input-box input.volt-wired__input-field {
+    .volt-wired--official .volt-wired__input-box :is(input.volt-wired__input-field, textarea.volt-wired__textarea-field) {
         border: 0 !important;
         background: transparent !important;
         box-shadow: none !important;
@@ -5774,6 +5774,19 @@ input[type='radio']:active {
         height: 18px !important;
         min-width: 18px !important;
         margin: 1px 0 2px !important;
+    }
+}
+
+/* The slider: a slim track and a white thumb in place of the skin. */
+.volt-wired--official .volt-wired__slider {
+    background: linear-gradient(rgba(28, 34, 52, 0.18), rgba(28, 34, 52, 0.18)) center / 100% 4px no-repeat;
+}
+
+@layer volt-theme-force {
+    .volt-wired--official .volt-wired__slider-thumb {
+        border-radius: 6px !important;
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong), 0 1px 2px rgba(16, 22, 40, 0.18) !important;
     }
 }
 
