@@ -41,9 +41,12 @@ export const createMessagesApi = (plugin: PluginInstance, record: (undo: () => v
         const ownedName = ownName(name, call);
         const value = body === undefined ? {} : body;
 
-        if (typeof value !== 'object' || value === null || Array.isArray(value)) throw new TypeError(`${call}: the body of ${ownedName} must be an object`);
+        // A date, or an object with its own `toJSON`, can give JSON that is no object.
+        const json = typeof value === 'object' && value !== null && !Array.isArray(value) ? JSON.stringify(value) : undefined;
 
-        const bytes = encoder.encode(JSON.stringify(value));
+        if (typeof json !== 'string' || !json.startsWith('{')) throw new TypeError(`${call}: the body of ${ownedName} must be an object`);
+
+        const bytes = encoder.encode(json);
 
         if (bytes.byteLength > LARGEST_BODY_BYTES)
             throw new Error(`${call}: ${ownedName} has ${bytes.byteLength} bytes of JSON. A message to the server has at most ${LARGEST_BODY_BYTES} bytes.`);
