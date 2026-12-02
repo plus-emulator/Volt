@@ -6,7 +6,7 @@
     "authors": [
         "Volt"
     ],
-    "contract": "1.0",
+    "contract": "1.1",
     "tokens": {
         "--catalog-builder-select": "#aa00ff",
         "--catalog-builder-select-outer": "#be3cff",
