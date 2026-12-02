@@ -7044,6 +7044,12 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     visibility: hidden;
 }
 
+/* The amount on a crafting ingredient is a blue number on white, as in the standard look. */
+.volt-crafting__count {
+    background: #ffffff;
+    box-shadow: inset 0 0 0 1px #2f6982;
+}
+
 /* High score board: the light glass of the windows with a white score list. The cup stays. */
 .volt-high-score {
     color: var(--lg-text);
