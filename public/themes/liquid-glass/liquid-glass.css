@@ -1083,6 +1083,12 @@ input[type='radio']:active {
     left: 103px;
 }
 
+/* With the friend bar open, the first friend tab follows with the same gap as between the two icons. */
+.tb-friendtools:not(:has(.tb-right-messenger, .tb-collapse)) {
+    flex-basis: 107px;
+    width: 107px;
+}
+
 .tb-collapse--friendbar-right {
     margin-top: 1px;
 }
@@ -1594,17 +1600,23 @@ input[type='radio']:active {
     color: var(--lg-text);
 }
 
+/* The open tab spreads its parts over the whole card: the text box grows, the button keeps 10 px to the bottom. */
 [data-volt-part='friend-bar'] .friend-bar-add-tab__text {
     top: 34px;
     left: 7px;
+    display: flex;
+    align-items: center;
+    height: 78px;
+    padding-top: 0;
     border-radius: var(--lg-radius-sm);
     background: var(--lg-card-soft);
     color: var(--lg-text);
 }
 
 [data-volt-part='friend-bar'] .friend-bar-add-tab__button {
-    top: 102px;
+    top: 122px;
     left: 7px;
+    width: 112px;
     border: 1px solid var(--lg-accent-edge);
     border-image: none;
     border-radius: var(--lg-radius-full);
