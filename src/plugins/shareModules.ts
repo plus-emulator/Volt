@@ -17,10 +17,12 @@ const frozenCopy = (module: object) => {
     return Object.freeze(copy);
 };
 
-/** Puts Volt's React, the Renderer and Volt's shared code in one frozen global before any plugin file runs. */
-export const shareModules = async (publicParts: Record<string, unknown>) => {
-    if (SHARED_MODULES_GLOBAL in globalThis) return;
+let shared: Promise<void> | undefined;
 
+/** Puts Volt's React, the Renderer and Volt's shared code in one frozen global before any plugin file runs. The theme and the plugins share one call. */
+export const shareModules = (publicParts: Record<string, unknown>) => (shared ??= defineSharedModules(publicParts));
+
+const defineSharedModules = async (publicParts: Record<string, unknown>) => {
     const [renderer, api, common, hooks, state] = await Promise.all([
         import('volt-open-access:@volt/renderer'),
         import('volt-open-access:./api'),
