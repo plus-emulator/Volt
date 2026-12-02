@@ -2,6 +2,7 @@ export * from './buildersClubStore';
 export * from './createVoltStore';
 export * from './friendsWindows';
 export * from './groupForumUnreadStore';
+export * from './inventoryWindowStore';
 export * from './perkAllowancesStore';
 export * from './recyclerStore';
 export * from './userSettings';

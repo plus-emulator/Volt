@@ -3,7 +3,7 @@ import {
     IRoomSession,
     RoomPreviewer
 } from '@volt/renderer';
-import { Dispatch, FC, SetStateAction, useEffect, useMemo, useState } from 'react';
+import { FC, useEffect, useMemo, useState } from 'react';
 import {
     filterFurnitureGroupItems,
     FURNI_MAIN_FILTER,
@@ -104,7 +104,7 @@ const getTabUnseenCount = (name: string, getCount: (category: number) => number)
 
 interface InventoryWindowProps {
     currentTab: string;
-    setCurrentTab: Dispatch<SetStateAction<string>>;
+    setCurrentTab: (currentTab: string) => void;
     roomSession: IRoomSession;
     onClose: () => void;
 }
