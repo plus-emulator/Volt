@@ -5976,6 +5976,128 @@ input[type='radio']:active {
 }
 
 /* ------------------------------------------------------------------ */
+/* Catalogue page kinds: club, Builders Club, marketplace, pets,        */
+/* trophies, bundles and the Furni-Matic                                */
+/* ------------------------------------------------------------------ */
+
+/* These pages paint the beige page colour of the standard look; the catalogue glass shows through instead. */
+.volt-catalog-window :is(.volt-catalog-market-layout, .volt-catalog-recycler-air) {
+    background: transparent;
+}
+
+/* Boxes drawn with skin images are white cards. Their transparent skin border keeps the inner places, so the edge is a ring outside it. */
+.volt-catalog-window :is(.volt-air-club-vip-item, .volt-catalog-trophy-inscription, .volt-catalog-pet-name-box, .volt-air-bundle-grid-border, .volt-air-bundle-info) {
+    border-color: transparent;
+    border-image: none;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card) border-box;
+    box-shadow: 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.volt-catalog-window .volt-air-club-vip-item::after {
+    border-image: none;
+}
+
+.volt-catalog-window .volt-catalog-club-gift::before {
+    border: 1px solid var(--lg-hairline-strong);
+    border-image: none;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card);
+}
+
+/* Buttons drawn with skin images are white pills. */
+@layer volt-theme-force {
+    .volt-catalog-window .volt-club-offer-action {
+        border-color: transparent !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) padding-box !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
+        color: var(--lg-text) !important;
+    }
+
+    .volt-catalog-window .volt-club-offer-action:hover:not(:disabled) {
+        background: var(--lg-select-hover) padding-box !important;
+    }
+
+    .volt-catalog-window .volt-club-offer-action:active:not(:disabled) {
+        background: var(--lg-card-sunken) padding-box !important;
+    }
+}
+
+.volt-catalog-window :is(.volt-club-offer-action, .volt-catalog-club-gift-select, .volt-air-club-item-buy, button.volt-catalog-trophy-model-button) {
+    border-color: transparent;
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card) border-box;
+    box-shadow: 0 0 0 1px var(--lg-hairline-strong);
+    color: var(--lg-text);
+    text-shadow: none;
+    image-rendering: auto;
+}
+
+.volt-catalog-window :is(.volt-club-offer-action, .volt-catalog-club-gift-select, .volt-air-club-item-buy, button.volt-catalog-trophy-model-button):hover:not(:disabled) {
+    background: var(--lg-select-hover) border-box;
+}
+
+.volt-catalog-window :is(.volt-club-offer-action, .volt-catalog-club-gift-select, .volt-air-club-item-buy, button.volt-catalog-trophy-model-button):active:not(:disabled) {
+    background: var(--lg-card-sunken) border-box;
+}
+
+.volt-catalog-window :is(.volt-club-offer-action, .volt-catalog-club-gift-select, .volt-air-club-item-buy):disabled {
+    background: var(--lg-card-soft) border-box;
+    color: var(--lg-text-muted);
+}
+
+.volt-catalog-air-shiny::before {
+    border: 1px solid var(--lg-hairline-strong);
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card);
+    image-rendering: auto;
+}
+
+.volt-catalog-air-shiny:hover::before {
+    background: var(--lg-select-hover);
+}
+
+.volt-catalog-air-shiny:active::before {
+    background: var(--lg-card-sunken);
+}
+
+.volt-catalog-air-shiny:disabled::before {
+    background: var(--lg-card-soft);
+}
+
+/* The three sort buttons of the marketplace are one segmented control; the selected one is white. */
+.volt-catalog-market-tab::before {
+    border: 0;
+    border-image: none;
+    border-radius: 0;
+    background: var(--lg-tab);
+    image-rendering: auto;
+}
+
+.volt-catalog-market-tab.is-left::before {
+    border-radius: var(--lg-radius-full) 0 0 var(--lg-radius-full);
+}
+
+.volt-catalog-market-tab.is-right::before {
+    border-radius: 0 var(--lg-radius-full) var(--lg-radius-full) 0;
+}
+
+.volt-catalog-market-tab:hover::before {
+    background: var(--lg-tab-hover);
+}
+
+.volt-catalog-market-tab.is-selected::before {
+    inset: 2px;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card);
+    box-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), inset 0 0 0 1px var(--lg-hairline);
+}
+
+/* ------------------------------------------------------------------ */
 /* Group information, members and forum                                */
 /* ------------------------------------------------------------------ */
 
