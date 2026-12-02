@@ -3613,6 +3613,16 @@ input[type='radio']:active {
     display: none;
 }
 
+/* Six 62 px columns are wider than the 367 px list and cut the last column; 61 px columns fit. */
+.volt-achievements-air .air-achievements-list-grid {
+    grid-template-columns: repeat(var(--air-achievement-columns), 61px);
+}
+
+.volt-achievements-air .air-achievement-tile {
+    width: 61px;
+    min-width: 61px;
+}
+
 /* Badge tiles: white, the selected tile with a blue ring, an unseen one soft green. */
 .volt-achievements-air .air-achievement-tile::before {
     inset: 2px;
@@ -3620,27 +3630,53 @@ input[type='radio']:active {
     filter: none;
 }
 
+/* The category texts are centred in a box 3 px wider than the tile; 2 px to the left they are in its middle. */
+.volt-achievements-air .air-achievements-category-content > .air-achievement-text {
+    translate: -2px 0;
+}
+
+/* Progress bars: a light rounded track instead of the dark pixel frame; the teal fill stays. The caption is white
+   text on black, laid over with screen; inverted and laid over with multiply it is dark. */
+@layer volt-theme-force {
+    .air-achievement-progress .air-achievement-text [data-native-text] {
+        mix-blend-mode: multiply !important;
+    }
+}
+
+.air-achievement-progress {
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card-sunken);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.air-achievement-progress :is(.air-achievement-progress__left, .air-achievement-progress__track, .air-achievement-progress__right) {
+    background-image: none;
+}
+
+.air-achievement-progress .air-achievement-text canvas {
+    filter: invert(1);
+}
+
 /* ------------------------------------------------------------------ */
-/* Windows built from utility classes (HC center and similar):         */
-/* rounded inner blocks                                                */
+/* HC center: rounded inner blocks                                     */
 /* ------------------------------------------------------------------ */
 
-.volt-card-shell.theme-primary-slim .bg-muted\/50 {
+.volt-hc-center .bg-muted\/50 {
     background: transparent;
 }
 
-.volt-card-shell .bg-card-grid-item\/30 {
+.volt-hc-center .bg-card-grid-item\/30 {
     border-radius: var(--lg-radius-card);
     background: var(--lg-card);
     box-shadow: inset 0 0 0 1px var(--lg-hairline);
 }
 
-.volt-card-shell [data-volt-part='window-content'] > :is(.border.border-card-grid-item-border, .bg-success\/90, .bg-primary) {
+.volt-hc-center [data-volt-part='window-content'] > :is(.border.border-card-grid-item-border, .bg-success\/90, .bg-primary) {
     overflow: hidden;
     border-radius: var(--lg-radius-card);
 }
 
-.volt-card-shell [data-volt-part='window-content'] > .border.border-card-grid-item-border {
+.volt-hc-center [data-volt-part='window-content'] > .border.border-card-grid-item-border {
     background-color: var(--lg-card);
 }
 
@@ -3649,10 +3685,11 @@ input[type='radio']:active {
 /* ------------------------------------------------------------------ */
 
 @layer volt-theme-force {
+    /* A light band: the quest name on it is dark text. */
     .air-quest-block-header {
-        --air-round-fill: #7a8190 !important;
+        --air-round-fill: #e4e6ec !important;
         clip-path: inset(0 round 8px) !important;
-        background: rgba(28, 34, 52, 0.3) !important;
+        background: rgba(28, 34, 52, 0.16) !important;
     }
 
     .air-quest-block-header::before {
@@ -3819,6 +3856,23 @@ input[type='radio']:active {
 
 :is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn {
     transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+/* The task list scroll bar: the slim grey thumb of the other lists, without a track. */
+.volt-reward-track .volt-reward-track-scrollbar::before {
+    border-image: none;
+}
+
+.volt-reward-track .volt-reward-track-scrollbar-lift::before {
+    inset: 1px 2px;
+    border: 0;
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: rgba(28, 34, 52, 0.28);
+}
+
+.volt-reward-track .volt-reward-track-scrollbar-lift:hover::before {
+    background: rgba(28, 34, 52, 0.42);
 }
 
 :is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn:active:not(:disabled) {
