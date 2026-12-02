@@ -37,6 +37,8 @@ export interface VoltPluginApi {
     readonly events: PluginEvents;
     /** Since API 1.2. */
     readonly hooks: PluginHooks;
+    /** Since API 1.2. */
+    readonly wired: PluginWired;
     /** A text of the hotel or of the plugin. `%name%` in the text is replaced by `values.name`. The hotel texts win. */
     text(key: string, values?: Record<string, string | number>): string;
     /** The address of a file in the plugin folder, for example `volt.asset('img/icon.png')`. */
@@ -481,6 +483,18 @@ export interface HookOptions {
  */
 export interface PluginHooks {
     on<N extends PluginHookName>(name: N, handler: (value: Readonly<PluginHookValues[N]>) => HookAnswer<PluginHookValues[N]>, options?: HookOptions): PluginHandle;
+}
+
+/** Editors for the Wired boxes of the plugin's server part. */
+export interface PluginWired {
+    /**
+     * Registers the editor that a box with its own editor names as `component`, for example `wirer.check`. The name starts with
+     * the plugin id and a dot. While the client part does not run, or after the editor throws, Volt shows the form that it builds
+     * from the fields of the box.
+     */
+    registerEditor(name: string, component: ComponentType<WiredEditorProps>): PluginHandle;
+}
+
 export type WiredKind = 'effect' | 'condition' | 'trigger';
 
 /** A field that edits one int slot of the box. */
@@ -748,6 +762,57 @@ export declare const FurniImage: FC<FurniImageProps>;
 export declare const BadgeImage: FC<BadgeImageProps>;
 export declare const PetImage: FC<PetImageProps>;
 export declare const CurrencyIcon: FC<CurrencyIconProps>;
+export interface WiredSectionProps {
+    title?: string;
+    children?: ReactNode;
+}
+
+export interface WiredNumberFieldProps {
+    label: string;
+    value: number;
+    min: number;
+    max: number;
+    onChange(value: number): void;
+}
+
+export interface WiredCheckFieldProps {
+    label: string;
+    checked: boolean;
+    onChange(checked: boolean): void;
+}
+
+export interface WiredChoiceFieldProps {
+    label: string;
+    options: string[];
+    /** The index of the chosen option. */
+    value: number;
+    onChange(index: number): void;
+}
+
+export interface WiredTeamFieldProps {
+    label: string;
+    /** 1 red, 2 green, 3 blue, 4 yellow. */
+    value: number;
+    onChange(team: number): void;
+}
+
+export interface WiredTextFieldProps {
+    label: string;
+    value: string;
+    maxLength?: number;
+    onChange(text: string): void;
+}
+
+/**
+ * The Wired form parts. They look like the parts of the hotel's own Wired editors and work only in a Wired editor.
+ * Each field part is a section with the label as its title. All texts are plain text.
+ */
+export declare const WiredSection: FC<WiredSectionProps>;
+export declare const WiredNumberField: FC<WiredNumberFieldProps>;
+export declare const WiredCheckField: FC<WiredCheckFieldProps>;
+export declare const WiredChoiceField: FC<WiredChoiceFieldProps>;
+export declare const WiredTeamField: FC<WiredTeamFieldProps>;
+export declare const WiredTextField: FC<WiredTextFieldProps>;
 
 /**
  * The parts of the Volt interface that a theme can replace, with the props Volt gives each one.

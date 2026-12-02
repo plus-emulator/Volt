@@ -20,6 +20,7 @@ import { PluginDialog, removeRecord, setPluginWindowOpen, usePluginParts } from 
 import { createMessagesApi } from './pluginMessages';
 import { guard, PluginInstance } from './pluginRuntime';
 import { addPluginProblem } from './pluginStatus';
+import { createWiredApi } from './wiredApi';
 
 /** The most a plugin may keep in the local storage of the browser, so it cannot fill the space that Volt needs. */
 const STORAGE_LIMIT_BYTES = 256 * 1024;
@@ -346,6 +347,7 @@ export const createPluginApi = (plugin: PluginInstance): VoltPluginApi => {
             }
         },
         messages: createMessagesApi(plugin, record),
+        wired: createWiredApi(plugin, record),
         text,
         asset: (path: string) => versionedUrl(folderFileUrl(path, plugin.baseUrl, 'volt.asset()'), plugin.version),
         store: <T>(initial: T): PluginStore<T> => {

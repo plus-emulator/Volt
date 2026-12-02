@@ -69,7 +69,7 @@ const callSafely =
     };
 
 /** A handler that a plugin gave to a public part. It never throws into Volt, and its errors count for the plugin. */
-const useGuarded = <Args extends unknown[]>(kind: string, fn: ((...args: Args) => unknown) | undefined) => {
+export const useGuarded = <Args extends unknown[]>(kind: string, fn: ((...args: Args) => unknown) | undefined) => {
     const { plugin } = useContext(PluginScopeContext);
 
     if (typeof fn !== 'function') return undefined;

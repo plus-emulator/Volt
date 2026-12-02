@@ -4,6 +4,7 @@ import * as ReactJsxDevRuntime from 'react/jsx-dev-runtime';
 import * as ReactJsxRuntime from 'react/jsx-runtime';
 import * as ReactDom from 'react-dom';
 import * as ReactDomClient from 'react-dom/client';
+import { wiredParts } from './wiredParts';
 
 /** The SDK stand-ins read their modules from this global. */
 const SHARED_MODULES_GLOBAL = '__voltSharedModules';
@@ -62,7 +63,7 @@ const defineSharedModules = async (publicParts: Record<string, unknown>) => {
             'volt/hooks': frozenCopy(hooks),
             'volt/state': frozenCopy(state),
             ...Object.fromEntries(Object.entries(libraries).map(([specifier, module]) => [specifier, frozenCopy(module)])),
-            'volt-plugin-sdk': frozenCopy(publicParts)
+            'volt-plugin-sdk': frozenCopy({ ...publicParts, ...wiredParts })
         })
     });
 };
