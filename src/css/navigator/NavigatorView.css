@@ -4,6 +4,7 @@
     --navigator-air-row-alt: #ffffff;
     --navigator-air-surface: var(--habbo-nav-border);
     --navigator-air-name: #0f557b;
+    --navigator-air-header: #377998;
 }
 
 .volt-navigator-air {
@@ -72,14 +73,19 @@
     position: absolute;
     inset: -29px -7px auto;
     height: 28px;
-    background: #377998;
+    background: var(--navigator-air-header);
+}
+
+html[data-volt-images~='window.header'] .volt-navigator-air__skin::before {
+    border: 0 solid transparent;
+    border-image: var(--volt-image-window-header) var(--volt-image-window-header-slice) fill / var(--volt-image-window-header-width) stretch;
 }
 
 .volt-navigator-air__skin::after {
     content: "";
     position: absolute;
     inset: 0 -7px -6px;
-    background: linear-gradient(var(--navigator-air-surface), var(--navigator-air-surface)) top / 100% calc(100% - 13px) no-repeat, #e9e9e1;
+    background: linear-gradient(var(--navigator-air-surface), var(--navigator-air-surface)) top / 100% calc(100% - 13px) no-repeat, var(--habbo-frame-surface);
     clip-path: polygon(
         0 0,
         100% 0,
@@ -104,7 +110,7 @@
     z-index: 1;
     height: 33px;
     pointer-events: none;
-    background: #ffffff;
+    background: var(--volt-card-tabs-background);
 }
 
 .volt-navigator-air__tab-shelf::after {

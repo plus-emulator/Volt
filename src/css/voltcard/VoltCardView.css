@@ -3,6 +3,7 @@
     --volt-card-surface: var(--habbo-surface, #dfdfdf);
     --volt-card-header: #347d93;
     --volt-card-title: #ffffff;
+    --volt-card-tabs-background: #ffffff;
     --volt-card-text: var(--habbo-text, #151515);
     --volt-card-focus: #ffd95a;
     --volt-card-radius: 6px;
@@ -248,7 +249,7 @@
     max-height: 35px;
     align-items: flex-end;
     padding: 3px 3px 0 !important;
-    background: #fff;
+    background: var(--volt-card-tabs-background);
     border-bottom: 1px solid #000;
     border-left: 0;
     border-right: 0;
@@ -551,11 +552,16 @@
 
 /* The standard look has no header image and draws the close button of a window without the Habbo frame with CSS.
    A theme that gives these images turns them on, so its windows and plugin windows share one look. */
+html[data-volt-images~='window.header'] .volt-card-header-shell {
+    isolation: isolate;
+}
+
+/* Under the title and the buttons of the header, also when they have no z-index of their own. */
 html[data-volt-images~='window.header'] .volt-card-header-shell::after {
     content: '';
     position: absolute;
     inset: 0;
-    z-index: 0;
+    z-index: -1;
     border: 0 solid transparent;
     border-image: var(--volt-image-window-header) var(--volt-image-window-header-slice) fill / var(--volt-image-window-header-width) stretch;
     pointer-events: none;
