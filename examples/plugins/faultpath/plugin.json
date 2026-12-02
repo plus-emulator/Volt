@@ -1,0 +1,7 @@
+{
+    "id": "faultpath",
+    "name": "Fault: texts file outside the plugin folder",
+    "version": "1.0.0",
+    "api": "1.0",
+    "texts": { "en": "../hello/texts/en.json" }
+}
