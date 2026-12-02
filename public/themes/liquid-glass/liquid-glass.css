@@ -7275,6 +7275,75 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 }
 
 /* ------------------------------------------------------------------ */
+/* Collectibles                                                        */
+/* ------------------------------------------------------------------ */
+
+/* The banner stays art. The open tab is a picture in the beige of the standard body; it gets the fill of the glass body it opens into. */
+.volt-collectibles-tab.is-selected {
+    border-radius: 8px 8px 0 0;
+    background: var(--lg-glass-solid);
+    box-shadow: inset 1px 1px 0 rgba(28, 34, 52, 0.35), inset -1px 0 0 rgba(28, 34, 52, 0.35);
+}
+
+/* The chosen set in the list uses the soft blue of selections. */
+.volt-collectibles-nav-highlight-outer {
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-select-edge);
+}
+
+.volt-collectibles-nav-highlight-inner {
+    border-radius: 9px;
+    background: var(--lg-select-soft);
+}
+
+.volt-collectibles-nav-title.is-active {
+    color: var(--lg-text);
+}
+
+/* Buttons are pills; the ones with a white caption (Buy, Collect) are the main action of their panel. */
+.volt-collectibles-button {
+    border: 1px solid var(--lg-hairline-strong);
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card);
+    color: var(--lg-text);
+    font-family: var(--lg-font);
+    image-rendering: auto;
+}
+
+.volt-collectibles-button:hover:not(:disabled) {
+    border-image: none;
+    background: #f7f8fa;
+}
+
+.volt-collectibles-button:active:not(:disabled) {
+    border-image: none;
+    background: var(--lg-card-sunken);
+}
+
+.volt-collectibles-button.is-white {
+    border-color: var(--lg-accent-edge);
+    background: var(--lg-accent);
+    color: var(--lg-text);
+    font-weight: 700;
+}
+
+.volt-collectibles-button.is-white:hover:not(:disabled) {
+    background: var(--lg-accent-hover);
+}
+
+.volt-collectibles-button.is-white:active:not(:disabled) {
+    background: var(--lg-accent-pressed);
+}
+
+.volt-collectibles-button:disabled {
+    border-image: none;
+    border-color: var(--lg-hairline);
+    background: var(--lg-card-soft);
+    color: var(--lg-text-muted);
+}
+
+/* ------------------------------------------------------------------ */
 /* Name change                                                         */
 /* ------------------------------------------------------------------ */
 
