@@ -7,6 +7,7 @@ export * from './collectiblesHubStore';
 export * from './collectiblesRewardBoxStore';
 export * from './createVoltStore';
 export * from './cursedDragonAdoptionStore';
+export * from './dailyTasksWindowStore';
 export * from './floorplanEditorStore';
 export * from './friendsWindows';
 export * from './gameCenterWindowStore';

@@ -21,6 +21,7 @@ import { InventoryJobs } from '../components/inventory/InventoryJobs';
 import { ModToolsJobs } from '../components/mod-tools/ModToolsJobs';
 import { NavigatorJobs } from '../components/navigator/NavigatorJobs';
 import { NavigatorWindowsJobs } from '../components/navigator/NavigatorWindowsJobs';
+import { DailyTasksJobs } from '../components/quests/DailyTasksJobs';
 import { QuestsJobs } from '../components/quests/QuestsJobs';
 import { RoomJobs } from '../components/room/RoomJobs';
 import { ToolbarJobs } from '../components/toolbar/ToolbarJobs';
@@ -55,6 +56,7 @@ const JOBS: readonly (readonly [name: string, job: FC<{}>])[] = [
     ['user-settings', UserSettingsJobs],
     ['vault', VaultJobs],
     ['quests', QuestsJobs],
+    ['daily-tasks', DailyTasksJobs],
     ['user-profile', UserProfileJobs],
     ['groups', GroupsJobs],
     ['group-forum', GroupForumJobs],

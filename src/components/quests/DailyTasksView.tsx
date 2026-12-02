@@ -1,9 +1,10 @@
-import { AddLinkEventTracker, CreateLinkEvent, DailyTaskData, GetSessionDataManager, ILinkEventTracker, RemoveLinkEventTracker } from '@volt/renderer';
+import { CreateLinkEvent, DailyTaskData, GetSessionDataManager } from '@volt/renderer';
 import { CSSProperties, FC, useEffect, useMemo, useRef, useState } from 'react';
 import { getDailyTaskImageUrl, getDailyTasksWindowCaption, IsTouchLayout, localizeWithFallback, useVoltLayout } from '../../api';
 import { ClassicScrollAreaView, VoltCardHeaderView, VoltCardView } from '../../common';
 import { NativeText } from '../../common/native-text/NativeText';
 import { useDailyTasks } from '../../hooks';
+import { useDailyTasksWindowStore } from '../../state';
 import { AchievementText, useAirFieldWidth } from '../achievements/AchievementText';
 import { AirAchievementProgressBar } from '../achievements/AirAchievementProgressBar';
 import { useAirScrollInput } from '../achievements/useAirScrollInput';
@@ -367,41 +368,14 @@ const TouchDailyTaskRowView: FC<{ task: DailyTaskData; onClaim: (task: DailyTask
  */
 export const DailyTasksView: FC<{}> = () => {
     const isTouch = IsTouchLayout(useVoltLayout());
-    const [isVisible, setIsVisible] = useState(false);
+    const isVisible = useDailyTasksWindowStore((state) => state.isVisible);
+    const setIsVisible = useDailyTasksWindowStore((state) => state.setVisible);
     const [showUnclaimed, setShowUnclaimed] = useState(false);
     const [position, setPosition] = useState<{ x: number; y: number }>(null);
     const [tick, setTick] = useState(0);
     const { activeTasks = [], unclaimedTasks = [], requestTasks = null, claimTask = null } = useDailyTasks();
 
     const hasClub = GetSessionDataManager().clubLevel > 0;
-
-    useEffect(() => {
-        const linkTracker: ILinkEventTracker = {
-            linkReceived: (url: string) => {
-                const parts = url.split('/');
-
-                if (parts.length < 2) return;
-
-                switch (parts[1]) {
-                    case 'open':
-                    case 'show':
-                        setIsVisible(true);
-                        return;
-                    case 'hide':
-                        setIsVisible(false);
-                        return;
-                    case 'toggle':
-                        setIsVisible((prevValue) => !prevValue);
-                        return;
-                }
-            },
-            eventUrlPrefix: 'dailytasks/'
-        };
-
-        AddLinkEventTracker(linkTracker);
-
-        return () => RemoveLinkEventTracker(linkTracker);
-    }, []);
 
     useEffect(() => {
         if (!isVisible) return;
