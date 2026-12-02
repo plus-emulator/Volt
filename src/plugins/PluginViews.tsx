@@ -14,8 +14,6 @@ import { PluginStatusView } from './PluginStatusView';
 import { PluginStatusEntry, ServerLink, usePluginStatus } from './pluginStatus';
 import { PluginScopeContext, publicParts } from './publicParts';
 
-const { Window, Text, LoadingSpinner } = publicParts;
-
 const PluginWindowView: FC<{ windowId: string; window: PluginWindow }> = ({ windowId, window }) => {
     const { pluginId, plugin, component: Component } = window;
     const scope = useMemo(() => ({ plugin, windowId, close: () => setPluginWindowOpen(windowId, () => false) }), [plugin, windowId]);
@@ -24,9 +22,9 @@ const PluginWindowView: FC<{ windowId: string; window: PluginWindow }> = ({ wind
         <PluginScopeContext value={scope}>
             <ErrorBoundary
                 fallback={
-                    <Window title={pluginId}>
-                        <Text>{localizeWithFallback('plugins.window.failed', 'This window stopped after an error.')}</Text>
-                    </Window>
+                    <publicParts.Window title={pluginId}>
+                        <publicParts.Text>{localizeWithFallback('plugins.window.failed', 'This window stopped after an error.')}</publicParts.Text>
+                    </publicParts.Window>
                 }
                 onError={(error) => {
                     if (scope.plugin) reportPluginError(scope.plugin, `the window ${windowId}`, error);
@@ -34,9 +32,9 @@ const PluginWindowView: FC<{ windowId: string; window: PluginWindow }> = ({ wind
             >
                 <Suspense
                     fallback={
-                        <Window title={pluginId}>
-                            <LoadingSpinner />
-                        </Window>
+                        <publicParts.Window title={pluginId}>
+                            <publicParts.LoadingSpinner />
+                        </publicParts.Window>
                     }
                 >
                     <Component />

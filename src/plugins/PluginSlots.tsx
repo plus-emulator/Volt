@@ -8,8 +8,6 @@ import { PluginPanel, PluginSettingsTab, setSettingsTabOpen, sortByOrder, usePlu
 import { reportPluginError } from './pluginRuntime';
 import { PluginScopeContext, publicParts } from './publicParts';
 
-const { Window, LoadingSpinner } = publicParts;
-
 /** Draws one part of a plugin. An error removes only this part and counts for the plugin. */
 const PluginPanelView: FC<{ panel: PluginPanel; kind: string; close?: () => void; frame?: (content: ReactNode) => ReactNode }> = ({
     panel,
@@ -28,7 +26,7 @@ const PluginPanelView: FC<{ panel: PluginPanel; kind: string; close?: () => void
                     if (scope.plugin) reportPluginError(scope.plugin, `the ${kind} ${id}`, error);
                 }}
             >
-                <Suspense fallback={frame(<LoadingSpinner />)}>{frame(<Component />)}</Suspense>
+                <Suspense fallback={frame(<publicParts.LoadingSpinner />)}>{frame(<Component />)}</Suspense>
             </ErrorBoundary>
         </PluginScopeContext>
     );
@@ -182,9 +180,9 @@ const PluginSettingsWindowView: FC<{ tab: PluginSettingsTab }> = ({ tab }) => {
         <PluginPanelView
             close={close}
             frame={(content) => (
-                <Window title={tab.label} width={300}>
+                <publicParts.Window title={tab.label} width={300}>
                     {content}
-                </Window>
+                </publicParts.Window>
             )}
             kind="settings tab"
             panel={tab}
