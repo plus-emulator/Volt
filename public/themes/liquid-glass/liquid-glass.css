@@ -1398,9 +1398,12 @@ input[type='radio']:active {
     }
 }
 
-/* 6 px higher than Volt places it, so it keeps a clear gap above the end of the toolbar group. */
 [data-volt-part='chat-field'].swf-chat-input {
     image-rendering: auto;
+}
+
+/* 6 px higher than Volt places it, so it keeps a clear gap above the end of the toolbar group. */
+html:not([data-volt-touch='on']) [data-volt-part='chat-field'].swf-chat-input {
     translate: 0 -6px;
 }
 
@@ -1874,7 +1877,7 @@ html:not([data-volt-touch='on']) div:has(> .volt-right-side__purse) {
 }
 
 /* 5 px above the toolbar group, as the standard look keeps it above its bar. */
-[data-volt-part='room-tools'] {
+html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
     translate: 0 -5px;
 }
 
