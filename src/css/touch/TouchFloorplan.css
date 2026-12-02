@@ -49,7 +49,7 @@ html[data-volt-touch='on'] .volt-floorplan-window.volt-card-shell.volt-card-fram
     font-weight: 700 !important;
     line-height: 18px !important;
     text-align: center !important;
-    color: #ffffff !important;
+    color: var(--volt-card-title) !important;
     transform: translateY(-50%) !important;
 }
 
@@ -826,7 +826,7 @@ html[data-volt-touch='on'] .volt-floorplan-import.is-touch-import.volt-card-shel
     font-weight: 700 !important;
     line-height: 18px !important;
     text-align: center !important;
-    color: #ffffff !important;
+    color: var(--volt-card-title) !important;
     transform: translateY(-50%) !important;
 }
 

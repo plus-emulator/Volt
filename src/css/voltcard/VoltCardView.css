@@ -203,7 +203,7 @@
     height: 15px !important;
     min-height: 15px !important;
     margin: 0 !important;
-    color: #ffffff !important;
+    color: var(--volt-card-title) !important;
     font-family: HabboAirUbuntu, UbuntuRegular, sans-serif !important;
     font-size: 12px !important;
     font-weight: 700 !important;
