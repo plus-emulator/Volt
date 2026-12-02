@@ -11,6 +11,7 @@ import { NavigatorJobs } from '../components/navigator/NavigatorJobs';
 import { NavigatorWindowsJobs } from '../components/navigator/NavigatorWindowsJobs';
 import { RoomJobs } from '../components/room/RoomJobs';
 import { ToolbarJobs } from '../components/toolbar/ToolbarJobs';
+import { TraxEditorJobs } from '../components/trax-editor/TraxEditorJobs';
 import { UserProfileJobs } from '../components/user-profile/UserProfileJobs';
 import { UserSettingsJobs } from '../components/user-settings/UserSettingsJobs';
 import { VoltbubbleHiddenJobs } from '../components/voltbubblehidden/VoltbubbleHiddenJobs';
@@ -30,7 +31,8 @@ const JOBS: readonly (readonly [name: string, job: FC<{}>])[] = [
     ['groups', GroupsJobs],
     ['group-forum', GroupForumJobs],
     ['help', HelpJobs],
-    ['guide-tool', GuideToolJobs]
+    ['guide-tool', GuideToolJobs],
+    ['trax-editor', TraxEditorJobs]
 ];
 
 /** Each job has its own guard, so one failed job does not stop the client or the other jobs. */

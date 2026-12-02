@@ -1,6 +1,6 @@
-import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@volt/renderer';
-import { FC, useCallback, useEffect, useState } from 'react';
+import { FC } from 'react';
 import { lazyWindow } from '../../common/lazyWindow';
+import { useTraxEditorWindowStore } from '../../state/traxEditorWindowStore';
 
 const LazyTraxEditorWindow = lazyWindow(
     () => import('./TraxEditorWindow').then((module) => ({ default: module.TraxEditorWindow })),
@@ -9,43 +9,10 @@ const LazyTraxEditorWindow = lazyWindow(
 
 export const TraxEditorView: FC<{}> = () =>
 {
-    const [hasOpened, setHasOpened] = useState(false);
-    const [isVisible, setIsVisible] = useState(false);
-
-    useEffect(() =>
-    {
-        const linkTracker: ILinkEventTracker = {
-            linkReceived: (url: string) =>
-            {
-                const parts = url.split('/');
-                if (parts.length < 2) return;
-
-                switch (parts[1])
-                {
-                    case 'show':
-                        setHasOpened(true);
-                        setIsVisible(true);
-                        return;
-                    case 'hide':
-                        setIsVisible(false);
-                        return;
-                }
-            },
-            eventUrlPrefix: 'trax-editor/'
-        };
-
-        AddLinkEventTracker(linkTracker);
-
-        return () => RemoveLinkEventTracker(linkTracker);
-    }, []);
-
-    const closeEditor = useCallback(() => setIsVisible(false), []);
-
-    const handleChunkError = useCallback(() =>
-    {
-        setIsVisible(false);
-        setHasOpened(false);
-    }, []);
+    const hasOpened = useTraxEditorWindowStore((state) => state.hasOpened);
+    const isVisible = useTraxEditorWindowStore((state) => state.isVisible);
+    const closeEditor = useTraxEditorWindowStore((state) => state.hide);
+    const handleChunkError = useTraxEditorWindowStore((state) => state.reset);
 
     if (!hasOpened) return null;
 
