@@ -60,6 +60,7 @@ import { localizeWithFallback } from '../../api/utils/localizeWithFallback';
 import { useMessageEvent } from '../events';
 import { useHotelAlertToastStore } from './hotelAlertToastStore';
 import { beforeNotification } from '../../plugins/pluginExtensions';
+import { PLUGIN_STATUS_LINK } from '../../plugins/pluginParts';
 
 const cleanText = (text: string) => (text && text.length ? text.replace(/\\r/g, '\r') : '');
 
@@ -178,7 +179,8 @@ const useNotificationStore = () => {
 
     const showSingleBubble = useCallback(
         (message: string, type: string, imageUrl: string = null, internalLink: string = null, senderName: string = '', nftOpening: NotificationNftOpening = null) => {
-            if (bubblesDisabled) return;
+            // The notice to staff about a failed theme or plugin always shows.
+            if (bubblesDisabled && internalLink !== PLUGIN_STATUS_LINK) return;
 
             beforeNotification('bubble', message, '', internalLink, (shownMessage) => {
                 const notificationItem = new NotificationBubbleItem(shownMessage, type, imageUrl, internalLink, senderName, nftOpening);
