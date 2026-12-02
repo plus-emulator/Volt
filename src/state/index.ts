@@ -3,6 +3,7 @@ export * from './badgeLeaderboardWindowStore';
 export * from './buildersClubStore';
 export * from './cameraWindowStore';
 export * from './chatHistoryWindowStore';
+export * from './collectiblesHubStore';
 export * from './createVoltStore';
 export * from './cursedDragonAdoptionStore';
 export * from './floorplanEditorStore';

@@ -1,6 +1,6 @@
 import { FC, useCallback, useState } from 'react';
 import { lazyWindow } from '../../common/lazyWindow';
-import { useCollectiblesHub } from '../../hooks/collectibles/useCollectiblesHub';
+import { useCollectiblesHubStore } from '../../state';
 
 const LazyCollectiblesHubWindow = lazyWindow(
     () => import('./CollectiblesHubWindow').then((module) => ({ default: module.CollectiblesHubWindow })),
@@ -8,7 +8,8 @@ const LazyCollectiblesHubWindow = lazyWindow(
 );
 
 export const CollectiblesHubView: FC<{}> = () => {
-    const { hubWindow, hide } = useCollectiblesHub();
+    const hubWindow = useCollectiblesHubStore((state) => state.hubWindow);
+    const hide = useCollectiblesHubStore((state) => state.hide);
     const [chunkFailed, setChunkFailed] = useState(false);
     const [prevHubWindow, setPrevHubWindow] = useState(hubWindow);
 

@@ -6,6 +6,7 @@ import { BadgeLeaderboardJobs } from '../components/badge-leaderboard/BadgeLeade
 import { CameraWidgetJobs } from '../components/camera/CameraWidgetJobs';
 import { CatalogJobs } from '../components/catalog/CatalogJobs';
 import { ChatHistoryJobs } from '../components/chat-history/ChatHistoryJobs';
+import { CollectiblesHubJobs } from '../components/collectibles/CollectiblesHubJobs';
 import { CursedDragonAdoptionJobs } from '../components/cursed-dragon-adoption/CursedDragonAdoptionJobs';
 import { FloorplanEditorJobs } from '../components/floorplan-editor/FloorplanEditorJobs';
 import { FriendsJobs } from '../components/friends/FriendsJobs';
@@ -45,6 +46,7 @@ const JOBS: readonly (readonly [name: string, job: FC<{}>])[] = [
     ['inventory', InventoryJobs],
     ['catalog', CatalogJobs],
     ['cursed-dragon-adoption', CursedDragonAdoptionJobs],
+    ['collectibles-hub', CollectiblesHubJobs],
     ['friends', FriendsJobs],
     ['user-settings', UserSettingsJobs],
     ['user-profile', UserProfileJobs],
