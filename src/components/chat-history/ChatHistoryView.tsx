@@ -1,13 +1,14 @@
-import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@volt/renderer';
-import { FC, useEffect, useMemo, useRef, useState } from 'react';
+import { FC, useEffect, useMemo, useRef } from 'react';
 import { ChatEntryType, IsPhoneLayout, useVoltLayout } from '../../api';
 import { useChatHistory } from '../../hooks';
+import { useChatHistoryWindowStore } from '../../state';
 import { ChatHistoryBubbleView } from './ChatHistoryBubbleView';
 import { ChatHistoryTouchView } from './ChatHistoryTouchView';
 import { getNativeChatGeometry } from '../room/widgets/chat/nativeChatScroller';
 
 export const ChatHistoryView: FC<{}> = (props) => {
-    const [isVisible, setIsVisible] = useState(false);
+    const isVisible = useChatHistoryWindowStore((state) => state.isVisible);
+    const setIsVisible = useChatHistoryWindowStore((state) => state.setVisible);
     const { chatHistory = [] } = useChatHistory();
     const elementRef = useRef<HTMLDivElement>(null);
     const prevChatLength = useRef<number>(0);
@@ -25,33 +26,6 @@ export const ChatHistoryView: FC<{}> = (props) => {
             prevChatLength.current = filteredChatHistory.length;
         }
     }, [filteredChatHistory, isVisible]);
-
-    useEffect(() => {
-        const linkTracker: ILinkEventTracker = {
-            linkReceived: (url: string) => {
-                const parts = url.split('/');
-
-                if (parts.length < 2) return;
-
-                switch (parts[1]) {
-                    case 'show':
-                        setIsVisible(true);
-                        return;
-                    case 'hide':
-                        setIsVisible(false);
-                        return;
-                    case 'toggle':
-                        setIsVisible((prevValue) => !prevValue);
-                        return;
-                }
-            },
-            eventUrlPrefix: 'chat-history/'
-        };
-
-        AddLinkEventTracker(linkTracker);
-
-        return () => RemoveLinkEventTracker(linkTracker);
-    }, []);
 
     if (!isVisible) return null;
 
