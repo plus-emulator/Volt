@@ -102,17 +102,30 @@ export interface ThemeImage {
 const themeImages = new Map<ThemeImageName, ThemeImage>();
 
 let hasThemeLook = false;
+const lookListeners = new Set<() => void>();
+
+const setThemeLook = (value: boolean) => {
+    hasThemeLook = value;
+    for (const listener of [...lookListeners]) listener();
+};
 
 /** True while a theme changes the look with values, images or CSS. Text rasters then keep a transparent background. */
 export const isThemeLookActive = () => hasThemeLook;
 
-/** Marks that a theme changes the look. Returns the undo. */
-export const markThemeLook = () => {
-    hasThemeLook = true;
+/** Calls the listener when a theme look starts or ends. `useThemeLookActive` is the hook for it. */
+export const subscribeThemeLook = (listener: () => void) => {
+    lookListeners.add(listener);
 
     return () => {
-        hasThemeLook = false;
+        lookListeners.delete(listener);
     };
+};
+
+/** Marks that a theme changes the look. Returns the undo. */
+export const markThemeLook = () => {
+    setThemeLook(true);
+
+    return () => setThemeLook(false);
 };
 
 export const isThemeImageName = (name: string): name is ThemeImageName => Object.hasOwn(THEME_IMAGES, name);

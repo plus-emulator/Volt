@@ -1,5 +1,5 @@
 import { CSSProperties, FC, useEffect, useRef, useState } from 'react';
-import { isThemeLookActive } from '../../plugins/themeImages';
+import { useThemeLookActive } from '../../plugins/useThemeLookActive';
 import { NativeText } from './NativeText';
 
 /**
@@ -215,7 +215,8 @@ export const SubpixelText: FC<SubpixelTextProps> = ({
     const [size, setSize] = useState<{ width: number; height: number }>(null);
     const [fallback, setFallback] = useState(false);
     // A theme can change the colour behind the text, so the text keeps a transparent background then, as NativeText does.
-    const transparent = transparentProp || isThemeLookActive();
+    const hasThemeLook = useThemeLookActive();
+    const transparent = transparentProp || hasThemeLook;
     const [linkBox, setLinkBox] = useState<{ left: number; width: number }>(null);
     // Arrays change identity on every render; the effect keys on their contents.
     const underlineKey = underline === true ? 'line' : underline ? underline.join(',') : '';
