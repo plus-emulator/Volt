@@ -14,6 +14,7 @@ const LONGEST_LABEL = 200;
 const MOST_OPTIONS = 64;
 const KINDS: readonly string[] = ['effect', 'condition', 'trigger'];
 const MAX_INT = 0x7fffffff;
+const MIN_INT = -0x80000000;
 
 export interface WiredEditorRegistration {
     plugin: PluginInstance;
@@ -54,19 +55,23 @@ const readField = (value: unknown): WiredField | null => {
             const { slot, min, max } = value;
             const fallback = value.default;
 
-            if (!isInt(slot, 0, LAST_SLOT) || !isInt(min, -MAX_INT, MAX_INT) || !isInt(max, min, MAX_INT) || !isInt(fallback, min, max)) return null;
+            if (!isInt(slot, 0, LAST_SLOT) || !isInt(min, MIN_INT, MAX_INT) || !isInt(max, min, MAX_INT) || !isInt(fallback, min, max)) return null;
+
+            // The form of these fields can only give these values, so another range would let a value outside the field through.
+            if ((type === 'check' && (min !== 0 || max !== 1)) || (type === 'team' && (min !== 1 || max !== 4))) return null;
 
             if (type !== 'choice') return { type, label, slot, min, max, default: fallback };
 
             const { options } = value;
 
-            if (!Array.isArray(options) || options.length > MOST_OPTIONS || !options.every((option) => isText(option, LONGEST_LABEL))) return null;
+            if (!Array.isArray(options) || !options.length || options.length > MOST_OPTIONS || !options.every((option) => isText(option, LONGEST_LABEL))) return null;
+            if (min !== 0 || max !== options.length - 1) return null;
 
             return { type, label, slot, min, max, default: fallback, options: [...options] };
         }
         case 'text':
         case 'furni':
-            return isInt(value.max, 0, MAX_INT) ? { type, label, max: value.max } : null;
+            return isInt(value.max, 1, MAX_INT) ? { type, label, max: value.max } : null;
         case 'userSource':
         case 'furniSource':
         case 'delay':

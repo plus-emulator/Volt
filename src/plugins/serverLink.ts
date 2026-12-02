@@ -221,7 +221,7 @@ const receive = (event: PluginMessageEvent) => {
     }
 
     if (name === WIRED_LIST) {
-        takeWiredList(data);
+        if (requestId === 0) takeWiredList(data);
         return;
     }
 

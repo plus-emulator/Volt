@@ -188,6 +188,8 @@ const PluginBoxEditor: FC<{ entry: WiredEditorEntry; kind: WiredKind }> = ({ ent
         if (mostFurni === null || pickLimit >= trigger.maximumItemSelectionCount) return;
 
         setAllowedFurniCheck((roomObject) => furniIds.includes(roomObject.id) || furniIds.length < pickLimit);
+
+        return () => setAllowedFurniCheck(null);
     }, [furniIds, mostFurni, pickLimit, trigger, setAllowedFurniCheck]);
 
     /** Puts the values into the save packet: one int per slot, and only the parts that the box has fields for. */
