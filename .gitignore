@@ -59,12 +59,12 @@ AGENTS.md
 CLAUDE.md
 /docs/
 
-# Built by packages/plugin-sdk and examples/plugins
+# Built by packages/plugin-sdk and examples/build.mjs
 /packages/plugin-sdk/standins/
 /packages/plugin-sdk/types/
 /packages/plugin-sdk/.types-build/
 /packages/plugin-sdk/standard-images/
-/examples/plugins/dist/
+/examples/dist/
 
 # The plugins and themes of a hotel are not part of a Volt release
 /public/plugins/

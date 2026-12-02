@@ -18,6 +18,7 @@ import {
     Slider,
     Tabs,
     Text,
+    WiredNumberField,
     Window
 } from 'volt-plugin-sdk';
 import type { PluginEventName, VoltPluginApi } from 'volt-plugin-sdk';
@@ -28,12 +29,40 @@ type Colour = 'blue' | 'green' | 'red';
 const COLOURS: Record<Colour, string> = { blue: '#1e6fa8', green: '#2e7d32', red: '#b71c1c' };
 const EVENTS: PluginEventName[] = ['room.entered', 'room.left', 'avatar.clicked', 'furni.clicked', 'chat.received', 'purse.changed'];
 
-/** Every extension point of plugin API 1.2 in one plugin. Each step writes a console line that starts with [extras]. */
+/**
+ * Every extension point of plugin API 1.2 in one plugin. Messages need a server part, so the battle pass shows them.
+ * Each step writes a console line that starts with [extras].
+ */
 export default definePlugin({
     activate(volt: VoltPluginApi) {
         const log = (line: string, value?: unknown) => console.info(`[extras] ${line}`, value === undefined ? '' : JSON.stringify(value));
         const events = volt.store<string[]>([]);
-        const remember = (line: string) => events.set((list) => [...list, line].slice(-10));
+        const clock = volt.store(new Date().toLocaleTimeString());
+        const toolbarButton = volt.toolbar.add({
+            id: 'extras.button',
+            icon: volt.asset('img/icon.png'),
+            label: 'extras.title',
+            order: 50,
+            onClick: () => volt.windows.toggle('extras.main')
+        });
+        const remember = (line: string) => {
+            events.set((list) => [...list, line].slice(-10));
+            toolbarButton.setBadge(events.get().length);
+        };
+
+        log(`activate ${volt.id} ${volt.version}`);
+        volt.styles.add('.extras-note { color: #1e6fa8; font-style: italic; }');
+        volt.storage.set('starts', volt.storage.get('starts', 0) + 1);
+        volt.timers.every(1000, () => clock.set(new Date().toLocaleTimeString()));
+        volt.timers.after(2000, () => log('a timer after 2 seconds'));
+        volt.links.register('extras/open', (link) => {
+            log('link', link);
+            volt.windows.open('extras.main');
+        });
+        // A server box with its own editor names `extras.editor` as its component.
+        volt.wired.registerEditor('extras.editor', ({ values, change }) => (
+            <WiredNumberField label="Extras: a number" value={values.numbers[0] ?? 0} min={0} max={10} onChange={(value) => change({ numbers: [value] })} />
+        ));
 
         for (const name of EVENTS)
             volt.events.on(name, (value) => {
@@ -232,6 +261,15 @@ export default definePlugin({
                     <Text>{`Furni: ${furni ? `${furni.name} (${furni.className})` : '-'}`}</Text>
                     <Text>{`Badge ${badge.code}: ${badge.name}`}</Text>
                     <Text>{`Currency -1: ${credits.name}`}</Text>
+                    <Text bold>Dialogs, links and storage</Text>
+                    <Text>{`Started ${volt.storage.get('starts', 0)} times in this browser. The time is ${clock.use()}.`}</Text>
+                    <span className="extras-note">{'This line has the CSS of the plugin.'}</span>
+                    <Flex gap={2}>
+                        <Button onClick={async () => log('confirm', await volt.dialogs.confirm({ title: 'Extras', message: 'Do you like this plugin?' }))}>Confirm</Button>
+                        <Button onClick={async () => log('prompt', await volt.dialogs.prompt({ title: 'Extras', message: 'Your name?', value: player?.name ?? '' }))}>Prompt</Button>
+                        <Button onClick={() => volt.dialogs.alert({ title: 'Extras', message: 'A notice of a plugin.' })}>Notice</Button>
+                        <Button onClick={() => volt.links.open('navigator/toggle')}>Navigator</Button>
+                    </Flex>
                     <Flex gap={2}>
                         <Button onClick={() => volt.notifications.bubble({ message: 'change me' })}>Bubble</Button>
                         <Button onClick={() => volt.notifications.alert({ title: 'Extras', message: 'An alert of a plugin. <i>No HTML here.</i>' })}>Alert</Button>

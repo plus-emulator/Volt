@@ -2,11 +2,33 @@
     "id": "lagoon",
     "name": "Lagoon",
     "version": "1.0.0",
-    "authors": ["Volt"],
+    "authors": [
+        "Volt"
+    ],
     "contract": "1.1",
     "tokens": {
         "--volt-card-surface": "#e8f6f7",
         "--habbo-tab": "#7cc9cf"
     },
-    "styles": ["lagoon.css"]
+    "images": {
+        "button.hover": "img/button.hover.png",
+        "button": "img/button.png",
+        "button.pressed": "img/button.pressed.png",
+        "scrollbar.thumb.bottom": "img/scrollbar.thumb.bottom.png",
+        "scrollbar.thumb.middle": "img/scrollbar.thumb.middle.png",
+        "scrollbar.thumb.top": "img/scrollbar.thumb.top.png",
+        "tab.left": "img/tab.left.png",
+        "tab.middle": "img/tab.middle.png",
+        "tab.right": "img/tab.right.png",
+        "tab.selected.left": "img/tab.selected.left.png",
+        "tab.selected.middle": "img/tab.selected.middle.png",
+        "tab.selected.right": "img/tab.selected.right.png",
+        "window.close.hover": "img/window.close.hover.png",
+        "window.close": "img/window.close.png",
+        "window.close.pressed": "img/window.close.pressed.png",
+        "window.frame": "img/window.frame.png"
+    },
+    "styles": [
+        "lagoon.css"
+    ]
 }
