@@ -181,6 +181,16 @@
         right: 9px !important;
     }
 
+    /* Windows without the Habbo frame have a 31 px header. Their close button and title sit on the same line as in the
+       framed windows: the button 8 px from the top, the capitals of the title on its middle line. */
+    .volt-card-shell:not(.volt-card-frame-3) > .volt-card-header-shell .volt-card-close-button {
+        top: 18px !important;
+    }
+
+    .volt-card-shell:not(.volt-card-frame-3) > .volt-card-header-shell .volt-card-title {
+        top: 3px !important;
+    }
+
     [data-volt-part='window-close'] {
         width: 20px !important;
         height: 20px !important;
