@@ -16,6 +16,8 @@ npm install
 
 When the SDK is on npm, the first command is `npx --yes --package=volt-plugin-sdk volt-plugin create plugin clock`.
 
+The new project uses the SDK file by its full path, which is in `package.json`. Keep the file where it is. When you move it, change the path in `package.json` and run `npm install` again.
+
 The id `clock` is also the name of the folder. An id has 3 to 24 lower-case letters and digits, and starts with a letter. `core` and `volt` are not allowed. Every id that the plugin gives starts with its id and a dot, such as `clock.main`.
 
 The project has these files:
@@ -27,10 +29,13 @@ The project has these files:
 | `src/style.css` | The Tailwind classes of the plugin. |
 | `public/` | Files that the build copies as they are: texts, images and sounds. |
 | `vite.config.mjs` | The build settings of the SDK. Keep them. |
+| `package.json`, `tsconfig.json` | The packages and the type settings of the project. |
+
+Do not install `react`. The build takes the React of Volt, and `@types/react` gives the types.
 
 ## 2. Write the code
 
-Change `src/index.tsx` to this:
+The template has a small sample window. Replace `src/index.tsx` with this:
 
 <!-- sample: docs/plugins/samples/clock/src/index.tsx -->
 ```tsx
@@ -75,7 +80,11 @@ export default definePlugin({
 
 ## 3. Add the texts
 
-Texts go in one file per language. `%time%` is replaced by the value `time`. Change `public/texts/en.json` to this:
+Texts go in one file per language. `%time%` is replaced by the value `time`. Start each key with the plugin id and a dot, so it does not clash with a text of the hotel or of another plugin. A text of the hotel with the same key wins over the text of the plugin.
+
+The `label` of a toolbar button is a text key, or a plain text. Volt shows it when the mouse is on the button. The icon is a PNG file; Volt fits it into a square of 37 pixels.
+
+Replace `public/texts/en.json` with this, so the keys of the template are gone:
 
 <!-- sample: docs/plugins/samples/clock/public/texts/en.json -->
 ```json
@@ -144,6 +153,8 @@ The build is always a production build. It takes React, the Renderer and the sha
 Staff see each plugin in the plugin status window: its version, its state and the last errors. See [Limits and failures](limits.md).
 
 ## Next steps
+
+- A theme can replace the toolbar of Volt, and a theme toolbar does not draw the buttons of plugins. So give your window a second way in, for example an entry in the "me" menu (`volt.menus`), a link (`volt.links`) or a chat command (`volt.chat`).
 
 - See each change at once with [development mode](development-mode.md).
 - Use more [extension points](extension-points.md): menus, chat commands, settings, events and more.

@@ -24,7 +24,9 @@ The project has every name of the [contract](contract.md) with its standard valu
 | `src/index.tsx` | The code of the theme, with the list of the parts it can replace. |
 | `src/style.css` | The Tailwind classes of the theme code. |
 
-A fresh project looks like the standard look of Volt. Change what you need and remove the rest: each value and image that you remove keeps its standard value, also in later Volt versions.
+A fresh project looks like the standard look of Volt. Change what you need and remove the rest: each value and image that you remove keeps its standard value, also in later Volt versions. You can remove the whole `images` block and the files in `public/img/` that you do not use; files that `theme.json` does not name only make the build larger.
+
+To see what a value changes, set it to a loud colour such as `#ff00ff`, and look at the hotel. [Development mode](development-mode.md) shows each change at once.
 
 ## 2. The four levels
 
@@ -152,6 +154,7 @@ export const SunsetToolbar = ({ isInRoom }: PartProps['core.toolbar']) => {
 
 - `CreateLinkEvent` and `VisitDesktop` come from open access: `volt-plugin-sdk/volt` has the hooks, helpers, stores and components of Volt, and `volt-plugin-sdk/renderer` has the Renderer. Open access can change in a Volt update, so check your theme after each update.
 - `Place` marks where Volt draws a part that belongs in this part: here the chat field and the friend bar. Without it, Volt draws them at their standard place.
+- Each part gets the props of `PartProps` in the SDK. `core.toolbar` and `core.root` get `isInRoom`, which is false while the hotel view shows. The other parts get no props.
 - `VoltPart` draws a part of Volt where your part wants it, for example `<VoltPart id="core.inventory" />` in a theme that replaces `core.root`.
 - Volt keeps the work of each part, such as packets and links, outside the part. So a replaced part only draws.
 - A theme can do everything a plugin can do. Its code gets the theme API (`theme`), not the `volt` object.
@@ -171,7 +174,7 @@ When a theme does not offer the pick, a player can still go back: open the hotel
 npm run build
 ```
 
-The build writes the theme into `dist/`: `theme.json` with the entry file, the code `index-<hash>.js`, the Tailwind classes `style-<hash>.css`, and the files of `public/`. The Tailwind classes of a theme go into the same CSS layers as the Tailwind classes of Volt, so a component copied from Volt looks the same in the theme.
+The build writes the theme into `dist/`: `theme.json` with the entry file, the code `index-<hash>.js`, the Tailwind classes `style-<hash>.css`, and the files of `public/`. The build adds the Tailwind file at the end of `styles`. The name of your own CSS file is free. The Tailwind classes of a theme go into the same CSS layers as the Tailwind classes of Volt, so a component copied from Volt looks the same in the theme.
 
 ## 7. Offer the theme to the players
 
@@ -187,5 +190,7 @@ The build writes the theme into `dist/`: `theme.json` with the entry file, the c
 ```
 
 3. Load the hotel page again, and open the settings. The option "Theme" lists "Standard" and the name of each theme from its `theme.json`.
+
+`liquid-glass` in the sample is a theme that comes with Volt. List only the themes that are in the `themes` folder of the hotel.
 
 A pick applies at once, without a new login. Volt keeps it in the browser, per device. A pick that the hotel no longer offers is dropped, and the player gets `theme.active` again. See [Set up a hotel](hotel-setup.md).
