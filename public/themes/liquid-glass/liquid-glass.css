@@ -3384,8 +3384,9 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
     border: 0;
 }
 
-/* The search field has the top and the height of the two drop-downs beside it, and shows its focus on its edge. */
-.volt-inventory-window .volt-inventory-filter-search {
+/* The search field has the top and the height of the two drop-downs beside it, and shows its focus on its edge.
+   The touch layout has its own taller field. */
+html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-search {
     top: 2px;
     height: 21px;
 }
@@ -8069,12 +8070,6 @@ html[data-volt-touch='on'] .volt-inventory-window .volt-inventory-thumb.is-selec
 
 html[data-volt-touch='on'] .volt-inventory-window .volt-inventory-thumb.is-selected::after {
     border-width: 0;
-}
-
-html[data-volt-touch='on'] .volt-inventory-window .volt-inventory-thumb > .bg-red-700 {
-    border-color: var(--lg-hairline-strong);
-    border-radius: 6px;
-    color: var(--lg-text);
 }
 
 html[data-volt-touch='on'] :is(.volt-inventory-touch-bar, .volt-inventory-touch-bar-icon) {
