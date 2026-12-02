@@ -5746,9 +5746,35 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     }
 }
 
-/* The link on the blue card keeps the near black of Volt; the soft text colour of the theme is too weak on blue. */
-.volt-hc-center .bg-primary .mt-auto > span {
-    color: #151515;
+/* The payday and gift blocks are white cards like the other blocks, with the blue title of the benefits block. Light
+   text on the blue and green fills is too weak. */
+.volt-hc-center [data-volt-part='window-content'] .bg-primary {
+    background: var(--lg-card);
+}
+
+.volt-hc-center [data-volt-part='window-content'] .bg-success\/90 {
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-hc-center :is(.bg-primary, .bg-success\/90) .text-white,
+.volt-hc-center .bg-right-top > .font-bold {
+    color: var(--lg-focus);
+}
+
+.volt-hc-center :is(.bg-primary, .bg-success\/90) :is(.text-white\/80, .text-white\/90) {
+    color: var(--lg-text-soft);
+}
+
+/* The payday box is a soft panel with a hairline, not a second yellow area. */
+.volt-hc-center .bg-primary + [style*='background-image'] {
+    background: var(--lg-card-soft) !important;
+    box-shadow: inset 1px 0 var(--lg-hairline);
+}
+
+/* The benefit lines wrap before the picture on the right of their block. */
+.volt-hc-center .bg-right-top > .text-gray-700 {
+    max-width: 160px;
 }
 
 /* ------------------------------------------------------------------ */
