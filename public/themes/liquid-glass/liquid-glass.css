@@ -34,9 +34,9 @@
     --lg-select-soft: #e4f4fb;
     --lg-select-hover: #f0f8fc;
     --lg-select-ring: 0 0 0 2px var(--lg-select);
-    /* Tab pills are opaque, so all tabs of a row have the same shade whatever lies behind the window. */
-    --lg-tab: #e7e8ed;
-    --lg-tab-hover: #fbfbfd;
+    /* A tab that is not selected is a light tint of the glass, so it stays visible on every backdrop. */
+    --lg-tab: rgba(28, 34, 52, 0.08);
+    --lg-tab-hover: rgba(255, 255, 255, 0.7);
 
     /* Glass with blur behind it, and the solid fill that stands in for it. */
     --lg-glass: rgba(246, 247, 251, 0.92);
@@ -2339,6 +2339,40 @@ input[type='radio']:active {
     border-radius: 9px;
     background: none;
     box-shadow: inset 0 0 0 2px var(--lg-select);
+}
+
+/* Badge tiles use the whole 42 px cell, so the 40 px badge has a margin; the ring of the picked badge lies above it. */
+.volt-inventory-badge-cell::before {
+    inset: 0;
+    border-radius: 8px;
+}
+
+.volt-inventory-badge-cell.is-selected::after {
+    inset: 0;
+    z-index: 2;
+    border-radius: 8px;
+}
+
+/* The badge details are a white card with the same 5 px gap to the body on three sides. The 3 px border keeps the
+   places of its content; the hairline is drawn on its outer edge. */
+.volt-inventory-badges-footer {
+    height: 75px;
+    border-color: var(--lg-card);
+    border-image: none;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card);
+    outline: 1px solid var(--lg-hairline);
+    outline-offset: -1px;
+}
+
+/* The tall shop button of an empty tab is a rounded square, not a round blob. */
+.volt-inventory-empty-shop::before {
+    border-radius: 16px;
+}
+
+/* The two stacked buttons are 1 px apart; their pills are 2 px lower, so they keep a gap to each other and to the edge. */
+.volt-inventory-furni-actions .air-skin-button::before {
+    inset: 1px 0;
 }
 
 .volt-inventory-window .volt-inventory-thumb > .bg-red-700 {
