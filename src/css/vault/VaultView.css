@@ -120,36 +120,36 @@
 
 .volt-vault__button.is-claim {
     padding-left: 2px;
-    border-image: var(--habbo-skin-shiny) 5 fill / 5px stretch;
+    border-image: var(--volt-image-button-shiny) var(--volt-image-button-shiny-slice) fill / var(--volt-image-button-shiny-width) stretch;
 }
 
 .volt-vault__button.is-claim:hover:not(:disabled) {
-    border-image-source: var(--habbo-skin-shiny-hover);
+    border-image-source: var(--volt-image-button-shiny-hover);
 }
 
 .volt-vault__button.is-claim:active:not(:disabled) {
-    border-image-source: var(--habbo-skin-shiny-pressed);
+    border-image-source: var(--volt-image-button-shiny-pressed);
 }
 
 .volt-vault__button.is-claim:disabled {
-    border-image-source: var(--habbo-skin-shiny-disabled);
+    border-image-source: var(--volt-image-button-shiny-disabled);
     cursor: default;
 }
 
 .volt-vault__button.is-claim-all {
-    border-image: var(--habbo-skin-shiny-thick) 5 fill / 5px stretch;
+    border-image: var(--volt-image-button-thick) var(--volt-image-button-thick-slice) fill / var(--volt-image-button-thick-width) stretch;
 }
 
 .volt-vault__button.is-claim-all:hover:not(:disabled) {
-    border-image-source: var(--habbo-skin-shiny-thick-hover);
+    border-image-source: var(--volt-image-button-thick-hover);
 }
 
 .volt-vault__button.is-claim-all:active:not(:disabled) {
-    border-image-source: var(--habbo-skin-shiny-thick-pressed);
+    border-image-source: var(--volt-image-button-thick-pressed);
 }
 
 .volt-vault__button.is-claim-all:disabled {
-    border-image-source: var(--habbo-skin-shiny-thick-disabled);
+    border-image-source: var(--volt-image-button-thick-disabled);
     cursor: default;
 }
 

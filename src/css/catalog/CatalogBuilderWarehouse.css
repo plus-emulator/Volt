@@ -2,6 +2,8 @@
    catalogue frame 0xffb63c and the header 0x4e4844 / 0x2d2724, and catalog_ubuntu lists the tree without tabs. */
 .volt-catalog-window.is-builder.volt-card-shell.volt-card-frame-3 {
     --volt-card-frame-3: url("../../assets/images/habbo-skin/slices/frame-ubuntu-3-builder.png");
+    --volt-card-frame-3-slice: 33 10 10 10;
+    --volt-card-frame-3-width: 33px 10px 10px 10px;
     /* builders_club_topitem_template / builders_club_subitem_template */
     --catalog-standard-select: #ff8d00;
     --catalog-standard-select-outer: #ffb53c;

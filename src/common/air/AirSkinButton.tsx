@@ -1,4 +1,5 @@
-import { ButtonHTMLAttributes, CSSProperties, FC, ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { ButtonHTMLAttributes, CSSProperties, FC, ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { getThemeImage, ThemeImageName } from '../../plugins/themeImages';
 import { resolveLineMetrics, roundTiesEven } from '../native-text/Air32NativeTextRenderer';
 import { loadNativeFont, measureNativeText, NativeFontStyle } from '../native-text/NativeFont';
 import { NativeText } from '../native-text/NativeText';
@@ -67,6 +68,30 @@ export const AIR_BUTTONS = {
 } satisfies Record<string, AirButtonKind>;
 
 export type AirButtonKindName = keyof typeof AIR_BUTTONS;
+
+/** The named images of the theme that replace the skin of a kind. A state without a theme image keeps the Volt image. */
+const THEME_BUTTONS: Partial<Record<AirButtonKindName, ThemeImageName>> = {
+    default: 'button',
+    black: 'button.black',
+    shiny: 'button.shiny',
+    'shiny-thick': 'button.thick',
+    'shiny-thick-green': 'button.green',
+    red: 'button.red'
+};
+
+const STATE_NAMES: Record<SkinState, string> = { default: '', hover: '.hover', pressed: '.pressed', disabled: '.disabled' };
+
+const withThemeSkin = (name: AirButtonKindName): AirButtonKind => {
+    const kind: AirButtonKind = AIR_BUTTONS[name];
+    const image = THEME_BUTTONS[name];
+    const theme = (state: SkinState) => (image ? getThemeImage(`${image}${STATE_NAMES[state]}` as ThemeImageName) : null);
+
+    if (!Object.keys(STATE_NAMES).some((state: SkinState) => theme(state))) return kind;
+
+    const skin = Object.fromEntries(Object.keys(STATE_NAMES).map((state: SkinState) => [state, theme(state)?.url ?? kind.skin[state]])) as Record<SkinState, string>;
+
+    return { ...kind, skin, cap: theme('default')?.slice?.[0] ?? kind.cap };
+};
 
 const stretched = new Map<string, Promise<string>>();
 
@@ -184,7 +209,7 @@ export function useAirButton<T extends HTMLElement>({
     textStyle,
     skinColor
 }: AirButtonOptions) {
-    const air: AirButtonKind = AIR_BUTTONS[kind];
+    const air = useMemo(() => withThemeSkin(kind), [kind]);
     const fontStyle = textStyle ?? air.textStyle;
     const field = useLabelField(caption, fontStyle);
     const [left, top, right, bottom] = air.margins;

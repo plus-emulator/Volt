@@ -118,7 +118,7 @@
     box-sizing: border-box;
     padding: 0;
     border: 5px solid transparent !important;
-    border-image: var(--habbo-skin-shiny) 5 fill / 5px stretch !important;
+    border-image: var(--volt-image-button-shiny) var(--volt-image-button-shiny-slice) fill / var(--volt-image-button-shiny-width) stretch !important;
     background: transparent;
     color: #111;
     font: inherit;
@@ -128,9 +128,9 @@
     image-rendering: pixelated;
 }
 
-.volt-market-offer-list button:hover:not(:disabled) { border-image-source: var(--habbo-skin-shiny-hover) !important; }
-.volt-market-offer-list button:active:not(:disabled) { border-image-source: var(--habbo-skin-shiny-pressed) !important; }
-.volt-market-offer-list button:disabled { border-image-source: url('@/assets/images/habbo-skin/slices/button-shiny-disabled.png') !important; opacity: 1; }
+.volt-market-offer-list button:hover:not(:disabled) { border-image-source: var(--volt-image-button-shiny-hover) !important; }
+.volt-market-offer-list button:active:not(:disabled) { border-image-source: var(--volt-image-button-shiny-pressed) !important; }
+.volt-market-offer-list button:disabled { border-image-source: var(--volt-image-button-shiny-disabled) !important; opacity: 1; }
 
 .volt-market-offer-copy {
     align-self: flex-end;

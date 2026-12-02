@@ -19,6 +19,7 @@ const queryClient = new QueryClient({
 });
 
 import './css/habbo/HabboTheme.css';
+import './css/habbo/ThemeImages.css';
 import './css/index.css';
 
 import './css/avatar-editor/AvatarEditorView.css';

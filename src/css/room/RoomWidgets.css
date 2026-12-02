@@ -1639,7 +1639,7 @@
     height: 24px;
     padding: 0;
     border: 5px solid transparent;
-    border-image: url('../../assets/images/habbo-skin/slices/button-shiny-thick-default.png') 5 fill / 5px stretch;
+    border-image: var(--volt-image-button-thick) var(--volt-image-button-thick-slice) fill / var(--volt-image-button-thick-width) stretch;
     background: transparent;
     color: #000000;
     font: inherit;
@@ -1647,11 +1647,11 @@
 }
 
 .air-friend-request__accept:hover {
-    border-image-source: url('../../assets/images/habbo-skin/slices/button-shiny-thick-hover.png');
+    border-image-source: var(--volt-image-button-thick-hover);
 }
 
 .air-friend-request__accept:active {
-    border-image-source: url('../../assets/images/habbo-skin/slices/button-shiny-thick-pressed.png');
+    border-image-source: var(--volt-image-button-thick-pressed);
 }
 
 .air-friend-request__accept-icon {
@@ -1679,16 +1679,16 @@
     left: 173px;
     width: 19px;
     height: 20px;
-    background: url('../../assets/images/habbo-skin/slices/close-3-default.png') no-repeat;
+    background: var(--volt-image-window-close) no-repeat;
     cursor: pointer;
 }
 
 .air-friend-request__close:hover {
-    background-image: url('../../assets/images/habbo-skin/slices/close-3-hover.png');
+    background-image: var(--volt-image-window-close-hover);
 }
 
 .air-friend-request__close:active {
-    background-image: url('../../assets/images/habbo-skin/slices/close-3-pressed.png');
+    background-image: var(--volt-image-window-close-pressed);
 }
 
 /* avatar_info_widget: the 129x39 AIR bubble. The skin body sits 6px inside the window and the 13x9 pointer is bottom centred; the relationship icon (16x14 at 2,4) paints at 10,12.

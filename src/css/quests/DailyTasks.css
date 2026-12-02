@@ -77,15 +77,15 @@
 
 /* The unclaimed button is the thin shiny skin stretched to 30 rows. */
 .air-quest-get-hc.air-dt-unclaimed {
-    border-image-source: var(--habbo-skin-shiny);
+    border-image-source: var(--volt-image-button-shiny);
 }
 
 .air-quest-get-hc.air-dt-unclaimed:hover {
-    border-image-source: var(--habbo-skin-shiny-hover);
+    border-image-source: var(--volt-image-button-shiny-hover);
 }
 
 .air-quest-get-hc.air-dt-unclaimed:active {
-    border-image-source: var(--habbo-skin-shiny-pressed);
+    border-image-source: var(--volt-image-button-shiny-pressed);
 }
 
 .air-quest-get-hc.air-dt-unclaimed .air-achievement-text {

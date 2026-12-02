@@ -10,8 +10,7 @@ import shinyDefault from '../../assets/images/habbo-skin/slices/button-shiny-def
 import shinyDisabled from '../../assets/images/habbo-skin/slices/button-shiny-disabled.png';
 import shinyHover from '../../assets/images/habbo-skin/slices/button-shiny-hover.png';
 import shinyPressed from '../../assets/images/habbo-skin/slices/button-shiny-pressed.png';
-import frameBase from '../../assets/images/habbo-skin/slices/frame-ubuntu-3-base.png';
-import { useTintedSkin, VoltCardHeaderView, VoltCardView } from '../../common';
+import { useTintedFrame, useTintedSkin, VoltCardHeaderView, VoltCardView } from '../../common';
 import { useNotification } from '../../hooks';
 import { useCursedDragonAdoptionStore } from '../../state';
 import { CLAIM_STATE_AVAILABLE, CLAIM_STATE_CLAIMED, CLAIM_STATE_CLAIMING, getCurrentClaimId } from './CursedDragonAdoptionJobs';
@@ -65,7 +64,7 @@ export const CursedDragonAdoptionView: FC<{}> = () =>
     const claimState = useCursedDragonAdoptionStore((state) => state.claimState);
     const [isConfirming, setIsConfirming] = useState(false);
     const { showConfirm = null } = useNotification();
-    const frameImage = useTintedSkin(frameBase, FRAME_COLOR, 33);
+    const tintedFrameStyle = useTintedFrame(FRAME_COLOR);
 
     // :126-135
     const makeClaim = useCallback((choice: number) =>
@@ -114,7 +113,7 @@ export const CursedDragonAdoptionView: FC<{}> = () =>
             frameStyle={3}
             isResizable={false}
             nativeShadow
-            style={frameImage ? ({ '--volt-card-frame-3': frameImage } as CSSProperties) : undefined}
+            style={tintedFrameStyle}
             uniqueKey="cursed-dragon-adoption"
         >
             <VoltCardHeaderView headerText={LocalizeText('cursed_dragon_adoption.title')} onCloseClick={() => setIsVisible(false)} />

@@ -1,8 +1,7 @@
 import { CSSProperties, FC, MouseEvent, useState } from 'react';
 import { ICraftingFurni, LocalizeText } from '../../../../api';
 import craftBackground from '../../../../assets/images/crafting/craft_bg.png';
-import frameBase from '../../../../assets/images/habbo-skin/slices/frame-ubuntu-3-base.png';
-import { useTintedSkin } from '../../../../common';
+import { useTintedFrame } from '../../../../common';
 import { AirSkinButton } from '../../../../common/air/AirSkinButton';
 import { NativeText } from '../../../../common/native-text/NativeText';
 import { useFurnitureCraftingWidget } from '../../../../hooks';
@@ -100,7 +99,7 @@ export const FurnitureCraftingView: FC<{}> = () => {
         startCrafting,
         cancelProgress
     } = useFurnitureCraftingWidget();
-    const frameImage = useTintedSkin(isOpen ? frameBase : null, FRAME_COLOR, 33);
+    const tintedFrameStyle = useTintedFrame(FRAME_COLOR, isOpen);
     const [tooltip, setTooltip] = useState<TooltipState>(null);
 
     if (!isOpen) return null;
@@ -114,7 +113,7 @@ export const FurnitureCraftingView: FC<{}> = () => {
                 aria-modal="true"
                 className="volt-card-shell volt-card-frame-3 volt-crafting"
                 role="dialog"
-                style={frameImage ? ({ '--volt-card-frame-3': frameImage } as CSSProperties) : undefined}
+                style={tintedFrameStyle}
             >
                 <div className="volt-card-header-shell">
                     <span className="volt-card-title">{LocalizeText('crafting.title')}</span>

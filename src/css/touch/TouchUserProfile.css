@@ -106,7 +106,7 @@ html[data-volt-touch='on'] .volt-extended-profile-window {
         height: auto;
         padding: 4px 8px;
         border: 5px solid transparent;
-        border-image: url('../../assets/images/habbo-skin/slices/button-shiny-default.png') 5 fill / 5px stretch;
+        border-image: var(--volt-image-button-shiny) var(--volt-image-button-shiny-slice) fill / var(--volt-image-button-shiny-width) stretch;
         text-decoration: none;
         text-align: center;
         font-size: 13px !important;

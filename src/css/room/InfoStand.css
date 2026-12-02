@@ -776,9 +776,9 @@
     height: 23px;
     padding: 0;
     border: 3px solid transparent;
-    border-image-source: var(--habbo-skin-button);
-    border-image-slice: 3 fill;
-    border-image-width: 3px;
+    border-image-source: var(--volt-image-button);
+    border-image-slice: var(--volt-image-button-slice) fill;
+    border-image-width: var(--volt-image-button-width);
     border-image-repeat: stretch;
     background: transparent;
     color: #000000;
@@ -788,11 +788,11 @@
 }
 
 .volt-furni-infostand__shop:hover {
-    border-image-source: var(--habbo-skin-button-hover);
+    border-image-source: var(--volt-image-button-hover);
 }
 
 .volt-furni-infostand__shop:active {
-    border-image-source: var(--habbo-skin-button-pressed);
+    border-image-source: var(--volt-image-button-pressed);
 }
 
 .volt-furni-infostand__shop-icon {

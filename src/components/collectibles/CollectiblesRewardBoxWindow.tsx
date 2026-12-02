@@ -3,8 +3,7 @@ import { GetCollectibleProductName, GetCollectibleRarityColor, LocalizeText } fr
 import bgStar from '../../assets/images/collectibles/bg-star-300x300.png';
 import rarityFlag from '../../assets/images/collectibles/collectables-reward-rarity-flag.png';
 import scoreBackgroundGradient from '../../assets/images/collectibles/collectables-score-background-gradient.png';
-import frameBase from '../../assets/images/habbo-skin/slices/frame-ubuntu-3-base.png';
-import { useTintedSkin, VoltCardHeaderView, VoltCardView } from '../../common';
+import { useTintedFrame, useTintedSkin, VoltCardHeaderView, VoltCardView } from '../../common';
 import { useCollectiblesRewardBox } from '../../hooks/collectibles/useCollectiblesRewardBox';
 import { CollectibleProductPreviewView } from './CollectibleProductImageView';
 import { at, ShinyButton, SlotBorder, TintedBitmap } from './CollectiblesSkinView';
@@ -12,7 +11,7 @@ import { at, ShinyButton, SlotBorder, TintedBitmap } from './CollectiblesSkinVie
 export const CollectiblesRewardBoxWindow: FC<{}> = () => {
     const { reward, showNext } = useCollectiblesRewardBox();
     const rarityColor = GetCollectibleRarityColor(reward?.rarity);
-    const frameImage = useTintedSkin(reward ? frameBase : null, rarityColor, 33);
+    const tintedFrameStyle = useTintedFrame(rarityColor, !!reward);
     const starImage = useTintedSkin(bgStar, 0xffecac);
 
     if (!reward) return null;
@@ -23,7 +22,7 @@ export const CollectiblesRewardBoxWindow: FC<{}> = () => {
             frameStyle={3}
             isResizable={false}
             nativeShadow
-            style={frameImage ? ({ '--volt-card-frame-3': frameImage } as CSSProperties) : undefined}
+            style={tintedFrameStyle}
             uniqueKey="collectibles-reward-box"
         >
             <VoltCardHeaderView headerText={LocalizeText('collectibles.reward_box.notif.title')} onCloseClick={showNext} />

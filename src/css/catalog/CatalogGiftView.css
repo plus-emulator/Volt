@@ -600,18 +600,18 @@
     inset: 0;
     z-index: -1;
     border: 5px solid transparent;
-    border-image-source: var(--habbo-skin-shiny-thick);
-    border-image-slice: 5 fill;
-    border-image-width: 5px;
+    border-image-source: var(--volt-image-button-thick);
+    border-image-slice: var(--volt-image-button-thick-slice) fill;
+    border-image-width: var(--volt-image-button-thick-width);
     border-image-repeat: stretch;
 }
 
 .volt-catalog-gift-submit:hover::before {
-    border-image-source: var(--habbo-skin-shiny-thick-hover);
+    border-image-source: var(--volt-image-button-thick-hover);
 }
 
 .volt-catalog-gift-submit:active::before {
-    border-image-source: var(--habbo-skin-shiny-thick-pressed);
+    border-image-source: var(--volt-image-button-thick-pressed);
 }
 
 .volt-catalog-gift-submit:disabled {
@@ -621,5 +621,5 @@
 }
 
 .volt-catalog-gift-submit:disabled::before {
-    border-image-source: var(--habbo-skin-shiny-thick-disabled);
+    border-image-source: var(--volt-image-button-thick-disabled);
 }

@@ -1,40 +1,12 @@
 :root {
-    --habbo-skin-button: url("../../assets/images/habbo-skin/slices/button-default.png");
-    --habbo-skin-checkbox: url("../../assets/images/habbo-skin/slices/checkbox-default.png");
-    --habbo-skin-checkbox-checked: url("../../assets/images/habbo-skin/slices/checkbox-checked.png");
-    --habbo-skin-radio: url("../../assets/images/habbo-skin/slices/radio-default.png");
-    --habbo-skin-radio-checked: url("../../assets/images/habbo-skin/slices/radio-checked.png");
-    --habbo-skin-button-hover: url("../../assets/images/habbo-skin/slices/button-hover.png");
-    --habbo-skin-button-pressed: url("../../assets/images/habbo-skin/slices/button-pressed.png");
-    --habbo-skin-button-disabled: url("../../assets/images/habbo-skin/slices/button-disabled.png");
-    --habbo-skin-button-black: url("../../assets/images/habbo-skin/slices/button-black-default.png");
-    --habbo-skin-button-black-hover: url("../../assets/images/habbo-skin/slices/button-black-hover.png");
-    --habbo-skin-button-black-pressed: url("../../assets/images/habbo-skin/slices/button-black-pressed.png");
-    --habbo-skin-button-black-disabled: url("../../assets/images/habbo-skin/slices/button-black-disabled.png");
-    --habbo-skin-shiny: url("../../assets/images/habbo-skin/slices/button-shiny-default.png");
-    --habbo-skin-shiny-hover: url("../../assets/images/habbo-skin/slices/button-shiny-hover.png");
-    --habbo-skin-shiny-pressed: url("../../assets/images/habbo-skin/slices/button-shiny-pressed.png");
-    --habbo-skin-shiny-disabled: url("../../assets/images/habbo-skin/slices/button-shiny-disabled.png");
     --habbo-skin-shiny-green: url("../../assets/images/habbo-skin/slices/button-shiny-green-default.png");
     --habbo-skin-shiny-green-hover: url("../../assets/images/habbo-skin/slices/button-shiny-green-hover.png");
     --habbo-skin-shiny-green-pressed: url("../../assets/images/habbo-skin/slices/button-shiny-green-pressed.png");
     --habbo-skin-shiny-green-disabled: url("../../assets/images/habbo-skin/slices/button-shiny-green-disabled.png");
-    --habbo-skin-shiny-thick: url("../../assets/images/habbo-skin/slices/button-shiny-thick-default.png");
-    --habbo-skin-shiny-thick-hover: url("../../assets/images/habbo-skin/slices/button-shiny-thick-hover.png");
-    --habbo-skin-shiny-thick-pressed: url("../../assets/images/habbo-skin/slices/button-shiny-thick-pressed.png");
-    --habbo-skin-shiny-thick-disabled: url("../../assets/images/habbo-skin/slices/button-shiny-thick-disabled.png");
     --habbo-skin-shiny-large: url("../../assets/images/habbo-skin/slices/button-shiny-large-default.png");
     --habbo-skin-shiny-large-hover: url("../../assets/images/habbo-skin/slices/button-shiny-large-hover.png");
     --habbo-skin-shiny-large-pressed: url("../../assets/images/habbo-skin/slices/button-shiny-large-pressed.png");
     --habbo-skin-shiny-large-disabled: url("../../assets/images/habbo-skin/slices/button-shiny-large-disabled.png");
-    --habbo-skin-shiny-thick-green: url("../../assets/images/habbo-skin/slices/button-shiny-thick-green-default.png");
-    --habbo-skin-shiny-thick-green-hover: url("../../assets/images/habbo-skin/slices/button-shiny-thick-green-hover.png");
-    --habbo-skin-shiny-thick-green-pressed: url("../../assets/images/habbo-skin/slices/button-shiny-thick-green-pressed.png");
-    --habbo-skin-shiny-thick-green-disabled: url("../../assets/images/habbo-skin/slices/button-shiny-thick-green-disabled.png");
-    --habbo-skin-shiny-red: url("../../assets/images/habbo-skin/slices/button-shiny-red-default.png");
-    --habbo-skin-shiny-red-hover: url("../../assets/images/habbo-skin/slices/button-shiny-red-hover.png");
-    --habbo-skin-shiny-red-pressed: url("../../assets/images/habbo-skin/slices/button-shiny-red-pressed.png");
-    --habbo-skin-shiny-red-disabled: url("../../assets/images/habbo-skin/slices/button-shiny-red-disabled.png");
     --habbo-skin-shiny-e33934: url("../../assets/images/habbo-skin/slices/button-shiny-e33934-default.png");
     --habbo-skin-shiny-e33934-hover: url("../../assets/images/habbo-skin/slices/button-shiny-e33934-hover.png");
     --habbo-skin-shiny-e33934-pressed: url("../../assets/images/habbo-skin/slices/button-shiny-e33934-pressed.png");
@@ -54,9 +26,9 @@
 .volt-catalog-window .volt-catalog-swf-button,
 .volt-catalog-window .volt-catalog-swf-gift-button {
     border: 3px solid transparent !important;
-    border-image-source: var(--habbo-skin-button) !important;
-    border-image-slice: 3 fill !important;
-    border-image-width: 3px !important;
+    border-image-source: var(--volt-image-button) !important;
+    border-image-slice: var(--volt-image-button-slice) fill !important;
+    border-image-width: var(--volt-image-button-width) !important;
     border-image-repeat: stretch !important;
     background: transparent !important;
     box-shadow: none !important;
@@ -68,13 +40,13 @@
 
 .volt-catalog-window .volt-catalog-swf-button:hover,
 .volt-catalog-window .volt-catalog-swf-gift-button:hover {
-    border-image-source: var(--habbo-skin-button-hover) !important;
+    border-image-source: var(--volt-image-button-hover) !important;
     filter: none !important;
 }
 
 .volt-catalog-window .volt-catalog-swf-button:active,
 .volt-catalog-window .volt-catalog-swf-gift-button:active {
-    border-image-source: var(--habbo-skin-button-pressed) !important;
+    border-image-source: var(--volt-image-button-pressed) !important;
     filter: none !important;
 }
 
@@ -82,16 +54,16 @@
 .volt-catalog-window .volt-catalog-swf-button.pointer-events-none,
 .volt-catalog-window .volt-catalog-swf-gift-button:disabled,
 .volt-catalog-window .volt-catalog-swf-gift-button.pointer-events-none {
-    border-image-source: var(--habbo-skin-button-disabled) !important;
+    border-image-source: var(--volt-image-button-disabled) !important;
     color: #777777 !important;
     opacity: 1 !important;
 }
 
 .volt-catalog-window .volt-catalog-standard-gift-button {
     border: 5px solid transparent !important;
-    border-image-source: var(--habbo-skin-shiny) !important;
-    border-image-slice: 5 fill !important;
-    border-image-width: 5px !important;
+    border-image-source: var(--volt-image-button-shiny) !important;
+    border-image-slice: var(--volt-image-button-shiny-slice) fill !important;
+    border-image-width: var(--volt-image-button-shiny-width) !important;
     border-image-repeat: stretch !important;
     background: transparent !important;
     box-shadow: none !important;
@@ -101,16 +73,16 @@
 }
 
 .volt-catalog-window .volt-catalog-standard-gift-button:hover {
-    border-image-source: var(--habbo-skin-shiny-hover) !important;
+    border-image-source: var(--volt-image-button-shiny-hover) !important;
 }
 
 .volt-catalog-window .volt-catalog-standard-gift-button:active {
-    border-image-source: var(--habbo-skin-shiny-pressed) !important;
+    border-image-source: var(--volt-image-button-shiny-pressed) !important;
 }
 
 .volt-catalog-window .volt-catalog-standard-gift-button:disabled,
 .volt-catalog-window .volt-catalog-standard-gift-button.pointer-events-none {
-    border-image-source: var(--habbo-skin-shiny-disabled) !important;
+    border-image-source: var(--volt-image-button-shiny-disabled) !important;
     color: #777777 !important;
 }
 
@@ -120,9 +92,9 @@
     border-width: 5px !important;
     border-style: solid !important;
     border-color: transparent !important;
-    border-image-source: var(--habbo-skin-shiny-thick-green) !important;
-    border-image-slice: 5 fill !important;
-    border-image-width: 5px !important;
+    border-image-source: var(--volt-image-button-green) !important;
+    border-image-slice: var(--volt-image-button-green-slice) fill !important;
+    border-image-width: var(--volt-image-button-green-width) !important;
     border-image-repeat: stretch !important;
     background: transparent !important;
     box-shadow: none !important;
@@ -134,14 +106,14 @@
 .volt-catalog-window .volt-catalog-swf-buy-button:hover,
 .volt-catalog-window .volt-catalog-swf-confirm-button:hover,
 .volt-catalog-window .volt-catalog-standard-buy-button:hover {
-    border-image-source: var(--habbo-skin-shiny-thick-green-hover) !important;
+    border-image-source: var(--volt-image-button-green-hover) !important;
     filter: none !important;
 }
 
 .volt-catalog-window .volt-catalog-swf-buy-button:active,
 .volt-catalog-window .volt-catalog-swf-confirm-button:active,
 .volt-catalog-window .volt-catalog-standard-buy-button:active {
-    border-image-source: var(--habbo-skin-shiny-thick-green-pressed) !important;
+    border-image-source: var(--volt-image-button-green-pressed) !important;
     filter: none !important;
 }
 
@@ -151,7 +123,7 @@
 .volt-catalog-window .volt-catalog-swf-confirm-button.pointer-events-none,
 .volt-catalog-window .volt-catalog-standard-buy-button:disabled,
 .volt-catalog-window .volt-catalog-standard-buy-button.pointer-events-none {
-    border-image-source: var(--habbo-skin-shiny-thick-green-disabled) !important;
+    border-image-source: var(--volt-image-button-green-disabled) !important;
     color: #e8f8e8 !important;
     opacity: 1 !important;
 }

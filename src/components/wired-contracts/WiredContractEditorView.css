@@ -38,9 +38,9 @@
 .wired-contract__error { margin: 7px 0; color: #aa0000; }
 .wired-contract .habbo-dropmenu { width: 100%; }
 
-.wired-contract .volt-chest__btn { display: inline-flex; align-items: center; justify-content: center; height: 24px; padding: 0 8px; color: black; font: 12px Ubuntu, sans-serif; background: transparent; border: 3px solid transparent; border-image: url('../../assets/images/habbo-skin/slices/button-default.png') 3 fill / 3px stretch; }
-.wired-contract .volt-chest__btn:hover:not(:disabled) { border-image-source: url('../../assets/images/habbo-skin/slices/button-hover.png'); }
-.wired-contract .volt-chest__btn:active:not(:disabled) { border-image-source: url('../../assets/images/habbo-skin/slices/button-pressed.png'); }
+.wired-contract .volt-chest__btn { display: inline-flex; align-items: center; justify-content: center; height: 24px; padding: 0 8px; color: black; font: 12px Ubuntu, sans-serif; background: transparent; border: 3px solid transparent; border-image: var(--volt-image-button) var(--volt-image-button-slice) fill / var(--volt-image-button-width) stretch; }
+.wired-contract .volt-chest__btn:hover:not(:disabled) { border-image-source: var(--volt-image-button-hover); }
+.wired-contract .volt-chest__btn:active:not(:disabled) { border-image-source: var(--volt-image-button-pressed); }
 .wired-contract .volt-chest__btn:disabled { opacity: 0.5; }
 .wired-contract__section-title { display: flex; align-items: center; justify-content: space-between; }
 .wired-contract__selected-icon { width: 40px; height: 20px; display: flex; align-items: center; justify-content: center; overflow: visible; }
@@ -49,9 +49,9 @@
 .wired-contract .volt-card-content-shell { padding-bottom: 0; gap: 0; }
 .wired-contract__section-title { margin-bottom: 2px; }
 .wired-contract__choice > input { appearance: none; flex: 0 0 15px; border: 0; background-repeat: no-repeat; background-position: center; image-rendering: pixelated; }
-.wired-contract__choice > input[type="radio"] { background-image: var(--habbo-skin-radio); }
-.wired-contract__choice > input[type="radio"]:checked { background-image: var(--habbo-skin-radio-checked); }
-.wired-contract__choice > input[type="checkbox"] { background-image: var(--habbo-skin-checkbox); background-size: 15px 15px; }
-.wired-contract__choice > input[type="checkbox"]:checked { background-image: var(--habbo-skin-checkbox-checked); }
+.wired-contract__choice > input[type="radio"] { background-image: var(--volt-image-radio); }
+.wired-contract__choice > input[type="radio"]:checked { background-image: var(--volt-image-radio-checked); }
+.wired-contract__choice > input[type="checkbox"] { background-image: var(--volt-image-checkbox); background-size: 15px 15px; }
+.wired-contract__choice > input[type="checkbox"]:checked { background-image: var(--volt-image-checkbox-checked); }
 
 .wired-contract__fold { width: 100%; justify-content: space-between; }

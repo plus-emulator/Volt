@@ -12,6 +12,8 @@
 
 .volt-floorplan-window.volt-card-shell.volt-card-frame-3 {
     --volt-card-frame-3: url("../../assets/images/habbo-skin/slices/frame-ubuntu-3-bc.png");
+    --volt-card-frame-3-slice: 33 10 10 10;
+    --volt-card-frame-3-width: 33px 10px 10px 10px;
     --volt-card-frame-3-title: #ff8d00;
     --volt-card-frame-3-line: #6a3a00;
     width: 662px;
@@ -1128,7 +1130,7 @@
     height: 17px;
     padding: 0;
     border: 0;
-    background: var(--habbo-skin-checkbox) center / 18px 17px no-repeat;
+    background: var(--volt-image-checkbox) center / 18px 17px no-repeat;
     cursor: pointer;
 }
 
@@ -1137,7 +1139,7 @@
 }
 
 .fp-bc-check.is-on {
-    background-image: var(--habbo-skin-checkbox-checked);
+    background-image: var(--volt-image-checkbox-checked);
 }
 
 .fp-bc .fp-bc-check.is-on {
@@ -1288,9 +1290,9 @@
     border-style: solid;
     border-color: transparent;
     border-width: 5px;
-    border-image-source: var(--habbo-skin-shiny-thick);
-    border-image-slice: 5 fill;
-    border-image-width: 5px;
+    border-image-source: var(--volt-image-button-thick);
+    border-image-slice: var(--volt-image-button-thick-slice) fill;
+    border-image-width: var(--volt-image-button-thick-width);
     border-image-repeat: stretch;
     background: transparent;
     color: #111111;
@@ -1322,11 +1324,11 @@
 }
 
 .fp-bc-btn:hover {
-    border-image-source: var(--habbo-skin-shiny-thick-hover);
+    border-image-source: var(--volt-image-button-thick-hover);
 }
 
 .fp-bc-btn:active {
-    border-image-source: var(--habbo-skin-shiny-thick-pressed);
+    border-image-source: var(--volt-image-button-thick-pressed);
 }
 
 .fp-bc-footer-right {

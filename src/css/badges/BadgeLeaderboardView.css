@@ -283,7 +283,7 @@
     margin: 0;
     padding: 0;
     border: 5px solid transparent;
-    border-image: var(--habbo-skin-shiny) 5 fill / 5px stretch;
+    border-image: var(--volt-image-button-shiny) var(--volt-image-button-shiny-slice) fill / var(--volt-image-button-shiny-width) stretch;
     border-radius: 0;
     background: transparent;
     cursor: pointer;
@@ -302,15 +302,15 @@
 }
 
 .volt-badge-leaderboard__button:hover:not(:disabled) {
-    border-image-source: var(--habbo-skin-shiny-hover);
+    border-image-source: var(--volt-image-button-shiny-hover);
 }
 
 .volt-badge-leaderboard__button:active:not(:disabled) {
-    border-image-source: var(--habbo-skin-shiny-pressed);
+    border-image-source: var(--volt-image-button-shiny-pressed);
 }
 
 .volt-badge-leaderboard__button:disabled {
-    border-image-source: var(--habbo-skin-shiny-disabled);
+    border-image-source: var(--volt-image-button-shiny-disabled);
     cursor: default;
 }
 

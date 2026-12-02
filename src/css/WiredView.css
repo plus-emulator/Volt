@@ -1133,18 +1133,18 @@
     padding: 0;
     border: 0;
     border-radius: 0;
-    background: url('../assets/images/habbo-skin/slices/close-3-default.png') no-repeat;
+    background: var(--volt-image-window-close) no-repeat;
     box-shadow: none;
     image-rendering: pixelated;
     cursor: pointer;
 }
 
 .volt-wired--official .volt-wired__shell-close:hover {
-    background-image: url('../assets/images/habbo-skin/slices/close-3-hover.png');
+    background-image: var(--volt-image-window-close-hover);
 }
 
 .volt-wired--official .volt-wired__shell-close:active {
-    background-image: url('../assets/images/habbo-skin/slices/close-3-pressed.png');
+    background-image: var(--volt-image-window-close-pressed);
 }
 
 .volt-wired.volt-wired--official.volt-wired--style-illumina {
@@ -1341,12 +1341,12 @@
     left: 6px;
     width: 19px;
     height: 21px;
-    background: url('../assets/images/habbo-skin/slices/checkbox-default.png') 1px 2px no-repeat;
+    background: var(--volt-image-checkbox) 1px 2px no-repeat;
     pointer-events: none;
 }
 
 .volt-wired__shell-menu-check.is-checked {
-    background-image: url('../assets/images/habbo-skin/slices/checkbox-checked.png');
+    background-image: var(--volt-image-checkbox-checked);
 }
 
 .volt-wired__shell-menu-spacer {
@@ -2360,7 +2360,7 @@
     position: absolute;
     inset: 0;
     border: 6px solid transparent;
-    border-image: url('../assets/images/habbo-skin/slices/border-4.png') 6 fill / 6px stretch;
+    border-image: var(--volt-image-field) var(--volt-image-field-slice) fill / var(--volt-image-field-width) stretch;
     content: '';
     image-rendering: pixelated;
 }
@@ -2657,7 +2657,7 @@
     justify-content: center;
     padding: 0;
     border: 5px solid transparent;
-    border-image: var(--habbo-skin-shiny) 5 fill / 5px stretch;
+    border-image: var(--volt-image-button-shiny) var(--volt-image-button-shiny-slice) fill / var(--volt-image-button-shiny-width) stretch;
     background: none;
     color: #000;
     font-size: 12px;
@@ -2666,16 +2666,16 @@
 }
 
 .volt-wired-menu__button:hover:enabled {
-    border-image-source: var(--habbo-skin-shiny-hover);
+    border-image-source: var(--volt-image-button-shiny-hover);
 }
 
 .volt-wired-menu__button:active:enabled,
 .volt-wired-menu__button.is-selected {
-    border-image-source: var(--habbo-skin-shiny-pressed);
+    border-image-source: var(--volt-image-button-shiny-pressed);
 }
 
 .volt-wired-menu__button:disabled {
-    border-image-source: var(--habbo-skin-shiny-disabled);
+    border-image-source: var(--volt-image-button-shiny-disabled);
     color: #8c8c88;
 }
 
@@ -3150,21 +3150,21 @@
     height: 30px;
     padding: 0;
     border: 5px solid transparent;
-    border-image: var(--habbo-skin-shiny-thick) 5 fill / 5px stretch;
+    border-image: var(--volt-image-button-thick) var(--volt-image-button-thick-slice) fill / var(--volt-image-button-thick-width) stretch;
     background: none;
     image-rendering: pixelated;
 }
 
 .volt-wired-menu__page-button:hover:enabled {
-    border-image-source: var(--habbo-skin-shiny-thick-hover);
+    border-image-source: var(--volt-image-button-thick-hover);
 }
 
 .volt-wired-menu__page-button:active:enabled {
-    border-image-source: var(--habbo-skin-shiny-thick-pressed);
+    border-image-source: var(--volt-image-button-thick-pressed);
 }
 
 .volt-wired-menu__page-button:disabled {
-    border-image-source: var(--habbo-skin-shiny-thick-disabled);
+    border-image-source: var(--volt-image-button-thick-disabled);
 }
 
 .volt-wired-menu__page-button > img {
@@ -3231,7 +3231,7 @@
     position: absolute;
     inset: 0;
     border: 6px solid transparent;
-    border-image: url('../assets/images/habbo-skin/slices/border-4.png') 6 fill / 6px stretch;
+    border-image: var(--volt-image-field) var(--volt-image-field-slice) fill / var(--volt-image-field-width) stretch;
     content: '';
     image-rendering: pixelated;
 }
@@ -3308,21 +3308,21 @@
     height: 30px;
     padding: 0;
     border: 5px solid transparent;
-    border-image: var(--habbo-skin-shiny-thick) 5 fill / 5px stretch;
+    border-image: var(--volt-image-button-thick) var(--volt-image-button-thick-slice) fill / var(--volt-image-button-thick-width) stretch;
     background: none;
     image-rendering: pixelated;
 }
 
 .volt-wired-txlogs__page-button:hover:enabled {
-    border-image-source: var(--habbo-skin-shiny-thick-hover);
+    border-image-source: var(--volt-image-button-thick-hover);
 }
 
 .volt-wired-txlogs__page-button:active:enabled {
-    border-image-source: var(--habbo-skin-shiny-thick-pressed);
+    border-image-source: var(--volt-image-button-thick-pressed);
 }
 
 .volt-wired-txlogs__page-button:disabled {
-    border-image-source: var(--habbo-skin-shiny-thick-disabled);
+    border-image-source: var(--volt-image-button-thick-disabled);
 }
 
 .volt-wired-txlogs__page-button > img {

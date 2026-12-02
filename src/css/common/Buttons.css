@@ -32,9 +32,9 @@ input[type=number] {
   border-width: 5px;
   border-style: solid;
   border-color: transparent;
-  border-image-source: var(--habbo-skin-shiny-thick-green);
-  border-image-slice: 5 fill;
-  border-image-width: 5px;
+  border-image-source: var(--volt-image-button-green);
+  border-image-slice: var(--volt-image-button-green-slice) fill;
+  border-image-width: var(--volt-image-button-green-width);
   border-image-repeat: stretch;
   background: transparent;
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
@@ -44,7 +44,7 @@ input[type=number] {
 
 .btn-primary:hover,
 .btn-success:hover {
-  border-image-source: var(--habbo-skin-shiny-thick-green-hover);
+  border-image-source: var(--volt-image-button-green-hover);
   filter: none;
   box-shadow: none !important;
 }
@@ -58,9 +58,9 @@ input[type=number] {
   border-width: 5px;
   border-style: solid;
   border-color: transparent;
-  border-image-source: var(--habbo-skin-shiny-red);
-  border-image-slice: 5 fill;
-  border-image-width: 5px;
+  border-image-source: var(--volt-image-button-red);
+  border-image-slice: var(--volt-image-button-red-slice) fill;
+  border-image-width: var(--volt-image-button-red-width);
   border-image-repeat: stretch;
   background: transparent;
   text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.35);
@@ -69,7 +69,7 @@ input[type=number] {
 }
 
 .btn-danger:hover{
-  border-image-source: var(--habbo-skin-shiny-red-hover);
+  border-image-source: var(--volt-image-button-red-hover);
   filter: none;
   box-shadow: none !important;
 }
@@ -77,9 +77,9 @@ input[type=number] {
 .btn-warning{
   color: #111111;
   border: 3px solid transparent;
-  border-image-source: var(--habbo-skin-button);
-  border-image-slice: 3 fill;
-  border-image-width: 3px;
+  border-image-source: var(--volt-image-button);
+  border-image-slice: var(--volt-image-button-slice) fill;
+  border-image-width: var(--volt-image-button-width);
   border-image-repeat: stretch;
   background: transparent;
   padding: 0.25rem 0.5rem;
@@ -92,7 +92,7 @@ input[type=number] {
 }
 
 .btn-warning:hover{
-  border-image-source: var(--habbo-skin-button-hover);
+  border-image-source: var(--volt-image-button-hover);
   filter: none;
   box-shadow: none !important;
 }

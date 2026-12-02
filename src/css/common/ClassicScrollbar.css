@@ -24,7 +24,7 @@
 
 .has-classic-scrollbar *::-webkit-scrollbar-track:vertical,
 .has-classic-scrollbar::-webkit-scrollbar-track:vertical {
-    background-image: url("../../assets/images/scrollbar/background.png") !important;
+    background-image: var(--volt-image-scrollbar-track) !important;
     background-repeat: repeat-y !important;
     background-color: transparent !important;
     box-shadow: none !important;
@@ -36,9 +36,9 @@
 .has-classic-scrollbar *::-webkit-scrollbar-thumb:vertical,
 .has-classic-scrollbar::-webkit-scrollbar-thumb:vertical {
     min-height: 12px !important;
-    background-image: url("../../assets/images/scrollbar/thumb_top.png"),
-        url("../../assets/images/scrollbar/thumb_bottom.png"),
-        url("../../assets/images/scrollbar/thumb_middle.png") !important;
+    background-image: var(--volt-image-scrollbar-thumb-top),
+        var(--volt-image-scrollbar-thumb-bottom),
+        var(--volt-image-scrollbar-thumb-middle) !important;
     background-repeat: no-repeat, no-repeat, repeat-y !important;
     background-position: center top, center bottom, center !important;
     background-color: transparent !important;
@@ -51,16 +51,16 @@
 
 .has-classic-scrollbar *::-webkit-scrollbar-thumb:vertical:hover,
 .has-classic-scrollbar::-webkit-scrollbar-thumb:vertical:hover {
-    background-image: url("../../assets/images/scrollbar/thumb_top.png"),
-        url("../../assets/images/scrollbar/thumb_bottom.png"),
-        url("../../assets/images/scrollbar/thumb_middle_hover.png") !important;
+    background-image: var(--volt-image-scrollbar-thumb-top),
+        var(--volt-image-scrollbar-thumb-bottom),
+        var(--volt-image-scrollbar-thumb-middle-hover) !important;
 }
 
 .has-classic-scrollbar *::-webkit-scrollbar-thumb:vertical:active,
 .has-classic-scrollbar::-webkit-scrollbar-thumb:vertical:active {
-    background-image: url("../../assets/images/scrollbar/thumb_top_active.png"),
-        url("../../assets/images/scrollbar/thumb_bottom_active.png"),
-        url("../../assets/images/scrollbar/thumb_middle_active.png") !important;
+    background-image: var(--volt-image-scrollbar-thumb-top-pressed),
+        var(--volt-image-scrollbar-thumb-bottom-pressed),
+        var(--volt-image-scrollbar-thumb-middle-pressed) !important;
 }
 
 .has-classic-scrollbar *::-webkit-scrollbar-button:single-button:vertical:decrement,
@@ -68,7 +68,7 @@
     display: block !important;
     width: 17px !important;
     height: 16px !important;
-    background: url("../../assets/images/scrollbar/up.png") no-repeat center !important;
+    background: var(--volt-image-scrollbar-up) no-repeat center !important;
     border: 0 !important;
     border-radius: 0 !important;
     box-shadow: none !important;
@@ -76,11 +76,11 @@
 }
 .has-classic-scrollbar *::-webkit-scrollbar-button:single-button:vertical:decrement:hover,
 .has-classic-scrollbar::-webkit-scrollbar-button:single-button:vertical:decrement:hover {
-    background: url("../../assets/images/scrollbar/up_hover.png") no-repeat center !important;
+    background: var(--volt-image-scrollbar-up-hover) no-repeat center !important;
 }
 .has-classic-scrollbar *::-webkit-scrollbar-button:single-button:vertical:decrement:active,
 .has-classic-scrollbar::-webkit-scrollbar-button:single-button:vertical:decrement:active {
-    background: url("../../assets/images/scrollbar/up_active.png") no-repeat center !important;
+    background: var(--volt-image-scrollbar-up-pressed) no-repeat center !important;
 }
 
 .has-classic-scrollbar *::-webkit-scrollbar-button:single-button:vertical:increment,
@@ -88,7 +88,7 @@
     display: block !important;
     width: 17px !important;
     height: 16px !important;
-    background: url("../../assets/images/scrollbar/down.png") no-repeat center !important;
+    background: var(--volt-image-scrollbar-down) no-repeat center !important;
     border: 0 !important;
     border-radius: 0 !important;
     box-shadow: none !important;
@@ -96,11 +96,11 @@
 }
 .has-classic-scrollbar *::-webkit-scrollbar-button:single-button:vertical:increment:hover,
 .has-classic-scrollbar::-webkit-scrollbar-button:single-button:vertical:increment:hover {
-    background: url("../../assets/images/scrollbar/down_hover.png") no-repeat center !important;
+    background: var(--volt-image-scrollbar-down-hover) no-repeat center !important;
 }
 .has-classic-scrollbar *::-webkit-scrollbar-button:single-button:vertical:increment:active,
 .has-classic-scrollbar::-webkit-scrollbar-button:single-button:vertical:increment:active {
-    background: url("../../assets/images/scrollbar/down_active.png") no-repeat center !important;
+    background: var(--volt-image-scrollbar-down-pressed) no-repeat center !important;
 }
 
 .has-classic-scrollbar *::-webkit-scrollbar-track:horizontal,

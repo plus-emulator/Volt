@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react';
+import { CSSProperties, useEffect, useState } from 'react';
+import frameBase from '../../assets/images/habbo-skin/slices/frame-ubuntu-3-base.png';
+import { getThemeImage, THEME_IMAGES } from '../../plugins/themeImages';
 
 const tintedSkins = new Map<string, Promise<string>>();
 
@@ -81,4 +83,23 @@ export const useTintedSkin = (src: string, color: number, rows: number = -1): st
     }, [src, color, rows]);
 
     return url;
+};
+
+/**
+ * The style of a window frame in its own colour: the grey frame, or the one of the theme, multiplied by `color`.
+ * Only the title rows are coloured. Undefined until the frame is ready, or when `color` is null.
+ */
+export const useTintedFrame = (color: number | null, isShown = true): CSSProperties | undefined =>
+{
+    const theme = getThemeImage('window.frame.base');
+    const slice = theme?.slice ?? THEME_IMAGES['window.frame.base'].slice;
+    const url = useTintedSkin(isShown && color !== null ? theme?.url ?? frameBase : null, color, slice[0]);
+
+    if (!url) return undefined;
+
+    return {
+        '--volt-card-frame-3': url,
+        '--volt-card-frame-3-slice': slice.join(' '),
+        '--volt-card-frame-3-width': slice.map(size => `${ size }px`).join(' ')
+    } as CSSProperties;
 };

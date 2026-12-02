@@ -539,19 +539,19 @@
 }
 
 .volt-forum__button.is-plain::before {
-    border-image: var(--habbo-skin-shiny-thick) 5 fill / 5px stretch;
+    border-image: var(--volt-image-button-thick) var(--volt-image-button-thick-slice) fill / var(--volt-image-button-thick-width) stretch;
 }
 
 .volt-forum__button.is-plain:hover:not(:disabled)::before {
-    border-image-source: var(--habbo-skin-shiny-thick-hover);
+    border-image-source: var(--volt-image-button-thick-hover);
 }
 
 .volt-forum__button.is-plain:active:not(:disabled)::before {
-    border-image-source: var(--habbo-skin-shiny-thick-pressed);
+    border-image-source: var(--volt-image-button-thick-pressed);
 }
 
 .volt-forum__button.is-plain:disabled::before {
-    border-image-source: var(--habbo-skin-shiny-thick-disabled);
+    border-image-source: var(--volt-image-button-thick-disabled);
 }
 
 /* GroupWindowTitle centers the caption within the opening width. */

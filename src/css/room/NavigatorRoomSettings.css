@@ -152,9 +152,9 @@
     margin: 0;
     padding: 0 6px;
     border: 0 solid transparent !important;
-    border-image-source: url('@/assets/images/habbo-skin/slices/border-4.png') !important;
-    border-image-slice: 6 fill !important;
-    border-image-width: 6px !important;
+    border-image-source: var(--volt-image-field) !important;
+    border-image-slice: var(--volt-image-field-slice) fill !important;
+    border-image-width: var(--volt-image-field-width) !important;
     border-image-repeat: stretch !important;
     border-radius: 0 !important;
     background-color: #fbfbf9 !important;
@@ -355,9 +355,9 @@
     overflow: hidden;
     cursor: pointer;
     border: 5px solid transparent;
-    border-image-source: var(--habbo-skin-shiny);
-    border-image-slice: 5 fill;
-    border-image-width: 5px;
+    border-image-source: var(--volt-image-button-shiny);
+    border-image-slice: var(--volt-image-button-shiny-slice) fill;
+    border-image-width: var(--volt-image-button-shiny-width);
     border-image-repeat: stretch;
     border-radius: 0;
     background: transparent;
@@ -389,32 +389,32 @@
 }
 
 :is(.volt-room-settings, .volt-ros-confirm, .volt-ros-filter) .ros-button:hover {
-    border-image-source: var(--habbo-skin-shiny-hover);
+    border-image-source: var(--volt-image-button-shiny-hover);
 }
 
 :is(.volt-room-settings, .volt-ros-confirm, .volt-ros-filter) .ros-button:active {
-    border-image-source: var(--habbo-skin-shiny-pressed);
+    border-image-source: var(--volt-image-button-shiny-pressed);
 }
 
 :is(.volt-room-settings, .volt-ros-confirm, .volt-ros-filter) .ros-button:disabled {
     cursor: default;
-    border-image-source: var(--habbo-skin-shiny-disabled);
+    border-image-source: var(--volt-image-button-shiny-disabled);
 }
 
 :is(.volt-room-settings, .volt-ros-confirm, .volt-ros-filter) .ros-button.ros-button-thick {
-    border-image-source: var(--habbo-skin-shiny-thick);
+    border-image-source: var(--volt-image-button-thick);
 }
 
 :is(.volt-room-settings, .volt-ros-confirm, .volt-ros-filter) .ros-button.ros-button-thick:hover {
-    border-image-source: var(--habbo-skin-shiny-thick-hover);
+    border-image-source: var(--volt-image-button-thick-hover);
 }
 
 :is(.volt-room-settings, .volt-ros-confirm, .volt-ros-filter) .ros-button.ros-button-thick:active {
-    border-image-source: var(--habbo-skin-shiny-thick-pressed);
+    border-image-source: var(--volt-image-button-thick-pressed);
 }
 
 :is(.volt-room-settings, .volt-ros-confirm, .volt-ros-filter) .ros-button.ros-button-thick:disabled {
-    border-image-source: var(--habbo-skin-shiny-thick-disabled);
+    border-image-source: var(--volt-image-button-thick-disabled);
 }
 
 :is(.volt-room-settings, .volt-ros-confirm, .volt-ros-filter) .ros-button:focus-visible,
@@ -571,17 +571,17 @@
 }
 
 .volt-ros-confirm .ros-button.ros-button-red {
-    border-image-source: var(--habbo-skin-shiny-red);
+    border-image-source: var(--volt-image-button-red);
     color: #fff;
     font-weight: 700;
 }
 
 .volt-ros-confirm .ros-button.ros-button-red:hover {
-    border-image-source: var(--habbo-skin-shiny-red-hover);
+    border-image-source: var(--volt-image-button-red-hover);
 }
 
 .volt-ros-confirm .ros-button.ros-button-red:active {
-    border-image-source: var(--habbo-skin-shiny-red-pressed);
+    border-image-source: var(--volt-image-button-red-pressed);
 }
 
 /* iro_room_filter_framed: 250x230 frame, add field border (5,8 130x30), add button (140,8), badword list border

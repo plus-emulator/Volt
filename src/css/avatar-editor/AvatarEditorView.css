@@ -200,9 +200,9 @@
     padding: 0;
     cursor: pointer;
     border: 5px solid transparent;
-    border-image-source: var(--habbo-skin-shiny);
-    border-image-slice: 5 fill;
-    border-image-width: 5px;
+    border-image-source: var(--volt-image-button-shiny);
+    border-image-slice: var(--volt-image-button-shiny-slice) fill;
+    border-image-width: var(--volt-image-button-shiny-width);
     border-image-repeat: stretch;
     border-radius: 0;
     background: transparent;
@@ -224,16 +224,16 @@
 }
 
 .volt-avatar-editor-wardrobe-toggle:hover {
-    border-image-source: var(--habbo-skin-shiny-hover);
+    border-image-source: var(--volt-image-button-shiny-hover);
 }
 
 .volt-avatar-editor-wardrobe-toggle:active {
-    border-image-source: var(--habbo-skin-shiny-pressed);
+    border-image-source: var(--volt-image-button-shiny-pressed);
 }
 
 .volt-avatar-editor-wardrobe-toggle:disabled {
     cursor: default;
-    border-image-source: var(--habbo-skin-shiny-disabled);
+    border-image-source: var(--volt-image-button-shiny-disabled);
 }
 
 .volt-avatar-editor-wardrobe-toggle:focus-visible,
@@ -680,9 +680,9 @@
     padding: 0 8px !important;
     cursor: pointer;
     border: 5px solid transparent !important;
-    border-image-source: var(--habbo-skin-shiny-thick) !important;
-    border-image-slice: 5 fill !important;
-    border-image-width: 5px !important;
+    border-image-source: var(--volt-image-button-thick) !important;
+    border-image-slice: var(--volt-image-button-thick-slice) fill !important;
+    border-image-width: var(--volt-image-button-thick-width) !important;
     border-image-repeat: stretch !important;
     border-radius: 0 !important;
     background: transparent !important;
@@ -698,11 +698,11 @@
 }
 
 .volt-avatar-editor .volt-avatar-editor-save:hover {
-    border-image-source: var(--habbo-skin-shiny-thick-hover) !important;
+    border-image-source: var(--volt-image-button-thick-hover) !important;
 }
 
 .volt-avatar-editor .volt-avatar-editor-save:active {
-    border-image-source: var(--habbo-skin-shiny-thick-pressed) !important;
+    border-image-source: var(--volt-image-button-thick-pressed) !important;
 }
 
 .volt-avatar-editor-wardrobe {
@@ -884,7 +884,7 @@
 
 .volt-avatar-editor .volt-avatar-editor-save:disabled {
     cursor: default;
-    border-image-source: var(--habbo-skin-shiny-thick-disabled) !important;
+    border-image-source: var(--volt-image-button-thick-disabled) !important;
 }
 
 .volt-avatar-editor.volt-card-frame-3::after {
@@ -895,8 +895,8 @@
     border: solid transparent;
     border-width: 33px 10px 10px;
     border-image-source: var(--volt-card-frame-3);
-    border-image-slice: 33 10 10 10 fill;
-    border-image-width: 33px 10px 10px;
+    border-image-slice: var(--volt-card-frame-3-slice) fill;
+    border-image-width: var(--volt-card-frame-3-width);
     border-image-repeat: stretch;
     mask: linear-gradient(transparent 33px, black 33px) left / 1px 100% no-repeat,
         linear-gradient(transparent 33px, black 33px) right / 2px 100% no-repeat,

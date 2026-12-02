@@ -124,9 +124,9 @@
     padding: 0;
     border: 0;
     border-style: solid;
-    border-image-source: var(--habbo-skin-shiny-thick);
-    border-image-slice: 5 fill;
-    border-image-width: 5px;
+    border-image-source: var(--volt-image-button-thick);
+    border-image-slice: var(--volt-image-button-thick-slice) fill;
+    border-image-width: var(--volt-image-button-thick-width);
     border-image-repeat: stretch;
     background: transparent;
     cursor: pointer;
@@ -135,12 +135,12 @@
 
 .air-quest-completed-next:hover,
 .air-quest-completed-more:hover {
-    border-image-source: var(--habbo-skin-shiny-thick-hover);
+    border-image-source: var(--volt-image-button-thick-hover);
 }
 
 .air-quest-completed-next:active,
 .air-quest-completed-more:active {
-    border-image-source: var(--habbo-skin-shiny-thick-pressed);
+    border-image-source: var(--volt-image-button-thick-pressed);
 }
 
 .air-quest-completed-next {

@@ -9,12 +9,14 @@ import { hotelReady } from './pluginParts';
 import { addThemeProblem, setThemeStatus, usePluginStatus } from './pluginStatus';
 import { publicParts } from './publicParts';
 import { shareModules } from './shareModules';
+import { isThemeImageName, setThemeImage, THEME_IMAGES, ThemeImageName } from './themeImages';
 
 interface ThemeManifest {
     id: string;
     version?: string;
     contract: string;
     tokens?: Record<string, string>;
+    images?: Record<string, unknown>;
     styles?: string[];
     entry?: string;
 }
@@ -52,10 +54,22 @@ const checkContract = (contract: unknown) => {
         throw new Error(`it is made for contract ${contract}, and Volt has contract ${CONTRACT_VERSION}`);
 };
 
+const isPlainObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
+
+/** Sets a CSS variable on the page root, where a theme value wins over the standard value of Volt. */
+const setRootValue = (name: string, value: string) => {
+    const { style } = document.documentElement;
+    const before = style.getPropertyValue(name);
+    const priority = style.getPropertyPriority(name);
+
+    style.setProperty(name, value);
+    undoSteps.push(() => (before ? style.setProperty(name, before, priority) : style.removeProperty(name)));
+};
+
 const applyTokens = (tokens: unknown) => {
     if (tokens === undefined) return;
 
-    if (typeof tokens !== 'object' || tokens === null || Array.isArray(tokens)) throw new Error('tokens must be an object');
+    if (!isPlainObject(tokens)) throw new Error('tokens must be an object');
 
     for (const [name, value] of Object.entries(tokens)) {
         if (!name.startsWith('--') || typeof value !== 'string') {
@@ -63,12 +77,75 @@ const applyTokens = (tokens: unknown) => {
             continue;
         }
 
-        const { style } = document.documentElement;
-        const before = style.getPropertyValue(name);
-        const priority = style.getPropertyPriority(name);
+        setRootValue(name, value);
+    }
+};
 
-        style.setProperty(name, value);
-        undoSteps.push(() => (before ? style.setProperty(name, before, priority) : style.removeProperty(name)));
+const readSlice = (name: string, slice: unknown) => {
+    if (slice === undefined) return undefined;
+
+    if (!('slice' in THEME_IMAGES[name as ThemeImageName]))
+        throw new Error(`the image ${name} has no border sizes, so it takes the size of the standard image`);
+
+    if (!Array.isArray(slice) || slice.length !== 4 || !slice.every((size) => Number.isInteger(size) && size >= 0))
+        throw new Error(`the border sizes of ${name} must be four whole numbers: top, right, bottom, left`);
+
+    return slice as [number, number, number, number];
+};
+
+/** Checks that an image file loads, so a wrong path in theme.json is reported. The image still shows where it loads. */
+const checkImageFile = (themeId: string, name: string, url: string) => {
+    const image = new Image();
+
+    image.onerror = () => addThemeProblem(themeId, 'file', new Error(`the image ${name} (${url}) did not load`), false);
+    image.src = url;
+};
+
+const applyImages = (themeId: string, images: unknown, baseUrl: string, version: string) => {
+    if (images === undefined) return;
+
+    if (!isPlainObject(images)) throw new Error('images must be an object');
+
+    const names: string[] = [];
+
+    for (const [name, value] of Object.entries(images)) {
+        if (!isThemeImageName(name)) {
+            console.warn(`[theme] the image "${name}" is skipped: it is not a name of the image list of the contract`);
+            continue;
+        }
+
+        let url: string;
+        let slice: ReturnType<typeof readSlice>;
+
+        try {
+            slice = readSlice(name, isPlainObject(value) ? value.slice : undefined);
+            url = versionedUrl(folderFileUrl(isPlainObject(value) ? value.file : value, baseUrl, `the file of the image ${name}`), version);
+        } catch (error) {
+            console.warn(`[theme] the image "${name}" is skipped: ${error.message}`);
+            addThemeProblem(themeId, 'image', error, false);
+            continue;
+        }
+
+        const { variable } = THEME_IMAGES[name];
+
+        setRootValue(variable, `url("${url}")`);
+
+        if (slice) {
+            setRootValue(`${variable}-slice`, slice.join(' '));
+            setRootValue(`${variable}-width`, slice.map((size) => `${size}px`).join(' '));
+        }
+
+        undoSteps.push(setThemeImage(name, { url, slice }));
+        checkImageFile(themeId, name, url);
+        names.push(name);
+    }
+
+    // Some parts draw an image only when the theme gives one, such as the header of a window without the Habbo frame.
+    if (names.length) {
+        const root = document.documentElement;
+
+        root.dataset.voltImages = names.join(' ');
+        undoSteps.push(() => delete root.dataset.voltImages);
     }
 };
 
@@ -172,6 +249,7 @@ const loadTheme = async (themeId: string, deployBaseUrl: string) => {
     setThemeStatus(themeId, { version: version || undefined });
     checkContract(manifest.contract);
     applyTokens(manifest.tokens);
+    applyImages(themeId, manifest.images, baseUrl, version);
 
     const styles = addStyles(
         themeId,

@@ -2,6 +2,7 @@ import { FC, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { flushSync } from 'react-dom';
 import { renderFrame3WithShadow } from '../../../../common/card/NativeFrameShadow';
 import { NativeText, NativeTextRaster } from '../../../../common/native-text/NativeText';
+import { getThemeImage } from '../../../../plugins/themeImages';
 
 export type RoomPromoteFieldFill = 'white' | 'yellow';
 
@@ -481,7 +482,13 @@ export const RoomPromoteEditSurface: FC<RoomPromoteEditSurfaceProps> = (props) =
 
         listenRatio();
 
-        Promise.all([renderFrame3WithShadow(WIDTH, HEIGHT), Promise.all(Object.values(CLOSE_URLS).map(loadImage))])
+        const closeUrls = [
+            getThemeImage('window.close')?.url ?? CLOSE_URLS.default,
+            getThemeImage('window.close.hover')?.url ?? CLOSE_URLS.hover,
+            getThemeImage('window.close.pressed')?.url ?? CLOSE_URLS.pressed
+        ];
+
+        Promise.all([renderFrame3WithShadow(WIDTH, HEIGHT), Promise.all(closeUrls.map(loadImage))])
             .then(([renderedFrame, images]) =>
             {
                 if (disposed) return;

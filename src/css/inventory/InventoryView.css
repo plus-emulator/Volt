@@ -299,9 +299,9 @@
     padding: 0 8px 1px !important;
     border: 5px solid transparent !important;
     border-radius: 0 !important;
-    border-image-source: var(--habbo-skin-shiny) !important;
-    border-image-slice: 5 fill !important;
-    border-image-width: 5px !important;
+    border-image-source: var(--volt-image-button-shiny) !important;
+    border-image-slice: var(--volt-image-button-shiny-slice) fill !important;
+    border-image-width: var(--volt-image-button-shiny-width) !important;
     border-image-repeat: stretch !important;
     background: transparent !important;
     color: #111 !important;
@@ -323,9 +323,9 @@
     padding: 0 8px !important;
     border: 3px solid transparent !important;
     border-radius: 0 !important;
-    border-image-source: var(--habbo-skin-button) !important;
-    border-image-slice: 3 fill !important;
-    border-image-width: 3px !important;
+    border-image-source: var(--volt-image-button) !important;
+    border-image-slice: var(--volt-image-button-slice) fill !important;
+    border-image-width: var(--volt-image-button-width) !important;
     border-image-repeat: stretch !important;
     background: transparent !important;
     color: #881e15 !important;
@@ -538,14 +538,14 @@
     inset: 0;
     z-index: -1;
     border: 5px solid transparent;
-    border-image: var(--habbo-skin-shiny-red) 5 fill / 5px stretch;
+    border-image: var(--volt-image-button-red) var(--volt-image-button-red-slice) fill / var(--volt-image-button-red-width) stretch;
     /* Requested darker upper half and lighter lower half. */
     transform: scaleY(-1);
     image-rendering: var(--volt-pixel-art, pixelated);
 }
 
-.volt-inventory-preview-delete:hover::before { border-image-source: var(--habbo-skin-shiny-red-hover); }
-.volt-inventory-preview-delete:active::before { border-image-source: var(--habbo-skin-shiny-red-pressed); }
+.volt-inventory-preview-delete:hover::before { border-image-source: var(--volt-image-button-red-hover); }
+.volt-inventory-preview-delete:active::before { border-image-source: var(--volt-image-button-red-pressed); }
 .volt-inventory-preview-delete:focus-visible { outline: 1px dotted #fff; outline-offset: -4px; }
 .volt-inventory-preview-delete svg { width: 8px; height: 9px; }
 

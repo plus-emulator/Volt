@@ -900,13 +900,13 @@
     cursor: default;
 }
 .habbicon-action.remove {
-    border-image-source: var(--habbo-skin-shiny-red);
+    border-image-source: var(--volt-image-button-red);
 }
 .habbicon-action.remove:hover {
-    border-image-source: var(--habbo-skin-shiny-red-hover);
+    border-image-source: var(--volt-image-button-red-hover);
 }
 .habbicon-action.remove:disabled {
-    border-image-source: var(--habbo-skin-shiny-red-disabled);
+    border-image-source: var(--volt-image-button-red-disabled);
 }
 .habbicon-hub-reward > .habbicon-action {
     width: 100%;

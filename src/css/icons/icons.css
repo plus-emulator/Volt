@@ -31,43 +31,43 @@
 }
 
 .volt-icon.icon-catalog {
-    background-image: url("@/assets/images/toolbar/air/shop.png");
+    background-image: var(--volt-image-toolbar-icon-catalog);
     width: 37px;
     height: 37px;
 }
 
 .volt-icon.icon-buildersclub {
-    background-image: url("@/assets/images/toolbar/air/buildersclub.png");
+    background-image: var(--volt-image-toolbar-icon-builders-club);
     width: 32px;
     height: 33px;
 }
 
 .volt-icon.icon-progression {
-    background-image: url("@/assets/images/toolbar/air/progression.png");
+    background-image: var(--volt-image-toolbar-icon-progression);
     width: 32px;
     height: 35px;
 }
 
 .volt-icon.icon-game {
-    background-image: url("@/assets/images/toolbar/air/games.png");
+    background-image: var(--volt-image-toolbar-icon-games);
     width: 25px;
     height: 37px;
 }
 
 .volt-icon.icon-stories {
-    background-image: url("@/assets/images/toolbar/air/stories.png");
+    background-image: var(--volt-image-toolbar-icon-stories);
     width: 35px;
     height: 39px;
 }
 
 .volt-icon.icon-rooms {
-    background-image: url("@/assets/images/toolbar/air/navigator.png");
+    background-image: var(--volt-image-toolbar-icon-navigator);
     width: 44px;
     height: 30px;
 }
 
 .volt-icon.icon-house {
-    background-image: url("@/assets/images/toolbar/air/home.png");
+    background-image: var(--volt-image-toolbar-icon-home);
     width: 32px;
     height: 30px;
 }
@@ -77,25 +77,25 @@
 }
 
 .volt-icon.icon-inventory {
-    background-image: url("@/assets/images/toolbar/air/inventory.png");
+    background-image: var(--volt-image-toolbar-icon-inventory);
     width: 44px;
     height: 41px;
 }
 
 .volt-icon.icon-modtools {
-    background-image: url("@/assets/images/toolbar/icons/modtools.png");
+    background-image: var(--volt-image-toolbar-icon-mod-tools);
     width: 29px;
     height: 34px;
 }
 
 .volt-icon.icon-friendall {
-    background-image: url("@/assets/images/toolbar/air/all-friends.png");
+    background-image: var(--volt-image-toolbar-icon-friends);
     width: 32px;
     height: 33px;
 }
 
 .volt-icon.icon-friendsearch {
-    background-image: url("@/assets/images/toolbar/air/search-habbos.png");
+    background-image: var(--volt-image-toolbar-icon-friend-search);
     width: 29px;
     height: 33px;
 }
@@ -179,25 +179,25 @@
 }
 
 .volt-icon.icon-habbo {
-    background-image: url("@/assets/images/toolbar/air/logo.png");
+    background-image: var(--volt-image-toolbar-icon-hotel-view);
     width: 28px;
     height: 28px;
 }
 
 .volt-icon.icon-camera {
-    background-image: url("@/assets/images/toolbar/air/camera.png");
+    background-image: var(--volt-image-toolbar-icon-camera);
     width: 38px;
     height: 45px;
 }
 
 .volt-icon.icon-message {
-    background-image: url("@/assets/images/toolbar/air/messenger.png");
+    background-image: var(--volt-image-toolbar-icon-messenger);
     width: 26px;
     height: 32px;
 }
 
 .volt-icon.icon-wired-tools {
-    background-image: url("@/assets/images/toolbar/air/wired.png");
+    background-image: var(--volt-image-toolbar-icon-wired);
     width: 40px;
     height: 40px;
 }
@@ -777,7 +777,7 @@
 }
 
 .volt-icon.icon-buildheight {
-    background-image: url("@/assets/images/toolbar/icons/buildheight.svg");
+    background-image: var(--volt-image-toolbar-icon-build-height);
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;

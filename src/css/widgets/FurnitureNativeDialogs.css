@@ -11,9 +11,9 @@
     overflow: hidden;
     cursor: pointer;
     border: 5px solid transparent;
-    border-image-source: var(--habbo-skin-shiny);
-    border-image-slice: 5 fill;
-    border-image-width: 5px;
+    border-image-source: var(--volt-image-button-shiny);
+    border-image-slice: var(--volt-image-button-shiny-slice) fill;
+    border-image-width: var(--volt-image-button-shiny-width);
     border-image-repeat: stretch;
     border-radius: 0;
     background: transparent;
@@ -28,42 +28,42 @@
 }
 
 .fnd-button:hover {
-    border-image-source: var(--habbo-skin-shiny-hover);
+    border-image-source: var(--volt-image-button-shiny-hover);
 }
 
 .fnd-button:active {
-    border-image-source: var(--habbo-skin-shiny-pressed);
+    border-image-source: var(--volt-image-button-shiny-pressed);
 }
 
 .fnd-button:disabled {
     cursor: default;
-    border-image-source: var(--habbo-skin-shiny-disabled);
+    border-image-source: var(--volt-image-button-shiny-disabled);
 }
 
 .fnd-button.fnd-button-thick {
-    border-image-source: var(--habbo-skin-shiny-thick);
+    border-image-source: var(--volt-image-button-thick);
 }
 
 .fnd-button.fnd-button-thick:hover {
-    border-image-source: var(--habbo-skin-shiny-thick-hover);
+    border-image-source: var(--volt-image-button-thick-hover);
 }
 
 .fnd-button.fnd-button-thick:active {
-    border-image-source: var(--habbo-skin-shiny-thick-pressed);
+    border-image-source: var(--volt-image-button-thick-pressed);
 }
 
 .fnd-button.fnd-button-thick.fnd-button-green {
-    border-image-source: var(--habbo-skin-shiny-thick-green);
+    border-image-source: var(--volt-image-button-green);
     color: #fff;
     font-weight: 700;
 }
 
 .fnd-button.fnd-button-thick.fnd-button-green:hover {
-    border-image-source: var(--habbo-skin-shiny-thick-green-hover);
+    border-image-source: var(--volt-image-button-green-hover);
 }
 
 .fnd-button.fnd-button-thick.fnd-button-green:active {
-    border-image-source: var(--habbo-skin-shiny-thick-green-pressed);
+    border-image-source: var(--volt-image-button-green-pressed);
 }
 
 /* The native title sits two pixels lower in the style 3 title bar. */
@@ -330,18 +330,18 @@
     margin: 0;
     padding: 0;
     border: 3px solid transparent;
-    border-image: var(--habbo-skin-button) 3 fill / 3px stretch;
+    border-image: var(--volt-image-button) var(--volt-image-button-slice) fill / var(--volt-image-button-width) stretch;
     background: transparent;
     cursor: pointer;
     image-rendering: var(--volt-pixel-art, pixelated);
 }
 
 .volt-ecotron-box__button:hover {
-    border-image-source: var(--habbo-skin-button-hover);
+    border-image-source: var(--volt-image-button-hover);
 }
 
 .volt-ecotron-box__button:active {
-    border-image-source: var(--habbo-skin-button-pressed);
+    border-image-source: var(--volt-image-button-pressed);
 }
 
 .volt-ecotron-box__button.is-thick {

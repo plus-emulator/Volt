@@ -606,17 +606,17 @@
     position: absolute;
     inset: 0;
     border: 5px solid transparent;
-    border-image: var(--habbo-skin-shiny-thick-green) 5 fill / 5px stretch;
+    border-image: var(--volt-image-button-green) var(--volt-image-button-green-slice) fill / var(--volt-image-button-green-width) stretch;
     content: '';
     image-rendering: var(--volt-pixel-art, pixelated);
 }
 
 .volt-chest-air__buy:hover::before {
-    border-image-source: var(--habbo-skin-shiny-thick-green-hover);
+    border-image-source: var(--volt-image-button-green-hover);
 }
 
 .volt-chest-air__buy:active::before {
-    border-image-source: var(--habbo-skin-shiny-thick-green-pressed);
+    border-image-source: var(--volt-image-button-green-pressed);
 }
 
 .volt-chest-air__buy:disabled {
@@ -624,7 +624,7 @@
 }
 
 .volt-chest-air__buy:disabled::before {
-    border-image-source: var(--habbo-skin-shiny-thick-green-disabled);
+    border-image-source: var(--volt-image-button-green-disabled);
 }
 
 .volt-chest-air__buy-caption {

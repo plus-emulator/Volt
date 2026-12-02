@@ -1,8 +1,7 @@
 import { CSSProperties, FC } from 'react';
 import { LocalizeText } from '../../../../../api';
 import frank from '../../../../../assets/images/effectbox/frank1.png';
-import frameBase from '../../../../../assets/images/habbo-skin/slices/frame-ubuntu-3-base.png';
-import { useTintedSkin, VoltCardHeaderView, VoltCardView } from '../../../../../common';
+import { useTintedFrame, VoltCardHeaderView, VoltCardView } from '../../../../../common';
 import { AirSkinButton } from '../../../../../common/air/AirSkinButton';
 import { NativeText } from '../../../../../common/native-text/NativeText';
 import { useRoom } from '../../../../../hooks';
@@ -21,7 +20,7 @@ const BOTTOM_COLOR = 0xe9e9e1;
 export const EffectBoxConfirmView: FC<EffectBoxConfirmViewProps> = (props) => {
     const { objectId = -1, onClose = null } = props;
     const { roomSession = null } = useRoom();
-    const frameImage = useTintedSkin(frameBase, FRAME_COLOR, 33);
+    const tintedFrameStyle = useTintedFrame(FRAME_COLOR);
 
     const openBox = () => {
         roomSession?.useMultistateItem(objectId);
@@ -35,7 +34,7 @@ export const EffectBoxConfirmView: FC<EffectBoxConfirmViewProps> = (props) => {
             frameStyle={3}
             isResizable={false}
             nativeShadow
-            style={frameImage ? ({ '--volt-card-frame-3': frameImage } as CSSProperties) : undefined}
+            style={tintedFrameStyle}
             uniqueKey="effectbox"
         >
             <VoltCardHeaderView headerText={LocalizeText('effectbox.name.title')} onCloseClick={onClose} />

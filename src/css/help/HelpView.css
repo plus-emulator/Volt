@@ -1,5 +1,5 @@
 /* Aiuto (Help) + Sanctions windows — custom hotel restyle.
-   Global (not an inline <style>) so it applies to BOTH the HelpView card and
+   Global (not an inline \3c style>) so it applies to BOTH the HelpView card and
    the separate SanctionStatusView card, regardless of which is mounted. */
 
 /* Beveled Habbo green button (matches the reference screenshots — the flat
@@ -199,13 +199,13 @@
 
 .volt-help .help-action--thick::before {
     border-width: 5px;
-    border-image: var(--habbo-skin-shiny-thick-green) 5 fill / 5px stretch;
+    border-image: var(--volt-image-button-green) var(--volt-image-button-green-slice) fill / var(--volt-image-button-green-width) stretch;
     filter: none;
 }
 
-.volt-help .help-action--thick:hover::before { border-image-source: var(--habbo-skin-shiny-thick-green-hover); }
-.volt-help .help-action--thick:active::before { border-image-source: var(--habbo-skin-shiny-thick-green-pressed); }
-.volt-help .help-action--thick:disabled::before { border-image-source: var(--habbo-skin-shiny-thick-green-disabled); }
+.volt-help .help-action--thick:hover::before { border-image-source: var(--volt-image-button-green-hover); }
+.volt-help .help-action--thick:active::before { border-image-source: var(--volt-image-button-green-pressed); }
+.volt-help .help-action--thick:disabled::before { border-image-source: var(--volt-image-button-green-disabled); }
 .volt-help .help-action--thick > span { left: 0; top: 7px; width: 365px; }
 .volt-help .help-index-report { top: 230px; }
 .volt-help .help-index-account { top: 275px; }

@@ -41,8 +41,8 @@
 .air-chooser__bulk-toggle { border: 0; padding: 0; background: transparent; color: #333; font: inherit; text-decoration: underline; cursor: pointer; }
 .air-chooser__bulk { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-top: 5px; }
 .air-chooser__bulk label { display: flex; align-items: center; gap: 5px; }
-.air-chooser input[type='checkbox'], .air-chooser__check { appearance: none; display: inline-block; flex: none; width: 17px; height: 17px; margin: 0 4px 0 0; padding: 0; border: 0; border-radius: 0; background: url('../../../../assets/images/habbo-skin/slices/checkbox-default.png') no-repeat; vertical-align: top; }
-.air-chooser input[type='checkbox']:checked, .air-chooser__check.is-checked { background-image: url('../../../../assets/images/habbo-skin/slices/checkbox-checked.png'); }
+.air-chooser input[type='checkbox'], .air-chooser__check { appearance: none; display: inline-block; flex: none; width: 17px; height: 17px; margin: 0 4px 0 0; padding: 0; border: 0; border-radius: 0; background: var(--volt-image-checkbox) no-repeat; vertical-align: top; }
+.air-chooser input[type='checkbox']:checked, .air-chooser__check.is-checked { background-image: var(--volt-image-checkbox-checked); }
 
 .air-chooser__scroll > .volt-classic-scroll-area-viewport { width: calc(100% - 22px); }
 

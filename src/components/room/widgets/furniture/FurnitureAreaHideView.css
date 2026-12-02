@@ -145,12 +145,12 @@ html[data-volt-touch='on'] .volt-area-hide-touch__checkbox {
     width: 19px;
     height: 20px;
     margin-top: 1px;
-    background: url('../../../../assets/images/habbo-skin/slices/checkbox-default.png') 0 0 / 19px 20px no-repeat;
+    background: var(--volt-image-checkbox) 0 0 / 19px 20px no-repeat;
     image-rendering: pixelated;
 }
 
 html[data-volt-touch='on'] .volt-area-hide-touch__option.is-checked .volt-area-hide-touch__checkbox {
-    background-image: url('../../../../assets/images/habbo-skin/slices/checkbox-checked.png');
+    background-image: var(--volt-image-checkbox-checked);
 }
 
 html[data-volt-touch='on'] .volt-area-hide-touch__option-text {

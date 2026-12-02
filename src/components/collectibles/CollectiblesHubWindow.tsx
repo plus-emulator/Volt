@@ -9,8 +9,7 @@ import scoreBackgroundRight from '../../assets/images/collectibles/collectables-
 import scoreElement from '../../assets/images/collectibles/collectables-score-element.png';
 import scoreElement2 from '../../assets/images/collectibles/collectables-score-element2.png';
 import emeraldIcon from '../../assets/images/collectibles/pursearea-mid-emerald-icon.png';
-import frameBase from '../../assets/images/habbo-skin/slices/frame-ubuntu-3-base.png';
-import { useTintedSkin, VoltCardHeaderView, VoltCardView } from '../../common';
+import { useTintedFrame, VoltCardHeaderView, VoltCardView } from '../../common';
 import { useCollectiblesHub } from '../../hooks/collectibles/useCollectiblesHub';
 import { usePurse } from '../../hooks/purse';
 import { CatalogPurchaseConfirmView } from '../catalog/views/CatalogPurchaseConfirmView';
@@ -42,7 +41,7 @@ export const CollectiblesHubWindow: FC<{}> = () => {
         useCollectiblesHub();
     const [currentTab, setCurrentTab] = useState<CollectiblesTab>('rewards');
     const { getCurrencyAmount } = usePurse();
-    const frameImage = useTintedSkin(frameBase, FRAME_COLOR, 33);
+    const tintedFrameStyle = useTintedFrame(FRAME_COLOR);
     const level = score.level ?? 0;
     const levelColor = GetCollectorLevelColor(level);
     const walletAddresses = wallets ? wallets.addresses : null;
@@ -62,7 +61,7 @@ export const CollectiblesHubWindow: FC<{}> = () => {
                 frameStyle={3}
                 isResizable={false}
                 nativeShadow
-                style={{ display: hubWindow === 'shown' ? undefined : 'none', ...(frameImage ? ({ '--volt-card-frame-3': frameImage } as CSSProperties) : {}) }}
+                style={{ display: hubWindow === 'shown' ? undefined : 'none', ...tintedFrameStyle }}
                 uniqueKey="collectibles-hub"
             >
                 <VoltCardHeaderView headerText={LocalizeText('collectibles.title')} onCloseClick={hide} />

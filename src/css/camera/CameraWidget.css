@@ -88,15 +88,15 @@
 
 .volt-camera-capture__close {
     left: 312px;
-    background-image: url('../../assets/images/habbo-skin/slices/close-3-default.png');
+    background-image: var(--volt-image-window-close);
 }
 
 .volt-camera-capture__close:hover {
-    background-image: url('../../assets/images/habbo-skin/slices/close-3-hover.png');
+    background-image: var(--volt-image-window-close-hover);
 }
 
 .volt-camera-capture__close:active {
-    background-image: url('../../assets/images/habbo-skin/slices/close-3-pressed.png');
+    background-image: var(--volt-image-window-close-pressed);
 }
 
 .volt-camera-capture .volt-camera-viewfinder {
@@ -209,18 +209,18 @@
     align-items: center;
     justify-content: center;
     border: 5px solid transparent;
-    border-image: var(--habbo-skin-shiny-thick-green) 5 fill / 5px stretch;
+    border-image: var(--volt-image-button-green) var(--volt-image-button-green-slice) fill / var(--volt-image-button-green-width) stretch;
     background: none;
     cursor: pointer;
     image-rendering: var(--volt-pixel-art, pixelated);
 }
 
 .volt-camera-capture__editor-button:hover {
-    border-image-source: var(--habbo-skin-shiny-thick-green-hover);
+    border-image-source: var(--volt-image-button-green-hover);
 }
 
 .volt-camera-capture__editor-button:active {
-    border-image-source: var(--habbo-skin-shiny-thick-green-pressed);
+    border-image-source: var(--volt-image-button-green-pressed);
 }
 
 .volt-camera-capture__editor-button:disabled {
@@ -361,6 +361,8 @@
    and the 320x320 processed photograph at (249,10). */
 .volt-camera-editor.volt-card-shell.volt-card-frame-3 {
     --volt-card-frame-3: url('../../assets/images/habbo-skin/slices/frame-ubuntu-3-camera.png');
+    --volt-card-frame-3-slice: 33 10 10 10;
+    --volt-card-frame-3-width: 33px 10px 10px 10px;
 
     box-sizing: border-box;
     width: 586px;
@@ -776,6 +778,8 @@
 /* v75 photo_purchase_confirmation_xml: frame 340 wide (colour 0x555555), list at (10,39), 6px item spacing, boxes 316 wide, buttons 110x27. */
 .volt-camera-checkout.volt-card-shell.volt-card-frame-3 {
     --volt-card-frame-3: url('../../assets/images/habbo-skin/slices/frame-ubuntu-3-camera.png');
+    --volt-card-frame-3-slice: 33 10 10 10;
+    --volt-card-frame-3-width: 33px 10px 10px 10px;
 
     box-sizing: border-box;
     width: 340px;
@@ -984,7 +988,7 @@
     position: absolute;
     inset: 0;
     border: 5px solid transparent;
-    border-image: var(--habbo-skin-shiny) 5 fill / 5px stretch;
+    border-image: var(--volt-image-button-shiny) var(--volt-image-button-shiny-slice) fill / var(--volt-image-button-shiny-width) stretch;
     image-rendering: pixelated;
     pointer-events: none;
 }
@@ -1008,20 +1012,20 @@
 
 /* the 0x009e00 window colour darkens the thick skin to 0.9373 */
 .volt-camera-button.is-thick-green::before {
-    border-image: var(--habbo-skin-shiny-thick-green) 5 fill / 5px stretch;
+    border-image: var(--volt-image-button-green) var(--volt-image-button-green-slice) fill / var(--volt-image-button-green-width) stretch;
     filter: brightness(0.9373);
 }
 
 .volt-camera-button.is-thick-green:not(:disabled):hover::before {
-    border-image-source: var(--habbo-skin-shiny-thick-green-hover);
+    border-image-source: var(--volt-image-button-green-hover);
 }
 
 .volt-camera-button.is-thick-green:not(:disabled):active::before {
-    border-image-source: var(--habbo-skin-shiny-thick-green-pressed);
+    border-image-source: var(--volt-image-button-green-pressed);
 }
 
 .volt-camera-button.is-thick-green:disabled::before {
-    border-image-source: var(--habbo-skin-shiny-thick-green-disabled);
+    border-image-source: var(--volt-image-button-green-disabled);
 }
 
 .volt-camera-button.is-green::before {
@@ -1029,7 +1033,7 @@
 }
 
 .volt-camera-button:not(:disabled):hover::before {
-    border-image-source: var(--habbo-skin-shiny-hover);
+    border-image-source: var(--volt-image-button-shiny-hover);
 }
 
 .volt-camera-button.is-green:not(:disabled):hover::before {
@@ -1037,7 +1041,7 @@
 }
 
 .volt-camera-button:not(:disabled):active::before {
-    border-image-source: var(--habbo-skin-shiny-pressed);
+    border-image-source: var(--volt-image-button-shiny-pressed);
 }
 
 .volt-camera-button.is-green:not(:disabled):active::before {
@@ -1049,7 +1053,7 @@
 }
 
 .volt-camera-button:disabled::before {
-    border-image-source: var(--habbo-skin-shiny-disabled);
+    border-image-source: var(--volt-image-button-shiny-disabled);
 }
 
 .volt-camera-button.is-green:disabled::before {

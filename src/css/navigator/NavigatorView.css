@@ -55,9 +55,9 @@
     border-color: transparent !important;
     border-width: 33px 10px 10px !important;
     border-radius: 0 !important;
-    border-image-source: url("@/assets/images/habbo-skin/slices/frame-ubuntu-3.png") !important;
-    border-image-slice: 33 10 10 10 fill !important;
-    border-image-width: 33px 10px 10px 10px !important;
+    border-image-source: var(--volt-image-window-frame) !important;
+    border-image-slice: var(--volt-image-window-frame-slice) fill !important;
+    border-image-width: var(--volt-image-window-frame-width) !important;
     border-image-repeat: stretch !important;
     background: transparent !important;
     box-shadow: none !important;
@@ -149,7 +149,7 @@
     padding: 0 !important;
     border: 0 !important;
     border-radius: 0 !important;
-    background: url("@/assets/images/habbo-skin/slices/close-3-default.png") 0 0 / 19px 20px no-repeat !important;
+    background: var(--volt-image-window-close) 0 0 / 19px 20px no-repeat !important;
     box-shadow: none !important;
     filter: none !important;
     transform: none !important;
@@ -158,11 +158,11 @@
 }
 
 .volt-navigator-air__close:hover {
-    background-image: url("@/assets/images/habbo-skin/slices/close-3-hover.png") !important;
+    background-image: var(--volt-image-window-close-hover) !important;
 }
 
 .volt-navigator-air__close:active {
-    background-image: url("@/assets/images/habbo-skin/slices/close-3-pressed.png") !important;
+    background-image: var(--volt-image-window-close-pressed) !important;
 }
 
 .volt-navigator-air__tabs {
@@ -221,9 +221,9 @@
     border-radius: 0 !important;
     background-color: transparent !important;
     background-image:
-        url("@/assets/images/habbo-skin/slices/tab-3-default-left.png"),
-        url("@/assets/images/habbo-skin/slices/tab-3-default-right.png"),
-        url("@/assets/images/habbo-skin/slices/tab-3-default-mid.png") !important;
+        var(--volt-image-tab-left),
+        var(--volt-image-tab-right),
+        var(--volt-image-tab-middle) !important;
     background-repeat: no-repeat, no-repeat, no-repeat !important;
     background-position: left top, right top, 9px top !important;
     background-size: 9px 32px, 9px 32px, calc(100% - 18px) 32px !important;
@@ -242,9 +242,9 @@
 
 .volt-navigator-air__tab:hover {
     background-image:
-        url("@/assets/images/habbo-skin/slices/tab-3-hover-left.png"),
-        url("@/assets/images/habbo-skin/slices/tab-3-hover-right.png"),
-        url("@/assets/images/habbo-skin/slices/tab-3-hover-mid.png") !important;
+        var(--volt-image-tab-hover-left),
+        var(--volt-image-tab-hover-right),
+        var(--volt-image-tab-hover-middle) !important;
 }
 
 .volt-navigator-air__tab-label {
@@ -271,9 +271,9 @@
     min-height: 32px !important;
     max-height: 32px !important;
     background-image:
-        url("@/assets/images/habbo-skin/slices/tab-3-selected-left.png"),
-        url("@/assets/images/habbo-skin/slices/tab-3-selected-right.png"),
-        url("@/assets/images/habbo-skin/slices/tab-3-selected-mid.png") !important;
+        var(--volt-image-tab-selected-left),
+        var(--volt-image-tab-selected-right),
+        var(--volt-image-tab-selected-middle) !important;
 }
 
 .volt-navigator-air__quick-toggle,
@@ -560,9 +560,9 @@
     border-color: transparent !important;
     border-width: 0 !important;
     border-radius: 0 !important;
-    border-image-source: url("@/assets/images/habbo-skin/slices/border-4.png") !important;
-    border-image-slice: 6 fill !important;
-    border-image-width: 6px !important;
+    border-image-source: var(--volt-image-field) !important;
+    border-image-slice: var(--volt-image-field-slice) fill !important;
+    border-image-width: var(--volt-image-field-width) !important;
     border-image-repeat: stretch !important;
     background: transparent !important;
     box-shadow: none !important;
@@ -622,20 +622,20 @@
     position: absolute;
     inset: 0;
     border: 5px solid transparent;
-    border-image-source: url("@/assets/images/habbo-skin/slices/button-shiny-default.png");
-    border-image-slice: 5 fill;
-    border-image-width: 5px;
+    border-image-source: var(--volt-image-button-shiny);
+    border-image-slice: var(--volt-image-button-shiny-slice) fill;
+    border-image-width: var(--volt-image-button-shiny-width);
     border-image-repeat: stretch;
     filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='tint' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix type='matrix' values='.48627451 0 0 0 0 0 .77254902 0 0 0 0 0 .38039216 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#tint");
     pointer-events: none;
 }
 
 .volt-navigator-air__search-refresh:hover .volt-navigator-air__search-refresh-skin {
-    border-image-source: url("@/assets/images/habbo-skin/slices/button-shiny-hover.png");
+    border-image-source: var(--volt-image-button-shiny-hover);
 }
 
 .volt-navigator-air__search-refresh:active .volt-navigator-air__search-refresh-skin {
-    border-image-source: url("@/assets/images/habbo-skin/slices/button-shiny-pressed.png");
+    border-image-source: var(--volt-image-button-shiny-pressed);
 }
 
 .volt-navigator-air__search-refresh img {
@@ -1340,9 +1340,9 @@
     border-color: transparent;
     border-width: 6px;
     border-radius: 0;
-    border-image-source: url("@/assets/images/habbo-skin/slices/border-4.png");
-    border-image-slice: 6 fill;
-    border-image-width: 6px;
+    border-image-source: var(--volt-image-field);
+    border-image-slice: var(--volt-image-field-slice) fill;
+    border-image-width: var(--volt-image-field-width);
     border-image-repeat: stretch;
     image-rendering: var(--volt-pixel-art, pixelated);
 }
@@ -1605,17 +1605,17 @@
 .volt-room-creator-air__button--cancel {
     left: 156px;
     border-width: 3px !important;
-    border-image-source: url("@/assets/images/habbo-skin/slices/button-default.png") !important;
-    border-image-slice: 3 fill !important;
-    border-image-width: 3px !important;
+    border-image-source: var(--volt-image-button) !important;
+    border-image-slice: var(--volt-image-button-slice) fill !important;
+    border-image-width: var(--volt-image-button-width) !important;
 }
 
 .volt-room-creator-air__button--cancel:hover {
-    border-image-source: url("@/assets/images/habbo-skin/slices/button-hover.png") !important;
+    border-image-source: var(--volt-image-button-hover) !important;
 }
 
 .volt-room-creator-air__button--cancel:active {
-    border-image-source: url("@/assets/images/habbo-skin/slices/button-pressed.png") !important;
+    border-image-source: var(--volt-image-button-pressed) !important;
 }
 
 .volt-room-creator-air__layouts {

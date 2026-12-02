@@ -245,7 +245,7 @@ html[data-volt-touch='on'] .fp-bc.is-touch .fp-touch-chip {
     padding: 0 12px;
     border-style: solid;
     border-width: 0;
-    border-image: url('../../assets/images/habbo-skin/slices/button-black-default.png') 3 fill / 3px stretch;
+    border-image: var(--volt-image-button-black) var(--volt-image-button-black-slice) fill / var(--volt-image-button-black-width) stretch;
     background: transparent;
     color: #e8e8e4;
     font: 700 13px/1 HabboAirUbuntu, Ubuntu, sans-serif;
@@ -255,7 +255,7 @@ html[data-volt-touch='on'] .fp-bc.is-touch .fp-touch-chip {
 }
 
 html[data-volt-touch='on'] .fp-bc.is-touch .fp-touch-chip:active {
-    border-image-source: url('../../assets/images/habbo-skin/slices/button-black-pressed.png');
+    border-image-source: var(--volt-image-button-black-pressed);
 }
 
 html[data-volt-touch='on'] .fp-bc.is-touch .fp-touch-chip.is-active {

@@ -354,9 +354,9 @@
     padding: 0;
     border: 0;
     border-style: solid;
-    border-image-source: var(--habbo-skin-shiny-thick);
-    border-image-slice: 5 fill;
-    border-image-width: 5px;
+    border-image-source: var(--volt-image-button-thick);
+    border-image-slice: var(--volt-image-button-thick-slice) fill;
+    border-image-width: var(--volt-image-button-thick-width);
     border-image-repeat: stretch;
     background: transparent;
     cursor: pointer;
@@ -365,12 +365,12 @@
 
 .air-quest-accept:hover,
 .air-quest-get-hc:hover {
-    border-image-source: var(--habbo-skin-shiny-thick-hover);
+    border-image-source: var(--volt-image-button-thick-hover);
 }
 
 .air-quest-accept:active,
 .air-quest-get-hc:active {
-    border-image-source: var(--habbo-skin-shiny-thick-pressed);
+    border-image-source: var(--volt-image-button-thick-pressed);
 }
 
 /* get_hc_btn is coloured 0x01a101: the thick skin multiplied by that colour. */

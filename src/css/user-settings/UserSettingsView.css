@@ -102,9 +102,9 @@
     cursor: pointer;
     border: 5px solid transparent;
     border-radius: 0;
-    border-image-source: var(--habbo-skin-shiny);
-    border-image-slice: 5 fill;
-    border-image-width: 5px;
+    border-image-source: var(--volt-image-button-shiny);
+    border-image-slice: var(--volt-image-button-shiny-slice) fill;
+    border-image-width: var(--volt-image-button-shiny-width);
     border-image-repeat: stretch;
     background: transparent;
     box-shadow: none;
@@ -117,16 +117,16 @@
 }
 
 .us-button:hover {
-    border-image-source: var(--habbo-skin-shiny-hover);
+    border-image-source: var(--volt-image-button-shiny-hover);
 }
 
 .us-button:active {
-    border-image-source: var(--habbo-skin-shiny-pressed);
+    border-image-source: var(--volt-image-button-shiny-pressed);
 }
 
 .us-button:disabled {
     cursor: default;
-    border-image-source: var(--habbo-skin-shiny-disabled);
+    border-image-source: var(--volt-image-button-shiny-disabled);
 }
 
 .us-button:focus-visible,

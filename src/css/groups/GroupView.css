@@ -47,9 +47,9 @@
 .volt-group-room-info .volt-groups-button {
     min-height: 24px;
     border: 3px solid transparent !important;
-    border-image-source: var(--habbo-skin-button) !important;
-    border-image-slice: 3 fill !important;
-    border-image-width: 3px !important;
+    border-image-source: var(--volt-image-button) !important;
+    border-image-slice: var(--volt-image-button-slice) fill !important;
+    border-image-width: var(--volt-image-button-width) !important;
     border-image-repeat: stretch !important;
     border-radius: 0 !important;
     background: transparent !important;
@@ -62,18 +62,18 @@
 .volt-groups-button:hover,
 .volt-groups-window button:not(.volt-card-header-close):hover,
 .volt-group-room-info .volt-groups-button:hover {
-    border-image-source: var(--habbo-skin-button-hover) !important;
+    border-image-source: var(--volt-image-button-hover) !important;
     filter: none !important;
 }
 .volt-groups-button:active,
 .volt-groups-window button:not(.volt-card-header-close):active,
 .volt-group-room-info .volt-groups-button:active {
-    border-image-source: var(--habbo-skin-button-pressed) !important;
+    border-image-source: var(--volt-image-button-pressed) !important;
 }
 .volt-groups-button:disabled,
 .volt-groups-window button:disabled,
 .volt-group-room-info .volt-groups-button:disabled {
-    border-image-source: var(--habbo-skin-button-disabled) !important;
+    border-image-source: var(--volt-image-button-disabled) !important;
     color: #777777 !important;
     opacity: 1 !important;
 }
@@ -368,9 +368,9 @@
 .volt-groups-window .volt-groups-button--primary,
 .volt-group-room-info .volt-group-room-info__button {
     border: 5px solid transparent !important;
-    border-image-source: var(--habbo-skin-shiny-thick) !important;
-    border-image-slice: 5 fill !important;
-    border-image-width: 5px !important;
+    border-image-source: var(--volt-image-button-thick) !important;
+    border-image-slice: var(--volt-image-button-thick-slice) fill !important;
+    border-image-width: var(--volt-image-button-thick-width) !important;
     border-image-repeat: stretch !important;
     border-radius: 0 !important;
     background: transparent !important;
@@ -387,21 +387,21 @@
 }
 .volt-groups-window .volt-groups-button--primary:hover,
 .volt-group-room-info .volt-group-room-info__button:hover {
-    border-image-source: var(--habbo-skin-shiny-thick-hover) !important;
+    border-image-source: var(--volt-image-button-thick-hover) !important;
     opacity: 1 !important;
 }
 .volt-groups-window .volt-groups-button--primary:active,
 .volt-group-room-info .volt-group-room-info__button:active {
-    border-image-source: var(--habbo-skin-shiny-thick-pressed) !important;
+    border-image-source: var(--volt-image-button-thick-pressed) !important;
     opacity: 1 !important;
 }
 .volt-groups-window .volt-groups-button--primary.pointer-events-none,
 .volt-group-room-info .volt-group-room-info__button.pointer-events-none {
-    border-image-source: var(--habbo-skin-shiny-thick-disabled) !important;
+    border-image-source: var(--volt-image-button-thick-disabled) !important;
     opacity: 1 !important;
 }
 .volt-groups-window .volt-groups-button--primary:disabled,
 .volt-group-room-info .volt-group-room-info__button:disabled {
-    border-image-source: var(--habbo-skin-shiny-thick-disabled) !important;
+    border-image-source: var(--volt-image-button-thick-disabled) !important;
     opacity: 1 !important;
 }

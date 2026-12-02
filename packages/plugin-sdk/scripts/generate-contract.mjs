@@ -1,7 +1,9 @@
 // Writes the contract lists of the SDK from the Volt source, so they cannot drift from it:
-// the value names and image names (CSS variables on :root that a style of Volt reads, and that Volt does not set at run time or switch itself),
+// the value names (CSS variables on :root that a style of Volt reads, and that Volt does not set at run time or switch itself),
+// the image names (src/plugins/themeImages.ts, checked against the CSS that draws them),
 // the public part names (data-volt-part),
-// and the ids of the parts a theme can replace with the named places they hold.
+// the ids of the parts a theme can replace with the named places they hold,
+// and the TypeScript names of all lists for the SDK types.
 // A theme states the contract version it is made for. Inside one version, names are only added.
 // Usage: node packages/plugin-sdk/scripts/generate-contract.mjs [--check]
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -19,6 +21,7 @@ export const contractDir = join(sdkRoot, 'contract');
 
 const walk = dir => readdirSync(dir).flatMap(name => statSync(join(dir, name)).isDirectory() ? walk(join(dir, name)) : [ join(dir, name) ]);
 const IMAGE_VALUE = /url\(\s*["']?[^"')]*\.(png|gif|jpe?g|webp|svg)["']?\s*\)|data:image\//i;
+const IMAGE_VARIABLE = /^--volt-image-/;
 
 const VAR_REFERENCE = /var\(\s*(--[\w-]+)/g;
 const references = text => [ ...text.matchAll(VAR_REFERENCE) ].map(match => match[1]);
@@ -66,17 +69,59 @@ const readRootVariables = (cssFiles, codeFiles, setAtRunTime) =>
     usedByCode.forEach(markUsed);
 
     const values = new Set();
-    const images = new Set();
 
+    // A variable that holds an image is a value only when it is a named image. Other pictures are changed with free CSS.
     for(const [ name, value ] of rootValues)
     {
-        if(name.startsWith('--tw-') || setAtRunTime.has(name) || INTERNAL_VARIABLES.has(name) || switched.has(name) || !used.has(name)) continue;
+        if(name.startsWith('--tw-') || IMAGE_VARIABLE.test(name) || IMAGE_VALUE.test(value)) continue;
+        if(setAtRunTime.has(name) || INTERNAL_VARIABLES.has(name) || switched.has(name) || !used.has(name)) continue;
 
-        (IMAGE_VALUE.test(value) ? images : values).add(name);
+        values.add(name);
     }
 
-    return { values: [ ...values ].sort(), images: [ ...images ].sort() };
+    return { values: [ ...values ].sort(), rootValues, used, referenced: new Set(roots.toString().match(/--volt-image-[\w-]+/g)) };
 };
+
+/** The image list of src/plugins/themeImages.ts. The file holds data only, so it runs here as it is. */
+const readThemeImages = async () =>
+{
+    const file = join(srcRoot, 'plugins/themeImages.ts');
+    const { outputText } = ts.transpileModule(readFileSync(file, 'utf8'), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } });
+    const { THEME_IMAGES } = await import(`data:text/javascript;base64,${ Buffer.from(outputText).toString('base64') }`);
+
+    return THEME_IMAGES;
+};
+
+const px = slice => slice.map(size => `${ size }px`).join(' ');
+
+/** The named images, checked against the CSS: each one has its standard image on the page root, and Volt draws it. */
+const checkImages = (images, { rootValues, used, referenced }, code) =>
+{
+    const problems = [];
+    const variables = new Set();
+    const readByCode = name => code.some(text => text.includes(`getThemeImage('${ name }')`));
+
+    for(const [ name, { variable, slice } ] of Object.entries(images))
+    {
+        variables.add(variable);
+
+        if(!rootValues.has(variable)) problems.push(`${ variable } (${ name }) has no standard value on :root`);
+        else if(!used.has(variable) && !readByCode(name)) problems.push(`${ variable } (${ name }) is not read by any style or code of Volt`);
+
+        if(!slice) continue;
+
+        variables.add(`${ variable }-slice`).add(`${ variable }-width`);
+
+        if(rootValues.get(`${ variable }-slice`) !== slice.join(' ')) problems.push(`${ variable }-slice on :root must be "${ slice.join(' ') }"`);
+        if(rootValues.get(`${ variable }-width`) !== px(slice)) problems.push(`${ variable }-width on :root must be "${ px(slice) }"`);
+    }
+
+    for(const variable of referenced) if(!variables.has(variable)) problems.push(`${ variable } is used in the CSS, but no image of src/plugins/themeImages.ts has it`);
+
+    if(problems.length) throw new Error(`The image list and the CSS of Volt disagree:\n  ${ problems.join('\n  ') }`);
+};
+
+const union = names => names.map(name => `'${ name }'`).join(' | ') || 'never';
 
 // Volt writes these on the page root itself, so a theme value would not last.
 const readRunTimeVariables = files => new Set(files.flatMap(file => [ ...readFileSync(file, 'utf8').matchAll(/setProperty\(\s*['"](--[\w-]+)['"]/g) ].map(match => match[1])));
@@ -112,27 +157,46 @@ const readLiteralNames = (file, name) =>
 };
 
 /** The contract files and their content. */
-export const buildContract = () =>
+export const buildContract = async () =>
 {
     const files = walk(srcRoot);
     const code = files.filter(file => /\.tsx?$/.test(file) && !/\.test\.tsx?$/.test(file));
-    const { values, images } = readRootVariables(files.filter(file => file.endsWith('.css')), code, readRunTimeVariables(code));
+    const root = readRootVariables(files.filter(file => file.endsWith('.css')), code, readRunTimeVariables(code));
+    const images = await readThemeImages();
     const json = data => `${ JSON.stringify({ version: CONTRACT_VERSION, ...data }, null, 4) }\n`;
+    const partNames = readPartNames(code);
+    const parts = readLiteralNames(join(srcRoot, 'shell/interfaceParts.tsx'), 'VOLT_PARTS');
+    const places = readLiteralNames(join(srcRoot, 'shell/namedPlaces.tsx'), 'PLACE_NAMES');
+    const imageNames = Object.keys(images).sort();
+
+    checkImages(images, root, code.filter(file => !file.endsWith('themeImages.ts')).map(file => readFileSync(file, 'utf8')));
 
     return {
-        'values.json': json({ about: 'CSS variables on the page root that a theme can set in "tokens".', names: values }),
-        'images.json': json({ about: 'CSS variables on the page root that hold an image.', names: images }),
-        'part-names.json': json({ about: 'Values of data-volt-part on the building blocks of Volt. Theme CSS should select these, not Volt classes.', names: readPartNames(code) }),
+        'values.json': json({ about: 'CSS variables on the page root that a theme can set in "tokens".', names: root.values }),
+        'images.json': json({
+            about: 'Images that a theme replaces in "images". A sliced image takes border sizes (top, right, bottom, left); the others keep the size of the standard image. Each image is also the CSS variable on the page root.',
+            images: Object.fromEntries(imageNames.map(name => [ name, images[name].slice ? { variable: images[name].variable, slice: images[name].slice } : { variable: images[name].variable } ]))
+        }),
+        'part-names.json': json({ about: 'Values of data-volt-part on the building blocks of Volt. Theme CSS should select these, not Volt classes.', names: partNames }),
         'parts.json': json({
             about: 'Ids of the parts a theme can replace, and the names of the places that parts hold for other parts.',
-            parts: readLiteralNames(join(srcRoot, 'shell/interfaceParts.tsx'), 'VOLT_PARTS'),
-            places: readLiteralNames(join(srcRoot, 'shell/namedPlaces.tsx'), 'PLACE_NAMES')
-        })
+            parts,
+            places
+        }),
+        'names.d.ts': [
+            `// The names of the contract lists ${ CONTRACT_VERSION }. Written by scripts/generate-contract.mjs.`,
+            `export type ContractVersion = '${ CONTRACT_VERSION }';`,
+            `export type ThemeValueName = ${ union(root.values) };`,
+            `export type ThemeImageName = ${ union(imageNames) };`,
+            `export type SlicedThemeImageName = ${ union(imageNames.filter(name => images[name].slice)) };`,
+            `export type PartName = ${ union(partNames) };`,
+            ''
+        ].join('\n')
     };
 };
 
 /** The names of the contract files that differ from the source. */
-export const staleContractFiles = () => Object.entries(buildContract())
+export const staleContractFiles = async () => Object.entries(await buildContract())
     .filter(([ file, content ]) => !existsSync(join(contractDir, file)) || readFileSync(join(contractDir, file), 'utf8') !== content)
     .map(([ file ]) => file);
 
@@ -140,7 +204,7 @@ if(process.argv[1] === fileURLToPath(import.meta.url))
 {
     if(process.argv.includes('--check'))
     {
-        const stale = staleContractFiles();
+        const stale = await staleContractFiles();
 
         if(stale.length)
         {
@@ -152,7 +216,7 @@ if(process.argv[1] === fileURLToPath(import.meta.url))
     {
         mkdirSync(contractDir, { recursive: true });
 
-        for(const [ file, content ] of Object.entries(buildContract())) writeFileSync(join(contractDir, file), content);
+        for(const [ file, content ] of Object.entries(await buildContract())) writeFileSync(join(contractDir, file), content);
 
         console.log(`Wrote the contract lists ${ CONTRACT_VERSION } to ${ relative(voltRoot, contractDir) }`);
     }

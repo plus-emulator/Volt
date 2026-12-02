@@ -1283,7 +1283,7 @@
     margin: 0;
     padding: 0;
     border: 5px solid transparent;
-    border-image: url("@/assets/images/habbo-skin/slices/button-shiny-thick-default.png") 5 fill / 5px stretch;
+    border-image: var(--volt-image-button-thick) var(--volt-image-button-thick-slice) fill / var(--volt-image-button-thick-width) stretch;
     border-radius: 0;
     background: transparent;
     cursor: pointer;
@@ -1291,11 +1291,11 @@
 }
 
 .volt-catalog-window button.volt-catalog-trophy-model-button:hover {
-    border-image-source: url("@/assets/images/habbo-skin/slices/button-shiny-thick-hover.png");
+    border-image-source: var(--volt-image-button-thick-hover);
 }
 
 .volt-catalog-window button.volt-catalog-trophy-model-button:active {
-    border-image-source: url("@/assets/images/habbo-skin/slices/button-shiny-thick-pressed.png");
+    border-image-source: var(--volt-image-button-thick-pressed);
 }
 
 .volt-catalog-trophy-model-button.is-prev {
@@ -2102,9 +2102,9 @@
     padding: 0 8px !important;
     border: 3px solid transparent !important;
     border-radius: 0 !important;
-    border-image-source: var(--habbo-skin-button) !important;
-    border-image-slice: 3 fill !important;
-    border-image-width: 3px !important;
+    border-image-source: var(--volt-image-button) !important;
+    border-image-slice: var(--volt-image-button-slice) fill !important;
+    border-image-width: var(--volt-image-button-width) !important;
     border-image-repeat: stretch !important;
     background: transparent !important;
     color: #111111 !important;
@@ -2125,19 +2125,19 @@
 }
 
 .volt-catalog-window .volt-catalog-standard-button:hover {
-    border-image-source: var(--habbo-skin-button-hover) !important;
+    border-image-source: var(--volt-image-button-hover) !important;
     filter: none !important;
 }
 
 .volt-catalog-window .volt-catalog-standard-button:active {
-    border-image-source: var(--habbo-skin-button-pressed) !important;
+    border-image-source: var(--volt-image-button-pressed) !important;
     filter: none !important;
     box-shadow: none !important;
 }
 
 .volt-catalog-window .volt-catalog-standard-button.pointer-events-none,
 .volt-catalog-window .volt-catalog-standard-button:disabled {
-    border-image-source: var(--habbo-skin-button-disabled) !important;
+    border-image-source: var(--volt-image-button-disabled) !important;
     color: #777777 !important;
     opacity: 1 !important;
     cursor: not-allowed !important;
@@ -2152,9 +2152,9 @@
     border-width: 5px !important;
     border-style: solid !important;
     border-color: transparent !important;
-    border-image-source: var(--habbo-skin-shiny-thick-green) !important;
-    border-image-slice: 5 fill !important;
-    border-image-width: 5px !important;
+    border-image-source: var(--volt-image-button-green) !important;
+    border-image-slice: var(--volt-image-button-green-slice) fill !important;
+    border-image-width: var(--volt-image-button-green-width) !important;
     border-image-repeat: stretch !important;
     background: transparent !important;
     color: #ffffff !important;
@@ -2169,9 +2169,9 @@
     border-width: 5px !important;
     border-style: solid !important;
     border-color: transparent !important;
-    border-image-source: var(--habbo-skin-shiny) !important;
-    border-image-slice: 5 fill !important;
-    border-image-width: 5px !important;
+    border-image-source: var(--volt-image-button-shiny) !important;
+    border-image-slice: var(--volt-image-button-shiny-slice) fill !important;
+    border-image-width: var(--volt-image-button-shiny-width) !important;
     border-image-repeat: stretch !important;
     background: transparent !important;
 }

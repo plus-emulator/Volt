@@ -1530,9 +1530,9 @@ button.swf-friends-section-header {
     height: 22px;
     padding: 0;
     border: 3px solid transparent;
-    border-image-source: var(--habbo-skin-button);
-    border-image-slice: 3 fill;
-    border-image-width: 3px;
+    border-image-source: var(--volt-image-button);
+    border-image-slice: var(--volt-image-button-slice) fill;
+    border-image-width: var(--volt-image-button-width);
     background: transparent;
 }
 
@@ -1629,9 +1629,9 @@ button.swf-friends-section-header {
     z-index: 2;
     padding: 0;
     border: 3px solid transparent;
-    border-image-source: var(--habbo-skin-button);
-    border-image-slice: 3 fill;
-    border-image-width: 3px;
+    border-image-source: var(--volt-image-button);
+    border-image-slice: var(--volt-image-button-slice) fill;
+    border-image-width: var(--volt-image-button-width);
     background: transparent;
 }
 
@@ -1732,9 +1732,9 @@ button.swf-friends-section-header {
     min-height: 22px;
     padding: 0 8px;
     border: 3px solid transparent;
-    border-image-source: var(--habbo-skin-button);
-    border-image-slice: 3 fill;
-    border-image-width: 3px;
+    border-image-source: var(--volt-image-button);
+    border-image-slice: var(--volt-image-button-slice) fill;
+    border-image-width: var(--volt-image-button-width);
     background: transparent;
     color: #000;
     font-size: 10px;
@@ -3453,9 +3453,9 @@ button.swf-friends-section-header {
     height: 32px;
     padding: 0;
     border: 5px solid transparent;
-    border-image-source: var(--habbo-skin-shiny-thick);
-    border-image-slice: 5 fill;
-    border-image-width: 5px;
+    border-image-source: var(--volt-image-button-thick);
+    border-image-slice: var(--volt-image-button-thick-slice) fill;
+    border-image-width: var(--volt-image-button-thick-width);
     border-image-repeat: stretch;
     background: transparent;
     color: #000;
@@ -3467,8 +3467,8 @@ button.swf-friends-section-header {
     cursor: pointer;
 }
 
-.friend-bar-add-tab__button:hover { border-image-source: var(--habbo-skin-shiny-thick-hover); }
-.friend-bar-add-tab__button:active { border-image-source: var(--habbo-skin-shiny-thick-pressed); }
+.friend-bar-add-tab__button:hover { border-image-source: var(--volt-image-button-thick-hover); }
+.friend-bar-add-tab__button:active { border-image-source: var(--volt-image-button-thick-pressed); }
 
 /* NewFriendEntityTab pieces (AIR WIN63-202609161723-93809945). Between the header and the controls the
    selected tab stacks facebook_piece_xml and one message_piece_xml per notification token, and grows

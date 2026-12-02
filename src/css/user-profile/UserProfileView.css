@@ -110,10 +110,10 @@
 .volt-extended-profile__relationship-name, .volt-extended-profile__relationship-head, .volt-extended-profile__blocked-text > * { z-index: 1; }
 .volt-extended-profile__block-button { position: absolute; left: 475px; top: 5px; width: 24px; height: 24px; z-index: 3; }
 .volt-extended-profile__block-button img { position: absolute; left: 4px; top: 4px; width: 16px; height: 16px; }
-.volt-extended-profile__friend-button, .volt-extended-profile__block-button { border: 5px solid transparent; border-image: url('../../assets/images/habbo-skin/slices/button-shiny-default.png') 5 fill / 5px stretch; background: none; }
+.volt-extended-profile__friend-button, .volt-extended-profile__block-button { border: 5px solid transparent; border-image: var(--volt-image-button-shiny) var(--volt-image-button-shiny-slice) fill / var(--volt-image-button-shiny-width) stretch; background: none; }
 .volt-extended-profile__block-button img { left: -1px; top: -1px; }
-.volt-extended-profile__friend-button:hover, .volt-extended-profile__block-button:hover { border-image-source: url('../../assets/images/habbo-skin/slices/button-shiny-hover.png'); }
-.volt-extended-profile__friend-button:active, .volt-extended-profile__block-button:active { border-image-source: url('../../assets/images/habbo-skin/slices/button-shiny-pressed.png'); }
+.volt-extended-profile__friend-button:hover, .volt-extended-profile__block-button:hover { border-image-source: var(--volt-image-button-shiny-hover); }
+.volt-extended-profile__friend-button:active, .volt-extended-profile__block-button:active { border-image-source: var(--volt-image-button-shiny-pressed); }
 .volt-extended-profile__blocked-overlay { position: absolute; left: -2px; top: -3px; width: 519px; height: 503px; z-index: 5; background: rgba(137, 137, 133, 0.8); clip-path: polygon(0 0,100% 0,100% calc(100% - 6px),calc(100% - 1px) calc(100% - 6px),calc(100% - 1px) calc(100% - 4px),calc(100% - 2px) calc(100% - 4px),calc(100% - 2px) calc(100% - 3px),calc(100% - 3px) calc(100% - 3px),calc(100% - 3px) calc(100% - 2px),calc(100% - 5px) calc(100% - 2px),calc(100% - 5px) calc(100% - 1px),5px calc(100% - 1px),5px calc(100% - 2px),3px calc(100% - 2px),3px calc(100% - 3px),2px calc(100% - 3px),2px calc(100% - 4px),1px calc(100% - 4px),1px calc(100% - 6px),0 calc(100% - 6px)); }
 .volt-extended-profile__blocked-text { position: absolute; left: 44px; top: 195px; width: 250px; height: 100px; line-height: 16px; }
 .volt-extended-profile__blocked-copy { position: absolute; left: 13px; top: 14px; width: 218px; height: 71px; }

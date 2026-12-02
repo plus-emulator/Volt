@@ -423,7 +423,7 @@ html[data-volt-device='tablet'] .volt-room-chip {
     width: 32px;
     height: 30px;
     flex: 0 0 32px;
-    background: url("../../assets/images/toolbar/air/home.png") no-repeat;
+    background: var(--volt-image-toolbar-icon-home) no-repeat;
 }
 
 .volt-room-chip__text {

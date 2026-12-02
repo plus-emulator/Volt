@@ -2,8 +2,7 @@ import { IObjectData } from '@volt/renderer';
 import { CSSProperties, FC, KeyboardEvent, ReactNode, useEffect, useRef, useState } from 'react';
 import { GetConfigurationValue, IPurchasableOffer, LocalizeText, ProductTypeEnum } from '../../../api';
 import { getCatalogBundlePrice, ICatalogBundleDiscountRuleset } from '../../../api/catalog/CatalogBundleDiscount';
-import frameBase from '../../../assets/images/habbo-skin/slices/frame-ubuntu-3-base.png';
-import { LayoutCurrencyIcon, LayoutFurniImageView, useTintedSkin, VoltCardContentView, VoltCardHeaderView, VoltCardView } from '../../../common';
+import { LayoutCurrencyIcon, LayoutFurniImageView, useTintedFrame, VoltCardContentView, VoltCardHeaderView, VoltCardView } from '../../../common';
 
 interface CatalogPurchaseConfirmViewProps {
     offer: IPurchasableOffer;
@@ -22,7 +21,7 @@ interface CatalogPurchaseConfirmViewProps {
 
 export const CatalogPurchaseConfirmView: FC<CatalogPurchaseConfirmViewProps> = (props) => {
     const { offer = null, quantity = 1, bundleDiscountRuleset = null, isGift = false, isSubmitting = false, onConfirm = null, onCancel = null, preview = null, stuffData = null, frameColor = null } = props;
-    const tintedFrame = useTintedSkin(frameColor === null ? null : frameBase, frameColor, 33);
+    const tintedFrameStyle = useTintedFrame(frameColor);
     const dialogRef = useRef<HTMLDivElement>(null);
     const spendingDisclaimerEnabled = GetConfigurationValue<boolean>('disclaimer.credit_spending.enabled', false) === true;
     const [spendingDisclaimerAccepted, setSpendingDisclaimerAccepted] = useState(!spendingDisclaimerEnabled);
@@ -97,7 +96,7 @@ export const CatalogPurchaseConfirmView: FC<CatalogPurchaseConfirmViewProps> = (
             frameStyle={3}
             isResizable={false}
             role="dialog"
-            style={tintedFrame ? ({ '--volt-card-frame-3': tintedFrame } as CSSProperties) : undefined}
+            style={tintedFrameStyle}
             tabIndex={-1}
             theme="primary-slim"
             touchPresentation="dialog"

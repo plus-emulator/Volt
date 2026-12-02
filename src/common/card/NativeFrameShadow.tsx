@@ -1,4 +1,5 @@
 import { FC, RefObject, useEffect, useRef } from 'react';
+import { getThemeImage, ImageSlice, THEME_IMAGES } from '../../plugins/themeImages';
 
 // The classic v75 client draws a window's DropShadowFilter with Canvas2D (HabboAirLauncher.app.js, GraphicContext._r4eb6f23e1a4ffd):
 // the window is extracted at resolution 1, drawn once with shadowBlur/shadowOffset set and the result is put under the window as a bitmap.
@@ -8,12 +9,14 @@ import { FC, RefObject, useEffect, useRef } from 'react';
 const FRAME_3_SHADOW = { distance: 4, angle: 45, color: 0, alpha: 0.35, blurX: 4, blurY: 4, strength: 1, quality: 1 };
 
 // habbo_skin_frame_3: 10px corners, 33px title and 10px footer cut from frame-ubuntu-3.png, the same slices VoltCardView.css gives border-image.
+// A theme frame comes with its own border sizes.
 const FRAME_URL = new URL('../../assets/images/habbo-skin/slices/frame-ubuntu-3.png', import.meta.url).href;
-const SLICE_TOP = 33;
-const SLICE_SIDE = 10;
-const SLICE_BOTTOM = 10;
-const MIN_WIDTH = SLICE_SIDE * 2;
-const MIN_HEIGHT = SLICE_TOP + SLICE_BOTTOM;
+
+const frameSource = () => {
+    const theme = getThemeImage('window.frame');
+
+    return { url: theme?.url ?? FRAME_URL, slice: theme?.slice ?? THEME_IMAGES['window.frame'].slice };
+};
 const MAX_SPRITE_AREA = 2048 * 2048;
 // Chrome blurs a shadow differently on a GPU canvas (alpha off by up to 3 levels); willReadFrequently keeps these canvases on the CPU path that the shadow bitmap was measured against.
 const CANVAS_OPTIONS: CanvasRenderingContext2DSettings = { willReadFrequently: true };
@@ -43,7 +46,9 @@ const shadowPads = (filter: typeof FRAME_3_SHADOW) => {
 
 // Whether a frame of this size may be drawn: whole pixels from the frame minimum up, with the shadow bitmap under the area limit.
 const isFrameSizeSupported = (width: number, height: number): boolean => {
-    if (!Number.isInteger(width) || !Number.isInteger(height) || width < MIN_WIDTH || height < MIN_HEIGHT) return false;
+    const [sliceTop, sliceRight, sliceBottom, sliceLeft] = frameSource().slice;
+
+    if (!Number.isInteger(width) || !Number.isInteger(height) || width < sliceLeft + sliceRight || height < sliceTop + sliceBottom) return false;
 
     const { left, top, right, bottom } = shadowPads(FRAME_3_SHADOW);
 
@@ -82,29 +87,30 @@ const renderNativeShadow = (source: HTMLCanvasElement): { canvas: HTMLCanvasElem
     return { canvas, left, top };
 };
 
-let frameImage: Promise<HTMLImageElement> | null = null;
+const frameImages = new Map<string, Promise<HTMLImageElement>>();
 
-const loadFrameImage = (): Promise<HTMLImageElement> => {
+const loadFrameImage = (url: string): Promise<HTMLImageElement> => {
+    let frameImage = frameImages.get(url);
+
     if (!frameImage) {
         frameImage = new Promise<HTMLImageElement>((resolve, reject) => {
             const image = new Image();
 
             image.onload = () => resolve(image);
             image.onerror = () => reject(new Error('frame bitmap failed to load'));
-            image.src = FRAME_URL;
+            image.src = url;
         });
 
         // A failed load is retried by the next window instead of being remembered.
-        frameImage.catch(() => {
-            frameImage = null;
-        });
+        frameImage.catch(() => frameImages.delete(url));
+        frameImages.set(url, frameImage);
     }
 
     return frameImage;
 };
 
 // The frame raster at width x height: fixed corners, the stretched edges and the opaque fill, like border-image-slice "33 10 10 10 fill".
-const drawFrame = (image: HTMLImageElement, width: number, height: number): HTMLCanvasElement | null => {
+const drawFrame = (image: HTMLImageElement, [top, right, bottom, left]: ImageSlice, width: number, height: number): HTMLCanvasElement | null => {
     if (!isFrameSizeSupported(width, height)) return null;
 
     const canvas = document.createElement('canvas');
@@ -118,10 +124,10 @@ const drawFrame = (image: HTMLImageElement, width: number, height: number): HTML
 
     const sourceWidth = image.naturalWidth;
     const sourceHeight = image.naturalHeight;
-    const sourceX = [0, SLICE_SIDE, sourceWidth - SLICE_SIDE, sourceWidth];
-    const sourceY = [0, SLICE_TOP, sourceHeight - SLICE_BOTTOM, sourceHeight];
-    const targetX = [0, SLICE_SIDE, width - SLICE_SIDE, width];
-    const targetY = [0, SLICE_TOP, height - SLICE_BOTTOM, height];
+    const sourceX = [0, left, sourceWidth - right, sourceWidth];
+    const sourceY = [0, top, sourceHeight - bottom, sourceHeight];
+    const targetX = [0, left, width - right, width];
+    const targetY = [0, top, height - bottom, height];
 
     context.imageSmoothingEnabled = false;
 
@@ -152,8 +158,9 @@ export const renderFrame3WithShadow = async (width: number, height: number): Pro
 {
     if (!isFrameSizeSupported(width, height)) return null;
 
-    const image = await loadFrameImage();
-    const frame = drawFrame(image, width, height);
+    const { url, slice } = frameSource();
+    const image = await loadFrameImage(url);
+    const frame = drawFrame(image, slice, width, height);
     const shadow = frame ? renderNativeShadow(frame) : null;
 
     return frame && shadow ? { sprite: shadow.canvas, frame, left: shadow.left, top: shadow.top } : null;
@@ -212,12 +219,14 @@ export const NativeFrameShadow: FC<NativeFrameShadowProps> = ({ targetRef, onRea
                 return;
             }
 
-            loadFrameImage()
+            const { url, slice } = frameSource();
+
+            loadFrameImage(url)
                 .then((image) => {
                     // Only the latest size may draw, and nothing draws after unmount.
                     if (disposed || current !== request) return;
 
-                    const frame = drawFrame(image, width, height);
+                    const frame = drawFrame(image, slice, width, height);
                     const shadow = frame ? renderNativeShadow(frame) : null;
                     const context = shadow ? canvas.getContext('2d', CANVAS_OPTIONS) : null;
 

@@ -146,9 +146,9 @@
 
 /* button_thick style 5 (button_shiny_thick) tinted 0x00aa00. */
 .volt-breed-pets-button.is-thick {
-    --breed-button: var(--habbo-skin-shiny-thick-green);
-    --breed-button-hover: var(--habbo-skin-shiny-thick-green-hover);
-    --breed-button-pressed: var(--habbo-skin-shiny-thick-green-pressed);
+    --breed-button: var(--volt-image-button-green);
+    --breed-button-hover: var(--volt-image-button-green-hover);
+    --breed-button-pressed: var(--volt-image-button-green-pressed);
 }
 
 .volt-breed-pets-button:hover::before {

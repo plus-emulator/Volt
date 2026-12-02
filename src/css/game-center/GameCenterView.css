@@ -104,7 +104,7 @@
     margin: 0;
     padding: 0;
     border: 5px solid transparent;
-    border-image: url("@/assets/images/habbo-skin/slices/button-shiny-thick-default.png") 5 fill / 5px stretch;
+    border-image: var(--volt-image-button-thick) var(--volt-image-button-thick-slice) fill / var(--volt-image-button-thick-width) stretch;
     border-radius: 0;
     background: transparent;
     color: #000;
@@ -115,11 +115,11 @@
 }
 
 .snowwar-shiny-button:hover {
-    border-image-source: url("@/assets/images/habbo-skin/slices/button-shiny-thick-hover.png");
+    border-image-source: var(--volt-image-button-thick-hover);
 }
 
 .snowwar-shiny-button:active {
-    border-image-source: url("@/assets/images/habbo-skin/slices/button-shiny-thick-pressed.png");
+    border-image-source: var(--volt-image-button-thick-pressed);
 }
 
 /* games_left_region itemlist: 0xffb9e2ec band sized to its items, spacing 5. */

@@ -126,10 +126,12 @@
 }
 
 .volt-card-shell.volt-card-frame-3 {
-    --volt-card-frame-3: url("../../assets/images/habbo-skin/slices/frame-ubuntu-3.png");
-    --volt-card-close-3: url("../../assets/images/habbo-skin/slices/close-3-default.png");
-    --volt-card-close-3-hover: url("../../assets/images/habbo-skin/slices/close-3-hover.png");
-    --volt-card-close-3-pressed: url("../../assets/images/habbo-skin/slices/close-3-pressed.png");
+    --volt-card-frame-3: var(--volt-image-window-frame);
+    --volt-card-frame-3-slice: var(--volt-image-window-frame-slice);
+    --volt-card-frame-3-width: var(--volt-image-window-frame-width);
+    --volt-card-close-3: var(--volt-image-window-close);
+    --volt-card-close-3-hover: var(--volt-image-window-close-hover);
+    --volt-card-close-3-pressed: var(--volt-image-window-close-pressed);
 
     isolation: isolate;
     padding: 36px 3px 3px;
@@ -162,8 +164,8 @@
     border-image-source: var(--volt-card-frame-3);
     /* habbo_skin_frame_3: fixed 10px corners, 33px title and 10px footer.
        The bitmap includes the fill and transparent stepped corners. */
-    border-image-slice: 33 10 10 10 fill;
-    border-image-width: 33px 10px 10px 10px;
+    border-image-slice: var(--volt-card-frame-3-slice) fill;
+    border-image-width: var(--volt-card-frame-3-width);
     border-image-repeat: stretch;
     image-rendering: pixelated;
     pointer-events: none;
@@ -259,15 +261,15 @@
 
     .nav-item,
     .volt-card-tab-item {
-        --volt-card-tab-3-left: url("../../assets/images/habbo-skin/slices/tab-3-default-left.png");
-        --volt-card-tab-3-mid: url("../../assets/images/habbo-skin/slices/tab-3-default-mid.png");
-        --volt-card-tab-3-right: url("../../assets/images/habbo-skin/slices/tab-3-default-right.png");
-        --volt-card-tab-3-hover-left: url("../../assets/images/habbo-skin/slices/tab-3-hover-left.png");
-        --volt-card-tab-3-hover-mid: url("../../assets/images/habbo-skin/slices/tab-3-hover-mid.png");
-        --volt-card-tab-3-hover-right: url("../../assets/images/habbo-skin/slices/tab-3-hover-right.png");
-        --volt-card-tab-3-selected-left: url("../../assets/images/habbo-skin/slices/tab-3-selected-left.png");
-        --volt-card-tab-3-selected-mid: url("../../assets/images/habbo-skin/slices/tab-3-selected-mid.png");
-        --volt-card-tab-3-selected-right: url("../../assets/images/habbo-skin/slices/tab-3-selected-right.png");
+        --volt-card-tab-3-left: var(--volt-image-tab-left);
+        --volt-card-tab-3-mid: var(--volt-image-tab-middle);
+        --volt-card-tab-3-right: var(--volt-image-tab-right);
+        --volt-card-tab-3-hover-left: var(--volt-image-tab-hover-left);
+        --volt-card-tab-3-hover-mid: var(--volt-image-tab-hover-middle);
+        --volt-card-tab-3-hover-right: var(--volt-image-tab-hover-right);
+        --volt-card-tab-3-selected-left: var(--volt-image-tab-selected-left);
+        --volt-card-tab-3-selected-mid: var(--volt-image-tab-selected-middle);
+        --volt-card-tab-3-selected-right: var(--volt-image-tab-selected-right);
 
         display: flex !important;
         align-items: flex-start !important;
@@ -551,3 +553,36 @@
 
 .volt-card-shell.volt-card-frame-3 > .volt-card-resize-handle.is-vertical { cursor: ns-resize; }
 .volt-card-shell.volt-card-frame-3 > .volt-card-resize-handle.is-horizontal { cursor: ew-resize; }
+
+/* The standard look has no header image and draws the close button of a window without the Habbo frame with CSS.
+   A theme that gives these images turns them on, so its windows and plugin windows share one look. */
+html[data-volt-images~='window.header'] .volt-card-header-shell::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border: 0 solid transparent;
+    border-image: var(--volt-image-window-header) var(--volt-image-window-header-slice) fill / var(--volt-image-window-header-width) stretch;
+    pointer-events: none;
+}
+
+html[data-volt-images~='window.close'] .volt-card-shell:not(.volt-card-frame-3) > .volt-card-header-shell .volt-card-close-button {
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: var(--volt-image-window-close) center / contain no-repeat !important;
+    filter: none !important;
+
+    &:hover {
+        background-image: var(--volt-image-window-close-hover) !important;
+    }
+
+    &:active {
+        background-image: var(--volt-image-window-close-pressed) !important;
+    }
+
+    &::before,
+    &::after {
+        display: none !important;
+    }
+}

@@ -273,7 +273,7 @@ const voltContractCheck = () => ({
     async buildStart()
     {
         const { staleContractFiles } = await import('./packages/plugin-sdk/scripts/generate-contract.mjs');
-        const stale = staleContractFiles();
+        const stale = await staleContractFiles().catch(error => this.error(error.message));
 
         if(stale.length) this.error(`The SDK contract lists ${ stale.join(', ') } differ from the source. Run node packages/plugin-sdk/scripts/generate-contract.mjs`);
     }

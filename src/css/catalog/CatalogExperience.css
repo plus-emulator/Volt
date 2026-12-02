@@ -375,33 +375,33 @@
 }
 
 .volt-classic-scrollbar-button.is-up {
-    background-image: url('../../assets/images/scrollbar/up.png');
+    background-image: var(--volt-image-scrollbar-up);
 }
 
 .volt-classic-scrollbar-button.is-up:hover {
-    background-image: url('../../assets/images/scrollbar/up_hover.png');
+    background-image: var(--volt-image-scrollbar-up-hover);
 }
 
 .volt-classic-scrollbar-button.is-up:active {
-    background-image: url('../../assets/images/scrollbar/up_active.png');
+    background-image: var(--volt-image-scrollbar-up-pressed);
 }
 
 .volt-classic-scrollbar-button.is-down {
-    background-image: url('../../assets/images/scrollbar/down.png');
+    background-image: var(--volt-image-scrollbar-down);
 }
 
 .volt-classic-scrollbar-button.is-down:hover {
-    background-image: url('../../assets/images/scrollbar/down_hover.png');
+    background-image: var(--volt-image-scrollbar-down-hover);
 }
 
 .volt-classic-scrollbar-button.is-down:active {
-    background-image: url('../../assets/images/scrollbar/down_active.png');
+    background-image: var(--volt-image-scrollbar-down-pressed);
 }
 
 .volt-classic-scrollbar-track {
     position: relative;
     min-height: 0;
-    background: url('../../assets/images/scrollbar/background.png') repeat-y center;
+    background: var(--volt-image-scrollbar-track) repeat-y center;
     image-rendering: var(--volt-pixel-art, pixelated);
 }
 
@@ -414,7 +414,7 @@
     border: 0;
     border-radius: 0;
     /* The grip pattern starts under the 4px top cap, as AIR draws it. */
-    background: url('../../assets/images/scrollbar/thumb_middle.png') repeat-y center 4px;
+    background: var(--volt-image-scrollbar-thumb-middle) repeat-y center 4px;
     cursor: grab;
     image-rendering: var(--volt-pixel-art, pixelated);
     touch-action: none;
@@ -436,30 +436,30 @@
 .volt-classic-scrollbar-thumb::before {
     top: 0;
     height: 4px;
-    background-image: url('../../assets/images/scrollbar/thumb_top.png');
+    background-image: var(--volt-image-scrollbar-thumb-top);
 }
 
 .volt-classic-scrollbar-thumb::after {
     bottom: 0;
     height: 5px;
-    background-image: url('../../assets/images/scrollbar/thumb_bottom.png');
+    background-image: var(--volt-image-scrollbar-thumb-bottom);
 }
 
 .volt-classic-scrollbar-thumb:hover {
-    background-image: url('../../assets/images/scrollbar/thumb_middle_hover.png');
+    background-image: var(--volt-image-scrollbar-thumb-middle-hover);
 }
 
 .volt-classic-scrollbar-thumb:active {
-    background-image: url('../../assets/images/scrollbar/thumb_middle_active.png');
+    background-image: var(--volt-image-scrollbar-thumb-middle-pressed);
     cursor: grabbing;
 }
 
 .volt-classic-scrollbar-thumb:active::before {
-    background-image: url('../../assets/images/scrollbar/thumb_top_active.png');
+    background-image: var(--volt-image-scrollbar-thumb-top-pressed);
 }
 
 .volt-classic-scrollbar-thumb:active::after {
-    background-image: url('../../assets/images/scrollbar/thumb_bottom_active.png');
+    background-image: var(--volt-image-scrollbar-thumb-bottom-pressed);
 }
 
 .volt-catalog-specialized-state,
@@ -943,24 +943,24 @@
     left: 0 !important;
     padding: 0 8px !important;
     border-width: 5px !important;
-    border-image-source: var(--habbo-skin-shiny) !important;
-    border-image-slice: 5 fill !important;
-    border-image-width: 5px !important;
+    border-image-source: var(--volt-image-button-shiny) !important;
+    border-image-slice: var(--volt-image-button-shiny-slice) fill !important;
+    border-image-width: var(--volt-image-button-shiny-width) !important;
     border-image-repeat: stretch !important;
     color: #000000 !important;
     font-weight: 400 !important;
 }
 
 .volt-catalog-purchase-confirm-button.is-cancel:hover {
-    border-image-source: var(--habbo-skin-shiny-hover) !important;
+    border-image-source: var(--volt-image-button-shiny-hover) !important;
 }
 
 .volt-catalog-purchase-confirm-button.is-cancel:active {
-    border-image-source: var(--habbo-skin-shiny-pressed) !important;
+    border-image-source: var(--volt-image-button-shiny-pressed) !important;
 }
 
 .volt-catalog-purchase-confirm-button.is-cancel:disabled {
-    border-image-source: var(--habbo-skin-shiny-disabled) !important;
+    border-image-source: var(--volt-image-button-shiny-disabled) !important;
     color: #777777 !important;
 }
 
@@ -968,24 +968,24 @@
     left: 186px !important;
     padding: 0 10px !important;
     border-width: 5px !important;
-    border-image-source: var(--habbo-skin-shiny-thick-green) !important;
-    border-image-slice: 5 fill !important;
-    border-image-width: 5px !important;
+    border-image-source: var(--volt-image-button-green) !important;
+    border-image-slice: var(--volt-image-button-green-slice) fill !important;
+    border-image-width: var(--volt-image-button-green-width) !important;
     border-image-repeat: stretch !important;
     color: #ffffff !important;
     font-weight: 700 !important;
 }
 
 .volt-catalog-purchase-confirm-button.is-buy:hover {
-    border-image-source: var(--habbo-skin-shiny-thick-green-hover) !important;
+    border-image-source: var(--volt-image-button-green-hover) !important;
 }
 
 .volt-catalog-purchase-confirm-button.is-buy:active {
-    border-image-source: var(--habbo-skin-shiny-thick-green-pressed) !important;
+    border-image-source: var(--volt-image-button-green-pressed) !important;
 }
 
 .volt-catalog-purchase-confirm-button.is-buy:disabled {
-    border-image-source: var(--habbo-skin-shiny-thick-green-disabled) !important;
+    border-image-source: var(--volt-image-button-green-disabled) !important;
     color: #eeeeee !important;
 }
 

@@ -21,10 +21,10 @@
  * scaled by the browser.
  */
 .volt-catalog-air-shiny {
-    --air-shiny: var(--habbo-skin-shiny);
-    --air-shiny-hover: var(--habbo-skin-shiny-hover);
-    --air-shiny-pressed: var(--habbo-skin-shiny-pressed);
-    --air-shiny-disabled: var(--habbo-skin-shiny-disabled);
+    --air-shiny: var(--volt-image-button-shiny);
+    --air-shiny-hover: var(--volt-image-button-shiny-hover);
+    --air-shiny-pressed: var(--volt-image-button-shiny-pressed);
+    --air-shiny-disabled: var(--volt-image-button-shiny-disabled);
 }
 
 .volt-catalog-air-shiny.is-h24 {

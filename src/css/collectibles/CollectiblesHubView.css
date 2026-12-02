@@ -194,8 +194,8 @@
     padding: 5px 0 0;
     border: 0;
     background-color: transparent;
-    background-image: url("../../assets/images/habbo-skin/slices/tab-3-default-left.png"), url("../../assets/images/habbo-skin/slices/tab-3-default-right.png"),
-        url("../../assets/images/habbo-skin/slices/tab-3-default-mid.png");
+    background-image: var(--volt-image-tab-left), var(--volt-image-tab-right),
+        var(--volt-image-tab-middle);
     background-repeat: no-repeat;
     background-position: left top, right top, 9px top;
     background-size: 9px 32px, 9px 32px, calc(100% - 18px) 32px;
@@ -208,13 +208,13 @@
 }
 
 .volt-collectibles-tab:hover {
-    background-image: url("../../assets/images/habbo-skin/slices/tab-3-hover-left.png"), url("../../assets/images/habbo-skin/slices/tab-3-hover-right.png"),
-        url("../../assets/images/habbo-skin/slices/tab-3-hover-mid.png");
+    background-image: var(--volt-image-tab-hover-left), var(--volt-image-tab-hover-right),
+        var(--volt-image-tab-hover-middle);
 }
 
 .volt-collectibles-tab.is-selected {
-    background-image: url("../../assets/images/habbo-skin/slices/tab-3-selected-left.png"), url("../../assets/images/habbo-skin/slices/tab-3-selected-right.png"),
-        url("../../assets/images/habbo-skin/slices/tab-3-selected-mid.png");
+    background-image: var(--volt-image-tab-selected-left), var(--volt-image-tab-selected-right),
+        var(--volt-image-tab-selected-middle);
 }
 
 /* button style 3 / 5 (button_shiny, 5px caps); style 5 uses the white caption of button_shiny_black. */

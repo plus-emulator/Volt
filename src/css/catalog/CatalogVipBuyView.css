@@ -226,9 +226,9 @@
     border-style: solid !important;
     border-color: transparent !important;
     border-radius: 0 !important;
-    border-image-source: var(--habbo-skin-shiny-thick-green) !important;
-    border-image-slice: 5 fill !important;
-    border-image-width: 5px !important;
+    border-image-source: var(--volt-image-button-green) !important;
+    border-image-slice: var(--volt-image-button-green-slice) fill !important;
+    border-image-width: var(--volt-image-button-green-width) !important;
     border-image-repeat: stretch !important;
     background: transparent !important;
     box-shadow: none !important;
@@ -250,15 +250,15 @@
 }
 
 .volt-club-offer-action:hover:not(:disabled) {
-    border-image-source: var(--habbo-skin-shiny-thick-green-hover) !important;
+    border-image-source: var(--volt-image-button-green-hover) !important;
 }
 
 .volt-club-offer-action:active:not(:disabled) {
-    border-image-source: var(--habbo-skin-shiny-thick-green-pressed) !important;
+    border-image-source: var(--volt-image-button-green-pressed) !important;
 }
 
 .volt-club-offer-action:disabled {
-    border-image-source: var(--habbo-skin-shiny-thick-green-disabled) !important;
+    border-image-source: var(--volt-image-button-green-disabled) !important;
     opacity: 1 !important;
 }
 
@@ -537,35 +537,35 @@
 
 .volt-club-purchase-confirm .volt-club-purchase-confirm-cancel {
     left: 9px;
-    border-image-source: var(--habbo-skin-shiny);
+    border-image-source: var(--volt-image-button-shiny);
     color: #111;
     font-weight: 400;
 }
 
 .volt-club-purchase-confirm .volt-club-purchase-confirm-cancel:hover {
-    border-image-source: var(--habbo-skin-shiny-hover);
+    border-image-source: var(--volt-image-button-shiny-hover);
 }
 
 .volt-club-purchase-confirm .volt-club-purchase-confirm-cancel:active {
-    border-image-source: var(--habbo-skin-shiny-pressed);
+    border-image-source: var(--volt-image-button-shiny-pressed);
 }
 
 .volt-club-purchase-confirm .volt-club-purchase-confirm-submit {
     left: 235px;
-    border-image-source: var(--habbo-skin-shiny-thick-green);
+    border-image-source: var(--volt-image-button-green);
     color: #fff;
     text-shadow: none;
 }
 
 .volt-club-purchase-confirm .volt-club-purchase-confirm-submit:hover:not(:disabled) {
-    border-image-source: var(--habbo-skin-shiny-thick-green-hover);
+    border-image-source: var(--volt-image-button-green-hover);
 }
 
 .volt-club-purchase-confirm .volt-club-purchase-confirm-submit:active:not(:disabled) {
-    border-image-source: var(--habbo-skin-shiny-thick-green-pressed);
+    border-image-source: var(--volt-image-button-green-pressed);
 }
 
 .volt-club-purchase-confirm .volt-club-purchase-confirm-submit:disabled {
-    border-image-source: var(--habbo-skin-shiny-thick-green-disabled);
+    border-image-source: var(--volt-image-button-green-disabled);
     cursor: default;
 }

@@ -17,6 +17,8 @@
 /* background_color_ui: 292x255 style 3 frame, positions from the layout with its (6,25) content origin. */
 .volt-toner.volt-card-shell.volt-card-frame-3 {
     --volt-card-frame-3: url('@/assets/images/room-widgets/dimmer-widget/frame-toner.png');
+    --volt-card-frame-3-slice: 33 10 10 10;
+    --volt-card-frame-3-width: 33px 10px 10px 10px;
 }
 
 .volt-toner.volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-close-button {
@@ -370,21 +372,21 @@
     height: 24px;
     padding: 2px 8px 0 !important;
     border: 3px solid transparent !important;
-    border-image: var(--habbo-skin-button) 3 fill / 3px stretch !important;
+    border-image: var(--volt-image-button) var(--volt-image-button-slice) fill / var(--volt-image-button-width) stretch !important;
     color: #000 !important;
     line-height: 20px;
     white-space: nowrap;
 
     &:hover:not(:disabled) {
-        border-image-source: var(--habbo-skin-button-hover) !important;
+        border-image-source: var(--volt-image-button-hover) !important;
     }
 
     &:active:not(:disabled) {
-        border-image-source: var(--habbo-skin-button-pressed) !important;
+        border-image-source: var(--volt-image-button-pressed) !important;
     }
 
     &:disabled {
-        border-image-source: var(--habbo-skin-button-disabled) !important;
+        border-image-source: var(--volt-image-button-disabled) !important;
         color: #50636c !important;
         cursor: default;
     }
@@ -558,14 +560,14 @@
 .volt-photo-viewer__close {
     width: 19px;
     height: 20px;
-    background: url('@/assets/images/habbo-skin/slices/close-3-default.png') 0 0 / 19px 20px no-repeat !important;
+    background: var(--volt-image-window-close) 0 0 / 19px 20px no-repeat !important;
 
     &:hover {
-        background-image: url('@/assets/images/habbo-skin/slices/close-3-hover.png') !important;
+        background-image: var(--volt-image-window-close-hover) !important;
     }
 
     &:active {
-        background-image: url('@/assets/images/habbo-skin/slices/close-3-pressed.png') !important;
+        background-image: var(--volt-image-window-close-pressed) !important;
     }
 }
 

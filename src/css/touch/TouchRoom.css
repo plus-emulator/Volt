@@ -20,7 +20,7 @@
     padding: 0 8px;
     border-style: solid;
     border-width: 0;
-    border-image: url('../../assets/images/habbo-skin/slices/button-black-default.png') 3 fill / 3px stretch;
+    border-image: var(--volt-image-button-black) var(--volt-image-button-black-slice) fill / var(--volt-image-button-black-width) stretch;
     background: transparent;
     color: #ffffff;
     font: 700 13px Ubuntu, sans-serif;
@@ -30,7 +30,7 @@
     image-rendering: var(--volt-pixel-art, pixelated);
 
     &:active {
-        border-image-source: url('../../assets/images/habbo-skin/slices/button-black-pressed.png');
+        border-image-source: var(--volt-image-button-black-pressed);
     }
 
     img {

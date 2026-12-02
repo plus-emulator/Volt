@@ -1,56 +1,288 @@
 {
-    "version": "1.1",
-    "about": "CSS variables on the page root that hold an image.",
-    "names": [
-        "--habbo-skin-border-white",
-        "--habbo-skin-button",
-        "--habbo-skin-button-black",
-        "--habbo-skin-button-black-disabled",
-        "--habbo-skin-button-black-hover",
-        "--habbo-skin-button-black-pressed",
-        "--habbo-skin-button-disabled",
-        "--habbo-skin-button-help",
-        "--habbo-skin-button-help-hover",
-        "--habbo-skin-button-help-pressed",
-        "--habbo-skin-button-hover",
-        "--habbo-skin-button-logout",
-        "--habbo-skin-button-logout-hover",
-        "--habbo-skin-button-logout-pressed",
-        "--habbo-skin-button-pressed",
-        "--habbo-skin-button-settings",
-        "--habbo-skin-button-settings-hover",
-        "--habbo-skin-button-settings-pressed",
-        "--habbo-skin-checkbox",
-        "--habbo-skin-checkbox-checked",
-        "--habbo-skin-radio",
-        "--habbo-skin-radio-checked",
-        "--habbo-skin-shiny",
-        "--habbo-skin-shiny-disabled",
-        "--habbo-skin-shiny-e33934",
-        "--habbo-skin-shiny-e33934-disabled",
-        "--habbo-skin-shiny-e33934-hover",
-        "--habbo-skin-shiny-e33934-pressed",
-        "--habbo-skin-shiny-green",
-        "--habbo-skin-shiny-green-disabled",
-        "--habbo-skin-shiny-green-hover",
-        "--habbo-skin-shiny-green-pressed",
-        "--habbo-skin-shiny-hover",
-        "--habbo-skin-shiny-large",
-        "--habbo-skin-shiny-large-disabled",
-        "--habbo-skin-shiny-large-hover",
-        "--habbo-skin-shiny-large-pressed",
-        "--habbo-skin-shiny-pressed",
-        "--habbo-skin-shiny-red",
-        "--habbo-skin-shiny-red-disabled",
-        "--habbo-skin-shiny-red-hover",
-        "--habbo-skin-shiny-red-pressed",
-        "--habbo-skin-shiny-thick",
-        "--habbo-skin-shiny-thick-disabled",
-        "--habbo-skin-shiny-thick-green",
-        "--habbo-skin-shiny-thick-green-disabled",
-        "--habbo-skin-shiny-thick-green-hover",
-        "--habbo-skin-shiny-thick-green-pressed",
-        "--habbo-skin-shiny-thick-hover",
-        "--habbo-skin-shiny-thick-pressed"
-    ]
+    "version": "1.0",
+    "about": "Images that a theme replaces in \"images\". A sliced image takes border sizes (top, right, bottom, left); the others keep the size of the standard image. Each image is also the CSS variable on the page root.",
+    "images": {
+        "button": {
+            "variable": "--volt-image-button",
+            "slice": [
+                3,
+                3,
+                3,
+                3
+            ]
+        },
+        "button.black": {
+            "variable": "--volt-image-button-black",
+            "slice": [
+                3,
+                3,
+                3,
+                3
+            ]
+        },
+        "button.black.disabled": {
+            "variable": "--volt-image-button-black-disabled"
+        },
+        "button.black.hover": {
+            "variable": "--volt-image-button-black-hover"
+        },
+        "button.black.pressed": {
+            "variable": "--volt-image-button-black-pressed"
+        },
+        "button.disabled": {
+            "variable": "--volt-image-button-disabled"
+        },
+        "button.green": {
+            "variable": "--volt-image-button-green",
+            "slice": [
+                5,
+                5,
+                5,
+                5
+            ]
+        },
+        "button.green.disabled": {
+            "variable": "--volt-image-button-green-disabled"
+        },
+        "button.green.hover": {
+            "variable": "--volt-image-button-green-hover"
+        },
+        "button.green.pressed": {
+            "variable": "--volt-image-button-green-pressed"
+        },
+        "button.hover": {
+            "variable": "--volt-image-button-hover"
+        },
+        "button.pressed": {
+            "variable": "--volt-image-button-pressed"
+        },
+        "button.red": {
+            "variable": "--volt-image-button-red",
+            "slice": [
+                5,
+                5,
+                5,
+                5
+            ]
+        },
+        "button.red.disabled": {
+            "variable": "--volt-image-button-red-disabled"
+        },
+        "button.red.hover": {
+            "variable": "--volt-image-button-red-hover"
+        },
+        "button.red.pressed": {
+            "variable": "--volt-image-button-red-pressed"
+        },
+        "button.shiny": {
+            "variable": "--volt-image-button-shiny",
+            "slice": [
+                5,
+                5,
+                5,
+                5
+            ]
+        },
+        "button.shiny.disabled": {
+            "variable": "--volt-image-button-shiny-disabled"
+        },
+        "button.shiny.hover": {
+            "variable": "--volt-image-button-shiny-hover"
+        },
+        "button.shiny.pressed": {
+            "variable": "--volt-image-button-shiny-pressed"
+        },
+        "button.thick": {
+            "variable": "--volt-image-button-thick",
+            "slice": [
+                5,
+                5,
+                5,
+                5
+            ]
+        },
+        "button.thick.disabled": {
+            "variable": "--volt-image-button-thick-disabled"
+        },
+        "button.thick.hover": {
+            "variable": "--volt-image-button-thick-hover"
+        },
+        "button.thick.pressed": {
+            "variable": "--volt-image-button-thick-pressed"
+        },
+        "checkbox": {
+            "variable": "--volt-image-checkbox"
+        },
+        "checkbox.checked": {
+            "variable": "--volt-image-checkbox-checked"
+        },
+        "field": {
+            "variable": "--volt-image-field",
+            "slice": [
+                6,
+                6,
+                6,
+                6
+            ]
+        },
+        "radio": {
+            "variable": "--volt-image-radio"
+        },
+        "radio.checked": {
+            "variable": "--volt-image-radio-checked"
+        },
+        "scrollbar.down": {
+            "variable": "--volt-image-scrollbar-down"
+        },
+        "scrollbar.down.hover": {
+            "variable": "--volt-image-scrollbar-down-hover"
+        },
+        "scrollbar.down.pressed": {
+            "variable": "--volt-image-scrollbar-down-pressed"
+        },
+        "scrollbar.thumb.bottom": {
+            "variable": "--volt-image-scrollbar-thumb-bottom"
+        },
+        "scrollbar.thumb.bottom.pressed": {
+            "variable": "--volt-image-scrollbar-thumb-bottom-pressed"
+        },
+        "scrollbar.thumb.middle": {
+            "variable": "--volt-image-scrollbar-thumb-middle"
+        },
+        "scrollbar.thumb.middle.hover": {
+            "variable": "--volt-image-scrollbar-thumb-middle-hover"
+        },
+        "scrollbar.thumb.middle.pressed": {
+            "variable": "--volt-image-scrollbar-thumb-middle-pressed"
+        },
+        "scrollbar.thumb.top": {
+            "variable": "--volt-image-scrollbar-thumb-top"
+        },
+        "scrollbar.thumb.top.pressed": {
+            "variable": "--volt-image-scrollbar-thumb-top-pressed"
+        },
+        "scrollbar.track": {
+            "variable": "--volt-image-scrollbar-track"
+        },
+        "scrollbar.up": {
+            "variable": "--volt-image-scrollbar-up"
+        },
+        "scrollbar.up.hover": {
+            "variable": "--volt-image-scrollbar-up-hover"
+        },
+        "scrollbar.up.pressed": {
+            "variable": "--volt-image-scrollbar-up-pressed"
+        },
+        "tab.hover.left": {
+            "variable": "--volt-image-tab-hover-left"
+        },
+        "tab.hover.middle": {
+            "variable": "--volt-image-tab-hover-middle"
+        },
+        "tab.hover.right": {
+            "variable": "--volt-image-tab-hover-right"
+        },
+        "tab.left": {
+            "variable": "--volt-image-tab-left"
+        },
+        "tab.middle": {
+            "variable": "--volt-image-tab-middle"
+        },
+        "tab.right": {
+            "variable": "--volt-image-tab-right"
+        },
+        "tab.selected.left": {
+            "variable": "--volt-image-tab-selected-left"
+        },
+        "tab.selected.middle": {
+            "variable": "--volt-image-tab-selected-middle"
+        },
+        "tab.selected.right": {
+            "variable": "--volt-image-tab-selected-right"
+        },
+        "toolbar.icon.build-height": {
+            "variable": "--volt-image-toolbar-icon-build-height"
+        },
+        "toolbar.icon.builders-club": {
+            "variable": "--volt-image-toolbar-icon-builders-club"
+        },
+        "toolbar.icon.camera": {
+            "variable": "--volt-image-toolbar-icon-camera"
+        },
+        "toolbar.icon.catalog": {
+            "variable": "--volt-image-toolbar-icon-catalog"
+        },
+        "toolbar.icon.friend-search": {
+            "variable": "--volt-image-toolbar-icon-friend-search"
+        },
+        "toolbar.icon.friends": {
+            "variable": "--volt-image-toolbar-icon-friends"
+        },
+        "toolbar.icon.games": {
+            "variable": "--volt-image-toolbar-icon-games"
+        },
+        "toolbar.icon.home": {
+            "variable": "--volt-image-toolbar-icon-home"
+        },
+        "toolbar.icon.hotel-view": {
+            "variable": "--volt-image-toolbar-icon-hotel-view"
+        },
+        "toolbar.icon.inventory": {
+            "variable": "--volt-image-toolbar-icon-inventory"
+        },
+        "toolbar.icon.messenger": {
+            "variable": "--volt-image-toolbar-icon-messenger"
+        },
+        "toolbar.icon.mod-tools": {
+            "variable": "--volt-image-toolbar-icon-mod-tools"
+        },
+        "toolbar.icon.navigator": {
+            "variable": "--volt-image-toolbar-icon-navigator"
+        },
+        "toolbar.icon.progression": {
+            "variable": "--volt-image-toolbar-icon-progression"
+        },
+        "toolbar.icon.stories": {
+            "variable": "--volt-image-toolbar-icon-stories"
+        },
+        "toolbar.icon.wired": {
+            "variable": "--volt-image-toolbar-icon-wired"
+        },
+        "window.close": {
+            "variable": "--volt-image-window-close"
+        },
+        "window.close.hover": {
+            "variable": "--volt-image-window-close-hover"
+        },
+        "window.close.pressed": {
+            "variable": "--volt-image-window-close-pressed"
+        },
+        "window.frame": {
+            "variable": "--volt-image-window-frame",
+            "slice": [
+                33,
+                10,
+                10,
+                10
+            ]
+        },
+        "window.frame.base": {
+            "variable": "--volt-image-window-frame-base",
+            "slice": [
+                33,
+                10,
+                10,
+                10
+            ]
+        },
+        "window.header": {
+            "variable": "--volt-image-window-header",
+            "slice": [
+                0,
+                0,
+                0,
+                0
+            ]
+        }
+    }
 }
