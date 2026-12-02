@@ -1,5 +1,6 @@
 import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@volt/renderer';
 import { FC, useEffect } from 'react';
+import { ErrorBoundary } from 'react-error-boundary';
 import { CatalogType, GetConfigurationValue } from '../../api';
 import { CatalogEffectsHost } from '../../hooks';
 import { useCatalogStore } from '../../hooks/catalog/catalogStore';
@@ -110,12 +111,15 @@ export const CatalogJobs: FC<{}> = () => {
         return () => RemoveLinkEventTracker(linkTracker);
     }, []);
 
+    // The popups have their own guard, so an error in one of them does not stop the purchase and placement work.
     return (
         <>
             <CatalogEffectsHost />
-            <CatalogGiftView />
-            <CatalogPlacedOfferConfirmView />
-            <MarketplacePostOfferView />
+            <ErrorBoundary fallback={null} onError={(error) => console.error('[jobs] catalog: a catalog popup stopped after an error', error)}>
+                <CatalogGiftView />
+                <CatalogPlacedOfferConfirmView />
+                <MarketplacePostOfferView />
+            </ErrorBoundary>
         </>
     );
 };
