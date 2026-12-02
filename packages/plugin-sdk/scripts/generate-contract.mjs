@@ -123,6 +123,36 @@ const checkImages = (images, { rootValues, used, referenced }, code) =>
 
 const union = names => names.map(name => `'${ name }'`).join(' | ') || 'never';
 
+/** A JSON schema for theme.json, so an editor checks the names of values and images. */
+const themeSchema = (values, images) =>
+{
+    const file = { type: 'string', minLength: 1 };
+    const slice = { type: 'array', items: { type: 'integer', minimum: 0 }, minItems: 4, maxItems: 4, description: 'Border sizes in pixels: top, right, bottom, left.' };
+    const image = ({ slice: standard }) => standard
+        ? { oneOf: [ file, { type: 'object', properties: { file, slice }, required: [ 'file' ], additionalProperties: false } ], description: `Standard border sizes: ${ standard.join(' ') }.` }
+        : { oneOf: [ file, { type: 'object', properties: { file }, required: [ 'file' ], additionalProperties: false } ] };
+
+    return {
+        $schema: 'https://json-schema.org/draft/2020-12/schema',
+        title: `theme.json of a Volt theme (contract ${ CONTRACT_VERSION })`,
+        type: 'object',
+        required: [ 'id', 'contract' ],
+        properties: {
+            $schema: { type: 'string' },
+            id: { type: 'string', pattern: '^[a-z][a-z0-9]{2,23}$' },
+            name: { type: 'string' },
+            version: { type: 'string' },
+            authors: { type: 'array', items: { type: 'string' } },
+            contract: { type: 'string', pattern: '^\\d+\\.\\d+$' },
+            tokens: { type: 'object', propertyNames: { enum: values }, additionalProperties: { type: 'string' } },
+            images: { type: 'object', properties: Object.fromEntries(Object.keys(images).sort().map(name => [ name, image(images[name]) ])), additionalProperties: false },
+            styles: { type: 'array', items: file },
+            entry: file
+        },
+        additionalProperties: false
+    };
+};
+
 // Volt writes these on the page root itself, so a theme value would not last.
 const readRunTimeVariables = files => new Set(files.flatMap(file => [ ...readFileSync(file, 'utf8').matchAll(/setProperty\(\s*['"](--[\w-]+)['"]/g) ].map(match => match[1])));
 
@@ -183,6 +213,7 @@ export const buildContract = async () =>
             parts,
             places
         }),
+        'theme.schema.json': `${ JSON.stringify(themeSchema(root.values, images), null, 4) }\n`,
         'names.d.ts': [
             `// The names of the contract lists ${ CONTRACT_VERSION }. Written by scripts/generate-contract.mjs.`,
             `export type ContractVersion = '${ CONTRACT_VERSION }';`,

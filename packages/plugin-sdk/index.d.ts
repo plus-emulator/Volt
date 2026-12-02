@@ -897,6 +897,8 @@ export type VoltPartProps<Id extends PartId = PartId> = { id: Id } & PartProps[I
  */
 export declare function VoltPart<Id extends PartId>(props: VoltPartProps<Id>): ReactNode;
 
+export * from './theme';
+
 /** The object that the theme code gets. */
 export interface VoltThemeApi {
     /** The theme id. */

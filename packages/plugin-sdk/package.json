@@ -8,7 +8,8 @@
         ".": { "types": "./index.d.ts", "default": "./index.js" },
         "./renderer": { "types": "./renderer.d.ts", "default": "./standins/renderer.js" },
         "./volt": { "types": "./volt.d.ts", "default": "./standins/volt.js" },
-        "./vite": "./vite.mjs"
+        "./vite": "./vite.mjs",
+        "./contract/*": "./contract/*"
     },
     "scripts": { "build": "node scripts/build.mjs" },
     "peerDependencies": {
