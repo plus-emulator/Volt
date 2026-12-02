@@ -1,0 +1,11 @@
+{
+    "id": "faulthang",
+    "name": "Fault: activate() that never ends",
+    "version": "1.0.0",
+    "authors": ["Volt"],
+    "contract": "1.0",
+    "tokens": {
+        "--volt-card-surface": "#ffd6d6"
+    },
+    "styles": ["faulthang.css"]
+}

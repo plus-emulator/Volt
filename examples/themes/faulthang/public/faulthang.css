@@ -1,0 +1,5 @@
+/* Volt removes this file when the theme is not ready in time. While it is on the page, every window has a red frame. */
+
+.volt-card {
+    outline: 4px solid #d01010;
+}

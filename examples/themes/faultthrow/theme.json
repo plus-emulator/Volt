@@ -1,0 +1,11 @@
+{
+    "id": "faultthrow",
+    "name": "Fault: error in activate() after a replaced part",
+    "version": "1.0.0",
+    "authors": ["Volt"],
+    "contract": "1.0",
+    "tokens": {
+        "--volt-card-surface": "#ffd6d6"
+    },
+    "styles": ["faultthrow.css"]
+}

@@ -1,0 +1,8 @@
+{
+    "hello.title": "Hallo-Plugin",
+    "hello.count": "Du hast %count% Mal geklickt.",
+    "hello.add": "Klick mich",
+    "hello.total": "Klicks seit dem Start: %total%",
+    "hello.player": "Spieler: %name%",
+    "hello.room": "Raum: %room%"
+}

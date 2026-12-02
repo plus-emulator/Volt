@@ -1,0 +1,8 @@
+{
+    "id": "faultwait",
+    "name": "Fault: a toolbar that waits",
+    "version": "1.0.0",
+    "authors": ["Volt"],
+    "contract": "1.0",
+    "styles": ["sample.css"]
+}

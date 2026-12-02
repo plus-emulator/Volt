@@ -1,0 +1,7 @@
+{
+    "id": "faulttexts",
+    "name": "Fault: texts is not an object",
+    "version": "1.0.0",
+    "api": "1.0",
+    "texts": "texts/en.json"
+}

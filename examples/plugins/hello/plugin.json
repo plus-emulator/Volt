@@ -4,5 +4,5 @@
     "version": "1.0.0",
     "authors": ["Volt"],
     "api": "1.0",
-    "texts": { "en": "texts/en.json" }
+    "texts": { "en": "texts/en.json", "de": "texts/de.json" }
 }
