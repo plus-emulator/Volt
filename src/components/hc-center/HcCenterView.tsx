@@ -1,16 +1,6 @@
-import {
-    AddLinkEventTracker,
-    ClubGiftInfoEvent,
-    CreateLinkEvent,
-    GetClubGiftInfo,
-    ILinkEventTracker,
-    RemoveLinkEventTracker,
-    ScrGetKickbackInfoMessageComposer,
-    ScrKickbackData,
-    ScrSendKickbackInfoMessageEvent
-} from '@volt/renderer';
+import { CreateLinkEvent } from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
-import { CatalogPageName, ClubStatus, EncodeHtml, FriendlyTime, GetClubBadge, GetConfigurationValue, LocalizeText, SanitizeHtml, SendMessageComposer } from '../../api';
+import { CatalogPageName, ClubStatus, EncodeHtml, FriendlyTime, GetClubBadge, GetConfigurationValue, LocalizeText, SanitizeHtml } from '../../api';
 import benefitsBg from '../../assets/images/hc-center/benefits.png';
 import clockIcon from '../../assets/images/hc-center/clock.png';
 import hcLogo from '../../assets/images/hc-center/hc_logo.gif';
@@ -26,12 +16,14 @@ import {
     VoltCardView,
     Text
 } from '../../common';
-import { useInventoryBadges, useMessageEvent, usePurse, useSessionInfo } from '../../hooks';
+import { useInventoryBadges, usePurse, useSessionInfo } from '../../hooks';
+import { useHcCenterStore } from '../../state';
 
 export const HcCenterView: FC<{}> = (props) => {
-    const [isVisible, setIsVisible] = useState(false);
-    const [kickbackData, setKickbackData] = useState<ScrKickbackData>(null);
-    const [unclaimedGifts, setUnclaimedGifts] = useState(0);
+    const isVisible = useHcCenterStore((state) => state.isVisible);
+    const setIsVisible = useHcCenterStore((state) => state.setVisible);
+    const kickbackData = useHcCenterStore((state) => state.kickbackData);
+    const unclaimedGifts = useHcCenterStore((state) => state.unclaimedGifts);
     const [badgeCode, setBadgeCode] = useState(null);
     const { userFigure = null } = useSessionInfo();
     const { purse = null, clubStatus = null } = usePurse();
@@ -73,45 +65,6 @@ export const HcCenterView: FC<{}> = (props) => {
             ? LocalizeText('hccenter.special.sum', ['credits'], [(kickbackData.creditRewardForStreakBonus + kickbackData.creditRewardForMonthlySpent).toString()])
             : '';
 
-    useMessageEvent<ClubGiftInfoEvent>(ClubGiftInfoEvent, (event) => {
-        const parser = event.getParser();
-
-        setUnclaimedGifts(parser.giftsAvailable);
-    });
-
-    useMessageEvent<ScrSendKickbackInfoMessageEvent>(ScrSendKickbackInfoMessageEvent, (event) => {
-        const parser = event.getParser();
-
-        setKickbackData(parser.data);
-    });
-
-    useEffect(() => {
-        const linkTracker: ILinkEventTracker = {
-            linkReceived: (url: string) => {
-                const parts = url.split('/');
-
-                if (parts.length < 2) return;
-
-                switch (parts[1]) {
-                    case 'open':
-                        if (parts.length > 2) {
-                            switch (parts[2]) {
-                                case 'hccenter':
-                                    setIsVisible(true);
-                                    break;
-                            }
-                        }
-                        return;
-                }
-            },
-            eventUrlPrefix: 'habboUI/'
-        };
-
-        AddLinkEventTracker(linkTracker);
-
-        return () => RemoveLinkEventTracker(linkTracker);
-    }, []);
-
     useEffect(() => {
         setBadgeCode(GetClubBadge(badgeCodes));
     }, [badgeCodes]);
@@ -123,11 +76,6 @@ export const HcCenterView: FC<{}> = (props) => {
 
         return () => deactivate(id);
     }, [isVisible, activate, deactivate]);
-
-    useEffect(() => {
-        SendMessageComposer(new GetClubGiftInfo());
-        SendMessageComposer(new ScrGetKickbackInfoMessageComposer());
-    }, []);
 
     if (!isVisible) return null;
 
