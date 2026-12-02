@@ -138,14 +138,14 @@ const MoreRewards = ({ count }: { count: number }) => (
 );
 
 /** Centres a button of the theme on a whole pixel: a button of odd width in a footer of even width gets one pixel of room. */
-const useWholePixelCentre = () => {
+const useWholePixelCentre = (hasButton: boolean) => {
     const footer = useRef<HTMLDivElement>(null);
 
     useLayoutEffect(() => {
         const element = footer.current;
         const button = element?.querySelector<HTMLElement>('[data-volt-part="button"]');
 
-        if (!element || !button) return;
+        if (!hasButton || !element || !button) return;
 
         const fit = () => {
             element.style.paddingRight = '';
@@ -155,9 +155,13 @@ const useWholePixelCentre = () => {
 
         fit();
         observer.observe(button);
+        observer.observe(element, { box: 'border-box' });
 
-        return () => observer.disconnect();
-    });
+        return () => {
+            observer.disconnect();
+            element.style.paddingRight = '';
+        };
+    }, [hasButton]);
 
     return footer;
 };
@@ -166,7 +170,7 @@ const FOOTERS = { later: null, ready: null, claimed: 'battlepass.claimed', locke
 
 const Card = ({ volt, tier, track, state, waiting, claim, buyGoldPass }: { volt: VoltPluginApi; tier: Tier; track: Track; state: PassState; waiting: string | null } & Pick<PassWindowProps, 'claim' | 'buyGoldPass'>) => {
     const cardOf = cardState(tier, track, state);
-    const footerRef = useWholePixelCentre();
+    const footerRef = useWholePixelCentre(cardOf === 'ready');
 
     if (cardOf === 'empty') return <div className="battlepass-card" data-track={track} data-state="empty" />;
 
