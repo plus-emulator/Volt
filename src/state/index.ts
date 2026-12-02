@@ -13,3 +13,4 @@ export * from './userSettings';
 export * from './useSharedHook';
 export * from './userProfileStore';
 export * from './variablesExplorer';
+export * from './voltBubblesHiddenStore';

@@ -13,6 +13,7 @@ import { RoomJobs } from '../components/room/RoomJobs';
 import { ToolbarJobs } from '../components/toolbar/ToolbarJobs';
 import { UserProfileJobs } from '../components/user-profile/UserProfileJobs';
 import { UserSettingsJobs } from '../components/user-settings/UserSettingsJobs';
+import { VoltbubbleHiddenJobs } from '../components/voltbubblehidden/VoltbubbleHiddenJobs';
 
 /** Work that parts do for the whole client: links, data that comes once, and events others need. It runs whatever parts the theme draws. */
 const JOBS: readonly (readonly [name: string, job: FC<{}>])[] = [
@@ -20,6 +21,7 @@ const JOBS: readonly (readonly [name: string, job: FC<{}>])[] = [
     ['room', RoomJobs],
     ['navigator', NavigatorJobs],
     ['navigator-windows', NavigatorWindowsJobs],
+    ['voltbubble-hidden', VoltbubbleHiddenJobs],
     ['inventory', InventoryJobs],
     ['catalog', CatalogJobs],
     ['friends', FriendsJobs],
