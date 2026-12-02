@@ -220,6 +220,11 @@ html[data-lg-blur='off'] {
     text-shadow: none;
 }
 
+/* In the slim header the title box starts at the top of the close button; this puts both on one middle line. */
+.theme-primary-slim > [data-volt-part='window-header'] [data-volt-part='window-title'] {
+    translate: 0 2px;
+}
+
 [data-volt-part='window-close'] {
     border: 0;
     filter: none;
@@ -508,6 +513,11 @@ html[data-lg-blur='off'] {
 
 :is(.habbo-btn-secondary, .habbo-btn-slice, .habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green, .habbo-btn-danger, .habbo-btn-black):active {
     transform: scale(0.96);
+}
+
+/* The button row of an alert keeps a gap to the round bottom edge of the frame. */
+.volt-native-alert-bottom {
+    margin-bottom: 4px;
 }
 
 /* The buttons of alerts and notices. The border keeps its width, so the caption keeps its place. */
@@ -2063,6 +2073,21 @@ input[type='radio']:active {
         left: 0 !important;
     }
 
+    /* The quantity field: a white rounded field with a hairline, the number in its middle. */
+    .volt-catalog-standard-spinner-input-frame::before {
+        border-width: 1px !important;
+        border-color: var(--lg-hairline-strong) !important;
+        border-radius: 8px !important;
+        border-image: none !important;
+        background: var(--lg-card) !important;
+    }
+
+    .volt-catalog-window input.volt-catalog-standard-spinner-value {
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
     .volt-catalog-window .volt-cfp-voucher-button:hover {
         background: var(--lg-select-hover) !important;
     }
@@ -2073,10 +2098,21 @@ input[type='radio']:active {
     }
 }
 
+/* A long page name ends 8 px before the card edge and fades out there. It is a text picture, so it cannot get an ellipsis. */
+.volt-catalog-window .volt-catalog-navigation-item .volt-catalog-navigation-label {
+    right: 8px;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 14px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 14px), transparent);
+}
+
 /* A hovered or selected row of the page list ends before the scroll bar and keeps a gap to the card edge. */
 .volt-catalog-window .volt-catalog-navigation-item::before {
     left: 0;
     width: calc(100% - 3px);
+}
+
+.volt-catalog-window .volt-catalog-navigation-scroll-area:not(:has(> .volt-classic-scrollbar[data-visible='true'])) .volt-catalog-navigation-item::before {
+    width: 100%;
 }
 
 /* "Select an item" is a prompt, not a button: a soft sunken pill. */
@@ -2119,6 +2155,11 @@ input[type='radio']:active {
     translate: 0 2px;
 }
 
+.volt-catalog-window .volt-catalog-standard-spinner-value {
+    left: 4px;
+    text-align: center;
+}
+
 /* Front page: the voucher box is a white card. */
 .volt-catalog-window .volt-cfp-voucher::before {
     border: 1px solid var(--lg-hairline);
@@ -2139,7 +2180,10 @@ input[type='radio']:active {
     width: 200px;
 }
 
+/* The Redeem button has the height of the code field beside it. */
 .volt-catalog-window .volt-cfp-voucher-button {
+    height: 25px;
+    padding: 3px 8px 4px;
     border-image: none;
     border-radius: var(--lg-radius-full);
     background: var(--lg-card);
@@ -2189,6 +2233,18 @@ input[type='radio']:active {
         color: var(--lg-text-muted) !important;
     }
 
+    /* These fields are bare inside their own frame, as in Volt: one edge, not two. */
+    .volt-card-shell :is(input.volt-catalog-gift-name-input, textarea.volt-catalog-gift-message),
+    .volt-card-shell :is(input.volt-catalog-gift-name-input, textarea.volt-catalog-gift-message):focus,
+    .volt-card-shell .volt-catalog-roomads-input :is(input, textarea),
+    .volt-card-shell .volt-catalog-roomads-input :is(input, textarea):focus {
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        outline: 0 !important;
+    }
+
     .volt-catalog-gift-submit:hover::before {
         background: var(--lg-accent-hover) !important;
     }
@@ -2209,6 +2265,29 @@ input[type='radio']:active {
 
 .volt-catalog-gift-name-border::before {
     border-radius: var(--lg-radius-full);
+}
+
+.volt-catalog-gift-name-border:focus-within::before {
+    border-color: var(--lg-select-edge);
+    box-shadow: 0 0 0 2px rgba(99, 197, 233, 0.4);
+}
+
+/* The frame of the room ad fields is the field: white, rounded, with a hairline on its outer edge. */
+.volt-catalog-window .volt-catalog-roomads-input {
+    border-image: none;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card);
+    outline: 1px solid var(--lg-hairline-strong);
+    outline-offset: -1px;
+}
+
+.volt-catalog-window .volt-catalog-roomads-input:focus-within {
+    outline-color: var(--lg-select-edge);
+}
+
+/* The swatches stand on the glass; Volt's grey band behind them is wider than the row. */
+.volt-catalog-gift-palette {
+    background: transparent;
 }
 
 .volt-catalog-purchase-confirm-button.is-cancel,
@@ -2233,9 +2312,13 @@ input[type='radio']:active {
     box-shadow: inset 0 0 0 1px var(--lg-hairline);
 }
 
-/* The buy caption is a white text raster. On yellow it is drawn dark; the raster is small. */
-.volt-catalog-window .volt-catalog-standard-buy-button:not(:disabled, .pointer-events-none) .volt-catalog-buy-caption canvas {
+/* The buy caption is a white text raster. On yellow, and on the light disabled pill, it is drawn dark; the raster is small. */
+.volt-catalog-window .volt-catalog-standard-buy-button .volt-catalog-buy-caption canvas {
     filter: brightness(0.15);
+}
+
+.volt-catalog-window .volt-catalog-standard-buy-button:is(:disabled, .pointer-events-none) .volt-catalog-buy-caption {
+    opacity: 0.45;
 }
 
 /* ------------------------------------------------------------------ */
