@@ -53,6 +53,9 @@
     --lg-bar: var(--lg-glass-solid);
     --lg-bar-dark: rgba(30, 33, 42, 0.86);
 
+    /* The resize grip of a window: 3 to 1 against the window fill. */
+    --lg-grip: rgba(28, 34, 52, 0.42);
+
     --lg-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.75);
     --lg-top-light: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 42px);
     --lg-shadow-window: 0 14px 36px rgba(16, 22, 40, 0.28), 0 0 0 1px rgba(28, 34, 52, 0.16);
@@ -118,7 +121,7 @@
 
 /* The browser draws its square resize grip across the round corner. It gets the grip of the other windows, inside the curve. */
 .volt-card-shell::-webkit-resizer {
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 15'%3E%3Cpath d='M10 5v3a3 3 0 0 1-3 3H4' fill='none' stroke='%231c2234' stroke-opacity='.28' stroke-width='2'/%3E%3C/svg%3E") 0 0 / 15px 15px no-repeat;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 15'%3E%3Cpath d='M10 5v3a3 3 0 0 1-3 3H4' fill='none' stroke='%231c2234' stroke-opacity='.42' stroke-width='2'/%3E%3C/svg%3E") 0 0 / 15px 15px no-repeat;
 }
 
 [data-volt-part='window'] {
@@ -141,8 +144,8 @@
     bottom: 3px;
     width: 7px;
     height: 7px;
-    border-right: 2px solid rgba(28, 34, 52, 0.28);
-    border-bottom: 2px solid rgba(28, 34, 52, 0.28);
+    border-right: 2px solid var(--lg-grip);
+    border-bottom: 2px solid var(--lg-grip);
     border-bottom-right-radius: 4px;
 }
 
@@ -156,10 +159,12 @@
         background: transparent !important;
     }
 
+    /* Normal letter spacing and a 1 px wider word gap: in tight bold letters "rn" reads as "m" and words run together. */
     [data-volt-part='window-title'] {
         font-family: var(--lg-font) !important;
         font-size: 13px !important;
-        letter-spacing: -0.01em !important;
+        letter-spacing: 0 !important;
+        word-spacing: 1px !important;
     }
 
     /* The title line starts at the top of the 20 px close button; with a 20 px line both share one middle line. */
@@ -173,7 +178,7 @@
     }
 
     /* The close button keeps the same 9 px to the right edge in every window, clear of the round corner. */
-    .volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-close-button {
+    html:not([data-volt-touch='on']) .volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-close-button {
         right: 3px !important;
     }
 
@@ -183,7 +188,7 @@
     }
 
     /* The header of the room info is 8 px narrower than the window on the right. */
-    .volt-card-shell.volt-room-info.volt-card-frame-3 > .volt-card-header-shell .volt-card-close-button {
+    html:not([data-volt-touch='on']) .volt-card-shell.volt-room-info.volt-card-frame-3 > .volt-card-header-shell .volt-card-close-button {
         right: 1px !important;
     }
 
@@ -368,7 +373,7 @@
 @layer volt-theme-force {
     [data-volt-part='window-tabs'] {
         gap: 2px !important;
-        padding: 3px 6px 4px !important;
+        padding: 3px 6px !important;
         background: transparent !important;
     }
 
@@ -694,9 +699,11 @@
         outline-offset: 1px !important;
     }
 
-    /* List rows and tiles draw their rounded fill inside a square box, so the ring gets the round shape here. */
-    :is([role='treeitem'], [role='option'], [role='row'], [role='listitem']):focus-visible {
+    /* List rows and tiles draw their rounded fill inside a square box, so the ring gets the round shape here. Lists
+       often clip their rows, so the ring lies inside the row. */
+    :is([role='treeitem'], [role='option'], [role='row'], [role='listitem']):focus-visible:focus {
         border-radius: var(--lg-radius-sm) !important;
+        outline-offset: -2px !important;
     }
 
     :is([role='combobox'], .air-skin-button):focus-visible {
@@ -850,6 +857,11 @@ input[type='radio']:active {
     opacity: 0;
 }
 
+/* A caption drawn as a text picture has its capitals 1 px lower than live text; it moves up to the middle of the select. */
+.habbo-dropmenu .habbo-dropmenu-caption.is-native {
+    translate: 0 -1px;
+}
+
 .habbo-dropmenu-popup {
     overflow: hidden;
 }
@@ -857,6 +869,71 @@ input[type='radio']:active {
 .habbo-dropmenu-item {
     border-radius: 6px;
     background: transparent;
+}
+
+/* The scroll bar of an open list: the slim thumb and the arrows of the other lists of the theme. */
+@layer volt-theme-force {
+    .habbo-dropmenu-scroll-up,
+    .habbo-dropmenu-scroll-up:active {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 6.5 5 3.5l3 3' fill='none' stroke='%236b7280' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    }
+
+    .habbo-dropmenu-scroll-down,
+    .habbo-dropmenu-scroll-down:active {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5 5 6.5l3-3' fill='none' stroke='%236b7280' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    }
+
+    :is(.habbo-dropmenu-scroll-up, .habbo-dropmenu-scroll-down):disabled {
+        opacity: 0.4;
+    }
+}
+
+.habbo-dropmenu-scrollbar button {
+    border-radius: 6px;
+    background-size: 10px 10px;
+}
+
+.habbo-dropmenu-scrollbar button:hover:enabled {
+    background-color: rgba(28, 34, 52, 0.07);
+}
+
+.habbo-dropmenu-scrollbar button:active:enabled {
+    background-color: rgba(28, 34, 52, 0.14);
+}
+
+.habbo-dropmenu-popup .habbo-dropmenu-scrollbar .habbo-dropmenu-scroll-track {
+    background: none;
+}
+
+.habbo-dropmenu-popup .habbo-dropmenu-scrollbar .habbo-dropmenu-scroll-thumb {
+    background: none;
+}
+
+.habbo-dropmenu-popup .habbo-dropmenu-scrollbar .habbo-dropmenu-scroll-thumb svg,
+.habbo-dropmenu-popup .habbo-dropmenu-scrollbar .habbo-dropmenu-scroll-thumb::after {
+    display: none;
+}
+
+.habbo-dropmenu-popup .habbo-dropmenu-scrollbar .habbo-dropmenu-scroll-thumb::before {
+    content: '';
+    position: absolute;
+    inset: 1px 5px;
+    width: auto;
+    height: auto;
+    border-radius: var(--lg-radius-full);
+    background: rgba(28, 34, 52, 0.28);
+}
+
+.habbo-dropmenu-popup .habbo-dropmenu-scrollbar .habbo-dropmenu-scroll-thumb:hover::before {
+    background: rgba(28, 34, 52, 0.42);
+}
+
+.habbo-dropmenu-popup .habbo-dropmenu-scrollbar .habbo-dropmenu-scroll-thumb:is(:active, .is-pressed)::before {
+    background: rgba(28, 34, 52, 0.55);
+}
+
+.habbo-dropmenu-popup.habbo-dropmenu--ubuntu::before {
+    display: none;
 }
 
 /* ------------------------------------------------------------------ */
@@ -4173,8 +4250,8 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
     bottom: 6px;
     width: 7px;
     height: 7px;
-    border-right: 2px solid rgba(28, 34, 52, 0.28);
-    border-bottom: 2px solid rgba(28, 34, 52, 0.28);
+    border-right: 2px solid var(--lg-grip);
+    border-bottom: 2px solid var(--lg-grip);
     border-bottom-right-radius: 4px;
 }
 
@@ -4945,8 +5022,8 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
     bottom: 5px;
     width: 7px;
     height: 7px;
-    border-right: 2px solid rgba(28, 34, 52, 0.28);
-    border-bottom: 2px solid rgba(28, 34, 52, 0.28);
+    border-right: 2px solid var(--lg-grip);
+    border-bottom: 2px solid var(--lg-grip);
     border-bottom-right-radius: 4px;
 }
 
@@ -7177,11 +7254,6 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     .volt-wired-menu__half {
         opacity: 0.7 !important;
     }
-}
-
-/* A caption drawn as a text picture has its capitals 1 px lower than live text; it moves up to the middle of the select. */
-:is(.volt-wired-logs, .volt-wired-txlogs, .volt-wired-menu) .habbo-dropmenu-caption.is-native {
-    translate: 0 -1px;
 }
 
 :is(.volt-wired-menu__page-input, .volt-wired-txlogs__page-input) {
