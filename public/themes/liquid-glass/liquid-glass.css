@@ -102,10 +102,10 @@ html[data-lg-blur='off'] {
         background: var(--lg-top-light), var(--lg-window-fill) !important;
         box-shadow: var(--lg-edge), var(--lg-shadow-window) !important;
         filter: none !important;
-        -webkit-backdrop-filter: var(--lg-blur);
-        backdrop-filter: var(--lg-blur);
-        color: var(--lg-text);
-        image-rendering: auto;
+        -webkit-backdrop-filter: var(--lg-blur) !important;
+        backdrop-filter: var(--lg-blur) !important;
+        color: var(--lg-text) !important;
+        image-rendering: auto !important;
     }
 
     /* The Habbo frame leaves only 3 px around the content, so its corners are smaller. */
@@ -123,8 +123,8 @@ html[data-lg-blur='off'] {
     }
 
     [data-volt-part='window'] [data-volt-part='window'] {
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
     }
 
     [data-volt-part='window'].volt-card-frame-3 > .volt-card-resize-handle {
@@ -132,15 +132,15 @@ html[data-lg-blur='off'] {
     }
 
     [data-volt-part='window'].volt-card-frame-3 > .volt-card-resize-handle::after {
-        content: '';
-        position: absolute;
-        right: 5px;
-        bottom: 4px;
-        width: 8px;
-        height: 8px;
-        border-right: 2px solid rgba(28, 34, 52, 0.28);
-        border-bottom: 2px solid rgba(28, 34, 52, 0.28);
-        border-bottom-right-radius: 4px;
+        content: '' !important;
+        position: absolute !important;
+        right: 5px !important;
+        bottom: 4px !important;
+        width: 8px !important;
+        height: 8px !important;
+        border-right: 2px solid rgba(28, 34, 52, 0.28) !important;
+        border-bottom: 2px solid rgba(28, 34, 52, 0.28) !important;
+        border-bottom-right-radius: 4px !important;
     }
 }
 
@@ -165,7 +165,7 @@ html[data-lg-blur='off'] {
         font-family: var(--lg-font) !important;
         font-size: 13px !important;
         font-weight: 700 !important;
-        letter-spacing: -0.01em;
+        letter-spacing: -0.01em !important;
         text-shadow: none !important;
     }
 
@@ -177,7 +177,7 @@ html[data-lg-blur='off'] {
         background: var(--lg-danger) !important;
         box-shadow: inset 0 0 0 1px rgba(120, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
         filter: none !important;
-        transition: scale 120ms var(--lg-ease);
+        transition: scale 120ms var(--lg-ease) !important;
     }
 
     [data-volt-part='window-close']:hover {
@@ -186,7 +186,7 @@ html[data-lg-blur='off'] {
 
     [data-volt-part='window-close']:active {
         background: var(--lg-danger-pressed) !important;
-        scale: 0.9;
+        scale: 0.9 !important;
     }
 
     [data-volt-part='window-close']::before,
@@ -219,7 +219,7 @@ html[data-lg-blur='off'] {
     [data-volt-part='window-content'] {
         background: transparent !important;
         border-radius: 0 0 var(--lg-radius-window) var(--lg-radius-window) !important;
-        color: var(--lg-text);
+        color: var(--lg-text) !important;
     }
 
     .volt-card-panel,
@@ -275,8 +275,8 @@ html[data-lg-blur='off'] {
         font-family: var(--lg-font) !important;
         font-size: 12px !important;
         line-height: 28px !important;
-        image-rendering: auto;
-        transition: transform 120ms var(--lg-ease);
+        image-rendering: auto !important;
+        transition: transform 120ms var(--lg-ease) !important;
     }
 
     [data-volt-part='tab']:hover {
@@ -285,7 +285,7 @@ html[data-lg-blur='off'] {
     }
 
     [data-volt-part='tab']:active {
-        transform: scale(0.96);
+        transform: scale(0.96) !important;
     }
 
     [data-volt-part='tab']:is(.active, .is-active, .volt-card-tab-item-active, [aria-selected='true']) {
@@ -293,6 +293,11 @@ html[data-lg-blur='off'] {
         box-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), inset 0 0 0 1px var(--lg-hairline) !important;
         color: var(--lg-text) !important;
         font-weight: 700 !important;
+    }
+
+    /* A tab with a measured width has no room for a wide padding once its text is bold. */
+    [data-volt-part='tab'][style*='width'] {
+        padding: 0 4px !important;
     }
 
     [data-volt-part='tab'] .volt-card-tab-item-label {
@@ -389,7 +394,7 @@ html[data-lg-blur='off'] {
         font-weight: 500 !important;
         text-shadow: none !important;
         image-rendering: auto !important;
-        transition: transform 120ms var(--lg-ease);
+        transition: transform 120ms var(--lg-ease) !important;
     }
 
     :is(.habbo-btn-secondary, .habbo-btn-slice):hover {
@@ -397,7 +402,7 @@ html[data-lg-blur='off'] {
     }
 
     :is(.habbo-btn-secondary, .habbo-btn-slice, .habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green, .habbo-btn-danger, .habbo-btn-black):active {
-        transform: scale(0.96);
+        transform: scale(0.96) !important;
     }
 
     :is(.habbo-btn-secondary, .habbo-btn-slice):is(.active, :active) {
@@ -457,7 +462,7 @@ html[data-lg-blur='off'] {
         box-shadow: inset 0 1px 2px rgba(28, 34, 52, 0.06) !important;
         color: var(--lg-text) !important;
         font-family: var(--lg-font) !important;
-        image-rendering: auto;
+        image-rendering: auto !important;
     }
 
     .volt-card-shell :is(input[type='text'], input[type='search'], input:not([type]), textarea, select):focus,
@@ -507,6 +512,48 @@ input[type='radio']:checked,
 input[type='checkbox']:active,
 input[type='radio']:active {
     transform: scale(0.9);
+}
+
+/* Drop-down menus of Volt: a white pill, the open list a rounded card. */
+@layer volt-theme-force {
+    .habbo-dropmenu.habbo-dropmenu {
+        border: 1px solid var(--lg-hairline-strong) !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5 5 6.5l3-3' fill='none' stroke='%233b4150' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 9px center / 10px 10px no-repeat !important;
+        color: var(--lg-text) !important;
+        image-rendering: auto !important;
+    }
+
+    .habbo-dropmenu.habbo-dropmenu:hover {
+        background-color: var(--lg-select-hover) !important;
+    }
+
+    .habbo-dropmenu .habbo-dropmenu-arrow {
+        opacity: 0 !important;
+    }
+
+    .habbo-dropmenu-popup {
+        border: 1px solid var(--lg-hairline) !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-sm) !important;
+        background: var(--lg-card) !important;
+        box-shadow: var(--lg-shadow-bar) !important;
+        overflow: hidden !important;
+    }
+
+    .habbo-dropmenu-item {
+        border-radius: 6px !important;
+        background: transparent !important;
+    }
+
+    .habbo-dropmenu-item:is(:hover, .is-active) {
+        background: var(--lg-select-soft) !important;
+    }
+
+    .habbo-dropmenu-item:is(.is-selected, :active) {
+        background: var(--lg-card-sunken) !important;
+    }
 }
 
 /* ------------------------------------------------------------------ */
@@ -611,7 +658,7 @@ input[type='radio']:active {
         box-shadow: var(--lg-edge), var(--lg-shadow-bar) !important;
         color: var(--lg-text) !important;
         text-shadow: none !important;
-        image-rendering: auto;
+        image-rendering: auto !important;
     }
 
     [data-volt-part='menu']:is(.volt-avatar-action-menu--classic, .volt-avatar-action-menu--own) {
@@ -623,9 +670,9 @@ input[type='radio']:active {
         inset: 4px 2px 6px !important;
         border: 0 !important;
         border-image: none !important;
-        border-radius: 14px;
-        background: var(--lg-bar);
-        box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+        border-radius: 14px !important;
+        background: var(--lg-bar) !important;
+        box-shadow: var(--lg-edge), var(--lg-shadow-bar) !important;
     }
 
     [data-volt-part='menu']:is(.volt-avatar-action-menu--classic, .volt-avatar-action-menu--own)::after {
@@ -633,8 +680,8 @@ input[type='radio']:active {
         width: 10px !important;
         height: 10px !important;
         background: var(--lg-bar) !important;
-        box-shadow: 1px 1px 0 rgba(28, 34, 52, 0.12);
-        transform: rotate(45deg);
+        box-shadow: 1px 1px 0 rgba(28, 34, 52, 0.12) !important;
+        transform: rotate(45deg) !important;
     }
 
     [data-volt-part='menu'] .volt-context-menu-header {
@@ -658,7 +705,7 @@ input[type='radio']:active {
         box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
         color: var(--lg-text) !important;
         text-shadow: none !important;
-        transition: transform 120ms var(--lg-ease);
+        transition: transform 120ms var(--lg-ease) !important;
     }
 
     [data-volt-part='menu-item'] + [data-volt-part='menu-item'] {
@@ -670,7 +717,7 @@ input[type='radio']:active {
     }
 
     [data-volt-part='menu-item']:active {
-        transform: scale(0.97);
+        transform: scale(0.97) !important;
     }
 
     [data-volt-part='menu-item']::before {
@@ -701,7 +748,7 @@ input[type='radio']:active {
     }
 
     [data-volt-part='notification'].volt-swf-notification-bubble {
-        margin-right: 4px;
+        margin-right: 4px !important;
     }
 
     [data-volt-part='notification'] :is(.btn, button) {
@@ -739,18 +786,18 @@ input[type='radio']:active {
     }
 
     .tb-nav-clip:is(.tb-left-dock, .tb-right-dock)::before {
-        content: '';
-        position: absolute;
-        z-index: -1;
-        inset: -2px -8px -2px 0;
-        border-radius: 16px;
-        background: var(--lg-top-light), var(--lg-bar);
-        box-shadow: var(--lg-edge), var(--lg-shadow-bar);
-        pointer-events: none;
+        content: '' !important;
+        position: absolute !important;
+        z-index: -1 !important;
+        inset: -2px -8px -2px 0 !important;
+        border-radius: 16px !important;
+        background: var(--lg-top-light), var(--lg-bar) !important;
+        box-shadow: var(--lg-edge), var(--lg-shadow-bar) !important;
+        pointer-events: none !important;
     }
 
     .tb-nav-clip.tb-right-dock::before {
-        inset: 0 0 0 -2px;
+        inset: 0 0 0 -2px !important;
     }
 
     .tb-friendtools-line {
@@ -763,7 +810,7 @@ input[type='radio']:active {
     }
 
     :is(.landing-backdrop-gradient, .landing-backdrop img, .hotelview-avatar) {
-        translate: 0 38px;
+        translate: 0 38px !important;
     }
 
     .tb-collapse--left,
@@ -776,8 +823,8 @@ input[type='radio']:active {
         left: 5px !important;
         width: 7px !important;
         height: 7px !important;
-        border-bottom: 2px solid rgba(28, 34, 52, 0.45);
-        border-left: 2px solid rgba(28, 34, 52, 0.45);
+        border-bottom: 2px solid rgba(28, 34, 52, 0.45) !important;
+        border-left: 2px solid rgba(28, 34, 52, 0.45) !important;
         background: none !important;
         filter: none !important;
         transform: rotate(45deg) !important;
@@ -789,13 +836,13 @@ input[type='radio']:active {
     }
 
     .tb-collapse:hover::before {
-        border-color: rgba(28, 34, 52, 0.75);
+        border-color: rgba(28, 34, 52, 0.75) !important;
     }
 
     .tb-divider,
     .tb-friendtools-line {
-        opacity: 0.25;
-        filter: none;
+        opacity: 0.25 !important;
+        filter: none !important;
     }
 }
 
@@ -842,7 +889,7 @@ input[type='radio']:active {
         border-radius: var(--lg-radius-full) !important;
         background: var(--lg-top-light), var(--lg-bar) !important;
         box-shadow: var(--lg-edge), var(--lg-shadow-bar) !important;
-        image-rendering: auto;
+        image-rendering: auto !important;
     }
 
     [data-volt-part='chat-field'] .swf-chat-style-trigger {
@@ -850,29 +897,29 @@ input[type='radio']:active {
     }
 
     [data-volt-part='chat-field'] .swf-chat-style-trigger::before {
-        content: '';
-        position: absolute;
-        left: 6px;
-        top: 5px;
-        width: 46px;
-        height: 28px;
-        border-radius: var(--lg-radius-full);
-        background: var(--lg-card-sunken);
-        box-shadow: inset 0 0 0 1px var(--lg-hairline);
-        transition: transform 120ms var(--lg-ease);
+        content: '' !important;
+        position: absolute !important;
+        left: 6px !important;
+        top: 5px !important;
+        width: 46px !important;
+        height: 28px !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card-sunken) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
+        transition: transform 120ms var(--lg-ease) !important;
     }
 
     [data-volt-part='chat-field'] .swf-chat-style-trigger:hover::before {
-        background: #e3e6ec;
+        background: #e3e6ec !important;
     }
 
     [data-volt-part='chat-field'] .swf-chat-style-trigger:active::before {
-        transform: scale(0.94);
+        transform: scale(0.94) !important;
     }
 
     [data-volt-part='chat-field'] .swf-chat-style-arrow,
     [data-volt-part='chat-field'] .swf-chat-style-icon {
-        z-index: 1;
+        z-index: 1 !important;
     }
 
     [data-volt-part='chat-field'] .swf-chat-input-sizer::before,
@@ -892,14 +939,14 @@ input[type='radio']:active {
     }
 
     [data-volt-part='chat-field'] .habbicon-chat-trigger {
-        border-radius: var(--lg-radius-full);
+        border-radius: var(--lg-radius-full) !important;
         background-position: center !important;
         background-size: 26px auto !important;
-        transition: transform 120ms var(--lg-ease);
+        transition: transform 120ms var(--lg-ease) !important;
     }
 
     [data-volt-part='chat-field'] .habbicon-chat-trigger:active {
-        transform: scale(0.94);
+        transform: scale(0.94) !important;
     }
 }
 
@@ -925,7 +972,7 @@ input[type='radio']:active {
     }
 
     [data-volt-part='purse'] :is(.volt-purse__btn--join, .volt-purse__btn--earnings) {
-        transition: transform 120ms var(--lg-ease);
+        transition: transform 120ms var(--lg-ease) !important;
     }
 
     [data-volt-part='purse'] :is(.volt-purse__btn--join, .volt-purse__btn--earnings)::before {
@@ -946,7 +993,7 @@ input[type='radio']:active {
 
     [data-volt-part='purse'] :is(.volt-purse__btn--join, .volt-purse__btn--earnings):active {
         filter: none !important;
-        transform: scale(0.97);
+        transform: scale(0.97) !important;
     }
 
     [data-volt-part='purse'] :is(.volt-purse__btn--help, .volt-purse__btn--logout, .volt-purse__btn--settings) {
@@ -954,7 +1001,7 @@ input[type='radio']:active {
         border-image: none !important;
         border-radius: 7px !important;
         box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14) !important;
-        transition: transform 120ms var(--lg-ease);
+        transition: transform 120ms var(--lg-ease) !important;
     }
 
     [data-volt-part='purse'] .volt-purse__btn--help {
@@ -982,7 +1029,7 @@ input[type='radio']:active {
     }
 
     [data-volt-part='purse'] :is(.volt-purse__btn--help, .volt-purse__btn--logout, .volt-purse__btn--settings):active {
-        transform: scale(0.94);
+        transform: scale(0.94) !important;
     }
 
     [data-volt-part='purse'] .volt-purse__btn--help .volt-purse__help-label {
@@ -1027,11 +1074,11 @@ input[type='radio']:active {
         border-radius: 12px !important;
         background: var(--lg-card) !important;
         box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
-        transition: transform 120ms var(--lg-ease);
+        transition: transform 120ms var(--lg-ease) !important;
     }
 
     [data-volt-part='friend-bar'] .friend-bar-add-tab:active {
-        transform: scale(0.97);
+        transform: scale(0.97) !important;
     }
 
     [data-volt-part='friend-bar'] .friend-bar-add-tab__icon {
@@ -1053,7 +1100,7 @@ input[type='radio']:active {
     [data-volt-part='friend-bar'] .friend-bar-add-tab__text {
         top: 34px !important;
         left: 7px !important;
-        border-radius: var(--lg-radius-sm);
+        border-radius: var(--lg-radius-sm) !important;
         background: var(--lg-card-soft) !important;
         color: var(--lg-text) !important;
     }
@@ -1074,9 +1121,9 @@ input[type='radio']:active {
 
 @layer volt-theme-force {
     [data-volt-part='room-tools'] .volt-room-tools {
-        border-radius: 0 16px 16px 0;
-        background: var(--lg-top-light), var(--lg-bar);
-        box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+        border-radius: 0 16px 16px 0 !important;
+        background: var(--lg-top-light), var(--lg-bar) !important;
+        box-shadow: var(--lg-edge), var(--lg-shadow-bar) !important;
         color: var(--lg-text) !important;
     }
 
@@ -1108,22 +1155,22 @@ input[type='radio']:active {
     [data-volt-part='room-tools'] .room-tools-collapse-arrow {
         width: 7px !important;
         height: 7px !important;
-        border-bottom: 2px solid rgba(28, 34, 52, 0.5);
-        border-left: 2px solid rgba(28, 34, 52, 0.5);
+        border-bottom: 2px solid rgba(28, 34, 52, 0.5) !important;
+        border-left: 2px solid rgba(28, 34, 52, 0.5) !important;
         background: none !important;
-        transform: rotate(-135deg);
+        transform: rotate(-135deg) !important;
     }
 
     [data-volt-part='room-tools']:not(.is-collapsed) .room-tools-collapse-arrow {
-        transform: rotate(45deg);
+        transform: rotate(45deg) !important;
     }
 
     [data-volt-part='room-tools'] .room-tool-row {
-        border-radius: 8px;
+        border-radius: 8px !important;
     }
 
     [data-volt-part='room-tools'] .room-tool-row:hover {
-        background: var(--lg-select-soft);
+        background: var(--lg-select-soft) !important;
         filter: none !important;
     }
 }
@@ -1157,14 +1204,14 @@ input[type='radio']:active {
     }
 
     .volt-navigator-air__skin::before {
-        display: none;
+        display: none !important;
     }
 
     .volt-navigator-air__skin::after {
         inset: 32px -6px -5px !important;
-        border-radius: 0 0 calc(var(--lg-radius-frame) - 4px) calc(var(--lg-radius-frame) - 4px);
+        border-radius: 0 0 calc(var(--lg-radius-frame) - 4px) calc(var(--lg-radius-frame) - 4px) !important;
         background: var(--lg-card-soft) !important;
-        box-shadow: inset 0 1px 0 var(--lg-hairline);
+        box-shadow: inset 0 1px 0 var(--lg-hairline) !important;
         clip-path: none !important;
     }
 
@@ -1173,7 +1220,7 @@ input[type='radio']:active {
     }
 
     .volt-navigator-air__tab-shelf::after {
-        display: none;
+        display: none !important;
     }
 
     .volt-navigator-air__tab {
@@ -1228,25 +1275,25 @@ input[type='radio']:active {
     .volt-navigator-air__search-refresh-skin {
         border: 0 !important;
         border-image: none !important;
-        border-radius: 9px;
-        background: var(--lg-card);
-        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+        border-radius: 9px !important;
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
         filter: none !important;
     }
 
     .volt-navigator-air__search-refresh:hover .volt-navigator-air__search-refresh-skin {
-        background: var(--lg-select-hover);
+        background: var(--lg-select-hover) !important;
     }
 
     .volt-navigator-air__search-refresh:active {
-        transform: scale(0.94);
+        transform: scale(0.94) !important;
     }
 
     .volt-navigator-air__category {
-        border-radius: var(--lg-radius-card);
+        border-radius: var(--lg-radius-card) !important;
         background: var(--lg-card) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline);
-        overflow: hidden;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
+        overflow: hidden !important;
     }
 
     .volt-navigator-air__busy-mask {
@@ -1255,6 +1302,178 @@ input[type='radio']:active {
 
     .volt-navigator-air__resize {
         background: none !important;
+    }
+
+    /* Rooms: rounded rows and tiles. */
+    .volt-navigator-air__row {
+        clip-path: inset(0 round 6px) !important;
+    }
+
+    .volt-navigator-air__row:hover {
+        background: var(--lg-select-hover) !important;
+    }
+
+    .volt-navigator-air__tile {
+        clip-path: inset(0 round var(--lg-radius-card)) !important;
+        background: var(--lg-card-soft) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
+    }
+
+    .volt-navigator-air__tile:hover {
+        background: var(--lg-select-hover) !important;
+    }
+
+    .volt-navigator-air__tile::after {
+        display: none !important;
+    }
+
+    /* Create room and the second action: banners with rounded corners. */
+    .volt-navigator-air__action-border {
+        border: 0 !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-card) !important;
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
+    }
+
+    .volt-navigator-air__action-content {
+        border-radius: 10px !important;
+    }
+
+    .volt-navigator-air__action {
+        transition: transform 120ms var(--lg-ease) !important;
+    }
+
+    .volt-navigator-air__action:active {
+        transform: scale(0.98) !important;
+    }
+
+    /* Room info bubble of the navigator. */
+    .volt-navigator-air__room-bubble {
+        border-radius: 16px !important;
+        background: var(--lg-top-light), var(--lg-glass-solid) !important;
+        box-shadow: var(--lg-edge), var(--lg-shadow-window) !important;
+        color: var(--lg-text) !important;
+    }
+
+    .volt-navigator-air__room-bubble-skin,
+    .volt-navigator-air__room-popover-header-skin {
+        display: none !important;
+    }
+
+    .volt-navigator-air__room-bubble::before {
+        left: -5px !important;
+        width: 12px !important;
+        height: 12px !important;
+        margin-top: -6px !important;
+        background: var(--lg-glass-solid) !important;
+        box-shadow: -1px 1px 0 rgba(28, 34, 52, 0.12) !important;
+        transform: rotate(45deg) !important;
+    }
+
+    .volt-navigator-air__room-popover-header {
+        border-radius: var(--lg-radius-card) !important;
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
+    }
+
+    .volt-navigator-air__room-popover-thumbnail {
+        border-color: var(--lg-hairline-strong) !important;
+        border-radius: 8px !important;
+    }
+
+    .volt-navigator-air__room-bubble .volt-navigator-air__tag {
+        border-radius: var(--lg-radius-full) !important;
+    }
+
+    /* Room creation window. */
+    .volt-room-creator-air__field {
+        border-radius: 8px !important;
+    }
+
+    .volt-room-creator-air .volt-room-creator-air__input {
+        border: 1px solid var(--lg-hairline-strong) !important;
+        border-radius: 8px !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        outline-offset: 0 !important;
+    }
+
+    .volt-room-creator-air__button {
+        border: 0 !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
+        color: var(--lg-text) !important;
+        transition: transform 120ms var(--lg-ease) !important;
+    }
+
+    .volt-room-creator-air__button:hover {
+        background: var(--lg-select-hover) !important;
+    }
+
+    .volt-room-creator-air__button:active {
+        background: var(--lg-card-sunken) !important;
+        transform: scale(0.97) !important;
+    }
+
+    .volt-room-creator-air__button--create {
+        background: var(--lg-accent) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-accent-edge) !important;
+    }
+
+    .volt-room-creator-air__button--create:hover {
+        background: var(--lg-accent-hover) !important;
+    }
+
+    .volt-room-creator-air__button--create:active {
+        background: var(--lg-accent-pressed) !important;
+    }
+
+    .volt-room-creator-air__layouts {
+        border-radius: var(--lg-radius-card) !important;
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
+        overflow: hidden !important;
+    }
+
+    .volt-room-creator-air__thumbnail-pic {
+        border-radius: 10px !important;
+    }
+
+    .volt-room-creator-air__thumbnail.is-selected .volt-room-creator-air__thumbnail-pic {
+        box-shadow: inset 0 0 0 2px var(--lg-select), 0 0 0 2px var(--lg-select) !important;
+    }
+
+    .volt-room-creator-air__scroll-track {
+        background: none !important;
+    }
+
+    .volt-room-creator-air__scroll-thumb svg {
+        display: none !important;
+    }
+
+    .volt-room-creator-air__scroll-thumb {
+        border: 0 solid transparent !important;
+        border-width: 1px 5px !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: rgba(28, 34, 52, 0.28) padding-box !important;
+        box-sizing: border-box !important;
+    }
+
+    .volt-room-creator-air__scroll-thumb:hover {
+        background-color: rgba(28, 34, 52, 0.42) !important;
+    }
+
+    .volt-room-creator-air__scroll-up,
+    .volt-room-creator-air__scroll-up:is(:active, :disabled) {
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 6.5 5 3.5l3 3' fill='none' stroke='%236b7280' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px 10px no-repeat !important;
+    }
+
+    .volt-room-creator-air__scroll-down,
+    .volt-room-creator-air__scroll-down:is(:active, :disabled) {
+        background: var(--lg-chevron-down) center / 10px 10px no-repeat !important;
     }
 }
 
@@ -1268,32 +1487,32 @@ input[type='radio']:active {
     /* A dense solid frame: the catalog is large, and what is behind it must not tint it. */
     [data-volt-part='window'].volt-catalog-window {
         background: var(--lg-top-light), var(--lg-glass-solid) !important;
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
     }
 
     .volt-catalog-window .volt-catalog-standard-header {
         box-shadow: none !important;
-        clip-path: inset(0 7px round var(--lg-radius-card));
+        clip-path: inset(0 7px round var(--lg-radius-card)) !important;
     }
 
     .volt-catalog-window :is(.volt-catalog-navigation-shell, .volt-catalog-grid-shell, .volt-catalog-colour-grid-shell)::before {
         border: 1px solid var(--lg-hairline) !important;
         border-image: none !important;
-        border-radius: var(--lg-radius-card);
-        background: var(--lg-card);
+        border-radius: var(--lg-radius-card) !important;
+        background: var(--lg-card) !important;
     }
 
     .volt-catalog-window .volt-catalog-navigation-item::before,
     .volt-catalog-window .volt-catalog-navigation-node.is-child .volt-catalog-navigation-item::before {
-        border-radius: 8px;
+        border-radius: 8px !important;
         background: var(--lg-select) !important;
     }
 
     .volt-catalog-window .volt-catalog-search-shell {
-        border-radius: var(--lg-radius-full);
+        border-radius: var(--lg-radius-full) !important;
         background: var(--lg-card) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
     }
 
     .volt-catalog-window :is(.volt-catalog-search-shell, .volt-cfp-voucher-input) input {
@@ -1313,13 +1532,13 @@ input[type='radio']:active {
 
     /* Tiles: the selected tile is white with a blue ring. */
     .volt-catalog-window .volt-catalog-grid-density-standard .layout-grid-item:not(.is-active):hover::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        z-index: 0;
-        border-radius: var(--lg-radius-sm);
-        background: var(--lg-select-hover);
-        pointer-events: none;
+        content: '' !important;
+        position: absolute !important;
+        inset: 0 !important;
+        z-index: 0 !important;
+        border-radius: var(--lg-radius-sm) !important;
+        background: var(--lg-select-hover) !important;
+        pointer-events: none !important;
     }
 
     .volt-catalog-window .volt-catalog-grid-density-standard .layout-grid-item.is-active::before {
@@ -1339,14 +1558,14 @@ input[type='radio']:active {
     }
 
     .volt-catalog-window .volt-catalog-offer-preview {
-        border-radius: var(--lg-radius-card);
+        border-radius: var(--lg-radius-card) !important;
     }
 
     .volt-catalog-window .volt-catalog-air-price-display::before {
         border: 1px solid var(--lg-hairline-strong) !important;
         border-image: none !important;
-        border-radius: var(--lg-radius-full);
-        background: var(--lg-card);
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) !important;
     }
 
     .volt-catalog-window .volt-catalog-standard-button {
@@ -1357,7 +1576,7 @@ input[type='radio']:active {
         box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
         color: var(--lg-text) !important;
         image-rendering: auto !important;
-        transition: transform 120ms var(--lg-ease);
+        transition: transform 120ms var(--lg-ease) !important;
     }
 
     .volt-catalog-window .volt-catalog-standard-button:hover {
@@ -1366,7 +1585,7 @@ input[type='radio']:active {
 
     .volt-catalog-window .volt-catalog-standard-button:active {
         background: var(--lg-card-sunken) !important;
-        transform: scale(0.97);
+        transform: scale(0.97) !important;
     }
 
     .volt-catalog-window .volt-catalog-standard-button:is(:disabled, .pointer-events-none) {
@@ -1394,27 +1613,27 @@ input[type='radio']:active {
     }
 
     .volt-catalog-window .volt-catalog-standard-button > .volt-catalog-buy-caption {
-        top: 3px;
-        left: 0;
+        top: 3px !important;
+        left: 0 !important;
     }
 
     .volt-catalog-window .volt-catalog-standard-button > :is(.volt-catalog-buy-caption, .volt-catalog-gift-caption) {
-        translate: 0 2px;
+        translate: 0 2px !important;
     }
 
     /* Front page: the voucher box is a white card. */
     .volt-catalog-window .volt-cfp-voucher::before {
         border: 1px solid var(--lg-hairline) !important;
         border-image: none !important;
-        border-radius: var(--lg-radius-card);
-        background: var(--lg-card);
+        border-radius: var(--lg-radius-card) !important;
+        background: var(--lg-card) !important;
     }
 
     .volt-catalog-window .volt-cfp-voucher-input {
         border-image: none !important;
-        border-radius: var(--lg-radius-full);
-        background: var(--lg-card);
-        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
     }
 
     .volt-catalog-window .volt-cfp-voucher-input input {
@@ -1427,7 +1646,7 @@ input[type='radio']:active {
         border-radius: var(--lg-radius-full) !important;
         background: var(--lg-card) !important;
         box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
-        transition: transform 120ms var(--lg-ease);
+        transition: transform 120ms var(--lg-ease) !important;
     }
 
     .volt-catalog-window .volt-cfp-voucher-button:hover {
@@ -1436,17 +1655,118 @@ input[type='radio']:active {
 
     .volt-catalog-window .volt-cfp-voucher-button:active {
         background: var(--lg-card-sunken) !important;
-        transform: scale(0.97);
+        transform: scale(0.97) !important;
     }
 
     .volt-catalog-window :is(.volt-cfp-item-image, .volt-cfp-item-region) {
-        border-radius: var(--lg-radius-card);
+        border-radius: var(--lg-radius-card) !important;
     }
 }
 
 /* The buy caption is a white text raster. On yellow it is drawn dark; the raster is small. */
 .volt-catalog-window .volt-catalog-standard-buy-button:not(:disabled, .pointer-events-none) .volt-catalog-buy-caption canvas {
     filter: brightness(0.15);
+}
+
+/* ------------------------------------------------------------------ */
+/* Inventory                                                           */
+/* ------------------------------------------------------------------ */
+
+:root {
+    --lg-chevron-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5 5 6.5l3-3' fill='none' stroke='%233b4150' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+@layer volt-theme-force {
+    .volt-inventory-window .volt-inventory-body {
+        border-radius: var(--lg-radius-card) !important;
+        background: var(--lg-card-soft) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
+    }
+
+    .volt-inventory-window .volt-inventory-tabs-shell::after {
+        display: none !important;
+    }
+
+    .volt-inventory-window .volt-inventory-filter-bar::before {
+        display: none !important;
+    }
+
+    .volt-inventory-window :is(.volt-inventory-filter-search, .volt-inventory-filter-choice)::before,
+    .volt-inventory-filter-menu::before {
+        border: 1px solid var(--lg-hairline-strong) !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) !important;
+    }
+
+    .volt-inventory-filter-menu::before {
+        border-color: var(--lg-hairline) !important;
+        border-radius: var(--lg-radius-sm) !important;
+        box-shadow: var(--lg-shadow-bar) !important;
+    }
+
+    .volt-inventory-window .volt-inventory-filter-input {
+        left: 7px !important;
+        border: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        outline: 0 !important;
+    }
+
+    .volt-inventory-window .volt-inventory-filter-select {
+        background: var(--lg-chevron-down) right 8px center / 10px 10px no-repeat transparent !important;
+        color: var(--lg-text) !important;
+        image-rendering: auto !important;
+    }
+
+    .volt-inventory-window .volt-inventory-filter-select:hover {
+        background-color: var(--lg-select-hover) !important;
+        border-radius: var(--lg-radius-full) !important;
+    }
+
+    .volt-inventory-filter-menu {
+        padding: 4px 6px !important;
+    }
+
+    .volt-inventory-filter-option {
+        border-radius: 6px !important;
+        background: transparent !important;
+    }
+
+    .volt-inventory-filter-option[aria-selected='true'] {
+        background: var(--lg-card-sunken) !important;
+    }
+
+    .volt-inventory-filter-option:is(.is-active, :hover) {
+        background: var(--lg-select-soft) !important;
+    }
+
+    /* Tiles: white with a hairline, the selected tile with a blue ring. */
+    .volt-inventory-thumb::before {
+        border: 1px solid var(--lg-hairline) !important;
+        border-radius: 9px !important;
+        background: var(--lg-card) !important;
+    }
+
+    .volt-inventory-thumb:hover::before {
+        background: var(--lg-select-hover) !important;
+    }
+
+    .volt-inventory-thumb.is-unseen::before {
+        border-color: var(--lg-select-edge) !important;
+        background: var(--lg-select-soft) !important;
+    }
+
+    .volt-inventory-thumb.is-selected::after {
+        inset: 1px !important;
+        border-radius: 9px !important;
+        background: none !important;
+        box-shadow: inset 0 0 0 2px var(--lg-select) !important;
+    }
+
+    .volt-inventory-window .volt-inventory-thumb > .bg-red-700 {
+        border-radius: 6px !important;
+    }
 }
 
 /* ------------------------------------------------------------------ */
