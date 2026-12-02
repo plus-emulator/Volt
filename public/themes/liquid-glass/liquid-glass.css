@@ -7137,9 +7137,12 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 /* Chat history: the side panel in the same light glass                */
 /* ------------------------------------------------------------------ */
 
+/* The panel keeps the gap to the toolbar group that the other panels keep; its lower corner is round like the handle. */
 .volt-chat-history-content {
+    bottom: 4px;
+    border-bottom-right-radius: 10px;
     background: var(--lg-glass-solid);
-    box-shadow: inset -1px 0 0 var(--lg-hairline);
+    box-shadow: inset -1px -1px 0 var(--lg-hairline);
 }
 
 /* The tray beside the panel was a dark strip; only the handle stands there now. */
@@ -7152,13 +7155,19 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     text-shadow: none;
 }
 
-/* The time stands on the line of the text beside it: the room name, or the first line of the chat bubble. */
+/* The time stands on the line of the text beside it: the room name, or the first line of the chat bubble in any
+   bubble style. */
 .volt-chat-history-row > .volt-chat-history-time {
     translate: 0 3px;
 }
 
+.volt-chat-history-chat-row {
+    align-items: baseline;
+}
+
 .volt-chat-history-chat-row > .volt-chat-history-time {
-    translate: 0 8px;
+    margin-top: 0;
+    translate: none;
 }
 
 /* The handle has the fill of the panel it opens. */
@@ -7168,8 +7177,13 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     box-shadow: var(--lg-edge), var(--lg-shadow-bar);
 }
 
+/* The arrow is the 7 px arrow of the room tools handle, centred on the middle line of the handle. */
 .volt-chat-history-handle::before {
-    border-color: rgba(28, 34, 52, 0.55);
+    top: calc(50% - 3.5px);
+    left: 8px;
+    width: 7px;
+    height: 7px;
+    border-color: var(--lg-text-muted);
 }
 
 .volt-chat-history-handle:hover {
