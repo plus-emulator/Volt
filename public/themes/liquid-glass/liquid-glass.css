@@ -7344,6 +7344,16 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 }
 
 /* ------------------------------------------------------------------ */
+/* Calendar                                                            */
+/* ------------------------------------------------------------------ */
+
+/* The calendar art fills the window; its lower corners follow the round frame like the upper ones. */
+.volt-campaign-calendar .volt-campaign-calendar-content {
+    border-radius: 0 0 var(--lg-radius-frame) var(--lg-radius-frame);
+    overflow: hidden;
+}
+
+/* ------------------------------------------------------------------ */
 /* Name change                                                         */
 /* ------------------------------------------------------------------ */
 
