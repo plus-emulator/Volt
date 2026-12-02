@@ -1,10 +1,10 @@
-import { ComponentType, FC, Suspense } from 'react';
+import { ComponentType, FC, Suspense, useEffect } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import type { PartId, PartProps } from '../../packages/plugin-sdk';
 import { localizeWithFallback } from '../api';
 import { NavigatorView } from '../components/navigator/NavigatorView';
 import { ToolbarView } from '../components/toolbar/ToolbarView';
-import { addThemeProblem, usePluginStatus } from '../plugins/pluginStatus';
+import { failThemePart, usePluginStatus } from '../plugins/pluginStatus';
 import { createVoltStore } from '../state/createVoltStore';
 
 /** The parts of the interface that a theme can replace. The ids are part of the contract. */
@@ -24,31 +24,46 @@ const PartNotice: FC<{ id: PartId }> = ({ id }) => (
     </div>
 );
 
+const PART_WAIT_MS = 3_000;
+
+/** Draws nothing while a theme part loads, so a part that loads fast never shows the Volt part first. A part that takes too long fails. */
+const PartWait: FC<{ id: PartId }> = ({ id }) => {
+    useEffect(() => {
+        const timer = window.setTimeout(() => {
+            console.error(`[theme] ${id}: the theme part is not drawn after ${PART_WAIT_MS / 1000} seconds, so Volt draws its own part`);
+            failThemePart(id, new Error(`the part was not drawn after ${PART_WAIT_MS / 1000} seconds`));
+        }, PART_WAIT_MS);
+
+        return () => window.clearTimeout(timer);
+    }, [id]);
+
+    return null;
+};
+
 type InterfacePartProps<Id extends PartId> = { id: Id } & PartProps[Id];
 
-/** Draws a part, or the part a theme put in its place. Each one has its own guard, so an error stays inside the part. */
+/** Draws a part, or the part a theme put in its place. Each one has its own guard, so an error stays inside the part. A failed theme part stays replaced by the Volt part. */
 export const InterfacePart = <Id extends PartId>({ id, ...props }: InterfacePartProps<Id>) => {
     const Replacement: ComponentType<any> = usePartReplacements((state) => state.parts[id]);
+    const hasFailed = usePluginStatus((state) => state.theme?.failedParts?.includes(id) ?? false);
     const VoltPart = VOLT_PARTS[id] as ComponentType<any>;
+    // The keys keep the guard of the Volt part apart from the guard of the theme part, so it does not take over a caught error.
     const voltPart = (
-        <ErrorBoundary fallback={<PartNotice id={id} />} onError={(error) => console.error(`[parts] ${id}: the Volt part failed to draw`, error)}>
+        <ErrorBoundary key="volt" fallback={<PartNotice id={id} />} onError={(error) => console.error(`[parts] ${id}: the Volt part failed to draw`, error)}>
             <VoltPart {...props} />
         </ErrorBoundary>
     );
 
-    if (!Replacement) return voltPart;
+    if (!Replacement || hasFailed) return voltPart;
 
     const onThemePartError = (error: Error) => {
         console.error(`[theme] ${id}: the theme part failed to draw, so Volt draws its own part`, error);
-
-        const theme = usePluginStatus.getState().theme;
-
-        if (theme) addThemeProblem(theme.id, id, error);
+        failThemePart(id, error);
     };
 
     return (
-        <ErrorBoundary fallback={voltPart} onError={onThemePartError}>
-            <Suspense fallback={null}>
+        <ErrorBoundary key="theme" fallback={null} onError={onThemePartError}>
+            <Suspense fallback={<PartWait id={id} />}>
                 <Replacement {...props} />
             </Suspense>
         </ErrorBoundary>

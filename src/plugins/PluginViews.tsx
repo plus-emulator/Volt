@@ -100,6 +100,19 @@ const noticeReason = (entry: PluginStatusEntry) => (NOTICE_TEXTS[entry.state] ? 
 const noticeText = (kind: string, id: string, reason: keyof typeof NOTICE_TEXTS) =>
     localizeWithFallback(`plugins.notice.${reason}`, `The ${kind} ${id} ${NOTICE_TEXTS[reason]}. Click to see the plugin status.`);
 
+/** The notices for one entry, each with the key that shows it only once: one for its state, and one for each failed theme part. */
+const noticesFor = (kind: string, entry: PluginStatusEntry) => {
+    const reason = noticeReason(entry);
+    const notices: [key: string, text: string][] = (entry.failedParts ?? []).map((partId) => [
+        `${kind}:${entry.id}:part:${partId}`,
+        localizeWithFallback('plugins.notice.part', `The ${kind} ${entry.id}: its part ${partId} failed, so Volt draws its own part. Click to see the plugin status.`)
+    ]);
+
+    if (reason) notices.unshift([`${kind}:${entry.id}:${reason}`, noticeText(kind, entry.id, reason)]);
+
+    return notices;
+};
+
 /** Tells staff when a plugin or the theme fails. The bubble opens the plugin status window. */
 const useStaffNotices = (isStaff: boolean) => {
     const { showSingleBubble } = useNotificationActions();
@@ -111,14 +124,11 @@ const useStaffNotices = (isStaff: boolean) => {
 
         const entries = [...Object.values(plugins).map((entry) => ['plugin', entry] as const), ...(theme ? [['theme', theme] as const] : [])];
 
-        for (const [kind, entry] of entries) {
-            const reason = noticeReason(entry);
-            const key = `${kind}:${entry.id}:${reason}`;
-
-            if (!reason || shown.current.has(key)) continue;
+        for (const [key, text] of entries.flatMap(([kind, entry]) => noticesFor(kind, entry))) {
+            if (shown.current.has(key)) continue;
 
             shown.current.add(key);
-            hotelReady.then(() => showSingleBubble(noticeText(kind, entry.id, reason), NotificationBubbleType.INFO, null, PLUGIN_STATUS_LINK));
+            hotelReady.then(() => showSingleBubble(text, NotificationBubbleType.INFO, null, PLUGIN_STATUS_LINK));
         }
     }, [isStaff, plugins, theme, showSingleBubble]);
 };

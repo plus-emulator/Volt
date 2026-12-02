@@ -7,8 +7,9 @@ import { createVoltStore } from '../state/createVoltStore';
  * stopped: it ran, and Volt stopped it after an error.
  * safe: the player started Volt without plugins.
  * waiting: it needs its server part, and the list of server plugins does not allow a start now. `server` says why.
+ * degraded: the theme runs, and Volt draws its own part in the place of a theme part that failed.
  */
-export type PluginState = 'loading' | 'running' | 'stopped' | 'off' | 'failed' | 'safe' | 'waiting';
+export type PluginState = 'loading' | 'running' | 'stopped' | 'off' | 'failed' | 'safe' | 'waiting' | 'degraded';
 
 /**
  * The link of a client part to its server part.
@@ -46,6 +47,8 @@ export interface PluginStatusEntry {
     server?: ServerLinkStatus;
     messagesIn?: number;
     messagesOut?: number;
+    /** Only for the theme: the ids of its parts that failed. Volt draws its own part there for the rest of the session. */
+    failedParts?: readonly string[];
     problems: readonly PluginProblem[];
 }
 
@@ -88,6 +91,15 @@ export const addPluginProblem = (id: string, kind: string, error: unknown, isErr
 export const addThemeProblem = (id: string, kind: string, error: unknown, isError = true) =>
     usePluginStatus.setState((state) => ({ theme: withProblem(state.theme?.id === id ? state.theme : newEntry(id), kind, error, isError) }));
 
+export const failThemePart = (partId: string, error: unknown) =>
+    usePluginStatus.setState((state) => {
+        const { theme } = state;
+
+        if (!theme || theme.failedParts?.includes(partId)) return state;
+
+        return { theme: { ...withProblem(theme, partId, error, true), state: 'degraded', failedParts: [...(theme.failedParts ?? []), partId] } };
+    });
+
 const STATE_TEXT: Record<PluginState, string> = {
     loading: 'loading',
     running: 'running',
@@ -95,7 +107,8 @@ const STATE_TEXT: Record<PluginState, string> = {
     off: 'off on this device',
     failed: 'failed to load',
     safe: 'off: started without plugins',
-    waiting: 'waits for its server part'
+    waiting: 'waits for its server part',
+    degraded: 'runs, but a part failed'
 };
 
 const LINK_TEXT: Record<ServerLink, string> = {
