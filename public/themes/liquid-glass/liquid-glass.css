@@ -7223,6 +7223,66 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 }
 
 /* ------------------------------------------------------------------ */
+/* Name change                                                         */
+/* ------------------------------------------------------------------ */
+
+@layer volt-theme-force {
+    .volt-change-username :is(.btn-success, .btn-primary, .btn-danger, .habbo-btn-secondary) {
+        border: 0 !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-full) !important;
+        font-family: var(--lg-font) !important;
+        font-size: 12px !important;
+        text-shadow: none !important;
+        image-rendering: auto !important;
+    }
+
+    .volt-change-username .btn-success {
+        background: var(--lg-accent) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-accent-edge), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+        color: var(--lg-text) !important;
+        font-weight: 700 !important;
+    }
+
+    .volt-change-username .btn-success:hover {
+        background: var(--lg-accent-hover) !important;
+    }
+
+    .volt-change-username .btn-success:active {
+        background: var(--lg-accent-pressed) !important;
+    }
+
+    .volt-change-username :is(.habbo-btn-secondary, .btn-primary) {
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
+        color: var(--lg-text) !important;
+    }
+
+    .volt-change-username :is(.habbo-btn-secondary, .btn-primary):hover {
+        background: #f7f8fa !important;
+    }
+
+    .volt-change-username :is(.habbo-btn-secondary, .btn-primary):active {
+        background: var(--lg-card-sunken) !important;
+    }
+
+    .volt-change-username .btn-danger {
+        background: var(--lg-danger) !important;
+        box-shadow: inset 0 0 0 1px rgba(120, 0, 0, 0.2) !important;
+        color: #ffffff !important;
+        font-weight: 700 !important;
+    }
+
+    .volt-change-username .btn-danger:hover {
+        background: var(--lg-danger-hover) !important;
+    }
+
+    .volt-change-username .btn-danger:active {
+        background: var(--lg-danger-pressed) !important;
+    }
+}
+
+/* ------------------------------------------------------------------ */
 /* Touch layout: the tabs of the full-screen catalogue and navigator    */
 /* keep their touch height and become pills like on desktop.            */
 /* ------------------------------------------------------------------ */
