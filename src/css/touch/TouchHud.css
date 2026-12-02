@@ -187,6 +187,15 @@ html[data-volt-layout='phone-portrait'] .volt-touch-toolbar__group .volt-touch-t
     filter: none;
 }
 
+.volt-touch-toolbar .volt-toolbar-me-popup .tbme-item > .tbme-plugin-icon {
+    position: absolute;
+    top: 0;
+    left: 14px;
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+}
+
 .volt-touch-toolbar .volt-toolbar-me-popup .tbme-item > span:not(.volt-icon):not([class^="icon-"]):not(.tb-unseen-count) {
     position: absolute;
     top: 45px;

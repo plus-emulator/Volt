@@ -6,6 +6,7 @@ import memenuBgImg from '../../assets/images/toolbar/air/memenu-bg.png';
 import memenuCircleImg from '../../assets/images/toolbar/air/memenu-circle.png';
 import { LayoutAvatarImageView } from '../../common';
 import { classNames } from '../../layout';
+import { PluginToolbarItem } from '../../plugins/pluginParts';
 import { ToolbarItemView } from './ToolbarItemView';
 import { ToolbarMeView } from './ToolbarMeView';
 import { ToolbarProgressionView } from './ToolbarProgressionView';
@@ -35,6 +36,7 @@ export interface ToolbarTouchViewProps {
     toggleBuildHeight: () => void;
     isMod: boolean;
     openTicketsCount: number;
+    pluginItems: readonly PluginToolbarItem[];
 }
 
 const POPUP_TRANSITION = { type: 'spring' as const, stiffness: 420, damping: 28 };
@@ -63,7 +65,8 @@ export const ToolbarTouchView: FC<ToolbarTouchViewProps> = (props) => {
         buildHeightAvailable,
         toggleBuildHeight,
         isMod,
-        openTicketsCount
+        openTicketsCount,
+        pluginItems
     } = props;
     const [isMeExpanded, setMeExpanded] = useState(false);
     const [isProgressionExpanded, setProgressionExpanded] = useState(false);
@@ -145,8 +148,24 @@ export const ToolbarTouchView: FC<ToolbarTouchViewProps> = (props) => {
                 localizeWithFallback('toolbar.icon.label.modtools', 'Moderator tools'),
                 () => CreateLinkEvent('mod-tools/show'),
                 openTicketsCount
-            )
+            ),
+        ...pluginItems.map((item) => (
+            <div
+                key={item.id}
+                className="tbme-item"
+                data-volt-plugin={item.pluginId}
+                onClick={() => {
+                    setMeExpanded(false);
+                    item.onClick();
+                }}
+            >
+                <img src={item.icon} alt="" className="tbme-plugin-icon" draggable={false} />
+                <span>{item.label}</span>
+                <ToolbarUnseenCountView count={item.badge} />
+            </div>
+        ))
     ];
+    const pluginBadgeCount = pluginItems.reduce((total, item) => total + item.badge, 0);
 
     const meSlot = (
         <div key="me" className="volt-touch-toolbar__slot volt-touch-toolbar__slot--me">
@@ -166,7 +185,7 @@ export const ToolbarTouchView: FC<ToolbarTouchViewProps> = (props) => {
                     <LayoutAvatarImageView airMeMenu={true} direction={3} figure={userFigure} />
                 </div>
                 <img src={memenuCircleImg} alt="" className="tb-memenu-circle" />
-                <ToolbarUnseenCountView count={forumsCount + (isInRoom ? progressionCount : 0)} />
+                <ToolbarUnseenCountView count={forumsCount + (isInRoom ? progressionCount : 0) + pluginBadgeCount} />
             </div>
         </div>
     );

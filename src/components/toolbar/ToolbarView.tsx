@@ -464,6 +464,7 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = props =>
                     toggleBuildHeight={toggleBuildHeight}
                     isMod={isMod}
                     openTicketsCount={openTicketsCount}
+                    pluginItems={pluginItems}
                 />
             )}
         </>
