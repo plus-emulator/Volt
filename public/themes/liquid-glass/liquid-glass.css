@@ -1468,7 +1468,15 @@ input[type='radio']:active {
     }
 }
 
+/* A six digit amount is wider than the number column of Volt. The purse grows 8 px to the left and the clip of the
+   numbers with it, so the first digit shows. */
+[data-volt-part='purse'] .volt-purse-button .volt-purse-button__clip {
+    left: -10px;
+}
+
 [data-volt-part='purse'] .volt-purse__chrome {
+    left: -8px;
+    width: 238px;
     border: 0;
     border-image: none;
     border-radius: 14px;
