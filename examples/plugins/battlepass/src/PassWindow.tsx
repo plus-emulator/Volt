@@ -2,7 +2,7 @@ import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from
 import { Button, LoadingSpinner, Text, Window } from 'volt-plugin-sdk';
 import type { PluginStore, VoltPluginApi } from 'volt-plugin-sdk';
 import { ClockIcon, PadlockIcon, TickIcon, TicketIcon } from './Icons';
-import { cardState, isCurrentSeason, lineFill, type PassState, type Price, rewardsOf, type Season, type Tier, tierForSale, tierProgress, timeLeft, type Track } from './pass';
+import { cardState, lineFill, type PassState, type Price, rewardsOf, type Season, type Tier, tierForSale, tierProgress, timeLeft, type Track } from './pass';
 import { PixelPicture, RewardItem } from './RewardItem';
 import { XpBar } from './XpBar';
 
@@ -251,11 +251,19 @@ const Tracks = ({ volt, season, state, waiting, claim, buyGoldPass }: { volt: Vo
         return Math.max(0, firstReady === -1 ? current - half : Math.max(Math.min(firstReady, current - half), current - visibleColumns + 1));
     });
 
+    // The first column in view follows the scrolling, so new column sizes keep the place of the player.
+    const shownColumn = useRef(firstColumn);
+
+    const onScroll = () => {
+        if (scroller.current) shownColumn.current = Math.round(scroller.current.scrollLeft / (column + GAP));
+        showArrows();
+    };
+
     useLayoutEffect(() => {
-        if (scroller.current) scroller.current.scrollLeft = firstColumn * (column + GAP);
+        if (scroller.current) scroller.current.scrollLeft = shownColumn.current * (column + GAP);
         showArrows();
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [column]);
+    }, [column, season.tiers.length]);
 
     // A window that is wider than its columns, as on a phone, makes the columns wider, so they fill it. A column keeps an
     // even width, so the pictures in it start on whole pixels, and the label column takes the pixels that are left.
@@ -314,7 +322,7 @@ const Tracks = ({ volt, season, state, waiting, claim, buyGoldPass }: { volt: Vo
                     <div>{volt.text('battlepass.track.free')}</div>
                 </div>
             </div>
-            <div className="battlepass-scroller" ref={scroller} onScroll={showArrows}>
+            <div className="battlepass-scroller" ref={scroller} onScroll={onScroll}>
                 <div className="battlepass-grid" style={{ '--battlepass-tiers': season.tiers.length } as CSSProperties}>
                     {season.tiers.map((tier) => (
                         <Card key={`gold-${tier.level}`} volt={volt} tier={tier} track="Gold" state={state} waiting={waiting} claim={claim} buyGoldPass={buyGoldPass} />
@@ -349,14 +357,15 @@ export const PassWindow = ({ volt, season: seasonStore, pass, busy, claim, buyGo
     const waiting = busy.use();
     const title = volt.text('battlepass.title');
 
-    if (!season || !state)
+    // Between the season and the state of a new season, the state still names the season before.
+    if (!season || !state || (season.id > 0 && state.seasonId !== season.id))
         return (
             <Window title={title} width={420}>
                 <LoadingSpinner />
             </Window>
         );
 
-    if (!isCurrentSeason(season, state))
+    if (season.id <= 0)
         return (
             <Window title={title} width={420}>
                 <Text>{volt.text('battlepass.no_season')}</Text>
@@ -367,7 +376,7 @@ export const PassWindow = ({ volt, season: seasonStore, pass, busy, claim, buyGo
         <Window title={title}>
             <div className="battlepass">
                 <Header volt={volt} season={season} state={state} isBusy={waiting !== null} buyGoldPass={buyGoldPass} buyLevel={buyLevel} />
-                <Tracks volt={volt} season={season} state={state} waiting={waiting} claim={claim} buyGoldPass={buyGoldPass} />
+                <Tracks key={season.id} volt={volt} season={season} state={state} waiting={waiting} claim={claim} buyGoldPass={buyGoldPass} />
             </div>
         </Window>
     );
