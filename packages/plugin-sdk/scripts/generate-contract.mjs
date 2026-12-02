@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import postcss from 'postcss';
 import ts from 'typescript';
 
-export const CONTRACT_VERSION = '1.0';
+export const CONTRACT_VERSION = '1.1';
 
 const sdkRoot = resolve(import.meta.dirname, '..');
 const voltRoot = resolve(sdkRoot, '../..');

@@ -1,5 +1,5 @@
 {
-    "version": "1.0",
+    "version": "1.1",
     "about": "CSS variables on the page root that hold an image.",
     "names": [
         "--habbo-skin-border-white",
