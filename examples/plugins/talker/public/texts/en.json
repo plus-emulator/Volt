@@ -1,0 +1,11 @@
+{
+    "talker.title": "Talker",
+    "talker.no_greeting": "No greeting from the server yet.",
+    "talker.greeting": "%text%, %name%. Mood: %mood%. Numbers: %numbers%.",
+    "talker.hello": "Say hello",
+    "talker.ask": "Ask 2 + 3",
+    "talker.fail_ask": "Ask a question that fails",
+    "talker.too_large": "Send 9 KB",
+    "talker.foreign": "Send a foreign name",
+    "talker.throw": "Throw an error"
+}

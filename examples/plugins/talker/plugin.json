@@ -1,0 +1,9 @@
+{
+    "id": "talker",
+    "name": "Talker",
+    "version": "1.0.0",
+    "authors": ["Volt"],
+    "api": "1.1",
+    "texts": { "en": "texts/en.json" },
+    "messages": 2
+}
