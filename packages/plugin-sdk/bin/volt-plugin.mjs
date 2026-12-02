@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The command of the SDK for authors of Volt plugins and themes.
-//   volt-plugin create plugin <id> [--dir <folder>] [--sdk <npm spec>]
-//   volt-plugin create theme <id> [--dir <folder>] [--sdk <npm spec>]
+//   volt-plugin create plugin <id> [--dir <folder>] [--sdk <npm spec or path to the packed SDK>]
+//   volt-plugin create theme <id> [--dir <folder>] [--sdk <npm spec or path to the packed SDK>]
 //   volt-plugin dev [--port <port>]
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -103,7 +103,9 @@ const create = args =>
     const kind = args.shift();
     const id = args.shift();
     const folder = resolve(option(args, '--dir', id ?? ''));
-    const sdk = option(args, '--sdk', `^${ sdkPackage.version }`);
+    const sdkOption = option(args, '--sdk', `^${ sdkPackage.version }`);
+    // A path to a packed SDK becomes an absolute file address, so npm finds it from the project folder.
+    const sdk = sdkOption.endsWith('.tgz') && existsSync(sdkOption.replace(/^file:/, '')) ? `file:${ resolve(sdkOption.replace(/^file:/, '')) }` : sdkOption;
 
     if(kind !== 'plugin' && kind !== 'theme') fail('use: volt-plugin create plugin <id>, or volt-plugin create theme <id>');
     if(!ID_PATTERN.test(id ?? '') || RESERVED_IDS.includes(id)) fail(`"${ id ?? '' }" is not a valid id: 3 to 24 lower-case letters and digits, the first one a letter, not "core" or "volt"`);
