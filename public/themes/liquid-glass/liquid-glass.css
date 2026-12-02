@@ -3896,6 +3896,21 @@ input[type='radio']:active {
     transform: scale(0.97);
 }
 
+/* 28 px like the other plain buttons of the theme; the caption stays at its place, so it is centred. */
+.air-quest-accept {
+    height: 28px;
+}
+
+/* The arrow is a small pointer of the campaign card, in the two fills and the edge of that card. Its tip ends at the
+   edge of the quest card. */
+.air-quest-arrow {
+    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='25' viewBox='0 0 15 25'%3E%3Cpath d='M0 5h1l7 7.5-7 7.5H0z' fill='%23fff'/%3E%3Cpath d='M0 12.5h8L1 20H0z' fill='%23f3f4f7'/%3E%3Cpath d='M1.5 5.5 8 12.5l-6.5 7' fill='none' stroke='%231c2234' stroke-opacity='.2'/%3E%3C/svg%3E");
+}
+
+.air-quest-entry[data-accepted='true'] .air-quest-arrow {
+    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='25' viewBox='0 0 15 25'%3E%3Cpath d='M0 5h1l7 7.5-7 7.5H0z' fill='%23fff6e0'/%3E%3Cpath d='M0 12.5h8L1 20H0z' fill='%23ffecc0'/%3E%3Cpath d='M1.5 5.5 8 12.5l-6.5 7' fill='none' stroke='%23be8c1e' stroke-opacity='.45'/%3E%3C/svg%3E");
+}
+
 /* The caption is drawn twice, in two bands around a seam of the old skin. One whole caption is enough. */
 .air-quest-button-seam,
 .air-quest-button-band + .air-quest-button-band {
