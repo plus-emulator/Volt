@@ -55,7 +55,23 @@ const barrels = {
     'volt/hooks': join(voltRoot, 'src/hooks/index.ts'),
     'volt/state': join(voltRoot, 'src/state/index.ts')
 };
-const program = ts.createProgram(Object.values(barrels), { ...options, noEmit: true });
+// The libraries that keep state. Volt shares its own copy, so a plugin build must not bundle another one.
+export const libraryModules = {
+    'pixi.js': 'pixi.js',
+    'framer-motion': 'framer-motion.js',
+    '@tanstack/react-query': 'react-query.js',
+    zustand: 'zustand.js',
+    'zustand/vanilla': 'zustand-vanilla.js'
+};
+const libraryTypes = Object.fromEntries(Object.keys(libraryModules).map(specifier =>
+{
+    const resolved = ts.resolveModuleName(specifier, join(voltRoot, 'src/index.tsx'), options, ts.sys).resolvedModule;
+
+    if(!resolved) throw new Error(`TypeScript cannot find the types of ${ specifier }`);
+
+    return [ specifier, resolved.resolvedFileName ];
+}));
+const program = ts.createProgram([ ...Object.values(barrels), ...Object.values(libraryTypes) ], { ...options, noEmit: true });
 const checker = program.getTypeChecker();
 
 const valueExports = file =>
@@ -94,4 +110,6 @@ const voltNames = voltKeys.map(key => valueExports(barrels[key]).filter(name =>
 }));
 writeFileSync(join(outDir, 'volt.js'), standin(voltKeys, voltNames, false));
 
-console.log(`Wrote ${ Object.keys(reactModules).length + 2 } stand-ins to ${ outDir }: ${ rendererNames.length } Renderer names, ${ taken.size } Volt names`);
+for(const [ specifier, file ] of Object.entries(libraryModules)) writeFileSync(join(outDir, file), standin([ specifier ], [ valueExports(libraryTypes[specifier]) ], false));
+
+console.log(`Wrote ${ Object.keys(reactModules).length + Object.keys(libraryModules).length + 2 } stand-ins to ${ outDir }: ${ rendererNames.length } Renderer names, ${ taken.size } Volt names`);

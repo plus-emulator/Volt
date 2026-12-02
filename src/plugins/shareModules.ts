@@ -17,18 +17,35 @@ const frozenCopy = (module: object) => {
     return Object.freeze(copy);
 };
 
+/**
+ * The libraries that keep state of their own: the drawing library of the Renderer, the animation library, the query library and the store library.
+ * A second copy in a theme or plugin would not see the state of Volt, so they get the copy of Volt.
+ */
+const loadSharedLibraries = async () => {
+    const [pixi, motion, query, store, storeVanilla] = await Promise.all([
+        import('volt-open-access:pixi.js'),
+        import('volt-open-access:framer-motion'),
+        import('volt-open-access:@tanstack/react-query'),
+        import('volt-open-access:zustand'),
+        import('volt-open-access:zustand/vanilla')
+    ]);
+
+    return { 'pixi.js': pixi, 'framer-motion': motion, '@tanstack/react-query': query, zustand: store, 'zustand/vanilla': storeVanilla };
+};
+
 let shared: Promise<void> | undefined;
 
 /** Puts Volt's React, the Renderer and Volt's shared code in one frozen global before any plugin file runs. The theme and the plugins share one call. */
 export const shareModules = (publicParts: Record<string, unknown>) => (shared ??= defineSharedModules(publicParts));
 
 const defineSharedModules = async (publicParts: Record<string, unknown>) => {
-    const [renderer, api, common, hooks, state] = await Promise.all([
+    const [renderer, api, common, hooks, state, libraries] = await Promise.all([
         import('volt-open-access:@volt/renderer'),
         import('volt-open-access:./api'),
         import('volt-open-access:./common'),
         import('volt-open-access:./hooks'),
-        import('volt-open-access:./state')
+        import('volt-open-access:./state'),
+        loadSharedLibraries()
     ]);
 
     Object.defineProperty(globalThis, SHARED_MODULES_GLOBAL, {
@@ -44,6 +61,7 @@ const defineSharedModules = async (publicParts: Record<string, unknown>) => {
             'volt/common': frozenCopy(common),
             'volt/hooks': frozenCopy(hooks),
             'volt/state': frozenCopy(state),
+            ...Object.fromEntries(Object.entries(libraries).map(([specifier, module]) => [specifier, frozenCopy(module)])),
             'volt-plugin-sdk': frozenCopy(publicParts)
         })
     });

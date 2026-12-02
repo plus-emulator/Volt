@@ -13,7 +13,12 @@ const STANDIN_FILES = {
     'react/jsx-dev-runtime': 'react-jsx-dev-runtime.js',
     'react/compiler-runtime': 'react-compiler-runtime.js',
     'react-dom': 'react-dom.js',
-    'react-dom/client': 'react-dom-client.js'
+    'react-dom/client': 'react-dom-client.js',
+    'pixi.js': 'pixi.js',
+    'framer-motion': 'framer-motion.js',
+    '@tanstack/react-query': 'react-query.js',
+    zustand: 'zustand.js',
+    'zustand/vanilla': 'zustand-vanilla.js'
 };
 
 const voltRoot = join(import.meta.dirname, '../..');
