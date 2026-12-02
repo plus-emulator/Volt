@@ -111,8 +111,34 @@
 }
 
 .battlepass-level__caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
     color: var(--bp-muted);
     white-space: nowrap;
+}
+
+.battlepass-level__xp {
+    color: var(--bp-text);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.battlepass-xp {
+    position: relative;
+    height: 10px;
+    border: 1px solid var(--bp-edge);
+    border-radius: 5px;
+    background: var(--bp-panel);
+    overflow: hidden;
+}
+
+.battlepass-xp__fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    background: var(--bp-free);
 }
 
 .battlepass-action {
@@ -546,6 +572,11 @@
 .battlepass-purse__bar {
     flex: 1;
     min-width: 60px;
+}
+
+.battlepass-purse .battlepass-xp {
+    border-color: color-mix(in srgb, var(--volt-card-title, #ffffff) 35%, transparent);
+    background: color-mix(in srgb, var(--volt-card-title, #ffffff) 12%, transparent);
 }
 
 /* A short screen, such as a phone on its side, gets lower cards, so the whole window fits. */

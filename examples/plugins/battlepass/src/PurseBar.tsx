@@ -1,6 +1,6 @@
-import { ProgressBar } from 'volt-plugin-sdk';
 import type { PluginStore, VoltPluginApi } from 'volt-plugin-sdk';
 import { isCurrentSeason, type PassState, type Season, tierProgress } from './pass';
+import { XpBar } from './XpBar';
 
 /** The small bar under the purse: the level and the progress to the next tier. A click opens the window. */
 export const PurseBar = ({ volt, season: seasonStore, pass }: { volt: VoltPluginApi; season: PluginStore<Season | null>; pass: PluginStore<PassState | null> }) => {
@@ -16,7 +16,7 @@ export const PurseBar = ({ volt, season: seasonStore, pass }: { volt: VoltPlugin
             <img src={volt.asset('img/star.png')} alt="" />
             <div className="battlepass-purse__level">{volt.text('battlepass.purse', { level: state.level })}</div>
             <div className="battlepass-purse__bar">
-                <ProgressBar value={progress.value} max={progress.max} />
+                <XpBar value={progress.value} max={progress.max} />
             </div>
         </button>
     );

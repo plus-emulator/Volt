@@ -1,9 +1,10 @@
 import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Button, CurrencyIcon, LoadingSpinner, ProgressBar, Text, Window } from 'volt-plugin-sdk';
+import { Button, CurrencyIcon, LoadingSpinner, Text, Window } from 'volt-plugin-sdk';
 import type { PluginStore, VoltPluginApi } from 'volt-plugin-sdk';
 import { ClockIcon, PadlockIcon, TickIcon, TicketIcon } from './Icons';
 import { cardState, isCurrentSeason, lineFill, type PassState, type Price, rewardsOf, type Season, type Tier, tierProgress, timeLeft, type Track } from './pass';
 import { RewardItem } from './RewardItem';
+import { XpBar } from './XpBar';
 
 interface PassWindowProps {
     volt: VoltPluginApi;
@@ -84,13 +85,12 @@ const Header = ({ volt, season, state, isBusy, buyGoldPass, buyLevel }: { volt: 
                 </div>
                 <div className="battlepass-level__bar">
                     <div className="battlepass-level__caption">
-                        {progress.next ? volt.text('battlepass.next_tier', { level: progress.next.level }) : volt.text('battlepass.last_tier')}
+                        <div>{progress.next ? volt.text('battlepass.next_tier', { level: progress.next.level }) : volt.text('battlepass.last_tier')}</div>
+                        <div className="battlepass-level__xp">
+                            {progress.next ? volt.text('battlepass.progress', { xp: progress.value, next: progress.max }) : volt.text('battlepass.max_level', { xp: state.xp })}
+                        </div>
                     </div>
-                    <ProgressBar
-                        value={progress.value}
-                        max={progress.max}
-                        text={progress.next ? volt.text('battlepass.progress', { xp: progress.value, next: progress.max }) : volt.text('battlepass.max_level', { xp: state.xp })}
-                    />
+                    <XpBar value={progress.value} max={progress.max} />
                 </div>
             </div>
             {season.level.amount > 0 && progress.next && (
