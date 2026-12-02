@@ -30,6 +30,8 @@ export interface ReadyPart {
     id: string;
     version: string;
     messages: number;
+    /** The start counter of the server plugin that this part was started for. The emulator ignores a signal for another start. */
+    start: number;
 }
 
 /** Gets the messages of one plugin: its own names, and answers to its questions. */
@@ -114,7 +116,7 @@ const flushReady = () => {
     const parts: ReadyPart[] = [];
 
     for (const entry of readyQueue.values()) {
-        const next = [...parts, { id: entry.part.id, version: entry.part.version, messages: entry.part.messages }];
+        const next = [...parts, { id: entry.part.id, version: entry.part.version, messages: entry.part.messages, start: entry.part.start }];
 
         if (entries.length && (next.length > PARTS_PER_READY_SIGNAL || encoder.encode(JSON.stringify({ parts: next })).byteLength > LARGEST_SIGNAL_BYTES)) break;
 
@@ -191,7 +193,9 @@ const takeList = (body: Record<string, unknown>) => {
     isLoginAgain = false;
 
     for (const part of readySent.values()) {
-        if (list.get(part.id)?.messages === part.messages && !readyQueue.has(part.id)) queueReady(part, () => {});
+        const server = list.get(part.id);
+
+        if (server?.messages === part.messages && server.start === part.start && !readyQueue.has(part.id)) queueReady(part, () => {});
     }
 };
 

@@ -163,7 +163,8 @@ const entrySize = (url: string) => {
     return timing?.decodedBodySize || undefined;
 };
 
-const createRun = ({ manifest, baseUrl, version, texts, messages }: LoadedPlugin) => createPluginInstance(manifest.id, baseUrl, version, texts, messages);
+const createRun = ({ manifest, baseUrl, version, texts, messages }: LoadedPlugin, serverStart?: number) =>
+    createPluginInstance(manifest.id, baseUrl, version, texts, messages, serverStart);
 
 const setServerLink = (id: string, link: ServerLink, messages: number, serverMessages?: number) =>
     setPluginStatus(id, { server: { link, messages, serverMessages } });
@@ -172,11 +173,11 @@ const setServerLink = (id: string, link: ServerLink, messages: number, serverMes
 const signalWhenActive = (plugin: PluginInstance, activation: Promise<unknown>) =>
     activation.then(
         () => {
-            const { id, version, messages } = plugin;
+            const { id, version, messages, serverStart: start } = plugin;
 
-            if (plugin.stopped || messages === undefined) return;
+            if (plugin.stopped || messages === undefined || start === undefined) return;
 
-            plugin.cleanups.push(signalReady({ id, version, messages }, () => plugin.stopped || setServerLink(id, 'ready', messages)));
+            plugin.cleanups.push(signalReady({ id, version, messages, start }, () => plugin.stopped || setServerLink(id, 'ready', messages)));
         },
         () => {}
     );
@@ -276,7 +277,7 @@ const followServer = (part: LinkedPart, freezeCheck: FreezeCheck) => {
 
     stopRun(part, 'the server plugin started again');
 
-    const run = createRun(part.loaded);
+    const run = createRun(part.loaded, server.start);
 
     part.start = server.start;
     part.run = run;

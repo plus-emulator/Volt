@@ -14,6 +14,8 @@ export interface PluginInstance {
     readonly texts: Readonly<Record<string, string>>;
     /** The `messages` number of `plugin.json`. Only a plugin with a server part has one. */
     readonly messages?: number;
+    /** The start counter of the server plugin that this start belongs to. */
+    readonly serverStart?: number;
     /** Undo steps for everything the plugin added, run in reverse order when it stops. */
     readonly cleanups: (() => void)[];
     stopped: boolean;
@@ -121,9 +123,10 @@ export const createPluginInstance = (
     baseUrl: string,
     version: string,
     texts: Readonly<Record<string, string>>,
-    messages: number | undefined
+    messages: number | undefined,
+    serverStart?: number
 ): PluginInstance => {
-    const plugin: PluginInstance = { id, run: ++lastRun, baseUrl, version, texts, messages, cleanups: [], stopped: false, errors: 0 };
+    const plugin: PluginInstance = { id, run: ++lastRun, baseUrl, version, texts, messages, serverStart, cleanups: [], stopped: false, errors: 0 };
 
     listenForPageErrors();
     plugins.set(id, plugin);
