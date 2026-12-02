@@ -9771,11 +9771,48 @@ html[data-volt-touch='on'] .volt-avatar-editor .volt-avatar-editor-main {
     background: var(--lg-card);
 }
 
+html[data-volt-touch='on'] .volt-avatar-editor .volt-avatar-editor-preview-shell {
+    border-bottom-color: var(--lg-hairline);
+}
+
+/* The touch editor places the save button in its layout; the desktop offset would push it off the screen. */
+html[data-volt-touch='on'] .volt-avatar-editor .volt-avatar-editor-save {
+    top: auto;
+}
+
 /* In phone portrait and on tablets the tab pills would hang over the top edge of the white card, so the band above
    it is taller. */
 html:is([data-volt-layout='phone-portrait'], [data-volt-device='tablet']) .volt-avatar-editor .volt-avatar-editor-nameplate {
     height: 101px;
     min-height: 101px;
+}
+
+/* On phones the wardrobe covers the editor body, so it has the white fill of the body card and starts where the card
+   starts. */
+html[data-volt-device='phone'] .volt-avatar-editor .volt-avatar-editor-wardrobe {
+    border-top-color: var(--lg-hairline);
+    background: var(--lg-card);
+    box-shadow: none;
+}
+
+html[data-volt-layout='phone-portrait'] .volt-avatar-editor .volt-avatar-editor-wardrobe {
+    top: 101px;
+}
+
+/* In phone portrait all eight tabs fit the 364 px row: 43 px tabs hold the 41 px icons. Volt places each icon for a
+   52 px tab, so the icons move 5 px left to stay in the middle. */
+@layer volt-theme-force {
+    html[data-volt-layout='phone-portrait'] .volt-avatar-editor .avatar-editor-tabs .volt-avatar-editor-main-tab {
+        padding: 0 !important;
+    }
+}
+
+html[data-volt-layout='phone-portrait'] .volt-avatar-editor .avatar-editor-tabs .volt-avatar-editor-main-tab {
+    width: 43px;
+}
+
+html[data-volt-layout='phone-portrait'] .volt-avatar-editor .avatar-editor-tabs .volt-avatar-editor-main-tab-icon {
+    translate: -5px 0;
 }
 
 html[data-volt-touch='on'] .volt-avatar-editor .avatar-editor-palette-color {
