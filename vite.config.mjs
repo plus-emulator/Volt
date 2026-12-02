@@ -1,7 +1,7 @@
 import react from '@vitejs/plugin-react';
 import { existsSync, readFileSync } from 'fs';
 import { resolve } from 'path';
-import { defineConfig } from 'vite';
+import { defineConfig, parseAst } from 'vite';
 import sirv from 'sirv';
 import stripJsonComments from 'strip-json-comments';
 import { isValidJsonMode } from './scripts/json-mode.mjs';
@@ -158,30 +158,68 @@ const OPEN_ACCESS_PREFIX = 'volt-open-access:';
 
 const voltOpenAccess = () =>
 {
-    const reexportPattern = /^export\s+(\*|\{[^}]*\})\s+from\s+['"]([^'"]+)['"];?\s*$/gm;
-    const localExportPattern = /^export\s+(?!\*|\{|type\s)/m;
+    const nameOf = node => node.type === 'Identifier' ? node.name : JSON.stringify(node.value);
+    const isTypeOnly = node => node.exportKind === 'type' || node.importKind === 'type';
+    const isExport = node => /^(TS)?Export|^TSNamespaceExport/.test(node.type);
+    const isReexport = node => node.type === 'ExportAllDeclaration' || (node.type === 'ExportNamedDeclaration' && node.source);
+    // A barrel exports only re-exports and types. Any other file is a leaf and is exported whole.
+    // Volt itself imports each barrel, so its other statements run without this module.
+    const isBarrel = body => body.every(node => !isExport(node) || isTypeOnly(node) || isReexport(node));
 
-    const flatten = async (context, file, lines, seen) =>
+    const flatten = async (context, file, out, seen) =>
     {
         if(seen.has(file)) return;
         seen.add(file);
 
         const code = readFileSync(file, 'utf8').replace(/^\uFEFF/, '');
-        const reexports = [ ...code.matchAll(reexportPattern) ];
+        const lang = /\.([jt]sx?)$/.exec(file)?.[1] ?? 'js';
+        let body;
 
-        if(!reexports.length || localExportPattern.test(code))
+        try
         {
-            lines.push(`export * from ${ JSON.stringify(file) };`);
+            body = parseAst(code, { lang }).body;
+        }
+        catch(error)
+        {
+            throw new Error(`[volt-open-access] cannot parse ${ file }: ${ error.message }`);
+        }
+
+        if(!isBarrel(body))
+        {
+            out.lines.push(`export * from ${ JSON.stringify(file) };`);
             return;
         }
 
-        for(const [ , names, specifier ] of reexports)
+        for(const node of body.filter(node => isReexport(node) && !isTypeOnly(node)))
         {
-            const resolved = await context.resolve(specifier, file);
+            const resolved = await context.resolve(node.source.value, file);
 
-            if(!resolved) throw new Error(`[volt-open-access] cannot resolve ${ specifier } from ${ file }`);
-            if(names === '*') await flatten(context, resolved.id, lines, seen);
-            else lines.push(`export ${ names } from ${ JSON.stringify(resolved.id) };`);
+            if(!resolved) throw new Error(`[volt-open-access] cannot resolve ${ node.source.value } from ${ file }`);
+
+            if(node.type === 'ExportAllDeclaration' && !node.exported)
+            {
+                await flatten(context, resolved.id, out, seen);
+                continue;
+            }
+
+            const names = node.exported
+                ? [ [ '*', nameOf(node.exported) ] ]
+                : node.specifiers.filter(specifier => !isTypeOnly(specifier)).map(specifier => [ nameOf(specifier.local), nameOf(specifier.exported) ]);
+            const fresh = names.filter(([ local, exported ]) =>
+            {
+                const origin = `${ resolved.id }#${ local }`;
+                const known = out.names.get(exported);
+
+                if(known && known !== origin) throw new Error(`[volt-open-access] ${ exported } is exported twice, from ${ known } and from ${ origin }`);
+                out.names.set(exported, origin);
+
+                return !known;
+            });
+            const source = JSON.stringify(resolved.id);
+
+            if(!fresh.length) continue;
+            if(node.exported) out.lines.push(`export * as ${ fresh[0][1] } from ${ source };`);
+            else out.lines.push(`export { ${ fresh.map(([ local, exported ]) => local === exported ? local : `${ local } as ${ exported }`).join(', ') } } from ${ source };`);
         }
     };
 
@@ -196,11 +234,11 @@ const voltOpenAccess = () =>
             if(!id.startsWith(`\0${ OPEN_ACCESS_PREFIX }`)) return;
 
             const barrel = await this.resolve(id.slice(OPEN_ACCESS_PREFIX.length + 1), resolve(import.meta.dirname, 'src/index.tsx'));
-            const lines = [];
+            const out = { lines: [], names: new Map() };
 
-            await flatten(this, barrel.id, lines, new Set());
+            await flatten(this, barrel.id, out, new Set());
 
-            return lines.join('\n');
+            return out.lines.join('\n');
         }
     };
 };
