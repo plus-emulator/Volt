@@ -2230,11 +2230,6 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
         box-shadow: none !important;
     }
 
-    /* The same corner as the windows with a narrow frame: the band around the body is 3 px here too. */
-    [data-volt-part='window'].volt-navigator-air {
-        border-radius: var(--lg-radius-frame) !important;
-    }
-
     .volt-room-creator-air__button {
         border: 0 !important;
         border-image: none !important;
@@ -3505,10 +3500,6 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
 }
 
 @layer volt-theme-force {
-    [data-volt-part='window'].habbo-friend-list {
-        border-radius: var(--lg-radius-frame) !important;
-    }
-
     .hfl-category:hover,
     .hfl-request-strip:hover,
     .hfl-search-strip:hover {
@@ -3745,13 +3736,6 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
 /* ------------------------------------------------------------------ */
 /* Messenger: white pills, light rounded notices and field             */
 /* ------------------------------------------------------------------ */
-
-@layer volt-theme-force {
-    /* The same corner as the friends list and the other windows with a narrow frame. */
-    [data-volt-part='window'].messenger-window {
-        border-radius: var(--lg-radius-frame) !important;
-    }
-}
 
 .messenger-window::before,
 .messenger-window .messenger-native-border svg,
