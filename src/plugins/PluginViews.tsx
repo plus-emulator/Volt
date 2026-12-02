@@ -8,7 +8,7 @@ import { useHasPermission, useNotificationActions } from '../hooks';
 import { hotelReady, markHotelReady, PLUGIN_STATUS_LINK, PluginDialog, PluginWindow, setPluginWindowOpen, sortToolbarItems, usePluginParts } from './pluginParts';
 import { getPlugin, reportPluginError } from './pluginRuntime';
 import { PluginStatusView } from './PluginStatusView';
-import { PluginStatusEntry, usePluginStatus } from './pluginStatus';
+import { PluginStatusEntry, ServerLink, usePluginStatus } from './pluginStatus';
 import { PluginScopeContext, publicParts } from './publicParts';
 
 const { Window, Text, LoadingSpinner } = publicParts;
@@ -86,14 +86,19 @@ const PluginDialogView: FC<{ dialog: PluginDialog }> = ({ dialog }) => {
     );
 };
 
-const NOTICE_TEXTS: Partial<Record<PluginStatusEntry['state'], string>> = {
+const NOTICE_TEXTS: Partial<Record<PluginStatusEntry['state'] | ServerLink, string>> = {
     stopped: 'stopped after an error',
     failed: 'did not load',
-    off: 'is off on this device'
+    off: 'is off on this device',
+    'no-list': 'is off: no list of server plugins came from the emulator',
+    mismatch: 'is off: its server part has another messages number'
 };
 
-const noticeText = (kind: string, entry: PluginStatusEntry) =>
-    localizeWithFallback(`plugins.notice.${entry.state}`, `The ${kind} ${entry.id} ${NOTICE_TEXTS[entry.state]}. Click to see the plugin status.`);
+/** A failed start, or a server part that keeps a client part off. */
+const noticeReason = (entry: PluginStatusEntry) => (NOTICE_TEXTS[entry.state] ? entry.state : entry.server && NOTICE_TEXTS[entry.server.link] ? entry.server.link : null);
+
+const noticeText = (kind: string, id: string, reason: keyof typeof NOTICE_TEXTS) =>
+    localizeWithFallback(`plugins.notice.${reason}`, `The ${kind} ${id} ${NOTICE_TEXTS[reason]}. Click to see the plugin status.`);
 
 /** Tells staff when a plugin or the theme fails. The bubble opens the plugin status window. */
 const useStaffNotices = (isStaff: boolean) => {
@@ -107,12 +112,13 @@ const useStaffNotices = (isStaff: boolean) => {
         const entries = [...Object.values(plugins).map((entry) => ['plugin', entry] as const), ...(theme ? [['theme', theme] as const] : [])];
 
         for (const [kind, entry] of entries) {
-            const key = `${kind}:${entry.id}:${entry.state}`;
+            const reason = noticeReason(entry);
+            const key = `${kind}:${entry.id}:${reason}`;
 
-            if (!NOTICE_TEXTS[entry.state] || shown.current.has(key)) continue;
+            if (!reason || shown.current.has(key)) continue;
 
             shown.current.add(key);
-            hotelReady.then(() => showSingleBubble(noticeText(kind, entry), NotificationBubbleType.INFO, null, PLUGIN_STATUS_LINK));
+            hotelReady.then(() => showSingleBubble(noticeText(kind, entry.id, reason), NotificationBubbleType.INFO, null, PLUGIN_STATUS_LINK));
         }
     }, [isStaff, plugins, theme, showSingleBubble]);
 };

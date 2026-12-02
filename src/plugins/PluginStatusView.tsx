@@ -2,9 +2,10 @@ import { FC, useState } from 'react';
 import { localizeWithFallback } from '../api';
 import { Button, ClassicScrollAreaView, Text, VoltCardContentView, VoltCardHeaderView, VoltCardView } from '../common';
 import { isSafeMode } from './loading';
-import { describeState, formatStatusReport, PluginStatusEntry, usePluginStatus } from './pluginStatus';
+import { describeServerLink, describeState, formatStatusReport, PluginStatusEntry, usePluginStatus } from './pluginStatus';
 
-const STATE_VARIANTS = { running: 'success', loading: 'gray', safe: 'gray' } as const;
+const STATE_VARIANTS = { running: 'success', loading: 'gray', safe: 'gray', waiting: 'gray' } as const;
+const LINK_VARIANTS = { ready: 'success', 'no-list': 'danger', mismatch: 'danger' } as const;
 
 const copyText = async (text: string) => {
     try {
@@ -36,6 +37,11 @@ const EntryView: FC<{ kind: string; entry: PluginStatusEntry }> = ({ kind, entry
         {(entry.loadMs !== undefined || !!entry.sizeBytes) && (
             <Text small variant="gray">
                 {[entry.loadMs !== undefined && `${Math.round(entry.loadMs)} ms`, !!entry.sizeBytes && `${(entry.sizeBytes / 1024).toFixed(1)} KB`].filter(Boolean).join(', ')}
+            </Text>
+        )}
+        {entry.server && (
+            <Text small variant={LINK_VARIANTS[entry.server.link as keyof typeof LINK_VARIANTS] ?? 'gray'}>
+                {`${describeServerLink(entry.server)}, ${entry.messagesIn ?? 0} messages in, ${entry.messagesOut ?? 0} out`}
             </Text>
         )}
         {entry.problems.map((problem) => (
