@@ -34,9 +34,12 @@
     --lg-select-soft: #e4f4fb;
     --lg-select-hover: #f0f8fc;
     --lg-select-ring: 0 0 0 2px var(--lg-select);
+    /* Tab pills are opaque, so all tabs of a row have the same shade whatever lies behind the window. */
+    --lg-tab: #e7e8ed;
+    --lg-tab-hover: #fbfbfd;
 
     /* Glass with blur behind it, and the solid fill that stands in for it. */
-    --lg-glass: rgba(246, 247, 251, 0.84);
+    --lg-glass: rgba(246, 247, 251, 0.92);
     /* Opaque: a nearly solid fill shows sharp ghosts of what lies behind it. */
     --lg-glass-solid: #f4f5f9;
     --lg-window-fill: var(--lg-glass-solid);
@@ -309,14 +312,14 @@ html[data-lg-blur='off'] {
         min-width: 0 !important;
         padding: 0 12px 1px !important;
         border-radius: var(--lg-radius-full) !important;
-        background: rgba(28, 34, 52, 0.06) !important;
+        background: var(--lg-tab) !important;
         background-image: none !important;
         color: var(--lg-text-muted) !important;
         line-height: 25px !important;
     }
 
     [data-volt-part='tab']:hover {
-        background: rgba(255, 255, 255, 0.6) !important;
+        background: var(--lg-tab-hover) !important;
         color: var(--lg-text-soft) !important;
     }
 
@@ -1593,7 +1596,7 @@ input[type='radio']:active {
     .volt-navigator-air__tab {
         min-height: 26px !important;
         max-height: 26px !important;
-        margin: 2px 1px 0 !important;
+        margin: 0 1px !important;
     }
 
     .volt-navigator-air__help {
@@ -1632,11 +1635,11 @@ input[type='radio']:active {
     }
 
     .volt-navigator-air__room-bubble::before {
-        left: -5px !important;
+        left: 3px !important;
     }
 
-    .volt-navigator-air__room-popover-thumbnail {
-        border-color: var(--lg-hairline-strong) !important;
+    .volt-navigator-air__room-popover-thumbnail,
+    .volt-navigator-air__tile-thumb {
         border-radius: 8px !important;
     }
 
@@ -1661,6 +1664,11 @@ input[type='radio']:active {
 
     .volt-room-creator-air__button:active {
         background: var(--lg-card-sunken) !important;
+    }
+
+    .volt-room-creator-air__button--create {
+        background: var(--lg-accent) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-accent-edge) !important;
     }
 
     .volt-room-creator-air__button--create:hover {
@@ -1699,7 +1707,7 @@ input[type='radio']:active {
 }
 
 .volt-navigator-air__skin::after {
-    inset: 32px -6px -5px;
+    inset: 34px -6px -5px;
     border-radius: 0 0 calc(var(--lg-radius-frame) - 4px) calc(var(--lg-radius-frame) - 4px);
     background: var(--lg-card-soft);
     box-shadow: inset 0 1px 0 var(--lg-hairline);
@@ -1721,6 +1729,10 @@ input[type='radio']:active {
 
 .volt-navigator-air__tab-label {
     top: 5px;
+}
+
+.volt-navigator-air__quick-toggle img {
+    translate: 0 1px;
 }
 
 .volt-navigator-air__tab.is-active .volt-navigator-air__tab-label {
@@ -1773,8 +1785,11 @@ input[type='radio']:active {
     background: none;
 }
 
-/* Rooms: rounded rows and tiles. */
+/* Rooms: rounded rows and tiles. A row keeps the same 4 px gap to both sides of its card. */
 .volt-navigator-air__row {
+    width: 380px;
+    min-width: 380px;
+    max-width: 380px;
     clip-path: inset(0 round 6px);
 }
 
@@ -1809,26 +1824,43 @@ input[type='radio']:active {
     transform: scale(0.98);
 }
 
-/* Room info bubble of the navigator. */
+/* Room info bubble of the navigator. As in Volt, the body starts 7 px in, so the pointer has room and does
+   not cover the info button it points at. */
 .volt-navigator-air__room-bubble {
-    border-radius: 16px;
-    background: var(--lg-top-light), var(--lg-glass-solid);
-    box-shadow: var(--lg-edge), var(--lg-shadow-window);
     color: var(--lg-text);
 }
 
-.volt-navigator-air__room-bubble-skin,
+.volt-navigator-air__room-bubble-skin {
+    left: 7px;
+    border-radius: 16px;
+    background: var(--lg-top-light), var(--lg-glass-solid);
+    box-shadow: var(--lg-edge), var(--lg-shadow-window);
+}
+
+.volt-navigator-air__room-bubble-skin svg,
 .volt-navigator-air__room-popover-header-skin {
     display: none;
 }
 
 .volt-navigator-air__room-bubble::before {
-    width: 12px;
-    height: 12px;
-    margin-top: -6px;
+    width: 10px;
+    height: 10px;
+    margin-top: -5px;
     background: var(--lg-glass-solid);
-    box-shadow: -1px 1px 0 rgba(28, 34, 52, 0.12);
+    box-shadow: -1px 1px 0 rgba(28, 34, 52, 0.16);
     transform: rotate(45deg);
+}
+
+/* The black thumbnail border is an important utility of Volt. It is clipped away and a hairline is drawn inside. */
+.volt-navigator-air__room-popover-thumbnail,
+.volt-navigator-air__tile-thumb {
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    clip-path: inset(1px round 7px);
+}
+
+/* The room name sits on the same middle line as the info button beside it. */
+.volt-navigator-air__tile-name > span {
+    translate: 0 3px;
 }
 
 .volt-navigator-air__room-popover-header {
@@ -1847,7 +1879,12 @@ input[type='radio']:active {
 }
 
 .volt-room-creator-air .volt-room-creator-air__input {
+    padding: 0 11px;
     outline-offset: 0;
+}
+
+.volt-room-creator-air .volt-room-creator-air__input--multiline {
+    padding: 4px 11px;
 }
 
 .volt-room-creator-air__button {
@@ -1859,9 +1896,9 @@ input[type='radio']:active {
     transform: scale(0.97);
 }
 
-.volt-room-creator-air__button--create {
-    background: var(--lg-accent);
-    box-shadow: inset 0 0 0 1px var(--lg-accent-edge);
+/* The caption box is wider than its text, so the text is moved into the middle of the pill. */
+.volt-room-creator-air__button--create > span {
+    translate: 3px 0;
 }
 
 .volt-room-creator-air__layouts {
@@ -1875,6 +1912,12 @@ input[type='radio']:active {
     border-radius: 10px;
 }
 
+/* The tiles keep a gap to the card edges, so the ring of the picked layout stays inside the card. */
+.volt-room-creator-air__layout-rows {
+    width: 278px;
+    padding: 4px 0 4px 4px;
+}
+
 .volt-room-creator-air__scroll-track {
     background: none;
 }
@@ -1883,8 +1926,10 @@ input[type='radio']:active {
     display: none;
 }
 
+/* The same slim thumb as the other scroll bars that Volt draws. */
 .volt-room-creator-air__scroll-thumb {
-    border: 0 solid transparent;
+    border: solid transparent;
+    border-width: 1px 5px;
     border-radius: var(--lg-radius-full);
     background: rgba(28, 34, 52, 0.28) padding-box;
     box-sizing: border-box;
