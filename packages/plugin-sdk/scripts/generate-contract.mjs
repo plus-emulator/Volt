@@ -40,6 +40,7 @@ const readRootVariables = (cssFiles, codeFiles, setAtRunTime) =>
     const dependencies = new Map();
     const used = new Set();
     const switched = new Set();
+    const important = new Set();
     const rootValues = new Map();
 
     for(const file of cssFiles) roots.append(postcss.parse(readFileSync(file, 'utf8'), { from: file }));
@@ -62,6 +63,8 @@ const readRootVariables = (cssFiles, codeFiles, setAtRunTime) =>
         if(decl.parent.type !== 'rule' || !isRootRule(decl.parent)) return;
 
         // Volt sets a switch again on the page root per device or in a media query. A theme value there would win over it.
+        if(decl.important) important.add(decl.prop);
+
         if(decl.parent.selector === ':root' && decl.parent.parent.type === 'root') rootValues.set(decl.prop, decl.value);
         else switched.add(decl.prop);
     });
@@ -78,6 +81,11 @@ const readRootVariables = (cssFiles, codeFiles, setAtRunTime) =>
 
         values.add(name);
     }
+
+    // A theme sets its values on the page root without !important. A Volt declaration with !important would win over it.
+    const forced = [ ...values, ...[ ...rootValues.keys() ].filter(name => IMAGE_VARIABLE.test(name)) ].filter(name => important.has(name));
+
+    if(forced.length) throw new Error(`These theme values are set with !important in the CSS of Volt, so a theme value would lose: ${ forced.join(', ') }`);
 
     return { values: [ ...values ].sort(), rootValues, used, referenced: new Set(roots.toString().match(/--volt-image-[\w-]+/g)) };
 };
