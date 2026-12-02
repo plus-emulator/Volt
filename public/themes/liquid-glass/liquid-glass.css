@@ -142,6 +142,11 @@ html[data-lg-blur='off'] {
     display: none;
 }
 
+/* A window that cannot be resized shows no resize grip. */
+.volt-card-shell.resize-none {
+    resize: none;
+}
+
 [data-volt-part='window'] {
     -webkit-backdrop-filter: var(--lg-blur);
     backdrop-filter: var(--lg-blur);
@@ -333,6 +338,29 @@ html[data-lg-blur='off'] {
 
 .volt-card-shell hr {
     border-top-color: var(--lg-hairline-strong);
+}
+
+/* A room preview is a plain rounded picture, without the dark bevel of the standard look. */
+.shadow-room-previewer {
+    border-radius: var(--lg-radius-sm);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+/* Progress bars: a light round track with a teal fill and dark text, like the achievement bars. */
+.bg-\[\#418db0\] {
+    border-color: var(--lg-hairline-strong);
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card-sunken);
+    color: var(--lg-text);
+}
+
+.bg-\[\#418db0\] > .z-10 {
+    border-radius: var(--lg-radius-full);
+    background: #00b4c0;
+}
+
+.bg-\[\#418db0\] > .z-20 {
+    text-shadow: none;
 }
 
 /* ------------------------------------------------------------------ */
@@ -950,6 +978,44 @@ input[type='radio']:active {
     transform: rotate(45deg);
 }
 
+/* The name over a picked avatar or furni: a light pill with a pointer and the name in dark. A friend who enters gets a
+   soft green pill. The name is a white text raster, drawn dark. */
+@layer volt-theme-force {
+    [data-volt-part='menu'].air-name-bubble {
+        background: none !important;
+        box-shadow: none !important;
+    }
+}
+
+.volt-context-menu.air-name-bubble::before {
+    border: 0;
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-top-light), var(--lg-bar);
+    box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+}
+
+.volt-context-menu.air-name-bubble::after {
+    bottom: 2px;
+    width: 10px;
+    height: 10px;
+    background: var(--lg-bar);
+    box-shadow: 1px 1px 0 rgba(28, 34, 52, 0.12);
+    transform: rotate(45deg);
+}
+
+.volt-context-menu.air-name-bubble--friend::before {
+    background: #e3f4e6;
+}
+
+.volt-context-menu.air-name-bubble--friend::after {
+    background: #e3f4e6;
+}
+
+.air-name-bubble__name canvas {
+    filter: brightness(0.15);
+}
+
 /* Six rows of 24 px fit the 152 px grid; with 25 px rows the last row was cut by the Back button. */
 [data-volt-part='menu'] .air-avatar-menu-signs-grid {
     grid-template-rows: repeat(6, 24px);
@@ -1197,6 +1263,12 @@ input[type='radio']:active {
 
 .volt-card-shell.volt-card-frame-3.volt-native-confirm.is-danger::after {
     content: none;
+}
+
+/* The round frame is the same on both sides, so the alert body has the same gap on both sides. */
+.volt-card-shell.volt-card-frame-3.volt-native-alert.is-simple {
+    padding-right: 10px;
+    padding-left: 10px;
 }
 
 /* The separator above the buttons of an alert is one hairline. */
@@ -4382,6 +4454,16 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
 /* ------------------------------------------------------------------ */
 /* Help                                                                */
 /* ------------------------------------------------------------------ */
+
+/* The help pages (such as the navigator help) have no coloured title bar, like the other light windows. */
+.habbopages.volt-card-shell.volt-card-frame-3::after {
+    content: none;
+}
+
+.habbopages .volt-classic-scroll-area-viewport {
+    border-radius: var(--lg-radius-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
 
 @layer volt-theme-force {
     .volt-help .help-action:hover::before {
@@ -8005,12 +8087,6 @@ html[data-volt-touch='on'] :is(.volt-inventory-touch-bar, .volt-inventory-touch-
 html[data-volt-touch='on'] .volt-inventory-touch-bar-icon {
     border-radius: var(--lg-radius-sm);
     background: var(--lg-card-soft);
-}
-
-/* The room preview has a dark bevel made for the grey bar; on the white card it is a plain rounded picture. */
-html[data-volt-touch='on'] .volt-inventory-touch-room-preview .shadow-room-previewer {
-    border-radius: var(--lg-radius-sm);
-    box-shadow: inset 0 0 0 1px var(--lg-hairline);
 }
 
 html[data-volt-touch='on'] .volt-inventory-touch-menu {
