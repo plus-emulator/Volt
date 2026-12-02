@@ -5,6 +5,7 @@ import { ChatMessageTypeEnum, CreateLinkEvent, GetConfigurationValue, LocalizeTe
 import { IsTouchLayout, useVoltLayout } from '../../../../api/touch/VoltLayout';
 import { Text } from '../../../../common';
 import { useChatHelpButton, useChatInputWidget, useClientAccessLists, useRoom, useSessionInfo, useUiEvent, useUserDataSnapshot } from '../../../../hooks';
+import { usePlaceElement } from '../../../../shell/namedPlaces';
 import { ChatInputHabbiconSelectorView } from './ChatInputHabbiconSelectorView';
 import { ChatInputStyleSelectorView } from './ChatInputStyleSelectorView';
 import { ChatInputTouchPeopleView, TouchChatPerson } from './ChatInputTouchPeopleView';
@@ -26,7 +27,7 @@ const keepChatFocus = (event: PointerEvent) => event.preventDefault();
 
 export const ChatInputView: FC<{}> = (props) => {
     const [chatValue, setChatValue] = useState<string>('');
-    const [portalTarget, setPortalTarget] = useState<HTMLElement>(null);
+    const portalTarget = usePlaceElement('toolbar.chat-field');
     const { chatStyleId = 0, updateChatStyleId = null } = useSessionInfo();
     const {
         selectedUsername = '',
@@ -331,29 +332,6 @@ export const ChatInputView: FC<{}> = (props) => {
 
         return () => window.clearInterval(interval);
     }, [isTouch, roomSession]);
-
-    useEffect(() => {
-        if (!roomSession) return;
-
-        if (portalTarget && portalTarget.isConnected) return;
-
-        let frame = 0;
-
-        const locate = () => {
-            const target = document.getElementById('toolbar-chat-input-container');
-
-            if (target) {
-                setPortalTarget(target);
-                return;
-            }
-
-            frame = window.requestAnimationFrame(locate);
-        };
-
-        locate();
-
-        return () => window.cancelAnimationFrame(frame);
-    }, [roomSession, portalTarget]);
 
     if (!roomSession || roomSession.isSpectator || !portalTarget) return null;
 

@@ -1,16 +1,17 @@
-import { CreateLinkEvent, Dispose, DropBounce, EaseOut, GetSessionDataManager, JumpBy, Motions, VoltToolbarAnimateIconEvent, PerkEnum, Queue, SessionDataPreferencesEvent, Wait } from '@volt/renderer';
+import { CreateLinkEvent, GetSessionDataManager, PerkEnum, SessionDataPreferencesEvent } from '@volt/renderer';
 import { AnimatePresence, motion, Variants } from 'framer-motion';
-import { CSSProperties, FC, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { FC, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Permission } from '../../api/permissions';
 import { GetConfigurationValue, IsTouchLayout, localizeWithFallback, MessengerIconState, OpenMessengerChat, useVoltLayout, VisitDesktop } from '../../api';
 import dividerImg from '../../assets/images/toolbar/air/divider.png';
 import memenuBgImg from '../../assets/images/toolbar/air/memenu-bg.png';
 import memenuCircleImg from '../../assets/images/toolbar/air/memenu-circle.png';
-import { Flex, LayoutAvatarImageView, LayoutItemCountView } from '../../common';
-import { useAchievements, useBuildHeight, useDailyTasks, useFriends, useHasPermission, useInventoryUnseenTracker, useMessageEvent, useMessenger, useVoltEvent, useOpenIssueCount, useRewardTracks, useSessionInfo, useWiredTools } from '../../hooks';
+import { LayoutAvatarImageView, LayoutItemCountView } from '../../common';
+import { useAchievements, useBuildHeight, useDailyTasks, useFriends, useHasPermission, useInventoryUnseenTracker, useMessenger, useVoltEvent, useOpenIssueCount, useRewardTracks, useSessionInfo, useWiredTools } from '../../hooks';
 import { useGroupForumUnreadStore } from '../../state/groupForumUnreadStore';
 import { usePerkAllowed } from '../../state/perkAllowancesStore';
 import { runPluginHandler, usePluginToolbarItems } from '../../plugins/PluginViews';
+import { PlaceView } from '../../shell/namedPlaces';
 import { AIR_RAISED_CHAT_BOTTOM } from './bottomDockLayout';
 import { ToolbarItemView } from './ToolbarItemView';
 import { ToolbarMeView } from './ToolbarMeView';
@@ -52,6 +53,29 @@ const readCollapsedPreference = (key: string): boolean =>
     {
         return false;
     }
+};
+
+/** The frame of the chat field above the bottom bar. Volt also draws it when a theme toolbar has no chat field place. */
+export const ToolbarChatFrame: FC<{ standard: boolean }> = ({ standard }) =>
+{
+    const touchLayout = IsTouchLayout(useVoltLayout());
+
+    return (
+        <div
+            // chatinput_window_new keeps its place above the bottom bar; it never moves into the bar.
+            style={touchLayout ? undefined : { bottom: `${ AIR_RAISED_CHAT_BOTTOM }px` }}
+            className={touchLayout
+                ? 'tb-frame volt-touch-chat-slot z-[71] flex items-center p-0 pointer-events-none'
+                : 'tb-frame absolute left-1/2 ml-[calc(min(236px,47.5vw)*-1)] z-[71] flex h-[38px] w-[471px] max-w-[95vw] items-center p-0 pointer-events-none'}
+        >
+            <PlaceView
+                name="toolbar.chat-field"
+                standard={standard}
+                className="flex items-center justify-center pointer-events-auto h-full w-full min-w-0 flex-1"
+                id={standard ? undefined : 'toolbar-chat-input-container'}
+            />
+        </div>
+    );
 };
 
 export const ToolbarView: FC<{ isInRoom: boolean }> = props =>
@@ -100,13 +124,6 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = props =>
     // BUILDER (HTIE_ICON_BUILDER): next to the catalogue in the room and hotel view while builders.club.enabled is on.
     const buildersClubEnabled = GetConfigurationValue<boolean>('builders.club.enabled', true);
     const [ messengerNotifyFrame, setMessengerNotifyFrame ] = useState(0);
-    const chatFrameStyle = useMemo<CSSProperties | undefined>(() =>
-    {
-        if(touchLayout) return undefined;
-
-        // chatinput_window_new keeps its place above the bottom bar; it never moves into the bar.
-        return { bottom: `${ AIR_RAISED_CHAT_BOTTOM }px` };
-    }, [ touchLayout ]);
 
     const railMaxWidthClass = 'max-w-[calc(50vw-12px)]';
     const leftNavVariants = useMemo<Variants>(() => ({
@@ -188,44 +205,6 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = props =>
         };
     }, [ isMeExpanded, isProgressionExpanded, leftCollapsed, touchLayout ]);
 
-
-    useVoltEvent<VoltToolbarAnimateIconEvent>(VoltToolbarAnimateIconEvent.ANIMATE_ICON, event =>
-    {
-        const animationIconToToolbar = (iconName: string, image: HTMLImageElement, x: number, y: number) =>
-        {
-            const target = Array.from(document.body.getElementsByClassName(iconName)).find(element => (element as HTMLElement).offsetParent) as HTMLElement;
-
-            if(!target) return;
-
-            image.className = 'toolbar-icon-animation';
-            image.style.visibility = 'visible';
-            image.style.left = (x + 'px');
-            image.style.top = (y + 'px');
-
-            document.body.append(image);
-
-            const targetBounds = target.getBoundingClientRect();
-            const imageBounds = image.getBoundingClientRect();
-            const left = (imageBounds.x - targetBounds.x);
-            const top = (imageBounds.y - targetBounds.y);
-            const squared = Math.sqrt(((left * left) + (top * top)));
-            const wait = (500 - Math.abs(((((1 / squared) * 100) * 500) * 0.5)));
-            const height = 20;
-            const motionName = (`ToolbarBouncing[${ iconName }]`);
-
-            if(!Motions.getMotionByTag(motionName))
-            {
-                Motions.runMotion(new Queue(new Wait((wait + 8)), new DropBounce(target, 400, 12))).tag = motionName;
-            }
-
-            const motion = new Queue(new EaseOut(new JumpBy(image, wait, ((targetBounds.x - imageBounds.x) + height), (targetBounds.y - imageBounds.y), 100, 1), 1), new Dispose(image));
-
-            Motions.runMotion(motion);
-        };
-
-        animationIconToToolbar('icon-inventory', event.image, event.x, event.y);
-    });
-
     return (
         <>
 
@@ -264,21 +243,7 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = props =>
                 )}
             </AnimatePresence>
 
-            {isInRoom && (
-                <div
-                    style={chatFrameStyle}
-                    className={touchLayout
-                        ? 'tb-frame volt-touch-chat-slot z-[71] flex items-center p-0 pointer-events-none'
-                        : 'tb-frame absolute left-1/2 ml-[calc(min(236px,47.5vw)*-1)] z-[71] flex h-[38px] w-[471px] max-w-[95vw] items-center p-0 pointer-events-none'}
-                >
-                    <Flex
-                        alignItems="center"
-                        justifyContent="center"
-                        className="pointer-events-auto h-full w-full min-w-0 flex-1"
-                        id="toolbar-chat-input-container"
-                    />
-                </div>
-            )}
+            {isInRoom && <ToolbarChatFrame standard={false} />}
 
             <motion.div
                 initial="visible"
@@ -286,6 +251,7 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = props =>
                 variants={shellVariants}
                 transition={SHELL_TRANSITION}
                 className={`volt-toolbar volt-toolbar-hobba absolute z-[70] ${desktopBlockClasses}`}
+                data-volt-part="toolbar"
             />
 
             <motion.div
@@ -461,7 +427,7 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = props =>
                     )}
                 </motion.div>
                 {/* Collapsing only clips the bar, so the tabs keep their state. */}
-                <div className={`tb-right-friend-bar ${rightCollapsed ? 'hidden' : ''}`} id="toolbar-friend-bar-container-desktop" />
+                <PlaceView name="toolbar.friend-bar" standard={false} className={`tb-right-friend-bar ${rightCollapsed ? 'hidden' : ''}`} id="toolbar-friend-bar-container-desktop" />
                 {!rightCollapsed && (
                     <>
                         <button

@@ -1,49 +1,20 @@
-import {
-    AddLinkEventTracker,
-    ConvertGlobalRoomIdMessageComposer,
-    ForwardToSomeRoomMessageComposer,
-    GetCategoriesWithUserCountMessageComposer,
-    HabboWebTools,
-    ILinkEventTracker,
-    LegacyExternalInterface,
-    NavigatorInitComposer,
-    NavigatorSettingsEvent,
-    RemoveLinkEventTracker,
-    RoomSessionEvent
-} from '@volt/renderer';
 import { CSSProperties, FC, PointerEvent, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { CreateLinkEvent, IsPhoneLayout, LocalizeText, localizeWithFallback, SendMessageComposer, TryVisitRoom, useVoltLayout } from '../../api';
+import { CreateLinkEvent, IsPhoneLayout, LocalizeText, localizeWithFallback, useVoltLayout } from '../../api';
 import createRoomImg from '../../assets/images/navigator/air/create-room.png';
 import promoteRoomImg from '../../assets/images/navigator/air/promote-room.png';
 import quicklinkAdd from '../../assets/images/navigator/air/quicklink-add.png';
 import randomRoomImg from '../../assets/images/navigator/air/random-room.png';
-import { DraggableWindow, WidgetErrorBoundary } from '../../common';
+import { DraggableWindow } from '../../common';
 import { NativeCenteredField } from '../../common/native-text/NativeCenteredField';
 import { loadNativeFont } from '../../common/native-text/NativeFont';
 import { NativeText } from '../../common/native-text/NativeText';
 import { NativeFont } from '../../common/native-text/NativeTextTypes';
 import { nativeTextStyles } from '../../common/native-text/NativeTextStyles';
-import {
-    useMessageEvent,
-    useNavigatorData,
-    useNavigatorRoomInfoPopupStore,
-    useNavigatorSearch,
-    useNavigatorUiState,
-    useNavigatorUiStore,
-    useVoltEvent
-} from '../../hooks';
-import { NavigatorDoorStateView } from './views/NavigatorDoorStateView';
-import { NavigatorRoomCreatorView } from './views/NavigatorRoomCreatorView';
-import { NavigatorRoomInfoView } from './views/NavigatorRoomInfoView';
-import { NavigatorRoomLinkView } from './views/NavigatorRoomLinkView';
-import { NavigatorRoomSettingsView } from './views/room-settings/NavigatorRoomSettingsView';
+import { useNavigatorData, useNavigatorRoomInfoPopupStore, useNavigatorSearch, useNavigatorUiState, useNavigatorUiStore } from '../../hooks';
 import { NavigatorEmptyStateView } from './views/search/NavigatorEmptyStateView';
-import { NavigatorRoomInfoPopupView } from './views/search/NavigatorRoomInfoPopupView';
 import { NavigatorSearchResultView } from './views/search/NavigatorSearchResultView';
 import { NavigatorSearchSavesResultView } from './views/search/NavigatorSearchSavesResultView';
 import { NavigatorSearchView } from './views/search/NavigatorSearchView';
-
-const SEARCH_LINK_TABS = new Set(['official_view', 'hotel_view', 'roomads_view', 'myworld_view']);
 
 // A label autosizes to its unhinted text width (DefineFont3 advances) rounded up, plus the 2px field gutters.
 const labelFieldWidth = (font: NativeFont, text: string, size: number) => {
@@ -66,10 +37,9 @@ const persistNavigatorBounds = (element: HTMLElement | null) => {
 };
 
 export const NavigatorView: FC<{}> = () => {
-    const { topLevelContext, topLevelContexts, navigatorData, navigatorSearches } = useNavigatorData();
+    const { topLevelContext, topLevelContexts, navigatorSearches } = useNavigatorData();
     const { searchResult, isFetching } = useNavigatorSearch();
-    const { isVisible, isCreatorOpen, isRoomInfoOpen, isRoomLinkOpen, isOpenSavesSearches, needsInit, currentTabCode, windowX, windowY, windowHeight } =
-        useNavigatorUiState();
+    const { isVisible, isCreatorOpen, isOpenSavesSearches, currentTabCode, windowX, windowY, windowHeight } = useNavigatorUiState();
     const elementRef = useRef<HTMLDivElement>(null);
     const [resultsScrollable, setResultsScrollable] = useState(false);
     const frameRef = useRef<HTMLDivElement>(null);
@@ -84,120 +54,11 @@ export const NavigatorView: FC<{}> = () => {
         requestAnimationFrame(() => persistNavigatorBounds(frameRef.current));
     }, []);
 
-    useVoltEvent<RoomSessionEvent>(RoomSessionEvent.CREATED, () => {
-        useNavigatorUiStore.getState().hide();
-        useNavigatorUiStore.getState().closeCreator();
-        useNavigatorRoomInfoPopupStore.getState().hide();
-    });
-
-    useMessageEvent<NavigatorSettingsEvent>(NavigatorSettingsEvent, (event) => {
-        const parser = event.getParser();
-        useNavigatorUiStore.getState().applyServerSettings({
-            openSearches: parser.leftPanelHidden,
-            windowX: parser.windowX,
-            windowY: parser.windowY,
-            windowHeight: parser.windowHeight
-        });
-    });
-
-    useEffect(() => {
-        const linkTracker: ILinkEventTracker = {
-            linkReceived: (url: string) => {
-                const parts = url.split('/');
-                if (parts.length < 2) return;
-                const store = useNavigatorUiStore.getState();
-                switch (parts[1]) {
-                    case 'show':
-                        store.show();
-                        return;
-                    case 'hide':
-                    case 'close':
-                        store.hide();
-                        return;
-                    case 'toggle':
-                        store.toggle();
-                        return;
-                    case 'toggle-room-info':
-                        store.toggleRoomInfo();
-                        return;
-                    case 'toggle-room-link':
-                        store.toggleRoomLink();
-                        return;
-                    case 'goto': {
-                        if (parts.length <= 2) return;
-                        const target = parts.slice(2).join('/');
-                        if (target === 'home') {
-                            if (navigatorData.homeRoomId <= 0) return;
-                            TryVisitRoom(navigatorData.homeRoomId);
-                            return;
-                        }
-                        if (target === 'random_friending_room') {
-                            SendMessageComposer(new ForwardToSomeRoomMessageComposer('random_friending_room'));
-                            return;
-                        }
-                        const roomId = Number.parseInt(target, 10);
-                        if (!Number.isNaN(roomId) && String(roomId) === target) {
-                            TryVisitRoom(roomId);
-                            return;
-                        }
-                        SendMessageComposer(new ConvertGlobalRoomIdMessageComposer(target));
-                        return;
-                    }
-                    case 'create':
-                        store.openCreator();
-                        return;
-                    case 'search': {
-                        if (parts.length <= 2) return;
-                        // AIR links are navigator/search/<filter>; navigator/search/<tab>/<filter> picks the tab too.
-                        const hasTab = SEARCH_LINK_TABS.has(parts[2]);
-                        store.setSearch(hasTab ? parts[2] : 'hotel_view', parts.slice(hasTab ? 3 : 2).join('/'));
-                        store.show();
-                        return;
-                    }
-                    case 'tag':
-                        store.setSearch('hotel_view', `tag:${parts.slice(2).join('/')}`);
-                        store.show();
-                        return;
-                    case 'tab':
-                        if (parts[2]) store.setTab(parts[2]);
-                        store.show();
-                        return;
-                    case 'me':
-                        store.setTab('myworld_view');
-                        store.show();
-                        return;
-                }
-            },
-            eventUrlPrefix: 'navigator/'
-        };
-        AddLinkEventTracker(linkTracker);
-        return () => RemoveLinkEventTracker(linkTracker);
-    }, [navigatorData.homeRoomId]);
-
     useEffect(() => {
         if (!searchResult) return;
         if (elementRef.current) elementRef.current.scrollTop = 0;
         useNavigatorRoomInfoPopupStore.getState().hide();
     }, [searchResult]);
-
-    useEffect(() => {
-        if (!needsInit) return;
-        SendMessageComposer(new NavigatorInitComposer());
-        SendMessageComposer(new GetCategoriesWithUserCountMessageComposer());
-        useNavigatorUiStore.getState().markInitDone();
-    }, [needsInit]);
-
-    useEffect(() => {
-        LegacyExternalInterface.addCallback(HabboWebTools.OPENROOM, (k: string) => SendMessageComposer(new ConvertGlobalRoomIdMessageComposer(k)));
-    }, []);
-
-    useEffect(() => {
-        useNavigatorUiStore.getState().hydrateAirPreferences();
-    }, []);
-
-    useEffect(() => {
-        if (!isVisible) useNavigatorRoomInfoPopupStore.getState().hide();
-    }, [isVisible]);
 
     useEffect(() => {
         if (!isVisible || tabFont) return;
@@ -465,26 +326,6 @@ export const NavigatorView: FC<{}> = () => {
                     </div>
                 </DraggableWindow>
             )}
-            <WidgetErrorBoundary name="NavigatorRoomCreator">
-                <NavigatorRoomCreatorView />
-            </WidgetErrorBoundary>
-            <NavigatorRoomInfoPopupView />
-            <WidgetErrorBoundary name="NavigatorDoorState">
-                <NavigatorDoorStateView />
-            </WidgetErrorBoundary>
-            {isRoomInfoOpen && (
-                <WidgetErrorBoundary name="NavigatorRoomInfo">
-                    <NavigatorRoomInfoView onCloseClick={() => useNavigatorUiStore.getState().setRoomInfoOpen(false)} />
-                </WidgetErrorBoundary>
-            )}
-            {isRoomLinkOpen && (
-                <WidgetErrorBoundary name="NavigatorRoomLink">
-                    <NavigatorRoomLinkView onCloseClick={() => useNavigatorUiStore.getState().setRoomLinkOpen(false)} />
-                </WidgetErrorBoundary>
-            )}
-            <WidgetErrorBoundary name="NavigatorRoomSettings">
-                <NavigatorRoomSettingsView />
-            </WidgetErrorBoundary>
         </>
     );
 };

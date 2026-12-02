@@ -1,4 +1,4 @@
-import type { ComponentType, FC, ReactNode } from 'react';
+import type { ComponentType, CSSProperties, FC, ReactNode } from 'react';
 
 /** The stable plugin API. Version 1.0. */
 export interface VoltPluginApi {
@@ -84,3 +84,24 @@ export declare const Window: FC<WindowProps>;
 export declare const Button: FC<ButtonProps>;
 export declare const Text: FC<TextProps>;
 export declare const ProgressBar: FC<ProgressBarProps>;
+
+/** The parts of the Volt interface that a theme can replace, with the props Volt gives each one. */
+export interface PartProps {
+    'core.toolbar': { isInRoom: boolean };
+    'core.navigator': {};
+}
+
+export type PartId = keyof PartProps;
+
+/** A place in a part where Volt draws another part. A theme part draws it with `<Place name="..." />`. */
+export type PlaceName = 'toolbar.chat-field' | 'toolbar.friend-bar';
+
+export interface PlaceProps {
+    name: PlaceName;
+    id?: string;
+    className?: string;
+    style?: CSSProperties;
+}
+
+/** Marks where Volt draws the part that belongs in this place. Without it, Volt puts the chat field at its standard place. */
+export declare const Place: FC<PlaceProps>;

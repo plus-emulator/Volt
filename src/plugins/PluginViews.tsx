@@ -3,6 +3,7 @@ import { ErrorBoundary } from 'react-error-boundary';
 import type { ButtonProps, ProgressBarProps, TextProps, WindowProps } from '../../packages/plugin-sdk';
 import { localizeWithFallback } from '../api';
 import { Button, LayoutLoadingSpinnerView, LayoutProgressBar, Text, VoltCardContentView, VoltCardHeaderView, VoltCardView } from '../common';
+import { Place } from '../shell/namedPlaces';
 import { markHotelReady, PluginWindow, setPluginWindowOpen, sortToolbarItems, usePluginParts } from './pluginParts';
 
 interface PluginScope {
@@ -52,7 +53,7 @@ const PluginText: FC<TextProps> = ({ bold, children }) => <Text bold={bold}>{chi
 const PluginProgressBar: FC<ProgressBarProps> = ({ value, max = 100, text }) => <LayoutProgressBar progress={value} maxProgress={max} text={text} />;
 
 /** The public interface parts of the stable API. */
-export const publicParts = { Window: PluginWindowFrame, Button: PluginButton, Text: PluginText, ProgressBar: PluginProgressBar };
+export const publicParts = { Window: PluginWindowFrame, Button: PluginButton, Text: PluginText, ProgressBar: PluginProgressBar, Place };
 
 const PluginWindowView: FC<{ windowId: string; window: PluginWindow }> = ({ windowId, window }) => {
     const { pluginId, component: Component } = window;

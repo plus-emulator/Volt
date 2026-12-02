@@ -13,6 +13,8 @@ import { FC, useEffect, useState } from 'react';
 import { NativeTextHaloFilter } from '../common';
 import { useVoltEventReducer } from '../hooks';
 import { PluginWindowsView } from '../plugins/PluginViews';
+import { InterfacePart } from '../shell/interfaceParts';
+import { usePartDrawsPlace } from '../shell/namedPlaces';
 import { AchievementsView } from './achievements/AchievementsView';
 import { AvatarEditorView } from './avatar-editor/AvatarEditorView';
 import { BadgeLeaderboardView } from './badge-leaderboard/BadgeLeaderboardView';
@@ -36,7 +38,8 @@ import { HotelView } from './hotel-view/HotelView';
 import { InstallPromptView } from './install-prompt/InstallPromptView';
 import { InventoryView } from './inventory/InventoryView';
 import { ModToolsView } from './mod-tools/ModToolsView';
-import { NavigatorView } from './navigator/NavigatorView';
+import { NavigatorJobs } from './navigator/NavigatorJobs';
+import { NavigatorWindowsView } from './navigator/NavigatorWindowsView';
 import { VoltbubbleHiddenView } from './voltbubblehidden/VoltbubbleHiddenView';
 import { HabboPagesViewer } from './habbopages/HabboPagesViewer';
 import { ExternalPluginLoader } from './plugins/ExternalPluginLoader';
@@ -46,7 +49,8 @@ import { QuestsView } from './quests/QuestsView';
 import { RewardTrackView } from './quests/RewardTrackView';
 import { RightSideView } from './right-side/RightSideView';
 import { RoomView } from './room/RoomView';
-import { ToolbarView } from './toolbar/ToolbarView';
+import { ToolbarJobs } from './toolbar/ToolbarJobs';
+import { ToolbarChatFrame } from './toolbar/ToolbarView';
 import { TraxEditorView } from './trax-editor/TraxEditorView';
 import { UserProfileView } from './user-profile/UserProfileView';
 import { UserSettingsView } from './user-settings/UserSettingsView';
@@ -55,6 +59,9 @@ import { VaultView } from './vault/VaultView';
 import { WiredView } from './wired/WiredView';
 import { WiredTransactionLogsView } from './wired-tools/WiredTransactionLogsView';
 import { WiredCreatorToolsView } from './wired-tools/WiredCreatorToolsView';
+
+/** Volt draws the chat field at its standard place while the toolbar of a theme has no place for it. */
+const StandardChatPlace: FC<{}> = () => (usePartDrawsPlace('toolbar.chat-field') ? null : <ToolbarChatFrame standard={true} />);
 
 export const MainView: FC<{}> = (props) =>
 {
@@ -146,7 +153,9 @@ export const MainView: FC<{}> = (props) =>
                     </motion.div>
                 )}
             </AnimatePresence>
-            <ToolbarView isInRoom={!landingViewVisible} />
+            <ToolbarJobs />
+            <InterfacePart id="core.toolbar" isInRoom={!landingViewVisible} />
+            {!landingViewVisible && <StandardChatPlace />}
             <ModToolsView />
             <WiredCreatorToolsView />
             <WiredTransactionLogsView />
@@ -158,7 +167,9 @@ export const MainView: FC<{}> = (props) =>
             <BadgeLeaderboardView />
             <AchievementsView />
             <HabbiconHubView />
-            <NavigatorView />
+            <NavigatorJobs />
+            <InterfacePart id="core.navigator" />
+            <NavigatorWindowsView />
             <VoltbubbleHiddenView />
             <InventoryView />
             <CatalogView />

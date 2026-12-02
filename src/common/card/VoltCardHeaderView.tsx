@@ -50,6 +50,7 @@ export const VoltCardHeaderView: FC<VoltCardHeaderViewProps> = (props) => {
                 ...classNames
             ]}
             className={className}
+            data-volt-part="window-header"
             {...rest}
         >
             <Flex center fullWidth>

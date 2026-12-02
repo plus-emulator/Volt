@@ -86,7 +86,7 @@ export const VoltCardView: FC<VoltCardViewProps> = (props) => {
                 windowPosition={windowPosition}
             >
                 {hasNativeShadow && <NativeFrameShadow targetRef={elementRef} onReadyChange={setIsNativeShadowDrawn} />}
-                <Column classNames={getClassNames} gap={gap} innerRef={elementRef} overflow={resolvedOverflow} position={position} {...rest}>
+                <Column classNames={getClassNames} gap={gap} innerRef={elementRef} overflow={resolvedOverflow} position={position} data-volt-part="window" {...rest}>
                     {children}
                     {isResizable && resolvedFrameStyle === 3 && <CardResizeHandle uniqueKey={uniqueKey} elementRef={elementRef} resizeAxis={resizeAxis} />}
                 </Column>

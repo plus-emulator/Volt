@@ -38,6 +38,7 @@ export const ToolbarItemView = ({ ref, icon = null, className = null, title, 'ar
             data-toolbar-tooltip={label}
             aria-label={ariaLabel ?? label}
             className={classNames('cursor-pointer relative', `volt-icon icon-${icon}`, className)}
+            data-volt-part="toolbar-item"
             {...rest}
         />
     );
