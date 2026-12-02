@@ -2354,7 +2354,7 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
 }
 
 .volt-navigator-air__action:active {
-    transform: scale(0.98);
+    translate: 0 1px;
 }
 
 /* Room info bubble of the navigator. As in Volt, the body starts 7 px in, so the pointer has room and does
@@ -2447,7 +2447,7 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
 }
 
 .volt-room-creator-air__button:active {
-    transform: scale(0.97);
+    translate: 0 1px;
 }
 
 /* The caption box is wider than its text, so the text is moved into the middle of the pill. */
@@ -2692,7 +2692,7 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
 
     .volt-catalog-window .volt-catalog-standard-button:active {
         background: var(--lg-card-sunken) !important;
-        transform: scale(0.97) !important;
+        translate: 0 1px !important;
     }
 
     .volt-catalog-window .volt-catalog-standard-button:is(:disabled, .pointer-events-none) {
@@ -2768,7 +2768,7 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
 
     .volt-catalog-window .volt-cfp-voucher-button:active {
         background: var(--lg-card-sunken) !important;
-        transform: scale(0.97) !important;
+        translate: 0 1px !important;
     }
 }
 
@@ -3101,7 +3101,7 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
 }
 
 .volt-catalog-purchase-confirm-button:active:not(:disabled) {
-    transform: scale(0.97);
+    translate: 0 1px;
 }
 
 .volt-catalog-gift-submit::before {
@@ -3589,7 +3589,7 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
 .hfl-footer-button:active:not(:disabled),
 .hfl-search-form button:active,
 .hfl-request-footer button:active {
-    transform: scale(0.95);
+    translate: 0 1px;
 }
 
 .hfl-footer-button:disabled {
@@ -4441,7 +4441,7 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
 }
 
 .volt-help .help-action:active {
-    transform: scale(0.98);
+    translate: 0 1px;
 }
 
 /* Volt centres the index labels in a box 15 px narrower than the pill. They move into the middle of the pill, and
@@ -4512,7 +4512,7 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
 }
 
 .volt-room-info .volt-room-info__action:active {
-    transform: scale(0.97);
+    translate: 0 1px;
 }
 
 /* The home button keeps the 4 px gap to the top of the card that it has in Volt. */
@@ -4553,7 +4553,7 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
 
 :is(.volt-room-settings, .volt-ros-confirm, .volt-ros-filter) .ros-button:active:not(:disabled) {
     background-color: var(--lg-card-sunken);
-    transform: scale(0.97);
+    translate: 0 1px;
 }
 
 :is(.volt-room-settings, .volt-ros-confirm, .volt-ros-filter) .ros-button:disabled {
@@ -4885,11 +4885,19 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
 
 .fp-bc-btn:active,
 .fp-bc-footer .fp-bc-btn:active {
-    transform: scale(0.97);
+    translate: 0 1px;
+}
+
+/* The buttons have the 28 px height of the other buttons of the theme, in the middle of their 35 px row. */
+.fp-bc-btn,
+.fp-bc-footer .fp-bc-btn {
+    height: 28px;
+    margin-top: 4px;
 }
 
 /* The text picture has more room below the letters than above, so the label moves down to the middle. */
 .fp-bc-btn-label {
+    margin-top: 0;
     translate: 0 1px;
 }
 
@@ -5407,7 +5415,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 
 .air-quest-accept:active,
 .air-quest-get-hc:active {
-    transform: scale(0.97);
+    translate: 0 1px;
 }
 
 /* 28 px like the other plain buttons of the theme; the caption stays at its place, so it is centred. */
@@ -5524,7 +5532,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 }
 
 :is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn:active:not(:disabled) {
-    transform: scale(0.97);
+    translate: 0 1px;
 }
 
 /* The inside of the reward track uses the shapes of the theme: the two panels are soft cards, the tasks and levels white
@@ -5682,7 +5690,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 }
 
 .volt-cursed-dragon-content .volt-cursed-dragon-adopt:active:not(:disabled) {
-    transform: scale(0.97);
+    translate: 0 1px;
 }
 
 .volt-cursed-dragon-content .volt-cursed-dragon-adopt:disabled {
@@ -5787,7 +5795,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 }
 
 .volt-avatar-editor .volt-avatar-editor-save:active {
-    transform: scale(0.97);
+    translate: 0 1px;
 }
 
 .volt-avatar-editor-wardrobe-slots {
@@ -6212,7 +6220,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 }
 
 .volt-group-native__button:active:not(:disabled) {
-    transform: scale(0.97);
+    translate: 0 1px;
 }
 
 /* The button label sits in the middle of its pill, on the line of the Cancel link, and the button ends where the
