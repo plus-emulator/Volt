@@ -5140,7 +5140,6 @@ input[type='radio']:active {
         min-height: 34px !important;
         max-height: 34px !important;
         margin: 0 2px 0 0 !important;
-        padding-top: 5px !important;
         border-width: 0 !important;
         border-color: transparent !important;
         border-image: none !important;
@@ -5167,6 +5166,30 @@ input[type='radio']:active {
     }
 }
 
+/* The letters of the text pictures sit high in their picture, so the top padding is larger than the bottom one. */
+@layer volt-theme-force {
+    html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-tabs-shell :is(.volt-card-tab-item, .volt-card-tab-item.volt-card-tab-item-active) {
+        padding-top: 11px !important;
+    }
+
+    html[data-volt-device='phone'] :is(.volt-navigator-air__tab, .volt-navigator-air__tab.is-active:hover) {
+        padding-top: 9px !important;
+    }
+
+    html[data-volt-touch='on'] .volt-inventory-window .volt-inventory-tabs-shell {
+        gap: 4px !important;
+        align-items: center !important;
+    }
+
+    html[data-volt-touch='on'] .volt-inventory-window .volt-inventory-tabs-shell [data-volt-part='tab'] {
+        height: 34px !important;
+        min-height: 34px !important;
+        max-height: 34px !important;
+        margin: 0 !important;
+        padding: 0 14px !important;
+    }
+}
+
 /* A window that fills the screen has no rounded corners. */
 @layer volt-theme-force {
     .draggable-window[data-volt-window='screen'] [data-volt-part='window'] {
@@ -5177,6 +5200,596 @@ input[type='radio']:active {
 /* The page title of the full-screen catalogue is white text, made for the old dark title bar. */
 html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-touch-title :is(strong, span) {
     color: var(--lg-text);
+}
+
+/* ------------------------------------------------------------------ */
+/* Touch layout: the room HUD in the same light glass as the desktop   */
+/* bars. The touch sizes and places stay; no blur.                     */
+/* ------------------------------------------------------------------ */
+
+html[data-volt-touch='on'] :is(
+    .volt-room-chip,
+    .volt-room-chip-menu,
+    .volt-room-tools-column,
+    .volt-purse-compact,
+    .volt-touch-extensions-toggle,
+    .volt-modtools-drawer__tab,
+    .volt-touch-toolbar .volt-touch-toolbar__group
+) {
+    border-color: transparent;
+    border-image: none;
+    border-radius: 16px;
+    background: var(--lg-top-light), var(--lg-bar);
+    box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+    color: var(--lg-text);
+}
+
+html[data-volt-touch='on'] .volt-room-chip-menu {
+    background: var(--lg-top-light), var(--lg-glass-solid);
+}
+
+html[data-volt-touch='on'] .volt-purse-compact {
+    border-radius: 14px;
+}
+
+/* The tablet purse buttons are 28 px tall; the label and the icons sit in their middle. */
+html[data-volt-device='tablet'] [data-volt-part='purse'] .volt-purse__btn--help .volt-purse__help-label {
+    top: 5px;
+}
+
+html[data-volt-device='tablet'] [data-volt-part='purse'] .volt-purse__btn--icon .volt-purse__btn-img {
+    top: 6px;
+    left: 14px;
+}
+
+html[data-volt-device='tablet'] [data-volt-part='purse'] .volt-purse__btn--logout .volt-purse__btn-img {
+    left: 38px;
+}
+
+/* The tablet toolbar is one floating group that hugs its items, 6 px above the bottom edge. */
+html[data-volt-device='tablet'] .volt-touch-toolbar {
+    border-top: 0;
+    background: none;
+    box-shadow: none;
+    pointer-events: none;
+}
+
+html[data-volt-device='tablet'] .volt-touch-toolbar .volt-touch-toolbar__group {
+    width: max-content;
+    height: 52px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding-top: 0;
+    padding-bottom: 0;
+    pointer-events: auto;
+}
+
+html[data-volt-touch='on'] .volt-purse-compact__currency--credits {
+    color: var(--habbo-purse-credit);
+}
+
+html[data-volt-touch='on'] .volt-purse-compact__currency--duckets {
+    color: var(--habbo-purse-ducket);
+}
+
+html[data-volt-touch='on'] .volt-purse-compact__currency--diamonds {
+    color: var(--habbo-purse-diamond);
+}
+
+html[data-volt-touch='on'] .volt-modtools-drawer__tab {
+    border-radius: 0 12px 12px 0;
+}
+
+/* The drawer panel scrolls, so it clips the shadow of the window in it. Its corners follow the window, and the
+   window draws its edge inside. */
+html[data-volt-touch='on'] .volt-modtools-drawer__panel {
+    border-radius: var(--lg-radius-frame);
+}
+
+@layer volt-theme-force {
+    html[data-volt-touch='on'] .volt-modtools-drawer__panel > [data-volt-part='window'] {
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
+    }
+}
+
+html[data-volt-touch='on'] :is(.volt-modtools-drawer__tab, .volt-touch-extensions-toggle)::after {
+    border-color: rgba(28, 34, 52, 0.55);
+}
+
+html[data-volt-touch='on'] .volt-touch-extensions-toggle {
+    border-radius: 10px;
+}
+
+html[data-volt-touch='on'] .volt-room-chip__meta {
+    color: var(--lg-text-muted);
+}
+
+/* The people icon is white; drawn grey it matches the muted count beside it. */
+html[data-volt-touch='on'] .volt-room-chip__users {
+    filter: brightness(0.42);
+}
+
+html[data-volt-touch='on'] .volt-room-chip__chevron {
+    border-top-color: rgba(28, 34, 52, 0.55);
+}
+
+html[data-volt-touch='on'] .volt-room-chip-menu__row {
+    border-bottom-color: var(--lg-hairline);
+    color: var(--lg-text);
+}
+
+html[data-volt-touch='on'] .volt-room-chip-menu__row:active:not(:disabled) {
+    background: var(--lg-select-soft);
+}
+
+html[data-volt-touch='on'] .volt-room-chip-menu__row--room {
+    color: var(--lg-text-muted);
+}
+
+html[data-volt-touch='on'] .volt-room-touch-btn {
+    border-radius: var(--lg-radius-sm);
+    background-color: rgba(28, 34, 52, 0.06);
+}
+
+html[data-volt-touch='on'] .volt-room-touch-btn:active:not(:disabled) {
+    background-color: var(--lg-select-soft);
+}
+
+/* The walk stick: a see-through light disc with a white knob. */
+html[data-volt-touch='on'] .volt-walk-stick {
+    background-color: rgba(250, 251, 253, 0.55);
+    box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+}
+
+html[data-volt-touch='on'] .volt-walk-stick.is-blocked {
+    box-shadow: inset 0 0 0 2px var(--lg-danger), var(--lg-shadow-bar);
+}
+
+html[data-volt-touch='on'] .volt-walk-stick__knob {
+    border: 0;
+    background: var(--lg-card);
+    box-shadow: 0 0 0 1px var(--lg-hairline-strong), 0 2px 6px rgba(16, 22, 40, 0.25);
+}
+
+/* ------------------------------------------------------------------ */
+/* Touch layout: the chat bar is a light pill like the desktop chat    */
+/* field. Its icons keep the touch places and pictures.                */
+/* ------------------------------------------------------------------ */
+
+html[data-volt-touch='on'] .volt-touch-chat-bar {
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-top-light), var(--lg-bar);
+    background-clip: border-box;
+    box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+    image-rendering: auto;
+}
+
+/* The desktop pill behind the style icon and the desktop note icon do not fit the touch bar. */
+html[data-volt-touch='on'] .volt-touch-chat-bar .swf-chat-style-trigger::before {
+    display: none;
+}
+
+html[data-volt-touch='on'] .volt-touch-chat-bar :is(.swf-chat-style-icon, .habbicon-chat-trigger) {
+    left: revert-layer;
+    border-radius: revert-layer;
+    background: revert-layer;
+}
+
+html[data-volt-touch='on'] input.volt-touch-chat-input[type='text'] {
+    color: var(--lg-text);
+}
+
+html[data-volt-touch='on'] .volt-touch-chat-input::placeholder {
+    color: var(--lg-text-muted);
+}
+
+html[data-volt-touch='on'] .volt-touch-chat-mode {
+    border-color: transparent;
+    box-shadow: none;
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+html[data-volt-touch='on'] .volt-touch-chat[data-chat-mode='say'] .volt-touch-chat-mode {
+    background: var(--lg-card-sunken);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    color: var(--lg-text);
+}
+
+html[data-volt-touch='on'] .volt-touch-chat-mode:active {
+    filter: none;
+    transform: scale(0.94);
+}
+
+html[data-volt-touch='on'] .volt-touch-chat-send {
+    color: var(--lg-text);
+}
+
+html[data-volt-touch='on'] .volt-touch-chat-send::before {
+    border: 0;
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-accent);
+    box-shadow: inset 0 0 0 1px var(--lg-accent-edge);
+}
+
+html[data-volt-touch='on'] .volt-touch-chat-send:active::before {
+    background: var(--lg-accent-pressed);
+}
+
+html[data-volt-touch='on'] .volt-touch-chat-send:disabled {
+    color: var(--lg-text-muted);
+}
+
+html[data-volt-touch='on'] .volt-touch-chat-send:disabled::before {
+    background: var(--lg-card-sunken);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+html[data-volt-touch='on'] .volt-touch-chat-slot {
+    border-top-color: var(--lg-hairline-strong);
+}
+
+/* ------------------------------------------------------------------ */
+/* Touch layout: window headers. The title sits in the middle of the   */
+/* 44 px header. The close and help buttons keep their 44 px touch     */
+/* area and draw a 28 px circle in its middle.                         */
+/* ------------------------------------------------------------------ */
+
+@layer volt-theme-force {
+    html[data-volt-touch='on'] .draggable-window .volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-title {
+        top: 50% !important;
+    }
+
+    html[data-volt-touch='on'] .draggable-window .volt-card-shell.volt-card-frame-3 > .volt-card-header-shell :is(.volt-card-close-button, .volt-card-header-info-habbopages),
+    html[data-volt-device='phone'] .volt-navigator-air__caption .volt-navigator-air__close {
+        box-sizing: border-box !important;
+        width: 44px !important;
+        height: 44px !important;
+        border: 8px solid transparent !important;
+        background-clip: padding-box !important;
+    }
+}
+
+html[data-volt-touch='on'] .volt-avatar-editor .volt-avatar-editor-title {
+    top: 50%;
+}
+
+/* ------------------------------------------------------------------ */
+/* Touch layout: avatar editor. The body is one white card and the     */
+/* colour tiles are rounded like the other tiles.                      */
+/* ------------------------------------------------------------------ */
+
+html[data-volt-touch='on'] .volt-avatar-editor .volt-avatar-editor-main {
+    border-top-color: var(--lg-hairline);
+    background: var(--lg-card);
+}
+
+html[data-volt-touch='on'] .volt-avatar-editor .avatar-editor-palette-color {
+    border-radius: 8px;
+}
+
+html[data-volt-touch='on'] .volt-avatar-editor .avatar-editor-palette-color::after {
+    inset: 0;
+    border: 0;
+    border-image: none;
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 1px rgba(28, 34, 52, 0.18);
+    mix-blend-mode: normal;
+}
+
+html[data-volt-touch='on'] .volt-avatar-editor .avatar-editor-palette-frame,
+html[data-volt-touch='on'] .volt-avatar-editor .avatar-editor-palette-item.is-selected .avatar-editor-palette-frame {
+    border: 0;
+    border-image: none;
+    border-radius: 10px;
+}
+
+html[data-volt-touch='on'] .volt-avatar-editor .avatar-editor-palette-item.is-selected .avatar-editor-palette-frame {
+    box-shadow: inset 0 0 0 2px var(--lg-select);
+}
+
+/* ------------------------------------------------------------------ */
+/* Touch layout: inventory. The parts lie on the window glass without  */
+/* an extra card; the item bar is a white card with pill buttons.      */
+/* ------------------------------------------------------------------ */
+
+:root {
+    --lg-magnifier: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='6.8' cy='6.8' r='4.6' fill='none' stroke='%236b7280' stroke-width='1.8'/%3E%3Cpath d='m10.3 10.3 3.6 3.6' stroke='%236b7280' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+@layer volt-theme-force {
+    html[data-volt-touch='on'] .volt-inventory-window .volt-inventory-filter-search input.volt-inventory-filter-input {
+        border: 1px solid var(--lg-hairline-strong) !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) var(--lg-magnifier) 12px center / 16px 16px no-repeat !important;
+    }
+}
+
+html[data-volt-touch='on'] .volt-inventory-window .volt-inventory-body {
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+html[data-volt-touch='on'] .volt-inventory-window .volt-inventory-thumb::before,
+html[data-volt-touch='on'] .volt-inventory-window .volt-inventory-thumb.is-selected::after {
+    border-image: none;
+}
+
+html[data-volt-touch='on'] .volt-inventory-window .volt-inventory-thumb.is-selected::after {
+    border-width: 0;
+}
+
+html[data-volt-touch='on'] .volt-inventory-window .volt-inventory-thumb > .bg-red-700 {
+    border-color: var(--lg-hairline-strong);
+    border-radius: 6px;
+    color: var(--lg-text);
+}
+
+html[data-volt-touch='on'] :is(.volt-inventory-touch-bar, .volt-inventory-touch-bar-icon) {
+    border-image: none;
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+html[data-volt-touch='on'] .volt-inventory-touch-bar-icon {
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card-soft);
+}
+
+html[data-volt-touch='on'] .volt-inventory-touch-menu {
+    border-image: none;
+    border-radius: 14px;
+    background: var(--lg-top-light), var(--lg-glass-solid);
+    box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+    filter: none;
+}
+
+html[data-volt-touch='on'] :is(.volt-inventory-touch-bar-name, .volt-inventory-touch-menu-title) {
+    color: var(--lg-text);
+}
+
+html[data-volt-touch='on'] .volt-inventory-touch-bar-meta {
+    color: var(--lg-text-muted);
+}
+
+html[data-volt-touch='on'] .volt-inventory-touch-button {
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    color: var(--lg-text);
+    font-family: var(--lg-font);
+    image-rendering: auto;
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+html[data-volt-touch='on'] .volt-inventory-touch-button:active:not(:disabled) {
+    background: var(--lg-card-sunken);
+    transform: scale(0.97);
+}
+
+html[data-volt-touch='on'] .volt-inventory-touch-button.is-green {
+    background: var(--lg-accent);
+    box-shadow: inset 0 0 0 1px var(--lg-accent-edge);
+    color: var(--lg-text);
+}
+
+html[data-volt-touch='on'] .volt-inventory-touch-button.is-green:active:not(:disabled) {
+    background: var(--lg-accent-pressed);
+}
+
+html[data-volt-touch='on'] .volt-inventory-touch-button:disabled {
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+    color: var(--lg-text-muted);
+}
+
+html[data-volt-touch='on'] .volt-inventory-window .volt-inventory-filter-input::placeholder {
+    color: var(--lg-text-muted);
+}
+
+/* ------------------------------------------------------------------ */
+/* Touch layout: phone navigator. The room list cards lie on the       */
+/* window glass, the search field is a pill and the two actions are    */
+/* white pills.                                                        */
+/* ------------------------------------------------------------------ */
+
+@layer volt-theme-force {
+    html[data-volt-device='phone'] .volt-navigator-air .volt-navigator-air__search-field {
+        border-color: var(--lg-hairline-strong) !important;
+        background: var(--lg-card) var(--lg-magnifier) 11px center / 16px 16px no-repeat !important;
+        box-shadow: none !important;
+    }
+}
+
+html[data-volt-device='phone'] .volt-navigator-air__results {
+    background-color: transparent;
+}
+
+html[data-volt-device='phone'] .volt-navigator-air__search-input {
+    padding-left: revert-layer;
+}
+
+html[data-volt-device='phone'] .volt-navigator-air__search-placeholder {
+    left: revert-layer;
+}
+
+/* An empty room list draws no second line under its header. */
+html[data-volt-device='phone'] .volt-navigator-air__category:has(> :is(.volt-navigator-air__tiles, .volt-navigator-air__rows):empty) {
+    :is(.volt-navigator-air__tiles, .volt-navigator-air__rows) {
+        display: none;
+    }
+
+    .volt-navigator-air__category-header {
+        border-bottom-color: transparent;
+    }
+}
+
+html[data-volt-device='phone'] .volt-navigator-air__action {
+    padding-inline: 9px;
+    border-width: 0;
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    color: var(--lg-text);
+}
+
+html[data-volt-device='phone'] .volt-navigator-air__action:active {
+    background: var(--lg-card-sunken);
+}
+
+/* ------------------------------------------------------------------ */
+/* Touch layout: phone friends list, the same glass window with pill   */
+/* tabs, a pill search field and pill buttons.                         */
+/* ------------------------------------------------------------------ */
+
+html[data-volt-touch='on'] .volt-friends-touch {
+    color: var(--lg-text);
+    font-family: var(--lg-font);
+    image-rendering: auto;
+}
+
+html[data-volt-touch='on'] .volt-friends-touch::before {
+    display: none;
+}
+
+/* A phone window that fills the screen paints the header colours of the standard look behind its frame. */
+html[data-volt-device='phone'] .draggable-window[data-volt-window='screen'] {
+    background: var(--lg-top-light), var(--lg-glass-solid);
+}
+
+html[data-volt-touch='on'] .volt-friends-touch .vft-title {
+    color: var(--lg-text);
+}
+
+html[data-volt-touch='on'] .volt-friends-touch .vft-close {
+    background: none;
+}
+
+html[data-volt-touch='on'] .volt-friends-touch .vft-close::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 8px;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-danger) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='m9.5 9.5 9 9m0-9-9 9' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / 28px 28px no-repeat;
+    box-shadow: inset 0 0 0 1px rgba(120, 0, 0, 0.18);
+    transition: scale var(--lg-motion) var(--lg-ease);
+}
+
+html[data-volt-touch='on'] .volt-friends-touch .vft-close:active {
+    filter: none;
+}
+
+html[data-volt-touch='on'] .volt-friends-touch .vft-close:active::before {
+    background-color: var(--lg-danger-pressed);
+    scale: 0.9;
+}
+
+html[data-volt-touch='on'] .volt-friends-touch .vft-tabs {
+    align-items: center;
+    gap: 4px;
+    padding: 0 6px;
+    background: transparent;
+}
+
+html[data-volt-touch='on'] .volt-friends-touch .vft-tabs::after {
+    display: none;
+}
+
+html[data-volt-touch='on'] .volt-friends-touch .vft-tab {
+    height: 34px;
+    margin: 0;
+    border: 0;
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-tab);
+    color: var(--lg-text-soft);
+    font-size: 13px;
+    line-height: 34px;
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+html[data-volt-touch='on'] .volt-friends-touch .vft-tab:active {
+    transform: scale(0.96);
+}
+
+html[data-volt-touch='on'] .volt-friends-touch .vft-tab.is-active {
+    height: 34px;
+    background: var(--lg-card);
+    box-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), inset 0 0 0 1px var(--lg-hairline);
+    color: var(--lg-text);
+}
+
+html[data-volt-touch='on'] .volt-friends-touch :is(.vft-field, .vft-bar, .vft-list) {
+    background: transparent;
+}
+
+html[data-volt-touch='on'] .volt-friends-touch .vft-field input {
+    border-color: var(--lg-hairline-strong);
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card) var(--lg-magnifier) 13px center / 16px 16px no-repeat;
+    box-shadow: none;
+    color: var(--lg-text);
+}
+
+html[data-volt-touch='on'] .volt-friends-touch .vft-field input::placeholder {
+    color: var(--lg-text-muted);
+}
+
+html[data-volt-touch='on'] .volt-friends-touch .vft-list {
+    margin: 0 8px 5px;
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+html[data-volt-touch='on'] .volt-friends-touch .vft-section-header {
+    border-bottom-color: var(--lg-hairline);
+    background: transparent;
+    color: var(--lg-text);
+}
+
+html[data-volt-touch='on'] .volt-friends-touch .vft-row {
+    border-bottom-color: var(--lg-hairline);
+    background: var(--lg-card);
+}
+
+html[data-volt-touch='on'] .volt-friends-touch .vft-row:nth-child(odd) {
+    background: var(--lg-card-soft);
+}
+
+html[data-volt-touch='on'] .volt-friends-touch .vft-row.is-selected {
+    background: var(--lg-select-soft);
+}
+
+html[data-volt-touch='on'] .volt-friends-touch .vft-row-sub {
+    color: var(--lg-text-muted);
+}
+
+html[data-volt-touch='on'] .volt-friends-touch .vft-bar {
+    border-top: 0;
+}
+
+html[data-volt-touch='on'] .volt-friends-touch .vft-button {
+    border-width: 0;
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    color: var(--lg-text);
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+html[data-volt-touch='on'] .volt-friends-touch .vft-button:active:not(:disabled) {
+    background: var(--lg-card-sunken);
+    transform: scale(0.97);
 }
 
 /* ------------------------------------------------------------------ */
