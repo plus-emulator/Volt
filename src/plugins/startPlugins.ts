@@ -291,6 +291,9 @@ const followServer = (part: LinkedPart, freezeCheck: FreezeCheck) => {
 export const startPlugins = async (deployBaseUrl: string) => {
     const ids = readEnabledIds();
 
+    // The forms of plugin Wired boxes need no client part, so Volt takes their list also without plugins.
+    listenForServerPlugins();
+
     if (isSafeMode()) {
         console.info('[plugins] safe mode: Volt starts without plugins');
         ids.forEach((id) => setPluginStatus(id, { state: 'safe' }));
@@ -300,7 +303,6 @@ export const startPlugins = async (deployBaseUrl: string) => {
 
     if (!ids.length) return;
 
-    listenForServerPlugins();
     ids.forEach((id) => setPluginStatus(id, { state: 'loading' }));
 
     const freezeCheck = await openFreezeCheck();

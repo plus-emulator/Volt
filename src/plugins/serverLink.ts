@@ -1,10 +1,12 @@
 import { GetCommunication, GetEventDispatcher, PluginMessageComposer, PluginMessageEvent, VoltEventType } from '@volt/renderer';
 import { ID_PATTERN } from './loading';
+import { takeWiredList } from './wiredEditors';
 
 /** The messages of Volt itself on the plugin message packet. The contract is `docs/plugins/client-messages.md` of the emulator. */
 const PLUGIN_LIST = 'volt.plugins';
 const READY_SIGNAL = 'volt.ready';
 const ERROR_REPORT = 'volt.error';
+const WIRED_LIST = 'volt.wired';
 
 /** The emulator allows 10 ready signals and 10 error reports per minute. The longer window leaves room for network delays. */
 const SIGNALS_PER_WINDOW = 10;
@@ -214,6 +216,11 @@ const receive = (event: PluginMessageEvent) => {
         return;
     }
 
+    if (name === WIRED_LIST) {
+        takeWiredList(data);
+        return;
+    }
+
     const dot = name.indexOf('.');
 
     if (dot > 0) routes.get(name.slice(0, dot))?.(name, requestId, data);
@@ -221,7 +228,7 @@ const receive = (event: PluginMessageEvent) => {
 
 let isListening = false;
 
-/** Starts to listen for the list of server plugins. It must run before Volt releases the login packets, so the first list is not lost. */
+/** Starts to listen for the lists of server plugins and Wired editors. It must run before Volt releases the login packets, so the first lists are not lost. */
 export const listenForServerPlugins = () => {
     if (isListening) return;
 

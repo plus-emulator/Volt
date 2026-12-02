@@ -481,6 +481,63 @@ export interface HookOptions {
  */
 export interface PluginHooks {
     on<N extends PluginHookName>(name: N, handler: (value: Readonly<PluginHookValues[N]>) => HookAnswer<PluginHookValues[N]>, options?: HookOptions): PluginHandle;
+export type WiredKind = 'effect' | 'condition' | 'trigger';
+
+/** A field that edits one int slot of the box. */
+export interface WiredSlotField<Type extends 'number' | 'check' | 'choice' | 'team'> {
+    type: Type;
+    label: string;
+    slot: number;
+    min: number;
+    max: number;
+    default: number;
+}
+
+/**
+ * A field of a plugin box, from the list that the emulator sends. A `check` is 0 or 1, a `choice` is the index of an option,
+ * a `team` is 1 red, 2 green, 3 blue or 4 yellow. A box has at most one `text`, `furni`, `userSource`, `furniSource` and `delay`.
+ */
+export type WiredField =
+    | WiredSlotField<'number' | 'check' | 'team'>
+    | (WiredSlotField<'choice'> & { options: string[] })
+    | { type: 'text' | 'furni'; label: string; max: number }
+    | { type: 'userSource' | 'furniSource' | 'delay'; label: string };
+
+/** A plugin box whose editor Volt draws. */
+export interface WiredEditorEntry {
+    kind: WiredKind;
+    /** The code in the editor packet, from 20000 to 29999. */
+    code: number;
+    plugin: string;
+    box: string;
+    /** 2 for a form that Volt builds from the fields, 3 for an editor of the client part. */
+    way: 2 | 3;
+    component?: string;
+    fields: WiredField[];
+}
+
+/** The settings of the box in the editor. Volt saves them when the player clicks the save button. */
+export interface WiredBoxValues {
+    /** The int of each slot, from slot 0 to the highest slot of a field. */
+    numbers: number[];
+    text: string;
+    /** 0 the furni of the event, 100 the picked furni, 200 the selector, 201 the signal. */
+    furniSource: number;
+    /** 0 the user of the event, 200 the selector, 201 the signal. */
+    userSource: number;
+    /** The delay of an effect, as the hotel's effects save it. */
+    delay: number;
+}
+
+/**
+ * The props of an editor of a client part. Draw the fields of the box with the Wired form parts. Volt draws the frame, the
+ * title, the furni picks, the delay, the furni and user sources, and the save and cancel buttons.
+ */
+export interface WiredEditorProps {
+    box: WiredEditorEntry;
+    values: WiredBoxValues;
+    /** Changes some of the values. The emulator checks them when the player saves, and keeps the old settings when they do not fit. */
+    change(values: Partial<WiredBoxValues>): void;
 }
 
 export interface PluginStore<T> {
