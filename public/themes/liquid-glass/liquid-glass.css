@@ -2822,15 +2822,16 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
         background: var(--lg-card) !important;
     }
 
+    /* The selected row has the pale blue of the other lists and the bold label. */
     .volt-catalog-window .volt-catalog-navigation-item::before,
     .volt-catalog-window .volt-catalog-navigation-node.is-child .volt-catalog-navigation-item::before {
         border-radius: 8px !important;
-        background: var(--lg-select) !important;
+        background: var(--lg-select-soft) !important;
     }
 
-    /* A hovered row is a soft blue with the normal label, so it never looks like the selected row. */
+    /* A hovered row keeps the normal label, so it never looks like the selected row. */
     .volt-catalog-window .volt-catalog-navigation-item:hover:not(.is-active)::before {
-        background: var(--lg-select-soft) !important;
+        background: var(--lg-select-hover) !important;
     }
 
     .volt-catalog-window .volt-catalog-navigation-item:hover:not(.is-active) .volt-catalog-navigation-label-normal {
@@ -2889,6 +2890,11 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
 
     .volt-catalog-window .volt-catalog-grid-density-standard .layout-grid-item.uses-single-price-template:not(.is-active):hover::before {
         height: 62px !important;
+    }
+
+    /* The offer grid of a palette page is one short row, so the ring and the hover fill end with the icon and the price. */
+    .volt-catalog-window .is-recolorable .volt-catalog-grid-density-standard .layout-grid-item.uses-single-price-template:is(.is-active, :hover)::before {
+        height: 53px !important;
     }
 
     .volt-catalog-window .volt-catalog-grid-density-standard .layout-grid-item.uses-base-grid-template:not(.is-active):hover::before {
@@ -3067,8 +3073,11 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
     top: 4px;
 }
 
-/* A smaller grip keeps a clear gap to the controls that end in the corner of the page. */
+/* A smaller grip in the round corner of the window, so it keeps a clear gap to the controls that end in the corner of
+   the page. */
 [data-volt-part='window'].volt-catalog-window > .volt-card-resize-handle::after {
+    right: 2px;
+    bottom: 1px;
     width: 5px;
     height: 5px;
 }
@@ -3095,6 +3104,11 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
 .volt-catalog-window .volt-catalog-standard-header {
     box-shadow: none;
     clip-path: inset(0 7px round var(--lg-radius-card));
+}
+
+/* A page text of four lines keeps a small gap to the bottom edge of the header. */
+.volt-catalog-window .volt-catalog-standard-header-copy {
+    translate: 0 -2px;
 }
 
 .volt-catalog-window :is(.volt-catalog-search-shell, .volt-cfp-voucher-input) input {
@@ -3279,7 +3293,12 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
 }
 
 .volt-catalog-gift-name-border::before {
+    border-color: var(--lg-control-edge);
     border-radius: var(--lg-radius-full);
+}
+
+.volt-catalog-gift-name-input::placeholder {
+    color: var(--lg-text-muted);
 }
 
 .volt-catalog-gift-name-border {
@@ -3335,9 +3354,9 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
     width: 330px;
 }
 
-/* The caption picture of these two drop-downs sits 1 px low in the 24 px pill. */
-.volt-catalog-roomads-layout .habbo-dropmenu-caption.is-native {
-    translate: 0 -1px;
+/* The Ubuntu caption picture of a drop-down has more room above its capitals than the shared caption assumes. */
+.volt-catalog-window .habbo-dropmenu--ubuntu .habbo-dropmenu-caption.is-native {
+    translate: 0 -2px;
 }
 
 /* The swatches stand on the glass; Volt's grey band behind them is wider than the row. */
@@ -3475,6 +3494,30 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
 
 .volt-catalog-window .volt-catalog-standard-buy-button:is(:disabled, .pointer-events-none) .volt-catalog-buy-caption {
     opacity: 0.45;
+}
+
+/* The search field sits in the corner of the side column, which cuts what lies outside it. The column keeps room for
+   the focus ring of the field. */
+.volt-catalog-window .volt-catalog-sidebar {
+    overflow: clip;
+    overflow-clip-margin: 3px;
+}
+
+/* Keyboard focus. The pencil button is round. Rows, tiles and the buttons of the bottom row touch the edge of a box
+   that cuts what lies outside it, so their ring lies inside them. */
+@layer volt-theme-force {
+    .volt-catalog-window .volt-catalog-search-pen:focus-visible {
+        border-radius: var(--lg-radius-full) !important;
+    }
+
+    .volt-catalog-window :is(.volt-catalog-navigation-item, .layout-grid-item, .volt-catalog-standard-button):focus-visible {
+        border-radius: var(--lg-radius-sm) !important;
+        outline-offset: -2px !important;
+    }
+
+    .volt-catalog-window .volt-catalog-standard-button:focus-visible {
+        border-radius: var(--lg-radius-full) !important;
+    }
 }
 
 /* ------------------------------------------------------------------ */
@@ -6987,7 +7030,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 }
 
 /* Boxes drawn with skin images are white cards. Their transparent skin border keeps the inner places, so the edge is a ring outside it. */
-.volt-catalog-window :is(.volt-air-club-vip-item, .volt-catalog-trophy-inscription, .volt-catalog-pet-name-box, .volt-air-bundle-grid-border, .volt-air-bundle-info) {
+.volt-catalog-window :is(.volt-air-club-vip-item, .volt-catalog-trophy-inscription, .volt-air-bundle-grid-border, .volt-air-bundle-info, .volt-bc-offer, .volt-catalog-guild-members-only, .volt-catalog-pets-info-panel) {
     border-color: transparent;
     border-image: none;
     border-radius: var(--lg-radius-sm);
@@ -6999,6 +7042,11 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     border-image: none;
 }
 
+/* The gift cards fill the list up to the slim scroll bar. */
+.volt-catalog-window .volt-catalog-club-gift {
+    width: calc(100% - 22px);
+}
+
 .volt-catalog-window .volt-catalog-club-gift::before {
     border: 1px solid var(--lg-hairline-strong);
     border-image: none;
@@ -7008,8 +7056,13 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 
 /* Buttons drawn with skin images are white pills. */
 @layer volt-theme-force {
+    /* A 28 px pill like the other buttons of the catalogue, on the middle line of the 30 px box of the standard look. */
     .volt-catalog-window .volt-club-offer-action {
-        border-color: transparent !important;
+        height: 28px !important;
+        min-height: 28px !important;
+        margin-top: 1px !important;
+        padding: 0 11px !important;
+        border-width: 0 !important;
         border-image: none !important;
         border-radius: var(--lg-radius-full) !important;
         background: var(--lg-card) padding-box !important;
@@ -7096,6 +7149,250 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     border-radius: var(--lg-radius-full);
     background: var(--lg-card);
     box-shadow: var(--lg-tab-selected-shadow);
+}
+
+/* A bundle without an info text has no info card. */
+.volt-catalog-window .volt-air-bundle-info:empty {
+    visibility: hidden;
+}
+
+/* Title bars of offer cards: a soft band with dark text. The titles are white text rasters, so they are drawn dark. */
+.volt-catalog-window :is(.volt-bc-offer-header, .volt-air-club-vip-item-header) {
+    border-color: transparent;
+    border-image: none;
+    border-radius: 7px;
+    background: var(--lg-card-sunken) border-box;
+}
+
+.volt-catalog-window :is(.volt-bc-offer-name, .volt-air-club-vip-item-header) canvas,
+.volt-catalog-window .volt-bc-button-caption canvas,
+.volt-catalog-window :is(.volt-catalog-guild-members-only-text, .volt-catalog-pets-info-text, .volt-air-info-recycler .volt-catalog-air-html) canvas {
+    filter: brightness(0.15);
+}
+
+/* Builders Club buttons: white pills like the other offer buttons; "Subscribe" is the main action. The pill is 28 px
+   high inside the fixed box of the button. */
+.volt-catalog-window .volt-bc-button {
+    border-image: none;
+}
+
+.volt-catalog-window .volt-bc-button::before {
+    position: absolute;
+    top: round(calc(50% - 14px), 1px);
+    right: -5px;
+    left: -5px;
+    height: 28px;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    content: '';
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+.volt-catalog-window .volt-bc-button:hover:not(:disabled)::before {
+    background: var(--lg-select-hover);
+}
+
+.volt-catalog-window .volt-bc-button:active:not(:disabled)::before {
+    background: var(--lg-card-sunken);
+}
+
+.volt-catalog-window .volt-bc-button:disabled::before {
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-catalog-window .volt-bc-button:disabled .volt-bc-button-caption {
+    opacity: 0.45;
+}
+
+.volt-catalog-window .volt-bc-subscription > .volt-bc-button.is-big:not(:disabled)::before {
+    background: var(--lg-accent);
+    box-shadow: inset 0 0 0 1px var(--lg-accent-edge);
+}
+
+.volt-catalog-window .volt-bc-subscription > .volt-bc-button.is-big:hover:not(:disabled)::before {
+    background: var(--lg-accent-hover);
+}
+
+.volt-catalog-window .volt-bc-subscription > .volt-bc-button.is-big:active:not(:disabled)::before {
+    background: var(--lg-accent-pressed);
+}
+
+/* Price tags: the white pill of the furni pages. */
+.volt-catalog-window .volt-catalog-price-frame {
+    border-color: transparent;
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card) border-box;
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.volt-catalog-window .volt-catalog-pet-price::before {
+    border: 1px solid var(--lg-hairline-strong);
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card);
+}
+
+/* Lists and info panels drawn with skin images are white cards. */
+.volt-catalog-window :is(.volt-catalog-pet-colour-grid-shell, .volt-catalog-badge-product-picker, .volt-catalog-market-search, .volt-catalog-recycler-prize-level, .volt-air-info-recycler)::before {
+    border: 1px solid var(--lg-hairline);
+    border-image: none;
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card);
+}
+
+.volt-catalog-window .volt-catalog-recycler-prize-header {
+    border-bottom-color: transparent;
+}
+
+.volt-catalog-window .volt-catalog-recycler-prize-grid {
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card-soft);
+}
+
+.volt-catalog-window .volt-catalog-recycler-prize-tile {
+    border-radius: 8px;
+}
+
+.volt-catalog-window .volt-catalog-recycler-prize-tile:hover {
+    background: var(--lg-select-hover);
+}
+
+.volt-catalog-window .volt-catalog-recycler-prize-tile.is-active {
+    background: var(--lg-select-soft);
+    box-shadow: inset 0 0 0 2px var(--lg-select);
+}
+
+/* The furni preview of the badge display has the round corners of the other previews. */
+.volt-catalog-window .volt-catalog-badge-preview {
+    overflow: hidden;
+    border-radius: var(--lg-radius-card);
+    background-color: var(--lg-card-sunken);
+}
+
+.volt-catalog-window .volt-catalog-badge-tile {
+    border-color: transparent;
+    border-image: none;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card) border-box;
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-catalog-window .volt-catalog-badge-tile:hover {
+    background-color: var(--lg-select-hover);
+}
+
+.volt-catalog-window .volt-catalog-badge-tile.is-selected {
+    background-color: var(--lg-select-soft);
+    box-shadow: inset 0 0 0 2px var(--lg-select);
+}
+
+/* One-line fields drawn with skin images are 24 px pills with the edge of the other fields and no second frame inside. */
+/* Their skin border places the field inside, so the edge is an outline on the outer edge. */
+.volt-catalog-window :is(.volt-catalog-badge-search, .volt-catalog-pet-name-box) {
+    height: 24px;
+    border-color: transparent;
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card) border-box;
+    box-shadow: none;
+    outline: 1px solid var(--lg-control-edge);
+    outline-offset: -1px;
+}
+
+.volt-catalog-window .volt-catalog-market-own-search::before {
+    bottom: 2px;
+    border: 0;
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-control-edge);
+}
+
+.volt-catalog-window :is(.volt-catalog-badge-search, .volt-catalog-pet-name-box):focus-within {
+    outline-color: var(--lg-select-edge);
+    box-shadow: 0 0 0 2px rgba(99, 197, 233, 0.4);
+}
+
+.volt-catalog-window .volt-catalog-market-own-search:focus-within::before {
+    box-shadow: var(--lg-field-focus);
+}
+
+@layer volt-theme-force {
+    .volt-catalog-window :is(.volt-catalog-badge-search, .volt-catalog-pet-name-box, .volt-catalog-market-own-search, .volt-catalog-market-input) input,
+    .volt-catalog-window :is(.volt-catalog-badge-search, .volt-catalog-pet-name-box, .volt-catalog-market-own-search, .volt-catalog-market-input) input:focus {
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        outline: 0 !important;
+    }
+}
+
+.volt-catalog-window :is(.volt-catalog-badge-search, .volt-catalog-market-own-search) input::placeholder {
+    color: var(--lg-text-muted);
+}
+
+.volt-catalog-window .volt-catalog-market-own-placeholder canvas {
+    filter: brightness(0.6);
+}
+
+/* The marketplace check box is the check box of the theme. */
+@layer volt-theme-force {
+    .volt-catalog-window .volt-catalog-market-checkbox > input {
+        border: 1px solid var(--lg-control-edge) !important;
+        border-radius: 5px !important;
+        background: var(--lg-card) no-repeat center / 11px 11px !important;
+        image-rendering: auto;
+    }
+
+    .volt-catalog-window .volt-catalog-market-checkbox > input:checked {
+        border-color: rgba(20, 110, 50, 0.4) !important;
+        background-color: var(--lg-on) !important;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.6-5' fill='none' stroke='%23fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    }
+}
+
+/* The fields of the advanced marketplace search are pills like the other one-line fields. */
+.volt-catalog-window .volt-catalog-market-input {
+    border-color: transparent;
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card) border-box;
+    outline: 1px solid var(--lg-control-edge);
+    outline-offset: -1px;
+}
+
+.volt-catalog-window .volt-catalog-market-input:focus-within {
+    outline-color: var(--lg-select-edge);
+    box-shadow: 0 0 0 2px rgba(99, 197, 233, 0.4);
+}
+
+/* Colour swatches: the rounded swatches of the gift dialog. */
+.volt-catalog-window .volt-catalog-colour-swatch {
+    border-radius: 6px;
+    background: transparent;
+}
+
+.volt-catalog-window .volt-catalog-colour-swatch::before {
+    inset: 1px;
+    border-radius: 6px;
+    background: var(--volt-swatch-colour, var(--lg-card));
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    mask: none;
+}
+
+.volt-catalog-window .volt-catalog-colour-swatch.is-chosen::after {
+    inset: 1px;
+    border-radius: 6px;
+    background: none;
+    box-shadow: inset 0 0 0 2px var(--lg-select), inset 0 0 0 3px var(--lg-card);
+}
+
+.volt-catalog-window .volt-catalog-colour-swatch:active {
+    transform: scale(0.94);
 }
 
 /* ------------------------------------------------------------------ */
