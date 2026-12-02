@@ -8,10 +8,10 @@ import {
     clearSafeStartMark,
     fetchJson,
     folderFileUrl,
-    ID_PATTERN,
+    ID_RULE,
     isSafeMode,
+    isValidId,
     LOAD_TIME_LIMIT_MS,
-    RESERVED_IDS,
     styleFileUrls,
     timeLimit,
     versionedUrl,
@@ -63,11 +63,15 @@ const readEnabledIds = (): string[] => {
 
     return [...new Set(value)]
         .filter((id) => {
-            const isValid = typeof id === 'string' && ID_PATTERN.test(id) && !RESERVED_IDS.includes(id);
+            if (isValidId(id)) return true;
 
-            if (!isValid) console.error(`[plugins] "${id}" is not a valid plugin id`);
+            const shownId = typeof id === 'string' ? id : JSON.stringify(id);
+            const problem = `"${shownId}" in plugins.enabled is not a valid plugin id: ${ID_RULE}`;
 
-            return isValid;
+            console.error(`[plugins] ${problem}`);
+            setPluginStatus(shownId, { state: 'failed' });
+            addPluginProblem(shownId, 'config', new Error(problem));
+            return false;
         })
         .sort();
 };

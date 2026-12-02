@@ -1,6 +1,11 @@
 /** The rule for plugin and theme ids: the folder name, also on the server. */
 export const ID_PATTERN = /^[a-z][a-z0-9]{2,23}$/;
-export const RESERVED_IDS = ['core', 'volt'];
+const RESERVED_IDS = ['core', 'volt'];
+
+export const isValidId = (value: unknown): value is string => typeof value === 'string' && ID_PATTERN.test(value) && !RESERVED_IDS.includes(value);
+
+export const ID_RULE = 'an id has 3 to 24 lower-case letters and digits, starts with a letter, and is not "core" or "volt"';
+
 export const LOAD_TIME_LIMIT_MS = 10_000;
 /** A background tab draws no frames, so a start mark also goes after this time. */
 const FRAME_TIME_LIMIT_MS = 1_000;
