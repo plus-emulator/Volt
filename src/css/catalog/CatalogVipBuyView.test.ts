@@ -24,7 +24,9 @@ describe('club membership catalog layout', () => {
         expect(wideOffer).toContain('width: 320px');
         expect(wideOffer).toContain('height: 75px');
         expect(css).toContain('left: 225px');
-        expect(sharedCss).toContain('border-image-source: var(--habbo-skin-shiny-thick-green)');
+        // The green button is a named image, so a theme can replace it. Its standard image is the AIR shiny green button.
+        expect(sharedCss).toContain('border-image-source: var(--volt-image-button-green)');
+        expect(readFileSync(join(process.cwd(), 'src/css/habbo/ThemeImages.css'), 'utf8')).toMatch(/--volt-image-button-green:\s*url\("[^"]*button-shiny-thick-green-default\.png"\)/);
     });
 
 });

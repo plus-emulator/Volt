@@ -45,8 +45,12 @@ describe('catalog navigation item accessibility', () => {
 
     it('keeps the standard selection palette', () => {
         const css = readFileSync(resolve(process.cwd(), 'src/css/catalog/CatalogView.css'), 'utf8');
+        const values = readFileSync(resolve(process.cwd(), 'src/css/habbo/HabboTheme.css'), 'utf8');
 
-        expect(css).toMatch(/--catalog-standard-select:\s*#63c5e9/);
-        expect(css).toMatch(/--catalog-standard-select-outer:\s*#82d1ed/);
+        // The catalog reads the named values of the palette, so a theme can change them. Their standard values are the AIR colours.
+        expect(css).toMatch(/--catalog-standard-select:\s*var\(--habbo-select\)/);
+        expect(css).toMatch(/--catalog-standard-select-outer:\s*var\(--habbo-select-outer\)/);
+        expect(values).toMatch(/--habbo-select:\s*#63c5e9/);
+        expect(values).toMatch(/--habbo-select-outer:\s*#82d1ed/);
     });
 });
