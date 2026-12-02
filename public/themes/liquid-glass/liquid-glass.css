@@ -2397,11 +2397,18 @@ input[type='radio']:active {
 }
 
 @layer volt-theme-force {
-    .volt-inventory-window :is(.volt-inventory-filter-search, .volt-inventory-filter-choice)::before,
-    .volt-inventory-filter-menu::before {
+    .volt-inventory-window :is(.volt-inventory-filter-search, .volt-inventory-filter-choice)::before {
         border: 1px solid var(--lg-hairline-strong) !important;
         border-image: none !important;
         border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) !important;
+    }
+
+    /* The open list is a rounded box like the other drop-down lists, not a pill. */
+    .volt-inventory-filter-menu::before {
+        border: 1px solid var(--lg-hairline) !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-sm) !important;
         background: var(--lg-card) !important;
     }
 
@@ -2444,6 +2451,12 @@ input[type='radio']:active {
     display: none;
 }
 
+/* The tab width is measured for the classic font, so the label is centred in its pill. */
+.volt-inventory-window .volt-inventory-tab-label {
+    text-align: center;
+    text-indent: 0;
+}
+
 .volt-inventory-window .volt-inventory-filter-bar::before {
     display: none;
 }
@@ -2455,8 +2468,20 @@ input[type='radio']:active {
 }
 
 .volt-inventory-window .volt-inventory-filter-search input.volt-inventory-filter-input {
+    top: 3px;
     left: 7px;
     border: 0;
+}
+
+/* The search field has the top and the height of the two drop-downs beside it, and shows its focus on its edge. */
+.volt-inventory-window .volt-inventory-filter-search {
+    top: 2px;
+    height: 21px;
+}
+
+.volt-inventory-window .volt-inventory-filter-search:focus-within::before {
+    border-color: var(--lg-select-edge);
+    box-shadow: 0 0 0 2px rgba(99, 197, 233, 0.4);
 }
 
 .volt-inventory-window .volt-inventory-filter-select {
@@ -2491,16 +2516,25 @@ input[type='radio']:active {
     box-shadow: inset 0 0 0 2px var(--lg-select);
 }
 
-/* Badge tiles use the whole 42 px cell, so the 40 px badge has a margin; the ring of the picked badge lies above it. */
+/* Badge tiles use the whole 42 px cell, because a badge is 40 px. The ring of the picked badge lies outside its tile, in
+   the gap to the next tile, so it never touches the badge. */
 .volt-inventory-badge-cell::before {
     inset: 0;
     border-radius: 8px;
 }
 
 .volt-inventory-badge-cell.is-selected::after {
-    inset: 0;
+    inset: -2px;
     z-index: 2;
-    border-radius: 8px;
+    border-radius: 10px;
+}
+
+:is(.volt-inventory-badges-owned-grid, .volt-inventory-badges-wearing-grid) {
+    gap: 3px;
+}
+
+.volt-inventory-badges-owned-grid {
+    padding: 2px;
 }
 
 /* The badge details are a white card with the same 5 px gap to the body on three sides. The 3 px border keeps the
@@ -2515,18 +2549,37 @@ input[type='radio']:active {
     outline-offset: -1px;
 }
 
-/* The tall shop button of an empty tab is a rounded square, not a round blob. */
+/* Every plain button of the inventory is a 22 px pill around its caption. The tall boxes of the badge and shop buttons
+   keep their size and place; only the pill inside them is smaller. */
 .volt-inventory-empty-shop::before {
-    border-radius: 16px;
+    inset: 14px 0 15px;
 }
 
-/* The two stacked buttons are 1 px apart; their pills are 2 px lower, so they keep a gap to each other and to the edge. */
-.volt-inventory-furni-actions .air-skin-button::before {
-    inset: 1px 0;
+.volt-inventory-badges-footer .volt-inventory-btn-wear::before {
+    inset: 3px 0;
 }
 
+/* The two stacked buttons keep a gap to each other, to the text above and to the bottom edge of the card. */
+.volt-inventory-furni-actions {
+    gap: 2px;
+    margin-top: 8px;
+}
+
+.volt-inventory-furni-details {
+    padding-bottom: 4px;
+}
+
+/* The count is a small filled pill in the blue of Volt's count plate, inside the round corner of the tile. */
 .volt-inventory-window .volt-inventory-thumb > .bg-red-700 {
-    border-radius: 6px;
+    top: 4px;
+    right: 4px;
+    min-width: 13px;
+    height: 13px;
+    padding: 3px 3px 0 4px;
+    border: 0;
+    border-radius: var(--lg-radius-full);
+    background: #2f6982;
+    color: #ffffff;
 }
 
 /* ------------------------------------------------------------------ */
