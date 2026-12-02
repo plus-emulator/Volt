@@ -6766,6 +6766,11 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     border-radius: var(--lg-radius-sm);
 }
 
+.volt-group-native__field:not(.is-plain):focus-within {
+    border-color: var(--lg-select-edge);
+    box-shadow: var(--lg-field-focus);
+}
+
 /* Text keeps a gap to the round ends of its field, also when Volt shows it as a text picture. */
 .volt-group-native__field:not(.is-multiline) .volt-group-native__input {
     padding-right: 10px;
@@ -6782,11 +6787,163 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     padding-left: 6px;
 }
 
+.volt-group-native__field.is-multiline .volt-group-native__field-text {
+    left: 5px;
+}
+
+/* The tabs of the group manager are the segmented control of the theme, inside the white card. */
+.volt-group-native__tabs {
+    top: 85px;
+    left: 12px;
+    display: flex;
+    gap: 2px;
+    width: 368px;
+}
+
+.volt-group-native__tab {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    padding-bottom: 0;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-tab);
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+.volt-group-native__tab::before {
+    display: none;
+}
+
+.volt-group-native__tab:hover {
+    background: var(--lg-tab-hover);
+}
+
+.volt-group-native__tab:active {
+    translate: 0 1px;
+}
+
+.volt-group-native__tab.is-selected {
+    background: var(--lg-card);
+    box-shadow: var(--lg-tab-selected-shadow);
+}
+
+@layer volt-theme-force {
+    .volt-group-native__tab {
+        left: auto !important;
+        padding-left: 0 !important;
+    }
+}
+
 .volt-group-native__box:is(.is-white, .is-cc, .is-gray)::before {
     border: 1px solid var(--lg-hairline-strong);
     border-image: none;
     border-radius: var(--lg-radius-sm);
     background: var(--lg-card);
+}
+
+/* The khaki and beige areas of the badge, colour and settings steps are light inner cards. */
+.volt-group-native__box:is(.is-tan, .is-dark, .is-slot, .is-outline)::before {
+    border: 0;
+    border-image: none;
+    border-radius: var(--lg-radius-sm);
+}
+
+.volt-group-native__box.is-tan::before {
+    border-radius: 8px;
+    background: var(--lg-card-soft);
+}
+
+.volt-group-native__box:is(.is-white, .is-outline) > .volt-group-native__box.is-tan::before {
+    background: transparent;
+}
+
+.volt-group-native__box.is-dark::before {
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-group-native__box.is-slot::before {
+    background: var(--lg-card);
+}
+
+.volt-group-native__box.is-outline::before {
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+/* The buy bar is a white card, and Purchase is the yellow main button of the window. */
+.volt-group-native__box.is-yellow::before {
+    border: 0;
+    border-image: none;
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.volt-group-native__box.is-yellow > .volt-group-native__text canvas {
+    mix-blend-mode: multiply;
+    filter: grayscale(1) brightness(1.32);
+}
+
+.volt-group-native__box.is-gray:has(> .volt-group-native__buy-icon) > .volt-group-native__text canvas {
+    mix-blend-mode: multiply;
+    filter: grayscale(1) brightness(1.5);
+}
+
+.volt-group-native__box:is(.is-yellow, .is-gray) > .volt-group-native__button {
+    translate: -2px 0;
+}
+
+@layer volt-theme-force {
+    .volt-group-native__box:is(.is-yellow, .is-gray) > .volt-group-native__button {
+        padding-left: 0 !important;
+    }
+
+    .volt-group-native__box.is-yellow > .volt-group-native__button:not(:disabled) {
+        background: var(--lg-accent) border-box !important;
+        box-shadow: 0 0 0 1px var(--lg-accent-edge);
+    }
+
+    .volt-group-native__box.is-yellow > .volt-group-native__button:hover:not(:disabled) {
+        background: var(--lg-accent-hover) border-box !important;
+    }
+
+    .volt-group-native__box.is-yellow > .volt-group-native__button:active:not(:disabled) {
+        background: var(--lg-accent-pressed) border-box !important;
+    }
+}
+
+/* The part buttons of the badge editor are white tiles like the other icon buttons. */
+.volt-group-native__layer-part {
+    border-color: transparent;
+    border-image: none;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    image-rendering: auto;
+}
+
+.volt-group-native__layer-part:hover {
+    background: var(--lg-select-hover);
+}
+
+/* The chosen symbol has the soft blue ring of the other chosen tiles instead of the black frame. */
+.volt-group-native__part-item > .volt-group-native__part-selected {
+    opacity: 0;
+}
+
+.volt-group-native__part-item:hover .volt-group-native__box.is-tan::before {
+    background: var(--lg-select-hover);
+}
+
+.volt-group-native__part-item:has(> .volt-group-native__part-selected) .volt-group-native__box.is-tan::before {
+    background: var(--lg-select-soft);
+    box-shadow: inset 0 0 0 2px var(--lg-select);
+}
+
+/* The big heading of a step keeps a gap to the right edge of the white card. */
+.volt-group-native__client > .volt-group-native__text.is-clipped {
+    translate: -6px 0;
 }
 
 .volt-group-native__button {
@@ -6818,6 +6975,40 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 
 .volt-group-native__button:disabled {
     opacity: 0.5;
+}
+
+/* Radio buttons and check boxes of the group and forum windows are the controls of the theme, in their own sizes. */
+.volt-group-native__check {
+    box-sizing: border-box;
+    border: 1px solid var(--lg-control-edge);
+    background: var(--lg-card) no-repeat center / 11px 11px;
+    image-rendering: auto;
+    transition: transform var(--lg-motion) var(--lg-ease);
+}
+
+.volt-group-native__check.is-radio {
+    border-radius: var(--lg-radius-full);
+    background-image: none;
+}
+
+.volt-group-native__check.is-radio.is-checked {
+    border-color: var(--lg-select-edge);
+    background: radial-gradient(circle, #ffffff 0 3px, var(--lg-select) 3.5px);
+}
+
+.volt-group-native__check.is-checkbox {
+    border-radius: 5px;
+    background-image: none;
+}
+
+.volt-group-native__check.is-checkbox.is-checked {
+    border-color: rgba(20, 110, 50, 0.4);
+    background-color: var(--lg-on);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.6-5' fill='none' stroke='%23fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.volt-group-native__check:active {
+    transform: scale(0.9);
 }
 
 /* The window caption is white text on black, laid over with the blend mode screen. Inverted and laid over with multiply, it is dark on the glass. */
@@ -7659,6 +7850,18 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     left: 1px;
 }
 
+/* The page field is a small rounded box with its number in the middle. */
+@layer volt-theme-force {
+    .volt-card-shell input.volt-group-members__page-input {
+        border-radius: 6px !important;
+    }
+}
+
+.volt-group-members__page-input {
+    padding: 0;
+    text-align: center;
+}
+
 .volt-forum__client::before {
     background: transparent;
 }
@@ -7710,23 +7913,217 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     opacity: 0.5;
 }
 
-/* The blue button keeps its white label, so it stays blue: a darker blue for the contrast of the label. */
+/* The main button of each forum view is the yellow main button. Its white label is drawn on black with screen: inverted and
+   laid over with multiply, it is dark on the yellow. */
+@layer volt-theme-force {
+    .volt-forum .volt-forum__button.is-blue > .volt-group-native__text {
+        mix-blend-mode: multiply !important;
+    }
+}
+
+.volt-forum__button.is-blue > .volt-group-native__text canvas {
+    filter: invert(1);
+}
+
 .volt-forum__button.is-blue::before {
     border-image: none;
-    background: #0b7ea3;
-    box-shadow: inset 0 0 0 1px rgba(0, 40, 70, 0.25);
+    background: var(--lg-accent);
+    box-shadow: inset 0 0 0 1px var(--lg-accent-edge);
 }
 
 .volt-forum__button.is-blue:hover:not(:disabled)::before {
-    background: #0a8db6;
+    background: var(--lg-accent-hover);
 }
 
 .volt-forum__button.is-blue:active:not(:disabled)::before {
-    background: #096a8a;
+    background: var(--lg-accent-pressed);
 }
 
-.volt-forum__button.is-blue:disabled::before {
-    background: #7fb8cb;
+.volt-forum__button.is-blue:disabled {
+    opacity: 0.5;
+}
+
+/* The page buttons are rounded squares like the other icon buttons. */
+.volt-forum__button.is-plain::before {
+    border-radius: var(--lg-radius-sm);
+}
+
+/* The footer keeps the same gap to both window edges. */
+.volt-forum__footer > .volt-forum__button.is-grey {
+    translate: -3px 0;
+}
+
+.volt-forum__pager {
+    right: 7px;
+}
+
+/* The header keeps the colour of the group. The badge lies on a white tile and the settings chip is a white pill. */
+.volt-forum__header-icon {
+    background: transparent;
+}
+
+.volt-forum__header-icon::before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card);
+}
+
+.volt-forum__settings {
+    top: 54px;
+    right: 8px;
+    padding: 1px 8px 0 22px;
+}
+
+.volt-forum__settings::before {
+    border: 0;
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card);
+    box-shadow: 0 0 0 1px var(--lg-hairline-strong);
+    filter: none;
+}
+
+.volt-forum__settings:hover::before {
+    background: var(--lg-select-hover);
+}
+
+.volt-forum__settings > img {
+    left: 6px;
+    filter: brightness(0.25);
+}
+
+.volt-forum__settings canvas {
+    mix-blend-mode: multiply;
+    filter: invert(1);
+}
+
+/* Texts drawn on the old beige surface: the beige turns white and is laid over with multiply, so only the text shows. The pale
+   heading and the page number also get dark enough to read. */
+.volt-forum__client > .volt-group-native__text:not(.is-clipped) canvas,
+.volt-forum__status canvas {
+    mix-blend-mode: multiply;
+    filter: grayscale(1) brightness(1.1);
+}
+
+.volt-forum__client > .volt-group-native__text.is-clipped canvas,
+.volt-forum__pager > span canvas {
+    mix-blend-mode: multiply;
+    filter: grayscale(1) brightness(0.704) contrast(3.51);
+}
+
+/* Thread rows: rounded light rows instead of the blue stripes, with the hover of the other lists. Rows of hidden or deleted
+   threads keep their own colour. */
+.volt-forum__scroll-content {
+    gap: 2px;
+}
+
+.volt-forum__thread:has(> .volt-forum__thread-flags:is([style*='238, 254, 255'], [style*='178, 230, 250'])) {
+    border-radius: 8px;
+    background: var(--lg-card-soft);
+}
+
+.volt-forum__thread:has(> .volt-forum__thread-flags:is([style*='238, 254, 255'], [style*='178, 230, 250'])):hover {
+    background: var(--lg-select-hover);
+}
+
+@layer volt-theme-force {
+    .volt-forum__thread > :is(.volt-forum__thread-flags, .volt-forum__thread-body, .volt-forum__thread-counts):is([style*='238, 254, 255'], [style*='178, 230, 250']) {
+        background: transparent !important;
+    }
+}
+
+.volt-forum__thread > :is([style*='238, 254, 255'], [style*='178, 230, 250']) canvas {
+    mix-blend-mode: multiply;
+    filter: grayscale(1) brightness(1.16);
+}
+
+/* Action buttons are rounded tiles with a gap between them. */
+.volt-forum__thread .volt-forum__action {
+    clip-path: inset(7px 2px 8px round 7px);
+}
+
+.volt-forum__message-actions > .volt-forum__action {
+    clip-path: inset(2px 1px round 6px);
+}
+
+.volt-forum__action.is-hide {
+    background: var(--lg-danger);
+}
+
+/* Posts: one rounded card each. The blue bar is a light bar with dark text, the author column is light grey and the text is
+   white, a new post soft blue. Hidden and deleted posts keep their own colours. */
+.volt-forum__scroll.is-messages .volt-forum__scroll-content {
+    gap: 6px;
+}
+
+.volt-forum__message {
+    overflow: hidden;
+    border-radius: var(--lg-radius-sm);
+    outline: 1px solid var(--lg-hairline-strong);
+    outline-offset: -1px;
+}
+
+.volt-forum__message-bar {
+    background: var(--lg-card-sunken);
+}
+
+.volt-forum__message-bar canvas {
+    mix-blend-mode: multiply;
+    filter: grayscale(1) invert(1) brightness(1.75);
+}
+
+@layer volt-theme-force {
+    .volt-forum__message-author[style*='198, 239, 249'] {
+        background: var(--lg-card-soft) !important;
+    }
+
+    .volt-forum__message-text[style*='255, 255, 255'] {
+        background: var(--lg-card) !important;
+    }
+
+    .volt-forum__message-text[style*='255, 242, 217'] {
+        background: var(--lg-select-soft) !important;
+    }
+}
+
+:is(.volt-forum__message-author[style*='198, 239, 249'], .volt-forum__message-text:is([style*='255, 255, 255'], [style*='255, 242, 217'])) canvas {
+    mix-blend-mode: multiply;
+    filter: grayscale(1) brightness(1.12);
+}
+
+/* Compose view: the blue bars are plain labels on the glass, and the two fields are white fields with the edge and the focus of
+   the other fields. */
+.volt-forum__compose-bar {
+    background: transparent;
+}
+
+.volt-forum__compose-bar canvas {
+    mix-blend-mode: multiply;
+    filter: grayscale(1) invert(1) brightness(1.75);
+}
+
+.volt-forum__compose-field {
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-control-edge);
+}
+
+.volt-forum__compose-field > .volt-group-native__text {
+    translate: 6px 0;
+}
+
+.volt-forum__compose-field:has(+ .volt-group-native__field) {
+    background: transparent;
+    box-shadow: none;
+}
+
+@layer volt-theme-force {
+    .volt-forum .volt-group-native__field .volt-group-native__input {
+        border-width: 1px !important;
+        border-style: solid !important;
+    }
 }
 
 /* ------------------------------------------------------------------ */
