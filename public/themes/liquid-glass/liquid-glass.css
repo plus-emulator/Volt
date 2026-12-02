@@ -9003,9 +9003,16 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     min-width: 0;
 }
 
-/* Long lines wrap; without a limit the window grows as wide as its longest line and runs off the screen. */
+/* Long lines wrap; without a limit the window grows as wide as its longest line and runs off the screen.
+   A long chat scrolls inside its list, so the field and the buttons under it stay in the window. */
 .volt-guide-tool {
     max-width: 400px;
+    max-height: min(520px, calc(100vh - 16px));
+}
+
+.volt-guide-tool .volt-card-content-shell > .h-full,
+.volt-guide-tool .chat-messages {
+    min-height: 0;
 }
 
 /* Refuse, cancel and No are red in the standard look; here they are plain white pills next to the yellow main action. */
