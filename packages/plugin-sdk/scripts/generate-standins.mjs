@@ -7,6 +7,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import ts from 'typescript';
+import { findRendererRoot } from '../../../scripts/renderer-folder.mjs';
 
 const sdkRoot = resolve(import.meta.dirname, '..');
 const voltRoot = resolve(sdkRoot, '../..');
@@ -46,10 +47,14 @@ for(const [ specifier, file ] of Object.entries(reactModules))
     writeFileSync(join(outDir, file), standin([ specifier ], [ names ], true));
 }
 
+const rendererRoot = findRendererRoot(voltRoot);
+
+if(!rendererRoot) throw new Error('Volt-Renderer must be in the folder next to Volt');
+
 const configFile = ts.readConfigFile(join(voltRoot, 'tsconfig.json'), ts.sys.readFile);
 const { options } = ts.parseJsonConfigFileContent(configFile.config, ts.sys, voltRoot);
 const barrels = {
-    '@volt/renderer': resolve(voltRoot, '../Volt-Renderer/index.ts'),
+    '@volt/renderer': join(rendererRoot, 'index.ts'),
     'volt/api': join(voltRoot, 'src/api/index.ts'),
     'volt/common': join(voltRoot, 'src/common/index.ts'),
     'volt/hooks': join(voltRoot, 'src/hooks/index.ts'),

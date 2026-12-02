@@ -16,7 +16,13 @@
             "volt-plugin-sdk": ["../packages/plugin-sdk/index.d.ts"],
             "volt-plugin-sdk/renderer": ["../packages/plugin-sdk/renderer.d.ts"],
             "volt-plugin-sdk/volt": ["../packages/plugin-sdk/volt.d.ts"],
-            "pixi.js": ["../../Volt-Renderer/node_modules/pixi.js"]
+            "pixi.js": [
+                "../../Volt-Renderer/node_modules/pixi.js",
+                "../../volt-renderer/node_modules/pixi.js",
+                "../../Octane-Renderer/node_modules/pixi.js",
+                "../../octane-renderer/node_modules/pixi.js",
+                "../../renderer/node_modules/pixi.js"
+            ]
         }
     }
 }

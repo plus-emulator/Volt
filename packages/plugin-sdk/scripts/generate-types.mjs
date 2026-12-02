@@ -5,16 +5,17 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
+import { findRendererRoot } from '../../../scripts/renderer-folder.mjs';
 
 const sdkRoot = resolve(import.meta.dirname, '..');
-const voltRoot = resolve(sdkRoot, '../..');
-const rendererRoot = realpathSync(resolve(voltRoot, '../Volt-Renderer'));
+const voltRoot = realpathSync(resolve(sdkRoot, '../..'));
+const rendererRoot = findRendererRoot(voltRoot);
 const commonRoot = dirname(voltRoot) === dirname(rendererRoot) ? dirname(voltRoot) : null;
 const work = join(sdkRoot, '.types-build');
 const emitted = join(work, 'out');
 const typesDir = join(sdkRoot, 'types');
 
-if(!commonRoot) throw new Error('Volt and Volt-Renderer must be in the same folder');
+if(!rendererRoot || !commonRoot) throw new Error('Volt-Renderer must be in the folder next to Volt');
 
 const entries = {
     renderer: join(rendererRoot, 'index.ts'),
@@ -69,7 +70,12 @@ const emittedOf = source => join(emitted, relative(commonRoot, source)).replace(
 const aliasTarget = specifier =>
 {
     if(specifier === '@volt/renderer') return join(rendererRoot, 'index.ts');
-    if(specifier.startsWith('@volt/')) return join(rendererRoot, 'packages', specifier.slice(6), 'src/index.ts');
+    if(specifier.startsWith('@volt/'))
+    {
+        const [ name, ...path ] = specifier.slice(6).split('/');
+
+        return path.length ? join(rendererRoot, 'packages', name, ...path) : join(rendererRoot, 'packages', name, 'src/index.ts');
+    }
     if(specifier.startsWith('@layout/')) return join(voltRoot, 'src/layout', specifier.slice(8));
     if(specifier.startsWith('@/')) return join(voltRoot, 'src', specifier.slice(2));
 

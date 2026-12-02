@@ -29,9 +29,9 @@ const SHARED_SPECIFIER = /^(@volt\/|@\/|@layout\/)/;
 
 const voltRoot = join(import.meta.dirname, '../..');
 // Inside the Volt repository, the source of Volt and the Renderer must not end up in a build either.
-const sharedSourceFolders = existsSync(join(voltRoot, 'src/plugins'))
-    ? [ join(voltRoot, 'src'), join(voltRoot, '../Volt-Renderer') ].filter(existsSync).map(folder => `${ realpathSync(folder) }${ sep }`)
-    : [];
+const isInVolt = existsSync(join(voltRoot, 'src/plugins')) && existsSync(join(voltRoot, 'scripts/renderer-folder.mjs'));
+const rendererRoot = isInVolt ? (await import('../../scripts/renderer-folder.mjs')).findRendererRoot(voltRoot) : null;
+const sharedSourceFolders = isInVolt ? [ realpathSync(join(voltRoot, 'src')), rendererRoot ].filter(Boolean).map(folder => `${ folder }${ sep }`) : [];
 
 const noSecondCopy = root => ({
     name: 'volt-plugin-no-second-copy',

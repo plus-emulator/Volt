@@ -6,15 +6,10 @@ import sirv from 'sirv';
 import stripJsonComments from 'strip-json-comments';
 import { isValidJsonMode } from './scripts/json-mode.mjs';
 import cssLayers from './scripts/css-layers.cjs';
+import { findRendererRoot } from './scripts/renderer-folder.mjs';
 
-const legacyRendererRoot = resolve(import.meta.dirname, '..', 'renderer');
-// Checkouts cloned before a repository rename keep their old folder name, which
-// tsconfig.json also points at. Linux is case sensitive, so every earlier name
-// (lowercase, and Octane from before the Volt rename) stays in the lookup chain
-// or those checkouts resolve to the legacy path and the config throws.
-const rendererRoot = ['Volt-Renderer', 'volt-renderer', 'Octane-Renderer', 'octane-renderer']
-    .map(folder => resolve(import.meta.dirname, '..', folder))
-    .find(existsSync) ?? legacyRendererRoot;
+// tsconfig.json lists the same folder names.
+const rendererRoot = findRendererRoot(import.meta.dirname) ?? resolve(import.meta.dirname, '..', 'renderer');
 
 // Game assets live outside the repo, in a sibling directory next to Volt.
 // They are NOT placed under public/ on purpose: with ~177k files a symlink
