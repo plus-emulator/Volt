@@ -46,7 +46,8 @@
     --lg-glass-solid: #f4f5f9;
     --lg-window-fill: var(--lg-glass-solid);
     --lg-blur: none;
-    --lg-bar: rgba(250, 251, 253, 0.9);
+    /* Bars are always on screen and have no blur, so they are opaque: a see-through fill shows sharp shapes. */
+    --lg-bar: #eef0f3;
     --lg-bar-dark: rgba(30, 33, 42, 0.86);
 
     --lg-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.75);
@@ -981,12 +982,13 @@ input[type='radio']:active {
 /* ------------------------------------------------------------------ */
 
 @layer volt-theme-force {
+    /* Both groups are 50 px high and end 5 px above the screen edge. */
     .tb-nav-clip.tb-right-dock::before {
-        inset: 0 0 0 -2px !important;
+        inset: -2px 0 0 -2px !important;
     }
 
     .tb-collapse:hover::before {
-        border-color: rgba(28, 34, 52, 0.75) !important;
+        border-color: var(--lg-text) !important;
     }
 }
 
@@ -1011,7 +1013,7 @@ input[type='radio']:active {
     content: '';
     position: absolute;
     z-index: -1;
-    inset: -1px -8px -1px 0;
+    inset: -3px -8px -1px 0;
     border-radius: 16px;
     background: var(--lg-top-light), var(--lg-bar);
     box-shadow: var(--lg-edge), var(--lg-shadow-bar);
@@ -1041,11 +1043,15 @@ input[type='radio']:active {
     left: 5px;
     width: 7px;
     height: 7px;
-    border-bottom: 2px solid rgba(28, 34, 52, 0.45);
-    border-left: 2px solid rgba(28, 34, 52, 0.45);
+    border-bottom: 2px solid var(--lg-text-muted);
+    border-left: 2px solid var(--lg-text-muted);
     background: none;
     filter: none;
     transform: rotate(45deg);
+}
+
+.tb-collapse:focus-visible {
+    border-radius: var(--lg-radius-sm);
 }
 
 .tb-collapse--right::before {
@@ -1059,6 +1065,45 @@ input[type='radio']:active {
     filter: none;
 }
 
+.tb-divider {
+    margin-top: 1px;
+}
+
+/* The right group hugs its two icons; the third place is kept only while the messenger icon shows. */
+.tb-friendtools {
+    margin-top: 1px;
+}
+
+.tb-friendtools:not(:has(.tb-right-messenger)) {
+    flex-basis: 118px;
+    width: 118px;
+}
+
+.tb-friendtools:not(:has(.tb-right-messenger)) .tb-collapse--friendbar-left {
+    left: 103px;
+}
+
+.tb-collapse--friendbar-right {
+    margin-top: 1px;
+}
+
+/* The white frame of this icon is drawn for the dark bar. A hairline keeps its edge on the light bar. */
+.tb-nav-clip .tb-slot .tb-icon.icon-modtools {
+    filter: drop-shadow(1px 0 0 rgba(28, 34, 52, 0.3)) drop-shadow(-1px 0 0 rgba(28, 34, 52, 0.3)) drop-shadow(0 1px 0 rgba(28, 34, 52, 0.3)) drop-shadow(0 -1px 0 rgba(28, 34, 52, 0.3));
+}
+
+/* The dark disc behind the avatar head is a small picture. Inverted it is a light disc with a grey ring, like the bar. */
+.tb-memenu-bg,
+.tb-memenu-circle {
+    filter: invert(1);
+}
+
+/* The first tooltip starts at its icon, so the screen edge does not cut it. */
+.tb-left-dock .tb-open-shell > .tb-slot:first-child [data-toolbar-tooltip]::after {
+    left: 0;
+    transform: none;
+}
+
 /* Tooltips are light like every other surface, and keep a gap to the group below them. */
 [data-toolbar-tooltip]::after {
     border-color: transparent;
@@ -1068,10 +1113,6 @@ input[type='radio']:active {
     box-shadow: 0 0 0 1px var(--lg-hairline-strong), 0 4px 10px rgba(16, 22, 40, 0.18);
     color: var(--lg-text);
     translate: 0 -5px;
-}
-
-.tb-nav-clip .tb-slot:active .tb-icon {
-    translate: 0 1px;
 }
 
 /* The me menu above the toolbar. */
@@ -1142,8 +1183,10 @@ input[type='radio']:active {
     }
 }
 
+/* 6 px higher than Volt places it, so it keeps a clear gap above the end of the toolbar group. */
 [data-volt-part='chat-field'].swf-chat-input {
     image-rendering: auto;
+    translate: 0 -6px;
 }
 
 [data-volt-part='chat-field'] .swf-chat-style-trigger {
@@ -1178,10 +1221,10 @@ input[type='radio']:active {
     border-image: none;
 }
 
-/* The sticky note is drawn as one small vector, so it stays sharp and inside the round end of the pill. */
+/* The sticky note is drawn as pixel art at its real size (26 px), so it stays sharp and fits the round end of the pill. */
 [data-volt-part='chat-field'] .habbicon-chat-trigger {
     border-radius: var(--lg-radius-full);
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M3.5 4.5h19v12.5l-6.5 6.5H3.5z' fill='%23eba65c' stroke='%23a3612a' stroke-linejoin='round'/%3E%3Cpath d='M4 17h18l-6.3 6H4z' fill='%23f5cf55'/%3E%3Cpath d='M16 23.5V17h6.5' fill='%23fff4cc' stroke='%23a3612a' stroke-linejoin='round'/%3E%3Cpath d='M17.5 9.5V3.4a1.9 1.9 0 0 1 3.8 0v7.1a2.9 2.9 0 0 1-5.8 0V5.5' fill='none' stroke='%237d8fa3' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E") center / 26px 26px no-repeat;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' shape-rendering='crispEdges'%3E%3Cpath d='M2 4h22v14l-7 7H2z' fill='%23a3612a'/%3E%3Cpath d='M3 5h20v12l-7 7H3z' fill='%23eba65c'/%3E%3Cpath d='M3 18h13v6H3z' fill='%23f5cf55'/%3E%3Cpath d='M16 24v-7h7z' fill='%23fff4cc'/%3E%3Cpath d='M16 17h7v1h-6v6h-1z' fill='%23a3612a'/%3E%3Cpath d='M17 1h4v1h-4zM17 2h1v8h-1zM20 2h1v10h-1zM18 11h2v1h-2zM18 4h1v6h-1z' fill='%236e8299'/%3E%3C/svg%3E") center / 26px 26px no-repeat;
     transition: transform var(--lg-motion) var(--lg-ease);
 }
 
@@ -1190,10 +1233,12 @@ input[type='radio']:active {
     display: none;
 }
 
-/* The help button is the white round help button of the window headers, centred in the 38 px pill. */
+/* The help button is the white round help button of the window headers, centred in the 38 px pill,
+   with the same gap to the sticky note as the note has to the end of the pill. */
 [data-volt-part='chat-field'] .swf-chat-help-button,
 [data-volt-part='chat-field'] .swf-chat-help-button:is(:hover, :active) {
     top: 9px;
+    left: 404px;
     border-radius: var(--lg-radius-full);
     background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7.6 7.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.7v.4' fill='none' stroke='%233b4150' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='14.6' r='1.1' fill='%233b4150'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
     box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
@@ -1260,7 +1305,7 @@ input[type='radio']:active {
 
 .swf-chat-font-row {
     margin: 0;
-    color: var(--lg-text-muted);
+    color: var(--lg-text-soft);
 }
 
 .swf-chat-font-row::before {
@@ -1273,7 +1318,7 @@ input[type='radio']:active {
 .swf-chat-font-option {
     padding: 0;
     border-radius: var(--lg-radius-full);
-    color: var(--lg-text-muted);
+    color: var(--lg-text-soft);
     text-align: center;
 }
 
@@ -1287,6 +1332,72 @@ input[type='radio']:active {
     background: var(--lg-card);
     box-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), inset 0 0 0 1px var(--lg-hairline);
     color: var(--lg-text);
+}
+
+/* The habbicon picker: the light glass of the chat style menu, a white search pill, white tiles. The borders keep
+   their width, so every part keeps its place. */
+.habbicon-selector-window {
+    border-image: none;
+    border-radius: 14px;
+    background: var(--lg-top-light), var(--lg-glass-solid);
+    background-clip: border-box;
+    background-origin: border-box;
+    box-shadow: var(--lg-shadow-bar);
+    outline: 1px solid rgba(255, 255, 255, 0.75);
+    outline-offset: -1px;
+    color: var(--lg-text);
+}
+
+.habbicon-selector-search {
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card) border-box;
+    box-shadow: 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.habbicon-selector-search span {
+    color: var(--lg-text-muted);
+}
+
+.habbicon-selector-book-button {
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card) border-box;
+    box-shadow: 0 0 0 1px var(--lg-hairline-strong);
+    color: var(--lg-text);
+}
+
+.habbicon-selector-book-button:hover {
+    border-image: none;
+    background-color: var(--lg-select-hover);
+}
+
+.habbicon-selector-book-button:active {
+    border-image: none;
+    background-color: var(--lg-card-sunken);
+    translate: 0 1px;
+}
+
+.habbicon-selector-section-title,
+.habbicon-selector-empty {
+    color: var(--lg-text-soft);
+}
+
+.habbicon-selector-item:is(.filled, .empty, .filled:hover) {
+    border-image: none;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card) border-box;
+    outline: 1px solid var(--lg-hairline);
+    outline-offset: -1px;
+}
+
+.habbicon-selector-item.empty {
+    background-color: var(--lg-card-soft);
+}
+
+.habbicon-selector-item.filled:hover {
+    background-color: var(--lg-select-hover);
+    outline-color: var(--lg-select-edge);
 }
 
 /* ------------------------------------------------------------------ */
