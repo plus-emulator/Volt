@@ -31,7 +31,8 @@
     /* The edge of fields, check boxes and radio buttons: 3 to 1 on white and on the glass. */
     --lg-control-edge: rgba(28, 34, 52, 0.55);
     /* A field with focus: a blue edge and a soft blue ring outside it. */
-    --lg-field-focus: inset 0 0 0 1px var(--lg-select-edge), 0 0 0 2px rgba(99, 197, 233, 0.4);
+    --lg-field-ring: 0 0 0 2px rgba(99, 197, 233, 0.4);
+    --lg-field-focus: inset 0 0 0 1px var(--lg-select-edge), var(--lg-field-ring);
     --lg-select: #63c5e9;
     --lg-select-edge: rgba(30, 140, 190, 0.5);
     --lg-select-soft: #e4f4fb;
@@ -181,6 +182,11 @@
         right: 9px !important;
     }
 
+    /* The header of the room info is 8 px narrower than the window on the right. */
+    .volt-card-shell.volt-room-info.volt-card-frame-3 > .volt-card-header-shell .volt-card-close-button {
+        right: 1px !important;
+    }
+
     /* Windows without the Habbo frame have a 31 px header. Their close button and title sit on the same line as in the
        framed windows: the button 8 px from the top, the capitals of the title on its middle line. */
     .volt-card-shell:not(.volt-card-frame-3) > .volt-card-header-shell .volt-card-close-button {
@@ -251,6 +257,17 @@
 
 [data-volt-part='window-close']::after {
     transform: rotate(-45deg);
+}
+
+/* The Mod Tools window keeps its title on the left; the close button has the place of the other windows, and the
+   title moves up with it to the same middle line. */
+.native-frame > .native-frame__close {
+    top: 8px;
+    right: 9px;
+}
+
+.native-frame .native-frame__title {
+    top: 10px;
 }
 
 /* The help alerts place their title 1 px higher than the other windows. */
@@ -437,6 +454,16 @@
     top: 5px;
 }
 
+/* Labels drawn as text pictures are black. They get the label colours of the live tab labels; the pictures are small,
+   so the filter is cheap. */
+[data-volt-part='tab'] [data-native-text] canvas {
+    filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='0 0 0 0 .231 0 0 0 0 .255 0 0 0 0 .314 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#t");
+}
+
+[data-volt-part='tab']:is(.active, .is-active, .volt-card-tab-item-active, [aria-selected='true']) [data-native-text] canvas {
+    filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='0 0 0 0 .125 0 0 0 0 .141 0 0 0 0 .176 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#t");
+}
+
 /* ------------------------------------------------------------------ */
 /* Buttons: white pills, yellow for the main action, red for danger    */
 /* ------------------------------------------------------------------ */
@@ -558,10 +585,12 @@
         background: var(--lg-card-sunken) border-box !important;
     }
 
+    /* The main action has a bold dark label, like the yellow buttons Volt draws as pictures. */
     :is(.habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green) {
         background: var(--lg-accent) border-box !important;
-        box-shadow: 0 0 0 1px var(--lg-accent-edge) !important;
-        color: #2a2000 !important;
+        box-shadow: none !important;
+        color: var(--lg-text) !important;
+        font-weight: 700 !important;
     }
 
     :is(.habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green):hover {
@@ -574,7 +603,7 @@
 
     .habbo-btn-danger {
         background: var(--lg-danger) border-box !important;
-        box-shadow: 0 0 0 1px rgba(120, 0, 0, 0.2) !important;
+        box-shadow: none !important;
         color: #ffffff !important;
     }
 
@@ -597,11 +626,23 @@
     }
 }
 
+:is(.habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green) {
+    outline: 1px solid var(--lg-accent-edge);
+    outline-offset: -1px;
+}
+
+.habbo-btn-danger {
+    outline: 1px solid rgba(120, 0, 0, 0.2);
+    outline-offset: -1px;
+}
+
 :is(.habbo-btn-secondary, .habbo-btn-slice, .habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green, .habbo-btn-danger),
 .habbo-btn-black.habbo-btn-black:not(.air-skin-button) {
     border-color: transparent;
     background: var(--lg-card) border-box;
-    box-shadow: 0 0 0 1px var(--lg-hairline-strong);
+    box-shadow: none;
+    outline: 1px solid var(--lg-hairline-strong);
+    outline-offset: -1px;
     color: var(--lg-text);
     font-family: var(--lg-font);
     font-size: 12px;
@@ -634,7 +675,9 @@
     border-image: none;
     border-radius: var(--lg-radius-full);
     background: var(--lg-card) border-box;
-    box-shadow: 0 0 0 1px var(--lg-hairline-strong);
+    box-shadow: none;
+    outline: 1px solid var(--lg-hairline-strong);
+    outline-offset: -1px;
     filter: none;
     -webkit-text-stroke: 0;
     color: var(--lg-text);
@@ -646,7 +689,7 @@
 
 /* Keyboard focus: one ring for every control. It follows the round shape and keeps a gap, so it reads on glass and on colour. */
 @layer volt-theme-force {
-    :focus-visible:not(input:is([type='text'], [type='search'], [type='password'], [type='number'], [type='email'], :not([type])), textarea, canvas, .habbo-dropmenu[aria-expanded='true']) {
+    :focus-visible:not(input:is([type='text'], [type='search'], [type='password'], [type='number'], [type='email'], :not([type])), textarea, canvas, [aria-expanded='true']) {
         outline: 2px solid var(--lg-focus) !important;
         outline-offset: 1px !important;
     }
@@ -658,6 +701,19 @@
 
     :is([role='combobox'], .air-skin-button):focus-visible {
         border-radius: var(--lg-radius-full) !important;
+    }
+
+    /* A select is a field: with the keyboard focus it shows the blue edge and the soft ring of a text field. */
+    .habbo-dropmenu:focus-visible:focus {
+        border-color: var(--lg-select-edge) !important;
+        outline: 0 !important;
+        box-shadow: var(--lg-field-ring) !important;
+    }
+
+    :is(.fp-bc-drop, .volt-wired-menu__dropdown):focus-visible:focus {
+        outline: 1px solid var(--lg-select-edge) !important;
+        outline-offset: -1px !important;
+        box-shadow: var(--lg-field-ring) !important;
     }
 
     /* Tabs stand close together and often in a clipped row, so their ring lies inside the pill. ":focus" gives the rule
@@ -686,12 +742,13 @@
         color: var(--lg-text) !important;
     }
 
-    .volt-card-shell :is(input[type='text'], input[type='search'], input:not([type]), textarea, select):focus,
-    .volt-card-shell .form-control:focus,
+    /* A text field shows focus the same way for the mouse and the keyboard: a blue edge and a soft ring. */
+    :is(.volt-card-shell, [data-volt-part='window']) :is(input[type='text'], input[type='number'], input[type='search'], input[type='password'], input:not([type]), textarea, select):focus,
+    :is(.volt-card-shell, [data-volt-part='window']) .form-control:focus,
     .native0-frame .native0-input:focus {
         border-color: var(--lg-select-edge) !important;
-        outline: 2px solid rgba(99, 197, 233, 0.4) !important;
-        outline-offset: 0 !important;
+        box-shadow: var(--lg-field-ring) !important;
+        outline: 0 !important;
     }
 }
 
@@ -1181,7 +1238,9 @@ input[type='radio']:active {
     border-image: none;
     border-radius: var(--lg-radius-full);
     background: var(--lg-accent) border-box;
-    box-shadow: 0 0 0 1px var(--lg-accent-edge);
+    box-shadow: none;
+    outline: 1px solid var(--lg-accent-edge);
+    outline-offset: -1px;
     color: #2a2000;
 }
 
@@ -1734,11 +1793,13 @@ html:not([data-volt-touch='on']) [data-volt-part='chat-field'].swf-chat-input {
     border-image: none;
     border-radius: var(--lg-radius-full);
     background: var(--lg-card) border-box;
-    box-shadow: 0 0 0 1px var(--lg-control-edge);
+    outline: 1px solid var(--lg-control-edge);
+    outline-offset: -1px;
 }
 
 .habbicon-selector-search:focus-within {
-    box-shadow: 0 0 0 1px var(--lg-select-edge), 0 0 0 3px rgba(99, 197, 233, 0.4);
+    outline-color: var(--lg-select-edge);
+    box-shadow: var(--lg-field-ring);
 }
 
 .habbicon-selector-search input {
@@ -1753,7 +1814,9 @@ html:not([data-volt-touch='on']) [data-volt-part='chat-field'].swf-chat-input {
     border-image: none;
     border-radius: var(--lg-radius-full);
     background: var(--lg-card) border-box;
-    box-shadow: 0 0 0 1px var(--lg-hairline-strong);
+    box-shadow: none;
+    outline: 1px solid var(--lg-hairline-strong);
+    outline-offset: -1px;
     color: var(--lg-text);
 }
 
@@ -2735,6 +2798,11 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
     height: 21px;
 }
 
+/* The box of a field is exactly as large as the field, so it must not cut the focus ring. */
+.volt-room-creator-air .volt-room-creator-air__field {
+    overflow: visible;
+}
+
 /* The text starts where the text of the selects starts. */
 .volt-room-creator-air .volt-room-creator-air__input {
     padding: 0 13px;
@@ -2912,6 +2980,7 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
     /* A bare field inside a drawn pill or frame shows its focus on that pill or frame, not as a second ring inside it. */
     .volt-catalog-window :is(.volt-catalog-search-shell, .volt-cfp-voucher-input) input:focus,
     .volt-catalog-window input.volt-catalog-standard-spinner-value:focus {
+        box-shadow: none !important;
         outline: 0 !important;
     }
 
@@ -2921,7 +2990,7 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
 
     .volt-catalog-standard-spinner-input-frame:focus-within::before {
         border-color: var(--lg-select-edge) !important;
-        box-shadow: 0 0 0 2px rgba(99, 197, 233, 0.4) !important;
+        box-shadow: var(--lg-field-ring) !important;
     }
 
     .volt-catalog-window .volt-catalog-search-input {
@@ -3287,7 +3356,7 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
         border-image: none !important;
         border-radius: var(--lg-radius-full) !important;
         background: var(--lg-card) border-box !important;
-        box-shadow: 0 0 0 1px var(--lg-hairline-strong) !important;
+        box-shadow: none !important;
     }
 
     .volt-catalog-purchase-confirm-button.is-cancel:hover {
@@ -3300,7 +3369,7 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
 
     .volt-catalog-purchase-confirm-button.is-buy {
         background: var(--lg-accent) border-box !important;
-        box-shadow: 0 0 0 1px var(--lg-accent-edge) !important;
+        box-shadow: none !important;
         color: #2a2000 !important;
     }
 
@@ -3314,7 +3383,7 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
 
     .volt-catalog-purchase-confirm-button:disabled {
         background: var(--lg-card-soft) border-box !important;
-        box-shadow: 0 0 0 1px var(--lg-hairline) !important;
+        box-shadow: none !important;
         color: var(--lg-text-muted) !important;
     }
 
@@ -3337,6 +3406,22 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
     .volt-catalog-gift-submit:active::before {
         background: var(--lg-accent-pressed) !important;
     }
+}
+
+.volt-catalog-purchase-confirm-button.is-cancel,
+.volt-catalog-purchase-confirm-button.is-buy {
+    outline: 1px solid var(--lg-hairline-strong);
+    outline-offset: -1px;
+}
+
+.volt-catalog-purchase-confirm-button.is-buy {
+    outline: 1px solid var(--lg-accent-edge);
+    outline-offset: -1px;
+}
+
+.volt-catalog-purchase-confirm-button:disabled {
+    outline: 1px solid var(--lg-hairline);
+    outline-offset: -1px;
 }
 
 .volt-catalog-purchase-confirm-preview::before,
@@ -3367,7 +3452,7 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
 
 .volt-catalog-gift-name-border:focus-within::before {
     border-color: var(--lg-select-edge);
-    box-shadow: 0 0 0 2px rgba(99, 197, 233, 0.4);
+    box-shadow: var(--lg-field-ring);
 }
 
 /* The frame of the room ad fields is the field: white, rounded, with a hairline on its outer edge. */
@@ -3660,8 +3745,14 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
         border-color: var(--lg-select-edge) !important;
     }
 
-    .volt-inventory-window .volt-inventory-filter-select:focus-visible {
-        border-radius: var(--lg-radius-full) !important;
+    /* The drop-down shows focus like the search field beside it, on the pill drawn behind it. */
+    .volt-inventory-window .volt-inventory-filter-select:focus-visible:focus {
+        outline: 0 !important;
+    }
+
+    .volt-inventory-window .volt-inventory-filter-choice:has(> .volt-inventory-filter-select:focus-visible)::before {
+        border-color: var(--lg-select-edge) !important;
+        box-shadow: var(--lg-field-ring) !important;
     }
 
     /* The clear button of the search field: a round button with a cross at the right end of the field. */
@@ -3743,7 +3834,7 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
 
 .volt-inventory-window .volt-inventory-filter-search:focus-within::before {
     border-color: var(--lg-select-edge);
-    box-shadow: 0 0 0 2px rgba(99, 197, 233, 0.4);
+    box-shadow: var(--lg-field-ring);
 }
 
 .volt-inventory-window .volt-inventory-filter-select {
@@ -4510,7 +4601,7 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
 }
 
 .native3-button:hover::before {
-    background: #f7f8fa;
+    background: var(--lg-select-hover);
 }
 
 .native3-button:active::before {
@@ -4558,17 +4649,25 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
 .volt-pet-package .native0-box {
     border-radius: var(--lg-radius-sm);
     background: var(--lg-card);
-    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    box-shadow: inset 0 0 0 1px var(--lg-control-edge);
 }
 
 .volt-pet-package .native0-box:focus-within {
-    box-shadow: inset 0 0 0 1px var(--lg-select-edge), 0 0 0 2px rgba(99, 197, 233, 0.4);
+    box-shadow: var(--lg-field-focus);
 }
 
 .volt-pet-package .volt-pet-package__input {
     background: transparent;
     color: var(--lg-text);
     outline: 0;
+}
+
+/* The box around the field draws the focus. */
+@layer volt-theme-force {
+    .volt-pet-package input.volt-pet-package__input:focus {
+        border-color: transparent !important;
+        box-shadow: none !important;
+    }
 }
 
 /* Rows of the open drop-down lists: the grey square hover of the drawing becomes the rounded soft blue of the theme. */
@@ -5085,7 +5184,8 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
     }
 
     /* The text field is drawn by its frame below, so the field itself is see-through and its hint shows. */
-    .volt-help .help-input-skin textarea {
+    .volt-help .help-input-skin textarea,
+    .volt-help .help-input-skin textarea:focus {
         border-width: 0 !important;
         border-radius: 0 !important;
         background-color: transparent !important;
@@ -5514,7 +5614,7 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
 
     .volt-floorplan-window .fp-bc-btn.is-save {
         background: var(--lg-accent) border-box !important;
-        box-shadow: 0 0 0 1px var(--lg-accent-edge) !important;
+        box-shadow: none !important;
     }
 
     .volt-floorplan-window .fp-bc-btn.is-save:hover {
@@ -5542,6 +5642,11 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
     .fp-skin-bar.is-horizontal .fp-skin-bar-thumb {
         border-width: 5px 1px !important;
     }
+}
+
+.volt-floorplan-window .fp-bc-btn.is-save {
+    outline: 1px solid var(--lg-accent-edge);
+    outline-offset: -1px;
 }
 
 .fp-bc-banner {
@@ -5631,24 +5736,15 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
     border-color: rgba(20, 110, 50, 0.4);
 }
 
-/* The ring of a select lies close to it, so it keeps a gap to the select below. While the list is open the list
-   shows the focus, and the ring would only peek out above it. */
-@layer volt-theme-force {
-    .fp-bc-thickness-menu .fp-bc-drop:focus-visible {
-        outline-offset: 0 !important;
-    }
-
-    .fp-bc-thickness-menu .fp-bc-drop[aria-expanded='true']:focus-visible {
-        outline: 0 !important;
-    }
-}
 
 .fp-bc-thickness-menu .fp-bc-drop {
     border-color: transparent;
     border-image: none;
     border-radius: var(--lg-radius-full);
     background: var(--lg-card) border-box;
-    box-shadow: 0 0 0 1px var(--lg-control-edge);
+    box-shadow: none;
+    outline: 1px solid var(--lg-control-edge);
+    outline-offset: -1px;
 }
 
 .fp-bc-drop-list {
@@ -5679,7 +5775,9 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
     border-image: none;
     border-radius: var(--lg-radius-full);
     background: var(--lg-card) border-box;
-    box-shadow: 0 0 0 1px var(--lg-hairline-strong);
+    box-shadow: none;
+    outline: 1px solid var(--lg-hairline-strong);
+    outline-offset: -1px;
     image-rendering: auto;
     transition: transform var(--lg-motion) var(--lg-ease);
 }
@@ -5716,7 +5814,9 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
 }
 
 .volt-floorplan-window .fp-bc-btn.is-save:disabled {
-    box-shadow: 0 0 0 1px var(--lg-hairline);
+    box-shadow: none;
+    outline: 1px solid var(--lg-hairline);
+    outline-offset: -1px;
 }
 
 /* Scroll bars drawn by the editor. */
@@ -5906,7 +6006,9 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     border-image: none;
     border-radius: var(--lg-radius-full);
     background: var(--lg-card) border-box;
-    box-shadow: 0 0 0 1px var(--lg-hairline-strong);
+    box-shadow: none;
+    outline: 1px solid var(--lg-hairline-strong);
+    outline-offset: -1px;
 }
 
 /* ------------------------------------------------------------------ */
@@ -6012,7 +6114,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 }
 
 .volt-achievements-air .air-achievements-back:focus-visible {
-    box-shadow: inset 0 0 0 1px var(--lg-select-edge), 0 0 0 2px rgba(99, 197, 233, 0.4);
+    box-shadow: var(--lg-field-focus);
 }
 
 .volt-achievements-air .air-achievement-details {
@@ -6122,8 +6224,9 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 @layer volt-theme-force {
     .volt-hc-center .bg-success\/90 .habbo-btn-primary {
         height: 28px !important;
+        font-weight: 500 !important;
         background: var(--lg-card) border-box !important;
-        box-shadow: 0 0 0 1px var(--lg-hairline-strong) !important;
+        box-shadow: none !important;
         color: var(--lg-text) !important;
     }
 
@@ -6134,6 +6237,11 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     .volt-hc-center .bg-success\/90 .habbo-btn-primary:is(.active, :active) {
         background: var(--lg-card-sunken) border-box !important;
     }
+}
+
+.volt-hc-center .bg-success\/90 .habbo-btn-primary {
+    outline: 1px solid var(--lg-hairline-strong);
+    outline-offset: -1px;
 }
 
 /* The payday and gift blocks are white cards like the other blocks, with the blue title of the benefits block. Light
@@ -6196,12 +6304,18 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     .air-quest-get-hc.air-quest-get-hc-green,
     .air-quest-get-hc.air-quest-get-hc-green:hover {
         background: var(--lg-accent) border-box !important;
-        box-shadow: 0 0 0 1px var(--lg-accent-edge) !important;
+        box-shadow: none !important;
     }
 
     .air-quest-button-band {
         clip-path: none !important;
     }
+}
+
+.air-quest-get-hc.air-quest-get-hc-green,
+.air-quest-get-hc.air-quest-get-hc-green:hover {
+    outline: 1px solid var(--lg-accent-edge);
+    outline-offset: -1px;
 }
 
 .air-quest-round {
@@ -6267,7 +6381,9 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     border-image: none;
     border-radius: var(--lg-radius-full);
     background: var(--lg-card) border-box;
-    box-shadow: 0 0 0 1px var(--lg-hairline-strong);
+    box-shadow: none;
+    outline: 1px solid var(--lg-hairline-strong);
+    outline-offset: -1px;
     transition: transform var(--lg-motion) var(--lg-ease);
 }
 
@@ -6350,8 +6466,23 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     }
 }
 
+/* The filters are a tab row: 26 px pills, regular labels, the picked one with the stroke of the other tab rows. */
+.volt-reward-track .volt-reward-track-filter {
+    color: var(--lg-text-soft);
+    font-weight: 400;
+}
+
+.volt-reward-track .volt-reward-track-filter::before {
+    inset: 2px 0 1px;
+}
+
+.volt-reward-track .volt-reward-track-filter:active {
+    translate: 0 1px;
+}
+
 .volt-reward-track .volt-reward-track-filter[data-active="true"] {
     color: var(--lg-text);
+    -webkit-text-stroke: 0.45px currentColor;
 }
 
 .volt-reward-track .volt-reward-track-filter[data-active="true"]::before {
@@ -6633,7 +6764,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
         border-image: none !important;
         border-radius: var(--lg-radius-full) !important;
         background: var(--lg-accent) border-box !important;
-        box-shadow: 0 0 0 1px var(--lg-accent-edge) !important;
+        box-shadow: none !important;
     }
 
     .volt-avatar-editor .volt-avatar-editor-save:hover {
@@ -6646,8 +6777,18 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 
     .volt-avatar-editor .volt-avatar-editor-save:disabled {
         background: var(--lg-card-soft) border-box !important;
-        box-shadow: 0 0 0 1px var(--lg-hairline) !important;
+        box-shadow: none !important;
     }
+}
+
+.volt-avatar-editor .volt-avatar-editor-save {
+    outline: 1px solid var(--lg-accent-edge);
+    outline-offset: -1px;
+}
+
+.volt-avatar-editor .volt-avatar-editor-save:disabled {
+    outline: 1px solid var(--lg-hairline);
+    outline-offset: -1px;
 }
 
 /* The glass frame draws the edge; the pixel frame Volt lays over the window is not needed. */
@@ -6828,11 +6969,19 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 
 @layer volt-theme-force {
     .volt-wired-menu__tab:hover {
-        background: rgba(255, 255, 255, 0.6) !important;
+        background: var(--lg-tab-hover) !important;
     }
 
     .volt-wired-menu__tab.is-active {
         background: var(--lg-card) !important;
+    }
+
+    /* Volt centres the caption picture with a margin measured for the wider tab. */
+    .volt-wired-menu__tab-caption {
+        right: 0 !important;
+        left: 0 !important;
+        width: auto !important;
+        margin-left: 0 !important;
     }
 
     .volt-wired-menu__button:hover:enabled {
@@ -6845,7 +6994,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 
     .volt-wired-menu__button.is-danger {
         background: var(--lg-danger) border-box !important;
-        box-shadow: 0 0 0 1px rgba(120, 0, 0, 0.2) !important;
+        box-shadow: none !important;
     }
 
     .volt-wired-menu__button.is-danger:hover:enabled {
@@ -6862,10 +7011,18 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     }
 }
 
-/* 26 px tabs keep a 5 px gap to the band below them, room for the shadow of the selected tab. */
+.volt-wired-menu__button.is-danger {
+    outline: 1px solid rgba(120, 0, 0, 0.2);
+    outline-offset: -1px;
+}
+
+/* 26 px tabs keep a 5 px gap to the band below them, room for the shadow of the selected tab. Volt places the tabs
+   edge to edge, so each pill is 2 px narrower to keep the 2 px gap of the other tab rows. */
 .volt-wired-menu__tab {
     top: -1px;
+    width: 94px;
     height: 26px;
+    margin-left: 1px;
     border-radius: var(--lg-radius-full);
     background: var(--lg-tab);
     image-rendering: auto;
@@ -6878,6 +7035,14 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 
 .volt-wired-menu__tab-caption {
     top: 5px;
+}
+
+.volt-wired-menu__tab-caption canvas {
+    margin: 0 auto;
+}
+
+.volt-wired-menu__tab:active {
+    translate: 0 1px;
 }
 
 .volt-wired-menu__tab.is-active {
@@ -6951,13 +7116,17 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     border-image: none;
     border-radius: var(--lg-radius-full);
     background: var(--lg-card) border-box;
-    box-shadow: 0 0 0 1px var(--lg-hairline-strong);
+    box-shadow: none;
+    outline: 1px solid var(--lg-hairline-strong);
+    outline-offset: -1px;
     image-rendering: auto;
 }
 
 .volt-wired-menu__button:disabled {
     background: var(--lg-card-soft) border-box;
-    box-shadow: 0 0 0 1px var(--lg-hairline);
+    box-shadow: none;
+    outline: 1px solid var(--lg-hairline);
+    outline-offset: -1px;
 }
 
 .volt-wired-menu__button.is-danger:disabled {
@@ -6977,7 +7146,9 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     border-radius: var(--lg-radius-full);
     background: var(--lg-card) var(--lg-chevron-down) right 9px center / 10px 10px no-repeat;
     background-origin: border-box;
-    box-shadow: 0 0 0 1px var(--lg-hairline-strong);
+    box-shadow: none;
+    outline: 1px solid var(--lg-hairline-strong);
+    outline-offset: -1px;
 }
 
 /* The logs windows: the info box is a white card, the fields are the fields of the theme without the old black
@@ -7027,7 +7198,9 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     border-image: none;
     border-radius: var(--lg-radius-full);
     background: var(--lg-card) border-box;
-    box-shadow: 0 0 0 1px var(--lg-hairline-strong);
+    box-shadow: none;
+    outline: 1px solid var(--lg-hairline-strong);
+    outline-offset: -1px;
     image-rendering: auto;
 }
 
@@ -7041,7 +7214,9 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 
 :is(.volt-wired-menu__page-button, .volt-wired-txlogs__page-button):disabled {
     background: var(--lg-card-soft) border-box;
-    box-shadow: 0 0 0 1px var(--lg-hairline);
+    box-shadow: none;
+    outline: 1px solid var(--lg-hairline);
+    outline-offset: -1px;
 }
 
 /* ------------------------------------------------------------------ */
@@ -7381,7 +7556,9 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 
     .volt-group-native__box.is-yellow > .volt-group-native__button:not(:disabled) {
         background: var(--lg-accent) border-box !important;
-        box-shadow: 0 0 0 1px var(--lg-accent-edge);
+        box-shadow: none;
+        outline: 1px solid var(--lg-accent-edge);
+        outline-offset: -1px;
     }
 
     .volt-group-native__box.is-yellow > .volt-group-native__button:hover:not(:disabled) {
@@ -7431,7 +7608,9 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     border-image: none;
     border-radius: var(--lg-radius-full);
     background: var(--lg-card) border-box;
-    box-shadow: 0 0 0 1px var(--lg-hairline-strong);
+    box-shadow: none;
+    outline: 1px solid var(--lg-hairline-strong);
+    outline-offset: -1px;
     transition: transform var(--lg-motion) var(--lg-ease);
 }
 
@@ -7533,13 +7712,19 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     /* Close only closes the list; it is a plain white pill, not the yellow main action. */
     .volt-alert-command-list .habbo-btn-primary {
         background: var(--lg-card) border-box !important;
-        box-shadow: 0 0 0 1px var(--lg-hairline-strong) !important;
+        font-weight: 500 !important;
+        box-shadow: none !important;
         color: var(--lg-text) !important;
     }
 
     .volt-alert-command-list .habbo-btn-primary:hover {
         background: var(--lg-select-hover) border-box !important;
     }
+}
+
+.volt-alert-command-list .habbo-btn-primary {
+    outline: 1px solid var(--lg-hairline-strong);
+    outline-offset: -1px;
 }
 
 .notification-command-search::placeholder {
@@ -7913,7 +8098,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
         border-image: none !important;
         border-radius: var(--lg-radius-full) !important;
         background: var(--lg-card) padding-box !important;
-        box-shadow: 0 0 0 1px var(--lg-hairline-strong) !important;
+        box-shadow: none !important;
         background-clip: border-box !important;
         color: var(--lg-text) !important;
     }
@@ -7943,6 +8128,11 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
         border-color: rgba(20, 110, 50, 0.4) !important;
         background: var(--lg-on) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.6-5' fill='none' stroke='%23fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / 11px 11px !important;
     }
+}
+
+:is(.volt-dimmer__button, .volt-toner__button) {
+    outline: 1px solid var(--lg-hairline-strong);
+    outline-offset: -1px;
 }
 
 /* Turn on and Turn off have the height and the line of Apply to room. */
@@ -7994,7 +8184,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
         border-image: none !important;
         border-radius: var(--lg-radius-full) !important;
         background: var(--lg-card) border-box !important;
-        box-shadow: 0 0 0 1px var(--lg-hairline-strong) !important;
+        box-shadow: none !important;
         color: var(--lg-text) !important;
     }
 
@@ -8005,6 +8195,11 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     .playlist-editor-pane .playlist-bottom .btn:active {
         background: var(--lg-card-sunken) border-box !important;
     }
+}
+
+.playlist-editor-pane .playlist-bottom .btn {
+    outline: 1px solid var(--lg-hairline-strong);
+    outline-offset: -1px;
 }
 
 .playlist-editor-pane .playlist-bottom .btn + .btn {
@@ -8122,7 +8317,9 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     border-image: none;
     border-radius: var(--lg-radius-full);
     background: var(--lg-card) border-box;
-    box-shadow: 0 0 0 1px var(--lg-hairline-strong);
+    box-shadow: none;
+    outline: 1px solid var(--lg-hairline-strong);
+    outline-offset: -1px;
     color: var(--lg-text);
     text-shadow: none;
     image-rendering: auto;
@@ -8351,7 +8548,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 
 .volt-catalog-window :is(.volt-catalog-badge-search, .volt-catalog-pet-name-box):focus-within {
     outline-color: var(--lg-select-edge);
-    box-shadow: 0 0 0 2px rgba(99, 197, 233, 0.4);
+    box-shadow: var(--lg-field-ring);
 }
 
 .volt-catalog-window .volt-catalog-market-own-search:focus-within::before {
@@ -8405,7 +8602,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 
 .volt-catalog-window .volt-catalog-market-input:focus-within {
     outline-color: var(--lg-select-edge);
-    box-shadow: 0 0 0 2px rgba(99, 197, 233, 0.4);
+    box-shadow: var(--lg-field-ring);
 }
 
 /* Colour swatches: the rounded swatches of the gift dialog. */
@@ -8989,7 +9186,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 }
 
 :is(.volt-mannequin, .volt-engraving-lock) .air-skin-button:not(:last-child):hover::before {
-    background: #f7f8fa;
+    background: var(--lg-select-hover);
 }
 
 :is(.volt-mannequin, .volt-engraving-lock) .air-skin-button:not(:last-child):active::before {
@@ -9018,7 +9215,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 .fnd-button:hover,
 .fnd-button.fnd-button-thick:hover {
     border-image: none;
-    background: #f7f8fa;
+    background: var(--lg-select-hover);
 }
 
 .fnd-button:active,
@@ -9354,7 +9551,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 }
 
 .volt-context-menu.bot-chat .air-skin-button:not(:last-child):hover::before {
-    background: #f7f8fa;
+    background: var(--lg-select-hover);
 }
 
 .volt-context-menu.bot-chat .air-skin-button:not(:last-child):active::before {
@@ -9422,7 +9619,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 }
 
 .volt-guide-tool :is(.inline-flex, .flex.gap-1:not(.volt-card-panel, .flex-col)) > .air-skin-button[data-air-kind='shiny-thick-green']:not(.w-full):hover::before {
-    background: #f7f8fa;
+    background: var(--lg-select-hover);
 }
 
 .volt-guide-tool :is(.inline-flex, .flex.gap-1:not(.volt-card-panel, .flex-col)) > .air-skin-button[data-air-kind='shiny-thick-green']:not(.w-full):active::before {
@@ -9475,7 +9672,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 }
 
 .volt-guide-tool .air-skin-button[data-air-kind='red']:hover::before {
-    background: #f7f8fa;
+    background: var(--lg-select-hover);
 }
 
 .volt-guide-tool .air-skin-button[data-air-kind='red']:active::before {
@@ -9551,7 +9748,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 
 .volt-collectibles-button:hover:not(:disabled) {
     border-image: none;
-    background: #f7f8fa;
+    background: var(--lg-select-hover);
 }
 
 .volt-collectibles-button:active:not(:disabled) {
@@ -9786,7 +9983,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     }
 
     .volt-change-username :is(.habbo-btn-secondary, .btn-primary, .btn-danger):hover {
-        background: #f7f8fa !important;
+        background: var(--lg-select-hover) !important;
     }
 
     .volt-change-username :is(.habbo-btn-secondary, .btn-primary, .btn-danger):active {
@@ -9836,7 +10033,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 
 :is(.volt-navigator-doorbell, .volt-widget-doorbell) .air-skin-button[data-air-kind='red']:hover::before,
 .volt-widget-doorbell .air-skin-button[data-air-kind='shiny-thick-green']:hover::before {
-    background: #f7f8fa;
+    background: var(--lg-select-hover);
 }
 
 :is(.volt-navigator-doorbell, .volt-widget-doorbell) .air-skin-button[data-air-kind='red']:active::before,
