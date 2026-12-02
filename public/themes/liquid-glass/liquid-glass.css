@@ -211,6 +211,27 @@ html[data-lg-blur='off'] {
     }
 }
 
+/* The help button next to the close button: a white round button with a question mark. */
+@layer volt-theme-force {
+    [data-volt-part='window-header'] .volt-card-header-info-habbopages {
+        width: 20px !important;
+        height: 20px !important;
+        border: 0 !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7.6 7.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.7v.4' fill='none' stroke='%233b4150' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='14.6' r='1.1' fill='%233b4150'/%3E%3C/svg%3E") center / 18px 18px no-repeat !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
+        image-rendering: auto !important;
+    }
+
+    [data-volt-part='window-header'] .volt-card-header-info-habbopages:hover {
+        background-color: var(--lg-select-hover) !important;
+    }
+
+    [data-volt-part='window-header'] .volt-card-header-info-habbopages:active {
+        background-color: var(--lg-card-sunken) !important;
+    }
+}
+
 /* ------------------------------------------------------------------ */
 /* Content                                                             */
 /* ------------------------------------------------------------------ */
@@ -268,9 +289,9 @@ html[data-lg-blur='off'] {
         padding: 0 12px !important;
         border: 0 !important;
         border-radius: var(--lg-radius-full) !important;
-        background: rgba(255, 255, 255, 0.42) !important;
+        background: rgba(28, 34, 52, 0.06) !important;
         background-image: none !important;
-        box-shadow: inset 0 0 0 1px rgba(28, 34, 52, 0.07) !important;
+        box-shadow: none !important;
         color: var(--lg-text-muted) !important;
         font-family: var(--lg-font) !important;
         font-size: 12px !important;
@@ -280,7 +301,7 @@ html[data-lg-blur='off'] {
     }
 
     [data-volt-part='tab']:hover {
-        background: rgba(255, 255, 255, 0.72) !important;
+        background: rgba(255, 255, 255, 0.6) !important;
         color: var(--lg-text-soft) !important;
     }
 
@@ -387,7 +408,7 @@ html[data-lg-blur='off'] {
         border-image: none !important;
         border-radius: 14px !important;
         background: var(--lg-card) border-box !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
+        box-shadow: 0 0 0 1px var(--lg-hairline-strong) !important;
         color: var(--lg-text) !important;
         font-family: var(--lg-font) !important;
         font-size: 12px !important;
@@ -411,7 +432,7 @@ html[data-lg-blur='off'] {
 
     :is(.habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green) {
         background: var(--lg-accent) border-box !important;
-        box-shadow: inset 0 0 0 1px var(--lg-accent-edge) !important;
+        box-shadow: 0 0 0 1px var(--lg-accent-edge) !important;
         color: #2a2000 !important;
     }
 
@@ -425,7 +446,7 @@ html[data-lg-blur='off'] {
 
     .habbo-btn-danger {
         background: var(--lg-danger) border-box !important;
-        box-shadow: inset 0 0 0 1px rgba(120, 0, 0, 0.2) !important;
+        box-shadow: 0 0 0 1px rgba(120, 0, 0, 0.2) !important;
         color: #ffffff !important;
     }
 
@@ -455,7 +476,7 @@ html[data-lg-blur='off'] {
         border-image: none !important;
         border-radius: var(--lg-radius-full) !important;
         background: var(--lg-card) border-box !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
+        box-shadow: 0 0 0 1px var(--lg-hairline-strong) !important;
         filter: none !important;
         -webkit-text-stroke: 0 !important;
         color: var(--lg-text) !important;
@@ -2223,6 +2244,11 @@ input[type='radio']:active {
     }
 }
 
+/* The banner text of the floor plan editor is a white text raster; on the white card it is drawn dark. */
+.volt-floorplan-window .fp-bc-subtitle canvas {
+    filter: brightness(0.15);
+}
+
 /* Help captions are white text on black, laid over the button with the blend mode screen.
    Inverted and laid over with multiply, they are dark text on the yellow and white pills. The rasters are small. */
 .volt-help .help-action:not(.help-action--red, .help-action--gray) [data-native-text] {
@@ -2231,6 +2257,558 @@ input[type='radio']:active {
 
 .volt-help .help-action:not(.help-action--red, .help-action--gray) [data-native-text] canvas {
     filter: invert(1);
+}
+
+/* ------------------------------------------------------------------ */
+/* Room info and room settings: solid inner cards                      */
+/* ------------------------------------------------------------------ */
+
+@layer volt-theme-force {
+    .volt-room-info.volt-card-frame-3 > .volt-room-info__content {
+        border-radius: var(--lg-radius-card) !important;
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
+    }
+
+    .volt-room-info .volt-room-info__action {
+        border: 0 !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
+        transition: transform 120ms var(--lg-ease) !important;
+    }
+
+    .volt-room-info .volt-room-info__action:hover {
+        background: var(--lg-select-hover) !important;
+    }
+
+    .volt-room-info .volt-room-info__action:active {
+        background: var(--lg-card-sunken) !important;
+        transform: scale(0.97) !important;
+    }
+
+    .volt-room-settings .ros-viewport {
+        border-radius: var(--lg-radius-card) !important;
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Floor plan editor                                                   */
+/* ------------------------------------------------------------------ */
+
+@layer volt-theme-force {
+    .fp-bc-banner {
+        background: transparent !important;
+    }
+
+    .fp-bc-banner::before {
+        left: 6px !important;
+        right: 7px !important;
+        border-radius: var(--lg-radius-card) !important;
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
+    }
+
+    .volt-floorplan-window.volt-card-frame-3 .fp-bc-subtitle {
+        color: var(--lg-text) !important;
+    }
+
+    .fp-bc-area {
+        color: var(--lg-text-muted) !important;
+    }
+
+    .fp-bc-heightmap::before,
+    .fp-bc-side::before {
+        border: 1px solid var(--lg-hairline) !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-card) !important;
+        background: var(--lg-card) !important;
+        clip-path: none !important;
+    }
+
+    .fp-bc-map::before,
+    .fp-bc-preview-stage {
+        clip-path: inset(0 round 10px) !important;
+    }
+
+    .fp-bc-preview-stage {
+        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
+    }
+
+    /* Draw tools: rounded tiles, the selected tool with a blue ring. */
+    .fp-bc .fp-tool:not(.is-extra) {
+        border-radius: var(--lg-radius-sm) !important;
+        background: var(--lg-card-soft) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
+    }
+
+    .fp-bc .fp-tool:not(.is-extra):hover {
+        background: var(--lg-select-hover) !important;
+    }
+
+    .fp-bc .fp-tool:not(.is-extra).is-active,
+    .fp-bc .fp-tool:not(.is-extra).is-active:hover {
+        background: var(--lg-select-soft) !important;
+        box-shadow: inset 0 0 0 2px var(--lg-select) !important;
+    }
+
+    .fp-bc .fp-tool-divider,
+    .fp-bc .fp-bc-vdivider {
+        opacity: 0.3 !important;
+    }
+
+    .fp-bc-dir-btn {
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
+    }
+
+    .fp-bc-dir-btn:hover {
+        background: var(--lg-select-hover) !important;
+    }
+
+    .fp-bc-dir-btn:active {
+        background: var(--lg-card-sunken) !important;
+    }
+
+    .fp-bc-dir-btn:disabled {
+        opacity: 0.5 !important;
+    }
+
+    .fp-bc .fp-bc-check {
+        border: 1px solid var(--lg-hairline-strong) !important;
+        border-radius: 5px !important;
+        background: var(--lg-card) !important;
+        width: 16px !important;
+        height: 16px !important;
+    }
+
+    .fp-bc .fp-bc-check.is-on {
+        border-color: rgba(20, 110, 50, 0.4) !important;
+        background: var(--lg-on) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.6-5' fill='none' stroke='%23fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 11px 11px no-repeat !important;
+    }
+
+    .fp-bc-thickness-menu .fp-bc-drop {
+        border-color: transparent !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) border-box !important;
+        box-shadow: 0 0 0 1px var(--lg-hairline-strong) !important;
+    }
+
+    .fp-bc-thickness-menu .fp-bc-drop::after,
+    .fp-bc-thickness-menu .fp-bc-drop:hover::after {
+        background: var(--lg-chevron-down) center / 10px 10px no-repeat !important;
+    }
+
+    .fp-bc-thickness-menu .fp-bc-drop:hover {
+        background: var(--lg-select-hover) border-box !important;
+    }
+
+    .fp-bc-drop-list {
+        border: 1px solid var(--lg-hairline) !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-sm) !important;
+        background: var(--lg-card) !important;
+        box-shadow: var(--lg-shadow-bar) !important;
+    }
+
+    .fp-bc-drop-item {
+        border-radius: 6px !important;
+        background: transparent !important;
+    }
+
+    .fp-bc-drop-item.is-highlighted {
+        background: var(--lg-select-soft) !important;
+    }
+
+    .fp-bc-drop-item[aria-selected="true"] {
+        background: var(--lg-card-sunken) !important;
+    }
+
+    /* Footer buttons: white pills, Save is the yellow main action. */
+    .fp-bc-btn,
+    .fp-bc-footer .fp-bc-btn {
+        border-color: transparent !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) border-box !important;
+        box-shadow: 0 0 0 1px var(--lg-hairline-strong) !important;
+        image-rendering: auto !important;
+        transition: transform 120ms var(--lg-ease) !important;
+    }
+
+    .fp-bc-btn:hover,
+    .fp-bc-footer .fp-bc-btn:hover {
+        background: var(--lg-select-hover) border-box !important;
+    }
+
+    .fp-bc-btn:active,
+    .fp-bc-footer .fp-bc-btn:active {
+        background: var(--lg-card-sunken) border-box !important;
+        transform: scale(0.97) !important;
+    }
+
+    .volt-floorplan-window .fp-bc-btn.is-save {
+        background: var(--lg-accent) border-box !important;
+        box-shadow: 0 0 0 1px var(--lg-accent-edge) !important;
+        color: #2a2000 !important;
+    }
+
+    .volt-floorplan-window .fp-bc-btn.is-save:hover {
+        background: var(--lg-accent-hover) border-box !important;
+    }
+
+    .volt-floorplan-window .fp-bc-btn.is-save:active {
+        background: var(--lg-accent-pressed) border-box !important;
+    }
+
+    .volt-floorplan-window .fp-bc-btn.is-save:disabled {
+        background: var(--lg-card-soft) border-box !important;
+        box-shadow: 0 0 0 1px var(--lg-hairline) !important;
+        color: var(--lg-text-muted) !important;
+    }
+
+    /* Scroll bars drawn by the editor. */
+    .fp-skin-bar,
+    .fp-skin-bar-track,
+    .fp-skin-bar-track:is(.is-pressed, .is-passive) {
+        background: none !important;
+    }
+
+    .fp-skin-bar-cap,
+    .fp-skin-bar-mid {
+        display: none !important;
+    }
+
+    .fp-skin-bar-thumb {
+        box-sizing: border-box !important;
+        border: 0 solid transparent !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: rgba(28, 34, 52, 0.28) padding-box !important;
+    }
+
+    .fp-skin-bar.is-vertical .fp-skin-bar-thumb {
+        border-width: 1px 5px !important;
+    }
+
+    .fp-skin-bar.is-horizontal .fp-skin-bar-thumb {
+        border-width: 5px 1px !important;
+    }
+
+    .fp-skin-bar-thumb:is(.is-hover, .is-pressed) {
+        background-color: rgba(28, 34, 52, 0.45) !important;
+    }
+
+    .fp-skin-bar.is-vertical .fp-skin-bar-dec {
+        background: var(--lg-chevron-up) center / 10px 10px no-repeat !important;
+    }
+
+    .fp-skin-bar.is-vertical .fp-skin-bar-inc {
+        background: var(--lg-chevron-down) center / 10px 10px no-repeat !important;
+    }
+
+    .fp-skin-bar.is-horizontal .fp-skin-bar-dec {
+        background: var(--lg-chevron-up) center / 10px 10px no-repeat !important;
+        rotate: -90deg;
+    }
+
+    .fp-skin-bar.is-horizontal .fp-skin-bar-inc {
+        background: var(--lg-chevron-down) center / 10px 10px no-repeat !important;
+        rotate: -90deg;
+    }
+
+    .fp-skin-bar :is(.fp-skin-bar-dec, .fp-skin-bar-inc).is-passive {
+        opacity: 0.35 !important;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* User and furni info panels (infostand): smoked glass like the purse */
+/* Their text rasters are white, made for a dark panel.                */
+/* ------------------------------------------------------------------ */
+
+@layer volt-theme-force {
+    .volt-infostand::before,
+    .volt-furni-infostand::before {
+        border: 0 !important;
+        border-image: none !important;
+        border-radius: 14px !important;
+        background: var(--lg-smoke-light), var(--lg-smoke) !important;
+        box-shadow: var(--lg-smoke-edge), var(--lg-shadow-bar) !important;
+    }
+
+    .volt-infostand .volt-infostand__rule,
+    .volt-furni-infostand .volt-furni-infostand__rule {
+        background: rgba(255, 255, 255, 0.12) !important;
+    }
+
+    .volt-furni-infostand--temporary::before {
+        background: var(--lg-smoke-light), rgba(20, 43, 68, 0.9) !important;
+    }
+
+    .volt-furni-infostand--builders-club::before {
+        background: var(--lg-smoke-light), rgba(51, 28, 0, 0.88) !important;
+    }
+
+    .volt-infostand .volt-infostand__motto--box::before {
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        border-image: none !important;
+        border-radius: 8px !important;
+        background: rgba(255, 255, 255, 0.08) !important;
+    }
+
+    .volt-infostand .volt-infostand__close,
+    .volt-furni-infostand__close {
+        width: 16px !important;
+        height: 16px !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-danger) !important;
+        transition: scale 120ms var(--lg-ease) !important;
+    }
+
+    .volt-infostand .volt-infostand__close:hover,
+    .volt-furni-infostand__close:hover {
+        background: var(--lg-danger-hover) !important;
+    }
+
+    .volt-infostand .volt-infostand__close:active,
+    .volt-furni-infostand__close:active {
+        background: var(--lg-danger-pressed) !important;
+        scale: 0.9 !important;
+    }
+
+    .volt-infostand .volt-infostand__close::before,
+    .volt-infostand .volt-infostand__close::after,
+    .volt-furni-infostand__close::before,
+    .volt-furni-infostand__close::after {
+        content: '' !important;
+        position: absolute !important;
+        inset: 0 !important;
+        width: 8px !important;
+        height: 2px !important;
+        margin: auto !important;
+        border-radius: 2px !important;
+        background: #ffffff !important;
+        transform: rotate(45deg) !important;
+    }
+
+    .volt-infostand .volt-infostand__close::after,
+    .volt-furni-infostand__close::after {
+        transform: rotate(-45deg) !important;
+    }
+
+    .volt-furni-infostand__shop {
+        border-color: transparent !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) border-box !important;
+        box-shadow: 0 0 0 1px var(--lg-hairline-strong) !important;
+    }
+
+    .volt-furni-infostand__shop:hover {
+        background: var(--lg-select-hover) border-box !important;
+    }
+
+    .volt-furni-infostand__shop:active {
+        background: var(--lg-card-sunken) border-box !important;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Achievements                                                        */
+/* ------------------------------------------------------------------ */
+
+@layer volt-theme-force {
+    .volt-achievements-air .air-achievements-category-bg {
+        border-radius: var(--lg-radius-card) !important;
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
+    }
+
+    .volt-achievements-air .air-achievements-category-tile:is(:hover, :focus-visible) .air-achievements-category-bg {
+        background: var(--lg-select-hover) !important;
+        box-shadow: inset 0 0 0 2px var(--lg-select) !important;
+    }
+
+    .volt-achievements-air .air-achievements-category-tile {
+        border-radius: var(--lg-radius-card) !important;
+        transition: transform 120ms var(--lg-ease) !important;
+    }
+
+    .volt-achievements-air .air-achievements-category-tile:active {
+        transform: scale(0.97) !important;
+    }
+
+    .volt-achievements-air .air-achievements-category-header::before {
+        left: 10px !important;
+        width: 369px !important;
+        height: 72px !important;
+        border-radius: var(--lg-radius-card) !important;
+    }
+
+    .volt-achievements-air .air-achievements-category-header::after {
+        display: none !important;
+    }
+
+    /* Badge tiles: white, the selected tile with a blue ring, an unseen one soft green. */
+    .volt-achievements-air .air-achievement-tile::before {
+        inset: 2px !important;
+        width: auto !important;
+        height: auto !important;
+        border-radius: var(--lg-radius-sm) !important;
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
+        filter: none !important;
+    }
+
+    .volt-achievements-air .air-achievement-tile:hover::before {
+        background: var(--lg-select-hover) !important;
+    }
+
+    .volt-achievements-air .air-achievement-tile.is-unseen:not(.is-selected)::before {
+        background: #eaf8e4 !important;
+        box-shadow: inset 0 0 0 1px rgba(60, 150, 40, 0.35) !important;
+    }
+
+    .volt-achievements-air .air-achievement-tile.is-selected::before {
+        background: var(--lg-select-soft) !important;
+        box-shadow: inset 0 0 0 2px var(--lg-select) !important;
+    }
+
+    .volt-achievements-air .air-achievement-details::before {
+        border: 1px solid var(--lg-hairline) !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-card) !important;
+        background: var(--lg-card) !important;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Windows built from utility classes (HC center and similar):         */
+/* rounded inner blocks                                                */
+/* ------------------------------------------------------------------ */
+
+@layer volt-theme-force {
+    .volt-card-shell.theme-primary-slim .bg-muted\/50 {
+        background: transparent !important;
+    }
+
+    .volt-card-shell .bg-card-grid-item\/30 {
+        border-radius: var(--lg-radius-card) !important;
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
+    }
+
+    .volt-card-shell [data-volt-part='window-content'] > :is(.border.border-card-grid-item-border, .bg-success\/90, .bg-primary) {
+        overflow: hidden !important;
+        border-radius: var(--lg-radius-card) !important;
+    }
+
+    .volt-card-shell [data-volt-part='window-content'] > .border.border-card-grid-item-border {
+        background-color: var(--lg-card) !important;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Quests                                                              */
+/* ------------------------------------------------------------------ */
+
+@layer volt-theme-force {
+    .air-quest-round {
+        --air-round-fill: var(--lg-card) !important;
+        clip-path: inset(0 round var(--lg-radius-card)) !important;
+        background: var(--lg-hairline-strong) !important;
+    }
+
+    .air-quest-round::before {
+        clip-path: inset(0 round 11px) !important;
+    }
+
+    .air-quest-block[data-accepted='true'] {
+        --air-round-fill: #fff6e0 !important;
+    }
+
+    .air-quest-block-header {
+        --air-round-fill: #7a8190 !important;
+        clip-path: inset(0 round 8px) !important;
+        background: rgba(28, 34, 52, 0.3) !important;
+    }
+
+    .air-quest-block-header::before {
+        clip-path: inset(0 round 7px) !important;
+    }
+
+    .air-quest-block[data-accepted='true'] .air-quest-block-header {
+        --air-round-fill: #d9a032 !important;
+    }
+
+    .air-quest-campaign {
+        border-radius: var(--lg-radius-card) !important;
+        background: var(--lg-hairline-strong) !important;
+    }
+
+    .air-quest-campaign-top {
+        border-radius: 11px !important;
+        background: var(--lg-card) !important;
+    }
+
+    .air-quest-campaign-bottom {
+        border-radius: 0 0 11px 11px !important;
+        background: var(--lg-card-soft) !important;
+    }
+
+    .air-quest-entry[data-accepted='true'] .air-quest-campaign {
+        background: rgba(190, 140, 30, 0.45) !important;
+    }
+
+    .air-quest-entry[data-accepted='true'] .air-quest-campaign-top {
+        background: #fff6e0 !important;
+    }
+
+    .air-quest-entry[data-accepted='true'] .air-quest-campaign-bottom {
+        background: #ffecc0 !important;
+    }
+
+    .air-quest-accept,
+    .air-quest-get-hc {
+        border-color: transparent !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) border-box !important;
+        box-shadow: 0 0 0 1px var(--lg-hairline-strong) !important;
+        transition: transform 120ms var(--lg-ease) !important;
+    }
+
+    .air-quest-accept:hover,
+    .air-quest-get-hc:hover {
+        background: var(--lg-select-hover) border-box !important;
+    }
+
+    .air-quest-accept:active,
+    .air-quest-get-hc:active {
+        background: var(--lg-card-sunken) border-box !important;
+        transform: scale(0.97) !important;
+    }
+
+    .air-quest-get-hc.air-quest-get-hc-green,
+    .air-quest-get-hc.air-quest-get-hc-green:hover {
+        background: var(--lg-accent) border-box !important;
+        box-shadow: 0 0 0 1px var(--lg-accent-edge) !important;
+    }
+
+    /* The caption is drawn twice, in two bands around a seam of the old skin. One whole caption is enough. */
+    .air-quest-button-seam,
+    .air-quest-button-band + .air-quest-button-band {
+        display: none !important;
+    }
+
+    .air-quest-button-band {
+        clip-path: none !important;
+    }
 }
 
 /* ------------------------------------------------------------------ */
