@@ -1,0 +1,21 @@
+{
+    "showcase.title": "Showcase",
+    "showcase.tab.main": "Main",
+    "showcase.tab.dialogs": "Dialogs",
+    "showcase.tab.storage": "Storage",
+    "showcase.visits": "This is visit %visits% on this device.",
+    "showcase.seconds": "The timer counted %seconds% seconds.",
+    "showcase.navigator": "Open the navigator",
+    "showcase.link": "Open my own link",
+    "showcase.confirm": "Confirm",
+    "showcase.alert": "Alert",
+    "showcase.prompt": "Question",
+    "showcase.confirm.message": "Do you like this plugin?",
+    "showcase.alert.message": "This notice is <b>plain text</b>.",
+    "showcase.prompt.message": "What is your favourite room?",
+    "showcase.note": "A note that stays after a reload",
+    "showcase.save": "Save the note",
+    "showcase.saved": "Saved note: %note%",
+    "showcase.loud": "Show the note in capitals",
+    "showcase.after": "The two-second timer ran."
+}

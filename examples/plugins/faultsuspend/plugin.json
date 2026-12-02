@@ -1,6 +1,6 @@
 {
     "id": "faultsuspend",
-    "name": "Fault: window that suspends",
+    "name": "Fault: a window and an activate() that wait for ever",
     "version": "1.0.0",
     "api": "1.0"
 }

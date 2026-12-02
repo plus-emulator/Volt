@@ -18,5 +18,7 @@ export default definePlugin({
             </Window>
         ));
         volt.windows.open('faultsuspend.main');
+
+        return neverReady;
     }
 });

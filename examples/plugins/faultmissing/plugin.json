@@ -1,0 +1,7 @@
+{
+    "id": "faultmissing",
+    "name": "Fault: a missing file",
+    "version": "1.0.0",
+    "api": "1.0",
+    "texts": { "en": "texts/en.json" }
+}
