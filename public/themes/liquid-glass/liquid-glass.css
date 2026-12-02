@@ -2982,7 +2982,7 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
 
     /* The bottom row: the two buttons and the "Select an item" prompt fill the width of the cards above and end on
        the bottom edge of the page list. Buttons of the catalogue and its dialogs are 28 px high. */
-    .volt-catalog-window .volt-catalog-purchase-row .volt-catalog-offer-actions {
+    .volt-catalog-window :is(.volt-catalog-purchase-row, .volt-catalog-pet-purchase) .volt-catalog-offer-actions {
         width: 360px !important;
         height: 28px !important;
         margin: 2px 0 0 !important;
@@ -2996,7 +2996,7 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
         margin: 1px 0 0 10px !important;
     }
 
-    .volt-catalog-window :is(.volt-catalog-purchase-row, .volt-catalog-roomads-purchase) :is(.volt-catalog-standard-buy-button, .volt-catalog-standard-gift-button) {
+    .volt-catalog-window :is(.volt-catalog-purchase-row, .volt-catalog-roomads-purchase, .volt-catalog-pet-purchase) :is(.volt-catalog-standard-buy-button, .volt-catalog-standard-gift-button) {
         width: 176px !important;
         min-width: 176px !important;
         height: 28px !important;
@@ -3126,7 +3126,7 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
     translate: 0 2px;
 }
 
-.volt-catalog-window :is(.volt-catalog-purchase-row, .volt-catalog-roomads-purchase) .volt-catalog-standard-button > :is(.volt-catalog-buy-caption, .volt-catalog-gift-caption) {
+.volt-catalog-window :is(.volt-catalog-purchase-row, .volt-catalog-roomads-purchase, .volt-catalog-pet-purchase) .volt-catalog-standard-button > :is(.volt-catalog-buy-caption, .volt-catalog-gift-caption) {
     translate: 0 5px;
 }
 
