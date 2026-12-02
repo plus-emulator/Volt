@@ -37,10 +37,11 @@ interface PluginPartsState {
     windows: Readonly<Record<string, PluginWindow>>;
     toolbarItems: Readonly<Record<string, PluginToolbarItem>>;
     dialogs: readonly PluginDialog[];
+    isStatusOpen: boolean;
 }
 
 /** The windows, toolbar buttons and dialogs that plugins added. Volt draws them. */
-export const usePluginParts = createVoltStore<PluginPartsState>()(() => ({ windows: {}, toolbarItems: {}, dialogs: [] }));
+export const usePluginParts = createVoltStore<PluginPartsState>()(() => ({ windows: {}, toolbarItems: {}, dialogs: [], isStatusOpen: false }));
 
 export const setPluginWindowOpen = (id: string, nextIsOpen: (isOpen: boolean) => boolean) =>
     usePluginParts.setState((state) => {

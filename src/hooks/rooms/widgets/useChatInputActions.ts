@@ -260,6 +260,11 @@ export const useChatInputActions = () => {
                     case ':billsonnn':
                         showVoltAlert();
                         return null;
+                    case ':clientplugins':
+                        if (!HasPermission(Permission.ModerationTool)) break;
+
+                        CreateLinkEvent('volt/plugin-status');
+                        return null;
                     case ':settings':
                         if (roomSession && (roomSession.isRoomOwner || HasPermission(Permission.RoomOwnerAny))) {
                             SendMessageComposer(new RoomSettingsComposer(roomSession.roomId));

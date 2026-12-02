@@ -1,11 +1,17 @@
-import { FC, KeyboardEvent, Suspense, useEffect, useMemo, useState } from 'react';
+import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@volt/renderer';
+import { FC, KeyboardEvent, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
-import { localizeWithFallback } from '../api';
+import { localizeWithFallback, NotificationBubbleType, Permission } from '../api';
 import { NativeConfirmView } from '../components/notification-center/views/native/NativeConfirmView';
 import { NativeSimpleAlertView } from '../components/notification-center/views/native/NativeSimpleAlertView';
-import { markHotelReady, PluginDialog, PluginWindow, setPluginWindowOpen, sortToolbarItems, usePluginParts } from './pluginParts';
+import { useHasPermission, useNotificationActions } from '../hooks';
+import { hotelReady, markHotelReady, PluginDialog, PluginWindow, setPluginWindowOpen, sortToolbarItems, usePluginParts } from './pluginParts';
 import { getPlugin, reportPluginError } from './pluginRuntime';
+import { PluginStatusView } from './PluginStatusView';
+import { PluginStatusEntry, usePluginStatus } from './pluginStatus';
 import { PluginScopeContext, publicParts } from './publicParts';
+
+export const PLUGIN_STATUS_LINK = 'volt/plugin-status';
 
 const { Window, Text, LoadingSpinner } = publicParts;
 
@@ -82,12 +88,60 @@ const PluginDialogView: FC<{ dialog: PluginDialog }> = ({ dialog }) => {
     );
 };
 
-/** Draws the open plugin windows and dialogs. Plugins start once this view is on screen. */
+const NOTICE_TEXTS: Partial<Record<PluginStatusEntry['state'], string>> = {
+    stopped: 'stopped after an error',
+    failed: 'did not load',
+    off: 'is off on this device'
+};
+
+const noticeText = (kind: string, entry: PluginStatusEntry) =>
+    localizeWithFallback(`plugins.notice.${entry.state}`, `The ${kind} ${entry.id} ${NOTICE_TEXTS[entry.state]}. Click to see the plugin status.`);
+
+/** Tells staff when a plugin or the theme fails. The bubble opens the plugin status window. */
+const useStaffNotices = (isStaff: boolean) => {
+    const { showSingleBubble } = useNotificationActions();
+    const shown = useRef(new Set<string>());
+    const { plugins, theme } = usePluginStatus();
+
+    useEffect(() => {
+        if (!isStaff) return;
+
+        const entries = [...Object.values(plugins).map((entry) => ['plugin', entry] as const), ...(theme ? [['theme', theme] as const] : [])];
+
+        for (const [kind, entry] of entries) {
+            const key = `${kind}:${entry.id}:${entry.state}`;
+
+            if (!NOTICE_TEXTS[entry.state] || shown.current.has(key)) continue;
+
+            shown.current.add(key);
+            hotelReady.then(() => showSingleBubble(noticeText(kind, entry), NotificationBubbleType.INFO, null, PLUGIN_STATUS_LINK));
+        }
+    }, [isStaff, plugins, theme, showSingleBubble]);
+};
+
+/** Draws the open plugin windows and dialogs, and the plugin status window for staff. Plugins start once this view is on screen. */
 export const PluginWindowsView: FC<{}> = () => {
     const windows = usePluginParts((state) => state.windows);
     const dialogs = usePluginParts((state) => state.dialogs);
+    const isStatusOpen = usePluginParts((state) => state.isStatusOpen);
+    const isStaff = useHasPermission(Permission.ModerationTool);
 
     useEffect(() => markHotelReady(), []);
+
+    useEffect(() => {
+        if (!isStaff) return;
+
+        const tracker: ILinkEventTracker = {
+            eventUrlPrefix: PLUGIN_STATUS_LINK,
+            linkReceived: () => usePluginParts.setState((state) => ({ isStatusOpen: !state.isStatusOpen }))
+        };
+
+        AddLinkEventTracker(tracker);
+
+        return () => RemoveLinkEventTracker(tracker);
+    }, [isStaff]);
+
+    useStaffNotices(isStaff);
 
     return (
         <>
@@ -95,6 +149,7 @@ export const PluginWindowsView: FC<{}> = () => {
             {dialogs.map((dialog) => (
                 <PluginDialogView key={dialog.key} dialog={dialog} />
             ))}
+            {isStaff && isStatusOpen && <PluginStatusView onClose={() => usePluginParts.setState({ isStatusOpen: false })} />}
         </>
     );
 };
