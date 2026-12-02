@@ -56,6 +56,13 @@
 
     --lg-font: Ubuntu, 'Segoe UI', system-ui, sans-serif;
     --lg-ease: cubic-bezier(0.23, 1, 0.32, 1);
+    --lg-motion: 120ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --lg-motion: 0ms;
+    }
 }
 
 /* Blur only where it is cheap enough and asked for. */
@@ -177,7 +184,7 @@ html[data-lg-blur='off'] {
         background: var(--lg-danger) !important;
         box-shadow: inset 0 0 0 1px rgba(120, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
         filter: none !important;
-        transition: scale 120ms var(--lg-ease) !important;
+        transition: scale var(--lg-motion) var(--lg-ease) !important;
     }
 
     [data-volt-part='window-close']:hover {
@@ -297,7 +304,7 @@ html[data-lg-blur='off'] {
         font-size: 12px !important;
         line-height: 28px !important;
         image-rendering: auto !important;
-        transition: transform 120ms var(--lg-ease) !important;
+        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     [data-volt-part='tab']:hover {
@@ -331,7 +338,7 @@ html[data-lg-blur='off'] {
 /* ------------------------------------------------------------------ */
 
 .air-skin-button {
-    transition: transform 120ms var(--lg-ease);
+    transition: transform var(--lg-motion) var(--lg-ease);
 }
 
 .air-skin-button::before {
@@ -415,7 +422,7 @@ html[data-lg-blur='off'] {
         font-weight: 500 !important;
         text-shadow: none !important;
         image-rendering: auto !important;
-        transition: transform 120ms var(--lg-ease) !important;
+        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     :is(.habbo-btn-secondary, .habbo-btn-slice):hover {
@@ -480,7 +487,7 @@ html[data-lg-blur='off'] {
         filter: none !important;
         -webkit-text-stroke: 0 !important;
         color: var(--lg-text) !important;
-        transition: transform 120ms var(--lg-ease) !important;
+        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     .volt-native-button:hover {
@@ -527,7 +534,7 @@ input[type='checkbox'],
     border-radius: 6px;
     background: var(--lg-card) no-repeat center / 12px 12px;
     image-rendering: auto;
-    transition: transform 120ms var(--lg-ease);
+    transition: transform var(--lg-motion) var(--lg-ease);
 }
 
 input[type='checkbox']:checked,
@@ -750,7 +757,7 @@ input[type='radio']:active {
         box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
         color: var(--lg-text) !important;
         text-shadow: none !important;
-        transition: transform 120ms var(--lg-ease) !important;
+        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     [data-volt-part='menu-item'] + [data-volt-part='menu-item'] {
@@ -956,7 +963,7 @@ input[type='radio']:active {
         border-radius: var(--lg-radius-full) !important;
         background: var(--lg-card-sunken) !important;
         box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
-        transition: transform 120ms var(--lg-ease) !important;
+        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     [data-volt-part='chat-field'] .swf-chat-style-trigger:hover::before {
@@ -992,7 +999,7 @@ input[type='radio']:active {
         border-radius: var(--lg-radius-full) !important;
         background-position: center !important;
         background-size: 26px auto !important;
-        transition: transform 120ms var(--lg-ease) !important;
+        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     [data-volt-part='chat-field'] .habbicon-chat-trigger:active {
@@ -1022,7 +1029,7 @@ input[type='radio']:active {
     }
 
     [data-volt-part='purse'] :is(.volt-purse__btn--join, .volt-purse__btn--earnings) {
-        transition: transform 120ms var(--lg-ease) !important;
+        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     [data-volt-part='purse'] :is(.volt-purse__btn--join, .volt-purse__btn--earnings)::before {
@@ -1051,7 +1058,7 @@ input[type='radio']:active {
         border-image: none !important;
         border-radius: 7px !important;
         box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14) !important;
-        transition: transform 120ms var(--lg-ease) !important;
+        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     [data-volt-part='purse'] .volt-purse__btn--help {
@@ -1130,7 +1137,7 @@ input[type='radio']:active {
         border-radius: 12px !important;
         background: var(--lg-card) !important;
         box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
-        transition: transform 120ms var(--lg-ease) !important;
+        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     [data-volt-part='friend-bar'] .friend-bar-add-tab:active {
@@ -1397,7 +1404,7 @@ input[type='radio']:active {
     }
 
     .volt-navigator-air__action {
-        transition: transform 120ms var(--lg-ease) !important;
+        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     .volt-navigator-air__action:active {
@@ -1462,7 +1469,7 @@ input[type='radio']:active {
         background: var(--lg-card) !important;
         box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
         color: var(--lg-text) !important;
-        transition: transform 120ms var(--lg-ease) !important;
+        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     .volt-room-creator-air__button:hover {
@@ -1632,7 +1639,7 @@ input[type='radio']:active {
         box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
         color: var(--lg-text) !important;
         image-rendering: auto !important;
-        transition: transform 120ms var(--lg-ease) !important;
+        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     .volt-catalog-window .volt-catalog-standard-button:hover {
@@ -1702,7 +1709,7 @@ input[type='radio']:active {
         border-radius: var(--lg-radius-full) !important;
         background: var(--lg-card) !important;
         box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
-        transition: transform 120ms var(--lg-ease) !important;
+        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     .volt-catalog-window .volt-cfp-voucher-button:hover {
@@ -1740,7 +1747,7 @@ input[type='radio']:active {
         border-radius: var(--lg-radius-full) !important;
         background: var(--lg-card) border-box !important;
         box-shadow: 0 0 0 1px var(--lg-hairline-strong) !important;
-        transition: transform 120ms var(--lg-ease) !important;
+        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     .volt-catalog-purchase-confirm-button.is-cancel:hover {
@@ -2017,7 +2024,7 @@ input[type='radio']:active {
         border-radius: 8px !important;
         background: var(--lg-card) !important;
         box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
-        transition: transform 120ms var(--lg-ease) !important;
+        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     .hfl-footer-button:hover:not(:disabled),
@@ -2227,7 +2234,7 @@ input[type='radio']:active {
         background: var(--lg-card) !important;
         box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
         color: var(--lg-text) !important;
-        transition: transform 120ms var(--lg-ease) !important;
+        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     .us-button:hover {
@@ -2325,7 +2332,7 @@ input[type='radio']:active {
     }
 
     .volt-help .help-action {
-        transition: transform 120ms var(--lg-ease) !important;
+        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     .volt-help .help-action:active {
@@ -2365,7 +2372,7 @@ input[type='radio']:active {
         border-radius: var(--lg-radius-full) !important;
         background: var(--lg-card) !important;
         box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
-        transition: transform 120ms var(--lg-ease) !important;
+        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     .volt-room-info .volt-room-info__action:hover {
@@ -2527,7 +2534,7 @@ input[type='radio']:active {
         background: var(--lg-card) border-box !important;
         box-shadow: 0 0 0 1px var(--lg-hairline-strong) !important;
         image-rendering: auto !important;
-        transition: transform 120ms var(--lg-ease) !important;
+        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     .fp-bc-btn:hover,
@@ -2656,7 +2663,7 @@ input[type='radio']:active {
         height: 16px !important;
         border-radius: var(--lg-radius-full) !important;
         background: var(--lg-danger) !important;
-        transition: scale 120ms var(--lg-ease) !important;
+        transition: scale var(--lg-motion) var(--lg-ease) !important;
     }
 
     .volt-infostand .volt-infostand__close:hover,
@@ -2725,7 +2732,7 @@ input[type='radio']:active {
 
     .volt-achievements-air .air-achievements-category-tile {
         border-radius: var(--lg-radius-card) !important;
-        transition: transform 120ms var(--lg-ease) !important;
+        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     .volt-achievements-air .air-achievements-category-tile:active {
@@ -2869,7 +2876,7 @@ input[type='radio']:active {
         border-radius: var(--lg-radius-full) !important;
         background: var(--lg-card) border-box !important;
         box-shadow: 0 0 0 1px var(--lg-hairline-strong) !important;
-        transition: transform 120ms var(--lg-ease) !important;
+        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     .air-quest-accept:hover,
@@ -2962,7 +2969,7 @@ input[type='radio']:active {
     }
 
     :is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn {
-        transition: transform 120ms var(--lg-ease) !important;
+        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     :is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn:active:not(:disabled) {
@@ -2981,7 +2988,7 @@ input[type='radio']:active {
         border-radius: var(--lg-radius-full) !important;
         background: #2b9196 border-box !important;
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
-        transition: transform 120ms var(--lg-ease) !important;
+        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     .volt-cursed-dragon-choice.is-purple .volt-cursed-dragon-adopt {
@@ -3049,7 +3056,7 @@ input[type='radio']:active {
         border-radius: var(--lg-radius-full) !important;
         background: var(--lg-accent) border-box !important;
         box-shadow: 0 0 0 1px var(--lg-accent-edge) !important;
-        transition: transform 120ms var(--lg-ease) !important;
+        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     .volt-avatar-editor .volt-avatar-editor-save:hover {
@@ -3302,7 +3309,7 @@ input[type='radio']:active {
         border-radius: var(--lg-radius-full) !important;
         background: var(--lg-card) border-box !important;
         box-shadow: 0 0 0 1px var(--lg-hairline-strong) !important;
-        transition: transform 120ms var(--lg-ease) !important;
+        transition: transform var(--lg-motion) var(--lg-ease) !important;
     }
 
     .volt-group-native__button:hover:not(:disabled) {
