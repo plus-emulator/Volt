@@ -72,8 +72,23 @@ const readEnabledIds = (): string[] => {
         .sort();
 };
 
-const isTextTable = (value: unknown): value is Record<string, string> =>
-    typeof value === 'object' && value !== null && !Array.isArray(value) && Object.values(value).every((text) => typeof text === 'string');
+const isPlainObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
+
+const isTextTable = (value: unknown): value is Record<string, string> => isPlainObject(value) && Object.values(value).every((text) => typeof text === 'string');
+
+/** The texts file in the language of the hotel, else in its base language, else in `en`. */
+const pickTextsFile = (files: unknown) => {
+    if (files === undefined) return undefined;
+
+    if (!isPlainObject(files)) throw new Error('texts must be an object of language codes and text files, for example { "en": "texts/en.json" }');
+
+    const byLanguage = new Map(Object.entries(files).map(([language, file]) => [language.toLowerCase().replace('_', '-'), file]));
+    const locale = String(GetConfiguration().getValue<unknown>('base.locale', 'en') || 'en')
+        .toLowerCase()
+        .replace('_', '-');
+
+    return [locale, locale.split('-')[0], 'en'].map((language) => byLanguage.get(language)).find((file) => file !== undefined);
+};
 
 const loadPlugin = async (id: string, deployBaseUrl: string): Promise<LoadedPlugin> => {
     const startedAt = performance.now();
@@ -101,7 +116,7 @@ const loadPlugin = async (id: string, deployBaseUrl: string): Promise<LoadedPlug
     if (messages !== undefined && !(version.length >= 1 && version.length <= LONGEST_VERSION))
         throw new Error(`a plugin with messages needs a version of 1 to ${LONGEST_VERSION} characters`);
 
-    const textsFile = manifest.texts?.en;
+    const textsFile = pickTextsFile(manifest.texts);
     const texts = textsFile === undefined ? {} : await fetchJson(versionedUrl(folderFileUrl(textsFile, baseUrl, 'the texts file'), version), signal);
 
     if (!isTextTable(texts)) throw new Error(`the texts file ${textsFile} must be an object of strings`);

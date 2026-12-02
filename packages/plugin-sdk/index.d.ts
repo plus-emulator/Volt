@@ -177,7 +177,7 @@ export interface PluginManifest {
     /** The built entry file. The build writes its hashed name. */
     entry: string;
     styles?: string[];
-    /** Text files by language, for example `{ "en": "texts/en.json" }`. */
+    /** Text files by language, for example `{ "en": "texts/en.json" }`. Volt loads the language of the hotel (`base.locale`), else its base language, else `en`. */
     texts?: Record<string, string>;
     /**
      * A plugin with this whole number needs its server part, the server plugin with the same id. Volt starts it only while
