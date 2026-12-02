@@ -8469,6 +8469,27 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     .volt-card-shell [style*='rgb(85, 101, 111)'] > .flex-1:only-child [style*='color: rgba(255, 255, 255, 0.6)'] {
         color: var(--lg-text-muted) !important;
     }
+
+    /* With a song the composer is the dark Trax device. It stays whole: its edges and its name field keep the standard look. */
+    .volt-card-shell [style*='rgb(85, 101, 111)'] .border {
+        border-color: #b6bec5 !important;
+    }
+
+    .volt-card-shell [style*='rgb(85, 101, 111)'] input {
+        border-radius: 6px !important;
+        background-color: rgba(0, 0, 0, 0.04) !important;
+        box-shadow: none !important;
+        color: #ffffff !important;
+    }
+
+    .volt-card-shell [style*='rgb(85, 101, 111)'] input:not(:focus) {
+        border-color: #b6bec5 !important;
+    }
+}
+
+/* The numbers on the coloured sample buttons and blocks are near black in the standard look; black reads best on those colours. */
+.volt-card-shell [style*='rgb(85, 101, 111)'] .text-white {
+    color: #000000;
 }
 
 /* ------------------------------------------------------------------ */
