@@ -267,14 +267,13 @@ export const VaultView: FC<{}> = () =>
         commitPending(new Set());
     }), [commitPending]);
 
-    // A dropped connection ends every dialog that was asked before it, even when the same user comes back.
+    // A dropped connection ends the claims in flight. The vault jobs end the dialogs that were asked before it.
     useVoltEvent(
         VoltEventType.CONNECTION_STATE_CHANGED,
         useCallback(() =>
         {
             if (GetCommunication().connection.connectionState.phase === 'connected') return;
 
-            useVaultWindowStore.getState().bumpOpenId();
             allExpectedRef.current = new Set();
             commitPending(new Set());
         }, [commitPending])

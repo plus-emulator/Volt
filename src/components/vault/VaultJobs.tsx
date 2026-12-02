@@ -1,10 +1,21 @@
-import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@volt/renderer';
+import { AddLinkEventTracker, GetCommunication, ILinkEventTracker, RemoveLinkEventTracker, VoltEventType } from '@volt/renderer';
 import { FC, useEffect } from 'react';
+import { useVoltEvent } from '../../hooks';
 import { useVaultWindowStore } from '../../state';
 
-/** Work the vault does for others: its `habboUI/<open|close|toggle>/vault` link. It runs also when a theme replaces the vault. */
+// A dropped connection ends every dialog that was asked before it, even when the same user comes back.
+const onConnectionStateChanged = () =>
+{
+    if (GetCommunication().connection.connectionState.phase === 'connected') return;
+
+    useVaultWindowStore.getState().bumpOpenId();
+};
+
+/** Work the vault does for others: its `habboUI/<open|close|toggle>/vault` link and the open number on a dropped connection. It runs also when a theme replaces the vault. */
 export const VaultJobs: FC<{}> = () =>
 {
+    useVoltEvent(VoltEventType.CONNECTION_STATE_CHANGED, onConnectionStateChanged);
+
     useEffect(() =>
     {
         const linkTracker: ILinkEventTracker = {
