@@ -1,44 +1,29 @@
-import {
-    ExtendedProfileChangedMessageEvent,
-    GetSessionDataManager,
-    IUserCurrentBadgeData,
-    RelationshipStatusInfoEvent,
-    RelationshipStatusInfoMessageParser,
-    RoomEngineObjectEvent,
-    RoomObjectCategory,
-    RoomObjectType,
-    UserCurrentBadgesComposer,
-    UserCurrentBadgesEvent,
-    UserProfileEvent,
-    UserProfileParser,
-    UserRelationshipsComposer
-} from '@volt/renderer';
+import { GetSessionDataManager } from '@volt/renderer';
 import { FC, useState } from 'react';
-import { CreateLinkEvent, GetRoomSession, GetUserProfile, IsTouchLayout, LocalizeText, localizeWithFallback, SanitizeHtml, SendMessageComposer, useVoltLayout } from '../../api';
+import { CreateLinkEvent, GetUserProfile, IsTouchLayout, LocalizeText, localizeWithFallback, SanitizeHtml, useVoltLayout } from '../../api';
 import { frankStop } from '../../assets/images/user-profile';
 import { VoltCardHeaderView, VoltCardView } from '../../common';
-import { useIsUserBlocked, useMessageEvent, useNotification, useVoltEvent } from '../../hooks';
+import { useIsUserBlocked, useNotification } from '../../hooks';
+import { useUserProfileStore } from '../../state';
 import { GroupsContainerView } from './GroupsContainerView';
 import { UserContainerView } from './UserContainerView';
 import '../../css/touch/TouchUserProfile.css';
 
+/** The extended profile window. The profile packets that open it run in `UserProfileJobs`. */
 export const UserProfileView: FC<{}> = () => {
     const isTouch = IsTouchLayout(useVoltLayout());
-    const [section, setSection] = useState<'profile' | 'groups'>('profile');
-    const [userProfile, setUserProfile] = useState<UserProfileParser>(null);
-    const [userBadges, setUserBadges] = useState<IUserCurrentBadgeData[]>([]);
-    const [userRelationships, setUserRelationships] = useState<RelationshipStatusInfoMessageParser>(null);
+    const section = useUserProfileStore((state) => state.section);
+    const setSection = useUserProfileStore((state) => state.setSection);
+    const userProfile = useUserProfileStore((state) => state.userProfile);
+    const userBadges = useUserProfileStore((state) => state.userBadges);
+    const userRelationships = useUserProfileStore((state) => state.userRelationships);
     const [windowPosition, setWindowPosition] = useState<{ x: number; y: number } | null>(null);
     // Official ExtendedProfileWindowCtrl: block_button / blocked_container run off the session
     // block list (BlockedUsersManager), not off the ignore list.
     const isBlocked = useIsUserBlocked(userProfile?.id ?? -1);
     const { showConfirm = null } = useNotification();
 
-    const onClose = () => {
-        setUserProfile(null);
-        setUserBadges([]);
-        setUserRelationships(null);
-    };
+    const onClose = () => useUserProfileStore.getState().close();
 
     // Official blockUser / unblockUser by user id, each behind its confirm
     // (extendedprofile.block_player / unblock_player).
@@ -72,58 +57,8 @@ export const UserProfileView: FC<{}> = () => {
         CreateLinkEvent(`navigator/search/hotel_view/owner:${userProfile.username}`);
     };
 
-    useMessageEvent<UserCurrentBadgesEvent>(UserCurrentBadgesEvent, (event) => {
-        const parser = event.getParser();
-
-        if (!userProfile || parser.userId !== userProfile.id) return;
-
-        setUserBadges(parser.badgeDetails);
-    });
-
-    useMessageEvent<RelationshipStatusInfoEvent>(RelationshipStatusInfoEvent, (event) => {
-        const parser = event.getParser();
-
-        if (!userProfile || parser.userId !== userProfile.id) return;
-
-        setUserRelationships(parser);
-    });
-
-    useMessageEvent<UserProfileEvent>(UserProfileEvent, (event) => {
-        const parser = event.getParser();
-
-        const isSameProfile = userProfile?.id === parser.id;
-        setUserProfile(parser);
-        if (!windowPosition) setWindowPosition({ x: (window.innerWidth - 521) / 2, y: (window.innerHeight - 537) / 2 });
-
-        if (!isSameProfile) {
-            setSection('profile');
-            setUserBadges([]);
-            setUserRelationships(null);
-        }
-
-        SendMessageComposer(new UserCurrentBadgesComposer(parser.id));
-        SendMessageComposer(new UserRelationshipsComposer(parser.id));
-    });
-
-    useMessageEvent<ExtendedProfileChangedMessageEvent>(ExtendedProfileChangedMessageEvent, (event) => {
-        const parser = event.getParser();
-
-        if (parser.userId != userProfile?.id) return;
-
-        GetUserProfile(parser.userId);
-    });
-
-    useVoltEvent<RoomEngineObjectEvent>(RoomEngineObjectEvent.SELECTED, (event) => {
-        if (!userProfile) return;
-
-        if (event.category !== RoomObjectCategory.UNIT) return;
-
-        const userData = GetRoomSession().userDataManager.getUserDataByIndex(event.objectId);
-
-        if (userData.type !== RoomObjectType.USER) return;
-
-        GetUserProfile(userData.webID);
-    });
+    // The first profile opens in the middle of the screen; later ones keep the last position.
+    if (userProfile && !windowPosition) setWindowPosition({ x: (window.innerWidth - 521) / 2, y: (window.innerHeight - 537) / 2 });
 
     if (!userProfile) return null;
     const isProfileHidden = userProfile.hasNativeProfileFields && userProfile.isHidden && userProfile.id !== GetSessionDataManager().userId;

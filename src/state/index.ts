@@ -7,4 +7,5 @@ export * from './perkAllowancesStore';
 export * from './recyclerStore';
 export * from './userSettings';
 export * from './useSharedHook';
+export * from './userProfileStore';
 export * from './variablesExplorer';
