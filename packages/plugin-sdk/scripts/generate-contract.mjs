@@ -7,7 +7,7 @@
 // A theme states the contract version it is made for. Inside one version, names are only added.
 // Usage: node packages/plugin-sdk/scripts/generate-contract.mjs [--check]
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { join, relative, resolve } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import postcss from 'postcss';
 import ts from 'typescript';
@@ -42,6 +42,7 @@ const readRootVariables = (cssFiles, codeFiles, setAtRunTime) =>
     const switched = new Set();
     const important = new Set();
     const rootValues = new Map();
+    const rootFiles = new Map();
 
     for(const file of cssFiles) roots.append(postcss.parse(readFileSync(file, 'utf8'), { from: file }));
 
@@ -65,7 +66,11 @@ const readRootVariables = (cssFiles, codeFiles, setAtRunTime) =>
         // Volt sets a switch again on the page root per device or in a media query. A theme value there would win over it.
         if(decl.important) important.add(decl.prop);
 
-        if(decl.parent.selector === ':root' && decl.parent.parent.type === 'root') rootValues.set(decl.prop, decl.value);
+        if(decl.parent.selector === ':root' && decl.parent.parent.type === 'root')
+        {
+            rootValues.set(decl.prop, decl.value);
+            rootFiles.set(decl.prop, decl.source.input.file);
+        }
         else switched.add(decl.prop);
     });
     roots.walkDecls(decl => decl.prop.startsWith('--') || references(decl.value).forEach(markUsed));
@@ -87,7 +92,14 @@ const readRootVariables = (cssFiles, codeFiles, setAtRunTime) =>
 
     if(forced.length) throw new Error(`These theme values are set with !important in the CSS of Volt, so a theme value would lose: ${ forced.join(', ') }`);
 
-    return { values: [ ...values ].sort(), rootValues, used, referenced: new Set(roots.toString().match(/--volt-image-[\w-]+/g)) };
+    return {
+        values: [ ...values ].sort(),
+        rootValues,
+        rootFiles,
+        used,
+        referenced: new Set(roots.toString().match(/--volt-image-[\w-]+/g)),
+        drawnWhenGiven: [ ...new Set([ ...roots.toString().matchAll(/data-volt-images~=['"]([^'"]+)['"]/g) ].map(match => match[1])) ].sort()
+    };
 };
 
 /** The image list of src/plugins/themeImages.ts. The file holds data only, so it runs here as it is. */
@@ -210,10 +222,15 @@ export const buildContract = async () =>
     checkImages(images, root, code.filter(file => !file.endsWith('themeImages.ts')).map(file => readFileSync(file, 'utf8')));
 
     return {
-        'values.json': json({ about: 'CSS variables on the page root that a theme can set in "tokens".', names: root.values }),
+        'values.json': json({
+            about: 'CSS variables on the page root that a theme can set in "tokens", and the standard value of each one.',
+            names: root.values,
+            standard: Object.fromEntries(root.values.map(name => [ name, root.rootValues.get(name) ]))
+        }),
         'images.json': json({
-            about: 'Images that a theme replaces in "images". A sliced image takes border sizes (top, right, bottom, left); the others keep the size of the standard image. Each image is also the CSS variable on the page root.',
-            images: Object.fromEntries(imageNames.map(name => [ name, images[name].slice ? { variable: images[name].variable, slice: images[name].slice } : { variable: images[name].variable } ]))
+            about: 'Images that a theme replaces in "images". A sliced image takes border sizes (top, right, bottom, left); the others keep the size of the standard image. Each image is also the CSS variable on the page root. Volt draws the images in "drawnWhenGiven" in more places when a theme gives them.',
+            images: Object.fromEntries(imageNames.map(name => [ name, images[name].slice ? { variable: images[name].variable, slice: images[name].slice } : { variable: images[name].variable } ])),
+            drawnWhenGiven: root.drawnWhenGiven
         }),
         'part-names.json': json({ about: 'Values of data-volt-part on the building blocks of Volt. Theme CSS should select these, not Volt classes.', names: partNames }),
         'parts.json': json({
@@ -232,6 +249,22 @@ export const buildContract = async () =>
             ''
         ].join('\n')
     };
+};
+
+/** The standard image file of each named image that has one, by image name. */
+export const standardImageFiles = async () =>
+{
+    const files = walk(srcRoot);
+    const code = files.filter(file => /\.tsx?$/.test(file) && !/\.test\.tsx?$/.test(file));
+    const { rootValues, rootFiles } = readRootVariables(files.filter(file => file.endsWith('.css')), code, readRunTimeVariables(code));
+    const images = await readThemeImages();
+
+    return Object.fromEntries(Object.entries(images).flatMap(([ name, { variable } ]) =>
+    {
+        const url = /url\(\s*["']?([^"')]+)["']?\s*\)/.exec(rootValues.get(variable) ?? '');
+
+        return url ? [ [ name, resolve(dirname(rootFiles.get(variable)), url[1]) ] ] : [];
+    }));
 };
 
 /** The names of the contract files that differ from the source. */

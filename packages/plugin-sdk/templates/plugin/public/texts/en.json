@@ -1,0 +1,6 @@
+{
+    "__ID__.title": "__NAME__",
+    "__ID__.hello": "Hello! You clicked %count% times.",
+    "__ID__.tailwind": "This box uses Tailwind classes.",
+    "__ID__.click": "Click"
+}

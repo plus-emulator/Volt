@@ -1,0 +1,3 @@
+/* The Tailwind classes of the theme code. Volt has its own base styles, so only the theme values and the utilities are built. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);

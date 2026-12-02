@@ -1,6 +1,6 @@
 {
     "version": "1.1",
-    "about": "Images that a theme replaces in \"images\". A sliced image takes border sizes (top, right, bottom, left); the others keep the size of the standard image. Each image is also the CSS variable on the page root.",
+    "about": "Images that a theme replaces in \"images\". A sliced image takes border sizes (top, right, bottom, left); the others keep the size of the standard image. Each image is also the CSS variable on the page root. Volt draws the images in \"drawnWhenGiven\" in more places when a theme gives them.",
     "images": {
         "button": {
             "variable": "--volt-image-button",
@@ -284,5 +284,9 @@
                 0
             ]
         }
-    }
+    },
+    "drawnWhenGiven": [
+        "window.close",
+        "window.header"
+    ]
 }

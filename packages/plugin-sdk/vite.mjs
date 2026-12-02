@@ -1,7 +1,8 @@
 // Vite settings for a Volt plugin or theme. The build takes React, the Renderer and Volt's shared code
 // from Volt at run time through the stand-ins, builds for production, and writes plugin.json or
-// theme.json with the hashed name of the entry file.
-import { existsSync, readFileSync, realpathSync } from 'node:fs';
+// theme.json with the hashed name of the entry file and of the CSS file that the build makes.
+import { existsSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { join, relative, sep } from 'node:path';
 
 const standins = join(import.meta.dirname, 'standins');
@@ -21,13 +22,19 @@ const STANDIN_FILES = {
     'zustand/vanilla': 'zustand-vanilla.js'
 };
 
-const voltRoot = join(import.meta.dirname, '../..');
-// Volt shares this code with plugins at run time. A bundled copy would be a second Volt or Renderer with its own state.
-const sharedSourceFolders = [ join(voltRoot, 'src'), join(voltRoot, '../Volt-Renderer') ].filter(existsSync).map(folder => `${ realpathSync(folder) }${ sep }`);
+// Volt shares these libraries at run time. A copy in a build would have its own state and would not work with Volt.
+const SHARED_PACKAGES = [ 'react', 'react-dom', 'scheduler', 'pixi.js', '@pixi', 'framer-motion', 'motion-dom', '@tanstack/react-query', '@tanstack/query-core', 'zustand' ];
+const SHARED_PACKAGE_PATH = new RegExp(`[\\\\/]node_modules[\\\\/](${ SHARED_PACKAGES.map(name => name.replace(/[.]/g, '\\.').replace('/', '[\\\\/]')).join('|') })[\\\\/]`);
 const SHARED_SPECIFIER = /^(@volt\/|@\/|@layout\/)/;
 
-const noSharedSource = root => ({
-    name: 'volt-plugin-no-shared-source',
+const voltRoot = join(import.meta.dirname, '../..');
+// Inside the Volt repository, the source of Volt and the Renderer must not end up in a build either.
+const sharedSourceFolders = existsSync(join(voltRoot, 'src/plugins'))
+    ? [ join(voltRoot, 'src'), join(voltRoot, '../Volt-Renderer') ].filter(existsSync).map(folder => `${ realpathSync(folder) }${ sep }`)
+    : [];
+
+const noSecondCopy = root => ({
+    name: 'volt-plugin-no-second-copy',
     enforce: 'pre',
     async resolveId(source, importer, options)
     {
@@ -42,16 +49,46 @@ const noSharedSource = root => ({
         if(resolved && sharedSourceFolders.some(folder => resolved.id.startsWith(folder))) fail();
 
         return resolved;
+    },
+    generateBundle()
+    {
+        const copy = [ ...this.getModuleIds() ].find(id => SHARED_PACKAGE_PATH.test(id));
+
+        if(copy) this.error(`The build would bring its own copy of ${ copy.match(SHARED_PACKAGE_PATH)[1] } (${ relative(root, copy) }). Volt shares this library with plugins, so import it by its normal name and let the SDK stand-in pass on the copy of Volt.`);
     }
 });
 
 const exactly = specifier => new RegExp(`^${ specifier.replace(/[/.-]/g, '\\$&') }$`);
 
+/** Tailwind from the project, when it has it. Without a PostCSS config here, Vite would look for one in the folders above the project. */
+const postcssPlugins = root =>
+{
+    try
+    {
+        const tailwind = createRequire(join(root, 'package.json'))('@tailwindcss/postcss');
+
+        return [ tailwind({ base: join(root, 'src') }) ];
+    }
+    catch
+    {
+        return [];
+    }
+};
+
+const findEntry = root =>
+{
+    const entry = [ 'src/index.tsx', 'src/index.ts' ].map(file => join(root, file)).find(existsSync);
+
+    if(!entry) throw new Error(`${ root } has no src/index.tsx or src/index.ts`);
+
+    return entry;
+};
+
 const defineConfig = ({ root, outDir = join(root, 'dist') }, manifestFile) =>
 {
     if(!existsSync(join(standins, 'renderer.js'))) throw new Error('The SDK stand-ins are missing. Run node packages/plugin-sdk/scripts/generate-standins.mjs first.');
 
-    const manifest = JSON.parse(readFileSync(join(root, manifestFile), 'utf8'));
+    const manifestPath = join(root, manifestFile);
 
     return {
         root,
@@ -59,6 +96,7 @@ const defineConfig = ({ root, outDir = join(root, 'dist') }, manifestFile) =>
         mode: 'production',
         logLevel: 'warn',
         define: { 'process.env.NODE_ENV': JSON.stringify('production') },
+        css: { postcss: { plugins: postcssPlugins(root) } },
         resolve: {
             alias: [
                 { find: exactly('volt-plugin-sdk'), replacement: join(import.meta.dirname, 'index.js') },
@@ -68,16 +106,24 @@ const defineConfig = ({ root, outDir = join(root, 'dist') }, manifestFile) =>
         build: {
             outDir,
             emptyOutDir: true,
-            lib: { entry: join(root, 'src/index.tsx'), formats: [ 'es' ] },
-            rollupOptions: { output: { entryFileNames: 'index-[hash].js', chunkFileNames: '[name]-[hash].js' } }
+            lib: { entry: findEntry(root), formats: [ 'es' ], cssFileName: 'style' },
+            rollupOptions: { output: { entryFileNames: 'index-[hash].js', chunkFileNames: '[name]-[hash].js', assetFileNames: '[name]-[hash][extname]' } }
         },
-        plugins: [ noSharedSource(root), {
+        plugins: [ noSecondCopy(root), {
             name: 'volt-plugin-manifest',
-            generateBundle(options, bundle)
+            buildStart()
             {
+                this.addWatchFile(manifestPath);
+            },
+            // The CSS file of the build exists only after Vite wrote its own files.
+            writeBundle(options, bundle)
+            {
+                const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
                 const entry = Object.values(bundle).find(file => file.type === 'chunk' && file.isEntry);
+                const builtStyles = Object.values(bundle).filter(file => file.type === 'asset' && file.fileName.endsWith('.css')).map(file => file.fileName);
+                const styles = [ ...(manifest.styles ?? []), ...builtStyles ];
 
-                this.emitFile({ type: 'asset', fileName: manifestFile, source: `${ JSON.stringify({ ...manifest, entry: entry.fileName }, null, 4) }\n` });
+                writeFileSync(join(options.dir, manifestFile), `${ JSON.stringify({ ...manifest, entry: entry.fileName, ...(styles.length ? { styles } : {}) }, null, 4) }\n`);
             }
         } ]
     };

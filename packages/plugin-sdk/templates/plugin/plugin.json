@@ -1,0 +1,8 @@
+{
+    "id": "__ID__",
+    "name": "__NAME__",
+    "version": "1.0.0",
+    "authors": [],
+    "api": "__API__",
+    "texts": { "en": "texts/en.json" }
+}

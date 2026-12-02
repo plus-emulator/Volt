@@ -1,26 +1,58 @@
 {
     "name": "volt-plugin-sdk",
-    "version": "1.0.0",
-    "private": true,
+    "version": "1.2.30501",
+    "description": "Types, interface parts, stand-in files, templates and build settings for plugins and themes of the Volt web client.",
     "type": "module",
     "license": "GPL-3.0",
+    "volt": {
+        "api": "1.2",
+        "voltVersion": "3.5.1",
+        "contract": "1.1"
+    },
+    "keywords": ["volt", "plugin", "theme", "hotel"],
+    "bin": {
+        "volt-plugin": "./bin/volt-plugin.mjs"
+    },
+    "files": [
+        "index.js",
+        "index.d.ts",
+        "theme.d.ts",
+        "renderer.d.ts",
+        "volt.d.ts",
+        "vite.mjs",
+        "README.md",
+        "bin/",
+        "standins/",
+        "types/",
+        "contract/",
+        "standard-images/",
+        "templates/"
+    ],
     "exports": {
         ".": { "types": "./index.d.ts", "default": "./index.js" },
         "./renderer": { "types": "./renderer.d.ts", "default": "./standins/renderer.js" },
         "./volt": { "types": "./volt.d.ts", "default": "./standins/volt.js" },
         "./vite": "./vite.mjs",
-        "./contract/*": "./contract/*"
+        "./contract/*": "./contract/*",
+        "./package.json": "./package.json"
     },
-    "scripts": { "build": "node scripts/build.mjs" },
+    "scripts": {
+        "build": "node scripts/build.mjs",
+        "prepack": "node scripts/build.mjs"
+    },
     "peerDependencies": {
         "@types/react": "^19.3.0",
         "vite": "^8.3.0",
+        "@tailwindcss/postcss": "^4.3.0",
+        "tailwindcss": "^4.3.0",
         "pixi.js": "8.22.0",
         "framer-motion": "13.4.0",
         "@tanstack/react-query": "5.103.1",
         "zustand": "5.0.15"
     },
     "peerDependenciesMeta": {
+        "@tailwindcss/postcss": { "optional": true },
+        "tailwindcss": { "optional": true },
         "pixi.js": { "optional": true },
         "framer-motion": { "optional": true },
         "@tanstack/react-query": { "optional": true },
