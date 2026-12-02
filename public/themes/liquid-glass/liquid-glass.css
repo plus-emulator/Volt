@@ -4501,6 +4501,11 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
     background: var(--lg-accent-pressed);
 }
 
+/* The label raster sits high in the pill; lower, it is in the middle and on the line of the Cancel link. */
+.volt-pet-package .native3-button__label {
+    translate: 0 2px;
+}
+
 /* The dark header band of the pet package is a light card; its texts are white rasters. */
 .volt-pet-package .native3-client > div[style*='rgb(55, 98, 117)'] {
     background: none !important;
