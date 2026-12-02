@@ -1034,6 +1034,11 @@ input[type='radio']:active {
     top: 5px;
 }
 
+/* The smile and the outline of the skull are white, drawn for a dark tile. Inverted they are dark on the white tile. */
+.air-avatar-menu-sign-icon:is(.air-avatar-menu-sign-icon--smile, .air-avatar-menu-sign-icon--skull) {
+    filter: invert(0.87);
+}
+
 .air-avatar-menu-sign-icon:is(.air-avatar-menu-sign-icon--soccer, .air-avatar-menu-sign-icon--yellow, .air-avatar-menu-sign-icon--red) {
     top: 3px;
 }
@@ -1069,14 +1074,13 @@ input[type='radio']:active {
 /* The fold arrow of the avatar menu is a white picture; on the light menu it is a dark chevron. */
 [data-volt-part='menu']:is(.volt-avatar-action-menu--classic, .volt-avatar-action-menu--own) .volt-context-menu-footer::before {
     top: 4px;
-    left: 45px;
+    left: calc(50% - 5px);
     width: 10px;
     background: var(--lg-chevron-down) center / 10px 10px no-repeat;
     image-rendering: auto;
 }
 
 [data-volt-part='menu']:is(.volt-avatar-action-menu--classic, .volt-avatar-action-menu--own).menu-hidden .volt-context-menu-footer::before {
-    top: 6px;
     background: var(--lg-chevron-up) center / 10px 10px no-repeat;
 }
 
