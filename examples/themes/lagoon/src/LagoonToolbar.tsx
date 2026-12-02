@@ -1,12 +1,13 @@
 import { type PartProps, Place } from 'volt-plugin-sdk';
 import { GetSessionDataManager } from 'volt-plugin-sdk/renderer';
-import { CreateLinkEvent, useInventoryUnseenTracker, VisitDesktop } from 'volt-plugin-sdk/volt';
+import { CreateLinkEvent, useInventoryUnseenTracker, useSessionInfo, VisitDesktop } from 'volt-plugin-sdk/volt';
 
 /** The toolbar of the lagoon theme. It says where the chat field and the friend bar go. */
 export const LagoonToolbar = ({ isInRoom }: PartProps['core.toolbar']) => {
     // Open access: a hook of Volt and a call into the Renderer.
     const { getFullCount: unseen } = useInventoryUnseenTracker();
-    const userName = GetSessionDataManager().userName;
+    const { userInfo } = useSessionInfo();
+    const userName = userInfo?.username ?? GetSessionDataManager().userName;
 
     return (
         <div className="lagoon-toolbar">
