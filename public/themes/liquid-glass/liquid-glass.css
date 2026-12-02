@@ -337,7 +337,7 @@ html[data-lg-blur='off'] {
         border-radius: var(--lg-radius-full) !important;
         background: var(--lg-tab) !important;
         background-image: none !important;
-        color: var(--lg-text-muted) !important;
+        color: var(--lg-text-soft) !important;
         line-height: 25px !important;
     }
 
@@ -1263,10 +1263,10 @@ input[type='radio']:active {
 /* ------------------------------------------------------------------ */
 
 :root {
-    --habbo-purse-credit: #8f6c00;
-    --habbo-purse-diamond: #0a7896;
-    --habbo-purse-ducket: #9b3f98;
-    --habbo-purse-hc-text: #087780;
+    --habbo-purse-credit: #765800;
+    --habbo-purse-diamond: #06627b;
+    --habbo-purse-ducket: #82307e;
+    --habbo-purse-hc-text: #06646c;
     --habbo-purse-divider: var(--lg-hairline);
 }
 
@@ -1276,7 +1276,7 @@ input[type='radio']:active {
     }
 
     [data-volt-part='purse'] .volt-purse__btn--help:hover {
-        background: #4f9de0 !important;
+        background: #3a82c6 !important;
     }
 
     [data-volt-part='purse'] .volt-purse__btn--logout:hover {
@@ -1332,7 +1332,7 @@ input[type='radio']:active {
 }
 
 [data-volt-part='purse'] .volt-purse__btn--help {
-    background: #3d8fd6;
+    background: #2b70b2;
 }
 
 [data-volt-part='purse'] .volt-purse__btn--logout {
