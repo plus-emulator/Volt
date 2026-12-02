@@ -3,6 +3,7 @@ import { FC, useEffect, useRef } from 'react';
 import { DispatchMainEvent, DispatchUiEvent, SendMessageComposer } from '../../api';
 import { useMessageEvent } from '../../hooks';
 import { USER_SETTINGS_SECTIONS, useUserSettingsStore } from '../../state/userSettings';
+import { resetStores } from '../../state/resetStores';
 
 /** The settings that the hotel sends once at login go to the Renderer (volumes, camera follow, flags), and the settings links open their windows. */
 export const UserSettingsJobs: FC<{}> = () => {
@@ -79,6 +80,8 @@ export const UserSettingsJobs: FC<{}> = () => {
 
         wasAudioOpenRef.current = isAudioOpen;
     }, [isAudioOpen, userSettings]);
+
+    useEffect(() => () => resetStores(useUserSettingsStore), []);
 
     return null;
 };

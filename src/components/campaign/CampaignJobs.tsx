@@ -2,6 +2,7 @@ import { AddLinkEventTracker, CampaignCalendarDataMessageEvent, ILinkEventTracke
 import { FC, useEffect } from 'react';
 import { useMessageEvent } from '../../hooks';
 import { useCampaignCalendarStore } from '../../state';
+import { resetStores } from '../../state/resetStores';
 
 /** Work the campaign calendar does for others: its `openView/calendar` link and the calendar data that comes once at login. It runs also when a theme replaces the calendar. */
 export const CampaignJobs: FC<{}> = () => {
@@ -33,6 +34,8 @@ export const CampaignJobs: FC<{}> = () => {
 
         return () => RemoveLinkEventTracker(linkTracker);
     }, []);
+
+    useEffect(() => () => resetStores(useCampaignCalendarStore), []);
 
     return null;
 };

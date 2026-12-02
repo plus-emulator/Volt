@@ -1,6 +1,7 @@
 import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@volt/renderer';
 import { FC, useEffect } from 'react';
 import { useTraxEditorWindowStore } from '../../state/traxEditorWindowStore';
+import { resetStores } from '../../state/resetStores';
 
 /** The `trax-editor/` links. It runs also when a theme replaces the trax editor. */
 export const TraxEditorJobs: FC<{}> = () =>
@@ -30,6 +31,8 @@ export const TraxEditorJobs: FC<{}> = () =>
 
         return () => RemoveLinkEventTracker(linkTracker);
     }, []);
+
+    useEffect(() => () => resetStores(useTraxEditorWindowStore), []);
 
     return null;
 };

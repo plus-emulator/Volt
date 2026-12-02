@@ -1,9 +1,10 @@
 import { GetSessionDataManager, NftRewardBoxResultMessageEvent, NftRewardBoxStateMessageEvent } from '@volt/renderer';
-import { FC } from 'react';
+import { FC, useEffect } from 'react';
 import { GetCollectibleProductName, LocalizeText, NotificationBubbleType, NotificationNftOpening } from '../../api';
 import stampLarge from '../../assets/images/collectibles/collectables-icon-curator-stamp-large.png';
 import { useMessageEvent, useNotification } from '../../hooks';
 import { useCollectiblesRewardBoxStore } from '../../state';
+import { resetStores } from '../../state/resetStores';
 
 /**
  * CollectiblesController.onRedeemLootBoxStateEvent / onRedeemLootBoxResultEvent: own rewards go to the reward queue, others'
@@ -35,6 +36,8 @@ export const CollectiblesRewardBoxJobs: FC<{}> = () => {
         if (parser.fail) showSingleBubble?.(LocalizeText('generic.error'), NotificationBubbleType.INFO, stampLarge);
         if (parser.notInStarDustWallet) showSingleBubble?.(LocalizeText('collectibles.reward_box.wrong_wallet'), NotificationBubbleType.INFO, stampLarge);
     });
+
+    useEffect(() => () => resetStores(useCollectiblesRewardBoxStore), []);
 
     return null;
 };

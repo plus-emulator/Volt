@@ -1,6 +1,7 @@
 import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@volt/renderer';
 import { FC, useEffect } from 'react';
 import { useDailyTasksWindowStore } from '../../state';
+import { resetStores } from '../../state/resetStores';
 
 /** Work the daily tasks window does for others: its `dailytasks/` link. It runs also when a theme replaces the daily tasks window. */
 export const DailyTasksJobs: FC<{}> = () => {
@@ -33,6 +34,8 @@ export const DailyTasksJobs: FC<{}> = () => {
 
         return () => RemoveLinkEventTracker(linkTracker);
     }, []);
+
+    useEffect(() => () => resetStores(useDailyTasksWindowStore), []);
 
     return null;
 };

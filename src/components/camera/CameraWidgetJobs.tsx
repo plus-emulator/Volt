@@ -3,6 +3,7 @@ import { FC, useEffect } from 'react';
 import { useAchievements, useCamera, useRoom, useVoltEvent } from '../../hooks';
 import { useCameraWindowStore } from '../../state/cameraWindowStore';
 import { isDefaultRoomZoom, useCameraWindowActions } from './useCameraWindowActions';
+import { resetStores } from '../../state/resetStores';
 
 const MODE_NONE: number = 0;
 
@@ -56,6 +57,8 @@ export const CameraWidgetJobs: FC<{}> = () => {
 
         return () => RemoveLinkEventTracker(linkTracker);
     }, [openCamera, closeCamera, setSelectedPictureIndex]);
+
+    useEffect(() => () => resetStores(useCameraWindowStore), []);
 
     return null;
 };

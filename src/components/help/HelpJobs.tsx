@@ -4,6 +4,7 @@ import { ReportState, ReportType } from '../../api';
 import { useHelp } from '../../hooks';
 import { useHelpWindowStore } from '../../state';
 import { NameChangeView } from './views/name-change/NameChangeView';
+import { resetStores } from '../../state/resetStores';
 
 /** Work the help does for others: the `help/` link and the name change window the own avatar menu opens. It runs also when a theme replaces the help. */
 export const HelpJobs: FC<{}> = () => {
@@ -65,6 +66,8 @@ export const HelpJobs: FC<{}> = () => {
         AddLinkEventTracker(linkTracker);
         return () => RemoveLinkEventTracker(linkTracker);
     }, [setActiveReport]);
+
+    useEffect(() => () => resetStores(useHelpWindowStore), []);
 
     return <NameChangeView />;
 };

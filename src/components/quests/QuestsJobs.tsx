@@ -2,6 +2,7 @@ import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '
 import { FC, useEffect, useEffectEvent } from 'react';
 import { useQuests } from '../../hooks';
 import { useQuestsWindowStore } from '../../state';
+import { resetStores } from '../../state/resetStores';
 
 /**
  * Work the quests window does for others: the `quests/` and `questengine/quests` links, the server's request to open
@@ -77,6 +78,8 @@ export const QuestsJobs: FC<{}> = () => {
 
         if (current && current !== detailsQuest) useQuestsWindowStore.getState().setDetailsQuest(current);
     }, [quests, detailsQuest]);
+
+    useEffect(() => () => resetStores(useQuestsWindowStore), []);
 
     return null;
 };

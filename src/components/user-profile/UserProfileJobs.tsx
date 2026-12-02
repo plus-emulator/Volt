@@ -9,10 +9,11 @@ import {
     UserProfileEvent,
     UserRelationshipsComposer
 } from '@volt/renderer';
-import { FC } from 'react';
+import { FC, useEffect } from 'react';
 import { GetRoomSession, GetUserProfile, SendMessageComposer } from '../../api';
 import { useMessageEvent, useVoltEvent } from '../../hooks';
 import { useUserProfileStore } from '../../state';
+import { resetStores } from '../../state/resetStores';
 
 /** Work the extended profile does for others: other parts ask the server for a profile, and its answer opens the window. It runs also when a theme replaces the profile. */
 export const UserProfileJobs: FC<{}> = () => {
@@ -62,6 +63,8 @@ export const UserProfileJobs: FC<{}> = () => {
 
         GetUserProfile(userData.webID);
     });
+
+    useEffect(() => () => resetStores(useUserProfileStore), []);
 
     return null;
 };

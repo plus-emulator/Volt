@@ -4,6 +4,7 @@ import { GetRoomSession } from '../../api';
 import { Permission } from '../../api/permissions';
 import { MOD_WINDOW_SIZE, useHasPermission, useMessageEvent, useModAlertStore, useModTools, useModWindowTrackerStore, useObjectSelectedEvent, useVoltEvent } from '../../hooks';
 import { ModToolsClassifiedUser, useModToolsPanelStore } from '../../state/modToolsPanelStore';
+import { resetStores } from '../../state/resetStores';
 
 const handleModToolsLink = (url: string, canUseModTools: boolean) => {
     const parts = url.split('/');
@@ -158,6 +159,8 @@ export const ModToolsJobs: FC<{}> = () => {
 
         return () => RemoveLinkEventTracker(linkTracker);
     }, []);
+
+    useEffect(() => () => resetStores(useModToolsPanelStore), []);
 
     return null;
 };

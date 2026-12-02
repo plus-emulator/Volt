@@ -3,6 +3,7 @@ import { FC, useEffect } from 'react';
 import { IsPhoneLayout } from '../../api';
 import { useAvatarEditor } from '../../hooks';
 import { useAvatarEditorWindowStore } from '../../state';
+import { resetStores } from '../../state/resetStores';
 
 /**
  * Work the avatar editor does for others: its links, and the open state that it gives to the shared `useAvatarEditor`.
@@ -75,6 +76,8 @@ export const AvatarEditorJobs: FC<{}> = () => {
             useAvatarEditorWindowStore.getState().setWardrobeOpen(false);
         }
     }, [isVisible, setEditorVisibility, setClothingChangeData]);
+
+    useEffect(() => () => resetStores(useAvatarEditorWindowStore), []);
 
     return null;
 };

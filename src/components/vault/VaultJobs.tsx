@@ -38,5 +38,8 @@ export const VaultJobs: FC<{}> = () =>
         return () => RemoveLinkEventTracker(linkTracker);
     }, []);
 
+    // The window starts closed again. The open number only goes up, so an answer to an older opening never counts.
+    useEffect(() => () => useVaultWindowStore.setState((state) => ({ isVisible: false, openId: state.openId + 1 })), []);
+
     return null;
 };

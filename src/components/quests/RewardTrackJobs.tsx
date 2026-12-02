@@ -2,6 +2,7 @@ import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '
 import { FC, useEffect, useEffectEvent } from 'react';
 import { useRewardTracks } from '../../hooks';
 import { useRewardTrackWindowStore } from '../../state';
+import { resetStores } from '../../state/resetStores';
 
 /** Work the reward track window does for others: its `reward_track/` link. It runs also when a theme replaces the reward track window. */
 export const RewardTrackJobs: FC<{}> = () => {
@@ -43,6 +44,8 @@ export const RewardTrackJobs: FC<{}> = () => {
 
         return () => RemoveLinkEventTracker(linkTracker);
     }, []);
+
+    useEffect(() => () => resetStores(useRewardTrackWindowStore), []);
 
     return null;
 };

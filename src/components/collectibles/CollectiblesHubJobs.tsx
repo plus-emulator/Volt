@@ -13,6 +13,7 @@ import { GetCollectibleProductName, LocalizeText, NotificationBubbleType, SendMe
 import stampLarge from '../../assets/images/collectibles/collectables-icon-curator-stamp-large.png';
 import { useMessageEvent, useNotification } from '../../hooks';
 import { useCollectiblesHubStore } from '../../state';
+import { resetStores } from '../../state/resetStores';
 
 const open = () => {
     const store = useCollectiblesHubStore.getState();
@@ -93,6 +94,8 @@ export const CollectiblesHubJobs: FC<{}> = () => {
 
         store.closePurchase();
     });
+
+    useEffect(() => () => resetStores(useCollectiblesHubStore), []);
 
     return null;
 };

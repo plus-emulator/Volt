@@ -8,6 +8,7 @@ import { GroupInvitationView } from './views/GroupInvitationView';
 import { GroupManagerView } from './views/GroupManagerView';
 import { GroupAlert, GroupNativeAlertView } from './views/GroupNativeAlertView';
 import { GroupMembersView } from './views/GroupMembersView';
+import { resetStores } from '../../state/resetStores';
 
 /**
  * Work the groups do for others: the `groups/` and `group/` links, the group purchase, the member removal replies, and
@@ -78,6 +79,8 @@ export const GroupsJobs: FC<{}> = () => {
             RemoveLinkEventTracker(infoTracker);
         };
     }, []);
+
+    useEffect(() => () => resetStores(useGroupsWindowStore), []);
 
     return (
         <>

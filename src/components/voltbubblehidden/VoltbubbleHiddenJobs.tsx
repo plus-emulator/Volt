@@ -1,6 +1,7 @@
 import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@volt/renderer';
 import { FC, useEffect } from 'react';
 import { useVoltBubblesHiddenStore } from '../../state/voltBubblesHiddenStore';
+import { resetStores } from '../../state/resetStores';
 
 /** The `voltbubblehidden/` links and the body class they set. It runs also when a theme replaces the part. */
 export const VoltbubbleHiddenJobs: FC<{}> = () => {
@@ -40,6 +41,8 @@ export const VoltbubbleHiddenJobs: FC<{}> = () => {
 
         return () => RemoveLinkEventTracker(linkTracker);
     }, []);
+
+    useEffect(() => () => resetStores(useVoltBubblesHiddenStore), []);
 
     return null;
 };

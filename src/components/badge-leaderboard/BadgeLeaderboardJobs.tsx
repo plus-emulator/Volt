@@ -2,6 +2,7 @@ import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '
 import { FC, useEffect } from 'react';
 import { useBadgeLeaderboardWindowStore } from '../../state';
 import { parseLeaderboardLink } from './badgeLeaderboardPages';
+import { resetStores } from '../../state/resetStores';
 
 /** Work the badge leaderboard does for others: its links. It runs also when a theme replaces the badge leaderboard. */
 export const BadgeLeaderboardJobs: FC<{}> = () =>
@@ -52,6 +53,8 @@ export const BadgeLeaderboardJobs: FC<{}> = () =>
             for (const tracker of trackers) RemoveLinkEventTracker(tracker);
         };
     }, []);
+
+    useEffect(() => () => resetStores(useBadgeLeaderboardWindowStore), []);
 
     return null;
 };

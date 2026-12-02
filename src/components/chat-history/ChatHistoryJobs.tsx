@@ -1,6 +1,7 @@
 import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@volt/renderer';
 import { FC, useEffect } from 'react';
 import { useChatHistoryWindowStore } from '../../state';
+import { resetStores } from '../../state/resetStores';
 
 /** Work the chat history does for others: its link. It runs also when a theme replaces the chat history. */
 export const ChatHistoryJobs: FC<{}> = () => {
@@ -32,6 +33,8 @@ export const ChatHistoryJobs: FC<{}> = () => {
 
         return () => RemoveLinkEventTracker(linkTracker);
     }, []);
+
+    useEffect(() => () => resetStores(useChatHistoryWindowStore), []);
 
     return null;
 };

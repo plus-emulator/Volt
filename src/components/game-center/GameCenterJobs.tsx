@@ -3,6 +3,7 @@ import { FC, useEffect, useEffectEvent, useLayoutEffect, useRef } from 'react';
 import { SnowWarEngineState, SnowWarHookState } from '../../api/snowwar';
 import { useSnowWar } from '../../hooks';
 import { useGameCenterWindowStore } from '../../state/gameCenterWindowStore';
+import { resetStores } from '../../state/resetStores';
 
 /** Work the games window does for others: the `games/` link and opening on a new lobby. It runs also when a theme replaces the games window. */
 export const GameCenterJobs: FC<{}> = () =>
@@ -55,6 +56,8 @@ export const GameCenterJobs: FC<{}> = () =>
 
         return () => RemoveLinkEventTracker(linkTracker);
     }, []);
+
+    useEffect(() => () => resetStores(useGameCenterWindowStore), []);
 
     return null;
 };

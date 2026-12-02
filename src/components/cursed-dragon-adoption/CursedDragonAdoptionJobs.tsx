@@ -10,6 +10,7 @@ import { FC, useEffect } from 'react';
 import { GetOptionalConfigurationValue, SendMessageComposer } from '../../api';
 import { useMessageEvent } from '../../hooks';
 import { useCursedDragonAdoptionStore } from '../../state';
+import { resetStores } from '../../state/resetStores';
 
 // CursedDragonAdoptionController.as:29-41 (AIR WIN63-202610151745-318700621, com/sulake/habbo/catalog/cursed_dragon_adoption).
 export const CLAIM_STATE_UNKNOWN = 0;
@@ -105,6 +106,8 @@ export const CursedDragonAdoptionJobs: FC<{}> = () =>
                 store.setClaimState(CLAIM_STATE_AVAILABLE);
         }
     });
+
+    useEffect(() => () => resetStores(useCursedDragonAdoptionStore), []);
 
     return null;
 };

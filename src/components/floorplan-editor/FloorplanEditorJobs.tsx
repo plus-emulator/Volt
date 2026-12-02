@@ -2,6 +2,7 @@ import { AddLinkEventTracker, FloorHeightMapEvent, ILinkEventTracker, RemoveLink
 import { FC, useEffect } from 'react';
 import { useMessageEvent, useVoltEvent } from '../../hooks';
 import { useFloorplanEditorStore } from '../../state/floorplanEditorStore';
+import { resetStores } from '../../state/resetStores';
 
 /** Work the floor plan editor does for others: the `floor-editor/` links and the floor data of each room entry. It runs also when a theme replaces the editor. */
 export const FloorplanEditorJobs: FC<{}> = () => {
@@ -39,6 +40,8 @@ export const FloorplanEditorJobs: FC<{}> = () => {
 
         return () => RemoveLinkEventTracker(linkTracker);
     }, []);
+
+    useEffect(() => () => resetStores(useFloorplanEditorStore), []);
 
     return null;
 };

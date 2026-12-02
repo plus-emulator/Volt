@@ -11,6 +11,7 @@ import { FC, useEffect } from 'react';
 import { SendMessageComposer } from '../../api';
 import { useMessageEvent } from '../../hooks';
 import { useHcCenterStore } from '../../state';
+import { resetStores } from '../../state/resetStores';
 
 /** Work the HC center does for others: its `habboUI/open/hccenter` link, and the club gift and payday info asked for at login. It runs also when a theme replaces the HC center. */
 export const HcCenterJobs: FC<{}> = () => {
@@ -57,6 +58,8 @@ export const HcCenterJobs: FC<{}> = () => {
         SendMessageComposer(new GetClubGiftInfo());
         SendMessageComposer(new ScrGetKickbackInfoMessageComposer());
     }, []);
+
+    useEffect(() => () => resetStores(useHcCenterStore), []);
 
     return null;
 };

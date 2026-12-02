@@ -1,6 +1,8 @@
 import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@volt/renderer';
 import { FC, useEffect, useEffectEvent } from 'react';
 import { useFriends, useFriendsListWindow, useMessenger, useMessengerWindow } from '../../hooks';
+import { useFriendsWindowsStore } from '../../state/friendsWindows';
+import { resetStores } from '../../state/resetStores';
 
 const FriendsLinks: FC<{}> = () => {
     const { requestFriend = null, getFriend } = useFriends();
@@ -73,6 +75,8 @@ const FriendsLinks: FC<{}> = () => {
 /** The friends links, also `friends/request/<id>/<name>` from the avatar menu of the room. They work once the friend settings arrived. */
 export const FriendsJobs: FC<{}> = () => {
     const { settings = null } = useFriends();
+
+    useEffect(() => () => resetStores(useFriendsWindowsStore), []);
 
     return settings ? <FriendsLinks /> : null;
 };

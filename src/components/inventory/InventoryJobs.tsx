@@ -13,6 +13,7 @@ import { isObjectMoverRequested, setObjectMoverRequested } from '../../api';
 import { useInventoryTrade, useMessageEvent, useVoltEvent, useWiredTrading } from '../../hooks';
 import { useInventoryWindowStore } from '../../state';
 import { PLACING_HIDE_CODE } from './views/hideSheetForPlacement';
+import { resetStores } from '../../state/resetStores';
 
 const TAB_FURNITURE = 'inventory.furni';
 const TAB_BOTS = 'inventory.bots';
@@ -99,6 +100,8 @@ export const InventoryJobs: FC<{}> = () => {
     useEffect(() => {
         if (!isVisible && (isTrading || isWiredTrading)) useInventoryWindowStore.getState().setVisible(true);
     }, [isVisible, isTrading, isWiredTrading]);
+
+    useEffect(() => () => resetStores(useInventoryWindowStore), []);
 
     return null;
 };

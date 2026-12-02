@@ -2,6 +2,7 @@ import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker, VoltLog
 import { FC, useEffect } from 'react';
 import { GetConfigurationValue } from '../../api';
 import { HabboPageContent, useHabboPagesStore } from '../../state';
+import { resetStores } from '../../state/resetStores';
 
 const NEW_LINE_REGEX = /\n\r|\n|\r/gm;
 
@@ -54,6 +55,8 @@ export const HabboPagesJobs: FC<{}> = () => {
             RemoveLinkEventTracker(linkTracker);
         };
     }, []);
+
+    useEffect(() => () => resetStores(useHabboPagesStore), []);
 
     return null;
 };

@@ -21,6 +21,7 @@ import { GuideSessionState, GuideToolMessage, GuideToolMessageGroup, LocalizeTex
 import { GuideToolEvent } from '../../events';
 import { useMessageEvent, useUiEvent } from '../../hooks';
 import { useGuideToolStore } from '../../state';
+import { resetStores } from '../../state/resetStores';
 
 const setState = useGuideToolStore.setState;
 const getState = () => useGuideToolStore.getState();
@@ -223,6 +224,8 @@ export const GuideToolJobs: FC<{}> = () => {
 
         return () => RemoveLinkEventTracker(linkTracker);
     }, []);
+
+    useEffect(() => () => resetStores(useGuideToolStore), []);
 
     return null;
 };
