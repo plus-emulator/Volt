@@ -1,6 +1,6 @@
 import { GetConfiguration } from '@volt/renderer';
 import { createVoltStore } from '../state/createVoltStore';
-import { fetchJson, isValidId, LOAD_TIME_LIMIT_MS } from './loading';
+import { fetchJson, isValidThemeId, LOAD_TIME_LIMIT_MS } from './loading';
 
 /** The pick of the player for the standard look of Volt. */
 export const STANDARD_THEME = 'standard';
@@ -35,7 +35,7 @@ export const readThemeChoices = (): string[] => {
     }
 
     return [...new Set(value)].filter((id) => {
-        if (isValidId(id)) return true;
+        if (isValidThemeId(id)) return true;
 
         console.error(`[theme] "${String(id)}" in theme.choices is not a valid theme id`);
         return false;
