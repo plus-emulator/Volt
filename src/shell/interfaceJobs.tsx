@@ -7,6 +7,7 @@ import { GroupForumJobs } from '../components/groups/views/forums/GroupForumJobs
 import { GuideToolJobs } from '../components/guide-tool/GuideToolJobs';
 import { HelpJobs } from '../components/help/HelpJobs';
 import { InventoryJobs } from '../components/inventory/InventoryJobs';
+import { ModToolsJobs } from '../components/mod-tools/ModToolsJobs';
 import { NavigatorJobs } from '../components/navigator/NavigatorJobs';
 import { NavigatorWindowsJobs } from '../components/navigator/NavigatorWindowsJobs';
 import { RoomJobs } from '../components/room/RoomJobs';
@@ -22,6 +23,7 @@ import { WiredTransactionLogsJobs } from '../components/wired-tools/WiredTransac
 const JOBS: readonly (readonly [name: string, job: FC<{}>])[] = [
     ['toolbar', ToolbarJobs],
     ['room', RoomJobs],
+    ['mod-tools', ModToolsJobs],
     ['wired-creator-tools', WiredCreatorToolsJobs],
     ['wired-transaction-logs', WiredTransactionLogsJobs],
     ['navigator', NavigatorJobs],

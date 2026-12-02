@@ -1,0 +1,163 @@
+import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker, RoomEngineEvent, RoomId, RoomObjectCategory, RoomObjectType, UserClassificationMessageEvent } from '@volt/renderer';
+import { FC, useEffect, useRef } from 'react';
+import { GetRoomSession } from '../../api';
+import { Permission } from '../../api/permissions';
+import { MOD_WINDOW_SIZE, useHasPermission, useMessageEvent, useModAlertStore, useModTools, useModWindowTrackerStore, useObjectSelectedEvent, useVoltEvent } from '../../hooks';
+import { ModToolsClassifiedUser, useModToolsPanelStore } from '../../state/modToolsPanelStore';
+
+const handleModToolsLink = (url: string, canUseModTools: boolean) => {
+    const parts = url.split('/');
+
+    if (parts.length < 2) return;
+
+    const panel = useModToolsPanelStore.getState();
+    const { show: showWindow, close: closeWindow } = useModWindowTrackerStore.getState();
+
+    switch (parts[1]) {
+        case 'show':
+            if (canUseModTools) panel.show();
+
+            return;
+        case 'hide':
+            if (canUseModTools) panel.hide();
+
+            return;
+        case 'toggle':
+            if (canUseModTools) panel.toggle();
+
+            return;
+        case 'open-room-info':
+        case 'toggle-room-info':
+            showWindow({ type: 'roomTool', key: parts[2], ...MOD_WINDOW_SIZE.roomTool, parent: useModWindowTrackerStore.getState().startPanel, toggle: parts[1] === 'toggle-room-info' });
+            return;
+        case 'close-room-info':
+            closeWindow('roomTool', parts[2]);
+            return;
+        case 'open-room-chatlog':
+        case 'toggle-room-chatlog':
+            showWindow({ type: 'roomChatlog', key: parts[2], ...MOD_WINDOW_SIZE.roomChatlog, parent: useModWindowTrackerStore.getState().startPanel, toggle: parts[1] === 'toggle-room-chatlog' });
+            return;
+        case 'close-room-chatlog':
+            closeWindow('roomChatlog', parts[2]);
+            return;
+        case 'open-user-info':
+        case 'toggle-user-info':
+            showWindow({ type: 'userInfo', key: parts[2], ...MOD_WINDOW_SIZE.userInfo, parent: useModWindowTrackerStore.getState().startPanel, toggle: parts[1] === 'toggle-user-info' });
+            return;
+        case 'close-user-info':
+            closeWindow('userInfo', parts[2]);
+            return;
+        case 'open-user-chatlog':
+        case 'toggle-user-chatlog':
+            showWindow({ type: 'userChatlog', key: parts[2], ...MOD_WINDOW_SIZE.userChatlog, parent: useModWindowTrackerStore.getState().startPanel, toggle: parts[1] === 'toggle-user-chatlog' });
+            return;
+        case 'close-user-chatlog':
+            closeWindow('userChatlog', parts[2]);
+            return;
+    }
+};
+
+// Classic v75 ModerationManager / StartPanelCtrl (fme): the panel opens when the moderator init message arrives, the room and chatlog buttons follow the
+// room entered / left events, the user button follows the last selected avatar and stays enabled after the room is left.
+/** Work the moderation tools do for others: the `mod-tools/` links, the panel state and the classification window. It runs also when a theme replaces the tools. */
+export const ModToolsJobs: FC<{}> = () => {
+    const { settings = null } = useModTools();
+    // the toolbar's moderator button (and anything else linking `mod-tools/show|hide|toggle`) only reaches the start panel for a moderator. The button links `show`: the panel opens by
+    // itself when the init message arrives (classic fme.show), so a toggle would close it on the first click of a moderator who has not closed it yet.
+    const canUseModTools = useHasPermission(Permission.ModerationTool);
+    const hasAlerts = useModAlertStore((state) => state.alerts.length > 0);
+    const canUseModToolsRef = useRef(canUseModTools);
+    const settingsRef = useRef<typeof settings>(null);
+    const settingsSeenRef = useRef(false);
+
+    useEffect(() => {
+        canUseModToolsRef.current = canUseModTools;
+    }, [canUseModTools]);
+
+    useEffect(() => {
+        settingsRef.current = settings;
+
+        if (settings) settingsSeenRef.current = true;
+
+        if (settings || canUseModTools || hasAlerts) useModToolsPanelStore.getState().requestLoad();
+    }, [settings, canUseModTools, hasAlerts]);
+
+    useEffect(() => {
+        if (!settings) return;
+
+        // fme.show(): the frame is created once (user, room tool and chatlog buttons start disabled, the ticket queue follows the call for help
+        // permission); every later init message only makes the existing frame visible again.
+        if (!useModToolsPanelStore.getState().isPanelCreated) {
+            useModToolsPanelStore.setState({ isPanelCreated: true, roomEntered: false, chatlogEnabled: false, ticketQueueEnabled: settings.cfhPermission });
+        }
+
+        useModToolsPanelStore.getState().show();
+    }, [settings]);
+
+    useVoltEvent<RoomEngineEvent>([RoomEngineEvent.INITIALIZED, RoomEngineEvent.DISPOSED], (event) => {
+        if (RoomId.isRoomPreviewerId(event.roomId)) return;
+
+        const entered = event.type === RoomEngineEvent.INITIALIZED;
+        const { isPanelCreated } = useModToolsPanelStore.getState();
+
+        useModToolsPanelStore.setState({
+            currentRoomId: entered ? event.roomId : -1,
+            roomEntered: entered && isPanelCreated,
+            chatlogEnabled: entered && isPanelCreated && !!settingsRef.current?.chatlogsPermission
+        });
+    });
+
+    // AIR ModerationMessageHandler.onRoomUserClassification: a new classification window opens (and replaces the one open) with the users of the message
+    useMessageEvent<UserClassificationMessageEvent>(UserClassificationMessageEvent, (event) => {
+        if (!settingsRef.current) return;
+
+        const parser = event.getParser();
+        const names = parser?.classifiedUsernameMap;
+        const types = parser?.classifiedUserTypeMap;
+
+        if (!names || !types) return;
+
+        const entries: ModToolsClassifiedUser[] = [];
+
+        for (const [userId, userName] of names) entries.push({ userId, userName, classType: types.get(userId) ?? '' });
+
+        useModToolsPanelStore.setState({ classifications: entries });
+
+        const { show: showWindow, close: closeWindow } = useModWindowTrackerStore.getState();
+
+        closeWindow('userClassification', '1');
+        showWindow({ type: 'userClassification', key: '1', ...MOD_WINDOW_SIZE.userClassification, parent: null });
+    });
+
+    useObjectSelectedEvent((event) => {
+        // The selection counts only once the tools are needed, as when the tools listened for it themselves.
+        if (!useModToolsPanelStore.getState().loadRequests) return;
+
+        if (event.category !== RoomObjectCategory.UNIT) return;
+
+        const userData = GetRoomSession()?.userDataManager.getUserDataByIndex(event.id);
+
+        if (!userData || userData.type !== RoomObjectType.USER) return;
+
+        useModToolsPanelStore.setState({ selectedUser: { userId: userData.webID, username: userData.name } });
+    });
+
+    useEffect(() => {
+        const linkTracker: ILinkEventTracker = {
+            linkReceived: (url: string) => {
+                // Links count only for a moderator, or once the tools are needed.
+                if (!canUseModToolsRef.current && !settingsSeenRef.current && !useModToolsPanelStore.getState().loadRequests) return;
+
+                handleModToolsLink(url, canUseModToolsRef.current);
+                useModToolsPanelStore.getState().requestLoad();
+            },
+            eventUrlPrefix: 'mod-tools/'
+        };
+
+        AddLinkEventTracker(linkTracker);
+
+        return () => RemoveLinkEventTracker(linkTracker);
+    }, []);
+
+    return null;
+};

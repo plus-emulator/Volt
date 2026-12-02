@@ -7,6 +7,7 @@ export * from './groupsWindowStore';
 export * from './guideToolStore';
 export * from './helpWindowStore';
 export * from './inventoryWindowStore';
+export * from './modToolsPanelStore';
 export * from './perkAllowancesStore';
 export * from './recyclerStore';
 export * from './traxEditorWindowStore';
