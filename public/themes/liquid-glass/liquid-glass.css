@@ -275,6 +275,12 @@
     top: 10px;
 }
 
+/* The help page header is 1 px higher than the header of the other windows; its close button and title move down to
+   the same place. */
+html:not([data-volt-touch='on']) .volt-card-shell.habbopages.volt-card-frame-3 > .volt-card-header-shell {
+    translate: 0 1px;
+}
+
 /* The help alerts place their title 1 px higher than the other windows. */
 .volt-help-alert > [data-volt-part='window-header'] [data-volt-part='window-title'] {
     translate: 0 1px;
@@ -4447,7 +4453,7 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
     /* The title and the close button have the size and the place they have in the other windows. */
     .native0-close {
         top: -1px !important;
-        right: 2px !important;
+        right: 3px !important;
         left: auto !important;
         width: 20px !important;
         height: 20px !important;
