@@ -1,11 +1,11 @@
-import { CreateLinkEvent, DesktopViewEvent } from '@volt/renderer';
+import { CreateLinkEvent } from '@volt/renderer';
 import { FC, useEffect, useMemo, useState } from 'react';
 import { GetConfigurationValue, LocalizeText } from '../../../../api';
 import contractedBackground from '../../../../assets/images/room/promotes/event_bg_contracted.png';
 import eventIcon from '../../../../assets/images/room/promotes/event_icon.png';
 import ownerBackground from '../../../../assets/images/room/promotes/event_bg_owner.png';
 import visitorBackground from '../../../../assets/images/room/promotes/event_bg_visitor.png';
-import { useActiveRoomSessionSnapshot, useMessageEvent, useRoomPromote } from '../../../../hooks';
+import { useActiveRoomSessionSnapshot, useRoomPromote } from '../../../../hooks';
 import { RoomPromoteText } from './RoomPromoteText';
 import { RoomPromoteEditWidgetView } from './views';
 
@@ -17,12 +17,10 @@ const GUEST_CONTROLLER_LEVEL = 1;
 export const RoomPromotesWidgetView: FC<{}> = () => {
     const [isEditingPromote, setIsEditingPromote] = useState<boolean>(false);
     const [expanded, setExpanded] = useState<boolean>(true);
-    const { promoteInformation, setPromoteInformation, setIsExtended } = useRoomPromote();
+    const { promoteInformation, setIsExtended } = useRoomPromote();
     const roomSession = useActiveRoomSessionSnapshot();
     const enabled = useMemo(() => GetConfigurationValue<boolean>('eventinfo.enabled', true), []);
     const roomId = roomSession?.roomId ?? -1;
-
-    useMessageEvent<DesktopViewEvent>(DesktopViewEvent, () => setPromoteInformation(null));
 
     // Leaving a room drops its edit window and shows the next room's window expanded again.
     useEffect(() => {

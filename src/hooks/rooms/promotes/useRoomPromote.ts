@@ -1,4 +1,4 @@
-import { RoomEventEvent, RoomEventMessageParser } from '@volt/renderer';
+import { DesktopViewEvent, RoomEventEvent, RoomEventMessageParser } from '@volt/renderer';
 import { useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { useMessageEvent } from '../../events';
@@ -14,6 +14,9 @@ const useRoomPromoteState = () => {
 
         setPromoteInformation(parser);
     });
+
+    // Leaving to the hotel view ends the event of the room for every reader.
+    useMessageEvent<DesktopViewEvent>(DesktopViewEvent, () => setPromoteInformation(null));
 
     return { promoteInformation, isExtended, setPromoteInformation, setIsExtended };
 };
