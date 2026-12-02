@@ -16,7 +16,33 @@ export interface PluginInstance {
 }
 
 const fillText = (template: string, values?: Record<string, string | number>) =>
-    values ? template.replace(/%(\w+)%/g, (match, name: string) => (name in values ? String(values[name]) : match)) : template;
+    values ? template.replace(/%(\w+)%/g, (match, name: string) => (Object.hasOwn(values, name) ? String(values[name]) : match)) : template;
+
+/** An address from a manifest or from `asset()`. It must stay inside the plugin folder, on the same origin. */
+export const pluginFileUrl = (path: unknown, baseUrl: string, name: string) => {
+    if (typeof path !== 'string' || !path) throw new Error(`${name} is missing`);
+
+    let url = '';
+
+    try {
+        url = new URL(path, baseUrl).href;
+    } catch {}
+
+    if (!url.startsWith(baseUrl)) throw new Error(`${name} "${path}" is outside the plugin folder ${baseUrl}`);
+
+    return url;
+};
+
+const checkToolbarItem = (item: ToolbarItem) => {
+    const isValid =
+        typeof item?.id === 'string' &&
+        typeof item.icon === 'string' &&
+        typeof item.label === 'string' &&
+        typeof item.onClick === 'function' &&
+        (item.order === undefined || Number.isFinite(item.order));
+
+    if (!isValid) throw new TypeError('toolbar.add() needs { id: string, icon: string, label: string, onClick: function, order?: number }');
+};
 
 export const createPluginApi = (plugin: PluginInstance): VoltPluginApi => {
     const ownId = (id: string) => {
@@ -27,7 +53,7 @@ export const createPluginApi = (plugin: PluginInstance): VoltPluginApi => {
 
     const text = (key: string, values?: Record<string, string | number>) => {
         const localization = GetLocalizationManager();
-        const template = localization.hasValue(key) ? localization.getValue(key, false) : (plugin.texts[key] ?? key);
+        const template = localization.hasValue(key) ? localization.getValue(key, false) : Object.hasOwn(plugin.texts, key) ? plugin.texts[key] : key;
 
         return fillText(template, values);
     };
@@ -64,6 +90,8 @@ export const createPluginApi = (plugin: PluginInstance): VoltPluginApi => {
         },
         toolbar: {
             add: (item: ToolbarItem): ToolbarItemHandle => {
+                checkToolbarItem(item);
+
                 const id = ownId(item.id);
                 const inert: ToolbarItemHandle = { setBadge: () => {}, remove: () => {} };
 
@@ -74,12 +102,18 @@ export const createPluginApi = (plugin: PluginInstance): VoltPluginApi => {
                     return inert;
                 }
 
-                const remove = () =>
+                let isAdded = true;
+
+                const remove = () => {
+                    if (!isAdded) return;
+
+                    isAdded = false;
                     usePluginParts.setState((state) => {
                         const { [id]: removed, ...toolbarItems } = state.toolbarItems;
 
                         return { toolbarItems };
                     });
+                };
 
                 usePluginParts.setState((state) => ({
                     toolbarItems: {
@@ -91,7 +125,7 @@ export const createPluginApi = (plugin: PluginInstance): VoltPluginApi => {
 
                 return {
                     setBadge: (badge: number) => {
-                        if (plugin.stopped) return;
+                        if (!isAdded) return;
 
                         usePluginParts.setState((state) =>
                             state.toolbarItems[id] ? { toolbarItems: { ...state.toolbarItems, [id]: { ...state.toolbarItems[id], badge } } } : state
@@ -102,7 +136,7 @@ export const createPluginApi = (plugin: PluginInstance): VoltPluginApi => {
             }
         },
         text,
-        asset: (path: string) => new URL(path, plugin.baseUrl).href,
+        asset: (path: string) => pluginFileUrl(path, plugin.baseUrl, 'volt.asset()'),
         store: <T>(initial: T): PluginStore<T> => {
             const store = createStore<T>(() => initial);
 

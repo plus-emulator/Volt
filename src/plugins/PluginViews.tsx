@@ -13,12 +13,16 @@ interface PluginScope {
 
 const PluginScopeContext = createContext<PluginScope>({ pluginId: '', windowId: '', close: () => {} });
 
-/** A plugin handler that throws must not break the Volt part that calls it. */
-export const runPluginHandler = (pluginId: string, handler: (() => void) | undefined) => {
+/** A plugin handler that throws or rejects must not break the Volt part that calls it. */
+export const runPluginHandler = (pluginId: string, handler: (() => unknown) | undefined) => {
+    const fail = (error: unknown) => console.error(`[plugins] ${pluginId}: a click handler failed`, error);
+
     try {
-        handler?.();
+        const result = handler?.();
+
+        if (result instanceof Promise) result.catch(fail);
     } catch (error) {
-        console.error(`[plugins] ${pluginId}: a click handler failed`, error);
+        fail(error);
     }
 };
 
@@ -64,7 +68,13 @@ const PluginWindowView: FC<{ windowId: string; window: PluginWindow }> = ({ wind
                 }
                 onError={(error) => console.error(`[plugins] ${pluginId}: the window ${windowId} failed to draw`, error)}
             >
-                <Suspense fallback={<LayoutLoadingSpinnerView />}>
+                <Suspense
+                    fallback={
+                        <PluginWindowFrame title={pluginId}>
+                            <LayoutLoadingSpinnerView />
+                        </PluginWindowFrame>
+                    }
+                >
                     <Component />
                 </Suspense>
             </ErrorBoundary>
