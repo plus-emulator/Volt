@@ -5113,14 +5113,13 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     background: var(--lg-card);
 }
 
-/* The round close button: on the middle line of the name, its right edge on the end of the line below it.
-   18 px fits above that line in the shorter header of the user panel. */
+/* The round close button of the windows: on the middle line of the name, its right edge on the end of the line below it. */
 .volt-infostand .volt-infostand__close,
 .volt-furni-infostand__close {
-    top: 8px;
+    top: 6px;
     right: 10px;
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
     border-radius: var(--lg-radius-full);
     background: var(--lg-danger);
     transition: scale var(--lg-motion) var(--lg-ease);
@@ -5135,6 +5134,12 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 .volt-infostand .volt-infostand__close {
     top: 0;
     right: 4px;
+}
+
+/* The line under the name has the same gap to the name as in the furni panel, so the close button fits above it.
+   The margin joins the 3 px margin of the line. */
+.volt-infostand .volt-infostand__header {
+    margin-bottom: 7px;
 }
 
 .volt-infostand .volt-infostand__close::before,
