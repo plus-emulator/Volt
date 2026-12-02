@@ -2,8 +2,8 @@ import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from
 import { Button, LoadingSpinner, Text, Window } from 'volt-plugin-sdk';
 import type { PluginStore, VoltPluginApi } from 'volt-plugin-sdk';
 import { ClockIcon, PadlockIcon, TickIcon, TicketIcon } from './Icons';
-import { cardState, lineFill, type PassState, type Price, rewardsOf, type Season, type Tier, tierForSale, tierProgress, timeLeft, type Track } from './pass';
-import { PixelPicture, RewardItem } from './RewardItem';
+import { cardState, lineFill, type PassState, type Price, type Reward, rewardsOf, type Season, type Tier, tierForSale, tierProgress, timeLeft, type Track } from './pass';
+import { PixelPicture, RewardItem, rewardName } from './RewardItem';
 import { XpBar } from './XpBar';
 
 interface PassWindowProps {
@@ -131,10 +131,11 @@ const Header = ({ volt, season, state, isBusy, buyGoldPass, buyLevel }: { volt: 
     );
 };
 
-const MoreRewards = ({ count }: { count: number }) => (
-    <div className="battlepass-reward" data-small>
+/** The rewards that do not fit in the card. Their names are in the tooltip. */
+const MoreRewards = ({ volt, rewards }: { volt: VoltPluginApi; rewards: Reward[] }) => (
+    <div className="battlepass-reward" data-small title={rewards.map((reward) => rewardName(volt, reward)).join('\n')}>
         <div className="battlepass-reward__picture">
-            <div className="battlepass-reward__plate battlepass-reward__more">+{count}</div>
+            <div className="battlepass-reward__plate battlepass-reward__more">+{rewards.length}</div>
         </div>
         <div className="battlepass-reward__label" />
     </div>
@@ -179,7 +180,7 @@ const Card = ({ volt, tier, track, state, waiting, claim, buyGoldPass }: { volt:
 
     const rewards = rewardsOf(tier, track);
     const shown = rewards.length > MOST_REWARDS_IN_A_CARD ? rewards.slice(0, 1) : rewards;
-    const more = rewards.length - shown.length;
+    const more = rewards.slice(shown.length);
     const isWaiting = waiting === `${track}:${tier.level}`;
     const click = cardOf === 'ready' ? () => claim(tier.level, track) : cardOf === 'locked' ? () => buyGoldPass(true) : undefined;
     const footer = FOOTERS[cardOf];
@@ -196,11 +197,11 @@ const Card = ({ volt, tier, track, state, waiting, claim, buyGoldPass }: { volt:
             disabled={!click || waiting !== null}
             onClick={click}
         >
-            <div className="battlepass-card__rewards" data-count={shown.length + (more > 0 ? 1 : 0)}>
+            <div className="battlepass-card__rewards" data-count={shown.length + (more.length > 0 ? 1 : 0)}>
                 {shown.map((reward, index) => (
                     <RewardItem key={index} volt={volt} reward={reward} small={rewards.length > 1} />
                 ))}
-                {more > 0 && <MoreRewards count={more} />}
+                {more.length > 0 && <MoreRewards volt={volt} rewards={more} />}
                 {cardOf === 'claimed' && (
                     <div className="battlepass-card__claimed">
                         <TickIcon size={14} />
