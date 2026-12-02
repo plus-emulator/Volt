@@ -4425,15 +4425,60 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
     border-color: var(--lg-control-edge);
 }
 
-/* The white speaker and the white scale of the volume rows are small rasters. On the light glass they are drawn dark. */
-.air-settings-volume-row:not(.is-muted) .air-settings-volume-row__speaker--off,
-.air-settings-volume-row.is-muted .air-settings-volume-row__speaker--on {
+/* The white speaker and the white scale of the volume rows are small rasters. On the light glass they are drawn dark.
+   The speaker picture moves onto a layer of its own, so the filter does not darken the focus ring of the button. */
+.air-settings-volume-row__speaker {
+    background-size: 0 0;
+}
+
+.air-settings-volume-row__speaker::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    background-size: auto;
+    pointer-events: none;
+}
+
+.air-settings-volume-row:not(.is-muted) .air-settings-volume-row__speaker--off::before,
+.air-settings-volume-row.is-muted .air-settings-volume-row__speaker--on::before {
     filter: brightness(0.3);
+}
+
+@layer volt-theme-force {
+    .air-settings-volume-row__speaker:focus-visible {
+        border-radius: 8px !important;
+    }
+
+    /* The ring stays inside the slider, clear of the digits above it. */
+    .air-settings-volume-row input[type='range']:focus-visible {
+        border-radius: var(--lg-radius-full) !important;
+        outline-offset: -4px !important;
+    }
 }
 
 /* The scale has white digits with a dark shadow. Inverted, the digits are dark and the shadow fades into the glass. */
 .air-settings-volume-row__slider::before {
     filter: invert(1);
+}
+
+/* The bottom margin of the Back button stays inside the window, so the glass ends under the button, not on it. */
+.us-window--other {
+    display: flow-root;
+}
+
+/* An open list of these selects starts on the place of the pill. Its first row starts 3 px lower and 1 px further in,
+   so the picked text stays where it stood in the closed pill. The list grows by the same 3 px. */
+@layer volt-theme-force {
+    :root:has(.us-drop[aria-expanded='true']) .habbo-dropmenu-popup {
+        box-sizing: content-box !important;
+        padding-bottom: 3px !important;
+    }
+
+    :root:has(.us-drop[aria-expanded='true']) .habbo-dropmenu-popup > .habbo-dropmenu-list {
+        top: 5px !important;
+        left: 7px !important;
+    }
 }
 
 /* ------------------------------------------------------------------ */
