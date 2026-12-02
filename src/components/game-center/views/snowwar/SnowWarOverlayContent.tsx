@@ -102,17 +102,6 @@ export const SnowWarOverlayContent: FC = () =>
     const ownUserId = GetSessionDataManager().userId;
 
     const inGame = state >= SnowWarEngineState.GAME_STARTING && state <= SnowWarEngineState.STAGE_ENDING;
-    const desktopHidden = !!loading || !!results || state !== SnowWarEngineState.INACTIVE;
-
-    useEffect(() =>
-    {
-        if(!desktopHidden) return;
-
-        document.body.classList.add('snowwar-desktop-hidden');
-
-        return () => document.body.classList.remove('snowwar-desktop-hidden');
-    }, [ desktopHidden ]);
-
     const loadingVisible = !!loading && !results && (state === SnowWarEngineState.GAME_STARTING || state === SnowWarEngineState.STAGE_LOADING);
     const hudVisible = !results && state >= SnowWarEngineState.STAGE_STARTING && state <= SnowWarEngineState.STAGE_ENDING;
 
