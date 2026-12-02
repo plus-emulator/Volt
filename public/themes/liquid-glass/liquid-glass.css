@@ -6701,6 +6701,39 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 }
 
 /* ------------------------------------------------------------------ */
+/* Trading: the trade table is a card like the inventory list above it */
+/* ------------------------------------------------------------------ */
+
+.volt-inventory-window :is(.volt-trade-panel, .volt-trade-minimized-panel) {
+    border: 0;
+    border-image: none;
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-inventory-window .volt-trade-slot {
+    border: 0;
+    border-image: none;
+    border-radius: 8px;
+    background: var(--lg-card-sunken);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-inventory-window .volt-trade-separator {
+    width: 1px;
+    background: var(--lg-hairline-strong);
+}
+
+.volt-inventory-window .volt-trade-note {
+    border: 1px solid rgba(214, 140, 20, 0.45);
+    border-image: none;
+    border-radius: var(--lg-radius-sm);
+    background: #fff4dc;
+    color: var(--lg-text);
+}
+
+/* ------------------------------------------------------------------ */
 /* Touch layout: the tabs of the full-screen catalogue and navigator    */
 /* keep their touch height and become pills like on desktop.            */
 /* ------------------------------------------------------------------ */
