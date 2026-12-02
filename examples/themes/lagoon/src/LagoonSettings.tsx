@@ -1,3 +1,4 @@
+import { ThemePicker } from 'volt-plugin-sdk';
 import { CreateLinkEvent, DispatchMainEvent, LocalizeText, useUserSettingsStore, VoltCardContentView, VoltCardHeaderView, VoltCardView } from 'volt-plugin-sdk/volt';
 
 type Volume = 'volumeSystem' | 'volumeFurni' | 'volumeTrax';
@@ -9,7 +10,7 @@ const VOLUMES: [Volume, string][] = [
 ];
 
 /**
- * The sound settings of the lagoon theme. Volt keeps the settings from the login and opens this window with the link
+ * The sound settings of the lagoon theme, and the theme pick, because this window takes the place of all settings windows of Volt. Volt keeps the settings from the login and opens this window with the link
  * `user-settings/show/audio`; when it closes, Volt sends the volumes to the hotel.
  */
 export const LagoonSettings = () => {
@@ -37,6 +38,10 @@ export const LagoonSettings = () => {
                         <span>{Math.round(settings[volume])}</span>
                     </label>
                 ))}
+                <div className="lagoon-settings__theme" data-lagoon="theme">
+                    <span>Theme</span>
+                    <ThemePicker />
+                </div>
             </VoltCardContentView>
         </VoltCardView>
     );
