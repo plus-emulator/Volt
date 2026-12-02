@@ -6562,6 +6562,50 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     margin-left: 6px;
 }
 
+/* Discs are white tiles; the chosen disc and the chosen playlist row use the soft blue of selections. */
+@layer volt-theme-force {
+    .playlist-editor-pane .layout-grid-item {
+        border: 1px solid var(--lg-hairline-strong) !important;
+        border-radius: var(--lg-radius-card) !important;
+        background: var(--lg-card) !important;
+        color: var(--lg-text) !important;
+    }
+
+    .playlist-editor-pane .layout-grid-item:hover {
+        background: var(--lg-select-hover) !important;
+    }
+
+    .playlist-editor-pane .layout-grid-item.is-grid-active {
+        border-color: var(--lg-select-edge) !important;
+        background: var(--lg-select-soft) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-select) !important;
+    }
+
+    .playlist-editor-pane .layout-grid-item .text-\[\#000000\] {
+        color: var(--lg-text) !important;
+    }
+
+    /* The play and move buttons sit on a light bar instead of the dark one. */
+    .playlist-editor-pane .layout-grid-item > .bg-secondary {
+        border-radius: var(--lg-radius-sm) !important;
+        background: var(--lg-card) !important;
+        box-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), inset 0 0 0 1px var(--lg-hairline) !important;
+    }
+
+    .playlist-editor-pane .border-2 {
+        border: 1px solid var(--lg-hairline-strong) !important;
+        border-radius: var(--lg-radius-sm) !important;
+        background: var(--lg-card) !important;
+        color: var(--lg-text) !important;
+    }
+
+    .playlist-editor-pane .border-2.border-muted {
+        border-color: var(--lg-select-edge) !important;
+        background: var(--lg-select-soft) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-select) !important;
+    }
+}
+
 /* ------------------------------------------------------------------ */
 /* Catalogue page kinds: club, Builders Club, marketplace, pets,        */
 /* trophies, bundles and the Furni-Matic                                */
