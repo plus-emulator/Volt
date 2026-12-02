@@ -8,6 +8,15 @@ import * as ReactDomClient from 'react-dom/client';
 /** The SDK stand-ins read their modules from this global. */
 const SHARED_MODULES_GLOBAL = '__voltSharedModules';
 
+/** Plugins get a frozen copy of each module, so they cannot change the exports that Volt and other plugins use. */
+const frozenCopy = (module: object) => {
+    const copy: Record<string, unknown> = { ...module };
+
+    if (typeof copy.default === 'object' && copy.default !== null) copy.default = Object.freeze({ ...copy.default });
+
+    return Object.freeze(copy);
+};
+
 /** Puts Volt's React, the Renderer and Volt's shared code in one frozen global before any plugin file runs. */
 export const shareModules = async (publicParts: Record<string, unknown>) => {
     if (SHARED_MODULES_GLOBAL in globalThis) return;
@@ -22,18 +31,18 @@ export const shareModules = async (publicParts: Record<string, unknown>) => {
 
     Object.defineProperty(globalThis, SHARED_MODULES_GLOBAL, {
         value: Object.freeze({
-            react: React,
-            'react/jsx-runtime': ReactJsxRuntime,
-            'react/jsx-dev-runtime': ReactJsxDevRuntime,
-            'react/compiler-runtime': ReactCompilerRuntime,
-            'react-dom': ReactDom,
-            'react-dom/client': ReactDomClient,
-            '@volt/renderer': renderer,
-            'volt/api': api,
-            'volt/common': common,
-            'volt/hooks': hooks,
-            'volt/state': state,
-            'volt-plugin-sdk': Object.freeze(publicParts)
+            react: frozenCopy(React),
+            'react/jsx-runtime': frozenCopy(ReactJsxRuntime),
+            'react/jsx-dev-runtime': frozenCopy(ReactJsxDevRuntime),
+            'react/compiler-runtime': frozenCopy(ReactCompilerRuntime),
+            'react-dom': frozenCopy(ReactDom),
+            'react-dom/client': frozenCopy(ReactDomClient),
+            '@volt/renderer': frozenCopy(renderer),
+            'volt/api': frozenCopy(api),
+            'volt/common': frozenCopy(common),
+            'volt/hooks': frozenCopy(hooks),
+            'volt/state': frozenCopy(state),
+            'volt-plugin-sdk': frozenCopy(publicParts)
         })
     });
 };
