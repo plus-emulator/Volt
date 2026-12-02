@@ -318,11 +318,12 @@ export const FriendsListView: FC<{}> = (props) => {
                     ref={windowRef}
                     style={{ width, height: (activePanel === null ? 0 : tabHeight) + 18 * (requests.length ? 3 : 2) + 62, '--hfl-tab-height': `${tabHeight}px` } as CSSProperties}
                     className={`habbo-friend-list${requests.length ? ' has-requests' : ''}${activePanel === 'search' ? ' search-mode' : ''}${activePanel === 'requests' ? ' requests-mode' : ''}${activePanel === null ? ' collapsed-mode' : ''}`}
+                    data-volt-part="window"
                 >
-                    <div className="hfl-titlebar drag-handler">
+                    <div className="hfl-titlebar drag-handler" data-volt-part="window-header">
                         <span className="hfl-titlebar-grip" />
-                        <span className="hfl-title">{LocalizeText('friendlist.friends')}</span>
-                        <button type="button" className="hfl-close" onClick={() => changeVisibility(false)} />
+                        <span className="hfl-title" data-volt-part="window-title">{LocalizeText('friendlist.friends')}</span>
+                        <button type="button" className="hfl-close" data-volt-part="window-close" onClick={() => changeVisibility(false)} />
                     </div>
                     <div className="hfl-category">
                         <button

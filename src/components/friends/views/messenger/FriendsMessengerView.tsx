@@ -144,12 +144,12 @@ export const FriendsMessengerView: FC = () => {
 
     return <>
         <DraggableWindow uniqueKey="volt-messenger" handleSelector=".messenger-drag" windowPosition={DraggableWindowPosition.TOP_CENTER} offsetTop={8} touchPresentation="full">
-            <div ref={windowRef} className="messenger-window" onPointerDown={(event) => {
+            <div ref={windowRef} className="messenger-window" data-volt-part="window" onPointerDown={(event) => {
                 if (pickerPosition && !habbiconRef.current?.contains(event.target as Node)) setPickerPosition(null);
             }}>
                 <div className="messenger-drag" />
-                <button type="button" className="messenger-minimize" aria-label={LocalizeText('generic.close')} onClick={hideMessenger} />
-                <div className="messenger-open-title">{LocalizeText('messenger.window.title', ['open_chat_count', 'OPEN_CHAT_COUNT'], [String(visibleThreads.length), String(visibleThreads.length)])}</div>
+                <button type="button" className="messenger-minimize" data-volt-part="window-close" aria-label={LocalizeText('generic.close')} onClick={hideMessenger} />
+                <div className="messenger-open-title" data-volt-part="window-title">{LocalizeText('messenger.window.title', ['open_chat_count', 'OPEN_CHAT_COUNT'], [String(visibleThreads.length), String(visibleThreads.length)])}</div>
                 <div className="messenger-avatar-navigation">
                     <button type="button" className="messenger-avatar-scroll left" data-action="scroll-left" aria-label={LocalizeText('generic.previous')} disabled={avatarStartIndex === 0} onClick={() => scrollAvatars(-1)} />
                     <div ref={avatarBarRef} className="messenger-avatar-bar">

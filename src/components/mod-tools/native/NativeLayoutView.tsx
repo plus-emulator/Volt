@@ -156,14 +156,14 @@ export const NativeFrameView: FC<NativeFrameProps> = ({ node, title, states = {}
     const context: NativeLayoutContext = { parent: node.attrs.name ?? '', states, handlers, images, background: 0xe2e2e2 };
 
     return (
-        <section aria-label={title ?? nativeCaption(node)} className="native-frame" data-native-name={node.attrs.name} role="dialog" style={{ width: nativeNumber(node, 'width'), height: nativeNumber(node, 'height') }}>
+        <section aria-label={title ?? nativeCaption(node)} className="native-frame" data-native-name={node.attrs.name} data-volt-part="window" role="dialog" style={{ width: nativeNumber(node, 'width'), height: nativeNumber(node, 'height') }}>
             <div aria-hidden="true" className="native-frame__chrome" />
-            <div className="native-frame__titlebar">
-                <h2 className="native-frame__title">
+            <div className="native-frame__titlebar" data-volt-part="window-header">
+                <h2 className="native-frame__title" data-volt-part="window-title">
                     <NativeText background={context.background} text={title ?? nativeCaption(node)} textStyle="il_frame_title" />
                 </h2>
             </div>
-            <button aria-label="Close" className="native-frame__close" name="header_button_close" onClick={onClose} type="button" />
+            <button aria-label="Close" className="native-frame__close" data-volt-part="window-close" name="header_button_close" onClick={onClose} type="button" />
             <div className="native-frame__client" style={{ left: marginLeft, top: marginTop }}>
                 <NativeChildren node={node} context={context} />
                 {children}

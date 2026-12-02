@@ -20,9 +20,9 @@ export const SettingsWindow: FC<SettingsWindowProps> = (props) => {
 
     return (
         <DraggableWindow handleSelector=".us-title" initialPosition={position} uniqueKey={`user-settings-${name}`} unconstrainedPosition>
-            <section aria-label={title} className={`us-window us-window--${name} ${className}`.trim()} role="dialog">
+            <section aria-label={title} className={`us-window us-window--${name} ${className}`.trim()} data-volt-part="window" role="dialog">
                 <div aria-hidden="true" className="us-chrome" />
-                <h2 className="us-title" style={{ left: titleX, width: titleWidth }}>
+                <h2 className="us-title" data-volt-part="window-title" style={{ left: titleX, width: titleWidth }}>
                     {title}
                 </h2>
                 <div aria-hidden="true" className="us-line" style={{ left: lineX, width: lineWidth }} />

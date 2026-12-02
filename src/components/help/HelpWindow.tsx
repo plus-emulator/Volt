@@ -164,16 +164,17 @@ export const HelpWindow: FC<{ isVisible: boolean; setIsVisible: (isVisible: bool
                         <section
                             ref={modalRef}
                             className="volt-help volt-card-shell volt-card-frame-3 has-classic-scrollbar"
+                            data-volt-part="window"
                             role="dialog"
                             aria-modal="true"
                             aria-labelledby="volt-help-title"
                             tabIndex={-1}
                         >
-                            <div className="volt-card-header-shell">
-                                <span id="volt-help-title" className="volt-card-title">
+                            <div className="volt-card-header-shell" data-volt-part="window-header">
+                                <span id="volt-help-title" className="volt-card-title" data-volt-part="window-title">
                                     <HelpFrameTitle text={LocalizeText('help.button.cfh')} width={448} />
                                 </span>
-                                <button type="button" className="volt-card-close-button" aria-label={LocalizeText('generic.close')} onClick={handleClose} />
+                                <button type="button" className="volt-card-close-button" data-volt-part="window-close" aria-label={LocalizeText('generic.close')} onClick={handleClose} />
                             </div>
                             <svg className="volt-help-filters" aria-hidden="true">
                                 <defs>
@@ -188,7 +189,7 @@ export const HelpWindow: FC<{ isVisible: boolean; setIsVisible: (isVisible: bool
                                     </filter>
                                 </defs>
                             </svg>
-                            <div className="volt-help-content">
+                            <div className="volt-help-content" data-volt-part="window-content">
                                 {showUser && (
                                     <div className="help-reported-user">
                                         {!isRoom && !isForum && (

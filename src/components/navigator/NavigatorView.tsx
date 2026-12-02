@@ -181,12 +181,13 @@ export const NavigatorView: FC<{}> = () => {
                         ref={frameRef}
                         className={`volt-navigator-air${isOpenSavesSearches ? ' is-quick-links' : ''}`}
                         data-air-frame="ubuntu-3"
+                        data-volt-part="window"
                         style={{ '--navigator-height': `${windowHeight || 628}px` } as CSSProperties}
                     >
                         <div className="volt-navigator-air__skin" aria-hidden="true" />
                         <div className="volt-navigator-air__tab-shelf" aria-hidden="true" />
-                        <div className="volt-navigator-air__caption">
-                            <span className="volt-navigator-air__title">
+                        <div className="volt-navigator-air__caption" data-volt-part="window-header">
+                            <span className="volt-navigator-air__title" data-volt-part="window-title">
                                 <NativeCenteredField width={isOpenSavesSearches ? 566 : 413}>
                                     <NativeText
                                         text={headerText}
@@ -206,6 +207,7 @@ export const NavigatorView: FC<{}> = () => {
                             <button
                                 type="button"
                                 className="volt-navigator-air__close"
+                                data-volt-part="window-close"
                                 aria-label={LocalizeText('generic.close')}
                                 onClick={() => useNavigatorUiStore.getState().hide()}
                             />
@@ -219,7 +221,7 @@ export const NavigatorView: FC<{}> = () => {
                         >
                             <img src={quicklinkAdd} alt="" width={18} height={18} />
                         </button>
-                        <div ref={tabsRef} className="volt-navigator-air__tabs" role="tablist">
+                        <div ref={tabsRef} className="volt-navigator-air__tabs" role="tablist" data-volt-part="window-tabs">
                             {topLevelContexts &&
                                 topLevelContexts.length > 0 &&
                                 topLevelContexts.map((context) => {
@@ -232,6 +234,7 @@ export const NavigatorView: FC<{}> = () => {
                                             role="tab"
                                             aria-selected={active}
                                             className={`volt-navigator-air__tab${active ? ' is-active' : ''}`}
+                                            data-volt-part="tab"
                                             onClick={() => {
                                                 useNavigatorRoomInfoPopupStore.getState().hide();
                                                 useNavigatorUiStore.getState().setTab(context.code);
