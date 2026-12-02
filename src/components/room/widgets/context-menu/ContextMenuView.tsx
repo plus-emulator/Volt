@@ -194,6 +194,7 @@ export const ContextMenuView: FC<ContextMenuViewProps> = ({
         <div
             ref={elementRef}
             className={getClassNames.join(' ')}
+            data-volt-part="menu"
             style={getStyle}
             onMouseEnter={(event) =>
             {

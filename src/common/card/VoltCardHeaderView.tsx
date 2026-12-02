@@ -54,7 +54,9 @@ export const VoltCardHeaderView: FC<VoltCardHeaderViewProps> = (props) => {
             {...rest}
         >
             <Flex center fullWidth>
-                <span className="volt-card-title text-white">{headerText}</span>
+                <span className="volt-card-title text-white" data-volt-part="window-title">
+                    {headerText}
+                </span>
                 {isGalleryPhoto && (
                     <Base className="inset-e-4 volt-card-header-report-camera" position="absolute" onClick={onReportPhoto}>
                         <FaFlag className="fa-icon" />
@@ -66,6 +68,7 @@ export const VoltCardHeaderView: FC<VoltCardHeaderViewProps> = (props) => {
                 {children}
                 <div
                     className="absolute flex items-center justify-center cursor-pointer right-2 volt-card-close-button"
+                    data-volt-part="window-close"
                     onClick={onCloseClick}
                     onMouseDownCapture={onMouseDown}
                 ></div>

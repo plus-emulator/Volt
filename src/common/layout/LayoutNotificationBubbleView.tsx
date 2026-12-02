@@ -47,7 +47,7 @@ export const LayoutNotificationBubbleView: FC<LayoutNotificationBubbleViewProps>
         <AnimatePresence>
             {isVisible && (
                 <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                    <Flex overflow={overflow} classNames={getClassNames} onClick={onClose} {...rest} />
+                    <Flex overflow={overflow} classNames={getClassNames} onClick={onClose} data-volt-part="notification" {...rest} />
                 </motion.div>
             )}
         </AnimatePresence>

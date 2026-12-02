@@ -19,7 +19,7 @@ export const VoltCardTabsItemView: FC<VoltCardTabsItemViewProps> = (props) => {
     }, [isActive, classNames]);
 
     return (
-        <Flex center classNames={getClassNames} overflow={overflow} pointer={pointer} position={position} {...rest}>
+        <Flex center classNames={getClassNames} overflow={overflow} pointer={pointer} position={position} data-volt-part="tab" {...rest}>
             <span className="volt-card-tab-item-label">{children}</span>
             {count > 0 && <LayoutItemCountView count={count} />}
         </Flex>

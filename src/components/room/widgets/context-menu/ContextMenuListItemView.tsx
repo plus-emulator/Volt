@@ -27,5 +27,15 @@ export const ContextMenuListItemView: FC<ContextMenuListItemViewProps> = (props)
         return newClassNames;
     }, [disabled, classNames]);
 
-    return <Flex alignItems={alignItems} classNames={getClassNames} fullWidth={fullWidth} justifyContent={justifyContent} onClick={handleClick} {...rest} />;
+    return (
+        <Flex
+            alignItems={alignItems}
+            classNames={getClassNames}
+            fullWidth={fullWidth}
+            justifyContent={justifyContent}
+            onClick={handleClick}
+            data-volt-part="menu-item"
+            {...rest}
+        />
+    );
 };

@@ -63,6 +63,7 @@ const AirCaptionButton: FC<ButtonProps & { caption: string; kind: AirButtonKindN
                 .filter(Boolean)
                 .join(' ')}
             data-air-kind={air.kind}
+            data-volt-part="button"
             display="inline-block"
             innerRef={air.ref}
             style={{ ...air.style, ...style }}
@@ -119,5 +120,5 @@ const SkinnedButton: FC<ButtonProps> = (props) => {
         return newClassNames;
     }, [variant, size, active, disabled, classNames]);
 
-    return <Flex center display="inline-flex" classNames={getClassNames} {...rest} />;
+    return <Flex center display="inline-flex" classNames={getClassNames} data-volt-part="button" {...rest} />;
 };

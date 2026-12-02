@@ -140,7 +140,7 @@ export const PurseView: FC<{}> = (props) => {
     const showFullPurse = !isPhone || isCompactOpen;
 
     return (
-        <Column alignItems="end" className="volt-purse-container" gap={0} innerRef={containerRef}>
+        <Column alignItems="end" className="volt-purse-container" gap={0} innerRef={containerRef} data-volt-part="purse">
             {isPhone && (
                 <button
                     type="button"

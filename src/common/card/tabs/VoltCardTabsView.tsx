@@ -13,7 +13,7 @@ export const VoltCardTabsView: FC<FlexProps> = (props) => {
     }, [classNames]);
 
     return (
-        <Flex classNames={getClassNames} gap={gap} justifyContent={justifyContent} {...rest}>
+        <Flex classNames={getClassNames} gap={gap} justifyContent={justifyContent} data-volt-part="window-tabs" {...rest}>
             {children}
         </Flex>
     );

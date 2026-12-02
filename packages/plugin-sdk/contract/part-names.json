@@ -2,10 +2,20 @@
     "version": "1.1",
     "about": "Values of data-volt-part on the building blocks of Volt. Theme CSS should select these, not Volt classes.",
     "names": [
+        "button",
+        "menu",
+        "menu-item",
+        "notification",
         "part-failed",
+        "purse",
+        "tab",
         "toolbar",
         "toolbar-item",
         "window",
-        "window-header"
+        "window-close",
+        "window-content",
+        "window-header",
+        "window-tabs",
+        "window-title"
     ]
 }

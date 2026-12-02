@@ -13,5 +13,5 @@ export const VoltCardContentView: FC<ColumnProps> = (props) => {
         return newClassNames;
     }, [classNames]);
 
-    return <Column classNames={getClassNames} overflow={overflow} {...rest} />;
+    return <Column classNames={getClassNames} overflow={overflow} data-volt-part="window-content" {...rest} />;
 };
