@@ -1,9 +1,7 @@
-import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@volt/renderer';
-import { FC, useCallback, useEffect, useState } from 'react';
-import { ReportState, ReportType } from '../../api';
+import { FC, useCallback } from 'react';
 import { lazyWindow } from '../../common/lazyWindow';
 import { useHelp } from '../../hooks';
-import { NameChangeView } from './views/name-change/NameChangeView';
+import { useHelpWindowStore } from '../../state';
 
 const LazyHelpWindow = lazyWindow(
     () => import('./HelpWindow').then((module) => ({ default: module.HelpWindow })),
@@ -14,8 +12,10 @@ const LazySanctionSatusView = lazyWindow(
     'SanctionStatus'
 );
 
+/** The help window and the sanction status. The `help/` link and the name change window run in `HelpJobs`. */
 export const HelpView: FC = () => {
-    const [isVisible, setIsVisible] = useState(false);
+    const isVisible = useHelpWindowStore((state) => state.isVisible);
+    const setIsVisible = useHelpWindowStore((state) => state.setVisible);
     const { activeReport, setActiveReport, sanctionInfo = null, setSanctionInfo = null } = useHelp();
     const hasActiveReport = activeReport !== null;
     const isOpen = isVisible || hasActiveReport;
@@ -23,53 +23,7 @@ export const HelpView: FC = () => {
     const onClose = useCallback(() => {
         setActiveReport(null);
         setIsVisible(false);
-    }, [setActiveReport]);
-
-    useEffect(() => {
-        const linkTracker: ILinkEventTracker = {
-            linkReceived: (url: string) => {
-                const parts = url.split('/');
-                switch (parts[1]) {
-                    case 'show':
-                        setIsVisible(true);
-                        break;
-                    case 'hide':
-                        onClose();
-                        break;
-                    case 'toggle':
-                        if (hasActiveReport) onClose();
-                        else setIsVisible((value) => !value);
-                        break;
-                    case 'report':
-                        if (parts.length >= 5 && parts[2] === 'room') {
-                            const roomId = Number.parseInt(parts[3], 10);
-                            if (Number.isFinite(roomId)) {
-                                setActiveReport({
-                                    reportType: ReportType.ROOM,
-                                    currentStep: ReportState.SELECT_TOPICS,
-                                    roomId,
-                                    roomName: unescape(parts.slice(4).join('/')),
-                                    reportedUserId: -1,
-                                    reportedChats: [],
-                                    cfhCategory: -1,
-                                    cfhTopic: -1,
-                                    messageId: -1,
-                                    threadId: -1,
-                                    groupId: -1,
-                                    extraData: '',
-                                    roomObjectId: -1,
-                                    message: ''
-                                });
-                            }
-                        }
-                        break;
-                }
-            },
-            eventUrlPrefix: 'help/'
-        };
-        AddLinkEventTracker(linkTracker);
-        return () => RemoveLinkEventTracker(linkTracker);
-    }, [hasActiveReport, onClose, setActiveReport]);
+    }, [setActiveReport, setIsVisible]);
 
     const closeSanctionStatus = useCallback(() => setSanctionInfo?.(null), [setSanctionInfo]);
 
@@ -77,7 +31,6 @@ export const HelpView: FC = () => {
         <>
             {isOpen && <LazyHelpWindow isVisible={isVisible} onChunkError={onClose} onClose={onClose} setIsVisible={setIsVisible} />}
             {sanctionInfo && <LazySanctionSatusView onChunkError={closeSanctionStatus} />}
-            <NameChangeView />
         </>
     );
 };

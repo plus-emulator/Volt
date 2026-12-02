@@ -4,6 +4,7 @@ export * from './friendsWindows';
 export * from './groupForumUnreadStore';
 export * from './groupForumWindowStore';
 export * from './groupsWindowStore';
+export * from './helpWindowStore';
 export * from './inventoryWindowStore';
 export * from './perkAllowancesStore';
 export * from './recyclerStore';

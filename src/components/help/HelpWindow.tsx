@@ -1,5 +1,5 @@
 import { GetSessionDataManager, RoomObjectType } from '@volt/renderer';
-import { Dispatch, FC, SetStateAction, useEffect, useMemo, useRef, useState } from 'react';
+import { FC, useEffect, useMemo, useRef, useState } from 'react';
 import { ChatEntryType, LocalizeText, ReportState, ReportType } from '../../api';
 import { DraggableWindow, LayoutAvatarImageView } from '../../common';
 import { useChatHistory, useFriendsState, useHelp, useMessenger } from '../../hooks';
@@ -20,7 +20,7 @@ const getFocusableControls = (container: HTMLElement) =>
         (element) => element.tabIndex >= 0 && element.getClientRects().length > 0 && getComputedStyle(element).visibility === 'visible'
     );
 
-export const HelpWindow: FC<{ isVisible: boolean; setIsVisible: Dispatch<SetStateAction<boolean>>; onClose: () => void }> = ({
+export const HelpWindow: FC<{ isVisible: boolean; setIsVisible: (isVisible: boolean) => void; onClose: () => void }> = ({
     isVisible,
     setIsVisible,
     onClose
