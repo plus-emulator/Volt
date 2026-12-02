@@ -3,6 +3,7 @@ import { ComponentType } from 'react';
 import { version as CONTRACT_VERSION } from '../../packages/plugin-sdk/contract/parts.json';
 import type { VoltTheme, VoltThemeApi } from '../../packages/plugin-sdk';
 import { isPartId, usePartReplacements } from '../shell/interfaceParts';
+import { getDevTarget, watchDevBuilds } from './devMode';
 import { openFreezeCheck } from './freezeCheck';
 import { afterNextFrame, fetchJson, folderFileUrl, ID_RULE, isSafeMode, isValidId, LOAD_TIME_LIMIT_MS, styleFileUrls, versionedUrl, withTimeLimit } from './loading';
 import { hotelReady } from './pluginParts';
@@ -37,6 +38,11 @@ export const themeStarted = new Promise<void>((resolve) => {
 
 /** Theme code may replace parts only until the interface is drawn. A theme load that is still busy then changes nothing more. */
 let isSettled = false;
+
+/** True while development mode applies a new build of the theme. It may then replace parts of the drawn interface. */
+let isDevReload = false;
+
+const isLate = () => isSettled && !isDevReload;
 
 /** What the theme changed on the page, in order. Volt undoes all of it when the theme fails or is too late. */
 const undoSteps: (() => void)[] = [];
@@ -181,7 +187,7 @@ const createThemeApi = (themeId: string, baseUrl: string, version: string): Volt
             if (typeof component !== 'function' && (typeof component !== 'object' || component === null))
                 throw new TypeError(`parts.replace("${id}") needs a component`);
 
-            if (isSettled) {
+            if (isLate()) {
                 console.error(`[theme] ${themeId}: ${id} is replaced after the interface was drawn, so Volt keeps its own part`);
                 return;
             }
@@ -197,7 +203,7 @@ const runThemeCode = async (themeId: string, baseUrl: string, version: string, e
     const freezeKey = `theme:${themeId}`;
     const freezeCheck = await openFreezeCheck();
 
-    if (isSettled) return;
+    if (isLate()) return;
 
     const state = freezeCheck.classify(freezeKey, entry);
 
@@ -223,24 +229,23 @@ const runThemeCode = async (themeId: string, baseUrl: string, version: string, e
 
     await shareModules(publicParts);
 
-    if (isSettled) return;
+    if (isLate()) return;
 
     const module = await import(/* @vite-ignore */ folderFileUrl(entry, baseUrl, 'the entry file'));
     const definition: VoltTheme = module.default;
 
-    if (isSettled) return;
+    if (isLate()) return;
 
     if (typeof definition?.activate !== 'function') throw new Error('the entry file has no default export with activate()');
 
     await definition.activate(createThemeApi(themeId, baseUrl, version));
 };
 
-const loadTheme = async (themeId: string, deployBaseUrl: string) => {
+const loadTheme = async (themeId: string, baseUrl: string) => {
     const startedAt = performance.now();
-    const baseUrl = new URL(`themes/${themeId}/`, deployBaseUrl).href;
     const manifest: ThemeManifest = await fetchJson(new URL('theme.json', baseUrl).href, AbortSignal.timeout(LOAD_TIME_LIMIT_MS));
 
-    if (isSettled) return;
+    if (isLate()) return;
 
     if (manifest?.id !== themeId) throw new Error(`theme.json has the id "${manifest?.id}"`);
 
@@ -263,7 +268,7 @@ const loadTheme = async (themeId: string, deployBaseUrl: string) => {
 
     await styles;
 
-    if (isSettled) return;
+    if (isLate()) return;
 
     if (usePluginStatus.getState().theme?.state === 'loading') setThemeStatus(themeId, { state: 'running', loadMs: performance.now() - startedAt });
 
@@ -288,10 +293,32 @@ const readThemeId = () => {
     return value;
 };
 
-/** Applies the theme named in the config. Errors and a slow theme never stop Volt: it then draws its own interface. */
+/** Takes back the theme and applies the new build of development mode, with the theme code. */
+const reloadDevTheme = async (themeId: string, baseUrl: string) => {
+    isDevReload = true;
+    undoTheme();
+    setThemeStatus(themeId, { state: 'loading', failedParts: [] });
+
+    try {
+        await withTimeLimit(loadTheme(themeId, baseUrl), LOAD_TIME_LIMIT_MS, `it was not ready after ${LOAD_TIME_LIMIT_MS / 1000} seconds`);
+        console.info(`[theme] development mode: ${themeId} applied again`);
+    } catch (error) {
+        console.error(`[theme] development mode: the new build of ${themeId} failed, so Volt draws its own interface`, error);
+        addThemeProblem(themeId, 'load', error);
+        setThemeStatus(themeId, { state: 'failed' });
+        undoTheme();
+    } finally {
+        isDevReload = false;
+    }
+};
+
+/** Applies the theme named in the config, or the theme of development mode. Errors and a slow theme never stop Volt: it then draws its own interface. */
 export const startTheme = async (deployBaseUrl: string) => {
     try {
-        const themeId = readThemeId();
+        const configuredId = readThemeId();
+        const devTarget = getDevTarget();
+        const dev = devTarget && (await devTarget.then((target) => (target?.kind === 'theme' ? target : null)));
+        const themeId = dev?.id ?? configuredId;
 
         if (!themeId) return;
 
@@ -303,13 +330,17 @@ export const startTheme = async (deployBaseUrl: string) => {
 
         setThemeStatus(themeId, { state: 'loading' });
 
-        await withTimeLimit(loadTheme(themeId, deployBaseUrl), LOAD_TIME_LIMIT_MS, `it was not ready after ${LOAD_TIME_LIMIT_MS / 1000} seconds`).catch((error) => {
+        const baseUrl = dev?.baseUrl ?? new URL(`themes/${themeId}/`, deployBaseUrl).href;
+
+        await withTimeLimit(loadTheme(themeId, baseUrl), LOAD_TIME_LIMIT_MS, `it was not ready after ${LOAD_TIME_LIMIT_MS / 1000} seconds`).catch((error) => {
             console.error(`[theme] ${themeId}: Volt draws its own interface, because ${error?.message ?? error}`, error);
             addThemeProblem(themeId, 'load', error);
             setThemeStatus(themeId, { state: 'failed' });
             isSettled = true;
             undoTheme();
         });
+
+        if (dev) watchDevBuilds(dev, () => reloadDevTheme(themeId, baseUrl));
     } finally {
         isSettled = true;
         resolveThemeReady();

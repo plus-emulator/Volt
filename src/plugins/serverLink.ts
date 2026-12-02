@@ -90,6 +90,15 @@ export const onServerList = (listener: (list: ServerList) => void) => {
     return () => listListeners.delete(listener);
 };
 
+/** The last message of each name, for the plugin in development mode. A new build of it gets them again, because the server part sends its first data only once. */
+const lastMessages = new Map<string, Map<string, Record<string, unknown>>>();
+
+export const keepLastMessages = (pluginId: string) => lastMessages.set(pluginId, lastMessages.get(pluginId) ?? new Map());
+
+export const replayLastMessages = (pluginId: string) => {
+    for (const [name, data] of lastMessages.get(pluginId) ?? []) routes.get(pluginId)?.(name, 0, data);
+};
+
 /** Routes the messages whose name starts with `pluginId.` to `route`. Returns the function that removes it. */
 export const setMessageRoute = (pluginId: string, route: MessageRoute) => {
     routes.set(pluginId, route);
@@ -227,7 +236,13 @@ const receive = (event: PluginMessageEvent) => {
 
     const dot = name.indexOf('.');
 
-    if (dot > 0) routes.get(name.slice(0, dot))?.(name, requestId, data);
+    if (dot <= 0) return;
+
+    const pluginId = name.slice(0, dot);
+
+    if (requestId === 0) lastMessages.get(pluginId)?.set(name, data);
+
+    routes.get(pluginId)?.(name, requestId, data);
 };
 
 let isListening = false;

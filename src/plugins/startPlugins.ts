@@ -1,6 +1,7 @@
 import { GetConfiguration } from '@volt/renderer';
 import type { PluginManifest, VoltPlugin } from '../../packages/plugin-sdk';
 import { createPluginApi } from './createPluginApi';
+import { DevTarget, getDevTarget, watchDevBuilds } from './devMode';
 import { FreezeCheck, openFreezeCheck } from './freezeCheck';
 import {
     addLayeredStyle,
@@ -21,7 +22,7 @@ import { hotelReady } from './pluginParts';
 import { createPluginInstance, PluginInstance, reportToServer, stopPlugin } from './pluginRuntime';
 import { addPluginProblem, describeServerLink, ServerLink, ServerLinkStatus, setPluginStatus } from './pluginStatus';
 import { publicParts } from './publicParts';
-import { getServerList, listenForServerPlugins, onServerList, signalReady } from './serverLink';
+import { getServerList, keepLastMessages, listenForServerPlugins, onServerList, replayLastMessages, signalReady } from './serverLink';
 import { shareModules } from './shareModules';
 import { themeStarted } from './startTheme';
 
@@ -96,9 +97,8 @@ const pickTextsFile = (files: unknown) => {
     return [locale, locale.split('-')[0], 'en'].map((language) => byLanguage.get(language)).find((file) => file !== undefined);
 };
 
-const loadPlugin = async (id: string, deployBaseUrl: string): Promise<LoadedPlugin> => {
+const loadPlugin = async (id: string, baseUrl: string): Promise<LoadedPlugin> => {
     const startedAt = performance.now();
-    const baseUrl = new URL(`plugins/${id}/`, deployBaseUrl).href;
     const signal = AbortSignal.timeout(LOAD_TIME_LIMIT_MS);
     const manifest: PluginManifest = await fetchJson(new URL('plugin.json', baseUrl).href, signal);
 
@@ -245,6 +245,8 @@ const runPlugin = async ({ manifest, version, entryUrl, styleUrls, loadMs }: Loa
 };
 
 const linkedParts = new Map<string, LinkedPart>();
+/** The current start of each client part without a server part. */
+const ownRuns = new Map<string, PluginInstance>();
 let isListOverdue = false;
 
 const stopRun = (part: LinkedPart, reason: string) => {
@@ -288,19 +290,64 @@ const followServer = (part: LinkedPart, freezeCheck: FreezeCheck) => {
     });
 };
 
+/** Starts the plugin of development mode again with each new build. A client part with a server part gets the last messages again. */
+const followDevBuilds = (dev: DevTarget, freezeCheck: FreezeCheck) =>
+    watchDevBuilds(dev, async () => {
+        const plugin = await loadPlugin(dev.id, dev.baseUrl).catch((error) => {
+            console.error(`[plugins] development mode: the new build of ${dev.id} did not load: ${error?.message ?? error}`);
+            addPluginProblem(dev.id, 'load', error, false);
+            return null;
+        });
+        const part = linkedParts.get(dev.id);
+
+        if (!plugin) return;
+
+        console.info(`[plugins] development mode: ${dev.id} starts again with ${plugin.manifest.entry}`);
+
+        if (part && plugin.messages === part.messages) {
+            part.loaded = plugin;
+            stopRun(part, 'a new build in development mode');
+            await followServer(part, freezeCheck);
+
+            if (part.run && !part.run.stopped) replayLastMessages(dev.id);
+
+            return;
+        }
+
+        if (part) {
+            console.warn(`[plugins] development mode: the messages number of ${dev.id} changed. Load the page again.`);
+            return;
+        }
+
+        const previous = ownRuns.get(dev.id);
+
+        if (previous) stopPlugin(previous, 'a new build in development mode', undefined, 'waiting');
+
+        const run = createRun(plugin);
+
+        ownRuns.set(dev.id, run);
+        await runPlugin(plugin, run, false, freezeCheck);
+    });
+
 /** Loads the plugins named in the config. Nothing in the start of Volt waits for this. */
 export const startPlugins = async (deployBaseUrl: string) => {
-    const ids = readEnabledIds();
+    const enabledIds = readEnabledIds();
 
     // The forms of plugin Wired boxes need no client part, so Volt takes their list also without plugins.
     listenForServerPlugins();
 
     if (isSafeMode()) {
         console.info('[plugins] safe mode: Volt starts without plugins');
-        ids.forEach((id) => setPluginStatus(id, { state: 'safe' }));
+        enabledIds.forEach((id) => setPluginStatus(id, { state: 'safe' }));
         hotelReady.then(clearSafeStartMark);
         return;
     }
+
+    const devTarget = getDevTarget();
+    const dev = devTarget && (await devTarget.then((target) => (target?.kind === 'plugin' ? target : null)));
+    const ids = dev && !enabledIds.includes(dev.id) ? [...enabledIds, dev.id].sort() : enabledIds;
+
+    if (dev) keepLastMessages(dev.id);
 
     if (!ids.length) return;
 
@@ -341,7 +388,13 @@ export const startPlugins = async (deployBaseUrl: string) => {
     );
 
     const startPart = (plugin: LoadedPlugin, alone: boolean) => {
-        if (plugin.messages === undefined) return runPlugin(plugin, createRun(plugin), alone, freezeCheck);
+        if (plugin.messages === undefined) {
+            const run = createRun(plugin);
+
+            ownRuns.set(plugin.manifest.id, run);
+
+            return runPlugin(plugin, run, alone, freezeCheck);
+        }
 
         const part: LinkedPart = { loaded: plugin, messages: plugin.messages, run: null, start: -1, alone };
 
@@ -352,7 +405,8 @@ export const startPlugins = async (deployBaseUrl: string) => {
 
     await Promise.all(
         ids.map(async (id) => {
-            const plugin = await loadPlugin(id, deployBaseUrl).catch((error) => {
+            const baseUrl = id === dev?.id ? dev.baseUrl : new URL(`plugins/${id}/`, deployBaseUrl).href;
+            const plugin = await loadPlugin(id, baseUrl).catch((error) => {
                 console.error(`[plugins] ${id} skipped: ${error?.message ?? error}`);
                 addPluginProblem(id, 'load', error);
                 setPluginStatus(id, { state: 'failed' });
@@ -379,6 +433,8 @@ export const startPlugins = async (deployBaseUrl: string) => {
             else await startPart(plugin, false);
         })
     );
+
+    if (dev) followDevBuilds(dev, freezeCheck);
 
     suspects.sort((a, b) => a.manifest.id.localeCompare(b.manifest.id));
 
