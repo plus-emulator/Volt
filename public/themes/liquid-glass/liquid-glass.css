@@ -8713,6 +8713,65 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     color: var(--lg-text-muted);
 }
 
+/* Photo viewer: the dark veil around the photo stays, with the round corners of the windows.
+   Report, delete and close are the round buttons of the theme; their small icons stay. */
+.volt-photo-viewer__panel {
+    border: 0;
+    border-image: none;
+    border-radius: var(--lg-radius-frame);
+    background: #000000;
+}
+
+@layer volt-theme-force {
+    .volt-photo-viewer :is(.volt-photo-viewer__button, .volt-photo-viewer__close) {
+        border: 0 !important;
+        border-image: none !important;
+        background: var(--lg-danger) !important;
+    }
+
+    .volt-photo-viewer :is(.volt-photo-viewer__button, .volt-photo-viewer__close):hover {
+        background: var(--lg-danger-hover) !important;
+    }
+
+    .volt-photo-viewer :is(.volt-photo-viewer__button, .volt-photo-viewer__close):active {
+        background: var(--lg-danger-pressed) !important;
+        scale: 0.9;
+    }
+}
+
+.volt-photo-viewer :is(.volt-photo-viewer__button, .volt-photo-viewer__close) {
+    width: 20px;
+    height: 20px;
+    border-radius: var(--lg-radius-full);
+    transition: scale var(--lg-motion) var(--lg-ease);
+}
+
+.volt-photo-viewer .volt-photo-viewer__button::after {
+    inset: 0;
+    margin: auto;
+}
+
+.volt-photo-viewer__close::before,
+.volt-photo-viewer__close::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 10px;
+    height: 2px;
+    margin: auto;
+    border-radius: 2px;
+    background: #ffffff;
+    transform: rotate(45deg);
+}
+
+.volt-photo-viewer__close {
+    position: relative;
+}
+
+.volt-photo-viewer__close::after {
+    transform: rotate(-45deg);
+}
+
 /* Video TV: the empty player is a light bar, the playlists are white tiles inside the window. */
 .youtube-tv-widget .empty-video {
     border-radius: var(--lg-radius-sm);
