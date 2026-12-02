@@ -484,8 +484,9 @@ html[data-lg-blur='off'] {
     background: var(--lg-card-sunken);
 }
 
+/* The caption is white with a dark shadow. Inverted, the text is dark and the shadow fades into the light pill. */
 .air-skin-button[data-air-kind='black'] .air-skin-button__caption {
-    filter: brightness(0.15);
+    filter: invert(0.85);
 }
 
 @layer volt-theme-force {
@@ -893,9 +894,17 @@ input[type='radio']:active {
     }
 }
 
-[data-volt-part='menu']:is(.volt-avatar-action-menu--classic, .volt-avatar-action-menu--own) {
-    background: none;
-    box-shadow: none;
+/* The avatar menus draw their panel on ::before, inside the box of the menu; the box itself stays clear. */
+@layer volt-theme-force {
+    [data-volt-part='menu']:is(.volt-avatar-action-menu--classic, .volt-avatar-action-menu--own) {
+        background: none !important;
+        box-shadow: none !important;
+    }
+
+    /* Without the top padding the 16 px label line sits in the middle of the 26 px pill. */
+    [data-volt-part='menu']:is(.volt-avatar-action-menu--classic, .volt-avatar-action-menu--own) [data-volt-part='menu-item'] {
+        padding-top: 0 !important;
+    }
 }
 
 [data-volt-part='menu']:is(.volt-avatar-action-menu--classic, .volt-avatar-action-menu--own)::before {
@@ -919,6 +928,23 @@ input[type='radio']:active {
 /* Six rows of 24 px fit the 152 px grid; with 25 px rows the last row was cut by the Back button. */
 [data-volt-part='menu'] .air-avatar-menu-signs-grid {
     grid-template-rows: repeat(6, 24px);
+}
+
+/* The sign pictures sit in the middle of their 25 px tiles. */
+.air-avatar-menu-sign-icon:is(.air-avatar-menu-sign-icon--heart, .air-avatar-menu-sign-icon--skull) {
+    top: 6px;
+}
+
+.air-avatar-menu-sign-icon--exclamation {
+    top: 4px;
+}
+
+.air-avatar-menu-sign-icon--smile {
+    top: 5px;
+}
+
+.air-avatar-menu-sign-icon:is(.air-avatar-menu-sign-icon--soccer, .air-avatar-menu-sign-icon--yellow, .air-avatar-menu-sign-icon--red) {
+    top: 3px;
 }
 
 [data-volt-part='menu'] .volt-context-menu-header {
@@ -1137,9 +1163,9 @@ input[type='radio']:active {
     box-shadow: var(--lg-edge), var(--lg-shadow-bar);
 }
 
-/* The toolbar group floats 6 px higher, so the menu above it moves up as well. */
+/* The toolbar group floats higher, so the menu above it moves up as well and keeps 5 px to the group. */
 .volt-toolbar-me-popup {
-    translate: 3px -6px;
+    translate: 3px -8px;
 }
 
 /* An open toolbar menu covers the tooltip of its icon; the see-through menu must not show it as a patch. */
@@ -1147,16 +1173,21 @@ input[type='radio']:active {
     display: none;
 }
 
-/* The hover fill keeps the same 5 px gap to the top and the bottom of the menu. */
+/* The hover fill reaches 2 px from the top and the bottom of the menu and keeps 4 px around the icon and the label. */
 .volt-toolbar-me-popup .tbme-item {
     align-self: flex-start;
-    height: 43px;
+    height: 49px;
+    margin-top: -3px;
     border-radius: var(--lg-radius-sm);
     color: var(--lg-text);
 }
 
+.volt-toolbar-me-popup .tbme-item > .volt-icon {
+    translate: 0 4px;
+}
+
 .volt-toolbar-me-popup .tbme-item > span:last-of-type {
-    top: 29px;
+    top: 34px;
 }
 
 /* ------------------------------------------------------------------ */
@@ -4565,6 +4596,11 @@ html:not([data-volt-touch='on']) div:has(> .volt-right-side__purse) {
     }
 }
 
+/* The panels keep 6 px to the right edge and to the toolbar group, like the notices and the bars. */
+html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-infostand-stack)) {
+    translate: -1px -5px;
+}
+
 .volt-infostand::before,
 .volt-furni-infostand::before {
     border: 0;
@@ -4618,12 +4654,14 @@ html:not([data-volt-touch='on']) div:has(> .volt-right-side__purse) {
     background: var(--lg-card);
 }
 
-/* The close button sits 3 px lower than Volt places it, on the middle line of the name beside it. */
+/* The round close button: on the middle line of the name, its right edge on the end of the line below it.
+   18 px fits above that line in the shorter header of the user panel. */
 .volt-infostand .volt-infostand__close,
 .volt-furni-infostand__close {
-    width: 16px;
-    height: 16px;
-    translate: 0 3px;
+    top: 8px;
+    right: 10px;
+    width: 18px;
+    height: 18px;
     border-radius: var(--lg-radius-full);
     background: var(--lg-danger);
     transition: scale var(--lg-motion) var(--lg-ease);
@@ -4634,6 +4672,12 @@ html:not([data-volt-touch='on']) div:has(> .volt-right-side__purse) {
     scale: 0.9;
 }
 
+/* The user panel places its parts 6 px in from its edge. */
+.volt-infostand .volt-infostand__close {
+    top: 0;
+    right: 4px;
+}
+
 .volt-infostand .volt-infostand__close::before,
 .volt-infostand .volt-infostand__close::after,
 .volt-furni-infostand__close::before,
@@ -4641,7 +4685,7 @@ html:not([data-volt-touch='on']) div:has(> .volt-right-side__purse) {
     content: '';
     position: absolute;
     inset: 0;
-    width: 8px;
+    width: 10px;
     height: 2px;
     margin: auto;
     border-radius: 2px;
@@ -4652,6 +4696,11 @@ html:not([data-volt-touch='on']) div:has(> .volt-right-side__purse) {
 .volt-infostand .volt-infostand__close::after,
 .volt-furni-infostand__close::after {
     transform: rotate(-45deg);
+}
+
+/* The pixel label sits 1 px lower, in the middle of the pill. */
+.volt-furni-infostand__shop .volt-furni-infostand__shop-text {
+    top: 3px;
 }
 
 .volt-furni-infostand__shop {
