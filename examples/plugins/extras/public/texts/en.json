@@ -1,0 +1,21 @@
+{
+    "extras.title": "Extras",
+    "extras.tab.state": "State",
+    "extras.tab.parts": "Parts",
+    "extras.tab.events": "Events",
+    "extras.tool": "Extras",
+    "extras.menu.user": "Extras: wave",
+    "extras.menu.own": "Extras: about me",
+    "extras.menu.pet": "Extras: pet info",
+    "extras.menu.bot": "Extras: bot info",
+    "extras.menu.furni": "Extras: furni info",
+    "extras.menu.me": "Extras",
+    "extras.settings": "Extras settings",
+    "extras.settings.hooks": "Change and cancel chat lines",
+    "extras.settings.help": "Open the Extras help instead of the Volt help",
+    "extras.settings.menus": "Hide the menu of bots",
+    "extras.settings.size": "Size of the purse part",
+    "extras.settings.colour": "Colour of the room part",
+    "extras.help.title": "Extras help",
+    "extras.help.text": "This window took the place of the help window of Volt."
+}

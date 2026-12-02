@@ -1,0 +1,7 @@
+{
+    "id": "faulthook",
+    "name": "Fault: hook",
+    "version": "1.0.0",
+    "authors": ["Volt"],
+    "api": "1.2"
+}
