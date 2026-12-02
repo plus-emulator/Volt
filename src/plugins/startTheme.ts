@@ -10,7 +10,6 @@ import { afterNextFrame, fetchJson, folderFileUrl, ID_RULE, isSafeMode, isValidI
 import { hotelReady } from './pluginParts';
 import { addThemeProblem, clearThemeStatus, setThemeStatus, usePluginStatus } from './pluginStatus';
 import { publicParts } from './publicParts';
-import { shareModules } from './shareModules';
 import { offerThemes, pickTheme, readThemeChoices, setThemeSwitcher, STANDARD_THEME, storeThemeChoice, takeStoredChoice, useThemeChoice } from './themeChoice';
 import { isThemeImageName, markThemeLook, setThemeImage, THEME_IMAGES, ThemeImageName } from './themeImages';
 
@@ -230,7 +229,7 @@ const runThemeCode = async (themeId: string, baseUrl: string, version: string, e
     undoSteps.push(clearMark);
     hotelReady.then(afterNextFrame).then(clearMark);
 
-    await shareModules(publicParts);
+    await import('./shareModules').then(({ shareModules }) => shareModules(publicParts));
 
     if (isLate()) return;
 

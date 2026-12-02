@@ -166,6 +166,26 @@ const voltOpenAccess = () =>
     // A barrel exports only re-exports and types. Any other file is a leaf and is exported whole.
     // Volt itself imports each barrel, so its other statements run without this module.
     const isBarrel = body => body.every(node => !isExport(node) || isTypeOnly(node) || isReexport(node));
+    // The names that a file exports from its own code, without `default`. Null when a statement is of a kind this does not read.
+    const localExports = body =>
+    {
+        const names = [];
+
+        for(const node of body.filter(node => isExport(node) && !isTypeOnly(node) && !isReexport(node)))
+        {
+            if(node.type === 'ExportDefaultDeclaration') continue;
+            if(node.type !== 'ExportNamedDeclaration') return null;
+
+            const { declaration } = node;
+
+            if(!declaration) names.push(...node.specifiers.filter(specifier => !isTypeOnly(specifier)).map(specifier => nameOf(specifier.exported)));
+            else if(declaration.type === 'VariableDeclaration' && declaration.declarations.every(item => item.id.type === 'Identifier')) names.push(...declaration.declarations.map(item => item.id.name));
+            else if((declaration.type === 'FunctionDeclaration' || declaration.type === 'ClassDeclaration') && declaration.id) names.push(declaration.id.name);
+            else if(!declaration.type.startsWith('TS') || declaration.type === 'TSEnumDeclaration') return null;
+        }
+
+        return names;
+    };
 
     const flatten = async (context, file, out, seen) =>
     {
@@ -187,8 +207,20 @@ const voltOpenAccess = () =>
 
         if(!isBarrel(body))
         {
-            out.lines.push(`export * from ${ JSON.stringify(file) };`);
-            return;
+            const locals = localExports(body);
+
+            // A library entry with its own exports and re-exports: its own names come from it, the re-exports from their leaves.
+            // So the leaves that Volt does not use stay out of the start chunks.
+            if(!locals || !body.some(node => isReexport(node) && !isTypeOnly(node)))
+            {
+                out.lines.push(`export * from ${ JSON.stringify(file) };`);
+                return;
+            }
+
+            const fresh = locals.filter(name => !out.names.has(name));
+
+            fresh.forEach(name => out.names.set(name, `${ file }#${ name }`));
+            if(fresh.length) out.lines.push(`export { ${ fresh.join(', ') } } from ${ JSON.stringify(file) };`);
         }
 
         for(const node of body.filter(node => isReexport(node) && !isTypeOnly(node)))
@@ -211,8 +243,9 @@ const voltOpenAccess = () =>
                 const origin = `${ resolved.id }#${ local }`;
                 const known = out.names.get(exported);
 
-                if(known && known !== origin) throw new Error(`[volt-open-access] ${ exported } is exported twice, from ${ known } and from ${ origin }`);
-                out.names.set(exported, origin);
+                // A library can export one binding on two paths. In the code of Volt and the Renderer, two bindings with one name are an error.
+                if(known && known !== origin && !/[\\/]node_modules[\\/]/.test(resolved.id)) throw new Error(`[volt-open-access] ${ exported } is exported twice, from ${ known } and from ${ origin }`);
+                if(!known) out.names.set(exported, origin);
 
                 return !known;
             });
@@ -543,6 +576,9 @@ export default defineConfig({
 
                     if(norm.includes('node_modules'))
                     {
+                        // Open access shares these libraries whole. Without a named chunk, the parts that only plugins and themes
+                        // use go into chunks that load with them, and the start loads only what Volt uses itself.
+                        if(/\/node_modules\/(framer-motion|motion-dom|motion-utils|@tanstack\/(react-)?query-core|@tanstack\/react-query)\//.test(norm)) return undefined;
                         if(norm.includes('@volt/renderer') || norm.includes('renderer3')) return 'volt-renderer';
                         if(norm.match(/\/react(-dom)?\/|\/scheduler\//) || norm.includes('react-error-boundary')) return 'vendor-react';
                         if(norm.includes('framer-motion')) return 'vendor-motion';

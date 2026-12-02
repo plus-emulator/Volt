@@ -23,7 +23,6 @@ import { createPluginInstance, PluginInstance, reportToServer, stopPlugin } from
 import { addPluginProblem, describeServerLink, ServerLink, ServerLinkStatus, setPluginStatus } from './pluginStatus';
 import { publicParts } from './publicParts';
 import { getServerList, keepLastMessages, listenForServerPlugins, onServerList, replayLastMessages, signalReady } from './serverLink';
-import { shareModules } from './shareModules';
 import { themeStarted } from './startTheme';
 
 const API_VERSION = { major: 1, minor: 2 };
@@ -355,7 +354,7 @@ export const startPlugins = async (deployBaseUrl: string) => {
 
     const freezeCheck = await openFreezeCheck();
     // A plugin starts only after the theme code drew its first frame, so a freeze is never blamed on the wrong one.
-    const ready = Promise.all([shareModules(publicParts), hotelReady, themeStarted]);
+    const ready = Promise.all([import('./shareModules').then(({ shareModules }) => shareModules(publicParts)), hotelReady, themeStarted]);
     const suspects: LoadedPlugin[] = [];
     let listKnown: () => void;
     const isListKnown = new Promise<void>((resolve) => (listKnown = resolve));
