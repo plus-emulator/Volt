@@ -10,8 +10,8 @@ export const TicketIcon = ({ size = 22 }: { size?: number }) => (
     </svg>
 );
 
-export const TickIcon = () => (
-    <svg className="battlepass-icon" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+export const TickIcon = ({ size = 12 }: { size?: number }) => (
+    <svg className="battlepass-icon" width={size} height={size} viewBox="0 0 12 12" aria-hidden="true">
         <path d="M2.2 6.3l2.5 2.5 5.1-5.6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
 );

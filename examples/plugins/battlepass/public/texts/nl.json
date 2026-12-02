@@ -11,7 +11,7 @@
     "battlepass.max_level": "%xp% XP",
     "battlepass.level_up": "Niveau kopen",
     "battlepass.level.confirm": "Wil je niveau %level% kopen voor %price%?",
-    "battlepass.price": "%amount% %currency%",
+    "battlepass.price": "%amount% %currency%",
     "battlepass.buy": "Kopen",
     "battlepass.gold.title": "Goudpas",
     "battlepass.gold.get": "Goudpas halen",
@@ -46,5 +46,7 @@
     "battlepass.error.already_reached": "Je hebt dit niveau al bereikt.",
     "battlepass.error.last_tier": "Je hebt het laatste niveau al bereikt.",
     "battlepass.error.no_answer": "Het hotel heeft niet geantwoord. Probeer het opnieuw.",
-    "battlepass.error.other": "Dit is niet gelukt. Probeer het opnieuw."
+    "battlepass.error.other": "Dit is niet gelukt. Probeer het opnieuw.",
+    "battlepass.scroll.back": "Eerdere niveaus",
+    "battlepass.scroll.next": "Latere niveaus"
 }

@@ -66,9 +66,25 @@ The rewards of the battle pass example, with pictures and names from the game da
 
 <!-- sample: examples/plugins/battlepass/src/RewardItem.tsx -->
 ```tsx
-import { BadgeImage, CurrencyIcon } from 'volt-plugin-sdk';
+import { type SyntheticEvent, useState } from 'react';
+import { BadgeImage } from 'volt-plugin-sdk';
 import type { VoltPluginApi } from 'volt-plugin-sdk';
 import { CURRENCY_TYPES, type Reward } from './pass';
+
+/** A box of even width and height, so a centred picture starts on a whole pixel and stays sharp. */
+const even = (size: number) => size + (size % 2);
+
+/** A picture of the game data, drawn 1:1 in a box of even size. */
+export const PixelPicture = ({ src }: { src: string }) => {
+    const [size, setSize] = useState<{ width: number; height: number } | null>(null);
+    const loaded = (event: SyntheticEvent<HTMLImageElement>) => setSize({ width: event.currentTarget.naturalWidth, height: event.currentTarget.naturalHeight });
+
+    return (
+        <div className="battlepass-pixel-box" style={size ? { width: even(size.width), height: even(size.height) } : undefined}>
+            <img src={src} alt="" draggable={false} onLoad={loaded} />
+        </div>
+    );
+};
 
 /** The picture of a reward and its amount or name, from the game data of the hotel. `small` is a reward that shares its card with others. */
 export const RewardItem = ({ volt, reward, small }: { volt: VoltPluginApi; reward: Reward; small?: boolean }) => {
@@ -79,7 +95,7 @@ export const RewardItem = ({ volt, reward, small }: { volt: VoltPluginApi; rewar
     let name: string;
 
     if (currency !== undefined) {
-        picture = <CurrencyIcon type={currency} />;
+        picture = <PixelPicture src={volt.gameData.currency(currency).iconUrl} />;
         label = amount;
         name = volt.text('battlepass.reward.currency', { amount, name: volt.gameData.currency(currency).name });
     } else if (reward.kind === 'Badge') {
@@ -89,7 +105,7 @@ export const RewardItem = ({ volt, reward, small }: { volt: VoltPluginApi; rewar
     } else {
         const furni = volt.gameData.furni(reward.furniClientId, reward.wallFurni ? 'wall' : 'floor');
 
-        picture = furni?.iconUrl ? <img src={furni.iconUrl} alt="" draggable={false} /> : null;
+        picture = furni?.iconUrl ? <PixelPicture src={furni.iconUrl} /> : null;
         name = furni?.name || volt.text('battlepass.reward.unknown_furni');
         label = reward.amount > 1 ? volt.text('battlepass.reward.furni', { amount, name }) : name;
     }
@@ -99,7 +115,9 @@ export const RewardItem = ({ volt, reward, small }: { volt: VoltPluginApi; rewar
 
     return (
         <div className="battlepass-reward" data-kind={reward.kind} data-small={small || undefined} title={name}>
-            <div className="battlepass-reward__picture">{picture}</div>
+            <div className="battlepass-reward__picture">
+                <div className="battlepass-reward__plate">{picture}</div>
+            </div>
             <div className="battlepass-reward__label">{label}</div>
         </div>
     );
@@ -108,6 +126,6 @@ export const RewardItem = ({ volt, reward, small }: { volt: VoltPluginApi; rewar
 
 ## Your own CSS
 
-The CSS of a plugin sits in a layer under the CSS of Volt, so a rule of Volt wins over a rule of the plugin, whatever the selector. Inside a window, Volt gives `span`, `p`, `label` and `button` the text colour and the font of the window. Put text that needs its own colour or size in a `div`.
+The CSS of a plugin sits in a layer under the CSS of Volt, so a rule of Volt wins over a rule of the plugin, whatever the selector. Inside a window, Volt gives `span`, `p`, `label` and `button` the text colour and the font of the window. Put text that needs its own colour or size in a `div`. Draw pixel pictures of the game data 1:1, at their own size, in a box of even width and height, so that a centred picture starts on a whole pixel and stays sharp in every theme.
 
 Take colours from the values of the theme (see [The contract](contract.md)), so the window changes with the theme. The battle pass uses `--habbo-panel` for its cards, `--volt-card-text` and `--habbo-text-muted` for text, `--catalog-standard-border` for edges and `--habbo-select` for the selection. It has two colours of its own, with a fallback, so a theme can set them: `var(--battlepass-gold, #e0a100)` and `var(--battlepass-free, var(--habbo-blue))`.
