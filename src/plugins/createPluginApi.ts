@@ -3,6 +3,7 @@ import { ComponentType } from 'react';
 import { useStore } from 'zustand';
 import { createStore } from 'zustand/vanilla';
 import type { PluginStore, ToolbarItem, ToolbarItemHandle, VoltPluginApi } from '../../packages/plugin-sdk';
+import { folderFileUrl } from './loading';
 import { setPluginWindowOpen, usePluginParts } from './pluginParts';
 
 export interface PluginInstance {
@@ -17,21 +18,6 @@ export interface PluginInstance {
 
 const fillText = (template: string, values?: Record<string, string | number>) =>
     values ? template.replace(/%(\w+)%/g, (match, name: string) => (Object.hasOwn(values, name) ? String(values[name]) : match)) : template;
-
-/** An address from a manifest or from `asset()`. It must stay inside the plugin folder, on the same origin. */
-export const pluginFileUrl = (path: unknown, baseUrl: string, name: string) => {
-    if (typeof path !== 'string' || !path) throw new Error(`${name} is missing`);
-
-    let url = '';
-
-    try {
-        url = new URL(path, baseUrl).href;
-    } catch {}
-
-    if (!url.startsWith(baseUrl)) throw new Error(`${name} "${path}" is outside the plugin folder ${baseUrl}`);
-
-    return url;
-};
 
 const checkToolbarItem = (item: ToolbarItem) => {
     const isValid =
@@ -136,7 +122,7 @@ export const createPluginApi = (plugin: PluginInstance): VoltPluginApi => {
             }
         },
         text,
-        asset: (path: string) => pluginFileUrl(path, plugin.baseUrl, 'volt.asset()'),
+        asset: (path: string) => folderFileUrl(path, plugin.baseUrl, 'volt.asset()'),
         store: <T>(initial: T): PluginStore<T> => {
             const store = createStore<T>(() => initial);
 

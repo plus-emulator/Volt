@@ -1,15 +1,24 @@
 import { GetConfiguration } from '@volt/renderer';
 import type { VoltPlugin } from '../../packages/plugin-sdk';
-import { createPluginApi, PluginInstance, pluginFileUrl } from './createPluginApi';
+import { createPluginApi, PluginInstance } from './createPluginApi';
 import { FreezeCheck, openFreezeCheck } from './freezeCheck';
+import {
+    afterNextFrame,
+    fetchJson,
+    folderFileUrl,
+    ID_PATTERN,
+    isSafeMode,
+    LOAD_TIME_LIMIT_MS,
+    RESERVED_IDS,
+    styleFileUrls,
+    timeLimit,
+    withTimeLimit
+} from './loading';
 import { publicParts } from './PluginViews';
 import { hotelReady } from './pluginParts';
 import { shareModules } from './shareModules';
 
 const API_VERSION = { major: 1, minor: 0 };
-const ID_PATTERN = /^[a-z][a-z0-9]{2,23}$/;
-const RESERVED_IDS = ['core', 'volt'];
-const LOAD_TIME_LIMIT_MS = 10_000;
 const ACTIVATE_TIME_LIMIT_MS = 3_000;
 /** A background tab draws no frames, so a start mark also goes after this time. */
 const FRAME_TIME_LIMIT_MS = 1_000;
@@ -19,6 +28,7 @@ interface PluginManifest {
     version?: string;
     api: string;
     entry: string;
+    styles?: string[];
     texts?: Record<string, string>;
 }
 
@@ -26,6 +36,7 @@ interface LoadedPlugin {
     manifest: PluginManifest;
     baseUrl: string;
     entryUrl: string;
+    styleUrls: string[];
     texts: Record<string, string>;
 }
 
@@ -48,18 +59,6 @@ const readEnabledIds = (): string[] => {
         .sort();
 };
 
-const fetchJson = async (url: string, signal: AbortSignal) => {
-    try {
-        const response = await fetch(url, { cache: 'no-cache', signal });
-
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
-        return await response.json();
-    } catch (error) {
-        throw new Error(`${url}: ${error?.name === 'TimeoutError' ? `no answer in ${LOAD_TIME_LIMIT_MS / 1000} seconds` : error?.message}`);
-    }
-};
-
 const isTextTable = (value: unknown): value is Record<string, string> =>
     typeof value === 'object' && value !== null && !Array.isArray(value) && Object.values(value).every((text) => typeof text === 'string');
 
@@ -70,18 +69,19 @@ const loadPlugin = async (id: string, deployBaseUrl: string): Promise<LoadedPlug
 
     if (manifest?.id !== id) throw new Error(`plugin.json has the id "${manifest?.id}"`);
 
-    const entryUrl = pluginFileUrl(manifest.entry, baseUrl, 'the entry file');
+    const entryUrl = folderFileUrl(manifest.entry, baseUrl, 'the entry file');
+    const styleUrls = styleFileUrls(manifest.styles, baseUrl);
     const version = /^(\d+)\.(\d+)$/.exec(String(manifest.api));
 
     if (!version || Number(version[1]) !== API_VERSION.major || Number(version[2]) > API_VERSION.minor)
         throw new Error(`it needs plugin API ${manifest.api}, and Volt has ${API_VERSION.major}.${API_VERSION.minor}`);
 
     const textsFile = manifest.texts?.en;
-    const texts = textsFile === undefined ? {} : await fetchJson(pluginFileUrl(textsFile, baseUrl, 'the texts file'), signal);
+    const texts = textsFile === undefined ? {} : await fetchJson(folderFileUrl(textsFile, baseUrl, 'the texts file'), signal);
 
     if (!isTextTable(texts)) throw new Error(`the texts file ${textsFile} must be an object of strings`);
 
-    return { manifest, baseUrl, entryUrl, texts };
+    return { manifest, baseUrl, entryUrl, styleUrls, texts };
 };
 
 const preloadModule = (url: string) => {
@@ -92,19 +92,20 @@ const preloadModule = (url: string) => {
     document.head.appendChild(link);
 };
 
-const timeLimit = (ms: number) => new Promise<'timeout'>((resolve) => setTimeout(() => resolve('timeout'), ms));
+/** Plugin CSS goes into the `volt-plugins` layer, so it wins over Volt CSS and theme CSS wins over it. */
+const addPluginStyles = (pluginId: string, urls: string[]) => {
+    if (!urls.length) return () => {};
 
-const afterNextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+    const style = document.createElement('style');
 
-/** Fails after `ms`. A late result or error of `promise` is then ignored. */
-const withTimeLimit = <T>(promise: Promise<T>, ms: number, message: string) =>
-    new Promise<T>((resolve, reject) => {
-        const timer = setTimeout(() => reject(new Error(message)), ms);
+    style.dataset.voltPlugin = pluginId;
+    style.textContent = urls.map((url) => `@import ${JSON.stringify(url)} layer(volt-plugins);`).join('\n');
+    document.head.appendChild(style);
 
-        promise.then(resolve, reject).finally(() => clearTimeout(timer));
-    });
+    return () => style.remove();
+};
 
-const runPlugin = async ({ manifest, baseUrl, entryUrl, texts }: LoadedPlugin, alone: boolean, freezeCheck: FreezeCheck) => {
+const runPlugin = async ({ manifest, baseUrl, entryUrl, styleUrls, texts }: LoadedPlugin, alone: boolean, freezeCheck: FreezeCheck) => {
     const plugin: PluginInstance = { id: manifest.id, baseUrl, texts, cleanups: [], stopped: false };
     let definition: VoltPlugin | undefined;
 
@@ -127,6 +128,7 @@ const runPlugin = async ({ manifest, baseUrl, entryUrl, texts }: LoadedPlugin, a
     };
 
     freezeCheck.setMark(plugin.id, { entry: manifest.entry, alone });
+    plugin.cleanups.push(addPluginStyles(plugin.id, styleUrls));
 
     try {
         const module = await withTimeLimit(
@@ -157,7 +159,7 @@ const runPlugin = async ({ manifest, baseUrl, entryUrl, texts }: LoadedPlugin, a
 
 /** Loads the plugins named in the config. Nothing in the start of Volt waits for this. */
 export const startPlugins = async (deployBaseUrl: string) => {
-    if (new URLSearchParams(window.location.search).get('safe') === '1') {
+    if (isSafeMode()) {
         console.info('[plugins] safe mode: Volt starts without plugins');
         return;
     }
