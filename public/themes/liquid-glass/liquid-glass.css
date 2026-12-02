@@ -3679,6 +3679,16 @@ input[type='radio']:active {
     transform: scale(0.98);
 }
 
+/* Volt centres the index labels in a box 15 px narrower than the pill. They move into the middle of the pill, and
+   like the Ok label of a notice, 1 px down to its middle line. */
+.volt-help .help-index .help-action--thick > span {
+    translate: 7px 1px;
+}
+
+.volt-help-alert-ok-label {
+    translate: 0 1px;
+}
+
 /* The banner text of the floor plan editor is a white text raster; on the white card it is drawn dark. */
 .volt-floorplan-window .fp-bc-subtitle canvas {
     filter: brightness(0.15);
