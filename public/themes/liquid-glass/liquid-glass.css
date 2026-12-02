@@ -4292,7 +4292,7 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
 .native0-dropmenu {
     border-radius: var(--lg-radius-full);
     background: var(--lg-card) var(--lg-chevron-down) right 9px center / 10px 10px no-repeat;
-    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    box-shadow: inset 0 0 0 1px var(--lg-control-edge);
 }
 
 /* The second header button of a list ran 7 px past the list edge; it ends 3 px before it, like the gap between the buttons. */
@@ -4319,7 +4319,7 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
 
 .native0-frame textarea.native0-input {
     padding: 2px 5px;
-    border-color: var(--lg-hairline-strong);
+    border-color: var(--lg-control-edge);
     border-radius: 8px;
     background: var(--lg-card);
 }
@@ -5965,7 +5965,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     top: -1px;
     height: 26px;
     border-radius: var(--lg-radius-full);
-    background: rgba(28, 34, 52, 0.06);
+    background: var(--lg-tab);
     image-rendering: auto;
 }
 
@@ -5979,7 +5979,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 }
 
 .volt-wired-menu__tab.is-active {
-    box-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), inset 0 0 0 1px var(--lg-hairline);
+    box-shadow: var(--lg-tab-selected-shadow);
 }
 
 /* The title band is a white card with the same ends as the tab row above it. */
@@ -6456,7 +6456,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 .volt-wired--official .volt-wired__input-box::before {
     border-radius: 10px;
     background: var(--lg-card);
-    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    box-shadow: inset 0 0 0 1px var(--lg-control-edge);
 }
 
 .volt-wired--official .volt-wired__input-box.is-invalid::before {
@@ -6576,7 +6576,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 .volt-dimmer__tabs.is-tab-2 ~ .volt-dimmer__tab:nth-of-type(2),
 .volt-dimmer__tabs.is-tab-3 ~ .volt-dimmer__tab:nth-of-type(3) {
     background: var(--lg-card);
-    box-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), inset 0 0 0 1px var(--lg-hairline);
+    box-shadow: var(--lg-tab-selected-shadow);
 }
 
 .volt-dimmer .volt-dimmer__info {
@@ -6862,7 +6862,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     inset: 2px;
     border-radius: var(--lg-radius-full);
     background: var(--lg-card);
-    box-shadow: 0 1px 3px rgba(16, 22, 40, 0.16), inset 0 0 0 1px var(--lg-hairline);
+    box-shadow: var(--lg-tab-selected-shadow);
 }
 
 /* ------------------------------------------------------------------ */
