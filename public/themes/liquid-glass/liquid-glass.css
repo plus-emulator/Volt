@@ -6106,6 +6106,25 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     padding: 6px 7px;
 }
 
+/* The amount on a reward is a white pill with full dark text, so it stays readable on a reward that is not reached. */
+.volt-reward-track .volt-reward-track-prize-amount::before {
+    border: 0;
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    opacity: 1;
+}
+
+.volt-reward-track .volt-reward-track-prize-amount-text {
+    opacity: 1;
+}
+
+/* A reward that is not reached is dimmed once, not twice, so its amount keeps 4.5 to 1. */
+.volt-reward-track .volt-reward-track-prize[data-dimmed='true'] .volt-reward-track-prize-plate {
+    opacity: 1;
+}
+
 /* ------------------------------------------------------------------ */
 /* Cursed dragon adoption: the dark artwork stays; pill buttons        */
 /* ------------------------------------------------------------------ */
