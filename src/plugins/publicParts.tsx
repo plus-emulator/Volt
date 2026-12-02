@@ -258,8 +258,6 @@ const Place: FC<PlaceProps> = ({ name, id, className, style }) => {
     return <PlaceView name={name} standard={false} id={id} className={className} style={style} />;
 };
 
-const AnyInterfacePart = InterfacePart as FC<VoltPartProps>;
-
 /** Only a theme draws Volt parts. In a plugin window, or with an id that is not a part, it draws nothing. */
 const VoltPart = <Id extends PartId>(props: VoltPartProps<Id>) => {
     const { id } = props;
@@ -281,6 +279,9 @@ const VoltPart = <Id extends PartId>(props: VoltPartProps<Id>) => {
     }, [plugin, problem]);
 
     if (problem) return null;
+
+    // The part is read when it draws, never while this file loads.
+    const AnyInterfacePart = InterfacePart as FC<VoltPartProps>;
 
     return <AnyInterfacePart {...props} />;
 };
