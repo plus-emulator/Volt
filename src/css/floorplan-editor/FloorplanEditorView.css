@@ -1,5 +1,8 @@
-.volt-floorplan-window {
+:root {
     --fp-text: #2b2b2b;
+}
+
+.volt-floorplan-window {
     /* two pixel then one pixel step on every corner, the cut of the running client's bordered boxes */
     --fp-stair-corners: polygon(2px 0, calc(100% - 2px) 0, calc(100% - 2px) 1px, calc(100% - 1px) 1px, calc(100% - 1px) 2px, 100% 2px, 100% calc(100% - 2px), calc(100% - 1px) calc(100% - 2px), calc(100% - 1px) calc(100% - 1px), calc(100% - 2px) calc(100% - 1px), calc(100% - 2px) 100%, 2px 100%, 2px calc(100% - 1px), 1px calc(100% - 1px), 1px calc(100% - 2px), 0 calc(100% - 2px), 0 2px, 1px 2px, 1px 1px, 2px 1px);
     /* the outer panels only lose their right corners */

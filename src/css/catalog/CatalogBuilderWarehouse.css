@@ -5,8 +5,8 @@
     --volt-card-frame-3-slice: 33 10 10 10;
     --volt-card-frame-3-width: 33px 10px 10px 10px;
     /* builders_club_topitem_template / builders_club_subitem_template */
-    --catalog-standard-select: #ff8d00;
-    --catalog-standard-select-outer: #ffb53c;
+    --catalog-standard-select: var(--catalog-builder-select);
+    --catalog-standard-select-outer: var(--catalog-builder-select-outer);
     --catalog-standard-etching: #cf7200;
 }
 

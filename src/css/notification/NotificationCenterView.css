@@ -899,10 +899,12 @@
 
 /* The listing names itself on its first line; that line becomes the card header,
    so the body carries no heading of its own. */
-.notification-command-search {
+:root {
     --notification-command-search-bg: #fff;
     --notification-command-search-border: #a8a8a8;
+}
 
+.notification-command-search {
     position: sticky;
     top: 0;
     z-index: 1;

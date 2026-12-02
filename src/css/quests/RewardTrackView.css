@@ -22,9 +22,9 @@
     height: 722px !important;
     min-height: 722px !important;
     max-height: 722px !important;
-    color: #000;
+    color: var(--volt-reward-track-text);
     font-family: HabboAirUbuntu, Ubuntu, sans-serif;
-    --volt-card-text: #000;
+    --volt-card-text: var(--volt-reward-track-text);
 }
 
 /* RewardTrackTheme.resolve(): frame, recolorable borders and the HsvLayerColor shades they derive. */
@@ -1699,9 +1699,9 @@
     height: calc(352px - var(--rt-shrink, 0px)) !important;
     min-height: calc(352px - var(--rt-shrink, 0px)) !important;
     max-height: calc(352px - var(--rt-shrink, 0px)) !important;
-    color: #000;
+    color: var(--volt-reward-track-text);
     font-family: HabboAirUbuntu, Ubuntu, sans-serif;
-    --volt-card-text: #000;
+    --volt-card-text: var(--volt-reward-track-text);
     --volt-card-frame-3: url("../../assets/images/reward-track/air/frame-premium.png");
     --volt-card-frame-3-slice: 33 10 10 10;
     --volt-card-frame-3-width: 33px 10px 10px 10px;
@@ -1987,23 +1987,26 @@
     position: relative;
 }
 
-.volt-reward-track-admin {
-    --rta-bg: #ecece4;
-    --rta-panel: #f7f7f2;
+:root {
+    --volt-reward-track-text: #000000;
+    --rta-bg: var(--habbo-surface-warm);
+    --rta-panel: var(--habbo-panel);
     --rta-panel-top: #fffdf5;
     --rta-panel-alt: #e9e9df;
     --rta-border: #9d9d96;
     --rta-border-dark: #5f5f59;
     --rta-text: #20201d;
     --rta-muted: #60605a;
-    --rta-blue: #418db0;
-    --rta-blue-dark: #0e3f52;
+    --rta-blue: var(--habbo-blue);
+    --rta-blue-dark: var(--habbo-blue-header);
     --rta-blue-light: #dcecf5;
     --rta-green: #1a7f2c;
     --rta-danger: #b83b32;
     --rta-premium: #6b3fa0;
     --rta-premium-light: #ece1f6;
+}
 
+.volt-reward-track-admin {
     display: flex;
     flex-direction: column;
     gap: 6px;

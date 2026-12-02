@@ -1,23 +1,18 @@
 :root {
-    --volt-card-border: var(--habbo-frame-border, #283f5d);
-    --volt-card-frame: #376275;
+    --volt-card-border: #0f1b22;
     --volt-card-surface: var(--habbo-surface, #dfdfdf);
-    --volt-card-surface-raised: var(--habbo-grid-active, #ececec);
-    --volt-card-header: var(--habbo-blue, #418db0);
-    --volt-card-header-highlight: var(--habbo-blue-highlight, #5ba4c4);
-    --volt-card-header-shadow: var(--habbo-blue-dark, #2e6f8a);
+    --volt-card-header: #347d93;
+    --volt-card-title: #ffffff;
     --volt-card-text: var(--habbo-text, #151515);
-    --volt-card-muted: var(--habbo-text-muted, #666666);
     --volt-card-focus: #ffd95a;
     --volt-card-radius: 6px;
-    --volt-card-shadow: 0 4px 4px rgba(0, 0, 0, 0.349);
 }
 
 .volt-card,
 .volt-card-shell:not(.volt-wired) {
     resize: both;
-    border: 1px solid #0f1b22 !important;
-    border-radius: 6px;
+    border: 1px solid var(--volt-card-border) !important;
+    border-radius: var(--volt-card-radius);
     background: var(--volt-card-surface);
     box-shadow: none;
     filter: drop-shadow(3px 3px 3px rgba(0, 0, 0, 0.3333333333));
@@ -34,10 +29,10 @@
     width: 100%;
     margin: 0;
     padding: 0 34px;
-    background: #347d93;
+    background: var(--volt-card-header);
     border: 0;
-    border-bottom: 1px solid #0f1b22;
-    border-radius: 5px 5px 0 0;
+    border-bottom: 1px solid var(--volt-card-border);
+    border-radius: calc(var(--volt-card-radius) - 1px) calc(var(--volt-card-radius) - 1px) 0 0;
     box-shadow: inset 0 1px rgba(255, 255, 255, 0.28);
 
     &:before {
@@ -58,7 +53,7 @@
         margin: 0 auto;
         max-width: 100%;
         overflow: hidden;
-        color: #fff;
+        color: var(--volt-card-title);
         text-overflow: ellipsis;
         text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.65);
         white-space: nowrap;
@@ -84,7 +79,7 @@
         padding: 0;
         line-height: 1;
         border-radius: 4px;
-        border: 2px solid #921911;
+        border: 2px solid var(--habbo-close);
         box-shadow: 0 0 0 1.6px #ffffff;
         background: repeating-linear-gradient(rgb(245, 80, 65), rgb(245, 80, 65) 50%, rgb(194, 48, 39) 50%, rgb(194, 48, 39) 100%);
         transform: translateY(-50%);

@@ -1,9 +1,12 @@
-.volt-navigator-air {
+:root {
     --navigator-air-orange: #fba800;
     --navigator-air-row: #d6eeff;
     --navigator-air-row-alt: #ffffff;
-    --navigator-air-surface: #eceae0;
+    --navigator-air-surface: var(--habbo-nav-border);
     --navigator-air-name: #0f557b;
+}
+
+.volt-navigator-air {
     position: relative;
     box-sizing: border-box;
     width: 425px;

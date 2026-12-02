@@ -118,15 +118,15 @@
 }
 
 .volt-purse .volt-purse-button.currency--1 .volt-purse-button__amount {
-    color: #d5af22 !important;
+    color: var(--habbo-purse-credit) !important;
 }
 
 .volt-purse .volt-purse-button.currency-0 .volt-purse-button__amount {
-    color: #d787d7 !important;
+    color: var(--habbo-purse-ducket) !important;
 }
 
 .volt-purse .volt-purse-button.currency-5 .volt-purse-button__amount {
-    color: #38caeb !important;
+    color: var(--habbo-purse-diamond) !important;
 }
 
 .volt-purse .volt-purse-button .volt-currency-icon,
@@ -174,7 +174,7 @@
     border: 0;
     border-radius: 0;
     background: transparent;
-    color: #00c1c4;
+    color: var(--habbo-purse-hc-text);
     font-family: HabboAirUbuntu, UbuntuRegular, sans-serif;
     font-size: 12px;
     font-weight: 700;
@@ -272,7 +272,7 @@
     top: 11px;
     width: 1px;
     height: 55px;
-    background: #444444;
+    background: var(--habbo-purse-divider);
 }
 
 /* itemlist_vertical x=174 y=8, container_button 50x19 spacing 2 */

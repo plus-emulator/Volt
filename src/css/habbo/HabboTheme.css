@@ -4,53 +4,26 @@
  */
 :root {
     --habbo-blue: #418db0;
-    --habbo-blue-light: #67a3bf;
-    --habbo-blue-highlight: #5ba4c4;
-    --habbo-blue-dark: #2e6f8a;
     --habbo-blue-header: #0e3f52;
     --habbo-blue-header-border: #376275;
-    --habbo-frame-border: #283f5d;
     --habbo-surface: #dfdfdf;
+    --habbo-frame-surface: #e9e9e1;
     --habbo-surface-warm: #ecece4;
     --habbo-panel: #f7f7f2;
     --habbo-tab: #b6bec5;
-    --habbo-tab-active: #dfdfdf;
-    --habbo-grid: #cdd3d9;
-    --habbo-grid-active: #ececec;
     --habbo-select: #63c5e9;
     --habbo-select-outer: #82d1ed;
     --habbo-close: #921911;
-    --habbo-close-hover: #b9322a;
-    --habbo-toolbar: #555555;
     --habbo-nav-border: #eceae0;
     --habbo-text: #151515;
     --habbo-text-muted: #666666;
     --habbo-success: #00800b;
     --habbo-danger: #a81a12;
-    --habbo-buy-top: #3dcc45;
-    --habbo-buy-mid: #1aa022;
-    --habbo-buy-bottom: #128818;
-    --habbo-buy-border: #0a5a10;
-    --habbo-buy-text: #ffffff;
-    --habbo-frame-side: 10px;
-    --habbo-frame-header-h: 33px;
-    --habbo-frame-bottom: 10px;
-    --habbo-tab-h: 32px;
-    --habbo-tab-cap: 9px;
-    --habbo-header-controls-w: 43px;
-    --habbo-purse-bg: rgba(104, 102, 97, 0.65);
     --habbo-purse-divider: #444444;
-    --habbo-purse-hc-border: rgba(59, 57, 51, 0.8);
     --habbo-purse-credit: #d5af22;
     --habbo-purse-diamond: #38caeb;
     --habbo-purse-ducket: #d787d7;
-    --habbo-purse-help: #217bb5;
-    --habbo-purse-settings: #726b86;
-    --habbo-purse-hc: #3b9333;
-    --habbo-purse-hc-dark: #2d7228;
     --habbo-purse-hc-text: #00c1c4;
-    --habbo-purse-width: 230px;
-    --habbo-purse-height: 77px;
 }
 
 /* AIR default button: Ubuntu gray 9-slice. */

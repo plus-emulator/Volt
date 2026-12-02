@@ -50,8 +50,8 @@ export const Text: FC<TextProps> = (props) => {
             if (variant == 'dark') newClassNames.push('text-[#18181b]');
             if (variant === 'gray') newClassNames.push('text-[#6b7280]');
             if (variant === 'white') newClassNames.push('text-[#ffffff]');
-            if (variant == 'success') newClassNames.push('text-[#00800b]');
-            if (variant == 'danger') newClassNames.push('text-[#a81a12]');
+            if (variant == 'success') newClassNames.push('text-(--habbo-success)');
+            if (variant == 'danger') newClassNames.push('text-(--habbo-danger)');
             if (variant == 'warning') newClassNames.push('text-[#ffc107]');
         }
 
