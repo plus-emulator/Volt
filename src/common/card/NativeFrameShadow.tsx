@@ -98,6 +98,10 @@ const loadFrameImage = (url: string): Promise<HTMLImageElement> => {
 
             image.onload = () => resolve(image);
             image.onerror = () => reject(new Error('frame bitmap failed to load'));
+
+            // A theme image from another address, such as a development server, must allow CORS, or the canvas cannot use it.
+            if (new URL(url, window.location.href).origin !== window.location.origin) image.crossOrigin = 'anonymous';
+
             image.src = url;
         });
 

@@ -50,6 +50,10 @@ export const TintSkinImage = (src: string, color: number, rows: number = -1): Pr
             resolve(canvas.toDataURL('image/png'));
         };
         image.onerror = () => reject(new Error(`could not load ${ src }`));
+
+        // A theme image from another address, such as a development server, must allow CORS, or the canvas cannot read it.
+        if (new URL(src, window.location.href).origin !== window.location.origin) image.crossOrigin = 'anonymous';
+
         image.src = src;
     });
 
