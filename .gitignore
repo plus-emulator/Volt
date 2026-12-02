@@ -61,6 +61,8 @@ CLAUDE.md
 
 # Built by packages/plugin-sdk and examples/plugins
 /packages/plugin-sdk/standins/
+/packages/plugin-sdk/types/
+/packages/plugin-sdk/.types-build/
 /examples/plugins/dist/
 
 # The plugins and themes of a hotel are not part of a Volt release

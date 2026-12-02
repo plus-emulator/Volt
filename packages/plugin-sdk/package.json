@@ -10,8 +10,19 @@
         "./volt": { "types": "./volt.d.ts", "default": "./standins/volt.js" },
         "./vite": "./vite.mjs"
     },
+    "scripts": { "build": "node scripts/build.mjs" },
     "peerDependencies": {
         "@types/react": "^19.3.0",
-        "vite": "^8.3.0"
+        "vite": "^8.3.0",
+        "pixi.js": "8.22.0",
+        "framer-motion": "13.4.0",
+        "@tanstack/react-query": "5.103.1",
+        "zustand": "5.0.15"
+    },
+    "peerDependenciesMeta": {
+        "pixi.js": { "optional": true },
+        "framer-motion": { "optional": true },
+        "@tanstack/react-query": { "optional": true },
+        "zustand": { "optional": true }
     }
 }
