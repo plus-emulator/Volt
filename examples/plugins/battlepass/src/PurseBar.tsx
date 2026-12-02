@@ -7,7 +7,7 @@ export const PurseBar = ({ volt, season: seasonStore, pass }: { volt: VoltPlugin
     const season = seasonStore.use();
     const state = pass.use();
 
-    if (!isCurrentSeason(season, state)) return null;
+    if (!season || !isCurrentSeason(season, state)) return null;
 
     const progress = tierProgress(season, state.xp);
 
