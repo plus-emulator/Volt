@@ -142,6 +142,50 @@ const useRoom = () => {
 };
 
 /**
+ * How a name fits under its picture: `whole` in two lines, `smaller` in three lines of a smaller size, `cut` not even then.
+ * A cut name keeps two lines with an ellipsis and shows in full over the card while the card is hovered, has the keyboard
+ * focus or a finger rests on it.
+ */
+type LabelFit = 'whole' | 'smaller' | 'cut';
+const LABEL_FITS: LabelFit[] = ['whole', 'smaller', 'cut'];
+
+const useLabelFit = (text: string) => {
+    const ref = useRef<HTMLDivElement>(null);
+    const [fit, setFit] = useState<LabelFit>('whole');
+
+    useLayoutEffect(() => {
+        const element = ref.current;
+
+        if (!element) return;
+
+        let isGone = false;
+        const measure = () => {
+            if (isGone) return;
+
+            const found = LABEL_FITS.find((step) => {
+                element.dataset.fit = step;
+
+                return step === 'cut' || element.scrollHeight <= element.clientHeight + 1;
+            }) as LabelFit;
+
+            setFit(found);
+        };
+        const observer = new ResizeObserver(measure);
+
+        measure();
+        observer.observe(element);
+        document.fonts?.ready.then(measure);
+
+        return () => {
+            isGone = true;
+            observer.disconnect();
+        };
+    }, [text]);
+
+    return [ref, fit] as const;
+};
+
+/**
  * A picture of the game data. Without `room` it is drawn 1:1, with `room` at the largest whole factor that fits. The size
  * belongs to one address, so a new address starts fresh.
  */
@@ -207,8 +251,22 @@ export const RewardItem = ({ volt, reward, small, claimed }: { volt: VoltPluginA
         label = isAmount ? amount : '';
     }
 
+    const [labelRef, fit] = useLabelFit(label);
+    const [isHeld, setHeld] = useState(false);
+    const release = () => setHeld(false);
+
     return (
-        <div className="battlepass-reward" data-kind={reward.kind} data-small={small || undefined} title={name}>
+        <div
+            className="battlepass-reward"
+            data-kind={reward.kind}
+            data-small={small || undefined}
+            data-held={isHeld || undefined}
+            title={name}
+            onPointerDown={(event) => setHeld(event.pointerType === 'touch')}
+            onPointerUp={release}
+            onPointerCancel={release}
+            onPointerLeave={release}
+        >
             <div className="battlepass-reward__picture" ref={pictureRef}>
                 <div className="battlepass-reward__art">
                     {picture}
@@ -219,9 +277,14 @@ export const RewardItem = ({ volt, reward, small, claimed }: { volt: VoltPluginA
                     )}
                 </div>
             </div>
-            <div className="battlepass-reward__label" data-amount={isAmount || undefined}>
+            <div className="battlepass-reward__label" data-amount={isAmount || undefined} data-fit={fit} ref={labelRef}>
                 {label}
             </div>
+            {fit === 'cut' && (
+                <div className="battlepass-reward__full" aria-hidden>
+                    {label}
+                </div>
+            )}
         </div>
     );
 };

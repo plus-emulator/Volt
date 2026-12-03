@@ -75,6 +75,7 @@
 
 /* Text with a dark edge of one pixel and a heavier foot, as in a game. Each use names the colour of its edge in --bp-o. */
 .battlepass-reward__label,
+.battlepass-reward__full,
 .battlepass-reward__more > div,
 .battlepass-ticket__text,
 .battlepass-emblem__level {
@@ -102,6 +103,7 @@
 
 /* The type of the amounts, the names and the labels. Without a value of the theme it is the type of the window. */
 .battlepass-reward__label,
+.battlepass-reward__full,
 .battlepass-reward__more,
 .battlepass-ticket__text,
 .battlepass-emblem__level,
@@ -1006,6 +1008,38 @@
     font-size: 16px;
     line-height: 16px;
     font-variant-numeric: tabular-nums;
+}
+
+/* A name that needs more than two lines gets three smaller lines when they hold all of it. The box keeps an even height. */
+.battlepass-reward__label[data-fit="smaller"] {
+    max-height: 40px;
+    font-size: 11px;
+    line-height: 12px;
+    -webkit-line-clamp: 3;
+}
+
+/* A name that does not fit even then shows in full over the picture while its card is hovered, has the keyboard focus or is held. */
+.battlepass-reward__full {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    font-size: 11px;
+    line-height: 12px;
+    overflow-wrap: anywhere;
+}
+
+.battlepass-card:is(:hover, :focus-visible) .battlepass-reward__full,
+.battlepass-reward[data-held] .battlepass-reward__full {
+    display: flex;
+}
+
+.battlepass-card:is(:hover, :focus-visible) .battlepass-reward:has(.battlepass-reward__full) > :not(.battlepass-reward__full),
+.battlepass-reward[data-held]:has(.battlepass-reward__full) > :not(.battlepass-reward__full) {
+    visibility: hidden;
 }
 
 /*
