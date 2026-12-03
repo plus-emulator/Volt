@@ -3537,12 +3537,13 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
 
 /* Purchase confirmation and gift dialogs of the catalog. */
 @layer volt-theme-force {
-    /* 26 px and the 1 px ring outside: 28 px like the other buttons of the catalogue. */
+    /* 28 px like the other plain buttons, on the middle line of the 27 px row. */
     .volt-catalog-purchase-confirm-button.is-cancel,
     .volt-catalog-purchase-confirm-button.is-buy {
-        height: 26px !important;
-        min-height: 26px !important;
-        max-height: 26px !important;
+        top: -1px !important;
+        height: 28px !important;
+        min-height: 28px !important;
+        max-height: 28px !important;
         padding: 0 0 2px !important;
         border-image: none !important;
         border-radius: var(--lg-radius-full) !important;
@@ -8094,12 +8095,25 @@ html:not([data-volt-touch='on']) .volt-wired--official .volt-wired__shell-close 
     }
 }
 
-/* Buttons: white pills in place of the skin. */
+/* Buttons: white pills in place of the skin, with the regular label of the other plain buttons. */
 .volt-wired--official .volt-wired__shell-button {
     border-radius: var(--lg-radius-full);
     background: var(--lg-card);
     box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
     text-shadow: none;
+}
+
+@layer volt-theme-force {
+    .volt-wired--official .volt-wired__actions :is(.volt-wired__shell-button, .volt-wired__shell-button-label) {
+        font-family: var(--lg-font) !important;
+        font-size: 12px !important;
+        font-weight: 500 !important;
+    }
+}
+
+/* With the 12 px label the capitals sit 1 px low in the 22 px pill. */
+.volt-wired--official .volt-wired__actions .volt-wired__shell-button-label {
+    top: -1px;
 }
 
 .volt-wired--official .volt-wired__shell-button :is(.volt-wired__shell-button-skin, .volt-wired__shell-button-etching, .volt-wired__shell-button-curve) {
@@ -8400,13 +8414,18 @@ html:not([data-volt-touch='on']) .volt-wired--official .volt-wired__shell-close 
         box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
     }
 
+    /* Plain white pills of 28 px with a regular label, like the plain buttons of the other windows. */
     .playlist-editor-pane .playlist-bottom .btn {
+        height: 28px !important;
+        padding-block: 0 !important;
         border-color: transparent !important;
         border-image: none !important;
         border-radius: var(--lg-radius-full) !important;
         background: var(--lg-card) border-box !important;
         box-shadow: none !important;
         color: var(--lg-text) !important;
+        font-weight: 500 !important;
+        line-height: 18px !important;
     }
 
     .playlist-editor-pane .playlist-bottom .btn:hover {
@@ -8522,6 +8541,7 @@ html:not([data-volt-touch='on']) .volt-wired--official .volt-wired__shell-close 
         background: var(--lg-card) padding-box !important;
         box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
         color: var(--lg-text) !important;
+        font-weight: 500 !important;
     }
 
     .volt-catalog-window .volt-club-offer-action:hover:not(:disabled) {
@@ -11562,6 +11582,24 @@ html[data-volt-device='phone'] .volt-catalog-window .volt-catalog-preview-contro
 
 html[data-volt-device='phone'] .volt-catalog-window .volt-catalog-preview-controls button.volt-catalog-preview-btn:active:not(:disabled) {
     filter: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Plain buttons and fields across windows: one height, one pressed    */
+/* look                                                                */
+/* ------------------------------------------------------------------ */
+
+/* Wired tools: the 30 px boxes of Volt become the 28 px pills of the other windows, on the same middle line. A pressed
+   button moves 1 px down like the other buttons. */
+@layer volt-theme-force {
+    .volt-wired-menu__button {
+        height: 28px !important;
+        margin-top: 1px !important;
+    }
+}
+
+.volt-wired-menu__button:active:enabled {
+    translate: 0 1px;
 }
 
 /* ------------------------------------------------------------------ */
