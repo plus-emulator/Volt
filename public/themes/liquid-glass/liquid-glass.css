@@ -867,11 +867,11 @@ input[type='radio'],
     image-rendering: auto;
 }
 
-/* A chosen radio button is "on" like a ticked check box, so both use the same green. */
+/* A chosen radio button is a pick among several, so it has the blue of the other selections. Green is for "on". */
 input[type='radio']:checked,
 .form-check-input[type='radio']:checked {
-    border-color: rgba(20, 110, 50, 0.4);
-    background: radial-gradient(circle, #ffffff 0 3px, var(--lg-on) 3.5px);
+    border-color: var(--lg-select-edge);
+    background: radial-gradient(circle, #ffffff 0 3px, var(--lg-select) 3.5px);
 }
 
 input[type='checkbox']:active,
