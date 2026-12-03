@@ -1540,6 +1540,7 @@ html[data-volt-touch='on'] .air-dt-touch-list {
 }
 
 html[data-volt-touch='on'] .air-dt-touch-task {
+    flex: none;
     position: relative;
     width: 100%;
     min-height: 52px;
@@ -1842,6 +1843,7 @@ html[data-volt-touch='on'] .air-quests-touch-list {
 }
 
 html[data-volt-touch='on'] .air-quest-touch-entry {
+    flex: none;
     display: flex;
     flex-direction: column;
     width: 100%;
