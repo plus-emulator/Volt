@@ -1573,11 +1573,6 @@ input[type='radio']:checked,
     filter: var(--cp-picture-cyan);
 }
 
-/* The badge leaderboard is an art window: its gold and beige frame stays, so its text pictures stay dark as drawn. */
-.volt-badge-leaderboard__window :is([data-native-text] > canvas, span > canvas[aria-hidden='true']) {
-    filter: none;
-}
-
 /* Game center: the snow art stays. Two texts below it stand on the dark window, but Volt writes them black inline. */
 @layer volt-theme-force {
     .snowwar-text:is([data-air-name='games.lobby.get.games'], [data-air-name='games.lobby.get.vip']) {
@@ -3513,4 +3508,228 @@ img.volt-group-native__badge {
 .volt-inventory-window.is-trading :is(.volt-inventory-furni-name, .volt-inventory-furni-desc) > [data-native-text] {
     background: var(--cp-void);
     box-shadow: 0 0 0 2px var(--cp-void);
+}
+
+/* ================================================================== */
+/* Round 2 lane a                                                      */
+/* ================================================================== */
+
+/* ------------------------------------------------------------------ */
+/* Badge leaderboard: a neon window; only the badge pictures stay      */
+/* ------------------------------------------------------------------ */
+
+.volt-badge-leaderboard__window {
+    filter: none;
+}
+
+.volt-badge-leaderboard__frame {
+    border: 0;
+    border-image: none;
+    background: var(--cp-void);
+    box-shadow: var(--lg-window-edge), var(--lg-shadow-window);
+}
+
+/* The title is five stacked text pictures (an outline and a white face). The live text of the hidden sizer shows
+   instead, centred on the middle line of the close button. */
+@layer volt-theme-force {
+    .volt-badge-leaderboard__title {
+        left: 0 !important;
+    }
+}
+
+.volt-badge-leaderboard__title {
+    right: 0;
+    top: 8px;
+    height: 20px;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    pointer-events: none;
+}
+
+.volt-badge-leaderboard__title > button {
+    pointer-events: auto;
+}
+
+.volt-badge-leaderboard__title-text > .volt-badge-leaderboard__text {
+    display: none;
+}
+
+.volt-badge-leaderboard__title-sizer {
+    visibility: visible;
+    padding: 0;
+}
+
+@layer volt-theme-force {
+    .volt-badge-leaderboard__title-sizer [data-native-text] {
+        width: auto !important;
+        height: auto !important;
+    }
+
+    .volt-badge-leaderboard__title-sizer [data-native-text] > canvas {
+        display: none !important;
+    }
+
+    .volt-badge-leaderboard__title-sizer [data-native-text] > span {
+        position: static !important;
+        width: auto !important;
+        height: auto !important;
+        overflow: visible !important;
+        clip-path: none !important;
+        color: var(--cp-cyan);
+        font: 700 12px/18px var(--cp-mono);
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        text-shadow: var(--cp-cyan-glow);
+    }
+}
+
+.volt-badge-leaderboard__opener {
+    top: 0;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    background: var(--lg-chevron-down) center / 12px 12px no-repeat;
+}
+
+.volt-badge-leaderboard__opener img {
+    display: none;
+}
+
+.volt-badge-leaderboard__close {
+    left: auto;
+    right: 9px;
+    top: 8px;
+    width: 20px;
+    height: 20px;
+    background: var(--lg-close);
+    box-shadow: inset 0 0 0 1px var(--cp-magenta), 0 0 6px rgba(255, 62, 165, 0.35);
+}
+
+.volt-badge-leaderboard__close span {
+    display: none;
+}
+
+.volt-badge-leaderboard__close::before,
+.volt-badge-leaderboard__close::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 11px;
+    height: 1.5px;
+    margin: auto;
+    background: var(--cp-magenta);
+    rotate: 45deg;
+}
+
+.volt-badge-leaderboard__close::after {
+    rotate: -45deg;
+}
+
+.volt-badge-leaderboard__close:hover {
+    background: var(--lg-close-hover);
+}
+
+.volt-badge-leaderboard__close:active {
+    background: var(--lg-close-pressed);
+}
+
+.volt-badge-leaderboard__close:is(:hover, :active)::before,
+.volt-badge-leaderboard__close:is(:hover, :active)::after {
+    background: var(--cp-void);
+}
+
+/* The open list of the title: the open list of the selects, below the header. */
+.volt-badge-leaderboard__menu {
+    top: 30px;
+    border: 0;
+    border-radius: 0;
+    background: var(--cp-void);
+    box-shadow: inset 0 0 0 1px var(--cp-cyan), 0 0 10px rgba(62, 243, 255, 0.3);
+}
+
+.volt-badge-leaderboard__menu-item:hover {
+    background: var(--lg-select-hover);
+}
+
+.volt-badge-leaderboard__menu-item.is-selected {
+    background: var(--lg-select-soft);
+    box-shadow: inset 2px 0 0 var(--cp-magenta);
+}
+
+/* The texts are laid over the light skins with multiply, which hides light text on dark. */
+@layer volt-theme-force {
+    .volt-badge-leaderboard__text {
+        mix-blend-mode: normal !important;
+    }
+}
+
+/* The info band and the rows are cards; the own row is a chosen row. */
+.volt-badge-leaderboard__info-bg,
+.volt-badge-leaderboard__entry-bg {
+    display: none;
+}
+
+.volt-badge-leaderboard__info,
+.volt-badge-leaderboard__entry {
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-badge-leaderboard__entry.is-own {
+    background: var(--lg-select-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong), inset 2px 0 0 var(--cp-magenta);
+}
+
+.volt-badge-leaderboard__state {
+    color: var(--cp-red);
+}
+
+/* The rank is a square sunken chip with a cyan number. The black copy of the number was its shadow. */
+.volt-badge-leaderboard__rank::before {
+    border: 0;
+    border-image: none;
+    background: var(--lg-card-sunken);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.volt-badge-leaderboard__rank > .volt-badge-leaderboard__text:first-child {
+    display: none;
+}
+
+.volt-badge-leaderboard__rank canvas {
+    filter: var(--cp-picture-cyan);
+}
+
+/* Previous and Next are plain buttons of the theme. */
+.volt-badge-leaderboard__button,
+.volt-badge-leaderboard__button:hover:not(:disabled),
+.volt-badge-leaderboard__button:active:not(:disabled),
+.volt-badge-leaderboard__button:disabled {
+    border: 0;
+    border-image: none;
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.volt-badge-leaderboard__button:hover:not(:disabled) {
+    background: var(--lg-select-hover);
+    box-shadow: inset 0 0 0 1px var(--cp-cyan), 0 0 8px rgba(62, 243, 255, 0.3);
+}
+
+.volt-badge-leaderboard__button:active:not(:disabled) {
+    background: var(--lg-card-sunken);
+}
+
+.volt-badge-leaderboard__button:disabled {
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-badge-leaderboard__button-label {
+    mix-blend-mode: normal;
+}
+
+.volt-badge-leaderboard__button:disabled .volt-badge-leaderboard__button-label > canvas {
+    filter: var(--cp-picture-muted);
 }
