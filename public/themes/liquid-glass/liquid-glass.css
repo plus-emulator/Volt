@@ -5469,6 +5469,10 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
     .volt-help .help-action:disabled::before {
         background: var(--lg-card-soft) !important;
     }
+
+    .volt-help .help-action:focus-visible {
+        border-radius: var(--lg-radius-full) !important;
+    }
 }
 
 .volt-help .help-action::before {
