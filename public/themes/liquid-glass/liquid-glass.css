@@ -7467,6 +7467,11 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     background: var(--lg-card);
 }
 
+/* An empty table keeps the solid white card of the other tables; its faded texts already show that it is empty. */
+.volt-wired-menu__table.is-disabled > .volt-wired-menu__table-border {
+    opacity: 1;
+}
+
 .volt-wired-menu__dropdown {
     border-color: transparent;
     border-image: none;
