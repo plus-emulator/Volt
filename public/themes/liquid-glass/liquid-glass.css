@@ -1750,7 +1750,7 @@ input[type='radio']:active {
     }
 
     /* The ring of a focused field lies inside the chat field, so it stays light over a dark room. */
-    [data-volt-part='chat-field'].swf-chat-input:focus-within {
+    [data-volt-part='chat-field'].swf-chat-input:has(input:focus) {
         box-shadow: inset 0 0 0 1px var(--lg-select-edge), inset 0 0 0 3px rgba(99, 197, 233, 0.3), var(--lg-shadow-bar) !important;
     }
 
@@ -1840,6 +1840,25 @@ html:not([data-volt-touch='on']) [data-volt-part='chat-field'] .swf-chat-input-f
 
 [data-volt-part='chat-field'] .habbicon-chat-trigger::after {
     display: none;
+}
+
+/* The note fills the height of the pill, so the focus ring lies on the edge of the picture, inside the pill. */
+@layer volt-theme-force {
+    [data-volt-part='chat-field'] .habbicon-chat-trigger.habbicon-chat-trigger:focus-visible {
+        outline: 0 !important;
+    }
+}
+
+[data-volt-part='chat-field'] .habbicon-chat-trigger:focus-visible::after {
+    content: '';
+    display: block;
+    position: absolute;
+    inset: 2px auto auto 1px;
+    width: 38px;
+    height: 33px;
+    border-radius: calc(8px * var(--lg-round));
+    background: none;
+    box-shadow: inset 0 0 0 2px var(--lg-focus);
 }
 
 
