@@ -223,7 +223,8 @@
         line-height: 20px !important;
     }
 
-    .volt-inventory-window.volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-title {
+    .volt-inventory-window.volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-title,
+    .volt-card-shell.volt-card-frame-3:is(.volt-native-alert, .volt-native-confirm):not(.volt-help-alert) > .volt-card-header-shell .volt-card-title {
         top: 2px !important;
     }
 
@@ -1282,7 +1283,9 @@ input[type='radio']:active {
     image-rendering: auto;
 }
 
+/* Folded, the menu is one small pill; 1 px lower the arrow is on its middle line. */
 [data-volt-part='menu']:is(.volt-avatar-action-menu--classic, .volt-avatar-action-menu--own).menu-hidden .volt-context-menu-footer::before {
+    top: 5px;
     background: var(--lg-chevron-up) center / 10px 10px no-repeat;
 }
 
