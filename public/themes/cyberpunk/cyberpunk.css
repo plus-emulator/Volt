@@ -458,6 +458,7 @@ input[type='radio']:checked,
 /* ------------------------------------------------------------------ */
 
 /* The avatar of the "me" button sits on the dark disc of Volt. */
+.tb-memenu-bg,
 .tb-memenu-circle {
     filter: none;
 }
@@ -546,6 +547,11 @@ input[type='radio']:checked,
 /* The live title sits on the middle line of the close button, like the titles of the other windows. */
 .volt-catalog-window .volt-catalog-title {
     translate: 0 -5px;
+}
+
+/* Liquid glass darkens the blue labels of child rows for the light glass; here they are a lighter tone of that blue. */
+.volt-catalog-window .volt-catalog-navigation-node.is-child .volt-catalog-navigation-label-normal canvas {
+    filter: brightness(1.45);
 }
 
 /* ------------------------------------------------------------------ */
@@ -3754,4 +3760,129 @@ img.volt-group-native__badge {
 
 .volt-catalog-offer-preview {
     background: var(--lg-card-sunken);
+}
+
+/* ------------------------------------------------------------------ */
+/* Game center: the footer below the snow art                          */
+/* ------------------------------------------------------------------ */
+
+.snowwar-games-left-band {
+    background: var(--lg-select-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+@layer volt-theme-force {
+    .snowwar-games-left-band > .snowwar-text {
+        color: var(--lg-text) !important;
+    }
+}
+
+/* Play now is the main action of the window. */
+.snowwar-play-button,
+.snowwar-play-button:hover,
+.snowwar-play-button:active {
+    border-image: none;
+    background: var(--lg-accent);
+    box-shadow: 0 0 8px rgba(183, 255, 62, 0.3);
+    color: var(--cp-void);
+}
+
+.snowwar-play-button:hover {
+    background: var(--lg-accent-hover);
+}
+
+.snowwar-play-button:active {
+    background: var(--lg-accent-pressed);
+}
+
+.snowwar-play-button:disabled {
+    border-image: none;
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+    color: var(--lg-text-muted);
+}
+
+/* ------------------------------------------------------------------ */
+/* Friends list: icons                                                 */
+/* ------------------------------------------------------------------ */
+
+.habbo-friend-list .hfl-search-form button > i {
+    filter: var(--cp-picture-lift);
+}
+
+/* The invite icon is a white letter with a black outline and a black arrow; inverted, outline and arrow are light. */
+.habbo-friend-list .hfl-footer-button.invite::before {
+    filter: invert(1);
+}
+
+/* ------------------------------------------------------------------ */
+/* Audio settings: the speaker that is not in use                      */
+/* ------------------------------------------------------------------ */
+
+/* Liquid glass darkens it for the light glass; on the void it is faded, so the white mute icon stays readable. */
+.air-settings-volume-row:not(.is-muted) .air-settings-volume-row__speaker--off::before,
+.air-settings-volume-row.is-muted .air-settings-volume-row__speaker--on::before {
+    filter: none;
+    opacity: 0.55;
+}
+
+/* ------------------------------------------------------------------ */
+/* Avatar editor                                                       */
+/* ------------------------------------------------------------------ */
+
+/* Liquid glass darkens the grey "My Wardrobe" picture for the light glass; here it is the muted grey of labels. */
+.volt-avatar-editor-wardrobe-title canvas {
+    filter: var(--cp-picture-muted);
+}
+
+/* ------------------------------------------------------------------ */
+/* Info stand                                                          */
+/* ------------------------------------------------------------------ */
+
+/* The white house icon is drawn dark for the light panel of liquid glass; here it is light like the name. */
+.volt-infostand .volt-infostand__home img {
+    filter: var(--cp-picture-light);
+}
+
+/* ------------------------------------------------------------------ */
+/* User profile                                                        */
+/* ------------------------------------------------------------------ */
+
+/* On the yellow tile of the group list the loading picture keeps its black ink, as in the standard look. */
+.volt-extended-profile-groups__select [style*='AAAAoUlEQVR4AZSSCwqEMAxE697'] {
+    filter: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Inventory badges                                                    */
+/* ------------------------------------------------------------------ */
+
+/* The rarity is a square dark chip with light text, like the tags of the room info, instead of the round grey pill. */
+.volt-inventory-badge-rarity {
+    border-color: transparent;
+    border-image: none;
+    background: var(--lg-card-sunken);
+    outline: 1px solid var(--lg-hairline-strong);
+    outline-offset: -1px;
+    color: var(--lg-text);
+}
+
+/* ------------------------------------------------------------------ */
+/* Navigator: user count                                               */
+/* ------------------------------------------------------------------ */
+
+/* The fill keeps the hue of the room's occupancy (green, yellow, red, grey), shaded dark so the white count reads. */
+.volt-navigator-air__usercount {
+    clip-path: none;
+    box-shadow: inset 0 0 0 40px rgba(4, 4, 10, 0.55);
+}
+
+/* ------------------------------------------------------------------ */
+/* Navigator: resize grip                                              */
+/* ------------------------------------------------------------------ */
+
+/* The square cyan corner mark of the other windows. */
+.volt-navigator-air__resize {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7'%3E%3Cpath d='M6 0v6H0' fill='none' stroke='%233ef3ff' stroke-opacity='0.55' stroke-width='2'/%3E%3C/svg%3E");
+    background-position: right 4px bottom 3px;
 }
