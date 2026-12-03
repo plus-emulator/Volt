@@ -1,4 +1,4 @@
-import type { PluginHandle, PluginMessages } from '../../packages/plugin-sdk';
+import type { FromClient, PluginHandle, PluginMessages, Request, ToClient } from '../../packages/plugin-sdk';
 import { guard, PluginInstance } from './pluginRuntime';
 import { addPluginProblem, countPluginMessage } from './pluginStatus';
 import { sendPluginMessage, setMessageRoute } from './serverLink';
@@ -27,6 +27,28 @@ export const createMessagesApi = (plugin: PluginInstance, record: (undo: () => v
     const { id: pluginId } = plugin;
     const handlers = new Map<string, Set<(body: unknown) => void>>();
     const requests = new Map<number, WaitingRequest>();
+
+    let hasWarnedOfTextNames = false;
+
+    /** The name of a typed message of the expected kind. A plain text name still works for API 1.3, with one warning per start. */
+    const nameOf = (message: unknown, kind: 'toClient' | 'fromClient' | 'request', call: string) => {
+        if (typeof message === 'string') {
+            if (!hasWarnedOfTextNames) {
+                hasWarnedOfTextNames = true;
+                console.warn(
+                    `[plugins] ${pluginId}: ${call} with a text name is deprecated. Use a typed name from src/messages.gen.ts, for example ${call.replace('()', '')}(messages.${kind === 'request' ? 'giveKudos' : 'kudosState'}, ...).`
+                );
+            }
+
+            return message;
+        }
+
+        const typed = message as { kind?: unknown; name?: unknown } | null;
+
+        if (typed?.kind !== kind) throw new TypeError(`${call} needs a message made by ${kind}(), not ${typeof typed?.kind === 'string' ? `${typed.kind}()` : String(message)}`);
+
+        return typed.name;
+    };
 
     const ownName = (name: unknown, call: string) => {
         if (typeof name !== 'string' || !NAME_PATTERN.test(name) || !name.startsWith(`${pluginId}.`))
@@ -89,10 +111,10 @@ export const createMessagesApi = (plugin: PluginInstance, record: (undo: () => v
     }
 
     return {
-        on: <T>(name: string, handler: (body: T) => void): PluginHandle => {
+        on: <T>(message: ToClient<T> | string, handler: (body: T) => void): PluginHandle => {
             if (plugin.messages === undefined) throw new Error(`messages.on(): ${pluginId} has no server part. Add "messages" to its plugin.json.`);
 
-            const ownedName = ownName(name, 'messages.on()');
+            const ownedName = ownName(nameOf(message, 'toClient', 'messages.on()'), 'messages.on()');
 
             if (typeof handler !== 'function') throw new TypeError('messages.on() needs a function');
 
@@ -106,14 +128,14 @@ export const createMessagesApi = (plugin: PluginInstance, record: (undo: () => v
 
             return { remove: record(() => set.delete(guarded)) };
         },
-        send: (name: string, body?: object) => {
-            const message = encode(name, body, 'messages.send()');
+        send: <T>(name: FromClient<T> | string, body?: T) => {
+            const message = encode(nameOf(name, 'fromClient', 'messages.send()'), body, 'messages.send()');
 
             if (!plugin.stopped) send(message.name, 0, message.bytes);
         },
-        request: <T>(name: string, body?: object) =>
-            new Promise<T>((resolve, reject) => {
-                const message = encode(name, body, 'messages.request()');
+        request: <TBody, TAnswer>(name: Request<TBody, TAnswer> | string, body?: TBody) =>
+            new Promise<TAnswer>((resolve, reject) => {
+                const message = encode(nameOf(name, 'request', 'messages.request()'), body, 'messages.request()');
 
                 if (plugin.stopped) return;
 

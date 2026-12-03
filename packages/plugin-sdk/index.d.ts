@@ -1,6 +1,6 @@
 import type { ComponentType, CSSProperties, FC, ReactNode } from 'react';
 
-/** The stable plugin API. Version 1.2. Everything a plugin adds through it is removed when the plugin stops. */
+/** The stable plugin API. Version 1.3. Everything a plugin adds through it is removed when the plugin stops. */
 export interface VoltPluginApi {
     /** The plugin id. Every id the plugin gives starts with it and a dot, every link with it and a slash. */
     readonly id: string;
@@ -153,20 +153,61 @@ export interface PluginTimers {
     after(ms: number, callback: () => void): PluginTimer;
 }
 
+/** A message that the server part sends to the client part. `src/messages.gen.ts` makes one for each, with `toClient`. */
+export interface ToClient<T> {
+    readonly kind: 'toClient';
+    readonly name: string;
+    /** Only for the type check. It has no value. */
+    readonly __body?: T;
+}
+
+/** A message that the client part sends to the server part. `src/messages.gen.ts` makes one for each, with `fromClient`. */
+export interface FromClient<T> {
+    readonly kind: 'fromClient';
+    readonly name: string;
+    /** Only for the type check. It has no value. */
+    readonly __body?: T;
+}
+
+/** A question of the client part and the type of its answer. `src/messages.gen.ts` makes one for each, with `request`. */
+export interface Request<TBody, TAnswer> {
+    readonly kind: 'request';
+    readonly name: string;
+    /** Only for the type check. It has no value. */
+    readonly __body?: TBody;
+    /** Only for the type check. It has no value. */
+    readonly __answer?: TAnswer;
+}
+
+/** Since API 1.3. The build writes these calls into `src/messages.gen.ts` from the `messages.json` of the server part. */
+export declare function toClient<T>(name: string): ToClient<T>;
+/** Since API 1.3. */
+export declare function fromClient<T>(name: string): FromClient<T>;
+/** Since API 1.3. */
+export declare function request<TBody, TAnswer>(name: string): Request<TBody, TAnswer>;
+/** Since API 1.3. Keeps the typed names of one plugin together, as `messages.<name>`. */
+export declare function defineMessages<M extends Record<string, ToClient<any> | FromClient<any> | Request<any, any>>>(messages: M): Readonly<M>;
+
 /**
- * Named JSON messages between the client part and the server part of the plugin. The plugin needs `messages` in `plugin.json`.
- * A name is the plugin id, a dot, then 1 to 64 letters, digits, dots, hyphens or underscores, for example `battlepass.claim`.
+ * Named JSON messages between the client part and the server part of the plugin. The plugin needs a server part with `messages`.
+ * Use the typed names of `src/messages.gen.ts`, so a name and its body cannot disagree: `volt.messages.on(messages.kudosState, ...)`.
  * The server part sends its first data when `activate` is done, so add the handlers in `activate`.
  */
 export interface PluginMessages {
-    /** Calls `handler` with the body of each message with this name from the server part. */
+    /** Calls `handler` with the body of each message of this kind from the server part. */
+    on<T>(message: ToClient<T>, handler: (body: T) => void): PluginHandle;
+    /** @deprecated Since API 1.3. Use a typed name: `on(messages.kudosState, handler)`. */
     on<T = unknown>(name: string, handler: (body: T) => void): PluginHandle;
-    /** Sends a message to the server part. Throws, and sends nothing, when the name is not the plugin's own or the JSON body is over 8 KB. */
+    /** Sends a message to the server part. Throws, and sends nothing, when the JSON body is over 8 KB. */
+    send<T>(message: FromClient<T>, body: T): void;
+    /** @deprecated Since API 1.3. Use a typed name: `send(messages.wave, body)`. */
     send(name: string, body?: object): void;
     /**
-     * Sends a question and gives the body of the answer. Rejects when the name is not the plugin's own, the JSON body is
-     * over 8 KB, or no answer comes in 5 seconds, for example because the server handler failed.
+     * Sends a question and gives the answer. Rejects when the JSON body is over 8 KB, or no answer comes in 5 seconds,
+     * for example because the server handler failed.
      */
+    request<TBody, TAnswer>(message: Request<TBody, TAnswer>, body: TBody): Promise<TAnswer>;
+    /** @deprecated Since API 1.3. Use a typed name: `request(messages.giveKudos, body)`. */
     request<T = unknown>(name: string, body?: object): Promise<T>;
 }
 

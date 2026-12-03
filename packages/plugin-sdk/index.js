@@ -33,3 +33,9 @@ export const WiredCheckField = /* @__PURE__ */ pick('WiredCheckField');
 export const WiredChoiceField = /* @__PURE__ */ pick('WiredChoiceField');
 export const WiredTeamField = /* @__PURE__ */ pick('WiredTeamField');
 export const WiredTextField = /* @__PURE__ */ pick('WiredTextField');
+
+// Typed message names. They are plain values, so a build keeps its own copy.
+export const toClient = name => Object.freeze({ kind: 'toClient', name });
+export const fromClient = name => Object.freeze({ kind: 'fromClient', name });
+export const request = name => Object.freeze({ kind: 'request', name });
+export const defineMessages = messages => Object.freeze({ ...messages });
