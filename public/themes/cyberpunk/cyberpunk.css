@@ -1397,3 +1397,58 @@ img.volt-group-native__badge {
 .volt-card-shell[class~='w-[920px]'] [class~='text-[#000000]'] {
     color: var(--lg-text);
 }
+
+/* ------------------------------------------------------------------ */
+/* Choosers (users and furni)                                          */
+/* ------------------------------------------------------------------ */
+
+/* The rows are pale grey and white stripes, set inline. They are dark stripes; a chosen row is a chosen list row. */
+@layer volt-theme-force {
+    .air-chooser__row {
+        background-color: transparent !important;
+    }
+
+    .air-chooser__row[style*='234, 234, 234'] {
+        background-color: rgba(62, 243, 255, 0.04) !important;
+    }
+}
+
+.air-chooser__row.is-selected {
+    box-shadow: inset 2px 0 0 var(--cp-magenta);
+}
+
+.air-chooser {
+    color: var(--lg-text);
+}
+
+.air-chooser__heading {
+    border-bottom-color: var(--lg-hairline-strong);
+}
+
+.air-chooser__empty,
+.air-chooser__bulk-toggle {
+    color: var(--lg-text-soft);
+}
+
+/* The check boxes of the rows are light pictures; they are the check boxes of the theme. */
+.air-chooser__check {
+    box-sizing: border-box;
+    width: 15px;
+    height: 15px;
+    margin-top: 2px;
+    border: 1px solid var(--lg-control-edge);
+    background: var(--lg-card);
+}
+
+.air-chooser__check.is-checked {
+    border-color: var(--cp-cyan);
+    background: var(--cp-cyan) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.6-5' fill='none' stroke='%2307070f' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E") no-repeat center / 11px 11px;
+    box-shadow: 0 0 6px rgba(62, 243, 255, 0.45);
+}
+
+/* Volt gives the plain Habbo button a near-black label. */
+@layer volt-theme-force {
+    .air-chooser .habbo-btn-secondary {
+        color: var(--lg-text) !important;
+    }
+}
