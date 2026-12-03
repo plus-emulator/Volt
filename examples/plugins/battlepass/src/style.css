@@ -11,13 +11,15 @@
 .battlepass,
 .battlepass-purse {
     --bp-gold: var(--battlepass-gold, #ffb41f);
-    --bp-free: var(--battlepass-free, #2ea4ec);
-    --bp-stage: var(--battlepass-stage, #2f3a96);
+    --bp-free: var(--battlepass-free, #2b9ed8);
+    --bp-stage: var(--battlepass-stage, #2c617a);
     --bp-xp: var(--battlepass-progress, #62d83c);
     --bp-stage-deep: color-mix(in srgb, var(--bp-stage) 68%, #000000);
     --bp-stage-lift: color-mix(in srgb, var(--bp-stage) 78%, #ffffff);
     --bp-groove: var(--battlepass-bar-groove, color-mix(in srgb, var(--bp-stage) 46%, #000000));
-    --bp-ink: var(--battlepass-ink, color-mix(in srgb, var(--bp-stage) 30%, #000000));
+    --bp-ink: var(--battlepass-ink, #151515);
+    /* The edge of bars and tier points: 1 px around the art of the standard look, 2 px around the plates of a theme. */
+    --bp-bar-edge: calc(2px - var(--battlepass-art, 1) * 1px);
     --bp-text: var(--battlepass-text, #ffffff);
     --bp-muted: var(--battlepass-text-muted, color-mix(in srgb, var(--bp-stage) 24%, #ffffff));
     --bp-shine: var(--battlepass-shine, #ffffff);
@@ -37,8 +39,7 @@
     --bp-gap: 8px;
     --bp-card: 136px;
     --bp-footer: 29px;
-    --bp-picture: 80px;
-    --bp-picture-top: 4px;
+    --bp-label-bottom: 3px;
     --bp-small: 40px;
     --bp-small-gap: 7px;
     --bp-line: 32px;
@@ -77,10 +78,7 @@
 .battlepass-reward__more > div,
 .battlepass-ticket__text,
 .battlepass-emblem__level {
-    color: var(--battlepass-card-text, #ffffff);
-    font-weight: 700;
-    text-shadow: var(
-        --battlepass-outline,
+    --bp-outline-art:
         -1px -1px 0 var(--bp-o),
         0 -1px 0 var(--bp-o),
         1px -1px 0 var(--bp-o),
@@ -91,8 +89,15 @@
         1px 1px 0 var(--bp-o),
         -1px 2px 0 var(--bp-o),
         0 2px 0 var(--bp-o),
-        1px 2px 0 var(--bp-o)
-    );
+        1px 2px 0 var(--bp-o);
+    color: var(--battlepass-card-text, #ffffff);
+    font-weight: 700;
+    text-shadow: var(--battlepass-outline, var(--bp-outline-art));
+}
+
+/* The big amounts may glow where the rest of the text does not. */
+.battlepass-reward__label[data-amount] {
+    text-shadow: var(--battlepass-amount-outline, var(--battlepass-outline, var(--bp-outline-art)));
 }
 
 /* The type of the amounts, the names and the labels. Without a value of the theme it is the type of the window. */
@@ -240,8 +245,8 @@
 
 .battlepass-emblem__body {
     fill: var(--bp-track);
-    stroke: var(--bp-o);
-    stroke-width: 2;
+    stroke: var(--bp-ink);
+    stroke-width: 1;
     stroke-linejoin: round;
 }
 
@@ -283,7 +288,7 @@
 
 .battlepass-level__caption,
 .battlepass-xp {
-    --bp-fixed: calc((var(--bp-segments) - 1) * 2px + 4px);
+    --bp-fixed: calc((var(--bp-segments) - 1) * 2px + 2 * var(--bp-bar-edge));
     width: 100%;
     width: calc(round(down, 100% - var(--bp-fixed), calc(var(--bp-segments) * 1px)) + var(--bp-fixed));
 }
@@ -305,7 +310,7 @@
 .battlepass-xp {
     position: relative;
     height: 14px;
-    border: 2px solid var(--bp-ink);
+    border: var(--bp-bar-edge) solid var(--bp-ink);
     border-radius: var(--battlepass-round, 4px);
     background: var(--bp-groove);
     box-shadow: var(--battlepass-bar-glow);
@@ -448,7 +453,6 @@
     --bp-track: var(--bp-lit);
     --bp-track-light: color-mix(in srgb, var(--bp-track) 64%, #ffffff);
     --bp-track-deep: color-mix(in srgb, var(--bp-track) 70%, var(--bp-shade));
-    --bp-track-band: color-mix(in srgb, var(--bp-track) 22%, var(--bp-shade));
     --bp-o: color-mix(in srgb, var(--bp-shade) 55%, #000000);
     color: var(--bp-track);
 }
@@ -483,7 +487,7 @@
 
 .battlepass-label[data-track="Gold"]::before {
     background: radial-gradient(closest-side, color-mix(in srgb, var(--bp-gold) 62%, transparent), color-mix(in srgb, var(--bp-gold) 22%, transparent) 55%, transparent);
-    opacity: calc(0.5 + var(--battlepass-art, 1) / 2);
+    opacity: var(--battlepass-halo, calc(0.5 + var(--battlepass-art, 1) / 2));
 }
 
 .battlepass-label[data-track="Gold"]::after {
@@ -492,13 +496,16 @@
     opacity: var(--battlepass-art, 1);
 }
 
-/* The ticket starts on a whole pixel, also in a label column of odd width. */
+/*
+ * The ticket starts on a whole pixel, also in a label column of odd width. The stage edge left of the column is wider than the
+ * gap right of it, so the ticket and the arrows sit 1 px left of the middle of the column, in the middle of the free space.
+ */
 .battlepass-ticket {
     position: absolute;
     z-index: 1;
     top: calc(50% - 28px);
-    left: calc(50% - 46px);
-    left: round(down, calc(50% - 46px), 1px);
+    left: calc(50% - 47px);
+    left: calc(round(down, 50% - 46px, 1px) - 1px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -523,8 +530,8 @@
 
 .battlepass-ticket__body {
     fill: var(--bp-track);
-    stroke: var(--bp-o);
-    stroke-width: 2;
+    stroke: var(--bp-ink);
+    stroke-width: 1;
 }
 
 .battlepass-ticket__shine {
@@ -554,6 +561,7 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
+    padding-right: 2px;
 }
 
 .battlepass-arrow {
@@ -585,6 +593,14 @@
 .battlepass-arrow:disabled svg {
     color: var(--bp-muted);
     opacity: 0.45;
+}
+
+/*
+ * The caption of a theme button has its letters 1 px right of the middle of the button. In the pass, where the buttons stand
+ * centred in the footer and the header, it moves back.
+ */
+.battlepass [data-volt-part="button"] > span:first-child {
+    translate: -1px 0;
 }
 
 /* A press moves by a whole pixel, so the pixel art stays sharp. */
@@ -649,7 +665,7 @@
     height: var(--bp-card);
     margin: 0;
     padding: 0;
-    border: 1px solid var(--battlepass-card-edge, var(--bp-o));
+    border: 1px solid var(--battlepass-card-edge, var(--bp-ink));
     border-radius: var(--bp-card-radius);
     background: var(--battlepass-card-fill, linear-gradient(180deg, var(--bp-track-light), var(--bp-track) 46%, var(--bp-track-deep)));
     box-shadow: var(--battlepass-shadow);
@@ -660,13 +676,19 @@
     transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-/* A light line inside the edge. */
+/* A light line inside the edge. The standard look draws it on the top and the left only, as a bevel. */
 .battlepass-card::before {
+    --bp-bevel: 40%;
     content: "";
     position: absolute;
     z-index: 2;
     inset: 0;
-    border: 1px solid color-mix(in srgb, var(--bp-shine) 40%, transparent);
+    border: 1px solid;
+    border-color:
+        color-mix(in srgb, var(--bp-shine) var(--bp-bevel), transparent)
+        color-mix(in srgb, var(--bp-shine) calc(var(--bp-bevel) * (1 - var(--battlepass-art, 1))), transparent)
+        color-mix(in srgb, var(--bp-shine) calc(var(--bp-bevel) * (1 - var(--battlepass-art, 1))), transparent)
+        color-mix(in srgb, var(--bp-shine) var(--bp-bevel), transparent);
     border-radius: max(0px, var(--bp-card-radius) - 1px);
     pointer-events: none;
 }
@@ -684,29 +706,39 @@
 /* A card that is not reached yet keeps the colour of its track, with the light off. */
 .battlepass-card[data-state="later"],
 .battlepass-card[data-state="locked"]:not([data-reached]) {
-    --bp-track: color-mix(in srgb, var(--bp-lit) 58%, var(--battlepass-dim, var(--bp-shade)));
+    --bp-track: color-mix(in srgb, var(--bp-lit) var(--battlepass-dim-share, 58%), var(--battlepass-dim, var(--bp-shade)));
     --bp-glow: 0.22;
 }
 
 .battlepass-card[data-state="later"]::before,
 .battlepass-card[data-state="locked"]:not([data-reached])::before {
-    border-color: color-mix(in srgb, var(--bp-shine) 20%, transparent);
+    --bp-bevel: 20%;
 }
 
-/* A claimed card is done: its picture fades back and a large tick sits on it. */
+/* A claimed card is done: its pictures fade back and a large tick sits on each of them. */
 .battlepass-card[data-state="claimed"] {
     --bp-glow: 0.3;
 }
 
-.battlepass-card[data-state="claimed"] .battlepass-reward__picture {
-    opacity: 0.4;
+.battlepass-card[data-state="claimed"] :is(.battlepass-pixel-box, .battlepass-reward__more) {
+    opacity: var(--battlepass-claimed-opacity, 0.4);
 }
 
 .battlepass-card__claimed {
     position: absolute;
     z-index: 1;
-    top: calc(var(--bp-picture-top) + (var(--bp-picture) - 40px) / 2);
+    top: calc(50% - 20px);
     left: calc(50% - 20px);
+}
+
+.battlepass-reward[data-small] .battlepass-card__claimed {
+    top: calc(50% - 14px);
+    left: calc(50% - 14px);
+}
+
+.battlepass-reward[data-small] .battlepass-tick {
+    width: 28px;
+    height: 28px;
 }
 
 .battlepass-tick {
@@ -835,12 +867,6 @@
     justify-content: center;
     gap: 4px;
     min-height: 0;
-    background: radial-gradient(
-        circle at 50% var(--bp-glow-at, calc(var(--bp-picture-top) + var(--bp-picture) / 2)),
-        color-mix(in srgb, var(--battlepass-glow, #ffffff) calc(var(--bp-glow) * 100%), transparent) 0,
-        color-mix(in srgb, var(--battlepass-glow, #ffffff) calc(var(--bp-glow) * 45%), transparent) 26px,
-        transparent 50px
-    );
 }
 
 .battlepass-card__footer {
@@ -850,8 +876,8 @@
     justify-content: center;
     gap: 4px;
     height: var(--bp-footer);
-    border-top: 1px solid var(--battlepass-card-edge, var(--bp-o));
-    background: var(--battlepass-card-band, var(--bp-track-band));
+    border-top: 1px solid var(--battlepass-card-edge, var(--bp-ink));
+    background: var(--battlepass-card-band, color-mix(in srgb, var(--bp-track) 55%, #000000));
     font-size: 11px;
     line-height: 12px;
     font-weight: 700;
@@ -903,44 +929,74 @@
     fill: var(--battlepass-sign-edge, var(--bp-o));
 }
 
-/* Rewards. A picture is as large as a whole factor allows, and its amount or name lies over its foot. */
+/*
+ * Rewards. The amount or name stands under the picture, and the picture takes the room that is left, as large as a whole
+ * factor allows. Label lines are 16 px and the label has an even height, so the room of the picture is even too and a
+ * centred picture starts on a whole pixel.
+ */
 
 .battlepass-reward {
     position: relative;
     display: flex;
     flex: 1 1 0;
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
     min-width: 0;
-    padding-top: var(--bp-picture-top);
+    padding: 1px 0 var(--bp-label-bottom);
 }
 
 .battlepass-reward__picture {
+    position: relative;
     display: flex;
-    flex: none;
+    flex: 1 1 0;
+    align-self: center;
     align-items: center;
     justify-content: center;
-    width: var(--bp-picture);
+    width: 80px;
     max-width: 100%;
-    height: var(--bp-picture);
+    min-height: 0;
     image-rendering: pixelated;
 }
 
-/*
- * The box is larger than its text, so the edge of the letters is not cut. Its lines are high enough that nothing of a third
- * line shows under the second.
- */
-.battlepass-reward__label {
+/* The light behind a picture. */
+.battlepass-reward:not([data-small]) .battlepass-reward__picture::before {
+    content: "";
     position: absolute;
-    right: 0;
-    bottom: 3px;
-    left: 0;
+    top: calc(50% - 50px);
+    left: calc(50% - 50px);
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(
+        closest-side,
+        color-mix(in srgb, var(--battlepass-glow, #ffffff) calc(var(--bp-glow) * 100%), transparent) 0,
+        color-mix(in srgb, var(--battlepass-glow, #ffffff) calc(var(--bp-glow) * 45%), transparent) 52%,
+        transparent
+    );
+    pointer-events: none;
+}
+
+/* The picture and its tick. Its box has an even size, so the tick in its middle starts on a whole pixel. */
+.battlepass-reward__art {
+    position: relative;
+    display: flex;
+    flex: none;
+}
+
+.battlepass img {
+    filter: var(--battlepass-picture-filter);
+}
+
+/* The box is larger than its text, so the edge of the letters is not cut, and it shows two lines at most. */
+.battlepass-reward__label {
+    position: relative;
     display: -webkit-box;
-    max-height: 33px;
-    padding: 2px 4px 1px;
+    flex: none;
+    max-height: 36px;
+    margin-top: 1px;
+    padding: 2px 4px;
     overflow: hidden;
     font-size: 12px;
-    line-height: 15px;
+    line-height: 16px;
     overflow-wrap: anywhere;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
@@ -957,13 +1013,18 @@
  * even size, so every picture starts on a whole pixel, with room to the edge of the card.
  */
 .battlepass-card__rewards[data-count="2"] {
-    --bp-glow-at: 50%;
     display: grid;
     grid-template-columns: var(--bp-small) minmax(0, 1fr);
     grid-auto-rows: var(--bp-small);
     align-content: center;
     gap: var(--bp-small-gap) 4px;
     padding: 0 8px;
+    background: radial-gradient(
+        circle at 50% 50%,
+        color-mix(in srgb, var(--battlepass-glow, #ffffff) calc(var(--bp-glow) * 100%), transparent) 0,
+        color-mix(in srgb, var(--battlepass-glow, #ffffff) calc(var(--bp-glow) * 45%), transparent) 26px,
+        transparent 50px
+    );
 }
 
 .battlepass-reward[data-small] {
@@ -976,18 +1037,14 @@
 }
 
 .battlepass-reward[data-small] .battlepass-reward__label {
-    position: static;
     align-self: center;
-    padding: 2px 1px 1px;
+    margin: 0;
+    padding: 2px 1px;
     font-size: 15px;
     line-height: 16px;
     text-align: center;
     white-space: nowrap;
     -webkit-line-clamp: 1;
-}
-
-.battlepass-card__rewards[data-count="2"] .battlepass-card__claimed {
-    top: round(down, 50% - 20px, 1px);
 }
 
 .battlepass-reward__more {
@@ -997,9 +1054,9 @@
     width: 40px;
     height: 40px;
     padding-bottom: calc(var(--battlepass-art, 1) * 2px);
-    border: 1px solid var(--battlepass-card-edge, var(--bp-o));
+    border: 1px solid var(--battlepass-card-edge, var(--bp-ink));
     border-radius: var(--battlepass-round, 20px);
-    background: var(--battlepass-card-band, var(--bp-track-band));
+    background: var(--battlepass-card-band, color-mix(in srgb, var(--bp-track) 55%, #000000));
     font-size: 16px;
     line-height: 16px;
 }
@@ -1014,7 +1071,7 @@
     align-self: center;
     width: calc(100% - var(--bp-column) / 2);
     height: 14px;
-    border: 2px solid var(--bp-ink);
+    border: var(--bp-bar-edge) solid var(--bp-ink);
     border-radius: var(--battlepass-round, 7px);
     background: var(--bp-groove);
     box-shadow: var(--battlepass-bar-glow);
@@ -1026,8 +1083,8 @@
     position: absolute;
     top: 0;
     bottom: 0;
-    left: -2px;
-    border-right: 2px solid var(--bp-divider);
+    left: calc(0px - var(--bp-bar-edge));
+    border-right: var(--bp-bar-edge) solid var(--bp-divider);
     border-radius: var(--battlepass-round);
     background: var(--bp-xp-fill);
 }
@@ -1047,7 +1104,7 @@
     min-width: 26px;
     height: 26px;
     padding: 0 0 1px;
-    border: 2px solid var(--bp-ink);
+    border: var(--bp-bar-edge) solid var(--bp-ink);
     border-radius: var(--battlepass-round, 13px);
     background: var(--battlepass-chip, var(--bp-stage-lift));
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bp-shine) 18%, transparent);
@@ -1081,10 +1138,7 @@
     .battlepass,
     .battlepass-purse {
         --bp-card: 104px;
-        --bp-footer: 23px;
-        --bp-picture: 60px;
-        --bp-picture-top: 1px;
-        --bp-small: 34px;
+        --bp-small: 32px;
         --bp-small-gap: 3px;
         --bp-edge: 8px;
     }
@@ -1111,6 +1165,25 @@
     .battlepass-level {
         flex: 1 0 100%;
         max-width: none;
+    }
+
+    /*
+     * Volt shows the window as a sheet of the full height here. The cards take the height of the stage, in steps of 2 px, so
+     * their pictures still start on whole pixels.
+     */
+    .battlepass-tracks {
+        container-type: size;
+        min-height: calc(2 * var(--bp-card) + 44px);
+    }
+
+    .battlepass-labels,
+    .battlepass-grid,
+    .battlepass-card {
+        --bp-card: max(136px, round(down, (100cqh - 44px) / 2, 2px));
+    }
+
+    .battlepass-reward:not([data-small]) .battlepass-reward__picture {
+        width: 100%;
     }
 }
 

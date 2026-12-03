@@ -69,6 +69,7 @@ The rewards of the battle pass example, with pictures and names from the game da
 import { type ReactNode, type SyntheticEvent, useLayoutEffect, useRef, useState } from 'react';
 import { BadgeImage } from 'volt-plugin-sdk';
 import type { VoltPluginApi } from 'volt-plugin-sdk';
+import { TickMark } from './Icons';
 import { CURRENCY_TYPES, type Reward } from './pass';
 
 interface Size {
@@ -172,8 +173,11 @@ export const rewardName = (volt: VoltPluginApi, reward: Reward) => {
     return reward.amount > 1 ? volt.text('battlepass.reward.furni', { amount, name }) : name;
 };
 
-/** The picture of a reward, as large as its card allows, and its amount or name. `small` is a reward that shares its card with others. */
-export const RewardItem = ({ volt, reward, small }: { volt: VoltPluginApi; reward: Reward; small?: boolean }) => {
+/**
+ * The picture of a reward, as large as its card allows, and its amount or name. `small` is a reward that shares its card with
+ * others. A claimed reward shows a tick on its picture.
+ */
+export const RewardItem = ({ volt, reward, small, claimed }: { volt: VoltPluginApi; reward: Reward; small?: boolean; claimed?: boolean }) => {
     const [pictureRef, room] = useRoom();
     const currency = CURRENCY_TYPES[reward.kind];
     const amount = reward.amount.toLocaleString();
@@ -206,7 +210,14 @@ export const RewardItem = ({ volt, reward, small }: { volt: VoltPluginApi; rewar
     return (
         <div className="battlepass-reward" data-kind={reward.kind} data-small={small || undefined} title={name}>
             <div className="battlepass-reward__picture" ref={pictureRef}>
-                {picture}
+                <div className="battlepass-reward__art">
+                    {picture}
+                    {claimed && (
+                        <div className="battlepass-card__claimed">
+                            <TickMark />
+                        </div>
+                    )}
+                </div>
             </div>
             <div className="battlepass-reward__label" data-amount={isAmount || undefined}>
                 {label}
@@ -231,28 +242,32 @@ The CSS of the battle pass draws the standard look. A theme paints the pass in i
 
 | Value | What it paints | Standard look |
 | --- | --- | --- |
-| `--battlepass-gold`, `--battlepass-free` | The colours of the two tracks. | Orange, blue |
-| `--battlepass-stage` | The colour of the stage. The standard look takes its other colours from it. | Deep blue |
+| `--battlepass-gold`, `--battlepass-free` | The colours of the two tracks. | Orange, a blue near the AIR teal |
+| `--battlepass-stage` | The colour of the stage. The standard look takes its other colours from it. | A deep shade of the AIR teal blue |
 | `--battlepass-progress` | The colour of the points bar, the tier line and the tick. | Green |
-| `--battlepass-stage-fill` | The background of the stage and of the bar under the purse. | Blue with floor tiles |
-| `--battlepass-header-fill` | The strip of the header. | A darker blue |
-| `--battlepass-ink` | Edges and lines on the stage: the stage edge, the header line, bars, tier points, arrows. | Dark blue |
+| `--battlepass-stage-fill` | The background of the stage and of the bar under the purse. | Teal blue with floor tiles |
+| `--battlepass-header-fill` | The strip of the header. | A darker teal blue |
+| `--battlepass-ink` | Edges and lines: the stage edge, the header line, cards, labels, the emblem, bars, tier points, arrows. | The near black of AIR outlines |
 | `--battlepass-text`, `--battlepass-text-muted` | Text on the stage, and quiet text such as the end of the season. | White, light blue |
 | `--battlepass-shine` | The light inner lines of cards, arrows and tier points. `transparent` turns them off. | White |
 | `--battlepass-focus` | The focus ring of cards, arrows and the purse bar. | White |
 | `--battlepass-font`, `--battlepass-text-case` | The font and the case (`uppercase`) of amounts, names, labels and the tier. | The font of the window |
 | `--battlepass-outline` | The `text-shadow` of that text: an outline, a glow or `none`. | A dark outline |
+| `--battlepass-amount-outline` | The `text-shadow` of the amounts on cards, so they can glow where the other text does not. | `--battlepass-outline` |
 | `--battlepass-radius` | The corners of the stage and the cards. | 6 px or more |
 | `--battlepass-round` | The corners of labels, the emblem, the gold mark, bars, tier points and arrows. `999px` makes pills. | Each part its own |
 | `--battlepass-shadow` | The `box-shadow` of cards, labels, the emblem and the gold mark. | None |
 | `--battlepass-card-fill` | The background of a card. | A gradient of the track colour |
-| `--battlepass-card-edge` | The edge of a card and the line above its footer. | A dark edge |
-| `--battlepass-card-band` | The footer of a card. | A dark band |
+| `--battlepass-card-edge` | The edge of a card and the line above its footer. | Near black, with a light bevel inside on the top and the left |
+| `--battlepass-card-band` | The footer of a card. | A darker shade of the card colour |
 | `--battlepass-card-text` | Text on cards, labels, the emblem and the gold mark. | White |
 | `--battlepass-glow` | The light behind a reward picture and the shine that crosses a ready card. | White |
-| `--battlepass-dim` | The colour that a card that is not reached yet fades to. | A dark tone of the track |
+| `--battlepass-dim`, `--battlepass-dim-share` | The colour that a card that is not reached yet fades to, and how much of the track colour it keeps. | A dark tone of the track, `58%` |
+| `--battlepass-claimed-opacity` | The opacity of the pictures of a claimed card. | `0.4` |
+| `--battlepass-picture-filter` | A `filter` on the reward pictures, for example one that drops see-through edges on a dark fill. Never change the colours of the art with it. | None |
 | `--battlepass-ready`, `--battlepass-ready-ring` | The frame of a card that is ready to claim, and its `box-shadow`. | White frame, a ring |
-| `--battlepass-art` | `1` draws the ticket and the six-sided emblem of the standard look. `0` draws the plates below instead, and makes the light behind the gold label half as strong. | `1` |
+| `--battlepass-art` | `1` draws the ticket and the six-sided emblem of the standard look. `0` draws the plates below instead, gives bars and tier points an edge of 2 px and the cards an inner line on all sides. | `1` |
+| `--battlepass-halo` | The strength of the light behind the gold label, from `0` to `1`. | `1`, and `0.5` with plates |
 | `--battlepass-plate-fill`, `--battlepass-plate-edge` | The fill and the 1 px edge of the plates of the labels, the emblem and the gold mark. | Not drawn |
 | `--battlepass-plate-cut` | Cuts the upper left and the lower right corner of a plate, for an angled shape. | No cut |
 | `--battlepass-bar-fill` | The filled part of the points bar and the tier line, and a tier point that is reached. | Two tones of green |
@@ -260,7 +275,7 @@ The CSS of the battle pass draws the standard look. A theme paints the pass in i
 | `--battlepass-bar-divider` | The lines between the segments of a bar and at the end of the fill. `transparent` makes a smooth bar. | Dark blue |
 | `--battlepass-bar-glow` | The `box-shadow` of the bars and of a tier point that is reached. | None |
 | `--battlepass-chip` | The fill of a tier point that is not reached and of the arrows. | Blue |
-| `--battlepass-tick` | The tick on a claimed card. | Light green |
+| `--battlepass-tick` | The tick on each picture of a claimed card. | Light green |
 | `--battlepass-sign-fill`, `--battlepass-sign-edge` | The fill and the edge of the padlock. A fill of the theme is also the edge of the tick. | Light gold, dark brown |
 
 The themes of Volt show two styles. Liquid glass (`public/themes/liquid-glass/battlepass.css`) has a light stage, soft cards and pill labels. Cyberpunk (`public/themes/cyberpunk/battlepass.css`) has a dark stage with a grid, neon edges, angled labels and mono capitals.

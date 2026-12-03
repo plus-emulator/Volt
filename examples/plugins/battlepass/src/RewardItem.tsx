@@ -1,6 +1,7 @@
 import { type ReactNode, type SyntheticEvent, useLayoutEffect, useRef, useState } from 'react';
 import { BadgeImage } from 'volt-plugin-sdk';
 import type { VoltPluginApi } from 'volt-plugin-sdk';
+import { TickMark } from './Icons';
 import { CURRENCY_TYPES, type Reward } from './pass';
 
 interface Size {
@@ -104,8 +105,11 @@ export const rewardName = (volt: VoltPluginApi, reward: Reward) => {
     return reward.amount > 1 ? volt.text('battlepass.reward.furni', { amount, name }) : name;
 };
 
-/** The picture of a reward, as large as its card allows, and its amount or name. `small` is a reward that shares its card with others. */
-export const RewardItem = ({ volt, reward, small }: { volt: VoltPluginApi; reward: Reward; small?: boolean }) => {
+/**
+ * The picture of a reward, as large as its card allows, and its amount or name. `small` is a reward that shares its card with
+ * others. A claimed reward shows a tick on its picture.
+ */
+export const RewardItem = ({ volt, reward, small, claimed }: { volt: VoltPluginApi; reward: Reward; small?: boolean; claimed?: boolean }) => {
     const [pictureRef, room] = useRoom();
     const currency = CURRENCY_TYPES[reward.kind];
     const amount = reward.amount.toLocaleString();
@@ -138,7 +142,14 @@ export const RewardItem = ({ volt, reward, small }: { volt: VoltPluginApi; rewar
     return (
         <div className="battlepass-reward" data-kind={reward.kind} data-small={small || undefined} title={name}>
             <div className="battlepass-reward__picture" ref={pictureRef}>
-                {picture}
+                <div className="battlepass-reward__art">
+                    {picture}
+                    {claimed && (
+                        <div className="battlepass-card__claimed">
+                            <TickMark />
+                        </div>
+                    )}
+                </div>
             </div>
             <div className="battlepass-reward__label" data-amount={isAmount || undefined}>
                 {label}

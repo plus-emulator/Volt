@@ -1,7 +1,7 @@
 import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Button, LoadingSpinner, Window } from 'volt-plugin-sdk';
 import type { PluginStore, VoltPluginApi } from 'volt-plugin-sdk';
-import { ClockIcon, EmblemShape, PadlockIcon, TicketIcon, TicketShape, TickMark } from './Icons';
+import { ClockIcon, EmblemShape, PadlockIcon, TicketIcon, TicketShape } from './Icons';
 import { cardState, lineFill, type PassState, type Price, type Reward, rewardsOf, type Season, type Tier, tierForSale, tierProgress, timeLeft, type Track } from './pass';
 import { PixelPicture, RewardItem, rewardName } from './RewardItem';
 import { XpBar } from './XpBar';
@@ -77,6 +77,8 @@ const EndsIn = ({ volt, endsAt }: { volt: VoltPluginApi; endsAt: string }) => {
 
 const Header = ({ volt, season, state, isBusy, buyGoldPass, buyLevel }: { volt: VoltPluginApi; season: Season; state: PassState; isBusy: boolean } & Pick<PassWindowProps, 'buyGoldPass' | 'buyLevel'>) => {
     const progress = tierProgress(season, state.xp);
+    // The window has one main action: the gold pass while it is for sale, else a level.
+    const sellsGoldPass = !state.goldPass && season.goldPass.amount > 0;
 
     return (
         <div className="battlepass-header">
@@ -106,7 +108,7 @@ const Header = ({ volt, season, state, isBusy, buyGoldPass, buyLevel }: { volt: 
                 <>
                     <div className="battlepass-divider" />
                     <div className="battlepass-buy">
-                        <Button variant="primary" disabled={isBusy} onClick={buyLevel}>
+                        <Button variant={sellsGoldPass ? 'secondary' : 'primary'} disabled={isBusy} onClick={buyLevel}>
                             {volt.text('battlepass.level_up')}
                         </Button>
                         <PriceTag volt={volt} price={season.level} />
@@ -121,7 +123,7 @@ const Header = ({ volt, season, state, isBusy, buyGoldPass, buyLevel }: { volt: 
                         <div className="battlepass-plate" />
                         <div className="battlepass-gold__text">{volt.text('battlepass.gold.active')}</div>
                     </div>
-                ) : season.goldPass.amount > 0 ? (
+                ) : sellsGoldPass ? (
                     <div className="battlepass-buy">
                         <Button variant="primary" disabled={isBusy} onClick={() => buyGoldPass()}>
                             {volt.text('battlepass.gold.get')}
@@ -211,14 +213,9 @@ const Card = ({ volt, tier, track, state, waiting, claim, buyGoldPass }: { volt:
         >
             <div className="battlepass-card__rewards" data-count={shown.length + (more.length > 0 ? 1 : 0)}>
                 {shown.map((reward, index) => (
-                    <RewardItem key={index} volt={volt} reward={reward} small={rewards.length > 1} />
+                    <RewardItem key={index} volt={volt} reward={reward} small={rewards.length > 1} claimed={cardOf === 'claimed'} />
                 ))}
                 {more.length > 0 && <MoreRewards volt={volt} rewards={more} />}
-                {cardOf === 'claimed' && (
-                    <div className="battlepass-card__claimed">
-                        <TickMark />
-                    </div>
-                )}
             </div>
             <div className="battlepass-card__footer" ref={footerRef}>
                 {cardOf === 'ready' ? (
