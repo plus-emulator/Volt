@@ -829,6 +829,20 @@ img.volt-group-native__badge {
     border-color: var(--cp-cyan);
 }
 
+/* The thread and post action tiles keep their gaps from liquid glass, with square corners. */
+.volt-forum__thread .volt-forum__action {
+    clip-path: inset(7px 2px 8px);
+}
+
+.volt-forum__message-actions > .volt-forum__action {
+    clip-path: inset(2px 1px);
+}
+
+/* The picture a badge shows while it loads is black ink (it stays when a group badge cannot be made); it is drawn light. */
+[style*='AAAAoUlEQVR4AZSSCwqEMAxE697'] {
+    filter: var(--cp-picture-lift);
+}
+
 /* ------------------------------------------------------------------ */
 /* Mod tools sub-windows                                               */
 /* ------------------------------------------------------------------ */
@@ -1338,6 +1352,11 @@ img.volt-group-native__badge {
 
 .playlist-editor-layout .playlist-bottom > div:not(:first-child) {
     color: var(--lg-text-soft);
+}
+
+/* The panes clip their content round; the pause button in the corner shows it. */
+.playlist-editor-layout .playlist-editor-pane {
+    border-radius: 0;
 }
 
 /* Trax machine: the song cards and the empty slot are drawn with inline light fills and dark text. */
