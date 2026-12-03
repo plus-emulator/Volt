@@ -7979,6 +7979,11 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     background-image: none;
 }
 
+/* The radio button is 2 px taller than the picture of the standard look; 1 px higher, its label is in its middle again. */
+.volt-group-native__check.is-radio {
+    translate: 0 -1px;
+}
+
 .volt-group-native__check.is-radio.is-checked {
     border-color: var(--lg-select-edge);
     background: radial-gradient(circle, #ffffff 0 3px, var(--lg-select) 3.5px);
@@ -9289,6 +9294,22 @@ html:not([data-volt-touch='on']) .volt-wired--official .volt-wired__shell-close 
         border-width: 1px !important;
         border-style: solid !important;
     }
+
+    /* Text keeps a gap to the round ends of the field, like the other group fields. */
+    .volt-forum .volt-group-native__field:not(.is-multiline) .volt-group-native__input {
+        padding-right: 10px !important;
+        padding-left: 10px !important;
+    }
+
+    .volt-forum .volt-group-native__field.is-multiline .volt-group-native__input {
+        padding-right: 6px !important;
+        padding-left: 6px !important;
+    }
+}
+
+/* The field draws its edge on the input inside, so the box around it does not cut the focus ring. */
+.volt-forum .volt-group-native__field {
+    overflow: visible;
 }
 
 /* ------------------------------------------------------------------ */
