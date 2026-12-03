@@ -998,3 +998,271 @@ input[type='radio']:checked,
 .swf-chat-input .swf-chat-style-arrow {
     filter: var(--cp-picture-lift);
 }
+
+/* ------------------------------------------------------------------ */
+/* Touch layouts: room HUD                                             */
+/* ------------------------------------------------------------------ */
+
+/* The touch bars keep their transparent touch borders, so their cyan edge is an outer ring, as on the desktop bars. */
+html[data-volt-touch='on'] :is(
+    .volt-room-chip,
+    .volt-room-chip-menu,
+    .volt-room-tools-column,
+    .volt-purse-compact,
+    .volt-touch-extensions-toggle,
+    .volt-modtools-drawer__tab,
+    .volt-touch-toolbar .volt-touch-toolbar__group
+) {
+    box-shadow: 0 0 0 1px rgba(62, 243, 255, 0.7), var(--lg-shadow-bar);
+}
+
+/* The white people icon of the room chip is drawn in the muted text colour, like the count beside it. */
+html[data-volt-touch='on'] .volt-room-chip__users {
+    filter: var(--cp-picture-muted);
+}
+
+html[data-volt-touch='on'] :is(.volt-modtools-drawer__tab, .volt-touch-extensions-toggle)::after {
+    border-color: var(--cp-cyan);
+}
+
+html[data-volt-touch='on'] .volt-room-chip__chevron {
+    border-top-color: var(--cp-cyan);
+}
+
+/* The touch chat bar has the magenta edge of the desktop chat field. */
+html[data-volt-touch='on'] .volt-touch-chat-bar {
+    box-shadow: inset 0 0 0 1px rgba(255, 62, 165, 0.8), 0 0 14px rgba(255, 62, 165, 0.28), 0 10px 24px -8px rgba(0, 0, 0, 0.7);
+}
+
+html[data-volt-touch='on'] .volt-touch-chat-bar:focus-within {
+    box-shadow: inset 0 0 0 1px var(--cp-magenta), 0 0 18px rgba(255, 62, 165, 0.45), 0 10px 24px -8px rgba(0, 0, 0, 0.7);
+}
+
+/* Volt draws the Say and Shout switch as a pill of its own. */
+html[data-volt-touch='on'] .volt-touch-chat-mode {
+    border-radius: 0;
+}
+
+/* Touch close buttons (info sheet, touch friends list): the square magenta close button of the windows. */
+:root {
+    --lg-close-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='m10 10 8 8m0-8-8 8' stroke='%23ff3ea5' stroke-width='1.6' stroke-linecap='square'/%3E%3C/svg%3E");
+}
+
+html[data-volt-touch='on'] :is(.volt-touch-infosheet__close, .volt-friends-touch .vft-close):active {
+    --lg-close-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='m10 10 8 8m0-8-8 8' stroke='%2307070f' stroke-width='1.6' stroke-linecap='square'/%3E%3C/svg%3E");
+}
+
+html[data-volt-touch='on'] .volt-touch-infosheet__close::before,
+html[data-volt-touch='on'] .volt-friends-touch .vft-close::before {
+    box-shadow: inset 0 0 0 1px var(--cp-magenta), 0 0 6px rgba(255, 62, 165, 0.35);
+}
+
+/* Two icons of the info sheets are black: the home icon of Profile (13 x 11) and the arrow of Rotate (11 x 9). They are
+   matched by file name, or by the size in the header of the inlined picture. The white and coloured icons stay. */
+html[data-volt-touch='on'] .volt-touch-black-button :is(
+    img[src*='open_homepage'],
+    img[src^='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAAL'],
+    img[src*='icon_wired_rotate_clockwise'],
+    img[src^='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAJ']
+) {
+    filter: invert(1);
+}
+
+/* The name pill of a friend who enters is a cyan tint instead of Volt's light green, so the white name stays readable. */
+.volt-context-menu.air-name-bubble--friend::before,
+.volt-context-menu.air-name-bubble--friend::after {
+    background: var(--lg-select-soft);
+}
+
+/* Place is the lime main action, so its label is dark. */
+html[data-volt-touch='on'] .volt-touch-placement__place:not(:disabled) {
+    box-shadow: inset 0 0 0 1px var(--lg-accent-edge), 0 0 10px rgba(183, 255, 62, 0.35);
+    color: var(--cp-void);
+}
+
+/* ------------------------------------------------------------------ */
+/* Touch layouts: navigator room cards (phone)                         */
+/* ------------------------------------------------------------------ */
+
+.volt-navigator-air__phone-room {
+    border-color: var(--lg-hairline-strong);
+    border-radius: 0;
+    background: var(--lg-card);
+}
+
+.volt-navigator-air__phone-room:has(.volt-navigator-air__phone-visit:active) {
+    background: var(--lg-card-sunken);
+}
+
+.volt-navigator-air__phone-visit {
+    color: var(--lg-text);
+}
+
+.volt-navigator-air__phone-details small {
+    color: var(--lg-text-muted);
+}
+
+.volt-navigator-air__phone-room .volt-navigator-air__phone-art {
+    border-radius: 0;
+}
+
+.volt-navigator-air__phone-room > .volt-navigator-air__room-info {
+    border-left-color: var(--lg-hairline);
+}
+
+html[data-volt-device='phone'] .volt-navigator-air__category .volt-navigator-air__category-header {
+    border-bottom-color: var(--lg-hairline);
+}
+
+/* ------------------------------------------------------------------ */
+/* Touch layouts: catalogue title on the phone                         */
+/* ------------------------------------------------------------------ */
+
+/* On the phone the page name takes the place of the window title, so it is drawn like a window title: cyan mono
+   capitals. The trail above it is muted. */
+html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-touch-title strong {
+    color: var(--cp-cyan);
+    font: 700 12px/16px var(--cp-mono);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-shadow: var(--cp-cyan-glow);
+}
+
+html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-touch-title .volt-catalog-touch-crumb {
+    color: var(--lg-text-muted);
+    font-family: var(--cp-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* Touch close buttons have a wide transparent border as their touch area; a glow outside it would draw a second,
+   larger square. The glow stays inside the drawn box. */
+@layer volt-theme-force {
+    html[data-volt-touch='on'] [data-volt-part='window-close'] {
+        box-shadow: inset 0 0 0 1px var(--cp-magenta), inset 0 0 6px rgba(255, 62, 165, 0.35) !important;
+    }
+}
+
+/* The product name and text above the buy row of the phone catalogue. */
+.volt-catalog-phone-detail-heading {
+    color: var(--lg-text);
+}
+
+.volt-catalog-phone-detail-heading .volt-catalog-product-details > span {
+    color: var(--lg-text-muted);
+}
+
+/* The touch Buy caption sits on lime, so it is dark. */
+@layer volt-theme-force {
+    html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-standard-buy-button:not(:disabled) .volt-catalog-buy-caption.is-touch {
+        color: var(--cp-void) !important;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Touch layouts: inventory                                            */
+/* ------------------------------------------------------------------ */
+
+html[data-volt-touch='on'] .volt-inventory-touch-button.is-green:not(:disabled) {
+    box-shadow: inset 0 0 0 1px var(--lg-accent-edge), 0 0 10px rgba(183, 255, 62, 0.35);
+    color: var(--cp-void);
+}
+
+/* ------------------------------------------------------------------ */
+/* Touch layouts: friends list                                         */
+/* ------------------------------------------------------------------ */
+
+/* The full-screen friends list draws its own header and tabs; they look like the window title and tabs. */
+html[data-volt-touch='on'] .volt-friends-touch .vft-title {
+    color: var(--cp-cyan);
+    font: 700 12px/48px var(--cp-mono);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-shadow: var(--cp-cyan-glow);
+}
+
+html[data-volt-touch='on'] .volt-friends-touch .vft-tab {
+    background: transparent;
+    box-shadow: none;
+    color: var(--lg-text-muted);
+    font-family: var(--cp-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+html[data-volt-touch='on'] .volt-friends-touch .vft-tab.is-active {
+    background: transparent;
+    box-shadow: inset 0 -2px 0 var(--cp-cyan);
+    color: var(--cp-cyan);
+    text-shadow: var(--cp-cyan-glow);
+}
+
+/* Black pixel arrows and icons are drawn light. */
+html[data-volt-touch='on'] .volt-friends-touch button.vft-section-header::before,
+html[data-volt-touch='on'] .volt-friends-touch .vft-button:is(.home, .remove, .search)::after {
+    filter: var(--cp-picture-lift);
+}
+
+/* ------------------------------------------------------------------ */
+/* Touch layouts: chat history sheet (phone)                           */
+/* ------------------------------------------------------------------ */
+
+.volt-chat-history-sheet-body {
+    background: var(--cp-void);
+}
+
+/* The filters are text tabs: the chosen one cyan with an underline, like every tab of the theme. */
+.volt-chat-history-filters {
+    border-bottom-color: var(--lg-hairline);
+    background: var(--cp-void);
+}
+
+.volt-chat-history-filter,
+.volt-chat-history-filter.is-selected {
+    border-image: none;
+    color: var(--lg-text-muted);
+    font-family: var(--cp-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.volt-chat-history-filter.is-selected {
+    box-shadow: inset 0 -2px 0 var(--cp-cyan);
+    color: var(--cp-cyan);
+    text-shadow: var(--cp-cyan-glow);
+}
+
+.volt-chat-history-section {
+    border-bottom-color: var(--lg-hairline);
+    background: var(--lg-card);
+    color: var(--lg-text);
+}
+
+.volt-chat-history-line {
+    border-bottom-color: var(--lg-hairline);
+    background: var(--cp-void);
+}
+
+.volt-chat-history-line.is-whisper {
+    background: var(--lg-select-hover);
+}
+
+.volt-chat-history-line.is-copied {
+    background: var(--lg-select-soft);
+}
+
+.volt-chat-history-line-text {
+    color: var(--lg-text);
+}
+
+:is(.volt-chat-history-section-time, .volt-chat-history-line-time, .volt-chat-history-empty) {
+    color: var(--lg-text-muted);
+}
+
+.volt-chat-history-line-copied {
+    border-radius: 0;
+    background: var(--lg-select-soft);
+    box-shadow: inset 0 0 0 1px var(--cp-cyan);
+    color: var(--cp-cyan);
+}
