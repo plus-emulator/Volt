@@ -3,5 +3,12 @@
     "tour.hello": "Hello %name%!",
     "tour.wave": "Wave",
     "tour.settings": "Tour settings",
-    "tour.tool": "Tour tool"
+    "tour.tool": "Tour tool",
+    "tour.profile": "Tour profile",
+    "tour.copy": "Copy name",
+    "tour.gift": "Send a gift",
+    "tour.price": "Market price",
+    "tour.report": "Report",
+    "tour.rate": "Rate this room",
+    "tour.level": "%name% is on the tour."
 }

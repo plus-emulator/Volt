@@ -1,6 +1,6 @@
 # Extension points
 
-The `volt` object that `activate` gets is the stable API, version 1.2. This page shows each of its parts with a sample. All samples are from the sample plugin `docs/plugins/samples/tour`.
+The `volt` object that `activate` gets is the stable API, version 1.3. This page shows each of its parts with a sample. All samples are from the sample plugin `docs/plugins/samples/tour`.
 
 Rules for all parts:
 
@@ -65,6 +65,21 @@ if (await volt.dialogs.confirm({ title: 'Tour', message: 'Do you want a name?' }
 
 `register` handles a link of the plugin and every longer link below it. `open` opens any link of Volt or of another plugin. Texts, buttons and other plugins can open a window of the plugin this way.
 
+Links of Volt that plugins and themes use most:
+
+| Link | Opens |
+|---|---|
+| `navigator/toggle`, `navigator/goto/home` | the navigator, or the home room |
+| `catalog/open`, `catalog/open/hc_membership` | the catalog, or one of its pages by name |
+| `inventory/toggle`, `inventory/open/furni`, `inventory/show/badges` | the inventory, or one of its tabs |
+| `friends/toggle` | the friend list |
+| `avatar-editor/show` | the avatar editor |
+| `achievements/show`, `quests/show`, `dailytasks/open` | achievements, quests and daily tasks |
+| `user-settings/toggle` | the settings |
+| `habboUI/open/hccenter`, `habboUI/open/vault` | the Habbo Club center and the vault |
+| `help/show` | the help window |
+| `camera/toggle`, `games/toggle` | the camera and the game center |
+
 <!-- sample: docs/plugins/samples/tour/src/index.tsx#links -->
 ```tsx
 volt.links.register('tour/open', () => volt.windows.open('tour.main'));
@@ -73,7 +88,13 @@ volt.links.open('navigator/toggle');
 
 ## Texts, files and CSS: `volt.text`, `volt.asset` and `volt.styles`
 
-`volt.text` gives a text of the plugin or of the hotel. `%name%` in the text is replaced by `name`. `volt.asset` gives the address of a file in the plugin folder. `volt.styles` adds CSS. Plugin CSS goes into the layer `volt-plugins`: it wins over the CSS of Volt, and theme CSS wins over it.
+`volt.text` gives a text of the plugin or of the hotel. `%name%` in the text is replaced by `name`. `volt.asset` gives the address of a file in the plugin folder. `volt.styles` adds CSS.
+
+Where plugin CSS stands:
+
+- Plugin CSS goes into the layer `volt-plugins`. It wins over the CSS of Volt, and theme CSS wins over it. With `!important` the order turns around: a Volt rule with `!important` wins over a plugin rule with `!important`. A `style` attribute wins over every rule without `!important`.
+- Use one way: import a CSS file in `src/index.tsx`, such as `import './style.css'`. The build adds it to `plugin.json`. Use `volt.styles.add` only for CSS that the plugin makes while it runs, and `volt.styles.load` only for a CSS file that the plugin loads later.
+- Take colours from theme values, so the plugin follows every theme. Declare your own values in `values` of `plugin.json`; see [Interface parts](interface-parts.md#theme-values).
 
 <!-- sample: docs/plugins/samples/tour/src/index.tsx#texts -->
 ```tsx
@@ -108,7 +129,19 @@ volt.timers.after(5_000, () => timer.cancel());
 
 ## Menus: `volt.menus`
 
-Entries in the menu of another player (`user`), of the own avatar (`own-avatar`), of a pet (`pet`), of a bot (`bot`), in the panel of a furni (`furni`) and in the "me" menu (`me`). `isVisible` decides for each target. Volt closes the menu after the click.
+Entries in the menus of Volt. `menu` names the menu, and `onClick` and `isVisible` get its target. `isVisible` decides for each target. Volt closes the menu after the click.
+
+| Menu | Where | Target |
+|---|---|---|
+| `user`, `own-avatar`, `pet`, `bot` | the menu over a figure in the room. `user` is another player. | `AvatarTarget`, `PetTarget`, `BotTarget` |
+| `user-infostand`, `own-avatar-infostand`, `pet-infostand`, `bot-infostand`, `furni-infostand` | buttons of the info stand, the panel in the lower right corner. On a phone, the user buttons are in the info sheet. | the same target as the menu, `FurniTarget` for furni |
+| `me` | the menu of the "me" button. It shows `icon`. | `MeTarget` |
+| `inventory-furni` | buttons of the furni that is picked in the inventory, and its long-press menu on a phone | `InventoryFurniTarget` |
+| `friend` | a right click on a friend in the friend list, or a long press on a phone | `FriendTarget` |
+| `chat-name` | a right click on a line of the chat history, or a tap on the name on a phone | `ChatNameTarget` |
+| `navigator-room` | a right click on a room in the navigator, or a long press on a phone | `NavigatorRoomTarget` |
+
+The menu `furni` is the old name of `furni-infostand`. Volt still takes it, with a warning.
 
 <!-- sample: docs/plugins/samples/tour/src/index.tsx#menus -->
 ```tsx
@@ -119,6 +152,29 @@ volt.menus.add({
     isVisible: (user) => user.userId > 0,
     onClick: (user) => volt.notifications.bubble({ message: `You wave at ${user.name}.` })
 });
+```
+
+Buttons in the info stands:
+
+<!-- sample: docs/plugins/samples/tour/src/index.tsx#menus-infostand -->
+```tsx
+volt.menus.add({
+    id: 'tour.profile',
+    menu: 'user-infostand',
+    label: 'tour.profile',
+    onClick: (user) => volt.links.open(`tour/profile/${user.userId}`)
+});
+volt.menus.add({ id: 'tour.copy', menu: 'furni-infostand', label: 'tour.copy', onClick: (furni) => navigator.clipboard.writeText(furni.name) });
+```
+
+Entries for friends, inventory furni, chat names and rooms:
+
+<!-- sample: docs/plugins/samples/tour/src/index.tsx#menus-lists -->
+```tsx
+volt.menus.add({ id: 'tour.gift', menu: 'friend', label: 'tour.gift', isVisible: (friend) => friend.isOnline, onClick: (friend) => volt.links.open(`tour/gift/${friend.userId}`) });
+volt.menus.add({ id: 'tour.price', menu: 'inventory-furni', label: 'tour.price', onClick: (furni) => volt.links.open(`tour/price/${furni.typeId}`) });
+volt.menus.add({ id: 'tour.report', menu: 'chat-name', label: 'tour.report', isVisible: (sender) => sender.userId > 0, onClick: (sender) => volt.links.open(`tour/report/${sender.userId}`) });
+volt.menus.add({ id: 'tour.rate', menu: 'navigator-room', label: 'tour.rate', onClick: (room) => volt.links.open(`tour/rate/${room.roomId}`) });
 ```
 
 ## Room tools: `volt.roomTools`
@@ -132,7 +188,7 @@ volt.roomTools.add({ id: 'tour.tool', icon: volt.asset('img/icon.png'), label: '
 
 ## Chat commands: `volt.chat`
 
-A command is `:`, the plugin id, a hyphen and a word, such as `:tour-roll`. Commands of Volt and of the emulator have no hyphen, so a plugin never takes one over. The text does not go to the room.
+A command is `:`, the plugin id, a hyphen and a word, such as `:tour-roll`. Commands of Volt and of the emulator have no hyphen, so a plugin never takes one over. The text does not go to the room. The handler gets `args`, the words after the command, and `text`, the whole line with the command, such as `:tour-roll 20`.
 
 <!-- sample: docs/plugins/samples/tour/src/index.tsx#chat -->
 ```tsx
@@ -162,7 +218,7 @@ volt.settings.addTab({
 
 ## Screen parts: `volt.screen`
 
-Small parts at fixed places: under the purse (`purse`), in the room view (`room`) and on the hotel view (`hotel-view`). An error while a part draws removes only that part.
+Small parts at fixed places: under the purse (`purse`), in the room view (`room`), on the hotel view (`hotel-view`), and at the bottom of each info stand (`user-infostand`, `own-avatar-infostand`, `pet-infostand`, `bot-infostand`, `furni-infostand`). A part in an info stand gets `target`, who or what the info stand shows. An error while a part draws removes only that part.
 
 <!-- sample: docs/plugins/samples/tour/src/index.tsx#screen -->
 ```tsx
@@ -174,6 +230,17 @@ volt.screen.add({
 
         return <Text small>{`Credits: ${credits}`}</Text>;
     }
+});
+```
+
+A level or a clan tag in the info stand of a player:
+
+<!-- sample: docs/plugins/samples/tour/src/index.tsx#screen-infostand -->
+```tsx
+volt.screen.add({
+    id: 'tour.level',
+    place: 'user-infostand',
+    component: ({ target }) => <div className="tour-level">{volt.text('tour.level', { name: target.name })}</div>
 });
 ```
 
@@ -242,7 +309,7 @@ volt.events.on('chat.received', (chat) => {
 
 ## Hooks: `volt.hooks`
 
-Before something happens: `chat.send`, `link.open`, `menu.open` and `notification.show`. A hook gives nothing to go on, `false` to cancel, or the value with changes. A hook that answers with a promise has 500 ms. After that the action goes on and the hook counts as an error. A plugin can take over a window of Volt this way: it cancels the link and opens its own window. Links that start with `volt/` skip hooks.
+Before something happens: `chat.send`, `link.open`, `menu.open` and `notification.show`. `menu.open` runs before a menu over a figure or the furni info stand opens. A hook gives nothing to go on, `false` to cancel, or the value with changes. A hook that cancels gives the player no reason; show one with `volt.notifications.bubble` when the player should know. A hook that answers with a promise has 500 ms. After that the action goes on and the hook counts as an error. A plugin can take over a window of Volt this way: it cancels the link and opens its own window. Links that start with `volt/` skip hooks.
 
 <!-- sample: docs/plugins/samples/tour/src/index.tsx#hooks -->
 ```tsx
@@ -266,7 +333,7 @@ volt.wired.registerEditor('tour.points', ({ values, change }) => (
 
 ## Messages: `volt.messages`
 
-A plugin with a server part sends and gets named messages. See [Messages with a server part](messages.md).
+A plugin with a server part sends and gets typed messages: `volt.messages.on(messages.state, handler)`. The build writes the typed names into `src/messages.gen.ts` from the server part. See [Messages with a server part](messages.md).
 
 ## Id and version: `volt.id` and `volt.version`
 

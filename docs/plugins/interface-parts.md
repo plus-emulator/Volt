@@ -8,7 +8,7 @@ Every text you give to a part is plain text, never HTML. A part catches the erro
 
 | Part | Props | What it draws |
 |---|---|---|
-| `Window` | `title`, `width?`, `height?` | The frame of a Volt window with a title and a close button. Use it as the outer part of every window. |
+| `Window` | `title`, `width?`, `height?` | The frame of a Volt window with a title and a close button. Use it as the outer part of every window. Inside it, Volt gives `span`, `p`, `label` and `button` the text colour and font of the window, so put text with its own colour in a `div`. Theme CSS selects the window with `[data-volt-window="<window id>"]`. |
 | `Flex` | `column?`, `gap?` (0 to 3), `center?`, `wrap?` | A row, or a column. |
 | `Column` | `gap?`, `center?`, `wrap?` | A column. |
 | `Grid` | `columns?`, `gap?` | A grid with columns of equal width. |
@@ -137,6 +137,40 @@ export const RewardItem = ({ volt, reward, small }: { volt: VoltPluginApi; rewar
 
 ## Your own CSS
 
-The CSS of a plugin sits in a layer under the CSS of Volt, so a rule of Volt wins over a rule of the plugin, whatever the selector. Inside a window, Volt gives `span`, `p`, `label` and `button` the text colour and the font of the window. Put text that needs its own colour or size in a `div`. Draw pixel pictures of the game data 1:1, at their own size, in a box of even width and height, so that a centred picture starts on a whole pixel and stays sharp in every theme.
+The CSS of a plugin sits in the layer `volt-plugins`, above the CSS of Volt. So a plugin rule wins over a Volt rule, whatever the selector, and theme CSS wins over the plugin rule. Only a Volt rule with `!important` wins over a plugin rule with `!important`. Inside a window, Volt gives `span`, `p`, `label` and `button` the text colour and the font of the window. Put text that needs its own colour or size in a `div`. Draw pixel pictures of the game data 1:1, at their own size, in a box of even width and height, so that a centred picture starts on a whole pixel and stays sharp in every theme.
 
-Take colours from the values of the theme (see [The contract](contract.md)), so the window changes with the theme. The battle pass uses `--habbo-panel` for its cards, `--volt-card-text` and `--habbo-text-muted` for text, `--catalog-standard-border` for edges and `--habbo-select` for the selection. It has two colours of its own, with a fallback, so a theme can set them: `var(--battlepass-gold, #e0a100)` and `var(--battlepass-free, var(--habbo-blue))`.
+Take colours from the values of the theme (see [The contract](contract.md)), so the window changes with the theme. The battle pass uses `--habbo-panel` for its cards, `--volt-card-text` and `--habbo-text-muted` for text, `--catalog-standard-border` for edges and `--habbo-select` for the selection. `volt-plugin check` warns about a colour written in plugin CSS.
+
+## Theme values
+
+A colour of the plugin's own goes into `values` of `plugin.json`, with a standard value and a sentence on where it shows. The standard value can read a value of the contract, so the plugin follows every theme. Volt sets it on the page root under the plugin CSS, and the staff status window lists it:
+
+<!-- sample: docs/plugins/samples/kudos/plugin.json -->
+```json
+{
+    "id": "kudos",
+    "name": "Kudos",
+    "version": "1.0.0",
+    "authors": ["Your name"],
+    "api": "1.3",
+    "texts": { "en": "texts/en.json" },
+    "values": {
+        "--kudos-count": {
+            "default": "var(--habbo-select)",
+            "description": "The number of kudos the player received."
+        }
+    }
+}
+```
+
+The CSS of the plugin reads it like any other value:
+
+<!-- sample: docs/plugins/samples/kudos/src/style.css -->
+```css
+.kudos-count {
+    color: var(--kudos-count);
+    font-weight: 700;
+}
+```
+
+A theme sets the same name in `values` of its `theme.json`, such as `"--kudos-count": "#ff8800"`, and wins over the standard value. The name always starts with `--`, the plugin id and a hyphen.

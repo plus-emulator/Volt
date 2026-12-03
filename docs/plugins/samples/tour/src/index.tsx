@@ -85,6 +85,23 @@ const menusAndTools = (volt: VoltPluginApi) => {
     });
     // #endregion menus
 
+    // #region menus-infostand
+    volt.menus.add({
+        id: 'tour.profile',
+        menu: 'user-infostand',
+        label: 'tour.profile',
+        onClick: (user) => volt.links.open(`tour/profile/${user.userId}`)
+    });
+    volt.menus.add({ id: 'tour.copy', menu: 'furni-infostand', label: 'tour.copy', onClick: (furni) => navigator.clipboard.writeText(furni.name) });
+    // #endregion menus-infostand
+
+    // #region menus-lists
+    volt.menus.add({ id: 'tour.gift', menu: 'friend', label: 'tour.gift', isVisible: (friend) => friend.isOnline, onClick: (friend) => volt.links.open(`tour/gift/${friend.userId}`) });
+    volt.menus.add({ id: 'tour.price', menu: 'inventory-furni', label: 'tour.price', onClick: (furni) => volt.links.open(`tour/price/${furni.typeId}`) });
+    volt.menus.add({ id: 'tour.report', menu: 'chat-name', label: 'tour.report', isVisible: (sender) => sender.userId > 0, onClick: (sender) => volt.links.open(`tour/report/${sender.userId}`) });
+    volt.menus.add({ id: 'tour.rate', menu: 'navigator-room', label: 'tour.rate', onClick: (room) => volt.links.open(`tour/rate/${room.roomId}`) });
+    // #endregion menus-lists
+
     // #region room-tools
     volt.roomTools.add({ id: 'tour.tool', icon: volt.asset('img/icon.png'), label: 'tour.tool', onClick: () => volt.windows.open('tour.main') });
     // #endregion room-tools
@@ -122,6 +139,14 @@ const settingsAndScreen = (volt: VoltPluginApi) => {
         }
     });
     // #endregion screen
+
+    // #region screen-infostand
+    volt.screen.add({
+        id: 'tour.level',
+        place: 'user-infostand',
+        component: ({ target }) => <div className="tour-level">{volt.text('tour.level', { name: target.name })}</div>
+    });
+    // #endregion screen-infostand
 };
 
 const notificationsAndSounds = (volt: VoltPluginApi) => {
