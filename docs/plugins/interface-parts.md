@@ -66,26 +66,96 @@ The rewards of the battle pass example, with pictures and names from the game da
 
 <!-- sample: examples/plugins/battlepass/src/RewardItem.tsx -->
 ```tsx
-import { type SyntheticEvent, useState } from 'react';
+import { type ReactNode, type SyntheticEvent, useLayoutEffect, useRef, useState } from 'react';
 import { BadgeImage } from 'volt-plugin-sdk';
 import type { VoltPluginApi } from 'volt-plugin-sdk';
 import { CURRENCY_TYPES, type Reward } from './pass';
 
-/** A box of even width and height, so a centred picture starts on a whole pixel and stays sharp. */
+interface Size {
+    width: number;
+    height: number;
+}
+
 const even = (size: number) => size + (size % 2);
 
-/** A picture of the game data, drawn 1:1 in a box of even size. The size belongs to one address, so a new address starts fresh. */
-export const PixelPicture = ({ src }: { src: string }) => {
-    const [loaded, setLoaded] = useState<{ src: string; width: number; height: number } | null>(null);
+/**
+ * A box of even width and height around a picture, so a centred picture starts on a whole pixel and stays sharp. A picture
+ * knows its size only after it is loaded, so the box follows it.
+ */
+const EvenBox = ({ children }: { children: ReactNode }) => {
+    const box = useRef<HTMLDivElement>(null);
+
+    useLayoutEffect(() => {
+        const element = box.current;
+        const picture = element?.firstElementChild;
+
+        if (!element || !(picture instanceof HTMLElement)) return;
+
+        const fit = () => {
+            element.style.width = `${even(picture.offsetWidth)}px`;
+            element.style.height = `${even(picture.offsetHeight)}px`;
+        };
+        const observer = new ResizeObserver(fit);
+
+        fit();
+        observer.observe(picture);
+
+        return () => observer.disconnect();
+    }, []);
+
+    return (
+        <div className="battlepass-pixel-box" ref={box}>
+            {children}
+        </div>
+    );
+};
+
+/** The largest size of a badge of the hotel. */
+const BADGE = 40;
+const LARGEST_FACTOR = 3;
+
+/** How many times a pixel picture fits into the room. Pixel art stays sharp only at a whole factor. */
+const wholeFactor = (picture: Size, room: Size | null) =>
+    room ? Math.max(1, Math.min(LARGEST_FACTOR, Math.floor(room.width / picture.width), Math.floor(room.height / picture.height))) : 1;
+
+/** The inner size of an element. It follows the element, so a card of another size gets a picture of another size. */
+const useRoom = () => {
+    const ref = useRef<HTMLDivElement>(null);
+    const [room, setRoom] = useState<Size | null>(null);
+
+    useLayoutEffect(() => {
+        const element = ref.current;
+
+        if (!element) return;
+
+        const measure = () => setRoom((before) => (before?.width === element.clientWidth && before.height === element.clientHeight ? before : { width: element.clientWidth, height: element.clientHeight }));
+        const observer = new ResizeObserver(measure);
+
+        measure();
+        observer.observe(element);
+
+        return () => observer.disconnect();
+    }, []);
+
+    return [ref, room] as const;
+};
+
+/**
+ * A picture of the game data. Without `room` it is drawn 1:1, with `room` at the largest whole factor that fits. The size
+ * belongs to one address, so a new address starts fresh.
+ */
+export const PixelPicture = ({ src, room = null }: { src: string; room?: Size | null }) => {
+    const [loaded, setLoaded] = useState<({ src: string } & Size) | null>(null);
     const size = loaded?.src === src ? loaded : null;
+    const factor = size ? wholeFactor(size, room) : 1;
     const onLoad = (event: SyntheticEvent<HTMLImageElement>) => setLoaded({ src, width: event.currentTarget.naturalWidth, height: event.currentTarget.naturalHeight });
 
     if (!src) return null;
 
     return (
-        <div className="battlepass-pixel-box" style={size ? { width: even(size.width), height: even(size.height) } : undefined}>
-            <img src={src} alt="" draggable={false} onLoad={onLoad} />
-        </div>
+        <EvenBox>
+            <img src={src} alt="" draggable={false} onLoad={onLoad} style={size ? { width: size.width * factor, height: size.height * factor } : { visibility: 'hidden' }} />
+        </EvenBox>
     );
 };
 
@@ -102,34 +172,45 @@ export const rewardName = (volt: VoltPluginApi, reward: Reward) => {
     return reward.amount > 1 ? volt.text('battlepass.reward.furni', { amount, name }) : name;
 };
 
-/** The picture of a reward and its amount or name. `small` is a reward that shares its card with others. */
+/** The picture of a reward, as large as its card allows, and its amount or name. `small` is a reward that shares its card with others. */
 export const RewardItem = ({ volt, reward, small }: { volt: VoltPluginApi; reward: Reward; small?: boolean }) => {
+    const [pictureRef, room] = useRoom();
     const currency = CURRENCY_TYPES[reward.kind];
     const amount = reward.amount.toLocaleString();
     const name = rewardName(volt, reward);
     let picture;
     let label: string;
+    let isAmount = currency !== undefined;
 
     if (currency !== undefined) {
-        picture = <PixelPicture src={volt.gameData.currency(currency).iconUrl} />;
+        picture = <PixelPicture src={volt.gameData.currency(currency).iconUrl} room={room} />;
         label = amount;
     } else if (reward.kind === 'Badge') {
-        picture = <BadgeImage code={reward.badge} />;
+        picture = (
+            <EvenBox>
+                <BadgeImage code={reward.badge} scale={wholeFactor({ width: BADGE, height: BADGE }, room)} />
+            </EvenBox>
+        );
         label = volt.text('battlepass.reward.badge');
     } else {
-        picture = <PixelPicture src={volt.gameData.furni(reward.furniClientId, reward.wallFurni ? 'wall' : 'floor')?.iconUrl ?? ''} />;
+        picture = <PixelPicture src={volt.gameData.furni(reward.furniClientId, reward.wallFurni ? 'wall' : 'floor')?.iconUrl ?? ''} room={room} />;
         label = name;
     }
 
     // Beside other rewards there is room for a number only, and a badge has none. The name is in the tooltip.
-    if (small) label = reward.kind === 'Badge' ? '' : amount;
+    if (small) {
+        isAmount = reward.kind !== 'Badge';
+        label = isAmount ? amount : '';
+    }
 
     return (
         <div className="battlepass-reward" data-kind={reward.kind} data-small={small || undefined} title={name}>
-            <div className="battlepass-reward__picture">
-                <div className="battlepass-reward__plate">{picture}</div>
+            <div className="battlepass-reward__picture" ref={pictureRef}>
+                {picture}
             </div>
-            <div className="battlepass-reward__label">{label}</div>
+            <div className="battlepass-reward__label" data-amount={isAmount || undefined}>
+                {label}
+            </div>
         </div>
     );
 };
@@ -137,9 +218,11 @@ export const RewardItem = ({ volt, reward, small }: { volt: VoltPluginApi; rewar
 
 ## Your own CSS
 
-The CSS of a plugin sits in the layer `volt-plugins`, above the CSS of Volt. So a plugin rule wins over a Volt rule, whatever the selector, and theme CSS wins over the plugin rule. Only a Volt rule with `!important` wins over a plugin rule with `!important`. Inside a window, Volt gives `span`, `p`, `label` and `button` the text colour and the font of the window. Put text that needs its own colour or size in a `div`. Draw pixel pictures of the game data 1:1, at their own size, in a box of even width and height, so that a centred picture starts on a whole pixel and stays sharp in every theme.
+The CSS of a plugin sits in the layer `volt-plugins`, above the CSS of Volt. So a plugin rule wins over a Volt rule, whatever the selector, and theme CSS wins over the plugin rule. Only a Volt rule with `!important` wins over a plugin rule with `!important`. Inside a window, Volt gives `span`, `p`, `label` and `button` the text colour and the font of the window. Put text that needs its own colour or size in a `div`. Draw pixel pictures of the game data at their own size, or 2 or 3 times as large with `image-rendering: pixelated`, never at an uneven factor. Put them in a box of even width and height, so that a centred picture starts on a whole pixel and stays sharp in every theme.
 
 Take colours from the values of the theme (see [The contract](contract.md)), so the window changes with the theme. The battle pass uses `--habbo-panel` for its cards, `--volt-card-text` and `--habbo-text-muted` for text, `--catalog-standard-border` for edges and `--habbo-select` for the selection. `volt-plugin check` warns about a colour written in plugin CSS.
+
+A plugin can also draw its own art inside the frame of the theme. The battle pass keeps the window, the title and the buttons of the theme, and draws its tracks on a stage of its own, with corners from `--volt-card-radius`. It has four colours of its own, with a fallback, so a theme can set them: `--battlepass-gold` and `--battlepass-free` for the two tracks, `--battlepass-stage` for the stage, and `--battlepass-progress` for the points bar and the tier line.
 
 ## Theme values
 

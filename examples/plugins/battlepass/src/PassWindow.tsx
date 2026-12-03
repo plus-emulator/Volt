@@ -1,7 +1,7 @@
 import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Button, LoadingSpinner, Text, Window } from 'volt-plugin-sdk';
+import { Button, LoadingSpinner, Window } from 'volt-plugin-sdk';
 import type { PluginStore, VoltPluginApi } from 'volt-plugin-sdk';
-import { ClockIcon, PadlockIcon, TickIcon, TicketIcon } from './Icons';
+import { ClockIcon, EmblemShape, PadlockIcon, TicketIcon, TicketShape, TickMark } from './Icons';
 import { cardState, lineFill, type PassState, type Price, type Reward, rewardsOf, type Season, type Tier, tierForSale, tierProgress, timeLeft, type Track } from './pass';
 import { PixelPicture, RewardItem, rewardName } from './RewardItem';
 import { XpBar } from './XpBar';
@@ -19,10 +19,10 @@ interface PassWindowProps {
 /** The size of a tier column. The CSS reads the same numbers. */
 const COLUMN = 100;
 const GAP = 8;
-const LABELS = 92;
+const LABELS = 100;
 const MOST_VISIBLE = 7;
-/** The frame of the window, its padding, the label column and the screen edge, around the tier columns. */
-const AROUND_COLUMNS = 140;
+/** The frame of the window, its padding, the edge of the stage, the label column and the screen edge, around the tier columns. */
+const AROUND_COLUMNS = 172;
 
 /** How many tier columns fit on the screen, so a phone shows fewer columns instead of a cut window. */
 const fitColumns = () => Math.max(2, Math.min(MOST_VISIBLE, Math.floor((window.innerWidth - AROUND_COLUMNS + GAP) / (COLUMN + GAP))));
@@ -40,7 +40,7 @@ const useVisibleColumns = () => {
 
     return visible;
 };
-/** Two plates fill the width of a card. A tier with more rewards shows the first one and the number of the others. */
+/** Two pictures fill the width of a card. A tier with more rewards shows the first one and the number of the others. */
 const MOST_REWARDS_IN_A_CARD = 2;
 
 const PriceTag = ({ volt, price }: { volt: VoltPluginApi; price: Price }) => (
@@ -85,8 +85,9 @@ const Header = ({ volt, season, state, isBusy, buyGoldPass, buyLevel }: { volt: 
                 <EndsIn volt={volt} endsAt={season.endsAt} />
             </div>
             <div className="battlepass-level">
-                <div className="battlepass-level__badge" title={volt.text('battlepass.tier', { level: state.level })}>
-                    {state.level}
+                <div className="battlepass-emblem" data-gold={state.goldPass || undefined} data-wide={state.level > 99 || undefined} title={volt.text('battlepass.tier', { level: state.level })}>
+                    <EmblemShape />
+                    <div className="battlepass-emblem__level">{state.level}</div>
                 </div>
                 <div className="battlepass-level__bar">
                     <div className="battlepass-level__caption">
@@ -113,7 +114,7 @@ const Header = ({ volt, season, state, isBusy, buyGoldPass, buyLevel }: { volt: 
             )}
             <div className="battlepass-divider" />
             <div className="battlepass-gold" data-active={state.goldPass || undefined}>
-                <TicketIcon size={30} />
+                <TicketIcon size={33} />
                 {state.goldPass ? (
                     <div className="battlepass-gold__active">{volt.text('battlepass.gold.active')}</div>
                 ) : season.goldPass.amount > 0 ? (
@@ -135,9 +136,8 @@ const Header = ({ volt, season, state, isBusy, buyGoldPass, buyLevel }: { volt: 
 const MoreRewards = ({ volt, rewards }: { volt: VoltPluginApi; rewards: Reward[] }) => (
     <div className="battlepass-reward" data-small title={rewards.map((reward) => rewardName(volt, reward)).join('\n')}>
         <div className="battlepass-reward__picture">
-            <div className="battlepass-reward__plate battlepass-reward__more">+{rewards.length}</div>
+            <div className="battlepass-reward__more">+{rewards.length}</div>
         </div>
-        <div className="battlepass-reward__label" />
     </div>
 );
 
@@ -204,7 +204,7 @@ const Card = ({ volt, tier, track, state, waiting, claim, buyGoldPass }: { volt:
                 {more.length > 0 && <MoreRewards volt={volt} rewards={more} />}
                 {cardOf === 'claimed' && (
                     <div className="battlepass-card__claimed">
-                        <TickIcon size={14} />
+                        <TickMark />
                     </div>
                 )}
                 {cardOf === 'locked' && (
@@ -225,6 +225,16 @@ const Card = ({ volt, tier, track, state, waiting, claim, buyGoldPass }: { volt:
         </button>
     );
 };
+
+/** The name of a track on a ticket. */
+const TrackLabel = ({ track, text }: { track: Track; text: string }) => (
+    <div className="battlepass-label" data-track={track}>
+        <div className="battlepass-ticket">
+            <TicketShape />
+            <div className="battlepass-ticket__text">{text}</div>
+        </div>
+    </div>
+);
 
 const Arrow = ({ side, disabled, label, onClick }: { side: 'left' | 'right'; disabled: boolean; label: string; onClick(): void }) => (
     <button type="button" className="battlepass-arrow" data-side={side} disabled={disabled} onClick={onClick} aria-label={label} title={label}>
@@ -317,18 +327,12 @@ const Tracks = ({ volt, season, state, waiting, claim, buyGoldPass }: { volt: Vo
     return (
         <div className="battlepass-tracks" ref={tracks} style={{ '--bp-visible': visibleColumns, '--bp-column': `${column}px`, '--bp-labels': `${labels}px` } as CSSProperties}>
             <div className="battlepass-labels">
-                <div className="battlepass-label" data-track="Gold">
-                    <TicketIcon />
-                    <div>{volt.text('battlepass.track.gold')}</div>
-                </div>
+                <TrackLabel track="Gold" text={volt.text('battlepass.track.gold')} />
                 <div className="battlepass-labels__arrows">
                     <Arrow side="left" disabled={!ends.left} label={volt.text('battlepass.scroll.back')} onClick={() => page(-1)} />
                     <Arrow side="right" disabled={!ends.right} label={volt.text('battlepass.scroll.next')} onClick={() => page(1)} />
                 </div>
-                <div className="battlepass-label" data-track="Free">
-                    <TicketIcon />
-                    <div>{volt.text('battlepass.track.free')}</div>
-                </div>
+                <TrackLabel track="Free" text={volt.text('battlepass.track.free')} />
             </div>
             <div className="battlepass-scroller" ref={scroller} onScroll={onScroll}>
                 <div className="battlepass-grid" style={{ '--battlepass-tiers': season.tiers.length } as CSSProperties}>
@@ -376,7 +380,10 @@ export const PassWindow = ({ volt, season: seasonStore, pass, busy, claim, buyGo
     if (season.id <= 0)
         return (
             <Window title={title} width={420}>
-                <Text>{volt.text('battlepass.no_season')}</Text>
+                <div className="battlepass" data-empty>
+                    <TicketIcon size={44} />
+                    <div>{volt.text('battlepass.no_season')}</div>
+                </div>
             </Window>
         );
 
