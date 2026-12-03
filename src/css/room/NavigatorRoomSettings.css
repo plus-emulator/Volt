@@ -530,7 +530,7 @@
     left: 1px;
 }
 
-/* ros_room_delete_confirm: 215x203 frame, message (10,7 190x122) and the red 199x29 ok button at (5,129). */
+/* ros_room_delete_confirm: 215x203 frame, message (10,7 190x122) and the red 199x29 ok button at (8,129), 8 px from both frame edges. */
 .volt-ros-confirm {
     width: 215px;
     min-width: 215px;

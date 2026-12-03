@@ -25,7 +25,7 @@ export const NavigatorRoomSettingsConfirmView: FC<NavigatorRoomSettingsConfirmVi
             <VoltCardHeaderView headerText={title} onCloseClick={onClose} />
             <VoltCardContentView className="volt-ros-confirm-content" gap={0}>
                 <div className="ros-confirm-message">{message}</div>
-                <div className="ros-at" style={{ left: 5, top: 129, width: 199, height: 29 }}>
+                <div className="ros-at" style={{ left: 8, top: 129, width: 199, height: 29 }}>
                     <button type="button" className="ros-button ros-button-red" onClick={onConfirm}>
                         {LocalizeText('generic.ok')}
                     </button>
