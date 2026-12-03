@@ -2127,7 +2127,7 @@ html:not([data-volt-touch='on']) .friends-native-dialog:not(.volt-native-motd) .
     color: var(--lg-text);
 }
 
-/* The saved searches panel is a dark card; its orange head stays, like the orange quick buttons beside it. */
+/* The saved searches panel is a dark card. */
 .volt-navigator-search-saves-result,
 .volt-navigator-search-saves-result__list {
     background: var(--lg-card-soft);
@@ -2794,16 +2794,17 @@ img.volt-group-native__badge {
     }
 }
 
-/* The user and room icons of an issue row are black on white: drawn white on black. */
+/* The user and room icons of an issue row are black figures on white: the white turns clear and the figure light. */
 .native0-frame[aria-label='Issue browser'] img[style*='width: 20px'] {
-    filter: invert(1);
+    filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='0 0 0 0 .902 0 0 0 0 .914 0 0 0 0 .949 -.333 -.333 -.333 1 0'/%3E%3C/filter%3E%3C/svg%3E#t");
 }
 
-/* A check box draws its tick in its picture on white. Inverted and laid over with screen, only a light tick shows on
-   the dark box. */
+/* A check box knows its state only in its picture: a ticked one has grey shading at its tick. The filter paints the
+   whole picture as the box of the theme (a dark fill with the control edge) and, where the grey shading is, a cyan
+   fill with a dark tick, like every ticked check box of the theme. */
 .native0-checkbox > canvas.native-skin {
-    filter: invert(1);
-    mix-blend-mode: screen;
+    clip-path: none;
+    filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t' color-interpolation-filters='sRGB' x='0' y='0' width='1' height='1'%3E%3CfeComponentTransfer in='SourceGraphic' result='base'%3E%3CfeFuncR type='table' tableValues='.133 .047'/%3E%3CfeFuncG type='table' tableValues='.49 .059'/%3E%3CfeFuncB type='table' tableValues='.529 .114'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix in='SourceGraphic' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 8 0 0 0 -4.4' result='a'/%3E%3CfeColorMatrix in='SourceGraphic' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 20 0 0 0 -18' result='b'/%3E%3CfeComposite in='a' in2='b' operator='arithmetic' k2='1' k3='-1' result='grey'/%3E%3CfeMorphology in='grey' operator='dilate' radius='8' result='wide'/%3E%3CfeMorphology in='SourceAlpha' operator='erode' radius='1' result='box'/%3E%3CfeComposite in='wide' in2='box' operator='in' result='on'/%3E%3CfeFlood flood-color='%233ef3ff'/%3E%3CfeComposite in2='on' operator='in' result='fill'/%3E%3CfeColorMatrix in='SourceGraphic' values='0 0 0 0 .027 0 0 0 0 .027 0 0 0 0 .059 -3 0 0 1 0' result='ink'/%3E%3CfeMorphology in='SourceAlpha' operator='erode' radius='2' result='inner'/%3E%3CfeComposite in='ink' in2='inner' operator='in'/%3E%3CfeComposite in2='on' operator='in' result='tick'/%3E%3CfeMerge%3E%3CfeMergeNode in='base'/%3E%3CfeMergeNode in='fill'/%3E%3CfeMergeNode in='tick'/%3E%3C/feMerge%3E%3C/filter%3E%3C/svg%3E#t");
 }
 
 .native0-frame .native0-input {
@@ -2861,11 +2862,8 @@ img.volt-group-native__badge {
     clip-path: inset(19px 1px 0);
 }
 
-/* A tab under the mouse draws the same white as the chosen tab, so the underline is hidden while it is hovered. */
-.native0-tab:hover > canvas.native-skin {
-    opacity: 0;
-}
-
+/* A tab under the mouse draws the same white as the chosen tab, so a hovered tab shows the underline too. The chosen
+   tab keeps its underline under the mouse, also right after a click. */
 @layer volt-theme-force {
     .native0-tab:hover .native0-tab__label {
         color: var(--lg-text) !important;
@@ -4463,4 +4461,267 @@ html[data-volt-touch='on'] .air-qc-touch-reward strong {
 html[data-volt-touch='on'] .draggable-window[data-volt-window='sheet'] > :not(.volt-native-frame-shadow)::after {
     border-radius: 0;
     background: rgba(var(--lg-ink), 0.22);
+}
+
+/* ================================================================== */
+/* Round 2 lane f                                                     */
+/* ================================================================== */
+
+/* ------------------------------------------------------------------ */
+/* Wired box editors: advanced settings and the message editor        */
+/* ------------------------------------------------------------------ */
+
+/* The advanced settings are a quiet panel, not Volt's light grey box. */
+.volt-wired .volt-wired__native-advanced-body {
+    background: var(--lg-card-soft);
+}
+
+/* The toolbar buttons are plain buttons of the theme: the light button pictures are hidden. B, I and U stay one group
+   with a line between the buttons. */
+.volt-wired-message-editor__native-button > canvas.native-skin {
+    opacity: 0;
+}
+
+.volt-wired-message-editor__native-button {
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.volt-wired-message-editor__toolbar > .volt-wired-message-editor__native-button:not(.is-color) {
+    box-shadow: inset 0 1px 0 var(--lg-hairline-strong), inset 0 -1px 0 var(--lg-hairline-strong);
+}
+
+.volt-wired-message-editor__toolbar > .volt-wired-message-editor__native-button:first-child {
+    box-shadow: inset 0 1px 0 var(--lg-hairline-strong), inset 0 -1px 0 var(--lg-hairline-strong), inset 1px 0 0 var(--lg-hairline-strong);
+}
+
+.volt-wired-message-editor__toolbar > .volt-wired-message-editor__native-button:has(+ .is-color) {
+    box-shadow: inset 0 1px 0 var(--lg-hairline-strong), inset 0 -1px 0 var(--lg-hairline-strong), inset -1px 0 0 var(--lg-hairline-strong);
+}
+
+.volt-wired-message-editor__divider {
+    background: var(--lg-hairline-strong);
+}
+
+.volt-wired-message-editor__native-button:hover:enabled {
+    background: var(--lg-select-hover);
+}
+
+.volt-wired-message-editor__native-button:active:enabled {
+    background: var(--lg-card-sunken);
+}
+
+@layer volt-theme-force {
+    .volt-wired-message-editor__native-button:disabled {
+        opacity: 1 !important;
+        background: var(--lg-card-soft);
+        box-shadow: inset 0 0 0 1px var(--lg-hairline);
+    }
+}
+
+.volt-wired-message-editor__native-button:disabled [data-native-text] > canvas {
+    filter: var(--cp-picture-muted);
+}
+
+/* The colour palette opens like the open list of a select. */
+.volt-wired-message-editor__palette {
+    border-color: var(--cp-cyan);
+    background: var(--cp-void);
+    box-shadow: 0 0 8px rgba(62, 243, 255, 0.3);
+}
+
+.volt-wired-message-editor__swatch {
+    border-color: var(--lg-hairline-strong);
+}
+
+.volt-wired-message-editor__swatch:hover {
+    border-color: var(--cp-cyan);
+}
+
+/* ------------------------------------------------------------------ */
+/* Plugin windows, progress bars and tab counts                       */
+/* ------------------------------------------------------------------ */
+
+/* Green buttons side by side in a plugin window are plain buttons (liquid glass), so their white captions stay white. */
+[data-volt-plugin] .air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']):is(:has(~ .air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green'])), .air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']) ~ *) {
+    &::before {
+        box-shadow: none;
+    }
+
+    &:hover::before {
+        border-color: var(--cp-cyan);
+        box-shadow: 0 0 8px rgba(62, 243, 255, 0.3);
+    }
+
+    & .air-skin-button__caption,
+    & .air-skin-button__caption canvas {
+        filter: none;
+        opacity: 1;
+    }
+}
+
+/* Progress bars: the teal fill of the achievement bars, dark enough for the light count on it. */
+.bg-\[\#418db0\] > .z-10 {
+    background: #0f6f7a;
+}
+
+/* A count on a tab is red like a danger button, with dark digits. */
+@layer volt-theme-force {
+    [data-volt-part='tab'] > .layout-item-count {
+        color: var(--cp-void) !important;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Disabled buttons                                                    */
+/* ------------------------------------------------------------------ */
+
+/* A disabled caption is drawn in the muted text colour instead of being faded, so it still reads. */
+@layer volt-theme-force {
+    .air-skin-button:is(.is-disabled, :disabled) .air-skin-button__caption {
+        opacity: 1 !important;
+    }
+
+    .air-skin-button:is(.is-disabled, :disabled) .air-skin-button__caption canvas {
+        filter: var(--cp-picture-muted) !important;
+    }
+}
+
+/* A disabled item of the Wired box menu is muted, not faded as well. */
+.volt-wired__shell-menu--illumina .volt-wired__shell-menu-item:disabled {
+    opacity: 1;
+}
+
+/* ------------------------------------------------------------------ */
+/* Navigator: saved searches                                           */
+/* ------------------------------------------------------------------ */
+
+/* The head of the saved searches is a dark band with a line below, not Volt's orange band. Its pixel icon and the
+   toggle above it (orange squares with a white bolt) are drawn as a cyan bolt, like the other line icons. */
+.volt-navigator-search-saves-result__header {
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline), inset 0 -1px 0 var(--lg-hairline-strong);
+}
+
+.volt-navigator-search-saves-result__header-label {
+    color: var(--lg-text);
+}
+
+.volt-navigator-search-saves-result__header-icon,
+.volt-navigator-air__quick-toggle img {
+    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M10.5 2 4.5 10h4l-1 6 6-8.5h-4z' fill='%233ef3ff'/%3E%3C/svg%3E");
+}
+
+.volt-navigator-air__quick-toggle img {
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.volt-navigator-air__quick-toggle:hover img {
+    box-shadow: inset 0 0 0 1px var(--cp-cyan), 0 0 6px rgba(62, 243, 255, 0.3);
+}
+
+.volt-navigator-air__quick-toggle[aria-expanded='true'] img {
+    background: var(--lg-select-soft);
+    box-shadow: inset 0 0 0 1px var(--cp-cyan);
+}
+
+/* ------------------------------------------------------------------ */
+/* Mod tools sub-windows                                               */
+/* ------------------------------------------------------------------ */
+
+/* The sub windows are narrow and their titles carry a name, so the title keeps clear of the close button on both
+   sides, its letters stand closer, and a title that is still too long ends in "...". */
+@layer volt-theme-force {
+    .native0-header__caption {
+        left: 24px !important;
+        right: 24px !important;
+        padding: 0 !important;
+    }
+
+    .native0-header__caption .native0-text__line {
+        min-width: 0;
+        overflow: hidden;
+        letter-spacing: 0.06em !important;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+/* The chatlog of the issue handler draws its stripes in a stronger blue than the room chatlog. They are first turned
+   into the pale blue of the room chatlog, so both chatlogs get the same dark cyan stripes. */
+.native0-frame[aria-label='Issue handling'] .native0-list:has(.native0-button) canvas.native0-rows {
+    filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='.652 0 0 0 .348 0 .288 0 0 .712 0 0 .333 0 .667 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#t") invert(1) hue-rotate(180deg);
+}
+
+/* The messages of the issue handler keep square corners: liquid glass cuts their first stripe round. */
+.native0-frame[aria-label='Issue handling'] .native0-client > div:nth-child(2) canvas.native0-rows {
+    clip-path: inset(1px 1px 0);
+}
+
+/* ------------------------------------------------------------------ */
+/* Help buttons of the forum and the camera                            */
+/* ------------------------------------------------------------------ */
+
+/* The same square cyan help button as in the other window headers. */
+@layer volt-theme-force {
+    .volt-forum__help,
+    .volt-camera-capture__help {
+        border-radius: 0 !important;
+        background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7.6 7.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.7v.4' fill='none' stroke='%233ef3ff' stroke-width='1.6' stroke-linecap='square'/%3E%3Crect x='9.2' y='13.8' width='1.6' height='1.6' fill='%233ef3ff'/%3E%3C/svg%3E") center / 18px 18px no-repeat !important;
+        box-shadow: inset 0 0 0 1px rgba(62, 243, 255, 0.6) !important;
+    }
+
+    .volt-forum__help:hover,
+    .volt-camera-capture__help:hover {
+        background-color: rgba(62, 243, 255, 0.14) !important;
+        box-shadow: inset 0 0 0 1px var(--cp-cyan), 0 0 6px rgba(62, 243, 255, 0.35) !important;
+    }
+
+    .volt-forum__help:active,
+    .volt-camera-capture__help:active {
+        background-color: rgba(62, 243, 255, 0.24) !important;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Room delete confirm                                                 */
+/* ------------------------------------------------------------------ */
+
+/* Volt places the OK button for the standard frame, whose right edge is wider; on the even 1 px edge it sits 3 px
+   left of the middle. */
+.volt-ros-confirm .ros-at:has(> .ros-button-red) {
+    translate: 3px 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Group forum action tiles                                            */
+/* ------------------------------------------------------------------ */
+
+/* The delete, report and reply tiles keep their red, orange and blue; their white icons are dark, like the labels of
+   danger buttons, so they read on the light fills. */
+.volt-forum__action > img {
+    filter: var(--cp-picture-dark);
+}
+
+/* ------------------------------------------------------------------ */
+/* Wired creator tools: disabled buttons                               */
+/* ------------------------------------------------------------------ */
+
+/* A disabled button is the disabled button of the theme: a quiet fill, a hairline edge and a muted caption or icon,
+   not a faded red tile with a faded icon. */
+@layer volt-theme-force {
+    .volt-wired-menu__button:disabled,
+    .volt-wired-menu__button:disabled .volt-wired-menu__button-caption,
+    .volt-wired-menu__button:disabled .volt-wired-menu__button-icon {
+        opacity: 1 !important;
+    }
+
+    .volt-wired-menu__button.is-danger:disabled {
+        background: var(--lg-card-soft) border-box !important;
+    }
+}
+
+.volt-wired-menu__button:disabled :is(.volt-wired-menu__button-caption canvas, .volt-wired-menu__button-icon) {
+    filter: var(--cp-picture-muted);
 }
