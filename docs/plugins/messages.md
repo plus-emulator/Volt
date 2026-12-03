@@ -1,27 +1,89 @@
 # Messages with a server part
 
-A plugin can have two parts: a client part in Volt and a server part in the emulator. They have the same id and talk with named JSON messages. The battle pass example has both parts: the client part is `examples/plugins/battlepass` in Volt, and the server part is `examples/plugins/BattlePass` in the emulator. The emulator pages "Messages to the client part" explain the server side.
+A plugin can have two parts: a client part in Volt and a server part in the emulator. They have the same id and talk with named JSON messages. The battle pass example has both parts: the client part is `examples/plugins/battlepass` in Volt, and the server part is `examples/plugins/BattlePass` in the emulator. The emulator page `docs/plugins/authors/client-messages.md` (Messages to the client part) explains the server side: the `[Message]` records, the handlers and the tests.
 
-## The manifest
+## The manifest and the build
 
-A client part with a server part has `messages` in its `plugin.json`. It also needs plugin API 1.1 or newer, and a `version` of 1 to 32 characters:
+The server part is the source of the messages. Its build writes `messages.json` next to its `plugin.json`, from the C# `[Message]` records. The client part names that file in `vite.config.mjs`:
 
-<!-- sample: examples/plugins/battlepass/plugin.json -->
+<!-- sample: docs/plugins/samples/kudos/vite.config.mjs -->
+```mjs
+import { definePluginConfig } from 'volt-plugin-sdk/vite';
+
+// The server build writes messages.json. This build writes src/messages.gen.ts from it, and the messages number into dist/plugin.json.
+export default definePluginConfig({ root: import.meta.dirname, serverPart: './server-part/messages.json' });
+```
+
+- `npm run build` writes `src/messages.gen.ts` with a TypeScript type for each record and a typed name for each message. Check it in, and never edit it. Build the server part first when a message changes.
+- The build writes the `messages` number of the server part into `dist/plugin.json`. Do not write `messages` in the `plugin.json` of the client part: the build fails when it is there.
+- Volt starts the client part only while the server plugin runs with the same `messages` number. So an old client part never talks to a new server part. When the numbers differ, the client part stays off, and staff see the reason in the plugin status window.
+- The client part needs plugin API 1.3 for typed names, and a `version` of 1 to 32 characters.
+
+The file `messages.json` lists the messages to the client (`toClient`), the messages from the client (`fromClient`), the questions with their answer (`requests`), and the types:
+
+<!-- sample: docs/plugins/samples/kudos/server-part/messages.json -->
 ```json
 {
-    "id": "battlepass",
-    "name": "Battle Pass",
-    "version": "2.0.0",
-    "authors": ["Volt"],
-    "api": "1.2",
-    "texts": { "en": "texts/en.json", "de": "texts/de.json", "nl": "texts/nl.json" },
-    "messages": 2
+  "$comment": "Written by the build from the [Message] records. Do not edit.",
+  "format": 1,
+  "plugin": "kudos",
+  "messages": 1,
+  "toClient": [
+    { "name": "kudos.state", "type": "KudosState" }
+  ],
+  "fromClient": [
+    { "name": "kudos.wave", "type": "Wave" }
+  ],
+  "requests": [
+    { "name": "kudos.give", "type": "GiveKudos", "answer": "GiveKudosAnswer" }
+  ],
+  "types": {
+    "GiveKudos": { "kind": "record", "fields": [ { "name": "to", "type": "PlayerId" } ] },
+    "GiveKudosAnswer": { "kind": "record", "fields": [ { "name": "result", "type": "GiveResult" } ] },
+    "GiveResult": { "kind": "enum", "members": ["Given", "Self", "NoneLeft", "NotOnline"] },
+    "KudosState": { "kind": "record", "fields": [
+      { "name": "received", "type": "int" },
+      { "name": "leftToday", "type": "int" },
+      { "name": "nextMilestone", "type": "int?" }
+    ] },
+    "Wave": { "kind": "record", "fields": [ { "name": "times", "type": "int", "optional": true } ] }
+  }
 }
 ```
 
-- `messages` is a whole number. The server part states the same number. Volt starts the client part only while the server plugin runs with the same number. So an old client part never talks to a new server part.
-- Raise the number in both parts when the messages change in a way that the other part cannot read.
-- When the numbers differ, the client part stays off. Staff see a notice and the reason in the plugin status window.
+The build makes this from it. A property is the same name in camel case, a typed id such as `PlayerId` is a number, an enum is a union of its member names, a date is ISO 8601 text, `int?` is `number | null` and a list is a read-only array:
+
+<!-- sample: docs/plugins/samples/kudos/src/messages.gen.ts -->
+```ts
+// Generated from server-part/messages.json by volt-plugin-sdk. Do not edit: build the server part, then this part.
+import { defineMessages, fromClient, request, toClient } from 'volt-plugin-sdk';
+
+export interface GiveKudos {
+    readonly to: number;
+}
+
+export interface GiveKudosAnswer {
+    readonly result: GiveResult;
+}
+
+export type GiveResult = 'Given' | 'Self' | 'NoneLeft' | 'NotOnline';
+
+export interface KudosState {
+    readonly received: number;
+    readonly leftToday: number;
+    readonly nextMilestone: number | null;
+}
+
+export interface Wave {
+    readonly times?: number;
+}
+
+export const messages = defineMessages({
+    state: toClient<KudosState>('kudos.state'),
+    wave: fromClient<Wave>('kudos.wave'),
+    give: request<GiveKudos, GiveKudosAnswer>('kudos.give')
+});
+```
 
 ## How a client part starts
 
@@ -32,68 +94,33 @@ A client part with a server part has `messages` in its `plugin.json`. It also ne
 
 ## Messages from the server part
 
-Write the types of the messages yourself. A property of a C# record is the same name in camel case: `XpForNext` becomes `xpForNext`. A typed id such as `PlayerId` is a number, an enum is the name of its member, and a date is ISO 8601 text.
+`volt.messages.on` takes a typed name of `toClient` and calls the handler with the body of each message. The body has the type of the record:
 
-<!-- sample: examples/plugins/battlepass/src/pass.ts#state-type -->
-```ts
-/** `battlepass.state`: the progress of the player in the season `seasonId`, and the tiers claimed on each track. */
-export interface PassState {
-    seasonId: number;
-    xp: number;
-    level: number;
-    goldPass: boolean;
-    freeClaimed: number[];
-    goldClaimed: number[];
-}
-```
-
-`volt.messages.on` calls the handler with the body of each message of that name:
-
-<!-- sample: examples/plugins/battlepass/src/index.tsx#on -->
+<!-- sample: docs/plugins/samples/kudos/src/index.tsx#on -->
 ```tsx
-volt.messages.on<Season>('battlepass.season', (body) => {
-    season.set(body);
-    showBadge();
-});
-
-volt.messages.on<PassState>('battlepass.state', (body) => {
-    const before = pass.get();
-    const sameSeason = before?.seasonId === body.seasonId;
-
-    pass.set(body);
-    showBadge();
-
-    if (sameSeason && body.goldPass && !before.goldPass)
-        volt.notifications.bubble({ message: volt.text('battlepass.gold.received'), image: volt.asset('img/tier.png'), link: 'battlepass/open' });
-    else if (sameSeason && body.level > before.level)
-        volt.notifications.bubble({ message: volt.text('battlepass.tier_reached', { level: body.level }), image: volt.asset('img/tier.png'), link: 'battlepass/open' });
-});
+volt.messages.on(messages.state, (body) => state.set(body));
 ```
 
 ## Messages to the server part
 
-`volt.messages.send(name, body)` sends a message. `volt.messages.request(name, body)` sends a question and gives the answer of the server part. It fails when no answer comes in 5 seconds, for example because the handler of the server part failed.
+`volt.messages.send(messages.wave, body)` sends a message of `fromClient`. `volt.messages.request(messages.give, body)` sends a question of `requests` and gives the typed answer. It fails when no answer comes in 5 seconds, for example because the handler of the server part failed. A name of the wrong kind throws, so `on` never takes a question.
 
-<!-- sample: examples/plugins/battlepass/src/index.tsx#request -->
+<!-- sample: docs/plugins/samples/kudos/src/index.tsx#request -->
 ```tsx
-/** The server part checks every request and answers with a code when it refuses. It sends the new state before its answer. */
-const ask = async (what: string, name: string, body: object) => {
-    if (busy.get() !== null) return;
-
-    busy.set(what);
-
+const give = async (to: number, player: string) => {
     try {
-        const answer = await volt.messages.request<Answer>(name, body);
+        const answer = await volt.messages.request(messages.give, { to });
 
-        if (answer.ok) volt.sounds.play('credits');
-        else await showError(answer.error);
+        volt.notifications.bubble({ message: volt.text(`kudos.result.${answer.result}`, { player }) });
     } catch {
-        await showError('no_answer');
-    } finally {
-        busy.set(null);
+        volt.notifications.bubble({ message: volt.text('kudos.no_answer') });
     }
 };
+
+volt.messages.send(messages.wave, { times: 2 });
 ```
+
+A text name such as `volt.messages.on('kudos.state', ...)` still works in API 1.3, with a warning in the console. It is deprecated and goes in a later version.
 
 The client part never decides. The server part checks each message: here it checks the tier, the track and the gold pass, gives each reward only once, and takes a price only once, also when the player sends the same request twice. A purchase names the price that the player confirmed, so the server part never takes another price.
 

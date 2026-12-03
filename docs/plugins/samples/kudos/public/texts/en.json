@@ -1,0 +1,10 @@
+{
+    "kudos.title": "Kudos",
+    "kudos.give": "Give kudos",
+    "kudos.received": "%count% kudos received",
+    "kudos.result.Given": "You gave kudos to %player%.",
+    "kudos.result.Self": "You cannot give kudos to yourself.",
+    "kudos.result.NoneLeft": "You have no kudos left to give today.",
+    "kudos.result.NotOnline": "That player is not online.",
+    "kudos.no_answer": "The hotel did not answer. Try again."
+}

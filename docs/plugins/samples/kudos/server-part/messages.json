@@ -1,0 +1,26 @@
+{
+  "$comment": "Written by the build from the [Message] records. Do not edit.",
+  "format": 1,
+  "plugin": "kudos",
+  "messages": 1,
+  "toClient": [
+    { "name": "kudos.state", "type": "KudosState" }
+  ],
+  "fromClient": [
+    { "name": "kudos.wave", "type": "Wave" }
+  ],
+  "requests": [
+    { "name": "kudos.give", "type": "GiveKudos", "answer": "GiveKudosAnswer" }
+  ],
+  "types": {
+    "GiveKudos": { "kind": "record", "fields": [ { "name": "to", "type": "PlayerId" } ] },
+    "GiveKudosAnswer": { "kind": "record", "fields": [ { "name": "result", "type": "GiveResult" } ] },
+    "GiveResult": { "kind": "enum", "members": ["Given", "Self", "NoneLeft", "NotOnline"] },
+    "KudosState": { "kind": "record", "fields": [
+      { "name": "received", "type": "int" },
+      { "name": "leftToday", "type": "int" },
+      { "name": "nextMilestone", "type": "int?" }
+    ] },
+    "Wave": { "kind": "record", "fields": [ { "name": "times", "type": "int", "optional": true } ] }
+  }
+}

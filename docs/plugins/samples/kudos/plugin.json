@@ -1,0 +1,14 @@
+{
+    "id": "kudos",
+    "name": "Kudos",
+    "version": "1.0.0",
+    "authors": ["Your name"],
+    "api": "1.3",
+    "texts": { "en": "texts/en.json" },
+    "values": {
+        "--kudos-count": {
+            "default": "var(--habbo-select)",
+            "description": "The number of kudos the player received."
+        }
+    }
+}

@@ -9,6 +9,7 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSy
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { build } from 'vite';
+import { syncMessages } from '../packages/plugin-sdk/messages.mjs';
 import { definePluginConfig, defineThemeConfig } from '../packages/plugin-sdk/vite.mjs';
 
 const voltRoot = resolve(import.meta.dirname, '..');
@@ -190,7 +191,12 @@ const buildSamples = async () =>
 
         try
         {
-            if(existsSync(join(root, 'plugin.json'))) await build(definePluginConfig({ root, outDir: join(out, name) }));
+            // A sample client part with a server part keeps the messages.json of its server part in server-part/.
+            const serverPart = existsSync(join(root, 'server-part/messages.json')) ? join(root, 'server-part/messages.json') : undefined;
+
+            if(serverPart) syncMessages(root, serverPart, readJson(join(root, 'plugin.json')).id, false);
+
+            if(existsSync(join(root, 'plugin.json'))) await build(definePluginConfig({ root, outDir: join(out, name), serverPart }));
             else if(existsSync(join(root, 'theme.json'))) await build(defineThemeConfig({ root, outDir: join(out, name) }));
             else if(name === 'config') readdirSync(root).forEach(file => readJson(join(root, file)));
         }
