@@ -53,7 +53,7 @@ export const MonsterPlantSeedConfirmView: FC<MonsterPlantSeedConfirmViewProps> =
     if (mode === MODE_DEFAULT) return null;
 
     return (
-        <VoltCardView className="volt-use-product-confirmation">
+        <VoltCardView windowName="monster-plant-seed-confirm" className="volt-use-product-confirmation">
             <VoltCardHeaderView headerText={LocalizeText('useproduct.widget.title.plant_seed', ['name'], [furniData.name])} onCloseClick={onClose} />
             <VoltCardContentView center>
                 <div className="flex gap-2 overflow-hidden">

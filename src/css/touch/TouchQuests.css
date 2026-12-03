@@ -3,7 +3,7 @@
 
 /* ---------- Window frame resets on touch ---------- */
 
-html[data-volt-touch='on'] .draggable-window[data-volt-window='sheet']:has(
+html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='sheet']:has(
         > :is(
                 .volt-reward-track,
                 .volt-reward-track-premium,
@@ -18,7 +18,7 @@ html[data-volt-touch='on'] .draggable-window[data-volt-window='sheet']:has(
     max-width: none !important;
 }
 
-html[data-volt-touch='on'] .draggable-window[data-volt-window='dock']:has(
+html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='dock']:has(
         > :is(
                 .volt-reward-track,
                 .volt-reward-track-premium,
@@ -33,7 +33,7 @@ html[data-volt-touch='on'] .draggable-window[data-volt-window='dock']:has(
     height: auto !important;
 }
 
-html[data-volt-touch='on'] .draggable-window[data-volt-window='dialog']:has(
+html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='dialog']:has(
         > :is(
                 .volt-reward-track-premium,
                 .volt-quest-details-air,
@@ -46,28 +46,28 @@ html[data-volt-touch='on'] .draggable-window[data-volt-window='dialog']:has(
     height: auto !important;
 }
 
-html[data-volt-touch='on'] .draggable-window[data-volt-window='float']:has(> .volt-reward-track) {
+html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='float']:has(> .volt-reward-track) {
     width: min(860px, calc(100vw - 24px)) !important;
     min-width: 0 !important;
     max-width: none !important;
     height: min(680px, calc(var(--volt-visual-height, 100dvh) - 80px)) !important;
 }
 
-html[data-volt-touch='on'] .draggable-window[data-volt-window='float']:has(> .volt-reward-track-premium) {
+html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='float']:has(> .volt-reward-track-premium) {
     width: min(400px, calc(100vw - 24px)) !important;
     min-width: 0 !important;
     max-width: none !important;
     height: auto !important;
 }
 
-html[data-volt-touch='on'] .draggable-window[data-volt-window='float']:has(> :is(.volt-daily-tasks-air, .volt-quests-air)) {
+html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='float']:has(> :is(.volt-daily-tasks-air, .volt-quests-air)) {
     width: min(500px, calc(100vw - 24px)) !important;
     min-width: 0 !important;
     max-width: none !important;
     height: min(560px, calc(var(--volt-visual-height, 100dvh) - 80px)) !important;
 }
 
-html[data-volt-touch='on'] .draggable-window[data-volt-window='float']:has(> :is(.volt-quest-details-air, .volt-quest-completed-air)) {
+html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='float']:has(> :is(.volt-quest-details-air, .volt-quest-completed-air)) {
     width: min(440px, calc(100vw - 24px)) !important;
     min-width: 0 !important;
     max-width: none !important;
@@ -91,7 +91,7 @@ html[data-volt-touch='on'] .draggable-window .volt-card-shell:is(
     overflow: hidden !important;
 }
 
-html[data-volt-touch='on'] .draggable-window[data-volt-window='float'] .volt-card-shell:is(
+html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='float'] .volt-card-shell:is(
         .volt-reward-track,
         .volt-daily-tasks-air,
         .volt-quests-air
@@ -101,7 +101,7 @@ html[data-volt-touch='on'] .draggable-window[data-volt-window='float'] .volt-car
     max-height: none !important;
 }
 
-html[data-volt-touch='on'] .draggable-window:is([data-volt-window='float'], [data-volt-window='dialog']) .volt-card-shell:is(
+html[data-volt-touch='on'] .draggable-window:is([data-volt-window-mode='float'], [data-volt-window-mode='dialog']) .volt-card-shell:is(
         .volt-reward-track-premium,
         .volt-quest-details-air,
         .volt-quest-completed-air
@@ -781,7 +781,7 @@ html[data-volt-touch='on'] .volt-reward-track .volt-rt-touch[data-phone='false']
     align-items: start;
 }
 
-html[data-volt-touch='on'] .draggable-window[data-volt-window='dock'] .volt-reward-track .volt-rt-touch[data-phone='false'] .volt-rt-touch-tasks-section {
+html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='dock'] .volt-reward-track .volt-rt-touch[data-phone='false'] .volt-rt-touch-tasks-section {
     grid-template-columns: minmax(0, 1fr);
 }
 
@@ -1330,7 +1330,7 @@ html[data-volt-touch='on'] .volt-reward-track-admin-body {
     gap: 10px;
 }
 
-html[data-volt-layout='tablet-landscape'] .draggable-window[data-volt-window='float'] .volt-reward-track-admin-body {
+html[data-volt-layout='tablet-landscape'] .draggable-window[data-volt-window-mode='float'] .volt-reward-track-admin-body {
     grid-template-columns: 240px minmax(0, 1fr);
 }
 

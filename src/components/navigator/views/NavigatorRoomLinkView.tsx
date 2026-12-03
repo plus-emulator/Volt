@@ -25,7 +25,7 @@ export const NavigatorRoomLinkView: FC<NavigatorRoomLinkViewProps> = (props) => 
     if (!navigatorData.enteredGuestRoom) return null;
 
     return (
-        <VoltCardView
+        <VoltCardView windowName="navigator-room-link"
             className="volt-room-link min-w-0 w-[min(430px,calc(100vw-16px))] max-w-[calc(100vw-16px)] max-h-[calc(100vh-16px)]"
             theme="primary-slim"
         >

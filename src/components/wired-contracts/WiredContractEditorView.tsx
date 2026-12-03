@@ -38,7 +38,7 @@ const Footer: FC<{ disabled?: boolean; onSave: () => void; onClose: () => void }
 const Frame: FC<PropsWithChildren<{ title: string; width?: number; onClose: () => void; footer: ReactNode; className?: string }>> = ({ title, width = 262, onClose, footer, className = '', children }) => {
     const isTouch = IsTouchLayout(useVoltLayout());
     return (
-        <VoltCardView
+        <VoltCardView windowName="wired-contract-editor"
             frameStyle={3}
             isResizable={false}
             theme="primary-slim"

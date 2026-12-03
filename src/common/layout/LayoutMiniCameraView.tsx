@@ -52,7 +52,7 @@ export const LayoutMiniCameraView: FC<LayoutMiniCameraViewProps> = (props) => {
     const isBusy = isCapturing || isSaving;
 
     return (
-        <VoltCardView
+        <VoltCardView windowName="mini-camera"
             className="volt-room-thumbnail-camera"
             role="dialog"
             aria-label={LocalizeText('navigator.thumbnail.camera.title')}

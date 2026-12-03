@@ -33,7 +33,7 @@ export const WiredVariableFxAudienceView: FC<Props> = ({ entries, initialToken, 
 
     return (
         <WiredNativeContext.Provider value={shellStyle === 'illumina'}>
-            <VoltCardView
+            <VoltCardView windowName="wired-variable-fx-audience"
                 className={`volt-wired volt-wired--official ${wiredStyleClassName(shellStyle)} volt-wired-fx-audience`}
                 theme="primary-slim"
                 isResizable={false}

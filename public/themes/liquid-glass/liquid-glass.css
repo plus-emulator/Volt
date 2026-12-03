@@ -4548,7 +4548,7 @@ input[type='radio']:active {
 
 /* A window that fills the screen has no rounded corners. */
 @layer volt-theme-force {
-    .draggable-window[data-volt-window='screen'] [data-volt-part='window'] {
+    .draggable-window[data-volt-window-mode='screen'] [data-volt-part='window'] {
         border-radius: 0 !important;
     }
 }

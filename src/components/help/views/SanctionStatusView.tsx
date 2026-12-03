@@ -31,7 +31,7 @@ export const SanctionSatusView: FC<{}> = (props) => {
     const sanctions = (sanctionInfo.sanctions ?? []).filter((entry) => entry?.reason?.length);
 
     return (
-        <VoltCardView className="volt-help min-w-0 w-[min(420px,calc(100vw-16px))] max-w-[calc(100vw-16px)] max-h-[calc(100vh-16px)]" theme="primary-slim">
+        <VoltCardView windowName="sanction-status" className="volt-help min-w-0 w-[min(420px,calc(100vw-16px))] max-w-[calc(100vw-16px)] max-h-[calc(100vh-16px)]" theme="primary-slim">
             <VoltCardHeaderView headerText={LocalizeText('help.sanction.info.title')} onCloseClick={() => setSanctionInfo(null)} />
             <VoltCardContentView className="text-black">
                 <div className="flex min-h-[170px] flex-col">

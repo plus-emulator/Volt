@@ -1,6 +1,6 @@
 import { FC, useMemo, useRef, useState } from 'react';
 import { Column, ColumnProps } from '..';
-import { DraggableWindow, DraggableWindowPosition, DraggableWindowProps } from '../draggable-window';
+import { DraggableWindow, DraggableWindowPosition, DraggableWindowProps, publicWindowName } from '../draggable-window';
 import { CardResizeHandle } from './CardResizeHandle';
 import { NativeFrameShadow } from './NativeFrameShadow';
 import { VoltCardContextProvider } from './VoltCardContext';
@@ -42,6 +42,7 @@ export const VoltCardView: FC<VoltCardViewProps> = (props) => {
         unconstrainedPosition,
         onPositionChange,
         touchPresentation,
+        windowName,
         ...rest
     } = props;
     const elementRef = useRef<HTMLDivElement>(null);
@@ -84,9 +85,10 @@ export const VoltCardView: FC<VoltCardViewProps> = (props) => {
                 touchPresentation={touchPresentation}
                 uniqueKey={uniqueKey}
                 windowPosition={windowPosition}
+                namesItsChild
             >
                 {hasNativeShadow && <NativeFrameShadow targetRef={elementRef} onReadyChange={setIsNativeShadowDrawn} />}
-                <Column classNames={getClassNames} gap={gap} innerRef={elementRef} overflow={resolvedOverflow} position={position} data-volt-part="window" {...rest}>
+                <Column classNames={getClassNames} gap={gap} innerRef={elementRef} overflow={resolvedOverflow} position={position} data-volt-part="window" data-volt-window={publicWindowName(windowName, uniqueKey)} {...rest}>
                     {children}
                     {isResizable && resolvedFrameStyle === 3 && <CardResizeHandle uniqueKey={uniqueKey} elementRef={elementRef} resizeAxis={resizeAxis} />}
                 </Column>

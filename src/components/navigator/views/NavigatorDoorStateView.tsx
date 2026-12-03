@@ -40,7 +40,7 @@ export const NavigatorDoorStateView: FC<{}> = (props) => {
     const isDoorbell = DOORBELL_STATES.indexOf(snapshot.state) >= 0;
 
     return (
-        <VoltCardView
+        <VoltCardView windowName="navigator-door-state"
             className="volt-navigator-doorbell min-w-0 w-[min(320px,calc(100vw-16px))] max-w-[calc(100vw-16px)] max-h-[calc(100vh-16px)]"
             theme="primary-slim"
         >

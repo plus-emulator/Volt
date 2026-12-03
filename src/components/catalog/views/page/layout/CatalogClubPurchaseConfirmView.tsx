@@ -61,7 +61,7 @@ export const CatalogClubPurchaseConfirmView: FC<CatalogClubPurchaseConfirmViewPr
     const title = titleText ?? LocalizeText('catalog.club.buy.confirm');
 
     return (
-        <VoltCardView
+        <VoltCardView windowName="catalog-club-purchase-confirm"
             aria-label={title}
             aria-modal="true"
             classNames={['volt-club-purchase-confirm']}

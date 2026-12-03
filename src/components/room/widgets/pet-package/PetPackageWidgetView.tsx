@@ -196,7 +196,7 @@ export const PetPackageWidgetView: FC<{}> = () => {
     const [width, height] = figure ? [280, 160] : [475, 250];
 
     return (
-        <DraggableWindow
+        <DraggableWindow windowName="pet-package"
             key={`${objectId}-${figure ? 'figure' : 'box'}`}
             handleSelector=".native0-header, .native3-title"
             initialPosition={centred(width, height)}

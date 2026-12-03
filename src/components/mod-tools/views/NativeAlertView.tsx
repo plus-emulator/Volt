@@ -33,7 +33,7 @@ const AlertWindow: FC<{ id: number; title: string; message: string }> = ({ id, t
     const height = 141 + (summaryHeight - 57);
 
     return (
-        <DraggableWindow handleSelector=".native3-title" initialPosition={{ x: Math.round((window.innerWidth - width) / 2), y: Math.round((window.innerHeight - height) / 2) }}>
+        <DraggableWindow windowName="mod-tools-alert" handleSelector=".native3-title" initialPosition={{ x: Math.round((window.innerWidth - width) / 2), y: Math.round((window.innerHeight - height) / 2) }}>
             <Native3Frame height={height} title={title} width={width} onClose={() => close(id)}>
                 <div ref={summaryRef} style={{ position: 'absolute', left: 27, top: 14, width: 210 }}>
                     <NativeText background={BODY_COLOR} maxWidth={210} text={message} textStyle="u_regular" />

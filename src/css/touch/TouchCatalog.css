@@ -2,13 +2,13 @@
 
 /* ---------- Window size ---------- */
 
-html[data-volt-device='tablet'] .draggable-window[data-volt-window='float']:has(> .volt-catalog-window) {
+html[data-volt-device='tablet'] .draggable-window[data-volt-window-mode='float']:has(> .volt-catalog-window) {
     width: min(780px, calc(100vw - 16px)) !important;
     min-width: 0 !important;
     max-width: none !important;
 }
 
-html[data-volt-device='tablet'] .draggable-window[data-volt-window='float'] > .volt-catalog-window {
+html[data-volt-device='tablet'] .draggable-window[data-volt-window-mode='float'] > .volt-catalog-window {
     width: 100% !important;
     min-width: 0 !important;
     max-width: none !important;

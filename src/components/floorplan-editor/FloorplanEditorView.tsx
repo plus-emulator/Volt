@@ -304,6 +304,7 @@ const OfficialFloorplanEditor: FC = () => {
             {roomVisible && (
                 <VoltCardView
                     uniqueKey="floorpan-editor"
+                    windowName="floorplan-editor"
                     frameStyle={3}
                     className="w-[662px] h-[600px]"
                     classNames={['volt-floorplan-window', ...(isTouch ? ['is-touch-editor'] : [])]}

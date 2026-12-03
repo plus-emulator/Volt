@@ -17,7 +17,7 @@ export const FurnitureExchangeCreditView: FC<{}> = () => {
     };
 
     return (
-        <DraggableWindow key={objectId} handleSelector=".native0-header" initialPosition={{ x: 100, y: 100 }}>
+        <DraggableWindow windowName="furniture-exchange-credit" key={objectId} handleSelector=".native0-header" initialPosition={{ x: 100, y: 100 }}>
             <Native0Frame
                 className="furniture-exchange-credit"
                 caption={LocalizeText('catalog.redeem.dialog.title')}

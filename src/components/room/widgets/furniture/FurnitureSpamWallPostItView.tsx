@@ -11,7 +11,7 @@ export const FurnitureSpamWallPostItView: FC<{}> = (props) => {
     if (objectId === -1) return null;
 
     return (
-        <DraggableWindow handleSelector=".drag-handler" initialPosition={{ x: 100, y: 100 }} windowPosition={DraggableWindowPosition.NOTHING}>
+        <DraggableWindow windowName="furniture-spam-wall-post-it" handleSelector=".drag-handler" initialPosition={{ x: 100, y: 100 }} windowPosition={DraggableWindowPosition.NOTHING}>
             <FurnitureStickieSheetView
                 color={color && color.length === 6 ? color : DEFAULT_STICKIE_COLOR}
                 showColors={canModify}

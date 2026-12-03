@@ -259,7 +259,7 @@ export const CameraWidgetEditorView: FC<CameraWidgetEditorViewProps> = (props) =
     }, []);
 
     return (
-        <VoltCardView className="volt-camera-editor" frameStyle={3} isResizable={false} style={{ resize: 'none' }}>
+        <VoltCardView windowName="camera-editor" className="volt-camera-editor" frameStyle={3} isResizable={false} style={{ resize: 'none' }}>
             <div className="volt-card-header-shell" data-volt-part="window-header">
                 <span className="volt-card-title" data-volt-part="window-title">
                     <CameraCenteredText

@@ -211,6 +211,61 @@ const readLiteralNames = (file, name) =>
     return [ ...names ].sort();
 };
 
+const WINDOW_TAGS = new Set([ 'VoltCardView', 'DraggableWindow', 'VoltCard' ]);
+// These draw the frame of other windows; the window that uses them gives the name.
+const WINDOW_FRAMES = new Set([ 'src/common/card/VoltCardView.tsx', 'src/layout/VoltCard.tsx', 'src/plugins/publicParts.tsx' ]);
+
+/**
+ * The values of data-volt-window: `windowName`, else `uniqueKey` without `volt-` at the start. A name from a template ends in `*`,
+ * because its end changes. Fails for a window that has neither and passes no props on, so every window has a name.
+ */
+const readWindowNames = files =>
+{
+    const names = new Set();
+    const unnamed = [];
+
+    for(const file of files.filter(file => file.endsWith('.tsx') && !WINDOW_FRAMES.has(relative(voltRoot, file))))
+    {
+        const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+
+        const visit = node =>
+        {
+            // A window part that takes its name from a prop is named where it is used, with a literal name.
+            if(ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node))
+            {
+                const attributes = node.attributes.properties;
+                const value = name =>
+                {
+                    const attribute = attributes.find(property => ts.isJsxAttribute(property) && property.name.getText() === name);
+                    let initializer = attribute?.initializer;
+
+                    if(initializer && ts.isJsxExpression(initializer)) initializer = initializer.expression;
+                    if(!initializer) return attribute ? null : undefined;
+                    if(ts.isStringLiteral(initializer) || ts.isNoSubstitutionTemplateLiteral(initializer)) return initializer.text;
+                    if(ts.isTemplateExpression(initializer)) return `${ initializer.head.text }*`;
+
+                    return null;
+                };
+                const windowName = value('windowName');
+                const uniqueKey = value('uniqueKey');
+                // null is a name from a prop, which the window that passes it on gives.
+                const name = windowName === undefined ? uniqueKey?.replace(/^volt-/, '') ?? uniqueKey : windowName;
+
+                if(name) names.add(name);
+                else if(name === undefined && WINDOW_TAGS.has(node.tagName.getText()) && !attributes.some(ts.isJsxSpreadAttribute)) unnamed.push(`${ relative(voltRoot, file) }:${ source.getLineAndCharacterOfPosition(node.getStart()).line + 1 }`);
+            }
+
+            ts.forEachChild(node, visit);
+        };
+
+        visit(source);
+    }
+
+    if(unnamed.length) throw new Error(`These windows have no windowName or uniqueKey, so theme CSS cannot select them:\n  ${ unnamed.join('\n  ') }`);
+
+    return [ ...names ].sort();
+};
+
 /** The contract files and their content. */
 export const buildContract = async () =>
 {
@@ -238,6 +293,10 @@ export const buildContract = async () =>
             drawnWhenGiven: root.drawnWhenGiven
         }),
         'part-names.json': json({ about: 'Values of data-volt-part on the building blocks of Volt. Theme CSS should select these, not Volt classes.', names: partNames }),
+        'windows.json': json({
+            about: 'Values of data-volt-window on the windows of Volt. A plugin window has its window id, such as "battlepass.main". A name that ends in * has a changing end; select it with [data-volt-window^="..."].',
+            names: readWindowNames(code)
+        }),
         'parts.json': json({
             about: 'Ids of the parts a theme can replace, and the names of the places that parts hold for other parts.',
             parts,

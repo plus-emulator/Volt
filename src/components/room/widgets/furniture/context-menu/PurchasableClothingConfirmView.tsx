@@ -74,7 +74,7 @@ export const PurchasableClothingConfirmView: FC<PurchasableClothingConfirmViewPr
     if (mode === MODE_DEFAULT) return null;
 
     return (
-        <VoltCardView className="volt-use-product-confirmation">
+        <VoltCardView windowName="purchasable-clothing-confirm" className="volt-use-product-confirmation">
             <VoltCardHeaderView headerText={LocalizeText('useproduct.widget.title.bind_clothing')} onCloseClick={onClose} />
             <VoltCardContentView center>
                 <div className="flex overflow-hidden gap-2">

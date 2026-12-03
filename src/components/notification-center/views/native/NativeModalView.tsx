@@ -47,7 +47,7 @@ export const NativeModalView: FC<{ children: ReactNode; offsetY?: number; baseWi
     if (keepOnTop) return createPortal(modal, document.getElementById('draggable-windows-container') ?? document.body);
 
     return (
-        <DraggableWindow disableDrag initialPosition={MODAL_ORIGIN} unconstrainedPosition>
+        <DraggableWindow windowName="modal" disableDrag initialPosition={MODAL_ORIGIN} unconstrainedPosition>
             {modal}
         </DraggableWindow>
     );

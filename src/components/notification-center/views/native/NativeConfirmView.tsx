@@ -35,7 +35,7 @@ export const NativeConfirmView: FC<NativeConfirmViewProps> = ({ title, message, 
     }, [message]);
 
     return (
-        <DraggableWindow dragStyle={{ filter: 'drop-shadow(2.828px 2.828px 2px rgba(0, 0, 0, 0.349))' }} handleSelector=".volt-card-header-shell" offsetTop={growth / 2} stayOnTop={stayOnTop}>
+        <DraggableWindow windowName="confirm" dragStyle={{ filter: 'drop-shadow(2.828px 2.828px 2px rgba(0, 0, 0, 0.349))' }} handleSelector=".volt-card-header-shell" offsetTop={growth / 2} stayOnTop={stayOnTop}>
             <section ref={frameRef} aria-label={title} className={`volt-alert volt-card-shell volt-card-frame-3 volt-native-confirm ${danger ? 'is-danger' : ''}`} data-volt-part="window" role="dialog" style={themeDangerFrame}>
                 <div className="volt-card-header-shell" data-volt-part="window-header">
                     <WiredMenuLabel align="center" className="volt-native-confirm-title" color={0xffffff} text={title} textStyle="u_frame_title" width={286} />

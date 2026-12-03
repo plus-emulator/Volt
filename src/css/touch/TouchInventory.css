@@ -11,7 +11,7 @@ html[data-volt-device='tablet'] .volt-inventory-window {
     --inv-tile: 50px;
 }
 
-html[data-volt-device='tablet'] .draggable-window[data-volt-window='float'] .volt-inventory-window {
+html[data-volt-device='tablet'] .draggable-window[data-volt-window-mode='float'] .volt-inventory-window {
     width: 384px !important;
     min-width: 0 !important;
     max-width: calc(100vw - 16px) !important;

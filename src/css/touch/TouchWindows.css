@@ -38,7 +38,7 @@ html[data-volt-touch='on'] {
 
 html[data-volt-layout='tablet-landscape'],
 html[data-volt-layout='tablet-portrait'] {
-    .draggable-window[data-volt-window='float'] .volt-card-shell > .volt-card-resize-handle {
+    .draggable-window[data-volt-window-mode='float'] .volt-card-shell > .volt-card-resize-handle {
         display: block !important;
         width: 24px !important;
         height: 24px !important;
@@ -47,10 +47,10 @@ html[data-volt-layout='tablet-portrait'] {
 
 /* ---------- Window modes ---------- */
 
-html[data-volt-touch='on'] .draggable-window[data-volt-window='screen'],
-html[data-volt-touch='on'] .draggable-window[data-volt-window='sheet'],
-html[data-volt-touch='on'] .draggable-window[data-volt-window='dock'],
-html[data-volt-touch='on'] .draggable-window[data-volt-window='dialog'] {
+html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='screen'],
+html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='sheet'],
+html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='dock'],
+html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='dialog'] {
     position: fixed !important;
     transform: none !important;
     filter: none !important;
@@ -58,7 +58,7 @@ html[data-volt-touch='on'] .draggable-window[data-volt-window='dialog'] {
     flex-direction: column;
 }
 
-html[data-volt-device='phone'] .draggable-window[data-volt-window='screen'] {
+html[data-volt-device='phone'] .draggable-window[data-volt-window-mode='screen'] {
     --volt-screen-header: 44px;
     --volt-screen-header-end: calc(var(--volt-safe-top) + var(--volt-screen-header));
     inset: 0 0 auto !important;
@@ -80,11 +80,11 @@ html[data-volt-device='phone'] .draggable-window[data-volt-window='screen'] {
 }
 
 /* The screen paints the frame behind the cutout and home indicator. */
-html[data-volt-device='phone'] .draggable-window[data-volt-window='screen'] > .volt-card-shell.volt-card-frame-3::before {
+html[data-volt-device='phone'] .draggable-window[data-volt-window-mode='screen'] > .volt-card-shell.volt-card-frame-3::before {
     display: none;
 }
 
-html[data-volt-touch='on'] .draggable-window[data-volt-window='sheet'] {
+html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='sheet'] {
     top: auto !important;
     right: 0 !important;
     bottom: 0 !important;
@@ -102,34 +102,34 @@ html[data-volt-touch='on'] .draggable-window[data-volt-window='sheet'] {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    html[data-volt-touch='on'] .draggable-window[data-volt-window='sheet'] {
+    html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='sheet'] {
         animation: volt-touch-sheet-enter 160ms ease-out;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html[data-volt-touch='on'] .draggable-window[data-volt-window='sheet'] {
+    html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='sheet'] {
         transition: none;
     }
 }
 
-html[data-volt-touch='on'] .draggable-window[data-volt-window='sheet'][data-volt-sheet-size='half'] {
+html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='sheet'][data-volt-sheet-size='half'] {
     height: 55%;
 }
 
-html[data-volt-touch='on'] .draggable-window[data-volt-window='sheet'][data-volt-dragging] {
+html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='sheet'][data-volt-dragging] {
     transition: none;
 }
 
-html[data-volt-layout='tablet-portrait'] .draggable-window[data-volt-window='sheet'] {
+html[data-volt-layout='tablet-portrait'] .draggable-window[data-volt-window-mode='sheet'] {
     height: 90%;
 }
 
-html[data-volt-layout='tablet-portrait'] .draggable-window[data-volt-window='sheet'][data-volt-sheet-size='half'] {
+html[data-volt-layout='tablet-portrait'] .draggable-window[data-volt-window-mode='sheet'][data-volt-sheet-size='half'] {
     height: 50%;
 }
 
-html[data-volt-touch='on'] .draggable-window[data-volt-window='dock'] {
+html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='dock'] {
     top: 0 !important;
     right: 0 !important;
     bottom: 0 !important;
@@ -139,7 +139,7 @@ html[data-volt-touch='on'] .draggable-window[data-volt-window='dock'] {
 }
 
 /* Secondary landscape panels keep room context around the frame. */
-html[data-volt-layout='phone-landscape'] .draggable-window[data-volt-window='dock'] {
+html[data-volt-layout='phone-landscape'] .draggable-window[data-volt-window-mode='dock'] {
     top: calc(4px + var(--volt-safe-top)) !important;
     right: calc(8px + var(--volt-safe-right)) !important;
     bottom: calc(4px + var(--volt-safe-bottom)) !important;
@@ -149,7 +149,7 @@ html[data-volt-layout='phone-landscape'] .draggable-window[data-volt-window='doc
     padding-right: 0;
 }
 
-html[data-volt-touch='on'] .draggable-window[data-volt-window='dialog'] {
+html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='dialog'] {
     top: calc((var(--volt-visual-height, 100dvh) + var(--volt-safe-top) - var(--volt-safe-bottom)) / 2) !important;
     left: calc((100% + var(--volt-safe-left) - var(--volt-safe-right)) / 2) !important;
     right: auto !important;
@@ -159,7 +159,7 @@ html[data-volt-touch='on'] .draggable-window[data-volt-window='dialog'] {
     translate: -50% -50%;
 }
 
-html[data-volt-touch='on'] .draggable-window:is([data-volt-window='screen'], [data-volt-window='sheet'], [data-volt-window='dock']) > :not(.volt-native-frame-shadow) {
+html[data-volt-touch='on'] .draggable-window:is([data-volt-window-mode='screen'], [data-volt-window-mode='sheet'], [data-volt-window-mode='dock']) > :not(.volt-native-frame-shadow) {
     flex: 1 1 auto;
     width: 100% !important;
     min-width: 0 !important;
@@ -170,21 +170,21 @@ html[data-volt-touch='on'] .draggable-window:is([data-volt-window='screen'], [da
     resize: none !important;
 }
 
-html[data-volt-touch='on'] .draggable-window[data-volt-window='dialog'] > :not(.volt-native-frame-shadow) {
+html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='dialog'] > :not(.volt-native-frame-shadow) {
     max-width: 100% !important;
     max-height: 100% !important;
 }
 
-html[data-volt-touch='on'] .draggable-window:not([data-volt-window='float']) > .volt-native-frame-shadow {
+html[data-volt-touch='on'] .draggable-window:not([data-volt-window-mode='float']) > .volt-native-frame-shadow {
     display: none;
 }
 
-html[data-volt-touch='on'] .draggable-window[data-volt-window='sheet'] > :not(.volt-native-frame-shadow) {
+html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='sheet'] > :not(.volt-native-frame-shadow) {
     padding-bottom: var(--volt-safe-bottom) !important;
 }
 
 /* Sheets have a drag handle over the header. */
-html[data-volt-touch='on'] .draggable-window[data-volt-window='sheet'] > :not(.volt-native-frame-shadow)::after {
+html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='sheet'] > :not(.volt-native-frame-shadow)::after {
     content: '';
     position: absolute;
     top: 3px;
@@ -235,7 +235,7 @@ html[data-volt-touch='on'] .draggable-window .volt-card-shell.volt-card-frame-3 
     padding-top: calc(var(--volt-touch-header) + 3px) !important;
 }
 
-html[data-volt-touch='on'] .draggable-window[data-volt-window='sheet']:not([data-volt-sheet-size='half']) .volt-card-shell.volt-card-frame-3 {
+html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='sheet']:not([data-volt-sheet-size='half']) .volt-card-shell.volt-card-frame-3 {
     --volt-touch-header: 48px;
     --volt-card-frame-3: url('../../assets/images/habbo-skin/touch/frame-touch-48.png');
 }
@@ -246,7 +246,7 @@ html[data-volt-touch='on'] .draggable-window .volt-card-shell.volt-card-frame-3:
     border-image-width: var(--volt-touch-header) 10px 10px 10px !important;
 }
 
-html[data-volt-touch='on'] .draggable-window[data-volt-window='sheet']:not([data-volt-sheet-size='half']) .volt-card-shell.volt-card-frame-3::before {
+html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='sheet']:not([data-volt-sheet-size='half']) .volt-card-shell.volt-card-frame-3::before {
     border-image-slice: 48 10 10 10 fill !important;
 }
 
@@ -291,12 +291,12 @@ html[data-volt-touch='on'] .draggable-window .volt-card-shell.volt-card-frame-3 
 
 /* A theme frame and close button replace the touch pictures. The frame keeps the touch header height. */
 html[data-volt-touch='on'][data-volt-images~='window.frame'] .draggable-window .volt-card-shell.volt-card-frame-3,
-html[data-volt-touch='on'][data-volt-images~='window.frame'] .draggable-window[data-volt-window='sheet']:not([data-volt-sheet-size='half']) .volt-card-shell.volt-card-frame-3 {
+html[data-volt-touch='on'][data-volt-images~='window.frame'] .draggable-window[data-volt-window-mode='sheet']:not([data-volt-sheet-size='half']) .volt-card-shell.volt-card-frame-3 {
     --volt-card-frame-3: var(--volt-image-window-frame);
 }
 
 html[data-volt-touch='on'][data-volt-images~='window.frame'] .draggable-window .volt-card-shell.volt-card-frame-3::before,
-html[data-volt-touch='on'][data-volt-images~='window.frame'] .draggable-window[data-volt-window='sheet']:not([data-volt-sheet-size='half']) .volt-card-shell.volt-card-frame-3::before {
+html[data-volt-touch='on'][data-volt-images~='window.frame'] .draggable-window[data-volt-window-mode='sheet']:not([data-volt-sheet-size='half']) .volt-card-shell.volt-card-frame-3::before {
     border-image-slice: var(--volt-card-frame-3-slice) fill !important;
 }
 

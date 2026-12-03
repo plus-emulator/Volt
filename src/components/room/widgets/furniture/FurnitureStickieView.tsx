@@ -30,7 +30,7 @@ export const FurnitureStickieView: FC<{}> = (props) => {
     const themeName = isThemedStickie(type) ? getStickieTypeName(type) : null;
 
     return (
-        <DraggableWindow handleSelector=".drag-handler" initialPosition={{ x: 100, y: 100 }} windowPosition={DraggableWindowPosition.NOTHING}>
+        <DraggableWindow windowName="furniture-stickie" handleSelector=".drag-handler" initialPosition={{ x: 100, y: 100 }} windowPosition={DraggableWindowPosition.NOTHING}>
             <FurnitureStickieSheetView
                 color={color && color.length === 6 ? color : DEFAULT_STICKIE_COLOR}
                 showColors={canModify && !themeName}

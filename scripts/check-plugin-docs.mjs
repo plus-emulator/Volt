@@ -91,6 +91,7 @@ const contractSection = () =>
     const values = readJson(join(sdk, 'contract/values.json'));
     const { images, drawnWhenGiven } = readJson(join(sdk, 'contract/images.json'));
     const partNames = readJson(join(sdk, 'contract/part-names.json')).names;
+    const windows = readJson(join(sdk, 'contract/windows.json')).names;
     const { parts, places } = readJson(join(sdk, 'contract/parts.json'));
     const cell = text => String(text).replaceAll('|', '\\|');
 
@@ -116,6 +117,12 @@ const contractSection = () =>
         'Values of `data-volt-part`. Select these in theme CSS.',
         '',
         partNames.map(name => `\`${ name }\``).join(', '),
+        '',
+        `### Window names (${ windows.length })`,
+        '',
+        'Values of `data-volt-window`. Select one window with `[data-volt-window="navigator"]`. A plugin window has its window id, such as `battlepass.main`. A name with `*` has a changing end: select it with `[data-volt-window^="poll-offer-"]`.',
+        '',
+        windows.map(name => `\`${ name }\``).join(', '),
         '',
         `### Parts a theme can replace (${ parts.length })`,
         '',

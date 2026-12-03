@@ -158,7 +158,7 @@ export const HelpWindow: FC<{ isVisible: boolean; setIsVisible: (isVisible: bool
     return (
         <HelpAlertContext.Provider value={setAlertKey}>
             {isOpen && (
-                <DraggableWindow disableDrag initialPosition={MODAL_ORIGIN} unconstrainedPosition>
+                <DraggableWindow windowName="help" disableDrag initialPosition={MODAL_ORIGIN} unconstrainedPosition>
                     <div className="volt-help-modal">
                         <div className="volt-help-backdrop" aria-hidden="true" />
                         <section

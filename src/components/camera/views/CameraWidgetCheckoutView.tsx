@@ -320,7 +320,7 @@ export const CameraWidgetCheckoutView: FC<CameraWidgetCheckoutViewProps> = (prop
     );
 
     return (
-        <VoltCardView className="volt-camera-checkout" frameStyle={3} isResizable={false} theme="primary-slim">
+        <VoltCardView windowName="camera-checkout" className="volt-camera-checkout" frameStyle={3} isResizable={false} theme="primary-slim">
             <div className="volt-card-header-shell" data-volt-part="window-header">
                 <span className="volt-card-title" data-volt-part="window-title">
                     <CameraCenteredText background={0x484949} color={0xffffff} text={LocalizeText('camera.confirm_phase.title')} textStyle="u_frame_title" width={340} />

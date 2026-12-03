@@ -267,11 +267,11 @@ html[data-volt-device='phone'] .volt-purse-container {
     margin-top: 2px;
 }
 
-html[data-volt-layout='phone-landscape']:has([data-volt-window='dock']) .volt-purse-compact {
+html[data-volt-layout='phone-landscape']:has([data-volt-window-mode='dock']) .volt-purse-compact {
     gap: 6px;
 }
 
-html[data-volt-layout='phone-landscape']:has([data-volt-window='dock']) .volt-purse-compact__amount {
+html[data-volt-layout='phone-landscape']:has([data-volt-window-mode='dock']) .volt-purse-compact__amount {
     display: none;
 }
 

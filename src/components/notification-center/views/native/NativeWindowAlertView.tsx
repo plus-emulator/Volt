@@ -65,7 +65,7 @@ export const NativeWindowAlertView: FC<NativeWindowAlertViewProps> = ({ title, m
     }, []);
 
     return (
-        <DraggableWindow dragStyle={{ filter: 'drop-shadow(2.828px 2.828px 2px rgba(0, 0, 0, 0.349))' }} handleSelector=".volt-card-header-shell" offsetTop={growth / 2}>
+        <DraggableWindow windowName="alert" dragStyle={{ filter: 'drop-shadow(2.828px 2.828px 2px rgba(0, 0, 0, 0.349))' }} handleSelector=".volt-card-header-shell" offsetTop={growth / 2}>
             <section ref={frameRef} aria-label={title} className="volt-alert volt-card-shell volt-card-frame-3 volt-native-confirm volt-native-window-alert" data-volt-part="window" role="alertdialog">
                 <div className="volt-card-header-shell" data-volt-part="window-header">
                     <span className="volt-card-title" data-volt-part="window-title">

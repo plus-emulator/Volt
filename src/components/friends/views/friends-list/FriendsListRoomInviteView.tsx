@@ -97,7 +97,7 @@ export const FriendsDialogFrameView: FC<PropsWithChildren<{
         [78, 20, 6, 6, width - 7, height - 7, 6, 6]
     ];
     const style: CSSProperties = { width, height };
-    return <DraggableWindow windowPosition={DraggableWindowPosition.NOTHING} initialPosition={initialPosition} unconstrainedPosition>
+    return <DraggableWindow windowName="friends-list-room-invite" windowPosition={DraggableWindowPosition.NOTHING} initialPosition={initialPosition} unconstrainedPosition>
         <div className={'friends-native-dialog ' + (className ?? 'volt-friends-' + (kind === 'invite' ? 'room-invite' : 'remove-confirmation'))}
             style={style} role="dialog" aria-labelledby={titleId}>
             <svg className="friends-dialog-frame" width={width} height={height} aria-hidden="true">

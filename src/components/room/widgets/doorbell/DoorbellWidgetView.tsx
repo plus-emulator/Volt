@@ -13,7 +13,7 @@ export const DoorbellWidgetView: FC = () => {
     if (!isVisible) return null;
 
     return (
-        <VoltCardView className="volt-widget-doorbell" theme="primary-slim">
+        <VoltCardView windowName="doorbell" className="volt-widget-doorbell" theme="primary-slim">
             <VoltCardHeaderView headerText={LocalizeText('navigator.doorbell.title')} onCloseClick={() => setDismissed(true)} />
             <VoltCardContentView gap={0} overflow="hidden">
                 <Column gap={2}>

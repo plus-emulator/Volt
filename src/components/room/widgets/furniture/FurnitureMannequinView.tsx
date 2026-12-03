@@ -88,7 +88,7 @@ export const FurnitureMannequinView: FC<{}> = (props) => {
     if (objectId === -1) return null;
 
     return (
-        <VoltCardView className="volt-mannequin no-resize" theme="primary-slim">
+        <VoltCardView windowName="furniture-mannequin" className="volt-mannequin no-resize" theme="primary-slim">
             <VoltCardHeaderView headerText={LocalizeText('mannequin.widget.title')} onCloseClick={onClose} />
             <VoltCardContentView center>
                 <div className="flex w-full gap-2 overflow-hidden">

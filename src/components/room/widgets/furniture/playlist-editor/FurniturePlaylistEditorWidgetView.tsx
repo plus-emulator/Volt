@@ -20,7 +20,7 @@ export const FurniturePlaylistEditorWidgetView: FC<{}> = (props) => {
     if (objectId === -1) return null;
 
     return (
-        <VoltCardView className="volt-playlist-editor-widget" theme="primary-slim">
+        <VoltCardView windowName="furniture-playlist-editor" className="volt-playlist-editor-widget" theme="primary-slim">
             <VoltCardHeaderView headerText={LocalizeText('playlist.editor.title')} onCloseClick={onClose} />
             <VoltCardContentView>
                 <div className="playlist-editor-layout flex flex-row gap-1 h-full min-h-0">

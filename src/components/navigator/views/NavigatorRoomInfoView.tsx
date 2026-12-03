@@ -205,7 +205,7 @@ export const NavigatorRoomInfoView: FC<NavigatorRoomInfoViewProps> = ({ onCloseC
     };
 
     return (
-        <VoltCardView
+        <VoltCardView windowName="navigator-room-info"
             className="volt-room-info"
             frameStyle={3}
             isResizable={false}

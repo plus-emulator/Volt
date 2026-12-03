@@ -255,7 +255,7 @@ export const AvatarInfoUseProductConfirmView: FC<AvatarInfoUseProductConfirmView
     if (!petData) return null;
 
     return (
-        <VoltCardView className="volt-use-product-confirmation">
+        <VoltCardView windowName="use-product-confirm" className="volt-use-product-confirmation">
             <VoltCardHeaderView headerText={LocalizeText('useproduct.widget.title', ['name'], [petData.name])} onCloseClick={onClose} />
             <VoltCardContentView center>
                 <Flex gap={2} overflow="hidden">

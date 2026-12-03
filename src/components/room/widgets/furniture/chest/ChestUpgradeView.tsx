@@ -34,7 +34,7 @@ export const ChestUpgradeView: FC<ChestUpgradeViewProps> = ({ chestTypeId, step,
     const buttonsTop = UPGRADE_BUTTONS_TOP + (error ? errorHeight + 10 : 0);
 
     return (
-    <VoltCardView className="volt-chest-upgrade-air" frameStyle={3} isResizable={false} style={{ width: 353, height: buttonsTop + 27 + 12 }} unconstrainedPosition>
+    <VoltCardView windowName="chest-upgrade" className="volt-chest-upgrade-air" frameStyle={3} isResizable={false} style={{ width: 353, height: buttonsTop + 27 + 12 }} unconstrainedPosition>
         <VoltCardHeaderView headerText="" onCloseClick={onClose}>
             <ChestTitle text={LocalizeText('wiredchests.upgrade.title')} />
         </VoltCardHeaderView>

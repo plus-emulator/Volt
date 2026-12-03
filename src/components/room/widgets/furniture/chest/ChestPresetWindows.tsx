@@ -186,7 +186,7 @@ const ChestPresetFrame: FC<ChestPresetFrameProps> = ({ title, width, sections, o
     const buttonWidth = Math.ceil((width - 29) / 2);
 
     return (
-        <VoltCardView className="volt-chest-preset" frameStyle={3} isResizable={false} style={{ width, height: footer + 38 }} unconstrainedPosition>
+        <VoltCardView windowName="chest-preset" className="volt-chest-preset" frameStyle={3} isResizable={false} style={{ width, height: footer + 38 }} unconstrainedPosition>
             <VoltCardHeaderView headerText="" onCloseClick={onCancel}>
                 <ChestTitle text={title} />
             </VoltCardHeaderView>

@@ -80,7 +80,7 @@ export const StartPanelView: FC<StartPanelProps> = ({
     }
 
     return (
-        <DraggableWindow
+        <DraggableWindow windowName="mod-tools"
             handleSelector=".native-frame__titlebar"
             initialPosition={{ x, y }}
             onPositionChange={(position) => onMove(position.x, position.y)}

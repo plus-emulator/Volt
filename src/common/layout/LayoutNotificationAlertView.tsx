@@ -42,7 +42,7 @@ export const LayoutNotificationAlertView: FC<LayoutNotificationAlertViewProps> =
     }, [classNames, type]);
 
     return (
-        <VoltCardView classNames={getClassNames} theme="primary-slim" {...rest}>
+        <VoltCardView windowName="alert" classNames={getClassNames} theme="primary-slim" {...rest}>
             <VoltCardHeaderView headerText={title} onCloseClick={onClose} />
             <VoltCardContentView grow className="text-black" gap={0} justifyContent="between" overflow="hidden">
                 {children}

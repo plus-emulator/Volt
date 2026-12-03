@@ -460,18 +460,18 @@ html[data-volt-layout^='phone'] .volt-friends-remove-confirmation {
 
 /* ---------- Messenger: desktop illumina look, touch sized ---------- */
 
-html[data-volt-touch='on'] .draggable-window[data-volt-window='float'] > .messenger-window {
+html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='float'] > .messenger-window {
     width: 390px;
     min-width: 390px;
     height: min(640px, calc(var(--volt-visual-height, 100dvh) - 32px));
 }
 
 /* Tablet sheets follow the onscreen keyboard. */
-html[data-volt-touch='on'] .draggable-window[data-volt-window='sheet']:has(> .messenger-window) {
+html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='sheet']:has(> .messenger-window) {
     bottom: var(--volt-keyboard-inset, 0px) !important;
 }
 
-html[data-volt-device='phone'] .draggable-window[data-volt-window='screen']:has(> :is(.messenger-window, .volt-friends-touch)) {
+html[data-volt-device='phone'] .draggable-window[data-volt-window-mode='screen']:has(> :is(.messenger-window, .volt-friends-touch)) {
     --volt-screen-header: 48px;
 }
 
@@ -837,7 +837,7 @@ html[data-volt-touch='on'] .messenger-window {
 }
 
 
-html[data-volt-device='phone'] .draggable-window[data-volt-window='screen'] > .messenger-window {
+html[data-volt-device='phone'] .draggable-window[data-volt-window-mode='screen'] > .messenger-window {
     --messenger-bottom: 8px;
 
     .messenger-drag {

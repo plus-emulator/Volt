@@ -31,7 +31,7 @@ export const AvatarInfoRentableBotChatView: FC<AvatarInfoRentableBotChatViewProp
     };
 
     return (
-        <DraggableWindow
+        <DraggableWindow windowName="bot-chat"
             dragStyle={{ top: getObjectLocation.y, left: getObjectLocation.x }}
             handleSelector=".drag-handler"
             windowPosition={DraggableWindowPosition.NOTHING}

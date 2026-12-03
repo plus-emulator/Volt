@@ -3,19 +3,19 @@
 
 /* ---------- Window shell & AIR touch header ---------- */
 
-html[data-volt-touch='on'] .draggable-window:is([data-volt-window='sheet'], [data-volt-window='dock']):has(> .volt-floorplan-window) {
+html[data-volt-touch='on'] .draggable-window:is([data-volt-window-mode='sheet'], [data-volt-window-mode='dock']):has(> .volt-floorplan-window) {
     min-width: 0 !important;
     max-width: none !important;
 }
 
-html[data-volt-device='tablet'] .draggable-window[data-volt-window='float']:has(> .volt-floorplan-window) {
+html[data-volt-device='tablet'] .draggable-window[data-volt-window-mode='float']:has(> .volt-floorplan-window) {
     width: min(740px, calc(100vw - 24px)) !important;
     min-width: 0 !important;
     max-width: none !important;
 }
 
-html[data-volt-device='tablet'] .draggable-window[data-volt-window='float'] > .volt-floorplan-window.volt-card-shell.volt-card-frame-3,
-html[data-volt-device='tablet'] .draggable-window[data-volt-window='float'] > .volt-floorplan-window.volt-card-shell {
+html[data-volt-device='tablet'] .draggable-window[data-volt-window-mode='float'] > .volt-floorplan-window.volt-card-shell.volt-card-frame-3,
+html[data-volt-device='tablet'] .draggable-window[data-volt-window-mode='float'] > .volt-floorplan-window.volt-card-shell {
     width: 100% !important;
     min-width: 0 !important;
     max-width: none !important;
@@ -35,12 +35,12 @@ html[data-volt-touch='on'] .volt-floorplan-window.volt-card-shell.volt-card-fram
     padding: calc(var(--volt-touch-header, 44px) + 3px) 0 0 !important;
 }
 
-html[data-volt-touch='on'] .draggable-window[data-volt-window='sheet']:not([data-volt-sheet-size='half']) .volt-floorplan-window.volt-card-shell.volt-card-frame-3 {
+html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='sheet']:not([data-volt-sheet-size='half']) .volt-floorplan-window.volt-card-shell.volt-card-frame-3 {
     --volt-card-frame-3: url('../../assets/images/habbo-skin/touch/frame-touch-48.png');
 }
 
 html[data-volt-touch='on'][data-volt-images~='window.frame'] .volt-floorplan-window.volt-card-shell.volt-card-frame-3,
-html[data-volt-touch='on'][data-volt-images~='window.frame'] .draggable-window[data-volt-window='sheet']:not([data-volt-sheet-size='half']) .volt-floorplan-window.volt-card-shell.volt-card-frame-3 {
+html[data-volt-touch='on'][data-volt-images~='window.frame'] .draggable-window[data-volt-window-mode='sheet']:not([data-volt-sheet-size='half']) .volt-floorplan-window.volt-card-shell.volt-card-frame-3 {
     --volt-card-frame-3: var(--volt-image-window-frame);
 }
 

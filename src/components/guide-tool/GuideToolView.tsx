@@ -91,7 +91,7 @@ export const GuideToolView: FC<{}> = (props) => {
     if (!isVisible) return null;
 
     return (
-        <VoltCardView className="volt-guide-tool" theme="primary-slim">
+        <VoltCardView windowName="guide-tool" className="volt-guide-tool" theme="primary-slim">
             <VoltCardHeaderView headerText={headerText ?? LocalizeText('guide.help.guide.tool.title')} noCloseButton={noCloseButton} onCloseClick={(event) => processAction('close')} />
             <VoltCardContentView className="text-black">
                 {sessionState === GuideSessionState.GUIDE_TOOL_MENU && (

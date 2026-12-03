@@ -35,7 +35,7 @@ export const FurnitureFriendFurniView: FC<{}> = (props) => {
         const lockStage = partnerConfirmed ? 2 : stage;
 
         return (
-            <VoltCardView className="volt-engraving-lock" theme="primary-slim">
+            <VoltCardView windowName="furniture-friend-furni" className="volt-engraving-lock" theme="primary-slim">
                 <VoltCardHeaderView headerText={LocalizeText('friend.furniture.confirm.lock.caption')} onCloseClick={cancelLock ?? onClose} />
                 <VoltCardContentView>
                     <h5 className="text-black text-center font-bold mt-2 mb-2">{LocalizeText('friend.furniture.confirm.lock.subtitle')}</h5>
@@ -62,7 +62,7 @@ export const FurnitureFriendFurniView: FC<{}> = (props) => {
         const engravingTypeClass = type === 3 || type === 4 ? `engraving-lock-${type}` : '';
 
         return (
-            <DraggableWindow handleSelector=".volt-engraving-lock-view">
+            <DraggableWindow windowName="furniture-friend-furni" handleSelector=".volt-engraving-lock-view">
                 <div className={`volt-engraving-lock-view ${engravingTypeClass}`.trim()}>
                     <button type="button" className="engraving-lock-close" onClick={onClose} aria-label="Close" />
                     <div className="engraving-lock-avatar engraving-lock-avatar--left">

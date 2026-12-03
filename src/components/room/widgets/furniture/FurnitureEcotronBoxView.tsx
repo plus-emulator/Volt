@@ -76,7 +76,7 @@ export const FurnitureEcotronBoxView: FC<{}> = () => {
     };
 
     return (
-        <DraggableWindow
+        <DraggableWindow windowName="furniture-ecotron-box"
             handleSelector=".volt-ecotron-box"
             initialPosition={{ x: 100, y: 100 }}
             unconstrainedPosition

@@ -36,7 +36,7 @@ export const FurnitureLabelSettingsCardView: FC<FurnitureLabelSettingsCardViewPr
     const visibilityLabel = localizeWithFallback('widget.furniture_label.settings.visibility', 'Who can see this label?');
 
     return (
-        <DraggableWindow handleSelector=".volt-furni-label-settings__titlebar">
+        <DraggableWindow windowName="furniture-label-settings" handleSelector=".volt-furni-label-settings__titlebar">
             <section className="volt-furni-label-settings" role="dialog" aria-label={title}>
                 <div className="volt-furni-label-settings__chrome" aria-hidden="true" />
                 <div className="volt-furni-label-settings__titlebar">

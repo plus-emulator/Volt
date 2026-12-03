@@ -2,11 +2,12 @@
 
 The contract is the list of names that a theme uses. It has its own version. Inside one version, names are only added, so a theme keeps working in a Volt update with the same main contract version. A theme states the version it is made for in `contract` of `theme.json`.
 
-The SDK has the same lists as files: `volt-plugin-sdk/contract/values.json`, `images.json`, `part-names.json` and `parts.json`, and a schema for `theme.json`. The theme template takes them from there.
+The SDK has the same lists as files: `volt-plugin-sdk/contract/values.json`, `images.json`, `part-names.json`, `windows.json` and `parts.json`, and a schema for `theme.json`. The theme template takes them from there.
 
 - **Values** are CSS variables on the page root. A theme sets them in `tokens`. Some values are read only by a few windows, so a change shows only there.
 - **Images** replace pictures of Volt in `images`. Each image is also a CSS variable on the page root, such as `--volt-image-window-frame`.
 - **Part names** are the values of `data-volt-part` on the building blocks of Volt. Theme CSS selects them.
+- **Window names** are the values of `data-volt-window` on each window. Theme CSS selects one window with them, for example `[data-volt-window="navigator"] [data-volt-part="window-header"]`.
 - **Parts** are the ids that theme code can replace with `theme.parts.replace`.
 - **Named places** are places that a part holds for another part. A theme part marks them with `Place`.
 
@@ -180,6 +181,12 @@ A sliced image takes border sizes: top, right, bottom, left. An image with "more
 Values of `data-volt-part`. Select these in theme CSS.
 
 `button`, `chat-field`, `friend-bar`, `menu`, `menu-item`, `notification`, `part-failed`, `purse`, `room-tools`, `tab`, `theme-picker`, `toolbar`, `toolbar-item`, `window`, `window-close`, `window-content`, `window-header`, `window-tabs`, `window-title`
+
+### Window names (130)
+
+Values of `data-volt-window`. Select one window with `[data-volt-window="navigator"]`. A plugin window has its window id, such as `battlepass.main`. A name with `*` has a changing end: select it with `[data-volt-window^="poll-offer-"]`.
+
+`achievements`, `air-chooser-*`, `alert`, `area-hide`, `avatar-editor`, `badge-leaderboard`, `bot-chat`, `breed-monster-plants-confirm`, `breed-pets-result`, `build-height`, `camera`, `camera-checkout`, `camera-editor`, `campaign-calendar`, `catalog`, `catalog-club-purchase-confirm`, `catalog-gift`, `catalog-purchase-confirm`, `chat-history`, `chat-widget-window`, `chest-preset`, `chest-upgrade`, `chest-wired-upgrade`, `collectibles-hub`, `collectibles-reward-box`, `confirm`, `cursed-dragon-adoption`, `custom-stack-height`, `daily-tasks`, `daily-tasks-unclaimed`, `doorbell`, `effectbox`, `floorplan-editor`, `floorplan-import-export`, `football-gate`, `friends`, `friends-category-manager`, `friends-list-room-invite`, `furni-gift`, `furniture-chest`, `furniture-chest-log`, `furniture-ecotron-box`, `furniture-exchange-credit`, `furniture-friend-furni`, `furniture-label-settings`, `furniture-mannequin`, `furniture-mystery-trophy`, `furniture-playlist-editor`, `furniture-recolor`, `furniture-spam-wall-post-it`, `furniture-stickie`, `furniture-wired-chest-reward`, `furniture-youtube-display`, `group-alert`, `group-created`, `group-creator`, `group-forum`, `group-information`, `group-invitation`, `group-manager`, `group-members`, `guide-tool`, `habbicon-hub`, `habbicon-purchase`, `habbopages`, `hc-center`, `help`, `image-position-editor`, `inventory`, `inventory-delete`, `marketplace-offer`, `messenger`, `mini-camera`, `mod-tools`, `mod-tools-alert`, `modal`, `monster-plant-seed-confirm`, `name-change`, `navigator`, `navigator-door-state`, `navigator-room-creator`, `navigator-room-info`, `navigator-room-link`, `persistent-messenger`, `pet-package`, `photo-viewer`, `plugin-status`, `poll-cancel-*`, `poll-offer-*`, `poll-question-*`, `purchasable-clothing-confirm`, `quest-completed`, `quest-details`, `quests`, `reward-track`, `reward-track-premium`, `room-dimmer`, `room-filter`, `room-promote-edit`, `room-settings`, `room-settings-confirm`, `room-toner`, `sanction-status`, `snowwar-exit-confirmation`, `snowwar-games-main`, `snowwar-leaderboard`, `targeted-offer`, `trax-editor`, `trophy`, `use-product-confirm`, `user-profile`, `user-settings`, `user-settings-*`, `variables-explorer`, `variables-explorer-bulk-delete`, `variables-explorer-holder`, `variables-explorer-holders`, `vault`, `wired`, `wired-array-inspector`, `wired-contract-editor`, `wired-creator-tools`, `wired-link`, `wired-link-connections`, `wired-message-editor`, `wired-monitor-error-info`, `wired-room-logs`, `wired-self-donation`, `wired-transaction-logs`, `wired-variable-fx-audience`
 
 ### Parts a theme can replace (44)
 

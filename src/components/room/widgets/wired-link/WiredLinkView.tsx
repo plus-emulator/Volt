@@ -43,7 +43,7 @@ export const WiredLinkView: FC<{}> = () => {
             color={current ? 0x287346 : 0x555555} background={background} />;
     };
     return (
-        <VoltCardView frameStyle={3} nativeShadow resizeAxis="vertical" className="volt-wired-link-air volt-wired-link-air--owner" role="dialog" aria-label={title}>
+        <VoltCardView windowName="wired-link" frameStyle={3} nativeShadow resizeAxis="vertical" className="volt-wired-link-air volt-wired-link-air--owner" role="dialog" aria-label={title}>
             <VoltCardHeaderView headerText="" onCloseClick={closeWiredLink}><NativeText text={title} textStyle="u_frame_title" background={0x367897} overrides={{ color: 0xffffff }} /></VoltCardHeaderView>
             <div className="volt-wired-link-air__client">
                 <WiredLinkBorder kind="input" color={0xdce8ec} className="volt-wired-link-air__summary">

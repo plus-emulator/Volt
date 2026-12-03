@@ -88,7 +88,7 @@ export const CatalogPurchaseConfirmView: FC<CatalogPurchaseConfirmViewProps> = (
     ].filter(Boolean);
 
     return (
-        <VoltCardView
+        <VoltCardView windowName="catalog-purchase-confirm"
             innerRef={dialogRef}
             aria-label={title}
             aria-modal="true"

@@ -51,7 +51,7 @@ export const NameChangeView: FC<{}> = (props) => {
     if (!isVisible) return null;
 
     return (
-        <VoltCardView className="volt-change-username" theme="primary-slim">
+        <VoltCardView windowName="name-change" className="volt-change-username" theme="primary-slim">
             <VoltCardHeaderView headerText={LocalizeText(titleKey)} onCloseClick={() => onAction('close')} />
             <VoltCardContentView className="text-black">
                 {layout === INIT && <NameChangeInitView onAction={onAction} />}

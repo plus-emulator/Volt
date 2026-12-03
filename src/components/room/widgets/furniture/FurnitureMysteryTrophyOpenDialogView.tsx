@@ -20,7 +20,7 @@ export const FurnitureMysteryTrophyOpenDialogView: FC<FurnitureMysteryTrophyOpen
     if (objectId === -1) return null;
 
     return (
-        <VoltCardView
+        <VoltCardView windowName="furniture-mystery-trophy"
             isResizable={false}
             className="volt-mysterytrophy-dialog min-w-0 w-[min(400px,calc(100vw-16px))] max-w-[calc(100vw-16px)] max-h-[calc(100vh-16px)]"
             theme="primary-slim"

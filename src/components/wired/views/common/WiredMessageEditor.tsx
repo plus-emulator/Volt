@@ -126,7 +126,7 @@ export const WiredMessageEditor: FC<WiredMessageEditorProps> = ({ value, onChang
     const popup = open && !disabled
         ? createPortal(
               <WiredNativeContext.Provider value={true}>
-              <VoltCardView
+              <VoltCardView windowName="wired-message-editor"
                   className="volt-wired volt-wired--official volt-wired--style-illumina volt-wired-message-editor"
                   theme="primary-slim"
                   isResizable={false}

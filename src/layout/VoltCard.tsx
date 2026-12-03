@@ -1,5 +1,5 @@
 import { DetailedHTMLProps, HTMLAttributes, MouseEvent, PropsWithChildren, Ref, useRef, useImperativeHandle } from 'react';
-import { DraggableWindow, DraggableWindowPosition, DraggableWindowProps } from '../common';
+import { DraggableWindow, DraggableWindowPosition, DraggableWindowProps, publicWindowName } from '../common';
 import { CardResizeHandle } from '../common/card/CardResizeHandle';
 import { classNames } from './classNames';
 import { VoltItemCountBadge } from './VoltItemCountBadge';
@@ -21,6 +21,7 @@ const VoltCardRoot = ({
     offsetLeft = 0,
     offsetTop = 0,
     className = null,
+    windowName,
     children,
     ...rest
 }: VoltCardRootProps) => {
@@ -38,6 +39,7 @@ const VoltCardRoot = ({
             offsetTop={offsetTop}
             uniqueKey={uniqueKey}
             windowPosition={windowPosition}
+            namesItsChild
         >
             <div
                 ref={elementRef}
@@ -47,6 +49,7 @@ const VoltCardRoot = ({
                     className
                 )}
                 data-volt-part="window"
+                data-volt-window={publicWindowName(windowName, uniqueKey)}
                 {...rest}
             >
                 {children}

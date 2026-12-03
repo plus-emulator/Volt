@@ -39,7 +39,7 @@ export const FurnitureYoutubeDisplayView: FC<{}> = (FurnitureYoutubeDisplayViewP
     const playing = currentVideoState === null ? true : currentVideoState === YoutubeVideoPlaybackStateEnum.PLAYING;
 
     return (
-        <VoltCardView className="youtube-tv-widget">
+        <VoltCardView windowName="furniture-youtube-display" className="youtube-tv-widget">
             <VoltCardHeaderView headerText={LocalizeText('catalog.page.youtube_tvs')} onCloseClick={onClose} />
             <VoltCardContentView>
                 <div className="row size-full">

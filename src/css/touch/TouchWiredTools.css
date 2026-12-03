@@ -19,7 +19,7 @@ html[data-volt-touch='on'] .draggable-window :is(
     font-size: 14px;
 }
 
-html[data-volt-touch='on'] .draggable-window[data-volt-window='sheet'] :is(
+html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='sheet'] :is(
     .volt-wired-menu,
     .volt-wired-logs,
     .volt-wired-txlogs,
@@ -60,7 +60,7 @@ html[data-volt-touch='on'] .draggable-window .volt-card-shell.volt-wired-touch-c
     font-family: HabboAirUbuntu, Ubuntu, Arial, sans-serif;
 }
 
-html[data-volt-touch='on'] .draggable-window[data-volt-window='sheet']:not([data-volt-sheet-size='half']) .volt-card-shell.volt-wired-touch-card {
+html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='sheet']:not([data-volt-sheet-size='half']) .volt-card-shell.volt-wired-touch-card {
     --volt-touch-header: 48px;
 }
 
@@ -96,14 +96,14 @@ html[data-volt-touch='on'] .draggable-window .volt-card-shell.volt-wired-touch-c
     filter: brightness(0.85) !important;
 }
 
-html[data-volt-touch='on'] .draggable-window[data-volt-window='dialog'] .volt-variables-explorer-bulk-delete.volt-card-shell {
+html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='dialog'] .volt-variables-explorer-bulk-delete.volt-card-shell {
     width: min(380px, calc(100vw - 16px)) !important;
     min-width: 0 !important;
     max-width: calc(100vw - 16px) !important;
 }
 
 /* Tablet floating dimensions stay within the viewport instead of desktop 700-880 px widths. */
-html[data-volt-device='tablet'] .draggable-window[data-volt-window='float'] {
+html[data-volt-device='tablet'] .draggable-window[data-volt-window-mode='float'] {
     .volt-wired-menu.volt-card-shell {
         width: min(560px, calc(100vw - 16px)) !important;
         min-width: 0 !important;

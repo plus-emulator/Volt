@@ -52,7 +52,7 @@ export const LayoutTrophyView: FC<LayoutTrophyViewProps> = (props) => {
     const nameWidth = useAutoFieldWidth(senderName);
 
     return (
-        <DraggableWindow handleSelector=".volt-layout-trophy">
+        <DraggableWindow windowName="trophy" handleSelector=".volt-layout-trophy">
             <div className={`volt-layout-trophy trophy-${theme + 1}`}>
                 <div className="trophy-header" style={{ backgroundColor: `#${background.toString(16)}` }}>
                     <SubpixelText text={title} textStyle="u_bold_default" background={background} width={TITLE_FIELD_WIDTH} align="cell" />

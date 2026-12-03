@@ -7,7 +7,7 @@ html[data-volt-touch='on'] .draggable-window:has(> .volt-wired--touch-collapsed)
     pointer-events: none !important;
 }
 
-html[data-volt-device='tablet'] .draggable-window[data-volt-window='float'] > .volt-wired.volt-wired--official {
+html[data-volt-device='tablet'] .draggable-window[data-volt-window-mode='float'] > .volt-wired.volt-wired--official {
     width: min(400px, calc(100vw - 24px)) !important;
     min-width: 0 !important;
     max-width: calc(100vw - 24px) !important;
@@ -26,7 +26,7 @@ html[data-volt-touch='on'] .volt-wired.volt-wired--official {
     filter: none;
 }
 
-html[data-volt-touch='on'] .draggable-window[data-volt-window='sheet']:not([data-volt-sheet-size='half']) > .volt-wired.volt-wired--official {
+html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='sheet']:not([data-volt-sheet-size='half']) > .volt-wired.volt-wired--official {
     --volt-touch-header: 48px;
 }
 
@@ -37,7 +37,7 @@ html[data-volt-touch='on'] .volt-wired.volt-wired--official:not(.volt-wired--sty
 }
 
 html[data-volt-touch='on']
-    .draggable-window[data-volt-window='sheet']:not([data-volt-sheet-size='half'])
+    .draggable-window[data-volt-window-mode='sheet']:not([data-volt-sheet-size='half'])
     > .volt-wired.volt-wired--official:not(.volt-wired--style-illumina):not(.volt-wired--volter)::before {
     border-image-source: url('../../assets/images/habbo-skin/touch/frame-touch-48.png') !important;
     border-image-slice: 48 10 10 10 fill !important;
@@ -1234,7 +1234,7 @@ html[data-volt-touch='on'] .volt-wired-fx-audience__actions {
 
 /* ---------- Wired Contracts editor ---------- */
 
-html[data-volt-device='tablet'] .draggable-window[data-volt-window='float'] > .wired-contract {
+html[data-volt-device='tablet'] .draggable-window[data-volt-window-mode='float'] > .wired-contract {
     width: min(440px, calc(100vw - 24px)) !important;
     max-height: calc(var(--volt-visual-height, 100dvh) - 64px) !important;
 }

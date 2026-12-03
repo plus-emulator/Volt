@@ -566,7 +566,7 @@ export const FurnitureChestView: FC = () => {
     return (
         <>
             {/* ===== MAIN WINDOW (chest_generic) ===== */}
-            <VoltCardView
+            <VoltCardView windowName="furniture-chest"
                 className={`volt-chest-air ${isFurni ? 'is-furni' : 'is-coins'}`}
                 frameStyle={3}
                 initialPosition={{ x: 60, y: 50 }}
@@ -766,7 +766,7 @@ export const FurnitureChestView: FC = () => {
 
             {/* ===== LOG ===== */}
             {showLog && (
-                <VoltCardView className="volt-widget-chest-log" theme="primary-slim" style={{ width: 520 }}>
+                <VoltCardView windowName="furniture-chest-log" className="volt-widget-chest-log" theme="primary-slim" style={{ width: 520 }}>
                     <VoltCardHeaderView headerText={LocalizeText('wiredchests.logs.title')} onCloseClick={() => setShowLog(false)} />
                     <VoltCardContentView>
                         <Column gap={1}>

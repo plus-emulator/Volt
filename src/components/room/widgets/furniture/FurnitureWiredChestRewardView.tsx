@@ -60,7 +60,7 @@ export const FurnitureWiredChestRewardView: FC = () => {
     if (!open) return null;
 
     return (
-        <VoltCardView theme="primary-slim" className="volt-wired-chest-reward" style={{ width: 340 }}>
+        <VoltCardView windowName="furniture-wired-chest-reward" theme="primary-slim" className="volt-wired-chest-reward" style={{ width: 340 }}>
             <VoltCardHeaderView headerText={title} onCloseClick={close} />
             <VoltCardContentView>
                 <Column gap={2}>

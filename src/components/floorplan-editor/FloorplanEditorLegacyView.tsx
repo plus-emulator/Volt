@@ -287,6 +287,7 @@ export const FloorplanEditorLegacyView: FC<Props> = ({ externalSession }) => {
             {isVisible && (
                 <VoltCardView
                     uniqueKey="floorpan-editor"
+                    windowName="floorplan-editor"
                     className="w-[1010px] h-[620px]"
                     classNames={['volt-floorplan-window', ...(isTouch ? ['is-touch-editor', 'is-touch-legacy'] : [])]}
                     theme="primary-slim"
