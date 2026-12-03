@@ -76,9 +76,12 @@ jobs:
           (cd Volt && corepack yarn install --immutable)
 
       # A plain Vite build, the same output the live hotel serves.
+      # Each theme folder then stands alone, so a hotel can install any set of themes.
       - name: Build client
         working-directory: Volt
-        run: corepack yarn vite build
+        run: |
+          corepack yarn vite build
+          node scripts/theme-folders.mjs
 
       # The installer's update command checks the download against SHA256SUMS.
       # plugins/ and themes/ belong to the hotel, so a release never ships files there.
