@@ -86,6 +86,7 @@ const Header = ({ volt, season, state, isBusy, buyGoldPass, buyLevel }: { volt: 
             </div>
             <div className="battlepass-level">
                 <div className="battlepass-emblem" data-gold={state.goldPass || undefined} data-wide={state.level > 99 || undefined} title={volt.text('battlepass.tier', { level: state.level })}>
+                    <div className="battlepass-plate" />
                     <EmblemShape />
                     <div className="battlepass-emblem__level">{state.level}</div>
                 </div>
@@ -116,7 +117,10 @@ const Header = ({ volt, season, state, isBusy, buyGoldPass, buyLevel }: { volt: 
             <div className="battlepass-gold" data-active={state.goldPass || undefined}>
                 <TicketIcon size={33} />
                 {state.goldPass ? (
-                    <div className="battlepass-gold__active">{volt.text('battlepass.gold.active')}</div>
+                    <div className="battlepass-gold__active">
+                        <div className="battlepass-plate" />
+                        <div className="battlepass-gold__text">{volt.text('battlepass.gold.active')}</div>
+                    </div>
                 ) : season.goldPass.amount > 0 ? (
                     <div className="battlepass-buy">
                         <Button variant="primary" disabled={isBusy} onClick={() => buyGoldPass()}>
@@ -136,45 +140,54 @@ const Header = ({ volt, season, state, isBusy, buyGoldPass, buyLevel }: { volt: 
 const MoreRewards = ({ volt, rewards }: { volt: VoltPluginApi; rewards: Reward[] }) => (
     <div className="battlepass-reward" data-small title={rewards.map((reward) => rewardName(volt, reward)).join('\n')}>
         <div className="battlepass-reward__picture">
-            <div className="battlepass-reward__more">+{rewards.length}</div>
+            <div className="battlepass-reward__more">
+                <div>+{rewards.length}</div>
+            </div>
         </div>
     </div>
 );
 
-/** Centres a button of the theme on a whole pixel: a button of odd width in a footer of even width gets one pixel of room. */
-const useWholePixelCentre = (hasButton: boolean) => {
+/**
+ * Centres the content of a footer on a whole pixel, so a button of the theme and the padlock stay sharp. The footer gets the
+ * part of a pixel that is left over as room on its right.
+ */
+const useWholePixelCentre = (selector: string | null) => {
     const footer = useRef<HTMLDivElement>(null);
 
     useLayoutEffect(() => {
         const element = footer.current;
-        const button = element?.querySelector<HTMLElement>('[data-volt-part="button"]');
+        const content = selector ? element?.querySelector<HTMLElement>(selector) : null;
 
-        if (!hasButton || !element || !button) return;
+        if (!element || !content) return;
 
         const fit = () => {
             element.style.paddingRight = '';
-            element.style.paddingRight = (element.clientWidth - button.offsetWidth) % 2 ? '1px' : '';
+            const spare = element.clientWidth - content.getBoundingClientRect().width;
+            const rest = spare - 2 * Math.floor(spare / 2);
+
+            element.style.paddingRight = rest > 0.01 ? `${rest}px` : '';
         };
         const observer = new ResizeObserver(fit);
 
         fit();
-        observer.observe(button);
+        observer.observe(content);
         observer.observe(element, { box: 'border-box' });
 
         return () => {
             observer.disconnect();
             element.style.paddingRight = '';
         };
-    }, [hasButton]);
+    }, [selector]);
 
     return footer;
 };
 
-const FOOTERS = { later: null, ready: null, claimed: 'battlepass.claimed', locked: 'battlepass.locked' } as const;
+/** The part of each footer that must start on a whole pixel. */
+const CENTRED = { later: null, ready: '[data-volt-part="button"]', claimed: null, locked: '.battlepass-card__status', empty: null } as const;
 
 const Card = ({ volt, tier, track, state, waiting, claim, buyGoldPass }: { volt: VoltPluginApi; tier: Tier; track: Track; state: PassState; waiting: string | null } & Pick<PassWindowProps, 'claim' | 'buyGoldPass'>) => {
     const cardOf = cardState(tier, track, state);
-    const footerRef = useWholePixelCentre(cardOf === 'ready');
+    const footerRef = useWholePixelCentre(CENTRED[cardOf]);
 
     if (cardOf === 'empty') return <div className="battlepass-card" data-track={track} data-state="empty" />;
 
@@ -183,7 +196,6 @@ const Card = ({ volt, tier, track, state, waiting, claim, buyGoldPass }: { volt:
     const more = rewards.slice(shown.length);
     const isWaiting = waiting === `${track}:${tier.level}`;
     const click = cardOf === 'ready' ? () => claim(tier.level, track) : cardOf === 'locked' ? () => buyGoldPass(true) : undefined;
-    const footer = FOOTERS[cardOf];
 
     // The whole card takes the click, so the "Claim" button only shows the action in the look of the theme.
     return (
@@ -207,19 +219,21 @@ const Card = ({ volt, tier, track, state, waiting, claim, buyGoldPass }: { volt:
                         <TickMark />
                     </div>
                 )}
-                {cardOf === 'locked' && (
-                    <div className="battlepass-card__locked">
-                        <PadlockIcon />
-                    </div>
-                )}
             </div>
             <div className="battlepass-card__footer" ref={footerRef}>
                 {cardOf === 'ready' ? (
                     <Button variant="secondary" disabled={waiting !== null}>
                         {volt.text('battlepass.claim')}
                     </Button>
+                ) : cardOf === 'locked' ? (
+                    <div className="battlepass-card__status">
+                        <div className="battlepass-card__locked">
+                            <PadlockIcon />
+                        </div>
+                        <div>{volt.text('battlepass.locked')}</div>
+                    </div>
                 ) : (
-                    <div>{footer ? volt.text(footer) : volt.text('battlepass.tier.xp', { xp: tier.xpNeeded.toLocaleString() })}</div>
+                    <div>{cardOf === 'claimed' ? volt.text('battlepass.claimed') : volt.text('battlepass.tier.xp', { xp: tier.xpNeeded.toLocaleString() })}</div>
                 )}
             </div>
         </button>
@@ -230,6 +244,7 @@ const Card = ({ volt, tier, track, state, waiting, claim, buyGoldPass }: { volt:
 const TrackLabel = ({ track, text }: { track: Track; text: string }) => (
     <div className="battlepass-label" data-track={track}>
         <div className="battlepass-ticket">
+            <div className="battlepass-plate" />
             <TicketShape />
             <div className="battlepass-ticket__text">{text}</div>
         </div>

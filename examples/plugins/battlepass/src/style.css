@@ -1,8 +1,8 @@
 /*
  * The frame, the title, the close button and the buttons of the window are parts of the theme. The inside is the stage of the
- * pass, with the same art in every theme. Its corners take the radius of the theme.
- * A theme can set four colours: --battlepass-gold and --battlepass-free for the two tracks, --battlepass-stage for the stage
- * behind them, and --battlepass-progress for the points bar and the tier line.
+ * pass. This file draws the stage of the standard look. A theme paints it in its own style with the --battlepass-* values,
+ * which docs/plugins/interface-parts.md lists. The layout is the same in every theme.
+ * In the values of cards, labels and the emblem, currentColor is the colour of the track.
  * Volt colours every span, p, label and button in a window, so the text of the window is in div elements.
  */
 @import "tailwindcss/theme.css" layer(theme);
@@ -16,20 +16,31 @@
     --bp-xp: var(--battlepass-progress, #62d83c);
     --bp-stage-deep: color-mix(in srgb, var(--bp-stage) 68%, #000000);
     --bp-stage-lift: color-mix(in srgb, var(--bp-stage) 78%, #ffffff);
-    --bp-groove: color-mix(in srgb, var(--bp-stage) 46%, #000000);
-    --bp-ink: color-mix(in srgb, var(--bp-stage) 30%, #000000);
-    --bp-text: #ffffff;
-    --bp-muted: color-mix(in srgb, var(--bp-stage) 24%, #ffffff);
+    --bp-groove: var(--battlepass-bar-groove, color-mix(in srgb, var(--bp-stage) 46%, #000000));
+    --bp-ink: var(--battlepass-ink, color-mix(in srgb, var(--bp-stage) 30%, #000000));
+    --bp-text: var(--battlepass-text, #ffffff);
+    --bp-muted: var(--battlepass-text-muted, color-mix(in srgb, var(--bp-stage) 24%, #ffffff));
+    --bp-shine: var(--battlepass-shine, #ffffff);
+    --bp-focus: var(--battlepass-focus, #ffffff);
+    --bp-chip: var(--battlepass-chip, linear-gradient(180deg, var(--bp-stage-lift) 0 50%, var(--bp-stage) 50% 100%));
     --bp-xp-light: color-mix(in srgb, var(--bp-xp) 62%, #ffffff);
     --bp-xp-ink: color-mix(in srgb, var(--bp-xp) 24%, #000000);
-    --bp-radius: max(6px, calc(var(--volt-card-radius, 6px) - 6px));
-    --bp-card-radius: max(6px, calc(var(--volt-card-radius, 6px) / 2));
+    --bp-xp-fill: var(--battlepass-bar-fill, linear-gradient(180deg, var(--bp-xp-light) 0 40%, var(--bp-xp) 40% 100%));
+    --bp-divider: var(--battlepass-bar-divider, var(--bp-ink));
+    --bp-radius: var(--battlepass-radius, max(6px, calc(var(--volt-card-radius, 6px) - 6px)));
+    --bp-card-radius: var(--battlepass-radius, max(6px, calc(var(--volt-card-radius, 6px) / 2)));
+    /* Without a cut of the theme these two are not valid, so a plate is not clipped and keeps its shadow. */
+    --bp-clip: polygon(var(--battlepass-plate-cut) 0, 100% 0, 100% calc(100% - var(--battlepass-plate-cut)), calc(100% - var(--battlepass-plate-cut)) 100%, 0 100%, 0 var(--battlepass-plate-cut));
+    --bp-cut-in: max(0px, var(--battlepass-plate-cut) - 0.59px);
+    --bp-clip-in: polygon(var(--bp-cut-in) 0, 100% 0, 100% calc(100% - var(--bp-cut-in)), calc(100% - var(--bp-cut-in)) 100%, 0 100%, 0 var(--bp-cut-in));
     --bp-column: 100px;
     --bp-gap: 8px;
     --bp-card: 136px;
     --bp-footer: 29px;
     --bp-picture: 80px;
     --bp-picture-top: 4px;
+    --bp-small: 40px;
+    --bp-small-gap: 7px;
     --bp-line: 32px;
     --bp-control: 28px;
     --bp-edge: 10px;
@@ -45,10 +56,12 @@
     min-height: 0;
     border: 1px solid var(--bp-ink);
     border-radius: var(--bp-radius);
-    background:
+    background: var(
+        --battlepass-stage-fill,
         var(--bp-floor) 0 0 / 64px 32px,
         radial-gradient(ellipse 70% 60% at 50% 45%, color-mix(in srgb, var(--bp-stage-lift) 55%, transparent), transparent),
-        linear-gradient(180deg, var(--bp-stage), var(--bp-stage-deep));
+        linear-gradient(180deg, var(--bp-stage), var(--bp-stage-deep))
+    );
     color: var(--bp-text);
     font-size: 12px;
     line-height: 16px;
@@ -61,12 +74,13 @@
 
 /* Text with a dark edge of one pixel and a heavier foot, as in a game. Each use names the colour of its edge in --bp-o. */
 .battlepass-reward__label,
-.battlepass-reward__more,
+.battlepass-reward__more > div,
 .battlepass-ticket__text,
 .battlepass-emblem__level {
-    color: #ffffff;
+    color: var(--battlepass-card-text, #ffffff);
     font-weight: 700;
-    text-shadow:
+    text-shadow: var(
+        --battlepass-outline,
         -1px -1px 0 var(--bp-o),
         0 -1px 0 var(--bp-o),
         1px -1px 0 var(--bp-o),
@@ -77,7 +91,51 @@
         1px 1px 0 var(--bp-o),
         -1px 2px 0 var(--bp-o),
         0 2px 0 var(--bp-o),
-        1px 2px 0 var(--bp-o);
+        1px 2px 0 var(--bp-o)
+    );
+}
+
+/* The type of the amounts, the names and the labels. Without a value of the theme it is the type of the window. */
+.battlepass-reward__label,
+.battlepass-reward__more,
+.battlepass-ticket__text,
+.battlepass-emblem__level,
+.battlepass-card__footer,
+.battlepass-point > div,
+.battlepass-gold__active,
+.battlepass-season__name,
+.battlepass-purse__level {
+    font-family: var(--battlepass-font);
+    text-transform: var(--battlepass-text-case);
+}
+
+/*
+ * The plate of a theme under a label, the emblem and the gold mark: an edge of one pixel around a fill. The standard look
+ * draws pictures there instead; --battlepass-art: 0 shows the plates and hides the pictures. A cut takes off the upper left
+ * and the lower right corner, and the cut of the fill is smaller, so the edge has the same width on the cut.
+ */
+.battlepass-plate {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--battlepass-round);
+    background: var(--battlepass-plate-edge, transparent);
+    box-shadow: var(--battlepass-shadow);
+    clip-path: var(--bp-clip);
+    opacity: calc(1 - var(--battlepass-art, 1));
+}
+
+.battlepass-plate::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border-radius: max(0px, var(--battlepass-round, 0px) - 1px);
+    background: var(--battlepass-plate-fill, transparent);
+    clip-path: var(--bp-clip-in);
+}
+
+.battlepass-ticket__shape,
+.battlepass-emblem__shape {
+    opacity: var(--battlepass-art, 1);
 }
 
 .battlepass-icon {
@@ -111,11 +169,11 @@
     gap: 12px;
     min-height: 64px;
     padding: 8px var(--bp-edge);
-    background: color-mix(in srgb, var(--bp-ink) 50%, transparent);
+    background: var(--battlepass-header-fill, color-mix(in srgb, var(--bp-ink) 50%, transparent));
     box-shadow:
-        inset 0 1px 0 rgb(255 255 255 / 0.16),
+        inset 0 1px 0 color-mix(in srgb, var(--bp-shine) 16%, transparent),
         inset 0 -1px 0 var(--bp-ink),
-        0 1px 0 rgb(255 255 255 / 0.1);
+        0 1px 0 color-mix(in srgb, var(--bp-shine) 10%, transparent);
 }
 
 .battlepass-divider {
@@ -124,7 +182,7 @@
     width: 1px;
     margin: 4px 0;
     background: var(--bp-ink);
-    box-shadow: 1px 0 0 rgb(255 255 255 / 0.12);
+    box-shadow: 1px 0 0 color-mix(in srgb, var(--bp-shine) 12%, transparent);
 }
 
 .battlepass-season {
@@ -141,7 +199,7 @@
     line-height: 18px;
     font-weight: 700;
     overflow-wrap: anywhere;
-    text-shadow: 0 2px 0 var(--bp-ink);
+    text-shadow: var(--battlepass-outline, 0 2px 0 var(--bp-ink));
 }
 
 .battlepass-season__ends {
@@ -169,6 +227,7 @@
     flex: none;
     width: 40px;
     height: 44px;
+    color: var(--bp-track);
 }
 
 .battlepass-emblem[data-gold] {
@@ -247,8 +306,9 @@
     position: relative;
     height: 14px;
     border: 2px solid var(--bp-ink);
-    border-radius: 4px;
+    border-radius: var(--battlepass-round, 4px);
     background: var(--bp-groove);
+    box-shadow: var(--battlepass-bar-glow);
     overflow: hidden;
 }
 
@@ -257,7 +317,8 @@
     top: 0;
     bottom: 0;
     left: 0;
-    background: linear-gradient(180deg, var(--bp-xp-light) 0 40%, var(--bp-xp) 40% 100%);
+    border-radius: var(--battlepass-round);
+    background: var(--bp-xp-fill);
 }
 
 .battlepass-xp::after {
@@ -265,7 +326,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: repeating-linear-gradient(90deg, transparent 0 var(--bp-segment), var(--bp-ink) var(--bp-segment) calc(var(--bp-segment) + 2px));
+    background: repeating-linear-gradient(90deg, transparent 0 var(--bp-segment), var(--bp-divider) var(--bp-segment) calc(var(--bp-segment) + 2px));
 }
 
 /* A button and its price are one group. */
@@ -285,7 +346,7 @@
     font-weight: 700;
     line-height: 16px;
     white-space: nowrap;
-    text-shadow: 0 1px 0 var(--bp-ink);
+    text-shadow: var(--battlepass-outline, 0 1px 0 var(--bp-ink));
 }
 
 .battlepass-gold {
@@ -317,19 +378,37 @@
 
 /* The mark has the height of the buttons beside it. */
 .battlepass-gold__active {
+    position: relative;
+    isolation: isolate;
     display: flex;
     align-items: center;
     height: var(--bp-control);
     padding: 0 12px 1px;
-    border: 1px solid color-mix(in srgb, var(--bp-gold) 26%, #000000);
-    border-radius: calc(var(--bp-control) / 2);
-    background: linear-gradient(180deg, color-mix(in srgb, var(--bp-gold) 62%, #ffffff) 0 50%, var(--bp-gold) 50% 100%);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.45);
-    color: color-mix(in srgb, var(--bp-gold) 18%, #000000);
+    color: var(--bp-gold);
     font-size: 13px;
     line-height: 16px;
     font-weight: 700;
     white-space: nowrap;
+}
+
+.battlepass-gold__active::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border: 1px solid color-mix(in srgb, var(--bp-gold) 26%, #000000);
+    border-radius: calc(var(--bp-control) / 2);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--bp-gold) 62%, #ffffff) 0 50%, var(--bp-gold) 50% 100%);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.45);
+    opacity: var(--battlepass-art, 1);
+}
+
+.battlepass-gold__active .battlepass-plate {
+    z-index: -1;
+}
+
+.battlepass-gold__text {
+    color: var(--battlepass-card-text, color-mix(in srgb, var(--bp-gold) 18%, #000000));
 }
 
 /* The stage without a season. */
@@ -340,7 +419,7 @@
     font-size: 13px;
     font-weight: 700;
     text-align: center;
-    text-shadow: 0 1px 0 var(--bp-ink);
+    text-shadow: var(--battlepass-outline, 0 1px 0 var(--bp-ink));
 }
 
 /* Tracks. On a window with a fixed height, as on a phone, the row of the tier line takes the free height. */
@@ -371,6 +450,7 @@
     --bp-track-deep: color-mix(in srgb, var(--bp-track) 70%, var(--bp-shade));
     --bp-track-band: color-mix(in srgb, var(--bp-track) 22%, var(--bp-shade));
     --bp-o: color-mix(in srgb, var(--bp-shade) 55%, #000000);
+    color: var(--bp-track);
 }
 
 /* Each track has its colour and the dark colour that it fades to. */
@@ -390,7 +470,7 @@
     position: relative;
 }
 
-/* A light behind the gold ticket. */
+/* A light behind the gold ticket, with rays in the standard look. With the plates of a theme it is half as strong. */
 .battlepass-label[data-track="Gold"]::before,
 .battlepass-label[data-track="Gold"]::after {
     content: "";
@@ -403,11 +483,13 @@
 
 .battlepass-label[data-track="Gold"]::before {
     background: radial-gradient(closest-side, color-mix(in srgb, var(--bp-gold) 62%, transparent), color-mix(in srgb, var(--bp-gold) 22%, transparent) 55%, transparent);
+    opacity: calc(0.5 + var(--battlepass-art, 1) / 2);
 }
 
 .battlepass-label[data-track="Gold"]::after {
     background: repeating-conic-gradient(from 7.5deg, color-mix(in srgb, var(--bp-gold) 30%, transparent) 0 15deg, transparent 15deg 30deg);
     mask-image: radial-gradient(closest-side, #000000 30%, transparent 92%);
+    opacity: var(--battlepass-art, 1);
 }
 
 /* The ticket starts on a whole pixel, also in a label column of odd width. */
@@ -427,6 +509,16 @@
 .battlepass-ticket__shape {
     position: absolute;
     inset: 0;
+}
+
+/* The plate of a label is 40 px high, lower than the ticket of the standard look. */
+.battlepass-ticket .battlepass-plate {
+    inset: 8px 0;
+}
+
+/* The plate of the emblem is square, so a round corner of a theme makes a disc. */
+.battlepass-emblem .battlepass-plate {
+    inset: 2px 0;
 }
 
 .battlepass-ticket__body {
@@ -449,7 +541,7 @@
 
 .battlepass-ticket__text {
     position: relative;
-    max-width: 74px;
+    max-width: calc(84px - var(--battlepass-art, 1) * 10px);
     padding-bottom: 2px;
     font-size: 13px;
     line-height: 15px;
@@ -473,15 +565,15 @@
     margin: 0;
     padding: 0;
     border: 1px solid var(--bp-ink);
-    border-radius: 6px;
-    background: linear-gradient(180deg, var(--bp-stage-lift) 0 50%, var(--bp-stage) 50% 100%);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2);
+    border-radius: var(--battlepass-round, 6px);
+    background: var(--bp-chip);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bp-shine) 20%, transparent);
     cursor: pointer;
     transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .battlepass-arrow svg {
-    color: #ffffff;
+    color: var(--bp-text);
 }
 
 .battlepass-arrow:disabled {
@@ -505,7 +597,7 @@
 }
 
 .battlepass-arrow:focus-visible {
-    outline: 2px solid #ffffff;
+    outline: 2px solid var(--bp-focus);
     outline-offset: 1px;
 }
 
@@ -557,9 +649,10 @@
     height: var(--bp-card);
     margin: 0;
     padding: 0;
-    border: 1px solid var(--bp-o);
+    border: 1px solid var(--battlepass-card-edge, var(--bp-o));
     border-radius: var(--bp-card-radius);
-    background: linear-gradient(180deg, var(--bp-track-light), var(--bp-track) 46%, var(--bp-track-deep));
+    background: var(--battlepass-card-fill, linear-gradient(180deg, var(--bp-track-light), var(--bp-track) 46%, var(--bp-track-deep)));
+    box-shadow: var(--battlepass-shadow);
     font: inherit;
     text-align: center;
     cursor: default;
@@ -573,14 +666,15 @@
     position: absolute;
     z-index: 2;
     inset: 0;
-    border: 1px solid rgb(255 255 255 / 0.4);
-    border-radius: calc(var(--bp-card-radius) - 1px);
+    border: 1px solid color-mix(in srgb, var(--bp-shine) 40%, transparent);
+    border-radius: max(0px, var(--bp-card-radius) - 1px);
     pointer-events: none;
 }
 
 .battlepass-card[data-state="empty"] {
     border: 1px dashed color-mix(in srgb, var(--bp-muted) 45%, transparent);
     background: color-mix(in srgb, var(--bp-ink) 30%, transparent);
+    box-shadow: none;
 }
 
 .battlepass-card[data-state="empty"]::before {
@@ -590,13 +684,13 @@
 /* A card that is not reached yet keeps the colour of its track, with the light off. */
 .battlepass-card[data-state="later"],
 .battlepass-card[data-state="locked"]:not([data-reached]) {
-    --bp-track: color-mix(in srgb, var(--bp-lit) 58%, var(--bp-shade));
+    --bp-track: color-mix(in srgb, var(--bp-lit) 58%, var(--battlepass-dim, var(--bp-shade)));
     --bp-glow: 0.22;
 }
 
 .battlepass-card[data-state="later"]::before,
 .battlepass-card[data-state="locked"]:not([data-reached])::before {
-    border-color: rgb(255 255 255 / 0.2);
+    border-color: color-mix(in srgb, var(--bp-shine) 20%, transparent);
 }
 
 /* A claimed card is done: its picture fades back and a large tick sits on it. */
@@ -623,27 +717,25 @@
 }
 
 .battlepass-tick__edge {
-    stroke: var(--bp-xp-ink);
+    stroke: var(--battlepass-sign-fill, var(--bp-xp-ink));
     stroke-width: 11;
 }
 
 .battlepass-tick__fill {
-    stroke: var(--bp-xp-light);
+    stroke: var(--battlepass-tick, var(--bp-xp-light));
     stroke-width: 6;
 }
 
-/* A ready card has a white frame, a ring outside its edge and a shine that crosses it. */
+/* A ready card has a frame, a ring outside its edge and a shine that crosses it. */
 .battlepass-card[data-state="ready"] {
     --bp-glow: 0.9;
-    border-color: #ffffff;
-    box-shadow:
-        0 0 0 1px var(--bp-o),
-        0 0 0 3px color-mix(in srgb, var(--bp-track-light) 55%, transparent);
+    border-color: var(--battlepass-ready, #ffffff);
+    box-shadow: var(--battlepass-ready-ring, 0 0 0 1px var(--bp-o), 0 0 0 3px color-mix(in srgb, var(--bp-track-light) 55%, transparent));
     cursor: pointer;
 }
 
 .battlepass-card[data-state="ready"]::before {
-    border: 2px solid #ffffff;
+    border: 2px solid var(--battlepass-ready, #ffffff);
 }
 
 /* The button of a ready card stands above the white frame. */
@@ -659,7 +751,7 @@
     bottom: 0;
     left: 0;
     width: 36px;
-    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.6), transparent);
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--battlepass-glow, #ffffff) 60%, transparent), transparent);
     transform: translateX(-80px) skewX(-18deg);
     animation: battlepass-shine 3.6s cubic-bezier(0.77, 0, 0.175, 1) infinite;
     pointer-events: none;
@@ -695,7 +787,7 @@
     }
 
     .battlepass-arrow:not(:disabled):hover {
-        background: linear-gradient(180deg, color-mix(in srgb, var(--bp-stage-lift) 80%, #ffffff) 0 50%, var(--bp-stage-lift) 50% 100%);
+        background: linear-gradient(color-mix(in srgb, var(--bp-text) 16%, transparent) 0 0), var(--bp-chip);
     }
 }
 
@@ -709,7 +801,7 @@
 
 /* The ring of focus stands apart from the white frame of a ready card, and fits in the edge of the scroller. */
 .battlepass-card:focus-visible {
-    outline: 2px solid #ffffff;
+    outline: 2px solid var(--bp-focus);
     outline-offset: 2px;
 }
 
@@ -744,9 +836,9 @@
     gap: 4px;
     min-height: 0;
     background: radial-gradient(
-        circle at 50% calc(var(--bp-picture-top) + var(--bp-picture) / 2),
-        rgb(255 255 255 / var(--bp-glow)) 0,
-        rgb(255 255 255 / calc(var(--bp-glow) * 0.45)) 26px,
+        circle at 50% var(--bp-glow-at, calc(var(--bp-picture-top) + var(--bp-picture) / 2)),
+        color-mix(in srgb, var(--battlepass-glow, #ffffff) calc(var(--bp-glow) * 100%), transparent) 0,
+        color-mix(in srgb, var(--battlepass-glow, #ffffff) calc(var(--bp-glow) * 45%), transparent) 26px,
         transparent 50px
     );
 }
@@ -758,21 +850,28 @@
     justify-content: center;
     gap: 4px;
     height: var(--bp-footer);
-    border-top: 1px solid var(--bp-o);
-    background: var(--bp-track-band);
-    color: #ffffff;
+    border-top: 1px solid var(--battlepass-card-edge, var(--bp-o));
+    background: var(--battlepass-card-band, var(--bp-track-band));
     font-size: 11px;
     line-height: 12px;
     font-weight: 700;
     white-space: nowrap;
 }
 
-/* A padlock sits in the upper right corner of a gold card without the gold pass. */
+/* The footer keeps the colour of the track for its paint, and gives its text the text colour. */
+.battlepass-card__footer > div {
+    color: var(--battlepass-card-text, #ffffff);
+}
+
+/* A gold card without the gold pass shows a padlock beside its footer text. */
+.battlepass-card__status {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
 .battlepass-card__locked {
-    position: absolute;
-    z-index: 1;
-    top: 5px;
-    right: 5px;
+    flex: none;
 }
 
 .battlepass-padlock {
@@ -785,23 +884,23 @@
 }
 
 .battlepass-padlock__edge {
-    stroke: var(--bp-o);
+    stroke: var(--battlepass-sign-edge, var(--bp-o));
     stroke-width: 4;
 }
 
 .battlepass-padlock__shackle {
-    stroke: #e6ecf5;
+    stroke: var(--battlepass-sign-fill, #e6ecf5);
     stroke-width: 2;
 }
 
 .battlepass-padlock__body {
-    fill: color-mix(in srgb, var(--bp-lit) 78%, #ffffff);
-    stroke: var(--bp-o);
+    fill: var(--battlepass-sign-fill, color-mix(in srgb, var(--bp-lit) 78%, #ffffff));
+    stroke: var(--battlepass-sign-edge, var(--bp-o));
     stroke-width: 2;
 }
 
 .battlepass-padlock__hole {
-    fill: var(--bp-o);
+    fill: var(--battlepass-sign-edge, var(--bp-o));
 }
 
 /* Rewards. A picture is as large as a whole factor allows, and its amount or name lies over its foot. */
@@ -853,16 +952,42 @@
     font-variant-numeric: tabular-nums;
 }
 
-/* Rewards that share a card take a place of even width each, so the pair is centred on a whole pixel. */
+/*
+ * Rewards that share a card stand in two rows: the picture on the left, its amount on the right. Rows and pictures have an
+ * even size, so every picture starts on a whole pixel, with room to the edge of the card.
+ */
+.battlepass-card__rewards[data-count="2"] {
+    --bp-glow-at: 50%;
+    display: grid;
+    grid-template-columns: var(--bp-small) minmax(0, 1fr);
+    grid-auto-rows: var(--bp-small);
+    align-content: center;
+    gap: var(--bp-small-gap) 4px;
+    padding: 0 8px;
+}
+
 .battlepass-reward[data-small] {
-    flex: 0 0 46px;
+    display: contents;
+}
+
+.battlepass-reward[data-small] .battlepass-reward__picture {
+    width: var(--bp-small);
+    height: var(--bp-small);
 }
 
 .battlepass-reward[data-small] .battlepass-reward__label {
-    padding-right: 1px;
-    padding-left: 1px;
-    font-size: 13px;
+    position: static;
+    align-self: center;
+    padding: 2px 1px 1px;
+    font-size: 15px;
+    line-height: 16px;
+    text-align: center;
+    white-space: nowrap;
     -webkit-line-clamp: 1;
+}
+
+.battlepass-card__rewards[data-count="2"] .battlepass-card__claimed {
+    top: round(down, 50% - 20px, 1px);
 }
 
 .battlepass-reward__more {
@@ -871,10 +996,10 @@
     justify-content: center;
     width: 40px;
     height: 40px;
-    padding-bottom: 2px;
-    border: 1px solid var(--bp-o);
-    border-radius: 20px;
-    background: var(--bp-track-band);
+    padding-bottom: calc(var(--battlepass-art, 1) * 2px);
+    border: 1px solid var(--battlepass-card-edge, var(--bp-o));
+    border-radius: var(--battlepass-round, 20px);
+    background: var(--battlepass-card-band, var(--bp-track-band));
     font-size: 16px;
     line-height: 16px;
 }
@@ -890,8 +1015,9 @@
     width: calc(100% - var(--bp-column) / 2);
     height: 14px;
     border: 2px solid var(--bp-ink);
-    border-radius: 7px;
+    border-radius: var(--battlepass-round, 7px);
     background: var(--bp-groove);
+    box-shadow: var(--battlepass-bar-glow);
     overflow: hidden;
 }
 
@@ -901,8 +1027,9 @@
     top: 0;
     bottom: 0;
     left: -2px;
-    border-right: 2px solid var(--bp-ink);
-    background: linear-gradient(180deg, var(--bp-xp-light) 0 40%, var(--bp-xp) 40% 100%);
+    border-right: 2px solid var(--bp-divider);
+    border-radius: var(--battlepass-round);
+    background: var(--bp-xp-fill);
 }
 
 .battlepass-point {
@@ -921,10 +1048,10 @@
     height: 26px;
     padding: 0 0 1px;
     border: 2px solid var(--bp-ink);
-    border-radius: 13px;
-    background: var(--bp-stage-lift);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
-    color: #ffffff;
+    border-radius: var(--battlepass-round, 13px);
+    background: var(--battlepass-chip, var(--bp-stage-lift));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bp-shine) 18%, transparent);
+    color: var(--bp-text);
     font-size: 12px;
     line-height: 12px;
     font-weight: 700;
@@ -936,8 +1063,8 @@
 }
 
 .battlepass-point[data-reached] > div {
-    background: linear-gradient(180deg, var(--bp-xp-light) 0 45%, var(--bp-xp) 45% 100%);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.4);
+    background: var(--battlepass-bar-fill, linear-gradient(180deg, var(--bp-xp-light) 0 45%, var(--bp-xp) 45% 100%));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bp-shine) 40%, transparent), var(--battlepass-bar-glow, 0 0 transparent);
     color: var(--bp-xp-ink);
 }
 
@@ -957,6 +1084,8 @@
         --bp-footer: 23px;
         --bp-picture: 60px;
         --bp-picture-top: 1px;
+        --bp-small: 34px;
+        --bp-small-gap: 3px;
         --bp-edge: 8px;
     }
 
@@ -997,8 +1126,8 @@
     padding: 0 8px;
     border: 1px solid var(--bp-ink);
     border-radius: var(--volt-card-radius, 6px);
-    background: linear-gradient(180deg, var(--bp-stage), var(--bp-stage-deep));
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
+    background: var(--battlepass-stage-fill, linear-gradient(180deg, var(--bp-stage), var(--bp-stage-deep)));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bp-shine) 16%, transparent), var(--battlepass-shadow, 0 0 transparent);
     font: inherit;
     cursor: pointer;
 }
@@ -1016,12 +1145,12 @@
 }
 
 .battlepass-purse__level {
-    color: #ffffff;
+    color: var(--bp-text);
     font-size: 12px;
     line-height: 16px;
     font-weight: 700;
     white-space: nowrap;
-    text-shadow: 0 1px 0 var(--bp-ink);
+    text-shadow: var(--battlepass-outline, 0 1px 0 var(--bp-ink));
 }
 
 .battlepass-purse__bar {
@@ -1035,6 +1164,6 @@
 }
 
 .battlepass-purse:focus-visible {
-    outline: 2px solid #ffffff;
+    outline: 2px solid var(--bp-focus);
     outline-offset: 1px;
 }

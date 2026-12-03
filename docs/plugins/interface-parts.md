@@ -220,9 +220,50 @@ export const RewardItem = ({ volt, reward, small }: { volt: VoltPluginApi; rewar
 
 The CSS of a plugin sits in the layer `volt-plugins`, above the CSS of Volt. So a plugin rule wins over a Volt rule, whatever the selector, and theme CSS wins over the plugin rule. Only a Volt rule with `!important` wins over a plugin rule with `!important`. Inside a window, Volt gives `span`, `p`, `label` and `button` the text colour and the font of the window. Put text that needs its own colour or size in a `div`. Draw pixel pictures of the game data at their own size, or 2 or 3 times as large with `image-rendering: pixelated`, never at an uneven factor. Put them in a box of even width and height, so that a centred picture starts on a whole pixel and stays sharp in every theme.
 
-Take colours from the values of the theme (see [The contract](contract.md)), so the window changes with the theme. The battle pass uses `--habbo-panel` for its cards, `--volt-card-text` and `--habbo-text-muted` for text, `--catalog-standard-border` for edges and `--habbo-select` for the selection. `volt-plugin check` warns about a colour written in plugin CSS.
+Take colours from the values of the theme (see [The contract](contract.md)), so the window changes with the theme. A plugin can also draw its own art inside the frame of the theme. The battle pass keeps the window, the title and the buttons of the theme, and draws its tracks on a stage of its own.
 
-A plugin can also draw its own art inside the frame of the theme. The battle pass keeps the window, the title and the buttons of the theme, and draws its tracks on a stage of its own, with corners from `--volt-card-radius`. It has four colours of its own, with a fallback, so a theme can set them: `--battlepass-gold` and `--battlepass-free` for the two tracks, `--battlepass-stage` for the stage, and `--battlepass-progress` for the points bar and the tier line.
+### How a theme paints the battle pass
+
+The CSS of the battle pass draws the standard look. A theme paints the pass in its own style with the values below, set on `:root` in a CSS file of the theme, for example `battlepass.css` in the theme folder, named in `styles` of `theme.json`. The layout stays the same in every theme. A value that the theme does not set keeps the standard look.
+
+- In the values of cards, labels, the emblem and the gold mark, `currentColor` is the colour of the track. On a card that is not reached yet, it is the dimmed colour.
+- A length needs a unit, also `0px`.
+
+| Value | What it paints | Standard look |
+| --- | --- | --- |
+| `--battlepass-gold`, `--battlepass-free` | The colours of the two tracks. | Orange, blue |
+| `--battlepass-stage` | The colour of the stage. The standard look takes its other colours from it. | Deep blue |
+| `--battlepass-progress` | The colour of the points bar, the tier line and the tick. | Green |
+| `--battlepass-stage-fill` | The background of the stage and of the bar under the purse. | Blue with floor tiles |
+| `--battlepass-header-fill` | The strip of the header. | A darker blue |
+| `--battlepass-ink` | Edges and lines on the stage: the stage edge, the header line, bars, tier points, arrows. | Dark blue |
+| `--battlepass-text`, `--battlepass-text-muted` | Text on the stage, and quiet text such as the end of the season. | White, light blue |
+| `--battlepass-shine` | The light inner lines of cards, arrows and tier points. `transparent` turns them off. | White |
+| `--battlepass-focus` | The focus ring of cards, arrows and the purse bar. | White |
+| `--battlepass-font`, `--battlepass-text-case` | The font and the case (`uppercase`) of amounts, names, labels and the tier. | The font of the window |
+| `--battlepass-outline` | The `text-shadow` of that text: an outline, a glow or `none`. | A dark outline |
+| `--battlepass-radius` | The corners of the stage and the cards. | 6 px or more |
+| `--battlepass-round` | The corners of labels, the emblem, the gold mark, bars, tier points and arrows. `999px` makes pills. | Each part its own |
+| `--battlepass-shadow` | The `box-shadow` of cards, labels, the emblem and the gold mark. | None |
+| `--battlepass-card-fill` | The background of a card. | A gradient of the track colour |
+| `--battlepass-card-edge` | The edge of a card and the line above its footer. | A dark edge |
+| `--battlepass-card-band` | The footer of a card. | A dark band |
+| `--battlepass-card-text` | Text on cards, labels, the emblem and the gold mark. | White |
+| `--battlepass-glow` | The light behind a reward picture and the shine that crosses a ready card. | White |
+| `--battlepass-dim` | The colour that a card that is not reached yet fades to. | A dark tone of the track |
+| `--battlepass-ready`, `--battlepass-ready-ring` | The frame of a card that is ready to claim, and its `box-shadow`. | White frame, a ring |
+| `--battlepass-art` | `1` draws the ticket and the six-sided emblem of the standard look. `0` draws the plates below instead, and makes the light behind the gold label half as strong. | `1` |
+| `--battlepass-plate-fill`, `--battlepass-plate-edge` | The fill and the 1 px edge of the plates of the labels, the emblem and the gold mark. | Not drawn |
+| `--battlepass-plate-cut` | Cuts the upper left and the lower right corner of a plate, for an angled shape. | No cut |
+| `--battlepass-bar-fill` | The filled part of the points bar and the tier line, and a tier point that is reached. | Two tones of green |
+| `--battlepass-bar-groove` | The empty part of the bars. | Very dark blue |
+| `--battlepass-bar-divider` | The lines between the segments of a bar and at the end of the fill. `transparent` makes a smooth bar. | Dark blue |
+| `--battlepass-bar-glow` | The `box-shadow` of the bars and of a tier point that is reached. | None |
+| `--battlepass-chip` | The fill of a tier point that is not reached and of the arrows. | Blue |
+| `--battlepass-tick` | The tick on a claimed card. | Light green |
+| `--battlepass-sign-fill`, `--battlepass-sign-edge` | The fill and the edge of the padlock. A fill of the theme is also the edge of the tick. | Light gold, dark brown |
+
+The themes of Volt show two styles. Liquid glass (`public/themes/liquid-glass/battlepass.css`) has a light stage, soft cards and pill labels. Cyberpunk (`public/themes/cyberpunk/battlepass.css`) has a dark stage with a grid, neon edges, angled labels and mono capitals.
 
 ## Theme values
 
