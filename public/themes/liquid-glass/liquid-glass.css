@@ -10759,6 +10759,24 @@ html[data-volt-touch='on'] .volt-touch-chat-send:focus-visible::before {
     html[data-volt-touch='on'] .draggable-window .volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-close-button {
         right: 0 !important;
     }
+
+    /* The 28 px circle has the cross of the friends list and the info sheets. */
+    html[data-volt-touch='on'] [data-volt-part='window-close']::before {
+        width: 28px !important;
+        height: 28px !important;
+        border-radius: 0 !important;
+        background: var(--lg-close-cross) center / 28px 28px no-repeat !important;
+        transform: none !important;
+    }
+
+    html[data-volt-touch='on'] [data-volt-part='window-close']::after {
+        display: none !important;
+    }
+
+    /* The help circle keeps 7 px to the close circle, as in the standard look. */
+    html[data-volt-device='phone'] .volt-navigator-air__caption .volt-navigator-air__help {
+        right: 35px !important;
+    }
 }
 
 html[data-volt-touch='on'] .volt-avatar-editor .volt-avatar-editor-title {
