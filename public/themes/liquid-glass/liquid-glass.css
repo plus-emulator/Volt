@@ -9693,6 +9693,22 @@ html:not([data-volt-touch='on']) .volt-wired--official .volt-wired__shell-close 
     background: var(--lg-hairline-strong);
 }
 
+/* The amount field is a pill with the edge of the search field. The thinner border keeps the text in its place. */
+@layer volt-theme-force {
+    .volt-inventory-window .volt-inventory-offer-count {
+        padding: 0 6px !important;
+        border: 1px solid var(--lg-control-edge) !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) !important;
+    }
+
+    .volt-inventory-window .volt-inventory-offer-count:focus {
+        border-color: var(--lg-select-edge) !important;
+        box-shadow: var(--lg-field-ring) !important;
+    }
+}
+
 .volt-inventory-window .volt-trade-note {
     border: 1px solid rgba(214, 140, 20, 0.45);
     border-image: none;
