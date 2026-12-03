@@ -5856,14 +5856,29 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
     box-shadow: inset 0 0 0 1px var(--lg-hairline);
 }
 
-/* The wide tab has its own cards and lists, so it lies on the glass without the white card. */
-.volt-room-settings .ros-viewport:has(> .ros-tab-wide) {
+/* The rights tab fills the whole width with its own cards and lists, so it lies on the glass without the white card. */
+.volt-room-settings .ros-viewport:has(> .ros-tab-wide > .ros-search) {
     background: transparent;
     box-shadow: none;
 }
 
-/* The fields of the Basic tab are in the middle of the card. */
-.volt-room-settings .ros-tab:has(.ros-textarea) {
+/* The labels of the Basic tab start where the labels of the other tabs start. The fields grow to the same 6 px gap on
+   the right side of the card, and the delete link stays in the middle under them. */
+@layer volt-theme-force {
+    .volt-room-settings .ros-tab:has(.ros-textarea) > .ros-at:has(> :is(.ros-input-20, .ros-textarea, .habbo-dropmenu)) {
+        width: 314px !important;
+    }
+
+    .volt-room-settings .ros-tab:has(.ros-textarea) > .ros-at:has(> .ros-input:not(.ros-input-20, .ros-textarea)) {
+        width: 152px !important;
+    }
+
+    .volt-room-settings .ros-tab:has(.ros-textarea) > .ros-at:has(> .ros-input:not(.ros-input-20, .ros-textarea)) + .ros-at:has(> .ros-input) {
+        left: 156px !important;
+    }
+}
+
+.volt-room-settings .ros-tab:has(.ros-textarea) > .ros-at:has(> .ros-remove-link) {
     translate: 7px 0;
 }
 
