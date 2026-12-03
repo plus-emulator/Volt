@@ -6948,19 +6948,6 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     display: none;
 }
 
-/* This title is live text, the titles of the other windows are text pictures. It gets their size, weight and colour. */
-@layer volt-theme-force {
-    .volt-reward-track > [data-volt-part='window-header'] [data-volt-part='window-title'] {
-        font-size: 12px !important;
-        letter-spacing: 0 !important;
-        color: #272727 !important;
-    }
-}
-
-.volt-reward-track > [data-volt-part='window-header'] [data-volt-part='window-title'] {
-    translate: 0 -1px;
-}
-
 /* The part of the main bar that shows the fill is cut round, so the fill ends in a round end too. */
 .volt-reward-track .volt-reward-track-main-bar-progress {
     border-radius: var(--lg-radius-full);
@@ -6978,6 +6965,19 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 
 .volt-reward-track .volt-reward-track-filter:nth-child(1) {
     padding: 6px 7px;
+}
+
+/* The filter pills stand 2 px apart, like the tabs of the other tab rows. */
+.volt-reward-track .volt-reward-track-filter {
+    width: 91px;
+}
+
+.volt-reward-track .volt-reward-track-filter:nth-child(2) {
+    left: 93px;
+}
+
+.volt-reward-track .volt-reward-track-filter:nth-child(3) {
+    left: 186px;
 }
 
 /* The amount on a reward is a white pill with full dark text, so it stays readable on a reward that is not reached. */
