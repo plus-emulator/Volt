@@ -3993,3 +3993,68 @@ html:not([data-volt-touch='on']) [data-volt-part='window-header'] :is(.air-achie
         linear-gradient(var(--lg-hairline), var(--lg-hairline)) 276px 1px / 1px 1px no-repeat,
         linear-gradient(var(--lg-card-soft), var(--lg-card-soft)) 245px 1px / 32px 1px no-repeat;
 }
+
+/* ================================================================== */
+/* Round 2 lane c                                                     */
+/* ================================================================== */
+
+/* ------------------------------------------------------------------ */
+/* Touch layouts: messenger                                            */
+/* ------------------------------------------------------------------ */
+
+/* The touch messenger draws its header band, cards, field and buttons as light pictures of its own. */
+html[data-volt-touch='on'] .messenger-window .messenger-drag {
+    border-image: none;
+}
+
+/* The close button has the 44 px touch area of the other touch windows, in the middle of the 48 px header. */
+@layer volt-theme-force {
+    html[data-volt-touch='on'] .messenger-window > .messenger-minimize {
+        top: 2px !important;
+        right: 0 !important;
+        box-sizing: border-box !important;
+        width: 44px !important;
+        height: 44px !important;
+        border: 8px solid transparent !important;
+        background-clip: padding-box !important;
+    }
+}
+
+html[data-volt-touch='on'] .messenger-window .messenger-avatar-tab.active {
+    border-image: none;
+    background: var(--lg-select-soft);
+    outline: 2px solid var(--cp-magenta);
+    outline-offset: -2px;
+}
+
+html[data-volt-touch='on'] .messenger-window .chat-messages {
+    border-top-color: var(--lg-hairline);
+    box-shadow: none;
+}
+
+html[data-volt-touch='on'] .messenger-window .messenger-notification {
+    border-image: none;
+    background: var(--lg-card);
+    outline: 1px solid var(--lg-hairline);
+    outline-offset: -1px;
+}
+
+html[data-volt-touch='on'] .messenger-window .messenger-input-row::before {
+    border: 1px solid var(--lg-control-edge);
+    border-image: none;
+    background: var(--lg-card);
+}
+
+html[data-volt-touch='on'] .messenger-window .messenger-input-row:focus-within::before {
+    border-color: var(--cp-cyan);
+    box-shadow: var(--lg-field-ring);
+}
+
+html[data-volt-touch='on'] .messenger-window .messenger-btn.send::before {
+    inset: 0;
+}
+
+html[data-volt-touch='on'] .messenger-window .messenger-btn.send::after,
+html[data-volt-touch='on'] .messenger-window .messenger-btn.close-btn::before {
+    display: none;
+}
