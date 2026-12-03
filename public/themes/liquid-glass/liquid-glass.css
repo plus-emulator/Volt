@@ -315,6 +315,12 @@
     transform: rotate(-45deg);
 }
 
+/* The messenger places its close button 1 px lower and 1 px further right than the other windows. */
+html:not([data-volt-touch='on']) .messenger-window > .messenger-minimize {
+    top: 8px;
+    right: 9px;
+}
+
 /* The Mod Tools window keeps its title on the left; the close button has the place of the other windows, and the
    title moves up with it to the same middle line. */
 .native-frame > .native-frame__close {
@@ -7969,6 +7975,12 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     text-shadow: none;
 }
 
+/* 9 px from the right edge, like the close button of the other windows. */
+html:not([data-volt-touch='on']) .volt-wired--official .volt-wired__shell-close {
+    right: 9px;
+    left: auto;
+}
+
 .volt-wired--official .volt-wired__shell-close {
     border-radius: var(--lg-radius-full);
     background: var(--lg-close);
@@ -8218,7 +8230,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 
 /* The title shares its middle line with the close button. */
 .volt-dimmer__title {
-    top: 2px;
+    top: 5px;
 }
 
 /* The preset tabs are pills; the selected one is white. */
@@ -8272,9 +8284,10 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 }
 
 @layer volt-theme-force {
+    /* 8 px from the top and 9 px from the right, like the close button of the other windows. */
     .volt-dimmer__close {
-        top: 0 !important;
-        right: 4px !important;
+        top: 3px !important;
+        right: 5px !important;
         left: auto !important;
         width: 20px !important;
         height: 20px !important;
