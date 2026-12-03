@@ -1767,6 +1767,11 @@ html:not([data-volt-touch='on']) [data-volt-part='chat-field'].swf-chat-input {
     translate: 0 -6px;
 }
 
+/* The text box sits 1 px above the middle of the pill; 1 px lower its capitals are in the middle. */
+html:not([data-volt-touch='on']) [data-volt-part='chat-field'] .swf-chat-input-field {
+    translate: 0 1px;
+}
+
 [data-volt-part='chat-field'] .swf-chat-style-trigger {
     background: none;
 }
@@ -1799,24 +1804,36 @@ html:not([data-volt-touch='on']) [data-volt-part='chat-field'].swf-chat-input {
     border-image: none;
 }
 
-/* The sticky note is drawn as pixel art at its real size (26 px), so it stays sharp and fits the round end of the pill. */
+/* The sticky note of the game at its real size, without the edges drawn for the dark chat bubble, so it fits inside
+   the focus ring of the pill. It moves 5 px left, so the clip stays inside the round end of the pill. The picture lies
+   on ::before, so the round focus ring does not clip it. */
 [data-volt-part='chat-field'] .habbicon-chat-trigger {
+    margin-left: 11px;
     border-radius: var(--lg-radius-full);
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' shape-rendering='crispEdges'%3E%3Cpath d='M0 4h22v14l-8 8H0z' fill='%23000'/%3E%3Cpath d='M1 5h20v13l-7 7H1z' fill='%23f9da6e'/%3E%3Cpath d='M2 6h18v12h-18z' fill='%23e7a35a'/%3E%3Cpath d='M2 18h12v1h-12z' fill='%23e08e44'/%3E%3Cpath d='M2 19h12v5h-12z' fill='%23f2ca4e'/%3E%3Cpath d='M14 18h7l-7 7z' fill='%23eaeaea'/%3E%3Cpath d='M14 18h6v1h-6z' fill='%23fefefc'/%3E%3Cpath d='M14 24l6-6h1l-7 7z' fill='%23a0a0a0'/%3E%3Cpath d='M16 0h6a4 4 0 0 1 4 4v2a4 4 0 0 1 -4 4h-6a4 4 0 0 1 -4 -4v-2a4 4 0 0 1 4 -4zM16 1h6a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-6a3 3 0 0 1 -3 -3v-2a3 3 0 0 1 3 -3z' fill='%23000' fill-rule='evenodd'/%3E%3Cpath d='M16 1h6a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-6a3 3 0 0 1 -3 -3v-2a3 3 0 0 1 3 -3zM17 3h4a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-4a2 2 0 0 1 -2 -2v-0a2 2 0 0 1 2 -2z' fill='%23d1e5f0' fill-rule='evenodd'/%3E%3Cpath d='M15 1h8v1h-8z' fill='%23fff'/%3E%3Cpath d='M17 3h4a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-4a2 2 0 0 1 -2 -2v-0a2 2 0 0 1 2 -2zM17 4h4a1 1 0 0 1 1 1v0a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-0a1 1 0 0 1 1 -1z' fill='%23000' fill-rule='evenodd'/%3E%3C/svg%3E") center / 26px 26px no-repeat;
+    background: none;
     transition: transform var(--lg-motion) var(--lg-ease);
 }
 
-[data-volt-part='chat-field'] .habbicon-chat-trigger::before,
+[data-volt-part='chat-field'] .habbicon-chat-trigger::before {
+    display: block;
+    inset: 2px auto auto 1px;
+    width: 38px;
+    height: 33px;
+    background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACYAAAAhCAYAAAC1ONkWAAACZElEQVR42u2Xv2tTURTHP+e9FysFOxSXKlhwEAeRTp1c3IogLilopSAddHLtrGMCrg5KIlIoNUl/vLyU1z+goG4iSrGgoGgL1aKOTd67xyG+2B9Jmwq3ydADd3lwuJ/zPed+733QBZGemNT0xKRu/+atT41pJ2AGxqclgSrmMgCMgpbyWQFw6JJQVYq5DIlyXqeBSvmsjIICFHMZirkMo6Ce5XbtK1J6YrIBt2fGbEJF+m+v92u/6zTiNoUEeLu2iYjYA9sOlQAlIRrvo+GJv4gWwHZDvVr9yr2rl1rZxM5WikExdlu5HWp9aqypXZTy2SaZDtbsIoG6P9IcqlWYPXiW4mnlHYN3ptty/ms3dxZgpZWqMcMXzvFy5TOPF98wMDK0r11cvz3O5YuDOzQTG1fS+bs+rz9+QeUkEBNFBtd1WxdCjapRek3EwwePKOWzYqWVn57cYOjMaTBbYCIc14CJWi6JXU6JNqCsnspvU7cYONt/0GztuZ6stvIwr4tW0TWvi2OwY7CjDm/r+8aRbigKkSMHgwH0X+m1DtQjKQBc9Vhb/tke2JEoZcDgUNMYg3YOrG+43H3D3zdcxpgI1RiNDRobomoNEykfVlbJP3veOcU2fmziII1/Rtd1qVQqqCoLc0EbYMaWD7mN95XjOARBgIhQeDFHuBTIwfnWnKwOlUqlGkrNzs63BWXdYFUV3/fr7VsoEwS+dHT4E6XCMERVKBbmKZcX5DD51obf930ACoUC4dKiHDbfM7j8Wq4CMVVj8HZdF1vGo0fqhhiLQ48KVam1rC45SyLCzMwMYRjK/xT2B5gBJccYBwEVAAAAAElFTkSuQmCC") 0 0 / 38px 33px no-repeat;
+    image-rendering: pixelated;
+}
+
 [data-volt-part='chat-field'] .habbicon-chat-trigger::after {
     display: none;
 }
+
 
 /* The help button is the white round help button of the window headers, centred in the 38 px pill,
    with the same gap to the sticky note as the note has to the end of the pill. */
 [data-volt-part='chat-field'] .swf-chat-help-button,
 [data-volt-part='chat-field'] .swf-chat-help-button:is(:hover, :active) {
     top: 9px;
-    left: 404px;
+    left: 393px;
     border-radius: var(--lg-radius-full);
     background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7.6 7.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.7v.4' fill='none' stroke='%233b4150' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='14.6' r='1.1' fill='%233b4150'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
     box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
