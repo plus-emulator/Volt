@@ -614,3 +614,290 @@ input[type='radio']:checked,
 .air-settings-volume-row__slider::before {
     filter: none;
 }
+
+/* ------------------------------------------------------------------ */
+/* Room info                                                           */
+/* ------------------------------------------------------------------ */
+
+:root {
+    --cp-picture-red: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .322 0 0 0 0 .4 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#t");
+}
+
+/* Volt forces every text of the room info to black and its captions to grey. */
+@layer volt-theme-force {
+    .volt-room-info .volt-room-info__content,
+    .volt-room-info .volt-room-info__content :where(div, p, span, label, button, input) {
+        color: var(--lg-text) !important;
+    }
+
+    .volt-room-info .volt-room-info__content .is-caption {
+        color: var(--lg-text-muted) !important;
+    }
+}
+
+/* The buttons react like every other plain button of the theme. */
+.volt-room-info .volt-room-info__action:hover {
+    box-shadow: inset 0 0 0 1px var(--cp-cyan), 0 0 8px rgba(62, 243, 255, 0.3);
+}
+
+/* Square pictures: the clip of liquid glass has a round corner of its own. */
+.volt-navigator-air__room-popover-thumbnail,
+.volt-navigator-air__tile-thumb,
+.volt-room-info__thumbnail {
+    clip-path: inset(1px);
+}
+
+/* ------------------------------------------------------------------ */
+/* Room settings, its delete confirm and the word filter               */
+/* ------------------------------------------------------------------ */
+
+.volt-room-settings,
+:is(.volt-room-settings, .volt-ros-confirm, .volt-ros-filter) .ros-text,
+.volt-room-settings .ros-input-error-border > span,
+.volt-room-settings .ros-user-name,
+.volt-ros-confirm,
+.volt-ros-filter,
+.volt-ros-filter :is(.ros-filter-word, .ros-filter-row) {
+    color: var(--lg-text);
+}
+
+.volt-room-settings .ros-radio:checked {
+    border-color: var(--cp-cyan);
+    background: radial-gradient(circle, var(--cp-cyan) 0 3px, var(--lg-card) 3.5px);
+    box-shadow: 0 0 6px rgba(62, 243, 255, 0.45);
+}
+
+.volt-room-settings :is(.ros-error, .ros-link) {
+    color: var(--cp-red);
+}
+
+/* The cross and the text picture of the delete link are painted in the red of the theme. */
+.volt-room-settings .ros-remove-icon,
+.volt-room-settings .ros-remove-link canvas {
+    filter: var(--cp-picture-red);
+}
+
+/* The danger button of the delete confirm: a red fill with dark text, and a glow on hover. */
+.volt-ros-confirm .ros-button.ros-button-red {
+    box-shadow: none;
+    color: var(--cp-void);
+}
+
+.volt-ros-confirm .ros-button.ros-button-red:hover {
+    box-shadow: 0 0 10px rgba(255, 82, 102, 0.4);
+}
+
+.volt-ros-confirm .ros-button.ros-button-red canvas {
+    filter: var(--cp-picture-dark);
+}
+
+/* The error bubble of a field: a dark box with a red edge, and an arrow drawn the same way. */
+.volt-room-settings .ros-input-error-border {
+    border-image: none;
+    background: var(--cp-void);
+    box-shadow: inset 0 0 0 1px var(--cp-red), 0 0 8px rgba(255, 82, 102, 0.35);
+}
+
+.volt-room-settings .ros-input-error-arrow {
+    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11'%3E%3Cpath d='M1 0h9v1L5.5 5.5 1 1z' fill='%2307070f'/%3E%3Cpath d='M0 .5h.5l5 5 5-5h.5' fill='none' stroke='%23ff5266'/%3E%3C/svg%3E");
+}
+
+/* The word filter: the box around the word field is the field, and the list rows are the rows of the theme. */
+.volt-ros-filter .ros-list-border:has(> .ros-filter-word) {
+    box-shadow: inset 0 0 0 1px var(--lg-control-edge);
+}
+
+.volt-ros-filter .ros-list-border:has(> .ros-filter-word:focus) {
+    box-shadow: inset 0 0 0 1px var(--cp-cyan), var(--lg-field-ring);
+}
+
+@layer volt-theme-force {
+    .volt-ros-filter.volt-card-shell .ros-filter-word.ros-filter-word,
+    .volt-ros-filter.volt-card-shell .ros-filter-word.ros-filter-word:focus {
+        border-color: transparent !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        outline: 0 !important;
+    }
+}
+
+.volt-ros-filter .ros-filter-row {
+    background: transparent;
+}
+
+.volt-ros-filter .ros-filter-row.is-odd {
+    background: var(--lg-card-soft);
+}
+
+.volt-ros-filter .ros-filter-row:hover {
+    background: var(--lg-select-hover);
+}
+
+.volt-ros-filter .ros-filter-row.is-selected {
+    background: var(--lg-select-soft);
+    box-shadow: inset 2px 0 0 var(--cp-magenta);
+}
+
+/* ------------------------------------------------------------------ */
+/* Floor plan editor                                                   */
+/* ------------------------------------------------------------------ */
+
+/* A title drawn as a text picture inside an inline box (the floor plan editor) is centred across the header. */
+@layer volt-theme-force {
+    [data-volt-part='window-header'] span[style*='inline-block']:has(> [data-native-text='u_frame_title']) {
+        display: block !important;
+    }
+}
+
+/* The preview lies on the dark of the map beside it. Its picture has a white ground baked in; the filter makes only
+   that white see-through, so the room keeps its colours. */
+.fp-bc-preview-stage,
+.fp-bc-preview-scroll,
+.fp-bc-preview-bitmap {
+    background: #000;
+}
+
+/* Square corners: the clips of liquid glass have round corners of their own. */
+.fp-bc-preview-stage {
+    clip-path: inset(0);
+}
+
+.fp-bc-map::before {
+    clip-path: inset(0 0 0 1px);
+}
+
+.fp-bc-preview-bitmap {
+    filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='w' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -20 -20 -20 0 60'/%3E%3C/filter%3E%3C/svg%3E#w");
+}
+
+/* Black pixel arrows of the enter direction buttons. */
+.fp-bc-dir-btn img {
+    filter: invert(1);
+}
+
+/* Volt lays the button labels of the import window over the button with multiply, which hides light text on dark. */
+@layer volt-theme-force {
+    .volt-floorplan-import .fp-bc-btn [data-native-text] {
+        mix-blend-mode: normal !important;
+    }
+}
+
+/* The open wall and floor lists look like the open lists of every select. */
+.fp-bc-drop-list {
+    border-color: var(--lg-control-edge);
+    background: var(--cp-void);
+    box-shadow: 0 0 14px rgba(62, 243, 255, 0.2), 0 12px 24px -8px rgba(0, 0, 0, 0.8);
+}
+
+.fp-bc-drop-item.is-highlighted {
+    background: var(--lg-select-hover);
+}
+
+.fp-bc-drop-item[aria-selected="true"] {
+    background: var(--lg-select-soft);
+    box-shadow: inset 2px 0 0 var(--cp-magenta);
+}
+
+/* ------------------------------------------------------------------ */
+/* Chat history                                                        */
+/* ------------------------------------------------------------------ */
+
+/* The room line between the chats is a dark chip, not Volt's light one. */
+.volt-chat-history-room-info {
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    color: var(--lg-text);
+}
+
+/* ------------------------------------------------------------------ */
+/* Help, report flow and sanction status                               */
+/* ------------------------------------------------------------------ */
+
+/* Labels on the lime and red buttons are dark: the white caption on black is inverted and laid over the button with
+   multiply. Labels of the dark buttons stay white through screen. */
+@layer volt-theme-force {
+    .volt-help .help-action:not(.help-action--gray, .help-action--thick, .help-topic) [data-native-text] {
+        mix-blend-mode: multiply !important;
+    }
+}
+
+.volt-help .help-action:not(.help-action--gray, .help-action--thick, .help-topic) [data-native-text] canvas {
+    filter: invert(1);
+}
+
+.volt-help .help-action:not(.help-action--red, .help-action--gray, .help-action--thick, :disabled)::before {
+    box-shadow: inset 0 0 0 1px var(--lg-accent-edge), 0 0 10px rgba(183, 255, 62, 0.35);
+}
+
+/* The report topics are choices, not danger actions: dark buttons with a red edge and white labels. */
+@layer volt-theme-force {
+    .volt-help .help-action--red.help-topic::before {
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px rgba(255, 82, 102, 0.7) !important;
+    }
+
+    .volt-help .help-action--red.help-topic:hover::before {
+        background: rgba(255, 82, 102, 0.16) !important;
+        box-shadow: inset 0 0 0 1px var(--cp-red), 0 0 10px rgba(255, 82, 102, 0.35) !important;
+    }
+
+    .volt-help .help-action--red.help-topic:active::before {
+        background: var(--lg-card-sunken) !important;
+    }
+}
+
+.volt-help .help-action--red.help-topic [data-native-text] canvas {
+    filter: none;
+}
+
+/* Help pages are drawn as one picture on white. A hue-kept inverse turns the white into the dark of the window and the
+   black text light; the orange headings and links stay orange. The pictures of a page are separate images and stay. */
+.habbopages .volt-classic-scroll-area-viewport,
+.habbopages .habbopages__native-container {
+    background: #05080f;
+}
+
+.habbopages .habbopages__native-page > canvas {
+    filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='.5173 -1.2874 -.13 0 .92 -.3827 -.3874 -.13 0 .93 -.3827 -1.2874 .77 0 .96 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#t");
+}
+
+/* Pictures of a help page are art drawn for a white page (screenshots, dark text on clear ground), so a clear picture
+   keeps a light ground of its own. */
+.habbopages .habbopages__native-page > img {
+    background: var(--lg-text);
+}
+
+/* ------------------------------------------------------------------ */
+/* Guide tool                                                          */
+/* ------------------------------------------------------------------ */
+
+/* The helper window takes the width of its title; the wide mono title leaves room for the close button. */
+.volt-guide-tool [data-volt-part='window-title'] {
+    padding-inline: 26px;
+}
+
+.volt-guide-tool :is(.text-black, .text-\[\#000000\]) {
+    color: var(--lg-text);
+}
+
+/* Refuse, cancel and No are plain buttons: their white captions stay white. */
+.volt-guide-tool .air-skin-button[data-air-kind='red'] .air-skin-button__caption {
+    filter: none;
+    opacity: 1;
+}
+
+/* Say, Visit and Invite are green in the standard look and plain buttons here, so their captions stay white. */
+.volt-guide-tool :is(.inline-flex, .flex.gap-1:not(.volt-card-panel, .flex-col)) > .air-skin-button[data-air-kind='shiny-thick-green']:not(.w-full) .air-skin-button__caption,
+.volt-guide-tool :is(.inline-flex, .flex.gap-1:not(.volt-card-panel, .flex-col)) > .air-skin-button[data-air-kind='shiny-thick-green']:not(.w-full) .air-skin-button__caption canvas {
+    filter: none;
+}
+
+/* The forum and skill links of the helper menu are plain buttons with white captions, faded while disabled. */
+.volt-guide-tool .flex.gap-2.justify-between > .air-skin-button .air-skin-button__caption,
+.volt-guide-tool .flex.gap-2.justify-between > .air-skin-button .air-skin-button__caption canvas {
+    filter: none;
+}
+
+.volt-guide-tool .flex.gap-2.justify-between > .air-skin-button.is-disabled .air-skin-button__caption {
+    opacity: 0.45;
+}
