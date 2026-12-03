@@ -45,7 +45,7 @@
     --cp-void: #07070f;
     --cp-deep: #04040a;
     --cp-mono: 'Cyberpunk Mono', 'JetBrains Mono', ui-monospace, Consolas, monospace;
-    --cp-cyan-glow: 0 0 8px rgba(62, 243, 255, 0.55);
+    --cp-cyan-glow: 0 0 6px rgba(62, 243, 255, 0.45);
     --cp-magenta-glow: 0 0 10px rgba(255, 62, 165, 0.45);
 
     /* Filters for text pictures. Lift turns dark text light and keeps its hue; light text, such as white text on a
@@ -99,6 +99,7 @@
     --lg-grip: rgba(62, 243, 255, 0.55);
 
     --lg-edge: inset 0 0 0 1px rgba(62, 243, 255, 0.7);
+    --lg-window-edge: inset 0 0 0 1px var(--cp-magenta);
     --lg-top-light: none;
     --lg-shadow-window: 0 0 0 1px rgba(255, 62, 165, 0.16), 0 0 24px rgba(255, 62, 165, 0.28), 0 24px 48px -18px rgba(0, 0, 0, 0.8);
     --lg-shadow-bar: 0 0 16px rgba(62, 243, 255, 0.22), 0 10px 24px -8px rgba(0, 0, 0, 0.7);
@@ -138,7 +139,6 @@ html:not([lang]) {
 @layer volt-theme-force {
     [data-volt-part='window'] {
         background: var(--lg-window-fill) !important;
-        box-shadow: inset 0 0 0 1px var(--cp-magenta), var(--lg-shadow-window) !important;
     }
 }
 
@@ -573,4 +573,59 @@ input[type='radio']:checked,
 
 .volt-inventory-window .volt-inventory-empty-desc {
     color: var(--lg-text-soft);
+}
+
+/* ------------------------------------------------------------------ */
+/* Friends list                                                        */
+/* ------------------------------------------------------------------ */
+
+.habbo-friend-list .hfl-content,
+.habbo-friend-list.search-mode .hfl-content,
+.habbo-friend-list .hfl-footer {
+    background: var(--lg-card-soft);
+}
+
+.habbo-friend-list :is(.hfl-category-current, .hfl-section-toggle, .hfl-section-toggle span) {
+    color: var(--lg-text);
+}
+
+/* Black pixel icons and arrows are drawn light. */
+.habbo-friend-list .hfl-footer-button:not(.invite)::before,
+.habbo-friend-list .hfl-category-current::after,
+.habbo-friend-list .hfl-section-toggle > span::after,
+:is(.hfl-search-strip, .hfl-request-strip)::after {
+    filter: var(--cp-picture-lift);
+}
+
+/* ------------------------------------------------------------------ */
+/* Messenger                                                           */
+/* ------------------------------------------------------------------ */
+
+@layer volt-theme-force {
+    .messenger-window :is(.messenger-btn, .messenger-btn span, .messenger-input-row input) {
+        color: var(--lg-text) !important;
+    }
+}
+
+.messenger-window .messenger-thread-name {
+    color: var(--lg-text-muted);
+}
+
+.messenger-window .messenger-thread-name::before,
+.messenger-window .messenger-thread-name::after {
+    border-top-color: var(--lg-hairline-strong);
+    border-bottom-color: transparent;
+}
+
+.messenger-window :is(.messenger-message-name, .messenger-message-time) {
+    color: var(--lg-text-muted);
+}
+
+/* ------------------------------------------------------------------ */
+/* Settings                                                            */
+/* ------------------------------------------------------------------ */
+
+/* The scale picture of the volume sliders is drawn for a dark panel, so it stays as it is. */
+.air-settings-volume-row__slider::before {
+    filter: none;
 }
