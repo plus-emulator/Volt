@@ -1,6 +1,7 @@
 import { FC, PointerEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { ChatEntryType, ChatMessageTypeEnum, GetSessionDataManager, IChatEntry, localizeWithFallback, SanitizeChatHtml } from '../../api';
 import { LayoutAvatarImageView, VoltCardHeaderView, VoltCardView } from '../../common';
+import { chatNameTarget, usePluginContextMenu } from '../../plugins/PluginSlots';
 
 type ChatHistoryFilter = 'all' | 'whispers' | 'mentions';
 
@@ -17,6 +18,7 @@ const isMention = (entry: IChatEntry, userName: string) => !!userName && entry.n
 export const ChatHistoryTouchView: FC<ChatHistoryTouchViewProps> = ({ chatHistory, onClose }) => {
     const [filter, setFilter] = useState<ChatHistoryFilter>('all');
     const [copiedIndex, setCopiedIndex] = useState(-1);
+    const pluginMenu = usePluginContextMenu('chat-name');
     const scrollRef = useRef<HTMLDivElement>(null);
     const pressRef = useRef<{ timer: number; x: number; y: number }>(null);
     const userName = GetSessionDataManager()?.userName ?? '';
@@ -137,7 +139,7 @@ export const ChatHistoryTouchView: FC<ChatHistoryTouchViewProps> = ({ chatHistor
                                     )}
                                 </div>
                                 <div className="volt-chat-history-line-text">
-                                    {!entry.hideUsername && <b>{entry.name}: </b>}
+                                    {!entry.hideUsername && <b onClick={pluginMenu.open ? (event) => pluginMenu.open(event, chatNameTarget(entry)) : undefined}>{entry.name}: </b>}
                                     <span dangerouslySetInnerHTML={{ __html: SanitizeChatHtml(entry.message ?? '') }} />
                                 </div>
                                 {copiedIndex === index && <span className="volt-chat-history-line-copied">{localizeWithFallback('generic.copied', 'Copied')}</span>}
@@ -147,6 +149,7 @@ export const ChatHistoryTouchView: FC<ChatHistoryTouchViewProps> = ({ chatHistor
                     {!rows.length && <div className="volt-chat-history-empty">{localizeWithFallback('generic.no_results', 'No messages')}</div>}
                 </div>
             </div>
+            {pluginMenu.view}
         </VoltCardView>
     );
 };

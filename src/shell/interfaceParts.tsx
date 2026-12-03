@@ -31,7 +31,9 @@ import { DailyTasksView } from '../components/quests/DailyTasksView';
 import { QuestCompletedView } from '../components/quests/QuestCompletedView';
 import { QuestsView } from '../components/quests/QuestsView';
 import { RewardTrackView } from '../components/quests/RewardTrackView';
+import { PurseView } from '../components/purse/PurseView';
 import { RightSideView } from '../components/right-side/RightSideView';
+import { VoltInfoStandView } from '../components/room/widgets/avatar-info/infostand/VoltInfoStandView';
 import { RoomView } from '../components/room/RoomView';
 import { HabbiconHubView } from '../components/room/widgets/chat-input/HabbiconHubView';
 import { ToolbarView } from '../components/toolbar/ToolbarView';
@@ -73,6 +75,8 @@ export const VOLT_PARTS: { readonly [Id in PartId]: ComponentType<PartProps[Id]>
     'core.collectibles-reward-box': CollectiblesRewardBoxView,
     'core.friends': FriendsView,
     'core.right-side': RightSideView,
+    'core.purse': PurseView,
+    'core.infostand': VoltInfoStandView,
     'core.user-settings': UserSettingsView,
     'core.vault': VaultView,
     'core.quests': QuestsView,

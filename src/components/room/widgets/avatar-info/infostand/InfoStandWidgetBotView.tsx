@@ -1,6 +1,7 @@
 import { FC } from 'react';
 import { AvatarInfoUser, LocalizeText } from '../../../../../api';
 import { LayoutBadgeImageView, Text } from '../../../../../common';
+import { PluginInfoStandButtonsView, PluginInfoStandPartsView } from '../../../../../plugins/PluginSlots';
 import { InfoStandAvatarView } from './InfoStandAvatarView';
 import { InfoStandHeaderView } from './InfoStandHeaderView';
 
@@ -16,6 +17,7 @@ export const InfoStandWidgetBotView: FC<InfoStandWidgetBotViewProps> = (props) =
     if (!avatarInfo) return null;
 
     return (
+        <>
         <div className="volt-infostand pointer-events-auto z-30">
             <InfoStandHeaderView name={avatarInfo.name} onClose={onClose} />
             <div className="volt-infostand__rule" />
@@ -43,6 +45,9 @@ export const InfoStandWidgetBotView: FC<InfoStandWidgetBotViewProps> = (props) =
                     <div className="volt-infostand__carry">{LocalizeText('infostand.text.handitem', ['item'], [LocalizeText('handitem' + avatarInfo.carryItem)])}</div>
                 </>
             )}
+            <PluginInfoStandPartsView info={avatarInfo} />
         </div>
+        <PluginInfoStandButtonsView info={avatarInfo} />
+        </>
     );
 };

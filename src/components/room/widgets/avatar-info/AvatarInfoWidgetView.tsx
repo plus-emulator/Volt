@@ -10,7 +10,8 @@ import {
     RoomObjectCategory,
     RoomSessionDanceEvent
 } from '@volt/renderer';
-import { FC, useEffect, useRef, useState } from 'react';
+import { FC, ReactNode, useEffect, useMemo, useRef, useState } from 'react';
+import type { InfoStandSubject } from '../../../../../packages/plugin-sdk';
 import {
     AvatarInfoFurni,
     AvatarInfoName,
@@ -25,7 +26,9 @@ import {
 } from '../../../../api';
 import { Column } from '../../../../common';
 import { useAvatarInfoWidget, useFurniPickupGuard, useMonsterPlantBreedingWidget, useVoltEvent, useRoom, useUiEvent } from '../../../../hooks';
+import { describeInfoStand } from '../../../../plugins/pluginExtensions';
 import { PluginMenuGate } from '../../../../plugins/PluginSlots';
+import { InterfacePart } from '../../../../shell/interfacePart';
 import { NativeConfirmView } from '../../../notification-center/views/native/NativeConfirmView';
 import { AvatarInfoBreedMonsterPlantsConfirmView } from './AvatarInfoBreedMonsterPlantsConfirmView';
 import { AvatarInfoBreedPetView } from './AvatarInfoBreedPetView';
@@ -39,6 +42,7 @@ import { InfoStandWidgetFurniView } from './infostand/InfoStandWidgetFurniView';
 import { InfoStandWidgetPetView } from './infostand/InfoStandWidgetPetView';
 import { InfoStandWidgetRentableBotView } from './infostand/InfoStandWidgetRentableBotView';
 import { InfoStandWidgetUserView } from './infostand/InfoStandWidgetUserView';
+import { VoltInfoStandContext } from './infostand/VoltInfoStandView';
 import { AvatarInfoWidgetAvatarView } from './menu/AvatarInfoWidgetAvatarView';
 import { AvatarInfoWidgetBotView } from './menu/AvatarInfoWidgetBotView';
 import { AvatarInfoWidgetDecorateView } from './menu/AvatarInfoWidgetDecorateView';
@@ -47,6 +51,19 @@ import { AvatarInfoWidgetOwnAvatarView } from './menu/AvatarInfoWidgetOwnAvatarV
 import { AvatarInfoWidgetOwnPetView } from './menu/AvatarInfoWidgetOwnPetView';
 import { AvatarInfoWidgetPetView } from './menu/AvatarInfoWidgetPetView';
 import { AvatarInfoWidgetRentableBotView } from './menu/AvatarInfoWidgetRentableBotView';
+
+/** Draws the Volt info stand through the part `core.infostand`, so a theme can replace or wrap it. */
+const InfoStandPart: FC<{ info: unknown; close: () => void; children: ReactNode }> = ({ info, close, children }) => {
+    const infoStand = useMemo(() => describeInfoStand(info), [info]);
+
+    if (!children || !infoStand) return children;
+
+    return (
+        <VoltInfoStandContext value={children}>
+            <InterfacePart id="core.infostand" subject={{ kind: infoStand.menu, target: infoStand.target } as InfoStandSubject} close={close} />
+        </VoltInfoStandContext>
+    );
+};
 
 export const AvatarInfoWidgetView: FC<{}> = (props) => {
     const BLOCK_MENU_WINDOW_MS = 500;
@@ -285,7 +302,9 @@ export const AvatarInfoWidgetView: FC<{}> = (props) => {
             {avatarInfo && (
                 <Column alignItems="end" className="absolute right-[5px] bottom-[57px] pointer-events-none z-30 text-white">
                     <PluginMenuGate info={avatarInfo} of="furni">
-                        {getInfostandView()}
+                        <InfoStandPart info={avatarInfo} close={() => setAvatarInfo(null)}>
+                            {getInfostandView()}
+                        </InfoStandPart>
                     </PluginMenuGate>
                 </Column>
             )}

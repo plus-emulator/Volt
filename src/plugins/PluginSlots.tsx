@@ -1,21 +1,27 @@
-import { CSSProperties, FC, ReactNode, Suspense, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { ComponentType, CSSProperties, FC, MouseEvent as ReactMouseEvent, ReactNode, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ErrorBoundary } from 'react-error-boundary';
-import type { ScreenPlace } from '../../packages/plugin-sdk';
+import { RoomObjectType } from '@volt/renderer';
+import type { ChatNameTarget, MenuName, MenuTargets, PluginHookValues, ScreenPlace, ScreenPlaceProps } from '../../packages/plugin-sdk';
+import type { IChatEntry } from '../api';
+import { ContextMenuHeaderView } from '../components/room/widgets/context-menu/ContextMenuHeaderView';
 import { ContextMenuListItemView } from '../components/room/widgets/context-menu/ContextMenuListItemView';
-import { beforeMenuOpens, describeMenu, MenuInfo } from './pluginExtensions';
+import { beforeMenuOpens, DescribedMenu, describeInfoStand, describeMenu, MenuInfo } from './pluginExtensions';
 import { hasHooks } from './pluginHooks';
 import { PluginPanel, PluginSettingsTab, setSettingsTabOpen, sortByOrder, usePluginParts } from './pluginParts';
 import { reportPluginError } from './pluginRuntime';
 import { PluginScopeContext, publicParts } from './publicParts';
 
 /** Draws one part of a plugin. An error removes only this part and counts for the plugin. */
-const PluginPanelView: FC<{ panel: PluginPanel; kind: string; close?: () => void; frame?: (content: ReactNode) => ReactNode }> = ({
+const PluginPanelView: FC<{ panel: PluginPanel; kind: string; props?: object; close?: () => void; frame?: (content: ReactNode) => ReactNode }> = ({
     panel,
     kind,
+    props,
     close,
     frame = (content) => content
 }) => {
-    const { id, plugin, component: Component } = panel;
+    const { id, plugin } = panel;
+    const Component = panel.component as ComponentType<object>;
     const scope = useMemo(() => ({ plugin, windowId: id, close: close ?? (() => {}) }), [plugin, id, close]);
 
     return (
@@ -26,20 +32,27 @@ const PluginPanelView: FC<{ panel: PluginPanel; kind: string; close?: () => void
                     if (scope.plugin) reportPluginError(scope.plugin, `the ${kind} ${id}`, error);
                 }}
             >
-                <Suspense fallback={frame(<publicParts.LoadingSpinner />)}>{frame(<Component />)}</Suspense>
+                <Suspense fallback={frame(<publicParts.LoadingSpinner />)}>{frame(<Component {...props} />)}</Suspense>
             </ErrorBoundary>
         </PluginScopeContext>
     );
 };
 
+const INFOSTAND_PLACE_STYLE: CSSProperties = { display: 'flex', flexDirection: 'column', gap: 4, padding: '4px 0', pointerEvents: 'auto' };
+
 const PLACE_STYLES: Record<ScreenPlace, CSSProperties> = {
     purse: { display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 4, marginTop: 4, pointerEvents: 'auto' },
     room: { position: 'absolute', top: 10, left: 10, display: 'flex', flexDirection: 'column', gap: 4, pointerEvents: 'auto', zIndex: 20 },
-    'hotel-view': { position: 'absolute', top: 10, left: 10, display: 'flex', flexDirection: 'column', gap: 4, pointerEvents: 'auto', zIndex: 20 }
+    'hotel-view': { position: 'absolute', top: 10, left: 10, display: 'flex', flexDirection: 'column', gap: 4, pointerEvents: 'auto', zIndex: 20 },
+    'user-infostand': INFOSTAND_PLACE_STYLE,
+    'own-avatar-infostand': INFOSTAND_PLACE_STYLE,
+    'pet-infostand': INFOSTAND_PLACE_STYLE,
+    'bot-infostand': INFOSTAND_PLACE_STYLE,
+    'furni-infostand': INFOSTAND_PLACE_STYLE
 };
 
 /** The small parts that plugins put in one fixed place. Without such parts it draws nothing. */
-export const PluginScreenPartsView: FC<{ place: ScreenPlace }> = ({ place }) => {
+export const PluginScreenPartsView = <P extends ScreenPlace>({ place, ...props }: { place: P } & ScreenPlaceProps[P]) => {
     const parts = usePluginParts((state) => state.screenParts);
     const list = useMemo(() => sortByOrder(Object.values(parts).filter((part) => part.place === place)), [parts, place]);
 
@@ -49,11 +62,21 @@ export const PluginScreenPartsView: FC<{ place: ScreenPlace }> = ({ place }) => 
         <div data-volt-plugin-place={place} style={PLACE_STYLES[place]}>
             {list.map((part) => (
                 <div key={`${part.id}:${part.plugin.run}`} data-volt-plugin={part.pluginId}>
-                    <PluginPanelView panel={part} kind="screen part" />
+                    <PluginPanelView panel={part} kind="screen part" props={props} />
                 </div>
             ))}
         </div>
     );
+};
+
+/** The small parts of plugins at the bottom of the info stand of an object in the room. */
+export const PluginInfoStandPartsView: FC<{ info: unknown }> = ({ info }) => {
+    const hasParts = usePluginParts((state) => Object.keys(state.screenParts).length > 0);
+    const infoStand = useMemo(() => (hasParts ? describeInfoStand(info) : null), [hasParts, info]);
+
+    if (!infoStand || infoStand.menu === 'me') return null;
+
+    return <PluginScreenPartsView place={infoStand.menu as ScreenPlace} target={infoStand.target as never} />;
 };
 
 export interface PluginMenuItem {
@@ -63,12 +86,8 @@ export interface PluginMenuItem {
     onClick: () => void;
 }
 
-/** The plugin entries of the menu that Volt shows for this object, in order. */
-export const usePluginMenuItems = (info: MenuInfo | null): PluginMenuItem[] => {
+const useMenuItems = (menu: DescribedMenu | null): PluginMenuItem[] => {
     const entries = usePluginParts((state) => state.menuEntries);
-    const hasEntries = Object.keys(entries).length > 0;
-    // Without a plugin entry there is nothing to ask, so Volt does not read the object for plugins at all.
-    const menu = useMemo(() => (hasEntries ? describeMenu(info) : null), [hasEntries, info]);
 
     return useMemo(() => {
         if (!menu) return [];
@@ -77,6 +96,44 @@ export const usePluginMenuItems = (info: MenuInfo | null): PluginMenuItem[] => {
             .filter((entry) => entry.isVisible(menu.target))
             .map((entry) => ({ id: entry.id, label: entry.label, icon: entry.icon, onClick: () => entry.onClick(menu.target) }));
     }, [entries, menu]);
+};
+
+// Without a plugin entry there is nothing to ask, so Volt does not read the object for plugins at all.
+const useHasMenuEntries = () => usePluginParts((state) => Object.keys(state.menuEntries).length > 0);
+
+/** The plugin entries of the menu that Volt shows for this object, in order. */
+export const usePluginMenuItems = (info: MenuInfo | null): PluginMenuItem[] => {
+    const hasEntries = useHasMenuEntries();
+
+    return useMenuItems(useMemo(() => (hasEntries ? describeMenu(info) : null), [hasEntries, info]));
+};
+
+/** The plugin buttons of the info stand of an object in the room, in order. */
+export const usePluginInfoStandItems = (info: unknown): PluginMenuItem[] => {
+    const hasEntries = useHasMenuEntries();
+
+    return useMenuItems(useMemo(() => (hasEntries ? describeInfoStand(info) : null), [hasEntries, info]));
+};
+
+/** The plugin entries of a menu outside the room, for a target that the caller keeps with `useMemo`. */
+export const usePluginMenu = <M extends MenuName>(menu: M, target: MenuTargets[M] | null): PluginMenuItem[] =>
+    useMenuItems(useMemo(() => (target ? ({ menu, target: Object.freeze({ ...target }) } as unknown as DescribedMenu) : null), [menu, target]));
+
+/** Plugin buttons in the look of the black info stand buttons. Without items it draws nothing. */
+export const PluginInfoStandButtonsView: FC<{ info: unknown }> = ({ info }) => {
+    const items = usePluginInfoStandItems(info);
+
+    if (!items.length) return null;
+
+    return (
+        <div className="volt-infostand-actions volt-infostand-actions--tight pointer-events-auto">
+            {items.map((item) => (
+                <button key={item.id} type="button" className="habbo-btn-black" data-volt-plugin-entry={item.id} onClick={item.onClick}>
+                    {item.label}
+                </button>
+            ))}
+        </div>
+    );
 };
 
 /** Plugin entries in a menu of the room. They look like the entries of Volt, and a click closes the menu. */
@@ -135,14 +192,14 @@ export const PluginMenuGate: FC<{ info: unknown; of: 'avatar' | 'furni'; onCance
 
     cancel.current = onCancel;
     const menu = useMemo(() => describeMenu(info), [info]);
-    const isHooked = !!menu && (menu.menu === 'furni') === (of === 'furni') && hasHooks('menu.open');
+    const isHooked = !!menu && menu.menu !== 'me' && (menu.menu === 'furni-infostand') === (of === 'furni') && hasHooks('menu.open');
 
     useLayoutEffect(() => {
         if (!isHooked) return;
 
         let isCurrent = true;
 
-        beforeMenuOpens(menu, (show) => {
+        beforeMenuOpens(menu as PluginHookValues['menu.open'], (show) => {
             if (!isCurrent) return;
 
             setAnswer({ info, show });
@@ -202,3 +259,103 @@ export const PluginSettingsWindowsView: FC<{}> = () => {
         </>
     );
 };
+
+/** True while a plugin has an entry in this menu, so Volt knows to open it on a right click. */
+export const useHasPluginMenu = (menu: MenuName) => usePluginParts((state) => Object.values(state.menuEntries).some((entry) => entry.menu === menu));
+
+export interface PluginMenuAt<M extends MenuName> {
+    x: number;
+    y: number;
+    target: MenuTargets[M];
+}
+
+const MENU_EDGE = 4;
+
+/** A menu at a point of the screen with the plugin entries of one menu, in the look of the menus of the room. A click outside closes it. */
+export const PluginMenuPopoverView = <M extends MenuName>({ menu, at, title, onClose }: { menu: M; at: PluginMenuAt<M>; title: string; onClose: () => void }) => {
+    const items = usePluginMenu(menu, at.target);
+    const elementRef = useRef<HTMLDivElement>(null);
+    const [position, setPosition] = useState<{ left: number; top: number } | null>(null);
+
+    useLayoutEffect(() => {
+        const element = elementRef.current;
+
+        if (!element) return;
+
+        setPosition({
+            left: Math.max(MENU_EDGE, Math.min(at.x, window.innerWidth - element.offsetWidth - MENU_EDGE)),
+            top: Math.max(MENU_EDGE, Math.min(at.y, window.innerHeight - element.offsetHeight - MENU_EDGE))
+        });
+    }, [at, items.length]);
+
+    useEffect(() => {
+        const outside = (event: PointerEvent) => {
+            if (!elementRef.current?.contains(event.target as Node)) onClose();
+        };
+        const key = (event: KeyboardEvent) => event.key === 'Escape' && onClose();
+
+        window.addEventListener('pointerdown', outside, true);
+        window.addEventListener('keydown', key);
+        window.addEventListener('resize', onClose);
+
+        return () => {
+            window.removeEventListener('pointerdown', outside, true);
+            window.removeEventListener('keydown', key);
+            window.removeEventListener('resize', onClose);
+        };
+    }, [onClose]);
+
+    if (!items.length) return null;
+
+    return createPortal(
+        <div
+            ref={elementRef}
+            className={`volt-context-menu ${position ? 'visible' : 'invisible'}`}
+            data-volt-part="menu"
+            data-volt-plugin-menu={menu}
+            style={{ position: 'fixed', zIndex: 1000, left: position?.left ?? at.x, top: position?.top ?? at.y }}
+        >
+            <ContextMenuHeaderView>{title}</ContextMenuHeaderView>
+            {items.map((item) => (
+                <ContextMenuListItemView
+                    key={item.id}
+                    data-volt-plugin-entry={item.id}
+                    onClick={() => {
+                        onClose();
+                        item.onClick();
+                    }}
+                >
+                    {item.label}
+                </ContextMenuListItemView>
+            ))}
+        </div>,
+        document.body
+    );
+};
+
+/**
+ * The plugin menu of one menu name on a right click, or a long press on a touch screen. `open` is undefined while no plugin has an
+ * entry in the menu, so the browser keeps its own menu.
+ */
+export const usePluginContextMenu = <M extends MenuName>(menu: M) => {
+    const hasEntries = useHasPluginMenu(menu);
+    const [at, setAt] = useState<PluginMenuAt<M> | null>(null);
+    const close = useCallback(() => setAt(null), []);
+    const open = (event: ReactMouseEvent, target: MenuTargets[M]) => {
+        event.preventDefault();
+        event.stopPropagation();
+        setAt({ x: event.clientX, y: event.clientY, target });
+    };
+
+    return {
+        open: hasEntries ? open : undefined,
+        view: at && <PluginMenuPopoverView menu={menu} at={at} title={(at.target as { name: string }).name} onClose={close} />
+    };
+};
+
+/** The plain data a plugin gets for the sender of a line in the chat history. */
+export const chatNameTarget = (entry: IChatEntry): ChatNameTarget => ({
+    userId: entry.entityType === RoomObjectType.USER ? entry.webId : -1,
+    name: entry.name,
+    roomIndex: entry.entityId
+});

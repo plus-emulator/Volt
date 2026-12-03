@@ -5,6 +5,7 @@ import { GetConfigurationValue, GetUserProfile, LocalizeText, MessengerFriend, O
 import NativeListAtlas from '../../../../../assets/images/friends/native-list-atlas.png';
 import { LayoutBadgeImageView } from '../../../../../common';
 import { useFriends } from '../../../../../hooks';
+import { usePluginContextMenu } from '../../../../../plugins/PluginSlots';
 
 const faceCache = new Map<string, string>();
 
@@ -93,6 +94,7 @@ export const FriendsListGroupItemView: FC<{ friend: MessengerFriend; selected: b
     const { followFriend, updateRelationship } = useFriends();
     const relationshipMenuRef = useRef<HTMLDivElement>(null);
     const relationshipButtonRef = useRef<HTMLButtonElement>(null);
+    const pluginMenu = usePluginContextMenu('friend');
 
     useEffect(() => {
         if (!relationshipPosition) return;
@@ -124,8 +126,9 @@ export const FriendsListGroupItemView: FC<{ friend: MessengerFriend; selected: b
         relationshipButtonRef.current?.focus();
     };
 
-    return <div className={`hfl-friend${rowIndex % 2 ? ' alternate' : ''}${selected ? ' selected' : ''}`} role="button" tabIndex={0}
+    return <><div className={`hfl-friend${rowIndex % 2 ? ' alternate' : ''}${selected ? ' selected' : ''}`} role="button" tabIndex={0}
         onClick={() => selectFriend(friend.id)} onDoubleClick={() => friend.online && OpenMessengerChat(friend.id)}
+        onContextMenu={friend.id > 0 && pluginMenu.open ? (event) => pluginMenu.open(event, { userId: friend.id, name: friend.name, isOnline: friend.online }) : undefined}
         onKeyDown={(event) => { if (event.target === event.currentTarget && event.key === 'Enter') selectFriend(friend.id); }}>
         <div className="hfl-friend-avatar">
             {!!friend.figure && (friend.id < 0 ? <LayoutBadgeImageView badgeCode={friend.figure} isGroup scale={0.5} showInfo={false} />
@@ -147,5 +150,5 @@ export const FriendsListGroupItemView: FC<{ friend: MessengerFriend; selected: b
             {['none', 'heart', 'smile', 'bobba'].map((type, index) => <button key={type} type="button" className={type}
                 aria-label={LocalizeText(`relationship.status.${type}`)} onClick={() => setRelationship(index)} />)}
         </div>, document.body)}
-    </div>;
+    </div>{pluginMenu.view}</>;
 };

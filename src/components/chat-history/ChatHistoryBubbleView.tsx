@@ -1,11 +1,13 @@
 import { FC, useEffect, useMemo, useState } from 'react';
 import { ChatBubbleMessage, ChatBubbleUtilities, IChatEntry, SanitizeChatHtml } from '../../api';
+import { chatNameTarget, usePluginContextMenu } from '../../plugins/PluginSlots';
 import { ChatWidgetMessageView } from '../room/widgets/chat/ChatWidgetMessageView';
 
 export const ChatHistoryBubbleView: FC<{ entry: IChatEntry }> = ({ entry }) => {
     // Old entries used a different low-resolution face canvas. Rebuild them
     // from the figure, just like entries restored without an image from storage.
     const storedImage = entry.imageScale === 2 ? entry.imageUrl : null;
+    const pluginMenu = usePluginContextMenu('chat-name');
     const [restoredImage, setRestoredImage] = useState<string>(null);
 
     useEffect(() => {
@@ -33,5 +35,12 @@ export const ChatHistoryBubbleView: FC<{ entry: IChatEntry }> = ({ entry }) => {
 
     // AIR ChatBubbleFactory.getHistoryLineEntry draws the normal ChatBubble,
     // including its face, native TextField, tint and pointer, at NORMAL width.
-    return <ChatWidgetMessageView chat={chat} makeRoom={null} layout="history" />;
+    return (
+        <>
+            <div className="contents" onContextMenu={pluginMenu.open ? (event) => pluginMenu.open(event, chatNameTarget(entry)) : undefined}>
+                <ChatWidgetMessageView chat={chat} makeRoom={null} layout="history" />
+            </div>
+            {pluginMenu.view}
+        </>
+    );
 };

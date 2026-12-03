@@ -2,6 +2,7 @@ import { BotRemoveComposer, RoomControllerLevel, RoomObjectCategory, RoomObjectO
 import { FC, useMemo } from 'react';
 import { AvatarInfoRentableBot, BotSkillsEnum, LocalizeText, ProcessRoomObjectOperation, SendMessageComposer } from '../../../../../api';
 import { Button, LayoutBadgeImageView } from '../../../../../common';
+import { PluginInfoStandButtonsView, PluginInfoStandPartsView } from '../../../../../plugins/PluginSlots';
 import { InfoStandAvatarView } from './InfoStandAvatarView';
 import { InfoStandHeaderView } from './InfoStandHeaderView';
 
@@ -54,6 +55,7 @@ export const InfoStandWidgetRentableBotView: FC<InfoStandWidgetRentableBotViewPr
                 )}
                 <div className="volt-infostand__description">{avatarInfo.motto}</div>
                 {avatarInfo.ownerId > -1 && <div className="volt-infostand__owner-line">{LocalizeText('infostand.text.botowner', ['name'], [avatarInfo.ownerName])}</div>}
+                <PluginInfoStandPartsView info={avatarInfo} />
             </div>
             {(canManage || canPickup) && (
                 <div className="volt-infostand-actions volt-infostand-actions--tight">
@@ -74,6 +76,7 @@ export const InfoStandWidgetRentableBotView: FC<InfoStandWidgetRentableBotViewPr
                     )}
                 </div>
             )}
+            <PluginInfoStandButtonsView info={avatarInfo} />
         </div>
     );
 };

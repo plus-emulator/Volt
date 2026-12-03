@@ -170,8 +170,20 @@ export interface PluginMessages {
     request<T = unknown>(name: string, body?: object): Promise<T>;
 }
 
-/** The menus a plugin can add entries to. `own-avatar` is the menu of the own avatar in the room, `me` the menu of the "me" button. */
-export type MenuName = 'user' | 'own-avatar' | 'pet' | 'bot' | 'furni' | 'me';
+/**
+ * The menus a plugin can add entries to. Plugin entries come after the entries of Volt.
+ * - `user`, `own-avatar`, `pet`, `bot`: the menu over a figure in the room. `user` is another player.
+ * - `user-infostand`, `own-avatar-infostand`, `pet-infostand`, `bot-infostand`, `furni-infostand`: buttons of the info stand, the panel in the lower right corner.
+ * - `me`: the menu of the "me" button.
+ * - `inventory-furni`: a furni in the inventory.
+ * - `friend`: a friend in the friend list.
+ * - `chat-name`: a name in the chat history.
+ * - `navigator-room`: a room in the navigator.
+ */
+export type MenuName = keyof MenuTargets;
+
+/** The info stands. Each one is also a menu for buttons and a place in `volt.screen`. */
+export type InfoStandName = 'user-infostand' | 'own-avatar-infostand' | 'pet-infostand' | 'bot-infostand' | 'furni-infostand';
 
 /** A player in the room. */
 export interface AvatarTarget {
@@ -200,7 +212,7 @@ export interface BotTarget {
     isRentable: boolean;
 }
 
-/** A furni in the room. Its menu is the panel that shows when the player clicks it. */
+/** A furni in the room. */
 export interface FurniTarget {
     id: number;
     kind: 'floor' | 'wall';
@@ -215,13 +227,56 @@ export interface MeTarget {
     name: string;
 }
 
+/** A stack of one furni type in the inventory of the player. */
+export interface InventoryFurniTarget {
+    /** The id of one furni of the stack. */
+    itemId: number;
+    typeId: number;
+    kind: 'floor' | 'wall';
+    name: string;
+    count: number;
+}
+
+export interface FriendTarget {
+    userId: number;
+    name: string;
+    isOnline: boolean;
+}
+
+/** The sender of a line in the chat history. */
+export interface ChatNameTarget {
+    /** The user id, or -1 for a pet or a bot. */
+    userId: number;
+    name: string;
+    /** The number of the avatar in the room of the line. */
+    roomIndex: number;
+}
+
+export interface NavigatorRoomTarget {
+    roomId: number;
+    name: string;
+    ownerId: number;
+    ownerName: string;
+    userCount: number;
+}
+
 export interface MenuTargets {
     user: AvatarTarget;
     'own-avatar': AvatarTarget;
     pet: PetTarget;
     bot: BotTarget;
+    'user-infostand': AvatarTarget;
+    'own-avatar-infostand': AvatarTarget;
+    'pet-infostand': PetTarget;
+    'bot-infostand': BotTarget;
+    'furni-infostand': FurniTarget;
+    /** @deprecated Use `furni-infostand`. Volt reads `furni` as `furni-infostand` and warns. */
     furni: FurniTarget;
     me: MeTarget;
+    'inventory-furni': InventoryFurniTarget;
+    friend: FriendTarget;
+    'chat-name': ChatNameTarget;
+    'navigator-room': NavigatorRoomTarget;
 }
 
 export interface MenuEntry<M extends MenuName = MenuName> {
@@ -229,7 +284,7 @@ export interface MenuEntry<M extends MenuName = MenuName> {
     menu: M;
     /** A text key or a plain text. */
     label: string;
-    /** Image address. Only the "me" menu shows it. */
+    /** Image address. The "me" menu and the info sheet on a phone show it. */
     icon?: string;
     /** Lower numbers come first. Equal numbers keep the order of the plugin ids. */
     order?: number;
@@ -239,7 +294,7 @@ export interface MenuEntry<M extends MenuName = MenuName> {
     onClick(target: MenuTargets[M]): void;
 }
 
-/** Entries in the menus of the room and in the "me" menu. Plugin entries come after the entries of Volt. */
+/** Entries in the menus of Volt. See `MenuName` for the menus. */
 export interface PluginMenus {
     add<M extends MenuName>(entry: MenuEntry<M>): PluginHandle;
 }
@@ -287,19 +342,31 @@ export interface PluginSettings {
     use<T>(key: string, fallback: T): T;
 }
 
-/** The fixed places for small parts: under the purse, in the room view, and on the hotel view. */
-export type ScreenPlace = 'purse' | 'room' | 'hotel-view';
+/** The fixed places for small parts: under the purse, in the room view, on the hotel view, and at the bottom of each info stand. */
+export type ScreenPlace = keyof ScreenPlaceProps;
 
-export interface ScreenPart {
+/** The props each place gives its parts. An info stand gives who or what it shows. */
+export interface ScreenPlaceProps {
+    purse: {};
+    room: {};
+    'hotel-view': {};
+    'user-infostand': { target: AvatarTarget };
+    'own-avatar-infostand': { target: AvatarTarget };
+    'pet-infostand': { target: PetTarget };
+    'bot-infostand': { target: BotTarget };
+    'furni-infostand': { target: FurniTarget };
+}
+
+export interface ScreenPart<P extends ScreenPlace = ScreenPlace> {
     id: string;
-    place: ScreenPlace;
+    place: P;
     order?: number;
-    component: ComponentType;
+    component: ComponentType<ScreenPlaceProps[P]>;
 }
 
 export interface PluginScreen {
     /** An error while the part draws removes only that part, and it counts as an error of the plugin. */
-    add(part: ScreenPart): PluginHandle;
+    add<P extends ScreenPlace>(part: ScreenPart<P>): PluginHandle;
 }
 
 export interface BubbleOptions {
@@ -461,13 +528,16 @@ export interface PluginHookValues {
     'chat.send': { text: string; kind: 'chat' | 'shout' | 'whisper'; recipient: string };
     /** A hook can change `link`. Links of the plugin system itself (`volt/...`) do not pass hooks. */
     'link.open': { link: string };
-    /** A hook can only cancel. */
-    'menu.open': { [M in MenuName]: { menu: M; target: Readonly<MenuTargets[M]> } }[MenuName];
+    /** Runs before a menu over a figure or the furni info stand opens. A hook can only cancel. */
+    'menu.open': { [M in MenuOpenName]: { menu: M; target: Readonly<MenuTargets[M]> } }[MenuOpenName];
     /** A hook can change `message` and `title`. A changed text is shown as plain text. */
     'notification.show': { kind: 'bubble' | 'alert'; message: string; title: string };
 }
 
 export type PluginHookName = keyof PluginHookValues;
+
+/** The menus that pass the `menu.open` hooks before they open. */
+export type MenuOpenName = 'user' | 'own-avatar' | 'pet' | 'bot' | 'furni-infostand';
 
 /** Return nothing to go on, false to cancel, or the value with changes. A promise counts only when it is done in 500 ms. */
 export type HookAnswer<T> = void | boolean | Partial<T> | Promise<void | boolean | Partial<T>>;
@@ -843,7 +913,12 @@ export interface PartProps {
     'core.collectibles-hub': {};
     'core.collectibles-reward-box': {};
     'core.friends': {};
+    /** The purse, the plugin parts under it, and the quests, offers and notices below it. Replacing it replaces all of them. */
     'core.right-side': {};
+    /** Only the purse and the plugin parts of the place `purse` under it. */
+    'core.purse': {};
+    /** The info stand, the panel in the lower right corner for the avatar, pet, bot or furni the player clicked. On a phone it is a sheet. */
+    'core.infostand': { subject: InfoStandSubject; close(): void };
     'core.user-settings': {};
     'core.vault': {};
     'core.quests': {};
@@ -867,6 +942,9 @@ export interface PartProps {
 }
 
 export type PartId = keyof PartProps;
+
+/** Who or what an info stand shows, with the same target as its menu. */
+export type InfoStandSubject = { [N in InfoStandName]: { kind: N; target: Readonly<MenuTargets[N]> } }[InfoStandName];
 
 /**
  * A place in a part where Volt draws another part. A theme part draws it with `<Place name="..." />`.

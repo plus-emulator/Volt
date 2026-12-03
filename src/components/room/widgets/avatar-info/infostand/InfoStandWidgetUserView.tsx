@@ -29,6 +29,7 @@ import { InfoStandAvatarView } from './InfoStandAvatarView';
 import { InfoStandBadgeSlotView } from './InfoStandBadgeSlotView';
 import { InfoStandWidgetUserRelationshipsView } from './InfoStandWidgetUserRelationshipsView';
 import { InfoStandWidgetUserTagsView } from './InfoStandWidgetUserTagsView';
+import { PluginInfoStandButtonsView, PluginInfoStandPartsView } from '../../../../../plugins/PluginSlots';
 import { TouchInfoSheetView } from './TouchInfoSheetView';
 import { TouchInfoStandUserActionsView } from './TouchInfoStandUserActionsView';
 
@@ -206,6 +207,7 @@ export const InfoStandWidgetUserView: FC<InfoStandWidgetUserViewProps> = (props)
                         )}
                     </div>
                 </div>
+                <PluginInfoStandPartsView info={avatarInfo} />
                 <TouchInfoStandUserActionsView avatarInfo={avatarInfo} onMore={onMore ?? onClose} />
             </TouchInfoSheetView>
         );
@@ -355,7 +357,9 @@ export const InfoStandWidgetUserView: FC<InfoStandWidgetUserViewProps> = (props)
                         <InfoStandWidgetUserTagsView tags={GetSessionDataManager().tags} />
                     </Column>
                 )}
+                <PluginInfoStandPartsView info={avatarInfo} />
             </div>
+            <PluginInfoStandButtonsView info={avatarInfo} />
         </>
     );
 };

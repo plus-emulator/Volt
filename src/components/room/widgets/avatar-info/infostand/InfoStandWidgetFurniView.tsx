@@ -56,7 +56,7 @@ import { HasPermission, Permission } from '../../../../../api/permissions';
 import { useFurniPickupGuard, useHasPermission, useMessageEvent, useVoltEvent, useRoom, useWiredTools } from '../../../../../hooks';
 import { useWiredLabelsStore } from '../../../../../hooks/rooms/widgets/useWiredLabelsState';
 import { VoltInput } from '../../../../../layout';
-import { usePluginMenuItems } from '../../../../../plugins/PluginSlots';
+import { PluginInfoStandPartsView, usePluginInfoStandItems } from '../../../../../plugins/PluginSlots';
 import { ImagePositionEditorView } from './ImagePositionEditorView';
 import { TouchInfoSheetView, TouchSheetButton } from './TouchInfoSheetView';
 
@@ -142,7 +142,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
     const playTestMode = !!accountPreferences?.playTestMode;
     const hasWiredLabel = useWiredLabelsStore((state) => !!avatarInfo && state.labels[avatarInfo.id] !== undefined);
     const openWiredLabelSettings = useWiredLabelsStore((state) => state.openSettings);
-    const pluginItems = usePluginMenuItems(avatarInfo);
+    const pluginItems = usePluginInfoStandItems(avatarInfo);
 
     const externalImagePhotoUrl = useMemo(() => {
         if (!avatarInfo || !roomSession) return null;
@@ -1109,6 +1109,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                         </div>
                     )}
                     {hasDetails && <div className="volt-touch-infosheet__details">{detailBlocks}</div>}
+                    <PluginInfoStandPartsView info={avatarInfo} />
                 </TouchInfoSheetView>
                 {positionEditor}
             </>
@@ -1181,6 +1182,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                         </div>
                     )}
                     {detailBlocks}
+                    <PluginInfoStandPartsView info={avatarInfo} />
                 </div>
             </Column>
             <Flex className="volt-furni-infostand__actions" justifyContent="end">

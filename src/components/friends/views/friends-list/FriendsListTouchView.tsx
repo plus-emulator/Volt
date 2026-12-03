@@ -1,8 +1,9 @@
 import { GetSessionDataManager, HabboSearchComposer } from '@volt/renderer';
-import { FC, FormEvent, ReactNode, RefObject, useState } from 'react';
+import { FC, FormEvent, MouseEvent, ReactNode, RefObject, useState } from 'react';
 import { GetConfigurationValue, GetUserProfile, LocalizeText, MessengerFriend, MessengerRequest, OpenMessengerChat, SendMessageComposer } from '../../../../api';
 import { LayoutAvatarImageView, LayoutBadgeImageView } from '../../../../common';
 import { useFriends } from '../../../../hooks';
+import { usePluginContextMenu } from '../../../../plugins/PluginSlots';
 
 export type FriendsPanel = 'friends' | 'requests' | 'search';
 
@@ -28,11 +29,11 @@ const FriendsTouchHead: FC<{ figure: string; group?: boolean; offline?: boolean 
     </div>
 );
 
-const FriendsTouchRow: FC<{ figure: string; name: string; sub?: string; group?: boolean; offline?: boolean; selected?: boolean; onClick?: () => void; children?: ReactNode }> = ({
-    figure, name, sub, group = false, offline = false, selected = false, onClick, children
+const FriendsTouchRow: FC<{ figure: string; name: string; sub?: string; group?: boolean; offline?: boolean; selected?: boolean; onClick?: () => void; onContextMenu?: (event: MouseEvent) => void; children?: ReactNode }> = ({
+    figure, name, sub, group = false, offline = false, selected = false, onClick, onContextMenu, children
 }) => (
     <div className={`vft-row${offline ? ' is-offline' : ''}${selected ? ' is-selected' : ''}`} role="button" tabIndex={0} aria-pressed={selected}
-        onClick={onClick} onKeyDown={(event) => { if (event.target === event.currentTarget && event.key === 'Enter') onClick?.(); }}>
+        onClick={onClick} onContextMenu={onContextMenu} onKeyDown={(event) => { if (event.target === event.currentTarget && event.key === 'Enter') onClick?.(); }}>
         <FriendsTouchHead figure={figure} group={group} offline={offline} />
         <div className="vft-row-text">
             <div className="vft-row-name">{name}</div>
@@ -51,6 +52,7 @@ export const FriendsListTouchView: FC<FriendsListTouchViewProps> = ({
 }) => {
     const [filter, setFilter] = useState('');
     const [closed, setClosed] = useState(() => new Set([-1]));
+    const pluginMenu = usePluginContextMenu('friend');
     const { onlineFriends = [], offlineFriends = [], requestRows: requests = [], searchResults, searchValue, setSearchValue, sentRequests, requestFriend, requestResponse, followFriend } = useFriends();
     const persistentChat = GetConfigurationValue<boolean>('friend_list.persistent_message_status.enabled', false);
     const pendingCount = requests.filter((request) => request.state === MessengerRequest.PENDING).length;
@@ -106,7 +108,8 @@ export const FriendsListTouchView: FC<FriendsListTouchViewProps> = ({
                             const canChat = friend.online || (persistentChat && (friend.persistedMessageUser || friend.pocketHabboUser));
                             return <FriendsTouchRow key={friend.id} figure={friend.figure} group={friend.id < 0} offline={offline}
                                 name={friend.realName ? `${friend.name} (${friend.realName})` : friend.name} sub={friend.motto}
-                                selected={selectedFriendsIds.includes(friend.id)} onClick={() => selectFriend(friend.id)}>
+                                selected={selectedFriendsIds.includes(friend.id)} onClick={() => selectFriend(friend.id)}
+                                onContextMenu={friend.id > 0 && pluginMenu.open ? (event) => pluginMenu.open(event, { userId: friend.id, name: friend.name, isOnline: friend.online }) : undefined}>
                                 {canChat && <FriendsTouchIconButton icon="chat" label={LocalizeText('friendlist.tip.im')} onClick={() => OpenMessengerChat(friend.id)} />}
                                 {friend.followingAllowed && <FriendsTouchIconButton icon="follow" label={LocalizeText('friendlist.tip.follow')} onClick={() => followFriend(friend)} />}
                             </FriendsTouchRow>;
@@ -114,6 +117,7 @@ export const FriendsListTouchView: FC<FriendsListTouchViewProps> = ({
                     </section>;
                 })}
             </div>
+            {pluginMenu.view}
             {!!selectedFriendsIds.length && <div className="vft-bar">
                 <button type="button" className="vft-button invite" aria-label={LocalizeText('friendlist.tip.invite')} onClick={onInvite} />
                 <button type="button" className="vft-button home" aria-label={LocalizeText('friendlist.tip.home')} disabled={selectedFriendsIds.length !== 1} onClick={onHomepage} />

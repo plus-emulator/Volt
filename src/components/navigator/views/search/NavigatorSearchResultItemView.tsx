@@ -1,9 +1,10 @@
 import { GetSessionDataManager, RoomDataParser } from '@volt/renderer';
-import { FC, KeyboardEvent, MouseEvent } from 'react';
+import { FC, KeyboardEvent, MouseEvent, ReactNode } from 'react';
 import { CreateRoomSession, DoorStateType, IsPhoneLayout, TryVisitRoom, useVoltLayout } from '../../../../api';
 import { LayoutBadgeImageView, LayoutRoomThumbnailView } from '../../../../common';
 import { NativeText } from '../../../../common/native-text/NativeText';
 import { useDoorState, useNavigatorRoomInfoPopupStore } from '../../../../hooks';
+import { usePluginContextMenu } from '../../../../plugins/PluginSlots';
 import { NavigatorSearchResultItemInfoView } from './NavigatorSearchResultItemInfoView';
 import { NavigatorUserCountView } from './NavigatorUserCountView';
 
@@ -19,6 +20,18 @@ export const NavigatorSearchResultItemView: FC<NavigatorSearchResultItemViewProp
     const { setSnapshot: setDoorData } = useDoorState();
     const isPhone = IsPhoneLayout(useVoltLayout());
     const title = eventTitle && roomData.roomAdName ? roomData.roomAdName : roomData.roomName;
+    const pluginMenu = usePluginContextMenu('navigator-room');
+    const openPluginMenu = pluginMenu.open
+        ? (event: MouseEvent) =>
+              pluginMenu.open(event, { roomId: roomData.roomId, name: roomData.roomName, ownerId: roomData.ownerId, ownerName: roomData.ownerName, userCount: roomData.userCount })
+        : undefined;
+    // The menu is drawn beside the room, so a click on it does not reach the room and visit it.
+    const withPluginMenu = (room: ReactNode) => (
+        <>
+            {room}
+            {pluginMenu.view}
+        </>
+    );
 
     const doorClass = () => {
         if (roomData.doorMode === RoomDataParser.DOORBELL_STATE) return 'volt-navigator-air__door volt-navigator-air__door--doorbell';
@@ -71,8 +84,8 @@ export const NavigatorSearchResultItemView: FC<NavigatorSearchResultItemViewProp
     };
 
     if (isPhone)
-        return (
-            <div className="volt-navigator-air__phone-room">
+        return withPluginMenu(
+            <div className="volt-navigator-air__phone-room" onContextMenu={openPluginMenu}>
                 <button type="button" className="volt-navigator-air__phone-visit" aria-label={title} onClick={visitRoom}>
                     <LayoutRoomThumbnailView className="volt-navigator-air__phone-art" customUrl={roomData.officialRoomPicRef} roomId={roomData.roomId} />
                     <span className="volt-navigator-air__phone-details">
@@ -90,13 +103,14 @@ export const NavigatorSearchResultItemView: FC<NavigatorSearchResultItemViewProp
         );
 
     if (thumbnail)
-        return (
+        return withPluginMenu(
             <div
                 role="button"
                 tabIndex={0}
                 aria-label={title}
                 className={`volt-navigator-air__tile${stripe ? ' is-stripe' : ''}`}
                 onClick={visitRoom}
+                onContextMenu={openPluginMenu}
                 onKeyDown={handleKeyDown}
                 onMouseEnter={retargetPopup}
             >
@@ -114,13 +128,14 @@ export const NavigatorSearchResultItemView: FC<NavigatorSearchResultItemViewProp
             </div>
         );
 
-    return (
+    return withPluginMenu(
         <div
             role="button"
             tabIndex={0}
             aria-label={title}
             className={`volt-navigator-air__row${stripe ? ' is-stripe' : ''}`}
             onClick={visitRoom}
+            onContextMenu={openPluginMenu}
             onKeyDown={handleKeyDown}
             onMouseEnter={retargetPopup}
         >

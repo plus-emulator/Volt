@@ -86,7 +86,7 @@ export default definePlugin({
             log('menu bot', target);
             volt.notifications.bubble({ message: `${target.name} is a bot (${target.isRentable ? 'rentable' : 'normal'}).` });
         } });
-        volt.menus.add({ id: 'extras.furni', menu: 'furni', label: 'extras.menu.furni', onClick: (target) => {
+        volt.menus.add({ id: 'extras.furni', menu: 'furni-infostand', label: 'extras.menu.furni', onClick: (target) => {
             log('menu furni', target);
             volt.notifications.bubble({ message: `${target.name || 'This furni'} has the type ${target.typeId}.` });
         } });

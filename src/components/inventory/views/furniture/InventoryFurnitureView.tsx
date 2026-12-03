@@ -1,3 +1,4 @@
+import type { InventoryFurniTarget } from '../../../../../packages/plugin-sdk';
 import { InfiniteGrid } from '@layout/InfiniteGrid';
 import { AirSkinButton } from '../../../../common/air/AirSkinButton';
 import {
@@ -27,6 +28,7 @@ import { LayoutLimitedEditionCompactPlateView, LayoutRarityLevelView, LayoutRoom
 import { CatalogPostMarketplaceOfferEvent, DeleteItemConfirmEvent } from '../../../../events';
 import { useInventoryFurni, useInventoryTrade, useInventoryUnseenTracker, useNotification } from '../../../../hooks';
 import { VoltButton } from '../../../../layout';
+import { usePluginMenu } from '../../../../plugins/PluginSlots';
 import { InventoryCategoryEmptyView } from '../InventoryCategoryEmptyView';
 import { InventoryInfoTextView } from '../InventoryInfoTextView';
 import { InventoryFurnitureItemView } from './InventoryFurnitureItemView';
@@ -61,6 +63,12 @@ const PET_PRODUCT_CATEGORIES = [
     FurniCategory.MONSTERPLANT_REVIVAL
 ];
 
+/** The plain data a plugin gets for a furni stack of the inventory. */
+const inventoryFurniTarget = (groupItem: GroupItem | null | undefined): InventoryFurniTarget | null =>
+    groupItem
+        ? { itemId: groupItem.getLastItem()?.id ?? -1, typeId: groupItem.type, kind: groupItem.isWallItem ? 'wall' : 'floor', name: groupItem.name, count: groupItem.getTotalCount() }
+        : null;
+
 export const InventoryFurnitureView: FC<{
     roomSession: IRoomSession;
     roomPreviewer: RoomPreviewer;
@@ -87,6 +95,8 @@ export const InventoryFurnitureView: FC<{
         setPage(0);
     }, [filteredGroupItems]);
 
+    const pluginItems = usePluginMenu('inventory-furni', useMemo(() => inventoryFurniTarget(selectedItem), [selectedItem]));
+    const touchPluginItems = usePluginMenu('inventory-furni', useMemo(() => inventoryFurniTarget(touchMenu?.groupItem), [touchMenu]));
     const tradeableCount = useMemo(() => {
         if (!selectedItem) return 0;
         return selectedItem.items.filter((item) => item.isTradable && !item.locked).length;
@@ -145,6 +155,8 @@ export const InventoryFurnitureView: FC<{
         if (canUseProductOf(groupItem)) {
             actions.push({ key: 'use', caption: LocalizeText('inventory.furni.use'), onClick: () => applyProductOf(groupItem) });
         }
+
+        for (const item of touchPluginItems) actions.push({ key: item.id, caption: item.label, onClick: item.onClick });
 
         return actions;
     };
@@ -381,6 +393,15 @@ export const InventoryFurnitureView: FC<{
                                     {localizeWithFallback('widget.furniture.button.use', 'Use')}
                                 </button>
                             </div>
+                            {pluginItems.length > 0 && (
+                                <div className="volt-inventory-preview-controls">
+                                    {pluginItems.map((item) => (
+                                        <button key={item.id} type="button" data-volt-plugin-entry={item.id} onClick={item.onClick}>
+                                            {item.label}
+                                        </button>
+                                    ))}
+                                </div>
+                            )}
                             {isTrading && (
                                 <div className="volt-inventory-offer">
                                     <input

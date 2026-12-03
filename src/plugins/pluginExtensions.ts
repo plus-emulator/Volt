@@ -11,7 +11,7 @@ import {
     RoomSessionEvent,
     SetLinkEventFilter
 } from '@volt/renderer';
-import type { AvatarClicked, ChatReceived, FurniTarget, MenuName, MenuTargets, PluginHookValues } from '../../packages/plugin-sdk';
+import type { AvatarClicked, ChatReceived, FurniTarget, InfoStandName, MenuName, MenuTargets, PluginHookValues } from '../../packages/plugin-sdk';
 import { AvatarInfoFurni, AvatarInfoPet, AvatarInfoRentableBot, AvatarInfoUser, ChatMessageTypeEnum, GetRoomSession } from '../api';
 import { getPlainNotificationText } from '../components/notification-center/views/native/getPlainNotificationText';
 import { PLUGIN_STATUS_LINK } from './pluginParts';
@@ -52,7 +52,7 @@ const furniTarget = (id: number, category: number, name: string, ownerId: number
 
 export type MenuInfo = AvatarInfoUser | AvatarInfoPet | AvatarInfoRentableBot | AvatarInfoFurni | 'me';
 
-type DescribedMenu = { [M in MenuName]: { menu: M; target: MenuTargets[M] } }[MenuName];
+export type DescribedMenu = { [M in MenuName]: { menu: M; target: MenuTargets[M] } }[MenuName];
 
 /** The menu and the plain data a plugin gets for an object that Volt shows a menu for. Every plugin gets the same target, so it is frozen. */
 export const describeMenu = (info: unknown): DescribedMenu | null => {
@@ -86,9 +86,25 @@ const readMenu = (info: unknown): DescribedMenu | null => {
 
     if (info instanceof AvatarInfoRentableBot) return { menu: 'bot', target: { botId: info.webID, name: info.name, roomIndex: info.roomIndex, isRentable: true } };
 
-    if (info instanceof AvatarInfoFurni) return { menu: 'furni', target: furniTarget(info.id, info.category, info.name, info.ownerId) };
+    if (info instanceof AvatarInfoFurni) return { menu: 'furni-infostand', target: furniTarget(info.id, info.category, info.name, info.ownerId) };
 
     return null;
+};
+
+const INFOSTAND_OF: Partial<Record<MenuName, InfoStandName>> = {
+    user: 'user-infostand',
+    'own-avatar': 'own-avatar-infostand',
+    pet: 'pet-infostand',
+    bot: 'bot-infostand',
+    'furni-infostand': 'furni-infostand'
+};
+
+/** The info stand of an object in the room, with the same target as its menu. */
+export const describeInfoStand = (info: unknown): DescribedMenu | null => {
+    const menu = describeMenu(info);
+    const infoStand = menu && INFOSTAND_OF[menu.menu];
+
+    return infoStand ? ({ menu: infoStand, target: menu.target } as DescribedMenu) : null;
 };
 
 /** Runs the `menu.open` hooks. `done` gets false when a hook cancelled the menu. */

@@ -16,6 +16,7 @@ import profileIcon from '../../../../../assets/images/friends/swf/open_homepage.
 import whisperIcon from '../../../../../assets/images/friends/swf/start_chat.png';
 import respectIcon from '../../../../../assets/images/navigator/air/icon-fav-yes.png';
 import { useFriends, useRoom, useSessionInfo } from '../../../../../hooks';
+import { usePluginInfoStandItems } from '../../../../../plugins/PluginSlots';
 import { TouchSheetButton } from './TouchInfoSheetView';
 
 interface TouchInfoStandUserActionsViewProps {
@@ -28,6 +29,11 @@ export const TouchInfoStandUserActionsView: FC<TouchInfoStandUserActionsViewProp
     const { canRequestFriend = null } = useFriends();
     const { userRespectRemaining = 0, respectUser = null } = useSessionInfo();
     const { roomSession = null } = useRoom();
+    const pluginButtons = usePluginInfoStandItems(avatarInfo).map((item) => (
+        <TouchSheetButton key={item.id} icon={item.icon} onClick={item.onClick}>
+            {item.label}
+        </TouchSheetButton>
+    ));
     const profile = () => GetUserProfile(avatarInfo.webID);
 
     if (avatarInfo.isOwnUser) {
@@ -41,6 +47,7 @@ export const TouchInfoStandUserActionsView: FC<TouchInfoStandUserActionsViewProp
                     {localizeWithFallback('infostand.button.profile', 'Profile')}
                 </TouchSheetButton>
                 <TouchSheetButton onClick={() => CreateLinkEvent('achievements/show')}>{localizeWithFallback('achievements.title', 'Achievements')}</TouchSheetButton>
+                {pluginButtons}
                 <TouchSheetButton onClick={onMore}>{localizeWithFallback('generic.more', 'More')}</TouchSheetButton>
             </div>
         );
@@ -74,6 +81,7 @@ export const TouchInfoStandUserActionsView: FC<TouchInfoStandUserActionsViewProp
             <TouchSheetButton icon={profileIcon} onClick={profile}>
                 {localizeWithFallback('infostand.button.profile', 'Profile')}
             </TouchSheetButton>
+            {pluginButtons}
             <TouchSheetButton onClick={onMore}>{localizeWithFallback('generic.more', 'More')}</TouchSheetButton>
         </div>
     );

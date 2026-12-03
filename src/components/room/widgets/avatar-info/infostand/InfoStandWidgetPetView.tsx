@@ -4,6 +4,7 @@ import { GetConfigurationValue, LocalizeText, ProcessRoomObjectOperation, SendMe
 import { Button, Column, Flex, LayoutPetImageView } from '../../../../../common';
 import { useRoom, useSessionInfo } from '../../../../../hooks';
 import { HasPermission, Permission } from '../../../../../api/permissions';
+import { PluginInfoStandButtonsView, PluginInfoStandPartsView } from '../../../../../plugins/PluginSlots';
 import { InfoStandCenteredText } from './InfoStandCenteredText';
 import energyIcon from '../../../../../assets/images/infostand/pet/icon_pet_energy.png';
 import experienceIcon from '../../../../../assets/images/infostand/pet/icon_pet_experience.png';
@@ -263,6 +264,8 @@ export const InfoStandWidgetPetView: FC<InfoStandWidgetPetViewProps> = ({ avatar
                     </InfoStandCenteredText>
                 </div>
                 {actions}
+                <PluginInfoStandButtonsView info={avatarInfo} />
+                <PluginInfoStandPartsView info={avatarInfo} />
             </Column>
         );
 
@@ -319,6 +322,8 @@ export const InfoStandWidgetPetView: FC<InfoStandWidgetPetViewProps> = ({ avatar
                 </InfoStandCenteredText>
             </div>
             {actions}
+            <PluginInfoStandButtonsView info={avatarInfo} />
+            <PluginInfoStandPartsView info={avatarInfo} />
         </Column>
     );
 };

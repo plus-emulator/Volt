@@ -44,8 +44,23 @@ interface PluginTools {
 }
 
 const INERT_HANDLE: PluginHandle = { remove: () => {} };
-const MENU_NAMES: readonly MenuName[] = ['user', 'own-avatar', 'pet', 'bot', 'furni', 'me'];
-const SCREEN_PLACES: readonly ScreenPlace[] = ['purse', 'room', 'hotel-view'];
+const MENU_NAMES: readonly MenuName[] = [
+    'user',
+    'own-avatar',
+    'pet',
+    'bot',
+    'user-infostand',
+    'own-avatar-infostand',
+    'pet-infostand',
+    'bot-infostand',
+    'furni-infostand',
+    'me',
+    'inventory-furni',
+    'friend',
+    'chat-name',
+    'navigator-room'
+];
+const SCREEN_PLACES: readonly ScreenPlace[] = ['purse', 'room', 'hotel-view', 'user-infostand', 'own-avatar-infostand', 'pet-infostand', 'bot-infostand', 'furni-infostand'];
 const HOOK_NAMES = ['chat.send', 'link.open', 'menu.open', 'notification.show'];
 const SOUND_NAME = /^[A-Za-z0-9_.-]{1,64}$/;
 const LONGEST_NOTIFICATION = 1000;
@@ -156,8 +171,14 @@ export const createExtensionApi = ({ plugin, record, ownId, text, storage }: Plu
     const menus: PluginMenus = {
         add: <M extends MenuName>(entry: MenuEntry<M>) => {
             const id = ownId(entry?.id);
+            let menu: MenuName = entry.menu;
 
-            if (!MENU_NAMES.includes(entry.menu)) throw new TypeError(`menus.add(): menu must be one of ${MENU_NAMES.join(', ')}`);
+            if (menu === 'furni') {
+                console.warn(`[plugins] ${pluginId}: the menu "furni" is deprecated. Use "furni-infostand" in ${id}.`);
+                menu = 'furni-infostand';
+            }
+
+            if (!MENU_NAMES.includes(menu)) throw new TypeError(`menus.add(): menu must be one of ${MENU_NAMES.join(', ')}`);
 
             checkText(entry.label, 'menus.add(): label');
             checkText(entry.icon, 'menus.add(): icon', true);
@@ -173,7 +194,7 @@ export const createExtensionApi = ({ plugin, record, ownId, text, storage }: Plu
                 {
                     id,
                     pluginId,
-                    menu: entry.menu,
+                    menu,
                     label: text(entry.label),
                     icon: entry.icon,
                     order: checkOrder(entry.order, 'menus.add()'),
