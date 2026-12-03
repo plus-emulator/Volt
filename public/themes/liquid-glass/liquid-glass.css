@@ -7759,13 +7759,18 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     left: 5px;
 }
 
-/* The tabs of the group manager are the segmented control of the theme, inside the white card. */
+/* The tabs of the group manager are the segmented control of the theme, inside the white card. On the white card the
+   row lies on a grey track, so the white picked tab stands out from the card. The two lines of text above the row
+   leave no room for the 26 px tabs of the other windows. */
 .volt-group-native__tabs {
     top: 85px;
     left: 12px;
     display: flex;
     gap: 2px;
     width: 368px;
+    overflow: visible;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-tab);
 }
 
 .volt-group-native__tab {
@@ -7881,6 +7886,17 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     .volt-group-native__box.is-yellow > .volt-group-native__button:active:not(:disabled) {
         background: var(--lg-accent-pressed) border-box !important;
     }
+}
+
+/* A badge layer row is as high as its colour palette, so its card holds only the symbol and the position grid, with
+   the same 7 px around them; the palette with its own outlines stands beside the card. */
+.volt-group-native__layer > .volt-group-native__box.is-dark::before {
+    right: 130px;
+}
+
+/* A colour card keeps a gap around its palette and does not cut the corner swatches. */
+.volt-group-native__box.is-dark:has(> .volt-group-native__color-grid)::before {
+    inset: -3px;
 }
 
 /* The part buttons of the badge editor are white tiles like the other icon buttons. */
