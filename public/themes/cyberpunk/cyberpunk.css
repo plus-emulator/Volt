@@ -1139,9 +1139,39 @@ html[data-volt-touch='on'] .volt-touch-placement__place:not(:disabled) {
     color: var(--cp-void);
 }
 
+/* The info sheet has a window header with a close button, so its title is drawn like every window title. */
+html[data-volt-touch='on'] .volt-touch-infosheet__title {
+    color: var(--cp-cyan);
+    font-family: var(--cp-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-shadow: var(--cp-cyan-glow);
+}
+
+html[data-volt-touch='on'] .volt-touch-infosheet::before {
+    border-radius: 0;
+}
+
 /* ------------------------------------------------------------------ */
 /* Touch layouts: navigator room cards (phone)                         */
 /* ------------------------------------------------------------------ */
+
+/* The touch tab pills of the catalogue and the phone navigator are plain text tabs, the chosen one with the cyan
+   underline of every tab. */
+@layer volt-theme-force {
+    html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-tabs-shell .volt-card-tab-item,
+    html[data-volt-device='phone'] :is(.volt-navigator-air__tab, .volt-navigator-air__tab:hover) {
+        background: transparent !important;
+    }
+
+    html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-tabs-shell .volt-card-tab-item.volt-card-tab-item-active,
+    html[data-volt-device='phone'] :is(.volt-navigator-air__tab.is-active, .volt-navigator-air__tab.is-active:hover) {
+        background: transparent !important;
+        box-shadow: inset 0 -2px 0 var(--cp-cyan) !important;
+    }
+}
 
 .volt-navigator-air__phone-room {
     border-color: var(--lg-hairline-strong);
@@ -1261,6 +1291,21 @@ html[data-volt-touch='on'] .volt-friends-touch .vft-tab.is-active {
 html[data-volt-touch='on'] .volt-friends-touch button.vft-section-header::before,
 html[data-volt-touch='on'] .volt-friends-touch .vft-button:is(.home, .remove, .search)::after {
     filter: var(--cp-picture-lift);
+}
+
+/* The invite icon is a white letter with a black outline and a black arrow; drawn inverted, outline and arrow are
+   light on the dark button. */
+html[data-volt-touch='on'] .volt-friends-touch .vft-button.invite::after {
+    filter: invert(1);
+}
+
+/* Offline friends are faded; less than Volt fades them, so the motto stays readable on the dark row. */
+.volt-friends-touch .vft-row.is-offline > :not(.vft-row-actions) {
+    opacity: 0.75;
+}
+
+.volt-friends-touch .vft-row.is-offline .vft-row-sub {
+    color: var(--lg-text-soft);
 }
 
 /* ------------------------------------------------------------------ */
