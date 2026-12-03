@@ -1,6 +1,6 @@
 import { ClubOfferData, CreateLinkEvent, PurchaseFromCatalogComposer } from '@volt/renderer';
 import { FC, useCallback, useMemo, useRef, useState } from 'react';
-import { CatalogPurchaseState, DispatchUiEvent, GetConfigurationValue, LocalizeText, OpenUrl, SanitizeHtml, SendMessageComposer } from '../../../../../api';
+import { CatalogPurchaseState, DispatchUiEvent, GetConfigurationValue, GetNotEnoughActivityPointsTexts, LocalizeText, OpenUrl, SanitizeHtml, SendMessageComposer } from '../../../../../api';
 import hcCatalogTeaser from '../../../../../assets/images/catalog/air/hc/hc-catalog-teaser.gif';
 import vipIconMedium from '../../../../../assets/images/catalog/air/vip-icon-medium.png';
 import { LayoutLoadingSpinnerView } from '../../../../../common';
@@ -142,44 +142,27 @@ export const CatalogLayoutVipBuyView: FC<CatalogLayoutProps> = ({ page = null })
             }
 
             if (offer.priceActivityPoints > getCurrencyAmount(offer.priceActivityPointsType)) {
-                const currencyLocalization = GetConfigurationValue<string>(
-                    `activitypoint.name.${offer.priceActivityPointsType}`,
-                    offer.priceActivityPointsType === 0 ? 'tooltip.duckets' : ''
-                );
+                const { title, description } = GetNotEnoughActivityPointsTexts(offer.priceActivityPointsType);
 
-                if (currencyLocalization) {
-                    const currencyName = LocalizeText(currencyLocalization);
-                    const description = LocalizeText('catalog.alert.notenough.activitypoints.description', ['currencyname'], [currencyName]);
-                    const title = LocalizeText('catalog.alert.notenough.activitypoints.title', ['currencyname'], [currencyName]);
+                if (offer.priceActivityPointsType === 0 && showConfirm) {
+                    const settle = () => resetPlacedOfferData?.();
 
-                    if (offer.priceActivityPointsType === 0 && showConfirm) {
-                        const settle = () => resetPlacedOfferData?.();
+                    showConfirm(
+                        description,
+                        () => {
+                            settle();
 
-                        showConfirm(
-                            description,
-                            () => {
-                                settle();
+                            const ducketsUrl = GetConfigurationValue<string>('link.format.duckets', '');
 
-                                const ducketsUrl = GetConfigurationValue<string>('link.format.duckets', '');
-
-                                if (ducketsUrl) OpenUrl(ducketsUrl);
-                            },
-                            settle,
-                            null,
-                            null,
-                            title
-                        );
-                    } else {
-                        simpleAlert?.(description, null, null, null, title);
-                    }
-                } else {
-                    simpleAlert?.(
-                        LocalizeText('catalog.alert.notenough.activitypoints.description'),
+                            if (ducketsUrl) OpenUrl(ducketsUrl);
+                        },
+                        settle,
                         null,
                         null,
-                        null,
-                        LocalizeText(`catalog.alert.notenough.activitypoints.title.${offer.priceActivityPointsType}`)
+                        title
                     );
+                } else {
+                    simpleAlert?.(description, null, null, null, title);
                 }
 
                 return true;

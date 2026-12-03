@@ -1,6 +1,6 @@
 import { NotEnoughBalanceMessageEvent, PurchaseFromCatalogComposer } from '@volt/renderer';
 import { FC, useCallback, useRef, useState } from 'react';
-import { CatalogPurchaseState, GetConfigurationValue, LocalizeText, OpenUrl, SanitizeHotelHtml, SendMessageComposer } from '../../../../../api';
+import { CatalogPurchaseState, GetConfigurationValue, GetNotEnoughActivityPointsTexts, LocalizeText, OpenUrl, SanitizeHotelHtml, SendMessageComposer } from '../../../../../api';
 import creditsIcon from '../../../../../assets/images/catalog/air/builder/pursearea-credits-icon.png';
 import diamondIcon from '../../../../../assets/images/catalog/air/builder/pursearea-diamond-icon.png';
 import { ClassicScrollAreaView } from '../../../../../common';
@@ -114,28 +114,9 @@ export const CatalogLayoutBuildersClubOffersView: FC<CatalogLayoutProps> = ({ pa
             }
 
             if (offer.priceActivityPoints > getCurrencyAmount(offer.priceActivityPointsType)) {
-                const fallbackLocalization = offer.priceActivityPointsType === 0 ? 'tooltip.duckets' : offer.priceActivityPointsType === 5 ? 'tooltip.diamonds' : '';
-                const currencyLocalization = GetConfigurationValue<string>(`activitypoint.name.${offer.priceActivityPointsType}`, fallbackLocalization);
+                const { title, description } = GetNotEnoughActivityPointsTexts(offer.priceActivityPointsType);
 
-                if (currencyLocalization) {
-                    const currencyName = LocalizeText(currencyLocalization);
-
-                    simpleAlert?.(
-                        LocalizeText('catalog.alert.notenough.activitypoints.description', ['currencyname'], [currencyName]),
-                        null,
-                        null,
-                        null,
-                        LocalizeText('catalog.alert.notenough.activitypoints.title', ['currencyname'], [currencyName])
-                    );
-                } else {
-                    simpleAlert?.(
-                        LocalizeText('catalog.alert.notenough.activitypoints.description'),
-                        null,
-                        null,
-                        null,
-                        LocalizeText(`catalog.alert.notenough.activitypoints.title.${offer.priceActivityPointsType}`)
-                    );
-                }
+                simpleAlert?.(description, null, null, null, title);
 
                 return true;
             }

@@ -10,6 +10,7 @@ import {
     ColorUtils,
     GetConfigurationValue,
     GiftWrappingConfiguration,
+    GetNotEnoughActivityPointsTexts,
     LocalizeText,
     MessengerFriend,
     OpenUrl,
@@ -335,44 +336,27 @@ export const CatalogGiftContent: FC<{ initialGiftEvent?: CatalogInitGiftEvent | 
 
             if (!parser.notEnoughActivityPoints) return;
 
-            const currencyLocalization = GetConfigurationValue<string>(
-                `activitypoint.name.${parser.activityPointType}`,
-                parser.activityPointType === 0 ? 'tooltip.duckets' : ''
-            );
+            const { title, description } = GetNotEnoughActivityPointsTexts(parser.activityPointType);
 
-            if (currencyLocalization) {
-                const currencyName = LocalizeText(currencyLocalization);
-                const description = LocalizeText('catalog.alert.notenough.activitypoints.description', ['currencyname'], [currencyName]);
-                const title = LocalizeText('catalog.alert.notenough.activitypoints.title', ['currencyname'], [currencyName]);
+            if (parser.activityPointType === 0 && showConfirm) {
+                const settle = () => resetPlacedOfferData?.();
 
-                if (parser.activityPointType === 0 && showConfirm) {
-                    const settle = () => resetPlacedOfferData?.();
+                showConfirm(
+                    description,
+                    () => {
+                        settle();
 
-                    showConfirm(
-                        description,
-                        () => {
-                            settle();
+                        const ducketsUrl = GetConfigurationValue<string>('link.format.duckets', '');
 
-                            const ducketsUrl = GetConfigurationValue<string>('link.format.duckets', '');
-
-                            if (ducketsUrl) OpenUrl(ducketsUrl);
-                        },
-                        settle,
-                        null,
-                        null,
-                        title
-                    );
-                } else {
-                    simpleAlert?.(description, null, null, null, title);
-                }
-            } else {
-                simpleAlert?.(
-                    LocalizeText('catalog.alert.notenough.activitypoints.description'),
+                        if (ducketsUrl) OpenUrl(ducketsUrl);
+                    },
+                    settle,
                     null,
                     null,
-                    null,
-                    LocalizeText(`catalog.alert.notenough.activitypoints.title.${parser.activityPointType}`)
+                    title
                 );
+            } else {
+                simpleAlert?.(description, null, null, null, title);
             }
         },
         [isBuyingGift, isVisible, resetPlacedOfferData, showConfirm, simpleAlert]

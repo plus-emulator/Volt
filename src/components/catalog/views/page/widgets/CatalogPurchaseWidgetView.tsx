@@ -6,6 +6,7 @@ import {
     DispatchUiEvent,
     GetClubMemberLevel,
     GetConfigurationValue,
+    GetNotEnoughActivityPointsTexts,
     LocalizeText,
     Offer,
     OpenUrl,
@@ -135,44 +136,27 @@ export const CatalogPurchaseWidgetView: FC<CatalogPurchaseWidgetViewProps> = (pr
         }
 
         if (activityPointPrice > getCurrencyAmount(currentOffer.activityPointType)) {
-            const currencyLocalization = GetConfigurationValue<string>(
-                `activitypoint.name.${currentOffer.activityPointType}`,
-                currentOffer.activityPointType === 0 ? 'tooltip.duckets' : ''
-            );
+            const { title, description } = GetNotEnoughActivityPointsTexts(currentOffer.activityPointType);
 
-            if (currencyLocalization) {
-                const currencyName = LocalizeText(currencyLocalization);
-                const description = LocalizeText('catalog.alert.notenough.activitypoints.description', ['currencyname'], [currencyName]);
-                const title = LocalizeText('catalog.alert.notenough.activitypoints.title', ['currencyname'], [currencyName]);
+            if (currentOffer.activityPointType === 0 && showConfirm) {
+                const settle = () => resetPlacedOfferData?.();
 
-                if (currentOffer.activityPointType === 0 && showConfirm) {
-                    const settle = () => resetPlacedOfferData?.();
+                showConfirm(
+                    description,
+                    () => {
+                        settle();
 
-                    showConfirm(
-                        description,
-                        () => {
-                            settle();
+                        const ducketsUrl = GetConfigurationValue<string>('link.format.duckets', '');
 
-                            const ducketsUrl = GetConfigurationValue<string>('link.format.duckets', '');
-
-                            if (ducketsUrl) OpenUrl(ducketsUrl);
-                        },
-                        settle,
-                        null,
-                        null,
-                        title
-                    );
-                } else {
-                    simpleAlert?.(description, null, null, null, title);
-                }
-            } else {
-                simpleAlert?.(
-                    LocalizeText('catalog.alert.notenough.activitypoints.description'),
+                        if (ducketsUrl) OpenUrl(ducketsUrl);
+                    },
+                    settle,
                     null,
                     null,
-                    null,
-                    LocalizeText(`catalog.alert.notenough.activitypoints.title.${currentOffer.activityPointType}`)
+                    title
                 );
+            } else {
+                simpleAlert?.(description, null, null, null, title);
             }
 
             return true;

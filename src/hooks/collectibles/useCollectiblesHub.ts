@@ -1,6 +1,6 @@
 import { PurchaseNftStoreOfferMessageComposer } from '@volt/renderer';
 import { useCallback } from 'react';
-import { GetActivityPointName, LocalizeText, SendMessageComposer } from '../../api';
+import { GetNotEnoughActivityPointsTexts, LocalizeText, SendMessageComposer } from '../../api';
 import { useCollectiblesHubStore } from '../../state/collectiblesHubStore';
 import { useNotification } from '../notification';
 
@@ -33,15 +33,9 @@ export const useCollectiblesHub = () => {
 
     // HabboCatalog.showNotEnoughActivityPointsAlert
     const alertNotEnoughActivityPoints = useCallback((type: number) => {
-        const currencyName = GetActivityPointName(type);
+        const { title, description } = GetNotEnoughActivityPointsTexts(type);
 
-        simpleAlert?.(
-            LocalizeText('catalog.alert.notenough.activitypoints.description', ['currencyname'], [currencyName]),
-            null,
-            null,
-            null,
-            LocalizeText('catalog.alert.notenough.activitypoints.title', ['currencyname'], [currencyName])
-        );
+        simpleAlert?.(description, null, null, null, title);
     }, [simpleAlert]);
 
     const selectWallet = useCallback((index: number) => {

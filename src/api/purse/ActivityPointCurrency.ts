@@ -144,3 +144,28 @@ export const GetActivityPointName = (type: number): string => {
 
     return key ? localizeWithFallback(key, key) : '';
 };
+
+const DEFAULT_ACTIVITY_POINT_NAME_KEYS: Record<number, string> = {
+    [ActivityPointType.DUCKET]: 'tooltip.duckets',
+    [ActivityPointType.DIAMOND]: 'tooltip.diamonds'
+};
+
+// A hotel without activitypoint.name.<type> still gets a name, so %currencyname% never shows.
+export const GetActivityPointDisplayName = (type: number): string =>
+    GetActivityPointName(type) ||
+    localizeWithFallback(DEFAULT_ACTIVITY_POINT_NAME_KEYS[type] ?? '', '') ||
+    localizeWithFallback(`purse.seasonal.currency.${type}`, '');
+
+// HabboCatalog.showNotEnoughActivityPointsAlert. Without any name, the hotel's own texts for the type are used.
+export const GetNotEnoughActivityPointsTexts = (type: number): { title: string; description: string } => {
+    const name = GetActivityPointDisplayName(type);
+    const title = localizeWithFallback('catalog.alert.notenough.activitypoints.title', '', ['currencyname'], [name]);
+    const description = localizeWithFallback('catalog.alert.notenough.activitypoints.description', '', ['currencyname'], [name]);
+
+    if (name) return { title, description };
+
+    return {
+        title: localizeWithFallback(`catalog.alert.notenough.activitypoints.title.${type}`, title),
+        description: localizeWithFallback(`catalog.alert.notenough.activitypoints.description.${type}`, description)
+    };
+};

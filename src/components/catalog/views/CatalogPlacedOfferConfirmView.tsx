@@ -1,6 +1,6 @@
 import { PurchaseFromCatalogComposer } from '@volt/renderer';
 import { FC, useCallback, useEffect } from 'react';
-import { CatalogType, GetConfigurationValue, LocalizeText, SendMessageComposer } from '../../../api';
+import { CatalogType, GetConfigurationValue, GetNotEnoughActivityPointsTexts, LocalizeText, SendMessageComposer } from '../../../api';
 import { lazyWindow } from '../../../common/lazyWindow';
 import { claimPlacedOfferPurchase, useCatalogActions, useCatalogPlacedOffer, useCatalogSkipPurchaseConfirmation, useNotification, usePurse } from '../../../hooks';
 
@@ -49,19 +49,9 @@ export const CatalogPlacedOfferConfirmView: FC = () => {
         }
 
         if (offer.priceInActivityPoints > getCurrencyAmount(offer.activityPointType)) {
-            const currencyLocalization = GetConfigurationValue<string>(
-                `activitypoint.name.${offer.activityPointType}`,
-                offer.activityPointType === 0 ? 'tooltip.duckets' : ''
-            );
-            const currencyName = currencyLocalization ? LocalizeText(currencyLocalization) : '';
+            const { title, description } = GetNotEnoughActivityPointsTexts(offer.activityPointType);
 
-            simpleAlert?.(
-                LocalizeText('catalog.alert.notenough.activitypoints.description', ['currencyname'], [currencyName]),
-                null,
-                null,
-                null,
-                LocalizeText('catalog.alert.notenough.activitypoints.title', ['currencyname'], [currencyName])
-            );
+            simpleAlert?.(description, null, null, null, title);
             rollBack();
         }
     }, [isOpen, offer, getCurrencyAmount, simpleAlert, rollBack]);

@@ -12,7 +12,7 @@ import {
     ToolbarIconEnum
 } from '@volt/renderer';
 import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { CameraEffectSelection, CameraPicture, GetConfigurationValue, loadTrustedCameraImage, LocalizeText, NotificationAlertType, OpenUrl, renderTrustedCamera, SendMessageComposer } from '../../../api';
+import { CameraEffectSelection, CameraPicture, GetConfigurationValue, GetNotEnoughActivityPointsTexts, loadTrustedCameraImage, LocalizeText, NotificationAlertType, OpenUrl, renderTrustedCamera, SendMessageComposer } from '../../../api';
 import creditIcon from '../../../assets/images/camera/checkout/credit.png';
 import ducketIcon from '../../../assets/images/camera/checkout/ducket.png';
 import { VoltCardView } from '../../../common';
@@ -109,10 +109,10 @@ export const CameraWidgetCheckoutView: FC<CameraWidgetCheckoutViewProps> = (prop
     }, [showConfirm]);
 
     const showNotEnoughDucketsAlert = useCallback(() => {
-        const currencyName = LocalizeText(GetConfigurationValue<string>(`activitypoint.name.${CAMERA_POINT_CURRENCY_TYPE}`, 'tooltip.duckets'));
+        const { title, description } = GetNotEnoughActivityPointsTexts(CAMERA_POINT_CURRENCY_TYPE);
 
         showConfirm(
-            LocalizeText('catalog.alert.notenough.activitypoints.description', ['currencyname'], [currencyName]),
+            description,
             () => {
                 const ducketsUrl = GetConfigurationValue<string>('link.format.duckets', '');
 
@@ -121,7 +121,7 @@ export const CameraWidgetCheckoutView: FC<CameraWidgetCheckoutViewProps> = (prop
             () => undefined,
             LocalizeText('generic.ok'),
             null,
-            LocalizeText('catalog.alert.notenough.activitypoints.title', ['currencyname'], [currencyName])
+            title
         );
     }, [showConfirm]);
 
