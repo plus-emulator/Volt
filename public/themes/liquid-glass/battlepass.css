@@ -1,0 +1,47 @@
+/*
+ * The battle pass in liquid glass: a light, soft stage, soft track colours with round corners and a light shadow, glass pill
+ * labels and a smooth bar. The values are listed in docs/plugins/interface-parts.md of Volt. In the values of cards, labels
+ * and the emblem, currentColor is the colour of the track.
+ */
+:root {
+    --battlepass-gold: #f6b73c;
+    --battlepass-free: #4aa9e9;
+    --battlepass-stage: #e8eef7;
+    --battlepass-progress: #00b4c0;
+    --battlepass-stage-fill:
+        radial-gradient(ellipse 70% 90% at 18% 0%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 70%),
+        radial-gradient(ellipse 60% 80% at 100% 100%, rgba(99, 197, 233, 0.22), rgba(99, 197, 233, 0) 70%),
+        linear-gradient(180deg, #f4f7fc, #e3eaf5);
+    --battlepass-header-fill: rgba(255, 255, 255, 0.6);
+    --battlepass-ink: rgba(28, 34, 52, 0.14);
+    --battlepass-text: var(--lg-text, #20242d);
+    --battlepass-text-muted: var(--lg-text-muted, #4b5160);
+    --battlepass-shine: #ffffff;
+    --battlepass-focus: var(--lg-focus, #1a7499);
+    --battlepass-font: var(--lg-font, Ubuntu, sans-serif);
+    --battlepass-outline: none;
+    --battlepass-radius: 12px;
+    --battlepass-round: 999px;
+    --battlepass-shadow: 0 1px 3px rgba(16, 22, 40, 0.14);
+
+    --battlepass-card-fill: linear-gradient(180deg, color-mix(in srgb, currentColor 40%, #ffffff), color-mix(in srgb, currentColor 78%, #ffffff));
+    --battlepass-card-edge: color-mix(in srgb, currentColor 80%, #ffffff);
+    --battlepass-card-band: rgba(255, 255, 255, 0.62);
+    --battlepass-card-text: color-mix(in srgb, currentColor 28%, #1b2030);
+    --battlepass-glow: #ffffff;
+    --battlepass-dim: #b9c3d1;
+    --battlepass-ready: #ffffff;
+    --battlepass-ready-ring: 0 0 0 1px color-mix(in srgb, currentColor 70%, #ffffff), 0 0 0 3px color-mix(in srgb, currentColor 40%, transparent), 0 2px 6px rgba(16, 22, 40, 0.16);
+
+    --battlepass-art: 0;
+    --battlepass-plate-fill: linear-gradient(180deg, color-mix(in srgb, currentColor 40%, #ffffff), color-mix(in srgb, currentColor 78%, #ffffff));
+    --battlepass-plate-edge: color-mix(in srgb, currentColor 80%, #ffffff);
+
+    --battlepass-bar-fill: linear-gradient(180deg, color-mix(in srgb, var(--battlepass-progress) 70%, #ffffff), var(--battlepass-progress));
+    --battlepass-bar-groove: rgba(28, 34, 52, 0.07);
+    --battlepass-bar-divider: transparent;
+    --battlepass-chip: #ffffff;
+    --battlepass-tick: var(--lg-on, #2fb65a);
+    --battlepass-sign-fill: #ffffff;
+    --battlepass-sign-edge: color-mix(in srgb, currentColor 34%, #1b2030);
+}
