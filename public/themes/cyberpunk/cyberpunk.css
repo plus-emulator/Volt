@@ -1452,3 +1452,68 @@ img.volt-group-native__badge {
         color: var(--lg-text) !important;
     }
 }
+
+/* ------------------------------------------------------------------ */
+/* Furni windows                                                       */
+/* ------------------------------------------------------------------ */
+
+/* The trophy is art: its plate keeps the dark engraved texts of the standard look. */
+.volt-layout-trophy canvas {
+    filter: none;
+}
+
+/* Exchange is the lime main action of the credit furni: its label is dark. */
+@layer volt-theme-force {
+    .furniture-exchange-credit .native0-button:has(.native0-button__label .is-bold) .native0-button__label {
+        color: var(--cp-void) !important;
+    }
+}
+
+.furniture-exchange-credit .native0-button:has(.native0-button__label .is-bold):hover::before {
+    box-shadow: 0 0 10px rgba(183, 255, 62, 0.35);
+}
+
+/* Liquid glass draws the first green button of the mannequin and the lock as a plain button; its label is light. */
+:is(.volt-mannequin, .volt-engraving-lock) .air-skin-button:not(:last-child) .air-skin-button__caption {
+    filter: none;
+    opacity: 1;
+}
+
+:is(.volt-mannequin, .volt-engraving-lock) .air-skin-button.air-skin-button:not(:last-child) :is([data-native-text] > canvas, span > canvas[aria-hidden='true']) {
+    filter: none;
+}
+
+:is(.volt-mannequin, .volt-engraving-lock) .air-skin-button:not(:last-child)::before {
+    box-shadow: none;
+}
+
+/* The name field is a field of the theme. */
+.volt-mannequin input {
+    background: var(--lg-card);
+    color: var(--lg-text);
+}
+
+/* The high score board: its caption gets the title look. */
+.volt-high-score__title {
+    color: var(--cp-cyan);
+    font-family: var(--cp-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-shadow: var(--cp-cyan-glow);
+}
+
+/* Gift: the warning band is one red band without the white frame, and the lime main button has a dark label. */
+.fnd-gift-warning {
+    background: rgb(177, 0, 76);
+    box-shadow: none;
+}
+
+@layer volt-theme-force {
+    .fnd-button.fnd-button-green:not(:disabled) {
+        color: var(--cp-void) !important;
+    }
+}
+
+.fnd-button.fnd-button-thick.fnd-button-green:not(:disabled) {
+    box-shadow: 0 0 10px rgba(183, 255, 62, 0.35);
+}
