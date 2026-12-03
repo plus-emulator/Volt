@@ -635,6 +635,27 @@ input[type='radio']:checked,
     }
 }
 
+/* Tags are dark chips with cyan text instead of Volt's light blue skin. */
+.volt-room-info .volt-room-info__tag-skin {
+    display: none;
+}
+
+.volt-room-info .volt-room-info__tag {
+    margin-right: 3px;
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.volt-room-info .volt-room-info__tag:hover {
+    box-shadow: inset 0 0 0 1px var(--cp-cyan);
+}
+
+@layer volt-theme-force {
+    .volt-room-info .volt-room-info__content .volt-room-info__tag > span:last-child {
+        color: var(--cp-cyan) !important;
+    }
+}
+
 /* The buttons react like every other plain button of the theme. */
 .volt-room-info .volt-room-info__action:hover {
     box-shadow: inset 0 0 0 1px var(--cp-cyan), 0 0 8px rgba(62, 243, 255, 0.3);
@@ -654,6 +675,7 @@ input[type='radio']:checked,
 .volt-room-settings,
 :is(.volt-room-settings, .volt-ros-confirm, .volt-ros-filter) .ros-text,
 .volt-room-settings .ros-input-error-border > span,
+.volt-room-creator-air__error-border,
 .volt-room-settings .ros-user-name,
 .volt-ros-confirm,
 .volt-ros-filter,
@@ -691,14 +713,17 @@ input[type='radio']:checked,
     filter: var(--cp-picture-dark);
 }
 
-/* The error bubble of a field: a dark box with a red edge, and an arrow drawn the same way. */
-.volt-room-settings .ros-input-error-border {
+/* The error bubble of a field (room settings and room creation): a dark box with a red edge, and an arrow drawn the
+   same way. */
+.volt-room-settings .ros-input-error-border,
+.volt-room-creator-air__error-border {
     border-image: none;
     background: var(--cp-void);
     box-shadow: inset 0 0 0 1px var(--cp-red), 0 0 8px rgba(255, 82, 102, 0.35);
 }
 
-.volt-room-settings .ros-input-error-arrow {
+.volt-room-settings .ros-input-error-arrow,
+.volt-room-creator-air__error-arrow {
     content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11'%3E%3Cpath d='M1 0h9v1L5.5 5.5 1 1z' fill='%2307070f'/%3E%3Cpath d='M0 .5h.5l5 5 5-5h.5' fill='none' stroke='%23ff5266'/%3E%3C/svg%3E");
 }
 
@@ -900,4 +925,76 @@ input[type='radio']:checked,
 
 .volt-guide-tool .flex.gap-2.justify-between > .air-skin-button.is-disabled .air-skin-button__caption {
     opacity: 0.45;
+}
+
+/* ------------------------------------------------------------------ */
+/* Doorbell and password prompt                                        */
+/* ------------------------------------------------------------------ */
+
+.volt-widget-doorbell .text-black,
+.volt-navigator-doorbell .text-\[\#000000\] {
+    color: var(--lg-text);
+}
+
+/* Cancel, Deny and the Accept buttons of the owner list are plain buttons: their white captions stay white. */
+:is(.volt-navigator-doorbell, .volt-widget-doorbell) .air-skin-button[data-air-kind='red'] .air-skin-button__caption,
+.volt-widget-doorbell .air-skin-button[data-air-kind='shiny-thick-green'] .air-skin-button__caption,
+.volt-widget-doorbell .air-skin-button[data-air-kind='shiny-thick-green'] .air-skin-button__caption canvas[aria-hidden] {
+    filter: none;
+    opacity: 1;
+}
+
+/* Try password waits for a password: a faded plain button with a white caption. */
+.volt-navigator-doorbell .air-skin-button.is-disabled .air-skin-button__caption,
+.volt-navigator-doorbell .air-skin-button.is-disabled .air-skin-button__caption canvas[aria-hidden] {
+    filter: none;
+}
+
+.volt-navigator-doorbell .air-skin-button.is-disabled .air-skin-button__caption {
+    opacity: 0.45;
+}
+
+/* ------------------------------------------------------------------ */
+/* Navigator (sweep): texts that Volt draws black                      */
+/* ------------------------------------------------------------------ */
+
+.volt-navigator-air__search-input,
+.volt-navigator-air__empty,
+.saved-search-row__label,
+.volt-navigator-air__tile,
+.volt-navigator-air__row {
+    color: var(--lg-text);
+}
+
+/* The saved searches panel is a dark card; its orange head stays, like the orange quick buttons beside it. */
+.volt-navigator-search-saves-result,
+.volt-navigator-search-saves-result__list {
+    background: var(--lg-card-soft);
+}
+
+.volt-navigator-search-saves-result {
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+/* Square corners instead of Volt's stepped pixel corners. */
+.volt-navigator-air__quick-links,
+.volt-navigator-search-saves-result__header {
+    clip-path: none;
+}
+
+.volt-navigator-air__quick-links {
+    background: var(--lg-card-soft);
+}
+
+.saved-search-row:hover {
+    background: var(--lg-select-hover);
+}
+
+/* ------------------------------------------------------------------ */
+/* Room chat (sweep)                                                   */
+/* ------------------------------------------------------------------ */
+
+/* The dark grey arrow of the chat style button reads light on the dark chat field. */
+.swf-chat-input .swf-chat-style-arrow {
+    filter: var(--cp-picture-lift);
 }
