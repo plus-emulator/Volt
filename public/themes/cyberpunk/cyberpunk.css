@@ -763,6 +763,53 @@ input[type='radio']:checked,
     box-shadow: inset 2px 0 0 var(--cp-magenta);
 }
 
+/* Volt places the event edit title by the width of its text picture; the live mono title is wider, so it is centred. */
+@layer volt-theme-force {
+    .volt-room-promote-edit .volt-room-promote-edit__title {
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+    }
+
+    .volt-room-promote-edit .volt-room-promote-edit__input.is-error {
+        border-color: var(--cp-red) !important;
+    }
+}
+
+/* The open room event panel is drawn like the notices above it: its grey picture is hidden, the title band is a cyan
+   tint and the arrow is drawn like the arrow of the closed bar. */
+.volt-event-info.is-expanded .volt-event-info__bg {
+    opacity: 0;
+}
+
+.volt-event-info.is-expanded {
+    background: linear-gradient(var(--lg-select-hover), var(--lg-select-hover)) top / 100% 24px no-repeat, var(--lg-bar);
+    box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+}
+
+.volt-event-info.is-expanded::after {
+    content: '';
+    position: absolute;
+    top: 7px;
+    right: 10px;
+    width: 6px;
+    height: 6px;
+    border-bottom: 2px solid var(--cp-cyan);
+    border-left: 2px solid var(--cp-cyan);
+    transform: rotate(-45deg);
+    pointer-events: none;
+}
+
+.volt-event-info:not(.is-expanded)::after {
+    border-color: var(--cp-cyan);
+}
+
+/* A too short event name: the field and its note get the red error edge of the room creation. */
+.volt-room-promote-edit__error {
+    border-color: var(--cp-red);
+    background: var(--cp-void);
+    color: var(--lg-text);
+}
+
 /* ------------------------------------------------------------------ */
 /* Floor plan editor                                                   */
 /* ------------------------------------------------------------------ */
@@ -988,6 +1035,18 @@ input[type='radio']:checked,
 
 .saved-search-row:hover {
     background: var(--lg-select-hover);
+}
+
+.volt-room-creator-air__label {
+    color: var(--lg-text);
+}
+
+/* Volt marks an empty room name with a pink fill that the dark field covers, so the field shows its error with a red edge. */
+@layer volt-theme-force {
+    .volt-room-creator-air .volt-room-creator-air__field.is-invalid .volt-room-creator-air__input {
+        border-color: var(--cp-red) !important;
+        box-shadow: 0 0 0 1px rgba(255, 82, 102, 0.35) !important;
+    }
 }
 
 /* ------------------------------------------------------------------ */
