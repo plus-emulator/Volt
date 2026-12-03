@@ -20,6 +20,7 @@
         "renderer.d.ts",
         "volt.d.ts",
         "vite.mjs",
+        "messages.mjs",
         "README.md",
         "bin/",
         "standins/",
