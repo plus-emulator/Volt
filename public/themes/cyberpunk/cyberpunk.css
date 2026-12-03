@@ -614,3 +614,663 @@ input[type='radio']:checked,
 .air-settings-volume-row__slider::before {
     filter: none;
 }
+
+/* ================================================================== */
+/* Lane b: achievements, quests, reward track, HC center, cursed      */
+/* dragon, daily tasks, calendar, collectibles, catalogue page kinds, */
+/* notices, friends, messenger, profile, name change                  */
+/* ================================================================== */
+
+/* ------------------------------------------------------------------ */
+/* Achievements                                                        */
+/* ------------------------------------------------------------------ */
+
+/* Hover is a cyan edge, so it never reads as the magenta ring of a chosen item. A badge not seen yet keeps the green
+   mark of the standard look as a dark lime tint. */
+@layer volt-theme-force {
+    .volt-achievements-air .air-achievements-category-tile:is(:hover, :focus-visible) .air-achievements-category-bg {
+        box-shadow: inset 0 0 0 1px var(--cp-cyan), 0 0 8px rgba(62, 243, 255, 0.3) !important;
+    }
+
+    .volt-achievements-air .air-achievement-tile.is-unseen:not(.is-selected)::before {
+        background: #10190b !important;
+        box-shadow: inset 0 0 0 1px rgba(183, 255, 62, 0.45) !important;
+    }
+}
+
+.air-achievement-progress .air-achievement-progress__fill {
+    background: #0f6f7a;
+    box-shadow: inset 0 0 0 1px rgba(62, 243, 255, 0.6);
+}
+
+/* ------------------------------------------------------------------ */
+/* Quests                                                              */
+/* ------------------------------------------------------------------ */
+
+/* Square cards with a hairline edge; the quest name sits on a sunken band. The quest a player has taken is the
+   chosen card: a magenta edge on the cyan tint of chosen items. */
+@layer volt-theme-force {
+    .air-quest-block-header {
+        --air-round-fill: var(--lg-card-sunken) !important;
+        clip-path: none !important;
+        background: var(--lg-hairline-strong) !important;
+    }
+
+    .air-quest-block-header::before {
+        clip-path: none !important;
+    }
+
+    .air-quest-block[data-accepted='true'] .air-quest-block-header {
+        --air-round-fill: #2c0d23 !important;
+        background: rgba(255, 62, 165, 0.6) !important;
+    }
+}
+
+.air-quest-round,
+.air-quest-round::before {
+    clip-path: none;
+}
+
+.air-quest-block[data-accepted='true'] {
+    --air-round-fill: var(--lg-select-soft);
+    background: var(--cp-magenta);
+}
+
+.air-quest-entry[data-accepted='true'] .air-quest-campaign {
+    background: var(--cp-magenta);
+}
+
+.air-quest-entry[data-accepted='true'] :is(.air-quest-campaign-top, .air-quest-campaign-bottom) {
+    background: var(--lg-select-soft);
+}
+
+.air-quest-arrow {
+    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='25' viewBox='0 0 15 25'%3E%3Cpath d='M0 5h1l7 7.5-7 7.5H0z' fill='%230c0f1d'/%3E%3Cpath d='M0 12.5h8L1 20H0z' fill='%230a0c17'/%3E%3Cpath d='M1.5 5.5 8 12.5l-6.5 7' fill='none' stroke='%233ef3ff' stroke-opacity='.34'/%3E%3C/svg%3E");
+}
+
+.air-quest-entry[data-accepted='true'] .air-quest-arrow {
+    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='25' viewBox='0 0 15 25'%3E%3Cpath d='M0 5h1l7 7.5-7 7.5H0z' fill='%230f2533'/%3E%3Cpath d='M1.5 5.5 8 12.5l-6.5 7' fill='none' stroke='%23ff3ea5'/%3E%3C/svg%3E");
+}
+
+.air-quest-accept:hover,
+.air-quest-get-hc:not(.air-quest-get-hc-green):hover {
+    outline-color: var(--cp-cyan);
+    box-shadow: 0 0 8px rgba(62, 243, 255, 0.3);
+}
+
+/* ------------------------------------------------------------------ */
+/* Reward track                                                        */
+/* ------------------------------------------------------------------ */
+
+/* The light pixel skins of the header become dark panels: the free band a faint cyan, the premium band a faint
+   magenta. The rewards, the stars and the avatar stay as they are. */
+@layer volt-theme-force {
+    .volt-reward-track > [data-volt-part='window-header'] [data-volt-part='window-title'] {
+        letter-spacing: 0.16em !important;
+        color: var(--cp-cyan) !important;
+    }
+}
+
+.volt-card-shell:is(.volt-reward-track, .volt-reward-track-premium) {
+    --volt-reward-track-text: var(--lg-text);
+}
+
+.volt-reward-track {
+    --rt-light-shade-10: var(--lg-hairline-strong);
+    --rt-light-shade-20: var(--lg-hairline-strong);
+    --rt-medium: var(--cp-cyan);
+    --rt-medium-shade-20: var(--lg-hairline-strong);
+    --rt-medium-shade-36: var(--lg-hairline-strong);
+}
+
+.volt-reward-track .volt-reward-track-stage,
+.volt-reward-track .volt-reward-track-task,
+:is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn:not(.volt-reward-track-btn-premium) {
+    color: var(--lg-text);
+}
+
+.volt-reward-track :is(.volt-reward-track-rewards, .volt-reward-track-profile, .volt-reward-track-band-bg, .volt-reward-track-band-info, .volt-reward-track-points-band, .volt-reward-track-prize-plate)::before {
+    border: 0;
+    border-image: none;
+    opacity: 1;
+}
+
+.volt-reward-track :is(.volt-reward-track-rewards, .volt-reward-track-profile)::before {
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-reward-track .volt-reward-track-rewards::before {
+    background: transparent;
+}
+
+.volt-reward-track .volt-reward-track-bulge::before {
+    border: 1px solid var(--lg-hairline-strong);
+    background: var(--lg-card-soft);
+}
+
+.volt-reward-track .volt-reward-track-sky {
+    background: linear-gradient(#0c1a33, #07070f);
+    opacity: 1;
+}
+
+.volt-reward-track .volt-reward-track-band-bg::before {
+    background: rgba(62, 243, 255, 0.05);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.volt-reward-track .volt-reward-track-band-info::before {
+    background: rgba(62, 243, 255, 0.05);
+}
+
+.volt-reward-track .volt-reward-track-band[data-tier='premium'] :is(.volt-reward-track-band-bg, .volt-reward-track-band-info)::before {
+    background: rgba(255, 62, 165, 0.08);
+}
+
+.volt-reward-track .volt-reward-track-band[data-tier='premium'] .volt-reward-track-band-bg::before {
+    box-shadow: inset 0 0 0 1px rgba(255, 62, 165, 0.45);
+}
+
+.volt-reward-track .volt-reward-track-band-split::before {
+    display: none;
+}
+
+.volt-reward-track .volt-reward-track-band-split {
+    width: 1px;
+    background: var(--lg-hairline-strong);
+}
+
+.volt-reward-track .volt-reward-track-band[data-tier='premium'] .volt-reward-track-band-split {
+    background: rgba(255, 62, 165, 0.45);
+}
+
+.volt-reward-track :is(.volt-reward-track-band-title, .volt-reward-track-band small) {
+    color: var(--lg-text);
+    opacity: 1;
+}
+
+.volt-reward-track .volt-reward-track-band small {
+    color: var(--lg-text-soft);
+}
+
+.volt-reward-track .volt-reward-track-points-band::before {
+    background: rgba(62, 243, 255, 0.04);
+    box-shadow: inset 0 1px 0 var(--lg-hairline);
+}
+
+.volt-reward-track .volt-reward-track-indicator span {
+    color: var(--lg-text-soft);
+}
+
+.volt-reward-track .volt-reward-track-indicator-connector {
+    opacity: 1;
+}
+
+.volt-reward-track .volt-reward-track-prize-plate::before {
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.volt-reward-track .volt-reward-track-prize[data-tier='premium'] .volt-reward-track-prize-plate::before {
+    box-shadow: inset 0 0 0 1px rgba(255, 62, 165, 0.55);
+}
+
+.volt-reward-track .volt-reward-track-prize-stem {
+    background: var(--lg-hairline-strong);
+}
+
+.volt-reward-track .volt-reward-track-indicator img[src*='not-available'] {
+    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='7.5' fill='%2307070f' stroke='%233ef3ff' stroke-opacity='.6'/%3E%3C/svg%3E");
+}
+
+/* The filters are a tab row like the other tabs of the theme. */
+@layer volt-theme-force {
+    .volt-reward-track .volt-reward-track-filter::before,
+    .volt-reward-track .volt-reward-track-filter:hover:not([data-active="true"])::before,
+    .volt-reward-track .volt-reward-track-filter[data-active="true"]::before {
+        background: transparent !important;
+    }
+}
+
+.volt-reward-track .volt-reward-track-filter {
+    color: var(--lg-text-muted);
+    font-family: var(--cp-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.volt-reward-track .volt-reward-track-filter:hover {
+    color: var(--lg-text);
+}
+
+.volt-reward-track .volt-reward-track-filter[data-active="true"] {
+    color: var(--cp-cyan);
+    text-shadow: var(--cp-cyan-glow);
+    -webkit-text-stroke: 0;
+}
+
+.volt-reward-track .volt-reward-track-filter[data-active="true"]::before {
+    box-shadow: inset 0 -2px 0 var(--cp-cyan);
+}
+
+.volt-reward-track .volt-reward-track-tasks-progress {
+    color: var(--lg-text-muted);
+}
+
+.volt-reward-track :is(.volt-reward-track-levels-title, .volt-reward-track-hint-label) {
+    color: var(--cp-cyan);
+    text-shadow: none;
+}
+
+.volt-reward-track .volt-reward-track-mini-bar-fill::before,
+.volt-reward-track .volt-reward-track-main-bar-fill {
+    background: #1fb4c0;
+}
+
+.volt-reward-track .volt-reward-track-mini-bar-fill[data-complete="true"]::before {
+    background: var(--cp-cyan);
+}
+
+.volt-reward-track .volt-reward-track-scrollbar-lift::before {
+    background: rgba(62, 243, 255, 0.28);
+}
+
+.volt-reward-track .volt-reward-track-scrollbar-lift:hover::before {
+    background: rgba(62, 243, 255, 0.42);
+}
+
+/* Premium is the magenta of the premium band, with dark text. */
+@layer volt-theme-force {
+    :is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn-premium::before {
+        background: var(--cp-magenta) !important;
+    }
+
+    :is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn-premium:hover:not(:disabled)::before {
+        background: #ff62b6 !important;
+    }
+
+    :is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn-premium:active:not(:disabled)::before {
+        background: #d92a88 !important;
+    }
+
+    :is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn-premium {
+        color: var(--cp-void) !important;
+    }
+}
+
+:is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn-premium::before {
+    box-shadow: 0 0 8px rgba(255, 62, 165, 0.35);
+}
+
+:is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn:not(.volt-reward-track-btn-premium):hover:not(:disabled)::before {
+    box-shadow: inset 0 0 0 1px var(--cp-cyan), 0 0 8px rgba(62, 243, 255, 0.3);
+}
+
+/* The unlock premium window: dark panels with the magenta edge of the premium band. */
+.volt-reward-track-premium :is(.volt-reward-track-premium-panel, .volt-reward-track-premium-frame, .volt-reward-track-premium-benefit, .volt-reward-track-premium-cost)::before {
+    border: 0;
+    border-image: none;
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.volt-reward-track-premium .volt-reward-track-premium-panel::before {
+    background: rgba(255, 62, 165, 0.08);
+    box-shadow: inset 0 0 0 1px rgba(255, 62, 165, 0.55);
+}
+
+.volt-reward-track-premium .volt-reward-track-premium-frame::before {
+    background: var(--lg-card-sunken);
+}
+
+.volt-reward-track-premium .volt-reward-track-premium-content.volt-card-content-shell,
+.volt-reward-track-premium :is(.volt-reward-track-premium-panel-name, .volt-reward-track-premium-desc, .volt-reward-track-premium-cost > span:first-child) {
+    color: var(--lg-text);
+}
+
+.volt-reward-track-premium .volt-reward-track-premium-panel-info {
+    color: var(--lg-text-soft);
+}
+
+/* ------------------------------------------------------------------ */
+/* HC center                                                           */
+/* ------------------------------------------------------------------ */
+
+/* Volt writes these texts black and dark grey for its light blocks. */
+.volt-hc-center :is(.text-\[\#000000\], .text-\[\#6b3502\]):not(.text-white) {
+    color: var(--lg-text);
+}
+
+.volt-hc-center .text-gray-700 {
+    color: var(--lg-text-soft);
+}
+
+.volt-hc-center .text-gray-700 b {
+    color: var(--lg-text);
+}
+
+/* ------------------------------------------------------------------ */
+/* Cursed dragon adoption                                              */
+/* ------------------------------------------------------------------ */
+
+/* The cards on the dungeon picture get their old corner picture inline; it showed grey squares in the corners. */
+@layer volt-theme-force {
+    .volt-cursed-dragon-dragon-scene .volt-cursed-dragon-border {
+        border-image: none !important;
+    }
+}
+
+/* The coloured texts keep their hue, light enough to read on the dark cards. */
+.volt-cursed-dragon-eyebrow {
+    color: #b795dc;
+}
+
+.volt-cursed-dragon-choice.is-blue .volt-cursed-dragon-choice-name {
+    color: #5ed3d8;
+}
+
+.volt-cursed-dragon-choice.is-purple .volt-cursed-dragon-choice-name {
+    color: #c69cec;
+}
+
+/* ------------------------------------------------------------------ */
+/* Daily tasks                                                         */
+/* ------------------------------------------------------------------ */
+
+/* Dark cards with sunken title bands, like the quests. */
+@layer volt-theme-force {
+    .air-dt-task {
+        --air-dt-bar: var(--lg-card-sunken) !important;
+        --air-dt-reward-bar: var(--lg-card-sunken) !important;
+    }
+
+    .air-dt-reward-amount {
+        background: var(--lg-select-soft) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    }
+}
+
+.air-dt-reward-title::before {
+    clip-path: none;
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.air-dt-reward-title canvas {
+    filter: var(--cp-picture-light);
+}
+
+/* ------------------------------------------------------------------ */
+/* Calendar                                                            */
+/* ------------------------------------------------------------------ */
+
+/* The calendar picture fills the window to its outer pixel and covered the magenta edge; the edge is drawn on top. */
+.volt-card-shell.volt-campaign-calendar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    box-shadow: var(--lg-window-edge);
+    pointer-events: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Collectibles                                                        */
+/* ------------------------------------------------------------------ */
+
+.volt-collectibles-hub-content,
+.volt-collectibles-reward-box-content {
+    color: var(--lg-text);
+}
+
+.volt-collectibles-search-placeholder {
+    color: var(--lg-text-muted);
+}
+
+/* The tabs on the banner are dark boxes with mono capitals; the open one has the window fill and a cyan top line, so
+   it opens into the body. */
+.volt-collectibles-tab {
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    color: var(--lg-text-muted);
+    font-family: var(--cp-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.volt-collectibles-tab:hover {
+    background: var(--lg-select-hover);
+    color: var(--lg-text);
+}
+
+.volt-collectibles-tab.is-selected {
+    background: var(--cp-void);
+    box-shadow: inset 0 2px 0 var(--cp-cyan), inset 1px 0 0 var(--lg-hairline-strong), inset -1px 0 0 var(--lg-hairline-strong);
+    color: var(--cp-cyan);
+    text-shadow: var(--cp-cyan-glow);
+}
+
+/* Buy and Collect are the main action of their panel: lime with dark text. */
+.volt-collectibles-button.is-white {
+    color: var(--cp-void);
+}
+
+.volt-collectibles-button.is-white:disabled {
+    border-color: var(--lg-hairline);
+    background: var(--lg-card-soft);
+    color: var(--lg-text-muted);
+}
+
+/* The chosen set and the chosen shop row: the cyan tint of chosen rows with the magenta bar on the left. */
+.volt-collectibles-nav-highlight-outer,
+.volt-collectibles-nav-highlight {
+    background: var(--lg-select-soft);
+    box-shadow: inset 2px 0 0 var(--cp-magenta);
+}
+
+.volt-collectibles-nav-highlight-inner {
+    background: transparent;
+}
+
+/* The name band of a set: Volt paints it light grey inline. */
+@layer volt-theme-force {
+    .volt-collectibles-slot:has(+ .volt-collectibles-text.is-large) {
+        background-color: var(--lg-card-sunken) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Habbicon hub                                                        */
+/* ------------------------------------------------------------------ */
+
+/* The teal banner with its stat boxes stays art. Below it the beige pixel skins become flat dark panels: the set list
+   and the set page are cards, the rows and tiles follow the rows and tiles of the theme. */
+.habbicon-hub-window {
+    color: var(--lg-text);
+}
+
+.habbicon-hub-window :is(.habbicon-hub-body, .habbicon-hub-rail, .habbicon-hub-rail button, .habbicon-hub-page-background, .habbicon-hub-page-header, .habbicon-tile, .habbicon-empty-tile, .habbicon-hub-tray, .habbicon-hub-tray section, .habbicon-hub-popup, .habbicon-hub-reward, .habbicon-hub-reward-image)::before {
+    border-image: none;
+}
+
+.habbicon-hub-window .habbicon-hub-body::before {
+    background: var(--cp-void);
+}
+
+.habbicon-hub-window :is(.habbicon-hub-rail, .habbicon-hub-page-background, .habbicon-hub-tray)::before {
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.habbicon-hub-window :is(.habbicon-hub-page-header, .habbicon-hub-reward, .habbicon-hub-tray section, .habbicon-hub-popup)::before {
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.habbicon-hub-window .habbicon-hub-reward-image::before {
+    background: var(--lg-card-sunken);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.habbicon-hub-window :is(.habbicon-hub-page-header p, .habbicon-hub-tray p) {
+    color: var(--lg-text-soft);
+}
+
+/* Tabs: the dark boxes of the collectibles tabs. */
+.habbicon-hub-window .habbicon-hub-tabs {
+    border-bottom: 0;
+    background: linear-gradient(var(--lg-hairline-strong), var(--lg-hairline-strong)) left bottom / 100% 1px no-repeat;
+}
+
+.habbicon-hub-window .habbicon-hub-tabs button {
+    border-image: none;
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    color: var(--lg-text-muted);
+    font-family: var(--cp-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.habbicon-hub-window .habbicon-hub-tabs button:hover {
+    background: var(--lg-select-hover);
+    color: var(--lg-text);
+}
+
+.habbicon-hub-window .habbicon-hub-tabs button.active {
+    background: var(--cp-void);
+    box-shadow: inset 0 2px 0 var(--cp-cyan), inset 1px 0 0 var(--lg-hairline-strong), inset -1px 0 0 var(--lg-hairline-strong);
+    color: var(--cp-cyan);
+    text-shadow: var(--cp-cyan-glow);
+}
+
+/* The set list: rows like the rows of other lists. */
+.habbicon-hub-window .habbicon-hub-rail button {
+    color: var(--lg-text);
+}
+
+.habbicon-hub-window .habbicon-hub-rail button::before {
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.habbicon-hub-window .habbicon-hub-rail button:hover::before {
+    background: var(--lg-select-hover);
+}
+
+.habbicon-hub-window .habbicon-hub-rail button.active::before {
+    background: var(--lg-select-soft);
+    box-shadow: inset 2px 0 0 var(--cp-magenta), inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+/* Progress bars below the banner: a sunken track with a cyan fill. */
+.habbicon-hub-window :is(.habbicon-hub-all-sets, .habbicon-hub-tray) .habbicon-progress-bar {
+    border-color: var(--lg-hairline-strong);
+    border-radius: 0;
+    background: var(--lg-card-sunken);
+}
+
+.habbicon-hub-window :is(.habbicon-hub-all-sets, .habbicon-hub-tray) .habbicon-progress-fill {
+    border-color: transparent;
+    border-radius: 0;
+    background: #1fb4c0;
+}
+
+.habbicon-hub-window :is(.habbicon-hub-all-sets, .habbicon-hub-tray) .habbicon-progress-bar[data-complete="true"] .habbicon-progress-fill {
+    background-color: var(--cp-cyan);
+}
+
+/* Tiles: owned ones keep the green mark of the standard look as a dark lime tint; the chosen tile has the magenta
+   ring. */
+.habbicon-hub-window .habbicon-tile::before {
+    background: linear-gradient(#1a2a10, #1a2a10) center / 40px 40px no-repeat, var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.habbicon-hub-window .habbicon-tile.unowned::before {
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.habbicon-hub-window .habbicon-tile:hover::before {
+    background: var(--lg-select-hover);
+}
+
+.habbicon-hub-window .habbicon-tile.active::before {
+    background: var(--lg-select-soft);
+    box-shadow: inset 0 0 0 2px var(--cp-magenta);
+}
+
+.habbicon-hub-window .habbicon-tile.unowned:not(.claimable)::after {
+    background: rgba(7, 7, 15, 0.35);
+}
+
+.habbicon-hub-window .habbicon-empty-tile {
+    opacity: 1;
+}
+
+.habbicon-hub-window .habbicon-empty-tile::before {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.habbicon-hub-window .habbicon-hub-popup::after {
+    border-color: var(--lg-hairline-strong);
+    background: var(--lg-card);
+}
+
+/* The green action buttons: lime with dark text for the main action, plain for a disabled one, red outline for
+   removing. */
+:is(.habbicon-hub-window, .habbicon-purchase-window) .habbicon-action {
+    border-image: none;
+    background: var(--lg-accent);
+    box-shadow: 0 0 8px rgba(183, 255, 62, 0.3);
+    color: var(--cp-void);
+}
+
+:is(.habbicon-hub-window, .habbicon-purchase-window) .habbicon-action:hover {
+    background: var(--lg-accent-hover);
+}
+
+:is(.habbicon-hub-window, .habbicon-purchase-window) .habbicon-action:active {
+    background: var(--lg-accent-pressed);
+}
+
+:is(.habbicon-hub-window, .habbicon-purchase-window) .habbicon-action:disabled {
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+    color: var(--lg-text-muted);
+}
+
+:is(.habbicon-hub-window, .habbicon-purchase-window) .habbicon-action.remove {
+    background: var(--lg-danger);
+    box-shadow: none;
+}
+
+.habbicon-purchase-window .habbicon-purchase-body {
+    background: var(--cp-void);
+    color: var(--lg-text);
+}
+
+.habbicon-purchase-window .habbicon-purchase-preview {
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.habbicon-purchase-window .habbicon-purchase-preview > img {
+    background: var(--lg-card-sunken);
+}
+
+.habbicon-purchase-window .habbicon-purchase-receive {
+    background: var(--lg-select-soft);
+}
+
+.habbicon-purchase-window .habbicon-cancel {
+    color: var(--lg-text-soft);
+}
