@@ -1712,7 +1712,7 @@ input[type='radio']:active {
 }
 
 /* The toolbar group floats higher, so the menu above it moves up as well and keeps 5 px to the group. */
-.volt-toolbar-me-popup {
+html:not([data-volt-touch='on']) .volt-toolbar-me-popup {
     translate: 3px -8px;
 }
 
@@ -1721,20 +1721,24 @@ input[type='radio']:active {
     display: none;
 }
 
-/* The hover fill reaches 2 px from the top and the bottom of the menu and keeps 4 px around the icon and the label. */
+/* The hover fill reaches 2 px from the top and the bottom of the menu and keeps 4 px around the icon and the label.
+   The touch menu keeps the larger items of Volt, with the label under the 44 px icon. */
 .volt-toolbar-me-popup .tbme-item {
-    align-self: flex-start;
-    height: 49px;
-    margin-top: -3px;
     border-radius: var(--lg-radius-sm);
     color: var(--lg-text);
 }
 
-.volt-toolbar-me-popup .tbme-item > .volt-icon {
+html:not([data-volt-touch='on']) .volt-toolbar-me-popup .tbme-item {
+    align-self: flex-start;
+    height: 49px;
+    margin-top: -3px;
+}
+
+html:not([data-volt-touch='on']) .volt-toolbar-me-popup .tbme-item > .volt-icon {
     translate: 0 4px;
 }
 
-.volt-toolbar-me-popup .tbme-item > span:last-of-type {
+html:not([data-volt-touch='on']) .volt-toolbar-me-popup .tbme-item > span:last-of-type {
     top: 34px;
 }
 
