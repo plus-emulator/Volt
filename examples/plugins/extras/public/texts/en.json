@@ -17,5 +17,11 @@
     "extras.settings.size": "Size of the purse part",
     "extras.settings.colour": "Colour of the room part",
     "extras.help.title": "Extras help",
-    "extras.help.text": "This window took the place of the help window of Volt."
+    "extras.help.text": "This window took the place of the help window of Volt.",
+    "extras.menu.stand": "Extras: stand",
+    "extras.menu.inventory": "Extras: furni",
+    "extras.menu.friend": "Extras: friend",
+    "extras.menu.chat": "Extras: sender",
+    "extras.menu.room": "Extras: room",
+    "extras.stand.tag": "Extras tag for %name%"
 }

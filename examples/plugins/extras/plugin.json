@@ -3,6 +3,6 @@
     "name": "Extras",
     "version": "1.0.0",
     "authors": ["Volt"],
-    "api": "1.2",
+    "api": "1.3",
     "texts": { "en": "texts/en.json" }
 }

@@ -95,6 +95,21 @@ export default definePlugin({
             volt.windows.open('extras.main');
         } });
 
+        // The info stand buttons, and the menus of the inventory, the friend list, the chat history and the navigator.
+        const tell = (where: string, target: { name: string }) => {
+            log(`menu ${where}`, target);
+            volt.notifications.bubble({ message: `${where}: ${target.name}` });
+        };
+
+        volt.menus.add({ id: 'extras.user-infostand', menu: 'user-infostand', label: 'extras.menu.stand', onClick: (target) => tell('user info stand', target) });
+        volt.menus.add({ id: 'extras.own-infostand', menu: 'own-avatar-infostand', label: 'extras.menu.stand', onClick: (target) => tell('own info stand', target) });
+        volt.menus.add({ id: 'extras.pet-infostand', menu: 'pet-infostand', label: 'extras.menu.stand', onClick: (target) => tell('pet info stand', target) });
+        volt.menus.add({ id: 'extras.bot-infostand', menu: 'bot-infostand', label: 'extras.menu.stand', onClick: (target) => tell('bot info stand', target) });
+        volt.menus.add({ id: 'extras.inventory', menu: 'inventory-furni', label: 'extras.menu.inventory', onClick: (target) => tell(`inventory x${target.count}`, target) });
+        volt.menus.add({ id: 'extras.friend', menu: 'friend', label: 'extras.menu.friend', onClick: (target) => tell(target.isOnline ? 'online friend' : 'friend', target) });
+        volt.menus.add({ id: 'extras.chat-name', menu: 'chat-name', label: 'extras.menu.chat', onClick: (target) => tell('chat name', target) });
+        volt.menus.add({ id: 'extras.room-menu', menu: 'navigator-room', label: 'extras.menu.room', onClick: (target) => tell(`room ${target.roomId}`, target) });
+
         volt.roomTools.add({ id: 'extras.tool', icon: volt.asset('img/icon.png'), label: 'extras.tool', onClick: () => {
             log('room tool');
             volt.windows.toggle('extras.main');
@@ -181,6 +196,14 @@ export default definePlugin({
                 );
             }
         });
+        for (const place of ['user-infostand', 'own-avatar-infostand', 'pet-infostand', 'bot-infostand', 'furni-infostand'] as const) {
+            volt.screen.add({
+                id: `extras.${place}`,
+                place,
+                component: ({ target }: { target: { name: string } }) => <div className="extras-stand-tag">{volt.text('extras.stand.tag', { name: target.name })}</div>
+            });
+        }
+
         volt.screen.add({
             id: 'extras.hotel',
             place: 'hotel-view',

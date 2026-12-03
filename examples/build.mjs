@@ -22,10 +22,11 @@ const extensionPoints = () =>
     const types = readFileSync(join(voltRoot, 'packages/plugin-sdk/index.d.ts'), 'utf8');
     const api = /export interface VoltPluginApi \{([\s\S]*?)\n\}/.exec(types)[1];
     const members = [ ...api.matchAll(/^\s+(?:readonly )?(\w+)[(:<]/gm) ].map(match => match[1]);
-    const union = name => [ ...new RegExp(`export type ${ name } = ([^;]+);`).exec(types)[1].matchAll(/'([\w.-]+)'/g) ].map(match => match[1]);
-    const keys = name => [ ...new RegExp(`export interface ${ name } \\{([\\s\\S]*?)\\n\\}`).exec(types)[1].matchAll(/^\s+'([\w.-]+)':/gm) ].map(match => match[1]);
+    const keys = name => [ ...new RegExp(`export interface ${ name } \\{([\\s\\S]*?)\\n\\}`).exec(types)[1].matchAll(/^\s+'?([\w.-]+)'?:/gm) ].map(match => match[1]);
+    // `furni` is the deprecated name of `furni-infostand`, so the example uses the new name only.
+    const menus = keys('MenuTargets').filter(name => name !== 'furni');
 
-    return { members, names: [ ...union('MenuName'), ...union('ScreenPlace'), ...keys('PluginEventValues'), ...keys('PluginHookValues') ] };
+    return { members, names: [ ...menus, ...keys('ScreenPlaceProps'), ...keys('PluginEventValues'), ...keys('PluginHookValues') ] };
 };
 
 const checkExtensionPoints = () =>
