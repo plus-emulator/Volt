@@ -1034,11 +1034,11 @@ input[type='radio']:checked,
     color: var(--lg-text-muted);
 }
 
-/* The tabs on the banner are dark boxes with mono capitals; the open one has the window fill and a cyan top line, so
-   it opens into the body. */
+/* The tabs on the banner are text tabs on one dark band, so they read on the art: mono capitals, the chosen one cyan
+   with an underline. */
 .volt-collectibles-tab {
-    background: var(--lg-card-soft);
-    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    background: var(--cp-void);
+    box-shadow: none;
     color: var(--lg-text-muted);
     font-family: var(--cp-mono);
     font-size: 10px;
@@ -1048,13 +1048,13 @@ input[type='radio']:checked,
 }
 
 .volt-collectibles-tab:hover {
-    background: var(--lg-select-hover);
+    background: var(--cp-void);
     color: var(--lg-text);
 }
 
 .volt-collectibles-tab.is-selected {
     background: var(--cp-void);
-    box-shadow: inset 0 2px 0 var(--cp-cyan), inset 1px 0 0 var(--lg-hairline-strong), inset -1px 0 0 var(--lg-hairline-strong);
+    box-shadow: inset 0 -2px 0 var(--cp-cyan);
     color: var(--cp-cyan);
     text-shadow: var(--cp-cyan-glow);
 }
@@ -1126,16 +1126,17 @@ input[type='radio']:checked,
     color: var(--lg-text-soft);
 }
 
-/* Tabs: the dark boxes of the collectibles tabs. */
+/* Tabs: text tabs like every other tab row, the chosen one cyan with an underline. The panels below draw the edge
+   under the row, so the row has no line of its own. */
 .habbicon-hub-window .habbicon-hub-tabs {
     border-bottom: 0;
-    background: linear-gradient(var(--lg-hairline-strong), var(--lg-hairline-strong)) left bottom / 100% 1px no-repeat;
+    background: none;
 }
 
 .habbicon-hub-window .habbicon-hub-tabs button {
     border-image: none;
-    background: var(--lg-card-soft);
-    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    background: transparent;
+    box-shadow: none;
     color: var(--lg-text-muted);
     font-family: var(--cp-mono);
     font-size: 10px;
@@ -1145,13 +1146,13 @@ input[type='radio']:checked,
 }
 
 .habbicon-hub-window .habbicon-hub-tabs button:hover {
-    background: var(--lg-select-hover);
+    background: transparent;
     color: var(--lg-text);
 }
 
 .habbicon-hub-window .habbicon-hub-tabs button.active {
-    background: var(--cp-void);
-    box-shadow: inset 0 2px 0 var(--cp-cyan), inset 1px 0 0 var(--lg-hairline-strong), inset -1px 0 0 var(--lg-hairline-strong);
+    background: transparent;
+    box-shadow: inset 0 -2px 0 var(--cp-cyan);
     color: var(--cp-cyan);
     text-shadow: var(--cp-cyan-glow);
 }
@@ -1607,8 +1608,8 @@ input[type='radio']:checked,
     .friends-native-dialog:not(.volt-native-motd) .friends-dialog-title {
         background: transparent !important;
         color: var(--cp-cyan) !important;
-        font: 700 10px/14px var(--cp-mono) !important;
-        letter-spacing: 0.12em !important;
+        font: 700 12px/20px var(--cp-mono) !important;
+        letter-spacing: 0.1em !important;
         text-transform: uppercase !important;
         text-shadow: var(--cp-cyan-glow) !important;
     }
@@ -1667,13 +1668,64 @@ input[type='radio']:checked,
 }
 
 .friends-native-dialog:not(.volt-native-motd) .friends-dialog-close {
-    --lg-close-mark: var(--cp-magenta);
-    background: var(--lg-close) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 2l6 6M8 2l-6 6' stroke='%23ff3ea5' stroke-width='1.5'/%3E%3C/svg%3E") center / 9px 9px no-repeat;
+    background: var(--lg-close);
 }
 
 .friends-native-dialog:not(.volt-native-motd) .friends-dialog-close:hover {
-    background-color: var(--cp-magenta);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 2l6 6M8 2l-6 6' stroke='%2307070f' stroke-width='1.5'/%3E%3C/svg%3E");
+    background: var(--lg-close-hover);
+}
+
+.friends-native-dialog:not(.volt-native-motd) .friends-dialog-close:active {
+    background: var(--lg-close-pressed);
+}
+
+/* The cross of the window close buttons: two 11 px bars. */
+.friends-native-dialog:not(.volt-native-motd) .friends-dialog-close::before,
+.friends-native-dialog:not(.volt-native-motd) .friends-dialog-close::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 11px;
+    height: 1.5px;
+    margin: auto;
+    background: var(--cp-magenta);
+    rotate: 45deg;
+}
+
+.friends-native-dialog:not(.volt-native-motd) .friends-dialog-close::after {
+    rotate: -45deg;
+}
+
+.friends-native-dialog:not(.volt-native-motd) .friends-dialog-close:is(:hover, :active)::before,
+.friends-native-dialog:not(.volt-native-motd) .friends-dialog-close:is(:hover, :active)::after {
+    background: var(--cp-void);
+}
+
+/* The header takes the 20 px close button and the 12 px title of the windows. The title is centred; the long title
+   of the remove dialog does not fit beside the button there, so it is centred in the room left of the button. */
+html:not([data-volt-touch='on']) .friends-native-dialog:not(.volt-native-motd) .friends-dialog-titlebar {
+    top: 3px;
+    height: 20px;
+}
+
+html:not([data-volt-touch='on']) .friends-native-dialog:not(.volt-native-motd) .friends-dialog-title {
+    left: 24px;
+    right: 24px;
+    width: auto;
+    max-width: none;
+    height: 20px;
+    padding: 0;
+    transform: none;
+    text-align: center;
+}
+
+html:not([data-volt-touch='on']) .friends-native-dialog.volt-friends-remove-confirmation .friends-dialog-title {
+    left: 0;
+}
+
+html:not([data-volt-touch='on']) .friends-native-dialog:not(.volt-native-motd) .friends-dialog-close {
+    width: 20px;
+    height: 20px;
 }
 
 
@@ -3830,9 +3882,26 @@ img.volt-group-native__badge {
 /* Avatar editor                                                       */
 /* ------------------------------------------------------------------ */
 
+/* The tab row is taller than its tabs, so its bottom line ran through the part icons; the edge of the part panel
+   already lies under the tabs. */
+@layer volt-theme-force {
+    .volt-avatar-editor .avatar-editor-tabs[data-volt-part='window-tabs'] {
+        box-shadow: none !important;
+    }
+}
+
 /* Liquid glass darkens the grey "My Wardrobe" picture for the light glass; here it is the muted grey of labels. */
 .volt-avatar-editor-wardrobe-title canvas {
     filter: var(--cp-picture-muted);
+}
+
+/* ------------------------------------------------------------------ */
+/* Live titles on the middle line of the close button                  */
+/* ------------------------------------------------------------------ */
+
+/* These titles show their live text in the box of the taller title picture, so the capitals sit low. */
+html:not([data-volt-touch='on']) [data-volt-part='window-header'] :is(.air-achievements-native-title, .air-quests-native-title, .volt-avatar-editor-title) {
+    translate: 0 -5px;
 }
 
 /* ------------------------------------------------------------------ */
@@ -3845,12 +3914,32 @@ img.volt-group-native__badge {
 }
 
 /* ------------------------------------------------------------------ */
+/* Catalogue club page                                                 */
+/* ------------------------------------------------------------------ */
+
+/* The list clips the outer ring of liquid glass on the left and top, so the edge is drawn inside the card. */
+.volt-catalog-window .volt-air-club-vip-item {
+    box-shadow: none;
+    outline: 1px solid var(--lg-hairline-strong);
+    outline-offset: -1px;
+}
+
+/* ------------------------------------------------------------------ */
 /* User profile                                                        */
 /* ------------------------------------------------------------------ */
 
 /* On the yellow tile of the group list the loading picture keeps its black ink, as in the standard look. */
 .volt-extended-profile-groups__select [style*='AAAAoUlEQVR4AZSSCwqEMAxE697'] {
     filter: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Messenger                                                           */
+/* ------------------------------------------------------------------ */
+
+/* Notes that follow each other touch; the second one draws no top edge, so they share one 1 px line. */
+.messenger-window .messenger-notification + .messenger-notification > .messenger-native-border {
+    box-shadow: inset 1px 0 0 var(--lg-hairline), inset -1px 0 0 var(--lg-hairline), inset 0 -1px 0 var(--lg-hairline);
 }
 
 /* ------------------------------------------------------------------ */
@@ -3885,4 +3974,22 @@ img.volt-group-native__badge {
 .volt-navigator-air__resize {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7'%3E%3Cpath d='M6 0v6H0' fill='none' stroke='%233ef3ff' stroke-opacity='0.55' stroke-width='2'/%3E%3C/svg%3E");
     background-position: right 4px bottom 3px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Reward track: the profile panel                                     */
+/* ------------------------------------------------------------------ */
+
+/* The round bulge of the profile panel is square here, like every other panel of the theme, and has the panel edge. */
+.volt-reward-track .volt-reward-track-bulge::before {
+    border-color: var(--lg-hairline);
+    border-radius: 0;
+}
+
+/* The bulge starts 2 px below the top edge; the header fills its first row below that edge, so the panel and its
+   right edge reach the top line. */
+.volt-reward-track .volt-reward-track-header {
+    background:
+        linear-gradient(var(--lg-hairline), var(--lg-hairline)) 276px 1px / 1px 1px no-repeat,
+        linear-gradient(var(--lg-card-soft), var(--lg-card-soft)) 245px 1px / 32px 1px no-repeat;
 }
