@@ -1,0 +1,576 @@
+/*
+ * Cyberpunk: the interface of Volt as near-black neon panels.
+ *
+ * The layout of every window comes from liquid glass. This file sets the paint values of that theme and then adds
+ * the rules where the neon look differs in form: square corners, text tabs with an underline, mono capital titles.
+ * cyberpunk-derived.css is made by a script: the line icons of liquid glass in a light ink and dark text on lime.
+ *
+ * Speed rules of this file:
+ * - No blur anywhere. Windows are solid, so they need none.
+ * - A glow is a small box-shadow or text-shadow, never animated. Glow is for edges, titles and chosen items, not for
+ *   body text.
+ * - Only transform and opacity animate. No filter on large areas.
+ *
+ * Rules that must beat an !important rule of Volt or of liquid glass go into the layer volt-theme-force.
+ */
+
+@import url('../liquid-glass/liquid-glass.css');
+@import url('cyberpunk-derived.css');
+
+@font-face {
+    font-family: 'Cyberpunk Mono';
+    font-style: normal;
+    font-weight: 100 800;
+    font-display: swap;
+    src: url('fonts/jetbrains-mono-latin.woff2') format('woff2-variations');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: 'Cyberpunk Mono';
+    font-style: normal;
+    font-weight: 100 800;
+    font-display: swap;
+    src: url('fonts/jetbrains-mono-latin-ext.woff2') format('woff2-variations');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+    /* The neon palette. Cyan draws structure and titles, magenta draws window edges and chosen items, lime is the one
+       main action of a window. */
+    --cp-cyan: #3ef3ff;
+    --cp-magenta: #ff3ea5;
+    --cp-lime: #b7ff3e;
+    --cp-red: #ff5266;
+    --cp-void: #07070f;
+    --cp-deep: #04040a;
+    --cp-mono: 'Cyberpunk Mono', 'JetBrains Mono', ui-monospace, Consolas, monospace;
+    --cp-cyan-glow: 0 0 8px rgba(62, 243, 255, 0.55);
+    --cp-magenta-glow: 0 0 10px rgba(255, 62, 165, 0.45);
+
+    /* Filters for text pictures. Lift turns dark text light and keeps its hue; light text, such as white text on a
+       picture, stays as it is. The others paint every letter in one colour of the palette. */
+    --cp-picture-lift: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='.5173 -1.2874 -.13 0 .92 -.3827 -.3874 -.13 0 .93 -.3827 -1.2874 .77 0 .96 0 0 0 1 0'/%3E%3CfeBlend in2='SourceGraphic' mode='lighten'/%3E%3C/filter%3E%3C/svg%3E#t");
+    --cp-picture-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='0 0 0 0 .902 0 0 0 0 .914 0 0 0 0 .949 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#t");
+    --cp-picture-muted: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='0 0 0 0 .604 0 0 0 0 .635 0 0 0 0 .729 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#t");
+    --cp-picture-cyan: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='0 0 0 0 .243 0 0 0 0 .953 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#t");
+    --cp-picture-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='0 0 0 0 .027 0 0 0 0 .027 0 0 0 0 .059 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#t");
+
+    /* Text: 4.5 to 1 or more on every fill of this theme. */
+    --lg-text: #e6e9f2;
+    --lg-text-soft: #c0c6d8;
+    --lg-text-muted: #9aa2ba;
+    --lg-accent: var(--cp-lime);
+    --lg-accent-hover: #c8ff6a;
+    --lg-accent-pressed: #9fe02b;
+    --lg-accent-edge: rgba(183, 255, 62, 0.7);
+    --lg-danger: var(--cp-red);
+    --lg-danger-hover: #ff6e7f;
+    --lg-danger-pressed: #e63a50;
+    --lg-on: var(--cp-cyan);
+    --lg-info: var(--cp-cyan);
+
+    --lg-card: #0c0f1d;
+    --lg-card-soft: #0a0c17;
+    --lg-card-sunken: var(--cp-deep);
+    --lg-hairline: rgba(62, 243, 255, 0.16);
+    --lg-hairline-strong: rgba(62, 243, 255, 0.34);
+    --lg-control-edge: rgba(62, 243, 255, 0.5);
+    --lg-field-ring: 0 0 0 1px rgba(62, 243, 255, 0.35), 0 0 8px rgba(62, 243, 255, 0.35);
+    --lg-field-focus: inset 0 0 0 1px var(--cp-cyan), var(--lg-field-ring);
+    --lg-select: var(--cp-magenta);
+    --lg-select-edge: rgba(255, 62, 165, 0.75);
+    /* Fills of hover and of chosen rows are cyan tints; a chosen item also gets a magenta edge where it has one. */
+    --lg-select-soft: #0f2533;
+    --lg-select-hover: #0c1a26;
+    --lg-select-ring: 0 0 0 1px var(--cp-magenta), 0 0 8px rgba(255, 62, 165, 0.4);
+    --lg-focus: var(--cp-cyan);
+    --lg-tab: transparent;
+    --lg-tab-hover: transparent;
+    --lg-tab-selected-shadow: none;
+
+    /* Windows are solid: a see-through fill without blur shows sharp ghosts of what lies behind it. */
+    --lg-glass: var(--cp-void);
+    --lg-glass-solid: var(--cp-void);
+    --lg-blur: none;
+    --lg-window-fill: var(--lg-glass);
+    --lg-bar: rgba(4, 4, 10, 0.96);
+    --lg-bar-dark: rgba(4, 4, 10, 0.96);
+    --lg-grip: rgba(62, 243, 255, 0.55);
+
+    --lg-edge: inset 0 0 0 1px rgba(62, 243, 255, 0.7);
+    --lg-top-light: none;
+    --lg-shadow-window: 0 0 0 1px rgba(255, 62, 165, 0.16), 0 0 24px rgba(255, 62, 165, 0.28), 0 24px 48px -18px rgba(0, 0, 0, 0.8);
+    --lg-shadow-bar: 0 0 16px rgba(62, 243, 255, 0.22), 0 10px 24px -8px rgba(0, 0, 0, 0.7);
+
+    --lg-radius-window: 0;
+    --lg-radius-frame: 0;
+    --lg-radius-card: 0;
+    --lg-radius-sm: 0;
+    --lg-radius-full: 0;
+    --lg-round: 0;
+
+    --lg-ink: 62, 243, 255;
+    --lg-shade: 0, 0, 0;
+    --lg-text-picture: none;
+    --lg-picture-blend: screen;
+    --lg-picture-flip: invert(1);
+    --lg-chevron-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5 5 6.5l3-3' fill='none' stroke='%233ef3ff' stroke-width='1.4' stroke-linecap='square'/%3E%3C/svg%3E");
+    --lg-chevron-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 6.5 5 3.5l3 3' fill='none' stroke='%233ef3ff' stroke-width='1.4' stroke-linecap='square'/%3E%3C/svg%3E");
+    --lg-magnifier: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='6.8' cy='6.8' r='4.6' fill='none' stroke='%239aa2ba' stroke-width='1.6'/%3E%3Cpath d='m10.3 10.3 3.6 3.6' stroke='%239aa2ba' stroke-width='1.6' stroke-linecap='square'/%3E%3C/svg%3E");
+    --lg-close: transparent;
+    --lg-close-hover: var(--cp-magenta);
+    --lg-close-pressed: #d92a88;
+    --lg-close-mark: var(--cp-magenta);
+}
+
+/* Liquid glass turns on blur for desktops with these selectors. Solid neon windows need no blur. */
+html[lang],
+html:not([lang]) {
+    --lg-blur: none;
+    --lg-window-fill: var(--lg-glass);
+}
+
+/* ------------------------------------------------------------------ */
+/* Window frame: a near-black panel with a thin magenta edge and glow  */
+/* ------------------------------------------------------------------ */
+
+@layer volt-theme-force {
+    [data-volt-part='window'] {
+        background: var(--lg-window-fill) !important;
+        box-shadow: inset 0 0 0 1px var(--cp-magenta), var(--lg-shadow-window) !important;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Header: a cyan mono title in capitals, a square magenta close box   */
+/* ------------------------------------------------------------------ */
+
+@layer volt-theme-force {
+    [data-volt-part='window-title'] {
+        font-family: var(--cp-mono) !important;
+        font-size: 12px !important;
+        letter-spacing: 0.16em !important;
+        word-spacing: 0 !important;
+    }
+
+    [data-volt-part='window-close']::before,
+    [data-volt-part='window-close']::after {
+        width: 11px !important;
+        height: 1.5px !important;
+        border-radius: 0 !important;
+    }
+}
+
+@layer volt-theme-force {
+    [data-volt-part='window-title'] {
+        color: var(--cp-cyan) !important;
+        font-weight: 700 !important;
+        text-transform: uppercase !important;
+        text-shadow: var(--cp-cyan-glow) !important;
+    }
+}
+
+/* A title drawn as a text picture shows its live text instead, so every title has the same mono capitals. The text
+   is already in the page for screen readers; the picture is hidden. */
+@layer volt-theme-force {
+    [data-volt-part='window-header'] span:has(> [data-native-text='u_frame_title']) {
+        left: 0 !important;
+        right: 0 !important;
+        text-align: center !important;
+        pointer-events: none;
+    }
+
+    [data-volt-part='window-header'] [data-native-text='u_frame_title'] {
+        width: auto !important;
+        height: auto !important;
+    }
+
+    [data-volt-part='window-header'] [data-native-text='u_frame_title'] > canvas {
+        display: none !important;
+    }
+
+    [data-volt-part='window-header'] [data-native-text='u_frame_title'] > span {
+        position: static !important;
+        width: auto !important;
+        height: auto !important;
+        overflow: visible !important;
+        clip-path: none !important;
+        color: var(--cp-cyan) !important;
+        font: 700 12px/18px var(--cp-mono) !important;
+        letter-spacing: 0.16em !important;
+        text-transform: uppercase !important;
+        text-shadow: var(--cp-cyan-glow) !important;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Tabs: capital mono text, the chosen tab cyan with an underline      */
+/* ------------------------------------------------------------------ */
+
+@layer volt-theme-force {
+    [data-volt-part='window-tabs'] {
+        box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08) !important;
+    }
+
+    /* The navigator draws its own line under the tab row, across the whole window. */
+    .volt-navigator-air [data-volt-part='window-tabs'] {
+        box-shadow: none !important;
+    }
+
+    [data-volt-part='tab'] {
+        background: transparent !important;
+        color: var(--lg-text-muted) !important;
+        font-family: var(--cp-mono) !important;
+        font-size: 11px !important;
+        letter-spacing: 0.1em !important;
+        text-transform: uppercase !important;
+    }
+
+    [data-volt-part='tab']:hover {
+        background: transparent !important;
+        color: var(--lg-text) !important;
+    }
+
+    [data-volt-part='tab']:is(.active, .is-active, .volt-card-tab-item-active, [aria-selected='true']) {
+        background: transparent !important;
+        box-shadow: inset 0 -2px 0 var(--cp-cyan) !important;
+        color: var(--cp-cyan) !important;
+        text-shadow: var(--cp-cyan-glow) !important;
+    }
+
+    /* A tab with a measured width keeps it: the letters stand closer, so a long label fits. */
+    html:not([data-volt-touch='on']) [data-volt-part='tab'][style*='width'] {
+        letter-spacing: 0.04em !important;
+    }
+}
+
+[data-volt-part='tab']:is(.active, .is-active, .volt-card-tab-item-active, [aria-selected='true']) {
+    -webkit-text-stroke: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Text pictures                                                       */
+/* ------------------------------------------------------------------ */
+
+/* Volt draws much small text as pixel text pictures in the colours of its light windows: mostly black and grey. Here
+   dark text turns light with its hue kept, so black reads as light text, grey as muted text and a dark red as a light
+   red. White text stays white. Rules of liquid glass for a single picture weigh more and still win. */
+:where([data-native-text] > canvas, span > canvas[aria-hidden='true'][style*='pixelated']) {
+    filter: var(--cp-picture-lift);
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Tabs drawn as text pictures show their live text, like the titles   */
+/* ------------------------------------------------------------------ */
+
+@layer volt-theme-force {
+    [data-volt-part='tab'] [data-native-text] {
+        font: inherit !important;
+        width: auto !important;
+        height: auto !important;
+        top: 0 !important;
+    }
+
+    [data-volt-part='tab'] [data-native-text] > canvas {
+        display: none !important;
+    }
+
+    [data-volt-part='tab'] [data-native-text] > span {
+        font-family: var(--cp-mono) !important;
+        font-size: 11px !important;
+        position: static !important;
+        width: auto !important;
+        height: auto !important;
+        overflow: visible !important;
+        clip-path: none !important;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Selects                                                             */
+/* ------------------------------------------------------------------ */
+
+@layer volt-theme-force {
+    .habbo-dropmenu.habbo-dropmenu {
+        background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5 5 6.5l3-3' fill='none' stroke='%233ef3ff' stroke-width='1.4' stroke-linecap='square'/%3E%3C/svg%3E") right 9px center / 10px 10px no-repeat !important;
+    }
+
+    .habbo-dropmenu.habbo-dropmenu .habbo-dropmenu-caption,
+    .habbo-dropmenu-item span {
+        color: var(--lg-text) !important;
+    }
+
+    .habbo-dropmenu-item:is(:hover, .is-active) {
+        background: var(--lg-select-hover) !important;
+    }
+
+    .habbo-dropmenu-item:is(.is-selected, :active) {
+        background: var(--lg-select-soft) !important;
+        box-shadow: inset 2px 0 0 var(--cp-magenta) !important;
+    }
+
+    .habbo-dropmenu-popup {
+        outline-color: var(--lg-control-edge) !important;
+        background: var(--cp-void) !important;
+        box-shadow: 0 0 14px rgba(62, 243, 255, 0.2), 0 12px 24px -8px rgba(0, 0, 0, 0.8) !important;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Help buttons in window headers: a square cyan box with a "?"        */
+/* ------------------------------------------------------------------ */
+
+@layer volt-theme-force {
+    .volt-navigator-air__help,
+    [data-volt-part='window-header'] .volt-card-header-info-habbopages {
+        background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7.6 7.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.7v.4' fill='none' stroke='%233ef3ff' stroke-width='1.6' stroke-linecap='square'/%3E%3Crect x='9.2' y='13.8' width='1.6' height='1.6' fill='%233ef3ff'/%3E%3C/svg%3E") center / 18px 18px no-repeat !important;
+        box-shadow: inset 0 0 0 1px rgba(62, 243, 255, 0.6) !important;
+    }
+
+    .volt-navigator-air__help:hover,
+    [data-volt-part='window-header'] .volt-card-header-info-habbopages:hover {
+        background-color: rgba(62, 243, 255, 0.14) !important;
+        box-shadow: inset 0 0 0 1px var(--cp-cyan), 0 0 6px rgba(62, 243, 255, 0.35) !important;
+    }
+
+    .volt-navigator-air__help:active,
+    [data-volt-part='window-header'] .volt-card-header-info-habbopages:active {
+        background-color: rgba(62, 243, 255, 0.24) !important;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Buttons: dark with a cyan edge; lime for the main action            */
+/* ------------------------------------------------------------------ */
+
+.air-skin-button:hover::before {
+    border-color: var(--cp-cyan);
+    box-shadow: 0 0 8px rgba(62, 243, 255, 0.3);
+}
+
+.air-skin-button.is-disabled::before,
+.air-skin-button:disabled::before {
+    border-color: var(--lg-hairline);
+    background: var(--lg-card-soft);
+    box-shadow: none;
+}
+
+.air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green'])::before {
+    border-color: var(--cp-lime);
+    box-shadow: 0 0 10px rgba(183, 255, 62, 0.35);
+}
+
+.air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']) .air-skin-button__caption {
+    opacity: 0.9;
+}
+
+.air-skin-button[data-air-kind='red']::before {
+    border-color: var(--cp-red);
+}
+
+.air-skin-button[data-air-kind='red']:hover::before {
+    box-shadow: 0 0 10px rgba(255, 82, 102, 0.4);
+}
+
+@layer volt-theme-force {
+    :is(.habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green),
+    .habbo-btn-danger {
+        color: var(--cp-void) !important;
+    }
+}
+
+:is(.habbo-btn-secondary, .habbo-btn-slice):hover {
+    outline-color: var(--cp-cyan);
+}
+
+/* ------------------------------------------------------------------ */
+/* Fields, check boxes and radio buttons                               */
+/* ------------------------------------------------------------------ */
+
+@layer volt-theme-force {
+    :is(.volt-card-shell, [data-volt-part='window']) :is(input[type='text'], input[type='number'], input[type='search'], input[type='password'], input:not([type]), textarea, select):focus,
+    :is(.volt-card-shell, [data-volt-part='window']) .form-control:focus,
+    .native0-frame .native0-input:focus {
+        border-color: var(--cp-cyan) !important;
+    }
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--lg-text-muted);
+    opacity: 1;
+}
+
+input[type='checkbox']:checked,
+.form-check-input[type='checkbox']:checked {
+    border-color: var(--cp-cyan);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.6-5' fill='none' stroke='%2307070f' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E");
+    box-shadow: 0 0 6px rgba(62, 243, 255, 0.45);
+}
+
+/* A radio button stays round, so it never reads as a check box. */
+input[type='radio'],
+.form-check-input[type='radio'] {
+    border-radius: 50%;
+}
+
+input[type='radio']:checked,
+.form-check-input[type='radio']:checked {
+    border-color: var(--cp-cyan);
+    background: radial-gradient(circle, var(--cp-cyan) 0 3px, var(--lg-card) 3.5px);
+    box-shadow: 0 0 6px rgba(62, 243, 255, 0.45);
+}
+
+/* ------------------------------------------------------------------ */
+/* Purse                                                               */
+/* ------------------------------------------------------------------ */
+
+:root {
+    --habbo-purse-credit: #ffd45e;
+    --habbo-purse-diamond: #7af6ff;
+    --habbo-purse-ducket: #ff8fd5;
+    --habbo-purse-hc-text: var(--cp-cyan);
+}
+
+@layer volt-theme-force {
+    [data-volt-part='purse'] .volt-purse__btn--help:hover {
+        background: rgba(62, 243, 255, 0.16) !important;
+    }
+
+    [data-volt-part='purse'] .volt-purse__btn--logout:hover {
+        background: rgba(255, 82, 102, 0.22) !important;
+    }
+}
+
+[data-volt-part='purse'] .volt-purse__btn--help {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px rgba(62, 243, 255, 0.7);
+    color: var(--cp-cyan);
+}
+
+[data-volt-part='purse'] .volt-purse__btn--logout {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--cp-red);
+}
+
+[data-volt-part='purse'] .volt-purse__btn--settings {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+[data-volt-part='purse'] .volt-purse__btn--settings .volt-purse__btn-img {
+    filter: none;
+}
+
+[data-volt-part='purse'] .volt-purse__help-label canvas {
+    filter: var(--cp-picture-cyan);
+}
+
+/* ------------------------------------------------------------------ */
+/* Toolbar, chat field and room bars                                   */
+/* ------------------------------------------------------------------ */
+
+/* The avatar of the "me" button sits on the dark disc of Volt. */
+.tb-memenu-circle {
+    filter: none;
+}
+
+/* The chat field has the magenta edge of the windows: it is where a player types. */
+@layer volt-theme-force {
+    [data-volt-part='chat-field'].swf-chat-input {
+        box-shadow: inset 0 0 0 1px rgba(255, 62, 165, 0.8), 0 0 14px rgba(255, 62, 165, 0.28), 0 10px 24px -8px rgba(0, 0, 0, 0.7) !important;
+    }
+
+    [data-volt-part='chat-field'].swf-chat-input:focus-within {
+        box-shadow: inset 0 0 0 1px var(--cp-magenta), 0 0 18px rgba(255, 62, 165, 0.45), 0 10px 24px -8px rgba(0, 0, 0, 0.7) !important;
+    }
+
+    [data-volt-part='chat-field'] .swf-chat-style-trigger:hover::before {
+        background: var(--lg-select-hover) !important;
+    }
+}
+
+[data-volt-part='chat-field'] .swf-chat-help-button {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7.6 7.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.7v.4' fill='none' stroke='%233ef3ff' stroke-width='1.6' stroke-linecap='square'/%3E%3Crect x='9.2' y='13.8' width='1.6' height='1.6' fill='%233ef3ff'/%3E%3C/svg%3E");
+}
+
+.swf-chat-font-option:hover {
+    background: var(--lg-select-hover);
+}
+
+/* ------------------------------------------------------------------ */
+/* Close buttons: a square magenta box with a magenta cross. On hover  */
+/* the box fills and the cross turns dark.                             */
+/* ------------------------------------------------------------------ */
+
+@layer volt-theme-force {
+    :is([data-volt-part='window-close'], .native0-close, .native3-close, .volt-furni-infostand__close, .volt-infostand__close, .volt-camera-capture__close, .volt-wired__shell-close, .volt-dimmer__close, .volt-photo-viewer__close, .hfl-close, .friends-dialog-close) {
+        border-radius: 0 !important;
+        box-shadow: inset 0 0 0 1px var(--cp-magenta), 0 0 6px rgba(255, 62, 165, 0.35) !important;
+    }
+}
+
+:is([data-volt-part='window-close'], .native0-close, .native3-close, .volt-furni-infostand__close, .volt-infostand__close, .volt-camera-capture__close, .volt-wired__shell-close, .volt-dimmer__close, .volt-photo-viewer__close, .hfl-close, .friends-dialog-close):is(:hover, :active) {
+    --lg-close-mark: var(--cp-void);
+}
+
+@layer volt-theme-force {
+    [data-volt-part='menu-item']:hover {
+        box-shadow: inset 0 0 0 1px rgba(62, 243, 255, 0.7) !important;
+    }
+}
+
+/* The black buttons that float over the room keep their white caption with its dark shadow. */
+.air-skin-button[data-air-kind='black'] .air-skin-button__caption,
+.air-skin-button[data-air-kind='black'] .air-skin-button__caption > canvas {
+    filter: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Navigator and room creation                                         */
+/* ------------------------------------------------------------------ */
+
+/* The picked layout draws its label white. */
+.volt-room-creator-air__thumbnail.is-selected .volt-room-creator-air__thumbnail-tiles canvas {
+    filter: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Catalogue                                                           */
+/* ------------------------------------------------------------------ */
+
+/* Black pixel arrows on the dark arrow buttons are drawn white. */
+@layer volt-theme-force {
+    .volt-catalog-preview-btn .volt-catalog-preview-arrow,
+    .volt-catalog-gift-arrow img {
+        filter: invert(1) !important;
+    }
+}
+
+/* Volt forces the texts of the purchase confirm to black. */
+@layer volt-theme-force {
+    .volt-catalog-purchase-confirm-content :where(span, strong, label, input),
+    .volt-club-purchase-confirm .volt-club-purchase-confirm-content :where(span, strong, label, input),
+    .volt-catalog-purchase-confirm-button.is-cancel {
+        color: var(--lg-text) !important;
+    }
+}
+
+/* The live title sits on the middle line of the close button, like the titles of the other windows. */
+.volt-catalog-window .volt-catalog-title {
+    translate: 0 -5px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Inventory                                                           */
+/* ------------------------------------------------------------------ */
+
+.volt-inventory-window .volt-inventory-empty-title {
+    color: var(--cp-red);
+}
+
+.volt-inventory-window .volt-inventory-empty-desc {
+    color: var(--lg-text-soft);
+}
