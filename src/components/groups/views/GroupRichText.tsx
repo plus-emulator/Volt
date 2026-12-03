@@ -46,12 +46,18 @@ interface GroupRichTextProps {
     x: number;
     y: number;
     width: number;
+    onLayout?: (lineCount: number, lineHeight: number) => void;
 }
 
 /** Word-wrapped html text drawn with the v75 raster, one NativeText per bold/regular segment of a line (black text only). */
-export const GroupRichText: FC<GroupRichTextProps> = ({ html, x, y, width }) =>
+export const GroupRichText: FC<GroupRichTextProps> = ({ html, x, y, width, onLayout }) =>
 {
     const [layout, setLayout] = useState<{ lines: Line[]; lineHeight: number }>(null);
+
+    useEffect(() =>
+    {
+        if (layout) onLayout?.(layout.lines.length, layout.lineHeight);
+    }, [layout, onLayout]);
 
     useEffect(() =>
     {
