@@ -1131,6 +1131,7 @@ input[type='radio']:active {
     }
 
     [data-volt-part='menu-item']:active {
+        background: var(--lg-card-sunken) !important;
         translate: 0 1px !important;
     }
 
@@ -2050,6 +2051,10 @@ html:not([data-volt-touch='on']) [data-volt-part='chat-field'] .swf-chat-input-f
 @layer volt-theme-force {
     [data-volt-part='purse'] :is(.volt-purse__btn--join, .volt-purse__btn--earnings):hover::before {
         background: var(--lg-select-soft) !important;
+    }
+
+    [data-volt-part='purse'] :is(.volt-purse__btn--join, .volt-purse__btn--earnings):active::before {
+        background: var(--lg-card-sunken) !important;
     }
 
     [data-volt-part='purse'] .volt-purse__btn--help:hover {
