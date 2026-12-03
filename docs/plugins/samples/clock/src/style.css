@@ -1,3 +1,10 @@
-/* The Tailwind classes of this plugin. Volt has its own base styles, so only the theme values and the utilities are built. */
-@import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities);
+/* Colours come only from theme values, so the clock follows every theme. */
+.clock-face {
+    padding: 8px;
+    border: 1px solid var(--catalog-standard-border);
+    border-radius: 4px;
+    background: var(--habbo-panel);
+    color: var(--clock-face);
+    font-size: 24px;
+    text-align: center;
+}

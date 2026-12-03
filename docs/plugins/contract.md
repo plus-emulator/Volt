@@ -4,11 +4,11 @@ The contract is the list of names that a theme uses. It has its own version. Ins
 
 The SDK has the same lists as files: `volt-plugin-sdk/contract/values.json`, `images.json`, `part-names.json`, `windows.json` and `parts.json`, and a schema for `theme.json`. The theme template takes them from there.
 
-- **Values** are CSS variables on the page root. A theme sets them in `tokens`. Some values are read only by a few windows, so a change shows only there.
+- **Values** are CSS variables on the page root. A theme sets them in `values`. Each one has a text that says where it shows. Some values are read only by a few windows, so a change shows only there. A theme can also set the values that plugins declare, such as `--battlepass-gold`.
 - **Images** replace pictures of Volt in `images`. Each image is also a CSS variable on the page root, such as `--volt-image-window-frame`.
 - **Part names** are the values of `data-volt-part` on the building blocks of Volt. Theme CSS selects them.
 - **Window names** are the values of `data-volt-window` on each window. Theme CSS selects one window with them, for example `[data-volt-window="navigator"] [data-volt-part="window-header"]`.
-- **Parts** are the ids that theme code can replace with `theme.parts.replace`.
+- **Parts** are the ids that theme code can replace with `theme.parts.replace`. [Quick reference](quick-reference.md#parts-a-theme-replaces-most) says what the main parts hold.
 - **Named places** are places that a part holds for another part. A theme part marks them with `Place`.
 
 <!-- contract:start -->

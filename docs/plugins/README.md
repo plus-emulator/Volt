@@ -6,7 +6,7 @@ Volt is the web client of the hotel. You can add to it without a change to its s
 - **A plugin can have a server part.** The server part is a plugin of the emulator. The two parts talk with named messages.
 - **A theme** changes how Volt looks: from a few colours to a whole interface of its own. The hotel lists the themes it offers, and each player picks one in the settings.
 
-Start with [Your first plugin](first-plugin.md) or [Your first theme](first-theme.md).
+Start with [Your first plugin](first-plugin.md) or [Your first theme](first-theme.md). [Quick reference](quick-reference.md) has the commands, manifests and names on one page.
 
 ## Pages
 
@@ -19,18 +19,20 @@ Start with [Your first plugin](first-plugin.md) or [Your first theme](first-them
 7. [The contract](contract.md): the names a theme can use, with their standard values.
 8. [Set up a hotel](hotel-setup.md): the folders and the settings in `ui-config.json`.
 9. [Limits and failures](limits.md): what Volt allows, and what happens when a plugin or theme fails.
+10. [Quick reference](quick-reference.md): commands, manifests, ids, the most used values, parts and calls on one page.
 
 ## Words used on these pages
 
 - **SDK**: the package `volt-plugin-sdk`. It has the types, the interface parts, the build settings, the templates and the command `volt-plugin`.
 - **Owner**: the person who runs the hotel and installs plugins and themes.
-- **Stable API**: the `volt` object and the interface parts. A plugin for API 1.2 runs on every Volt with API 1.2 or a newer 1.x.
+- **Stable API**: the `volt` object and the interface parts. A plugin for API 1.3 runs on every Volt with API 1.3 or a newer 1.x.
 - **Open access**: the inside of Volt and the Renderer, through `volt-plugin-sdk/volt` and `volt-plugin-sdk/renderer`. It can change in any Volt update.
-- **Contract**: the names a theme uses: values, images, part names, part ids and named places. See [The contract](contract.md).
+- **Contract**: the names a theme uses: values, images, part names, window names, part ids and named places. See [The contract](contract.md).
+- **Theme value**: a CSS variable that a theme sets in `values` of `theme.json`. The contract has the values of Volt. A plugin declares its own in `plugin.json`.
 
 ## The SDK and its version
 
-The version of the SDK has three numbers. The first two are the plugin API. The third one is the Volt version that the SDK was made from: 30501 is Volt 3.5.1. So `volt-plugin-sdk` 1.2.30501 is plugin API 1.2 from Volt 3.5.1.
+The version of the SDK has three numbers. The first two are the plugin API. The third one is the Volt version that the SDK was made from: 30501 is Volt 3.5.1. So `volt-plugin-sdk` 1.3.30501 is plugin API 1.3 from Volt 3.5.1.
 
 An owner makes the SDK file from the Volt source. Volt-Renderer must be in the folder next to Volt, and both need their packages:
 
@@ -39,7 +41,7 @@ cd packages/plugin-sdk
 npm pack
 ```
 
-This writes `volt-plugin-sdk-1.2.30501.tgz`. Give this file to the authors. When the SDK is on npm, an author uses the name `volt-plugin-sdk` instead of the file.
+This writes `volt-plugin-sdk-1.3.30501.tgz`. Give this file to the authors. When the SDK is on npm, an author uses the name `volt-plugin-sdk` instead of the file.
 
 ## The code on these pages
 

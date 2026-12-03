@@ -2,14 +2,14 @@
 
 This page makes a plugin `clock`. It adds a toolbar button. The button opens a window with the time.
 
-You need Node.js 22 or newer and the SDK file `volt-plugin-sdk-<version>.tgz` from the owner of the hotel (see [the SDK and its version](README.md#the-sdk-and-its-version)). The commands below use version 1.2.30501.
+You need Node.js 22 or newer and the SDK file `volt-plugin-sdk-<version>.tgz` from the owner of the hotel (see [the SDK and its version](README.md#the-sdk-and-its-version)). The commands below use version 1.3.30501.
 
 ## 1. Make the project
 
 Put the SDK file in an empty folder and run:
 
 ```sh
-npx --yes --package=./volt-plugin-sdk-1.2.30501.tgz volt-plugin create plugin clock --sdk ./volt-plugin-sdk-1.2.30501.tgz
+npx --yes --package=./volt-plugin-sdk-1.3.30501.tgz volt-plugin create plugin clock --sdk ./volt-plugin-sdk-1.3.30501.tgz
 cd clock
 npm install
 ```
@@ -18,15 +18,17 @@ When the SDK is on npm, the first command is `npx --yes --package=volt-plugin-sd
 
 The new project uses the SDK file by its full path, which is in `package.json`. Keep the file where it is. When you move it, change the path in `package.json` and run `npm install` again.
 
-The id `clock` is also the name of the folder. An id has 3 to 24 lower-case letters and digits, and starts with a letter. `core` and `volt` are not allowed. Every id that the plugin gives starts with its id and a dot, such as `clock.main`.
+The id `clock` is also the name of the folder. An id has 3 to 24 lower-case letters and digits, and starts with a letter. `plus`, `admin`, `core`, `volt` and `system` are not allowed, the same as for server plugins, so a plugin with two parts has one id. Every id that the plugin gives starts with its id and a dot, such as `clock.main`.
 
 The project has these files:
 
 | File | What it is |
 |---|---|
-| `plugin.json` | The manifest: id, name, version, authors (an empty list is fine), the plugin API it needs, and the text files. The build adds the entry file. |
-| `src/index.tsx` | The code. Its default export is the plugin. |
-| `src/style.css` | The Tailwind classes of the plugin. |
+| `plugin.json` | The manifest: id, name, version, authors (an empty list is fine), the plugin API it needs, the text files and the theme values of the plugin. The build adds the entry file. |
+| `src/index.tsx` | The wiring: state, toolbar button and window. Its default export is the plugin. |
+| `src/clicks.ts` | Works out what the window shows. It has no Volt calls, so it is easy to read and change. |
+| `src/ClicksWindow.tsx` | The window. It gets data and a text function as props, never the whole `volt` object. |
+| `src/style.css` | The CSS of the plugin. It takes colours only from theme values. |
 | `public/` | Files that the build copies as they are: texts, images and sounds. |
 | `vite.config.mjs` | The build settings of the SDK. Keep them. |
 | `package.json`, `tsconfig.json` | The packages and the type settings of the project. |
@@ -62,7 +64,7 @@ export default definePlugin({
                 <Window title={volt.text('clock.title')} width={260}>
                     <Column gap={2}>
                         <Text>{volt.text('clock.now', { time: now.toLocaleTimeString() })}</Text>
-                        <div className="rounded bg-amber-100 p-2 text-center text-2xl text-amber-900">{now.toLocaleTimeString()}</div>
+                        <div className="clock-face">{now.toLocaleTimeString()}</div>
                         <Button onClick={() => volt.windows.close('clock.main')}>{volt.text('clock.close')}</Button>
                     </Column>
                 </Window>
@@ -76,7 +78,23 @@ export default definePlugin({
 - `volt.store` keeps a value. A window that reads it with `use()` draws again when it changes.
 - `volt.timers.every` runs a function again and again. Volt stops the timer when the plugin stops.
 - `Window`, `Column`, `Text` and `Button` are [interface parts](interface-parts.md). They look like Volt and follow the theme of the player.
-- The `div` uses Tailwind classes. The build puts them into a CSS file of the plugin.
+- The `div` has the class `clock-face`. Replace `src/style.css` with this:
+
+<!-- sample: docs/plugins/samples/clock/src/style.css -->
+```css
+/* Colours come only from theme values, so the clock follows every theme. */
+.clock-face {
+    padding: 8px;
+    border: 1px solid var(--catalog-standard-border);
+    border-radius: 4px;
+    background: var(--habbo-panel);
+    color: var(--clock-face);
+    font-size: 24px;
+    text-align: center;
+}
+```
+
+The colours come from theme values, so the clock follows every theme. `--clock-face` is a value of the plugin itself, which `plugin.json` declares in step 3. `volt-plugin check` warns about a colour written in plugin CSS.
 
 ## 3. Add the texts
 
@@ -115,10 +133,15 @@ Then name both files in `plugin.json`:
     "name": "Clock",
     "version": "1.0.0",
     "authors": ["Your name"],
-    "api": "1.2",
-    "texts": { "en": "texts/en.json", "de": "texts/de.json" }
+    "api": "1.3",
+    "texts": { "en": "texts/en.json", "de": "texts/de.json" },
+    "values": {
+        "--clock-face": { "default": "var(--habbo-text)", "description": "The big time in the clock window." }
+    }
 }
 ```
+
+`values` declares the theme values of the plugin. Each name starts with `--`, the plugin id and a hyphen. `default` may read a value of the contract, and `description` says where it shows. A theme sets the same name in its `values` to change it.
 
 Volt loads the language of the hotel (`base.locale`), else its base language (`de` for `de-AT`), else `en`. The hotel can replace any text with a text of the same key in its own text files.
 
@@ -128,11 +151,19 @@ Volt loads the language of the hotel (`base.locale`), else its base language (`d
 npm run build
 ```
 
-The build checks the types and writes the plugin into `dist/`. It prints nothing when it works, and the errors when it fails:
+The build first runs `volt-plugin check`. It checks `plugin.json`, that each text key in the code is in `texts/en.json`, and the colours and `var()` names in the CSS. It prints `OK`, or each problem with "did you mean" where it can. Then it checks the types and writes the plugin into `dist/`:
 
 - `index-<hash>.js`: the code. The name changes with each build, so a browser never runs an old copy. The build writes the name into `dist/plugin.json` as `entry`.
-- `style-<hash>.css`: the Tailwind classes. The build adds it to `styles` in `dist/plugin.json`.
+- `style-<hash>.css`: the CSS of the plugin. The build adds it to `styles` in `dist/plugin.json`.
 - The files of `public/`.
+
+Then load the build once without a hotel:
+
+```sh
+npx volt-plugin smoke
+```
+
+It runs `activate` with a stand-in `volt` object and lists what the plugin adds, such as `toolbar.add clock.button`. It fails when `activate` throws or an id is not the plugin's own. Nothing draws, so check the look in the hotel.
 
 The build is always a production build. It takes React, the Renderer and the shared code of Volt from Volt itself, also inside libraries that you add. A build that would bring its own copy of one of them fails with a message.
 

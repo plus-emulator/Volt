@@ -3,6 +3,9 @@
     "name": "Clock",
     "version": "1.0.0",
     "authors": ["Your name"],
-    "api": "1.2",
-    "texts": { "en": "texts/en.json", "de": "texts/de.json" }
+    "api": "1.3",
+    "texts": { "en": "texts/en.json", "de": "texts/de.json" },
+    "values": {
+        "--clock-face": { "default": "var(--habbo-text)", "description": "The big time in the clock window." }
+    }
 }

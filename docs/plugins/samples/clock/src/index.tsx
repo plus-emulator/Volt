@@ -21,7 +21,7 @@ export default definePlugin({
                 <Window title={volt.text('clock.title')} width={260}>
                     <Column gap={2}>
                         <Text>{volt.text('clock.now', { time: now.toLocaleTimeString() })}</Text>
-                        <div className="rounded bg-amber-100 p-2 text-center text-2xl text-amber-900">{now.toLocaleTimeString()}</div>
+                        <div className="clock-face">{now.toLocaleTimeString()}</div>
                         <Button onClick={() => volt.windows.close('clock.main')}>{volt.text('clock.close')}</Button>
                     </Column>
                 </Window>
