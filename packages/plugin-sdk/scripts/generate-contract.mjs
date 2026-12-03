@@ -169,7 +169,7 @@ const checkImages = (images, { rootValues, used, referenced }, code) =>
 const union = names => names.map(name => `'${ name }'`).join(' | ') || 'never';
 
 /** A JSON schema for theme.json, so an editor checks the names of values and images. */
-const themeSchema = (values, images, descriptions) =>
+const themeSchema = (values, images, descriptions, reserved) =>
 {
     const themeValues = {
         type: 'object',
@@ -192,7 +192,7 @@ const themeSchema = (values, images, descriptions) =>
         required: [ 'id', 'contract' ],
         properties: {
             $schema: { type: 'string' },
-            id: { type: 'string', pattern: '^[a-z][a-z0-9]*(-[a-z0-9]+)*$', minLength: 3, maxLength: 24, not: { enum: [ 'core', 'volt' ] } },
+            id: { type: 'string', pattern: '^[a-z][a-z0-9]*(-[a-z0-9]+)*$', minLength: 3, maxLength: 24, not: { enum: reserved } },
             name: { type: 'string' },
             version: { type: 'string' },
             authors: { type: 'array', items: { type: 'string' } },
@@ -206,6 +206,38 @@ const themeSchema = (values, images, descriptions) =>
         additionalProperties: false
     };
 };
+
+/** A JSON schema for the plugin.json of a client part. */
+const pluginSchema = (reserved) => ({
+    $schema: 'https://json-schema.org/draft/2020-12/schema',
+    title: 'plugin.json of a Volt client plugin',
+    type: 'object',
+    required: [ 'id', 'api' ],
+    properties: {
+        $schema: { type: 'string' },
+        id: { type: 'string', pattern: '^[a-z][a-z0-9]{2,23}$', not: { enum: reserved }, description: 'The plugin id, the same in the server part.' },
+        name: { type: 'string' },
+        version: { type: 'string', minLength: 1, maxLength: 32 },
+        authors: { type: 'array', items: { type: 'string' } },
+        api: { type: 'string', pattern: '^\\d+\\.\\d+$', description: 'The plugin API the plugin needs, such as "1.3".' },
+        entry: { type: 'string', description: 'Written by the build.' },
+        styles: { type: 'array', items: { type: 'string', minLength: 1 } },
+        texts: { type: 'object', additionalProperties: { type: 'string', minLength: 1 }, description: 'Text files by language, such as { "en": "texts/en.json" }.' },
+        messages: { type: 'integer', minimum: 0, description: 'Only in a client part without a server part build. A two-part plugin takes it from messages.json.' },
+        values: {
+            type: 'object',
+            description: 'The theme values of the plugin: --<plugin id>-<word>.',
+            propertyNames: { pattern: '^--[a-z][a-z0-9]{2,23}-[a-z0-9-]+$' },
+            additionalProperties: {
+                type: 'object',
+                required: [ 'default', 'description' ],
+                properties: { default: { type: 'string', minLength: 1 }, description: { type: 'string', minLength: 1 } },
+                additionalProperties: false
+            }
+        }
+    },
+    additionalProperties: false
+});
 
 // Volt writes these on the page root itself, so a theme value would not last.
 const readRunTimeVariables = files => new Set(files.flatMap(file => [ ...readFileSync(file, 'utf8').matchAll(/setProperty\(\s*['"](--[\w-]+)['"]/g) ].map(match => match[1])));
@@ -308,6 +340,7 @@ export const buildContract = async () =>
     const places = readLiteralNames(join(srcRoot, 'shell/namedPlaces.tsx'), 'PLACE_NAMES');
     const imageNames = Object.keys(images).sort();
     const notes = await readValueNotes(root.values);
+    const reserved = readLiteralNames(join(srcRoot, 'plugins/loading.ts'), 'RESERVED_IDS');
 
     checkImages(images, root, code.filter(file => !file.endsWith('themeImages.ts')).map(file => readFileSync(file, 'utf8')));
 
@@ -334,7 +367,14 @@ export const buildContract = async () =>
             parts,
             places
         }),
-        'theme.schema.json': `${ JSON.stringify(themeSchema(root.values, images, notes.descriptions), null, 4) }\n`,
+        'theme.schema.json': `${ JSON.stringify(themeSchema(root.values, images, notes.descriptions, reserved), null, 4) }\n`,
+        'plugin.schema.json': `${ JSON.stringify(pluginSchema(reserved), null, 4) }\n`,
+        'ids.json': json({
+            about: 'The id rules of plugins and themes. A theme id may join words with a hyphen. Server plugins use the same reserved ids.',
+            plugin: '^[a-z][a-z0-9]{2,23}$',
+            theme: '^(?=.{3,24}$)[a-z][a-z0-9]*(?:-[a-z0-9]+)*$',
+            reserved
+        }),
         'names.d.ts': [
             `// The names of the contract lists ${ CONTRACT_VERSION }. Written by scripts/generate-contract.mjs.`,
             `export type ContractVersion = '${ CONTRACT_VERSION }';`,

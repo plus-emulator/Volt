@@ -1,0 +1,13 @@
+{
+    "version": "1.1",
+    "about": "The id rules of plugins and themes. A theme id may join words with a hyphen. Server plugins use the same reserved ids.",
+    "plugin": "^[a-z][a-z0-9]{2,23}$",
+    "theme": "^(?=.{3,24}$)[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+    "reserved": [
+        "admin",
+        "core",
+        "plus",
+        "system",
+        "volt"
+    ]
+}

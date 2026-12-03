@@ -1,17 +1,19 @@
 /** The rule for plugin and theme ids: the folder name, also on the server. */
 export const ID_PATTERN = /^[a-z][a-z0-9]{2,23}$/;
-const RESERVED_IDS = ['core', 'volt'];
+/** The same list as the server plugins, so one id works for both parts of a plugin. */
+const RESERVED_IDS = ['plus', 'admin', 'core', 'volt', 'system'];
 
 export const isValidId = (value: unknown): value is string => typeof value === 'string' && ID_PATTERN.test(value) && !RESERVED_IDS.includes(value);
 
-export const ID_RULE = 'an id has 3 to 24 lower-case letters and digits, starts with a letter, and is not "core" or "volt"';
+export const ID_RULE = 'an id has 3 to 24 lower-case letters and digits, starts with a letter, and is not plus, admin, core, volt or system';
 
 /** A theme runs only in Volt, so its id may also join words with a hyphen, such as liquid-glass. */
 export const THEME_ID_PATTERN = /^(?=.{3,24}$)[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 
 export const isValidThemeId = (value: unknown): value is string => typeof value === 'string' && THEME_ID_PATTERN.test(value) && !RESERVED_IDS.includes(value);
 
-export const THEME_ID_RULE = 'a theme id has 3 to 24 lower-case letters, digits and single hyphens between words, starts with a letter, and is not "core" or "volt"';
+export const THEME_ID_RULE =
+    'a theme id has 3 to 24 lower-case letters, digits and single hyphens between words, starts with a letter, and is not plus, admin, core, volt or system';
 
 export const LOAD_TIME_LIMIT_MS = 10_000;
 /** A background tab draws no frames, so a start mark also goes after this time. */
