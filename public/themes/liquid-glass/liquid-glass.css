@@ -4289,6 +4289,11 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
     background: var(--lg-card);
 }
 
+/* The name starts where the names of the friend rows start, clear of the focus ring of the profile button. */
+.hfl-search-result .hfl-search-name {
+    margin-left: 4px;
+}
+
 /* Footer and button skins are drawn with pixel images; they become a light card and white pills. */
 .hfl-native-border-skin,
 .hfl-native-button-skin {
