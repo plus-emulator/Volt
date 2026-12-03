@@ -1674,3 +1674,771 @@ input[type='radio']:checked,
     background-color: var(--cp-magenta);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 2l6 6M8 2l-6 6' stroke='%2307070f' stroke-width='1.5'/%3E%3C/svg%3E");
 }
+
+
+/* ------------------------------------------------------------------ */
+/* Room info                                                           */
+/* ------------------------------------------------------------------ */
+
+:root {
+    --cp-picture-red: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .322 0 0 0 0 .4 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#t");
+}
+
+/* Volt forces every text of the room info to black and its captions to grey. */
+@layer volt-theme-force {
+    .volt-room-info .volt-room-info__content,
+    .volt-room-info .volt-room-info__content :where(div, p, span, label, button, input) {
+        color: var(--lg-text) !important;
+    }
+
+    .volt-room-info .volt-room-info__content .is-caption {
+        color: var(--lg-text-muted) !important;
+    }
+}
+
+/* Tags are dark chips with cyan text instead of Volt's light blue skin. */
+.volt-room-info .volt-room-info__tag-skin {
+    display: none;
+}
+
+.volt-room-info .volt-room-info__tag {
+    margin-right: 3px;
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.volt-room-info .volt-room-info__tag:hover {
+    box-shadow: inset 0 0 0 1px var(--cp-cyan);
+}
+
+@layer volt-theme-force {
+    .volt-room-info .volt-room-info__content .volt-room-info__tag > span:last-child {
+        color: var(--cp-cyan) !important;
+    }
+}
+
+/* The buttons react like every other plain button of the theme. */
+.volt-room-info .volt-room-info__action:hover {
+    box-shadow: inset 0 0 0 1px var(--cp-cyan), 0 0 8px rgba(62, 243, 255, 0.3);
+}
+
+/* Square pictures: the clip of liquid glass has a round corner of its own. */
+.volt-navigator-air__room-popover-thumbnail,
+.volt-navigator-air__tile-thumb,
+.volt-room-info__thumbnail {
+    clip-path: inset(1px);
+}
+
+/* ------------------------------------------------------------------ */
+/* Room settings, its delete confirm and the word filter               */
+/* ------------------------------------------------------------------ */
+
+.volt-room-settings,
+:is(.volt-room-settings, .volt-ros-confirm, .volt-ros-filter) .ros-text,
+.volt-room-settings .ros-input-error-border > span,
+.volt-room-creator-air__error-border,
+.volt-room-settings .ros-user-name,
+.volt-ros-confirm,
+.volt-ros-filter,
+.volt-ros-filter :is(.ros-filter-word, .ros-filter-row) {
+    color: var(--lg-text);
+}
+
+.volt-room-settings .ros-radio:checked {
+    border-color: var(--cp-cyan);
+    background: radial-gradient(circle, var(--cp-cyan) 0 3px, var(--lg-card) 3.5px);
+    box-shadow: 0 0 6px rgba(62, 243, 255, 0.45);
+}
+
+.volt-room-settings :is(.ros-error, .ros-link) {
+    color: var(--cp-red);
+}
+
+/* The cross and the text picture of the delete link are painted in the red of the theme. */
+.volt-room-settings .ros-remove-icon,
+.volt-room-settings .ros-remove-link canvas {
+    filter: var(--cp-picture-red);
+}
+
+/* The danger button of the delete confirm: a red fill with dark text, and a glow on hover. */
+.volt-ros-confirm .ros-button.ros-button-red {
+    box-shadow: none;
+    color: var(--cp-void);
+}
+
+.volt-ros-confirm .ros-button.ros-button-red:hover {
+    box-shadow: 0 0 10px rgba(255, 82, 102, 0.4);
+}
+
+.volt-ros-confirm .ros-button.ros-button-red canvas {
+    filter: var(--cp-picture-dark);
+}
+
+/* The error bubble of a field (room settings and room creation): a dark box with a red edge, and an arrow drawn the
+   same way. */
+.volt-room-settings .ros-input-error-border,
+.volt-room-creator-air__error-border {
+    border-image: none;
+    background: var(--cp-void);
+    box-shadow: inset 0 0 0 1px var(--cp-red), 0 0 8px rgba(255, 82, 102, 0.35);
+}
+
+.volt-room-settings .ros-input-error-arrow,
+.volt-room-creator-air__error-arrow {
+    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11'%3E%3Cpath d='M1 0h9v1L5.5 5.5 1 1z' fill='%2307070f'/%3E%3Cpath d='M0 .5h.5l5 5 5-5h.5' fill='none' stroke='%23ff5266'/%3E%3C/svg%3E");
+}
+
+/* The word filter: the box around the word field is the field, and the list rows are the rows of the theme. */
+.volt-ros-filter .ros-list-border:has(> .ros-filter-word) {
+    box-shadow: inset 0 0 0 1px var(--lg-control-edge);
+}
+
+.volt-ros-filter .ros-list-border:has(> .ros-filter-word:focus) {
+    box-shadow: inset 0 0 0 1px var(--cp-cyan), var(--lg-field-ring);
+}
+
+@layer volt-theme-force {
+    .volt-ros-filter.volt-card-shell .ros-filter-word.ros-filter-word,
+    .volt-ros-filter.volt-card-shell .ros-filter-word.ros-filter-word:focus {
+        border-color: transparent !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        outline: 0 !important;
+    }
+}
+
+.volt-ros-filter .ros-filter-row {
+    background: transparent;
+}
+
+.volt-ros-filter .ros-filter-row.is-odd {
+    background: var(--lg-card-soft);
+}
+
+.volt-ros-filter .ros-filter-row:hover {
+    background: var(--lg-select-hover);
+}
+
+.volt-ros-filter .ros-filter-row.is-selected {
+    background: var(--lg-select-soft);
+    box-shadow: inset 2px 0 0 var(--cp-magenta);
+}
+
+/* Volt places the event edit title by the width of its text picture; the live mono title is wider, so it is centred. */
+@layer volt-theme-force {
+    .volt-room-promote-edit .volt-room-promote-edit__title {
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+    }
+
+    .volt-room-promote-edit .volt-room-promote-edit__input.is-error {
+        border-color: var(--cp-red) !important;
+    }
+}
+
+/* The open room event panel is drawn like the notices above it: its grey picture is hidden, the title band is a cyan
+   tint and the arrow is drawn like the arrow of the closed bar. */
+.volt-event-info.is-expanded .volt-event-info__bg {
+    opacity: 0;
+}
+
+.volt-event-info.is-expanded {
+    background: linear-gradient(var(--lg-select-hover), var(--lg-select-hover)) top / 100% 24px no-repeat, var(--lg-bar);
+    box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+}
+
+.volt-event-info.is-expanded::after {
+    content: '';
+    position: absolute;
+    top: 7px;
+    right: 10px;
+    width: 6px;
+    height: 6px;
+    border-bottom: 2px solid var(--cp-cyan);
+    border-left: 2px solid var(--cp-cyan);
+    transform: rotate(-45deg);
+    pointer-events: none;
+}
+
+.volt-event-info:not(.is-expanded)::after {
+    border-color: var(--cp-cyan);
+}
+
+/* A too short event name: the field and its note get the red error edge of the room creation. */
+.volt-room-promote-edit__error {
+    border-color: var(--cp-red);
+    background: var(--cp-void);
+    color: var(--lg-text);
+}
+
+/* ------------------------------------------------------------------ */
+/* Floor plan editor                                                   */
+/* ------------------------------------------------------------------ */
+
+/* A title drawn as a text picture inside an inline box (the floor plan editor) is centred across the header. */
+@layer volt-theme-force {
+    [data-volt-part='window-header'] span[style*='inline-block']:has(> [data-native-text='u_frame_title']) {
+        display: block !important;
+    }
+}
+
+/* The preview lies on the dark of the map beside it. Its picture has a white ground baked in; the filter makes only
+   that white see-through, so the room keeps its colours. */
+.fp-bc-preview-stage,
+.fp-bc-preview-scroll,
+.fp-bc-preview-bitmap {
+    background: #000;
+}
+
+/* Square corners: the clips of liquid glass have round corners of their own. */
+.fp-bc-preview-stage {
+    clip-path: inset(0);
+}
+
+.fp-bc-map::before {
+    clip-path: inset(0 0 0 1px);
+}
+
+.fp-bc-preview-bitmap {
+    filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='w' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -20 -20 -20 0 60'/%3E%3C/filter%3E%3C/svg%3E#w");
+}
+
+/* Black pixel arrows of the enter direction buttons. */
+.fp-bc-dir-btn img {
+    filter: invert(1);
+}
+
+/* Volt lays the button labels of the import window over the button with multiply, which hides light text on dark. */
+@layer volt-theme-force {
+    .volt-floorplan-import .fp-bc-btn [data-native-text] {
+        mix-blend-mode: normal !important;
+    }
+}
+
+/* The open wall and floor lists look like the open lists of every select. */
+.fp-bc-drop-list {
+    border-color: var(--lg-control-edge);
+    background: var(--cp-void);
+    box-shadow: 0 0 14px rgba(62, 243, 255, 0.2), 0 12px 24px -8px rgba(0, 0, 0, 0.8);
+}
+
+.fp-bc-drop-item.is-highlighted {
+    background: var(--lg-select-hover);
+}
+
+.fp-bc-drop-item[aria-selected="true"] {
+    background: var(--lg-select-soft);
+    box-shadow: inset 2px 0 0 var(--cp-magenta);
+}
+
+/* ------------------------------------------------------------------ */
+/* Chat history                                                        */
+/* ------------------------------------------------------------------ */
+
+/* The room line between the chats is a dark chip, not Volt's light one. */
+.volt-chat-history-room-info {
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    color: var(--lg-text);
+}
+
+/* ------------------------------------------------------------------ */
+/* Help, report flow and sanction status                               */
+/* ------------------------------------------------------------------ */
+
+/* Labels on the lime and red buttons are dark: the white caption on black is inverted and laid over the button with
+   multiply. Labels of the dark buttons stay white through screen. */
+@layer volt-theme-force {
+    .volt-help .help-action:not(.help-action--gray, .help-action--thick, .help-topic) [data-native-text] {
+        mix-blend-mode: multiply !important;
+    }
+}
+
+.volt-help .help-action:not(.help-action--gray, .help-action--thick, .help-topic) [data-native-text] canvas {
+    filter: invert(1);
+}
+
+.volt-help .help-action:not(.help-action--red, .help-action--gray, .help-action--thick, :disabled)::before {
+    box-shadow: inset 0 0 0 1px var(--lg-accent-edge), 0 0 10px rgba(183, 255, 62, 0.35);
+}
+
+/* The report topics are choices, not danger actions: dark buttons with a red edge and white labels. */
+@layer volt-theme-force {
+    .volt-help .help-action--red.help-topic::before {
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px rgba(255, 82, 102, 0.7) !important;
+    }
+
+    .volt-help .help-action--red.help-topic:hover::before {
+        background: rgba(255, 82, 102, 0.16) !important;
+        box-shadow: inset 0 0 0 1px var(--cp-red), 0 0 10px rgba(255, 82, 102, 0.35) !important;
+    }
+
+    .volt-help .help-action--red.help-topic:active::before {
+        background: var(--lg-card-sunken) !important;
+    }
+}
+
+.volt-help .help-action--red.help-topic [data-native-text] canvas {
+    filter: none;
+}
+
+/* Help pages are drawn as one picture on white. A hue-kept inverse turns the white into the dark of the window and the
+   black text light; the orange headings and links stay orange. The pictures of a page are separate images and stay. */
+.habbopages .volt-classic-scroll-area-viewport,
+.habbopages .habbopages__native-container {
+    background: #05080f;
+}
+
+.habbopages .habbopages__native-page > canvas {
+    filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='.5173 -1.2874 -.13 0 .92 -.3827 -.3874 -.13 0 .93 -.3827 -1.2874 .77 0 .96 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#t");
+}
+
+/* Pictures of a help page are art drawn for a white page (screenshots, dark text on clear ground), so a clear picture
+   keeps a light ground of its own. */
+.habbopages .habbopages__native-page > img {
+    background: var(--lg-text);
+}
+
+/* ------------------------------------------------------------------ */
+/* Guide tool                                                          */
+/* ------------------------------------------------------------------ */
+
+/* The helper window takes the width of its title; the wide mono title leaves room for the close button. */
+.volt-guide-tool [data-volt-part='window-title'] {
+    padding-inline: 26px;
+}
+
+.volt-guide-tool :is(.text-black, .text-\[\#000000\]) {
+    color: var(--lg-text);
+}
+
+/* Refuse, cancel and No are plain buttons: their white captions stay white. */
+.volt-guide-tool .air-skin-button[data-air-kind='red'] .air-skin-button__caption {
+    filter: none;
+    opacity: 1;
+}
+
+/* Say, Visit and Invite are green in the standard look and plain buttons here, so their captions stay white. */
+.volt-guide-tool :is(.inline-flex, .flex.gap-1:not(.volt-card-panel, .flex-col)) > .air-skin-button[data-air-kind='shiny-thick-green']:not(.w-full) .air-skin-button__caption,
+.volt-guide-tool :is(.inline-flex, .flex.gap-1:not(.volt-card-panel, .flex-col)) > .air-skin-button[data-air-kind='shiny-thick-green']:not(.w-full) .air-skin-button__caption canvas {
+    filter: none;
+}
+
+/* The forum and skill links of the helper menu are plain buttons with white captions, faded while disabled. */
+.volt-guide-tool .flex.gap-2.justify-between > .air-skin-button .air-skin-button__caption,
+.volt-guide-tool .flex.gap-2.justify-between > .air-skin-button .air-skin-button__caption canvas {
+    filter: none;
+}
+
+.volt-guide-tool .flex.gap-2.justify-between > .air-skin-button.is-disabled .air-skin-button__caption {
+    opacity: 0.45;
+}
+
+/* ------------------------------------------------------------------ */
+/* Doorbell and password prompt                                        */
+/* ------------------------------------------------------------------ */
+
+.volt-widget-doorbell .text-black,
+.volt-navigator-doorbell .text-\[\#000000\] {
+    color: var(--lg-text);
+}
+
+/* Cancel, Deny and the Accept buttons of the owner list are plain buttons: their white captions stay white. */
+:is(.volt-navigator-doorbell, .volt-widget-doorbell) .air-skin-button[data-air-kind='red'] .air-skin-button__caption,
+.volt-widget-doorbell .air-skin-button[data-air-kind='shiny-thick-green'] .air-skin-button__caption,
+.volt-widget-doorbell .air-skin-button[data-air-kind='shiny-thick-green'] .air-skin-button__caption canvas[aria-hidden] {
+    filter: none;
+    opacity: 1;
+}
+
+/* Try password waits for a password: a faded plain button with a white caption. */
+.volt-navigator-doorbell .air-skin-button.is-disabled .air-skin-button__caption,
+.volt-navigator-doorbell .air-skin-button.is-disabled .air-skin-button__caption canvas[aria-hidden] {
+    filter: none;
+}
+
+.volt-navigator-doorbell .air-skin-button.is-disabled .air-skin-button__caption {
+    opacity: 0.45;
+}
+
+/* ------------------------------------------------------------------ */
+/* Navigator (sweep): texts that Volt draws black                      */
+/* ------------------------------------------------------------------ */
+
+.volt-navigator-air__search-input,
+.volt-navigator-air__empty,
+.saved-search-row__label,
+.volt-navigator-air__tile,
+.volt-navigator-air__row {
+    color: var(--lg-text);
+}
+
+/* The saved searches panel is a dark card; its orange head stays, like the orange quick buttons beside it. */
+.volt-navigator-search-saves-result,
+.volt-navigator-search-saves-result__list {
+    background: var(--lg-card-soft);
+}
+
+.volt-navigator-search-saves-result {
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+/* Square corners instead of Volt's stepped pixel corners. */
+.volt-navigator-air__quick-links,
+.volt-navigator-search-saves-result__header {
+    clip-path: none;
+}
+
+.volt-navigator-air__quick-links {
+    background: var(--lg-card-soft);
+}
+
+.saved-search-row:hover {
+    background: var(--lg-select-hover);
+}
+
+.volt-room-creator-air__label {
+    color: var(--lg-text);
+}
+
+/* Volt marks an empty room name with a pink fill that the dark field covers, so the field shows its error with a red edge. */
+@layer volt-theme-force {
+    .volt-room-creator-air .volt-room-creator-air__field.is-invalid .volt-room-creator-air__input {
+        border-color: var(--cp-red) !important;
+        box-shadow: 0 0 0 1px rgba(255, 82, 102, 0.35) !important;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Room chat (sweep)                                                   */
+/* ------------------------------------------------------------------ */
+
+/* The dark grey arrow of the chat style button reads light on the dark chat field. */
+.swf-chat-input .swf-chat-style-arrow {
+    filter: var(--cp-picture-lift);
+}
+
+/* ------------------------------------------------------------------ */
+/* Touch layouts: room HUD                                             */
+/* ------------------------------------------------------------------ */
+
+/* The touch bars keep their transparent touch borders, so their cyan edge is an outer ring, as on the desktop bars. */
+html[data-volt-touch='on'] :is(
+    .volt-room-chip,
+    .volt-room-chip-menu,
+    .volt-room-tools-column,
+    .volt-purse-compact,
+    .volt-touch-extensions-toggle,
+    .volt-modtools-drawer__tab,
+    .volt-touch-toolbar .volt-touch-toolbar__group
+) {
+    box-shadow: 0 0 0 1px rgba(62, 243, 255, 0.7), var(--lg-shadow-bar);
+}
+
+/* The placement hint lies over the room chip and the purse, so it is solid and has the same outer ring; nothing of
+   the bars below shows through or beside it. */
+html[data-volt-touch='on'] .volt-touch-placement__hint {
+    background: var(--cp-void);
+    box-shadow: 0 0 0 1px rgba(62, 243, 255, 0.7), var(--lg-shadow-bar);
+}
+
+html[data-volt-touch='on']:has(.volt-touch-placement__hint) :is(.volt-room-chip, .volt-purse-compact) {
+    box-shadow: none;
+}
+
+/* The white people icon of the room chip is drawn in the muted text colour, like the count beside it. */
+html[data-volt-touch='on'] .volt-room-chip__users {
+    filter: var(--cp-picture-muted);
+}
+
+html[data-volt-touch='on'] :is(.volt-modtools-drawer__tab, .volt-touch-extensions-toggle)::after {
+    border-color: var(--cp-cyan);
+}
+
+html[data-volt-touch='on'] .volt-room-chip__chevron {
+    border-top-color: var(--cp-cyan);
+}
+
+/* The touch chat bar has the magenta edge of the desktop chat field. */
+html[data-volt-touch='on'] .volt-touch-chat-bar {
+    box-shadow: inset 0 0 0 1px rgba(255, 62, 165, 0.8), 0 0 14px rgba(255, 62, 165, 0.28), 0 10px 24px -8px rgba(0, 0, 0, 0.7);
+}
+
+html[data-volt-touch='on'] .volt-touch-chat-bar:focus-within {
+    box-shadow: inset 0 0 0 1px var(--cp-magenta), 0 0 18px rgba(255, 62, 165, 0.45), 0 10px 24px -8px rgba(0, 0, 0, 0.7);
+}
+
+/* Volt draws the Say and Shout switch as a pill of its own. */
+html[data-volt-touch='on'] .volt-touch-chat-mode {
+    border-radius: 0;
+}
+
+/* Touch close buttons (info sheet, touch friends list): the square magenta close button of the windows. */
+:root {
+    --lg-close-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='m10 10 8 8m0-8-8 8' stroke='%23ff3ea5' stroke-width='1.6' stroke-linecap='square'/%3E%3C/svg%3E");
+}
+
+html[data-volt-touch='on'] :is(.volt-touch-infosheet__close, .volt-friends-touch .vft-close):active {
+    --lg-close-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='m10 10 8 8m0-8-8 8' stroke='%2307070f' stroke-width='1.6' stroke-linecap='square'/%3E%3C/svg%3E");
+}
+
+html[data-volt-touch='on'] .volt-touch-infosheet__close::before,
+html[data-volt-touch='on'] .volt-friends-touch .vft-close::before {
+    box-shadow: inset 0 0 0 1px var(--cp-magenta), 0 0 6px rgba(255, 62, 165, 0.35);
+}
+
+/* Two icons of the info sheets are black: the home icon of Profile (13 x 11) and the arrow of Rotate (11 x 9). They are
+   matched by file name, or by the size in the header of the inlined picture. The white and coloured icons stay. */
+html[data-volt-touch='on'] .volt-touch-black-button :is(
+    img[src*='open_homepage'],
+    img[src^='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAAL'],
+    img[src*='icon_wired_rotate_clockwise'],
+    img[src^='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAJ']
+) {
+    filter: invert(1);
+}
+
+/* The name pill of a friend who enters is a cyan tint instead of Volt's light green, so the white name stays readable. */
+.volt-context-menu.air-name-bubble--friend::before,
+.volt-context-menu.air-name-bubble--friend::after {
+    background: var(--lg-select-soft);
+}
+
+/* Place is the lime main action, so its label is dark. */
+html[data-volt-touch='on'] .volt-touch-placement__place:not(:disabled) {
+    box-shadow: inset 0 0 0 1px var(--lg-accent-edge), 0 0 10px rgba(183, 255, 62, 0.35);
+    color: var(--cp-void);
+}
+
+/* The info sheet has a window header with a close button, so its title is drawn like every window title. */
+html[data-volt-touch='on'] .volt-touch-infosheet__title {
+    color: var(--cp-cyan);
+    font-family: var(--cp-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-shadow: var(--cp-cyan-glow);
+}
+
+html[data-volt-touch='on'] .volt-touch-infosheet::before {
+    border-radius: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Touch layouts: navigator room cards (phone)                         */
+/* ------------------------------------------------------------------ */
+
+/* The touch tab pills of the catalogue and the phone navigator are plain text tabs, the chosen one with the cyan
+   underline of every tab. */
+@layer volt-theme-force {
+    html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-tabs-shell .volt-card-tab-item,
+    html[data-volt-device='phone'] :is(.volt-navigator-air__tab, .volt-navigator-air__tab:hover) {
+        background: transparent !important;
+    }
+
+    html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-tabs-shell .volt-card-tab-item.volt-card-tab-item-active,
+    html[data-volt-device='phone'] :is(.volt-navigator-air__tab.is-active, .volt-navigator-air__tab.is-active:hover) {
+        background: transparent !important;
+        box-shadow: inset 0 -2px 0 var(--cp-cyan) !important;
+    }
+}
+
+.volt-navigator-air__phone-room {
+    border-color: var(--lg-hairline-strong);
+    border-radius: 0;
+    background: var(--lg-card);
+}
+
+.volt-navigator-air__phone-room:has(.volt-navigator-air__phone-visit:active) {
+    background: var(--lg-card-sunken);
+}
+
+.volt-navigator-air__phone-visit {
+    color: var(--lg-text);
+}
+
+.volt-navigator-air__phone-details small {
+    color: var(--lg-text-muted);
+}
+
+.volt-navigator-air__phone-room .volt-navigator-air__phone-art {
+    border-radius: 0;
+}
+
+.volt-navigator-air__phone-room > .volt-navigator-air__room-info {
+    border-left-color: var(--lg-hairline);
+}
+
+html[data-volt-device='phone'] .volt-navigator-air__category .volt-navigator-air__category-header {
+    border-bottom-color: var(--lg-hairline);
+}
+
+/* ------------------------------------------------------------------ */
+/* Touch layouts: catalogue title on the phone                         */
+/* ------------------------------------------------------------------ */
+
+/* On the phone the page name takes the place of the window title, so it is drawn like a window title: cyan mono
+   capitals. The trail above it is muted. */
+html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-touch-title strong {
+    color: var(--cp-cyan);
+    font: 700 12px/16px var(--cp-mono);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-shadow: var(--cp-cyan-glow);
+}
+
+html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-touch-title .volt-catalog-touch-crumb {
+    color: var(--lg-text-muted);
+    font-family: var(--cp-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* Touch close buttons have a wide transparent border as their touch area; a glow outside it would draw a second,
+   larger square. The glow stays inside the drawn box. */
+@layer volt-theme-force {
+    html[data-volt-touch='on'] [data-volt-part='window-close'] {
+        box-shadow: inset 0 0 0 1px var(--cp-magenta), inset 0 0 6px rgba(255, 62, 165, 0.35) !important;
+    }
+}
+
+/* The product name and text above the buy row of the phone catalogue. */
+.volt-catalog-phone-detail-heading {
+    color: var(--lg-text);
+}
+
+.volt-catalog-phone-detail-heading .volt-catalog-product-details > span {
+    color: var(--lg-text-muted);
+}
+
+/* The touch Buy caption sits on lime, so it is dark. */
+@layer volt-theme-force {
+    html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-standard-buy-button:not(:disabled) .volt-catalog-buy-caption.is-touch {
+        color: var(--cp-void) !important;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Touch layouts: inventory                                            */
+/* ------------------------------------------------------------------ */
+
+html[data-volt-touch='on'] .volt-inventory-touch-button.is-green:not(:disabled) {
+    box-shadow: inset 0 0 0 1px var(--lg-accent-edge), 0 0 10px rgba(183, 255, 62, 0.35);
+    color: var(--cp-void);
+}
+
+/* ------------------------------------------------------------------ */
+/* Touch layouts: friends list                                         */
+/* ------------------------------------------------------------------ */
+
+/* The full-screen friends list draws its own header and tabs; they look like the window title and tabs. */
+html[data-volt-touch='on'] .volt-friends-touch .vft-title {
+    color: var(--cp-cyan);
+    font: 700 12px/48px var(--cp-mono);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-shadow: var(--cp-cyan-glow);
+}
+
+html[data-volt-touch='on'] .volt-friends-touch .vft-tab {
+    background: transparent;
+    box-shadow: none;
+    color: var(--lg-text-muted);
+    font-family: var(--cp-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+html[data-volt-touch='on'] .volt-friends-touch .vft-tab.is-active {
+    background: transparent;
+    box-shadow: inset 0 -2px 0 var(--cp-cyan);
+    color: var(--cp-cyan);
+    text-shadow: var(--cp-cyan-glow);
+}
+
+/* Black pixel arrows and icons are drawn light. */
+html[data-volt-touch='on'] .volt-friends-touch button.vft-section-header::before,
+html[data-volt-touch='on'] .volt-friends-touch .vft-button:is(.home, .remove, .search)::after {
+    filter: var(--cp-picture-lift);
+}
+
+/* The invite icon is a white letter with a black outline and a black arrow; drawn inverted, outline and arrow are
+   light on the dark button. */
+html[data-volt-touch='on'] .volt-friends-touch .vft-button.invite::after {
+    filter: invert(1);
+}
+
+/* Offline friends are faded; less than Volt fades them, so the motto stays readable on the dark row. */
+.volt-friends-touch .vft-row.is-offline > :not(.vft-row-actions) {
+    opacity: 0.75;
+}
+
+.volt-friends-touch .vft-row.is-offline .vft-row-sub {
+    color: var(--lg-text-soft);
+}
+
+/* ------------------------------------------------------------------ */
+/* Touch layouts: chat history sheet (phone)                           */
+/* ------------------------------------------------------------------ */
+
+.volt-chat-history-sheet-body {
+    background: var(--cp-void);
+}
+
+/* The filters are text tabs: the chosen one cyan with an underline, like every tab of the theme. */
+.volt-chat-history-filters {
+    border-bottom-color: var(--lg-hairline);
+    background: var(--cp-void);
+}
+
+.volt-chat-history-filter,
+.volt-chat-history-filter.is-selected {
+    border-image: none;
+    color: var(--lg-text-muted);
+    font-family: var(--cp-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.volt-chat-history-filter.is-selected {
+    box-shadow: inset 0 -2px 0 var(--cp-cyan);
+    color: var(--cp-cyan);
+    text-shadow: var(--cp-cyan-glow);
+}
+
+.volt-chat-history-section {
+    border-bottom-color: var(--lg-hairline);
+    background: var(--lg-card);
+    color: var(--lg-text);
+}
+
+.volt-chat-history-line {
+    border-bottom-color: var(--lg-hairline);
+    background: var(--cp-void);
+}
+
+.volt-chat-history-line.is-whisper {
+    background: var(--lg-select-hover);
+}
+
+.volt-chat-history-line.is-copied {
+    background: var(--lg-select-soft);
+}
+
+.volt-chat-history-line-text {
+    color: var(--lg-text);
+}
+
+:is(.volt-chat-history-section-time, .volt-chat-history-line-time, .volt-chat-history-empty) {
+    color: var(--lg-text-muted);
+}
+
+.volt-chat-history-line-copied {
+    border-radius: 0;
+    background: var(--lg-select-soft);
+    box-shadow: inset 0 0 0 1px var(--cp-cyan);
+    color: var(--cp-cyan);
+}
