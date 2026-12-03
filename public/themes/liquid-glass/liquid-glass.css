@@ -6368,9 +6368,10 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 /* ------------------------------------------------------------------ */
 
 @layer volt-theme-force {
+    /* A hovered tile only gets the pale fill, like the hovered tiles of the catalogue. The keyboard focus adds the
+       focus ring of the theme. */
     .volt-achievements-air .air-achievements-category-tile:is(:hover, :focus-visible) .air-achievements-category-bg {
         background: var(--lg-select-hover) !important;
-        box-shadow: inset 0 0 0 2px var(--lg-select) !important;
     }
 
     /* A pressed tile moves 1 px down like the buttons; a scaled tile would blur its pixel art. */
