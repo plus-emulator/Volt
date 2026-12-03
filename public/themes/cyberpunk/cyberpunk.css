@@ -614,3 +614,566 @@ input[type='radio']:checked,
 .air-settings-volume-row__slider::before {
     filter: none;
 }
+
+/* ------------------------------------------------------------------ */
+/* Groups, group manager and forum                                     */
+/* ------------------------------------------------------------------ */
+
+/* The group windows draw their title as a text picture outside the header. It shows its live text, like every
+   other title. */
+@layer volt-theme-force {
+    .volt-card-shell > .volt-group-native__text.is-title {
+        left: 0 !important;
+        right: 0 !important;
+        mix-blend-mode: normal !important;
+        text-align: center;
+    }
+
+    .volt-card-shell > .volt-group-native__text.is-title [data-native-text='u_frame_title'] {
+        width: auto !important;
+        height: auto !important;
+    }
+
+    .volt-card-shell > .volt-group-native__text.is-title canvas {
+        display: none !important;
+    }
+
+    .volt-card-shell > .volt-group-native__text.is-title [data-native-text='u_frame_title'] > span {
+        position: static !important;
+        width: auto !important;
+        height: auto !important;
+        overflow: visible !important;
+        clip-path: none !important;
+        color: var(--cp-cyan) !important;
+        font: 700 12px/18px var(--cp-mono) !important;
+        letter-spacing: 0.16em !important;
+        text-transform: uppercase !important;
+        text-shadow: var(--cp-cyan-glow) !important;
+    }
+}
+
+/* Labels that Volt lays over with multiply are dark text on white. Inverted and laid over with screen, they are light
+   text on the dark fill. */
+@layer volt-theme-force {
+    :is(.volt-forum, .volt-group-native, .volt-group-info, .volt-group-members) [style*='multiply'] {
+        mix-blend-mode: screen !important;
+    }
+
+    /* On the lime Purchase button the label is drawn dark by the derived rules. */
+    .volt-group-native__box.is-yellow > .volt-group-native__button:not(:disabled) [style*='multiply'] {
+        mix-blend-mode: normal !important;
+    }
+}
+
+:is(.volt-forum, .volt-group-native, .volt-group-info, .volt-group-members) [style*='multiply'] canvas {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+/* The label of the lime main button is drawn dark by the derived rules; it needs no blend mode. A disabled one has a
+   dim light label. */
+@layer volt-theme-force {
+    .volt-forum .volt-forum__button.is-blue > .volt-group-native__text {
+        mix-blend-mode: normal !important;
+    }
+}
+
+.volt-forum .volt-forum__button.is-blue:disabled > .volt-group-native__text canvas {
+    filter: none;
+}
+
+.volt-forum__button.is-blue:disabled {
+    opacity: 1;
+}
+
+.volt-forum__button.is-blue:disabled::before {
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-forum__button.is-blue:disabled > .volt-group-native__text {
+    opacity: 0.4;
+}
+
+.volt-forum__shortcuts {
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 -1px 0 var(--lg-hairline), inset 0 1px 0 var(--lg-hairline);
+}
+
+/* The list is a sunken well; threads and posts are cards in it. */
+.volt-forum__list::before {
+    background: var(--lg-card-sunken);
+}
+
+.volt-forum__message {
+    outline-offset: 0;
+}
+
+.volt-forum__message-bar {
+    background: var(--lg-card);
+    box-shadow: inset 0 -1px 0 var(--lg-hairline);
+}
+
+.volt-forum__client > .volt-group-native__text.is-clipped canvas,
+.volt-forum__pager > span canvas {
+    filter: grayscale(1) brightness(0.5) contrast(6) invert(1);
+}
+
+.volt-forum__settings > img {
+    filter: var(--cp-picture-lift);
+}
+
+/* Radio buttons stay round with a cyan dot; a ticked check box is cyan with a dark tick. */
+.volt-group-native__check.is-radio {
+    border-radius: 50%;
+}
+
+.volt-group-native__check.is-radio.is-checked {
+    border-color: var(--cp-cyan);
+    background: radial-gradient(circle, var(--cp-cyan) 0 3px, var(--lg-card) 3.5px);
+    box-shadow: 0 0 6px rgba(62, 243, 255, 0.45);
+}
+
+.volt-group-native__check.is-checkbox.is-checked {
+    border-color: var(--cp-cyan);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.6-5' fill='none' stroke='%2307070f' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E");
+    box-shadow: 0 0 6px rgba(62, 243, 255, 0.45);
+}
+
+.volt-forum__button:is(.is-grey, .is-plain):hover:not(:disabled)::before {
+    box-shadow: inset 0 0 0 1px var(--cp-cyan), 0 0 8px rgba(62, 243, 255, 0.3);
+}
+
+.volt-group-native__button:hover:not(:disabled) {
+    outline-color: var(--cp-cyan);
+    box-shadow: 0 0 8px rgba(62, 243, 255, 0.3);
+}
+
+.volt-group-native__field {
+    background: var(--lg-card);
+}
+
+/* The tabs of the group manager are text tabs like every other tab row: live mono capitals, the chosen one cyan with
+   an underline. */
+.volt-group-native__tab,
+.volt-group-native__tab:hover,
+.volt-group-native__tab.is-selected {
+    background: transparent;
+    box-shadow: none;
+}
+
+.volt-group-native__tab.is-selected {
+    box-shadow: inset 0 -2px 0 var(--cp-cyan);
+}
+
+@layer volt-theme-force {
+    .volt-group-native__tab > .volt-group-native__text {
+        position: static !important;
+        width: 100% !important;
+        height: 100% !important;
+        mix-blend-mode: normal !important;
+        text-align: center;
+    }
+
+    .volt-group-native__tab [data-native-text] {
+        width: auto !important;
+        height: auto !important;
+    }
+
+    .volt-group-native__tab [data-native-text] > canvas {
+        display: none !important;
+    }
+
+    .volt-group-native__tab [data-native-text] > span {
+        position: static !important;
+        width: auto !important;
+        height: auto !important;
+        overflow: visible !important;
+        clip-path: none !important;
+        color: var(--lg-text-muted) !important;
+        font: 400 11px/21px var(--cp-mono) !important;
+        letter-spacing: 0.1em !important;
+        text-transform: uppercase !important;
+    }
+
+    .volt-group-native__tab:hover [data-native-text] > span {
+        color: var(--lg-text) !important;
+    }
+
+    .volt-group-native__tab.is-selected [data-native-text] > span {
+        color: var(--cp-cyan) !important;
+        text-shadow: var(--cp-cyan-glow) !important;
+    }
+}
+
+/* The black "add a symbol" plus and the light position grid are interface pictures, not art: drawn for a dark fill. */
+img.volt-group-native__badge {
+    filter: var(--cp-picture-lift);
+}
+
+.volt-group-native__layer-position > img {
+    filter: invert(1);
+}
+
+/* The symbol picker draws every symbol in one dark grey, which is lifted to a light grey on the dark tiles. */
+.volt-group-native__part-item .group-badge {
+    filter: var(--cp-picture-lift);
+}
+
+/* The fill of the part button stays inside its tile edge, so the row card keeps its edge all round. */
+.volt-group-native__layer-part,
+.volt-group-native__layer-part:hover {
+    background-clip: padding-box;
+}
+
+.volt-group-native__field:not(.is-plain):focus-within {
+    border-color: var(--cp-cyan);
+}
+
+/* ------------------------------------------------------------------ */
+/* Mod tools sub-windows                                               */
+/* ------------------------------------------------------------------ */
+
+/* The title of a native frame is a text picture; it shows its live text, like every other title. It keeps its
+   place on the left. */
+@layer volt-theme-force {
+    .native-frame__title > [data-native-text] {
+        width: auto !important;
+        height: auto !important;
+    }
+
+    .native-frame__title canvas {
+        display: none !important;
+    }
+
+    .native-frame__title > [data-native-text] > span {
+        position: static !important;
+        width: auto !important;
+        height: auto !important;
+        overflow: visible !important;
+        clip-path: none !important;
+        color: var(--cp-cyan) !important;
+        font: 700 12px/16px var(--cp-mono) !important;
+        letter-spacing: 0.16em !important;
+        text-transform: uppercase !important;
+        text-shadow: var(--cp-cyan-glow) !important;
+    }
+}
+
+/* The header caption of the sub windows is live text: it gets the cyan mono capitals of every title, centred over
+   the whole header. */
+@layer volt-theme-force {
+    .native0-header__caption {
+        left: 0 !important;
+        right: 0 !important;
+        justify-content: center;
+    }
+
+    .native0-header__caption .native0-text__line {
+        color: var(--cp-cyan) !important;
+        font: 700 12px/20px var(--cp-mono) !important;
+        letter-spacing: 0.16em !important;
+        text-transform: uppercase !important;
+        text-shadow: var(--cp-cyan-glow) !important;
+    }
+
+    /* Volt writes black text inline; on the dark fill it is the light body text. */
+    :is(.native0-frame, .native3-frame) .native0-text[style*='color: rgb(0, 0, 0)'],
+    .native0-frame .native0-button__label[style*='color: rgb(0, 0, 0)'] {
+        color: var(--lg-text) !important;
+    }
+}
+
+/* A check box draws its tick in its picture on white. Inverted and laid over with screen, only a light tick shows on
+   the dark box. */
+.native0-checkbox > canvas.native-skin {
+    filter: invert(1);
+    mix-blend-mode: screen;
+}
+
+.native0-frame .native0-input {
+    color: var(--lg-text);
+    caret-color: var(--cp-cyan);
+}
+
+.native0-frame .native0-input-bg {
+    background: var(--lg-card);
+}
+
+/* The close cross has the size of the cross of the other windows. */
+:is(.native0-close, .native3-close)::before,
+:is(.native0-close, .native3-close)::after {
+    width: 11px;
+    height: 1.5px;
+}
+
+:is(.native0-button, .native3-button):hover::before {
+    box-shadow: inset 0 0 0 1px var(--cp-cyan), 0 0 8px rgba(62, 243, 255, 0.3);
+}
+
+/* The zebra stripes of the lists are a picture of white and pale blue rows. Inverted with the hue kept, they are
+   near-black and dark blue rows under light text. */
+.native0-frame canvas.native0-rows,
+.native0-frame[aria-label='Issue browser'] canvas.native0-rows,
+.native0-frame[aria-label^='Room visits'] canvas.native0-rows,
+.native0-frame[aria-label='Issue handling'] .native0-client > div:nth-child(2) canvas.native0-rows {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+@layer volt-theme-force {
+    /* The zebra rows of the user info. */
+    .native0-frame [style*='rgb(162, 214, 234)'] {
+        background-color: var(--lg-select-hover) !important;
+    }
+}
+
+/* An open list of these windows is the open list of the other selects. */
+.native100-dropmenu__list,
+.native0-dropmenu__list {
+    background: var(--cp-void);
+    box-shadow: 0 0 0 1px var(--lg-control-edge), 0 0 14px rgba(62, 243, 255, 0.2), 0 12px 24px -8px rgba(0, 0, 0, 0.8);
+}
+
+/* A tab knows its state only in its picture: the chosen tab is opaque white, the others are grey and see-through.
+   The picture is cut to its bottom 2 px and only its white is kept, painted cyan: the underline of the chosen tab. */
+.native0-tab {
+    background: transparent;
+    clip-path: none;
+}
+
+.native0-tab > canvas.native-skin {
+    filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='0 0 0 0 .243 0 0 0 0 .953 0 0 0 0 1 5 0 0 0 -4'/%3E%3C/filter%3E%3C/svg%3E#t");
+    clip-path: inset(19px 1px 0);
+}
+
+/* A tab under the mouse draws the same white as the chosen tab, so the underline is hidden while it is hovered. */
+.native0-tab:hover > canvas.native-skin {
+    opacity: 0;
+}
+
+@layer volt-theme-force {
+    .native0-tab:hover .native0-tab__label {
+        color: var(--lg-text) !important;
+    }
+
+    .native0-tab__label {
+        left: 0 !important;
+        width: 100% !important;
+        color: var(--lg-text-soft) !important;
+        font: 400 10px/14px var(--cp-mono) !important;
+        letter-spacing: 0 !important;
+        text-align: center !important;
+        text-transform: uppercase !important;
+    }
+}
+
+/* Style 3 windows (alerts of the mod tools): the title shows its live text; the button labels are dark pictures,
+   lifted to light text. */
+.native3-button__label canvas {
+    filter: var(--cp-picture-lift);
+}
+
+@layer volt-theme-force {
+    .native3-title {
+        text-align: center;
+    }
+
+    .native3-title > [data-native-text] {
+        width: auto !important;
+        height: auto !important;
+    }
+
+    .native3-title canvas {
+        display: none !important;
+    }
+
+    .native3-title > [data-native-text] > span {
+        position: static !important;
+        width: auto !important;
+        height: auto !important;
+        overflow: visible !important;
+        clip-path: none !important;
+        color: var(--cp-cyan) !important;
+        font: 700 12px/18px var(--cp-mono) !important;
+        letter-spacing: 0.16em !important;
+        text-transform: uppercase !important;
+        text-shadow: var(--cp-cyan-glow) !important;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Wired creator tools                                                 */
+/* ------------------------------------------------------------------ */
+
+/* The tabs are text tabs like every other tab row: live mono capitals, the chosen one cyan with an underline. */
+@layer volt-theme-force {
+    .volt-wired-menu__tab,
+    .volt-wired-menu__tab:hover,
+    .volt-wired-menu__tab.is-active {
+        background: transparent !important;
+    }
+
+    .volt-wired-menu__tab-caption {
+        top: 0 !important;
+        width: auto !important;
+        height: 26px !important;
+        text-align: center;
+    }
+
+    .volt-wired-menu__tab-caption > canvas {
+        display: none !important;
+    }
+
+    .volt-wired-menu__tab-caption > span {
+        position: static !important;
+        width: auto !important;
+        height: auto !important;
+        overflow: visible !important;
+        clip-path: none !important;
+        color: var(--lg-text-muted) !important;
+        font: 400 11px/26px var(--cp-mono) !important;
+        letter-spacing: 0.1em !important;
+        text-transform: uppercase !important;
+    }
+
+    .volt-wired-menu__tab:hover .volt-wired-menu__tab-caption > span {
+        color: var(--lg-text) !important;
+    }
+
+    .volt-wired-menu__tab.is-active .volt-wired-menu__tab-caption > span {
+        color: var(--cp-cyan) !important;
+        text-shadow: var(--cp-cyan-glow) !important;
+    }
+}
+
+.volt-wired-menu__tab,
+.volt-wired-menu__tab.is-active {
+    box-shadow: none;
+}
+
+.volt-wired-menu__tab.is-active {
+    box-shadow: inset 0 -2px 0 var(--cp-cyan);
+}
+
+/* The box lines of the title band are drawn light at a low strength, as they are on the dark band of the standard
+   look. */
+.volt-wired-menu__box-lines {
+    opacity: 0.12;
+    filter: none;
+}
+
+/* The log rows are pale grey and white stripes, set inline. They are dark stripes here. */
+@layer volt-theme-force {
+    .volt-wired-menu__table-row {
+        background: transparent !important;
+    }
+
+    .volt-wired-menu__table-row[style*='234, 234, 234'] {
+        background: var(--lg-select-hover) !important;
+    }
+
+    .volt-wired-menu__table-row.is-selected {
+        background: var(--lg-select-soft) !important;
+        box-shadow: inset 2px 0 0 var(--cp-magenta);
+    }
+}
+
+.volt-wired-menu__button.is-danger:disabled {
+    background: var(--lg-card-soft) border-box;
+}
+
+.volt-wired-menu__button:hover:enabled {
+    outline-color: var(--cp-cyan);
+    box-shadow: 0 0 8px rgba(62, 243, 255, 0.3);
+}
+
+.volt-wired-menu__button.is-danger:hover:enabled {
+    outline-color: var(--cp-red);
+    box-shadow: 0 0 10px rgba(255, 82, 102, 0.4);
+}
+
+/* Volt centres the title picture with a margin; the live text is centred over the whole header. */
+@layer volt-theme-force {
+    .volt-wired-menu__caption {
+        position: absolute !important;
+        right: 0;
+        left: 0;
+        margin-left: 0 !important;
+        text-align: center;
+    }
+}
+
+.volt-wired-menu__button.is-danger:enabled canvas {
+    filter: var(--cp-picture-dark);
+}
+
+/* The picked variable is a chosen list row: the cyan tint with a magenta bar on its left. */
+.volt-wired-menu__picker-row.is-selected {
+    box-shadow: inset 2px 0 0 var(--cp-magenta);
+}
+
+/* Texts of the tables are live text in black, blue and purple; on the dark fill they are light, with their hue kept
+   for links and packed values. */
+.volt-wired-menu__body {
+    color: var(--lg-text);
+}
+
+.volt-wired-menu__link {
+    color: #a9b4ff;
+}
+
+.volt-wired-menu__text--packed {
+    color: #e59cff;
+}
+
+.volt-wired-menu__cell-input,
+.volt-wired-menu__value-box input {
+    background: var(--lg-card);
+    color: var(--lg-text);
+}
+
+.volt-wired-menu__bubble {
+    background: var(--lg-card);
+    color: var(--lg-text);
+}
+
+/* The black arrows of the page buttons are drawn light. */
+:is(.volt-wired-menu__page-button, .volt-wired-txlogs__page-button) > img {
+    filter: var(--cp-picture-lift);
+}
+
+/* ------------------------------------------------------------------ */
+/* Wired box editors                                                   */
+/* ------------------------------------------------------------------ */
+
+/* Volt forces its own font on every part of these windows. */
+@layer volt-theme-force {
+    .volt-wired--official .volt-wired__shell-caption {
+        color: var(--cp-cyan) !important;
+        font: 700 12px/20px var(--cp-mono) !important;
+        letter-spacing: 0.16em !important;
+        text-transform: uppercase !important;
+        text-shadow: var(--cp-cyan-glow) !important;
+    }
+
+    .volt-wired--official .volt-wired__summary-title {
+        color: var(--lg-text) !important;
+    }
+}
+
+/* The kind of the box is an engraved label: black text with a white edge below. Here it is a muted capital label,
+   and the name of the box is light. */
+.volt-wired--official .volt-wired__summary-kind {
+    color: var(--lg-text-muted);
+    text-shadow: none;
+}
+
+
+.volt-wired__shell-menu--illumina .volt-wired__shell-menu-check.is-checked {
+    border-color: var(--cp-cyan);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.6-5' fill='none' stroke='%2307070f' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E");
+}
+
+/* A plugin box writes its hint in black through a utility class. */
+.volt-wired [class~='text-[#000000]'] {
+    color: var(--lg-text-soft);
+}
