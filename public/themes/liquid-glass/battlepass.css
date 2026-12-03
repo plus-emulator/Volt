@@ -4,14 +4,14 @@
  * and the emblem, currentColor is the colour of the track.
  */
 :root {
-    --battlepass-gold: #f6b73c;
-    --battlepass-free: #4aa9e9;
+    --battlepass-gold: #f2a531;
+    --battlepass-free: #3d9fe8;
     --battlepass-stage: #e8eef7;
     --battlepass-progress: #00b4c0;
     --battlepass-stage-fill:
-        radial-gradient(ellipse 70% 90% at 18% 0%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 70%),
-        radial-gradient(ellipse 60% 80% at 100% 100%, rgba(99, 197, 233, 0.22), rgba(99, 197, 233, 0) 70%),
-        linear-gradient(180deg, #f4f7fc, #e3eaf5);
+        radial-gradient(ellipse 60% 80% at 0% 0%, rgba(255, 214, 150, 0.55), rgba(255, 214, 150, 0) 70%),
+        radial-gradient(ellipse 60% 90% at 100% 100%, rgba(120, 190, 255, 0.5), rgba(120, 190, 255, 0) 70%),
+        linear-gradient(160deg, #fff4e6, #eaf1ff 45%, #dcebff);
     --battlepass-header-fill: rgba(255, 255, 255, 0.6);
     --battlepass-ink: rgba(28, 34, 52, 0.14);
     --battlepass-text: var(--lg-text, #20242d);
@@ -24,18 +24,19 @@
     --battlepass-round: 999px;
     --battlepass-shadow: 0 1px 3px rgba(16, 22, 40, 0.14);
 
-    --battlepass-card-fill: linear-gradient(180deg, color-mix(in srgb, currentColor 40%, #ffffff), color-mix(in srgb, currentColor 78%, #ffffff));
-    --battlepass-card-edge: color-mix(in srgb, currentColor 80%, #ffffff);
+    --battlepass-card-fill: linear-gradient(180deg, color-mix(in srgb, currentColor 45%, #ffffff), currentColor 72%);
+    --battlepass-card-edge: color-mix(in srgb, currentColor 90%, #1b2030);
     --battlepass-card-band: rgba(255, 255, 255, 0.62);
-    --battlepass-card-text: color-mix(in srgb, currentColor 28%, #1b2030);
+    --battlepass-card-text: color-mix(in srgb, currentColor 12%, #1b2030);
     --battlepass-glow: #ffffff;
-    --battlepass-dim: #b9c3d1;
+    --battlepass-dim: #dde3ec;
+    --battlepass-dim-share: 70%;
     --battlepass-ready: #ffffff;
     --battlepass-ready-ring: 0 0 0 1px color-mix(in srgb, currentColor 70%, #ffffff), 0 0 0 3px color-mix(in srgb, currentColor 40%, transparent), 0 2px 6px rgba(16, 22, 40, 0.16);
 
     --battlepass-art: 0;
-    --battlepass-plate-fill: linear-gradient(180deg, color-mix(in srgb, currentColor 40%, #ffffff), color-mix(in srgb, currentColor 78%, #ffffff));
-    --battlepass-plate-edge: color-mix(in srgb, currentColor 80%, #ffffff);
+    --battlepass-plate-fill: linear-gradient(180deg, color-mix(in srgb, currentColor 52%, #ffffff), color-mix(in srgb, currentColor 90%, #ffffff));
+    --battlepass-plate-edge: color-mix(in srgb, currentColor 90%, #1b2030);
 
     --battlepass-bar-fill: linear-gradient(180deg, color-mix(in srgb, var(--battlepass-progress) 70%, #ffffff), var(--battlepass-progress));
     --battlepass-bar-groove: rgba(28, 34, 52, 0.07);

@@ -1,8 +1,8 @@
 /*
- * The battle pass in cyberpunk: a near black stage with a thin grid, dark cards with a neon edge (amber for gold, cyan for
- * free), square corners, angled labels, mono capitals with a small glow and a line that glows cyan. The values are listed
- * in docs/plugins/interface-parts.md of Volt. In the values of cards, labels and the emblem, currentColor is the colour of
- * the track.
+ * The battle pass in cyberpunk: a near black stage with a thin grid, near black cards with a neon edge (amber for gold, cyan
+ * for free), square corners, angled labels, mono capitals and a line that glows cyan. Only the big amounts glow. The values
+ * are listed in docs/plugins/interface-parts.md of Volt. In the values of cards, labels and the emblem, currentColor is the
+ * colour of the track.
  */
 :root {
     --battlepass-gold: #ffb020;
@@ -21,24 +21,30 @@
     --battlepass-focus: #3ef3ff;
     --battlepass-font: var(--cp-mono, ui-monospace, monospace);
     --battlepass-text-case: uppercase;
-    --battlepass-outline: 0 0 6px color-mix(in srgb, currentColor 55%, transparent);
+    --battlepass-outline: none;
+    --battlepass-amount-outline: 0 0 6px color-mix(in srgb, currentColor 55%, transparent);
     --battlepass-radius: 0px;
     --battlepass-round: 0px;
     --battlepass-shadow: none;
 
-    --battlepass-card-fill: linear-gradient(180deg, color-mix(in srgb, currentColor 14%, #07070f), color-mix(in srgb, currentColor 4%, #07070f));
+    --battlepass-card-fill: linear-gradient(180deg, color-mix(in srgb, currentColor 5%, #07070f), #07070f);
     --battlepass-card-edge: currentColor;
-    --battlepass-card-band: color-mix(in srgb, currentColor 12%, #04040a);
+    --battlepass-card-band: color-mix(in srgb, currentColor 6%, #04040a);
     --battlepass-card-text: color-mix(in srgb, currentColor 30%, #ffffff);
-    --battlepass-glow: color-mix(in srgb, currentColor 30%, transparent);
+    --battlepass-glow: transparent;
+    --battlepass-claimed-opacity: 0.7;
+    /* The light see-through rim of some pictures (the diamond) turns grey on a dark fill. This drops the see-through pixels
+       and keeps every colour of the picture. */
+    --battlepass-picture-filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='a' color-interpolation-filters='sRGB'%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='0 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3C/svg%3E#a");
     --battlepass-dim: #07070f;
     --battlepass-ready: color-mix(in srgb, currentColor 45%, #ffffff);
     --battlepass-ready-ring: 0 0 0 1px #07070f, 0 0 10px color-mix(in srgb, currentColor 60%, transparent);
 
     --battlepass-art: 0;
-    --battlepass-plate-fill: color-mix(in srgb, currentColor 14%, #07070f);
+    --battlepass-plate-fill: color-mix(in srgb, currentColor 6%, #07070f);
     --battlepass-plate-edge: currentColor;
     --battlepass-plate-cut: 10px;
+    --battlepass-halo: 0;
 
     --battlepass-bar-fill: #3ef3ff;
     --battlepass-bar-groove: #04040a;
@@ -47,4 +53,51 @@
     --battlepass-chip: #0c0f1d;
     --battlepass-sign-fill: #07070f;
     --battlepass-sign-edge: color-mix(in srgb, currentColor 40%, #ffffff);
+}
+
+/* The claim button of a card shows its live text in mono capitals, like the other footers, with an edge in the track colour. */
+@layer volt-theme-force {
+    .battlepass-card__footer .air-skin-button__caption {
+        inset: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: auto !important;
+        height: auto !important;
+        translate: none !important;
+    }
+
+    .battlepass-card__footer .air-skin-button__caption > canvas {
+        display: none !important;
+    }
+
+    .battlepass-card__footer .air-skin-button__caption > span {
+        position: static !important;
+        width: auto !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        clip: auto !important;
+        clip-path: none !important;
+        font: 700 11px/12px var(--cp-mono, ui-monospace, monospace) !important;
+        text-transform: uppercase !important;
+        white-space: nowrap !important;
+    }
+
+    .battlepass-card[data-track='Gold'] .battlepass-card__footer .air-skin-button__caption > span {
+        color: #ffe7bc !important;
+    }
+
+    .battlepass-card[data-track='Free'] .battlepass-card__footer .air-skin-button__caption > span {
+        color: #c5fbff !important;
+    }
+}
+
+.battlepass-card[data-track='Gold'] .battlepass-card__footer .air-skin-button::before {
+    border-color: rgba(255, 176, 32, 0.6);
+}
+
+.battlepass-card[data-track='Free'] .battlepass-card__footer .air-skin-button::before {
+    border-color: rgba(62, 243, 255, 0.6);
 }
