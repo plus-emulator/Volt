@@ -4058,3 +4058,180 @@ html[data-volt-touch='on'] .messenger-window .messenger-btn.send::after,
 html[data-volt-touch='on'] .messenger-window .messenger-btn.close-btn::before {
     display: none;
 }
+
+/* ------------------------------------------------------------------ */
+/* Touch layouts: reward track                                         */
+/* ------------------------------------------------------------------ */
+
+/* The touch reward track draws its panels, tabs, bars and buttons as light pictures of its own. They are the panels of
+   the desktop reward track here: dark cards, the free band a faint cyan, the premium band a faint magenta. */
+html[data-volt-touch='on'] .volt-reward-track .volt-rt-touch {
+    color: var(--lg-text);
+}
+
+html[data-volt-touch='on'] .volt-reward-track :is(.volt-rt-touch-header, .volt-rt-touch-strip-panel, .volt-rt-touch-tip, .volt-rt-touch-tasks-pane, .volt-rt-touch-detail-pane, .volt-rt-touch-task, .volt-rt-touch-task-reward, .volt-rt-touch-level, .volt-rt-touch-points-pill, .volt-rt-touch-hint)::before {
+    border: 0;
+    border-image: none;
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+html[data-volt-touch='on'] .volt-reward-track :is(.volt-rt-touch-task, .volt-rt-touch-level, .volt-rt-touch-task-reward, .volt-rt-touch-points-pill)::before {
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+html[data-volt-touch='on'] .volt-reward-track .volt-rt-touch-tip[data-upgrade='true']::before {
+    background: rgba(255, 62, 165, 0.08);
+    box-shadow: inset 0 0 0 1px rgba(255, 62, 165, 0.45);
+}
+
+html[data-volt-touch='on'] .volt-reward-track :is(.volt-rt-touch-task[data-selected='true'], .volt-rt-touch-level[data-active='true'])::before {
+    background: var(--lg-select-soft);
+    box-shadow: inset 0 0 0 2px var(--cp-magenta);
+}
+
+html[data-volt-touch='on'] .volt-reward-track :is(.volt-rt-touch-desc, .volt-rt-touch-collected-pill, .volt-rt-touch-task-desc, .volt-rt-touch-detail-desc) {
+    color: var(--lg-text-soft);
+}
+
+html[data-volt-touch='on'] .volt-reward-track :is(.volt-rt-touch-tasks-sub, .volt-rt-touch-task-chevron, .volt-rt-touch-level-count) {
+    color: var(--lg-text-muted);
+}
+
+html[data-volt-touch='on'] .volt-reward-track :is(.volt-rt-touch-levels-head, .volt-rt-touch-hint-label) {
+    color: var(--cp-cyan);
+    text-shadow: none;
+}
+
+html[data-volt-touch='on'] .volt-reward-track .volt-rt-touch-levels-head {
+    border-top-color: var(--lg-hairline);
+}
+
+/* The bars: a sunken track with the cyan fill of the desktop bars. */
+html[data-volt-touch='on'] .volt-reward-track :is(.volt-rt-touch-main-bar, .volt-rt-touch-axis-bar, .volt-rt-touch-mini-bar)::before {
+    border: 0;
+    border-image: none;
+    background: var(--lg-card-sunken);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+html[data-volt-touch='on'] .volt-reward-track :is(.volt-rt-touch-main-bar-fill, .volt-rt-touch-axis-fill) {
+    border-image: none;
+    background: #1fb4c0;
+}
+
+html[data-volt-touch='on'] .volt-reward-track .volt-rt-touch-mini-bar-fill::before {
+    border: 0;
+    border-image: none;
+    background: #1fb4c0;
+}
+
+html[data-volt-touch='on'] .volt-reward-track .volt-rt-touch-mini-bar-fill[data-complete='true']::before {
+    background: var(--cp-cyan);
+}
+
+/* The rewards strip: the night sky of the desktop track and its two bands. */
+html[data-volt-touch='on'] .volt-reward-track .volt-rt-touch-strip-sky {
+    background: linear-gradient(#0c1a33, #07070f);
+    opacity: 1;
+}
+
+html[data-volt-touch='on'] .volt-reward-track .volt-rt-touch-tier-col {
+    background: var(--cp-void);
+}
+
+html[data-volt-touch='on'] .volt-reward-track :is(.volt-rt-touch-tier-head, .volt-rt-touch-milestone-slot)[data-tier='free'] {
+    background: rgba(62, 243, 255, 0.05);
+}
+
+html[data-volt-touch='on'] .volt-reward-track :is(.volt-rt-touch-tier-head, .volt-rt-touch-milestone-slot)[data-tier='premium'] {
+    background: rgba(255, 62, 165, 0.08);
+}
+
+html[data-volt-touch='on'] .volt-reward-track :is(.volt-rt-touch-tier-spacer, .volt-rt-touch-milestone-axis) {
+    background: transparent;
+    opacity: 1;
+}
+
+html[data-volt-touch='on'] .volt-reward-track .volt-rt-touch-prize-plate::before {
+    border: 0;
+    border-image: none;
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+html[data-volt-touch='on'] .volt-reward-track .volt-rt-touch-prize[data-tier='premium'] .volt-rt-touch-prize-plate::before {
+    box-shadow: inset 0 0 0 1px rgba(255, 62, 165, 0.55);
+}
+
+/* The tabs and the task filters are text tabs: mono capitals, the chosen one cyan with an underline. */
+html[data-volt-touch='on'] .volt-reward-track :is(.volt-rt-touch-tabs, .volt-rt-touch-filters) {
+    box-shadow: inset 0 -1px 0 var(--lg-hairline);
+}
+
+html[data-volt-touch='on'] .volt-reward-track :is(.volt-rt-touch-tab, .volt-rt-touch-filter) {
+    color: var(--lg-text-muted);
+    font-family: var(--cp-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+html[data-volt-touch='on'] .volt-reward-track :is(.volt-rt-touch-tab, .volt-rt-touch-filter) span:not(.volt-rt-touch-tab-badge) {
+    color: inherit;
+}
+
+html[data-volt-touch='on'] .volt-reward-track :is(.volt-rt-touch-tab, .volt-rt-touch-filter)::before {
+    border: 0;
+    border-image: none;
+}
+
+html[data-volt-touch='on'] .volt-reward-track :is(.volt-rt-touch-tab, .volt-rt-touch-filter)[data-active='true'] {
+    color: var(--cp-cyan);
+    text-shadow: var(--cp-cyan-glow);
+}
+
+html[data-volt-touch='on'] .volt-reward-track :is(.volt-rt-touch-tab, .volt-rt-touch-filter)[data-active='true']::before {
+    box-shadow: inset 0 -2px 0 var(--cp-cyan);
+}
+
+/* Back and the other plain buttons are plain buttons of the theme; Claim is the lime main action. */
+html[data-volt-touch='on'] .volt-reward-track :is(.volt-rt-touch-action-btn, .volt-rt-touch-back-btn, .volt-rt-touch-admin-btn) {
+    color: var(--lg-text);
+}
+
+html[data-volt-touch='on'] .volt-reward-track :is(.volt-rt-touch-action-btn, .volt-rt-touch-back-btn, .volt-rt-touch-admin-btn)::before {
+    border: 0;
+    border-image: none;
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+html[data-volt-touch='on'] .volt-reward-track :is(.volt-rt-touch-action-btn, .volt-rt-touch-back-btn, .volt-rt-touch-admin-btn):active::before {
+    background: var(--lg-card-sunken);
+}
+
+html[data-volt-touch='on'] .volt-reward-track .volt-rt-touch-action-btn.is-claim {
+    color: var(--cp-void);
+}
+
+html[data-volt-touch='on'] .volt-reward-track .volt-rt-touch-action-btn.is-claim::before {
+    background: var(--cp-lime);
+    box-shadow: 0 0 8px rgba(183, 255, 62, 0.3);
+}
+
+html[data-volt-touch='on'] .volt-reward-track img.volt-rt-touch-axis-icon[src*='not-available'] {
+    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='7.5' fill='%2307070f' stroke='%233ef3ff' stroke-opacity='.6'/%3E%3C/svg%3E");
+}
+
+/* On touch the texts and pictures of the unlock premium window are static, so the panels drawn behind them covered
+   them. The panels go below their content. */
+html[data-volt-touch='on'] .volt-reward-track-premium :is(.volt-reward-track-premium-panel, .volt-reward-track-premium-frame, .volt-reward-track-premium-benefit, .volt-reward-track-premium-cost) {
+    isolation: isolate;
+}
+
+html[data-volt-touch='on'] .volt-reward-track-premium :is(.volt-reward-track-premium-panel, .volt-reward-track-premium-frame, .volt-reward-track-premium-benefit, .volt-reward-track-premium-cost)::before {
+    z-index: -1;
+}
