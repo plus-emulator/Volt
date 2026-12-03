@@ -133,25 +133,19 @@ html:not([lang]) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Window frame: a near-black panel with a thin magenta edge and glow  */
-/* ------------------------------------------------------------------ */
-
-@layer volt-theme-force {
-    [data-volt-part='window'] {
-        background: var(--lg-window-fill) !important;
-    }
-}
-
-/* ------------------------------------------------------------------ */
-/* Header: a cyan mono title in capitals, a square magenta close box   */
+/* Window header: a cyan mono title in capitals                        */
 /* ------------------------------------------------------------------ */
 
 @layer volt-theme-force {
     [data-volt-part='window-title'] {
         font-family: var(--cp-mono) !important;
         font-size: 12px !important;
+        font-weight: 700 !important;
         letter-spacing: 0.16em !important;
         word-spacing: 0 !important;
+        color: var(--cp-cyan) !important;
+        text-transform: uppercase !important;
+        text-shadow: var(--cp-cyan-glow) !important;
     }
 
     [data-volt-part='window-close']::before,
@@ -159,15 +153,6 @@ html:not([lang]) {
         width: 11px !important;
         height: 1.5px !important;
         border-radius: 0 !important;
-    }
-}
-
-@layer volt-theme-force {
-    [data-volt-part='window-title'] {
-        color: var(--cp-cyan) !important;
-        font-weight: 700 !important;
-        text-transform: uppercase !important;
-        text-shadow: var(--cp-cyan-glow) !important;
     }
 }
 
