@@ -1075,6 +1075,17 @@ html[data-volt-touch='on'] :is(
     box-shadow: 0 0 0 1px rgba(62, 243, 255, 0.7), var(--lg-shadow-bar);
 }
 
+/* The placement hint lies over the room chip and the purse, so it is solid and has the same outer ring; nothing of
+   the bars below shows through or beside it. */
+html[data-volt-touch='on'] .volt-touch-placement__hint {
+    background: var(--cp-void);
+    box-shadow: 0 0 0 1px rgba(62, 243, 255, 0.7), var(--lg-shadow-bar);
+}
+
+html[data-volt-touch='on']:has(.volt-touch-placement__hint) :is(.volt-room-chip, .volt-purse-compact) {
+    box-shadow: none;
+}
+
 /* The white people icon of the room chip is drawn in the muted text colour, like the count beside it. */
 html[data-volt-touch='on'] .volt-room-chip__users {
     filter: var(--cp-picture-muted);
