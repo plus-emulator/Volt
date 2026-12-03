@@ -3174,7 +3174,7 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
         outline: 0 !important;
     }
 
-    .volt-catalog-window :is(.volt-catalog-search-shell, .volt-cfp-voucher-input):focus-within {
+    .volt-catalog-window :is(.volt-catalog-search-shell, .volt-cfp-voucher-input):has(input:focus) {
         box-shadow: var(--lg-field-focus) !important;
     }
 
@@ -3830,11 +3830,18 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
     overflow-clip-margin: 3px;
 }
 
+/* The pencil and the cross sit in the middle of their round button, so its focus ring is even around them. */
+html:not([data-volt-touch='on']) .volt-catalog-window .volt-catalog-search-pen {
+    background-position: center;
+}
+
 /* Keyboard focus. The pencil button is round. Rows, tiles and the buttons of the bottom row touch the edge of a box
    that cuts what lies outside it, so their ring lies inside them. */
 @layer volt-theme-force {
+    /* The ring of the pencil lies inside the end of the field, which shows no ring of its own then. */
     .volt-catalog-window .volt-catalog-search-pen:focus-visible {
         border-radius: var(--lg-radius-full) !important;
+        outline-offset: -2px !important;
     }
 
     .volt-catalog-window :is(.volt-catalog-navigation-item, .layout-grid-item, .volt-catalog-standard-button):focus-visible {
@@ -3927,7 +3934,7 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
         background: var(--lg-card-soft) !important;
     }
 
-    .volt-inventory-window .volt-inventory-filter-search:focus-within::before {
+    .volt-inventory-window .volt-inventory-filter-search:has(input:focus)::before {
         border-color: var(--lg-select-edge) !important;
     }
 
@@ -3953,7 +3960,7 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
     }
 
     .volt-inventory-window .volt-inventory-filter-clear:focus-visible {
-        outline-offset: 0 !important;
+        outline-offset: -2px !important;
     }
 }
 
@@ -4018,7 +4025,7 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
     height: 21px;
 }
 
-.volt-inventory-window .volt-inventory-filter-search:focus-within::before {
+.volt-inventory-window .volt-inventory-filter-search:has(input:focus)::before {
     border-color: var(--lg-select-edge);
     box-shadow: var(--lg-field-ring);
 }
