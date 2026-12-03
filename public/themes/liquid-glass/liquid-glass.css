@@ -10395,6 +10395,18 @@ html:not([data-volt-touch='on']) .volt-wired--official .volt-wired__shell-close 
         box-shadow: none !important;
         outline: 0 !important;
     }
+
+    /* The text starts on the line of the select captions above, clear of the round end of the pill, and sits at the
+       height of those captions. */
+    .volt-collectibles-search :is(input.volt-collectibles-search-input, .volt-collectibles-search-placeholder) {
+        padding-left: 6px !important;
+        translate: 0 -1px;
+    }
+
+    /* Typed text is drawn 1 px lower than the hint. */
+    .volt-collectibles-search input.volt-collectibles-search-input {
+        translate: 0 -2px;
+    }
 }
 
 .volt-collectibles-nav-title:not(.is-active) {
