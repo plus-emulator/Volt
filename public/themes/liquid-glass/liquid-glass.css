@@ -86,8 +86,11 @@
     --lg-text-picture: brightness(0.15);
     --lg-picture-blend: multiply;
     --lg-picture-flip: invert(0);
-    /* The cross of close buttons. */
+    /* Close buttons: their fill and their cross. */
     --lg-close-mark: #ffffff;
+    --lg-close: var(--lg-danger);
+    --lg-close-hover: var(--lg-danger-hover);
+    --lg-close-pressed: var(--lg-danger-pressed);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -251,16 +254,16 @@
         width: 20px !important;
         height: 20px !important;
         border-radius: var(--lg-radius-full) !important;
-        background: var(--lg-danger) !important;
+        background: var(--lg-close) !important;
         box-shadow: inset 0 0 0 1px rgba(120, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
     }
 
     [data-volt-part='window-close']:hover {
-        background: var(--lg-danger-hover) !important;
+        background: var(--lg-close-hover) !important;
     }
 
     [data-volt-part='window-close']:active {
-        background: var(--lg-danger-pressed) !important;
+        background: var(--lg-close-pressed) !important;
         scale: 0.9 !important;
     }
 
@@ -1434,12 +1437,12 @@ input[type='radio']:active {
     width: 18px;
     height: 18px;
     border-radius: var(--lg-radius-full);
-    background: var(--lg-danger) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 1.5l7 7M8.5 1.5l-7 7' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / 8px 8px no-repeat;
+    background: var(--lg-close) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 1.5l7 7M8.5 1.5l-7 7' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / 8px 8px no-repeat;
     box-shadow: inset 0 0 0 1px rgba(120, 0, 0, 0.18);
 }
 
 .volt-native-motd .friends-dialog-close:hover {
-    background-color: var(--lg-danger-hover);
+    background-color: var(--lg-close-hover);
 }
 
 .volt-native-motd .volt-native-motd-border {
@@ -4482,11 +4485,11 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
     }
 
     .native0-close:hover {
-        background: var(--lg-danger-hover) !important;
+        background: var(--lg-close-hover) !important;
     }
 
     .native0-close:active {
-        background: var(--lg-danger-pressed) !important;
+        background: var(--lg-close-pressed) !important;
     }
 
     /* The title and the close button have the size and the place they have in the other windows. */
@@ -4617,7 +4620,7 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
 
 .native0-close {
     border-radius: var(--lg-radius-full);
-    background: var(--lg-danger);
+    background: var(--lg-close);
 }
 
 .native0-close::before,
@@ -4679,7 +4682,7 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
 
 .native3-close {
     border-radius: var(--lg-radius-full);
-    background: var(--lg-danger);
+    background: var(--lg-close);
 }
 
 /* Some of these windows give the close button a 19 px width; it is a 20 px circle 9 px from the right edge. */
@@ -4693,11 +4696,11 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
 }
 
 .native3-close:hover {
-    background: var(--lg-danger-hover);
+    background: var(--lg-close-hover);
 }
 
 .native3-close:active {
-    background: var(--lg-danger-pressed);
+    background: var(--lg-close-pressed);
 }
 
 .native3-close::before,
@@ -6001,12 +6004,12 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
 @layer volt-theme-force {
     .volt-infostand .volt-infostand__close:hover,
     .volt-furni-infostand__close:hover {
-        background: var(--lg-danger-hover) !important;
+        background: var(--lg-close-hover) !important;
     }
 
     .volt-infostand .volt-infostand__close:active,
     .volt-furni-infostand__close:active {
-        background: var(--lg-danger-pressed) !important;
+        background: var(--lg-close-pressed) !important;
     }
 
     .volt-furni-infostand__shop:hover {
@@ -6084,7 +6087,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     width: 20px;
     height: 20px;
     border-radius: var(--lg-radius-full);
-    background: var(--lg-danger);
+    background: var(--lg-close);
     transition: scale var(--lg-motion) var(--lg-ease);
 }
 
@@ -7349,11 +7352,11 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 
 @layer volt-theme-force {
     .volt-camera-capture__close:hover {
-        background: var(--lg-danger-hover) !important;
+        background: var(--lg-close-hover) !important;
     }
 
     .volt-camera-capture__close:active {
-        background: var(--lg-danger-pressed) !important;
+        background: var(--lg-close-pressed) !important;
     }
 
     .volt-camera-capture__help:hover {
@@ -7406,7 +7409,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     width: 20px;
     height: 20px;
     border-radius: var(--lg-radius-full);
-    background: var(--lg-danger);
+    background: var(--lg-close);
 }
 
 .volt-camera-capture__close::before,
@@ -7903,7 +7906,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 
 .volt-wired--official .volt-wired__shell-close {
     border-radius: var(--lg-radius-full);
-    background: var(--lg-danger);
+    background: var(--lg-close);
     box-shadow: inset 0 0 0 1px rgba(120, 0, 0, 0.18);
 }
 
@@ -7925,11 +7928,11 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 }
 
 .volt-wired--official .volt-wired__shell-close:hover {
-    background: var(--lg-danger-hover);
+    background: var(--lg-close-hover);
 }
 
 .volt-wired--official .volt-wired__shell-close:active {
-    background: var(--lg-danger-pressed);
+    background: var(--lg-close-pressed);
 }
 
 .volt-wired--official .volt-wired__shell-menu-toggle {
@@ -8211,15 +8214,15 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
         width: 20px !important;
         height: 20px !important;
         border-radius: var(--lg-radius-full) !important;
-        background: var(--lg-danger) !important;
+        background: var(--lg-close) !important;
     }
 
     .volt-dimmer__close:hover {
-        background: var(--lg-danger-hover) !important;
+        background: var(--lg-close-hover) !important;
     }
 
     .volt-dimmer__close:active {
-        background: var(--lg-danger-pressed) !important;
+        background: var(--lg-close-pressed) !important;
     }
 
     :is(.volt-dimmer__button, .volt-toner__button) {
@@ -9503,15 +9506,15 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     .volt-photo-viewer :is(.volt-photo-viewer__button, .volt-photo-viewer__close) {
         border: 0 !important;
         border-image: none !important;
-        background: var(--lg-danger) !important;
+        background: var(--lg-close) !important;
     }
 
     .volt-photo-viewer :is(.volt-photo-viewer__button, .volt-photo-viewer__close):hover {
-        background: var(--lg-danger-hover) !important;
+        background: var(--lg-close-hover) !important;
     }
 
     .volt-photo-viewer :is(.volt-photo-viewer__button, .volt-photo-viewer__close):active {
-        background: var(--lg-danger-pressed) !important;
+        background: var(--lg-close-pressed) !important;
         scale: 0.9;
     }
 }
@@ -10912,7 +10915,7 @@ html[data-volt-touch='on'] .volt-friends-touch .vft-close::before {
     width: 28px;
     height: 28px;
     border-radius: var(--lg-radius-full);
-    background: var(--lg-danger) var(--lg-close-cross) center / 28px 28px no-repeat;
+    background: var(--lg-close) var(--lg-close-cross) center / 28px 28px no-repeat;
     box-shadow: inset 0 0 0 1px rgba(120, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     transition: scale var(--lg-motion) var(--lg-ease);
 }
@@ -10922,7 +10925,7 @@ html[data-volt-touch='on'] .volt-friends-touch .vft-close:active {
 }
 
 html[data-volt-touch='on'] .volt-friends-touch .vft-close:active::before {
-    background-color: var(--lg-danger-pressed);
+    background-color: var(--lg-close-pressed);
     scale: 0.9;
 }
 
@@ -11071,13 +11074,13 @@ html[data-volt-touch='on'] .volt-touch-infosheet__close::before {
     position: absolute;
     inset: 7px 8px 9px;
     border-radius: var(--lg-radius-full);
-    background: var(--lg-danger) var(--lg-close-cross) center / 28px 28px no-repeat;
+    background: var(--lg-close) var(--lg-close-cross) center / 28px 28px no-repeat;
     box-shadow: inset 0 0 0 1px rgba(120, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     transition: scale var(--lg-motion) var(--lg-ease);
 }
 
 html[data-volt-touch='on'] .volt-touch-infosheet__close:active::before {
-    background-color: var(--lg-danger-pressed);
+    background-color: var(--lg-close-pressed);
     scale: 0.9;
 }
 
