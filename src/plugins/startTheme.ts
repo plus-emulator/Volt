@@ -10,7 +10,7 @@ import { afterNextFrame, fetchJson, folderFileUrl, isSafeMode, isValidThemeId, L
 import { hotelReady } from './pluginParts';
 import { addThemeProblem, clearThemeStatus, setThemeStatus, usePluginStatus } from './pluginStatus';
 import { publicParts } from './publicParts';
-import { offerThemes, pickTheme, readThemeChoices, setThemeSwitcher, STANDARD_THEME, storeThemeChoice, takeStoredChoice, useThemeChoice } from './themeChoice';
+import { offeredLooks, offerThemes, pickTheme, readStandardOffered, readThemeChoices, setThemeSwitcher, STANDARD_THEME, storeThemeChoice, takeStoredChoice, useThemeChoice } from './themeChoice';
 import { isThemeImageName, markThemeLook, setThemeImage, THEME_IMAGES, ThemeImageName } from './themeImages';
 
 interface ThemeManifest {
@@ -359,20 +359,24 @@ const switchTheme = async (choice: string, deployBaseUrl: string) => {
 };
 
 /**
- * Applies the theme of this player: the theme of development mode, else the pick of the player when the hotel offers it, else `theme.active`.
+ * Applies the theme of this player: the theme of development mode, else the pick of the player when the hotel offers it, else `theme.active`,
+ * else the first of `theme.choices` when the hotel does not offer the standard look.
  * Errors and a slow theme never stop Volt: it then draws its own interface.
  */
 export const startTheme = async (deployBaseUrl: string) => {
     try {
         const configuredId = readThemeId();
         const choices = readThemeChoices();
-        const stored = takeStoredChoice(choices);
+        const standardOffered = readStandardOffered();
+        const offered = offeredLooks(choices, configuredId, standardOffered);
+        const stored = takeStoredChoice(offered);
+        const hotelId = configuredId ?? (standardOffered ? null : (choices[0] ?? null));
         const devTarget = getDevTarget();
         const dev = devTarget && (await devTarget.then((target) => (target?.kind === 'theme' ? target : null)));
-        const themeId = dev?.id ?? (stored ? (stored === STANDARD_THEME ? null : stored) : configuredId);
+        const themeId = dev?.id ?? (stored ? (stored === STANDARD_THEME ? null : stored) : hotelId);
         const source: ThemeSource = dev ? 'development' : stored ? 'player' : 'hotel';
 
-        offerThemes(choices, configuredId, stored ?? configuredId ?? STANDARD_THEME, deployBaseUrl);
+        offerThemes(offered, stored ?? hotelId ?? STANDARD_THEME, deployBaseUrl);
         setThemeSwitcher((choice) => void switchTheme(choice, deployBaseUrl));
 
         if (!themeId) return;

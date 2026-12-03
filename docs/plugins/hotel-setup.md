@@ -28,7 +28,8 @@ These keys are top-level keys of `ui-config.json`, next to the other settings of
 | Key | Value | Standard |
 |---|---|---|
 | `plugins.enabled` | The ids of the plugins that run. To switch a plugin off, remove its id. | `[]`: no plugins |
-| `theme.active` | The theme of a player who did not pick one. Empty means the standard look of Volt. | `""` |
+| `theme.active` | The theme of a player who did not pick one. Empty means the standard look of Volt, or the first theme of `theme.choices` when `theme.standard` is `false`. | `""` |
+| `theme.standard` | `false` takes the standard look out of the settings, so players pick only from the themes. Volt still shows the standard look when a theme fails and in safe mode. | `true` |
 | `theme.choices` | The ids of the themes a player can pick in the settings. Empty means no choice: the settings have no theme option, and every player gets `theme.active`. | `[]` |
 | `plugins.dev` | The address of a development server on the computer of the author. Only for a test hotel. See [Development mode](development-mode.md). | not set |
 
@@ -36,7 +37,7 @@ A hotel that sets none of these keys starts with no plugins and the standard loo
 
 ## The theme of a player
 
-- The settings window of Volt has the option "Theme" when `theme.choices` is not empty. It lists "Standard" and each theme with the name from its `theme.json`.
+- The settings window of Volt has the option "Theme" when `theme.choices` is not empty. It lists "Standard" (unless `theme.standard` is `false`) and each theme with the name from its `theme.json`. With only one look to pick, the settings have no theme option.
 - A pick applies at once. Volt keeps it in the browser, per device, so it knows the theme before the login. A player on a new device starts with `theme.active`.
 - Only the themes of `theme.choices` and `theme.active` can run. When you remove a theme from `theme.choices`, the players who picked it get `theme.active` again.
 - A theme that fails is taken back on that device. The player sees the standard look and a notice in the settings, and can pick another theme.

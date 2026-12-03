@@ -56,13 +56,25 @@ export const storeThemeChoice = (id: string) => {
     } catch {}
 };
 
+/** `theme.standard` in ui-config.json: false when players may not pick the standard look. Volt still falls back to it when a theme fails. */
+export const readStandardOffered = () => GetConfiguration().getValue<unknown>('theme.standard', true) !== false;
+
+/** The looks a player may pick: the standard look when offered, each theme of `theme.choices`, and the default theme of the hotel. Empty when `theme.choices` is empty. */
+export const offeredLooks = (choices: readonly string[], hotelDefault: string | null, standardOffered: boolean) => {
+    if (!choices.length) return [];
+
+    const ids = hotelDefault && !choices.includes(hotelDefault) ? [...choices, hotelDefault] : [...choices];
+
+    return standardOffered ? [STANDARD_THEME, ...ids] : ids;
+};
+
 /** The stored pick when the hotel still offers it. A pick that the hotel no longer offers is dropped. */
-export const takeStoredChoice = (choices: readonly string[]) => {
+export const takeStoredChoice = (offered: readonly string[]) => {
     const stored = readStorage();
 
     if (stored === null) return null;
 
-    if (choices.length && (stored === STANDARD_THEME || choices.includes(stored))) return stored;
+    if (offered.includes(stored)) return stored;
 
     try {
         localStorage.removeItem(CHOICE_KEY);
@@ -73,14 +85,13 @@ export const takeStoredChoice = (choices: readonly string[]) => {
     return null;
 };
 
-/** Shows the option list: the standard look, each theme of `theme.choices`, and the default theme of the hotel. The names come from theme.json. */
-export const offerThemes = (choices: readonly string[], hotelDefault: string | null, current: string, deployBaseUrl: string) => {
-    if (!choices.length) return;
+/** Shows the option list of the offered looks. With one look or none there is nothing to pick, so the settings have no theme option. The names come from theme.json. */
+export const offerThemes = (offered: readonly string[], current: string, deployBaseUrl: string) => {
+    if (offered.length < 2) return;
 
-    const ids = hotelDefault && !choices.includes(hotelDefault) ? [...choices, hotelDefault] : [...choices];
-    useThemeChoice.setState({ options: [{ id: STANDARD_THEME, name: 'Standard' }, ...ids.map((id) => ({ id, name: id }))], current });
+    useThemeChoice.setState({ options: offered.map((id) => ({ id, name: id === STANDARD_THEME ? 'Standard' : id })), current });
 
-    for (const id of ids)
+    for (const id of offered.filter((id) => id !== STANDARD_THEME))
         fetchJson(new URL(`themes/${id}/theme.json`, deployBaseUrl).href, AbortSignal.timeout(LOAD_TIME_LIMIT_MS))
             .then((manifest) => {
                 if (typeof manifest?.name !== 'string' || !manifest.name) return;
