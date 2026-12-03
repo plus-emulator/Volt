@@ -1498,3 +1498,25 @@ input[type='radio']:checked,
         box-shadow: inset 0 0 0 1px rgba(255, 82, 102, 0.55);
     }
 }
+
+/* ------------------------------------------------------------------ */
+/* Chat style menu                                                     */
+/* ------------------------------------------------------------------ */
+
+/* The chosen bubble style and the chosen text size are chosen tiles: the magenta ring on the cyan tint. The keyboard
+   focus ring stays cyan and lies outside the magenta ring. */
+.swf-chat-style-option.is-active,
+.swf-chat-style-option.is-active:hover,
+.swf-chat-font-option.is-active,
+.swf-chat-font-option.is-active:hover {
+    background: var(--lg-select-soft);
+}
+
+.swf-chat-style-option.is-active::after {
+    box-shadow: inset 0 0 0 2px var(--cp-magenta);
+}
+
+.swf-chat-font-option.is-active {
+    box-shadow: inset 0 0 0 1px var(--cp-magenta);
+    color: var(--lg-text);
+}
