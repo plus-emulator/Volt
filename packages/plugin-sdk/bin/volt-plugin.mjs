@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 // The command of the SDK for authors of Volt plugins and themes.
 //   volt-plugin create plugin <id> [--dir <folder>] [--sdk <npm spec or path to the packed SDK>]
-//   volt-plugin create theme <id> [--dir <folder>] [--sdk <npm spec or path to the packed SDK>]
+//   volt-plugin create theme <id> [--level 1|2|3|4] [--dir <folder>] [--sdk <npm spec or path to the packed SDK>]
+//   volt-plugin check [--no-write] [--strict]
+//   volt-plugin smoke
+//   volt-plugin skills install [--dir <folder>]
 //   volt-plugin dev [--port <port>]
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -10,11 +13,17 @@ import { extname, join, normalize, resolve, sep } from 'node:path';
 const sdkRoot = resolve(import.meta.dirname, '..');
 const sdkPackage = JSON.parse(readFileSync(join(sdkRoot, 'package.json'), 'utf8'));
 const readJson = file => JSON.parse(readFileSync(file, 'utf8'));
-
-const ID_PATTERN = /^[a-z][a-z0-9]{2,23}$/;
-const THEME_ID_PATTERN = /^(?=.{3,24}$)[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
-const RESERVED_IDS = [ 'core', 'volt' ];
+const ids = readJson(join(sdkRoot, 'contract/ids.json'));
 const DEV_PORT = 5590;
+const USAGE = [
+    'use one of:',
+    '  volt-plugin create plugin <id>',
+    '  volt-plugin create theme <id> [--level 1|2|3|4]   1 values, 2 images, 3 CSS (the default), 4 code',
+    '  volt-plugin check [--no-write] [--strict]',
+    '  volt-plugin smoke',
+    '  volt-plugin skills install [--dir <folder>]',
+    '  volt-plugin dev [--port <port>]'
+].join('\n');
 
 const fail = message =>
 {
@@ -30,6 +39,15 @@ const option = (args, name, fallback) =>
     if(!args[index + 1]) fail(`${ name } needs a value`);
 
     return args.splice(index, 2)[1];
+};
+
+const flag = (args, name) =>
+{
+    const index = args.indexOf(name);
+
+    if(index !== -1) args.splice(index, 1);
+
+    return index !== -1;
 };
 
 const replaceInFiles = (folder, values) =>
@@ -49,54 +67,111 @@ const replaceInFiles = (folder, values) =>
     }
 };
 
-/** Every name of the contract with its standard value: the values, the images that have a standard file, and the part names. */
-const writeThemeContract = (folder, id, name) =>
+const writeJson = (file, value) => writeFileSync(file, `${ JSON.stringify(value, null, 4) }\n`);
+
+// A new theme of level 1 starts with the values that change most of the look. The contract page lists the others.
+const FIRST_VALUE_GROUPS = [ 'Shared colours', 'Windows', 'Toolbar and bars' ];
+
+const THEME_LEVELS = {
+    1: 'values: theme.json only',
+    2: 'values and images',
+    3: 'values, images and CSS',
+    4: 'values, images, CSS and code'
+};
+
+/**
+ * The files of a new theme for its level. A theme without code is the folder as it is deployed. A theme with code keeps its files
+ * in public/, which the build copies into dist/.
+ */
+const writeTheme = (folder, id, name, level, sdk) =>
 {
     const values = readJson(join(sdkRoot, 'contract/values.json'));
     const { images, drawnWhenGiven } = readJson(join(sdkRoot, 'contract/images.json'));
-    const partNames = readJson(join(sdkRoot, 'contract/part-names.json')).names;
     const { parts, places } = readJson(join(sdkRoot, 'contract/parts.json'));
+    const files = level === 4 ? join(folder, 'public') : folder;
     const imageFiles = new Map(readdirSync(join(sdkRoot, 'standard-images')).map(file => [ file.slice(0, -extname(file).length), file ]));
     const themeImages = {};
+    const firstValues = values.groups.filter(group => FIRST_VALUE_GROUPS.includes(group.title)).flatMap(group => group.names);
 
-    mkdirSync(join(folder, 'public/img'), { recursive: true });
+    mkdirSync(files, { recursive: true });
 
-    for(const imageName of Object.keys(images))
+    if(level >= 2)
     {
-        const file = imageFiles.get(imageName);
+        mkdirSync(join(files, 'img/optional'), { recursive: true });
 
-        if(!file || drawnWhenGiven.includes(imageName)) continue;
+        for(const imageName of Object.keys(images))
+        {
+            const file = imageFiles.get(imageName);
 
-        cpSync(join(sdkRoot, 'standard-images', file), join(folder, 'public/img', file));
-        themeImages[imageName] = images[imageName].slice ? { file: `img/${ file }`, slice: images[imageName].slice } : `img/${ file }`;
+            if(!file) continue;
+
+            // Volt draws these in more places once a theme gives them, so the new theme keeps them out of theme.json.
+            if(drawnWhenGiven.includes(imageName))
+            {
+                cpSync(join(sdkRoot, 'standard-images', file), join(files, 'img/optional', file));
+                continue;
+            }
+
+            cpSync(join(sdkRoot, 'standard-images', file), join(files, 'img', file));
+            themeImages[imageName] = images[imageName].slice ? { file: `img/${ file }`, slice: images[imageName].slice } : `img/${ file }`;
+        }
     }
 
-    const manifest = {
+    writeJson(join(folder, 'theme.json'), {
         $schema: './node_modules/volt-plugin-sdk/contract/theme.schema.json',
         id,
         name,
         version: '1.0.0',
         authors: [],
         contract: values.version,
-        tokens: values.standard,
-        images: themeImages,
-        styles: [ 'theme.css' ]
-    };
+        values: Object.fromEntries((level === 1 ? firstValues : values.names).map(valueName => [ valueName, values.standard[valueName] ])),
+        ...(level >= 2 ? { images: themeImages } : {}),
+        ...(level >= 3 ? { styles: [ 'theme.css' ] } : {})
+    });
 
-    writeFileSync(join(folder, 'theme.json'), `${ JSON.stringify(manifest, null, 4) }\n`);
-    writeFileSync(join(folder, 'public/theme.css'), [
-        `/* Level 3: free CSS of the theme ${ id }. It loads outside every CSS layer, so a normal rule here wins over the CSS of Volt and of plugins. */`,
-        '/* Select the public part names below, not the classes of Volt. The classes of Volt can change in any update. */',
-        '/* To win over a rule of Volt with !important, write your rule with !important inside @layer volt-theme-force { ... }. */',
+    if(level >= 3)
+        writeFileSync(join(files, 'theme.css'), [
+            `/* Level 3: free CSS of the theme ${ id }. It loads outside every CSS layer, so a normal rule here wins over the CSS of Volt and of plugins. */`,
+            '/* Select the public names [data-volt-part="..."] and [data-volt-window="..."], not the classes of Volt. The classes can change in any update. */',
+            '/* The contract page lists every part name and window name. To win over a rule of Volt with !important, write your rule with !important inside @layer volt-theme-force { ... }. */',
+            '',
+            '[data-volt-window="navigator"] [data-volt-part="window-header"] {',
+            '}',
+            ''
+        ].join('\n'));
+
+    if(level === 4)
+    {
+        const index = join(folder, 'src/index.tsx');
+
+        writeFileSync(index, readFileSync(index, 'utf8')
+            .replace('__PARTS__', parts.map(part => ` *   ${ part }`).join('\n'))
+            .replace('__PLACES__', places.map(place => ` *   ${ place }`).join('\n')));
+        return;
+    }
+
+    writeJson(join(folder, 'package.json'), {
+        name: `volt-theme-${ id }`,
+        version: '1.0.0',
+        private: true,
+        type: 'module',
+        scripts: { check: 'volt-plugin check' },
+        devDependencies: { 'volt-plugin-sdk': sdk }
+    });
+    writeFileSync(join(folder, '.gitignore'), 'node_modules/\n');
+    writeFileSync(join(folder, 'README.md'), [
+        `# ${ name }`,
         '',
-        ...partNames.map(partName => `[data-volt-part="${ partName }"] {\n}\n`)
+        `A theme for the Volt web client, made for contract ${ values.version }. It has level ${ level }: ${ THEME_LEVELS[level] }. It needs no build.`,
+        '',
+        '- `theme.json` sets theme values in `values`. The contract page lists every value with the place where it shows. Remove what you do not change.',
+        ...(level >= 2 ? [ '- `img/` has the standard images: change a file and keep its size. PNG, GIF, JPEG, WebP and SVG work. `img/optional/` has the images that Volt also draws in more places once a theme gives them; add one to `images` to use it.' ] : []),
+        ...(level >= 3 ? [ '- `theme.css` is free CSS. Select `[data-volt-part="..."]` and `[data-volt-window="..."]`, not the classes of Volt.' ] : []),
+        '- `npm install`, then `npm run check`, checks the names and the files.',
+        `- Copy \`theme.json\`${ level >= 2 ? ', `img/`' : '' }${ level >= 3 ? ' and `theme.css`' : '' } into the folder \`themes/${ id }/\` of Volt. The hotel lists the theme in \`theme.choices\` of \`ui-config.json\`.`,
+        '- For theme code, make a new theme with `--level 4`.',
+        ''
     ].join('\n'));
-
-    const index = join(folder, 'src/index.tsx');
-
-    writeFileSync(index, readFileSync(index, 'utf8')
-        .replace('__PARTS__', parts.map(part => ` *   ${ part }`).join('\n'))
-        .replace('__PLACES__', places.map(place => ` *   ${ place }`).join('\n')));
 };
 
 const create = args =>
@@ -105,28 +180,91 @@ const create = args =>
     const id = args.shift();
     const folder = resolve(option(args, '--dir', id ?? ''));
     const sdkOption = option(args, '--sdk', `^${ sdkPackage.version }`);
+    const level = Number(option(args, '--level', '3'));
     // A path to a packed SDK becomes an absolute file address, so npm finds it from the project folder.
     const sdk = sdkOption.endsWith('.tgz') && existsSync(sdkOption.replace(/^file:/, '')) ? `file:${ resolve(sdkOption.replace(/^file:/, '')) }` : sdkOption;
 
-    if(kind !== 'plugin' && kind !== 'theme') fail('use: volt-plugin create plugin <id>, or volt-plugin create theme <id>');
-    if(kind === 'theme' ? !THEME_ID_PATTERN.test(id ?? '') : !ID_PATTERN.test(id ?? '')) fail(`"${ id ?? '' }" is not a valid id: 3 to 24 lower-case letters and digits${ kind === 'theme' ? ' (a theme may join words with a hyphen)' : '' }, the first one a letter, not "core" or "volt"`);
-    if(RESERVED_IDS.includes(id)) fail(`"${ id }" is a reserved id`);
+    if(kind !== 'plugin' && kind !== 'theme') fail(USAGE);
+    if(!new RegExp(kind === 'theme' ? ids.theme : ids.plugin).test(id ?? '')) fail(`"${ id ?? '' }" is not a valid id: 3 to 24 lower-case letters and digits${ kind === 'theme' ? ' (a theme may join words with a hyphen)' : '' }, the first one a letter`);
+    if(ids.reserved.includes(id)) fail(`"${ id }" is a reserved id: ${ ids.reserved.join(', ') }`);
+    if(kind === 'theme' && !THEME_LEVELS[level]) fail('--level is 1 (values), 2 (images), 3 (CSS) or 4 (code)');
     if(args.length) fail(`unknown option ${ args[0] }`);
     if(existsSync(folder) && readdirSync(folder).length) fail(`the folder ${ folder } is not empty`);
 
     const name = id[0].toUpperCase() + id.slice(1);
 
-    cpSync(join(sdkRoot, 'templates', kind), folder, { recursive: true });
-    renameSync(join(folder, 'gitignore'), join(folder, '.gitignore'));
-    replaceInFiles(folder, { ID: id, NAME: name, SDK: sdk, API: sdkPackage.volt.api, CONTRACT: sdkPackage.volt.contract });
+    if(kind === 'plugin' || level === 4)
+    {
+        cpSync(join(sdkRoot, 'templates', kind), folder, { recursive: true });
+        renameSync(join(folder, 'gitignore'), join(folder, '.gitignore'));
+        replaceInFiles(folder, { ID: id, NAME: name, SDK: sdk, API: sdkPackage.volt.api, CONTRACT: sdkPackage.volt.contract });
+    }
 
-    if(kind === 'theme') writeThemeContract(folder, id, name);
+    if(kind === 'theme') writeTheme(folder, id, name, level, sdk);
 
-    console.log(`Made the ${ kind } ${ id } in ${ folder }, for plugin API ${ sdkPackage.volt.api } and Volt ${ sdkPackage.volt.voltVersion }.`);
+    console.log(`Made the ${ kind } ${ id }${ kind === 'theme' ? ` (level ${ level }: ${ THEME_LEVELS[level] })` : '' } in ${ folder }, for plugin API ${ sdkPackage.volt.api } and Volt ${ sdkPackage.volt.voltVersion }.`);
     console.log('Next steps:');
     console.log(`  cd ${ folder }`);
     console.log('  npm install');
-    console.log('  npm run build');
+    console.log(kind === 'theme' && level < 4 ? '  npm run check' : '  npm run build');
+};
+
+const check = async args =>
+{
+    const write = !flag(args, '--no-write');
+    const strict = flag(args, '--strict');
+
+    if(args.length) fail(`unknown option ${ args[0] }`);
+
+    const { checkProject } = await import('../check.mjs');
+    const { kind, errors, warnings, notes } = await checkProject(process.cwd(), { write });
+
+    notes.forEach(note => console.log(`volt-plugin check: ${ note }`));
+    warnings.forEach(warning => console.warn(`volt-plugin check: warning: ${ warning }`));
+    errors.forEach(error => console.error(`volt-plugin check: error: ${ error }`));
+
+    if(errors.length || (strict && warnings.length)) process.exit(1);
+
+    console.log(warnings.length ? `volt-plugin check: the ${ kind } passes with ${ warnings.length } warning${ warnings.length === 1 ? '' : 's' }` : 'OK');
+};
+
+const smoke = async args =>
+{
+    if(args.length) fail(`unknown option ${ args[0] }`);
+
+    const { smokeProject } = await import('../smoke.mjs');
+
+    try
+    {
+        const { kind, id, added, note } = await smokeProject(process.cwd());
+
+        console.log(note ? `The ${ kind } ${ id }: ${ note }.` : `The ${ kind } ${ id } loaded and activate ran. It added:`);
+        added.forEach(entry => console.log(`  ${ entry }`));
+        console.log('OK');
+    }
+    catch(error)
+    {
+        fail(`smoke failed:\n${ error?.message ?? error }`);
+    }
+};
+
+/** Copies the agent skills of this SDK release side by side, so links between them work. */
+const skills = args =>
+{
+    const action = args.shift();
+    const target = resolve(option(args, '--dir', 'skills'));
+    const source = join(sdkRoot, 'skills');
+
+    if(action !== 'install') fail('use: volt-plugin skills install [--dir <folder>]');
+    if(args.length) fail(`unknown option ${ args[0] }`);
+    if(!existsSync(source) || !readdirSync(source).length) fail(`this SDK ${ sdkPackage.version } has no skills. A newer release has them.`);
+
+    for(const skill of readdirSync(source))
+    {
+        rmSync(join(target, skill), { recursive: true, force: true });
+        cpSync(join(source, skill), join(target, skill), { recursive: true });
+        console.log(`Installed the skill ${ skill } in ${ join(target, skill) }`);
+    }
 };
 
 const CONTENT_TYPES = {
@@ -219,5 +357,8 @@ const dev = async args =>
 const [ command, ...args ] = process.argv.slice(2);
 
 if(command === 'create') create(args);
+else if(command === 'check') await check(args);
+else if(command === 'smoke') await smoke(args);
+else if(command === 'skills') skills(args);
 else if(command === 'dev') await dev(args);
-else fail('use: volt-plugin create plugin <id>, volt-plugin create theme <id>, or volt-plugin dev');
+else fail(USAGE);

@@ -4,7 +4,9 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "tsc && vite build",
+        "build": "volt-plugin check && tsc && vite build",
+        "check": "volt-plugin check",
+        "smoke": "volt-plugin smoke",
         "dev": "volt-plugin dev"
     },
     "devDependencies": {

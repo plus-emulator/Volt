@@ -1,8 +1,15 @@
 {
+    "$schema": "./node_modules/volt-plugin-sdk/contract/plugin.schema.json",
     "id": "__ID__",
     "name": "__NAME__",
     "version": "1.0.0",
     "authors": [],
     "api": "__API__",
-    "texts": { "en": "texts/en.json" }
+    "texts": { "en": "texts/en.json" },
+    "values": {
+        "--__ID__-count": {
+            "default": "var(--habbo-select)",
+            "description": "The number of clicks in the window."
+        }
+    }
 }

@@ -1,6 +1,8 @@
-import { Button, Column, definePlugin, Text, Window } from 'volt-plugin-sdk';
+import { definePlugin } from 'volt-plugin-sdk';
+import { ClicksWindow } from './ClicksWindow';
 import './style.css';
 
+/** Wiring only: the state, the toolbar button and the window. */
 export default definePlugin({
     activate(volt) {
         const clicks = volt.store(0);
@@ -12,18 +14,8 @@ export default definePlugin({
             onClick: () => volt.windows.toggle('__ID__.main')
         });
 
-        volt.windows.register('__ID__.main', () => {
-            const count = clicks.use();
-
-            return (
-                <Window title={volt.text('__ID__.title')} width={300}>
-                    <Column gap={2}>
-                        <Text>{volt.text('__ID__.hello', { count })}</Text>
-                        <div className="rounded bg-sky-100 p-2 text-sky-900">{volt.text('__ID__.tailwind')}</div>
-                        <Button onClick={() => clicks.set((value) => value + 1)}>{volt.text('__ID__.click')}</Button>
-                    </Column>
-                </Window>
-            );
-        });
+        volt.windows.register('__ID__.main', () => (
+            <ClicksWindow count={clicks.use()} text={volt.text} onClick={() => clicks.set((count) => count + 1)} />
+        ));
     }
 });

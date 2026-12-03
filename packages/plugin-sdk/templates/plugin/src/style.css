@@ -1,3 +1,11 @@
-/* The Tailwind classes of this plugin. Volt has its own base styles, so only the theme values and the utilities are built. */
-@import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities);
+/*
+ * Colours come only from theme values: values of the contract, and the values this plugin declares in plugin.json.
+ * `volt-plugin check` warns about a colour written here, and about a var() that is neither.
+ */
+.__ID__-count {
+    color: var(--__ID__-count);
+}
+
+.__ID__-count.is-many {
+    font-weight: 700;
+}
