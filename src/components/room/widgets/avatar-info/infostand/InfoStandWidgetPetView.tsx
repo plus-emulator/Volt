@@ -264,8 +264,8 @@ export const InfoStandWidgetPetView: FC<InfoStandWidgetPetViewProps> = ({ avatar
                     </InfoStandCenteredText>
                 </div>
                 {actions}
+                <PluginInfoStandPartsView framed info={avatarInfo} />
                 <PluginInfoStandButtonsView info={avatarInfo} />
-                <PluginInfoStandPartsView info={avatarInfo} />
             </Column>
         );
 
@@ -322,8 +322,8 @@ export const InfoStandWidgetPetView: FC<InfoStandWidgetPetViewProps> = ({ avatar
                 </InfoStandCenteredText>
             </div>
             {actions}
+            <PluginInfoStandPartsView framed info={avatarInfo} />
             <PluginInfoStandButtonsView info={avatarInfo} />
-            <PluginInfoStandPartsView info={avatarInfo} />
         </Column>
     );
 };

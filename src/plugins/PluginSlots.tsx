@@ -70,13 +70,16 @@ export const PluginScreenPartsView = <P extends ScreenPlace>({ place, ...props }
 };
 
 /** The small parts of plugins at the bottom of the info stand of an object in the room. */
-export const PluginInfoStandPartsView: FC<{ info: unknown }> = ({ info }) => {
+export const PluginInfoStandPartsView: FC<{ info: unknown; framed?: boolean }> = ({ info, framed = false }) => {
     const hasParts = usePluginParts((state) => Object.keys(state.screenParts).length > 0);
     const infoStand = useMemo(() => (hasParts ? describeInfoStand(info) : null), [hasParts, info]);
 
     if (!infoStand || infoStand.menu === 'me') return null;
 
-    return <PluginScreenPartsView place={infoStand.menu as ScreenPlace} target={infoStand.target as never} />;
+    const parts = <PluginScreenPartsView place={infoStand.menu as ScreenPlace} target={infoStand.target as never} />;
+
+    // An info stand with a fixed layout draws the parts in a panel of their own below it.
+    return framed ? <div className="volt-infostand pointer-events-auto empty:hidden">{parts}</div> : parts;
 };
 
 export interface PluginMenuItem {
@@ -344,7 +347,12 @@ export const usePluginContextMenu = <M extends MenuName>(menu: M) => {
     const open = (event: ReactMouseEvent, target: MenuTargets[M]) => {
         event.preventDefault();
         event.stopPropagation();
-        setAt({ x: event.clientX, y: event.clientY, target });
+
+        // A menu key or a long press can come without a pointer place, so the menu then opens at the element.
+        const box = (event.currentTarget as HTMLElement).getBoundingClientRect();
+        const hasPoint = Number.isFinite(event.clientX) && (event.clientX !== 0 || event.clientY !== 0);
+
+        setAt({ x: hasPoint ? event.clientX : box.left, y: hasPoint ? event.clientY : box.bottom, target });
     };
 
     return {

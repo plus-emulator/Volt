@@ -393,15 +393,6 @@ export const InventoryFurnitureView: FC<{
                                     {localizeWithFallback('widget.furniture.button.use', 'Use')}
                                 </button>
                             </div>
-                            {pluginItems.length > 0 && (
-                                <div className="volt-inventory-preview-controls">
-                                    {pluginItems.map((item) => (
-                                        <button key={item.id} type="button" data-volt-plugin-entry={item.id} onClick={item.onClick}>
-                                            {item.label}
-                                        </button>
-                                    ))}
-                                </div>
-                            )}
                             {isTrading && (
                                 <div className="volt-inventory-offer">
                                     <input
@@ -434,6 +425,9 @@ export const InventoryFurnitureView: FC<{
                                     {LocalizeText('inventory.furni.use')}
                                 </VoltButton>
                             )}
+                            {pluginItems.map((item) => (
+                                <AirSkinButton key={item.id} data-volt-plugin-entry={item.id} onClick={item.onClick} height={22} caption={item.label} />
+                            ))}
                         </div>
                     </div>
                 )}
