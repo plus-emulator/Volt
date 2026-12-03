@@ -303,6 +303,11 @@ html:not([lang]) {
     }
 }
 
+/* An open list of the other settings covers the Back button below it, and the rest of the button looked joined to the list. */
+body:has(.habbo-dropmenu-popup) .us-window .us-other-back {
+    visibility: hidden;
+}
+
 /* ------------------------------------------------------------------ */
 /* Help buttons in window headers: a square cyan box with a "?"        */
 /* ------------------------------------------------------------------ */
