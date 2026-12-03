@@ -7311,9 +7311,16 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     background: var(--lg-card-sunken);
 }
 
-/* The "My Wardrobe" title is a grey text raster; a darker grey reads on the glass. */
+/* The "My Wardrobe" title is a grey text raster; a darker grey keeps 4.5 to 1 on the glass over a dark room. */
 .volt-avatar-editor-wardrobe-title canvas {
-    filter: brightness(0.7);
+    filter: brightness(0.6);
+}
+
+/* The lists clip their scroll bar at the edge, so the ring of a scroll arrow lies inside the arrow. */
+@layer volt-theme-force {
+    .volt-avatar-editor .volt-classic-scrollbar-button:focus-visible:focus {
+        outline-offset: -2px !important;
+    }
 }
 
 /* ------------------------------------------------------------------ */
