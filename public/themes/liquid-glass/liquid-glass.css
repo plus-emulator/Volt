@@ -7045,8 +7045,9 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     display: none;
 }
 
+/* A darker tone of the purple keeps 4.5 to 1 on the glass over a dark room. */
 .volt-cursed-dragon-eyebrow {
-    color: #6d4f8c;
+    color: #5b3f7a;
 }
 
 .volt-cursed-dragon-title {
