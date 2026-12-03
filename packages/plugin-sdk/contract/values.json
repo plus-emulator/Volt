@@ -1,6 +1,6 @@
 {
     "version": "1.1",
-    "about": "CSS variables on the page root that a theme can set in \"tokens\", and the standard value of each one.",
+    "about": "CSS variables on the page root that a theme can set in \"values\", with the standard value, the place where each one shows, and groups by area.",
     "names": [
         "--catalog-builder-select",
         "--catalog-builder-select-outer",
@@ -152,5 +152,211 @@
         "--volt-hud-strip": "rgba(46, 45, 41, 0.78)",
         "--volt-reward-track-text": "#000000",
         "--volt-toolbar-background": "rgba(46, 45, 41, 0.6392156862745098)"
-    }
+    },
+    "descriptions": {
+        "--catalog-builder-select": "Selected item in the builders club warehouse.",
+        "--catalog-builder-select-outer": "Outer ring of the selected item in the builders club warehouse.",
+        "--catalog-standard-bg": "Background of the catalog.",
+        "--catalog-standard-blue": "Blue of the catalog buttons and links.",
+        "--catalog-standard-blue-dark": "Dark blue of the catalog headers.",
+        "--catalog-standard-border": "Border of catalog boxes.",
+        "--catalog-standard-border-dark": "Dark border of catalog boxes.",
+        "--catalog-standard-muted": "Grey text in the catalog.",
+        "--catalog-standard-panel": "Light panels in the catalog.",
+        "--catalog-standard-select": "Selected page and item in the catalog.",
+        "--catalog-standard-select-outer": "Outer ring of the selected item in the catalog.",
+        "--catalog-standard-text": "Text in the catalog.",
+        "--fp-text": "Text in the floor plan editor.",
+        "--habbo-blue": "Blue of buttons, links and selected rows in the catalog, inventory and reward track.",
+        "--habbo-blue-header": "Dark blue of headers and title bands, for example in the catalog.",
+        "--habbo-blue-header-border": "Border line of the dark blue headers.",
+        "--habbo-close": "Red of the close button of windows.",
+        "--habbo-danger": "Red of error and warning text.",
+        "--habbo-frame-surface": "Background inside framed windows, such as achievements, inventory and daily tasks.",
+        "--habbo-nav-border": "Background and border of the navigator.",
+        "--habbo-panel": "Light panels inside windows, such as the catalog item box.",
+        "--habbo-purse-credit": "Number of credits in the purse.",
+        "--habbo-purse-diamond": "Number of diamonds in the purse.",
+        "--habbo-purse-divider": "Lines between the rows of the purse.",
+        "--habbo-purse-ducket": "Number of duckets in the purse.",
+        "--habbo-purse-hc-text": "Text of the Habbo Club days in the purse.",
+        "--habbo-select": "Background of a selected item, row or tab.",
+        "--habbo-select-outer": "Outer ring of a selected item.",
+        "--habbo-success": "Green of success text.",
+        "--habbo-surface": "Background of plain windows and of the inventory.",
+        "--habbo-surface-warm": "Warm background of the reward track.",
+        "--habbo-tab": "Background of a tab that is not selected.",
+        "--habbo-text": "Main text colour in windows.",
+        "--habbo-text-muted": "Grey text for hints and second lines.",
+        "--inv-accent": "Blue of buttons and selected tabs in the inventory.",
+        "--inv-beige": "Background of the item grid in the inventory.",
+        "--inv-border": "Border of the inventory boxes.",
+        "--inv-empty-title": "Title of an empty inventory tab.",
+        "--inv-line": "Lines between the parts of the inventory.",
+        "--inv-surface": "Background of the inventory.",
+        "--navigator-air-header": "Header of a room list in the navigator.",
+        "--navigator-air-name": "Room names in the navigator.",
+        "--navigator-air-orange": "Orange of the user count and highlights in the navigator.",
+        "--navigator-air-row": "Background of a room row.",
+        "--navigator-air-row-alt": "Background of every second room row.",
+        "--navigator-air-surface": "Background of the navigator.",
+        "--notification-command-search-bg": "Background of the command search.",
+        "--notification-command-search-border": "Border of the command search.",
+        "--rta-bg": "Background of the reward track.",
+        "--rta-blue": "Blue of buttons and links in the reward track.",
+        "--rta-blue-dark": "Dark blue of headers in the reward track.",
+        "--rta-blue-light": "Light blue of highlighted rows in the reward track.",
+        "--rta-border": "Border of reward track boxes.",
+        "--rta-border-dark": "Dark border of reward track boxes.",
+        "--rta-danger": "Red of warnings in the reward track.",
+        "--rta-green": "Green of claimed rewards and progress in the reward track.",
+        "--rta-muted": "Grey text in the reward track.",
+        "--rta-panel": "Panels in the reward track.",
+        "--rta-panel-alt": "Second panel colour in the reward track.",
+        "--rta-panel-top": "Top panel of the reward track.",
+        "--rta-premium": "Purple of the premium track.",
+        "--rta-premium-light": "Light purple of the premium track.",
+        "--rta-text": "Text in the reward track.",
+        "--volt-card-border": "Border of a window with the plain title bar.",
+        "--volt-card-focus": "Ring around a focused field or button.",
+        "--volt-card-header": "Title bar of a window with the plain title bar.",
+        "--volt-card-radius": "Corner radius of a window with the plain title bar. Windows with the image frame ignore it.",
+        "--volt-card-surface": "Background of a window with the plain title bar, and of the quest and achievement lists.",
+        "--volt-card-tabs-background": "Background behind the tabs of a window.",
+        "--volt-card-text": "Text in a window with the plain title bar, and in plugin windows.",
+        "--volt-card-title": "Title text in the title bar.",
+        "--volt-hud-strip": "Bars over the room on a phone, such as the chat bar.",
+        "--volt-reward-track-text": "Text of the reward track tiers.",
+        "--volt-toolbar-background": "Background of the toolbar at the bottom."
+    },
+    "groups": [
+        {
+            "title": "Shared colours",
+            "about": "Colours that many windows read. Start here: they change most of the look.",
+            "names": [
+                "--habbo-blue",
+                "--habbo-blue-header",
+                "--habbo-blue-header-border",
+                "--habbo-close",
+                "--habbo-danger",
+                "--habbo-frame-surface",
+                "--habbo-nav-border",
+                "--habbo-panel",
+                "--habbo-purse-credit",
+                "--habbo-purse-diamond",
+                "--habbo-purse-divider",
+                "--habbo-purse-ducket",
+                "--habbo-purse-hc-text",
+                "--habbo-select",
+                "--habbo-select-outer",
+                "--habbo-success",
+                "--habbo-surface",
+                "--habbo-surface-warm",
+                "--habbo-tab",
+                "--habbo-text",
+                "--habbo-text-muted"
+            ]
+        },
+        {
+            "title": "Windows",
+            "about": "Windows with the plain title bar, which includes every plugin window. Windows with the image frame take their frame from the image `window.frame`.",
+            "names": [
+                "--volt-card-border",
+                "--volt-card-focus",
+                "--volt-card-header",
+                "--volt-card-radius",
+                "--volt-card-surface",
+                "--volt-card-tabs-background",
+                "--volt-card-text",
+                "--volt-card-title"
+            ]
+        },
+        {
+            "title": "Toolbar and bars",
+            "about": "The toolbar at the bottom and the bars over the room on a phone.",
+            "names": [
+                "--volt-hud-strip",
+                "--volt-reward-track-text",
+                "--volt-toolbar-background"
+            ]
+        },
+        {
+            "title": "Catalog",
+            "about": "The catalog window. Most of them read a shared colour, so set the shared colour first.",
+            "names": [
+                "--catalog-builder-select",
+                "--catalog-builder-select-outer",
+                "--catalog-standard-bg",
+                "--catalog-standard-blue",
+                "--catalog-standard-blue-dark",
+                "--catalog-standard-border",
+                "--catalog-standard-border-dark",
+                "--catalog-standard-muted",
+                "--catalog-standard-panel",
+                "--catalog-standard-select",
+                "--catalog-standard-select-outer",
+                "--catalog-standard-text"
+            ]
+        },
+        {
+            "title": "Inventory",
+            "about": "The inventory window.",
+            "names": [
+                "--inv-accent",
+                "--inv-beige",
+                "--inv-border",
+                "--inv-empty-title",
+                "--inv-line",
+                "--inv-surface"
+            ]
+        },
+        {
+            "title": "Navigator",
+            "about": "The navigator window.",
+            "names": [
+                "--navigator-air-header",
+                "--navigator-air-name",
+                "--navigator-air-orange",
+                "--navigator-air-row",
+                "--navigator-air-row-alt",
+                "--navigator-air-surface"
+            ]
+        },
+        {
+            "title": "Reward track",
+            "about": "The reward track window (rta: reward track AIR).",
+            "names": [
+                "--rta-bg",
+                "--rta-blue",
+                "--rta-blue-dark",
+                "--rta-blue-light",
+                "--rta-border",
+                "--rta-border-dark",
+                "--rta-danger",
+                "--rta-green",
+                "--rta-muted",
+                "--rta-panel",
+                "--rta-panel-alt",
+                "--rta-panel-top",
+                "--rta-premium",
+                "--rta-premium-light",
+                "--rta-text"
+            ]
+        },
+        {
+            "title": "Floor plan editor",
+            "about": "The floor plan editor.",
+            "names": [
+                "--fp-text"
+            ]
+        },
+        {
+            "title": "Notices",
+            "about": "The command search of the notices.",
+            "names": [
+                "--notification-command-search-bg",
+                "--notification-command-search-border"
+            ]
+        }
+    ]
 }

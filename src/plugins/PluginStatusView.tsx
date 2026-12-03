@@ -49,6 +49,9 @@ const EntryView: FC<{ kind: string; entry: PluginStatusEntry }> = ({ kind, entry
                 {`${describeServerLink(entry.server)}, ${entry.messagesIn ?? 0} messages in, ${entry.messagesOut ?? 0} out`}
             </Text>
         )}
+        {entry.values?.map((value) => (
+            <Text key={value.name} small variant="gray">{`${value.name} (${value.default}): ${value.description}`}</Text>
+        ))}
         {entry.problems.map((problem) => (
             <Text key={problem.id} small variant={problem.isError ? 'danger' : 'gray'}>
                 {`${new Date(problem.time).toLocaleTimeString()} ${problem.kind}: ${problem.message}`}

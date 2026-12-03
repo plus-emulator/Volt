@@ -107,14 +107,34 @@ const readRootVariables = (cssFiles, codeFiles, setAtRunTime) =>
     };
 };
 
-/** The image list of src/plugins/themeImages.ts. The file holds data only, so it runs here as it is. */
-const readThemeImages = async () =>
+/** A file of src/plugins that holds data only, so it runs here as it is. */
+const readDataModule = async name =>
 {
-    const file = join(srcRoot, 'plugins/themeImages.ts');
-    const { outputText } = ts.transpileModule(readFileSync(file, 'utf8'), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } });
-    const { THEME_IMAGES } = await import(`data:text/javascript;base64,${ Buffer.from(outputText).toString('base64') }`);
+    const { outputText } = ts.transpileModule(readFileSync(join(srcRoot, 'plugins', name), 'utf8'), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } });
 
-    return THEME_IMAGES;
+    return import(`data:text/javascript;base64,${ Buffer.from(outputText).toString('base64') }`);
+};
+
+const readThemeImages = async () => (await readDataModule('themeImages.ts')).THEME_IMAGES;
+
+/** The text and the group of each value, from src/plugins/themeValueNotes.ts. Every value needs a text. */
+const readValueNotes = async values =>
+{
+    const { THEME_VALUE_GROUPS, THEME_VALUE_NOTES } = await readDataModule('themeValueNotes.ts');
+    const missing = values.filter(name => !THEME_VALUE_NOTES[name]);
+    const unknown = Object.keys(THEME_VALUE_NOTES).filter(name => !values.includes(name));
+
+    if(missing.length || unknown.length) throw new Error(`src/plugins/themeValueNotes.ts and the theme values disagree.${ missing.length ? ` No text for: ${ missing.join(', ') }.` : '' }${ unknown.length ? ` No such value: ${ unknown.join(', ') }.` : '' }`);
+
+    const groupOf = name => THEME_VALUE_GROUPS.find(group => name.startsWith(group.prefix));
+    const ungrouped = values.filter(name => !groupOf(name));
+
+    if(ungrouped.length) throw new Error(`These theme values have no group in src/plugins/themeValueNotes.ts: ${ ungrouped.join(', ') }`);
+
+    return {
+        descriptions: Object.fromEntries(values.map(name => [ name, THEME_VALUE_NOTES[name] ])),
+        groups: THEME_VALUE_GROUPS.map(({ title, about }) => ({ title, about, names: values.filter(name => groupOf(name).title === title) }))
+    };
 };
 
 const px = slice => slice.map(size => `${ size }px`).join(' ');
@@ -149,8 +169,16 @@ const checkImages = (images, { rootValues, used, referenced }, code) =>
 const union = names => names.map(name => `'${ name }'`).join(' | ') || 'never';
 
 /** A JSON schema for theme.json, so an editor checks the names of values and images. */
-const themeSchema = (values, images) =>
+const themeSchema = (values, images, descriptions) =>
 {
+    const themeValues = {
+        type: 'object',
+        description: 'Contract values by name, and values that plugins declare: --<plugin id>-<word>.',
+        properties: Object.fromEntries(values.map(name => [ name, { type: 'string', description: descriptions[name] } ])),
+        propertyNames: { pattern: '^--[a-z0-9]+(-[a-z0-9]+)+$' },
+        additionalProperties: { type: 'string' }
+    };
+
     const file = { type: 'string', minLength: 1 };
     const slice = { type: 'array', items: { type: 'integer', minimum: 0 }, minItems: 4, maxItems: 4, description: 'Border sizes in pixels: top, right, bottom, left.' };
     const image = ({ slice: standard }) => standard
@@ -169,7 +197,8 @@ const themeSchema = (values, images) =>
             version: { type: 'string' },
             authors: { type: 'array', items: { type: 'string' } },
             contract: { type: 'string', pattern: '^\\d+\\.\\d+$' },
-            tokens: { type: 'object', propertyNames: { enum: values }, additionalProperties: { type: 'string' } },
+            values: themeValues,
+            tokens: { ...themeValues, description: 'Deprecated: rename it to "values".', deprecated: true },
             images: { type: 'object', properties: Object.fromEntries(Object.keys(images).sort().map(name => [ name, image(images[name]) ])), additionalProperties: false },
             styles: { type: 'array', items: file },
             entry: file
@@ -278,14 +307,17 @@ export const buildContract = async () =>
     const parts = readLiteralNames(join(srcRoot, 'shell/interfaceParts.tsx'), 'VOLT_PARTS');
     const places = readLiteralNames(join(srcRoot, 'shell/namedPlaces.tsx'), 'PLACE_NAMES');
     const imageNames = Object.keys(images).sort();
+    const notes = await readValueNotes(root.values);
 
     checkImages(images, root, code.filter(file => !file.endsWith('themeImages.ts')).map(file => readFileSync(file, 'utf8')));
 
     return {
         'values.json': json({
-            about: 'CSS variables on the page root that a theme can set in "tokens", and the standard value of each one.',
+            about: 'CSS variables on the page root that a theme can set in "values", with the standard value, the place where each one shows, and groups by area.',
             names: root.values,
-            standard: Object.fromEntries(root.values.map(name => [ name, root.rootValues.get(name) ]))
+            standard: Object.fromEntries(root.values.map(name => [ name, root.rootValues.get(name) ])),
+            descriptions: notes.descriptions,
+            groups: notes.groups
         }),
         'images.json': json({
             about: 'Images that a theme replaces in "images". A sliced image takes border sizes (top, right, bottom, left); the others keep the size of the standard image. Each image is also the CSS variable on the page root. Volt draws the images in "drawnWhenGiven" in more places when a theme gives them. Pictures outside this list stay Volt pictures under a theme; change them with theme CSS. These include the horizontal scroll bar, the disabled scroll bar arrows and tracks, the AIR scroll bar when a theme gives no scroll bar images, the touch window frames and close button when a theme gives no window frame or close image, the touch help button, and the red title bar of danger dialogs when a theme gives no window frame.',
@@ -302,7 +334,7 @@ export const buildContract = async () =>
             parts,
             places
         }),
-        'theme.schema.json': `${ JSON.stringify(themeSchema(root.values, images), null, 4) }\n`,
+        'theme.schema.json': `${ JSON.stringify(themeSchema(root.values, images, notes.descriptions), null, 4) }\n`,
         'names.d.ts': [
             `// The names of the contract lists ${ CONTRACT_VERSION }. Written by scripts/generate-contract.mjs.`,
             `export type ContractVersion = '${ CONTRACT_VERSION }';`,

@@ -700,10 +700,22 @@ export interface PluginManifest {
     texts?: Record<string, string>;
     /**
      * A plugin with this whole number needs its server part, the server plugin with the same id. Volt starts it only while
-     * the server plugin runs with the same `messages` number. Raise it in both parts when the messages change in a way
-     * that the other part cannot read.
+     * the server plugin runs with the same `messages` number. Do not write it by hand in a two-part plugin: the build takes
+     * it from the `messages.json` of the server part and writes it into `dist/plugin.json`.
      */
     messages?: number;
+    /**
+     * Since API 1.3. The theme values of the plugin. Each name is `--<plugin id>-<word>`. Volt sets the default on the page
+     * root under the plugin CSS, so a theme that sets the same name in its `values` wins. The plugin status window lists them.
+     */
+    values?: Record<`--${string}`, DeclaredThemeValue>;
+}
+
+export interface DeclaredThemeValue {
+    /** The standard value. It may read a contract value, such as `var(--habbo-success)`, so the plugin follows every theme. */
+    default: string;
+    /** One plain sentence: where the value shows. Theme authors read it in the plugin status window. */
+    description: string;
 }
 
 export interface WindowProps {

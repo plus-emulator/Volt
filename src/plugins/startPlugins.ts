@@ -10,6 +10,7 @@ import {
     fetchJson,
     folderFileUrl,
     ID_RULE,
+    isPlainObject,
     isSafeMode,
     isValidId,
     LOAD_TIME_LIMIT_MS,
@@ -39,6 +40,8 @@ interface LoadedPlugin {
     styleUrls: string[];
     texts: Record<string, string>;
     messages?: number;
+    /** The CSS that sets the standard of each theme value of the plugin. */
+    valuesCss: string;
     /** Time for the manifest and the texts. Waiting for the hotel view does not count. */
     loadMs: number;
 }
@@ -78,7 +81,6 @@ const readEnabledIds = (): string[] => {
         .sort();
 };
 
-const isPlainObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
 
 const isTextTable = (value: unknown): value is Record<string, string> => isPlainObject(value) && Object.values(value).every((text) => typeof text === 'string');
 
@@ -94,6 +96,27 @@ const pickTextsFile = (files: unknown) => {
         .replace('_', '-');
 
     return [locale, locale.split('-')[0], 'en'].map((language) => byLanguage.get(language)).find((file) => file !== undefined);
+};
+
+const VALUE_TEXT = /^[^;{}<>\\]{1,200}$/;
+
+/** The theme values that a plugin declares, as CSS on the page root in the plugin layer. A value of the theme on the page root wins over it. */
+const pluginValuesCss = (pluginId: string, values: unknown) => {
+    if (values === undefined) return '';
+
+    if (!isPlainObject(values)) throw new Error('values must be an object');
+
+    const lines = Object.entries(values).map(([name, value]) => {
+        if (!new RegExp(`^--${pluginId}-[a-z0-9-]+$`).test(name)) throw new Error(`the value ${name} must be --${pluginId}- and lower-case letters, digits or hyphens`);
+
+        const standard = isPlainObject(value) ? value.default : undefined;
+
+        if (typeof standard !== 'string' || !VALUE_TEXT.test(standard)) throw new Error(`the value ${name} needs a "default" of 1 to 200 characters without ; { } < > or \\`);
+
+        return `${name}: ${standard};`;
+    });
+
+    return lines.length ? `@layer volt-plugins {\n:root {\n${lines.join('\n')}\n}\n}` : '';
 };
 
 const loadPlugin = async (id: string, baseUrl: string): Promise<LoadedPlugin> => {
@@ -123,12 +146,17 @@ const loadPlugin = async (id: string, baseUrl: string): Promise<LoadedPlugin> =>
     if (messages !== undefined && !(version.length >= 1 && version.length <= LONGEST_VERSION))
         throw new Error(`a plugin with messages needs a version of 1 to ${LONGEST_VERSION} characters`);
 
+    const valuesCss = pluginValuesCss(id, manifest.values);
+
+    setPluginStatus(id, {
+        values: Object.entries(manifest.values ?? {}).map(([name, value]) => ({ name, default: value.default, description: String(value.description ?? '') }))
+    });
     const textsFile = pickTextsFile(manifest.texts);
     const texts = textsFile === undefined ? {} : await fetchJson(versionedUrl(folderFileUrl(textsFile, baseUrl, 'the texts file'), version), signal);
 
     if (!isTextTable(texts)) throw new Error(`the texts file ${textsFile} must be an object of strings`);
 
-    return { manifest, version, baseUrl, entryUrl, styleUrls, texts, messages, loadMs: performance.now() - startedAt };
+    return { manifest, version, baseUrl, entryUrl, styleUrls, texts, messages, valuesCss, loadMs: performance.now() - startedAt };
 };
 
 const preloadModule = (url: string) => {
@@ -184,11 +212,14 @@ const signalWhenActive = (plugin: PluginInstance, activation: Promise<unknown>) 
 /** The start that holds the freeze mark of each plugin. An older start that ends late must not clear the mark of a newer one. */
 const markHolders = new Map<string, PluginInstance>();
 
-const runPlugin = async ({ manifest, version, entryUrl, styleUrls, loadMs }: LoadedPlugin, plugin: PluginInstance, alone: boolean, freezeCheck: FreezeCheck) => {
+const runPlugin = async ({ manifest, version, entryUrl, styleUrls, valuesCss, loadMs }: LoadedPlugin, plugin: PluginInstance, alone: boolean, freezeCheck: FreezeCheck) => {
     const startedAt = performance.now();
 
     markHolders.set(plugin.id, plugin);
     freezeCheck.setMark(plugin.id, { entry: manifest.entry, alone });
+
+    if (valuesCss) plugin.cleanups.push(addLayeredStyle(plugin.id, valuesCss));
+
     plugin.cleanups.push(addPluginStyles(plugin.id, styleUrls));
     checkStyleFiles(plugin.id, styleUrls);
 

@@ -6,7 +6,7 @@
         "Volt"
     ],
     "contract": "1.1",
-    "tokens": {
+    "values": {
         "--volt-card-surface": "#e8f6f7",
         "--habbo-tab": "#7cc9cf"
     },

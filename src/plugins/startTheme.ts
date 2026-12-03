@@ -7,7 +7,7 @@ import { isPartId, usePartReplacements } from '../shell/interfaceParts';
 import { gameDataApi, readOnlyState } from './createExtensionApi';
 import { getDevTarget, watchDevBuilds } from './devMode';
 import { openFreezeCheck } from './freezeCheck';
-import { afterNextFrame, fetchJson, folderFileUrl, isSafeMode, isValidThemeId, LOAD_TIME_LIMIT_MS, styleFileUrls, THEME_ID_RULE, versionedUrl, withTimeLimit } from './loading';
+import { afterNextFrame, fetchJson, folderFileUrl, isPlainObject, isSafeMode, isValidThemeId, LOAD_TIME_LIMIT_MS, styleFileUrls, THEME_ID_RULE, versionedUrl, withTimeLimit } from './loading';
 import { hotelReady } from './pluginParts';
 import { addThemeProblem, clearThemeStatus, setThemeStatus, usePluginStatus } from './pluginStatus';
 import { publicParts } from './publicParts';
@@ -18,6 +18,8 @@ interface ThemeManifest {
     id: string;
     version?: string;
     contract: string;
+    values?: Record<string, string>;
+    /** The old name of `values`. */
     tokens?: Record<string, string>;
     images?: Record<string, unknown>;
     styles?: string[];
@@ -62,7 +64,6 @@ const checkContract = (contract: unknown) => {
         throw new Error(`it is made for contract ${contract}, and Volt has contract ${CONTRACT_VERSION}`);
 };
 
-const isPlainObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
 
 /** Sets a CSS variable on the page root, where a theme value wins over the standard value of Volt. */
 const setRootValue = (name: string, value: string) => {
@@ -74,14 +75,23 @@ const setRootValue = (name: string, value: string) => {
     undoSteps.push(() => (before ? style.setProperty(name, before, priority) : style.removeProperty(name)));
 };
 
-const applyTokens = (tokens: unknown) => {
-    if (tokens === undefined) return;
+/** The values of the theme: the names of the contract and the values that plugins declare, such as `--battlepass-gold`. */
+const readValues = (themeId: string, manifest: ThemeManifest) => {
+    if (manifest.values !== undefined && manifest.tokens !== undefined) throw new Error('theme.json has "values" and "tokens". Keep only "values".');
 
-    if (!isPlainObject(tokens)) throw new Error('tokens must be an object');
+    if (manifest.tokens !== undefined) console.warn(`[theme] ${themeId}: "tokens" in theme.json is deprecated. Rename it to "values".`);
 
-    for (const [name, value] of Object.entries(tokens)) {
+    return manifest.values ?? manifest.tokens;
+};
+
+const applyValues = (values: unknown) => {
+    if (values === undefined) return;
+
+    if (!isPlainObject(values)) throw new Error('values must be an object');
+
+    for (const [name, value] of Object.entries(values)) {
         if (!name.startsWith('--') || typeof value !== 'string') {
-            console.warn(`[theme] the token "${name}" is skipped: a token is a CSS variable name with a text value`);
+            console.warn(`[theme] the value "${name}" is skipped: a value is a CSS variable name with a text`);
             continue;
         }
 
@@ -274,9 +284,11 @@ const loadTheme = async (themeId: string, baseUrl: string) => {
     // Text rasters are drawn on the standard colour behind them. A theme can change that colour.
     const hasEntries = (value: unknown) => (Array.isArray(value) ? value.length > 0 : isPlainObject(value) && Object.keys(value).length > 0);
 
-    if (hasEntries(manifest.tokens) || hasEntries(manifest.images) || hasEntries(manifest.styles) || manifest.entry !== undefined) undoSteps.push(markThemeLook());
+    const values = readValues(themeId, manifest);
 
-    applyTokens(manifest.tokens);
+    if (hasEntries(values) || hasEntries(manifest.images) || hasEntries(manifest.styles) || manifest.entry !== undefined) undoSteps.push(markThemeLook());
+
+    applyValues(values);
     applyImages(themeId, manifest.images, baseUrl, version);
 
     const styles = addStyles(

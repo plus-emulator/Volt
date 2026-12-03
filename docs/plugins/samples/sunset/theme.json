@@ -4,7 +4,7 @@
     "version": "1.0.0",
     "authors": ["Your name"],
     "contract": "1.1",
-    "tokens": {
+    "values": {
         "--habbo-blue-header": "#b4471c",
         "--volt-card-surface": "#fff1e6",
         "--habbo-tab": "#f3a46b"

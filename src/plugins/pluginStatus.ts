@@ -53,6 +53,8 @@ export interface PluginStatusEntry {
     failedParts?: readonly string[];
     /** Only for the theme: development mode, the pick of the player, or the default of the hotel. */
     source?: 'development' | 'player' | 'hotel';
+    /** Only for a plugin: the theme values it declares, so a theme author can find them. */
+    values?: readonly { name: string; default: string; description: string }[];
     problems: readonly PluginProblem[];
 }
 

@@ -13,6 +13,9 @@ export type ThemeImageFile<Name extends ThemeImageName = ThemeImageName> =
     | string
     | (Name extends SlicedThemeImageName ? { file: string; slice?: ImageSlice } : { file: string });
 
+/** The values of a theme: contract values by name, and plugin values (`--<plugin id>-<word>`). */
+export type ThemeValues = { [Name in ThemeValueName]?: string } & { [name: `--${string}`]: string };
+
 /** The theme.json file of a theme folder `themes/<id>/`. */
 export interface VoltThemeManifest {
     /** The folder name: 3 to 24 lower-case letters and digits, starting with a letter. A hyphen may join two words, as in `liquid-glass`. */
@@ -22,8 +25,13 @@ export interface VoltThemeManifest {
     authors?: string[];
     /** The contract version the theme is made for, such as "1.0". */
     contract: ContractVersion | `${number}.${number}`;
-    /** Level 1: values for the named CSS variables of Volt. They are set on the page root. */
-    tokens?: { [Name in ThemeValueName]?: string };
+    /**
+     * Level 1: values for the named CSS variables of Volt, and for the values that plugins declare, such as `--battlepass-gold`.
+     * They are set on the page root.
+     */
+    values?: ThemeValues;
+    /** @deprecated Rename it to `values`. Volt still reads it, with a warning. */
+    tokens?: ThemeValues;
     /** Level 2: files for the named images. */
     images?: { [Name in ThemeImageName]?: ThemeImageFile<Name> };
     /**
