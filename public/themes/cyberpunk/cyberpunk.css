@@ -4235,3 +4235,222 @@ html[data-volt-touch='on'] .volt-reward-track-premium :is(.volt-reward-track-pre
 html[data-volt-touch='on'] .volt-reward-track-premium :is(.volt-reward-track-premium-panel, .volt-reward-track-premium-frame, .volt-reward-track-premium-benefit, .volt-reward-track-premium-cost)::before {
     z-index: -1;
 }
+
+/* ------------------------------------------------------------------ */
+/* Touch layouts: daily tasks                                          */
+/* ------------------------------------------------------------------ */
+
+/* The touch cards take the colours of the desktop cards: dark cards with sunken title and reward bands. */
+@layer volt-theme-force {
+    html[data-volt-touch='on'] .air-dt-touch-task {
+        --air-dt-card: var(--lg-card) !important;
+        --air-dt-bar: var(--lg-card-sunken) !important;
+        --air-dt-reward-bar: var(--lg-card-sunken) !important;
+    }
+}
+
+html[data-volt-touch='on'] .volt-daily-tasks-air .air-dt-touch-content.volt-card-content-shell {
+    background: transparent;
+}
+
+html[data-volt-touch='on'] .air-dt-touch-desc {
+    color: var(--lg-text);
+}
+
+html[data-volt-touch='on'] .air-dt-touch-complete {
+    color: #6fe39a;
+}
+
+html[data-volt-touch='on'] .air-dt-touch-footer {
+    border-top-color: var(--lg-hairline);
+}
+
+html[data-volt-touch='on'] :is(.air-dt-touch-reward-label, .air-dt-touch-reward-amount, .air-dt-touch-hint-box, .air-dt-touch-progress) {
+    border-radius: 0;
+}
+
+html[data-volt-touch='on'] .air-dt-touch-reward-label {
+    color: var(--lg-text);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+html[data-volt-touch='on'] .air-dt-touch-reward-amount {
+    background: var(--lg-select-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+html[data-volt-touch='on'] .air-dt-touch-hint-box {
+    background: var(--cp-void);
+    color: var(--lg-text);
+    box-shadow: var(--lg-edge);
+}
+
+html[data-volt-touch='on'] .air-dt-touch-progress {
+    border-color: var(--lg-hairline-strong);
+    background: var(--lg-card-sunken);
+}
+
+html[data-volt-touch='on'] .air-dt-touch-progress-fill {
+    background: #1fb4c0;
+}
+
+/* Claim is the lime main action; the HC button is a plain button. */
+html[data-volt-touch='on'] :is(.air-dt-touch-claim, .air-dt-touch-hc-btn)::before {
+    border: 0;
+    border-image: none;
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+html[data-volt-touch='on'] :is(.air-dt-touch-claim, .air-dt-touch-hc-btn):active:not(:disabled)::before {
+    background: var(--lg-card-sunken);
+}
+
+html[data-volt-touch='on'] .air-dt-touch-claim {
+    color: var(--cp-void);
+}
+
+html[data-volt-touch='on'] .air-dt-touch-claim::before {
+    background: var(--cp-lime);
+    box-shadow: 0 0 8px rgba(183, 255, 62, 0.3);
+}
+
+html[data-volt-touch='on'] .air-dt-touch-claim:active:not(:disabled)::before {
+    background: #9fe030;
+}
+
+html[data-volt-touch='on'] .air-dt-touch-claim:disabled::before {
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+html[data-volt-touch='on'] .air-dt-touch-claim:disabled {
+    color: var(--lg-text-muted);
+    opacity: 1;
+}
+
+/* The HC line below the list of the daily tasks and the quests. */
+html[data-volt-touch='on'] :is(.air-dt-touch-hc, .air-quests-touch-hc) {
+    border-top-color: var(--lg-hairline);
+    background: transparent;
+}
+
+html[data-volt-touch='on'] :is(.air-dt-touch-hc-text, .air-quests-touch-hc-text) {
+    color: var(--lg-text-soft);
+}
+
+/* ------------------------------------------------------------------ */
+/* Touch layouts: quests, quest details and quest completed            */
+/* ------------------------------------------------------------------ */
+
+/* The touch cards take the look of the desktop quests: square dark cards, the quest name on a sunken band, and the
+   quest a player has taken as the chosen card with a magenta edge. */
+html[data-volt-touch='on'] :is(.volt-quests-air .air-quests-touch-content, .volt-quest-details-air .air-quest-details-touch-content, .volt-quest-completed-air .air-qc-touch-content).volt-card-content-shell {
+    background: transparent;
+}
+
+html[data-volt-touch='on'] .air-quest-touch-campaign {
+    border-color: transparent;
+    border-radius: 0;
+    background: linear-gradient(180deg, var(--lg-card) 50%, var(--lg-card-soft) 50%) border-box;
+    outline: 1px solid var(--lg-hairline-strong);
+    outline-offset: -1px;
+}
+
+html[data-volt-touch='on'] .air-quest-touch-entry[data-accepted='true'] .air-quest-touch-campaign {
+    border-color: transparent;
+    background: var(--lg-select-soft) border-box;
+    outline-color: var(--cp-magenta);
+}
+
+html[data-volt-touch='on'] .air-quest-touch-campaign-name {
+    color: var(--lg-text);
+}
+
+html[data-volt-touch='on'] .air-quest-touch-counter {
+    border-radius: 0;
+    background: var(--lg-card-sunken);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+html[data-volt-touch='on'] .air-quest-touch-counter[data-style='blue'] {
+    background: var(--lg-select-soft);
+}
+
+html[data-volt-touch='on'] .air-quest-touch-counter[data-style='green'] {
+    background: #10190b;
+    box-shadow: inset 0 0 0 1px rgba(183, 255, 62, 0.45);
+}
+
+html[data-volt-touch='on'] .air-quest-touch-block-header {
+    --air-round-fill: var(--lg-card-sunken);
+}
+
+html[data-volt-touch='on'] .air-quest-touch-block[data-accepted='true'] {
+    --air-round-fill: var(--lg-select-soft);
+    background: var(--cp-magenta);
+}
+
+html[data-volt-touch='on'] .air-quest-touch-block[data-accepted='true'] .air-quest-touch-block-header {
+    --air-round-fill: #2c0d23;
+    background: rgba(255, 62, 165, 0.6);
+}
+
+html[data-volt-touch='on'] :is(.air-quest-touch-block-header, .air-quest-touch-reward) {
+    color: var(--lg-text);
+}
+
+html[data-volt-touch='on'] .air-quest-touch-desc {
+    color: var(--lg-text-soft);
+}
+
+html[data-volt-touch='on'] .air-quest-touch-hint {
+    border-radius: 0;
+    background: var(--lg-card-sunken);
+    color: var(--lg-text-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+html[data-volt-touch='on'] :is(.air-quest-touch-cancel, .air-qc-touch-link) {
+    color: var(--lg-text-soft);
+}
+
+/* Activate is a plain button, like on the desktop; the button of the completed dialog is the lime main action. */
+html[data-volt-touch='on'] .air-quest-touch-accept {
+    color: var(--lg-text);
+}
+
+html[data-volt-touch='on'] :is(.air-quest-touch-accept, .air-qc-touch-primary)::before {
+    border: 0;
+    border-image: none;
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+html[data-volt-touch='on'] .air-quest-touch-accept:active::before {
+    background: var(--lg-card-sunken);
+    filter: none;
+}
+
+html[data-volt-touch='on'] .air-qc-touch-primary {
+    color: var(--cp-void);
+}
+
+html[data-volt-touch='on'] .air-qc-touch-primary::before {
+    background: var(--cp-lime);
+    box-shadow: 0 0 8px rgba(183, 255, 62, 0.3);
+}
+
+html[data-volt-touch='on'] .air-qc-touch-primary:active::before {
+    background: #9fe030;
+    filter: none;
+}
+
+html[data-volt-touch='on'] .air-qc-touch-banner {
+    background: var(--lg-select-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+html[data-volt-touch='on'] .air-qc-touch-reward strong {
+    color: var(--cp-cyan);
+}
