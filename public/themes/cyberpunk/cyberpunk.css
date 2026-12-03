@@ -1520,3 +1520,67 @@ input[type='radio']:checked,
     box-shadow: inset 0 0 0 1px var(--cp-magenta);
     color: var(--lg-text);
 }
+
+/* Friend requests: Volt paints the list and its footer white and the footer buttons black. */
+.habbo-friend-list :is(.hfl-requests, .hfl-request-footer) {
+    background: var(--lg-card-soft);
+}
+
+.habbo-friend-list .hfl-request-footer button {
+    color: var(--lg-text);
+}
+
+/* The add and follow icons are a black figure with a green mark; the figure is drawn light. */
+.habbo-friend-list :is(.hfl-action.add, .hfl-action.follow) {
+    filter: var(--cp-picture-lift);
+}
+
+/* ------------------------------------------------------------------ */
+/* Inventory, avatar editor, info stand, settings (dark text sweep)    */
+/* ------------------------------------------------------------------ */
+
+/* The open filter list of the inventory: the open list of the selects. */
+.volt-inventory-filter-menu {
+    color: var(--lg-text);
+}
+
+@layer volt-theme-force {
+    .volt-inventory-filter-menu::before {
+        border-color: var(--lg-control-edge) !important;
+        background: var(--cp-void) !important;
+    }
+
+    .volt-inventory-filter-option:is(.is-active, :hover) {
+        background: var(--lg-select-hover) !important;
+    }
+}
+
+.volt-inventory-filter-menu {
+    box-shadow: 0 0 14px rgba(62, 243, 255, 0.2), 0 12px 24px -8px rgba(0, 0, 0, 0.8);
+}
+
+.volt-inventory-filter-option[aria-selected='true'] {
+    background: var(--lg-select-soft);
+    box-shadow: inset 2px 0 0 var(--cp-magenta);
+}
+
+/* The save and wear arrows of the wardrobe slots are black pixel arrows; they are drawn light, cyan on hover. */
+.volt-avatar-editor :is(.volt-avatar-editor-wardrobe-slot-set, .volt-avatar-editor-wardrobe-slot-get) {
+    filter: var(--cp-picture-light);
+}
+
+.volt-avatar-editor :is(.volt-avatar-editor-wardrobe-slot-set, .volt-avatar-editor-wardrobe-slot-get):hover {
+    filter: var(--cp-picture-cyan);
+}
+
+/* The badge leaderboard is an art window: its gold and beige frame stays, so its text pictures stay dark as drawn. */
+.volt-badge-leaderboard__window :is([data-native-text] > canvas, span > canvas[aria-hidden='true']) {
+    filter: none;
+}
+
+/* Game center: the snow art stays. Two texts below it stand on the dark window, but Volt writes them black inline. */
+@layer volt-theme-force {
+    .snowwar-text:is([data-air-name='games.lobby.get.games'], [data-air-name='games.lobby.get.vip']) {
+        color: var(--lg-text) !important;
+    }
+}
