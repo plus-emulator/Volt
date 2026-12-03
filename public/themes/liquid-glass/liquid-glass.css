@@ -5241,6 +5241,11 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
     background: var(--lg-card);
 }
 
+/* The white square that Volt lays under an active field would show outside the round corners; the field is white itself. */
+.native0-frame .native0-input-bg:has(+ textarea.native0-input) {
+    background: transparent;
+}
+
 /* ------------------------------------------------------------------ */
 /* Settings windows: light glass with dark text                        */
 /* ------------------------------------------------------------------ */
