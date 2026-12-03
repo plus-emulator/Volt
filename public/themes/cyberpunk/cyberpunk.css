@@ -1545,3 +1545,51 @@ img.volt-group-native__badge {
 .user-settings-window:has(.body-image.pet) [class~='text-[#000000]'] {
     color: var(--lg-text);
 }
+
+/* ------------------------------------------------------------------ */
+/* Plugin status and command list                                      */
+/* ------------------------------------------------------------------ */
+
+[data-volt-status] [class~='text-[#000000]'] {
+    color: var(--lg-text);
+}
+
+/* "running" is a state, not an action: a light green, not the lime of the main button. */
+[data-volt-status] [class~='text-(--habbo-success)'] {
+    color: #6fe39a;
+}
+
+[data-volt-status][class~='border-[#c8c8c8]'] {
+    border-color: var(--lg-hairline);
+}
+
+.volt-alert-command-list .notification-command-copy {
+    color: var(--lg-text-muted);
+}
+
+/* A row under the mouse is a list row: the hover fill, no magenta edge and no white top line. */
+@layer volt-theme-force {
+    .notification-command-row:hover {
+        border-color: var(--lg-hairline) !important;
+        box-shadow: none !important;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Windows of plugins (hello, showcase)                                */
+/* ------------------------------------------------------------------ */
+
+/* The Text part of the plugin kit writes black by default; in a plugin window it is the light body text. */
+[data-volt-plugin] [class~='text-[#000000]'] {
+    color: var(--lg-text);
+}
+
+/* The label of a plugin kit tab sets its own font and colour; it takes those of the tab. */
+@layer volt-theme-force {
+    [data-volt-plugin] [data-volt-part='tab'] .volt-card-tab-item-label {
+        color: inherit !important;
+        font: inherit !important;
+        letter-spacing: inherit !important;
+        text-shadow: inherit !important;
+    }
+}
