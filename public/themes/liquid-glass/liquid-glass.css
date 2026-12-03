@@ -9524,13 +9524,13 @@ html:not([data-volt-touch='on']) .volt-wired--official .volt-wired__shell-close 
     filter: grayscale(1) brightness(0.6);
 }
 
-/* The progress pill is as wide as the reward band above it, with its text in the middle. */
+/* The progress pill is as wide as the reward band above it, with its text in the middle. Volt sets 112 px inline. */
 .air-dt-progress {
-    width: 110px;
+    width: 110px !important;
 }
 
 .air-dt-progress .air-achievement-text {
-    translate: -2px 0;
+    translate: -3px 0;
 }
 
 /* ------------------------------------------------------------------ */
