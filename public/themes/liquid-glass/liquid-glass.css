@@ -755,9 +755,10 @@ html:not([data-volt-touch='on']) .volt-card-shell.habbopages.volt-card-frame-3 >
     translate: 0 1px;
 }
 
-/* Keyboard focus: one ring for every control. It follows the round shape and keeps a gap, so it reads on glass and on colour. */
+/* Keyboard focus: one ring for every control. It follows the round shape and keeps a gap, so it reads on glass and on colour.
+   An open drop-down list covers its field, so an open field has no ring; an open fold-out section keeps it. */
 @layer volt-theme-force {
-    :focus-visible:not(input:is([type='text'], [type='search'], [type='password'], [type='number'], [type='email'], :not([type])), textarea, canvas, [aria-expanded='true']) {
+    :focus-visible:not(input:is([type='text'], [type='search'], [type='password'], [type='number'], [type='email'], :not([type])), textarea, canvas, :where([aria-haspopup], [role='combobox'], [class*='dropdown'])[aria-expanded='true']) {
         outline: 2px solid var(--lg-focus) !important;
         outline-offset: 1px !important;
     }
