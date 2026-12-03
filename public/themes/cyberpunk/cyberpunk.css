@@ -3733,3 +3733,25 @@ img.volt-group-native__badge {
 .volt-badge-leaderboard__button:disabled .volt-badge-leaderboard__button-label > canvas {
     filter: var(--cp-picture-muted);
 }
+
+/* ------------------------------------------------------------------ */
+/* Room previews: the picture keeps its colours in a dark framed well  */
+/* ------------------------------------------------------------------ */
+
+/* The floor runs to the sides of the picture, so the frame is drawn over it. */
+.volt-inventory-furni-preview-stage {
+    background: var(--lg-card-sunken);
+}
+
+.volt-inventory-furni-preview-stage::after,
+.volt-catalog-offer-preview::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    pointer-events: none;
+}
+
+.volt-catalog-offer-preview {
+    background: var(--lg-card-sunken);
+}
