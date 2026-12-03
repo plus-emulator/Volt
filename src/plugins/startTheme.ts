@@ -1,9 +1,10 @@
-import { GetConfiguration } from '@volt/renderer';
+import { CreateLinkEvent, GetConfiguration } from '@volt/renderer';
 import { ComponentType } from 'react';
 import { localizeWithFallback } from '../api';
 import { version as CONTRACT_VERSION } from '../../packages/plugin-sdk/contract/parts.json';
 import type { VoltTheme, VoltThemeApi } from '../../packages/plugin-sdk';
 import { isPartId, usePartReplacements } from '../shell/interfaceParts';
+import { gameDataApi, readOnlyState } from './createExtensionApi';
 import { getDevTarget, watchDevBuilds } from './devMode';
 import { openFreezeCheck } from './freezeCheck';
 import { afterNextFrame, fetchJson, folderFileUrl, isSafeMode, isValidThemeId, LOAD_TIME_LIMIT_MS, styleFileUrls, THEME_ID_RULE, versionedUrl, withTimeLimit } from './loading';
@@ -204,7 +205,16 @@ const createThemeApi = (themeId: string, baseUrl: string, version: string): Volt
         }
     },
     asset: (path) => versionedUrl(folderFileUrl(path, baseUrl, 'theme.asset()'), version),
-    choices: { use: () => useThemeChoice(), pick: pickTheme }
+    choices: { use: () => useThemeChoice(), pick: pickTheme },
+    state: readOnlyState,
+    gameData: gameDataApi,
+    links: {
+        open: (link) => {
+            if (typeof link !== 'string') throw new TypeError('links.open() needs a text');
+
+            CreateLinkEvent(link);
+        }
+    }
 });
 
 const runThemeCode = async (themeId: string, baseUrl: string, version: string, entry: string) => {

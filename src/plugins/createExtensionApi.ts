@@ -85,6 +85,55 @@ const wantInventory = () => {
     if (!pluginState.getState().isInventoryWanted) queueMicrotask(() => pluginState.setState({ isInventoryWanted: true }));
 };
 
+/** Read only, and the same for every plugin and the theme. */
+export const readOnlyState: PluginStateApi = {
+    player: stateValue('player'),
+    permissions: stateValue('permissions'),
+    room: stateValue('room'),
+    currencies: stateValue('currencies'),
+    inventory: stateValue('inventory', wantInventory),
+    config: (key, fallback) => {
+        if (typeof key !== 'string') throw new TypeError('state.config() needs a key');
+
+        return GetConfiguration().getValue(key, fallback);
+    }
+};
+
+export const gameDataApi: PluginGameData = {
+    furni: (typeId, kind = 'floor') => {
+        const session = GetSessionDataManager();
+        const data = kind === 'wall' ? session.getWallItemData(typeId) : session.getFloorItemData(typeId);
+
+        if (!data) return null;
+
+        const engine = GetRoomEngine();
+
+        return {
+            typeId,
+            kind,
+            className: data.className,
+            name: data.name,
+            description: data.description,
+            iconUrl: (kind === 'wall' ? engine.getFurnitureWallIconUrl(typeId) : engine.getFurnitureFloorIconUrl(typeId)) ?? ''
+        };
+    },
+    badge: (code) => {
+        checkText(code, 'gameData.badge()');
+
+        return { code, name: LocalizeBadgeName(code), description: LocalizeBadgeDescription(code), imageUrl: GetSessionDataManager().getBadgeUrl(code) };
+    },
+    currency: (type) => {
+        const key = type === -1 ? 'purse_coins' : `achievements.activitypoint.${type}`;
+        const localization = GetLocalizationManager();
+
+        return {
+            type,
+            name: localization.hasValue(key) ? localization.getValue(key, false) : String(type),
+            iconUrl: String(GetConfiguration().getValue<string>('currency.asset.icon.url', '')).replace('%type%', String(type))
+        };
+    }
+};
+
 /** The values of `volt.settings` of each plugin, so every part that reads one draws again when it changes. */
 const settingsListeners = new Map<string, Set<() => void>>();
 
@@ -303,53 +352,6 @@ export const createExtensionApi = ({ plugin, record, ownId, text, storage }: Plu
         }
     };
 
-    const state: PluginStateApi = {
-        player: stateValue('player'),
-        permissions: stateValue('permissions'),
-        room: stateValue('room'),
-        currencies: stateValue('currencies'),
-        inventory: stateValue('inventory', wantInventory),
-        config: (key, fallback) => {
-            if (typeof key !== 'string') throw new TypeError('state.config() needs a key');
-
-            return GetConfiguration().getValue(key, fallback);
-        }
-    };
-
-    const gameData: PluginGameData = {
-        furni: (typeId, kind = 'floor') => {
-            const session = GetSessionDataManager();
-            const data = kind === 'wall' ? session.getWallItemData(typeId) : session.getFloorItemData(typeId);
-
-            if (!data) return null;
-
-            const engine = GetRoomEngine();
-
-            return {
-                typeId,
-                kind,
-                className: data.className,
-                name: data.name,
-                description: data.description,
-                iconUrl: (kind === 'wall' ? engine.getFurnitureWallIconUrl(typeId) : engine.getFurnitureFloorIconUrl(typeId)) ?? ''
-            };
-        },
-        badge: (code) => {
-            checkText(code, 'gameData.badge()');
-
-            return { code, name: LocalizeBadgeName(code), description: LocalizeBadgeDescription(code), imageUrl: GetSessionDataManager().getBadgeUrl(code) };
-        },
-        currency: (type) => {
-            const key = type === -1 ? 'purse_coins' : `achievements.activitypoint.${type}`;
-            const localization = GetLocalizationManager();
-
-            return {
-                type,
-                name: localization.hasValue(key) ? localization.getValue(key, false) : String(type),
-                iconUrl: String(GetConfiguration().getValue<string>('currency.asset.icon.url', '')).replace('%type%', String(type))
-            };
-        }
-    };
 
     const events: PluginEvents = {
         on: (name, handler) => {
@@ -379,5 +381,5 @@ export const createExtensionApi = ({ plugin, record, ownId, text, storage }: Plu
         }
     };
 
-    return { menus, roomTools, chat, settings, screen, notifications, sounds, state, gameData, events, hooks };
+    return { menus, roomTools, chat, settings, screen, notifications, sounds, state: readOnlyState, gameData: gameDataApi, events, hooks };
 };

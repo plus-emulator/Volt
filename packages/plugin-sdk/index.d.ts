@@ -912,6 +912,16 @@ export interface VoltThemeApi {
     asset(path: string): string;
     /** The themes the player can pick. A theme that replaces the settings window or the root should offer the pick, for example with `ThemePicker`. */
     readonly choices: ThemeChoices;
+    /** The same read-only values as `volt.state` of a plugin, such as the purse: `theme.state.currencies.use()`. */
+    readonly state: PluginStateApi;
+    /** The same names and pictures as `volt.gameData` of a plugin. */
+    readonly gameData: PluginGameData;
+    readonly links: ThemeLinks;
+}
+
+export interface ThemeLinks {
+    /** Opens a Volt link, for example `catalog/open` or `habboUI/open/hccenter`. See the list of links in extension-points.md. */
+    open(link: string): void;
 }
 
 export interface ThemeOption {

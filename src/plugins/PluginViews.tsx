@@ -138,7 +138,8 @@ export const PluginWindowsView: FC<{}> = () => {
     const dialogs = usePluginParts((state) => state.dialogs);
     const isStatusOpen = usePluginParts((state) => state.isStatusOpen);
     const isStaff = useHasPermission(Permission.ModerationTool);
-    const hasPlugins = usePluginStatus((state) => Object.keys(state.plugins).length > 0);
+    // Plugins and theme code read the values that the host keeps.
+    const needsState = usePluginStatus((state) => state.theme !== null || Object.keys(state.plugins).length > 0);
 
     useEffect(() => markHotelReady(), []);
 
@@ -159,7 +160,7 @@ export const PluginWindowsView: FC<{}> = () => {
 
     return (
         <>
-            {hasPlugins && (
+            {needsState && (
                 <Suspense fallback={null}>
                     <PluginStateHost />
                 </Suspense>
