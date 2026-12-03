@@ -897,6 +897,26 @@ img.volt-group-native__badge {
     }
 }
 
+/* List boxes (reporters and messages of the issue handler) are filled white inline: they are wells. */
+@layer volt-theme-force {
+    .native0-frame .native0-box[style*='background-color: rgb(255, 255, 255)'] {
+        background-color: var(--lg-card-sunken) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    }
+}
+
+/* Close as useless is a danger button: dark text on the red fill. */
+@layer volt-theme-force {
+    .native0-frame[aria-label='Issue handling'] .native0-button[style^='left: 0px; top: 0px; width: 110px'] .native0-button__label {
+        color: var(--cp-void) !important;
+    }
+}
+
+/* The user and room icons of an issue row are black on white: drawn white on black. */
+.native0-frame[aria-label='Issue browser'] img[style*='width: 20px'] {
+    filter: invert(1);
+}
+
 /* A check box draws its tick in its picture on white. Inverted and laid over with screen, only a light tick shows on
    the dark box. */
 .native0-checkbox > canvas.native-skin {
