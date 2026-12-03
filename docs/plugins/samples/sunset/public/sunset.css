@@ -13,3 +13,8 @@
         text-transform: uppercase !important;
     }
 }
+
+/* One window by its name: the header of the navigator only. */
+[data-volt-window="navigator"] [data-volt-part="window-header"] {
+    letter-spacing: 1px;
+}
