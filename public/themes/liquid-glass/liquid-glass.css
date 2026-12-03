@@ -223,7 +223,8 @@
         line-height: 20px !important;
     }
 
-    .volt-inventory-window.volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-title {
+    .volt-inventory-window.volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-title,
+    .volt-card-shell.volt-card-frame-3:is(.volt-native-alert, .volt-native-confirm):not(.volt-help-alert) > .volt-card-header-shell .volt-card-title {
         top: 2px !important;
     }
 
@@ -312,6 +313,12 @@
 
 [data-volt-part='window-close']::after {
     transform: rotate(-45deg);
+}
+
+/* The messenger places its close button 1 px lower and 1 px further right than the other windows. */
+html:not([data-volt-touch='on']) .messenger-window > .messenger-minimize {
+    top: 8px;
+    right: 9px;
 }
 
 /* The Mod Tools window keeps its title on the left; the close button has the place of the other windows, and the
@@ -624,10 +631,10 @@ html:not([data-volt-touch='on']) .volt-card-shell.habbopages.volt-card-frame-3 >
     background: var(--lg-card-sunken);
 }
 
-/* The caption is white with a dark shadow. The filter keeps the white as dark text and drops the shadow, so no grey
-   halo stays around the letters on the light pill. */
+/* The caption is white with a dark shadow and a faint white glow. The filter keeps only the full white strokes as dark
+   text and drops the shadow and the glow, so no grey halo stays around the letters on the light pill. */
 .air-skin-button[data-air-kind='black'] .air-skin-button__caption {
-    filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='0 0 0 0 .125 0 0 0 0 .141 0 0 0 0 .176 .333 .333 .334 1 -1'/%3E%3C/filter%3E%3C/svg%3E#t");
+    filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='0 0 0 0 .125 0 0 0 0 .141 0 0 0 0 .176 1 1 1 3 -5'/%3E%3C/filter%3E%3C/svg%3E#t");
 }
 
 @layer volt-theme-force {
@@ -748,9 +755,10 @@ html:not([data-volt-touch='on']) .volt-card-shell.habbopages.volt-card-frame-3 >
     translate: 0 1px;
 }
 
-/* Keyboard focus: one ring for every control. It follows the round shape and keeps a gap, so it reads on glass and on colour. */
+/* Keyboard focus: one ring for every control. It follows the round shape and keeps a gap, so it reads on glass and on colour.
+   An open drop-down list covers its field, so an open field has no ring; an open fold-out section keeps it. */
 @layer volt-theme-force {
-    :focus-visible:not(input:is([type='text'], [type='search'], [type='password'], [type='number'], [type='email'], :not([type])), textarea, canvas, [aria-expanded='true']) {
+    :focus-visible:not(input:is([type='text'], [type='search'], [type='password'], [type='number'], [type='email'], :not([type])), textarea, canvas, :where([aria-haspopup], [role='combobox'], [class*='dropdown'])[aria-expanded='true']) {
         outline: 2px solid var(--lg-focus) !important;
         outline-offset: 1px !important;
     }
@@ -766,8 +774,9 @@ html:not([data-volt-touch='on']) .volt-card-shell.habbopages.volt-card-frame-3 >
         border-radius: var(--lg-radius-full) !important;
     }
 
-    /* A select is a field: with the keyboard focus it shows the blue edge and the soft ring of a text field. */
-    .habbo-dropmenu:focus-visible:focus {
+    /* A select is a field: with the keyboard focus it shows the blue edge and the soft ring of a text field. Open, the
+       list covers it, so it has no ring. */
+    .habbo-dropmenu:focus-visible:focus:not([aria-expanded='true']) {
         border-color: var(--lg-select-edge) !important;
         outline: 0 !important;
         box-shadow: var(--lg-field-ring) !important;
@@ -835,6 +844,11 @@ input[type='checkbox'],
     transition: transform var(--lg-motion) var(--lg-ease);
 }
 
+/* In a centred row the top margin meant for a line of text pushes the box below the middle of its label. */
+.items-center > .form-check-input[type='checkbox'] {
+    margin-top: 0;
+}
+
 input[type='checkbox']:checked,
 .form-check-input[type='checkbox']:checked {
     border-color: rgba(20, 110, 50, 0.4);
@@ -853,11 +867,11 @@ input[type='radio'],
     image-rendering: auto;
 }
 
-/* A chosen radio button is "on" like a ticked check box, so both use the same green. */
+/* A chosen radio button is a pick among several, so it has the blue of the other selections. Green is for "on". */
 input[type='radio']:checked,
 .form-check-input[type='radio']:checked {
-    border-color: rgba(20, 110, 50, 0.4);
-    background: radial-gradient(circle, #ffffff 0 3px, var(--lg-on) 3.5px);
+    border-color: var(--lg-select-edge);
+    background: radial-gradient(circle, #ffffff 0 3px, var(--lg-select) 3.5px);
 }
 
 input[type='checkbox']:active,
@@ -1123,6 +1137,7 @@ input[type='radio']:active {
     }
 
     [data-volt-part='menu-item']:active {
+        background: var(--lg-card-sunken) !important;
         translate: 0 1px !important;
     }
 
@@ -1281,7 +1296,9 @@ input[type='radio']:active {
     image-rendering: auto;
 }
 
+/* Folded, the menu is one small pill; 1 px lower the arrow is on its middle line. */
 [data-volt-part='menu']:is(.volt-avatar-action-menu--classic, .volt-avatar-action-menu--own).menu-hidden .volt-context-menu-footer::before {
+    top: 5px;
     background: var(--lg-chevron-up) center / 10px 10px no-repeat;
 }
 
@@ -1569,8 +1586,19 @@ input[type='radio']:active {
     transform: rotate(45deg);
 }
 
-.tb-collapse:focus-visible {
-    border-radius: var(--lg-radius-sm);
+/* The arrow stands in the round end of its group. Its ring is a small pill around the arrow, inside the curve. */
+@layer volt-theme-force {
+    .tb-collapse.tb-collapse:focus-visible {
+        outline: 0 !important;
+    }
+}
+
+.tb-collapse:focus-visible::after {
+    content: '';
+    position: absolute;
+    inset: 10px 1px;
+    border-radius: var(--lg-radius-full);
+    box-shadow: inset 0 0 0 2px var(--lg-focus);
 }
 
 .tb-collapse--right::before {
@@ -1685,7 +1713,7 @@ input[type='radio']:active {
 }
 
 /* The toolbar group floats higher, so the menu above it moves up as well and keeps 5 px to the group. */
-.volt-toolbar-me-popup {
+html:not([data-volt-touch='on']) .volt-toolbar-me-popup {
     translate: 3px -8px;
 }
 
@@ -1694,20 +1722,24 @@ input[type='radio']:active {
     display: none;
 }
 
-/* The hover fill reaches 2 px from the top and the bottom of the menu and keeps 4 px around the icon and the label. */
+/* The hover fill reaches 2 px from the top and the bottom of the menu and keeps 4 px around the icon and the label.
+   The touch menu keeps the larger items of Volt, with the label under the 44 px icon. */
 .volt-toolbar-me-popup .tbme-item {
-    align-self: flex-start;
-    height: 49px;
-    margin-top: -3px;
     border-radius: var(--lg-radius-sm);
     color: var(--lg-text);
 }
 
-.volt-toolbar-me-popup .tbme-item > .volt-icon {
+html:not([data-volt-touch='on']) .volt-toolbar-me-popup .tbme-item {
+    align-self: flex-start;
+    height: 49px;
+    margin-top: -3px;
+}
+
+html:not([data-volt-touch='on']) .volt-toolbar-me-popup .tbme-item > .volt-icon {
     translate: 0 4px;
 }
 
-.volt-toolbar-me-popup .tbme-item > span:last-of-type {
+html:not([data-volt-touch='on']) .volt-toolbar-me-popup .tbme-item > span:last-of-type {
     top: 34px;
 }
 
@@ -1723,7 +1755,7 @@ input[type='radio']:active {
     }
 
     /* The ring of a focused field lies inside the chat field, so it stays light over a dark room. */
-    [data-volt-part='chat-field'].swf-chat-input:focus-within {
+    [data-volt-part='chat-field'].swf-chat-input:has(input:focus) {
         box-shadow: inset 0 0 0 1px var(--lg-select-edge), inset 0 0 0 3px rgba(99, 197, 233, 0.3), var(--lg-shadow-bar) !important;
     }
 
@@ -1753,6 +1785,11 @@ input[type='radio']:active {
 /* 6 px higher than Volt places it, so it keeps a clear gap above the end of the toolbar group. */
 html:not([data-volt-touch='on']) [data-volt-part='chat-field'].swf-chat-input {
     translate: 0 -6px;
+}
+
+/* The text box sits 1 px above the middle of the pill; 1 px lower its capitals are in the middle. */
+html:not([data-volt-touch='on']) [data-volt-part='chat-field'] .swf-chat-input-field {
+    translate: 0 1px;
 }
 
 [data-volt-part='chat-field'] .swf-chat-style-trigger {
@@ -1787,24 +1824,55 @@ html:not([data-volt-touch='on']) [data-volt-part='chat-field'].swf-chat-input {
     border-image: none;
 }
 
-/* The sticky note is drawn as pixel art at its real size (26 px), so it stays sharp and fits the round end of the pill. */
+/* The sticky note of the game at its real size, without the edges drawn for the dark chat bubble, so it fits inside
+   the focus ring of the pill. It moves 5 px left, so the clip stays inside the round end of the pill. The picture lies
+   on ::before, so the round focus ring does not clip it. */
 [data-volt-part='chat-field'] .habbicon-chat-trigger {
+    margin-left: 11px;
     border-radius: var(--lg-radius-full);
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' shape-rendering='crispEdges'%3E%3Cpath d='M0 4h22v14l-8 8H0z' fill='%23000'/%3E%3Cpath d='M1 5h20v13l-7 7H1z' fill='%23f9da6e'/%3E%3Cpath d='M2 6h18v12h-18z' fill='%23e7a35a'/%3E%3Cpath d='M2 18h12v1h-12z' fill='%23e08e44'/%3E%3Cpath d='M2 19h12v5h-12z' fill='%23f2ca4e'/%3E%3Cpath d='M14 18h7l-7 7z' fill='%23eaeaea'/%3E%3Cpath d='M14 18h6v1h-6z' fill='%23fefefc'/%3E%3Cpath d='M14 24l6-6h1l-7 7z' fill='%23a0a0a0'/%3E%3Cpath d='M16 0h6a4 4 0 0 1 4 4v2a4 4 0 0 1 -4 4h-6a4 4 0 0 1 -4 -4v-2a4 4 0 0 1 4 -4zM16 1h6a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-6a3 3 0 0 1 -3 -3v-2a3 3 0 0 1 3 -3z' fill='%23000' fill-rule='evenodd'/%3E%3Cpath d='M16 1h6a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-6a3 3 0 0 1 -3 -3v-2a3 3 0 0 1 3 -3zM17 3h4a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-4a2 2 0 0 1 -2 -2v-0a2 2 0 0 1 2 -2z' fill='%23d1e5f0' fill-rule='evenodd'/%3E%3Cpath d='M15 1h8v1h-8z' fill='%23fff'/%3E%3Cpath d='M17 3h4a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-4a2 2 0 0 1 -2 -2v-0a2 2 0 0 1 2 -2zM17 4h4a1 1 0 0 1 1 1v0a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-0a1 1 0 0 1 1 -1z' fill='%23000' fill-rule='evenodd'/%3E%3C/svg%3E") center / 26px 26px no-repeat;
+    background: none;
     transition: transform var(--lg-motion) var(--lg-ease);
 }
 
-[data-volt-part='chat-field'] .habbicon-chat-trigger::before,
+[data-volt-part='chat-field'] .habbicon-chat-trigger::before {
+    display: block;
+    inset: 2px auto auto 1px;
+    width: 38px;
+    height: 33px;
+    background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACYAAAAhCAYAAAC1ONkWAAACZElEQVR42u2Xv2tTURTHP+e9FysFOxSXKlhwEAeRTp1c3IogLilopSAddHLtrGMCrg5KIlIoNUl/vLyU1z+goG4iSrGgoGgL1aKOTd67xyG+2B9Jmwq3ydADd3lwuJ/zPed+733QBZGemNT0xKRu/+atT41pJ2AGxqclgSrmMgCMgpbyWQFw6JJQVYq5DIlyXqeBSvmsjIICFHMZirkMo6Ce5XbtK1J6YrIBt2fGbEJF+m+v92u/6zTiNoUEeLu2iYjYA9sOlQAlIRrvo+GJv4gWwHZDvVr9yr2rl1rZxM5WikExdlu5HWp9aqypXZTy2SaZDtbsIoG6P9IcqlWYPXiW4mnlHYN3ptty/ms3dxZgpZWqMcMXzvFy5TOPF98wMDK0r11cvz3O5YuDOzQTG1fS+bs+rz9+QeUkEBNFBtd1WxdCjapRek3EwwePKOWzYqWVn57cYOjMaTBbYCIc14CJWi6JXU6JNqCsnspvU7cYONt/0GztuZ6stvIwr4tW0TWvi2OwY7CjDm/r+8aRbigKkSMHgwH0X+m1DtQjKQBc9Vhb/tke2JEoZcDgUNMYg3YOrG+43H3D3zdcxpgI1RiNDRobomoNEykfVlbJP3veOcU2fmziII1/Rtd1qVQqqCoLc0EbYMaWD7mN95XjOARBgIhQeDFHuBTIwfnWnKwOlUqlGkrNzs63BWXdYFUV3/fr7VsoEwS+dHT4E6XCMERVKBbmKZcX5DD51obf930ACoUC4dKiHDbfM7j8Wq4CMVVj8HZdF1vGo0fqhhiLQ48KVam1rC45SyLCzMwMYRjK/xT2B5gBJccYBwEVAAAAAElFTkSuQmCC") 0 0 / 38px 33px no-repeat;
+    image-rendering: pixelated;
+}
+
 [data-volt-part='chat-field'] .habbicon-chat-trigger::after {
     display: none;
 }
+
+/* The note fills the height of the pill, so the focus ring lies on the edge of the picture, inside the pill. */
+@layer volt-theme-force {
+    [data-volt-part='chat-field'] .habbicon-chat-trigger.habbicon-chat-trigger:focus-visible {
+        outline: 0 !important;
+    }
+}
+
+[data-volt-part='chat-field'] .habbicon-chat-trigger:focus-visible::after {
+    content: '';
+    display: block;
+    position: absolute;
+    inset: 2px auto auto 1px;
+    width: 38px;
+    height: 33px;
+    border-radius: calc(8px * var(--lg-round));
+    background: none;
+    box-shadow: inset 0 0 0 2px var(--lg-focus);
+}
+
 
 /* The help button is the white round help button of the window headers, centred in the 38 px pill,
    with the same gap to the sticky note as the note has to the end of the pill. */
 [data-volt-part='chat-field'] .swf-chat-help-button,
 [data-volt-part='chat-field'] .swf-chat-help-button:is(:hover, :active) {
     top: 9px;
-    left: 404px;
+    left: 393px;
     border-radius: var(--lg-radius-full);
     background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7.6 7.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.7v.4' fill='none' stroke='%233b4150' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='14.6' r='1.1' fill='%233b4150'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
     box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
@@ -1867,6 +1935,14 @@ html:not([data-volt-touch='on']) [data-volt-part='chat-field'].swf-chat-input {
 .swf-chat-style-option.is-active:hover {
     border-image: none;
     background: var(--lg-select-soft);
+}
+
+/* The focus ring lies inside the cell like the ring of the picked style, so it keeps the room of the hover fill and
+   stays clear of the menu edge. */
+@layer volt-theme-force {
+    .swf-chat-style-option.swf-chat-style-option:focus-visible {
+        outline-offset: -2px !important;
+    }
 }
 
 /* The ring lies above the preview, which fills the whole cell. */
@@ -2006,6 +2082,10 @@ html:not([data-volt-touch='on']) [data-volt-part='chat-field'].swf-chat-input {
         background: var(--lg-select-soft) !important;
     }
 
+    [data-volt-part='purse'] :is(.volt-purse__btn--join, .volt-purse__btn--earnings):active::before {
+        background: var(--lg-card-sunken) !important;
+    }
+
     [data-volt-part='purse'] .volt-purse__btn--help:hover {
         background: #3a82c6 !important;
     }
@@ -2083,8 +2163,21 @@ html:not([data-volt-touch='on']) [data-volt-part='chat-field'].swf-chat-input {
     filter: brightness(0.25);
 }
 
-[data-volt-part='purse'] :is(.volt-purse-button, .volt-purse__btn--join, .volt-purse__btn--earnings):focus-visible {
+[data-volt-part='purse'] :is(.volt-purse__btn--join, .volt-purse__btn--earnings):focus-visible {
     border-radius: calc(8px * var(--lg-round));
+}
+
+/* The amount rows touch each other, so the ring lies on the edge of the row and clears the row above and below. It
+   goes round the number box, which reaches left of the button. */
+@layer volt-theme-force {
+    [data-volt-part='purse'] .volt-purse-button.volt-purse-button:focus-visible {
+        outline: 0 !important;
+    }
+}
+
+[data-volt-part='purse'] .volt-purse-button:focus-visible .volt-purse-button__clip {
+    border-radius: calc(8px * var(--lg-round));
+    outline: 2px solid var(--lg-focus);
 }
 
 [data-volt-part='purse'] :is(.volt-purse__btn--help, .volt-purse__btn--logout, .volt-purse__btn--settings):active {
@@ -2706,6 +2799,11 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
         border-radius: calc(6px * var(--lg-round)) !important;
     }
 
+    /* The user count covers almost the whole height of a room row, so the ring of the row is drawn above it. */
+    .volt-navigator-air .volt-navigator-air__row:focus-visible {
+        outline: 0 !important;
+    }
+
     .volt-navigator-air .volt-navigator-air__room-info:focus-visible {
         outline-offset: 0 !important;
         border-radius: var(--lg-radius-full) !important;
@@ -2715,6 +2813,20 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
         outline-offset: 1px !important;
         border-radius: var(--lg-radius-card) !important;
     }
+}
+
+.volt-navigator-air .volt-navigator-air__row:focus-visible::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: calc(6px * var(--lg-round));
+    box-shadow: inset 0 0 0 2px var(--lg-focus);
+    pointer-events: none;
+}
+
+/* The ring inside the category title keeps a gap after the last letter. */
+.volt-navigator-air__category-toggle {
+    padding-right: 4px;
 }
 
 /* A closed category card has the height and the button places of an open empty one. */
@@ -3115,7 +3227,7 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
         outline: 0 !important;
     }
 
-    .volt-catalog-window :is(.volt-catalog-search-shell, .volt-cfp-voucher-input):focus-within {
+    .volt-catalog-window :is(.volt-catalog-search-shell, .volt-cfp-voucher-input):has(input:focus) {
         box-shadow: var(--lg-field-focus) !important;
     }
 
@@ -3284,11 +3396,22 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
     }
 }
 
-/* A long page name ends 8 px before the card edge and fades out there. It is a text picture, so it cannot get an ellipsis. */
+/* A page name is a text picture, so it cannot get an ellipsis. Only a name that does not fit fades out at the end:
+   the scroll timeline of the label is active only while the label overflows. */
 .volt-catalog-window .volt-catalog-navigation-item .volt-catalog-navigation-label {
-    right: 8px;
-    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 14px), transparent);
-    mask-image: linear-gradient(90deg, #000 calc(100% - 14px), transparent);
+    animation: lg-catalog-label-fade linear both;
+    animation-timeline: scroll(self x);
+}
+
+.volt-catalog-window .volt-catalog-navigation-scroll-area:has(> .volt-classic-scrollbar[data-visible='true']) .volt-catalog-navigation-item .volt-catalog-navigation-label {
+    right: 3px;
+}
+
+@keyframes lg-catalog-label-fade {
+    from, to {
+        -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 14px), transparent);
+        mask-image: linear-gradient(90deg, #000 calc(100% - 14px), transparent);
+    }
 }
 
 /* A hovered or selected row of the page list ends before the scroll bar and keeps a gap to the card edge. */
@@ -3313,6 +3436,15 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
 
 .volt-catalog-window .volt-catalog-search-helper canvas {
     filter: brightness(0.6);
+}
+
+/* Grey and red text pictures that lie on the glass get a darker tone of their colour, so they keep 4.5 to 1 over a dark room. */
+.volt-catalog-window :is(.volt-catalog-standard-spinner-label, .volt-catalog-total-price-label) canvas {
+    filter: brightness(0.7);
+}
+
+.volt-catalog-window :is(.volt-bc-trial-warning, .volt-air-bundle-special-text) canvas {
+    filter: brightness(0.75);
 }
 
 .volt-catalog-window .volt-catalog-navigation-item.is-active .volt-catalog-navigation-caret {
@@ -3473,12 +3605,13 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
 
 /* Purchase confirmation and gift dialogs of the catalog. */
 @layer volt-theme-force {
-    /* 26 px and the 1 px ring outside: 28 px like the other buttons of the catalogue. */
+    /* 28 px like the other plain buttons, on the middle line of the 27 px row. */
     .volt-catalog-purchase-confirm-button.is-cancel,
     .volt-catalog-purchase-confirm-button.is-buy {
-        height: 26px !important;
-        min-height: 26px !important;
-        max-height: 26px !important;
+        top: -1px !important;
+        height: 28px !important;
+        min-height: 28px !important;
+        max-height: 28px !important;
         padding: 0 0 2px !important;
         border-image: none !important;
         border-radius: var(--lg-radius-full) !important;
@@ -3771,11 +3904,18 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
     overflow-clip-margin: 3px;
 }
 
+/* The pencil and the cross sit in the middle of their round button, so its focus ring is even around them. */
+html:not([data-volt-touch='on']) .volt-catalog-window .volt-catalog-search-pen {
+    background-position: center;
+}
+
 /* Keyboard focus. The pencil button is round. Rows, tiles and the buttons of the bottom row touch the edge of a box
    that cuts what lies outside it, so their ring lies inside them. */
 @layer volt-theme-force {
+    /* The ring of the pencil lies inside the end of the field, which shows no ring of its own then. */
     .volt-catalog-window .volt-catalog-search-pen:focus-visible {
         border-radius: var(--lg-radius-full) !important;
+        outline-offset: -2px !important;
     }
 
     .volt-catalog-window :is(.volt-catalog-navigation-item, .layout-grid-item, .volt-catalog-standard-button):focus-visible {
@@ -3868,7 +4008,7 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
         background: var(--lg-card-soft) !important;
     }
 
-    .volt-inventory-window .volt-inventory-filter-search:focus-within::before {
+    .volt-inventory-window .volt-inventory-filter-search:has(input:focus)::before {
         border-color: var(--lg-select-edge) !important;
     }
 
@@ -3894,7 +4034,7 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
     }
 
     .volt-inventory-window .volt-inventory-filter-clear:focus-visible {
-        outline-offset: 0 !important;
+        outline-offset: -2px !important;
     }
 }
 
@@ -3959,7 +4099,7 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
     height: 21px;
 }
 
-.volt-inventory-window .volt-inventory-filter-search:focus-within::before {
+.volt-inventory-window .volt-inventory-filter-search:has(input:focus)::before {
     border-color: var(--lg-select-edge);
     box-shadow: var(--lg-field-ring);
 }
@@ -4186,6 +4326,11 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
 .hfl-search-heading.alternate,
 .hfl-search-result.alternate {
     background: var(--lg-card);
+}
+
+/* The name starts where the names of the friend rows start, clear of the focus ring of the profile button. */
+.hfl-search-result .hfl-search-name {
+    margin-left: 4px;
 }
 
 /* Footer and button skins are drawn with pixel images; they become a light card and white pills. */
@@ -4433,6 +4578,18 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
     border-radius: var(--lg-radius-full);
     background: var(--lg-card);
     box-shadow: inset 0 0 0 1px var(--lg-control-edge);
+}
+
+/* The input is a bare box inside the round field, so the field shows the focus edge and ring. */
+@layer volt-theme-force {
+    .messenger-window .messenger-input-row input:focus {
+        border-color: transparent !important;
+        box-shadow: none !important;
+    }
+}
+
+.messenger-window .messenger-input-row:focus-within > .messenger-native-border {
+    box-shadow: var(--lg-field-focus);
 }
 
 .messenger-window .messenger-input-row input {
@@ -4777,6 +4934,17 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
     opacity: 0;
 }
 
+/* 33 px like the text fields of the other native windows; the name field stays on its middle line. */
+@layer volt-theme-force {
+    .volt-pet-package .native0-box {
+        height: 33px !important;
+    }
+}
+
+.volt-pet-package .volt-pet-package__input {
+    margin-top: -1px;
+}
+
 .volt-pet-package .native0-box {
     border-radius: var(--lg-radius-sm);
     background: var(--lg-card);
@@ -5088,6 +5256,11 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
     background: var(--lg-card);
 }
 
+/* The white square that Volt lays under an active field would show outside the round corners; the field is white itself. */
+.native0-frame .native0-input-bg:has(+ textarea.native0-input) {
+    background: transparent;
+}
+
 /* ------------------------------------------------------------------ */
 /* Settings windows: light glass with dark text                        */
 /* ------------------------------------------------------------------ */
@@ -5217,11 +5390,21 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
         border-radius: calc(8px * var(--lg-round)) !important;
     }
 
-    /* The ring stays inside the slider, clear of the digits above it. */
+    /* The ring goes round the thumb, the part that moves: a ring round the whole slider runs through the thumb at
+       either end and touches the digits above. */
     .air-settings-volume-row input[type='range']:focus-visible {
-        border-radius: var(--lg-radius-full) !important;
-        outline-offset: -4px !important;
+        outline: 0 !important;
     }
+}
+
+.air-settings-volume-row input[type='range']:focus-visible::-webkit-slider-thumb {
+    border-radius: calc(4px * var(--lg-round));
+    box-shadow: 0 0 0 2px var(--lg-focus);
+}
+
+.air-settings-volume-row input[type='range']:focus-visible::-moz-range-thumb {
+    border-radius: calc(4px * var(--lg-round));
+    box-shadow: 0 0 0 2px var(--lg-focus);
 }
 
 /* The scale has white digits with a dark shadow. Inverted, the digits are dark and the shadow fades into the glass. */
@@ -5329,6 +5512,10 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
 
     .volt-help .help-action:disabled::before {
         background: var(--lg-card-soft) !important;
+    }
+
+    .volt-help .help-action:focus-visible {
+        border-radius: var(--lg-radius-full) !important;
     }
 }
 
@@ -5689,14 +5876,29 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
     box-shadow: inset 0 0 0 1px var(--lg-hairline);
 }
 
-/* The wide tab has its own cards and lists, so it lies on the glass without the white card. */
-.volt-room-settings .ros-viewport:has(> .ros-tab-wide) {
+/* The rights tab fills the whole width with its own cards and lists, so it lies on the glass without the white card. */
+.volt-room-settings .ros-viewport:has(> .ros-tab-wide > .ros-search) {
     background: transparent;
     box-shadow: none;
 }
 
-/* The fields of the Basic tab are in the middle of the card. */
-.volt-room-settings .ros-tab:has(.ros-textarea) {
+/* The labels of the Basic tab start where the labels of the other tabs start. The fields grow to the same 6 px gap on
+   the right side of the card, and the delete link stays in the middle under them. */
+@layer volt-theme-force {
+    .volt-room-settings .ros-tab:has(.ros-textarea) > .ros-at:has(> :is(.ros-input-20, .ros-textarea, .habbo-dropmenu)) {
+        width: 314px !important;
+    }
+
+    .volt-room-settings .ros-tab:has(.ros-textarea) > .ros-at:has(> .ros-input:not(.ros-input-20, .ros-textarea)) {
+        width: 152px !important;
+    }
+
+    .volt-room-settings .ros-tab:has(.ros-textarea) > .ros-at:has(> .ros-input:not(.ros-input-20, .ros-textarea)) + .ros-at:has(> .ros-input) {
+        left: 156px !important;
+    }
+}
+
+.volt-room-settings .ros-tab:has(.ros-textarea) > .ros-at:has(> .ros-remove-link) {
     translate: 7px 0;
 }
 
@@ -6037,11 +6239,16 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     box-shadow: var(--lg-edge), var(--lg-shadow-bar);
 }
 
-/* The avatar well is a dark picture; on the light panel it is a soft sunken card. */
+/* The avatar well is a dark picture; on the light panel it is a soft sunken card. The bot well keeps its pictures,
+   see "Pets and bots". */
 .volt-infostand .volt-infostand__avatar-well {
     border-radius: calc(10px * var(--lg-round));
-    background: var(--lg-card-sunken);
+    background-color: var(--lg-card-sunken);
     box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-infostand .volt-infostand__avatar-well:not(.volt-infostand__avatar-well--bot) {
+    background-image: none;
 }
 
 /* The white house icon of the header is a small picture; on the light panel it is drawn dark. */
@@ -6150,9 +6357,10 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 /* ------------------------------------------------------------------ */
 
 @layer volt-theme-force {
+    /* A hovered tile only gets the pale fill, like the hovered tiles of the catalogue. The keyboard focus adds the
+       focus ring of the theme. */
     .volt-achievements-air .air-achievements-category-tile:is(:hover, :focus-visible) .air-achievements-category-bg {
         background: var(--lg-select-hover) !important;
-        box-shadow: inset 0 0 0 2px var(--lg-select) !important;
     }
 
     /* A pressed tile moves 1 px down like the buttons; a scaled tile would blur its pixel art. */
@@ -6729,19 +6937,6 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     display: none;
 }
 
-/* This title is live text, the titles of the other windows are text pictures. It gets their size, weight and colour. */
-@layer volt-theme-force {
-    .volt-reward-track > [data-volt-part='window-header'] [data-volt-part='window-title'] {
-        font-size: 12px !important;
-        letter-spacing: 0 !important;
-        color: #272727 !important;
-    }
-}
-
-.volt-reward-track > [data-volt-part='window-header'] [data-volt-part='window-title'] {
-    translate: 0 -1px;
-}
-
 /* The part of the main bar that shows the fill is cut round, so the fill ends in a round end too. */
 .volt-reward-track .volt-reward-track-main-bar-progress {
     border-radius: var(--lg-radius-full);
@@ -6759,6 +6954,19 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 
 .volt-reward-track .volt-reward-track-filter:nth-child(1) {
     padding: 6px 7px;
+}
+
+/* The filter pills stand 2 px apart, like the tabs of the other tab rows. */
+.volt-reward-track .volt-reward-track-filter {
+    width: 91px;
+}
+
+.volt-reward-track .volt-reward-track-filter:nth-child(2) {
+    left: 93px;
+}
+
+.volt-reward-track .volt-reward-track-filter:nth-child(3) {
+    left: 186px;
 }
 
 /* The amount on a reward is a white pill with full dark text, so it stays readable on a reward that is not reached. */
@@ -6827,8 +7035,9 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     display: none;
 }
 
+/* A darker tone of the purple keeps 4.5 to 1 on the glass over a dark room. */
 .volt-cursed-dragon-eyebrow {
-    color: #6d4f8c;
+    color: #5b3f7a;
 }
 
 .volt-cursed-dragon-title {
@@ -7092,9 +7301,16 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     background: var(--lg-card-sunken);
 }
 
-/* The "My Wardrobe" title is a grey text raster; a darker grey reads on the glass. */
+/* The "My Wardrobe" title is a grey text raster; a darker grey keeps 4.5 to 1 on the glass over a dark room. */
 .volt-avatar-editor-wardrobe-title canvas {
-    filter: brightness(0.7);
+    filter: brightness(0.6);
+}
+
+/* The lists clip their scroll bar at the edge, so the ring of a scroll arrow lies inside the arrow. */
+@layer volt-theme-force {
+    .volt-avatar-editor .volt-classic-scrollbar-button:focus-visible:focus {
+        outline-offset: -2px !important;
+    }
 }
 
 /* ------------------------------------------------------------------ */
@@ -7272,6 +7488,11 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     border-image: none;
     border-radius: var(--lg-radius-sm);
     background: var(--lg-card);
+}
+
+/* An empty table keeps the solid white card of the other tables; its faded texts already show that it is empty. */
+.volt-wired-menu__table.is-disabled > .volt-wired-menu__table-border {
+    opacity: 1;
 }
 
 .volt-wired-menu__dropdown {
@@ -7577,13 +7798,18 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     left: 5px;
 }
 
-/* The tabs of the group manager are the segmented control of the theme, inside the white card. */
+/* The tabs of the group manager are the segmented control of the theme, inside the white card. On the white card the
+   row lies on a grey track, so the white picked tab stands out from the card. The two lines of text above the row
+   leave no room for the 26 px tabs of the other windows. */
 .volt-group-native__tabs {
     top: 85px;
     left: 12px;
     display: flex;
     gap: 2px;
     width: 368px;
+    overflow: visible;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-tab);
 }
 
 .volt-group-native__tab {
@@ -7701,6 +7927,17 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     }
 }
 
+/* A badge layer row is as high as its colour palette, so its card holds only the symbol and the position grid, with
+   the same 7 px around them; the palette with its own outlines stands beside the card. */
+.volt-group-native__layer > .volt-group-native__box.is-dark::before {
+    right: 130px;
+}
+
+/* A colour card keeps a gap around its palette and does not cut the corner swatches. */
+.volt-group-native__box.is-dark:has(> .volt-group-native__color-grid)::before {
+    inset: -3px;
+}
+
 /* The part buttons of the badge editor are white tiles like the other icon buttons. */
 .volt-group-native__layer-part {
     border-color: transparent;
@@ -7779,6 +8016,11 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 .volt-group-native__check.is-radio {
     border-radius: var(--lg-radius-full);
     background-image: none;
+}
+
+/* The radio button is 2 px taller than the picture of the standard look; 1 px higher, its label is in its middle again. */
+.volt-group-native__check.is-radio {
+    translate: 0 -1px;
 }
 
 .volt-group-native__check.is-radio.is-checked {
@@ -7906,6 +8148,12 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     text-shadow: none;
 }
 
+/* 9 px from the right edge, like the close button of the other windows. */
+html:not([data-volt-touch='on']) .volt-wired--official .volt-wired__shell-close {
+    right: 9px;
+    left: auto;
+}
+
 .volt-wired--official .volt-wired__shell-close {
     border-radius: var(--lg-radius-full);
     background: var(--lg-close);
@@ -8007,12 +8255,25 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     }
 }
 
-/* Buttons: white pills in place of the skin. */
+/* Buttons: white pills in place of the skin, with the regular label of the other plain buttons. */
 .volt-wired--official .volt-wired__shell-button {
     border-radius: var(--lg-radius-full);
     background: var(--lg-card);
     box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
     text-shadow: none;
+}
+
+@layer volt-theme-force {
+    .volt-wired--official .volt-wired__actions :is(.volt-wired__shell-button, .volt-wired__shell-button-label) {
+        font-family: var(--lg-font) !important;
+        font-size: 12px !important;
+        font-weight: 500 !important;
+    }
+}
+
+/* With the 12 px label the capitals sit 1 px low in the 22 px pill. */
+.volt-wired--official .volt-wired__actions .volt-wired__shell-button-label {
+    top: -1px;
 }
 
 .volt-wired--official .volt-wired__shell-button :is(.volt-wired__shell-button-skin, .volt-wired__shell-button-etching, .volt-wired__shell-button-curve) {
@@ -8155,7 +8416,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 
 /* The title shares its middle line with the close button. */
 .volt-dimmer__title {
-    top: 2px;
+    top: 5px;
 }
 
 /* The preset tabs are pills; the selected one is white. */
@@ -8209,9 +8470,10 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 }
 
 @layer volt-theme-force {
+    /* 8 px from the top and 9 px from the right, like the close button of the other windows. */
     .volt-dimmer__close {
-        top: 0 !important;
-        right: 4px !important;
+        top: 3px !important;
+        right: 5px !important;
         left: auto !important;
         width: 20px !important;
         height: 20px !important;
@@ -8312,13 +8574,18 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
         box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
     }
 
+    /* Plain white pills of 28 px with a regular label, like the plain buttons of the other windows. */
     .playlist-editor-pane .playlist-bottom .btn {
+        height: 28px !important;
+        padding-block: 0 !important;
         border-color: transparent !important;
         border-image: none !important;
         border-radius: var(--lg-radius-full) !important;
         background: var(--lg-card) border-box !important;
         box-shadow: none !important;
         color: var(--lg-text) !important;
+        font-weight: 500 !important;
+        line-height: 18px !important;
     }
 
     .playlist-editor-pane .playlist-bottom .btn:hover {
@@ -8434,6 +8701,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
         background: var(--lg-card) padding-box !important;
         box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
         color: var(--lg-text) !important;
+        font-weight: 500 !important;
     }
 
     .volt-catalog-window .volt-club-offer-action:hover:not(:disabled) {
@@ -8517,6 +8785,36 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     border-radius: var(--lg-radius-full);
     background: var(--lg-card);
     box-shadow: var(--lg-tab-selected-shadow);
+}
+
+/* The three segments share the full width of the card below them, and the selected pill lies on the same track. */
+.volt-catalog-window .volt-catalog-market-tab {
+    width: 120px !important;
+    background: var(--lg-tab);
+}
+
+.volt-catalog-window .volt-catalog-market-tab.is-left {
+    border-radius: var(--lg-radius-full) 0 0 var(--lg-radius-full);
+}
+
+.volt-catalog-window .volt-catalog-market-tab.is-center {
+    left: 120px !important;
+}
+
+.volt-catalog-window .volt-catalog-market-tab.is-right {
+    left: 240px !important;
+    border-radius: 0 var(--lg-radius-full) var(--lg-radius-full) 0;
+}
+
+.volt-catalog-window .volt-catalog-market-tab-caption {
+    right: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.volt-catalog-window .volt-catalog-market-tab-caption > span {
+    position: relative !important;
+    left: auto !important;
 }
 
 /* A bundle without an info text has no info card. */
@@ -8657,6 +8955,73 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     box-shadow: inset 0 0 0 2px var(--lg-select);
 }
 
+/* The offer tiles of the badge display lie on the white card like the tiles of the offer grid. */
+@layer volt-theme-force {
+    .volt-catalog-window .volt-catalog-badge-product-picker .layout-grid-item:not(.has-highlight) {
+        background-color: transparent !important;
+    }
+
+    .volt-catalog-window .volt-catalog-badge-product-picker .layout-grid-item:not(.has-highlight, .is-active):hover {
+        background-color: var(--lg-select-hover) !important;
+    }
+
+    .volt-catalog-window .volt-catalog-badge-product-picker .layout-grid-item.is-active:not(.has-highlight) {
+        background-color: var(--lg-select-soft) !important;
+    }
+}
+
+/* The hint is a text picture that Volt draws at half strength; whole, it reads 4.5 to 1 on the white field. */
+.volt-catalog-window .volt-catalog-badge-search-placeholder {
+    opacity: 1;
+}
+
+/* The group select is drawn with skin images; it gets the 24 px white pill and the open card of the other selects. */
+.volt-catalog-window .volt-catalog-guild-droplist-frame {
+    border-image: none;
+}
+
+.volt-catalog-window .volt-catalog-guild-droplist-frame:not(.is-open)::before {
+    content: '';
+    position: absolute;
+    inset: -2px -3px;
+    border: 1px solid var(--lg-control-edge);
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card);
+}
+
+.volt-catalog-window .volt-catalog-guild-droplist-frame:not(.is-open):hover::before {
+    background: var(--lg-select-hover);
+}
+
+.volt-catalog-window .volt-catalog-guild-droplist-frame:not(.is-open)::after {
+    top: 2px;
+    right: 3px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5 5 6.5l3-3' fill='none' stroke='%233b4150' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px 10px no-repeat;
+}
+
+.volt-catalog-window .volt-catalog-guild-droplist-frame.is-open {
+    overflow: hidden;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card);
+    outline: 1px solid var(--lg-hairline);
+    outline-offset: -1px;
+    box-shadow: var(--lg-shadow-bar);
+}
+
+.volt-catalog-window .volt-catalog-guild-droplist-frame.is-open::after {
+    display: none;
+}
+
+/* The group name is a text picture on a white fill; multiplied, its fill takes the colour of the pill. Like the other
+   captions drawn as text pictures, it moves 1 px up to the middle of the select. */
+.volt-catalog-window .volt-catalog-guild-droplist-frame:not(.is-open) .volt-catalog-guild-droplist-name {
+    translate: 0 -1px;
+}
+
+.volt-catalog-window .volt-catalog-guild-droplist-frame:not(.is-open) .volt-catalog-guild-droplist-name canvas {
+    mix-blend-mode: multiply;
+}
+
 /* One-line fields drawn with skin images are 24 px pills with the edge of the other fields and no second frame inside. */
 /* Their skin border places the field inside, so the edge is an outline on the outer edge. */
 .volt-catalog-window :is(.volt-catalog-badge-search, .volt-catalog-pet-name-box) {
@@ -8703,8 +9068,9 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     color: var(--lg-text-muted);
 }
 
-.volt-catalog-window .volt-catalog-market-own-placeholder canvas {
-    filter: brightness(0.6);
+/* Volt draws the hint picture at half strength; whole, it reads 4.5 to 1 on the white field, like the badge search hint. */
+.volt-catalog-window .volt-catalog-market-own-search > .volt-catalog-market-own-placeholder {
+    opacity: 1;
 }
 
 /* The marketplace check box is the check box of the theme. */
@@ -8761,6 +9127,15 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 
 .volt-catalog-window .volt-catalog-colour-swatch:active {
     transform: scale(0.94);
+}
+
+/* The palette is centred in its card: 12 columns leave 8 px without the scroll bar, 11 columns leave 20 px beside it. */
+.volt-catalog-window .volt-catalog-recolorable-palette .volt-catalog-colour-grid {
+    padding: 2px 0 0 4px;
+}
+
+.volt-catalog-window .volt-catalog-recolorable-palette .volt-classic-scroll-area:has(> .volt-classic-scrollbar[data-visible='true']) .volt-catalog-colour-grid {
+    padding-left: 10px;
 }
 
 /* ------------------------------------------------------------------ */
@@ -9065,6 +9440,22 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
         border-width: 1px !important;
         border-style: solid !important;
     }
+
+    /* Text keeps a gap to the round ends of the field, like the other group fields. */
+    .volt-forum .volt-group-native__field:not(.is-multiline) .volt-group-native__input {
+        padding-right: 10px !important;
+        padding-left: 10px !important;
+    }
+
+    .volt-forum .volt-group-native__field.is-multiline .volt-group-native__input {
+        padding-right: 6px !important;
+        padding-left: 6px !important;
+    }
+}
+
+/* The field draws its edge on the input inside, so the box around it does not cut the focus ring. */
+.volt-forum .volt-group-native__field {
+    overflow: visible;
 }
 
 /* ------------------------------------------------------------------ */
@@ -9122,13 +9513,13 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     filter: grayscale(1) brightness(0.6);
 }
 
-/* The progress pill is as wide as the reward band above it, with its text in the middle. */
+/* The progress pill is as wide as the reward band above it, with its text in the middle. Volt sets 112 px inline. */
 .air-dt-progress {
-    width: 110px;
+    width: 110px !important;
 }
 
 .air-dt-progress .air-achievement-text {
-    translate: -2px 0;
+    translate: -3px 0;
 }
 
 /* ------------------------------------------------------------------ */
@@ -9297,6 +9688,22 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 .volt-inventory-window .volt-trade-separator {
     width: 1px;
     background: var(--lg-hairline-strong);
+}
+
+/* The amount field is a pill with the edge of the search field. The thinner border keeps the text in its place. */
+@layer volt-theme-force {
+    .volt-inventory-window .volt-inventory-offer-count {
+        padding: 0 6px !important;
+        border: 1px solid var(--lg-control-edge) !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) !important;
+    }
+
+    .volt-inventory-window .volt-inventory-offer-count:focus {
+        border-color: var(--lg-select-edge) !important;
+        box-shadow: var(--lg-field-ring) !important;
+    }
 }
 
 .volt-inventory-window .volt-trade-note {
@@ -9977,6 +10384,18 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
         box-shadow: none !important;
         outline: 0 !important;
     }
+
+    /* The text starts on the line of the select captions above, clear of the round end of the pill, and sits at the
+       height of those captions. */
+    .volt-collectibles-search :is(input.volt-collectibles-search-input, .volt-collectibles-search-placeholder) {
+        padding-left: 6px !important;
+        translate: 0 -1px;
+    }
+
+    /* Typed text is drawn 1 px lower than the hint. */
+    .volt-collectibles-search input.volt-collectibles-search-input {
+        translate: 0 -2px;
+    }
 }
 
 .volt-collectibles-nav-title:not(.is-active) {
@@ -10612,6 +11031,24 @@ html[data-volt-touch='on'] .volt-touch-chat-send:focus-visible::before {
     html[data-volt-touch='on'] .draggable-window .volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-close-button {
         right: 0 !important;
     }
+
+    /* The 28 px circle has the cross of the friends list and the info sheets. */
+    html[data-volt-touch='on'] [data-volt-part='window-close']::before {
+        width: 28px !important;
+        height: 28px !important;
+        border-radius: 0 !important;
+        background: var(--lg-close-cross) center / 28px 28px no-repeat !important;
+        transform: none !important;
+    }
+
+    html[data-volt-touch='on'] [data-volt-part='window-close']::after {
+        display: none !important;
+    }
+
+    /* The help circle keeps 7 px to the close circle, as in the standard look. */
+    html[data-volt-device='phone'] .volt-navigator-air__caption .volt-navigator-air__help {
+        right: 35px !important;
+    }
 }
 
 html[data-volt-touch='on'] .volt-avatar-editor .volt-avatar-editor-title {
@@ -10676,6 +11113,12 @@ html[data-volt-layout='phone-portrait'] .volt-avatar-editor .avatar-editor-tabs 
 
 html[data-volt-layout='phone-portrait'] .volt-avatar-editor .avatar-editor-tabs .volt-avatar-editor-main-tab-icon {
     translate: -5px 0;
+}
+
+/* The 41 x 22 px icons (the size is in the head of the inline picture) draw their figure 3 px left of the middle of
+   the picture; they move back, so their figure is in the middle of the tab like the small icons. */
+html[data-volt-layout='phone-portrait'] .volt-avatar-editor .avatar-editor-tabs .volt-avatar-editor-main-tab-icon[src^='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACkAAAAW'] {
+    translate: -2px 0;
 }
 
 html[data-volt-touch='on'] .volt-avatar-editor .avatar-editor-palette-color {
@@ -11236,6 +11679,11 @@ html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-standard-button > 
     translate: revert-layer;
 }
 
+/* The 15 px Buy caption has its capitals 1 px lower than the 14 px gift caption; 1 px higher both sit on the middle line. */
+html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-standard-button > .volt-catalog-buy-caption.is-touch {
+    translate: 0 -1px;
+}
+
 html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-price-row {
     bottom: revert-layer;
     height: revert-layer;
@@ -11474,6 +11922,24 @@ html[data-volt-device='phone'] .volt-catalog-window .volt-catalog-preview-contro
 
 html[data-volt-device='phone'] .volt-catalog-window .volt-catalog-preview-controls button.volt-catalog-preview-btn:active:not(:disabled) {
     filter: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Plain buttons and fields across windows: one height, one pressed    */
+/* look                                                                */
+/* ------------------------------------------------------------------ */
+
+/* Wired tools: the 30 px boxes of Volt become the 28 px pills of the other windows, on the same middle line. A pressed
+   button moves 1 px down like the other buttons. */
+@layer volt-theme-force {
+    .volt-wired-menu__button {
+        height: 28px !important;
+        margin-top: 1px !important;
+    }
+}
+
+.volt-wired-menu__button:active:enabled {
+    translate: 0 1px;
 }
 
 /* ------------------------------------------------------------------ */
