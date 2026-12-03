@@ -1274,3 +1274,130 @@ input[type='radio']:checked,
 .habbicon-purchase-window .habbicon-cancel {
     color: var(--lg-text-soft);
 }
+
+/* ------------------------------------------------------------------ */
+/* Catalogue page kinds                                                */
+/* ------------------------------------------------------------------ */
+
+/* Club pages: Volt lays a white veil over the page and writes black text. */
+.volt-catalog-window :is(.volt-air-club, .volt-catalog-club-gifts, .volt-bc-layout) {
+    color: var(--lg-text);
+}
+
+.volt-catalog-window .volt-air-club {
+    background: var(--lg-card-soft);
+}
+
+.volt-catalog-window .volt-air-club .volt-club-center-link {
+    color: var(--lg-text-soft);
+}
+
+.volt-catalog-window .volt-air-club .volt-club-center-link a {
+    color: var(--cp-cyan);
+}
+
+/* The club purchase confirm keeps the shiny white and green pictures of Volt; here they are the plain and the main
+   button of the theme. */
+.volt-club-purchase-confirm :is(.volt-club-purchase-confirm-cancel, .volt-club-purchase-confirm-submit) {
+    border-image: none;
+    background: var(--lg-card) border-box;
+    outline: 1px solid var(--lg-hairline-strong);
+    outline-offset: -1px;
+}
+
+.volt-club-purchase-confirm .volt-club-purchase-confirm-cancel {
+    color: var(--lg-text);
+}
+
+.volt-club-purchase-confirm .volt-club-purchase-confirm-cancel:hover {
+    background: var(--lg-select-hover) border-box;
+    outline-color: var(--cp-cyan);
+    box-shadow: 0 0 8px rgba(62, 243, 255, 0.3);
+}
+
+.volt-club-purchase-confirm .volt-club-purchase-confirm-cancel:active {
+    background: var(--lg-card-sunken) border-box;
+}
+
+.volt-club-purchase-confirm .volt-club-purchase-confirm-submit {
+    background: var(--lg-accent) border-box;
+    outline-color: var(--lg-accent-edge);
+    box-shadow: 0 0 10px rgba(183, 255, 62, 0.35);
+    color: var(--cp-void);
+}
+
+.volt-club-purchase-confirm .volt-club-purchase-confirm-submit:hover:not(:disabled) {
+    background: var(--lg-accent-hover) border-box;
+}
+
+.volt-club-purchase-confirm .volt-club-purchase-confirm-submit:active:not(:disabled) {
+    background: var(--lg-accent-pressed) border-box;
+}
+
+.volt-club-purchase-confirm .volt-club-purchase-confirm-submit:disabled {
+    background: var(--lg-card-soft) border-box;
+    outline-color: var(--lg-hairline);
+    box-shadow: none;
+    color: var(--lg-text-muted);
+}
+
+/* Gift wrapping: Volt forces its labels and buttons to black. */
+@layer volt-theme-force {
+    .volt-card-shell :is(.volt-catalog-gift-box-name, .volt-catalog-gift-ribbon-name, .volt-catalog-gift-color-title, .volt-catalog-gift-show-face-label, .volt-catalog-gift-price, .volt-catalog-gift-message, .volt-catalog-gift-name-input) {
+        color: var(--lg-text) !important;
+    }
+
+    .volt-card-shell .volt-catalog-gift-cancel {
+        color: var(--lg-text-soft) !important;
+    }
+
+    .volt-card-shell .volt-catalog-gift-submit {
+        color: var(--cp-void) !important;
+    }
+
+    .volt-card-shell .volt-catalog-gift-submit:disabled {
+        color: var(--lg-text-muted) !important;
+    }
+}
+
+.volt-catalog-gift-cancel:hover {
+    color: var(--cp-cyan);
+}
+
+.volt-catalog-gift-submit::before {
+    box-shadow: 0 0 10px rgba(183, 255, 62, 0.35);
+}
+
+/* Liquid glass draws the focus edge of these fields with --lg-select-edge, which is the magenta of chosen items here.
+   Inside these windows it is cyan, so a focused field looks like every other focused field. */
+:is(.volt-catalog-window, .volt-card-shell.volt-catalog-gift, .volt-inventory-window, .habbicon-selector-search) {
+    --lg-select-edge: var(--cp-cyan);
+}
+
+/* The sort buttons of the marketplace are a row of tabs: muted labels, the chosen one cyan with an underline. */
+.volt-catalog-market-tab::before,
+.volt-catalog-market-tab.is-selected::before {
+    inset: 0;
+    background: transparent;
+    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.volt-catalog-market-tab:hover::before {
+    background: var(--lg-select-hover);
+}
+
+.volt-catalog-market-tab.is-selected::before {
+    box-shadow: inset 0 -2px 0 var(--cp-cyan);
+}
+
+.volt-catalog-market-tab canvas {
+    filter: var(--cp-picture-muted);
+}
+
+.volt-catalog-market-tab:hover canvas {
+    filter: var(--cp-picture-light);
+}
+
+.volt-catalog-market-tab.is-selected canvas {
+    filter: var(--cp-picture-cyan) drop-shadow(0 0 3px rgba(62, 243, 255, 0.45));
+}
