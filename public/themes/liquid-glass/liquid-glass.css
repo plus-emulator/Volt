@@ -843,6 +843,11 @@ input[type='checkbox'],
     transition: transform var(--lg-motion) var(--lg-ease);
 }
 
+/* In a centred row the top margin meant for a line of text pushes the box below the middle of its label. */
+.items-center > .form-check-input[type='checkbox'] {
+    margin-top: 0;
+}
+
 input[type='checkbox']:checked,
 .form-check-input[type='checkbox']:checked {
     border-color: rgba(20, 110, 50, 0.4);
@@ -4847,6 +4852,17 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
 
 .volt-pet-package .native0-box > canvas.native-skin {
     opacity: 0;
+}
+
+/* 33 px like the text fields of the other native windows; the name field stays on its middle line. */
+@layer volt-theme-force {
+    .volt-pet-package .native0-box {
+        height: 33px !important;
+    }
+}
+
+.volt-pet-package .volt-pet-package__input {
+    margin-top: -1px;
 }
 
 .volt-pet-package .native0-box {
