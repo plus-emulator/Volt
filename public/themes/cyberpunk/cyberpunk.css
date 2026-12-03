@@ -1401,3 +1401,100 @@ input[type='radio']:checked,
 .volt-catalog-market-tab.is-selected canvas {
     filter: var(--cp-picture-cyan) drop-shadow(0 0 3px rgba(62, 243, 255, 0.45));
 }
+
+/* ------------------------------------------------------------------ */
+/* Friend bar, friends list search and requests                        */
+/* ------------------------------------------------------------------ */
+
+/* The news of a friend (an achievement, a room) sits on the cyan tint of the theme, not on Habbo's olive band. */
+.friend-bar .friend-bar-piece-message {
+    background: var(--lg-select-soft);
+    box-shadow: inset 2px 0 0 var(--cp-cyan);
+}
+
+.habbo-friend-list .hfl-search-form input {
+    border: 0;
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-control-edge);
+    color: var(--lg-text);
+}
+
+.habbo-friend-list .hfl-search-form input:focus {
+    box-shadow: var(--lg-field-focus);
+}
+
+.habbo-friend-list .hfl-search-form button {
+    color: var(--lg-text);
+}
+
+/* ------------------------------------------------------------------ */
+/* Messenger: the open chats strip                                     */
+/* ------------------------------------------------------------------ */
+
+/* The open chat is the chosen tile; a chat with a new message keeps the green mark of the standard look as a dark
+   lime tint, like a badge not seen yet. */
+.messenger-window .messenger-avatar-tab > .messenger-native-border {
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.messenger-window .messenger-avatar-tab.unread > .messenger-native-border {
+    background: #10190b;
+    box-shadow: inset 0 0 0 1px rgba(183, 255, 62, 0.45);
+}
+
+.messenger-window .messenger-avatar-tab.active > .messenger-native-border {
+    background: var(--lg-select-soft);
+    box-shadow: inset 0 0 0 2px var(--cp-magenta);
+}
+
+/* ------------------------------------------------------------------ */
+/* Badge tooltips (info stand, profile)                                */
+/* ------------------------------------------------------------------ */
+
+/* The white pixel card of Volt becomes a dark menu card with the cyan edge of the bars and menus. */
+.volt-badge-details {
+    border-image: none;
+    background: var(--cp-void);
+    box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+    color: var(--lg-text);
+}
+
+.volt-profile-badge-details {
+    color: var(--lg-text);
+}
+
+.volt-profile-badge-details::before {
+    border: 0;
+    background: var(--cp-void);
+    box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+}
+
+.volt-profile-badge-details__owners {
+    color: var(--lg-text-muted);
+}
+
+/* ------------------------------------------------------------------ */
+/* Name change                                                         */
+/* ------------------------------------------------------------------ */
+
+@layer volt-theme-force {
+    .volt-change-username .btn-success {
+        box-shadow: 0 0 10px rgba(183, 255, 62, 0.35) !important;
+        color: var(--cp-void) !important;
+    }
+
+    .volt-change-username :is(.habbo-btn-secondary, .btn-primary, .btn-danger):hover {
+        box-shadow: inset 0 0 0 1px var(--cp-cyan), 0 0 8px rgba(62, 243, 255, 0.3) !important;
+    }
+
+    /* The answers of the name check: a dark lime card for a free name, a dark red card for a taken one. */
+    .volt-change-username .bg-success {
+        background: #10190b !important;
+        box-shadow: inset 0 0 0 1px rgba(183, 255, 62, 0.45);
+    }
+
+    .volt-change-username .bg-danger {
+        background: #22080d !important;
+        box-shadow: inset 0 0 0 1px rgba(255, 82, 102, 0.55);
+    }
+}
