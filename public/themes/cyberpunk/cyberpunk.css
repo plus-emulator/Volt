@@ -116,6 +116,8 @@
     --lg-text-picture: none;
     --lg-picture-blend: screen;
     --lg-picture-flip: invert(1);
+    --lg-text-ink: var(--cp-picture-light);
+    --lg-text-soft-ink: var(--cp-picture-muted);
     --lg-chevron-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5 5 6.5l3-3' fill='none' stroke='%233ef3ff' stroke-width='1.4' stroke-linecap='square'/%3E%3C/svg%3E");
     --lg-chevron-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 6.5 5 3.5l3 3' fill='none' stroke='%233ef3ff' stroke-width='1.4' stroke-linecap='square'/%3E%3C/svg%3E");
     --lg-magnifier: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='6.8' cy='6.8' r='4.6' fill='none' stroke='%239aa2ba' stroke-width='1.6'/%3E%3Cpath d='m10.3 10.3 3.6 3.6' stroke='%239aa2ba' stroke-width='1.6' stroke-linecap='square'/%3E%3C/svg%3E");

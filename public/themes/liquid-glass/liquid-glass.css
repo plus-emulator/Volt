@@ -88,6 +88,9 @@
     --lg-text-picture: brightness(0.15);
     --lg-picture-blend: multiply;
     --lg-picture-flip: invert(0);
+    /* Paint every letter of a text picture in the text colour or in the soft text colour, whatever colour it has. */
+    --lg-text-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='0 0 0 0 .125 0 0 0 0 .141 0 0 0 0 .176 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#t");
+    --lg-text-soft-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='0 0 0 0 .231 0 0 0 0 .255 0 0 0 0 .314 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#t");
     /* Close buttons: their fill and their cross. */
     --lg-close-mark: #ffffff;
     --lg-close: var(--lg-danger);
@@ -2196,6 +2199,25 @@ html:not([data-volt-touch='on']) [data-volt-part='chat-field'] .swf-chat-input-f
     left: 17px;
 }
 
+/* On the desktop the three small buttons stand 5 px apart, like Join and Earnings beside them, and end with them. */
+html:not([data-volt-device='tablet']) [data-volt-part='purse'] .volt-purse__col--actions {
+    gap: 5px;
+}
+
+html:not([data-volt-device='tablet']) [data-volt-part='purse'] :is(.volt-purse__btn--help, .volt-purse__btn--logout, .volt-purse__btn--settings) {
+    height: 17px;
+    flex-basis: 17px;
+}
+
+html:not([data-volt-device='tablet']) [data-volt-part='purse'] .volt-purse__btn--help .volt-purse__help-label {
+    top: 0;
+    line-height: 17px;
+}
+
+html:not([data-volt-device='tablet']) [data-volt-part='purse'] .volt-purse__btn--icon .volt-purse__btn-img {
+    top: 1px;
+}
+
 /* The settings menu under the gear button: the light glass of the purse, dark text and the hover fill of the menus.
    It keeps the 5 px gap of the cards on the right side. */
 .volt-purse-menu {
@@ -2297,6 +2319,128 @@ html:not([data-volt-touch='on']) div:has(> .volt-right-side__purse) {
 .volt-new-feature-promo-desc canvas,
 .volt-event-info__text canvas {
     filter: var(--lg-text-picture);
+}
+
+/* The seasonal rows stand 5 px apart and 5 px under the purse, like the notices below them. */
+html:not([data-volt-touch='on']) .volt-purse__other {
+    margin-top: 3px;
+    gap: 5px;
+}
+
+/* The seasonal currency rows under the purse (Stars, Letters): glass rows like the other notices. The name and the
+   amount are text pictures in the colour of the currency; here they are drawn in the text colours. The currency
+   colour stays in the round badge on the right. */
+.volt-purse__other .volt-purse-seasonal-currency::before {
+    border: 0;
+    border-image: none;
+    border-radius: calc(12px * var(--lg-round));
+    background: var(--lg-top-light), var(--lg-bar);
+    box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+}
+
+.volt-purse__other .volt-purse-seasonal-currency:hover::before {
+    background: var(--lg-select-hover);
+}
+
+.volt-purse__other .volt-purse-seasonal-currency:active {
+    translate: 0 1px;
+}
+
+.volt-purse-seasonal-currency .seasonal-text {
+    left: 10px;
+}
+
+.volt-purse-seasonal-currency .seasonal-amount {
+    left: 87px;
+}
+
+.volt-purse-seasonal-currency .seasonal-text canvas {
+    filter: var(--lg-text-ink);
+}
+
+.volt-purse-seasonal-currency .seasonal-amount canvas {
+    filter: var(--lg-text-soft-ink);
+}
+
+/* The badge is a round tint of the currency colour inside the end of the row. Its icon keeps its place in the badge. */
+.volt-purse-seasonal-currency :is(.seasonal-badge, .seasonal-change) {
+    -webkit-mask-box-image: none;
+    clip-path: none;
+}
+
+.volt-purse-seasonal-currency .seasonal-badge {
+    top: 2px;
+    left: 165px;
+    width: 25px;
+    height: 25px;
+    border-radius: calc(13px * var(--lg-round));
+    background: color-mix(in srgb, var(--seasonal-badge, #7adde9) 30%, var(--lg-card));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--seasonal-badge, #7adde9) 70%, transparent);
+}
+
+.volt-purse-seasonal-currency .seasonal-badge > * {
+    translate: -2px -2px;
+}
+
+.volt-purse-seasonal-currency .seasonal-badge::before,
+.volt-purse-seasonal-currency .seasonal-change::before {
+    display: none;
+}
+
+.volt-purse-seasonal-currency .seasonal-change {
+    border-radius: calc(12px * var(--lg-round));
+    color: var(--lg-text);
+}
+
+/* The group homeroom notice: a glass card like the other notices, with a plain title row and an arrow drawn by the
+   theme. Volt draws the card, the title row and the arrow as one picture with rules that use !important. */
+@layer volt-theme-force {
+    /* 192 px wide, so it ends with the notices around it; the parts inside keep their places. */
+    .volt-group-room-info,
+    .volt-group-room-info.is-closed {
+        width: 192px !important;
+        max-width: 192px !important;
+        border-radius: calc(12px * var(--lg-round)) !important;
+        background: var(--lg-top-light), var(--lg-bar) !important;
+        box-shadow: var(--lg-edge), var(--lg-shadow-bar) !important;
+    }
+
+    .volt-group-room-info :is(.volt-group-room-info__contracted, .volt-group-room-info__content) {
+        width: 192px !important;
+    }
+
+    .volt-group-room-info:not(.is-closed) .volt-group-room-info__contracted {
+        box-shadow: inset 0 -1px 0 var(--lg-hairline) !important;
+    }
+
+    .volt-group-room-info__contracted:hover {
+        background: var(--lg-select-hover) !important;
+    }
+
+    .volt-group-room-info :is(.volt-group-room-info__title, .volt-group-room-info__group-name, .volt-group-room-info__main .text-white) {
+        color: var(--lg-text) !important;
+        text-shadow: none !important;
+    }
+
+    .volt-group-room-info__toggle {
+        width: 17px !important;
+        height: 17px !important;
+    }
+
+    .volt-group-room-info__toggle::after,
+    .volt-group-room-info.is-closed .volt-group-room-info__toggle::after {
+        content: '' !important;
+        inset: 0 !important;
+        width: auto !important;
+        height: auto !important;
+        background: var(--lg-chevron-down) center / 10px 10px no-repeat !important;
+        transform: none !important;
+        filter: none !important;
+    }
+
+    .volt-group-room-info.is-closed .volt-group-room-info__toggle::after {
+        background-image: var(--lg-chevron-up) !important;
+    }
 }
 
 .tb-collapse--friendbar-left,
