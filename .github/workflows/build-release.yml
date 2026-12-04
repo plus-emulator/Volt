@@ -98,3 +98,52 @@ jobs:
         working-directory: Volt
         run: |
           bash .github/scripts/publish-release.sh "$TAG" "Volt $TAG" "$(git rev-parse HEAD)" ../volt-client.zip ../SHA256SUMS
+
+  # Publishes the plugin SDK to npm when its version is new. npm trusts this workflow
+  # (trusted publishing), so no token is stored. The SDK version follows the plugin API
+  # and the Volt version, so most releases skip this job.
+  publish-sdk:
+    needs: build-release
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout client
+        uses: actions/checkout@v7
+        with:
+          path: Volt
+          ref: ${{ inputs.commit || github.sha }}
+
+      - name: Checkout renderer
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository_owner }}/Volt-Renderer
+          ref: main
+          path: Volt-Renderer
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: Volt/.nvmrc
+          registry-url: https://registry.npmjs.org
+
+      - name: Install dependencies
+        run: |
+          corepack enable
+          (cd Volt-Renderer && corepack yarn install --immutable)
+          (cd Volt && corepack yarn install --immutable)
+
+      - name: Publish the SDK when its version is new
+        working-directory: Volt/packages/plugin-sdk
+        run: |
+          node scripts/build.mjs
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          if npm view "$name@$version" version > /dev/null 2>&1; then
+            echo "$name@$version is on npm already."
+          else
+            npm install -g npm@latest
+            npm publish --provenance
+          fi
