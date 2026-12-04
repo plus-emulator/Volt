@@ -363,7 +363,7 @@ body:has(.habbo-dropmenu-popup) .us-window .us-other-back {
     box-shadow: none;
 }
 
-.air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green'])::before {
+.air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']):not(.is-disabled, :disabled)::before {
     border-color: var(--cp-lime);
     box-shadow: 0 0 10px rgba(183, 255, 62, 0.35);
 }
@@ -372,11 +372,11 @@ body:has(.habbo-dropmenu-popup) .us-window .us-other-back {
     opacity: 0.9;
 }
 
-.air-skin-button[data-air-kind='red']::before {
+.air-skin-button[data-air-kind='red']:not(.is-disabled, :disabled)::before {
     border-color: var(--cp-red);
 }
 
-.air-skin-button[data-air-kind='red']:hover::before {
+.air-skin-button[data-air-kind='red']:not(.is-disabled, :disabled):hover::before {
     box-shadow: 0 0 10px rgba(255, 82, 102, 0.4);
 }
 
@@ -4591,6 +4591,7 @@ html[data-volt-touch='on'] .draggable-window[data-volt-window='sheet'] > :not(.v
 @layer volt-theme-force {
     .air-skin-button:is(.is-disabled, :disabled) .air-skin-button__caption {
         opacity: 1 !important;
+        filter: none !important;
     }
 
     .air-skin-button:is(.is-disabled, :disabled) .air-skin-button__caption canvas {

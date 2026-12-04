@@ -7,7 +7,7 @@
         "Volt"
     ],
     "contract": "1.1",
-    "tokens": {
+    "values": {
         "--volt-card-border": "rgba(255, 62, 165, 0.8)",
         "--volt-card-surface": "#07070f",
         "--volt-card-header": "transparent",

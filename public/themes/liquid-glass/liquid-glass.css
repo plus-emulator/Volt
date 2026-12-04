@@ -3398,9 +3398,11 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
 
 /* A page name is a text picture, so it cannot get an ellipsis. Only a name that does not fit fades out at the end:
    the scroll timeline of the label is active only while the label overflows. */
-.volt-catalog-window .volt-catalog-navigation-item .volt-catalog-navigation-label {
-    animation: lg-catalog-label-fade linear both;
-    animation-timeline: scroll(self x);
+@supports (animation-timeline: scroll()) {
+    .volt-catalog-window .volt-catalog-navigation-item .volt-catalog-navigation-label {
+        animation: lg-catalog-label-fade linear both;
+        animation-timeline: scroll(self x);
+    }
 }
 
 .volt-catalog-window .volt-catalog-navigation-scroll-area:has(> .volt-classic-scrollbar[data-visible='true']) .volt-catalog-navigation-item .volt-catalog-navigation-label {

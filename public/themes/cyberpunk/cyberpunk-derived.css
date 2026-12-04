@@ -152,21 +152,16 @@ html[data-volt-device='phone'] .volt-catalog-window .volt-catalog-preview-contro
     background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M19 14a5 5 0 1 1-1.5-3.6' fill='none' stroke='%23e6e9f2' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M18.3 7v3.6h-3.6' fill='none' stroke='%23e6e9f2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 28px 28px no-repeat;
 }
 
-.air-skin-button:is([data-air-kind='green'] :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]),
-[data-air-kind='shiny-thick-green']) :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]) {
+.air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']) :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]) {
     filter: var(--cp-picture-dark);
 }
 
-:is(.habbo-btn-primary :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]),
-.habbo-btn-buy :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]),
-.habbo-btn-success :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]),
-.habbo-btn-green) :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]) {
+:is(.habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green) :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]) {
     filter: var(--cp-picture-dark);
 }
 
 .volt-native-club-gift-button :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]),
-.volt-native-club-gift-button:is(:hover :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]),
-:active) :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]) {
+.volt-native-club-gift-button:is(:hover, :active) :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]) {
     filter: var(--cp-picture-dark);
 }
 
@@ -178,8 +173,7 @@ html[data-volt-device='phone'] .volt-catalog-window .volt-catalog-preview-contro
     filter: var(--cp-picture-dark);
 }
 
-.volt-catalog-window .volt-catalog-standard-buy-button:not(:disabled :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]),
-.pointer-events-none) :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]) {
+.volt-catalog-window .volt-catalog-standard-buy-button:not(:disabled, .pointer-events-none) :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]) {
     filter: var(--cp-picture-dark);
 }
 
