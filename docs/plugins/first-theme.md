@@ -4,12 +4,12 @@ This page makes a theme `sunset`. It changes some colours and an image, adds CSS
 
 The hotel lists the themes it offers. Each player picks one in the settings of Volt. A player who did not pick gets the default of the hotel, which is the standard look of Volt unless the owner set another one. See [Offer the theme](#7-offer-the-theme-to-the-players).
 
-You need Node.js 22 or newer and the SDK file from the owner of the hotel (see [the SDK and its version](README.md#the-sdk-and-its-version)).
+You need Node.js 22 or newer. The SDK is the npm package `@atom-retros/volt-plugin-sdk` (see [the SDK and its version](README.md#the-sdk-and-its-version)).
 
 ## 1. Make the project
 
 ```sh
-npx --yes --package=./volt-plugin-sdk-1.3.30501.tgz volt-plugin create theme sunset --level 4 --sdk ./volt-plugin-sdk-1.3.30501.tgz
+npx --yes @atom-retros/volt-plugin-sdk create theme sunset --level 4
 cd sunset
 npm install
 ```

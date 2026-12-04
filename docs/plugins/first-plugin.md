@@ -2,21 +2,19 @@
 
 This page makes a plugin `clock`. It adds a toolbar button. The button opens a window with the time.
 
-You need Node.js 22 or newer and the SDK file `volt-plugin-sdk-<version>.tgz` from the owner of the hotel (see [the SDK and its version](README.md#the-sdk-and-its-version)). The commands below use version 1.3.30501.
+You need Node.js 22 or newer. The SDK is the npm package `@atom-retros/volt-plugin-sdk` (see [the SDK and its version](README.md#the-sdk-and-its-version)).
 
 ## 1. Make the project
 
-Put the SDK file in an empty folder and run:
+In an empty folder, run:
 
 ```sh
-npx --yes --package=./volt-plugin-sdk-1.3.30501.tgz volt-plugin create plugin clock --sdk ./volt-plugin-sdk-1.3.30501.tgz
+npx --yes @atom-retros/volt-plugin-sdk create plugin clock
 cd clock
 npm install
 ```
 
-When the SDK is on npm, the first command is `npx --yes --package=volt-plugin-sdk volt-plugin create plugin clock`.
-
-The new project uses the SDK file by its full path, which is in `package.json`. Keep the file where it is. When you move it, change the path in `package.json` and run `npm install` again.
+The new project installs the SDK under the name `volt-plugin-sdk`, so the code imports from `volt-plugin-sdk`.
 
 The id `clock` is also the name of the folder. An id has 3 to 24 lower-case letters and digits, and starts with a letter. `plus`, `admin`, `core`, `volt` and `system` are not allowed, the same as for server plugins, so a plugin with two parts has one id. Every id that the plugin gives starts with its id and a dot, such as `clock.main`.
 

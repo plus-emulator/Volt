@@ -32,16 +32,18 @@ Start with [Your first plugin](first-plugin.md) or [Your first theme](first-them
 
 ## The SDK and its version
 
-The version of the SDK has three numbers. The first two are the plugin API. The third one is the Volt version that the SDK was made from: 30501 is Volt 3.5.1. So `volt-plugin-sdk` 1.3.30501 is plugin API 1.3 from Volt 3.5.1.
+The version of the SDK has three numbers. The first two are the plugin API. The third one is the Volt version that the SDK was made from: 30501 is Volt 3.5.1. So 1.3.30501 is plugin API 1.3 from Volt 3.5.1.
 
-An owner makes the SDK file from the Volt source. Volt-Renderer must be in the folder next to Volt, and both need their packages:
+The SDK is on npm as `@atom-retros/volt-plugin-sdk`. A new project installs it under the name `volt-plugin-sdk`, so plugin code imports from `volt-plugin-sdk`. A Volt release publishes a new SDK version when the plugin API or the Volt version changed.
+
+To try changes of the SDK before a release, pack it from the Volt source. Volt-Renderer must be in the folder next to Volt, and both need their packages:
 
 ```sh
 cd packages/plugin-sdk
 npm pack
 ```
 
-This writes `volt-plugin-sdk-1.3.30501.tgz`. Give this file to the authors. When the SDK is on npm, an author uses the name `volt-plugin-sdk` instead of the file.
+This writes `atom-retros-volt-plugin-sdk-1.3.30501.tgz`. `volt-plugin create ... --sdk <file.tgz>` makes a project that uses this file.
 
 ## The code on these pages
 

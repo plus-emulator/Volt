@@ -1,10 +1,13 @@
-# volt-plugin-sdk
+# @atom-retros/volt-plugin-sdk
 
 The SDK for plugins and themes of the Volt web client: the types of the stable plugin API, the interface parts, the stand-in files for React and for open access, the contract lists, the build settings and the templates.
 
 The version has three numbers. The first two are the plugin API. The third one is the Volt version the SDK was made from: 1.3.30501 is plugin API 1.3 from Volt 3.5.1.
 
 ## Commands
+
+Start a project with `npx --yes @atom-retros/volt-plugin-sdk create plugin <id>`. The project installs this package under the name `volt-plugin-sdk`.
+
 
 - `volt-plugin create plugin <id>` makes a plugin project.
 - `volt-plugin create theme <id> [--level 1|2|3|4]` makes a theme project: 1 values, 2 images, 3 CSS (the default), 4 code. Levels 1 to 3 need no build.
