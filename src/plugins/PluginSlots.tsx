@@ -30,6 +30,8 @@ const PluginPanelView: FC<{ panel: PluginPanel; kind: string; props?: object; cl
                 fallback={null}
                 onError={(error) => {
                     if (scope.plugin) reportPluginError(scope.plugin, `the ${kind} ${id}`, error);
+                    // A part that can close closes, so the player can open it again and get a new try.
+                    close?.();
                 }}
             >
                 <Suspense fallback={frame(<publicParts.LoadingSpinner />)}>{frame(<Component {...props} />)}</Suspense>
