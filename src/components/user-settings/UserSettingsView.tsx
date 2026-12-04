@@ -5,7 +5,7 @@ import { HabboDropMenuView } from '../../common/dropmenu/HabboDropMenuView';
 import { useWiredTools } from '../../hooks';
 import { UserSettingsSection, useUserSettingsStore } from '../../state/userSettings';
 import { useChatPreferences } from '../../hooks/useChatPreferences';
-import { pickTheme, STANDARD_THEME, useThemeChoice } from '../../plugins/themeChoice';
+import { pickDarkMode, pickTheme, STANDARD_THEME, useThemeChoice } from '../../plugins/themeChoice';
 import { AirSettingsVolumeRow } from './AirSettingsVolumeRow';
 import { CustomWordFilterSettingsView } from './CustomWordFilterSettingsView';
 import { SettingsWindow } from './SettingsWindow';
@@ -267,6 +267,18 @@ export const UserSettingsView: FC<{}> = () => {
                                     </div>
                                 )}
                             </>
+                        )}
+                        {themeChoice.hasDarkMode && (
+                            <label className="us-check-row">
+                                <input
+                                    checked={themeChoice.darkMode}
+                                    className="us-check"
+                                    role="switch"
+                                    type="checkbox"
+                                    onChange={(event) => pickDarkMode(event.target.checked)}
+                                />
+                                <span>{localizeWithFallback('volt.theme.dark', 'Dark mode')}</span>
+                            </label>
                         )}
                     </div>
                     <button className="us-button us-other-back" type="button" onClick={() => close('other')}>

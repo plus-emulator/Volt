@@ -1,6 +1,6 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "title": "theme.json of a Volt theme (contract 1.1)",
+    "title": "theme.json of a Volt theme (contract 1.2)",
     "type": "object",
     "required": [
         "id",
@@ -2380,6 +2380,10 @@
         "entry": {
             "type": "string",
             "minLength": 1
+        },
+        "darkMode": {
+            "type": "boolean",
+            "description": "True when the theme has a dark look. The settings then show the switch \"Dark mode\", and while it is on Volt sets data-volt-color-scheme=\"dark\" on <html>."
         }
     },
     "additionalProperties": false

@@ -1019,7 +1019,7 @@ export interface PlaceProps {
  */
 export declare const Place: FC<PlaceProps>;
 
-/** A drop-down with the themes that the hotel offers and the pick of the player, as in the settings of Volt. It draws nothing when the hotel offers no choice. */
+/** A drop-down with the themes that the hotel offers and the pick of the player, as in the settings of Volt, and the switch "Dark mode" when the running theme has a dark look. It draws nothing when there is nothing to pick. */
 export declare const ThemePicker: FC<{}>;
 
 /** The props of `VoltPart`: the id and the props of that part. Without a type argument it is a union, one member for each part. */
@@ -1069,13 +1069,19 @@ export interface ThemeChoiceState {
     current: string;
     /** A text for the player, for example when the picked theme failed and Volt shows the standard look. */
     notice: string | null;
+    /** True when the running theme has a dark look (`darkMode` in its theme.json). Only then a dark mode switch makes sense. */
+    hasDarkMode: boolean;
+    /** True when the player turned the dark mode on. It is kept on this device and holds for every theme with a dark look. */
+    darkMode: boolean;
 }
 
 export interface ThemeChoices {
-    /** A React hook: the options, the pick and the notice. It draws again when they change. */
+    /** A React hook: the options, the pick, the notice and the dark mode. It draws again when they change. */
     use(): ThemeChoiceState;
     /** Picks a theme id, or `standard`. Volt takes back the running theme and applies the new one at once. The pick is kept on this device. */
     pick(id: string): void;
+    /** Turns the dark mode on or off. It applies at once and is kept on this device. */
+    pickDarkMode(on: boolean): void;
 }
 
 export interface ThemeParts {

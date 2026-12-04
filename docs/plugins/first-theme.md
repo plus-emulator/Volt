@@ -101,6 +101,14 @@ Theme CSS loads outside every CSS layer of Volt. So a normal rule of the theme w
 - Each part of a plugin has `data-volt-plugin="<id>"`, so a theme can restyle one plugin.
 - A rule of Volt that has `!important` wins over every theme rule outside a layer. To win over it, write your rule with `!important` inside `@layer volt-theme-force { ... }`.
 
+### A dark mode
+
+A theme can have a light look and a dark look. Add `"darkMode": true` to `theme.json` (contract 1.2 or newer). The settings window then shows the switch "Dark mode" while your theme runs. When a player turns it on, Volt sets `data-volt-color-scheme="dark"` on `<html>`. Volt sets it before your CSS loads, so the page never shows the light look first. Write the dark look in your CSS under the selector `html[data-volt-color-scheme="dark"]`.
+
+- The switch is kept in the browser, per device, like the theme pick. It holds for every theme with a dark mode.
+- With a theme without `darkMode`, or with the standard look, the switch is hidden and the attribute is never set.
+- Values from `values` of `theme.json` are set on the page root as inline style. To change one in the dark look, write it with `!important`, for example `--habbo-text: #e6e9f2 !important;`.
+
 ## 4. Code: replace a part
 
 The code of a theme replaces parts of the interface. Each part has an id, such as `core.toolbar`, `core.purse`, `core.infostand` or `core.root` for the whole interface. `src/index.tsx` of a new project lists all ids, and the [contract](contract.md) says what each one holds.
@@ -206,7 +214,7 @@ When a replaced part throws an error while it draws, or is not drawn after 3 sec
 
 ## 5. The pick in a theme with its own settings
 
-The settings window of Volt has the option "Theme". A theme that replaces the settings window (`core.user-settings`) or the root (`core.root`) should offer the pick itself. The sunset toolbar above does it with the part `ThemePicker`. For your own look, use `theme.choices` of the theme API: `theme.choices.use()` is a React hook that gives the options, the current pick and a notice, and `theme.choices.pick(id)` picks a theme or `standard`.
+The settings window of Volt has the option "Theme". A theme that replaces the settings window (`core.user-settings`) or the root (`core.root`) should offer the pick itself. The sunset toolbar above does it with the part `ThemePicker`. For your own look, use `theme.choices` of the theme API: `theme.choices.use()` is a React hook that gives the options, the current pick, a notice and the dark mode, and `theme.choices.pick(id)` picks a theme or `standard`. `ThemePicker` also shows the switch "Dark mode" when the running theme has one. In your own look, show a switch when `hasDarkMode` is true, and call `theme.choices.pickDarkMode(on)`.
 
 When a theme does not offer the pick, a player can still go back: open the hotel with `?safe=1` at the end of the address. Volt then starts without plugins and with the standard look. In the settings, the player picks "Standard" or another theme. The pick shows at the next normal start.
 

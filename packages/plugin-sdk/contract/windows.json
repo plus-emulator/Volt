@@ -1,5 +1,5 @@
 {
-    "version": "1.1",
+    "version": "1.2",
     "about": "Values of data-volt-window on the windows of Volt. A plugin window has its window id, such as \"battlepass.main\". A name that ends in * has a changing end; select it with [data-volt-window^=\"...\"].",
     "names": [
         "achievements",

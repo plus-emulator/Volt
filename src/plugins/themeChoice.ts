@@ -8,6 +8,9 @@ export const STANDARD_THEME = 'standard';
 /** The pick is kept per device, so Volt knows it before the login and a theme never shows up late over the standard look. */
 const CHOICE_KEY = 'volt.theme.choice';
 
+/** The dark mode switch, kept per device like the pick. It holds for every theme with a dark look. */
+const DARK_KEY = 'volt.theme.dark';
+
 export interface ThemeOption {
     /** A theme id, or `standard`. */
     id: string;
@@ -21,9 +24,19 @@ interface ThemeChoiceState {
     current: string;
     /** A text for the player when the picked theme failed, or a note in safe mode. */
     notice: string | null;
+    /** True while the running theme has a dark look. Only then the settings show the dark mode switch. */
+    hasDarkMode: boolean;
+    /** The dark mode switch of the player. */
+    darkMode: boolean;
 }
 
-export const useThemeChoice = createVoltStore<ThemeChoiceState>()(() => ({ options: [], current: STANDARD_THEME, notice: null }));
+export const useThemeChoice = createVoltStore<ThemeChoiceState>()(() => ({
+    options: [],
+    current: STANDARD_THEME,
+    notice: null,
+    hasDarkMode: false,
+    darkMode: false
+}));
 
 /** `theme.choices` in ui-config.json: the themes a player may pick. */
 export const readThemeChoices = (): string[] => {
@@ -42,9 +55,9 @@ export const readThemeChoices = (): string[] => {
     });
 };
 
-const readStorage = () => {
+const readStorage = (key = CHOICE_KEY) => {
     try {
-        return localStorage.getItem(CHOICE_KEY);
+        return localStorage.getItem(key);
     } catch {
         return null;
     }
@@ -114,4 +127,34 @@ export const pickTheme = (id: string) => {
     }
 
     switcher?.(id);
+};
+
+/** Sets the colour scheme attribute on the page root: dark while the running theme has a dark look and the player turned it on. */
+const applyColorScheme = () => {
+    const root = document.documentElement;
+    const { hasDarkMode, darkMode } = useThemeChoice.getState();
+
+    if (hasDarkMode && darkMode) root.dataset.voltColorScheme = 'dark';
+    else delete root.dataset.voltColorScheme;
+};
+
+/** Reads the stored dark mode switch. startTheme calls it before a theme loads. */
+export const readDarkModeChoice = () => {
+    useThemeChoice.setState({ darkMode: readStorage(DARK_KEY) === 'on' });
+};
+
+/** Marks whether the running theme has a dark look. startTheme calls it before the theme CSS loads, so a dark theme never paints light first. */
+export const setThemeHasDarkMode = (hasDarkMode: boolean) => {
+    useThemeChoice.setState({ hasDarkMode });
+    applyColorScheme();
+};
+
+/** Turns the dark mode on or off for this device. It applies at once. */
+export const pickDarkMode = (on: boolean) => {
+    try {
+        localStorage.setItem(DARK_KEY, on ? 'on' : 'off');
+    } catch {}
+
+    useThemeChoice.setState({ darkMode: on });
+    applyColorScheme();
 };

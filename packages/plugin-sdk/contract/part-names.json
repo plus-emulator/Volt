@@ -1,5 +1,5 @@
 {
-    "version": "1.1",
+    "version": "1.2",
     "about": "Values of data-volt-part on the building blocks of Volt. Theme CSS should select these, not Volt classes.",
     "names": [
         "button",

@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import postcss from 'postcss';
 import ts from 'typescript';
 
-export const CONTRACT_VERSION = '1.1';
+export const CONTRACT_VERSION = '1.2';
 
 const sdkRoot = resolve(import.meta.dirname, '..');
 const voltRoot = resolve(sdkRoot, '../..');
@@ -201,7 +201,8 @@ const themeSchema = (values, images, descriptions, reserved) =>
             tokens: { ...themeValues, description: 'Deprecated: rename it to "values".', deprecated: true },
             images: { type: 'object', properties: Object.fromEntries(Object.keys(images).sort().map(name => [ name, image(images[name]) ])), additionalProperties: false },
             styles: { type: 'array', items: file },
-            entry: file
+            entry: file,
+            darkMode: { type: 'boolean', description: 'True when the theme has a dark look. The settings then show the switch "Dark mode", and while it is on Volt sets data-volt-color-scheme="dark" on <html>.' }
         },
         additionalProperties: false
     };

@@ -28,7 +28,7 @@ Every text you give to a part is plain text, never HTML. A part catches the erro
 | `Slider` | `value`, `onChange`, `min?`, `max?`, `step?`, `disabled?` | A slider. |
 | `ProgressBar` | `value`, `max?`, `text?` | A progress bar. |
 | `LoadingSpinner` | | A small loading sign. |
-| `ThemePicker` | | The themes that the hotel offers and the pick of the player, as in the settings of Volt. Nothing when the hotel offers no choice. |
+| `ThemePicker` | | The themes that the hotel offers and the pick of the player, as in the settings of Volt, and the switch "Dark mode" when the running theme has one. Nothing when there is nothing to pick. |
 
 ## Pictures
 

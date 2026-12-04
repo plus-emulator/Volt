@@ -43,4 +43,10 @@ export interface VoltThemeManifest {
     styles?: string[];
     /** Level 4: the theme code. */
     entry?: string;
+    /**
+     * True when the theme has a dark look. The settings then show the switch "Dark mode". While the player has it on,
+     * Volt sets `data-volt-color-scheme="dark"` on `<html>` before the theme CSS loads, so theme CSS selects
+     * `html[data-volt-color-scheme='dark']`. Contract 1.2 or newer.
+     */
+    darkMode?: boolean;
 }

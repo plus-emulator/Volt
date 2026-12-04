@@ -1,5 +1,5 @@
 {
-    "version": "1.1",
+    "version": "1.2",
     "about": "CSS variables on the page root that a theme can set in \"values\", with the standard value, the place where each one shows, and groups by area.",
     "names": [
         "--catalog-builder-select",

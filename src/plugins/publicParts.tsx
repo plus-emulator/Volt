@@ -23,7 +23,7 @@ import type {
     WindowProps
 } from '../../packages/plugin-sdk';
 import { localizeWithFallback } from '../api';
-import { pickTheme, STANDARD_THEME, useThemeChoice } from './themeChoice';
+import { pickDarkMode, pickTheme, STANDARD_THEME, useThemeChoice } from './themeChoice';
 import {
     ClassicScrollAreaView,
     LayoutAvatarImageView,
@@ -285,19 +285,22 @@ const VoltPart = <Id extends PartId>(props: VoltPartProps<Id>) => {
 
     return <AnyInterfacePart {...props} />;
 };
-/** The themes that the hotel offers and the pick of the player, for a theme that draws its own settings. Nothing when the hotel offers no choice. */
+/** The themes that the hotel offers, the pick of the player and the dark mode switch, for a theme that draws its own settings. Nothing when there is nothing to pick. */
 const ThemePicker: FC<{}> = () => {
-    const { options, current, notice } = useThemeChoice();
+    const { options, current, notice, hasDarkMode, darkMode } = useThemeChoice();
 
-    if (!options.length) return null;
+    if (!options.length && !hasDarkMode) return null;
 
     return (
         <div className="flex flex-col gap-1" data-volt-part="theme-picker">
-            <Dropdown
-                options={options.map((option) => ({ value: option.id, label: option.id === STANDARD_THEME ? localizeWithFallback('volt.theme.standard', 'Standard') : option.name }))}
-                value={current}
-                onChange={pickTheme}
-            />
+            {options.length > 0 && (
+                <Dropdown
+                    options={options.map((option) => ({ value: option.id, label: option.id === STANDARD_THEME ? localizeWithFallback('volt.theme.standard', 'Standard') : option.name }))}
+                    value={current}
+                    onChange={pickTheme}
+                />
+            )}
+            {hasDarkMode && <Checkbox checked={darkMode} label={localizeWithFallback('volt.theme.dark', 'Dark mode')} onChange={pickDarkMode} />}
             {notice && <VoltText variant="danger">{notice}</VoltText>}
         </div>
     );

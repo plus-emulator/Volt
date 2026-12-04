@@ -12,7 +12,7 @@ The SDK has the same lists as files: `volt-plugin-sdk/contract/values.json`, `im
 - **Named places** are places that a part holds for another part. A theme part marks them with `Place`.
 
 <!-- contract:start -->
-Contract version: **1.1**. Written by `node scripts/check-plugin-docs.mjs --write` from the contract files of the SDK.
+Contract version: **1.2**. Written by `node scripts/check-plugin-docs.mjs --write` from the contract files of the SDK.
 
 ### Values (74)
 

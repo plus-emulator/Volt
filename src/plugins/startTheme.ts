@@ -11,7 +11,7 @@ import { afterNextFrame, fetchJson, folderFileUrl, isComponent, isPlainObject, i
 import { hotelReady } from './pluginParts';
 import { addThemeProblem, clearThemeStatus, setThemeStatus, usePluginStatus } from './pluginStatus';
 import { publicParts } from './publicParts';
-import { offeredLooks, offerThemes, pickTheme, readStandardOffered, readThemeChoices, setThemeSwitcher, STANDARD_THEME, storeThemeChoice, takeStoredChoice, useThemeChoice } from './themeChoice';
+import { offeredLooks, offerThemes, pickDarkMode, pickTheme, readDarkModeChoice, readStandardOffered, readThemeChoices, setThemeHasDarkMode, setThemeSwitcher, STANDARD_THEME, storeThemeChoice, takeStoredChoice, useThemeChoice } from './themeChoice';
 import { isThemeImageName, markThemeLook, setThemeImage, THEME_IMAGES, ThemeImageName } from './themeImages';
 
 interface ThemeManifest {
@@ -24,6 +24,7 @@ interface ThemeManifest {
     images?: Record<string, unknown>;
     styles?: string[];
     entry?: string;
+    darkMode?: boolean;
 }
 
 let resolveThemeReady: () => void;
@@ -228,7 +229,7 @@ const createThemeApi = (themeId: string, baseUrl: string, version: string, isLat
         }
     },
     asset: (path) => versionedUrl(folderFileUrl(path, baseUrl, 'theme.asset()'), version),
-    choices: { use: () => useThemeChoice(), pick: pickTheme },
+    choices: { use: () => useThemeChoice(), pick: pickTheme, pickDarkMode },
     state: readOnlyState,
     gameData: gameDataApi,
     links: {
@@ -296,6 +297,12 @@ const loadTheme = async (themeId: string, baseUrl: string, isLate: () => boolean
 
     setThemeStatus(themeId, { version: version || undefined });
     checkContract(manifest.contract);
+
+    if (manifest.darkMode === true) {
+        setThemeHasDarkMode(true);
+        undoSteps.push(() => setThemeHasDarkMode(false));
+    }
+
     // Text rasters are drawn on the standard colour behind them. A theme can change that colour.
     const hasEntries = (value: unknown) => (Array.isArray(value) ? value.length > 0 : isPlainObject(value) && Object.keys(value).length > 0);
 
@@ -402,6 +409,8 @@ const switchTheme = async (choice: string, deployBaseUrl: string) => {
  */
 export const startTheme = async (deployBaseUrl: string) => {
     try {
+        readDarkModeChoice();
+
         const configuredId = readThemeId();
         const choices = readThemeChoices();
         const standardOffered = readStandardOffered();
