@@ -1,4 +1,4 @@
-/* Colours come only from theme values, so the clock follows every theme. */
+/* Theme values make the clock follow every theme. Your own colours work too. */
 .clock-face {
     padding: 8px;
     border: 1px solid var(--catalog-standard-border);

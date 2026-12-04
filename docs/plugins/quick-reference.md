@@ -29,7 +29,7 @@ The most used commands, names and calls on one page. Each line links to the page
 | Reserved ids | `plus`, `admin`, `core`, `volt`, `system` | the same | the same |
 | Version field | `contract`, such as `1.1` | `api`, such as `1.3` | `sdk`, such as `1.0` |
 | Names it gives | none | `<id>.<word>` for windows, buttons, menu entries, texts and messages; `<id>/<word>` for links; `:<id>-<word>` for chat commands | `<id>.<word>` for messages and permission keys |
-| Theme values | sets them in `values` | declares `--<id>-<word>` in `values` | none |
+| Theme values | sets them in `values` | reads `var(--<id>-<word>, <fallback>)` in its CSS, and may list the value in `values` | none |
 
 The version fields differ, because each one counts another thing: the contract of names, the client API and the server SDK.
 

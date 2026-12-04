@@ -337,7 +337,7 @@ const Tracks = ({ volt, season, state, waiting, claim, buyGoldPass }: { volt: Vo
     }, []);
 
     return (
-        <div className="battlepass-tracks" ref={tracks} style={{ '--bp-visible': visibleColumns, '--bp-column': `${column}px`, '--bp-labels': `${labels}px` } as CSSProperties}>
+        <div className="battlepass-tracks" ref={tracks} style={{ '--bp-visible': visibleColumns, '--bp-column': `${column}px`, '--battlepass-labels': `${labels}px` } as CSSProperties}>
             <div className="battlepass-labels">
                 <TrackLabel track="Gold" text={volt.text('battlepass.track.gold')} />
                 <div className="battlepass-labels__arrows">

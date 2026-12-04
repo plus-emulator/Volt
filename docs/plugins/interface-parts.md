@@ -294,7 +294,7 @@ export const RewardItem = ({ volt, reward, small, claimed }: { volt: VoltPluginA
 
 The CSS of a plugin sits in the layer `volt-plugins`, above the CSS of Volt. So a plugin rule wins over a Volt rule, whatever the selector, and theme CSS wins over the plugin rule. Only a Volt rule with `!important` wins over a plugin rule with `!important`. Inside a window, Volt gives `span`, `p`, `label` and `button` the text colour and the font of the window. Put text that needs its own colour or size in a `div`. Draw pixel pictures of the game data at their own size, or 2 or 3 times as large with `image-rendering: pixelated`, never at an uneven factor. Put them in a box of even width and height, so that a centred picture starts on a whole pixel and stays sharp in every theme.
 
-Take colours from the values of the theme (see [The contract](contract.md)), so the window changes with the theme. A plugin can also draw its own art inside the frame of the theme. The battle pass keeps the window, the title and the buttons of the theme, and draws its tracks on a stage of its own.
+The CSS of a plugin is free. Write any colour, size, picture or animation, down to the pixel. To match the theme, read the values of the theme (see [The contract](contract.md)). To let a theme change a part of your own design, see [Theme values](#theme-values). A plugin can also draw its own art inside the frame of the theme. The battle pass keeps the window, the title and the buttons of the theme, and draws its tracks on a stage of its own.
 
 ### How a theme paints the battle pass
 
@@ -345,7 +345,22 @@ The themes of Volt show two styles. Liquid glass (`public/themes/liquid-glass/ba
 
 ## Theme values
 
-A colour of the plugin's own goes into `values` of `plugin.json`, with a standard value and a sentence on where it shows. The standard value can read a value of the contract, so the plugin follows every theme. Volt sets it on the page root under the plugin CSS, and the staff status window lists it:
+A theme can change a part of your design when your CSS reads it through a value with a fallback. The fallback is your own design. The name starts with `--`, the plugin id and a hyphen. The Kudos sample draws its own badge colour this way:
+
+<!-- sample: docs/plugins/samples/kudos/src/style.css -->
+```css
+.kudos-count {
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--kudos-badge, #2c617a);
+    color: var(--kudos-count);
+    font-weight: 700;
+}
+```
+
+A theme sets `--kudos-badge` on `:root` in its own CSS and wins. A theme that does not set it shows your colour. `volt-plugin check` accepts every value that starts with the plugin id, and it never asks you to move a colour out of your CSS.
+
+You can also list a value in `values` of `plugin.json`, with a standard value and a sentence on where it shows. This is optional. Volt then sets the standard value on the page root, and the staff status window lists it. The sample lists `--kudos-count`, so its standard value can read a value of the contract:
 
 <!-- sample: docs/plugins/samples/kudos/plugin.json -->
 ```json
@@ -365,14 +380,4 @@ A colour of the plugin's own goes into `values` of `plugin.json`, with a standar
 }
 ```
 
-The CSS of the plugin reads it like any other value:
-
-<!-- sample: docs/plugins/samples/kudos/src/style.css -->
-```css
-.kudos-count {
-    color: var(--kudos-count);
-    font-weight: 700;
-}
-```
-
-A theme sets the same name in `values` of its `theme.json`, such as `"--kudos-count": "#ff8800"`, and wins over the standard value. The name always starts with `--`, the plugin id and a hyphen.
+A theme sets a listed value in `values` of its `theme.json`, such as `"--kudos-count": "#ff8800"`, without CSS. It wins over the standard value.

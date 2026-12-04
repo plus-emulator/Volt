@@ -10,7 +10,6 @@ const readJson = file => JSON.parse(readFileSync(file, 'utf8'));
 const contract = name => readJson(join(sdkRoot, 'contract', name));
 const sdkPackage = readJson(join(sdkRoot, 'package.json'));
 
-const COLOUR_LITERAL = /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(/;
 const VAR_REFERENCE = /var\(\s*(--[\w-]+)/g;
 const VOLT_CLASS = /\.(?:volt|nitro|habbo)-[\w-]+/;
 const IMAGE_TYPES = new Set([ '.png', '.gif', '.jpg', '.jpeg', '.webp', '.svg' ]);
@@ -169,18 +168,7 @@ export const checkProject = async (root, { write = true } = {}) =>
                 if(!Object.hasOwn(texts, match[1])) errors.push(`${ at(file) }:${ lineOf(text, match.index) }: the text key ${ match[1] } is not in ${ englishFile ?? 'a texts file' }.${ didYouMean(match[1], Object.keys(texts)) }`);
         }
 
-        checkCss(
-            name => valueNames.includes(name) || declared.includes(name) || name.startsWith('--tw-'),
-            (file, text) =>
-            {
-                const lines = text.split('\n');
-
-                lines.forEach((line, index) =>
-                {
-                    if(COLOUR_LITERAL.test(line)) warnings.push(`${ at(file) }:${ index + 1 }: a colour written in plugin CSS does not follow the theme. Use a contract value, or declare a value in plugin.json "values".`);
-                });
-            }
-        );
+        checkCss(name => valueNames.includes(name) || declared.includes(name) || name.startsWith(`--${ manifest.id }-`) || name.startsWith('--tw-'));
 
         if(serverPart)
         {

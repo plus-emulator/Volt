@@ -82,7 +82,7 @@ export default definePlugin({
 
 <!-- sample: docs/plugins/samples/clock/src/style.css -->
 ```css
-/* Colours come only from theme values, so the clock follows every theme. */
+/* Theme values make the clock follow every theme. Your own colours work too. */
 .clock-face {
     padding: 8px;
     border: 1px solid var(--catalog-standard-border);
@@ -94,7 +94,7 @@ export default definePlugin({
 }
 ```
 
-The colours come from theme values, so the clock follows every theme. `--clock-face` is a value of the plugin itself, which `plugin.json` declares in step 3. `volt-plugin check` warns about a colour written in plugin CSS.
+The colours come from theme values, so the clock follows every theme. `--clock-face` is a value of the plugin itself, which `plugin.json` declares in step 3. You can also write your own colours in the CSS. The CSS of a plugin is free.
 
 ## 3. Add the texts
 

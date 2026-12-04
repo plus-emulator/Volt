@@ -447,7 +447,7 @@
 
 .battlepass-labels {
     flex: none;
-    width: var(--bp-labels, 100px);
+    width: var(--battlepass-labels, 100px);
 }
 
 .battlepass-label,
