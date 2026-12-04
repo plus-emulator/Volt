@@ -68,6 +68,16 @@ let depth = 0;
 export const runHooks = <T extends object>(name: string, value: T, change: (answer: object, value: T) => T, done: (value: T | null) => void) => {
     const listeners = depth < LARGEST_HOOK_DEPTH ? [...(hooks.get(name) ?? [])] : [];
     const kind = `the hook ${name}`;
+    // The action of a hook can run the same hooks again, such as a link that opens another link, so it counts as one level deeper.
+    const finish = (result: T | null) => {
+        depth++;
+
+        try {
+            done(result);
+        } finally {
+            depth--;
+        }
+    };
 
     const apply = (listener: Listener, answer: unknown, current: T): T | null => {
         if (answer === false) return null;
@@ -114,7 +124,7 @@ export const runHooks = <T extends object>(name: string, value: T, change: (answ
                     const changed = listener.plugin.stopped ? current : apply(listener, result.answer, current);
 
                     if (changed) step(next + 1, changed);
-                    else done(null);
+                    else finish(null);
                 });
                 return;
             }
@@ -122,14 +132,14 @@ export const runHooks = <T extends object>(name: string, value: T, change: (answ
             const changed = apply(listener, answer, current);
 
             if (!changed) {
-                done(null);
+                finish(null);
                 return;
             }
 
             current = changed;
         }
 
-        done(current);
+        finish(current);
     };
 
     step(0, value);
