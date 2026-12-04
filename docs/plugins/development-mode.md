@@ -14,6 +14,8 @@ npm run dev
 
 The command builds the project, builds it again after each change, and serves the build on `http://127.0.0.1:5590/`. Another port: `npm run dev -- --port 5600`.
 
+A theme of level 1, 2 or 3 has no build. The command serves the folder of the theme as it is, and each saved file counts as a new build. A theme that was made with an older SDK has no `dev` script: run `npx volt-plugin dev` instead.
+
 2. Set the address in `ui-config.json` of the test hotel:
 
 <!-- sample: docs/plugins/samples/config/ui-config-dev.json -->
@@ -40,4 +42,4 @@ The command builds the project, builds it again after each change, and serves th
 
 ## When you are done
 
-Remove `plugins.dev` from `ui-config.json`. Then build with `npm run build`, and install the plugin or theme as in [Your first plugin](first-plugin.md) or [Your first theme](first-theme.md).
+Remove `plugins.dev` from `ui-config.json`. Then build a project with code with `npm run build`, and install the plugin or theme as in [Your first plugin](first-plugin.md) or [Your first theme](first-theme.md).

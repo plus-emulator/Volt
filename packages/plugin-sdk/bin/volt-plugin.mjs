@@ -6,9 +6,9 @@
 //   volt-plugin smoke
 //   volt-plugin skills install [--dir <folder>]
 //   volt-plugin dev [--port <port>]
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, watch, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { extname, join, normalize, resolve, sep } from 'node:path';
+import { extname, join, normalize, relative, resolve, sep } from 'node:path';
 
 const sdkRoot = resolve(import.meta.dirname, '..');
 const sdkPackage = JSON.parse(readFileSync(join(sdkRoot, 'package.json'), 'utf8'));
@@ -155,7 +155,7 @@ const writeTheme = (folder, id, name, level, sdk) =>
         version: '1.0.0',
         private: true,
         type: 'module',
-        scripts: { check: 'volt-plugin check' },
+        scripts: { check: 'volt-plugin check', dev: 'volt-plugin dev' },
         devDependencies: { 'volt-plugin-sdk': sdk }
     });
     writeFileSync(join(folder, '.gitignore'), 'node_modules/\n');
@@ -168,6 +168,7 @@ const writeTheme = (folder, id, name, level, sdk) =>
         ...(level >= 2 ? [ '- `img/` has the standard images: change a file and keep its size. PNG, GIF, JPEG, WebP and SVG work. `img/optional/` has the images that Volt also draws in more places once a theme gives them; add one to `images` to use it.' ] : []),
         ...(level >= 3 ? [ '- `theme.css` is free CSS. Select `[data-volt-part="..."]` and `[data-volt-window="..."]`, not the classes of Volt.' ] : []),
         '- `npm install`, then `npm run check`, checks the names and the files.',
+        '- `npm run dev` serves this folder to a test hotel, and Volt loads the theme again after each saved change. The page "Development mode" of the docs has the steps.',
         `- Copy \`theme.json\`${ level >= 2 ? ', `img/`' : '' }${ level >= 3 ? ' and `theme.css`' : '' } into the folder \`themes/${ id }/\` of Volt. The hotel lists the theme in \`theme.choices\` of \`ui-config.json\`.`,
         '- For theme code, make a new theme with `--level 4`.',
         ''
@@ -284,7 +285,13 @@ const CONTENT_TYPES = {
     '.woff2': 'font/woff2'
 };
 
-/** Builds the project again on each change, and serves the build to Volt with a build number that Volt watches. */
+/** node_modules and dot files are not part of a theme, so the development server neither gives nor watches them. */
+const isHidden = path => path.split(/[\\/]/).some(part => part === 'node_modules' || part.startsWith('.'));
+
+/**
+ * Builds the project again on each change, and serves the build to Volt with a build number that Volt watches.
+ * A theme without code needs no build, so the folder itself is served and each saved file counts as a new build.
+ */
 const dev = async args =>
 {
     const port = Number(option(args, '--port', String(DEV_PORT)));
@@ -296,8 +303,11 @@ const dev = async args =>
     if(!Number.isInteger(port) || port < 1 || port > 65535) fail('--port needs a port number');
 
     const { id } = readJson(join(root, `${ kind }.json`));
-    const out = join(root, 'dist');
+    const hasCode = [ 'src/index.tsx', 'src/index.ts' ].some(file => existsSync(join(root, file)));
+    const out = hasCode ? join(root, 'dist') : root;
     let build = 0;
+
+    if(hasCode && !existsSync(join(root, 'vite.config.mjs'))) fail('this project has code and no vite.config.mjs to build it');
 
     const server = createServer((request, response) =>
     {
@@ -311,7 +321,17 @@ const dev = async args =>
             return;
         }
 
-        const path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+        let path;
+
+        try
+        {
+            path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+        }
+        catch
+        {
+            response.writeHead(400).end();
+            return;
+        }
 
         if(path === '/volt-dev.json')
         {
@@ -321,7 +341,7 @@ const dev = async args =>
 
         const file = normalize(join(out, path));
 
-        if(!file.startsWith(out + sep) || !existsSync(file) || !statSync(file).isFile())
+        if(!file.startsWith(out + sep) || isHidden(relative(out, file)) || !existsSync(file) || !statSync(file).isFile())
         {
             response.writeHead(404).end();
             return;
@@ -330,22 +350,47 @@ const dev = async args =>
         response.writeHead(200, { 'Content-Type': CONTENT_TYPES[extname(file).toLowerCase()] ?? 'application/octet-stream' }).end(readFileSync(file));
     });
 
-    rmSync(out, { recursive: true, force: true });
-
-    const { build: viteBuild } = await import('vite');
-    const watcher = await viteBuild({ root, configFile: join(root, 'vite.config.mjs'), build: { watch: {}, emptyOutDir: false } });
-
-    watcher.on('event', event =>
+    const ready = () =>
     {
-        if(event.code === 'END')
-        {
-            build++;
-            console.log(`${ new Date().toLocaleTimeString() } build ${ build } is ready. Volt starts the ${ kind } again.`);
-        }
-        else if(event.code === 'ERROR') console.error(`${ new Date().toLocaleTimeString() } the build failed. Volt keeps the last build.\n${ event.error?.message ?? event.error }`);
+        build++;
+        console.log(`${ new Date().toLocaleTimeString() } build ${ build } is ready. Volt starts the ${ kind } again.`);
+    };
 
-        event.result?.close?.();
-    });
+    if(hasCode)
+    {
+        rmSync(out, { recursive: true, force: true });
+
+        const { build: viteBuild } = await import('vite');
+        const watcher = await viteBuild({ root, configFile: join(root, 'vite.config.mjs'), build: { watch: {}, emptyOutDir: false } });
+        let hasFailed = false;
+
+        // A failed build also ends with END, so only a build without ERROR is new.
+        watcher.on('event', event =>
+        {
+            if(event.code === 'START') hasFailed = false;
+            else if(event.code === 'END' && !hasFailed) ready();
+            else if(event.code === 'ERROR')
+            {
+                hasFailed = true;
+                console.error(`${ new Date().toLocaleTimeString() } the build failed. Volt keeps the last build.\n${ event.error?.message ?? event.error }`);
+            }
+
+            event.result?.close?.();
+        });
+    }
+    else
+    {
+        let timer;
+
+        // An editor often writes a file in more than one step, so changes close together count once.
+        watch(root, { recursive: true }, (_, name) =>
+        {
+            if(name && isHidden(name)) return;
+
+            clearTimeout(timer);
+            timer = setTimeout(ready, 200);
+        });
+    }
 
     server.listen(port, '127.0.0.1', () =>
     {
