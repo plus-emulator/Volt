@@ -21,10 +21,13 @@ export const NavigatorSearchResultItemView: FC<NavigatorSearchResultItemViewProp
     const isPhone = IsPhoneLayout(useVoltLayout());
     const title = eventTitle && roomData.roomAdName ? roomData.roomAdName : roomData.roomName;
     const pluginMenu = usePluginContextMenu('navigator-room');
-    const openPluginMenu = pluginMenu.open
-        ? (event: MouseEvent) =>
-              pluginMenu.open(event, { roomId: roomData.roomId, name: roomData.roomName, ownerId: roomData.ownerId, ownerName: roomData.ownerName, userCount: roomData.userCount })
-        : undefined;
+    const pluginMenuProps = pluginMenu.bind({
+        roomId: roomData.roomId,
+        name: roomData.roomName,
+        ownerId: roomData.ownerId,
+        ownerName: roomData.ownerName,
+        userCount: roomData.userCount
+    });
     // The menu is drawn beside the room, so a click on it does not reach the room and visit it.
     const withPluginMenu = (room: ReactNode) => (
         <>
@@ -85,7 +88,7 @@ export const NavigatorSearchResultItemView: FC<NavigatorSearchResultItemViewProp
 
     if (isPhone)
         return withPluginMenu(
-            <div className="volt-navigator-air__phone-room" onContextMenu={openPluginMenu}>
+            <div className="volt-navigator-air__phone-room" {...pluginMenuProps}>
                 <button type="button" className="volt-navigator-air__phone-visit" aria-label={title} onClick={visitRoom}>
                     <LayoutRoomThumbnailView className="volt-navigator-air__phone-art" customUrl={roomData.officialRoomPicRef} roomId={roomData.roomId} />
                     <span className="volt-navigator-air__phone-details">
@@ -110,7 +113,7 @@ export const NavigatorSearchResultItemView: FC<NavigatorSearchResultItemViewProp
                 aria-label={title}
                 className={`volt-navigator-air__tile${stripe ? ' is-stripe' : ''}`}
                 onClick={visitRoom}
-                onContextMenu={openPluginMenu}
+                {...pluginMenuProps}
                 onKeyDown={handleKeyDown}
                 onMouseEnter={retargetPopup}
             >
@@ -135,7 +138,7 @@ export const NavigatorSearchResultItemView: FC<NavigatorSearchResultItemViewProp
             aria-label={title}
             className={`volt-navigator-air__row${stripe ? ' is-stripe' : ''}`}
             onClick={visitRoom}
-            onContextMenu={openPluginMenu}
+            {...pluginMenuProps}
             onKeyDown={handleKeyDown}
             onMouseEnter={retargetPopup}
         >

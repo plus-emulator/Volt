@@ -128,7 +128,7 @@ export const FriendsListGroupItemView: FC<{ friend: MessengerFriend; selected: b
 
     return <><div className={`hfl-friend${rowIndex % 2 ? ' alternate' : ''}${selected ? ' selected' : ''}`} role="button" tabIndex={0}
         onClick={() => selectFriend(friend.id)} onDoubleClick={() => friend.online && OpenMessengerChat(friend.id)}
-        onContextMenu={friend.id > 0 && pluginMenu.open ? (event) => pluginMenu.open(event, { userId: friend.id, name: friend.name, isOnline: friend.online }) : undefined}
+        {...pluginMenu.bind(friend.id > 0 ? { userId: friend.id, name: friend.name, isOnline: friend.online } : null)}
         onKeyDown={(event) => { if (event.target === event.currentTarget && event.key === 'Enter') selectFriend(friend.id); }}>
         <div className="hfl-friend-avatar">
             {!!friend.figure && (friend.id < 0 ? <LayoutBadgeImageView badgeCode={friend.figure} isGroup scale={0.5} showInfo={false} />

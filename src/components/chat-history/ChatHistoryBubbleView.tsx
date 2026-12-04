@@ -37,7 +37,7 @@ export const ChatHistoryBubbleView: FC<{ entry: IChatEntry }> = ({ entry }) => {
     // including its face, native TextField, tint and pointer, at NORMAL width.
     return (
         <>
-            <div className="contents" onContextMenu={pluginMenu.open ? (event) => pluginMenu.open(event, chatNameTarget(entry)) : undefined}>
+            <div className="contents" {...pluginMenu.bind(chatNameTarget(entry))}>
                 <ChatWidgetMessageView chat={chat} makeRoom={null} layout="history" />
             </div>
             {pluginMenu.view}

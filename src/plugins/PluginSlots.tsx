@@ -1,4 +1,4 @@
-import { ComponentType, CSSProperties, FC, MouseEvent as ReactMouseEvent, ReactNode, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { ComponentType, CSSProperties, FC, HTMLAttributes, MouseEvent as ReactMouseEvent, ReactNode, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ErrorBoundary } from 'react-error-boundary';
 import { RoomObjectType } from '@volt/renderer';
@@ -335,26 +335,83 @@ export const PluginMenuPopoverView = <M extends MenuName>({ menu, at, title, onC
     );
 };
 
+const LONG_PRESS_MS = 500;
+/** A finger that moves further than this scrolls, so it is no long press. */
+const LONG_PRESS_SLOP = 10;
+
 /**
- * The plugin menu of one menu name on a right click, or a long press on a touch screen. `open` is undefined while no plugin has an
- * entry in the menu, so the browser keeps its own menu.
+ * The plugin menu of one menu name. `bind(target)` gives the handlers for the element of the target: a right click, and a long press
+ * of a finger or a pen. The long press has its own timer, because Safari on iOS sends no `contextmenu` event. A long press that
+ * opened the menu swallows the tap that follows it. `bind` gives no handlers while no plugin has an entry in the menu, so the
+ * browser keeps its own menu. `open` opens the menu from another event, such as a tap on a name.
  */
 export const usePluginContextMenu = <M extends MenuName>(menu: M) => {
     const hasEntries = useHasPluginMenu(menu);
     const [at, setAt] = useState<PluginMenuAt<M> | null>(null);
     const close = useCallback(() => setAt(null), []);
+    const press = useRef<{ timer: number; x: number; y: number } | null>(null);
+    const isTapSwallowed = useRef(false);
+
+    const cancelPress = () => {
+        if (press.current) window.clearTimeout(press.current.timer);
+
+        press.current = null;
+    };
+
+    useEffect(() => cancelPress, []);
+
     const open = (event: ReactMouseEvent, target: MenuTargets[M]) => {
         event.preventDefault();
         event.stopPropagation();
+        cancelPress();
 
-        // A menu key or a long press can come without a pointer place, so the menu then opens at the element.
+        // A menu key can come without a pointer place, so the menu then opens at the element.
         const box = (event.currentTarget as HTMLElement).getBoundingClientRect();
         const hasPoint = Number.isFinite(event.clientX) && (event.clientX !== 0 || event.clientY !== 0);
 
         setAt({ x: hasPoint ? event.clientX : box.left, y: hasPoint ? event.clientY : box.bottom, target });
     };
 
+    const bind = (target: MenuTargets[M] | null): HTMLAttributes<HTMLElement> => {
+        if (!hasEntries || !target) return {};
+
+        return {
+            onContextMenu: (event) => open(event, target),
+            onPointerDown: (event) => {
+                isTapSwallowed.current = false;
+                cancelPress();
+
+                if (event.pointerType === 'mouse' || !event.isPrimary) return;
+
+                const { clientX: x, clientY: y } = event;
+
+                press.current = {
+                    x,
+                    y,
+                    timer: window.setTimeout(() => {
+                        press.current = null;
+                        isTapSwallowed.current = true;
+                        setAt({ x, y, target });
+                    }, LONG_PRESS_MS)
+                };
+            },
+            onPointerMove: (event) => {
+                if (press.current && Math.hypot(event.clientX - press.current.x, event.clientY - press.current.y) > LONG_PRESS_SLOP) cancelPress();
+            },
+            onPointerUp: cancelPress,
+            onPointerCancel: cancelPress,
+            onClickCapture: (event) => {
+                if (!isTapSwallowed.current) return;
+
+                isTapSwallowed.current = false;
+                event.preventDefault();
+                event.stopPropagation();
+            }
+        };
+    };
+
     return {
+        bind,
         open: hasEntries ? open : undefined,
         view: at && <PluginMenuPopoverView menu={menu} at={at} title={(at.target as { name: string }).name} onClose={close} />
     };
