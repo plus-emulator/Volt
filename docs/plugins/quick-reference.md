@@ -6,10 +6,12 @@ The most used commands, names and calls on one page. Each line links to the page
 
 | You want | Make | Command |
 |---|---|---|
-| Other colours, images or CSS | a theme of level 1, 2 or 3, without code | `npx volt-plugin create theme <id> --level 1` (or 2 or 3) |
-| Your own toolbar, purse or whole interface | a theme of level 4, with code | `npx volt-plugin create theme <id> --level 4` |
-| A window, button, menu entry or chat command in the client only | a client plugin | `npx volt-plugin create plugin <id>` |
+| Other colours, images or CSS | a theme of level 1, 2 or 3, without code | `npx --yes --package=<SDK file> volt-plugin create theme <id> --level 1` (or 2 or 3) |
+| Your own toolbar, purse or whole interface | a theme of level 4, with code | `npx --yes --package=<SDK file> volt-plugin create theme <id> --level 4` |
+| A window, button, menu entry or chat command in the client only | a client plugin | `npx --yes --package=<SDK file> volt-plugin create plugin <id>` |
 | Something the server must decide, store or give | a server plugin, with a client part when it has a window | `dotnet new plus-plugin -n <Name>`, see the emulator docs |
+
+`<SDK file>` is the path to the SDK file, such as `./volt-plugin-sdk-1.3.30501.tgz`. In a project that exists, `npx volt-plugin` uses the SDK of the project.
 
 ## Commands of the SDK
 

@@ -71,11 +71,11 @@ Links of Volt that plugins and themes use most:
 |---|---|
 | `navigator/toggle`, `navigator/goto/home` | the navigator, or the home room |
 | `catalog/open`, `catalog/open/hc_membership` | the catalog, or one of its pages by name |
-| `inventory/toggle`, `inventory/open/furni`, `inventory/show/badges` | the inventory, or one of its tabs |
+| `inventory/toggle`, `inventory/show/furni`, `inventory/show/badges` | the inventory, or one of its tabs |
 | `friends/toggle` | the friend list |
 | `avatar-editor/show` | the avatar editor |
 | `achievements/show`, `quests/show`, `dailytasks/open` | achievements, quests and daily tasks |
-| `user-settings/toggle` | the settings |
+| `user-settings/toggle/other`, `user-settings/toggle/audio` | one part of the settings: `audio`, `chat`, `other` or `wordfilter` |
 | `habboUI/open/hccenter`, `habboUI/open/vault` | the Habbo Club center and the vault |
 | `help/show` | the help window |
 | `camera/toggle`, `games/toggle` | the camera and the game center |

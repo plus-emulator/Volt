@@ -37,7 +37,7 @@ Do not install `react`. The build takes the React of Volt, and `@types/react` gi
 
 ## 2. Write the code
 
-The template has a small sample window. Replace `src/index.tsx` with this:
+The template has a small sample window. Delete `src/ClicksWindow.tsx` and `src/clicks.ts`, because the clock does not use them. Then replace `src/index.tsx` with this:
 
 <!-- sample: docs/plugins/samples/clock/src/index.tsx -->
 ```tsx
