@@ -1,5 +1,6 @@
 import { type ConfirmOptions, definePlugin } from 'volt-plugin-sdk';
-import { type Answer, isCurrentSeason, type PassState, type Price, readyCount, type Season, tierForSale, type Track } from './pass';
+import { messages } from './messages.gen';
+import { isCurrentSeason, type PassState, type Price, readyCount, type Season, tierForSale, type Track } from './pass';
 import { PassWindow } from './PassWindow';
 import { PurseBar } from './PurseBar';
 import './style.css';
@@ -36,16 +37,16 @@ export default definePlugin({
 
         // #region request
         /** The server part checks every request and answers with a code when it refuses. It sends the new state before its answer. */
-        const ask = async (what: string, name: string, body: object) => {
+        const ask = async (what: string, send: () => Promise<{ ok: boolean; error?: string }>) => {
             if (busy.get() !== null) return;
 
             busy.set(what);
 
             try {
-                const answer = await volt.messages.request<Answer>(name, body);
+                const answer = await send();
 
                 if (answer.ok) volt.sounds.play('credits');
-                else await showError(answer.error);
+                else await showError(answer.error ?? 'other');
             } catch {
                 await showError('no_answer');
             } finally {
@@ -54,7 +55,7 @@ export default definePlugin({
         };
         // #endregion request
 
-        const claim = (level: number, track: Track) => ask(`${track}:${level}`, 'battlepass.claim', { level, track });
+        const claim = (level: number, track: Track) => ask(`${track}:${level}`, () => volt.messages.request(messages.claim, { level, track }));
 
         const priceText = (price: Price) => volt.text('battlepass.price', { amount: price.amount.toLocaleString(), currency: volt.gameData.currency(price.currency).name });
 
@@ -99,7 +100,7 @@ export default definePlugin({
             const message = volt.text(fromLockedCard ? 'battlepass.gold.offer' : 'battlepass.gold.confirm', { price: priceText(price) });
 
             if (await confirmPurchase('gold-pass', { title: volt.text('battlepass.gold.title'), message }, () => (pass.get()?.goldPass ? 'already_active' : null)))
-                await ask('gold-pass', 'battlepass.buy_gold_pass', { price });
+                await ask('gold-pass', () => volt.messages.request(messages.buyGoldPass, { price }));
         };
 
         /** Why the tier `level` is no longer for sale, or null. The owner can change the tiers while the dialog is open. */
@@ -125,16 +126,16 @@ export default definePlugin({
             const message = volt.text('battlepass.level.confirm', { level, price: priceText(price) });
 
             if (await confirmPurchase('level', { title: volt.text('battlepass.level_up'), message }, () => levelRefusal(level)))
-                await ask('level', 'battlepass.buy_level', { level, price });
+                await ask('level', () => volt.messages.request(messages.buyLevel, { level, price }));
         };
 
         // #region on
-        volt.messages.on<Season>('battlepass.season', (body) => {
+        volt.messages.on(messages.season, (body) => {
             season.set(body);
             showBadge();
         });
 
-        volt.messages.on<PassState>('battlepass.state', (body) => {
+        volt.messages.on(messages.state, (body) => {
             const before = pass.get();
             const sameSeason = before?.seasonId === body.seasonId;
 

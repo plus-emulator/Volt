@@ -1,61 +1,23 @@
-/** The messages of the server part. The fields are the properties of its C# records in camel case. */
-export type RewardKind = 'Credits' | 'Duckets' | 'Diamonds' | 'Furni' | 'Badge';
+import type { PassTrack, Price, RewardView, SeasonMessage, StateMessage, TierView } from './messages.gen';
 
-export type Track = 'Free' | 'Gold';
+/** The messages of the server part. Their types are generated in `messages.gen.ts` from the `messages.json` of the server part. */
+export type { Price };
 
-export interface Reward {
-    kind: RewardKind;
-    amount: number;
-    /** The furni type that the client uses, for a reward of the kind `Furni`. */
-    furniClientId: number;
-    wallFurni: boolean;
-    badge: string;
-}
+export type Track = PassTrack;
 
-export interface Tier {
-    level: number;
-    xpNeeded: number;
-    free: Reward[];
-    gold: Reward[];
-}
+/** `kind` is `Credits`, `Duckets`, `Diamonds`, `Furni` or `Badge`. `furniClientId` is the furni type that the client uses. */
+export type Reward = RewardView;
 
-/** A price of the server part. `currency` is a currency type such as -1 for credits. An amount of 0 means it is not sold. */
-export interface Price {
-    currency: number;
-    amount: number;
-}
+export type Tier = TierView;
 
-/** `battlepass.season`. The id is 0 while no season runs. */
-export interface Season {
-    id: number;
-    name: string;
-    startsAt: string;
-    endsAt: string;
-    tiers: Tier[];
-    goldPass: Price;
-    level: Price;
-}
+/** `battlepass.season`. The id is 0 while no season runs. A price with the amount 0 is not sold. */
+export type Season = SeasonMessage;
 
-// #region state-type
 /** `battlepass.state`: the progress of the player in the season `seasonId`, and the tiers claimed on each track. */
-export interface PassState {
-    seasonId: number;
-    xp: number;
-    level: number;
-    goldPass: boolean;
-    freeClaimed: number[];
-    goldClaimed: number[];
-}
-// #endregion state-type
-
-/** The answer to `battlepass.claim`, `battlepass.buy_gold_pass` and `battlepass.buy_level`. `error` is a code such as `not_enough`. */
-export interface Answer {
-    ok: boolean;
-    error: string;
-}
+export type PassState = StateMessage;
 
 /** The currency type of each currency reward, as the game data names it. */
-export const CURRENCY_TYPES: Partial<Record<RewardKind, number>> = { Credits: -1, Duckets: 0, Diamonds: 5 };
+export const CURRENCY_TYPES: Partial<Record<string, number>> = { Credits: -1, Duckets: 0, Diamonds: 5 };
 
 export const isCurrentSeason = (season: Season | null, state: PassState | null): state is PassState =>
     !!season && season.id > 0 && state?.seasonId === season.id;

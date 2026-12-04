@@ -29,11 +29,14 @@ const extensionPoints = () =>
     return { members, names: [ ...menus, ...keys('ScreenPlaceProps'), ...keys('PluginEventValues'), ...keys('PluginHookValues') ] };
 };
 
+/** A copy of the messages.json that the build of the server part writes. */
+const serverPartOf = id => join(examples, 'plugins', id, 'server-part/messages.json');
+
 const checkExtensionPoints = () =>
 {
     const { members, names } = extensionPoints();
     const extras = sourceOf(join(examples, 'plugins/extras/src'));
-    const withServerPart = folders('plugins', 'plugin.json').filter(id => JSON.parse(readFileSync(join(examples, 'plugins', id, 'plugin.json'), 'utf8')).messages !== undefined);
+    const withServerPart = folders('plugins', 'plugin.json').filter(id => existsSync(serverPartOf(id)) || JSON.parse(readFileSync(join(examples, 'plugins', id, 'plugin.json'), 'utf8')).messages !== undefined);
     const missing = [
         ...members.filter(member => member !== 'messages' && !extras.includes(`volt.${ member }`)).map(member => `volt.${ member }`),
         ...names.filter(name => !extras.includes(`'${ name }'`))
@@ -50,7 +53,9 @@ for(const id of folders('plugins', 'plugin.json'))
 {
     try
     {
-        await build(definePluginConfig({ root: join(examples, 'plugins', id), outDir: join(out, 'plugins', id) }));
+        const serverPart = existsSync(serverPartOf(id)) ? serverPartOf(id) : undefined;
+
+        await build(definePluginConfig({ root: join(examples, 'plugins', id), outDir: join(out, 'plugins', id), serverPart }));
         console.log(`Built the plugin ${ id }`);
     }
     catch(error)
