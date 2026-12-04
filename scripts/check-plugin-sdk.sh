@@ -12,9 +12,11 @@
 # The new projects get vite, TypeScript, Tailwind and the React types from the npm registry.
 # The npm cache of the check stays in the work folder.
 # Usage: scripts/check-plugin-sdk.sh [work folder outside the repository]
+# Without a work folder, the check uses a temporary folder and removes it when the check passes.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 WORK=${1:-$(mktemp -d)}
+[ -z "${1:-}" ] && trap '[ $? -eq 0 ] && rm -rf "$WORK"' EXIT
 mkdir -p "$WORK" && WORK=$(cd "$WORK" && pwd)
 case "$WORK/" in "$ROOT"/*) echo "FAIL: the work folder must be outside the repository"; exit 1 ;; esac
 export npm_config_cache="$WORK/npm-cache" npm_config_audit=false npm_config_fund=false npm_config_update_notifier=false
@@ -179,4 +181,4 @@ printf 'export const unstable_now = () => Date.now();\n' > "$WORK/plugin/node_mo
 printf "import { unstable_now } from 'scheduler';\nconsole.info(unstable_now());\n" >> "$WORK/plugin/src/index.tsx"
 expect_failure "the project would bring a second copy of a library that Volt shares" "would bring its own copy of scheduler"
 
-echo "OK: the packed SDK and its templates work outside the repository ($WORK)."
+echo "OK: the packed SDK and its templates work outside the repository."
