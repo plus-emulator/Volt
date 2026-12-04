@@ -936,7 +936,7 @@
 /* pet_view (default pets): fixed 190x316 box, every element positioned from the layout rects and the controller. */
 .volt-infostand.volt-pet-infostand {
   box-sizing: border-box;
-  height: 316px;
+  min-height: 316px;
   padding: 0;
   border: 0;
 }
@@ -1066,7 +1066,17 @@
 
 /* Monsterplant variant of pet_view: 190x307, no breed line. */
 .volt-infostand.volt-pet-infostand--plant {
-  height: 307px;
+  min-height: 307px;
+}
+
+/* The lines of the pet stand have fixed places, so plugin parts start below the owner line and the stand grows around them. */
+.volt-pet-infostand__plugin-parts {
+  position: relative;
+  margin: 310px 9px 7px;
+}
+
+.volt-pet-infostand--plant .volt-pet-infostand__plugin-parts {
+  margin-top: 301px;
 }
 
 .volt-pet-infostand--plant .volt-pet-infostand__image {

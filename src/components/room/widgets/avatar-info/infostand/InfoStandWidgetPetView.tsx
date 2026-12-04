@@ -262,9 +262,9 @@ export const InfoStandWidgetPetView: FC<InfoStandWidgetPetViewProps> = ({ avatar
                     <InfoStandCenteredText className="volt-pet-infostand__line" style={{ top: 294 }} width={173}>
                         {LocalizeText('infostand.text.petowner', ['name'], [avatarInfo.ownerName])}
                     </InfoStandCenteredText>
+                    <PluginInfoStandPartsView className="volt-pet-infostand__plugin-parts" info={avatarInfo} />
                 </div>
                 {actions}
-                <PluginInfoStandPartsView framed info={avatarInfo} />
                 <PluginInfoStandButtonsView info={avatarInfo} />
             </Column>
         );
@@ -320,9 +320,9 @@ export const InfoStandWidgetPetView: FC<InfoStandWidgetPetViewProps> = ({ avatar
                 <InfoStandCenteredText className="volt-pet-infostand__line" style={{ top: 285 }} width={173}>
                     {LocalizeText('infostand.text.petowner', ['name'], [avatarInfo.ownerName])}
                 </InfoStandCenteredText>
+                <PluginInfoStandPartsView className="volt-pet-infostand__plugin-parts" info={avatarInfo} />
             </div>
             {actions}
-            <PluginInfoStandPartsView framed info={avatarInfo} />
             <PluginInfoStandButtonsView info={avatarInfo} />
         </Column>
     );

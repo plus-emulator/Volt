@@ -70,7 +70,7 @@ export const PluginScreenPartsView = <P extends ScreenPlace>({ place, ...props }
 };
 
 /** The small parts of plugins at the bottom of the info stand of an object in the room. */
-export const PluginInfoStandPartsView: FC<{ info: unknown; framed?: boolean }> = ({ info, framed = false }) => {
+export const PluginInfoStandPartsView: FC<{ info: unknown; className?: string }> = ({ info, className }) => {
     const hasParts = usePluginParts((state) => Object.keys(state.screenParts).length > 0);
     const infoStand = useMemo(() => (hasParts ? describeInfoStand(info) : null), [hasParts, info]);
 
@@ -78,8 +78,7 @@ export const PluginInfoStandPartsView: FC<{ info: unknown; framed?: boolean }> =
 
     const parts = <PluginScreenPartsView place={infoStand.menu as ScreenPlace} target={infoStand.target as never} />;
 
-    // An info stand with a fixed layout draws the parts in a panel of their own below it.
-    return framed ? <div className="volt-infostand pointer-events-auto empty:hidden">{parts}</div> : parts;
+    return className ? <div className={`${className} empty:hidden`}>{parts}</div> : parts;
 };
 
 export interface PluginMenuItem {
