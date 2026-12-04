@@ -71,3 +71,4 @@ CLAUDE.md
 /public/plugins/
 /public/themes/*
 !/public/themes/liquid-glass/
+!/public/themes/cyberpunk/

@@ -1,0 +1,247 @@
+/* Made from liquid-glass.css by a script: change the rules there or in cyberpunk.css, not here.
+   The line icons of liquid glass in a light ink, then dark text pictures on every lime accent fill. */
+
+.volt-card-shell::-webkit-resizer {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 15'%3E%3Cpath d='M10 5v3a3 3 0 0 1-3 3H4' fill='none' stroke='%23e6e9f2' stroke-opacity='.42' stroke-width='2'/%3E%3C/svg%3E") 0 0 / 15px 15px no-repeat;
+}
+
+[data-volt-part='window-header'] .volt-card-header-info-habbopages {
+    background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7.6 7.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.7v.4' fill='none' stroke='%23c0c6d8' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='14.6' r='1.1' fill='%23c0c6d8'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
+}
+
+@layer volt-theme-force {
+    .habbo-dropmenu.habbo-dropmenu {
+        background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5 5 6.5l3-3' fill='none' stroke='%23c0c6d8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 9px center / 10px 10px no-repeat !important;
+    }
+}
+
+@layer volt-theme-force {
+    .habbo-dropmenu-scroll-up,
+    .habbo-dropmenu-scroll-up:active {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 6.5 5 3.5l3 3' fill='none' stroke='%239aa2ba' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    }
+}
+
+@layer volt-theme-force {
+    .habbo-dropmenu-scroll-down,
+    .habbo-dropmenu-scroll-down:active {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5 5 6.5l3-3' fill='none' stroke='%239aa2ba' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    }
+}
+
+@layer volt-theme-force {
+    .volt-classic-scrollbar-button.is-down {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5 5 6.5l3-3' fill='none' stroke='%239aa2ba' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    }
+}
+
+.volt-classic-scrollbar-button {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 6.5 5 3.5l3 3' fill='none' stroke='%239aa2ba' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px 10px no-repeat;
+}
+
+[data-volt-part='chat-field'] .swf-chat-help-button,
+[data-volt-part='chat-field'] .swf-chat-help-button:is(:hover, :active) {
+    background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7.6 7.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.7v.4' fill='none' stroke='%23c0c6d8' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='14.6' r='1.1' fill='%23c0c6d8'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
+}
+
+[data-volt-part='room-tools'] .room-tools-zoom-in {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 1.5v7M1.5 5h7' stroke='%23c0c6d8' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+[data-volt-part='room-tools'] .room-tools-zoom-out {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 5h7' stroke='%23c0c6d8' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+[data-volt-part='room-tools'] .room-history-controls .icon-room-history-back-enabled {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M7.5 2.5 4 6l3.5 3.5' fill='none' stroke='%23c0c6d8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+[data-volt-part='room-tools'] .room-history-controls .icon-room-history-next-enabled {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4.5 2.5 8 6 4.5 9.5' fill='none' stroke='%23c0c6d8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+[data-volt-part='room-tools'] .room-history-controls .icon-room-history-enabled {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M9 2.5 15 5.8v6.4L9 15.5l-6-3.3V5.8z' fill='%23f3d9a4' stroke='%23c0c6d8' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cpath d='M3 5.8 9 9l6-3.2M9 9v6.5' fill='none' stroke='%23c0c6d8' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+@layer volt-theme-force {
+    .volt-navigator-air__help {
+        background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7.6 7.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.7v.4' fill='none' stroke='%23c0c6d8' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='14.6' r='1.1' fill='%23c0c6d8'/%3E%3C/svg%3E") center / 18px 18px no-repeat !important;
+    }
+}
+
+@layer volt-theme-force {
+    .volt-room-creator-air__scroll-up,
+    .volt-room-creator-air__scroll-up:is(:active, :disabled) {
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 6.5 5 3.5l3 3' fill='none' stroke='%239aa2ba' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px 10px no-repeat !important;
+    }
+}
+
+.volt-inventory-window .volt-inventory-filter-clear {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 3l4 4M7 3 3 7' fill='none' stroke='%239aa2ba' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center / 10px 10px no-repeat;
+}
+
+.messenger-window .messenger-btn.close-btn,
+.messenger-window .messenger-btn.close-btn:is(:hover, :active) {
+    background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2.5 2.5l5 5M7.5 2.5l-5 5' stroke='%23c0c6d8' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / 10px 10px no-repeat;
+}
+
+.volt-achievements-air .air-achievements-back {
+    background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 4 4 8l4 4m4-8L8 8l4 4' fill='none' stroke='%23c0c6d8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 20px 20px no-repeat;
+}
+
+.air-quest-arrow {
+    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='25' viewBox='0 0 15 25'%3E%3Cpath d='M0 5h1l7 7.5-7 7.5H0z' fill='%23fff'/%3E%3Cpath d='M0 12.5h8L1 20H0z' fill='%23f3f4f7'/%3E%3Cpath d='M1.5 5.5 8 12.5l-6.5 7' fill='none' stroke='%23e6e9f2' stroke-opacity='.2'/%3E%3C/svg%3E");
+}
+
+.volt-reward-track .volt-reward-track-indicator img[src*='not-available'] {
+    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='7.5' fill='%23fff' stroke='%23e6e9f2' stroke-opacity='.35'/%3E%3C/svg%3E");
+}
+
+.volt-camera-capture__help {
+    background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7.6 7.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.7v.4' fill='none' stroke='%23c0c6d8' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='14.6' r='1.1' fill='%23c0c6d8'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
+}
+
+.volt-wired--official .volt-wired__shell-menu-toggle {
+    background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 7h8M6 10h8M6 13h8' fill='none' stroke='%23c0c6d8' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / 20px 20px no-repeat;
+}
+
+.volt-catalog-window .volt-catalog-guild-droplist-frame:not(.is-open)::after {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5 5 6.5l3-3' fill='none' stroke='%23c0c6d8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px 10px no-repeat;
+}
+
+.volt-forum__help {
+    background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7.6 7.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.7v.4' fill='none' stroke='%23c0c6d8' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='14.6' r='1.1' fill='%23c0c6d8'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
+}
+
+html[data-volt-touch='on'] .volt-room-touch-btn:is(.icon-room-history-back-enabled, .icon-room-history-back-disabled) {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M7.5 2.5 4 6l3.5 3.5' fill='none' stroke='%23c0c6d8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+html[data-volt-touch='on'] .volt-room-touch-btn:is(.icon-room-history-next-enabled, .icon-room-history-next-disabled) {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4.5 2.5 8 6 4.5 9.5' fill='none' stroke='%23c0c6d8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+html[data-volt-touch='on'] .volt-room-touch-btn:is(.icon-room-history-enabled, .icon-room-history-disabled) {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M9 2.5 15 5.8v6.4L9 15.5l-6-3.3V5.8z' fill='%23f3d9a4' stroke='%23c0c6d8' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cpath d='M3 5.8 9 9l6-3.2M9 9v6.5' fill='none' stroke='%23c0c6d8' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+html[data-volt-touch='on'] .volt-event-info:not(.is-expanded)::after {
+    background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 19'%3E%3Cpath d='M10.8 6 7.3 9.5l3.5 3.5' fill='none' stroke='%23c0c6d8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 19px 19px no-repeat;
+}
+
+html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-touch-stepper,
+html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-touch-stepper:is(:active, :disabled) {
+    background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M15 22h14' stroke='%23e6e9f2' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center / 44px 44px no-repeat;
+}
+
+html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-touch-stepper.is-plus,
+html[data-volt-touch='on'] .volt-catalog-window .volt-catalog-touch-stepper.is-plus:is(:active, :disabled) {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M15 22h14M22 15v14' stroke='%23e6e9f2' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+html[data-volt-device='phone'] .volt-catalog-touch-title-bar > .volt-catalog-touch-back::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M19.5 14H9m4.5-4.5L9 14l4.5 4.5' fill='none' stroke='%23e6e9f2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+html[data-volt-device='phone'] .volt-catalog-touch-title-bar > .volt-catalog-touch-search::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Ccircle cx='12.5' cy='12.5' r='4.8' fill='none' stroke='%23e6e9f2' stroke-width='2'/%3E%3Cpath d='m16.2 16.2 3.6 3.6' stroke='%23e6e9f2' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+html[data-volt-device='phone'] .volt-catalog-window .volt-catalog-preview-controls button.volt-catalog-preview-btn::before {
+    background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M19 14a5 5 0 1 1-1.5-3.6' fill='none' stroke='%23e6e9f2' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M18.3 7v3.6h-3.6' fill='none' stroke='%23e6e9f2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 28px 28px no-repeat;
+}
+
+.air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']) :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]) {
+    filter: var(--cp-picture-dark);
+}
+
+:is(.habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green) :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]) {
+    filter: var(--cp-picture-dark);
+}
+
+.volt-native-club-gift-button :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]),
+.volt-native-club-gift-button:is(:hover, :active) :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]) {
+    filter: var(--cp-picture-dark);
+}
+
+[data-volt-part='friend-bar'] .friend-bar-add-tab__button :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]) {
+    filter: var(--cp-picture-dark);
+}
+
+.volt-room-creator-air__button--create :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]) {
+    filter: var(--cp-picture-dark);
+}
+
+.volt-catalog-window .volt-catalog-standard-buy-button:not(:disabled, .pointer-events-none) :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]) {
+    filter: var(--cp-picture-dark);
+}
+
+.volt-catalog-purchase-confirm-button.is-buy :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]) {
+    filter: var(--cp-picture-dark);
+}
+
+.volt-catalog-gift-submit :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]) {
+    filter: var(--cp-picture-dark);
+}
+
+.volt-pet-package .native3-button :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]) {
+    filter: var(--cp-picture-dark);
+}
+
+.furniture-exchange-credit .native0-button:has(.native0-button__label .is-bold) :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]) {
+    filter: var(--cp-picture-dark);
+}
+
+.volt-help .help-action :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]) {
+    filter: var(--cp-picture-dark);
+}
+
+.volt-floorplan-window .fp-bc-btn.is-save :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]) {
+    filter: var(--cp-picture-dark);
+}
+
+.air-quest-get-hc.air-quest-get-hc-green :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]),
+.air-quest-get-hc.air-quest-get-hc-green:hover :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]) {
+    filter: var(--cp-picture-dark);
+}
+
+.volt-avatar-editor .volt-avatar-editor-save :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]) {
+    filter: var(--cp-picture-dark);
+}
+
+.volt-group-native__box.is-yellow > .volt-group-native__button:not(:disabled) :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]) {
+    filter: var(--cp-picture-dark);
+}
+
+.volt-catalog-window .volt-bc-subscription > .volt-bc-button.is-big:not(:disabled) :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]) {
+    filter: var(--cp-picture-dark);
+}
+
+.volt-forum__button.is-blue :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]) {
+    filter: var(--cp-picture-dark);
+}
+
+.fnd-button.fnd-button-thick.fnd-button-green :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]) {
+    filter: var(--cp-picture-dark);
+}
+
+.volt-collectibles-button.is-white :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]) {
+    filter: var(--cp-picture-dark);
+}
+
+.volt-change-username .btn-success :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]) {
+    filter: var(--cp-picture-dark);
+}
+
+html[data-volt-touch='on'] .volt-touch-chat-send :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]) {
+    filter: var(--cp-picture-dark);
+}
+
+html[data-volt-touch='on'] .volt-inventory-touch-button.is-green :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]) {
+    filter: var(--cp-picture-dark);
+}
+
+html[data-volt-touch='on'] .volt-touch-placement__place :is([data-native-text] > canvas, span > canvas[aria-hidden="true"]) {
+    filter: var(--cp-picture-dark);
+}
