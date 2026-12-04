@@ -51,6 +51,7 @@
         "--notification-command-search-border": "rgba(28, 34, 52, 0.2)"
     },
     "styles": [
-        "liquid-glass.css"
+        "liquid-glass.css",
+        "battlepass.css"
     ]
 }

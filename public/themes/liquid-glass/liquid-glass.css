@@ -11342,7 +11342,7 @@ html[data-volt-touch='on'] .volt-friends-touch::before {
 }
 
 /* A phone window that fills the screen paints the header colours of the standard look behind its frame. */
-html[data-volt-device='phone'] .draggable-window[data-volt-window='screen'] {
+html[data-volt-device='phone'] .draggable-window[data-volt-window-mode='screen'] {
     background: var(--lg-top-light), var(--lg-glass-solid);
 }
 

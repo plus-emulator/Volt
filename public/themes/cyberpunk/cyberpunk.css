@@ -4469,7 +4469,7 @@ html[data-volt-touch='on'] .air-qc-touch-reward strong {
 /* ------------------------------------------------------------------ */
 
 /* The grab handle of a sheet window is the square handle of the info sheet. */
-html[data-volt-touch='on'] .draggable-window[data-volt-window='sheet'] > :not(.volt-native-frame-shadow)::after {
+html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='sheet'] > :not(.volt-native-frame-shadow)::after {
     border-radius: 0;
     background: rgba(var(--lg-ink), 0.22);
 }
