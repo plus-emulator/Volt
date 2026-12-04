@@ -180,7 +180,8 @@ const create = args =>
     const kind = args.shift();
     const id = args.shift();
     const folder = resolve(option(args, '--dir', id ?? ''));
-    const sdkOption = option(args, '--sdk', `^${ sdkPackage.version }`);
+    // Plugin code imports "volt-plugin-sdk", so the project installs the published package under that name.
+    const sdkOption = option(args, '--sdk', `npm:${ sdkPackage.name }@^${ sdkPackage.version }`);
     const level = Number(option(args, '--level', '3'));
     // A path to a packed SDK becomes an absolute file address, so npm finds it from the project folder.
     const sdk = sdkOption.endsWith('.tgz') && existsSync(sdkOption.replace(/^file:/, '')) ? `file:${ resolve(sdkOption.replace(/^file:/, '')) }` : sdkOption;

@@ -24,7 +24,7 @@ fail() { echo "FAIL: $*"; exit 1; }
 rm -rf "$WORK/pack" "$WORK/plugin" "$WORK/theme" "$WORK"/theme1 "$WORK"/theme2 "$WORK"/theme3
 mkdir "$WORK/pack"
 (cd "$ROOT/packages/plugin-sdk" && npm pack --silent --pack-destination "$WORK/pack" > /dev/null)
-SDK=$(ls "$WORK"/pack/volt-plugin-sdk-*.tgz)
+SDK=$(ls "$WORK"/pack/*volt-plugin-sdk-*.tgz)
 echo "Packed $(basename "$SDK")"
 
 cd "$WORK"
