@@ -67,13 +67,33 @@ export const smokeProject = async root =>
         added.push(`${ call } ${ name }`);
     };
 
+    // Calls that read a saved or configured value. Nothing is saved here, so they give the fallback, as Volt does on a first start.
+    const reads = {
+        'storage.get': args => args[1],
+        'storage.set': () => true,
+        'storage.keys': () => [],
+        'settings.get': args => args[1],
+        'settings.set': () => true,
+        'settings.use': args => args[1],
+        'state.config': args => args[1]
+    };
+
     // A recording stand-in: every call is listed by its path, and the calls that add something check their id.
     const record = path => new Proxy(function () {}, {
-        get: (_, key) => (typeof key === 'symbol' || key === 'then' ? undefined : record(`${ path }.${ key }`)),
+        get: (_, key) => (key === Symbol.toPrimitive ? () => '' : typeof key === 'symbol' || key === 'then' ? undefined : record(`${ path }.${ key }`)),
         apply: (_, __, args) =>
         {
+            if(Object.hasOwn(reads, path)) return reads[path](args);
+
             const [ first ] = args;
             const id = typeof first === 'object' && first !== null ? first.id : first;
+
+            if(path === 'styles.add')
+            {
+                added.push(path);
+
+                return record(`${ path }()`);
+            }
 
             // A link is a path, such as `battlepass/open`, so it starts with the id and a slash.
             if(/\.(add|register|registerEditor|addTab)$/.test(path)) own(id, path, path.endsWith('links.register') ? '/' : '.');
