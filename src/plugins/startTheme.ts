@@ -7,7 +7,7 @@ import { isPartId, usePartReplacements } from '../shell/interfaceParts';
 import { gameDataApi, readOnlyState } from './createExtensionApi';
 import { getDevTarget, watchDevBuilds } from './devMode';
 import { openFreezeCheck } from './freezeCheck';
-import { afterNextFrame, fetchJson, folderFileUrl, isPlainObject, isSafeMode, isValidThemeId, LOAD_TIME_LIMIT_MS, styleFileUrls, THEME_ID_RULE, versionedUrl, withTimeLimit } from './loading';
+import { afterNextFrame, fetchJson, folderFileUrl, isComponent, isPlainObject, isSafeMode, isValidThemeId, LOAD_TIME_LIMIT_MS, styleFileUrls, THEME_ID_RULE, versionedUrl, withTimeLimit } from './loading';
 import { hotelReady } from './pluginParts';
 import { addThemeProblem, clearThemeStatus, setThemeStatus, usePluginStatus } from './pluginStatus';
 import { publicParts } from './publicParts';
@@ -46,7 +46,15 @@ let isSettled = false;
 /** True while Volt applies a theme to the drawn interface: a pick of the player, or a new build in development mode. It may then replace parts. */
 let isRunTimeLoad = false;
 
-const isLate = () => isSettled && !isRunTimeLoad;
+/** Each load gets a number. A load that failed, timed out or has a newer load after it changes nothing more, also when it goes on. */
+let currentLoad = 0;
+
+/** Starts a new load. The function it gives is true once the load may change nothing more. */
+const startLoad = () => {
+    const load = ++currentLoad;
+
+    return () => load !== currentLoad || (isSettled && !isRunTimeLoad);
+};
 
 /** What the theme changed on the page, in order. Volt undoes all of it when the theme fails or is too late. */
 const undoSteps: (() => void)[] = [];
@@ -55,6 +63,12 @@ const undoSteps: (() => void)[] = [];
 let isMarked = false;
 
 const undoTheme = () => undoSteps.splice(0).reverse().forEach((undo) => undo());
+
+/** Ends the current load, so the rest of it changes nothing. */
+const dropLoad = () => {
+    currentLoad++;
+    undoTheme();
+};
 
 const checkContract = (contract: unknown) => {
     const [major, minor] = CONTRACT_VERSION.split('.').map(Number);
@@ -194,14 +208,13 @@ const addStyles = (themeId: string, urls: string[]) =>
         )
     );
 
-const createThemeApi = (themeId: string, baseUrl: string, version: string): VoltThemeApi => ({
+const createThemeApi = (themeId: string, baseUrl: string, version: string, isLate: () => boolean): VoltThemeApi => ({
     id: themeId,
     parts: {
         replace: (id, component) => {
             if (!isPartId(id)) throw new Error(`"${id}" is not the id of a part`);
 
-            // A component is a function, or an object of React such as `memo(...)` or `lazy(...)`.
-            if (typeof component !== 'function' && !(typeof component === 'object' && component !== null && '$$typeof' in component))
+            if (!isComponent(component))
                 throw new TypeError(`parts.replace("${id}") needs a component`);
 
             if (isLate()) {
@@ -227,7 +240,7 @@ const createThemeApi = (themeId: string, baseUrl: string, version: string): Volt
     }
 });
 
-const runThemeCode = async (themeId: string, baseUrl: string, version: string, entry: string) => {
+const runThemeCode = async (themeId: string, baseUrl: string, version: string, entry: string, isLate: () => boolean) => {
     const freezeKey = `theme:${themeId}`;
     const freezeCheck = await openFreezeCheck();
 
@@ -251,9 +264,8 @@ const runThemeCode = async (themeId: string, baseUrl: string, version: string, e
 
     freezeCheck.setMark(freezeKey, { entry, alone: state === 'suspect' });
     isMarked = true;
-    // A freeze can also happen while the replaced parts draw for the first time, so the mark stays until then. When the theme fails, it goes at once.
+    // When the theme fails, the mark goes at once.
     undoSteps.push(clearMark);
-    hotelReady.then(afterNextFrame).then(clearMark);
 
     await import('./shareModules').then(({ shareModules }) => shareModules(publicParts));
 
@@ -266,10 +278,13 @@ const runThemeCode = async (themeId: string, baseUrl: string, version: string, e
 
     if (typeof definition?.activate !== 'function') throw new Error('the entry file has no default export with activate()');
 
-    await definition.activate(createThemeApi(themeId, baseUrl, version));
+    await definition.activate(createThemeApi(themeId, baseUrl, version, isLate));
+
+    // A freeze can also happen while the replaced parts draw for the first time, so the mark stays until then.
+    if (!isLate()) hotelReady.then(afterNextFrame).then(clearMark);
 };
 
-const loadTheme = async (themeId: string, baseUrl: string) => {
+const loadTheme = async (themeId: string, baseUrl: string, isLate: () => boolean) => {
     const startedAt = performance.now();
     const manifest: ThemeManifest = await fetchJson(new URL('theme.json', baseUrl).href, AbortSignal.timeout(LOAD_TIME_LIMIT_MS));
 
@@ -296,7 +311,7 @@ const loadTheme = async (themeId: string, baseUrl: string) => {
         styleFileUrls(manifest.styles, baseUrl).map((url) => versionedUrl(url, version))
     );
 
-    if (manifest.entry !== undefined) await runThemeCode(themeId, baseUrl, version, manifest.entry);
+    if (manifest.entry !== undefined) await runThemeCode(themeId, baseUrl, version, manifest.entry, isLate);
 
     await styles;
 
@@ -338,7 +353,7 @@ let runTimeLoads = Promise.resolve();
 const applyAtRunTime = (themeId: string | null, baseUrl: string, source: ThemeSource) =>
     (runTimeLoads = runTimeLoads.then(async () => {
         isRunTimeLoad = true;
-        undoTheme();
+        dropLoad();
 
         try {
             if (!themeId) {
@@ -347,14 +362,14 @@ const applyAtRunTime = (themeId: string | null, baseUrl: string, source: ThemeSo
             }
 
             setThemeStatus(themeId, { state: 'loading', failedParts: [], source });
-            await withTimeLimit(loadTheme(themeId, baseUrl), LOAD_TIME_LIMIT_MS, `it was not ready after ${LOAD_TIME_LIMIT_MS / 1000} seconds`);
+            await withTimeLimit(loadTheme(themeId, baseUrl, startLoad()), LOAD_TIME_LIMIT_MS, `it was not ready after ${LOAD_TIME_LIMIT_MS / 1000} seconds`);
             console.info(`[theme] ${themeId} applied while the client runs`);
             return null;
         } catch (error) {
             console.error(`[theme] ${themeId}: Volt draws its own interface, because ${error?.message ?? error}`, error);
             addThemeProblem(themeId, 'load', error);
             setThemeStatus(themeId, { state: 'failed' });
-            undoTheme();
+            dropLoad();
             return error;
         } finally {
             isRunTimeLoad = false;
@@ -409,12 +424,12 @@ export const startTheme = async (deployBaseUrl: string) => {
 
         const baseUrl = dev?.baseUrl ?? themeFolder(themeId, deployBaseUrl);
 
-        await withTimeLimit(loadTheme(themeId, baseUrl), LOAD_TIME_LIMIT_MS, `it was not ready after ${LOAD_TIME_LIMIT_MS / 1000} seconds`).catch((error) => {
+        await withTimeLimit(loadTheme(themeId, baseUrl, startLoad()), LOAD_TIME_LIMIT_MS, `it was not ready after ${LOAD_TIME_LIMIT_MS / 1000} seconds`).catch((error) => {
             console.error(`[theme] ${themeId}: Volt draws its own interface, because ${error?.message ?? error}`, error);
             addThemeProblem(themeId, 'load', error);
             setThemeStatus(themeId, { state: 'failed' });
             isSettled = true;
-            undoTheme();
+            dropLoad();
 
             if (source === 'player') useThemeChoice.setState({ notice: localizeWithFallback('volt.theme.failed', 'This theme did not work, so you see the standard look. You can pick another theme.') });
         });
