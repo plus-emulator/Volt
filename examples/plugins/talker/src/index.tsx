@@ -1,19 +1,32 @@
 import { useState } from 'react';
-import { Button, Column, definePlugin, Flex, Input, Text, Window } from 'volt-plugin-sdk';
+import { Button, Column, defineMessages, definePlugin, Flex, fromClient, Input, request, Text, toClient, Window } from 'volt-plugin-sdk';
 
-/** The client part of the `talker` test plugin of the emulator. Its `messages` number is 2, as on the server. */
+/**
+ * The client part of the `talker` test plugin of the emulator. Its `messages` number is 2, as on the server. The server part has
+ * wrong names on purpose and writes no `messages.json`, so these typed names are written by hand. `foreign` belongs to another
+ * plugin, and Volt must refuse it.
+ */
 interface Greeting {
-    player: number;
-    name: string;
-    text: string;
-    mood: 'Calm' | 'Happy';
-    room: number | null;
-    numbers: number[];
+    readonly player: number;
+    readonly name: string;
+    readonly text: string;
+    readonly mood: 'Calm' | 'Happy';
+    readonly room: number | null;
+    readonly numbers: readonly number[];
 }
 
 interface Sum {
-    total: number;
+    readonly total: number;
 }
+
+const messages = defineMessages({
+    greeting: toClient<Greeting>('talker.greeting'),
+    hello: fromClient<{ text: string }>('talker.hello'),
+    big: fromClient<{ text: string }>('talker.big'),
+    foreign: fromClient<{ text: string }>('echo.hello'),
+    ask: request<{ a: number; b: number }, Sum>('talker.ask'),
+    failAsk: request<{ a: number }, Sum>('talker.failask')
+});
 
 const LOG_LINES = 8;
 
@@ -35,7 +48,7 @@ export default definePlugin({
             }
         };
 
-        volt.messages.on<Greeting>('talker.greeting', (body) => {
+        volt.messages.on(messages.greeting, (body) => {
             greeting.set(body);
             note(`in: talker.greeting "${body.text}"`);
         });
@@ -54,15 +67,15 @@ export default definePlugin({
 
             const sayHello = () =>
                 tryTo(() => {
-                    volt.messages.send('talker.hello', { text });
+                    volt.messages.send(messages.hello, { text });
                     note(`out: talker.hello "${text}"`);
                 });
 
-            const ask = async (name: string, body: object) => {
+            const ask = async (name: string, send: () => Promise<Sum>) => {
                 note(`out: ${name}`);
 
                 try {
-                    const answer = await volt.messages.request<Sum>(name, body);
+                    const answer = await send();
 
                     note(`answer: total ${answer.total}`);
                 } catch (error) {
@@ -83,12 +96,12 @@ export default definePlugin({
                             <Button onClick={sayHello}>{volt.text('talker.hello')}</Button>
                         </Flex>
                         <Flex gap={1} wrap>
-                            <Button onClick={() => ask('talker.ask', { a: 2, b: 3 })}>{volt.text('talker.ask')}</Button>
-                            <Button onClick={() => ask('talker.failask', { a: 1 })}>{volt.text('talker.fail_ask')}</Button>
+                            <Button onClick={() => ask('talker.ask', () => volt.messages.request(messages.ask, { a: 2, b: 3 }))}>{volt.text('talker.ask')}</Button>
+                            <Button onClick={() => ask('talker.failask', () => volt.messages.request(messages.failAsk, { a: 1 }))}>{volt.text('talker.fail_ask')}</Button>
                         </Flex>
                         <Flex gap={1} wrap>
-                            <Button onClick={() => tryTo(() => volt.messages.send('talker.big', { text: 'x'.repeat(9 * 1024) }))}>{volt.text('talker.too_large')}</Button>
-                            <Button onClick={() => tryTo(() => volt.messages.send('echo.hello', { text: 'hi' }))}>{volt.text('talker.foreign')}</Button>
+                            <Button onClick={() => tryTo(() => volt.messages.send(messages.big, { text: 'x'.repeat(9 * 1024) }))}>{volt.text('talker.too_large')}</Button>
+                            <Button onClick={() => tryTo(() => volt.messages.send(messages.foreign, { text: 'hi' }))}>{volt.text('talker.foreign')}</Button>
                             <Button
                                 variant="danger"
                                 onClick={() => {
