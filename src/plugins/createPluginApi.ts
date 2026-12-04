@@ -223,14 +223,24 @@ export const createPluginApi = (plugin: PluginInstance): VoltPluginApi => {
                     }
                 }));
 
-                const remove = record(() => removeRecord('toolbarItems', id));
+                let isRemoved = false;
+                const undo = record(() => removeRecord('toolbarItems', id));
+                const remove = () => {
+                    isRemoved = true;
+                    undo();
+                };
 
                 return {
                     setBadge: (badge: number) => {
+                        // A new run or a new add can have a button with the same id. An old handle never changes it.
+                        if (plugin.stopped || isRemoved) return;
+
                         const count = Math.max(0, Math.floor(Number(badge) || 0));
 
                         usePluginParts.setState((state) =>
-                            state.toolbarItems[id] ? { toolbarItems: { ...state.toolbarItems, [id]: { ...state.toolbarItems[id], badge: count } } } : state
+                            state.toolbarItems[id] && state.toolbarItems[id].badge !== count
+                                ? { toolbarItems: { ...state.toolbarItems, [id]: { ...state.toolbarItems[id], badge: count } } }
+                                : state
                         );
                     },
                     remove
