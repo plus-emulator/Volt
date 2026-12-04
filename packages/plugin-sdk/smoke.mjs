@@ -46,9 +46,9 @@ export const smokeProject = async root =>
 
     const added = [];
     const problems = [];
-    const own = (id, what) =>
+    const own = (id, what, separator = '.') =>
     {
-        if(kind === 'plugin' && (typeof id !== 'string' || !id.startsWith(`${ manifest.id }.`))) problems.push(`${ what } "${ id }" does not start with "${ manifest.id }."`);
+        if(kind === 'plugin' && (typeof id !== 'string' || !id.startsWith(`${ manifest.id }${ separator }`))) problems.push(`${ what } "${ id }" does not start with "${ manifest.id }${ separator }"`);
     };
 
     const serverPart = kind === 'plugin' ? await contractOf(root) : null;
@@ -75,7 +75,8 @@ export const smokeProject = async root =>
             const [ first ] = args;
             const id = typeof first === 'object' && first !== null ? first.id : first;
 
-            if(/\.(add|register|registerEditor|addTab)$/.test(path)) own(id, path);
+            // A link is a path, such as `battlepass/open`, so it starts with the id and a slash.
+            if(/\.(add|register|registerEditor|addTab)$/.test(path)) own(id, path, path.endsWith('links.register') ? '/' : '.');
             if(path.endsWith('registerCommand') && !String(id).startsWith(`:${ manifest.id }-`)) problems.push(`${ path } "${ id }" does not start with ":${ manifest.id }-"`);
 
             added.push(typeof id === 'string' ? `${ path } ${ id }` : path);
