@@ -464,7 +464,8 @@ const ASSET_LOADER_JS = `(() => {
         bootstrap = entry;
         break;
       }
-      if(!bootstrap) bootstrap = entry;
+      // camera.html is an entry too; the client page is index.html.
+      if(!bootstrap || key === "index.html") bootstrap = entry;
     }
     if(!bootstrap) return null;
     const css = Array.isArray(bootstrap.css) ? bootstrap.css.slice() : [];
