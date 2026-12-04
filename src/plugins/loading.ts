@@ -122,6 +122,9 @@ export const versionedUrl = (url: string, version: string) => {
 /** Adds a style element for a plugin and returns the function that removes it. */
 export const isPlainObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
 
+/** A component is a function, or an object of React such as `memo(...)` or `lazy(...)`. */
+export const isComponent = (value: unknown) => typeof value === 'function' || (typeof value === 'object' && value !== null && '$$typeof' in value);
+
 export const addLayeredStyle = (pluginId: string, css: string) => {
     const style = document.createElement('style');
 

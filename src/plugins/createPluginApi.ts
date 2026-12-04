@@ -15,7 +15,7 @@ import type {
 } from '../../packages/plugin-sdk';
 import { localizeWithFallback } from '../api';
 import { createExtensionApi } from './createExtensionApi';
-import { addLayeredStyle, folderFileUrl, versionedUrl } from './loading';
+import { addLayeredStyle, folderFileUrl, isComponent, versionedUrl } from './loading';
 import { PluginDialog, removeRecord, setPluginWindowOpen, usePluginParts } from './pluginParts';
 import { createMessagesApi } from './pluginMessages';
 import { guard, PluginInstance } from './pluginRuntime';
@@ -181,7 +181,7 @@ export const createPluginApi = (plugin: PluginInstance): VoltPluginApi => {
         windows: {
             register: (id: string, component: ComponentType) => {
                 ownId(id);
-                checkFunction(component, 'windows.register()');
+                if (!isComponent(component)) throw new TypeError('windows.register() needs a component');
 
                 if (plugin.stopped) return;
 

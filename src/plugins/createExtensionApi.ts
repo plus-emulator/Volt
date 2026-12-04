@@ -22,7 +22,7 @@ import type {
 } from '../../packages/plugin-sdk';
 import { LocalizeBadgeName, localizeWithFallback, PlaySound } from '../api';
 import { LocalizeBadgeDescription } from '../api/utils/LocalizeBadgeDescription';
-import { folderFileUrl, versionedUrl } from './loading';
+import { folderFileUrl, isComponent, versionedUrl } from './loading';
 import { addChatCommand, COMMAND_RULE, escapeHtml, installLinkHooks, isOwnCommand } from './pluginExtensions';
 import { addEventListener, addHook, isEventName } from './pluginHooks';
 import { addRecord, removeRecord, usePluginParts } from './pluginParts';
@@ -271,7 +271,7 @@ export const createExtensionApi = ({ plugin, record, ownId, text, storage }: Plu
             const id = ownId(tab?.id);
 
             checkText(tab.label, 'settings.addTab(): label');
-            checkFunction(tab.component, 'settings.addTab(): component');
+            if (!isComponent(tab.component)) throw new TypeError('settings.addTab(): component needs a component');
 
             return add(
                 'settingsTabs',
@@ -315,7 +315,7 @@ export const createExtensionApi = ({ plugin, record, ownId, text, storage }: Plu
 
             if (!SCREEN_PLACES.includes(part.place)) throw new TypeError(`screen.add(): place must be one of ${SCREEN_PLACES.join(', ')}`);
 
-            checkFunction(part.component, 'screen.add(): component');
+            if (!isComponent(part.component)) throw new TypeError('screen.add(): component needs a component');
 
             return add(
                 'screenParts',
