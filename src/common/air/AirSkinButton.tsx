@@ -1,5 +1,6 @@
 import { ButtonHTMLAttributes, CSSProperties, FC, ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { getThemeImage, ImageSlice, ThemeImageName } from '../../plugins/themeImages';
+import { useThemeImagesRevision } from '../../plugins/useThemeImagesRevision';
 import { resolveLineMetrics, roundTiesEven } from '../native-text/Air32NativeTextRenderer';
 import { loadNativeFont, measureNativeText, NativeFontStyle } from '../native-text/NativeFont';
 import { NativeText } from '../native-text/NativeText';
@@ -237,7 +238,8 @@ export function useAirButton<T extends HTMLElement>({
     textStyle,
     skinColor
 }: AirButtonOptions) {
-    const air = useMemo(() => withThemeSkin(kind), [kind]);
+    const imagesRevision = useThemeImagesRevision();
+    const air = useMemo(() => withThemeSkin(kind), [kind, imagesRevision]);
     const fontStyle = textStyle ?? air.textStyle;
     const field = useLabelField(caption, fontStyle);
     const [left, top, right, bottom] = air.margins;

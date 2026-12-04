@@ -101,6 +101,25 @@ export interface ThemeImage {
 
 const themeImages = new Map<ThemeImageName, ThemeImage>();
 
+let imagesRevision = 0;
+const imageListeners = new Set<() => void>();
+
+const imagesChanged = () => {
+    imagesRevision++;
+    for (const listener of [...imageListeners]) listener();
+};
+
+/** A number that changes with each change of the theme images. `useThemeImagesRevision` is the hook for it. */
+export const getThemeImagesRevision = () => imagesRevision;
+
+export const subscribeThemeImages = (listener: () => void) => {
+    imageListeners.add(listener);
+
+    return () => {
+        imageListeners.delete(listener);
+    };
+};
+
 let hasThemeLook = false;
 const lookListeners = new Set<() => void>();
 
@@ -138,8 +157,10 @@ export const getThemeImage = (name: ThemeImageName): ThemeImage | null => themeI
 /** Records a theme image for code that reads it. Returns the undo. */
 export const setThemeImage = (name: ThemeImageName, image: ThemeImage) => {
     themeImages.set(name, image);
+    imagesChanged();
 
     return () => {
         themeImages.delete(name);
+        imagesChanged();
     };
 };

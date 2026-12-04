@@ -1,5 +1,6 @@
 import { FC, RefObject, useEffect, useRef } from 'react';
 import { getThemeImage, ImageSlice, THEME_IMAGES } from '../../plugins/themeImages';
+import { useThemeImagesRevision } from '../../plugins/useThemeImagesRevision';
 
 // The classic v75 client draws a window's DropShadowFilter with Canvas2D (HabboAirLauncher.app.js, GraphicContext._r4eb6f23e1a4ffd):
 // the window is extracted at resolution 1, drawn once with shadowBlur/shadowOffset set and the result is put under the window as a bitmap.
@@ -195,6 +196,8 @@ const applySampling = (canvas: HTMLCanvasElement) => {
 
 export const NativeFrameShadow: FC<NativeFrameShadowProps> = ({ targetRef, onReadyChange }) => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
+    // The frame image of a theme can change while the window is open, so the shadow is drawn again.
+    const imagesRevision = useThemeImagesRevision();
 
     useEffect(() => {
         const target = targetRef.current;
@@ -282,7 +285,7 @@ export const NativeFrameShadow: FC<NativeFrameShadowProps> = ({ targetRef, onRea
             // The canvas goes away with this effect, so the caller's fallback shadow must come back until a new one is drawn.
             onReadyChange(false);
         };
-    }, [targetRef, onReadyChange]);
+    }, [targetRef, onReadyChange, imagesRevision]);
 
     return <canvas ref={canvasRef} aria-hidden="true" className="volt-native-frame-shadow" />;
 };

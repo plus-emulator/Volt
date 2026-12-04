@@ -5,6 +5,7 @@ import shinyHover from '../../assets/images/habbo-skin/slices/button-shiny-hover
 import shinyPressed from '../../assets/images/habbo-skin/slices/button-shiny-pressed.png';
 import frameBase from '../../assets/images/habbo-skin/slices/frame-ubuntu-3-base.png';
 import { getThemeImage, THEME_IMAGES } from '../../plugins/themeImages';
+import { useThemeImagesRevision } from '../../plugins/useThemeImagesRevision';
 
 const tintedSkins = new Map<string, Promise<string>>();
 
@@ -99,6 +100,8 @@ export const useTintedSkin = (src: string, color: number, rows: number = -1): st
  */
 export const useTintedFrame = (color: number | null, isShown = true): CSSProperties | undefined =>
 {
+    useThemeImagesRevision();
+
     const theme = getThemeImage('window.frame.base');
     const slice = theme?.slice ?? THEME_IMAGES['window.frame.base'].slice;
     const url = useTintedSkin(isShown && color !== null ? theme?.url ?? frameBase : null, color, slice[0]);
@@ -118,6 +121,8 @@ export const useTintedFrame = (color: number | null, isShown = true): CSSPropert
  */
 export const useTintedShinyButton = (color: number) =>
 {
+    useThemeImagesRevision();
+
     const image = (state: '' | '.hover' | '.pressed' | '.disabled', standard: string) => getThemeImage(`button.shiny${ state }`)?.url ?? standard;
     const normal = useTintedSkin(image('', shinyDefault), color);
     const hover = useTintedSkin(image('.hover', shinyHover), color);
