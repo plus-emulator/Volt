@@ -4,8 +4,9 @@
 //   into imported/ of the theme folder.
 // Then it checks that no theme refers to a file outside its own folder, and fails when one does.
 // Usage: node scripts/theme-folders.mjs [themes folder]   (default dist/themes)
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, relative, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const REMOTE = /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i;
 
@@ -218,7 +219,7 @@ export const outsideReferences = root =>
     return problems;
 };
 
-if(import.meta.url === `file://${ process.argv[1] }`)
+if(process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)))
 {
     const root = resolve(process.argv[2] ?? 'dist/themes');
 

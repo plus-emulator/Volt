@@ -38,7 +38,11 @@ const hasPluginsOrTheme = () => {
     try {
         const plugins = GetConfiguration().getValue<unknown>('plugins.enabled', []);
 
-        return (Array.isArray(plugins) && plugins.length > 0) || !!GetConfiguration().getValue<unknown>('theme.active', '');
+        const choices = GetConfiguration().getValue<unknown>('theme.choices', []);
+
+        return (Array.isArray(plugins) && plugins.length > 0)
+            || !!GetConfiguration().getValue<unknown>('theme.active', '')
+            || (Array.isArray(choices) && choices.length > 0);
     } catch {
         return false;
     }
