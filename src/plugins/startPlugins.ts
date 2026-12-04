@@ -321,8 +321,8 @@ const followServer = (part: LinkedPart, freezeCheck: FreezeCheck) => {
 };
 
 /** Starts the plugin of development mode again with each new build. A client part with a server part gets the last messages again. */
-const followDevBuilds = (dev: DevTarget, freezeCheck: FreezeCheck) =>
-    watchDevBuilds(dev, async () => {
+const followDevBuilds = (dev: DevTarget, freezeCheck: FreezeCheck, inRound: (work: () => Promise<void>) => Promise<void>) =>
+    watchDevBuilds(dev, () => inRound(async () => {
         const plugin = await loadPlugin(dev.id, dev.baseUrl).catch((error) => {
             console.error(`[plugins] development mode: the new build of ${dev.id} did not load: ${error?.message ?? error}`);
             addPluginProblem(dev.id, 'load', error, false);
@@ -357,7 +357,7 @@ const followDevBuilds = (dev: DevTarget, freezeCheck: FreezeCheck) =>
 
         ownRuns.set(dev.id, run);
         await runPlugin(plugin, run, false, freezeCheck);
-    });
+    }));
 
 /** Loads the plugins named in the config. Nothing in the start of Volt waits for this. */
 export const startPlugins = async (deployBaseUrl: string) => {
@@ -398,10 +398,11 @@ export const startPlugins = async (deployBaseUrl: string) => {
         for (const part of parts.filter((part) => part.alone)) await followServer(part, freezeCheck);
     };
 
-    // One round at a time: a second list must not start a suspect while another suspect still starts.
+    // One round at a time: a suspect starts alone, so nothing else may start while it starts.
     let rounds = Promise.resolve();
+    const inRound = (work: () => Promise<void>) => (rounds = rounds.then(work).catch((error) => console.error('[plugins] a start round failed', error)));
 
-    onServerList(() => void (rounds = rounds.then(followAll).then(listKnown, listKnown)));
+    onServerList(() => void inRound(() => followAll().finally(listKnown)));
 
     // The first list can come while the freeze check opens.
     if (getServerList()) listKnown();
@@ -413,7 +414,7 @@ export const startPlugins = async (deployBaseUrl: string) => {
             if (linkedParts.size) console.warn(`[plugins] no list of server plugins came in ${LIST_TIME_LIMIT_MS / 1000} seconds`);
 
             isListOverdue = true;
-            void followAll().then(listKnown);
+            void inRound(() => followAll().finally(listKnown));
         }, LIST_TIME_LIMIT_MS)
     );
 
@@ -464,7 +465,7 @@ export const startPlugins = async (deployBaseUrl: string) => {
         })
     );
 
-    if (dev) followDevBuilds(dev, freezeCheck);
+    if (dev) followDevBuilds(dev, freezeCheck, inRound);
 
     suspects.sort((a, b) => a.manifest.id.localeCompare(b.manifest.id));
 
@@ -472,6 +473,6 @@ export const startPlugins = async (deployBaseUrl: string) => {
     for (const plugin of suspects) {
         if (plugin.messages !== undefined) await isListKnown;
 
-        await startPart(plugin, true);
+        await inRound(() => startPart(plugin, true));
     }
 };
