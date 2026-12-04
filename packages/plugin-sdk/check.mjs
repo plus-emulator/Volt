@@ -13,6 +13,8 @@ const sdkPackage = readJson(join(sdkRoot, 'package.json'));
 const VAR_REFERENCE = /var\(\s*(--[\w-]+)/g;
 const VOLT_CLASS = /\.(?:volt|nitro|habbo)-[\w-]+/;
 const IMAGE_TYPES = new Set([ '.png', '.gif', '.jpg', '.jpeg', '.webp', '.svg' ]);
+// The same rule as Volt uses when it loads a plugin.
+const VALUE_TEXT = /^[^;{}<>\\]{1,200}$/;
 
 /** The edit distance of two names, for "did you mean". */
 const distance = (a, b) =>
@@ -147,8 +149,8 @@ export const checkProject = async (root, { write = true } = {}) =>
 
         for(const [ name, value ] of Object.entries(manifest.values ?? {}))
         {
-            if(!name.startsWith(`--${ manifest.id }-`)) errors.push(`the value ${ name } must start with --${ manifest.id }-`);
-            if(typeof value?.default !== 'string' || !value.default) errors.push(`the value ${ name } needs a "default"`);
+            if(!new RegExp(`^--${ manifest.id }-[a-z0-9-]+$`).test(name)) errors.push(`the value ${ name } must be --${ manifest.id }- and lower-case letters, digits or hyphens`);
+            if(typeof value?.default !== 'string' || !VALUE_TEXT.test(value.default)) errors.push(`the value ${ name } needs a "default" of 1 to 200 characters without ; { } < > or \\`);
             if(typeof value?.description !== 'string' || !value.description) errors.push(`the value ${ name } needs a "description": one sentence on where it shows`);
         }
 
@@ -157,10 +159,28 @@ export const checkProject = async (root, { write = true } = {}) =>
         textFiles.forEach(file => fileExists(file, 'the text file'));
 
         const englishFile = manifest.texts?.en ?? textFiles[0];
-        const texts = englishFile && existsSync(join(filesRoot, englishFile)) ? readJson(join(filesRoot, englishFile)) : {};
+        // Null when the English file is not valid JSON, so its keys are not checked a second time.
+        let texts = {};
+
+        for(const file of textFiles.filter(file => typeof file === 'string' && existsSync(join(filesRoot, file))))
+        {
+            try
+            {
+                const read = readJson(join(filesRoot, file));
+
+                if(file === englishFile) texts = read;
+            }
+            catch(error)
+            {
+                errors.push(`${ at(join(filesRoot, file)) } is not valid JSON: ${ error.message }`);
+
+                if(file === englishFile) texts = null;
+            }
+        }
+
         const keyUse = new RegExp(`(?:\\btext\\(\\s*|\\b(?:label|title):\\s*)['"](${ manifest.id }\\.[\\w.-]+)['"]`, 'g');
 
-        for(const file of walk(join(root, 'src')).filter(file => /\.tsx?$/.test(file) && !file.endsWith('messages.gen.ts')))
+        for(const file of texts ? walk(join(root, 'src')).filter(file => /\.tsx?$/.test(file) && !file.endsWith('messages.gen.ts')) : [])
         {
             const text = readFileSync(file, 'utf8');
 
@@ -227,8 +247,12 @@ export const checkProject = async (root, { write = true } = {}) =>
 
             fileExists(file, `the image ${ name }`);
 
-            if(file && !IMAGE_TYPES.has(extname(file).toLowerCase())) errors.push(`the image ${ name } must be PNG, GIF, JPEG, WebP or SVG`);
-            if(typeof image === 'object' && image?.slice !== undefined && !images[name].slice) errors.push(`the image ${ name } has no border sizes; leave "slice" out`);
+            if(typeof file === 'string' && file && !IMAGE_TYPES.has(extname(file).toLowerCase())) errors.push(`the image ${ name } must be PNG, GIF, JPEG, WebP or SVG`);
+
+            const slice = typeof image === 'object' ? image?.slice : undefined;
+
+            if(slice !== undefined && !images[name].slice) errors.push(`the image ${ name } has no border sizes; leave "slice" out`);
+            else if(slice !== undefined && !(Array.isArray(slice) && slice.length === 4 && slice.every(size => Number.isInteger(size) && size >= 0))) errors.push(`the image ${ name } needs "slice" as four whole numbers of 0 or more, for example [ 8, 8, 8, 8 ]`);
         }
 
         for(const file of manifest.styles ?? []) fileExists(file, 'the style file');
@@ -259,7 +283,18 @@ export const checkProject = async (root, { write = true } = {}) =>
 
     const built = join(root, 'dist', `${ kind }.json`);
 
-    if(existsSync(built) && Object.hasOwn(readJson(built), '$schema')) warnings.push(`dist/${ kind }.json has "$schema", so an older SDK built it. Build again.`);
+    let builtManifest = null;
+
+    try
+    {
+        builtManifest = existsSync(built) ? readJson(built) : null;
+    }
+    catch
+    {
+        warnings.push(`dist/${ kind }.json is not valid JSON. Build again.`);
+    }
+
+    if(builtManifest && Object.hasOwn(builtManifest, '$schema')) warnings.push(`dist/${ kind }.json has "$schema", so an older SDK built it. Build again.`);
 
     return { kind, errors, warnings, notes };
 };
