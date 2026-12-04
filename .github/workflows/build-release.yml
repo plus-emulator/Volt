@@ -76,15 +76,19 @@ jobs:
           (cd Volt && corepack yarn install --immutable)
 
       # A plain Vite build, the same output the live hotel serves.
+      # Each theme folder then stands alone, so a hotel can install any set of themes.
       - name: Build client
         working-directory: Volt
-        run: corepack yarn vite build
+        run: |
+          corepack yarn vite build
+          node scripts/theme-folders.mjs
 
       # The installer's update command checks the download against SHA256SUMS.
-      # plugins/ and themes/ belong to the hotel, so a release never ships files there.
+      # plugins/ belongs to the hotel, so a release never ships files there.
+      # The installer asks the owner which themes of themes/ to install.
       - name: Package dist
         run: |
-          (cd Volt/dist && zip -qr ../../volt-client.zip . -x 'plugins/*' 'themes/*')
+          (cd Volt/dist && zip -qr ../../volt-client.zip . -x 'plugins/*')
           sha256sum volt-client.zip > SHA256SUMS
 
       - name: Publish release
