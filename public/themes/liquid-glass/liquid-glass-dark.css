@@ -1,0 +1,1489 @@
+/*
+   * Liquid glass, dark mode: the same glass, shapes and blur with a deep blue-grey paint. Volt sets
+   * data-volt-color-scheme="dark" on <html> while the player has the switch "Dark mode" on. Every rule here is scoped to it,
+   * so the light look does not change. liquid-glass-dark-icons.css is made by a script: the line icons in a light ink.
+   *
+   * The speed rules of liquid-glass.css hold here too: no new blurred surface, only transform and opacity animate, and
+   * filters only on small pictures.
+   *
+   * Text: 4.5 to 1 or more on every fill, also on the glass over a white room. Edges of controls: 3 to 1.
+   */
+
+html[data-volt-color-scheme='dark'] {
+    color-scheme: dark;
+
+    --lg-text: #e8ebf2;
+    --lg-text-soft: #c3c9d6;
+    --lg-text-muted: #a9b0bf;
+    --lg-on: #3cc66a;
+    --lg-info: #5b9cf6;
+
+    /* Raised parts are lighter than the window, sunken parts darker. */
+    --lg-card: #2b3141;
+    --lg-card-soft: #252a38;
+    --lg-card-sunken: #151922;
+    --lg-hairline: rgba(220, 228, 245, 0.12);
+    --lg-hairline-strong: rgba(220, 228, 245, 0.26);
+    --lg-control-edge: rgba(220, 228, 245, 0.45);
+    --lg-field-ring: 0 0 0 2px rgba(99, 197, 233, 0.35);
+    --lg-select-edge: rgba(99, 197, 233, 0.6);
+    --lg-select-soft: #1d3a4d;
+    --lg-select-hover: #283244;
+    --lg-focus: #63c5e9;
+    --lg-tab: #212632;
+    --lg-tab-hover: #272d3a;
+    --lg-tab-selected-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 0 0 1px var(--lg-hairline-strong);
+
+    --lg-glass: rgba(27, 32, 43, 0.86);
+    --lg-glass-solid: #1b202b;
+    --lg-grip: rgba(220, 228, 245, 0.42);
+
+    --lg-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+    --lg-top-light: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 42px);
+    --lg-shadow-window: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.55);
+    --lg-shadow-bar: 0 6px 18px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(0, 0, 0, 0.5);
+
+    --lg-ink: 220, 228, 245;
+    --lg-shade: 0, 0, 0;
+    /* White text pictures stay white; pictures drawn as dark ink with multiply turn into light ink. */
+    --lg-text-picture: none;
+    --lg-picture-blend: screen;
+    --lg-picture-flip: invert(1);
+    /* Turns dark text pictures light and keeps their hue. Light text, such as white text on a picture, stays as it is. */
+    --lg-dark-picture-lift: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='.5173 -1.2874 -.13 0 .91 -.3827 -.3874 -.13 0 .92 -.3827 -1.2874 .77 0 .95 0 0 0 1 0'/%3E%3CfeBlend in2='SourceGraphic' mode='lighten'/%3E%3C/filter%3E%3C/svg%3E#t");
+
+    /* Paint every letter of a text picture in the text colour or in the muted colour. */
+    --lg-dark-picture-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='0 0 0 0 .91 0 0 0 0 .922 0 0 0 0 .949 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#t");
+    --lg-dark-picture-muted: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='0 0 0 0 .663 0 0 0 0 .69 0 0 0 0 .749 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#t");
+
+    /* The values of theme.json are set inline on the page root, so the dark ones need !important. */
+    --volt-card-border: rgba(220, 228, 245, 0.14) !important;
+    --volt-card-surface: #1b202b !important;
+    --volt-card-title: #eef0f5 !important;
+    --volt-card-text: #e8ebf2 !important;
+    --volt-toolbar-background: rgba(27, 32, 43, 0.92) !important;
+    --volt-hud-strip: #1b202b !important;
+    --habbo-text: #e8ebf2 !important;
+    --habbo-text-muted: #a9b0bf !important;
+    --habbo-tab: rgba(220, 228, 245, 0.12) !important;
+    --habbo-surface: #1b202b !important;
+    --habbo-frame-surface: #1b202b !important;
+    --habbo-surface-warm: #1b202b !important;
+    --habbo-panel: #2b3141 !important;
+    --inv-surface: #1f2430 !important;
+    --inv-beige: #2b3141 !important;
+    --inv-border: rgba(220, 228, 245, 0.16) !important;
+    --inv-line: rgba(220, 228, 245, 0.14) !important;
+    --inv-accent: #63c5e9 !important;
+    --navigator-air-surface: #1f2430 !important;
+    --habbo-nav-border: #1f2430 !important;
+    --navigator-air-row: #2b3141 !important;
+    --navigator-air-row-alt: #262c3a !important;
+    --navigator-air-name: #e8ebf2 !important;
+    --navigator-air-header: #c3c9d6 !important;
+    --catalog-standard-bg: #1f2430 !important;
+    --catalog-standard-panel: #2b3141 !important;
+    --catalog-standard-border: rgba(220, 228, 245, 0.16) !important;
+    --catalog-standard-border-dark: rgba(220, 228, 245, 0.28) !important;
+    --catalog-standard-text: #e8ebf2 !important;
+    --catalog-standard-muted: #a9b0bf !important;
+    --notification-command-search-bg: #2b3141 !important;
+    --notification-command-search-border: rgba(220, 228, 245, 0.2) !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* Text pictures                                                      */
+/* ------------------------------------------------------------------ */
+
+/* Volt draws much small text as pixel pictures in the colours of its light windows: mostly black and grey. Rules of
+   liquid glass for a single picture weigh more and still win. */
+:where(html[data-volt-color-scheme='dark']) :where([data-native-text] > canvas, span > canvas[aria-hidden='true'][style*='pixelated']) {
+    filter: var(--lg-dark-picture-lift);
+}
+
+/* Window titles drawn as text pictures: liquid glass draws every pixel dark, here every pixel light. */
+:where(html[data-volt-color-scheme='dark']) [data-volt-part='window-header'] canvas {
+    filter: brightness(0) invert(0.91);
+}
+
+/* ------------------------------------------------------------------ */
+/* Purse and right side                                               */
+/* ------------------------------------------------------------------ */
+
+/* Light tones of the purse colours, so they read on the dark bar. */
+:root:where([data-volt-color-scheme='dark']) {
+    --habbo-purse-credit: #ffd45e;
+    --habbo-purse-diamond: #6fdcf5;
+    --habbo-purse-ducket: #f19ae9;
+    --habbo-purse-hc-text: #6fdcdf;
+}
+
+/* The gear is a white picture; it stays white on the dark button. */
+:where(html[data-volt-color-scheme='dark']) [data-volt-part='purse'] .volt-purse__btn--settings .volt-purse__btn-img {
+    filter: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Texts and fills that Volt paints for its light windows             */
+/* ------------------------------------------------------------------ */
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .habbo-dropmenu.habbo-dropmenu .habbo-dropmenu-caption,
+    :where(html[data-volt-color-scheme='dark']) .habbo-dropmenu-item span {
+        color: var(--lg-text) !important;
+    }
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .habbo-dropmenu-item:is(:hover, .is-active) {
+        background: var(--lg-select-hover) !important;
+    }
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .habbo-dropmenu-item:is(.is-selected, :active) {
+        background: var(--lg-select-soft) !important;
+    }
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) [data-volt-part='chat-field'] .swf-chat-style-trigger:hover::before {
+        background: var(--lg-select-hover) !important;
+    }
+}
+
+:where(html[data-volt-color-scheme='dark']) .swf-chat-font-option:hover {
+    background: var(--lg-select-hover);
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .volt-catalog-purchase-confirm-content :where(span, strong, label, input),
+    :where(html[data-volt-color-scheme='dark']) .volt-club-purchase-confirm .volt-club-purchase-confirm-content :where(span, strong, label, input),
+    :where(html[data-volt-color-scheme='dark']) .volt-catalog-purchase-confirm-button.is-cancel {
+        color: var(--lg-text) !important;
+    }
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-inventory-window .volt-inventory-empty-desc {
+    color: var(--lg-text-soft);
+}
+
+:where(html[data-volt-color-scheme='dark']) .habbo-friend-list .hfl-content,
+:where(html[data-volt-color-scheme='dark']) .habbo-friend-list.search-mode .hfl-content,
+:where(html[data-volt-color-scheme='dark']) .habbo-friend-list .hfl-footer {
+    background: var(--lg-card-soft);
+}
+
+:where(html[data-volt-color-scheme='dark']) .habbo-friend-list :is(.hfl-category-current, .hfl-section-toggle, .hfl-section-toggle span) {
+    color: var(--lg-text);
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .messenger-window :is(.messenger-btn, .messenger-btn span, .messenger-input-row input) {
+        color: var(--lg-text) !important;
+    }
+}
+
+:where(html[data-volt-color-scheme='dark']) .messenger-window .messenger-thread-name {
+    color: var(--lg-text-muted);
+}
+
+:where(html[data-volt-color-scheme='dark']) .messenger-window .messenger-thread-name::before,
+:where(html[data-volt-color-scheme='dark']) .messenger-window .messenger-thread-name::after {
+    border-top-color: var(--lg-hairline-strong);
+    border-bottom-color: transparent;
+}
+
+:where(html[data-volt-color-scheme='dark']) .messenger-window :is(.messenger-message-name, .messenger-message-time) {
+    color: var(--lg-text-muted);
+}
+
+:where(html[data-volt-color-scheme='dark']) .air-quest-entry[data-accepted='true'] :is(.air-quest-campaign-top, .air-quest-campaign-bottom) {
+    background: var(--lg-select-soft);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-reward-track .volt-reward-track-stage,
+:where(html[data-volt-color-scheme='dark']) .volt-reward-track .volt-reward-track-task,
+:where(html[data-volt-color-scheme='dark']) :is(.volt-reward-track, .volt-reward-track-premium) .volt-reward-track-btn:not(.volt-reward-track-btn-premium) {
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-reward-track .volt-reward-track-band small {
+    color: var(--lg-text-soft);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-reward-track .volt-reward-track-indicator span {
+    color: var(--lg-text-soft);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-reward-track .volt-reward-track-prize-stem {
+    background: var(--lg-hairline-strong);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-reward-track .volt-reward-track-tasks-progress {
+    color: var(--lg-text-muted);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-reward-track-premium .volt-reward-track-premium-frame::before {
+    background: var(--lg-card-sunken);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-reward-track-premium .volt-reward-track-premium-content.volt-card-content-shell,
+:where(html[data-volt-color-scheme='dark']) .volt-reward-track-premium :is(.volt-reward-track-premium-panel-name, .volt-reward-track-premium-desc, .volt-reward-track-premium-cost > span:first-child) {
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-reward-track-premium .volt-reward-track-premium-panel-info {
+    color: var(--lg-text-soft);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-hc-center :is(.text-\[\#000000\], .text-\[\#6b3502\]):not(.text-white) {
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-hc-center .text-gray-700 {
+    color: var(--lg-text-soft);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-hc-center .text-gray-700 b {
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-collectibles-hub-content,
+:where(html[data-volt-color-scheme='dark']) .volt-collectibles-reward-box-content {
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-collectibles-search-placeholder {
+    color: var(--lg-text-muted);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-collectibles-button.is-white:disabled {
+    border-color: var(--lg-hairline);
+    background: var(--lg-card-soft);
+    color: var(--lg-text-muted);
+}
+
+:where(html[data-volt-color-scheme='dark']) .habbicon-hub-window {
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .habbicon-hub-window :is(.habbicon-hub-page-header p, .habbicon-hub-tray p) {
+    color: var(--lg-text-soft);
+}
+
+:where(html[data-volt-color-scheme='dark']) .habbicon-hub-window .habbicon-hub-rail button {
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .habbicon-hub-window .habbicon-hub-rail button:hover::before {
+    background: var(--lg-select-hover);
+}
+
+:where(html[data-volt-color-scheme='dark']) .habbicon-hub-window .habbicon-tile:hover::before {
+    background: var(--lg-select-hover);
+}
+
+:where(html[data-volt-color-scheme='dark']) .habbicon-hub-window .habbicon-hub-popup::after {
+    border-color: var(--lg-hairline-strong);
+    background: var(--lg-card);
+}
+
+:where(html[data-volt-color-scheme='dark']) :is(.habbicon-hub-window, .habbicon-purchase-window) .habbicon-action:hover {
+    background: var(--lg-accent-hover);
+}
+
+:where(html[data-volt-color-scheme='dark']) :is(.habbicon-hub-window, .habbicon-purchase-window) .habbicon-action:active {
+    background: var(--lg-accent-pressed);
+}
+
+:where(html[data-volt-color-scheme='dark']) .habbicon-purchase-window .habbicon-purchase-preview > img {
+    background: var(--lg-card-sunken);
+}
+
+:where(html[data-volt-color-scheme='dark']) .habbicon-purchase-window .habbicon-purchase-receive {
+    background: var(--lg-select-soft);
+}
+
+:where(html[data-volt-color-scheme='dark']) .habbicon-purchase-window .habbicon-cancel {
+    color: var(--lg-text-soft);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-catalog-window :is(.volt-air-club, .volt-catalog-club-gifts, .volt-bc-layout) {
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-catalog-window .volt-air-club {
+    background: var(--lg-card-soft);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-catalog-window .volt-air-club .volt-club-center-link {
+    color: var(--lg-text-soft);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-club-purchase-confirm .volt-club-purchase-confirm-cancel {
+    color: var(--lg-text);
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .volt-card-shell :is(.volt-catalog-gift-box-name, .volt-catalog-gift-ribbon-name, .volt-catalog-gift-color-title, .volt-catalog-gift-show-face-label, .volt-catalog-gift-price, .volt-catalog-gift-message, .volt-catalog-gift-name-input) {
+        color: var(--lg-text) !important;
+    }
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .volt-card-shell .volt-catalog-gift-cancel {
+        color: var(--lg-text-soft) !important;
+    }
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .volt-card-shell .volt-catalog-gift-submit:disabled {
+        color: var(--lg-text-muted) !important;
+    }
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-catalog-market-tab:hover::before {
+    background: var(--lg-select-hover);
+}
+
+:where(html[data-volt-color-scheme='dark']) .habbo-friend-list .hfl-search-form button {
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-profile-badge-details {
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-profile-badge-details__owners {
+    color: var(--lg-text-muted);
+}
+
+:where(html[data-volt-color-scheme='dark']) .swf-chat-style-option.is-active,
+:where(html[data-volt-color-scheme='dark']) .swf-chat-style-option.is-active:hover,
+:where(html[data-volt-color-scheme='dark']) .swf-chat-font-option.is-active,
+:where(html[data-volt-color-scheme='dark']) .swf-chat-font-option.is-active:hover {
+    background: var(--lg-select-soft);
+}
+
+:where(html[data-volt-color-scheme='dark']) .habbo-friend-list :is(.hfl-requests, .hfl-request-footer) {
+    background: var(--lg-card-soft);
+}
+
+:where(html[data-volt-color-scheme='dark']) .habbo-friend-list .hfl-request-footer button {
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-inventory-filter-menu {
+    color: var(--lg-text);
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .volt-inventory-filter-option:is(.is-active, :hover) {
+        background: var(--lg-select-hover) !important;
+    }
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .snowwar-text:is([data-air-name='games.lobby.get.games'], [data-air-name='games.lobby.get.vip']) {
+        color: var(--lg-text) !important;
+    }
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .friends-native-dialog:not(.volt-native-motd) .friends-dialog-titlebar {
+        background: none !important;
+    }
+}
+
+:where(html[data-volt-color-scheme='dark']) .friends-native-dialog:not(.volt-native-motd) :is(.volt-friends-room-invite-summary, .volt-friends-room-invite-note, .volt-friends-remove-confirmation-text) {
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .friends-native-dialog:not(.volt-native-motd) .volt-friends-room-invite-textarea {
+    border-color: var(--lg-control-edge);
+    background: var(--lg-card-sunken);
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .friends-native-dialog:not(.volt-native-motd) .friends-dialog-button:active:not(:disabled) {
+    background: var(--lg-card-sunken);
+}
+
+:where(html[data-volt-color-scheme='dark']) .friends-native-dialog:not(.volt-native-motd) .friends-dialog-close {
+    background: var(--lg-close);
+}
+
+:where(html[data-volt-color-scheme='dark']) .friends-native-dialog:not(.volt-native-motd) .friends-dialog-close:hover {
+    background: var(--lg-close-hover);
+}
+
+:where(html[data-volt-color-scheme='dark']) .friends-native-dialog:not(.volt-native-motd) .friends-dialog-close:active {
+    background: var(--lg-close-pressed);
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .volt-room-info .volt-room-info__content,
+    :where(html[data-volt-color-scheme='dark']) .volt-room-info .volt-room-info__content :where(div, p, span, label, button, input) {
+        color: var(--lg-text) !important;
+    }
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .volt-room-info .volt-room-info__content .is-caption {
+        color: var(--lg-text-muted) !important;
+    }
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-room-settings,
+:where(html[data-volt-color-scheme='dark']) :is(.volt-room-settings, .volt-ros-confirm, .volt-ros-filter) .ros-text,
+:where(html[data-volt-color-scheme='dark']) .volt-room-settings .ros-input-error-border > span,
+:where(html[data-volt-color-scheme='dark']) .volt-room-creator-air__error-border,
+:where(html[data-volt-color-scheme='dark']) .volt-room-settings .ros-user-name,
+:where(html[data-volt-color-scheme='dark']) .volt-ros-confirm,
+:where(html[data-volt-color-scheme='dark']) .volt-ros-filter,
+:where(html[data-volt-color-scheme='dark']) .volt-ros-filter :is(.ros-filter-word, .ros-filter-row) {
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-ros-filter .ros-filter-row {
+    background: transparent;
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-ros-filter .ros-filter-row.is-odd {
+    background: var(--lg-card-soft);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-ros-filter .ros-filter-row:hover {
+    background: var(--lg-select-hover);
+}
+
+:where(html[data-volt-color-scheme='dark']) .fp-bc-drop-item.is-highlighted {
+    background: var(--lg-select-hover);
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .volt-help .help-action--red.help-topic:active::before {
+        background: var(--lg-card-sunken) !important;
+    }
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-guide-tool :is(.text-black, .text-\[\#000000\]) {
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-widget-doorbell .text-black,
+:where(html[data-volt-color-scheme='dark']) .volt-navigator-doorbell .text-\[\#000000\] {
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-navigator-air__search-input,
+:where(html[data-volt-color-scheme='dark']) .volt-navigator-air__empty,
+:where(html[data-volt-color-scheme='dark']) .saved-search-row__label,
+:where(html[data-volt-color-scheme='dark']) .volt-navigator-air__tile,
+:where(html[data-volt-color-scheme='dark']) .volt-navigator-air__row {
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-navigator-search-saves-result,
+:where(html[data-volt-color-scheme='dark']) .volt-navigator-search-saves-result__list {
+    background: var(--lg-card-soft);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-navigator-air__quick-links {
+    background: var(--lg-card-soft);
+}
+
+:where(html[data-volt-color-scheme='dark']) .saved-search-row:hover {
+    background: var(--lg-select-hover);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-room-creator-air__label {
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-context-menu.air-name-bubble--friend::before,
+:where(html[data-volt-color-scheme='dark']) .volt-context-menu.air-name-bubble--friend::after {
+    background: var(--lg-select-soft);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-navigator-air__phone-room:has(.volt-navigator-air__phone-visit:active) {
+    background: var(--lg-card-sunken);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-navigator-air__phone-visit {
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-navigator-air__phone-details small {
+    color: var(--lg-text-muted);
+}
+
+html:where([data-volt-color-scheme='dark'])[data-volt-device='phone'] .volt-navigator-air__category .volt-navigator-air__category-header {
+    border-bottom-color: var(--lg-hairline);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-catalog-phone-detail-heading {
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-catalog-phone-detail-heading .volt-catalog-product-details > span {
+    color: var(--lg-text-muted);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-friends-touch .vft-row.is-offline .vft-row-sub {
+    color: var(--lg-text-soft);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-chat-history-section {
+    border-bottom-color: var(--lg-hairline);
+    background: var(--lg-card);
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-chat-history-line.is-whisper {
+    background: var(--lg-select-hover);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-chat-history-line.is-copied {
+    background: var(--lg-select-soft);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-chat-history-line-text {
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) :is(.volt-chat-history-section-time, .volt-chat-history-line-time, .volt-chat-history-empty) {
+    color: var(--lg-text-muted);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-forum__list::before {
+    background: var(--lg-card-sunken);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-group-native__field {
+    background: var(--lg-card);
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .volt-group-native__tab:hover [data-native-text] > span {
+        color: var(--lg-text) !important;
+    }
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) :is(.native0-frame, .native3-frame) .native0-text[style*='color: rgb(0, 0, 0)'],
+    :where(html[data-volt-color-scheme='dark']) .native0-frame .native0-button__label[style*='color: rgb(0, 0, 0)'] {
+        color: var(--lg-text) !important;
+    }
+}
+
+:where(html[data-volt-color-scheme='dark']) .native0-frame .native0-input-bg {
+    background: var(--lg-card);
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .native0-frame [style*='rgb(162, 214, 234)'] {
+        background-color: var(--lg-select-hover) !important;
+    }
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .native0-tab:hover .native0-tab__label {
+        color: var(--lg-text) !important;
+    }
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .volt-wired-menu__tab:hover .volt-wired-menu__tab-caption > span {
+        color: var(--lg-text) !important;
+    }
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .volt-wired-menu__table-row {
+        background: transparent !important;
+    }
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .volt-wired-menu__table-row[style*='234, 234, 234'] {
+        background: var(--lg-select-hover) !important;
+    }
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-wired-menu__body {
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-wired-menu__cell-input,
+:where(html[data-volt-color-scheme='dark']) .volt-wired-menu__value-box input {
+    background: var(--lg-card);
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-wired-menu__bubble {
+    background: var(--lg-card);
+    color: var(--lg-text);
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .volt-wired--official .volt-wired__summary-title {
+        color: var(--lg-text) !important;
+    }
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-wired [class~='text-[#000000]'] {
+    color: var(--lg-text-soft);
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .volt-photo-viewer .volt-photo-viewer__button:active {
+        background: var(--lg-card-sunken) !important;
+    }
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-dimmer {
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-dimmer__off-text {
+    color: var(--lg-text-soft);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-dimmer .volt-dimmer__tab:hover {
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .playlist-editor-layout :is(.text-black, [class~='text-[#000000]']) {
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .playlist-editor-layout .playlist-bottom > div:not(:first-child) {
+    color: var(--lg-text-soft);
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .volt-card-shell[class~='w-[920px]'] .rounded-lg.border[style*='255, 255, 255']:hover {
+        background: var(--lg-select-hover) !important;
+    }
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .volt-card-shell[class~='w-[920px]'] .rounded-lg.border-dashed {
+        border-color: var(--lg-hairline-strong) !important;
+        background: transparent !important;
+    }
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .volt-card-shell[class~='w-[920px]'] .rounded-full.border-dashed {
+        border-color: var(--lg-hairline-strong) !important;
+    }
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .volt-card-shell[class~='w-[920px]'] span[style*='color: rgb(34, 34, 34)'] {
+        color: var(--lg-text) !important;
+    }
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .volt-card-shell[class~='w-[920px]'] span:is([style*='rgba(0, 0, 0, 0.5)'], [style*='rgba(0, 0, 0, 0.4)']) {
+        color: var(--lg-text-muted) !important;
+    }
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-card-shell[class~='w-[920px]'] [class~='text-[#000000]'] {
+    color: var(--lg-text);
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .air-chooser__row {
+        background-color: transparent !important;
+    }
+}
+
+:where(html[data-volt-color-scheme='dark']) .air-chooser {
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .air-chooser__heading {
+    border-bottom-color: var(--lg-hairline-strong);
+}
+
+:where(html[data-volt-color-scheme='dark']) .air-chooser__empty,
+:where(html[data-volt-color-scheme='dark']) .air-chooser__bulk-toggle {
+    color: var(--lg-text-soft);
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .air-chooser .habbo-btn-secondary {
+        color: var(--lg-text) !important;
+    }
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-mannequin input {
+    background: var(--lg-card);
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .user-settings-window:has(.body-image.pet) [class~='text-[#000000]'] {
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) [data-volt-status] [class~='text-[#000000]'] {
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) [data-volt-status][class~='border-[#c8c8c8]'] {
+    border-color: var(--lg-hairline);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-alert-command-list .notification-command-copy {
+    color: var(--lg-text-muted);
+}
+
+:where(html[data-volt-color-scheme='dark']) [data-volt-plugin] [class~='text-[#000000]'] {
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-trade,
+:where(html[data-volt-color-scheme='dark']) .volt-trade-credit-count {
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-trade-total {
+    color: var(--lg-text-soft);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-badge-leaderboard__close:hover {
+    background: var(--lg-close-hover);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-badge-leaderboard__close:active {
+    background: var(--lg-close-pressed);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-badge-leaderboard__menu-item:hover {
+    background: var(--lg-select-hover);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-badge-leaderboard__button:active:not(:disabled) {
+    background: var(--lg-card-sunken);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-inventory-furni-preview-stage {
+    background: var(--lg-card-sunken);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-catalog-offer-preview {
+    background: var(--lg-card-sunken);
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .snowwar-games-left-band > .snowwar-text {
+        color: var(--lg-text) !important;
+    }
+}
+
+:where(html[data-volt-color-scheme='dark']) .snowwar-play-button:hover {
+    background: var(--lg-accent-hover);
+}
+
+:where(html[data-volt-color-scheme='dark']) .snowwar-play-button:active {
+    background: var(--lg-accent-pressed);
+}
+
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-reward-track .volt-rt-touch {
+    color: var(--lg-text);
+}
+
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-reward-track :is(.volt-rt-touch-desc, .volt-rt-touch-collected-pill, .volt-rt-touch-task-desc, .volt-rt-touch-detail-desc) {
+    color: var(--lg-text-soft);
+}
+
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-reward-track :is(.volt-rt-touch-tasks-sub, .volt-rt-touch-task-chevron, .volt-rt-touch-level-count) {
+    color: var(--lg-text-muted);
+}
+
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-reward-track .volt-rt-touch-levels-head {
+    border-top-color: var(--lg-hairline);
+}
+
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-reward-track :is(.volt-rt-touch-action-btn, .volt-rt-touch-back-btn, .volt-rt-touch-admin-btn) {
+    color: var(--lg-text);
+}
+
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-reward-track :is(.volt-rt-touch-action-btn, .volt-rt-touch-back-btn, .volt-rt-touch-admin-btn):active::before {
+    background: var(--lg-card-sunken);
+}
+
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-daily-tasks-air .air-dt-touch-content.volt-card-content-shell {
+    background: transparent;
+}
+
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .air-dt-touch-desc {
+    color: var(--lg-text);
+}
+
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .air-dt-touch-footer {
+    border-top-color: var(--lg-hairline);
+}
+
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .air-dt-touch-progress {
+    border-color: var(--lg-hairline-strong);
+    background: var(--lg-card-sunken);
+}
+
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] :is(.air-dt-touch-claim, .air-dt-touch-hc-btn):active:not(:disabled)::before {
+    background: var(--lg-card-sunken);
+}
+
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] :is(.air-dt-touch-hc, .air-quests-touch-hc) {
+    border-top-color: var(--lg-hairline);
+    background: transparent;
+}
+
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] :is(.air-dt-touch-hc-text, .air-quests-touch-hc-text) {
+    color: var(--lg-text-soft);
+}
+
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] :is(.volt-quests-air .air-quests-touch-content, .volt-quest-details-air .air-quest-details-touch-content, .volt-quest-completed-air .air-qc-touch-content).volt-card-content-shell {
+    background: transparent;
+}
+
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .air-quest-touch-campaign-name {
+    color: var(--lg-text);
+}
+
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .air-quest-touch-counter[data-style='blue'] {
+    background: var(--lg-select-soft);
+}
+
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] :is(.air-quest-touch-block-header, .air-quest-touch-reward) {
+    color: var(--lg-text);
+}
+
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .air-quest-touch-desc {
+    color: var(--lg-text-soft);
+}
+
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] :is(.air-quest-touch-cancel, .air-qc-touch-link) {
+    color: var(--lg-text-soft);
+}
+
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .air-quest-touch-accept {
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-wired .volt-wired__native-advanced-body {
+    background: var(--lg-card-soft);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-wired-message-editor__divider {
+    background: var(--lg-hairline-strong);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-wired-message-editor__native-button:hover:enabled {
+    background: var(--lg-select-hover);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-wired-message-editor__native-button:active:enabled {
+    background: var(--lg-card-sunken);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-wired-message-editor__swatch {
+    border-color: var(--lg-hairline-strong);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-navigator-search-saves-result__header-label {
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .tb-memenu-bg,
+:where(html[data-volt-color-scheme='dark']) .tb-memenu-circle {
+    filter: none;
+}
+
+:where(html[data-volt-color-scheme='dark']) .air-skin-button[data-air-kind='black'] .air-skin-button__caption,
+:where(html[data-volt-color-scheme='dark']) .air-skin-button[data-air-kind='black'] .air-skin-button__caption > canvas {
+    filter: none;
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-room-creator-air__thumbnail.is-selected .volt-room-creator-air__thumbnail-tiles canvas {
+    filter: none;
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .volt-catalog-preview-btn .volt-catalog-preview-arrow,
+    :where(html[data-volt-color-scheme='dark']) .volt-catalog-gift-arrow img {
+        filter: invert(1) !important;
+    }
+}
+
+:where(html[data-volt-color-scheme='dark']) .habbo-friend-list .hfl-footer-button:not(.invite)::before,
+:where(html[data-volt-color-scheme='dark']) .habbo-friend-list .hfl-category-current::after,
+:where(html[data-volt-color-scheme='dark']) .habbo-friend-list .hfl-section-toggle > span::after,
+:where(html[data-volt-color-scheme='dark']) :is(.hfl-search-strip, .hfl-request-strip)::after {
+    filter: var(--lg-dark-picture-lift);
+}
+
+:where(html[data-volt-color-scheme='dark']) .air-settings-volume-row__slider::before {
+    filter: none;
+}
+
+:where(html[data-volt-color-scheme='dark']) .habbo-friend-list :is(.hfl-action.add, .hfl-action.follow) {
+    filter: var(--lg-dark-picture-lift);
+}
+
+:where(html[data-volt-color-scheme='dark']) .fp-bc-dir-btn img {
+    filter: invert(1);
+}
+
+:where(html[data-volt-color-scheme='dark']) .swf-chat-input .swf-chat-style-arrow {
+    filter: var(--lg-dark-picture-lift);
+}
+
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-touch-black-button :is(
+img[src*='open_homepage'],
+img[src^='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAAL'],
+img[src*='icon_wired_rotate_clockwise'],
+img[src^='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAJ']
+) {
+    filter: invert(1);
+}
+
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-friends-touch button.vft-section-header::before,
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-friends-touch .vft-button:is(.home, .remove, .search)::after {
+    filter: var(--lg-dark-picture-lift);
+}
+
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-friends-touch .vft-button.invite::after {
+    filter: invert(1);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-forum .volt-forum__button.is-blue:disabled > .volt-group-native__text canvas {
+    filter: none;
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-forum__settings > img {
+    filter: var(--lg-dark-picture-lift);
+}
+
+:where(html[data-volt-color-scheme='dark']) img.volt-group-native__badge {
+    filter: var(--lg-dark-picture-lift);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-group-native__layer-position > img {
+    filter: invert(1);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-group-native__part-item .group-badge {
+    filter: var(--lg-dark-picture-lift);
+}
+
+:where(html[data-volt-color-scheme='dark']) [style*='AAAAoUlEQVR4AZSSCwqEMAxE697'] {
+    filter: var(--lg-dark-picture-lift);
+}
+
+:where(html[data-volt-color-scheme='dark']) .native3-button__label canvas {
+    filter: var(--lg-dark-picture-lift);
+}
+
+:where(html[data-volt-color-scheme='dark']) :is(.volt-wired-menu__page-button, .volt-wired-txlogs__page-button) > img {
+    filter: var(--lg-dark-picture-lift);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-dimmer__slider::before,
+:where(html[data-volt-color-scheme='dark']) .volt-toner__slider::before {
+    filter: var(--lg-dark-picture-lift);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-layout-trophy canvas {
+    filter: none;
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-badge-leaderboard__window {
+    filter: none;
+}
+
+:where(html[data-volt-color-scheme='dark']) .habbo-friend-list .hfl-search-form button > i {
+    filter: var(--lg-dark-picture-lift);
+}
+
+:where(html[data-volt-color-scheme='dark']) .habbo-friend-list .hfl-footer-button.invite::before {
+    filter: invert(1);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-extended-profile-groups__select [style*='AAAAoUlEQVR4AZSSCwqEMAxE697'] {
+    filter: none;
+}
+
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .air-quest-touch-accept:active::before {
+    background: var(--lg-card-sunken);
+    filter: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Fills that liquid glass gives as light colours                     */
+/* ------------------------------------------------------------------ */
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .air-quest-block-header {
+        --air-round-fill: #3a4152 !important;
+    }
+
+    :where(html[data-volt-color-scheme='dark']) .volt-achievements-air .air-achievement-tile.is-unseen:not(.is-selected)::before {
+        background: #1f3a28 !important;
+    }
+
+    :where(html[data-volt-color-scheme='dark']) .volt-avatar-editor .avatar-editor-tabs .volt-avatar-editor-main-tab:hover {
+        background: var(--lg-tab-hover) !important;
+    }
+
+    :where(html[data-volt-color-scheme='dark']) .air-dt-task {
+        --air-dt-bar: #3a4152 !important;
+        --air-dt-reward-bar: #3a4152 !important;
+    }
+
+    :where(html[data-volt-color-scheme='dark']) .volt-change-username .bg-success {
+        background: #1f3a2a !important;
+    }
+
+    :where(html[data-volt-color-scheme='dark']) .volt-change-username .bg-danger {
+        background: #3d2224 !important;
+    }
+}
+
+/* The quest a player has taken keeps its warm tint, in a dark amber. */
+:where(html[data-volt-color-scheme='dark']) .air-quest-block[data-accepted='true'] {
+    --air-round-fill: #3a2f1a;
+}
+
+:where(html[data-volt-color-scheme='dark']) .air-quest-block[data-accepted='true'] .air-quest-block-header {
+    --air-round-fill: #6b5120;
+}
+
+:where(html[data-volt-color-scheme='dark']) .air-quest-entry[data-accepted='true'] .air-quest-campaign {
+    background: rgba(217, 160, 50, 0.5);
+}
+
+:where(html[data-volt-color-scheme='dark']) .air-quest-entry[data-accepted='true'] .air-quest-campaign-top {
+    background: #3a2f1a;
+}
+
+:where(html[data-volt-color-scheme='dark']) .air-quest-entry[data-accepted='true'] .air-quest-campaign-bottom {
+    background: #33291a;
+}
+
+:where(html[data-volt-color-scheme='dark']) .air-quest-arrow {
+    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='25' viewBox='0 0 15 25'%3E%3Cpath d='M0 5h1l7 7.5-7 7.5H0z' fill='%232b3141'/%3E%3Cpath d='M0 12.5h8L1 20H0z' fill='%23252a38'/%3E%3Cpath d='M1.5 5.5 8 12.5l-6.5 7' fill='none' stroke='%23dce4f5' stroke-opacity='.2'/%3E%3C/svg%3E");
+}
+
+:where(html[data-volt-color-scheme='dark']) .air-quest-entry[data-accepted='true'] .air-quest-arrow {
+    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='25' viewBox='0 0 15 25'%3E%3Cpath d='M0 5h1l7 7.5-7 7.5H0z' fill='%233a2f1a'/%3E%3Cpath d='M0 12.5h8L1 20H0z' fill='%2333291a'/%3E%3Cpath d='M1.5 5.5 8 12.5l-6.5 7' fill='none' stroke='%23d9a032' stroke-opacity='.5'/%3E%3C/svg%3E");
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-wired-menu__button.is-danger:disabled {
+    background: #5a2a2e border-box;
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-inventory-window .volt-trade-note {
+    background: #3a2f1a;
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-inventory-window .volt-inventory-empty-title {
+    color: #f87171;
+}
+
+/* ------------------------------------------------------------------ */
+/* Pictures that liquid glass darkens for the light glass             */
+/* ------------------------------------------------------------------ */
+
+/* Grey pictures are drawn as a light grey: black first, then turned light. */
+:where(html[data-volt-color-scheme='dark']) .volt-infostand .volt-infostand__home img,
+:where(html[data-volt-color-scheme='dark']) .volt-wired-menu__box-lines {
+    filter: brightness(0) invert(0.8);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-avatar-editor-wardrobe-title canvas,
+:where(html[data-volt-color-scheme='dark']) .air-dt-reward-title canvas {
+    filter: grayscale(1) brightness(0) invert(0.72);
+}
+
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-room-chip__users {
+    filter: brightness(0) invert(0.72);
+}
+
+/* The blue labels of child rows: a lighter tone of that blue on the dark glass. */
+:where(html[data-volt-color-scheme='dark']) .volt-catalog-window .volt-catalog-navigation-node.is-child .volt-catalog-navigation-label-normal canvas {
+    filter: brightness(1.45);
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) :is(.habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green),
+    :where(html[data-volt-color-scheme='dark']) .habbo-btn-danger {
+        color: var(--lg-glass-solid) !important;
+    }
+}
+
+:where(html[data-volt-color-scheme='dark']) .habbicon-hub-window .habbicon-hub-body::before {
+    background: var(--lg-glass-solid);
+}
+
+:where(html[data-volt-color-scheme='dark']) .habbicon-purchase-window .habbicon-purchase-body {
+    background: var(--lg-glass-solid);
+    color: var(--lg-text);
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .volt-card-shell .volt-catalog-gift-submit {
+        color: var(--lg-glass-solid) !important;
+    }
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-catalog-market-tab canvas {
+    filter: var(--lg-dark-picture-muted);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-catalog-market-tab:hover canvas {
+    filter: var(--lg-dark-picture-light);
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .volt-inventory-filter-menu::before {
+        border-color: var(--lg-control-edge) !important;
+        background: var(--lg-glass-solid) !important;
+    }
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-avatar-editor :is(.volt-avatar-editor-wardrobe-slot-set, .volt-avatar-editor-wardrobe-slot-get) {
+    filter: var(--lg-dark-picture-light);
+}
+
+@layer volt-theme-force {
+    html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-catalog-window .volt-catalog-standard-buy-button:not(:disabled) .volt-catalog-buy-caption.is-touch {
+        color: var(--lg-glass-solid) !important;
+    }
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-chat-history-sheet-body {
+    background: var(--lg-glass-solid);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-chat-history-filters {
+    border-bottom-color: var(--lg-hairline);
+    background: var(--lg-glass-solid);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-chat-history-line {
+    border-bottom-color: var(--lg-hairline);
+    background: var(--lg-glass-solid);
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .native0-frame[aria-label='Issue handling'] .native0-button[style^='left: 0px; top: 0px; width: 110px'] .native0-button__label {
+        color: var(--lg-glass-solid) !important;
+    }
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .volt-card-shell[class~='w-[920px]'] .habbo-btn-primary span {
+        color: var(--lg-glass-solid) !important;
+    }
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .furniture-exchange-credit .native0-button:has(.native0-button__label .is-bold) .native0-button__label {
+        color: var(--lg-glass-solid) !important;
+    }
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .fnd-button.fnd-button-green:not(:disabled) {
+        color: var(--lg-glass-solid) !important;
+    }
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-badge-leaderboard__button:disabled .volt-badge-leaderboard__button-label > canvas {
+    filter: var(--lg-dark-picture-muted);
+}
+
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-reward-track .volt-rt-touch-tier-col {
+    background: var(--lg-glass-solid);
+}
+
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-reward-track .volt-rt-touch-action-btn.is-claim {
+    color: var(--lg-glass-solid);
+}
+
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .air-dt-touch-claim {
+    color: var(--lg-glass-solid);
+}
+
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .air-qc-touch-primary {
+    color: var(--lg-glass-solid);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-wired-message-editor__native-button:disabled [data-native-text] > canvas {
+    filter: var(--lg-dark-picture-muted);
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) [data-volt-part='tab'] > .layout-item-count {
+        color: var(--lg-glass-solid) !important;
+    }
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .air-skin-button:is(.is-disabled, :disabled) .air-skin-button__caption canvas {
+        filter: var(--lg-dark-picture-muted) !important;
+    }
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-wired-menu__button:disabled :is(.volt-wired-menu__button-caption canvas, .volt-wired-menu__button-icon) {
+    filter: var(--lg-dark-picture-muted);
+}
+
+/* ------------------------------------------------------------------ */
+/* Dark text on the yellow main action                                */
+/* ------------------------------------------------------------------ */
+
+/* Live labels on yellow keep the dark text of the light look. */
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] :is(.volt-inventory-touch-button.is-green, .volt-touch-placement__place, .volt-touch-chat-send):not(:disabled) {
+    color: #20242d;
+}
+
+/* Help captions are white text on black, laid over the button with screen. On the yellow pills they are drawn as
+   dark text with multiply, as in the light look. */
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .volt-help .help-action:not(.help-action--red, .help-action--thick, .help-action--gray, :disabled) [data-native-text] {
+        mix-blend-mode: multiply !important;
+    }
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-help .help-action:not(.help-action--red, .help-action--thick, .help-action--gray, :disabled) [data-native-text] canvas {
+    filter: invert(1);
+}
+
+/* ------------------------------------------------------------------ */
+/* Reward track                                                       */
+/* ------------------------------------------------------------------ */
+
+/* The light pixel skins of the header become dark glass panels: the free band a faint blue, the premium band a faint
+   purple. The rewards, the stars and the avatar stay as they are. */
+:where(html[data-volt-color-scheme='dark']) .volt-card-shell:is(.volt-reward-track, .volt-reward-track-premium) {
+    --volt-reward-track-text: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-reward-track {
+    --rt-light-shade-10: var(--lg-hairline-strong);
+    --rt-light-shade-20: var(--lg-hairline-strong);
+    --rt-medium-shade-20: var(--lg-hairline-strong);
+    --rt-medium-shade-36: var(--lg-hairline-strong);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-reward-track :is(.volt-reward-track-rewards, .volt-reward-track-profile, .volt-reward-track-band-bg, .volt-reward-track-band-info, .volt-reward-track-points-band, .volt-reward-track-prize-plate)::before {
+    border: 0;
+    border-image: none;
+    opacity: 1;
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-reward-track .volt-reward-track-profile::before {
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-reward-track .volt-reward-track-bulge::before {
+    border: 1px solid var(--lg-hairline-strong);
+    background: var(--lg-card-soft);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-reward-track .volt-reward-track-sky {
+    background: linear-gradient(#1f2c45, #1b202b);
+    opacity: 1;
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-reward-track :is(.volt-reward-track-band-bg, .volt-reward-track-band-info)::before {
+    background: rgba(99, 197, 233, 0.07);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-reward-track .volt-reward-track-band-bg::before {
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-reward-track .volt-reward-track-band[data-tier='premium'] :is(.volt-reward-track-band-bg, .volt-reward-track-band-info)::before {
+    background: rgba(148, 80, 179, 0.14);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-reward-track .volt-reward-track-band[data-tier='premium'] .volt-reward-track-band-bg::before {
+    box-shadow: inset 0 0 0 1px rgba(170, 110, 210, 0.5);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-reward-track .volt-reward-track-band-split::before {
+    display: none;
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-reward-track .volt-reward-track-band-split {
+    width: 1px;
+    background: var(--lg-hairline-strong);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-reward-track .volt-reward-track-band[data-tier='premium'] .volt-reward-track-band-split {
+    background: rgba(170, 110, 210, 0.5);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-reward-track .volt-reward-track-band-title {
+    color: var(--lg-text);
+    opacity: 1;
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-reward-track .volt-reward-track-band small {
+    opacity: 1;
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-reward-track .volt-reward-track-points-band::before {
+    background: rgba(255, 255, 255, 0.03);
+    box-shadow: inset 0 1px 0 var(--lg-hairline);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-reward-track .volt-reward-track-indicator-connector {
+    opacity: 1;
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-reward-track .volt-reward-track-prize-plate::before {
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-reward-track .volt-reward-track-prize[data-tier='premium'] .volt-reward-track-prize-plate::before {
+    box-shadow: inset 0 0 0 1px rgba(170, 110, 210, 0.55);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-reward-track .volt-reward-track-indicator img[src*='not-available'] {
+    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='7.5' fill='%232b3141' stroke='%23dce4f5' stroke-opacity='.35'/%3E%3C/svg%3E");
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-reward-track-premium :is(.volt-reward-track-premium-panel, .volt-reward-track-premium-frame, .volt-reward-track-premium-benefit, .volt-reward-track-premium-cost)::before {
+    border: 0;
+    border-image: none;
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-reward-track-premium .volt-reward-track-premium-panel::before {
+    background: rgba(148, 80, 179, 0.14);
+    box-shadow: inset 0 0 0 1px rgba(170, 110, 210, 0.55);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-reward-track :is(.volt-reward-track-levels-title, .volt-reward-track-hint-label) {
+    color: var(--lg-focus);
+}
+
+/* ------------------------------------------------------------------ */
+/* Cursed dragon adoption                                             */
+/* ------------------------------------------------------------------ */
+
+/* The coloured names keep their hue, light enough to read on the dark cards. */
+:where(html[data-volt-color-scheme='dark']) .volt-cursed-dragon-choice.is-blue .volt-cursed-dragon-choice-name {
+    color: #5fcbd1;
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-cursed-dragon-choice.is-purple .volt-cursed-dragon-choice-name {
+    color: #c7a2e6;
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-cursed-dragon-eyebrow {
+    color: #c3a6e0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Floor plan editor                                                  */
+/* ------------------------------------------------------------------ */
+
+/* The preview lies on the dark of the map beside it. Its picture has a white ground baked in; the filter makes only
+   that white see-through, so the room keeps its colours. */
+:where(html[data-volt-color-scheme='dark']) :is(.fp-bc-preview-stage, .fp-bc-preview-scroll, .fp-bc-preview-bitmap) {
+    background: #000;
+}
+
+:where(html[data-volt-color-scheme='dark']) .fp-bc-preview-bitmap {
+    filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='w' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -20 -20 -20 0 60'/%3E%3C/filter%3E%3C/svg%3E#w");
+}
+
+/* The link under the buttons of an alert or a popup. Volt draws it black. */
+:where(html[data-volt-color-scheme='dark']) .volt-native-link {
+    color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-native-link:hover {
+    color: var(--lg-focus);
+}
+
+/* ------------------------------------------------------------------ */
+/* Small parts                                                         */
+/* ------------------------------------------------------------------ */
+
+:where(html[data-volt-color-scheme='dark']) :is(input, textarea)::placeholder {
+    color: var(--lg-text-muted);
+    opacity: 1;
+}
+
+/* The search hint of the navigator is a grey text picture; here it is the muted text colour. */
+:where(html[data-volt-color-scheme='dark']) .volt-navigator-air__search-placeholder {
+    filter: var(--lg-dark-picture-muted);
+}
+
+/* The page names of the shop list are drawn in the text colour, like the chosen page. */
+:where(html[data-volt-color-scheme='dark']) .volt-catalog-window .volt-catalog-navigation-label-normal canvas {
+    filter: var(--lg-dark-picture-light);
+}
+
+/* The sound off and sound on pictures are light grey; liquid glass darkens the one that is not in use. */
+:where(html[data-volt-color-scheme='dark']) :is(.air-settings-volume-row:not(.is-muted) .air-settings-volume-row__speaker--off, .air-settings-volume-row.is-muted .air-settings-volume-row__speaker--on)::before {
+    filter: none;
+    opacity: 0.6;
+}
+
+/* A selected tab: a lighter pill than the tabs beside it. */
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) [data-volt-part='tab']:is(.active, .is-active, .volt-card-tab-item-active, [aria-selected='true']) {
+        background: #3a4256 !important;
+    }
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-chat-history-room-info {
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    color: var(--lg-text);
+}
+
+/* The touch chat history filters are a tab row like the other tab rows of the theme. */
+:where(html[data-volt-color-scheme='dark']) .volt-chat-history-filters {
+    border-bottom-color: var(--lg-hairline);
+    background: transparent;
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-chat-history-filter {
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-tab);
+    color: var(--lg-text-soft);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-chat-history-filter.is-selected {
+    background: #3a4256;
+    box-shadow: var(--lg-tab-selected-shadow);
+    color: var(--lg-text);
+}
+
+/* The touch avatar editor draws a white line on top of its main panel. */
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-avatar-editor .volt-avatar-editor-main {
+    box-shadow: inset 0 1px 0 var(--lg-hairline);
+}
+
+/* The touch drop-down boxes of the inventory draw a dark triangle. */
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-inventory-window .volt-inventory-filter-choice::after {
+    background-color: var(--lg-text-soft);
+}

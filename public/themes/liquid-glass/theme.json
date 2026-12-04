@@ -6,7 +6,8 @@
     "authors": [
         "Volt"
     ],
-    "contract": "1.1",
+    "contract": "1.2",
+    "darkMode": true,
     "values": {
         "--volt-card-border": "rgba(28, 34, 52, 0.14)",
         "--volt-card-surface": "#f6f7fa",
@@ -52,6 +53,8 @@
     },
     "styles": [
         "liquid-glass.css",
+        "liquid-glass-dark-icons.css",
+        "liquid-glass-dark.css",
         "battlepass.css"
     ]
 }
