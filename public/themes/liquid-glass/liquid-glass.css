@@ -14,13 +14,11 @@
     --lg-text-soft: #3b4150;
     /* 4.5 to 1 on the window glass over a black room. */
     --lg-text-muted: #4b5160;
-    /* The one main action of a window is a pill of blue tinted glass with a dark label: a soft light from above on
-       the tint. Selections use the soft blue of Volt. */
-    --lg-accent-light: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 62%);
-    --lg-accent: var(--lg-accent-light), #74b9ff;
-    --lg-accent-hover: var(--lg-accent-light), #8ac5ff;
-    --lg-accent-pressed: var(--lg-accent-light), #5aa6f2;
-    --lg-accent-edge: rgba(8, 72, 150, 0.3);
+    /* Yellow is only for the one main action of a window. Selections use the soft blue of Volt. */
+    --lg-accent: #ffd45e;
+    --lg-accent-hover: #ffdc7a;
+    --lg-accent-pressed: #f4c443;
+    --lg-accent-edge: rgba(150, 100, 0, 0.22);
     --lg-danger: #dc2626;
     --lg-danger-hover: #ef4444;
     --lg-danger-pressed: #b91c1c;
