@@ -2,7 +2,7 @@
     "$schema": "../../../packages/plugin-sdk/contract/theme.schema.json",
     "id": "liquid-glass",
     "name": "Liquid glass",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "authors": [
         "Volt"
     ],
@@ -55,6 +55,7 @@
         "liquid-glass.css",
         "liquid-glass-dark-icons.css",
         "liquid-glass-dark.css",
+        "liquid-glass-accent.css",
         "battlepass.css"
     ]
 }

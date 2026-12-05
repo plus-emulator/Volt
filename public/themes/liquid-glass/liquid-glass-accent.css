@@ -1,0 +1,823 @@
+/* Made from liquid-glass.css by a script: change the rules there or in liquid-glass-dark.css, not here.
+   Every main action of a window gets the depth of the main action, then its labels get the label colour of
+   the main action, as live text and as text pictures. */
+
+.air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green'])::before {
+    box-shadow: var(--lg-accent-depth);
+    background-origin: border-box;
+}
+
+.air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']):hover::before {
+    box-shadow: var(--lg-accent-depth);
+    background-origin: border-box;
+}
+
+.air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']):active::before {
+    box-shadow: var(--lg-accent-depth-pressed);
+    background-origin: border-box;
+}
+
+@layer volt-theme-force {
+    :is(.habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green) {
+        box-shadow: var(--lg-accent-depth) !important;
+        background-origin: border-box !important;
+    }
+}
+
+@layer volt-theme-force {
+    :is(.habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green):hover {
+        box-shadow: var(--lg-accent-depth) !important;
+        background-origin: border-box !important;
+    }
+}
+
+@layer volt-theme-force {
+    :is(.habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green):is(.active, :active) {
+        box-shadow: var(--lg-accent-depth-pressed) !important;
+        background-origin: border-box !important;
+    }
+}
+
+.volt-native-club-gift-button,
+.volt-native-club-gift-button:is(:hover, :active) {
+    box-shadow: var(--lg-accent-depth);
+    background-origin: border-box;
+}
+
+.volt-native-club-gift-button:hover {
+    box-shadow: var(--lg-accent-depth);
+    background-origin: border-box;
+}
+
+.volt-native-club-gift-button:active {
+    box-shadow: var(--lg-accent-depth-pressed);
+    background-origin: border-box;
+}
+
+[data-volt-part='friend-bar'] .friend-bar-add-tab__button {
+    box-shadow: var(--lg-accent-depth);
+    background-origin: border-box;
+}
+
+@layer volt-theme-force {
+    .volt-room-creator-air__button--create {
+        box-shadow: var(--lg-accent-depth) !important;
+        background-origin: border-box !important;
+    }
+}
+
+@layer volt-theme-force {
+    .volt-room-creator-air__button--create:hover {
+        box-shadow: var(--lg-accent-depth) !important;
+        background-origin: border-box !important;
+    }
+}
+
+@layer volt-theme-force {
+    .volt-room-creator-air__button--create:active {
+        box-shadow: var(--lg-accent-depth-pressed) !important;
+        background-origin: border-box !important;
+    }
+}
+
+@layer volt-theme-force {
+    .volt-catalog-window .volt-catalog-standard-buy-button:not(:disabled, .pointer-events-none) {
+        box-shadow: var(--lg-accent-depth) !important;
+        background-origin: border-box !important;
+    }
+}
+
+@layer volt-theme-force {
+    .volt-catalog-window .volt-catalog-standard-buy-button:not(:disabled, .pointer-events-none):hover {
+        box-shadow: var(--lg-accent-depth) !important;
+        background-origin: border-box !important;
+    }
+}
+
+@layer volt-theme-force {
+    .volt-catalog-window .volt-catalog-standard-buy-button:not(:disabled, .pointer-events-none):active {
+        box-shadow: var(--lg-accent-depth-pressed) !important;
+        background-origin: border-box !important;
+    }
+}
+
+@layer volt-theme-force {
+    .volt-catalog-purchase-confirm-button.is-buy {
+        box-shadow: var(--lg-accent-depth) !important;
+        background-origin: border-box !important;
+    }
+}
+
+@layer volt-theme-force {
+    .volt-catalog-purchase-confirm-button.is-buy:hover {
+        box-shadow: var(--lg-accent-depth) !important;
+        background-origin: border-box !important;
+    }
+}
+
+@layer volt-theme-force {
+    .volt-catalog-purchase-confirm-button.is-buy:active {
+        box-shadow: var(--lg-accent-depth-pressed) !important;
+        background-origin: border-box !important;
+    }
+}
+
+@layer volt-theme-force {
+    .volt-catalog-gift-submit:hover::before {
+        box-shadow: var(--lg-accent-depth) !important;
+        background-origin: border-box !important;
+    }
+}
+
+@layer volt-theme-force {
+    .volt-catalog-gift-submit:active::before {
+        box-shadow: var(--lg-accent-depth-pressed) !important;
+        background-origin: border-box !important;
+    }
+}
+
+.volt-catalog-gift-submit::before {
+    box-shadow: var(--lg-accent-depth);
+    background-origin: border-box;
+}
+
+@layer volt-theme-force {
+    .furniture-exchange-credit .native0-button:has(.native0-button__label .is-bold):hover::before {
+        box-shadow: var(--lg-accent-depth) !important;
+        background-origin: border-box !important;
+    }
+}
+
+@layer volt-theme-force {
+    .furniture-exchange-credit .native0-button:has(.native0-button__label .is-bold):active::before {
+        box-shadow: var(--lg-accent-depth-pressed) !important;
+        background-origin: border-box !important;
+    }
+}
+
+.volt-pet-package .native3-button::before {
+    box-shadow: var(--lg-accent-depth);
+    background-origin: border-box;
+}
+
+.volt-pet-package .native3-button:hover::before {
+    box-shadow: var(--lg-accent-depth);
+    background-origin: border-box;
+}
+
+.volt-pet-package .native3-button:active::before {
+    box-shadow: var(--lg-accent-depth-pressed);
+    background-origin: border-box;
+}
+
+.furniture-exchange-credit .native0-button:has(.native0-button__label .is-bold)::before {
+    box-shadow: var(--lg-accent-depth);
+    background-origin: border-box;
+}
+
+@layer volt-theme-force {
+    .volt-help .help-action:not(.help-action--thick, .help-action--red, .help-action--gray):hover::before {
+        box-shadow: var(--lg-accent-depth) !important;
+        background-origin: border-box !important;
+    }
+}
+
+@layer volt-theme-force {
+    .volt-help .help-action:not(.help-action--thick, .help-action--red, .help-action--gray):active::before {
+        box-shadow: var(--lg-accent-depth-pressed) !important;
+        background-origin: border-box !important;
+    }
+}
+
+.volt-help .help-action:not(.help-action--thick, .help-action--red, .help-action--gray)::before {
+    box-shadow: var(--lg-accent-depth);
+    background-origin: border-box;
+}
+
+@layer volt-theme-force {
+    .volt-floorplan-window .fp-bc-btn.is-save {
+        box-shadow: var(--lg-accent-depth) !important;
+        background-origin: border-box !important;
+    }
+}
+
+@layer volt-theme-force {
+    .volt-floorplan-window .fp-bc-btn.is-save:hover {
+        box-shadow: var(--lg-accent-depth) !important;
+        background-origin: border-box !important;
+    }
+}
+
+@layer volt-theme-force {
+    .volt-floorplan-window .fp-bc-btn.is-save:active {
+        box-shadow: var(--lg-accent-depth-pressed) !important;
+        background-origin: border-box !important;
+    }
+}
+
+@layer volt-theme-force {
+    .air-quest-get-hc.air-quest-get-hc-green,
+.air-quest-get-hc.air-quest-get-hc-green:hover {
+        box-shadow: var(--lg-accent-depth) !important;
+        background-origin: border-box !important;
+    }
+}
+
+@layer volt-theme-force {
+    .volt-avatar-editor .volt-avatar-editor-save {
+        box-shadow: var(--lg-accent-depth) !important;
+        background-origin: border-box !important;
+    }
+}
+
+@layer volt-theme-force {
+    .volt-avatar-editor .volt-avatar-editor-save:hover {
+        box-shadow: var(--lg-accent-depth) !important;
+        background-origin: border-box !important;
+    }
+}
+
+@layer volt-theme-force {
+    .volt-avatar-editor .volt-avatar-editor-save:active {
+        box-shadow: var(--lg-accent-depth-pressed) !important;
+        background-origin: border-box !important;
+    }
+}
+
+@layer volt-theme-force {
+    .volt-group-native__box.is-yellow > .volt-group-native__button:not(:disabled) {
+        box-shadow: var(--lg-accent-depth) !important;
+        background-origin: border-box !important;
+    }
+}
+
+@layer volt-theme-force {
+    .volt-group-native__box.is-yellow > .volt-group-native__button:hover:not(:disabled) {
+        box-shadow: var(--lg-accent-depth) !important;
+        background-origin: border-box !important;
+    }
+}
+
+@layer volt-theme-force {
+    .volt-group-native__box.is-yellow > .volt-group-native__button:active:not(:disabled) {
+        box-shadow: var(--lg-accent-depth-pressed) !important;
+        background-origin: border-box !important;
+    }
+}
+
+.volt-catalog-window .volt-bc-subscription > .volt-bc-button.is-big:not(:disabled)::before {
+    box-shadow: var(--lg-accent-depth);
+    background-origin: border-box;
+}
+
+.volt-catalog-window .volt-bc-subscription > .volt-bc-button.is-big:hover:not(:disabled)::before {
+    box-shadow: var(--lg-accent-depth);
+    background-origin: border-box;
+}
+
+.volt-catalog-window .volt-bc-subscription > .volt-bc-button.is-big:active:not(:disabled)::before {
+    box-shadow: var(--lg-accent-depth-pressed);
+    background-origin: border-box;
+}
+
+.volt-forum__button.is-blue::before {
+    box-shadow: var(--lg-accent-depth);
+    background-origin: border-box;
+}
+
+.volt-forum__button.is-blue:hover:not(:disabled)::before {
+    box-shadow: var(--lg-accent-depth);
+    background-origin: border-box;
+}
+
+.volt-forum__button.is-blue:active:not(:disabled)::before {
+    box-shadow: var(--lg-accent-depth-pressed);
+    background-origin: border-box;
+}
+
+.fnd-button.fnd-button-thick.fnd-button-green {
+    box-shadow: var(--lg-accent-depth);
+    background-origin: border-box;
+}
+
+.fnd-button.fnd-button-thick.fnd-button-green:hover {
+    box-shadow: var(--lg-accent-depth);
+    background-origin: border-box;
+}
+
+.fnd-button.fnd-button-thick.fnd-button-green:active {
+    box-shadow: var(--lg-accent-depth-pressed);
+    background-origin: border-box;
+}
+
+.volt-collectibles-button.is-white {
+    box-shadow: var(--lg-accent-depth);
+    background-origin: border-box;
+}
+
+.volt-collectibles-button.is-white:hover:not(:disabled) {
+    box-shadow: var(--lg-accent-depth);
+    background-origin: border-box;
+}
+
+.volt-collectibles-button.is-white:active:not(:disabled) {
+    box-shadow: var(--lg-accent-depth-pressed);
+    background-origin: border-box;
+}
+
+@layer volt-theme-force {
+    .volt-change-username .btn-success {
+        box-shadow: var(--lg-accent-depth) !important;
+        background-origin: border-box !important;
+    }
+}
+
+@layer volt-theme-force {
+    .volt-change-username .btn-success:hover {
+        box-shadow: var(--lg-accent-depth) !important;
+        background-origin: border-box !important;
+    }
+}
+
+@layer volt-theme-force {
+    .volt-change-username .btn-success:active {
+        box-shadow: var(--lg-accent-depth-pressed) !important;
+        background-origin: border-box !important;
+    }
+}
+
+html[data-volt-touch='on'] .volt-touch-chat-send::before {
+    box-shadow: var(--lg-accent-depth);
+    background-origin: border-box;
+}
+
+html[data-volt-touch='on'] .volt-touch-chat-send:active::before {
+    box-shadow: var(--lg-accent-depth-pressed);
+    background-origin: border-box;
+}
+
+html[data-volt-touch='on'] .volt-inventory-touch-button.is-green {
+    box-shadow: var(--lg-accent-depth);
+    background-origin: border-box;
+}
+
+html[data-volt-touch='on'] .volt-inventory-touch-button.is-green:active:not(:disabled) {
+    box-shadow: var(--lg-accent-depth-pressed);
+    background-origin: border-box;
+}
+
+html[data-volt-touch='on'] .volt-touch-placement__place {
+    box-shadow: var(--lg-accent-depth);
+    background-origin: border-box;
+}
+
+html[data-volt-touch='on'] .volt-touch-placement__place:active {
+    box-shadow: var(--lg-accent-depth-pressed);
+    background-origin: border-box;
+}
+
+.air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']):is(:disabled, .is-disabled, .pointer-events-none)::before {
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+@layer volt-theme-force {
+    :is(.habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green):is(:disabled, .is-disabled, .pointer-events-none) {
+        background: var(--lg-card-soft) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
+    }
+}
+
+.volt-native-club-gift-button:is(:disabled, .is-disabled, .pointer-events-none) {
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+[data-volt-part='friend-bar'] .friend-bar-add-tab__button:is(:disabled, .is-disabled, .pointer-events-none) {
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+@layer volt-theme-force {
+    .volt-room-creator-air__button--create:is(:disabled, .is-disabled, .pointer-events-none) {
+        background: var(--lg-card-soft) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
+    }
+}
+
+@layer volt-theme-force {
+    .volt-catalog-window .volt-catalog-standard-buy-button:not(:disabled, .pointer-events-none):is(:disabled, .is-disabled, .pointer-events-none) {
+        background: var(--lg-card-soft) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
+    }
+}
+
+@layer volt-theme-force {
+    .volt-catalog-purchase-confirm-button.is-buy:is(:disabled, .is-disabled, .pointer-events-none) {
+        background: var(--lg-card-soft) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
+    }
+}
+
+.volt-catalog-gift-submit:is(:disabled, .is-disabled, .pointer-events-none)::before {
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-pet-package .native3-button:is(:disabled, .is-disabled, .pointer-events-none)::before {
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.furniture-exchange-credit .native0-button:has(.native0-button__label .is-bold):is(:disabled, .is-disabled, .pointer-events-none)::before {
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-help .help-action:not(.help-action--thick, .help-action--red, .help-action--gray):is(:disabled, .is-disabled, .pointer-events-none)::before {
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+@layer volt-theme-force {
+    .volt-floorplan-window .fp-bc-btn.is-save:is(:disabled, .is-disabled, .pointer-events-none) {
+        background: var(--lg-card-soft) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
+    }
+}
+
+@layer volt-theme-force {
+    .air-quest-get-hc.air-quest-get-hc-green:is(:disabled, .is-disabled, .pointer-events-none) {
+        background: var(--lg-card-soft) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
+    }
+}
+
+@layer volt-theme-force {
+    .volt-avatar-editor .volt-avatar-editor-save:is(:disabled, .is-disabled, .pointer-events-none) {
+        background: var(--lg-card-soft) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
+    }
+}
+
+@layer volt-theme-force {
+    .volt-group-native__box.is-yellow > .volt-group-native__button:not(:disabled):is(:disabled, .is-disabled, .pointer-events-none) {
+        background: var(--lg-card-soft) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
+    }
+}
+
+.volt-catalog-window .volt-bc-subscription > .volt-bc-button.is-big:not(:disabled):is(:disabled, .is-disabled, .pointer-events-none)::before {
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-forum__button.is-blue:is(:disabled, .is-disabled, .pointer-events-none)::before {
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.fnd-button.fnd-button-thick.fnd-button-green:is(:disabled, .is-disabled, .pointer-events-none) {
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-collectibles-button.is-white:is(:disabled, .is-disabled, .pointer-events-none) {
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+@layer volt-theme-force {
+    .volt-change-username .btn-success:is(:disabled, .is-disabled, .pointer-events-none) {
+        background: var(--lg-card-soft) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
+    }
+}
+
+html[data-volt-touch='on'] .volt-touch-chat-send:is(:disabled, .is-disabled, .pointer-events-none)::before {
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+html[data-volt-touch='on'] .volt-inventory-touch-button.is-green:is(:disabled, .is-disabled, .pointer-events-none) {
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+html[data-volt-touch='on'] .volt-touch-placement__place:is(:disabled, .is-disabled, .pointer-events-none) {
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']):not(:disabled, .is-disabled, .pointer-events-none),
+.air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']):hover:not(:disabled, .is-disabled, .pointer-events-none),
+.air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']):active:not(:disabled, .is-disabled, .pointer-events-none),
+:is(.habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green):not(:disabled, .is-disabled, .pointer-events-none),
+:is(.habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green):hover:not(:disabled, .is-disabled, .pointer-events-none),
+:is(.habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green):is(.active, :active):not(:disabled, .is-disabled, .pointer-events-none),
+.volt-native-club-gift-button:not(:disabled, .is-disabled, .pointer-events-none),
+.volt-native-club-gift-button:is(:hover, :active):not(:disabled, .is-disabled, .pointer-events-none),
+.volt-native-club-gift-button:hover:not(:disabled, .is-disabled, .pointer-events-none),
+.volt-native-club-gift-button:active:not(:disabled, .is-disabled, .pointer-events-none),
+[data-volt-part='friend-bar'] .friend-bar-add-tab__button:not(:disabled, .is-disabled, .pointer-events-none),
+.volt-room-creator-air__button--create:not(:disabled, .is-disabled, .pointer-events-none),
+.volt-room-creator-air__button--create:hover:not(:disabled, .is-disabled, .pointer-events-none),
+.volt-room-creator-air__button--create:active:not(:disabled, .is-disabled, .pointer-events-none),
+.volt-catalog-window .volt-catalog-standard-buy-button:not(:disabled, .pointer-events-none):not(:disabled, .is-disabled, .pointer-events-none),
+.volt-catalog-window .volt-catalog-standard-buy-button:not(:disabled, .pointer-events-none):hover:not(:disabled, .is-disabled, .pointer-events-none),
+.volt-catalog-window .volt-catalog-standard-buy-button:not(:disabled, .pointer-events-none):active:not(:disabled, .is-disabled, .pointer-events-none),
+.volt-catalog-purchase-confirm-button.is-buy:not(:disabled, .is-disabled, .pointer-events-none),
+.volt-catalog-purchase-confirm-button.is-buy:hover:not(:disabled, .is-disabled, .pointer-events-none),
+.volt-catalog-purchase-confirm-button.is-buy:active:not(:disabled, .is-disabled, .pointer-events-none),
+.volt-catalog-gift-submit:hover:not(:disabled, .is-disabled, .pointer-events-none),
+.volt-catalog-gift-submit:active:not(:disabled, .is-disabled, .pointer-events-none),
+.volt-catalog-gift-submit:not(:disabled, .is-disabled, .pointer-events-none),
+.furniture-exchange-credit .native0-button:has(.native0-button__label .is-bold):hover:not(:disabled, .is-disabled, .pointer-events-none),
+.furniture-exchange-credit .native0-button:has(.native0-button__label .is-bold):active:not(:disabled, .is-disabled, .pointer-events-none),
+.volt-pet-package .native3-button:not(:disabled, .is-disabled, .pointer-events-none),
+.volt-pet-package .native3-button:hover:not(:disabled, .is-disabled, .pointer-events-none),
+.volt-pet-package .native3-button:active:not(:disabled, .is-disabled, .pointer-events-none),
+.furniture-exchange-credit .native0-button:has(.native0-button__label .is-bold):not(:disabled, .is-disabled, .pointer-events-none),
+.volt-help .help-action:not(.help-action--thick, .help-action--red, .help-action--gray):hover:not(:disabled, .is-disabled, .pointer-events-none),
+.volt-help .help-action:not(.help-action--thick, .help-action--red, .help-action--gray):active:not(:disabled, .is-disabled, .pointer-events-none),
+.volt-help .help-action:not(.help-action--thick, .help-action--red, .help-action--gray):not(:disabled, .is-disabled, .pointer-events-none),
+.volt-floorplan-window .fp-bc-btn.is-save:not(:disabled, .is-disabled, .pointer-events-none),
+.volt-floorplan-window .fp-bc-btn.is-save:hover:not(:disabled, .is-disabled, .pointer-events-none),
+.volt-floorplan-window .fp-bc-btn.is-save:active:not(:disabled, .is-disabled, .pointer-events-none),
+.air-quest-get-hc.air-quest-get-hc-green:not(:disabled, .is-disabled, .pointer-events-none),
+.air-quest-get-hc.air-quest-get-hc-green:hover:not(:disabled, .is-disabled, .pointer-events-none),
+.volt-avatar-editor .volt-avatar-editor-save:not(:disabled, .is-disabled, .pointer-events-none),
+.volt-avatar-editor .volt-avatar-editor-save:hover:not(:disabled, .is-disabled, .pointer-events-none),
+.volt-avatar-editor .volt-avatar-editor-save:active:not(:disabled, .is-disabled, .pointer-events-none),
+.volt-group-native__box.is-yellow > .volt-group-native__button:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none),
+.volt-group-native__box.is-yellow > .volt-group-native__button:hover:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none),
+.volt-group-native__box.is-yellow > .volt-group-native__button:active:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none),
+.volt-catalog-window .volt-bc-subscription > .volt-bc-button.is-big:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none),
+.volt-catalog-window .volt-bc-subscription > .volt-bc-button.is-big:hover:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none),
+.volt-catalog-window .volt-bc-subscription > .volt-bc-button.is-big:active:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none),
+.volt-forum__button.is-blue:not(:disabled, .is-disabled, .pointer-events-none),
+.volt-forum__button.is-blue:hover:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none),
+.volt-forum__button.is-blue:active:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none),
+.fnd-button.fnd-button-thick.fnd-button-green:not(:disabled, .is-disabled, .pointer-events-none),
+.fnd-button.fnd-button-thick.fnd-button-green:hover:not(:disabled, .is-disabled, .pointer-events-none),
+.fnd-button.fnd-button-thick.fnd-button-green:active:not(:disabled, .is-disabled, .pointer-events-none),
+.volt-collectibles-button.is-white:not(:disabled, .is-disabled, .pointer-events-none),
+.volt-collectibles-button.is-white:hover:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none),
+.volt-collectibles-button.is-white:active:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none),
+.volt-change-username .btn-success:not(:disabled, .is-disabled, .pointer-events-none),
+.volt-change-username .btn-success:hover:not(:disabled, .is-disabled, .pointer-events-none),
+.volt-change-username .btn-success:active:not(:disabled, .is-disabled, .pointer-events-none),
+html[data-volt-touch='on'] .volt-touch-chat-send:not(:disabled, .is-disabled, .pointer-events-none),
+html[data-volt-touch='on'] .volt-touch-chat-send:active:not(:disabled, .is-disabled, .pointer-events-none),
+html[data-volt-touch='on'] .volt-inventory-touch-button.is-green:not(:disabled, .is-disabled, .pointer-events-none),
+html[data-volt-touch='on'] .volt-inventory-touch-button.is-green:active:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none),
+html[data-volt-touch='on'] .volt-touch-placement__place:not(:disabled, .is-disabled, .pointer-events-none),
+html[data-volt-touch='on'] .volt-touch-placement__place:active:not(:disabled, .is-disabled, .pointer-events-none) {
+    outline-color: transparent;
+}
+
+@layer volt-theme-force {
+    .air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']):not(:disabled, .is-disabled, .pointer-events-none), .air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']):not(:disabled, .is-disabled, .pointer-events-none) *,
+.air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']):hover:not(:disabled, .is-disabled, .pointer-events-none), .air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']):hover:not(:disabled, .is-disabled, .pointer-events-none) *,
+.air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']):active:not(:disabled, .is-disabled, .pointer-events-none), .air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']):active:not(:disabled, .is-disabled, .pointer-events-none) *,
+:is(.habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green):not(:disabled, .is-disabled, .pointer-events-none), :is(.habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green):not(:disabled, .is-disabled, .pointer-events-none) *,
+:is(.habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green):hover:not(:disabled, .is-disabled, .pointer-events-none), :is(.habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green):hover:not(:disabled, .is-disabled, .pointer-events-none) *,
+:is(.habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green):is(.active, :active):not(:disabled, .is-disabled, .pointer-events-none), :is(.habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green):is(.active, :active):not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-native-club-gift-button:not(:disabled, .is-disabled, .pointer-events-none), .volt-native-club-gift-button:not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-native-club-gift-button:is(:hover, :active):not(:disabled, .is-disabled, .pointer-events-none), .volt-native-club-gift-button:is(:hover, :active):not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-native-club-gift-button:hover:not(:disabled, .is-disabled, .pointer-events-none), .volt-native-club-gift-button:hover:not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-native-club-gift-button:active:not(:disabled, .is-disabled, .pointer-events-none), .volt-native-club-gift-button:active:not(:disabled, .is-disabled, .pointer-events-none) *,
+[data-volt-part='friend-bar'] .friend-bar-add-tab__button:not(:disabled, .is-disabled, .pointer-events-none), [data-volt-part='friend-bar'] .friend-bar-add-tab__button:not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-room-creator-air__button--create:not(:disabled, .is-disabled, .pointer-events-none), .volt-room-creator-air__button--create:not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-room-creator-air__button--create:hover:not(:disabled, .is-disabled, .pointer-events-none), .volt-room-creator-air__button--create:hover:not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-room-creator-air__button--create:active:not(:disabled, .is-disabled, .pointer-events-none), .volt-room-creator-air__button--create:active:not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-catalog-window .volt-catalog-standard-buy-button:not(:disabled, .pointer-events-none):not(:disabled, .is-disabled, .pointer-events-none), .volt-catalog-window .volt-catalog-standard-buy-button:not(:disabled, .pointer-events-none):not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-catalog-window .volt-catalog-standard-buy-button:not(:disabled, .pointer-events-none):hover:not(:disabled, .is-disabled, .pointer-events-none), .volt-catalog-window .volt-catalog-standard-buy-button:not(:disabled, .pointer-events-none):hover:not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-catalog-window .volt-catalog-standard-buy-button:not(:disabled, .pointer-events-none):active:not(:disabled, .is-disabled, .pointer-events-none), .volt-catalog-window .volt-catalog-standard-buy-button:not(:disabled, .pointer-events-none):active:not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-catalog-purchase-confirm-button.is-buy:not(:disabled, .is-disabled, .pointer-events-none), .volt-catalog-purchase-confirm-button.is-buy:not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-catalog-purchase-confirm-button.is-buy:hover:not(:disabled, .is-disabled, .pointer-events-none), .volt-catalog-purchase-confirm-button.is-buy:hover:not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-catalog-purchase-confirm-button.is-buy:active:not(:disabled, .is-disabled, .pointer-events-none), .volt-catalog-purchase-confirm-button.is-buy:active:not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-catalog-gift-submit:hover:not(:disabled, .is-disabled, .pointer-events-none), .volt-catalog-gift-submit:hover:not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-catalog-gift-submit:active:not(:disabled, .is-disabled, .pointer-events-none), .volt-catalog-gift-submit:active:not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-catalog-gift-submit:not(:disabled, .is-disabled, .pointer-events-none), .volt-catalog-gift-submit:not(:disabled, .is-disabled, .pointer-events-none) *,
+.furniture-exchange-credit .native0-button:has(.native0-button__label .is-bold):hover:not(:disabled, .is-disabled, .pointer-events-none), .furniture-exchange-credit .native0-button:has(.native0-button__label .is-bold):hover:not(:disabled, .is-disabled, .pointer-events-none) *,
+.furniture-exchange-credit .native0-button:has(.native0-button__label .is-bold):active:not(:disabled, .is-disabled, .pointer-events-none), .furniture-exchange-credit .native0-button:has(.native0-button__label .is-bold):active:not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-pet-package .native3-button:not(:disabled, .is-disabled, .pointer-events-none), .volt-pet-package .native3-button:not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-pet-package .native3-button:hover:not(:disabled, .is-disabled, .pointer-events-none), .volt-pet-package .native3-button:hover:not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-pet-package .native3-button:active:not(:disabled, .is-disabled, .pointer-events-none), .volt-pet-package .native3-button:active:not(:disabled, .is-disabled, .pointer-events-none) *,
+.furniture-exchange-credit .native0-button:has(.native0-button__label .is-bold):not(:disabled, .is-disabled, .pointer-events-none), .furniture-exchange-credit .native0-button:has(.native0-button__label .is-bold):not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-help .help-action:not(.help-action--thick, .help-action--red, .help-action--gray):hover:not(:disabled, .is-disabled, .pointer-events-none), .volt-help .help-action:not(.help-action--thick, .help-action--red, .help-action--gray):hover:not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-help .help-action:not(.help-action--thick, .help-action--red, .help-action--gray):active:not(:disabled, .is-disabled, .pointer-events-none), .volt-help .help-action:not(.help-action--thick, .help-action--red, .help-action--gray):active:not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-help .help-action:not(.help-action--thick, .help-action--red, .help-action--gray):not(:disabled, .is-disabled, .pointer-events-none), .volt-help .help-action:not(.help-action--thick, .help-action--red, .help-action--gray):not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-floorplan-window .fp-bc-btn.is-save:not(:disabled, .is-disabled, .pointer-events-none), .volt-floorplan-window .fp-bc-btn.is-save:not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-floorplan-window .fp-bc-btn.is-save:hover:not(:disabled, .is-disabled, .pointer-events-none), .volt-floorplan-window .fp-bc-btn.is-save:hover:not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-floorplan-window .fp-bc-btn.is-save:active:not(:disabled, .is-disabled, .pointer-events-none), .volt-floorplan-window .fp-bc-btn.is-save:active:not(:disabled, .is-disabled, .pointer-events-none) *,
+.air-quest-get-hc.air-quest-get-hc-green:not(:disabled, .is-disabled, .pointer-events-none), .air-quest-get-hc.air-quest-get-hc-green:not(:disabled, .is-disabled, .pointer-events-none) *,
+.air-quest-get-hc.air-quest-get-hc-green:hover:not(:disabled, .is-disabled, .pointer-events-none), .air-quest-get-hc.air-quest-get-hc-green:hover:not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-avatar-editor .volt-avatar-editor-save:not(:disabled, .is-disabled, .pointer-events-none), .volt-avatar-editor .volt-avatar-editor-save:not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-avatar-editor .volt-avatar-editor-save:hover:not(:disabled, .is-disabled, .pointer-events-none), .volt-avatar-editor .volt-avatar-editor-save:hover:not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-avatar-editor .volt-avatar-editor-save:active:not(:disabled, .is-disabled, .pointer-events-none), .volt-avatar-editor .volt-avatar-editor-save:active:not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-group-native__box.is-yellow > .volt-group-native__button:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none), .volt-group-native__box.is-yellow > .volt-group-native__button:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-group-native__box.is-yellow > .volt-group-native__button:hover:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none), .volt-group-native__box.is-yellow > .volt-group-native__button:hover:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-group-native__box.is-yellow > .volt-group-native__button:active:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none), .volt-group-native__box.is-yellow > .volt-group-native__button:active:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-catalog-window .volt-bc-subscription > .volt-bc-button.is-big:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none), .volt-catalog-window .volt-bc-subscription > .volt-bc-button.is-big:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-catalog-window .volt-bc-subscription > .volt-bc-button.is-big:hover:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none), .volt-catalog-window .volt-bc-subscription > .volt-bc-button.is-big:hover:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-catalog-window .volt-bc-subscription > .volt-bc-button.is-big:active:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none), .volt-catalog-window .volt-bc-subscription > .volt-bc-button.is-big:active:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-forum__button.is-blue:not(:disabled, .is-disabled, .pointer-events-none), .volt-forum__button.is-blue:not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-forum__button.is-blue:hover:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none), .volt-forum__button.is-blue:hover:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-forum__button.is-blue:active:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none), .volt-forum__button.is-blue:active:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) *,
+.fnd-button.fnd-button-thick.fnd-button-green:not(:disabled, .is-disabled, .pointer-events-none), .fnd-button.fnd-button-thick.fnd-button-green:not(:disabled, .is-disabled, .pointer-events-none) *,
+.fnd-button.fnd-button-thick.fnd-button-green:hover:not(:disabled, .is-disabled, .pointer-events-none), .fnd-button.fnd-button-thick.fnd-button-green:hover:not(:disabled, .is-disabled, .pointer-events-none) *,
+.fnd-button.fnd-button-thick.fnd-button-green:active:not(:disabled, .is-disabled, .pointer-events-none), .fnd-button.fnd-button-thick.fnd-button-green:active:not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-collectibles-button.is-white:not(:disabled, .is-disabled, .pointer-events-none), .volt-collectibles-button.is-white:not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-collectibles-button.is-white:hover:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none), .volt-collectibles-button.is-white:hover:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-collectibles-button.is-white:active:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none), .volt-collectibles-button.is-white:active:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-change-username .btn-success:not(:disabled, .is-disabled, .pointer-events-none), .volt-change-username .btn-success:not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-change-username .btn-success:hover:not(:disabled, .is-disabled, .pointer-events-none), .volt-change-username .btn-success:hover:not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-change-username .btn-success:active:not(:disabled, .is-disabled, .pointer-events-none), .volt-change-username .btn-success:active:not(:disabled, .is-disabled, .pointer-events-none) *,
+html[data-volt-touch='on'] .volt-touch-chat-send:not(:disabled, .is-disabled, .pointer-events-none), html[data-volt-touch='on'] .volt-touch-chat-send:not(:disabled, .is-disabled, .pointer-events-none) *,
+html[data-volt-touch='on'] .volt-touch-chat-send:active:not(:disabled, .is-disabled, .pointer-events-none), html[data-volt-touch='on'] .volt-touch-chat-send:active:not(:disabled, .is-disabled, .pointer-events-none) *,
+html[data-volt-touch='on'] .volt-inventory-touch-button.is-green:not(:disabled, .is-disabled, .pointer-events-none), html[data-volt-touch='on'] .volt-inventory-touch-button.is-green:not(:disabled, .is-disabled, .pointer-events-none) *,
+html[data-volt-touch='on'] .volt-inventory-touch-button.is-green:active:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none), html[data-volt-touch='on'] .volt-inventory-touch-button.is-green:active:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) *,
+html[data-volt-touch='on'] .volt-touch-placement__place:not(:disabled, .is-disabled, .pointer-events-none), html[data-volt-touch='on'] .volt-touch-placement__place:not(:disabled, .is-disabled, .pointer-events-none) *,
+html[data-volt-touch='on'] .volt-touch-placement__place:active:not(:disabled, .is-disabled, .pointer-events-none), html[data-volt-touch='on'] .volt-touch-placement__place:active:not(:disabled, .is-disabled, .pointer-events-none) * {
+        color: var(--lg-accent-label) !important;
+    }
+    
+    .air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']):not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']):hover:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']):active:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+:is(.habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green):not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+:is(.habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green):hover:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+:is(.habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green):is(.active, :active):not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-native-club-gift-button:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-native-club-gift-button:is(:hover, :active):not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-native-club-gift-button:hover:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-native-club-gift-button:active:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+[data-volt-part='friend-bar'] .friend-bar-add-tab__button:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-room-creator-air__button--create:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-room-creator-air__button--create:hover:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-room-creator-air__button--create:active:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-catalog-window .volt-catalog-standard-buy-button:not(:disabled, .pointer-events-none):not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-catalog-window .volt-catalog-standard-buy-button:not(:disabled, .pointer-events-none):hover:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-catalog-window .volt-catalog-standard-buy-button:not(:disabled, .pointer-events-none):active:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-catalog-purchase-confirm-button.is-buy:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-catalog-purchase-confirm-button.is-buy:hover:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-catalog-purchase-confirm-button.is-buy:active:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-catalog-gift-submit:hover:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-catalog-gift-submit:active:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-catalog-gift-submit:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.furniture-exchange-credit .native0-button:has(.native0-button__label .is-bold):hover:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.furniture-exchange-credit .native0-button:has(.native0-button__label .is-bold):active:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-pet-package .native3-button:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-pet-package .native3-button:hover:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-pet-package .native3-button:active:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.furniture-exchange-credit .native0-button:has(.native0-button__label .is-bold):not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-floorplan-window .fp-bc-btn.is-save:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-floorplan-window .fp-bc-btn.is-save:hover:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-floorplan-window .fp-bc-btn.is-save:active:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.air-quest-get-hc.air-quest-get-hc-green:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.air-quest-get-hc.air-quest-get-hc-green:hover:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-avatar-editor .volt-avatar-editor-save:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-avatar-editor .volt-avatar-editor-save:hover:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-avatar-editor .volt-avatar-editor-save:active:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-group-native__box.is-yellow > .volt-group-native__button:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-group-native__box.is-yellow > .volt-group-native__button:hover:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-group-native__box.is-yellow > .volt-group-native__button:active:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-catalog-window .volt-bc-subscription > .volt-bc-button.is-big:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-catalog-window .volt-bc-subscription > .volt-bc-button.is-big:hover:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-catalog-window .volt-bc-subscription > .volt-bc-button.is-big:active:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.fnd-button.fnd-button-thick.fnd-button-green:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.fnd-button.fnd-button-thick.fnd-button-green:hover:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.fnd-button.fnd-button-thick.fnd-button-green:active:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-collectibles-button.is-white:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-collectibles-button.is-white:hover:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-collectibles-button.is-white:active:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-change-username .btn-success:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-change-username .btn-success:hover:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-change-username .btn-success:active:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+html[data-volt-touch='on'] .volt-touch-chat-send:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+html[data-volt-touch='on'] .volt-touch-chat-send:active:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+html[data-volt-touch='on'] .volt-inventory-touch-button.is-green:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+html[data-volt-touch='on'] .volt-inventory-touch-button.is-green:active:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+html[data-volt-touch='on'] .volt-touch-placement__place:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+html[data-volt-touch='on'] .volt-touch-placement__place:active:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas) {
+        opacity: 1 !important;
+        filter: none !important;
+        mix-blend-mode: normal !important;
+    }
+    
+    .air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']):not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']):hover:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']):active:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+:is(.habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green):not(:disabled, .is-disabled, .pointer-events-none) canvas,
+:is(.habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green):hover:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+:is(.habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green):is(.active, :active):not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-native-club-gift-button:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-native-club-gift-button:is(:hover, :active):not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-native-club-gift-button:hover:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-native-club-gift-button:active:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+[data-volt-part='friend-bar'] .friend-bar-add-tab__button:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-room-creator-air__button--create:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-room-creator-air__button--create:hover:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-room-creator-air__button--create:active:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-catalog-window .volt-catalog-standard-buy-button:not(:disabled, .pointer-events-none):not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-catalog-window .volt-catalog-standard-buy-button:not(:disabled, .pointer-events-none):hover:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-catalog-window .volt-catalog-standard-buy-button:not(:disabled, .pointer-events-none):active:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-catalog-purchase-confirm-button.is-buy:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-catalog-purchase-confirm-button.is-buy:hover:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-catalog-purchase-confirm-button.is-buy:active:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-catalog-gift-submit:hover:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-catalog-gift-submit:active:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-catalog-gift-submit:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.furniture-exchange-credit .native0-button:has(.native0-button__label .is-bold):hover:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.furniture-exchange-credit .native0-button:has(.native0-button__label .is-bold):active:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-pet-package .native3-button:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-pet-package .native3-button:hover:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-pet-package .native3-button:active:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.furniture-exchange-credit .native0-button:has(.native0-button__label .is-bold):not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-floorplan-window .fp-bc-btn.is-save:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-floorplan-window .fp-bc-btn.is-save:hover:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-floorplan-window .fp-bc-btn.is-save:active:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.air-quest-get-hc.air-quest-get-hc-green:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.air-quest-get-hc.air-quest-get-hc-green:hover:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-avatar-editor .volt-avatar-editor-save:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-avatar-editor .volt-avatar-editor-save:hover:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-avatar-editor .volt-avatar-editor-save:active:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-group-native__box.is-yellow > .volt-group-native__button:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-group-native__box.is-yellow > .volt-group-native__button:hover:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-group-native__box.is-yellow > .volt-group-native__button:active:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-catalog-window .volt-bc-subscription > .volt-bc-button.is-big:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-catalog-window .volt-bc-subscription > .volt-bc-button.is-big:hover:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-catalog-window .volt-bc-subscription > .volt-bc-button.is-big:active:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.fnd-button.fnd-button-thick.fnd-button-green:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.fnd-button.fnd-button-thick.fnd-button-green:hover:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.fnd-button.fnd-button-thick.fnd-button-green:active:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-collectibles-button.is-white:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-collectibles-button.is-white:hover:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-collectibles-button.is-white:active:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-change-username .btn-success:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-change-username .btn-success:hover:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-change-username .btn-success:active:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+html[data-volt-touch='on'] .volt-touch-chat-send:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+html[data-volt-touch='on'] .volt-touch-chat-send:active:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+html[data-volt-touch='on'] .volt-inventory-touch-button.is-green:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+html[data-volt-touch='on'] .volt-inventory-touch-button.is-green:active:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) canvas,
+html[data-volt-touch='on'] .volt-touch-placement__place:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+html[data-volt-touch='on'] .volt-touch-placement__place:active:not(:disabled, .is-disabled, .pointer-events-none) canvas {
+        filter: var(--lg-accent-picture) !important;
+    }
+    
+    .volt-help .help-action:not(.help-action--thick, .help-action--red, .help-action--gray):hover:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-help .help-action:not(.help-action--thick, .help-action--red, .help-action--gray):active:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-help .help-action:not(.help-action--thick, .help-action--red, .help-action--gray):not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-forum__button.is-blue:not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-forum__button.is-blue:hover:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) :has(canvas),
+.volt-forum__button.is-blue:active:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) :has(canvas) {
+        filter: none !important;
+    }
+    
+    .volt-help .help-action:not(.help-action--thick, .help-action--red, .help-action--gray):hover:not(:disabled, .is-disabled, .pointer-events-none) [data-native-text],
+.volt-help .help-action:not(.help-action--thick, .help-action--red, .help-action--gray):active:not(:disabled, .is-disabled, .pointer-events-none) [data-native-text],
+.volt-help .help-action:not(.help-action--thick, .help-action--red, .help-action--gray):not(:disabled, .is-disabled, .pointer-events-none) [data-native-text],
+:where(.volt-forum) .volt-forum__button.is-blue:not(:disabled, .is-disabled, .pointer-events-none) > .volt-group-native__text.volt-group-native__text,
+:where(.volt-forum) .volt-forum__button.is-blue:hover:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) > .volt-group-native__text.volt-group-native__text,
+:where(.volt-forum) .volt-forum__button.is-blue:active:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) > .volt-group-native__text.volt-group-native__text {
+        mix-blend-mode: var(--lg-accent-blend) !important;
+    }
+    
+    .volt-help .help-action:not(.help-action--thick, .help-action--red, .help-action--gray):hover:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-help .help-action:not(.help-action--thick, .help-action--red, .help-action--gray):active:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-help .help-action:not(.help-action--thick, .help-action--red, .help-action--gray):not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-forum__button.is-blue:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-forum__button.is-blue:hover:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-forum__button.is-blue:active:not(:disabled):not(:disabled, .is-disabled, .pointer-events-none) canvas {
+        filter: var(--lg-accent-blend-picture) !important;
+    }
+}
+
+[data-volt-plugin] .air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']):is(:has(~ .air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green'])), .air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']) ~ *):not(:disabled, .is-disabled, .pointer-events-none),
+.volt-hc-center .bg-success\/90 .habbo-btn-primary:not(:disabled, .is-disabled, .pointer-events-none),
+.volt-alert-command-list .habbo-btn-primary:not(:disabled, .is-disabled, .pointer-events-none),
+.volt-guide-tool :is(.inline-flex, .flex.gap-1:not(.volt-card-panel, .flex-col)) > .air-skin-button[data-air-kind='shiny-thick-green']:not(.w-full):not(:disabled, .is-disabled, .pointer-events-none),
+.volt-widget-doorbell .air-skin-button[data-air-kind='shiny-thick-green']:not(:disabled, .is-disabled, .pointer-events-none) {
+    outline-color: var(--lg-hairline-strong);
+}
+
+@layer volt-theme-force {
+    [data-volt-plugin] .air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']):is(:has(~ .air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green'])), .air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']) ~ *):not(:disabled, .is-disabled, .pointer-events-none), [data-volt-plugin] .air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']):is(:has(~ .air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green'])), .air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']) ~ *):not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-hc-center .bg-success\/90 .habbo-btn-primary:not(:disabled, .is-disabled, .pointer-events-none), .volt-hc-center .bg-success\/90 .habbo-btn-primary:not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-alert-command-list .habbo-btn-primary:not(:disabled, .is-disabled, .pointer-events-none), .volt-alert-command-list .habbo-btn-primary:not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-guide-tool :is(.inline-flex, .flex.gap-1:not(.volt-card-panel, .flex-col)) > .air-skin-button[data-air-kind='shiny-thick-green']:not(.w-full):not(:disabled, .is-disabled, .pointer-events-none), .volt-guide-tool :is(.inline-flex, .flex.gap-1:not(.volt-card-panel, .flex-col)) > .air-skin-button[data-air-kind='shiny-thick-green']:not(.w-full):not(:disabled, .is-disabled, .pointer-events-none) *,
+.volt-widget-doorbell .air-skin-button[data-air-kind='shiny-thick-green']:not(:disabled, .is-disabled, .pointer-events-none), .volt-widget-doorbell .air-skin-button[data-air-kind='shiny-thick-green']:not(:disabled, .is-disabled, .pointer-events-none) * {
+        color: var(--lg-text) !important;
+    }
+    
+    [data-volt-plugin] .air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']):is(:has(~ .air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green'])), .air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']) ~ *):not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-hc-center .bg-success\/90 .habbo-btn-primary:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-alert-command-list .habbo-btn-primary:not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-guide-tool :is(.inline-flex, .flex.gap-1:not(.volt-card-panel, .flex-col)) > .air-skin-button[data-air-kind='shiny-thick-green']:not(.w-full):not(:disabled, .is-disabled, .pointer-events-none) canvas,
+.volt-widget-doorbell .air-skin-button[data-air-kind='shiny-thick-green']:not(:disabled, .is-disabled, .pointer-events-none) canvas {
+        filter: var(--lg-plain-picture) !important;
+    }
+}

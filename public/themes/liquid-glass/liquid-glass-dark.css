@@ -26,6 +26,19 @@ html[data-volt-color-scheme='dark'] {
     --lg-hairline-strong: rgba(220, 228, 245, 0.26);
     --lg-control-edge: rgba(220, 228, 245, 0.45);
     --lg-field-ring: 0 0 0 2px rgba(99, 197, 233, 0.35);
+    /* On dark glass the main action is a capsule of light porcelain glass with a dark label: the brightest part of the
+       window, lit along its rims, with a soft glow inside its lower edge. */
+    --lg-accent-rims: linear-gradient(180deg, #ffffff, rgba(255, 255, 255, 0) 1.5px), linear-gradient(0deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 1.5px);
+    --lg-accent: var(--lg-accent-rims), radial-gradient(90% 120% at 50% 135%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 70%), linear-gradient(180deg, #f3f5f8, #dfe3ea);
+    --lg-accent-hover: var(--lg-accent-rims), radial-gradient(90% 120% at 50% 135%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%), linear-gradient(180deg, #fbfcfd, #e8ebf0);
+    --lg-accent-pressed: linear-gradient(180deg, rgba(16, 22, 40, 0.14), rgba(16, 22, 40, 0) 3px), linear-gradient(180deg, #d7dbe2, #ced3dc);
+    --lg-accent-depth: 0 0 0 0.5px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.35), 0 3px 8px -3px rgba(0, 0, 0, 0.55);
+    --lg-accent-depth-pressed: 0 0 0 0.5px rgba(0, 0, 0, 0.55), 0 1px 1px rgba(0, 0, 0, 0.3);
+    --lg-accent-label: #16191f;
+    --lg-accent-picture: brightness(0) invert(0.09);
+    --lg-accent-blend: multiply;
+    --lg-accent-blend-picture: invert(1);
+    --lg-plain-picture: brightness(0) invert(0.91);
     --lg-select-edge: rgba(99, 197, 233, 0.6);
     --lg-select-soft: #1d3a4d;
     --lg-select-hover: #283244;
@@ -1277,12 +1290,12 @@ html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .air-qc-touch-
 /* Dark text on the main action                             */
 /* ------------------------------------------------------------------ */
 
-/* Live labels on the tint keep the dark text of the light look. */
+/* Live labels on the light main action are dark. */
 html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] :is(.volt-inventory-touch-button.is-green, .volt-touch-placement__place, .volt-touch-chat-send):not(:disabled) {
     color: #20242d;
 }
 
-/* Help captions are white text on black, laid over the button with screen. On the tinted pills they are drawn as
+/* Help captions are white text on black, laid over the button with screen. On the light main action they are drawn as
    dark text with multiply, as in the light look. */
 @layer volt-theme-force {
     :where(html[data-volt-color-scheme='dark']) .volt-help .help-action:not(.help-action--red, .help-action--thick, .help-action--gray, :disabled) [data-native-text] {

@@ -14,11 +14,25 @@
     --lg-text-soft: #3b4150;
     /* 4.5 to 1 on the window glass over a black room. */
     --lg-text-muted: #4b5160;
-    /* Yellow is only for the one main action of a window. Selections use the soft blue of Volt. */
-    --lg-accent: #ffd45e;
-    --lg-accent-hover: #ffdc7a;
-    --lg-accent-pressed: #f4c443;
-    --lg-accent-edge: rgba(150, 100, 0, 0.22);
+    /* The one main action of a window is a capsule of dark smoked glass with a white label: light catches its top and
+       bottom rims, and a soft glow sits inside its lower edge. It stands out by contrast, not by colour. Selections
+       use the soft blue of Volt. The rims are background layers, so they sit on the outer edge even where a button
+       keeps a see-through border. liquid-glass-accent.css gives every main action the depth and the label values. */
+    --lg-accent-rims: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 1.5px), linear-gradient(0deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 1.5px);
+    --lg-accent: var(--lg-accent-rims), radial-gradient(90% 120% at 50% 135%, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 70%), linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0) 50%), #262a33;
+    --lg-accent-hover: var(--lg-accent-rims), radial-gradient(90% 120% at 50% 135%, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 70%), linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 50%), #30353f;
+    --lg-accent-pressed: linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0) 3px), radial-gradient(90% 120% at 50% 135%, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 70%), #1d2028;
+    --lg-accent-edge: transparent;
+    --lg-accent-depth: 0 0 0 0.5px rgba(16, 22, 40, 0.6), 0 1px 2px rgba(16, 22, 40, 0.2), 0 2px 6px -2px rgba(16, 22, 40, 0.3);
+    --lg-accent-depth-pressed: 0 0 0 0.5px rgba(16, 22, 40, 0.6), 0 1px 1px rgba(16, 22, 40, 0.18);
+    --lg-accent-label: #ffffff;
+    /* Text pictures on the main action: transparent ones are painted in the label colour, whatever colour they have.
+       White text on black is laid over with a blend mode and a last filter step. */
+    --lg-accent-picture: brightness(0) invert(1);
+    --lg-accent-blend: screen;
+    --lg-accent-blend-picture: none;
+    /* The same for a button of a main action kind that a window shows as a plain pill. */
+    --lg-plain-picture: brightness(0) invert(0.13);
     --lg-danger: #dc2626;
     --lg-danger-hover: #ef4444;
     --lg-danger-pressed: #b91c1c;
@@ -549,7 +563,7 @@ html:not([data-volt-touch='on']) .volt-card-shell.habbopages.volt-card-frame-3 >
 }
 
 /* ------------------------------------------------------------------ */
-/* Buttons: white pills, tinted glass for the main action, red for danger    */
+/* Buttons: white pills, a glass capsule for the main action, red for danger */
 /* ------------------------------------------------------------------ */
 
 .air-skin-button::before {
@@ -614,7 +628,8 @@ html:not([data-volt-touch='on']) .volt-card-shell.habbopages.volt-card-frame-3 >
     }
 }
 
-/* The caption of these buttons is a white text raster. On the tint it is drawn dark. The raster is small, so the filter is cheap. */
+/* The caption of these buttons is a white text raster, drawn dark on a light main action fill such as the lime of cyberpunk.
+   liquid-glass-accent.css sets the label colour of liquid glass. The raster is small, so the filter is cheap. */
 .air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']) .air-skin-button__caption {
     filter: brightness(0);
     opacity: 0.82;
@@ -1389,7 +1404,7 @@ input[type='radio']:active {
     filter: invert(1) hue-rotate(180deg);
 }
 
-/* Club gift: glass with dark text. The gift button is the main action, a tinted pill. */
+/* Club gift: glass with dark text. The gift button is the main action. */
 .volt-native-club-gift {
     color: var(--lg-text);
 }
@@ -4066,7 +4081,8 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
     transform: scale(0.94);
 }
 
-/* The buy caption is a white text raster. On the tint, and on the light disabled pill, it is drawn dark; the raster is small. */
+/* The buy caption is a white text raster. On a light main action fill, and on the light disabled pill, it is drawn dark; the
+   raster is small. */
 .volt-catalog-window .volt-catalog-standard-buy-button .volt-catalog-buy-caption canvas {
     filter: var(--lg-text-picture);
 }
@@ -5808,7 +5824,7 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
 }
 
 /* Help captions are white text on black, laid over the button with the blend mode screen.
-   Inverted and laid over with multiply, they are dark text on the tinted and white pills. The rasters are small. */
+   Inverted and laid over with multiply, they are dark text on light main action fills and on white pills. The rasters are small. */
 @layer volt-theme-force {
     .volt-help .help-action:not(.help-action--red) [data-native-text] {
         mix-blend-mode: var(--lg-picture-blend) !important;
@@ -6152,7 +6168,7 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
         color: var(--lg-text-muted) !important;
     }
 
-    /* The Save caption is white text on black, laid over with screen; inverted and laid over with multiply it is dark on the tint. */
+    /* The Save caption is white text on black, laid over with screen; inverted and laid over with multiply it is dark on a light main action fill. */
     .volt-floorplan-window .fp-bc-btn.is-save [data-native-text] {
         mix-blend-mode: var(--lg-picture-blend) !important;
     }
@@ -9429,7 +9445,7 @@ html:not([data-volt-touch='on']) .volt-wired--official .volt-wired__shell-close 
 }
 
 /* The main button of each forum view is the main button. Its white label is drawn on black with screen: inverted and
-   laid over with multiply, it is dark on the tint. */
+   laid over with multiply, it is dark on a light main action fill. */
 @layer volt-theme-force {
     .volt-forum .volt-forum__button.is-blue > .volt-group-native__text {
         mix-blend-mode: var(--lg-picture-blend) !important;
@@ -10351,7 +10367,7 @@ html:not([data-volt-touch='on']) .volt-wired--official .volt-wired__shell-close 
     margin-bottom: 4px;
 }
 
-/* Green buttons are tinted in this theme; only the main button of each step stays tinted. Visit and Invite keep a gap. */
+/* Green buttons are plain in this theme; only the main button of each step stays a main action. Visit and Invite keep a gap. */
 .volt-guide-tool :is(.inline-flex, .flex.gap-1:not(.volt-card-panel, .flex-col)) > .air-skin-button[data-air-kind='shiny-thick-green']:not(.w-full)::before {
     border-color: var(--lg-hairline-strong);
     background: var(--lg-card);
