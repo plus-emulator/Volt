@@ -64,6 +64,11 @@
     --lg-accent-hover: #c8ff6a;
     --lg-accent-pressed: #9fe02b;
     --lg-accent-edge: rgba(183, 255, 62, 0.7);
+    /* A pressed control moves down one pixel and keeps its size. */
+    --lg-press-scale: 1;
+    --lg-press-shift: 0 1px;
+    --lg-press-motion: scale var(--lg-motion) var(--lg-ease);
+    --lg-arrive: none;
     --lg-danger: var(--cp-red);
     --lg-danger-hover: #ff6e7f;
     --lg-danger-pressed: #e63a50;

@@ -26,6 +26,11 @@ html[data-volt-color-scheme='dark'] {
     --lg-hairline-strong: rgba(220, 228, 245, 0.26);
     --lg-control-edge: rgba(220, 228, 245, 0.45);
     --lg-field-ring: 0 0 0 2px rgba(99, 197, 233, 0.35);
+    /* On dark glass the tint of the main action is a little deeper, and its edge catches the light. */
+    --lg-accent: var(--lg-accent-light), #5eadfa;
+    --lg-accent-hover: var(--lg-accent-light), #74baff;
+    --lg-accent-pressed: var(--lg-accent-light), #4a98e6;
+    --lg-accent-edge: rgba(255, 255, 255, 0.34);
     --lg-select-edge: rgba(99, 197, 233, 0.6);
     --lg-select-soft: #1d3a4d;
     --lg-select-hover: #283244;
@@ -561,8 +566,35 @@ html:where([data-volt-color-scheme='dark'])[data-volt-device='phone'] .volt-navi
     background: var(--lg-card-sunken);
 }
 
+:where(html[data-volt-color-scheme='dark']) .volt-forum__shortcuts {
+    background: var(--lg-card);
+}
+
 :where(html[data-volt-color-scheme='dark']) .volt-group-native__field {
     background: var(--lg-card);
+}
+
+/* Group windows draw much text as dark ink on white, laid over with multiply. Here it is light ink on black, laid
+   over with screen. */
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) :is(.volt-group-native, .volt-forum, .volt-group-alert) [style*='mix-blend-mode: multiply'] {
+        mix-blend-mode: screen !important;
+    }
+}
+
+:where(html[data-volt-color-scheme='dark']) :is(.volt-group-native, .volt-forum, .volt-group-alert) [style*='mix-blend-mode: multiply'] canvas {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+/* The label of the main action keeps its dark ink. */
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .volt-group-native__box.is-yellow > .volt-group-native__button:not(:disabled) [style*='mix-blend-mode: multiply'] {
+        mix-blend-mode: multiply !important;
+    }
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-group-native__box.is-yellow > .volt-group-native__button:not(:disabled) [style*='mix-blend-mode: multiply'] canvas {
+    filter: none;
 }
 
 @layer volt-theme-force {
@@ -1247,15 +1279,15 @@ html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .air-qc-touch-
 }
 
 /* ------------------------------------------------------------------ */
-/* Dark text on the yellow main action                                */
+/* Dark text on the main action                             */
 /* ------------------------------------------------------------------ */
 
-/* Live labels on yellow keep the dark text of the light look. */
+/* Live labels on the tint keep the dark text of the light look. */
 html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] :is(.volt-inventory-touch-button.is-green, .volt-touch-placement__place, .volt-touch-chat-send):not(:disabled) {
     color: #20242d;
 }
 
-/* Help captions are white text on black, laid over the button with screen. On the yellow pills they are drawn as
+/* Help captions are white text on black, laid over the button with screen. On the tinted pills they are drawn as
    dark text with multiply, as in the light look. */
 @layer volt-theme-force {
     :where(html[data-volt-color-scheme='dark']) .volt-help .help-action:not(.help-action--red, .help-action--thick, .help-action--gray, :disabled) [data-native-text] {
