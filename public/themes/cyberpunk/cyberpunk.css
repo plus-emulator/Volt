@@ -1312,6 +1312,12 @@ input[type='radio']:checked,
 /* Catalogue page kinds                                                */
 /* ------------------------------------------------------------------ */
 
+/* The text of the group forum page is a picture of dark text on the light page colour. Turned over, the page colour
+   becomes the window fill and the text becomes light with its hue kept. A blend mode cannot do it: the page scrolls. */
+.volt-catalog-guild-forum-text > canvas {
+    filter: invert(1) hue-rotate(180deg) contrast(1.3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t' color-interpolation-filters='sRGB'%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='.973' intercept='.027'/%3E%3CfeFuncG type='linear' slope='.973' intercept='.027'/%3E%3CfeFuncB type='linear' slope='.941' intercept='.059'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3C/svg%3E#t");
+}
+
 /* Club pages: Volt lays a white veil over the page and writes black text. */
 .volt-catalog-window :is(.volt-air-club, .volt-catalog-club-gifts, .volt-bc-layout) {
     color: var(--lg-text);
@@ -1433,6 +1439,25 @@ input[type='radio']:checked,
 
 .volt-catalog-market-tab.is-selected canvas {
     filter: var(--cp-picture-cyan) drop-shadow(0 0 3px rgba(62, 243, 255, 0.45));
+}
+
+/* The sell window: the white frames of the fields and of the price note go, the note gets the panel look. */
+.volt-market-offer-field,
+.volt-market-offer-final {
+    border-image: none;
+    border-color: transparent;
+}
+
+.volt-market-offer-final {
+    background: var(--lg-card-soft);
+    outline: 1px solid var(--lg-hairline);
+    outline-offset: -1px;
+}
+
+@layer volt-theme-force {
+    .volt-market-offer-image > .furni-image {
+        background-color: transparent !important;
+    }
 }
 
 /* ------------------------------------------------------------------ */
@@ -1611,6 +1636,25 @@ input[type='radio']:checked,
     .snowwar-text:is([data-air-name='games.lobby.get.games'], [data-air-name='games.lobby.get.vip']) {
         color: var(--lg-text) !important;
     }
+}
+
+/* The message of the day has the title and the close cross of the other windows. */
+@layer volt-theme-force {
+    .volt-native-motd .friends-dialog-title {
+        color: var(--cp-cyan) !important;
+        font: 700 12px/15px var(--cp-mono) !important;
+        letter-spacing: 0.16em !important;
+        text-transform: uppercase !important;
+        text-shadow: var(--cp-cyan-glow) !important;
+    }
+}
+
+.volt-native-motd .friends-dialog-close {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 1.5l7 7M8.5 1.5l-7 7' stroke='%23ff3ea5' stroke-width='1.6' stroke-linecap='square'/%3E%3C/svg%3E");
+}
+
+.volt-native-motd .friends-dialog-close:is(:hover, :active) {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 1.5l7 7M8.5 1.5l-7 7' stroke='%2307070f' stroke-width='1.6' stroke-linecap='square'/%3E%3C/svg%3E");
 }
 
 /* The small dialogs of the friends list (remove friends, room invite) keep Volt's old blue pixel frame in liquid
@@ -2062,15 +2106,15 @@ html:not([data-volt-touch='on']) .friends-native-dialog:not(.volt-native-motd) .
     filter: none;
 }
 
-/* Help pages are drawn as one picture on white. A hue-kept inverse turns the white into the dark of the window and the
-   black text light; the orange headings and links stay orange. The pictures of a page are separate images and stay. */
+/* Help pages are drawn as one picture on white. One colour map turns the white into the dark of the window, the black
+   text light and the orange headings and links cyan. The pictures of a page are separate images and stay. */
 .habbopages .volt-classic-scroll-area-viewport,
 .habbopages .habbopages__native-container {
     background: #05080f;
 }
 
 .habbopages .habbopages__native-page > canvas {
-    filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='.5173 -1.2874 -.13 0 .92 -.3827 -.3874 -.13 0 .93 -.3827 -1.2874 .77 0 .96 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#t");
+    filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='-.436 -.6449 .1799 0 .92 .5135 -1.2514 -.1606 0 .93 .1728 -.3065 -.7696 0 .9621 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#t");
 }
 
 /* Pictures of a help page are art drawn for a white page (screenshots, dark text on clear ground), so a clear picture
@@ -2563,7 +2607,7 @@ html[data-volt-touch='on'] .volt-friends-touch .vft-button.invite::after {
 /* Labels that Volt lays over with multiply are dark text on white. Inverted and laid over with screen, they are light
    text on the dark fill. */
 @layer volt-theme-force {
-    :is(.volt-forum, .volt-group-native, .volt-group-info, .volt-group-members) [style*='multiply'] {
+    :is(.volt-forum, .volt-group-native, .volt-group-info, .volt-group-members, .volt-group-alert) [style*='multiply'] {
         mix-blend-mode: screen !important;
     }
 
@@ -2573,7 +2617,7 @@ html[data-volt-touch='on'] .volt-friends-touch .vft-button.invite::after {
     }
 }
 
-:is(.volt-forum, .volt-group-native, .volt-group-info, .volt-group-members) [style*='multiply'] canvas {
+:is(.volt-forum, .volt-group-native, .volt-group-info, .volt-group-members, .volt-group-alert) [style*='multiply'] canvas {
     filter: invert(1) hue-rotate(180deg);
 }
 
@@ -2610,6 +2654,40 @@ html[data-volt-touch='on'] .volt-friends-touch .vft-button.invite::after {
 /* The list is a sunken well; threads and posts are cards in it. */
 .volt-forum__list::before {
     background: var(--lg-card-sunken);
+}
+
+/* The remove button of a member is a small close button of the theme, in place of the light Habbo box. */
+.volt-group-members__remove > img {
+    visibility: hidden;
+}
+
+.volt-group-members__remove {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 2l6 6M8 2l-6 6' stroke='%23ff3ea5' stroke-width='1.6' stroke-linecap='square'/%3E%3C/svg%3E") center / 9px 9px no-repeat;
+    box-shadow: inset 0 0 0 1px var(--cp-magenta);
+}
+
+.volt-group-members__remove:hover {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 2l6 6M8 2l-6 6' stroke='%2307070f' stroke-width='1.6' stroke-linecap='square'/%3E%3C/svg%3E") center / 9px 9px no-repeat, var(--cp-magenta);
+}
+
+/* A forum row of a forum list is a dark row like a thread row, not a light blue stripe. */
+.volt-forum__forum {
+    background: var(--lg-card-soft);
+}
+
+.volt-forum__forum:hover {
+    background: var(--lg-select-hover);
+}
+
+@layer volt-theme-force {
+    .volt-forum__forum > :is([style*='238, 254, 255'], [style*='178, 230, 250']) {
+        background: transparent !important;
+    }
+}
+
+.volt-forum__forum > :is(.volt-forum__forum-body, .volt-forum__forum-counts) canvas {
+    mix-blend-mode: screen;
+    filter: grayscale(1) brightness(1.16) invert(1);
 }
 
 .volt-forum__message {
@@ -2656,8 +2734,8 @@ html[data-volt-touch='on'] .volt-friends-touch .vft-button.invite::after {
     background: var(--lg-card);
 }
 
-/* The tabs of the group manager are text tabs like every other tab row: live mono capitals, the chosen one cyan with
-   an underline. */
+/* The tabs of the group manager and the steps of group create are text tabs like every other tab row: live mono
+   capitals, the chosen one cyan with an underline. */
 .volt-group-native__tab,
 .volt-group-native__tab:hover,
 .volt-group-native__tab.is-selected {
@@ -2665,11 +2743,31 @@ html[data-volt-touch='on'] .volt-friends-touch .vft-button.invite::after {
     box-shadow: none;
 }
 
-.volt-group-native__tab.is-selected {
+.volt-group-native__steps {
+    box-shadow: inset 0 -1px 0 var(--lg-hairline);
+}
+
+.volt-group-native__step-tab > img:not(.volt-group-native__credit) {
+    visibility: hidden;
+}
+
+:is(.volt-group-native__tab.is-selected, .volt-group-native__step-tab.is-active) {
     box-shadow: inset 0 -2px 0 var(--cp-cyan);
 }
 
 @layer volt-theme-force {
+    .volt-group-native__step-tab > .volt-group-native__credit {
+        top: 8px !important;
+    }
+
+    .volt-group-native__step-tab > .volt-group-native__text {
+        inset: 0 !important;
+        width: auto !important;
+        height: auto !important;
+        mix-blend-mode: normal !important;
+        text-align: center;
+    }
+
     .volt-group-native__tab > .volt-group-native__text {
         position: static !important;
         width: 100% !important;
@@ -2678,16 +2776,16 @@ html[data-volt-touch='on'] .volt-friends-touch .vft-button.invite::after {
         text-align: center;
     }
 
-    .volt-group-native__tab [data-native-text] {
+    :is(.volt-group-native__tab, .volt-group-native__step-tab) [data-native-text] {
         width: auto !important;
         height: auto !important;
     }
 
-    .volt-group-native__tab [data-native-text] > canvas {
+    :is(.volt-group-native__tab, .volt-group-native__step-tab) [data-native-text] > canvas {
         display: none !important;
     }
 
-    .volt-group-native__tab [data-native-text] > span {
+    :is(.volt-group-native__tab, .volt-group-native__step-tab) [data-native-text] > span {
         position: static !important;
         width: auto !important;
         height: auto !important;
@@ -2703,7 +2801,11 @@ html[data-volt-touch='on'] .volt-friends-touch .vft-button.invite::after {
         color: var(--lg-text) !important;
     }
 
-    .volt-group-native__tab.is-selected [data-native-text] > span {
+    .volt-group-native__step-tab [data-native-text] > span {
+        line-height: 33px !important;
+    }
+
+    :is(.volt-group-native__tab.is-selected, .volt-group-native__step-tab.is-active) [data-native-text] > span {
         color: var(--cp-cyan) !important;
         text-shadow: var(--cp-cyan-glow) !important;
     }
@@ -3948,9 +4050,30 @@ html:not([data-volt-touch='on']) [data-volt-part='window-header'] :is(.air-achie
 /* User profile                                                        */
 /* ------------------------------------------------------------------ */
 
-/* On the yellow tile of the group list the loading picture keeps its black ink, as in the standard look. */
-.volt-extended-profile-groups__select [style*='AAAAoUlEQVR4AZSSCwqEMAxE697'] {
-    filter: none;
+/* The group tiles are tiles of the theme in place of the yellow and grey Habbo tile pictures. */
+.volt-extended-profile-groups__item {
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-extended-profile-groups__item:hover {
+    background: var(--lg-select-hover);
+}
+
+/* The ring is drawn inside: the list cuts what lies outside a tile. */
+.volt-extended-profile-groups__item.is-selected {
+    background: var(--lg-select-soft);
+    box-shadow: inset 0 0 0 1px var(--cp-magenta), inset 0 0 8px rgba(255, 62, 165, 0.35);
+}
+
+.volt-extended-profile__hidden-profile {
+    clip-path: none;
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-extended-profile__hidden-profile p {
+    color: var(--lg-text-muted);
 }
 
 /* ------------------------------------------------------------------ */
@@ -4783,4 +4906,67 @@ html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='sheet'] > :n
 
 .volt-native-link:hover {
     color: #ffffff;
+}
+
+/* ------------------------------------------------------------------ */
+/* Earnings                                                            */
+/* ------------------------------------------------------------------ */
+
+/* The rows are cards and the buttons are buttons of the theme, in place of the white and grey Habbo skin pictures. */
+.volt-vault__label,
+.volt-vault__extended,
+.volt-vault__button {
+    border-image: none;
+    border-color: transparent;
+}
+
+/* The edge is an outline, because the transparent skin border keeps the text at its place. */
+.volt-vault__label,
+.volt-vault__extended {
+    outline: 1px solid var(--lg-hairline);
+    outline-offset: -1px;
+}
+
+.volt-vault__label {
+    background: var(--lg-card);
+}
+
+.volt-vault__extended {
+    background: var(--lg-card-soft);
+}
+
+.volt-vault__button {
+    border-width: 0;
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.volt-vault__button:hover:not(:disabled) {
+    box-shadow: inset 0 0 0 1px var(--cp-cyan), 0 0 8px rgba(62, 243, 255, 0.3);
+}
+
+.volt-vault__button:active:not(:disabled) {
+    background: var(--lg-card-sunken);
+}
+
+.volt-vault__button:disabled {
+    background: var(--lg-card-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-vault__button.is-claim-all:not(:disabled) {
+    background: var(--cp-lime);
+    box-shadow: 0 0 10px rgba(183, 255, 62, 0.35);
+}
+
+.volt-vault__button-label {
+    mix-blend-mode: normal;
+}
+
+.volt-vault__button:disabled .volt-vault__button-label canvas {
+    filter: var(--cp-picture-muted);
+}
+
+.volt-vault__button.is-claim-all:not(:disabled) .volt-vault__button-label canvas {
+    filter: var(--cp-picture-dark);
 }
