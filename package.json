@@ -23,6 +23,7 @@
         "format": "biome format --write ./src",
         "eslint": "eslint ./src",
         "lint:hooks": "eslint --config eslint.hooks.config.mjs ./src",
+        "themes:derive": "python3 -I scripts/themes/derive-cyberpunk.py public/themes/liquid-glass/liquid-glass.css public/themes/cyberpunk/cyberpunk-derived.css && python3 -I scripts/themes/derive-liquid-glass-dark.py public/themes/liquid-glass/liquid-glass.css public/themes/liquid-glass/liquid-glass-dark-icons.css",
         "typecheck": "tsgo --noEmit",
         "test": "vitest run",
         "test:watch": "vitest"

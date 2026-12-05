@@ -23,6 +23,7 @@ yarn start
 | `yarn test` / `yarn test:watch` | Vitest |
 | `yarn verify:jsonc` | Check JSONC files |
 | `yarn check:protocol` | Check packet ids |
+| `yarn themes:derive` | Write the made CSS files of the Volt themes again |
 
 `yarn typecheck` needs the renderer linked at `node_modules/@volt/renderer`:
 
@@ -31,6 +32,15 @@ mkdir -p node_modules/@volt && ln -sfn "$(realpath ../Volt-Renderer)" node_modul
 ```
 
 CI runs the type check, the hooks lint and the tests on every push and pull request.
+
+### Made theme files
+
+Two CSS files of the Volt themes are made by a script from `public/themes/liquid-glass/liquid-glass.css`. Do not edit them by hand:
+
+- `public/themes/cyberpunk/cyberpunk-derived.css` (script `scripts/themes/derive-cyberpunk.py`)
+- `public/themes/liquid-glass/liquid-glass-dark-icons.css` (script `scripts/themes/derive-liquid-glass-dark.py`)
+
+After a change to `liquid-glass.css`, run `yarn themes:derive` and commit the changed files with it. It needs Python 3.
 
 ## Pull requests
 
