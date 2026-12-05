@@ -514,13 +514,13 @@ input[type='radio']:checked,
 /* ------------------------------------------------------------------ */
 
 @layer volt-theme-force {
-    :is([data-volt-part='window-close'], .native0-close, .native3-close, .volt-furni-infostand__close, .volt-infostand__close, .volt-camera-capture__close, .volt-wired__shell-close, .volt-dimmer__close, .volt-photo-viewer__close, .hfl-close, .friends-dialog-close) {
+    :is([data-volt-part='window-close'], [data-volt-part='close'], .native3-close, .volt-wired__shell-close, .volt-dimmer__close, .volt-photo-viewer__close, .hfl-close, .friends-dialog-close) {
         border-radius: 0 !important;
         box-shadow: inset 0 0 0 1px var(--cp-magenta), 0 0 6px rgba(255, 62, 165, 0.35) !important;
     }
 }
 
-:is([data-volt-part='window-close'], .native0-close, .native3-close, .volt-furni-infostand__close, .volt-infostand__close, .volt-camera-capture__close, .volt-wired__shell-close, .volt-dimmer__close, .volt-photo-viewer__close, .hfl-close, .friends-dialog-close):is(:hover, :active) {
+:is([data-volt-part='window-close'], [data-volt-part='close'], .native3-close, .volt-wired__shell-close, .volt-dimmer__close, .volt-photo-viewer__close, .hfl-close, .friends-dialog-close):is(:hover, :active) {
     --lg-close-mark: var(--cp-void);
 }
 

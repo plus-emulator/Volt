@@ -276,12 +276,15 @@
         box-shadow: inset 0 0 0 1px rgba(120, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
     }
 
-    [data-volt-part='window-close']:hover {
+    :is([data-volt-part='window-close'], [data-volt-part='close']):hover {
         background: var(--lg-close-hover) !important;
     }
 
-    [data-volt-part='window-close']:active {
+    :is([data-volt-part='window-close'], [data-volt-part='close']):active {
         background: var(--lg-close-pressed) !important;
+    }
+
+    [data-volt-part='window-close']:active {
         scale: 0.9 !important;
     }
 
@@ -327,6 +330,29 @@
 }
 
 [data-volt-part='window-close']::after {
+    transform: rotate(-45deg);
+}
+
+/* The close button of a panel or a tool window: a red circle with a white cross. */
+[data-volt-part='close'] {
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-close);
+}
+
+[data-volt-part='close']::before,
+[data-volt-part='close']::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 10px;
+    height: 2px;
+    margin: auto;
+    border-radius: calc(2px * var(--lg-round));
+    background: var(--lg-close-mark);
+    transform: rotate(45deg);
+}
+
+[data-volt-part='close']::after {
     transform: rotate(-45deg);
 }
 
@@ -4824,14 +4850,6 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
         border-radius: var(--lg-radius-frame) !important;
     }
 
-    .native0-close:hover {
-        background: var(--lg-close-hover) !important;
-    }
-
-    .native0-close:active {
-        background: var(--lg-close-pressed) !important;
-    }
-
     /* The title and the close button have the size and the place they have in the other windows. */
     .native0-close {
         top: -1px !important;
@@ -4958,26 +4976,9 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
     text-shadow: none;
 }
 
-.native0-close {
-    border-radius: var(--lg-radius-full);
-    background: var(--lg-close);
-}
-
 .native0-close::before,
 .native0-close::after {
-    content: '';
-    position: absolute;
-    inset: 0;
     width: 8px;
-    height: 2px;
-    margin: auto;
-    border-radius: calc(2px * var(--lg-round));
-    background: var(--lg-close-mark);
-    transform: rotate(45deg);
-}
-
-.native0-close::after {
-    transform: rotate(-45deg);
 }
 
 /* The pill is 1 px shorter at the top and the bottom than its box, so stacked buttons keep a gap. */
@@ -6396,16 +6397,6 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
 /* ------------------------------------------------------------------ */
 
 @layer volt-theme-force {
-    .volt-infostand .volt-infostand__close:hover,
-    .volt-furni-infostand__close:hover {
-        background: var(--lg-close-hover) !important;
-    }
-
-    .volt-infostand .volt-infostand__close:active,
-    .volt-furni-infostand__close:active {
-        background: var(--lg-close-pressed) !important;
-    }
-
     .volt-furni-infostand__shop:hover {
         background: var(--lg-select-hover) border-box !important;
     }
@@ -6485,8 +6476,6 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
     right: 10px;
     width: 20px;
     height: 20px;
-    border-radius: var(--lg-radius-full);
-    background: var(--lg-close);
     transition: var(--lg-press-motion);
 }
 
@@ -6505,26 +6494,6 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
    The margin joins the 3 px margin of the line. */
 .volt-infostand .volt-infostand__header {
     margin-bottom: 7px;
-}
-
-.volt-infostand .volt-infostand__close::before,
-.volt-infostand .volt-infostand__close::after,
-.volt-furni-infostand__close::before,
-.volt-furni-infostand__close::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    width: 10px;
-    height: 2px;
-    margin: auto;
-    border-radius: calc(2px * var(--lg-round));
-    background: var(--lg-close-mark);
-    transform: rotate(45deg);
-}
-
-.volt-infostand .volt-infostand__close::after,
-.volt-furni-infostand__close::after {
-    transform: rotate(-45deg);
 }
 
 /* The pixel label sits 1 px lower, in the middle of the pill. */
@@ -7772,14 +7741,6 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 /* ------------------------------------------------------------------ */
 
 @layer volt-theme-force {
-    .volt-camera-capture__close:hover {
-        background: var(--lg-close-hover) !important;
-    }
-
-    .volt-camera-capture__close:active {
-        background: var(--lg-close-pressed) !important;
-    }
-
     .volt-camera-capture__help:hover {
         background-color: var(--lg-select-hover) !important;
     }
@@ -7829,25 +7790,6 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 .volt-camera-capture__close {
     width: 20px;
     height: 20px;
-    border-radius: var(--lg-radius-full);
-    background: var(--lg-close);
-}
-
-.volt-camera-capture__close::before,
-.volt-camera-capture__close::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    width: 10px;
-    height: 2px;
-    margin: auto;
-    border-radius: calc(2px * var(--lg-round));
-    background: var(--lg-close-mark);
-    transform: rotate(45deg);
-}
-
-.volt-camera-capture__close::after {
-    transform: rotate(-45deg);
 }
 
 .volt-camera-capture__help {
