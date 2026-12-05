@@ -6,7 +6,7 @@ The SDK has the same lists as files: `volt-plugin-sdk/contract/values.json`, `im
 
 - **Values** are CSS variables on the page root. A theme sets them in `values`. Each one has a text that says where it shows. Some values are read only by a few windows, so a change shows only there. A theme can also set the values that plugins declare, such as `--battlepass-gold`.
 - **Images** replace pictures of Volt in `images`. Each image is also a CSS variable on the page root, such as `--volt-image-window-frame`.
-- **Part names** are the values of `data-volt-part` on the building blocks of Volt. Theme CSS selects them.
+- **Part names** are the values of `data-volt-part` on the building blocks of Volt. Theme CSS selects them. `window-close` is the close button in the header of a window frame. `close` is the close button of a panel or tool without a window frame, such as the info panel in a room or the camera.
 - **Window names** are the values of `data-volt-window` on each window. Theme CSS selects one window with them, for example `[data-volt-window="navigator"] [data-volt-part="window-header"]`.
 - **Parts** are the ids that theme code can replace with `theme.parts.replace`. [Quick reference](quick-reference.md#parts-a-theme-replaces-most) says what the main parts hold.
 - **Named places** are places that a part holds for another part. A theme part marks them with `Place`.
@@ -238,11 +238,11 @@ A sliced image takes border sizes: top, right, bottom, left. An image with "more
 | `window.frame.base` | 33 10 10 10 | more places |
 | `window.header` | 0 0 0 0 | more places |
 
-### Part names (19)
+### Part names (20)
 
 Values of `data-volt-part`. Select these in theme CSS.
 
-`button`, `chat-field`, `friend-bar`, `menu`, `menu-item`, `notification`, `part-failed`, `purse`, `room-tools`, `tab`, `theme-picker`, `toolbar`, `toolbar-item`, `window`, `window-close`, `window-content`, `window-header`, `window-tabs`, `window-title`
+`button`, `chat-field`, `close`, `friend-bar`, `menu`, `menu-item`, `notification`, `part-failed`, `purse`, `room-tools`, `tab`, `theme-picker`, `toolbar`, `toolbar-item`, `window`, `window-close`, `window-content`, `window-header`, `window-tabs`, `window-title`
 
 ### Window names (130)
 

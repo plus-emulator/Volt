@@ -212,7 +212,7 @@ export const InfoStandWidgetPetView: FC<InfoStandWidgetPetViewProps> = ({ avatar
         return (
             <Column alignItems="end" className="volt-pet-infostand-stack">
                 <div className="volt-infostand volt-pet-infostand">
-                    <button type="button" className="volt-infostand__close" aria-label={LocalizeText('generic.close')} title={LocalizeText('generic.close')} onClick={onClose} />
+                    <button type="button" className="volt-infostand__close" data-volt-part="close" aria-label={LocalizeText('generic.close')} title={LocalizeText('generic.close')} onClick={onClose} />
                     <InfoStandCenteredText className="volt-pet-infostand__name" width={173}>
                         {avatarInfo.name}
                     </InfoStandCenteredText>
@@ -277,7 +277,7 @@ export const InfoStandWidgetPetView: FC<InfoStandWidgetPetViewProps> = ({ avatar
     return (
         <Column alignItems="end" className="volt-pet-infostand-stack">
             <div className="volt-infostand volt-pet-infostand volt-pet-infostand--plant">
-                <button type="button" className="volt-infostand__close" aria-label={LocalizeText('generic.close')} title={LocalizeText('generic.close')} onClick={onClose} />
+                <button type="button" className="volt-infostand__close" data-volt-part="close" aria-label={LocalizeText('generic.close')} title={LocalizeText('generic.close')} onClick={onClose} />
                 <InfoStandCenteredText className="volt-pet-infostand__name" width={173}>
                     {avatarInfo.name}
                 </InfoStandCenteredText>

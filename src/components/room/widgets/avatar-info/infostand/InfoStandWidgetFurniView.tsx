@@ -1126,7 +1126,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                     (avatarInfo.isBuildersClub ? ' volt-furni-infostand--builders-club' : '')
                 }
             >
-                <button type="button" className="volt-furni-infostand__close" aria-label={localizeWithFallback('generic.close', 'Close')} onClick={onClose} />
+                <button type="button" className="volt-furni-infostand__close" data-volt-part="close" aria-label={localizeWithFallback('generic.close', 'Close')} onClick={onClose} />
                 <div className="volt-furni-infostand__list">
                     <div className="volt-furni-infostand__name">{avatarInfo.name}</div>
                     <div className="volt-furni-infostand__rule" />

@@ -216,7 +216,7 @@ export const InfoStandWidgetUserView: FC<InfoStandWidgetUserViewProps> = (props)
     return (
         <>
             <div className="volt-infostand pointer-events-auto z-30">
-                <button type="button" className="volt-infostand__close" aria-label="Close" onClick={onClose} />
+                <button type="button" className="volt-infostand__close" data-volt-part="close" aria-label="Close" onClick={onClose} />
                 <div className="volt-infostand__header">
                     <button
                         type="button"

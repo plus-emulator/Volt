@@ -367,6 +367,7 @@ export const Native0Frame: FC<Native0FrameProps> = ({ width, height, caption, on
                 <div
                     aria-label="Close"
                     className="native0-close"
+                    data-volt-part="close"
                     role="button"
                     style={rect(headerWidth - 15, 0, 15, 15)}
                     onClick={onClose}

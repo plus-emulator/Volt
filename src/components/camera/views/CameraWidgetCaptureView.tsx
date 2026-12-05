@@ -279,7 +279,7 @@ export const CameraWidgetCaptureView: FC<CameraWidgetCaptureViewProps> = (props)
                         />
                     </div>
                     <button type="button" className="volt-camera-capture__help" aria-label={LocalizeText('generic.help')} onClick={() => CreateLinkEvent('habbopages/camera')} />
-                    <button type="button" className="volt-camera-capture__close" aria-label={LocalizeText('generic.close')} onClick={onClose} />
+                    <button type="button" className="volt-camera-capture__close" data-volt-part="close" aria-label={LocalizeText('generic.close')} onClick={onClose} />
                     <div className="volt-camera-viewfinder">
                         {!selectedPicture && (
                             <>

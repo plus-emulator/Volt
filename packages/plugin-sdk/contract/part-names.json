@@ -4,6 +4,7 @@
     "names": [
         "button",
         "chat-field",
+        "close",
         "friend-bar",
         "menu",
         "menu-item",

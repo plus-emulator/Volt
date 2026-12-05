@@ -16,6 +16,7 @@ export const InfoStandHeaderView: FC<InfoStandHeaderViewProps> = ({ name, onClos
         <button
             type="button"
             className="volt-infostand__close"
+            data-volt-part="close"
             aria-label={LocalizeText('generic.close')}
             title={LocalizeText('generic.close')}
             onClick={onClose}
