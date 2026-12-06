@@ -1119,6 +1119,10 @@
     image-rendering: var(--volt-pixel-art, pixelated);
 }
 
+.air-avatar-menu-buttons > .air-avatar-menu-form {
+    padding: 0 3px 3px;
+}
+
 .air-avatar-menu-buttons > .volt-context-menu-item + .volt-context-menu-item {
     border-top: 0;
 }

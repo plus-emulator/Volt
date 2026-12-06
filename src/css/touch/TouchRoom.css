@@ -425,6 +425,10 @@ html[data-volt-touch='on'] .volt-context-menu:is(.volt-avatar-action-menu--class
         gap: 2px;
     }
 
+    .air-avatar-menu-buttons > .air-avatar-menu-form {
+        padding-right: 5px;
+    }
+
     .air-avatar-menu-buttons > .volt-context-menu-item {
         width: 168px;
         min-width: 168px;

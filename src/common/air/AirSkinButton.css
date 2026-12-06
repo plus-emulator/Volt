@@ -16,6 +16,11 @@
     isolation: isolate;
 }
 
+/* Full-width buttons side by side share their row. */
+.flex:not(.flex-col) > .air-skin-button.w-full {
+    flex: 1 1 0;
+}
+
 .air-skin-button::before {
     position: absolute;
     inset: 0;
