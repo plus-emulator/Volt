@@ -385,10 +385,26 @@ const watchAvatars = (name: 'avatar.joined' | 'avatar.left') => {
         for (const [key, avatar] of to) if (!from.has(key)) emitPluginEvent(name, avatar);
     };
 
-    const stopList = listen(VoltEventType.ROOM_USER_LIST_UPDATED, check);
-    const stopSession = listen(VoltEventType.ROOM_SESSION_UPDATED, check);
+    let isWaiting = false;
+    let isStopped = false;
+
+    // An update of an avatar takes it from the list and puts it back in one step, so the list is read after the step ends.
+    const checkLater = () => {
+        if (isWaiting) return;
+
+        isWaiting = true;
+        queueMicrotask(() => {
+            isWaiting = false;
+
+            if (!isStopped) check();
+        });
+    };
+
+    const stopList = listen(VoltEventType.ROOM_USER_LIST_UPDATED, checkLater);
+    const stopSession = listen(VoltEventType.ROOM_SESSION_UPDATED, checkLater);
 
     return () => {
+        isStopped = true;
         stopList();
         stopSession();
     };

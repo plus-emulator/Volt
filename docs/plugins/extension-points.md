@@ -190,7 +190,7 @@ Since API 1.4, `volt.roomTools.highlightFurni(ids)` gives floor furni in the roo
 
 Since API 1.4, `volt.roomTools.onAreaSelect(handler)` lets the player hold Shift and drag over the room floor to mark an area of tiles, as with the area of a Wired box. Furni are see-through while Shift is down. The handler gets `{ x, y, width, length }` when the mouse button goes up. Remove the handle when the tool closes.
 
-Since API 1.5, `volt.roomTools.onTileSelect(handler)` gives the handler the tile `{ x, y }` of each click on the room floor while the handle lives. The own avatar does not walk there. A click on a furni or an avatar works as usual. When two handles wait for a tile, only the newest gets it. Remove the handle when the tool closes, so the player can walk again. This room tool turns the pick on and off:
+Since API 1.5, `volt.roomTools.onTileSelect(handler)` gives the handler the tile `{ x, y }` of each click on the room floor while the handle lives. The own avatar does not walk there. A click on a furni or an avatar works as usual. When two handles wait for a tile, only the newest gets it. The handler gets no tile while the player moves furni, watches a room as a spectator or plays in a game room. A click on a furni that the player can walk on, such as a rug, still makes the avatar walk. Remove the handle when the tool closes, so the player can walk again. This room tool turns the pick on and off:
 
 <!-- sample: docs/plugins/samples/tour/src/index.tsx#room-tools-tile -->
 ```tsx
@@ -270,7 +270,7 @@ volt.screen.add({
 });
 ```
 
-A part in the place `avatar` is drawn once above each player, pet and bot in the room, and follows its avatar when it walks, sits or the camera moves. It gets `target`, the avatar: `kind`, `id`, `name`, `roomIndex` and `isOwn`. Return `null` for an avatar that needs no part. The parts of all plugins stand in a column above the head, a lower `order` higher up. The part takes no clicks, so a click on the avatar still opens its menu. Keep it small: a room can have many avatars. A name tag for each player:
+A part in the place `avatar` is drawn once above each player, pet and bot in the room, and follows its avatar when it walks, sits or the camera moves. It gets `target`, the avatar: `kind`, `id`, `name`, `roomIndex` and `isOwn`. Return `null` for an avatar that needs no part. The parts of all plugins stand in a column above the head, a lower `order` higher up. The place takes no clicks, so a click on the avatar still opens its menu. Do not set `pointer-events` on the part, or it can block that click. Keep it small: a room can have many avatars. An error while the part draws for one avatar removes the part for all avatars and counts once. A theme that replaces `core.room` has no avatar parts. A name tag for each player:
 
 <!-- sample: docs/plugins/samples/tour/src/index.tsx#screen-avatar -->
 ```tsx

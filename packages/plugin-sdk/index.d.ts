@@ -366,6 +366,7 @@ export interface PluginRoomTools {
     /**
      * Since API 1.5. While the handle lives, a click on the room floor gives the handler its tile, and the own avatar
      * does not walk there. A click on a furni or an avatar works as usual. When two handles wait, the newest gets the tile.
+     * No tile comes while the player moves furni, watches as a spectator or plays in a game room.
      */
     onTileSelect(handler: (tile: RoomTile) => void): PluginHandle;
 }

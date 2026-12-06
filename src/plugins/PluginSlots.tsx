@@ -2,7 +2,7 @@ import { ComponentType, CSSProperties, FC, HTMLAttributes, MouseEvent as ReactMo
 import { createPortal } from 'react-dom';
 import { ErrorBoundary } from 'react-error-boundary';
 import { RoomObjectCategory, RoomObjectType } from '@volt/renderer';
-import type { ChatNameTarget, MenuName, MenuTargets, PluginHookValues, ScreenPlace, ScreenPlaceProps } from '../../packages/plugin-sdk';
+import type { ChatNameTarget, MenuName, MenuTargets, PluginHookValues, RoomAvatar, ScreenPlace, ScreenPlaceProps } from '../../packages/plugin-sdk';
 import { AddAnimationTickerCallback, GetRoomObjectBounds, GetRoomSession, type IChatEntry } from '../api';
 import { ContextMenuHeaderView } from '../components/room/widgets/context-menu/ContextMenuHeaderView';
 import { ContextMenuListItemView } from '../components/room/widgets/context-menu/ContextMenuListItemView';
@@ -13,14 +13,15 @@ import { PluginPanel, PluginSettingsTab, setSettingsTabOpen, sortByOrder, usePlu
 import { reportPluginError } from './pluginRuntime';
 import { PluginScopeContext, publicParts } from './publicParts';
 
-/** Draws one part of a plugin. An error removes only this part and counts for the plugin. */
-const PluginPanelView: FC<{ panel: PluginPanel; kind: string; props?: object; close?: () => void; frame?: (content: ReactNode) => ReactNode }> = ({
-    panel,
-    kind,
-    props,
-    close,
-    frame = (content) => content
-}) => {
+/** Draws one part of a plugin. An error removes only this part and counts for the plugin, unless `onError` takes it. */
+const PluginPanelView: FC<{
+    panel: PluginPanel;
+    kind: string;
+    props?: object;
+    close?: () => void;
+    frame?: (content: ReactNode) => ReactNode;
+    onError?: (error: unknown) => void;
+}> = ({ panel, kind, props, close, frame = (content) => content, onError }) => {
     const { id, plugin } = panel;
     const Component = panel.component as ComponentType<object>;
     const scope = useMemo(() => ({ plugin, windowId: id, close: close ?? (() => {}) }), [plugin, id, close]);
@@ -30,7 +31,8 @@ const PluginPanelView: FC<{ panel: PluginPanel; kind: string; props?: object; cl
             <ErrorBoundary
                 fallback={null}
                 onError={(error) => {
-                    if (scope.plugin) reportPluginError(scope.plugin, `the ${kind} ${id}`, error);
+                    if (onError) onError(error);
+                    else if (scope.plugin) reportPluginError(scope.plugin, `the ${kind} ${id}`, error);
                     // A part that can close closes, so the player can open it again and get a new try.
                     close?.();
                 }}
@@ -76,50 +78,106 @@ export const PluginScreenPartsView = <P extends ScreenPlace>({ place, ...props }
 /** The room box of an avatar has room for a hat above the head, so a part stands this much into it, as the menu of an avatar does. */
 const TALL_AVATAR_OFFSET = 15;
 
-/** The parts above each avatar. One ticker moves them all and writes the place to the page, so a step of an avatar draws no React part again. */
-const AvatarPartsLayer: FC<{ parts: PluginPanel[] }> = ({ parts }) => {
+const avatarKey = (avatar: RoomAvatar) => `${avatar.kind}:${avatar.id}:${avatar.roomIndex}`;
+
+const partKey = (part: PluginPanel) => `${part.id}:${part.plugin.run}`;
+
+/** Keeps the target of an avatar whose fields did not change, so its parts do not draw again. */
+const useAvatarTargets = () => {
     const users = useRoomUserListSnapshot();
-    const avatars = useMemo(() => users.map(describeAvatar).filter(Boolean), [users]);
-    const elements = useRef(new Map<number, HTMLDivElement>());
+    const last = useRef(new Map<string, RoomAvatar>());
+
+    return useMemo(() => {
+        const next = new Map<string, RoomAvatar>();
+
+        for (const user of users) {
+            const fresh = describeAvatar(user);
+
+            if (!fresh) continue;
+
+            const key = avatarKey(fresh);
+            const old = last.current.get(key);
+            const isSame = old && old.name === fresh.name && old.isOwn === fresh.isOwn;
+
+            next.set(key, isSame ? old : fresh);
+        }
+
+        last.current = next;
+
+        return [...next.values()];
+    }, [users]);
+};
+
+/**
+ * The parts above each avatar. One ticker moves them all and writes the place to the page, so a step of an avatar draws
+ * no React part again. A part that fails for one avatar goes away for all avatars and counts once for its plugin.
+ */
+const AvatarPartsLayer: FC<{ parts: PluginPanel[] }> = ({ parts }) => {
+    const avatars = useAvatarTargets();
+    const elements = useRef(new Map<number, { element: HTMLDivElement; transform: string; isVisible: boolean }>());
+    const reported = useRef(new Set<string>());
+    const [failed, setFailed] = useState<ReadonlySet<string>>(() => new Set());
+    const shown = useMemo(() => parts.filter((part) => !failed.has(partKey(part))), [parts, failed]);
+
+    const fail = useCallback((part: PluginPanel, error: unknown) => {
+        const key = partKey(part);
+
+        if (reported.current.has(key)) return;
+
+        reported.current.add(key);
+        reportPluginError(part.plugin, `the screen part ${part.id}`, error);
+        setFailed((old) => new Set(old).add(key));
+    }, []);
 
     useEffect(
         () =>
             AddAnimationTickerCallback(() => {
                 const roomId = GetRoomSession()?.roomId;
 
-                for (const [roomIndex, element] of elements.current) {
+                for (const [roomIndex, place] of elements.current) {
                     const bounds = roomId === undefined ? null : GetRoomObjectBounds(roomId, roomIndex, RoomObjectCategory.UNIT);
 
-                    element.style.visibility = bounds ? 'visible' : 'hidden';
+                    if (!!bounds !== place.isVisible) {
+                        place.isVisible = !!bounds;
+                        place.element.style.visibility = bounds ? 'visible' : 'hidden';
+                    }
 
                     if (!bounds) continue;
 
                     const top = bounds.y + (bounds.height > 50 ? TALL_AVATAR_OFFSET : 0);
+                    const transform = `translate(${Math.round(bounds.x + bounds.width / 2)}px, ${top}px) translate(-50%, -100%)`;
 
-                    element.style.transform = `translate(${Math.round(bounds.x + bounds.width / 2)}px, ${top}px) translate(-50%, -100%)`;
+                    if (transform === place.transform) continue;
+
+                    place.transform = transform;
+                    place.element.style.transform = transform;
                 }
             }),
         []
     );
 
+    if (!shown.length) return null;
+
     return (
         <div data-volt-plugin-place="avatar" style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
             {avatars.map((avatar) => (
                 <div
-                    key={`${avatar.kind}:${avatar.id}:${avatar.roomIndex}`}
+                    key={avatarKey(avatar)}
                     data-volt-avatar={avatar.roomIndex}
                     style={PLACE_STYLES.avatar}
                     ref={(element) => {
-                        elements.current.set(avatar.roomIndex, element);
+                        const place = { element, transform: '', isVisible: false };
+
+                        elements.current.set(avatar.roomIndex, place);
 
                         return () => {
-                            if (elements.current.get(avatar.roomIndex) === element) elements.current.delete(avatar.roomIndex);
+                            if (elements.current.get(avatar.roomIndex) === place) elements.current.delete(avatar.roomIndex);
                         };
                     }}
                 >
-                    {parts.map((part) => (
-                        <div key={`${part.id}:${part.plugin.run}`} data-volt-plugin={part.pluginId}>
-                            <PluginPanelView panel={part} kind="screen part" props={{ target: avatar }} />
+                    {shown.map((part) => (
+                        <div key={partKey(part)} data-volt-plugin={part.pluginId}>
+                            <PluginPanelView panel={part} kind="screen part" props={{ target: avatar }} onError={(error) => fail(part, error)} />
                         </div>
                     ))}
                 </div>
