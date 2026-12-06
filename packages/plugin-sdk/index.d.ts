@@ -362,6 +362,44 @@ export interface PluginRoomTools {
 export interface PluginChat {
     /** `args` are the words after the command. The text does not go to the room. */
     registerCommand(command: string, handler: (args: string[], text: string) => void): PluginHandle;
+    /** Since API 1.4. */
+    readonly field: PluginChatField;
+}
+
+/** The text and the focus of the chat field of the room. */
+export interface ChatFieldState {
+    /** The text in the field. Empty when there is no chat field, for example on the hotel view or while the flood block runs. */
+    text: string;
+    /** True while the field has the keyboard focus. */
+    focused: boolean;
+}
+
+/** A key pressed in the chat field. Only these keys reach a plugin, never while an input method composes, and never with Ctrl, Alt or Meta held. */
+export interface ChatFieldKey {
+    key: 'ArrowUp' | 'ArrowDown' | 'Tab' | 'Enter' | 'Escape';
+    shiftKey: boolean;
+    /** The text in the field when the key was pressed. */
+    text: string;
+}
+
+/** The list that a plugin draws for the chat field, for the WAI-ARIA combobox state of the field. */
+export interface ChatFieldPopup {
+    /** The id of the element with `role="listbox"`. */
+    listId: string;
+    /** The id of the highlighted option, or an empty text. */
+    activeId: string;
+}
+
+/** Since API 1.4. */
+export interface PluginChatField {
+    /** A React hook: the state of the chat field, drawn again when it changes. */
+    use(): ChatFieldState;
+    /** Puts the text in the chat field with the caret at the end, as if the player typed it. Does nothing when there is no chat field. */
+    setText(text: string): void;
+    /** Runs before Volt uses a key in the chat field. Return true when the plugin used the key: Volt and the browser then do nothing with it. A handler that throws counts as false. */
+    onKey(handler: (key: ChatFieldKey) => boolean | void): PluginHandle;
+    /** Marks the chat field as a combobox with an open list: `aria-expanded="true"`, `aria-controls` and `aria-activedescendant`. `null` marks the list as closed. Volt takes the mark away when the plugin stops. */
+    setPopup(popup: ChatFieldPopup | null): void;
 }
 
 export interface SettingsTab {

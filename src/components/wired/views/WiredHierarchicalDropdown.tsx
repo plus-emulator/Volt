@@ -183,7 +183,7 @@ export const WiredHierarchicalDropdown: FC<WiredHierarchicalDropdownProps> = ({ 
         };
         const onKeyDown = (event: KeyboardEvent) =>
         {
-            if (event.key !== 'Escape') return;
+            if (event.key !== 'Escape' || event.defaultPrevented) return;
 
             event.stopPropagation();
             close();

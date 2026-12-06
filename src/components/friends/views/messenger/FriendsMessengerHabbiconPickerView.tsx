@@ -55,7 +55,7 @@ export const FriendsMessengerHabbiconPickerView: FC<{
             if (!pickerRef.current?.contains(event.target as Node)) onClose();
         };
         const closeOnEscape = (event: KeyboardEvent) => {
-            if (event.key !== 'Escape') return;
+            if (event.key !== 'Escape' || event.defaultPrevented) return;
 
             if (search) {
                 setSearch('');

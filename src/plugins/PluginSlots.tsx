@@ -296,7 +296,7 @@ export const PluginMenuPopoverView = <M extends MenuName>({ menu, at, title, onC
         const outside = (event: PointerEvent) => {
             if (!elementRef.current?.contains(event.target as Node)) onClose();
         };
-        const key = (event: KeyboardEvent) => event.key === 'Escape' && onClose();
+        const key = (event: KeyboardEvent) => event.key === 'Escape' && !event.defaultPrevented && onClose();
 
         window.addEventListener('pointerdown', outside, true);
         window.addEventListener('keydown', key);

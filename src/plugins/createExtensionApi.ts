@@ -2,9 +2,11 @@ import { GetConfiguration, GetLocalizationManager, GetRoomEngine, GetSessionData
 import { ComponentType, useCallback, useMemo, useSyncExternalStore } from 'react';
 import { useStore } from 'zustand';
 import type {
+    ChatFieldPopup,
     MenuEntry,
     MenuName,
     PluginChat,
+    PluginChatField,
     PluginEvents,
     PluginGameData,
     PluginHandle,
@@ -23,6 +25,7 @@ import type {
 import { LocalizeBadgeName, localizeWithFallback, PlaySound } from '../api';
 import { LocalizeBadgeDescription } from '../api/utils/LocalizeBadgeDescription';
 import { folderFileUrl, isComponent, versionedUrl } from './loading';
+import { addChatFieldKeyHandler, setChatFieldPopup, setChatFieldText, useChatFieldState } from './chatField';
 import { addChatCommand, COMMAND_RULE, escapeHtml, installLinkHooks, isOwnCommand } from './pluginExtensions';
 import { addEventListener, addHook, isEventName } from './pluginHooks';
 import { addRecord, removeRecord, usePluginParts } from './pluginParts';
@@ -233,7 +236,60 @@ export const createExtensionApi = ({ plugin, record, ownId, text, storage }: Plu
         }
     };
 
+    let isPopupRecorded = false;
+
+    const field: PluginChatField = {
+        use: useChatFieldState,
+        setText: (text) => {
+            checkText(text, 'chat.field.setText()');
+
+            if (!plugin.stopped) setChatFieldText(text);
+        },
+        onKey: (handler) => {
+            checkFunction(handler, 'chat.field.onKey()');
+
+            if (plugin.stopped) return INERT_HANDLE;
+
+            return {
+                remove: record(
+                    addChatFieldKeyHandler((key) => {
+                        if (plugin.stopped) return false;
+
+                        try {
+                            return handler(key) === true;
+                        } catch (error) {
+                            reportPluginError(plugin, 'the chat field key handler', error);
+                            return false;
+                        }
+                    })
+                )
+            };
+        },
+        setPopup: (popup) => {
+            let mark: ChatFieldPopup | null = null;
+
+            if (popup !== null) {
+                if (typeof popup !== 'object') throw new TypeError('chat.field.setPopup() needs a popup or null');
+
+                mark = Object.freeze({
+                    listId: checkText(popup.listId, 'chat.field.setPopup(): listId'),
+                    activeId: checkText(popup.activeId, 'chat.field.setPopup(): activeId')
+                });
+            }
+
+            if (plugin.stopped) return;
+
+            if (!isPopupRecorded) {
+                isPopupRecorded = true;
+                record(() => setChatFieldPopup(pluginId, null));
+            }
+
+            setChatFieldPopup(pluginId, mark);
+        }
+    };
+
     const chat: PluginChat = {
+        field,
         registerCommand: (command, handler) => {
             if (!isOwnCommand(pluginId, command)) throw new Error(`The command "${command}" is not allowed: ${COMMAND_RULE}`);
 
