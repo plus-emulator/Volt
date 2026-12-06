@@ -214,13 +214,14 @@ body {
     min-height: 100%;
     overflow: hidden;
 	background-color: #000;
+    color-scheme: dark;
     -webkit-user-select: none;
     user-select: none;
     overscroll-behavior: none;
 }
 
 #root {
-    width: var(--volt-app-width, 100vw);
+    width: 100%;
     height: var(--volt-app-height, 100vh);
     min-height: var(--volt-app-height, 100vh);
     overflow: hidden;
@@ -229,7 +230,7 @@ body {
 .volt-app-root {
     position: fixed;
     inset: 0;
-    width: var(--volt-app-width, 100vw) !important;
+    width: 100% !important;
     height: var(--volt-app-height, 100vh) !important;
     min-height: var(--volt-app-height, 100vh) !important;
     overflow: hidden !important;

@@ -1,21 +1,11 @@
 import { GetDesiredResolution, GetRenderer, GetRoomEngine, GetStage, VoltSprite, VoltTexture, RoomGeometry, RoomVariableEnum, Vector3d } from '@volt/renderer';
 import { FC, useCallback, useEffect, useRef, useState } from 'react';
-import { AddAnimationTickerCallback, ISnowWarEngine, SetActiveRoomId, SnowWarArenaPlayerName, SnowWarArenaRoom, SnowWarChatMessage, SnowWarEngineState, SNOWWAR_ROOM_ID } from '../../../../api';
+import { AddAnimationTickerCallback, GetAppViewportSize, ISnowWarEngine, SetActiveRoomId, SnowWarArenaPlayerName, SnowWarArenaRoom, SnowWarChatMessage, SnowWarEngineState, SNOWWAR_ROOM_ID } from '../../../../api';
 import { useSnowWar } from '../../../../hooks';
 import { SnowWarArenaChatView } from './SnowWarArenaChatView';
 import { SnowWarArenaPlayerNameView } from './SnowWarArenaPlayerNameView';
 
 const CANVAS_ID = 1;
-
-const getViewportSize = () =>
-{
-    const viewport = window.visualViewport;
-
-    return {
-        width: Math.max(1, Math.floor(viewport?.width ?? window.innerWidth)),
-        height: Math.max(1, Math.floor(viewport?.height ?? window.innerHeight))
-    };
-};
 
 // AIR RoomDesktop listens to every canvas click in a game session; DispatchMouseEvent would turn quick repeat throws into double clicks.
 const dispatchArenaMouseEvent = (event: MouseEvent) => GetRoomEngine().dispatchMouseEvent(CANVAS_ID, event.clientX, event.clientY, event.type, event.altKey, (event.ctrlKey || event.metaKey), event.shiftKey, false);
@@ -58,7 +48,7 @@ export const SnowWarArenaStageView: FC<{ engine: ISnowWarEngine; chatMessages: r
 
         room.init();
 
-        const { width, height } = getViewportSize();
+        const { width, height } = GetAppViewportSize();
 
         renderer.resize(width, height, GetDesiredResolution());
 
@@ -103,7 +93,7 @@ export const SnowWarArenaStageView: FC<{ engine: ISnowWarEngine; chatMessages: r
 
         const resize = () =>
         {
-            const { width: newWidth, height: newHeight } = getViewportSize();
+            const { width: newWidth, height: newHeight } = GetAppViewportSize();
             const offsetX = canvas.screenOffsetX - ((newWidth - canvas.width) / 2);
             const offsetY = canvas.screenOffsetY - ((newHeight - canvas.height) / 2);
 

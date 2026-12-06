@@ -30,6 +30,7 @@ import {
     CanManipulateFurniture,
     ColorTransitioner,
     DispatchUiEvent,
+    GetAppViewportSize,
     GetRoomSession,
     IsFurnitureSelectionDisabled,
     IsTouchLayout,
@@ -42,18 +43,6 @@ import {
 import { useMessageEvent, useVoltEvent } from '../events';
 import { updateRoomTint } from './updateRoomTint';
 import { useWiredFurniOpacity } from './useWiredFurniOpacity';
-
-const getViewportSize = () => {
-    const viewport = window.visualViewport;
-    const innerWidth = window.innerWidth;
-    const innerHeight = window.innerHeight;
-    const keyboardOpen = !!viewport && innerHeight - viewport.height - viewport.offsetTop > 80;
-
-    return {
-        width: Math.max(1, Math.floor(viewport && Math.abs(viewport.scale - 1) > 0.01 ? viewport.width : innerWidth)),
-        height: Math.max(1, Math.floor(keyboardOpen && viewport ? viewport.height : innerHeight))
-    };
-};
 
 const useRoomState = () => {
     const [roomSession, setRoomSession] = useState<IRoomSession>(null);
@@ -256,7 +245,7 @@ const useRoomState = () => {
         const roomEngine = GetRoomEngine();
         const roomId = roomSession.roomId;
         const canvasId = 1;
-        const { width, height } = getViewportSize();
+        const { width, height } = GetAppViewportSize();
         const renderer = GetRenderer();
 
         if (renderer) renderer.resize(width, height);
@@ -313,7 +302,7 @@ const useRoomState = () => {
         roomEngine.initializeRoomCamera(roomId, canvasId);
 
         const resize = () => {
-            const { width: newWidth, height: newHeight } = getViewportSize();
+            const { width: newWidth, height: newHeight } = GetAppViewportSize();
 
             const offsetX = canvas.screenOffsetX - (newWidth - canvas.width) / 2;
             const offsetY = canvas.screenOffsetY - (newHeight - canvas.height) / 2;
