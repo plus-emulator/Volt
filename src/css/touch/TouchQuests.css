@@ -1944,6 +1944,22 @@ html[data-volt-touch='on'] .air-quest-touch-block-header > span {
     z-index: 1;
 }
 
+html[data-volt-touch='on'] .air-quest-touch-block-header:has(.air-quest-touch-timeleft) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+html[data-volt-touch='on'] .air-quest-touch-timeleft {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
 html[data-volt-touch='on'] .air-quest-touch-body,
 html[data-volt-touch='on'] .air-quest-touch-completed-row {
     display: flex;

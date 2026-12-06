@@ -39,6 +39,16 @@ export const getQuestPromptFrameUrl = (quest: QuestMessageData, frame: 'a' | 'b'
 export const getQuestImageUrl = (quest: QuestMessageData): string =>
     getQuestingImageUrl(getQuestImageName(quest.campaignCode, quest.localizationCode, quest.imageVersion, quest.waitPeriodSeconds > 0));
 
+/** HabboQuestEngine.isSeasonalQuest: the calendar's campaigns start with the configured prefix and stay out of the quests list. */
+export const isSeasonalCalendarQuest = (quest: QuestMessageData): boolean => {
+    const prefix = GetConfigurationValue<string>('seasonalQuestCalendar.campaignPrefix', '');
+
+    return !!prefix && quest.campaignCode.startsWith(prefix);
+};
+
+/** The header of a quest with an end time shows the time left, as `getFriendlyTime(seconds, '.short', 3)`. */
+export const getQuestTimeLeftText = (secondsLeft: number): string => FriendlyTime.format(secondsLeft, '.short', 3);
+
 export const getCampaignImageUrl = (campaignCode: string): string => getQuestingImageUrl(campaignCode);
 
 export const getCampaignLocalizationKey = (campaignCode: string): string => `quests.${campaignCode}`;

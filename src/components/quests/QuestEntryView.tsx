@@ -10,6 +10,7 @@ import {
     getQuestListImageUrl,
     getQuestName,
     getQuestPromptFrameUrl,
+    getQuestTimeLeftText,
     IsTouchLayout,
     isQuestRewardVisible,
     localizeWithFallback,
@@ -96,6 +97,12 @@ export const QuestEntryView: FC<QuestEntryViewProps> = (props) => {
                     <div className="air-quest-touch-block air-quest-round" data-accepted={accepted}>
                         <div className="air-quest-touch-block-header air-quest-round">
                             <span>{getQuestName(quest)}</span>
+                            {quest.isSeasonal && (
+                                <span className="air-quest-touch-timeleft">
+                                    {getQuestTimeLeftText(quest.secondsLeft)}
+                                    <span className="air-quest-hourglass" />
+                                </span>
+                            )}
                         </div>
                         <div className="air-quest-touch-body">
                             <img
@@ -161,6 +168,12 @@ export const QuestEntryView: FC<QuestEntryViewProps> = (props) => {
                 <div className="air-quest-block air-quest-round" data-accepted={accepted} style={hint.length > 0 ? { height: 114 + hintHeight } : undefined}>
                     <div className="air-quest-block-header air-quest-round" />
                     <AchievementText background={accepted ? 0xedb23a : 0x8d8d8d} bold color={accepted ? 0xffffff : 0x373737} size={13} text={getQuestName(quest)} x={25} y={11} />
+                    {quest.isSeasonal && (
+                        <>
+                            <AchievementText background={accepted ? 0xedb23a : 0x8d8d8d} color={accepted ? 0xffffff : 0x373737} size={12} text={getQuestTimeLeftText(quest.secondsLeft)} x={227} y={12} width={100} align="right" />
+                            <span className="air-quest-hourglass air-quest-hourglass--header" />
+                        </>
+                    )}
                     <img className="air-quest-image" src={showHint && QUESTS_WITH_PROMPTS.includes(quest.localizationCode.toUpperCase()) ? getQuestPromptFrameUrl(quest, 'a') : getQuestListImageUrl(quest)} alt="" draggable={false} onError={(event) => (event.currentTarget.style.visibility = 'hidden')} />
                     <AchievementText background={blockFill} maxWidth={255} text={getQuestDescription(quest)} x={98} y={39} />
                     {hint.length > 0 && <AchievementText background={blockFill} maxWidth={255} onHeight={onHintHeight} text={hint} x={98} y={72} />}

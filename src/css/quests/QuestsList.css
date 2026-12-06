@@ -306,6 +306,21 @@
     --air-round-fill: #edb23a;
 }
 
+/* The header's right-aligned item list (x 285, width 56, spacing 5) holds the time left and the 14x20 hourglass. */
+.air-quest-hourglass {
+    display: inline-block;
+    width: 14px;
+    height: 20px;
+    background-image: url('../../assets/images/quests/icon-hourglass.png');
+    image-rendering: var(--volt-pixel-art, pixelated);
+}
+
+.air-quest-hourglass--header {
+    position: absolute;
+    top: 10px;
+    left: 332px;
+}
+
 .air-quest-image {
     position: absolute;
     top: 38px;

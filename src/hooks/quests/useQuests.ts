@@ -16,7 +16,7 @@ import {
 } from '@volt/renderer';
 import { useCallback, useMemo, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
-import { localizeWithFallback, NotificationAlertType, SendMessageComposer } from '../../api';
+import { isSeasonalCalendarQuest, localizeWithFallback, NotificationAlertType, SendMessageComposer } from '../../api';
 import { useMessageEvent } from '../events';
 import { useNotification } from '../notification';
 import { useRoom } from '../rooms';
@@ -91,7 +91,7 @@ const useQuestsState = () => {
     useMessageEvent<QuestsMessageEvent>(QuestsMessageEvent, (event) => {
         const parser = event.getParser();
 
-        setQuests(parser.quests.filter((quest) => !quest.isSeasonal));
+        setQuests(parser.quests.filter((quest) => !isSeasonalCalendarQuest(quest)));
 
         if (parser.openWindow) setOpenRequests((prevValue) => prevValue + 1);
     });
