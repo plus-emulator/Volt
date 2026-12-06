@@ -169,7 +169,8 @@ export const RoomToolsWidgetView: FC<{}> = (props) => {
     const canZoomOut = getNextZoomScale(zoomScale, -1) !== getNearestZoomScale(zoomScale);
 
     // room_tools_toolbar_xml: the window is as tall as its visible list items (zoom 30, buttons 25, history 43).
-    const windowHeight = 30 + tools.length * 25 + 43;
+    // A plugin row is 34 high, so a toolbar size sprite such as the Builders Club one fits without scaling.
+    const windowHeight = 30 + tools.length * 25 + pluginTools.length * 9 + 43;
     const historyOpen = isOpenHistory && isToolsOpen;
 
     if (IsTouchLayout(layout)) {
@@ -218,7 +219,7 @@ export const RoomToolsWidgetView: FC<{}> = (props) => {
                     {tools.map((tool) => (
                         <div
                             key={tool.action}
-                            className={classNames('room-tool-row', `room-tool-row--${tool.action}`, tool.disabled && 'is-disabled')}
+                            className={classNames('room-tool-row', `room-tool-row--${tool.action}`, tool.iconUrl && 'room-tool-row--plugin', tool.disabled && 'is-disabled')}
                             title={tool.label}
                             onClick={() => !tool.disabled && handleToolClick(tool.action)}
                         >

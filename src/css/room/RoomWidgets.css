@@ -176,6 +176,27 @@
         justify-content: flex-start;
     }
 
+    .room-tool-row--plugin {
+        flex-basis: 34px;
+        height: 34px;
+    }
+
+    .room-tool-row--plugin .room-tool-icon {
+        left: 0;
+        width: 32px;
+        height: 34px;
+    }
+
+    .room-tool-row--plugin .room-tool-icon img {
+        max-width: 32px;
+        max-height: 34px;
+        image-rendering: pixelated;
+    }
+
+    .room-tool-row--plugin .room-tool-label {
+        top: 9px;
+    }
+
     .room-tool-icon .volt-icon {
         flex: 0 0 auto;
         background-repeat: no-repeat !important;
