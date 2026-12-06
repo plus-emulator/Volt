@@ -186,6 +186,10 @@ An entry in the room tools panel, after the tools of Volt.
 volt.roomTools.add({ id: 'tour.tool', icon: volt.asset('img/icon.png'), label: 'tour.tool', onClick: () => volt.windows.open('tour.main') });
 ```
 
+Since API 1.4, `volt.roomTools.highlightFurni(ids)` gives floor furni in the room the glow of a Wired selection, for example the furni that a tool works on. A new call replaces the furni of the last call, and `highlightFurni([])` removes the glow. The glow also goes away when the plugin stops. A furni that comes into the room after the call gets no glow, so call it again when the list changes.
+
+Since API 1.4, `volt.roomTools.onAreaSelect(handler)` lets the player hold Shift and drag over the room floor to mark an area of tiles, as with the area of a Wired box. Furni are see-through while Shift is down. The handler gets `{ x, y, width, length }` when the mouse button goes up. Remove the handle when the tool closes.
+
 ## Chat commands: `volt.chat`
 
 A command is `:`, the plugin id, a hyphen and a word, such as `:tour-roll`. Commands of Volt and of the emulator have no hyphen, so a plugin never takes one over. The text does not go to the room. The handler gets `args`, the words after the command, and `text`, the whole line with the command, such as `:tour-roll 20`.

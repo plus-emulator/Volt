@@ -57,6 +57,14 @@ export class WiredSelectionVisualizer {
         }
     }
 
+    /** True when every sprite of the furni has the selection glow. A furni that is not drawn yet has no sprites. */
+    public static hasSelectionShader(furniId: number): boolean {
+        const visualization = WiredSelectionVisualizer.getRoomObject(furniId)?.visualization as IRoomObjectSpriteVisualization | undefined;
+        const sprites = visualization?.sprites?.filter((sprite) => sprite.blendMode !== 'add') ?? [];
+
+        return sprites.length > 0 && sprites.every((sprite) => sprite.filters?.includes(WiredSelectionVisualizer._selectionShader));
+    }
+
     public static clearAllSelectionShaders(): void {
         const roomEngine = GetRoomEngine();
         const roomId = roomEngine.activeRoomId;

@@ -1,6 +1,6 @@
 import type { ComponentType, CSSProperties, FC, ReactNode } from 'react';
 
-/** The stable plugin API. Version 1.3. Everything a plugin adds through it is removed when the plugin stops. */
+/** The stable plugin API. Version 1.4. Everything a plugin adds through it is removed when the plugin stops. */
 export interface VoltPluginApi {
     /** The plugin id. Every id the plugin gives starts with it and a dot, every link with it and a slash. */
     readonly id: string;
@@ -353,6 +353,24 @@ export interface RoomTool {
 /** Entries in the room tools panel, after the tools of Volt. */
 export interface PluginRoomTools {
     add(tool: RoomTool): PluginHandle;
+    /**
+     * Since API 1.4. Marks floor furni in the room with the glow of a Wired selection. A new call replaces the furni of the
+     * last call, and an empty list removes the glow. At most 1000 furni. A furni that comes into the room later gets no glow.
+     */
+    highlightFurni(furniIds: readonly number[]): void;
+    /**
+     * Since API 1.4. While the handle lives, Shift and a drag on the room floor select an area of tiles, with the area tool
+     * of Wired. Furni are see-through while Shift is down. The handler gets the area when the mouse button goes up.
+     */
+    onAreaSelect(handler: (area: RoomArea) => void): PluginHandle;
+}
+
+/** Since API 1.4. A rectangle of tiles: the corner with the lowest x and y, and its size in tiles. */
+export interface RoomArea {
+    x: number;
+    y: number;
+    width: number;
+    length: number;
 }
 
 /**

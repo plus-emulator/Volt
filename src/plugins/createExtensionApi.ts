@@ -20,7 +20,7 @@ import type {
     StateValue,
     VoltPluginApi
 } from '../../packages/plugin-sdk';
-import { LocalizeBadgeName, localizeWithFallback, PlaySound } from '../api';
+import { LocalizeBadgeName, localizeWithFallback, PlaySound, WiredSelectionVisualizer } from '../api';
 import { LocalizeBadgeDescription } from '../api/utils/LocalizeBadgeDescription';
 import { folderFileUrl, isComponent, versionedUrl } from './loading';
 import { addChatCommand, COMMAND_RULE, escapeHtml, installLinkHooks, isOwnCommand } from './pluginExtensions';
@@ -29,6 +29,7 @@ import { addRecord, removeRecord, usePluginParts } from './pluginParts';
 import { guard, PluginInstance, reportPluginError } from './pluginRuntime';
 import { notificationActions, pluginState, PluginStateValues } from './pluginState';
 import { addPluginProblem } from './pluginStatus';
+import { watchRoomArea } from './roomArea';
 
 type ExtensionApi = Pick<
     VoltPluginApi,
@@ -44,6 +45,9 @@ interface PluginTools {
 }
 
 const INERT_HANDLE: PluginHandle = { remove: () => {} };
+const MOST_HIGHLIGHTED = 1000;
+const HIGHLIGHT_TRIES = 50;
+const HIGHLIGHT_RETRY_MS = 100;
 const MENU_NAMES: readonly MenuName[] = [
     'user',
     'own-avatar',
@@ -216,7 +220,49 @@ export const createExtensionApi = ({ plugin, record, ownId, text, storage }: Plu
         }
     };
 
+    let highlighted: number[] = [];
+    let isHighlightRecorded = false;
+    let highlightTimer = 0;
+
+    // A furni that just came into the room, or changed its look, gets new sprites a few frames later, so the glow is given again until it holds.
+    const keepHighlight = (tries: number) => {
+        window.clearTimeout(highlightTimer);
+
+        const missing = highlighted.filter((id) => !WiredSelectionVisualizer.hasSelectionShader(id));
+
+        if (!missing.length || plugin.stopped) return;
+
+        WiredSelectionVisualizer.applySelectionShaderToFurni(missing);
+
+        if (tries > 0) highlightTimer = window.setTimeout(() => keepHighlight(tries - 1), HIGHLIGHT_RETRY_MS);
+    };
+
     const roomTools: PluginRoomTools = {
+        highlightFurni: (furniIds) => {
+            if (!Array.isArray(furniIds) || furniIds.length > MOST_HIGHLIGHTED || !furniIds.every((id) => Number.isSafeInteger(id) && id > 0))
+                throw new TypeError(`roomTools.highlightFurni() needs a list of at most ${MOST_HIGHLIGHTED} floor furni ids`);
+
+            if (plugin.stopped) return;
+
+            WiredSelectionVisualizer.clearSelectionShaderFromFurni(highlighted);
+            highlighted = [...furniIds];
+            keepHighlight(HIGHLIGHT_TRIES);
+
+            if (!isHighlightRecorded) {
+                isHighlightRecorded = true;
+                record(() => {
+                    window.clearTimeout(highlightTimer);
+                    WiredSelectionVisualizer.clearSelectionShaderFromFurni(highlighted);
+                });
+            }
+        },
+        onAreaSelect: (handler) => {
+            checkFunction(handler, 'roomTools.onAreaSelect()');
+
+            if (plugin.stopped) return INERT_HANDLE;
+
+            return { remove: record(watchRoomArea(guard(plugin, 'area', handler))) };
+        },
         add: (tool) => {
             const id = ownId(tool?.id);
 
