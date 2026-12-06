@@ -2,7 +2,7 @@
 
 The SDK for plugins and themes of the Volt web client: the types of the stable plugin API, the interface parts, the stand-in files for React and for open access, the contract lists, the build settings and the templates.
 
-The version has three numbers. The first two are the plugin API. The third one is the Volt version the SDK was made from: 1.3.30501 is plugin API 1.3 from Volt 3.5.1.
+The version has three numbers. The first two are the plugin API. The third one is the Volt version the SDK was made from: 1.4.30501 is plugin API 1.4 from Volt 3.5.1.
 
 ## Commands
 

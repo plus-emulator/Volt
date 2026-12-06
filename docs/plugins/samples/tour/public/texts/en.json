@@ -10,5 +10,6 @@
     "tour.price": "Market price",
     "tour.report": "Report",
     "tour.rate": "Rate this room",
-    "tour.level": "%name% is on the tour."
+    "tour.level": "%name% is on the tour.",
+    "tour.hint": "Press Tab for :tour-roll"
 }

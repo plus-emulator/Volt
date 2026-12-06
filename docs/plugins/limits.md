@@ -19,7 +19,7 @@ A plugin is trusted code. It runs in the page, next to Volt, and can do what the
 
 ## Versions
 
-- `api` in `plugin.json` is the plugin API that a plugin needs, such as `1.3`. Volt refuses a plugin that needs a newer version or another main version, and reports it.
+- `api` in `plugin.json` is the plugin API that a plugin needs, such as `1.4`. Volt refuses a plugin that needs a newer version or another main version, and reports it.
 - `contract` in `theme.json` works in the same way for a theme.
 - Open access (`volt-plugin-sdk/volt` and `volt-plugin-sdk/renderer`) has no promise between versions. Check a plugin or theme that uses it after each Volt update.
 

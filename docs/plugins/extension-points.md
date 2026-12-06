@@ -1,6 +1,6 @@
 # Extension points
 
-The `volt` object that `activate` gets is the stable API, version 1.3. This page shows each of its parts with a sample. All samples are from the sample plugin `docs/plugins/samples/tour`.
+The `volt` object that `activate` gets is the stable API, version 1.4. This page shows each of its parts with a sample. All samples are from the sample plugin `docs/plugins/samples/tour`.
 
 Rules for all parts:
 
@@ -199,6 +199,37 @@ volt.chat.registerCommand(':tour-roll', (args) => {
 });
 ```
 
+## The chat field: `volt.chat.field`
+
+Since API 1.4. A plugin can read and set the chat field of the room, and take keys in it, for example to show a list of suggestions above the field.
+
+- `use()` is a React hook that gives the text of the field and whether the field has the focus. The text is empty when there is no chat field, for example on the hotel view or while the flood block runs.
+- `setText(text)` puts the text in the field with the caret at the end, as if the player typed it.
+- `onKey(handler)` runs before Volt uses ArrowUp, ArrowDown, Tab, Enter or Escape in the field. Return `true` when the plugin used the key. Then Volt and the browser do nothing with it. Enter sends nothing, and Tab does not move the focus. A key with Ctrl, Alt or Meta, or a key while an input method composes, never reaches a plugin. Take a key only while your list is open, so the chat works as before.
+- `setPopup({ listId, activeId })` gives the field the WAI-ARIA combobox state of your list: `aria-expanded`, `aria-controls` and `aria-activedescendant`. `setPopup(null)` marks the list as closed. While a plugin has a key handler or a popup, the field has `role="combobox"`.
+
+Draw the list in the screen place `chat-field`. Everything goes away when the plugin stops.
+
+<!-- sample: docs/plugins/samples/tour/src/index.tsx#chat-field -->
+```tsx
+volt.chat.field.onKey((key) => {
+    if (key.key !== 'Tab' || !key.text.startsWith(':tour-r') || key.text.includes(' ')) return false;
+
+    volt.chat.field.setText(':tour-roll ');
+    return true;
+});
+
+volt.screen.add({
+    id: 'tour.hint',
+    place: 'chat-field',
+    component: () => {
+        const { text, focused } = volt.chat.field.use();
+
+        return focused && text.startsWith(':tour') ? <Text small>{volt.text('tour.hint')}</Text> : null;
+    }
+});
+```
+
 ## Settings: `volt.settings`
 
 `addTab` adds an entry to the settings menu under the purse. It opens a window with your component. `get`, `set` and `use` keep values like `volt.storage`, and `use` draws again when a value changes.
@@ -218,7 +249,7 @@ volt.settings.addTab({
 
 ## Screen parts: `volt.screen`
 
-Small parts at fixed places: under the purse (`purse`), in the room view (`room`), on the hotel view (`hotel-view`), and at the bottom of each info stand (`user-infostand`, `own-avatar-infostand`, `pet-infostand`, `bot-infostand`, `furni-infostand`). A part in an info stand gets `target`, who or what the info stand shows. An error while a part draws removes only that part.
+Small parts at fixed places: under the purse (`purse`), in the room view (`room`), on the hotel view (`hotel-view`), above the chat field of the room (`chat-field`, since API 1.4), and at the bottom of each info stand (`user-infostand`, `own-avatar-infostand`, `pet-infostand`, `bot-infostand`, `furni-infostand`). A part in an info stand gets `target`, who or what the info stand shows. An error while a part draws removes only that part.
 
 <!-- sample: docs/plugins/samples/tour/src/index.tsx#screen -->
 ```tsx
@@ -243,6 +274,8 @@ volt.screen.add({
     component: ({ target }) => <div className="tour-level">{volt.text('tour.level', { name: target.name })}</div>
 });
 ```
+
+The place `chat-field` is a box above the chat field. It is as wide as the field, and its bottom edge is on the top edge of the field. It moves with the field in the touch layout and in every theme. The box itself takes no clicks, only its parts do. See [The chat field](#the-chat-field-voltchatfield) for a sample.
 
 ## Notifications and sounds: `volt.notifications` and `volt.sounds`
 

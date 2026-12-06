@@ -220,7 +220,7 @@ const pluginSchema = (reserved) => ({
         name: { type: 'string' },
         version: { type: 'string', minLength: 1, maxLength: 32 },
         authors: { type: 'array', items: { type: 'string' } },
-        api: { type: 'string', pattern: '^\\d+\\.\\d+$', description: 'The plugin API the plugin needs, such as "1.3".' },
+        api: { type: 'string', pattern: '^\\d+\\.\\d+$', description: 'The plugin API the plugin needs, such as "1.4".' },
         entry: { type: 'string', description: 'Written by the build.' },
         styles: { type: 'array', items: { type: 'string', minLength: 1 } },
         texts: { type: 'object', additionalProperties: { type: 'string', minLength: 1 }, description: 'Text files by language, such as { "en": "texts/en.json" }.' },

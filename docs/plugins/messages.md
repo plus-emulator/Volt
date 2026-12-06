@@ -120,7 +120,7 @@ const give = async (to: number, player: string) => {
 volt.messages.send(messages.wave, { times: 2 });
 ```
 
-A text name such as `volt.messages.on('kudos.state', ...)` still works in API 1.3, with a warning in the console. It is deprecated and goes in a later version.
+A text name such as `volt.messages.on('kudos.state', ...)` still works in API 1.4, with a warning in the console. It is deprecated and goes in a later version.
 
 The client part never decides. The server part checks each message: here it checks the tier, the track and the gold pass, gives each reward only once, and takes a price only once, also when the player sends the same request twice. A purchase names the price that the player confirmed, so the server part never takes another price.
 
