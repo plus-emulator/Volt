@@ -60,8 +60,9 @@ export const CollectiblesHubWindow: FC<{}> = () => {
                 className="volt-collectibles-hub"
                 frameStyle={3}
                 isResizable={false}
+                dragStyle={hubWindow === 'shown' ? undefined : { display: 'none' }}
                 nativeShadow
-                style={{ display: hubWindow === 'shown' ? undefined : 'none', ...tintedFrameStyle }}
+                style={tintedFrameStyle}
                 uniqueKey="collectibles-hub"
             >
                 <VoltCardHeaderView headerText={LocalizeText('collectibles.title')} onCloseClick={hide} />
