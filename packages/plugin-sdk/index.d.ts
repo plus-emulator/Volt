@@ -421,7 +421,7 @@ export interface PluginSettings {
     use<T>(key: string, fallback: T): T;
 }
 
-/** The fixed places for small parts: under the purse, in the room view, on the hotel view, and at the bottom of each info stand. */
+/** The fixed places for small parts: under the purse, in the room view, on the hotel view, above the chat field, and at the bottom of each info stand. */
 export type ScreenPlace = keyof ScreenPlaceProps;
 
 /** The props each place gives its parts. An info stand gives who or what it shows. */
@@ -429,6 +429,8 @@ export interface ScreenPlaceProps {
     purse: {};
     room: {};
     'hotel-view': {};
+    /** Since API 1.4. A box above the chat field of the room, as wide as the field. Its bottom edge is the top edge of the field. */
+    'chat-field': {};
     'user-infostand': { target: AvatarTarget };
     'own-avatar-infostand': { target: AvatarTarget };
     'pet-infostand': { target: PetTarget };

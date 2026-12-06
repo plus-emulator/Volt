@@ -46,12 +46,16 @@ const PLACE_STYLES: Record<ScreenPlace, CSSProperties> = {
     purse: { display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 4, marginTop: 4, pointerEvents: 'auto' },
     room: { position: 'absolute', top: 10, left: 10, display: 'flex', flexDirection: 'column', gap: 4, pointerEvents: 'auto', zIndex: 20 },
     'hotel-view': { position: 'absolute', top: 10, left: 10, display: 'flex', flexDirection: 'column', gap: 4, pointerEvents: 'auto', zIndex: 20 },
+    // Out of the flow of the chat bar. Only the parts take the pointer, so the room stays clickable around them.
+    'chat-field': { position: 'absolute', left: 0, right: 0, bottom: '100%', display: 'flex', flexDirection: 'column', pointerEvents: 'none', zIndex: 1 },
     'user-infostand': INFOSTAND_PLACE_STYLE,
     'own-avatar-infostand': INFOSTAND_PLACE_STYLE,
     'pet-infostand': INFOSTAND_PLACE_STYLE,
     'bot-infostand': INFOSTAND_PLACE_STYLE,
     'furni-infostand': INFOSTAND_PLACE_STYLE
 };
+
+const PART_STYLE: CSSProperties = { pointerEvents: 'auto' };
 
 /** The small parts that plugins put in one fixed place. Without such parts it draws nothing. */
 export const PluginScreenPartsView = <P extends ScreenPlace>({ place, ...props }: { place: P } & ScreenPlaceProps[P]) => {
@@ -63,7 +67,7 @@ export const PluginScreenPartsView = <P extends ScreenPlace>({ place, ...props }
     return (
         <div data-volt-plugin-place={place} style={PLACE_STYLES[place]}>
             {list.map((part) => (
-                <div key={`${part.id}:${part.plugin.run}`} data-volt-plugin={part.pluginId}>
+                <div key={`${part.id}:${part.plugin.run}`} data-volt-plugin={part.pluginId} style={PART_STYLE}>
                     <PluginPanelView panel={part} kind="screen part" props={props} />
                 </div>
             ))}

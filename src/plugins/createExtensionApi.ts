@@ -63,7 +63,17 @@ const MENU_NAMES: readonly MenuName[] = [
     'chat-name',
     'navigator-room'
 ];
-const SCREEN_PLACES: readonly ScreenPlace[] = ['purse', 'room', 'hotel-view', 'user-infostand', 'own-avatar-infostand', 'pet-infostand', 'bot-infostand', 'furni-infostand'];
+const SCREEN_PLACES: readonly ScreenPlace[] = [
+    'purse',
+    'room',
+    'hotel-view',
+    'chat-field',
+    'user-infostand',
+    'own-avatar-infostand',
+    'pet-infostand',
+    'bot-infostand',
+    'furni-infostand'
+];
 const HOOK_NAMES = ['chat.send', 'link.open', 'menu.open', 'notification.show'];
 const SOUND_NAME = /^[A-Za-z0-9_.-]{1,64}$/;
 const LONGEST_NOTIFICATION = 1000;
