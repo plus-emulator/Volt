@@ -6,6 +6,7 @@ import { IsTouchLayout, useVoltLayout } from '../../../../api/touch/VoltLayout';
 import { Text } from '../../../../common';
 import { useChatHelpButton, useChatInputWidget, useClientAccessLists, useRoom, useSessionInfo, useUiEvent, useUserDataSnapshot } from '../../../../hooks';
 import { clearChatField, publishChatField, useChatFieldAria } from '../../../../plugins/chatField';
+import { PluginScreenPartsView } from '../../../../plugins/PluginSlots';
 import { usePlaceElement } from '../../../../shell/namedPlaces';
 import { ChatInputHabbiconSelectorView } from './ChatInputHabbiconSelectorView';
 import { ChatInputStyleSelectorView } from './ChatInputStyleSelectorView';
@@ -381,6 +382,7 @@ export const ChatInputView: FC<{}> = (props) => {
             <div className="volt-touch-chat" data-chat-mode={touchMode}>
                 {touchMode === 'whisper' && <ChatInputTouchPeopleView people={people} whisperTarget={whisperTarget} selectWhisperTarget={setWhisperTarget} />}
                 <div className="volt-touch-chat-bar" data-volt-part="chat-field">
+                    <PluginScreenPartsView place="chat-field" />
                     <button
                         className="volt-touch-chat-mode"
                         type="button"
@@ -439,6 +441,7 @@ export const ChatInputView: FC<{}> = (props) => {
         // trailing button (habbicons disabled) redistributes the slack between the
         // trigger and the bubble, exposing the cap and opening a gap.
         <div className="volt-chat-input-container swf-chat-input relative flex w-full items-center justify-start overflow-visible" data-volt-part="chat-field">
+            <PluginScreenPartsView place="chat-field" />
             <ChatInputStyleSelectorView chatStyleId={chatStyleId} chatStyleIds={selectableChatStyleIds} selectChatStyleId={updateChatStyleId} />
             {!floodBlocked && (
                 <div className="flex-1 items-center input-sizer swf-chat-input-sizer" {...hoverRegionProps}>
