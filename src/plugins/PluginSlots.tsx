@@ -1,12 +1,13 @@
 import { ComponentType, CSSProperties, FC, HTMLAttributes, MouseEvent as ReactMouseEvent, ReactNode, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ErrorBoundary } from 'react-error-boundary';
-import { RoomObjectType } from '@volt/renderer';
+import { RoomObjectCategory, RoomObjectType } from '@volt/renderer';
 import type { ChatNameTarget, MenuName, MenuTargets, PluginHookValues, ScreenPlace, ScreenPlaceProps } from '../../packages/plugin-sdk';
-import type { IChatEntry } from '../api';
+import { AddAnimationTickerCallback, GetRoomObjectBounds, GetRoomSession, type IChatEntry } from '../api';
 import { ContextMenuHeaderView } from '../components/room/widgets/context-menu/ContextMenuHeaderView';
 import { ContextMenuListItemView } from '../components/room/widgets/context-menu/ContextMenuListItemView';
-import { beforeMenuOpens, DescribedMenu, describeInfoStand, describeMenu, MenuInfo } from './pluginExtensions';
+import { useRoomUserListSnapshot } from '../hooks/session/useSessionSnapshots';
+import { beforeMenuOpens, describeAvatar, DescribedMenu, describeInfoStand, describeMenu, MenuInfo } from './pluginExtensions';
 import { hasHooks } from './pluginHooks';
 import { PluginPanel, PluginSettingsTab, setSettingsTabOpen, sortByOrder, usePluginParts } from './pluginParts';
 import { reportPluginError } from './pluginRuntime';
@@ -50,7 +51,8 @@ const PLACE_STYLES: Record<ScreenPlace, CSSProperties> = {
     'own-avatar-infostand': INFOSTAND_PLACE_STYLE,
     'pet-infostand': INFOSTAND_PLACE_STYLE,
     'bot-infostand': INFOSTAND_PLACE_STYLE,
-    'furni-infostand': INFOSTAND_PLACE_STYLE
+    'furni-infostand': INFOSTAND_PLACE_STYLE,
+    avatar: { position: 'absolute', left: 0, top: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2, visibility: 'hidden' }
 };
 
 /** The small parts that plugins put in one fixed place. Without such parts it draws nothing. */
@@ -69,6 +71,69 @@ export const PluginScreenPartsView = <P extends ScreenPlace>({ place, ...props }
             ))}
         </div>
     );
+};
+
+/** The room box of an avatar has room for a hat above the head, so a part stands this much into it, as the menu of an avatar does. */
+const TALL_AVATAR_OFFSET = 15;
+
+/** The parts above each avatar. One ticker moves them all and writes the place to the page, so a step of an avatar draws no React part again. */
+const AvatarPartsLayer: FC<{ parts: PluginPanel[] }> = ({ parts }) => {
+    const users = useRoomUserListSnapshot();
+    const avatars = useMemo(() => users.map(describeAvatar).filter(Boolean), [users]);
+    const elements = useRef(new Map<number, HTMLDivElement>());
+
+    useEffect(
+        () =>
+            AddAnimationTickerCallback(() => {
+                const roomId = GetRoomSession()?.roomId;
+
+                for (const [roomIndex, element] of elements.current) {
+                    const bounds = roomId === undefined ? null : GetRoomObjectBounds(roomId, roomIndex, RoomObjectCategory.UNIT);
+
+                    element.style.visibility = bounds ? 'visible' : 'hidden';
+
+                    if (!bounds) continue;
+
+                    const top = bounds.y + (bounds.height > 50 ? TALL_AVATAR_OFFSET : 0);
+
+                    element.style.transform = `translate(${Math.round(bounds.x + bounds.width / 2)}px, ${top}px) translate(-50%, -100%)`;
+                }
+            }),
+        []
+    );
+
+    return (
+        <div data-volt-plugin-place="avatar" style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+            {avatars.map((avatar) => (
+                <div
+                    key={`${avatar.kind}:${avatar.id}:${avatar.roomIndex}`}
+                    data-volt-avatar={avatar.roomIndex}
+                    style={PLACE_STYLES.avatar}
+                    ref={(element) => {
+                        elements.current.set(avatar.roomIndex, element);
+
+                        return () => {
+                            if (elements.current.get(avatar.roomIndex) === element) elements.current.delete(avatar.roomIndex);
+                        };
+                    }}
+                >
+                    {parts.map((part) => (
+                        <div key={`${part.id}:${part.plugin.run}`} data-volt-plugin={part.pluginId}>
+                            <PluginPanelView panel={part} kind="screen part" props={{ target: avatar }} />
+                        </div>
+                    ))}
+                </div>
+            ))}
+        </div>
+    );
+};
+
+/** The parts that plugins draw above each avatar in the room. Without such parts it draws nothing and runs no ticker. */
+export const PluginAvatarPartsView: FC = () => {
+    const parts = usePluginParts((state) => state.screenParts);
+    const list = useMemo(() => sortByOrder(Object.values(parts).filter((part) => part.place === 'avatar')), [parts]);
+
+    return list.length ? <AvatarPartsLayer parts={list} /> : null;
 };
 
 /** The small parts of plugins at the bottom of the info stand of an object in the room. */

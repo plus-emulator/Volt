@@ -21,16 +21,27 @@ import {
     WiredNumberField,
     Window
 } from 'volt-plugin-sdk';
-import type { PluginEventName, VoltPluginApi } from 'volt-plugin-sdk';
+import type { PluginEventName, PluginHandle, VoltPluginApi } from 'volt-plugin-sdk';
 
 type Tab = 'state' | 'parts' | 'events';
 type Colour = 'blue' | 'green' | 'red';
 
 const COLOURS: Record<Colour, string> = { blue: '#1e6fa8', green: '#2e7d32', red: '#b71c1c' };
-const EVENTS: PluginEventName[] = ['room.entered', 'room.left', 'avatar.clicked', 'furni.clicked', 'chat.received', 'purse.changed'];
+const EVENTS: PluginEventName[] = [
+    'room.entered',
+    'room.left',
+    'avatar.clicked',
+    'furni.clicked',
+    'chat.received',
+    'purse.changed',
+    'avatar.joined',
+    'avatar.left',
+    'furni.placed',
+    'furni.removed'
+];
 
 /**
- * Every extension point of plugin API 1.2 in one plugin. Messages need a server part, so the battle pass shows them.
+ * Every extension point of plugin API 1.5 in one plugin. Messages need a server part, so the battle pass shows them.
  * Each step writes a console line that starts with [extras].
  */
 export default definePlugin({
@@ -52,6 +63,7 @@ export default definePlugin({
 
         log(`activate ${volt.id} ${volt.version}`);
         volt.styles.add('.extras-note { color: #1e6fa8; font-style: italic; }');
+        volt.styles.add('.extras-avatar-tag { background: #1e6fa8; color: #fff; font: 11px Ubuntu, sans-serif; padding: 1px 6px; border-radius: 4px; white-space: nowrap; }');
         volt.storage.set('starts', volt.storage.get('starts', 0) + 1);
         volt.timers.every(1000, () => clock.set(new Date().toLocaleTimeString()));
         volt.timers.after(2000, () => log('a timer after 2 seconds'));
@@ -113,6 +125,17 @@ export default definePlugin({
         volt.roomTools.add({ id: 'extras.tool', icon: volt.asset('img/icon.png'), label: 'extras.tool', onClick: () => {
             log('room tool');
             volt.windows.toggle('extras.main');
+        } });
+
+        let tilePick: PluginHandle | null = null;
+
+        volt.roomTools.add({ id: 'extras.tile', icon: volt.asset('img/icon.png'), label: 'extras.tile', onClick: () => {
+            tilePick?.remove();
+            tilePick = tilePick ? null : volt.roomTools.onTileSelect((tile) => {
+                log('tile', tile);
+                remember(`tile ${tile.x}, ${tile.y}`);
+            });
+            log(tilePick ? 'tile pick on' : 'tile pick off');
         } });
 
         volt.chat.registerCommand(':extras-roll', (args) => {
@@ -203,6 +226,12 @@ export default definePlugin({
                 component: ({ target }: { target: { name: string } }) => <div className="extras-stand-tag">{volt.text('extras.stand.tag', { name: target.name })}</div>
             });
         }
+
+        volt.screen.add({
+            id: 'extras.avatar',
+            place: 'avatar',
+            component: ({ target }) => (target.kind === 'pet' ? null : <div className="extras-avatar-tag">{volt.text('extras.avatar.tag', { name: target.name })}</div>)
+        });
 
         volt.screen.add({
             id: 'extras.hotel',

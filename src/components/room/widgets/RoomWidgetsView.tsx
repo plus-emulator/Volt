@@ -25,7 +25,7 @@ import { VariableLeaderboardOverlayView } from './variable-leaderboard/VariableL
 import { WalkStickView } from './walk-stick/WalkStickView';
 import { WiredLinkWidgetView } from './wired-link/WiredLinkWidgetView';
 import { WordQuizWidgetView } from './word-quiz/WordQuizWidgetView';
-import { PluginScreenPartsView } from '../../../plugins/PluginSlots';
+import { PluginAvatarPartsView, PluginScreenPartsView } from '../../../plugins/PluginSlots';
 
 export const RoomWidgetsView: FC<{}> = (props) => {
     const { roomSession = null } = useRoom();
@@ -94,6 +94,7 @@ export const RoomWidgetsView: FC<{}> = (props) => {
     return (
         <WidgetErrorBoundary name="RoomWidgets">
             <div className="absolute top-0 left-0 pointer-events-none size-full">
+                <PluginAvatarPartsView />
                 <WidgetErrorBoundary name="VariableLeaderboard">
                     <VariableLeaderboardOverlayView />
                 </WidgetErrorBoundary>

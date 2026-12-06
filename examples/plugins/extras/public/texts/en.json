@@ -23,5 +23,7 @@
     "extras.menu.friend": "Extras: friend",
     "extras.menu.chat": "Extras: sender",
     "extras.menu.room": "Extras: room",
-    "extras.stand.tag": "Extras tag for %name%"
+    "extras.stand.tag": "Extras tag for %name%",
+    "extras.tile": "Extras: pick a tile",
+    "extras.avatar.tag": "Extras: %name%"
 }

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Button, Checkbox, Column, definePlugin, FurniImage, Text, WiredNumberField, Window } from 'volt-plugin-sdk';
-import type { VoltPluginApi } from 'volt-plugin-sdk';
+import type { PluginHandle, VoltPluginApi } from 'volt-plugin-sdk';
 
 const windowsAndToolbar = (volt: VoltPluginApi) => {
     // #region windows
@@ -106,6 +106,25 @@ const menusAndTools = (volt: VoltPluginApi) => {
     volt.roomTools.add({ id: 'tour.tool', icon: volt.asset('img/icon.png'), label: 'tour.tool', onClick: () => volt.windows.open('tour.main') });
     // #endregion room-tools
 
+    // #region room-tools-tile
+    let tilePick: PluginHandle | null = null;
+
+    volt.roomTools.add({
+        id: 'tour.measure',
+        icon: volt.asset('img/icon.png'),
+        label: 'tour.measure',
+        onClick: () => {
+            if (tilePick) {
+                tilePick.remove();
+                tilePick = null;
+                return;
+            }
+
+            tilePick = volt.roomTools.onTileSelect(({ x, y }) => volt.notifications.bubble({ message: `Tile ${x}, ${y}` }));
+        }
+    });
+    // #endregion room-tools-tile
+
     // #region chat
     volt.chat.registerCommand(':tour-roll', (args) => {
         const sides = Number(args[0]) || 6;
@@ -147,6 +166,14 @@ const settingsAndScreen = (volt: VoltPluginApi) => {
         component: ({ target }) => <div className="tour-level">{volt.text('tour.level', { name: target.name })}</div>
     });
     // #endregion screen-infostand
+
+    // #region screen-avatar
+    volt.screen.add({
+        id: 'tour.tag',
+        place: 'avatar',
+        component: ({ target }) => (target.kind === 'user' ? <div className="tour-tag">{target.isOwn ? 'You' : target.name}</div> : null)
+    });
+    // #endregion screen-avatar
 };
 
 const notificationsAndSounds = (volt: VoltPluginApi) => {
@@ -197,6 +224,13 @@ const eventsAndHooks = (volt: VoltPluginApi) => {
         if (chat.text.includes('tour')) volt.notifications.bubble({ message: `${chat.name} talks about the tour.` });
     });
     // #endregion events
+
+    // #region events-room
+    volt.events.on('avatar.joined', (avatar) => console.info(`[tour] ${avatar.name} came in`));
+    volt.events.on('avatar.left', (avatar) => console.info(`[tour] ${avatar.name} went out`));
+    volt.events.on('furni.placed', (furni) => console.info(`[tour] ${furni.name} was placed`));
+    volt.events.on('furni.removed', (furni) => console.info(`[tour] ${furni.name} was removed`));
+    // #endregion events-room
 
     // #region hooks
     volt.hooks.on('chat.send', (chat) => {

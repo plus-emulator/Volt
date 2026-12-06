@@ -30,6 +30,7 @@ import { guard, PluginInstance, reportPluginError } from './pluginRuntime';
 import { notificationActions, pluginState, PluginStateValues } from './pluginState';
 import { addPluginProblem } from './pluginStatus';
 import { watchRoomArea } from './roomArea';
+import { watchRoomTile } from './roomTile';
 
 type ExtensionApi = Pick<
     VoltPluginApi,
@@ -64,7 +65,17 @@ const MENU_NAMES: readonly MenuName[] = [
     'chat-name',
     'navigator-room'
 ];
-const SCREEN_PLACES: readonly ScreenPlace[] = ['purse', 'room', 'hotel-view', 'user-infostand', 'own-avatar-infostand', 'pet-infostand', 'bot-infostand', 'furni-infostand'];
+const SCREEN_PLACES: readonly ScreenPlace[] = [
+    'purse',
+    'room',
+    'hotel-view',
+    'user-infostand',
+    'own-avatar-infostand',
+    'pet-infostand',
+    'bot-infostand',
+    'furni-infostand',
+    'avatar'
+];
 const HOOK_NAMES = ['chat.send', 'link.open', 'menu.open', 'notification.show'];
 const SOUND_NAME = /^[A-Za-z0-9_.-]{1,64}$/;
 const LONGEST_NOTIFICATION = 1000;
@@ -262,6 +273,13 @@ export const createExtensionApi = ({ plugin, record, ownId, text, storage }: Plu
             if (plugin.stopped) return INERT_HANDLE;
 
             return { remove: record(watchRoomArea(guard(plugin, 'area', handler))) };
+        },
+        onTileSelect: (handler) => {
+            checkFunction(handler, 'roomTools.onTileSelect()');
+
+            if (plugin.stopped) return INERT_HANDLE;
+
+            return { remove: record(watchRoomTile(guard(plugin, 'tile', handler))) };
         },
         add: (tool) => {
             const id = ownId(tool?.id);

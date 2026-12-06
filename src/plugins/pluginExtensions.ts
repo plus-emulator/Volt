@@ -3,15 +3,18 @@ import {
     GetEventDispatcher,
     GetRoomEngine,
     GetSessionDataManager,
+    IRoomUserData,
     RoomEngineObjectEvent,
     RoomObjectCategory,
+    RoomObjectOperationType,
     RoomObjectType,
     RoomObjectVariable,
     RoomSessionChatEvent,
     RoomSessionEvent,
-    SetLinkEventFilter
+    SetLinkEventFilter,
+    VoltEventType
 } from '@volt/renderer';
-import type { AvatarClicked, ChatReceived, FurniTarget, InfoStandName, MenuName, MenuTargets, PluginHookValues } from '../../packages/plugin-sdk';
+import type { ChatReceived, FurniTarget, InfoStandName, MenuName, MenuTargets, PluginHookValues, RoomAvatar } from '../../packages/plugin-sdk';
 import { AvatarInfoFurni, AvatarInfoPet, AvatarInfoRentableBot, AvatarInfoUser, ChatMessageTypeEnum, GetRoomSession } from '../api';
 import { getPlainNotificationText } from '../components/notification-center/views/native/getPlainNotificationText';
 import { PLUGIN_STATUS_LINK } from './pluginParts';
@@ -235,13 +238,49 @@ const listen = <T>(type: string, handler: (event: T) => void) => {
 };
 
 // Volt loads this file also without plugins, so these tables read the Renderer only when an event comes.
-const avatarKind = (type: number): AvatarClicked['kind'] | undefined =>
+const avatarKind = (type: number): RoomAvatar['kind'] | undefined =>
     ({
         [RoomObjectType.USER]: 'user',
         [RoomObjectType.PET]: 'pet',
         [RoomObjectType.BOT]: 'bot',
         [RoomObjectType.RENTABLE_BOT]: 'rentable-bot'
-    } as Record<number, AvatarClicked['kind']>)[type];
+    } as Record<number, RoomAvatar['kind']>)[type];
+
+/** The plain data of an avatar in the room, or null for a user data that is no avatar. Every plugin gets the same object, so it is frozen. */
+export const describeAvatar = (user: IRoomUserData | null | undefined): RoomAvatar | null => {
+    const kind = user ? avatarKind(user.type) : undefined;
+
+    if (!kind) return null;
+
+    return Object.freeze({
+        kind,
+        id: user.webID,
+        name: user.name,
+        roomIndex: user.roomIndex,
+        isOwn: user.type === RoomObjectType.USER && user.webID === GetSessionDataManager().userId
+    });
+};
+
+const isFurni = (category: number) => category === RoomObjectCategory.FLOOR || category === RoomObjectCategory.WALL;
+
+/** A furni of the room the player is in, read from its room object. Null when the room has no such furni. */
+const describeFurni = (roomId: number, id: number, category: number): FurniTarget | null => {
+    const model = GetRoomEngine().getRoomObject(roomId, id, category)?.model;
+
+    if (!model) return null;
+
+    const typeId = model.getValue<number>(RoomObjectVariable.FURNITURE_TYPE_ID);
+    const session = GetSessionDataManager();
+    const data = !Number.isInteger(typeId) ? null : category === RoomObjectCategory.WALL ? session.getWallItemData(typeId) : session.getFloorItemData(typeId);
+
+    return Object.freeze({
+        id,
+        kind: category === RoomObjectCategory.WALL ? 'wall' : 'floor',
+        typeId: Number.isInteger(typeId) ? typeId : -1,
+        name: data?.name ?? '',
+        ownerId: model.getValue<number>(RoomObjectVariable.FURNITURE_OWNER_ID) ?? -1
+    });
+};
 
 const chatReceivedKind = (type: number): ChatReceived['kind'] | undefined =>
     ({
@@ -258,33 +297,17 @@ defineEventSource('avatar.clicked', () =>
     listen<RoomEngineObjectEvent>(RoomEngineObjectEvent.SELECTED, (event) => {
         if (event.category !== RoomObjectCategory.UNIT) return;
 
-        const user = GetRoomSession()?.userDataManager.getUserDataByIndex(event.objectId);
+        const avatar = describeAvatar(GetRoomSession()?.userDataManager.getUserDataByIndex(event.objectId));
 
-        if (!user || !avatarKind(user.type)) return;
-
-        emitPluginEvent('avatar.clicked', {
-            kind: avatarKind(user.type),
-            id: user.webID,
-            name: user.name,
-            roomIndex: user.roomIndex,
-            isOwn: user.type === RoomObjectType.USER && user.webID === GetSessionDataManager().userId
-        });
+        if (avatar) emitPluginEvent('avatar.clicked', avatar);
     })
 );
 
 defineEventSource('furni.clicked', () =>
     listen<RoomEngineObjectEvent>(RoomEngineObjectEvent.SELECTED, (event) => {
-        if (event.category !== RoomObjectCategory.FLOOR && event.category !== RoomObjectCategory.WALL) return;
+        if (!isFurni(event.category)) return;
 
-        const typeId = furniTypeId(event.objectId, event.category);
-        const session = GetSessionDataManager();
-        const data = typeId < 0 ? null : event.category === RoomObjectCategory.WALL ? session.getWallItemData(typeId) : session.getFloorItemData(typeId);
-        const object = GetRoomEngine().getRoomObject(event.roomId, event.objectId, event.category);
-
-        emitPluginEvent('furni.clicked', {
-            ...furniTarget(event.objectId, event.category, data?.name ?? '', -1),
-            ownerId: object?.model?.getValue<number>(RoomObjectVariable.FURNITURE_OWNER_ID) ?? -1
-        });
+        emitPluginEvent('furni.clicked', describeFurni(event.roomId, event.objectId, event.category) ?? furniTarget(event.objectId, event.category, '', -1));
     })
 );
 
@@ -323,3 +346,123 @@ defineEventSource('purse.changed', () =>
         }
     })
 );
+
+/** The avatars of the room the player is in, by kind, id and room index, so a new avatar on a freed room index counts as new. */
+const readAvatars = (session: ReturnType<typeof GetRoomSession>) => {
+    const avatars = new Map<string, RoomAvatar>();
+
+    for (const user of session?.userDataManager.getRoomUserListSnapshot() ?? []) {
+        const avatar = describeAvatar(user);
+
+        if (avatar) avatars.set(`${avatar.kind}:${avatar.id}:${avatar.roomIndex}`, avatar);
+    }
+
+    return avatars;
+};
+
+/**
+ * Compares the avatar list with the last one. The avatars of a new room all count as joined. Leaving a room is no
+ * `avatar.left`, and the avatars that were there before the first listener came are not sent.
+ */
+const watchAvatars = (name: 'avatar.joined' | 'avatar.left') => {
+    let session = GetRoomSession();
+    let known = readAvatars(session);
+
+    const check = () => {
+        const current = GetRoomSession();
+        const avatars = readAvatars(current);
+        const isSameRoom = current === session;
+
+        if (!isSameRoom) {
+            session = current;
+            known = new Map();
+        }
+
+        const [from, to] = name === 'avatar.joined' ? [known, avatars] : [avatars, isSameRoom ? known : new Map<string, RoomAvatar>()];
+
+        known = avatars;
+
+        for (const [key, avatar] of to) if (!from.has(key)) emitPluginEvent(name, avatar);
+    };
+
+    const stopList = listen(VoltEventType.ROOM_USER_LIST_UPDATED, check);
+    const stopSession = listen(VoltEventType.ROOM_SESSION_UPDATED, check);
+
+    return () => {
+        stopList();
+        stopSession();
+    };
+};
+
+defineEventSource('avatar.joined', () => watchAvatars('avatar.joined'));
+
+defineEventSource('avatar.left', () => watchAvatars('avatar.left'));
+
+/** An event of a furni in the room the player is in, not of the room previewer. */
+const isRoomFurni = (event: RoomEngineObjectEvent) => isFurni(event.category) && event.roomId === GetRoomSession()?.roomId;
+
+/** A furni that the room holds. The furni that follows the mouse while the player places it has the id of the real one, so it is left out. */
+const describeRealFurni = (roomId: number, id: number, category: number) => {
+    const placing = GetRoomEngine().getSelectedRoomObjectData(roomId);
+
+    if (placing?.operation === RoomObjectOperationType.OBJECT_PLACE && placing.id === id && placing.category === category) return null;
+
+    return describeFurni(roomId, id, category);
+};
+
+defineEventSource('furni.placed', () =>
+    listen<RoomEngineObjectEvent>(RoomEngineObjectEvent.ADDED, (event) => {
+        const furni = isRoomFurni(event) ? describeRealFurni(event.roomId, event.objectId, event.category) : null;
+
+        if (furni) emitPluginEvent('furni.placed', furni);
+    })
+);
+
+/** A furni is gone from the room when its event comes, so this keeps what each furni of the room is. */
+defineEventSource('furni.removed', () => {
+    let session = GetRoomSession();
+    const known = new Map<string, FurniTarget>();
+    const key = (event: RoomEngineObjectEvent) => `${event.category}:${event.objectId}`;
+
+    const keepSession = () => {
+        if (GetRoomSession() === session) return;
+
+        session = GetRoomSession();
+        known.clear();
+    };
+
+    for (const category of [RoomObjectCategory.FLOOR, RoomObjectCategory.WALL]) {
+        for (const object of session ? GetRoomEngine().getRoomObjects(session.roomId, category) : []) {
+            const furni = describeRealFurni(session.roomId, object.id, category);
+
+            if (furni) known.set(`${category}:${object.id}`, furni);
+        }
+    }
+
+    const stopAdded = listen<RoomEngineObjectEvent>(RoomEngineObjectEvent.ADDED, (event) => {
+        if (!isRoomFurni(event)) return;
+
+        keepSession();
+
+        const furni = describeRealFurni(event.roomId, event.objectId, event.category);
+
+        if (furni) known.set(key(event), furni);
+    });
+
+    const stopRemoved = listen<RoomEngineObjectEvent>(RoomEngineObjectEvent.REMOVED, (event) => {
+        if (!isRoomFurni(event)) return;
+
+        keepSession();
+
+        const furni = known.get(key(event));
+
+        known.delete(key(event));
+
+        if (furni) emitPluginEvent('furni.removed', furni);
+    });
+
+    return () => {
+        stopAdded();
+        stopRemoved();
+    };
+});

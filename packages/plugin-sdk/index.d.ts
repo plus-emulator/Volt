@@ -1,6 +1,6 @@
 import type { ComponentType, CSSProperties, FC, ReactNode } from 'react';
 
-/** The stable plugin API. Version 1.4. Everything a plugin adds through it is removed when the plugin stops. */
+/** The stable plugin API. Version 1.5. Everything a plugin adds through it is removed when the plugin stops. */
 export interface VoltPluginApi {
     /** The plugin id. Every id the plugin gives starts with it and a dot, every link with it and a slash. */
     readonly id: string;
@@ -363,6 +363,17 @@ export interface PluginRoomTools {
      * of Wired. Furni are see-through while Shift is down. The handler gets the area when the mouse button goes up.
      */
     onAreaSelect(handler: (area: RoomArea) => void): PluginHandle;
+    /**
+     * Since API 1.5. While the handle lives, a click on the room floor gives the handler its tile, and the own avatar
+     * does not walk there. A click on a furni or an avatar works as usual. When two handles wait, the newest gets the tile.
+     */
+    onTileSelect(handler: (tile: RoomTile) => void): PluginHandle;
+}
+
+/** Since API 1.5. One tile of the room floor. */
+export interface RoomTile {
+    x: number;
+    y: number;
 }
 
 /** Since API 1.4. A rectangle of tiles: the corner with the lowest x and y, and its size in tiles. */
@@ -401,7 +412,10 @@ export interface PluginSettings {
     use<T>(key: string, fallback: T): T;
 }
 
-/** The fixed places for small parts: under the purse, in the room view, on the hotel view, and at the bottom of each info stand. */
+/**
+ * The places for small parts: under the purse, in the room view, on the hotel view, at the bottom of each info stand, and
+ * above each avatar in the room.
+ */
 export type ScreenPlace = keyof ScreenPlaceProps;
 
 /** The props each place gives its parts. An info stand gives who or what it shows. */
@@ -414,6 +428,11 @@ export interface ScreenPlaceProps {
     'pet-infostand': { target: PetTarget };
     'bot-infostand': { target: BotTarget };
     'furni-infostand': { target: FurniTarget };
+    /**
+     * Since API 1.5. Volt draws the part once above each avatar in the room: players, pets and bots. The part follows its
+     * avatar and takes no clicks. Draw nothing (null) for an avatar that needs no part.
+     */
+    avatar: { target: RoomAvatar };
 }
 
 export interface ScreenPart<P extends ScreenPlace = ScreenPlace> {
@@ -546,7 +565,8 @@ export interface PluginGameData {
     currency(type: number): CurrencyInfo;
 }
 
-export interface AvatarClicked {
+/** An avatar in the room: a player, a pet or a bot. */
+export interface RoomAvatar {
     kind: 'user' | 'pet' | 'bot' | 'rentable-bot';
     /** The user id, pet id or bot id. */
     id: number;
@@ -554,6 +574,8 @@ export interface AvatarClicked {
     roomIndex: number;
     isOwn: boolean;
 }
+
+export type AvatarClicked = RoomAvatar;
 
 export interface ChatReceived {
     roomIndex: number;
@@ -569,6 +591,14 @@ export interface PluginEventValues {
     'room.entered': { roomId: number };
     'room.left': { roomId: number };
     'avatar.clicked': AvatarClicked;
+    /** Since API 1.5. An avatar came into the room. When the player enters a room, it comes for each avatar there. */
+    'avatar.joined': RoomAvatar;
+    /** Since API 1.5. An avatar left the room. It does not come when the player leaves the room: then `room.left` comes. */
+    'avatar.left': RoomAvatar;
+    /** Since API 1.5. A furni came into the room. When the player enters a room, it comes for each furni there. */
+    'furni.placed': FurniTarget;
+    /** Since API 1.5. A furni left the room: picked up or deleted. It does not come when the player leaves the room. */
+    'furni.removed': FurniTarget;
     'furni.clicked': FurniTarget;
     'chat.received': ChatReceived;
     /** -1 is credits. */

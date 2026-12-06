@@ -26,7 +26,7 @@ import { publicParts } from './publicParts';
 import { getServerList, keepLastMessages, listenForServerPlugins, onServerList, replayLastMessages, signalReady } from './serverLink';
 import { themeStarted } from './startTheme';
 
-const API_VERSION = { major: 1, minor: 4 };
+const API_VERSION = { major: 1, minor: 5 };
 const ACTIVATE_TIME_LIMIT_MS = 3_000;
 /** Client parts that need a server part stay off when no list of server plugins comes in this time after the hotel is on screen. */
 const LIST_TIME_LIMIT_MS = 10_000;
