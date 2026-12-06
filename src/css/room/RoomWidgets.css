@@ -1123,6 +1123,14 @@
     padding: 0 3px 3px;
 }
 
+.air-avatar-menu-form > input {
+    height: 22px;
+    padding: 0 4px;
+    border-radius: 3px;
+    font-size: 12px;
+    line-height: 20px;
+}
+
 .air-avatar-menu-buttons > .volt-context-menu-item + .volt-context-menu-item {
     border-top: 0;
 }
