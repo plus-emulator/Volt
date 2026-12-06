@@ -1,6 +1,6 @@
 import { CollectibleMintableItemData } from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
-import { FriendlyTime, GetCollectibleProductName, LocalizeText } from '../../api';
+import { FriendlyTime, GetCollectibleProductName, IsPhoneLayout, LocalizeText, useVoltLayout } from '../../api';
 import lockClosed from '../../assets/images/collectibles/collectables-lock-closed.png';
 import lockOpen from '../../assets/images/collectibles/collectables-lock-open.png';
 import emeraldTiny from '../../assets/images/collectibles/pursearea-tiny-emerald-icon.png';
@@ -9,6 +9,7 @@ import { GetMintableProduct, useCollectiblesMinting } from '../../hooks/collecti
 import { usePurse } from '../../hooks/purse';
 import { CollectibleGridItemView } from './CollectibleGridItemView';
 import { CollectibleProductPreviewView } from './CollectibleProductImageView';
+import { CollectiblesPhoneLoadingView, CollectiblesPhonePanelView, CollectiblesPhoneTabView } from './CollectiblesPhoneView';
 import { CollectiblesHtmlText, CollectiblesPreviewBackground } from './CollectiblesSharedView';
 import { at, HubLoadingView, ShinyButton, SlotBorder } from './CollectiblesSkinView';
 
@@ -46,6 +47,7 @@ interface CollectiblesMintingTabViewProps {
 export const CollectiblesMintingTabView: FC<CollectiblesMintingTabViewProps> = ({ visible, activation, onNotEnoughEmeralds }) => {
     const { ready, mintingEnabled, items, amounts, selectedIndex, setSelectedIndex, selected, isMinting, isConfirming, mint } = useCollectiblesMinting(activation);
     const { getCurrencyAmount } = usePurse();
+    const isPhone = IsPhoneLayout(useVoltLayout());
     const [timeBar, setTimeBar] = useState<TimeBar>(() => ({ width: 120, text: LocalizeText('collectibles.preview.time_left') }));
     const [now, setNow] = useState(() => Date.now());
     const hasWallet = activation.wallet !== null;
@@ -83,6 +85,78 @@ export const CollectiblesMintingTabView: FC<CollectiblesMintingTabViewProps> = (
         mint();
     };
 
+    const mintItems = items.map((item, index) => (
+        <CollectibleGridItemView
+            key={`${item.itemType}-${item.itemTypeId}-${index}`}
+            active={selectedIndex === index}
+            complete={false}
+            height={61}
+            product={GetMintableProduct(item)}
+            onClick={() => setSelectedIndex(index)}
+        >
+            <div className="volt-collectibles-abs" style={at(0, 45, 50, 16)}>
+                <SlotBorder color={amounts[index] > 0 ? 0x337c00 : 0x718daa} style={at(3, 1, 44, 12)} />
+                <div className="volt-collectibles-text is-tiny is-center is-white" style={at(0, 0, 50, 15)}>{amounts[index] > 0 ? `x${amounts[index]}` : '-'}</div>
+            </div>
+        </CollectibleGridItemView>
+    ));
+
+    const previewPanel = (
+        <CollectiblesPreviewBackground>
+            <CollectibleProductPreviewView fullPreviewer={false} product={selected ? GetMintableProduct(selected) : null} />
+            <div className="volt-collectibles-shade-d6" style={at(0, 0, 290, 26)}>
+                <div className="volt-collectibles-text is-center is-white" style={at(0, 5, 290, 17)}>{selected ? GetCollectibleProductName(GetMintableProduct(selected)) : ''}</div>
+            </div>
+            <div className="volt-collectibles-mint-collect" style={at(182, 180, 100, 30)}>
+                <div className="volt-collectibles-text is-white">{String(selected?.price ?? 0)}</div>
+                <span className="volt-collectibles-spacer" style={{ width: 3 }} />
+                <img alt="" className="volt-collectibles-row-icon" draggable={false} src={emeraldTiny} />
+                <span className="volt-collectibles-spacer" style={{ width: 7 }} />
+                <ShinyButton caption={LocalizeText('collectibles.collect')} color={0x01a101} disabled={!canMint} style={{ position: 'relative', width: 62, height: 30 }} onClick={collect} />
+            </div>
+            {amount === 0 && (
+                <SlotBorder blend={0.82} color={0x5a1003} style={at(4, 30, 282, 50)}>
+                    <CollectiblesHtmlText className="is-small is-center is-white" html={LocalizeText('shop.minting.no_furni')} style={at(4, 16, 274, 16)} />
+                </SlotBorder>
+            )}
+            <div className="volt-collectibles-shade-aa" style={at(0, 214, 290, 46)}>
+                <div className="volt-collectibles-abs" style={at(64, 0, 226, 46)}>
+                    <CollectiblesHtmlText
+                        className="is-small is-white"
+                        html={LocalizeText(selected?.regionLocked ? 'shop.minting.region_locked' : 'shop.minting.region_unlocked')}
+                        style={at(0, 4, 290, 17)}
+                    />
+                    <div className="volt-collectibles-progress-bar" style={at(0, 24, 220, 18)}>
+                        <div className="volt-collectibles-abs" style={at(1, 1, 220, 16)}>
+                            <div className="volt-collectibles-progress-top" style={at(0, 0, timeBar.width, 8)} />
+                            <div className="volt-collectibles-progress-bottom" style={at(0, 8, timeBar.width, 8)} />
+                        </div>
+                        <div className="volt-collectibles-text is-small is-center is-white" style={at(0, 1, 220, 16)}>{timeBar.text}</div>
+                    </div>
+                </div>
+            </div>
+            <img alt="" className="volt-collectibles-abs" draggable={false} src={selected?.regionLocked ? lockClosed : lockOpen} style={at(7, 208, selected?.regionLocked ? 52 : 51, 46)} />
+        </CollectiblesPreviewBackground>
+    );
+
+    if (isPhone) {
+        return (
+            <CollectiblesPhoneTabView visible={visible}>
+                {!ready && <CollectiblesPhoneLoadingView />}
+                {ready && (
+                    <>
+                        <div className="volt-collectibles-phone-intro">
+                            <div className="volt-collectibles-phone-heading">{LocalizeText('shop.minting.info.title')}</div>
+                            <div>{LocalizeText('shop.minting.info.description')}</div>
+                        </div>
+                        {items.length > 0 && <CollectiblesPhonePanelView height={260}>{previewPanel}</CollectiblesPhonePanelView>}
+                        <div className="volt-collectibles-grid is-phone">{mintItems}</div>
+                    </>
+                )}
+            </CollectiblesPhoneTabView>
+        );
+    }
+
     return (
         <div className="volt-collectibles-abs" style={at(0, 125, 490, 430, { display: visible ? undefined : 'none' })}>
             <div className="volt-collectibles-abs" style={at(0, 0, 490, 430, { display: ready ? undefined : 'none' })}>
@@ -90,59 +164,11 @@ export const CollectiblesMintingTabView: FC<CollectiblesMintingTabViewProps> = (
                 <div className="volt-collectibles-text is-wrap" style={at(0, 22, 480, 35)}>{LocalizeText('shop.minting.info.description')}</div>
                 <div className="volt-collectibles-abs" style={at(4, 60, 480, 262)}>
                     <div className="volt-collectibles-grid" style={at(0, 0, 179, 260)}>
-                        {items.map((item, index) => (
-                            <CollectibleGridItemView
-                                key={`${item.itemType}-${item.itemTypeId}-${index}`}
-                                active={selectedIndex === index}
-                                complete={false}
-                                height={61}
-                                product={GetMintableProduct(item)}
-                                onClick={() => setSelectedIndex(index)}
-                            >
-                                <div className="volt-collectibles-abs" style={at(0, 45, 50, 16)}>
-                                    <SlotBorder color={amounts[index] > 0 ? 0x337c00 : 0x718daa} style={at(3, 1, 44, 12)} />
-                                    <div className="volt-collectibles-text is-tiny is-center is-white" style={at(0, 0, 50, 15)}>{amounts[index] > 0 ? `x${amounts[index]}` : '-'}</div>
-                                </div>
-                            </CollectibleGridItemView>
-                        ))}
+                        {mintItems}
                     </div>
                     {items.length > 0 && (
                         <div className="volt-collectibles-abs" style={at(191, 0, 290, 260)}>
-                            <CollectiblesPreviewBackground>
-                                <CollectibleProductPreviewView fullPreviewer={false} product={selected ? GetMintableProduct(selected) : null} />
-                                <div className="volt-collectibles-shade-d6" style={at(0, 0, 290, 26)}>
-                                    <div className="volt-collectibles-text is-center is-white" style={at(0, 5, 290, 17)}>{selected ? GetCollectibleProductName(GetMintableProduct(selected)) : ''}</div>
-                                </div>
-                                <div className="volt-collectibles-mint-collect" style={at(182, 180, 100, 30)}>
-                                    <div className="volt-collectibles-text is-white">{String(selected?.price ?? 0)}</div>
-                                    <span className="volt-collectibles-spacer" style={{ width: 3 }} />
-                                    <img alt="" className="volt-collectibles-row-icon" draggable={false} src={emeraldTiny} />
-                                    <span className="volt-collectibles-spacer" style={{ width: 7 }} />
-                                    <ShinyButton caption={LocalizeText('collectibles.collect')} color={0x01a101} disabled={!canMint} style={{ position: 'relative', width: 62, height: 30 }} onClick={collect} />
-                                </div>
-                                {amount === 0 && (
-                                    <SlotBorder blend={0.82} color={0x5a1003} style={at(4, 30, 282, 50)}>
-                                        <CollectiblesHtmlText className="is-small is-center is-white" html={LocalizeText('shop.minting.no_furni')} style={at(4, 16, 274, 16)} />
-                                    </SlotBorder>
-                                )}
-                                <div className="volt-collectibles-shade-aa" style={at(0, 214, 290, 46)}>
-                                    <div className="volt-collectibles-abs" style={at(64, 0, 226, 46)}>
-                                        <CollectiblesHtmlText
-                                            className="is-small is-white"
-                                            html={LocalizeText(selected?.regionLocked ? 'shop.minting.region_locked' : 'shop.minting.region_unlocked')}
-                                            style={at(0, 4, 290, 17)}
-                                        />
-                                        <div className="volt-collectibles-progress-bar" style={at(0, 24, 220, 18)}>
-                                            <div className="volt-collectibles-abs" style={at(1, 1, 220, 16)}>
-                                                <div className="volt-collectibles-progress-top" style={at(0, 0, timeBar.width, 8)} />
-                                                <div className="volt-collectibles-progress-bottom" style={at(0, 8, timeBar.width, 8)} />
-                                            </div>
-                                            <div className="volt-collectibles-text is-small is-center is-white" style={at(0, 1, 220, 16)}>{timeBar.text}</div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <img alt="" className="volt-collectibles-abs" draggable={false} src={selected?.regionLocked ? lockClosed : lockOpen} style={at(7, 208, selected?.regionLocked ? 52 : 51, 46)} />
-                            </CollectiblesPreviewBackground>
+                            {previewPanel}
                         </div>
                     )}
                 </div>
