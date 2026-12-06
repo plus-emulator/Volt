@@ -65,59 +65,61 @@ export const CollectiblesHubWindow: FC<{}> = () => {
                 uniqueKey="collectibles-hub"
             >
                 <VoltCardHeaderView headerText={LocalizeText('collectibles.title')} onCloseClick={hide} />
-                <div className="volt-collectibles-hub-content">
-                    <div className="volt-collectibles-abs is-clipped" style={at(-5, -2, 500, 122)}>
-                        <SlotBorder color={0x2c1d29} style={at(0, 0, 498, 125)}>
-                            <TintedBitmap color={0x804138} src={scoreBackgroundGradient} stretchY={false} style={at(0, 0, 498, 122)} />
-                            <TintedBitmap blend={0.25} color={0xfc7c5a} src={scoreBackground} stretchX={false} stretchY={false} style={at(0, 0, 166, 121)} />
-                            <TintedBitmap blend={0.25} color={0xfc7c5a} src={scoreBackgroundRight} stretchX={false} stretchY={false} style={at(332, -160, 166, 286)} />
-                            <TintedBitmap color={levelColor} src={scoreElement2} style={at(0, 17, 300, 54)} />
-                            <TintedBitmap color={levelColor} src={scoreElement} stretchX={false} stretchY={false} style={at(299, 17, 92, 72)} />
-                            <TintedBitmap position="center" src={cabinetElement} stretchX={false} stretchY={false} style={at(-2, -1, 130, 128)} />
-                            <div className="volt-collectibles-abs" style={at(116, 21, 220, 45)}>
-                                <div className="volt-collectibles-text is-score is-right" style={at(0, 0, 158, 18)}>{LocalizeText('collectibles.score')}</div>
-                                <div className="volt-collectibles-text is-score is-nowrap" style={at(158, 0, 62, 18)}>{String(score.score)}</div>
-                                <div className="volt-collectibles-text is-score is-right" style={at(0, 26, 158, 18)}>{LocalizeText('collectibles.high_score')}</div>
-                                <div className="volt-collectibles-text is-score is-nowrap" style={at(158, 26, 62, 18)}>{String(score.highestScore)}</div>
-                            </div>
-                            <img alt="" className="volt-collectibles-abs" draggable={false} src={levelBackground} style={at(335, 2, 64, 68)} />
-                            <div className="volt-collectibles-abs" style={at(344, 16, 45, 35)}>
-                                <div className="volt-collectibles-text is-level is-center" style={at(2, 0, 40, 26)}>{String(level)}</div>
-                                <div className="volt-collectibles-text is-level-title is-center" style={at(3, 22, 41, 14)}>{LocalizeText('collectibles.level').toUpperCase()}</div>
-                            </div>
-                            <SlotBorder color={0xa99490} style={at(419, 18, 70, 22)}>
-                                <SlotBorder color={0x3a2f29} style={at(1, 1, 68, 20)}>
-                                    <div className="volt-collectibles-text is-center is-white is-counter" style={at(2, 0, 45, 20)}>{String(getCurrencyAmount(1001))}</div>
+                <div className="volt-collectibles-hub-viewport">
+                    <div className="volt-collectibles-hub-content">
+                        <div className="volt-collectibles-abs is-clipped" style={at(-5, -2, 500, 122)}>
+                            <SlotBorder color={0x2c1d29} style={at(0, 0, 498, 125)}>
+                                <TintedBitmap color={0x804138} src={scoreBackgroundGradient} stretchY={false} style={at(0, 0, 498, 122)} />
+                                <TintedBitmap blend={0.25} color={0xfc7c5a} src={scoreBackground} stretchX={false} stretchY={false} style={at(0, 0, 166, 121)} />
+                                <TintedBitmap blend={0.25} color={0xfc7c5a} src={scoreBackgroundRight} stretchX={false} stretchY={false} style={at(332, -160, 166, 286)} />
+                                <TintedBitmap color={levelColor} src={scoreElement2} style={at(0, 17, 300, 54)} />
+                                <TintedBitmap color={levelColor} src={scoreElement} stretchX={false} stretchY={false} style={at(299, 17, 92, 72)} />
+                                <TintedBitmap position="center" src={cabinetElement} stretchX={false} stretchY={false} style={at(-2, -1, 130, 128)} />
+                                <div className="volt-collectibles-abs" style={at(116, 21, 220, 45)}>
+                                    <div className="volt-collectibles-text is-score is-right" style={at(0, 0, 158, 18)}>{LocalizeText('collectibles.score')}</div>
+                                    <div className="volt-collectibles-text is-score is-nowrap" style={at(158, 0, 62, 18)}>{String(score.score)}</div>
+                                    <div className="volt-collectibles-text is-score is-right" style={at(0, 26, 158, 18)}>{LocalizeText('collectibles.high_score')}</div>
+                                    <div className="volt-collectibles-text is-score is-nowrap" style={at(158, 26, 62, 18)}>{String(score.highestScore)}</div>
+                                </div>
+                                <img alt="" className="volt-collectibles-abs" draggable={false} src={levelBackground} style={at(335, 2, 64, 68)} />
+                                <div className="volt-collectibles-abs" style={at(344, 16, 45, 35)}>
+                                    <div className="volt-collectibles-text is-level is-center" style={at(2, 0, 40, 26)}>{String(level)}</div>
+                                    <div className="volt-collectibles-text is-level-title is-center" style={at(3, 22, 41, 14)}>{LocalizeText('collectibles.level').toUpperCase()}</div>
+                                </div>
+                                <SlotBorder color={0xa99490} style={at(419, 18, 70, 22)}>
+                                    <SlotBorder color={0x3a2f29} style={at(1, 1, 68, 20)}>
+                                        <div className="volt-collectibles-text is-center is-white is-counter" style={at(2, 0, 45, 20)}>{String(getCurrencyAmount(1001))}</div>
+                                    </SlotBorder>
                                 </SlotBorder>
+                                <img alt="" className="volt-collectibles-abs" draggable={false} src={emeraldIcon} style={at(466, 17, 24, 24)} />
                             </SlotBorder>
-                            <img alt="" className="volt-collectibles-abs" draggable={false} src={emeraldIcon} style={at(466, 17, 24, 24)} />
-                        </SlotBorder>
-                        {/* tab_bg is a child of the 122px header container, so the header clips its bottom 8px. */}
-                        {tabsWidth > 350 && <SlotBorder blend={0.4} color={0x000000} style={at(-2, 91, 502, 39)} />}
-                    </div>
-                    <div className="volt-collectibles-abs" style={at(-5, 89, 498, 34)}>
-                        {visibleTabs.map((entry, index) => (
-                            <button
-                                key={entry.tab}
-                                className={`volt-collectibles-tab ${currentTab === entry.tab ? 'is-selected' : ''}`}
-                                style={at(tabLefts[index], 0, entry.width, 32)}
-                                type="button"
-                                onClick={() => setCurrentTab(entry.tab)}
-                            >
-                                {LocalizeText(entry.caption)}
-                            </button>
-                        ))}
-                    </div>
-                    <CollectiblesRewardsTabView visible={currentTab === 'rewards'} walletAddresses={walletAddresses} />
-                    <CollectiblesCollectionsTabView activation={activation} visible={currentTab === 'collections'} wallets={wallets} onSelectWallet={selectWallet} />
-                    {/* Mount order follows CollectiblesView.initWidgets, so the tabs send their first requests in AIR's order. */}
-                    <CollectiblesMintingTabView activation={activation} visible={currentTab === 'minting'} onNotEnoughEmeralds={alertNotEnoughActivityPoints} />
-                    <CollectiblesShopTabView activeWallet={activation.wallet} level={score.level} visible={currentTab === 'shop'} onNotEnoughEmeralds={alertNotEnoughActivityPoints} onPurchase={showPurchase} />
-                    <div className="volt-collectibles-abs" style={at(0, 125, 390, 419, { display: currentTab === 'info' ? undefined : 'none' })}>
-                        <div className="volt-collectibles-text is-bold" style={at(0, 4, 480, 17)}>{LocalizeText('collectibles.info.title')}</div>
-                        <CollectiblesHtmlText html={LocalizeText('collectibles.info.hub')} style={at(0, 22, 480, 50)} />
-                        <CollectiblesHtmlText html={LocalizeText('collectibles.info.emeralds')} style={at(0, 75, 480, 60)} />
-                        <img alt="" className="volt-collectibles-abs" draggable={false} src={collectionDefault} style={at(128, 155, 216, 264)} />
+                            {/* tab_bg is a child of the 122px header container, so the header clips its bottom 8px. */}
+                            {tabsWidth > 350 && <SlotBorder blend={0.4} color={0x000000} style={at(-2, 91, 502, 39)} />}
+                        </div>
+                        <div className="volt-collectibles-abs" style={at(-5, 89, 498, 34)}>
+                            {visibleTabs.map((entry, index) => (
+                                <button
+                                    key={entry.tab}
+                                    className={`volt-collectibles-tab ${currentTab === entry.tab ? 'is-selected' : ''}`}
+                                    style={at(tabLefts[index], 0, entry.width, 32)}
+                                    type="button"
+                                    onClick={() => setCurrentTab(entry.tab)}
+                                >
+                                    {LocalizeText(entry.caption)}
+                                </button>
+                            ))}
+                        </div>
+                        <CollectiblesRewardsTabView visible={currentTab === 'rewards'} walletAddresses={walletAddresses} />
+                        <CollectiblesCollectionsTabView activation={activation} visible={currentTab === 'collections'} wallets={wallets} onSelectWallet={selectWallet} />
+                        {/* Mount order follows CollectiblesView.initWidgets, so the tabs send their first requests in AIR's order. */}
+                        <CollectiblesMintingTabView activation={activation} visible={currentTab === 'minting'} onNotEnoughEmeralds={alertNotEnoughActivityPoints} />
+                        <CollectiblesShopTabView activeWallet={activation.wallet} level={score.level} visible={currentTab === 'shop'} onNotEnoughEmeralds={alertNotEnoughActivityPoints} onPurchase={showPurchase} />
+                        <div className="volt-collectibles-abs" style={at(0, 125, 390, 419, { display: currentTab === 'info' ? undefined : 'none' })}>
+                            <div className="volt-collectibles-text is-bold" style={at(0, 4, 480, 17)}>{LocalizeText('collectibles.info.title')}</div>
+                            <CollectiblesHtmlText html={LocalizeText('collectibles.info.hub')} style={at(0, 22, 480, 50)} />
+                            <CollectiblesHtmlText html={LocalizeText('collectibles.info.emeralds')} style={at(0, 75, 480, 60)} />
+                            <img alt="" className="volt-collectibles-abs" draggable={false} src={collectionDefault} style={at(128, 155, 216, 264)} />
+                        </div>
                     </div>
                 </div>
             </VoltCardView>

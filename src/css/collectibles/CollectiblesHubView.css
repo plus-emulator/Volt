@@ -27,6 +27,26 @@
     height: 559px;
 }
 
+.volt-collectibles-hub-viewport {
+    display: contents;
+}
+
+/* Touch windows have a taller title and can be narrower than the layout, so the content scrolls below the title. */
+html[data-volt-touch='on'] .volt-collectibles-hub-viewport {
+    position: absolute;
+    top: calc(var(--volt-touch-header) + 3px);
+    right: 0;
+    bottom: 6px;
+    left: 0;
+    display: block;
+    overflow: auto;
+}
+
+html[data-volt-touch='on'] .volt-collectibles-hub-content {
+    top: 2px;
+    left: max(5px, calc(50% - 244px));
+}
+
 .volt-collectibles-abs,
 .volt-collectibles-centered,
 .volt-collectibles-bitmap,
