@@ -169,11 +169,12 @@ export const InfoStandBadgeSlotView: FC<InfoStandBadgeSlotProps> = ({ slotIndex,
         [isOwnUser, slotIndex, swapBadges, setBadgeAtSlot]
     );
 
-    const playGlow = useCallback(() => {
-        if (!badgeCode) return;
-
-        setGlowColor(getBadgeGlowColor(badgeCode));
+    // The rarity is looked up on hover, because the badge stats may load after the slot first renders.
+    const findGlow = useCallback(() => {
+        if (badgeCode) setGlowColor(getBadgeGlowColor(badgeCode));
     }, [badgeCode]);
+
+    useEffect(() => setGlowColor(null), [badgeCode]);
 
     const handleSlotClick = useCallback(() => {
         if (!isOwnUser || badgeCode || !slotRef.current) return;
@@ -213,11 +214,10 @@ export const InfoStandBadgeSlotView: FC<InfoStandBadgeSlotProps> = ({ slotIndex,
                     ${isDragging ? 'opacity-30' : ''}
                     ${isDragOver ? 'is-drag-over' : ''}
                     ${justDropped ? 'animate-drop-settle' : ''}
-                    ${glowColor ? 'is-glowing' : ''}`}
+                    ${glowColor ? 'has-glow' : ''}`}
                 draggable={isOwnUser && !!badgeCode}
                 style={glowColor ? ({ '--badge-glow': glowColor } as CSSProperties) : undefined}
-                onAnimationEnd={() => setGlowColor(null)}
-                onMouseEnter={playGlow}
+                onMouseEnter={findGlow}
                 onDragEnd={onDragEnd}
                 onDragLeave={onDragLeave}
                 onDragOver={onDragOver}
