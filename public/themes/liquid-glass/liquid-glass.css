@@ -26,9 +26,10 @@
     --lg-accent-depth: 0 0 0 0.5px rgba(16, 22, 40, 0.6), 0 1px 2px rgba(16, 22, 40, 0.2), 0 2px 6px -2px rgba(16, 22, 40, 0.3);
     --lg-accent-depth-pressed: 0 0 0 0.5px rgba(16, 22, 40, 0.6), 0 1px 1px rgba(16, 22, 40, 0.18);
     --lg-accent-label: #ffffff;
+    --lg-accent-focus: #63c5e9;
     /* Text pictures on the main action: transparent ones are painted in the label colour, whatever colour they have.
        White text on black is laid over with a blend mode and a last filter step. */
-    --lg-accent-picture: brightness(0) invert(1);
+    --lg-accent-picture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0.1 0.85 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3C/svg%3E#t");
     --lg-accent-blend: screen;
     --lg-accent-blend-picture: none;
     /* The same for a button of a main action kind that a window shows as a plain pill. */
@@ -362,14 +363,12 @@ html:not([data-volt-touch='on']) .messenger-window > .messenger-minimize {
 /* The help page header is 1 px higher than the header of the other windows; its close button and title move down to
    the same place. */
 html:not([data-volt-touch='on']) .volt-card-shell.habbopages.volt-card-frame-3 > .volt-card-header-shell {
-    translate: var(--lg-press-shift);
-    scale: var(--lg-press-scale);
+    translate: 0 1px;
 }
 
 /* The help alerts place their title 1 px higher than the other windows. */
 .volt-help-alert > [data-volt-part='window-header'] [data-volt-part='window-title'] {
-    translate: var(--lg-press-shift);
-    scale: var(--lg-press-scale);
+    translate: 0 1px;
 }
 
 /* The help button next to the close button: a white round button with a question mark. */
@@ -1826,8 +1825,7 @@ html:not([data-volt-touch='on']) [data-volt-part='chat-field'].swf-chat-input {
 
 /* The text box sits 1 px above the middle of the pill; 1 px lower its capitals are in the middle. */
 html:not([data-volt-touch='on']) [data-volt-part='chat-field'] .swf-chat-input-field {
-    translate: var(--lg-press-shift);
-    scale: var(--lg-press-scale);
+    translate: 0 1px;
 }
 
 [data-volt-part='chat-field'] .swf-chat-style-trigger {
@@ -2967,8 +2965,7 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
 }
 
 .volt-navigator-air__quick-toggle img {
-    translate: var(--lg-press-shift);
-    scale: var(--lg-press-scale);
+    translate: 0 1px;
 }
 
 .volt-navigator-air__tab.is-active .volt-navigator-air__tab-label {
@@ -5376,8 +5373,7 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
 
 /* The room name sits in the middle of its bar. */
 .native0-list > div > div:has(> .native0-button) > div:first-child {
-    translate: var(--lg-press-shift);
-    scale: var(--lg-press-scale);
+    translate: 0 1px;
 }
 
 .native0-list > div > div:has(> .native0-button) > div:first-child canvas {
@@ -5745,8 +5741,7 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
 }
 
 .volt-help-alert-ok-label {
-    translate: var(--lg-press-shift);
-    scale: var(--lg-press-scale);
+    translate: 0 1px;
 }
 
 /* The band with the reported user or room is a white card inside the window, with dark texts. */
@@ -5940,8 +5935,7 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
 
 /* The text pictures have more room below the letters than above, so the labels move down to the middle. */
 :is(.volt-room-settings, .volt-ros-confirm, .volt-ros-filter) .ros-button-label {
-    translate: var(--lg-press-shift);
-    scale: var(--lg-press-scale);
+    translate: 0 1px;
 }
 
 :is(.volt-room-settings, .volt-ros-confirm, .volt-ros-filter) .ros-button:hover {
@@ -6336,8 +6330,7 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
 /* The text picture has more room below the letters than above, so the label moves down to the middle. */
 .fp-bc-btn-label {
     margin-top: 0;
-    translate: var(--lg-press-shift);
-    scale: var(--lg-press-scale);
+    translate: 0 1px;
 }
 
 .volt-floorplan-window .fp-bc-btn.is-save {
@@ -8203,8 +8196,7 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 /* The button label sits in the middle of its pill, on the line of the Cancel link, and the button ends where the
    fields above it end. */
 .volt-group-native__button > .volt-group-native__text {
-    translate: var(--lg-press-shift);
-    scale: var(--lg-press-scale);
+    translate: 0 1px;
 }
 
 .volt-group-native__footer > .volt-group-native__text.is-link {

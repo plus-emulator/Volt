@@ -29,13 +29,14 @@ html[data-volt-color-scheme='dark'] {
     /* On dark glass the main action is a capsule of light porcelain glass with a dark label: the brightest part of the
        window, lit along its rims, with a soft glow inside its lower edge. */
     --lg-accent-rims: linear-gradient(180deg, #ffffff, rgba(255, 255, 255, 0) 1.5px), linear-gradient(0deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 1.5px);
-    --lg-accent: var(--lg-accent-rims), radial-gradient(90% 120% at 50% 135%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 70%), linear-gradient(180deg, #f3f5f8, #dfe3ea);
-    --lg-accent-hover: var(--lg-accent-rims), radial-gradient(90% 120% at 50% 135%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%), linear-gradient(180deg, #fbfcfd, #e8ebf0);
-    --lg-accent-pressed: linear-gradient(180deg, rgba(16, 22, 40, 0.14), rgba(16, 22, 40, 0) 3px), linear-gradient(180deg, #d7dbe2, #ced3dc);
+    --lg-accent: var(--lg-accent-rims), radial-gradient(90% 120% at 50% 135%, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 70%), linear-gradient(180deg, #e9ecf1, #d2d7df);
+    --lg-accent-hover: var(--lg-accent-rims), radial-gradient(90% 120% at 50% 135%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 70%), linear-gradient(180deg, #fafbfc, #e7eaef);
+    --lg-accent-pressed: linear-gradient(180deg, rgba(16, 22, 40, 0.14), rgba(16, 22, 40, 0) 3px), linear-gradient(180deg, #cbd0d8, #c1c7d0);
     --lg-accent-depth: 0 0 0 0.5px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.35), 0 3px 8px -3px rgba(0, 0, 0, 0.55);
     --lg-accent-depth-pressed: 0 0 0 0.5px rgba(0, 0, 0, 0.55), 0 1px 1px rgba(0, 0, 0, 0.3);
     --lg-accent-label: #16191f;
-    --lg-accent-picture: brightness(0) invert(0.09);
+    --lg-accent-focus: #1a7499;
+    --lg-accent-picture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='0 0 0 0 .086 0 0 0 0 .098 0 0 0 0 .122 0 0 0 1 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0.1 0.85 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3C/svg%3E#t");
     --lg-accent-blend: multiply;
     --lg-accent-blend-picture: invert(1);
     --lg-plain-picture: brightness(0) invert(0.91);
@@ -300,14 +301,6 @@ html[data-volt-color-scheme='dark'] {
 :where(html[data-volt-color-scheme='dark']) .habbicon-hub-window .habbicon-hub-popup::after {
     border-color: var(--lg-hairline-strong);
     background: var(--lg-card);
-}
-
-:where(html[data-volt-color-scheme='dark']) :is(.habbicon-hub-window, .habbicon-purchase-window) .habbicon-action:hover {
-    background: var(--lg-accent-hover);
-}
-
-:where(html[data-volt-color-scheme='dark']) :is(.habbicon-hub-window, .habbicon-purchase-window) .habbicon-action:active {
-    background: var(--lg-accent-pressed);
 }
 
 :where(html[data-volt-color-scheme='dark']) .habbicon-purchase-window .habbicon-purchase-preview > img {
@@ -825,14 +818,6 @@ html:where([data-volt-color-scheme='dark'])[data-volt-device='phone'] .volt-navi
     :where(html[data-volt-color-scheme='dark']) .snowwar-games-left-band > .snowwar-text {
         color: var(--lg-text) !important;
     }
-}
-
-:where(html[data-volt-color-scheme='dark']) .snowwar-play-button:hover {
-    background: var(--lg-accent-hover);
-}
-
-:where(html[data-volt-color-scheme='dark']) .snowwar-play-button:active {
-    background: var(--lg-accent-pressed);
 }
 
 html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-reward-track .volt-rt-touch {
