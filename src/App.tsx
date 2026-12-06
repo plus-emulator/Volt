@@ -13,6 +13,7 @@ import {
 } from '@volt/renderer';
 import { FC, useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { HOTEL_SESSION_CHANNEL } from './api/user/LogOut';
+import { GetAppViewportSize } from './api/utils/AppViewportSize';
 import { startHotelRuntime } from './boot/HotelRuntime';
 import { Base } from './common';
 import { LoadingView } from './components/loading/LoadingView';
@@ -35,22 +36,8 @@ import { clearBuildersClubStatus, listenForBuildersClubStatus } from './state/bu
 import { clearPerkAllowances, listenForPerkAllowances } from './state/perkAllowancesStore';
 import { SharedHookRegistry } from './state/useSharedHook';
 
-const getViewportDimensions = () => {
-    const viewport = window.visualViewport;
-    const innerWidth = window.innerWidth;
-    const innerHeight = window.innerHeight;
-    const keyboardOpen = !!viewport && innerHeight - viewport.height - viewport.offsetTop > 80;
-    const width = Math.max(1, Math.floor(viewport && Math.abs(viewport.scale - 1) > 0.01 ? viewport.width : innerWidth));
-    const height = Math.max(1, Math.floor(keyboardOpen && viewport ? viewport.height : innerHeight));
-
-    return { width, height };
-};
-
 const syncViewportCssVars = () => {
-    const { width, height } = getViewportDimensions();
-
-    document.documentElement.style.setProperty('--volt-app-width', `${width}px`);
-    document.documentElement.style.setProperty('--volt-app-height', `${height}px`);
+    document.documentElement.style.setProperty('--volt-app-height', `${GetAppViewportSize().height}px`);
 };
 
 // bootstrap.ts starts the socket itself when the page was opened with a hand-off ticket.
@@ -238,7 +225,7 @@ export const App: FC<{}> = (props) => {
         if (prepareStartedRef.current) return;
         prepareStartedRef.current = true;
 
-        const { width, height } = getViewportDimensions();
+        const { width, height } = GetAppViewportSize();
 
         prepare(width, height);
 

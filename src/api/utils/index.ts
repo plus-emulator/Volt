@@ -1,3 +1,4 @@
+export * from './AppViewportSize';
 export * from './CloneObject';
 export * from './ColorTransitioner';
 export * from './ColorUtils';
