@@ -380,6 +380,11 @@ html[data-volt-device='tablet'] .volt-touch-infosheet {
     }
 }
 
+/* The bot and pet InfoStands stay above the toolbar and the chat bar. */
+html[data-volt-touch='on'] .volt-infostand-dock {
+    bottom: calc(var(--volt-bottom-hud-height) + 6px);
+}
+
 /* ---------- Context menus ---------- */
 
 html[data-volt-touch='on'] .volt-context-menu:not(.air-name-bubble) {
