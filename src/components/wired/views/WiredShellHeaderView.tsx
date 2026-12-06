@@ -38,7 +38,7 @@ export const WiredShellHeaderView: FC<WiredShellHeaderViewProps> = ({ shellStyle
             if (!menuRef.current?.contains(target) && !toggleRef.current?.contains(target)) setMenuPosition(null);
         };
         const onKeyDown = (event: globalThis.KeyboardEvent) => {
-            if (event.key !== 'Escape') return;
+            if (event.key !== 'Escape' || event.defaultPrevented) return;
 
             event.preventDefault();
             event.stopPropagation();
