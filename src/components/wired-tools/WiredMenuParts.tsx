@@ -223,6 +223,7 @@ export const WiredMenuFrame: FC<PropsWithChildren<WiredMenuFrameProps>> = ({ tit
             frameStyle={3}
             initialPosition={{ x: 36, y: 35 }}
             isResizable={false}
+            nativeShadow
             theme="primary-slim"
             uniqueKey="wired-creator-tools"
         >
