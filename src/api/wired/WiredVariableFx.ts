@@ -166,21 +166,22 @@ const PALETTE_ROWS: [number, string, string][] = [
     [104, 'emerald', '#27c46b']
 ];
 
-export const WIRED_FX_PALETTE: { id: number; key: string; fallback: string; hex: string }[] = PALETTE_ROWS.map(([id, name, hex]) => ({
+export const WIRED_FX_PALETTE: { id: number; name: string; key: string; fallback: string; hex: string }[] = PALETTE_ROWS.map(([id, name, hex]) => ({
     id,
-    key: `wiredfurni.params.variablefx.color.${name}`,
+    name,
+    key: `wiredfurni.params.variablefx.color.${id}`,
     fallback: name.replace(/_/g, ' ').replace(/^./, (letter) => letter.toUpperCase()),
     hex
 }));
 
 /** The widths the server knows; the id is what the wire carries. */
 export const WIRED_FX_WIDTHS: { id: number; key: string; fallback: string; px: number }[] = [
-    { id: 0, key: 'wiredfurni.params.variablefx.width.extra_small', fallback: 'Extra small', px: 32 },
-    { id: 1, key: 'wiredfurni.params.variablefx.width.small', fallback: 'Small', px: 44 },
-    { id: 2, key: 'wiredfurni.params.variablefx.width.medium', fallback: 'Medium', px: 64 },
-    { id: 3, key: 'wiredfurni.params.variablefx.width.large', fallback: 'Large', px: 96 },
-    { id: 4, key: 'wiredfurni.params.variablefx.width.extra_large', fallback: 'Extra large', px: 140 },
-    { id: 100, key: 'wiredfurni.params.variablefx.width.huge', fallback: 'Huge', px: 180 }
+    { id: 0, key: 'wiredfurni.params.variablefx.width.0', fallback: 'Extra small', px: 32 },
+    { id: 1, key: 'wiredfurni.params.variablefx.width.1', fallback: 'Small', px: 44 },
+    { id: 2, key: 'wiredfurni.params.variablefx.width.2', fallback: 'Medium', px: 64 },
+    { id: 3, key: 'wiredfurni.params.variablefx.width.3', fallback: 'Large', px: 96 },
+    { id: 4, key: 'wiredfurni.params.variablefx.width.4', fallback: 'Extra large', px: 140 },
+    { id: 100, key: 'wiredfurni.params.variablefx.width.100', fallback: 'Huge', px: 180 }
 ];
 
 /** The icons of the official editor's dropdown (NUMBER_ICON_IDS without "none"); the server refuses any other name. */
@@ -396,15 +397,15 @@ const STYLES: Record<number, IWiredVariableFxStyle[]> = {
         }
     ]).sort((a, b) => [0, 3, 1, 2].indexOf(a.styleId) - [0, 3, 1, 2].indexOf(b.styleId)),
     [WIRED_FX_CATEGORY.PROGRESS_BAR]: buildStyles([
-        progressStyle('wiredfurni.params.variablefx.style.plain', 'Plain', WIRED_FX_RENDERER.PLAIN),
-        progressStyle('wiredfurni.params.variablefx.style.block', 'Blocks', WIRED_FX_RENDERER.BLOCK),
-        progressStyle('wiredfurni.params.variablefx.style.striped', 'Striped', WIRED_FX_RENDERER.STRIPED),
-        progressStyle('wiredfurni.params.variablefx.style.arrow', 'Arrows', WIRED_FX_RENDERER.ARROW),
-        progressStyle('wiredfurni.params.variablefx.style.classic_mini', 'Classic mini', WIRED_FX_RENDERER.CLASSIC_MINI)
+        progressStyle('wiredfurni.params.variablefx.style.progress_bar.0', 'Plain', WIRED_FX_RENDERER.PLAIN),
+        progressStyle('wiredfurni.params.variablefx.style.progress_bar.1', 'Blocks', WIRED_FX_RENDERER.BLOCK),
+        progressStyle('wiredfurni.params.variablefx.style.progress_bar.2', 'Striped', WIRED_FX_RENDERER.STRIPED),
+        progressStyle('wiredfurni.params.variablefx.style.progress_bar.3', 'Arrows', WIRED_FX_RENDERER.ARROW),
+        progressStyle('wiredfurni.params.variablefx.style.progress_bar.4', 'Classic mini', WIRED_FX_RENDERER.CLASSIC_MINI)
     ]),
     [WIRED_FX_CATEGORY.LEVELLING_PROGRESS]: buildStyles([
         {
-            key: 'wiredfurni.params.variablefx.style.level_with_progress',
+            key: 'wiredfurni.params.variablefx.style.levelling_progress.0',
             fallback: 'Level badge with bar',
             renderers: [WIRED_FX_RENDERER.LEVEL_WITH_PROGRESS],
             colors: LEVELLING_COLORS,
@@ -415,7 +416,7 @@ const STYLES: Record<number, IWiredVariableFxStyle[]> = {
             subRenderers: [WIRED_FX_RENDERER.BLOCK, WIRED_FX_RENDERER.STRIPED, WIRED_FX_RENDERER.ARROW]
         },
         {
-            key: 'wiredfurni.params.variablefx.style.level_details',
+            key: 'wiredfurni.params.variablefx.style.levelling_progress.1',
             fallback: 'Level details',
             renderers: [WIRED_FX_RENDERER.LEVEL_DETAILS],
             colors: LEVELLING_COLORS,
@@ -445,7 +446,7 @@ const STYLES: Record<number, IWiredVariableFxStyle[]> = {
     ),
     [WIRED_FX_CATEGORY.BOSS_BAR]: buildStyles([
         {
-            key: 'wiredfurni.params.variablefx.style.boss_skull',
+            key: 'wiredfurni.params.variablefx.style.boss_bar.0',
             fallback: 'Boss bar with skulls',
             renderers: [WIRED_FX_RENDERER.BOSS],
             colors: [COLOR_RED],
@@ -456,7 +457,7 @@ const STYLES: Record<number, IWiredVariableFxStyle[]> = {
             icon: 'misc_skull'
         },
         {
-            key: 'wiredfurni.params.variablefx.style.boss_plain',
+            key: 'wiredfurni.params.variablefx.style.boss_bar.1',
             fallback: 'Boss bar',
             renderers: [WIRED_FX_RENDERER.BOSS],
             colors: RED_TO_GREEN_TEAM_COLORS,
@@ -479,7 +480,7 @@ const STYLES: Record<number, IWiredVariableFxStyle[]> = {
     ]),
     [WIRED_FX_CATEGORY.NUMBER_DISPLAY]: buildStyles([
         {
-            key: 'wiredfurni.params.variablefx.style.freeze_style',
+            key: 'wiredfurni.params.variablefx.style.number_display.0',
             fallback: 'Freeze style',
             renderers: [WIRED_FX_RENDERER.NUMBER_FREEZE],
             colors: [COLOR_RED, COLOR_GREEN, COLOR_BLUE, COLOR_YELLOW, COLOR_WHITE, WIRED_FX_COLOR_DYNAMIC_TEAM],
@@ -489,7 +490,7 @@ const STYLES: Record<number, IWiredVariableFxStyle[]> = {
             renderer: WIRED_FX_RENDERER.NUMBER_FREEZE
         },
         {
-            key: 'wiredfurni.params.variablefx.style.shalimar',
+            key: 'wiredfurni.params.variablefx.style.number_display.1',
             fallback: 'Shalimar',
             renderers: [WIRED_FX_RENDERER.NUMBER_STYLED],
             colors: TEAM_COLORS,
@@ -499,7 +500,7 @@ const STYLES: Record<number, IWiredVariableFxStyle[]> = {
             renderer: WIRED_FX_RENDERER.NUMBER_STYLED
         },
         {
-            key: 'wiredfurni.params.variablefx.style.blocky',
+            key: 'wiredfurni.params.variablefx.style.number_display.2',
             fallback: 'Blocky',
             renderers: [WIRED_FX_RENDERER.NUMBER_STYLED],
             colors: TEAM_COLORS,
@@ -755,8 +756,6 @@ export const resolveWiredVariableFxRange = (config: IWiredVariableFxConfigLike, 
         max = exactFx(max);
     }
 
-    if (max <= min) max = typeof min === 'bigint' ? min + 1n : (min as number) + 1;
-
     return { min, max };
 };
 
@@ -767,16 +766,17 @@ export const wiredVariableFxProgress = (value: FxScalar, min: FxScalar, max: FxS
         const lo = exactFx(min);
         const hi = exactFx(max);
 
-        if (hi <= lo || v <= lo) return 0;
-        if (v >= hi) return 1;
+        if (hi === lo) return 0;
 
         // Only a bounded 0..10000 proportion becomes a number, never the scalar itself.
-        return Number(((v - lo) * 10000n) / (hi - lo)) / 10000;
+        const ratio = ((v - lo) * 10000n) / (hi - lo);
+
+        return ratio <= 0n ? 0 : ratio >= 10000n ? 1 : Number(ratio) / 10000;
     }
 
     const plain = value as number;
 
-    if (!Number.isFinite(plain) || (max as number) <= (min as number)) return 0;
+    if (!Number.isFinite(plain) || !Number.isFinite(min as number) || !Number.isFinite(max as number) || max === min) return 0;
 
     return clamp((plain - (min as number)) / ((max as number) - (min as number)), 0, 1);
 };
