@@ -85,17 +85,6 @@ export const getCampaignCounterStyle = (completedQuests: number, completedCampai
 /** The official list hides the reward when the type is unknown or the amount is empty. */
 export const isQuestRewardVisible = (activityPointType: number, amount: number): boolean => activityPointType >= -1 && amount > 0;
 
-/** activityPointType -1 is credits, every other value is a points type (0 duckets, 5 diamonds). */
-export const getActivityPointName = (activityPointType: number): string => {
-    if (activityPointType === -1) return localizeWithFallback('quests.currency.credits', 'Credits');
-
-    if (activityPointType === 0) return localizeWithFallback('quests.currency.duckets', 'Duckets');
-
-    if (activityPointType === 5) return localizeWithFallback('quests.currency.diamonds', 'Diamonds');
-
-    return localizeWithFallback(`activitypoint.name.${activityPointType}`, 'Points');
-};
-
 /** The currency icon type of `LayoutCurrencyIcon`: credits use -1 in the client sprite set. */
 export const getActivityPointIconType = (activityPointType: number): number => activityPointType;
 

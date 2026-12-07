@@ -1,6 +1,7 @@
-import { CreateLinkEvent, GetLocalizationManager } from '@volt/renderer';
+import { CreateLinkEvent } from '@volt/renderer';
 import { CSSProperties, FC, useEffect, useState } from 'react';
 import {
+    GetActivityPointDisplayName,
     getCampaignImageUrl,
     getCampaignName,
     getQuestCompletedText,
@@ -22,14 +23,6 @@ const SHOW_DELAY_MS = 2000;
 const WIDTH = 426;
 const HEIGHT = 215;
 const REWARD_COLOR = 0x7adde9;
-
-/** `activitypoint.name.<type>` as the hotel texts define it; an undefined name stays empty like the official client's. */
-const activityPointName = (type: number): string => {
-    const manager = GetLocalizationManager();
-    const key = `activitypoint.name.${type}`;
-
-    return manager.hasValue(key) ? manager.getValue(key) : '';
-};
 
 /**
  * One run of the reward line. The official dialog flows its runs through a single html field; here each run is its own
@@ -88,7 +81,7 @@ export const QuestCompletedView: FC<{}> = () => {
     const lastQuestInCampaign = quest.lastQuestInCampaign;
     const campaignName = getCampaignName(quest.campaignCode);
     const rewardVisible = isQuestRewardVisible(quest.activityPointType, quest.rewardCurrencyAmount);
-    const currencyName = activityPointName(quest.activityPointType);
+    const currencyName = GetActivityPointDisplayName(quest.activityPointType);
 
     const close = () => clearCompletion && clearCompletion();
 
