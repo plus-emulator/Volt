@@ -600,11 +600,13 @@
     background: #ffff00;
 }
 
+/* ach_progressbar5 is 2px wide; AIR shows only its dark right column after the fill. */
 .air-achievement-progress__fill-cap {
     top: 3px;
     width: 1px;
     height: 17px;
     background-image: var(--air-achievement-progress-fill-cap);
+    background-position: -1px 0;
 }
 
 .volt-room-tools .room-tool-row .icon-room-achievements {

@@ -1,9 +1,9 @@
-/* QuestTracker (official layout 192x132): a 195x135 bitmap with its fields at fixed offsets; stacked in the right-hand extension column. */
+/* QuestTracker (official layout 192x132): a 195x135 bitmap clipped to the window, with its fields at fixed offsets; stacked in the right-hand extension column. */
 .air-quest-tracker {
     position: relative;
-    width: 195px;
+    width: 192px;
     height: 132px;
-    margin-right: -4px;
+    overflow: hidden;
     flex-shrink: 0;
     pointer-events: auto;
     color: #ffffff;

@@ -5,7 +5,7 @@ import { NativeTextStyleName, nativeTextStyles } from '../../common/native-text/
 
 interface AchievementTextProps {
     text: string;
-    /** Flat surface colour under the text. Omit to draw over a bitmap (white or black text only, see below). */
+    /** Flat surface colour under the text. Omit to draw over a bitmap. */
     background?: number;
     size?: number;
     bold?: boolean;
@@ -31,10 +31,8 @@ interface AchievementTextProps {
     style?: CSSProperties;
 }
 
-// NativeText composites its glyph alpha onto one opaque colour. Over a bitmap that would paint a flat box, so white text is
-// rasterised on black and screen-blended (backdrop + a * (1 - backdrop)) and black text on white and multiply-blended
-// (backdrop * (1 - a)); both equal an AIR alpha blend of the glyph over whatever is underneath. The blend only sees the
-// backdrop when no ancestor between the text and that backdrop is isolated (no transform, opacity, filter or z-index).
+// Over a bitmap the text is drawn as a transparent raster, so each glyph pixel blends over whatever is underneath like an AIR
+// text field, also where the bitmap itself is see-through.
 // Quest engine text fields set font_face Ubuntu, sharpness 0, thickness 0 and kerning false
 // instead of a text_styles_css entry, so the style is spelled out here.
 export const AchievementText: FC<AchievementTextProps> = ({ text, background, size, bold, underline, color = 0x000000, x, y, width, height, align = 'left', floorCenter = false, maxWidth, textStyle, kerning, onHeight, className = '', style }) => {
@@ -52,7 +50,6 @@ export const AchievementText: FC<AchievementTextProps> = ({ text, background, si
     }, [onHeight]);
 
     const bitmap = background === undefined;
-    const onBlack = color === 0xffffff;
 
     return (
         <div
@@ -61,14 +58,14 @@ export const AchievementText: FC<AchievementTextProps> = ({ text, background, si
             style={{ position: 'absolute', left: x, top: y, width, height, overflow: height === undefined ? undefined : 'hidden', textAlign: align, paddingRight: floorCenter ? 0.02 : undefined, whiteSpace: 'nowrap', pointerEvents: 'none', ...style }}
         >
             <NativeText
-                background={bitmap ? (onBlack ? 0x000000 : 0xffffff) : background}
+                background={bitmap ? 0x000000 : background}
                 maxWidth={maxWidth}
                 overrides={
                     textStyle
                         ? { color, ...(size !== undefined && { size }), ...(bold !== undefined && { bold }), ...(underline !== undefined && { underline }), ...(kerning !== undefined && { kerning }) }
                         : { family: 'Ubuntu', size: size ?? 12, bold: bold ?? false, underline: underline ?? false, color, sharpness: 0, thickness: 0, kerning: false, antiAliasType: 'advanced' }
                 }
-                style={bitmap ? { mixBlendMode: onBlack ? 'screen' : 'multiply' } : undefined}
+                transparent={bitmap}
                 text={text}
                 textStyle={textStyle ?? 'u_regular'}
             />
