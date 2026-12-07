@@ -227,7 +227,7 @@ html[data-volt-layout='tablet-portrait'] #draggable-windows-container:has(.dragg
 
 html[data-volt-touch='on'] .draggable-window .volt-card-shell.volt-card-frame-3 {
     --volt-touch-header: 44px;
-    --volt-card-frame-3: url('../../assets/images/habbo-skin/touch/frame-touch-44.png');
+    --volt-card-frame-3: var(--volt-card-frame-touch-44, url('../../assets/images/habbo-skin/touch/frame-touch-44.png'));
     --volt-card-close-3: url('../../assets/images/habbo-skin/touch/close-touch.png');
     --volt-card-close-3-hover: url('../../assets/images/habbo-skin/touch/close-touch.png');
     --volt-card-close-3-pressed: url('../../assets/images/habbo-skin/touch/close-touch.png');
@@ -237,7 +237,7 @@ html[data-volt-touch='on'] .draggable-window .volt-card-shell.volt-card-frame-3 
 
 html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='sheet']:not([data-volt-sheet-size='half']) .volt-card-shell.volt-card-frame-3 {
     --volt-touch-header: 48px;
-    --volt-card-frame-3: url('../../assets/images/habbo-skin/touch/frame-touch-48.png');
+    --volt-card-frame-3: var(--volt-card-frame-touch-48, url('../../assets/images/habbo-skin/touch/frame-touch-48.png'));
 }
 
 html[data-volt-touch='on'] .draggable-window .volt-card-shell.volt-card-frame-3::before {

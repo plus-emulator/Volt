@@ -380,6 +380,11 @@ html[data-volt-device='tablet'] .volt-touch-infosheet {
     }
 }
 
+/* The bot and pet InfoStands stay above the toolbar and the chat bar. */
+html[data-volt-touch='on'] .volt-infostand-dock {
+    bottom: calc(var(--volt-bottom-hud-height) + 6px);
+}
+
 /* ---------- Context menus ---------- */
 
 html[data-volt-touch='on'] .volt-context-menu:not(.air-name-bubble) {
@@ -423,6 +428,16 @@ html[data-volt-touch='on'] .volt-context-menu:is(.volt-avatar-action-menu--class
     .air-avatar-menu-buttons {
         width: 170px;
         gap: 2px;
+    }
+
+    .air-avatar-menu-buttons > .air-avatar-menu-form {
+        padding-right: 5px;
+    }
+
+    .air-avatar-menu-form > input {
+        height: 28px;
+        padding: 0 6px;
+        line-height: 26px;
     }
 
     .air-avatar-menu-buttons > .volt-context-menu-item {

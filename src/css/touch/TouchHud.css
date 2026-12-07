@@ -13,6 +13,19 @@ html[data-volt-device='phone'] {
     --volt-toolbar-height: calc(60px + var(--volt-safe-bottom));
 }
 
+/* The toolbar plus the chat bar docked above it. Menus and room panels open above this height. */
+:root {
+    --volt-bottom-hud-height: var(--volt-toolbar-height);
+}
+
+html[data-volt-device='tablet'] {
+    --volt-bottom-hud-height: calc(var(--volt-toolbar-height) + 52px);
+}
+
+html[data-volt-layout='phone-portrait'] {
+    --volt-bottom-hud-height: calc(var(--volt-toolbar-height) + 50px);
+}
+
 /* Toolbar */
 
 .volt-touch-toolbar {
@@ -127,7 +140,7 @@ html[data-volt-layout='phone-portrait'] .volt-touch-toolbar__group .volt-touch-t
 .volt-touch-toolbar__popup {
     position: fixed;
     right: calc(8px + var(--volt-safe-right));
-    bottom: calc(var(--volt-toolbar-height) + 8px);
+    bottom: calc(var(--volt-bottom-hud-height) + 8px);
     left: calc(8px + var(--volt-safe-left));
     z-index: 100;
     display: flex;

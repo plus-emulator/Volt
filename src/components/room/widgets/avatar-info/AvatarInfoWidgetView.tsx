@@ -300,7 +300,7 @@ export const AvatarInfoWidgetView: FC<{}> = (props) => {
                 {getMenuView()}
             </PluginMenuGate>
             {avatarInfo && (
-                <Column alignItems="end" className="absolute right-[5px] bottom-[57px] pointer-events-none z-30 text-white">
+                <Column alignItems="end" className="volt-infostand-dock absolute right-[5px] bottom-[57px] pointer-events-none z-30 text-white">
                     <PluginMenuGate info={avatarInfo} of="furni">
                         <InfoStandPart info={avatarInfo} close={() => setAvatarInfo(null)}>
                             {getInfostandView()}

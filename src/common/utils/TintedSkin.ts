@@ -4,6 +4,9 @@ import shinyDisabled from '../../assets/images/habbo-skin/slices/button-shiny-di
 import shinyHover from '../../assets/images/habbo-skin/slices/button-shiny-hover.png';
 import shinyPressed from '../../assets/images/habbo-skin/slices/button-shiny-pressed.png';
 import frameBase from '../../assets/images/habbo-skin/slices/frame-ubuntu-3-base.png';
+import frameTouch44 from '../../assets/images/habbo-skin/touch/frame-touch-44.png';
+import frameTouch48 from '../../assets/images/habbo-skin/touch/frame-touch-48.png';
+import { IsTouchLayout, useVoltLayout } from '../../api/touch';
 import { getThemeImage, THEME_IMAGES } from '../../plugins/themeImages';
 import { useThemeImagesRevision } from '../../plugins/useThemeImagesRevision';
 
@@ -97,6 +100,7 @@ export const useTintedSkin = (src: string, color: number, rows: number = -1): st
 /**
  * The style of a window frame in its own colour: the grey frame, or the one of the theme, multiplied by `color`.
  * Only the title rows are coloured. Undefined until the frame is ready, or when `color` is null.
+ * Touch layouts without a theme frame colour the touch frames, because their title is taller.
  */
 export const useTintedFrame = (color: number | null, isShown = true): CSSProperties | undefined =>
 {
@@ -104,7 +108,13 @@ export const useTintedFrame = (color: number | null, isShown = true): CSSPropert
 
     const theme = getThemeImage('window.frame.base');
     const slice = theme?.slice ?? THEME_IMAGES['window.frame.base'].slice;
-    const url = useTintedSkin(isShown && color !== null ? theme?.url ?? frameBase : null, color, slice[0]);
+    const isTouchFrame = IsTouchLayout(useVoltLayout()) && !theme;
+    const wantsFrame = isShown && color !== null;
+    const url = useTintedSkin(wantsFrame && !isTouchFrame ? theme?.url ?? frameBase : null, color, slice[0]);
+    const touch44 = useTintedSkin(wantsFrame && isTouchFrame ? frameTouch44 : null, color, 44);
+    const touch48 = useTintedSkin(wantsFrame && isTouchFrame ? frameTouch48 : null, color, 48);
+
+    if (isTouchFrame) return touch44 && touch48 ? ({ '--volt-card-frame-touch-44': touch44, '--volt-card-frame-touch-48': touch48 } as CSSProperties) : undefined;
 
     if (!url) return undefined;
 

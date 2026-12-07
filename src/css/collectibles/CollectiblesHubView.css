@@ -27,6 +27,26 @@
     height: 559px;
 }
 
+.volt-collectibles-hub-viewport {
+    display: contents;
+}
+
+/* Touch windows have a taller title and can be narrower than the layout, so the content scrolls below the title. */
+html[data-volt-touch='on'] .volt-collectibles-hub-viewport {
+    position: absolute;
+    top: calc(var(--volt-touch-header) + 3px);
+    right: 0;
+    bottom: 6px;
+    left: 0;
+    display: block;
+    overflow: auto;
+}
+
+html[data-volt-touch='on'] .volt-collectibles-hub-content {
+    top: 2px;
+    left: max(5px, calc(50% - 244px));
+}
+
 .volt-collectibles-abs,
 .volt-collectibles-centered,
 .volt-collectibles-bitmap,
@@ -582,4 +602,347 @@
 .volt-collectibles-effect-preview > div {
     border-radius: 0 !important;
     box-shadow: none !important;
+}
+
+/* ---------- Phone layout: one column with the score header, a tab row and a scrolling body ---------- */
+
+.volt-collectibles-phone {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    color: #000000;
+    font: 12px/15px HabboAirUbuntu, UbuntuRegular, sans-serif;
+    image-rendering: pixelated;
+}
+
+.volt-collectibles-phone-header {
+    position: relative;
+    flex: none;
+    height: 118px;
+    margin: 0 1px;
+    overflow: hidden;
+    user-select: none;
+}
+
+.volt-collectibles-phone-scores {
+    position: absolute;
+    top: 21px;
+    right: 92px;
+    left: 74px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.volt-collectibles-phone-scores > .volt-collectibles-text {
+    position: relative;
+    text-overflow: ellipsis;
+}
+
+.volt-collectibles-phone-emeralds {
+    position: absolute;
+    top: 29px;
+    right: 10px;
+    width: 71px;
+    height: 22px;
+}
+
+.volt-collectibles-phone-level {
+    position: absolute;
+    top: 6px;
+    left: 2px;
+    width: 64px;
+    height: 68px;
+}
+
+/* The tabs keep their 32px AIR skin at the bottom of a 40px button, so the whole button is a touch target. */
+.volt-collectibles-phone-tabs {
+    position: absolute;
+    right: 4px;
+    bottom: 0;
+    left: 4px;
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 40px;
+}
+
+.volt-collectibles-phone-tabs > .volt-collectibles-tab {
+    position: relative;
+    flex: 0 0 auto;
+    min-width: 0;
+    height: 40px;
+    padding: 13px 2px 0;
+    overflow: hidden;
+    background-position: left bottom, right bottom, 9px bottom;
+    text-overflow: ellipsis;
+}
+
+.volt-collectibles-phone-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 10px 8px 12px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.volt-collectibles-phone-tab {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 100%;
+}
+
+.volt-collectibles-phone-loading {
+    position: relative;
+    width: 113px;
+    height: 116px;
+    margin: 80px auto 0;
+}
+
+.volt-collectibles-phone-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.volt-collectibles-phone .habbo-dropmenu.volt-collectibles-dropmenu .habbo-dropmenu-caption {
+    top: 9px;
+}
+
+.volt-collectibles-phone .habbo-dropmenu.volt-collectibles-dropmenu .habbo-dropmenu-arrow {
+    top: 7px;
+}
+
+.volt-collectibles-phone .volt-collectibles-search-clear-box {
+    top: 5px !important;
+    right: 5px;
+    left: auto !important;
+}
+
+/* The collection list: one 44px row per set, in the light border_6 panel of the desktop list. */
+.volt-collectibles-phone-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.volt-collectibles-phone-row {
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    margin: 0;
+    padding: 0 10px 0 14px;
+    border: 1px solid #c3c3bd;
+    border-radius: 3px;
+    background: #f4f4f1;
+    color: #444444;
+    font: 700 13px/16px HabboAirUbuntu, UbuntuRegular, sans-serif;
+    text-align: left;
+    cursor: pointer;
+}
+
+.volt-collectibles-phone-row:active {
+    border-color: #63c5e9;
+    background: #82d1ed;
+    color: #ffffff;
+}
+
+.volt-collectibles-phone-row::after {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-top: 2px solid #8f9db1;
+    border-right: 2px solid #8f9db1;
+    content: '';
+    transform: rotate(45deg);
+}
+
+.volt-collectibles-phone-row-stripe {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 3px;
+    width: 4px;
+    border-radius: 2px;
+}
+
+.volt-collectibles-phone-row-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.volt-collectibles-phone-count {
+    position: relative;
+    flex: none;
+    width: 46px;
+    height: 24px;
+}
+
+.volt-collectibles-phone-count-text {
+    position: absolute;
+    inset: 0;
+    color: #ffffff;
+    font: 700 12px/24px HabboAirUbuntu, UbuntuRegular, sans-serif;
+    text-align: center;
+}
+
+.volt-collectibles-phone-titlebar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    margin: -4px 0 -2px -6px;
+}
+
+.volt-collectibles-phone-back {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent url('../../assets/images/habbo-skin/touch/back-touch.png') center / 27px 28px no-repeat;
+    cursor: pointer;
+    image-rendering: pixelated;
+}
+
+.volt-collectibles-phone-back:active {
+    filter: brightness(0.85);
+}
+
+.volt-collectibles-phone-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.volt-collectibles-phone-panel {
+    position: relative;
+    flex: none;
+    align-self: center;
+}
+
+/* Item grids wrap across the full width; each item stays the 50x61 AIR slot. */
+.volt-collectibles-grid.is-phone {
+    position: relative;
+    justify-content: center;
+    gap: 6px;
+    overflow: visible;
+}
+
+.volt-collectibles-phone-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    line-height: 16px;
+}
+
+.volt-collectibles-phone-intro > .volt-collectibles-html {
+    position: relative;
+    padding: 0;
+}
+
+.volt-collectibles-phone-heading {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 18px;
+}
+
+.volt-collectibles-phone-picture {
+    align-self: center;
+    width: 216px;
+    height: 264px;
+}
+
+.volt-collectibles-phone-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    padding: 24px 12px 0;
+    line-height: 16px;
+    text-align: center;
+}
+
+.volt-collectibles-phone-rewards {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.volt-collectibles-phone-reward {
+    position: relative;
+    display: flex;
+    flex: none;
+    gap: 8px;
+    min-height: 58px;
+    padding: 4px;
+}
+
+.volt-collectibles-phone-reward-icon {
+    position: relative;
+    flex: none;
+    width: 50px;
+    height: 50px;
+}
+
+.volt-collectibles-phone-reward-info {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.volt-collectibles-phone-reward-info > .volt-collectibles-html {
+    position: relative;
+    padding: 0;
+}
+
+.volt-collectibles-phone-reward-info > .volt-collectibles-html.is-tiny {
+    font-size: 11px;
+    line-height: 15px;
+}
+
+.volt-collectibles-phone-reward-name {
+    position: relative;
+    height: 18px;
+    margin-bottom: 1px;
+}
+
+.volt-collectibles-phone-reward-name > span {
+    position: absolute;
+    inset: 0 4px;
+    overflow: hidden;
+    color: #ffffff;
+    font-weight: 700;
+    line-height: 17px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Claim all stays at the bottom of the body while the rewards scroll. */
+.volt-collectibles-phone-claim {
+    position: sticky;
+    bottom: -12px;
+    margin: 0 -8px -12px;
+    padding: 8px 8px 12px;
+    border-top: 1px solid #bac3cd;
+    background: #e3e3de;
 }

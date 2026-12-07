@@ -216,7 +216,7 @@ export const AvatarInfoWidgetRentableBotView: FC<AvatarInfoWidgetRentableBotView
                     </>
                 )}
                 {mode === MODE_CHANGE_NAME && (
-                    <Column className="menu-item" gap={1} onClick={null}>
+                    <Column className="menu-item air-avatar-menu-form" gap={1} onClick={null}>
                         <Text variant="white">{LocalizeText('bot.skill.name.configuration.new.name')}</Text>
                         <VoltInput
                             maxLength={GetConfigurationValue<number>('bot.name.max.length', 15)}
@@ -235,7 +235,7 @@ export const AvatarInfoWidgetRentableBotView: FC<AvatarInfoWidgetRentableBotView
                     </Column>
                 )}
                 {mode === MODE_CHANGE_MOTTO && (
-                    <Column className="menu-item" gap={1} onClick={null}>
+                    <Column className="menu-item air-avatar-menu-form" gap={1} onClick={null}>
                         <Text variant="white">{localizeWithFallback('bot.skill.name.configuration.new.motto', 'Choose a motto:')}</Text>
                         <VoltInput
                             maxLength={GetConfigurationValue<number>('motto.max.length', 38)}
