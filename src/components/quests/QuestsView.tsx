@@ -3,7 +3,7 @@ import {
     GetSessionDataManager,
     QuestMessageData
 } from '@volt/renderer';
-import { FC, useCallback, useEffect, useState } from 'react';
+import { FC, useCallback, useEffect, useRef, useState } from 'react';
 import { IsTouchLayout, localizeWithFallback, useVoltLayout } from '../../api';
 import { ClassicScrollAreaView, VoltCardHeaderView, VoltCardView } from '../../common';
 import { NativeText } from '../../common/native-text/NativeText';
@@ -57,6 +57,31 @@ export const QuestsView: FC<{}> = () => {
         if (detailsQuest && !detailsPosition) setDetailsPosition(centered(DETAILS_WIDTH, DETAILS_HEIGHT));
     }, [detailsQuest, detailsPosition]);
 
+    /** The open list counts a seasonal quest's time left down every second, like the official refresh. */
+    const [, setTick] = useState(0);
+    const hasSeasonal = quests.some((quest) => quest.isSeasonal);
+
+    useEffect(() => {
+        if (!isVisible || !hasSeasonal) return;
+
+        const interval = setInterval(() => setTick((value) => value + 1), 1000);
+
+        return () => clearInterval(interval);
+    }, [isVisible, hasSeasonal]);
+
+    /** A seasonal quest whose time ran out leaves the list; an accepted one is rejected once. */
+    const rejectedExpired = useRef(new Set<number>());
+    const expired = isVisible ? quests.filter((quest) => quest.isSeasonal && quest.secondsLeft < 0) : [];
+
+    useEffect(() => {
+        for (const quest of expired) {
+            if (!quest.accepted || rejectedExpired.current.has(quest.id)) continue;
+
+            rejectedExpired.current.add(quest.id);
+            rejectQuest && rejectQuest(quest.id);
+        }
+    });
+
     /** List entry: the official list sends the accept and stays open. */
     const onAccept = useCallback((quest: QuestMessageData) => acceptQuest && acceptQuest(quest.id), [acceptQuest]);
 
@@ -73,7 +98,7 @@ export const QuestsView: FC<{}> = () => {
     /** Cancelling only sends the reject; neither window closes until the server answers. */
     const onReject = useCallback((quest: QuestMessageData) => rejectQuest && rejectQuest(quest.id), [rejectQuest]);
 
-    const sorted = [...quests].sort((a, b) => a.sortOrder - b.sortOrder);
+    const sorted = quests.filter((quest) => !expired.includes(quest)).sort((a, b) => a.sortOrder - b.sortOrder);
     const hcText = hasClub
         ? localizeWithFallback('hc.has.double_duckets.info', 'You get double duckets as you are an HC member!')
         : localizeWithFallback('hc.get.double_duckets.info', 'Get HC membership to gain double duckets!');
