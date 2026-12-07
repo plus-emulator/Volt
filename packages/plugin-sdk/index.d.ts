@@ -1,6 +1,6 @@
 import type { ComponentType, CSSProperties, FC, ReactNode } from 'react';
 
-/** The stable plugin API. Version 1.5. Everything a plugin adds through it is removed when the plugin stops. */
+/** The stable plugin API. Version 1.6. Everything a plugin adds through it is removed when the plugin stops. */
 export interface VoltPluginApi {
     /** The plugin id. Every id the plugin gives starts with it and a dot, every link with it and a slash. */
     readonly id: string;
@@ -354,12 +354,12 @@ export interface RoomTool {
 export interface PluginRoomTools {
     add(tool: RoomTool): PluginHandle;
     /**
-     * Since API 1.4. Marks floor furni in the room with the glow of a Wired selection. A new call replaces the furni of the
+     * Since API 1.6. Marks floor furni in the room with the glow of a Wired selection. A new call replaces the furni of the
      * last call, and an empty list removes the glow. At most 1000 furni. A furni that comes into the room later gets no glow.
      */
     highlightFurni(furniIds: readonly number[]): void;
     /**
-     * Since API 1.4. While the handle lives, Shift and a drag on the room floor select an area of tiles, with the area tool
+     * Since API 1.6. While the handle lives, Shift and a drag on the room floor select an area of tiles, with the area tool
      * of Wired. Furni are see-through while Shift is down. The handler gets the area when the mouse button goes up.
      */
     onAreaSelect(handler: (area: RoomArea) => void): PluginHandle;
@@ -377,7 +377,7 @@ export interface RoomTile {
     y: number;
 }
 
-/** Since API 1.4. A rectangle of tiles: the corner with the lowest x and y, and its size in tiles. */
+/** Since API 1.6. A rectangle of tiles: the corner with the lowest x and y, and its size in tiles. */
 export interface RoomArea {
     x: number;
     y: number;
@@ -392,7 +392,7 @@ export interface RoomArea {
 export interface PluginChat {
     /** `args` are the words after the command. The text does not go to the room. */
     registerCommand(command: string, handler: (args: string[], text: string) => void): PluginHandle;
-    /** Since API 1.4. */
+    /** Since API 1.6. */
     readonly field: PluginChatField;
 }
 
@@ -420,7 +420,7 @@ export interface ChatFieldPopup {
     activeId: string;
 }
 
-/** Since API 1.4. */
+/** Since API 1.6. */
 export interface PluginChatField {
     /** A React hook: the state of the chat field, drawn again when it changes. */
     use(): ChatFieldState;
@@ -462,7 +462,7 @@ export interface ScreenPlaceProps {
     purse: {};
     room: {};
     'hotel-view': {};
-    /** Since API 1.4. A box above the chat field of the room, as wide as the field. Its bottom edge is the top edge of the field. */
+    /** Since API 1.6. A box above the chat field of the room, as wide as the field. Its bottom edge is the top edge of the field. */
     'chat-field': {};
     'user-infostand': { target: AvatarTarget };
     'own-avatar-infostand': { target: AvatarTarget };
