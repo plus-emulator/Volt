@@ -110,15 +110,17 @@ export const NativeChatText: FC<NativeChatTextProps> = ({ username, html, type, 
     const [size, setSize] = useState<{ width: number; height: number }>(null);
     const scale = useNativeTextScale();
     const runs = useMemo(() => {
+        // A bubble without a user name never uses the whisper look.
+        const whisper = type === 1 && !anonymous;
         const messageStyle = {
-            ...nativeTextStyles[type === 1 ? 'u_chat_whisper' : type === 2 ? 'u_chat_shout' : 'u_chat_speak'],
+            ...nativeTextStyles[whisper ? 'u_chat_whisper' : type === 2 ? 'u_chat_shout' : 'u_chat_speak'],
             size: fontSize,
-            color: type === 1 ? 0x595959 : color
+            color: whisper ? 0x595959 : color
         };
         const parsed = parseMessageRuns(html, messageStyle);
         if (!anonymous && username) {
-            const nameStyle = type === 1 ? nativeTextStyles.u_chat_name_whisper : nativeTextStyles.u_chat_name;
-            parsed.unshift({ text: `${username}: `, style: { ...nameStyle, color: type === 1 ? 0x595959 : 0x000000 } });
+            const nameStyle = whisper ? nativeTextStyles.u_chat_name_whisper : nativeTextStyles.u_chat_name;
+            parsed.unshift({ text: `${username}: `, style: { ...nameStyle, color: whisper ? 0x595959 : 0x000000 } });
         }
         return parsed;
     }, [anonymous, html, type, username, fontSize, color]);
