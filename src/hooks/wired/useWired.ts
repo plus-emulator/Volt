@@ -503,8 +503,10 @@ const useWiredState = () => {
         setFilter(trigger instanceof WiredSelectorDefinition ? trigger.filter : false);
         setInverse(trigger instanceof WiredSelectorDefinition ? trigger.inverse : false);
         setActivePickSlot(0);
+        WiredSelectionVisualizer.highlightActiveWired(trigger.id);
 
         return () => {
+            WiredSelectionVisualizer.unhighlightActiveWired(trigger.id);
             WiredSelectionVisualizer.clearAllSelectionShaders();
             setIntParams([]);
             setStringParam('');
