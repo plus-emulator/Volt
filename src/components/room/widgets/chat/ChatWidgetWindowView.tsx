@@ -4,6 +4,7 @@ import { ChatEntryType, LocalizeText, SanitizeChatHtml } from '../../../../api';
 import { DraggableWindowPosition, VoltCardContentView, VoltCardHeaderView, VoltCardView } from '../../../../common';
 import { useChatHistory, useChatWindow, useOnClickChat } from '../../../../hooks';
 import { useRoom } from '../../../../hooks/rooms';
+import { isNativeAnonymousStyle } from './nativeChatSkin';
 
 const BOTTOM_SCROLL_THRESHOLD = 20;
 
@@ -131,7 +132,7 @@ export const ChatWidgetWindowView: FC<{}> = () => {
                     {roomChatHistory.map((chat) => {
                         const isOwnMessage = chat.webId === ownUserId;
                         const rowClassName = `mb-1 flex items-start gap-1 break-words ${isOwnMessage ? 'justify-end' : ''}`;
-                        const messageClassName = `message${chat.chatType === 1 ? ' italic text-[#595959]' : ''}${chat.chatType === 2 ? ' font-bold' : ''}`;
+                        const messageClassName = `message${chat.chatType === 1 && !isNativeAnonymousStyle(chat.style) ? ' italic text-[#595959]' : ''}${chat.chatType === 2 ? ' font-bold' : ''}`;
 
                         return (
                             <div key={`${chat.timestamp}-${chat.id}`} className={rowClassName}>
