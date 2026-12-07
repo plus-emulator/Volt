@@ -4,6 +4,7 @@ import {
     GetLocalizationManager, GetRoomContentLoader, GetRoomEngine, GetRoomSessionManager, GetSessionDataManager,
     GetSoundManager, GetTicker, PrepareRenderer, VoltLogger
 } from '@volt/renderer';
+import { showRoomInAirColours } from '../api/utils/AirScreenColours';
 import { DerivedPetConfig } from '../api/volt/PetData';
 import { applyMarketplaceTexts, fetchMarketplaceTexts } from '../api/catalog/loadMarketplaceTexts';
 import { ensureWiredTextsLoaded } from '../api/wired/loadWiredTexts';
@@ -127,6 +128,7 @@ const prepareHotelRuntime = async (width: number, height: number) => {
     // All handlers and mandatory assets must exist before App mounts MainView,
     // which releases the connection's queued login packets.
     const [readyRenderer] = await Promise.all([renderer, localization, session, avatars, assets, rooms, GetSoundManager().init()]);
+    showRoomInAirColours(readyRenderer);
     clearUnusedPrefetches();
     reportProgress(95);
     performance.mark('volt:runtime-ready');
