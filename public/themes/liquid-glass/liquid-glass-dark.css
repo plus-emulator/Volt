@@ -938,6 +938,16 @@ html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .air-quest-tou
     filter: none;
 }
 
+/* Green buttons side by side in a plugin window are plain pills (liquid-glass.css). Here the pill is dark, so the caption is light. */
+:where(html[data-volt-color-scheme='dark']) [data-volt-plugin] .air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']):is(:has(~ .air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green'])), .air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']) ~ *) .air-skin-button__caption {
+    filter: var(--lg-dark-picture-light);
+    opacity: 1;
+
+    .air-skin-button:is(.is-disabled, :disabled) > & {
+        filter: var(--lg-dark-picture-muted);
+    }
+}
+
 :where(html[data-volt-color-scheme='dark']) .volt-room-creator-air__thumbnail.is-selected .volt-room-creator-air__thumbnail-tiles canvas {
     filter: none;
 }
