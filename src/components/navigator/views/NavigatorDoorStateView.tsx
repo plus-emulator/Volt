@@ -1,8 +1,8 @@
-import { FC, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { CreateRoomSession, DoorStateType, GoToDesktop, LocalizeText } from '../../../api';
 import { Button, VoltCardContentView, VoltCardHeaderView, VoltCardView, Text } from '../../../common';
 import { useDoorState } from '../../../hooks';
-import { VoltInput } from '../../../layout';
+import { RoomPasswordView } from './RoomPasswordView';
 
 const VISIBLE_STATES = [
     DoorStateType.START_DOORBELL,
@@ -34,62 +34,51 @@ export const NavigatorDoorStateView: FC<{}> = (props) => {
         setSnapshot((prev) => ({ ...prev, state: DoorStateType.STATE_PENDING_SERVER }));
     };
 
+    // GuestRoomPasswordInput.show empties the field each time the window opens, also for a retry.
+    useEffect(() => {
+        if (snapshot.state === DoorStateType.START_PASSWORD || snapshot.state === DoorStateType.STATE_WRONG_PASSWORD) setPassword('');
+    }, [snapshot.state]);
+
     if (snapshot.state === DoorStateType.NONE) return null;
     if (VISIBLE_STATES.indexOf(snapshot.state) === -1) return null;
 
     const isDoorbell = DOORBELL_STATES.indexOf(snapshot.state) >= 0;
+
+    if (!isDoorbell)
+        return (
+            <RoomPasswordView
+                password={password}
+                retry={snapshot.state === DoorStateType.STATE_WRONG_PASSWORD}
+                roomName={snapshot.roomInfo?.roomName ?? ''}
+                setPassword={setPassword}
+                onClose={onClose}
+                onTry={tryEntering}
+            />
+        );
 
     return (
         <VoltCardView windowName="navigator-door-state"
             className="volt-navigator-doorbell min-w-0 w-[min(320px,calc(100vw-16px))] max-w-[calc(100vw-16px)] max-h-[calc(100vh-16px)]"
             theme="primary-slim"
         >
-            <VoltCardHeaderView headerText={LocalizeText(isDoorbell ? 'navigator.doorbell.title' : 'navigator.password.title')} onCloseClick={onClose} />
+            <VoltCardHeaderView headerText={LocalizeText('navigator.doorbell.title')} onCloseClick={onClose} />
             <VoltCardContentView className="volt-navigator-air__door-state">
                 <div className="flex flex-col gap-1">
                     <Text bold>{snapshot.roomInfo && snapshot.roomInfo.roomName}</Text>
                     {snapshot.state === DoorStateType.START_DOORBELL && <Text>{LocalizeText('navigator.doorbell.info')}</Text>}
                     {snapshot.state === DoorStateType.STATE_WAITING && <Text>{LocalizeText('navigator.doorbell.waiting')}</Text>}
                     {snapshot.state === DoorStateType.STATE_NO_ANSWER && <Text>{LocalizeText('navigator.doorbell.no.answer')}</Text>}
-                    {snapshot.state === DoorStateType.START_PASSWORD && <Text>{LocalizeText('navigator.password.info')}</Text>}
-                    {snapshot.state === DoorStateType.STATE_WRONG_PASSWORD && <Text>{LocalizeText('navigator.password.retryinfo')}</Text>}
                 </div>
-                {isDoorbell && (
-                    <div className="flex flex-col gap-1">
-                        {snapshot.state === DoorStateType.START_DOORBELL && (
-                            <Button variant="success" onClick={ring}>
-                                {LocalizeText('navigator.doorbell.button.ring')}
-                            </Button>
-                        )}
-                        <Button variant="danger" onClick={onClose}>
-                            {LocalizeText('generic.cancel')}
+                <div className="flex flex-col gap-1">
+                    {snapshot.state === DoorStateType.START_DOORBELL && (
+                        <Button variant="success" onClick={ring}>
+                            {LocalizeText('navigator.doorbell.button.ring')}
                         </Button>
-                    </div>
-                )}
-                {!isDoorbell && (
-                    <>
-                        <div className="flex flex-col gap-1">
-                            <Text>{LocalizeText('navigator.password.enter')}</Text>
-                            <VoltInput
-                                autoFocus
-                                type="password"
-                                value={password}
-                                onChange={(event) => setPassword(event.target.value)}
-                                onKeyDown={(event) => {
-                                    if (event.key === 'Enter' && password.length) tryEntering();
-                                }}
-                            />
-                        </div>
-                        <div className="flex flex-col gap-1">
-                            <Button disabled={!password.length} variant="success" onClick={tryEntering}>
-                                {LocalizeText('navigator.password.button.try')}
-                            </Button>
-                            <Button variant="danger" onClick={onClose}>
-                                {LocalizeText('generic.cancel')}
-                            </Button>
-                        </div>
-                    </>
-                )}
+                    )}
+                    <Button variant="danger" onClick={onClose}>
+                        {LocalizeText('generic.cancel')}
+                    </Button>
+                </div>
             </VoltCardContentView>
         </VoltCardView>
     );

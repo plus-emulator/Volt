@@ -2187,6 +2187,16 @@ html:not([data-volt-touch='on']) .friends-native-dialog:not(.volt-native-motd) .
 /* Doorbell and password prompt                                        */
 /* ------------------------------------------------------------------ */
 
+/* The AIR button strip of the password window is a light fill: here it takes the window surface. */
+.volt-room-password .volt-room-password__buttons {
+    background: transparent;
+}
+
+/* The theme field has a wider edge than the 1px AIR border, so the text keeps clear of it. */
+.volt-room-password .volt-room-password__input {
+    padding: 0 6px;
+}
+
 .volt-widget-doorbell .text-black,
 .volt-navigator-doorbell .text-\[\#000000\] {
     color: var(--lg-text);
