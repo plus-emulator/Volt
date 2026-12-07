@@ -7,9 +7,6 @@ import { AirAchievementProgressBar } from '../achievements/AirAchievementProgres
 import { playQuestCompletion } from './questCompletion';
 import '../../css/quests/QuestTracker.css';
 
-/** QuestTracker layout: the 195x135 `quest_tracker_with_bar` bitmap (window 192x132) with its fields on top. */
-const BODY_COLOR = 0x292929;
-
 /**
  * The quest tracker widget the official client attaches to the toolbar extension column while a quest is
  * accepted: quest name, image, description, progress bar and the "Details" link (in room only).
@@ -81,7 +78,6 @@ export const QuestTrackerView: FC<{}> = () => {
                 <button type="button" className="air-quest-tracker-details" onClick={() => CreateLinkEvent('quests/details')}>
                     <AchievementText
                         align="center"
-                        background={BODY_COLOR}
                         bold
                         color={0x23c5ff}
                         height={17}
