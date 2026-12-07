@@ -84,7 +84,7 @@ const Window: FC<WindowProps> = ({ title, width, height, children }) => {
     const { plugin, windowId, close } = useContext(PluginScopeContext);
 
     return (
-        <VoltCardView uniqueKey={windowId || null} isResizable={false} style={{ width, height }} data-volt-plugin={plugin?.id}>
+        <VoltCardView uniqueKey={windowId || null} frameStyle={3} isResizable={false} style={{ width, height }} data-volt-plugin={plugin?.id}>
             <VoltCardHeaderView headerText={String(title ?? '')} onCloseClick={close} />
             <VoltCardContentView gap={2}>{children}</VoltCardContentView>
         </VoltCardView>
