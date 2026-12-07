@@ -41,7 +41,7 @@
         "api": {
             "type": "string",
             "pattern": "^\\d+\\.\\d+$",
-            "description": "The plugin API the plugin needs, such as \"1.3\"."
+            "description": "The plugin API the plugin needs, such as \"1.6\"."
         },
         "entry": {
             "type": "string",

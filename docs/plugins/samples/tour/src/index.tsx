@@ -167,6 +167,25 @@ const settingsAndScreen = (volt: VoltPluginApi) => {
     });
     // #endregion screen-infostand
 
+    // #region chat-field
+    volt.chat.field.onKey((key) => {
+        if (key.key !== 'Tab' || !key.text.startsWith(':tour-r') || key.text.includes(' ')) return false;
+
+        volt.chat.field.setText(':tour-roll ');
+        return true;
+    });
+
+    volt.screen.add({
+        id: 'tour.hint',
+        place: 'chat-field',
+        component: () => {
+            const { text, focused } = volt.chat.field.use();
+
+            return focused && text.startsWith(':tour') ? <Text small>{volt.text('tour.hint')}</Text> : null;
+        }
+    });
+    // #endregion chat-field
+
     // #region screen-avatar
     volt.screen.add({
         id: 'tour.tag',

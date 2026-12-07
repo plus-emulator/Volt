@@ -1,6 +1,7 @@
 import { GetRoomEngine, RoomObjectCategory, RoomUnitWalkComposer } from '@volt/renderer';
 import { useEffect, useRef } from 'react';
 import { SendMessageComposer } from '../../api';
+import { takeChatFieldKey } from '../../plugins/chatField';
 import { useKeyboardMovement } from '../useKeyboardMovement';
 import { useRoom } from './useRoom';
 
@@ -46,7 +47,7 @@ export const useRoomKeyboardMovement = () => {
 
             if (!step) return;
             if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-            if (isTyping()) return;
+            if (isTyping() || takeChatFieldKey(event)) return;
 
             event.preventDefault();
             event.stopPropagation();

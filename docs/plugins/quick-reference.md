@@ -29,7 +29,7 @@ In a project that exists, `npx volt-plugin` uses the SDK of the project.
 |---|---|---|---|
 | Id | 3 to 24 lower-case letters and digits, a hyphen may join words | 3 to 24 lower-case letters and digits | the same as the client part |
 | Reserved ids | `plus`, `admin`, `core`, `volt`, `system` | the same | the same |
-| Version field | `contract`, such as `1.1` | `api`, such as `1.3` | `sdk`, such as `1.0` |
+| Version field | `contract`, such as `1.1` | `api`, such as `1.6` | `sdk`, such as `1.0` |
 | Names it gives | none | `<id>.<word>` for windows, buttons, menu entries, texts and messages; `<id>/<word>` for links; `:<id>-<word>` for chat commands | `<id>.<word>` for messages and permission keys |
 | Theme values | sets them in `values` | reads `var(--<id>-<word>, <fallback>)` in its CSS, and may list the value in `values` | none |
 

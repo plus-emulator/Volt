@@ -102,7 +102,7 @@ export const FriendsListGroupItemView: FC<{ friend: MessengerFriend; selected: b
             if (!relationshipMenuRef.current?.contains(event.target as Node) && !relationshipButtonRef.current?.contains(event.target as Node)) setRelationshipPosition(null);
         };
         const close = () => setRelationshipPosition(null);
-        const keydown = (event: globalThis.KeyboardEvent) => { if (event.key === 'Escape') close(); };
+        const keydown = (event: globalThis.KeyboardEvent) => { if (event.key === 'Escape' && !event.defaultPrevented) close(); };
         window.addEventListener('mousedown', outside);
         window.addEventListener('keydown', keydown);
         window.addEventListener('scroll', close, true);

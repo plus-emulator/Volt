@@ -164,6 +164,7 @@ html[data-volt-chat-open] .volt-touch-chat {
 
 /* Input bubble: chatinput_bubble left cap (no pointer), 1 px middle repeated, right cap. */
 .volt-touch-chat-bar {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 6px;

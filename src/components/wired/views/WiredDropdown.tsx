@@ -62,7 +62,7 @@ const TouchWiredDropdown: FC<WiredDropdownProps> = ({ options: allOptions, value
             if (!triggerRef.current?.contains(target) && !popupRef.current?.contains(target)) close();
         };
         const onKeyDown = (event: KeyboardEvent) => {
-            if (event.key === 'Escape') {
+            if (event.key === 'Escape' && !event.defaultPrevented) {
                 event.stopPropagation();
                 close();
             }
