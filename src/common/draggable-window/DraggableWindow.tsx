@@ -337,9 +337,9 @@ export const DraggableWindow: FC<DraggableWindowProps> = (props) => {
                           ...dragStyle,
                           left: 0,
                           top: 0,
-                          transform: `translate3d(${Math.round(offset.x + delta.x)}px, ${Math.round(offset.y + delta.y)}px, 0)`,
+                          // A resting window stays off its own GPU layer: Safari can leave a new window layer unpainted until the page redraws.
+                          transform: `translate(${Math.round(offset.x + delta.x)}px, ${Math.round(offset.y + delta.y)}px)`,
                           willChange: isDragging ? 'transform' : undefined,
-                          backfaceVisibility: 'hidden',
                           visibility: isPositioned ? 'visible' : 'hidden'
                       }
                     : {
