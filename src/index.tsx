@@ -112,6 +112,7 @@ import './css/WiredView.css';
 import './css/camera/CameraWidget.css';
 import './css/catalog/CatalogGiftView.css';
 import './css/navigator/NavigatorView.css';
+import './css/navigator/RoomPasswordView.css';
 import './css/quests/RewardTrackView.css';
 
 import './css/touch/TouchWindows.css';
