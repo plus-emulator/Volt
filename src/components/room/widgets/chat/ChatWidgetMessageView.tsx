@@ -188,15 +188,16 @@ const ChatWidgetMessageViewComponent: FC<ChatWidgetMessageViewProps> = ({
     }, [chat, isReady, isVisible, creationMode]);
 
     const messageClassName = `message [overflow-wrap:anywhere] break-words${chat.type === 2 ? ' font-bold' : ''}`;
-    const nativeTextWidth = layout === 'history' ? 291 : bubbleWidth === RoomChatSettings.CHAT_BUBBLE_WIDTH_THIN ? 196 : bubbleWidth === RoomChatSettings.CHAT_BUBBLE_WIDTH_WIDE ? 1956 : 306;
+    const maxBubbleWidth = layout === 'history' ? 335 : bubbleWidth === RoomChatSettings.CHAT_BUBBLE_WIDTH_THIN ? 240 : bubbleWidth === RoomChatSettings.CHAT_BUBBLE_WIDTH_WIDE ? 2000 : 350;
     // style_normal's tint mask ends before the 2px TextField gutter; shirt colour cannot alter the text surface.
-    const nativeTextEnabled = chat.styleId === 0 && fontScale === 1;
+    const nativeTextEnabled = (chat.styleId === 0 || (airStyle?.notification && anonymous)) && fontScale === 1;
     const unlimitedHeight = getNativeChatGeometry(chat.styleId).unlimitedHeight;
 
     if (airStyle) {
         const [ sliceX, sliceY, sliceWidth, sliceHeight ] = airStyle.slice;
         const [ baseWidth, baseHeight ] = airStyle.size;
         const [ marginX, marginY, marginWidth, marginHeight ] = airStyle.margins;
+        const nativeTextWidth = maxBubbleWidth - marginX - marginWidth - 4;
         const emblem = (lineCount > 1 && airStyle.emblemMultiline) || airStyle.emblem;
         // An icon replaces the avatar face (ChatBubbleFactory.as:96); faces only show on styles with faceXY.
         const faceUrl = airStyle.face ? (airStyle.icon ? AIR_STYLE_IMAGES[airStyle.icon.image] : (!anonymous && chat.imageUrl) || null) : null;
@@ -205,7 +206,7 @@ const ChatWidgetMessageViewComponent: FC<ChatWidgetMessageViewProps> = ({
         const bubbleStyle = {
             borderImage: `url(${ (airStyle.tint && defaultSkin) || AIR_STYLE_IMAGES[airStyle.base] }) ${ sliceY } ${ baseWidth - sliceX - sliceWidth } ${ baseHeight - sliceY - sliceHeight } ${ sliceX } fill / ${ sliceY }px ${ baseWidth - sliceX - sliceWidth }px ${ baseHeight - sliceY - sliceHeight }px ${ sliceX }px / 0 stretch`,
             // TextField width is the bubble width minus the margins; text wraps 4px (gutters) inside it.
-            maxWidth: (layout === 'history' ? 335 : bubbleWidth === RoomChatSettings.CHAT_BUBBLE_WIDTH_THIN ? 240 : bubbleWidth === RoomChatSettings.CHAT_BUBBLE_WIDTH_WIDE ? 2000 : 350) - 4,
+            maxWidth: maxBubbleWidth - 4,
             minWidth: baseWidth,
             minHeight: baseHeight,
             color: airStyle.color,
@@ -281,6 +282,9 @@ const ChatWidgetMessageViewComponent: FC<ChatWidgetMessageViewProps> = ({
                                 type={chat.type}
                                 anonymous={anonymous}
                                 maxWidth={nativeTextWidth}
+                                fontSize={airStyle.fontSize}
+                                color={Number.parseInt(airStyle.color.slice(1), 16)}
+                                transparent={chat.styleId !== 0}
                                 className={messageClassName}
                                 onClick={onClickChat}
                             />
