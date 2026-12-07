@@ -7,7 +7,7 @@ import { ChatTextSize, getChatFontScale, getChatTextSize } from '../chat-input/c
 import { AIR_CHAT_BUBBLE_STYLES } from './airChatStyles';
 import { measureChatBubble } from './chatBubbleMetrics';
 import { getNativeChatCreation, getNativeChatGeometry } from './nativeChatScroller';
-import { getNativeChatBaseFontSize, getNativeDefaultSkin, isNativeAnonymousStyle } from './nativeChatSkin';
+import { getNativeDefaultSkin, isNativeAnonymousStyle } from './nativeChatSkin';
 import { NativeChatText } from './NativeChatText';
 
 // style_<assetId>_chat_bubble_* / _icon bitmaps, keyed by file name.
@@ -301,7 +301,7 @@ const ChatWidgetMessageViewComponent: FC<ChatWidgetMessageViewProps> = ({
         <div
             ref={elementRef}
             className={`bubble-container native-room-bubble chat-text-size ${layout === 'history' ? 'native-history-bubble relative' : 'newbubblehe absolute'} ${isVisible ? 'visible' : 'invisible'} w-max select-none pointer-events-auto`}
-            style={{ '--chat-text-size': `${getNativeChatBaseFontSize(chat.styleId) * fontScale}px`, transition: 'none' } as CSSProperties}
+            style={{ '--chat-text-size': `${12 * fontScale}px`, transition: 'none' } as CSSProperties}
             onClick={() => {
                 if (!anonymous) GetRoomEngine().selectRoomObject(chat.roomId, chat.senderId, RoomObjectCategory.UNIT);
             }}

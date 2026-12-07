@@ -87,6 +87,7 @@ const STYLE_GEOMETRY: Record<number, NativeChatGeometry> = {
     250: { overlap: { x: 0, y: -2, width: 0, height: -4 }, unlimitedHeight: true },
     251: { overlap: { x: 0, y: -2, width: 0, height: -4 }, unlimitedHeight: true },
     252: { overlap: { x: 0, y: -2, width: 0, height: -4 }, unlimitedHeight: true },
+    253: { overlap: { x: 0, y: -2, width: 0, height: -4 }, unlimitedHeight: true },
     1000: { overlap: { x: 0, y: -2, width: 0, height: 0 }, unlimitedHeight: false },
     1001: { overlap: { x: 0, y: -2, width: 0, height: 0 }, unlimitedHeight: false },
     1002: { overlap: { x: 0, y: -2, width: 0, height: 0 }, unlimitedHeight: false },
