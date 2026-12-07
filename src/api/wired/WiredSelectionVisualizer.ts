@@ -1,13 +1,25 @@
 import { GetRoomEngine, IRoomObject, IRoomObjectSpriteVisualization, RoomObjectCategory, WiredFilter } from '@volt/renderer';
 
 export class WiredSelectionVisualizer {
+    // AIR RoomObjectHighLighter: a picked furni is washed to grey-teal (ColorMatrixFilter 0.25 * colour + 115.5, 141, 141)
+    // and its black outline turns white (furnitureFilter_pbj).
     private static _selectionShader: WiredFilter = new WiredFilter({
-        lineColor: [0.45, 0.95, 0.55],
-        color: [0.18, 0.78, 0.3]
+        lineColor: [1, 1, 1],
+        scale: [0.25, 0.25, 0.25],
+        offset: [115.5 / 255, 141 / 255, 141 / 255]
     });
+    // The same wash followed by the second dual-pick matrix: blue * 1.15 + 40.
     private static _secondarySelectionShader: WiredFilter = new WiredFilter({
-        lineColor: [0.45, 0.78, 1],
-        color: [0.2, 0.52, 0.95]
+        lineColor: [1, 1, 1],
+        scale: [0.25, 0.25, 0.25 * 1.15],
+        offset: [115.5 / 255, 141 / 255, (141 * 1.15 + 40) / 255]
+    });
+    // AIR highlightActiveWired: the Wired furni being edited (red * 0.9, green + 40, blue + 80, alpha * 0.8).
+    private static _activeWiredShader: WiredFilter = new WiredFilter({
+        lineColor: [0, 40 / 255, 80 / 255],
+        scale: [0.9, 1, 1],
+        offset: [0, 40 / 255, 80 / 255],
+        alpha: 0.8
     });
     private static _variableHighlightShader: WiredFilter = new WiredFilter({
         lineColor: [0.52, 0.92, 1],
@@ -23,6 +35,14 @@ export class WiredSelectionVisualizer {
 
         WiredSelectionVisualizer.clearSelectionShader(roomObject, WiredSelectionVisualizer._selectionShader);
         WiredSelectionVisualizer.clearSelectionShader(roomObject, WiredSelectionVisualizer._secondarySelectionShader);
+    }
+
+    public static highlightActiveWired(furniId: number): void {
+        WiredSelectionVisualizer.applySelectionShader(WiredSelectionVisualizer.getRoomObject(furniId), WiredSelectionVisualizer._activeWiredShader);
+    }
+
+    public static unhighlightActiveWired(furniId: number): void {
+        WiredSelectionVisualizer.clearSelectionShader(WiredSelectionVisualizer.getRoomObject(furniId), WiredSelectionVisualizer._activeWiredShader);
     }
 
     public static showSecondary(furniId: number): void {
