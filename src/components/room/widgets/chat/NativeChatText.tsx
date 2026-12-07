@@ -15,6 +15,10 @@ interface NativeChatTextProps {
     type: number;
     anonymous: boolean;
     maxWidth: number;
+    fontSize?: number;
+    color?: number;
+    /** Draws the text without the bubble grey behind it, so the bubble art shows through. */
+    transparent?: boolean;
     className?: string;
     onClick?: React.MouseEventHandler<HTMLSpanElement>;
 }
@@ -55,6 +59,17 @@ const parseColor = (value: string): number | undefined => {
     return undefined;
 };
 
+const unpremultiply = (pixels: Uint8ClampedArray<ArrayBuffer>): Uint8ClampedArray<ArrayBuffer> => {
+    for (let offset = 0; offset < pixels.length; offset += 4) {
+        const alpha = pixels[offset + 3];
+
+        if (alpha === 0 || alpha === 255) continue;
+        for (let channel = 0; channel < 3; channel++) pixels[offset + channel] = Math.round(pixels[offset + channel] * 255 / alpha);
+    }
+
+    return pixels;
+};
+
 const sameStyle = (left: NativeFontStyle, right: NativeFontStyle) => JSON.stringify(left) === JSON.stringify(right);
 
 const appendRun = (runs: ChatRun[], text: string, style: NativeFontStyle) => {
@@ -90,14 +105,15 @@ const parseMessageRuns = (html: string, baseStyle: NativeFontStyle): ChatRun[] =
 };
 
 /** One native TextField-equivalent canvas for the name and every formatted message run. */
-export const NativeChatText: FC<NativeChatTextProps> = ({ username, html, type, anonymous, maxWidth, className, onClick }) => {
+export const NativeChatText: FC<NativeChatTextProps> = ({ username, html, type, anonymous, maxWidth, fontSize = 12, color = 0x000000, transparent = false, className, onClick }) => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const [size, setSize] = useState<{ width: number; height: number }>(null);
     const scale = useNativeTextScale();
     const runs = useMemo(() => {
         const messageStyle = {
             ...nativeTextStyles[type === 1 ? 'u_chat_whisper' : type === 2 ? 'u_chat_shout' : 'u_chat_speak'],
-            color: type === 1 ? 0x595959 : 0x000000
+            size: fontSize,
+            color: type === 1 ? 0x595959 : color
         };
         const parsed = parseMessageRuns(html, messageStyle);
         if (!anonymous && username) {
@@ -105,7 +121,7 @@ export const NativeChatText: FC<NativeChatTextProps> = ({ username, html, type, 
             parsed.unshift({ text: `${username}: `, style: { ...nameStyle, color: type === 1 ? 0x595959 : 0x000000 } });
         }
         return parsed;
-    }, [anonymous, html, type, username]);
+    }, [anonymous, html, type, username, fontSize, color]);
 
     useEffect(() => {
         let disposed = false;
@@ -176,14 +192,14 @@ export const NativeChatText: FC<NativeChatTextProps> = ({ username, html, type, 
                 }
             }
 
-            const metrics = resolveLineMetrics(loadedRuns[0]?.loaded.font.swfFont, 12, false);
+            const metrics = resolveLineMetrics(loadedRuns[0]?.loaded.font.swfFont, fontSize, false);
             const lineHeight = metrics.textHeight + 1;
             const fieldWidth = Math.ceil(Math.max(0, ...widths)) + 4;
             const fieldHeight = Math.ceil(lines.length * lineHeight) + 4;
             if (fieldWidth * fieldHeight > 2 * 1024 * 1024) return;
             // Line breaks follow the 1x layout; the raster is drawn at the display scale (see NativeTextScale),
             // with runs placed by their width at that size so a bold name never runs into the message.
-            const scaledWidth = (run: (typeof loadedRuns)[number], text: string) => measureNativeText(run.loaded.font, text, { ...run.style, size: 12 * scale });
+            const scaledWidth = (run: (typeof loadedRuns)[number], text: string) => measureNativeText(run.loaded.font, text, { ...run.style, size: run.style.size * scale });
             const pixelWidth = Math.max(fieldWidth * scale, ...lines.map((line) => Math.ceil(line.reduce((width, run) => width + scaledWidth(run, run.text), 0)) + 4 * scale));
             const pixelHeight = fieldHeight * scale;
             const pixels = new Uint8ClampedArray(pixelWidth * pixelHeight * 4);
@@ -191,7 +207,7 @@ export const NativeChatText: FC<NativeChatTextProps> = ({ username, html, type, 
                 let x = 0;
                 line.forEach((run) => {
                     run.loaded.renderer.render(run.text, {
-                        size: 12 * scale,
+                        size: run.style.size * scale,
                         color: run.style.color ?? 0,
                         antiAliasType: 'advanced',
                         gridFitType: 'pixel',
@@ -220,15 +236,16 @@ export const NativeChatText: FC<NativeChatTextProps> = ({ username, html, type, 
             canvas.style.width = `${pixelWidth / scale}px`;
             canvas.style.height = `${fieldHeight}px`;
             canvas.style.imageRendering = scale > 1 ? 'auto' : '';
-            const composited = compositeAir32RetainedToOpaque(pixels, [219, 219, 219, 255]);
+            const composited = transparent ? unpremultiply(pixels) : compositeAir32RetainedToOpaque(pixels, [219, 219, 219, 255]);
             canvas.getContext('2d').putImageData(new ImageData(composited, pixelWidth, pixelHeight), 0, 0);
-            setSize({ width: pixelWidth / scale, height: fieldHeight });
+            // AIR sizes a bubble from int(textWidth); the gutter column past it stays transparent.
+            setSize({ width: transparent ? Math.floor(Math.max(0, ...widths)) + 4 : pixelWidth / scale, height: fieldHeight });
         };
         if (runs.length) render().catch((error) => !disposed && console.warn('Native chat text rendering failed', error));
         return () => {
             disposed = true;
         };
-    }, [maxWidth, runs, scale]);
+    }, [maxWidth, runs, scale, fontSize, transparent]);
 
     return (
         <span className={`native-chat-text ${className ?? ''}`} data-native-chat-text={size ? 'rendered' : 'fallback'} style={size}>

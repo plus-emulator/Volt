@@ -45,7 +45,5 @@ export const getNativeDefaultSkin = (color: string): Promise<string> => {
 };
 
 // Native chatstyles_xml IDs resolved through each style_*_regpoints.
-const ANONYMOUS_STYLES = new Set([1, 34, 200, 201, 202, 210, 211, 212, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 250, 251, 252]);
-const LARGE_FONT_STYLES = new Set([33, 34, 200, 201, 202, 210, 211, 212, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 250, 251, 252]);
+const ANONYMOUS_STYLES = new Set([1, 34, 200, 201, 202, 210, 211, 212, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 250, 251, 252, 253]);
 export const isNativeAnonymousStyle = (id: number): boolean => ANONYMOUS_STYLES.has(id);
-export const getNativeChatBaseFontSize = (id: number): number => LARGE_FONT_STYLES.has(id) ? 17 : 12;
