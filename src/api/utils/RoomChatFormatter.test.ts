@@ -14,7 +14,7 @@ import { RoomChatFormatter } from './RoomChatFormatter';
  */
 const parse = (input: string): HTMLDivElement => {
     const div = document.createElement('div');
-    div.innerHTML = RoomChatFormatter(input);
+    div.innerHTML = RoomChatFormatter(input, true);
     return div;
 };
 

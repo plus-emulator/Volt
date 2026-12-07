@@ -1,6 +1,6 @@
 import { GetRoomEngine, RoomChatSettings, RoomObjectCategory } from '@volt/renderer';
 import { CSSProperties, FC, memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ChatBubbleMessage, GetConfigurationValue } from '../../../../api';
+import { ChatBubbleMessage, GetConfigurationValue, SanitizeChatHtml } from '../../../../api';
 import { useOnClickChat } from '../../../../hooks';
 import { useSessionInfo } from '../../../../hooks/session/useSessionInfo';
 import { ChatTextSize, getChatFontScale, getChatTextSize } from '../chat-input/chatTextSize';
@@ -89,7 +89,7 @@ const ChatWidgetMessageViewComponent: FC<ChatWidgetMessageViewProps> = ({
     const elementRef = useRef<HTMLDivElement>(null);
     const makeRoomRef = useRef(makeRoom);
     const { onClickChat } = useOnClickChat();
-    const formattedText = useMemo(() => `${chat.formattedText}`, [chat.formattedText]);
+    const formattedText = useMemo(() => SanitizeChatHtml(`${chat.formattedText}`), [chat.formattedText]);
 
     const getBubbleWidth = useMemo(() => {
         // AIR's history factory always requests NORMAL (350), and ChatBubble

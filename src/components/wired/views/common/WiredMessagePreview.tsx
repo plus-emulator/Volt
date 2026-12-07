@@ -11,7 +11,7 @@ export const WiredMessagePreview = ({ value, styleId, username, type, width }: {
     const bubble = useRef<HTMLDivElement>(null);
     const [size, setSize] = useState({ scale: 1, width: 0, height: 69 });
     const chat = useMemo(() => {
-        const result = new ChatBubbleMessage(-1, -1, -1, value, RoomChatFormatter(value), username, null, type, styleId);
+        const result = new ChatBubbleMessage(-1, -1, -1, value, RoomChatFormatter(value, true), username, null, type, styleId);
         result.textSize = 's';
         result.hideUsername = !username;
         return result;

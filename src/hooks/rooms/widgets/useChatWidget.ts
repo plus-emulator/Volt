@@ -26,6 +26,7 @@ import {
     RoomChatFormatter,
     resolveChatBubbleWidth
 } from '../../../api';
+import { AIR_CHAT_BUBBLE_STYLES } from '../../../components/room/widgets/chat/airChatStyles';
 import { captureNativeChatCreation } from '../../../components/room/widgets/chat/nativeChatScroller';
 import { getChatTextSize } from '../../../components/room/widgets/chat-input/chatTextSize';
 import { useChatHistory } from './../../chat-history';
@@ -215,7 +216,7 @@ const useChatWidgetState = () => {
             }
         }
 
-        const formattedText = RoomChatFormatter(text);
+        const formattedText = RoomChatFormatter(text, !!AIR_CHAT_BUBBLE_STYLES[styleId]?.notification);
         const color = avatarColor && ('#' + avatarColor.toString(16).padStart(6, '0') || null);
 
         const chatMessage = new ChatBubbleMessage(

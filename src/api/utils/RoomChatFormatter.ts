@@ -219,12 +219,13 @@ const applyFontMarkup = (content: string) => {
     return next;
 };
 
-export const RoomChatFormatter = (content: string) => {
+/** `markup` turns on the bracket tags. Pass it only for a notification bubble style, which players cannot send. */
+export const RoomChatFormatter = (content: string, markup = false) => {
     let result = '';
 
     content = encodeHTML(content);
     content = applyFontMarkup(content);
-    content = applyWiredTextMarkup(content);
+    if (markup) content = applyWiredTextMarkup(content);
 
     if (content.startsWith('@') && content.indexOf('@', 1) > -1) {
         let match = null;
