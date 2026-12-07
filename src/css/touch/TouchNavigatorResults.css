@@ -116,7 +116,7 @@ html[data-volt-device='phone'] .volt-navigator-air__category .volt-navigator-air
     padding: 0 42px 2px 3px;
 }
 
-.volt-navigator-air__tiles:has(> :nth-child(2)) .volt-navigator-air__room-info {
+.volt-navigator-air__tiles:has(> :nth-child(2)) .volt-navigator-air__phone-room > .volt-navigator-air__room-info {
     position: absolute;
     right: 0;
     bottom: 0;
