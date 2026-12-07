@@ -48,7 +48,7 @@ Colours that many windows read. Start here: they change most of the look.
 
 #### Windows
 
-Windows with the plain title bar, which includes every plugin window. Windows with the image frame take their frame from the image `window.frame`.
+Windows with the plain title bar. Windows with the image frame, which includes every plugin window, take their frame from the image `window.frame`.
 
 | Name | Standard value | Where it shows |
 |---|---|---|
