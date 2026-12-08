@@ -10,60 +10,119 @@
 
 .volt-furni-label {
     position: absolute;
-    width: 0;
-    height: 0;
+    transform-origin: top left;
+    pointer-events: none;
+    user-select: none;
 }
 
-.volt-furni-label__bubble {
+.volt-furni-label__skin,
+.volt-furni-label__pointer {
     position: absolute;
-    bottom: 0;
-    left: 0;
-    transform: translateX(-50%);
-    min-width: 90px;
-    max-width: 220px;
-    padding: 6px 8px 8px;
-    border-radius: 6px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-    color: #fff;
-    font-size: 12px;
-    line-height: 1.3;
-}
-
-.volt-furni-label__bubble::after {
-    content: '';
-    position: absolute;
-    left: 50%;
-    bottom: -6px;
-    transform: translateX(-50%);
-    border-width: 6px 6px 0;
-    border-style: solid;
-    border-color: var(--volt-label-color) transparent transparent;
-}
-
-.volt-furni-label__text {
     display: block;
+    pointer-events: none;
+}
+
+.volt-furni-label__skin {
+    left: 0;
+    top: 0;
+}
+
+.volt-furni-label__hit {
+    position: absolute;
+    pointer-events: auto;
+}
+
+.volt-furni-label__input-wrap {
+    position: absolute;
+    overflow: hidden;
+}
+
+.volt-furni-label__display {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    line-height: 0;
+}
+
+.volt-furni-label__fallback-text {
+    padding: 2px;
+    color: #fff;
+    font-family: HabboAirUbuntu, AirUbuntu, UbuntuRegular, sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 12.3px;
+    word-break: break-word;
+}
+
+.volt-furni-label textarea.volt-furni-label__textarea {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    min-width: 80px;
-    max-width: 208px;
-    max-height: 120px;
-    min-height: 1.3em;
-    padding: 0;
-    border: 0;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 2px;
+    border: 0 !important;
+    border-radius: 0 !important;
     outline: none;
     resize: none;
+    overflow-x: hidden;
     overflow-y: auto;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    field-sizing: content;
+    scrollbar-width: none;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: transparent !important;
+    caret-color: #fff;
+    font-family: HabboAirUbuntu, AirUbuntu, UbuntuRegular, sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 12.3px;
+    box-sizing: border-box;
+    user-select: text;
 }
 
-.volt-furni-label__text::placeholder {
-    color: rgba(255, 255, 255, 0.7);
+.volt-furni-label textarea.volt-furni-label__textarea::-webkit-scrollbar {
+    display: none;
 }
 
-.volt-furni-label__text:read-only {
+.volt-furni-label textarea.volt-furni-label__textarea.is-focused {
+    color: #fff !important;
+}
+
+.volt-furni-label textarea.volt-furni-label__textarea:read-only {
+    cursor: text;
+    caret-color: transparent;
+}
+
+.volt-furni-label__placeholder {
+    position: absolute;
+    overflow: hidden;
+    pointer-events: none;
+    line-height: 0;
+}
+
+.volt-furni-label__scrollbar {
+    position: absolute;
+}
+
+.volt-furni-label__scrollbar-track {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: block;
+    pointer-events: none;
+}
+
+.volt-furni-label__scrollbar-thumb {
+    position: absolute;
+    left: 0;
     cursor: default;
+}
+
+.volt-furni-label__scrollbar-thumb > canvas {
+    display: block;
+    pointer-events: none;
 }
 
 
