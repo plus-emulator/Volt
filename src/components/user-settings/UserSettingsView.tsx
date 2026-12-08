@@ -8,6 +8,7 @@ import { useChatPreferences } from '../../hooks/useChatPreferences';
 import { pickDarkMode, pickTheme, STANDARD_THEME, useThemeChoice } from '../../plugins/themeChoice';
 import { AirSettingsVolumeRow } from './AirSettingsVolumeRow';
 import { CustomWordFilterSettingsView } from './CustomWordFilterSettingsView';
+import { GlassClaritySetting } from './GlassClaritySetting';
 import { SettingsWindow } from './SettingsWindow';
 
 type VolumeAction = 'system_volume' | 'furni_volume' | 'trax_volume';
@@ -280,6 +281,7 @@ export const UserSettingsView: FC<{}> = () => {
                                 <span>{localizeWithFallback('volt.theme.dark', 'Dark mode')}</span>
                             </label>
                         )}
+                        {themeChoice.hasGlassClarity && <GlassClaritySetting glass={themeChoice.glass} />}
                     </div>
                     <button className="us-button us-other-back" type="button" onClick={() => close('other')}>
                         {backLabel}

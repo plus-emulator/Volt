@@ -11,6 +11,12 @@ const CHOICE_KEY = 'volt.theme.choice';
 /** The dark mode switch, kept per device like the pick. It holds for every theme with a dark look. */
 const DARK_KEY = 'volt.theme.dark';
 
+/** The glass clarity of the player, from 0 (clear) to 100 (frosted), kept per device like the pick. */
+const GLASS_KEY = 'volt.theme.glass';
+
+/** The clarity of the standard glass of a theme. */
+export const STANDARD_GLASS = 50;
+
 export interface ThemeOption {
     /** A theme id, or `standard`. */
     id: string;
@@ -28,6 +34,10 @@ interface ThemeChoiceState {
     hasDarkMode: boolean;
     /** The dark mode switch of the player. */
     darkMode: boolean;
+    /** True while the running theme has glass with a clarity setting. Only then the settings show the clarity slider. */
+    hasGlassClarity: boolean;
+    /** The glass clarity of the player, from 0 (clear) to 100 (frosted). */
+    glass: number;
 }
 
 export const useThemeChoice = createVoltStore<ThemeChoiceState>()(() => ({
@@ -35,7 +45,9 @@ export const useThemeChoice = createVoltStore<ThemeChoiceState>()(() => ({
     current: STANDARD_THEME,
     notice: null,
     hasDarkMode: false,
-    darkMode: false
+    darkMode: false,
+    hasGlassClarity: false,
+    glass: STANDARD_GLASS
 }));
 
 /** `theme.choices` in ui-config.json: the themes a player may pick. */
@@ -157,4 +169,40 @@ export const pickDarkMode = (on: boolean) => {
 
     useThemeChoice.setState({ darkMode: on });
     applyColorScheme();
+};
+
+const clampGlass = (value: number) => (Number.isFinite(value) ? Math.round(Math.max(0, Math.min(100, value))) : STANDARD_GLASS);
+
+/** Sets `--volt-glass-frost` on the page root, from 0 to 1, while the running theme has a glass clarity setting. */
+const applyGlass = () => {
+    const root = document.documentElement;
+    const { hasGlassClarity, glass } = useThemeChoice.getState();
+
+    if (hasGlassClarity) root.style.setProperty('--volt-glass-frost', String(glass / 100));
+    else root.style.removeProperty('--volt-glass-frost');
+};
+
+/** Reads the stored glass clarity. startTheme calls it before a theme loads. */
+export const readGlassChoice = () => {
+    const stored = readStorage(GLASS_KEY);
+
+    useThemeChoice.setState({ glass: stored === null ? STANDARD_GLASS : clampGlass(Number(stored)) });
+};
+
+/** Marks whether the running theme has a glass clarity setting. startTheme calls it before the theme CSS loads. */
+export const setThemeHasGlassClarity = (hasGlassClarity: boolean) => {
+    useThemeChoice.setState({ hasGlassClarity });
+    applyGlass();
+};
+
+/** Sets the glass clarity for this device, from 0 (clear) to 100 (frosted). It applies at once. */
+export const pickGlass = (value: number) => {
+    const glass = clampGlass(value);
+
+    try {
+        localStorage.setItem(GLASS_KEY, String(glass));
+    } catch {}
+
+    useThemeChoice.setState({ glass });
+    applyGlass();
 };

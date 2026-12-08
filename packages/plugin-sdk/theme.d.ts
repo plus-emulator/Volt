@@ -49,4 +49,10 @@ export interface VoltThemeManifest {
      * `html[data-volt-color-scheme='dark']`. Contract 1.2 or newer.
      */
     darkMode?: boolean;
+    /**
+     * True when the theme has glass that can be clearer or more frosted. The settings then show the slider "Glass clarity".
+     * Volt sets `--volt-glass-frost` on `<html>`, from 0 (clear) to 1 (frosted), and 0.5 for the standard glass.
+     * Use it with a fallback: `var(--volt-glass-frost, 0.5)`. Contract 1.2 or newer.
+     */
+    glassClarity?: boolean;
 }

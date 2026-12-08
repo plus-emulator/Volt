@@ -2,12 +2,13 @@
     "$schema": "../../../packages/plugin-sdk/contract/theme.schema.json",
     "id": "liquid-glass",
     "name": "Liquid glass",
-    "version": "1.0.4",
+    "version": "1.0.5",
     "authors": [
         "Volt"
     ],
     "contract": "1.2",
     "darkMode": true,
+    "glassClarity": true,
     "values": {
         "--volt-card-border": "rgba(28, 34, 52, 0.14)",
         "--volt-card-surface": "#f6f7fa",
