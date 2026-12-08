@@ -186,6 +186,50 @@
     white-space: nowrap;
 }
 
+/* The glass clarity slider of a theme with glass: a drop at the clear end, a snowflake at the frosted end. */
+.us-glass {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.us-glass__row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.us-glass__icon {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    color: currentColor;
+    opacity: 0.7;
+}
+
+.us-glass__range {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    cursor: pointer;
+}
+
+.us-glass__labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    line-height: 15px;
+}
+
+.us-glass__label {
+    opacity: 0.7;
+}
+
+.us-glass__label--active {
+    font-weight: 700;
+    opacity: 1;
+}
+
 /* other settings: itemlist at (11,36), spacing 7; Back sits 12px below it and the window ends 12px below Back */
 .us-other-list {
     position: relative;

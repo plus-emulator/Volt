@@ -202,7 +202,8 @@ const themeSchema = (values, images, descriptions, reserved) =>
             images: { type: 'object', properties: Object.fromEntries(Object.keys(images).sort().map(name => [ name, image(images[name]) ])), additionalProperties: false },
             styles: { type: 'array', items: file },
             entry: file,
-            darkMode: { type: 'boolean', description: 'True when the theme has a dark look. The settings then show the switch "Dark mode", and while it is on Volt sets data-volt-color-scheme="dark" on <html>.' }
+            darkMode: { type: 'boolean', description: 'True when the theme has a dark look. The settings then show the switch "Dark mode", and while it is on Volt sets data-volt-color-scheme="dark" on <html>.' },
+            glassClarity: { type: 'boolean', description: 'True when the theme has glass that can be clearer or more frosted. The settings then show the slider "Glass clarity", and Volt sets --volt-glass-frost on <html>, from 0 (clear) to 1 (frosted).' }
         },
         additionalProperties: false
     };
