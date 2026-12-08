@@ -34,7 +34,7 @@ html[data-volt-color-scheme='dark'] {
     --lg-tab-hover: #272d3a;
     --lg-tab-selected-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 0 0 1px var(--lg-hairline-strong);
 
-    --lg-glass: rgba(27, 32, 43, 0.86);
+    --lg-glass: rgb(27 32 43 / calc(0.73 + 0.26 * var(--lg-frost)));
     --lg-glass-solid: #1b202b;
     --lg-grip: rgba(220, 228, 245, 0.42);
 
