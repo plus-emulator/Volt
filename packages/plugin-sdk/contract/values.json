@@ -259,7 +259,7 @@
         },
         {
             "title": "Windows",
-            "about": "Windows with the plain title bar, which includes every plugin window. Windows with the image frame take their frame from the image `window.frame`.",
+            "about": "Windows with the plain title bar. Windows with the image frame, which includes every plugin window, take their frame from the image `window.frame`.",
             "names": [
                 "--volt-card-border",
                 "--volt-card-focus",

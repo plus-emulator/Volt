@@ -4,7 +4,7 @@
  */
 export const THEME_VALUE_GROUPS: readonly { title: string; prefix: string; about: string }[] = [
     { title: 'Shared colours', prefix: '--habbo-', about: 'Colours that many windows read. Start here: they change most of the look.' },
-    { title: 'Windows', prefix: '--volt-card-', about: 'Windows with the plain title bar, which includes every plugin window. Windows with the image frame take their frame from the image `window.frame`.' },
+    { title: 'Windows', prefix: '--volt-card-', about: 'Windows with the plain title bar. Windows with the image frame, which includes every plugin window, take their frame from the image `window.frame`.' },
     { title: 'Toolbar and bars', prefix: '--volt-', about: 'The toolbar at the bottom and the bars over the room on a phone.' },
     { title: 'Catalog', prefix: '--catalog-', about: 'The catalog window. Most of them read a shared colour, so set the shared colour first.' },
     { title: 'Inventory', prefix: '--inv-', about: 'The inventory window.' },
