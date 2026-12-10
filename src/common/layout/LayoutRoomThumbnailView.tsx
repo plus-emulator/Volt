@@ -29,11 +29,15 @@ export const LayoutRoomThumbnailView: FC<LayoutRoomThumbnailViewProps> = (props)
 
         if (!revision && customUrl && customUrl.length) urls.push(GetConfigurationValue<string>('image.library.url') + customUrl);
 
-        let thumbnailUrl = GetConfigurationValue<string>('thumbnails.url').replace('%thumbnail%', roomId.toString());
+        const thumbnailTemplate = GetConfigurationValue<string>('thumbnails.url');
 
-        if (revision) thumbnailUrl += `${thumbnailUrl.includes('?') ? '&' : '?'}v=${revision}`;
+        if (thumbnailTemplate) {
+            let thumbnailUrl = thumbnailTemplate.replace('%thumbnail%', roomId.toString());
 
-        urls.push(thumbnailUrl);
+            if (revision) thumbnailUrl += `${thumbnailUrl.includes('?') ? '&' : '?'}v=${revision}`;
+
+            urls.push(thumbnailUrl);
+        }
 
         return urls;
     }, [customUrl, revision, roomId]);
