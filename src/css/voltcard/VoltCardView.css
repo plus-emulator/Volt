@@ -240,6 +240,18 @@
     display: none !important;
 }
 
+.volt-plugin-window.volt-card-shell.volt-card-frame-3 > .volt-card-header-shell {
+    .volt-card-title {
+        top: 4px !important;
+        right: 25px !important;
+        left: 25px !important;
+    }
+
+    .volt-card-close-button {
+        right: 3px !important;
+    }
+}
+
 .volt-card-tabs,
 .volt-card-tabs-shell {
     display: flex;

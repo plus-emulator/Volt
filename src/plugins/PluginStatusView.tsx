@@ -67,7 +67,7 @@ export const PluginStatusView: FC<{ onClose: () => void }> = ({ onClose }) => {
     const ids = Object.keys(plugins).sort();
 
     return (
-        <VoltCardView uniqueKey="volt-plugin-status" isResizable={false} style={{ width: 380 }}>
+        <VoltCardView className="volt-plugin-window" uniqueKey="volt-plugin-status" frameStyle={3} isResizable={false} style={{ width: 380 }}>
             <VoltCardHeaderView headerText={localizeWithFallback('plugins.status.title', 'Plugin status')} onCloseClick={onClose} />
             <VoltCardContentView gap={2}>
                 {isSafeMode() && <Text bold>{localizeWithFallback('plugins.status.safe', 'Volt started without plugins and with the standard look.')}</Text>}
