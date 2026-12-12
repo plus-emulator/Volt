@@ -753,7 +753,7 @@
 .volt-room-settings .ros-input.ros-filter-input {
     border: 1px solid #000 !important;
     border-image-source: none !important;
-    background-color: transparent !important;
+    background-color: #fff !important;
 }
 
 :is(.volt-room-settings, .volt-ros-confirm, .volt-ros-filter) .ros-button.ros-button-thick {

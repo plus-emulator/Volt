@@ -245,7 +245,7 @@
     flex: 1 1 auto;
     min-height: 0;
     padding: 6px 0 7px 8px !important;
-    background: var(--catalog-standard-bg) !important;
+    background: linear-gradient(var(--catalog-standard-bg), var(--catalog-standard-bg)) center / calc(100% - 12px) 100% no-repeat !important;
     overflow: hidden;
 }
 
@@ -2075,7 +2075,7 @@
 }
 
 /* Captions are AIR text fields: purchase_label at (0, 3) in a 160px field of the 170px button; the gift label centred 3px down.
-   The buy caption offsets are measured from inside the button's 5px skin border. */
+   The caption offsets are measured from inside the button's 5px skin border. */
 .volt-catalog-window .volt-catalog-standard-button:has(> :is(.volt-catalog-buy-caption, .volt-catalog-gift-caption)) {
     position: relative;
 }
@@ -2087,8 +2087,8 @@
 }
 
 .volt-catalog-window .volt-catalog-standard-button > .volt-catalog-gift-caption {
-    top: 0;
-    margin-left: -3px;
+    top: -2px;
+    margin-left: -5px;
 }
 
 .volt-catalog-window .volt-catalog-standard-button:disabled > :is(.volt-catalog-buy-caption, .volt-catalog-gift-caption) {

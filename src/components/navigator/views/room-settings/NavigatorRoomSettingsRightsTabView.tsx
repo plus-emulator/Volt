@@ -7,7 +7,9 @@ import {
     RoomUsersWithRightsComposer
 } from '@volt/renderer';
 import { FC, useEffect, useRef, useState } from 'react';
-import { GetConfigurationValue, IRoomData, LocalizeText, SendMessageComposer } from '../../../../api';
+import { IRoomData, LocalizeText, SendMessageComposer } from '../../../../api';
+import arrowLeft from '../../../../assets/images/navigator/room-settings/arrow-move-left.png';
+import arrowRight from '../../../../assets/images/navigator/room-settings/arrow-move-right.png';
 import { ClassicScrollAreaView, UserProfileIconView } from '../../../../common';
 import { NativeText } from '../../../../common/native-text/NativeText';
 import { useFriends, useMessageEvent } from '../../../../hooks';
@@ -40,8 +42,6 @@ export const NavigatorRoomSettingsRightsTabView: FC<NavigatorRoomSettingsTabView
         setTimeout(() => pendingActionsRef.current.delete(key), 2000);
     };
 
-    // v75 loads arrow_move_left/right from ${image.library.url}Events/ (ros_flat_controller_xml / ros_friend_xml).
-    const imageLibraryUrl = GetConfigurationValue<string>('image.library.url', '');
     const allFriendsRaw = [...onlineFriends, ...offlineFriends];
 
     const allFriends = allFriendsRaw.filter((friend) => {
@@ -144,7 +144,7 @@ export const NavigatorRoomSettingsRightsTabView: FC<NavigatorRoomSettingsTabView
                         <div key={id} className={`ros-user-row${index % 2 !== 0 ? ' is-odd' : ''}`}>
                             <button type="button" className="ros-user-bg" onClick={() => guardedSend(`take_${id}`, new RoomTakeRightsComposer(id))}>
                                 <span className="ros-user-name">{name}</span>
-                                <img alt="" className="ros-user-arrow is-rights" draggable={false} src={`${imageLibraryUrl}Events/arrow_move_right.png`} />
+                                <img alt="" className="ros-user-arrow is-rights" draggable={false} src={arrowRight} />
                             </button>
                             <UserProfileIconView className="ros-user-eye" userId={id} />
                         </div>
@@ -171,7 +171,7 @@ export const NavigatorRoomSettingsRightsTabView: FC<NavigatorRoomSettingsTabView
                                 onClick={() => guardedSend(`give_${friend.id}`, new RoomGiveRightsComposer(friend.id))}
                             >
                                 <span className="ros-user-name">{friend.name}</span>
-                                <img alt="" className="ros-user-arrow is-friend" draggable={false} src={`${imageLibraryUrl}Events/arrow_move_left.png`} />
+                                <img alt="" className="ros-user-arrow is-friend" draggable={false} src={arrowLeft} />
                             </button>
                             <UserProfileIconView className="ros-user-eye" userId={friend.id} />
                         </div>

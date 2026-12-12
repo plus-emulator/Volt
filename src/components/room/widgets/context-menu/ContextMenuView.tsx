@@ -62,6 +62,9 @@ export const ContextMenuView: FC<ContextMenuViewProps> = ({
     const stackRef = useRef<FixedSizeStack>(new FixedSizeStack(LOCATION_STACK_SIZE));
     const maxStackRef = useRef(-1000000);
 
+    const isAvatar = userType > -1 && [RoomObjectType.USER, RoomObjectType.BOT, RoomObjectType.RENTABLE_BOT].includes(userType);
+    const cropTop = isAvatar && !!anchorOffsets;
+
     const updatePosition = useCallback(
         (bounds: VoltRectangle, location: { x: number; y: number }) =>
         {
@@ -74,7 +77,6 @@ export const ContextMenuView: FC<ContextMenuViewProps> = ({
                 return;
 
             let offset = -elementRef.current.offsetHeight;
-            const isAvatar = userType > -1 && [RoomObjectType.USER, RoomObjectType.BOT, RoomObjectType.RENTABLE_BOT].includes(userType);
 
             if (anchorOffsets)
             {
@@ -119,7 +121,7 @@ export const ContextMenuView: FC<ContextMenuViewProps> = ({
             setPos({ x, y });
             forcePositionUpdateRef.current = false;
         },
-        [anchorOffsets, freezePositionOnHover, maximumVerticalLeadRatio, tallAvatarOffset, userType]
+        [anchorOffsets, freezePositionOnHover, isAvatar, maximumVerticalLeadRatio, tallAvatarOffset]
     );
 
     const getClassNames = useMemo(() =>
@@ -155,13 +157,13 @@ export const ContextMenuView: FC<ContextMenuViewProps> = ({
                 return;
             }
 
-            const bounds = GetRoomObjectBounds(roomSession.roomId, objectId, category);
+            const bounds = GetRoomObjectBounds(roomSession.roomId, objectId, category, 1, cropTop);
             const location = GetRoomObjectScreenLocation(roomSession.roomId, objectId, category);
             updatePosition(bounds, location);
         };
 
         return AddAnimationTickerCallback(update);
-    }, [objectId, category, updatePosition, onClose]);
+    }, [objectId, category, cropTop, updatePosition, onClose]);
 
     useEffect(() =>
     {

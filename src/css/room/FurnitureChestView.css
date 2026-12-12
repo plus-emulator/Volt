@@ -61,7 +61,7 @@
 .volt-chest-air__splitter {
     position: absolute;
     left: 0;
-    width: 429px;
+    right: 0;
     height: 1px;
     background: #b0b0b0;
 }
@@ -355,7 +355,7 @@
     z-index: 1;
     top: 7px;
     left: 17px;
-    width: 443px;
+    right: 17px;
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -462,7 +462,7 @@
 .volt-chest-air__upgrade {
     position: absolute;
     top: 0;
-    left: 227px;
+    right: 2px;
     width: 200px;
     height: 25px;
     display: flex;

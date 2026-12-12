@@ -753,15 +753,16 @@
     position: absolute;
     left: 3px;
     top: 3px;
-    width: auto;
-    height: auto;
-    max-width: 30px;
-    max-height: 30px;
+    width: 30px;
+    height: 30px;
+    max-width: none;
+    max-height: none;
 }
 
 .swf-chat-input .habbicon-chat-trigger::before {
     content: '';
     position: absolute;
+    z-index: 1;
     left: 23px;
     top: 2px;
     width: 18px;
@@ -773,6 +774,7 @@
 .swf-chat-input .habbicon-chat-trigger::after {
     content: '';
     position: absolute;
+    z-index: 1;
     left: 24px;
     top: 26px;
     width: 12px;

@@ -97,7 +97,7 @@
     box-sizing: border-box;
     height: 28px;
     margin: 0;
-    padding: 0 8px;
+    padding: 0 8px 2px;
     overflow: hidden;
     cursor: pointer;
     border: 5px solid transparent;

@@ -64,6 +64,11 @@
     image-rendering: var(--volt-pixel-art, pixelated);
 }
 
+html[data-volt-layout='phone-portrait'] .landing-logo {
+    left: calc(var(--volt-safe-left) + 8px);
+    max-width: calc(100% - var(--volt-safe-left) - var(--volt-safe-right) - 230px - 16px);
+}
+
 /* AIR places the avatar widget 109px from the left and 72px from the bottom, on the mat in the left artwork. */
 .hotelview-avatar {
     position: absolute;
