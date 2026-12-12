@@ -1,6 +1,6 @@
 import { GetRenderer, VoltRectangle, RenderRoomMessageComposer, RenderRoomThumbnailMessageComposer, RoomGeometry } from '@volt/renderer';
+import { GetRoomCanvas } from '../room/GetRoomCanvas';
 import { SendMessageComposer } from '../volt/SendMessageComposer';
-import { GetCameraRoomCanvas } from './GetCameraRoomCanvas';
 import { getCameraMediaUrl } from './CameraMediaUrl';
 
 export interface CameraViewport {
@@ -65,7 +65,7 @@ const fitViewportAxis = (size: number, offset: number, crop: number, cropSize: n
 
 /** The request contains only a viewpoint. The server supplies every room object and pixel. */
 export const getTrustedCameraViewport = (frame: InstanceType<typeof VoltRectangle>): CameraViewport => {
-    const canvas = GetCameraRoomCanvas();
+    const canvas = GetRoomCanvas();
     const geometry = canvas?.geometry as RoomGeometry;
     const location = geometry?.location;
     const renderer = GetRenderer();

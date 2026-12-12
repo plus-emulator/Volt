@@ -15,7 +15,7 @@ import { FC, useCallback, useEffect, useEffectEvent, useRef, useState } from 're
 import { HOTEL_SESSION_CHANNEL } from './api/user/LogOut';
 import { GetAppViewportSize } from './api/utils/AppViewportSize';
 import { startHotelRuntime } from './boot/HotelRuntime';
-import { createStageRedraw } from './boot/StageRedraw';
+import { startStageRedraw } from './boot/StageRedraw';
 import { Base } from './common';
 import { LoadingView } from './components/loading/LoadingView';
 import { MainView } from './components/MainView';
@@ -211,7 +211,7 @@ export const App: FC<{}> = (props) => {
                 if (!tickersStartedRef.current) {
                     tickersStartedRef.current = true;
                     GetTicker().add((ticker) => GetRoomEngine().update(ticker));
-                    GetTicker().add(createStageRedraw(renderer, GetStage(), () => GetRoomEngine().getActiveRoomInstanceRenderingCanvas()));
+                    startStageRedraw(GetTicker(), renderer, GetStage());
                     GetTicker().add((ticker) => GetTexturePool().run());
                 }
 
