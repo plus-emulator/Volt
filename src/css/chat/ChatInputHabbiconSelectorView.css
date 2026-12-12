@@ -185,7 +185,6 @@
     height: 42px;
     display: block;
     padding: 0;
-    overflow: hidden;
     border: 6px solid transparent;
     border-image-slice: 6 fill;
     border-image-width: 6px;
@@ -210,15 +209,12 @@
 
 .habbicon-selector-item > img {
     position: absolute;
-    inset: 0;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
     display: block;
-    width: 30px;
-    height: 30px;
-    margin: auto;
-    overflow: hidden;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: 30px 30px;
+    max-width: none;
+    aspect-ratio: 1;
     image-rendering: var(--volt-pixel-art, pixelated);
     pointer-events: none;
 }
@@ -251,6 +247,10 @@
         sans-serif;
 }
 
+.habbicon-hub-window.volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-title {
+    top: 3px !important;
+}
+
 .habbicon-hub-body {
     --air-surface-image: url("../../assets/images/habbo-skin/slices/habbicon-album-background.png");
     --air-surface-slice: 3;
@@ -265,18 +265,20 @@
 .habbicon-hub-header {
     position: absolute;
     left: -2px;
-    top: -3px;
-    width: 558px;
-    height: 110px;
+    right: -4px;
+    top: -4px;
+    height: 111px;
     overflow: hidden;
     color: #fff;
     background: #2b7aa0;
+    border: 1px solid #000;
+    border-bottom: 0;
 }
 
 .habbicon-hub-header-surface {
     --air-surface-image: url("../../assets/images/habbo-skin/slices/habbicon-album-header.png");
     position: absolute;
-    left: 2px;
+    left: 1px;
     top: 2px;
     width: 554px;
     height: 106px;
@@ -284,10 +286,7 @@
 
 .habbicon-hub-header-pattern {
     position: absolute;
-    left: -1px;
-    top: 2px;
-    width: 554px;
-    height: 110px;
+    inset: 2px 0 0;
     opacity: 0.16;
     pointer-events: none;
     image-rendering: var(--volt-pixel-art, pixelated);
@@ -445,8 +444,11 @@
     padding: 0 10px;
     color: #000;
     border: 0;
-    border-image: url("../../assets/images/habbo-skin/slices/tab-3-default.png") 9 9 1 fill / 9px 9px 1px stretch;
-    background: transparent;
+    background-color: transparent;
+    background-image: var(--volt-image-tab-left), var(--volt-image-tab-right), var(--volt-image-tab-middle);
+    background-repeat: no-repeat;
+    background-position: left top, right top, 9px top;
+    background-size: 9px 32px, 9px 32px, calc(100% - 18px) 32px;
     font: inherit;
     white-space: nowrap;
 }
@@ -455,10 +457,10 @@
     min-width: 82px;
 }
 .habbicon-hub-tabs button:hover {
-    border-image-source: url("../../assets/images/habbo-skin/slices/tab-3-hover.png");
+    background-image: var(--volt-image-tab-hover-left), var(--volt-image-tab-hover-right), var(--volt-image-tab-hover-middle);
 }
 .habbicon-hub-tabs button.active {
-    border-image-source: url("../../assets/images/habbo-skin/slices/tab-3-selected.png");
+    background-image: var(--volt-image-tab-selected-left), var(--volt-image-tab-selected-right), var(--volt-image-tab-selected-middle);
 }
 
 .habbicon-hub-all-sets {

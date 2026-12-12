@@ -152,7 +152,7 @@ export const ChatInputHabbiconSelectorView: FC = () => {
                                                         type="button"
                                                         onClick={(event) => void applyHabbicon(entry.id, event.shiftKey)}
                                                     >
-                                                        <LayoutHabbiconImageView id={entry.id} size={30} />
+                                                        <LayoutHabbiconImageView id={entry.id} size={42} />
                                                         {catalog.isUnseen(entry.id) && <LayoutItemCountView count={1} style={{ top: -5, right: -5 }} />}
                                                     </button>
                                                 ) : (
