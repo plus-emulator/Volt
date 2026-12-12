@@ -1,5 +1,5 @@
 import { GetRenderer, VoltRectangle, TextureUtils } from '@volt/renderer';
-import { GetCameraRoomCanvas } from './GetCameraRoomCanvas';
+import { GetRoomCanvas } from '../room/GetRoomCanvas';
 
 /**
  * AIR CameraViewFinder.update() snapshots the room display object
@@ -63,7 +63,7 @@ export const getViewfinderRoomFrame = (target: HTMLCanvasElement | null, width?:
 
     try
     {
-        const master = GetCameraRoomCanvas()?.master;
+        const master = GetRoomCanvas()?.master;
         const renderer = GetRenderer();
         const source = renderer?.canvas as HTMLCanvasElement | undefined;
 
@@ -107,7 +107,7 @@ export const blitRoomCanvasToViewfinder = (target: HTMLCanvasElement | null, wid
 
     try
     {
-        const roomCanvas = GetCameraRoomCanvas();
+        const roomCanvas = GetRoomCanvas();
         const master = roomCanvas?.master;
 
         if(!master) return false;
