@@ -334,6 +334,8 @@
     border: 0;
     opacity: 0;
     caret-color: transparent;
+    /* The window is hidden until it is placed; a hidden field cannot take focus when the window opens. */
+    visibility: visible;
 }
 
 .volt-wui-key {
