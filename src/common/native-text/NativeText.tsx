@@ -72,8 +72,8 @@ function unpremultiplyRetained(retained: Uint8ClampedArray) {
 }
 
 // TextField.wrapText keeps whitespace: a run that does not fit hangs at the end of the line it follows (AIR WIN63-202610201032
-// starts the next line with the next word). A long token is split only when a whole empty line cannot hold it. Widths come from
-// DefineFont3, never DOM text.
+// starts the next line with the next word). A word may also break after a hyphen. A long token is split only when a whole empty
+// line cannot hold it. Widths come from DefineFont3, never DOM text.
 function wrapNativeParagraph(text: string, width: number, measure: (text: string) => number): string[] {
     if (!text) return [''];
     const lines: string[] = [];
@@ -88,7 +88,7 @@ function wrapNativeParagraph(text: string, width: number, measure: (text: string
         }
         return lower;
     };
-    for (const token of text.split(/(\s+)/).filter(Boolean)) {
+    for (const token of text.split(/(\s+)/).filter(Boolean).flatMap((part) => (/^\s+$/.test(part) ? [part] : part.split(/(?<=-)(?=.)/)))) {
         let remaining = token;
         while (remaining) {
             if (measure(line + remaining) <= width) {
