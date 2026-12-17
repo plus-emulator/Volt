@@ -88,6 +88,8 @@ jobs:
       # The installer asks the owner which themes of themes/ to install.
       - name: Package dist
         run: |
+          # The self-hosted runner keeps the previous archive, and zip updates it in place.
+          rm -f volt-client.zip
           (cd Volt/dist && zip -qr ../../volt-client.zip . -x 'plugins/*')
           sha256sum volt-client.zip > SHA256SUMS
 
