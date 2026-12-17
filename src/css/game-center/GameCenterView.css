@@ -776,7 +776,7 @@ html[data-volt-touch='on'] .snowwar-counter { pointer-events: none; }
     .snowwar-leave-link__icon { background: currentColor; }
     .snowwar-thick-button {
         border: 1px solid var(--lg-accent-edge);
-        border-image: none;
+        border-image-source: none;
         background: var(--lg-accent);
         color: #181c24;
         border-radius: var(--lg-radius-card);

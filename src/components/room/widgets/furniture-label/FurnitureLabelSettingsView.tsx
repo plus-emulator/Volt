@@ -2,7 +2,8 @@
 import { IWiredLabelData, WiredLabelSaveSettingsComposer } from '@volt/renderer';
 import { FC, useState } from 'react';
 import { useThemeLookActive } from '../../../../plugins/useThemeLookActive';
-import { IsTouchLayout, useVoltLayout, SendMessageComposer, localizeWithFallback } from '../../../../api';
+import { SendMessageComposer, localizeWithFallback } from '../../../../api';
+import { IsTouchLayout, useVoltLayout } from '../../../../api/touch/VoltLayout';
 import { FURNITURE_LABEL_COLORS, FURNITURE_LABEL_COLOR_KEYS, FURNITURE_LABEL_VISIBILITY_EVERYONE, FURNITURE_LABEL_VISIBILITY_WIRED } from '../../../../api/wired/WiredLabel';
 import { DraggableWindow, VoltCardHeaderView, VoltCardView } from '../../../../common';
 import { HabboDropMenuView } from '../../../../common/dropmenu/HabboDropMenuView';
