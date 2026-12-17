@@ -989,6 +989,9 @@
             "display": "POP_UP",
             "title": ""
         },
+        "notification.content_moderation.message_blocked": {
+            "display": "BUBBLE"
+        },
         "notification.feed.enabled": false,
         "notification.hotel.event": {
             "image": "${image.library.url}web_promo_small/spromo_Games_Bundle.png",
