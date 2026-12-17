@@ -422,7 +422,15 @@ export const WiredUiKeyboardView: FC<WiredUiKeyboardViewProps> = ({ window: data
 
     return (
         <DraggableWindow key={showId} handleSelector=".volt-wui-drag" initialPosition={initialPosition} windowName="wired-ui-keyboard" dragStyle={{ filter: 'drop-shadow(2.12px 2.12px 1.5px rgba(0, 0, 0, 0.28))' }}>
-            <div className="volt-wui-keyboard-shell" style={{ opacity: isTransparent ? 0.3 : 1 }} onMouseDown={() => captureKeyboard()}>
+            <div
+                className="volt-wui-keyboard-shell"
+                style={{ opacity: isTransparent ? 0.3 : 1 }}
+                onMouseDownCapture={(event) => {
+                    // The browser moves focus to the clicked element after mousedown, which would take it from the hidden field.
+                    event.preventDefault();
+                    captureKeyboard();
+                }}
+            >
                 <WiredUiFrame
                     caption={data.title.length ? data.title : LocalizeText('wired.ui.default.title.3')}
                     captionColor={0xffffff}
