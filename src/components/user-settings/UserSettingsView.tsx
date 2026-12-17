@@ -1,6 +1,15 @@
 import { GetSessionDataManager, UserSettingsCameraFollowComposer, UserSettingsKeyboardLayoutComposer, UserSettingsOnlineIndicatorComposer, UserSettingsRoomInvitesComposer } from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
-import { DispatchMainEvent, GetConfigurationValue, localizeWithFallback, SendMessageComposer } from '../../api';
+import {
+    DispatchMainEvent,
+    GetConfigurationValue,
+    IsTouchLayout,
+    localizeWithFallback,
+    SendMessageComposer,
+    SetWalkStickShown,
+    useVoltLayout,
+    useWalkStickShown
+} from '../../api';
 import { HabboDropMenuView } from '../../common/dropmenu/HabboDropMenuView';
 import { useUserDataSnapshot, useWiredTools } from '../../hooks';
 import { useChatPreferences } from '../../hooks/useChatPreferences';
@@ -41,6 +50,8 @@ export const UserSettingsView: FC<{}> = () => {
     const { accountPreferences, updateAccountPreferences } = useWiredTools();
     const { chatPreferences, updateChatPreferences } = useChatPreferences();
     const themeChoice = useThemeChoice();
+    const isTouch = IsTouchLayout(useVoltLayout());
+    const walkStickShown = useWalkStickShown();
     const { uiFlags } = useUserDataSnapshot();
     const [ confirmingIgnore, setConfirmingIgnore ] = useState(false);
 
@@ -246,6 +257,17 @@ export const UserSettingsView: FC<{}> = () => {
                                     onChange={(event) => processAction('camera_follow', event.target.checked)}
                                 />
                                 <span>{localizeWithFallback('memenu.settings.other.disable.room.camera.follow', "Don't focus on own avatar")}</span>
+                            </label>
+                        )}
+                        {isTouch && (
+                            <label className="us-check-row">
+                                <input
+                                    checked={walkStickShown}
+                                    className="us-check"
+                                    type="checkbox"
+                                    onChange={(event) => SetWalkStickShown(event.target.checked)}
+                                />
+                                <span>{localizeWithFallback('memenu.settings.other.show.walk.stick', 'Show movement joystick')}</span>
                             </label>
                         )}
                         {showWarningSetting && (
