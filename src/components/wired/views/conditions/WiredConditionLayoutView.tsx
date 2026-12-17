@@ -27,6 +27,7 @@ import { WiredConditionTimeElapsedLessView } from './WiredConditionTimeElapsedLe
 import { WiredConditionTimeElapsedMoreView } from './WiredConditionTimeElapsedMoreView';
 import { WiredConditionTriggererMatchView } from './WiredConditionTriggererMatchView';
 import { WiredConditionUserCountInRoomView } from './WiredConditionUserCountInRoomView';
+import { WiredConditionUiIsOpenView } from './WiredConditionUiIsOpenView';
 import { WiredConditionUserLevelNativeView } from './WiredConditionUserLevelNativeView';
 import { WiredConditionUserPerformsActionView } from './WiredConditionUserPerformsActionView';
 import { WiredConditionVariableAgeMatchView } from './WiredConditionVariableAgeMatchView';
@@ -123,6 +124,9 @@ export const WiredConditionLayoutView = (code: number) => {
             return <WiredConditionChestHasItemTypeView />;
         case WiredConditionlayout.USER_LEVEL_MATCHES:
             return <WiredConditionUserLevelNativeView />;
+        case WiredConditionlayout.UI_IS_OPEN:
+        case WiredConditionlayout.UI_NOT_OPEN:
+            return <WiredConditionUiIsOpenView />;
     }
 
     return null;

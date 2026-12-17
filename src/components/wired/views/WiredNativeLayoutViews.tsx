@@ -52,6 +52,7 @@ import { WiredActionTeleportToRoomView } from './actions/WiredActionTeleportToRo
 import { WiredActionTeleportView } from './actions/WiredActionTeleportView';
 import { WiredActionToggleFurniStateView } from './actions/WiredActionToggleFurniStateView';
 import { WiredActionToggleToRandomStateView } from './actions/WiredActionToggleToRandomStateView';
+import { WiredActionCloseUiView, WiredActionOpenUiView } from './actions/WiredActionUiViews';
 import { WiredActionUnfreezeView } from './actions/WiredActionUnfreezeView';
 import { WiredActionWriteToLogsView } from './actions/WiredActionWriteToLogsView';
 import { WiredCustomContractView } from './extras/WiredCustomContractView';
@@ -191,6 +192,8 @@ export const NativeWiredActionLayoutView = (code: number) => {
         case 62: return <WiredActionSetFurniHighlightView />;  // wf_act_set_highlight
         case 63: return <WiredActionSendLinkMessageView />;  // wf_act_send_message
         case 64: return <WiredActionSendLinkDataframeView />;  // wf_act_send_dataframe
+        case 67: return <WiredActionOpenUiView />;  // wf_act_open_ui
+        case 68: return <WiredActionCloseUiView />;  // wf_act_close_ui
         case UnreleasedWiredCode.ACTION_INVITE_TO_GROUP: return <WiredActionInviteToGroupView />;  // wf_act_invite_to_group
         case UnreleasedWiredCode.ACTION_REMOVE_FROM_GROUP: return <WiredActionRemoveFromGroupView />;  // wf_act_remove_from_group
     }

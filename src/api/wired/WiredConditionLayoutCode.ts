@@ -48,4 +48,6 @@ export class WiredConditionlayout {
     public static TRG_FURNI_ADJACENT_STATE: number = 46;
     public static CHEST_HAS_ITEMS: number = 45;
     public static CHEST_HAS_ITEM_TYPE: number = 46;
+    public static UI_IS_OPEN: number = 47;
+    public static UI_NOT_OPEN: number = 50;
 }

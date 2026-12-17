@@ -27,6 +27,8 @@ import { WiredTriggeScoreAchievedView } from './WiredTriggerScoreAchievedView';
 import { WiredTriggerToggleFurniView } from './WiredTriggerToggleFurniView';
 import { WiredTriggerTransactionCompleteView } from './WiredTriggerTransactionCompleteView';
 import { WiredTriggerTransactionFailView } from './WiredTriggerTransactionFailView';
+import { WiredTriggerUiClosedView } from './WiredTriggerUiClosedView';
+import { WiredTriggerUiInputView } from './WiredTriggerUiInputView';
 import { WiredTriggerUserPerformsActionView } from './WiredTriggerUserPerformsActionView';
 import { WiredTriggerVariableChangedView } from './WiredTriggerVariableChangedView';
 
@@ -90,6 +92,10 @@ export const WiredTriggerLayoutView = (code: number) => {
             return <WiredTriggerReceiveLinkMessageView />;
         case WiredTriggerLayout.RECEIVE_LINK_DATAFRAME:
             return <WiredTriggerReceiveLinkDataframeView />;
+        case WiredTriggerLayout.UI_CLOSED:
+            return <WiredTriggerUiClosedView />;
+        case WiredTriggerLayout.UI_INPUT:
+            return <WiredTriggerUiInputView />;
         case UnreleasedWiredCode.TRIGGER_GROUP_MEMBERSHIP:
             return <WiredTriggerGroupMembershipView />;
         case UnreleasedWiredCode.TRIGGER_CLICK_CONTEXT_MENU:
