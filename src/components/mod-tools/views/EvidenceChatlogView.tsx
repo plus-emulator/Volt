@@ -1,7 +1,8 @@
 import { FC } from 'react';
 import { Native0Frame } from '../native/NativeWindow0';
 import { NativeWindowShell } from '../native/NativeWindowShell';
-import { EvidenceChatlogKind, EvidenceChatlogList, useEvidence } from './EvidenceChatlogList';
+import { EvidenceChatlogKind, EvidenceChatlogList, ModEvidence, useEvidence } from './EvidenceChatlogList';
+import { ModWindow, useFluidModWindow } from './ModWindow';
 
 export type { EvidenceChatlogKind };
 
@@ -24,13 +25,22 @@ export interface EvidenceChatlogProps {
 // blue and white and the chatters the window was opened for take 0xf0d6a3 (the reported user) or 0xa3bdf0 (the caller). A line is 17px at least and as high as its
 // wrapped message plus 5px. Names, messages and the chatter column are set in the row colour (the classic client paints them with the row's own colour value).
 export const EvidenceChatlogView: FC<EvidenceChatlogProps> = ({ kind, id, x, y, width, height, onClose, onResize, onOpenUserInfo, onOpenRoomTool, onEnterRoom }) => {
+    const fluid = useFluidModWindow();
     const evidence = useEvidence(kind, id);
 
     if (!evidence) return null;
 
     // the list is 420 wide at the default 480 while its scroller (at 451) shows, 22px wider (443) while the scroller is hidden
+    if (fluid) {
+        return (
+            <ModWindow type={`${kind}Chatlog`} windowKey={`${id}`} title={evidence.caption} x={x} y={y} width={width} height={height} onClose={onClose}>
+                <ModEvidence evidence={evidence} onEnterRoom={onEnterRoom} onOpenRoomTool={onOpenRoomTool} onOpenUserInfo={onOpenUserInfo} />
+            </ModWindow>
+        );
+    }
+
     return (
-        <NativeWindowShell type={`${kind}Chatlog` as 'userChatlog'} windowKey={`${id}`} x={x} y={y}>
+        <NativeWindowShell type={`${kind}Chatlog`} windowKey={`${id}`} x={x} y={y}>
             <Native0Frame caption={evidence.caption} height={height} width={width} onClose={onClose} onResize={onResize}>
                 {/* the scroller column sits on a slightly darker blue that reaches 8px to its left; the rest of the frame is the plain frame blue */}
                 <div className="native0-box" style={{ left: width - 37, top: 0, width: 25, height: height - 32, backgroundColor: '#4184b0' }} />

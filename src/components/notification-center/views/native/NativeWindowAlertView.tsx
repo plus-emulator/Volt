@@ -1,5 +1,7 @@
 import { FC, ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { LocalizeText } from '../../../../api';
+import { useThemeLookActive } from '../../../../plugins/useThemeLookActive';
+import { IsTouchLayout, useVoltLayout } from '../../../../api/touch';
 import { DraggableWindow } from '../../../../common';
 import { NativeText } from '../../../../common/native-text/NativeText';
 
@@ -41,13 +43,16 @@ export interface NativeWindowAlertViewProps {
 // (57 high at least), thick Ok button 50x24 centred once the cancel and custom buttons collapse. The header close button answers like Ok.
 // Not modal; opened centred, and a longer text only grows the window downwards.
 export const NativeWindowAlertView: FC<NativeWindowAlertViewProps> = ({ title, message, onClose }) => {
+    const themed = useThemeLookActive();
+    const touch = IsTouchLayout(useVoltLayout());
+    const fluid = themed || touch;
     const frameRef = useRef<HTMLElement>(null);
     const okRef = useRef<HTMLButtonElement>(null);
     const [growth, setGrowth] = useState(0);
 
     useEffect(() => {
         okRef.current?.focus({ preventScroll: true });
-    }, []);
+    }, [fluid]);
 
     // The native text arrives after the font loads and a replaced message re-wraps, so follow the frame instead of measuring once.
     useLayoutEffect(() => {
@@ -62,7 +67,22 @@ export const NativeWindowAlertView: FC<NativeWindowAlertViewProps> = ({ title, m
         observer.observe(frame);
 
         return () => observer.disconnect();
-    }, []);
+    }, [fluid]);
+
+    if (fluid) return (
+        <DraggableWindow windowName="alert" touchPresentation="dialog" handleSelector=".volt-card-header-shell">
+            <section aria-label={title} className="volt-alert volt-card-shell volt-card-frame-3 volt-native-confirm is-fluid" data-volt-part="window" role="alertdialog">
+                <div className="volt-card-header-shell" data-volt-part="window-header">
+                    <span className="volt-card-title" data-volt-part="window-title">{title}</span>
+                    <button aria-label={LocalizeText('generic.close')} className="volt-card-close-button" data-volt-part="window-close" type="button" onClick={onClose} />
+                </div>
+                <div className="volt-native-confirm-body" data-volt-part="window-content">
+                    <div className="volt-native-confirm-text">{message}</div>
+                    <button ref={okRef} className="habbo-btn-primary col-span-full" type="button" onClick={onClose}>{LocalizeText('generic.ok')}</button>
+                </div>
+            </section>
+        </DraggableWindow>
+    );
 
     return (
         <DraggableWindow windowName="alert" dragStyle={{ filter: 'drop-shadow(2.828px 2.828px 2px rgba(0, 0, 0, 0.349))' }} handleSelector=".volt-card-header-shell" offsetTop={growth / 2}>

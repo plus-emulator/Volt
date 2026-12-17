@@ -209,6 +209,7 @@ export const WiredRoomLogsView = ({ onClose }: WiredRoomLogsViewProps) => {
 
     return (
         <VoltCardView
+            constrainToViewport
             className="volt-wired-logs"
             frameStyle={3}
             resizeAxis="vertical"

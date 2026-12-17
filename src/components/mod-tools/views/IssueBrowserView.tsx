@@ -6,6 +6,7 @@ import { bundlesFor, IssueBundle, IssueManagerContext, IssueTab, isBundleWriteHe
 import { findNativeNode, nativeCaption, nativeFollow, nativeNumber, NativeNode, parseNativeLayout } from '../native/NativeLayout';
 import { Native0Border, Native0Button, Native0Frame, Native0Rows, Native0Scrollbar, Native0Tab, Native0Text } from '../native/NativeWindow0';
 import { NativeWindowShell } from '../native/NativeWindowShell';
+import { ModWindow, useFluidModWindow } from './ModWindow';
 
 const rectOf = (node: NativeNode) => ({ x: nativeNumber(node, 'x'), y: nativeNumber(node, 'y'), width: nativeNumber(node, 'width'), height: nativeNumber(node, 'height') });
 const SHADE = 0xb2e6fa;
@@ -38,6 +39,7 @@ export interface IssueBrowserProps {
 // button per open row, handle / release per held row and "release all"; "Give me the next priority issue" picks the best open bundle. It opens on the Open Issues tab and
 // re-reads its lists when the manager changes and every 15 seconds.
 export const IssueBrowserView: FC<IssueBrowserProps> = ({ x, y, width, height, context, localize, onClose, onResize }) => {
+    const fluid = useFluidModWindow();
     const root = useMemo(() => parseNativeLayout(issueBrowserXml), []);
     const [tab, setTab] = useState<IssueTab>('open');
     const [offset, setOffset] = useState(0);
@@ -95,6 +97,44 @@ export const IssueBrowserView: FC<IssueBrowserProps> = ({ x, y, width, height, c
 
     const rowColors = bundles.map((_, index) => (index % 2 === 0 ? SHADE : 0xffffff));
     const label = (node: NativeNode) => nativeCaption(node);
+
+    if (fluid) {
+        return (
+            <ModWindow type="issueBrowser" windowKey="main" title={nativeCaption(root)} x={x} y={y} height={Math.max(height, 350)} width={width} onClose={onClose}>
+                <div className="mod-actions">
+                    {TABS.map((entry) => (
+                        <button key={entry.tab} type="button" className={entry.tab === tab ? 'habbo-btn-primary' : 'habbo-btn-secondary'} aria-pressed={entry.tab === tab} onClick={() => setTab(entry.tab)}>
+                            {label(findNativeNode(root, entry.name))}
+                        </button>
+                    ))}
+                </div>
+                <div className="mod-list">
+                    {!bundles.length && <div>No issues</div>}
+                    {bundles.map((bundle) => (
+                        <div key={bundle.id} className="mod-row">
+                            <div>
+                                <strong>{categoryOf(bundle)} - {bundle.primary?.issue.reportedUserId ? bundle.primary.issue.reportedUserName : 'Room'}</strong>
+                                <div>{sourceOf(bundle)} - Priority {bundle.priority} - {bundle.openTime()}</div>
+                                {tab === 'my' && <div>Messages: {bundle.messageCount}</div>}
+                                {tab === 'picked' && <div>Picked by {bundle.pickerName}</div>}
+                            </div>
+                            {tab === 'open' && (
+                                <button className="habbo-btn-secondary" type="button" disabled={isBundleWriteHeld(bundle)} onClick={() => pickBundle(bundle.id, 'pick button', context)}>{label(buttonOf('pick_button'))}</button>
+                            )}
+                            {tab === 'my' && (
+                                <div className="mod-actions">
+                                    <button className="habbo-btn-secondary" type="button" onClick={() => context.openHandler(bundle.id)}>{label(buttonOf('handle_button'))}</button>
+                                    <button className="habbo-btn-secondary" type="button" onClick={() => releaseBundle(bundle.id, context)}>{label(buttonOf('release_button'))}</button>
+                                </div>
+                            )}
+                        </div>
+                    ))}
+                </div>
+                {tab === 'my' && releaseAllNode && <button className="habbo-btn-secondary" type="button" onClick={() => releaseAll(context)}>{label(releaseAllNode)}</button>}
+                <button className="habbo-btn-secondary" type="button" disabled={isBundleWriteHeld(nextOpenBundle())} onClick={() => pickNext('issue browser pick next', context)}>{label(autoPick)}</button>
+            </ModWindow>
+        );
+    }
 
     return (
         <NativeWindowShell type="issueBrowser" windowKey="main" x={x} y={y}>

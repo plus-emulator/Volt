@@ -1072,15 +1072,13 @@ html[data-volt-device='phone'] .volt-catalog-window .volt-cfp-item.is-first {
     top: auto;
     left: auto;
     order: 2;
-    flex: 0 0 320px;
-    width: 100%;
-    height: 320px;
-    background: #162530;
+    background: linear-gradient(110deg, #162530 35%, #164161);
 }
 
 html[data-volt-device='phone'] .volt-catalog-window .volt-cfp-item.is-first .volt-cfp-item-image {
-    background-size: contain;
-    background-position: center;
+    background-size: min(44%, 148px) auto;
+    background-position: 94% center;
+    mask-image: linear-gradient(to right, transparent 48%, black 65%);
 }
 
 html[data-volt-device='phone'] .volt-catalog-window .volt-cfp-item.is-first .volt-cfp-item-region {

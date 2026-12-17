@@ -1,5 +1,5 @@
 import { FC, useLayoutEffect, useRef, useState } from 'react';
-import { SanitizeHtml } from '../../../api';
+import { IsTouchLayout, SanitizeHtml, useVoltLayout } from '../../../api';
 import { NativeText } from '../../../common/native-text/NativeText';
 import { NativeTextStyleName } from '../../../common/native-text/NativeTextStyles';
 
@@ -26,7 +26,11 @@ const toPlainText = (value: string) => value.replace(/<br\s*\/?>/gi, '\n');
 
 // v75 TextField raster (HabboWindowManagerCom text_styles_css); markup the native text cannot express keeps the DOM text.
 export const HelpText: FC<HelpTextProps> = ({ text, textStyle = 'u_regular', maxWidth, background = HELP_PANEL_COLOR, color, size, underline, onButton, plain }) => {
+    const touch = IsTouchLayout(useVoltLayout());
+
     if (!plain && !onButton && hasMarkup(text)) return <span dangerouslySetInnerHTML={{ __html: SanitizeHtml(text) }} />;
+
+    if (touch && !onButton) return <span>{plain ? text : toPlainText(text)}</span>;
 
     if (onButton) {
         const light = onButton === 'light';

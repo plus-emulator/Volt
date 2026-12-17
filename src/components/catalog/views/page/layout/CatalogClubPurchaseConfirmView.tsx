@@ -117,10 +117,10 @@ export const CatalogClubPurchaseConfirmView: FC<CatalogClubPurchaseConfirmViewPr
                 )}
 
                 <div className="volt-club-purchase-confirm-actions">
-                    <button className="volt-club-purchase-confirm-cancel" type="button" onClick={onCancel}>
+                    <button className="volt-club-purchase-confirm-cancel habbo-btn-secondary" type="button" onClick={onCancel}>
                         {LocalizeText('cancel')}
                     </button>
-                    <button className="volt-club-purchase-confirm-submit" disabled={!disclaimerAccepted} type="button" onClick={onConfirm}>
+                    <button className="volt-club-purchase-confirm-submit habbo-btn-primary" disabled={!disclaimerAccepted} type="button" onClick={onConfirm}>
                         {confirmText ?? LocalizeText('catalog.club.buy.subscribe')}
                     </button>
                 </div>

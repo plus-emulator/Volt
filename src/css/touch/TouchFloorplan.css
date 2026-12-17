@@ -58,22 +58,6 @@ html[data-volt-touch='on'] .volt-floorplan-window.volt-card-shell.volt-card-fram
     transform: translateY(-50%) !important;
 }
 
-html[data-volt-touch='on'] .volt-floorplan-window.volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-close-button {
-    top: 0 !important;
-    right: 0 !important;
-    width: 38px !important;
-    height: var(--volt-touch-header, 44px) !important;
-    background: url('../../assets/images/habbo-skin/touch/close-touch.png') left 4px center / 27px 28px no-repeat !important;
-}
-
-html[data-volt-touch='on'] .volt-floorplan-window.volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-header-info-habbopages {
-    top: 0 !important;
-    right: 38px !important;
-    width: 34px !important;
-    height: var(--volt-touch-header, 44px) !important;
-    background: url('../../assets/images/habbo-skin/touch/help-touch.png') right 3px center / 27px 28px no-repeat !important;
-}
-
 html[data-volt-touch='on'] .volt-floorplan-window.volt-card-shell.volt-card-frame-3 .volt-card-content-shell {
     position: relative;
     top: auto;
@@ -113,7 +97,7 @@ html[data-volt-touch='on'] .fp-bc.is-touch {
 html[data-volt-touch='on'] .fp-bc.is-touch .fp-touch-stage {
     position: relative;
     flex: 1 1 0;
-    min-height: 200px;
+    min-height: min(200px, 42%);
     margin: 6px 6px 0;
     border: 2px solid #000000;
     border-radius: 3px;
@@ -122,7 +106,7 @@ html[data-volt-touch='on'] .fp-bc.is-touch .fp-touch-stage {
 }
 
 html[data-volt-layout='phone-landscape'] .fp-bc.is-touch .fp-touch-stage {
-    min-height: 132px;
+    min-height: min(132px, 42%);
 }
 
 html[data-volt-touch='on'] .fp-bc.is-touch .fp-touch-map {
@@ -134,7 +118,9 @@ html[data-volt-touch='on'] .fp-bc.is-touch .fp-touch-map::before {
     display: none;
 }
 
-html[data-volt-touch='on'] .fp-bc.is-touch .fp-bc-scroll {
+html[data-volt-touch='on'] .fp-bc.is-touch :is(.fp-bc-scroll, .fp-bc-preview-scroll) {
+    display: flex;
+    padding-block: 12px 64px;
     width: 100%;
     height: 100%;
     overflow: auto;
@@ -154,8 +140,9 @@ html[data-volt-touch='on'] .fp-bc.is-touch .fp-bc-bitmap[data-pan-mode='true'] {
     cursor: grab;
 }
 
-html[data-volt-touch='on'] .fp-bc.is-touch .fp-bc-bitmap {
-    margin: 24px auto 64px;
+html[data-volt-touch='on'] .fp-bc.is-touch :is(.fp-bc-bitmap, .fp-bc-preview-bitmap) {
+    flex: none;
+    margin: auto;
 }
 
 html[data-volt-touch='on'] .fp-bc.is-touch .fp-bc-map-vbar,
@@ -171,12 +158,6 @@ html[data-volt-touch='on'] .fp-bc.is-touch .fp-touch-preview {
 
 html[data-volt-touch='on'] .fp-bc.is-touch .fp-bc-preview-scroll {
     inset: 0;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior: contain;
-}
-
-html[data-volt-touch='on'] .fp-bc.is-touch .fp-bc-preview-bitmap {
-    margin: 12px auto 64px;
 }
 
 /* Legacy SVG / 3D stage inside touch editor */
@@ -228,6 +209,7 @@ html[data-volt-touch='on'] .fp-bc.is-touch .fp-touch-stage-controls {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 6px;
     pointer-events: none;
 }
@@ -245,9 +227,9 @@ html[data-volt-touch='on'] .fp-bc.is-touch .fp-touch-chip {
     align-items: center;
     justify-content: center;
     gap: 5px;
-    min-width: 52px;
+    min-width: 44px;
     height: 44px;
-    padding: 0 12px;
+    padding: 0 6px;
     border-style: solid;
     border-width: 0;
     border-image: var(--volt-image-button-black) var(--volt-image-button-black-slice) fill / var(--volt-image-button-black-width) stretch;
@@ -257,6 +239,10 @@ html[data-volt-touch='on'] .fp-bc.is-touch .fp-touch-chip {
     white-space: nowrap;
     cursor: pointer;
     image-rendering: pixelated;
+}
+
+html[data-volt-touch='on'] .fp-touch-chip span {
+    color: inherit;
 }
 
 html[data-volt-touch='on'] .fp-bc.is-touch .fp-touch-chip:active {
@@ -280,8 +266,10 @@ html[data-volt-touch='on'] .fp-bc.is-touch .fp-touch-chip.is-icon img {
 /* ---------- Scrollable tool palette ---------- */
 
 html[data-volt-touch='on'] .fp-bc.is-touch .fp-touch-palette {
+    container-type: inline-size;
     flex: 0 1 auto;
-    max-height: 44%;
+    max-height: 61%;
+    min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
@@ -291,16 +279,48 @@ html[data-volt-touch='on'] .fp-bc.is-touch .fp-touch-palette {
     padding: 8px 6px;
 }
 
-html[data-volt-layout='phone-landscape'] .fp-bc.is-touch .fp-touch-palette {
-    max-height: 48%;
-    gap: 6px;
-    padding: 6px;
+html[data-volt-touch='on'] .volt-floorplan-window .volt-card-content-shell {
+    container-type: size;
+}
+
+@container (min-width: 550px) and (height < 560px) {
+    html[data-volt-touch='on'] .fp-bc.is-touch {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) clamp(300px, 50%, 380px);
+        grid-template-rows: minmax(0, 1fr) auto;
+    }
+
+    html[data-volt-touch='on'] .fp-bc.is-touch .fp-touch-stage {
+        margin-bottom: 6px;
+    }
+
+    html[data-volt-touch='on'] .fp-bc.is-touch .fp-touch-palette {
+        max-height: none;
+        padding-block: 6px;
+    }
+
+    html[data-volt-touch='on'] .fp-bc.is-touch .fp-touch-footer {
+        grid-column: 1 / -1;
+    }
+}
+
+@container (min-width: 640px) and (min-height: 560px) {
+    html[data-volt-touch='on'] .fp-bc.is-touch:not(.is-legacy) .fp-touch-palette {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-height: 48%;
+    }
+
+    html[data-volt-touch='on'] .fp-bc.is-touch .fp-touch-card {
+        justify-content: center;
+    }
 }
 
 html[data-volt-touch='on'] .fp-bc.is-touch .fp-touch-card {
     position: relative;
     display: flex;
     flex-direction: column;
+    flex: none;
     gap: 8px;
     padding: 8px 10px;
     background: #d8d8cf;
@@ -337,7 +357,7 @@ html[data-volt-touch='on'] .fp-bc.is-touch .fp-tools {
     position: static;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
     width: 100%;
     height: auto;
     overflow-x: auto;
@@ -354,7 +374,7 @@ html[data-volt-touch='on'] .fp-bc.is-touch .fp-tool-slot {
     flex: 1 0 auto;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 4px;
 }
 
 html[data-volt-touch='on'] .fp-bc.is-touch .fp-tool-divider {
@@ -379,6 +399,16 @@ html[data-volt-touch='on'] .fp-bc.is-touch .fp-tool {
     margin: 0;
     border: 0;
     background-position: center !important;
+}
+
+@container (max-width: 307px) {
+    html[data-volt-touch='on'] .fp-bc.is-touch .fp-tool-divider {
+        display: none;
+    }
+
+    html[data-volt-touch='on'] .fp-bc.is-touch .fp-tools {
+        gap: 2px;
+    }
 }
 
 html[data-volt-touch='on'] .fp-bc.is-touch .fp-tool:not(.is-extra) {
@@ -482,6 +512,7 @@ html[data-volt-touch='on'] .fp-bc.is-touch .fp-bc-colormap-track {
     left: 0;
     width: 100%;
     height: 28px;
+    background-size: 100% 100%;
     border: 1px solid #2b2b2b;
     border-radius: 3px;
     box-sizing: border-box;
@@ -501,6 +532,7 @@ html[data-volt-touch='on'] .fp-bc.is-touch .fp-bc-room-controls {
     display: flex;
     flex-wrap: wrap;
     align-items: stretch;
+    justify-content: center;
     gap: 10px;
     width: 100%;
     height: auto;
@@ -599,7 +631,7 @@ html[data-volt-touch='on'] .fp-bc.is-touch .fp-bc-thickness-menu {
 }
 
 html[data-volt-touch='on'] .fp-bc.is-touch .fp-bc-thickness-menu.is-open {
-    z-index: 25;
+    height: auto;
 }
 
 html[data-volt-touch='on'] .fp-bc.is-touch .fp-bc-thickness .fp-bc-drop {
@@ -624,7 +656,9 @@ html[data-volt-touch='on'] .fp-bc.is-touch .fp-bc-thickness-menu .fp-bc-drop spa
     height: auto;
     padding: 0;
     font-size: 15px;
-    line-height: 20px;
+    line-height: 18px;
+    white-space: normal;
+    overflow-wrap: anywhere;
     color: #111111;
 }
 
@@ -636,9 +670,7 @@ html[data-volt-touch='on'] .fp-bc.is-touch .fp-bc-thickness-menu .fp-bc-drop::af
 }
 
 html[data-volt-touch='on'] .fp-bc.is-touch .fp-bc-drop-list {
-    top: 100%;
-    left: 0;
-    right: 0;
+    position: static;
     min-width: 100%;
     margin-top: 2px;
     padding: 4px;
@@ -649,7 +681,11 @@ html[data-volt-touch='on'] .fp-bc.is-touch .fp-bc-drop-list {
 html[data-volt-touch='on'] .fp-bc.is-touch .fp-bc-drop-item {
     display: flex;
     align-items: center;
-    height: 44px;
+    min-height: 44px;
+    height: auto;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
     padding: 0 10px;
     font-size: 15px;
     line-height: 20px;
@@ -751,7 +787,7 @@ html[data-volt-touch='on'] .fp-bc.is-touch .fp-touch-pill.is-on {
 html[data-volt-touch='on'] .fp-bc.is-touch .fp-touch-footer {
     flex: 0 0 auto;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 0.75fr);
     gap: 8px;
     padding: 8px 6px 8px;
     border-top: 1px solid #b8b8ae;
@@ -764,16 +800,16 @@ html[data-volt-touch='on'] .fp-touch-btn {
     justify-content: center;
     min-height: 44px;
     height: 44px;
-    padding: 0 10px;
+    padding: 0 4px;
     border-style: solid;
     border-width: 0 5px;
     border-image: url('../../assets/images/habbo-skin/touch/btn-default-h44.png') 0 5 fill / 0 5px stretch;
     background: transparent;
     color: #111111;
-    font: 700 14px/1 HabboAirUbuntu, Ubuntu, sans-serif;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font: 700 13px/1.2 HabboAirUbuntu, Ubuntu, sans-serif;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
     cursor: pointer;
     image-rendering: pixelated;
 }
@@ -835,19 +871,6 @@ html[data-volt-touch='on'] .volt-floorplan-import.is-touch-import.volt-card-shel
     transform: translateY(-50%) !important;
 }
 
-html[data-volt-touch='on'] .volt-floorplan-import.is-touch-import.volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-close-button {
-    top: 0 !important;
-    right: 0 !important;
-    width: 38px !important;
-    height: var(--volt-touch-header, 44px) !important;
-    background: url('../../assets/images/habbo-skin/touch/close-touch.png') left 4px center / 27px 28px no-repeat !important;
-}
-
-html[data-volt-touch='on'][data-volt-images~='window.close'] .volt-floorplan-window.volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-close-button,
-html[data-volt-touch='on'][data-volt-images~='window.close'] .volt-floorplan-import.is-touch-import.volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-close-button {
-    background-image: var(--volt-image-window-close) !important;
-}
-
 html[data-volt-touch='on'] .volt-floorplan-import.is-touch-import .volt-card-content-shell {
     position: relative !important;
     inset: auto !important;
@@ -866,14 +889,14 @@ html[data-volt-touch='on'] .volt-floorplan-import.is-touch-import .fp-bc-import-
     flex: 1 1 auto;
     width: 100%;
     height: auto;
-    min-height: 160px;
+    min-height: 0;
     padding: 8px;
     border: 1px solid #808080;
     border-radius: 4px;
     background: #ffffff;
     color: #111111;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 15px;
+    font-size: 16px;
     line-height: 20px;
     overflow: auto;
     -webkit-overflow-scrolling: touch;

@@ -69,6 +69,7 @@ export const TraxEditorWindow: FC<{ isVisible?: boolean; onClose: () => void }> 
     const [isDirty, setIsDirty] = useState(false);
     const [hoverCell, setHoverCell] = useState<{ channel: number; unit: number } | null>(null);
     const [playheadUnit, setPlayheadUnit] = useState(0);
+    const [timedOut, setTimedOut] = useState(false);
     const pendingBuyRef = useRef(false);
     const { songs, maxSongs, costCurrency, costAmount, lastError, loaded, requestSongs, buySong, saveSong, deleteSong, clearError } = useTraxEditor();
     const { getCurrencyAmount } = usePurse();
@@ -176,6 +177,8 @@ export const TraxEditorWindow: FC<{ isVisible?: boolean; onClose: () => void }> 
     {
         if (isVisible)
         {
+            clearError();
+            setTimedOut(false);
             requestSongs();
         }
         else
@@ -183,7 +186,16 @@ export const TraxEditorWindow: FC<{ isVisible?: boolean; onClose: () => void }> 
             stopAudition();
             stopPreview();
         }
-    }, [isVisible, requestSongs, stopAudition, stopPreview]);
+    }, [isVisible, clearError, requestSongs, stopAudition, stopPreview]);
+
+    useEffect(() =>
+    {
+        if (!isVisible || loaded || lastError || timedOut) return;
+
+        const timeout = window.setTimeout(() => setTimedOut(true), 6000);
+
+        return () => window.clearTimeout(timeout);
+    }, [isVisible, loaded, lastError, timedOut]);
 
     useEffect(() => () =>
     {
@@ -444,18 +456,42 @@ export const TraxEditorWindow: FC<{ isVisible?: boolean; onClose: () => void }> 
 
     if (!isVisible) return null;
 
-    const emptySlots = Math.max(0, maxSongs - songs.length);
+    const editing = editingSongId >= 0;
     const rackCartridges = TraxSoundSets.slice(rackPage * CARTRIDGES_PER_PAGE, (rackPage + 1) * CARTRIDGES_PER_PAGE);
     return (
-        <VoltCard className="w-[920px] max-w-[98vw]" uniqueKey="trax-editor">
+        <VoltCard
+            key={editing ? 'editor' : 'library'}
+            className={editing ? 'volt-trax w-[920px] max-w-[98vw]' : 'volt-trax w-[340px] max-w-[95vw] resize-none'}
+            uniqueKey="trax-editor"
+        >
             <VoltCard.Header
                 headerText={localizeWithFallback('trax.editor.title', 'Trax Machine')}
                 onCloseClick={hideEditor}
             />
             <VoltCard.Content>
-                <div className="relative">
-                    <Column gap={2} className="absolute inset-y-0 left-0 w-[200px] overflow-y-auto">
+                <div className={editing ? 'grid grid-cols-1 items-start gap-2 min-[900px]:grid-cols-[200px_minmax(0,1fr)]' : ''}>
+                    <Column gap={2} className={editing ? 'max-h-[22dvh] min-w-0 overflow-y-auto min-[900px]:max-h-[410px]' : 'max-h-[60dvh] overflow-y-auto'}>
                         <Text bold>{localizeWithFallback('trax.editor.my.songs', 'My songs')}</Text>
+                        {!lastError && !songs.length && (
+                            <div role="status" className="flex items-center gap-3 rounded border border-current/20 p-3">
+                                <img alt="" className="size-9 shrink-0 image-rendering-pixelated" src={GetTraxCartridgeUrl(1)} />
+                                {loaded
+                                    ? localizeWithFallback('trax.editor.no.songs', 'You have no songs yet.')
+                                    : timedOut
+                                        ? localizeWithFallback('trax.editor.unavailable', 'Could not load your songs.')
+                                        : localizeWithFallback('trax.editor.loading', 'Loading songs...')}
+                            </div>
+                        )}
+                        {!loaded && (timedOut || !!lastError) && lastError !== 1 && (
+                            <Button fullWidth onClick={() =>
+                            {
+                                clearError();
+                                setTimedOut(false);
+                                requestSongs();
+                            }}>
+                                {localizeWithFallback('trax.editor.retry', 'Try again')}
+                            </Button>
+                        )}
                         {loaded &&
                             songs.map((song) =>
                             {
@@ -463,17 +499,14 @@ export const TraxEditorWindow: FC<{ isVisible?: boolean; onClose: () => void }> 
                                 const diskColor = GetDiskColor(song.data);
 
                                 return (
-                                    <div
+                                    <button
                                         key={song.id}
+                                        type="button"
+                                        aria-pressed={isOpen}
                                         onClick={() => openSong(song)}
-                                        className="flex cursor-pointer items-center gap-2 rounded-lg border p-2"
-                                        style={{
-                                            borderColor: isOpen ? '#2e6f8a' : 'rgba(0, 0, 0, 0.2)',
-                                            background: isOpen ? 'linear-gradient(#eaf7fe, #d2ecf9)' : 'linear-gradient(#ffffff, #ececec)',
-                                            boxShadow: isOpen ? '0 0 5px rgba(46, 111, 138, 0.55)' : '0 1px 2px rgba(0, 0, 0, 0.15)'
-                                        }}
+                                        className="trax-song flex cursor-pointer items-center gap-2 rounded-lg border border-current/20 p-2 text-start hover:bg-current/5 aria-pressed:bg-current/10"
                                     >
-                                        <div
+                                        <span
                                             className="h-9 w-9 shrink-0 rounded-full border"
                                             style={{
                                                 borderColor: 'rgba(0, 0, 0, 0.35)',
@@ -481,360 +514,342 @@ export const TraxEditorWindow: FC<{ isVisible?: boolean; onClose: () => void }> 
                                                 boxShadow: 'inset 0 1px 2px rgba(255, 255, 255, 0.5), 0 1px 2px rgba(0, 0, 0, 0.3)'
                                             }}
                                         />
-                                        <div className="min-w-0 flex-1">
-                                            <span className="block truncate text-[12px] font-bold" style={{ color: '#222222' }}>{song.name}</span>
-                                            <span className="block text-[10px]" style={{ color: 'rgba(0, 0, 0, 0.5)' }}>♪ {formatStamp(song.length)}</span>
-                                        </div>
-                                        {isOpen && <span className="shrink-0 text-[12px]" style={{ color: '#2e6f8a' }}>▶</span>}
-                                    </div>
+                                        <span className="min-w-0 flex-1">
+                                            <span className="block truncate text-[12px] font-bold">{song.name}</span>
+                                            <span className="block text-[11px] opacity-80">♪ {formatStamp(song.length)}</span>
+                                        </span>
+                                        {isOpen && <span className="shrink-0 text-[12px]">▶</span>}
+                                    </button>
                                 );
                             })}
-                        {loaded &&
-                            Array.from({ length: emptySlots }, (_, index) => (
-                                <div
-                                    key={`empty-${index}`}
-                                    className="flex items-center gap-2 rounded-lg border border-dashed p-2"
-                                    style={{ borderColor: 'rgba(0, 0, 0, 0.25)', background: 'rgba(0, 0, 0, 0.03)' }}
-                                >
-                                    {index === 0 ? (
-                                        <Button fullWidth disabled={!canAfford} variant="success" onClick={buyNewSong}>
-                                            <Flex alignItems="center" gap={1} justifyContent="center">
-                                                <span>{localizeWithFallback('trax.editor.buy.song', 'New song')}</span>
-                                                {costAmount > 0 && (
-                                                    <>
-                                                        <span>{costAmount}</span>
-                                                        <LayoutCurrencyIcon type={costCurrency} />
-                                                    </>
-                                                )}
-                                            </Flex>
-                                        </Button>
-                                    ) : (
+                        {loaded && songs.length < maxSongs && (
+                            <Button fullWidth disabled={!canAfford} variant="success" onClick={buyNewSong}>
+                                <Flex alignItems="center" gap={1} justifyContent="center">
+                                    <span>{localizeWithFallback('trax.editor.buy.song', 'New song')}</span>
+                                    {costAmount > 0 && (
                                         <>
-                                            <div
-                                                className="h-9 w-9 shrink-0 rounded-full border border-dashed"
-                                                style={{ borderColor: 'rgba(0, 0, 0, 0.25)' }}
-                                            />
-                                            <span className="text-[11px]" style={{ color: 'rgba(0, 0, 0, 0.4)' }}>
-                                                {localizeWithFallback('trax.editor.empty.slot', 'Empty slot')}
-                                            </span>
+                                            <span>{costAmount}</span>
+                                            <LayoutCurrencyIcon type={costCurrency} />
                                         </>
                                     )}
-                                </div>
-                            ))}
+                                </Flex>
+                            </Button>
+                        )}
                         {!!lastError && (
-                            <Text small className="text-[#a81a12]">
+                            <Text small role="alert">
                                 {localizeWithFallback(...(ERROR_TEXTS[lastError] ?? ERROR_TEXTS[4]))}
                             </Text>
                         )}
                     </Column>
-                    <Column gap={2} className="ml-[208px] min-h-[320px] min-w-0 rounded-lg p-2" style={{ background: 'linear-gradient(#55656f, #37444d)', boxShadow: 'inset 0 1px rgba(255,255,255,0.2)' }}>
-                        {editingSongId < 0 && (
-                            <Flex center className="flex-1">
-                                <Text style={{ color: 'rgba(255, 255, 255, 0.6)' }}>
-                                    {localizeWithFallback('trax.editor.select.song', 'Select or buy a song on the left to start composing.')}
-                                </Text>
+                    {editing && (
+                        <Column gap={2} className="trax-console min-h-[320px] min-w-0 rounded-lg p-2" style={{ background: 'linear-gradient(#55656f, #37444d)', boxShadow: 'inset 0 1px rgba(255,255,255,0.2)' }}>
+                            <select
+                                className="min-h-10 w-full rounded border px-2 min-[640px]:hidden"
+                                style={{ backgroundColor: 'var(--lg-card, white)' }}
+                                aria-label={localizeWithFallback('trax.editor.cartridge', 'Sound set')}
+                                value={slotSets[activeSlot]}
+                                onChange={(event) => loadCartridge(Number(event.target.value))}
+                            >
+                                {TraxSoundSets.map(set => <option key={set.cd} value={set.cd}>{set.title}</option>)}
+                            </select>
+                            <Flex alignItems="center" gap={2} className="max-[640px]:hidden!">
+                                <MachineButton
+                                    disabled={rackPage <= 0}
+                                    onClick={() => setRackPage((prev) => Math.max(0, prev - 1))}
+                                >
+                                    ◀
+                                </MachineButton>
+                                <div className="grid min-w-0 flex-1 grid-cols-4 gap-1">
+                                    {rackCartridges.map((set) => (
+                                        <button
+                                            key={set.cd}
+                                            title={`${set.title} — ${set.artist}`}
+                                            onClick={() => loadCartridge(set.cd)}
+                                            aria-pressed={slotSets[activeSlot] === set.cd}
+                                            className={`trax-cartridge flex h-8 cursor-pointer items-center gap-1 rounded-[3px] border px-1 ${slotSets[activeSlot] === set.cd ? 'border-white' : 'border-black/50'}`}
+                                            style={{
+                                                background: 'linear-gradient(#ececec, #b5b5b5)',
+                                                boxShadow: slotSets[activeSlot] === set.cd ? '0 0 4px rgba(255,255,255,0.8)' : 'inset 0 1px rgba(255,255,255,0.6), 0 1px rgba(0,0,0,0.35)'
+                                            }}
+                                        >
+                                            {GetTraxCartridgeUrl(set.cd) ? (
+                                                <img alt="" className="h-[26px] w-[26px] shrink-0 image-rendering-pixelated" src={GetTraxCartridgeUrl(set.cd)} />
+                                            ) : (
+                                                <span className="h-5 w-4 shrink-0 rounded-[2px] border border-black/30" style={{ backgroundColor: set.color }} />
+                                            )}
+                                            <span className="truncate text-left text-[10px] font-bold leading-tight text-black/75">{set.title}</span>
+                                        </button>
+                                    ))}
+                                </div>
+                                <MachineButton
+                                    disabled={rackPage >= RACK_PAGES - 1}
+                                    onClick={() => setRackPage((prev) => Math.min(RACK_PAGES - 1, prev + 1))}
+                                >
+                                    ▶
+                                </MachineButton>
+                                <span className="w-10 shrink-0 text-center text-[11px] font-bold" style={{ color: 'rgba(255, 255, 255, 0.8)' }}>{rackPage + 1}/{RACK_PAGES}</span>
                             </Flex>
-                        )}
-                        {editingSongId >= 0 && (
-                            <>
-                                <Flex alignItems="center" gap={2}>
-                                    <MachineButton
-                                        disabled={rackPage <= 0}
-                                        onClick={() => setRackPage((prev) => Math.max(0, prev - 1))}
-                                    >
-                                        ◀
-                                    </MachineButton>
-                                    <div className="grid min-w-0 flex-1 grid-cols-4 gap-1">
-                                        {rackCartridges.map((set) => (
-                                            <button
-                                                key={set.cd}
-                                                title={`${set.title} — ${set.artist}`}
-                                                onClick={() => loadCartridge(set.cd)}
-                                                className={`flex h-8 cursor-pointer items-center gap-1 rounded-[3px] border px-1 ${slotSets[activeSlot] === set.cd ? 'border-white' : 'border-black/50'}`}
-                                                style={{
-                                                    background: 'linear-gradient(#ececec, #b5b5b5)',
-                                                    boxShadow: slotSets[activeSlot] === set.cd ? '0 0 4px rgba(255,255,255,0.8)' : 'inset 0 1px rgba(255,255,255,0.6), 0 1px rgba(0,0,0,0.35)'
-                                                }}
-                                            >
-                                                {GetTraxCartridgeUrl(set.cd) ? (
-                                                    <img alt="" className="h-[26px] w-[26px] shrink-0 image-rendering-pixelated" src={GetTraxCartridgeUrl(set.cd)} />
-                                                ) : (
-                                                    <span className="h-5 w-4 shrink-0 rounded-[2px] border border-black/30" style={{ backgroundColor: set.color }} />
-                                                )}
-                                                <span className="truncate text-left text-[10px] font-bold leading-tight text-black/75">{set.title}</span>
-                                            </button>
-                                        ))}
-                                    </div>
-                                    <MachineButton
-                                        disabled={rackPage >= RACK_PAGES - 1}
-                                        onClick={() => setRackPage((prev) => Math.min(RACK_PAGES - 1, prev + 1))}
-                                    >
-                                        ▶
-                                    </MachineButton>
-                                    <span className="w-10 shrink-0 text-center text-[11px] font-bold" style={{ color: 'rgba(255, 255, 255, 0.8)' }}>{rackPage + 1}/{RACK_PAGES}</span>
-                                </Flex>
-                                <div className="grid grid-cols-4 gap-1">
-                                    {Array.from({ length: TRAX_CHANNEL_COUNT }, (_, slot) =>
-                                    {
-                                        const set = TraxSoundSets[slotSets[slot] - 1];
+                            <div className="grid grid-cols-1 gap-1 min-[520px]:grid-cols-2 min-[900px]:grid-cols-4">
+                                {Array.from({ length: TRAX_CHANNEL_COUNT }, (_, slot) =>
+                                {
+                                    const set = TraxSoundSets[slotSets[slot] - 1];
 
-                                        return (
+                                    return (
+                                        <div
+                                            key={slot}
+                                            onClick={() => setActiveSlot(slot)}
+                                            className={`cursor-pointer rounded-[4px] border p-1 ${activeSlot === slot ? 'border-white' : 'border-black/50 opacity-80'}`}
+                                            style={{
+                                                borderTopWidth: 4,
+                                                borderTopColor: CHANNEL_COLORS[slot],
+                                                background: activeSlot === slot ? 'linear-gradient(#5e7280, #46545e)' : 'linear-gradient(#46545e, #313d45)',
+                                                boxShadow: activeSlot === slot ? `0 0 7px ${CHANNEL_COLORS[slot]}, inset 0 1px rgba(255,255,255,0.3)` : 'none'
+                                            }}
+                                        >
+                                            <Flex alignItems="center" gap={1} className="mb-1 min-w-0">
+                                                <span
+                                                    className="flex h-4 w-4 shrink-0 items-center justify-center rounded-[2px] text-[10px] font-bold text-white"
+                                                    style={{ backgroundColor: CHANNEL_COLORS[slot], textShadow: '0 1px 1px rgba(0, 0, 0, 0.6)' }}
+                                                >
+                                                    {slot + 1}
+                                                </span>
+                                                {(set && GetTraxCartridgeUrl(set.cd)) ? (
+                                                    <img alt="" className="h-[18px] w-[18px] shrink-0 image-rendering-pixelated" src={GetTraxCartridgeUrl(set.cd)} />
+                                                ) : (
+                                                    <span className="h-3 w-3 shrink-0 rounded-[2px] border border-black/40" style={{ backgroundColor: set?.color ?? '#CACACA' }} />
+                                                )}
+                                                <span className="truncate text-[10px] font-bold" style={{ color: 'rgba(255, 255, 255, 0.9)' }} title={`${set?.title ?? ''} — ${set?.artist ?? ''}`}>{set?.title ?? ''}</span>
+                                            </Flex>
+                                            <div className="grid grid-cols-9 gap-0.5">
+                                                {(set?.sampleLengths ?? []).map((length, index) => (
+                                                    <button
+                                                        key={index}
+                                                        title={`#${index + 1} — ${length * 2}s`}
+                                                        onClick={(event) =>
+                                                        {
+                                                            event.stopPropagation();
+                                                            selectSample(slot, index);
+                                                        }}
+                                                        className={`h-6 max-[900px]:h-8 cursor-pointer rounded-[2px] border text-[11px] font-bold text-white ${(slotSamples[slot] === index) ? 'border-white' : 'border-black/40'}`}
+                                                        style={{
+                                                            backgroundColor: CHANNEL_COLORS[slot],
+                                                            textShadow: '0 1px 2px rgba(0, 0, 0, 0.9)',
+                                                            boxShadow: (slotSamples[slot] === index) ? '0 0 4px rgba(255,255,255,0.9)' : 'inset 0 1px rgba(255,255,255,0.4)'
+                                                        }}
+                                                    >
+                                                        {index + 1}
+                                                    </button>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                            <Flex alignItems="center" gap={1} className="flex-wrap">
+                                <MachineButton accent={isPlaying ? '#c2913f' : '#3f9e4a'} title={isPlaying ? localizeWithFallback('trax.editor.stop', 'Stop') : localizeWithFallback('trax.editor.play', 'Play')} onClick={togglePreview}>
+                                    {isPlaying ? '❚❚' : '▶'}
+                                </MachineButton>
+                                <MachineButton accent="#c2493f" title={localizeWithFallback('trax.editor.stop', 'Stop')} disabled={!isPlaying} onClick={stopPreview}>
+                                    ■
+                                </MachineButton>
+                                <MachineButton title={localizeWithFallback('trax.editor.rewind', 'Back to start')} disabled={!isPlaying && playheadUnit === 0} onClick={rewindPlayhead}>
+                                    ⏮
+                                </MachineButton>
+                                <MachineButton accent="#3f7fc2" title={localizeWithFallback('trax.editor.save', 'Save')} disabled={!isDirty} onClick={saveCurrentSong}>
+                                    💾
+                                </MachineButton>
+                                <MachineButton accent="#c2913f" title={localizeWithFallback('trax.editor.clear', 'Clear')} onClick={clearSong}>
+                                    🧹
+                                </MachineButton>
+                                <MachineButton title={localizeWithFallback('trax.editor.shift.left', 'Move left')} onClick={() => shiftSong(-1)}>
+                                    ⇤
+                                </MachineButton>
+                                <MachineButton title={localizeWithFallback('trax.editor.shift.right', 'Move right')} onClick={() => shiftSong(1)}>
+                                    ⇥
+                                </MachineButton>
+                                <div className="min-w-[140px] flex-1">
+                                    <VoltInput
+                                        value={songName}
+                                        maxLength={64}
+                                        style={{
+                                            color: '#ffffff',
+                                            background: 'linear-gradient(#242f36, #2e3b43)',
+                                            border: '1px solid rgba(0, 0, 0, 0.55)',
+                                            boxShadow: 'inset 0 2px 4px rgba(0, 0, 0, 0.45)',
+                                            textShadow: '0 1px 1px rgba(0, 0, 0, 0.6)'
+                                        }}
+                                        onChange={(event) =>
+                                        {
+                                            setSongName(event.target.value);
+                                            setIsDirty(true);
+                                        }}
+                                    />
+                                </div>
+                                <MachineButton accent="#c2493f" title={localizeWithFallback('trax.editor.delete', 'Delete')} onClick={deleteCurrentSong}>
+                                    🗑
+                                </MachineButton>
+                            </Flex>
+                            {/* Timeline */}
+                            <div className="overflow-x-auto rounded border border-black/40 p-2" style={{ background: 'linear-gradient(#222f36, #1a252b)', boxShadow: 'inset 0 2px 5px rgba(0,0,0,0.5)' }}>
+                                <div className="relative" style={{ width: songLength * CELL_WIDTH }}>
+                                    <div
+                                        ref={playheadRef}
+                                        className="pointer-events-none absolute"
+                                        style={{
+                                            left: playheadUnit * CELL_WIDTH,
+                                            top: 0,
+                                            bottom: 18,
+                                            width: 3,
+                                            backgroundColor: '#ffffff',
+                                            boxShadow: '0 0 6px rgba(255, 255, 255, 0.9)',
+                                            borderRadius: 2,
+                                            zIndex: 30
+                                        }}
+                                    >
+                                        <div
+                                            className="absolute"
+                                            style={{
+                                                top: 0,
+                                                left: -4.5,
+                                                width: 0,
+                                                height: 0,
+                                                borderLeft: '6px solid transparent',
+                                                borderRight: '6px solid transparent',
+                                                borderTop: '10px solid #ffffff',
+                                                filter: 'drop-shadow(0 0 3px rgba(255, 255, 255, 0.8))'
+                                            }}
+                                        />
+                                    </div>
+                                    <div
+                                        className="relative mb-1 rounded"
+                                        style={{
+                                            height: 14,
+                                            cursor: 'col-resize',
+                                            touchAction: 'none',
+                                            background: 'rgba(255, 255, 255, 0.1)',
+                                            backgroundImage: `repeating-linear-gradient(to right, transparent, transparent ${(CELL_WIDTH * 5) - 1}px, rgba(255, 255, 255, 0.35) ${(CELL_WIDTH * 5) - 1}px, rgba(255, 255, 255, 0.35) ${CELL_WIDTH * 5}px)`,
+                                            boxShadow: 'inset 0 1px 2px rgba(0, 0, 0, 0.5)'
+                                        }}
+                                        title={localizeWithFallback('trax.editor.scrub.hint', 'Click or drag to set the play position')}
+                                        onPointerDown={scrubPointerDown}
+                                        onPointerMove={scrubPointerMove}
+                                        onPointerUp={scrubPointerUp}
+                                        onPointerCancel={scrubPointerUp}
+                                    />
+                                    <Column gap={1}>
+                                        {Array.from({ length: TRAX_CHANNEL_COUNT }, (_, channel) => (
                                             <div
-                                                key={slot}
-                                                onClick={() => setActiveSlot(slot)}
-                                                className={`cursor-pointer rounded-[4px] border p-1 ${activeSlot === slot ? 'border-white' : 'border-black/50 opacity-80'}`}
+                                                key={channel}
+                                                onClick={(event) => onChannelClick(event, channel)}
+                                                onMouseMove={(event) => onChannelMouseMove(event, channel)}
+                                                onMouseLeave={() => setHoverCell(null)}
+                                                className="relative h-10 shrink-0 cursor-crosshair rounded bg-[#2b3f4a]"
                                                 style={{
-                                                    borderTopWidth: 4,
-                                                    borderTopColor: CHANNEL_COLORS[slot],
-                                                    background: activeSlot === slot ? 'linear-gradient(#5e7280, #46545e)' : 'linear-gradient(#46545e, #313d45)',
-                                                    boxShadow: activeSlot === slot ? `0 0 7px ${CHANNEL_COLORS[slot]}, inset 0 1px rgba(255,255,255,0.3)` : 'none'
+                                                    width: songLength * CELL_WIDTH,
+                                                    boxShadow: `inset 3px 0 0 ${CHANNEL_COLORS[channel]}`,
+                                                    backgroundImage: 'repeating-linear-gradient(to right, transparent, transparent ' + (CELL_WIDTH - 1) + 'px, rgba(255,255,255,0.08) ' + (CELL_WIDTH - 1) + 'px, rgba(255,255,255,0.08) ' + CELL_WIDTH + 'px)'
                                                 }}
                                             >
-                                                <Flex alignItems="center" gap={1} className="mb-1 min-w-0">
-                                                    <span
-                                                        className="flex h-4 w-4 shrink-0 items-center justify-center rounded-[2px] text-[10px] font-bold text-white"
-                                                        style={{ backgroundColor: CHANNEL_COLORS[slot], textShadow: '0 1px 1px rgba(0, 0, 0, 0.6)' }}
-                                                    >
-                                                        {slot + 1}
-                                                    </span>
-                                                    {(set && GetTraxCartridgeUrl(set.cd)) ? (
-                                                        <img alt="" className="h-[18px] w-[18px] shrink-0 image-rendering-pixelated" src={GetTraxCartridgeUrl(set.cd)} />
-                                                    ) : (
-                                                        <span className="h-3 w-3 shrink-0 rounded-[2px] border border-black/40" style={{ backgroundColor: set?.color ?? '#CACACA' }} />
-                                                    )}
-                                                    <span className="truncate text-[10px] font-bold" style={{ color: 'rgba(255, 255, 255, 0.9)' }} title={`${set?.title ?? ''} — ${set?.artist ?? ''}`}>{set?.title ?? ''}</span>
-                                                </Flex>
-                                                <div className="grid grid-cols-9 gap-0.5">
-                                                    {(set?.sampleLengths ?? []).map((length, index) => (
-                                                        <button
-                                                            key={index}
-                                                            title={`#${index + 1} — ${length * 2}s`}
-                                                            onClick={(event) =>
-                                                            {
-                                                                event.stopPropagation();
-                                                                selectSample(slot, index);
-                                                            }}
-                                                            className={`h-6 cursor-pointer rounded-[2px] border text-[9px] font-bold text-white ${(slotSamples[slot] === index) ? 'border-white' : 'border-black/40'}`}
+                                                {hoverCell && hoverCell.channel === channel && (() =>
+                                                {
+                                                    const hoverSet = TraxSoundSets[slotSets[channel] - 1];
+                                                    const hoverSample = slotSamples[channel];
+                                                    const ghostLength = Math.max(1, hoverSet?.sampleLengths[hoverSample] ?? 1);
+                                                    const fits = (hoverCell.unit + ghostLength) <= TRAX_MAX_UNITS;
+
+                                                    return (
+                                                        <div
+                                                            className={`pointer-events-none absolute top-0 z-10 flex h-full items-center justify-center rounded border-2 border-dashed text-[11px] font-bold ${fits ? 'border-white/80 text-black/60' : 'border-[#a81a12] text-[#a81a12]'}`}
                                                             style={{
-                                                                backgroundColor: CHANNEL_COLORS[slot],
-                                                                textShadow: '0 1px 2px rgba(0, 0, 0, 0.9)',
-                                                                boxShadow: (slotSamples[slot] === index) ? '0 0 4px rgba(255,255,255,0.9)' : 'inset 0 1px rgba(255,255,255,0.4)'
+                                                                left: hoverCell.unit * CELL_WIDTH,
+                                                                width: ghostLength * CELL_WIDTH,
+                                                                backgroundColor: fits ? `${CHANNEL_COLORS[channel]}99` : 'rgba(168,26,18,0.25)'
                                                             }}
                                                         >
-                                                            {index + 1}
-                                                        </button>
-                                                    ))}
-                                                </div>
+                                                            {fits ? `#${hoverSample + 1}` : '✕'}
+                                                        </div>
+                                                    );
+                                                })()}
+                                                {channels[channel].map((placement) =>
+                                                {
+                                                    const cd = GetTraxSoundSetForSample(placement.sampleId);
+                                                    const sampleNumber = placement.sampleId - (cd - 1) * 9;
+
+                                                    return (
+                                                        <div
+                                                            key={`${placement.position}-${placement.sampleId}`}
+                                                            title={`${TraxSoundSets[cd - 1]?.title ?? ''} #${sampleNumber} — ${localizeWithFallback('trax.editor.remove.hint', 'right-click to remove')}`}
+                                                            onClick={(event) => event.stopPropagation()}
+                                                            onContextMenu={(event) =>
+                                                            {
+                                                                event.preventDefault();
+                                                                event.stopPropagation();
+                                                                removePlacement(channel, placement);
+                                                            }}
+                                                            className="absolute top-0 flex h-full items-center justify-center overflow-hidden rounded border border-black/40 text-[11px] font-bold text-black/70"
+                                                            style={{
+                                                                left: placement.position * CELL_WIDTH,
+                                                                width: placement.length * CELL_WIDTH,
+                                                                backgroundColor: CHANNEL_COLORS[channel]
+                                                            }}
+                                                        >
+                                                            {sampleNumber}
+                                                        </div>
+                                                    );
+                                                })}
                                             </div>
-                                        );
-                                    })}
-                                </div>
-                                <Flex alignItems="center" gap={1}>
-                                    <MachineButton accent={isPlaying ? '#c2913f' : '#3f9e4a'} title={isPlaying ? localizeWithFallback('trax.editor.stop', 'Stop') : localizeWithFallback('trax.editor.play', 'Play')} onClick={togglePreview}>
-                                        {isPlaying ? '❚❚' : '▶'}
-                                    </MachineButton>
-                                    <MachineButton accent="#c2493f" title={localizeWithFallback('trax.editor.stop', 'Stop')} disabled={!isPlaying} onClick={stopPreview}>
-                                        ■
-                                    </MachineButton>
-                                    <MachineButton title={localizeWithFallback('trax.editor.rewind', 'Back to start')} disabled={!isPlaying && playheadUnit === 0} onClick={rewindPlayhead}>
-                                        ⏮
-                                    </MachineButton>
-                                    <MachineButton accent="#3f7fc2" title={localizeWithFallback('trax.editor.save', 'Save')} disabled={!isDirty} onClick={saveCurrentSong}>
-                                        💾
-                                    </MachineButton>
-                                    <MachineButton accent="#c2913f" title={localizeWithFallback('trax.editor.clear', 'Clear')} onClick={clearSong}>
-                                        🧹
-                                    </MachineButton>
-                                    <MachineButton title={localizeWithFallback('trax.editor.shift.left', 'Move left')} onClick={() => shiftSong(-1)}>
-                                        ⇤
-                                    </MachineButton>
-                                    <MachineButton title={localizeWithFallback('trax.editor.shift.right', 'Move right')} onClick={() => shiftSong(1)}>
-                                        ⇥
-                                    </MachineButton>
-                                    <div className="min-w-0 flex-1">
-                                        <VoltInput
-                                            value={songName}
-                                            maxLength={64}
-                                            style={{
-                                                color: '#ffffff',
-                                                background: 'linear-gradient(#242f36, #2e3b43)',
-                                                border: '1px solid rgba(0, 0, 0, 0.55)',
-                                                boxShadow: 'inset 0 2px 4px rgba(0, 0, 0, 0.45)',
-                                                textShadow: '0 1px 1px rgba(0, 0, 0, 0.6)'
-                                            }}
-                                            onChange={(event) =>
-                                            {
-                                                setSongName(event.target.value);
-                                                setIsDirty(true);
-                                            }}
-                                        />
-                                    </div>
-                                    <MachineButton accent="#c2493f" title={localizeWithFallback('trax.editor.delete', 'Delete')} onClick={deleteCurrentSong}>
-                                        🗑
-                                    </MachineButton>
-                                </Flex>
-                                {/* Timeline */}
-                                <div className="overflow-x-auto rounded border border-black/40 p-2" style={{ background: 'linear-gradient(#222f36, #1a252b)', boxShadow: 'inset 0 2px 5px rgba(0,0,0,0.5)' }}>
-                                    <div className="relative" style={{ width: songLength * CELL_WIDTH }}>
-                                        <div
-                                            ref={playheadRef}
-                                            className="pointer-events-none absolute"
-                                            style={{
-                                                left: playheadUnit * CELL_WIDTH,
-                                                top: 0,
-                                                bottom: 18,
-                                                width: 3,
-                                                backgroundColor: '#ffffff',
-                                                boxShadow: '0 0 6px rgba(255, 255, 255, 0.9)',
-                                                borderRadius: 2,
-                                                zIndex: 30
-                                            }}
-                                        >
+                                        ))}
+                                    </Column>
+                                    <div
+                                        className="relative cursor-pointer"
+                                        style={{ height: 18, touchAction: 'none' }}
+                                        title={localizeWithFallback('trax.editor.scrub.hint', 'Click or drag to set the play position')}
+                                        onPointerDown={scrubPointerDown}
+                                        onPointerMove={scrubPointerMove}
+                                        onPointerUp={scrubPointerUp}
+                                        onPointerCancel={scrubPointerUp}
+                                    >
+                                        {Array.from({ length: Math.floor(songLength / 5) }, (_, index) => (
                                             <div
-                                                className="absolute"
-                                                style={{
-                                                    top: 0,
-                                                    left: -4.5,
-                                                    width: 0,
-                                                    height: 0,
-                                                    borderLeft: '6px solid transparent',
-                                                    borderRight: '6px solid transparent',
-                                                    borderTop: '10px solid #ffffff',
-                                                    filter: 'drop-shadow(0 0 3px rgba(255, 255, 255, 0.8))'
-                                                }}
-                                            />
-                                        </div>
-                                        <div
-                                            className="relative mb-1 rounded"
-                                            style={{
-                                                height: 14,
-                                                cursor: 'col-resize',
-                                                touchAction: 'none',
-                                                background: 'rgba(255, 255, 255, 0.1)',
-                                                backgroundImage: `repeating-linear-gradient(to right, transparent, transparent ${(CELL_WIDTH * 5) - 1}px, rgba(255, 255, 255, 0.35) ${(CELL_WIDTH * 5) - 1}px, rgba(255, 255, 255, 0.35) ${CELL_WIDTH * 5}px)`,
-                                                boxShadow: 'inset 0 1px 2px rgba(0, 0, 0, 0.5)'
-                                            }}
-                                            title={localizeWithFallback('trax.editor.scrub.hint', 'Click or drag to set the play position')}
-                                            onPointerDown={scrubPointerDown}
-                                            onPointerMove={scrubPointerMove}
-                                            onPointerUp={scrubPointerUp}
-                                            onPointerCancel={scrubPointerUp}
-                                        />
-                                        <Column gap={1}>
-                                            {Array.from({ length: TRAX_CHANNEL_COUNT }, (_, channel) => (
-                                                <div
-                                                    key={channel}
-                                                    onClick={(event) => onChannelClick(event, channel)}
-                                                    onMouseMove={(event) => onChannelMouseMove(event, channel)}
-                                                    onMouseLeave={() => setHoverCell(null)}
-                                                    className="relative h-10 shrink-0 cursor-crosshair rounded bg-[#2b3f4a]"
-                                                    style={{
-                                                        width: songLength * CELL_WIDTH,
-                                                        boxShadow: `inset 3px 0 0 ${CHANNEL_COLORS[channel]}`,
-                                                        backgroundImage: 'repeating-linear-gradient(to right, transparent, transparent ' + (CELL_WIDTH - 1) + 'px, rgba(255,255,255,0.08) ' + (CELL_WIDTH - 1) + 'px, rgba(255,255,255,0.08) ' + CELL_WIDTH + 'px)'
-                                                    }}
-                                                >
-                                                    {hoverCell && hoverCell.channel === channel && (() =>
-                                                    {
-                                                        const hoverSet = TraxSoundSets[slotSets[channel] - 1];
-                                                        const hoverSample = slotSamples[channel];
-                                                        const ghostLength = Math.max(1, hoverSet?.sampleLengths[hoverSample] ?? 1);
-                                                        const fits = (hoverCell.unit + ghostLength) <= TRAX_MAX_UNITS;
-
-                                                        return (
-                                                            <div
-                                                                className={`pointer-events-none absolute top-0 z-10 flex h-full items-center justify-center rounded border-2 border-dashed text-[11px] font-bold ${fits ? 'border-white/80 text-black/60' : 'border-[#a81a12] text-[#a81a12]'}`}
-                                                                style={{
-                                                                    left: hoverCell.unit * CELL_WIDTH,
-                                                                    width: ghostLength * CELL_WIDTH,
-                                                                    backgroundColor: fits ? `${CHANNEL_COLORS[channel]}99` : 'rgba(168,26,18,0.25)'
-                                                                }}
-                                                            >
-                                                                {fits ? `#${hoverSample + 1}` : '✕'}
-                                                            </div>
-                                                        );
-                                                    })()}
-                                                    {channels[channel].map((placement) =>
-                                                    {
-                                                        const cd = GetTraxSoundSetForSample(placement.sampleId);
-                                                        const sampleNumber = placement.sampleId - (cd - 1) * 9;
-
-                                                        return (
-                                                            <div
-                                                                key={`${placement.position}-${placement.sampleId}`}
-                                                                title={`${TraxSoundSets[cd - 1]?.title ?? ''} #${sampleNumber} — ${localizeWithFallback('trax.editor.remove.hint', 'right-click to remove')}`}
-                                                                onClick={(event) => event.stopPropagation()}
-                                                                onContextMenu={(event) =>
-                                                                {
-                                                                    event.preventDefault();
-                                                                    event.stopPropagation();
-                                                                    removePlacement(channel, placement);
-                                                                }}
-                                                                className="absolute top-0 flex h-full items-center justify-center overflow-hidden rounded border border-black/40 text-[11px] font-bold text-black/70"
-                                                                style={{
-                                                                    left: placement.position * CELL_WIDTH,
-                                                                    width: placement.length * CELL_WIDTH,
-                                                                    backgroundColor: CHANNEL_COLORS[channel]
-                                                                }}
-                                                            >
-                                                                {sampleNumber}
-                                                            </div>
-                                                        );
-                                                    })}
-                                                </div>
-                                            ))}
-                                        </Column>
-                                        <div
-                                            className="relative cursor-pointer"
-                                            style={{ height: 18, touchAction: 'none' }}
-                                            title={localizeWithFallback('trax.editor.scrub.hint', 'Click or drag to set the play position')}
-                                            onPointerDown={scrubPointerDown}
-                                            onPointerMove={scrubPointerMove}
-                                            onPointerUp={scrubPointerUp}
-                                            onPointerCancel={scrubPointerUp}
-                                        >
-                                            {Array.from({ length: Math.floor(songLength / 5) }, (_, index) => (
-                                                <div
-                                                    key={index}
-                                                    className="absolute top-1 text-[9px] font-bold"
-                                                    style={{ left: ((index + 1) * 5 * CELL_WIDTH) - 12, color: 'rgba(255, 255, 255, 0.5)' }}
-                                                >
-                                                    {formatStamp((index + 1) * 10)}
-                                                </div>
-                                            ))}
-                                        </div>
+                                                key={index}
+                                                className="absolute top-1 text-[9px] font-bold"
+                                                style={{ left: ((index + 1) * 5 * CELL_WIDTH) - 12, color: 'rgba(255, 255, 255, 0.5)' }}
+                                            >
+                                                {formatStamp((index + 1) * 10)}
+                                            </div>
+                                        ))}
                                     </div>
                                 </div>
-                                <Flex alignItems="center" gap={2}>
-                                    <Text small style={{ color: 'rgba(255, 255, 255, 0.8)' }}>{localizeWithFallback('trax.editor.length', 'Length')}: {formatStamp(songLength * 2)}</Text>
-                                    <MachineButton
-                                        disabled={songLength <= TRAX_MIN_UNITS}
-                                        onClick={() =>
-                                        {
-                                            const nextLength = Math.max(TRAX_MIN_UNITS, songLength - 4);
+                            </div>
+                            <Flex alignItems="center" gap={2}>
+                                <Text small style={{ color: 'rgba(255, 255, 255, 0.8)' }}>{localizeWithFallback('trax.editor.length', 'Length')}: {formatStamp(songLength * 2)}</Text>
+                                <MachineButton
+                                    disabled={songLength <= TRAX_MIN_UNITS}
+                                    onClick={() =>
+                                    {
+                                        const nextLength = Math.max(TRAX_MIN_UNITS, songLength - 4);
 
-                                            setSongLength(nextLength);
-                                            setChannels((prev) => prev.map((placements) => placements.filter((p) => p.position + p.length <= nextLength)));
-                                            if (playheadUnitRef.current >= nextLength) movePlayhead(nextLength - 1);
-                                            setIsDirty(true);
-                                        }}
-                                    >
-                                        −
-                                    </MachineButton>
-                                    <MachineButton
-                                        disabled={songLength >= TRAX_MAX_UNITS}
-                                        onClick={() =>
-                                        {
-                                            setSongLength((prev) => Math.min(TRAX_MAX_UNITS, prev + 4));
-                                            setIsDirty(true);
-                                        }}
-                                    >
-                                        +
-                                    </MachineButton>
-                                </Flex>
-                            </>
-                        )}
-                    </Column>
+                                        setSongLength(nextLength);
+                                        setChannels((prev) => prev.map((placements) => placements.filter((p) => p.position + p.length <= nextLength)));
+                                        if (playheadUnitRef.current >= nextLength) movePlayhead(nextLength - 1);
+                                        setIsDirty(true);
+                                    }}
+                                >
+                                    −
+                                </MachineButton>
+                                <MachineButton
+                                    disabled={songLength >= TRAX_MAX_UNITS}
+                                    onClick={() =>
+                                    {
+                                        setSongLength((prev) => Math.min(TRAX_MAX_UNITS, prev + 4));
+                                        setIsDirty(true);
+                                    }}
+                                >
+                                    +
+                                </MachineButton>
+                            </Flex>
+                        </Column>
+                    )}
                 </div>
             </VoltCard.Content>
         </VoltCard>

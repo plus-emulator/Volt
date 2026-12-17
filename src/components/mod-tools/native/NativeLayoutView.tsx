@@ -165,8 +165,7 @@ export const NativeFrameView: FC<NativeFrameProps> = ({ node, title, states = {}
             </div>
             <button aria-label="Close" className="native-frame__close" data-volt-part="window-close" name="header_button_close" onClick={onClose} type="button" />
             <div className="native-frame__client" style={{ left: marginLeft, top: marginTop }}>
-                <NativeChildren node={node} context={context} />
-                {children}
+                {children ?? <NativeChildren node={node} context={context} />}
             </div>
         </section>
     );

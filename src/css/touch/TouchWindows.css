@@ -312,7 +312,7 @@ html[data-volt-touch='on'] .draggable-window .volt-card-shell.volt-card-frame-3 
     right: var(--volt-touch-target) !important;
     width: var(--volt-touch-target) !important;
     height: var(--volt-touch-header) !important;
-    background: url('../../assets/images/habbo-skin/touch/help-touch.png') right 3px center / 27px 28px no-repeat !important;
+    background: url('../../assets/images/habbo-skin/touch/help-touch.png') right 3px center / 27px 28px no-repeat;
     image-rendering: pixelated;
 }
 
@@ -364,12 +364,22 @@ html[data-volt-touch='on'] .draggable-window :is(.overflow-auto, .overflow-y-aut
     overscroll-behavior: contain;
 }
 
+html[data-volt-touch='on'] body:has(#draggable-windows-container > .draggable-window:not([data-volt-window-mode='float'])) .volt-modtools-drawer {
+    visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-volt-touch='on'] .volt-modtools-drawer {
+        transition: none;
+    }
+}
+
 /* Mod tools on touch: a drawer on the left edge. Closed, only its tab stays on screen. */
 .volt-modtools-drawer {
     position: fixed;
     top: 50%;
     left: 0;
-    z-index: 450;
+    z-index: 399;
     display: flex;
     align-items: center;
     padding-left: var(--volt-safe-left);
@@ -415,4 +425,19 @@ html[data-volt-touch='on'] .draggable-window :is(.overflow-auto, .overflow-y-aut
 .volt-modtools-drawer[data-open='false'] .volt-modtools-drawer__tab::after {
     margin-left: -6px;
     transform: rotate(-135deg);
+}
+
+html[data-volt-touch='on'] :is(.snowwar-games-main, .snowwar-leaderboard-window) {
+    container-type: inline-size;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+
+    .snowwar-frame-content {
+        margin-inline: auto;
+        flex-shrink: 0;
+        zoom: min(1, tan(atan2(100cqw, var(--snowwar-width))));
+    }
+
+    &.snowwar-games-main { --snowwar-width: 407px; }
+    &.snowwar-leaderboard-window { --snowwar-width: 431px; }
 }

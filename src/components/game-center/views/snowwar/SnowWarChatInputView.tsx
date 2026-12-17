@@ -1,5 +1,6 @@
 import { FC, KeyboardEvent as ReactKeyboardEvent, useEffect, useRef, useState } from 'react';
-import { CreateLinkEvent, GetConfigurationValue, LocalizeText } from '../../../../api';
+import { FaCommentDots, FaPaperPlane } from 'react-icons/fa';
+import { CreateLinkEvent, GetConfigurationValue, IsTouchLayout, LocalizeText, localizeWithFallback, useVoltLayout } from '../../../../api';
 import { useChatHelpButton } from '../../../../hooks';
 
 const CHAT_INPUT_WIDTH = 471;
@@ -34,6 +35,8 @@ interface SnowWarChatInputViewProps
 export const SnowWarChatInputView: FC<SnowWarChatInputViewProps> = ({ onSend }) =>
 {
     const desktop = useDesktopSize();
+    const touch = IsTouchLayout(useVoltLayout());
+    const [ open, setOpen ] = useState(false);
     const [ value, setValue ] = useState('');
     const inputRef = useRef<HTMLInputElement>(null);
     const maxLength = GetConfigurationValue<number>('chat.input.maxlength', 100);
@@ -42,6 +45,13 @@ export const SnowWarChatInputView: FC<SnowWarChatInputViewProps> = ({ onSend }) 
     // Like the room chat input, typing anywhere in the arena goes to the chat.
     useEffect(() =>
     {
+        if(touch)
+        {
+            if(open) inputRef.current?.focus();
+
+            return;
+        }
+
         const onKeyDown = (event: KeyboardEvent) =>
         {
             const input = inputRef.current;
@@ -57,19 +67,53 @@ export const SnowWarChatInputView: FC<SnowWarChatInputViewProps> = ({ onSend }) 
         document.body.addEventListener('keydown', onKeyDown);
 
         return () => document.body.removeEventListener('keydown', onKeyDown);
-    }, []);
+    }, [ touch, open ]);
 
-    const onKeyDown = (event: ReactKeyboardEvent<HTMLInputElement>) =>
+    const send = () =>
     {
-        if(event.key !== 'Enter' && event.key !== 'NumpadEnter') return;
-
         const message = value.trim();
 
         if(!message.length) return;
 
         onSend(message.slice(0, maxLength));
         setValue('');
+        setOpen(false);
     };
+
+    const onKeyDown = (event: ReactKeyboardEvent<HTMLInputElement>) =>
+    {
+        if(event.nativeEvent.isComposing) return;
+        if(event.key === 'Escape') setOpen(false);
+        if(event.key === 'Enter' || event.key === 'NumpadEnter') send();
+    };
+
+    if(touch)
+    {
+        const placeholder = LocalizeText('widgets.chatinput.default');
+
+        return open ? (
+            <div className="snowwar-touch-input">
+                <input
+                    ref={inputRef}
+                    type="text"
+                    enterKeyHint="send"
+                    maxLength={maxLength}
+                    value={value}
+                    placeholder={placeholder}
+                    onChange={event => setValue(event.target.value)}
+                    onKeyDown={onKeyDown}
+                    onBlur={() => setOpen(false)}
+                />
+                <button className="snowwar-touch-control" type="button" aria-label={localizeWithFallback('snowwar.touch.send', 'Send')} onPointerDown={event => event.preventDefault()} onClick={send}>
+                    <FaPaperPlane />
+                </button>
+            </div>
+        ) : (
+            <button type="button" className="snowwar-touch-control snowwar-chat-open" aria-label={placeholder} onClick={() => setOpen(true)}>
+                <FaCommentDots />
+            </button>
+        );
+    }
 
     return (
         <div

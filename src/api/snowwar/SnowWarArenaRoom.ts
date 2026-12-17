@@ -1,4 +1,4 @@
-import { GetAvatarRenderManager, GetConfiguration, GetEventDispatcher, GetRoomEngine, GetSoundManager, IRoomGameInputHandler, IRoomObjectSpriteVisualization, ObjectDataUpdateMessage, RoomEngine, RoomEngineEvent, RoomPlaneParser, Vector3d } from '@volt/renderer';
+import { GetAvatarRenderManager, GetConfiguration, GetEventDispatcher, GetRoomEngine, GetSoundManager, IRoomGameInputHandler, IRoomObjectSpriteVisualization, MapDataType, ObjectDataUpdateMessage, RoomEngine, RoomEngineEvent, RoomPlaneParser, Vector3d } from '@volt/renderer';
 import { GetConfigurationValue } from '../volt/GetConfigurationValue';
 import { ISnowWarEngine, ISnowWarHuman, ISnowWarSnowball, SnowWarEngineEvent, SnowWarObjectType } from './SnowWarTypes';
 
@@ -44,7 +44,8 @@ export class SnowWarArenaRoom implements IRoomGameInputHandler
 
     constructor(
         private readonly _engine: ISnowWarEngine,
-        private readonly _onPlayerName: (name: SnowWarArenaPlayerName) => void)
+        private readonly _onPlayerName: (name: SnowWarArenaPlayerName) => void,
+        private readonly _onWalk?: (x: number, y: number) => void)
     {}
 
     public init(): void
@@ -90,6 +91,20 @@ export class SnowWarArenaRoom implements IRoomGameInputHandler
         for(const fuseObject of level.fuseObjects)
         {
             const state = parseInt(fuseObject.state);
+            const data = fuseObject.stuffData;
+
+            if(fuseObject.name === 'ads_background' && data instanceof MapDataType)
+            {
+                const url = data.getValue('imageUrl');
+                const library = GetConfigurationValue<string>('image.library.url');
+
+                if(library && url?.startsWith('/c_images/'))
+                {
+                    const base = library.startsWith(window.location.origin + '/') ? library.slice(window.location.origin.length) : library;
+
+                    data.setValue('imageUrl', base.replace(/\/?$/, '/') + url.slice('/c_images/'.length));
+                }
+            }
 
             roomEngine.addFurnitureFloorByTypeName(SNOWWAR_ROOM_ID, fuseObject.id, fuseObject.name, new Vector3d(fuseObject.x, fuseObject.y, (fuseObject.altitude / TILE_HALFWIDTH)), new Vector3d(fuseObject.direction * 45), (isNaN(state) ? 0 : state), fuseObject.stuffData);
         }
@@ -330,6 +345,7 @@ export class SnowWarArenaRoom implements IRoomGameInputHandler
         }
 
         this._engine.clickTile(tileX, tileY, { altKey, shiftKey });
+        if(!altKey && !shiftKey) this._onWalk?.(tileX, tileY);
     }
 
     public handleClickOnFurniture(objectId: number): boolean

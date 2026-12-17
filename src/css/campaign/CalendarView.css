@@ -128,3 +128,13 @@
     top: 0;
     left: 0;
 }
+
+html[data-volt-touch='on'] .volt-campaign-calendar.volt-card-shell.volt-card-frame-3 {
+    min-height: 0 !important;
+    max-height: calc(var(--volt-visual-height, 100dvh) - 24px) !important;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    .volt-calendar-info { width: calc(100% - 104px); }
+    .volt-calendar-arrow { height: 48px; background-position: center; }
+}

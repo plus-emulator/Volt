@@ -4,6 +4,8 @@ import {
     ChatEntryType,
     GetConfigurationValue,
     IHelpReport,
+    IsTouchLayout,
+    useVoltLayout,
     LocalizeText,
     OpenUrl,
     ReportState,
@@ -47,13 +49,21 @@ export const HelpActionButton: FC<ButtonHTMLAttributes<HTMLButtonElement> & { to
     className = '',
     children,
     ...props
-}) => (
-    <button type="button" className={'help-action help-action--' + tone + (thick ? ' help-action--thick ' : ' ') + className} {...props}>
-        <span>
-            <HelpCenteredText width={textWidth} text={String(children)} textStyle={textStyle} size={textSize} onButton="light" />
-        </span>
-    </button>
-);
+}) => {
+    if (IsTouchLayout(useVoltLayout())) {
+        const action = tone === 'red' ? 'danger' : thick || tone === 'gray' ? 'secondary' : 'primary';
+
+        return <button type="button" className={`habbo-btn-${action} ${className}`} {...props}>{children}</button>;
+    }
+
+    return (
+        <button type="button" className={'help-action help-action--' + tone + (thick ? ' help-action--thick ' : ' ') + className} {...props}>
+            <span>
+                <HelpCenteredText width={textWidth} text={String(children)} textStyle={textStyle} size={textSize} onButton="light" />
+            </span>
+        </button>
+    );
+};
 
 const INPUT_REGIONS = [
     [0, 0, 5, 8, 30, 0, 5, 8],

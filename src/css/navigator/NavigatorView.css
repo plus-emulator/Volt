@@ -1585,10 +1585,10 @@ html[data-volt-images~='window.header'] .volt-navigator-air__skin::before {
     background: transparent !important;
     box-shadow: none !important;
     color: #111111;
-    font-family: Volter, monospace;
-    font-size: 9px;
+    font-family: HabboAirUbuntu, Ubuntu, sans-serif;
+    font-size: 12px;
     font-weight: 700;
-    line-height: 13px;
+    line-height: 1.15;
     text-align: center;
     text-shadow: none !important;
     cursor: pointer;

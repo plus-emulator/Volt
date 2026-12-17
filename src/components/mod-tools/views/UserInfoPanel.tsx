@@ -4,6 +4,7 @@ import { OpenUrl, SendMessageComposer } from '../../../api';
 import { useMessageEvent } from '../../../hooks';
 import userInfoXml from '../../../assets/mod-tools/xml/user_info.xml?raw';
 import { findNativeNode, nativeCaption, nativeNumber, NativeNode, parseNativeLayout } from '../native/NativeLayout';
+import { useFluidModWindow } from './ModWindow';
 import { Native0Border, Native0Button, Native0Text } from '../native/NativeWindow0';
 
 const rectOf = (node: NativeNode) => ({ x: nativeNumber(node, 'x'), y: nativeNumber(node, 'y'), width: nativeNumber(node, 'width'), height: nativeNumber(node, 'height') });
@@ -67,6 +68,45 @@ export const UserInfoPanel: FC<UserInfoPanelProps> = ({ userId, settings, onOpen
             {linkName && value > 0 && <Native0Text background={linkBackground} bold text="view" underline width={30} height={13} x={at(linkName).x} y={at(linkName).y} onClick={onLink} />}
         </>
     );
+
+    if (useFluidModWindow()) {
+        if (!data) return <div>{nativeCaption(findNativeNode(frame, 'loading_txt'))}</div>;
+
+        const count = (value: number) => value > 0
+            ? <button className="mod-link" type="button" onClick={() => OpenModeratorActionLog(data.userName)}>{value} (view)</button>
+            : value;
+        const action = (name: string) => text(findNativeNode(buttons, name));
+
+        return (
+            <>
+                <dl className="mod-panel mod-facts">
+                    <dt>Name</dt><dd>{data.userName}</dd>
+                    <dt>Online</dt><dd>{data.online ? 'Yes' : 'No'}</dd>
+                    <dt>Registered</dt><dd>{formatTime(data.registrationAgeInMinutes * 60)}</dd>
+                    <dt>Last login</dt><dd>{formatTime(data.minutesSinceLastLogin * 60)}</dd>
+                    <dt>Email</dt><dd>{data.primaryEmailAddress || 'No email found'}</dd>
+                    <dt>Classification</dt><dd>{data.userClassification || '-'}</dd>
+                    <dt>Calls for help</dt><dd>{data.cfhCount}</dd>
+                    <dt>Abusive calls</dt><dd>{data.abusiveCfhCount}</dd>
+                    <dt>Cautions</dt><dd>{count(data.cautionCount)}</dd>
+                    <dt>Bans</dt><dd>{count(data.banCount)}</dd>
+                    <dt>Last sanction</dt><dd className={sanctionColor ? 'font-bold' : undefined}>{data.lastSanctionTime}</dd>
+                    <dt>Trade locks</dt><dd>{count(data.tradingLockCount)}</dd>
+                    <dt>Lock expires</dt><dd>{data.tradingExpiryDate || caption('trading_lock_expiry_txt')}</dd>
+                    <dt>Purchase</dt><dd>{data.lastPurchaseDate || 'No purchases'}</dd>
+                    <dt>Banned accounts</dt>
+                    <dd><button className="mod-link" type="button" onClick={() => OpenIdentityInformation(data.identityId)}>{data.identityRelatedBanCount} (view)</button></dd>
+                </dl>
+                <div className="mod-actions">
+                    <button className="habbo-btn-secondary" type="button" disabled={!settings.chatlogsPermission} onClick={onOpenChatlog}>{action('chatlog_but')}</button>
+                    <button className="habbo-btn-secondary" type="button" disabled={!canMessage} onClick={() => onOpenSendMessage(data.userName)}>{action('message_but')}</button>
+                    <button className="habbo-btn-secondary" type="button" onClick={onOpenRoomVisits}>{action('roomvisits_but')}</button>
+                    <button className="habbo-btn-secondary" type="button" onClick={() => OpenModeratorTool('habboinfotool.url', data.userName)}>{action('habboinfotool_but')}</button>
+                    <button className="habbo-btn-secondary" type="button" disabled={!canModAction} onClick={() => onOpenModAction(data.userName)}>{action('modaction_but')}</button>
+                </div>
+            </>
+        );
+    }
 
     return (
             <Native0Border {...box} x={0} y={0}>

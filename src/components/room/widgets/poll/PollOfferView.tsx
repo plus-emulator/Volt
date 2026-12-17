@@ -30,7 +30,7 @@ export const PollOfferView: FC<PollOfferViewProps> = (props) => {
     };
 
     return (
-        <VoltCardView className="volt-poll-offer" theme="primary-slim" uniqueKey={`poll-offer-${session.id}`}>
+        <VoltCardView touchPresentation="dialog" className="volt-poll-offer" theme="primary-slim" uniqueKey={`poll-offer-${session.id}`}>
             <VoltCardHeaderView headerText={localizeWithFallback('poll_offer_window', 'Poll')} onCloseClick={guard(onReject)} />
             <VoltCardContentView className="volt-poll-offer-content" gap={0}>
                 <div className="volt-poll-offer-header">

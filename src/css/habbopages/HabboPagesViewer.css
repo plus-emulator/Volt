@@ -159,3 +159,29 @@
 /* Legacy Flash HTML inserted empty FONT/P rows to reserve bitmap height.
    Browser images already participate in flow, so retaining both doubles it. */
 .habbopages__content img + font { display: none; }
+
+.habbopages__article {
+    padding: 14px;
+    overflow-wrap: anywhere;
+    font: 14px/1.5 Ubuntu, sans-serif;
+
+    :is(h1, h2, h3) {
+        margin: 1.1em 0 0.4em;
+        font-size: 1.13em;
+        line-height: 1.3;
+    }
+
+    > :first-child { margin-top: 0; }
+    img { max-width: 100%; height: auto; }
+    img + font { display: inline; }
+}
+
+html[data-volt-touch='on'] .habbopages .habbopages__viewport {
+    margin: 0;
+    height: 100%;
+    width: 100%;
+
+    > .volt-classic-scroll-area-viewport {
+        padding-right: 0;
+    }
+}

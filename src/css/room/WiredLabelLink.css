@@ -251,3 +251,19 @@
 .volt-furni-label-settings .fnd-button canvas { mix-blend-mode: multiply; }
 /* Style 5 uses the black button layout: white button_shiny_bold, drawn here on black and screened onto the green. */
 .volt-furni-label-settings .volt-furni-label-settings__save canvas { mix-blend-mode: screen; }
+
+.volt-label-dialog { width: min(374px, calc(100vw - 16px)); }
+
+.volt-label-fields {
+    display: grid;
+    gap: 12px;
+    padding: 12px;
+    overflow: auto;
+    font: 14px/1.5 Ubuntu, sans-serif;
+    color: var(--lg-text, var(--habbo-text));
+
+    label { min-width: 0; }
+    select { display: block; min-width: 0; width: 100%; padding: 0 8px; }
+    select, button { min-height: 42px; }
+    .volt-furni-label-settings__preview { position: relative; inset: auto; flex: 0 0 52px; }
+}

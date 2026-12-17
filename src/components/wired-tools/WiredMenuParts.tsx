@@ -370,13 +370,6 @@ export const WiredMenuTable: FC<WiredMenuTableProps> = ({ columns, rows, emptyTe
                             </thead>
                         )}
                         <tbody>
-                            {rows.length === 0 && !!emptyText && (
-                                <tr>
-                                    <td className="volt-wt-table__empty" colSpan={columns.length}>
-                                        {emptyText}
-                                    </td>
-                                </tr>
-                            )}
                             {rows.map((row) => (
                                 <tr
                                     key={row.key}
@@ -412,6 +405,7 @@ export const WiredMenuTable: FC<WiredMenuTableProps> = ({ columns, rows, emptyTe
                             ))}
                         </tbody>
                     </table>
+                    {!rows.length && !!emptyText && <div className="volt-wt-table__empty">{emptyText}</div>}
                 </div>
             </div>
         );

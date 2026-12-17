@@ -6,6 +6,7 @@ import sendMessagesXml from '../../../assets/mod-tools/xml/send_msgs.xml?raw';
 import { NativeWindowShell } from '../native/NativeWindowShell';
 import { findNativeNode, nativeCaption, nativeNumber, NativeNode, parseNativeLayout } from '../native/NativeLayout';
 import { Native0Button, Native0Dropmenu, Native0Frame, Native0Input } from '../native/NativeWindow0';
+import { ModWindow, useFluidModWindow, ModSelect } from './ModWindow';
 
 const rectOf = (node: NativeNode) => ({ x: nativeNumber(node, 'x'), y: nativeNumber(node, 'y'), width: nativeNumber(node, 'width'), height: nativeNumber(node, 'height') });
 /** `$pe._rfaec9bccb2e7a4`: the topic id the free message carries. */
@@ -23,6 +24,7 @@ export interface SendMessageProps {
 // Classic v75 send_msgs window ($pe): the caption is "Msg To: <name>", the first focus of the field clears its hint text, a template from the menu replaces the field text,
 // and sending an empty (or still hinted) field raises the alert; otherwise the message goes out with the issue id of the moderator tool and the window closes.
 export const SendMessageView: FC<SendMessageProps> = ({ userId, userName, settings, x, y, onClose }) => {
+    const fluid = useFluidModWindow();
     const root = useMemo(() => parseNativeLayout(sendMessagesXml), []);
     const menu = rectOf(findNativeNode(root, 'msgTemplatesSelect'));
     const input = findNativeNode(root, 'message_input');
@@ -50,6 +52,34 @@ export const SendMessageView: FC<SendMessageProps> = ({ userId, userName, settin
         SendMessageComposer(new ModMessageMessageComposer(userId, message, SEND_MESSAGE_TOPIC));
         onClose();
     };
+
+    const selectTemplate = (index: number) => {
+        setSelectedTemplate(index);
+        setMenuOpen(false);
+        setMessage(templates[index]);
+        setIsHint(false);
+        setInputActive(true);
+    };
+
+    if (fluid) {
+        return (
+            <ModWindow type="sendMessage" windowKey={userName} title={`Msg To: ${userName}`} x={x} y={y} onClose={onClose}>
+                <ModSelect label={nativeCaption(findNativeNode(root, 'msgTemplatesSelect'))} items={templates} selected={selectedTemplate} onSelect={selectTemplate} />
+                <textarea
+                    aria-label="Message"
+                    placeholder={nativeCaption(input)}
+                    rows={4}
+                    spellCheck={false}
+                    value={isHint ? '' : message}
+                    onChange={(event) => {
+                        setIsHint(false);
+                        setMessage(event.target.value);
+                    }}
+                />
+                <button className="habbo-btn-primary" type="button" onClick={onSend}>{nativeCaption(send)}</button>
+            </ModWindow>
+        );
+    }
 
     return (
         <NativeWindowShell type="sendMessage" windowKey={userName} x={x} y={y}>
@@ -80,13 +110,7 @@ export const SendMessageView: FC<SendMessageProps> = ({ userId, userName, settin
                     width={menu.width}
                     x={menu.x}
                     y={menu.y}
-                    onSelect={(index) => {
-                        setSelectedTemplate(index);
-                        setMenuOpen(false);
-                        setMessage(templates[index]);
-                        setIsHint(false);
-                        setInputActive(true);
-                    }}
+                    onSelect={selectTemplate}
                     onToggle={() => setMenuOpen((value) => !value)}
                 />
             </Native0Frame>

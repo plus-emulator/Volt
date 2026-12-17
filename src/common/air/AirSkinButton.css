@@ -56,6 +56,11 @@
 
 .air-skin-button__caption {
     position: absolute !important;
+    inset: 0;
+    margin: auto;
+    width: max-content;
+    height: max-content;
+    text-align: center;
     pointer-events: none;
 }
 

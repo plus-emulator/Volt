@@ -5,6 +5,8 @@ import {
     getCachedBadgeLeaderboard,
     GetConfigurationValue,
     GetUserProfile,
+    IsTouchLayout,
+    useVoltLayout,
     localizeWithFallback
 } from '../../api';
 import {
@@ -19,7 +21,8 @@ import {
     leaderboardRankSecond,
     leaderboardRankThird
 } from '../../assets/images/leaderboard_badge';
-import { DraggableWindow, DraggableWindowPosition } from '../../common';
+import { useThemeLookActive } from '../../plugins/useThemeLookActive';
+import { DraggableWindow, DraggableWindowPosition, VoltCardHeaderView, VoltCardView } from '../../common';
 import { NativeText } from '../../common/native-text/NativeText';
 import { useBadgeLeaderboardWindowStore } from '../../state';
 import { BadgeLeaderboardFace } from './BadgeLeaderboardFace';
@@ -237,6 +240,8 @@ const EntryRow: FC<EntryRowProps> = ({ entry, emblem, isOwn, isEven, onProfile }
 
 export const BadgeLeaderboardView: FC<{}> = () =>
 {
+    const themed = useThemeLookActive();
+    const touch = IsTouchLayout(useVoltLayout());
     const isVisible = useBadgeLeaderboardWindowStore((state) => state.isVisible);
     const setIsVisible = useBadgeLeaderboardWindowStore((state) => state.setVisible);
     // The board asked for (a link, the menu or the pager); it is normalized against the rarities known now, so a link that names the uncommon board before the
@@ -327,7 +332,7 @@ export const BadgeLeaderboardView: FC<{}> = () =>
     const selectedIndex = target.type === 0 ? 0 : target.type === 2 ? 1 : Math.max(0, supported.indexOf(target.rarity as LeaderboardRarity)) + 2;
 
     // The title and its arrow are one centred row (itemlist_horizontal, spacing 6).
-    const { width: titleWidth } = useElementSize(titleRef, isVisible);
+    const { width: titleWidth } = useElementSize(titleRef, isVisible && !themed && !touch);
     const titleLeft = titleWidth > 0 ? Math.ceil((412 - titleWidth) / 2) : null;
 
     const openProfile = useCallback((userId: number) =>
@@ -336,6 +341,47 @@ export const BadgeLeaderboardView: FC<{}> = () =>
     }, []);
 
     if (!isVisible) return null;
+
+    if (themed || touch)
+    {
+        const row = (entry: BadgeLeaderboardEntry, own = false) => (
+            <button key={entry.userId} type="button" className="badge-ranking-row" aria-current={own || undefined} onClick={() => openProfile(entry.userId)}>
+                <strong>{rankText(entry.rank)}</strong>
+                <span className="badge-ranking-face"><BadgeLeaderboardFace figure={entry.figure} /></span>
+                <span>{entry.username}</span>
+                <strong>{entry.score}</strong>
+                <img alt="" src={assets.emblem} />
+            </button>
+        );
+
+        return (
+            <VoltCardView uniqueKey="badge-leaderboard" className="badge-ranking" frameStyle={3} isResizable={false}>
+                <VoltCardHeaderView headerText={titleText} onCloseClick={() => setIsVisible(false)} />
+                <div className="badge-ranking-body">
+                    <select aria-label={titleText} value={selectedIndex} onChange={(event) => {
+                        const option = options[Number(event.target.value)];
+                        show(option.type, option.rarity, 0);
+                    }}>
+                        {options.map((option, index) => <option key={index} value={index}>{option.label}</option>)}
+                    </select>
+                    <div className="badge-ranking-info"><img alt="" src={assets.extended} />{lines(infoText)}</div>
+                    <div className="badge-ranking-list">
+                        {pageEntries.map((entry) => row(entry))}
+                        {!board && loadError && <p role="alert">{loadError}</p>}
+                    </div>
+                    {ownEntry && row(ownEntry, true)}
+                    <div className="badge-ranking-pages">
+                        <button className="habbo-btn-secondary" disabled={!canGoPrevious} type="button" onClick={() => show(target.type, target.rarity, target.page - 1)}>
+                            {text('badge_leaderboard.previous')}
+                        </button>
+                        <button className="habbo-btn-secondary" disabled={!canGoNext} type="button" onClick={() => show(target.type, target.rarity, target.page + 1)}>
+                            {text('badge_leaderboard.next')}
+                        </button>
+                    </div>
+                </div>
+            </VoltCardView>
+        );
+    }
 
     return (
         <div className="volt-badge-leaderboard fixed inset-0 z-[100] flex items-center justify-center pointer-events-none">

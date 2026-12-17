@@ -133,7 +133,7 @@ export const ShinyButton: FC<ShinyButtonProps> = ({ caption, color = 0xffffff, d
 
 /** loading_contents: a style-2 border with the loading icon turning 90 degrees a second (CollectionsTab.var_2869). */
 export const HubLoadingView: FC<{ style: CSSProperties }> = ({ style }) => (
-    <div className="volt-collectibles-loading" style={style}>
+    <div className="volt-collectibles-loading" role="status" aria-busy="true" style={style}>
         <SkinBorder color={0xa4a49f} skin="colorless" style={at(185, 155, 113, 116)} />
         <img alt="" className="volt-collectibles-loading-icon" draggable={false} src={loadingIcon} style={at(205, 175, 75, 75)} />
     </div>

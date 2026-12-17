@@ -3,6 +3,7 @@ import userClassificationXml from '../../../assets/mod-tools/xml/userclassificat
 import { NativeWindowShell } from '../native/NativeWindowShell';
 import { findNativeNode, nativeCaption, nativeNumber, NativeNode, parseNativeLayout } from '../native/NativeLayout';
 import { Native0Frame, Native0Rows, Native0Scrollbar, Native0Text } from '../native/NativeWindow0';
+import { ModWindow, useFluidModWindow } from './ModWindow';
 
 const rectOf = (node: NativeNode) => ({ x: nativeNumber(node, 'x'), y: nativeNumber(node, 'y'), width: nativeNumber(node, 'width'), height: nativeNumber(node, 'height') });
 const SHADE = 0xa2d6ea;
@@ -28,6 +29,7 @@ export interface UserClassificationProps {
 // (the controller blanks it). One 14px row per classified user, the first one shaded: the user's name (opens the user info), the class and a "Visit" link. The rows alternate with
 // white and the list gives 17px to the scroller only while the rows do not fit. "Visit" is the native `VisitUser` write, which the server does not implement, so it is drawn and held.
 export const UserClassificationView: FC<UserClassificationProps> = ({ entries, x, y, width, height, onClose, onResize, onOpenUserInfo }) => {
+    const fluid = useFluidModWindow();
     const root = useMemo(() => parseNativeLayout(userClassificationXml), []);
     const row = rectOf(findNativeNode(root, 'classificationrow'));
     const userName = rectOf(findNativeNode(root, 'user_name_txt'));
@@ -43,6 +45,23 @@ export const UserClassificationView: FC<UserClassificationProps> = ({ entries, x
     const listWidth = clientWidth - (overflow ? 17 : 0);
     const rowColors = entries.map((_, index) => (index % 2 === 0 ? SHADE : 0xffffff));
     const clamped = Math.max(0, Math.min(Math.max(0, contentHeight - viewHeight), offset));
+
+    if (fluid) {
+        return (
+            <ModWindow type="userClassification" windowKey="1" title={nativeCaption(root)} x={x} y={y} height={Math.max(height, 340)} width={Math.max(width, 400)} onClose={onClose}>
+                <div className="mod-list">
+                    {!entries.length && <div>No classified users</div>}
+                    {entries.map((entry) => (
+                        <div className="mod-row" key={entry.userId}>
+                            <button className="mod-link" type="button" onClick={() => onOpenUserInfo(entry.userId)}>{entry.userName}</button>
+                            <span>{entry.classType}</span>
+                            <button className="habbo-btn-secondary" type="button" disabled>{visitCaption}</button>
+                        </div>
+                    ))}
+                </div>
+            </ModWindow>
+        );
+    }
 
     return (
         <NativeWindowShell type="userClassification" windowKey="1" x={x} y={y}>

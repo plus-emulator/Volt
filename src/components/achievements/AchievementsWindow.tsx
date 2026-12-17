@@ -1,7 +1,6 @@
 import { FC, useEffect, useState } from 'react';
 import { AchievementUtilities, LocalizeText } from '../../api';
 import { VoltCardHeaderView, VoltCardView } from '../../common';
-import { NativeText } from '../../common/native-text/NativeText';
 import { useAchievements } from '../../hooks';
 import { AchievementCategoryView } from './AchievementCategoryView';
 import { AchievementText } from './AchievementText';
@@ -44,15 +43,7 @@ export const AchievementsWindow: FC = () => {
             dragStyle={{ filter: 'drop-shadow(2.828px 2.828px 2px rgba(0, 0, 0, 0.349))' }}
             data-view={selectedCategory ? 'category' : 'categories'}
         >
-            <VoltCardHeaderView headerText="" onCloseClick={close}>
-                <NativeText
-                    background={0x377998}
-                    className="air-achievements-native-title"
-                    overrides={{ color: 0xffffff }}
-                    text={LocalizeText('inventory.achievements')}
-                    textStyle="u_frame_title"
-                />
-            </VoltCardHeaderView>
+            <VoltCardHeaderView headerText={LocalizeText('inventory.achievements')} onCloseClick={close} />
             <div className="air-achievements-content volt-card-content-shell">
                 {!selectedCategory && (
                     <>

@@ -946,3 +946,50 @@ html[data-volt-touch='on'] .volt-collectibles-hub-content {
     border-top: 1px solid #bac3cd;
     background: #e3e3de;
 }
+
+.volt-collectibles-phone,
+.volt-collectibles-hub-content,
+.volt-collectibles-reward-box-content {
+    color: var(--habbo-text);
+}
+
+.volt-collectibles-phone-header[data-themed='true'] {
+    color: var(--habbo-text);
+    background-color: var(--habbo-panel);
+    border-radius: var(--volt-card-radius);
+
+    > .volt-collectibles-abs,
+    > .volt-collectibles-bitmap,
+    .volt-collectibles-phone-tabs > .volt-collectibles-abs {
+        display: none;
+    }
+
+    .volt-collectibles-phone-scores .is-score {
+        color: inherit;
+    }
+
+    .volt-collectibles-phone-tabs {
+        padding: 0 3px;
+        gap: 4px;
+        align-items: center;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .volt-collectibles-tab {
+        flex: 1 0 auto;
+        text-overflow: clip;
+    }
+}
+
+.volt-collectibles-phone-row,
+.volt-collectibles-phone-claim {
+    background-color: var(--habbo-panel);
+    color: var(--habbo-text);
+    border-color: var(--habbo-tab);
+}
+
+.volt-collectibles-phone-row:active {
+    background-color: var(--habbo-tab);
+    color: var(--habbo-text);
+}

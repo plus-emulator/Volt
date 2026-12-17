@@ -875,3 +875,9 @@ textarea.volt-group-native__input::-webkit-scrollbar {
     text-align: left;
     outline: none;
 }
+
+.volt-group-welcome {
+    width: min(390px, calc(100vw - 16px));
+    max-height: calc(var(--volt-visual-height, 100dvh) - 24px);
+    font: 14px/1.45 Ubuntu, sans-serif;
+}

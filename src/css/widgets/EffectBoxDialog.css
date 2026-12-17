@@ -101,3 +101,26 @@
     left: 319px;
     top: 10px;
 }
+
+.volt-effect-dialog {
+    width: min(440px, calc(100vw - 16px));
+    color: var(--lg-text, var(--habbo-text));
+    font: 14px/1.45 Ubuntu, sans-serif;
+
+    button { min-height: 42px; }
+}
+
+.volt-effect-dialog-body {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 8px;
+    padding: 12px;
+    background: var(--lg-card, #0e3f52);
+    border-radius: var(--lg-radius-card, 4px);
+    color: var(--lg-text, #fff);
+    overflow: auto;
+
+    img { flex: none; width: 68px; image-rendering: pixelated; }
+    strong { font-size: 18px; }
+}

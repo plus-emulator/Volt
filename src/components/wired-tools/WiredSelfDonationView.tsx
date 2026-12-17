@@ -82,6 +82,7 @@ export const WiredSelfDonationView = ({ onClose }: WiredSelfDonationViewProps) =
 
     return (
         <VoltCardView
+            constrainToViewport
             className="volt-wired-touch-card volt-wired-self-donation min-w-[420px] max-w-[420px] max-h-[560px]"
             theme="primary-slim"
             uniqueKey="wired-self-donation"

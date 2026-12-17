@@ -159,6 +159,7 @@ export const WiredArrayInspectorView = (props: WiredArrayInspectorViewProps) => 
 
     return (
         <VoltCardView
+            constrainToViewport
             className="volt-wired-touch-card volt-wired-array-inspector min-w-[620px] max-w-[620px] max-h-[620px]"
             theme="primary-slim"
             uniqueKey="wired-array-inspector"

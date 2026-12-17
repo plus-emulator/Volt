@@ -194,6 +194,11 @@
     image-rendering: auto;
 }
 
+/* Text defaults from the shared Text component follow the window palette. */
+:where([data-volt-part='window']) :where(.text-black, [class~='text-[#000000]'], [class~='text-[#18181b]']):where(:not([class*='bg-white'], [class*='bg-white'] *)) {
+    color: var(--lg-text);
+}
+
 [data-volt-part='window'].volt-card-frame-3::before {
     display: none;
 }
@@ -664,6 +669,11 @@ html:not([data-volt-touch='on']) .volt-card-shell.habbopages.volt-card-frame-3 >
         text-shadow: none !important;
     }
 
+    :is(.habbo-btn-secondary, .habbo-btn-slice) {
+        background: var(--lg-card) border-box !important;
+        color: var(--lg-text) !important;
+    }
+
     :is(.habbo-btn-secondary, .habbo-btn-slice):hover {
         background: var(--lg-select-hover) border-box !important;
     }
@@ -915,6 +925,11 @@ input[type='radio']:active {
     }
 
     /* The caption is in the middle at every field height: its capitals are 7 px high and start 3 px below its top. */
+    html[data-volt-device='phone'] :is(.ros-basic, .volt-room-creator-air) .habbo-dropmenu .habbo-dropmenu-caption {
+        top: 50% !important;
+        transform: translateY(-50%);
+    }
+
     .habbo-dropmenu.habbo-dropmenu .habbo-dropmenu-caption {
         top: calc(50% - 6.5px) !important;
         top: round(calc(50% - 6.5px), 1px) !important;
@@ -3244,9 +3259,8 @@ html:not([data-volt-touch='on']) [data-volt-part='room-tools'] {
     scale: var(--lg-press-scale);
 }
 
-/* The caption box is wider than its text, so the text is moved into the middle of the pill. */
-.volt-room-creator-air__button--create > span {
-    translate: 3px 0;
+.volt-room-creator-air__button--create {
+    color: #1b202b;
 }
 
 .volt-room-creator-air__layouts {
@@ -5982,19 +5996,19 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
 
 /* The long ModTool label gets the room that the short HC label does not need. */
 @layer volt-theme-force {
-    .volt-room-settings-tabs:has(> .volt-card-tab-item:nth-child(5):last-child) > .volt-card-tab-item {
+    html:not([data-volt-touch='on']) .volt-room-settings-tabs:has(> .volt-card-tab-item:nth-child(5):last-child) > .volt-card-tab-item {
         width: 64px !important;
         min-width: 64px !important;
         max-width: 64px !important;
     }
 
-    .volt-room-settings-tabs:has(> .volt-card-tab-item:nth-child(5):last-child) > .volt-card-tab-item:nth-child(4) {
+    html:not([data-volt-touch='on']) .volt-room-settings-tabs:has(> .volt-card-tab-item:nth-child(5):last-child) > .volt-card-tab-item:nth-child(4) {
         width: 52px !important;
         min-width: 52px !important;
         max-width: 52px !important;
     }
 
-    .volt-room-settings-tabs:has(> .volt-card-tab-item:nth-child(5):last-child) > .volt-card-tab-item:nth-child(5) {
+    html:not([data-volt-touch='on']) .volt-room-settings-tabs:has(> .volt-card-tab-item:nth-child(5):last-child) > .volt-card-tab-item:nth-child(5) {
         width: 77px !important;
         min-width: 77px !important;
         max-width: 77px !important;
@@ -6160,20 +6174,20 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
 /* The labels of the Basic tab start where the labels of the other tabs start. The fields grow to the same 6 px gap on
    the right side of the card, and the delete link stays in the middle under them. */
 @layer volt-theme-force {
-    .volt-room-settings .ros-tab:has(.ros-textarea) > .ros-at:has(> :is(.ros-input-20, .ros-textarea, .habbo-dropmenu)) {
+    html:not([data-volt-device='phone']) .volt-room-settings .ros-tab:has(.ros-textarea) > .ros-at:has(> :is(.ros-input-20, .ros-textarea, .habbo-dropmenu)) {
         width: 314px !important;
     }
 
-    .volt-room-settings .ros-tab:has(.ros-textarea) > .ros-at:has(> .ros-input:not(.ros-input-20, .ros-textarea)) {
+    html:not([data-volt-device='phone']) .volt-room-settings .ros-tab:has(.ros-textarea) > .ros-at:has(> .ros-input:not(.ros-input-20, .ros-textarea)) {
         width: 152px !important;
     }
 
-    .volt-room-settings .ros-tab:has(.ros-textarea) > .ros-at:has(> .ros-input:not(.ros-input-20, .ros-textarea)) + .ros-at:has(> .ros-input) {
+    html:not([data-volt-device='phone']) .volt-room-settings .ros-tab:has(.ros-textarea) > .ros-at:has(> .ros-input:not(.ros-input-20, .ros-textarea)) + .ros-at:has(> .ros-input) {
         left: 156px !important;
     }
 }
 
-.volt-room-settings .ros-tab:has(.ros-textarea) > .ros-at:has(> .ros-remove-link) {
+html:not([data-volt-device='phone']) .volt-room-settings .ros-tab:has(.ros-textarea) > .ros-at:has(> .ros-remove-link) {
     translate: 7px 0;
 }
 
@@ -6258,6 +6272,150 @@ html:not([data-volt-touch='on']) .volt-inventory-window .volt-inventory-filter-s
 .volt-floorplan-window .fp-bc-btn.is-save {
     outline: 1px solid var(--lg-accent-edge);
     outline-offset: -1px;
+}
+
+.volt-floorplan-window {
+    --fp-text: var(--lg-text);
+}
+
+.fp-bc,
+.fp-group-label,
+.fp-bc-direction-label,
+.fp-bc-drop,
+.fp-bc-drop span,
+.fp-bc-drop-item,
+.fp-touch-label,
+.fp-bc-btn {
+    color: var(--lg-text);
+}
+
+.fp-touch-area,
+.fp-bc-wall-number {
+    color: var(--lg-text-muted);
+}
+
+.fp-bc.is-touch,
+.fp-touch-footer {
+    background: transparent;
+}
+
+.fp-touch-stage {
+    border-radius: var(--lg-radius-card);
+}
+
+.fp-touch-card {
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.fp-touch-card::before {
+    display: none;
+}
+
+.fp-touch-footer {
+    border-color: var(--lg-hairline);
+}
+
+.fp-touch-height-badge,
+.fp-touch-wall-value {
+    border: 1px solid var(--lg-hairline-strong);
+    border-radius: var(--lg-radius-sm);
+    color: var(--lg-text);
+    text-shadow: none;
+    background-color: var(--lg-card-soft);
+}
+
+/* Leave a swatch of the selected tile colour beside the number. */
+.fp-touch-height-badge {
+    min-width: 42px;
+    padding-left: 16px;
+    background-image: linear-gradient(to right, transparent 10px, var(--lg-card-soft) 10px);
+}
+
+.fp-touch-check-box {
+    border: 1px solid var(--lg-control-edge);
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card-soft);
+}
+
+.fp-touch-check-row.is-on .fp-touch-check-box {
+    display: grid;
+    place-items: center;
+    background: var(--lg-accent);
+}
+
+.fp-touch-check-row.is-on .fp-touch-check-box::after {
+    content: '';
+    width: 8px;
+    height: 15px;
+    border: solid #17191e;
+    border-width: 0 3px 3px 0;
+    transform: translateY(-2px) rotate(45deg);
+}
+
+.fp-touch-btn,
+.fp-touch-pill,
+.fp-touch-chip,
+.fp-body :is(.fp-btn, .fp-pill, .fp-round-btn),
+.volt-floorplan-window .fp-tool.is-extra,
+.fp-body .fp-tool {
+    border: 1px solid var(--lg-hairline-strong);
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card-soft);
+    color: var(--lg-text);
+    font-family: var(--lg-font);
+    box-shadow: none;
+    transition: var(--lg-press-motion);
+}
+
+.fp-touch-chip {
+    background: var(--lg-glass-solid);
+}
+
+.fp-body .fp-tool,
+.volt-floorplan-window .fp-tool.is-extra {
+    border-radius: var(--lg-radius-sm);
+}
+
+.fp-touch-chip.is-active,
+.fp-touch-pill.is-on,
+.fp-body :is(.fp-pill, .fp-round-btn).is-on,
+.volt-floorplan-window .fp-tool.is-extra.is-active,
+.fp-body .fp-tool.is-active {
+    background: var(--lg-select-soft);
+    box-shadow: inset 0 0 0 2px var(--lg-select);
+}
+
+.fp-touch-btn.is-danger,
+.fp-body .fp-btn.is-red {
+    border-color: var(--lg-danger);
+}
+
+.fp-touch-btn.is-primary:enabled,
+.fp-body .fp-btn.is-blue {
+    background: var(--lg-accent);
+    color: #17191e;
+    border-color: var(--lg-accent-edge);
+}
+
+.fp-touch-btn:disabled,
+.volt-floorplan-window .fp-tool.is-disabled {
+    color: var(--lg-text-muted);
+    background: var(--lg-card-sunken);
+}
+
+.volt-floorplan-window .fp-bc-dir-btn {
+    border: 0;
+}
+
+.fp-touch-btn:enabled:active,
+.fp-touch-chip:active,
+.fp-touch-pill:active,
+.fp-body :is(.fp-btn, .fp-pill, .fp-round-btn):active {
+    translate: var(--lg-press-shift);
+    scale: var(--lg-press-scale);
 }
 
 .fp-bc-banner {
@@ -6898,6 +7056,53 @@ html:not([data-volt-touch='on']) div:has(> :is(.volt-infostand, .volt-furni-info
 /* ------------------------------------------------------------------ */
 /* Quests                                                              */
 /* ------------------------------------------------------------------ */
+
+html[data-volt-touch='on'] {
+    .air-quest-touch-campaign {
+        border: 1px solid var(--lg-hairline-strong);
+        border-radius: var(--lg-radius-card);
+        background: var(--lg-card-soft);
+    }
+
+    .air-quest-touch-entry[data-accepted='true'] .air-quest-touch-campaign {
+        background: var(--lg-select-soft);
+        border-color: var(--lg-select-edge);
+    }
+
+    :is(.air-quest-touch-campaign-name, .air-quest-touch-block-header, .air-quest-touch-reward, .air-quest-touch-accept) {
+        color: var(--lg-text);
+    }
+
+    .air-quest-touch-counter {
+        color: var(--lg-text);
+        background: var(--lg-card-sunken);
+    }
+
+    .air-quest-touch-counter[data-style='blue'] {
+        background: var(--lg-select-soft);
+    }
+
+    .air-quest-touch-counter[data-style='green'] {
+        background: color-mix(in srgb, var(--lg-on) 20%, var(--lg-card));
+    }
+
+    .air-quest-touch-block-header {
+        --air-round-fill: var(--lg-card-sunken);
+    }
+
+    .air-quest-touch-block[data-accepted='true'] {
+        --air-round-fill: var(--lg-select-soft);
+        background: var(--lg-select-edge);
+    }
+
+    :is(.air-quest-touch-desc, .air-quest-touch-cancel, .air-qc-touch-link) {
+        color: var(--lg-text-soft);
+    }
+
+    .air-qc-touch-reward strong {
+        color: var(--lg-focus);
+    }
+}
 
 @layer volt-theme-force {
     /* A light band: the quest name on it is dark text. */
@@ -9750,6 +9955,89 @@ html:not([data-volt-touch='on']) .volt-wired--official .volt-wired__shell-close 
 /* Daily tasks: white cards with light title bands, like the quests     */
 /* ------------------------------------------------------------------ */
 
+@layer volt-theme-force {
+    .air-dt-touch-task {
+        --air-dt-card: var(--lg-card) !important;
+        --air-dt-bar: var(--lg-card-sunken) !important;
+        --air-dt-reward-bar: var(--lg-card-sunken) !important;
+    }
+}
+
+html[data-volt-touch='on'] {
+    :is(.air-dt-touch-content, .air-quests-touch-content, .air-quest-details-touch-content, .air-qc-touch-content, .air-dt-touch-hc, .air-quests-touch-hc) {
+        background: transparent;
+        border-color: var(--lg-hairline);
+    }
+
+    :is(.air-dt-touch-title, .air-dt-touch-hint-btn, .air-dt-touch-desc, .air-dt-touch-reward-label, .air-dt-touch-hc-btn, .air-dt-touch-unclaimed-btn) {
+        color: var(--lg-text);
+    }
+
+    :is(.air-dt-touch-hc-text, .air-quests-touch-hc-text) {
+        color: var(--lg-text-soft);
+    }
+
+    .air-dt-touch-footer {
+        border-color: var(--lg-hairline);
+    }
+
+    .air-dt-touch-complete {
+        color: var(--lg-focus);
+    }
+
+    :is(.air-dt-touch-hint-box, .air-quest-touch-hint, .air-qc-touch-banner) {
+        background: var(--lg-select-soft);
+        color: var(--lg-text);
+        border-radius: var(--lg-radius-sm);
+    }
+
+    .air-dt-touch-progress {
+        border: 1px solid var(--lg-hairline-strong);
+        border-radius: var(--lg-radius-full);
+        background: var(--lg-card-sunken);
+    }
+
+    .air-dt-touch-progress-text {
+        color: var(--lg-text);
+        text-shadow: none;
+    }
+
+    .air-dt-touch-progress-fill {
+        background: color-mix(in srgb, var(--lg-select) 35%, var(--lg-card));
+    }
+
+    :is(.air-quest-touch-accept, .air-dt-touch-hc-btn, .air-dt-touch-unclaimed-btn, .air-dt-touch-claim, .air-qc-touch-primary) {
+        border-radius: var(--lg-radius-full);
+        transition: var(--lg-press-motion);
+    }
+
+    :is(.air-quest-touch-accept, .air-dt-touch-hc-btn, .air-dt-touch-unclaimed-btn, .air-dt-touch-claim, .air-qc-touch-primary)::before {
+        border: 0;
+        border-image-source: none;
+        border-radius: inherit;
+        background: var(--lg-card-soft);
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    }
+
+    :is(.air-dt-touch-claim, .air-qc-touch-primary) {
+        color: #1b202b;
+    }
+
+    :is(.air-dt-touch-claim, .air-qc-touch-primary)::before {
+        background: var(--lg-accent);
+        box-shadow: inset 0 0 0 1px var(--lg-accent-edge);
+    }
+
+    :is(.air-dt-touch-claim, .air-qc-touch-primary):enabled:active::before {
+        background: var(--lg-accent-pressed);
+    }
+
+    :is(.air-quest-touch-accept, .air-dt-touch-hc-btn, .air-dt-touch-unclaimed-btn, .air-dt-touch-claim, .air-qc-touch-primary):enabled:active {
+        scale: var(--lg-press-scale);
+        translate: var(--lg-press-shift);
+    }
+}
+
 /* The task colours come from the task; the theme draws every task in its own card colours. */
 @layer volt-theme-force {
     .air-dt-task {
@@ -9920,37 +10208,47 @@ html:not([data-volt-touch='on']) .volt-wired--official .volt-wired__shell-close 
 /* Trax machine                                                        */
 /* ------------------------------------------------------------------ */
 
-/* Without a song the composer is an empty white card. */
 @layer volt-theme-force {
-    .volt-card-shell [style*='rgb(85, 101, 111)']:has(> .flex-1:only-child) {
+    .volt-trax :is(.trax-cartridge, .trax-song) {
         background: var(--lg-card) !important;
-        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
-    }
-
-    .volt-card-shell [style*='rgb(85, 101, 111)'] > .flex-1:only-child [style*='color: rgba(255, 255, 255, 0.6)'] {
-        color: var(--lg-text-muted) !important;
-    }
-
-    /* With a song the composer is the dark Trax device. It stays whole: its edges and its name field keep the standard look. */
-    .volt-card-shell [style*='rgb(85, 101, 111)'] .border {
-        border-color: #b6bec5 !important;
-    }
-
-    .volt-card-shell [style*='rgb(85, 101, 111)'] input {
-        border-radius: calc(6px * var(--lg-round)) !important;
-        background-color: rgba(0, 0, 0, 0.04) !important;
+        border-color: var(--lg-hairline-strong) !important;
         box-shadow: none !important;
-        color: #ffffff !important;
+        border-radius: var(--lg-radius-card) !important;
     }
 
-    .volt-card-shell [style*='rgb(85, 101, 111)'] input:not(:focus) {
-        border-color: #b6bec5 !important;
+    .volt-trax :is(.trax-cartridge, .trax-song) span {
+        color: var(--lg-text) !important;
     }
-}
 
-/* The numbers on the coloured sample buttons and blocks are near black in the standard look; black reads best on those colours. */
-.volt-card-shell [style*='rgb(85, 101, 111)'] .text-white {
-    color: #000000;
+    .volt-trax :is(.trax-cartridge, .trax-song):hover {
+        background: var(--lg-select-hover) !important;
+    }
+
+    .volt-trax :is(.trax-cartridge, .trax-song)[aria-pressed='true'] {
+        border-color: var(--lg-accent) !important;
+        background: var(--lg-select-soft) !important;
+    }
+
+    .volt-trax .trax-console {
+        background: var(--lg-card-sunken) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline) !important;
+    }
+
+    .volt-trax .trax-console > .flex > :is(span, div:not(:has(input))):not(button) {
+        color: var(--lg-text) !important;
+    }
+
+    .volt-trax .trax-console input {
+        color: var(--lg-text) !important;
+        background: var(--lg-card) !important;
+        text-shadow: none !important;
+        box-shadow: none !important;
+    }
+
+    .volt-trax .trax-console .text-white {
+        color: #080808 !important;
+        text-shadow: none !important;
+    }
 }
 
 /* ------------------------------------------------------------------ */
@@ -10372,7 +10670,6 @@ html:not([data-volt-touch='on']) .volt-wired--official .volt-wired__shell-close 
     min-width: 0;
 }
 
-/* Cancel and Save are both green in the standard look; Save stays the main action. */
 .volt-context-menu.bot-chat .air-skin-button:not(:last-child)::before {
     border-color: var(--lg-hairline-strong);
     background: var(--lg-card);
@@ -12284,5 +12581,344 @@ html[data-volt-device='phone'] .volt-catalog-window .volt-catalog-preview-contro
         input[type='radio']:active {
             transform: none !important;
         }
+    }
+}
+
+html[data-volt-touch='on'] .volt-reward-track .volt-rt-touch {
+    --rt-light: var(--lg-card);
+    --rt-light-shade-20: var(--lg-hairline);
+    --rt-medium: var(--lg-card-sunken);
+    color: var(--lg-text);
+    font-family: Ubuntu, sans-serif;
+
+    :is(.volt-rt-touch-header, .volt-rt-touch-strip-panel, .volt-rt-touch-tip, .volt-rt-touch-tasks-pane,
+        .volt-rt-touch-detail-pane, .volt-rt-touch-task, .volt-rt-touch-task-reward, .volt-rt-touch-level,
+        .volt-rt-touch-points-pill, .volt-rt-touch-hint, .volt-rt-touch-prize-plate)::before {
+        border: 0;
+        border-image: none;
+        background: var(--lg-card);
+        border-radius: var(--lg-radius-card);
+        box-shadow: inset 0 0 0 1px var(--lg-hairline);
+    }
+
+    :is(.volt-rt-touch-tab, .volt-rt-touch-filter, .volt-rt-touch-action-btn, .volt-rt-touch-back-btn, .volt-rt-touch-admin-btn)::before {
+        border: 0;
+        border-image: none;
+        border-radius: var(--lg-radius-sm);
+        background: var(--lg-card);
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    }
+
+    :is(.volt-rt-touch-task[data-selected='true'], .volt-rt-touch-level[data-active='true'],
+        .volt-rt-touch-tab[data-active='true'], .volt-rt-touch-filter[data-active='true'])::before {
+        background: var(--lg-select-soft);
+        box-shadow: inset 0 0 0 2px var(--lg-select);
+    }
+
+    :is(.volt-rt-touch-tier-head, .volt-rt-touch-milestone-slot)[data-tier='free'] {
+        background: var(--lg-card-soft);
+    }
+
+    :is(.volt-rt-touch-tier-head, .volt-rt-touch-milestone-slot)[data-tier='premium'] {
+        background: color-mix(in srgb, var(--lg-card) 84%, #ba74e0);
+    }
+
+    .volt-rt-touch-strip-sky {
+        display: none;
+    }
+
+    .volt-rt-touch-action-btn.is-claim::before {
+        background: var(--lg-accent);
+    }
+}
+@layer volt-theme-force {
+    .volt-rt-touch :is(button, .volt-rt-touch-title, .volt-rt-touch-levels-head, .volt-rt-touch-hint-label) {
+        color: var(--lg-text) !important;
+    }
+
+    .volt-rt-touch :is(.volt-rt-touch-desc, .volt-rt-touch-collected-pill, .volt-rt-touch-tasks-sub, .volt-rt-touch-detail-desc, .volt-rt-touch-level-count) {
+        color: var(--lg-text-muted) !important;
+    }
+
+    .volt-rt-touch .volt-rt-touch-action-btn.is-claim {
+        color: #1b202b !important;
+    }
+}
+
+html[data-volt-touch='on'] .volt-reward-track .volt-rt-touch {
+    .volt-rt-touch-milestone { flex-grow: 1; }
+    .volt-rt-touch-milestone-axis { background: var(--lg-card); }
+    .volt-rt-touch-task-desc { white-space: normal; }
+
+    :is(.volt-rt-touch-main-bar, .volt-rt-touch-mini-bar, .volt-rt-touch-axis-bar)::before {
+        border: 0;
+        border-image: none;
+        background: var(--lg-card-sunken);
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+        border-radius: var(--lg-radius-full);
+    }
+
+    .volt-rt-touch-main-bar-fill, .volt-rt-touch-mini-bar-fill::before, .volt-rt-touch-axis-fill {
+        border: 0;
+        border-image: none;
+        background: var(--lg-select);
+        border-radius: var(--lg-radius-full);
+    }
+
+    .volt-rt-touch-mini-bar-fill[data-complete='true']::before {
+        background: var(--lg-on);
+    }
+}
+
+.volt-collectibles-loading {
+    display: grid;
+    place-items: center;
+
+    > * { display: none; }
+
+    &::before {
+        content: '';
+        width: 32px;
+        height: 32px;
+        border: 3px solid var(--lg-hairline-strong);
+        border-top-color: var(--lg-focus);
+        border-radius: 50%;
+        animation: volt-collectibles-rotate 0.85s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &::before { animation: none; }
+    }
+}
+
+.volt-collectibles-phone-loading {
+    margin: auto;
+}
+
+.habbopages .volt-classic-scroll-area-viewport {
+    background: var(--lg-card);
+}
+
+.habbopages .habbopages__article {
+    color: var(--lg-text);
+    :is(h1, h2, h3, a) { color: var(--lg-focus); }
+}
+
+html[data-volt-touch='on'] .volt-extended-profile-window {
+    .volt-extended-profile-tabs {
+        border: 0;
+        gap: 6px;
+        padding-inline: 10px;
+    }
+
+    :is(.volt-extended-profile__left, .volt-extended-profile__right, .volt-extended-profile-groups__details,
+        .volt-extended-profile__summary-bar) {
+        border: 1px solid var(--lg-hairline);
+        background: var(--lg-card);
+        border-radius: var(--lg-radius-card);
+        color: var(--lg-text);
+    }
+
+    :is(.volt-extended-profile-tabs button, .volt-extended-profile__link, .volt-profile-group-favourite,
+        .volt-extended-profile-groups__browse, .volt-extended-profile-groups__select, .volt-profile-group-info button:not(.volt-profile-group-info__button)) {
+        border: 1px solid var(--lg-hairline-strong);
+        background: var(--lg-card-soft);
+        color: var(--lg-text);
+        border-radius: var(--lg-radius-sm);
+    }
+
+    :is(.volt-extended-profile-tabs button, .volt-extended-profile-groups__select, .volt-extended-profile__badge-slot)[aria-pressed='true'] {
+        border-image: none;
+        border-color: var(--lg-select);
+        background: var(--lg-select-soft);
+    }
+
+    .volt-extended-profile__summary-button { border-color: var(--lg-hairline); }
+}
+
+.volt-room-link .volt-navigator-air__link-field > button {
+    flex: 0 0 48px;
+    min-width: 48px;
+}
+
+.volt-extended-profile-window .volt-extended-profile__friend-button {
+    color: var(--lg-text);
+}
+
+.volt-extended-profile-window .volt-extended-profile__relationship-subcopy {
+    color: var(--lg-text-muted);
+}
+
+.volt-poll-offer-body,
+.volt-poll-offer-header,
+.volt-poll-question-header {
+    background: var(--lg-card);
+    border-color: var(--lg-hairline);
+    color: var(--lg-text);
+}
+
+.volt-poll-offer-content,
+.volt-poll-question-content {
+    color: var(--lg-text);
+}
+
+.friends-native-dialog:is(.volt-friends-room-invite, .volt-friends-remove-confirmation) {
+    background: var(--lg-glass-solid);
+    border: 1px solid var(--lg-hairline);
+    border-radius: var(--lg-radius-card);
+    color: var(--lg-text);
+
+    :is(.friends-dialog-frame, .friends-dialog-button-skin, .friends-dialog-border, .friends-dialog-close-skin) {
+        display: none;
+    }
+
+    :is(.friends-dialog-titlebar, .friends-dialog-title, .volt-friends-remove-confirmation-text, .volt-friends-room-invite-summary, .volt-friends-room-invite-note) {
+        background: transparent;
+        color: var(--lg-text);
+    }
+
+    .friends-dialog-close {
+        background: var(--lg-danger);
+        border-radius: var(--lg-radius-full);
+    }
+
+    .friends-dialog-close::before {
+        content: '×';
+        display: block;
+        color: white;
+        font: bold 14px/15px Ubuntu, sans-serif;
+    }
+
+    :is(.friends-dialog-button, .volt-friends-room-invite-textarea) {
+        background: var(--lg-card);
+        border-radius: var(--lg-radius-sm);
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+        color: var(--lg-text);
+    }
+
+    .friends-dialog-button.is-thick {
+        color: #1b202b;
+        background: var(--lg-accent);
+    }
+}
+
+html[data-volt-touch='on'] {
+    .volt-wired-menu {
+        :is(.volt-wired-menu__body, .volt-wired-menu__tabs) {
+            background: transparent;
+            color: var(--lg-text);
+        }
+
+        .volt-wired-menu__tabs {
+            gap: 5px;
+            translate: none;
+            align-items: center;
+        }
+
+        .volt-wired-menu__tabs::after { display: none; }
+
+        .volt-wired-menu__tabs .volt-wired-menu__tab {
+            height: 36px;
+            min-height: 36px;
+            border: 0;
+            color: var(--lg-text);
+            background: var(--lg-tab);
+        }
+
+        .volt-wired-menu__tabs .volt-wired-menu__tab.is-active {
+            background: var(--lg-select-soft);
+        }
+    }
+
+    :is(.volt-wt-tab-root, .volt-wt-window-client, .volt-wt-error-info, .volt-wt-title, .volt-wt-text,
+        .volt-wt-field__label, .volt-wt-checkbox__label, .volt-wt-info-box, .volt-wt-paging__of) {
+        color: var(--lg-text);
+    }
+
+    :is(.volt-wt-panel, .volt-wt-table, .volt-wt-btn, .volt-wt-page-btn, .volt-wt-select, .volt-wt-page-input,
+        .volt-wt-input, .volt-wt-cell-input, .volt-wt-holder-preview, .volt-wt-holder-info) {
+        background: var(--lg-card);
+        color: var(--lg-text);
+        border: 1px solid var(--lg-hairline-strong);
+        border-radius: var(--lg-radius-sm);
+    }
+
+    :is(.volt-wt-table__scroll, .volt-wt-table__row) { background: var(--lg-card); }
+    :is(.volt-wt-btn, .volt-wt-page-btn):is(:disabled, :active, .is-selected) { border-image: none; }
+    :is(.volt-wt-btn, .volt-wt-page-btn):disabled { color: var(--lg-text-muted); }
+
+    .volt-wt-btn.is-danger {
+        border-image: none;
+        color: white;
+        background: var(--lg-danger);
+    }
+
+    :is(.volt-wt-table__row, .volt-wt-btn:not(.is-danger), .volt-wt-page-btn):is(.is-selected, :active:enabled) {
+        background: var(--lg-select-soft);
+    }
+
+    :is(.volt-wt-sticky-bar, .volt-wt-monitor-art, .volt-wt-paging, .volt-wt-paging__count, .volt-wt-table__th,
+        .volt-wt-master-bar, .volt-wt-info-strip, .volt-wt-meta-bar, .volt-wt-give-panel, .volt-wt-preview-box,
+        .volt-wt-window-client, .volt-wt-table__row:nth-child(even):not(.is-selected)) {
+        background: var(--lg-card-soft);
+        border-color: var(--lg-hairline);
+        color: var(--lg-text);
+    }
+
+    :is(.volt-wt-table__empty, .volt-wt-preview-hint, .volt-wt-picker-chevron) { color: var(--lg-text-muted); }
+    .volt-wt-table__link { color: var(--lg-focus); }
+    .volt-wt-stat-value[data-normal='true'] { color: var(--lg-focus) !important; }
+}
+
+.volt-mysterytrophy-dialog :is(.mysterytrophy-dialog-top, .mysterytrophy-dialog-bottom),
+.volt-chest-upgrade-air .volt-chest-upgrade-air__image {
+    background-color: var(--lg-card);
+    border-color: var(--lg-hairline);
+    border-radius: var(--lg-radius-card);
+    color: var(--lg-text);
+}
+
+@layer volt-theme-force {
+    .volt-mysterytrophy-dialog .mysterytrophy-text-big {
+        color: var(--lg-text) !important;
+    }
+}
+
+@layer volt-theme-force {
+    .volt-wired-touch-card :is(.volt-wired-array-inspector__banner, .volt-variables-explorer-main__banner, .volt-variables-explorer-connect__content > form, .volt-wired-paged-table__scroll, .volt-wired-self-donation__results) {
+        background: var(--lg-card) !important;
+        border-color: var(--lg-hairline-strong) !important;
+        color: var(--lg-text) !important;
+    }
+
+    .volt-wired-touch-card :is(.volt-wired-array-inspector__banner, .volt-variables-explorer-main__banner, .volt-variables-explorer-connect__content) :is(span, label, b, [class~='text-[#000000]'], [class~='text-[#555]']),
+    .volt-wired-touch-card .volt-wired-paged-table__summary {
+        color: var(--lg-text) !important;
+    }
+
+    .volt-wired-touch-card :is(.volt-wired-paged-table, .volt-wired-self-donation__results) {
+        thead, th {
+            background: var(--lg-card-sunken) !important;
+            color: var(--lg-text) !important;
+        }
+
+        tbody tr {
+            background: var(--lg-card) !important;
+            color: var(--lg-text) !important;
+        }
+
+        tbody tr:nth-child(even) {
+            background: var(--lg-card-soft) !important;
+        }
+
+        tbody tr:is(:hover, [class~='bg-[#dbeaf4]']) {
+            background: var(--lg-select-soft) !important;
+        }
+    }
+
+    .volt-wired-touch-card :is([role='alert'], .volt-variables-explorer-bulk-delete__content > div:first-child) {
+        background: color-mix(in srgb, var(--lg-danger) 12%, var(--lg-card)) !important;
+        border-color: color-mix(in srgb, var(--lg-danger) 65%, var(--lg-card)) !important;
+        color: var(--lg-text) !important;
     }
 }

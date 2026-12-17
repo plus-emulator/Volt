@@ -208,7 +208,7 @@ export const HcCenterView: FC<{}> = (props) => {
                 )}
                 {GetConfigurationValue('hc.center')['benefits.info'] && (
                     <Column
-                        className="rounded p-3 bg-no-repeat bg-right-top border border-card-grid-item-border"
+                        className="rounded p-3 bg-no-repeat bg-right-bottom bg-size-[38%_auto] pr-[38%] border border-card-grid-item-border"
                         gap={1}
                         style={{ backgroundImage: `url(${benefitsBg})` }}
                     >

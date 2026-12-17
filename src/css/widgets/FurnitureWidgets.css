@@ -946,38 +946,85 @@
     min-height: 0;
     max-height: calc(100vh - 16px);
 
+    &.is-empty {
+        height: min(320px, calc(100dvh - 16px));
+    }
+
     .playlist-editor-layout {
         min-height: 0;
     }
 
     .playlist-editor-pane {
         flex: 1 1 0;
+        overflow-y: auto;
+        overflow-wrap: anywhere;
     }
 
-    img.my-music {
-        position: absolute;
-        top: -4px;
-        left: -4px;
-        z-index: 0;
+    .playlist-editor-pane > :is(.bg-success, .bg-primary) {
+        position: relative;
+        align-items: center;
+        flex-shrink: 0;
+        min-height: 58px;
+        padding-inline: 56px 10px;
+        text-align: center;
     }
 
+    img.my-music,
     img.playlist-img {
         position: absolute;
-        top: -4px;
         left: 0;
-        z-index: 0;
+        top: 0;
+        height: 100%;
+        max-width: 62px;
+        object-fit: contain;
+        object-position: top left;
+        pointer-events: none;
     }
 
-    img.get-more,
-    img.add-songs {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        z-index: 0;
+    .playlist-items {
+        flex: 1 0 0;
+        overflow-y: auto;
+        margin-block: 6px;
+    }
+
+    .playlist-items:has(.layout-grid-item, .disk-2) {
+        min-height: 116px;
+    }
+
+    .playlist-items:not(:has(.layout-grid-item, .disk-2)) {
+        flex: none;
+        margin: 0;
+
+        & + .playlist-bottom {
+            margin-block: auto;
+        }
     }
 
     .playlist-bottom {
-        z-index: 3;
+        flex-shrink: 0;
+        line-height: 1.4;
+        text-align: center;
+        padding: 8px;
+        text-wrap: pretty;
+
+        h5 {
+            margin-bottom: 4px;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 32px;
+            max-width: 100%;
+            margin-top: 8px;
+            white-space: normal;
+        }
+    }
+
+    .disk-2 {
+        flex-shrink: 0;
     }
 
     .move-disk {
@@ -1053,15 +1100,18 @@
     }
 }
 
-@media (max-width: 640px), (max-height: 520px) {
-    .volt-playlist-editor-widget {
-        .playlist-editor-layout {
-            flex-direction: column;
-        }
+@media (max-width: 640px) {
+    .volt-playlist-editor-widget.is-empty {
+        height: min(536px, calc(100dvh - 16px));
+    }
+
+    .volt-playlist-editor-widget .playlist-editor-layout {
+        flex-direction: column;
+        overflow-y: auto;
 
         .playlist-editor-pane {
             width: 100%;
-            min-height: 0;
+            min-height: 230px;
         }
     }
 }

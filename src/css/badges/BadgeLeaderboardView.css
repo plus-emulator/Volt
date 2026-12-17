@@ -317,3 +317,87 @@
 .volt-badge-leaderboard__button-label {
     mix-blend-mode: multiply;
 }
+
+.badge-ranking {
+    width: min(420px, 96vw);
+    height: min(690px, 94dvh);
+}
+
+.badge-ranking-body,
+.badge-ranking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+
+.badge-ranking-body {
+    flex: 1;
+    padding: 8px;
+    font-size: 14px;
+
+    > select,
+    .badge-ranking-pages button {
+        flex: 1;
+        min-width: 0;
+        min-height: 36px;
+        font: inherit;
+    }
+
+    > select {
+        flex: none;
+        color: var(--habbo-text);
+        background-color: var(--habbo-panel);
+    }
+}
+
+.badge-ranking-list {
+    flex: 1 0 52px;
+}
+
+.badge-ranking-row,
+.badge-ranking-info,
+.badge-ranking-pages {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.badge-ranking-row,
+.badge-ranking-info {
+    flex: none;
+    padding: 6px 12px;
+    background: var(--habbo-panel);
+    border-radius: var(--volt-card-radius);
+    overflow-wrap: anywhere;
+}
+
+.badge-ranking-row {
+    cursor: pointer;
+    text-align: left;
+    min-height: 48px;
+    color: inherit;
+
+    > strong:last-of-type {
+        margin-left: auto;
+    }
+
+    &[aria-current],
+    &:active {
+        background: color-mix(in srgb, var(--habbo-select) 20%, var(--habbo-panel));
+    }
+}
+
+.badge-ranking-face {
+    position: relative;
+    flex: 0 0 44px;
+    height: 36px;
+    overflow: hidden;
+
+    .volt-badge-leaderboard__face {
+        top: -8px;
+        left: -3px;
+    }
+}

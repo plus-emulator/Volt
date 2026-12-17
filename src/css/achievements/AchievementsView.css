@@ -22,9 +22,6 @@
     height: auto;
 }
 
-.volt-achievements-air .air-achievements-native-title { position: absolute !important; top: 3px; left: 50%; margin-left: -1px; transform: translateX(-50%); }
-.volt-card-shell.volt-achievements-air.volt-card-frame-3 > .volt-card-header-shell .volt-card-close-button { top: 2px !important; right: 3px !important; }
-
 .volt-achievements-air,
 .volt-achievements-air * {
     box-sizing: border-box;

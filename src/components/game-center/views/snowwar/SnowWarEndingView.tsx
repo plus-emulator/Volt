@@ -1,4 +1,5 @@
 import { FC, ReactNode, useEffect, useState } from 'react';
+import { useThemeLookActive } from '../../../../plugins/useThemeLookActive';
 import { LocalizeText } from '../../../../api';
 import { SnowWarAvatarImage, getSnowWarUniformFigure } from './SnowWarAvatarImage';
 import { SnowWarAnimation, SnowWarBitmap, SnowWarBox, SnowWarImage, snowWarBitmapSize, snowWarBitmapUrl } from './SnowWarBitmap';
@@ -65,12 +66,13 @@ interface EndingFrameProps
 const SnowWarEndingFrame: FC<EndingFrameProps> = ({ header, headerColour, headerSize = 28, team1Score, team2Score, rows, lobbyRows = false, onLeave, children }) =>
 {
     const { x, y } = useEndingPosition();
+    const themed = useThemeLookActive();
     const columns: Record<number, SnowWarPlayerRow[]> = { 1: [], 2: [] };
 
     rows.forEach(row => columns[row.teamId]?.push(row));
 
     return (
-        <div className="snowwar-ending-layer">
+        <div className={themed ? 'snowwar-ending-layer snowwar-ending-themed' : 'snowwar-ending-layer'}>
             <SnowWarBackgroundView />
             <SnowWarBox className="snowwar-ending" name="snowwar_ending" x={x} y={y} width={882} height={510}>
                 <SnowWarBitmap bitmap="snowstorm_logo" name="snowwar_logo" x={287} y={0} width={308} height={83} />
@@ -92,10 +94,10 @@ const SnowWarEndingFrame: FC<EndingFrameProps> = ({ header, headerColour, header
                     <SnowWarStrokeText align="center" name="endingInformation" size={headerSize} strokeColor={headerColour} text={header} x={0} y={0} width={450} height={35} />
                 </SnowWarBox>
                 {/* leave_link_region resizes to its children and keeps its centre (on_resize_align_center). */}
-                <div className="snowwar-leave-link" data-air-name="leave_link_region" style={{ left: 378 + (127 / 2), top: 405 }} onClick={onLeave}>
+                <button type="button" className="snowwar-leave-link" data-air-name="leave_link_region" style={{ left: 378 + (127 / 2), top: 405 }} onClick={onLeave}>
                     <span className="snowwar-leave-link__icon" />
                     <span className="snowwar-leave-link__text">{LocalizeText('snowwar.leave_game')}</span>
-                </div>
+                </button>
             </SnowWarBox>
         </div>
     );

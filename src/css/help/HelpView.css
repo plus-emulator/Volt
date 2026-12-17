@@ -398,3 +398,152 @@
 .volt-help-alert.volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-title { top: 3px !important; line-height: 0 !important; letter-spacing: 0 !important; text-align: left; }
 
 .volt-help-alert.volt-native-confirm.volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-title { top: 3px !important; }
+
+html[data-volt-touch='on'] .volt-help-modal {
+    display: grid;
+    place-items: center;
+    height: var(--volt-visual-height, 100dvh);
+    padding: calc(var(--volt-safe-top) + 8px) calc(var(--volt-safe-right) + 8px) calc(var(--volt-safe-bottom) + 8px) calc(var(--volt-safe-left) + 8px);
+
+    .volt-help.volt-card-shell {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: auto;
+        min-width: 0;
+        min-height: 0;
+        max-height: 100%;
+        color: var(--habbo-text);
+        font-size: 15px;
+        line-height: 1.4;
+    }
+
+    .volt-help .volt-card-title {
+        text-align: center;
+    }
+
+    .volt-help-content {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-content: start;
+        gap: 10px;
+        width: auto;
+        height: auto;
+        max-height: calc(var(--volt-visual-height, 100dvh) - var(--volt-safe-top) - var(--volt-safe-bottom) - 80px);
+        padding: 14px;
+        overflow: auto;
+        overscroll-behavior: contain;
+        overflow-wrap: anywhere;
+    }
+
+    .volt-help-content > *,
+    .help-index > :where(:not(img)),
+    :is(.help-report-panel, .help-users-panel, .help-topics-panel) > * {
+        position: relative;
+        inset: auto;
+        width: auto;
+        height: auto;
+        grid-column: 1 / -1;
+        min-width: 0;
+    }
+
+    .help-index {
+        display: grid;
+        grid-template-columns: 20px 96px minmax(0, 1fr);
+        align-items: center;
+        gap: 8px 6px;
+    }
+
+    .help-index .help-index-duck {
+        grid-column: 1 / 3;
+    }
+
+    .help-index .help-index-description {
+        grid-column: 3;
+    }
+
+    .help-index-icon {
+        position: static;
+        grid-column: 1;
+    }
+
+    .help-index .help-index-link {
+        grid-column: 2 / -1;
+        color: inherit;
+    }
+
+    .help-back,
+    .help-continue,
+    .help-topic,
+    .help-index button {
+        min-height: 44px;
+        font-size: 15px;
+        line-height: 1.3;
+        white-space: normal;
+    }
+
+    .help-back { grid-column: 1; }
+    .help-continue { grid-column: 2; }
+
+    .help-reported-user {
+        min-height: 90px;
+    }
+
+    .help-reported-name,
+    .help-change-user {
+        max-width: calc(100% - 112px);
+    }
+
+    .help-scroll {
+        width: 100%;
+        max-height: 45dvh;
+        margin-top: 10px;
+    }
+
+    .help-topic,
+    .help-user-row,
+    .help-chat-row,
+    .help-chat-text {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .help-user-name,
+    .help-user-room {
+        color: inherit;
+        text-shadow: none;
+        font-size: 13px;
+    }
+
+    .help-input-skin {
+        margin-top: 10px;
+        padding: 8px;
+        background-color: var(--habbo-panel);
+        border: 1px solid var(--habbo-tab);
+    }
+
+    .help-input-bitmap,
+    .help-message-text {
+        display: none;
+    }
+
+    .help-message-input textarea {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: 150px;
+        font-size: 16px;
+        line-height: 1.4;
+        color: var(--habbo-text);
+    }
+
+    .help-message-placeholder {
+        color: var(--habbo-text-muted);
+        height: auto;
+    }
+
+    .help-chat-list {
+        position: static;
+        height: auto;
+    }
+}

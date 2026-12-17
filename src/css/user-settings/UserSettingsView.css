@@ -457,3 +457,8 @@
     text-overflow: ellipsis;
     white-space: nowrap;
 }
+
+html[data-volt-touch='on'] .us-window--other {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}

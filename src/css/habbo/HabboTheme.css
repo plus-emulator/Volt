@@ -26,6 +26,13 @@
     --habbo-purse-hc-text: #00c1c4;
 }
 
+:is(.habbo-btn-primary, .habbo-btn-buy, .habbo-btn-success, .habbo-btn-green, .habbo-btn-secondary, .habbo-btn-slice,
+    .habbo-btn-black, .habbo-btn-danger, .volt-native-button, .fp-touch-btn, .ros-button) {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
 /* AIR default button: Ubuntu gray 9-slice. */
 .habbo-btn-secondary,
 .habbo-btn-slice {

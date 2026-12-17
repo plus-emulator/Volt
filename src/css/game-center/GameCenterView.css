@@ -77,7 +77,7 @@
 /* button_thick caption: button_shiny_bold, white, margins 10/5/10/6, centred. */
 .snowwar-thick-button__label {
     position: absolute;
-    inset: 0 5px 1px;
+    inset: 0 5px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -88,9 +88,9 @@
 /* play.button: play_text (20px bold) at (28, 10) 135 wide, centred in the 190x50 button. */
 .snowwar-play-button__text {
     position: absolute;
-    left: 0;
-    right: 0;
-    top: 5px;
+    inset: 0;
+    display: grid;
+    place-items: center;
     padding: 2px;
     font: 700 20px/1.121 Ubuntu, sans-serif;
     text-align: center;
@@ -197,6 +197,7 @@
 }
 
 /* Window desktop 1 is hidden during a game; the game's own layer-2 windows and alerts stay. */
+body.snowwar-desktop-hidden :is(.volt-modtools-drawer, .tb-nav-clip, [data-volt-part='toolbar'], [data-volt-part='room-tools'], [data-volt-part='purse'], [data-volt-place='toolbar.chat-field'], [data-volt-place='toolbar.friend-bar']),
 body.snowwar-desktop-hidden #draggable-windows-container > .draggable-window:not(:has(.snowwar-game-window, .volt-alert)) {
     display: none !important;
 }
@@ -279,4 +280,516 @@ body.snowwar-desktop-hidden #draggable-windows-container > .draggable-window:not
     z-index: 1;
     display: flex;
     align-items: center;
+}
+
+.snowwar-launcher.volt-card-shell {
+    width: min(440px, calc(100vw - 16px));
+    max-height: calc(var(--volt-visual-height, 100dvh) - 24px);
+    font: 14px/1.35 Ubuntu, sans-serif;
+    color: var(--habbo-text);
+}
+
+.snowwar-launcher-body {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    gap: 8px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    > * { flex-shrink: 0; }
+
+    button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 0;
+        min-height: 44px;
+        gap: 5px;
+        font: 600 14px/1.2 Ubuntu, sans-serif;
+        text-align: center;
+        overflow-wrap: anywhere;
+        cursor: pointer;
+    }
+
+    .snowwar-play-button {
+        font-size: 17px;
+        min-height: 48px;
+    }
+}
+
+.snowwar-launcher-poster {
+    display: grid;
+    justify-items: center;
+    overflow: hidden;
+    text-align: center;
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+
+    > strong { padding: 6px 12px 0; font-size: 16px; }
+    > strong:last-child { padding-bottom: 12px; }
+    > img { width: 100%; max-height: 116px; object-fit: contain; }
+}
+
+.snowwar-launcher-logo {
+    width: 100%;
+    aspect-ratio: 407 / 105;
+    background: url('../../assets/images/snowstorm/air/quick_play_background.png') center top / 100% auto no-repeat;
+    mask-image: linear-gradient(black 80%, transparent);
+}
+
+.snowwar-launcher-animation {
+    position: relative;
+    width: 250px;
+    height: 166px;
+}
+
+.snowwar-launcher-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    button { flex: 1 1 0; align-self: stretch; }
+    button[aria-label] { flex: 0 0 44px; font-size: 22px; }
+    img { width: 16px; height: 16px; }
+}
+
+.snowwar-launcher-tokens {
+    display: grid;
+    gap: 8px;
+    padding: 10px;
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card);
+    border: 1px solid var(--lg-hairline);
+
+    > span { font-weight: 700; }
+    b { color: var(--lg-focus); }
+    .snowwar-launcher-actions span { max-width: 26%; font-size: 13px; }
+}
+
+.snowwar-launcher-club {
+    color: var(--lg-text);
+    text-decoration: underline;
+}
+
+@media (max-width: 380px) {
+    .snowwar-launcher-tokens .snowwar-launcher-actions {
+        flex-wrap: wrap;
+        span { max-width: none; width: 100%; }
+    }
+}
+
+
+.snowwar-launcher-actions button[aria-pressed='true'] {
+    box-shadow: inset 0 0 0 2px var(--lg-focus, #18759d) !important;
+}
+
+.snowwar-ranking {
+    display: grid;
+    gap: 4px;
+    background: var(--lg-card, #daeff6);
+    border-radius: var(--lg-radius-card, 5px);
+    padding: 8px;
+    text-align: center;
+
+    > span { padding: 24px 0; }
+
+    button {
+        display: grid;
+        grid-template-columns: minmax(28px, auto) 44px 1fr auto;
+        padding: 0 8px;
+        border-radius: var(--lg-radius-sm, 4px);
+        color: inherit;
+        font-variant-numeric: tabular-nums;
+    }
+
+    button:is(:hover, :focus-visible) { background: var(--lg-select-hover, #bfddea); }
+    button span:first-of-type { position: relative; height: 40px; }
+    button span:last-of-type { text-align: start; }
+}
+
+/* The canvas handles taps and drag gestures directly. Keep the HUD out of its hit area. */
+.snowwar-arena-layer canvas {
+    touch-action: none;
+    -webkit-touch-callout: none;
+}
+
+.snowwar-arena-layer {
+    --arena-top: calc(8px + var(--volt-safe-top, 0px));
+    --arena-bottom: calc(8px + var(--volt-safe-bottom, 0px));
+    --arena-left: calc(8px + var(--volt-safe-left, 0px));
+    --arena-right: calc(8px + var(--volt-safe-right, 0px));
+}
+
+.snowwar-touch-control,
+.snowwar-touch-scores {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: 46px;
+    color: var(--lg-text, #fff);
+    background: var(--lg-glass-solid, rgb(10 47 76 / 94%));
+    border: 1px solid var(--lg-hairline, #99d7ff);
+    border-radius: var(--lg-radius-card, 12px);
+    box-shadow: inset 0 2px rgb(255 255 255 / 12%), 0 2px 3px rgb(0 26 45 / 45%);
+    font: 700 18px/1 Ubuntu, sans-serif;
+    user-select: none;
+}
+
+.snowwar-touch-control {
+    width: 46px;
+    padding: 0;
+    pointer-events: auto;
+    touch-action: none;
+    -webkit-touch-callout: none;
+}
+
+.snowwar-touch-control:is(:active, [aria-pressed='true']) {
+    color: #083452;
+    background: var(--lg-accent, #adebff);
+    border-color: #fff;
+}
+
+.snowwar-center {
+    top: var(--arena-top);
+    right: var(--arena-right);
+}
+
+.snowwar-exit {
+    top: var(--arena-top);
+    left: var(--arena-left);
+}
+
+.snowwar-touch-scores {
+    top: var(--arena-top);
+    margin-inline: auto;
+    left: calc(var(--arena-left) + 50px);
+    right: calc(var(--arena-right) + 50px);
+    max-width: 290px;
+    gap: clamp(5px, 2vw, 14px);
+    font-size: clamp(13px, 4vw, 17px);
+    font-variant-numeric: tabular-nums;
+}
+
+.snowwar-touch-scores span {
+    display: flex;
+    gap: 3px;
+    align-items: center;
+}
+
+.snowwar-team-blue { color: var(--lg-focus, #84d9ff); }
+.snowwar-team-red,
+.snowwar-touch-health svg { color: color-mix(in srgb, var(--lg-danger, #ffa89f) 62%, var(--lg-text, white)); }
+.snowwar-touch-score svg { color: var(--lg-text, #ffda5e); }
+
+.snowwar-chat-open {
+    bottom: var(--arena-bottom);
+    left: var(--arena-left);
+}
+
+.snowwar-reload {
+    bottom: var(--arena-bottom);
+    right: var(--arena-right);
+    width: 56px;
+    padding-left: 28px;
+}
+
+.snowwar-destination {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: -7px auto auto -13px;
+        width: 26px;
+        height: 14px;
+        border: 3px solid var(--lg-accent, #5cd7ff);
+        border-radius: 50%;
+        box-shadow: 0 0 0 2px #0e3457, inset 0 0 0 1px #0e3457;
+    }
+}
+
+.snowwar-touch-hint {
+    position: absolute;
+    bottom: calc(var(--arena-bottom) + 56px);
+    left: var(--arena-left);
+    right: var(--arena-right);
+    width: fit-content;
+    margin-inline: auto;
+    padding: 6px 12px;
+    color: var(--lg-text, white);
+    background: var(--lg-glass-solid, #0a2f4c);
+    border-radius: var(--lg-radius-card, 10px);
+    font: 500 13px/1.35 Ubuntu, sans-serif;
+    text-align: center;
+    pointer-events: none;
+    box-shadow: 0 1px 5px #0004;
+}
+
+.snowwar-touch-actions {
+    position: absolute;
+    bottom: var(--arena-bottom);
+    left: calc(var(--arena-left) + 50px);
+    right: calc(var(--arena-right) + 60px);
+    max-width: 310px;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+}
+
+.snowwar-touch-actions .snowwar-touch-control {
+    position: relative;
+    width: 100%;
+    font-size: clamp(12px, 3.4vw, 14px);
+    line-height: 1.15;
+    padding: 2px;
+    overflow-wrap: anywhere;
+}
+
+.snowwar-touch-input {
+    position: absolute;
+    z-index: 1;
+    left: var(--arena-left);
+    right: var(--arena-right);
+    bottom: calc(var(--arena-bottom) + var(--volt-keyboard-inset, 0px));
+    max-width: 470px;
+    display: flex;
+    gap: 4px;
+    margin-inline: auto;
+}
+
+html[data-volt-touch='on'] .snowwar-touch-input input[type='text'] {
+    min-width: 0;
+    flex: 1;
+    padding: 0 12px;
+    font: 16px Ubuntu, sans-serif;
+    border: 2px solid var(--lg-focus, #1077ac);
+    border-radius: var(--lg-radius-card, 12px);
+    color: var(--lg-text, #082c48);
+    background: var(--lg-card, #fff);
+}
+
+.snowwar-touch-input .snowwar-touch-control {
+    position: relative;
+}
+
+html[data-volt-touch='on'] .snowwar-counter { pointer-events: none; }
+
+.snowwar-confirm,
+.snowwar-ready {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    padding: 14px;
+    color: var(--lg-text, var(--habbo-text));
+    text-align: center;
+    font: 14px/1.35 Ubuntu, sans-serif;
+
+    button {
+        min-height: 44px;
+        font: 700 14px/1.2 Ubuntu, sans-serif;
+    }
+}
+
+.snowwar-confirm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    p { grid-column: 1 / -1; }
+}
+
+.snowwar-games-main.volt-card-shell:has(.snowwar-ready) {
+    max-height: calc(var(--volt-visual-height, 100dvh) - 24px);
+    height: auto !important;
+
+    .snowwar-frame-content {
+        width: 100% !important;
+        height: auto !important;
+        overflow-y: auto;
+        zoom: 1 !important;
+    }
+
+    [data-air-name='quick_play_background'] { display: none; }
+}
+
+.snowwar-ready {
+    justify-items: center;
+    padding: 8px;
+    strong { font-size: 16px; }
+    button { width: min(100%, 200px); }
+}
+
+.snowwar-seats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    max-width: 334px;
+
+    > div {
+        position: relative;
+        width: 62px;
+        height: 76px;
+        background: var(--lg-card, #c0dce8);
+        border-radius: var(--lg-radius-card, 5px);
+        box-shadow: inset 0 0 0 1px var(--lg-hairline, #99b8cc);
+    }
+
+    span {
+        position: absolute;
+        inset: auto 3px 4px;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        white-space: nowrap;
+        font-size: 12px;
+        font-weight: 700;
+    }
+}
+
+@media (max-height: 480px) {
+    .snowwar-ready .snowwar-launcher-logo { display: none; }
+}
+
+/* The original end screen uses a single 882px-wide stage. On smaller screens the
+   score, actions and player lists can flow independently around the same artwork. */
+@media (max-width: 945px), (max-height: 565px) {
+    .snowwar-ending-layer {
+        overflow: hidden auto;
+        overscroll-behavior: contain;
+        padding: calc(8px + var(--volt-safe-top, 0px)) var(--volt-safe-right, 0px) calc(16px + var(--volt-safe-bottom, 0px)) var(--volt-safe-left, 0px);
+        touch-action: pan-y;
+    }
+
+    .snowwar-backdrop {
+        position: fixed;
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    .snowwar-ending {
+        position: relative !important;
+        inset: auto !important;
+        width: min(100%, 600px) !important;
+        height: auto !important;
+        margin-inline: auto;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        place-items: center;
+        row-gap: 6px;
+    }
+
+    .snowwar-ending > * {
+        position: relative !important;
+        inset: auto !important;
+        grid-column: 1 / -1;
+    }
+
+    .snowwar-ending > [data-air-name='snowwar_logo'] { grid-row: 1; }
+    .snowwar-ending > [data-air-name='team1ScoreContainer'] { grid-area: 1 / 1; justify-self: start; }
+    .snowwar-ending > [data-air-name='team2ScoreContainer'] { grid-area: 1 / 2; justify-self: end; }
+
+    .snowwar-ending > [data-air-name='headerContainer'] {
+        grid-row: 2;
+        display: grid;
+        width: 100% !important;
+        height: auto !important;
+    }
+
+    .snowwar-ending [data-air-name='headerContainer'] > .snowwar-text {
+        position: relative;
+        grid-area: 1 / 1;
+        width: 100% !important;
+        white-space: normal !important;
+        font-size: clamp(20px, 5vw, 26px) !important;
+    }
+
+    .snowwar-ending > [data-air-name='mostKillsContainer'] { grid-column: 1; justify-self: end; }
+    .snowwar-ending > [data-air-name='mostHitsContainer'] { grid-column: 2; justify-self: start; }
+
+    .snowwar-ending > [data-air-name$='PlayersList'] {
+        order: 1;
+        align-self: start;
+        display: grid;
+        gap: 2px;
+        height: auto !important;
+    }
+
+    .snowwar-ending > [data-air-name$='PlayersList'] > div {
+        position: relative !important;
+        top: auto !important;
+    }
+
+    .snowwar-ending .snowwar-leave-link {
+        transform: none;
+        align-items: center;
+        height: 44px;
+        color: #092d49;
+    }
+
+    .snowwar-ending .snowwar-leave-link__icon { top: 17px; }
+    .snowwar-ending .snowwar-leave-link__text { font-size: 15px; }
+}
+
+@media (min-width: 610px) and (max-width: 945px), (min-width: 610px) and (max-height: 565px) {
+    .snowwar-ending > [data-air-name='team1PlayersList'] { grid-column: 1; }
+    .snowwar-ending > [data-air-name='team2PlayersList'] { grid-column: 2; }
+}
+
+@media (max-width: 490px) {
+    .snowwar-ending > [data-air-name='snowwar_logo'] { zoom: 0.57; }
+    .snowwar-ending > [data-air-name$='ScoreContainer'] { zoom: 0.8; }
+}
+
+.snowwar-ending-themed {
+    .snowwar-backdrop { background: var(--lg-glass-solid); }
+    .snowwar-backdrop::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(transparent, var(--lg-glass-solid) 295px);
+    }
+
+    .snowwar-ending {
+        background: var(--lg-window-fill);
+        border-radius: var(--lg-radius-window);
+        box-shadow: var(--lg-shadow-window);
+        color: var(--lg-text);
+    }
+
+    :is([data-air-name='headerContainer'], [data-air-name='statusContainer'], [data-air-name='loadingContainer'], [data-air-name^='most'][data-air-name$='Container']) {
+        .snowwar-text { color: var(--lg-text) !important; }
+        .snowwar-text[data-air-name$='_stroke'] { display: none; }
+    }
+
+    .snowwar-leave-link {
+        color: var(--lg-text);
+        align-items: center;
+        justify-content: center;
+    }
+
+    .snowwar-leave-link__icon { background: currentColor; }
+    .snowwar-thick-button {
+        border: 1px solid var(--lg-accent-edge);
+        border-image: none;
+        background: var(--lg-accent);
+        color: #181c24;
+        border-radius: var(--lg-radius-card);
+    }
+
+    .snowwar-thick-button:disabled { opacity: .65; }
+    .snowwar-thick-button:active { background: var(--lg-accent-pressed); }
+    .snowwar-thick-button__label { font-size: 15px; }
+}
+
+@media (max-width: 945px), (max-height: 565px) {
+    .snowwar-ending-themed .snowwar-ending {
+        padding-block: 12px;
+        width: min(calc(100% - 16px), 600px) !important;
+    }
 }

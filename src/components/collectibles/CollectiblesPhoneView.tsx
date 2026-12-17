@@ -1,4 +1,5 @@
 import { CSSProperties, FC, ReactNode, useLayoutEffect, useRef, useState } from 'react';
+import { useThemeLookActive } from '../../plugins/useThemeLookActive';
 import { LocalizeText } from '../../api';
 import levelBackground from '../../assets/images/collectibles/collectables-level-bg.png';
 import scoreBackground from '../../assets/images/collectibles/collectables-score-background.png';
@@ -68,10 +69,11 @@ const useTabWidths = (count: number) => {
 };
 
 export const CollectiblesPhoneHeader: FC<CollectiblesPhoneHeaderProps> = ({ level, levelColor, score, highestScore, emeralds, tabs, currentTab, onSelectTab }) => {
+    const themed = useThemeLookActive();
     const { rowRef, widths } = useTabWidths(tabs.length);
 
     return (
-        <div className="volt-collectibles-phone-header">
+        <div className="volt-collectibles-phone-header" data-themed={themed}>
             <SlotBorder color={0x2c1d29} style={FILL}>
                 <TintedBitmap color={0x804138} src={scoreBackgroundGradient} stretchY={false} style={FILL} />
                 <TintedBitmap blend={0.25} color={0xfc7c5a} src={scoreBackground} stretchX={false} stretchY={false} style={at(0, 0, 166, 121)} />
@@ -106,8 +108,9 @@ export const CollectiblesPhoneHeader: FC<CollectiblesPhoneHeaderProps> = ({ leve
                         key={tab.id}
                         aria-selected={currentTab === tab.id}
                         className={`volt-collectibles-tab ${currentTab === tab.id ? 'is-selected' : ''}`}
+                        data-volt-part="tab"
                         role="tab"
-                        style={widths[index] ? { width: widths[index] } : undefined}
+                        style={!themed && widths[index] ? { width: widths[index] } : undefined}
                         type="button"
                         onClick={() => onSelectTab(tab.id)}
                     >

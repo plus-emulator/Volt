@@ -3,12 +3,14 @@ import { DraggableWindow } from '../../../common/draggable-window';
 import { NativeText } from '../../../common/native-text/NativeText';
 import { useModAlertStore } from '../../../hooks';
 import { Native3Frame, Native3ThickButton } from '../native/NativeWindow3';
+import { ModWindow, useFluidModWindow } from './ModWindow';
 
 const BODY_COLOR = 0xe9e9e1;
 
 // habbo_window_alert (frame style 3, 278 wide, content at the margins (6, 25)): the summary text field is 210 wide at (27, 14) and at least 57 high, the button row
 // (215 wide at x 26, only Ok shown, so centred) sits 10px under it, and the window is centred on the desktop.
 const AlertWindow: FC<{ id: number; title: string; message: string }> = ({ id, title, message }) => {
+    const fluid = useFluidModWindow();
     const close = useModAlertStore((state) => state.close);
     const summaryRef = useRef<HTMLDivElement>(null);
     const [summaryHeight, setSummaryHeight] = useState(57);
@@ -31,6 +33,15 @@ const AlertWindow: FC<{ id: number; title: string; message: string }> = ({ id, t
 
     const width = 278;
     const height = 141 + (summaryHeight - 57);
+
+    if (fluid) {
+        return (
+            <ModWindow title={title} width={320} onClose={() => close(id)}>
+                <div>{message}</div>
+                <button className="habbo-btn-secondary" type="button" onClick={() => close(id)}>Ok</button>
+            </ModWindow>
+        );
+    }
 
     return (
         <DraggableWindow windowName="mod-tools-alert" handleSelector=".native3-title" initialPosition={{ x: Math.round((window.innerWidth - width) / 2), y: Math.round((window.innerHeight - height) / 2) }}>

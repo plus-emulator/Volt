@@ -1,5 +1,6 @@
 import { FC, useEffect, useState } from 'react';
-import { LocalizeText } from '../../../../api';
+import { IsTouchLayout, LocalizeText, localizeWithFallback, useVoltLayout } from '../../../../api';
+import { useThemeLookActive } from '../../../../plugins/useThemeLookActive';
 import { SnowWarLobbyPlayer } from '../../../../api/snowwar';
 import { SnowWarAvatarImage } from './SnowWarAvatarImage';
 import { SnowWarAnimation, SnowWarBitmap, SnowWarBox } from './SnowWarBitmap';
@@ -26,6 +27,8 @@ const secondsUntil = (deadline: number, now: number) => Math.max(0, Math.ceil((d
 /** `snowwar_lobby_cont` inside games_main (GameLobbyWindowCtrl); `center()`ed in the 407x491 frame content. */
 export const SnowWarLobbyView: FC<SnowWarLobbyViewProps> = ({ players, maxPlayers, queuePosition, countdownDeadline, onCancel }) =>
 {
+    const touch = IsTouchLayout(useVoltLayout());
+    const themed = useThemeLookActive();
     const [ now, setNow ] = useState(Date.now);
 
     useEffect(() =>
@@ -45,6 +48,32 @@ export const SnowWarLobbyView: FC<SnowWarLobbyViewProps> = ({ players, maxPlayer
         : queuePosition >= 0
             ? localizeSnowWar('snowwar.lobby_arena_queue_position', { position: queuePosition })
             : LocalizeText('snowwar.lobby_waiting_for_more_players');
+
+    if(themed || touch) return (
+        <div className="snowwar-ready" data-air-name="snowwar_lobby_cont">
+            <div className="snowwar-launcher-logo" role="img" aria-label="SnowStorm" />
+            <strong aria-live="polite">{waitText}</strong>
+            <div className="snowwar-seats" data-air-name="players_grid">
+                {Array.from({ length: maxPlayers }, (_, index) =>
+                {
+                    const player = players[index];
+
+                    return (
+                        <div key={player ? `p${ player.userId }` : `s${ index }`} title={player?.name}>
+                            {player ? (
+                                <>
+                                    <SnowWarAvatarImage direction={2} figure={player.figure} gender={player.gender} name="image" setType="head" x={0} y={0} width={TILE_WIDTH} height={TILE_HEIGHT} />
+                                    <span>{player.name}</span>
+                                </>
+                            ) : <SnowWarAnimation frames={8} name="image" prefix="load_" x={0} y={0} width={TILE_WIDTH} height={TILE_HEIGHT} />}
+                        </div>
+                    );
+                })}
+            </div>
+            <button type="button" className="habbo-btn-secondary" data-air-name="cancel_link_region" onClick={onCancel}>{LocalizeText('generic.cancel')}</button>
+            {touch && <p>{localizeWithFallback('snowwar.touch.hint', 'Tap the snow to move or a rival to throw. Drag to look around. Hold the snowball counter to reload.')}</p>}
+        </div>
+    );
 
     return (
         <SnowWarBox name="snowwar_lobby_cont" x={0} y={Math.trunc((491 - 436) / 2)} width={407} height={436}>

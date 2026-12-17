@@ -3,20 +3,27 @@ import { FC, MouseEvent, useMemo } from 'react';
 import { CreateLinkEvent, OpenUrl } from '../../api';
 import { ClassicScrollAreaView, VoltCardHeaderView, VoltCardView } from '../../common';
 import { NativeText } from '../../common/native-text/NativeText';
+import { useThemeLookActive } from '../../plugins/useThemeLookActive';
+import { IsTouchLayout, useVoltLayout } from '../../api/touch';
 import type { HabboPageContent } from '../../state';
 import { NativeHabbopageContent } from './NativeHabbopageContent';
 
 const INTERNAL_LINK_PREFIX = '#habbopages/';
 
-const sanitizePageMarkup = (markup: string) =>
-    DOMPurify.sanitize(markup.replaceAll('event:habbopages/', INTERNAL_LINK_PREFIX), {
+const sanitizePageMarkup = (markup: string, responsive: boolean) =>
+    DOMPurify.sanitize((responsive ? markup.replace(/<span class="padding-(?:top|bottom)"><br\s*\/?><\/span>/gi, '') : markup)
+        .replaceAll('event:habbopages/', INTERNAL_LINK_PREFIX), {
         ALLOWED_TAGS: ['a', 'b', 'br', 'div', 'em', 'font', 'h1', 'h2', 'h3', 'i', 'img', 'p', 'span', 'strong', 'u'],
         ALLOWED_ATTR: ['align', 'alt', 'class', 'height', 'href', 'hspace', 'rel', 'size', 'src', 'style', 'target', 'vspace', 'width'],
+        FORBID_ATTR: responsive ? ['style', 'size', 'height', 'class'] : [],
         ALLOW_DATA_ATTR: false
     });
 
 export const HabboPagesWindow: FC<{ page: HabboPageContent; onClose: () => void }> = ({ page, onClose }) => {
-    const markup = useMemo(() => sanitizePageMarkup(page.markup), [page]);
+    const themed = useThemeLookActive();
+    const touch = IsTouchLayout(useVoltLayout());
+    const responsive = themed || touch;
+    const markup = useMemo(() => sanitizePageMarkup(page.markup, responsive), [page, responsive]);
     const fieldWidth = Math.max(1, (page.dimensions?.width ?? 418) - 34);
 
     const handleContentClick = (event: MouseEvent<HTMLDivElement>) => {
@@ -47,19 +54,23 @@ export const HabboPagesWindow: FC<{ page: HabboPageContent; onClose: () => void 
             uniqueKey="habbopages"
             unconstrainedPosition
         >
-            <VoltCardHeaderView headerText="" onCloseClick={onClose}>
-                <NativeText
+            <VoltCardHeaderView headerText={responsive ? page.header : ''} onCloseClick={onClose}>
+                {!responsive && <NativeText
                     background={0x578ca5}
                     className="habbopages__native-title"
                     overrides={{ color: 0xffffff }}
                     text={page.header}
                     textStyle="u_frame_title"
-                />
+                />}
             </VoltCardHeaderView>
             <ClassicScrollAreaView className="habbopages__viewport" contentClassName="habbopages__content" minThumbSize={26} scrollStep={42} thumbSizeAdjustment={2}>
-                <div className="habbopages__native-container" onClick={handleContentClick}>
-                    <NativeHabbopageContent fieldWidth={fieldWidth} markup={markup} onLinkClick={openMarkupLink} />
-                </div>
+                {responsive ? (
+                    <article className="habbopages__article" onClick={handleContentClick} dangerouslySetInnerHTML={{ __html: markup }} />
+                ) : (
+                    <div className="habbopages__native-container" onClick={handleContentClick}>
+                        <NativeHabbopageContent fieldWidth={fieldWidth} markup={markup} onLinkClick={openMarkupLink} />
+                    </div>
+                )}
             </ClassicScrollAreaView>
         </VoltCardView>
     );

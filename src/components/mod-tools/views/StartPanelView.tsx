@@ -1,7 +1,8 @@
 import { FC, PointerEvent, ReactNode, useMemo, useRef, useState } from 'react';
 import { IsTouchLayout, useVoltLayout } from '../../../api';
 import { DraggableWindow } from '../../../common/draggable-window';
-import { parseNativeLayout } from '../native/NativeLayout';
+import { useFluidModWindow } from './ModWindow';
+import { findNativeNode, nativeCaption, parseNativeLayout } from '../native/NativeLayout';
 import { NativeFrameView, NativeNodeHandlers, NativeNodeStates } from '../native/NativeLayoutView';
 import startPanelXml from '../../../assets/mod-tools/xml/start_panel.xml?raw';
 import roomToolIcon from '../../../assets/mod-tools/images/roomtools_history_open_icon.png';
@@ -71,13 +72,29 @@ export const StartPanelView: FC<StartPanelProps> = ({
     };
     const isTouch = IsTouchLayout(useVoltLayout());
 
-    if (isTouch) {
-        return (
-            <ModToolsDrawer>
-                <NativeFrameView handlers={handlers} images={IMAGES} node={node} states={states} onClose={onClose} />
-            </ModToolsDrawer>
-        );
-    }
+    const fluid = useFluidModWindow();
+    const panel = (
+        <NativeFrameView handlers={handlers} images={IMAGES} node={node} states={states} onClose={onClose}>
+            {fluid ? (
+                <div className="mod-menu">
+                    {node.children[0].children.map((region) => {
+                        const name = region.attrs.name;
+                        const icon = region.children.find((child) => child.tag === 'static_bitmap');
+                        const caption = states[`${name}/offence_name`].caption ?? nativeCaption(findNativeNode(region, 'offence_name'));
+
+                        return (
+                            <button key={name} type="button" disabled={!states[name].enabled} onClick={handlers[name].onClick}>
+                                <img alt="" src={IMAGES[icon.vars.asset_uri]} />
+                                <span>{caption}</span>
+                            </button>
+                        );
+                    })}
+                </div>
+            ) : null}
+        </NativeFrameView>
+    );
+
+    if (isTouch) return <ModToolsDrawer>{panel}</ModToolsDrawer>;
 
     return (
         <DraggableWindow windowName="mod-tools"
@@ -86,7 +103,7 @@ export const StartPanelView: FC<StartPanelProps> = ({
             onPositionChange={(position) => onMove(position.x, position.y)}
             unconstrainedPosition
         >
-            <NativeFrameView handlers={handlers} images={IMAGES} node={node} states={states} onClose={onClose} />
+            {panel}
         </DraggableWindow>
     );
 };
@@ -99,15 +116,17 @@ const ModToolsDrawer: FC<{ children: ReactNode }> = ({ children }) => {
     const swipe = useRef<{ pointer: number; x: number } | null>(null);
 
     const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+        if (!event.isPrimary) return;
+
         swipe.current = { pointer: event.pointerId, x: event.clientX };
     };
 
     const onPointerUp = (event: PointerEvent<HTMLDivElement>) => {
         const start = swipe.current;
 
-        swipe.current = null;
-
         if (!start || start.pointer !== event.pointerId) return;
+
+        swipe.current = null;
 
         const dx = event.clientX - start.x;
 
@@ -123,7 +142,11 @@ const ModToolsDrawer: FC<{ children: ReactNode }> = ({ children }) => {
             onPointerDown={onPointerDown}
             onPointerUp={onPointerUp}
         >
-            <div className="volt-modtools-drawer__panel">{children}</div>
+            <div className="volt-modtools-drawer__panel" inert={!isOpen} onClick={(event) => {
+                if ((event.target as Element).closest('.mod-menu button:enabled')) setIsOpen(false);
+            }}>
+                {children}
+            </div>
             <button
                 aria-expanded={isOpen}
                 aria-label={isOpen ? 'Hide mod tools' : 'Show mod tools'}

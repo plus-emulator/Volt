@@ -18,7 +18,7 @@ export const AvatarInfoRentableBotChatView: FC<AvatarInfoRentableBotChatViewProp
     const [mixSentences, setMixSentences] = useState<boolean>(chatEvent.mixSentences);
     const [chatDelay, setChatDelay] = useState<number>(chatEvent.chatDelay);
 
-    const getObjectLocation = useMemo(() => GetRoomObjectBounds(GetRoomSession().roomId, chatEvent.objectId, chatEvent.category, 1), [chatEvent]);
+    const objectLocation = useMemo(() => GetRoomObjectBounds(GetRoomSession().roomId, chatEvent.objectId, chatEvent.category, 1), [chatEvent]);
 
     const formatChatString = (value: string) => value.replace(/;#;/g, ' ').replace(/\r\n|\r|\n/g, '\r');
 
@@ -32,9 +32,11 @@ export const AvatarInfoRentableBotChatView: FC<AvatarInfoRentableBotChatViewProp
 
     return (
         <DraggableWindow windowName="bot-chat"
-            dragStyle={{ top: getObjectLocation.y, left: getObjectLocation.x }}
+            constrainToViewport
+            initialPosition={objectLocation ?? undefined}
+            touchPresentation="dialog"
             handleSelector=".drag-handler"
-            windowPosition={DraggableWindowPosition.NOTHING}
+            windowPosition={objectLocation ? DraggableWindowPosition.NOTHING : DraggableWindowPosition.CENTER}
         >
             <div className="volt-context-menu bot-chat">
                 <ContextMenuHeaderView className="drag-handler">{LocalizeText('bot.skill.chatter.configuration.title')}</ContextMenuHeaderView>
@@ -42,7 +44,7 @@ export const AvatarInfoRentableBotChatView: FC<AvatarInfoRentableBotChatViewProp
                     <div className="flex flex-col gap-1">
                         <Text variant="white">{LocalizeText('bot.skill.chatter.configuration.chat.text')}</Text>
                         <textarea
-                            className="min-h-[calc(1.5em+ .5rem+2px)] px-[.5rem] py-[.25rem]  rounded-[.2rem] form-control-sm bg-white text-black"
+                            className="w-full rounded bg-white px-2 py-1 text-black"
                             placeholder={LocalizeText('bot.skill.chatter.configuration.text.placeholder')}
                             rows={7}
                             value={newText}
@@ -80,7 +82,7 @@ export const AvatarInfoRentableBotChatView: FC<AvatarInfoRentableBotChatViewProp
                         </Flex>
                     </div>
                     <Flex alignItems="center" gap={1} justifyContent="between">
-                        <Button fullWidth variant="primary" onClick={onClose}>
+                        <Button fullWidth variant="secondary" onClick={onClose}>
                             {LocalizeText('cancel')}
                         </Button>
                         <Button fullWidth variant="success" onClick={save}>

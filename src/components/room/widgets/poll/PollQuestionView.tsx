@@ -127,7 +127,7 @@ export const PollQuestionView: FC<PollQuestionViewProps> = (props) => {
 
     return (
         <>
-            <VoltCardView className="volt-poll-question" theme="primary-slim" uniqueKey={`poll-question-${session.id}`}>
+            <VoltCardView className="volt-poll-question" touchPresentation="dialog" theme="primary-slim" uniqueKey={`poll-question-${session.id}`}>
                 <VoltCardHeaderView headerText={localizeWithFallback('poll_question_title', 'Question')} onCloseClick={() => setConfirmingCancel(true)} />
                 <VoltCardContentView className="volt-poll-question-content" gap={0}>
                     <div className="volt-poll-question-header">

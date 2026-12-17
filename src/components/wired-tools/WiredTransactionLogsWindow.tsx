@@ -164,9 +164,9 @@ export const WiredTransactionLogsWindow: FC<WiredTransactionLogsWindowProps> = (
     const listTypeLabel = localizeWithFallback('wiredchests.logs.list_type', 'List type:');
     const listTypeValue = localizeWithFallback(`wiredchests.logs.type.${listType}`, listType === WIRED_TRANSACTION_LIST_CHEST ? 'Chest' : 'Room');
     const idLabel =
-        listType === WIRED_TRANSACTION_LIST_CHEST
+        (listType === WIRED_TRANSACTION_LIST_CHEST
             ? localizeWithFallback('wiredchests.logs.chest_id', 'Chest id:')
-            : localizeWithFallback('wiredchests.logs.room_id', 'Room id:');
+            : localizeWithFallback('wiredchests.logs.room_id', 'Room id:')).replace('%id%', '').trim();
     const txRows: WiredMenuTableRow[] = logs.map((row) => ({
         key: String(row.transactionId),
         cells: {
@@ -183,6 +183,7 @@ export const WiredTransactionLogsWindow: FC<WiredTransactionLogsWindowProps> = (
 
     return (
         <VoltCardView
+            constrainToViewport
             className="volt-wired-txlogs"
             frameStyle={3}
             offsetLeft={138}

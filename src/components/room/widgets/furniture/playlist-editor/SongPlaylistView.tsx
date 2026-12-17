@@ -29,7 +29,7 @@ export const SongPlaylistView: FC<SongPlaylistViewProps> = (props) => {
                 <img alt="" className="playlist-img" src={GetConfigurationValue('image.library.url') + 'playlist/title_playlist.gif'} />
                 <h2 className="ms-4">{LocalizeText('playlist.editor.playlist')}</h2>
             </div>
-            <div className="h-full overflow-y-scroll py-2">
+            <div className="playlist-items">
                 <div className="flex flex-col gap-2">
                     {playlist &&
                         playlist.map((songInfo, index) => {
@@ -54,13 +54,10 @@ export const SongPlaylistView: FC<SongPlaylistViewProps> = (props) => {
                 </div>
             </div>
             {(!playlist || playlist.length === 0) && (
-                <>
-                    <div className="playlist-bottom text-black p-1 ms-12">
-                        <h5>{LocalizeText('playlist.editor.add.songs.to.your.playlist')}</h5>
-                        <div>{LocalizeText('playlist.editor.text.click.song.to.choose.click.again.to.move')}</div>
-                    </div>
-                    <img alt="" className="add-songs" src={GetConfigurationValue('image.library.url') + 'playlist/background_add_songs.gif'} />
-                </>
+                <div className="playlist-bottom text-black p-1">
+                    <h5>{LocalizeText('playlist.editor.add.songs.to.your.playlist')}</h5>
+                    <div>{LocalizeText('playlist.editor.text.click.song.to.choose.click.again.to.move')}</div>
+                </div>
             )}
             {playlist && playlist.length > 0 && (
                 <>

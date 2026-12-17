@@ -10,6 +10,7 @@ import onlineIcon from '../../assets/images/user-profile/swf/online_icon.png';
 import { LayoutBadgeImageView, UserIdentityView } from '../../common';
 import { NativeText } from '../../common/native-text/NativeText';
 import { useFriendsActions, useFriendsState } from '../../hooks';
+import { useThemeLookActive } from '../../plugins/useThemeLookActive';
 import { ProfileAvatarImage } from './ProfileAvatarImage';
 import { RelationshipsContainerView } from './RelationshipsContainerView';
 
@@ -33,6 +34,7 @@ const BADGE_RARITY_TAG_COLORS = [0x777777, 0x777777, 0x56a152, 0x5194cc, 0xa564b
 export const UserContainerView: FC<UserContainerViewProps> = (props) => {
     const { isTouch, userProfile = null, userBadges = [], userRelationships = null, onOpenRooms = null, onClose = null, isBlocked = false, onToggleBlock = null } = props;
 
+    const themed = useThemeLookActive();
     const [requestSent, setRequestSent] = useState(userProfile.requestSent);
     const [badgePopup, setBadgePopup] = useState<{ userId: number; index: number; badgeCode: string; x: number; y: number; layer: number } | null>(null);
     const { canRequestFriend } = useFriendsState();
@@ -152,7 +154,9 @@ export const UserContainerView: FC<UserContainerViewProps> = (props) => {
                                 <div className="volt-extended-profile__status-copy">
                                     {canSendFriendRequest && (
                                         <button className="volt-extended-profile__friend-button" type="button" onClick={addFriend}>
-                                            <NativeText background={0xffffff} className="volt-extended-profile__friend-label" text={LocalizeText('extendedprofile.addasafriend')} textStyle="u_regular" />
+                                            {themed || isTouch ? LocalizeText('extendedprofile.addasafriend') : (
+                                                <NativeText background={0xffffff} className="volt-extended-profile__friend-label" text={LocalizeText('extendedprofile.addasafriend')} textStyle="u_regular" />
+                                            )}
                                         </button>
                                     )}
                                     {(isOwnProfile || userProfile.isMyFriend) && (

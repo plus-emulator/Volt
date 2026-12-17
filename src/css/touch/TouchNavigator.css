@@ -423,23 +423,83 @@ html[data-volt-device='phone'] .volt-navigator-air__room-bubble::before {
 /* ---------- Room creator: the layout chooser moves under the fields and the sheet scrolls ---------- */
 
 html[data-volt-device='phone'] .volt-room-creator-air.volt-card-shell.volt-card-frame-3 {
-    overflow-x: hidden;
-    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 10px;
+    align-content: start;
+    overflow: auto !important;
+    padding-inline: 12px !important;
+    padding-bottom: 12px !important;
     overscroll-behavior: contain;
+
+    > :not(.volt-room-creator-air__caption) {
+        position: relative;
+        inset: auto;
+        grid-column: 1 / -1;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .volt-room-creator-air__label {
+        margin-top: 6px;
+    }
+
+    .volt-room-creator-air__field--name,
+    .volt-room-creator-air__dropmenu {
+        min-height: 40px;
+    }
+
+    .volt-room-creator-air__input {
+        padding-block: 6px;
+        font: 16px/1.3 Ubuntu, sans-serif;
+    }
+
+    .volt-room-creator-air__layouts {
+        justify-self: center;
+        max-width: 295px;
+        height: clamp(120px, calc(var(--volt-visual-height, 100dvh) - 516px), 295px);
+    }
+
+    .volt-room-creator-air__layout-viewport {
+        width: 100%;
+        height: 100%;
+    }
+
+    .volt-room-creator-air__layout-rows {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .volt-room-creator-air__scrollbar {
+        display: none;
+    }
+
+    .volt-room-creator-air__button {
+        order: 1;
+        grid-column: span 1;
+        height: auto;
+        min-height: var(--volt-touch-target);
+        padding: 5px;
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .volt-room-creator-air__error {
+        height: 34px;
+    }
 }
 
-html[data-volt-device='phone'] .volt-room-creator-air.volt-card-shell > :not(.volt-room-creator-air__caption) {
-    translate: 0 16px;
-}
+html[data-volt-touch='on'] .volt-room-info.volt-card-frame-3 {
+    max-height: calc(var(--volt-visual-height, 100dvh) - 24px) !important;
 
-html[data-volt-device='phone'] .volt-room-creator-air .volt-room-creator-air__label--layout {
-    top: 380px;
-    left: 17px;
-}
+    > .volt-room-info__content {
+        overflow-y: auto !important;
+        overscroll-behavior: contain;
+    }
 
-html[data-volt-device='phone'] .volt-room-creator-air .volt-room-creator-air__layouts {
-    top: 400px;
-    left: 16px;
+    .volt-room-info__action {
+        min-height: var(--volt-touch-target);
+    }
 }
 
 html[data-volt-device='phone'] .volt-room-creator-air .volt-room-creator-air__title-field {
@@ -487,4 +547,154 @@ html[data-volt-layout='phone-landscape'] .volt-navigator-air__actions {
 html[data-volt-layout='phone-landscape'] .volt-navigator-air__action {
     flex: 0 0 44px;
     width: 100%;
+}
+
+html[data-volt-touch='on'] .volt-room-link .volt-navigator-air__link-field {
+    > input,
+    > button {
+        min-height: var(--volt-touch-target);
+    }
+
+    > button {
+        min-width: var(--volt-touch-target);
+    }
+}
+
+html[data-volt-touch='on'] .volt-room-settings {
+    .volt-room-settings-tabs.volt-card-tabs-shell {
+        top: var(--volt-touch-header);
+        width: 100%;
+        height: 40px;
+        align-items: center;
+        overflow-x: auto;
+    }
+
+    .volt-room-settings-tabs .volt-card-tab-item {
+        flex: 1 0 auto;
+        width: auto !important;
+        min-width: max-content !important;
+        max-width: none !important;
+    }
+
+    .volt-room-settings-content.volt-card-content-shell {
+        top: calc(var(--volt-touch-header) + 40px);
+        bottom: calc(6px + var(--volt-safe-bottom));
+        height: auto;
+        max-height: none !important;
+    }
+
+    .ros-viewport {
+        inset: 0 6px !important;
+        width: auto;
+        height: auto !important;
+        overflow: auto;
+        overscroll-behavior: contain;
+    }
+
+    .ros-tab:not(.ros-basic) {
+        margin-inline: auto !important;
+    }
+
+    .ros-overlay {
+        left: max(12px, calc(50% - 160px)) !important;
+        top: 6px;
+    }
+}
+
+html[data-volt-device='phone'] .volt-room-settings .ros-basic {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) minmax(0, 1fr) 24px;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    height: auto !important;
+    margin: 0;
+    padding: 12px;
+
+    > .ros-at {
+        position: static;
+        grid-column: 1 / -1;
+        width: auto !important;
+        height: auto !important;
+        min-width: 0;
+    }
+
+    > .ros-native:not(:first-child) {
+        margin-top: 6px;
+    }
+
+    > .ros-at:has(> .ros-input:not(.ros-input-20, .ros-textarea)) {
+        grid-column: span 2;
+    }
+
+    > .ros-at:has(> .ros-check) {
+        grid-column: 1;
+    }
+
+    > .ros-native:has(> label) {
+        grid-column: 2 / -1;
+        margin: 0;
+        white-space: normal;
+    }
+
+    .ros-input,
+    .ros-link,
+    .habbo-dropmenu {
+        min-height: 40px;
+    }
+
+    .ros-input {
+        padding: 8px !important;
+        font-size: 16px;
+        line-height: 1.3;
+    }
+
+    .ros-textarea {
+        min-height: 64px;
+    }
+}
+
+html[data-volt-device='phone'] :is(.ros-basic, .volt-room-creator-air) {
+    .ros-error {
+        grid-column: 1 / -1;
+        color: var(--habbo-danger);
+    }
+
+    .habbo-dropmenu .habbo-dropmenu-caption {
+        top: 50%;
+        right: 28px;
+        height: auto;
+        transform: translateY(-50%);
+        font: 14px/1.3 Ubuntu, sans-serif !important;
+        text-overflow: ellipsis;
+    }
+
+    .habbo-dropmenu-arrow {
+        top: 50%;
+        transform: translateY(-50%);
+    }
+}
+
+html[data-volt-touch='on'] .volt-ros-confirm {
+    width: min(340px, calc(100vw - 24px));
+    max-width: none;
+
+    .volt-ros-confirm-content.volt-card-content-shell {
+        position: static;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 12px !important;
+        overflow: auto !important;
+    }
+
+    :is(.ros-confirm-message, .ros-at) {
+        position: static;
+        width: 100% !important;
+        height: auto !important;
+        font: 14px/1.4 Ubuntu, sans-serif;
+    }
+
+    .ros-at { margin-top: auto; }
+    .ros-button { position: static; height: auto; min-height: var(--volt-touch-target); }
 }

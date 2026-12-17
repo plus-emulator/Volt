@@ -5,6 +5,7 @@ import { nativeNumber, parseNativeLayout } from '../native/NativeLayout';
 import { Native0Frame } from '../native/NativeWindow0';
 import { NativeWindowShell } from '../native/NativeWindowShell';
 import { UserInfoPanel } from './UserInfoPanel';
+import { ModWindow, useFluidModWindow } from './ModWindow';
 
 export interface UserInfoProps {
     userId: number;
@@ -20,7 +21,16 @@ export interface UserInfoProps {
 
 // Classic v75 user info window (X5, user_info_frame): the frame captioned "User Info" around the user info panel.
 export const UserInfoView: FC<UserInfoProps> = ({ userId, settings, x, y, onClose, onOpenChatlog, onOpenSendMessage, onOpenModAction, onOpenRoomVisits }) => {
+    const fluid = useFluidModWindow();
     const root = useMemo(() => parseNativeLayout(userInfoFrameXml), []);
+
+    if (fluid) {
+        return (
+            <ModWindow type="userInfo" windowKey={`${userId}`} title="User Info" x={x} y={y} onClose={onClose}>
+                <UserInfoPanel settings={settings} userId={userId} onOpenChatlog={onOpenChatlog} onOpenModAction={onOpenModAction} onOpenRoomVisits={onOpenRoomVisits} onOpenSendMessage={onOpenSendMessage} />
+            </ModWindow>
+        );
+    }
 
     return (
         <NativeWindowShell type="userInfo" windowKey={`${userId}`} x={x} y={y}>

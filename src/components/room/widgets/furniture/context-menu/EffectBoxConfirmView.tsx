@@ -1,5 +1,6 @@
 import { CSSProperties, FC } from 'react';
-import { LocalizeText } from '../../../../../api';
+import { useThemeLookActive } from '../../../../../plugins/useThemeLookActive';
+import { IsTouchLayout, LocalizeText, useVoltLayout } from '../../../../../api';
 import frank from '../../../../../assets/images/effectbox/frank1.png';
 import { useTintedFrame, VoltCardHeaderView, VoltCardView } from '../../../../../common';
 import { AirSkinButton } from '../../../../../common/air/AirSkinButton';
@@ -22,11 +23,31 @@ export const EffectBoxConfirmView: FC<EffectBoxConfirmViewProps> = (props) => {
     const { roomSession = null } = useRoom();
     const tintedFrameStyle = useTintedFrame(FRAME_COLOR);
 
+    const themed = useThemeLookActive();
+    const touch = IsTouchLayout(useVoltLayout());
+
     const openBox = () => {
         roomSession?.useMultistateItem(objectId);
 
         onClose();
     };
+
+    if (themed || touch) return (
+        <VoltCardView className="volt-effect-dialog" frameStyle={3} isResizable={false} touchPresentation="dialog" uniqueKey="effectbox">
+            <VoltCardHeaderView headerText={LocalizeText('effectbox.name.title')} onCloseClick={onClose} />
+            <div className="volt-effect-dialog-body">
+                <img alt="" src={frank} draggable={false} />
+                <div>
+                    <strong>{LocalizeText('effectbox.header.title')}</strong>
+                    <p>{LocalizeText('effectbox.header.description')}</p>
+                </div>
+            </div>
+            <div className="flex gap-2 p-2">
+                <button className="habbo-btn-secondary flex-1" type="button" onClick={onClose}>{LocalizeText('generic.cancel')}</button>
+                <button className="habbo-btn-primary flex-1" type="button" onClick={openBox}>{LocalizeText('generic.ok')}</button>
+            </div>
+        </VoltCardView>
+    );
 
     return (
         <VoltCardView

@@ -19,6 +19,7 @@ import { Native100Dropmenu } from '../native/NativeDropmenu100';
 import { findNativeNode, nativeCaption, nativeNumber, NativeNode, parseNativeLayout } from '../native/NativeLayout';
 import { Native0Button, Native0Frame, Native0Input } from '../native/NativeWindow0';
 import { NativeWindowShell } from '../native/NativeWindowShell';
+import { ModWindow, useFluidModWindow, ModSelect } from './ModWindow';
 
 const rectOf = (node: NativeNode) => ({ x: nativeNumber(node, 'x'), y: nativeNumber(node, 'y'), width: nativeNumber(node, 'width'), height: nativeNumber(node, 'height') });
 const FRAME_COLOR = 0x418db0;
@@ -97,6 +98,7 @@ export interface ModActionProps {
 // default sanction of that topic), an optional message, "Default sanction" (enabled once the default is known) and "Custom sanction" (the chosen type, checked against the
 // moderator's permissions). Either one sends the sanction and closes the window.
 export const ModActionView: FC<ModActionProps> = ({ userId, userName, settings, x, y, onClose }) => {
+    const fluid = useFluidModWindow();
     const root = useMemo(() => parseNativeLayout(modActionXml), []);
     const topicMenu = rectOf(findNativeNode(root, 'cfh_topics'));
     const sanctionMenu = rectOf(findNativeNode(root, 'sanction_type'));
@@ -225,6 +227,24 @@ export const ModActionView: FC<ModActionProps> = ({ userId, userName, settings, 
 
         onClose();
     };
+
+    if (fluid) {
+        return (
+            <ModWindow type="modAction" windowKey={userName} title={`Mod action on: ${userName}`} x={x} y={y} onClose={onClose}>
+                <ModSelect label={nativeCaption(findNativeNode(root, 'cfh_topics'))} items={topicNames} selected={topicIndex} onSelect={selectTopic} />
+                <div>{nativeCaption(findNativeNode(root, 'message_info'))}</div>
+                <textarea aria-label="Message" rows={5} value={message} onChange={(event) => setMessage(event.target.value)} />
+                <div>{defaultLabel}</div>
+                <button className="habbo-btn-secondary" type="button" disabled={!defaultAvailable || !DEFAULT_SANCTION_CONTRACT_SETTLED} onClick={onDefault}>
+                    {nativeCaption(defaultButton)}
+                </button>
+                <ModSelect label={nativeCaption(findNativeNode(root, 'sanction_type'))} items={SANCTIONS.map((sanction) => sanction.name)} selected={sanctionIndex} onSelect={setSanctionIndex} />
+                <button className="habbo-btn-secondary" type="button" disabled={sanctionIndex >= 0 && HELD_ACTIONS.has(SANCTIONS[sanctionIndex].action)} onClick={onCustom}>
+                    {nativeCaption(customButton)}
+                </button>
+            </ModWindow>
+        );
+    }
 
     return (
         <NativeWindowShell type="modAction" windowKey={userName} x={x} y={y}>

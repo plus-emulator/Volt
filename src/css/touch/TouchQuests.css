@@ -121,6 +121,35 @@ html[data-volt-touch='on'] .draggable-window .volt-card-shell:is(
     right: 0 !important;
 }
 
+/* ---------- Achievements ---------- */
+
+html[data-volt-touch='on'] .draggable-window:not([data-volt-window-mode='float']):has(> .volt-achievements-air) {
+    width: auto;
+    min-width: 0;
+    max-width: none;
+}
+
+html[data-volt-touch='on'] .draggable-window .volt-achievements-air {
+    container-type: inline-size;
+    align-items: center;
+    max-height: calc(var(--volt-visual-height, 100dvh) - 40px) !important;
+}
+
+html[data-volt-touch='on'] .volt-achievements-air .air-achievements-content.volt-card-content-shell {
+    flex-shrink: 1;
+    margin-top: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+}
+
+/* The badge grid and score use a fixed 389px canvas. Keep the header and close target at full size. */
+@container (width < 389px) {
+    html[data-volt-touch='on'] .volt-achievements-air .air-achievements-content {
+        zoom: tan(atan2(100cqw, 389px));
+    }
+}
+
 /* ---------- Reward Track (touch) ---------- */
 
 html[data-volt-touch='on'] .volt-reward-track .volt-reward-track-content.volt-card-content-shell {
@@ -1540,6 +1569,7 @@ html[data-volt-touch='on'] .air-dt-touch-list {
 }
 
 html[data-volt-touch='on'] .air-dt-touch-task {
+    overflow-wrap: anywhere;
     flex: none;
     position: relative;
     width: 100%;
@@ -1588,8 +1618,8 @@ html[data-volt-touch='on'] .air-dt-touch-hint-btn {
     align-items: center;
     justify-content: center;
     flex: none;
-    width: 36px;
-    height: 36px;
+    width: var(--volt-touch-target);
+    height: var(--volt-touch-target);
     margin: -4px -2px;
     border: 0;
     background: transparent;
@@ -1660,6 +1690,7 @@ html[data-volt-touch='on'] .air-dt-touch-footer {
 
 html[data-volt-touch='on'] .air-dt-touch-rewards-box {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 8px;
 }
@@ -1675,6 +1706,7 @@ html[data-volt-touch='on'] .air-dt-touch-reward-label {
 
 html[data-volt-touch='on'] .air-dt-touch-rewards {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 6px;
 }
@@ -1843,6 +1875,7 @@ html[data-volt-touch='on'] .air-quests-touch-list {
 }
 
 html[data-volt-touch='on'] .air-quest-touch-entry {
+    overflow-wrap: anywhere;
     flex: none;
     display: flex;
     flex-direction: column;
@@ -1946,6 +1979,7 @@ html[data-volt-touch='on'] .air-quest-touch-block-header > span {
 
 html[data-volt-touch='on'] .air-quest-touch-block-header:has(.air-quest-touch-timeleft) {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 8px;

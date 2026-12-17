@@ -1,6 +1,6 @@
 import { GetSessionDataManager, RoomObjectType } from '@volt/renderer';
 import { FC, useEffect, useMemo, useRef, useState } from 'react';
-import { ChatEntryType, LocalizeText, ReportState, ReportType } from '../../api';
+import { ChatEntryType, IsTouchLayout, LocalizeText, ReportState, ReportType, useVoltLayout } from '../../api';
 import { DraggableWindow, LayoutAvatarImageView } from '../../common';
 import { useChatHistory, useFriendsState, useHelp, useMessenger } from '../../hooks';
 import { DescribeReportView } from './views/DescribeReportView';
@@ -25,6 +25,7 @@ export const HelpWindow: FC<{ isVisible: boolean; setIsVisible: (isVisible: bool
     setIsVisible,
     onClose
 }) => {
+    const touch = IsTouchLayout(useVoltLayout());
     const { activeReport, setActiveReport } = useHelp();
     const { chatHistory } = useChatHistory();
     const { friends } = useFriendsState();
@@ -158,7 +159,7 @@ export const HelpWindow: FC<{ isVisible: boolean; setIsVisible: (isVisible: bool
     return (
         <HelpAlertContext.Provider value={setAlertKey}>
             {isOpen && (
-                <DraggableWindow windowName="help" disableDrag initialPosition={MODAL_ORIGIN} unconstrainedPosition>
+                <DraggableWindow windowName="help" touchPresentation="float" disableDrag initialPosition={MODAL_ORIGIN} unconstrainedPosition>
                     <div className="volt-help-modal">
                         <div className="volt-help-backdrop" aria-hidden="true" />
                         <section
@@ -172,7 +173,7 @@ export const HelpWindow: FC<{ isVisible: boolean; setIsVisible: (isVisible: bool
                         >
                             <div className="volt-card-header-shell" data-volt-part="window-header">
                                 <span id="volt-help-title" className="volt-card-title" data-volt-part="window-title">
-                                    <HelpFrameTitle text={LocalizeText('help.button.cfh')} width={448} />
+                                    {touch ? LocalizeText('help.button.cfh') : <HelpFrameTitle text={LocalizeText('help.button.cfh')} width={448} />}
                                 </span>
                                 <button type="button" className="volt-card-close-button" data-volt-part="window-close" aria-label={LocalizeText('generic.close')} onClick={handleClose} />
                             </div>

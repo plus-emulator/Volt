@@ -7,8 +7,9 @@ import { Native100Dropmenu } from '../native/NativeDropmenu100';
 import { findNativeNode, nativeCaption, nativeNumber, NativeNode, parseNativeLayout } from '../native/NativeLayout';
 import { Native0Button, Native0Checkbox, Native0Frame, Native0Rows, Native0Scrollbar, Native0Text } from '../native/NativeWindow0';
 import { NativeWindowShell } from '../native/NativeWindowShell';
-import { EvidenceChatlogList, useEvidence } from './EvidenceChatlogList';
+import { EvidenceChatlogList, ModEvidence, useEvidence } from './EvidenceChatlogList';
 import { UserInfoPanel } from './UserInfoPanel';
+import { ModWindow, useFluidModWindow, ModSelect } from './ModWindow';
 
 const rectOf = (node: NativeNode) => ({ x: nativeNumber(node, 'x'), y: nativeNumber(node, 'y'), width: nativeNumber(node, 'width'), height: nativeNumber(node, 'height') });
 const SHADE = 0xa2d6ea;
@@ -73,6 +74,7 @@ export const IssueHandlerView: FC<IssueHandlerProps> = ({
     onOpenRoomVisits,
     onOpenChatlog
 }) => {
+    const fluid = useFluidModWindow();
     const root = useMemo(() => parseNativeLayout(issueHandlerXml), []);
     useIssueManagerStore((state) => state.version);
 
@@ -188,6 +190,59 @@ export const IssueHandlerView: FC<IssueHandlerProps> = ({
         onOpenSendMessage: (userName: string) => onOpenSendMessage(userId, userName)
     });
 
+    const selectIssue = (tracked: typeof current) => {
+        setSelectedIssueId(tracked.issue.issueId);
+
+        if (tracked.issue.reporterUserId !== 0) setEvidenceIssueId(tracked.issue.issueId);
+    };
+    const release = () => {
+        if (finishedRef.current) return;
+
+        releaseBundle(bundle.id, context);
+        finish();
+    };
+
+    if (fluid) {
+        return (
+            <ModWindow type="issueHandler" windowKey={`${bundleId}`} title={nativeCaption(root)} x={x} y={y} height={height} width={width} onClose={onClose}>
+                <div className="mod-handler">
+                    <div>
+                        <div className="mod-list">
+                            {issues.map((tracked) => (
+                                <button key={tracked.issue.issueId} className="mod-issue" type="button" aria-pressed={tracked === current} onClick={() => selectIssue(tracked)}>
+                                    <strong>{tracked.issue.reporterUserName} - {categoryOf(tracked.issue.reportedCategoryId)}</strong>
+                                    <div>{sourceOf(tracked)} - {issueOpenTime(tracked)}</div>
+                                    <div>{tracked.issue.message}</div>
+                                </button>
+                            ))}
+                        </div>
+                        <details>
+                            <summary>Caller User Info</summary>
+                            <UserInfoPanel key={callerId} settings={settings} userId={callerId} {...panelHandlers(callerId)} />
+                        </details>
+                        {reportedShown && (
+                            <details>
+                                <summary>Reported User Info</summary>
+                                <UserInfoPanel key={bundle.reportedUserId} settings={settings} userId={bundle.reportedUserId} {...panelHandlers(bundle.reportedUserId)} />
+                            </details>
+                        )}
+                    </div>
+                    <div>
+                        {evidence && <ModEvidence evidence={evidence} onEnterRoom={onEnterRoom} onOpenRoomTool={onOpenRoomTool} onOpenUserInfo={(userId) => onOpenUserInfo(userId, chatRect)} />}
+                    </div>
+                </div>
+                <ModSelect label={nativeCaption(buttonNode('cfh_topics'))} items={topicNames} selected={topicIndex} disabled={categoryId === CATEGORY_NO_TOPIC} onSelect={setChosenTopic} />
+                <label><input checked={autoNext} type="checkbox" onChange={(event) => setAutoNext(event.target.checked)} />{nativeCaption(buttonNode('handle_next_text'))}</label>
+                <div className="mod-actions">
+                    <button className="habbo-btn-danger" type="button" disabled={closeHeld} onClick={() => closeAs(CLOSE_USELESS)}>{nativeCaption(buttonNode('close_useless'))}</button>
+                    <button className="habbo-btn-secondary" type="button" disabled={closeHeld} onClick={() => closeAs(CLOSE_RESOLVED)}>{nativeCaption(buttonNode('close_resolved'))}</button>
+                    <button className="habbo-btn-secondary" type="button" onClick={release}>{nativeCaption(buttonNode('release'))}</button>
+                    <button className="habbo-btn-secondary" type="button" disabled>{nativeCaption(buttonNode('close_sanction'))}</button>
+                </div>
+            </ModWindow>
+        );
+    }
+
     return (
         <NativeWindowShell type="issueHandler" windowKey={`${bundleId}`} x={x} y={y}>
             <Native0Frame caption={nativeCaption(root)} height={height} width={width} onClose={() => onClose()} minHeight={390} minWidth={750} onResize={(_, h) => {
@@ -217,11 +272,7 @@ export const IssueHandlerView: FC<IssueHandlerProps> = ({
                 <div className="native0-list" style={{ left: 0, top: yIssues, width: 280, height: rows.issues, willChange: 'transform' }}>
                     <div style={{ position: 'absolute', left: 0, top: 0, width: 280, height: Math.max(rows.issues, issues.length * 16) }}>
                         {issues.map((tracked, index) => (
-                            <div key={tracked.issue.issueId} style={{ position: 'absolute', left: 0, top: index * 16, width: 280, height: 16, cursor: 'pointer' }} onClick={() => {
-                                setSelectedIssueId(tracked.issue.issueId);
-
-                                if (tracked.issue.reporterUserId !== 0) setEvidenceIssueId(tracked.issue.issueId);
-                            }}>
+                            <div key={tracked.issue.issueId} style={{ position: 'absolute', left: 0, top: index * 16, width: 280, height: 16, cursor: 'pointer' }} onClick={() => selectIssue(tracked)}>
                                 <Native0Text clip height={13} text={tracked.issue.reporterUserName ?? ''} width={78} x={itemX(region, 'reporter').x} y={0} />
                                 <Native0Text bold={tracked.issue.issueId === primary?.issue.issueId && issues.length > 1} clip height={13} text={categoryOf(tracked.issue.reportedCategoryId)} width={110} x={itemX(region, 'category').x} y={0} />
                                 <Native0Text clip height={13} text={sourceOf(tracked)} width={60} x={itemX(region, 'type').x} y={0} />
@@ -270,12 +321,7 @@ export const IssueHandlerView: FC<IssueHandlerProps> = ({
                         width={110}
                         x={itemX(buttonNode('buttons'), 'release').x}
                         y={itemX(buttonNode('buttons'), 'release').y}
-                        onClick={() => {
-                            if (finishedRef.current) return;
-
-                            releaseBundle(bundle.id, context);
-                            finish();
-                        }}
+                        onClick={release}
                     />
                     <Native0Checkbox checked={autoNext} x={itemX(buttonNode('buttons'), 'handle_next_checkbox').x} y={itemX(buttonNode('buttons'), 'handle_next_checkbox').y} onToggle={() => setAutoNext((value) => !value)} />
                     <Native0Text color={0xffffff} glow={HANDLER_GLOW} text={nativeCaption(buttonNode('handle_next_text'))} width={153} x={itemX(buttonNode('buttons'), 'handle_next_text').x} y={itemX(buttonNode('buttons'), 'handle_next_text').y} />

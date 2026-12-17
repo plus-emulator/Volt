@@ -96,7 +96,7 @@ export const WiredMonitorTabView = (props: WiredMonitorTabViewProps) => {
                                     <div key={stat.label} className="volt-wt-stat-row">
                                         <span className="volt-wt-stat-label">{stat.label}</span>
                                         {!!stat.value && (
-                                            <span className="volt-wt-stat-value" style={stat.color ? { color: `#${stat.color}` } : undefined}>
+                                            <span className="volt-wt-stat-value" data-normal={stat.color === MONITOR_COLOR_GREEN} style={stat.color ? { color: `#${stat.color}` } : undefined}>
                                                 {stat.value}
                                             </span>
                                         )}

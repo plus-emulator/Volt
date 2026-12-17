@@ -1,5 +1,9 @@
 import { FC, useEffect, useState } from 'react';
-import { LocalizeText } from '../../../../api';
+import { IsTouchLayout, LocalizeText, localizeWithFallback, useVoltLayout } from '../../../../api';
+import { useThemeLookActive } from '../../../../plugins/useThemeLookActive';
+import clubIcon from '../../../../assets/images/snowstorm/air/hc_icon.png';
+import snowball from '../../../../assets/images/snowstorm/air/ui_ball.png';
+import teaser from '../../../../assets/images/snowstorm/air/quick_play_teaser.png';
 import { VoltCardHeaderView, VoltCardView } from '../../../../common';
 import { SnowWarLobbyPlayer } from '../../../../api/snowwar';
 import { SnowWarAnimation, SnowWarBitmap, SnowWarBox } from './SnowWarBitmap';
@@ -8,6 +12,14 @@ import { SnowWarStrokeText, SnowWarText, SnowWarThickButton } from './SnowWarTex
 
 // GamesMainViewController.INSTRUCTION_ASSETS / INSTRUCTION_FRAME_COUNTS, 1000 ms per frame.
 const INSTRUCTION_ASSETS = [ 'move_', 'throw_1_', 'throw_2_', 'throw_3_', 'balls_' ];
+const TOUCH_INSTRUCTIONS = [
+    'Tap the snow to move. Drag to look around.',
+    'Tap an opponent to throw a snowball.',
+    'Choose Quick and tap the snow to aim at a tile.',
+    'Choose Long lob or Short lob to throw over obstacles.',
+    'Hold the snowball counter to make more snowballs.'
+];
+
 const INSTRUCTION_FRAME_COUNTS = [ 4, 4, 5, 5, 5 ];
 const TOKEN_OFFERS = [ 'GET_SNOWWAR_TOKENS', 'GET_SNOWWAR_TOKENS2', 'GET_SNOWWAR_TOKENS3' ];
 const BLUE = 0x1077ac;
@@ -41,8 +53,13 @@ export interface SnowWarGamesMainViewProps
 export const SnowWarGamesMainView: FC<SnowWarGamesMainViewProps> = props =>
 {
     const { freeGamesLeft, hasUnlimitedGames, blockLength, leaderboardEnabled, lobby, onClose, onPlay, onBuyTokens, onOpenClubCenter, onShowLeaderboard, onCancelLobby } = props;
+    const themed = useThemeLookActive();
     const [ instructionsVisible, setInstructionsVisible ] = useState(false);
     const [ page, setPage ] = useState(0);
+    const touch = IsTouchLayout(useVoltLayout());
+    const instruction = touch
+        ? localizeWithFallback(`snowwar.touch.instructions.${ page + 1 }`, TOUCH_INSTRUCTIONS[page])
+        : LocalizeText(`snowwar.instructions.${ page + 1 }`);
     const [ hoveredOffer, setHoveredOffer ] = useState<string>(null);
     // changeBlockStatus: a one-second Timer counts the block down on the Play button.
     const [ blockTicks, setBlockTicks ] = useState<{ length: number; ticks: number }>({ length: 0, ticks: 0 });
@@ -86,8 +103,64 @@ export const SnowWarGamesMainView: FC<SnowWarGamesMainViewProps> = props =>
         else onBuyTokens(TOKEN_OFFERS[0]);
     };
 
+    if(themed && !lobby) return (
+        <VoltCardView className="snowwar-launcher" frameStyle={3} isResizable={false} uniqueKey="snowwar-games-main" touchPresentation="dialog">
+            <VoltCardHeaderView headerText={LocalizeText('games.main.title')} onCloseClick={onClose} />
+            <div className="snowwar-launcher-body">
+                <div className="snowwar-launcher-poster">
+                    <div className="snowwar-launcher-logo" role="img" aria-label="SnowStorm" />
+                    {instructionsVisible ? (
+                        <>
+                            <div className="snowwar-launcher-animation">
+                                <SnowWarAnimation key={page} frames={INSTRUCTION_FRAME_COUNTS[page]} interval={1000} prefix={INSTRUCTION_ASSETS[page]} x={0} y={0} width={250} height={166} />
+                            </div>
+                            <strong aria-live="polite">{instruction}</strong>
+                        </>
+                    ) : (
+                        <>
+                            <strong>{LocalizeText('snowwar.descriptionHeader')}</strong>
+                            <span>{LocalizeText('snowwar.descriptionBody')}</span>
+                            <img src={teaser} alt="" draggable={false} />
+                        </>
+                    )}
+                </div>
+                {instructionsVisible ? (
+                    <div className="snowwar-launcher-actions">
+                        <button className="habbo-btn-secondary" type="button" aria-label={localizeWithFallback('generic.previous', 'Previous')} onClick={() => showPage(page - 1)}>‹</button>
+                        <button className="habbo-btn-secondary" type="button" onClick={() => setInstructionsVisible(false)}>
+                            {LocalizeText('snowwar.instructions.back')} ({page + 1}/{INSTRUCTION_ASSETS.length})
+                        </button>
+                        <button className="habbo-btn-secondary" type="button" aria-label={localizeWithFallback('generic.next', 'Next')} onClick={() => showPage(page + 1)}>›</button>
+                    </div>
+                ) : (
+                    <div className="snowwar-launcher-actions">
+                        <button className="habbo-btn-secondary" type="button" onClick={() => showPage(page)}>{LocalizeText('snowwar.instructions.link')}</button>
+                        {leaderboardEnabled && <button className="habbo-btn-secondary" type="button" onClick={onShowLeaderboard}>{LocalizeText('snowwar.leaderboards.link')}</button>}
+                    </div>
+                )}
+                {gamesLeftVisible && (
+                    <div className="snowwar-launcher-tokens">
+                        <span>{LocalizeText('snowwar.games_left')} <b>{freeGamesLeft}</b></span>
+                        <div className="snowwar-launcher-actions">
+                            <span>{LocalizeText('snowwar.buy_more_games')}</span>
+                            {[10, 100, 300].map((amount, index) => (
+                                <button key={amount} className="habbo-btn-secondary" type="button" onClick={() => onBuyTokens(TOKEN_OFFERS[index])}>
+                                    <img src={snowball} alt="" />+{amount}
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+                )}
+                <button className="snowwar-launcher-club" type="button" onClick={onOpenClubCenter}>
+                    <img alt="" src={clubIcon} />{LocalizeText('snowwar.get_more_games')}
+                </button>
+                {playVisible && <button className="snowwar-play-button habbo-btn-primary" type="button" disabled={blocked} onClick={play}>{playCaption}</button>}
+            </div>
+        </VoltCardView>
+    );
+
     return (
-        <VoltCardView className="snowwar-window snowwar-games-main" frameStyle={3} isResizable={false} uniqueKey="snowwar-games-main" style={{ width: 413, height: 530 }}>
+        <VoltCardView className="snowwar-window snowwar-games-main" frameStyle={3} isResizable={false} uniqueKey="snowwar-games-main" touchPresentation={lobby ? 'dialog' : undefined} style={{ width: 413, height: 530 }}>
             <VoltCardHeaderView headerText={LocalizeText('games.main.title')} onCloseClick={onClose} />
             <div className="snowwar-frame-content" style={{ width: 407, height: 491 }}>
                 <SnowWarBitmap bitmap="quick_play_background" name="quick_play_background" x={0} y={0} width={407} height={355} />
@@ -114,7 +187,7 @@ export const SnowWarGamesMainView: FC<SnowWarGamesMainViewProps> = props =>
                                 <SnowWarBox className="snowwar-clickable" name="instructions_next" x={345} y={140} width={50} height={50} onClick={() => showPage(page + 1)}>
                                     <SnowWarBitmap bitmap="scroll_right" x={0} y={0} width={50} height={50} />
                                 </SnowWarBox>
-                                <SnowWarText align="center" bold className="snowwar-text--max-2" color={BLUE} name="instruction_text" size={16} text={LocalizeText(`snowwar.instructions.${ page + 1 }`)} wrap x={63} y={269} width={280} height={21} />
+                                <SnowWarText align="center" bold className="snowwar-text--max-2" color={BLUE} name="instruction_text" size={16} text={instruction} wrap x={63} y={269} width={280} height={21} />
                                 <SnowWarBox name="page_list" x={141} y={239} width={125} height={25}>
                                     {INSTRUCTION_ASSETS.map((_, index) => (
                                         <SnowWarBox key={index} className="snowwar-clickable" name={`page_${ index }`} x={index * 25} y={0} width={25} height={25} onClick={() => showPage(index)}>

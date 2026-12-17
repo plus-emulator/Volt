@@ -96,7 +96,7 @@ export const ImagePositionEditorView: FC<Props> = (props) => {
     const clampedTop = Math.max(0, Math.min(PAD_H, dotTop));
 
     return (
-        <VoltCardView className="no-resize" uniqueKey="image-position-editor" theme="primary-slim">
+        <VoltCardView className="no-resize w-[min(360px,calc(100vw-16px))]" touchPresentation="dialog" uniqueKey="image-position-editor" theme="primary-slim">
             <VoltCardHeaderView headerText={LocalizeText('image.position.editor.title')} onCloseClick={cancel} />
             <VoltCardContentView>
                 <div className="flex flex-col gap-2">
@@ -106,7 +106,7 @@ export const ImagePositionEditorView: FC<Props> = (props) => {
                         onPointerDown={onPointerDown}
                         onPointerMove={onPointerMove}
                         onPointerUp={onPointerUp}
-                        className="relative cursor-crosshair self-center rounded border border-black/30 bg-[#1b2733]"
+                        className="relative touch-none cursor-crosshair self-center rounded border border-black/30 bg-[#1b2733]"
                         style={{ width: PAD_W, height: PAD_H }}
                     >
                         {/* center crosshair */}

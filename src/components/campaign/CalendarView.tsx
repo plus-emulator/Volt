@@ -1,6 +1,6 @@
 import { GetSessionDataManager } from '@volt/renderer';
 import { FC, useEffect, useRef, useState } from 'react';
-import { CalendarItemState, ICalendarItem, LocalizeText } from '../../api';
+import { CalendarItemState, IsTouchLayout, useVoltLayout, ICalendarItem, LocalizeText } from '../../api';
 import { Permission } from '../../api/permissions';
 import backIcon from '../../assets/images/campaign/back.png';
 import forwardIcon from '../../assets/images/campaign/forward.png';
@@ -32,7 +32,7 @@ const BACKGROUND_COLOR = 0x0e0f1f;
 
 const itemListWidth = (count: number) => count * ITEM_WIDTH + Math.max(0, count - 1) * ITEM_GAP;
 
-const getScrollerWidth = () => itemListWidth(Math.max(1, Math.floor((window.innerWidth - STAGE_MARGIN) / (ITEM_WIDTH + ITEM_GAP))));
+const getScrollerWidth = () => IsTouchLayout() ? Math.min(window.innerWidth - 16, 820) : itemListWidth(Math.max(1, Math.floor((window.innerWidth - STAGE_MARGIN) / (ITEM_WIDTH + ITEM_GAP))));
 
 const STATE_MESSAGES: Record<number, string> = {
     [CalendarItemState.STATE_UNLOCKED]: 'campaign.calendar.info.unlocked',
@@ -42,6 +42,7 @@ const STATE_MESSAGES: Record<number, string> = {
 };
 
 export const CalendarView: FC<CalendarViewProps> = ({ onClose, openPackage, receivedProducts, currentDay, numDays, openedDays, missedDays }) => {
+    const touch = IsTouchLayout(useVoltLayout());
     const [selectedDay, setSelectedDay] = useState(currentDay);
     const [scrollerWidth, setScrollerWidth] = useState(getScrollerWidth);
     const [receivedDay, setReceivedDay] = useState(-1);
@@ -103,6 +104,7 @@ export const CalendarView: FC<CalendarViewProps> = ({ onClose, openPackage, rece
     return (
         <VoltCardView
             className="volt-campaign-calendar"
+            touchPresentation="dialog"
             frameStyle={3}
             isResizable={false}
             nativeShadow
@@ -132,26 +134,26 @@ export const CalendarView: FC<CalendarViewProps> = ({ onClose, openPackage, rece
                     <NativeText
                         transparent
                         background={BACKGROUND_COLOR}
-                        maxWidth={500}
+                        maxWidth={touch ? scrollerWidth - 110 : 500}
                         overrides={{ size: 20, color: 0x7ecaed }}
                         text={heading}
                         textStyle="ubuntu_condensed_title"
                     />
-                    <NativeText transparent background={BACKGROUND_COLOR} maxWidth={500} overrides={{ color: 0xffffff }} text={body} textStyle="u_regular" />
+                    <NativeText transparent background={BACKGROUND_COLOR} maxWidth={touch ? scrollerWidth - 110 : 500} overrides={{ color: 0xffffff }} text={body} textStyle="u_regular" />
                 </div>
                 <button
                     aria-label="Back"
                     className="volt-calendar-arrow"
                     style={{ left: ARROW_MARGIN, backgroundImage: `url(${backIcon})` }}
                     type="button"
-                    onMouseDown={() => selectDay(selectedDay - 1)}
+                    onClick={() => selectDay(selectedDay - 1)}
                 />
                 <button
                     aria-label="Forward"
                     className="volt-calendar-arrow"
                     style={{ left: scrollerWidth - ARROW_MARGIN - ARROW_WIDTH, backgroundImage: `url(${forwardIcon})` }}
                     type="button"
-                    onMouseDown={() => selectDay(selectedDay + 1)}
+                    onClick={() => selectDay(selectedDay + 1)}
                 />
                 {isModerator && (
                     <AirSkinButton

@@ -6,6 +6,7 @@ import roomVisitsXml from '../../../assets/mod-tools/xml/roomvisits_frame.xml?ra
 import { NativeWindowShell } from '../native/NativeWindowShell';
 import { findNativeNode, nativeCaption, nativeNumber, nativeScaledRect, NativeNode, parseNativeLayout } from '../native/NativeLayout';
 import { Native0Frame, Native0Rows, Native0Scrollbar, Native0Text } from '../native/NativeWindow0';
+import { ModWindow, useFluidModWindow } from './ModWindow';
 
 const rectOf = (node: NativeNode) => ({ x: nativeNumber(node, 'x'), y: nativeNumber(node, 'y'), width: nativeNumber(node, 'width'), height: nativeNumber(node, 'height') });
 const SHADE = 0xa2d6ea;
@@ -27,6 +28,7 @@ export interface RoomVisitsProps {
 // (caption "Room visits: <name>"). One 14px row per visit, the first one shaded; the room name opens the room tool, "Enter" goes to the room. The list scrolls with the
 // style 0 scrollbar, which takes 17px of the list width only while the rows do not fit.
 export const RoomVisitsView: FC<RoomVisitsProps> = ({ userId, x, y, width, height, onClose, onResize, onOpenRoomTool, onEnterRoom }) => {
+    const fluid = useFluidModWindow();
     const root = useMemo(() => parseNativeLayout(roomVisitsXml), []);
     const row = rectOf(findNativeNode(root, 'visitrow'));
     const timeNode = findNativeNode(root, 'time_txt');
@@ -65,6 +67,23 @@ export const RoomVisitsView: FC<RoomVisitsProps> = ({ userId, x, y, width, heigh
     const enter = nativeScaledRect(enterNode, rowChange, 0);
     const rowColors = data.rooms.map((_, index) => (index % 2 === 0 ? SHADE : 0xffffff));
     const clamped = Math.max(0, Math.min(Math.max(0, contentHeight - viewHeight), offset));
+
+    if (fluid) {
+        return (
+            <ModWindow type="roomVisits" windowKey={`${userId}`} title={`Room visits: ${data.userName}`} x={x} y={y} height={Math.max(height, 340)} width={Math.max(width, 400)} onClose={onClose}>
+                <div className="mod-list">
+                    {!data.rooms.length && <div>No room visits</div>}
+                    {data.rooms.map((room, index) => (
+                        <div key={index} className="mod-row">
+                            <button className="mod-link" type="button" onClick={() => onOpenRoomTool(room.roomId)}>{room.roomName}</button>
+                            <time>{pad(room.enterHour)}:{pad(room.enterMinute)}</time>
+                            <button className="habbo-btn-secondary" type="button" onClick={() => onEnterRoom(room.roomId)}>{enterCaption}</button>
+                        </div>
+                    ))}
+                </div>
+            </ModWindow>
+        );
+    }
 
     return (
         <NativeWindowShell type="roomVisits" windowKey={`${userId}`} x={x} y={y}>

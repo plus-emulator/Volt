@@ -1,5 +1,6 @@
 import { FC, useEffect, useState } from 'react';
-import { GetConfigurationValue, LocalizeText } from '../../../../api';
+import { useThemeLookActive } from '../../../../plugins/useThemeLookActive';
+import { GetConfigurationValue, IsTouchLayout, LocalizeText, localizeWithFallback, useVoltLayout } from '../../../../api';
 import { SnowWarLeaderboard, SnowWarLeaderboardEntry, SnowWarLeaderboardKind, SnowWarLeaderboardRequest } from '../../../../api/snowwar';
 import { LayoutBadgeImageView, VoltCardHeaderView, VoltCardView } from '../../../../common';
 import { SnowWarAvatarImage } from './SnowWarAvatarImage';
@@ -41,6 +42,8 @@ const isWeekly = (state: number) => state >= 2 && state <= 4;
 /** `snowwar_leaderboard` frame (437x511), LeaderboardViewController + LeaderboardTable. */
 export const SnowWarLeaderboardView: FC<SnowWarLeaderboardViewProps> = ({ leaderboard, ownUserId, onRequest, onOpenProfile, onOpenGroup, onClose }) =>
 {
+    const themed = useThemeLookActive();
+    const touch = IsTouchLayout(useVoltLayout());
     const viewSize = GetConfigurationValue<number>('games.highscores.viewSize', 8);
     const windowSize = GetConfigurationValue<number>('games.highscores.windowSize', 50);
     const scrolling = GetConfigurationValue<boolean>('games.highscores.scrolling.enabled', true);
@@ -156,6 +159,70 @@ export const SnowWarLeaderboardView: FC<SnowWarLeaderboardViewProps> = ({ leader
 
     const scrollImage = (direction: 'up' | 'down', state: string) => setScrollImages(images => ({ ...images, [direction]: state }));
 
+    const weekLabel = nextWeekVisible && current ? `${ current.year }/${ current.week }` : LocalizeText('snowwar.leaderboard.this_week');
+    const resetText = localizeSnowWar('snowwar.leaderboard.weekly_reset', {
+        days: Math.floor(resetMinutes / 1440),
+        hours: Math.floor(resetMinutes / 60) % 24,
+        minutes: resetMinutes % 60
+    });
+
+    if(themed || touch)
+    {
+        const previous = localizeWithFallback('generic.previous', 'Previous');
+        const next = localizeWithFallback('generic.next', 'Next');
+        const group = table.state === 4 || table.state === 5;
+        const friends = table.state === 0 || table.state === 3;
+        const filters = [
+            { label: 'snowwar.leaderboard.all', weekly: 2, total: 1 },
+            { label: 'snowwar.leaderboard.friends', weekly: 3, total: 0 },
+            { label: 'people.groups.title', weekly: 4, total: 5 }
+        ];
+        const selected = filters[group ? 2 : friends ? 1 : 0];
+
+        return (
+            <VoltCardView className="snowwar-launcher" frameStyle={3} isResizable={false} uniqueKey="snowwar-leaderboard" touchPresentation="dialog">
+                <VoltCardHeaderView headerText={LocalizeText('snowwar.leaderboards.link')} onCloseClick={onClose} />
+                <div className="snowwar-launcher-body">
+                    <div className="snowwar-launcher-actions">
+                        {filters.map(filter => (
+                            <button type="button" className="habbo-btn-secondary" key={filter.label} aria-pressed={selected === filter} onClick={() => show(weekly ? filter.weekly : filter.total)}>
+                                {LocalizeText(filter.label)}
+                            </button>
+                        ))}
+                    </div>
+                    <div className="snowwar-launcher-actions">
+                        {previousWeekVisible && <button type="button" className="habbo-btn-secondary" aria-label={previous} onClick={() => show(table.state, table.weekOffset + 1)}>‹</button>}
+                        <button type="button" className="habbo-btn-secondary" aria-pressed={weekly} onClick={() => show(selected.weekly)}>{weekLabel}</button>
+                        <button type="button" className="habbo-btn-secondary" aria-pressed={!weekly} onClick={() => show(selected.total)}>{LocalizeText('snowwar.leaderboard.all_time')}</button>
+                        {nextWeekVisible && <button type="button" className="habbo-btn-secondary" aria-label={next} onClick={() => show(table.state, table.weekOffset - 1)}>›</button>}
+                    </div>
+                    <div className="snowwar-ranking" aria-busy={table.waiting}>
+                        {!visible.length && <span>{table.waiting ? localizeWithFallback('generic.loading', 'Loading…') : localizeWithFallback('snowwar.leaderboard.empty', 'No scores yet.')}</span>}
+                        {visible.map(entry => (
+                            <button type="button" key={entry.userId} onClick={() => entry.gender === 'g' ? onOpenGroup(entry.userId) : onOpenProfile(entry.userId)}>
+                                <b>{entry.rank}</b>
+                                <span>
+                                    {entry.gender === 'g'
+                                        ? <LayoutBadgeImageView badgeCode={entry.figure} isGroup />
+                                        : <SnowWarAvatarImage direction={2} figure={entry.figure} gender={entry.gender} name="avatarImage" setType="head" x={0} y={0} width={44} height={40} />}
+                                </span>
+                                <span>{entry.name}</span>
+                                <b>{entry.score}</b>
+                            </button>
+                        ))}
+                    </div>
+                    {scrolling && (canScrollUp || canScrollDown) && (
+                        <div className="snowwar-launcher-actions">
+                            <button type="button" className="habbo-btn-secondary" disabled={!canScrollUp} onClick={scrollUp}>{previous}</button>
+                            <button type="button" className="habbo-btn-secondary" disabled={!canScrollDown} onClick={scrollDown}>{next}</button>
+                        </div>
+                    )}
+                    {resetVisible && <span>{resetText}</span>}
+                </div>
+            </VoltCardView>
+        );
+    }
+
     return (
         <VoltCardView className="snowwar-window snowwar-leaderboard-window" frameStyle={3} isResizable={false} uniqueKey="snowwar-leaderboard" style={{ width: 437, height: 511 }}>
             <VoltCardHeaderView headerText={caption} onCloseClick={onClose} />
@@ -163,7 +230,7 @@ export const SnowWarLeaderboardView: FC<SnowWarLeaderboardViewProps> = ({ leader
                 <SnowWarBitmap bitmap="leaderboard_bg" name="background" x={0} y={0} width={431} height={472} />
                 <SnowWarBox className="snowwar-clickable" name="this_week_region" x={107} y={0} width={119} height={28} onClick={() => table.state === 0 ? show(3) : table.state === 1 ? show(2) : table.state === 5 ? show(4) : null}>
                     <SnowWarBitmap bitmap={allTimeActive ? 'left_blue' : 'left_black'} name="this_week_image" x={0} y={0} width={119} height={28} />
-                    <SnowWarText align="center" bold color={allTimeActive ? 0 : 0xffffff} name="this_week_text" size={12} text={nextWeekVisible && current ? `${ current.year }/${ current.week }` : LocalizeText('snowwar.leaderboard.this_week')} x={0} y={5} width={119} height={17} />
+                    <SnowWarText align="center" bold color={allTimeActive ? 0 : 0xffffff} name="this_week_text" size={12} text={weekLabel} x={0} y={5} width={119} height={17} />
                 </SnowWarBox>
                 <SnowWarBox className="snowwar-clickable" name="all_time_region" x={226} y={0} width={119} height={28} onClick={() => table.state === 2 ? show(1) : table.state === 3 ? show(0) : table.state === 4 ? show(5) : null}>
                     <SnowWarBitmap bitmap={allTimeActive ? 'right_black' : 'right_blue'} name="all_time_image" x={0} y={0} width={119} height={28} />
@@ -224,11 +291,7 @@ export const SnowWarLeaderboardView: FC<SnowWarLeaderboardViewProps> = ({ leader
                         name="reset_text"
                         size={14}
                         strokeColor={BLUE}
-                        text={localizeSnowWar('snowwar.leaderboard.weekly_reset', {
-                            days: Math.floor(resetMinutes / 60 / 24),
-                            hours: Math.floor((resetMinutes - (Math.floor(resetMinutes / 60 / 24) * 24 * 60)) / 60),
-                            minutes: resetMinutes % 60
-                        })}
+                        text={resetText}
                         x={251}
                         y={397}
                         width={49}

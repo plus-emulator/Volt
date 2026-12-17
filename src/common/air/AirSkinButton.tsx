@@ -225,7 +225,7 @@ export interface AirButtonOptions {
 /**
  * An AIR button (ButtonController). The caption label is sized to its text plus the layout margins and the button is
  * resized to the label (width = 0, expand_to_accommodate_children), never below width_min. A width or height set by the call
- * site's layout acts like width_min / the layout height. The label sits at floor(button / 2) - floor(label / 2) on both axes.
+ * site's layout acts like width_min / the layout height.
  * A disabled button draws its caption at half alpha.
  */
 export function useAirButton<T extends HTMLElement>({
@@ -293,10 +293,6 @@ export function useAirButton<T extends HTMLElement>({
             background={0xf2f2f2}
             className="air-skin-button__caption"
             overrides={overrides}
-            style={{
-                left: `calc(max(0px, round(down, 50%, 1px) - ${Math.floor(labelWidth / 2)}px) + ${left}px)`,
-                top: `calc(max(0px, round(down, 50%, 1px) - ${Math.floor(labelHeight / 2)}px) + ${top}px)`
-            }}
             text={caption}
             textStyle={fontStyle}
         />

@@ -1,6 +1,6 @@
 import { CreateFlatMessageComposer, GetSessionDataManager } from '@volt/renderer';
 import { FC, PointerEvent, ReactNode, RefObject, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { CreateLinkEvent, GetConfigurationValue, IRoomModel, LocalizeText, SendMessageComposer } from '../../../api';
+import { CreateLinkEvent, GetConfigurationValue, IRoomModel, IsPhoneLayout, LocalizeText, SendMessageComposer, useVoltLayout } from '../../../api';
 import scrollThumb from '../../../assets/images/habbo-skin/slices/scroll-thumb-v.png';
 import scrollThumbPressed from '../../../assets/images/habbo-skin/slices/scroll-thumb-v-pressed.png';
 import vipIconBig from '../../../assets/images/navigator/air/icon-vip-big.png';
@@ -278,12 +278,13 @@ export const NavigatorRoomCreatorView: FC = () => {
         );
     };
 
+    const isPhone = IsPhoneLayout(useVoltLayout());
     const showVipPromo = clubLevel < 2 && !GetConfigurationValue<boolean>('habbo_club_buy_disabled', false);
 
     if (!isCreatorOpen || !position) return null;
 
     return (
-        <VoltCardView key={showVersion} uniqueKey="navigator-room-creator" handleSelector=".volt-room-creator-air__caption" frameStyle={3} isResizable={false} touchPresentation="full" dragStyle={{ filter: 'drop-shadow(2.828px 2.828px 2px rgba(0, 0, 0, 0.349))' }} initialPosition={position} unconstrainedPosition={true} onPositionChange={onPositionChange} className="volt-room-creator-air" role="dialog" aria-label={LocalizeText('navigator.createroom.title')}>
+        <VoltCardView key={showVersion} uniqueKey="navigator-room-creator" handleSelector=".volt-room-creator-air__caption" frameStyle={3} isResizable={false} touchPresentation={isPhone ? 'full' : 'dialog'} dragStyle={{ filter: 'drop-shadow(2.828px 2.828px 2px rgba(0, 0, 0, 0.349))' }} initialPosition={position} unconstrainedPosition={true} onPositionChange={onPositionChange} className="volt-room-creator-air" role="dialog" aria-label={LocalizeText('navigator.createroom.title')}>
             <div className="volt-card-header-shell volt-room-creator-air__caption" data-volt-part="window-header">
                 <span className="volt-card-title volt-room-creator-air__title" data-volt-part="window-title">
                     <NativeCenteredField className="volt-room-creator-air__title-field" width={565}>
@@ -377,14 +378,10 @@ export const NavigatorRoomCreatorView: FC = () => {
             />
 
             <button type="button" className="volt-room-creator-air__button volt-room-creator-air__button--create" onClick={createRoom}>
-                <NativeCenteredField width={96}>
-                    <NativeText text={LocalizeText('navigator.createroom.create')} textStyle="button_bold" background={0xffffff} overrides={{ kerning: false }} transparent nativeResolution />
-                </NativeCenteredField>
+                {LocalizeText('navigator.createroom.create')}
             </button>
             <button type="button" className="volt-room-creator-air__button volt-room-creator-air__button--cancel" onClick={closeCreator}>
-                <NativeCenteredField width={98}>
-                    <NativeText text={LocalizeText('generic.cancel')} textStyle="button_regular" background={0xffffff} overrides={{ kerning: false }} transparent nativeResolution />
-                </NativeCenteredField>
+                {LocalizeText('generic.cancel')}
             </button>
 
             <span className="volt-room-creator-air__label volt-room-creator-air__label--layout">

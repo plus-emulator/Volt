@@ -3,6 +3,9 @@
 }
 
 .volt-floorplan-window {
+    max-width: 100vw;
+    max-height: 100dvh;
+
     /* two pixel then one pixel step on every corner, the cut of the running client's bordered boxes */
     --fp-stair-corners: polygon(2px 0, calc(100% - 2px) 0, calc(100% - 2px) 1px, calc(100% - 1px) 1px, calc(100% - 1px) 2px, 100% 2px, 100% calc(100% - 2px), calc(100% - 1px) calc(100% - 2px), calc(100% - 1px) calc(100% - 1px), calc(100% - 2px) calc(100% - 1px), calc(100% - 2px) 100%, 2px 100%, 2px calc(100% - 1px), 1px calc(100% - 1px), 1px calc(100% - 2px), 0 calc(100% - 2px), 0 2px, 1px 2px, 1px 1px, 2px 1px);
     /* the outer panels only lose their right corners */
@@ -21,11 +24,34 @@
     --volt-card-frame-3-line: #6a3a00;
     width: 662px;
     height: 600px;
-    min-width: 662px !important;
-    min-height: 600px !important;
-    max-width: 1380px !important;
-    max-height: 900px !important;
+    min-width: min(662px, 100vw) !important;
+    min-height: min(600px, 100dvh) !important;
+    max-width: min(1380px, 100vw) !important;
+    max-height: min(900px, 100dvh) !important;
     padding: 33px 0 0 !important;
+}
+
+@media (max-width: 661px) {
+    .fp-bc:not(.is-touch) .fp-tools {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .fp-bc:not(.is-touch) .fp-tools .fp-tool {
+        position: relative;
+        left: auto;
+    }
+
+    .fp-bc:not(.is-touch) .fp-tool-divider {
+        display: none;
+    }
+
+    .fp-bc:not(.is-touch) .fp-bc-colormap,
+    .fp-bc:not(.is-touch) .fp-bc-colormap-track {
+        width: 100%;
+        background-size: 100% 100%;
+    }
 }
 
 .volt-floorplan-window.volt-card-shell.volt-card-frame-3::after {
@@ -302,9 +328,26 @@
 
 .fp-panel-body {
     display: flex;
+    flex-direction: column;
     gap: 8px;
     flex: 1 1 auto;
     min-height: 0;
+}
+
+.fp-panel-body :is(.fp-bc-colormap, .fp-bc-wall-slider) {
+    position: relative;
+    left: auto;
+    width: 100%;
+    flex: none;
+}
+
+.fp-panel-body :is(.fp-bc-colormap-track, .fp-bc-wall-slider-track) {
+    width: 100%;
+    background-size: 100% 100%;
+}
+
+.fp-panel-body .fp-bc-wall-slider-track {
+    background-size: 100% 2px;
 }
 
 .fp-stage {
@@ -496,6 +539,20 @@
     gap: 12px;
     flex: 0 0 auto;
     padding-top: 4px;
+}
+
+@media (max-width: 1010px) {
+    .fp-body .fp-footer .fp-btn {
+        min-width: 0;
+        padding-inline: 12px;
+        font-size: 15px;
+        white-space: normal;
+    }
+
+    .fp-panel-head :is(.fp-panel-title, .fp-panel-info) {
+        font-size: 13px;
+        white-space: normal;
+    }
 }
 
 .fp-footer-middle {

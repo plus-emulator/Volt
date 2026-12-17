@@ -15,6 +15,7 @@ import roomToolXml from '../../../assets/mod-tools/xml/roomtool_frame.xml?raw';
 import { NativeWindowShell } from '../native/NativeWindowShell';
 import { findNativeNode, nativeCaption, nativeNumber, NativeNode, parseNativeLayout } from '../native/NativeLayout';
 import { Native0Border, Native0Button, Native0Checkbox, Native0Dropmenu, Native0Frame, Native0Input, Native0Text } from '../native/NativeWindow0';
+import { ModWindow, useFluidModWindow, ModSelect } from './ModWindow';
 
 const rectOf = (node: NativeNode) => ({ x: nativeNumber(node, 'x'), y: nativeNumber(node, 'y'), width: nativeNumber(node, 'width'), height: nativeNumber(node, 'height') });
 const SPACING = 5;
@@ -35,6 +36,7 @@ export interface RoomToolProps {
 // Classic v75 RoomToolCtrl (RQ): the window is built from roomtool_frame and GetModeratorRoomInfo(flat) goes out when it opens; the XML placeholders show until
 // the answer for this flat arrives. The caution / message buttons act on the room alert permission and only for the room the moderator is in.
 export const RoomToolView: FC<RoomToolProps> = ({ roomId, x, y, settings, currentRoomId, onOpenUserInfo, onOpenChatlog, onClose }) => {
+    const fluid = useFluidModWindow();
     const root = useMemo(() => parseNativeLayout(roomToolXml), []);
     const at = (name: string) => rectOf(findNativeNode(root, name));
     const placeholder = nativeCaption(findNativeNode(root, 'message_input'));
@@ -156,6 +158,68 @@ export const RoomToolView: FC<RoomToolProps> = ({ roomId, x, y, settings, curren
         onClose();
     };
 
+    const editRoom = () => {
+        const prefix = GetConfiguration().getValue<string>('roomadmin.url');
+
+        if (data && prefix) OpenUrl(`${prefix}${data.flatId}`);
+    };
+
+    const selectTemplate = (index: number) => {
+        setSelectedTemplate(index);
+        setMenuOpen(false);
+        setMessage(templates[index]);
+        setIsPlaceholder(false);
+        setInputActive(true);
+    };
+
+    if (fluid) {
+        return (
+            <ModWindow type="roomTool" windowKey={`${roomId}`} title={nativeCaption(root)} x={x} y={y} onClose={onClose}>
+                {exists && (
+                    <div className="mod-panel">
+                        <strong>{data.room.name}</strong>
+                        {data.room.desc && <div>{data.room.desc}</div>}
+                        {tags.length > 0 && <div>Tags: {tags.join(', ')}</div>}
+                    </div>
+                )}
+                {data ? (
+                    <dl className="mod-panel mod-facts">
+                        <dt>Room owner</dt>
+                        <dd><button className="mod-link" type="button" onClick={() => onOpenUserInfo(data.ownerId)}>{data.ownerName}</button></dd>
+                        <dt>Users in room</dt><dd>{data.userCount}</dd>
+                        <dt>Owner in room</dt><dd>{data.ownerInRoom ? 'Yes' : 'No'}</dd>
+                    </dl>
+                ) : <div>Loading...</div>}
+                <div className="mod-actions">
+                    <button className="habbo-btn-secondary" type="button" disabled={!data} onClick={() => CreateLinkEvent(`navigator/goto/${data.flatId}`)}>Enter room</button>
+                    <button className="habbo-btn-secondary" type="button" disabled={!data || !settings.chatlogsPermission} onClick={() => onOpenChatlog(data.flatId)}>Chatlog</button>
+                    <button className="habbo-btn-secondary" type="button" disabled={!data} onClick={editRoom}>Edit in HK</button>
+                </div>
+                <div className="mod-panel">
+                    <label><input checked={kick} disabled={!settings.roomKickPermission} type="checkbox" onChange={(event) => setKick(event.target.checked)} />{nativeCaption(act.children[3])}</label>
+                    <label><input checked={lock} type="checkbox" onChange={(event) => setLock(event.target.checked)} />{nativeCaption(act.children[4])}</label>
+                    <label><input checked={changeName} type="checkbox" onChange={(event) => setChangeName(event.target.checked)} />{nativeCaption(act.children[5])}</label>
+                </div>
+                <ModSelect label={menuCaption} items={templates} selected={selectedTemplate} onSelect={selectTemplate} />
+                <textarea
+                    aria-label="Message"
+                    placeholder={placeholder}
+                    rows={4}
+                    spellCheck={false}
+                    value={isPlaceholder ? '' : message}
+                    onChange={(event) => {
+                        setIsPlaceholder(false);
+                        setMessage(event.target.value);
+                    }}
+                />
+                <div className="mod-actions">
+                    <button className="habbo-btn-secondary" type="button" disabled={!eligible} onClick={() => send(true)}>Send Caution</button>
+                    <button className="habbo-btn-primary" type="button" disabled={!eligible} onClick={() => send(false)}>Send message</button>
+                </div>
+            </ModWindow>
+        );
+    }
+
     return (
         <NativeWindowShell type="roomTool" windowKey={`${roomId}`} x={x} y={y}>
             <Native0Frame caption={nativeCaption(root)} height={frameHeight} width={nativeNumber(root, 'width')} onClose={onClose}>
@@ -194,11 +258,7 @@ export const RoomToolView: FC<RoomToolProps> = ({ roomId, x, y, settings, curren
                             width={70}
                             x={155}
                             y={48}
-                            onClick={() => {
-                                const prefix = GetConfiguration().getValue<string>('roomadmin.url');
-
-                                if (data && prefix) OpenUrl(`${prefix}${data.flatId}`);
-                            }}
+                            onClick={editRoom}
                         />
                     </Native0Border>
                     <Native0Border {...eventCont} y={row.event} />
@@ -240,14 +300,7 @@ export const RoomToolView: FC<RoomToolProps> = ({ roomId, x, y, settings, curren
                         width={menu.width}
                         x={0}
                         y={row.menu}
-                        onSelect={(index) => {
-                            // _rd853b7a3367fa7: choosing a template puts its text in the message field
-                            setSelectedTemplate(index);
-                            setMenuOpen(false);
-                            setMessage(templates[index]);
-                            setIsPlaceholder(false);
-                            setInputActive(true);
-                        }}
+                        onSelect={selectTemplate}
                         onToggle={() => setMenuOpen((value) => !value)}
                     />
                 </div>

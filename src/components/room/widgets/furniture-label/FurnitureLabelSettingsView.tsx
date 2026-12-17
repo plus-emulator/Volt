@@ -1,9 +1,10 @@
 // WIRED Label settings card (AIR WIN63-202610131318: FurnitureLabelSettingsView.as L14-120, COLORS L17; class_3636 saveLabelSettings L98; out 2970 WiredLabelSaveSettingsComposer). Opened from the infostand Settings button.
 import { IWiredLabelData, WiredLabelSaveSettingsComposer } from '@volt/renderer';
 import { FC, useState } from 'react';
-import { SendMessageComposer, localizeWithFallback } from '../../../../api';
+import { useThemeLookActive } from '../../../../plugins/useThemeLookActive';
+import { IsTouchLayout, useVoltLayout, SendMessageComposer, localizeWithFallback } from '../../../../api';
 import { FURNITURE_LABEL_COLORS, FURNITURE_LABEL_COLOR_KEYS, FURNITURE_LABEL_VISIBILITY_EVERYONE, FURNITURE_LABEL_VISIBILITY_WIRED } from '../../../../api/wired/WiredLabel';
-import { DraggableWindow } from '../../../../common';
+import { DraggableWindow, VoltCardHeaderView, VoltCardView } from '../../../../common';
 import { HabboDropMenuView } from '../../../../common/dropmenu/HabboDropMenuView';
 import { NativeText } from '../../../../common/native-text/NativeText';
 import { FurnitureLabelColorPreview } from './FurnitureLabelColorPreview';
@@ -24,6 +25,8 @@ export const FurnitureLabelSettingsCardView: FC<FurnitureLabelSettingsCardViewPr
     const [visibility, setVisibility] = useState(label.visibility === FURNITURE_LABEL_VISIBILITY_EVERYONE ? FURNITURE_LABEL_VISIBILITY_EVERYONE : FURNITURE_LABEL_VISIBILITY_WIRED);
     const [alwaysOpen, setAlwaysOpen] = useState(label.alwaysOpen);
 
+    const themed = useThemeLookActive();
+    const touch = IsTouchLayout(useVoltLayout());
     const everyone = visibility === FURNITURE_LABEL_VISIBILITY_EVERYONE;
 
     const save = () => {
@@ -34,6 +37,43 @@ export const FurnitureLabelSettingsCardView: FC<FurnitureLabelSettingsCardViewPr
     const title = localizeWithFallback('widget.furniture_label.settings.title', 'Label settings');
     const colorLabel = localizeWithFallback('widget.furniture_label.settings.color', 'Label color');
     const visibilityLabel = localizeWithFallback('widget.furniture_label.settings.visibility', 'Who can see this label?');
+
+    const colors = FURNITURE_LABEL_COLOR_KEYS.map((key, index) => ({ value: index, label: localizeWithFallback(`widget.furniture_label.settings.color.${key}`, FURNITURE_LABEL_COLOR_NAMES[index]) }));
+    const visibilities = [
+        { value: FURNITURE_LABEL_VISIBILITY_EVERYONE, label: localizeWithFallback('widget.furniture_label.settings.visibility.everyone', 'Everyone') },
+        { value: FURNITURE_LABEL_VISIBILITY_WIRED, label: localizeWithFallback('widget.furniture_label.settings.visibility.wired', 'Users with Wired inspection rights') }
+    ];
+
+    if (themed || touch) return (
+        <VoltCardView windowName="furniture-label-settings" className="volt-label-dialog" touchPresentation="dialog" isResizable={false}>
+            <VoltCardHeaderView headerText={title} onCloseClick={onClose} />
+            <div className="volt-label-fields">
+                <label>
+                    {colorLabel}
+                    <div className="flex items-center gap-2">
+                        <select value={colorIndex} onChange={(event) => setColorIndex(Number(event.target.value))}>
+                            {colors.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+                        </select>
+                        <FurnitureLabelColorPreview color={FURNITURE_LABEL_COLORS[colorIndex]} />
+                    </div>
+                </label>
+                <label>
+                    {visibilityLabel}
+                    <select value={visibility} onChange={(event) => setVisibility(Number(event.target.value))}>
+                        {visibilities.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+                    </select>
+                </label>
+                <label className="flex items-center gap-2">
+                    <input type="checkbox" checked={alwaysOpen} disabled={!everyone} onChange={(event) => setAlwaysOpen(event.target.checked)} />
+                    {localizeWithFallback('widget.furniture_label.settings.always_open', 'Keep this label always open')}
+                </label>
+                <div className="flex gap-2">
+                    <button className="habbo-btn-secondary flex-1" type="button" onClick={onClose}>{localizeWithFallback('generic.cancel', 'Cancel')}</button>
+                    <button className="habbo-btn-primary flex-1" type="button" onClick={save}>{localizeWithFallback('wiredfurni.ready', 'Ready')}</button>
+                </div>
+            </div>
+        </VoltCardView>
+    );
 
     return (
         <DraggableWindow windowName="furniture-label-settings" handleSelector=".volt-furni-label-settings__titlebar">
@@ -48,16 +88,13 @@ export const FurnitureLabelSettingsCardView: FC<FurnitureLabelSettingsCardViewPr
                         <NativeText text={colorLabel} textStyle="u_small" background={0xe2e2e2} overrides={{ bold: true }} />
                     </label>
                     <HabboDropMenuView<number> label={colorLabel} skinStyle={3} className="volt-furni-label-settings__color" value={colorIndex} onSelect={setColorIndex}
-                        options={FURNITURE_LABEL_COLOR_KEYS.map((key, index) => ({ value: index, label: localizeWithFallback(`widget.furniture_label.settings.color.${key}`, FURNITURE_LABEL_COLOR_NAMES[index]) }))} />
+                        options={colors} />
                     <FurnitureLabelColorPreview color={FURNITURE_LABEL_COLORS[colorIndex]} />
                     <label className="volt-furni-label-settings__visibility-label">
                         <NativeText text={visibilityLabel} textStyle="u_small" background={0xe2e2e2} overrides={{ bold: true }} />
                     </label>
                     <HabboDropMenuView<number> label={visibilityLabel} skinStyle={3} className="volt-furni-label-settings__visibility" value={visibility} onSelect={setVisibility}
-                        options={[
-                            { value: FURNITURE_LABEL_VISIBILITY_EVERYONE, label: localizeWithFallback('widget.furniture_label.settings.visibility.everyone', 'Everyone') },
-                            { value: FURNITURE_LABEL_VISIBILITY_WIRED, label: localizeWithFallback('widget.furniture_label.settings.visibility.wired', 'Users with Wired inspection rights') }
-                        ]} />
+                        options={visibilities} />
                     <label className="volt-furni-label-settings__always-open" aria-disabled={!everyone}>
                         <input type="checkbox" checked={alwaysOpen} disabled={!everyone} onChange={(event) => setAlwaysOpen(event.target.checked)} />
                         <span><NativeText text={localizeWithFallback('widget.furniture_label.settings.always_open', 'Keep this label always open')}

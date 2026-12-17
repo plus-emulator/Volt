@@ -654,6 +654,8 @@ html[data-volt-touch='on'] .volt-wt-table__row {
 }
 
 html[data-volt-touch='on'] .volt-wt-table__empty {
+    position: sticky;
+    left: 0;
     padding: 20px 12px;
     color: #555;
     font-size: 13px;
@@ -1547,5 +1549,22 @@ html[data-volt-touch='on'] .volt-variables-explorer-bulk-delete {
     button {
         min-height: 44px;
         font-size: 15px;
+    }
+}
+
+html[data-volt-device='phone'] .volt-wt-monitor {
+    .volt-wt-table__el {
+        min-width: 0 !important;
+    }
+
+    :is(.volt-wt-table__td, .volt-wt-table__th) {
+        padding-inline: 4px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: normal;
+    }
+
+    .volt-wt-table__link {
+        padding: 0;
     }
 }

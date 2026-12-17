@@ -5,7 +5,9 @@ import {
     GetMaxVisitorsList,
     GetSelectedMaxVisitors,
     IRoomData,
-    LocalizeText
+    IsPhoneLayout,
+    LocalizeText,
+    useVoltLayout
 } from '../../../../api';
 import removeIconSrc from '../../../../assets/images/navigator/room-settings/remove-icon-bb2200.png';
 import { HabboDropMenuView } from '../../../../common/dropmenu/HabboDropMenuView';
@@ -36,6 +38,7 @@ export const NavigatorRoomSettingsBasicTabView: FC<NavigatorRoomSettingsTabViewP
     const [roomDescription, setRoomDescription] = useState<string>('');
     const [roomTag1, setRoomTag1] = useState<string>('');
     const [roomTag2, setRoomTag2] = useState<string>('');
+    const isPhone = IsPhoneLayout(useVoltLayout());
     const { categories } = useNavigatorData();
     // _r2ec56e547f022d: a safety-locked account keeps the delete link but it is dimmed and dead.
     const isSafetyLocked = GetSessionDataManager().isSafetyLocked;
@@ -95,7 +98,7 @@ export const NavigatorRoomSettingsBasicTabView: FC<NavigatorRoomSettingsTabViewP
 
     return (
         <>
-            <div className="ros-tab" style={{ height: 360 }}>
+            <div className="ros-tab ros-basic" style={{ height: 360 }}>
                 <RoomSettingsTextView h={17} text={LocalizeText('navigator.roomname')} textStyle="u_bold" w={119} x={0} y={-3} />
                 <NavigatorRoomSettingsAtView h={20} w={300} x={0} y={14}>
                     <input
@@ -167,10 +170,16 @@ export const NavigatorRoomSettingsBasicTabView: FC<NavigatorRoomSettingsTabViewP
                         onBlur={() => saveTags(1)}
                     />
                 </NavigatorRoomSettingsAtView>
-                {fieldError?.field === 'name' && <RoomSettingsFieldErrorView h={20} message={fieldError.message} overlayNode={overlayNode} w={300} x={0} y={14} />}
-                {fieldError?.field === 'description' && <RoomSettingsFieldErrorView h={39} message={fieldError.message} overlayNode={overlayNode} w={300} x={0} y={51} />}
-                {tagHasError(roomTag1) && <RoomSettingsFieldErrorView h={15} message={fieldError.message} overlayNode={overlayNode} w={145} x={0} y={254} />}
-                {tagHasError(roomTag2) && <RoomSettingsFieldErrorView h={15} message={fieldError.message} overlayNode={overlayNode} w={145} x={149} y={254} />}
+                {isPhone ? (
+                    fieldError && <div className="ros-error" role="alert">{fieldError.message}</div>
+                ) : (
+                    <>
+                        {fieldError?.field === 'name' && <RoomSettingsFieldErrorView h={20} message={fieldError.message} overlayNode={overlayNode} w={300} x={0} y={14} />}
+                        {fieldError?.field === 'description' && <RoomSettingsFieldErrorView h={39} message={fieldError.message} overlayNode={overlayNode} w={300} x={0} y={51} />}
+                        {tagHasError(roomTag1) && <RoomSettingsFieldErrorView h={15} message={fieldError.message} overlayNode={overlayNode} w={145} x={0} y={254} />}
+                        {tagHasError(roomTag2) && <RoomSettingsFieldErrorView h={15} message={fieldError.message} overlayNode={overlayNode} w={145} x={149} y={254} />}
+                    </>
+                )}
                 <NavigatorRoomSettingsAtView h={20} w={20} x={2} y={312}>
                     <input
                         id="ros-allow-walk-through"

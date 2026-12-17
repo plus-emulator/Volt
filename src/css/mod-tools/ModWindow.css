@@ -1,0 +1,292 @@
+.mod-window.volt-card-shell {
+    max-width: calc(100vw - 16px - var(--volt-safe-left) - var(--volt-safe-right));
+    max-height: calc(var(--volt-visual-height, 100dvh) - 16px - var(--volt-safe-top) - var(--volt-safe-bottom));
+    min-width: min(300px, 85vw);
+    min-height: min(150px, 60dvh);
+}
+
+.mod-body {
+    --mod-gap: 8px;
+    --mod-target: 28px;
+    --mod-line: color-mix(in srgb, currentColor 18%, transparent);
+    --mod-radius: min(10px, var(--volt-card-radius, 4px));
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+    margin: 4px;
+    padding: var(--mod-gap);
+    gap: var(--mod-gap);
+    overflow: auto;
+    overscroll-behavior: contain;
+    overflow-wrap: anywhere;
+    color: var(--habbo-text);
+    font-size: 13px;
+    line-height: 1.4;
+
+    > * {
+        flex-shrink: 0;
+    }
+
+    :is(button, select, textarea) {
+        min-width: 0;
+        min-height: var(--mod-target);
+        max-width: 100%;
+        font: inherit;
+    }
+
+    textarea::placeholder {
+        color: var(--habbo-text-muted) !important;
+        opacity: 1;
+    }
+
+    :is(select, textarea) {
+        width: 100%;
+        border: 1px solid var(--mod-line);
+        background-color: var(--habbo-panel);
+        color: inherit;
+        padding: 6px 12px;
+        border-radius: var(--mod-radius);
+    }
+
+    select {
+        padding-right: 28px;
+        text-overflow: ellipsis;
+    }
+
+    textarea {
+        resize: none;
+        min-height: 5em;
+    }
+
+    :is(button, select, textarea):focus-visible {
+        outline: 2px solid var(--habbo-select);
+        outline-offset: 1px;
+    }
+
+    button:not(.mod-link) {
+        padding: 4px 10px;
+        white-space: normal;
+    }
+
+    label {
+        display: flex;
+        align-items: center;
+        gap: var(--mod-gap);
+        min-height: var(--mod-target);
+    }
+
+    input[type='checkbox'] {
+        flex: none;
+    }
+
+    summary {
+        cursor: pointer;
+        font-weight: bold;
+        line-height: var(--mod-target);
+    }
+}
+
+html[data-volt-touch='on'] .mod-body {
+    --mod-gap: 10px;
+    --mod-target: 44px;
+    font-size: 15px;
+
+    button {
+        font-size: 14px !important;
+    }
+
+    :is(select, textarea) {
+        font-size: 16px;
+    }
+}
+
+.mod-panel {
+    padding: var(--mod-gap);
+    border-radius: var(--mod-radius);
+    background-color: var(--habbo-panel);
+    box-shadow: inset 0 0 0 1px var(--mod-line);
+}
+
+.mod-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    > button {
+        flex: 1 1 auto;
+    }
+}
+
+.mod-link {
+    color: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-align: left;
+}
+
+.mod-list {
+    border-radius: var(--mod-radius);
+    background: var(--habbo-panel);
+
+    > * {
+        padding: 4px var(--mod-gap);
+    }
+
+    > :nth-child(even) {
+        background-color: color-mix(in srgb, var(--habbo-select) 10%, transparent);
+    }
+}
+
+.mod-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px var(--mod-gap);
+
+    > :first-child {
+        flex: 1 1 120px;
+    }
+}
+
+.mod-facts {
+    display: grid;
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+    gap: 4px 8px;
+    align-items: center;
+    margin: 0;
+
+    dt {
+        font-weight: bold;
+    }
+
+    dd {
+        margin: 0;
+    }
+}
+
+.mod-chat {
+    display: grid;
+    grid-template-columns: auto minmax(0, 25%) minmax(0, 1fr);
+    gap: 2px 8px;
+    align-items: baseline;
+
+    &[data-highlight='0'] {
+        background: color-mix(in srgb, #f3ac36 24%, var(--habbo-panel));
+    }
+
+    &[data-highlight='1'] {
+        background: color-mix(in srgb, #568ce2 24%, var(--habbo-panel));
+    }
+
+    time {
+        font-variant-numeric: tabular-nums;
+        color: var(--habbo-text-muted);
+    }
+
+    > :last-child {
+        white-space: pre-wrap;
+    }
+}
+
+.mod-evidence {
+    container-type: inline-size;
+}
+
+@container (max-width: 390px) {
+    .mod-chat {
+        grid-template-columns: auto 1fr;
+
+        > :last-child {
+            grid-column: 1 / -1;
+        }
+    }
+}
+
+.mod-handler {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+    gap: var(--mod-gap);
+
+    > div {
+        display: flex;
+        flex-direction: column;
+        gap: var(--mod-gap);
+        min-width: 0;
+    }
+}
+
+.mod-issue {
+    display: block;
+    width: 100%;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    &[aria-pressed='true'] {
+        box-shadow: inset 3px 0 var(--habbo-select);
+        background-color: color-mix(in srgb, var(--habbo-select) 20%, var(--habbo-panel));
+    }
+}
+
+.native-frame:has(.mod-menu) {
+    width: min(224px, 80vw) !important;
+    height: auto !important;
+    padding: 38px 6px 8px;
+
+    .native-frame__client {
+        position: relative;
+        inset: auto !important;
+    }
+}
+
+.mod-menu {
+    display: grid;
+    gap: 2px;
+
+    button {
+        display: grid;
+        grid-template-columns: 24px minmax(0, 1fr);
+        gap: 6px;
+        align-items: center;
+        padding: 6px 8px;
+        border-radius: var(--volt-card-radius);
+        min-height: 34px;
+        color: var(--habbo-text);
+        font: 500 13px/1.3 Ubuntu, sans-serif;
+        text-align: left;
+        overflow-wrap: anywhere;
+        cursor: pointer;
+
+        &:disabled {
+            color: var(--habbo-text-muted);
+            cursor: default;
+        }
+
+        &:disabled img {
+            opacity: 0.6;
+        }
+
+        &:enabled:active {
+            background-color: var(--habbo-tab);
+        }
+    }
+
+    img {
+        justify-self: center;
+        image-rendering: pixelated;
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .mod-menu button:enabled:hover {
+        background-color: var(--habbo-panel);
+    }
+}
+
+.volt-modtools-drawer .mod-menu button {
+    min-height: 44px;
+    font-size: 15px;
+}

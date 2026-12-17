@@ -866,6 +866,35 @@
     pointer-events: auto;
 }
 
+.volt-context-menu.bot-chat {
+    position: relative;
+    width: min(320px, calc(100vw - 16px));
+    max-height: calc(100dvh - 16px);
+    overflow-y: auto;
+    font-size: 13px;
+    line-height: 1.4;
+
+    textarea {
+        resize: vertical;
+        text-shadow: none;
+    }
+
+    input[type='number'] {
+        max-width: 90px;
+    }
+}
+
+html[data-volt-touch='on'] .volt-context-menu.bot-chat {
+    :is(input:not([type='checkbox']), textarea) {
+        font-size: 16px;
+    }
+
+    :is(.volt-context-menu-header, [data-volt-part='button'], .flex:has(> input)) {
+        min-height: 40px;
+        align-content: center;
+    }
+}
+
 .volt-context-menu .volt-context-menu-header {
     min-width: 0;
     height: 16px;

@@ -387,7 +387,7 @@ html[data-volt-touch='on'] .volt-infostand-dock {
 
 /* ---------- Context menus ---------- */
 
-html[data-volt-touch='on'] .volt-context-menu:not(.air-name-bubble) {
+html[data-volt-touch='on'] .volt-context-menu:not(.air-name-bubble, .bot-chat) {
     width: 200px;
     min-width: 200px;
     font-size: 13px;

@@ -309,3 +309,32 @@ const MessageText: FC<{ text: string; background: number; bold: boolean; width: 
         </div>
     );
 };
+
+export const ModEvidence: FC<Pick<EvidenceChatlogListProps, 'evidence' | 'onEnterRoom' | 'onOpenRoomTool' | 'onOpenUserInfo'>> = ({ evidence, onEnterRoom, onOpenRoomTool, onOpenUserInfo }) => (
+    <div className="mod-evidence">
+        {!evidence.records.length && <div>No messages</div>}
+        {evidence.records.map((record, index) => (
+            <section key={index} className="mod-list">
+                <header className="mod-row">
+                    <strong>{record.roomId > 0 ? (record.roomName ?? `Room #${record.roomId}`) : 'Chatlog'}</strong>
+                    {record.roomId > 0 && (
+                        <div className="mod-actions">
+                            <button className="habbo-btn-secondary" type="button" onClick={() => onEnterRoom(record.roomId)}>View room</button>
+                            <button className="habbo-btn-secondary" type="button" onClick={() => onOpenRoomTool(record.roomId)}>Room tool</button>
+                        </div>
+                    )}
+                </header>
+                {!record.chatlog.length && <div>No messages</div>}
+                {record.chatlog.map((line, lineIndex) => (
+                    <div className="mod-chat" data-highlight={evidence.highlights.get(line.userId)} key={lineIndex}>
+                        <time>{line.timestamp}</time>
+                        {line.userId > 0 ? (
+                            <button className="mod-link" type="button" onClick={() => onOpenUserInfo(line.userId)}>{line.userName}</button>
+                        ) : <span>{line.userId === 0 ? 'Bot / pet' : '-'}</span>}
+                        {line.hasHighlighting ? <strong>{line.message}</strong> : <span>{line.message}</span>}
+                    </div>
+                ))}
+            </section>
+        ))}
+    </div>
+);
