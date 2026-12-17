@@ -1,4 +1,4 @@
-import { UserSettingsCameraFollowComposer, UserSettingsOnlineIndicatorComposer, UserSettingsRoomInvitesComposer } from '@volt/renderer';
+import { UserSettingsCameraFollowComposer, UserSettingsKeyboardLayoutComposer, UserSettingsOnlineIndicatorComposer, UserSettingsRoomInvitesComposer } from '@volt/renderer';
 import { FC } from 'react';
 import { DispatchMainEvent, GetConfigurationValue, localizeWithFallback, SendMessageComposer } from '../../api';
 import { HabboDropMenuView } from '../../common/dropmenu/HabboDropMenuView';
@@ -34,6 +34,7 @@ export const UserSettingsView: FC<{}> = () => {
     const open = useUserSettingsStore((state) => state.open);
     const userSettings = useUserSettingsStore((state) => state.settings);
     const onlineIndicatorPreference = useUserSettingsStore((state) => state.onlineIndicatorPreference);
+    const keyboardLayout = useUserSettingsStore((state) => state.keyboardLayout);
     const { accountPreferences, updateAccountPreferences } = useWiredTools();
     const { chatPreferences, updateChatPreferences } = useChatPreferences();
     const themeChoice = useThemeChoice();
@@ -75,6 +76,11 @@ export const UserSettingsView: FC<{}> = () => {
     const saveOnlineIndicator = (value: number) => {
         useUserSettingsStore.getState().setOnlineIndicatorPreference(value);
         SendMessageComposer(new UserSettingsOnlineIndicatorComposer(value));
+    };
+
+    const saveKeyboardLayout = (value: number) => {
+        useUserSettingsStore.getState().setKeyboardLayout(value);
+        SendMessageComposer(new UserSettingsKeyboardLayoutComposer(value));
     };
 
     if (!userSettings || !chatPreferences) return null;
@@ -247,6 +253,20 @@ export const UserSettingsView: FC<{}> = () => {
                             value={onlineIndicatorPreference}
                             width={222}
                             onSelect={saveOnlineIndicator}
+                        />
+                        <div className="us-text us-label">{localizeWithFallback('memenu.settings.other.keyboard_layout', 'Keyboard layout:')}</div>
+                        <DropMenu
+                            label={localizeWithFallback('memenu.settings.other.keyboard_layout', 'Keyboard layout:')}
+                            left={0}
+                            options={[
+                                localizeWithFallback('memenu.settings.other.keyboard_layout.qwerty', 'QWERTY (default)'),
+                                localizeWithFallback('memenu.settings.other.keyboard_layout.azerty', 'AZERTY'),
+                                localizeWithFallback('memenu.settings.other.keyboard_layout.qwertz', 'QWERTZ')
+                            ]}
+                            top={0}
+                            value={keyboardLayout}
+                            width={222}
+                            onSelect={saveKeyboardLayout}
                         />
                         {themeChoice.options.length > 0 && (
                             <>
