@@ -2905,7 +2905,7 @@
     padding-bottom: 4px;
 }
 
-.volt-wired__option-cell:has(> .volt-wired__option.is-last) {
+.volt-wired__option-cell:has(> div > .volt-wired__option.is-last) {
     min-height: 0;
     padding-bottom: 0;
 }
