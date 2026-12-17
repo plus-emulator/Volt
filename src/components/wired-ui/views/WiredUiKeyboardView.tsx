@@ -35,8 +35,8 @@ const REPEAT_INTERVAL = 100;
 const PRESSED_COLOR = 0xb8e2fc;
 const SELECTED_COLOR = 0x9ed6f2;
 const DISABLED_TEXT_COLOR = 0x656565;
-/** A selected key that is also locked (WASD while bound) is the disabled skin and text under the selected colour. */
-const LOCKED_COLOR = 0xb4def3;
+/** A locked key (WASD while bound) is the disabled skin under the selected colour. */
+const LOCKED_COLOR = SELECTED_COLOR;
 const LOCKED_TEXT_COLOR = 0x475860;
 
 interface PlacedKey {
