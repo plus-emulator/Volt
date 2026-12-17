@@ -41,6 +41,9 @@ export const useChatFieldState = () => useChatField((store) => store.state);
 
 export const setChatFieldText = (text: string) => useChatField.getState().setText(text);
 
+/** The room's chat input, or null while there is none. */
+export const getChatFieldInput = () => useChatField.getState().input;
+
 const KEYS: ReadonlySet<string> = new Set<ChatFieldKey['key']>(['ArrowUp', 'ArrowDown', 'Tab', 'Enter', 'Escape']);
 const decisions = new WeakMap<KeyboardEvent, boolean>();
 

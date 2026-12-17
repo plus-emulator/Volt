@@ -1,0 +1,129 @@
+import { WiredUIGetConfigurationComposer, WiredUIInputComposer, WiredUIUpdateConfigurationComposer, WiredUIWindow, WiredUIWindowType } from '@volt/renderer';
+import { SendMessageComposer, wiredUiInputPrefix } from '../../api';
+import { createVoltStore } from '../../state/createVoltStore';
+
+/** A Wired UI window on screen. `pendingRequestId` is the input a dialog waits for; a waiting dialog takes no other input. */
+export interface ShownWiredUiWindow {
+    window: WiredUIWindow;
+    pendingRequestId: number;
+    /** Changes on every show, so the window opens centred again. */
+    showId: number;
+}
+
+type SafetyState = 'hidden' | 'showing' | 'acknowledged';
+
+interface WiredUiState {
+    shown: readonly ShownWiredUiWindow[];
+    listenedInputs: ReadonlySet<string>;
+    safety: SafetyState;
+    editor: WiredUIWindow | null;
+    requestedFurniId: number;
+    savingFurniId: number;
+}
+
+const isSupported = (type: number) => type >= WiredUIWindowType.NOTIFICATION && type <= WiredUIWindowType.KEYBOARD;
+
+const INITIAL: WiredUiState = {
+    shown: [],
+    listenedInputs: new Set(),
+    safety: 'hidden',
+    editor: null,
+    requestedFurniId: 0,
+    savingFurniId: 0
+};
+
+export const useWiredUiStore = createVoltStore<WiredUiState>()(() => INITIAL);
+
+let requestCounter = 0;
+let showCounter = 0;
+
+const update = (change: (state: WiredUiState) => Partial<WiredUiState>) => useWiredUiStore.setState(change);
+
+const replaceShown = (furniId: number, change: ((shown: ShownWiredUiWindow) => ShownWiredUiWindow) | null) =>
+    update(({ shown }) => ({
+        shown: change ? shown.map((entry) => (entry.window.furniId === furniId ? change(entry) : entry)) : shown.filter((entry) => entry.window.furniId !== furniId)
+    }));
+
+/** The Room safety modal shows once per session. Acknowledging it is kept in memory only. */
+export const requestWiredUiSafety = () => update(({ safety }) => (safety === 'hidden' ? { safety: 'showing' } : {}));
+
+export const acknowledgeWiredUiSafety = () => update(() => ({ safety: 'acknowledged' }));
+
+export const setWiredUiEnvironment = (listenedInputs: readonly string[], hasCustomInputUI: boolean) => {
+    update(() => ({ listenedInputs: new Set(listenedInputs) }));
+
+    if (hasCustomInputUI) requestWiredUiSafety();
+};
+
+export const showWiredUiWindow = (window: WiredUIWindow) => {
+    if (!isSupported(window.type)) return;
+    if (window.type !== WiredUIWindowType.KEYBOARD) requestWiredUiSafety();
+
+    const entry: ShownWiredUiWindow = { window, pendingRequestId: 0, showId: ++showCounter };
+
+    update(({ shown }) => ({ shown: [...shown.filter((other) => other.window.furniId !== window.furniId), entry] }));
+};
+
+export const hideWiredUiWindow = (furniId: number) => replaceShown(furniId, null);
+
+/**
+ * Sends one input of a shown window. A keyboard input, or an input no wired listens to, finishes at once;
+ * then a dialog hides, and any window hides on `close`. Otherwise the dialog waits for the server.
+ */
+export const sendWiredUiInput = (furniId: number, inputName: string) => {
+    const requestId = ++requestCounter;
+    const { shown, listenedInputs } = useWiredUiStore.getState();
+    const entry = shown.find((other) => other.window.furniId === furniId);
+
+    if (!entry) return;
+
+    const isKeyboard = entry.window.type === WiredUIWindowType.KEYBOARD;
+
+    if (!isKeyboard && entry.pendingRequestId) return;
+
+    SendMessageComposer(new WiredUIInputComposer(furniId, requestId, inputName));
+
+    if (isKeyboard || !listenedInputs.has(`${ wiredUiInputPrefix(entry.window) }.${ inputName }`)) {
+        if (inputName === 'close' || !isKeyboard) hideWiredUiWindow(furniId);
+
+        return;
+    }
+
+    replaceShown(furniId, (current) => ({ ...current, pendingRequestId: requestId }));
+};
+
+export const completeWiredUiInput = (furniId: number, requestId: number) =>
+    replaceShown(furniId, (current) => (current.pendingRequestId === requestId ? { ...current, pendingRequestId: 0 } : current));
+
+export const requestWiredUiConfiguration = (furniId: number) => {
+    update(() => ({ requestedFurniId: furniId }));
+    SendMessageComposer(new WiredUIGetConfigurationComposer(furniId));
+};
+
+export const openWiredUiEditor = (window: WiredUIWindow) => {
+    if (window.furniId !== useWiredUiStore.getState().requestedFurniId || !isSupported(window.type)) return;
+
+    update(() => ({ editor: window, requestedFurniId: 0, savingFurniId: 0 }));
+};
+
+export const closeWiredUiEditor = () => update(() => ({ editor: null }));
+
+export const saveWiredUiEditor = (window: WiredUIWindow) => {
+    update(() => ({ savingFurniId: window.furniId }));
+    SendMessageComposer(new WiredUIUpdateConfigurationComposer(window));
+};
+
+/** True when the result belongs to the open editor. Code 0 closes the editor. */
+export const finishWiredUiSave = (furniId: number, errorCode: number) => {
+    const { savingFurniId, requestedFurniId } = useWiredUiStore.getState();
+
+    if (furniId !== savingFurniId && furniId !== requestedFurniId) return false;
+
+    update(() => ({ savingFurniId: 0, requestedFurniId: 0, ...(errorCode === 0 ? { editor: null } : {}) }));
+
+    return true;
+};
+
+/** Leaving the room drops every window and the editor. A modal that was not acknowledged can show again. */
+export const clearWiredUi = () =>
+    update(({ safety }) => ({ ...INITIAL, safety: safety === 'acknowledged' ? 'acknowledged' : 'hidden' }));

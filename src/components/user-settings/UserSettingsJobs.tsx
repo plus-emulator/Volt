@@ -32,6 +32,7 @@ export const UserSettingsJobs: FC<{}> = () => {
 
         store.setSettings(settingsEvent);
         store.setOnlineIndicatorPreference(parser.onlineIndicatorPreference);
+        store.setKeyboardLayout(parser.keyboardLayout);
         DispatchMainEvent(settingsEvent);
     });
 

@@ -131,6 +131,9 @@
         "wired-room-logs",
         "wired-self-donation",
         "wired-transaction-logs",
+        "wired-ui-editor",
+        "wired-ui-keyboard",
+        "wired-ui-window",
         "wired-variable-fx-audience"
     ]
 }

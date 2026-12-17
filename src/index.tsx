@@ -109,6 +109,7 @@ import './css/widgets/PollWidget.css';
 import './css/widgets/EffectBoxDialog.css';
 import './css/widgets/FurnitureNativeDialogs.css';
 import './css/WiredView.css';
+import './css/wired-ui/WiredUi.css';
 import './css/camera/CameraWidget.css';
 import './css/catalog/CatalogGiftView.css';
 import './css/navigator/NavigatorView.css';

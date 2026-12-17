@@ -1,0 +1,94 @@
+import { WiredUIWindow, WiredUIWindowType } from '@volt/renderer';
+import { FC, ReactNode, useEffect, useRef, useState } from 'react';
+import { isWiredUiDialog, LocalizeText, WiredUiKeyboardWindow } from '../../../api';
+import { VoltCardHeaderView, VoltCardView } from '../../../common';
+import { NativeText } from '../../../common/native-text/NativeText';
+import { WiredUiDialogView } from '../views/WiredUiDialogView';
+import { closeWiredUiEditor, saveWiredUiEditor } from '../wiredUiStore';
+import { WiredUiSectionTitle, WiredUiSoftText } from './WiredUiEditorText';
+import { WiredUiKeyboardEditor } from './WiredUiKeyboardEditor';
+
+/** The Window Group allows `[a-z0-9_]` only: a space becomes `_` and letters become lower case while typing. */
+const normalizeWindowGroup = (value: string) =>
+    value
+        .replace(/[^a-zA-Z_0-9 ]/g, '')
+        .split(' ')
+        .join('_')
+        .toLowerCase()
+        .slice(0, 64);
+
+const CollapsibleSection: FC<{ title: string; children: ReactNode }> = ({ title, children }) => {
+    const [isOpen, setOpen] = useState(false);
+
+    return (
+        <div className={`volt-wui-editor-section is-collapsible ${ isOpen ? 'is-open' : '' }`}>
+            <button className="volt-wui-editor-section-header" type="button" onClick={() => setOpen((value) => !value)}>
+                <WiredUiSectionTitle text={title} />
+                <span aria-hidden="true" className="volt-wui-editor-chevron" />
+            </button>
+            {isOpen && <div className="volt-wui-editor-section-body">{children}</div>}
+        </div>
+    );
+};
+
+const EDITOR_WIDTH: Readonly<Record<number, number>> = { [WiredUIWindowType.KEYBOARD]: 460 };
+
+/** WiredUIConfigurationView: "Window Editor" with the live preview, the collapsed "Window Group" and Ready / Cancel. */
+export const WiredUiEditorView: FC<{ window: WiredUIWindow }> = ({ window: stored }) => {
+    const [window, setWindow] = useState<WiredUIWindow>(() =>
+        stored.type === WiredUIWindowType.KEYBOARD ? { ...stored, keyCodes: stored.keyCodes.filter((code) => code !== 84) } : stored
+    );
+    const latest = useRef(window);
+    const width = EDITOR_WIDTH[window.type] ?? 400;
+    const innerWidth = width - 16;
+    const isKeyboard = window.type === WiredUIWindowType.KEYBOARD;
+
+    useEffect(() => {
+        latest.current = window;
+    }, [window]);
+
+    // Blur first: an open in-place edit commits on blur, like AIR's finishEditing before readContents.
+    const save = () => {
+        (document.activeElement as HTMLElement | null)?.blur();
+        globalThis.setTimeout(() => saveWiredUiEditor(latest.current), 50);
+    };
+
+    return (
+        <VoltCardView frameStyle={3} className="volt-wui-editor" isResizable={false} style={{ width }} uniqueKey="wired-ui-editor" windowName="wired-ui-editor">
+            <VoltCardHeaderView headerText={LocalizeText(`wired.ui.configuration.title.${ window.type }`)} onCloseClick={closeWiredUiEditor} />
+            <div className="volt-wui-editor-content">
+                <div className="volt-wui-editor-section">
+                    <WiredUiSectionTitle text={LocalizeText('wired.ui.editor.title')} />
+                    <div className="volt-wui-editor-description">
+                        <WiredUiSoftText text={LocalizeText(isKeyboard ? 'wired.ui.keyboard.editor.description' : 'wired.ui.editor.description')} width={innerWidth} />
+                    </div>
+                    {isWiredUiDialog(window) && (
+                        <div className="volt-wui-editor-preview">
+                            <WiredUiDialogView editing={{ editable: true, onChange: setWindow }} window={window} />
+                        </div>
+                    )}
+                    {isKeyboard && <WiredUiKeyboardEditor width={innerWidth} window={window as WiredUiKeyboardWindow} onChange={setWindow} />}
+                </div>
+                <CollapsibleSection title={LocalizeText('wired.ui.window_id')}>
+                    <WiredUiSoftText text={LocalizeText('wired.ui.window_id.description')} width={innerWidth} />
+                    <input
+                        aria-label={LocalizeText('wired.ui.window_id')}
+                        className="volt-wui-text-input"
+                        maxLength={64}
+                        type="text"
+                        value={window.group}
+                        onChange={(event) => setWindow({ ...window, group: normalizeWindowGroup(event.target.value) })}
+                    />
+                </CollapsibleSection>
+                <div className="volt-wui-editor-footer">
+                    <button className="volt-wui-button volt-wui-editor-button" type="button" onClick={save}>
+                        <NativeText transparent background={0xe6e6e6} text={LocalizeText('wiredfurni.ready')} textStyle="button_shiny_regular" />
+                    </button>
+                    <button className="volt-wui-button volt-wui-editor-button" type="button" onClick={closeWiredUiEditor}>
+                        <NativeText transparent background={0xe6e6e6} text={LocalizeText('cancel')} textStyle="button_shiny_regular" />
+                    </button>
+                </div>
+            </div>
+        </VoltCardView>
+    );
+};
