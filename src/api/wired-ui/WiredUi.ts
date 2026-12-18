@@ -76,6 +76,17 @@ export const wiredUiArrowFor = (code: number) => {
     return index < 0 ? code : WIRED_UI_ARROW_KEYS[index];
 };
 
+/** The code a key sends: with WASD bound, W, A, S and D send the arrows. */
+export const wiredUiInputCode = (window: WiredUiKeyboardWindow, code: number) => (window.bindWasd ? wiredUiArrowFor(code) : code);
+
+/** A key button placed on a keyboard, in pixels. */
+export interface WiredUiPlacedKey {
+    code: number;
+    x: number;
+    y: number;
+    width: number;
+}
+
 /** AZERTY swaps W with Z and A with Q. QWERTZ has no swap. */
 export const wiredUiKeyForLayout = (code: number, layout: number) => {
     if (layout !== WiredUiKeyboardLayout.AZERTY) return code;

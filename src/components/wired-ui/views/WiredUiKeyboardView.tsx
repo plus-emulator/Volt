@@ -1,4 +1,4 @@
-import { CSSProperties, FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { CSSProperties, FC, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import keyboardBackground from '../../../assets/images/wired-ui/keyboard-background.png';
 import keyboardIcon from '../../../assets/images/wired-ui/dialog-icon-keyboard.png';
 import transparencyIcon from '../../../assets/images/wired-ui/dialog-icon-transparency.png';
@@ -10,12 +10,13 @@ import {
     WIRED_UI_FRAME_COLOR,
     WIRED_UI_KEY_ROWS,
     WIRED_UI_WASD_KEYS,
-    wiredUiArrowFor,
+    wiredUiInputCode,
     WiredUiKeyboardWindow,
     wiredUiKeyForLayout,
     wiredUiKeyInputName,
     wiredUiKeyLabel,
-    wiredUiKeyUnits
+    wiredUiKeyUnits,
+    WiredUiPlacedKey
 } from '../../../api';
 import { DraggableWindow, useTintedShinyButton } from '../../../common';
 import { NativeText } from '../../../common/native-text/NativeText';
@@ -39,23 +40,14 @@ const DISABLED_TEXT_COLOR = 0x656565;
 const LOCKED_COLOR = SELECTED_COLOR;
 const LOCKED_TEXT_COLOR = 0x475860;
 
-interface PlacedKey {
-    code: number;
-    x: number;
-    y: number;
-    width: number;
-}
-
 interface KeyboardLayout {
-    keys: PlacedKey[];
+    keys: WiredUiPlacedKey[];
     width: number;
     height: number;
 }
 
-const inputCodeOf = (window: WiredUiKeyboardWindow, code: number) => (window.bindWasd ? wiredUiArrowFor(code) : code);
-
 export const wiredUiKeyboardHasKey = (window: WiredUiKeyboardWindow, code: number) =>
-    wiredUiKeyInputName(code) !== null && window.keyCodes.includes(inputCodeOf(window, code));
+    wiredUiKeyInputName(code) !== null && window.keyCodes.includes(wiredUiInputCode(window, code));
 
 /** KeyboardWiredUIView.layout: digits, then letters (6 a row), then the arrow cross with the WASD cross left of it, then Space and Enter. */
 export const layoutWiredUiKeyboard = (window: WiredUiKeyboardWindow): KeyboardLayout => {
@@ -77,7 +69,7 @@ export const layoutWiredUiKeyboard = (window: WiredUiKeyboardWindow): KeyboardLa
     }
 
     const width = Math.max(200, groupWidth + 20, Math.min(MAX_ROW_KEYS, Math.max(digits.length, letters.length)) * KEY_STEP - 4 + 20);
-    const keys: PlacedKey[] = [];
+    const keys: WiredUiPlacedKey[] = [];
     const place = (code: number, x: number, y: number, keyWidth: number) => keys.push({ code, x, y, width: keyWidth });
     const placeWrapped = (codes: number[], top: number) => {
         const perRow = Math.max(1, Math.min(MAX_ROW_KEYS, Math.floor((width - 20 + 4) / KEY_STEP)));
@@ -201,6 +193,16 @@ export const WiredUiKey: FC<WiredUiKeyProps> = ({ label, code, width, pressed = 
     );
 };
 
+interface HeldKey {
+    code: number;
+    nextRepeat: number;
+    byKeyboard: boolean;
+    byMouse: boolean;
+}
+
+/** Browser and system shortcuts pass through while the keyboard has focus. */
+const isBrowserShortcut = (event: KeyboardEvent) => event.ctrlKey || event.metaKey || event.altKey || (event.keyCode >= 112 && event.keyCode <= 123);
+
 interface WiredUiKeyboardViewProps {
     window: WiredUiKeyboardWindow;
     keyboardLayout: number;
@@ -212,18 +214,12 @@ interface WiredUiKeyboardViewProps {
 export const WiredUiKeyboardView: FC<WiredUiKeyboardViewProps> = ({ window: data, keyboardLayout, showId, onInput }) => {
     const layout = useMemo(() => layoutWiredUiKeyboard(data), [data]);
     const [pressedCodes, setPressedCodes] = useState<ReadonlySet<number>>(new Set());
+    const [repeatingKey, setRepeatingKey] = useState<HeldKey | null>(null);
     const [isTransparent, setTransparent] = useState(false);
     const focusRef = useRef<HTMLInputElement>(null);
-    const heldRef = useRef<{ code: number; nextRepeat: number; byKeyboard: boolean; byMouse: boolean }[]>([]);
+    const heldRef = useRef<HeldKey[]>([]);
     const chatKeyDownRef = useRef(false);
-    const dataRef = useRef(data);
-    const layoutRef = useRef(keyboardLayout);
-    const onInputRef = useRef(onInput);
     const tooltip = useWiredUiTooltip();
-
-    dataRef.current = data;
-    layoutRef.current = keyboardLayout;
-    onInputRef.current = onInput;
 
     const windowWidth = layout.width + 6;
     const windowHeight = layout.height + 53;
@@ -232,176 +228,188 @@ export const WiredUiKeyboardView: FC<WiredUiKeyboardViewProps> = ({ window: data
         [showId, windowWidth, windowHeight]
     );
 
-    const localKeyCode = useCallback((code: number) => (dataRef.current.bindWasd ? wiredUiKeyForLayout(code, layoutRef.current) : code), []);
+    const localKeyCode = (code: number) => (data.bindWasd ? wiredUiKeyForLayout(code, keyboardLayout) : code);
 
-    const refreshPressed = useCallback(() => setPressedCodes(new Set(heldRef.current.map((held) => inputCodeOf(dataRef.current, held.code)))), []);
+    // The newest held key repeats, as in AIR.
+    const heldKeysChanged = () => {
+        setPressedCodes(new Set(heldRef.current.map((held) => wiredUiInputCode(data, held.code))));
+        setRepeatingKey(heldRef.current.at(-1) ?? null);
+    };
 
-    const resetHeldKeys = useCallback(() => {
+    const resetHeldKeys = () => {
         heldRef.current = [];
-        refreshPressed();
-    }, [refreshPressed]);
+        heldKeysChanged();
+    };
 
     const capturesKeyboard = () => !!focusRef.current && document.activeElement === focusRef.current;
 
-    const captureKeyboard = useCallback(() => {
+    const captureKeyboard = () => {
         chatKeyDownRef.current = false;
         focusRef.current?.focus({ preventScroll: true });
-    }, []);
+    };
 
-    const sendKey = useCallback((code: number) => {
-        const name = wiredUiKeyInputName(inputCodeOf(dataRef.current, code));
+    const sendKey = (code: number) => {
+        const name = wiredUiKeyInputName(wiredUiInputCode(data, code));
 
-        if (name) onInputRef.current(name);
-    }, []);
+        if (name) onInput(name);
+    };
 
-    const press = useCallback(
-        (code: number, byKeyboard: boolean) => {
-            if (!wiredUiKeyboardHasKey(dataRef.current, code)) return;
-            if (!byKeyboard) captureKeyboard();
+    const press = (code: number, byKeyboard: boolean) => {
+        if (!wiredUiKeyboardHasKey(data, code)) return;
+        if (!byKeyboard) captureKeyboard();
 
-            const held = heldRef.current.find((other) => other.code === code);
+        const held = heldRef.current.find((other) => other.code === code);
 
-            if (held) {
-                if (byKeyboard) held.byKeyboard = true;
-                else held.byMouse = true;
+        if (held) {
+            if (byKeyboard) held.byKeyboard = true;
+            else held.byMouse = true;
 
-                return;
-            }
+            return;
+        }
 
-            heldRef.current = [...heldRef.current, { code, nextRepeat: performance.now() + INITIAL_REPEAT_DELAY, byKeyboard, byMouse: !byKeyboard }];
-            refreshPressed();
-            sendKey(code);
-        },
-        [captureKeyboard, refreshPressed, sendKey]
-    );
+        heldRef.current = [...heldRef.current, { code, nextRepeat: performance.now() + INITIAL_REPEAT_DELAY, byKeyboard, byMouse: !byKeyboard }];
+        heldKeysChanged();
+        sendKey(code);
+    };
 
-    const release = useCallback(
-        (code: number, byKeyboard: boolean) => {
-            const held = heldRef.current.find((other) => other.code === code);
+    const release = (code: number, byKeyboard: boolean) => {
+        const held = heldRef.current.find((other) => other.code === code);
 
-            if (!held) return;
-            if (byKeyboard) held.byKeyboard = false;
-            else held.byMouse = false;
-            if (held.byKeyboard || held.byMouse) return;
+        if (!held) return;
+        if (byKeyboard) held.byKeyboard = false;
+        else held.byMouse = false;
+        if (held.byKeyboard || held.byMouse) return;
 
-            heldRef.current = heldRef.current.filter((other) => other !== held);
-            refreshPressed();
-        },
-        [refreshPressed]
-    );
+        heldRef.current = heldRef.current.filter((other) => other !== held);
+        heldKeysChanged();
+    };
 
-    const hardwareKey = useCallback(
-        (keyCode: number) => {
-            const code = keyCode >= 96 && keyCode <= 105 ? 48 + keyCode - 96 : keyCode;
+    const hardwareKey = (keyCode: number) => {
+        const code = keyCode >= 96 && keyCode <= 105 ? 48 + keyCode - 96 : keyCode;
 
-            return layout.keys.find((key) => localKeyCode(key.code) === code)?.code ?? null;
-        },
-        [layout, localKeyCode]
-    );
+        return layout.keys.find((key) => localKeyCode(key.code) === code)?.code ?? null;
+    };
 
-    useEffect(() => {
+    const focusChat = () => {
+        const chat = getChatFieldInput();
+
+        if (!chat) return;
+
+        const onChatKeyUp = (event: KeyboardEvent) => {
+            if (event.key !== 'Enter' && event.key !== 'NumpadEnter') return;
+
+            stop();
+            captureKeyboard();
+        };
+        const stop = () => {
+            chat.removeEventListener('keyup', onChatKeyUp);
+            chat.removeEventListener('blur', stop);
+        };
+
+        chat.addEventListener('keyup', onChatKeyUp);
+        chat.addEventListener('blur', stop);
+        chat.focus();
+    };
+
+    const onShow = useEffectEvent(() => {
         captureKeyboard();
         resetHeldKeys();
-    }, [showId, captureKeyboard, resetHeldKeys]);
+    });
 
-    useEffect(() => {
-        resetHeldKeys();
-    }, [keyboardLayout, resetHeldKeys]);
+    const onLayoutChange = useEffectEvent(() => resetHeldKeys());
 
-    useEffect(() => {
-        const onKeyDown = (event: KeyboardEvent) => {
-            if (!capturesKeyboard()) return;
+    const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
+        if (!capturesKeyboard() || isBrowserShortcut(event)) return;
 
-            event.preventDefault();
-            event.stopImmediatePropagation();
+        event.preventDefault();
+        event.stopImmediatePropagation();
 
-            if (event.keyCode === WIRED_UI_CHAT_KEY) {
-                resetHeldKeys();
-                chatKeyDownRef.current = true;
+        if (event.keyCode === WIRED_UI_CHAT_KEY) {
+            resetHeldKeys();
+            chatKeyDownRef.current = true;
+
+            return;
+        }
+
+        const code = hardwareKey(event.keyCode);
+
+        if (code !== null) press(code, true);
+    });
+
+    const onKeyUp = useEffectEvent((event: KeyboardEvent) => {
+        if (event.keyCode === WIRED_UI_CHAT_KEY) {
+            const toChat = chatKeyDownRef.current && capturesKeyboard();
+
+            chatKeyDownRef.current = false;
+
+            if (toChat) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                focusChat();
 
                 return;
             }
+        }
 
-            const code = hardwareKey(event.keyCode);
+        const code = hardwareKey(event.keyCode);
 
-            if (code !== null) press(code, true);
-        };
+        if (code !== null) release(code, true);
+        if (capturesKeyboard() && !isBrowserShortcut(event)) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+        }
+    });
 
-        const onKeyUp = (event: KeyboardEvent) => {
-            if (event.keyCode === WIRED_UI_CHAT_KEY) {
-                const toChat = chatKeyDownRef.current && capturesKeyboard();
+    const releaseMouseKeys = useEffectEvent(() => [...heldRef.current].reverse().forEach((held) => release(held.code, false)));
 
-                chatKeyDownRef.current = false;
+    const onWindowBlur = useEffectEvent(() => resetHeldKeys());
 
-                if (toChat) {
-                    event.preventDefault();
-                    event.stopImmediatePropagation();
-                    focusChat();
+    const repeatKey = useEffectEvent((held: HeldKey) => {
+        if (!capturesKeyboard()) return resetHeldKeys();
 
-                    return;
-                }
-            }
+        held.nextRepeat = performance.now() + REPEAT_INTERVAL;
+        sendKey(held.code);
+    });
 
-            const code = hardwareKey(event.keyCode);
+    useEffect(() => onShow(), [showId]);
 
-            if (code !== null) release(code, true);
-            if (capturesKeyboard()) {
-                event.preventDefault();
-                event.stopImmediatePropagation();
-            }
-        };
+    useEffect(() => onLayoutChange(), [keyboardLayout]);
 
-        const focusChat = () => {
-            const chat = getChatFieldInput();
+    useEffect(() => {
+        if (!repeatingKey || !data.repeat) return;
 
-            if (!chat) return;
-
-            const onChatKeyUp = (event: KeyboardEvent) => {
-                if (event.key !== 'Enter' && event.key !== 'NumpadEnter') return;
-
-                stop();
-                captureKeyboard();
-            };
-            const stop = () => {
-                chat.removeEventListener('keyup', onChatKeyUp);
-                chat.removeEventListener('blur', stop);
-            };
-
-            chat.addEventListener('keyup', onChatKeyUp);
-            chat.addEventListener('blur', stop);
-            chat.focus();
-        };
-
-        const releaseMouseKeys = () => [...heldRef.current].reverse().forEach((held) => release(held.code, false));
-
-        const repeat = globalThis.setInterval(() => {
-            if (!dataRef.current.repeat || !heldRef.current.length) return;
-            if (!capturesKeyboard()) return resetHeldKeys();
-
-            const held = heldRef.current[heldRef.current.length - 1];
-            const now = performance.now();
-
-            if (now < held.nextRepeat) return;
-
-            held.nextRepeat = now + REPEAT_INTERVAL;
-            sendKey(held.code);
-        }, 10);
-
-        globalThis.addEventListener('keydown', onKeyDown, true);
-        globalThis.addEventListener('keyup', onKeyUp, true);
-        globalThis.addEventListener('mouseup', releaseMouseKeys);
-        globalThis.addEventListener('blur', resetHeldKeys);
-        document.documentElement.addEventListener('mouseleave', releaseMouseKeys);
+        let interval: ReturnType<typeof setInterval> | undefined;
+        const timeout = globalThis.setTimeout(() => {
+            repeatKey(repeatingKey);
+            interval = globalThis.setInterval(() => repeatKey(repeatingKey), REPEAT_INTERVAL);
+        }, Math.max(0, repeatingKey.nextRepeat - performance.now()));
 
         return () => {
-            globalThis.clearInterval(repeat);
-            globalThis.removeEventListener('keydown', onKeyDown, true);
-            globalThis.removeEventListener('keyup', onKeyUp, true);
-            globalThis.removeEventListener('mouseup', releaseMouseKeys);
-            globalThis.removeEventListener('blur', resetHeldKeys);
-            document.documentElement.removeEventListener('mouseleave', releaseMouseKeys);
+            globalThis.clearTimeout(timeout);
+            globalThis.clearInterval(interval);
         };
-    }, [captureKeyboard, hardwareKey, press, release, resetHeldKeys, sendKey]);
+    }, [repeatingKey, data.repeat]);
+
+    useEffect(() => {
+        const keyDown = (event: KeyboardEvent) => onKeyDown(event);
+        const keyUp = (event: KeyboardEvent) => onKeyUp(event);
+        const mouseRelease = () => releaseMouseKeys();
+        const blur = () => onWindowBlur();
+
+        globalThis.addEventListener('keydown', keyDown, true);
+        globalThis.addEventListener('keyup', keyUp, true);
+        globalThis.addEventListener('mouseup', mouseRelease);
+        globalThis.addEventListener('blur', blur);
+        document.documentElement.addEventListener('mouseleave', mouseRelease);
+
+        return () => {
+            globalThis.removeEventListener('keydown', keyDown, true);
+            globalThis.removeEventListener('keyup', keyUp, true);
+            globalThis.removeEventListener('mouseup', mouseRelease);
+            globalThis.removeEventListener('blur', blur);
+            document.documentElement.removeEventListener('mouseleave', mouseRelease);
+        };
+    }, []);
 
     const transparencyTint = useTintedShinyButton(WIRED_UI_FRAME_COLOR[data.type]);
     const transparencySkin = { '--volt-wui-button': transparencyTint.normal ?? 'none', '--volt-wui-button-hover': transparencyTint.hover ?? 'none', '--volt-wui-button-pressed': transparencyTint.pressed ?? 'none' } as CSSProperties;
@@ -449,7 +457,7 @@ export const WiredUiKeyboardView: FC<WiredUiKeyboardViewProps> = ({ window: data
                             code={key.code}
                             disabled={!wiredUiKeyboardHasKey(data, key.code)}
                             label={wiredUiKeyLabel(localKeyCode(key.code))}
-                            pressed={pressedCodes.has(inputCodeOf(data, key.code))}
+                            pressed={pressedCodes.has(wiredUiInputCode(data, key.code))}
                             style={{ position: 'absolute', left: key.x, top: key.y }}
                             width={key.width}
                             onPress={() => press(key.code, false)}

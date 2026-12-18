@@ -4,11 +4,12 @@ import {
     WIRED_UI_CHAT_KEY,
     WIRED_UI_KEY_ROWS,
     WIRED_UI_WASD_KEYS,
-    wiredUiArrowFor,
+    wiredUiInputCode,
     WiredUiKeyboardWindow,
     wiredUiKeyInputName,
     wiredUiKeyLabel,
-    wiredUiKeyUnits
+    wiredUiKeyUnits,
+    WiredUiPlacedKey
 } from '../../../api';
 import { NativeText } from '../../../common/native-text/NativeText';
 import { WiredUiKey } from '../views/WiredUiKeyboardView';
@@ -20,18 +21,11 @@ const ARROWS_OFFSET = 8.5;
 const ROW_OFFSETS = [0, 0.5, 0.75, 1.25, 2.5];
 const ROW_STEP = 34;
 
-interface PlacedKey {
-    code: number;
-    x: number;
-    y: number;
-    width: number;
-}
-
 /** KeyboardWiredUIEditorPreset.resizeToWidth: a staggered keyboard with the arrow cross under Enter. */
-const placeKeys = (width: number, top: number): PlacedKey[] => {
+const placeKeys = (width: number, top: number): WiredUiPlacedKey[] => {
     const unit = Math.min(36, Math.floor((width + 4) / LAYOUT_UNITS));
     const left = Math.floor((width - Math.round(LAYOUT_UNITS * unit) + 4) / 2);
-    const keys: PlacedKey[] = [];
+    const keys: WiredUiPlacedKey[] = [];
 
     WIRED_UI_KEY_ROWS.forEach((row, rowIndex) => {
         let x = left + Math.round(ROW_OFFSETS[rowIndex] * unit);
@@ -77,7 +71,6 @@ const CheckboxOption: FC<{ label: string; note: string; checked: boolean; width:
 export const WiredUiKeyboardEditor: FC<{ window: WiredUiKeyboardWindow; width: number; onChange: (window: WiredUiKeyboardWindow) => void }> = ({ window, width, onChange }) => {
     const tooltip = useWiredUiTooltip();
     const keys = placeKeys(width, KEYS_TOP);
-    const inputCode = (code: number) => (window.bindWasd ? wiredUiArrowFor(code) : code);
 
     const toggle = (code: number) => {
         if (code === WIRED_UI_CHAT_KEY || (window.bindWasd && WIRED_UI_WASD_KEYS.includes(code))) return;
@@ -95,7 +88,7 @@ export const WiredUiKeyboardEditor: FC<{ window: WiredUiKeyboardWindow; width: n
             </label>
             <div className="volt-wui-keyboard-editor-keys" style={{ height: KEYS_HEIGHT }}>
                 {keys.map((key) => {
-                    const code = inputCode(key.code);
+                    const code = wiredUiInputCode(window, key.code);
                     const isChatKey = key.code === WIRED_UI_CHAT_KEY;
                     const tip = isChatKey ? LocalizeText('wired.ui.keyboard.chat_shortcut') : `keyboard.${ wiredUiKeyInputName(code) }`;
 
