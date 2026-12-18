@@ -719,16 +719,13 @@ textarea.volt-group-native__input::-webkit-scrollbar {
     display: block;
 }
 
-/* groups_info_window */
+/* group_info_window: frame style 3, 430 wide, margins 33 / 1 / 1 / 1; the height follows the content. */
 .volt-group-info.volt-card-shell.volt-card-frame-3 {
     box-sizing: border-box;
-    width: 363px !important;
-    min-width: 363px !important;
-    max-width: 363px !important;
-    height: 268px !important;
-    min-height: 268px !important;
-    max-height: 268px !important;
-    padding: 0 !important;
+    width: 430px !important;
+    min-width: 430px !important;
+    max-width: 430px !important;
+    padding: 33px 1px 1px !important;
     line-height: 1;
     image-rendering: pixelated;
 }
@@ -737,33 +734,187 @@ textarea.volt-group-native__input::-webkit-scrollbar {
     right: 3px !important;
 }
 
-.volt-group-info .volt-group-native__box,
-.volt-group-info .volt-group-native__text:not(.is-static),
-.volt-group-info .volt-group-native__button,
-.volt-group-info__badge,
-.volt-group-info__icon {
+.volt-group-info img {
+    display: block;
+    max-width: none;
+}
+
+.volt-group-info__header {
+    position: relative;
+    flex: none;
+    box-sizing: border-box;
+    width: 428px;
+    height: 107px;
+    border: 2px solid #486f81;
+    background: #235061;
+    overflow: hidden;
+}
+
+.volt-group-info__pattern {
     position: absolute;
-    z-index: 1;
+    inset: 0;
+    background: url('../../assets/images/groups/group_groups_details_header_pattern.png') 0 0 no-repeat;
+    opacity: 0.4;
 }
 
-.volt-group-info .volt-group-native__button {
-    z-index: 2;
+/* Header children use identity_header coordinates; the 2px border moves them by -2. */
+.volt-group-info__manage {
+    position: absolute;
+    left: 392px;
+    top: 8px;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
 }
 
-/* AIR centres the 78px badge in the 85px widget and rounds the offset down. */
+.volt-group-info__manage > img {
+    margin: 3px;
+    filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.282));
+}
+
+/* The 78px group badge sits centred in the 86px widget. */
 .volt-group-info__badge {
+    position: absolute;
+    left: 10px;
+    top: 8px;
+    box-sizing: border-box;
+    width: 86px;
+    height: 86px;
+    padding: 4px;
+}
+
+.volt-group-info__heading {
+    position: absolute;
+    left: 110px;
+    top: 11px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 280px;
+}
+
+.volt-group-info__type-row {
     display: flex;
     align-items: flex-start;
-    justify-content: flex-start;
-    box-sizing: border-box;
-    width: 85px;
-    height: 85px;
-    padding: 3px;
+    gap: 6px;
+    height: 27px;
+    margin-top: 5px;
 }
 
-.volt-group-info__icon {
-    max-width: none;
-    display: block;
+.volt-group-info__created-row {
+    display: flex;
+    gap: 1px;
+}
+
+.volt-group-info__owner,
+.volt-group-info__card,
+.volt-group-info__pending,
+.volt-group-info__footer-link {
+    cursor: pointer;
+}
+
+.volt-group-info__body {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 14px;
+    box-sizing: content-box;
+    width: 396px;
+    padding: 17px 16px 0;
+}
+
+.volt-group-info__actions {
+    position: relative;
+    height: 32px;
+}
+
+.volt-group-info__actions > .air-skin-button {
+    position: absolute;
+    top: 0;
+    left: 204px;
+}
+
+.volt-group-info__actions > .volt-group-info__homeroom {
+    left: 0;
+}
+
+.volt-group-info__join-contents {
+    position: absolute;
+    top: 7px;
+    right: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+
+.volt-group-info__join-contents > img {
+    margin-top: 1px;
+}
+
+.volt-group-info__join:disabled .volt-group-info__join-contents {
+    opacity: 0.5;
+}
+
+.volt-group-info__cards {
+    position: relative;
+    height: 58px;
+}
+
+/* AIR colourises the white fill with (c * t) >> 8, so the layout colour 0xf6f6f0 draws as 0xf5f5ef. */
+.air-border-filled.volt-group-info__card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 192px;
+    height: 48px;
+    --air-border-color: #f5f5ef;
+}
+
+.volt-group-info__card + .volt-group-info__card {
+    left: 204px;
+}
+
+.volt-group-info__card.is-disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.volt-group-info__card-icon {
+    position: absolute;
+    left: 12px;
+    top: 15px;
+}
+
+.volt-group-info__pending {
+    position: relative;
+    height: 26px;
+}
+
+.volt-group-info__footer {
+    position: relative;
+    height: 46px;
+    background: linear-gradient(#cdd1ca, #cdd1ca) 0 2px / 100% 1px no-repeat;
+}
+
+.volt-group-info__role-icon {
+    position: absolute;
+    top: 16px;
+    left: 0;
+}
+
+.volt-group-info__footer-actions {
+    position: absolute;
+    top: 14px;
+    right: 0;
+    display: flex;
+    gap: 12px;
+}
+
+.volt-group-info__footer-link {
+    height: 25px;
+    padding-top: 2px;
+    box-sizing: border-box;
 }
 
 /* guild_members_window: frame style 3, 352x431, client 33px below the top. */
