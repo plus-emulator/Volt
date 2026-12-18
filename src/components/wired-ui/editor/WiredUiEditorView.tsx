@@ -1,10 +1,11 @@
 import { WiredUIWindow, WiredUIWindowType } from '@volt/renderer';
 import { FC, ReactNode, useEffect, useRef, useState } from 'react';
-import { isWiredUiDialog, LocalizeText, WiredUiKeyboardWindow } from '../../../api';
+import { isWiredUiDialog, LocalizeText, WiredUiCutsceneWindow, WiredUiKeyboardWindow } from '../../../api';
 import { VoltCardHeaderView, VoltCardView } from '../../../common';
 import { NativeText } from '../../../common/native-text/NativeText';
 import { WiredUiDialogView } from '../views/WiredUiDialogView';
 import { closeWiredUiEditor, saveWiredUiEditor } from '../wiredUiStore';
+import { WiredUiCutsceneEditor } from './WiredUiCutsceneEditor';
 import { WiredUiSectionTitle, WiredUiSoftText } from './WiredUiEditorText';
 import { WiredUiKeyboardEditor } from './WiredUiKeyboardEditor';
 
@@ -31,17 +32,28 @@ const CollapsibleSection: FC<{ title: string; children: ReactNode }> = ({ title,
     );
 };
 
-const EDITOR_WIDTH: Readonly<Record<number, number>> = { [WiredUIWindowType.KEYBOARD]: 460 };
+const EDITOR_WIDTH: Readonly<Record<number, number>> = { [WiredUIWindowType.KEYBOARD]: 460, [WiredUIWindowType.CUTSCENE]: 580 };
+
+/** The editor shows 1 to 20 option rows; a cutscene has no Window Group. */
+const editableWindow = (stored: WiredUIWindow): WiredUIWindow => {
+    if (stored.type === WiredUIWindowType.KEYBOARD) return { ...stored, keyCodes: stored.keyCodes.filter((code) => code !== 84) };
+    if (stored.type !== WiredUIWindowType.CUTSCENE) return stored;
+
+    const options = stored.options.slice(0, 20);
+
+    return { ...stored, group: '', options: options.length ? options : [{ id: '', text: '' }] };
+};
 
 /** WiredUIConfigurationView: "Window Editor" with the live preview, the collapsed "Window Group" and Ready / Cancel. */
 export const WiredUiEditorView: FC<{ window: WiredUIWindow }> = ({ window: stored }) => {
-    const [window, setWindow] = useState<WiredUIWindow>(() =>
-        stored.type === WiredUIWindowType.KEYBOARD ? { ...stored, keyCodes: stored.keyCodes.filter((code) => code !== 84) } : stored
-    );
+    const [window, setWindow] = useState<WiredUIWindow>(() => editableWindow(stored));
     const latest = useRef(window);
-    const width = EDITOR_WIDTH[window.type] ?? 400;
-    const innerWidth = width - 16;
     const isKeyboard = window.type === WiredUIWindowType.KEYBOARD;
+    const isCutscene = window.type === WiredUIWindowType.CUTSCENE;
+    // The keyboard and cutscene editors fit the screen and scroll when it is too low.
+    const fitsScreen = isKeyboard || isCutscene;
+    const width = fitsScreen ? Math.min(EDITOR_WIDTH[window.type], globalThis.innerWidth - 24) : 400;
+    const innerWidth = width - 16;
 
     useEffect(() => {
         latest.current = window;
@@ -57,29 +69,42 @@ export const WiredUiEditorView: FC<{ window: WiredUIWindow }> = ({ window: store
         <VoltCardView frameStyle={3} className="volt-wui-editor" isResizable={false} style={{ width }} uniqueKey="wired-ui-editor" windowName="wired-ui-editor">
             <VoltCardHeaderView headerText={LocalizeText(`wired.ui.configuration.title.${ window.type }`)} onCloseClick={closeWiredUiEditor} />
             <div className="volt-wui-editor-content">
-                <div className="volt-wui-editor-section">
-                    <WiredUiSectionTitle text={LocalizeText('wired.ui.editor.title')} />
-                    <div className="volt-wui-editor-description">
-                        <WiredUiSoftText text={LocalizeText(isKeyboard ? 'wired.ui.keyboard.editor.description' : 'wired.ui.editor.description')} width={innerWidth} />
-                    </div>
-                    {isWiredUiDialog(window) && (
-                        <div className="volt-wui-editor-preview">
-                            <WiredUiDialogView editing={{ editable: true, onChange: setWindow }} window={window} />
+                <div className="volt-wui-editor-scroll" style={fitsScreen ? { maxHeight: Math.max(160, globalThis.innerHeight - 80) } : undefined}>
+                    {isCutscene ? (
+                        <div className="volt-wui-editor-section">
+                            <WiredUiCutsceneEditor width={innerWidth} window={window as WiredUiCutsceneWindow} onChange={setWindow} />
                         </div>
+                    ) : (
+                        <>
+                            <div className="volt-wui-editor-section">
+                                <WiredUiSectionTitle text={LocalizeText('wired.ui.editor.title')} />
+                                <div className="volt-wui-editor-description">
+                                    <WiredUiSoftText
+                                        text={LocalizeText(isKeyboard ? 'wired.ui.keyboard.editor.description' : 'wired.ui.editor.description')}
+                                        width={innerWidth}
+                                    />
+                                </div>
+                                {isWiredUiDialog(window) && (
+                                    <div className="volt-wui-editor-preview">
+                                        <WiredUiDialogView editing={{ editable: true, onChange: setWindow }} window={window} />
+                                    </div>
+                                )}
+                                {isKeyboard && <WiredUiKeyboardEditor width={innerWidth} window={window as WiredUiKeyboardWindow} onChange={setWindow} />}
+                            </div>
+                            <CollapsibleSection title={LocalizeText('wired.ui.window_id')}>
+                                <WiredUiSoftText text={LocalizeText('wired.ui.window_id.description')} width={innerWidth} />
+                                <input
+                                    aria-label={LocalizeText('wired.ui.window_id')}
+                                    className="volt-wui-text-input"
+                                    maxLength={64}
+                                    type="text"
+                                    value={window.group}
+                                    onChange={(event) => setWindow({ ...window, group: normalizeWindowGroup(event.target.value) })}
+                                />
+                            </CollapsibleSection>
+                        </>
                     )}
-                    {isKeyboard && <WiredUiKeyboardEditor width={innerWidth} window={window as WiredUiKeyboardWindow} onChange={setWindow} />}
                 </div>
-                <CollapsibleSection title={LocalizeText('wired.ui.window_id')}>
-                    <WiredUiSoftText text={LocalizeText('wired.ui.window_id.description')} width={innerWidth} />
-                    <input
-                        aria-label={LocalizeText('wired.ui.window_id')}
-                        className="volt-wui-text-input"
-                        maxLength={64}
-                        type="text"
-                        value={window.group}
-                        onChange={(event) => setWindow({ ...window, group: normalizeWindowGroup(event.target.value) })}
-                    />
-                </CollapsibleSection>
                 <div className="volt-wui-editor-footer">
                     <button className="volt-wui-button volt-wui-editor-button" type="button" onClick={save}>
                         <NativeText transparent background={0xe6e6e6} text={LocalizeText('wiredfurni.ready')} textStyle="button_shiny_regular" />
