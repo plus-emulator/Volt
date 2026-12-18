@@ -1,4 +1,20 @@
-import { WiredUIGetConfigurationComposer, WiredUIInputComposer, WiredUIUpdateConfigurationComposer, WiredUIWindow, WiredUIWindowType } from '@volt/renderer';
+import {
+    GetCommunication,
+    GetEventDispatcher,
+    IMessageEvent,
+    RoomSessionEvent,
+    WiredEnvironmentEvent,
+    WiredUICloseEvent,
+    WiredUIConfigurationEvent,
+    WiredUIGetConfigurationComposer,
+    WiredUIInputComposer,
+    WiredUIInputResultEvent,
+    WiredUIOpenConfigurationEvent,
+    WiredUIShowEvent,
+    WiredUIUpdateConfigurationComposer,
+    WiredUIWindow,
+    WiredUIWindowType
+} from '@volt/renderer';
 import { SendMessageComposer, wiredUiInputPrefix } from '../../api';
 import { createVoltStore } from '../../state/createVoltStore';
 
@@ -131,6 +147,39 @@ export const finishWiredUiSave = (furniId: number, errorCode: number) => {
     return true;
 };
 
-/** Leaving the room drops every window and the editor. A modal that was not acknowledged can show again. */
+/** A new room drops every window and the editor. A modal that was not acknowledged can show again. */
 export const clearWiredUi = () =>
     update(({ safety }) => ({ ...INITIAL, safety: safety === 'acknowledged' ? 'acknowledged' : 'hidden' }));
+
+let listeningCommunication: ReturnType<typeof GetCommunication> | null = null;
+let wiredUiEvents: IMessageEvent[] = [];
+let isListeningForRooms = false;
+
+/**
+ * Feeds the store from the Wired UI packets for the whole session. The room entry burst carries the environment and can open a
+ * window before the room widgets mount, so the listeners cannot live in the widget. A room session starts before its entry
+ * request is sent, so the reset on it never drops the new room's packets.
+ */
+export const listenForWiredUi = () => {
+    if (!isListeningForRooms) {
+        GetEventDispatcher().subscribe<RoomSessionEvent>(RoomSessionEvent.CREATED, clearWiredUi);
+        isListeningForRooms = true;
+    }
+
+    const communication = GetCommunication();
+
+    if (listeningCommunication === communication) return;
+
+    if (listeningCommunication) wiredUiEvents.forEach((event) => listeningCommunication.removeMessageEvent(event));
+
+    wiredUiEvents = [
+        new WiredEnvironmentEvent((event) => setWiredUiEnvironment(event.getParser().listenedUIInputs, event.getParser().hasCustomInputUI)),
+        new WiredUIShowEvent((event) => showWiredUiWindow(event.getParser().window)),
+        new WiredUICloseEvent((event) => hideWiredUiWindow(event.getParser().furniId)),
+        new WiredUIInputResultEvent((event) => completeWiredUiInput(event.getParser().furniId, event.getParser().requestId, event.getParser().result)),
+        new WiredUIOpenConfigurationEvent((event) => requestWiredUiConfiguration(event.getParser().furniId)),
+        new WiredUIConfigurationEvent((event) => openWiredUiEditor(event.getParser().window))
+    ];
+    listeningCommunication = communication;
+    wiredUiEvents.forEach((event) => communication.registerMessageEvent(event));
+};

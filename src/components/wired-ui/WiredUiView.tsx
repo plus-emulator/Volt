@@ -1,14 +1,5 @@
-import {
-    WiredEnvironmentEvent,
-    WiredUICloseEvent,
-    WiredUIConfigurationEvent,
-    WiredUIInputResultEvent,
-    WiredUIOpenConfigurationEvent,
-    WiredUIShowEvent,
-    WiredUIUpdateResultEvent,
-    WiredUIWindowType
-} from '@volt/renderer';
-import { FC, useEffect } from 'react';
+import { WiredUIUpdateResultEvent, WiredUIWindowType } from '@volt/renderer';
+import { FC, useCallback } from 'react';
 import { isWiredUiDialog, LocalizeText, WiredUiCutsceneWindow, WiredUiKeyboardWindow } from '../../api';
 import { DraggableWindow } from '../../common';
 import { useMessageEvent, useNotification, useRoom } from '../../hooks';
@@ -18,19 +9,7 @@ import { WiredUiCutsceneView } from './views/WiredUiCutsceneView';
 import { WiredUiDialogView } from './views/WiredUiDialogView';
 import { WiredUiKeyboardView } from './views/WiredUiKeyboardView';
 import { WiredUiSafetyView } from './views/WiredUiSafetyView';
-import {
-    acknowledgeWiredUiSafety,
-    clearWiredUi,
-    completeWiredUiInput,
-    finishWiredUiSave,
-    hideWiredUiWindow,
-    openWiredUiEditor,
-    requestWiredUiConfiguration,
-    sendWiredUiInput,
-    setWiredUiEnvironment,
-    showWiredUiWindow,
-    useWiredUiStore
-} from './wiredUiStore';
+import { acknowledgeWiredUiSafety, finishWiredUiSave, sendWiredUiInput, useWiredUiStore } from './wiredUiStore';
 
 /** Player-made windows of the Wired UI furni, their editor and the Room safety modal. */
 export const WiredUiView: FC<{}> = () => {
@@ -40,32 +19,17 @@ export const WiredUiView: FC<{}> = () => {
     const safety = useWiredUiStore((state) => state.safety);
     const editor = useWiredUiStore((state) => state.editor);
     const keyboardLayout = useUserSettingsStore((state) => state.keyboardLayout);
-    const roomId = roomSession?.roomId ?? 0;
+    const onSaveResult = useCallback(
+        (event: WiredUIUpdateResultEvent) => {
+            const { furniId, errorCode } = event.getParser();
 
-    useEffect(() => {
-        clearWiredUi();
-    }, [roomId]);
+            if (finishWiredUiSave(furniId, errorCode) && errorCode !== 0)
+                simpleAlert(LocalizeText(`wired.ui.error.${ errorCode }`), null, null, null, LocalizeText('wiredfurni.error.title'));
+        },
+        [simpleAlert]
+    );
 
-    useMessageEvent<WiredEnvironmentEvent>(WiredEnvironmentEvent, (event) => {
-        const parser = event.getParser();
-
-        setWiredUiEnvironment(parser.listenedUIInputs, parser.hasCustomInputUI);
-    });
-    useMessageEvent<WiredUIShowEvent>(WiredUIShowEvent, (event) => showWiredUiWindow(event.getParser().window));
-    useMessageEvent<WiredUICloseEvent>(WiredUICloseEvent, (event) => hideWiredUiWindow(event.getParser().furniId));
-    useMessageEvent<WiredUIInputResultEvent>(WiredUIInputResultEvent, (event) => {
-        const { furniId, requestId, result } = event.getParser();
-
-        completeWiredUiInput(furniId, requestId, result);
-    });
-    useMessageEvent<WiredUIOpenConfigurationEvent>(WiredUIOpenConfigurationEvent, (event) => requestWiredUiConfiguration(event.getParser().furniId));
-    useMessageEvent<WiredUIConfigurationEvent>(WiredUIConfigurationEvent, (event) => openWiredUiEditor(event.getParser().window));
-    useMessageEvent<WiredUIUpdateResultEvent>(WiredUIUpdateResultEvent, (event) => {
-        const { furniId, errorCode } = event.getParser();
-
-        if (finishWiredUiSave(furniId, errorCode) && errorCode !== 0)
-            simpleAlert(LocalizeText(`wired.ui.error.${ errorCode }`), null, null, null, LocalizeText('wiredfurni.error.title'));
-    });
+    useMessageEvent<WiredUIUpdateResultEvent>(WiredUIUpdateResultEvent, onSaveResult);
 
     if (!roomSession) return null;
 

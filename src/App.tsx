@@ -33,6 +33,7 @@ import {
     useVoltEvent
 } from './hooks';
 import { listenForWiredLabels } from './hooks/rooms/widgets/useWiredLabelsState';
+import { listenForWiredUi } from './components/wired-ui/wiredUiStore';
 import { clearBuildersClubStatus, listenForBuildersClubStatus } from './state/buildersClubStore';
 import { clearPerkAllowances, listenForPerkAllowances } from './state/perkAllowancesStore';
 import { SharedHookRegistry } from './state/useSharedHook';
@@ -188,6 +189,7 @@ export const App: FC<{}> = (props) => {
                     listenForPerkAllowances();
                     listenForBuildersClubStatus();
                     listenForWiredLabels();
+                    listenForWiredUi();
                     communicationInitRef.current = takeEarlyCommunicationInit() ?? GetCommunication().init();
                     communicationInitRef.current.catch(() => {});
                 }
