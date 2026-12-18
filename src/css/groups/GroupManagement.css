@@ -1089,3 +1089,29 @@ textarea.volt-group-native__input::-webkit-scrollbar {
     max-height: calc(var(--volt-visual-height, 100dvh) - 24px);
     font: 14px/1.45 Ubuntu, sans-serif;
 }
+
+/* The window keeps its fixed AIR width of 430 pixels. On portrait phones it floats and is drawn smaller instead of being cut off
+   at the right edge. Each step leaves at least 8 pixels on both sides at the narrowest width it covers. */
+@media (max-width: 445px) {
+    html[data-volt-layout='phone-portrait'] .volt-group-info.volt-card-shell.volt-card-frame-3 {
+        zoom: 0.95;
+    }
+}
+
+@media (max-width: 429px) {
+    html[data-volt-layout='phone-portrait'] .volt-group-info.volt-card-shell.volt-card-frame-3 {
+        zoom: 0.83;
+    }
+}
+
+@media (max-width: 374px) {
+    html[data-volt-layout='phone-portrait'] .volt-group-info.volt-card-shell.volt-card-frame-3 {
+        zoom: 0.8;
+    }
+}
+
+@media (max-width: 359px) {
+    html[data-volt-layout='phone-portrait'] .volt-group-info.volt-card-shell.volt-card-frame-3 {
+        zoom: 0.7;
+    }
+}

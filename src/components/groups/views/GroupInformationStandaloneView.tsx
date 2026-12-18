@@ -9,7 +9,7 @@ import {
     VoltEventType
 } from '@volt/renderer';
 import { FC, useState } from 'react';
-import { LocalizeText, SendMessageComposer } from '../../../api';
+import { LocalizeText, SendMessageComposer, useVoltLayout } from '../../../api';
 import { VoltCardHeaderView, VoltCardView } from '../../../common';
 import { useMessageEvent, useVoltEvent } from '../../../hooks';
 import { GroupInformationView } from './GroupInformationView';
@@ -17,6 +17,8 @@ import { GroupWindowTitle } from './GroupNativeLayout';
 
 export const GroupInformationStandaloneView: FC<{}> = () => {
     const [groupInformation, setGroupInformation] = useState<GroupInformationParser>(null);
+    // Only portrait phones cut the fixed-width window off; landscape phones and tablets keep their layout.
+    const isPhonePortrait = useVoltLayout() === 'phone-portrait';
     const shownGroupId = groupInformation?.id ?? 0;
     const close = () => setGroupInformation(null);
 
@@ -50,6 +52,7 @@ export const GroupInformationStandaloneView: FC<{}> = () => {
             className="volt-group-info"
             frameStyle={3}
             isResizable={false}
+            touchPresentation={isPhonePortrait ? 'float' : 'auto'}
             role="dialog"
             uniqueKey="group-information"
         >

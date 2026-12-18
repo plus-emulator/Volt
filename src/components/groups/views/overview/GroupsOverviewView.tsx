@@ -15,7 +15,7 @@ import {
     RespondToGroupInvitationComposer
 } from '@volt/renderer';
 import { FC, useEffect, useReducer, useRef, useState } from 'react';
-import { CreateLinkEvent, HasHabboClub, LocalizeText, NotificationBubbleType, SendMessageComposer } from '../../../../api';
+import { CreateLinkEvent, HasHabboClub, LocalizeText, NotificationBubbleType, SendMessageComposer, useVoltLayout } from '../../../../api';
 import headerPattern from '../../../../assets/images/groups/group_groups_header_pattern.png';
 import invitesIcon from '../../../../assets/images/groups/group_groups_invites_icon.png';
 import newIcon from '../../../../assets/images/groups/group_groups_new_icon.png';
@@ -67,6 +67,8 @@ const toRow = (entry: GroupListEntry): GroupRow => ({
 export const GroupsOverviewView: FC<{}> = () => {
     const isVisible = useGroupsWindowStore((state) => state.isOverviewVisible);
     const overviewList = useGroupsWindowStore((state) => state.overviewList);
+    // Only portrait phones cut the fixed-width window off; landscape phones and tablets keep their layout.
+    const isPhonePortrait = useVoltLayout() === 'phone-portrait';
     const invitationCount = useGroupsWindowStore((state) => state.invitationCount);
     const [searchInput, setSearchInput] = useState('');
     const [, changed] = useReducer((value: number) => value + 1, 0);
@@ -222,6 +224,7 @@ export const GroupsOverviewView: FC<{}> = () => {
             className="volt-groups-overview"
             frameStyle={3}
             isResizable={false}
+            touchPresentation={isPhonePortrait ? 'float' : 'auto'}
             role="dialog"
             uniqueKey="groups-overview"
         >

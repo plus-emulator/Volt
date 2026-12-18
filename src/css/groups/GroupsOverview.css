@@ -355,3 +355,29 @@
     right: 10px;
     top: 12px;
 }
+
+/* The window keeps its fixed AIR width of 706 pixels. On portrait phones it floats and is drawn smaller instead of being cut off
+   at the right edge. Each step leaves at least 8 pixels on both sides at the narrowest width it covers. */
+@media (max-width: 600px) {
+    html[data-volt-layout='phone-portrait'] .volt-groups-overview.volt-card-shell.volt-card-frame-3 {
+        zoom: 0.58;
+    }
+}
+
+@media (max-width: 429px) {
+    html[data-volt-layout='phone-portrait'] .volt-groups-overview.volt-card-shell.volt-card-frame-3 {
+        zoom: 0.5;
+    }
+}
+
+@media (max-width: 374px) {
+    html[data-volt-layout='phone-portrait'] .volt-groups-overview.volt-card-shell.volt-card-frame-3 {
+        zoom: 0.48;
+    }
+}
+
+@media (max-width: 359px) {
+    html[data-volt-layout='phone-portrait'] .volt-groups-overview.volt-card-shell.volt-card-frame-3 {
+        zoom: 0.43;
+    }
+}
