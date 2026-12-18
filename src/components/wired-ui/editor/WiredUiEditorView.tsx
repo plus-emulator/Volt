@@ -1,6 +1,6 @@
 import { WiredUIWindow, WiredUIWindowType } from '@volt/renderer';
 import { FC, ReactNode, useRef, useState } from 'react';
-import { isWiredUiDialog, LocalizeText, WiredUiCutsceneWindow, WiredUiKeyboardWindow } from '../../../api';
+import { isWiredUiDialog, LocalizeText, WIRED_UI_CHAT_KEY, WiredUiCutsceneWindow, WiredUiKeyboardWindow } from '../../../api';
 import { VoltCardHeaderView, VoltCardView } from '../../../common';
 import { NativeText } from '../../../common/native-text/NativeText';
 import { WiredUiDialogView } from '../views/WiredUiDialogView';
@@ -32,11 +32,9 @@ const CollapsibleSection: FC<{ title: string; children: ReactNode }> = ({ title,
     );
 };
 
-const EDITOR_WIDTH: Readonly<Record<number, number>> = { [WiredUIWindowType.KEYBOARD]: 460, [WiredUIWindowType.CUTSCENE]: 580 };
-
 /** The editor shows 1 to 20 option rows; a cutscene has no Window Group. */
 const editableWindow = (stored: WiredUIWindow): WiredUIWindow => {
-    if (stored.type === WiredUIWindowType.KEYBOARD) return { ...stored, keyCodes: stored.keyCodes.filter((code) => code !== 84) };
+    if (stored.type === WiredUIWindowType.KEYBOARD) return { ...stored, keyCodes: stored.keyCodes.filter((code) => code !== WIRED_UI_CHAT_KEY) };
     if (stored.type !== WiredUIWindowType.CUTSCENE) return stored;
 
     const options = stored.options.slice(0, 20);
@@ -52,7 +50,7 @@ export const WiredUiEditorView: FC<{ window: WiredUIWindow }> = ({ window: store
     const isCutscene = window.type === WiredUIWindowType.CUTSCENE;
     // The keyboard and cutscene editors fit the screen and scroll when it is too low.
     const fitsScreen = isKeyboard || isCutscene;
-    const width = fitsScreen ? Math.min(EDITOR_WIDTH[window.type], globalThis.innerWidth - 24) : 400;
+    const width = fitsScreen ? Math.min(isKeyboard ? 460 : 580, globalThis.innerWidth - 24) : 400;
     const innerWidth = width - 16;
 
     const setWindow = (next: WiredUIWindow) => {

@@ -55,24 +55,33 @@ const buildInputOptions = (inputs: string[]): WiredHierarchicalOption[] => {
     return roots;
 };
 
+interface InputRow {
+    id: number;
+    value: string;
+}
+
+let rowCounter = 0;
+
+const newRow = (value = ''): InputRow => ({ id: ++rowCounter, value });
+
 const readRows = (stringParam: string) => {
     const saved = stringParam.length ? stringParam.split('\t').slice(0, MAX_INPUTS) : [];
 
-    return saved.length ? saved : [''];
+    return (saved.length ? saved : ['']).map((value) => newRow(value));
 };
 
 /** An empty row or a repeated input is refused; no rows at all is allowed. */
-const isValidSelection = (rows: string[]) => {
-    if (!rows.join('\t').length) return true;
+const isValidSelection = (values: string[]) => {
+    if (!values.join('\t').length) return true;
 
-    return rows.every((row, index) => row.length > 0 && rows.indexOf(row) === index);
+    return values.every((value, index) => value.length > 0 && values.indexOf(value) === index);
 };
 
 /** `wf_trg_ui_input`: text = the chosen input names joined by TAB, 1 to 10 rows, no ints. */
 export const WiredTriggerUiInputView: FC<{}> = () => {
     const { trigger = null, setIntParams = null, setStringParam = null } = useWired();
     const { simpleAlert = null } = useNotification();
-    const [rows, setRows] = useState<string[]>(['']);
+    const [rows, setRows] = useState<InputRow[]>(() => readRows(''));
 
     useEffect(() => {
         if (trigger) setRows(readRows(trigger.stringData ?? ''));
@@ -84,12 +93,13 @@ export const WiredTriggerUiInputView: FC<{}> = () => {
         return buildInputOptions(context?.type === CONTEXT_UI_INPUTS ? context.inputs : []);
     }, [trigger]);
 
-    const selectRow = (index: number, value: string) => setRows((current) => current.map((row, rowIndex) => (rowIndex === index ? value : row)));
-    const removeRow = (index: number) => setRows((current) => (current.length > 1 ? current.filter((_, rowIndex) => rowIndex !== index) : current));
-    const addRow = () => setRows((current) => (current.length < MAX_INPUTS ? [...current, ''] : current));
+    const values = rows.map((row) => row.value);
+    const selectRow = (id: number, value: string) => setRows((current) => current.map((row) => (row.id === id ? { ...row, value } : row)));
+    const removeRow = (id: number) => setRows((current) => (current.length > 1 ? current.filter((row) => row.id !== id) : current));
+    const addRow = () => setRows((current) => (current.length < MAX_INPUTS ? [...current, newRow()] : current));
 
     const validate = () => {
-        if (isValidSelection(rows)) return true;
+        if (isValidSelection(values)) return true;
 
         simpleAlert?.(LocalizeText('wired.ui.input.invalid_selection'), null, null, null, LocalizeText('wiredfurni.error.title'));
 
@@ -98,21 +108,21 @@ export const WiredTriggerUiInputView: FC<{}> = () => {
 
     const save = () => {
         setIntParams([]);
-        setStringParam(rows.join('\t'));
+        setStringParam(values.join('\t'));
     };
 
     return (
         <WiredBaseView wiredType="trigger" hasSpecialInput={true} nativeLayout={true} requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_BY_ID} showSelection={false}
             widthMultiplier={WIDTH_MULTIPLIER} advancedAlwaysVisible={true} validate={validate} save={save} footer={<WiredUiSources />}>
             <WiredSection title={LocalizeText('wired.ui.input.title')}>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
-                    {rows.map((row, index) => (
-                        <div key={index} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                            <div style={{ flex: 1, minWidth: 0 }}>
-                                <WiredHierarchicalDropdown caption={LocalizeText('wired.ui.input.select')} options={options} value={row.length ? row : null}
-                                    onChange={(value) => selectRow(index, value)} />
+                <div className="volt-wired-ui-inputs">
+                    {rows.map((row) => (
+                        <div key={row.id} className="volt-wired-ui-input-row">
+                            <div className="volt-wired-ui-input-select">
+                                <WiredHierarchicalDropdown caption={LocalizeText('wired.ui.input.select')} options={options} value={row.value.length ? row.value : null}
+                                    onChange={(value) => selectRow(row.id, value)} />
                             </div>
-                            <WiredMiniIconButton icon={inputRemoveIcon} label={LocalizeText('wired.ui.input.remove')} disabled={rows.length <= 1} onClick={() => removeRow(index)} />
+                            <WiredMiniIconButton icon={inputRemoveIcon} label={LocalizeText('wired.ui.input.remove')} disabled={rows.length <= 1} onClick={() => removeRow(row.id)} />
                         </div>
                     ))}
                     {rows.length < MAX_INPUTS && <WiredButtonRow buttons={[{ id: 'add-input', label: LocalizeText('wired.ui.input.add'), onClick: addRow }]} />}

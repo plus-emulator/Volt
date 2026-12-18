@@ -211,13 +211,13 @@
     pointer-events: none;
 }
 
-.volt-wui-add-button {
-    position: absolute !important;
+.volt-wui-dialog-buttons .volt-wui-add-button {
+    position: absolute;
     left: 16px;
     width: 26px;
-    min-width: 26px !important;
-    height: 26px !important;
-    padding: 0 !important;
+    min-width: 26px;
+    height: 26px;
+    padding: 0;
 }
 
 .volt-wui-remove-button {
@@ -234,6 +234,16 @@
     z-index: 2;
     image-rendering: pixelated;
     cursor: pointer;
+}
+
+/* The remove button shows while the second button or the remove button itself is under the mouse. */
+.volt-wui-remove-button {
+    display: none;
+}
+
+.volt-wui-dialog-buttons .is-secondary:hover + .volt-wui-remove-button,
+.volt-wui-remove-button:hover {
+    display: block;
 }
 
 /* In-place editing: an ubuntu text input over the field, or the label of a button with a line under it. */

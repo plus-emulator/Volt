@@ -8,12 +8,18 @@ interface TooltipState {
     y: number;
 }
 
+export interface WiredUiTooltipHandlers {
+    onMouseEnter: (event: MouseEvent) => void;
+    onMouseMove: (event: MouseEvent) => void;
+    onMouseLeave: () => void;
+}
+
 /** A Habbo tooltip under the mouse. `bind(text)` gives the mouse handlers for one element; an empty text shows none. */
 export const useWiredUiTooltip = () => {
     const [tooltip, setTooltip] = useState<TooltipState | null>(null);
 
     const bind = useCallback(
-        (text: string) => ({
+        (text: string): WiredUiTooltipHandlers => ({
             onMouseEnter: (event: MouseEvent) => text && setTooltip({ text, x: event.clientX, y: event.clientY }),
             onMouseMove: (event: MouseEvent) => text && setTooltip({ text, x: event.clientX, y: event.clientY }),
             onMouseLeave: () => setTooltip(null)

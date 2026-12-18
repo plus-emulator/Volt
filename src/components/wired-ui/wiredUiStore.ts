@@ -87,7 +87,6 @@ export const hideWiredUiWindow = (furniId: number) => replaceShown(furniId, null
  * then a dialog hides, and any window hides on `close`. Otherwise the dialog waits for the server.
  */
 export const sendWiredUiInput = (furniId: number, inputName: string) => {
-    const requestId = ++requestCounter;
     const { shown, listenedInputs } = useWiredUiStore.getState();
     const entry = shown.find((other) => other.window.furniId === furniId);
 
@@ -96,6 +95,8 @@ export const sendWiredUiInput = (furniId: number, inputName: string) => {
     const isKeyboard = entry.window.type === WiredUIWindowType.KEYBOARD;
 
     if (!isKeyboard && entry.pendingRequestId) return;
+
+    const requestId = ++requestCounter;
 
     SendMessageComposer(new WiredUIInputComposer(furniId, requestId, inputName));
 

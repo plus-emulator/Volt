@@ -21,7 +21,7 @@ import {
 import { DraggableWindow, useTintedShinyButton } from '../../../common';
 import { NativeText } from '../../../common/native-text/NativeText';
 import { getChatFieldInput } from '../../../plugins/chatField';
-import { useWiredUiTooltip } from './WiredUiTooltip';
+import { useWiredUiTooltip, WiredUiTooltipHandlers } from './WiredUiTooltip';
 import { WiredUiFrame } from './WiredUiFrame';
 
 const KEY_WIDTH = 34;
@@ -156,7 +156,7 @@ interface WiredUiKeyProps {
     onPress?: () => void;
     onRelease?: () => void;
     onClick?: () => void;
-    tooltipProps?: object;
+    tooltipProps?: WiredUiTooltipHandlers;
 }
 
 /** One `key_template` button (34x30, shiny). A pressed or selected key takes the light blue colour. */

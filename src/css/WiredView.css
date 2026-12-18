@@ -3585,3 +3585,21 @@
     flex: 1;
     min-width: 0;
 }
+
+/* wf_trg_ui_input: one dropdown and a remove button a row. */
+.volt-wired-ui-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.volt-wired-ui-input-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.volt-wired-ui-input-select {
+    flex: 1;
+    min-width: 0;
+}

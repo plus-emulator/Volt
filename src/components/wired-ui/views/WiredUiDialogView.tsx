@@ -1,5 +1,5 @@
 import { WiredUIWindowType } from '@volt/renderer';
-import { CSSProperties, FC, KeyboardEvent, MouseEvent, ReactNode, useEffect, useRef, useState } from 'react';
+import { CSSProperties, FC, KeyboardEvent, ReactNode, useEffect, useRef, useState } from 'react';
 import confirmationIcon from '../../../assets/images/wired-ui/dialog-icon-confirmation.png';
 import informationIcon from '../../../assets/images/wired-ui/dialog-icon-information.png';
 import warningIcon from '../../../assets/images/wired-ui/dialog-icon-warning.png';
@@ -7,7 +7,7 @@ import { hasChatMarkup, LocalizeText, RoomChatFormatter, WIRED_UI_FRAME_COLOR, W
 import { useTintedShinyButton } from '../../../common';
 import { NativeText } from '../../../common/native-text/NativeText';
 import { WiredUiFrame } from './WiredUiFrame';
-import { useWiredUiTooltip } from './WiredUiTooltip';
+import { useWiredUiTooltip, WiredUiTooltipHandlers } from './WiredUiTooltip';
 
 export const WIRED_UI_DIALOG_WIDTH = 360;
 export const WIRED_UI_DIALOG_HEIGHT = 254;
@@ -58,7 +58,7 @@ interface DialogButtonProps {
     onClick?: () => void;
     children?: ReactNode;
     className?: string;
-    tooltipProps?: object;
+    tooltipProps?: WiredUiTooltipHandlers;
     onDoubleClick?: () => void;
 }
 
@@ -122,7 +122,6 @@ const FieldInput: FC<{ value: string; multiline: boolean; maxLength: number; cla
 /** `wired_ui_dialog_xml` (SimpleWiredUIView): the runtime window of a notification, warning or confirmation, also the editor preview. */
 export const WiredUiDialogView: FC<WiredUiDialogViewProps> = ({ window, onInput, editing, style }) => {
     const [editingField, setEditingField] = useState<WiredUiDialogField | null>(null);
-    const [isSecondaryHovered, setSecondaryHovered] = useState(false);
     const tooltip = useWiredUiTooltip();
     const color = WIRED_UI_FRAME_COLOR[window.type];
     const hasSecondary = window.type === WiredUIWindowType.CONFIRMATION || (window.type === WiredUIWindowType.WARNING && window.secondary !== null);
@@ -135,7 +134,6 @@ export const WiredUiDialogView: FC<WiredUiDialogViewProps> = ({ window, onInput,
     const prefix = wiredUiInputPrefix(window);
     const title = wiredUiText(window.title, 'title', window.type);
     const primary = wiredUiText(window.primary, 'primary', window.type);
-    
     const secondary = wiredUiText(window.type === WiredUIWindowType.NOTIFICATION ? '' : (window.secondary ?? ''), 'secondary', window.type);
     const isBodyPlaceholder = isEditing && !window.body.length;
     const body = isBodyPlaceholder ? LocalizeText('wired.ui.editor.empty_body') : window.body;
@@ -167,7 +165,6 @@ export const WiredUiDialogView: FC<WiredUiDialogViewProps> = ({ window, onInput,
     const setSecondary = (value: string | null) => {
         if (!canEdit || window.type !== WiredUIWindowType.WARNING) return;
 
-        setSecondaryHovered(false);
         editing.onChange({ ...window, secondary: value });
     };
 
@@ -219,37 +216,20 @@ export const WiredUiDialogView: FC<WiredUiDialogViewProps> = ({ window, onInput,
                             isWhiteText={false}
                             label={secondary}
                             maxWidth={DOUBLE_BUTTON_WIDTH}
-                            tooltipProps={{
-                                ...buttonTip('secondary'),
-                                onMouseEnter: (event: MouseEvent) => {
-                                    setSecondaryHovered(true);
-                                    buttonTip('secondary').onMouseEnter(event);
-                                },
-                                onMouseLeave: () => {
-                                    setSecondaryHovered(false);
-                                    tooltip.hide();
-                                }
-                            }}
+                            tooltipProps={buttonTip('secondary')}
                             width={DOUBLE_BUTTON_WIDTH}
                             onClick={() => send('secondary')}
                             onDoubleClick={() => startEditing('secondary')}
                         >
                             {buttonField('secondary', secondary)}
                         </DialogButton>
-                        {canEdit && window.type === WiredUIWindowType.WARNING && isSecondaryHovered && editingField !== 'secondary' && (
+                        {canEdit && window.type === WiredUIWindowType.WARNING && editingField !== 'secondary' && (
                             <button
                                 aria-label={LocalizeText('wired.ui.editor.remove_button')}
                                 className="volt-wui-remove-button"
                                 type="button"
                                 onClick={() => setSecondary(null)}
-                                onMouseEnter={(event) => {
-                                    setSecondaryHovered(true);
-                                    tooltip.bind(LocalizeText('wired.ui.editor.remove_button')).onMouseEnter(event);
-                                }}
-                                onMouseLeave={() => {
-                                    setSecondaryHovered(false);
-                                    tooltip.hide();
-                                }}
+                                {...tooltip.bind(LocalizeText('wired.ui.editor.remove_button'))}
                             />
                         )}
                         <DialogButton
