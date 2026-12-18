@@ -137,14 +137,14 @@
 .volt-profile-group-info__pending-members { left: 15px; top: 121px; font-weight: 700 !important; }
 .volt-profile-group-info__room { left: 103px; top: 103px; max-width: 238px; overflow: hidden; }
 .volt-profile-group-info__furniture { left: 103px; top: 121px; }
-.volt-profile-group-info__browse { left: 103px; top: 139px; }
-.volt-profile-group-info__forum { left: 103px; top: 157px; }
-.volt-profile-group-info__manage { left: 5px; top: 121px; }
-.volt-profile-group-info:has(.volt-profile-group-info__pending-members) .volt-profile-group-info__manage { top: 137px; }
+.volt-profile-group-info__invite { left: 103px; top: 139px; }
+.volt-profile-group-info__forum { left: 103px; }
+.volt-profile-group-info button.volt-profile-group-info__manage, .volt-profile-group-info button.volt-profile-group-info__delete { left: 5px; width: 83px; text-align: center; }
 .volt-profile-group-info__role { left: 40px; top: 183px; width: 20px; height: 20px; }
 .volt-profile-group-info__pending { left: 84px; top: 184px; font-size: 13px; font-weight: 700; line-height: 18px; }
-.volt-profile-group-info__owner { left: 110px; top: 184px; font-weight: 700; line-height: 17px; }
+.volt-profile-group-info__member-text { left: 110px; top: 184px; font-weight: 700; line-height: 17px; }
 .volt-profile-group-info__button { left: 99px; top: 179px; width: 160px; height: 29px; border: 3px solid transparent; border-image: url('../../assets/images/habbo-skin/slices/button-thick-default.png') 3 fill / 3px stretch; background: none; font-weight: 700 !important; }
 .volt-profile-group-info__button.is-request { left: 49px; width: 260px; }
-.volt-profile-group-info__button:hover { border-image-source: url('../../assets/images/habbo-skin/slices/button-thick-hover.png'); }
-.volt-profile-group-info__button:active { border-image-source: url('../../assets/images/habbo-skin/slices/button-thick-pressed.png'); }
+.volt-profile-group-info__button:hover:not(:disabled) { border-image-source: url('../../assets/images/habbo-skin/slices/button-thick-hover.png'); }
+.volt-profile-group-info__button:active:not(:disabled) { border-image-source: url('../../assets/images/habbo-skin/slices/button-thick-pressed.png'); }
+.volt-profile-group-info__button:disabled { border-image-source: url('../../assets/images/habbo-skin/slices/button-thick-disabled.png'); cursor: default; }

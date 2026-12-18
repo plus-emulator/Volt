@@ -207,7 +207,7 @@ html[data-volt-touch='on'] .volt-extended-profile-window {
     .volt-profile-group-info__description > div { width: auto; padding-bottom: 5px; }
     .volt-profile-group-info button { flex: 1 1 calc(50% - 6px); min-height: 44px; overflow-wrap: anywhere; }
     .volt-profile-group-info__role { width: 20px; height: 20px; }
-    .volt-profile-group-info__owner, .volt-profile-group-info__pending { flex: 1 0 75%; }
+    .volt-profile-group-info__member-text, .volt-profile-group-info__pending { flex: 1 0 75%; }
     .volt-profile-group-favourite { width: 100%; margin-top: 6px; }
 
     .volt-extended-profile__hidden-profile, .volt-extended-profile__blocked-overlay {

@@ -1,21 +1,23 @@
 import {
     AddLinkEventTracker,
+    CancelGroupInvitationComposer,
     GetSessionDataManager,
     GroupAdminGiveComposer,
     GroupAdminTakeComposer,
     GroupConfirmMemberRemoveEvent,
-    GroupInformationComposer,
-    GroupInformationEvent,
+    GroupInvitationActionResultEvent,
     GroupMemberParser,
     GroupMembersComposer,
     GroupMembersEvent,
     GroupMembershipAcceptComposer,
     GroupMembershipDeclineComposer,
+    GroupMembershipRequestedMessageEvent,
     GroupMembersParser,
     GroupMembersRefreshEvent,
     GroupMemberUpdateEvent,
     GroupRank,
     GroupRemoveMemberComposer,
+    GuildMemberMgmtFailedMessageEvent,
     HabboGroupDeactivatedMessageEvent,
     ILinkEventTracker,
     RemoveLinkEventTracker
@@ -33,9 +35,12 @@ import ownerIcon from '../../../assets/images/groups/members/icon_owner.png';
 import { LayoutAvatarImageView, LayoutBadgeImageView, VoltCardHeaderView, VoltCardView } from '../../../common';
 import { HabboDropMenuView } from '../../../common/dropmenu/HabboDropMenuView';
 import { useGroupMemberRemoval, useMessageEvent, useNotification } from '../../../hooks';
+import { GroupAlert, GroupNativeAlertView } from './GroupNativeAlertView';
 import { flatText, GroupInput, GroupText, GroupWindowTitle } from './GroupNativeLayout';
 
 const SEARCH_DELAY_MS = 1000;
+const SEARCH_MIN_GAP_MS = 500;
+const SEARCH_TYPE_INVITED = 4;
 
 // AIR's loading icon: icon styles 23 to 26 of habbo_icons_png, one frame every 160 ms.
 const SEARCHING_FRAME_X = [181, 197, 213, 229];
@@ -50,142 +55,207 @@ const GroupMembersSearchingIcon: FC<{}> = () => {
         return () => clearInterval(timer);
     }, []);
 
-    return <span aria-hidden="true" className="volt-group-members__searching" style={{ backgroundImage: `url(${habboIcons})`, backgroundPosition: `-${SEARCHING_FRAME_X[frame]}px 0` }} />;
+    return (
+        <span
+            aria-hidden="true"
+            className="volt-group-members__searching"
+            style={{ backgroundImage: `url(${habboIcons})`, backgroundPosition: `-${SEARCHING_FRAME_X[frame]}px 0` }}
+        />
+    );
 };
 
-export const GroupMembersView: FC<{}> = (props) => {
-    const [groupId, setGroupId] = useState<number>(-1);
-    const [levelId, setLevelId] = useState<number>(-1);
-    const [membersData, setMembersData] = useState<GroupMembersParser>(null);
-    const [pageId, setPageId] = useState<number>(-1);
-    const [pageInput, setPageInput] = useState<string | null>(null);
-    const [totalPages, setTotalPages] = useState<number>(0);
-    const [searchQuery, setSearchQuery] = useState<string>('');
+interface MembersPage {
+    data: GroupMembersParser;
+    members: GroupMemberParser[];
+    totalEntries: number;
+}
+
+const lastPageIndex = (page: MembersPage) => Math.ceil(page.totalEntries / page.data.pageSize) - 1;
+const limitPageIndex = (page: MembersPage, pageIndex: number) => Math.max(0, Math.min(pageIndex, lastPageIndex(page)));
+
+export const GroupMembersView: FC<{}> = () => {
+    const [groupId, setGroupId] = useState<number>(0);
+    const [page, setPage] = useState<MembersPage>(null);
+    const [searchType, setSearchType] = useState<number>(0);
     const [searchInput, setSearchInput] = useState<string>('');
-    const [searchRequest, setSearchRequest] = useState<number>(0);
+    const [pageInput, setPageInput] = useState<string | null>(null);
     const [searching, setSearching] = useState(false);
+    const [hoveredActionId, setHoveredActionId] = useState<number>(-1);
+    const [pendingCancels, setPendingCancels] = useState<ReadonlySet<number>>(new Set());
+    const [alert, setAlert] = useState<GroupAlert>(null);
     const searchTimer = useRef<ReturnType<typeof setTimeout>>(null);
-    const [isOwner, setIsOwner] = useState(false);
+    const invitationRefresh = useRef(false);
+    const lastSearchAt = useRef(0);
     const pendingRemoval = useRef<{ groupId: number; userId: number; name: string }>(null);
     const { showConfirm = null } = useNotification();
     const { request: requestMemberRemoval, claimReply, isCurrentSession } = useGroupMemberRemoval();
-    const groupIdRef = useRef<number>(-1);
+    const isOpen = groupId > 0 && page?.data.groupId === groupId;
 
-    // Read by the removal confirmation callback; refreshed before it can run.
-    useLayoutEffect(() =>
-    {
-        groupIdRef.current = groupId;
+    // Read by the search timer and the removal confirmation; refreshed before either can run.
+    const current = useRef({ groupId, page, searchType, searchInput, isOpen });
+    useLayoutEffect(() => {
+        current.current = { groupId, page, searchType, searchInput, isOpen };
     });
-
-    const pendingActionsRef = useRef<Set<string>>(new Set());
-
-    const refreshMembers = useCallback(() => {
-        if (groupId === -1 || levelId === -1 || pageId === -1) return;
-
-        SendMessageComposer(new GroupMembersComposer(groupId, pageId, searchQuery, levelId));
-        setSearching(true);
-    }, [groupId, levelId, pageId, searchQuery]);
 
     const stopSearchTimer = useCallback(() => {
         clearTimeout(searchTimer.current);
         searchTimer.current = null;
     }, []);
 
-    // Like AIR, the list is searched 1 s after the last key press, always from the first page.
-    const typeSearch = (value: string) => {
-        setSearchInput(value);
+    const doSearch = (pageIndex: number, type: number = current.current.searchType) => {
+        const shown = current.current.page;
+        const now = Date.now();
+
+        if (!shown || lastSearchAt.current > now - SEARCH_MIN_GAP_MS) return;
+
+        lastSearchAt.current = now;
+        stopSearchTimer();
         setSearching(true);
+        SendMessageComposer(new GroupMembersComposer(shown.data.groupId, pageIndex, current.current.searchInput, type));
+    };
+
+    const startSearchTimer = () => {
         stopSearchTimer();
         searchTimer.current = setTimeout(() => {
             searchTimer.current = null;
-            setPageId(0);
-            setSearchQuery(value);
-            setSearchRequest((request) => request + 1);
+
+            const { page: shown, isOpen: visible } = current.current;
+
+            if (visible) doSearch(invitationRefresh.current ? limitPageIndex(shown, shown.data.pageIndex) : 0);
+
+            invitationRefresh.current = false;
         }, SEARCH_DELAY_MS);
     };
 
-    // A page or level change also sends the typed text that is still waiting for its timer.
-    const takeTypedSearch = () => {
-        if (searchTimer.current === null) return;
+    const queueInvitationRefresh = () => {
+        if (searchTimer.current !== null && !invitationRefresh.current) return;
 
+        invitationRefresh.current = true;
+        startSearchTimer();
+    };
+
+    const typeSearch = (value: string) => {
+        setSearchInput(value);
+        invitationRefresh.current = false;
+        startSearchTimer();
+        setSearching(true);
+    };
+
+    const close = () => {
         stopSearchTimer();
-        setSearchQuery(searchInput);
-        setSearchRequest((request) => request + 1);
+        setGroupId(0);
     };
 
-    const toggleAdmin = (member: GroupMemberParser) => {
-        if (!isOwner || member.rank === GroupRank.OWNER) return;
+    const runAction = (member: GroupMemberParser) => {
+        if (member.rank === GroupRank.OWNER) return;
 
-        const key = `admin_${member.id}`;
-        if (pendingActionsRef.current.has(key)) return;
-        pendingActionsRef.current.add(key);
-        setTimeout(() => pendingActionsRef.current.delete(key), 2000);
-
-        if (member.rank !== GroupRank.ADMIN) SendMessageComposer(new GroupAdminGiveComposer(membersData.groupId, member.id));
-        else SendMessageComposer(new GroupAdminTakeComposer(membersData.groupId, member.id));
+        if (member.rank === GroupRank.ADMIN) SendMessageComposer(new GroupAdminTakeComposer(page.data.groupId, member.id));
+        else if (member.rank === GroupRank.MEMBER) SendMessageComposer(new GroupAdminGiveComposer(page.data.groupId, member.id));
+        else SendMessageComposer(new GroupMembershipAcceptComposer(page.data.groupId, member.id));
     };
 
-    const acceptMembership = (member: GroupMemberParser) => {
-        if (!membersData.admin || member.rank !== GroupRank.REQUESTED) return;
+    const remove = (member: GroupMemberParser) => {
+        if (member.rank === GroupRank.OWNER) return;
 
-        const key = `accept_${member.id}`;
-        if (pendingActionsRef.current.has(key)) return;
-        pendingActionsRef.current.add(key);
-        setTimeout(() => pendingActionsRef.current.delete(key), 2000);
+        if (member.rank === GroupRank.INVITED) {
+            if (pendingCancels.has(member.invitationId)) return;
 
-        SendMessageComposer(new GroupMembershipAcceptComposer(membersData.groupId, member.id));
-    };
+            setPendingCancels((ids) => new Set(ids).add(member.invitationId));
+            SendMessageComposer(new CancelGroupInvitationComposer(page.data.groupId, member.invitationId));
 
-    // The server answers a removal request only for these members: never the owner or oneself, and an administrator only when the owner asks.
-    const canRemoveMember = (member: GroupMemberParser) => !!membersData?.admin && member.rank !== GroupRank.OWNER && member.id !== GetSessionDataManager().userId && (member.rank !== GroupRank.ADMIN || isOwner);
-
-    const removeMemberOrDeclineMembership = (member: GroupMemberParser) => {
-        if (!canRemoveMember(member)) return;
-
-        const key = `remove_${member.id}`;
-        if (pendingActionsRef.current.has(key)) return;
-        pendingActionsRef.current.add(key);
-        setTimeout(() => pendingActionsRef.current.delete(key), 2000);
+            return;
+        }
 
         if (member.rank === GroupRank.REQUESTED) {
-            SendMessageComposer(new GroupMembershipDeclineComposer(membersData.groupId, member.id));
+            SendMessageComposer(new GroupMembershipDeclineComposer(page.data.groupId, member.id));
 
             return;
         }
 
         // One outstanding GroupConfirmRemoveMember for all group windows; when another is still unresolved nothing is sent.
-        if (requestMemberRemoval(membersData.groupId, member.id)) pendingRemoval.current = { groupId: membersData.groupId, userId: member.id, name: member.name };
+        if (requestMemberRemoval(page.data.groupId, member.id)) pendingRemoval.current = { groupId: page.data.groupId, userId: member.id, name: member.name };
     };
 
     useMessageEvent<GroupMembersEvent>(GroupMembersEvent, (event) => {
         const parser = event.getParser();
-        const normalizedLevel = !parser.admin && levelId >= 2 && parser.level === 0;
 
-        if (parser.groupId !== groupId || parser.query !== searchQuery || parser.pageIndex !== pageId) return;
-        if (parser.level !== levelId && !normalizedLevel) return;
+        if (parser.groupId !== groupId) return;
 
-        setMembersData(parser);
-        setSearching(searchTimer.current !== null);
-        setLevelId(parser.level);
-        setTotalPages(Math.ceil(parser.totalMembersCount / parser.pageSize));
-    });
+        const requeue =
+            invitationRefresh.current && page?.data.groupId === parser.groupId && parser.level === SEARCH_TYPE_INVITED && page.data.query === parser.query;
 
-    useMessageEvent<GroupInformationEvent>(GroupInformationEvent, (event) =>
-    {
-        const parser = event.getParser();
-        if (parser.id === groupId) setIsOwner(parser.isOwner);
+        invitationRefresh.current = false;
+        setPage({ data: parser, members: [...parser.result], totalEntries: parser.totalMembersCount });
+        setSearchType(parser.level);
+        setSearchInput(parser.query);
+        setPageInput(null);
+        stopSearchTimer();
+        setSearching(false);
+
+        if (requeue) queueInvitationRefresh();
     });
 
     useMessageEvent<GroupMemberUpdateEvent>(GroupMemberUpdateEvent, (event) => {
-        if (event.getParser().groupId !== groupId) return;
+        const parser = event.getParser();
 
-        refreshMembers();
+        if (!page || page.data.level === SEARCH_TYPE_INVITED || page.data.groupId !== parser.groupId) return;
+
+        const index = page.members.findIndex((member) => member.id === parser.member.id);
+        const members = [...page.members];
+
+        if (index >= 0) members[index] = parser.member;
+        else members.push(parser.member);
+
+        setPage({ ...page, members });
     });
 
-    useMessageEvent<GroupMembersRefreshEvent>(GroupMembersRefreshEvent, (event) => {
-        if (event.getParser().groupId !== groupId) return;
+    const refreshShownGroup = (eventGroupId: number) => {
+        if (isOpen && page.data.level !== SEARCH_TYPE_INVITED && page.data.groupId === eventGroupId) doSearch(page.data.pageIndex);
+    };
 
-        refreshMembers();
+    useMessageEvent<GroupMembersRefreshEvent>(GroupMembersRefreshEvent, (event) => refreshShownGroup(event.getParser().groupId));
+
+    useMessageEvent<GroupMembershipRequestedMessageEvent>(GroupMembershipRequestedMessageEvent, (event) => refreshShownGroup(event.getParser().groupId));
+
+    useMessageEvent<GuildMemberMgmtFailedMessageEvent>(GuildMemberMgmtFailedMessageEvent, (event) => {
+        const parser = event.getParser();
+
+        setAlert({ title: LocalizeText('group.membermgmt.fail.title'), message: LocalizeText(`group.membermgmt.fail.${parser.reason}`) });
+
+        if (isOpen && page.data.groupId === parser.guildId) doSearch(page.data.pageIndex);
+    });
+
+    useMessageEvent<GroupInvitationActionResultEvent>(GroupInvitationActionResultEvent, (event) => {
+        const parser = event.getParser();
+
+        if (parser.action === 3) return;
+
+        if (pendingCancels.has(parser.invitationId)) {
+            setPendingCancels((ids) => {
+                const next = new Set(ids);
+
+                next.delete(parser.invitationId);
+
+                return next;
+            });
+        }
+
+        if (parser.keepInvitation || parser.action !== 2) return;
+        if (!isOpen || page.data.groupId !== parser.groupId || page.data.level !== SEARCH_TYPE_INVITED) return;
+
+        const index = page.members.findIndex((member) => member.rank === GroupRank.INVITED && member.invitationId === parser.invitationId);
+
+        if (index >= 0) {
+            const totalEntries = Math.max(0, page.totalEntries - 1);
+            const totalPages = Math.max(1, Math.ceil(totalEntries / page.data.pageSize));
+
+            setPage({ ...page, members: page.members.filter((_, memberIndex) => memberIndex !== index), totalEntries });
+
+            // Nothing moves up from a later page.
+            if (page.data.pageIndex < totalPages && (page.data.pageIndex + 1) * page.data.pageSize > totalEntries) return;
+        }
+
+        queueInvitationRefresh();
     });
 
     useMessageEvent<GroupConfirmMemberRemoveEvent>(GroupConfirmMemberRemoveEvent, (event) => {
@@ -207,18 +277,20 @@ export const GroupMembersView: FC<{}> = (props) => {
             ),
             () => {
                 // Valid only while this window still shows that group for the same signed-in user.
-                if (isSent || removal.groupId !== groupIdRef.current || !isCurrentSession(owned)) return;
+                if (isSent || removal.groupId !== current.current.groupId || !isCurrentSession(owned)) return;
 
                 isSent = true;
                 SendMessageComposer(new GroupRemoveMemberComposer(removal.groupId, removal.userId));
             },
-            null
+            null,
+            LocalizeText('generic.ok'),
+            LocalizeText('generic.cancel'),
+            LocalizeText('group.kickconfirm.title')
         );
     });
 
-    useMessageEvent<HabboGroupDeactivatedMessageEvent>(HabboGroupDeactivatedMessageEvent, (event) =>
-    {
-        if (event.getParser().groupId === groupId) setGroupId(-1);
+    useMessageEvent<HabboGroupDeactivatedMessageEvent>(HabboGroupDeactivatedMessageEvent, (event) => {
+        if (event.getParser().groupId === groupId) close();
     });
 
     useEffect(() => {
@@ -228,12 +300,25 @@ export const GroupMembersView: FC<{}> = (props) => {
 
                 if (parts.length < 2) return;
 
-                const groupId = parseInt(parts[1]) || -1;
-                const levelId = Number.isInteger(parseInt(parts[2])) ? parseInt(parts[2]) : 0;
+                const requestedGroupId = parseInt(parts[1]) || 0;
+                const requestedType = parseInt(parts[2]) || 0;
 
-                setGroupId(groupId);
-                setLevelId(levelId);
-                setPageId(0);
+                if (requestedGroupId <= 0) return;
+
+                stopSearchTimer();
+
+                if (current.current.isOpen && current.current.groupId === requestedGroupId) {
+                    setGroupId(0);
+
+                    return;
+                }
+
+                pendingRemoval.current = null;
+                invitationRefresh.current = false;
+                setSearchInput('');
+                setPage(null);
+                setGroupId(requestedGroupId);
+                SendMessageComposer(new GroupMembersComposer(requestedGroupId, 0, '', requestedType));
             },
             eventUrlPrefix: 'group-members/'
         };
@@ -241,170 +326,212 @@ export const GroupMembersView: FC<{}> = (props) => {
         AddLinkEventTracker(linkTracker);
 
         return () => RemoveLinkEventTracker(linkTracker);
-    }, []);
-
-    useEffect(() => {
-        if (groupId === -1 || levelId === -1 || pageId === -1) return;
-
-        SendMessageComposer(new GroupMembersComposer(groupId, pageId, searchQuery, levelId));
-        setSearching(true);
-    }, [groupId, levelId, pageId, searchQuery, searchRequest]);
+    }, [stopSearchTimer]);
 
     useEffect(() => stopSearchTimer, [stopSearchTimer]);
 
-    useEffect(() => {
-        pendingRemoval.current = null;
-        stopSearchTimer();
+    const alertView = alert && <GroupNativeAlertView alert={alert} onClose={() => setAlert(null)} />;
 
-        if (groupId === -1) return;
+    if (!isOpen) return alertView;
 
-        setMembersData(null);
-        setTotalPages(0);
-        setPageInput(null);
-        setSearchQuery('');
-        setSearchInput('');
-        setIsOwner(false);
-        SendMessageComposer(new GroupInformationComposer(groupId, false));
-    }, [groupId, stopSearchTimer]);
-
-    if (groupId === -1 || !membersData) return null;
-
+    const { data, members, totalEntries } = page;
+    const manage = data.admin;
     const sessionUserId = GetSessionDataManager().userId;
-    const pageCount = Math.max(1, totalPages);
+    const searchTypes = manage ? [0, 1, 2, SEARCH_TYPE_INVITED] : [0, 1];
+    const searchTypeLabels: Record<number, string> = {
+        0: 'group.members.search.all',
+        1: 'group.members.search.admins',
+        2: 'group.members.search.pending',
+        [SEARCH_TYPE_INVITED]: 'group.members.search.invited'
+    };
+    const totalPages = Math.max(1, Math.ceil(totalEntries / data.pageSize));
     const submitPage = () => {
         if (pageInput === null) return;
 
-        takeTypedSearch();
-        setPageId(Math.min(Math.max(Number(pageInput), 1), pageCount) - 1);
-        setPageInput(null);
+        const pageNumber = limitPageIndex(page, Number(pageInput) - 1) + 1;
+
+        setPageInput(String(pageNumber));
+        doSearch(pageNumber - 1);
     };
-    const [pageTextStart, pageTextEnd] = LocalizeText('group.members.pageinfo', ['amount', 'totalPages'], [membersData.totalMembersCount.toString(), pageCount.toString()]).split('%page%');
+    const [pageTextStart, pageTextEnd] = LocalizeText(
+        'group.members.pageinfo',
+        ['amount', 'totalPages'],
+        [totalEntries.toString(), totalPages.toString()]
+    ).split('%page%');
+    const title = LocalizeText('group.members.title', ['groupName'], [data.groupTitle]);
 
     return (
-        <VoltCardView
-            aria-label={LocalizeText('group.members.title', ['groupName'], [membersData.groupTitle])}
-            className="volt-group-members"
-            frameStyle={3}
-            isResizable={false}
-            role="dialog"
-            uniqueKey="group-members"
-        >
-            <VoltCardHeaderView headerText="" onCloseClick={() => setGroupId(-1)} />
-            <GroupWindowTitle title={LocalizeText('group.members.title', ['groupName'], [membersData.groupTitle])} width={352} />
-            <div className="volt-group-members__badge" style={{ left: 27, top: 55 }}>
-                <LayoutBadgeImageView badgeCode={membersData.badge} isGroup={true} />
-            </div>
-            <GroupInput
-                height={25}
-                infoText={LocalizeText('group.members.searchinfo')}
-                label={LocalizeText('group.members.searchinfo')}
-                maxLength={32}
-                value={searchInput}
-                width={214}
-                x={88}
-                y={47}
-                onChange={typeSearch}
-            />
-            {searching && <GroupMembersSearchingIcon />}
-            <HabboDropMenuView
-                label={LocalizeText('group.members.search.all')}
-                nativeCaption
-                options={[
-                    { value: 0, label: LocalizeText('group.members.search.all') },
-                    { value: 1, label: LocalizeText('group.members.search.admins') },
-                    ...(membersData.admin ? [{ value: 2, label: LocalizeText('group.members.search.pending') }] : [])
-                ]}
-                skinStyle={3}
-                style={{ position: 'absolute', left: 88, top: 81, width: 243, height: 25 }}
-                value={levelId}
-                onSelect={(value) => {
-                    takeTypedSearch();
-                    setPageId(0);
-                    setLevelId(value);
-                }}
-            />
-            <div className="volt-group-members__list">
-                {membersData.result.map((member, index) => {
-                    const isSelf = member.id === sessionUserId;
-                    const isOwnerEntry = member.rank === GroupRank.OWNER;
-                    const isAdmin = isOwnerEntry || member.rank === GroupRank.ADMIN;
-                    const isMember = member.rank !== GroupRank.REQUESTED;
-                    const showAction = !isSelf && membersData.admin && (isOwnerEntry || !isMember || isOwner);
-                    const actionKey = isOwnerEntry ? 'group.members.owner' : isAdmin ? 'group.members.removerights' : isMember ? 'group.members.giverights' : 'group.members.accept';
-                    const runAction = () => {
-                        if (isOwnerEntry) return;
+        <>
+            <VoltCardView aria-label={title} className="volt-group-members" frameStyle={3} isResizable={false} role="dialog" uniqueKey="group-members">
+                <VoltCardHeaderView headerText="" onCloseClick={close} />
+                <GroupWindowTitle title={title} width={352} />
+                <div className="volt-group-members__badge" style={{ left: 27, top: 55 }}>
+                    <LayoutBadgeImageView badgeCode={data.badge} isGroup={true} />
+                </div>
+                <GroupInput
+                    height={25}
+                    infoText={LocalizeText('group.members.searchinfo')}
+                    label={LocalizeText('group.members.searchinfo')}
+                    maxLength={32}
+                    value={searchInput}
+                    width={214}
+                    x={88}
+                    y={47}
+                    onChange={typeSearch}
+                />
+                {searching && <GroupMembersSearchingIcon />}
+                <HabboDropMenuView
+                    label={LocalizeText('group.members.search.all')}
+                    nativeCaption
+                    options={searchTypes.map((type) => ({ value: type, label: LocalizeText(searchTypeLabels[type]) }))}
+                    skinStyle={3}
+                    style={{ position: 'absolute', left: 88, top: 81, width: 243, height: 25 }}
+                    value={searchTypes.includes(searchType) ? searchType : 0}
+                    onSelect={(type) => {
+                        setSearchType(type);
+                        doSearch(0, type);
+                    }}
+                />
+                <div className="volt-group-members__list">
+                    {members.map((member, index) => {
+                        const isSelf = member.id === sessionUserId;
+                        const isOwnerEntry = member.rank === GroupRank.OWNER;
+                        const isAdmin = member.rank === GroupRank.ADMIN;
+                        const isMember = isOwnerEntry || isAdmin || member.rank === GroupRank.MEMBER;
+                        const isInvited = member.rank === GroupRank.INVITED;
+                        const isBlocked = member.rank === GroupRank.BLOCKED;
+                        const showAction = !isInvited && !isSelf && manage;
+                        const showRemove = !isOwnerEntry && !isSelf && manage && !isBlocked;
+                        const isHovered = hoveredActionId === member.id && !isOwnerEntry;
+                        // Hovering the action link previews the admin state the click gives.
+                        const adminShown = isHovered ? !isAdmin : isAdmin;
+                        const actionKey = isBlocked
+                            ? 'group.members.unblock'
+                            : isOwnerEntry
+                              ? 'group.members.owner'
+                              : isAdmin
+                                ? 'group.members.removerights'
+                                : isMember
+                                  ? 'group.members.giverights'
+                                  : 'group.members.accept';
+                        const removeKey = isInvited ? 'groups.invitation.cancel' : isMember ? 'group.members.kick' : 'group.members.reject';
+                        const isCancelPending = isInvited && pendingCancels.has(member.invitationId);
 
-                        if (isMember) toggleAdmin(member);
-                        else acceptMembership(member);
-                    };
-
-                    return (
-                        <div key={member.id} className="volt-group-members__entry" style={{ left: (index % 2) * 169, top: Math.floor(index / 2) * 40 }}>
-                            <div className="volt-group-members__entry-bg" title={LocalizeText('group.members.showinfo')} onClick={() => GetUserProfile(member.id)} />
-                            <div className="volt-group-members__head">
-                                <LayoutAvatarImageView direction={2} figure={member.figure} headOnly nativeCroppedHead />
-                            </div>
-                            <GroupText background={0xffffff} className="is-static" overrides={flatText(11)} text={member.name} textStyle="u_bold" x={33} y={1} />
-                            {isMember && (isAdmin || membersData.admin) && (
-                                <img alt="" className="volt-group-members__icon" draggable={false} src={isAdmin ? adminOnIcon : adminOffIcon} style={{ left: 33, top: 15 }} />
-                            )}
-                            {isOwnerEntry && <img alt="" className="volt-group-members__icon" draggable={false} src={ownerIcon} style={{ left: 34, top: 15 }} />}
-                            {showAction && (
-                                <div className="volt-group-members__action" style={{ left: 51, top: 14 }} onClick={runAction}>
-                                    <GroupText background={0xffffff} className="is-static" overrides={flatText(11, { color: 0x6f6e65, underline: !isOwnerEntry })} text={LocalizeText(actionKey)} x={0} y={0} />
+                        return (
+                            <div key={member.id} className="volt-group-members__entry" style={{ left: (index % 2) * 169, top: Math.floor(index / 2) * 40 }}>
+                                <div
+                                    className="volt-group-members__entry-bg"
+                                    title={LocalizeText('group.members.showinfo')}
+                                    onClick={() => GetUserProfile(member.id)}
+                                />
+                                <div className="volt-group-members__head">
+                                    <LayoutAvatarImageView direction={2} figure={member.figure} headOnly nativeCroppedHead />
                                 </div>
-                            )}
-                            {!showAction && !!member.joinedAt && (
                                 <GroupText
                                     background={0xffffff}
                                     className="is-static"
-                                    overrides={{ color: 0x666666, italic: true }}
-                                    text={LocalizeText('group.members.since', ['date'], [member.joinedAt])}
-                                    textStyle="u_small"
-                                    x={50}
-                                    y={15}
+                                    overrides={flatText(11)}
+                                    text={member.name}
+                                    textStyle="u_bold"
+                                    x={33}
+                                    y={1}
                                 />
-                            )}
-                            {canRemoveMember(member) && (
-                                <div
-                                    className="volt-group-members__remove"
-                                    style={{ left: 146, top: 1 }}
-                                    title={LocalizeText(isMember ? 'group.members.kick' : 'group.members.reject')}
-                                    onClick={() => removeMemberOrDeclineMembership(member)}
-                                >
-                                    <img alt="" draggable={false} src={closeOverIcon} />
-                                    <img alt="" className="volt-group-members__remove-off" draggable={false} src={closeIcon} />
-                                </div>
-                            )}
-                        </div>
-                    );
-                })}
-            </div>
-            {pageId > 0 && (
-                <button aria-label={LocalizeText('generic.previous')} className="volt-group-native__button volt-group-members__pager" style={{ left: 10, top: 396 }} type="button" onClick={() => { takeTypedSearch(); setPageId((value) => Math.max(0, value - 1)); }}>
-                    <img alt="" draggable={false} src={previousIcon} style={{ left: 16, top: 2 }} />
-                </button>
-            )}
-            {pageId < pageCount - 1 && (
-                <button aria-label={LocalizeText('generic.next')} className="volt-group-native__button volt-group-members__pager" style={{ left: 293, top: 396 }} type="button" onClick={() => { takeTypedSearch(); setPageId((value) => Math.min(pageCount - 1, value + 1)); }}>
-                    <img alt="" draggable={false} src={nextIcon} style={{ left: 19, top: 2 }} />
-                </button>
-            )}
-            <div className="volt-group-members__pages">
-                <GroupText className="is-static" text={pageTextStart ?? ''} x={0} y={0} />
-                <input
-                    aria-label={LocalizeText('group.members.pageinfo')}
-                    className="volt-group-members__page-input"
-                    inputMode="numeric"
-                    value={pageInput ?? String(pageId + 1)}
-                    onChange={(event) => setPageInput(event.target.value.replace(/[^0-9]/g, ''))}
-                    onBlur={submitPage}
-                    onKeyDown={(event) => {
-                        if (event.key === 'Enter') submitPage();
-                    }}
-                />
-                <GroupText className="is-static" text={pageTextEnd ?? ''} x={0} y={0} />
-            </div>
-        </VoltCardView>
+                                {!isInvited && (isAdmin || manage) && isMember && (
+                                    <img
+                                        alt=""
+                                        className="volt-group-members__icon"
+                                        draggable={false}
+                                        src={adminShown ? adminOnIcon : adminOffIcon}
+                                        style={{ left: 33, top: 15 }}
+                                    />
+                                )}
+                                {isOwnerEntry && (
+                                    <img alt="" className="volt-group-members__icon" draggable={false} src={ownerIcon} style={{ left: 34, top: 15 }} />
+                                )}
+                                {showAction && (
+                                    <div
+                                        className="volt-group-members__action"
+                                        style={{ left: 51, top: 14 }}
+                                        onClick={() => runAction(member)}
+                                        onMouseEnter={() => setHoveredActionId(member.id)}
+                                        onMouseLeave={() => setHoveredActionId(-1)}
+                                    >
+                                        <GroupText
+                                            background={0xffffff}
+                                            className="is-static"
+                                            overrides={flatText(11, { color: isHovered ? 0x2aa1fc : 0x6f6e65, underline: !isOwnerEntry && !isBlocked })}
+                                            text={LocalizeText(actionKey)}
+                                            x={0}
+                                            y={0}
+                                        />
+                                    </div>
+                                )}
+                                {!showAction && !!member.joinedAt && (
+                                    <GroupText
+                                        background={0xffffff}
+                                        className="is-static"
+                                        overrides={{ color: 0x666666, italic: true }}
+                                        text={LocalizeText(isInvited ? 'groups.invitation.since' : 'group.members.since', ['date'], [member.joinedAt])}
+                                        textStyle="u_small"
+                                        x={50}
+                                        y={15}
+                                    />
+                                )}
+                                {showRemove && (
+                                    <div
+                                        aria-disabled={isCancelPending}
+                                        className={`volt-group-members__remove${isCancelPending ? ' is-disabled' : ''}`}
+                                        style={{ left: 146, top: 1 }}
+                                        title={LocalizeText(removeKey)}
+                                        onClick={() => remove(member)}
+                                    >
+                                        <img alt="" draggable={false} src={closeOverIcon} />
+                                        <img alt="" className="volt-group-members__remove-off" draggable={false} src={closeIcon} />
+                                    </div>
+                                )}
+                            </div>
+                        );
+                    })}
+                </div>
+                {data.pageIndex !== limitPageIndex(page, data.pageIndex - 1) && (
+                    <button
+                        aria-label={LocalizeText('generic.previous')}
+                        className="volt-group-native__button volt-group-members__pager"
+                        style={{ left: 10, top: 396 }}
+                        type="button"
+                        onClick={() => doSearch(limitPageIndex(page, data.pageIndex - 1))}
+                    >
+                        <img alt="" draggable={false} src={previousIcon} style={{ left: 16, top: 2 }} />
+                    </button>
+                )}
+                {data.pageIndex !== limitPageIndex(page, data.pageIndex + 1) && (
+                    <button
+                        aria-label={LocalizeText('generic.next')}
+                        className="volt-group-native__button volt-group-members__pager"
+                        style={{ left: 293, top: 396 }}
+                        type="button"
+                        onClick={() => doSearch(limitPageIndex(page, data.pageIndex + 1))}
+                    >
+                        <img alt="" draggable={false} src={nextIcon} style={{ left: 19, top: 2 }} />
+                    </button>
+                )}
+                <div className="volt-group-members__pages">
+                    <GroupText className="is-static" text={pageTextStart ?? ''} x={0} y={0} />
+                    <input
+                        aria-label={LocalizeText('group.members.pageinfo')}
+                        className="volt-group-members__page-input"
+                        inputMode="numeric"
+                        value={pageInput ?? String(data.pageIndex + 1)}
+                        onChange={(event) => setPageInput(event.target.value.replace(/[^0-9]/g, ''))}
+                        onBlur={submitPage}
+                        onKeyDown={(event) => {
+                            if (event.key === 'Enter') submitPage();
+                        }}
+                    />
+                    <GroupText className="is-static" text={pageTextEnd ?? ''} x={0} y={0} />
+                </div>
+            </VoltCardView>
+            {alertView}
+        </>
     );
 };

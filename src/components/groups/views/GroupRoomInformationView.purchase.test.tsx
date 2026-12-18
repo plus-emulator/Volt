@@ -124,7 +124,7 @@ describe('group purchase sidebar refresh', () =>
 
         dispatch(GroupInformationEvent, {
             id: 99, title: 'Test group', badge: 'b01014', ownerName: 'Dennis',
-            type: 0, membershipType: 3
+            isGuild: true, isOwner: true, type: 0, membershipType: 3
         });
         expect(screen.getByText('Test group')).toBeVisible();
         expect(screen.getByRole('button', { name: 'group.manage' })).toBeVisible();

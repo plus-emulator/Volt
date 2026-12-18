@@ -1037,6 +1037,11 @@ textarea.volt-group-native__input::-webkit-scrollbar {
     visibility: hidden;
 }
 
+.volt-group-members__remove.is-disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
 /* The link takes the size of its text, so a click on the text reaches the link and not the entry under it. */
 .volt-group-members__action .volt-group-native__text {
     position: static;

@@ -19,91 +19,42 @@ import { useGroupRoomInformationStore } from './groupRoomInformationStore';
  */
 export const GroupRoomInformationJobs: FC<{}> = () => {
     const expectedGroupIdRef = useRef<number>(0);
-    const requestRetryCountRef = useRef<number>(0);
-    const requestRetryTimeoutRef = useRef<ReturnType<typeof setTimeout>>(null);
-    const groupInformation = useGroupRoomInformationStore((state) => state.groupInformation);
-
-    const clearRequestRetryTimeout = () => {
-        if (!requestRetryTimeoutRef.current) return;
-
-        clearTimeout(requestRetryTimeoutRef.current);
-        requestRetryTimeoutRef.current = null;
-    };
-
-    const scheduleGroupInfoRetry = (groupId: number) => {
-        if (requestRetryCountRef.current >= 2) return;
-
-        clearRequestRetryTimeout();
-
-        requestRetryTimeoutRef.current = setTimeout(() => {
-            requestRetryTimeoutRef.current = null;
-
-            if (expectedGroupIdRef.current !== groupId) return;
-            if (groupInformation && groupInformation.id === groupId) return;
-
-            requestRetryCountRef.current++;
-            SendMessageComposer(new GroupInformationComposer(groupId, false));
-            scheduleGroupInfoRetry(groupId);
-        }, 700);
-    };
 
     const requestGroupInformation = (groupId: number) => {
-        if (groupId <= 0) return;
-
-        requestRetryCountRef.current = 0;
-        clearRequestRetryTimeout();
-
+        expectedGroupIdRef.current = groupId;
         SendMessageComposer(new GroupInformationComposer(groupId, false));
-        scheduleGroupInfoRetry(groupId);
     };
 
     const resetGroupState = () => {
         expectedGroupIdRef.current = 0;
-        requestRetryCountRef.current = 0;
-        clearRequestRetryTimeout();
         useGroupRoomInformationStore.setState({ groupInformation: null });
     };
 
-    const setRequestedGroupId = (groupId: number) => {
-        expectedGroupIdRef.current = groupId;
-    };
+    useMessageEvent<DesktopViewEvent>(DesktopViewEvent, () => resetGroupState());
 
-    useMessageEvent<DesktopViewEvent>(DesktopViewEvent, (event) => {
-        resetGroupState();
-    });
-
-    useMessageEvent<RoomEntryInfoMessageEvent>(RoomEntryInfoMessageEvent, (event) => {
-        resetGroupState();
-    });
+    useMessageEvent<RoomEntryInfoMessageEvent>(RoomEntryInfoMessageEvent, () => resetGroupState());
 
     useMessageEvent<GetGuestRoomResultEvent>(GetGuestRoomResultEvent, (event) => {
         const parser = event.getParser();
 
         if (!parser.roomEnter) return;
 
-        if (parser.data.habboGroupId > 0) {
-            setRequestedGroupId(parser.data.habboGroupId);
-            requestGroupInformation(parser.data.habboGroupId);
-        } else {
-            resetGroupState();
-        }
+        if (parser.data.habboGroupId > 0) requestGroupInformation(parser.data.habboGroupId);
+        else resetGroupState();
     });
 
-    useMessageEvent<GroupPurchasedEvent>(GroupPurchasedEvent, (event) =>
-    {
+    useMessageEvent<GroupPurchasedEvent>(GroupPurchasedEvent, (event) => {
         const parser = event.getParser();
 
         if (GetRoomSession()?.roomId !== parser.roomId) return;
 
-        setRequestedGroupId(parser.guildId);
-        useGroupRoomInformationStore.setState({ isOpen: true });
         requestGroupInformation(parser.guildId);
     });
 
     useMessageEvent<HabboGroupDeactivatedMessageEvent>(HabboGroupDeactivatedMessageEvent, (event) => {
-        const parser = event.getParser();
+        const groupId = event.getParser().groupId;
 
-        if (!groupInformation || (parser.groupId !== groupInformation.id && parser.groupId !== expectedGroupIdRef.current)) return;
+        if (groupId !== expectedGroupIdRef.current && groupId !== useGroupRoomInformationStore.getState().groupInformation?.id) return;
 
         resetGroupState();
     });
@@ -113,11 +64,8 @@ export const GroupRoomInformationJobs: FC<{}> = () => {
 
         if (parser.id !== expectedGroupIdRef.current) return;
 
-        clearRequestRetryTimeout();
-        useGroupRoomInformationStore.setState({ groupInformation: parser });
+        useGroupRoomInformationStore.setState({ groupInformation: parser, isOpen: true });
     });
-
-    useEffect(() => () => clearRequestRetryTimeout(), []);
 
     useEffect(() => () => resetStores(useGroupRoomInformationStore), []);
 

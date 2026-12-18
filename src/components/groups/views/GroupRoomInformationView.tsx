@@ -1,58 +1,32 @@
-import { GetSessionDataManager, GroupRemoveMemberComposer } from '@volt/renderer';
-import { FC } from 'react';
-import { GetGroupInformation, GetGroupManager, GroupMembershipType, GroupType, LocalizeText, SendMessageComposer, TryJoinGroup } from '../../../api';
+import { FC, useEffect, useState } from 'react';
+import { GetGroupInformation, GetGroupManager, GroupMembershipType, GroupType, LocalizeText, TryJoinGroup } from '../../../api';
 import groupBaseIcon from '../../../assets/images/groups/swf/group_base_icon.png';
 import { Button, Flex, LayoutBadgeImageView, Text } from '../../../common';
-import { useNotification } from '../../../hooks';
 import { useGroupRoomInformationStore } from './groupRoomInformationStore';
 
-export const GroupRoomInformationView: FC<{}> = (props) => {
+export const GroupRoomInformationView: FC<{}> = () => {
     const groupInformation = useGroupRoomInformationStore((state) => state.groupInformation);
     const isOpen = useGroupRoomInformationStore((state) => state.isOpen);
-    const { showConfirm = null } = useNotification();
+    const [joinSent, setJoinSent] = useState(false);
 
-    const leaveGroup = () => {
-        showConfirm(
-            LocalizeText('group.leaveconfirm.desc'),
-            () => {
-                SendMessageComposer(new GroupRemoveMemberComposer(groupInformation.id, GetSessionDataManager().userId));
-            },
-            null
-        );
-    };
+    // Every new group details enables the join button again.
+    useEffect(() => setJoinSent(false), [groupInformation]);
 
-    const isRealOwner = groupInformation && groupInformation.ownerName === GetSessionDataManager().userName;
+    if (!groupInformation?.isGuild) return null;
 
-    const getButtonText = () => {
-        if (isRealOwner) return 'group.manage';
-
-        if (groupInformation.type === GroupType.PRIVATE) return '';
-
-        if (groupInformation.membershipType === GroupMembershipType.MEMBER) return 'group.leave';
-
-        if (groupInformation.membershipType === GroupMembershipType.NOT_MEMBER && groupInformation.type === GroupType.REGULAR) return 'group.join';
-
-        if (groupInformation.membershipType === GroupMembershipType.REQUEST_PENDING) return 'group.membershippending';
-
-        if (groupInformation.membershipType === GroupMembershipType.NOT_MEMBER && groupInformation.type === GroupType.EXCLUSIVE)
-            return 'group.requestmembership';
-    };
+    const isNotMember = groupInformation.membershipType === GroupMembershipType.NOT_MEMBER;
+    const canJoin = isNotMember && (groupInformation.type === GroupType.REGULAR || groupInformation.type === 4);
+    const canRequest = isNotMember && groupInformation.type === GroupType.EXCLUSIVE;
+    const buttonText = groupInformation.isOwner ? 'group.manage' : canJoin ? 'group.join' : canRequest ? 'group.requestmembership' : null;
 
     const handleButtonClick = () => {
-        if (isRealOwner) return GetGroupManager(groupInformation.id);
+        if (groupInformation.isOwner) return GetGroupManager(groupInformation.id);
 
-        if (groupInformation.type === GroupType.PRIVATE && groupInformation.membershipType === GroupMembershipType.NOT_MEMBER) return;
-
-        if (groupInformation.membershipType === GroupMembershipType.MEMBER) {
-            leaveGroup();
-
-            return;
-        }
+        // A request leaves its button enabled; only the join button waits for the next group details.
+        if (canJoin) setJoinSent(true);
 
         TryJoinGroup(groupInformation.id);
     };
-
-    if (!groupInformation) return null;
 
     return (
         <div className={`volt-group-room-info pointer-events-auto mt-[6px] overflow-hidden ${isOpen ? 'is-open' : 'is-closed'}`}>
@@ -72,16 +46,16 @@ export const GroupRoomInformationView: FC<{}> = (props) => {
                         {groupInformation.title}
                     </Text>
                 </Flex>
-                {(groupInformation.type !== GroupType.PRIVATE || isRealOwner) && (
+                {buttonText && (
                     <div className="volt-group-room-info__button-wrap">
                         <Button
                             size={null}
                             fullWidth
-                            disabled={groupInformation.membershipType === GroupMembershipType.REQUEST_PENDING}
+                            disabled={canJoin && joinSent}
                             className="volt-groups-button volt-group-room-info__button"
                             onClick={handleButtonClick}
                         >
-                            {LocalizeText(getButtonText())}
+                            {LocalizeText(buttonText)}
                         </Button>
                     </div>
                 )}
