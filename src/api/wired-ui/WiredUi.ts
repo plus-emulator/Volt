@@ -3,6 +3,7 @@ import { LocalizeText } from '../utils/LocalizeText';
 
 export type WiredUiDialogWindow = Extract<WiredUIWindow, { type: 0 | 1 | 2 }>;
 export type WiredUiKeyboardWindow = Extract<WiredUIWindow, { type: 3 }>;
+export type WiredUiCutsceneWindow = Extract<WiredUIWindow, { type: 5 }>;
 
 export const isWiredUiDialog = (window: WiredUIWindow): window is WiredUiDialogWindow => window.type <= WiredUIWindowType.CONFIRMATION;
 
@@ -15,6 +16,9 @@ export const WIRED_UI_INPUT_PREFIX: Readonly<Record<number, string>> = {
 
 export const wiredUiInputPrefix = (window: WiredUIWindow) =>
     window.type === WiredUIWindowType.CUTSCENE ? `cutscene.${ window.windowId }` : WIRED_UI_INPUT_PREFIX[window.type];
+
+/** A cutscene option answers to its id, or to its 1-based position when the id is empty. */
+export const wiredUiCutsceneOptionName = (window: WiredUiCutsceneWindow, index: number) => window.options[index].id || String(index + 1);
 
 /** Frame colour of the runtime window (SimpleWiredUIView.render). */
 export const WIRED_UI_FRAME_COLOR: Readonly<Record<number, number>> = {

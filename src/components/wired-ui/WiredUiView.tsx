@@ -9,11 +9,12 @@ import {
     WiredUIWindowType
 } from '@volt/renderer';
 import { FC, useEffect } from 'react';
-import { isWiredUiDialog, LocalizeText, WiredUiKeyboardWindow } from '../../api';
+import { isWiredUiDialog, LocalizeText, WiredUiCutsceneWindow, WiredUiKeyboardWindow } from '../../api';
 import { DraggableWindow } from '../../common';
 import { useMessageEvent, useNotification, useRoom } from '../../hooks';
 import { useUserSettingsStore } from '../../state/userSettings';
 import { WiredUiEditorView } from './editor/WiredUiEditorView';
+import { WiredUiCutsceneView } from './views/WiredUiCutsceneView';
 import { WiredUiDialogView } from './views/WiredUiDialogView';
 import { WiredUiKeyboardView } from './views/WiredUiKeyboardView';
 import { WiredUiSafetyView } from './views/WiredUiSafetyView';
@@ -52,7 +53,11 @@ export const WiredUiView: FC<{}> = () => {
     });
     useMessageEvent<WiredUIShowEvent>(WiredUIShowEvent, (event) => showWiredUiWindow(event.getParser().window));
     useMessageEvent<WiredUICloseEvent>(WiredUICloseEvent, (event) => hideWiredUiWindow(event.getParser().furniId));
-    useMessageEvent<WiredUIInputResultEvent>(WiredUIInputResultEvent, (event) => completeWiredUiInput(event.getParser().furniId, event.getParser().requestId));
+    useMessageEvent<WiredUIInputResultEvent>(WiredUIInputResultEvent, (event) => {
+        const { furniId, requestId, result } = event.getParser();
+
+        completeWiredUiInput(furniId, requestId, result);
+    });
     useMessageEvent<WiredUIOpenConfigurationEvent>(WiredUIOpenConfigurationEvent, (event) => requestWiredUiConfiguration(event.getParser().furniId));
     useMessageEvent<WiredUIConfigurationEvent>(WiredUIConfigurationEvent, (event) => openWiredUiEditor(event.getParser().window));
     useMessageEvent<WiredUIUpdateResultEvent>(WiredUIUpdateResultEvent, (event) => {
@@ -66,7 +71,7 @@ export const WiredUiView: FC<{}> = () => {
 
     return (
         <>
-            {shown.map(({ window, showId }) =>
+            {shown.map(({ window, showId, pendingRequestId }) =>
                 isWiredUiDialog(window) ? (
                     <DraggableWindow key={`${ window.furniId }-${ showId }`} handleSelector=".volt-wui-drag" windowName="wired-ui-window" dragStyle={{ filter: 'drop-shadow(2.12px 2.12px 1.5px rgba(0, 0, 0, 0.28))' }}>
                         <WiredUiDialogView window={window} onInput={(inputName) => sendWiredUiInput(window.furniId, inputName)} />
@@ -77,6 +82,13 @@ export const WiredUiView: FC<{}> = () => {
                         keyboardLayout={keyboardLayout}
                         showId={showId}
                         window={window as WiredUiKeyboardWindow}
+                        onInput={(inputName) => sendWiredUiInput(window.furniId, inputName)}
+                    />
+                ) : window.type === WiredUIWindowType.CUTSCENE ? (
+                    <WiredUiCutsceneView
+                        key={`${ window.furniId }-${ showId }`}
+                        isWaiting={pendingRequestId !== 0}
+                        window={window as WiredUiCutsceneWindow}
                         onInput={(inputName) => sendWiredUiInput(window.furniId, inputName)}
                     />
                 ) : null

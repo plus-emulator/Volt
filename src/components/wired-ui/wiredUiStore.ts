@@ -21,7 +21,7 @@ interface WiredUiState {
     savingFurniId: number;
 }
 
-const isSupported = (type: number) => type >= WiredUIWindowType.NOTIFICATION && type <= WiredUIWindowType.KEYBOARD;
+const isSupported = (type: number) => (type >= WiredUIWindowType.NOTIFICATION && type <= WiredUIWindowType.KEYBOARD) || type === WiredUIWindowType.CUTSCENE;
 
 const INITIAL: WiredUiState = {
     shown: [],
@@ -92,8 +92,15 @@ export const sendWiredUiInput = (furniId: number, inputName: string) => {
     replaceShown(furniId, (current) => ({ ...current, pendingRequestId: requestId }));
 };
 
-export const completeWiredUiInput = (furniId: number, requestId: number) =>
-    replaceShown(furniId, (current) => (current.pendingRequestId === requestId ? { ...current, pendingRequestId: 0 } : current));
+/** The answer to a waiting input. A cutscene hides on an accepted answer; a dialog waits for the server to close it. */
+export const completeWiredUiInput = (furniId: number, requestId: number, result: number) => {
+    const entry = useWiredUiStore.getState().shown.find((other) => other.window.furniId === furniId);
+
+    if (!entry || entry.pendingRequestId !== requestId) return;
+
+    if (entry.window.type === WiredUIWindowType.CUTSCENE && result === 0) hideWiredUiWindow(furniId);
+    else replaceShown(furniId, (current) => ({ ...current, pendingRequestId: 0 }));
+};
 
 export const requestWiredUiConfiguration = (furniId: number) => {
     update(() => ({ requestedFurniId: furniId }));

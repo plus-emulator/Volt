@@ -521,3 +521,174 @@ input.volt-wui-checkbox[type="checkbox"]:checked {
     height: 28px;
     margin-top: 11px;
 }
+
+/* wired_ui_cutscene_xml: a translucent frame (border 17) with choices (border 18: a face and an outline above it). */
+.volt-wui-cutscene {
+    position: fixed;
+    bottom: 80px;
+    z-index: 400;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 92px);
+    padding: 32px 16px 18px;
+    border-image: url("../../assets/images/wired-ui/cutscene-frame.png") 8 fill / 8px stretch;
+    pointer-events: auto;
+}
+
+.volt-wui-cutscene-source {
+    position: absolute !important;
+    top: 12px;
+    left: 24px;
+}
+
+.volt-wui-cutscene-title {
+    padding: 0 8px 2px;
+}
+
+.volt-wui-cutscene-divider,
+.volt-wui-cutscene-page-divider {
+    flex: 0 0 1px;
+    height: 1px;
+    margin: 8px 8px 9px;
+    background: rgba(255, 251, 234, 0.118);
+}
+
+.volt-wui-cutscene-options {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 42px;
+    overflow-y: auto;
+}
+
+.volt-wui-cutscene-choice {
+    position: relative;
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+}
+
+.volt-wui-cutscene-choice.is-option {
+    min-height: 42px;
+    padding: 8px 16px;
+}
+
+.volt-wui-cutscene-choice.is-page {
+    justify-content: center;
+    height: 34px;
+}
+
+.volt-wui-cutscene-face,
+.volt-wui-cutscene-rim {
+    position: absolute;
+    inset: 0;
+    opacity: 0.9375;
+    pointer-events: none;
+    border-image: url("../../assets/images/wired-ui/cutscene-face-default.png") 4 fill / 4px stretch;
+}
+
+.volt-wui-cutscene-rim {
+    border-image-source: url("../../assets/images/wired-ui/cutscene-rim-default.png");
+}
+
+.volt-wui-cutscene-choice:not(:disabled):hover .volt-wui-cutscene-face {
+    border-image-source: url("../../assets/images/wired-ui/cutscene-face-hover.png");
+}
+
+.volt-wui-cutscene-choice:not(:disabled):hover .volt-wui-cutscene-rim {
+    border-image-source: url("../../assets/images/wired-ui/cutscene-rim-hover.png");
+}
+
+.volt-wui-cutscene-choice:not(:disabled):hover:active .volt-wui-cutscene-face {
+    border-image-source: url("../../assets/images/wired-ui/cutscene-face-pressed.png");
+}
+
+.volt-wui-cutscene-choice:not(:disabled):hover:active .volt-wui-cutscene-rim {
+    border-image-source: url("../../assets/images/wired-ui/cutscene-rim-pressed.png");
+}
+
+.volt-wui-cutscene-label {
+    position: relative;
+    display: block;
+    padding: 2px 0;
+    pointer-events: none;
+}
+
+.volt-wui-cutscene-choice:not(:disabled):hover:active .volt-wui-cutscene-label {
+    top: 1px;
+}
+
+.volt-wui-cutscene-choice:disabled {
+    opacity: 0.5;
+}
+
+.volt-wui-cutscene-pagination {
+    display: flex;
+    flex-direction: column;
+    margin-top: 6px;
+}
+
+.volt-wui-cutscene-page-divider {
+    margin: 0 8px 8px;
+}
+
+.volt-wui-cutscene-page-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.volt-wui-editor-scroll {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+/* CutsceneWiredUIEditorPreset: a vertical list with 4 px spacers, option rows of number, text, "ID:", id and remove. */
+.volt-wui-cutscene-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.volt-wui-cutscene-editor .volt-wui-text-input {
+    width: 100%;
+}
+
+.volt-wui-cutscene-editor .volt-wui-text-input::placeholder {
+    color: #999;
+}
+
+.volt-wui-cutscene-editor-spacer {
+    height: 4px;
+}
+
+.volt-wui-cutscene-editor-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.volt-wui-cutscene-editor-number {
+    display: flex;
+    flex: 0 0 20px;
+}
+
+.volt-wui-cutscene-editor .volt-wui-cutscene-editor-text {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+}
+
+.volt-wui-cutscene-editor .volt-wui-cutscene-editor-id {
+    flex: 0 0 110px;
+    width: 110px;
+}
