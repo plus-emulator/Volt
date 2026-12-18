@@ -31,7 +31,9 @@ export const WiredContractView = () => {
         if (roomId === -1 || parser.contractId !== requested.current) return;
         // Copy the parser's data; the connection can reuse parser instances for later messages.
         const definition = { youGiveRule: parser.definition.youGiveRule?.map(rule => ({ nodes: rule.nodes.map(node => ({ ...node, itemType: node.itemType ? { ...node.itemType } : null })) })) ?? null, youGetRule: parser.definition.youGetRule ? { nodes: parser.definition.youGetRule.nodes.map(node => ({ ...node, itemType: node.itemType ? { ...node.itemType } : null })) } : null };
-        if ((parser.contractType !== 2 && !definition.youGiveRule) || (parser.contractType !== 0 && !definition.youGetRule)) return;
+        // A contract that was never saved arrives without rules: it opens with empty ones so it can be set up.
+        if (parser.contractType !== 2 && !definition.youGiveRule) definition.youGiveRule = [{ nodes: [] }];
+        if (parser.contractType !== 0 && !definition.youGetRule) definition.youGetRule = { nodes: [] };
         generation.current++;
         setContents({ contractId: parser.contractId, contractType: parser.contractType, definition, paymentMode: parser.paymentMode, receiveText: parser.receiveText, layoutType: parser.layoutType, rewardCategory: parser.rewardCategory, showDialog: parser.showDialog, rewardText: parser.rewardText });
         setSaving(false); setError('');
