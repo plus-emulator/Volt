@@ -243,7 +243,8 @@ export function useAirButton<T extends HTMLElement>({
 }: AirButtonOptions) {
     const imagesRevision = useThemeImagesRevision();
     const themed = useThemeLookActive();
-    const centred = themed || IsTouchLayout(useVoltLayout());
+    const layout = useVoltLayout();
+    const centred = themed || IsTouchLayout(layout);
     const air = useMemo(() => withThemeSkin(kind), [kind, imagesRevision]);
     const fontStyle = textStyle ?? air.textStyle;
     const field = useLabelField(caption, fontStyle);
