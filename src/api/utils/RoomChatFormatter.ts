@@ -249,3 +249,7 @@ export const RoomChatFormatter = (content: string, markup = false) => {
 
     return result.replace(/\r\n|\r|\n/g, '<br />');
 };
+
+/** True when RoomChatFormatter draws more than the plain, encoded text. */
+export const hasChatMarkup = (content: string, markup = false) =>
+    RoomChatFormatter(content, markup) !== encodeHTML(content).replace(/\r\n|\r|\n/g, '<br />');

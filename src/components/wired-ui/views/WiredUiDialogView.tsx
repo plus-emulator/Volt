@@ -3,7 +3,7 @@ import { CSSProperties, FC, KeyboardEvent, MouseEvent, ReactNode, useEffect, use
 import confirmationIcon from '../../../assets/images/wired-ui/dialog-icon-confirmation.png';
 import informationIcon from '../../../assets/images/wired-ui/dialog-icon-information.png';
 import warningIcon from '../../../assets/images/wired-ui/dialog-icon-warning.png';
-import { LocalizeText, RoomChatFormatter, WIRED_UI_FRAME_COLOR, WiredUiDialogWindow, wiredUiInputPrefix, wiredUiText } from '../../../api';
+import { hasChatMarkup, LocalizeText, RoomChatFormatter, WIRED_UI_FRAME_COLOR, WiredUiDialogWindow, wiredUiInputPrefix, wiredUiText } from '../../../api';
 import { useTintedShinyButton } from '../../../common';
 import { NativeText } from '../../../common/native-text/NativeText';
 import { WiredUiFrame } from './WiredUiFrame';
@@ -39,16 +39,12 @@ interface WiredUiDialogViewProps {
     style?: CSSProperties;
 }
 
-const escapeHtml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
 /** Chat markup only applies when it changes the text; plain text is drawn by the native text renderer. */
 const DialogBody: FC<{ text: string; isPlaceholder: boolean }> = ({ text, isPlaceholder }) => {
-    const html = RoomChatFormatter(text, true);
-
-    if (isPlaceholder || html === escapeHtml(text).replace(/\r\n|\r|\n/g, '<br />'))
+    if (isPlaceholder || !hasChatMarkup(text, true))
         return <NativeText nativeResolution transparent background={0xe9e9e1} leading={2} maxWidth={304} text={text} textStyle="u_regular" />;
 
-    return <div className="volt-wui-body-html" dangerouslySetInnerHTML={{ __html: html }} />;
+    return <div className="volt-wui-body-html" dangerouslySetInnerHTML={{ __html: RoomChatFormatter(text, true) }} />;
 };
 
 interface DialogButtonProps {
