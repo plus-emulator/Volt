@@ -9,13 +9,10 @@ import { INVITATIONS_LIST, NEW_LIST } from './GroupsOverviewController';
 
 // A colorized skin keeps 255 and drops every other channel by one (AIR multiplies by colour / 256).
 const airFill = (color: number) =>
-    '#' +
-    [16, 8, 0]
-        .map((shift) => {
-            const channel = (color >> shift) & 0xff;
-            return (channel === 255 ? 255 : Math.max(0, channel - 1)).toString(16).padStart(2, '0');
-        })
-        .join('');
+    [16, 8, 0].reduce((fill, shift) => {
+        const channel = (color >> shift) & 0xff;
+        return fill | ((channel === 255 ? 255 : Math.max(0, channel - 1)) << shift);
+    }, 0);
 
 // GroupRowView.as: invited, owner, admin, member, other.
 const roleColor = (row: GroupRow) =>
@@ -35,6 +32,7 @@ export const GroupsOverviewRowView: FC<GroupsOverviewRowViewProps> = ({ row, lis
     const showRole = isInvitation || row.role !== 0;
     const showHomeRoom = listType !== INVITATIONS_LIST && row.homeRoomId > 0;
     const showMetadata = listType === NEW_LIST || isInvitation;
+    const roleFill = airFill(roleColor(row));
     const openGroup = () => CreateLinkEvent(`group/${row.groupId}`);
 
     let metadata = '';
@@ -67,11 +65,11 @@ export const GroupsOverviewRowView: FC<GroupsOverviewRowViewProps> = ({ row, lis
                     {showRole && (
                         <div
                             className="volt-groups-overview-row__role air-border-filled"
-                            style={{ '--air-border-color': airFill(roleColor(row)) } as CSSProperties}
+                            style={{ '--air-border-color': `#${roleFill.toString(16).padStart(6, '0')}` } as CSSProperties}
                         >
                             <GroupText
                                 align="center"
-                                background={roleColor(row)}
+                                background={roleFill}
                                 overrides={{ color: 0x46565b }}
                                 text={LocalizeText(isInvitation ? 'groups.role.invited' : `groups.role.${row.role}`)}
                                 width={104}

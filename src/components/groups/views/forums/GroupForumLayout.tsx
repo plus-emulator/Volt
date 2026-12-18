@@ -54,7 +54,7 @@ export const forumQuote = (message: MessageData): string =>
 // MessageListView.LINE_PATTERN: *bold*, _italic_ or @name; a backslash in front turns the character after it into plain text.
 const MESSAGE_MARKUP = /\\?(?:(?:\*([^*]+)\*)|(?:_([^_]+)_)|(?:@\S+))/;
 
-export const escapeForumText = (text: string) => text.replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\r?\n/g, '<br>');
+export const escapeForumText = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\r?\n/g, '<br>');
 
 /** MessageListView.parseMessageChunk: one line of a message as html. Bold and italic keep the spaces AIR puts around them. */
 const parseMessageChunk = (chunk: string): string =>

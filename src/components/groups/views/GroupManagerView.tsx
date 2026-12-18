@@ -1,5 +1,5 @@
 import { GroupInformationEvent, GroupSettingsEvent, HabboGroupDeactivatedMessageEvent } from '@volt/renderer';
-import { FC, useEffect, useRef, useState } from 'react';
+import { FC, useState } from 'react';
 import { GroupBadgePart, IGroupData, LocalizeText } from '../../../api';
 import { useMessageEvent } from '../../../hooks';
 import { GroupManagementWindow } from './GroupManagementWindow';
@@ -24,12 +24,9 @@ export const GroupManagerView: FC<{}> = (props) => {
     const [closeAction, setCloseAction] = useState<{ action: () => boolean }>(null);
     const [groupData, setGroupData] = useState<IGroupData>(null);
     const [isOwner, setIsOwner] = useState(false);
-    const saveRef = useRef<() => boolean>(null);
 
     // GuildManagementWindowCtrl.saveView: the tab being left is validated and sent, changed or not; a viewer who is not the owner sends nothing.
     const saveTab = () => !isOwner || !closeAction?.action || closeAction.action();
-
-    saveRef.current = saveTab;
 
     const onClose = () => {
         if (!saveTab()) return;
@@ -43,29 +40,6 @@ export const GroupManagerView: FC<{}> = (props) => {
 
         setCurrentTab(tab);
     };
-
-    const isOpen = !!groupData && groupData.groupId > 0;
-
-    // WE_DEACTIVATED: a click outside the window takes the focus from it, which saves the current tab too.
-    useEffect(() => {
-        if (!isOpen) return;
-
-        let isActive = true;
-
-        const onPointerDown = (event: PointerEvent) => {
-            const isInside = (event.target as Element)?.closest?.('[data-volt-window="group-manager"]');
-
-            if (isInside) isActive = true;
-            else if (isActive) {
-                isActive = false;
-                saveRef.current?.();
-            }
-        };
-
-        document.addEventListener('pointerdown', onPointerDown, true);
-
-        return () => document.removeEventListener('pointerdown', onPointerDown, true);
-    }, [isOpen]);
 
     useMessageEvent<GroupInformationEvent>(GroupInformationEvent, (event) => {
         const parser = event.getParser();
@@ -118,7 +92,7 @@ export const GroupManagerView: FC<{}> = (props) => {
         setGroupData(null);
     });
 
-    if (!isOpen) return null;
+    if (!groupData || groupData.groupId <= 0) return null;
 
     return (
         <GroupManagementWindow
