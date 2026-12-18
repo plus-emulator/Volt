@@ -8,6 +8,7 @@ import {
     RoomEngineObjectEvent,
     RoomEnterEffect,
     RoomObjectCategory,
+    RoomObjectType,
     RoomSessionDanceEvent
 } from '@volt/renderer';
 import { FC, ReactNode, useEffect, useMemo, useRef, useState } from 'react';
@@ -30,6 +31,9 @@ import { describeInfoStand } from '../../../../plugins/pluginExtensions';
 import { PluginMenuGate } from '../../../../plugins/PluginSlots';
 import { InterfacePart } from '../../../../shell/interfacePart';
 import { NativeConfirmView } from '../../../notification-center/views/native/NativeConfirmView';
+import { useWiredUiStore } from '../../../wired-ui/wiredUiStore';
+import { ContextMenuView } from '../context-menu/ContextMenuView';
+import { WIRED_CONTEXT_MENU_NORMAL_ITEM, WiredContextMenuContents } from '../context-menu/WiredContextMenuContents';
 import { AvatarInfoBreedMonsterPlantsConfirmView } from './AvatarInfoBreedMonsterPlantsConfirmView';
 import { AvatarInfoBreedPetView } from './AvatarInfoBreedPetView';
 import { AvatarInfoBreedPetsResultView } from './AvatarInfoBreedPetsResultView';
@@ -90,8 +94,12 @@ export const AvatarInfoWidgetView: FC<{}> = (props) => {
         updateConfirmingProduct = null,
         removeProductBubble = null,
         isDecorating = false,
-        setIsDecorating = null
+        setIsDecorating = null,
+        wiredUnitMenu = null,
+        showNormalUnitMenu = null,
+        clickWiredUnitMenu = null
     } = useAvatarInfoWidget();
+    const requiresUserClickResponse = useWiredUiStore((state) => state.requiresUserClickResponse);
     const breeding = useMonsterPlantBreedingWidget();
     const { roomSession = null } = useRoom();
 
@@ -101,18 +109,21 @@ export const AvatarInfoWidgetView: FC<{}> = (props) => {
         breeding.requestBreedMenu(petWebId);
     };
 
-    const updateAvatarClickControl = (updates: { suppressMenuUntil?: number; suppressRotateUntil?: number }) => {
+    const updateAvatarClickControl = (updates: { suppressMenuUntil?: number; suppressRotateUntil?: number; requiresUserClickResponse?: boolean }) => {
         const globalScope = globalThis as any;
 
         if (!globalScope.__voltAvatarClickControl) {
             globalScope.__voltAvatarClickControl = {
                 suppressMenuUntil: 0,
-                suppressRotateUntil: 0
+                suppressRotateUntil: 0,
+                requiresUserClickResponse: false
             };
         }
 
         Object.assign(globalScope.__voltAvatarClickControl, updates);
     };
+
+    useEffect(() => updateAvatarClickControl({ requiresUserClickResponse }), [requiresUserClickResponse]);
 
     useVoltEvent<RoomEngineEvent>(RoomEngineEvent.NORMAL_MODE, (event) => {
         if (isGameMode) setGameMode(false);
@@ -195,10 +206,42 @@ export const AvatarInfoWidgetView: FC<{}> = (props) => {
         return null;
     };
 
+    const getWiredUnitMenuView = (info: AvatarInfoUser | AvatarInfoPet | AvatarInfoRentableBot) => {
+        const userType = info instanceof AvatarInfoUser ? info.userType : info instanceof AvatarInfoPet ? RoomObjectType.PET : RoomObjectType.RENTABLE_BOT;
+        // A plain bot has no normal menu, and a rentable bot has one only with actions for the viewer.
+        const hasNormalMenu = info.type !== AvatarInfoUser.BOT && (!(info instanceof AvatarInfoRentableBot) || info.amIOwner || info.amIAnyRoomController);
+
+        return (
+            <ContextMenuView
+                anchorOffsets={{ user: -10, other: -4 }}
+                category={RoomObjectCategory.UNIT}
+                classNames={['volt-wired-context-menu']}
+                freezePositionOnHover={true}
+                maximumVerticalLeadRatio={0.05}
+                objectId={info.roomIndex}
+                userType={userType}
+                onClose={() => setAvatarInfo(null)}
+            >
+                <WiredContextMenuContents
+                    items={wiredUnitMenu.menu}
+                    showNormalMenu={wiredUnitMenu.openMenu && hasNormalMenu}
+                    title={info.name}
+                    onClick={(itemId) => (itemId === WIRED_CONTEXT_MENU_NORMAL_ITEM ? showNormalUnitMenu() : clickWiredUnitMenu(itemId))}
+                />
+            </ContextMenuView>
+        );
+    };
+
     const getMenuView = () => {
         if (!roomSession || isGameMode) return null;
 
         if (activeNameBubble) return <AvatarInfoWidgetNameView nameInfo={activeNameBubble} onClose={() => setActiveNameBubble(null)} />;
+
+        if (avatarInfo && wiredUnitMenu && wiredUnitMenu.roomIndex === (avatarInfo as AvatarInfoUser).roomIndex) {
+            if (wiredUnitMenu.menu?.length) return getWiredUnitMenuView(avatarInfo as AvatarInfoUser | AvatarInfoPet | AvatarInfoRentableBot);
+
+            if (!wiredUnitMenu.menu || !wiredUnitMenu.openMenu) return null;
+        }
 
         if (avatarInfo) {
             switch (avatarInfo.type) {

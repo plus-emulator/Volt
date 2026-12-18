@@ -2,6 +2,7 @@ import {
     GetRoomEngine,
     GetSessionDataManager,
     IFurnitureData,
+    IWiredContextMenuItem,
     RoomEngineObjectEvent,
     RoomEngineUseProductEvent,
     RoomObjectCategory,
@@ -12,7 +13,10 @@ import {
     RoomSessionPetStatusUpdateEvent,
     RoomSessionUserBadgesEvent,
     RoomSessionUserDataUpdateEvent,
-    RoomSessionUserFigureUpdateEvent
+    RoomSessionUserFigureUpdateEvent,
+    WiredClickUserResponseEvent,
+    WiredContextMenuClickComposer,
+    WiredUserSelectedComposer
 } from '@volt/renderer';
 import { useEffect, useRef, useState } from 'react';
 import {
@@ -27,9 +31,11 @@ import {
     IAvatarInfo,
     IsOwnerOfFurniture,
     RoomWidgetUpdateRoomObjectEvent,
+    SendMessageComposer,
     UseProductItem
 } from '../../../api';
-import { useVoltEvent, useUiEvent } from '../../events';
+import { useWiredUiStore } from '../../../components/wired-ui/wiredUiStore';
+import { useMessageEvent, useVoltEvent, useUiEvent } from '../../events';
 import { useFriends } from '../../friends';
 import { useWired } from '../../wired';
 import { useObjectDeselectedEvent, useObjectRollOutEvent, useObjectRollOverEvent, useObjectSelectedEvent } from '../engine';
@@ -45,6 +51,16 @@ interface VoltAvatarClickControl {
     suppressMenuUntil: number;
 }
 
+/**
+ * The wired menu step of the selected unit while the room requires a user click response.
+ * `menu` is null until the server answers; an empty menu shows the normal menu when `openMenu` is set, else nothing.
+ */
+export interface WiredUnitMenu {
+    roomIndex: number;
+    menu: IWiredContextMenuItem[] | null;
+    openMenu: boolean;
+}
+
 const getAvatarClickControl = (): VoltAvatarClickControl | null =>
     (globalThis as unknown as { __voltAvatarClickControl?: VoltAvatarClickControl }).__voltAvatarClickControl ?? null;
 
@@ -56,6 +72,7 @@ const useAvatarInfoWidgetState = () => {
     const [confirmingProduct, setConfirmingProduct] = useState<UseProductItem>(null);
     const [pendingPetId, setPendingPetId] = useState<number>(-1);
     const [isDecorating, setIsDecorating] = useState(false);
+    const [wiredUnitMenu, setWiredUnitMenu] = useState<WiredUnitMenu>(null);
     const pendingAvatarInfoTimeout = useRef<ReturnType<typeof setTimeout>>(null);
     const { friends = [] } = useFriends();
     const { selectObjectForWired = null } = useWired();
@@ -121,6 +138,12 @@ const useAvatarInfoWidgetState = () => {
     const getObjectInfo = (objectId: number, category: number) => {
         clearPendingAvatarInfo();
 
+        const waitsForWiredMenu = category === RoomObjectCategory.UNIT && useWiredUiStore.getState().requiresUserClickResponse;
+
+        setWiredUnitMenu(waitsForWiredMenu ? { roomIndex: objectId, menu: null, openMenu: false } : null);
+
+        if (waitsForWiredMenu) SendMessageComposer(new WiredUserSelectedComposer(objectId));
+
         let info: IAvatarInfo = null;
 
         switch (category) {
@@ -170,6 +193,22 @@ const useAvatarInfoWidgetState = () => {
     };
 
     const processUsableRoomObject = (objectId: number) => {};
+
+    const showNormalUnitMenu = () => setWiredUnitMenu((menu) => menu && { ...menu, menu: [], openMenu: true });
+
+    const clickWiredUnitMenu = (itemId: number) => {
+        if (!wiredUnitMenu) return;
+
+        SendMessageComposer(new WiredContextMenuClickComposer(true, wiredUnitMenu.roomIndex, itemId));
+        setWiredUnitMenu({ ...wiredUnitMenu, menu: [], openMenu: false });
+    };
+
+    // A new answer replaces the menu only while the unit still waits for one or shows the wired menu.
+    useMessageEvent<WiredClickUserResponseEvent>(WiredClickUserResponseEvent, (event) => {
+        const { index, menu, openMenu } = event.getParser();
+
+        setWiredUnitMenu((current) => (current?.roomIndex === index && (current.menu === null || current.menu.length > 0) ? { roomIndex: index, menu, openMenu } : current));
+    });
 
     const refreshPetInfo = () => {
         // roomSession.userDataManager.requestPetInfo(petData.id);
@@ -326,6 +365,7 @@ const useAvatarInfoWidgetState = () => {
 
     useObjectDeselectedEvent((event) => {
         clearPendingAvatarInfo();
+        setWiredUnitMenu(null);
         setAvatarInfo(null);
         setProductBubbles([]);
     });
@@ -419,7 +459,10 @@ const useAvatarInfoWidgetState = () => {
         removeNameBubble,
         removeProductBubble,
         updateConfirmingProduct,
-        getObjectName
+        getObjectName,
+        wiredUnitMenu,
+        showNormalUnitMenu,
+        clickWiredUnitMenu
     };
 };
 

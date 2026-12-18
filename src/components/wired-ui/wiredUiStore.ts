@@ -31,6 +31,8 @@ type SafetyState = 'hidden' | 'showing' | 'acknowledged';
 interface WiredUiState {
     shown: readonly ShownWiredUiWindow[];
     listenedInputs: ReadonlySet<string>;
+    /** A click on a room unit waits for the server's wired context menu before any menu opens. */
+    requiresUserClickResponse: boolean;
     safety: SafetyState;
     editor: WiredUIWindow | null;
     requestedFurniId: number;
@@ -42,6 +44,7 @@ const isSupported = (type: number) => (type >= WiredUIWindowType.NOTIFICATION &&
 const INITIAL: WiredUiState = {
     shown: [],
     listenedInputs: new Set(),
+    requiresUserClickResponse: false,
     safety: 'hidden',
     editor: null,
     requestedFurniId: 0,
@@ -65,8 +68,8 @@ export const requestWiredUiSafety = () => update(({ safety }) => (safety === 'hi
 
 export const acknowledgeWiredUiSafety = () => update(() => ({ safety: 'acknowledged' }));
 
-export const setWiredUiEnvironment = (listenedInputs: readonly string[], hasCustomInputUI: boolean) => {
-    update(() => ({ listenedInputs: new Set(listenedInputs) }));
+export const setWiredUiEnvironment = (listenedInputs: readonly string[], hasCustomInputUI: boolean, requiresUserClickResponse: boolean) => {
+    update(() => ({ listenedInputs: new Set(listenedInputs), requiresUserClickResponse }));
 
     if (hasCustomInputUI) requestWiredUiSafety();
 };
@@ -174,7 +177,11 @@ export const listenForWiredUi = () => {
     if (listeningCommunication) wiredUiEvents.forEach((event) => listeningCommunication.removeMessageEvent(event));
 
     wiredUiEvents = [
-        new WiredEnvironmentEvent((event) => setWiredUiEnvironment(event.getParser().listenedUIInputs, event.getParser().hasCustomInputUI)),
+        new WiredEnvironmentEvent((event) => {
+            const parser = event.getParser();
+
+            setWiredUiEnvironment(parser.listenedUIInputs, parser.hasCustomInputUI, parser.requiresUserClickResponse);
+        }),
         new WiredUIShowEvent((event) => showWiredUiWindow(event.getParser().window)),
         new WiredUICloseEvent((event) => hideWiredUiWindow(event.getParser().furniId)),
         new WiredUIInputResultEvent((event) => completeWiredUiInput(event.getParser().furniId, event.getParser().requestId, event.getParser().result)),

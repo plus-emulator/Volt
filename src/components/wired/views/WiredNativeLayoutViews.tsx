@@ -271,7 +271,7 @@ export const NativeWiredAddonLayoutView = (code: number) => {
         case 2001: return <WiredExtraAchievementEnablerNativeView />;  // wf_xtra_achievement_enabler
         case 2002: return <WiredExtraVariablesWebApiNativeView />;  // wf_xtra_var_web_api
         case 2003: return <WiredExtraLinkSpeakerView />;  // wf_xtra_link_speaker
-        case UnreleasedWiredCode.ADDON_CONTEXT_MENU_ITEM: return <WiredExtraContextMenuItemView />;  // wf_xtra_context_menu_item
+        case 2004: return <WiredExtraContextMenuItemView />;  // wf_xtra_context_menu_item
     }
 
     return null;

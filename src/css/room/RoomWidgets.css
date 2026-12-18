@@ -1740,6 +1740,104 @@ html[data-volt-touch='on'] .volt-context-menu.bot-chat {
     background-image: var(--volt-image-window-close-pressed);
 }
 
+/* wired_context_menu: the list is 103-194 wide and grows with the widest title or row text. */
+.volt-context-menu.volt-wired-context-menu {
+    z-index: 72;
+    isolation: isolate;
+    box-sizing: border-box;
+    width: fit-content;
+    min-width: 115px;
+    max-width: 206px;
+    padding: 11px 6px 22px;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #ffffff;
+    font-family: AirAvatarMenuUbuntu, UbuntuRegular, sans-serif;
+    font-size: 11px;
+    line-height: 16px;
+    text-shadow: none;
+    image-rendering: var(--volt-pixel-art, pixelated);
+    -webkit-font-smoothing: antialiased;
+}
+
+.volt-wired-context-menu::before {
+    position: absolute;
+    inset: 6px;
+    z-index: -2;
+    box-sizing: border-box;
+    content: '';
+    border: solid transparent;
+    border-width: 5px 5px 6px;
+    border-image-source: url('../../assets/images/avatar-menu/air/wired-bubble.png');
+    border-image-slice: 20 20 24 20 fill;
+    border-image-width: 5px 5px 6px;
+    border-image-repeat: stretch;
+    pointer-events: none;
+}
+
+.volt-wired-context-menu::after {
+    position: absolute;
+    bottom: 0;
+    left: calc(50% - 5.5px);
+    width: 13px;
+    height: 9px;
+    content: '';
+    background: url('../../assets/images/avatar-menu/air/wired-bubble-pointer-down.png') no-repeat;
+    pointer-events: none;
+}
+
+/* AIR sizes the menu by the title in regular weight, then draws it bold and cuts what does not fit. */
+.volt-wired-context-menu__title {
+    position: relative;
+    padding: 0 6px;
+    overflow: hidden;
+    visibility: hidden;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.volt-wired-context-menu__title::after {
+    content: attr(data-title);
+    position: absolute;
+    inset: 0 6px;
+    visibility: visible;
+    font-weight: 700;
+}
+
+.volt-wired-context-menu__items {
+    max-height: 360px;
+    margin-top: 4px;
+    overflow-y: auto;
+    border-top: 1px solid #000000;
+}
+
+.volt-wired-context-menu__item {
+    min-height: 27px;
+    padding: 5px 6px 5px 8px;
+    border-bottom: 1px solid #000000;
+    background: linear-gradient(#2c3d4a, #2c3d4a) 1px 0 / calc(100% - 2px) 14px no-repeat, #273742;
+    text-align: center;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.volt-wired-context-menu__item:not(.is-disabled):hover {
+    background: linear-gradient(#47a3cc 14px, #4296bc 14px);
+}
+
+.volt-wired-context-menu__item:not(.is-disabled):active {
+    background: #2d6782;
+}
+
+.volt-wired-context-menu__item.is-disabled {
+    background: rgb(32 45 54 / 79.6%);
+    color: #8ba0b0;
+    cursor: default;
+}
+
 /* avatar_info_widget: the 129x39 AIR bubble. The skin body sits 6px inside the window and the 13x9 pointer is bottom centred; the relationship icon (16x14 at 2,4) paints at 10,12.
    Native auto_size keeps the name field at x=16 with a 32px remainder. The name view's 24/24 (left 24px, width raster+48) is Dennis's requested centering; the +48 total stays supported. */
 .volt-context-menu.air-name-bubble {

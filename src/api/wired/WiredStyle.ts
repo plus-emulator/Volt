@@ -1,4 +1,3 @@
-import { UnreleasedWiredCode } from './UnreleasedHabboFeatures';
 
 /** The native picker stores Default as an empty preference. */
 export const WIRED_STYLE_DEFAULT = '';
@@ -45,7 +44,7 @@ export const wiredWidthMultiplier = (wiredType: string, code: number): number =>
         if (code === 21) return 1.3; // aAe:412944
         if (code === 20) return 1.2; // hAe:414180
         if (code >= 1200 && code <= 1205) return 1.45; // Cb:414466
-        if (code === UnreleasedWiredCode.ADDON_CONTEXT_MENU_ITEM) return 1.2;
+        if (code === 2004) return 1.2; // ContextMenuItem widthModifier
     }
     if (wiredType === 'condition' && code === 43) return 1.4; // VariableAge widthModifier (WIN63-202610131318)
     if (wiredType === 'trigger') {

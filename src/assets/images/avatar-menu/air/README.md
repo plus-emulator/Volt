@@ -13,3 +13,4 @@ These bitmaps are exported from the local WIN63 `HabboAir.swf` reference and are
 - `icon-profile.png` and `icon-profile-hover.png`: icon-set styles 21 and 22 (`habbo_icons_png` 149,0 and 165,0, 13x11).
 
 The authoritative layout is `reference/habbo-air/decompiled/binaryData/962_own_avatar_menu_xml$467fd7c39d55dbe5b5759d09c9788a0a416847910.bin` in the Polaris workspace.
+- `wired-bubble.png` and `wired-bubble-pointer-down.png`: the same bubble and pointer in the `wired_context_menu_xml` colors (`#486a81` edge, `#354c5b` fill).

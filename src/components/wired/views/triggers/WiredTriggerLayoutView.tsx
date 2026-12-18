@@ -98,7 +98,7 @@ export const WiredTriggerLayoutView = (code: number) => {
             return <WiredTriggerUiInputView />;
         case UnreleasedWiredCode.TRIGGER_GROUP_MEMBERSHIP:
             return <WiredTriggerGroupMembershipView />;
-        case UnreleasedWiredCode.TRIGGER_CLICK_CONTEXT_MENU:
+        case WiredTriggerLayout.CLICK_CONTEXT_MENU:
             return <WiredTriggerClickContextMenuView />;
     }
 

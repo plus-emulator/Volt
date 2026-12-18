@@ -3535,12 +3535,17 @@
     outline: 0;
 }
 
-.volt-wired__restrictions {
-    display: grid;
-    grid-template-columns: 54px minmax(0, 1fr);
-    align-items: center;
-    column-gap: 5px;
-    row-gap: 6px;
+/* A restriction checkbox with its scope dropdown, 4px of spacing below like a checkbox option. */
+.volt-wired__restriction-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 2px;
+    margin-bottom: 4px;
+}
+
+.volt-wired__restriction-row > :last-child {
+    flex: 1;
+    min-width: 0;
 }
 
 .volt-wired__condition-row {
@@ -3548,42 +3553,19 @@
     gap: 5px;
 }
 
-.volt-wired__condition-row > .volt-wired__condition-remove {
-    flex: 0 0 24px;
-    padding: 0;
-}
-
-.volt-wired__condition-remove .volt-wired__shell-button-label {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
-}
-
-.volt-wired__condition-remove .volt-wired__shell-button-label svg {
-    width: 10px;
-    height: 10px;
-    color: #6f6f6f;
-}
-
-.volt-wired__condition-form {
+.volt-wired-condition-frame__body {
     display: flex;
     flex-direction: column;
-    gap: 5px;
-    padding: 5px;
-    border: 1px solid #aaa;
-    background: rgba(255, 255, 255, 0.35);
+    padding: 3px 1px 0;
 }
 
-.volt-wired__condition-form-row {
-    display: flex;
-    align-items: center;
-    gap: 5px;
+.volt-wired-condition-frame__body > :first-child {
+    margin-bottom: 5px;
 }
 
-.volt-wired__condition-form-row > :first-child {
-    flex: 1;
-    min-width: 0;
+.volt-wired-condition-frame__actions {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 5px 1px 0;
 }
 
 /* wf_trg_ui_input: one dropdown and a remove button a row. */

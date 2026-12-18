@@ -4,13 +4,17 @@ import {
     GetRoomEngine,
     GroupFurniContextMenuInfoMessageEvent,
     GroupFurniContextMenuInfoMessageParser,
+    IWiredContextMenuItem,
     RoomEngineTriggerWidgetEvent,
     RoomObjectCategory,
-    RoomObjectVariable
+    RoomObjectVariable,
+    WiredClickFurniResponseEvent,
+    WiredContextMenuClickComposer
 } from '@volt/renderer';
-import { useState } from 'react';
-import { IsOwnerOfFurniture, TryJoinGroup, TryVisitRoom } from '../../../../api';
+import { useRef, useState } from 'react';
+import { IsOwnerOfFurniture, SendMessageComposer, TryJoinGroup, TryVisitRoom } from '../../../../api';
 import { useMessageEvent, useVoltEvent } from '../../../events';
+import { useObjectDeselectedEvent, useObjectSelectedEvent } from '../../engine';
 import { useRoom } from '../../useRoom';
 
 export const MONSTERPLANT_SEED_CONFIRMATION: string = 'MONSTERPLANT_SEED_CONFIRMATION';
@@ -28,6 +32,9 @@ const useFurnitureContextMenuWidgetState = () => {
     const [isGroupMember, setIsGroupMember] = useState(false);
     const [objectOwnerId, setObjectOwnerId] = useState(-1);
     const [mysteryBoxOwnerId, setMysteryBoxOwnerId] = useState(-1);
+    /** `furniId` is negative for a wall item. */
+    const [wiredMenu, setWiredMenu] = useState<{ furniId: number; menu: IWiredContextMenuItem[] }>(null);
+    const selectedFurniIdRef = useRef(0);
     const { roomSession = null } = useRoom();
 
     const onClose = () => {
@@ -35,6 +42,13 @@ const useFurnitureContextMenuWidgetState = () => {
         setGroupData(null);
         setIsGroupMember(false);
         setMode(null);
+    };
+
+    const closeWiredMenu = () => setWiredMenu(null);
+
+    const clickWiredMenu = (itemId: number) => {
+        SendMessageComposer(new WiredContextMenuClickComposer(false, wiredMenu.furniId, itemId));
+        setWiredMenu(null);
     };
 
     const closeConfirm = () => {
@@ -98,6 +112,10 @@ const useFurnitureContextMenuWidgetState = () => {
             const object = GetRoomEngine().getRoomObject(roomSession.roomId, event.objectId, event.category);
 
             if (!object) return;
+
+            const furniId = event.category === RoomObjectCategory.WALL ? -object.id : object.id;
+
+            if (event.type !== RoomEngineTriggerWidgetEvent.CLOSE_FURNI_CONTEXT_MENU || wiredMenu?.furniId === furniId) setWiredMenu(null);
 
             setObjectOwnerId(object.model.getValue<number>(RoomObjectVariable.FURNITURE_OWNER_ID));
 
@@ -173,6 +191,8 @@ const useFurnitureContextMenuWidgetState = () => {
     );
 
     useMessageEvent<GroupFurniContextMenuInfoMessageEvent>(GroupFurniContextMenuInfoMessageEvent, (event) => {
+        if (wiredMenu) return;
+
         const parser = event.getParser();
 
         setObjectId(parser.objectId);
@@ -181,7 +201,28 @@ const useFurnitureContextMenuWidgetState = () => {
         setMode(GROUP_FURNITURE);
     });
 
+    const selectFurni = (furniId: number) => {
+        selectedFurniIdRef.current = furniId;
+        setWiredMenu(null);
+    };
+
+    useObjectSelectedEvent((event) => selectFurni(event.category === RoomObjectCategory.FLOOR ? event.id : event.category === RoomObjectCategory.WALL ? -event.id : 0));
+
+    useObjectDeselectedEvent(() => selectFurni(0));
+
+    useMessageEvent<WiredClickFurniResponseEvent>(WiredClickFurniResponseEvent, (event) => {
+        const { furniId, menu } = event.getParser();
+
+        if (furniId !== selectedFurniIdRef.current || !menu.length) return;
+
+        onClose();
+        setWiredMenu({ furniId, menu });
+    });
+
     return {
+        wiredMenu,
+        closeWiredMenu,
+        clickWiredMenu,
         objectId,
         mode,
         confirmMode,

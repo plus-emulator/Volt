@@ -15,6 +15,7 @@ vi.mock('@volt/renderer', () => {
     return {
         MessageEvent,
         GroupFurniContextMenuInfoMessageEvent: class extends MessageEvent {},
+        WiredClickFurniResponseEvent: class extends MessageEvent {},
         CreateLinkEvent: vi.fn(),
         ContextMenuEnum: {},
         GetRoomEngine: () => ({}),
@@ -38,6 +39,8 @@ vi.mock('../../../events', async () => ({
     useMessageEvent: (await import('../../../events/useMessageEvent')).useMessageEvent,
     useVoltEvent: () => undefined
 }));
+
+vi.mock('../../engine', () => ({ useObjectDeselectedEvent: () => undefined, useObjectSelectedEvent: () => undefined }));
 
 vi.mock('../../useRoom', () => ({ useRoom: () => ({ roomSession: { roomId: 1 } }) }));
 

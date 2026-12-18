@@ -37,4 +37,5 @@ export class WiredTriggerLayout {
     public static RECEIVE_LINK_DATAFRAME: number = 30;
     public static UI_CLOSED: number = 32;
     public static UI_INPUT: number = 33;
+    public static CLICK_CONTEXT_MENU: number = 35;
 }

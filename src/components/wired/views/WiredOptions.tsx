@@ -75,10 +75,11 @@ export interface WiredCheckboxOptionProps {
     onChange: (checked: boolean) => void;
     disabled?: boolean;
     last?: boolean;
+    wrap?: boolean;
 }
 
 /** CheckboxOptionPreset: 19x20 checkbox bitmap, label 2px lower, 4px of spacing below unless last. */
-export const WiredCheckboxOption: FC<WiredCheckboxOptionProps> = ({ label, checked, onChange, disabled = false, last = false }) =>
+export const WiredCheckboxOption: FC<WiredCheckboxOptionProps> = ({ label, checked, onChange, disabled = false, last = false, wrap = true }) =>
 {
     if (!useWiredNative())
     {
@@ -93,7 +94,7 @@ export const WiredCheckboxOption: FC<WiredCheckboxOptionProps> = ({ label, check
     return (
         <label className={`volt-wired__option volt-wired__option--checkbox ${last ? 'is-last' : ''} ${disabled ? 'is-disabled' : ''}`}>
             <input checked={checked} disabled={disabled} type="checkbox" onChange={(event) => onChange(event.target.checked)} />
-            {optionLabel(label)}
+            {optionLabel(label, wrap)}
         </label>
     );
 };

@@ -25,7 +25,6 @@ import { ContextMenuHeaderView } from '../../context-menu/ContextMenuHeaderView'
 import { ContextMenuListItemView } from '../../context-menu/ContextMenuListItemView';
 import { ContextMenuView } from '../../context-menu/ContextMenuView';
 import { PluginMenuItemsView } from '../../../../../plugins/PluginSlots';
-import { useWiredContextMenuItems, WiredContextMenuItemsView } from './WiredContextMenuItemsView';
 
 interface AvatarInfoWidgetRentableBotViewProps {
     avatarInfo: AvatarInfoRentableBot;
@@ -38,7 +37,6 @@ const MODE_CHANGE_MOTTO = 2;
 
 export const AvatarInfoWidgetRentableBotView: FC<AvatarInfoWidgetRentableBotViewProps> = (props) => {
     const { avatarInfo = null, onClose = null } = props;
-    const wiredMenu = useWiredContextMenuItems(avatarInfo);
     const [mode, setMode] = useState(MODE_NORMAL);
     const [newName, setNewName] = useState('');
     const [newMotto, setNewMotto] = useState('');
@@ -156,14 +154,12 @@ export const AvatarInfoWidgetRentableBotView: FC<AvatarInfoWidgetRentableBotView
             collapsable={true}
             freezePositionOnHover={true}
             objectId={avatarInfo.roomIndex}
-            repositionKey={wiredMenu.items.length}
             showCaretIcon={false}
             userType={RoomObjectType.RENTABLE_BOT}
             onClose={onClose}
         >
             <ContextMenuHeaderView>{avatarInfo.name}</ContextMenuHeaderView>
             <div className="air-avatar-menu-buttons">
-                {mode === MODE_NORMAL && <WiredContextMenuItemsView items={wiredMenu.items} onClick={wiredMenu.click} onClose={onClose} />}
                 {mode === MODE_NORMAL && <PluginMenuItemsView info={avatarInfo} onClose={onClose} />}
                 {mode === MODE_NORMAL && canControl && (
                     <>
