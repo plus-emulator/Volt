@@ -41,6 +41,7 @@ import { WiredActionMoveFurniView } from './actions/WiredActionMoveFurniView';
 import { WiredActionMoveRotateUserView } from './actions/WiredActionMoveRotateUserView';
 import { WiredActionMuteUserView } from './actions/WiredActionMuteUserView';
 import { WiredActionNegativeCallAnotherStackView } from './actions/WiredActionNegativeCallAnotherStackView';
+import { WiredActionPetMoveView } from './actions/WiredActionPetMoveView';
 import { WiredActionPlaceFurniView } from './actions/WiredActionPlaceFurniView';
 import { WiredActionRelativeMoveView } from './actions/WiredActionRelativeMoveView';
 import { WiredActionRemoveFurniView } from './actions/WiredActionRemoveFurniView';
@@ -194,6 +195,7 @@ export const NativeWiredActionLayoutView = (code: number) => {
         case 64: return <WiredActionSendLinkDataframeView />;  // wf_act_send_dataframe
         case 67: return <WiredActionOpenUiView />;  // wf_act_open_ui
         case 68: return <WiredActionCloseUiView />;  // wf_act_close_ui
+        case 77: return <WiredActionPetMoveView />;  // wf_act_pet_move
         case UnreleasedWiredCode.ACTION_INVITE_TO_GROUP: return <WiredActionInviteToGroupView />;  // wf_act_invite_to_group
         case UnreleasedWiredCode.ACTION_REMOVE_FROM_GROUP: return <WiredActionRemoveFromGroupView />;  // wf_act_remove_from_group
     }
