@@ -105,7 +105,6 @@ export const GroupCreatorView: FC<GroupCreatorViewProps> = (props) => {
             groupHomeroomId: -1,
             groupState: 1,
             groupCanMembersDecorate: true,
-            groupHasForum: false,
             groupColors: [],
             groupBadgeParts: []
         });

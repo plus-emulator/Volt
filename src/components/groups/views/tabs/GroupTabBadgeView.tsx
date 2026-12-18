@@ -35,9 +35,6 @@ export const GroupTabBadgeView: FC<GroupTabBadgeViewProps> = (props) => {
             return false;
         }
 
-        if (groupData.groupBadgeParts.length === badgeParts.length && badgeParts.every((part, index) =>
-            part.key === groupData.groupBadgeParts[index].key && part.color === groupData.groupBadgeParts[index].color && part.position === groupData.groupBadgeParts[index].position)) return true;
-
         if (groupData.groupId <= 0) {
             setGroupData((prevValue) => {
                 const newValue = { ...prevValue };

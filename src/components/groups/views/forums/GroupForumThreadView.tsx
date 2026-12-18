@@ -10,8 +10,8 @@ import {
     UpdateMessageMessageEvent,
     UpdateThreadMessageEvent
 } from '@volt/renderer';
-import { FC, useEffect, useRef, useState } from 'react';
-import { LocalizeText, ReportType, SendMessageComposer } from '../../../../api';
+import { FC, useCallback, useEffect, useRef, useState } from 'react';
+import { GetUserProfile, LocalizeText, ReportType, SendMessageComposer } from '../../../../api';
 import hideIcon from '../../../../assets/images/groups/native/forum_forum_hide.png';
 import replyIcon from '../../../../assets/images/groups/native/forum_reply.png';
 import reportIcon from '../../../../assets/images/groups/native/forum_forum_report.png';
@@ -20,7 +20,8 @@ import { ClassicScrollAreaView, LayoutAvatarImageView } from '../../../../common
 import { SubpixelText } from '../../../../common/native-text/SubpixelText';
 import { useHelp, useMessageEvent } from '../../../../hooks';
 import { flatText, GroupText } from '../GroupNativeLayout';
-import { FORUM_PAGE_SIZE, FORUM_SURFACE, stripTags, ForumButton, forumAge, forumQuote, ForumPager } from './GroupForumLayout';
+import { GroupRichText } from '../GroupRichText';
+import { escapeForumText, FORUM_PAGE_SIZE, FORUM_SURFACE, stripTags, ForumButton, forumAge, forumMessageBlocks, forumQuote, ForumPager, ForumTextBlock } from './GroupForumLayout';
 import { forumPermissionText } from './GroupForumThreadListView';
 
 // Message states: 0 and 1 are visible, 10 is hidden by a group administrator, 20 deleted by Hotel staff.
@@ -30,6 +31,27 @@ const MESSAGE_DELETED_BY_STAFF = 20;
 const MESSAGE_NEW = -1;
 
 const ITEM_WIDTH = 515;
+// message_text: x 6 in the text container and as wide as the rest of it.
+const TEXT_WIDTH = ITEM_WIDTH - 130 - 6;
+const QUOTE_SURFACE = 0xcccccc;
+
+const toCss = (color: number) => '#' + color.toString(16).padStart(6, '0');
+
+/** MessageListView.addTextBlock: a quote is indented 20px on both sides and drawn on grey. */
+const ForumMessageBlock: FC<{ block: ForumTextBlock; background: number }> = ({ block, background }) =>
+{
+    // An auto size text window: int(textHeight + 4) for the field, plus its 2px margins.
+    const [height, setHeight] = useState(21);
+    const onLayout = useCallback((lineCount: number, lineHeight: number) => setHeight(Math.floor(lineCount * lineHeight + 4) + 4), []);
+    const indent = block.isQuote ? 20 : 0;
+    const surface = block.isQuote ? QUOTE_SURFACE : background;
+
+    return (
+        <div className="volt-forum__message-block" style={{ marginLeft: 6 + indent, width: TEXT_WIDTH - 2 * indent, height, background: block.isQuote ? toCss(surface) : undefined }}>
+            <GroupRichText background={surface} html={block.html} width={TEXT_WIDTH - 2 * indent - 4} x={2} y={2} onLayout={onLayout} />
+        </div>
+    );
+};
 
 interface GroupForumThreadViewProps {
     forumData: ExtendedForumData;
@@ -163,7 +185,7 @@ export const GroupForumThreadView: FC<GroupForumThreadViewProps> = ({
     };
 
     const subject = thread?.header ?? '';
-    // openMessagesList: replying needs the permission, and a locked thread only takes replies from moderators.
+    // openMessagesList: the footer Reply needs the permission, and a locked thread only takes replies from moderators.
     const isLocked = !!thread?.isLocked && !canModerate;
     const canReply = canPost && !isLocked;
     const getStatusText = (): string => {
@@ -184,7 +206,7 @@ export const GroupForumThreadView: FC<GroupForumThreadViewProps> = ({
                         const isHiddenByAdmin = state === MESSAGE_HIDDEN_BY_ADMIN;
                         const isDeleted = state === MESSAGE_DELETED_BY_STAFF;
                         const panelColor = isDeleted ? 0xffdfd2 : isHiddenByAdmin ? 0xd7d7cf : 0xc6eff9;
-                        const textColor = isDeleted ? 0xffc6ba : isHiddenByAdmin ? 0xe9e9e0 : isNew ? 0xfff2d9 : 0xffffff;
+                        const textColor = isDeleted ? 0xffc6ba : isHiddenByAdmin ? 0xe9e9e0 : isNew ? 0xfff4d9 : 0xffffff;
                         // A message deleted by staff reads as such for everyone but staff, any other hidden one for everyone but moderators.
                         const isModerationMessage = (isDeleted && !isStaff) || (state > 1 && !canModerate);
                         const getModerationMessage = (): string => {
@@ -193,10 +215,9 @@ export const GroupForumThreadView: FC<GroupForumThreadViewProps> = ({
 
                             return '';
                         };
-                        const text = isModerationMessage ? getModerationMessage() : message.messageText;
-                        const showText = !!text;
+                        const blocks = isModerationMessage ? [{ html: escapeForumText(getModerationMessage()), isQuote: false }] : forumMessageBlocks(message.messageText);
                         const hideAction = hideActionOf(state);
-                        const actions = (hideAction ? 1 : 0) + (canReport ? 1 : 0) + 1;
+                        const actions = (hideAction ? 1 : 0) + (canReport ? 1 : 0) + (canPost ? 1 : 0);
                         const actionsWidth = actions * 22;
 
                         return (
@@ -224,17 +245,19 @@ export const GroupForumThreadView: FC<GroupForumThreadViewProps> = ({
                                                 <img alt="" draggable={false} src={reportIcon} style={{ left: 2, top: 6 }} />
                                             </button>
                                         )}
-                                        <button className="volt-forum__action is-reply" disabled={!canReply} type="button" onClick={() => onReply(subject, quoteOf(message))}>
-                                            <img alt="" draggable={false} src={replyIcon} style={{ left: 2, top: 6 }} />
-                                        </button>
+                                        {canPost && (
+                                            <button className="volt-forum__action is-reply" type="button" onClick={() => onReply(subject, quoteOf(message))}>
+                                                <img alt="" draggable={false} src={replyIcon} style={{ left: 2, top: 6 }} />
+                                            </button>
+                                        )}
                                     </div>
                                 </div>
                                 <div className="volt-forum__message-body">
-                                    <div className="volt-forum__message-author" style={{ background: '#' + panelColor.toString(16).padStart(6, '0') }}>
+                                    <div className="volt-forum__message-author" style={{ background: toCss(panelColor) }} onClick={() => GetUserProfile(message.authorId)}>
                                         <GroupText background={panelColor} overrides={{ bold: true }} text={message.authorName} x={2} y={5} />
                                         <GroupText
                                             background={panelColor}
-                                            text={LocalizeText('groupforum.view.thread_details1', ['TOTAL_MESSAGES', 'total_messages'], [String(message.authorPostCount), String(message.authorPostCount)])}
+                                            text={message.authorPostCount + ' ' + LocalizeText('messageboard.messages')}
                                             x={2}
                                             y={23}
                                         />
@@ -242,10 +265,10 @@ export const GroupForumThreadView: FC<GroupForumThreadViewProps> = ({
                                             <LayoutAvatarImageView direction={2} figure={message.authorFigure} />
                                         </div>
                                     </div>
-                                    <div className="volt-forum__message-text" style={{ background: '#' + textColor.toString(16).padStart(6, '0') }}>
-                                        {showText && (
-                                            <GroupText background={textColor} text={text} width={ITEM_WIDTH - 130 - 12} wrap x={8} y={4} />
-                                        )}
+                                    <div className="volt-forum__message-text" style={{ background: toCss(textColor) }}>
+                                        {blocks.map((block, index) => (
+                                            <ForumMessageBlock key={index} background={textColor} block={block} />
+                                        ))}
                                     </div>
                                 </div>
                             </div>

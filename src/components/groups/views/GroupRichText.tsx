@@ -4,27 +4,33 @@ import { resolveLineMetrics } from '../../../common/native-text/Air32NativeTextR
 import { NativeText } from '../../../common/native-text/NativeText';
 import { nativeTextStyles } from '../../../common/native-text/NativeTextStyles';
 
-interface Segment {
-    text: string;
+interface RunStyle {
     bold: boolean;
+    italic: boolean;
+    underline: boolean;
+}
+
+interface Run extends RunStyle {
+    text: string;
+}
+
+interface Segment extends Run {
     x: number;
 }
 
 interface Line {
     segments: Segment[];
-    ascent: number;
 }
 
-interface Run {
-    text: string;
-    bold: boolean;
-}
+const sameStyle = (a: RunStyle, b: RunStyle) => a.bold === b.bold && a.italic === b.italic && a.underline === b.underline;
 
-// An html text field: <b> switches to the bold face, <br> breaks the line, any other tag is dropped.
+const decodeEntities = (text: string) => text.replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+
+// An html text field: <b>, <i> and <u> switch the face, <br> breaks the line, any other tag is dropped.
 const parseHtml = (html: string): Run[] =>
 {
     const runs: Run[] = [];
-    let bold = false;
+    const style: RunStyle = { bold: false, italic: false, underline: false };
 
     for (const token of html.split(/(<\/?[a-z][^>]*>)/i))
     {
@@ -32,10 +38,16 @@ const parseHtml = (html: string): Run[] =>
 
         if (!tag)
         {
-            if (token) runs.push({ text: token.replace(/&nbsp;/g, ' ').replace(/\r?\n/g, ''), bold });
+            if (token) runs.push({ text: decodeEntities(token.replace(/\r?\n/g, '')), ...style });
+            continue;
         }
-        else if (tag[2].toLowerCase() === 'b') bold = !tag[1];
-        else if (tag[2].toLowerCase() === 'br') runs.push({ text: '\n', bold });
+
+        const name = tag[2].toLowerCase();
+
+        if (name === 'b') style.bold = !tag[1];
+        else if (name === 'i') style.italic = !tag[1];
+        else if (name === 'u') style.underline = !tag[1];
+        else if (name === 'br') runs.push({ text: '\n', ...style });
     }
 
     return runs;
@@ -46,11 +58,14 @@ interface GroupRichTextProps {
     x: number;
     y: number;
     width: number;
+    color?: number;
+    /** A flat surface to draw on. Without it black text is multiplied over whatever lies below. */
+    background?: number;
     onLayout?: (lineCount: number, lineHeight: number) => void;
 }
 
-/** Word-wrapped html text drawn with the v75 raster, one NativeText per bold/regular segment of a line (black text only). */
-export const GroupRichText: FC<GroupRichTextProps> = ({ html, x, y, width, onLayout }) =>
+/** Word-wrapped html text drawn with the v75 raster, one NativeText per styled segment of a line. */
+export const GroupRichText: FC<GroupRichTextProps> = ({ html, x, y, width, color, background, onLayout }) =>
 {
     const [layout, setLayout] = useState<{ lines: Line[]; lineHeight: number }>(null);
 
@@ -66,40 +81,44 @@ export const GroupRichText: FC<GroupRichTextProps> = ({ html, x, y, width, onLay
         const measure = async () =>
         {
             const base = nativeTextStyles.u_regular;
-            const fonts = {
-                regular: await loadNativeFont({ ...base, bold: false }),
-                bold: await loadNativeFont({ ...base, bold: true })
-            };
-            const metrics = {
-                regular: resolveLineMetrics(fonts.regular.font.swfFont, base.size),
-                bold: resolveLineMetrics(fonts.bold.font.swfFont, base.size)
-            };
-            const lineHeight = Math.max(metrics.regular.textHeight, metrics.bold.textHeight);
-            const ascent = Math.max(metrics.regular.ascent, metrics.bold.ascent);
-            const rawWidth = (text: string, bold: boolean) => measureNativeText((bold ? fonts.bold : fonts.regular).font, text, { ...base, bold });
+            const runs = parseHtml(html);
+            const fontKey = (style: RunStyle) => `${style.bold}-${style.italic}`;
+            const fonts = new Map<string, Awaited<ReturnType<typeof loadNativeFont>>>();
+
+            for (const style of [{ bold: false, italic: false }, { bold: true, italic: false }, ...runs])
+            {
+                const key = `${style.bold}-${style.italic}`;
+
+                if (!fonts.has(key)) fonts.set(key, await loadNativeFont({ ...base, bold: style.bold, italic: style.italic }));
+            }
+
+            const regular = resolveLineMetrics(fonts.get('false-false').font.swfFont, base.size);
+            const bold = resolveLineMetrics(fonts.get('true-false').font.swfFont, base.size);
+            const lineHeight = Math.max(regular.textHeight, bold.textHeight);
+            const rawWidth = (text: string, style: RunStyle) => measureNativeText(fonts.get(fontKey(style)).font, text, { ...base, bold: style.bold, italic: style.italic });
             // Trailing blanks do not count in a measured run, so blanks are measured between two marks.
-            const widthOf = (text: string, bold: boolean) => (/^\s+$/.test(text) ? rawWidth(`|${text}|`, bold) - rawWidth('||', bold) : rawWidth(text, bold));
+            const widthOf = (text: string, style: RunStyle) => (/^\s+$/.test(text) ? rawWidth(`|${text}|`, style) - rawWidth('||', style) : rawWidth(text, style));
             const limit = width - 4;
-            const lines: Line[] = [{ segments: [], ascent }];
+            const lines: Line[] = [{ segments: [] }];
             let cursor = 0;
 
-            for (const run of parseHtml(html))
+            for (const run of runs)
             {
                 for (const word of run.text.split(/(\s+|\n)/).filter(Boolean))
                 {
                     if (word === '\n')
                     {
-                        lines.push({ segments: [], ascent });
+                        lines.push({ segments: [] });
                         cursor = 0;
                         continue;
                     }
 
-                    const wordWidth = widthOf(word, run.bold);
+                    const wordWidth = widthOf(word, run);
                     const isSpace = /^\s+$/.test(word);
 
                     if (!isSpace && cursor > 0 && cursor + wordWidth > limit)
                     {
-                        lines.push({ segments: [], ascent });
+                        lines.push({ segments: [] });
                         cursor = 0;
                     }
 
@@ -109,8 +128,8 @@ export const GroupRichText: FC<GroupRichTextProps> = ({ html, x, y, width, onLay
                     const line = lines[lines.length - 1];
                     const last = line.segments[line.segments.length - 1];
 
-                    if (last && last.bold === run.bold) last.text += word;
-                    else line.segments.push({ text: word, bold: run.bold, x: cursor });
+                    if (last && sameStyle(last, run)) last.text += word;
+                    else line.segments.push({ ...run, text: word, x: cursor });
 
                     cursor += wordWidth;
                 }
@@ -124,7 +143,7 @@ export const GroupRichText: FC<GroupRichTextProps> = ({ html, x, y, width, onLay
                 for (const segment of line.segments)
                 {
                     segment.x = advance;
-                    advance += rawWidth(`${segment.text}|`, segment.bold) - rawWidth('|', segment.bold);
+                    advance += rawWidth(`${segment.text}|`, segment) - rawWidth('|', segment);
                 }
             }
 
@@ -147,14 +166,14 @@ export const GroupRichText: FC<GroupRichTextProps> = ({ html, x, y, width, onLay
                 line.segments.map((segment) => (
                     <NativeText
                         key={`${index}-${segment.x}`}
-                        background={0xffffff}
-                        overrides={{ bold: segment.bold }}
+                        background={background ?? 0xffffff}
+                        overrides={{ bold: segment.bold, italic: segment.italic, underline: segment.underline, ...(color === undefined ? {} : { color }) }}
                         style={{
                             position: 'absolute',
                             left: x + segment.x,
                             top: y + Math.floor(index * layout.lineHeight + 0.65),
                             zIndex: 1,
-                            mixBlendMode: 'multiply'
+                            mixBlendMode: background === undefined ? 'multiply' : undefined
                         }}
                         text={segment.text}
                         textStyle="u_regular"

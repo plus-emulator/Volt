@@ -411,12 +411,20 @@
 .volt-forum__message-text {
     position: relative;
     flex: 1;
+    box-sizing: border-box;
     min-height: 100px;
+    padding-top: 2px;
 }
 
-.volt-forum__message-text > .volt-group-native__text {
+.volt-forum__message-block {
+    position: relative;
+}
+
+/* An html link over a user name in a details line. */
+.volt-forum__user-link {
     position: absolute;
-    white-space: normal;
+    height: 14px;
+    cursor: pointer;
 }
 
 /* footer: Back / Mark As Read, New Thread / Reply and the pager sit 37px above the bottom edge */

@@ -5,7 +5,7 @@ import { ClassicScrollAreaView, LayoutBadgeImageView } from '../../../../common'
 import { SubpixelText } from '../../../../common/native-text/SubpixelText';
 import type { GroupForumsListData } from '../../../../state';
 import { flatText, GroupText } from '../GroupNativeLayout';
-import { FORUM_PAGE_SIZE, FORUM_SURFACE, stripTags, ForumButton, forumAge, ForumPager } from './GroupForumLayout';
+import { FORUM_PAGE_SIZE, FORUM_SURFACE, stripTags, ForumButton, ForumDetails, forumAge, ForumPager } from './GroupForumLayout';
 
 export type { GroupForumsListData } from '../../../../state';
 
@@ -40,12 +40,10 @@ export const GroupForumListView: FC<GroupForumListViewProps> = ({ list, onMarkAs
                         const isUnread = forum.unreadMessages > 0;
                         const background = rowIndex % 2 === 1 ? 0xb2e6fa : 0xeefeff;
                         const rowColor = '#' + background.toString(16).padStart(6, '0');
-                        const details = stripTags(
-                            LocalizeText(
-                                'groupforum.view.forum_details',
-                                ['RATING', 'LAST_AUTHOR_NAME', 'UPDATE_TIME'],
-                                [String(forum.leaderboardScore), forum.lastMessageAuthorName, forumAge(forum.lastMessageTimeAsSecondsAgo)]
-                            )
+                        const details = LocalizeText(
+                            'groupforum.view.forum_details',
+                            ['RATING', 'LAST_AUTHOR_NAME', 'UPDATE_TIME'],
+                            [String(forum.leaderboardScore), forum.lastMessageAuthorName, forumAge(forum.lastMessageTimeAsSecondsAgo)]
                         );
 
                         return (
@@ -56,9 +54,9 @@ export const GroupForumListView: FC<GroupForumListViewProps> = ({ list, onMarkAs
                                 </div>
                                 <div className="volt-forum__forum-body" style={{ left: 42, right: 101, background: rowColor }}>
                                     <GroupText background={background} overrides={isUnread ? { bold: true } : undefined} text={forum.name} x={0} y={0} />
-                                    <GroupText background={background} overrides={{ size: 10 }} text={details} x={0} y={16} />
                                     {/* header_region: the 280x17 strip over the group name opens the forum. */}
                                     <div className="volt-forum__forum-header" role="button" onClick={() => onOpenForum(forum.groupId)} />
+                                    <ForumDetails background={background} html={details} x={0} y={16} />
                                 </div>
                                 {/* unread_region: the message counts open the forum too. */}
                                 <div className="volt-forum__forum-counts" role="button" style={{ right: 0, background: rowColor }} onClick={() => onOpenForum(forum.groupId)}>

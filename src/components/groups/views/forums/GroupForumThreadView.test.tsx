@@ -62,6 +62,8 @@ vi.mock('../GroupNativeLayout', () => ({
     flatText: (size: number, extra: object = {}) => ({ size, ...extra })
 }));
 
+vi.mock('../GroupRichText', () => ({ GroupRichText: ({ html }: any) => <span>{html}</span> }));
+
 vi.mock('./GroupForumThreadListView', () => ({ forumPermissionText: (code: string) => code }));
 
 const forumData = (rights: Partial<{ canModerate: boolean; isStaff: boolean }> = {}) =>

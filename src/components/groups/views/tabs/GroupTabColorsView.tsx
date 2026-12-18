@@ -48,8 +48,6 @@ export const GroupTabColorsView: FC<GroupTabColorsViewProps> = (props) => {
             return false;
         }
 
-        if (groupData.groupColors[0] === colors[0] && groupData.groupColors[1] === colors[1]) return true;
-
         if (groupData.groupId <= 0) {
             setGroupData((prevValue) => {
                 const newValue = { ...prevValue };

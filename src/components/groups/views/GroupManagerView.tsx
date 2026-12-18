@@ -1,5 +1,5 @@
 import { GroupInformationEvent, GroupSettingsEvent, HabboGroupDeactivatedMessageEvent } from '@volt/renderer';
-import { FC, useRef, useState } from 'react';
+import { FC, useEffect, useRef, useState } from 'react';
 import { GroupBadgePart, IGroupData, LocalizeText } from '../../../api';
 import { useMessageEvent } from '../../../hooks';
 import { GroupManagementWindow } from './GroupManagementWindow';
@@ -23,27 +23,52 @@ export const GroupManagerView: FC<{}> = (props) => {
     const [currentTab, setCurrentTab] = useState<number>(1);
     const [closeAction, setCloseAction] = useState<{ action: () => boolean }>(null);
     const [groupData, setGroupData] = useState<IGroupData>(null);
-    // Habbo's guild edit info carries no forum flag, so remember it from the group information.
-    const groupForumsRef = useRef(new Map<number, boolean>());
+    const [isOwner, setIsOwner] = useState(false);
+    const saveRef = useRef<() => boolean>(null);
+
+    // GuildManagementWindowCtrl.saveView: the tab being left is validated and sent, changed or not; a viewer who is not the owner sends nothing.
+    const saveTab = () => !isOwner || !closeAction?.action || closeAction.action();
+
+    saveRef.current = saveTab;
 
     const onClose = () => {
-        if (closeAction?.action && !closeAction.action()) return;
+        if (!saveTab()) return;
 
         setCloseAction(null);
         setGroupData(null);
     };
 
     const changeTab = (tab: number) => {
-        if (tab === currentTab) return;
-        if (closeAction?.action && !closeAction.action()) return;
+        if (tab === currentTab || !saveTab()) return;
 
         setCurrentTab(tab);
     };
 
+    const isOpen = !!groupData && groupData.groupId > 0;
+
+    // WE_DEACTIVATED: a click outside the window takes the focus from it, which saves the current tab too.
+    useEffect(() => {
+        if (!isOpen) return;
+
+        let isActive = true;
+
+        const onPointerDown = (event: PointerEvent) => {
+            const isInside = (event.target as Element)?.closest?.('[data-volt-window="group-manager"]');
+
+            if (isInside) isActive = true;
+            else if (isActive) {
+                isActive = false;
+                saveRef.current?.();
+            }
+        };
+
+        document.addEventListener('pointerdown', onPointerDown, true);
+
+        return () => document.removeEventListener('pointerdown', onPointerDown, true);
+    }, [isOpen]);
+
     useMessageEvent<GroupInformationEvent>(GroupInformationEvent, (event) => {
         const parser = event.getParser();
-
-        groupForumsRef.current.set(parser.id, parser.hasForum);
 
         if (!groupData || groupData.groupId !== parser.id) return;
 
@@ -54,7 +79,6 @@ export const GroupManagerView: FC<{}> = (props) => {
             newValue.groupDescription = parser.description;
             newValue.groupState = parser.type;
             newValue.groupCanMembersDecorate = parser.canMembersDecorate;
-            newValue.groupHasForum = parser.hasForum;
             newValue.groupMembersCount = parser.membersCount;
 
             return newValue;
@@ -72,6 +96,7 @@ export const GroupManagerView: FC<{}> = (props) => {
 
         setCurrentTab(1);
         setCloseAction(null);
+        setIsOwner(parser.isOwner);
         setGroupData({
             groupId: parser.id,
             groupName: parser.title,
@@ -79,7 +104,6 @@ export const GroupManagerView: FC<{}> = (props) => {
             groupHomeroomId: parser.roomId,
             groupState: parser.state,
             groupCanMembersDecorate: parser.canMembersDecorate,
-            groupHasForum: groupForumsRef.current.get(parser.id) ?? false,
             groupMembersCount: parser.membersCount,
             groupColors: [parser.colorA, parser.colorB],
             groupBadgeParts
@@ -94,7 +118,7 @@ export const GroupManagerView: FC<{}> = (props) => {
         setGroupData(null);
     });
 
-    if (!groupData || groupData.groupId <= 0) return null;
+    if (!isOpen) return null;
 
     return (
         <GroupManagementWindow
@@ -102,6 +126,7 @@ export const GroupManagerView: FC<{}> = (props) => {
             description={LocalizeText(`group.edit.tabdesc.${currentTab}`)}
             headerImageStep={currentTab}
             tabs={
+                isOwner && (
                 <div className="volt-group-native__tabs">
                     {TABS.map((tab, index) => (
                         <button
@@ -115,6 +140,7 @@ export const GroupManagerView: FC<{}> = (props) => {
                         </button>
                     ))}
                 </div>
+                )
             }
             uniqueKey="group-manager"
             onClose={onClose}

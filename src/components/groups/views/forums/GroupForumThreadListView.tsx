@@ -19,7 +19,7 @@ import unhideIcon from '../../../../assets/images/groups/native/forum_forum_unhi
 import { ClassicScrollAreaView } from '../../../../common';
 import { useHelp, useMessageEvent } from '../../../../hooks';
 import { flatText, GroupText } from '../GroupNativeLayout';
-import { FORUM_PAGE_SIZE, FORUM_SURFACE, stripTags, ForumButton, forumAge, ForumPager } from './GroupForumLayout';
+import { FORUM_PAGE_SIZE, FORUM_SURFACE, ForumButton, ForumDetails, forumAge, ForumPager } from './GroupForumLayout';
 
 // Thread states: 1 visible, 10 hidden by a group administrator, 20 deleted by Hotel staff.
 export const THREAD_HIDDEN_BY_ADMIN = 10;
@@ -131,12 +131,10 @@ export const GroupForumThreadListView: FC<GroupForumThreadListViewProps> = ({ fo
                         const rowColor = '#' + background.toString(16).padStart(6, '0');
                         const subject = thread.header === '' ? '(No Subject)' : thread.header;
                         const header = thread.state > 1 && !canModerate && !isStaff ? moderationMessage(thread) : subject;
-                        const details = stripTags(
-                            LocalizeText(
-                                'groupforum.view.thread_details',
-                                ['THREAD_AUTHOR_NAME', 'CREATION_TIME', 'LAST_AUTHOR_NAME', 'UPDATE_TIME'],
-                                [thread.authorName, forumAge(thread.creationTimeAsSecondsAgo), thread.lastUserName, forumAge(thread.lastCommentTime)]
-                            )
+                        const details = LocalizeText(
+                            'groupforum.view.thread_details',
+                            ['THREAD_AUTHOR_NAME', 'CREATION_TIME', 'LAST_AUTHOR_NAME', 'UPDATE_TIME'],
+                            [thread.authorName, forumAge(thread.creationTimeAsSecondsAgo), thread.lastUserName, forumAge(thread.lastCommentTime)]
                         );
                         const hideAction = hideActionOf(thread);
                         const buttonCount = (hideAction ? 1 : 0) + (canReport ? 1 : 0);
@@ -173,9 +171,9 @@ export const GroupForumThreadListView: FC<GroupForumThreadListViewProps> = ({ fo
                                 </div>
                                 <div className="volt-forum__thread-body" style={{ left: 21, right: countsRight + 141, background: rowColor }}>
                                     <GroupText background={background} overrides={isUnread ? { bold: true } : undefined} text={header} x={0} y={0} />
-                                    <GroupText background={background} overrides={{ size: 10 }} text={details} x={0} y={16} />
                                     {/* header_region and unread_region go to the first unread message (onGoToFirstUnread). */}
                                     <div className="volt-forum__thread-header" role="button" onClick={() => onOpenThread(thread)} />
+                                    <ForumDetails background={background} html={details} x={0} y={16} />
                                 </div>
                                 <div className="volt-forum__thread-counts" role="button" style={{ right: countsRight, background: rowColor }} onClick={() => onOpenThread(thread)}>
                                     <GroupText

@@ -1,8 +1,8 @@
 import { CSSProperties, FC, ReactNode } from 'react';
 import { useTextWindowWidths } from '../../../../common/native-text/useTextWindowWidths';
-import { FriendlyTime, LocalizeText } from '../../../../api';
+import { FriendlyTime, LocalizeText, SendMessageComposer } from '../../../../api';
 import settingsIcon from '../../../../assets/images/groups/native/pursearea_settings_icon.png';
-import { MessageData } from '@volt/renderer';
+import { GetExtendedProfileByNameMessageComposer, MessageData } from '@volt/renderer';
 import { LayoutBadgeImageView, VoltCardHeaderView, VoltCardView } from '../../../../common';
 import { SubpixelText } from '../../../../common/native-text/SubpixelText';
 import { flatText, GroupText, GroupWindowTitle } from '../GroupNativeLayout';
@@ -49,6 +49,127 @@ export const forumQuote = (message: MessageData): string =>
     }
 
     return lines.join('\n') + '\n\n';
+};
+
+// MessageListView.LINE_PATTERN: *bold*, _italic_ or @name; a backslash in front turns the character after it into plain text.
+const MESSAGE_MARKUP = /\\?(?:(?:\*([^*]+)\*)|(?:_([^_]+)_)|(?:@\S+))/;
+
+export const escapeForumText = (text: string) => text.replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\r?\n/g, '<br>');
+
+/** MessageListView.parseMessageChunk: one line of a message as html. Bold and italic keep the spaces AIR puts around them. */
+const parseMessageChunk = (chunk: string): string =>
+{
+    let html = '';
+    let rest = chunk;
+
+    for (let match = MESSAGE_MARKUP.exec(rest); match; match = MESSAGE_MARKUP.exec(rest))
+    {
+        const { index } = match;
+        const length = match[0].length;
+        const first = rest.charAt(index);
+
+        html += escapeForumText(rest.slice(0, index));
+
+        if (first === '*' || first === '_')
+        {
+            const tag = first === '*' ? 'b' : 'i';
+
+            html += ` <${tag}>${parseMessageChunk(rest.substr(index + 1, length - 2))}</${tag}> `;
+            rest = rest.slice(index + length);
+            continue;
+        }
+
+        if (first === '@' && (index === 0 || rest.charAt(index - 1) === ' '))
+        {
+            html += `<u>${escapeForumText(rest.substr(index + 1, length - 1))}</u>`;
+            rest = rest.slice(index + length);
+            continue;
+        }
+
+        if (first === '@') html += '@';
+
+        html += rest.charAt(index + 1);
+        rest = rest.slice(index + 2);
+    }
+
+    return html + escapeForumText(rest);
+};
+
+export interface ForumTextBlock
+{
+    html: string;
+    isQuote: boolean;
+}
+
+/** MessageListView.initMessageText: the lines (split by "\r") in runs of plain and quoted lines, each run drawn as its own text block. */
+export const forumMessageBlocks = (text: string): ForumTextBlock[] =>
+{
+    const blocks: ForumTextBlock[] = [];
+    let html = '';
+    let isQuote = false;
+
+    for (const line of text.split('\r'))
+    {
+        const quote = QUOTE_LINE.exec(line);
+
+        if (!!quote !== isQuote)
+        {
+            blocks.push({ html, isQuote });
+            html = '';
+            isQuote = !!quote;
+        }
+        else if (html.length > 0) html += '<br>';
+
+        html += parseMessageChunk(quote ? line.slice(quote[0].length) : line);
+    }
+
+    blocks.push({ html, isQuote });
+
+    return blocks;
+};
+
+const USER_LINK = /<a href="event:friendbar\/user\/([^"]*)">(.*?)<\/a>/g;
+
+interface ForumDetailsProps {
+    html: string;
+    background: number;
+    x: number;
+    y: number;
+}
+
+/** The details line of a forum or thread row: a size 10 html window whose user names link to event:friendbar/user/<name>, which asks for that user's profile. */
+export const ForumDetails: FC<ForumDetailsProps> = ({ html, background, x, y }) =>
+{
+    const links: { name: string; before: string; text: string }[] = [];
+    let plain = '';
+    let last = 0;
+
+    for (const match of html.matchAll(USER_LINK))
+    {
+        plain += stripTags(html.slice(last, match.index));
+        links.push({ name: match[1], before: plain, text: match[2] });
+        plain += match[2];
+        last = match.index + match[0].length;
+    }
+
+    plain += stripTags(html.slice(last));
+
+    const widths = useTextWindowWidths(links.flatMap(({ before, text }) => [before, before + text].map((text) => ({ text, textStyle: 'u_regular' as const, overrides: { size: 10 } }))));
+
+    return (
+        <>
+            <GroupText background={background} overrides={{ size: 10 }} text={plain} x={x} y={y} />
+            {widths && links.map(({ name }, index) => (
+                <div
+                    key={index}
+                    className="volt-forum__user-link"
+                    role="link"
+                    style={{ left: x + widths[index * 2] - 2, top: y, width: widths[index * 2 + 1] - widths[index * 2] }}
+                    onClick={() => SendMessageComposer(new GetExtendedProfileByNameMessageComposer(name))}
+                />
+            ))}
+        </>
+    );
 };
 
 interface ForumFrameProps {

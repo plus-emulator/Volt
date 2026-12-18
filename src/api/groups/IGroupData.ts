@@ -7,7 +7,6 @@ export interface IGroupData {
     groupHomeroomId: number;
     groupState: number;
     groupCanMembersDecorate: boolean;
-    groupHasForum: boolean;
     groupMembersCount?: number;
     groupColors: number[];
     groupBadgeParts: GroupBadgePart[];
