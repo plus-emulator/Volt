@@ -22,7 +22,7 @@ export interface ToolbarTouchViewProps {
     dailyTaskCount: number;
     progressionCount: number;
     rewardTracks: RewardTrackData[];
-    forumsCount: number;
+    meMenuCount: number;
     friendRequestCount: number;
     messengerState: MessengerIconState;
     messengerNotifyFrame: number;
@@ -52,7 +52,7 @@ export const ToolbarTouchView: FC<ToolbarTouchViewProps> = (props) => {
         dailyTaskCount,
         progressionCount,
         rewardTracks,
-        forumsCount,
+        meMenuCount,
         friendRequestCount,
         messengerState,
         messengerNotifyFrame,
@@ -185,7 +185,7 @@ export const ToolbarTouchView: FC<ToolbarTouchViewProps> = (props) => {
                     <LayoutAvatarImageView airMeMenu={true} direction={3} figure={userFigure} />
                 </div>
                 <img src={memenuCircleImg} alt="" className="tb-memenu-circle" />
-                <ToolbarUnseenCountView count={forumsCount + (isInRoom ? progressionCount : 0) + pluginBadgeCount} />
+                <ToolbarUnseenCountView count={meMenuCount + (isInRoom ? progressionCount : 0) + pluginBadgeCount} />
             </div>
         </div>
     );

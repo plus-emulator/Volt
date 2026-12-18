@@ -6,6 +6,7 @@ import { Flex, LayoutItemCountView } from '../../common';
 import { GuideToolEvent } from '../../events';
 import { PluginMeMenuItemsView, PluginMenuGate } from '../../plugins/PluginSlots';
 import { useGroupForumUnreadStore } from '../../state/groupForumUnreadStore';
+import { useGroupsWindowStore } from '../../state/groupsWindowStore';
 
 type ToolbarMeViewProps = PropsWithChildren<{
     useGuideTool: boolean;
@@ -24,6 +25,7 @@ const ToolbarMeMenuView: FC<ToolbarMeViewProps> = (props) =>
     const elementRef = useRef<HTMLDivElement>(null);
     // MeMenuNewController.unseenForumsCount: the forums item carries the number of the user's forums with unread messages.
     const unreadForumsCount = useGroupForumUnreadStore((state) => state.unreadForumsCount);
+    const invitationCount = useGroupsWindowStore((state) => state.invitationCount);
 
     useEffect(() =>
     {
@@ -80,6 +82,11 @@ const ToolbarMeMenuView: FC<ToolbarMeViewProps> = (props) =>
             <div className="tbme-item" onClick={() => open(() => GetUserProfile(GetSessionDataManager().userId))}>
                 <span className="volt-icon icon-me-profile" />
                 <span>{localizeWithFallback('widget.memenu.profile', 'My profile')}</span>
+            </div>
+            <div className="tbme-item" onClick={() => open(() => CreateLinkEvent('groups/open'))}>
+                <span className="volt-icon icon-me-groups" />
+                <span>{localizeWithFallback('widget.memenu.groups', 'Groups')}</span>
+                {invitationCount > 0 && <LayoutItemCountView count={invitationCount} />}
             </div>
             <div className="tbme-item" onClick={() => open(() => CreateLinkEvent('navigator/search/myworld_view'))}>
                 <span className="volt-icon icon-me-rooms" />

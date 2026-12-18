@@ -9,6 +9,7 @@ import memenuCircleImg from '../../assets/images/toolbar/air/memenu-circle.png';
 import { LayoutAvatarImageView, LayoutItemCountView } from '../../common';
 import { useAchievements, useBuildHeight, useDailyTasks, useFriends, useHasPermission, useInventoryUnseenTracker, useMessenger, useVoltEvent, useOpenIssueCount, useRewardTracks, useSessionInfo, useWiredTools } from '../../hooks';
 import { useGroupForumUnreadStore } from '../../state/groupForumUnreadStore';
+import { useGroupsWindowStore } from '../../state/groupsWindowStore';
 import { usePerkAllowed } from '../../state/perkAllowancesStore';
 import { usePluginToolbarItems } from '../../plugins/PluginViews';
 import { PlaceView } from '../../shell/namedPlaces';
@@ -100,8 +101,10 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = props =>
     const { tracks: rewardTracks = [], unseenCount: unseenRewardTrackCount = 0 } = useRewardTracks();
     // HabboToolbar.setUnseenItemCount("HTIE_ICON_PROGRESSION", unseenProgMenuCount): achievements + daily tasks + reward track rewards.
     const unseenProgMenuCount = getTotalUnseen + unseenDailyTaskCount + unseenRewardTrackCount;
-    // HabboToolbar.onUnseenForumsCountUpdate -> setUnseenItemCount("HTIE_ICON_MEMENU", unseenMeMenuCount): the Me menu counts the forums with unread messages.
+    // BottomBarLeft HTIE_ICON_MEMENU: unread forums plus pending group invitations.
     const unreadForumsCount = useGroupForumUnreadStore((state) => state.unreadForumsCount);
+    const invitationCount = useGroupsWindowStore((state) => state.invitationCount);
+    const meMenuCount = unreadForumsCount + invitationCount;
     const { requests = [] } = useFriends();
     const { iconState = MessengerIconState.HIDDEN } = useMessenger();
     const { openMonitor, showToolbarButton } = useWiredTools();
@@ -346,7 +349,7 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = props =>
                             <LayoutAvatarImageView airMeMenu={true} direction={3} figure={userFigure} />
                         </motion.div>
                         <img src={memenuCircleImg} alt="" className="tb-memenu-circle" />
-                        <ToolbarUnseenCountView count={unreadForumsCount} />
+                        <ToolbarUnseenCountView count={meMenuCount} />
                     </motion.div>
                     {isInRoom && showToolbarButton && (
                         <motion.div variants={itemVariants} className="tb-slot tb-slot-tall">
@@ -450,7 +453,7 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = props =>
                     dailyTaskCount={unseenDailyTaskCount}
                     progressionCount={unseenProgMenuCount}
                     rewardTracks={rewardTracks}
-                    forumsCount={unreadForumsCount}
+                    meMenuCount={meMenuCount}
                     friendRequestCount={requests.length}
                     messengerState={iconState}
                     messengerNotifyFrame={messengerNotifyFrame}

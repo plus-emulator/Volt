@@ -124,6 +124,12 @@
     height: 30px;
 }
 
+.volt-icon.icon-me-groups {
+    background-image: url("@/assets/images/toolbar/icons/me-menu/groups.png");
+    width: 32px;
+    height: 31px;
+}
+
 .volt-icon.icon-me-forums {
     background-image: url("@/assets/images/toolbar/icons/me-menu/forums.png");
     width: 32px;
