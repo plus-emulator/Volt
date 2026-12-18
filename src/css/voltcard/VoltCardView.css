@@ -537,8 +537,10 @@
     touch-action: none;
 }
 
+/* Narrow screens centre their windows. A touch window that asks to float (the camera) stays where it is dragged. */
 @media (max-width: 640px) {
-    .draggable-window:not([data-native-position]) {
+    html:not([data-volt-touch='on']) .draggable-window:not([data-native-position]),
+    html[data-volt-touch='on'] .draggable-window:not([data-native-position], [data-volt-window-mode='float']) {
         left: 50% !important;
         top: 50% !important;
         transform: translate(-50%, -50%) !important;
