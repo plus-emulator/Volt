@@ -1,24 +1,6 @@
-import {
-    CreateLinkEvent,
-    GetSessionDataManager,
-    GroupConfirmMemberRemoveEvent,
-    GroupDeleteComposer,
-    GroupInformationParser,
-    GroupRemoveMemberComposer
-} from '@volt/renderer';
-import { FC, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import {
-    CatalogPageName,
-    GetConfigurationValue,
-    GetGroupManager,
-    GetGroupMembers,
-    GroupMembershipType,
-    GroupType,
-    LocalizeText,
-    SendMessageComposer,
-    TryJoinGroup,
-    TryVisitRoom
-} from '../../api';
+import { CreateLinkEvent, GroupInformationParser } from '@volt/renderer';
+import { FC, useEffect, useState } from 'react';
+import { CatalogPageName, GetGroupManager, GetGroupMembers, GroupMembershipType, GroupType, LocalizeText, TryJoinGroup, TryVisitRoom } from '../../api';
 import decorateIcon from '../../assets/images/user-profile/swf/group_decorate_icon.png';
 import adminIcon from '../../assets/images/user-profile/swf/group_icon_big_admin.png';
 import memberIcon from '../../assets/images/user-profile/swf/group_icon_big_member.png';
@@ -27,7 +9,7 @@ import exclusiveType from '../../assets/images/user-profile/swf/grouptype_icon_1
 import privateType from '../../assets/images/user-profile/swf/grouptype_icon_2.png';
 import regularType from '../../assets/images/user-profile/swf/grouptype_icon_5.png';
 import { LayoutBadgeImageView } from '../../common';
-import { useGroupMemberRemoval, useMessageEvent, useNotification } from '../../hooks';
+import { useGroupLeaveAndDelete } from '../../hooks';
 import { useGroupsWindowStore } from '../../state';
 
 interface ProfileGroupDetailsViewProps {
@@ -36,65 +18,11 @@ interface ProfileGroupDetailsViewProps {
 }
 
 export const ProfileGroupDetailsView: FC<ProfileGroupDetailsViewProps> = ({ groupInformation: group, onLeaveGroup }) => {
-    const { showConfirm } = useNotification();
-    const { request: requestMemberRemoval, claimReply, isCurrentSession } = useGroupMemberRemoval();
     const [joinSent, setJoinSent] = useState(false);
-    const shownGroupId = useRef(group.id);
-
-    // Read by the confirmation callbacks; refreshed before any of them can run.
-    useLayoutEffect(() => {
-        shownGroupId.current = group.id;
-    });
+    const { canDelete, leave, deleteGroup } = useGroupLeaveAndDelete(group, onLeaveGroup);
 
     // Every new group details enables the join button again.
     useEffect(() => setJoinSent(false), [group]);
-
-    useMessageEvent<GroupConfirmMemberRemoveEvent>(GroupConfirmMemberRemoveEvent, (event) => {
-        const parser = event.getParser();
-        const removal = claimReply(parser.userId);
-
-        if (!removal || removal.groupId !== shownGroupId.current) return;
-
-        let isSent = false;
-
-        showConfirm(
-            LocalizeText(
-                parser.furnitureCount > 0 ? 'group.leaveconfirm.desc' : 'group.leaveconfirm_nofurni.desc',
-                ['amount'],
-                [parser.furnitureCount.toString()]
-            ),
-            () => {
-                if (isSent || removal.groupId !== shownGroupId.current || !isCurrentSession(removal)) return;
-
-                isSent = true;
-                SendMessageComposer(new GroupRemoveMemberComposer(removal.groupId, removal.userId));
-                onLeaveGroup();
-            },
-            null,
-            LocalizeText('generic.ok'),
-            LocalizeText('generic.cancel'),
-            LocalizeText('group.leaveconfirm.title')
-        );
-    });
-
-    const deleteGroup = () => {
-        const groupId = group.id;
-        let isSent = false;
-
-        showConfirm(
-            LocalizeText('group.deleteconfirm.desc'),
-            () => {
-                if (isSent || groupId !== shownGroupId.current) return;
-
-                isSent = true;
-                SendMessageComposer(new GroupDeleteComposer(groupId));
-            },
-            null,
-            LocalizeText('generic.ok'),
-            LocalizeText('generic.cancel'),
-            LocalizeText('group.deleteconfirm.title')
-        );
-    };
 
     const joinGroup = () => {
         setJoinSent(true);
@@ -108,8 +36,6 @@ export const ProfileGroupDetailsView: FC<ProfileGroupDetailsViewProps> = ({ grou
     const canInvite = group.isGuild && (group.isOwner || group.isAdmin);
     const hasPending = group.pendingRequestsCount > 0;
     const canManage = group.isOwner && group.isGuild;
-    const canDelete =
-        group.isGuild && GetConfigurationValue<boolean>('group.deletion.enabled', true) && (group.isOwner || GetSessionDataManager().hasSecurity(5));
     const manageTop = hasPending ? 137 : 121;
     const roleIcon = !group.isGuild ? null : group.isOwner ? 'owner' : group.isAdmin ? 'admin' : status === GroupMembershipType.MEMBER ? 'member' : null;
 
@@ -198,11 +124,7 @@ export const ProfileGroupDetailsView: FC<ProfileGroupDetailsViewProps> = ({ grou
                 <span className="volt-profile-group-info__member-text">{LocalizeText('group.youaremember')}</span>
             )}
             {canLeave && (
-                <button
-                    type="button"
-                    className="volt-profile-group-info__button"
-                    onClick={() => requestMemberRemoval(group.id, GetSessionDataManager().userId)}
-                >
+                <button type="button" className="volt-profile-group-info__button" onClick={leave}>
                     {LocalizeText('group.leave')}
                 </button>
             )}

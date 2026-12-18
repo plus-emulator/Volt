@@ -1,16 +1,11 @@
 import {
     CreateLinkEvent,
     GetExtendedProfileByNameMessageComposer,
-    GetSessionDataManager,
-    GroupConfirmMemberRemoveEvent,
-    GroupDeleteComposer,
     GroupInformationParser,
-    GroupRemoveMemberComposer,
     HabboGroupJoinFailedMessageEvent
 } from '@volt/renderer';
-import { CSSProperties, FC, ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { CSSProperties, FC, ReactNode, useEffect, useState } from 'react';
 import {
-    GetConfigurationValue,
     GetGroupManager,
     GetGroupMembers,
     GroupMembershipType,
@@ -33,7 +28,7 @@ import { LayoutBadgeImageView } from '../../../common';
 import { AirSkinButton, useAirButton } from '../../../common/air/AirSkinButton';
 import { NativeFontStyle } from '../../../common/native-text/NativeFont';
 import { NativeText } from '../../../common/native-text/NativeText';
-import { useGroupMemberRemoval, useMessageEvent, useNotification } from '../../../hooks';
+import { useGroupLeaveAndDelete, useMessageEvent } from '../../../hooks';
 import { useGroupsWindowStore } from '../../../state';
 
 const HEADER_SURFACE = 0x235061;
@@ -127,68 +122,12 @@ interface GroupInformationViewProps {
 }
 
 export const GroupInformationView: FC<GroupInformationViewProps> = ({ groupInformation, onLeft }) => {
-    const { showConfirm = null } = useNotification();
     const [isJoinPending, setIsJoinPending] = useState(false);
-    const shownGroupIdRef = useRef<number>(groupInformation.id);
-    const confirmOpenRef = useRef<boolean>(false);
-    const onLeftRef = useRef(onLeft);
-    const { request: requestMemberRemoval, claimReply, isCurrentSession } = useGroupMemberRemoval();
-
-    // The confirmation callbacks read these, so they always see the group on screen.
-    useLayoutEffect(() => {
-        shownGroupIdRef.current = groupInformation.id;
-        onLeftRef.current = onLeft;
-    });
-
-    // A confirmation belongs to the group it was asked for: showing another group (or closing the window) retires it.
-    useEffect(() => {
-        confirmOpenRef.current = false;
-    }, [groupInformation.id]);
-
-    useEffect(
-        () => () => {
-            shownGroupIdRef.current = 0;
-        },
-        []
-    );
+    const { canDelete, leave, deleteGroup } = useGroupLeaveAndDelete(groupInformation, onLeft);
 
     useEffect(() => setIsJoinPending(false), [groupInformation]);
 
     useMessageEvent<HabboGroupJoinFailedMessageEvent>(HabboGroupJoinFailedMessageEvent, () => setIsJoinPending(false));
-
-    // The reply names no group (see useGroupMemberRemoval): it is shown only when this window owns the request for the group still on screen.
-    useMessageEvent<GroupConfirmMemberRemoveEvent>(GroupConfirmMemberRemoveEvent, (event) => {
-        const parser = event.getParser();
-        const removal = claimReply(parser.userId);
-
-        if (!removal || removal.groupId !== shownGroupIdRef.current) return;
-
-        let isSent = false;
-
-        confirmOpenRef.current = true;
-        showConfirm(
-            LocalizeText(
-                parser.furnitureCount > 0 ? 'group.leaveconfirm.desc' : 'group.leaveconfirm_nofurni.desc',
-                ['amount'],
-                [parser.furnitureCount.toString()]
-            ),
-            () => {
-                confirmOpenRef.current = false;
-
-                if (isSent || removal.groupId !== shownGroupIdRef.current || !isCurrentSession(removal)) return;
-
-                isSent = true;
-                SendMessageComposer(new GroupRemoveMemberComposer(removal.groupId, removal.userId));
-                onLeftRef.current();
-            },
-            () => {
-                confirmOpenRef.current = false;
-            },
-            LocalizeText('generic.ok'),
-            LocalizeText('generic.cancel'),
-            LocalizeText('group.leaveconfirm.title')
-        );
-    });
 
     const group = groupInformation;
     const isNotMember = group.membershipType === GroupMembershipType.NOT_MEMBER;
@@ -197,37 +136,10 @@ export const GroupInformationView: FC<GroupInformationViewProps> = ({ groupInfor
     const canRequest = isNotMember && group.type === GroupType.EXCLUSIVE;
     const isClosed = isNotMember && group.type === GroupType.PRIVATE;
     const canLeave = group.isGuild && !group.isOwner && isMember;
-    const canDelete =
-        group.isGuild && GetConfigurationValue<boolean>('group.deletion.enabled', true) && (group.isOwner || GetSessionDataManager().hasSecurity(5));
 
     const join = () => {
         setIsJoinPending(true);
         TryJoinGroup(group.id);
-    };
-
-    const leave = () => {
-        if (confirmOpenRef.current) return;
-
-        requestMemberRemoval(group.id, GetSessionDataManager().userId);
-    };
-
-    const deleteGroup = () => {
-        const groupId = group.id;
-        let isSent = false;
-
-        showConfirm(
-            LocalizeText('group.deleteconfirm.desc'),
-            () => {
-                if (isSent || groupId !== shownGroupIdRef.current) return;
-
-                isSent = true;
-                SendMessageComposer(new GroupDeleteComposer(groupId));
-            },
-            null,
-            null,
-            null,
-            LocalizeText('group.deleteconfirm.title')
-        );
     };
 
     let role = 'groups.detail.not_member';
