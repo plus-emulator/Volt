@@ -1,151 +1,198 @@
-.volt-group-invitation {
-    width: 448px;
-    min-width: 448px;
-    max-width: 448px;
+/* group_invitation: 450x233 frame 3 (colour 0x377f99); the contents list at (14,12) grows with the description and error. */
+.volt-group-invitation.volt-card-shell.volt-card-frame-3,
+.volt-group-invitation-settings.volt-card-shell.volt-card-frame-3,
+.volt-group-invite-friends.volt-card-shell.volt-card-frame-3 {
+    box-sizing: border-box;
+    padding: 0 !important;
+    color: #000;
+    font-family: Ubuntu, sans-serif;
+    font-size: 13px;
+    line-height: 1;
+    image-rendering: pixelated;
 }
 
-.volt-group-invitation__content {
+.volt-group-invitation.volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-close-button,
+.volt-group-invitation-settings.volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-close-button,
+.volt-group-invite-friends.volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-close-button {
+    right: 3px !important;
+}
+
+.volt-group-invitation.volt-card-shell.volt-card-frame-3 {
+    --volt-card-frame-3: url('../../assets/images/habbo-skin/slices/frame-ubuntu-3-377f99.png');
+
+    width: 450px !important;
+    min-width: 450px !important;
+    max-width: 450px !important;
+    height: auto !important;
+    min-height: 233px !important;
+    padding: 48px 11px 12px 17px !important;
+}
+
+.volt-group-invitation__contents {
+    position: relative;
     display: flex;
     flex-direction: column;
-    padding: 15px 14px 14px;
-    background: #e9e9e1;
-    font-family: HabboAirUbuntu, Ubuntu, sans-serif;
+    gap: 10px;
+    width: 422px;
 }
 
-.volt-group-invitation__panel {
-    display: flex;
-    align-items: center;
-    gap: 19px;
-    height: 90px;
-    padding: 0 12px;
-    border-radius: 6px;
-    background: #d4e2e7;
+.volt-group-invitation__header {
+    position: relative;
+    box-sizing: border-box;
+    min-height: 90px;
+    padding: 13px 14px 11px 88px;
+    border-radius: 4px;
+    background: #d5e3e8;
 }
 
 .volt-group-invitation__badge {
+    position: absolute;
+    top: 16px;
+    left: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
     width: 60px;
-    min-width: 60px;
     height: 60px;
-    border-radius: 6px;
-    background: #f6f8f9;
+    border-radius: 4px;
+    background: #f7f9fa;
 }
 
-.volt-group-invitation__copy {
+.volt-group-invitation__heading {
     display: flex;
-    min-width: 0;
     flex-direction: column;
-    gap: 6px;
-}
-
-.volt-group-invitation__question {
-    color: #476b79;
-    font-size: 13px;
-    line-height: 16px;
-}
-
-.volt-group-invitation__name {
-    overflow: hidden;
-    color: #2f5566;
-    font-family: UbuntuBold, Ubuntu, sans-serif;
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 18px;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    gap: 4px;
+    width: 320px;
 }
 
 .volt-group-invitation__buttons {
     display: flex;
     gap: 8px;
-    margin-top: 10px;
+    height: 30px;
 }
 
-.volt-group-invitation__button {
-    width: 100px;
-    height: 28px;
-    padding: 0 4px;
-    border: 2px solid #000;
-    border-radius: 4px;
-    background: linear-gradient(to bottom, #f3f3f3 0 50%, #d9d9d9 50% 100%);
-    color: #000;
-    font-family: inherit;
-    font-size: 12px;
-    line-height: 22px;
-    white-space: nowrap;
-    cursor: pointer;
-}
-
-.volt-group-invitation__button:hover {
-    background: linear-gradient(to bottom, #ffffff 0 50%, #e6e6e6 50% 100%);
-}
-
-.volt-group-invitation__button:active {
-    background: #d9d9d9;
-}
-
-.volt-group-invitation__button--accept {
-    background: linear-gradient(to bottom, #00a100 0 50%, #009000 50% 100%);
-    color: #fff;
-    font-family: UbuntuBold, Ubuntu, sans-serif;
-    font-weight: 700;
-}
-
-.volt-group-invitation__button--accept:hover {
-    background: linear-gradient(to bottom, #12b312 0 50%, #00a000 50% 100%);
-}
-
-.volt-group-invitation__button--accept:active {
-    background: #008000;
-}
-
-.volt-group-invitation__button--later {
+.volt-group-invitation__later {
     margin-left: auto;
 }
 
-.volt-group-invitation__divider {
-    height: 1px;
-    margin-top: 12px;
-    background: #c6c6be;
+.volt-group-invitation__preferences {
+    position: relative;
+    height: 33px;
+    border-top: 1px solid #c6c6be;
+    box-sizing: border-box;
 }
 
-.volt-group-invitation__footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-top: 11px;
+.volt-group-invitation__checkbox {
+    position: absolute;
+    top: 13px;
+    left: 0;
 }
 
-.volt-group-invitation__dont-show {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: #64645d;
-    font-size: 12px;
-    white-space: nowrap;
+.volt-group-invitation__suppress {
+    position: absolute;
+    top: 12px;
+    left: 21px;
+    width: 256px;
+    height: 20px;
     cursor: pointer;
 }
 
-.volt-group-invitation__dont-show input {
-    appearance: none;
-    width: 15px;
-    height: 15px;
-    margin: 0;
-    border: 1px solid #000;
-    border-radius: 2px;
-    background: #fff;
-    cursor: pointer;
+.volt-group-invitation__suppress > .volt-group-native__text {
+    margin-top: 2px;
 }
 
-.volt-group-invitation__dont-show input:checked {
-    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath d='M2 6.5l3 3 6-6.5' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") center / 11px 11px no-repeat;
-}
-
-.volt-group-invitation__footer .volt-group-invitation__scope {
-    flex: none;
+.volt-group-invitation .habbo-dropmenu.volt-group-invitation__scope {
+    position: absolute;
+    top: 10px;
+    left: 288px;
     width: 134px;
-    min-width: 134px;
+    height: 20px;
+}
+
+/* group_invitation_settings: 370x155 frame 3. */
+.volt-group-invitation-settings.volt-card-shell.volt-card-frame-3 {
+    width: 370px !important;
+    min-width: 370px !important;
+    max-width: 370px !important;
+    height: 155px !important;
+    min-height: 155px !important;
+    max-height: 155px !important;
+}
+
+/* group_invite_friends: 370x437 frame 3, list box at (12,77) and 322x54 rows. */
+.volt-group-invite-friends.volt-card-shell.volt-card-frame-3 {
+    width: 370px !important;
+    min-width: 370px !important;
+    max-width: 370px !important;
+    height: 437px !important;
+    min-height: 437px !important;
+    max-height: 437px !important;
+}
+
+.volt-group-invite-friends__list {
+    position: absolute;
+    top: 113px;
+    left: 15px;
+    width: 342px;
+    height: 274px;
+}
+
+.volt-group-invite-friends__rows {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 332px;
+    height: 264px;
+    overflow-y: auto;
+}
+
+.volt-group-invite-friends__row {
+    position: relative;
+    flex: none;
+    height: 54px;
+}
+
+.volt-group-invite-friends__face {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+}
+
+.volt-group-invite-friends__face img {
+    display: block;
+}
+
+/* The button keeps its 8px right margin when the row stretches over the hidden scrollbar. */
+.volt-group-invite-friends__invite {
+    position: absolute !important;
+    top: 14px;
+    right: 8px;
+}
+
+.volt-group-invite-friends__pager {
+    position: absolute !important;
+}
+
+/* GroupSearchBox: style 105 border, icon at (8,7), input at (31,5). */
+.volt-group-search {
+    position: absolute;
+    box-sizing: border-box;
+    height: 29px;
+    margin: 0;
+    border: 0 solid;
+    border-image: url('../../assets/images/catalog/air/skin/illumina-input-184x24.png') 8 5 5 fill / 8px 5px 5px;
+    image-rendering: pixelated;
+}
+
+.volt-group-search > img {
+    position: absolute;
+    top: 7px;
+    left: 8px;
+    pointer-events: none;
 }

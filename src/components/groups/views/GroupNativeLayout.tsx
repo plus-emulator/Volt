@@ -1,4 +1,5 @@
 import { CSSProperties, FC, ReactNode, useLayoutEffect, useRef, useState } from 'react';
+import searchIcon from '../../../assets/images/groups/group_groups_search_icon.png';
 import guildColorBottom from '../../../assets/images/groups/native/group_guild_color_btm.png';
 import { NativeText } from '../../../common/native-text/NativeText';
 import { NativeFontStyle } from '../../../common/native-text/NativeFont';
@@ -243,4 +244,31 @@ export const GroupWindowTitle: FC<{ title: string; width: number }> = ({ title, 
         x={0}
         y={TITLE_Y}
     />
+);
+
+interface GroupSearchBoxProps {
+    placeholder: string;
+    value: string;
+    maxLength: number;
+    width: number;
+    className?: string;
+    style?: CSSProperties;
+    onChange: (value: string) => void;
+    onSubmit?: () => void;
+}
+
+/** The style 105 search field of the group windows: icon at (8,7), the input at (31,5) and its placeholder while it is empty. */
+export const GroupSearchBox: FC<GroupSearchBoxProps> = ({ placeholder, value, maxLength, width, className = '', style, onChange, onSubmit }) => (
+    <form
+        className={`volt-group-search ${className}`}
+        style={{ ...style, width }}
+        onSubmit={(event) => {
+            event.preventDefault();
+            onSubmit?.();
+        }}
+    >
+        <img alt="" draggable={false} src={searchIcon} />
+        {!value && <GroupText background={0xffffff} overrides={{ color: 0x77776f }} text={placeholder} x={31} y={5} />}
+        <GroupInput label={placeholder} maxLength={maxLength} plain value={value} width={width - 40} height={20} x={31} y={5} onChange={onChange} />
+    </form>
 );

@@ -1,0 +1,356 @@
+/* groups_overview: frame style 3, 706x636, client 33px below the top. Fill colours are the layout colours as the colorized skin draws them. */
+.volt-groups-overview.volt-card-shell.volt-card-frame-3 {
+    box-sizing: border-box;
+    width: 706px !important;
+    min-width: 706px !important;
+    max-width: 706px !important;
+    height: 636px !important;
+    min-height: 636px !important;
+    max-height: 636px !important;
+    padding: 0 !important;
+    line-height: 1;
+    image-rendering: pixelated;
+}
+
+.volt-groups-overview.volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-close-button {
+    right: 3px !important;
+}
+
+.volt-groups-overview > .volt-group-native__text,
+.volt-groups-overview__header,
+.volt-groups-overview__navigation,
+.volt-groups-overview__search,
+.volt-groups-overview__reject-all,
+.volt-groups-overview__list,
+.volt-groups-overview__page {
+    position: absolute !important;
+    z-index: 1;
+}
+
+.volt-groups-overview__header {
+    left: 1px;
+    top: 33px;
+    width: 704px;
+    height: 85px;
+    background: #486f81;
+}
+
+.volt-groups-overview__header-inner {
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    width: 700px;
+    height: 81px;
+    overflow: hidden;
+    background: #235061;
+}
+
+.volt-groups-overview__pattern {
+    position: absolute;
+    left: 0;
+    top: 0;
+    max-width: none;
+    opacity: 0.4;
+}
+
+.volt-groups-overview__settings {
+    position: absolute;
+    left: 677px;
+    top: 4px;
+    width: 18px;
+    height: 19px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.volt-groups-overview__settings img {
+    position: absolute;
+    left: 0;
+    top: 0;
+    max-width: none;
+}
+
+.volt-groups-overview__navigation {
+    left: 13px;
+    top: 130px;
+    width: 170px;
+    height: 495px;
+    --air-border-color: #e2e3dc;
+}
+
+.volt-groups-overview__navigation > .volt-group-native__text {
+    position: absolute;
+}
+
+.volt-groups-overview__navigation-line {
+    position: absolute !important;
+    left: 10px;
+    top: 129px;
+    width: 150px;
+    height: 1px;
+    background: #c3c5ba;
+}
+
+/* Navigation rows: 154x39 regions; the selection border is 0xfff6f6f0, 0xffdce9ed under the pointer and 0xff377f99 for the shown list. */
+.volt-groups-overview__nav {
+    position: absolute !important;
+    left: 8px;
+    width: 154px;
+    height: 39px;
+    cursor: pointer;
+}
+
+.volt-groups-overview__nav-selection {
+    position: absolute;
+    inset: 0;
+    --air-border-color: #f5f5ef;
+}
+
+.volt-groups-overview__nav:hover .volt-groups-overview__nav-selection {
+    --air-border-color: #dbe8ec;
+}
+
+.volt-groups-overview__nav.is-selected .volt-groups-overview__nav-selection {
+    --air-border-color: #367e98;
+}
+
+.volt-groups-overview__nav-icon {
+    position: absolute;
+    z-index: 1;
+    max-width: none;
+    pointer-events: none;
+}
+
+.volt-groups-overview__nav > .volt-group-native__text {
+    z-index: 1;
+}
+
+/* invitation_count_badge: border style 109 0xffc44a32 at 126,10, 21x20, around the auto-sized count at 4,1. */
+.volt-groups-overview__count {
+    position: absolute;
+    left: 126px;
+    top: 10px;
+    z-index: 1;
+    box-sizing: border-box;
+    min-width: 21px;
+    height: 20px;
+    padding-right: 6px;
+    --air-border-color: #c34931;
+}
+
+.volt-groups-overview__count > .volt-group-native__text {
+    position: relative;
+    display: block;
+    left: 4px;
+    top: 1px;
+    z-index: 1;
+}
+
+.volt-groups-overview__search {
+    left: 195px;
+    top: 130px;
+}
+
+.volt-groups-overview__reject-all {
+    left: 595px;
+    top: 130px;
+    width: 98px;
+}
+
+.volt-groups-overview__list {
+    left: 195px;
+    top: 168px;
+    width: 498px;
+    height: 419px;
+    --air-border-color: #d5d6cd;
+}
+
+/* scrollable_itemlist_vertical style 100 at 7,7 (484x405, spacing 7) with the 9px illumina scrollbar without arrows. */
+.volt-groups-overview .volt-groups-overview__rows {
+    position: absolute;
+    left: 7px;
+    top: 7px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 484px;
+    height: 405px;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.volt-groups-overview__rows.is-disabled {
+    pointer-events: none;
+}
+
+.has-classic-scrollbar .volt-groups-overview__rows::-webkit-scrollbar {
+    width: 9px !important;
+    height: 9px !important;
+    background: transparent !important;
+}
+
+.has-classic-scrollbar .volt-groups-overview__rows::-webkit-scrollbar-button,
+.has-classic-scrollbar .volt-groups-overview__rows::-webkit-scrollbar-button:single-button:vertical:decrement,
+.has-classic-scrollbar .volt-groups-overview__rows::-webkit-scrollbar-button:single-button:vertical:increment {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+.has-classic-scrollbar .volt-groups-overview__rows::-webkit-scrollbar-track:vertical {
+    border: solid transparent !important;
+    border-width: 2px 0 !important;
+    border-image: url('../../assets/images/reward-track/air/scrollbar-track.png') 2 0 fill / 2px 0 stretch !important;
+    background: transparent !important;
+    image-rendering: pixelated !important;
+}
+
+.has-classic-scrollbar .volt-groups-overview__rows::-webkit-scrollbar-thumb:vertical,
+.has-classic-scrollbar .volt-groups-overview__rows::-webkit-scrollbar-thumb:vertical:hover,
+.has-classic-scrollbar .volt-groups-overview__rows::-webkit-scrollbar-thumb:vertical:active {
+    min-height: 9px !important;
+    border: solid transparent !important;
+    border-width: 4px 0 !important;
+    border-image: url('../../assets/images/reward-track/air/scrollbar-lift.png') 4 0 fill / 4px 0 stretch !important;
+    background: transparent !important;
+    image-rendering: pixelated !important;
+}
+
+.volt-groups-overview__status {
+    z-index: 2 !important;
+}
+
+.volt-groups-overview__page.is-previous {
+    left: 195px;
+    top: 596px;
+    width: 91px;
+}
+
+.volt-groups-overview__page.is-next {
+    left: 602px;
+    top: 596px;
+    width: 91px;
+}
+
+/*
+ * group_row: border style 109, 474 wide while the scrollbar shows and 484 without it. The scrollbar takes 9 of the
+ * 484px, so the width below gives 474 when the list is 475 wide and 484 when it is 484 wide.
+ */
+.volt-groups-overview-row {
+    position: relative;
+    flex: none;
+    width: calc(100% - (484px - 100%) / 9);
+}
+
+.volt-groups-overview-row > * {
+    position: relative;
+}
+
+.volt-groups-overview-row__top {
+    height: 64px;
+}
+
+.volt-groups-overview-row__open {
+    position: absolute;
+    left: 8px;
+    top: 6px;
+    right: 8px;
+    height: 52px;
+    cursor: pointer;
+}
+
+.volt-groups-overview-row__badge {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    background: url('../../assets/images/groups/group_badge_box_sunk.png') no-repeat;
+}
+
+/* group_heading: an itemlist with spacing 1, the auto-sized name over the member count. */
+.volt-groups-overview-row__heading {
+    position: absolute;
+    left: 61px;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    width: 267px;
+    line-height: 0;
+}
+
+.volt-groups-overview-row__role {
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    width: 112px;
+    height: 20px;
+}
+
+.volt-groups-overview-row__role > .volt-group-native__text {
+    position: absolute;
+}
+
+/* group_description at 14,64: an auto-sized field (4px high when empty) that pushes the bottom row down. */
+.volt-groups-overview-row__description {
+    min-height: 4px;
+    margin-left: 14px;
+    line-height: 0;
+}
+
+.volt-groups-overview-row__bottom {
+    height: 42px;
+}
+
+.volt-groups-overview-row__line {
+    position: absolute;
+    left: 9px;
+    right: 9px;
+    top: 8px;
+    height: 1px;
+    background: #dedfd7;
+}
+
+.volt-groups-overview-row__home {
+    position: absolute;
+    left: 10px;
+    top: 13px;
+    width: 156px;
+    height: 22px;
+    cursor: pointer;
+}
+
+.volt-groups-overview-row__metadata {
+    position: absolute;
+    left: 174px;
+    top: 12px;
+    width: 160px;
+    height: 25px;
+    overflow: hidden;
+}
+
+.volt-groups-overview-row__metadata.is-invitation {
+    left: 140px;
+    width: 198px;
+}
+
+.volt-groups-overview-row__actions {
+    position: absolute;
+    left: 10px;
+    top: 12px;
+    display: flex;
+    gap: 6px;
+}
+
+.volt-groups-overview-row__details {
+    position: absolute !important;
+    right: 10px;
+    top: 12px;
+}

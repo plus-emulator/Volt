@@ -22,10 +22,9 @@ import {
     leaderboardRankThird
 } from '../../assets/images/leaderboard_badge';
 import { useThemeLookActive } from '../../plugins/useThemeLookActive';
-import { DraggableWindow, DraggableWindowPosition, VoltCardHeaderView, VoltCardView } from '../../common';
+import { DraggableWindow, DraggableWindowPosition, LayoutHabboFaceView, VoltCardHeaderView, VoltCardView } from '../../common';
 import { NativeText } from '../../common/native-text/NativeText';
 import { useBadgeLeaderboardWindowStore } from '../../state';
-import { BadgeLeaderboardFace } from './BadgeLeaderboardFace';
 import {
     getAssetsFor,
     getBoard,
@@ -221,7 +220,7 @@ const EntryRow: FC<EntryRowProps> = ({ entry, emblem, isOwn, isEven, onProfile }
                 onPointerDown={(event) => event.stopPropagation()}
             >
                 <span className="volt-badge-leaderboard__face-holder">
-                    <BadgeLeaderboardFace figure={entry.figure} />
+                    <LayoutHabboFaceView className="volt-badge-leaderboard__face" figure={entry.figure} />
                 </span>
             </button>
             <LeaderboardText value={entry.username} x={isOwn ? 97 : 98} y={isOwn ? 13 : 12} />
@@ -347,7 +346,7 @@ export const BadgeLeaderboardView: FC<{}> = () =>
         const row = (entry: BadgeLeaderboardEntry, own = false) => (
             <button key={entry.userId} type="button" className="badge-ranking-row" aria-current={own || undefined} onClick={() => openProfile(entry.userId)}>
                 <strong>{rankText(entry.rank)}</strong>
-                <span className="badge-ranking-face"><BadgeLeaderboardFace figure={entry.figure} /></span>
+                <span className="badge-ranking-face"><LayoutHabboFaceView className="volt-badge-leaderboard__face" figure={entry.figure} /></span>
                 <span>{entry.username}</span>
                 <strong>{entry.score}</strong>
                 <img alt="" src={assets.emblem} />

@@ -8,6 +8,7 @@ export * from './LayoutFurniIconImageView';
 export * from './LayoutFurniImageView';
 export * from './LayoutGiftTagView';
 export * from './LayoutGridItem';
+export * from './LayoutHabboFaceView';
 export * from './LayoutHabbiconImageView';
 export * from './LayoutImage';
 export * from './LayoutItemCountView';

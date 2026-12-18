@@ -1,9 +1,9 @@
 import { AvatarScaleType, AvatarSetType, GetAvatarRenderManager } from '@volt/renderer';
 import { FC, useEffect, useRef, useState } from 'react';
-import { dataUrlToBlob } from '../../common/layout/avatarImageCrop';
+import { dataUrlToBlob } from './avatarImageCrop';
 
 // HabboFaceFocuser.focusUserFace(image, "head", 2, 1): a fixed 50x50 window of the 90x130 head canvas at (21, 28) for direction 2, copied with
-// copyPixels (no alpha-bounds centring), then placed by the view at (0, 10) of its 50x70 holder.
+// copyPixels (no alpha-bounds centring).
 const FACE_DIRECTION = 2;
 const FACE_X = 21;
 const FACE_Y = 28;
@@ -43,8 +43,8 @@ const cropFace = (imageUrl: string): Promise<string> =>
         image.src = imageUrl;
     });
 
-/** The head of an entry as the v75 leaderboard draws it: one fixed crop of the head image, never re-centred per figure. */
-export const BadgeLeaderboardFace: FC<{ figure: string }> = ({ figure }) =>
+/** The 50x50 face AIR draws with HabboFaceFocuser: one fixed crop of the head image, never re-centred per figure. */
+export const LayoutHabboFaceView: FC<{ figure: string; className?: string }> = ({ figure, className }) =>
 {
     const [shown, setShown] = useState<{ figure: string; url: string }>(null);
     const requestRef = useRef(0);
@@ -137,5 +137,5 @@ export const BadgeLeaderboardFace: FC<{ figure: string }> = ({ figure }) =>
         []
     );
 
-    return <div className="volt-badge-leaderboard__face">{shown?.figure === figure && <img alt="" draggable={false} src={shown.url} />}</div>;
+    return <div className={className}>{shown?.figure === figure && <img alt="" draggable={false} src={shown.url} />}</div>;
 };

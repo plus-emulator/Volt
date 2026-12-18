@@ -52,6 +52,7 @@ import './css/groups/GroupView.css';
 import './css/groups/GroupManagement.css';
 import './css/groups/GroupInvitation.css';
 import './css/groups/GroupForum.css';
+import './css/groups/GroupsOverview.css';
 
 import './css/game-center/GameCenterView.css';
 

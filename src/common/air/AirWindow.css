@@ -196,3 +196,40 @@
     outline: 1px solid #777;
     outline-offset: 1px;
 }
+
+/* Border style 109 (illumina_light_border_filled): the shape is filled with the window colour, the etched outline is drawn over it. */
+/* Each border keeps its own fill: a list's colour must not reach the rows inside it. */
+@property --air-border-color {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: #fff;
+}
+
+/* The element places itself; its fill and outline paint behind its children. */
+.air-border-filled {
+    box-sizing: border-box;
+    isolation: isolate;
+}
+
+.air-border-filled::before,
+.air-border-filled::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.air-border-filled::before {
+    --air-border-color: inherit;
+
+    background: var(--air-border-color);
+    -webkit-mask-box-image: url('../../assets/images/habbo-skin/slices/illumina-border-filled-mask.png') 3 fill / 3px stretch;
+    mask-border: url('../../assets/images/habbo-skin/slices/illumina-border-filled-mask.png') 3 fill / 3px stretch;
+}
+
+.air-border-filled::after {
+    border: 3px solid transparent;
+    border-image: url('../../assets/images/habbo-skin/slices/illumina-border-filled-outline.png') 3 / 3px stretch;
+    image-rendering: pixelated;
+}
