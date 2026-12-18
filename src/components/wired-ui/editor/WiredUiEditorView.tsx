@@ -1,5 +1,5 @@
 import { WiredUIWindow, WiredUIWindowType } from '@volt/renderer';
-import { FC, ReactNode, useEffect, useRef, useState } from 'react';
+import { FC, ReactNode, useRef, useState } from 'react';
 import { isWiredUiDialog, LocalizeText, WiredUiCutsceneWindow, WiredUiKeyboardWindow } from '../../../api';
 import { VoltCardHeaderView, VoltCardView } from '../../../common';
 import { NativeText } from '../../../common/native-text/NativeText';
@@ -46,7 +46,7 @@ const editableWindow = (stored: WiredUIWindow): WiredUIWindow => {
 
 /** WiredUIConfigurationView: "Window Editor" with the live preview, the collapsed "Window Group" and Ready / Cancel. */
 export const WiredUiEditorView: FC<{ window: WiredUIWindow }> = ({ window: stored }) => {
-    const [window, setWindow] = useState<WiredUIWindow>(() => editableWindow(stored));
+    const [window, setShownWindow] = useState<WiredUIWindow>(() => editableWindow(stored));
     const latest = useRef(window);
     const isKeyboard = window.type === WiredUIWindowType.KEYBOARD;
     const isCutscene = window.type === WiredUIWindowType.CUTSCENE;
@@ -55,14 +55,15 @@ export const WiredUiEditorView: FC<{ window: WiredUIWindow }> = ({ window: store
     const width = fitsScreen ? Math.min(EDITOR_WIDTH[window.type], globalThis.innerWidth - 24) : 400;
     const innerWidth = width - 16;
 
-    useEffect(() => {
-        latest.current = window;
-    }, [window]);
+    const setWindow = (next: WiredUIWindow) => {
+        latest.current = next;
+        setShownWindow(next);
+    };
 
     // Blur first: an open in-place edit commits on blur, like AIR's finishEditing before readContents.
     const save = () => {
         (document.activeElement as HTMLElement | null)?.blur();
-        globalThis.setTimeout(() => saveWiredUiEditor(latest.current), 50);
+        saveWiredUiEditor(latest.current);
     };
 
     return (
