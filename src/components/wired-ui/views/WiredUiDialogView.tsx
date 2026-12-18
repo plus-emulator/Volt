@@ -3,7 +3,7 @@ import { CSSProperties, FC, KeyboardEvent, ReactNode, useEffect, useRef, useStat
 import confirmationIcon from '../../../assets/images/wired-ui/dialog-icon-confirmation.png';
 import informationIcon from '../../../assets/images/wired-ui/dialog-icon-information.png';
 import warningIcon from '../../../assets/images/wired-ui/dialog-icon-warning.png';
-import { hasChatMarkup, LocalizeText, RoomChatFormatter, WIRED_UI_FRAME_COLOR, WiredUiDialogWindow, wiredUiInputPrefix, wiredUiText } from '../../../api';
+import { hasChatMarkup, LocalizeText, RoomChatFormatter, wiredUiFrameColor, WiredUiDialogWindow, wiredUiInputPrefix, wiredUiText } from '../../../api';
 import { useTintedShinyButton } from '../../../common';
 import { NativeText } from '../../../common/native-text/NativeText';
 import { WiredUiFrame } from './WiredUiFrame';
@@ -16,11 +16,8 @@ const SINGLE_BUTTON_MIN_WIDTH = 160;
 const DOUBLE_BUTTON_WIDTH = Math.floor((CONTENT_WIDTH - 32 - 10) / 2);
 const ADD_BUTTON_WIDTH = 26;
 
-const ICONS: Readonly<Record<number, string>> = {
-    [WiredUIWindowType.NOTIFICATION]: informationIcon,
-    [WiredUIWindowType.WARNING]: warningIcon,
-    [WiredUIWindowType.CONFIRMATION]: confirmationIcon
-};
+/** Indexed by the dialog window type: notification, warning, confirmation. */
+const ICONS = [ informationIcon, warningIcon, confirmationIcon ];
 
 export type WiredUiDialogField = 'title' | 'body' | 'primary' | 'secondary';
 
@@ -123,7 +120,7 @@ const FieldInput: FC<{ value: string; multiline: boolean; maxLength: number; cla
 export const WiredUiDialogView: FC<WiredUiDialogViewProps> = ({ window, onInput, editing, style }) => {
     const [editingField, setEditingField] = useState<WiredUiDialogField | null>(null);
     const tooltip = useWiredUiTooltip();
-    const color = WIRED_UI_FRAME_COLOR[window.type];
+    const color = wiredUiFrameColor(window.type);
     const hasSecondary = window.type === WiredUIWindowType.CONFIRMATION || (window.type === WiredUIWindowType.WARNING && window.secondary !== null);
     const isColored = window.type !== WiredUIWindowType.NOTIFICATION;
     const isWhiteText = window.type === WiredUIWindowType.CONFIRMATION;

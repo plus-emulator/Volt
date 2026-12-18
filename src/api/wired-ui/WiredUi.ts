@@ -7,25 +7,30 @@ export type WiredUiCutsceneWindow = Extract<WiredUIWindow, { type: 5 }>;
 
 export const isWiredUiDialog = (window: WiredUIWindow): window is WiredUiDialogWindow => window.type <= WiredUIWindowType.CONFIRMATION;
 
-export const WIRED_UI_INPUT_PREFIX: Readonly<Record<number, string>> = {
-    [WiredUIWindowType.NOTIFICATION]: 'notification',
-    [WiredUIWindowType.WARNING]: 'warning',
-    [WiredUIWindowType.CONFIRMATION]: 'confirmation',
-    [WiredUIWindowType.KEYBOARD]: 'keyboard'
+export const wiredUiInputPrefix = (window: WiredUIWindow): string =>
+{
+    switch (window.type)
+    {
+        case WiredUIWindowType.NOTIFICATION: return 'notification';
+        case WiredUIWindowType.WARNING: return 'warning';
+        case WiredUIWindowType.CONFIRMATION: return 'confirmation';
+        case WiredUIWindowType.KEYBOARD: return 'keyboard';
+        case WiredUIWindowType.CUTSCENE: return `cutscene.${ window.windowId }`;
+    }
 };
-
-export const wiredUiInputPrefix = (window: WiredUIWindow) =>
-    window.type === WiredUIWindowType.CUTSCENE ? `cutscene.${ window.windowId }` : WIRED_UI_INPUT_PREFIX[window.type];
 
 /** A cutscene option answers to its id, or to its 1-based position when the id is empty. */
 export const wiredUiCutsceneOptionName = (window: WiredUiCutsceneWindow, index: number) => window.options[index].id || String(index + 1);
 
 /** Frame colour of the runtime window (SimpleWiredUIView.render). */
-export const WIRED_UI_FRAME_COLOR: Readonly<Record<number, number>> = {
-    [WiredUIWindowType.NOTIFICATION]: 0x72c681,
-    [WiredUIWindowType.WARNING]: 0xffcc48,
-    [WiredUIWindowType.CONFIRMATION]: 0x4da7d1,
-    [WiredUIWindowType.KEYBOARD]: 0x4da7d1
+export const wiredUiFrameColor = (type: number): number =>
+{
+    switch (type)
+    {
+        case WiredUIWindowType.NOTIFICATION: return 0x72c681;
+        case WiredUIWindowType.WARNING: return 0xffcc48;
+        default: return 0x4da7d1;
+    }
 };
 
 /** An empty text shows the client default of its window type. */

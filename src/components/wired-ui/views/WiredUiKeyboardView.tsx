@@ -7,7 +7,7 @@ import {
     LocalizeText,
     WIRED_UI_ARROW_KEYS,
     WIRED_UI_CHAT_KEY,
-    WIRED_UI_FRAME_COLOR,
+    wiredUiFrameColor,
     WIRED_UI_KEY_ROWS,
     WIRED_UI_WASD_KEYS,
     wiredUiInputCode,
@@ -411,7 +411,7 @@ export const WiredUiKeyboardView: FC<WiredUiKeyboardViewProps> = ({ window: data
         };
     }, []);
 
-    const transparencyTint = useTintedShinyButton(WIRED_UI_FRAME_COLOR[data.type]);
+    const transparencyTint = useTintedShinyButton(wiredUiFrameColor(data.type));
     const transparencySkin = { '--volt-wui-button': transparencyTint.normal ?? 'none', '--volt-wui-button-hover': transparencyTint.hover ?? 'none', '--volt-wui-button-pressed': transparencyTint.pressed ?? 'none' } as CSSProperties;
 
     const transparencyButton = (
@@ -444,7 +444,7 @@ export const WiredUiKeyboardView: FC<WiredUiKeyboardViewProps> = ({ window: data
                     captionColor={0xffffff}
                     className="volt-wui-keyboard"
                     closeSlot={transparencyButton}
-                    color={WIRED_UI_FRAME_COLOR[data.type]}
+                    color={wiredUiFrameColor(data.type)}
                     height={windowHeight}
                     icon={keyboardIcon}
                     width={windowWidth}
