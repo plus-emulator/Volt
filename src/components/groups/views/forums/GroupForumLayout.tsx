@@ -88,7 +88,7 @@ const parseMessageChunk = (chunk: string): string =>
 
         if (first === '@') html += '@';
 
-        html += rest.charAt(index + 1);
+        html += escapeForumText(rest.charAt(index + 1));
         rest = rest.slice(index + 2);
     }
 
