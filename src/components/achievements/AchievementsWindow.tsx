@@ -1,7 +1,9 @@
 import { FC, useEffect, useState } from 'react';
-import { AchievementUtilities, LocalizeText } from '../../api';
+import { AchievementUtilities, IsTouchLayout, LocalizeText, useVoltLayout } from '../../api';
 import { VoltCardHeaderView, VoltCardView } from '../../common';
+import { NativeText } from '../../common/native-text/NativeText';
 import { useAchievements } from '../../hooks';
+import { useThemeLookActive } from '../../plugins/useThemeLookActive';
 import { AchievementCategoryView } from './AchievementCategoryView';
 import { AchievementText } from './AchievementText';
 import { AirAchievementProgressBar } from './AirAchievementProgressBar';
@@ -9,6 +11,9 @@ import { AchievementsCategoryListView } from './category-list';
 
 export const AchievementsWindow: FC = () => {
     const [windowPosition, setWindowPosition] = useState<{ x: number; y: number } | null>(null);
+    const themed = useThemeLookActive();
+    const touch = IsTouchLayout(useVoltLayout());
+    const air = !themed && !touch;
     const {
         isVisible,
         isLoaded,
@@ -33,7 +38,7 @@ export const AchievementsWindow: FC = () => {
 
     return (
         <VoltCardView
-            className="volt-achievements-air"
+            className={air ? 'volt-achievements-air is-native-title' : 'volt-achievements-air'}
             uniqueKey="achievements"
             frameStyle={3}
             isResizable={false}
@@ -43,7 +48,19 @@ export const AchievementsWindow: FC = () => {
             dragStyle={{ filter: 'drop-shadow(2.828px 2.828px 2px rgba(0, 0, 0, 0.349))' }}
             data-view={selectedCategory ? 'category' : 'categories'}
         >
-            <VoltCardHeaderView headerText={LocalizeText('inventory.achievements')} onCloseClick={close} />
+            {air ? (
+                <VoltCardHeaderView headerText="" onCloseClick={close}>
+                    <NativeText
+                        background={0x377998}
+                        className="air-achievements-native-title"
+                        overrides={{ color: 0xffffff }}
+                        text={LocalizeText('inventory.achievements')}
+                        textStyle="u_frame_title"
+                    />
+                </VoltCardHeaderView>
+            ) : (
+                <VoltCardHeaderView headerText={LocalizeText('inventory.achievements')} onCloseClick={close} />
+            )}
             <div className="air-achievements-content volt-card-content-shell">
                 {!selectedCategory && (
                     <>

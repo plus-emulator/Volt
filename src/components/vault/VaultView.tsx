@@ -10,8 +10,8 @@ import {
     RequestEarningsCenterComposer,
     VoltEventType
 } from '@volt/renderer';
-import { FC, ReactElement, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { GetConfigurationValue, LocalizeText, SendMessageComposer } from '../../api';
+import { CSSProperties, FC, ReactElement, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { GetConfigurationValue, IsTouchLayout, LocalizeText, SendMessageComposer, useVoltLayout } from '../../api';
 import imgAchievements from '../../assets/images/vault/achievements.png';
 import imgBonusbag from '../../assets/images/vault/bonusbag.png';
 import imgDailygift from '../../assets/images/vault/dailygift.png';
@@ -26,6 +26,7 @@ import imgLevel from '../../assets/images/vault/levelprogression.png';
 import imgMarketplace from '../../assets/images/vault/marketplace.png';
 import imgSurprise from '../../assets/images/vault/surprise.png';
 import { LayoutCurrencyIcon, VoltCardHeaderView, VoltCardView } from '../../common';
+import { NativeText } from '../../common/native-text/NativeText';
 import { useMessageEvent, useNotification, usePurse, useVoltEvent } from '../../hooks';
 import { useThemeLookActive } from '../../plugins/useThemeLookActive';
 import { useVaultWindowStore } from '../../state';
@@ -77,7 +78,9 @@ interface Slot {
     icon: ReactElement;
 }
 
-const nativeIcon = (src: string, size: number) => <img alt="" draggable={false} height={size} src={src} width={size} />;
+const nativeIcon = (src: string, size: number, className = '') => (
+    <img alt="" className={`volt-vault-air__icon ${className}`} draggable={false} height={size} src={src} width={size} />
+);
 
 // A reward that a native slot does not cover (diamonds, HC days, a currency the v75 row has no slot for) keeps its own slot, so nothing earned is hidden.
 const extraRewardIcon = (reward: IEarningsReward): ReactElement | null =>
@@ -93,7 +96,7 @@ const extraRewardIcon = (reward: IEarningsReward): ReactElement | null =>
         case 'hc_days':
             return <LayoutCurrencyIcon type="hc" />;
         default:
-            return nativeIcon(imgPresent, 24);
+            return nativeIcon(imgPresent, 24, 'is-product');
     }
 };
 
@@ -119,7 +122,7 @@ const buildSlots = (category: EarningCategory, rewards: IEarningsReward[]): Slot
         return {
             id: kind,
             amount: rewards.filter((reward) => reward.type === 'badge' || reward.type === 'item').length,
-            icon: nativeIcon(imgPresent, 24)
+            icon: nativeIcon(imgPresent, 24, 'is-product')
         };
     });
     const covered = new Set<string>(category.slots.flatMap((kind) => (kind === 'product' ? ['badge', 'item'] : [kind])));
@@ -144,8 +147,51 @@ const buildSlots = (category: EarningCategory, rewards: IEarningsReward[]): Slot
     const folded = all.slice(MAX_SLOTS - 1);
     const count = rewards.filter((reward) => folded.some((slot) => slot.id === reward.type || slot.id === `${reward.type}:${reward.pointsType}` || (slot.id === 'product' && (reward.type === 'badge' || reward.type === 'item')))).length;
 
-    return [...all.slice(0, MAX_SLOTS - 1), { id: 'more', amount: count, icon: nativeIcon(imgPresent, 24) }];
+    return [...all.slice(0, MAX_SLOTS - 1), { id: 'more', amount: count, icon: nativeIcon(imgPresent, 24, 'is-product') }];
 };
+
+const WINDOW_WIDTH = 422;
+const ROW_PITCH = 37;
+// vault_view_xml: 422x536 for twelve rows, 37px per row; the window is as tall as the rows it shows.
+const windowHeight = (rows: number) => 92 + ROW_PITCH * rows;
+
+/** static_bitmap 32x32 at (1,1): the bitmap sits in the middle of it, rounded down. */
+const CategoryIcon: FC<{ src: string }> = ({ src }) =>
+{
+    const [size, setSize] = useState<[number, number]>([32, 32]);
+
+    return (
+        <img
+            alt=""
+            className="volt-vault-air__category-icon"
+            draggable={false}
+            src={src}
+            style={{ left: -4 + Math.floor((32 - size[0]) / 2), top: -4 + Math.floor((32 - size[1]) / 2) }}
+            onLoad={(event) => setSize([event.currentTarget.naturalWidth, event.currentTarget.naturalHeight])}
+        />
+    );
+};
+
+interface VaultButtonProps {
+    label: string;
+    disabled: boolean;
+    kind: 'claim' | 'claim-all';
+    style: CSSProperties;
+    onClick: () => void;
+}
+
+/** button (shiny, 60x28) and button_thick (shiny thick, 73x30): the label is a v75 raster over the skin. */
+const VaultButton: FC<VaultButtonProps> = ({ label, disabled, kind, style, onClick }) => (
+    <button className={`volt-vault-air__button is-${kind}`} disabled={disabled} style={style} type="button" onClick={onClick}>
+        <NativeText
+            background={0xffffff}
+            className="volt-vault-air__button-label"
+            overrides={disabled ? { color: 0x777777 } : undefined}
+            text={label}
+            textStyle={kind === 'claim' ? 'u_regular' : 'u_bold'}
+        />
+    </button>
+);
 
 const ducketsOf = (entry: IEarningsEntry | null) =>
     (entry?.rewards ?? []).filter((reward) => reward.type === 'pixels').reduce((sum, reward) => sum + reward.amount, 0);
@@ -153,6 +199,7 @@ const ducketsOf = (entry: IEarningsEntry | null) =>
 export const VaultView: FC<{}> = () =>
 {
     const themed = useThemeLookActive();
+    const touch = IsTouchLayout(useVoltLayout());
     const isVisible = useVaultWindowStore((state) => state.isVisible);
     const changeVisibility = useVaultWindowStore((state) => state.setVisible);
     const [entries, setEntries] = useState<IEarningsEntry[]>([]);
@@ -420,6 +467,63 @@ export const VaultView: FC<{}> = () =>
     const title = localizeWithFallback('earnings.title', 'Earnings');
     const claim = localizeWithFallback('earnings.claim.button', 'Claim');
     const canClaimAll = anyClaimable && !pending.size;
+
+    if (!themed && !touch)
+    {
+        const rowCount = visibleCategories.length;
+
+        return (
+            <VoltCardView
+                aria-label={title}
+                className="volt-vault-air"
+                frameStyle={3}
+                isResizable={false}
+                role="dialog"
+                style={{ '--vault-width': WINDOW_WIDTH + 'px', '--vault-height': windowHeight(rowCount) + 'px' } as CSSProperties}
+                uniqueKey="vault"
+            >
+                <VoltCardHeaderView headerText="" onCloseClick={() => changeVisibility(false)}>
+                    <NativeText background={0x377998} className="volt-vault-air__title" overrides={{ color: 0xffffff }} text={title} textStyle="u_frame_title" />
+                </VoltCardHeaderView>
+                <div className="volt-vault-air-content">
+                    {visibleCategories.map((category, index) =>
+                    {
+                        const entry = entriesByKey.get(category.key);
+                        const canClaim = claimable(entry) && !pending.has(category.key) && !pending.has('*');
+                        const slots = buildSlots(category, entry?.rewards ?? []);
+
+                        return (
+                            <div key={category.key} className="volt-vault-air__row" data-category={category.key} style={{ top: index * ROW_PITCH }}>
+                                <div className="volt-vault-air__extended" />
+                                <div className="volt-vault-air__label">
+                                    <CategoryIcon src={category.img} />
+                                    <div className="volt-vault-air__label-text">
+                                        <NativeText background={0xffffff} text={localizeWithFallback(category.textKey, category.label)} textStyle="u_bold" />
+                                    </div>
+                                </div>
+                                {slots.map((slot, slotIndex) => (
+                                    <div key={slot.id} className="volt-vault-air__slot" style={{ left: 179 + (slots.length > 2 ? 8 + slotIndex * 48 : 15 + slotIndex * 70) }}>
+                                        <span className="volt-vault-air__slot-icon">{slot.icon}</span>
+                                        <div className="volt-vault-air__value" style={{ left: 25 }}>
+                                            <NativeText background={0xbec3c1} overrides={{ size: 14, sharpness: 0, thickness: 0 }} text={String(slot.amount)} textStyle="u_bold" />
+                                        </div>
+                                    </div>
+                                ))}
+                                <VaultButton disabled={!canClaim} kind="claim" label={claim} style={{ left: 339, top: 4, width: 60, height: 28 }} onClick={() => claimOne(category.key)} />
+                            </div>
+                        );
+                    })}
+                    <VaultButton
+                        disabled={!canClaimAll}
+                        kind="claim-all"
+                        label={localizeWithFallback('earning.claim_all', 'Claim All')}
+                        style={{ left: 154, top: rowCount * ROW_PITCH + 8, width: 73, height: 30 }}
+                        onClick={claimAll}
+                    />
+                </div>
+            </VoltCardView>
+        );
+    }
 
     return (
         <VoltCardView

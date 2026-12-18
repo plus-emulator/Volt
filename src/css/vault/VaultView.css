@@ -155,3 +155,162 @@ html[data-volt-touch='on'] .volt-vault > button {
         grid-area: 1 / 2 / 3;
     }
 }
+
+/* vault_view_xml (HabboCatalogCom): 422px frame, a row per earning 37px apart, each a 185px label box over a 223px grey value area. */
+.volt-vault-air.volt-card-shell.volt-card-frame-3 {
+    box-sizing: border-box;
+    width: var(--vault-width);
+    min-width: var(--vault-width);
+    max-width: var(--vault-width);
+    height: var(--vault-height);
+    min-height: var(--vault-height);
+    max-height: var(--vault-height);
+    padding: 0 !important;
+    color: #000;
+    font-family: Ubuntu, sans-serif;
+    font-size: 12px;
+    line-height: 1;
+    image-rendering: pixelated;
+}
+
+.volt-vault-air .volt-vault-air__title {
+    position: absolute !important;
+    top: 3px;
+    left: calc(50% - 0.01px);
+    transform: translateX(calc(-50% - 1px));
+}
+
+.volt-vault-air.volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-close-button {
+    right: 3px !important;
+}
+
+.volt-vault-air-content {
+    position: absolute;
+    left: 9px;
+    top: 40px;
+    width: 404px;
+    z-index: 1;
+}
+
+.volt-vault-air-content img {
+    max-width: none;
+}
+
+.volt-vault-air__row {
+    position: absolute;
+    left: 0;
+    width: 404px;
+    height: 34px;
+}
+
+.volt-vault-air__row > * {
+    position: absolute;
+}
+
+.volt-vault-air__extended {
+    left: 179px;
+    top: 0;
+    width: 223px;
+    height: 34px;
+    box-sizing: border-box;
+    border: 4px solid transparent;
+    border-image: url('../../assets/images/vault/earnings-extended.png') 4 fill / 4px stretch;
+}
+
+.volt-vault-air__label {
+    left: 0;
+    top: 0;
+    width: 185px;
+    height: 34px;
+    box-sizing: border-box;
+    border: 5px solid transparent;
+    border-image: url('../../assets/images/habbo-skin/slices/border-5.png') 5 fill / 5px stretch;
+}
+
+.volt-vault-air__category-icon {
+    position: absolute;
+    pointer-events: none;
+}
+
+.volt-vault-air__label-text {
+    position: absolute;
+    left: 29px;
+    top: 3px;
+}
+
+.volt-vault-air__slot {
+    top: 0;
+    width: 70px;
+    height: 34px;
+}
+
+.volt-vault-air__slot-icon {
+    position: absolute;
+    left: 0;
+    top: 7px;
+    display: block;
+    line-height: 0;
+}
+
+.volt-vault-air__icon.is-product {
+    margin-top: -1px;
+}
+
+.volt-vault-air__value {
+    position: absolute;
+    top: 7px;
+}
+
+.volt-vault-air__button {
+    position: absolute;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 5px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    cursor: pointer;
+    image-rendering: pixelated;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.volt-vault-air__button.is-claim {
+    padding-left: 2px;
+    border-image: var(--volt-image-button-shiny) var(--volt-image-button-shiny-slice) fill / var(--volt-image-button-shiny-width) stretch;
+}
+
+.volt-vault-air__button.is-claim:hover:not(:disabled) {
+    border-image-source: var(--volt-image-button-shiny-hover);
+}
+
+.volt-vault-air__button.is-claim:active:not(:disabled) {
+    border-image-source: var(--volt-image-button-shiny-pressed);
+}
+
+.volt-vault-air__button.is-claim:disabled {
+    border-image-source: var(--volt-image-button-shiny-disabled);
+    cursor: default;
+}
+
+.volt-vault-air__button.is-claim-all {
+    border-image: var(--volt-image-button-thick) var(--volt-image-button-thick-slice) fill / var(--volt-image-button-thick-width) stretch;
+}
+
+.volt-vault-air__button.is-claim-all:hover:not(:disabled) {
+    border-image-source: var(--volt-image-button-thick-hover);
+}
+
+.volt-vault-air__button.is-claim-all:active:not(:disabled) {
+    border-image-source: var(--volt-image-button-thick-pressed);
+}
+
+.volt-vault-air__button.is-claim-all:disabled {
+    border-image-source: var(--volt-image-button-thick-disabled);
+    cursor: default;
+}
+
+.volt-vault-air__button-label {
+    mix-blend-mode: multiply;
+}

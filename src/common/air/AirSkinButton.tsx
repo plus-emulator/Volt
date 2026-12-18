@@ -1,6 +1,8 @@
 import { ButtonHTMLAttributes, CSSProperties, FC, ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { IsTouchLayout, useVoltLayout } from '../../api/touch';
 import { getThemeImage, ImageSlice, ThemeImageName } from '../../plugins/themeImages';
 import { useThemeImagesRevision } from '../../plugins/useThemeImagesRevision';
+import { useThemeLookActive } from '../../plugins/useThemeLookActive';
 import { resolveLineMetrics, roundTiesEven } from '../native-text/Air32NativeTextRenderer';
 import { loadNativeFont, measureNativeText, NativeFontStyle } from '../native-text/NativeFont';
 import { NativeText } from '../native-text/NativeText';
@@ -225,7 +227,8 @@ export interface AirButtonOptions {
 /**
  * An AIR button (ButtonController). The caption label is sized to its text plus the layout margins and the button is
  * resized to the label (width = 0, expand_to_accommodate_children), never below width_min. A width or height set by the call
- * site's layout acts like width_min / the layout height.
+ * site's layout acts like width_min / the layout height. In the AIR look the label sits at floor(button / 2) - floor(label / 2) on both
+ * axes; a theme or a touch layout centres it.
  * A disabled button draws its caption at half alpha.
  */
 export function useAirButton<T extends HTMLElement>({
@@ -239,6 +242,8 @@ export function useAirButton<T extends HTMLElement>({
     skinColor
 }: AirButtonOptions) {
     const imagesRevision = useThemeImagesRevision();
+    const themed = useThemeLookActive();
+    const centred = themed || IsTouchLayout(useVoltLayout());
     const air = useMemo(() => withThemeSkin(kind), [kind, imagesRevision]);
     const fontStyle = textStyle ?? air.textStyle;
     const field = useLabelField(caption, fontStyle);
@@ -293,6 +298,17 @@ export function useAirButton<T extends HTMLElement>({
             background={0xf2f2f2}
             className="air-skin-button__caption"
             overrides={overrides}
+            style={
+                centred
+                    ? undefined
+                    : {
+                          right: 'auto',
+                          bottom: 'auto',
+                          margin: 0,
+                          left: `calc(max(0px, round(down, 50%, 1px) - ${Math.floor(labelWidth / 2)}px) + ${left}px)`,
+                          top: `calc(max(0px, round(down, 50%, 1px) - ${Math.floor(labelHeight / 2)}px) + ${top}px)`
+                      }
+            }
             text={caption}
             textStyle={fontStyle}
         />
