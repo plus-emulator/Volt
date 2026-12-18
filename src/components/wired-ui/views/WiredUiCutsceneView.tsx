@@ -1,4 +1,5 @@
 import { FC, ReactNode, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { LocalizeText, WiredUiCutsceneWindow, wiredUiCutsceneOptionName } from '../../../api';
 import { NativeText } from '../../../common/native-text/NativeText';
 
@@ -64,7 +65,8 @@ export const WiredUiCutsceneView: FC<{ window: WiredUiCutsceneWindow; isWaiting:
     const pageButtonWidth = Math.min(132, Math.max(0, Math.floor((optionsWidth - 64) / 2)));
     const title = window.title.length ? window.title : LocalizeText('wired.ui.cutscene.default_title');
 
-    return (
+    // The choices sit above the toolbar and its chat bar.
+    return createPortal(
         <div className="volt-wui-cutscene" style={{ width, left: Math.floor((desktopWidth - width) / 2) }}>
             <NativeText
                 transparent
@@ -139,6 +141,7 @@ export const WiredUiCutsceneView: FC<{ window: WiredUiCutsceneWindow; isWaiting:
                     </div>
                 </div>
             )}
-        </div>
+        </div>,
+        document.getElementById('draggable-windows-container') ?? document.body
     );
 };
