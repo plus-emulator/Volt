@@ -480,6 +480,7 @@ html[data-volt-device='phone'] .volt-room-creator-air.volt-card-shell.volt-card-
         height: auto;
         min-height: var(--volt-touch-target);
         padding: 5px;
+        font-family: HabboAirUbuntu, Ubuntu, sans-serif;
         font-size: 14px;
         overflow-wrap: anywhere;
     }

@@ -378,10 +378,22 @@ export const NavigatorRoomCreatorView: FC = () => {
             />
 
             <button type="button" className="volt-room-creator-air__button volt-room-creator-air__button--create" onClick={createRoom}>
-                {LocalizeText('navigator.createroom.create')}
+                {isPhone ? (
+                    LocalizeText('navigator.createroom.create')
+                ) : (
+                    <NativeCenteredField width={96}>
+                        <NativeText text={LocalizeText('navigator.createroom.create')} textStyle="button_bold" background={0xffffff} overrides={{ kerning: false }} transparent nativeResolution />
+                    </NativeCenteredField>
+                )}
             </button>
             <button type="button" className="volt-room-creator-air__button volt-room-creator-air__button--cancel" onClick={closeCreator}>
-                {LocalizeText('generic.cancel')}
+                {isPhone ? (
+                    LocalizeText('generic.cancel')
+                ) : (
+                    <NativeCenteredField width={98}>
+                        <NativeText text={LocalizeText('generic.cancel')} textStyle="button_regular" background={0xffffff} overrides={{ kerning: false }} transparent nativeResolution />
+                    </NativeCenteredField>
+                )}
             </button>
 
             <span className="volt-room-creator-air__label volt-room-creator-air__label--layout">
