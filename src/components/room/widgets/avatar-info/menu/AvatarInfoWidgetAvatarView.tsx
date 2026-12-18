@@ -98,9 +98,18 @@ export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (
         return avatarInfo.amIOwner && controllerLevel === RoomControllerLevel.GUEST;
     }, [avatarInfo, controllerLevel]);
 
-    const moderateMenuHasContent = useMemo(() => {
-        return avatarInfo.canBeKicked || avatarInfo.canBeBanned || avatarInfo.canBeMuted || isShowGiveRights || isShowRemoveRights;
-    }, [isShowGiveRights, isShowRemoveRights, avatarInfo]);
+    // AvatarInfoWidgetHandler.canInviteToGroup: room group roles 1 and 2 may invite users outside the group.
+    const ownUserData = roomSession?.isGuildRoom ? roomSession.userDataManager.getUserDataByIndex(roomSession.ownRoomIndex) : null;
+    const targetUserData = ownUserData ? roomSession.userDataManager.getUserData(avatarInfo.webID) : null;
+    const canInviteToGroup =
+        !isIgnored &&
+        !!targetUserData &&
+        ownUserData.webID !== targetUserData.webID &&
+        targetUserData.roomGroupRole === 0 &&
+        (ownUserData.roomGroupRole === 1 || ownUserData.roomGroupRole === 2);
+
+    const moderateMenuHasContent =
+        canInviteToGroup || avatarInfo.canBeKicked || avatarInfo.canBeBanned || avatarInfo.canBeMuted || isShowGiveRights || isShowRemoveRights;
 
     const canGiveHandItem = useMemo(() => {
         if (isHandItemBlocked) return false;
@@ -176,6 +185,9 @@ export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (
                     break;
                 case 'unignore':
                     GetSessionDataManager().unignoreUser(avatarInfo.webID);
+                    break;
+                case 'invite_to_group':
+                    CreateLinkEvent(`groups/invite-room/${avatarInfo.webID}`);
                     break;
                 case 'kick':
                     roomSession.sendKickMessage(avatarInfo.webID);
@@ -339,15 +351,26 @@ export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (
                 )}
                 {mode === MODE_MODERATE && (
                     <>
-                        <ContextMenuListItemView onClick={(event) => processAction('kick')}>{LocalizeText('infostand.button.kick')}</ContextMenuListItemView>
-                        <ContextMenuListItemView onClick={(event) => processAction('mute')}>
-                            <FaChevronRight className="right fa-icon" />
-                            {LocalizeText('infostand.button.mute')}
-                        </ContextMenuListItemView>
-                        <ContextMenuListItemView onClick={(event) => processAction('ban')}>
-                            <FaChevronRight className="right fa-icon" />
-                            {LocalizeText('infostand.button.ban')}
-                        </ContextMenuListItemView>
+                        {canInviteToGroup && (
+                            <ContextMenuListItemView onClick={(event) => processAction('invite_to_group')}>
+                                {LocalizeText('infostand.button.invite_to_group')}
+                            </ContextMenuListItemView>
+                        )}
+                        {avatarInfo.canBeKicked && (
+                            <ContextMenuListItemView onClick={(event) => processAction('kick')}>{LocalizeText('infostand.button.kick')}</ContextMenuListItemView>
+                        )}
+                        {avatarInfo.canBeMuted && (
+                            <ContextMenuListItemView onClick={(event) => processAction('mute')}>
+                                <FaChevronRight className="right fa-icon" />
+                                {LocalizeText('infostand.button.mute')}
+                            </ContextMenuListItemView>
+                        )}
+                        {avatarInfo.canBeBanned && (
+                            <ContextMenuListItemView onClick={(event) => processAction('ban')}>
+                                <FaChevronRight className="right fa-icon" />
+                                {LocalizeText('infostand.button.ban')}
+                            </ContextMenuListItemView>
+                        )}
                         {isShowGiveRights && (
                             <ContextMenuListItemView onClick={(event) => processAction('give_rights')}>
                                 {LocalizeText('infostand.button.giverights')}
