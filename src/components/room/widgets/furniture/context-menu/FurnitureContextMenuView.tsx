@@ -120,6 +120,8 @@ export const FurnitureContextMenuView: FC<{}> = (props) => {
     // GuildFurnitureContextMenuView clears ContextInfoView's fade flag (var_231), so the group furniture menu stays until it is closed; the other menus fade after 3000ms.
     const isGuildMenu = mode === GROUP_FURNITURE && !!groupData;
     const buttonCount = isGuildMenu ? 1 + Number(!isGroupMember) + Number(groupData.guildHasReadableForum) : 1;
+    const wiredMenuObjectId = Math.abs(wiredMenu?.furniId ?? 0);
+    const wiredMenuCategory = wiredMenu?.furniId < 0 ? RoomObjectCategory.WALL : RoomObjectCategory.FLOOR;
 
     return (
         <>
@@ -131,15 +133,15 @@ export const FurnitureContextMenuView: FC<{}> = (props) => {
             {wiredMenu && (
                 <ContextMenuView
                     anchorOffsets={{ user: -4, other: -4 }}
-                    category={wiredMenu.furniId < 0 ? RoomObjectCategory.WALL : RoomObjectCategory.FLOOR}
+                    category={wiredMenuCategory}
                     classNames={['volt-wired-context-menu']}
                     freezePositionOnHover={true}
-                    objectId={Math.abs(wiredMenu.furniId)}
+                    objectId={wiredMenuObjectId}
                     onClose={closeWiredMenu}
                 >
                     <WiredContextMenuContents
                         items={wiredMenu.menu}
-                        title={AvatarInfoUtilities.getFurniInfo(Math.abs(wiredMenu.furniId), wiredMenu.furniId < 0 ? RoomObjectCategory.WALL : RoomObjectCategory.FLOOR)?.name ?? ''}
+                        title={AvatarInfoUtilities.getObjectName(wiredMenuObjectId, wiredMenuCategory)?.name ?? ''}
                         onClick={clickWiredMenu}
                     />
                 </ContextMenuView>

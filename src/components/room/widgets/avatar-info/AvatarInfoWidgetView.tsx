@@ -70,8 +70,6 @@ const InfoStandPart: FC<{ info: unknown; close: () => void; children: ReactNode 
 };
 
 export const AvatarInfoWidgetView: FC<{}> = (props) => {
-    const BLOCK_MENU_WINDOW_MS = 500;
-    const BLOCK_ROTATE_WINDOW_MS = 500;
     const [isGameMode, setGameMode] = useState(false);
     const { pickupRoomObject } = useFurniPickupGuard();
     const [isDancing, setIsDancing] = useState(false);
@@ -109,21 +107,9 @@ export const AvatarInfoWidgetView: FC<{}> = (props) => {
         breeding.requestBreedMenu(petWebId);
     };
 
-    const updateAvatarClickControl = (updates: { suppressMenuUntil?: number; suppressRotateUntil?: number; requiresUserClickResponse?: boolean }) => {
-        const globalScope = globalThis as any;
-
-        if (!globalScope.__voltAvatarClickControl) {
-            globalScope.__voltAvatarClickControl = {
-                suppressMenuUntil: 0,
-                suppressRotateUntil: 0,
-                requiresUserClickResponse: false
-            };
-        }
-
-        Object.assign(globalScope.__voltAvatarClickControl, updates);
-    };
-
-    useEffect(() => updateAvatarClickControl({ requiresUserClickResponse }), [requiresUserClickResponse]);
+    useEffect(() => {
+        (globalThis as any).__voltAvatarClickControl = { requiresUserClickResponse };
+    }, [requiresUserClickResponse]);
 
     useVoltEvent<RoomEngineEvent>(RoomEngineEvent.NORMAL_MODE, (event) => {
         if (isGameMode) setGameMode(false);
@@ -156,14 +142,6 @@ export const AvatarInfoWidgetView: FC<{}> = (props) => {
                         setActiveNameBubble(null);
 
                         if (roomSession) GetRoomEngine().clearSelectedAvatar(roomSession.roomId);
-                        return;
-                    case 'block-menu':
-                        updateAvatarClickControl({ suppressMenuUntil: Date.now() + BLOCK_MENU_WINDOW_MS });
-                        setAvatarInfo(null);
-                        setActiveNameBubble(null);
-                        return;
-                    case 'block-rotate':
-                        updateAvatarClickControl({ suppressRotateUntil: Date.now() + BLOCK_ROTATE_WINDOW_MS });
                         return;
                     case 'touch-furni':
                         setTouchFurniSheet(`${parts[2]}-${parts[3]}`);

@@ -1828,10 +1828,6 @@ html[data-volt-touch='on'] .volt-context-menu.bot-chat {
     background: linear-gradient(#47a3cc 14px, #4296bc 14px);
 }
 
-.volt-wired-context-menu__item:not(.is-disabled):active {
-    background: #2d6782;
-}
-
 .volt-wired-context-menu__item.is-disabled {
     background: rgb(32 45 54 / 79.6%);
     color: #8ba0b0;

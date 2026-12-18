@@ -3512,29 +3512,6 @@
     border-bottom: 5px solid transparent;
 }
 
-/* Context menu boxes: a typed button id over a dropdown of the room's ids, restriction rows and condition rows. */
-.volt-wired__editable-dropdown {
-    position: relative;
-}
-
-.volt-wired .volt-wired__editable-dropdown .volt-wired__editable-dropdown-field {
-    position: absolute;
-    top: 2px;
-    right: 28px;
-    left: 4px;
-    height: 18px;
-    min-height: 0;
-    padding: 0 0 0 5px;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-    color: #4a4a4a;
-    font-size: 11px;
-    line-height: 18px;
-    outline: 0;
-}
-
 /* A restriction checkbox with its scope dropdown, 4px of spacing below like a checkbox option. */
 .volt-wired__restriction-row {
     display: flex;

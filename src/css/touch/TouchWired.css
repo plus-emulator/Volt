@@ -669,7 +669,7 @@ html[data-volt-touch='on']
     .volt-wired
     :is(input[type='text'], input[type='number'], textarea, select, .form-control, .form-select):not(.volt-wired__input-field):not(.volt-wired__vpicker-input):not(
         .volt-wired__textarea-field
-    ):not(.volt-wired__editable-dropdown-field) {
+    ) {
     height: auto !important;
     min-height: 40px !important;
     padding: 6px 10px !important;
@@ -694,16 +694,6 @@ html[data-volt-touch='on'] .volt-wired textarea.volt-wired__textarea-field {
     padding: 8px 10px !important;
     font-size: 15px !important;
     line-height: 1.35 !important;
-}
-
-html[data-volt-touch='on'] .volt-wired .volt-wired__editable-dropdown .volt-wired__editable-dropdown-field {
-    top: 1px;
-    right: 36px;
-    left: 2px;
-    height: 38px;
-    padding: 0 8px;
-    font-size: 15px !important;
-    line-height: 38px;
 }
 
 /* ---------- Touch dropdowns, hierarchical dropdowns & variable picker ---------- */

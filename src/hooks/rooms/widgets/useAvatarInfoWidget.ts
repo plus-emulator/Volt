@@ -42,14 +42,7 @@ import { useObjectDeselectedEvent, useObjectRollOutEvent, useObjectRollOverEvent
 import { useRoom } from '../useRoom';
 import { applyFavouriteGroupUpdate, applyUserBadgesUpdate, applyUserFigureUpdate } from './avatarInfo.reducers';
 
-// Time window after a directional / move-state user click during
-// which the context menu must NOT open. Set on `globalThis.__voltAvatarClickControl`
-// by the click-routing code in the room engine.
 const CLICK_USER_DEBOUNCE_MS = 120;
-
-interface VoltAvatarClickControl {
-    suppressMenuUntil: number;
-}
 
 /**
  * The wired menu step of the selected unit while the room requires a user click response.
@@ -60,9 +53,6 @@ export interface WiredUnitMenu {
     menu: IWiredContextMenuItem[] | null;
     openMenu: boolean;
 }
-
-const getAvatarClickControl = (): VoltAvatarClickControl | null =>
-    (globalThis as unknown as { __voltAvatarClickControl?: VoltAvatarClickControl }).__voltAvatarClickControl ?? null;
 
 const useAvatarInfoWidgetState = () => {
     const [avatarInfo, setAvatarInfo] = useState<IAvatarInfo>(null);
@@ -83,12 +73,6 @@ const useAvatarInfoWidgetState = () => {
 
         clearTimeout(pendingAvatarInfoTimeout.current);
         pendingAvatarInfoTimeout.current = null;
-    };
-
-    const isAvatarMenuBlocked = () => {
-        const control = getAvatarClickControl();
-
-        return !!control && control.suppressMenuUntil > Date.now();
     };
 
     const removeNameBubble = (index: number) => {
@@ -185,9 +169,6 @@ const useAvatarInfoWidgetState = () => {
 
         pendingAvatarInfoTimeout.current = setTimeout(() => {
             pendingAvatarInfoTimeout.current = null;
-
-            if (isAvatarMenuBlocked()) return;
-
             setAvatarInfo(info);
         }, CLICK_USER_DEBOUNCE_MS);
     };

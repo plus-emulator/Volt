@@ -11,6 +11,6 @@ These bitmaps are exported from the local WIN63 `HabboAir.swf` reference and are
 - `bubble-friend-request.png` and `bubble-pointer-down-friend-request.png`: the same bubble and pointer multiplied by `#fac919`, the bubble color of `instant_friend_request_xml`.
 - `icon-accept.png`: icon-set style 8 (`habbo_icons_png` 65,0 16x13) multiplied by the layout color `#00aa00`.
 - `icon-profile.png` and `icon-profile-hover.png`: icon-set styles 21 and 22 (`habbo_icons_png` 149,0 and 165,0, 13x11).
+- `wired-bubble.png` and `wired-bubble-pointer-down.png`: the same bubble and pointer in the `wired_context_menu_xml` colors (`#486a81` edge, `#354c5b` fill).
 
 The authoritative layout is `reference/habbo-air/decompiled/binaryData/962_own_avatar_menu_xml$467fd7c39d55dbe5b5759d09c9788a0a416847910.bin` in the Polaris workspace.
-- `wired-bubble.png` and `wired-bubble-pointer-down.png`: the same bubble and pointer in the `wired_context_menu_xml` colors (`#486a81` edge, `#354c5b` fill).
