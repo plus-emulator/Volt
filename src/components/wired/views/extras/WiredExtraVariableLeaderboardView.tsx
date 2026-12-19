@@ -211,31 +211,21 @@ export const WiredExtraVariableLeaderboardView: FC<{}> = () => {
         [config, choices]
     );
 
+    const update = (patch: Partial<IVariableLeaderboardConfig>) =>
+        patchEdit((current) => ({ ...current, config: { ...(current.config ?? base.config), ...patch }, error: null }));
+
     // While the editor is open the board in the room shows these settings and can be dragged (onEditInitialized, configChanged, onEditEnd).
     const setLeaderboardEdit = useVariableLeaderboardEditStore((state) => state.setEdit);
     const editingLocation = !!context && !invalid;
 
     useEffect(() => {
-        if (!editingLocation) {
-            setLeaderboardEdit(null);
-            return;
-        }
+        if (!editingLocation) return;
 
-        setLeaderboardEdit({
-            descriptor: createVariableLeaderboardDraftDescriptor(resolvedConfig, context),
-            moveTo: (location) =>
-                setEdit((previous) => {
-                    const current = previous?.source === trigger ? previous : { source: trigger };
+        setLeaderboardEdit({ descriptor: createVariableLeaderboardDraftDescriptor(resolvedConfig, context), moveTo: (location) => update({ location }) });
 
-                    return { ...current, config: { ...(current.config ?? base.config), location }, error: null };
-                })
-        });
+        return () => setLeaderboardEdit(null);
+        // update reads only trigger and base, which are listed.
     }, [editingLocation, resolvedConfig, context, trigger, base, setLeaderboardEdit]);
-
-    useEffect(() => () => setLeaderboardEdit(null), [setLeaderboardEdit]);
-
-    const update = (patch: Partial<IVariableLeaderboardConfig>) =>
-        patchEdit((current) => ({ ...current, config: { ...(current.config ?? base.config), ...patch }, error: null }));
 
     const setFilterEnabled = (enabled: boolean) => {
         patchEdit((current) => ({ ...current, filterOpen: enabled || filterOpen }));

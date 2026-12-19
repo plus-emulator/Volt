@@ -35,9 +35,9 @@ interface VariableLeaderboardPanelViewProps {
     canNext: boolean;
     now: number;
     labels: IVariableLeaderboardTimeLabels;
-    onPrevious: () => void;
-    onNext: () => void;
-    onSelect: (variableId: string) => void;
+    onPrevious?: () => void;
+    onNext?: () => void;
+    onSelect?: (variableId: string) => void;
 }
 
 export const VariableLeaderboardPanelView: FC<VariableLeaderboardPanelViewProps> = ({
@@ -155,7 +155,7 @@ export const VariableLeaderboardPanelView: FC<VariableLeaderboardPanelViewProps>
                                 type="button"
                                 onClick={() => {
                                     setChoicesOpen(false);
-                                    onSelect(choice.variableId);
+                                    onSelect?.(choice.variableId);
                                 }}
                             >
                                 <div className="volt-variable-leaderboard__choice-text">

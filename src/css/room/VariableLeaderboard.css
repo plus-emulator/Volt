@@ -10,7 +10,7 @@
 
 .volt-variable-leaderboard-anchor {
     position: absolute;
-    transform-origin: 50% 100%;
+    transform-origin: 0 0;
     pointer-events: auto;
 }
 

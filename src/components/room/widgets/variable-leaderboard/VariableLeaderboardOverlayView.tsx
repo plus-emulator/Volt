@@ -76,10 +76,11 @@ const VariableLeaderboardAnchorView: FC<PropsWithChildren<VariableLeaderboardAnc
                 return;
             }
 
+            // VariableLeaderboardView.setAnchor rounds the top-left of the scaled board, so the board stays on whole pixels.
             element.style.visibility = 'visible';
-            element.style.left = `${Math.round(anchor.x)}px`;
-            element.style.top = `${Math.round(anchor.y)}px`;
-            element.style.transform = `translate(-50%, -100%) scale(${anchor.scale})`;
+            element.style.left = `${Math.round(anchor.x - (element.offsetWidth * anchor.scale) / 2)}px`;
+            element.style.top = `${Math.round(anchor.y - element.offsetHeight * anchor.scale)}px`;
+            element.style.transform = `scale(${anchor.scale})`;
         };
 
         updatePosition();
@@ -217,9 +218,6 @@ export const VariableLeaderboardOverlayView: FC<{}> = () => {
                         canNext={false}
                         now={now}
                         labels={TIME_LABELS}
-                        onPrevious={() => undefined}
-                        onNext={() => undefined}
-                        onSelect={() => undefined}
                     />
                 </VariableLeaderboardAnchorView>
             )}
