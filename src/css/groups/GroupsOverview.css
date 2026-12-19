@@ -294,8 +294,9 @@
     height: 20px;
 }
 
-.volt-groups-overview-row__role > .volt-group-native__text {
-    position: absolute;
+.volt-groups-overview-row__role-text {
+    left: 4px;
+    top: 1px;
 }
 
 /* group_description at 14,64: an auto-sized field (4px high when empty) that pushes the bottom row down. */

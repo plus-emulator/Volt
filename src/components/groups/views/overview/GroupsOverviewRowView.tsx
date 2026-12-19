@@ -67,14 +67,15 @@ export const GroupsOverviewRowView: FC<GroupsOverviewRowViewProps> = ({ row, lis
                             className="volt-groups-overview-row__role air-border-filled"
                             style={{ '--air-border-color': `#${roleFill.toString(16).padStart(6, '0')}` } as CSSProperties}
                         >
-                            <GroupText
+                            <NativeText
                                 align="center"
                                 background={roleFill}
+                                className="volt-groups-overview-row__role-text"
                                 overrides={{ color: 0x46565b }}
                                 text={LocalizeText(isInvitation ? 'groups.role.invited' : `groups.role.${row.role}`)}
+                                textStyle="u_regular"
+                                transparent
                                 width={104}
-                                x={4}
-                                y={1}
                             />
                         </div>
                     )}
