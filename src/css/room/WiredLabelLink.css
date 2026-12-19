@@ -15,8 +15,9 @@
     user-select: none;
 }
 
-.volt-furni-label__skin,
-.volt-furni-label__pointer {
+/* Scoped to the bubble so the generic `.native-skin` rule cannot win when its stylesheet loads later. */
+.volt-furni-label > .volt-furni-label__skin,
+.volt-furni-label > .volt-furni-label__pointer {
     position: absolute;
     display: block;
     pointer-events: none;
