@@ -5,14 +5,16 @@ import {
     ExplorerConnection,
     explorerErrorMessage,
     GetWebApiHotels,
-    loadRememberedKeys,
     localizeWithFallback,
+    REMEMBERED_KEYS_STORAGE_KEY,
+    RememberedExplorerKeys,
+    rememberedKeysEntry,
     sanitizeRoomIdInput,
-    saveRememberedKeys,
     validateExplorerConnect,
     WebApiVariable
 } from '../../api';
 import { Button, DraggableWindowPosition, VoltCardContentView, VoltCardHeaderView, VoltCardView, Text } from '../../common';
+import { useAccountLocalStorage } from '../../hooks/useLocalStorage';
 import { VariablesExplorerPrefill } from '../../state/variablesExplorer';
 
 export interface VariablesExplorerConnectViewProps {
@@ -28,6 +30,8 @@ export const VariablesExplorerConnectView: FC<VariablesExplorerConnectViewProps>
     const hotels = useMemo(() => GetWebApiHotels(), []);
     const [hotelUrl, setHotelUrl] = useState(hotels[0]?.url ?? '');
     const [roomId, setRoomId] = useState(prefill?.roomId ? String(prefill.roomId) : '');
+    const [rememberedKeys, setRememberedKeys] = useAccountLocalStorage<RememberedExplorerKeys>(REMEMBERED_KEYS_STORAGE_KEY, {});
+    const loadRememberedKeys = (url: string, room: number) => rememberedKeys[rememberedKeysEntry(url, room)] ?? null;
     const [remembered] = useState(() => (prefill?.readKey || prefill?.writeKey ? null : loadRememberedKeys(hotels[0]?.url ?? '', prefill?.roomId ?? 0)));
     const [readKey, setReadKey] = useState(prefill?.readKey ?? remembered?.readKey ?? '');
     const [writeKey, setWriteKey] = useState(prefill?.writeKey ?? remembered?.writeKey ?? '');
@@ -63,7 +67,10 @@ export const VariablesExplorerConnectView: FC<VariablesExplorerConnectViewProps>
         try {
             const variables = await createVariablesWebApiClient({ ...result.connection, baseUrl: result.connection.hotelUrl }).listVariables();
 
-            saveRememberedKeys(result.connection, remember);
+            const entry = rememberedKeysEntry(result.connection.hotelUrl, result.connection.roomId);
+            const keys = { readKey: result.connection.readKey, writeKey: result.connection.writeKey };
+
+            setRememberedKeys(({ [entry]: _, ...others }) => (remember ? { ...others, [entry]: keys } : others));
             onConnected(result.connection, variables);
         } catch (error) {
             setMessage(explorerErrorMessage(error));

@@ -33,6 +33,8 @@ vi.mock('../../common', () => ({
     Text: ({ children }: PropsWithChildren) => <span>{children}</span>
 }));
 
+vi.mock('../../hooks/session/useSessionSnapshots', () => ({ useUserDataSnapshot: () => ({ userId: 0 }) }));
+
 import { VariablesExplorerConnectView } from './VariablesExplorerConnectView';
 
 const KEY = 'k'.repeat(43);

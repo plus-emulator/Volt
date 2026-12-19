@@ -8,12 +8,14 @@ import {
     HabboWebTools,
     LegacyExternalInterface,
     LoadGameUrlEvent,
+    UserInfoEvent,
     VoltEventType,
     VoltLogger
 } from '@volt/renderer';
 import { FC, useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { HOTEL_SESSION_CHANNEL } from './api/user/LogOut';
 import { GetAppViewportSize } from './api/utils/AppViewportSize';
+import { REMEMBERED_KEYS_STORAGE_KEY } from './api/wired/variablesExplorer';
 import { startHotelRuntime } from './boot/HotelRuntime';
 import { startStageRedraw } from './boot/StageRedraw';
 import { Base } from './common';
@@ -23,9 +25,11 @@ import { ReconnectView } from './components/reconnect/ReconnectView';
 import { clearRoomToolsHistory } from './components/room/widgets/room-tools/roomToolsHistoryStore';
 import { themeReady } from './plugins/startTheme';
 import {
+    ClearAccountLocalStorage,
     ClearStoredChatHistory,
     getConnectionFailureAction,
     getDisconnectReasonKey,
+    RemoveAccountLocalStorage,
     shouldClearLoginAfterDisconnect,
     useConnectionState,
     useDevicePixelRatio,
@@ -51,6 +55,11 @@ const takeEarlyCommunicationInit = (): Promise<void> | null => {
     return early ?? null;
 };
 
+const clearAccountStorage = () => {
+    ClearStoredChatHistory();
+    ClearAccountLocalStorage([REMEMBERED_KEYS_STORAGE_KEY]);
+};
+
 export const App: FC<{}> = (props) => {
     const connectionState = useConnectionState();
     const devicePixelRatio = useDevicePixelRatio();
@@ -69,7 +78,7 @@ export const App: FC<{}> = (props) => {
     const externalDisconnectNotifiedRef = useRef(false);
 
     const clearStoredCredentials = useCallback(() => {
-        ClearStoredChatHistory();
+        clearAccountStorage();
         clearPerkAllowances();
         clearBuildersClubStatus();
         clearRoomToolsHistory();
@@ -113,7 +122,7 @@ export const App: FC<{}> = (props) => {
         if (action === 'kicked') {
             // ReconnectView shows the reason over the hotel; only a ban forgets the stored login.
             if (shouldClearLoginAfterDisconnect(connectionState.disconnectReason)) clearStoredCredentials();
-            else if (getDisconnectReasonKey(connectionState.disconnectReason) === 'logged_out') ClearStoredChatHistory();
+            else if (getDisconnectReasonKey(connectionState.disconnectReason) === 'logged_out') clearAccountStorage();
         } else if (action === 'login' || action === 'expired') {
             showSessionExpired();
         }
@@ -126,7 +135,7 @@ export const App: FC<{}> = (props) => {
         const channel = new BroadcastChannel(HOTEL_SESSION_CHANNEL);
 
         channel.onmessage = (event: MessageEvent<{ type?: string }>) => {
-            if (event.data?.type === 'logged-out') ClearStoredChatHistory();
+            if (event.data?.type === 'logged-out') clearAccountStorage();
         };
 
         return () => channel.close();
@@ -139,6 +148,9 @@ export const App: FC<{}> = (props) => {
 
         LegacyExternalInterface.callGame('showGame', parser.url);
     });
+
+    // The connect window removes other accounts' explorer keys only when it opens, so remove them at every login too.
+    useMessageEvent<UserInfoEvent>(UserInfoEvent, (event) => RemoveAccountLocalStorage([REMEMBERED_KEYS_STORAGE_KEY], event.getParser().userInfo.userId));
 
     useEffect(() => {
         syncViewportCssVars();

@@ -2,6 +2,7 @@ import { FC, useState } from 'react';
 import { localizeWithFallback, SanitizeHtml } from '../../../../api';
 import motdFrame from '../../../../assets/images/notifications/motd-frame-4c4c4c.png';
 import motdHeader from '../../../../assets/images/notifications/motd-header-4c4c4c.png';
+import { useOnClickChat } from '../../../../hooks';
 import { FriendsDialogBorderView, FriendsDialogButtonView, FriendsDialogFrameTint, FriendsDialogFrameView } from '../../../friends/views/friends-list/FriendsListRoomInviteView';
 
 const MOTD_SIZE = { width: 436, height: 227 };
@@ -10,6 +11,7 @@ const MOTD_TINT: FriendsDialogFrameTint = { frame: motdFrame, header: motdHeader
 
 // motd_notification_xml: 436x227 frame, a 420x160 border holding the scrollable message list (messages at x5, text height + 20) and an OK button.
 export const NativeMotdView: FC<{ title: string; messages: string[]; onClose: () => void }> = ({ title, messages, onClose }) => {
+    const { onClickChat } = useOnClickChat();
     const [position] = useState(() => ({ x: Math.round((window.innerWidth - MOTD_SIZE.width) / 2), y: Math.round((window.innerHeight - MOTD_SIZE.height) / 2) }));
 
     return (
@@ -17,7 +19,7 @@ export const NativeMotdView: FC<{ title: string; messages: string[]; onClose: ()
             <div className="volt-native-motd-border">
                 <FriendsDialogBorderView width={420} height={160} />
             </div>
-            <div className="volt-native-motd-list">
+            <div className="volt-native-motd-list" onClick={onClickChat} onAuxClick={onClickChat}>
                 {messages.map((message, index) => (
                     <div key={index} className="volt-native-motd-item" dangerouslySetInnerHTML={{ __html: SanitizeHtml(message.replace(/\r\n|\r|\n/g, '<br />')) }} />
                 ))}

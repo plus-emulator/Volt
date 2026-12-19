@@ -2,6 +2,7 @@ import { FC, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react
 import { localizeWithFallback, SanitizeHtml } from '../../../../api';
 import frankNeutral from '../../../../assets/images/notifications/frank-neutral.png';
 import { NativeText } from '../../../../common/native-text/NativeText';
+import { useOnClickChat } from '../../../../hooks';
 import { NativeModalView } from './NativeModalView';
 import { openNativeNotificationLink } from './openNativeNotificationLink';
 
@@ -25,6 +26,7 @@ const LIST_SPACING = 3;
 
 export const NativeSimpleAlertView: FC<NativeSimpleAlertViewProps> = (props) => {
     const { caption, subtitle = '', message, linkTitle = '', linkUrl = '', imageUrl = frankNeutral, onClose } = props;
+    const { onClickChat } = useOnClickChat();
     const [imageFailed, setImageFailed] = useState(false);
     const [imageWidth, setImageWidth] = useState(32);
     const closeRef = useRef<HTMLButtonElement>(null);
@@ -105,7 +107,7 @@ export const NativeSimpleAlertView: FC<NativeSimpleAlertViewProps> = (props) => 
                                         <NativeText text={plainMessage} textStyle="il_regular" background={0xe9e9e1} maxWidth={282} />
                                     </div>
                                 ) : (
-                                    <div className="volt-native-alert-message" dangerouslySetInnerHTML={{ __html: messageMarkup }} />
+                                    <div className="volt-native-alert-message" dangerouslySetInnerHTML={{ __html: messageMarkup }} onClick={onClickChat} onAuxClick={onClickChat} />
                                 )}
                             </div>
                         </div>

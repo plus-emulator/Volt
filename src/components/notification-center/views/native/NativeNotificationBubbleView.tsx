@@ -1,5 +1,6 @@
 import { FC, useMemo } from 'react';
 import { NativeText } from '../../../../common/native-text/NativeText';
+import { useOnClickChat } from '../../../../hooks';
 import { getPlainNotificationText } from './getPlainNotificationText';
 import { BUBBLE_FADE_IN_MS, useNativeBubbleLife } from './useNativeBubbleLife';
 
@@ -14,6 +15,7 @@ export interface NativeNotificationBubbleViewProps {
 // layout_notification_xml: 190x66 style-1 (black) border, 50x50 icon at (8,8), Volter Bold white text at (66,8) 116 wide. Click acts on
 // the item's link and fades the bubble out; it fades in and out over a second each and stays 15 s.
 export const NativeNotificationBubbleView: FC<NativeNotificationBubbleViewProps> = ({ message, iconUrl, onActivate, onClose }) => {
+    const { onClickChat } = useOnClickChat();
     const { shown, dismiss, hoverProps } = useNativeBubbleLife(onClose);
     const { markup: messageMarkup, text: plainMessage } = useMemo(() => getPlainNotificationText(message), [message]);
 
@@ -41,7 +43,7 @@ export const NativeNotificationBubbleView: FC<NativeNotificationBubbleViewProps>
                         />
                     </div>
                 ) : (
-                    <div className="volt-native-bubble-text" dangerouslySetInnerHTML={{ __html: messageMarkup }} />
+                    <div className="volt-native-bubble-text" dangerouslySetInnerHTML={{ __html: messageMarkup }} onClick={onClickChat} onAuxClick={onClickChat} />
                 )}
             </div>
         </div>

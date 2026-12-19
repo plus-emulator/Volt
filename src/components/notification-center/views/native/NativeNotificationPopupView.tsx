@@ -1,5 +1,6 @@
 import { FC, useState } from 'react';
 import { SanitizeHtml } from '../../../../api';
+import { useOnClickChat } from '../../../../hooks';
 import { NativeModalView } from './NativeModalView';
 import { openNativeNotificationLink } from './openNativeNotificationLink';
 
@@ -16,6 +17,7 @@ export interface NativeNotificationPopupViewProps {
 // link (web pages) or an "action" button ("event:" links, which also close the popup). Closed only by the header button.
 export const NativeNotificationPopupView: FC<NativeNotificationPopupViewProps> = (props) => {
     const { title, message, linkTitle = '', linkUrl = '', imageUrl = '', onClose } = props;
+    const { onClickChat } = useOnClickChat();
     const [imageFailed, setImageFailed] = useState(false);
     const hasImage = !!imageUrl && !imageFailed;
     const isEvent = linkUrl.startsWith('event:');
@@ -38,7 +40,7 @@ export const NativeNotificationPopupView: FC<NativeNotificationPopupViewProps> =
                 <div className="volt-native-popup-list" data-volt-part="window-content">
                     {hasImage && <img alt="" className="volt-native-popup-illustration" src={imageUrl} onError={() => setImageFailed(true)} />}
                     <div className="volt-native-popup-column">
-                        <div className="volt-native-popup-message" dangerouslySetInnerHTML={{ __html: SanitizeHtml(message.replace(/\r\n|\r|\n/g, '<br />')) }} />
+                        <div className="volt-native-popup-message" dangerouslySetInnerHTML={{ __html: SanitizeHtml(message.replace(/\r\n|\r|\n/g, '<br />')) }} onClick={onClickChat} onAuxClick={onClickChat} />
                         {!!linkUrl && !isEvent && (
                             <button className="volt-native-link" type="button" onClick={() => openNativeNotificationLink(linkUrl)}>
                                 {linkCaption}

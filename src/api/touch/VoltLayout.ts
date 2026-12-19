@@ -54,7 +54,7 @@ const detect = (): VoltLayout => {
     return 'desktop';
 };
 
-const hasTextFocus = () => {
+export const hasTextFocus = () => {
     const active = document.activeElement;
     if (active instanceof HTMLTextAreaElement || (active instanceof HTMLElement && active.isContentEditable)) return true;
     return active instanceof HTMLInputElement && ['text', 'search', 'email', 'url', 'tel', 'number', 'password'].includes(active.type);

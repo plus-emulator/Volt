@@ -61,51 +61,12 @@ export const validateExplorerConnect = (
     return { errors, connection: { hotelUrl, roomId, readKey, writeKey } };
 };
 
-const REMEMBER_PREFIX = 'volt.variables_explorer.keys';
+// One stored value per account. The keys of older clients start with this key and a dot, so the account cleanup removes them too.
+export const REMEMBERED_KEYS_STORAGE_KEY = 'volt.variables_explorer';
 
-export const rememberedKeysStorageKey = (hotelUrl: string, roomId: number): string => `${REMEMBER_PREFIX}:${hotelUrl}:${roomId}`;
+export type RememberedExplorerKeys = Record<string, { readKey: string; writeKey: string }>;
 
-export const loadRememberedKeys = (
-    hotelUrl: string,
-    roomId: number,
-    storage: Storage | null = safeLocalStorage()
-): { readKey: string; writeKey: string } | null => {
-    if (!storage || !hotelUrl || !roomId) return null;
-
-    try {
-        const raw = storage.getItem(rememberedKeysStorageKey(hotelUrl, roomId));
-
-        if (!raw) return null;
-
-        const parsed = JSON.parse(raw) as { readKey?: unknown; writeKey?: unknown };
-
-        return {
-            readKey: typeof parsed?.readKey === 'string' ? parsed.readKey : '',
-            writeKey: typeof parsed?.writeKey === 'string' ? parsed.writeKey : ''
-        };
-    } catch {
-        return null;
-    }
-};
-
-export const saveRememberedKeys = (connection: ExplorerConnection, remember: boolean, storage: Storage | null = safeLocalStorage()): void => {
-    if (!storage) return;
-
-    const key = rememberedKeysStorageKey(connection.hotelUrl, connection.roomId);
-
-    try {
-        if (remember) storage.setItem(key, JSON.stringify({ readKey: connection.readKey, writeKey: connection.writeKey }));
-        else storage.removeItem(key);
-    } catch {}
-};
-
-function safeLocalStorage(): Storage | null {
-    try {
-        return typeof window !== 'undefined' ? window.localStorage : null;
-    } catch {
-        return null;
-    }
-}
+export const rememberedKeysEntry = (hotelUrl: string, roomId: number): string => `${hotelUrl}:${roomId}`;
 
 export const USER_TARGET_KINDS: WebApiUserTargetKind[] = ['users', 'pets', 'bots'];
 export const FURNI_TARGET_KINDS: WebApiFurniTargetKind[] = ['furni', 'wall-items', 'furni-bc', 'wall-items-bc'];

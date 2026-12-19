@@ -2,14 +2,11 @@ import { describe, expect, it } from 'vitest';
 import {
     explorerErrorMessage,
     giveableVariables,
-    loadRememberedKeys,
     addInt64,
     parseInt64,
     profileEntityId,
     profileToEntries,
-    rememberedKeysStorageKey,
     sanitizeRoomIdInput,
-    saveRememberedKeys,
     validateExplorerConnect,
     webApiEntryToHolder
 } from './variablesExplorer';
@@ -17,21 +14,6 @@ import { VariablesWebApiError, WebApiVariable } from './variablesWebApi';
 
 const HOTELS = [{ name: 'Main', url: 'https://main.example' }];
 const KEY = 'A1_b-'.repeat(8) + 'xyz';
-
-const memoryStorage = (): Storage => {
-    const map = new Map<string, string>();
-
-    return {
-        get length() {
-            return map.size;
-        },
-        clear: () => map.clear(),
-        getItem: (key) => map.get(key) ?? null,
-        key: (index) => [...map.keys()][index] ?? null,
-        removeItem: (key) => void map.delete(key),
-        setItem: (key, value) => void map.set(key, value)
-    };
-};
 
 describe('validateExplorerConnect', () => {
     it('accepts a hotel, a room id and one key', () => {
@@ -60,42 +42,6 @@ describe('validateExplorerConnect', () => {
 
     it('keeps only digits in the room id field', () => {
         expect(sanitizeRoomIdInput('12a3-4')).toBe('1234');
-    });
-});
-
-describe('remembered keys', () => {
-    const connection = { hotelUrl: 'https://main.example', roomId: 9, readKey: KEY, writeKey: '' };
-
-    it('stores keys per hotel and room only when asked', () => {
-        const storage = memoryStorage();
-
-        saveRememberedKeys(connection, false, storage);
-        expect(storage.length).toBe(0);
-
-        saveRememberedKeys(connection, true, storage);
-        expect(loadRememberedKeys('https://main.example', 9, storage)).toEqual({ readKey: KEY, writeKey: '' });
-        expect(loadRememberedKeys('https://main.example', 10, storage)).toBeNull();
-
-        saveRememberedKeys(connection, false, storage);
-        expect(storage.getItem(rememberedKeysStorageKey('https://main.example', 9))).toBeNull();
-    });
-
-    it('survives a storage that throws or holds garbage', () => {
-        const throwing = {
-            ...memoryStorage(),
-            getItem: () => {
-                throw new Error('denied');
-            },
-            setItem: () => {
-                throw new Error('denied');
-            }
-        } as Storage;
-        const garbage = memoryStorage();
-        garbage.setItem(rememberedKeysStorageKey('https://main.example', 9), '{not json');
-
-        expect(() => saveRememberedKeys(connection, true, throwing)).not.toThrow();
-        expect(loadRememberedKeys('https://main.example', 9, throwing)).toBeNull();
-        expect(loadRememberedKeys('https://main.example', 9, garbage)).toBeNull();
     });
 });
 

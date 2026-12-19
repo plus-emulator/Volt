@@ -52,7 +52,7 @@ const getAccountStorageKey = (key: string): string | null => {
 };
 
 /** Removes the stored values of `keys` for every account except `keepUserId`, including the keys of older clients. */
-const RemoveAccountLocalStorage = (keys: string[], keepUserId = 0) => {
+export const RemoveAccountLocalStorage = (keys: string[], keepUserId = 0) => {
     try {
         const storage = window.localStorage;
         const isStale = (storageKey: string) =>
