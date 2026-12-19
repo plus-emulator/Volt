@@ -10,7 +10,7 @@ import {
     UpdateMessageMessageEvent,
     UpdateThreadMessageEvent
 } from '@volt/renderer';
-import { FC, useCallback, useEffect, useRef, useState } from 'react';
+import { FC, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { GetUserProfile, LocalizeText, ReportType, SendMessageComposer } from '../../../../api';
 import hideIcon from '../../../../assets/images/groups/native/forum_forum_hide.png';
 import replyIcon from '../../../../assets/images/groups/native/forum_reply.png';
@@ -30,15 +30,12 @@ const MESSAGE_HIDDEN_BY_ADMIN = 10;
 const MESSAGE_DELETED_BY_STAFF = 20;
 const MESSAGE_NEW = -1;
 
-const ITEM_WIDTH = 515;
-// message_text: x 6 in the text container and as wide as the rest of it.
-const TEXT_WIDTH = ITEM_WIDTH - 130 - 6;
 const QUOTE_SURFACE = 0xcccccc;
 
 const toCss = (color: number) => '#' + color.toString(16).padStart(6, '0');
 
 /** MessageListView.addTextBlock: a quote is indented 20px on both sides and drawn on grey. */
-const ForumMessageBlock: FC<{ block: ForumTextBlock; background: number }> = ({ block, background }) =>
+const ForumMessageBlock: FC<{ block: ForumTextBlock; background: number; width: number }> = ({ block, background, width }) =>
 {
     // An auto size text window: int(textHeight + 4) for the field, plus its 2px margins.
     const [height, setHeight] = useState(21);
@@ -47,8 +44,8 @@ const ForumMessageBlock: FC<{ block: ForumTextBlock; background: number }> = ({ 
     const surface = block.isQuote ? QUOTE_SURFACE : background;
 
     return (
-        <div className="volt-forum__message-block" style={{ marginLeft: 6 + indent, width: TEXT_WIDTH - 2 * indent, height, background: block.isQuote ? toCss(surface) : undefined }}>
-            <GroupRichText background={surface} html={block.html} width={TEXT_WIDTH - 2 * indent - 4} x={2} y={2} onLayout={onLayout} />
+        <div className="volt-forum__message-block" style={{ marginLeft: 6 + indent, width: width - 2 * indent, height, background: block.isQuote ? toCss(surface) : undefined }}>
+            <GroupRichText background={surface} html={block.html} width={width - 2 * indent - 4} x={2} y={2} onLayout={onLayout} />
         </div>
     );
 };
@@ -86,6 +83,8 @@ export const GroupForumThreadView: FC<GroupForumThreadViewProps> = ({
     const [pageIndex, setPageIndex] = useState<number>(initialPageIndex);
     const viewportRef = useRef<HTMLDivElement>(null);
     const pendingScroll = useRef<number>(scrollIndex);
+    // MessageListView.updateItemSizesInternal: an item is 2px narrower than the list's scrollable window, so it fills the list until the scrollbar shows.
+    const [itemWidth, setItemWidth] = useState(0);
     const { report = null } = useHelp();
     const canModerate = forumData?.canModerate ?? false;
     const isStaff = forumData?.isStaff ?? false;
@@ -160,6 +159,20 @@ export const GroupForumThreadView: FC<GroupForumThreadViewProps> = ({
         if (previous) viewport.scrollTop = previous.offsetTop + previous.offsetHeight;
     }, [messages]);
 
+    useLayoutEffect(() => {
+        const viewport = viewportRef.current;
+
+        if (!viewport) return;
+
+        const measure = () => setItemWidth(viewport.clientWidth - 2);
+        const observer = new ResizeObserver(measure);
+
+        measure();
+        observer.observe(viewport);
+
+        return () => observer.disconnect();
+    }, []);
+
     useEffect(() => {
         if (!groupId || !threadId) return;
 
@@ -219,9 +232,11 @@ export const GroupForumThreadView: FC<GroupForumThreadViewProps> = ({
                         const hideAction = hideActionOf(state);
                         const actions = (hideAction ? 1 : 0) + (canReport ? 1 : 0) + (canPost ? 1 : 0);
                         const actionsWidth = actions * 22;
+                        // message_text: x 6 in the text container, which starts after the 130px author column.
+                        const textWidth = itemWidth - 130 - 6;
 
                         return (
-                            <div key={message.messageId} className="volt-forum__message">
+                            <div key={message.messageId} className="volt-forum__message" style={{ width: itemWidth }}>
                                 <div className="volt-forum__message-bar">
                                     <GroupText background={0x227aad} overrides={{ color: 0xeeeeee }} text={forumAge(message.creationTime)} x={0} y={4} />
                                     {/* reply_num: an auto size "right" text window, which AIR draws in sub-pixel mode. */}
@@ -229,7 +244,7 @@ export const GroupForumThreadView: FC<GroupForumThreadViewProps> = ({
                                         align="right"
                                         background={0x227aad}
                                         color={0xeeeeee}
-                                        style={{ position: 'absolute', left: ITEM_WIDTH - actionsWidth - 40, top: 4 }}
+                                        style={{ position: 'absolute', right: actionsWidth, top: 4 }}
                                         text={'#' + (message.messageIndex + 1)}
                                         textStyle="u_regular"
                                         width={40}
@@ -267,7 +282,7 @@ export const GroupForumThreadView: FC<GroupForumThreadViewProps> = ({
                                     </div>
                                     <div className="volt-forum__message-text" style={{ background: toCss(textColor) }}>
                                         {blocks.map((block, index) => (
-                                            <ForumMessageBlock key={index} background={textColor} block={block} />
+                                            <ForumMessageBlock key={index} background={textColor} block={block} width={textWidth} />
                                         ))}
                                     </div>
                                 </div>
