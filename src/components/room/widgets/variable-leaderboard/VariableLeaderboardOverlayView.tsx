@@ -1,31 +1,33 @@
 /*
- * The variable leaderboards drawn over the room (VariableLeaderboardController L36 and VariableLeaderboardView, roomevents/variable_leaderboard,
- * build WIN63-202610131318-860371703): one board per published overlay, anchored to its tile by VariableLeaderboardLocationProjector
- * (tile centre, offsetX in pixels, altitude up), with the page footer ('Page %page% / %pages%'), the variable selector when several
- * variables are stacked, and the loading and empty states. Dossier entry 1005.
+ * The variable leaderboards in the room (AIR 47 VariableLeaderboardController and VariableLeaderboardView): one board per published
+ * overlay, hung on its tile and scaled with the room zoom. Players cannot move a board. While a wired editor changes a leaderboard, that
+ * board shows the editor's settings and can be dragged to a new location, and the other boards fade to 35%. A box that is not published
+ * yet shows an empty board for this.
  */
-import { GetRoomEngine, IVariableLeaderboardDescriptor, Vector3d } from '@volt/renderer';
-import { FC, PropsWithChildren, ReactNode, useEffect, useMemo, useRef, useState } from 'react';
+import { IVariableLeaderboardDescriptor, IVariableLeaderboardLocation } from '@volt/renderer';
+import { FC, PointerEvent, PropsWithChildren, useEffect, useMemo, useRef, useState } from 'react';
 import { AddAnimationTickerCallback, localizeWithFallback } from '../../../../api';
 import {
     collectVariableLeaderboardPageRows,
     IVariableLeaderboardTimeLabels,
-    variableLeaderboardColumnPixelWidth,
     variableLeaderboardPageCount
 } from '../../../../api/wired/WiredVariableLeaderboard';
 import { useRoom } from '../../../../hooks';
 import { IVariableLeaderboardOverlayState, useVariableLeaderboards } from '../../../../hooks/rooms/useVariableLeaderboards';
-import { VariableLeaderboardRowView } from './VariableLeaderboardRowView';
+import { useVariableLeaderboardEditStore } from '../../../../state';
+import { projectVariableLeaderboard, unprojectVariableLeaderboard } from './VariableLeaderboardLocation';
+import { VariableLeaderboardBody, VariableLeaderboardPanelView } from './VariableLeaderboardPanelView';
 
 /** The relative times in the rows are refreshed on this clock (Controller RELATIVE_TIME_REFRESH_INTERVAL_MS). */
 const RELATIVE_TIME_REFRESH_MS = 30000;
+const FADED_OPACITY = 0.35;
 
 const MONTH_NAMES = ['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'Jun.', 'Jul.', 'Aug.', 'Sep.', 'Oct.', 'Nov.', 'Dec.'];
 
-const createTimeLabels = (): IVariableLeaderboardTimeLabels => ({
+const TIME_LABELS: IVariableLeaderboardTimeLabels = {
     minutesAgo: (minutes) => localizeWithFallback('wiredfurni.variable_leaderboard.minutes_ago', '%minutes%m ago').replace('%minutes%', `${minutes}`),
     month: (month) => localizeWithFallback(`wiredfurni.params.time.month.${month}`, MONTH_NAMES[month - 1] ?? '')
-});
+};
 
 const useNow = (intervalMs: number): number => {
     const [now, setNow] = useState(() => Date.now());
@@ -39,14 +41,26 @@ const useNow = (intervalMs: number): number => {
     return now;
 };
 
-interface VariableLeaderboardAnchorViewProps {
-    roomId: number;
-    location: IVariableLeaderboardDescriptor['location'];
+interface IDrag {
+    pointerId: number;
+    startX: number;
+    startY: number;
+    anchorX: number;
+    anchorY: number;
 }
 
-/** Places the board at the tile centre, like VariableLeaderboardLocationProjector.project: offsetX sideways, altitude upwards, scaled with the room zoom. */
-const VariableLeaderboardAnchorView: FC<PropsWithChildren<VariableLeaderboardAnchorViewProps>> = ({ roomId, location, children }) => {
+interface VariableLeaderboardAnchorViewProps {
+    roomId: number;
+    location: IVariableLeaderboardLocation;
+    faded: boolean;
+    /** Given while the board is being placed: dragging it picks a new location. */
+    onMove?: (location: IVariableLeaderboardLocation) => void;
+}
+
+/** Keeps the board's bottom centre on its location every frame, so it follows the room when the room is moved or zoomed. */
+const VariableLeaderboardAnchorView: FC<PropsWithChildren<VariableLeaderboardAnchorViewProps>> = ({ roomId, location, faded, onMove, children }) => {
     const elementRef = useRef<HTMLDivElement>(null);
+    const dragRef = useRef<IDrag | null>(null);
     const { tileX, tileY, offsetX, altitude } = location;
 
     useEffect(() => {
@@ -55,19 +69,17 @@ const VariableLeaderboardAnchorView: FC<PropsWithChildren<VariableLeaderboardAnc
 
             if (!element) return;
 
-            const geometry = GetRoomEngine().getRoomInstanceGeometry(roomId, 1);
-            const point = geometry?.getScreenPoint(new Vector3d(tileX + 0.5, tileY + 0.5, 0));
+            const anchor = projectVariableLeaderboard(roomId, { tileX, tileY, offsetX, altitude });
 
-            if (!geometry || !point) {
+            if (!anchor) {
                 element.style.visibility = 'hidden';
                 return;
             }
 
-            const scale = geometry.scale / 64;
-
             element.style.visibility = 'visible';
-            element.style.left = `${Math.round(point.x + offsetX * scale)}px`;
-            element.style.top = `${Math.round(point.y - altitude * scale)}px`;
+            element.style.left = `${Math.round(anchor.x)}px`;
+            element.style.top = `${Math.round(anchor.y)}px`;
+            element.style.transform = `translate(-50%, -100%) scale(${anchor.scale})`;
         };
 
         updatePosition();
@@ -75,8 +87,41 @@ const VariableLeaderboardAnchorView: FC<PropsWithChildren<VariableLeaderboardAnc
         return AddAnimationTickerCallback(updatePosition);
     }, [roomId, tileX, tileY, offsetX, altitude]);
 
+    const startDrag = (event: PointerEvent<HTMLDivElement>) => {
+        if (!onMove || event.button !== 0 || (event.target as HTMLElement).closest('button')) return;
+
+        const anchor = projectVariableLeaderboard(roomId, location);
+
+        if (!anchor) return;
+
+        event.currentTarget.setPointerCapture(event.pointerId);
+        dragRef.current = { pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, anchorX: anchor.x, anchorY: anchor.y };
+    };
+
+    const drag = (event: PointerEvent<HTMLDivElement>) => {
+        const current = dragRef.current;
+
+        if (!onMove || !current || current.pointerId !== event.pointerId) return;
+
+        const next = unprojectVariableLeaderboard(roomId, current.anchorX + event.clientX - current.startX, current.anchorY + event.clientY - current.startY);
+
+        if (next) onMove(next);
+    };
+
+    const endDrag = () => {
+        dragRef.current = null;
+    };
+
     return (
-        <div ref={elementRef} className="volt-variable-leaderboard-anchor" style={{ visibility: 'hidden' }}>
+        <div
+            ref={elementRef}
+            className="volt-variable-leaderboard-anchor"
+            style={{ visibility: 'hidden', opacity: faded ? FADED_OPACITY : undefined }}
+            onPointerDown={startDrag}
+            onPointerMove={drag}
+            onPointerUp={endDrag}
+            onPointerCancel={endDrag}
+        >
             {children}
         </div>
     );
@@ -84,79 +129,39 @@ const VariableLeaderboardAnchorView: FC<PropsWithChildren<VariableLeaderboardAnc
 
 interface VariableLeaderboardBoardViewProps {
     overlay: IVariableLeaderboardOverlayState;
+    /** The editor's settings while this board is being edited. */
+    descriptor: IVariableLeaderboardDescriptor;
     now: number;
     onPage: (page: number) => void;
     onSelect: (variableId: string) => void;
 }
 
-const VariableLeaderboardBoardView: FC<VariableLeaderboardBoardViewProps> = ({ overlay, now, onPage, onSelect }) => {
-    const { descriptor, selectedVariableId, page, chunks } = overlay;
-    const labels = createTimeLabels();
+const VariableLeaderboardBoardView: FC<VariableLeaderboardBoardViewProps> = ({ overlay, descriptor, now, onPage, onSelect }) => {
+    const { selectedVariableId, page, chunks } = overlay;
     const rows = useMemo(() => collectVariableLeaderboardPageRows(page, chunks), [page, chunks]);
     const pageCount = variableLeaderboardPageCount(page);
-    const pagerEnabled = page.total !== null;
-    const hasEntries = page.total !== 0 && selectedVariableId !== null;
-    const { columns, choices } = descriptor;
+    const hasTotal = page.total !== null && page.total > 0;
+    let body: VariableLeaderboardBody = 'rows';
 
-    let body: ReactNode;
-
-    if (!hasEntries) {
-        body = <div className="volt-variable-leaderboard__state">{localizeWithFallback('wiredfurni.variable_leaderboard.no_entries', 'No entries')}</div>;
-    } else if (rows === null) {
-        body = <div className="volt-variable-leaderboard__state">{localizeWithFallback('wiredfurni.variable_leaderboard.loading', 'Loading...')}</div>;
-    } else {
-        body = rows.map((row) => <VariableLeaderboardRowView key={`${row.rank}-${row.userId}`} row={row} columns={columns} now={now} labels={labels} />);
-    }
+    if (selectedVariableId === null || page.total === 0) body = 'empty';
+    else if (rows === null) body = 'loading';
 
     return (
-        <div className="volt-variable-leaderboard" data-testid="variable-leaderboard">
-            <div className="volt-variable-leaderboard__title">{descriptor.title}</div>
-            {descriptor.description && <div className="volt-variable-leaderboard__description">{descriptor.description}</div>}
-            {choices.length > 1 && (
-                <select className="volt-variable-leaderboard__select" value={selectedVariableId ?? ''} onChange={(event) => onSelect(event.target.value)}>
-                    {choices.map((choice) => (
-                        <option key={choice.variableId} value={choice.variableId}>
-                            {choice.displayName}
-                        </option>
-                    ))}
-                </select>
-            )}
-            <div className="volt-variable-leaderboard__header">
-                <div className="volt-variable-leaderboard__rank" />
-                <div className="volt-variable-leaderboard__face" />
-                {columns.map((column, index) => (
-                    <div key={index} className="volt-variable-leaderboard__cell" style={{ width: variableLeaderboardColumnPixelWidth(column.width) }}>
-                        {column.label}
-                    </div>
-                ))}
-            </div>
-            <div className="volt-variable-leaderboard__body">{body}</div>
-            <div className="volt-variable-leaderboard__footer">
-                <button
-                    type="button"
-                    className="volt-variable-leaderboard__pager"
-                    aria-label="Previous page"
-                    disabled={!pagerEnabled || page.page <= 0}
-                    onClick={() => onPage(page.page - 1)}
-                >
-                    {'‹'}
-                </button>
-                <span className="volt-variable-leaderboard__page">
-                    {localizeWithFallback('wiredfurni.variable_leaderboard.page', 'Page %page% / %pages%')
-                        .replace('%page%', `${page.page + 1}`)
-                        .replace('%pages%', `${pageCount}`)}
-                </span>
-                <button
-                    type="button"
-                    className="volt-variable-leaderboard__pager"
-                    aria-label="Next page"
-                    disabled={!pagerEnabled || page.page >= pageCount - 1}
-                    onClick={() => onPage(page.page + 1)}
-                >
-                    {'›'}
-                </button>
-            </div>
-        </div>
+        <VariableLeaderboardPanelView
+            descriptor={descriptor}
+            selectedVariableId={selectedVariableId}
+            body={body}
+            rows={rows ?? []}
+            page={page.page + 1}
+            pageCount={pageCount}
+            canPrevious={hasTotal && page.page > 0}
+            canNext={hasTotal && page.page + 1 < pageCount}
+            now={now}
+            labels={TIME_LABELS}
+            onPrevious={() => onPage(page.page - 1)}
+            onNext={() => onPage(page.page + 1)}
+            onSelect={onSelect}
+        />
     );
 };
 
@@ -166,23 +171,58 @@ const VariableLeaderboardBoardView: FC<VariableLeaderboardBoardViewProps> = ({ o
  */
 export const VariableLeaderboardOverlayView: FC<{}> = () => {
     const { roomSession = null } = useRoom();
-    const { overlays, showPage, selectVariable } = useVariableLeaderboards();
+    const edit = useVariableLeaderboardEditStore((state) => state.edit);
+    const { overlays, showPage, selectVariable } = useVariableLeaderboards(edit?.descriptor ?? null);
     const now = useNow(RELATIVE_TIME_REFRESH_MS);
+    const editedId = edit?.descriptor.overlayInstanceId ?? null;
+    const draft = edit && editedId === 0 ? edit.descriptor : null;
 
-    if (!roomSession || overlays.length === 0) return null;
+    if (!roomSession || (overlays.length === 0 && !draft)) return null;
 
     return (
         <div className="volt-variable-leaderboard-layer" data-testid="variable-leaderboard-layer">
-            {overlays.map((overlay) => (
-                <VariableLeaderboardAnchorView key={overlay.descriptor.overlayInstanceId} roomId={roomSession.roomId} location={overlay.descriptor.location}>
-                    <VariableLeaderboardBoardView
-                        overlay={overlay}
+            {overlays.map((overlay) => {
+                const overlayId = overlay.descriptor.overlayInstanceId;
+                const edited = editedId === overlayId;
+                const descriptor = edited ? edit.descriptor : overlay.descriptor;
+
+                return (
+                    <VariableLeaderboardAnchorView
+                        key={overlayId}
+                        roomId={roomSession.roomId}
+                        location={descriptor.location}
+                        faded={editedId !== null && !edited}
+                        onMove={edited ? edit.moveTo : undefined}
+                    >
+                        <VariableLeaderboardBoardView
+                            overlay={overlay}
+                            descriptor={descriptor}
+                            now={now}
+                            onPage={(page) => showPage(overlayId, page)}
+                            onSelect={(variableId) => selectVariable(overlayId, variableId)}
+                        />
+                    </VariableLeaderboardAnchorView>
+                );
+            })}
+            {draft && (
+                <VariableLeaderboardAnchorView roomId={roomSession.roomId} location={draft.location} faded={false} onMove={edit.moveTo}>
+                    <VariableLeaderboardPanelView
+                        descriptor={draft}
+                        selectedVariableId={draft.choices.length ? draft.defaultVariableId : null}
+                        body="empty"
+                        rows={[]}
+                        page={1}
+                        pageCount={1}
+                        canPrevious={false}
+                        canNext={false}
                         now={now}
-                        onPage={(page) => showPage(overlay.descriptor.overlayInstanceId, page)}
-                        onSelect={(variableId) => selectVariable(overlay.descriptor.overlayInstanceId, variableId)}
+                        labels={TIME_LABELS}
+                        onPrevious={() => undefined}
+                        onNext={() => undefined}
+                        onSelect={() => undefined}
                     />
                 </VariableLeaderboardAnchorView>
-            ))}
+            )}
         </div>
     );
 };

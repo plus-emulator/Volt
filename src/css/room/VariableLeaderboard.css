@@ -1,4 +1,4 @@
-/* Variable leaderboards drawn over the room: one board per published overlay, anchored to its tile. */
+/* Variable leaderboards in the room, drawn like AIR 47 variable_leaderboard_panel: one board per published overlay, hung on its tile. */
 
 .volt-variable-leaderboard-layer {
     position: absolute;
@@ -10,121 +10,188 @@
 
 .volt-variable-leaderboard-anchor {
     position: absolute;
-    transform: translate(-50%, -100%);
+    transform-origin: 50% 100%;
+    pointer-events: auto;
 }
 
 .volt-variable-leaderboard {
-    pointer-events: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    min-width: 180px;
-    padding: 6px 8px;
-    border: 1px solid #7a7a7a;
-    border-radius: 4px;
-    background: rgba(255, 255, 255, 0.96);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-    color: #222;
-    font-size: 11px;
-    line-height: 1.25;
-}
-
-.volt-variable-leaderboard__title {
-    font-size: 13px;
-    font-weight: 700;
-    text-align: center;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.volt-variable-leaderboard__description {
-    color: #555;
-    text-align: center;
-    overflow-wrap: anywhere;
-}
-
-.volt-variable-leaderboard__select {
-    align-self: center;
-    max-width: 100%;
-    font-size: 11px;
-}
-
-.volt-variable-leaderboard__header,
-.volt-variable-leaderboard__row {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-}
-
-.volt-variable-leaderboard__header {
-    border-bottom: 1px solid #c4c4c4;
-    font-weight: 700;
-    padding-bottom: 2px;
-}
-
-.volt-variable-leaderboard__rank {
-    width: 22px;
-    flex: 0 0 22px;
-    text-align: right;
-}
-
-.volt-variable-leaderboard__face {
-    width: 34px;
-    height: 34px;
-    flex: 0 0 34px;
-    overflow: hidden;
     position: relative;
+    user-select: none;
 }
 
-.volt-variable-leaderboard__cell {
-    flex: 0 0 auto;
+.volt-variable-leaderboard__border,
+.volt-variable-leaderboard__background,
+.volt-variable-leaderboard__content,
+.volt-variable-leaderboard__text,
+.volt-variable-leaderboard__bar,
+.volt-variable-leaderboard__bar-foot,
+.volt-variable-leaderboard__bar-face,
+.volt-variable-leaderboard__rows,
+.volt-variable-leaderboard__profile,
+.volt-variable-leaderboard__face,
+.volt-variable-leaderboard__choice-toggle,
+.volt-variable-leaderboard__pager-button,
+.volt-variable-leaderboard__choices,
+.volt-variable-leaderboard__choice-text {
+    position: absolute;
+    box-sizing: border-box;
+}
+
+/* panel_border: border style 2 in its own white. */
+.volt-variable-leaderboard__border {
+    inset: 0;
+    border: 6px solid transparent;
+    border-image: url('../../assets/images/habbo-skin/slices/border-colorless-base.png') 6 fill / 6px stretch;
+}
+
+/* panel_background: border style 5 coloured 0x252525. */
+.volt-variable-leaderboard__background {
+    inset: 4px;
+    border: 5px solid transparent;
+    border-image: url('../../assets/images/habbo-skin/slices/border-5-252525.png') 5 fill / 5px stretch;
+}
+
+/* content_bg: a round rectangle, radius 4, 0x252525 with a 2px 0x505050 stroke. */
+.volt-variable-leaderboard__content {
+    inset: 59px 5px 5px;
+    border: 4px solid transparent;
+    border-image: url('../../assets/images/wired/leaderboard/content-shape.png') 4 fill / 4px stretch;
+}
+
+.volt-variable-leaderboard__text {
+    line-height: 0;
+    text-align: left;
+    pointer-events: none;
+}
+
+/* headers_container and pager_container: border style 3 coloured 0xfafafa, the default radial gradient at half alpha and a round
+   rectangle, radius 3, 0xc8c8c8 with a 1px 0x9b9b9b stroke. */
+.volt-variable-leaderboard__bar {
+    left: 10px;
+}
+
+.volt-variable-leaderboard__bar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 3px solid transparent;
+    border-image: url('../../assets/images/habbo-skin/slices/border-slot-fafafa.png') 3 fill / 3px stretch;
+}
+
+.volt-variable-leaderboard__bar-foot {
+    inset: 19px 0 0;
+    background: #fafafa;
+}
+
+.volt-variable-leaderboard__bar-face {
+    inset: 2px 0 0;
+    background: radial-gradient(closest-side, rgb(255 255 255 / 50%), rgb(0 0 0 / 50%));
+}
+
+.volt-variable-leaderboard__bar-face::after {
+    content: '';
+    position: absolute;
+    inset: 0 2px 2px;
+    border: 3px solid transparent;
+    border-image: url('../../assets/images/wired/leaderboard/header-shape.png') 3 fill / 3px stretch;
+}
+
+.volt-variable-leaderboard__rows {
+    left: 10px;
+    top: 92px;
     overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
 }
 
-.volt-variable-leaderboard__cell--name {
-    font-weight: 700;
+.volt-variable-leaderboard__row {
+    position: relative;
+    height: 25px;
 }
 
-.volt-variable-leaderboard__body {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-height: 40px;
+.volt-variable-leaderboard__profile {
+    top: 0;
+    height: 25px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
 }
 
-.volt-variable-leaderboard__state {
-    padding: 10px 0;
-    text-align: center;
-    color: #555;
+/* face_bitmap: the 50x50 face at half size, 24x24. */
+.volt-variable-leaderboard__face {
+    left: 3px;
+    top: 1px;
+    width: 24px;
+    height: 24px;
+    overflow: hidden;
 }
 
-.volt-variable-leaderboard__footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    border-top: 1px solid #c4c4c4;
-    padding-top: 3px;
+.volt-variable-leaderboard__face img {
+    display: block;
+    width: 25px;
+    height: 25px;
 }
 
-.volt-variable-leaderboard__pager {
-    min-width: 22px;
-    height: 20px;
-    border: 1px solid #8a8a8a;
-    border-radius: 3px;
-    background: #f1f1f1;
-    line-height: 1;
+.volt-variable-leaderboard__choice-toggle {
+    top: 9px;
+    width: 20px;
+    height: 25px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: url('../../assets/images/wired/leaderboard/icon-triangle-down.png') no-repeat 5px 10px;
+    cursor: pointer;
 }
 
-.volt-variable-leaderboard__pager:disabled {
-    opacity: 0.4;
+.volt-variable-leaderboard__pager-button {
+    top: 9px;
 }
 
-.volt-variable-leaderboard__page {
-    white-space: nowrap;
+/* choice_dropdown: border style 2 coloured 0xd7d7d7 with 22px rows at (2, 2). */
+.volt-variable-leaderboard__choices {
+    top: 38px;
+    width: 225px;
+    padding: 2px;
+    z-index: 1;
+}
+
+.volt-variable-leaderboard__choices::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 6px solid transparent;
+    border-image: url('../../assets/images/habbo-skin/slices/border-colorless-d7d7d7.png') 6 fill / 6px stretch;
+}
+
+.volt-variable-leaderboard__choice {
+    position: relative;
+    display: block;
+    width: 221px;
+    height: 22px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #eeeeee;
+    cursor: pointer;
+}
+
+.volt-variable-leaderboard__choice:hover {
+    background: #d7d7d7;
+}
+
+.volt-variable-leaderboard__choice.is-selected {
+    background: #eeeeee url('../../assets/images/wired/leaderboard/icon-accept-202020.png') no-repeat 6px 5px;
+}
+
+.volt-variable-leaderboard__choice.is-selected:hover {
+    background-color: #d7d7d7;
+}
+
+.volt-variable-leaderboard__choice-text {
+    left: 26px;
+    top: 3px;
+    line-height: 0;
+    text-align: left;
 }
 
 /* Editor (WiredExtraVariableLeaderboardView): sections that collapse, a column row and a stacked-variable name row. */

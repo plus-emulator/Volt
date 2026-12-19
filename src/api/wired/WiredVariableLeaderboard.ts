@@ -513,6 +513,33 @@ export const suggestVariableLeaderboardDisplayName = (technicalName: string | nu
 export const getVariableLeaderboardDisplayName = (overrides: IVariableLeaderboardOverride[], variableId: string, technicalName: string): string =>
     overrides.find((override) => override.variableId === variableId)?.name || suggestVariableLeaderboardDisplayName(technicalName);
 
+/**
+ * The board an open editor shows (VariableLeaderboardController.createDraftDescriptor L118): the editor's settings and the stack's variables
+ * with the names they will show. The first variable is selected.
+ */
+export const createVariableLeaderboardDraftDescriptor = (
+    config: IVariableLeaderboardConfig,
+    context: IVariableLeaderboardEditorContext
+): IVariableLeaderboardDescriptor => {
+    const choices = context.choices.slice(0, VARIABLE_LEADERBOARD_MAX_CHOICES).map((choice) => ({
+        variableId: choice.variableId,
+        displayName: getVariableLeaderboardDisplayName(config.overrides, choice.variableId, choice.technicalName)
+    }));
+
+    return {
+        overlayInstanceId: context.overlayInstanceId,
+        queryRevision: 0,
+        title: config.title,
+        description: config.description,
+        location: { ...config.location },
+        sortMode: config.sortMode,
+        columns: config.columns.map((column) => ({ ...column })),
+        choices,
+        defaultVariableId: choices[0]?.variableId ?? '0',
+        pageSizeOption: config.pageSizeOption
+    };
+};
+
 /** The same as the value shown in the row (VariableLeaderboardRowView.formatValue): digits get thousands separators. */
 export const formatVariableLeaderboardValue = (raw: string | null | undefined): string => {
     if (!raw) return '';

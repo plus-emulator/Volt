@@ -29,6 +29,7 @@ export * from './traxEditorWindowStore';
 export * from './userProfileStore';
 export * from './userSettings';
 export * from './useSharedHook';
+export * from './variableLeaderboardEditStore';
 export * from './variablesExplorer';
 export * from './vaultWindowStore';
 export * from './voltBubblesHiddenStore';

@@ -17,7 +17,9 @@ import {
     IVariableLeaderboardPageState,
     isVariableLeaderboardDescriptorValid,
     moveVariableLeaderboardPage,
-    resolveVariableLeaderboardSelection
+    resolveVariableLeaderboardSelection,
+    setVariableLeaderboardPageSize,
+    VARIABLE_LEADERBOARD_PAGE_SIZES
 } from '../../api/wired/WiredVariableLeaderboard';
 import { useMessageEvent, useVoltEvent } from '../events';
 
@@ -51,10 +53,29 @@ const createOverlayState = (descriptor: IVariableLeaderboardDescriptor, selected
 /**
  * Keeps the room's variable leaderboards in step with the server: the room-open request, the descriptor snapshot, the subscribed chunks
  * and the page and variable the viewer picked. Mounted once with the room widgets; the state is dropped when the room ends.
+ * `edited` is the wired editor's version of a leaderboard while it is open: that overlay pages by the editor's page size.
  */
-export const useVariableLeaderboards = () => {
+export const useVariableLeaderboards = (edited: IVariableLeaderboardDescriptor | null = null) => {
     const [overlays, setOverlays] = useState<IVariableLeaderboardOverlayState[]>([]);
     const sentRef = useRef(new Map<number, ISentSubscription>());
+    const editedId = edited?.overlayInstanceId ?? 0;
+    const editedPageSizeOption = edited?.pageSizeOption ?? 0;
+
+    // refreshView L567: a new page size starts again on the first page; the subscription follows in the effect below.
+    useEffect(() => {
+        const pageSizeOption = (overlay: IVariableLeaderboardOverlayState) =>
+            editedId !== 0 && overlay.descriptor.overlayInstanceId === editedId ? editedPageSizeOption : overlay.descriptor.pageSizeOption;
+        const needsResize = (overlay: IVariableLeaderboardOverlayState) =>
+            overlay.page.pageSize !== (VARIABLE_LEADERBOARD_PAGE_SIZES[pageSizeOption(overlay)] ?? overlay.page.pageSize);
+
+        if (!overlays.some(needsResize)) return;
+
+        setOverlays((previous) =>
+            previous.map((overlay) =>
+                needsResize(overlay) ? { ...overlay, page: setVariableLeaderboardPageSize(overlay.page, pageSizeOption(overlay)) } : overlay
+            )
+        );
+    }, [overlays, editedId, editedPageSizeOption]);
 
     const clear = useCallback(() => {
         sentRef.current.clear();
