@@ -4,13 +4,13 @@ import {
     GetSessionDataManager,
     RoomChatSettings,
     RoomChatSettingsEvent,
-    RoomDragEvent,
     RoomObjectCategory,
     RoomObjectType,
     RoomObjectVariable,
     RoomSessionChatEvent,
     RoomUserData,
-    SystemChatStyleEnum
+    SystemChatStyleEnum,
+    Vector3d
 } from '@volt/renderer';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -232,6 +232,7 @@ const useChatWidgetState = () => {
             imageUrl,
             color
         );
+        if (roomObject) chatMessage.roomLocation = new Vector3d(roomObject.getLocation().x, roomObject.getLocation().y, roomObject.getLocation().z);
         if (userType === RoomObjectType.USER) chatMessage.imageScale = 2;
         chatMessage.textSize = getChatTextSize(chatFontScale);
         captureNativeChatCreation(chatMessage, chatSettings.mode);
@@ -312,20 +313,6 @@ const useChatWidgetState = () => {
             // Settlement is idempotent: preserve queued text, or close a failed/skipped slot.
             abandonLine(seq);
         }
-    });
-
-    useVoltEvent<RoomDragEvent>(RoomDragEvent.ROOM_DRAG, (event) => {
-        if (!chatMessages.length || event.roomId !== roomSession.roomId) return;
-
-        const offsetX = event.offsetX;
-
-        chatMessages.forEach((chat) => {
-            if (!chat.elementRef) return;
-
-            chat.left += offsetX;
-
-            if (chat.location) chat.location = { ...chat.location, x: chat.location.x + offsetX };
-        });
     });
 
     useMessageEvent<GetGuestRoomResultEvent>(GetGuestRoomResultEvent, (event) => {

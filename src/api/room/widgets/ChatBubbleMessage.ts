@@ -1,3 +1,4 @@
+import type { IVector3D } from '@volt/renderer';
 import type { ChatTextSize } from '../../../components/room/widgets/chat-input/chatTextSize';
 
 export class ChatBubbleMessage {
@@ -20,6 +21,8 @@ export class ChatBubbleMessage {
     // changing the setting never resizes bubbles already on screen.
     public textSize: ChatTextSize = null;
     public imageScale: number = 1;
+    /** Where the speaker stood: the bubble keeps its place over this spot when the view moves or zooms. */
+    public roomLocation: IVector3D = null;
 
     private _top: number = 0;
     private _left: number = 0;
