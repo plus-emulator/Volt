@@ -50,4 +50,8 @@ export class WiredConditionlayout {
     public static CHEST_HAS_ITEM_TYPE: number = 46;
     public static UI_IS_OPEN: number = 47;
     public static UI_NOT_OPEN: number = 50;
+    public static CAMERA_IS_CONTROLLED: number = 48;
+    public static USER_HAS_EFFECT: number = 49;
+    public static NOT_CAMERA_IS_CONTROLLED: number = 51;
+    public static NOT_USER_HAS_EFFECT: number = 52;
 }

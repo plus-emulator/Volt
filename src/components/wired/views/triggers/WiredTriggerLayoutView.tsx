@@ -24,6 +24,7 @@ import { WiredTriggerReceiveLinkMessageView } from './WiredTriggerReceiveLinkMes
 import { WiredTriggerReceiveSignalView } from './WiredTriggerReceiveSignalView';
 import { WiredTriggerRoomInitializedView } from './WiredTriggerRoomInitializedView';
 import { WiredTriggeScoreAchievedView } from './WiredTriggerScoreAchievedView';
+import { WiredTriggerSkipCameraView } from './WiredTriggerSkipCameraView';
 import { WiredTriggerToggleFurniView } from './WiredTriggerToggleFurniView';
 import { WiredTriggerTransactionCompleteView } from './WiredTriggerTransactionCompleteView';
 import { WiredTriggerTransactionFailView } from './WiredTriggerTransactionFailView';
@@ -100,6 +101,8 @@ export const WiredTriggerLayoutView = (code: number) => {
             return <WiredTriggerGroupMembershipView />;
         case WiredTriggerLayout.CLICK_CONTEXT_MENU:
             return <WiredTriggerClickContextMenuView />;
+        case WiredTriggerLayout.USER_SKIPS_CAMERA_CONTROL:
+            return <WiredTriggerSkipCameraView />;
     }
 
     return null;

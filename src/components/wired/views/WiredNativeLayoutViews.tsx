@@ -19,6 +19,25 @@ import { WiredActionCancelTransactionView } from './actions/WiredActionCancelTra
 import { WiredActionChangeVariableValueView } from './actions/WiredActionChangeVariableValueView';
 import { WiredActionChaseView } from './actions/WiredActionChaseView';
 import { WiredActionChatView } from './actions/WiredActionChatView';
+import {
+    WiredActionCinematicControlView,
+    WiredActionCinematicFxView,
+    WiredActionCinematicMoveView,
+    WiredActionCinematicShakeView,
+    WiredActionCinematicStopView,
+    WiredActionCinematicTargetView,
+    WiredActionCinematicZoomView
+} from './actions/cinematic/WiredActionCinematicCameraViews';
+import { WiredActionCinematicDarknessView } from './actions/cinematic/WiredActionCinematicDarknessView';
+import { WiredActionCinematicSpeechView } from './actions/cinematic/WiredActionCinematicSpeechView';
+import {
+    WiredActionGiveUserEffectSandboxView,
+    WiredActionGiveUserEffectView,
+    WiredActionMoveFurniTowardsView,
+    WiredActionSetSpeechVisibilityView,
+    WiredActionUserWalkToFurniView
+} from './actions/cinematic/WiredActionCinematicUserViews';
+import { WiredActionPlayTraxSoundView } from './actions/cinematic/WiredActionPlayTraxSoundView';
 import { WiredActionClickSettingsView } from './actions/WiredActionClickSettingsView';
 import { WiredActionControlClockView } from './actions/WiredActionControlClockView';
 import { WiredActionFleeView } from './actions/WiredActionFleeView';
@@ -195,7 +214,23 @@ export const NativeWiredActionLayoutView = (code: number) => {
         case 64: return <WiredActionSendLinkDataframeView />;  // wf_act_send_dataframe
         case 67: return <WiredActionOpenUiView />;  // wf_act_open_ui
         case 68: return <WiredActionCloseUiView />;  // wf_act_close_ui
+        case 70: return <WiredActionCinematicStopView />;  // wf_act_cine_stop_camera
+        case 71: return <WiredActionCinematicShakeView />;  // wf_act_cine_camera_shake
+        case 72: return <WiredActionCinematicMoveView />;  // wf_act_cine_move_camera
+        case 73: return <WiredActionCinematicTargetView title="wiredfurni.params.cinematic.subject" />;  // wf_act_cine_follow_object
+        case 74: return <WiredActionCinematicZoomView />;  // wf_act_cine_zoom_camera
+        case 75: return <WiredActionCinematicFxView />;  // wf_act_cine_camera_fx
+        case 76: return <WiredActionCinematicControlView />;  // wf_act_cine_control_camera
         case 77: return <WiredActionPetMoveView />;  // wf_act_pet_move
+        case 78: return <WiredActionUserWalkToFurniView />;  // wf_act_user_walk_to_furni
+        case 79: return <WiredActionCinematicDarknessView />;  // wf_act_cine_darkness
+        case 80: return <WiredActionCinematicSpeechView />;  // wf_act_cine_speech
+        case 81: return <WiredActionMoveFurniTowardsView />;  // wf_act_move_furni_towards
+        case 82: return <WiredActionSetSpeechVisibilityView />;  // wf_act_set_speech_visibility
+        case 83: return <WiredActionGiveUserEffectView />;  // wf_act_give_user_effect
+        case 84: return <WiredActionGiveUserEffectSandboxView />;  // wf_act_give_user_effect_sandbox
+        case 85: return <WiredActionPlayTraxSoundView />;  // wf_act_play_trax_sound
+        case 86: return <WiredActionCinematicTargetView title="wiredfurni.params.cinematic.speech.speakers" />;  // wf_act_cine_close_speech
         case UnreleasedWiredCode.ACTION_INVITE_TO_GROUP: return <WiredActionInviteToGroupView />;  // wf_act_invite_to_group
         case UnreleasedWiredCode.ACTION_REMOVE_FROM_GROUP: return <WiredActionRemoveFromGroupView />;  // wf_act_remove_from_group
     }

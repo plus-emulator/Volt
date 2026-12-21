@@ -37,6 +37,7 @@ export const wiredWidthMultiplier = (wiredType: string, code: number): number =>
         if (code === 64) return 1.4; // SendLinkDataframe widthModifier (WIN63-202610131318)
         if (code === 1) return 1.06; // fke:417428
         if (code === 55) return 1.2; // ake:416900
+        if (code === 80) return 1.5; // CinematicSpeech widthModifier
     }
     if (wiredType === 'extra') {
         if (code === 1005) return 1.35; // VariableLeaderboardAddon widthModifier (WIN63-202610131318)

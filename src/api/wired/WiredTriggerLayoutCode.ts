@@ -38,4 +38,5 @@ export class WiredTriggerLayout {
     public static UI_CLOSED: number = 32;
     public static UI_INPUT: number = 33;
     public static CLICK_CONTEXT_MENU: number = 35;
+    public static USER_SKIPS_CAMERA_CONTROL: number = 34;
 }
