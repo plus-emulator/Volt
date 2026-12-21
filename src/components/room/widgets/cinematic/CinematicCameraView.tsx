@@ -101,13 +101,16 @@ export const CinematicCameraView: FC<{}> = () => {
                             onClick={() => SendMessageComposer(new CinematicCameraSkipComposer())}
                         >
                             <img alt="" draggable={false} src={skipIcon} />
-                            <NativeText
-                                transparent
-                                background={0x000000}
-                                overrides={{ underline: true, color: 0xffffff }}
-                                text={LocalizeText('wired.cinematic.skip')}
-                                textStyle="bold"
-                            />
+                            {/* The renderer underlines ADVANCED text only, so this pixel font gets its underline from CSS. */}
+                            <span className="volt-cinematic__skip-text">
+                                <NativeText
+                                    transparent
+                                    background={0x000000}
+                                    overrides={{ color: 0xffffff }}
+                                    text={LocalizeText('wired.cinematic.skip')}
+                                    textStyle="bold"
+                                />
+                            </span>
                         </button>
                     )}
                 </div>

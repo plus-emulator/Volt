@@ -37,7 +37,7 @@
     align-items: flex-start;
     gap: 2px;
     height: 23px;
-    padding: 4px 6px 0;
+    padding: 4px 5px 0 6px;
     border: 0;
     background: none;
     cursor: pointer;
@@ -57,6 +57,21 @@
 
 .volt-cinematic__skip img {
     image-rendering: pixelated;
+}
+
+.volt-cinematic__skip-text {
+    position: relative;
+    display: block;
+}
+
+.volt-cinematic__skip-text::after {
+    content: "";
+    position: absolute;
+    top: 11px;
+    left: 2px;
+    right: 2px;
+    height: 1px;
+    background: #fff;
 }
 
 .volt-cinematic-speeches {
