@@ -1,0 +1,115 @@
+.volt-cinematic__bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    background: #000000;
+    pointer-events: auto;
+}
+
+.volt-cinematic__bar--top {
+    top: 0;
+}
+
+.volt-cinematic__bar--bottom {
+    bottom: 0;
+}
+
+.volt-cinematic__indicator-icon {
+    position: fixed;
+    left: 14px;
+    z-index: 61;
+    width: 32px;
+    height: 26px;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+    pointer-events: none;
+}
+
+.volt-cinematic__indicator {
+    position: fixed;
+    left: 54px;
+    z-index: 61;
+    pointer-events: none;
+}
+
+.volt-cinematic__skip {
+    position: fixed;
+    z-index: 62;
+    display: flex;
+    align-items: flex-start;
+    gap: 2px;
+    height: 23px;
+    padding: 4px 6px 0;
+    border: 0;
+    border-radius: 2px;
+    background: rgba(0, 0, 0, 0.7);
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.volt-cinematic__skip img {
+    image-rendering: pixelated;
+}
+
+.volt-cinematic-speeches {
+    position: fixed;
+    inset: 0;
+    z-index: 61;
+    pointer-events: none;
+}
+
+.volt-cinematic-speech {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    user-select: none;
+}
+
+.volt-cinematic-speech__frame {
+    position: absolute;
+    left: 0;
+    top: 0;
+    image-rendering: pixelated;
+}
+
+.volt-cinematic-speech__name {
+    position: absolute;
+    top: 3px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 20px;
+    white-space: nowrap;
+}
+
+.volt-cinematic-speech__portrait {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    overflow: hidden;
+}
+
+.volt-cinematic-speech__text {
+    position: absolute;
+    top: 38px;
+    color: #24282c;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.volt-cinematic-speech__next {
+    position: absolute;
+    height: 22px;
+    color: #24282c;
+    font-size: 16px;
+    line-height: 22px;
+    text-align: right;
+    text-decoration: underline;
+    white-space: nowrap;
+}

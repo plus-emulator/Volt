@@ -5,6 +5,7 @@ import { WidgetErrorBoundary } from '../../../common';
 import { usePollSubscriptions, useRoom, useVoltEvent } from '../../../hooks';
 import { AvatarInfoWidgetView } from './avatar-info/AvatarInfoWidgetView';
 import { BuildHeightWidgetView } from './BuildHeightWidgetView';
+import { CinematicCameraView } from './cinematic/CinematicCameraView';
 import { ChatWidgetView } from './chat/ChatWidgetView';
 import { ChatInputView } from './chat-input/ChatInputView';
 import { FurniChooserWidgetView } from './choosers/FurniChooserWidgetView';
@@ -109,6 +110,9 @@ export const RoomWidgetsView: FC<{}> = (props) => {
                     <WalkStickView />
                 </WidgetErrorBoundary>
             </div>
+            <WidgetErrorBoundary name="CinematicCamera">
+                <CinematicCameraView />
+            </WidgetErrorBoundary>
             <WidgetErrorBoundary name="AvatarInfoWidget">
                 <AvatarInfoWidgetView />
             </WidgetErrorBoundary>
