@@ -3,7 +3,6 @@ import {
     ActivityPointNotificationMessageEvent,
     BadgeReceivedEvent,
     ChatStyleNotificationMessageEvent,
-    ChestNotificationEvent,
     ClaimProductResultMessageEvent,
     ClubGiftNotificationEvent,
     ClubGiftSelectedEvent,
@@ -17,6 +16,7 @@ import {
     HotelClosedAndOpensEvent,
     HotelClosesAndWillOpenAtEvent,
     HotelWillCloseInMinutesEvent,
+    IncomeRewardNotificationEvent,
     InfoFeedEnableMessageEvent,
     MaintenanceStatusMessageEvent,
     MOTDNotificationEvent,
@@ -29,7 +29,6 @@ import {
     RespectReceivedEvent,
     RoomEnterEffect,
     RoomEnterEvent,
-    SimpleAlertMessageEvent,
     UserBannedMessageEvent,
     Vector3d,
     WiredRewardResultMessageEvent,
@@ -38,6 +37,7 @@ import {
     WiredTransactionSuccessEvent
 } from '@volt/renderer';
 import { useCallback, useState } from 'react';
+import earningsIcon from '../../assets/images/purse-swf/icons/1747_icon_earnings_png$5e39e03f65fbbb9a85bedd0d577dc12d307477063.png';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import {
     GetChatStylePreviewUrl,
@@ -326,6 +326,11 @@ const useNotificationStore = () => {
         showSingleBubble(LocalizeText(parser.added ? 'notification.chatstyles.added' : 'notification.chatstyles.removed'), NotificationBubbleType.INFO, GetChatStylePreviewUrl(parser.styleId));
     });
 
+    // New earnings wait in the vault; the bubble opens it.
+    useMessageEvent<IncomeRewardNotificationEvent>(IncomeRewardNotificationEvent, () => {
+        showSingleBubble(localizeWithFallback('notification.earning.new', 'You received new earnings! Click to check it out'), NotificationBubbleType.INFO, earningsIcon, 'habboUI/open/vault');
+    });
+
     // AIR class_1952.onRecyclerFinished: a finished recycle (status 1) shows the recycler bubble.
     useMessageEvent<RecyclerFinishedMessageEvent>(RecyclerFinishedMessageEvent, (event) => {
         if (event.getParser().recyclerFinishedStatus !== RecyclerFinishedMessageEvent.FINISHED_OK) return;
@@ -385,26 +390,6 @@ const useNotificationStore = () => {
         setBubbleAlerts((previous) => [notification, ...previous.filter((item) => item instanceof AchievementNotificationBubbleItem
             ? item.badgeCode !== parser.data.badgeCode
             : item.notificationType !== NotificationBubbleType.BADGE_RECEIVED || item.linkUrl !== parser.data.badgeCode)]);
-    });
-
-    useMessageEvent<ChestNotificationEvent>(ChestNotificationEvent, (event) => {
-        const parser = event.getParser();
-        const key = CHEST_NOTIFICATION_KEYS[parser.reason];
-
-        if (!key) return;
-
-        // A chest with no name of its own is still "your chest", so the message falls back rather
-        // than announcing an empty string.
-        const chestName = parser.chestName || LocalizeText('wiredchests.notification.unnamed');
-
-        showSingleBubble(
-            LocalizeText(
-                key,
-                ['chest', 'name', 'amount'],
-                [chestName, parser.actorName, String(parser.amount)],
-            ),
-            NotificationBubbleType.INFO,
-        );
     });
 
     // AIR notifications onWiredTransactionFail (1360): fail text with the localized reason.
@@ -722,18 +707,6 @@ const useNotificationStore = () => {
         }
     });
 
-    useMessageEvent<SimpleAlertMessageEvent>(SimpleAlertMessageEvent, (event) => {
-        const parser = event.getParser();
-
-        simpleAlert(
-            LocalizeText(parser.alertMessage),
-            NotificationAlertType.DEFAULT,
-            null,
-            null,
-            LocalizeText(parser.titleMessage ? parser.titleMessage : 'notifications.broadcast.title')
-        );
-    });
-
     useMessageEvent<WiredRewardResultMessageEvent>(WiredRewardResultMessageEvent, (event) => {
         const parser = event.getParser();
 
@@ -804,15 +777,6 @@ const useNotificationStore = () => {
         closeConfirm
     };
 };
-
-/** Reasons a chest tells its owner something, in the order the server numbers them. */
-const CHEST_NOTIFICATION_KEYS = [
-    'wiredchests.notification.full',
-    'wiredchests.notification.donation',
-    'wiredchests.notification.withdraw',
-    'wiredchests.notification.empty',
-    'wiredchests.notification.wired',
-];
 
 export const useNotificationState = () => {
     const { alerts, bubbleAlerts, confirms } = useSharedHook(useNotificationStore);

@@ -9,16 +9,16 @@ vi.mock('@volt/renderer', async () => {
 
     return {
         ...actual,
-        NavigatorSearchCloseComposer: class {
+        NavigatorAddCollapsedCategoryComposer: class {
             constructor(_code?: string) {}
         },
-        NavigatorSearchOpenComposer: class {
+        NavigatorRemoveCollapsedCategoryComposer: class {
             constructor(_code?: string) {}
         },
-        NavigatorCategoryListModeComposer: class {
+        NavigatorSearchCodeViewModeComposer: class {
             constructor(_code?: string, _mode?: number) {}
         },
-        NavigatorSettingsSaveComposer: class {
+        NavigatorWindowPreferencesComposer: class {
             constructor(_x?: number, _y?: number, _w?: number, _h?: number, _open?: boolean, _mode?: number) {}
         }
     };
@@ -48,57 +48,5 @@ describe('navigator filter shapes (smoke)', () => {
         expect(Object.keys(result.current).sort()).toEqual(
             ['categories', 'eventCategories', 'navigatorData', 'navigatorSearches', 'topLevelContext', 'topLevelContexts'].sort()
         );
-    });
-
-    it('persists the AIR quick-links pane when the user collapses it', () => {
-        useNavigatorUiStore.setState({ isOpenSavesSearches: true });
-
-        useNavigatorUiStore.getState().toggleSavesSearches();
-
-        expect(useNavigatorUiStore.getState().isOpenSavesSearches).toBe(false);
-        expect(window.localStorage.getItem('nitro.navigator.air.quickLinksOpen')).toBe('0');
-    });
-
-    it('hydrates AIR category and view preferences from local storage', () => {
-        window.localStorage.setItem('nitro.navigator.air.quickLinksOpen', '0');
-        window.localStorage.setItem('nitro.navigator.air.collapsedResults', '["popular"]');
-        window.localStorage.setItem('nitro.navigator.air.expandedResults', '["newest"]');
-        window.localStorage.setItem('nitro.navigator.air.resultViewModes', '{"popular":1}');
-        const store = useNavigatorUiStore.getState() as any;
-
-        expect(typeof store.hydrateAirPreferences).toBe('function');
-
-        store.hydrateAirPreferences();
-
-        expect(useNavigatorUiStore.getState()).toMatchObject({
-            isOpenSavesSearches: false,
-            collapsedResultCodes: ['popular'],
-            expandedResultCodes: ['newest'],
-            resultViewModes: { popular: 1 }
-        });
-    });
-
-    it('persists AIR category collapse independently for each result block', () => {
-        useNavigatorUiStore.setState({ collapsedResultCodes: [] } as any);
-        const store = useNavigatorUiStore.getState() as any;
-
-        expect(typeof store.toggleResultCollapsed).toBe('function');
-
-        store.toggleResultCollapsed('popular');
-
-        expect(useNavigatorUiStore.getState().collapsedResultCodes).toEqual(['popular']);
-        expect(window.localStorage.getItem('nitro.navigator.air.collapsedResults')).toBe('["popular"]');
-    });
-
-    it('persists a list or tile mode for each AIR result block', () => {
-        useNavigatorUiStore.setState({ resultViewModes: {} } as any);
-        const store = useNavigatorUiStore.getState() as any;
-
-        expect(typeof store.setResultViewMode).toBe('function');
-
-        store.setResultViewMode('popular', 1);
-
-        expect(useNavigatorUiStore.getState().resultViewModes).toEqual({ popular: 1 });
-        expect(window.localStorage.getItem('nitro.navigator.air.resultViewModes')).toBe('{"popular":1}');
     });
 });

@@ -3,7 +3,6 @@ import {
     ChestCoinsEvent,
     ChestFurniChunkEvent,
     ChestFurniUpdateEvent,
-    ChestLogEvent,
     ChestOpenComposer,
     ChestOpenEvent,
     ChestSaveNotificationsComposer,
@@ -51,7 +50,7 @@ import sceneMedium from '../../../../assets/images/chest/light_coins_chest_balan
 import sceneZero from '../../../../assets/images/chest/light_coins_chest_balance_zero.png';
 import bellIcon from '../../../../assets/images/chest/wired_chests_bell_icon.png';
 import gearIcon from '../../../../assets/images/chest/wired_chests_gear_icon.png';
-import { Column, Flex, LayoutCurrencyIcon, VoltCardContentView, VoltCardHeaderView, VoltCardView, PIXEL_ART_RENDERING, Text } from '../../../../common';
+import { LayoutCurrencyIcon, VoltCardHeaderView, VoltCardView, PIXEL_ART_RENDERING } from '../../../../common';
 import { useMessageEvent, useNotification, usePurse } from '../../../../hooks';
 import { useWiredToolsState } from '../../../../hooks/wired-tools/useWiredToolsState';
 import { ChestButton } from './ChestButton';
@@ -63,14 +62,6 @@ import { ChestNotificationsWindow, ChestSettingsWindow } from './chest/ChestPres
 import { ChestUpgradeView } from './chest/ChestUpgradeView';
 import { ChestWiredUpgradeView } from './chest/ChestWiredUpgradeView';
 import { FurniChestContentsView } from './chest/FurniChestContentsView';
-
-interface ChestLogRow {
-    type: string;
-    timestamp: number;
-    userName: string;
-    withdrawn: number;
-    deposited: number;
-}
 
 const CREDITS = -1;
 const NON_DIGITS = /\D/g;
@@ -163,8 +154,6 @@ export const FurnitureChestView: FC = () => {
     const [notifyMode, setNotifyMode] = useState(0);
 
     const [showUpgrade, setShowUpgrade] = useState(false);
-    const [showLog, setShowLog] = useState(false);
-    const [logRows, setLogRows] = useState<ChestLogRow[]>([]);
     const [upgradeQty, setUpgradeQty] = useState(1);
     const [showLockInfo, setShowLockInfo] = useState(false);
     const [lockInfoAnchor, setLockInfoAnchor] = useState<HTMLButtonElement>(null);
@@ -376,12 +365,6 @@ export const FurnitureChestView: FC = () => {
                 [localizeWithFallback(`wiredchests.upgrade.result.error.${ p.resultCode }`, '')],
             ),
         );
-    });
-
-    useMessageEvent<ChestLogEvent>(ChestLogEvent, (event) => {
-        const p = event.getParser();
-        setLogRows(p.rows.map((r) => ({ ...r })));
-        setShowLog(true);
     });
 
     // ChestSettingsUpdated (2159) arrives only for a successful save and closes the matching frame; a refused save
@@ -762,57 +745,6 @@ export const FurnitureChestView: FC = () => {
                     onClose={() => setShowUpgrade(false)}
                     onQuantityChange={setUpgradeQty}
                 />
-            )}
-
-            {/* ===== LOG ===== */}
-            {showLog && (
-                <VoltCardView windowName="furniture-chest-log" className="volt-widget-chest-log" theme="primary-slim" style={{ width: 520 }}>
-                    <VoltCardHeaderView headerText={LocalizeText('wiredchests.logs.title')} onCloseClick={() => setShowLog(false)} />
-                    <VoltCardContentView>
-                        <Column gap={1}>
-                            <Text small>{LocalizeText('wiredchests.logs.chest_id', ['id'], [String(itemId)])}</Text>
-                            <Flex gap={2} className="border-b pb-1">
-                                <Text bold className="w-20">
-                                    {LocalizeText('wiredchests.logs.col.type')}
-                                </Text>
-                                <Text bold className="w-24">
-                                    {LocalizeText('wiredchests.logs.col.timestamp')}
-                                </Text>
-                                <Text bold className="grow!">
-                                    {LocalizeText('wiredchests.logs.col.username')}
-                                </Text>
-                                <Text bold className="w-16">
-                                    {LocalizeText('wiredchests.logs.col.withdraws')}
-                                </Text>
-                                <Text bold className="w-16">
-                                    {LocalizeText('wiredchests.logs.col.deposits')}
-                                </Text>
-                            </Flex>
-                            {logRows.length === 0 && <Text small>{LocalizeText('wiredchests.logs.empty')}</Text>}
-                            {logRows.map((r, i) => (
-                                <Flex key={i} gap={2}>
-                                    <Text small className="w-20">
-                                        {r.type === 'withdraw'
-                                            ? LocalizeText('wiredchests.logs.type.withdraw')
-                                            : LocalizeText('wiredchests.logs.type.deposit')}
-                                    </Text>
-                                    <Text small className="w-24">
-                                        {new Date(r.timestamp * 1000).toLocaleString()}
-                                    </Text>
-                                    <Text small className="grow!">
-                                        {r.userName}
-                                    </Text>
-                                    <Text small className="w-16">
-                                        {r.withdrawn || ''}
-                                    </Text>
-                                    <Text small className="w-16">
-                                        {r.deposited || ''}
-                                    </Text>
-                                </Flex>
-                            ))}
-                        </Column>
-                    </VoltCardContentView>
-                </VoltCardView>
             )}
 
             {/* ===== WIRED UPGRADE CONFIRM (chest_wired_upgrade) ===== */}

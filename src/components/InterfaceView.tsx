@@ -53,7 +53,6 @@ export const InterfaceView: FC<PartProps['core.root']> = ({ isInRoom }) => (
         <InterfacePart id="core.game-center" />
         <InterfacePart id="core.snow-war" />
         <InterfacePart id="core.floorplan-editor" />
-        <InterfacePart id="core.trax-editor" />
         <InterfacePart id="core.install-prompt" />
     </>
 );

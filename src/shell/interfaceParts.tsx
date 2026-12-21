@@ -37,7 +37,6 @@ import { VoltInfoStandView } from '../components/room/widgets/avatar-info/infost
 import { RoomView } from '../components/room/RoomView';
 import { HabbiconHubView } from '../components/room/widgets/chat-input/HabbiconHubView';
 import { ToolbarView } from '../components/toolbar/ToolbarView';
-import { TraxEditorView } from '../components/trax-editor/TraxEditorView';
 import { UserProfileView } from '../components/user-profile/UserProfileView';
 import { UserSettingsView } from '../components/user-settings/UserSettingsView';
 import { VaultView } from '../components/vault/VaultView';
@@ -95,7 +94,6 @@ export const VOLT_PARTS: { readonly [Id in PartId]: ComponentType<PartProps[Id]>
     'core.game-center': GameCenterView,
     'core.snow-war': SnowWarView,
     'core.floorplan-editor': FloorplanEditorView,
-    'core.trax-editor': TraxEditorView,
     'core.install-prompt': InstallPromptView
 };
 

@@ -12,6 +12,8 @@ const MAX_RESULTS = 60;
 /** The official result codes of `SelfDonationResult`. */
 const RESULT_SUCCESS = 0;
 const RESULT_NOT_ALLOWED = 1;
+/** Every poster shares one furni type; the poster id picks the picture. */
+const POSTER_CLASS_NAME = 'poster';
 
 export interface WiredSelfDonationViewProps {
     onClose: () => void;
@@ -55,6 +57,7 @@ export const WiredSelfDonationView = ({ onClose }: WiredSelfDonationViewProps) =
     const [amount, setAmount] = useState(1);
     const [query, setQuery] = useState('');
     const [selected, setSelected] = useState<SelfDonationCandidate | null>(null);
+    const [posterId, setPosterId] = useState('');
     const allFurniture = useMemo(() => GetSessionDataManager().getAllFurnitureData() ?? [], []);
     const results = useMemo(() => searchFurnitureTypes(allFurniture, query), [allFurniture, query]);
 
@@ -73,11 +76,13 @@ export const WiredSelfDonationView = ({ onClose }: WiredSelfDonationViewProps) =
     });
 
     const clampedAmount = Math.min(maxAmount, Math.max(1, amount));
+    const isPoster = !!selected?.isWallItem && selected.className === POSTER_CLASS_NAME;
+    const canDonate = !!selected && (!isPoster || posterId.trim().length > 0);
 
     const donate = () => {
-        if (!selected) return;
+        if (!selected || !canDonate) return;
 
-        SendMessageComposer(new SelfDonationMessageComposer(selected.isWallItem, selected.id, '', clampedAmount));
+        SendMessageComposer(new SelfDonationMessageComposer(selected.isWallItem, selected.id, isPoster ? posterId.trim() : '', clampedAmount));
     };
 
     return (
@@ -157,6 +162,19 @@ export const WiredSelfDonationView = ({ onClose }: WiredSelfDonationViewProps) =
                         </tbody>
                     </table>
                 </div>
+                {isPoster && (
+                    <label className="volt-wired-self-donation__row flex items-center gap-2 text-[12px]">
+                        <Text bold>{localizeWithFallback('selfdonation.poster_id', 'Poster id')}:</Text>
+                        <input
+                            aria-label="Poster id"
+                            className="w-[120px] rounded border border-[#b8b2a4] bg-white px-2 py-[2px] text-[12px]"
+                            type="text"
+                            maxLength={20}
+                            value={posterId}
+                            onChange={(event) => setPosterId(event.target.value)}
+                        />
+                    </label>
+                )}
                 <div className="volt-wired-self-donation__footer flex items-center justify-between gap-2">
                     <Text small>
                         {selected
@@ -167,7 +185,7 @@ export const WiredSelfDonationView = ({ onClose }: WiredSelfDonationViewProps) =
                         <Button variant="secondary" onClick={onClose}>
                             {localizeWithFallback('generic.cancel', 'Cancel')}
                         </Button>
-                        <Button disabled={!selected} onClick={donate}>
+                        <Button disabled={!canDonate} onClick={donate}>
                             {localizeWithFallback('selfdonation.donate', 'Donate')}
                         </Button>
                     </div>

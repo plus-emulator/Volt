@@ -10,13 +10,13 @@ vi.mock('@volt/renderer', async () => {
 
     return {
         ...actual,
-        NavigatorSearchCloseComposer: class {
+        NavigatorAddCollapsedCategoryComposer: class {
             constructor(_code?: string) {}
         },
-        NavigatorSearchOpenComposer: class {
+        NavigatorRemoveCollapsedCategoryComposer: class {
             constructor(_code?: string) {}
         },
-        NavigatorCategoryListModeComposer: class {
+        NavigatorSearchCodeViewModeComposer: class {
             constructor(_code?: string, _mode?: number) {}
         }
     };

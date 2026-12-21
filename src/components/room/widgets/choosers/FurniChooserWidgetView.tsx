@@ -1,12 +1,11 @@
 import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@volt/renderer';
 import { FC, useEffect } from 'react';
 import { chooserSelectionVisualizer, LocalizeText } from '../../../../api';
-import { useFurniChooserWidget, useRoom } from '../../../../hooks';
+import { useFurniChooserWidget } from '../../../../hooks';
 import { ChooserWidgetView } from './ChooserWidgetView';
 
 export const FurniChooserWidgetView: FC<{}> = (props) => {
     const { items = null, onClose = null, selectItem = null, populateChooser = null } = useFurniChooserWidget();
-    const { roomSession = null } = useRoom();
 
     useEffect(() => {
         const linkTracker: ILinkEventTracker = {
@@ -37,7 +36,6 @@ export const FurniChooserWidgetView: FC<{}> = (props) => {
                 chooserSelectionVisualizer.clearAll();
                 onClose();
             }}
-            pickallFurni={roomSession?.isRoomOwner}
             type="furni"
         />
     );

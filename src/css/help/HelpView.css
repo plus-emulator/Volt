@@ -221,7 +221,6 @@
 }
 .volt-help .help-index-icon--faq { top: 378px; }
 .volt-help .help-index-icon--sanction { top: 406px; }
-.volt-help .help-index-icon--reports { top: 434px; }
 
 .volt-help .help-index-link {
     position: absolute;
@@ -241,7 +240,6 @@
 }
 .volt-help .help-index-link--faq { top: 377px; }
 .volt-help .help-index-link--sanction { top: 404px; }
-.volt-help .help-index-link--reports { top: 432px; }
 
 .volt-help .help-reported-user {
     position: absolute;

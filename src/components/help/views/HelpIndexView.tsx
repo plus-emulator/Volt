@@ -109,8 +109,8 @@ export const HelpIndexView: FC<{ onClose: () => void }> = ({ onClose }) => {
             previous ? { ...previous, currentStep: ReportState.SELECT_USER } : createHelpReportDraft(ReportType.BULLY, ReportState.SELECT_USER)
         );
     };
-    const requestStatus = (reports: boolean) => {
-        SendMessageComposer(new GetCfhStatusMessageComposer(reports));
+    const requestSanctionStatus = () => {
+        SendMessageComposer(new GetCfhStatusMessageComposer());
         onClose();
     };
     return (
@@ -142,17 +142,9 @@ export const HelpIndexView: FC<{ onClose: () => void }> = ({ onClose }) => {
                 <HelpText text={LocalizeText('help.main.faq.link.text')} textStyle="u_bold" size={14} underline maxWidth={354} />
             </button>
             <img className="help-index-icon help-index-icon--sanction" src={linkIcon} alt="" draggable={false} />
-            <button type="button" className="help-index-link help-index-link--sanction" onClick={() => requestStatus(false)}>
+            <button type="button" className="help-index-link help-index-link--sanction" onClick={requestSanctionStatus}>
                 <HelpText text={LocalizeText('help.main.my.sanction.status')} textStyle="u_bold" size={14} underline maxWidth={354} />
             </button>
-            {GetConfigurationValue<boolean>('my.reports.status.enabled', false) && (
-                <>
-                    <img className="help-index-icon help-index-icon--reports" src={linkIcon} alt="" draggable={false} />
-                    <button type="button" className="help-index-link help-index-link--reports" onClick={() => requestStatus(true)}>
-                        <HelpText text={LocalizeText('help.main.my.reports.status')} textStyle="u_bold" size={14} underline maxWidth={354} />
-                    </button>
-                </>
-            )}
         </div>
     );
 };

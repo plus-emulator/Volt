@@ -1745,10 +1745,6 @@ html[data-volt-device='phone'] .volt-catalog-window {
         -webkit-line-clamp: 2;
     }
 
-    .volt-catalog-phone-detail-heading .volt-catalog-product-details-badges {
-        flex-direction: row;
-    }
-
     .volt-catalog-phone-price {
         position: relative;
         flex: none;

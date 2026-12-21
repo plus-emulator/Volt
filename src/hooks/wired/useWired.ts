@@ -7,7 +7,6 @@ import {
     GetSessionDataManager,
     IFurnitureData,
     IRoomObject,
-    OpenMessageComposer,
     RoomObjectCategory,
     RoomObjectVariable,
     Triggerable,
@@ -19,7 +18,6 @@ import {
     WiredFurniActionEvent,
     WiredFurniConditionEvent,
     WiredFurniTriggerEvent,
-    WiredOpenEvent,
     WiredSaveSuccessEvent,
     WiredValidationErrorEvent
 } from '@volt/renderer';
@@ -352,12 +350,6 @@ const useWiredState = () => {
             return newFurniIds;
         });
     };
-
-    useMessageEvent<WiredOpenEvent>(WiredOpenEvent, (event) => {
-        const parser = event.getParser();
-
-        SendMessageComposer(new OpenMessageComposer(parser.stuffId));
-    });
 
     useMessageEvent<WiredSaveSuccessEvent>(WiredSaveSuccessEvent, (event) => {
         const parser = event.getParser();

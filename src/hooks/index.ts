@@ -1,6 +1,5 @@
 export * from './achievements';
 export * from './avatar-editor';
-export * from './buildheight/useBuildHeight';
 export * from './camera';
 export * from './catalog';
 export * from './chat-history';
@@ -21,7 +20,6 @@ export * from './rooms/promotes';
 export * from './rooms/widgets';
 export * from './rooms/widgets/furniture';
 export * from './session';
-export * from './traxeditor/useTraxEditor';
 export * from './useChatWindow';
 export * from './useDevicePixelRatio';
 export * from './useKeyboardMovement';

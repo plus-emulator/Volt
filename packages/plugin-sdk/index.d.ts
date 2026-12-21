@@ -1079,7 +1079,6 @@ export interface PartProps {
     'core.game-center': {};
     'core.snow-war': {};
     'core.floorplan-editor': {};
-    'core.trax-editor': {};
     'core.install-prompt': {};
 }
 

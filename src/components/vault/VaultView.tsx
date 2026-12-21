@@ -1,13 +1,12 @@
 import {
-    ClaimAllEarningsRewardsComposer,
-    ClaimEarningsRewardComposer,
-    EarningsCenterEvent,
-    EarningsClaimResultEvent,
+    ClaimIncomeRewardComposer,
     GetCommunication,
+    GetIncomeRewardStatusComposer,
     GetSessionDataManager,
-    IEarningsEntry,
-    IEarningsReward,
-    RequestEarningsCenterComposer,
+    IIncomeReward,
+    IncomeRewardClaimResponseEvent,
+    IncomeRewardNotificationEvent,
+    IncomeRewardStatusEvent,
     VoltEventType
 } from '@volt/renderer';
 import { CSSProperties, FC, ReactElement, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -20,12 +19,11 @@ import imgCredit from '../../assets/images/vault/earnings-credit.png';
 import imgDucket from '../../assets/images/vault/earnings-ducket.png';
 import imgPresent from '../../assets/images/vault/earnings-present.png';
 import imgGames from '../../assets/images/vault/games.png';
-import imgGeneric from '../../assets/images/vault/generic.png';
 import imgHcpayday from '../../assets/images/vault/hcpayday.png';
 import imgLevel from '../../assets/images/vault/levelprogression.png';
 import imgMarketplace from '../../assets/images/vault/marketplace.png';
 import imgSurprise from '../../assets/images/vault/surprise.png';
-import { LayoutCurrencyIcon, VoltCardHeaderView, VoltCardView } from '../../common';
+import { VoltCardHeaderView, VoltCardView } from '../../common';
 import { NativeText } from '../../common/native-text/NativeText';
 import { useMessageEvent, useNotification, usePurse, useVoltEvent } from '../../hooks';
 import { useThemeLookActive } from '../../plugins/useThemeLookActive';
@@ -38,38 +36,36 @@ const localizeWithFallback = (key: string, fallback: string) =>
 };
 
 // A native slot of a row: duckets and credits are the two fixed icons of vault_view_xml, the product slot counts bonus-bag style items.
-type SlotKind = 'pixels' | 'credits' | 'product';
+type SlotKind = 'duckets' | 'credits' | 'product';
 
 interface EarningCategory {
-    // Wire categoryKey — MUST match the emulator contract
-    // (emulatore/docs/earnings-packet-contract.md).
-    key: string;
+    // The reward category byte of the income reward packets.
+    id: number;
     // Standard gamedata localization key (ExternalTexts). 'label' is only the
     // fallback shown when the key is missing in the active texts.
     textKey: string;
     label: string;
     img: string;
-    // The slots vault_view_xml lays out for the matching v75 row.
+    // The slots vault_view_xml lays out for the row.
     slots: SlotKind[];
-    // The Plus backend has these rows with no v75 counterpart (Club & Work) or with a v75 condition (Games).
-    isBackendOnly?: boolean;
     needsGameEarnings?: boolean;
 }
 
-// vault_view_xml order (dailygift, games, achievements, marketplace, habboclub, levelprogression, donation, bonusbag, surprise). The categories are the Plus
-// backend's keys; 'club_job' has no v75 row and stays a labelled backend row so no earned reward is hidden. Amounts and claimable state come from the
-// server (EarningsCenterEvent).
+const CLAIM_ALL = -1;
+const DUCKETS = 0;
+const CREDITS = 1;
+
+// vault_view_xml order. Amounts and the claimable state come from the server (IncomeRewardStatusEvent).
 const CATEGORIES: EarningCategory[] = [
-    { key: 'daily_gift', textKey: 'earnings.dailygift.label', label: 'Daily gift', img: imgDailygift, slots: ['pixels'] },
-    { key: 'games', textKey: 'earnings.games.label', label: 'Games', img: imgGames, slots: ['credits'], needsGameEarnings: true },
-    { key: 'achievements', textKey: 'earnings.achievements.label', label: 'Achievements', img: imgAchievements, slots: ['pixels', 'credits'] },
-    { key: 'marketplace', textKey: 'earnings.marketplace.label', label: 'Marketplace', img: imgMarketplace, slots: ['credits'] },
-    { key: 'hc_payday', textKey: 'earnings.hc.label', label: 'HC payday bonus', img: imgHcpayday, slots: ['credits'] },
-    { key: 'level_progress', textKey: 'earnings.levelprogression.label', label: 'Level progression', img: imgLevel, slots: ['pixels', 'credits'] },
-    { key: 'donations', textKey: 'earnings.donations.label', label: 'Donations', img: imgDonations, slots: ['credits'] },
-    { key: 'bonus_bag', textKey: 'earnings.bonusbag.label', label: 'Bonus bag', img: imgBonusbag, slots: ['product'] },
-    { key: 'mystery_boxes', textKey: 'earnings.surpriseboxes.label', label: 'Surprise boxes', img: imgSurprise, slots: ['pixels', 'credits'] },
-    { key: 'club_job', textKey: 'earnings.clubwork.label', label: 'Club & Work', img: imgGeneric, slots: ['credits'], isBackendOnly: true }
+    { id: 1, textKey: 'earnings.dailygift.label', label: 'Daily gift', img: imgDailygift, slots: ['duckets'] },
+    { id: 11, textKey: 'earnings.games.label', label: 'Games', img: imgGames, slots: ['credits'], needsGameEarnings: true },
+    { id: 2, textKey: 'earnings.achievements.label', label: 'Achievements', img: imgAchievements, slots: ['duckets', 'credits'] },
+    { id: 3, textKey: 'earnings.marketplace.label', label: 'Marketplace', img: imgMarketplace, slots: ['credits'] },
+    { id: 4, textKey: 'earnings.hc.label', label: 'HC payday bonus', img: imgHcpayday, slots: ['credits'] },
+    { id: 5, textKey: 'earnings.levelprogression.label', label: 'Level progression', img: imgLevel, slots: ['duckets', 'credits'] },
+    { id: 8, textKey: 'earnings.donations.label', label: 'Donations', img: imgDonations, slots: ['credits'] },
+    { id: 7, textKey: 'earnings.bonusbag.label', label: 'Bonus bag', img: imgBonusbag, slots: ['product'] },
+    { id: 9, textKey: 'earnings.surpriseboxes.label', label: 'Surprise boxes', img: imgSurprise, slots: ['duckets', 'credits'] }
 ];
 
 interface Slot {
@@ -82,73 +78,21 @@ const nativeIcon = (src: string, size: number, className = '') => (
     <img alt="" className={`volt-vault-air__icon ${className}`} draggable={false} height={size} src={src} width={size} />
 );
 
-// A reward that a native slot does not cover (diamonds, HC days, a currency the v75 row has no slot for) keeps its own slot, so nothing earned is hidden.
-const extraRewardIcon = (reward: IEarningsReward): ReactElement | null =>
-{
-    switch (reward.type)
+const sumOf = (rewards: IIncomeReward[], type: number) =>
+    rewards.filter((reward) => reward.rewardType === type).reduce((sum, reward) => sum + reward.amount, 0);
+
+const buildSlots = (category: EarningCategory, rewards: IIncomeReward[]): Slot[] =>
+    category.slots.map((kind) =>
     {
-        case 'credits':
-            return nativeIcon(imgCredit, 22);
-        case 'pixels':
-            return nativeIcon(imgDucket, 22);
-        case 'points':
-            return <LayoutCurrencyIcon type={reward.pointsType} />;
-        case 'hc_days':
-            return <LayoutCurrencyIcon type="hc" />;
-        default:
-            return nativeIcon(imgPresent, 24, 'is-product');
-    }
-};
+        if (kind === 'duckets') return { id: kind, amount: sumOf(rewards, DUCKETS), icon: nativeIcon(imgDucket, 22) };
+        if (kind === 'credits') return { id: kind, amount: sumOf(rewards, CREDITS), icon: nativeIcon(imgCredit, 22) };
 
-const MAX_SLOTS = 3;
-
-const buildSlots = (category: EarningCategory, rewards: IEarningsReward[]): Slot[] =>
-{
-    const slots: Slot[] = category.slots.map((kind) =>
-    {
-        if (kind === 'pixels')
-            return {
-                id: kind,
-                amount: rewards.filter((reward) => reward.type === 'pixels').reduce((sum, reward) => sum + reward.amount, 0),
-                icon: nativeIcon(imgDucket, 22)
-            };
-        if (kind === 'credits')
-            return {
-                id: kind,
-                amount: rewards.filter((reward) => reward.type === 'credits').reduce((sum, reward) => sum + reward.amount, 0),
-                icon: nativeIcon(imgCredit, 22)
-            };
-
-        return {
-            id: kind,
-            amount: rewards.filter((reward) => reward.type === 'badge' || reward.type === 'item').length,
-            icon: nativeIcon(imgPresent, 24, 'is-product')
-        };
+        return { id: kind, amount: rewards.filter((reward) => !!reward.productCode).length, icon: nativeIcon(imgPresent, 24, 'is-product') };
     });
-    const covered = new Set<string>(category.slots.flatMap((kind) => (kind === 'product' ? ['badge', 'item'] : [kind])));
-    const extra = new Map<string, Slot>();
 
-    for (const reward of rewards)
-    {
-        if (covered.has(reward.type)) continue;
-
-        const id = `${reward.type}:${reward.pointsType}`;
-        const known = extra.get(id);
-
-        if (known) known.amount += reward.amount;
-        else extra.set(id, { id, amount: reward.amount, icon: extraRewardIcon(reward) });
-    }
-
-    const all = [...slots, ...extra.values()];
-
-    // The row has room for three slots before the Claim button; any further reward types are counted on one present slot instead of being drawn under it.
-    if (all.length <= MAX_SLOTS) return all;
-
-    const folded = all.slice(MAX_SLOTS - 1);
-    const count = rewards.filter((reward) => folded.some((slot) => slot.id === reward.type || slot.id === `${reward.type}:${reward.pointsType}` || (slot.id === 'product' && (reward.type === 'badge' || reward.type === 'item')))).length;
-
-    return [...all.slice(0, MAX_SLOTS - 1), { id: 'more', amount: count, icon: nativeIcon(imgPresent, 24, 'is-product') }];
-};
+// Like Habbo, a category can be claimed while it holds duckets, credits or a product.
+const isClaimable = (rewards: IIncomeReward[]) =>
+    rewards.some((reward) => ((reward.rewardType === DUCKETS || reward.rewardType === CREDITS) && reward.amount > 0) || !!reward.productCode);
 
 const WINDOW_WIDTH = 422;
 const ROW_PITCH = 37;
@@ -193,21 +137,17 @@ const VaultButton: FC<VaultButtonProps> = ({ label, disabled, kind, style, onCli
     </button>
 );
 
-const ducketsOf = (entry: IEarningsEntry | null) =>
-    (entry?.rewards ?? []).filter((reward) => reward.type === 'pixels').reduce((sum, reward) => sum + reward.amount, 0);
-
 export const VaultView: FC<{}> = () =>
 {
     const themed = useThemeLookActive();
     const touch = IsTouchLayout(useVoltLayout());
     const isVisible = useVaultWindowStore((state) => state.isVisible);
     const changeVisibility = useVaultWindowStore((state) => state.setVisible);
-    const [entries, setEntries] = useState<IEarningsEntry[]>([]);
-    const [pending, setPending] = useState<ReadonlySet<string>>(new Set());
-    const pendingRef = useRef<ReadonlySet<string>>(pending);
-    const entriesRef = useRef<IEarningsEntry[]>(entries);
-    // The categories a claim-all covers; it is released once every one of them answered.
-    const allExpectedRef = useRef<Set<string>>(new Set());
+    const [rewards, setRewards] = useState<IIncomeReward[]>([]);
+    // The categories with a claim in flight; CLAIM_ALL stands for a claim of every category.
+    const [pending, setPending] = useState<ReadonlySet<number>>(new Set());
+    const pendingRef = useRef<ReadonlySet<number>>(pending);
+    const rewardsRef = useRef<IIncomeReward[]>(rewards);
     const { getCurrencyAmount } = usePurse();
     const { showConfirm = null } = useNotification();
     const getCurrencyRef = useRef(getCurrencyAmount);
@@ -217,56 +157,55 @@ export const VaultView: FC<{}> = () =>
     {
         getCurrencyRef.current = getCurrencyAmount;
         pendingRef.current = pending;
-        entriesRef.current = entries;
+        rewardsRef.current = rewards;
     });
 
-    const entriesByKey = useMemo(() =>
+    const rewardsByCategory = useMemo(() =>
     {
-        const map = new Map<string, IEarningsEntry>();
-        for (const entry of entries) map.set(entry.categoryKey, entry);
-        return map;
-    }, [entries]);
+        const map = new Map<number, IIncomeReward[]>();
 
-    // Games stays hidden like v75 unless wired.game_earnings is on; a games entry that holds rewards is shown anyway.
+        for (const reward of rewards) map.set(reward.rewardCategory, [...(map.get(reward.rewardCategory) ?? []), reward]);
+
+        return map;
+    }, [rewards]);
+
+    // Games stays hidden like Habbo unless wired.game_earnings is on; a games row that holds rewards is shown anyway.
     const showGames = GetConfigurationValue<boolean>('wired.game_earnings', false);
     const visibleCategories = useMemo(
-        () => CATEGORIES.filter((category) =>
-        {
-            const entry = entriesByKey.get(category.key);
-
-            // A row v75 does not have is shown only while the backend really holds something in it.
-            if (category.isBackendOnly) return !!entry && (entry.rewards.length > 0 || entry.claimable);
-
-            return !category.needsGameEarnings || showGames || (entry?.rewards.length ?? 0) > 0;
-        }),
-        [entriesByKey, showGames]
+        () => CATEGORIES.filter((category) => !category.needsGameEarnings || showGames || rewardsByCategory.has(category.id)),
+        [rewardsByCategory, showGames]
     );
 
-    const claimable = useCallback((entry: IEarningsEntry | undefined) => !!entry && entry.enabled && entry.claimable, []);
-    const anyClaimable = useMemo(() => entries.some((entry) => claimable(entry) && !pending.has(entry.categoryKey)), [entries, pending, claimable]);
-
-    useMessageEvent<EarningsCenterEvent>(
-        EarningsCenterEvent,
-        useCallback((event: EarningsCenterEvent) =>
-        {
-            const parser = event.getParser();
-            if (!parser) return;
-            setEntries(parser.entries ?? []);
-        }, [])
+    const anyClaimable = useMemo(
+        () => [...rewardsByCategory].some(([category, list]) => isClaimable(list) && !pending.has(category)),
+        [rewardsByCategory, pending]
     );
 
-    const commitPending = useCallback((next: ReadonlySet<string>) =>
+    const commitPending = useCallback((next: ReadonlySet<number>) =>
     {
         pendingRef.current = next;
         setPending(next);
     }, []);
+
+    useMessageEvent<IncomeRewardStatusEvent>(
+        IncomeRewardStatusEvent,
+        useCallback((event: IncomeRewardStatusEvent) => setRewards(event.getParser()?.rewards ?? []), [])
+    );
+
+    // New earnings while the window is open: ask for the fresh amounts, like Habbo.
+    useMessageEvent<IncomeRewardNotificationEvent>(
+        IncomeRewardNotificationEvent,
+        useCallback(() =>
+        {
+            if (useVaultWindowStore.getState().isVisible) SendMessageComposer(new GetIncomeRewardStatusComposer());
+        }, [])
+    );
 
     // A closed window forgets claims that were in flight. The store calls this in the same task as the close, not after the next commit.
     useEffect(() => useVaultWindowStore.subscribe((state, previous) =>
     {
         if (state.isVisible || !previous.isVisible) return;
 
-        allExpectedRef.current = new Set();
         commitPending(new Set());
     }), [commitPending]);
 
@@ -277,54 +216,26 @@ export const VaultView: FC<{}> = () =>
         {
             if (GetCommunication().connection.connectionState.phase === 'connected') return;
 
-            allExpectedRef.current = new Set();
             commitPending(new Set());
         }, [commitPending])
     );
 
-    // A claim result releases the buttons it covers: a refused claim re-enables them, a successful one zeroes the entry (the server's refreshed entry wins).
-    useMessageEvent<EarningsClaimResultEvent>(
-        EarningsClaimResultEvent,
-        useCallback((event: EarningsClaimResultEvent) =>
+    // A paid claim empties what it covered; a refused one only releases its button.
+    useMessageEvent<IncomeRewardClaimResponseEvent>(
+        IncomeRewardClaimResponseEvent,
+        useCallback((event: IncomeRewardClaimResponseEvent) =>
         {
             const parser = event.getParser();
+
             if (!parser) return;
 
-            setEntries((prev) =>
-            {
-                const next = prev.slice();
+            const category = parser.rewardCategory;
 
-                for (const result of parser.results)
-                {
-                    if (result.hasEntry && result.entry)
-                    {
-                        const idx = next.findIndex((e) => e.categoryKey === result.entry.categoryKey);
-                        if (idx >= 0) next[idx] = result.entry;
-                        else next.push(result.entry);
-                    }
-                    else if (result.success)
-                    {
-                        // No refreshed entry but the claim worked — mark it spent.
-                        const idx = next.findIndex((e) => e.categoryKey === result.categoryKey);
-                        if (idx >= 0) next[idx] = { ...next[idx], claimable: false, rewards: [] };
-                    }
-                }
-
-                return next;
-            });
+            if (parser.result) setRewards((previous) => (category === CLAIM_ALL ? [] : previous.filter((reward) => reward.rewardCategory !== category)));
 
             const next = new Set(pendingRef.current);
 
-            for (const result of parser.results)
-            {
-                next.delete(result.categoryKey);
-                allExpectedRef.current.delete(result.categoryKey);
-            }
-
-            // A claim-all is released only by the answers for every category it covered; the packet contract has no aggregate marker, so a result
-            // for a category it did not cover (or for no known category) never releases it. A window close/reopen or a dropped connection does.
-            if (next.has('*') && allExpectedRef.current.size === 0) next.delete('*');
-
+            next.delete(category);
             commitPending(next);
         }, [commitPending])
     );
@@ -332,7 +243,7 @@ export const VaultView: FC<{}> = () =>
     // Ask the server for fresh earnings every time the window opens.
     useEffect(() =>
     {
-        if (isVisible) SendMessageComposer(new RequestEarningsCenterComposer());
+        if (isVisible) SendMessageComposer(new GetIncomeRewardStatusComposer());
     }, [isVisible]);
 
     // What a claim asked for: it only counts while the window is still the same opening, the same signed-in user and the same connection.
@@ -349,8 +260,11 @@ export const VaultView: FC<{}> = () =>
         };
     }, []);
 
-    // v75 asks before a claim that would push the duckets over the soft limit (earning.exceeding_limit). The approval is for the numbers shown when it was
-    // asked: if the earnings or the purse changed while the dialog was open, the claim asks again instead of sending under the old approval.
+    const ducketsIn = useCallback((category: number) =>
+        sumOf(rewardsRef.current.filter((reward) => category === CLAIM_ALL || reward.rewardCategory === category), DUCKETS), []);
+
+    // Habbo asks before a claim that would push the duckets over the soft limit (earning.exceeding_limit). The approval is for the numbers shown when it
+    // was asked: if the earnings or the purse changed while the dialog was open, the claim asks again instead of sending under the old approval.
     const confirmDucketLimit = useCallback(
         (isCurrent: () => boolean, readDuckets: () => number, perform: () => void) =>
         {
@@ -405,67 +319,45 @@ export const VaultView: FC<{}> = () =>
         [showConfirm]
     );
 
-    // The button is disabled the moment the claim is sent; the result (or closing the window) releases it. One claim-all or any row claim in flight blocks the others.
-    const startPending = useCallback((key: string) =>
+    // The button is disabled the moment the claim is sent; the answer (or closing the window) releases it. A claim of everything blocks the rows and
+    // waits for the rows in flight.
+    const startPending = useCallback((category: number) =>
     {
         const current = pendingRef.current;
 
-        if (key === '*' ? current.size > 0 : current.has(key) || current.has('*')) return false;
+        if (category === CLAIM_ALL ? current.size > 0 : current.has(category) || current.has(CLAIM_ALL)) return false;
 
-        const next = new Set(current);
-
-        next.add(key);
-        commitPending(next);
+        commitPending(new Set(current).add(category));
 
         return true;
     }, [commitPending]);
 
-    // A confirmed claim runs later than the click: it only counts if it is still the asking opening/user/connection and the entry is still claimable.
-    const claimOne = useCallback(
-        (categoryKey: string) =>
+    // A confirmed claim runs later than the click: it only counts if it is still the asking opening, user and connection, and there is still
+    // something to claim.
+    const claim = useCallback(
+        (category: number) =>
         {
             const isCurrent = captureAsk();
-            const find = () => entriesRef.current.find((entry) => entry.categoryKey === categoryKey);
+            const covered = () => rewardsRef.current.filter((reward) => category === CLAIM_ALL || reward.rewardCategory === category);
 
             confirmDucketLimit(
                 isCurrent,
-                () => ducketsOf(find() ?? null),
+                () => ducketsIn(category),
                 () =>
                 {
-                    if (!isCurrent() || !claimable(find())) return;
-                    if (!startPending(categoryKey)) return;
+                    if (!isCurrent() || !isClaimable(covered()) || !startPending(category)) return;
 
-                    SendMessageComposer(new ClaimEarningsRewardComposer(categoryKey));
+                    SendMessageComposer(new ClaimIncomeRewardComposer(category));
                 }
             );
         },
-        [captureAsk, confirmDucketLimit, claimable, startPending]
+        [captureAsk, confirmDucketLimit, ducketsIn, startPending]
     );
-
-    const claimAll = useCallback(() =>
-    {
-        const isCurrent = captureAsk();
-        const covered = () => entriesRef.current.filter((entry) => claimable(entry));
-
-        confirmDucketLimit(
-            isCurrent,
-            () => covered().reduce((sum, entry) => sum + ducketsOf(entry), 0),
-            () =>
-            {
-                const keys = covered().map((entry) => entry.categoryKey);
-
-                if (!isCurrent() || !keys.length || !startPending('*')) return;
-
-                allExpectedRef.current = new Set(keys);
-                SendMessageComposer(new ClaimAllEarningsRewardsComposer());
-            }
-        );
-    }, [captureAsk, confirmDucketLimit, claimable, startPending]);
 
     if (!isVisible) return null;
 
     const title = localizeWithFallback('earnings.title', 'Earnings');
-    const claim = localizeWithFallback('earnings.claim.button', 'Claim');
+    const claimLabel = localizeWithFallback('earnings.claim.button', 'Claim');
     const canClaimAll = anyClaimable && !pending.size;
 
     if (!themed && !touch)
@@ -488,12 +380,12 @@ export const VaultView: FC<{}> = () =>
                 <div className="volt-vault-air-content">
                     {visibleCategories.map((category, index) =>
                     {
-                        const entry = entriesByKey.get(category.key);
-                        const canClaim = claimable(entry) && !pending.has(category.key) && !pending.has('*');
-                        const slots = buildSlots(category, entry?.rewards ?? []);
+                        const list = rewardsByCategory.get(category.id) ?? [];
+                        const canClaim = isClaimable(list) && !pending.has(category.id) && !pending.has(CLAIM_ALL);
+                        const slots = buildSlots(category, list);
 
                         return (
-                            <div key={category.key} className="volt-vault-air__row" data-category={category.key} style={{ top: index * ROW_PITCH }}>
+                            <div key={category.id} className="volt-vault-air__row" data-category={category.id} style={{ top: index * ROW_PITCH }}>
                                 <div className="volt-vault-air__extended" />
                                 <div className="volt-vault-air__label">
                                     <CategoryIcon src={category.img} />
@@ -509,7 +401,7 @@ export const VaultView: FC<{}> = () =>
                                         </div>
                                     </div>
                                 ))}
-                                <VaultButton disabled={!canClaim} kind="claim" label={claim} style={{ left: 339, top: 4, width: 60, height: 28 }} onClick={() => claimOne(category.key)} />
+                                <VaultButton disabled={!canClaim} kind="claim" label={claimLabel} style={{ left: 339, top: 4, width: 60, height: 28 }} onClick={() => claim(category.id)} />
                             </div>
                         );
                     })}
@@ -518,7 +410,7 @@ export const VaultView: FC<{}> = () =>
                         kind="claim-all"
                         label={localizeWithFallback('earning.claim_all', 'Claim All')}
                         style={{ left: 154, top: rowCount * ROW_PITCH + 8, width: 73, height: 30 }}
-                        onClick={claimAll}
+                        onClick={() => claim(CLAIM_ALL)}
                     />
                 </div>
             </VoltCardView>
@@ -537,18 +429,18 @@ export const VaultView: FC<{}> = () =>
             <VoltCardHeaderView headerText={title} onCloseClick={() => changeVisibility(false)} />
             <div className="volt-vault-content">
                 {visibleCategories.map((category) => {
-                    const entry = entriesByKey.get(category.key);
-                    const canClaim = claimable(entry) && !pending.has(category.key) && !pending.has('*');
+                    const list = rewardsByCategory.get(category.id) ?? [];
+                    const canClaim = isClaimable(list) && !pending.has(category.id) && !pending.has(CLAIM_ALL);
                     const label = localizeWithFallback(category.textKey, category.label);
 
                     return (
-                        <div key={category.key} className="volt-vault__row" data-category={category.key}>
+                        <div key={category.id} className="volt-vault__row" data-category={category.id}>
                             <div className="volt-vault__label">
                                 <img alt="" draggable={false} src={category.img} />
                                 {label}
                             </div>
                             <div className="volt-vault__rewards">
-                                {buildSlots(category, entry?.rewards ?? []).map((slot) => (
+                                {buildSlots(category, list).map((slot) => (
                                     <span key={slot.id} className="volt-vault__slot">
                                         {slot.icon}
                                         <span>{slot.amount}</span>
@@ -556,14 +448,14 @@ export const VaultView: FC<{}> = () =>
                                 ))}
                             </div>
                             <button
-                                aria-label={`${claim} ${label}`}
+                                aria-label={`${claimLabel} ${label}`}
                                 className="volt-native-button"
                                 data-volt-part="button"
                                 disabled={!canClaim}
                                 type="button"
-                                onClick={() => claimOne(category.key)}
+                                onClick={() => claim(category.id)}
                             >
-                                {claim}
+                                {claimLabel}
                             </button>
                         </div>
                     );
@@ -574,7 +466,7 @@ export const VaultView: FC<{}> = () =>
                 data-volt-part="button"
                 disabled={!canClaimAll}
                 type="button"
-                onClick={claimAll}
+                onClick={() => claim(CLAIM_ALL)}
             >
                 {localizeWithFallback('earning.claim_all', 'Claim All')}
             </button>

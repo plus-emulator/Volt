@@ -11,8 +11,9 @@ import {
     WIRED_STYLE_OPTIONS,
     wiredStyleTitle
 } from '../../api';
+import { Permission } from '../../api/permissions';
 import { HabboDropMenuView } from '../../common/dropmenu/HabboDropMenuView';
-import { useNotification, useRoom, useWiredTools } from '../../hooks';
+import { useHasPermission, useNotification, useRoom, useWiredTools } from '../../hooks';
 import { WiredMenuButton, WiredMenuCheckbox, WiredMenuItem, WiredMenuPanel, WiredMenuTitle } from './WiredMenuParts';
 
 const WIRED_ACCESS_EVERYONE = 1;
@@ -26,7 +27,7 @@ interface RoomAccessOption {
 }
 
 export interface WiredToolsSettingsTabViewProps {
-    /** Opens the sandbox self-donation tool; the button shows when `wired.selfdonation.enabled` is on. */
+    /** Opens the sandbox self-donation tool; the button shows when `wired.selfdonation.enabled` is on and the user has `catalog.self_donation`. */
     onOpenSelfDonation?: () => void;
 }
 
@@ -115,7 +116,8 @@ export const WiredToolsSettingsTabView: FC<WiredToolsSettingsTabViewProps> = ({ 
         () => buildTimezoneOptions(selectedTimeZone, serverTimeZone, GetConfigurationValue<string>('wired.timezones', '')),
         [selectedTimeZone, serverTimeZone]
     );
-    const showSelfDonation = !!onOpenSelfDonation && GetConfigurationValue<boolean>('wired.selfdonation.enabled', false);
+    const canSelfDonate = useHasPermission(Permission.CatalogSelfDonation);
+    const showSelfDonation = !!onOpenSelfDonation && canSelfDonate && GetConfigurationValue<boolean>('wired.selfdonation.enabled', false);
 
     const forced = forcedAccess(roomSettings.modifyMask, roomSettings.inspectMask);
     const shownModifyMask = roomSettings.modifyMask | forced.modify;

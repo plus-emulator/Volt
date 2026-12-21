@@ -1,12 +1,14 @@
-import { NavigatorCategoryListModeComposer, NavigatorSearchCloseComposer, NavigatorSearchOpenComposer, NavigatorSettingsSaveComposer } from '@volt/renderer';
+import {
+    NavigatorAddCollapsedCategoryComposer,
+    NavigatorRemoveCollapsedCategoryComposer,
+    NavigatorSearchCodeViewModeComposer,
+    NavigatorWindowPreferencesComposer
+} from '@volt/renderer';
 import { SendMessageComposer } from '../../api';
 import { useRoomCreatorStore } from '../../components/navigator/views/navigatorRoomCreatorStore';
 import { createVoltStore } from '../../state/createVoltStore';
 
-const QUICK_LINKS_STORAGE_KEY = 'nitro.navigator.air.quickLinksOpen';
-const COLLAPSED_RESULTS_STORAGE_KEY = 'nitro.navigator.air.collapsedResults';
 const EXPANDED_RESULTS_STORAGE_KEY = 'nitro.navigator.air.expandedResults';
-const RESULT_VIEW_MODES_STORAGE_KEY = 'nitro.navigator.air.resultViewModes';
 const NAVIGATOR_MIN_HEIGHT = 500;
 const NAVIGATOR_DEFAULT_HEIGHT = 628;
 
@@ -19,22 +21,6 @@ const queueSearch = (code: string, filter: string, refresh = false) => ({
     needsSearch: true,
     searchRequest: { code, filter, refresh }
 });
-
-const persistBooleanPreference = (key: string, value: boolean) => {
-    try {
-        window.localStorage.setItem(key, value ? '1' : '0');
-    } catch {}
-};
-
-const readBooleanPreference = (key: string, fallback: boolean) => {
-    try {
-        const value = window.localStorage.getItem(key);
-
-        return value === null ? fallback : value !== '0';
-    } catch {
-        return fallback;
-    }
-};
 
 const readResultCodeList = (key: string): string[] => {
     try {
@@ -50,22 +36,6 @@ const persistResultCodeList = (key: string, codes: string[]) => {
     try {
         window.localStorage.setItem(key, JSON.stringify(codes));
     } catch {}
-};
-
-const readResultViewModes = (): Record<string, number> => {
-    try {
-        const value = JSON.parse(window.localStorage.getItem(RESULT_VIEW_MODES_STORAGE_KEY) ?? '{}');
-
-        if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
-
-        return Object.entries(value).reduce<Record<string, number>>((modes, [code, mode]) => {
-            if (mode === 0 || mode === 1) modes[code] = mode;
-
-            return modes;
-        }, {});
-    } catch {
-        return {};
-    }
 };
 
 export type NavigatorUiState = {
@@ -116,12 +86,13 @@ export type NavigatorUiActions = {
     setTab(code: string): void;
     setFilter(value: string): void;
     setSearch(code: string, filter: string): void;
-    hydrateAirPreferences(): void;
+    hydrateExpandedResults(): void;
     applyServerSettings(settings: { openSearches: boolean; windowX: number; windowY: number; windowHeight: number }): void;
     persistWindowSettings(bounds: { x: number; y: number; width: number; height: number }): void;
     toggleResultCollapsed(code: string): void;
     setResultCollapsed(code: string, collapsed: boolean): void;
     setResultViewMode(code: string, mode: number): void;
+    applyCollapsedCategories(codes: string[]): void;
 };
 
 export const useNavigatorUiStore = createVoltStore<NavigatorUiState & NavigatorUiActions>()((set) => ({
@@ -167,14 +138,7 @@ export const useNavigatorUiStore = createVoltStore<NavigatorUiState & NavigatorU
     toggleRoomInfo: () => set((s) => ({ isRoomInfoOpen: !s.isRoomInfoOpen })),
     setRoomLinkOpen: (open) => set({ isRoomLinkOpen: open }),
     toggleRoomLink: () => set((s) => ({ isRoomLinkOpen: !s.isRoomLinkOpen })),
-    toggleSavesSearches: () =>
-        set((s) => {
-            const isOpenSavesSearches = !s.isOpenSavesSearches;
-
-            persistBooleanPreference(QUICK_LINKS_STORAGE_KEY, isOpenSavesSearches);
-
-            return { isOpenSavesSearches };
-        }),
+    toggleSavesSearches: () => set((s) => ({ isOpenSavesSearches: !s.isOpenSavesSearches })),
     setLoading: (loading) => set({ isLoading: loading }),
     markReady: () => set({ isReady: true }),
     markInitDone: () => set({ needsInit: false }),
@@ -210,13 +174,7 @@ export const useNavigatorUiStore = createVoltStore<NavigatorUiState & NavigatorU
     setTab: (code) => set({ ...queueSearch(code, ''), isCreatorOpen: false }),
     setFilter: (value) => set((state) => queueSearch(state.currentTabCode, value)),
     setSearch: (code, filter) => set({ ...queueSearch(code, filter), isCreatorOpen: false }),
-    hydrateAirPreferences: () =>
-        set({
-            isOpenSavesSearches: readBooleanPreference(QUICK_LINKS_STORAGE_KEY, false),
-            collapsedResultCodes: readResultCodeList(COLLAPSED_RESULTS_STORAGE_KEY),
-            expandedResultCodes: readResultCodeList(EXPANDED_RESULTS_STORAGE_KEY),
-            resultViewModes: readResultViewModes()
-        }),
+    hydrateExpandedResults: () => set({ expandedResultCodes: readResultCodeList(EXPANDED_RESULTS_STORAGE_KEY) }),
     applyServerSettings: (settings) =>
         set({
             isOpenSavesSearches: settings.openSearches,
@@ -226,7 +184,7 @@ export const useNavigatorUiStore = createVoltStore<NavigatorUiState & NavigatorU
         }),
     persistWindowSettings: (bounds) => {
         const state = useNavigatorUiStore.getState();
-        SendMessageComposer(new NavigatorSettingsSaveComposer(bounds.x, bounds.y, bounds.width, bounds.height, state.isOpenSavesSearches, 0));
+        SendMessageComposer(new NavigatorWindowPreferencesComposer(bounds.x, bounds.y, bounds.width, bounds.height, state.isOpenSavesSearches, 0));
     },
     toggleResultCollapsed: (code) =>
         set((state) => {
@@ -236,9 +194,8 @@ export const useNavigatorUiStore = createVoltStore<NavigatorUiState & NavigatorU
                 ? state.expandedResultCodes.filter((item) => item !== code)
                 : [...state.expandedResultCodes.filter((item) => item !== code), code];
 
-            persistResultCodeList(COLLAPSED_RESULTS_STORAGE_KEY, collapsedResultCodes);
             persistResultCodeList(EXPANDED_RESULTS_STORAGE_KEY, expandedResultCodes);
-            SendMessageComposer(collapsed ? new NavigatorSearchCloseComposer(code) : new NavigatorSearchOpenComposer(code));
+            SendMessageComposer(collapsed ? new NavigatorAddCollapsedCategoryComposer(code) : new NavigatorRemoveCollapsedCategoryComposer(code));
 
             return { collapsedResultCodes, expandedResultCodes };
         }),
@@ -251,9 +208,8 @@ export const useNavigatorUiStore = createVoltStore<NavigatorUiState & NavigatorU
                 ? state.expandedResultCodes.filter((item) => item !== code)
                 : [...state.expandedResultCodes.filter((item) => item !== code), code];
 
-            persistResultCodeList(COLLAPSED_RESULTS_STORAGE_KEY, collapsedResultCodes);
             persistResultCodeList(EXPANDED_RESULTS_STORAGE_KEY, expandedResultCodes);
-            SendMessageComposer(collapsed ? new NavigatorSearchCloseComposer(code) : new NavigatorSearchOpenComposer(code));
+            SendMessageComposer(collapsed ? new NavigatorAddCollapsedCategoryComposer(code) : new NavigatorRemoveCollapsedCategoryComposer(code));
 
             return { collapsedResultCodes, expandedResultCodes };
         }),
@@ -261,12 +217,13 @@ export const useNavigatorUiStore = createVoltStore<NavigatorUiState & NavigatorU
         set((state) => {
             const resultViewModes = { ...state.resultViewModes, [code]: mode === 1 ? 1 : 0 };
 
-            try {
-                window.localStorage.setItem(RESULT_VIEW_MODES_STORAGE_KEY, JSON.stringify(resultViewModes));
-            } catch {}
-
-            SendMessageComposer(new NavigatorCategoryListModeComposer(code, resultViewModes[code]));
+            SendMessageComposer(new NavigatorSearchCodeViewModeComposer(code, resultViewModes[code]));
 
             return { resultViewModes };
-        })
+        }),
+    applyCollapsedCategories: (codes) =>
+        set((state) => ({
+            collapsedResultCodes: codes,
+            expandedResultCodes: state.expandedResultCodes.filter((item) => !codes.includes(item))
+        }))
 }));

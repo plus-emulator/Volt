@@ -40,9 +40,7 @@ vi.mock('@volt/renderer', () => {
         RoomWidgetFurniInfoUsagePolicyEnum: { EVERYBODY: 2, CONTROLLER: 1 },
         CrackableDataType: class {},
         CreateLinkEvent: vi.fn(),
-        RoomRemoveBackgroundComposer: class {},
         SetObjectDataMessageComposer: class {},
-        UpdateFurniturePositionComposer: class {},
         GetSessionDataManager: () => ({ getPermissionsSnapshot: () => new Map() }),
         GetCommunication: () => ({
             registerMessageEvent: (event: any) => state.listeners.add(event),

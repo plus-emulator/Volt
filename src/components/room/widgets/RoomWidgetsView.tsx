@@ -4,7 +4,6 @@ import { DispatchUiEvent, RoomWidgetUpdateRoomObjectEvent } from '../../../api';
 import { WidgetErrorBoundary } from '../../../common';
 import { usePollSubscriptions, useRoom, useVoltEvent } from '../../../hooks';
 import { AvatarInfoWidgetView } from './avatar-info/AvatarInfoWidgetView';
-import { BuildHeightWidgetView } from './BuildHeightWidgetView';
 import { CinematicCameraView } from './cinematic/CinematicCameraView';
 import { ChatWidgetView } from './chat/ChatWidgetView';
 import { ChatInputView } from './chat-input/ChatInputView';
@@ -17,7 +16,6 @@ import { FurnitureLabelSettingsView } from './furniture-label/FurnitureLabelSett
 import { FurnitureLabelWidgetView } from './furniture-label/FurnitureLabelWidgetView';
 import { PetPackageWidgetView } from './pet-package/PetPackageWidgetView';
 import { PollWidgetView } from './poll/PollWidgetView';
-import { RoomKeybindView } from './RoomKeybindView';
 import { RoomFilterWordsWidgetView } from './room-filter-words/RoomFilterWordsWidgetView';
 import { RoomThumbnailWidgetView } from './room-thumbnail/RoomThumbnailWidgetView';
 import { RoomToolsWidgetView } from './room-tools/RoomToolsWidgetView';
@@ -123,14 +121,8 @@ export const RoomWidgetsView: FC<{}> = (props) => {
             <WidgetErrorBoundary name="ChatInput">
                 <ChatInputView />
             </WidgetErrorBoundary>
-            <WidgetErrorBoundary name="RoomKeybind">
-                <RoomKeybindView />
-            </WidgetErrorBoundary>
             <WidgetErrorBoundary name="DoorbellWidget">
                 <DoorbellWidgetView />
-            </WidgetErrorBoundary>
-            <WidgetErrorBoundary name="BuildHeightWidget">
-                <BuildHeightWidgetView />
             </WidgetErrorBoundary>
             <WidgetErrorBoundary name="TouchPlacement">
                 <TouchPlacementView />
