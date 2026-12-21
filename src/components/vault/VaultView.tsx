@@ -51,7 +51,9 @@ interface EarningCategory {
     img: string;
     // The slots vault_view_xml lays out for the row.
     slots: SlotKind[];
-    // The setting that shows the row.
+    // The static_bitmap y inside the label box.
+    iconTop?: number;
+    // The setting that shows the row. Rewards that can be claimed always show it.
     shownBy?: string;
 }
 
@@ -64,7 +66,7 @@ const CREDITS = 1;
 const CATEGORIES: EarningCategory[] = [
     { id: 1, textKey: 'earnings.dailygift.label', label: 'Daily gift', img: imgDailygift, slots: ['duckets'] },
     { id: 11, textKey: 'earnings.games.label', label: 'Games', img: imgGames, slots: ['credits'], shownBy: 'wired.game_earnings' },
-    { id: WIRED_CHESTS, textKey: 'earnings.wiredchest.label', label: 'Wired chests', img: imgWiredChest, slots: ['credits'] },
+    { id: WIRED_CHESTS, textKey: 'earnings.wiredchest.label', label: 'Wired chests', img: imgWiredChest, slots: ['credits'], iconTop: 2 },
     { id: 2, textKey: 'earnings.achievements.label', label: 'Achievements', img: imgAchievements, slots: ['duckets', 'credits'] },
     { id: 3, textKey: 'earnings.marketplace.label', label: 'Marketplace', img: imgMarketplace, slots: ['credits'] },
     { id: 4, textKey: 'earnings.hc.label', label: 'HC payday bonus', img: imgHcpayday, slots: ['credits'] },
@@ -73,7 +75,7 @@ const CATEGORIES: EarningCategory[] = [
     { id: 7, textKey: 'earnings.bonusbag.label', label: 'Bonus bag', img: imgBonusbag, slots: ['product'] },
     { id: 9, textKey: 'earnings.surpriseboxes.label', label: 'Surprise boxes', img: imgSurprise, slots: ['duckets', 'credits'] },
     { id: 10, textKey: 'earnings.snowstorm.label', label: 'Snowstorm', img: imgSnowstorm, slots: ['duckets', 'product'], shownBy: 'games_icon_enabled' },
-    { id: 13, textKey: 'earnings.agency.label', label: 'Agencies', img: imgAgency, slots: ['credits'], shownBy: 'wired.game_earnings' }
+    { id: 13, textKey: 'earnings.agency.label', label: 'Agencies', img: imgAgency, slots: ['credits'], iconTop: 3, shownBy: 'wired.game_earnings' }
 ];
 
 interface Slot {
@@ -107,8 +109,8 @@ const ROW_PITCH = 37;
 // vault_view_xml: 422x536 for twelve rows, 37px per row; the window is as tall as the rows it shows.
 const windowHeight = (rows: number) => 92 + ROW_PITCH * rows;
 
-/** static_bitmap 32x32 at (1,1): the bitmap sits in the middle of it, rounded down. */
-const CategoryIcon: FC<{ src: string }> = ({ src }) =>
+/** static_bitmap 32x32 at (1,top): the bitmap sits in the middle of it, rounded down. */
+const CategoryIcon: FC<{ src: string; top?: number }> = ({ src, top = 1 }) =>
 {
     const [size, setSize] = useState<[number, number]>([32, 32]);
 
@@ -118,7 +120,7 @@ const CategoryIcon: FC<{ src: string }> = ({ src }) =>
             className="volt-vault-air__category-icon"
             draggable={false}
             src={src}
-            style={{ left: -4 + Math.floor((32 - size[0]) / 2), top: -4 + Math.floor((32 - size[1]) / 2) }}
+            style={{ left: -4 + Math.floor((32 - size[0]) / 2), top: top - 5 + Math.floor((32 - size[1]) / 2) }}
             onLoad={(event) => setSize([event.currentTarget.naturalWidth, event.currentTarget.naturalHeight])}
         />
     );
@@ -182,9 +184,11 @@ export const VaultView: FC<{}> = () =>
     const visibleCategories = useMemo(
         () =>
             CATEGORIES.filter(({ id, shownBy }) =>
-                id === WIRED_CHESTS ? hasWiredChests : !shownBy || GetConfigurationValue<boolean>(shownBy, false)
+                id === WIRED_CHESTS
+                    ? hasWiredChests
+                    : !shownBy || GetConfigurationValue<boolean>(shownBy, false) || isClaimable(rewardsByCategory.get(id) ?? [])
             ),
-        [hasWiredChests]
+        [hasWiredChests, rewardsByCategory]
     );
 
     const anyClaimable = useMemo(
@@ -407,7 +411,7 @@ export const VaultView: FC<{}> = () =>
                             <div key={category.id} className="volt-vault-air__row" data-category={category.id} style={{ top: index * ROW_PITCH }}>
                                 <div className="volt-vault-air__extended" />
                                 <div className="volt-vault-air__label">
-                                    <CategoryIcon src={category.img} />
+                                    <CategoryIcon src={category.img} top={category.iconTop} />
                                     <div className="volt-vault-air__label-text">
                                         <NativeText background={0xffffff} text={localizeWithFallback(category.textKey, category.label)} textStyle="u_bold" />
                                     </div>
