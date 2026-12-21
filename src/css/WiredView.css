@@ -3594,21 +3594,64 @@
 }
 
 /* AIR allowScrolling: the sections scroll between the summary and the Ready/Cancel row. */
+.volt-wired.volt-wired--official.volt-wired--native-layout .volt-wired__body.has-scroll {
+    gap: 0;
+    padding-top: 0;
+}
+
 .volt-wired__scroll {
-    display: flex;
-    flex-direction: column;
+    position: relative;
+    flex: none;
     overflow-x: hidden;
     overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: #5c5c5c transparent;
 }
 
-.volt-wired__scroll::-webkit-scrollbar {
-    width: 10px;
+/* ScrollListPreset: a visible scrollbar takes 9px plus a 3px margin from the list width. */
+.volt-wired__scroll.is-overflowing {
+    margin-right: 3px;
 }
 
-.volt-wired__scroll::-webkit-scrollbar-thumb {
-    border: 2px solid transparent;
-    border-radius: 5px;
-    background: #5c5c5c padding-box;
+/* FramePreset puts a section spacer before the first and after the last scrolled section. */
+.volt-wired__scroll-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 5px 0;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    .volt-wired__scroll {
+        scrollbar-width: thin;
+        scrollbar-color: #453b3b #fff;
+    }
+}
+
+/* The AIR wired scrollbar: a 9px white rail with a lilac edge and a 5px dark lift, no arrow buttons. */
+.volt-wired__scroll::-webkit-scrollbar,
+.has-classic-scrollbar .volt-wired__scroll::-webkit-scrollbar {
+    width: 9px !important;
+    background: transparent !important;
+}
+
+.volt-wired__scroll::-webkit-scrollbar-button,
+.has-classic-scrollbar .volt-wired__scroll::-webkit-scrollbar-button:single-button:vertical:decrement,
+.has-classic-scrollbar .volt-wired__scroll::-webkit-scrollbar-button:single-button:vertical:increment {
+    display: none !important;
+    height: 0 !important;
+}
+
+.volt-wired__scroll::-webkit-scrollbar-track,
+.has-classic-scrollbar .volt-wired__scroll::-webkit-scrollbar-track:vertical {
+    border: 1px solid #c9c5d2 !important;
+    border-radius: 4px !important;
+    background: #fff !important;
+}
+
+.volt-wired__scroll::-webkit-scrollbar-thumb,
+.has-classic-scrollbar .volt-wired__scroll::-webkit-scrollbar-thumb:vertical,
+.has-classic-scrollbar .volt-wired__scroll::-webkit-scrollbar-thumb:vertical:hover,
+.has-classic-scrollbar .volt-wired__scroll::-webkit-scrollbar-thumb:vertical:active {
+    border: 2px solid transparent !important;
+    border-radius: 4px !important;
+    background: #453b3b padding-box !important;
 }

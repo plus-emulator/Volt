@@ -1,5 +1,5 @@
 import { CreateLinkEvent, GetRoomEngine, GetSessionDataManager } from '@volt/renderer';
-import { CSSProperties, FC, PropsWithChildren, ReactNode, useEffect, useRef, useState } from 'react';
+import { CSSProperties, FC, PropsWithChildren, ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
     isWiredVolterStyle,
@@ -126,6 +126,33 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
         GetRoomEngine().areaSelectionManager.deactivate();
     };
 
+    const isScrolling = allowScrolling && isNative && !isTouch;
+    const summaryRef = useRef<HTMLDivElement>(null);
+    const footerRef = useRef<HTMLDivElement>(null);
+    const scrollRef = useRef<HTMLDivElement>(null);
+    const scrollContentRef = useRef<HTMLDivElement>(null);
+    const [scrollLayout, setScrollLayout] = useState({ chrome: 0, overflow: false });
+
+    // AIR FramePreset: the sticky header and footer share the screen height / 1.8 cap with the list.
+    useLayoutEffect(() => {
+        const scroll = scrollRef.current;
+        const content = scrollContentRef.current;
+
+        if(!scroll || !content) return;
+
+        const update = () => {
+            const chrome = (summaryRef.current?.offsetHeight ?? 0) + (footerRef.current?.offsetHeight ?? 0);
+            const overflow = content.offsetHeight > scroll.clientHeight;
+
+            setScrollLayout(previous => (previous.chrome === chrome && previous.overflow === overflow ? previous : { chrome, overflow }));
+        };
+        const observer = new ResizeObserver(update);
+
+        for(const node of [scroll, content, summaryRef.current, footerRef.current]) if(node) observer.observe(node);
+        update();
+
+        return () => observer.disconnect();
+    }, [isScrolling]);
     const pendingConfirmation = useRef<object | null>(null);
     // A pending dialog cannot commit into a different editor or a closed editor.
     useEffect(() => () => { pendingConfirmation.current = null; }, [trigger]);
@@ -329,14 +356,19 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
         </>
     );
 
-    const scrolledSections =
-        allowScrolling && isNative && !isTouch ? (
-            <div className="volt-wired__scroll" style={{ maxHeight: Math.trunc(globalThis.screen.height / 1.8) }}>
+    const scrolledSections = isScrolling ? (
+        <div
+            ref={scrollRef}
+            className={`volt-wired__scroll ${scrollLayout.overflow ? 'is-overflowing' : ''}`}
+            style={{ maxHeight: Math.max(0, Math.trunc(globalThis.screen.height / 1.8) - scrollLayout.chrome) }}
+        >
+            <div ref={scrollContentRef} className="volt-wired__scroll-content">
                 {bodySections}
             </div>
-        ) : (
-            bodySections
-        );
+        </div>
+    ) : (
+        bodySections
+    );
 
     const actionButtons = (
         <div className="flex items-center gap-1 volt-wired__actions">
@@ -369,7 +401,7 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
                 menuItems={shellMenuItems}
             />
             <VoltCardContentView classNames={['volt-wired__content']} gap={0}>
-                <div className="volt-wired__section volt-wired__summary" style={headerControls ? { gap: 5, alignItems: 'center' } : undefined}>
+                <div ref={summaryRef} className="volt-wired__section volt-wired__summary" style={headerControls ? { gap: 5, alignItems: 'center' } : undefined}>
                     {shellStyle === 'illumina' && (
                         <div className="volt-wired__banner" aria-hidden="true">
                             <WiredBannerCanvas />
@@ -404,14 +436,14 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
                         </button>
                     </div>
                 )}
-                <div className="volt-wired__body">
+                <div className={`volt-wired__body ${isScrolling ? 'has-scroll' : ''}`}>
                     {isWiredVolterStyle(shellStyle) && shellStyle !== 'volter' ? (
                         <WiredVolterBorderView shellStyle={shellStyle}>{scrolledSections}</WiredVolterBorderView>
                     ) : scrolledSections}
                     {!isTouch && (
                         <>
                             {!isNative && <div className="volt-wired__divider volt-wired__footer-divider" />}
-                            <div className={isNative ? 'volt-wired__native-footer' : 'contents'}>
+                            <div ref={footerRef} className={isNative ? 'volt-wired__native-footer' : 'contents'}>
                                 {isNative && <WiredSplitter />}
                                 {actionButtons}
                             </div>
