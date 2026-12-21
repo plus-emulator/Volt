@@ -12,7 +12,7 @@ import { Column } from '../../common';
 import { loadNativeFont, measureNativeText } from '../../common/native-text/NativeFont';
 import { NativeText } from '../../common/native-text/NativeText';
 import { nativeTextStyles } from '../../common/native-text/NativeTextStyles';
-import { usePurse } from '../../hooks';
+import { useCinematicCameraControlled, usePurse } from '../../hooks';
 import { openPluginSettings, PluginScreenPartsView, usePluginSettingsTabs } from '../../plugins/PluginSlots';
 import { CurrencyView } from './views/CurrencyView';
 import { SeasonalView } from './views/SeasonalView';
@@ -44,6 +44,7 @@ export const PurseView: FC<{}> = (props) => {
     const isPhone = IsPhoneLayout(useVoltLayout());
     const [isCompactOpen, setIsCompactOpen] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
+    const cinematicControlled = useCinematicCameraControlled();
 
     useEffect(() => {
         if (!isPhone || !isCompactOpen) return;
@@ -136,6 +137,62 @@ export const PurseView: FC<{}> = (props) => {
 
     if (!purse) return null;
 
+    const settingsMenu = (
+        <div className="volt-purse-menu">
+            <button type="button" className="volt-purse-menu__item" onClick={() => openSettingsSection('audio')}>
+                {localizeWithFallback('widget.memenu.settings.audio', 'Sound settings')}
+            </button>
+            <button type="button" className="volt-purse-menu__item" onClick={() => openSettingsSection('chat')}>
+                {localizeWithFallback('widget.memenu.settings.chat', 'Chat settings')}
+            </button>
+            <button type="button" className="volt-purse-menu__item" onClick={() => openSettingsSection('other')}>
+                {localizeWithFallback('widget.memenu.settings.other', 'Other settings')}
+            </button>
+            {GetConfigurationValue<boolean>('user.custom.filter.enabled', false) && (
+                <button type="button" className="volt-purse-menu__item" onClick={() => openSettingsSection('wordfilter')}>
+                    {localizeWithFallback('word_filter.settings.title', 'Word filter')}
+                </button>
+            )}
+            {pluginSettingsTabs.map((tab) => (
+                <button
+                    key={tab.id}
+                    type="button"
+                    className="volt-purse-menu__item"
+                    onClick={() => {
+                        openPluginSettings(tab.id);
+                        setSettingsMenuOpen(false);
+                    }}
+                >
+                    {tab.label}
+                </button>
+            ))}
+        </div>
+    );
+
+    const settingsButton = (
+        <button
+            type="button"
+            className="volt-purse__btn volt-purse__btn--icon volt-purse__btn--settings volt-purse-right-button settings"
+            onClick={(event) => {
+                event.stopPropagation();
+                setSettingsMenuOpen((value) => !value);
+            }}
+            aria-label={settingsLabel}
+        >
+            <img src={settingsIcon} alt="" className="volt-purse__btn-img" />
+        </button>
+    );
+
+    // While the Wired camera holds the room, the purse area only offers the settings.
+    if (cinematicControlled) {
+        return (
+            <Column alignItems="end" className="volt-purse-container" gap={0} innerRef={containerRef} data-volt-part="purse">
+                {settingsButton}
+                {settingsMenuOpen && settingsMenu}
+            </Column>
+        );
+    }
+
     const compactAmount = (amount: number) => (currencyDisplayNumberShort ? LocalizeShortNumber(amount).toLowerCase() : amount.toLocaleString());
     const showFullPurse = !isPhone || isCompactOpen;
 
@@ -226,51 +283,11 @@ export const PurseView: FC<{}> = (props) => {
                         >
                             <img src={logoutIcon} alt="" className="volt-purse__btn-img" />
                         </button>
-                        <button
-                            type="button"
-                            className="volt-purse__btn volt-purse__btn--icon volt-purse__btn--settings volt-purse-right-button settings"
-                            onClick={(event) => {
-                                event.stopPropagation();
-                                setSettingsMenuOpen((value) => !value);
-                            }}
-                            aria-label={settingsLabel}
-                        >
-                            <img src={settingsIcon} alt="" className="volt-purse__btn-img" />
-                        </button>
+                        {settingsButton}
                     </div>
                 </div>
             </div>
-            {showFullPurse && settingsMenuOpen && (
-                <div className="volt-purse-menu">
-                    <button type="button" className="volt-purse-menu__item" onClick={() => openSettingsSection('audio')}>
-                        {localizeWithFallback('widget.memenu.settings.audio', 'Sound settings')}
-                    </button>
-                    <button type="button" className="volt-purse-menu__item" onClick={() => openSettingsSection('chat')}>
-                        {localizeWithFallback('widget.memenu.settings.chat', 'Chat settings')}
-                    </button>
-                    <button type="button" className="volt-purse-menu__item" onClick={() => openSettingsSection('other')}>
-                        {localizeWithFallback('widget.memenu.settings.other', 'Other settings')}
-                    </button>
-                    {GetConfigurationValue<boolean>('user.custom.filter.enabled', false) && (
-                        <button type="button" className="volt-purse-menu__item" onClick={() => openSettingsSection('wordfilter')}>
-                            {localizeWithFallback('word_filter.settings.title', 'Word filter')}
-                        </button>
-                    )}
-                    {pluginSettingsTabs.map((tab) => (
-                        <button
-                            key={tab.id}
-                            type="button"
-                            className="volt-purse-menu__item"
-                            onClick={() => {
-                                openPluginSettings(tab.id);
-                                setSettingsMenuOpen(false);
-                            }}
-                        >
-                            {tab.label}
-                        </button>
-                    ))}
-                </div>
-            )}
+            {showFullPurse && settingsMenuOpen && settingsMenu}
             {seasonalCurrencies.length > 0 && (
                 <div className="volt-purse__other">
                     {seasonalCurrencies.map((type) => (

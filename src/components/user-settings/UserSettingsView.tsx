@@ -2,7 +2,7 @@ import { UserSettingsCameraFollowComposer, UserSettingsKeyboardLayoutComposer, U
 import { FC } from 'react';
 import { DispatchMainEvent, GetConfigurationValue, localizeWithFallback, SendMessageComposer } from '../../api';
 import { HabboDropMenuView } from '../../common/dropmenu/HabboDropMenuView';
-import { useWiredTools } from '../../hooks';
+import { useCinematicCameraControlled, useWiredTools } from '../../hooks';
 import { UserSettingsSection, useUserSettingsStore } from '../../state/userSettings';
 import { useChatPreferences } from '../../hooks/useChatPreferences';
 import { pickDarkMode, pickTheme, STANDARD_THEME, useThemeChoice } from '../../plugins/themeChoice';
@@ -82,6 +82,8 @@ export const UserSettingsView: FC<{}> = () => {
         useUserSettingsStore.getState().setKeyboardLayout(value);
         SendMessageComposer(new UserSettingsKeyboardLayoutComposer(value));
     };
+
+    const cinematicControlled = useCinematicCameraControlled();
 
     if (!userSettings || !chatPreferences) return null;
 
@@ -224,10 +226,11 @@ export const UserSettingsView: FC<{}> = () => {
                             <span>{localizeWithFallback('memenu.settings.other.ignore.room.invites', 'Ignore Room Invites')}</span>
                         </label>
                         {showCameraFollow && (
-                            <label className="us-check-row">
+                            <label className="us-check-row" style={cinematicControlled ? { opacity: 0.5 } : undefined}>
                                 <input
                                     checked={userSettings.cameraFollow}
                                     className="us-check"
+                                    disabled={cinematicControlled}
                                     type="checkbox"
                                     onChange={(event) => processAction('camera_follow', event.target.checked)}
                                 />

@@ -44,6 +44,8 @@ export const applyRoomZoom = (roomId: number, logicalScale: number, isFlipForced
         return;
     }
 
+    if (!GetRoomEngine().prepareCinematicManualZoom(roomId)) return;
+
     const geometry = GetRoomEngine().getRoomInstanceGeometry(roomId, 1);
     const wantZoomedOutGeometry = logicalScale < 1;
 

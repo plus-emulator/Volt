@@ -1,6 +1,6 @@
 import { FC, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ChatBubbleMessage, GetConfigurationValue, GetRoomObjectScreenLocation, resolveChatBubbleWidth } from '../../../../api';
-import { useChatWidget, useChatWindow } from '../../../../hooks';
+import { useChatWidget, useChatWindow, useCinematicCameraState } from '../../../../hooks';
 import { useSessionInfo } from '../../../../hooks/session/useSessionInfo';
 import { CHAT_FONT_SCALES } from '../chat-input/chatTextSize';
 import { ChatWidgetMessageView } from './ChatWidgetMessageView';
@@ -20,6 +20,8 @@ export const ChatWidgetView: FC<{}> = (props) => {
     const { chatFontScale } = useSessionInfo();
     const fontScale = CHAT_FONT_SCALES[chatFontScale];
     const [chatWindowEnabled] = useChatWindow();
+    const cinematicCamera = useCinematicCameraState();
+    const speechHidden = !!cinematicCamera?.controlled && !cinematicCamera.keepRoomSpeech;
     const elementRef = useRef<HTMLDivElement>(null);
     const chatMessagesRef = useRef(chatMessages);
     const [scroller] = useState(() => new NativeChatScroller(locateSpeaker));
@@ -115,6 +117,7 @@ export const ChatWidgetView: FC<{}> = (props) => {
         <div
             ref={elementRef}
             className="volt-chat-viewer absolute flex justify-center items-center w-full top-0 min-h-px z-(--chat-zindex) bg-transparent roundehidden shadow-none pointer-events-none"
+            style={speechHidden ? { visibility: 'hidden' } : undefined}
         >
             {!chatWindowEnabled &&
                 chatMessages.map((chat) => (

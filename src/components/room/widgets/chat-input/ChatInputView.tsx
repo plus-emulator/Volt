@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom';
 import { ChatMessageTypeEnum, CreateLinkEvent, GetConfigurationValue, LocalizeText, localizeWithFallback, RoomWidgetUpdateChatInputContentEvent } from '../../../../api';
 import { IsTouchLayout, useVoltLayout } from '../../../../api/touch/VoltLayout';
 import { Text } from '../../../../common';
-import { useChatHelpButton, useChatInputWidget, useClientAccessLists, useRoom, useSessionInfo, useUiEvent, useUserDataSnapshot } from '../../../../hooks';
+import { useChatHelpButton, useChatInputWidget, useCinematicCameraState, useClientAccessLists, useRoom, useSessionInfo, useUiEvent, useUserDataSnapshot } from '../../../../hooks';
 import { clearChatField, publishChatField, useChatFieldAria } from '../../../../plugins/chatField';
 import { PluginScreenPartsView } from '../../../../plugins/PluginSlots';
 import { usePlaceElement } from '../../../../shell/namedPlaces';
@@ -40,6 +40,8 @@ export const ChatInputView: FC<{}> = (props) => {
         sendChat = null
     } = useChatInputWidget();
     const { roomSession = null } = useRoom();
+    const cinematicCamera = useCinematicCameraState();
+    const chatLockedByCamera = !!cinematicCamera?.controlled && !cinematicCamera.chatEnabled;
     const { chatStyleIds, purchasableChatStyleIds } = useClientAccessLists();
     const { clubLevel = 0, isAmbassador = false, securityLevel = 0 } = useUserDataSnapshot();
     const selectableChatStyleIds = useMemo(() => getSelectableChatStyleIds(
@@ -364,7 +366,7 @@ export const ChatInputView: FC<{}> = (props) => {
         return () => window.clearInterval(interval);
     }, [isTouch, roomSession]);
 
-    if (!roomSession || roomSession.isSpectator || !portalTarget) return null;
+    if (!roomSession || roomSession.isSpectator || !portalTarget || chatLockedByCamera) return null;
 
     if (isTouch) {
         const needsTarget = touchMode === 'whisper' && !whisperTarget;

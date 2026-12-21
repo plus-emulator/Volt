@@ -2,6 +2,7 @@ import { FC, ReactNode, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { LocalizeText, WiredUiCutsceneWindow, wiredUiCutsceneOptionName } from '../../../api';
 import { NativeText } from '../../../common/native-text/NativeText';
+import { useCinematicCameraControlled } from '../../../hooks';
 
 const SINGLE_PAGE_LIMIT = 5;
 const PAGE_SIZE = 4;
@@ -13,18 +14,18 @@ const SURFACE = 0x24282c;
 const ONE_LINE_OPTION_HEIGHT = 44;
 const OPTION_SPACING = 6;
 
-const useDesktopWidth = () => {
-    const [width, setWidth] = useState(() => globalThis.innerWidth);
+const useDesktopSize = () => {
+    const [size, setSize] = useState(() => ({ width: globalThis.innerWidth, height: globalThis.innerHeight }));
 
     useEffect(() => {
-        const onResize = () => setWidth(globalThis.innerWidth);
+        const onResize = () => setSize({ width: globalThis.innerWidth, height: globalThis.innerHeight });
 
         globalThis.addEventListener('resize', onResize);
 
         return () => globalThis.removeEventListener('resize', onResize);
     }, []);
 
-    return width;
+    return size;
 };
 
 /** CutsceneWiredUIOptionView: a choice with a face and an outline that change on hover and press. */
@@ -53,7 +54,11 @@ export const WiredUiCutsceneView: FC<{ window: WiredUiCutsceneWindow; isWaiting:
     const [page, setPage] = useState(0);
     // A page turn waits like an option does while an input is answered.
     const turnPage = (step: number) => !isWaiting && setPage(page + step);
-    const desktopWidth = useDesktopWidth();
+    const { width: desktopWidth, height: desktopHeight } = useDesktopSize();
+    // While the Wired camera holds the room, the choices stay clear of its letterbox bars.
+    const barHeight = useCinematicCameraControlled() ? Math.round(desktopHeight * 0.12) : 0;
+    const top = barHeight + 12;
+    const bottom = Math.max(80, top);
     const width = Math.min(MAX_WIDTH, desktopWidth - 32);
     const optionsWidth = width - 32;
     const total = window.options.length;
@@ -67,7 +72,7 @@ export const WiredUiCutsceneView: FC<{ window: WiredUiCutsceneWindow; isWaiting:
 
     // The choices sit above the toolbar and its chat bar.
     return createPortal(
-        <div className="volt-wui-cutscene" style={{ width, left: Math.floor((desktopWidth - width) / 2) }}>
+        <div className="volt-wui-cutscene" style={{ width, left: Math.floor((desktopWidth - width) / 2), bottom, maxHeight: desktopHeight - bottom - top }}>
             <NativeText
                 transparent
                 background={SURFACE}
