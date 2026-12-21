@@ -97,6 +97,7 @@ import { WiredToolsSettingsTabView } from './WiredToolsSettingsTabView';
 import { WiredArrayInspectorView, wiredArrayVariableTypeOf } from './WiredArrayInspectorView';
 import { HOLDER_TYPE_FURNI, HOLDER_TYPE_USER, WiredHolderDescription, WiredVariableOwnersView } from './WiredVariableOwnersView';
 import { useVariablesExplorerStore } from '../../state/variablesExplorer';
+import { usePluginMenu } from '../../plugins/PluginSlots';
 import { WiredVariableHighlightBubbles } from './WiredVariableHighlightBubbles';
 import { WiredVariableHolderPanelView } from './WiredVariableHolderPanelView';
 import { WiredVariablesTabView } from './WiredVariablesTabView';
@@ -747,6 +748,16 @@ export const WiredCreatorToolsContent: FC<{ initialLink?: string | null; onIniti
         return variables.find((variable) => variable.variableName === selectedKey) ?? variables[0] ?? null;
     }, [variablesByType, variablesType, selectedVariableKeys]);
     const selectedVariableItemId = selectedVariable ? customVariableItemId(selectedVariable) : null;
+    const variablePluginEntries = usePluginMenu(
+        'wired-variable',
+        useMemo(
+            () =>
+                selectedVariable && selectedVariableItemId !== null
+                    ? { itemId: selectedVariableItemId, name: selectedVariable.variableName, holder: variablesType }
+                    : null,
+            [selectedVariable, selectedVariableItemId, variablesType]
+        )
+    );
     const selectedVariableProperties = useMemo(() => buildVariableProperties(selectedVariable), [selectedVariable]);
     const selectedVariableTextValues = useMemo(() => buildVariableTextValues(selectedVariable), [selectedVariable]);
     const describeVariableHolder = useCallback(
@@ -1380,6 +1391,7 @@ export const WiredCreatorToolsContent: FC<{ initialLink?: string | null; onIniti
                             }}
                             arrayInspectorCanOpen={selectedVariableItemId !== null}
                             onOpenArrayInspector={() => setIsArrayInspectorOpen(true)}
+                            pluginEntries={variablePluginEntries}
                             selectedVariableProperties={selectedVariableProperties}
                             selectedVariableTextValues={selectedVariableTextValues}
                             textValuesDisabled={!selectedVariable || selectedVariable.textConnector === null}

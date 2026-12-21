@@ -9,6 +9,7 @@ import { VARIABLES_ELEMENTS } from './WiredCreatorTools.constants';
 import { VariablesElementButton, VariablesElementType, VariableTextValue } from './WiredCreatorTools.types';
 import { WiredMenuButton, WiredMenuButtonIcon, WiredMenuPanel, WiredMenuTable, WiredMenuTitle } from './WiredMenuParts';
 import { useWiredCreatorToolsUiStore } from './wiredCreatorToolsUiStore';
+import type { PluginMenuItem } from '../../plugins/PluginSlots';
 
 const PICKER_COLUMNS = [{ key: 'name', title: '', factor: 1, align: 'left' as const }];
 
@@ -40,6 +41,8 @@ export interface WiredVariablesTabViewProps {
     variableElements?: VariablesElementButton[];
     showHighlight?: boolean;
     showArrayInspector?: boolean;
+    /** Plugin buttons for the picked variable, after the buttons of Volt. */
+    pluginEntries?: PluginMenuItem[];
     showTextValues?: boolean;
     clearLabel?: string;
     onOpenWebApiExplorer?: () => void;
@@ -66,6 +69,7 @@ export const WiredVariablesTabView: FC<WiredVariablesTabViewProps> = ({
     variableElements = VARIABLES_ELEMENTS,
     showHighlight = true,
     showArrayInspector = true,
+    pluginEntries = [],
     showTextValues = true,
     clearLabel,
     onOpenWebApiExplorer,
@@ -117,6 +121,11 @@ export const WiredVariablesTabView: FC<WiredVariablesTabViewProps> = ({
                         Contents
                     </WiredMenuButton>
                 )}
+                {pluginEntries.map((entry) => (
+                    <WiredMenuButton key={entry.id} title={entry.label} x={0} y={0} onClick={entry.onClick}>
+                        {entry.label}
+                    </WiredMenuButton>
+                ))}
                 <WiredMenuButton
                     className="volt-wt-icon-btn"
                     danger={true}
@@ -323,6 +332,11 @@ export const WiredVariablesTabView: FC<WiredVariablesTabViewProps> = ({
                     Contents
                 </WiredMenuButton>
             )}
+            {pluginEntries.map((entry, index) => (
+                <WiredMenuButton key={entry.id} h={25} title={entry.label} w={62} x={424 + index * 68} y={12} onClick={entry.onClick}>
+                    {entry.label}
+                </WiredMenuButton>
+            ))}
             {!!onOpenWebApiExplorer && (
                 <WiredMenuButton h={25} w={112} x={306} y={12} onClick={onOpenWebApiExplorer}>
                     {localizeWithFallback('wiredmenu.variables.web_api_explorer', 'Web API explorer')}
