@@ -14,7 +14,7 @@ import {
 import { NativeText } from '../../../common/native-text/NativeText';
 import { WiredUiKey } from '../views/WiredUiKeyboardView';
 import { useWiredUiTooltip } from '../views/WiredUiTooltip';
-import { WiredUiSoftText } from './WiredUiEditorText';
+import { WiredUiSoftText, WiredUiTextInput } from './WiredUiEditorText';
 
 const LAYOUT_UNITS = 11.75;
 const ARROWS_OFFSET = 8.5;
@@ -84,7 +84,7 @@ export const WiredUiKeyboardEditor: FC<{ window: WiredUiKeyboardWindow; width: n
         <div className="volt-wui-keyboard-editor" style={{ width }}>
             <label className="volt-wui-named-input">
                 <NativeText nativeResolution transparent background={0xe9e9e1} text={LocalizeText('wired.ui.title')} textStyle="u_regular" />
-                <input className="volt-wui-text-input" maxLength={80} type="text" value={window.title} onChange={(event) => onChange({ ...window, title: event.target.value })} />
+                <WiredUiTextInput maxLength={80} value={window.title} onChange={(event) => onChange({ ...window, title: event.target.value })} />
             </label>
             <div className="volt-wui-keyboard-editor-keys" style={{ height: KEYS_HEIGHT }}>
                 {keys.map((key) => {

@@ -2,11 +2,13 @@ import { WiredUIWindow, WiredUIWindowType } from '@volt/renderer';
 import { FC, ReactNode, useRef, useState } from 'react';
 import { isWiredUiDialog, LocalizeText, WIRED_UI_CHAT_KEY, WiredUiCutsceneWindow, WiredUiKeyboardWindow } from '../../../api';
 import { VoltCardHeaderView, VoltCardView } from '../../../common';
+import { NativeCenteredField } from '../../../common/native-text/NativeCenteredField';
 import { NativeText } from '../../../common/native-text/NativeText';
+import { WiredMenuLabel } from '../../../common/native-text/WiredMenuLabel';
 import { WiredUiDialogView } from '../views/WiredUiDialogView';
 import { closeWiredUiEditor, saveWiredUiEditor } from '../wiredUiStore';
 import { WiredUiCutsceneEditor } from './WiredUiCutsceneEditor';
-import { WiredUiSectionTitle, WiredUiSoftText } from './WiredUiEditorText';
+import { WiredUiSectionTitle, WiredUiSoftText, WiredUiTextInput } from './WiredUiEditorText';
 import { WiredUiKeyboardEditor } from './WiredUiKeyboardEditor';
 
 /** The Window Group allows `[a-z0-9_]` only: a space becomes `_` and letters become lower case while typing. */
@@ -66,7 +68,9 @@ export const WiredUiEditorView: FC<{ window: WiredUIWindow }> = ({ window: store
 
     return (
         <VoltCardView frameStyle={3} className="volt-wui-editor" isResizable={false} style={{ width }} uniqueKey="wired-ui-editor" windowName="wired-ui-editor">
-            <VoltCardHeaderView headerText={LocalizeText(`wired.ui.configuration.title.${ window.type }`)} onCloseClick={closeWiredUiEditor} />
+            <VoltCardHeaderView headerText="" onCloseClick={closeWiredUiEditor}>
+                <WiredMenuLabel align="caption" className="volt-wui-editor-caption" color={0xffffff} text={LocalizeText(`wired.ui.configuration.title.${ window.type }`)} textStyle="u_frame_title" width={width} />
+            </VoltCardHeaderView>
             <div className="volt-wui-editor-content">
                 <div className="volt-wui-editor-scroll" style={fitsScreen ? { maxHeight: Math.max(160, globalThis.innerHeight - 80) } : undefined}>
                     {isCutscene ? (
@@ -92,11 +96,9 @@ export const WiredUiEditorView: FC<{ window: WiredUIWindow }> = ({ window: store
                             </div>
                             <CollapsibleSection title={LocalizeText('wired.ui.window_id')}>
                                 <WiredUiSoftText text={LocalizeText('wired.ui.window_id.description')} width={innerWidth} />
-                                <input
+                                <WiredUiTextInput
                                     aria-label={LocalizeText('wired.ui.window_id')}
-                                    className="volt-wui-text-input"
                                     maxLength={64}
-                                    type="text"
                                     value={window.group}
                                     onChange={(event) => setWindow({ ...window, group: normalizeWindowGroup(event.target.value) })}
                                 />
@@ -106,10 +108,14 @@ export const WiredUiEditorView: FC<{ window: WiredUIWindow }> = ({ window: store
                 </div>
                 <div className="volt-wui-editor-footer">
                     <button className="volt-wui-button volt-wui-editor-button" type="button" onClick={save}>
-                        <NativeText transparent background={0xe6e6e6} text={LocalizeText('wiredfurni.ready')} textStyle="button_shiny_regular" />
+                        <NativeCenteredField>
+                            <NativeText transparent truncateWidth background={0xe6e6e6} text={LocalizeText('wiredfurni.ready')} textStyle="button_shiny_regular" />
+                        </NativeCenteredField>
                     </button>
                     <button className="volt-wui-button volt-wui-editor-button" type="button" onClick={closeWiredUiEditor}>
-                        <NativeText transparent background={0xe6e6e6} text={LocalizeText('cancel')} textStyle="button_shiny_regular" />
+                        <NativeCenteredField>
+                            <NativeText transparent truncateWidth background={0xe6e6e6} text={LocalizeText('cancel')} textStyle="button_shiny_regular" />
+                        </NativeCenteredField>
                     </button>
                 </div>
             </div>

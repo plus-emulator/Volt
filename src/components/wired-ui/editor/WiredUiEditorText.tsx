@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { FC, InputHTMLAttributes } from 'react';
 import { NativeText } from '../../../common/native-text/NativeText';
 
 const SOFT_TEXT_COLOR = 0x666666;
@@ -9,3 +9,22 @@ export const WiredUiSoftText: FC<{ text: string; width: number }> = ({ text, wid
 );
 
 export const WiredUiSectionTitle: FC<{ text: string }> = ({ text }) => <NativeText nativeResolution transparent background={SURFACE} text={text} textStyle="u_bold" />;
+
+const PLACEHOLDER_COLOR = 0x808080;
+
+/** A text input whose value is drawn like the AIR field; the browser draws the text while the input has the focus. */
+export const WiredUiTextInput: FC<InputHTMLAttributes<HTMLInputElement> & { value: string }> = ({ className = '', value, placeholder, ...input }) => (
+    <span className={`volt-wui-text-input ${className}`}>
+        <input {...input} placeholder={placeholder} type="text" value={value} />
+        <NativeText
+            ariaHidden
+            nativeResolution
+            transparent
+            background={0xffffff}
+            className="volt-wui-text-input-value"
+            overrides={{ color: value ? 0 : PLACEHOLDER_COLOR }}
+            text={value || placeholder || ''}
+            textStyle="u_regular"
+        />
+    </span>
+);
