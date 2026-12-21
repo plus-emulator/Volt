@@ -16,8 +16,6 @@ export class ChatBubbleMessage {
     public bubbleWidthOverride: number = -1;
     /** The bubble shows no `name: ` prefix (a bot box set to hide the bot name). */
     public hideUsername: boolean = false;
-    /** The Wired speech visibility colour index, or -1 when everyone sees the message. */
-    public speechIndicatorColor: number = -1;
     // The chat text size when the message arrived. A bubble keeps it for life, so
     // changing the setting never resizes bubbles already on screen.
     public textSize: ChatTextSize = null;
