@@ -1,6 +1,6 @@
 import type { ComponentType, CSSProperties, FC, ReactNode } from 'react';
 
-/** The stable plugin API. Version 1.6. Everything a plugin adds through it is removed when the plugin stops. */
+/** The stable plugin API. Version 1.7. Everything a plugin adds through it is removed when the plugin stops. */
 export interface VoltPluginApi {
     /** The plugin id. Every id the plugin gives starts with it and a dot, every link with it and a slash. */
     readonly id: string;
@@ -452,8 +452,8 @@ export interface PluginSettings {
 }
 
 /**
- * The places for small parts: under the purse, in the room view, on the hotel view, above the chat field, at the bottom of
- * each info stand, and above each avatar in the room.
+ * The places for small parts: under the purse, in the room view, on the hotel view, above the chat field, above the message
+ * field of the messenger, at the bottom of each info stand, and above each avatar in the room.
  */
 export type ScreenPlace = keyof ScreenPlaceProps;
 
@@ -464,6 +464,12 @@ export interface ScreenPlaceProps {
     'hotel-view': {};
     /** Since API 1.6. A box above the chat field of the room, as wide as the field. Its bottom edge is the top edge of the field. */
     'chat-field': {};
+    /**
+     * Since API 1.7. A box above the message field of the messenger, as wide as the field. Its bottom edge is the top edge of
+     * the field. Volt draws it only while the open chat is with a friend. `friendId` is that friend, and `text` is what the
+     * player typed in the field and has not sent yet.
+     */
+    messenger: { friendId: number; text: string };
     'user-infostand': { target: AvatarTarget };
     'own-avatar-infostand': { target: AvatarTarget };
     'pet-infostand': { target: PetTarget };

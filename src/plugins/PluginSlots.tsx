@@ -51,6 +51,7 @@ const PLACE_STYLES: Record<ScreenPlace, CSSProperties> = {
     'hotel-view': { position: 'absolute', top: 10, left: 10, display: 'flex', flexDirection: 'column', gap: 4, pointerEvents: 'auto', zIndex: 20 },
     // Out of the flow of the chat bar. Only the parts take the pointer, so the room stays clickable around them.
     'chat-field': { position: 'absolute', left: 0, right: 0, bottom: '100%', display: 'flex', flexDirection: 'column', pointerEvents: 'none', zIndex: 1 },
+    messenger: { position: 'absolute', left: 0, right: 0, bottom: '100%', display: 'flex', flexDirection: 'column', pointerEvents: 'none', zIndex: 1 },
     'user-infostand': INFOSTAND_PLACE_STYLE,
     'own-avatar-infostand': INFOSTAND_PLACE_STYLE,
     'pet-infostand': INFOSTAND_PLACE_STYLE,
