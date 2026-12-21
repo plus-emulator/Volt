@@ -30,6 +30,11 @@ export const useCameraWindowActions = () => {
     const openCamera = useCallback(() => {
         if (!roomSession) return;
 
+        if (GetRoomEngine().activeRoomHasCameraDisabled) {
+            simpleAlert(LocalizeText('camera.alert.disabled_in_room'), NotificationAlertType.WINDOW, null, null, LocalizeText('camera.interface.title'));
+            return;
+        }
+
         if (!isDefaultRoomZoom(roomSession.roomId)) {
             simpleAlert(LocalizeText('camera.zoom.missing.body'), NotificationAlertType.WINDOW, null, null, LocalizeText('camera.zoom.missing.header'));
             return;
