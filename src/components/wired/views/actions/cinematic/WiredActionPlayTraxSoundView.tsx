@@ -1,4 +1,4 @@
-import { GetSoundManager, getTraxSampleId } from '@volt/renderer';
+import { ColorConverter, GetSoundManager, getTraxSampleId } from '@volt/renderer';
 import { FC, useEffect, useRef, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../../api';
 import traxModule from '../../../../../assets/images/cinematic/trax-module.png';
@@ -21,11 +21,30 @@ import {
 } from './WiredCinematicParts';
 import { DEFAULT_TRAX_PACK, TRAX_PACK_IDS, TraxPackIcon, WiredTraxPackPickerView } from './WiredTraxPackPickerView';
 
-const BUTTON_COLOR = '#efb100';
-const SELECTED_COLOR = '#ffd051';
-/** The one pack with a black colour shows its picked button in dark grey. */
-const DARK_PACK = 32;
-const SELECTED_DARK_COLOR = '#444444';
+/** TraxSoundSamplePreset.PACK_COLORS, in TRAX_PACK_IDS order. */
+const PACK_COLORS = [
+    6802640, 6802640, 13408512, 6737049, 16737894, 6724044, 4473924, 12303291, 16763955, 16751103, 8912896, 5592405, 10053171, 13395507, 13421670,
+    6724095, 6710835, 13382451, 16724787, 6736896, 6724095, 3381555, 4473924, 6737151, 6710886, 3355443, 16764006, 13382604, 16763904, 16724736,
+    13158, 16764159, 6697728, 0, 6710886, 4473924, 10079334, 16764006, 15658734, 4473924, 10079436, 26163, 4473924, 4473924, 3355443, 3355443,
+    7829367, 3355494, 4473924, 16750848, 16763904, 4473924, 15658734, 10027263, 6710937, 3355494, 16763955, 16711935, 13395456, 52428, 47872,
+    13408512, 6737151, 13421670, 3355392, 6723942, 6723840, 10053171, 6723840, 10079283, 15658734, 14483456, 1205191, 6802640
+];
+const FALLBACK_COLOR = 0xefb100;
+const SELECTED_BLACK_COLOR = 0x444444;
+
+const hex = (color: number) => `#${color.toString(16).padStart(6, '0')}`;
+
+/** A pad shows its pack colour; the previewed pad is that colour made 1.4 times lighter (Util.lightenColor), or dark grey for a black pack. */
+const padColor = (packId: number, selected: boolean) => {
+    const color = PACK_COLORS[TRAX_PACK_IDS.indexOf(packId)] ?? FALLBACK_COLOR;
+
+    if (!selected) return hex(color);
+    if (color === 0) return hex(SELECTED_BLACK_COLOR);
+
+    const hsl = ColorConverter.rgbToHSL(color);
+
+    return hex(ColorConverter.hslToRGB((hsl & ~0xff) | Math.min(255, Math.trunc((hsl & 0xff) * 1.4))));
+};
 const DEFAULTS = [DEFAULT_TRAX_PACK, 0, 1, -20, 0, 0];
 
 let images: Promise<[HTMLImageElement, HTMLImageElement]> | null = null;
@@ -55,7 +74,7 @@ const TraxPreviewButton: FC<{ index: number; selected: boolean; packId: number; 
                 if (cancelled || !context) return;
 
                 context.clearRect(0, 0, 21, 21);
-                context.fillStyle = selected ? (packId === DARK_PACK ? SELECTED_DARK_COLOR : SELECTED_COLOR) : BUTTON_COLOR;
+                context.fillStyle = padColor(packId, selected);
                 context.fillRect(4, 0, 13, 21);
                 context.fillRect(0, 4, 21, 13);
                 context.fillRect(2, 2, 17, 17);
@@ -150,14 +169,14 @@ export const WiredActionPlayTraxSoundView: FC<{}> = () => {
                 footer={
                     <WiredAdvancedSourceRows
                         rows={[
-                            { kind: 'furni', slot: 0, title: 'wiredfurni.params.trax_sound.custom_pack', disabled: packSource === 0, pickCount: true },
+                            { kind: 'furni', slot: 0, title: 'wiredfurni.params.trax_sound.custom_pack', disabled: packSource === 0, pickCount: true, selectionToggle: true },
                             { kind: 'users', slot: 0, title: 'wiredfurni.params.trax_sound.audience', disabled: audience === 0 }
                         ]}
                     />
                 }
             >
                 <WiredSection>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 5, paddingTop: 5 }}>
                         <TraxPackIcon packId={packId} />
                         <div style={{ flex: 1, minWidth: 0 }}>
                             <WiredButtonRow
@@ -177,7 +196,8 @@ export const WiredActionPlayTraxSoundView: FC<{}> = () => {
                         onChange={setSample}
                         onValidityChange={setSampleValid}
                     />
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                    {/* Both halves of this row stretch alike (SimpleListViewPreset), so the button takes the right half. */}
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', alignItems: 'center', gap: 5, paddingBottom: 5 }}>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
                             {[0, 1, 2].map((row) => (
                                 <div key={row} style={{ display: 'flex', gap: 3 }}>
@@ -197,7 +217,7 @@ export const WiredActionPlayTraxSoundView: FC<{}> = () => {
                                 </div>
                             ))}
                         </div>
-                        <div style={{ flex: 1, minWidth: 0 }}>
+                        <div style={{ minWidth: 0 }}>
                             <WiredButtonRow
                                 buttons={[
                                     { id: 'use', label: LocalizeText('wiredfurni.params.trax_sound.use_sample'), disabled: !candidate, onClick: useSample }

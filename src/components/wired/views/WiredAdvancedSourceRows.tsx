@@ -3,7 +3,7 @@ import { FC } from 'react';
 import { useWired } from '../../../hooks';
 import { WiredFurniSelectionSourceRow } from './WiredFurniSelectionSourceRow';
 import { WiredQuantifierSection } from './WiredOptions';
-import { nativeSourceOptions, WiredSourceRowFence, WiredSourcesSelector } from './WiredSourcesSelector';
+import { nativeSourceOptions, WiredSourcesSelector } from './WiredSourcesSelector';
 
 export interface WiredAdvancedSourceRow {
     kind: 'furni' | 'users';
@@ -13,6 +13,8 @@ export interface WiredAdvancedSourceRow {
     disabled?: boolean;
     /** forceHidePickFurniInstructions: no picks section, so the picked-furni label carries " [n/limit]" (WiredInputSourcePicker.as:333-357). */
     pickCount?: boolean;
+    /** The furni pick toggle in the header, for cards whose picks can go to more than one selection. */
+    selectionToggle?: boolean;
 }
 
 const QUANTIFIER_KINDS: Record<number, 'furni' | 'users'> = { 1: 'furni', 2: 'users' };
@@ -58,14 +60,14 @@ export const WiredAdvancedSourceRows: FC<{ rows: WiredAdvancedSourceRow[] }> = (
             {quantifierKind && <WiredQuantifierSection name={`advancedQuantifier-${trigger?.id}`} kind={quantifierKind} negative={condition.inverse} value={quantifier} onChange={setQuantifier} />}
             {rows.filter(row => listed(trigger, row)).map(row => row.kind === 'furni' && row.pickCount
                 ? (
-                    <WiredSourceRowFence key={`furni-${row.slot}`} disabled={row.disabled}>
-                        <WiredFurniSelectionSourceRow title={row.title ?? 'wiredfurni.params.sources.furni.title'} showSelectionToggle={false}
-                            options={nativeSourceOptions(trigger.inputSources.furniAllowed[row.slot], 'furni')}
-                            value={furniSources[row.slot] ?? furniDefaults?.[row.slot] ?? 0}
-                            selectionKind="primary" selectionActive={true} selectionCount={furniIds.length}
-                            selectionLimit={trigger.maximumItemSelectionCount ?? 0} selectionEnabledValues={[100]}
-                            onChange={value => setFurniSources(current => withSource(current, furniDefaults, row.slot, value))} />
-                    </WiredSourceRowFence>
+                    <WiredFurniSelectionSourceRow key={`furni-${row.slot}`} title={row.title ?? 'wiredfurni.params.sources.furni.title'}
+                        showSelectionToggle={!!row.selectionToggle} rowDisabled={row.disabled}
+                        options={nativeSourceOptions(trigger.inputSources.furniAllowed[row.slot], 'furni')}
+                        value={furniSources[row.slot] ?? furniDefaults?.[row.slot] ?? 0}
+                        selectionKind="primary" selectionActive={true} selectionCount={furniIds.length}
+                        selectionLimit={trigger.maximumItemSelectionCount ?? 0} selectionEnabledValues={[100]}
+                        onChange={value => setFurniSources(current => withSource(current, furniDefaults, row.slot, value))}
+                        onSelectionActivate={() => undefined} />
                 )
                 : row.kind === 'furni'
                     ? (

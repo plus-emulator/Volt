@@ -2,7 +2,7 @@ import { FC, ReactNode } from 'react';
 import { FaChevronLeft, FaChevronRight, FaMousePointer } from 'react-icons/fa';
 import { LocalizeText } from '../../../api';
 import { Button, Text } from '../../../common';
-import { WiredSourceOption, WiredSourceRow } from './WiredSourcesSelector';
+import { WiredSourceOption, WiredSourceRow, WiredSourceRowFence } from './WiredSourcesSelector';
 import { useWiredNative } from './WiredNativeContext';
 import { WiredSection } from './WiredSection';
 import { WiredFurniPickButton } from './WiredFurniPickButton';
@@ -18,6 +18,8 @@ interface WiredFurniSelectionSourceRowProps {
     selectionLimit: number;
     selectionEnabledValues: number[];
     showSelectionToggle?: boolean;
+    /** Greys only the source row; the title and the pick toggle stay as they are. */
+    rowDisabled?: boolean;
     headerContent?: ReactNode;
     /** Only the source row, for a section its owner draws (AIR ValueOrVariablePopupPreset.attachInputSource L156-181). */
     bare?: boolean;
@@ -37,6 +39,7 @@ export const WiredFurniSelectionSourceRow: FC<WiredFurniSelectionSourceRowProps>
         selectionLimit = 0,
         selectionEnabledValues = [],
         showSelectionToggle = true,
+        rowDisabled = false,
         headerContent = null,
         bare = false,
         onChange = null,
@@ -72,7 +75,9 @@ export const WiredFurniSelectionSourceRow: FC<WiredFurniSelectionSourceRowProps>
         {showSelectionToggle && shouldShowCount && <WiredFurniPickButton kind={selectionKind} active={selectionActive} disabled={!canActivateSelection} onClick={() => onSelectionActivate?.()} />}
     </>}>
         {/* AIR InputSourceControlPreset.updateUI: only a room/context holder disables the arrows (isButtonsDisabled); a single furni/user option still cycles. */}
-        <WiredSourceRow label={displayText} disabled={holderRow} onPrevious={() => cycleValue(-1)} onNext={() => cycleValue(1)} />
+        <WiredSourceRowFence disabled={rowDisabled}>
+            <WiredSourceRow label={displayText} disabled={holderRow} onPrevious={() => cycleValue(-1)} onNext={() => cycleValue(1)} />
+        </WiredSourceRowFence>
     </WiredSection>;
 
     return (

@@ -50,7 +50,7 @@ export const TraxPackIcon: FC<{ packId: number }> = ({ packId }) => {
     );
 };
 
-/** "Pick a Trax pack": 360 wide, three tiles per row, a scroll area 366 high. */
+/** "Pick a Trax pack": 360 wide, three tiles per row with a 6px right pad, in a scroll list 366 high inside a 6px pad. */
 export const WiredTraxPackPickerView: FC<{ onPick: (packId: number) => void; onClose: () => void }> = ({ onPick, onClose }) => {
     const isTouch = IsTouchLayout(useVoltLayout());
     const { activeWiredStyle } = useWiredTools();
@@ -69,36 +69,41 @@ export const WiredTraxPackPickerView: FC<{ onPick: (packId: number) => void; onC
             >
                 <div role="dialog" aria-label={title}>
                     <WiredShellHeaderView shellStyle={shellStyle} title={title} onClose={onClose} menuItems={[]} showMenu={false} />
-                    <div style={{ maxHeight: 366, overflowY: 'auto', padding: 6, display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 6 }}>
-                        {TRAX_PACK_IDS.map((packId) => {
-                            const name = traxPackName(packId);
+                    <div style={{ padding: 6 }}>
+                        <div className="volt-wired__scroll is-overflowing" style={{ height: 366 }}>
+                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 6, paddingRight: 6 }}>
+                                {TRAX_PACK_IDS.map((packId) => {
+                                    const name = traxPackName(packId);
 
-                            return (
-                                <WiredShellButton
-                                    key={packId}
-                                    shellStyle={shellStyle}
-                                    title={name}
-                                    style={{ height: 'auto', minHeight: 87, padding: 6 }}
-                                    onClick={() => onPick(packId)}
-                                >
-                                    <span style={{ display: 'flex', justifyContent: 'center' }}>
-                                        <TraxPackIcon packId={packId} />
-                                    </span>
-                                    <span
-                                        style={{
-                                            color: `#${WIRED_SOFT_TEXT_COLOR.toString(16).padStart(6, '0')}`,
-                                            display: 'block',
-                                            marginTop: 3,
-                                            fontWeight: 'bold',
-                                            textAlign: 'center',
-                                            overflowWrap: 'anywhere'
-                                        }}
-                                    >
-                                        {name}
-                                    </span>
-                                </WiredShellButton>
-                            );
-                        })}
+                                    return (
+                                        <WiredShellButton
+                                            key={packId}
+                                            shellStyle={shellStyle}
+                                            title={name}
+                                            style={{ height: 'auto', minHeight: 87, padding: 6 }}
+                                            onClick={() => onPick(packId)}
+                                        >
+                                            <span style={{ display: 'flex', justifyContent: 'center' }}>
+                                                <TraxPackIcon packId={packId} />
+                                            </span>
+                                            <span
+                                                style={{
+                                                    color: `#${WIRED_SOFT_TEXT_COLOR.toString(16).padStart(6, '0')}`,
+                                                    display: 'block',
+                                                    marginTop: 3,
+                                                    fontSize: 11,
+                                                    fontWeight: 'bold',
+                                                    textAlign: 'center',
+                                                    overflowWrap: 'anywhere'
+                                                }}
+                                            >
+                                                {name}
+                                            </span>
+                                        </WiredShellButton>
+                                    );
+                                })}
+                            </div>
+                        </div>
                     </div>
                 </div>
             </VoltCardView>
