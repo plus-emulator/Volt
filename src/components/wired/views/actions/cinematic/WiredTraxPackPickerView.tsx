@@ -4,7 +4,7 @@ import { IsTouchLayout, LocalizeText, resolveWiredStyle, useVoltLayout, wiredSty
 import { VoltCardView } from '../../../../../common';
 import { useWiredTools } from '../../../../../hooks';
 import { WiredNativeContext } from '../../WiredNativeContext';
-import { WiredShellHeaderView } from '../../WiredShellHeaderView';
+import { WiredShellButton, WiredShellHeaderView } from '../../WiredShellHeaderView';
 import { WIRED_SOFT_TEXT_COLOR } from '../../WiredSurface';
 
 /** The packs in the order the picker lists them: the two video game packs first. */
@@ -65,28 +65,21 @@ export const WiredTraxPackPickerView: FC<{ onPick: (packId: number) => void; onC
                             const name = traxPackName(packId);
 
                             return (
-                                <button
+                                <WiredShellButton
                                     key={packId}
-                                    type="button"
+                                    shellStyle={shellStyle}
                                     title={name}
-                                    className="volt-wired__trax-pack"
-                                    style={{
-                                        minHeight: 75,
-                                        padding: 6,
-                                        border: 0,
-                                        background: 'transparent',
-                                        display: 'flex',
-                                        flexDirection: 'column',
-                                        alignItems: 'center',
-                                        gap: 3,
-                                        cursor: 'pointer'
-                                    }}
+                                    style={{ height: 'auto', minHeight: 87, padding: 6 }}
                                     onClick={() => onPick(packId)}
                                 >
-                                    <TraxPackIcon packId={packId} />
+                                    <span style={{ display: 'flex', justifyContent: 'center' }}>
+                                        <TraxPackIcon packId={packId} />
+                                    </span>
                                     <span
                                         style={{
                                             color: `#${WIRED_SOFT_TEXT_COLOR.toString(16).padStart(6, '0')}`,
+                                            display: 'block',
+                                            marginTop: 3,
                                             fontWeight: 'bold',
                                             textAlign: 'center',
                                             overflowWrap: 'anywhere'
@@ -94,7 +87,7 @@ export const WiredTraxPackPickerView: FC<{ onPick: (packId: number) => void; onC
                                     >
                                         {name}
                                     </span>
-                                </button>
+                                </WiredShellButton>
                             );
                         })}
                     </div>

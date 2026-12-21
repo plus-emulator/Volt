@@ -10,7 +10,15 @@ import { WiredRadioGroup } from '../../WiredOptions';
 import { WiredSection } from '../../WiredSection';
 import { WiredText } from '../../WiredText';
 import { WiredActionBaseView } from '../WiredActionBaseView';
-import { isWiredOperandValid, readWiredOperand, WiredOperand, WiredOperandSection, wiredOperandInts, wiredOperandVariable } from './WiredCinematicParts';
+import {
+    isWiredOperandValid,
+    readCinematicInts,
+    readWiredOperand,
+    WiredOperand,
+    WiredOperandSection,
+    wiredOperandInts,
+    wiredOperandVariable
+} from './WiredCinematicParts';
 import { DEFAULT_TRAX_PACK, TRAX_PACK_IDS, TraxPackIcon, WiredTraxPackPickerView } from './WiredTraxPackPickerView';
 
 const BUTTON_COLOR = '#efb100';
@@ -18,6 +26,7 @@ const SELECTED_COLOR = '#ffd051';
 /** The one pack with a black colour shows its picked button in dark grey. */
 const DARK_PACK = 32;
 const SELECTED_DARK_COLOR = '#444444';
+const DEFAULTS = [DEFAULT_TRAX_PACK, 0, 1, -20, 0, 0];
 
 let images: Promise<[HTMLImageElement, HTMLImageElement]> | null = null;
 
@@ -79,7 +88,7 @@ const TraxPreviewButton: FC<{ index: number; selected: boolean; packId: number; 
 export const WiredActionPlayTraxSoundView: FC<{}> = () => {
     const { trigger = null, setIntParams = null, setStringParam = null, setVariableIds = null } = useWired();
     const [packId, setPackId] = useState(DEFAULT_TRAX_PACK);
-    const [sample, setSample] = useState<WiredOperand>(() => readWiredOperand([], 0, undefined, 1, 9));
+    const [sample, setSample] = useState<WiredOperand>(() => readWiredOperand(DEFAULTS, 1, undefined, 1, 9));
     const [packSource, setPackSource] = useState(0);
     const [audience, setAudience] = useState(0);
     const [candidate, setCandidate] = useState(0);
@@ -89,7 +98,7 @@ export const WiredActionPlayTraxSoundView: FC<{}> = () => {
     useEffect(() => {
         if (!trigger) return;
 
-        const data = trigger.intData ?? [];
+        const data = readCinematicInts(trigger.intData, DEFAULTS);
 
         setPackId(TRAX_PACK_IDS.includes(data[0]) ? data[0] : DEFAULT_TRAX_PACK);
         setSample(readWiredOperand(data, 1, trigger.variableIds?.[0], 1, 9));
@@ -156,6 +165,7 @@ export const WiredActionPlayTraxSoundView: FC<{}> = () => {
                             />
                         </div>
                     </div>
+                    <WiredText bold text={LocalizeText('wiredfurni.params.trax_sound.sample')} />
                     <WiredOperandSection
                         title={LocalizeText('wiredfurni.params.trax_sound.sample')}
                         recentScope="trax-sound-sample"
