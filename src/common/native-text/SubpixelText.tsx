@@ -7,7 +7,7 @@ import { NativeText } from './NativeText';
  * glyphs sit on 1/20 px pens and each pen phase has its own raster. These styles carry AIR's own rasters per phase
  * (WIN63-202610201032, rendered by the AIR runtime); characters without one are drawn by NativeText.
  */
-export type SubpixelTextStyle = 'u_regular' | 'u_regular_11' | 'u_bold' | 'u_bold_default' | 'u_headline_small' | 'u_headline_medium' | 'il_bold_white';
+export type SubpixelTextStyle = 'u_regular' | 'u_regular_11' | 'u_bold' | 'u_bold_11' | 'u_bold_default' | 'u_headline_small' | 'u_headline_medium' | 'il_bold_white';
 
 type FontAsset = { metrics: string; atlas: string };
 
@@ -32,6 +32,13 @@ const fontAssets: Record<SubpixelTextStyle, { dark?: FontAsset; light?: FontAsse
         light: {
             metrics: new URL('../../assets/native-fonts/subpixel/u_regular_11_light.json', import.meta.url).href,
             atlas: new URL('../../assets/native-fonts/subpixel/u_regular_11_light.png', import.meta.url).href
+        }
+    },
+    // Ubuntu bold 11 (80 / -15). The dark raster comes from the light one, with the dark cutoffs of the other styles.
+    u_bold_11: {
+        dark: {
+            metrics: new URL('../../assets/native-fonts/subpixel/il_bold_white_light.json', import.meta.url).href,
+            atlas: new URL('../../assets/native-fonts/subpixel/u_bold_11.png', import.meta.url).href
         }
     },
     u_bold_default: {
@@ -341,12 +348,12 @@ export const SubpixelText: FC<SubpixelTextProps> = ({
                     overrides={
                         textStyle === 'u_bold_default'
                             ? { color, underline: !!underline, sharpness: 0, thickness: 0 }
-                            : textStyle === 'u_regular_11'
+                            : textStyle === 'u_regular_11' || textStyle === 'u_bold_11'
                               ? { color, underline: !!underline, size: 11 }
                               : { color, underline: !!underline }
                     }
                     text={text}
-                    textStyle={textStyle === 'u_bold_default' ? 'u_bold' : textStyle === 'u_regular_11' ? 'u_regular' : textStyle}
+                    textStyle={textStyle === 'u_bold_default' || textStyle === 'u_bold_11' ? 'u_bold' : textStyle === 'u_regular_11' ? 'u_regular' : textStyle}
                     transparent={transparent}
                     width={width}
                 />

@@ -79,7 +79,7 @@ export const WiredCenteredText: FC<{ text: string; bold?: boolean; color?: numbe
     const background = useContext(WiredSurfaceContext);
     const boxRef = useRef<HTMLSpanElement>(null);
     const [field, setField] = useState<{ width: number; lines: string[] }>({ width: 0, lines: [] });
-    const textStyle = bold ? 'il_bold_white' : 'u_regular_11';
+    const textStyle = bold ? 'u_bold_11' : 'u_regular_11';
 
     useLayoutEffect(() =>
     {
