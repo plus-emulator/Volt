@@ -51,6 +51,7 @@ export const UserSettingsView: FC<{}> = () => {
 
     const processAction = (type: string, value?: boolean | number) => {
         const clone = userSettings.clone();
+        clone.flags = GetSessionDataManager().uiFlags;
 
         switch (type) {
             case 'room_invites':
