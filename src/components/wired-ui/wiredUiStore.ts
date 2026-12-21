@@ -64,7 +64,7 @@ const replaceShown = (furniId: number, change: ((shown: ShownWiredUiWindow) => S
         shown: change ? shown.map((entry) => (entry.window.furniId === furniId ? change(entry) : entry)) : shown.filter((entry) => entry.window.furniId !== furniId)
     }));
 
-const WIRED_UI_WARNING_IGNORED_FLAG = 4;
+export const WIRED_UI_WARNING_IGNORED_FLAG = 4;
 const SAFETY_COOLDOWN_MS = 60000;
 let safetyBlockedUntil = 0;
 
@@ -163,7 +163,7 @@ export const finishWiredUiSave = (furniId: number, errorCode: number) => {
     return true;
 };
 
-/** A new room drops every window and the editor. A modal that was not acknowledged can show again, after the cooldown. */
+/** Leaving a room drops every window and the editor. A modal that was not acknowledged can show again, after the cooldown. */
 export const clearWiredUi = () =>
     update(({ safety }) => {
         if (safety === 'showing') safetyBlockedUntil = Date.now() + SAFETY_COOLDOWN_MS;
@@ -182,6 +182,7 @@ let isListeningForRooms = false;
  */
 export const listenForWiredUi = () => {
     if (!isListeningForRooms) {
+        GetEventDispatcher().subscribe<RoomSessionEvent>(RoomSessionEvent.ENDED, clearWiredUi);
         GetEventDispatcher().subscribe<RoomSessionEvent>(RoomSessionEvent.CREATED, clearWiredUi);
         isListeningForRooms = true;
     }

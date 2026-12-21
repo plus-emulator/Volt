@@ -7,12 +7,11 @@ import { useChatPreferences } from '../../hooks/useChatPreferences';
 import { pickDarkMode, pickTheme, STANDARD_THEME, useThemeChoice } from '../../plugins/themeChoice';
 import { UserSettingsSection, useUserSettingsStore } from '../../state/userSettings';
 import { WiredUiSafetyView } from '../wired-ui/views/WiredUiSafetyView';
+import { WIRED_UI_WARNING_IGNORED_FLAG } from '../wired-ui/wiredUiStore';
 import { AirSettingsVolumeRow } from './AirSettingsVolumeRow';
 import { CustomWordFilterSettingsView } from './CustomWordFilterSettingsView';
 import { GlassClaritySetting } from './GlassClaritySetting';
 import { SettingsWindow } from './SettingsWindow';
-
-const WIRED_UI_WARNING_IGNORED_FLAG = 4;
 
 type VolumeAction = 'system_volume' | 'furni_volume' | 'trax_volume';
 
