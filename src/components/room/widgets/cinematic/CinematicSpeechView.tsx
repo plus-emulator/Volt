@@ -624,7 +624,7 @@ const SpeechCardView: FC<{
             </span>
             <div ref={(element) => attach(data.key, 'portrait', element)} className="volt-cinematic-speech__portrait">
                 {data.kind === 'avatar' && <LayoutAvatarImageView headOnly nativeCroppedHead direction={direction} figure={data.figure} />}
-                {data.kind === 'pet' && <LayoutPetImageView headOnly figure={data.figure} direction={2} scale={0.5} />}
+                {data.kind === 'pet' && <LayoutPetImageView headOnly figure={data.figure} direction={2} size={32} shrinkAbove={56} />}
                 {data.kind === 'furni' && (
                     <LayoutFurniIconImageView
                         productType={data.category === RoomObjectCategory.FLOOR ? ProductTypeEnum.FLOOR : ProductTypeEnum.WALL}

@@ -15,6 +15,8 @@ interface LayoutPetImageViewProps extends BaseProps<HTMLDivElement> {
     headOnly?: boolean;
     direction?: number;
     scale?: number;
+    size?: number;
+    shrinkAbove?: number;
 }
 
 export const LayoutPetImageView: FC<LayoutPetImageViewProps> = (props) => {
@@ -28,6 +30,8 @@ export const LayoutPetImageView: FC<LayoutPetImageViewProps> = (props) => {
         headOnly = false,
         direction = 0,
         scale = 1,
+        size = 64,
+        shrinkAbove = 0,
         style = {},
         ...rest
     } = props;
@@ -48,13 +52,21 @@ export const LayoutPetImageView: FC<LayoutPetImageViewProps> = (props) => {
             if (!(scale % 1)) newStyle.imageRendering = PIXEL_ART_RENDERING;
         }
 
-        newStyle.width = width;
-        newStyle.height = height;
+        // Like Habbo shrink_on_overflow: an image larger than the box is drawn once at half size.
+        const shrink = shrinkAbove > 0 && (width > shrinkAbove || height > shrinkAbove);
+
+        newStyle.width = shrink ? Math.floor(width / 2) : width;
+        newStyle.height = shrink ? Math.floor(height / 2) : height;
+
+        if (shrink) {
+            newStyle.backgroundSize = '100% 100%';
+            newStyle.imageRendering = PIXEL_ART_RENDERING;
+        }
 
         if (Object.keys(style).length) newStyle = { ...newStyle, ...style };
 
         return newStyle;
-    }, [petUrl, scale, style, width, height]);
+    }, [petUrl, scale, shrinkAbove, style, width, height]);
 
     useEffect(() => {
         const generation = ++imageRequestGeneration.current;
@@ -83,7 +95,7 @@ export const LayoutPetImageView: FC<LayoutPetImageViewProps> = (props) => {
             petPaletteId,
             petColor1,
             new Vector3d(direction * 45),
-            64,
+            size,
             {
                 imageReady: async (result) => {
                     if (!isCurrentRequest()) {
@@ -134,7 +146,7 @@ export const LayoutPetImageView: FC<LayoutPetImageViewProps> = (props) => {
         return () => {
             if (imageRequestGeneration.current === generation) imageRequestGeneration.current++;
         };
-    }, [figure, typeId, paletteId, petColor, customParts, posture, headOnly, direction]);
+    }, [figure, typeId, paletteId, petColor, customParts, posture, headOnly, direction, size]);
 
     useEffect(() => {
         isDisposed.current = false;
