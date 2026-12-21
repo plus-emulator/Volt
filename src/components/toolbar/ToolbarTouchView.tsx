@@ -32,8 +32,6 @@ export interface ToolbarTouchViewProps {
     storiesEnabled: boolean;
     wiredAvailable: boolean;
     openWired: () => void;
-    buildHeightAvailable: boolean;
-    toggleBuildHeight: () => void;
     isMod: boolean;
     openTicketsCount: number;
     pluginItems: readonly PluginToolbarItem[];
@@ -62,8 +60,6 @@ export const ToolbarTouchView: FC<ToolbarTouchViewProps> = (props) => {
         storiesEnabled,
         wiredAvailable,
         openWired,
-        buildHeightAvailable,
-        toggleBuildHeight,
         isMod,
         openTicketsCount,
         pluginItems
@@ -131,9 +127,6 @@ export const ToolbarTouchView: FC<ToolbarTouchViewProps> = (props) => {
             cameraAvailable &&
             meItem('camera', 'camera', localizeWithFallback('camera.interface.title', 'Camera'), () => CreateLinkEvent('camera/toggle')),
         isInRoom && wiredAvailable && meItem('wired', 'wired-tools', localizeWithFallback('toolbar.icon.label.wired_menu', 'Wired'), openWired),
-        isInRoom &&
-            buildHeightAvailable &&
-            meItem('buildheight', 'buildheight', localizeWithFallback('toolbar.icon.label.buildheight', 'Build height'), toggleBuildHeight),
         meItem('friendsearch', 'friendsearch', localizeWithFallback('friendlist.search', 'Find friends'), () =>
             SendMessageComposer(new FindNewFriendsMessageComposer())
         ),

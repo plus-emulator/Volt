@@ -7,7 +7,6 @@ import {
     GetTicker,
     HabboWebTools,
     LegacyExternalInterface,
-    LoadGameUrlEvent,
     UserInfoEvent,
     VoltEventType,
     VoltLogger
@@ -140,14 +139,6 @@ export const App: FC<{}> = (props) => {
 
         return () => channel.close();
     }, []);
-
-    useMessageEvent<LoadGameUrlEvent>(LoadGameUrlEvent, (event) => {
-        const parser = event.getParser();
-
-        if (!parser) return;
-
-        LegacyExternalInterface.callGame('showGame', parser.url);
-    });
 
     // The connect window removes other accounts' explorer keys only when it opens, so remove them at every login too.
     useMessageEvent<UserInfoEvent>(UserInfoEvent, (event) => RemoveAccountLocalStorage([REMEMBERED_KEYS_STORAGE_KEY], event.getParser().userInfo.userId));

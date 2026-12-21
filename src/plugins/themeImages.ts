@@ -87,8 +87,7 @@ export const THEME_IMAGES = {
     'toolbar.icon.messenger': { variable: '--volt-image-toolbar-icon-messenger' },
     'toolbar.icon.messenger.unread': { variable: '--volt-image-toolbar-icon-messenger-unread' },
     'toolbar.icon.messenger.unread.blink': { variable: '--volt-image-toolbar-icon-messenger-unread-blink' },
-    'toolbar.icon.mod-tools': { variable: '--volt-image-toolbar-icon-mod-tools' },
-    'toolbar.icon.build-height': { variable: '--volt-image-toolbar-icon-build-height' }
+    'toolbar.icon.mod-tools': { variable: '--volt-image-toolbar-icon-mod-tools' }
 } as const satisfies Record<string, ThemeImageDefinition>;
 
 export type ThemeImageName = keyof typeof THEME_IMAGES;

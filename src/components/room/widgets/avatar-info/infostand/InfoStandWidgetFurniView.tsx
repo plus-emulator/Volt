@@ -11,16 +11,12 @@ import {
     RoomObjectCategory,
     RoomObjectOperationType,
     RoomObjectVariable,
-    RoomRemoveBackgroundComposer,
     RoomWidgetEnumItemExtradataParameter,
     RoomWidgetFurniInfoUsagePolicyEnum,
     SetObjectDataMessageComposer,
-    SongInfoReceivedEvent,
-    UpdateFurniturePositionComposer
+    SongInfoReceivedEvent
 } from '@volt/renderer';
 import { FC, ReactNode, useCallback, useEffect, useMemo, useState } from 'react';
-import { FaEraser } from 'react-icons/fa';
-import { GrFormNextLink, GrRotateLeft, GrRotateRight } from 'react-icons/gr';
 import {
     AvatarInfoFurni,
     GetConfigurationValue,
@@ -69,12 +65,6 @@ const PICKUP_MODE_NONE: number = 0;
 const PICKUP_MODE_EJECT: number = 1;
 const PICKUP_MODE_FULL: number = 2;
 
-const removeLandscapeLabel = () => {
-    const localized = LocalizeText('infostand.button.remove_landscape');
-
-    return !localized || localized === 'infostand.button.remove_landscape' ? 'Remove Landscape' : localized;
-};
-
 function formatPlantDuration(totalSeconds: number): string {
     const seconds = Math.max(0, Math.floor(totalSeconds));
     const hours = Math.floor(seconds / 3600);
@@ -92,46 +82,6 @@ function getObjectImageDirection(roomId: number, objectId: number, category: num
     const roomObject = GetRoomEngine().getRoomObject(roomId, objectId, category);
 
     return roomObject ? (roomObject.getDirection().x / 45 + 2) % 8 : 2;
-}
-
-function getValidRoomObjectDirection(roomObject: any, isPositive: boolean) {
-    if (!roomObject || !roomObject.model) return 0;
-
-    let allowedDirections: number[] = [];
-
-    if (roomObject.type === 'monster_plant') {
-        allowedDirections = roomObject.model.getValue('pet_allowed_directions');
-    } else {
-        allowedDirections = roomObject.model.getValue('furniture_allowed_directions');
-    }
-
-    let direction = roomObject.getDirection().x;
-
-    if (allowedDirections && allowedDirections.length) {
-        let index = allowedDirections.indexOf(direction);
-
-        if (index < 0) {
-            index = 0;
-
-            for (let i = 0; i < allowedDirections.length; i++) {
-                if (direction <= allowedDirections[i]) break;
-
-                index++;
-            }
-
-            index = index % allowedDirections.length;
-        }
-
-        if (isPositive) {
-            index = (index + 1) % allowedDirections.length;
-        } else {
-            index = (index - 1 + allowedDirections.length) % allowedDirections.length;
-        }
-
-        direction = allowedDirections[index];
-    }
-
-    return direction;
 }
 
 export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (props) => {
@@ -165,7 +115,6 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
     const [canRotate, setCanRotate] = useState(false);
     const [canUse, setCanUse] = useState(false);
     const { pickupRoomObject } = useFurniPickupGuard();
-    const [canRemoveBackground, setCanRemoveBackground] = useState(false);
     const [canRecolor, setCanRecolor] = useState(false);
     const [furniKeys, setFurniKeys] = useState<string[]>([]);
     const [furniValues, setFurniValues] = useState<string[]>([]);
@@ -191,75 +140,12 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
     const [songId, setSongId] = useState<number>(-1);
     const [songName, setSongName] = useState<string>('');
     const [songCreator, setSongCreator] = useState<string>('');
-    const [dropdownOpen, setDropdownOpen] = useState(sessionStorage.getItem('dropdownOpen') === 'true');
-    const [furniLocationZ, setFurniLocationZ] = useState<number>(null);
     // A Wired copy hides its owner: "Temporary Furni" with the Wired icon and no profile link (AIR InfoStandFurniView.as:395-408, 630-633).
     // A Builders Club furni names the warehouse instead (InfoStandFurniView.as:381-392): the bcw icon, builder.catalog.title, and a
     // click opens the warehouse.
     const showOwnerProfileIcon = useMemo(
         () => !!avatarInfo && !avatarInfo.isTemporary && !avatarInfo.isBuildersClub && avatarInfo.ownerId > 0,
         [avatarInfo]
-    );
-
-    const sendUpdate = useCallback(
-        (deltaX: number, deltaY: number, newZ: number = 0, deltaDirection: number = 0) => {
-            if (!avatarInfo) return;
-
-            const roomId = GetRoomEngine().activeRoomId;
-            const roomObject = GetRoomEngine().getRoomObject(roomId, avatarInfo.id, avatarInfo.category);
-
-            if (!roomObject) return;
-
-            const newX = roomObject.getLocation().x + deltaX;
-            const newY = roomObject.getLocation().y + deltaY;
-            const currentDirection = roomObject.getDirection().x;
-
-            const newDirection = deltaDirection !== 0 ? getValidRoomObjectDirection(roomObject, deltaDirection > 0) / 45 : currentDirection / 45;
-
-            SendMessageComposer(new UpdateFurniturePositionComposer(avatarInfo.id, newX, newY, Math.round(newZ * 10000), newDirection));
-        },
-        [avatarInfo]
-    );
-
-    const handleHeightChange = useCallback(
-        (event: React.ChangeEvent<HTMLInputElement>) => {
-            let newZ = parseFloat(event.target.value);
-
-            if (isNaN(newZ) || newZ < 0) newZ = 0;
-            else if (newZ > 40) newZ = 40;
-
-            setFurniLocationZ(newZ);
-            sendUpdate(0, 0, newZ, 0);
-        },
-        [sendUpdate]
-    );
-
-    const handleHeightBlur = useCallback(
-        (event: React.FocusEvent<HTMLInputElement>) => {
-            let newZ = parseFloat(event.target.value);
-
-            if (isNaN(newZ) || newZ < 0) newZ = 0;
-            else if (newZ > 40) newZ = 40;
-
-            newZ = parseFloat(newZ.toFixed(4));
-            setFurniLocationZ(newZ);
-            sendUpdate(0, 0, newZ, 0);
-        },
-        [sendUpdate]
-    );
-
-    const adjustHeight = useCallback(
-        (amount: number) => {
-            let newZ = (furniLocationZ ?? 0) + amount;
-
-            if (newZ < 0) newZ = 0;
-            else if (newZ > 40) newZ = 40;
-
-            newZ = parseFloat(newZ.toFixed(4));
-            setFurniLocationZ(newZ);
-            sendUpdate(0, 0, newZ, 0);
-        },
-        [furniLocationZ, sendUpdate]
     );
 
     useVoltEvent<NowPlayingEvent>(
@@ -312,26 +198,12 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
             avatarInfo.id,
             avatarInfo.isWallItem ? RoomObjectCategory.WALL : RoomObjectCategory.FLOOR
         );
-        const location = roomObjForLocation?.getLocation();
-
-        if (location) {
-            setFurniLocationZ(location.z);
-        }
-
         const isValidController = avatarInfo.roomControllerLevel >= RoomControllerLevel.GUEST;
-
-        let removeBackgroundAllowed = false;
 
         if (isValidController || avatarInfo.isOwner || avatarInfo.isRoomOwner || avatarInfo.isAnyRoomController) {
             canMove = true;
             canRotate = !avatarInfo.isWallItem;
             if (avatarInfo.roomControllerLevel >= RoomControllerLevel.MODERATOR) godMode = true;
-
-            if (avatarInfo.isWallItem) {
-                const maskType = roomObjForLocation?.model?.getValue<string>(RoomObjectVariable.FURNITURE_PLANE_MASK_TYPE);
-
-                if (maskType && maskType.length) removeBackgroundAllowed = true;
-            }
         }
 
         if (avatarInfo.isAnyRoomController) {
@@ -435,7 +307,6 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
         setCanMove(canMove);
         setCanRotate(canRotate);
         setCanUse(canUse);
-        setCanRemoveBackground(removeBackgroundAllowed);
         setCanRecolor(recolorAllowed);
         setFurniKeys(furniKeyss);
         setFurniValues(furniValuess);
@@ -475,8 +346,6 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
         const item = parser.item;
 
         if (!avatarInfo || item.itemId !== avatarInfo.id) return;
-
-        setFurniLocationZ(item.z);
 
         if (isPlant) {
             const data = item.data as CrackableDataType;
@@ -606,9 +475,6 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                 case 'use':
                     GetRoomEngine().useRoomObject(avatarInfo.id, avatarInfo.category);
                     break;
-                case 'remove_background':
-                    SendMessageComposer(new RoomRemoveBackgroundComposer());
-                    break;
                 case 'recolor':
                     // AIR InfoStandFurniView.as:480 RWFAM_RECOLOR -> InfoStandWidget.openRecolor (InfoStandWidget.as:133).
                     DispatchUiEvent(new RoomWidgetFurnitureRecolorEvent(RoomWidgetFurnitureRecolorEvent.OPEN, avatarInfo.id, avatarInfo.category));
@@ -642,7 +508,6 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
     if (!avatarInfo) return null;
 
     const showIds = canSeeFurniId;
-    const showBuildtools = godMode && !avatarInfo.isWallItem && canMove;
 
     const actions: { key: string; label: ReactNode; icon?: string; onClick: () => void }[] = [];
 
@@ -672,19 +537,6 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
 
     // AIR InfoStandFurniView.as:673-678: Recolor follows Use.
     if (canRecolor) actions.push({ key: 'recolor', label: LocalizeText('infostand.button.recolor'), onClick: () => processButtonAction('recolor') });
-
-    if (canRemoveBackground) {
-        actions.push({
-            key: 'remove_background',
-            label: (
-                <Flex alignItems="center" gap={1}>
-                    <FaEraser className="fa-icon" />
-                    {removeLandscapeLabel()}
-                </Flex>
-            ),
-            onClick: () => processButtonAction('remove_background')
-        });
-    }
 
     if (hasBrandingOffsets) actions.push({ key: 'position', label: LocalizeText('image.position.editor.button'), onClick: () => setShowPositionEditor(true) });
 
@@ -860,154 +712,6 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                         ))}
                     </div>
                 )}
-                {showBuildtools && (
-                    <>
-                        <div className="volt-furni-infostand__rule" />
-                        {showBuildtools && (
-                            <div className="flex gap-1 w-full">
-                                {showBuildtools && (
-                                    <button
-                                        className="flex-1 min-w-0 text-white text-xs bg-[#2a2a3a] hover:bg-[#3a3a4a] border border-[#ffffff33] rounded px-2 py-1 cursor-pointer transition-colors"
-                                        onClick={() => setDropdownOpen(!dropdownOpen)}
-                                    >
-                                        {dropdownOpen
-                                            ? localizeWithFallback('infostand.button.buildtools.close', 'Close Buildtools')
-                                            : localizeWithFallback('infostand.button.buildtools.open', 'Open Buildtools')}
-                                    </button>
-                                )}
-                            </div>
-                        )}
-                        {showBuildtools && (
-                            <>
-                                {dropdownOpen && (
-                                    <div className="flex gap-[4px] w-full">
-                                        <div className="flex-1 bg-[#3D5D63] rounded-[6px] border border-white p-[2px] flex flex-col gap-1">
-                                            <Text small variant="white">
-                                                {LocalizeText('group.edit.badge.position')}
-                                            </Text>
-                                            <div className="flex flex-col items-center gap-[2px]">
-                                                <div className="flex gap-[0.6em]">
-                                                    <div
-                                                        className="bg-[#E55959] text-white w-[25px] h-[25px] border border-white cursor-pointer rounded-[3px] flex justify-center items-center transition-[filter] duration-300 hover:brightness-150 rotate-[225deg]"
-                                                        onClick={() => sendUpdate(-1, 0, furniLocationZ ?? 0, 0)}
-                                                    >
-                                                        <GrFormNextLink size="1.7em" />
-                                                    </div>
-                                                    <div
-                                                        className="bg-[#E55959] text-white w-[25px] h-[25px] border border-white cursor-pointer rounded-[3px] flex justify-center items-center transition-[filter] duration-300 hover:brightness-150 rotate-[315deg]"
-                                                        onClick={() => sendUpdate(0, -1, furniLocationZ ?? 0, 0)}
-                                                    >
-                                                        <GrFormNextLink size="1.7em" />
-                                                    </div>
-                                                </div>
-                                                <div className="flex gap-[0.6em]">
-                                                    <div
-                                                        className="bg-[#E55959] text-white w-[25px] h-[25px] border border-white cursor-pointer rounded-[3px] flex justify-center items-center transition-[filter] duration-300 hover:brightness-150 rotate-[135deg]"
-                                                        onClick={() => sendUpdate(0, 1, furniLocationZ ?? 0, 0)}
-                                                    >
-                                                        <GrFormNextLink size="1.7em" />
-                                                    </div>
-                                                    <div
-                                                        className="bg-[#E55959] text-white w-[25px] h-[25px] border border-white cursor-pointer rounded-[3px] flex justify-center items-center transition-[filter] duration-300 hover:brightness-150 rotate-[45deg]"
-                                                        onClick={() => sendUpdate(1, 0, furniLocationZ ?? 0, 0)}
-                                                    >
-                                                        <GrFormNextLink size="1.7em" />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <Text small variant="white">
-                                                {LocalizeText('infostand.button.rotate')}
-                                            </Text>
-                                            <div className="flex justify-center gap-[0.6em]">
-                                                <div
-                                                    className="bg-[#D1A245] text-black w-[28px] h-[28px] border-2 border-[#eee] cursor-pointer rounded-full flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
-                                                    onClick={() => sendUpdate(0, 0, furniLocationZ ?? 0, -1)}
-                                                >
-                                                    <GrRotateLeft size="1.4em" />
-                                                </div>
-                                                <div
-                                                    className="bg-[#D1A245] text-black w-[28px] h-[28px] border-2 border-[#eee] cursor-pointer rounded-full flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
-                                                    onClick={() => sendUpdate(0, 0, furniLocationZ ?? 0, 1)}
-                                                >
-                                                    <GrRotateRight size="1.4em" />
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div className="flex-1 bg-[#3D5D63] rounded-[6px] border border-white p-[2px] flex flex-col gap-1">
-                                            <Text small variant="white">
-                                                {LocalizeText('stack.magic.tile.height.label')}
-                                            </Text>
-                                            <input
-                                                spellCheck={false}
-                                                type="number"
-                                                className="w-full text-xs bg-[#1a1a2a] text-white border border-[#ffffff44] rounded px-1 py-0.5"
-                                                value={furniLocationZ !== null ? furniLocationZ.toString() : ''}
-                                                onChange={handleHeightChange}
-                                                onBlur={handleHeightBlur}
-                                                min={0}
-                                                max={40}
-                                                step={0.1}
-                                            />
-                                            <div className="flex justify-center gap-1">
-                                                <div className="flex flex-col items-center gap-[2px]">
-                                                    <div
-                                                        className="bg-[#247FD1] text-white w-[24px] h-[24px] border border-white cursor-pointer rounded-[3px] leading-none flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
-                                                        onClick={() => adjustHeight(1)}
-                                                    >
-                                                        ↑
-                                                    </div>
-                                                    <Text small variant="white" align="center">
-                                                        █
-                                                    </Text>
-                                                    <div
-                                                        className="bg-[#44A750] text-white w-[24px] h-[24px] border border-white cursor-pointer rounded-[3px] leading-none flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
-                                                        onClick={() => adjustHeight(-1)}
-                                                    >
-                                                        ↓
-                                                    </div>
-                                                </div>
-                                                <div className="flex flex-col items-center gap-[2px]">
-                                                    <div
-                                                        className="bg-[#247FD1] text-white w-[24px] h-[24px] border border-white cursor-pointer rounded-[3px] leading-none flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
-                                                        onClick={() => adjustHeight(0.1)}
-                                                    >
-                                                        ↑
-                                                    </div>
-                                                    <Text small variant="white" align="center">
-                                                        ▄
-                                                    </Text>
-                                                    <div
-                                                        className="bg-[#44A750] text-white w-[24px] h-[24px] border border-white cursor-pointer rounded-[3px] leading-none flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
-                                                        onClick={() => adjustHeight(-0.1)}
-                                                    >
-                                                        ↓
-                                                    </div>
-                                                </div>
-                                                <div className="flex flex-col items-center gap-[2px]">
-                                                    <div
-                                                        className="bg-[#247FD1] text-white w-[24px] h-[24px] border border-white cursor-pointer rounded-[3px] leading-none flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
-                                                        onClick={() => adjustHeight(0.01)}
-                                                    >
-                                                        ↑
-                                                    </div>
-                                                    <Text small variant="white" align="center">
-                                                        _
-                                                    </Text>
-                                                    <div
-                                                        className="bg-[#44A750] text-white w-[24px] h-[24px] border border-white cursor-pointer rounded-[3px] leading-none flex justify-center items-center transition-[filter] duration-300 hover:brightness-150"
-                                                        onClick={() => adjustHeight(-0.01)}
-                                                    >
-                                                        ↓
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                )}
-                            </>
-                        )}
-                    </>
-                )}
                 {customKeys.length > 0 && (
                     <>
                         <div className="volt-furni-infostand__rule" />
@@ -1038,7 +742,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
 
     if (isTouch) {
         const hasDetails =
-            isJukeBox || isSongDisk || isCrackable || isPlant || avatarInfo.groupId > 0 || showIds || furniKeys.length > 0 || showBuildtools || customKeys.length > 0;
+            isJukeBox || isSongDisk || isCrackable || isPlant || avatarInfo.groupId > 0 || showIds || furniKeys.length > 0 || customKeys.length > 0;
         const roomObject = GetRoomEngine().getRoomObject(GetRoomEngine().activeRoomId, avatarInfo.id, avatarInfo.category);
         // Credit furni open the AIR exchange dialog when used. CFC_ furni are non-redeemable.
         const canRedeem =

@@ -8,7 +8,6 @@ export const Permission = {
     CampaignCalendarForce: 'campaign.calendar.force',
     CameraUse: 'camera.use',
     RoomDiceCloseAny: 'room.dice.close_any',
-    RewardTrackManage: 'rewardtrack.manage',
     NavigatorStaffPick: 'navigator.staff_pick',
     NavigatorCategoriesStaff: 'navigator.categories.staff',
     NavigatorEventsModerate: 'navigator.events.moderate',

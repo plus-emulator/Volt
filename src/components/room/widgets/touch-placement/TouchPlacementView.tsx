@@ -14,7 +14,7 @@ import {
 import rotateIcon from '../../../../assets/images/avatareditor/arrow-right-icon.png';
 import hintIcon from '../../../../assets/images/navigator/air/select-arrow.png';
 import cancelIcon from '../../../../assets/images/room-tools-swf/roomtools_zoom_out.png';
-import { useBuildHeight, useRoom } from '../../../../hooks';
+import { useRoom } from '../../../../hooks';
 import { useCatalogStore } from '../../../../hooks/catalog/catalogStore';
 
 const POLL_MS = 200;
@@ -58,7 +58,6 @@ const cancelPlacement = () => {
 export const TouchPlacementView: FC<{}> = () => {
     const isTouch = IsTouchLayout(useVoltLayout());
     const { roomSession = null } = useRoom();
-    const { available: heightAvailable = false, toggle: toggleHeight = null } = useBuildHeight();
     const [placement, setPlacement] = useState<PlacementState>(null);
 
     useEffect(() => {
@@ -109,11 +108,6 @@ export const TouchPlacementView: FC<{}> = () => {
                     <button type="button" className="volt-touch-black-button" onClick={() => GetRoomEngine().rotateActiveObjectPreview(true)}>
                         <img alt="" draggable={false} src={rotateIcon} />
                         <span>{LocalizeText('infostand.button.rotate')}</span>
-                    </button>
-                )}
-                {heightAvailable && (
-                    <button type="button" className="volt-touch-black-button" onClick={toggleHeight}>
-                        <span>{localizeWithFallback('widget.buildheight.title', 'Height')}</span>
                     </button>
                 )}
                 <button

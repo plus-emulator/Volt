@@ -3,7 +3,6 @@ import {
     ActivityPointNotificationMessageEvent,
     BadgeReceivedEvent,
     ChatStyleNotificationMessageEvent,
-    ChestNotificationEvent,
     ClaimProductResultMessageEvent,
     ClubGiftNotificationEvent,
     ClubGiftSelectedEvent,
@@ -29,7 +28,6 @@ import {
     RespectReceivedEvent,
     RoomEnterEffect,
     RoomEnterEvent,
-    SimpleAlertMessageEvent,
     UserBannedMessageEvent,
     Vector3d,
     WiredRewardResultMessageEvent,
@@ -387,26 +385,6 @@ const useNotificationStore = () => {
             : item.notificationType !== NotificationBubbleType.BADGE_RECEIVED || item.linkUrl !== parser.data.badgeCode)]);
     });
 
-    useMessageEvent<ChestNotificationEvent>(ChestNotificationEvent, (event) => {
-        const parser = event.getParser();
-        const key = CHEST_NOTIFICATION_KEYS[parser.reason];
-
-        if (!key) return;
-
-        // A chest with no name of its own is still "your chest", so the message falls back rather
-        // than announcing an empty string.
-        const chestName = parser.chestName || LocalizeText('wiredchests.notification.unnamed');
-
-        showSingleBubble(
-            LocalizeText(
-                key,
-                ['chest', 'name', 'amount'],
-                [chestName, parser.actorName, String(parser.amount)],
-            ),
-            NotificationBubbleType.INFO,
-        );
-    });
-
     // AIR notifications onWiredTransactionFail (1360): fail text with the localized reason.
     useMessageEvent<WiredTransactionFailEvent>(WiredTransactionFailEvent, (event) => {
         const parser = event.getParser();
@@ -722,18 +700,6 @@ const useNotificationStore = () => {
         }
     });
 
-    useMessageEvent<SimpleAlertMessageEvent>(SimpleAlertMessageEvent, (event) => {
-        const parser = event.getParser();
-
-        simpleAlert(
-            LocalizeText(parser.alertMessage),
-            NotificationAlertType.DEFAULT,
-            null,
-            null,
-            LocalizeText(parser.titleMessage ? parser.titleMessage : 'notifications.broadcast.title')
-        );
-    });
-
     useMessageEvent<WiredRewardResultMessageEvent>(WiredRewardResultMessageEvent, (event) => {
         const parser = event.getParser();
 
@@ -804,15 +770,6 @@ const useNotificationStore = () => {
         closeConfirm
     };
 };
-
-/** Reasons a chest tells its owner something, in the order the server numbers them. */
-const CHEST_NOTIFICATION_KEYS = [
-    'wiredchests.notification.full',
-    'wiredchests.notification.donation',
-    'wiredchests.notification.withdraw',
-    'wiredchests.notification.empty',
-    'wiredchests.notification.wired',
-];
 
 export const useNotificationState = () => {
     const { alerts, bubbleAlerts, confirms } = useSharedHook(useNotificationStore);

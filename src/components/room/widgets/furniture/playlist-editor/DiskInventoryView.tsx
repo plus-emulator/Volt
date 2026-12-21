@@ -1,6 +1,6 @@
 import { CreateLinkEvent, GetSoundManager, IAdvancedMap, MusicPriorities } from '@volt/renderer';
 import { FC, MouseEvent, useCallback, useEffect, useState } from 'react';
-import { CatalogPageName, GetConfigurationValue, GetDiskColor, LocalizeText, localizeWithFallback } from '../../../../../api';
+import { CatalogPageName, GetConfigurationValue, GetDiskColor, LocalizeText } from '../../../../../api';
 import { AutoGrid, Button, Flex, LayoutGridItem, Text } from '../../../../../common';
 
 export interface DiskInventoryViewProps {
@@ -109,9 +109,6 @@ export const DiskInventoryView: FC<DiskInventoryViewProps> = (props) =>
                 )}
                 <button className="btn btn-primary btn-sm" onClick={() => openCatalogPage()}>
                     {LocalizeText('playlist.editor.button.open.catalogue')}
-                </button>
-                <button className="btn btn-primary btn-sm" onClick={() => CreateLinkEvent('trax-editor/show')}>
-                    {localizeWithFallback('trax.editor.open', 'Compose your own music')}
                 </button>
             </div>
         </>

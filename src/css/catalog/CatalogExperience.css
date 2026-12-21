@@ -98,44 +98,6 @@
     pointer-events: none;
 }
 
-.volt-catalog-product-details-badges {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
-    margin-top: 0;
-    color: inherit;
-    font-size: 10px;
-}
-
-.volt-catalog-product-capability {
-    display: block;
-    height: 16px;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-}
-
-.volt-catalog-product-capability.is-no-trade,
-.volt-catalog-product-capability.is-no-trade img {
-    width: 40px;
-    height: 16px;
-}
-
-.volt-catalog-product-capability.is-no-recycle,
-.volt-catalog-product-capability.is-no-recycle img {
-    width: 28px;
-    height: 16px;
-}
-
-.volt-catalog-product-capability img {
-    display: block;
-    max-width: none;
-    max-height: none;
-    image-rendering: var(--volt-pixel-art, pixelated);
-}
-
 /*
  * The plate is artwork of its own fixed size - `.unique-complete-plate` is the 170x29 of
  * `catalog-info-amount-bg.png` - so this slot has nothing to decide: it takes the size of what

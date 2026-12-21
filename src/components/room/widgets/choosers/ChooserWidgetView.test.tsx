@@ -2,15 +2,12 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { RoomObjectItem } from '../../../../api/room/widgets/RoomObjectItem';
 
-const mocks = vi.hoisted(() => ({ select: vi.fn(), close: vi.fn(), show: vi.fn(), clear: vi.fn(), send: vi.fn(), guard: vi.fn((_ids, _category, action) => action()) }));
+const mocks = vi.hoisted(() => ({ select: vi.fn(), close: vi.fn(), show: vi.fn(), clear: vi.fn() }));
 vi.mock('../../../../api', () => ({
     chooserSelectionVisualizer: { show: mocks.show, clearAll: mocks.clear },
-    localizeWithFallback: (_key: string, fallback: string) => fallback,
-    SendMessageComposer: mocks.send
+    localizeWithFallback: (_key: string, fallback: string) => fallback
 }));
 vi.mock('../../../../api/utils/localizeWithFallback', () => ({ localizeWithFallback: (_key: string, fallback: string) => fallback }));
-vi.mock('../../../../hooks', () => ({ useFurniPickupGuard: () => ({ confirmIfWebApiBox: mocks.guard }) }));
-vi.mock('@volt/renderer', () => ({ RoomObjectCategory: { FLOOR: 10 }, FurniturePickupAllComposer: class { constructor(...publicIds: number[]) { Object.assign(this, { ids: publicIds }); } } }));
 vi.mock('../../../../common', () => ({
     VoltCardView: ({ children, className, ...props }: any) => <div role="dialog" aria-label={props['aria-label']} className={className}>{children}</div>,
     VoltCardHeaderView: ({ headerText, onCloseClick }: any) => <header>{headerText}<button onClick={onCloseClick}>Close</button></header>,
@@ -64,24 +61,5 @@ describe('AIR chooser', () => {
         fireEvent.change(screen.getByRole('combobox', { name: 'Owner' }), { target: { value: option.value } });
         expect(screen.getByRole('button', { name: 'Poster' })).toBeInTheDocument();
         expect(screen.queryByRole('button', { name: 'Chair' })).not.toBeInTheDocument();
-    });
-    it('keeps floor and wall selections distinct when their ids match', () => {
-        renderChooser({ type: 'furni', items: furni, pickallFurni: true });
-        fireEvent.click(screen.getByRole('button', { name: 'Pick up multiple' }));
-        fireEvent.click(screen.getByRole('button', { name: 'Poster' }));
-        expect(screen.getByRole('button', { name: 'Poster' }).closest('[role="row"]')).toHaveAttribute('aria-selected', 'true');
-        expect(screen.getByRole('button', { name: 'Chair' }).closest('[role="row"]')).toHaveAttribute('aria-selected', 'false');
-        fireEvent.click(screen.getByRole('button', { name: 'Pick up selected' }));
-        expect(mocks.guard).toHaveBeenCalledWith([7], 10, expect.any(Function));
-        expect(mocks.send).toHaveBeenCalledWith(expect.objectContaining({ ids: [7] }));
-    });
-    it('limits bulk pickup to 100 and ignores objects removed before pickup', () => {
-        const items = Array.from({ length: 105 }, (_, id) => new RoomObjectItem(id, 10, `Chair ${id}`, 1, 'Alice'));
-        const view = renderChooser({ type: 'furni', items, pickallFurni: true });
-        fireEvent.click(screen.getByRole('button', { name: 'Pick up multiple' }));
-        fireEvent.click(screen.getByRole('checkbox', { name: 'Select all' }));
-        expect(mocks.show).toHaveBeenCalledTimes(100);
-        view.rerender(<ChooserWidgetView title="Chooser" type="furni" items={[]} selectItem={mocks.select} onClose={mocks.close} pickallFurni />);
-        expect(screen.getByRole('button', { name: 'Pick up selected' })).toBeDisabled();
     });
 });

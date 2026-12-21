@@ -23,8 +23,7 @@ const TOOLBAR_LABELS: Record<string, [string, string]> = {
     friendall: ['toolbar.icon.label.friendlist', 'Friends'],
     friendsearch: ['friendlist.search', 'Find friends'],
     message: ['toolbar.icon.label.messenger', 'Messenger'],
-    modtools: ['toolbar.icon.label.modtools', 'Moderator tools'],
-    buildheight: ['toolbar.icon.label.buildheight', 'Build height']
+    modtools: ['toolbar.icon.label.modtools', 'Moderator tools']
 };
 
 export const ToolbarItemView = ({ ref, icon = null, className = null, title, 'aria-label': ariaLabel, ...rest }: ToolbarItemViewProps) =>

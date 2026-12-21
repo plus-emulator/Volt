@@ -14,7 +14,7 @@ The SDK has the same lists as files: `volt-plugin-sdk/contract/values.json`, `im
 <!-- contract:start -->
 Contract version: **1.2**. Written by `node scripts/check-plugin-docs.mjs --write` from the contract files of the SDK.
 
-### Values (74)
+### Values (58)
 
 Grouped by area. A theme can also set the values that plugins declare, such as `--battlepass-gold`.
 
@@ -41,7 +41,6 @@ Colours that many windows read. Start here: they change most of the look.
 | `--habbo-select-outer` | `#82d1ed` | Outer ring of a selected item. |
 | `--habbo-success` | `#00800b` | Green of success text. |
 | `--habbo-surface` | `#dfdfdf` | Background of plain windows and of the inventory. |
-| `--habbo-surface-warm` | `#ecece4` | Warm background of the reward track. |
 | `--habbo-tab` | `#b6bec5` | Background of a tab that is not selected. |
 | `--habbo-text` | `#151515` | Main text colour in windows. |
 | `--habbo-text-muted` | `#666666` | Grey text for hints and second lines. |
@@ -116,28 +115,6 @@ The navigator window.
 | `--navigator-air-row-alt` | `#ffffff` | Background of every second room row. |
 | `--navigator-air-surface` | `var(--habbo-nav-border)` | Background of the navigator. |
 
-#### Reward track
-
-The reward track window (rta: reward track AIR).
-
-| Name | Standard value | Where it shows |
-|---|---|---|
-| `--rta-bg` | `var(--habbo-surface-warm)` | Background of the reward track. |
-| `--rta-blue` | `var(--habbo-blue)` | Blue of buttons and links in the reward track. |
-| `--rta-blue-dark` | `var(--habbo-blue-header)` | Dark blue of headers in the reward track. |
-| `--rta-blue-light` | `#dcecf5` | Light blue of highlighted rows in the reward track. |
-| `--rta-border` | `#9d9d96` | Border of reward track boxes. |
-| `--rta-border-dark` | `#5f5f59` | Dark border of reward track boxes. |
-| `--rta-danger` | `#b83b32` | Red of warnings in the reward track. |
-| `--rta-green` | `#1a7f2c` | Green of claimed rewards and progress in the reward track. |
-| `--rta-muted` | `#60605a` | Grey text in the reward track. |
-| `--rta-panel` | `var(--habbo-panel)` | Panels in the reward track. |
-| `--rta-panel-alt` | `#e9e9df` | Second panel colour in the reward track. |
-| `--rta-panel-top` | `#fffdf5` | Top panel of the reward track. |
-| `--rta-premium` | `#6b3fa0` | Purple of the premium track. |
-| `--rta-premium-light` | `#ece1f6` | Light purple of the premium track. |
-| `--rta-text` | `#20201d` | Text in the reward track. |
-
 #### Floor plan editor
 
 The floor plan editor.
@@ -155,7 +132,7 @@ The command search of the notices.
 | `--notification-command-search-bg` | `#fff` | Background of the command search. |
 | `--notification-command-search-border` | `#a8a8a8` | Border of the command search. |
 
-### Images (76)
+### Images (75)
 
 A sliced image takes border sizes: top, right, bottom, left. An image with "more places" is also drawn in more places when a theme gives it.
 
@@ -213,7 +190,6 @@ A sliced image takes border sizes: top, right, bottom, left. An image with "more
 | `tab.selected.left` | - |  |
 | `tab.selected.middle` | - |  |
 | `tab.selected.right` | - |  |
-| `toolbar.icon.build-height` | - |  |
 | `toolbar.icon.builders-club` | - |  |
 | `toolbar.icon.camera` | - |  |
 | `toolbar.icon.catalog` | - |  |
@@ -244,15 +220,15 @@ Values of `data-volt-part`. Select these in theme CSS.
 
 `button`, `chat-field`, `friend-bar`, `menu`, `menu-item`, `notification`, `part-failed`, `purse`, `room-tools`, `tab`, `theme-picker`, `toolbar`, `toolbar-item`, `window`, `window-close`, `window-content`, `window-header`, `window-tabs`, `window-title`
 
-### Window names (134)
+### Window names (131)
 
 Values of `data-volt-window`. Select one window with `[data-volt-window="navigator"]`. A plugin window has its window id, such as `battlepass.main`. A name with `*` has a changing end: select it with `[data-volt-window^="poll-offer-"]`.
 
-`achievements`, `air-chooser-*`, `alert`, `area-hide`, `avatar-editor`, `badge-leaderboard`, `bot-chat`, `breed-monster-plants-confirm`, `breed-pets-result`, `build-height`, `camera`, `camera-checkout`, `camera-editor`, `campaign-calendar`, `catalog`, `catalog-club-purchase-confirm`, `catalog-gift`, `catalog-purchase-confirm`, `chat-history`, `chat-widget-window`, `chest-preset`, `chest-upgrade`, `chest-wired-upgrade`, `collectibles-hub`, `collectibles-reward-box`, `confirm`, `cursed-dragon-adoption`, `custom-stack-height`, `daily-tasks`, `daily-tasks-unclaimed`, `doorbell`, `effectbox`, `floorplan-editor`, `floorplan-import-export`, `football-gate`, `friends`, `friends-category-manager`, `friends-list-room-invite`, `furni-gift`, `furniture-chest`, `furniture-chest-log`, `furniture-ecotron-box`, `furniture-exchange-credit`, `furniture-friend-furni`, `furniture-label-settings`, `furniture-mannequin`, `furniture-mystery-trophy`, `furniture-playlist-editor`, `furniture-recolor`, `furniture-spam-wall-post-it`, `furniture-stickie`, `furniture-wired-chest-reward`, `furniture-youtube-display`, `group-alert`, `group-created`, `group-creator`, `group-forum`, `group-information`, `group-invitation`, `group-manager`, `group-members`, `guide-tool`, `habbicon-hub`, `habbicon-purchase`, `habbopages`, `hc-center`, `help`, `image-position-editor`, `inventory`, `inventory-delete`, `marketplace-offer`, `messenger`, `mini-camera`, `mod-tools`, `mod-tools-alert`, `modal`, `monster-plant-seed-confirm`, `name-change`, `navigator`, `navigator-door-state`, `navigator-room-creator`, `navigator-room-info`, `navigator-room-link`, `persistent-messenger`, `pet-package`, `photo-viewer`, `plugin-status`, `poll-cancel-*`, `poll-offer-*`, `poll-question-*`, `purchasable-clothing-confirm`, `quest-completed`, `quest-details`, `quests`, `reward-track`, `reward-track-premium`, `room-dimmer`, `room-filter`, `room-promote-edit`, `room-settings`, `room-settings-confirm`, `room-toner`, `sanction-status`, `snowwar-exit-confirmation`, `snowwar-games-main`, `snowwar-leaderboard`, `targeted-offer`, `trax-editor`, `trophy`, `use-product-confirm`, `user-profile`, `user-settings`, `user-settings-*`, `variables-explorer`, `variables-explorer-bulk-delete`, `variables-explorer-holder`, `variables-explorer-holders`, `vault`, `wired`, `wired-array-inspector`, `wired-context-menu-condition`, `wired-contract-editor`, `wired-creator-tools`, `wired-link`, `wired-link-connections`, `wired-message-editor`, `wired-monitor-error-info`, `wired-room-logs`, `wired-self-donation`, `wired-transaction-logs`, `wired-ui-editor`, `wired-ui-keyboard`, `wired-ui-window`, `wired-variable-fx-audience`
+`achievements`, `air-chooser-*`, `alert`, `area-hide`, `avatar-editor`, `badge-leaderboard`, `bot-chat`, `breed-monster-plants-confirm`, `breed-pets-result`, `camera`, `camera-checkout`, `camera-editor`, `campaign-calendar`, `catalog`, `catalog-club-purchase-confirm`, `catalog-gift`, `catalog-purchase-confirm`, `chat-history`, `chat-widget-window`, `chest-preset`, `chest-upgrade`, `chest-wired-upgrade`, `collectibles-hub`, `collectibles-reward-box`, `confirm`, `cursed-dragon-adoption`, `custom-stack-height`, `daily-tasks`, `daily-tasks-unclaimed`, `doorbell`, `effectbox`, `floorplan-editor`, `floorplan-import-export`, `football-gate`, `friends`, `friends-category-manager`, `friends-list-room-invite`, `furni-gift`, `furniture-chest`, `furniture-ecotron-box`, `furniture-exchange-credit`, `furniture-friend-furni`, `furniture-label-settings`, `furniture-mannequin`, `furniture-mystery-trophy`, `furniture-playlist-editor`, `furniture-recolor`, `furniture-spam-wall-post-it`, `furniture-stickie`, `furniture-wired-chest-reward`, `furniture-youtube-display`, `group-alert`, `group-created`, `group-creator`, `group-forum`, `group-information`, `group-invitation`, `group-manager`, `group-members`, `guide-tool`, `habbicon-hub`, `habbicon-purchase`, `habbopages`, `hc-center`, `help`, `image-position-editor`, `inventory`, `inventory-delete`, `marketplace-offer`, `messenger`, `mini-camera`, `mod-tools`, `mod-tools-alert`, `modal`, `monster-plant-seed-confirm`, `name-change`, `navigator`, `navigator-door-state`, `navigator-room-creator`, `navigator-room-info`, `navigator-room-link`, `persistent-messenger`, `pet-package`, `photo-viewer`, `plugin-status`, `poll-cancel-*`, `poll-offer-*`, `poll-question-*`, `purchasable-clothing-confirm`, `quest-completed`, `quest-details`, `quests`, `reward-track`, `reward-track-premium`, `room-dimmer`, `room-filter`, `room-promote-edit`, `room-settings`, `room-settings-confirm`, `room-toner`, `sanction-status`, `snowwar-exit-confirmation`, `snowwar-games-main`, `snowwar-leaderboard`, `targeted-offer`, `trophy`, `use-product-confirm`, `user-profile`, `user-settings`, `user-settings-*`, `variables-explorer`, `variables-explorer-bulk-delete`, `variables-explorer-holder`, `variables-explorer-holders`, `vault`, `wired`, `wired-array-inspector`, `wired-context-menu-condition`, `wired-contract-editor`, `wired-creator-tools`, `wired-link`, `wired-link-connections`, `wired-message-editor`, `wired-monitor-error-info`, `wired-room-logs`, `wired-self-donation`, `wired-transaction-logs`, `wired-ui-editor`, `wired-ui-keyboard`, `wired-ui-window`, `wired-variable-fx-audience`
 
-### Parts a theme can replace (46)
+### Parts a theme can replace (45)
 
-`core.achievements`, `core.avatar-editor`, `core.badge-leaderboard`, `core.camera`, `core.campaign`, `core.catalog`, `core.chat-history`, `core.collectibles-hub`, `core.collectibles-reward-box`, `core.cursed-dragon-adoption`, `core.daily-tasks`, `core.floorplan-editor`, `core.friends`, `core.game-center`, `core.group-forum`, `core.groups`, `core.guide-tool`, `core.habbicon-hub`, `core.habbo-pages`, `core.hc-center`, `core.help`, `core.hotel-view`, `core.infostand`, `core.install-prompt`, `core.inventory`, `core.mod-tools`, `core.navigator`, `core.navigator-windows`, `core.purse`, `core.quest-completed`, `core.quests`, `core.reward-track`, `core.right-side`, `core.room`, `core.root`, `core.snow-war`, `core.toolbar`, `core.trax-editor`, `core.user-profile`, `core.user-settings`, `core.variables-explorer`, `core.vault`, `core.voltbubble-hidden`, `core.wired`, `core.wired-creator-tools`, `core.wired-transaction-logs`
+`core.achievements`, `core.avatar-editor`, `core.badge-leaderboard`, `core.camera`, `core.campaign`, `core.catalog`, `core.chat-history`, `core.collectibles-hub`, `core.collectibles-reward-box`, `core.cursed-dragon-adoption`, `core.daily-tasks`, `core.floorplan-editor`, `core.friends`, `core.game-center`, `core.group-forum`, `core.groups`, `core.guide-tool`, `core.habbicon-hub`, `core.habbo-pages`, `core.hc-center`, `core.help`, `core.hotel-view`, `core.infostand`, `core.install-prompt`, `core.inventory`, `core.mod-tools`, `core.navigator`, `core.navigator-windows`, `core.purse`, `core.quest-completed`, `core.quests`, `core.reward-track`, `core.right-side`, `core.room`, `core.root`, `core.snow-war`, `core.toolbar`, `core.user-profile`, `core.user-settings`, `core.variables-explorer`, `core.vault`, `core.voltbubble-hidden`, `core.wired`, `core.wired-creator-tools`, `core.wired-transaction-logs`
 
 ### Named places (4)
 

@@ -200,9 +200,6 @@
         "tab.selected.right": {
             "variable": "--volt-image-tab-selected-right"
         },
-        "toolbar.icon.build-height": {
-            "variable": "--volt-image-toolbar-icon-build-height"
-        },
         "toolbar.icon.builders-club": {
             "variable": "--volt-image-toolbar-icon-builders-club"
         },
