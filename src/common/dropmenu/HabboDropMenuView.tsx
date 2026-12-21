@@ -167,7 +167,7 @@ export const HabboDropMenuView = <T extends string | number,>({ label, options: 
 
     useImperativeHandle(menuRef, () => ({ open: () => { if (!isOpen) open(); } }));
 
-    const select = (index: number, pointer = false) => {
+    const select = (index: number, pointer = false, byMouse = pointer) => {
         const option = options[index];
         if (disabled || !option || committedRef.current) return;
         if (option.expandsAdvanced) {
@@ -177,7 +177,8 @@ export const HabboDropMenuView = <T extends string | number,>({ label, options: 
             return;
         }
         committedRef.current = true;
-        triggerRef.current?.focus();
+        // AIR draws no focus ring after a mouse pick; a keyboard pick keeps it.
+        triggerRef.current?.focus({ focusVisible: !byMouse } as FocusOptions);
         close();
         onSelect(option.value);
     };
@@ -346,7 +347,7 @@ export const HabboDropMenuView = <T extends string | number,>({ label, options: 
                                 aria-selected={index === selectedIndex}
                                 className={'habbo-dropmenu-item' + (index === selectedIndex ? ' is-selected' : '') + (keyboardActive && index === activeIndex ? ' is-active' : '') + (isNativeUbuntuCaption ? ' is-native' : '')}
                                 onPointerDown={(event) => { if (event.button === 0) select(index, true); }}
-                                onPointerUp={(event) => { if (expansionPointerRef.current) { expansionPointerRef.current = false; return; } if (event.button === 0 && openingPointerRef.current === null) select(index); }}
+                                onPointerUp={(event) => { if (expansionPointerRef.current) { expansionPointerRef.current = false; return; } if (event.button === 0 && openingPointerRef.current === null) select(index, false, true); }}
                             >
                                 {/* The row draws the hover and selection colour, so the text stays transparent over it. */}
                                 <span>{skinStyle === 100 || isNativeUbuntuCaption
