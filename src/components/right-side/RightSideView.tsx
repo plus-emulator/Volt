@@ -1,6 +1,7 @@
 import { FC, useState } from 'react';
 import { IsPhoneLayout, useVoltLayout } from '../../api';
 import { Column } from '../../common';
+import { useCinematicCameraControlled } from '../../hooks';
 import { OfferView } from '../catalog/views/targeted-offer/OfferView';
 import { GroupRoomInformationView } from '../groups/views/GroupRoomInformationView';
 import { NewFeatureNotificationsView } from '../new-feature/NewFeatureNotificationsView';
@@ -13,6 +14,8 @@ import { PlaceView } from '../../shell/namedPlaces';
 export const RightSideView: FC<{}> = (props) => {
     const isPhone = IsPhoneLayout(useVoltLayout());
     const [isExtensionsOpen, setIsExtensionsOpen] = useState(false);
+    // While Wired holds the camera the extension area keeps only the purse, which turns into the settings button.
+    const cinematicControlled = useCinematicCameraControlled();
 
     return (
         <div className="volt-right-side absolute top-0 right-1 z-10 w-[min(230px,calc(100vw-16px))] sm:w-[min(230px,calc(100vw-20px))] h-[calc(100%-55px)] pointer-events-none">
@@ -21,7 +24,7 @@ export const RightSideView: FC<{}> = (props) => {
                 <div className="volt-right-side__purse relative left-px w-[230px] shrink-0">
                     <InterfacePart id="core.purse" />
                 </div>
-                {isPhone && (
+                {isPhone && !cinematicControlled && (
                     <button
                         aria-expanded={isExtensionsOpen}
                         aria-label={isExtensionsOpen ? 'Hide extras' : 'Show extras'}
@@ -30,7 +33,11 @@ export const RightSideView: FC<{}> = (props) => {
                         onClick={() => setIsExtensionsOpen((value) => !value)}
                     />
                 )}
-                <div className="volt-touch-extensions contents" data-open={isPhone ? isExtensionsOpen : undefined}>
+                <div
+                    className="volt-touch-extensions contents"
+                    data-open={isPhone ? isExtensionsOpen : undefined}
+                    style={cinematicControlled ? { display: 'none' } : undefined}
+                >
                     {/* AIR attaches the new_feature_<key> bars 2 s after start, below the purse. */}
                     <NewFeatureNotificationsView />
                     <QuestTrackerView />
