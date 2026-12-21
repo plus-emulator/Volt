@@ -249,7 +249,7 @@
         url('../../assets/images/wired/native/dropdown_right_hover.png') 100% 0 no-repeat,
         url('../../assets/images/wired/native/dropdown_mid_hover.png') 6px 0 / calc(100% - 30px) 22px no-repeat !important;
 }
-.habbo-dropmenu--illumina .habbo-dropmenu-caption { left: 10px; top: 3px; right: 30px; height: 14px; padding: 0; }
+.habbo-dropmenu--illumina .habbo-dropmenu-caption { left: 10px; top: 3px; right: 25px; height: 14px; padding: 0; }
 /* Live AIR at 1x: the item caption sits at the same place as the closed field's caption (2px left of and 2px above the
    generic list inset), so the 19px row keeps its glyph canvas inside the row. */
 .habbo-dropmenu--illumina .habbo-dropmenu-item { height: 19px; padding: 0 4px 0 2px; }
