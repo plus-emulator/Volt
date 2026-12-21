@@ -119,6 +119,11 @@
     overflow: hidden;
 }
 
+.volt-cinematic-speech__portrait .avatar-image {
+    width: auto;
+    height: auto;
+}
+
 .volt-cinematic-speech__text {
     position: absolute;
     top: 38px;
@@ -142,7 +147,7 @@
     color: #24282c;
     font-size: 16px;
     line-height: 18px;
-    text-align: right;
+    text-align: left;
     text-decoration: underline;
     white-space: nowrap;
 }
