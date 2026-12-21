@@ -20,7 +20,6 @@ import {
     NavigatorEventCategoryDataParser,
     NavigatorHomeRoomEvent,
     NavigatorMetadataEvent,
-    NavigatorOpenRoomCreatorEvent,
     NavigatorSavedSearch,
     NavigatorSearchesEvent,
     NavigatorTopLevelContext,
@@ -368,13 +367,6 @@ export const useNavigatorStore = () => {
             },
             [simpleAlert]
         )
-    );
-
-    useMessageEvent<NavigatorOpenRoomCreatorEvent>(
-        NavigatorOpenRoomCreatorEvent,
-        useCallback((_event) => {
-            CreateLinkEvent('navigator/show');
-        }, [])
     );
 
     useMessageEvent<NavigatorSearchesEvent>(

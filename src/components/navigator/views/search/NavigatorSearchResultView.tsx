@@ -1,4 +1,4 @@
-import { NavigatorSearchResultList, NavigatorSearchSaveComposer, PerkEnum } from '@volt/renderer';
+import { NavigatorAddSavedSearchComposer, NavigatorSearchResultList, PerkEnum } from '@volt/renderer';
 import { FC } from 'react';
 import { LocalizeText, localizeWithFallback, NavigatorSearchResultViewDisplayMode, SendMessageComposer } from '../../../../api';
 import categoryCollapse from '../../../../assets/images/navigator/air/category-collapse.png';
@@ -129,7 +129,7 @@ export const NavigatorSearchResultView: FC<NavigatorSearchResultViewProps> = (pr
                             className="volt-navigator-air__category-save"
                             aria-label={LocalizeText('navigator.tooltip.add.saved.search')}
                             title={LocalizeText('navigator.tooltip.add.saved.search')}
-                            onClick={() => SendMessageComposer(new NavigatorSearchSaveComposer(searchResult.code, parentFilter))}
+                            onClick={() => SendMessageComposer(new NavigatorAddSavedSearchComposer(searchResult.code, parentFilter))}
                         >
                             <img src={quicklinkAdd} alt="" />
                         </button>
