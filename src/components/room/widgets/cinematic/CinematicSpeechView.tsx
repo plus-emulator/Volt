@@ -267,6 +267,18 @@ const intersectionArea = (a: Rect, b: Rect) => {
     return width > 0 && height > 0 ? width * height : 0;
 };
 
+/** An avatar speaker is only its visible figure, not its whole sprite rectangle; other speakers use their bounds. */
+const getSpeakerBounds = (roomId: number, card: SpeechCard, location: { x: number; y: number }): Rect => {
+    const visualization = GetRoomEngine().getRoomObject(roomId, card.objectId, card.category)?.visualization as { figureBounds?: Rect };
+    const figure = visualization?.figureBounds;
+
+    if (!figure || !location || figure.width <= 0 || figure.height <= 0) return GetRoomObjectBounds(roomId, card.objectId, card.category);
+
+    const scale = GetRoomEngine().getRoomInstanceRenderingCanvasScale(roomId, 1);
+
+    return { x: location.x + figure.x * scale, y: location.y + figure.y * scale, width: figure.width * scale, height: figure.height * scale };
+};
+
 /** Above, below, left, then right of the speaker; the first spot that overlaps nothing wins, else the one that overlaps least. */
 const place = (anchor: { x: number; y: number }, speaker: Rect, safe: Rect, others: Rect[], width: number, height: number): Rect => {
     const spots: Rect[] = [
@@ -575,7 +587,7 @@ const updateCard = (roomId: number, card: SpeechCard, deltaTime: number, safe: R
     }
 
     const location = GetRoomObjectScreenLocation(roomId, card.objectId, card.category);
-    const bounds = GetRoomObjectBounds(roomId, card.objectId, card.category);
+    const bounds = getSpeakerBounds(roomId, card, location);
 
     if ((!bounds || !location) && card.closing && card.lastRect) {
         render(card, card.lastRect, card.lastAnchor);
