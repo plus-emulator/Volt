@@ -25,6 +25,7 @@ export * from './PetSupplementEnum';
 export * from './PostureTypeEnum';
 export * from './RoomDimmerPreset';
 export * from './RoomObjectItem';
+export * from './SpeechIndicatorColors';
 export * from './resolveChatBubbleWidth';
 export * from './UseProductItem';
 export * from './VoteValue';

@@ -1,5 +1,5 @@
 import { FC, ReactNode, useEffect, useState } from 'react';
-import { LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../../api';
+import { LocalizeText, localizeWithFallback, SPEECH_INDICATOR_COLORS, WiredFurniType } from '../../../../../api';
 import { useWired } from '../../../../../hooks';
 import { WiredAdvancedSourceRows } from '../../WiredAdvancedSourceRows';
 import { WiredCollapsibleSection } from '../../WiredCollapsibleSection';
@@ -9,9 +9,6 @@ import { WiredSection } from '../../WiredSection';
 import { WiredText } from '../../WiredText';
 import { WiredActionBaseView } from '../WiredActionBaseView';
 import { clampInt, WiredCinematicTargetSection, WiredLabelledNumber } from './WiredCinematicParts';
-
-/** The speech visibility indicator colours, by the index the effect saves. */
-export const SPEECH_INDICATOR_COLORS = [0x64b5f6, 0x66cdaa, 0xf3c447, 0xb39ddb, 0xef8f8f, 0xf3a261, 0xdd88bc, 0x4fcbd3, 0xe5e9ef];
 
 const RED_TEXT_COLOR = 0xed3033;
 const USE_FX_FURNI = -1;
@@ -171,7 +168,7 @@ export const WiredActionMoveFurniTowardsView: FC<{}> = () => {
 const toHex = (color: number) => `#${color.toString(16).padStart(6, '0')}`;
 
 /** ColorPalettePreset: 18px swatches 3px apart, grey edge, and white and black edges on the picked one. */
-export const WiredColorPalette: FC<{ colors: number[]; value: number; onChange: (index: number) => void }> = ({ colors, value, onChange }) => (
+export const WiredColorPalette: FC<{ colors: readonly number[]; value: number; onChange: (index: number) => void }> = ({ colors, value, onChange }) => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 3, width: Math.min(10, colors.length) * 21 - 3 }}>
         {colors.map((color, index) => {
             const selected = index === value;

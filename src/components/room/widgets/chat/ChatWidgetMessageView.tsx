@@ -1,6 +1,6 @@
 import { GetRoomEngine, RoomChatSettings, RoomObjectCategory } from '@volt/renderer';
 import { CSSProperties, FC, memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ChatBubbleMessage, GetConfigurationValue, SanitizeChatHtml } from '../../../../api';
+import { ChatBubbleMessage, GetConfigurationValue, getSpeechIndicatorUrl, isSpeechIndicatorColor, SanitizeChatHtml } from '../../../../api';
 import { useOnClickChat } from '../../../../hooks';
 import { useSessionInfo } from '../../../../hooks/session/useSessionInfo';
 import { ChatTextSize, getChatFontScale, getChatTextSize } from '../chat-input/chatTextSize';
@@ -53,6 +53,32 @@ interface ChatWidgetMessageViewProps {
     imageUrl?: string;
     color?: string;
 }
+
+/** The coloured dot on the top left corner of a message only some users can see. */
+const SpeechVisibilityIndicator: FC<{ index: number }> = ({ index }) => {
+    const [loaded, setLoaded] = useState<{ index: number; url: string }>(null);
+    const visible = isSpeechIndicatorColor(index);
+
+    useEffect(() => {
+        if (!visible) return;
+
+        let cancelled = false;
+
+        getSpeechIndicatorUrl(index)
+            .then((url) => !cancelled && setLoaded({ index, url }))
+            .catch(() => !cancelled && setLoaded(null));
+
+        return () => {
+            cancelled = true;
+        };
+    }, [index, visible]);
+
+    const url = visible && loaded?.index === index ? loaded.url : null;
+
+    if (!url) return null;
+
+    return <img alt="" className="chat-speech-indicator" src={url} style={{ position: 'absolute', left: -3, top: -2, zIndex: 2, imageRendering: 'pixelated', pointerEvents: 'none' }} />;
+};
 
 const ChatWidgetMessageViewComponent: FC<ChatWidgetMessageViewProps> = ({
     chat = null,
@@ -239,6 +265,7 @@ const ChatWidgetMessageViewComponent: FC<ChatWidgetMessageViewProps> = ({
                     className={`chat-bubble air-chat-bubble type-${chat.type} ${getBubbleWidth}${chat.type === 1 && !anonymous ? ' native-whisper' : ''}${nativeTextEnabled ? ' air-native-text' : ''} relative z-1 wrap-break-word`}
                     style={bubbleStyle}
                 >
+                    <SpeechVisibilityIndicator index={chat.speechIndicatorColor} />
                     {emblem && <img alt="" className="air-chat-emblem" src={AIR_STYLE_IMAGES[emblem.image]} style={{ left: emblem.position[0], top: emblem.position[1] }} />}
                     {pointer && (
                         <img
@@ -313,6 +340,7 @@ const ChatWidgetMessageViewComponent: FC<ChatWidgetMessageViewProps> = ({
             <div
                 className={`chat-bubble bubble-${chat.styleId} type-${chat.type} ${getBubbleWidth}${chat.type === 1 && !anonymous ? ' native-whisper' : ''} relative z-1 wrap-break-word`}
             >
+                <SpeechVisibilityIndicator index={chat.speechIndicatorColor} />
                 <div className="user-container absolute overflow-hidden" style={{
                     left: Math.trunc(13 - faceSize.width / 2),
                     width: faceSize.width,
