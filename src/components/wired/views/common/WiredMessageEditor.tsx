@@ -4,6 +4,7 @@ import { localizeWithFallback } from '../../../../api';
 import { IsTouchLayout, useVoltLayout } from '../../../../api/touch';
 import { Text, VoltCardView } from '../../../../common';
 import { WiredTextArea } from '../WiredTextArea';
+import { WiredMiniIconButton } from '../WiredFurniPickButton';
 import { useWiredNative, WiredNativeContext } from '../WiredNativeContext';
 import { WiredShellHeaderView } from '../WiredShellHeaderView';
 import { WiredText } from '../WiredText';
@@ -204,7 +205,7 @@ export const WiredMessageEditor: FC<WiredMessageEditorProps> = ({ value, onChang
 
     return (
         <div className="flex flex-col gap-1">
-            <div className="flex items-center gap-1">
+            <div className={native ? 'flex items-center gap-[5px]' : 'flex items-center gap-1'}>
                 {native ? <div className="min-w-0 flex-1"><WiredTextArea value={value} onChange={change} height={height ?? 40} maxLength={maxLength} disabled={disabled} /></div> : <textarea
                     className={`form-control form-control-sm flex-1${height === undefined ? ' volt-wired__resizable-textarea' : ''}`}
                     style={height === undefined ? undefined : { height, resize: 'none' }}
@@ -214,16 +215,27 @@ export const WiredMessageEditor: FC<WiredMessageEditorProps> = ({ value, onChang
                     value={value}
                     onChange={(event) => change(event.target.value)}
                 />}
-                <button
-                    type="button"
-                    className={native ? "volt-wired-message-editor__popout shrink-0 p-0" : "volt-wired-message-editor__popout px-1"}
-                    disabled={disabled}
-                    aria-label={localizeWithFallback('wiredfurni.params.message_editor.open.tooltip', 'Open the message editor')}
-                    title={localizeWithFallback('wiredfurni.params.message_editor.open.tooltip', 'Open the message editor')}
-                    onClick={() => setOpen((current) => !current)}
-                >
-                    <img src={popoutIcon} width={15} height={15} alt="" draggable={false} />
-                </button>
+                {native ? (
+                    <WiredMiniIconButton
+                        icon={popoutIcon}
+                        size={25}
+                        iconRect={[5, 5, 15, 15]}
+                        disabled={disabled}
+                        label={localizeWithFallback('wiredfurni.params.message_editor.open.tooltip', 'Open the message editor')}
+                        onClick={() => setOpen((current) => !current)}
+                    />
+                ) : (
+                    <button
+                        type="button"
+                        className="volt-wired-message-editor__popout px-1"
+                        disabled={disabled}
+                        aria-label={localizeWithFallback('wiredfurni.params.message_editor.open.tooltip', 'Open the message editor')}
+                        title={localizeWithFallback('wiredfurni.params.message_editor.open.tooltip', 'Open the message editor')}
+                        onClick={() => setOpen((current) => !current)}
+                    >
+                        <img src={popoutIcon} width={15} height={15} alt="" draggable={false} />
+                    </button>
+                )}
             </div>
             {showCompactCounter && !native && <Text small>{`${value.length}/${maxLength}`}</Text>}
             {popup}
