@@ -113,8 +113,9 @@ const useFriendsStore = () => {
         SendMessageComposer(new MoveFriendToCategoryComposer(friendId, categoryId));
     };
 
+    // Offline messages follow the friend list in the same batch, before React renders the new list.
     const getFriend = (userId: number) => {
-        for (const friend of friends) {
+        for (const friend of friendsRef.current) {
             if (friend.id === userId) return friend;
         }
 
