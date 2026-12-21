@@ -666,11 +666,63 @@ input.volt-wui-checkbox[type="checkbox"]:checked {
 .volt-wui-cutscene-editor {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 5px;
+}
+
+.volt-wui-cutscene-editor .volt-wui-editor-button {
+    flex: none;
+}
+
+/* AIR lays out each one-line TextPreset here 17 px high. */
+.volt-wui-cutscene-editor-line {
+    display: flex;
+    height: 17px;
 }
 
 .volt-wui-cutscene-editor .volt-wui-text-input {
     width: 100%;
+    height: 24px;
+}
+
+/* The ubuntu AssetButtonPreset around input_remove: a black rim with a light band, flat grey when disabled. */
+.volt-wui-remove-option {
+    position: relative;
+    box-sizing: border-box;
+    flex: 0 0 21px;
+    width: 21px;
+    height: 22px;
+    padding: 0;
+    border: 2px solid #000;
+    border-bottom-width: 3px;
+    border-radius: 5px;
+    background: #d9d9d9;
+}
+
+.volt-wui-remove-option::before {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 13px;
+    height: 7px;
+    background: #f3f3f3;
+    content: '';
+}
+
+.volt-wui-remove-option img {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    image-rendering: pixelated;
+}
+
+.volt-wui-remove-option:disabled {
+    border-color: #797979;
+    border-bottom-width: 2px;
+    background: #c2c2c2;
+}
+
+.volt-wui-remove-option:disabled::before {
+    display: none;
 }
 
 .volt-wui-cutscene-editor .volt-wui-text-input::placeholder {
@@ -684,7 +736,7 @@ input.volt-wui-checkbox[type="checkbox"]:checked {
 .volt-wui-cutscene-editor-row {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
 }
 
 .volt-wui-cutscene-editor-number {
@@ -699,6 +751,6 @@ input.volt-wui-checkbox[type="checkbox"]:checked {
 }
 
 .volt-wui-cutscene-editor .volt-wui-cutscene-editor-id {
-    flex: 0 0 110px;
-    width: 110px;
+    flex: 0 0 120px;
+    width: 120px;
 }
