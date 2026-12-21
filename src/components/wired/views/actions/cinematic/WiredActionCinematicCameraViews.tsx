@@ -386,7 +386,7 @@ export const WiredActionCinematicFxView: FC<{}> = () => {
                 {type !== FX_CLEAR && (
                     <WiredLabelledNumber label="wiredfurni.params.cinematic.fx.strength" value={strength} min={0} max={100} onChange={setStrength} />
                 )}
-                {type === FX_SHOCK && <WiredCheckboxOption label={l('cinematic.fx.shake')} checked={shake} last={true} onChange={setShake} />}
+                {type === FX_SHOCK && <WiredCheckboxOption label={l('cinematic.fx.shake')} checked={shake} onChange={setShake} />}
             </WiredSection>
         </CinematicView>
     );

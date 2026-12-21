@@ -60,9 +60,9 @@ export const WiredRadioGroup: FC<WiredRadioGroupProps> = ({ name, options, value
                         <input checked={value === option.id} disabled={option.disabled} name={name} type="radio" onChange={() => onChange(option.id)} />
                         {optionLabel(option.label, !option.inlineExtra)}
                     </label>
-                    {option.inlineExtra && <fieldset disabled={option.disabled || value !== option.id} inert={option.disabled || value !== option.id} style={{ minWidth: 0, border: 0, padding: 0, margin: 0 }}>{option.inlineExtra}</fieldset>}
+                    {option.inlineExtra && <fieldset disabled={option.disabled || value !== option.id} inert={option.disabled || value !== option.id} style={{ minWidth: 0, border: 0, padding: 0, margin: 0, opacity: option.disabled || value !== option.id ? 0.5 : undefined }}>{option.inlineExtra}</fieldset>}
                     </div>
-                    {option.extra && <fieldset className="volt-wired__option-extra" disabled={option.disabled || value !== option.id} inert={option.disabled || value !== option.id} style={{ minWidth: 0, border: 0, padding: 0, marginTop: 0, marginRight: 0, marginBottom: 0 }}>{option.extra}</fieldset>}
+                    {option.extra && <fieldset className="volt-wired__option-extra" disabled={option.disabled || value !== option.id} inert={option.disabled || value !== option.id} style={{ minWidth: 0, border: 0, padding: 0, marginTop: 0, marginRight: 0, marginBottom: 0, opacity: option.disabled || value !== option.id ? 0.5 : undefined }}>{option.extra}</fieldset>}
                 </div>
             ))}
         </div>
