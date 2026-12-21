@@ -2079,12 +2079,29 @@
     cursor: default;
 }
 
+/* The row grows with a label that wraps: 4px of spacing below the taller of the box and the label. */
 .volt-wired__option--checkbox {
-    height: 25px;
+    box-sizing: border-box;
+    flex: none;
+    height: auto;
+    min-height: 25px;
+    padding-bottom: 4px;
 }
 
 .volt-wired__option--checkbox.is-last {
-    height: 21px;
+    height: auto;
+    min-height: 21px;
+    padding-bottom: 0;
+}
+
+/* CheckboxOptionPreset with a preset under it: 3px (optionExtraUnderSpacing) to the preset, 4px below the preset. */
+.volt-wired__option-block > .volt-wired__option--checkbox {
+    min-height: 24px;
+    padding-bottom: 3px;
+}
+
+.volt-wired__option-block > .volt-wired__option-extra {
+    padding-bottom: 4px;
 }
 
 .volt-wired__option--checkbox .volt-wired__text {

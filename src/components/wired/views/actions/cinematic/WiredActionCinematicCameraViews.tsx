@@ -100,7 +100,7 @@ export const WiredActionCinematicControlView: FC<{}> = () => {
             <WiredSection title={l('cinematic.permissions')}>
                 <WiredCheckboxGroup>
                     {PERMISSIONS.map((permission, index) => (
-                        <div key={permission.id}>
+                        <div key={permission.id} className={permission.id === 4 || permission.id === 1 ? 'volt-wired__option-block' : undefined}>
                             <WiredCheckboxOption
                                 label={l(permission.key)}
                                 checked={!!permissions[permission.id]}
