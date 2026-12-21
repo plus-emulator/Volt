@@ -75,8 +75,10 @@ export const WiredMonitorTabView = (props: WiredMonitorTabViewProps) => {
         { key: 'amount', title: localizeWithFallback('wiredmenu.monitor.column.occurrences', 'Amount'), factor: 0.15 },
         { key: 'latest', title: localizeWithFallback('wiredmenu.monitor.column.latest', 'Latest occurrence'), factor: 0.3 }
     ];
-    const logRows = monitorLogs.map((log, index) => ({
-        key: `${log.errorId}-${index}`,
+    // The table keeps one row per error id, the last one sent.
+    const shownLogs = [...new Map(monitorLogs.map((log) => [log.errorId, log])).values()];
+    const logRows = shownLogs.map((log) => ({
+        key: String(log.errorId),
         cells: { type: log.type, category: log.category, amount: log.amount, latest: log.latest },
         cellTitles: { latest: log.latestTooltip },
         links: { type: () => onOpenMonitorErrorInfo(log) }
