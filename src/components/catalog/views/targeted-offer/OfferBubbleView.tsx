@@ -1,19 +1,32 @@
 import { TargetedOfferData } from '@volt/renderer';
-import { Dispatch, SetStateAction } from 'react';
-import { GetConfigurationValue } from '../../../../api';
-import { LayoutNotificationBubbleView, Text } from '../../../../common';
+import { FC } from 'react';
+import { GetConfigurationValue, LocalizeText } from '../../../../api';
+import { localizeOfferText, offerTimeLeft } from './OfferTime';
 
-export const OfferBubbleView = (props: { offer: TargetedOfferData; setOpen: Dispatch<SetStateAction<boolean>> }) => {
-    const { offer = null, setOpen = null } = props;
+const DEFAULT_ICON = 'targetedoffers/offer_default_icon.png';
 
-    if (!offer) return;
+interface OfferBubbleViewProps {
+    offer: TargetedOfferData;
+    left: number;
+    secondsLeft: number;
+    onOpen: () => void;
+}
 
-    return (
-        <LayoutNotificationBubbleView fadesOut={false} gap={2} onClick={(evt) => setOpen(true)} onClose={null}>
-            <div className="volt-targeted-offer-icon" style={{ backgroundImage: `url(${GetConfigurationValue('image.library.url') + offer.iconImageUrl})` }} />
-            <Text className="ubuntu-bold" variant="light">
-                {offer.title}
-            </Text>
-        </LayoutNotificationBubbleView>
-    );
-};
+/** The minimized targeted offer beside the purse (targetedoffers_minimized). A click opens the offer again. */
+export const OfferBubbleView: FC<OfferBubbleViewProps> = ({ offer, left, secondsLeft, onOpen }) => (
+    <button className="volt-targeted-offer-bubble pointer-events-auto" type="button" onClick={onOpen}>
+        <img
+            alt=""
+            className="volt-targeted-offer-bubble__icon"
+            src={GetConfigurationValue<string>('image.library.url', '') + (offer.iconImageUrl || DEFAULT_ICON)}
+        />
+        <span className="volt-targeted-offer-bubble__text">
+            <span className="volt-targeted-offer-bubble__title">{localizeOfferText(offer.title, left)}</span>
+            {offer.expirationTime > 0 && (
+                <span className="volt-targeted-offer-bubble__time">
+                    {LocalizeText('targeted.offer.minimized.timeleft', ['timeleft'], [offerTimeLeft(secondsLeft)])}
+                </span>
+            )}
+        </span>
+    </button>
+);
