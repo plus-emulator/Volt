@@ -1,6 +1,7 @@
 import { FC, useContext, useLayoutEffect, useRef, useState } from 'react';
 import { Text } from '../../../common';
 import { NativeText } from '../../../common/native-text/NativeText';
+import { measureSubpixelText, SubpixelText } from '../../../common/native-text/SubpixelText';
 import { useWiredNative } from './WiredNativeContext';
 import { WIRED_SOFT_TEXT_COLOR, WiredSurfaceContext } from './WiredSurface';
 
@@ -14,11 +15,13 @@ export interface WiredTextProps {
     underline?: boolean;
     /** TextParam wrap mode: lines break at the width the layout gives the text field. */
     wrap?: boolean;
+    /** Beside another field: the box ends where the text window ends. */
+    beside?: boolean;
     className?: string;
 }
 
 /** The il_regular text_view / text_bold_view of wired_style_illumina, drawn by the native glyph renderer. */
-export const WiredText: FC<WiredTextProps> = ({ text, bold = false, soft = false, color, underline = false, wrap = false, className = '' }) =>
+export const WiredText: FC<WiredTextProps> = ({ text, bold = false, soft = false, color, underline = false, wrap = false, beside = false, className = '' }) =>
 {
     const isNative = useWiredNative();
     const background = useContext(WiredSurfaceContext);
@@ -49,6 +52,8 @@ export const WiredText: FC<WiredTextProps> = ({ text, bold = false, soft = false
             overrides={{ bold, underline, ...(color !== undefined ? { color } : soft ? { color: WIRED_SOFT_TEXT_COLOR } : null) }}
             text={text}
             textStyle="il_regular"
+            transparent
+            truncateWidth={beside}
         />
     );
 
@@ -60,3 +65,67 @@ export const WiredText: FC<WiredTextProps> = ({ text, bold = false, soft = false
         </span>
     );
 };
+
+// Ubuntu 11: the 2px gutter plus the ascent, and the ascent plus the descent.
+const FIRST_BASELINE = 12.25;
+const LINE_HEIGHT = 12.34;
+const ETCHING = 'drop-shadow(0 1px 0 rgba(255, 255, 255, 0.698))';
+
+/** A wrapped il_regular text with autoSize "center": AIR draws a centred field on sub-pixel pens, not on whole pixels. */
+export const WiredCenteredText: FC<{ text: string; bold?: boolean; color?: number; maxLines?: number }> = ({ text, bold = false, color = 0, maxLines = Infinity }) =>
+{
+    const isNative = useWiredNative();
+    const background = useContext(WiredSurfaceContext);
+    const boxRef = useRef<HTMLSpanElement>(null);
+    const [field, setField] = useState<{ width: number; lines: string[] }>({ width: 0, lines: [] });
+    const textStyle = bold ? 'il_bold_white' : 'u_regular_11';
+
+    useLayoutEffect(() =>
+    {
+        const box = boxRef.current;
+
+        if (!isNative || !box) return;
+
+        let current = 0;
+        const layout = async () =>
+        {
+            const run = ++current;
+            const width = Math.floor(box.getBoundingClientRect().width);
+            const lines: string[] = [];
+
+            for (const word of text.split(' '))
+            {
+                const joined = lines.length ? `${lines[lines.length - 1]} ${word}` : word;
+
+                if (lines.length && (await measureSubpixelText(textStyle, joined)) <= width - 4) lines[lines.length - 1] = joined;
+                else lines.push(word);
+            }
+
+            if (run === current) setField({ width, lines: lines.slice(0, maxLines) });
+        };
+        const observer = new ResizeObserver(() => void layout());
+
+        observer.observe(box);
+
+        return () =>
+        {
+            current = -1;
+            observer.disconnect();
+        };
+    }, [isNative, maxLines, text, textStyle]);
+
+    if (!isNative) return <Text bold={bold} className="text-center" wrap>{text}</Text>;
+
+    return (
+        <span ref={boxRef} className="volt-wired__native-text" style={{ position: 'relative', width: '100%', height: Math.floor(Math.max(1, field.lines.length) * LINE_HEIGHT + 4), marginBottom: 0 }}>
+            {field.lines.map((line, index) => (
+                <SubpixelText key={index} transparent align="paragraph" background={background} color={color} style={{ position: 'absolute', left: 0, top: Math.round(FIRST_BASELINE + index * LINE_HEIGHT) - Math.round(FIRST_BASELINE), filter: ETCHING }} text={line} textStyle={textStyle} width={field.width} />
+            ))}
+        </span>
+    );
+};
+
+/** The value of the input before it, drawn like the AIR field; the browser draws the text while the input has the focus. */
+export const WiredFieldText: FC<{ text: string }> = ({ text }) => (useWiredNative() && text ? (
+    <NativeText ariaHidden background={0xffffff} className="volt-wired__field-text" overrides={{ color: 0x4a4a4a, etchingColor: undefined, etchingPosition: undefined }} text={text} textStyle="il_regular" transparent />
+) : null);

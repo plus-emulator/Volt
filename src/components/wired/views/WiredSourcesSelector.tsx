@@ -17,7 +17,7 @@ import arrowRight from '../../../assets/images/wired/native/arrow-right.png';
 import { useWiredNative } from './WiredNativeContext';
 import { WiredSection } from './WiredSection';
 import { WiredShellButton } from './WiredShellHeaderView';
-import { WiredText } from './WiredText';
+import { WiredCenteredText } from './WiredText';
 
 export const FURNI_SOURCES = [
     { value: 100, label: 'wiredfurni.params.sources.furni.100' },
@@ -228,7 +228,7 @@ export const useAvailableUserSources = (
 
 /** A greyed, inert wrapper around one source row (AIR InputSourceControlPreset.disabled); a plain fragment when enabled. */
 export const WiredSourceRowFence: FC<{ disabled?: boolean; children?: ReactNode }> = ({ disabled = false, children = null }) =>
-    disabled ? <fieldset disabled inert style={{ minWidth: 0, border: 0, padding: 0, margin: 0, opacity: 0.5 }}>{children}</fieldset> : <>{children}</>;
+    disabled ? <fieldset className="volt-wired__faded" disabled inert style={{ minWidth: 0, border: 0, padding: 0, margin: 0 }}>{children}</fieldset> : <>{children}</>;
 
 export const WiredSourcesSelector: FC<WiredSourcesSelectorProps> = (props) => {
     const {
@@ -393,7 +393,7 @@ export const WiredSourceRow: FC<{ label: string; onPrevious: () => void; onNext:
             </WiredShellButton>
             <span className="volt-wired__source-label" style={{ marginTop: Math.trunc((rowHeight - labelHeight) / 2) }}>
                 <span ref={labelRef} className="volt-wired__source-label-text">
-                    <WiredText text={label} wrap={true} />
+                    <WiredCenteredText text={label} />
                 </span>
             </span>
             <WiredShellButton className="volt-wired__icon-button" shellStyle="illumina" style={{ marginTop: buttonTop }} disabled={disabled} onClick={onNext}>

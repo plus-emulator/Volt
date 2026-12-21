@@ -7,6 +7,7 @@ import { useWiredTools } from '../../../../../hooks';
 import { WiredNativeContext } from '../../WiredNativeContext';
 import { WiredShellButton, WiredShellHeaderView } from '../../WiredShellHeaderView';
 import { WIRED_SOFT_TEXT_COLOR } from '../../WiredSurface';
+import { WiredCenteredText } from '../../WiredText';
 
 /** The packs in the order the picker lists them: the two video game packs first. */
 export const TRAX_PACK_IDS: number[] = [80, 81, ...Array.from({ length: 72 }, (_, index) => index + 1)];
@@ -36,12 +37,17 @@ export const TraxPackIcon: FC<{ packId: number }> = ({ packId }) => {
     const url = traxPackIconUrl(packId) ?? placeholderIcon;
 
     return (
-        <div style={{ width: 40, height: 40, flex: '0 0 40px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div style={{ position: 'relative', width: 40, height: 40, flex: '0 0 40px' }}>
             <img
                 alt=""
                 draggable={false}
                 src={url}
-                style={{ imageRendering: 'pixelated', maxWidth: 40, maxHeight: 40 }}
+                style={{ position: 'absolute', visibility: 'hidden', imageRendering: 'pixelated' }}
+                onLoad={({ currentTarget: icon }) => {
+                    icon.style.left = `${Math.trunc((40 - icon.naturalWidth) / 2)}px`;
+                    icon.style.top = `${Math.trunc((40 - icon.naturalHeight) / 2)}px`;
+                    icon.style.visibility = 'visible';
+                }}
                 onError={(event) => {
                     if (!event.currentTarget.src.endsWith(placeholderIcon)) event.currentTarget.src = placeholderIcon;
                 }}
@@ -80,24 +86,12 @@ export const WiredTraxPackPickerView: FC<{ onPick: (packId: number) => void; onC
                                             key={packId}
                                             shellStyle={shellStyle}
                                             title={name}
-                                            style={{ height: 'auto', minHeight: 87, padding: 6 }}
+                                            style={{ height: 'auto', padding: 6 }}
                                             onClick={() => onPick(packId)}
                                         >
-                                            <span style={{ display: 'flex', justifyContent: 'center' }}>
+                                            <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 3, height: 75 }}>
                                                 <TraxPackIcon packId={packId} />
-                                            </span>
-                                            <span
-                                                style={{
-                                                    color: `#${WIRED_SOFT_TEXT_COLOR.toString(16).padStart(6, '0')}`,
-                                                    display: 'block',
-                                                    marginTop: 3,
-                                                    fontSize: 11,
-                                                    fontWeight: 'bold',
-                                                    textAlign: 'center',
-                                                    overflowWrap: 'anywhere'
-                                                }}
-                                            >
-                                                {name}
+                                                <WiredCenteredText bold color={WIRED_SOFT_TEXT_COLOR} maxLines={2} text={name} />
                                             </span>
                                         </WiredShellButton>
                                     );

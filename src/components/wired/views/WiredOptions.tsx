@@ -5,7 +5,7 @@ import { useWiredNative } from './WiredNativeContext';
 import { WiredSection } from './WiredSection';
 import { WiredText } from './WiredText';
 
-const optionLabel = (label: ReactNode, wrap = true) => (typeof label === 'string' ? <WiredText wrap={wrap} text={label} /> : <span className="volt-wired__text">{label}</span>);
+const optionLabel = (label: ReactNode, wrap = true) => (typeof label === 'string' ? <WiredText beside={!wrap} wrap={wrap} text={label} /> : <span className="volt-wired__text">{label}</span>);
 
 export interface WiredRadioOption {
     id: number;
@@ -55,8 +55,8 @@ export const WiredRadioGroup: FC<WiredRadioGroupProps> = ({ name, options, value
         <div className="volt-wired__options volt-wired__options--radio" style={{ gridTemplateColumns: `repeat(${columns}, round(down, calc((100% - ${(columns - 1) * 5}px) / ${columns}), 1px))` }}>
             {options.map((option, index) => (
                 <div key={option.id} className="volt-wired__option-cell" style={option.newLine ? { gridColumn: '1 / -1' } : undefined}>
-                    <div style={option.inlineExtra ? { display: 'flex', alignItems: 'center', gap: 3 } : undefined}>
-                    <label className={`volt-wired__option ${index === options.length - 1 ? 'is-last' : ''} ${option.disabled ? 'is-disabled' : ''}`}>
+                    <div style={option.inlineExtra ? { display: 'flex', alignItems: 'flex-start', gap: 3 } : undefined}>
+                    <label className={`volt-wired__option ${index === options.length - 1 ? 'is-last' : ''} ${option.disabled ? 'is-disabled' : ''}`} style={option.inlineExtra ? { marginTop: 1 } : undefined}>
                         <input checked={value === option.id} disabled={option.disabled} name={name} type="radio" onChange={() => onChange(option.id)} />
                         {optionLabel(option.label, !option.inlineExtra)}
                     </label>

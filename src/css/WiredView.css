@@ -836,9 +836,15 @@
     position: absolute;
     top: 8px;
     right: 7px;
-    border-top: 5px solid #555;
-    border-left: 5px solid transparent;
-    border-right: 5px solid transparent;
+    width: 10px;
+    height: 5px;
+    background:
+        linear-gradient(#777 0 0) 0 0 / 10px 1px,
+        linear-gradient(#777 0 0) 1px 1px / 8px 1px,
+        linear-gradient(#777 0 0) 2px 2px / 6px 1px,
+        linear-gradient(#777 0 0) 3px 3px / 4px 1px,
+        linear-gradient(#777 0 0) 4px 4px / 2px 1px;
+    background-repeat: no-repeat;
     pointer-events: none;
 }
 
@@ -851,9 +857,9 @@
 .volt-wired .volt-wired__vpicker-input-region .volt-wired__vpicker-input,
 .volt-wired__vpicker-input-region .volt-wired__vpicker-input {
     position: absolute;
-    left: 8px;
-    top: 0;
-    width: calc(100% - 30px);
+    left: 9px;
+    top: 1px;
+    width: calc(100% - 31px);
     height: 19px;
     min-height: 0 !important;
     padding: 0 !important;
@@ -910,6 +916,7 @@
 
 .volt-wired__vpicker-tabs {
     display: flex;
+    overflow: hidden;
 }
 
 .volt-wired__vpicker-tab {
@@ -921,15 +928,14 @@
     height: 18px;
     padding: 0;
     border: 0;
-    border-radius: 0;
+    border-radius: 2px 2px 0 0;
     cursor: pointer;
 }
 
-.volt-wired__vpicker-tabs .volt-wired__vpicker-tab:first-child {
-    border-top-left-radius: 2px;
-}
-
 .volt-wired__vpicker-tab img {
+    position: relative;
+    top: -0.5px;
+    left: -0.5px;
     image-rendering: pixelated;
     pointer-events: none;
 }
@@ -1174,7 +1180,7 @@
     }
 
     .volt-wired__shell-caption {
-        top: 12px;
+        top: 11px;
         left: 8px;
         right: 8px;
         height: 20px;
@@ -1219,7 +1225,7 @@
         position: relative;
         z-index: 1;
         gap: 0;
-        padding: 1px 0 0 5px;
+        padding: 1px 0 0 3px;
     }
 
     .volt-wired__summary-kind {
@@ -2141,6 +2147,10 @@
     background: url('../assets/images/wired/native/radio.png') 0 0 / 11px 24px no-repeat;
     box-shadow: none;
     image-rendering: pixelated;
+}
+
+.volt-wired .volt-wired__option input:disabled {
+    opacity: 1;
 }
 
 .volt-wired .volt-wired__option input[type='radio']:checked {
@@ -3134,7 +3144,7 @@
 .volt-wired__value-popup-source-row {
     min-width: 0;
     height: 34px;
-    margin: 0;
+    margin: 0 0 0 -1px;
     padding: 0;
     border: 0;
 }
@@ -3661,4 +3671,40 @@
     border: 2px solid transparent !important;
     border-radius: 4px !important;
     background: #453b3b padding-box !important;
+}
+
+/* roomevents/Util.disableSection halves the parts of a section: button frames and splitters stay. */
+.volt-wired:not(.volt-wired--native-layout) .volt-wired__faded,
+.volt-wired__faded :is(.volt-wired__native-text, .volt-wired__text, .volt-wired__input-box) {
+    opacity: 0.5;
+}
+
+.volt-wired__shell-button-label--native {
+    position: absolute;
+    inset: 1px 0 0;
+    display: flex;
+    align-items: center;
+}
+
+.volt-wired__shell-button:disabled .volt-wired__shell-button-label--native {
+    opacity: 0.5;
+}
+
+/* The drawn value of an input box covers the input until it has the focus. */
+.volt-wired .volt-wired__input-box .volt-wired__input-field:not(:focus):has(+ .volt-wired__field-text) {
+    color: transparent !important;
+}
+
+.volt-wired__field-text {
+    position: absolute !important;
+    left: 4px;
+    top: 2px;
+    max-width: calc(100% - 8px);
+    height: 16px;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.volt-wired__input-field:focus + .volt-wired__field-text {
+    display: none !important;
 }

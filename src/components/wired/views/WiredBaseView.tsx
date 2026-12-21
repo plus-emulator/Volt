@@ -17,6 +17,7 @@ import { IsTouchLayout, useVoltLayout } from '../../../api/touch';
 import { isUsingAdvancedSettings } from '../../../api/wired/WiredAdvancedSettings';
 import volterAtlas from '../../../assets/images/wired/volter_shell_atlas.png';
 import { VoltCardContentView, VoltCardView, Text } from '../../../common';
+import { NativeText } from '../../../common/native-text/NativeText';
 import { useWired, useWiredTools } from '../../../hooks';
 import { WiredBannerCanvas } from './WiredBannerCanvas';
 import { useWiredTouchCollapse, WiredNativeContext } from './WiredNativeContext';
@@ -29,6 +30,9 @@ import { finalizeWiredVariablePickers } from './WiredVariablePickerHistory';
 
 // The official frame is centred while it is still its 108px minimum height and then grows downwards.
 const WIRED_OPEN_HEIGHT = 108;
+const HEADER_SURFACE_COLOR = 0xcbcbcb;
+// AIR FramePreset takes the header and footer off the list height before they are laid out: only their spacing and splitter count.
+const SCROLL_CHROME_HEIGHT = 17;
 
 export type WiredSaveConfirmation = (confirm: () => void, cancel: () => void) => void;
 
@@ -127,29 +131,20 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
     };
 
     const isScrolling = allowScrolling && isNative && !isTouch;
-    const summaryRef = useRef<HTMLDivElement>(null);
-    const footerRef = useRef<HTMLDivElement>(null);
     const scrollRef = useRef<HTMLDivElement>(null);
     const scrollContentRef = useRef<HTMLDivElement>(null);
-    const [scrollLayout, setScrollLayout] = useState({ chrome: 0, overflow: false });
+    const [scrollOverflows, setScrollOverflows] = useState(false);
 
-    // AIR FramePreset: the sticky header and footer share the screen height / 1.8 cap with the list.
     useLayoutEffect(() => {
         const scroll = scrollRef.current;
         const content = scrollContentRef.current;
 
         if(!scroll || !content) return;
 
-        const update = () => {
-            const chrome = (summaryRef.current?.offsetHeight ?? 0) + (footerRef.current?.offsetHeight ?? 0);
-            const overflow = content.offsetHeight > scroll.clientHeight;
+        const observer = new ResizeObserver(() => setScrollOverflows(content.offsetHeight > scroll.clientHeight));
 
-            setScrollLayout(previous => (previous.chrome === chrome && previous.overflow === overflow ? previous : { chrome, overflow }));
-        };
-        const observer = new ResizeObserver(update);
-
-        for(const node of [scroll, content, summaryRef.current, footerRef.current]) if(node) observer.observe(node);
-        update();
+        observer.observe(scroll);
+        observer.observe(content);
 
         return () => observer.disconnect();
     }, [isScrolling]);
@@ -359,8 +354,8 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
     const scrolledSections = isScrolling ? (
         <div
             ref={scrollRef}
-            className={`volt-wired__scroll ${scrollLayout.overflow ? 'is-overflowing' : ''}`}
-            style={{ maxHeight: Math.max(0, Math.trunc(globalThis.screen.height / 1.8) - scrollLayout.chrome) }}
+            className={`volt-wired__scroll ${scrollOverflows ? 'is-overflowing' : ''}`}
+            style={{ maxHeight: Math.trunc(globalThis.screen.height / 1.8) - SCROLL_CHROME_HEIGHT }}
         >
             <div ref={scrollContentRef} className="volt-wired__scroll-content">
                 {bodySections}
@@ -401,7 +396,7 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
                 menuItems={shellMenuItems}
             />
             <VoltCardContentView classNames={['volt-wired__content']} gap={0}>
-                <div ref={summaryRef} className="volt-wired__section volt-wired__summary" style={headerControls ? { gap: 5, alignItems: 'center' } : undefined}>
+                <div className="volt-wired__section volt-wired__summary" style={headerControls ? { gap: 5, alignItems: 'center' } : undefined}>
                     {shellStyle === 'illumina' && (
                         <div className="volt-wired__banner" aria-hidden="true">
                             <WiredBannerCanvas />
@@ -415,8 +410,8 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
                     <div className="volt-wired__summary-copy" style={headerControls ? { flex: 1 } : undefined}>
                         {shellStyle === 'illumina' ? (
                             <>
-                                <span className="volt-wired__summary-kind">{summaryKind.toUpperCase()}</span>
-                                <span className="volt-wired__summary-title">{summaryName.replace(/^ +/, '')}</span>
+                                <NativeText transparent clipToWindow background={HEADER_SURFACE_COLOR} overrides={{ bold: true }} text={summaryKind.toUpperCase()} textStyle="il_regular" />
+                                <NativeText transparent clipToWindow background={HEADER_SURFACE_COLOR} overrides={{ bold: true, size: 12, color: 0x494949 }} style={{ marginTop: -2 }} text={summaryName.replace(/^ +/, '')} textStyle="il_regular" />
                             </>
                         ) : (
                             <Text bold className="volt-wired__summary-title">
@@ -443,7 +438,7 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
                     {!isTouch && (
                         <>
                             {!isNative && <div className="volt-wired__divider volt-wired__footer-divider" />}
-                            <div ref={footerRef} className={isNative ? 'volt-wired__native-footer' : 'contents'}>
+                            <div className={isNative ? 'volt-wired__native-footer' : 'contents'}>
                                 {isNative && <WiredSplitter />}
                                 {actionButtons}
                             </div>

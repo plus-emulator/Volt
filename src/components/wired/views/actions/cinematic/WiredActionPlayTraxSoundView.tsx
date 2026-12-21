@@ -197,7 +197,7 @@ export const WiredActionPlayTraxSoundView: FC<{}> = () => {
                         onValidityChange={setSampleValid}
                     />
                     {/* Both halves of this row stretch alike (SimpleListViewPreset), so the button takes the right half. */}
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', alignItems: 'center', gap: 5, paddingBottom: 5 }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, round(down, calc((100% - 5px) / 2), 1px))', gap: 5, paddingBottom: 5 }}>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
                             {[0, 1, 2].map((row) => (
                                 <div key={row} style={{ display: 'flex', gap: 3 }}>
@@ -217,7 +217,7 @@ export const WiredActionPlayTraxSoundView: FC<{}> = () => {
                                 </div>
                             ))}
                         </div>
-                        <div style={{ minWidth: 0 }}>
+                        <div style={{ minWidth: 0, marginTop: 23 }}>
                             <WiredButtonRow
                                 buttons={[
                                     { id: 'use', label: LocalizeText('wiredfurni.params.trax_sound.use_sample'), disabled: !candidate, onClick: useSample }

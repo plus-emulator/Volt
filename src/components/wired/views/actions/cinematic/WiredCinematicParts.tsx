@@ -127,11 +127,10 @@ export const WiredLabelledNumber: FC<{
     max: number;
     precision?: number;
     disabled?: boolean;
-    prefix?: ReactNode;
     onChange: (value: number) => void;
-}> = ({ label, value, min, max, precision = 0, disabled = false, prefix = null, onChange }) => (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-        {prefix ?? <WiredText text={LocalizeText(label)} />}
+}> = ({ label, value, min, max, precision = 0, disabled = false, onChange }) => (
+    <div style={{ display: 'flex', alignItems: 'flex-start', gap: 5 }}>
+        <WiredText beside className="volt-wired__native-text--offset" text={LocalizeText(label)} />
         <WiredNumberInput
             ariaLabel={LocalizeText(label)}
             width={45}
@@ -222,7 +221,7 @@ export const WiredOperandSection: FC<{
 
 /** Greys out and blocks a part of the editor, like a disabled AIR section. */
 export const WiredDisabledFence: FC<{ disabled: boolean; children?: ReactNode }> = ({ disabled, children = null }) => (
-    <fieldset disabled={disabled} inert={disabled} style={{ display: 'flex', flexDirection: 'column', gap: 'inherit', minWidth: 0, border: 0, padding: 0, margin: 0, opacity: disabled ? 0.5 : undefined }}>
+    <fieldset className={disabled ? 'volt-wired__faded' : ''} disabled={disabled} inert={disabled} style={{ display: 'flex', flexDirection: 'column', gap: 'inherit', minWidth: 0, border: 0, padding: 0, margin: 0 }}>
         {children}
     </fieldset>
 );

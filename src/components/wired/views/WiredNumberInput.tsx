@@ -1,6 +1,7 @@
 import { ChangeEvent, FC, useEffect, useRef, useState } from 'react';
 import { localizeWithFallback } from '../../../api';
 import { IsTouchLayout, useVoltLayout } from '../../../api/touch';
+import { WiredFieldText } from './WiredText';
 
 export interface WiredNumberInputProps {
     value: number;
@@ -129,6 +130,7 @@ export const WiredNumberInput: FC<WiredNumberInputProps> = ({ value, min, max, p
                 value={text}
                 onChange={onTextChange}
             />
+            <WiredFieldText text={text} />
         </div>
     );
 };

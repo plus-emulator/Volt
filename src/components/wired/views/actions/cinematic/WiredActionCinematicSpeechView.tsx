@@ -159,6 +159,7 @@ export const WiredActionCinematicSpeechView: FC<{}> = () => {
                         title="wiredfurni.params.cinematic.viewers"
                         userSlot={0}
                         userSource={slots.users(0)}
+                        headerOption={<span style={{ height: 19 }} />}
                         onChangeUsers={(value) => slots.setUsers(0, value)}
                     />
                 </>
@@ -217,7 +218,7 @@ export const WiredActionCinematicSpeechView: FC<{}> = () => {
                     onSelect={(entry) => setVariable(entry.token)}
                     onClear={() => setVariable('')}
                 />
-                <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: 5 }}>
                     <div style={{ width: 100, flex: '0 0 100px' }}>
                         <WiredDropdown
                             value={operator}

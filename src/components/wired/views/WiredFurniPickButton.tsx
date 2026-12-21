@@ -14,13 +14,13 @@ const COLORS = { primary: { selected: 0x939844, hover: 0xabb14f }, secondary: { 
 export const WiredFurniPickButton: FC<{ kind: 'primary' | 'secondary'; active: boolean; disabled?: boolean; onClick: () => void }> = ({ kind, active, disabled, onClick }) => {
     const [hover, setHover] = useState(false);
     const [pressed, setPressed] = useState(false);
-    const selected = !disabled && active;
+    const selected = active;
     const hovered = !disabled && hover;
     return <button type="button" className={`volt-wired__furni-pick-btn volt-wired__furni-pick-btn--${kind} ${selected ? 'is-selected' : ''}`} aria-label={`${LocalizeText('wiredfurni.params.furni_picking.tooltip')} ${kind === 'primary' ? 1 : 2}`} title={LocalizeText('wiredfurni.params.furni_picking.tooltip')} aria-pressed={active} disabled={disabled}
-        style={{ position: 'relative', display: 'inline-block', flex: '0 0 19px', width: 19, height: 19, border: 0, padding: 0, background: 'transparent', opacity: disabled ? 0.5 : 1 }}
+        style={{ position: 'relative', display: 'inline-block', flex: '0 0 19px', width: 19, height: 19, border: 0, padding: 0, background: 'transparent' }}
         onMouseEnter={() => setHover(true)} onMouseLeave={() => { setHover(false); setPressed(false); }} onPointerDown={() => setPressed(true)} onPointerUp={() => setPressed(false)} onClick={() => { if (!active) onClick(); }}>
         <NativeSkinView skin={skin} layout="illumina_light_button_plain" atlas={atlas} width={19} height={19} state={selected || (!disabled && pressed) ? 'pressed' : hovered ? 'hovering' : 'default'} color={selected ? COLORS[kind].selected : hovered ? COLORS[kind].hover : 0xffffff} style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }} />
-        <img src={kind === 'primary' ? primaryIcon : secondaryIcon} alt="" draggable={false} style={{ position: 'absolute', left: 3, top: 2, width: 13, height: 15, objectFit: 'none', imageRendering: 'pixelated', pointerEvents: 'none' }} />
+        <img src={kind === 'primary' ? primaryIcon : secondaryIcon} alt="" draggable={false} style={{ position: 'absolute', left: 3, top: 2, width: 13, height: 15, objectFit: 'none', imageRendering: 'pixelated', pointerEvents: 'none', opacity: disabled ? 0.5 : undefined }} />
     </button>;
 };
 
@@ -30,9 +30,9 @@ export const WiredMiniIconButton: FC<{ icon: string; label: string; disabled?: b
     const [pressed, setPressed] = useState(false);
     const hovered = !disabled && hover;
     return <button type="button" className="volt-wired__mini-icon-btn" aria-label={label} title={label || undefined} disabled={disabled}
-        style={{ position: 'relative', display: 'block', flex: `0 0 ${size}px`, width: size, height: size, border: 0, padding: 0, background: 'transparent', opacity: disabled ? 0.5 : 1 }}
+        style={{ position: 'relative', display: 'block', flex: `0 0 ${size}px`, width: size, height: size, border: 0, padding: 0, background: 'transparent' }}
         onMouseEnter={() => setHover(true)} onMouseLeave={() => { setHover(false); setPressed(false); }} onPointerDown={() => setPressed(true)} onPointerUp={() => setPressed(false)} onClick={onClick}>
         <NativeSkinView skin={skin} layout="illumina_light_button_plain" atlas={atlas} width={size} height={size} state={!disabled && pressed ? 'pressed' : hovered ? 'hovering' : 'default'} color={0xffffff} style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }} />
-        <img src={icon} alt="" draggable={false} style={{ position: 'absolute', left: iconRect[0], top: iconRect[1], width: iconRect[2], height: iconRect[3], objectFit: 'none', imageRendering: 'pixelated', pointerEvents: 'none' }} />
+        <img src={icon} alt="" draggable={false} style={{ position: 'absolute', left: iconRect[0], top: iconRect[1], width: iconRect[2], height: iconRect[3], objectFit: 'none', imageRendering: 'pixelated', pointerEvents: 'none', opacity: disabled ? 0.5 : undefined }} />
     </button>;
 };

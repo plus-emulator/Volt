@@ -216,14 +216,16 @@ export const WiredMessageEditor: FC<WiredMessageEditorProps> = ({ value, onChang
                     onChange={(event) => change(event.target.value)}
                 />}
                 {native ? (
-                    <WiredMiniIconButton
-                        icon={popoutIcon}
-                        size={25}
-                        iconRect={[5, 5, 15, 15]}
-                        disabled={disabled}
-                        label={localizeWithFallback('wiredfurni.params.message_editor.open.tooltip', 'Open the message editor')}
-                        onClick={() => setOpen((current) => !current)}
-                    />
+                    <div className="pb-px">
+                        <WiredMiniIconButton
+                            icon={popoutIcon}
+                            size={25}
+                            iconRect={[5, 5, 15, 15]}
+                            disabled={disabled}
+                            label={localizeWithFallback('wiredfurni.params.message_editor.open.tooltip', 'Open the message editor')}
+                            onClick={() => setOpen((current) => !current)}
+                        />
+                    </div>
                 ) : (
                     <button
                         type="button"

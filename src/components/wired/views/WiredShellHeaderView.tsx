@@ -4,6 +4,8 @@ import { IsTouchLayout, isWiredVolterStyle, localizeWithFallback, WiredShellStyl
 import blueSkin from '../../../assets/images/habbo-skin/2249_habbo_skin_blue_png$87fbbf84559e7bad0222a9c697b1104d-1406111769.png';
 import plainButton from '../../../assets/images/wired/illumina_light_button_unetched.png';
 import volterAtlas from '../../../assets/images/wired/volter_shell_atlas.png';
+import { NativeCenteredField } from '../../../common/native-text/NativeCenteredField';
+import { NativeText } from '../../../common/native-text/NativeText';
 import { WiredVolterMenuFrameView } from './WiredVolterFrameView';
 
 const headerOffsets = { volter: 128, volter_blue: 136, volter_green: 144, volter_yellow: 152 };
@@ -99,7 +101,15 @@ export const WiredShellHeaderView: FC<WiredShellHeaderViewProps> = ({ shellStyle
                     <rect width="100%" height="100%" fill={`url(#${headerPatternId})`} />
                 </svg>
             )}
-            <span className="volt-wired__shell-caption">{title}</span>
+            {shellStyle === 'illumina' ? (
+                <div className="volt-wired__shell-caption">
+                    <NativeCenteredField>
+                        <NativeText transparent truncateWidth background={0xcbcbcb} text={title} textStyle="il_frame_title" />
+                    </NativeCenteredField>
+                </div>
+            ) : (
+                <span className="volt-wired__shell-caption">{title}</span>
+            )}
             {showMenu && (shellStyle === 'illumina' || shellStyle === 'volter') && (
                 <button
                     ref={toggleRef}
@@ -250,7 +260,15 @@ export const WiredShellButton: FC<ButtonHTMLAttributes<HTMLButtonElement> & { sh
                     </span>
                 </>
             )}
-            <span className="volt-wired__shell-button-label">{children}</span>
+            {isIllumina && typeof children === 'string' ? (
+                <span className="volt-wired__shell-button-label volt-wired__shell-button-label--native">
+                    <NativeCenteredField>
+                        <NativeText transparent truncateWidth background={0xe5e5e5} text={children} textStyle="il_button" />
+                    </NativeCenteredField>
+                </span>
+            ) : (
+                <span className="volt-wired__shell-button-label">{children}</span>
+            )}
         </button>
     );
 };
