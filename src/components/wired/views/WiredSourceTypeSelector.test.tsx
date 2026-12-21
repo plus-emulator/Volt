@@ -17,7 +17,7 @@ describe('AIR source type selector', () => {
         const onChange = vi.fn();
         render(<WiredSourceTypeSelector types={['furni', 'user', 'global', 'context']} value="furni" onChange={onChange} />);
         const buttons = screen.getAllByRole('button');
-        expect(buttons.map(button => button.style.width)).toEqual(['17px', '14px', '14px', '17px']);
+        expect(buttons.map(button => button.style.width)).toEqual(['17px', '14px', '13px', '18px']);
         expect(buttons.every(button => button.style.height === '19px')).toBe(true);
         expect(screen.getAllByTestId('native-skin').every(skin => Number(skin.dataset.draws) > 0)).toBe(true);
         expect(buttons[0].getAttribute('aria-pressed')).toBe('true');

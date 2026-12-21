@@ -58,7 +58,7 @@ export const WiredSourceTypeSelector = ({ types, value, onChange, disabled = fal
         <div className="volt-wired__source-type-group" role="group" aria-label={localizeWithFallback('wiredfurni.params.variables.variable_selection', 'Variable selection:')} style={{ display: 'inline-flex', alignItems: 'center', gap: 0, height: 19, flexShrink: 0 }}>
             {types.map((type, index) => {
                 const side = index === 0 ? 'left' : index === types.length - 1 ? 'right' : 'middle';
-                                const selected = value === type;
+                const selected = value === type;
                 const typeDisabled = disabled || disabledTypes.includes(type);
                 const hovering = !typeDisabled && activeHover === type;
                 const descriptor = TYPES[type];

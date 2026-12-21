@@ -13,7 +13,7 @@ vi.mock('../../../hooks', () => ({ useWired: () => {
     return { ...state, furniIds, setFurniIds, quantifier: 1 };
 } }));
 vi.mock('../../../common', () => ({ Text: ({ children }: PropsWithChildren) => <span>{children}</span>, Button: ({ children, onClick }: PropsWithChildren<{ onClick: () => void }>) => <button onClick={onClick}>{children}</button> }));
-vi.mock('./WiredText', async () => ({ ...(await vi.importActual('./WiredText')), WiredText: ({ text }: { text: string }) => <span>{text}</span> }));
+vi.mock('./WiredText', async () => ({ ...(await vi.importActual('./WiredText')), WiredText: ({ text }: { text: string }) => <span>{text}</span>, WiredCenteredText: ({ text }: { text: string }) => <span>{text}</span> }));
 vi.mock('./WiredShellHeaderView', () => ({ WiredShellButton: ({ children, onClick, disabled, style }: ButtonHTMLAttributes<HTMLButtonElement>) => <button style={style} disabled={disabled} onClick={onClick}>{children}</button> }));
 vi.mock('../../mod-tools/native/NativeSkinView', () => ({ NativeSkinView: ({ width, height, state, color }: any) => <canvas data-state={state} data-color={color} width={width} height={height} /> }));
 vi.mock('./conditions/WiredConditionBaseView', () => ({ WiredConditionBaseView: ({ selectionPreview, nativeLayout, save }: { selectionPreview: React.ReactNode; nativeLayout: boolean; save: () => void }) => <WiredNativeContext.Provider value={nativeLayout}>{selectionPreview}<button onClick={save}>Save</button></WiredNativeContext.Provider> }));

@@ -12,6 +12,7 @@ const room = vi.hoisted(() => {
     };
     const engine = {
         rotateActiveObjectPreview: vi.fn(() => false),
+        prepareCinematicManualZoom: () => true,
         getRoomInstanceRenderingCanvasScale: () => state.canvasScale,
         getRoomInstanceGeometry: () => geometry,
         setRoomInstanceRenderingCanvasScale: vi.fn((_roomId: number, _canvasId: number, scale: number) => (state.canvasScale = scale))

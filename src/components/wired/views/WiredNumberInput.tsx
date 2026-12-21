@@ -1,7 +1,7 @@
 import { ChangeEvent, FC, useEffect, useRef, useState } from 'react';
 import { localizeWithFallback } from '../../../api';
 import { IsTouchLayout, useVoltLayout } from '../../../api/touch';
-import { WiredFieldText } from './WiredText';
+import { WiredFieldText } from './WiredFieldText';
 
 export interface WiredNumberInputProps {
     value: number;

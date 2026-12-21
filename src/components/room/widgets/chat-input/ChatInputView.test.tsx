@@ -37,6 +37,7 @@ vi.mock('../../../../hooks', async () => {
 
     return {
         useChatHelpButton,
+        useCinematicCameraState: () => null,
         useChatInputWidget: () => ({
             selectedUsername: mocks.selectedUsername,
             floodBlocked: mocks.floodBlocked,
