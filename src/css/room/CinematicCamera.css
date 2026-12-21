@@ -39,10 +39,20 @@
     height: 23px;
     padding: 4px 6px 0;
     border: 0;
-    border-radius: 2px;
-    background: rgba(0, 0, 0, 0.7);
+    background: none;
     cursor: pointer;
     pointer-events: auto;
+}
+
+/* Border style 2 (border_colorless) tinted black at blend 0.7; the blend fades only the border, not the icon and text. */
+.volt-cinematic__skip::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-image: url("../../assets/images/habbo-skin/slices/border-colorless-base.png") 6 fill / 6px stretch;
+    filter: brightness(0);
+    opacity: 0.7;
 }
 
 .volt-cinematic__skip img {

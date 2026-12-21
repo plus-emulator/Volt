@@ -56,7 +56,8 @@ export const CinematicCameraView: FC<{}> = () => {
     const frame = useIndicatorFrame(letterbox > 0);
     const [skipWidth, setSkipWidth] = useState(80);
 
-    const barHeight = Math.round(height * BAR_SHARE * letterbox);
+    const bar = height * BAR_SHARE * letterbox;
+    const barHeight = Math.round(bar);
     const canModify = !!roomSettings?.canModify && roomSettings.roomId === roomSession?.roomId;
     const skipAllowed = !!state?.controlled && (state.allowSkip || (canModify && !accountPreferences?.playTestMode));
 
@@ -69,19 +70,20 @@ export const CinematicCameraView: FC<{}> = () => {
                     <div
                         className="volt-cinematic__indicator-icon"
                         style={{
-                            top: Math.max(1, Math.round(barHeight / 2 - FRAME_HEIGHT / 2)),
+                            top: Math.max(1, Math.round(bar / 2 - FRAME_HEIGHT / 2)),
                             opacity: letterbox,
                             backgroundImage: `url(${indicatorFrames})`,
                             backgroundPosition: `-${frame * FRAME_WIDTH}px 0`
                         }}
                     />
-                    <div className="volt-cinematic__indicator" style={{ top: Math.max(1, Math.round(barHeight / 2 - TEXT_HEIGHT / 2)), opacity: letterbox }}>
+                    <div className="volt-cinematic__indicator" style={{ top: Math.max(1, Math.round(bar / 2 - TEXT_HEIGHT / 2)), opacity: letterbox }}>
                         <NativeText
                             transparent
                             background={0x000000}
-                            overrides={{ bold: true, color: 0xffffff }}
+                            width={135}
+                            overrides={{ color: 0xffffff }}
                             text={LocalizeText('wired.cinematic.indicator')}
-                            textStyle="u_regular"
+                            textStyle="bold"
                         />
                     </div>
                     {skipAllowed && (
@@ -93,7 +95,7 @@ export const CinematicCameraView: FC<{}> = () => {
                             }}
                             style={{
                                 left: Math.round((width - skipWidth) / 2),
-                                top: Math.max(0, Math.round((barHeight - SKIP_HEIGHT) / 2)),
+                                top: Math.max(0, Math.round((bar - SKIP_HEIGHT) / 2)),
                                 opacity: letterbox
                             }}
                             onClick={() => SendMessageComposer(new CinematicCameraSkipComposer())}
@@ -102,9 +104,9 @@ export const CinematicCameraView: FC<{}> = () => {
                             <NativeText
                                 transparent
                                 background={0x000000}
-                                overrides={{ bold: true, underline: true, color: 0xffffff }}
+                                overrides={{ underline: true, color: 0xffffff }}
                                 text={LocalizeText('wired.cinematic.skip')}
-                                textStyle="u_regular"
+                                textStyle="bold"
                             />
                         </button>
                     )}
