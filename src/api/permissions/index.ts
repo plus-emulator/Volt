@@ -12,6 +12,7 @@ export const Permission = {
     NavigatorCategoriesStaff: 'navigator.categories.staff',
     NavigatorEventsModerate: 'navigator.events.moderate',
     CatalogGiftStaff: 'catalog.gift.staff',
+    CatalogSelfDonation: 'catalog.self_donation',
     RoomYoutubeControlAny: 'room.youtube.control_any'
 } as const;
 
