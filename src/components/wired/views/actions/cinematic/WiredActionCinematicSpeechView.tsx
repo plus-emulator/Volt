@@ -16,6 +16,7 @@ import { localizeWiredVariableOperation, WIRED_VARIABLE_OPERATIONS, WIRED_VARIAB
 import {
     clampInt,
     isWiredOperandValid,
+    readCinematicInts,
     readWiredOperand,
     useWiredSourceSlots,
     WiredCinematicTargetSection,
@@ -31,6 +32,7 @@ const PREVIEW_STYLE = 211;
 const INT_MIN = -2147483648;
 const INT_MAX = 2147483647;
 const COMPLETION_REASONS = ['next', 'timeout', 'replaced', 'wired', 'speaker_left'];
+const DEFAULTS = [1, 0, 3000, 1, 1, 1000, 1, 0, 1, 1, 0, 3];
 
 const l = (key: string) => LocalizeText(`wiredfurni.params.${key}`);
 
@@ -43,7 +45,7 @@ const CheckedNumber: FC<{
     onChecked: (checked: boolean) => void;
     onValue: (value: number) => void;
 }> = ({ label, checked, value, min, max, onChecked, onValue }) => (
-    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 5 }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
         <WiredCheckboxOption label={label} checked={checked} onChange={onChecked} />
         <WiredNumberInput ariaLabel={label} width={65} value={value} min={min} max={max} disabled={!checked} onChange={onValue} />
     </div>
@@ -57,18 +59,18 @@ export const WiredActionCinematicSpeechView: FC<{}> = () => {
     const { trigger = null, setIntParams = null, setStringParam = null, setVariableIds = null } = useWired();
     const { userVariableDefinitions = [] } = useWiredNativeVariables();
     const slots = useWiredSourceSlots();
-    const [speakerIsUser, setSpeakerIsUser] = useState(false);
+    const [speakerIsUser, setSpeakerIsUser] = useState(true);
     const [message, setMessage] = useState('');
     const [timeoutOn, setTimeoutOn] = useState(false);
-    const [timeoutMs, setTimeoutMs] = useState(4000);
-    const [reveal, setReveal] = useState(false);
-    const [nextOn, setNextOn] = useState(false);
-    const [nextDelayMs, setNextDelayMs] = useState(1000);
+    const [timeoutMs, setTimeoutMs] = useState(DEFAULTS[2]);
+    const [reveal, setReveal] = useState(true);
+    const [nextOn, setNextOn] = useState(true);
+    const [nextDelayMs, setNextDelayMs] = useState(DEFAULTS[5]);
     const [side, setSide] = useState(0);
     const [variable, setVariable] = useState('');
-    const [operator, setOperator] = useState(0);
-    const [operand, setOperand] = useState<WiredOperand>(() => readWiredOperand([], 0, undefined, INT_MIN, INT_MAX));
-    const [reasonMask, setReasonMask] = useState(0);
+    const [operator, setOperator] = useState(DEFAULTS[6]);
+    const [operand, setOperand] = useState<WiredOperand>(() => readWiredOperand(DEFAULTS, 7, undefined, INT_MIN, INT_MAX));
+    const [reasonMask, setReasonMask] = useState(DEFAULTS[11]);
     const [operandValid, setOperandValid] = useState(true);
     const needsOperand = !WIRED_VARIABLE_UNARY_OPERATIONS.includes(operator);
 
@@ -85,20 +87,20 @@ export const WiredActionCinematicSpeechView: FC<{}> = () => {
     useEffect(() => {
         if (!trigger) return;
 
-        const data = trigger.intData ?? [];
+        const data = readCinematicInts(trigger.intData, DEFAULTS);
         const loadedOperand = readWiredOperand(data, 7, trigger.variableIds?.[1], INT_MIN, INT_MAX);
 
-        setSpeakerIsUser((data[0] ?? 0) !== 0);
+        setSpeakerIsUser(data[0] !== 0);
         setMessage(trigger.stringData ?? '');
-        setTimeoutOn((data[1] ?? 0) !== 0);
+        setTimeoutOn(data[1] !== 0);
         setTimeoutMs(clampInt(data[2], 1000, 60000, 4000));
-        setReveal((data[3] ?? 0) !== 0);
-        setNextOn((data[4] ?? 0) !== 0);
+        setReveal(data[3] !== 0);
+        setNextOn(data[4] !== 0);
         setNextDelayMs(clampInt(data[5], 0, 60000, 1000));
         setOperator(WIRED_VARIABLE_OPERATIONS.includes(data[6]) ? data[6] : WIRED_VARIABLE_OPERATIONS[0]);
         setOperand({ ...loadedOperand, token: tokenOfVariableSlot(trigger.variableIds?.[1]) });
         setSide(data[10] === 1 ? 1 : 0);
-        setReasonMask((data[11] ?? 0) & 31);
+        setReasonMask(data[11] & 31);
         setVariable(tokenOfVariableSlot(trigger.variableIds?.[0]));
         setOperandValid(true);
     }, [trigger]);
@@ -211,25 +213,31 @@ export const WiredActionCinematicSpeechView: FC<{}> = () => {
                     onSelect={(entry) => setVariable(entry.token)}
                     onClear={() => setVariable('')}
                 />
-                <WiredDropdown
-                    value={operator}
-                    onChange={setOperator}
-                    caption={l('variables.operation.tooltip')}
-                    advancedCaption={l('variables.operation.advanced')}
-                    options={WIRED_VARIABLE_OPERATIONS.map((id) => ({ id, label: localizeWiredVariableOperation(id), advanced: id >= 40 }))}
-                />
-                <WiredOperandSection
-                    title={l('variables.reference_value')}
-                    recentScope="cinematic-speech-reference"
-                    operand={operand}
-                    min={INT_MIN}
-                    max={INT_MAX}
-                    furniSlot={1}
-                    userSlot={2}
-                    disabled={!needsOperand}
-                    onChange={setOperand}
-                    onValidityChange={setOperandValid}
-                />
+                <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+                    <div style={{ width: 100, flex: '0 0 100px' }}>
+                        <WiredDropdown
+                            value={operator}
+                            onChange={setOperator}
+                            caption={l('variables.operation.tooltip')}
+                            advancedCaption={l('variables.operation.advanced')}
+                            options={WIRED_VARIABLE_OPERATIONS.map((id) => ({ id, label: localizeWiredVariableOperation(id), advanced: id >= 40 }))}
+                        />
+                    </div>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                        <WiredOperandSection
+                            title={l('variables.reference_value')}
+                            recentScope="cinematic-speech-reference"
+                            operand={operand}
+                            min={INT_MIN}
+                            max={INT_MAX}
+                            furniSlot={1}
+                            userSlot={2}
+                            disabled={!needsOperand}
+                            onChange={setOperand}
+                            onValidityChange={setOperandValid}
+                        />
+                    </div>
+                </div>
                 <WiredText bold text={l('cinematic.speech.completion.when')} />
                 <WiredCheckboxGroup>
                     {COMPLETION_REASONS.map((reason, bit) => (

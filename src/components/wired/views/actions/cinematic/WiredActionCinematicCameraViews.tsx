@@ -12,6 +12,7 @@ import { WiredActionBaseView } from '../WiredActionBaseView';
 import {
     CINEMATIC_VIEWERS,
     clampInt,
+    readCinematicInts,
     WIRED_WARNING_TEXT_COLOR,
     useWiredSourceSlots,
     WiredCinematicTargetSection,
@@ -64,7 +65,7 @@ export const WiredActionCinematicControlView: FC<{}> = () => {
     useEffect(() => {
         if (!trigger) return;
 
-        const data = trigger.intData ?? [];
+        const data = readCinematicInts(trigger.intData, [0, 0, 0, 200, 800, 0, 1, 0, 0, 0]);
         const next: Record<number, boolean> = {};
 
         for (const permission of PERMISSIONS) next[permission.id] = (data[permission.index] ?? 0) !== 0;
@@ -145,13 +146,15 @@ export const WiredActionCinematicControlView: FC<{}> = () => {
 export const WiredActionCinematicStopView: FC<{}> = () => {
     const { trigger = null, setIntParams = null, setStringParam = null } = useWired();
     const [zoomBackMs, setZoomBackMs] = useState(800);
-    const [stopEffects, setStopEffects] = useState(false);
+    const [stopEffects, setStopEffects] = useState(true);
 
     useEffect(() => {
         if (!trigger) return;
 
-        setZoomBackMs(clampInt(trigger.intData?.[0], 0, 20000, 800));
-        setStopEffects((trigger.intData?.[1] ?? 0) !== 0);
+        const data = readCinematicInts(trigger.intData, [800, 1]);
+
+        setZoomBackMs(clampInt(data[0], 0, 20000, 800));
+        setStopEffects(data[1] !== 0);
     }, [trigger]);
 
     const save = () => {
@@ -178,8 +181,10 @@ export const WiredActionCinematicShakeView: FC<{}> = () => {
     useEffect(() => {
         if (!trigger) return;
 
-        setDurationMs(clampInt(trigger.intData?.[0], 0, 60000, 1000));
-        setStrength(clampInt(trigger.intData?.[1], 1, 20, 8));
+        const data = readCinematicInts(trigger.intData, [1000, 8]);
+
+        setDurationMs(clampInt(data[0], 0, 60000, 1000));
+        setStrength(clampInt(data[1], 1, 20, 8));
     }, [trigger]);
 
     const save = () => {
@@ -206,8 +211,10 @@ export const WiredActionCinematicZoomView: FC<{}> = () => {
     useEffect(() => {
         if (!trigger) return;
 
-        setDurationMs(clampInt(trigger.intData?.[0], 0, 20000, 800));
-        setZoom(clampInt(trigger.intData?.[1], ZOOM_MIN, ZOOM_MAX, 200));
+        const data = readCinematicInts(trigger.intData, [800, 200]);
+
+        setDurationMs(clampInt(data[0], 0, 20000, 800));
+        setZoom(clampInt(data[1], ZOOM_MIN, ZOOM_MAX, 200));
     }, [trigger]);
 
     const save = () => {
@@ -253,9 +260,11 @@ export const WiredActionCinematicMoveView: FC<{}> = () => {
     useEffect(() => {
         if (!trigger) return;
 
-        setDurationMs(clampInt(trigger.intData?.[0], 100, 20000, 800));
-        setEasing(clampInt(trigger.intData?.[1], 0, 4, 1) || 1);
-        setTargetIsUser((trigger.intData?.[2] ?? 0) !== 0);
+        const data = readCinematicInts(trigger.intData, [800, 1, 0]);
+
+        setDurationMs(clampInt(data[0], 100, 20000, 800));
+        setEasing(clampInt(data[1], 0, 4, 1) || 1);
+        setTargetIsUser(data[2] !== 0);
     }, [trigger]);
 
     const save = () => {
@@ -282,14 +291,14 @@ export const WiredActionCinematicMoveView: FC<{}> = () => {
     );
 };
 
-/** `wf_act_cine_follow_object` (73) and `wf_act_cine_close_speech` (86): ints [targetIsUser]. */
-export const WiredActionCinematicTargetView: FC<{ title: string }> = ({ title }) => {
+/** `wf_act_cine_follow_object` (73, default furni) and `wf_act_cine_close_speech` (86, default user): ints [targetIsUser]. */
+export const WiredActionCinematicTargetView: FC<{ title: string; defaultIsUser: boolean }> = ({ title, defaultIsUser }) => {
     const { trigger = null, setIntParams = null, setStringParam = null } = useWired();
-    const [targetIsUser, setTargetIsUser] = useState(false);
+    const [targetIsUser, setTargetIsUser] = useState(defaultIsUser);
 
     useEffect(() => {
-        if (trigger) setTargetIsUser((trigger.intData?.[0] ?? 0) !== 0);
-    }, [trigger]);
+        if (trigger) setTargetIsUser(readCinematicInts(trigger.intData, [defaultIsUser ? 1 : 0])[0] !== 0);
+    }, [trigger, defaultIsUser]);
 
     const save = () => {
         setIntParams([targetIsUser ? 1 : 0]);
@@ -318,7 +327,7 @@ export const WiredActionCinematicFxView: FC<{}> = () => {
     useEffect(() => {
         if (!trigger) return;
 
-        const data = trigger.intData ?? [];
+        const data = readCinematicInts(trigger.intData, [0, 1000, 50, 0]);
         const nextType = FX_TYPES.includes(data[0]) ? data[0] : 0;
         const duration = data[1] ?? 0;
 
@@ -326,7 +335,7 @@ export const WiredActionCinematicFxView: FC<{}> = () => {
         setDurationMs(duration > 0 ? clampInt(duration, 1000, 60000, 1000) : 1000);
         setStayActive(duration === 0 && FX_CAN_STAY.includes(nextType));
         setStrength(clampInt(data[2], 0, 100, 50));
-        setShake((data[3] ?? 0) !== 0);
+        setShake(data[3] !== 0);
     }, [trigger]);
 
     const changeType = (next: number) => {

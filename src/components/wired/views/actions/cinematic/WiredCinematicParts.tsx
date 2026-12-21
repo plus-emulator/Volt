@@ -3,7 +3,9 @@ import { getNativeVariableId, LocalizeText, tokenOfVariableSlot, variableSlotOf,
 import { useWired } from '../../../../../hooks';
 import { WiredAdvancedSourceRow } from '../../WiredAdvancedSourceRows';
 import { WiredNumberInput } from '../../WiredNumberInput';
-import { WiredMergedSourceSection } from '../../WiredSourcesSelector';
+import { WiredFurniSelectionSourceRow } from '../../WiredFurniSelectionSourceRow';
+import { WiredSection } from '../../WiredSection';
+import { FURNI_SOURCES, nativeSourceOptions, WiredMergedSourceSection, WiredSourceRowFence } from '../../WiredSourcesSelector';
 import { WiredSourceTypeSelector } from '../../WiredSourceTypeSelector';
 import { WiredText } from '../../WiredText';
 import {
@@ -20,6 +22,9 @@ export const CINEMATIC_VIEWERS: WiredAdvancedSourceRow = { kind: 'users', slot: 
 
 export const clampInt = (value: number | undefined, min: number, max: number, fallback: number) =>
     value === undefined || !Number.isFinite(value) ? fallback : Math.min(max, Math.max(min, Math.trunc(value)));
+
+/** The server sends the box defaults when the saved int count is wrong, so the editor does the same. */
+export const readCinematicInts = (data: number[] | undefined, defaults: number[]): number[] => (data && data.length >= defaults.length ? data : defaults);
 
 const withSlot = (sources: number[], defaults: number[] | undefined, slot: number, value: number) => {
     const next = [...sources];
@@ -38,14 +43,14 @@ export const useWiredSourceSlots = () => {
     const userDefaults = trigger?.inputSources?.userDefaults;
 
     return {
-        furni: (slot: number) => furniSources[slot] ?? furniDefaults?.[slot] ?? 0,
+        furni: (slot: number, fallback = 0) => furniSources[slot] ?? furniDefaults?.[slot] ?? fallback,
         users: (slot: number) => userSources[slot] ?? userDefaults?.[slot] ?? 0,
         setFurni: (slot: number, value: number) => setFurniSources((current) => withSlot(current, furniDefaults, slot, value)),
         setUsers: (slot: number, value: number) => setUserSources((current) => withSlot(current, userDefaults, slot, value))
     };
 };
 
-/** A merged furni-or-user picker with the type selector in its header. */
+/** A merged furni-or-user picker with the type selector in its header; a furni target shows the picked count. */
 export const WiredCinematicTargetSection: FC<{
     title: string;
     targetIsUser: boolean;
@@ -54,27 +59,46 @@ export const WiredCinematicTargetSection: FC<{
     userSlot: number;
     disabled?: boolean;
 }> = ({ title, targetIsUser, onTargetChange, furniSlot, userSlot, disabled = false }) => {
+    const { trigger = null, furniIds = [] } = useWired();
     const slots = useWiredSourceSlots();
+    const selector = (
+        <WiredSourceTypeSelector types={['furni', 'user']} value={targetIsUser ? 'user' : 'furni'} onChange={(type) => onTargetChange(type === 'user')} />
+    );
+
+    if (targetIsUser) {
+        return (
+            <WiredMergedSourceSection
+                scope="users"
+                title={title}
+                userSlot={userSlot}
+                userSource={slots.users(userSlot)}
+                disabled={disabled}
+                headerOption={selector}
+                onChangeUsers={(value) => slots.setUsers(userSlot, value)}
+            />
+        );
+    }
+
+    const allowed = trigger?.inputSources?.furniAllowed?.[furniSlot];
 
     return (
-        <WiredMergedSourceSection
-            scope={targetIsUser ? 'users' : 'furni'}
-            title={title}
-            furniSlot={furniSlot}
-            userSlot={userSlot}
-            furniSource={slots.furni(furniSlot)}
-            userSource={slots.users(userSlot)}
-            disabled={disabled}
-            headerOption={
-                <WiredSourceTypeSelector
-                    types={['furni', 'user']}
-                    value={targetIsUser ? 'user' : 'furni'}
-                    onChange={(type) => onTargetChange(type === 'user')}
+        <WiredSection title={LocalizeText(title)} headerOptionsRight={selector}>
+            <WiredSourceRowFence disabled={disabled}>
+                <WiredFurniSelectionSourceRow
+                    bare
+                    title={title}
+                    options={allowed?.length ? nativeSourceOptions(allowed, 'furni') : FURNI_SOURCES}
+                    value={slots.furni(furniSlot, 100)}
+                    selectionKind="primary"
+                    selectionActive={true}
+                    selectionCount={furniIds.length}
+                    selectionLimit={trigger?.maximumItemSelectionCount ?? 0}
+                    selectionEnabledValues={[100]}
+                    showSelectionToggle={false}
+                    onChange={(value) => slots.setFurni(furniSlot, value)}
                 />
-            }
-            onChangeFurni={(value) => slots.setFurni(furniSlot, value)}
-            onChangeUsers={(value) => slots.setUsers(userSlot, value)}
-        />
+            </WiredSourceRowFence>
+        </WiredSection>
     );
 };
 
@@ -89,7 +113,7 @@ export const WiredLabelledNumber: FC<{
     prefix?: ReactNode;
     onChange: (value: number) => void;
 }> = ({ label, value, min, max, precision = 0, disabled = false, prefix = null, onChange }) => (
-    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 5 }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
         {prefix ?? <WiredText text={LocalizeText(label)} />}
         <WiredNumberInput
             ariaLabel={LocalizeText(label)}
@@ -128,7 +152,7 @@ export const wiredOperandVariable = (operand: WiredOperand, enabled = true) =>
 export const isWiredOperandValid = (operand: WiredOperand, min: number, max: number) =>
     operand.option === 1 ? !!getNativeVariableId(operand.token) : Number.isInteger(operand.literal) && operand.literal >= min && operand.literal <= max;
 
-/** The value-or-variable section whose holder picker is a merged furni/user slot pair in its popup. */
+/** The value-or-variable field whose holder picker is a merged furni/user slot pair in its popup; callers place its title. */
 export const WiredOperandSection: FC<{
     title: string;
     recentScope: string;
@@ -145,6 +169,7 @@ export const WiredOperandSection: FC<{
 
     return (
         <WiredActionValueOrVariableSection
+            inline
             title={title}
             targetTitle={LocalizeText('wiredfurni.params.variables.reference_value.target')}
             recentScope={recentScope}

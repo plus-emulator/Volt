@@ -9,6 +9,7 @@ import {
     CINEMATIC_VIEWERS,
     clampInt,
     isWiredOperandValid,
+    readCinematicInts,
     readWiredOperand,
     WiredCinematicTargetSection,
     WiredDisabledFence,
@@ -23,6 +24,7 @@ const l = (key: string) => LocalizeText(`wiredfurni.params.darkness.${key}`);
 const options = (key: string, ids: number[]) => ids.map((id) => ({ id, label: l(`${key}.${id}`) }));
 
 const ACTION_OFF = 1;
+const DEFAULTS = [0, 0, 90, -20, 0, 6, -20, 3, 2, 0, 1];
 
 /**
  * `wf_act_cine_darkness` (79): ints [action, darkness option/number/target, radius option/number/target, shape, edge, transition, targetIsUser],
@@ -31,18 +33,18 @@ const ACTION_OFF = 1;
 export const WiredActionCinematicDarknessView: FC<{}> = () => {
     const { trigger = null, setIntParams = null, setStringParam = null, setVariableIds = null } = useWired();
     const [action, setAction] = useState(0);
-    const [darkness, setDarkness] = useState<WiredOperand>(() => readWiredOperand([], 0, undefined, 0, 100));
-    const [radius, setRadius] = useState<WiredOperand>(() => readWiredOperand([], 0, undefined, 1, 25));
-    const [shape, setShape] = useState(0);
-    const [edge, setEdge] = useState(0);
-    const [transition, setTransition] = useState(0);
-    const [targetIsUser, setTargetIsUser] = useState(false);
+    const [darkness, setDarkness] = useState<WiredOperand>(() => readWiredOperand(DEFAULTS, 1, undefined, 0, 100));
+    const [radius, setRadius] = useState<WiredOperand>(() => readWiredOperand(DEFAULTS, 4, undefined, 1, 25));
+    const [shape, setShape] = useState(DEFAULTS[7]);
+    const [edge, setEdge] = useState(DEFAULTS[8]);
+    const [transition, setTransition] = useState(DEFAULTS[9]);
+    const [targetIsUser, setTargetIsUser] = useState(true);
     const off = action === ACTION_OFF;
 
     useEffect(() => {
         if (!trigger) return;
 
-        const data = trigger.intData ?? [];
+        const data = readCinematicInts(trigger.intData, DEFAULTS);
 
         setAction(data[0] === ACTION_OFF ? ACTION_OFF : 0);
         setDarkness(readWiredOperand(data, 1, trigger.variableIds?.[0], 0, 100));
@@ -50,7 +52,7 @@ export const WiredActionCinematicDarknessView: FC<{}> = () => {
         setShape(clampInt(data[7], 0, 3, 0));
         setEdge(clampInt(data[8], 0, 2, 0));
         setTransition(clampInt(data[9], 0, 1, 0));
-        setTargetIsUser((data[10] ?? 0) !== 0);
+        setTargetIsUser(data[10] !== 0);
     }, [trigger]);
 
     const validate = () => off || (isWiredOperandValid(darkness, 0, 100) && isWiredOperandValid(radius, 1, 25));
@@ -72,6 +74,7 @@ export const WiredActionCinematicDarknessView: FC<{}> = () => {
             validate={validate}
             footer={
                 <>
+                    <WiredAdvancedSourceRows rows={[CINEMATIC_VIEWERS]} />
                     <WiredCinematicTargetSection
                         title="wiredfurni.params.darkness.target"
                         targetIsUser={targetIsUser}
@@ -80,7 +83,6 @@ export const WiredActionCinematicDarknessView: FC<{}> = () => {
                         userSlot={3}
                         disabled={off}
                     />
-                    <WiredAdvancedSourceRows rows={[CINEMATIC_VIEWERS]} />
                 </>
             }
         >
@@ -89,28 +91,32 @@ export const WiredActionCinematicDarknessView: FC<{}> = () => {
             </WiredSection>
             <WiredDisabledFence disabled={off}>
                 <WiredSection title={l('light')}>
-                    <WiredOperandSection
-                        title={l('amount')}
-                        recentScope="cinematic-darkness"
-                        operand={darkness}
-                        min={0}
-                        max={100}
-                        furniSlot={0}
-                        userSlot={1}
-                        disabled={off}
-                        onChange={setDarkness}
-                    />
-                    <WiredOperandSection
-                        title={l('radius')}
-                        recentScope="cinematic-darkness"
-                        operand={radius}
-                        min={1}
-                        max={25}
-                        furniSlot={1}
-                        userSlot={2}
-                        disabled={off}
-                        onChange={setRadius}
-                    />
+                    <WiredSection title={l('amount')} splitter={false}>
+                        <WiredOperandSection
+                            title={l('amount')}
+                            recentScope="cinematic-darkness"
+                            operand={darkness}
+                            min={0}
+                            max={100}
+                            furniSlot={0}
+                            userSlot={1}
+                            disabled={off}
+                            onChange={setDarkness}
+                        />
+                    </WiredSection>
+                    <WiredSection title={l('radius')} splitter={false}>
+                        <WiredOperandSection
+                            title={l('radius')}
+                            recentScope="cinematic-darkness"
+                            operand={radius}
+                            min={1}
+                            max={25}
+                            furniSlot={1}
+                            userSlot={2}
+                            disabled={off}
+                            onChange={setRadius}
+                        />
+                    </WiredSection>
                 </WiredSection>
                 <WiredSection title={l('shape')}>
                     <WiredDropdown value={shape} onChange={setShape} caption={l('shape')} options={options('shape', [0, 1, 2, 3])} />
