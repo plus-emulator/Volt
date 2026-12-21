@@ -2,9 +2,10 @@ import { UserSettingsCameraFollowComposer, UserSettingsKeyboardLayoutComposer, U
 import { FC } from 'react';
 import { DispatchMainEvent, GetConfigurationValue, localizeWithFallback, SendMessageComposer } from '../../api';
 import { HabboDropMenuView } from '../../common/dropmenu/HabboDropMenuView';
-import { useCinematicCameraControlled, useWiredTools } from '../../hooks';
+import { useWiredTools } from '../../hooks';
 import { UserSettingsSection, useUserSettingsStore } from '../../state/userSettings';
 import { useChatPreferences } from '../../hooks/useChatPreferences';
+import { useCinematicCameraControlled } from '../../hooks/rooms/cinematic/useCinematicCamera';
 import { pickDarkMode, pickTheme, STANDARD_THEME, useThemeChoice } from '../../plugins/themeChoice';
 import { AirSettingsVolumeRow } from './AirSettingsVolumeRow';
 import { CustomWordFilterSettingsView } from './CustomWordFilterSettingsView';
