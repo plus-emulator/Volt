@@ -1,6 +1,6 @@
 import type { ComponentType, CSSProperties, FC, ReactNode } from 'react';
 
-/** The stable plugin API. Version 1.7. Everything a plugin adds through it is removed when the plugin stops. */
+/** The stable plugin API. Version 1.8. Everything a plugin adds through it is removed when the plugin stops. */
 export interface VoltPluginApi {
     /** The plugin id. Every id the plugin gives starts with it and a dot, every link with it and a slash. */
     readonly id: string;
@@ -272,6 +272,8 @@ export interface MeTarget {
 export interface InventoryFurniTarget {
     /** The id of one furni of the stack. */
     itemId: number;
+    /** The ids of all furni of the stack. Since API 1.8. */
+    itemIds: number[];
     typeId: number;
     kind: 'floor' | 'wall';
     name: string;

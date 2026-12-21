@@ -1,6 +1,6 @@
 # Extension points
 
-The `volt` object that `activate` gets is the stable API, version 1.7. This page shows each of its parts with a sample. All samples are from the sample plugin `docs/plugins/samples/tour`.
+The `volt` object that `activate` gets is the stable API, version 1.8. This page shows each of its parts with a sample. All samples are from the sample plugin `docs/plugins/samples/tour`.
 
 Rules for all parts:
 
@@ -140,6 +140,8 @@ Entries in the menus of Volt. `menu` names the menu, and `onClick` and `isVisibl
 | `friend` | a right click on a friend in the friend list, or a long press on a phone | `FriendTarget` |
 | `chat-name` | a right click on a line of the chat history, or a tap on the name on a phone | `ChatNameTarget` |
 | `navigator-room` | a right click on a room in the navigator, or a long press on a phone | `NavigatorRoomTarget` |
+
+`InventoryFurniTarget` has `itemIds`, the ids of all furni of the stack, since API 1.8.
 
 The menu `furni` is the old name of `furni-infostand`. Volt still takes it, with a warning.
 
