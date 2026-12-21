@@ -159,9 +159,9 @@
         border-radius: 50%;
     }
 
-    .form-check-input:focus,
-    input[type='checkbox']:focus,
-    input[type='radio']:focus {
+    .form-check-input:focus-visible,
+    input[type='checkbox']:focus-visible,
+    input[type='radio']:focus-visible {
         outline: 1px solid #4b7ea1;
         outline-offset: 1px;
     }
@@ -1291,7 +1291,8 @@
         );
     }
 
-    .volt-wired__actions :is(.volt-wired__shell-button, .volt-wired__shell-button-label) {
+    .volt-wired__actions :is(.volt-wired__shell-button, .volt-wired__shell-button-label),
+    .volt-wired__button-row :is(.volt-wired__shell-button, .volt-wired__shell-button-label) {
         font-size: 10px !important;
         font-weight: 700 !important;
         line-height: 13px !important;
@@ -1461,6 +1462,12 @@
 .volt-wired__shell-button--illumina:disabled {
     --wired-button-offset-x: 0px;
     --wired-button-right-offset-x: 0px;
+}
+
+/* A disabled ButtonPreset keeps its skin; only the caption fades. */
+.volt-wired__shell-button--illumina:disabled,
+.volt-wired__shell-button--illumina:disabled .volt-wired__shell-button-label {
+    color: #6d6d6d;
 }
 
 .volt-wired__shell-button--illumina:enabled:hover {
