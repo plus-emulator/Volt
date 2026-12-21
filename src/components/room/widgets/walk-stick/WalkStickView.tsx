@@ -24,7 +24,7 @@ import {
 import blockedCursor from '../../../../assets/images/room/walk-stick/tile-cursor-blocked.png';
 import pathCursor from '../../../../assets/images/room/walk-stick/tile-cursor-path.png';
 import stopCursor from '../../../../assets/images/room/walk-stick/tile-cursor-stop.png';
-import { useMessageEvent, useRoom } from '../../../../hooks';
+import { useCinematicCameraState, useMessageEvent, useRoom } from '../../../../hooks';
 
 const STICK_RADIUS = 60;
 const KNOB_TRAVEL = 36;
@@ -60,7 +60,8 @@ type Selection = {
 export const WalkStickView: FC = () => {
     const isTouch = IsTouchLayout(useVoltLayout());
     const { roomSession } = useRoom();
-    if (!isTouch || !roomSession || roomSession.isSpectator) return null;
+    const cinematicCamera = useCinematicCameraState();
+    if (!isTouch || !roomSession || roomSession.isSpectator || (cinematicCamera?.controlled && !cinematicCamera.allowWalk)) return null;
 
     return <RoomWalkStick key={roomSession.roomId} roomSession={roomSession} />;
 };
