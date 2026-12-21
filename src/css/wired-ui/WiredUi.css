@@ -505,7 +505,7 @@ input.volt-wui-checkbox[type="checkbox"]:checked {
     padding-left: 5px;
 }
 
-/* wired_ui_safety_warning_xml: content (3,36); text at (12,8) 350 wide; note 10 below; the 350x28 button 12 below. */
+/* wired_ui_safety_warning_xml: content (3,36); text at (12,8) 350 wide; note 10 below; the 350x28 button 12 below; cancel 6 below it. */
 .volt-wui-safety.volt-card-shell.volt-card-frame-3 {
     padding: 36px 3px 3px;
 }
@@ -530,6 +530,10 @@ input.volt-wui-checkbox[type="checkbox"]:checked {
     width: 350px;
     height: 28px;
     margin-top: 11px;
+}
+
+.volt-wui-safety-button.volt-wui-safety-cancel {
+    margin-top: 6px;
 }
 
 /* wired_ui_cutscene_xml: a translucent frame (border 17) with choices (border 18: a face and an outline above it). */
