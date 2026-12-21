@@ -95,6 +95,10 @@ export const RoomWidgetsView: FC<{}> = (props) => {
 
     return (
         <WidgetErrorBoundary name="RoomWidgets">
+            {/* The Wired camera sits right above the room canvas: every room widget and the chat draw over it, except Skip. */}
+            <WidgetErrorBoundary name="CinematicCamera">
+                <CinematicCameraView />
+            </WidgetErrorBoundary>
             <div className="absolute top-0 left-0 pointer-events-none size-full">
                 <PluginAvatarPartsView />
                 <WidgetErrorBoundary name="VariableLeaderboard">
@@ -110,9 +114,6 @@ export const RoomWidgetsView: FC<{}> = (props) => {
                     <WalkStickView />
                 </WidgetErrorBoundary>
             </div>
-            <WidgetErrorBoundary name="CinematicCamera">
-                <CinematicCameraView />
-            </WidgetErrorBoundary>
             <WidgetErrorBoundary name="AvatarInfoWidget">
                 <AvatarInfoWidgetView />
             </WidgetErrorBoundary>

@@ -2,7 +2,6 @@
     position: fixed;
     left: 0;
     right: 0;
-    z-index: 60;
     background: #000000;
     pointer-events: auto;
 }
@@ -18,7 +17,6 @@
 .volt-cinematic__indicator-icon {
     position: fixed;
     left: 14px;
-    z-index: 61;
     width: 32px;
     height: 26px;
     background-repeat: no-repeat;
@@ -29,7 +27,6 @@
 .volt-cinematic__indicator {
     position: fixed;
     left: 54px;
-    z-index: 61;
     pointer-events: none;
 }
 
@@ -55,7 +52,6 @@
 .volt-cinematic-speeches {
     position: fixed;
     inset: 0;
-    z-index: 61;
     pointer-events: none;
 }
 
