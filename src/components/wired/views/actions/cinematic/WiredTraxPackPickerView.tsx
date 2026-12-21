@@ -1,6 +1,7 @@
 import { GetRoomEngine, GetSessionDataManager } from '@volt/renderer';
 import { FC } from 'react';
 import { IsTouchLayout, LocalizeText, resolveWiredStyle, useVoltLayout, wiredStyleClassName } from '../../../../../api';
+import placeholderIcon from '../../../../../assets/images/cinematic/placeholder-furni-small.png';
 import { VoltCardView } from '../../../../../common';
 import { useWiredTools } from '../../../../../hooks';
 import { WiredNativeContext } from '../../WiredNativeContext';
@@ -30,13 +31,21 @@ export const traxPackName = (packId: number): string => {
     return LocalizeText('wiredfurni.params.trax_sound.pack_name', ['id'], [String(packId)]);
 };
 
-/** A 40x40 box with the pack's furni icon centred in it. */
+/** A 40x40 box with the pack's furni icon centred in it, or the placeholder cube when the pack has no furni data. */
 export const TraxPackIcon: FC<{ packId: number }> = ({ packId }) => {
-    const url = traxPackIconUrl(packId);
+    const url = traxPackIconUrl(packId) ?? placeholderIcon;
 
     return (
         <div style={{ width: 40, height: 40, flex: '0 0 40px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            {url && <img alt="" draggable={false} src={url} style={{ imageRendering: 'pixelated', maxWidth: 40, maxHeight: 40 }} />}
+            <img
+                alt=""
+                draggable={false}
+                src={url}
+                style={{ imageRendering: 'pixelated', maxWidth: 40, maxHeight: 40 }}
+                onError={(event) => {
+                    if (!event.currentTarget.src.endsWith(placeholderIcon)) event.currentTarget.src = placeholderIcon;
+                }}
+            />
         </div>
     );
 };
