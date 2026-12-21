@@ -16,10 +16,10 @@ export type WiredSourceType = 'furni' | 'user' | 'global' | 'context';
 // Package 25 NewSourceTypeOption: Util.lightenColor(type colour, active ? 1.26 : 1.55).
 // These are the resulting RGB colours after AIR's byte-quantized HSL conversion.
 const TYPES = {
-    furni: { icon: furniIcon, height: 11, selected: 0xe5be21, hover: 0xebcd57, key: 'furni', label: 'Furniture' },
-    user: { icon: userIcon, height: 10, selected: 0x30b233, hover: 0x48ce4b, key: 'users', label: 'Users' },
-    global: { icon: globalIcon, height: 7, selected: 0x25a6b1, hover: 0x31c7d5, key: 'global', label: 'Room' },
-    context: { icon: contextIcon, height: 10, selected: 0xda7828, hover: 0xe3985b, key: 'context', label: 'Context' }
+    furni: { icon: furniIcon, width: 7, height: 11, selected: 0xe5be21, hover: 0xebcd57, key: 'furni', label: 'Furniture' },
+    user: { icon: userIcon, width: 8, height: 10, selected: 0x30b233, hover: 0x48ce4b, key: 'users', label: 'Users' },
+    global: { icon: globalIcon, width: 7, height: 7, selected: 0x25a6b1, hover: 0x31c7d5, key: 'global', label: 'Room' },
+    context: { icon: contextIcon, width: 8, height: 10, selected: 0xda7828, hover: 0xe3985b, key: 'context', label: 'Context' }
 };
 const SKINS = { left: parseNativeSkin(leftXml), middle: parseNativeSkin(middleXml), right: parseNativeSkin(rightXml) };
 
@@ -49,7 +49,7 @@ interface WiredSourceTypeSelectorProps {
     labels?: Partial<Record<WiredSourceType, string>>;
 }
 
-/** Package 25 sourcetype_selector_view: 17px ends, 14px middle buttons, 1px dividers, 19px high. */
+/** sourcetype_selector_view: 17px ends around a 7px icon, 14px middle buttons around an 8px icon, 1px dividers, 19px high. A button grows with its icon. */
 export const WiredSourceTypeSelector = ({ types, value, onChange, disabled = false, disabledTypes = [], labels = {} }: WiredSourceTypeSelectorProps) => {
     const [hovered, setHovered] = useState<WiredSourceType | null>(null);
     const activeHover = disabled ? null : hovered;
@@ -58,11 +58,11 @@ export const WiredSourceTypeSelector = ({ types, value, onChange, disabled = fal
         <div className="volt-wired__source-type-group" role="group" aria-label={localizeWithFallback('wiredfurni.params.variables.variable_selection', 'Variable selection:')} style={{ display: 'inline-flex', alignItems: 'center', gap: 0, height: 19, flexShrink: 0 }}>
             {types.map((type, index) => {
                 const side = index === 0 ? 'left' : index === types.length - 1 ? 'right' : 'middle';
-                const width = side === 'middle' ? 14 : 17;
-                const selected = value === type;
+                                const selected = value === type;
                 const typeDisabled = disabled || disabledTypes.includes(type);
                 const hovering = !typeDisabled && activeHover === type;
                 const descriptor = TYPES[type];
+                const width = descriptor.width + (side === 'middle' ? 6 : 10);
                 const label = labels[type] ?? localizeWithFallback(`wiredfurni.params.sourcetype.${descriptor.key}`, descriptor.label);
                 const color = wiredSourceTypeColor(type, selected, hovering);
                 return (
@@ -80,7 +80,7 @@ export const WiredSourceTypeSelector = ({ types, value, onChange, disabled = fal
                             style={{ position: 'relative', display: 'block', width, minWidth: width, height: 19, minHeight: 19, border: 0, borderRadius: 0, margin: 0, padding: 0, background: 'transparent', flexShrink: 0 }}
                         >
                             <NativeSkinView skin={SKINS[side]} layout={`illumina_light_button_multi_${side}`} state={typeDisabled ? 'disabled' : selected ? 'pressed' : hovering ? 'hovering' : 'default'} atlas={atlas} width={width} height={19} color={color} style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }} />
-                            <img src={descriptor.icon} alt="" draggable={false} style={{ position: 'absolute', left: side === 'left' ? 6 : side === 'right' ? 4 : 3, top: Math.trunc(10 - (descriptor.height + 1) / 2), maxWidth: 'none', imageRendering: 'pixelated', filter: 'drop-shadow(0 -1px 0 #00000048)', pointerEvents: 'none' }} />
+                            <img src={descriptor.icon} alt="" draggable={false} style={{ position: 'absolute', left: side === 'left' ? 6 : side === 'right' ? 4 : 3, top: Math.trunc(10 - (descriptor.height + 1) / 2) + (selected ? 1 : 0), maxWidth: 'none', imageRendering: 'pixelated', filter: selected ? 'brightness(0.795)' : undefined, pointerEvents: 'none' }} />
                         </button>
                         {index < types.length - 1 && <span className="volt-wired__source-type-sep" aria-hidden="true" style={{ display: 'block', width: 1, height: 19, flexShrink: 0, background: `linear-gradient(to bottom, ${hex(wiredSourceSplitterColor(type, types[index + 1], value, activeHover))} 0 18px, #f2f2f2 18px 19px)` }} />}
                     </Fragment>
