@@ -56,6 +56,8 @@ export interface WiredBaseViewProps {
     showSelection?: boolean;
     /** Children are native sections (WiredSection) that bring their own splitters instead of one padded body. */
     nativeLayout?: boolean;
+    /** AIR allowScrolling: the sections scroll inside a list at most screen height / 1.8 high (WiredUIBuilder.build). */
+    allowScrolling?: boolean;
     /** The action delay section: native frames put it after the furni picks, legacy ones keep it with the body. */
     delay?: ReactNode;
     legacyDelay?: ReactNode;
@@ -78,6 +80,7 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
         advancedAlwaysVisible = false,
         selectionPreview = null,
         pickLimit = null,
+        allowScrolling = false,
         showSelection = true,
         nativeLayout = false,
         delay = null,
@@ -326,6 +329,15 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
         </>
     );
 
+    const scrolledSections =
+        allowScrolling && isNative && !isTouch ? (
+            <div className="volt-wired__scroll" style={{ maxHeight: Math.trunc(globalThis.screen.height / 1.8) }}>
+                {bodySections}
+            </div>
+        ) : (
+            bodySections
+        );
+
     const actionButtons = (
         <div className="flex items-center gap-1 volt-wired__actions">
             <WiredShellButton shellStyle={shellStyle} disabled={!roomSettings.canModify} onClick={() => onSave(false)}>
@@ -394,8 +406,8 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
                 )}
                 <div className="volt-wired__body">
                     {isWiredVolterStyle(shellStyle) && shellStyle !== 'volter' ? (
-                        <WiredVolterBorderView shellStyle={shellStyle}>{bodySections}</WiredVolterBorderView>
-                    ) : bodySections}
+                        <WiredVolterBorderView shellStyle={shellStyle}>{scrolledSections}</WiredVolterBorderView>
+                    ) : scrolledSections}
                     {!isTouch && (
                         <>
                             {!isNative && <div className="volt-wired__divider volt-wired__footer-divider" />}

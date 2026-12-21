@@ -3562,3 +3562,23 @@
     flex: 1;
     min-width: 0;
 }
+
+/* AIR allowScrolling: the sections scroll between the summary and the Ready/Cancel row. */
+.volt-wired__scroll {
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #5c5c5c transparent;
+}
+
+.volt-wired__scroll::-webkit-scrollbar {
+    width: 10px;
+}
+
+.volt-wired__scroll::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 5px;
+    background: #5c5c5c padding-box;
+}

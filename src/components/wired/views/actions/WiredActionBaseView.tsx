@@ -20,6 +20,7 @@ export interface WiredActionBaseViewProps {
     /** False keeps furni picking on but leaves the picks section out (AIR forceHidePickFurniInstructions). */
     showSelection?: boolean;
     nativeLayout?: boolean;
+    allowScrolling?: boolean;
 }
 
 export const WiredActionBaseView: FC<PropsWithChildren<WiredActionBaseViewProps>> = (props) => {
@@ -36,7 +37,8 @@ export const WiredActionBaseView: FC<PropsWithChildren<WiredActionBaseViewProps>
         advancedAlwaysVisible = false,
         selectionPreview = null,
         showSelection = true,
-        nativeLayout = false
+        nativeLayout = false,
+        allowScrolling = false
     } = props;
     const { trigger = null, actionDelay = 0, setActionDelay = null } = useWired();
 
@@ -58,6 +60,7 @@ export const WiredActionBaseView: FC<PropsWithChildren<WiredActionBaseViewProps>
             selectionPreview={selectionPreview}
             showSelection={showSelection}
             nativeLayout={nativeLayout}
+            allowScrolling={allowScrolling}
             delay={
                 !hideDelay && (
                     <WiredActionDelaySection className="volt-wired__section--delay" value={actionDelay} onChange={setActionDelay} />

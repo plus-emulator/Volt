@@ -137,6 +137,7 @@ export const WiredActionCinematicSpeechView: FC<{}> = () => {
             hasSpecialInput={true}
             nativeLayout={true}
             advancedAlwaysVisible={true}
+            allowScrolling={true}
             showSelection={false}
             requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_BY_ID}
             save={save}
