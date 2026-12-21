@@ -131,7 +131,7 @@ html[data-volt-device='tablet'] .draggable-window[data-volt-window-mode='float']
         max-height: calc(var(--volt-visual-height, 100dvh) - 90px) !important;
     }
 
-    :is(.volt-wired-array-inspector, .volt-variables-explorer-main).volt-card-shell {
+    .volt-variables-explorer-main.volt-card-shell {
         width: min(620px, calc(100vw - 16px)) !important;
         min-width: 0 !important;
         max-width: calc(100vw - 16px) !important;
@@ -1342,42 +1342,6 @@ html[data-volt-touch='on'] .volt-wired-paged-table__input {
     min-height: 40px !important;
     height: 40px !important;
     font-size: 15px !important;
-}
-
-html[data-volt-touch='on'] .volt-wired-array-inspector {
-    .volt-wired-array-inspector__content {
-        flex: 1 1 auto;
-        min-height: 0;
-        padding: 10px !important;
-        gap: 10px !important;
-    }
-
-    .volt-wired-array-inspector__banner {
-        flex-wrap: wrap;
-
-        button {
-            min-height: 44px;
-            padding-right: 14px;
-            padding-left: 14px;
-        }
-    }
-
-    .volt-wired-array-inspector__owner {
-        flex-wrap: wrap;
-        font-size: 13px !important;
-
-        input {
-            min-height: 40px;
-            height: 40px;
-            font-size: 15px !important;
-        }
-
-        button {
-            min-height: 40px;
-            padding-right: 12px;
-            padding-left: 12px;
-        }
-    }
 }
 
 html[data-volt-touch='on'] .volt-wired-self-donation {

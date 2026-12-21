@@ -27,8 +27,6 @@ export interface WiredVariablesTabViewProps {
     canVariableHighlight: boolean;
     variableManageCanOpen: boolean;
     onOpenManagePanel: () => void;
-    arrayInspectorCanOpen: boolean;
-    onOpenArrayInspector: () => void;
     canVariableClear: boolean;
     onClearVariable: () => void;
     selectedVariableProperties: { key: string; value: string }[];
@@ -40,7 +38,6 @@ export interface WiredVariablesTabViewProps {
     onVariablesTypeChange?: (type: VariablesElementType) => void;
     variableElements?: VariablesElementButton[];
     showHighlight?: boolean;
-    showArrayInspector?: boolean;
     /** Plugin buttons for the picked variable, after the buttons of Volt. */
     pluginEntries?: PluginMenuItem[];
     showTextValues?: boolean;
@@ -57,8 +54,6 @@ export const WiredVariablesTabView: FC<WiredVariablesTabViewProps> = ({
     canVariableHighlight,
     variableManageCanOpen,
     onOpenManagePanel,
-    arrayInspectorCanOpen,
-    onOpenArrayInspector,
     canVariableClear,
     onClearVariable,
     selectedVariableProperties,
@@ -68,7 +63,6 @@ export const WiredVariablesTabView: FC<WiredVariablesTabViewProps> = ({
     onVariablesTypeChange,
     variableElements = VARIABLES_ELEMENTS,
     showHighlight = true,
-    showArrayInspector = true,
     pluginEntries = [],
     showTextValues = true,
     clearLabel,
@@ -116,11 +110,6 @@ export const WiredVariablesTabView: FC<WiredVariablesTabViewProps> = ({
                 >
                     Manage
                 </WiredMenuButton>
-                {showArrayInspector && arrayInspectorCanOpen && (
-                    <WiredMenuButton x={0} y={0} onClick={onOpenArrayInspector}>
-                        Contents
-                    </WiredMenuButton>
-                )}
                 {pluginEntries.map((entry) => (
                     <WiredMenuButton key={entry.id} title={entry.label} x={0} y={0} onClick={entry.onClick}>
                         {entry.label}
@@ -327,11 +316,6 @@ export const WiredVariablesTabView: FC<WiredVariablesTabViewProps> = ({
             <WiredMenuButton className="volt-wired-menu__icon-button" danger={true} disabled={!canVariableClear} h={25} w={25} x={176} y={342} title={clearLabel ?? localizeWithFallback('wiredmenu.variable_overview.delete_all.title', 'Clear this variable')} onClick={onClearVariable}>
                 <WiredMenuButtonIcon src={trashIcon} x={6} y={2} />
             </WiredMenuButton>
-            {showArrayInspector && arrayInspectorCanOpen && (
-                <WiredMenuButton h={25} w={73} x={14} y={372} onClick={onOpenArrayInspector}>
-                    Contents
-                </WiredMenuButton>
-            )}
             {pluginEntries.map((entry, index) => (
                 <WiredMenuButton key={entry.id} h={25} title={entry.label} w={62} x={424 + index * 68} y={12} onClick={entry.onClick}>
                     {entry.label}
