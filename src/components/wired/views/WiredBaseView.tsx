@@ -409,7 +409,10 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
                     )}
                     <div className="volt-wired__summary-copy" style={headerControls ? { flex: 1 } : undefined}>
                         {shellStyle === 'illumina' ? (
-                            <>
+                            isTouch ? <>
+                                <span className="volt-wired__summary-kind">{summaryKind.toUpperCase()}</span>
+                                <span className="volt-wired__summary-title">{summaryName.replace(/^ +/, '')}</span>
+                            </> : <>
                                 <NativeText transparent clipToWindow background={HEADER_SURFACE_COLOR} overrides={{ bold: true }} text={summaryKind.toUpperCase()} textStyle="il_regular" />
                                 <NativeText transparent clipToWindow background={HEADER_SURFACE_COLOR} overrides={{ bold: true, size: 12, color: 0x494949 }} style={{ marginTop: -2 }} text={summaryName.replace(/^ +/, '')} textStyle="il_regular" />
                             </>

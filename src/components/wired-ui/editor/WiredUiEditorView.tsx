@@ -1,6 +1,6 @@
 import { WiredUIWindow, WiredUIWindowType } from '@volt/renderer';
 import { FC, ReactNode, useRef, useState } from 'react';
-import { isWiredUiDialog, LocalizeText, WIRED_UI_CHAT_KEY, WiredUiCutsceneWindow, WiredUiKeyboardWindow } from '../../../api';
+import { IsTouchLayout, isWiredUiDialog, LocalizeText, useVoltLayout, WIRED_UI_CHAT_KEY, WiredUiCutsceneWindow, WiredUiKeyboardWindow } from '../../../api';
 import { VoltCardHeaderView, VoltCardView } from '../../../common';
 import { NativeCenteredField } from '../../../common/native-text/NativeCenteredField';
 import { NativeText } from '../../../common/native-text/NativeText';
@@ -54,6 +54,8 @@ export const WiredUiEditorView: FC<{ window: WiredUIWindow }> = ({ window: store
     const fitsScreen = isKeyboard || isCutscene;
     const width = fitsScreen ? Math.min(isKeyboard ? 460 : 580, globalThis.innerWidth - 24) : 400;
     const innerWidth = width - 16;
+    const isTouch = IsTouchLayout(useVoltLayout());
+    const caption = LocalizeText(`wired.ui.configuration.title.${ window.type }`);
 
     const setWindow = (next: WiredUIWindow) => {
         latest.current = next;
@@ -68,8 +70,8 @@ export const WiredUiEditorView: FC<{ window: WiredUIWindow }> = ({ window: store
 
     return (
         <VoltCardView frameStyle={3} className="volt-wui-editor" isResizable={false} style={{ width }} uniqueKey="wired-ui-editor" windowName="wired-ui-editor">
-            <VoltCardHeaderView headerText="" onCloseClick={closeWiredUiEditor}>
-                <WiredMenuLabel align="caption" className="volt-wui-editor-caption" color={0xffffff} text={LocalizeText(`wired.ui.configuration.title.${ window.type }`)} textStyle="u_frame_title" width={width} />
+            <VoltCardHeaderView headerText={isTouch ? caption : ''} onCloseClick={closeWiredUiEditor}>
+                {!isTouch && <WiredMenuLabel align="caption" className="volt-wui-editor-caption" color={0xffffff} text={caption} textStyle="u_frame_title" width={width} />}
             </VoltCardHeaderView>
             <div className="volt-wui-editor-content">
                 <div className="volt-wui-editor-scroll" style={fitsScreen ? { maxHeight: Math.max(160, globalThis.innerHeight - 80) } : undefined}>

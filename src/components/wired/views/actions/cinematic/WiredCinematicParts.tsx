@@ -129,7 +129,7 @@ export const WiredLabelledNumber: FC<{
     disabled?: boolean;
     onChange: (value: number) => void;
 }> = ({ label, value, min, max, precision = 0, disabled = false, onChange }) => (
-    <div style={{ display: 'flex', alignItems: 'flex-start', gap: 5 }}>
+    <div className="volt-wired__field-row" style={{ gap: 5 }}>
         <WiredText beside className="volt-wired__native-text--offset" text={LocalizeText(label)} />
         <WiredNumberInput
             ariaLabel={LocalizeText(label)}

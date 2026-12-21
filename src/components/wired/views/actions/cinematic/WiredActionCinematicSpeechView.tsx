@@ -218,7 +218,7 @@ export const WiredActionCinematicSpeechView: FC<{}> = () => {
                     onSelect={(entry) => setVariable(entry.token)}
                     onClear={() => setVariable('')}
                 />
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: 5 }}>
+                <div className="volt-wired__field-row" style={{ gap: 5 }}>
                     <div style={{ width: 100, flex: '0 0 100px' }}>
                         <WiredDropdown
                             value={operator}

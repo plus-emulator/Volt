@@ -1,4 +1,5 @@
 import { FC, useContext, useLayoutEffect, useRef, useState } from 'react';
+import { IsTouchLayout, useVoltLayout } from '../../../api/touch';
 import { Text } from '../../../common';
 import { NativeText } from '../../../common/native-text/NativeText';
 import { measureSubpixelText, SubpixelText } from '../../../common/native-text/SubpixelText';
@@ -126,6 +127,11 @@ export const WiredCenteredText: FC<{ text: string; bold?: boolean; color?: numbe
 };
 
 /** The value of the input before it, drawn like the AIR field; the browser draws the text while the input has the focus. */
-export const WiredFieldText: FC<{ text: string }> = ({ text }) => (useWiredNative() && text ? (
-    <NativeText ariaHidden background={0xffffff} className="volt-wired__field-text" overrides={{ color: 0x4a4a4a, etchingColor: undefined, etchingPosition: undefined }} text={text} textStyle="il_regular" transparent />
-) : null);
+export const WiredFieldText: FC<{ text: string }> = ({ text }) =>
+{
+    const isTouch = IsTouchLayout(useVoltLayout());
+
+    if (!useWiredNative() || isTouch || !text) return null;
+
+    return <NativeText ariaHidden background={0xffffff} className="volt-wired__field-text" overrides={{ color: 0x4a4a4a, etchingColor: undefined, etchingPosition: undefined }} text={text} textStyle="il_regular" transparent />;
+};

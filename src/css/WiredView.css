@@ -3708,3 +3708,13 @@
 .volt-wired__input-field:focus + .volt-wired__field-text {
     display: none !important;
 }
+
+/* A label with fields on its row; the label has its own top offset. */
+.volt-wired__field-row {
+    display: flex;
+    align-items: flex-start;
+}
+
+html[data-volt-touch='on'] .volt-wired__field-row {
+    align-items: center;
+}

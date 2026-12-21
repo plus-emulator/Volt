@@ -34,7 +34,7 @@ const WiredDelayModeButton: FC<{ precise: boolean; onChange: (precise: boolean) 
     const menuRef = useRef<HabboDropMenuHandle>(null);
 
     return (
-        <div style={{ position: 'relative', width: MINI_BUTTON_SIZE, height: MINI_BUTTON_SIZE }}>
+        <div style={{ position: 'relative' }}>
             <WiredMiniIconButton
                 icon={precise ? delayPreciseIcon : delayStandardIcon}
                 label={localizeWithFallback(precise ? 'wiredfurni.params.delay.mode.precise' : 'wiredfurni.params.delay.mode.standard', precise ? 'Precise (per 0.05s)' : 'Standard (per 0.5s)')}
