@@ -30,13 +30,7 @@ import {
 } from './actions/cinematic/WiredActionCinematicCameraViews';
 import { WiredActionCinematicDarknessView } from './actions/cinematic/WiredActionCinematicDarknessView';
 import { WiredActionCinematicSpeechView } from './actions/cinematic/WiredActionCinematicSpeechView';
-import {
-    WiredActionGiveUserEffectSandboxView,
-    WiredActionGiveUserEffectView,
-    WiredActionMoveFurniTowardsView,
-    WiredActionSetSpeechVisibilityView,
-    WiredActionUserWalkToFurniView
-} from './actions/cinematic/WiredActionCinematicUserViews';
+import { WiredActionUserWalkToFurniView } from './actions/cinematic/WiredActionCinematicUserViews';
 import { WiredActionPlayTraxSoundView } from './actions/cinematic/WiredActionPlayTraxSoundView';
 import { WiredActionClickSettingsView } from './actions/WiredActionClickSettingsView';
 import { WiredActionControlClockView } from './actions/WiredActionControlClockView';
@@ -225,10 +219,6 @@ export const NativeWiredActionLayoutView = (code: number) => {
         case 78: return <WiredActionUserWalkToFurniView />;  // wf_act_user_walk_to_furni
         case 79: return <WiredActionCinematicDarknessView />;  // wf_act_cine_darkness
         case 80: return <WiredActionCinematicSpeechView />;  // wf_act_cine_speech
-        case 81: return <WiredActionMoveFurniTowardsView />;  // wf_act_move_furni_towards
-        case 82: return <WiredActionSetSpeechVisibilityView />;  // wf_act_set_speech_visibility
-        case 83: return <WiredActionGiveUserEffectView />;  // wf_act_give_user_effect
-        case 84: return <WiredActionGiveUserEffectSandboxView />;  // wf_act_give_user_effect_sandbox
         case 85: return <WiredActionPlayTraxSoundView />;  // wf_act_play_trax_sound
         case 86: return <WiredActionCinematicTargetView title="wiredfurni.params.cinematic.speech.speakers" defaultIsUser={true} />;  // wf_act_cine_close_speech
         case UnreleasedWiredCode.ACTION_INVITE_TO_GROUP: return <WiredActionInviteToGroupView />;  // wf_act_invite_to_group

@@ -6,7 +6,7 @@ import { WiredConditionActorIsOnFurniView } from './WiredConditionActorIsOnFurni
 import { WiredConditionActorIsTeamMemberView } from './WiredConditionActorIsTeamMemberView';
 import { WiredConditionActorIsWearingBadgeView } from './WiredConditionActorIsWearingBadgeView';
 import { WiredConditionActorIsWearingEffectView } from './WiredConditionActorIsWearingEffectView';
-import { WiredConditionCameraControlledView, WiredConditionUserHasEffectView } from './WiredConditionCinematicViews';
+import { WiredConditionCameraControlledView } from './WiredConditionCinematicViews';
 import { WiredConditionChestHasItemsView } from './WiredConditionChestHasItemsView';
 import { WiredConditionChestHasItemTypeView } from './WiredConditionChestHasItemTypeView';
 import { WiredConditionCounterTimeMatchesView } from './WiredConditionCounterTimeMatchesView';
@@ -131,9 +131,6 @@ export const WiredConditionLayoutView = (code: number) => {
         case WiredConditionlayout.CAMERA_IS_CONTROLLED:
         case WiredConditionlayout.NOT_CAMERA_IS_CONTROLLED:
             return <WiredConditionCameraControlledView />;
-        case WiredConditionlayout.USER_HAS_EFFECT:
-        case WiredConditionlayout.NOT_USER_HAS_EFFECT:
-            return <WiredConditionUserHasEffectView />;
     }
 
     return null;
