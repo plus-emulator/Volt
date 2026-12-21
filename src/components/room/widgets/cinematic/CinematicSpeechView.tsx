@@ -9,7 +9,7 @@ import {
     RoomObjectVariable
 } from '@volt/renderer';
 import { FC, useCallback, useEffect, useRef, useState } from 'react';
-import { GetRoomObjectBounds, GetRoomObjectScreenLocation, GetRoomSession, LocalizeText, ProductTypeEnum, SendMessageComposer } from '../../../../api';
+import { GetRoomSession, LocalizeText, ProductTypeEnum, SendMessageComposer } from '../../../../api';
 import { LayoutAvatarImageView, LayoutFurniIconImageView, LayoutPetImageView } from '../../../../common';
 import { useVoltEvent } from '../../../../hooks';
 
@@ -269,14 +269,18 @@ const intersectionArea = (a: Rect, b: Rect) => {
 
 /** An avatar speaker is only its visible figure, not its whole sprite rectangle; other speakers use their bounds. */
 const getSpeakerBounds = (roomId: number, card: SpeechCard, location: { x: number; y: number }): Rect => {
-    const visualization = GetRoomEngine().getRoomObject(roomId, card.objectId, card.category)?.visualization as { figureBounds?: Rect };
-    const figure = visualization?.figureBounds;
+    const engine = GetRoomEngine();
+    const visualization = engine.getRoomObject(roomId, card.objectId, card.category)?.visualization;
 
-    if (!figure || !location || figure.width <= 0 || figure.height <= 0) return GetRoomObjectBounds(roomId, card.objectId, card.category);
+    if (!visualization || !location) return null;
 
-    const scale = GetRoomEngine().getRoomInstanceRenderingCanvasScale(roomId, 1);
+    const bounds = (visualization as { figureBounds?: Rect }).figureBounds ?? visualization.getBoundingRectangle();
+    const zoom = engine.getRoomInstanceRenderingCanvasScale(roomId, 1);
+    const flipped = engine.getRoomInstanceRenderingCanvasIsFlipped(roomId, 1);
+    const x = flipped ? -(bounds.x + bounds.width) : bounds.x;
+    const y = flipped ? -(bounds.y + bounds.height) : bounds.y;
 
-    return { x: location.x + figure.x * scale, y: location.y + figure.y * scale, width: figure.width * scale, height: figure.height * scale };
+    return { x: location.x + x * zoom, y: location.y + y * zoom, width: bounds.width * zoom, height: bounds.height * zoom };
 };
 
 /** Above, below, left, then right of the speaker; the first spot that overlaps nothing wins, else the one that overlaps least. */
@@ -586,7 +590,7 @@ const updateCard = (roomId: number, card: SpeechCard, deltaTime: number, safe: R
         }
     }
 
-    const location = GetRoomObjectScreenLocation(roomId, card.objectId, card.category);
+    const location = GetRoomEngine().getRoomObjectScreenLocation(roomId, card.objectId, card.category, 1);
     const bounds = getSpeakerBounds(roomId, card, location);
 
     if ((!bounds || !location) && card.closing && card.lastRect) {
