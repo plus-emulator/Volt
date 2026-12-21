@@ -83,10 +83,13 @@ describe('WiredSelfDonationView', () => {
         fireEvent.change(screen.getByLabelText('Search furni'), { target: { value: 'poster' } });
         fireEvent.click(screen.getByText('Poster'));
         fireEvent.change(screen.getByLabelText('Amount'), { target: { value: '9999' } });
+        expect(donate).toBeDisabled();
+
+        fireEvent.change(screen.getByLabelText('Poster id'), { target: { value: '12' } });
         fireEvent.click(donate);
 
         expect(mocks.send).toHaveBeenCalledTimes(1);
-        expect(mocks.send.mock.calls[0][0].getMessageArray()).toEqual([true, 4000, '', 500]);
+        expect(mocks.send.mock.calls[0][0].getMessageArray()).toEqual([true, 4000, '12', 500]);
     });
 
     it('tells the result of the donation', () => {

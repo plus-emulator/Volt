@@ -25,7 +25,6 @@ export * from './perkAllowancesStore';
 export * from './questsWindowStore';
 export * from './recyclerStore';
 export * from './rewardTrackWindowStore';
-export * from './traxEditorWindowStore';
 export * from './userProfileStore';
 export * from './userSettings';
 export * from './useSharedHook';

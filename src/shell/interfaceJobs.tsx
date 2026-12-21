@@ -30,7 +30,6 @@ import { RewardTrackJobs } from '../components/quests/RewardTrackJobs';
 import { RightSideJobs } from '../components/right-side/RightSideJobs';
 import { RoomJobs } from '../components/room/RoomJobs';
 import { ToolbarJobs } from '../components/toolbar/ToolbarJobs';
-import { TraxEditorJobs } from '../components/trax-editor/TraxEditorJobs';
 import { UserProfileJobs } from '../components/user-profile/UserProfileJobs';
 import { UserSettingsJobs } from '../components/user-settings/UserSettingsJobs';
 import { VaultJobs } from '../components/vault/VaultJobs';
@@ -75,8 +74,7 @@ const JOBS: readonly (readonly [name: string, job: FC<{}>])[] = [
     ['campaign', CampaignJobs],
     ['game-center', GameCenterJobs],
     ['snow-war', SnowWarJobs],
-    ['floorplan-editor', FloorplanEditorJobs],
-    ['trax-editor', TraxEditorJobs]
+    ['floorplan-editor', FloorplanEditorJobs]
 ];
 
 /** Each job has its own guard, so one failed job does not stop the client or the other jobs. */

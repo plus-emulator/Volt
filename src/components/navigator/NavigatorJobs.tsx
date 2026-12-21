@@ -6,6 +6,7 @@ import {
     HabboWebTools,
     ILinkEventTracker,
     LegacyExternalInterface,
+    NavigatorCollapsedEvent,
     NavigatorInitComposer,
     NavigatorSettingsEvent,
     RemoveLinkEventTracker,
@@ -36,6 +37,10 @@ export const NavigatorJobs: FC<{}> = () => {
             windowY: parser.windowY,
             windowHeight: parser.windowHeight
         });
+    });
+
+    useMessageEvent<NavigatorCollapsedEvent>(NavigatorCollapsedEvent, (event) => {
+        useNavigatorUiStore.getState().applyCollapsedCategories(event.getParser().categories);
     });
 
     useEffect(() => {
@@ -124,7 +129,7 @@ export const NavigatorJobs: FC<{}> = () => {
     }, []);
 
     useEffect(() => {
-        useNavigatorUiStore.getState().hydrateAirPreferences();
+        useNavigatorUiStore.getState().hydrateExpandedResults();
     }, []);
 
     useEffect(() => {

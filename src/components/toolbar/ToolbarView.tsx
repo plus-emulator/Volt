@@ -7,7 +7,7 @@ import dividerImg from '../../assets/images/toolbar/air/divider.png';
 import memenuBgImg from '../../assets/images/toolbar/air/memenu-bg.png';
 import memenuCircleImg from '../../assets/images/toolbar/air/memenu-circle.png';
 import { LayoutAvatarImageView, LayoutItemCountView } from '../../common';
-import { useAchievements, useBuildHeight, useDailyTasks, useFriends, useHasPermission, useInventoryUnseenTracker, useMessenger, useVoltEvent, useOpenIssueCount, useRewardTracks, useSessionInfo, useWiredTools } from '../../hooks';
+import { useAchievements, useDailyTasks, useFriends, useHasPermission, useInventoryUnseenTracker, useMessenger, useVoltEvent, useOpenIssueCount, useRewardTracks, useSessionInfo, useWiredTools } from '../../hooks';
 import { useGroupForumUnreadStore } from '../../state/groupForumUnreadStore';
 import { useGroupsWindowStore } from '../../state/groupsWindowStore';
 import { usePerkAllowed } from '../../state/perkAllowancesStore';
@@ -108,7 +108,6 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = props =>
     const { requests = [] } = useFriends();
     const { iconState = MessengerIconState.HIDDEN } = useMessenger();
     const { openMonitor, showToolbarButton } = useWiredTools();
-    const { available: buildHeightAvailable, toggle: toggleBuildHeight } = useBuildHeight();
     const isMod = useHasPermission(Permission.ModerationTool);
     const openIssueCount = useOpenIssueCount();
     const openTicketsCount = isMod ? openIssueCount : 0;
@@ -375,11 +374,6 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = props =>
                     <img src={dividerImg} alt="" className="tb-divider" />
                     {!leftCollapsed && (
                         <>
-                            {isInRoom && buildHeightAvailable && (
-                                <motion.div variants={itemVariants} className="tb-slot">
-                                    <ToolbarItemView icon="buildheight" onClick={toggleBuildHeight} className="tb-icon" />
-                                </motion.div>
-                            )}
                             {isMod && (
                                 <motion.div variants={itemVariants} className="relative tb-slot">
                                     <ToolbarItemView icon="modtools" onClick={() => CreateLinkEvent('mod-tools/show')} className="tb-icon" />
@@ -463,8 +457,6 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = props =>
                     storiesEnabled={storiesEnabled}
                     wiredAvailable={showToolbarButton}
                     openWired={openMonitor}
-                    buildHeightAvailable={buildHeightAvailable}
-                    toggleBuildHeight={toggleBuildHeight}
                     isMod={isMod}
                     openTicketsCount={openTicketsCount}
                     pluginItems={pluginItems}

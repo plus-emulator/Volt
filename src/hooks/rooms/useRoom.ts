@@ -42,7 +42,6 @@ import {
 } from '../../api';
 import { useMessageEvent, useVoltEvent } from '../events';
 import { updateRoomTint } from './updateRoomTint';
-import { useWiredFurniOpacity } from './useWiredFurniOpacity';
 
 const useRoomState = () => {
     const [roomSession, setRoomSession] = useState<IRoomSession>(null);
@@ -56,8 +55,6 @@ const useRoomState = () => {
     useEffect(() => {
         GetConfiguration().setValue('room.camera.track_movement', followOnTouch);
     }, [followOnTouch]);
-
-    useWiredFurniOpacity(roomSession?.roomId ?? 0);
 
     const updateRoomFilter = (color: number) => {
         if (!roomFilter) return;

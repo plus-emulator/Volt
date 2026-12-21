@@ -165,10 +165,6 @@
                     "type": "string",
                     "description": "Background of plain windows and of the inventory."
                 },
-                "--habbo-surface-warm": {
-                    "type": "string",
-                    "description": "Warm background of the reward track."
-                },
                 "--habbo-tab": {
                     "type": "string",
                     "description": "Background of a tab that is not selected."
@@ -236,66 +232,6 @@
                 "--notification-command-search-border": {
                     "type": "string",
                     "description": "Border of the command search."
-                },
-                "--rta-bg": {
-                    "type": "string",
-                    "description": "Background of the reward track."
-                },
-                "--rta-blue": {
-                    "type": "string",
-                    "description": "Blue of buttons and links in the reward track."
-                },
-                "--rta-blue-dark": {
-                    "type": "string",
-                    "description": "Dark blue of headers in the reward track."
-                },
-                "--rta-blue-light": {
-                    "type": "string",
-                    "description": "Light blue of highlighted rows in the reward track."
-                },
-                "--rta-border": {
-                    "type": "string",
-                    "description": "Border of reward track boxes."
-                },
-                "--rta-border-dark": {
-                    "type": "string",
-                    "description": "Dark border of reward track boxes."
-                },
-                "--rta-danger": {
-                    "type": "string",
-                    "description": "Red of warnings in the reward track."
-                },
-                "--rta-green": {
-                    "type": "string",
-                    "description": "Green of claimed rewards and progress in the reward track."
-                },
-                "--rta-muted": {
-                    "type": "string",
-                    "description": "Grey text in the reward track."
-                },
-                "--rta-panel": {
-                    "type": "string",
-                    "description": "Panels in the reward track."
-                },
-                "--rta-panel-alt": {
-                    "type": "string",
-                    "description": "Second panel colour in the reward track."
-                },
-                "--rta-panel-top": {
-                    "type": "string",
-                    "description": "Top panel of the reward track."
-                },
-                "--rta-premium": {
-                    "type": "string",
-                    "description": "Purple of the premium track."
-                },
-                "--rta-premium-light": {
-                    "type": "string",
-                    "description": "Light purple of the premium track."
-                },
-                "--rta-text": {
-                    "type": "string",
-                    "description": "Text in the reward track."
                 },
                 "--volt-card-border": {
                     "type": "string",
@@ -473,10 +409,6 @@
                     "type": "string",
                     "description": "Background of plain windows and of the inventory."
                 },
-                "--habbo-surface-warm": {
-                    "type": "string",
-                    "description": "Warm background of the reward track."
-                },
                 "--habbo-tab": {
                     "type": "string",
                     "description": "Background of a tab that is not selected."
@@ -544,66 +476,6 @@
                 "--notification-command-search-border": {
                     "type": "string",
                     "description": "Border of the command search."
-                },
-                "--rta-bg": {
-                    "type": "string",
-                    "description": "Background of the reward track."
-                },
-                "--rta-blue": {
-                    "type": "string",
-                    "description": "Blue of buttons and links in the reward track."
-                },
-                "--rta-blue-dark": {
-                    "type": "string",
-                    "description": "Dark blue of headers in the reward track."
-                },
-                "--rta-blue-light": {
-                    "type": "string",
-                    "description": "Light blue of highlighted rows in the reward track."
-                },
-                "--rta-border": {
-                    "type": "string",
-                    "description": "Border of reward track boxes."
-                },
-                "--rta-border-dark": {
-                    "type": "string",
-                    "description": "Dark border of reward track boxes."
-                },
-                "--rta-danger": {
-                    "type": "string",
-                    "description": "Red of warnings in the reward track."
-                },
-                "--rta-green": {
-                    "type": "string",
-                    "description": "Green of claimed rewards and progress in the reward track."
-                },
-                "--rta-muted": {
-                    "type": "string",
-                    "description": "Grey text in the reward track."
-                },
-                "--rta-panel": {
-                    "type": "string",
-                    "description": "Panels in the reward track."
-                },
-                "--rta-panel-alt": {
-                    "type": "string",
-                    "description": "Second panel colour in the reward track."
-                },
-                "--rta-panel-top": {
-                    "type": "string",
-                    "description": "Top panel of the reward track."
-                },
-                "--rta-premium": {
-                    "type": "string",
-                    "description": "Purple of the premium track."
-                },
-                "--rta-premium-light": {
-                    "type": "string",
-                    "description": "Light purple of the premium track."
-                },
-                "--rta-text": {
-                    "type": "string",
-                    "description": "Text in the reward track."
                 },
                 "--volt-card-border": {
                     "type": "string",
@@ -1810,27 +1682,6 @@
                     ]
                 },
                 "tab.selected.right": {
-                    "oneOf": [
-                        {
-                            "type": "string",
-                            "minLength": 1
-                        },
-                        {
-                            "type": "object",
-                            "properties": {
-                                "file": {
-                                    "type": "string",
-                                    "minLength": 1
-                                }
-                            },
-                            "required": [
-                                "file"
-                            ],
-                            "additionalProperties": false
-                        }
-                    ]
-                },
-                "toolbar.icon.build-height": {
                     "oneOf": [
                         {
                             "type": "string",

@@ -5,8 +5,7 @@ import {
     RewardTrackPrizeData,
     RewardTrackTaskData
 } from '@volt/renderer';
-import { CSSProperties, FC, useCallback, useEffect, useMemo, useState } from 'react';
-import { FaCog } from 'react-icons/fa';
+import { CSSProperties, FC, useEffect, useMemo, useState } from 'react';
 import {
     filterRewardTrackTasks,
     getPremiumBoostPercent,
@@ -25,7 +24,6 @@ import {
     resolveRewardTrackTheme,
     useVoltLayout
 } from '../../api';
-import { Permission } from '../../api/permissions';
 import availableIcon from '../../assets/images/reward-track/air/available-icon.png';
 import checkIcon from '../../assets/images/reward-track/air/checkmark.png';
 import creditBigIcon from '../../assets/images/reward-track/air/credit-big.png';
@@ -49,11 +47,10 @@ import { DraggableWindowPosition, LayoutAvatarImageView } from '../../common';
 import { NativeText } from '../../common/native-text/NativeText';
 import { nativeTextStyles } from '../../common/native-text/NativeTextStyles';
 import { useTextWindowWidths } from '../../common/native-text/useTextWindowWidths';
-import { useHasPermission, useNotification, useRewardTracks } from '../../hooks';
+import { useNotification, useRewardTracks } from '../../hooks';
 import { VoltCard } from '../../layout';
 import { useAirFieldWidth } from '../achievements/AchievementText';
 import { ProductIconView } from './ProductIconView';
-import { RewardTrackAdminView } from './RewardTrackAdminView';
 import { RewardTrackScrollList } from './RewardTrackScrollList';
 
 const FILTERS: RewardTrackTaskFilter[] = ['all', 'in_progress', 'completed'];
@@ -433,7 +430,6 @@ const TouchRewardTrackPrizeTile: FC<TouchPrizeTileProps> = ({ track, prize, onCl
 interface TouchRewardTrackBodyProps {
     track: RewardTrackData;
     isPhone: boolean;
-    isEditor: boolean;
     filter: RewardTrackTaskFilter;
     filteredTasks: RewardTrackTaskData[];
     selectedTask: RewardTrackTaskData;
@@ -442,7 +438,6 @@ interface TouchRewardTrackBodyProps {
     onSelectTask: (taskId: string) => void;
     onClaim: (prize: RewardTrackPrizeData) => void;
     onPremium: () => void;
-    onOpenAdmin: () => void;
     section: 'rewards' | 'tasks';
     onSectionChange: (next: 'rewards' | 'tasks') => void;
     detailOpen: boolean;
@@ -452,7 +447,6 @@ interface TouchRewardTrackBodyProps {
 const TouchRewardTrackBody: FC<TouchRewardTrackBodyProps> = ({
     track,
     isPhone,
-    isEditor,
     filter,
     filteredTasks,
     selectedTask,
@@ -461,7 +455,6 @@ const TouchRewardTrackBody: FC<TouchRewardTrackBodyProps> = ({
     onSelectTask,
     onClaim,
     onPremium,
-    onOpenAdmin,
     section,
     onSectionChange,
     detailOpen,
@@ -526,17 +519,6 @@ const TouchRewardTrackBody: FC<TouchRewardTrackBodyProps> = ({
                             </span>
                         </div>
                     </div>
-                    {isEditor && (
-                        <button
-                            type="button"
-                            className="volt-rt-touch-admin-btn"
-                            title={rewardText('reward_track.admin.open', 'Edit the reward tracks')}
-                            data-testid="reward-track-admin-toggle"
-                            onClick={onOpenAdmin}
-                        >
-                            <FaCog />
-                        </button>
-                    )}
                 </div>
                 <div className="volt-rt-touch-progress-row">
                     <div className="volt-rt-touch-main-bar" role="progressbar" aria-valuenow={track.points} aria-valuemin={0} aria-valuemax={maxPoints}>
@@ -838,8 +820,6 @@ export const RewardTrackWindow: FC<RewardTrackWindowProps> = ({ trackId, onClose
     const [pageKey, setPageKey] = useState('');
     const [touchSection, setTouchSection] = useState<'rewards' | 'tasks'>('rewards');
     const [touchDetailOpen, setTouchDetailOpen] = useState(false);
-    const isEditor = useHasPermission(Permission.RewardTrackManage);
-    const [editMode, setEditMode] = useState(false);
     const { tracks = [], reloadCount = 0, pendingPurchase = null, claimPrize = null, purchasePremium = null } = useRewardTracks();
     const { simpleAlert = null } = useNotification();
     const track = useMemo(() => tracks.find((existing) => existing.id === trackId) ?? null, [tracks, trackId]);
@@ -852,18 +832,7 @@ export const RewardTrackWindow: FC<RewardTrackWindowProps> = ({ trackId, onClose
         if (track) setPage(layout.pageForPoints(track.points));
     }
 
-    const open = useCallback(
-        (id: string) => {
-            setEditMode(false);
-            setFilter('all');
-            setSelectedTaskId(null);
-            onSelectTrack(id);
-        },
-        [onSelectTrack]
-    );
-
     useEffect(() => {
-        setEditMode(false);
         setFilter('all');
         setSelectedTaskId(null);
         setTouchDetailOpen(false);
@@ -980,25 +949,13 @@ export const RewardTrackWindow: FC<RewardTrackWindowProps> = ({ trackId, onClose
             >
                 <VoltCard.Header headerText={rewardText('reward_track.title', 'Reward Track')} onCloseClick={onClose} />
                 <VoltCard.Content className="volt-reward-track-content">
-                    {editMode && isEditor && (
-                        <div className="volt-reward-track-admin-host">
-                            <RewardTrackAdminView
-                                onClose={() => setEditMode(false)}
-                                onPreview={(id) => {
-                                    setEditMode(false);
-                                    open(id);
-                                }}
-                            />
-                        </div>
-                    )}
-                    {!editMode && !track && (
+                    {!track && (
                         <div className="volt-reward-track-loading">{rewardText('reward_track.loading', 'Loading the reward track...')}</div>
                     )}
-                    {!editMode && track && isTouch && (
+                    {track && isTouch && (
                         <TouchRewardTrackBody
                             track={track}
                             isPhone={isPhone}
-                            isEditor={isEditor}
                             filter={filter}
                             filteredTasks={filteredTasks}
                             selectedTask={selectedTask}
@@ -1007,14 +964,13 @@ export const RewardTrackWindow: FC<RewardTrackWindowProps> = ({ trackId, onClose
                             onSelectTask={setSelectedTaskId}
                             onClaim={onClaim}
                             onPremium={onPremium}
-                            onOpenAdmin={() => setEditMode(true)}
                             section={touchSection}
                             onSectionChange={setTouchSection}
                             detailOpen={touchDetailOpen}
                             onDetailOpenChange={setTouchDetailOpen}
                         />
                     )}
-                    {!editMode && track && !isTouch && (
+                    {track && !isTouch && (
                         <div className="volt-reward-track-stage">
                             {/* reward_track_item / button dynamic styles: hover is RGB x1.1 + 15 */}
                             <svg className="volt-reward-track-filters-svg" aria-hidden="true" focusable="false">
@@ -1163,17 +1119,6 @@ export const RewardTrackWindow: FC<RewardTrackWindowProps> = ({ trackId, onClose
                                     </div>
                                 </div>
                                 <div className="volt-reward-track-bulge" />
-                                {isEditor && (
-                                    <button
-                                        type="button"
-                                        className="volt-reward-track-admin-toggle"
-                                        title={rewardText('reward_track.admin.open', 'Edit the reward tracks')}
-                                        data-testid="reward-track-admin-toggle"
-                                        onClick={() => setEditMode(true)}
-                                    >
-                                        <FaCog />
-                                    </button>
-                                )}
                             </div>
                             <div className="volt-reward-track-body">
                                 <div className="volt-reward-track-tasks">

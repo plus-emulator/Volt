@@ -8,12 +8,11 @@ import { ClassicScrollAreaView } from '../../../../common/scroll-area/ClassicScr
 export const chooserItemKey = (item: RoomObjectItem) => `${item.category}:${item.id}`;
 
 /** AIR TableView: fixed 20px rows, a 23px heading, and category-aware row identity. */
-export const ChooserTableView = ({ items, columns, type, selectedKey, checkedKeys, onSelect, userTypeLabel }: {
+export const ChooserTableView = ({ items, columns, type, selectedKey, onSelect, userTypeLabel }: {
     items: RoomObjectItem[];
     columns: string[];
     type: 'users' | 'furni';
     selectedKey: string;
-    checkedKeys: string[] | null;
     onSelect: (item: RoomObjectItem) => void;
     userTypeLabel: (type: string) => string;
 }) => {
@@ -33,7 +32,7 @@ export const ChooserTableView = ({ items, columns, type, selectedKey, checkedKey
             {virtualizer.getVirtualItems().map(virtualRow => {
                 const item = items[virtualRow.index];
                 const key = chooserItemKey(item);
-                const selected = checkedKeys ? checkedKeys.includes(key) : selectedKey === key;
+                const selected = selectedKey === key;
                 // FurniChooserTableObject.as:36-39: Builders Club and temporary furni show "-" as the owner.
                 const owner = IsBuildersClubFurniId(item.id) || IsTemporaryFurniId(item.id) ? '-' : item.ownerName;
                 const values = type === 'users' ? [item.name, userTypeLabel(item.type)] : [item.name, owner, String(item.id)];
@@ -41,7 +40,7 @@ export const ChooserTableView = ({ items, columns, type, selectedKey, checkedKey
                     className={`air-chooser__row${selected ? ' is-selected' : ''}`} style={{ top: virtualRow.start, backgroundColor: virtualRow.index % 2 ? '#f9f9f9' : '#eaeaea' }}>
                     {values.map((value, index) => <div role="cell" key={index} title={value}>
                         {index === 0 ? <button type="button" onClick={() => onSelect(item)}>
-                            {checkedKeys && <span aria-hidden="true" className={`air-chooser__check${selected ? ' is-checked' : ''}`} />}{value}
+                            {value}
                         </button> : <button type="button" tabIndex={-1} onClick={() => onSelect(item)}>{value}</button>}
                     </div>)}
                 </div>;

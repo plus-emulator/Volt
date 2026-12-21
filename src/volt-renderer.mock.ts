@@ -281,10 +281,6 @@ export class RecyclerFinishedMessageEvent extends MessageEvent {
     public static readonly FINISHED_OK = 1;
 }
 
-export const MessengerMessageType = {
-    Habbicon: 4
-} satisfies Pick<typeof import('@volt/renderer').MessengerMessageType, 'Habbicon'>;
-
 // An empty asset catalogue for jsdom: construction must not fetch images or
 // create Pixi textures. Check the browser boundary against the real SDK types.
 const emptyHabbiconAssets = {
@@ -313,7 +309,6 @@ export class FlatCreatedEvent extends MessageEvent {}
 export class NavigatorHomeRoomEvent extends MessageEvent {}
 export class NavigatorMetadataEvent extends MessageEvent {}
 export class IsFirstLoginOfDayEvent extends MessageEvent {}
-export class NavigatorOpenRoomCreatorEvent extends MessageEvent {}
 export class NavigatorSearchesEvent extends MessageEvent {}
 export class NavigatorSearchEvent extends MessageEvent {}
 export class RoomEnterErrorEvent extends MessageEvent {}
@@ -336,7 +331,6 @@ export class UserPermissionsEvent extends MessageEvent {}
 export class AchievementNotificationMessageEvent extends MessageEvent {}
 export class ActivityPointNotificationMessageEvent extends MessageEvent {}
 export class BadgeReceivedEvent extends MessageEvent {}
-export class ChestNotificationEvent extends MessageEvent {}
 export class ClaimProductResultMessageEvent extends MessageEvent {}
 export class ClubGiftNotificationEvent extends MessageEvent {}
 export class ClubGiftSelectedEvent extends MessageEvent {}
@@ -355,7 +349,6 @@ export class PetLevelNotificationEvent extends MessageEvent {}
 export class PetReceivedMessageEvent extends MessageEvent {}
 export class RespectReceivedEvent extends MessageEvent {}
 export class RoomEnterEvent extends MessageEvent {}
-export class SimpleAlertMessageEvent extends MessageEvent {}
 export class UserBannedMessageEvent extends MessageEvent {}
 export class WiredRewardResultMessageEvent extends MessageEvent {
     static readonly PRODUCT_DONATED_CODE = 7;
@@ -873,58 +866,6 @@ export class DailyTaskData extends StubClass {
     public static STATUS_CLAIMED = 2;
 }
 export class DailyTaskRewardData extends StubClass {}
-
-// Reward track staff editor (hooks/quests/useRewardTrackAdmin). The composers keep their
-// payload so a test can read what would go on the wire.
-class RewardTrackEditorComposer {
-    private readonly _data: unknown[];
-
-    constructor(...args: unknown[]) {
-        this._data = args;
-    }
-
-    public getMessageArray(): unknown[] {
-        return this._data;
-    }
-
-    public dispose(): void {}
-}
-export class RewardTrackAdminDataMessageEvent extends MessageEvent {}
-export class RewardTrackAdminResultMessageEvent extends MessageEvent {}
-export class RewardTrackFurniSearchResultMessageEvent extends MessageEvent {}
-export class RewardTrackTextsMessageEvent extends MessageEvent {}
-export class GetRewardTrackAdminDataMessageComposer extends RewardTrackEditorComposer {}
-export class SaveRewardTrackMessageComposer extends RewardTrackEditorComposer {}
-export class SaveRewardTrackTaskMessageComposer extends RewardTrackEditorComposer {
-    constructor(
-        trackId: string,
-        id: string,
-        actionType: string,
-        parameter: string,
-        premium: boolean,
-        sortOrder: number,
-        levels: { requiredCount: number; pointsReward: number; premium: boolean }[]
-    ) {
-        super(
-            trackId,
-            id,
-            actionType,
-            parameter,
-            premium,
-            sortOrder,
-            levels.length,
-            ...levels.flatMap((level) => [level.requiredCount, level.pointsReward, level.premium])
-        );
-    }
-}
-export class SaveRewardTrackPrizeMessageComposer extends RewardTrackEditorComposer {}
-export class DeleteRewardTrackEntityMessageComposer extends RewardTrackEditorComposer {}
-export class SearchRewardTrackFurniMessageComposer extends RewardTrackEditorComposer {}
-export class SaveRewardTrackTextsMessageComposer extends RewardTrackEditorComposer {
-    constructor(trackId: string, texts: { key: string; value: string }[]) {
-        super(trackId, texts.length, ...texts.flatMap((text) => [text.key, text.value]));
-    }
-}
 
 // ---------------------------------------------------------------------------
 // Wired creator tools — paged windows (room logs, variable owners)

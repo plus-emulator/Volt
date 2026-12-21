@@ -36,7 +36,6 @@ export const UserChooserWidgetView: FC<{}> = (props) => {
                 chooserSelectionVisualizer.clearAll();
                 onClose();
             }}
-            pickallFurni={false}
             type="users"
         />
     );
