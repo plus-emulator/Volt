@@ -2099,6 +2099,14 @@
     padding-bottom: 0;
 }
 
+/* CheckboxOptionPreset with a preset on the same row (extra1), centred on the taller of the two. */
+.volt-wired__option-inline {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    padding-bottom: 4px;
+}
+
 /* CheckboxOptionPreset with a preset under it: 3px (optionExtraUnderSpacing) to the preset, 4px below the preset. */
 .volt-wired__option-block > .volt-wired__option--checkbox {
     min-height: 24px;

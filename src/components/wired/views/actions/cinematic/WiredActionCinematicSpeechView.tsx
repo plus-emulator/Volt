@@ -45,9 +45,12 @@ const CheckedNumber: FC<{
     onChecked: (checked: boolean) => void;
     onValue: (value: number) => void;
 }> = ({ label, checked, value, min, max, onChecked, onValue }) => (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-        <WiredCheckboxOption label={label} checked={checked} onChange={onChecked} />
-        <WiredNumberInput ariaLabel={label} width={65} value={value} min={min} max={max} disabled={!checked} onChange={onValue} />
+    // CheckboxOptionParam.extra1: the label keeps one line, and the field after it is greyed until the box is ticked.
+    <div className="volt-wired__option-inline">
+        <WiredCheckboxOption label={label} checked={checked} last={true} wrap={false} onChange={onChecked} />
+        <fieldset disabled={!checked} inert={!checked} style={{ minWidth: 0, border: 0, padding: 0, margin: 0, opacity: checked ? undefined : 0.5 }}>
+            <WiredNumberInput ariaLabel={label} width={65} value={value} min={min} max={max} onChange={onValue} />
+        </fieldset>
     </div>
 );
 
@@ -196,7 +199,7 @@ export const WiredActionCinematicSpeechView: FC<{}> = () => {
                 />
             </WiredSection>
             <WiredSection title={l('cinematic.speech.visual_settings')}>
-                <WiredCheckboxOption label={l('cinematic.speech.reveal')} checked={reveal} last={true} onChange={setReveal} />
+                <WiredCheckboxOption label={l('cinematic.speech.reveal')} checked={reveal} onChange={setReveal} />
                 <WiredText text={l('cinematic.speech.speaker_side')} />
                 <WiredDropdown
                     value={side}
