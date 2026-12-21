@@ -9,8 +9,8 @@ import {
     RoomObjectVariable
 } from '@volt/renderer';
 import { FC, useCallback, useEffect, useRef, useState } from 'react';
-import { GetRoomObjectBounds, GetRoomObjectScreenLocation, GetRoomSession, LocalizeText, SendMessageComposer } from '../../../../api';
-import { LayoutAvatarImageView, LayoutPetImageView, LayoutRoomObjectImageView } from '../../../../common';
+import { GetRoomObjectBounds, GetRoomObjectScreenLocation, GetRoomSession, LocalizeText, ProductTypeEnum, SendMessageComposer } from '../../../../api';
+import { LayoutAvatarImageView, LayoutFurniIconImageView, LayoutPetImageView } from '../../../../common';
 import { useVoltEvent } from '../../../../hooks';
 
 const TRANSITION_MS = 160;
@@ -22,6 +22,17 @@ const PAPER = '#fff8e8';
 const SHADOW = 'rgba(0, 0, 0, 0.22)';
 const PORTRAIT_SIZE = 56;
 const NEXT_HEIGHT = 28;
+const TABLE_TAB = '<tab>';
+const MARKUP_COLOURS = new Map([
+    ['red', '#8b1919'],
+    ['orange', '#9c3b00'],
+    ['yellow', '#6f5b00'],
+    ['green', '#008000'],
+    ['cyan', '#007f7f'],
+    ['blue', '#004c99'],
+    ['purple', '#4c004c'],
+    ['pink', '#9c145b']
+]);
 
 interface SpeechOperation {
     category: number;
@@ -38,6 +49,8 @@ interface Speaker {
     name: string;
     kind: 'avatar' | 'pet' | 'furni';
     figure: string;
+    typeId?: number;
+    extras?: string;
 }
 
 interface Rect {
@@ -55,6 +68,10 @@ interface SpeechCard {
     operation: SpeechOperation;
     pending: SpeechOperation;
     speaker: Speaker;
+    html: string;
+    plain: string;
+    textNodes: { node: Text; text: string }[];
+    nameWidth: number;
     closing: boolean;
     complete: boolean;
     completed: boolean;
@@ -108,8 +125,105 @@ const resolveSpeaker = (roomId: number, category: number, objectId: number): Spe
     const typeId = object.model.getValue<number>(RoomObjectVariable.FURNITURE_TYPE_ID);
     const data = category === RoomObjectCategory.FLOOR ? GetSessionDataManager().getFloorItemData(typeId) : GetSessionDataManager().getWallItemData(typeId);
 
-    return { name: data?.name || object.type, kind: 'furni', figure: '' };
+    return {
+        name: data ? data.name : object.type,
+        kind: 'furni',
+        figure: '',
+        typeId,
+        extras: object.model.getValue<string>(RoomObjectVariable.FURNITURE_EXTRAS)
+    };
 };
+
+const isMarkupToken = (token: string) => token[0] === '[' && token.endsWith(']') && (token[1] === '/' || (token.length > 2 && token.length <= 10));
+
+/** The text as the card's HTML: escaped first, then the [b]/[i]/[u]/[colour] pairs, the [a] table tabs and an @colour@ prefix, all in the dark-on-light chat colours. */
+const speechHtml = (text: string) => {
+    const tokens =
+        text
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .match(/\[[^[\]]*\]?|[^[]+/g) ?? [];
+    const table = tokens.some((token) => isMarkupToken(token) && token.slice(1, -1).toLowerCase() === 'a');
+    const open: { tag: string; index: number }[] = [];
+
+    tokens.forEach((token, index) => {
+        if (!isMarkupToken(token)) return;
+
+        const tag = token.slice(1, -1).toLowerCase();
+
+        if (table && tag === 'a') {
+            if (index > 0) tokens[index - 1] = tokens[index - 1].replace(/[ \t]+$/, '');
+            if (index + 1 < tokens.length) tokens[index + 1] = tokens[index + 1].replace(/^[ \t]+/, '');
+
+            tokens[index] = TABLE_TAB;
+        } else if (tag[0] === '/') {
+            const name = tag.slice(1);
+
+            if (open[open.length - 1]?.tag !== name) return;
+
+            const opener = open.pop();
+            const style = name === 'b' || name === 'i' || name === 'u';
+
+            tokens[opener.index] = style ? `<${name}>` : `<span style="color:${MARKUP_COLOURS.get(name)}">`;
+            tokens[index] = style ? `</${name}>` : '</span>';
+        } else if (tag === 'b' || tag === 'i' || tag === 'u' || MARKUP_COLOURS.has(tag)) {
+            open.push({ tag, index });
+        }
+    });
+
+    let html = tokens.join('');
+    const prefix = /^@([a-z]+)@ ?/.exec(html);
+
+    if (prefix && MARKUP_COLOURS.has(prefix[1])) html = `<span style="color:${MARKUP_COLOURS.get(prefix[1])}">${html.slice(prefix[0].length)}</span>`;
+
+    if (!table) return html;
+
+    // A row whose last cell is empty loses its last tab.
+    return html
+        .replace(/\t/g, '    ')
+        .replace(/\r\n?/g, '\n')
+        .split('\n')
+        .map((line) => {
+            const cells = line.split(TABLE_TAB);
+            const terminal = cells.length > 1 && !/[^ \t]/.test(cells[cells.length - 1].replace(/<[^>]*>/g, ''));
+
+            return cells
+                .map((cell, column) =>
+                    column
+                        ? `<span class="volt-cinematic-speech__tab" data-column="${column - 1}">${terminal && column === cells.length - 1 ? '' : '\t'}</span>${cell}`
+                        : cell
+                )
+                .join('');
+        })
+        .join('\n');
+};
+
+/** Each table column is as wide as its widest cell plus a gap, so every tab ends on the same stop in all rows. */
+const layoutTableTabs = (text: HTMLDivElement, fontSize: number) => {
+    const tabs = [...text.querySelectorAll<HTMLElement>('[data-column]')];
+
+    if (!tabs.length) return;
+
+    for (const tab of tabs) tab.style.width = '0';
+
+    const cells = tabs.map((tab, index) => tab.offsetLeft - (tab.dataset.column === '0' ? 2 : tabs[index - 1].offsetLeft));
+    const columns: number[] = [];
+    const gap = Math.max(1, Math.round((8 * fontSize) / 20));
+
+    tabs.forEach((tab, index) => {
+        const column = Number(tab.dataset.column);
+
+        columns[column] = Math.max(columns[column] ?? 0, cells[index]);
+    });
+
+    tabs.forEach((tab, index) => {
+        if (tab.textContent) tab.style.width = `${Math.ceil(columns[Number(tab.dataset.column)]) + gap - cells[index]}px`;
+    });
+};
+
+/** A Flash text line: Ubuntu's ascent and descent, each cut to whole twips, plus the 3 px leading. */
+const lineHeight = (fontSize: number) => (Math.floor((19087 * fontSize) / 1024) + Math.floor((3891 * fontSize) / 1024)) / 20 + 3;
 
 const steppedRect = (context: CanvasRenderingContext2D, x: number, y: number, width: number, height: number) => {
     context.beginPath();
@@ -210,13 +324,17 @@ const measure = (card: SpeechCard, safe: Rect) => {
     let fontSize = 20;
 
     const layout = () => {
+        const height = lineHeight(fontSize);
+
         text.style.left = `${onRight ? 22 : 88}px`;
         text.style.width = `${Math.max(40, width - 110)}px`;
         text.style.fontSize = `${fontSize}px`;
+        text.style.lineHeight = `${height}px`;
         text.style.height = 'auto';
-        text.textContent = card.operation.text;
+        text.innerHTML = card.html;
+        layoutTableTabs(text, fontSize);
 
-        return text.scrollHeight;
+        return Math.round((text.offsetHeight - 0.5) / height) * height;
     };
 
     let textHeight = layout();
@@ -235,6 +353,13 @@ const measure = (card: SpeechCard, safe: Rect) => {
     const body = Math.max(100, 38 + textBoxHeight + 18) + nextHeight;
 
     text.style.height = `${textBoxHeight}px`;
+    card.textNodes = [];
+
+    const walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
+
+    while (walker.nextNode()) card.textNodes.push({ node: walker.currentNode as Text, text: (walker.currentNode as Text).data });
+
+    card.plain = card.textNodes.map((value) => value.text).join('');
     card.width = width;
     card.body = body;
     card.height = body + 14;
@@ -243,12 +368,19 @@ const measure = (card: SpeechCard, safe: Rect) => {
     card.revealed = -1;
     card.frameKey = null;
 
+    if (card.name) {
+        card.name.style.width = '';
+        card.nameWidth = card.name.offsetWidth - 4;
+    }
+
     if (card.next) {
-        const nextWidth = Math.max(60, card.next.scrollWidth + 12);
+        card.next.style.width = '';
+
+        const nextWidth = Math.max(60, card.next.offsetWidth - 4 + 12);
 
         card.next.style.width = `${nextWidth}px`;
         card.next.style.left = `${width - nextWidth - 22}px`;
-        card.next.style.top = `${body - 36}px`;
+        card.next.style.top = `${body - 36 + 2}px`;
     }
 
     if (card.portrait) {
@@ -261,11 +393,13 @@ const draw = (card: SpeechCard, rect: Rect, anchor: { x: number; y: number }) =>
     const { width, height, body } = card;
     const tailX = Math.round(Math.max(24, Math.min(width - 24, anchor.x - Math.round(rect.x))));
     const tailUp = anchor.y < rect.y + height / 2;
-    const nameWidth = card.name ? card.name.offsetWidth : 0;
-    const tabWidth = Math.min(nameWidth + 22, width - 26);
+    const tabWidth = Math.min(card.nameWidth + 22, width - 26);
     const tabX = card.operation.speakerOnRight ? width - tabWidth - 12 : 12;
 
-    if (card.name) card.name.style.left = `${tabX + 10}px`;
+    if (card.name) {
+        card.name.style.width = `${Math.min(tabWidth, width - 44)}px`;
+        card.name.style.left = `${tabX + 10}px`;
+    }
 
     const key = `${width}:${height}:${tailX}:${tailUp}:${tabWidth}`;
 
@@ -327,10 +461,11 @@ interface SpeechCardData {
     name: string;
     kind: Speaker['kind'];
     figure: string;
+    typeId: number;
+    extras: string;
     onRight: boolean;
     hasNext: boolean;
     category: number;
-    objectId: number;
 }
 
 const toCardData = (card: SpeechCard): SpeechCardData => ({
@@ -339,10 +474,11 @@ const toCardData = (card: SpeechCard): SpeechCardData => ({
     name: card.speaker?.name ?? '',
     kind: card.speaker?.kind,
     figure: card.speaker?.figure ?? '',
+    typeId: card.speaker?.typeId ?? -1,
+    extras: card.speaker?.extras ?? '',
     onRight: card.operation.speakerOnRight,
     hasNext: card.operation.nextDelayMs >= 0,
-    category: card.category,
-    objectId: card.objectId
+    category: card.category
 });
 
 const completeCard = (roomId: number, card: SpeechCard, reason: number) => {
@@ -368,6 +504,9 @@ const beginCard = (roomId: number, card: SpeechCard, operation: SpeechOperation)
     card.completed = false;
     card.nextReady = false;
     card.measuredFor = null;
+    card.html = speechHtml(operation.text);
+    card.plain = '';
+    card.textNodes = [];
     card.speaker = resolveSpeaker(roomId, card.category, card.objectId);
 
     if (!card.speaker) {
@@ -400,7 +539,7 @@ const updateCard = (roomId: number, card: SpeechCard, deltaTime: number, safe: R
     measure(card, safe);
 
     const operation = card.operation;
-    const length = operation.text.length;
+    const length = card.plain.length;
     const revealTime = operation.reveal ? length * REVEAL_MS : 0;
 
     if (!card.closing && operation.timeoutMs > 0 && card.time >= TRANSITION_MS + revealTime + operation.timeoutMs) {
@@ -410,16 +549,22 @@ const updateCard = (roomId: number, card: SpeechCard, deltaTime: number, safe: R
 
     card.nextReady = !card.closing && operation.nextDelayMs >= 0 && card.time >= TRANSITION_MS + revealTime + operation.nextDelayMs;
 
-    if (card.next) card.next.style.display = card.nextReady ? 'block' : 'none';
+    if (card.next) card.next.style.visibility = card.nextReady ? 'inherit' : 'hidden';
 
     let characters = operation.reveal ? Math.min(length, Math.floor(Math.max(0, card.time - TRANSITION_MS) / REVEAL_MS)) : length;
-    const lastCode = operation.text.charCodeAt(characters - 1);
+    const lastCode = card.plain.charCodeAt(characters - 1);
 
     if (characters > 0 && characters < length && lastCode >= 0xd800 && lastCode <= 0xdbff) characters--;
 
-    if (characters !== card.revealed && card.text) {
+    if (characters !== card.revealed) {
+        let left = characters;
+
         card.revealed = characters;
-        card.text.textContent = operation.text.slice(0, characters);
+
+        for (const { node, text } of card.textNodes) {
+            node.data = text.slice(0, Math.max(0, left));
+            left -= text.length;
+        }
     }
 
     const location = GetRoomObjectScreenLocation(roomId, card.objectId, card.category);
@@ -454,10 +599,9 @@ const updateCard = (roomId: number, card: SpeechCard, deltaTime: number, safe: R
 
 const SpeechCardView: FC<{
     data: SpeechCardData;
-    roomId: number;
     attach: (key: string, part: SpeechPart, element: HTMLElement) => void;
     onNext: (key: string) => void;
-}> = ({ data, roomId, attach, onNext }) => {
+}> = ({ data, attach, onNext }) => {
     const direction = data.onRight ? 4 : 2;
 
     return (
@@ -473,12 +617,18 @@ const SpeechCardView: FC<{
             </span>
             <div ref={(element) => attach(data.key, 'portrait', element)} className="volt-cinematic-speech__portrait">
                 {data.kind === 'avatar' && <LayoutAvatarImageView headOnly nativeCroppedHead direction={direction} figure={data.figure} />}
-                {data.kind === 'pet' && <LayoutPetImageView figure={data.figure} direction={direction} />}
-                {data.kind === 'furni' && <LayoutRoomObjectImageView roomId={roomId} objectId={data.objectId} category={data.category} />}
+                {data.kind === 'pet' && <LayoutPetImageView headOnly figure={data.figure} direction={2} scale={0.5} />}
+                {data.kind === 'furni' && (
+                    <LayoutFurniIconImageView
+                        productType={data.category === RoomObjectCategory.FLOOR ? ProductTypeEnum.FLOOR : ProductTypeEnum.WALL}
+                        productClassId={data.typeId}
+                        extraData={data.extras}
+                    />
+                )}
             </div>
             <div ref={(element) => attach(data.key, 'text', element)} className="volt-cinematic-speech__text" />
             {data.hasNext && (
-                <div ref={(element) => attach(data.key, 'next', element)} className="volt-cinematic-speech__next" style={{ display: 'none' }}>
+                <div ref={(element) => attach(data.key, 'next', element)} className="volt-cinematic-speech__next" style={{ visibility: 'hidden' }}>
                     {LocalizeText('cinematic.speech.next')}
                 </div>
             )}
@@ -500,7 +650,11 @@ export const CinematicSpeechView: FC<{ roomId: number; barHeight: number }> = ({
     const attach = useCallback((key: string, part: SpeechPart, element: HTMLElement) => {
         const card = cardsRef.current.find((value) => value.key === key);
 
-        if (card) (card as unknown as Record<SpeechPart, HTMLElement>)[part] = element;
+        if (!card) return;
+
+        (card as unknown as Record<SpeechPart, HTMLElement>)[part] = element;
+
+        if (part === 'element') card.measuredFor = null;
     }, []);
 
     const onNext = useCallback(
@@ -620,7 +774,7 @@ export const CinematicSpeechView: FC<{ roomId: number; barHeight: number }> = ({
     return (
         <div className="volt-cinematic-speeches">
             {cards.map((data) => (
-                <SpeechCardView key={data.renderKey} data={data} roomId={roomId} attach={attach} onNext={onNext} />
+                <SpeechCardView key={data.renderKey} data={data} attach={attach} onNext={onNext} />
             ))}
         </div>
     );
