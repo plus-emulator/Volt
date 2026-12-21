@@ -222,8 +222,13 @@ const layoutTableTabs = (text: HTMLDivElement, fontSize: number) => {
     });
 };
 
-/** A Flash text line: Ubuntu's ascent and descent, each cut to whole twips, plus the 3 px leading. */
-const lineHeight = (fontSize: number) => (Math.floor((19087 * fontSize) / 1024) + Math.floor((3891 * fontSize) / 1024)) / 20 + 3;
+const LEADING = 3;
+
+/** A Flash text line: Ubuntu's ascent and descent, each cut to whole twips, plus the leading. */
+const lineHeight = (fontSize: number) => (Math.floor((19087 * fontSize) / 1024) + Math.floor((3891 * fontSize) / 1024)) / 20 + LEADING;
+
+/** Flash's default tab stops when tabStops is empty: every 2.7 font sizes, cut to whole twips. */
+const tabSize = (fontSize: number) => Math.floor(fontSize * 54) / 20;
 
 const steppedRect = (context: CanvasRenderingContext2D, x: number, y: number, width: number, height: number) => {
     context.beginPath();
@@ -330,11 +335,13 @@ const measure = (card: SpeechCard, safe: Rect) => {
         text.style.width = `${Math.max(40, width - 110)}px`;
         text.style.fontSize = `${fontSize}px`;
         text.style.lineHeight = `${height}px`;
+        text.style.tabSize = `${tabSize(fontSize)}px`;
         text.style.height = 'auto';
         text.innerHTML = card.html;
         layoutTableTabs(text, fontSize);
 
-        return Math.round((text.offsetHeight - 0.5) / height) * height;
+        // Flash's textHeight leaves out the leading under the last line.
+        return Math.max(0, Math.round((text.offsetHeight - 0.5) / height) * height - LEADING);
     };
 
     let textHeight = layout();
