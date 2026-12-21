@@ -11,7 +11,6 @@ import {
     Vector3d
 } from '@volt/renderer';
 import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { FaTrashAlt } from 'react-icons/fa';
 import {
     attemptItemPlacement,
     DispatchUiEvent,
@@ -25,7 +24,7 @@ import {
     useVoltLayout
 } from '../../../../api';
 import { LayoutLimitedEditionCompactPlateView, LayoutRarityLevelView, LayoutRoomPreviewerView } from '../../../../common';
-import { CatalogPostMarketplaceOfferEvent, DeleteItemConfirmEvent } from '../../../../events';
+import { CatalogPostMarketplaceOfferEvent } from '../../../../events';
 import { useInventoryFurni, useInventoryTrade, useInventoryUnseenTracker, useNotification } from '../../../../hooks';
 import { VoltButton } from '../../../../layout';
 import { usePluginMenu } from '../../../../plugins/PluginSlots';
@@ -45,12 +44,6 @@ const attemptPlaceMarketplaceOffer = (groupItem: GroupItem) => {
             groupItem.items.filter((groupedItem) => groupedItem.sellable && !groupedItem.locked).map((groupedItem) => groupedItem.id)
         )
     );
-};
-
-const attemptDeleteItem = (groupItem: GroupItem) => {
-    const item = groupItem.getLastItem();
-    if (!item) return;
-    DispatchUiEvent(new DeleteItemConfirmEvent(item, groupItem.getTotalCount()));
 };
 
 const TOUCH_MENU_WIDTH = 176;
