@@ -281,10 +281,6 @@ export class RecyclerFinishedMessageEvent extends MessageEvent {
     public static readonly FINISHED_OK = 1;
 }
 
-export const MessengerMessageType = {
-    Habbicon: 4
-} satisfies Pick<typeof import('@volt/renderer').MessengerMessageType, 'Habbicon'>;
-
 // An empty asset catalogue for jsdom: construction must not fetch images or
 // create Pixi textures. Check the browser boundary against the real SDK types.
 const emptyHabbiconAssets = {

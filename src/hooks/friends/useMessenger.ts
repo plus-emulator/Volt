@@ -1,48 +1,40 @@
 import {
     AuthenticatedEvent,
-    ConsoleReadReceiptEvent,
+    ConsoleMessageHistoryEvent,
     ConsoleTypingComposer,
     FriendIsTypingEvent,
     FriendListUpdateEvent,
+    GetMessengerHistoryComposer,
     GetSessionDataManager,
     InstantMessageErrorEvent,
-    MarkConsoleReadComposer,
-    MessengerMessageAckEvent,
-    MessengerMessageEvent,
-    MessengerMessageFailedEvent,
-    MessengerMessageType,
     NewConsoleMessageEvent,
     NewConsoleMessageParser,
     RoomInviteErrorEvent,
     RoomInviteEvent,
-    SendMessageComposer as SendMessageComposerPacket,
-    SendMessengerMessageComposer
+    SendHabbiconComposer,
+    SendMessageComposer as SendMessageComposerPacket
 } from '@volt/renderer';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import {
     CloneObject,
     LocalizeText,
-    localizeWithFallback,
+    MessengerIconState,
     MessengerThread,
     MessengerThreadChat,
     NotificationAlertType,
     PlaySound,
     SendMessageComposer,
-    SoundNames,
-    selectMessages,
-    selectMessengerIconState
+    SoundNames
 } from '../../api';
 import { useMessageEvent } from '../events';
 import { useNotification } from '../notification';
-import { useMessengerHistory, useMessengerRealtime } from './messenger';
 import { useFriends } from './useFriends';
 
+// The same history cursor is not asked for again within this time.
+const HISTORY_REQUEST_COOLDOWN_MS = 4000;
+
 const useMessengerState = () => {
-    // Still load-bearing after FriendsPersistentMessengerView was removed: the realtime
-    // store drives the messenger icon state and history prefetch for the SWF window.
-    const persistentState = useMessengerRealtime();
-    const persistentHistory = useMessengerHistory();
     const [messageThreads, setMessageThreads] = useState<MessengerThread[]>([]);
     const [activeThreadId, updateActiveThreadId] = useState<number>(-1);
     const [hiddenThreadIds, setHiddenThreadIds] = useState<number[]>([]);
@@ -51,9 +43,9 @@ const useMessengerState = () => {
 
     const [typingUserIds, setTypingUserIds] = useState<number[]>([]);
     const typingTimersRef = useRef<Map<number, ReturnType<typeof setTimeout>>>(new Map());
-    const habbiconConfirmationId = useRef(0);
-    const pendingHabbicons = useRef(new Map<number, { thread: MessengerThread; id: number; timer: ReturnType<typeof setTimeout> }>());
-    const historyMessageIdsRef = useRef<Map<number, Set<number>>>(new Map());
+    const confirmationIdRef = useRef(0);
+    const historyRequestsRef = useRef(new Map<number, { cursor: string; at: number }>());
+    const historyCompleteRef = useRef(new Set<number>());
     const hiddenThreadIdsRef = useRef(hiddenThreadIds);
 
     const messageThreadsRef = useRef(messageThreads);
@@ -74,6 +66,18 @@ const useMessengerState = () => {
         setHiddenThreadIds(ids);
     };
 
+    const requestHistory = useCallback((threadId: number) => {
+        const thread = messageThreadsRef.current.find((existing) => existing.threadId === threadId);
+        const participantId = thread?.participant?.id ?? 0;
+        if (participantId <= 0 || historyCompleteRef.current.has(participantId)) return;
+        const cursor = thread.oldestMessageId;
+        const previous = historyRequestsRef.current.get(participantId);
+        const now = Date.now();
+        if (previous && previous.cursor === cursor && now - previous.at < HISTORY_REQUEST_COOLDOWN_MS) return;
+        historyRequestsRef.current.set(participantId, { cursor, at: now });
+        SendMessageComposer(new GetMessengerHistoryComposer(participantId, cursor));
+    }, []);
+
     const setActiveThreadId = useCallback((threadId: number, rebuildVisualization = true) => {
         if (threadId > 0 && (rebuildVisualization || visualizationThreadIdRef.current !== threadId)) {
             visualizationThreadIdRef.current = threadId;
@@ -87,8 +91,8 @@ const useMessengerState = () => {
         const thread = CloneObject(current);
         thread.setRead();
         publishThreads(messageThreadsRef.current.map((existing) => existing.threadId === threadId ? thread : existing));
-        if (thread.participant.id > 0) SendMessageComposer(new MarkConsoleReadComposer(thread.participant.id));
-    }, [publishThreads]);
+        requestHistory(threadId);
+    }, [publishThreads, requestHistory]);
 
     const visibleThreads = useMemo(() => messageThreads.filter((thread) => hiddenThreadIds.indexOf(thread.threadId) === -1), [messageThreads, hiddenThreadIds]);
     const activeThread = useMemo(
@@ -130,6 +134,36 @@ const useMessengerState = () => {
         }
     };
 
+    const appendChat = (
+        thread: MessengerThread,
+        senderId: number,
+        messageText: string,
+        secondsSinceSent = 0,
+        extraData: string = null,
+        messageType = MessengerThreadChat.CHAT,
+        messageId = '',
+        confirmationId = 0
+    ) => {
+        if (!thread || !messageText?.length) return;
+        const ownMessage = senderId === GetSessionDataManager().userId;
+        const current = messageThreadsRef.current.find((existing) => existing.threadId === thread.threadId);
+        if (!current) return;
+        const next = CloneObject(current);
+        const previousMessages = ownMessage ? next.groups.flatMap((group) => group.chats) : [];
+        const firstOwnMessage = ownMessage && (previousMessages.length === 0 || (previousMessages.length === 1 && previousMessages[0].type === MessengerThreadChat.SECURITY_NOTIFICATION));
+        const isNotification = messageType === MessengerThreadChat.ROOM_INVITE || messageType === MessengerThreadChat.STATUS_NOTIFICATION || messageType === MessengerThreadChat.SECURITY_NOTIFICATION;
+        const displayText = ownMessage && messageType === MessengerThreadChat.CHAT && messageText.startsWith('${') ? ` ${messageText}` : messageText;
+        // MessengerThread owns mutable groups: append once in the action, never in a React updater.
+        const chat = next.addMessage(isNotification ? null : senderId, displayText, secondsSinceSent, extraData, messageType, messageId, confirmationId);
+        if (!chat && messageId) return;
+        if (chat && ownMessage && visualizationThreadIdRef.current === next.threadId && !next.participant.online && (next.participant.persistedMessageUser || next.participant.pocketHabboUser)) offlinePlaceholderMessagesRef.current.add(chat);
+        if (activeThreadIdRef.current === next.threadId) next.setRead();
+        publishThreads(messageThreadsRef.current.map((existing) => existing.threadId === next.threadId ? next : existing));
+        if (firstOwnMessage) PlaySound(SoundNames.MESSENGER_NEW_THREAD);
+        if (!ownMessage && activeThreadIdRef.current < 0 && (messageType === MessengerThreadChat.CHAT || messageType === MessengerThreadChat.HABBICON || messageType === MessengerThreadChat.ROOM_INVITE)) PlaySound(SoundNames.MESSENGER_MESSAGE_RECEIVED);
+    };
+
+    // Own messages show at once and are confirmed when the server sends them back with their id.
     const sendMessage = (
         thread: MessengerThread,
         senderId: number,
@@ -139,88 +173,25 @@ const useMessengerState = () => {
         messageType = MessengerThreadChat.CHAT
     ) => {
         if (!thread || !messageText?.length) return;
-        const ownMessage = senderId === GetSessionDataManager().userId;
-        if (ownMessage && messageType === MessengerThreadChat.CHAT && messageText.length > 120) return;
-        const current = messageThreadsRef.current.find((existing) => existing.threadId === thread.threadId);
-        if (!current) return;
-        const next = CloneObject(current);
-        const previousMessages = ownMessage ? next.groups.flatMap((group) => group.chats) : [];
-        const firstOwnMessage = ownMessage && (previousMessages.length === 0 || (previousMessages.length === 1 && previousMessages[0].type === MessengerThreadChat.SECURITY_NOTIFICATION));
-        const isNotification = messageType === MessengerThreadChat.ROOM_INVITE || messageType === MessengerThreadChat.STATUS_NOTIFICATION || messageType === MessengerThreadChat.SECURITY_NOTIFICATION;
-        // MessengerThread owns mutable groups: append once in the action, never in a React updater.
-        if (ownMessage && messageType === MessengerThreadChat.CHAT) SendMessageComposer(new SendMessageComposerPacket(next.participant.id, messageText));
-        const displayText = ownMessage && messageType === MessengerThreadChat.CHAT && messageText.startsWith('${') ? ` ${messageText}` : messageText;
-        const chat = next.addMessage(isNotification ? null : senderId, displayText, secondsSinceSent, extraData, messageType);
-        if (chat && ownMessage && visualizationThreadIdRef.current === next.threadId && !next.participant.online && (next.participant.persistedMessageUser || next.participant.pocketHabboUser)) offlinePlaceholderMessagesRef.current.add(chat);
-        if (activeThreadIdRef.current === next.threadId) next.setRead();
-        publishThreads(messageThreadsRef.current.map((existing) => existing.threadId === next.threadId ? next : existing));
-        if (firstOwnMessage) PlaySound(SoundNames.MESSENGER_NEW_THREAD);
-        if (!ownMessage && activeThreadIdRef.current < 0 && (messageType === MessengerThreadChat.CHAT || messageType === MessengerMessageType.Habbicon || messageType === MessengerThreadChat.ROOM_INVITE)) PlaySound(SoundNames.MESSENGER_MESSAGE_RECEIVED);
+        const ownChat = senderId === GetSessionDataManager().userId && messageType === MessengerThreadChat.CHAT;
+        if (!ownChat) return appendChat(thread, senderId, messageText, secondsSinceSent, extraData, messageType);
+        if (messageText.length > 120) return;
+        const confirmationId = ++confirmationIdRef.current;
+        SendMessageComposer(new SendMessageComposerPacket(thread.participant.id, messageText, confirmationId));
+        appendChat(thread, senderId, messageText, 0, null, MessengerThreadChat.CHAT, '', confirmationId);
     };
 
     const sendHabbiconMessage = (thread: MessengerThread, id: number) => {
         if (!thread || id <= 0) return;
-
-        const confirmationId = ++habbiconConfirmationId.current;
-        const timer = setTimeout(() => {
-            if (!pendingHabbicons.current.delete(confirmationId)) return;
-            simpleAlert(localizeWithFallback('messenger.habbicon.failed', 'The Habicon could not be sent. Please try again.'));
-        }, 10000);
-        pendingHabbicons.current.set(confirmationId, { thread, id, timer });
-        SendMessageComposer(new SendMessengerMessageComposer(0, thread.participant.id, confirmationId, MessengerMessageType.Habbicon, String(id), ''));
-    };
-
-    const noteHabbiconMessage = (conversationId: number, messageId: number) => {
-        const known = historyMessageIdsRef.current.get(conversationId) ?? new Set<number>();
-        known.add(messageId);
-        historyMessageIdsRef.current.set(conversationId, known);
+        const confirmationId = ++confirmationIdRef.current;
+        SendMessageComposer(new SendHabbiconComposer(thread.participant.id, id, confirmationId));
+        appendChat(thread, GetSessionDataManager().userId, String(id), 0, null, MessengerThreadChat.HABBICON, '', confirmationId);
     };
 
     useMessageEvent<AuthenticatedEvent>(AuthenticatedEvent, () => {
-        for (const pending of pendingHabbicons.current.values()) clearTimeout(pending.timer);
-        pendingHabbicons.current.clear();
+        historyRequestsRef.current.clear();
+        historyCompleteRef.current.clear();
     });
-
-    useMessageEvent<MessengerMessageAckEvent>(MessengerMessageAckEvent, (event) => {
-        const parser = event.getParser();
-        const pending = pendingHabbicons.current.get(parser.confirmationId);
-        if (!pending) return;
-
-        clearTimeout(pending.timer);
-        pendingHabbicons.current.delete(parser.confirmationId);
-        noteHabbiconMessage(parser.conversationId, parser.messageId);
-        sendMessage(pending.thread, GetSessionDataManager().userId, String(pending.id), 0, null, MessengerMessageType.Habbicon);
-    });
-
-    useMessageEvent<MessengerMessageFailedEvent>(MessengerMessageFailedEvent, (event) => {
-        const parser = event.getParser();
-        const pending = pendingHabbicons.current.get(parser.confirmationId);
-        if (!pending) return;
-
-        clearTimeout(pending.timer);
-        pendingHabbicons.current.delete(parser.confirmationId);
-        simpleAlert(localizeWithFallback('messenger.habbicon.failed', 'The Habicon could not be sent. Please try again.'));
-    });
-
-    useMessageEvent<MessengerMessageEvent>(MessengerMessageEvent, (event) => {
-        const message = event.getParser().message;
-        if (message.type !== MessengerMessageType.Habbicon) return;
-
-        const thread = getMessageThread(message.senderId);
-        if (!thread) return;
-
-        noteHabbiconMessage(message.conversationId, message.id);
-        sendMessage(thread, message.senderId, message.message, 0, message.metadata, MessengerMessageType.Habbicon);
-        if (thread.threadId === activeThreadIdRef.current) SendMessageComposer(new MarkConsoleReadComposer(message.senderId));
-    });
-
-    useEffect(
-        () => () => {
-            for (const pending of pendingHabbicons.current.values()) clearTimeout(pending.timer);
-            pendingHabbicons.current.clear();
-        },
-        []
-    );
 
     const sendTypingStatus = (peerId: number, isTyping: boolean) => {
         if (!peerId || peerId <= 0) return;
@@ -239,8 +210,40 @@ const useMessengerState = () => {
         const groupChatData = isGroupChat ? `${ parser.senderName }/${ parser.senderFigure }/${ parser.senderId }` : null;
         const isHabbicon = parser.messageType === NewConsoleMessageParser.CONTENT_HABBICON;
 
-        sendMessage(thread, isGroupChat ? parser.chatId : parser.senderId, isHabbicon ? String(parser.habbiconId) : parser.messageText, parser.secondsSinceSent, groupChatData, isHabbicon ? MessengerMessageType.Habbicon : MessengerThreadChat.CHAT);
-        if (thread.threadId === activeThreadIdRef.current && parser.chatId > 0) SendMessageComposer(new MarkConsoleReadComposer(parser.chatId));
+        if (parser.confirmationId > 0 && parser.senderId === GetSessionDataManager().userId) {
+            const current = messageThreadsRef.current.find((existing) => existing.threadId === thread.threadId);
+            const next = current && CloneObject(current);
+            if (next?.confirmMessage(parser.confirmationId, parser.messageId)) {
+                publishThreads(messageThreadsRef.current.map((existing) => existing.threadId === next.threadId ? next : existing));
+                return;
+            }
+        }
+
+        appendChat(thread, isGroupChat ? parser.chatId : parser.senderId, isHabbicon ? String(parser.habbiconId) : parser.messageText, parser.secondsSinceSent, groupChatData, isHabbicon ? MessengerThreadChat.HABBICON : MessengerThreadChat.CHAT, parser.messageId);
+    });
+
+    useMessageEvent<ConsoleMessageHistoryEvent>(ConsoleMessageHistoryEvent, (event) => {
+        const parser = event.getParser();
+        const current = messageThreadsRef.current.find((thread) => thread.participant?.id === parser.chatId);
+        if (!current) return;
+        if (!parser.messages.length) {
+            historyCompleteRef.current.add(parser.chatId);
+            return;
+        }
+        const isGroupChat = parser.chatId < 0;
+        const next = CloneObject(current);
+        const added = next.prependHistory(parser.messages.map((message) => {
+            const isHabbicon = message.messageType === NewConsoleMessageParser.CONTENT_HABBICON;
+            return {
+                senderId: isGroupChat ? parser.chatId : message.senderId,
+                message: isHabbicon ? String(message.habbiconId) : message.messageText,
+                secondsSinceSent: message.secondsSinceSent,
+                extraData: isGroupChat ? `${ message.senderName }/${ message.senderFigure }/${ message.senderId }` : null,
+                type: isHabbicon ? MessengerThreadChat.HABBICON : MessengerThreadChat.CHAT,
+                messageId: message.messageId
+            };
+        }));
+        if (added) publishThreads(messageThreadsRef.current.map((thread) => thread.threadId === next.threadId ? next : thread));
     });
 
     useMessageEvent<FriendListUpdateEvent>(FriendListUpdateEvent, (event) => {
@@ -266,54 +269,13 @@ const useMessengerState = () => {
         if (changed) publishThreads(next);
     });
 
-    useEffect(() => {
-        for (const thread of messageThreads) {
-            const participantId = thread.participant?.id ?? 0;
-            if (participantId <= 0) continue;
-
-            const conversation = persistentState.conversationIds
-                .map((conversationId) => persistentState.conversationsById[conversationId])
-                .find((candidate) => candidate?.type === 0 && candidate.participantId === participantId);
-
-            if (conversation?.id > 0) persistentHistory.loadInitial(conversation.id);
-        }
-    }, [messageThreads, persistentHistory, persistentState.conversationIds, persistentState.conversationsById]);
-
-    useEffect(() => {
-        const now = Math.floor(Date.now() / 1000);
-
-        const nextThreads = [...messageThreadsRef.current];
-        let changed = false;
-        for (let index = 0; index < nextThreads.length; index++) {
-            const currentThread = nextThreads[index];
-            const participantId = currentThread.participant?.id ?? 0;
-            if (participantId <= 0) continue;
-            const conversation = persistentState.conversationIds.map((id) => persistentState.conversationsById[id])
-                .find((candidate) => candidate?.type === 0 && candidate.participantId === participantId);
-            if (!conversation || !persistentState.historyByConversation[conversation.id]?.loaded) continue;
-            const known = historyMessageIdsRef.current.get(conversation.id) ?? new Set<number>();
-            const messages = selectMessages(persistentState, conversation.id).filter((message) => message.id > 0 && !known.has(message.id));
-            if (!messages.length) continue;
-            const thread = CloneObject(currentThread);
-            for (const message of messages) {
-                thread.addMessage(message.senderId, message.message, Math.max(0, now - message.createdAt), message.metadata || null, message.type);
-                known.add(message.id);
-            }
-            thread.setRead();
-            historyMessageIdsRef.current.set(conversation.id, known);
-            nextThreads[index] = thread;
-            changed = true;
-        }
-        if (changed) publishThreads(nextThreads);
-    }, [persistentState, publishThreads]);
-
     useMessageEvent<RoomInviteEvent>(RoomInviteEvent, (event) => {
         const parser = event.getParser();
         const thread = getMessageThread(parser.senderId);
 
         if (!thread) return;
 
-        sendMessage(thread, parser.senderId, parser.messageText, 0, null, MessengerThreadChat.ROOM_INVITE);
+        appendChat(thread, parser.senderId, parser.messageText, 0, null, MessengerThreadChat.ROOM_INVITE);
     });
 
     useMessageEvent<RoomInviteErrorEvent>(RoomInviteErrorEvent, (event) => {
@@ -357,17 +319,6 @@ const useMessengerState = () => {
         }
     });
 
-    useMessageEvent<ConsoleReadReceiptEvent>(ConsoleReadReceiptEvent, (event) => {
-        const parser = event.getParser();
-        const ownUserId = GetSessionDataManager().userId;
-
-        const current = messageThreadsRef.current.find((thread) => thread.participant?.id === parser.readerId);
-        if (!current) return;
-        const next = CloneObject(current);
-        next.setMessagesReadFromUser(ownUserId);
-        publishThreads(messageThreadsRef.current.map((thread) => thread.threadId === next.threadId ? next : thread));
-    });
-
     useMessageEvent<InstantMessageErrorEvent>(InstantMessageErrorEvent, (event) => {
         const parser = event.getParser();
         const keys: Record<number, string> = { 3: 'receivermuted', 4: 'sendermuted', 5: 'offline', 6: 'notfriend', 7: 'busy', 8: 'receiverhasnochat', 9: 'senderhasnochat', 10: 'offline_failed', 11: 'not_group_member', 12: 'not_group_admin', 13: 'sender_im_unavailable', 14: 'recipient_im_unavailable' };
@@ -376,14 +327,13 @@ const useMessengerState = () => {
         const thread = getMessageThread(parser.userId);
         if (!thread) return;
         const text = LocalizeText(`messenger.error.${key}`);
-        sendMessage(thread, null, parser.message?.length ? `${text}: ${parser.message}` : text, 0, null, MessengerThreadChat.SECURITY_NOTIFICATION);
+        appendChat(thread, null, parser.message?.length ? `${text}: ${parser.message}` : text, 0, null, MessengerThreadChat.SECURITY_NOTIFICATION);
     });
 
-    const iconState = useMemo(() => selectMessengerIconState(
-        persistentState,
-        visibleThreads.length > 0,
-        visibleThreads.some((thread) => thread.unreadCount > 0)
-    ), [persistentState, visibleThreads]);
+    const iconState = useMemo(() => {
+        if (visibleThreads.some((thread) => thread.unreadCount > 0)) return MessengerIconState.UNREAD;
+        return visibleThreads.length ? MessengerIconState.SHOW : MessengerIconState.HIDDEN;
+    }, [visibleThreads]);
 
     return {
         messageThreads,
@@ -394,6 +344,7 @@ const useMessengerState = () => {
         setActiveThreadId,
         closeThread,
         sendMessage,
+        requestHistory,
         getOfflinePlaceholder,
         sendHabbiconMessage,
         typingUserIds,

@@ -22,7 +22,6 @@ import {
     RemoveFriendCategoryComposer,
     RenameFriendCategoryComposer,
     RequestFriendComposer,
-    RequestOfflineMessagesComposer,
     SetRelationshipStatusComposer
 } from '@volt/renderer';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -57,7 +56,7 @@ const useFriendsStore = () => {
     const [settings, setSettings] = useState<MessengerSettings>(null);
     const [searchResults, setSearchResults] = useState<{ friends: HabboSearchResultData[]; others: HabboSearchResultData[] }>({ friends: [], others: [] });
     const [searchValue, setSearchValue] = useState('');
-    const [offlineMessagesReady, setOfflineMessagesReady] = useState(false);
+    const [friendListReceived, setFriendListReceived] = useState(false);
     const friendsRef = useRef<MessengerFriend[]>([]);
     const requestsRef = useRef<MessengerRequest[]>([]);
     const lastRequestedFriendIdRef = useRef<number>(-1);
@@ -220,7 +219,7 @@ const useFriendsStore = () => {
         friendsRef.current = newValue;
         setFriends(newValue);
 
-        if (parser.totalFragments === 0 || parser.fragmentNumber >= parser.totalFragments - 1) setOfflineMessagesReady(true);
+        if (parser.totalFragments === 0 || parser.fragmentNumber >= parser.totalFragments - 1) setFriendListReceived(true);
     });
 
     useMessageEvent<FriendListUpdateEvent>(FriendListUpdateEvent, (event) => {
@@ -346,13 +345,6 @@ const useFriendsStore = () => {
     });
 
     useEffect(() => {
-        if (!offlineMessagesReady) return;
-
-        SendMessageComposer(new RequestOfflineMessagesComposer());
-        setOfflineMessagesReady(false);
-    }, [offlineMessagesReady]);
-
-    useEffect(() => {
         SendMessageComposer(new MessengerInitComposer());
         SendMessageComposer(new FriendListUpdateComposer());
 
@@ -374,7 +366,7 @@ const useFriendsStore = () => {
         dismissedRequestIds,
         setDismissedRequestIds,
         settings,
-        friendListReceived: offlineMessagesReady,
+        friendListReceived,
         onlineFriends,
         offlineFriends,
         getFriend,

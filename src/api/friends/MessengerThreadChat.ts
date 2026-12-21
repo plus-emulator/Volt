@@ -3,20 +3,20 @@ export class MessengerThreadChat {
     public static ROOM_INVITE: number = 1;
     public static STATUS_NOTIFICATION: number = 2;
     public static SECURITY_NOTIFICATION: number = 3;
-    public static SENT: number = 0;
-    public static READ: number = 1;
+    public static HABBICON: number = 4;
     private static CHAT_ID: number = 0;
 
     private _id: number;
     private _type: number;
-    private _status: number = MessengerThreadChat.SENT;
     private _senderId: number;
     private _message: string;
     private _secondsSinceSent: number;
     private _extraData: string;
     private _date: Date;
+    private _messageId: string;
+    private _confirmationId: number;
 
-    constructor(senderId: number, message: string, secondsSinceSent: number = 0, extraData: string = null, type: number = 0) {
+    constructor(senderId: number, message: string, secondsSinceSent: number = 0, extraData: string = null, type: number = 0, messageId: string = '', confirmationId: number = 0) {
         this._id = ++MessengerThreadChat.CHAT_ID;
         this._type = type;
         this._senderId = senderId;
@@ -24,6 +24,8 @@ export class MessengerThreadChat {
         this._secondsSinceSent = secondsSinceSent;
         this._extraData = extraData;
         this._date = new Date();
+        this._messageId = messageId;
+        this._confirmationId = confirmationId;
     }
 
     public get id(): number {
@@ -54,12 +56,17 @@ export class MessengerThreadChat {
         return this._type === MessengerThreadChat.CHAT && this._extraData === 'offline';
     }
 
-    public get status(): number {
-        return this._status;
+    public get messageId(): string {
+        return this._messageId;
     }
 
-    public setStatus(status: number): void {
-        this._status = status;
+    public get confirmationId(): number {
+        return this._confirmationId;
+    }
+
+    public confirm(messageId: string): void {
+        this._messageId = messageId;
+        this._confirmationId = 0;
     }
 
     public get date(): Date {

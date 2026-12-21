@@ -1,7 +1,7 @@
 import { FollowFriendMessageComposer, GetSessionDataManager, GroupInformationComposer } from '@volt/renderer';
 import { CSSProperties, FC, KeyboardEvent, PointerEvent, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { GetUserProfile, IsTouchLayout, LocalizeText, ReportType, SendMessageComposer, useHabbiconCatalog, useVoltLayout } from '../../../../api';
+import { GetUserProfile, IsTouchLayout, LocalizeText, MessengerThread, ReportType, SendMessageComposer, useHabbiconCatalog, useVoltLayout } from '../../../../api';
 import SubmitSkin from '../../../../assets/images/friends/messenger-submit.png';
 import { HabbiconsDmIcon } from '../../../../assets/images/habbicons';
 import { DraggableWindow, DraggableWindowPosition, LayoutAvatarImageView, LayoutBadgeImageView } from '../../../../common';
@@ -41,6 +41,14 @@ const MessengerSubmitSkin: FC = () => <span aria-hidden="true" className="messen
     </svg>)}
 </span>;
 
+// Older messages are asked for when the reader scrolls this close to the top.
+const HISTORY_SCROLL_THRESHOLD = 150;
+
+const chatKeys = (thread: MessengerThread) => {
+    const chats = thread?.groups.flatMap((group) => group.chats) ?? [];
+    return { first: chats[0]?.id ?? 0, last: chats[chats.length - 1]?.id ?? 0 };
+};
+
 const MessengerPlainCurves: FC = () => <span aria-hidden="true" className="messenger-plain-curves"><i /><i /></span>;
 
 export const FriendsMessengerView: FC = () => {
@@ -53,7 +61,8 @@ export const FriendsMessengerView: FC = () => {
     const [messageText, setMessageText] = useState('');
     const [pickerPosition, setPickerPosition] = useState<{ left: number; top: number }>(null);
     const [avatarStartIndex, setAvatarStartIndex] = useState(0);
-    const { visibleThreads, activeThread, sendMessage, sendHabbiconMessage, setActiveThreadId, closeThread } = useMessenger();
+    const { visibleThreads, activeThread, sendMessage, sendHabbiconMessage, setActiveThreadId, closeThread, requestHistory } = useMessenger();
+    const scrollState = useRef<{ threadId: number; first: number; last: number; height: number }>(null);
     const { getFriend } = useFriends();
     const { report } = useHelp();
     const habbiconCatalog = useHabbiconCatalog();
@@ -120,8 +129,24 @@ export const FriendsMessengerView: FC = () => {
     };
 
     useLayoutEffect(() => {
-        if (isVisible && messagesBox.current) messagesBox.current.scrollTop = messagesBox.current.scrollHeight;
+        const box = messagesBox.current;
+        if (!isVisible || !box) {
+            scrollState.current = null;
+            return;
+        }
+        const keys = chatKeys(activeThread);
+        const previous = scrollState.current;
+        const prepended = previous && previous.threadId === activeThread?.threadId && previous.last === keys.last && previous.first !== keys.first;
+        // Older messages above keep the reader on the same line; anything else jumps to the newest message.
+        if (prepended) box.scrollTop += box.scrollHeight - previous.height;
+        else box.scrollTop = box.scrollHeight;
+        scrollState.current = { threadId: activeThread?.threadId ?? -1, ...keys, height: box.scrollHeight };
     }, [isVisible, activeThread]);
+
+    const onMessagesScroll = () => {
+        const box = messagesBox.current;
+        if (box && activeThread && box.scrollTop < HISTORY_SCROLL_THRESHOLD) requestHistory(activeThread.threadId);
+    };
 
     useLayoutEffect(() => {
         const bar = avatarBarRef.current;
@@ -173,7 +198,7 @@ export const FriendsMessengerView: FC = () => {
                         {activeThread.participant.id > 0 && <button type="button" className="messenger-btn danger" onClick={() => report(ReportType.IM, { reportedUserId: activeThread.participant.id })}><MessengerPlainCurves />{LocalizeText('messenger.window.button.report')}</button>}
                     </div>
                     <button type="button" className="messenger-btn close-btn" aria-label={LocalizeText('generic.close')} onClick={closeConversation} />
-                    <div ref={messagesBox} className="chat-messages"><FriendsMessengerThreadView thread={activeThread} /></div>
+                    <div ref={messagesBox} className="chat-messages" onScroll={onMessagesScroll}><FriendsMessengerThreadView thread={activeThread} /></div>
                     <div ref={inputRef} className="messenger-input-row">
                         <MessengerBorderView />
                         <input maxLength={120} placeholder={LocalizeText('messenger.window.input.default', ['friend_name', 'FRIEND_NAME'], [activeThread.participant.name, activeThread.participant.name])} type="text" value={messageText} onChange={(event) => setMessageText(event.target.value)} onKeyDown={onKeyDown}

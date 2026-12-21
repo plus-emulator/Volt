@@ -1,4 +1,4 @@
-import { AvatarScaleType, AvatarSetType, GetAvatarRenderManager, GetSessionDataManager, MessengerMessageType } from '@volt/renderer';
+import { AvatarScaleType, AvatarSetType, GetAvatarRenderManager, GetSessionDataManager } from '@volt/renderer';
 import { CSSProperties, FC, useEffect, useId, useMemo, useState } from 'react';
 import { FriendlyTime, GetGroupChatData, LocalizeText, MessengerGroupType, MessengerThread, MessengerThreadChat, MessengerThreadChatGroup, useHabbiconCatalog } from '../../../../../api';
 import MessengerCaution from '../../../../../assets/images/friends/messenger_caution.png';
@@ -105,7 +105,7 @@ export const FriendsMessengerThreadGroup: FC<{ thread: MessengerThread; group: M
             <div className="messenger-message-name">{name}:</div>
             <div className="messenger-message-bubble">
                 {group.chats.map((chat) => {
-                    if (chat.type !== MessengerMessageType.Habbicon) return <div key={chat.id} className="messenger-message-text">{chat.message}</div>;
+                    if (chat.type !== MessengerThreadChat.HABBICON) return <div key={chat.id} className="messenger-message-text">{chat.message}</div>;
                     const id = Number(chat.message);
                     const entry = habbicons.entries.find((item) => item.id === id);
                     return <LayoutHabbiconImageView key={chat.id} id={id} size={80} mirror={!!entry?.dir && entry.dir !== (own ? 1 : -1)} className="messenger-habbicon-message" />;
