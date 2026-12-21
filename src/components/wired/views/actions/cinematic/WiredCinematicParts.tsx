@@ -1,4 +1,4 @@
-import { FC, ReactNode } from 'react';
+import { FC, ReactNode, useRef } from 'react';
 import { getNativeVariableId, LocalizeText, tokenOfVariableSlot, variableSlotOf, WIRED_VARIABLE_ABSENT } from '../../../../../api';
 import { useWired } from '../../../../../hooks';
 import { WiredAdvancedSourceRow } from '../../WiredAdvancedSourceRows';
@@ -61,8 +61,25 @@ export const WiredCinematicTargetSection: FC<{
 }> = ({ title, targetIsUser, onTargetChange, furniSlot, userSlot, disabled = false }) => {
     const { trigger = null, furniIds = [] } = useWired();
     const slots = useWiredSourceSlots();
+    const lastSource = useRef<{ furni?: number; user?: number }>({});
+
+    // AIR's merged picker: a type picked for the first time starts on its first allowed source, and a type picked
+    // again gets back the source it had.
+    const changeType = (isUser: boolean) => {
+        if (isUser === targetIsUser) return;
+
+        if (isUser) {
+            lastSource.current.furni = slots.furni(furniSlot, 100);
+            slots.setUsers(userSlot, lastSource.current.user ?? trigger?.inputSources?.usersAllowed?.[userSlot]?.[0] ?? 0);
+        } else {
+            lastSource.current.user = slots.users(userSlot);
+            slots.setFurni(furniSlot, lastSource.current.furni ?? trigger?.inputSources?.furniAllowed?.[furniSlot]?.[0] ?? 0);
+        }
+
+        onTargetChange(isUser);
+    };
     const selector = (
-        <WiredSourceTypeSelector types={['furni', 'user']} value={targetIsUser ? 'user' : 'furni'} onChange={(type) => onTargetChange(type === 'user')} />
+        <WiredSourceTypeSelector types={['furni', 'user']} value={targetIsUser ? 'user' : 'furni'} onChange={(type) => changeType(type === 'user')} />
     );
 
     if (targetIsUser) {
@@ -205,7 +222,7 @@ export const WiredOperandSection: FC<{
 
 /** Greys out and blocks a part of the editor, like a disabled AIR section. */
 export const WiredDisabledFence: FC<{ disabled: boolean; children?: ReactNode }> = ({ disabled, children = null }) => (
-    <fieldset disabled={disabled} inert={disabled} style={{ minWidth: 0, border: 0, padding: 0, margin: 0, opacity: disabled ? 0.5 : undefined }}>
+    <fieldset disabled={disabled} inert={disabled} style={{ display: 'flex', flexDirection: 'column', gap: 'inherit', minWidth: 0, border: 0, padding: 0, margin: 0, opacity: disabled ? 0.5 : undefined }}>
         {children}
     </fieldset>
 );
