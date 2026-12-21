@@ -1,4 +1,4 @@
-import { GetRoomEngine, GetSessionDataManager, IRoomObjectController, RoomObjectCategory } from '@volt/renderer';
+import { GetRoomEngine, GetSessionDataManager, IRoomObjectController, RoomObjectCategory, RoomObjectType } from '@volt/renderer';
 import { GetRoomSession } from '../session';
 
 export function GetOwnRoomObject(): IRoomObjectController {
@@ -16,7 +16,7 @@ export function GetOwnRoomObject(): IRoomObjectController {
             const userData = GetRoomSession().userDataManager.getUserDataByIndex(roomObject.id);
 
             if (userData) {
-                if (userData.webID === userId) return roomObject;
+                if (userData.type === RoomObjectType.USER && userData.webID === userId) return roomObject;
             }
         }
 
