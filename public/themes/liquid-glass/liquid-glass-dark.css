@@ -107,6 +107,12 @@ html[data-volt-color-scheme='dark'] {
     filter: brightness(0) invert(0.91);
 }
 
+/* The column headings of the Variable Leaderboard stand on its own light grey AIR header bar, which keeps its colours in
+   every look: lifting their dark ink made them light grey on light grey. */
+:where(html[data-volt-color-scheme='dark']) .volt-variable-leaderboard__bar :is([data-native-text] > canvas, span > canvas[aria-hidden='true'][style*='pixelated']) {
+    filter: none;
+}
+
 /* ------------------------------------------------------------------ */
 /* Purse and right side                                               */
 /* ------------------------------------------------------------------ */
@@ -574,6 +580,15 @@ html:where([data-volt-color-scheme='dark'])[data-volt-device='phone'] .volt-navi
     background: var(--lg-card);
 }
 
+/* The group search box draws the white Illumina input skin around its field. In dark mode it is a field of the card
+   colour with a fine edge. */
+:where(html[data-volt-color-scheme='dark']) .volt-group-search {
+    border-image: none;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
 /* Group windows draw much text as dark ink on white, laid over with multiply. Here it is light ink on black, laid
    over with screen. */
 @layer volt-theme-force {
@@ -594,6 +609,53 @@ html:where([data-volt-color-scheme='dark'])[data-volt-device='phone'] .volt-navi
 }
 
 :where(html[data-volt-color-scheme='dark']) .volt-group-native__box.is-yellow > .volt-group-native__button:not(:disabled) [style*='mix-blend-mode: multiply'] canvas {
+    filter: none;
+}
+
+/* The group overview, the friend invite list and the info cards are AIR panels with light fills. In dark mode they
+   take the glass card colours, and their dark text is drawn light like in the other group windows. */
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) :is(.volt-groups-overview__navigation, .volt-groups-overview-row, .volt-group-invite-friends__row, .volt-group-info__card) {
+        --air-border-color: var(--lg-card) !important;
+    }
+
+    :where(html[data-volt-color-scheme='dark']) :is(.volt-groups-overview__list, .volt-group-invite-friends__list) {
+        --air-border-color: var(--lg-card-sunken) !important;
+    }
+
+    :where(html[data-volt-color-scheme='dark']) .volt-groups-overview__nav-selection {
+        --air-border-color: var(--lg-card-soft) !important;
+    }
+
+    :where(html[data-volt-color-scheme='dark']) .volt-groups-overview__nav:hover .volt-groups-overview__nav-selection {
+        --air-border-color: var(--lg-select-hover) !important;
+    }
+
+    :where(html[data-volt-color-scheme='dark']) .volt-groups-overview__nav.is-selected .volt-groups-overview__nav-selection {
+        --air-border-color: #367e98 !important;
+    }
+
+    :where(html[data-volt-color-scheme='dark']) :is(.volt-groups-overview__navigation-line, .volt-groups-overview-row__line) {
+        background: var(--lg-hairline-strong) !important;
+    }
+
+    :where(html[data-volt-color-scheme='dark']) :is(.volt-groups-overview, .volt-group-invite-friends, .volt-group-info) [style*='mix-blend-mode: multiply'] {
+        mix-blend-mode: screen !important;
+    }
+}
+
+:where(html[data-volt-color-scheme='dark']) :is(.volt-groups-overview, .volt-group-invite-friends, .volt-group-info) [style*='mix-blend-mode: multiply'] canvas {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+/* The role badge of a group row keeps its own colour and dark ink. */
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .volt-groups-overview-row__role [style*='mix-blend-mode: multiply'] {
+        mix-blend-mode: multiply !important;
+    }
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-groups-overview-row__role [style*='mix-blend-mode: multiply'] canvas {
     filter: none;
 }
 
@@ -952,6 +1014,14 @@ html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-friends-
 
 html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-friends-touch .vft-button.invite::after {
     filter: invert(1);
+}
+
+/* The label of the yellow forum main button is drawn dark (dark icons) and must lie on the tint with multiply; with
+   screen it vanished. */
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .volt-forum .volt-forum__button.is-blue:not(:disabled, .is-disabled) > .volt-group-native__text {
+        mix-blend-mode: multiply !important;
+    }
 }
 
 :where(html[data-volt-color-scheme='dark']) .volt-forum .volt-forum__button.is-blue:disabled > .volt-group-native__text canvas {
@@ -2044,5 +2114,160 @@ html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-inventor
 
     html:where([data-volt-color-scheme='dark']):not([data-volt-touch='on']) .volt-wired__source-type-btn:last-child {
         border-radius: 0 6px 6px 0 !important;
+    }
+}
+
+/* Contract editors (Payment, Trade, Reward) and "Add contract element": the boxes, the furni table and the buttons
+   are parts of the dark window. On desktop the boxes are drawn skins, which are not shown. */
+:where(html[data-volt-color-scheme='dark']) {
+    :is(.wired-contract__rule, .wired-contract__node-edit, .wired-contract__item-table, .wired-contract__remove-node, .wired-contract__remove-rule) > .wired-contract__skin {
+        opacity: 0;
+    }
+
+    :is(.wired-contract__rule, .wired-contract__node-edit, .wired-contract__item-table) {
+        border: 0;
+        border-radius: var(--lg-radius-sm);
+        background: var(--lg-card);
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+        color: var(--lg-text);
+    }
+
+    :is(.wired-contract__remove-node, .wired-contract__remove-rule) {
+        border-color: var(--lg-hairline-strong);
+        border-radius: var(--lg-radius-full);
+        background: var(--lg-card-soft);
+    }
+
+    :is(.wired-contract__section, .wired-contract__footer) {
+        border-top-color: var(--lg-hairline-strong);
+    }
+
+    .wired-contract__error {
+        color: var(--lg-danger);
+    }
+
+    .wired-contract__item-heading {
+        border-bottom-color: var(--lg-hairline);
+        background: transparent;
+    }
+
+    .wired-contract__item-row {
+        background: transparent;
+        color: var(--lg-text);
+    }
+
+    .wired-contract__item-row[data-even='true'] {
+        background: var(--lg-card-soft);
+    }
+
+    .wired-contract__item-row[aria-selected='true'] {
+        background: var(--lg-select-soft);
+    }
+}
+
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .wired-contract__footer {
+    background: transparent;
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) {
+        .wired-contract .volt-chest__btn {
+            border: 0 !important;
+            border-image: none !important;
+            border-radius: var(--lg-radius-full) !important;
+            background: var(--lg-card) !important;
+            box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
+            color: var(--lg-text) !important;
+            image-rendering: auto !important;
+        }
+
+        .wired-contract .volt-chest__btn:hover:not(:disabled) {
+            background: var(--lg-select-hover) !important;
+        }
+
+        .wired-contract .volt-chest__btn:active:not(:disabled) {
+            background: var(--lg-card-sunken) !important;
+        }
+    }
+}
+
+/* The open list of a Wired drop-down draws the white AIR skin over the dark card of the theme, so its items are
+   light on white. The skin is not shown. */
+:where(html[data-volt-color-scheme='dark']) .habbo-dropmenu-popup.habbo-dropmenu--illumina > canvas.native-skin {
+    opacity: 0;
+}
+
+/* Wired chests (Furni Chest, Coin Chest) and their settings, upgrade and info windows: the AIR bands, panels and
+   fields are parts of the dark window. The AIR layout and sizes stay. */
+:where(html[data-volt-color-scheme='dark']) {
+    .volt-chest-air,
+    .volt-chest-preset {
+        color: var(--lg-text);
+    }
+
+    .volt-chest-air__header::before,
+    .volt-chest-air__footer::before {
+        background: var(--lg-card-soft);
+        border-color: var(--lg-hairline);
+    }
+
+    .volt-chest-air__splitter,
+    .volt-chest-preset__footer,
+    .volt-chest-preset::after {
+        background: var(--lg-hairline);
+    }
+
+    .volt-chest-air__footer::after {
+        border-color: transparent;
+        border-image: none;
+        background: none;
+    }
+
+    .volt-chest-air__grid-border,
+    .volt-chest-air__preview-border,
+    .volt-chest-preset__box {
+        border-color: transparent;
+        border-image: none;
+        border-radius: var(--lg-radius-sm);
+        background: var(--lg-card-sunken);
+        box-shadow: inset 0 0 0 1px var(--lg-hairline);
+    }
+
+    .volt-chest-air__item-border {
+        border-color: transparent;
+        border-image: none;
+        border-radius: var(--lg-radius-sm);
+        background: var(--lg-card);
+        box-shadow: inset 0 0 0 1px var(--lg-hairline);
+    }
+
+    .volt-chest-air__item:hover .volt-chest-air__item-border {
+        background: var(--lg-select-soft);
+        box-shadow: inset 0 0 0 1px var(--lg-select-edge);
+    }
+
+    .volt-chest-air__input-border,
+    .volt-chest-preset__field {
+        border-color: transparent;
+        border-image: none;
+        border-radius: var(--lg-radius-sm);
+        background: var(--lg-card-sunken);
+        box-shadow: inset 0 0 0 1px var(--lg-control-edge);
+    }
+
+    .volt-chest-air__bubble::before {
+        border-color: transparent;
+        border-image: none;
+        border-radius: var(--lg-radius-card);
+        background: var(--lg-card);
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong), var(--lg-shadow-window);
+    }
+
+    .volt-chest-air__bubble-rule {
+        color: var(--lg-text);
+    }
+
+    .volt-chest-upgrade-air .volt-chest-upgrade-air__warning {
+        color: var(--lg-text);
     }
 }
