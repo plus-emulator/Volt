@@ -11,6 +11,10 @@ import {
     Vector3d
 } from '@volt/renderer';
 import { useMemo, useRef, useState } from 'react';
+import floorIcon from '../../../../assets/images/room-widgets/present-widget/packagecard-icon-floor.png';
+import clubIcon from '../../../../assets/images/room-widgets/present-widget/packagecard-icon-hc.png';
+import landscapeIcon from '../../../../assets/images/room-widgets/present-widget/packagecard-icon-landscape.png';
+import wallpaperIcon from '../../../../assets/images/room-widgets/present-widget/packagecard-icon-wallpaper.png';
 import { IsOwnerOfFurniture, LocalizeText, ProductTypeEnum } from '../../../../api';
 import { useVoltEvent } from '../../../events';
 import { useFurniRemovedEvent } from '../../engine';
@@ -29,6 +33,7 @@ const useFurniturePresentWidgetState = () => {
     const [isOwnerOfFurniture, setIsOwnerOfFurniture] = useState(false);
     const [senderName, setSenderName] = useState<string>(null);
     const [senderFigure, setSenderFigure] = useState<string>(null);
+    const [isTrustedSender, setIsTrustedSender] = useState(false);
     const [placedItemId, setPlacedItemId] = useState(-1);
     const [placedItemType, setPlacedItemType] = useState<string>(null);
     const [placedInRoom, setPlacedInRoom] = useState(false);
@@ -36,15 +41,13 @@ const useFurniturePresentWidgetState = () => {
     const openingRef = useRef(false);
     const { roomSession = null } = useRoom();
 
-    // PresentFurniWidget.hideInterface keeps the present while it is being opened, so its contents still show.
+    // PresentFurniWidget.hideInterface keeps the present while it is being opened, so its contents still show with the sender.
     const hide = () => {
         setObjectId(-1);
         setClassId(-1);
         setItemType(null);
         setText(null);
         setIsOwnerOfFurniture(false);
-        setSenderName(null);
-        setSenderFigure(null);
         setPlacedItemId(-1);
         setPlacedItemType(null);
         setPlacedInRoom(false);
@@ -110,31 +113,21 @@ const useFurniturePresentWidgetState = () => {
             if (roomObject) isOwnerOfFurni = IsOwnerOfFurniture(roomObject);
         }
 
-        let giftImage: string = null;
-
         switch (event.itemType) {
             case ProductTypeEnum.WALL: {
                 if (furniData) {
                     switch (furniData.className) {
                         case FLOOR:
+                            setText(LocalizeText('inventory.furni.item.floor.name'));
+                            setImageUrl(floorIcon);
+                            break;
                         case LANDSCAPE:
+                            setText(LocalizeText('inventory.furni.item.landscape.name'));
+                            setImageUrl(landscapeIcon);
+                            break;
                         case WALLPAPER:
-                            let imageType = null;
-                            let message = null;
-
-                            if (furniData.className === FLOOR) {
-                                imageType = 'packagecard_icon_floor';
-                                message = LocalizeText('inventory.furni.item.floor.name');
-                            } else if (furniData.className === LANDSCAPE) {
-                                imageType = 'packagecard_icon_landscape';
-                                message = LocalizeText('inventory.furni.item.landscape.name');
-                            } else {
-                                imageType = 'packagecard_icon_wallpaper';
-                                message = LocalizeText('inventory.furni.item.wallpaper.name');
-                            }
-
-                            setText(message);
-                            //setImageUrl(getGiftImageUrl(imageType));
+                            setText(LocalizeText('inventory.furni.item.wallpaper.name'));
+                            setImageUrl(wallpaperIcon);
                             break;
                         case POSTER: {
                             const productCode = event.productCode;
@@ -167,7 +160,7 @@ const useFurniturePresentWidgetState = () => {
             }
             case ProductTypeEnum.HABBO_CLUB:
                 setText(LocalizeText('widget.furni.present.hc'));
-                //setImageUrl(getGiftImageUrl('packagecard_icon_hc'));
+                setImageUrl(clubIcon);
                 break;
             default: {
                 if (event.placedItemType === ProductTypeEnum.PET) {
@@ -229,6 +222,7 @@ const useFurniturePresentWidgetState = () => {
         setIsOwnerOfFurniture(IsOwnerOfFurniture(roomObject));
         setSenderName(roomObject.model.getValue<string>(RoomObjectVariable.FURNITURE_PURCHASER_NAME) || null);
         setSenderFigure(roomObject.model.getValue<string>(RoomObjectVariable.FURNITURE_PURCHASER_FIGURE) || null);
+        setIsTrustedSender(roomObject.model.getValue<number>('furniture_trusted_sender') === 1);
     });
 
     useVoltEvent<RoomEngineTriggerWidgetEvent>(RoomEngineTriggerWidgetEvent.REQUEST_ECOTRONBOX, onClose);
@@ -249,6 +243,7 @@ const useFurniturePresentWidgetState = () => {
         isOwnerOfFurniture,
         senderName,
         senderFigure,
+        isTrustedSender,
         placedItemId,
         placedItemType,
         placedInRoom,

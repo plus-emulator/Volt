@@ -1,7 +1,7 @@
 .volt-chat-history {
     position: absolute;
     inset: 0 auto 54px 0;
-    width: min(413px, calc(100vw - 18px));
+    width: min(413px, calc(100vw - 48px));
     z-index: 70;
     pointer-events: auto;
     animation: volt-chat-history-open 140ms cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -12,15 +12,14 @@
     top: 0;
     bottom: 0;
     left: 100%;
-    width: 21px;
-    background: rgba(30, 31, 28, 0.82);
-    box-shadow: inset -1px 0 rgba(255, 255, 255, 0.08);
+    width: 33px;
+    background: url('@/assets/images/chat/tray-bar.png') repeat-y;
 }
 
 .volt-chat-history-content {
     position: absolute;
     inset: 0;
-    background: rgba(34, 35, 32, 0.72);
+    background: rgba(36, 35, 30, 0.635);
 }
 
 .volt-chat-history-scroll {
@@ -81,32 +80,14 @@
 
 .volt-chat-history-handle {
     position: absolute;
-    right: -21px;
-    bottom: 165px;
-    width: 21px;
-    height: 42px;
+    right: -48px;
+    bottom: 98px;
+    width: 15px;
+    height: 63px;
     padding: 0;
     border: 0;
-    border-radius: 0 5px 5px 0;
-    background: rgba(30, 31, 28, 0.9);
-    box-shadow: inset 1px 0 rgba(255, 255, 255, 0.12), 1px 1px 0 rgba(0, 0, 0, 0.35);
+    background: url('@/assets/images/chat/tray-handle-close.png') no-repeat;
     cursor: pointer;
-}
-
-.volt-chat-history-handle::before {
-    content: '';
-    position: absolute;
-    left: 7px;
-    top: 15px;
-    width: 9px;
-    height: 9px;
-    border-left: 2px solid rgba(255, 255, 255, 0.85);
-    border-bottom: 2px solid rgba(255, 255, 255, 0.85);
-    transform: rotate(45deg);
-}
-
-.volt-chat-history-handle:hover {
-    filter: brightness(1.15);
 }
 
 @keyframes volt-chat-history-open {
@@ -115,7 +96,7 @@
     }
 
     to {
-        width: min(413px, calc(100vw - 18px));
+        width: min(413px, calc(100vw - 48px));
     }
 }
 

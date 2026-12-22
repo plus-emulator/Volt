@@ -18,8 +18,8 @@ export const RoomView: FC<{}> = (props) => {
                         <WiredVariableFxOverlayView />
                         {roomSession instanceof RoomSession && (
                             <>
-                                <RoomWidgetsView />
                                 {roomSession.isSpectator && <RoomSpectatorView />}
+                                <RoomWidgetsView />
                             </>
                         )}
                     </PlaceView>

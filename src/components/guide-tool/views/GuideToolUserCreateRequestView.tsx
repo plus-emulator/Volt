@@ -1,6 +1,7 @@
 import { GuideSessionCreateMessageComposer } from '@volt/renderer';
 import { FC, useState } from 'react';
 import { LocalizeText, SendMessageComposer } from '../../../api';
+import createImage from '../../../assets/images/guide-tool/user-create.png';
 import { Button, Text } from '../../../common';
 
 interface GuideToolUserCreateRequestViewProps {
@@ -20,7 +21,7 @@ export const GuideToolUserCreateRequestView: FC<GuideToolUserCreateRequestViewPr
     };
 
     return (
-        <div className="flex flex-col">
+        <div className="volt-guide-tool-window">
             <Text>{LocalizeText('guide.help.request.user.create.help')}</Text>
             <textarea
                 className="request-message"
@@ -29,9 +30,12 @@ export const GuideToolUserCreateRequestView: FC<GuideToolUserCreateRequestViewPr
                 value={userRequest}
                 onChange={(event) => setUserRequest(event.target.value)}
             ></textarea>
-            <Button fullWidth disabled={userRequest.length < MIN_REQUEST_LENGTH || isPending} variant="success" onClick={sendRequest}>
-                {LocalizeText('guide.help.request.user.create.input.button')}
-            </Button>
+            <div className="volt-guide-tool-figure-row is-create">
+                <Button fullWidth disabled={userRequest.length < MIN_REQUEST_LENGTH || isPending} variant="success" onClick={sendRequest}>
+                    {LocalizeText('guide.help.request.user.create.input.button')}
+                </Button>
+                <img alt="" className="volt-guide-tool-picture is-create" draggable={false} src={createImage} />
+            </div>
         </div>
     );
 };

@@ -40,14 +40,14 @@
     flex: 0 0 80px;
     width: 80px;
     height: 80px;
-    background: url('@/assets/images/notifications/frank.gif') no-repeat center / contain;
+    background: url('@/assets/images/poll/poll-prompt-frank.png') no-repeat;
 }
 
 .volt-poll-question-portrait {
     flex: 0 0 40px;
     width: 40px;
     height: 40px;
-    background: url('@/assets/images/notifications/frank.gif') no-repeat center / contain;
+    background: url('@/assets/images/poll/poll-prompt-question.png') no-repeat;
 }
 
 .volt-poll-offer-headline {

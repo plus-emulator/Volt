@@ -1,6 +1,7 @@
 import { GuideSessionGuideDecidesMessageComposer } from '@volt/renderer';
 import { FC } from 'react';
 import { LocalizeText, SendMessageComposer } from '../../../api';
+import acceptImage from '../../../assets/images/guide-tool/guide-accept.png';
 import { Button, Text } from '../../../common';
 
 interface GuideToolAcceptViewProps {
@@ -14,11 +15,12 @@ export const GuideToolAcceptView: FC<GuideToolAcceptViewProps> = (props) => {
     const answerRequest = (response: boolean) => SendMessageComposer(new GuideSessionGuideDecidesMessageComposer(response));
 
     return (
-        <div className="flex flex-col">
-            <div className="volt-card-panel flex flex-col gap-0 p-2">
+        <div className="volt-guide-tool-window">
+            <div className="volt-card-panel volt-guide-tool-request flex flex-col gap-0">
+                <img alt="" className="volt-guide-tool-picture is-accept" draggable={false} src={acceptImage} />
                 <Text bold>{LocalizeText('guide.help.request.guide.accept.request.title')}</Text>
                 <Text variant="muted">{LocalizeText('guide.help.request.type.1')}</Text>
-                <Text textBreak wrap>
+                <Text textBreak wrap className="volt-guide-tool-request-text">
                     {helpRequestDescription}
                 </Text>
             </div>

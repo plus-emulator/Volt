@@ -1,17 +1,20 @@
 import { AvatarScaleType, AvatarSetType, GetAvatarRenderManager, IAvatarImage } from '@volt/renderer';
 import { FC, useEffect, useRef, useState } from 'react';
+import staffStarImage from '../../../../assets/images/room-widgets/present-widget/giftcard-icon-bgstar.png';
+import staffIconImage from '../../../../assets/images/room-widgets/present-widget/giftcard-staff-icon.png';
 import { dataUrlToBlob } from '../../../../common/layout/avatarImageCrop';
 
-// PresentFurniWidget.updateAvatarImageContainer: the sender's cropped head (AvatarImage.getCroppedImage("head")) or the incognito bitmap is placed in the 60x140
-// avatar_image_container at x = width / 2 - bitmapWidth / 2 and y = height / 2 - bitmapHeight / 2, stored as whole pixels (verified on the v75 client).
-const BOX_WIDTH = 60;
-const BOX_HEIGHT = 140;
+// PresentFurniWidget.updateAvatarImageContainer: the sender's cropped head (AvatarImage.getCroppedImage("head")) or the incognito bitmap is placed in the
+// avatar_image_container (60x140 on the card, 45x45 beside the return gift button) at x = width / 2 - bitmapWidth / 2 and
+// y = height / 2 - bitmapHeight / 2 (height / 1.5 for a trusted sender), stored as whole pixels.
+const CARD_BOX = { width: 60, height: 140 };
+const FOOTER_BOX = { width: 45, height: 45 };
 
 interface Placed {
     key: string;
     url: string;
-    left: number;
-    top: number;
+    width: number;
+    height: number;
 }
 
 const loadImage = (url: string): Promise<HTMLImageElement> =>
@@ -23,21 +26,28 @@ const loadImage = (url: string): Promise<HTMLImageElement> =>
         image.src = url;
     });
 
+// staff_image stands above the head; the box of the empty avatar_image (48 high) centres it without a sender.
+const STAFF_IMAGE_TOP = 20;
+const STAFF_IMAGE_ALONE_TOP = 46;
+
 const place = (key: string, url: string, image: HTMLImageElement): Placed => ({
     key,
     url,
-    left: Math.trunc(BOX_WIDTH / 2 - image.naturalWidth / 2),
-    top: Math.trunc(BOX_HEIGHT / 2 - image.naturalHeight / 2)
+    width: image.naturalWidth,
+    height: image.naturalHeight
 });
 
-/** The sender's head (figure) or a fixed bitmap (imageUrl, the incognito sender) in the gift card's avatar box. */
-export const FurnitureGiftAvatar: FC<{ figure?: string; imageUrl?: string; onClick?: () => void }> = ({
+/** The sender's head (figure) or a fixed bitmap (imageUrl, the incognito sender) in the gift card's avatar box, with the staff star for a trusted sender. */
+export const FurnitureGiftAvatar: FC<{ figure?: string; imageUrl?: string; isTrustedSender?: boolean; isInFooter?: boolean; onClick?: () => void }> = ({
     figure = null,
     imageUrl = null,
+    isTrustedSender = false,
+    isInFooter = false,
     onClick = undefined
 }) => {
     const [placed, setPlaced] = useState<Placed>(null);
     const objectUrlRef = useRef<string>(null);
+    const box = isInFooter ? FOOTER_BOX : CARD_BOX;
     const key = figure ? `figure:${figure}` : `image:${imageUrl}`;
 
     useEffect(() => {
@@ -130,7 +140,23 @@ export const FurnitureGiftAvatar: FC<{ figure?: string; imageUrl?: string; onCli
 
     return (
         <div className="fnd-gift-avatar" onClick={onClick}>
-            {placed?.key === key && <img alt="" draggable={false} src={placed.url} style={{ left: placed.left, top: placed.top }} />}
+            {isTrustedSender && !isInFooter && (
+                <div className="fnd-gift-staff" style={{ top: figure ? STAFF_IMAGE_TOP : STAFF_IMAGE_ALONE_TOP }}>
+                    <img alt="" draggable={false} src={staffStarImage} />
+                    <img alt="" className="fnd-gift-staff-icon" draggable={false} src={staffIconImage} />
+                </div>
+            )}
+            {placed?.key === key && (figure || !isTrustedSender) && (
+                <img
+                    alt=""
+                    draggable={false}
+                    src={placed.url}
+                    style={{
+                        left: Math.trunc(box.width / 2 - placed.width / 2),
+                        top: Math.trunc(box.height / (isTrustedSender ? 1.5 : 2) - placed.height / 2)
+                    }}
+                />
+            )}
         </div>
     );
 };

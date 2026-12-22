@@ -1,6 +1,8 @@
 import { GuideSessionFeedbackMessageComposer } from '@volt/renderer';
 import { FC } from 'react';
 import { LocalizeText, SendMessageComposer } from '../../../api';
+import guideIcon from '../../../assets/images/guide-tool/guide-icon.png';
+import feedbackImage from '../../../assets/images/guide-tool/user-feedback.png';
 import { Button, Column, Flex, Text } from '../../../common';
 
 interface GuideToolUserFeedbackViewProps {
@@ -13,12 +15,15 @@ export const GuideToolUserFeedbackView: FC<GuideToolUserFeedbackViewProps> = (pr
     const giveFeedback = (recommend: boolean) => SendMessageComposer(new GuideSessionFeedbackMessageComposer(recommend));
 
     return (
-        <div className="flex flex-col">
+        <div className="volt-guide-tool-window">
             <Flex className="volt-card-panel p-2" gap={1} justifyContent="between">
-                <Column gap={0}>
-                    <Text bold>{userName}</Text>
-                    <Text>{LocalizeText('guide.help.request.user.feedback.guide.desc')}</Text>
-                </Column>
+                <div className="volt-guide-tool-guide">
+                    <img alt="" draggable={false} src={guideIcon} />
+                    <Column gap={0}>
+                        <Text bold>{userName}</Text>
+                        <Text>{LocalizeText('guide.help.request.user.feedback.guide.desc')}</Text>
+                    </Column>
+                </div>
                 <Button disabled variant="danger">
                     {LocalizeText('guide.help.common.report.link')}
                 </Button>
@@ -30,8 +35,9 @@ export const GuideToolUserFeedbackView: FC<GuideToolUserFeedbackViewProps> = (pr
             {userName && userName.length > 0 && (
                 <>
                     <hr className="volt-card-divider m-0 mt-auto" />
-                    <div className="flex flex-col">
-                        <Text bold center>
+                    <div className="volt-guide-tool-figure-row is-feedback">
+                        <img alt="" className="volt-guide-tool-picture is-feedback" draggable={false} src={feedbackImage} />
+                        <Text bold>
                             {LocalizeText('guide.help.request.user.feedback.question')}
                         </Text>
                         <div className="flex gap-1">

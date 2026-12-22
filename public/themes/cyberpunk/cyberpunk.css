@@ -615,6 +615,13 @@ input[type='radio']:checked,
     mask-image: linear-gradient(90deg, transparent 38%, #000 72%);
 }
 
+/* The badge or chat style that comes with an offer stands in a square frame. */
+.volt-catalog-addon-badge,
+.volt-catalog-addon-badge.is-chat-style {
+    background: rgba(4, 4, 10, 0.72);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
 /* ------------------------------------------------------------------ */
 /* Inventory                                                           */
 /* ------------------------------------------------------------------ */
@@ -625,6 +632,25 @@ input[type='radio']:checked,
 
 .volt-inventory-window .volt-inventory-empty-desc {
     color: var(--lg-text-soft);
+}
+
+/* The chest pictures have round corners, so the chest thumbs are drawn as square boxes with a count bar. */
+.volt-inventory-thumb-chest-back.is-gold {
+    background: rgba(255, 190, 64, 0.2);
+    box-shadow: inset 0 0 0 1px #ffbe40;
+}
+
+.volt-inventory-thumb-chest-back.is-brown {
+    background: rgba(200, 160, 118, 0.18);
+    box-shadow: inset 0 0 0 1px #b58d66;
+}
+
+.volt-inventory-thumb-chest.is-gold {
+    background: linear-gradient(#ffd34d, #ffd34d) 0 100% / 100% 10px no-repeat;
+}
+
+.volt-inventory-thumb-chest.is-brown {
+    background: linear-gradient(#dcc0a4, #dcc0a4) 0 100% / 100% 10px no-repeat;
 }
 
 /* ------------------------------------------------------------------ */
@@ -3611,6 +3637,19 @@ img.volt-group-native__badge {
 .fnd-gift-warning {
     background: rgb(177, 0, 76);
     box-shadow: none;
+}
+
+.fnd-gift-warning.is-trusted {
+    background: #186e09;
+}
+
+.volt-furni-gift .fnd-gift-card.is-staff {
+    background: linear-gradient(90deg, #3a2600 0 71px, #ffbe40 71px 72px, var(--lg-card) 72px);
+    box-shadow: inset 0 0 0 1px rgba(255, 190, 64, 0.6);
+}
+
+.volt-pet-infostand__skill-level {
+    filter: none;
 }
 
 @layer volt-theme-force {
