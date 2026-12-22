@@ -12,6 +12,7 @@ import {
 import { CSSProperties, FC, ReactElement, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { GetConfigurationValue, IsTouchLayout, LocalizeText, SendMessageComposer, useVoltLayout } from '../../api';
 import imgAchievements from '../../assets/images/vault/achievements.png';
+import imgAgency from '../../assets/images/vault/agency.png';
 import imgBonusbag from '../../assets/images/vault/bonusbag.png';
 import imgDailygift from '../../assets/images/vault/dailygift.png';
 import imgDonations from '../../assets/images/vault/donations.png';
@@ -22,7 +23,9 @@ import imgGames from '../../assets/images/vault/games.png';
 import imgHcpayday from '../../assets/images/vault/hcpayday.png';
 import imgLevel from '../../assets/images/vault/levelprogression.png';
 import imgMarketplace from '../../assets/images/vault/marketplace.png';
+import imgSnowstorm from '../../assets/images/vault/snowstorm.png';
 import imgSurprise from '../../assets/images/vault/surprise.png';
+import imgWiredChest from '../../assets/images/vault/wiredchest.png';
 import { VoltCardHeaderView, VoltCardView } from '../../common';
 import { NativeText } from '../../common/native-text/NativeText';
 import { useMessageEvent, useNotification, usePurse, useVoltEvent } from '../../hooks';
@@ -48,7 +51,8 @@ interface EarningCategory {
     img: string;
     // The slots vault_view_xml lays out for the row.
     slots: SlotKind[];
-    needsGameEarnings?: boolean;
+    // The config key that shows the row without rewards, or null for a row that only shows with rewards.
+    shownBy?: string | null;
 }
 
 const CLAIM_ALL = -1;
@@ -58,14 +62,17 @@ const CREDITS = 1;
 // vault_view_xml order. Amounts and the claimable state come from the server (IncomeRewardStatusEvent).
 const CATEGORIES: EarningCategory[] = [
     { id: 1, textKey: 'earnings.dailygift.label', label: 'Daily gift', img: imgDailygift, slots: ['duckets'] },
-    { id: 11, textKey: 'earnings.games.label', label: 'Games', img: imgGames, slots: ['credits'], needsGameEarnings: true },
+    { id: 11, textKey: 'earnings.games.label', label: 'Games', img: imgGames, slots: ['credits'], shownBy: 'wired.game_earnings' },
+    { id: 12, textKey: 'earnings.wiredchest.label', label: 'Wired chests', img: imgWiredChest, slots: ['credits'], shownBy: null },
     { id: 2, textKey: 'earnings.achievements.label', label: 'Achievements', img: imgAchievements, slots: ['duckets', 'credits'] },
     { id: 3, textKey: 'earnings.marketplace.label', label: 'Marketplace', img: imgMarketplace, slots: ['credits'] },
     { id: 4, textKey: 'earnings.hc.label', label: 'HC payday bonus', img: imgHcpayday, slots: ['credits'] },
     { id: 5, textKey: 'earnings.levelprogression.label', label: 'Level progression', img: imgLevel, slots: ['duckets', 'credits'] },
     { id: 8, textKey: 'earnings.donations.label', label: 'Donations', img: imgDonations, slots: ['credits'] },
     { id: 7, textKey: 'earnings.bonusbag.label', label: 'Bonus bag', img: imgBonusbag, slots: ['product'] },
-    { id: 9, textKey: 'earnings.surpriseboxes.label', label: 'Surprise boxes', img: imgSurprise, slots: ['duckets', 'credits'] }
+    { id: 9, textKey: 'earnings.surpriseboxes.label', label: 'Surprise boxes', img: imgSurprise, slots: ['duckets', 'credits'] },
+    { id: 10, textKey: 'earnings.snowstorm.label', label: 'Snowstorm', img: imgSnowstorm, slots: ['duckets', 'product'], shownBy: 'games_icon_enabled' },
+    { id: 13, textKey: 'earnings.agency.label', label: 'Agencies', img: imgAgency, slots: ['credits'], shownBy: 'wired.game_earnings' }
 ];
 
 interface Slot {
@@ -169,11 +176,14 @@ export const VaultView: FC<{}> = () =>
         return map;
     }, [rewards]);
 
-    // Games stays hidden like Habbo unless wired.game_earnings is on; a games row that holds rewards is shown anyway.
-    const showGames = GetConfigurationValue<boolean>('wired.game_earnings', false);
+    // EarningsView hides these rows unless their setting is on; a row that holds rewards is shown anyway.
     const visibleCategories = useMemo(
-        () => CATEGORIES.filter((category) => !category.needsGameEarnings || showGames || rewardsByCategory.has(category.id)),
-        [rewardsByCategory, showGames]
+        () =>
+            CATEGORIES.filter(
+                ({ id, shownBy }) =>
+                    shownBy === undefined || rewardsByCategory.has(id) || (shownBy !== null && GetConfigurationValue<boolean>(shownBy, false))
+            ),
+        [rewardsByCategory]
     );
 
     const anyClaimable = useMemo(
