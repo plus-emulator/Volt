@@ -19,6 +19,7 @@ import {
     SendMessageComposer,
     Tile,
     useVoltLayout,
+    useWalkStickShown,
     walkStickTarget
 } from '../../../../api';
 import blockedCursor from '../../../../assets/images/room/walk-stick/tile-cursor-blocked.png';
@@ -59,9 +60,10 @@ type Selection = {
 
 export const WalkStickView: FC = () => {
     const isTouch = IsTouchLayout(useVoltLayout());
+    const stickShown = useWalkStickShown();
     const { roomSession } = useRoom();
     const cinematicCamera = useCinematicCameraState();
-    if (!isTouch || !roomSession || roomSession.isSpectator || (cinematicCamera?.controlled && !cinematicCamera.allowWalk)) return null;
+    if (!isTouch || !stickShown || !roomSession || roomSession.isSpectator || (cinematicCamera?.controlled && !cinematicCamera.allowWalk)) return null;
 
     return <RoomWalkStick key={roomSession.roomId} roomSession={roomSession} />;
 };
