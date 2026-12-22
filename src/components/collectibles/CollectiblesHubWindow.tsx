@@ -16,6 +16,7 @@ import { usePurse } from '../../hooks/purse';
 import { CatalogPurchaseConfirmView } from '../catalog/views/CatalogPurchaseConfirmView';
 import { CollectibleProductPreviewView } from './CollectibleProductImageView';
 import { CollectiblesCollectionsTabView } from './CollectiblesCollectionsTabView';
+import { CollectiblesEmeraldCounter } from './CollectiblesEmeraldCounter';
 import { CollectiblesMintingTabView } from './CollectiblesMintingTabView';
 import { CollectiblesRewardsTabView } from './CollectiblesRewardsTabView';
 import { CollectiblesPhoneHeader, CollectiblesPhoneTabView } from './CollectiblesPhoneView';
@@ -142,7 +143,7 @@ export const CollectiblesHubWindow: FC<{}> = () => {
                                             </div>
                                             <SlotBorder color={0xa99490} style={at(419, 18, 70, 22)}>
                                                 <SlotBorder color={0x3a2f29} style={at(1, 1, 68, 20)}>
-                                                    <div className="volt-collectibles-text is-center is-white is-counter" style={at(2, 0, 45, 20)}>{String(getCurrencyAmount(1001))}</div>
+                                                    <CollectiblesEmeraldCounter emeralds={getCurrencyAmount(1001)} />
                                                 </SlotBorder>
                                             </SlotBorder>
                                             <img alt="" className="volt-collectibles-abs" draggable={false} src={emeraldIcon} style={at(466, 17, 24, 24)} />

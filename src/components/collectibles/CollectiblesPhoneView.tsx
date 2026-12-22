@@ -7,6 +7,7 @@ import scoreBackgroundGradient from '../../assets/images/collectibles/collectabl
 import scoreBackgroundRight from '../../assets/images/collectibles/collectables-score-background-right.png';
 import scoreElement2 from '../../assets/images/collectibles/collectables-score-element2.png';
 import emeraldIcon from '../../assets/images/collectibles/pursearea-mid-emerald-icon.png';
+import { CollectiblesEmeraldCounter } from './CollectiblesEmeraldCounter';
 import { at, HubLoadingView, SlotBorder, TintedBitmap } from './CollectiblesSkinView';
 
 /** The phone layout stacks the hub in one column: the score header, a tab row and a scrolling tab body. */
@@ -91,7 +92,7 @@ export const CollectiblesPhoneHeader: FC<CollectiblesPhoneHeaderProps> = ({ leve
             <div className="volt-collectibles-phone-emeralds">
                 <SlotBorder color={0xa99490} style={at(0, 0, 70, 22)}>
                     <SlotBorder color={0x3a2f29} style={at(1, 1, 68, 20)}>
-                        <div className="volt-collectibles-text is-center is-white is-counter" style={at(2, 0, 45, 20)}>{String(emeralds)}</div>
+                        <CollectiblesEmeraldCounter emeralds={emeralds} />
                     </SlotBorder>
                 </SlotBorder>
                 <img alt="" className="volt-collectibles-abs" draggable={false} src={emeraldIcon} style={at(47, -1, 24, 24)} />

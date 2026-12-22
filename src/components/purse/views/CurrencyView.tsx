@@ -1,10 +1,11 @@
 import { CreateLinkEvent } from '@volt/renderer';
-import { FC, useCallback, useMemo } from 'react';
-import { CatalogPageName, GetConfigurationValue, LocalizeFormattedNumber, LocalizeShortNumber, localizeWithFallback, OpenUrl } from '../../../api';
+import { FC, useCallback, useRef } from 'react';
+import { CatalogPageName, GetConfigurationValue, LocalizeFormattedNumber, localizeWithFallback, OpenUrl } from '../../../api';
 import creditsIcon from '../../../assets/images/purse/air/credits.png';
 import diamondIcon from '../../../assets/images/purse/air/diamond.png';
 import ducketsIcon from '../../../assets/images/purse/air/duckets.png';
 import { LayoutCurrencyIcon } from '../../../common';
+import { getAmountForms, useFittingAmounts } from '../../../hooks';
 
 interface CurrencyViewProps {
     type: number;
@@ -25,10 +26,13 @@ const TOOLTIP_KEYS: Record<number, [string, string]> = {
     5: ['achievements.activitypoint.5', 'Diamonds']
 };
 
+// The amount keeps its right edge, so its field runs from the left edge of the row to that edge.
+const getAmountWidth = (element: HTMLElement) => element.offsetLeft + element.offsetWidth;
+
 export const CurrencyView: FC<CurrencyViewProps> = (props) => {
     const { type = -1, amount = -1, short = false } = props;
-    // The v75 purse prints balance.toString(); the short form is only for currency.display.number.short.
-    const displayAmount = useMemo(() => (short ? LocalizeShortNumber(amount).toLowerCase() : amount.toString()), [amount, short]);
+    const amountRef = useRef<HTMLSpanElement>(null);
+    const [displayAmount] = useFittingAmounts(amountRef, [getAmountForms(amount, amount.toString(), short)], getAmountWidth);
     const airIcon = AIR_PURSE_ICONS[type];
     const tooltip = TOOLTIP_KEYS[type] ? localizeWithFallback(TOOLTIP_KEYS[type][0], TOOLTIP_KEYS[type][1]) : undefined;
 
@@ -55,11 +59,13 @@ export const CurrencyView: FC<CurrencyViewProps> = (props) => {
         <div className={`volt-purse-currency group relative volt-purse-currency--${type}`}>
             <button type="button" aria-label={tooltip} className={`volt-purse-button allcurrencypurse currency-info currency-${type}`} onClick={onClick}>
                 <span className="volt-purse-button__clip">
-                    <span className="volt-purse-button__amount currency-text">{displayAmount}</span>
+                    <span ref={amountRef} data-amount className="volt-purse-button__amount currency-text">
+                        {displayAmount}
+                    </span>
                 </span>
                 {airIcon ? <img src={airIcon} alt="" className="volt-purse-air-currency" /> : <LayoutCurrencyIcon type={type} />}
             </button>
-            {short && (
+            {(short || displayAmount !== amount.toString()) && (
                 <div
                     role="tooltip"
                     className="pointer-events-none absolute right-full top-1/2 z-50 mr-2 -translate-y-1/2 whitespace-nowrap rounded bg-black/80 px-2 py-1 text-xs text-white opacity-0 shadow transition-opacity duration-150 group-hover:opacity-100"
