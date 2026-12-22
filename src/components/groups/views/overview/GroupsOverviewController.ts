@@ -1,18 +1,15 @@
 import { GROUPS_PAGE_SIZE, GroupListDataSource, GroupListRequest, GroupListResult, GroupRow, GroupSummaryData } from './GroupListDataSource';
 
+export const LAST_PERSONAL_LIST = 2;
 export const INVITATIONS_LIST = 3;
 export const FIRST_LIST = 4;
 export const NEW_LIST = 5;
+const SORT_NEWEST_JOIN = 3;
 const SEARCH_MAX_LENGTH = 30;
 const SEARCH_DELAY_MS = 300;
 
 export interface GroupsOverviewPorts {
     request: GroupListRequest;
-    respond: (invitationId: number, answer: number) => void;
-    rejectAll: () => void;
-    /** A notification bubble with a `groups.*` text key and an optional link. */
-    notify: (key: string, link?: string) => void;
-    confirmRejectAll: (onConfirm: () => void, onCancel: () => void) => void;
     pendingCount: () => number;
     changed: () => void;
 }
@@ -30,12 +27,13 @@ export class GroupsOverviewController {
     public listType = FIRST_LIST;
     public pageIndex = 0;
     public search = '';
+    /** Shared by the personal lists; the server sorts. */
+    public sortOrder = SORT_NEWEST_JOIN;
     public entries: GroupRow[] = [];
     public totalResults = 0;
     public loading = false;
     /** The result code of a failed page, 0 when the page loaded. */
     public errorCode = 0;
-    public rejectAllPending = false;
     /** Counts the delivered pages; the list scrolls back to the top on each one. */
     public pageVersion = 0;
 
@@ -43,9 +41,7 @@ export class GroupsOverviewController {
     private waiting = false;
     private pageLoaded = false;
     private refreshQueued = false;
-    private confirmOpen = false;
     private searchTimer: ReturnType<typeof setTimeout> = null;
-    private pendingAnswers = new Set<number>();
     private removedInvitations = new Set<number>();
     private readonly dataSource: GroupListDataSource;
 
@@ -57,16 +53,15 @@ export class GroupsOverviewController {
         return Math.max(1, Math.ceil(this.totalResults / GROUPS_PAGE_SIZE));
     }
 
-    public isAnswerPending(invitationId: number): boolean {
-        return this.rejectAllPending || this.pendingAnswers.has(invitationId);
+    public get isPersonalList(): boolean {
+        return this.listType <= LAST_PERSONAL_LIST;
     }
 
-    /** Opening keeps the last list, page and search unless the list was changed from outside. */
-    public show(listType: number): void {
+    /** Opening keeps the last list, page and search unless it has to show the invitations. */
+    public show(showInvites: boolean): void {
         this.visible = true;
-        this.stopSearchTimer();
 
-        if (listType !== this.listType) this.resetList(listType);
+        if (showInvites) this.resetList(INVITATIONS_LIST);
 
         this.requestPage();
     }
@@ -80,6 +75,14 @@ export class GroupsOverviewController {
 
         this.stopSearchTimer();
         this.resetList(listType);
+        this.requestPage();
+    }
+
+    public selectSortOrder(sortOrder: number): void {
+        if (sortOrder === this.sortOrder) return;
+
+        this.sortOrder = sortOrder;
+        this.pageIndex = 0;
         this.requestPage();
     }
 
@@ -131,58 +134,18 @@ export class GroupsOverviewController {
         this.requestPage();
     }
 
-    public respond(invitationId: number, accept: boolean): void {
-        if (this.isAnswerPending(invitationId)) return;
-
-        this.pendingAnswers.add(invitationId);
-        this.ports.respond(invitationId, accept ? 0 : 1);
-        this.ports.changed();
-    }
-
-    public rejectAll(): void {
-        if (this.ports.pendingCount() === 0 || this.rejectAllPending || this.confirmOpen) return;
-
-        this.confirmOpen = true;
-        this.ports.confirmRejectAll(
-            () => {
-                this.confirmOpen = false;
-
-                if (this.ports.pendingCount() === 0 || this.rejectAllPending) return;
-
-                this.rejectAllPending = true;
-                this.ports.rejectAll();
-                this.ports.changed();
-            },
-            () => (this.confirmOpen = false)
-        );
-    }
-
     public onInvitationAction(result: GroupInvitationAction): void {
         if (result.action === 3) {
-            this.rejectAllPending = false;
+            if (result.resultCode !== 0 || this.listType !== INVITATIONS_LIST) return;
 
-            if (result.resultCode === 0) {
-                if (this.listType === INVITATIONS_LIST) {
-                    this.pageIndex = 0;
-                    this.refreshVisiblePage();
-                }
-
-                this.ports.notify('groups.invitation.reject_all.done');
-            } else {
-                this.ports.notify(`groups.result.${result.resultCode}`);
-            }
-
-            this.ports.changed();
+            this.pageIndex = 0;
+            this.refreshVisiblePage();
 
             return;
         }
 
-        // The invitation popup answers its own invitations and shows their errors; the overview reports only the answers it sent.
-        const answeredHere = this.pendingAnswers.delete(result.invitationId);
-
         if (!result.keepInvitation && result.action !== 2) this.removeInvitation(result.invitationId);
         if (result.group) this.updateGroup(result.group);
-        if (result.resultCode !== 0 && answeredHere) this.ports.notify(`groups.result.${result.resultCode}`, 'groups/invites');
 
         this.ports.changed();
     }
@@ -275,6 +238,7 @@ export class GroupsOverviewController {
         this.dataSource.requestPage(
             this.listType,
             this.search,
+            this.isPersonalList ? this.sortOrder : 0,
             this.pageIndex,
             (entries, pageIndex, totalResults) => this.onPageData(entries, pageIndex, totalResults),
             (resultCode) => this.onPageError(resultCode)

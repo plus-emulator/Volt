@@ -98,7 +98,7 @@ export const GroupText: FC<GroupTextProps> = ({
 export const flatText = (size: number, extra: Partial<NativeFontStyle> = {}): Partial<NativeFontStyle> => ({ size, sharpness: 0, thickness: 0, ...extra });
 
 interface GroupBoxProps {
-    kind: 'white' | 'outline' | 'yellow' | 'red' | 'gray' | 'cc' | 'slot' | 'tan' | 'dark';
+    kind: 'white' | 'outline' | 'yellow' | 'red' | 'gray' | 'cc' | 'slot' | 'tan' | 'muted' | 'hovered' | 'dark';
     onClick?: () => void;
     x: number;
     y: number;
@@ -108,7 +108,7 @@ interface GroupBoxProps {
     children?: ReactNode;
 }
 
-/** border style 0 (white, or tinted 0xffc300 / 0xcc0000 / 0xaaaaaa), 5 (outline), or style 3 (slot) white or tinted 0xe9e9e1 / 0xbebba5. */
+/** border style 0 (white, or tinted 0xffc300 / 0xcc0000 / 0xaaaaaa), 5 (outline), or style 3 (slot) white or tinted 0xe9e9e1 / 0xd6d7ce / 0xd8d6c9 / 0xbebba5. */
 export const GroupBox: FC<GroupBoxProps> = ({ kind, x, y, width, height, className = '', onClick, children }) => (
     <div className={`volt-group-native__box is-${kind} ${className}`} style={{ left: x, top: y, width, height }} onClick={onClick}>
         {children}

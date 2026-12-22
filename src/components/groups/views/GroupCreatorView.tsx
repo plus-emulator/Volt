@@ -1,5 +1,5 @@
-import { GroupBadgePartsComposer, GroupBuyComposer, GroupBuyDataComposer, GroupBuyDataEvent } from '@volt/renderer';
-import { FC, useEffect, useState } from 'react';
+import { FlatCreatedEvent, GroupBaseRoom, GroupBuyComposer, GroupBuyDataComposer, GroupBuyDataEvent, UserPermissionsEvent } from '@volt/renderer';
+import { FC, useEffect, useRef, useState } from 'react';
 import { CreateLinkEvent, GroupBadgePart, HasHabboClub, IGroupData, LocalizeText, SendMessageComposer } from '../../../api';
 import creditIcon from '../../../assets/images/groups/native/gcreate_icon_credit.png';
 import vipIcon from '../../../assets/images/groups/native/icon-vip-square.png';
@@ -12,20 +12,21 @@ import { GroupTabCreatorConfirmationView } from './tabs/GroupTabCreatorConfirmat
 import { GroupTabIdentityView } from './tabs/GroupTabIdentityView';
 
 interface GroupCreatorViewProps {
+    /** The request that opened the window; a new one starts again. */
+    request: object;
     onClose: () => void;
 }
 
-let isBuyingGroup = false;
-
 export const GroupCreatorView: FC<GroupCreatorViewProps> = (props) => {
-    const { onClose = null } = props;
+    const { request, onClose = null } = props;
     const [currentTab, setCurrentTab] = useState<number>(1);
     const [closeAction, setCloseAction] = useState<{ action: () => boolean }>(null);
     const [groupData, setGroupData] = useState<IGroupData>(null);
-    const [availableRooms, setAvailableRooms] = useState<{ id: number; name: string }[]>(null);
+    const [availableRooms, setAvailableRooms] = useState<GroupBaseRoom[]>(null);
+    const warnedRoomId = useRef(0);
     const [purchaseCost, setPurchaseCost] = useState<number>(0);
     const { groupCustomize = null } = useGroup();
-    const hasClub = HasHabboClub();
+    const [hasClub, setHasClub] = useState(HasHabboClub);
 
     const onCloseClose = () => {
         setCloseAction(null);
@@ -35,15 +36,10 @@ export const GroupCreatorView: FC<GroupCreatorViewProps> = (props) => {
     };
 
     const buyGroup = () => {
-        if (!groupData || isBuyingGroup) return;
-
         // The badge step does not let a badge without a base through; a list that still lacks one is never sent.
         const badge = GroupBadgePart.serialize(groupData.groupBadgeParts, groupCustomize);
 
         if (!badge) return;
-
-        isBuyingGroup = true;
-        setTimeout(() => (isBuyingGroup = false), 5000);
 
         SendMessageComposer(
             new GroupBuyComposer(
@@ -58,14 +54,14 @@ export const GroupCreatorView: FC<GroupCreatorViewProps> = (props) => {
     };
 
     const previousStep = () => {
-        if (closeAction && closeAction.action) {
-            if (!closeAction.action()) return;
-        }
-
         if (currentTab === 1) {
             onCloseClose();
 
             return;
+        }
+
+        if (closeAction && closeAction.action) {
+            if (!closeAction.action()) return;
         }
 
         setCurrentTab((value) => value - 1);
@@ -82,21 +78,31 @@ export const GroupCreatorView: FC<GroupCreatorViewProps> = (props) => {
     useMessageEvent<GroupBuyDataEvent>(GroupBuyDataEvent, (event) => {
         const parser = event.getParser();
 
-        const rooms: { id: number; name: string }[] = [];
-
-        parser.availableRooms.forEach((name, id) => rooms.push({ id, name }));
-
         const groupBadgeParts = parser.badgeParts.map((part) =>
             new GroupBadgePart(part.isBase ? GroupBadgePart.BASE : GroupBadgePart.SYMBOL, part.key, part.color, part.position)
         );
 
         setGroupData((previous) => ({ ...previous, groupBadgeParts }));
-        setAvailableRooms(rooms);
+        setAvailableRooms(parser.availableRooms);
         setPurchaseCost(parser.groupCost);
     });
 
+    // A room made meanwhile comes first in the list, and the user picks again.
+    useMessageEvent<FlatCreatedEvent>(FlatCreatedEvent, (event) => {
+        const { roomId, roomName } = event.getParser();
+
+        if (!availableRooms) return;
+
+        setAvailableRooms([{ roomId, roomName, hasControllers: false }, ...availableRooms]);
+        setGroupData((previous) => ({ ...previous, groupHomeroomId: -1 }));
+    });
+
+    useMessageEvent<UserPermissionsEvent>(UserPermissionsEvent, () => setHasClub(HasHabboClub()));
+
     useEffect(() => {
         setCurrentTab(1);
+        setAvailableRooms(null);
+        warnedRoomId.current = 0;
 
         setGroupData({
             groupId: -1,
@@ -105,15 +111,15 @@ export const GroupCreatorView: FC<GroupCreatorViewProps> = (props) => {
             groupHomeroomId: -1,
             groupState: 1,
             groupCanMembersDecorate: true,
+            groupAllowsPrivateInvitations: false,
             groupColors: [],
             groupBadgeParts: []
         });
 
         SendMessageComposer(new GroupBuyDataComposer());
-        SendMessageComposer(new GroupBadgePartsComposer());
-    }, [setGroupData]);
+    }, [request]);
 
-    if (!groupData) return null;
+    if (!groupData || !availableRooms) return null;
 
     return (
         <GroupManagementWindow
@@ -122,10 +128,11 @@ export const GroupCreatorView: FC<GroupCreatorViewProps> = (props) => {
             headerImageStep={currentTab}
             step={currentTab}
             uniqueKey="group-creator"
+            activation={request}
             onClose={onCloseClose}
         >
             {currentTab === 1 && (
-                <GroupTabIdentityView availableRooms={availableRooms} groupData={groupData} isCreator={true} setCloseAction={setCloseAction} setGroupData={setGroupData} />
+                <GroupTabIdentityView availableRooms={availableRooms} groupData={groupData} isCreator={true} setCloseAction={setCloseAction} setGroupData={setGroupData} warnedRoomId={warnedRoomId} />
             )}
             {currentTab === 2 && <GroupTabBadgeView groupData={groupData} setCloseAction={setCloseAction} setGroupData={setGroupData} />}
             {currentTab === 3 && <GroupTabColorsView groupData={groupData} setCloseAction={setCloseAction} setGroupData={setGroupData} />}

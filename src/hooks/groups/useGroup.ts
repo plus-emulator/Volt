@@ -1,5 +1,5 @@
-import { GroupBadgePartsComposer, GroupBadgePartsEvent } from '@volt/renderer';
-import { useEffect, useState } from 'react';
+import { GroupBadgePartsComposer, GroupBadgePartsEvent, GroupBuyDataEvent, GroupSettingsEvent } from '@volt/renderer';
+import { useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { IGroupCustomize, SendMessageComposer } from '../../api';
 import { useMessageEvent } from '../events';
@@ -27,9 +27,14 @@ const useGroupState = () => {
         setGroupCustomize(customize);
     });
 
-    useEffect(() => {
-        SendMessageComposer(new GroupBadgePartsComposer());
-    }, []);
+    // Asked for once, when a group window that needs it opens.
+    const requestOnce = () => {
+        if (!groupCustomize) SendMessageComposer(new GroupBadgePartsComposer());
+    };
+
+    useMessageEvent<GroupBuyDataEvent>(GroupBuyDataEvent, requestOnce);
+
+    useMessageEvent<GroupSettingsEvent>(GroupSettingsEvent, requestOnce);
 
     return { groupCustomize };
 };

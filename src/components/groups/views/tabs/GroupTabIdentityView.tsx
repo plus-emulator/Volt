@@ -1,9 +1,8 @@
-import { CreateLinkEvent, GroupSaveInformationComposer } from '@volt/renderer';
-import { Dispatch, FC, SetStateAction, useCallback, useEffect, useState } from 'react';
-import { GetGroupMembers, GroupBadgePart, IGroupData, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
+import { CreateLinkEvent, GroupBaseRoom, GroupSaveInformationComposer } from '@volt/renderer';
+import { Dispatch, FC, RefObject, SetStateAction, useCallback, useEffect, useState } from 'react';
+import { GetGroupMembers, IGroupData, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
 import { LayoutBadgeImageView } from '../../../../common';
 import { HabboDropMenuView } from '../../../../common/dropmenu/HabboDropMenuView';
-import { useGroup } from '../../../../hooks';
 import { useGroupAlert } from '../GroupNativeAlertView';
 import { flatText, GroupBox, GroupInput, GroupText } from '../GroupNativeLayout';
 
@@ -12,25 +11,34 @@ interface GroupTabIdentityViewProps {
     setGroupData: Dispatch<SetStateAction<IGroupData>>;
     setCloseAction: Dispatch<SetStateAction<{ action: () => boolean }>>;
     isCreator?: boolean;
-    availableRooms?: { id: number; name: string }[];
+    availableRooms?: GroupBaseRoom[];
+    /** The room whose rights warning was shown last; it is shown once for a room. */
+    warnedRoomId?: RefObject<number>;
 }
+
+const NO_ROOMS: GroupBaseRoom[] = [];
 
 // step_cont_1 sits at client y=128; every rectangle below is the layout rectangle inside it.
 const STEP_Y = 128;
 
 export const GroupTabIdentityView: FC<GroupTabIdentityViewProps> = (props) => {
-    const { groupData = null, setGroupData = null, setCloseAction = null, isCreator = false, availableRooms = [] } = props;
+    const { groupData = null, setGroupData = null, setCloseAction = null, isCreator = false, availableRooms = NO_ROOMS, warnedRoomId = null } = props;
     const [groupName, setGroupName] = useState<string>('');
     const [groupDescription, setGroupDescription] = useState<string>('');
     const [groupHomeroomId, setGroupHomeroomId] = useState<number>(-1);
     const showAlert = useGroupAlert();
-    const { groupCustomize = null } = useGroup();
 
     const saveIdentity = useCallback(() => {
         if (!groupData) return false;
         if (isCreator && (!groupName.length || groupHomeroomId <= 0))
         {
             showAlert({ title: LocalizeText('group.edit.error.title'), message: LocalizeText('group.edit.error.no.name.or.room.selected') });
+            return false;
+        }
+        if (isCreator && warnedRoomId.current !== groupHomeroomId && availableRooms.find((room) => room.roomId === groupHomeroomId)?.hasControllers)
+        {
+            warnedRoomId.current = groupHomeroomId;
+            showAlert({ title: LocalizeText('group.edit.error.warning'), message: LocalizeText('group.edit.error.controllers') });
             return false;
         }
         if (groupName.length > 30 || groupDescription.length >= 255)
@@ -62,13 +70,14 @@ export const GroupTabIdentityView: FC<GroupTabIdentityViewProps> = (props) => {
         setGroupData(prevValue => ({ ...prevValue, groupName, groupDescription }));
 
         return true;
-    }, [groupData, groupName, groupDescription, groupHomeroomId, setGroupData, showAlert, isCreator]);
+    }, [groupData, groupName, groupDescription, groupHomeroomId, setGroupData, showAlert, isCreator, availableRooms, warnedRoomId]);
 
     useEffect(() => {
         setGroupName(groupData.groupName || '');
         setGroupDescription(groupData.groupDescription || '');
-        setGroupHomeroomId(groupData.groupHomeroomId);
-    }, [groupData.groupId, groupData.groupName, groupData.groupDescription, groupData.groupHomeroomId]);
+    }, [groupData.groupId, groupData.groupName, groupData.groupDescription]);
+
+    useEffect(() => setGroupHomeroomId(groupData.groupHomeroomId), [groupData.groupHomeroomId, availableRooms]);
 
     useEffect(() => {
         setCloseAction({ action: saveIdentity });
@@ -85,7 +94,7 @@ export const GroupTabIdentityView: FC<GroupTabIdentityViewProps> = (props) => {
                     <GroupBox height={94} kind="white" width={94} x={17} y={11}>
                         <GroupBox height={86} kind="tan" width={86} x={4} y={4} />
                         <div className="volt-group-native__badge" style={{ left: 27, top: 27 }}>
-                            <LayoutBadgeImageView badgeCode={GroupBadgePart.getBadgeCode(groupData.groupBadgeParts, groupCustomize)} isGroup={true} />
+                            <LayoutBadgeImageView badgeCode={groupData.groupBadgeCode} isGroup={true} />
                         </div>
                     </GroupBox>
                     <GroupText
@@ -97,9 +106,7 @@ export const GroupTabIdentityView: FC<GroupTabIdentityViewProps> = (props) => {
                         width={94}
                         x={17}
                         y={110}
-                        onClick={() => {
-                            if (saveIdentity()) GetGroupMembers(groupData.groupId);
-                        }}
+                        onClick={() => GetGroupMembers(groupData.groupId)}
                     />
                 </>
             )}
@@ -114,7 +121,7 @@ export const GroupTabIdentityView: FC<GroupTabIdentityViewProps> = (props) => {
                         className="volt-group-native__dropmenu"
                         popupClassName="volt-group-native__dropmenu-popup"
                         label={LocalizeText('group.edit.base')}
-                        options={[{ value: -1, label: LocalizeText('group.edit.base.select.room') }, ...(availableRooms ?? []).map((room) => ({ value: room.id, label: room.name }))]}
+                        options={[{ value: -1, label: LocalizeText('group.edit.base.select.room') }, ...availableRooms.map((room) => ({ value: room.roomId, label: room.roomName }))]}
                         style={{ left: 126, top: 188, width: 247, height: 26 }}
                         value={groupHomeroomId > 0 ? groupHomeroomId : -1}
                         onSelect={(value) => setGroupHomeroomId(Number(value))}

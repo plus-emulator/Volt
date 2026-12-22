@@ -8,7 +8,8 @@ import { useGroupAlert } from '../GroupNativeAlertView';
 import { GroupBox, GroupButton, GroupText } from '../GroupNativeLayout';
 
 interface GroupTabBadgeViewProps {
-    skipDefault?: boolean;
+    /** The parts the Reset button puts back; a new group has no such button. */
+    savedParts?: GroupBadgePart[];
     setCloseAction: Dispatch<SetStateAction<{ action: () => boolean }>>;
     groupData: IGroupData;
     setGroupData: Dispatch<SetStateAction<IGroupData>>;
@@ -18,12 +19,13 @@ interface GroupTabBadgeViewProps {
 const STEP_Y = 110;
 
 export const GroupTabBadgeView: FC<GroupTabBadgeViewProps> = (props) => {
-    const { groupData = null, setGroupData = null, setCloseAction = null, skipDefault = null } = props;
+    const { groupData = null, setGroupData = null, setCloseAction = null, savedParts = null } = props;
     const [badgeParts, setBadgeParts] = useState<GroupBadgePart[]>(null);
+    const [previewParts, setPreviewParts] = useState<GroupBadgePart[]>(null);
     const { groupCustomize = null } = useGroup();
     const showAlert = useGroupAlert();
 
-    const getModifiedBadgeCode = () => GroupBadgePart.getBadgeCode(badgeParts, groupCustomize);
+    const getModifiedBadgeCode = () => GroupBadgePart.getBadgeCode(previewParts ?? badgeParts, groupCustomize);
 
     const saveBadge = useCallback(() => {
         if (!groupData || !badgeParts || !badgeParts.length) return false;
@@ -102,17 +104,17 @@ export const GroupTabBadgeView: FC<GroupTabBadgeViewProps> = (props) => {
                     <LayoutBadgeImageView badgeCode={getModifiedBadgeCode()} isGroup={true} />
                 </div>
             </GroupBox>
-            {groupData.groupId > 0 && (
+            {savedParts && (
                 <GroupButton
                     height={29}
                     label={LocalizeText('group.edit.reset.badge')}
                     width={94}
                     x={17}
                     y={135}
-                    onClick={() => setBadgeParts([...groupData.groupBadgeParts])}
+                    onClick={() => setBadgeParts([...savedParts])}
                 />
             )}
-            <GroupBadgeCreatorView badgeParts={badgeParts} setBadgeParts={setBadgeParts} />
+            <GroupBadgeCreatorView badgeParts={badgeParts} setBadgeParts={setBadgeParts} setPreviewParts={setPreviewParts} />
         </div>
     );
 };

@@ -153,6 +153,16 @@
     border-image: url('../../assets/images/groups/native/border-slot-e9e9e1.png') 3 fill / 3px stretch;
 }
 
+.volt-group-native__box.is-muted::before {
+    border-width: 3px;
+    border-image: url('../../assets/images/groups/native/border-slot-d6d7ce.png') 3 fill / 3px stretch;
+}
+
+.volt-group-native__box.is-hovered::before {
+    border-width: 3px;
+    border-image: url('../../assets/images/groups/native/border-slot-d8d6c9.png') 3 fill / 3px stretch;
+}
+
 .volt-group-native__box.is-dark::before {
     border-width: 3px;
     border-image: url('../../assets/images/groups/native/border-slot-bebba5.png') 3 fill / 3px stretch;
@@ -712,6 +722,21 @@ textarea.volt-group-native__input::-webkit-scrollbar {
 
 .volt-group-native__check.is-checkbox.is-checked {
     background-image: url('../../assets/images/groups/native/checkbox-checked.png');
+}
+
+.volt-group-native__invitations {
+    position: absolute;
+    left: 16px;
+    top: 234px;
+    width: 170px;
+    height: 89px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.volt-group-native__invitations:disabled {
+    opacity: 0.5;
 }
 
 .volt-group-native__type-icon {

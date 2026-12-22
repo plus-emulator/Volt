@@ -1,7 +1,8 @@
-import { GroupInformationEvent, GroupSettingsEvent, HabboGroupDeactivatedMessageEvent } from '@volt/renderer';
+import { GroupSettingsEvent, HabboGroupDeactivatedMessageEvent } from '@volt/renderer';
 import { FC, useState } from 'react';
 import { GroupBadgePart, IGroupData, LocalizeText } from '../../../api';
 import { useMessageEvent } from '../../../hooks';
+import { useGroupsWindowStore } from '../../../state';
 import { GroupManagementWindow } from './GroupManagementWindow';
 import { GroupText } from './GroupNativeLayout';
 import { GroupTabBadgeView } from './tabs/GroupTabBadgeView';
@@ -9,7 +10,8 @@ import { GroupTabColorsView } from './tabs/GroupTabColorsView';
 import { GroupTabIdentityView } from './tabs/GroupTabIdentityView';
 import { GroupTabSettingsView } from './tabs/GroupTabSettingsView';
 
-const TABS: number[] = [1, 2, 3, 5];
+const SETTINGS_TAB = 5;
+const TABS: number[] = [1, 2, 3, SETTINGS_TAB];
 
 // edit_guild_tab_context sits at (-6, 89); its tab_buttons scale to their captions: [x, width, caption shift] as drawn by the v75 client.
 const TAB_RECTS: [number, number, number][] = [
@@ -23,10 +25,18 @@ export const GroupManagerView: FC<{}> = (props) => {
     const [currentTab, setCurrentTab] = useState<number>(1);
     const [closeAction, setCloseAction] = useState<{ action: () => boolean }>(null);
     const [groupData, setGroupData] = useState<IGroupData>(null);
+    // The group as the server sent it; the Reset buttons go back to it.
+    const [openedData, setOpenedData] = useState<IGroupData>(null);
     const [isOwner, setIsOwner] = useState(false);
 
     // GuildManagementWindowCtrl.saveView: the tab being left is validated and sent, changed or not; a viewer who is not the owner sends nothing.
-    const saveTab = () => !isOwner || !closeAction?.action || closeAction.action();
+    const saveTab = () => {
+        const isSaved = !isOwner || !closeAction?.action || closeAction.action();
+
+        if (isSaved && currentTab !== SETTINGS_TAB) useGroupsWindowStore.getState().addSavedLook();
+
+        return isSaved;
+    };
 
     const onClose = () => {
         if (!saveTab()) return;
@@ -41,24 +51,6 @@ export const GroupManagerView: FC<{}> = (props) => {
         setCurrentTab(tab);
     };
 
-    useMessageEvent<GroupInformationEvent>(GroupInformationEvent, (event) => {
-        const parser = event.getParser();
-
-        if (!groupData || groupData.groupId !== parser.id) return;
-
-        setGroupData((prevValue) => {
-            const newValue = { ...prevValue };
-
-            newValue.groupName = parser.title;
-            newValue.groupDescription = parser.description;
-            newValue.groupState = parser.type;
-            newValue.groupCanMembersDecorate = parser.canMembersDecorate;
-            newValue.groupMembersCount = parser.membersCount;
-
-            return newValue;
-        });
-    });
-
     useMessageEvent<GroupSettingsEvent>(GroupSettingsEvent, (event) => {
         const parser = event.getParser();
 
@@ -71,17 +63,23 @@ export const GroupManagerView: FC<{}> = (props) => {
         setCurrentTab(1);
         setCloseAction(null);
         setIsOwner(parser.isOwner);
-        setGroupData({
+
+        const data: IGroupData = {
             groupId: parser.id,
             groupName: parser.title,
             groupDescription: parser.description,
             groupHomeroomId: parser.roomId,
             groupState: parser.state,
             groupCanMembersDecorate: parser.canMembersDecorate,
+            groupAllowsPrivateInvitations: parser.allowPrivateInvitations,
             groupMembersCount: parser.membersCount,
+            groupBadgeCode: parser.badgeCode,
             groupColors: [parser.colorA, parser.colorB],
             groupBadgeParts
-        });
+        };
+
+        setGroupData(data);
+        setOpenedData(data);
     });
 
     useMessageEvent<HabboGroupDeactivatedMessageEvent>(HabboGroupDeactivatedMessageEvent, (event) =>
@@ -117,12 +115,14 @@ export const GroupManagerView: FC<{}> = (props) => {
                 )
             }
             uniqueKey="group-manager"
+            activation={openedData}
             onClose={onClose}
+            onDeactivate={saveTab}
         >
             {currentTab === 1 && <GroupTabIdentityView groupData={groupData} setCloseAction={setCloseAction} setGroupData={setGroupData} />}
-            {currentTab === 2 && <GroupTabBadgeView groupData={groupData} setCloseAction={setCloseAction} setGroupData={setGroupData} skipDefault={true} />}
-            {currentTab === 3 && <GroupTabColorsView groupData={groupData} setCloseAction={setCloseAction} setGroupData={setGroupData} />}
-            {currentTab === 5 && <GroupTabSettingsView groupData={groupData} setCloseAction={setCloseAction} setGroupData={setGroupData} />}
+            {currentTab === 2 && <GroupTabBadgeView groupData={groupData} setCloseAction={setCloseAction} setGroupData={setGroupData} savedParts={openedData.groupBadgeParts} />}
+            {currentTab === 3 && <GroupTabColorsView groupData={groupData} savedColors={openedData.groupColors} setCloseAction={setCloseAction} setGroupData={setGroupData} />}
+            {currentTab === SETTINGS_TAB && <GroupTabSettingsView groupData={groupData} setCloseAction={setCloseAction} setGroupData={setGroupData} />}
         </GroupManagementWindow>
     );
 };

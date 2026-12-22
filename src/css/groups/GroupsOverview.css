@@ -20,6 +20,7 @@
 .volt-groups-overview__header,
 .volt-groups-overview__navigation,
 .volt-groups-overview__search,
+.volt-groups-overview__sort,
 .volt-groups-overview__reject-all,
 .volt-groups-overview__list,
 .volt-groups-overview__page {
@@ -152,6 +153,13 @@
 .volt-groups-overview__search {
     left: 195px;
     top: 130px;
+}
+
+.volt-groups-overview__sort {
+    left: 508px;
+    top: 132px;
+    width: 185px;
+    height: 25px;
 }
 
 .volt-groups-overview__reject-all {

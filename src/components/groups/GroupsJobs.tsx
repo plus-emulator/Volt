@@ -1,11 +1,8 @@
 import {
     AddLinkEventTracker,
+    GroupDetailsChangedMessageEvent,
     GroupInformationComposer,
     GroupInformationEvent,
-    GroupInvitationActionResultEvent,
-    GroupInvitationChangedEvent,
-    GroupInvitationCountEvent,
-    GroupInvitationSentEvent,
     GroupPurchasedEvent,
     GroupSettingsComposer,
     GuildEditFailedMessageEvent,
@@ -13,14 +10,14 @@ import {
     HabboGroupJoinFailedMessageEvent,
     HabboGroupJoinFailedMessageParser,
     ILinkEventTracker,
-    InviteRoomUserToGroupComposer,
     RemoveLinkEventTracker
 } from '@volt/renderer';
 import { FC, useEffect, useRef, useState } from 'react';
-import { GetGroupInformation, LocalizeText, NotificationBubbleType, SendMessageComposer, TryVisitRoom } from '../../api';
+import { GetGroupInformation, GetRoomSession, LocalizeText, NotificationBubbleType, SendMessageComposer, TryVisitRoom } from '../../api';
 import { WidgetErrorBoundary } from '../../common';
-import { useGroup, useGroupMemberRemovalSink, useMessageEvent, useNotification } from '../../hooks';
+import { isGroupShown, useGroup, useGroupMemberRemovalSink, useMessageEvent, useNotification } from '../../hooks';
 import { useGroupsWindowStore } from '../../state';
+import { GroupInvitationJobs, inviteRoomUser } from './views/GroupInvitationJobs';
 import { GroupInvitationSettingsView } from './views/GroupInvitationSettingsView';
 import { GroupInviteFriendsView } from './views/GroupInviteFriendsView';
 import { GroupInformationStandaloneView } from './views/GroupInformationStandaloneView';
@@ -38,47 +35,37 @@ import { resetStores } from '../../state/resetStores';
  * and edit failures). It runs also when a theme replaces the groups part.
  */
 export const GroupsJobs: FC<{}> = () => {
-    const isCreatorVisible = useGroupsWindowStore((state) => state.isCreatorVisible);
+    const isCreatorVisible = useGroupsWindowStore((state) => state.creatorRequest !== null);
     const [failure, setFailure] = useState<GroupAlert>(null);
     const [hcRequired, setHcRequired] = useState<GroupHcRequiredReason>(null);
-    const isInvitationSettingsVisible = useGroupsWindowStore((state) => state.isInvitationSettingsVisible);
+    const invitationSettingsRequest = useGroupsWindowStore((state) => state.invitationSettingsRequest);
     const inviteFriends = useGroupsWindowStore((state) => state.inviteFriends);
     const inviteFriendsGroupId = useRef(0);
-    const roomInvites = useRef(new Set<number>());
     const { showSingleBubble } = useNotification();
     const {} = useGroup();
 
     useGroupMemberRemovalSink();
 
-    useMessageEvent<GroupInvitationCountEvent>(GroupInvitationCountEvent, (event) => useGroupsWindowStore.getState().setInvitationCount(event.getParser().pendingCount));
-
-    useMessageEvent<GroupInvitationChangedEvent>(GroupInvitationChangedEvent, (event) => useGroupsWindowStore.getState().setInvitationCount(event.getParser().pendingCount));
-
-    useMessageEvent<GroupInvitationActionResultEvent>(GroupInvitationActionResultEvent, (event) =>
+    useMessageEvent<GroupDetailsChangedMessageEvent>(GroupDetailsChangedMessageEvent, (event) =>
     {
-        const parser = event.getParser();
+        const { groupId } = event.getParser();
 
-        if (parser.hasPendingCount) useGroupsWindowStore.getState().setInvitationCount(parser.pendingCount);
+        if (isGroupShown(groupId)) SendMessageComposer(new GroupInformationComposer(groupId, false));
     });
 
-    useMessageEvent<GroupInvitationSentEvent>(GroupInvitationSentEvent, (event) =>
-    {
-        const parser = event.getParser();
-
-        roomInvites.current.delete(parser.userId);
-        showSingleBubble(LocalizeText(parser.resultCode === 0 ? 'groups.invite_friends.success' : `groups.invite_friends.result.${parser.resultCode}`), NotificationBubbleType.INFO);
-    });
-
-    // groups/invite-friends/<id> asks for the group first and opens the window only for its owner or an admin.
+    // groups/invite-friends/<id> asks for the group first and opens the window only for a user who may invite.
     useMessageEvent<GroupInformationEvent>(GroupInformationEvent, (event) =>
     {
         const parser = event.getParser();
+        const store = useGroupsWindowStore.getState();
+
+        if (!parser.canInvite && store.inviteFriends?.groupId === parser.id) store.closeInviteFriends();
 
         if (parser.id !== inviteFriendsGroupId.current) return;
 
         inviteFriendsGroupId.current = 0;
 
-        if (parser.isOwner || parser.isAdmin) useGroupsWindowStore.getState().openInviteFriends(parser.id, parser.title);
+        if (parser.canInvite) store.openInviteFriends(parser.id, parser.title);
         else showSingleBubble(LocalizeText('groups.result.3'), NotificationBubbleType.INFO);
     });
 
@@ -103,9 +90,10 @@ export const GroupsJobs: FC<{}> = () => {
         const parser = event.getParser();
         const store = useGroupsWindowStore.getState();
 
-        store.setCreatorVisible(false);
-        store.setCreatedVisible(true);
-        TryVisitRoom(parser.roomId);
+        store.closeCreator();
+        store.setCreatedGroupId(parser.guildId);
+
+        if (GetRoomSession()?.roomId !== parser.roomId) TryVisitRoom(parser.roomId);
     });
 
     useEffect(() => {
@@ -128,22 +116,16 @@ export const GroupsJobs: FC<{}> = () => {
 
                         if (inviteFriendsGroupId.current > 0) SendMessageComposer(new GroupInformationComposer(inviteFriendsGroupId.current, false));
                         return;
-                    case 'invite-room': {
-                        const userId = Number(parts[2]) || 0;
-
-                        if (userId <= 0 || roomInvites.current.has(userId)) return;
-
-                        roomInvites.current.add(userId);
-                        SendMessageComposer(new InviteRoomUserToGroupComposer(userId));
+                    case 'invite-room':
+                        inviteRoomUser(Number(parts[2]) || 0);
                         return;
-                    }
                     case 'create':
-                        useGroupsWindowStore.getState().setCreatorVisible(true);
+                        useGroupsWindowStore.getState().openCreator();
                         return;
                     case 'manage':
                         if (!parts[2]) return;
 
-                        useGroupsWindowStore.getState().setCreatorVisible(false);
+                        useGroupsWindowStore.getState().closeCreator();
                         SendMessageComposer(new GroupSettingsComposer(Number(parts[2])));
                         return;
                 }
@@ -177,6 +159,7 @@ export const GroupsJobs: FC<{}> = () => {
     // Each window has its own guard, so an error in one of them does not stop the group work or the other windows.
     return (
         <>
+            <GroupInvitationJobs />
             {!isCreatorVisible && (
                 <WidgetErrorBoundary name="GroupManager">
                     <GroupManagerView />
@@ -194,14 +177,14 @@ export const GroupsJobs: FC<{}> = () => {
             <WidgetErrorBoundary name="GroupInvitation">
                 <GroupInvitationView />
             </WidgetErrorBoundary>
-            {isInvitationSettingsVisible && (
+            {invitationSettingsRequest && (
                 <WidgetErrorBoundary name="GroupInvitationSettings">
-                    <GroupInvitationSettingsView />
+                    <GroupInvitationSettingsView request={invitationSettingsRequest} />
                 </WidgetErrorBoundary>
             )}
             {inviteFriends && (
                 <WidgetErrorBoundary name="GroupInviteFriends">
-                    <GroupInviteFriendsView key={inviteFriends.groupId} groupId={inviteFriends.groupId} groupName={inviteFriends.groupName} />
+                    <GroupInviteFriendsView target={inviteFriends} />
                 </WidgetErrorBoundary>
             )}
             {failure && (

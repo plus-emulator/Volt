@@ -208,7 +208,7 @@ export const GroupInformationView: FC<GroupInformationViewProps> = ({ groupInfor
                             onClick={() => TryVisitRoom(group.roomId)}
                         />
                     )}
-                    {group.isGuild && (group.isOwner || group.isAdmin) && (
+                    {group.canInvite && (
                         <AirSkinButton
                             caption={LocalizeText('groups.invite_friends.title')}
                             className="volt-group-info__invite"

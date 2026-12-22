@@ -1,22 +1,54 @@
-import { GroupSaveColorsComposer } from '@volt/renderer';
+import { ColorConverter, GroupSaveColorsComposer } from '@volt/renderer';
 import { Dispatch, FC, SetStateAction, useCallback, useEffect, useState } from 'react';
-import { IGroupData, LocalizeText, SendMessageComposer } from '../../../../api';
+import { GroupBadgePart, IGroupCustomize, IGroupData, LocalizeText, SendMessageComposer } from '../../../../api';
 import { useGroup } from '../../../../hooks';
 import { GroupColorChip } from '../GroupBadgeCreatorView';
 import { useGroupAlert } from '../GroupNativeAlertView';
 import { GroupBox, GroupButton, GroupSwatch, GroupText } from '../GroupNativeLayout';
 
 interface GroupTabColorsViewProps {
+    /** The colours the Reset button puts back; a new group has no such button. */
+    savedColors?: number[];
     groupData: IGroupData;
     setGroupData: Dispatch<SetStateAction<IGroupData>>;
     setCloseAction: Dispatch<SetStateAction<{ action: () => boolean }>>;
 }
 
+/** GuildEditorData.findClosestColor. */
+const findClosestColorId = (color: string, colors: { id: number; color: string }[]) => {
+    const toLab = (hex: string) => ColorConverter.rgb2CieLab(parseInt(hex, 16));
+    const target = toLab(color);
+    let closestId = 0;
+    let closestDistance = Number.MAX_VALUE;
+
+    for (const entry of colors) {
+        const lab = toLab(entry.color);
+        const distance = (lab.x - target.x) ** 2 + (lab.y - target.y) ** 2 + (lab.z - target.z) ** 2;
+
+        if (distance >= closestDistance) continue;
+
+        closestDistance = distance;
+        closestId = entry.id;
+    }
+
+    return closestId;
+};
+
+/** A new group starts with the group colours closest to its badge: the top part for the primary and the base for the secondary colour. */
+const getStartColors = (badgeParts: GroupBadgePart[], { badgePartColors, groupColorsA, groupColorsB }: IGroupCustomize) => {
+    const getPartColor = (part: GroupBadgePart) => (badgePartColors.find((color) => color.id === part?.color) ?? badgePartColors[0]).color;
+
+    return [
+        findClosestColorId(getPartColor(badgeParts.findLast((part) => part.key !== 0)), groupColorsA),
+        findClosestColorId(getPartColor(badgeParts[0]), groupColorsB)
+    ];
+};
+
 // step_cont_3 sits at client y=110.
 const STEP_Y = 110;
 
 export const GroupTabColorsView: FC<GroupTabColorsViewProps> = (props) => {
-    const { groupData = null, setGroupData = null, setCloseAction = null } = props;
+    const { savedColors = null, groupData = null, setGroupData = null, setCloseAction = null } = props;
     const [colors, setColors] = useState<number[]>(null);
     const { groupCustomize = null } = useGroup();
     const showAlert = useGroupAlert();
@@ -67,15 +99,14 @@ export const GroupTabColorsView: FC<GroupTabColorsViewProps> = (props) => {
     }, [groupData, colors, setGroupData, groupCustomize, showAlert]);
 
     useEffect(() => {
-        if (!groupCustomize?.groupColorsA?.length || !groupCustomize?.groupColorsB?.length || (groupData.groupColors && groupData.groupColors.length)) return;
+        if (!groupCustomize?.badgePartColors?.length || !groupCustomize.groupColorsA.length || !groupCustomize.groupColorsB.length || (groupData.groupColors && groupData.groupColors.length)) return;
 
-        // The v75 layout opens with a different default each session (gold/gold, white/gold, white/white were all observed): first swatch of each list.
-        const groupColors = [groupCustomize.groupColorsA[0].id, groupCustomize.groupColorsB[0].id];
+        const groupColors = getStartColors(groupData.groupBadgeParts, groupCustomize);
 
         setGroupData((prevValue) => {
             return { ...prevValue, groupColors };
         });
-    }, [groupCustomize, groupData.groupColors, setGroupData]);
+    }, [groupCustomize, groupData.groupColors, groupData.groupBadgeParts, setGroupData]);
 
     useEffect(() => {
         if (groupData.groupId <= 0) {
@@ -104,7 +135,7 @@ export const GroupTabColorsView: FC<GroupTabColorsViewProps> = (props) => {
                     <GroupSwatch color={getGroupColor(1)} x={44} y={4} />
                 </GroupBox>
             </GroupBox>
-            {groupData.groupId > 0 && <GroupButton height={29} label={LocalizeText('group.edit.reset.color')} width={90} x={15} y={85} onClick={() => setColors([...groupData.groupColors])} />}
+            {savedColors && <GroupButton height={29} label={LocalizeText('group.edit.reset.color')} width={90} x={15} y={85} onClick={() => setColors([...savedColors])} />}
             <GroupText align="center" text={LocalizeText('group.edit.color.primary.color')} textStyle="u_bold" width={142} x={128} y={8} />
             <GroupText align="center" text={LocalizeText('group.edit.color.secondary.color')} textStyle="u_bold" width={100} x={280} y={8} />
             <GroupBox height={277} kind="dark" width={142} x={128} y={29}>

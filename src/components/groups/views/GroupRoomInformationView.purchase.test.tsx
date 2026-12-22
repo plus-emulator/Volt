@@ -119,7 +119,6 @@ describe('group purchase sidebar refresh', () =>
         state.send.mockClear();
 
         dispatch(GroupPurchasedEvent, { roomId: 42, guildId: 99 });
-        expect(state.send).toHaveBeenCalledWith(new GroupInformationComposer(99, false));
         expect(state.send).toHaveBeenCalledWith(new CatalogGroupsComposer());
 
         dispatch(GroupInformationEvent, {

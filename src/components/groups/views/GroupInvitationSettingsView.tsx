@@ -10,7 +10,7 @@ import { GroupText, GroupWindowTitle } from './GroupNativeLayout';
 const MODES = [0, 1, 2];
 
 /** AIR 44 group_invitation_settings: who may send the user manual group invitations. The choice is saved at once. */
-export const GroupInvitationSettingsView: FC<{}> = () => {
+export const GroupInvitationSettingsView: FC<{ request: object }> = ({ request }) => {
     const [mode, setMode] = useState<number>(null);
     const [savedMode, setSavedMode] = useState<number>(null);
     const [waiting, setWaiting] = useState(true);
@@ -18,7 +18,8 @@ export const GroupInvitationSettingsView: FC<{}> = () => {
 
     useEffect(() => {
         SendMessageComposer(new GetGroupInvitationSettingsComposer());
-    }, []);
+        setWaiting(true);
+    }, [request]);
 
     useMessageEvent<GroupInvitationSettingsEvent>(GroupInvitationSettingsEvent, (event) => {
         const parser = event.getParser();
@@ -52,8 +53,9 @@ export const GroupInvitationSettingsView: FC<{}> = () => {
             isResizable={false}
             role="dialog"
             uniqueKey="group-invitation-settings"
+            activation={request}
         >
-            <VoltCardHeaderView headerText="" onCloseClick={() => useGroupsWindowStore.getState().setInvitationSettingsVisible(false)} />
+            <VoltCardHeaderView headerText="" onCloseClick={() => useGroupsWindowStore.getState().closeInvitationSettings()} />
             <GroupWindowTitle title={LocalizeText('groups.settings.title')} width={370} />
             <GroupText overrides={{ bold: true }} text={LocalizeText('groups.settings.allow')} x={17} y={48} />
             <HabboDropMenuView

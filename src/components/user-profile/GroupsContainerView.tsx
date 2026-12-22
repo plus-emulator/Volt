@@ -6,7 +6,7 @@ import noGroupsImage from '../../assets/images/user-profile/swf/ext_profile_grou
 import groupBaseIcon from '../../assets/images/user-profile/swf/group_base_icon.png';
 import makeFavourite from '../../assets/images/user-profile/swf/make-favourite.png';
 import { LayoutBadgeImageView } from '../../common';
-import { useMessageEvent } from '../../hooks';
+import { useMessageEvent, useShownGroup } from '../../hooks';
 import { ProfileGroupDetailsView } from './ProfileGroupDetailsView';
 
 interface GroupsContainerViewProps {
@@ -24,16 +24,17 @@ export const GroupsContainerView: FC<GroupsContainerViewProps> = ({ isTouch, its
 
     const onGroupInformation = useCallback((event: GroupInformationEvent) => {
         const parser = event.getParser();
-        if (parser.id === currentGroupId && !parser.flag) setGroupInformation(parser);
+        if (parser.id === currentGroupId) setGroupInformation(parser);
     }, [currentGroupId]);
     useMessageEvent<GroupInformationEvent>(GroupInformationEvent, onGroupInformation);
+
+    useShownGroup(currentGroupId);
 
     useEffect(() => {
         setSelectedGroupId(currentGroupId);
     }, [currentGroupId]);
 
     useEffect(() => {
-        setGroupInformation(null);
         if (currentGroupId) SendMessageComposer(new GroupInformationComposer(currentGroupId, false));
     }, [groups, currentGroupId]);
 
