@@ -105,6 +105,11 @@ export const prependSingleBubble = (alerts: NotificationBubbleItem[], item: Noti
     return [item, ...(shouldReplace ? alerts.filter((value) => value.notificationType !== item.notificationType) : alerts)];
 };
 
+// Hotels keep their own ui-config.json on update, so Habbo's bubble notices need a built-in default.
+const DEFAULT_NOTIFICATION_CONFIG: Record<string, { display: string }> = {
+    'notification.wired.error': { display: 'BUBBLE' }
+};
+
 const useNotificationStore = () => {
     const [alerts, setAlerts] = useState<NotificationAlertItem[]>([]);
     const [bubbleAlerts, setBubbleAlerts] = useState<NotificationBubbleItem[]>([]);
@@ -115,13 +120,7 @@ const useNotificationStore = () => {
     const getMainNotificationConfig = () =>
         GetConfigurationValue<{ [key: string]: { delivery?: string; display?: string; title?: string; image?: string } }>('notification', {});
 
-    const getNotificationConfig = (key: string) => {
-        const mainConfig = getMainNotificationConfig();
-
-        if (!mainConfig) return null;
-
-        return mainConfig[key];
-    };
+    const getNotificationConfig = (key: string) => getMainNotificationConfig()?.[key] ?? DEFAULT_NOTIFICATION_CONFIG[key];
 
     const getNotificationPart = (options: Map<string, string>, type: string, key: string, localize: boolean) => {
         if (options.has(key)) return options.get(key);
