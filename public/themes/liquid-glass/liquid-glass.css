@@ -10578,6 +10578,13 @@ html[data-volt-touch='on'] {
     border-radius: calc(9px * var(--lg-round));
 }
 
+/* The return gift band under an opened gift is a soft card that follows the round corners of the window. */
+.volt-furni-gift .fnd-gift-give {
+    border-top: 1px solid var(--lg-hairline);
+    border-radius: 0 0 calc(var(--lg-radius-frame) - 3px) calc(var(--lg-radius-frame) - 3px);
+    background: var(--lg-card-soft);
+}
+
 /* The card picture of the standard look is drawn as a card: the sender on the left, the message on white. */
 .volt-furni-gift .fnd-gift-card {
     border-radius: var(--lg-radius-card);

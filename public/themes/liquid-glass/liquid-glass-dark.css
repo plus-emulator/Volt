@@ -479,6 +479,31 @@ html[data-volt-color-scheme='dark'] {
     color: var(--lg-text);
 }
 
+:where(html[data-volt-color-scheme='dark']) .volt-furni-gift .fnd-gift-give {
+    border-top-color: var(--lg-hairline-strong);
+    background: var(--lg-card-sunken);
+}
+
+/* Refuse, cancel, No, Say, Visit, Invite, Report and the two helper menu links are dark pills here, so their captions are light. */
+:where(html[data-volt-color-scheme='dark']) .volt-guide-tool .air-skin-button[data-air-kind='red'] .air-skin-button__caption {
+    filter: brightness(0) invert(1);
+    opacity: 0.94;
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-guide-tool .air-skin-button[data-air-kind='red'].is-disabled .air-skin-button__caption {
+    opacity: 0.5;
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-guide-tool :is(.inline-flex, .flex.gap-1:not(.volt-card-panel, .flex-col)) > .air-skin-button[data-air-kind='shiny-thick-green']:not(.w-full) .air-skin-button__caption,
+:where(html[data-volt-color-scheme='dark']) .volt-guide-tool .flex.gap-2.justify-between > .air-skin-button .air-skin-button__caption {
+    filter: brightness(0) invert(1);
+    opacity: 0.94;
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-guide-tool .flex.gap-2.justify-between > .air-skin-button.is-disabled .air-skin-button__caption {
+    opacity: 0.5;
+}
+
 :where(html[data-volt-color-scheme='dark']) .volt-widget-doorbell .text-black,
 :where(html[data-volt-color-scheme='dark']) .volt-navigator-doorbell .text-\[\#000000\] {
     color: var(--lg-text);

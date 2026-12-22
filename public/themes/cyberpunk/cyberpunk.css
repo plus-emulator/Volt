@@ -3623,6 +3623,13 @@ img.volt-group-native__badge {
     box-shadow: 0 0 10px rgba(183, 255, 62, 0.35);
 }
 
+/* The return gift band under an opened gift: the window black under a thin cyan line. */
+.volt-furni-gift .fnd-gift-give {
+    border-top: 1px solid var(--lg-hairline-strong);
+    border-radius: 0;
+    background: var(--cp-deep);
+}
+
 /* ------------------------------------------------------------------ */
 /* Pets and bots                                                       */
 /* ------------------------------------------------------------------ */
