@@ -11,7 +11,8 @@ import {
 } from '../../../api';
 import { LayoutActivityPointIcon, UsesActivityPointIcon } from '../../../common';
 import { NativeText } from '../../../common/native-text/NativeText';
-import { SubpixelText } from '../../../common/native-text/SubpixelText';
+import { measureSubpixelText, SubpixelText } from '../../../common/native-text/SubpixelText';
+import { fitAmounts, getAmountForms } from '../../../hooks';
 
 interface SeasonalViewProps {
     type: number;
@@ -29,6 +30,9 @@ const CHANGE_TICK_MS = 40;
 const CHANGE_STEP = 0.025;
 const INDICATOR_WIDTH = 192;
 const OVERLAY_WIDTH = 33;
+const AMOUNT_WIDTH = 60;
+// The text keeps the 2px gutter of its field on the right.
+const AMOUNT_TEXT_WIDTH = AMOUNT_WIDTH - 2;
 
 interface BalanceChange {
     id: number;
@@ -68,6 +72,25 @@ const useBalanceChange = (type: number, amount: number): BalanceChange | null =>
     }, [changeId]);
 
     return change;
+};
+
+const useFittingAmount = (amount: number): string => {
+    const [text, setText] = useState('');
+
+    useEffect(() => {
+        let disposed = false;
+        const forms = getAmountForms(amount);
+
+        Promise.all(forms.map((form) => measureSubpixelText('il_bold_white', form, 0xffffff)))
+            .then((widths) => !disposed && setText(fitAmounts([forms], ([form]) => widths[forms.indexOf(form)] <= AMOUNT_TEXT_WIDTH)[0]))
+            .catch(() => !disposed && setText(forms[0]));
+
+        return () => {
+            disposed = true;
+        };
+    }, [amount]);
+
+    return text;
 };
 
 // seasonal_icon is a 23x23 icon window at (3,3) that fitToSize shrinks to its skin layout, keeping its centre (on_resize_align_center and _middle).
@@ -111,7 +134,8 @@ export const SeasonalView: FC<SeasonalViewProps> = (props) => {
     // The counter holds the old balance for the first half of the change, then counts to the new one.
     const shownAmount = change ? Math.trunc(change.from + Math.max(0, change.progress * 2 - 1) * (change.to - change.from)) : amount;
     // A zero balance shows the info text instead of the number.
-    const amountText = shownAmount === 0 ? localizeWithFallback('purse.snowflakes.zero.amount.text', 'Info') : shownAmount.toString();
+    const fittingAmount = useFittingAmount(shownAmount);
+    const amountText = shownAmount === 0 ? localizeWithFallback('purse.snowflakes.zero.amount.text', 'Info') : fittingAmount;
     const overlayT = change ? 4 * (change.progress - 0.5) ** 3 + 0.5 : 0;
 
     return (
@@ -144,7 +168,7 @@ export const SeasonalView: FC<SeasonalViewProps> = (props) => {
                     text={amountText}
                     textStyle="il_bold_white"
                     underline={shownAmount === 0}
-                    width={60}
+                    width={AMOUNT_WIDTH}
                 />
             </span>
             <span className="seasonal-badge">

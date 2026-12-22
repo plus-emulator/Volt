@@ -1,9 +1,6 @@
 import { CreateLinkEvent } from '@volt/renderer';
 import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { FriendlyTime, GetConfigurationValue, IsPhoneLayout, LogOut, LocalizeShortNumber, localizeWithFallback, useVoltLayout } from '../../api';
-import creditsIcon from '../../assets/images/purse/air/credits.png';
-import diamondIcon from '../../assets/images/purse/air/diamond.png';
-import ducketsIcon from '../../assets/images/purse/air/duckets.png';
+import { FriendlyTime, GetConfigurationValue, IsPhoneLayout, LogOut, localizeWithFallback, useVoltLayout } from '../../api';
 import earningsIcon from '../../assets/images/purse-swf/icons/1747_icon_earnings_png$5e39e03f65fbbb9a85bedd0d577dc12d307477063.png';
 import hcIcon from '../../assets/images/purse-swf/icons/1801_hc_icon_png$2f8b554609e9c5cbbdc46bcbe5764be5-210881771.png';
 import logoutIcon from '../../assets/images/purse-swf/icons/2093_logout_icon_png.png';
@@ -14,6 +11,7 @@ import { NativeText } from '../../common/native-text/NativeText';
 import { nativeTextStyles } from '../../common/native-text/NativeTextStyles';
 import { useCinematicCameraControlled, usePurse } from '../../hooks';
 import { openPluginSettings, PluginScreenPartsView, usePluginSettingsTabs } from '../../plugins/PluginSlots';
+import { CompactPurseView } from './views/CompactPurseView';
 import { CurrencyView } from './views/CurrencyView';
 import { SeasonalView } from './views/SeasonalView';
 
@@ -193,39 +191,22 @@ export const PurseView: FC<{}> = (props) => {
         );
     }
 
-    const compactAmount = (amount: number) => (currencyDisplayNumberShort ? LocalizeShortNumber(amount).toLowerCase() : amount.toLocaleString());
     const showFullPurse = !isPhone || isCompactOpen;
 
     return (
         <Column alignItems="end" className="volt-purse-container" gap={0} innerRef={containerRef} data-volt-part="purse">
             {isPhone && (
-                <button
-                    type="button"
-                    className="volt-purse-compact"
-                    aria-expanded={isCompactOpen}
-                    aria-label={localizeWithFallback('purse_coins', 'Credits')}
-                    onClick={() => {
+                <CompactPurseView
+                    credits={purse.credits}
+                    duckets={hasDuckets ? purse.activityPoints.get(0) || 0 : null}
+                    diamonds={hasDiamonds ? purse.activityPoints.get(5) || 0 : null}
+                    short={currencyDisplayNumberShort}
+                    isOpen={isCompactOpen}
+                    onToggle={() => {
                         setIsCompactOpen((value) => !value);
                         setSettingsMenuOpen(false);
                     }}
-                >
-                    <span className="volt-purse-compact__currency volt-purse-compact__currency--credits">
-                        <span className="volt-purse-compact__amount">{compactAmount(purse.credits)}</span>
-                        <img src={creditsIcon} alt="" />
-                    </span>
-                    {hasDuckets && (
-                        <span className="volt-purse-compact__currency volt-purse-compact__currency--duckets">
-                            <span className="volt-purse-compact__amount">{compactAmount(purse.activityPoints.get(0) || 0)}</span>
-                            <img src={ducketsIcon} alt="" />
-                        </span>
-                    )}
-                    {hasDiamonds && (
-                        <span className="volt-purse-compact__currency volt-purse-compact__currency--diamonds">
-                            <span className="volt-purse-compact__amount">{compactAmount(purse.activityPoints.get(5) || 0)}</span>
-                            <img src={diamondIcon} alt="" />
-                        </span>
-                    )}
-                </button>
+                />
             )}
             <div className={showFullPurse ? 'volt-purse' : 'volt-purse hidden'}>
                 <div className="volt-purse__chrome" aria-hidden="true" />
