@@ -44,10 +44,14 @@ import {
     WIRED_CHEST_KIND_FURNI,
     WiredChestKind,
 } from '../../../../api';
-import sceneHigh from '../../../../assets/images/chest/light_coins_chest_balance_high.png';
-import sceneLow from '../../../../assets/images/chest/light_coins_chest_balance_low.png';
-import sceneMedium from '../../../../assets/images/chest/light_coins_chest_balance_medium.png';
-import sceneZero from '../../../../assets/images/chest/light_coins_chest_balance_zero.png';
+import darkSceneHigh from '../../../../assets/images/chest/dark_coins_chest_balance_high.png';
+import darkSceneLow from '../../../../assets/images/chest/dark_coins_chest_balance_low.png';
+import darkSceneMedium from '../../../../assets/images/chest/dark_coins_chest_balance_medium.png';
+import darkSceneZero from '../../../../assets/images/chest/dark_coins_chest_balance_zero.png';
+import lightSceneHigh from '../../../../assets/images/chest/light_coins_chest_balance_high.png';
+import lightSceneLow from '../../../../assets/images/chest/light_coins_chest_balance_low.png';
+import lightSceneMedium from '../../../../assets/images/chest/light_coins_chest_balance_medium.png';
+import lightSceneZero from '../../../../assets/images/chest/light_coins_chest_balance_zero.png';
 import bellIcon from '../../../../assets/images/chest/wired_chests_bell_icon.png';
 import gearIcon from '../../../../assets/images/chest/wired_chests_gear_icon.png';
 import { LayoutCurrencyIcon, VoltCardHeaderView, VoltCardView, PIXEL_ART_RENDERING } from '../../../../common';
@@ -64,6 +68,10 @@ import { ChestWiredUpgradeView } from './chest/ChestWiredUpgradeView';
 import { FurniChestContentsView } from './chest/FurniChestContentsView';
 
 const CREDITS = -1;
+/** CoinChestSubController.DARK_THEME_CHEST_NAMES */
+const DARK_COIN_CHESTS = ['wf_storage_coins1'];
+const DARK_SCENES = { high: darkSceneHigh, medium: darkSceneMedium, low: darkSceneLow, zero: darkSceneZero };
+const LIGHT_SCENES = { high: lightSceneHigh, medium: lightSceneMedium, low: lightSceneLow, zero: lightSceneZero };
 const NON_DIGITS = /\D/g;
 /** Matches the server's per-purchase cap. */
 const MAX_UPGRADES_PER_PURCHASE = 10;
@@ -395,7 +403,8 @@ export const FurnitureChestView: FC = () => {
 
     // Scene image follows the official CoinChestSubController.CHEST_STATES thresholds:
     // absolute coin count (NOT a fill ratio) — 0 -> zero, >=1 -> low, >=20 -> medium, >=100 -> high.
-    const sceneImg = coins >= 100 ? sceneHigh : coins >= 20 ? sceneMedium : coins >= 1 ? sceneLow : sceneZero;
+    const scenes = DARK_COIN_CHESTS.includes(chestObject.className) ? DARK_SCENES : LIGHT_SCENES;
+    const sceneImg = coins >= 100 ? scenes.high : coins >= 20 ? scenes.medium : coins >= 1 ? scenes.low : scenes.zero;
 
     const chestTypeLabel = isFurni
         ? LocalizeText('wiredchests.furni_chest')

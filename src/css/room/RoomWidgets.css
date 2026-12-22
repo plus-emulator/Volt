@@ -2159,3 +2159,20 @@ textarea.volt-room-promote-edit__input {
 .volt-avatar-action-menu--furni:not(.volt-avatar-action-menu--furni-guild) .volt-context-menu-footer {
     margin-top: 1px;
 }
+
+/* spectator_mode_xml: a frame over the whole room, under the widgets. */
+.room-spectator {
+    position: absolute;
+    inset: 0;
+    background:
+        url('@/assets/images/room/spectator/top-left.png') no-repeat left top,
+        url('@/assets/images/room/spectator/top-right.png') no-repeat right top,
+        url('@/assets/images/room/spectator/bottom-left.png') no-repeat left bottom,
+        url('@/assets/images/room/spectator/bottom-right.png') no-repeat right bottom,
+        url('@/assets/images/room/spectator/top.png') no-repeat 91px top / calc(100% - 182px) 19px,
+        url('@/assets/images/room/spectator/bottom.png') no-repeat 91px bottom / calc(100% - 182px) 38px,
+        url('@/assets/images/room/spectator/left.png') no-repeat left 91px / 19px calc(100% - 201px),
+        url('@/assets/images/room/spectator/right.png') no-repeat right 91px / 19px calc(100% - 201px);
+    image-rendering: pixelated;
+    pointer-events: none;
+}

@@ -11,7 +11,14 @@ import experienceIcon from '../../../../../assets/images/infostand/pet/icon_pet_
 import happinessIcon from '../../../../../assets/images/infostand/pet/icon_pet_happiness.png';
 import respectIcon from '../../../../../assets/images/infostand/pet/icon_petrespect.png';
 import wellbeingIcon from '../../../../../assets/images/infostand/pet/icon_pet_wellbeing.png';
+import skillLevel0 from '../../../../../assets/images/infostand/pet/skill-level-0.png';
+import skillLevel1 from '../../../../../assets/images/infostand/pet/skill-level-1.png';
+import skillLevel2 from '../../../../../assets/images/infostand/pet/skill-level-2.png';
+import skillLevel3 from '../../../../../assets/images/infostand/pet/skill-level-3.png';
+import skillLevel4 from '../../../../../assets/images/infostand/pet/skill-level-4.png';
 import clockBackground from '../../../../../assets/images/infostand/pet/clock-background.png';
+
+const SKILL_LEVELS = [skillLevel0, skillLevel1, skillLevel2, skillLevel3, skillLevel4];
 
 // TypeScript interface for AvatarInfoPet
 interface AvatarInfoPet {
@@ -39,6 +46,7 @@ interface AvatarInfoPet {
     remainingTimeToLive?: number;
     maximumTimeToLive?: number;
     rarityLevel?: number;
+    skillTresholds?: number[];
     isOwner?: boolean;
 }
 
@@ -225,6 +233,19 @@ export const InfoStandWidgetPetView: FC<InfoStandWidgetPetViewProps> = ({ avatar
                     <div className="volt-pet-infostand__level">
                         {LocalizeText('pet.level', ['level', 'maxlevel'], [avatarInfo.level.toString(), avatarInfo.maximumLevel.toString()])}
                     </div>
+                    {avatarInfo.petType === PetType.HORSE && GetConfigurationValue<boolean>('pet.enhancements.enabled', true) && (
+                        <>
+                            <InfoStandCenteredText className="volt-pet-infostand__skill" width={117}>
+                                {LocalizeText(`infostand.pet.text.skill.${avatarInfo.petType}`)}
+                            </InfoStandCenteredText>
+                            <img
+                                alt=""
+                                className="volt-pet-infostand__skill-level"
+                                draggable={false}
+                                src={SKILL_LEVELS[(avatarInfo.skillTresholds ?? []).filter((level) => level > 0 && avatarInfo.level >= level).length]}
+                            />
+                        </>
+                    )}
                     <PetStatusBar
                         color="#009ac0"
                         highlight="#1fd1f2"

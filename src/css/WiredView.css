@@ -2505,10 +2505,6 @@
     font-size: 12px;
 }
 
-.volt-wired-menu.volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-title {
-    top: 4px !important;
-}
-
 .volt-card-shell.volt-wired-menu.volt-card-frame-3 > .volt-card-header-shell .volt-card-close-button {
     right: 3px !important;
 }

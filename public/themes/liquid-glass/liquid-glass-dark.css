@@ -611,7 +611,7 @@ html:where([data-volt-color-scheme='dark'])[data-volt-device='phone'] .volt-navi
 }
 
 :where(html[data-volt-color-scheme='dark']) .volt-groups-overview-row__role.air-border-filled::before {
-    background: color-mix(in srgb, var(--air-border-color) 18%, var(--lg-card));
+    background: color-mix(in srgb, var(--air-border-fill) 18%, var(--lg-card));
 }
 
 :where(html[data-volt-color-scheme='dark']) .volt-groups-overview-row__role-text canvas {
@@ -1246,6 +1246,16 @@ html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-room-chi
     :where(html[data-volt-color-scheme='dark']) .fnd-button.fnd-button-green:not(:disabled) {
         color: var(--lg-glass-solid) !important;
     }
+}
+
+/* The staff card: a deep amber side on the dark card. */
+:where(html[data-volt-color-scheme='dark']) .volt-furni-gift .fnd-gift-card.is-staff {
+    background: linear-gradient(90deg, #7a4d06 0 72px, var(--lg-card) 72px);
+    box-shadow: inset 0 0 0 1px rgba(255, 196, 92, 0.38);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-pet-infostand__skill-level {
+    filter: none;
 }
 
 html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-reward-track .volt-rt-touch-tier-col {

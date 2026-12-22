@@ -343,3 +343,27 @@
     bottom: 6px;
     z-index: 3;
 }
+
+/* HabboCatalogUtils.showExtraOnProduct (6, 44): the badge or chat style that comes with the offer, above the price. */
+.volt-catalog-addon-badge {
+    position: absolute;
+    right: 6px;
+    bottom: 44px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    background: url('@/assets/images/catalog/air/badge-background.png') no-repeat;
+}
+
+.volt-catalog-addon-badge.is-chat-style {
+    width: 60px;
+    background-image: url('@/assets/images/catalog/air/chatstyle-background.png');
+}
+
+.volt-catalog-addon-badge.is-chat-style > img {
+    max-width: none;
+    image-rendering: var(--volt-pixel-art, pixelated);
+}

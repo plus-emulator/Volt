@@ -22,4 +22,6 @@ export class FurniCategory {
     public static MONSTERPLANT_REBREED: number = 21;
     public static MONSTERPLANT_FERTILIZE: number = 22;
     public static FIGURE_PURCHASABLE_SET: number = 23;
+    public static CHEST: number = 24;
+    public static COIN_CHEST: number = 25;
 }

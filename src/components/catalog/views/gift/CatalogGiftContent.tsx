@@ -9,6 +9,7 @@ import { ChangeEvent, CSSProperties, FC, KeyboardEvent, MouseEvent, ReactNode, u
 import {
     ColorUtils,
     GetConfigurationValue,
+    GetImageLibraryUrl,
     GiftWrappingConfiguration,
     GetNotEnoughActivityPointsTexts,
     LocalizeText,
@@ -170,9 +171,7 @@ export const CatalogGiftContent: FC<{ initialGiftEvent?: CatalogInitGiftEvent | 
     const ribbonName = `catalog.gift_wrapping_new.ribbon.${selectedRibbonIndex}`;
     const priceText = `catalog.gift_wrapping_new.${isDefaultBox ? 'freeprice' : 'price'}`;
     const configuredGiftCard = GetConfigurationValue<string>('catalog.gift_wrapping_new.gift_card', '');
-    const giftCardImage = configuredGiftCard.length
-        ? `${GetConfigurationValue<string>('image.library.url', '')}Giftcards/${configuredGiftCard}.png`
-        : giftCardBlankImage;
+    const giftCardImage = configuredGiftCard.length ? GetImageLibraryUrl(`Giftcards/${configuredGiftCard}.png`) : giftCardBlankImage;
 
     const selectRelativeBox = useCallback(
         (offset: number) => {

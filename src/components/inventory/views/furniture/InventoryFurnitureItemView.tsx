@@ -1,12 +1,24 @@
 import { MouseEventType } from '@volt/renderer';
 import { FC, MouseEvent, PointerEvent, useEffect, useRef, useState } from 'react';
-import { attemptItemPlacement, GroupItem } from '../../../../api';
+import { attemptItemPlacement, FurniCategory, GetConfigurationValue, GroupItem } from '../../../../api';
+import { LayoutLimitedEditionStyledNumberView } from '../../../../common';
 import { classNames, InfiniteGrid } from '../../../../layout';
 import { useRecyclerStore } from '../../../../state/recyclerStore';
 import { InventoryThumbIconView } from '../InventoryThumbIconView';
 
 const LONG_PRESS_MS = 450;
 const LONG_PRESS_SLOP = 10;
+
+const CHEST_COLORS: Record<number, string> = { [FurniCategory.CHEST]: 'is-brown', [FurniCategory.COIN_CHEST]: 'is-gold' };
+
+const rentState = (groupItem: GroupItem): string | null => {
+    const item = groupItem.getItemByIndex(0);
+
+    if (!item?.rentable) return null;
+    if (!item.hasRentPeriodStarted) return 'is-not-started';
+
+    return item.secondsToExpiration < GetConfigurationValue<number>('purchase.rent.warning_duration_seconds', 172800) ? 'is-ending' : 'is-started';
+};
 
 export const InventoryFurnitureItemView: FC<{
     groupItem: GroupItem;
@@ -76,6 +88,9 @@ export const InventoryFurnitureItemView: FC<{
     const count = groupItem.getUnlockedCount() - inSlots;
     // GroupItem.updateRecycleStatusVisual: recyclable_container while the recycler is open.
     const recyclable = recyclerActive && groupItem.items.some((item) => item.recyclable && !item.locked && !slotItemIds.includes(item.id));
+    const hasNumberOverlay = groupItem.stuffData.uniqueNumber > 0 || groupItem.stuffData.rarityLevel >= 0;
+    const chestColor = hasNumberOverlay ? undefined : CHEST_COLORS[groupItem.category];
+    const rent = rentState(groupItem);
 
     return (
         <InfiniteGrid.Item
@@ -96,8 +111,17 @@ export const InventoryFurnitureItemView: FC<{
             onPointerMove={onPointerMove}
             onPointerUp={cancelPress}
         >
+            {chestColor && <span className={classNames('volt-inventory-thumb-chest-back', chestColor)} />}
             {groupItem.stuffData.uniqueNumber <= 0 && <InventoryThumbIconView iconUrl={groupItem.iconUrl} />}
             {recyclable && <span className="volt-inventory-thumb-recyclable" />}
+            {chestColor && (
+                <span className={classNames('volt-inventory-thumb-chest', chestColor)}>
+                    <span>
+                        <LayoutLimitedEditionStyledNumberView value={groupItem.stuffData.contentsCount} />
+                    </span>
+                </span>
+            )}
+            {rent && <span className={classNames('volt-inventory-thumb-rent', rent)} />}
         </InfiniteGrid.Item>
     );
 };

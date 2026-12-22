@@ -6,15 +6,48 @@ import {
     RoomObjectCategory,
     RoomObjectOperationType
 } from '@volt/renderer';
-import { FC } from 'react';
-import { attemptItemPlacement, CatalogPageName, ProductTypeEnum, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
+import { FC, useState } from 'react';
+import { attemptItemPlacement, CatalogPageName, GetConfigurationValue, GetImageLibraryUrl, ProductTypeEnum, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
 import giftCardImage from '../../../../assets/images/catalog/air/gift/gift-card-blank.png';
+import giftCardStaffImage from '../../../../assets/images/catalog/air/gift/gift-card-staff.png';
 import giftIncognitoImage from '../../../../assets/images/catalog/air/gift/incognito.png';
 import warningAlertImage from '../../../../assets/images/room-widgets/present-widget/warning-alert.png';
+import warningCheckmarkImage from '../../../../assets/images/room-widgets/present-widget/warning-checkmark.png';
 import giftIconBackgroundImage from '../../../../assets/images/room-widgets/present-widget/gift-icon-background.png';
 import { VoltCardHeaderView, VoltCardView } from '../../../../common';
 import { useCatalogUiState, useFurniturePresentWidget, useInventoryFurni } from '../../../../hooks';
 import { FurnitureGiftAvatar } from './FurnitureGiftAvatar';
+
+// PresentFurniWidget.showIcon: the picture at its own size in the middle of the 81x80 gift_image, on whole pixels.
+const GiftImage: FC<{ src: string }> = ({ src }) => {
+    const [position, setPosition] = useState<{ left: number; top: number }>(null);
+
+    return (
+        <img
+            alt=""
+            draggable={false}
+            src={src}
+            style={{ ...position, visibility: position ? 'visible' : 'hidden' }}
+            onLoad={({ currentTarget: image }) =>
+                setPosition({ left: Math.trunc((81 - image.naturalWidth) / 2), top: Math.trunc((80 - image.naturalHeight) / 2) })
+            }
+        />
+    );
+};
+
+const getGiftCardImage = (isTrustedSender: boolean) => {
+    if (isTrustedSender) return giftCardStaffImage;
+
+    const giftCard = GetConfigurationValue<string>('catalog.gift_wrapping_new.gift_card', '');
+
+    return giftCard ? GetImageLibraryUrl(`Giftcards/${giftCard}.png`) : giftCardImage;
+};
+
+const GiftCardImage: FC<{ src: string }> = ({ src }) => {
+    const [isMissing, setIsMissing] = useState(false);
+
+    return <img alt="" className="fnd-gift-card-image" draggable={false} src={isMissing ? giftCardImage : src} onError={() => setIsMissing(true)} />;
+};
 
 // v75 packagecard_new (unopened) and packagecard_new_opened (the gift's contents) in the style 3 frame. The unopened
 // frame is a 306px element_list at x=10 with 10px spacing; the opened one is a 336px container.
@@ -27,6 +60,7 @@ export const FurnitureGiftOpeningView: FC<{}> = (props) => {
         isOwnerOfFurniture = false,
         senderName = null,
         senderFigure = null,
+        isTrustedSender = false,
         placedItemId = -1,
         placedInRoom = false,
         imageUrl = null,
@@ -68,9 +102,9 @@ export const FurnitureGiftOpeningView: FC<{}> = (props) => {
     const openSenderProfile = () => hasSender && SendMessageComposer(new GetExtendedProfileByNameMessageComposer(senderName));
 
     const avatar = hasSender ? (
-        <FurnitureGiftAvatar figure={senderFigure} onClick={openSenderProfile} />
+        <FurnitureGiftAvatar figure={senderFigure} isTrustedSender={isTrustedSender} isInFooter={isOpened} onClick={openSenderProfile} />
     ) : (
-        <FurnitureGiftAvatar imageUrl={giftIncognitoImage} />
+        <FurnitureGiftAvatar imageUrl={giftIncognitoImage} isTrustedSender={isTrustedSender} />
     );
 
     return (
@@ -86,20 +120,21 @@ export const FurnitureGiftOpeningView: FC<{}> = (props) => {
             />
             {!isOpened && (
                 <div className="fnd-gift-content">
-                    {/* The renderer does not carry furniture_trusted_sender, so every sender is untrusted (native default). */}
-                    <div className="fnd-gift-warning">
+                    <div className={`fnd-gift-warning${isTrustedSender ? ' is-trusted' : ''}`}>
                         <div className="fnd-gift-warning-body">
-                            <img alt="" className="fnd-gift-warning-icon" draggable={false} src={warningAlertImage} />
+                            <img alt="" className="fnd-gift-warning-icon" draggable={false} src={isTrustedSender ? warningCheckmarkImage : warningAlertImage} />
                             <div className="fnd-gift-warning-text">
-                                {localizeWithFallback(
-                                    'gift.untrusted.banner.text',
-                                    'It\u2019s wise to NEVER visit websites linked in gift box messages. They are almost always scam websites that will drain your account.'
-                                )}
+                                {isTrustedSender
+                                    ? localizeWithFallback('gift.trusted.banner.text', 'This gift was sent to you by a member of Habbo Staff.')
+                                    : localizeWithFallback(
+                                          'gift.untrusted.banner.text',
+                                          'It\u2019s wise to NEVER visit websites linked in gift box messages. They are almost always scam websites that will drain your account.'
+                                      )}
                             </div>
                         </div>
                     </div>
-                    <div className="fnd-gift-card">
-                        <img alt="" className="fnd-gift-card-image" draggable={false} src={giftCardImage} />
+                    <div className={`fnd-gift-card${isTrustedSender ? ' is-staff' : ''}`}>
+                        <GiftCardImage key={String(isTrustedSender)} src={getGiftCardImage(isTrustedSender)} />
                         {avatar}
                         <div className="fnd-gift-message">{text}</div>
                         {hasSender && (
@@ -126,7 +161,7 @@ export const FurnitureGiftOpeningView: FC<{}> = (props) => {
                     <div className="fnd-gift-opened-message">
                         <div className="fnd-gift-image">
                             <img alt="" className="fnd-gift-image-bg" draggable={false} src={giftIconBackgroundImage} />
-                            {imageUrl && <img alt="" className="fnd-gift-image-product" draggable={false} src={imageUrl} />}
+                            {imageUrl && <GiftImage key={imageUrl} src={imageUrl} />}
                         </div>
                         <div className="fnd-gift-opened-text">
                             {text &&
