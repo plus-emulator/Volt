@@ -1866,49 +1866,6 @@ html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-inventor
     }
 }
 
-/* Wired boxes on a touch screen: the buttons and the footer are parts of the dark window. */
-@layer volt-theme-force {
-    html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-wired__touch-footer {
-        border-color: var(--lg-hairline-strong) !important;
-        background: transparent !important;
-    }
-
-    html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-wired :is(.volt-wired__shell-button, .volt-wired__touch-pick-pill) {
-        border: 1px solid var(--lg-hairline-strong) !important;
-        border-image: none !important;
-        border-radius: var(--lg-radius-full) !important;
-        background: var(--lg-card) !important;
-        box-shadow: none !important;
-        color: var(--lg-text) !important;
-        text-shadow: none !important;
-    }
-
-    html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-wired .volt-wired__shell-button.volt-wired__trax-tile {
-        border-radius: var(--lg-radius-card) !important;
-    }
-
-    html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-wired :is(.volt-wired__shell-button, .volt-wired__touch-pick-pill):active {
-        background: var(--lg-card-sunken) !important;
-    }
-
-    html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-wired .volt-wired__shell-button-label {
-        color: var(--lg-text) !important;
-        text-shadow: none !important;
-    }
-
-    html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-wired :is(.volt-wired__input-box, .volt-wired__input-field, .volt-wired__textarea) {
-        border-color: var(--lg-control-edge) !important;
-        border-radius: var(--lg-radius-sm) !important;
-        background: var(--lg-card) !important;
-        color: var(--lg-text) !important;
-    }
-
-    html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-wired .volt-wired__value-picker-btn {
-        border-color: var(--lg-hairline-strong) !important;
-        background: transparent !important;
-    }
-}
-
 /* The variable picker and the value list of the Wired boxes. */
 @layer volt-theme-force {
     :where(html[data-volt-color-scheme='dark']) {

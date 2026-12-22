@@ -5149,7 +5149,7 @@ html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='sheet'] > :n
         background: transparent !important;
     }
 
-    [data-volt-touch='on'] .volt-wired--official .volt-wired__shell-close {
+    html[data-volt-touch='on'] .volt-wired--official .volt-wired__shell-close {
         background: var(--lg-close) !important;
     }
 
@@ -5180,6 +5180,10 @@ html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='sheet'] > :n
     [data-volt-touch='on'] .volt-wired .volt-wired__value-picker-btn {
         border-color: var(--lg-hairline-strong) !important;
         background: transparent !important;
+    }
+
+    html[data-volt-touch='on'] .volt-wired .volt-wired__option input[type='radio']:checked {
+        background: linear-gradient(var(--cp-cyan) 0 0) center / 10px 10px no-repeat, var(--lg-card) !important;
     }
 }
 

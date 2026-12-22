@@ -13103,6 +13103,70 @@ html[data-volt-touch='on'] {
     image-rendering: auto;
 }
 
+/* Wired boxes on a touch screen: the buttons and the footer are parts of the window. */
+@layer volt-theme-force {
+    html[data-volt-touch='on'] .volt-wired__touch-footer {
+        border-color: var(--lg-hairline-strong) !important;
+        background: transparent !important;
+    }
+
+    html[data-volt-touch='on'] .volt-wired :is(.volt-wired__shell-button, .volt-wired__touch-pick-pill) {
+        border: 1px solid var(--lg-hairline-strong) !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) !important;
+        box-shadow: none !important;
+        color: var(--lg-text) !important;
+        text-shadow: none !important;
+    }
+
+    html[data-volt-touch='on'] .volt-wired .volt-wired__shell-button.volt-wired__trax-tile {
+        border-radius: var(--lg-radius-card) !important;
+    }
+
+    html[data-volt-touch='on'] .volt-wired :is(.volt-wired__shell-button, .volt-wired__touch-pick-pill):active {
+        background: var(--lg-card-sunken) !important;
+    }
+
+    html[data-volt-touch='on'] .volt-wired .volt-wired__shell-button-label {
+        color: var(--lg-text) !important;
+        text-shadow: none !important;
+    }
+
+    html[data-volt-touch='on'] .volt-wired :is(.volt-wired__input-box, .volt-wired__input-field, .volt-wired__textarea) {
+        border-color: var(--lg-control-edge) !important;
+        border-radius: var(--lg-radius-sm) !important;
+        background: var(--lg-card) !important;
+        color: var(--lg-text) !important;
+    }
+
+    html[data-volt-touch='on'] .volt-wired .volt-wired__value-picker-btn {
+        border-color: var(--lg-hairline-strong) !important;
+        background: transparent !important;
+    }
+
+    html[data-volt-touch='on'] .volt-wired--official .volt-wired__shell-close {
+        background: var(--lg-close-cross) center / 28px 28px no-repeat, radial-gradient(circle, var(--lg-close) 0 14px, transparent 14.5px) !important;
+    }
+
+    html[data-volt-touch='on'] .volt-wired .volt-wired__slider-area::before {
+        border: 0 !important;
+        background: rgba(var(--lg-ink), 0.18) !important;
+    }
+
+    html[data-volt-touch='on'] .volt-wired .volt-wired__option input[type='radio'] {
+        width: 22px !important;
+        min-width: 22px !important;
+        height: 22px !important;
+        margin: 0 !important;
+        background: var(--lg-card) !important;
+    }
+
+    html[data-volt-touch='on'] .volt-wired .volt-wired__option input[type='radio']:checked {
+        background: radial-gradient(circle, #ffffff 0 4px, var(--lg-select) 4.5px) !important;
+    }
+}
+
 /* The tiles of the Trax pack picker are tall, so they are cards and not pills. */
 .volt-wired--official .volt-wired__trax-tile {
     border-radius: var(--lg-radius-card);
