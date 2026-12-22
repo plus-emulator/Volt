@@ -51,11 +51,12 @@ interface EarningCategory {
     img: string;
     // The slots vault_view_xml lays out for the row.
     slots: SlotKind[];
-    // The config key that shows the row without rewards, or null for a row that only shows with rewards.
-    shownBy?: string | null;
+    // The setting that shows the row.
+    shownBy?: string;
 }
 
 const CLAIM_ALL = -1;
+const WIRED_CHESTS = 12;
 const DUCKETS = 0;
 const CREDITS = 1;
 
@@ -63,7 +64,7 @@ const CREDITS = 1;
 const CATEGORIES: EarningCategory[] = [
     { id: 1, textKey: 'earnings.dailygift.label', label: 'Daily gift', img: imgDailygift, slots: ['duckets'] },
     { id: 11, textKey: 'earnings.games.label', label: 'Games', img: imgGames, slots: ['credits'], shownBy: 'wired.game_earnings' },
-    { id: 12, textKey: 'earnings.wiredchest.label', label: 'Wired chests', img: imgWiredChest, slots: ['credits'], shownBy: null },
+    { id: WIRED_CHESTS, textKey: 'earnings.wiredchest.label', label: 'Wired chests', img: imgWiredChest, slots: ['credits'] },
     { id: 2, textKey: 'earnings.achievements.label', label: 'Achievements', img: imgAchievements, slots: ['duckets', 'credits'] },
     { id: 3, textKey: 'earnings.marketplace.label', label: 'Marketplace', img: imgMarketplace, slots: ['credits'] },
     { id: 4, textKey: 'earnings.hc.label', label: 'HC payday bonus', img: imgHcpayday, slots: ['credits'] },
@@ -151,6 +152,8 @@ export const VaultView: FC<{}> = () =>
     const isVisible = useVaultWindowStore((state) => state.isVisible);
     const changeVisibility = useVaultWindowStore((state) => state.setVisible);
     const [rewards, setRewards] = useState<IIncomeReward[]>([]);
+    // The wired chest row appears with its first rewards and stays until the window closes.
+    const [hasWiredChests, setHasWiredChests] = useState(false);
     // The categories with a claim in flight; CLAIM_ALL stands for a claim of every category.
     const [pending, setPending] = useState<ReadonlySet<number>>(new Set());
     const pendingRef = useRef<ReadonlySet<number>>(pending);
@@ -176,14 +179,12 @@ export const VaultView: FC<{}> = () =>
         return map;
     }, [rewards]);
 
-    // EarningsView hides these rows unless their setting is on; a row that holds rewards is shown anyway.
     const visibleCategories = useMemo(
         () =>
-            CATEGORIES.filter(
-                ({ id, shownBy }) =>
-                    shownBy === undefined || rewardsByCategory.has(id) || (shownBy !== null && GetConfigurationValue<boolean>(shownBy, false))
+            CATEGORIES.filter(({ id, shownBy }) =>
+                id === WIRED_CHESTS ? hasWiredChests : !shownBy || GetConfigurationValue<boolean>(shownBy, false)
             ),
-        [rewardsByCategory]
+        [hasWiredChests]
     );
 
     const anyClaimable = useMemo(
@@ -199,7 +200,14 @@ export const VaultView: FC<{}> = () =>
 
     useMessageEvent<IncomeRewardStatusEvent>(
         IncomeRewardStatusEvent,
-        useCallback((event: IncomeRewardStatusEvent) => setRewards(event.getParser()?.rewards ?? []), [])
+        useCallback((event: IncomeRewardStatusEvent) =>
+        {
+            const next = event.getParser()?.rewards ?? [];
+
+            setRewards(next);
+
+            if (isClaimable(next.filter((reward) => reward.rewardCategory === WIRED_CHESTS))) setHasWiredChests(true);
+        }, [])
     );
 
     // New earnings while the window is open: ask for the fresh amounts, like Habbo.
@@ -216,6 +224,7 @@ export const VaultView: FC<{}> = () =>
     {
         if (state.isVisible || !previous.isVisible) return;
 
+        setHasWiredChests(false);
         commitPending(new Set());
     }), [commitPending]);
 

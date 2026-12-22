@@ -1,5 +1,5 @@
 import { FC, ReactNode, SyntheticEvent, useEffect, useState } from 'react';
-import { CatalogType, GetConfigurationValue, IPurchasableOffer, LocalizeText, ProductTypeEnum } from '../../../../../api';
+import { CatalogType, GetChatStylePreviewUrl, GetConfigurationValue, IPurchasableOffer, LocalizeText, ProductTypeEnum } from '../../../../../api';
 import { IsPhoneLayout, useVoltLayout } from '../../../../../api/touch';
 import { NativeText } from '../../../../../common/native-text/NativeText';
 import { getCatalogGridMetrics, useCatalogActions, useCatalogData, useCatalogDisplayPreferences, useCatalogUiState } from '../../../../../hooks';
@@ -75,6 +75,7 @@ export const CatalogLayoutDefaultView: FC<CatalogLayoutDefaultViewProps> = (prop
         !isBuilder &&
         !!currentOffer?.bundlePurchaseAllowed &&
         GetConfigurationValue<boolean>('catalog.multiple.purchase.enabled', true);
+    const addOnChatStyle = currentOffer?.extraChatStyleCode ? GetChatStylePreviewUrl(Number(currentOffer.extraChatStyleCode)) : null;
     const isBundleOffer = currentOffer?.pricingModel === 'pricing_model_bundle';
     const firstOffer = (gridOffers ?? page?.offers)?.[0] ?? null;
 
@@ -107,6 +108,11 @@ export const CatalogLayoutDefaultView: FC<CatalogLayoutDefaultViewProps> = (prop
                                 {!!currentOffer.badgeCode && (
                                     <div className="volt-catalog-addon-badge">
                                         <CatalogAddOnBadgeWidgetView />
+                                    </div>
+                                )}
+                                {!!addOnChatStyle && (
+                                    <div className="volt-catalog-addon-badge is-chat-style">
+                                        <img alt="" draggable={false} src={addOnChatStyle} />
                                     </div>
                                 )}
                             </>

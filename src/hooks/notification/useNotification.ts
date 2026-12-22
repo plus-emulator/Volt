@@ -44,6 +44,7 @@ import loyaltyIcon from '../../assets/images/notifications/styles/if_icon_diamon
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import {
     GetChatStylePreviewUrl,
+    GetImageLibraryUrl,
     GetConfigurationValue,
     LocalizeBadgeName,
     LocalizeText,
@@ -68,6 +69,8 @@ import { PLUGIN_STATUS_LINK } from '../../plugins/pluginParts';
 const cleanText = (text: string) => (text && text.length ? text.replace(/\\r/g, '\r') : '');
 
 const HOTEL_ALERT_TOAST_MAX_LENGTH = 240;
+
+const IMAGE_LIBRARY = '${image.library.url}';
 
 /** Habbo has no picture for these types and shows them without one. "image" in ui-config still wins. */
 const TYPES_WITHOUT_IMAGE = new Set([
@@ -165,15 +168,14 @@ const useNotificationStore = () => {
         if (!imageUrl) {
             if (TYPES_WITHOUT_IMAGE.has(type) || type.startsWith('mysterybox.error.')) return '';
 
-            imageUrl = type === 'content_moderation.message_blocked'
-                ? '${image.library.url}album1584/NO2.png'
-                : GetConfigurationValue<string>('image.library.notifications.url', '').replace('%image%', type.replace(/\./g, '_'));
+            if (type === 'content_moderation.message_blocked') return GetImageLibraryUrl('album1584/NO2.png');
+
+            imageUrl = GetConfigurationValue<string>('image.library.notifications.url', '').replace('%image%', type.replace(/\./g, '_'));
         }
 
-        if (!imageUrl.includes('${')) return LocalizeText(imageUrl);
+        if (imageUrl.startsWith(IMAGE_LIBRARY)) return GetImageLibraryUrl(LocalizeText(imageUrl.slice(IMAGE_LIBRARY.length)));
 
-        // Hotel configs join "${image.library.url}", which ends with a slash, to a path that starts with one.
-        return LocalizeText(imageUrl).replace(/([^:/]\/)\/+/g, '$1');
+        return LocalizeText(imageUrl);
     };
 
     const simpleAlert = useCallback(

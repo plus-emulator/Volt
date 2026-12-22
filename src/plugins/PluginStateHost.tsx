@@ -105,7 +105,7 @@ export const PluginStateHost: FC<{}> = () => {
 
     useLayoutEffect(() => {
         setNotificationActions({
-            bubble: (message, imageUrl, link) => showSingleBubble(message, 'info', imageUrl, link),
+            bubble: (message, imageUrl, link) => showSingleBubble(message, 'info', imageUrl || null, link),
             alert: (message, title, link, linkText) => simpleAlert(message, null, link, linkText, title)
         });
 

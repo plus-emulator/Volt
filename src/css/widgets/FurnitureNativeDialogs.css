@@ -240,14 +240,16 @@
     position: relative;
     flex: 0 0 81px;
     width: 81px;
-    height: 81px;
+    height: 80px;
     margin-top: 9px;
+    overflow: hidden;
 }
 
 .volt-furni-gift .fnd-gift-image img {
     position: absolute;
     top: 0;
     left: 0;
+    max-width: none;
     image-rendering: var(--volt-pixel-art, pixelated);
 }
 

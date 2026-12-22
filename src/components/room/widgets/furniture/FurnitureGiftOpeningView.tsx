@@ -7,7 +7,7 @@ import {
     RoomObjectOperationType
 } from '@volt/renderer';
 import { FC, useState } from 'react';
-import { attemptItemPlacement, CatalogPageName, GetConfigurationValue, ProductTypeEnum, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
+import { attemptItemPlacement, CatalogPageName, GetConfigurationValue, GetImageLibraryUrl, ProductTypeEnum, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
 import giftCardImage from '../../../../assets/images/catalog/air/gift/gift-card-blank.png';
 import giftCardStaffImage from '../../../../assets/images/catalog/air/gift/gift-card-staff.png';
 import giftIncognitoImage from '../../../../assets/images/catalog/air/gift/incognito.png';
@@ -40,7 +40,13 @@ const getGiftCardImage = (isTrustedSender: boolean) => {
 
     const giftCard = GetConfigurationValue<string>('catalog.gift_wrapping_new.gift_card', '');
 
-    return giftCard ? `${GetConfigurationValue<string>('image.library.url', '')}Giftcards/${giftCard}.png` : giftCardImage;
+    return giftCard ? GetImageLibraryUrl(`Giftcards/${giftCard}.png`) : giftCardImage;
+};
+
+const GiftCardImage: FC<{ src: string }> = ({ src }) => {
+    const [isMissing, setIsMissing] = useState(false);
+
+    return <img alt="" className="fnd-gift-card-image" draggable={false} src={isMissing ? giftCardImage : src} onError={() => setIsMissing(true)} />;
 };
 
 // v75 packagecard_new (unopened) and packagecard_new_opened (the gift's contents) in the style 3 frame. The unopened
@@ -127,8 +133,8 @@ export const FurnitureGiftOpeningView: FC<{}> = (props) => {
                             </div>
                         </div>
                     </div>
-                    <div className="fnd-gift-card">
-                        <img alt="" className="fnd-gift-card-image" draggable={false} src={getGiftCardImage(isTrustedSender)} />
+                    <div className={`fnd-gift-card${isTrustedSender ? ' is-staff' : ''}`}>
+                        <GiftCardImage key={String(isTrustedSender)} src={getGiftCardImage(isTrustedSender)} />
                         {avatar}
                         <div className="fnd-gift-message">{text}</div>
                         {hasSender && (
