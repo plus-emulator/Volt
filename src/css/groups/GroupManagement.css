@@ -633,7 +633,7 @@ textarea.volt-group-native__input::-webkit-scrollbar {
     right: 3px !important;
 }
 
-.volt-group-native .habbo-dropmenu:focus-visible {
+:is(.volt-group-native, .volt-groups-overview, .volt-group-invitation, .volt-group-invitation-settings) .habbo-dropmenu:focus-visible {
     outline: 0;
 }
 
