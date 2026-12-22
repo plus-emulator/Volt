@@ -22,7 +22,7 @@ export interface NotificationDefaultBubbleViewProps {
 
 export const NotificationDefaultBubbleView: FC<NotificationDefaultBubbleViewProps> = ({ item = null, onClose = null }) => (
     <NativeNotificationBubbleView
-        iconUrl={item.iconUrl || STYLE_ICONS[item.notificationType]}
+        iconUrl={item.iconUrl ?? STYLE_ICONS[item.notificationType]}
         message={item.message}
         onActivate={() => item.linkUrl && item.linkUrl.length && OpenUrl(item.linkUrl)}
         onClose={onClose}

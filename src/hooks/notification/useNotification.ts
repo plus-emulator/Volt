@@ -37,6 +37,9 @@ import {
     WiredTransactionSuccessEvent
 } from '@volt/renderer';
 import { useCallback, useState } from 'react';
+import wiredRejectedIcon from '../../assets/images/notifications/styles/chests_icon_rejected.png';
+import wiredSuccessfulIcon from '../../assets/images/notifications/styles/chests_icon_successful.png';
+import wiredTradingErrorIcon from '../../assets/images/notifications/styles/chests_icon_trading_error.png';
 import earningsIcon from '../../assets/images/purse-swf/icons/1747_icon_earnings_png$5e39e03f65fbbb9a85bedd0d577dc12d307477063.png';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import {
@@ -65,6 +68,28 @@ import { PLUGIN_STATUS_LINK } from '../../plugins/pluginParts';
 const cleanText = (text: string) => (text && text.length ? text.replace(/\\r/g, '\r') : '');
 
 const HOTEL_ALERT_TOAST_MAX_LENGTH = 240;
+
+/** Habbo has no picture for these types and shows them without one. "image" in ui-config still wins. */
+const TYPES_WITHOUT_IMAGE = new Set([
+    'ambassador.alert.warning',
+    'campaign.credit.donation',
+    'campaign.product.donation',
+    'casino.too_many_dice',
+    'casino.too_many_dice.placement',
+    'cbs2.sanction.trade_lock',
+    'cfh.created',
+    'figureset.redeemed.success',
+    'floorplan_editor.error',
+    'forums.delivered',
+    'forums.forum_settings_updated',
+    'friendlist.error.friend_requests_disabled',
+    'mute.forbidden.time',
+    'nux.popup',
+    'plugin',
+    'plus',
+    'purchasing.room',
+    'wired.error'
+]);
 
 const getTimeZeroPadded = (time: number) => {
     const text = '0' + time;
@@ -137,9 +162,18 @@ const useNotificationStore = () => {
     const getNotificationImageUrl = (options: Map<string, string>, type: string) => {
         let imageUrl = options.get('image');
 
-        if (!imageUrl) imageUrl = GetConfigurationValue<string>('image.library.notifications.url', '').replace('%image%', type.replace(/\./g, '_'));
+        if (!imageUrl) {
+            if (TYPES_WITHOUT_IMAGE.has(type) || type.startsWith('mysterybox.error.')) return '';
 
-        return LocalizeText(imageUrl);
+            imageUrl = type === 'content_moderation.message_blocked'
+                ? '${image.library.url}album1584/NO2.png'
+                : GetConfigurationValue<string>('image.library.notifications.url', '').replace('%image%', type.replace(/\./g, '_'));
+        }
+
+        if (!imageUrl.includes('${')) return LocalizeText(imageUrl);
+
+        // Hotel configs join "${image.library.url}", which ends with a slash, to a path that starts with one.
+        return LocalizeText(imageUrl).replace(/([^:/]\/)\/+/g, '$1');
     };
 
     const simpleAlert = useCallback(
@@ -403,6 +437,7 @@ const useNotificationStore = () => {
                 [LocalizeText(`wired_transactions.notification.fail.${ parser.failureReason }`)],
             ),
             NotificationBubbleType.INFO,
+            wiredRejectedIcon,
         );
     });
 
@@ -426,6 +461,7 @@ const useNotificationStore = () => {
                 [LocalizeText(`wired_transactions.notification.trade_error.${ parser.tradeErrorId }`)],
             ),
             NotificationBubbleType.INFO,
+            wiredTradingErrorIcon,
         );
     });
 
@@ -439,7 +475,7 @@ const useNotificationStore = () => {
         showSingleBubble(
             LocalizeText(clickToPopup ? `${ key }.click_to_popup` : key),
             NotificationBubbleType.INFO,
-            null,
+            wiredSuccessfulIcon,
             clickToPopup ? WIRED_CHEST_REWARD_LINK : null,
         );
     });
