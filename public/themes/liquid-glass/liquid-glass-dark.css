@@ -1469,3 +1469,543 @@ html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-inventor
 :where(html[data-volt-color-scheme='dark']) .volt-cinematic-speeches {
     --speech-colour-lift: 60%;
 }
+
+/* ------------------------------------------------------------------ */
+/* Wired UI: the editors, the safety windows and the player-made windows */
+/* ------------------------------------------------------------------ */
+
+:where(html[data-volt-color-scheme='dark']) {
+    .volt-wui-editor-content {
+        border-top-color: var(--lg-hairline);
+        background: transparent;
+    }
+
+    .volt-wui-editor-section,
+    .volt-wui-editor-footer {
+        border-color: var(--lg-hairline);
+    }
+
+    .volt-wui-editor-chevron {
+        border-color: var(--lg-text-muted);
+    }
+
+    .volt-wui-soft-text > canvas {
+        filter: var(--lg-dark-picture-muted);
+    }
+
+    .volt-wui-editor .volt-wui-text-input::placeholder {
+        color: var(--lg-text-muted);
+    }
+
+    .volt-wui-editor .volt-wired__mini-icon-btn > canvas.native-skin {
+        opacity: 0;
+    }
+
+    .volt-wui-editor .volt-wired__mini-icon-btn > img {
+        filter: invert(1);
+    }
+
+    /* Buttons. A border of 1 px and 4 px more padding keep the size of the drawn button. */
+    .volt-wui-button {
+        padding: 0 16px;
+        border: 1px solid var(--lg-hairline-strong);
+        border-image: none;
+        border-radius: var(--lg-radius-full);
+        background: var(--lg-card);
+        image-rendering: auto;
+    }
+
+    .volt-wui-button:hover:enabled {
+        border-color: var(--lg-control-edge);
+        background: #394156;
+    }
+
+    .volt-wui-button:active:enabled {
+        background: var(--lg-card-sunken);
+    }
+
+    .volt-wui-button:disabled {
+        border-color: var(--lg-hairline);
+        background: var(--lg-card-soft);
+    }
+
+    .volt-wui-button:disabled canvas {
+        filter: var(--lg-dark-picture-muted);
+    }
+
+    /* The main button of a player-made window has the colour of its window type. */
+    .volt-wui-dialog-buttons .volt-wui-button.is-colored {
+        border-color: transparent;
+        background: var(--volt-wui-color) border-box;
+    }
+
+    .volt-wui-dialog-buttons .volt-wui-button.is-colored:hover {
+        background: color-mix(in srgb, var(--volt-wui-color) 82%, #fff) border-box;
+    }
+
+    .volt-wui-dialog-buttons .volt-wui-button.is-colored:active {
+        background: color-mix(in srgb, var(--volt-wui-color) 84%, #000) border-box;
+    }
+
+    .volt-wui-dialog-buttons .volt-wui-button.is-colored canvas {
+        filter: brightness(0);
+    }
+
+    /* Keys: raised when free, light blue when selected, deep blue when locked and flat when not for use. A pressed key is
+       sunken with a blue ring. */
+    .volt-wui-key {
+        padding: 0;
+        border-radius: 8px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    .volt-wui-key-arrow path {
+        fill: var(--lg-text);
+    }
+
+    .volt-wui-key.is-colored:enabled {
+        border-color: transparent;
+        background: var(--lg-select) border-box;
+    }
+
+    .volt-wui-key.is-colored:not(.is-pressed, :active):hover:enabled {
+        background: #8fd8f2 border-box;
+    }
+
+    .volt-wui-key.is-colored:not(.is-pressed, :active):enabled canvas {
+        filter: brightness(0);
+    }
+
+    .volt-wui-key.is-colored:not(.is-pressed, :active):enabled path {
+        fill: #000;
+    }
+
+    .volt-wui-key.is-pressed:enabled,
+    .volt-wui-key:active:enabled {
+        border-color: var(--lg-select);
+        background: #14566f;
+        box-shadow: 0 0 0 2px rgba(99, 197, 233, 0.35);
+    }
+
+    .volt-wui-key:disabled {
+        border: 1px dashed var(--lg-hairline-strong);
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .volt-wui-key.is-colored:disabled {
+        border: 1px solid rgba(99, 197, 233, 0.5);
+        background: var(--lg-select-soft);
+    }
+
+    /* The player-made windows: the bar, the icon and the main button keep the colour of the window type. */
+    .volt-wui-frame {
+        color: var(--lg-text);
+    }
+
+    .volt-wui-frame-caption {
+        overflow: hidden;
+        max-width: calc(100% - 104px);
+    }
+
+    .volt-wui-frame-caption canvas {
+        filter: var(--lg-dark-picture-light);
+    }
+
+    .volt-wui-dialog-separator {
+        background: var(--lg-hairline);
+    }
+
+    .volt-wui-frame-close {
+        border-radius: var(--lg-radius-full);
+        background: var(--lg-close);
+    }
+
+    .volt-wui-frame-close::before,
+    .volt-wui-frame-close::after {
+        position: absolute;
+        inset: 0;
+        width: 10px;
+        height: 2px;
+        margin: auto;
+        border-radius: 2px;
+        background: var(--lg-close-mark);
+        content: '';
+        transform: rotate(45deg);
+    }
+
+    .volt-wui-frame-close::after {
+        transform: rotate(-45deg);
+    }
+
+    .volt-wui-frame-close:hover {
+        background: var(--lg-close-hover);
+    }
+
+    .volt-wui-frame-close:active {
+        background: var(--lg-close-pressed);
+    }
+
+    .volt-wui-transparency {
+        border: 1px solid var(--lg-hairline-strong);
+        border-image: none;
+        border-radius: 6px;
+        background: var(--lg-card);
+    }
+
+    .volt-wui-transparency img {
+        top: 3px;
+        left: 3px;
+    }
+
+    .volt-wui-transparency:is(:hover, :active) {
+        border-image: none;
+        background: #394156;
+    }
+
+    .volt-wui-keyboard-background {
+        filter: invert(1);
+        opacity: 0.05;
+    }
+
+    /* Editing a text in the preview. */
+    .volt-wui-field-input.is-title {
+        top: 0;
+    }
+
+    .volt-wui-button-edit {
+        inset: -1px 3px;
+    }
+
+    .volt-wui-button-edit::after {
+        background: currentColor;
+    }
+
+    .volt-wui-remove-button {
+        border-color: var(--lg-control-edge);
+        border-radius: var(--lg-radius-full);
+        background-color: var(--lg-card);
+    }
+
+    .volt-wui-tooltip {
+        box-shadow: 0 0 0 1px var(--lg-hairline-strong);
+    }
+
+    /* The choices of a cutscene. */
+    .volt-wui-cutscene {
+        border-image: none;
+        border-radius: var(--lg-radius-window);
+        background: var(--lg-top-light), var(--lg-glass-solid);
+        box-shadow: var(--lg-window-edge), var(--lg-shadow-window);
+    }
+
+    .volt-wui-cutscene-divider,
+    .volt-wui-cutscene-page-divider {
+        background: var(--lg-hairline);
+    }
+
+    .volt-wui-cutscene-rim {
+        display: none;
+    }
+
+    .volt-wui-cutscene-face {
+        border: 1px solid var(--lg-hairline-strong);
+        border-image: none;
+        border-radius: var(--lg-radius-card);
+        background: var(--lg-card);
+        opacity: 1;
+    }
+
+    .volt-wui-cutscene-choice:not(:disabled):hover .volt-wui-cutscene-face {
+        border-color: var(--lg-control-edge);
+        border-image: none;
+        background: #394156;
+    }
+
+    .volt-wui-cutscene-choice:not(:disabled):hover:active .volt-wui-cutscene-face {
+        background: var(--lg-card-sunken);
+    }
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) {
+        .volt-wui-editor .volt-wired__mini-icon-btn {
+            border-radius: 6px !important;
+            background: var(--lg-card) !important;
+            box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
+        }
+
+        .volt-wui-editor .volt-wired__mini-icon-btn:hover:enabled {
+            background: #394156 !important;
+        }
+
+        .volt-wui-editor .volt-wired__mini-icon-btn:active:enabled {
+            background: var(--lg-card-sunken) !important;
+        }
+
+        [data-volt-part='window'].volt-wui-frame {
+            background: none !important;
+            box-shadow: none !important;
+        }
+
+        .volt-wui-frame-skin {
+            inset: 13px 0 0 !important;
+            border: 0 !important;
+            border-image: none !important;
+            border-radius: 14px !important;
+            background: linear-gradient(color-mix(in srgb, var(--volt-wui-color) 34%, var(--lg-glass-solid)) 0 0) 0 0 / 100% 34px no-repeat, #212734 !important;
+            box-shadow: inset 0 0 0 1px var(--lg-hairline-strong), 0 14px 30px rgba(0, 0, 0, 0.45) !important;
+        }
+
+        /* Every colour in a text keeps its hue; a dark one gets lighter for the dark window. */
+        .volt-wui-body-html span[style*='--volt-wui-text-color'] {
+            color: oklch(from var(--volt-wui-text-color) max(l, 0.74) c h) !important;
+        }
+
+        .volt-wui-button-edit {
+            color: var(--lg-text) !important;
+        }
+
+        .volt-wui-button.is-colored .volt-wui-button-edit {
+            color: #000 !important;
+        }
+
+        .volt-wui-button-edit input.volt-wui-button-input.volt-wui-button-input {
+            border: 0 !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            color: inherit !important;
+        }
+    }
+}
+
+/* Wired boxes: the engraved label above the name, and the drop-down of a UI input box. */
+:where(html[data-volt-color-scheme='dark']) {
+    .volt-wired--official .volt-wired__summary-kind {
+        color: var(--lg-text-muted);
+        text-shadow: none;
+    }
+
+    .volt-wired-hdropdown,
+    .volt-wired-hdropdown:enabled:hover {
+        border-radius: var(--lg-radius-full);
+        background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5 5 6.5l3-3' fill='none' stroke='%23c3c9d6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 9px center / 10px 10px no-repeat;
+        box-shadow: inset 0 0 0 1px var(--lg-control-edge);
+    }
+
+    .volt-wired-hdropdown:enabled:hover {
+        background-color: #394156;
+    }
+
+    .volt-wired-hdropdown__column {
+        overflow: hidden;
+        border-radius: var(--lg-radius-sm);
+        background: var(--lg-card);
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong), var(--lg-shadow-bar);
+    }
+
+    .volt-wired-hdropdown__column > .volt-wired__vpicker-frame {
+        display: none;
+    }
+
+    .volt-wired-hdropdown__branch-arrow {
+        border-left-color: var(--lg-text-soft);
+    }
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) {
+        .volt-wired-hdropdown__row {
+            background: transparent !important;
+        }
+
+        .volt-wired-hdropdown__row.is-hovered {
+            background: #394156 !important;
+        }
+
+        .volt-wired-hdropdown__row[aria-selected='true'] {
+            background: var(--lg-select-soft) !important;
+        }
+
+        .volt-wired-touch-dropdown {
+            border-color: var(--lg-control-edge) !important;
+            border-radius: var(--lg-radius-sm) !important;
+            background: var(--lg-card) !important;
+            color: var(--lg-text) !important;
+        }
+
+        .volt-wired-touch-dropdown__popup {
+            border-color: var(--lg-hairline-strong) !important;
+            border-radius: var(--lg-radius-sm) !important;
+            background: var(--lg-card) !important;
+        }
+
+        .volt-wired-touch-dropdown__row,
+        .volt-wired-touch-dropdown__back {
+            border-color: var(--lg-hairline) !important;
+            background: transparent !important;
+            color: var(--lg-text) !important;
+        }
+
+        .volt-wired-touch-dropdown__row:is(:active, .is-selected) {
+            background: var(--lg-select-soft) !important;
+        }
+
+        .volt-wired-touch-dropdown__chevron {
+            color: var(--lg-text-soft) !important;
+        }
+
+        .volt-wired-touch-dropdown__arrow {
+            border-top-color: var(--lg-text-soft) !important;
+        }
+    }
+}
+
+/* Wired boxes on a touch screen: the buttons and the footer are parts of the dark window. */
+@layer volt-theme-force {
+    html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-wired__touch-footer {
+        border-color: var(--lg-hairline-strong) !important;
+        background: transparent !important;
+    }
+
+    html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-wired :is(.volt-wired__shell-button, .volt-wired__touch-pick-pill) {
+        border: 1px solid var(--lg-hairline-strong) !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) !important;
+        box-shadow: none !important;
+        color: var(--lg-text) !important;
+        text-shadow: none !important;
+    }
+
+    html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-wired :is(.volt-wired__shell-button, .volt-wired__touch-pick-pill):active {
+        background: var(--lg-card-sunken) !important;
+    }
+
+    html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-wired .volt-wired__shell-button-label {
+        color: var(--lg-text) !important;
+        text-shadow: none !important;
+    }
+
+    html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-wired :is(.volt-wired__input-box, .volt-wired__input-field, .volt-wired__textarea) {
+        border-color: var(--lg-control-edge) !important;
+        border-radius: var(--lg-radius-sm) !important;
+        background: var(--lg-card) !important;
+        color: var(--lg-text) !important;
+    }
+
+    html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-wired .volt-wired__value-picker-btn {
+        border-color: var(--lg-hairline-strong) !important;
+        background: transparent !important;
+    }
+}
+
+/* The variable picker and the value list of the Wired boxes. */
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) {
+        .volt-wired__vpicker-frame > canvas {
+            display: none !important;
+        }
+
+        .volt-wired__vpicker-collapsed .volt-wired__vpicker-input-region {
+            border-color: var(--lg-control-edge) !important;
+            border-radius: var(--lg-radius-full) !important;
+            background: var(--lg-card) !important;
+        }
+
+        .volt-wired__vpicker-collapsed .volt-wired__vpicker-input-region::after {
+            top: 0 !important;
+            right: 6px !important;
+            width: 10px !important;
+            height: 100% !important;
+            margin: 0 !important;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5 5 6.5l3-3' fill='none' stroke='%23c3c9d6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px 10px no-repeat !important;
+        }
+
+        .volt-wired__vpicker-input-region {
+            border-color: var(--lg-hairline-strong) !important;
+            background: transparent !important;
+        }
+
+        .volt-wired__vpicker-input-region .volt-wired__vpicker-input {
+            color: var(--lg-text) !important;
+        }
+
+        .volt-wired__vpicker-input::placeholder {
+            color: var(--lg-text-muted) !important;
+        }
+
+        .volt-wired__vpicker-expanded,
+        .volt-wired__vpicker-list.is-sublist {
+            border: 1px solid var(--lg-hairline-strong) !important;
+            border-radius: var(--lg-radius-sm) !important;
+            background: var(--lg-card) !important;
+            box-shadow: var(--lg-shadow-bar) !important;
+            color: var(--lg-text) !important;
+        }
+
+        .volt-wired__vpicker-tab {
+            border-color: var(--lg-hairline-strong) !important;
+            border-radius: 0 !important;
+            background: transparent !important;
+        }
+
+        .volt-wired__vpicker-tab:hover {
+            background: #394156 !important;
+        }
+
+        .volt-wired__vpicker-tab[aria-pressed='true'] {
+            border-color: var(--lg-select) !important;
+            background: var(--lg-select-soft) !important;
+        }
+
+        .volt-wired__vpicker-tab img {
+            filter: invert(1) !important;
+            opacity: 0.85 !important;
+        }
+
+        .volt-wired__vpicker-node,
+        .volt-wired__vpicker-touch-row {
+            border-color: var(--lg-hairline) !important;
+            background: transparent !important;
+        }
+
+        .volt-wired__vpicker-node.is-hovered {
+            background: #394156 !important;
+        }
+
+        .volt-wired__vpicker-touch-back,
+        .volt-wired__vpicker-touch-row-main,
+        .volt-wired__vpicker-touch-drill {
+            border-color: var(--lg-hairline) !important;
+            background: transparent !important;
+            color: var(--lg-text) !important;
+        }
+
+        .volt-wired__vpicker-node-arrow {
+            border-left-color: var(--lg-text-soft) !important;
+        }
+
+        .volt-wired__variable-picker-portal .volt-wired__splitter {
+            background: linear-gradient(var(--lg-hairline-strong) 0 0) 0 0 / 100% 1px no-repeat !important;
+        }
+
+        .volt-wired__vpicker-empty {
+            color: var(--lg-text-muted) !important;
+        }
+
+        .volt-wired__variable-picker-portal .volt-wired__shell-button {
+            border-radius: var(--lg-radius-full) !important;
+            background: var(--lg-card) !important;
+            box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
+        }
+
+        .volt-wired__variable-picker-portal .volt-wired__shell-button:enabled:hover {
+            background: #394156 !important;
+        }
+
+        .volt-wired__variable-picker-portal .volt-wired__shell-button :is(.volt-wired__shell-button-skin, .volt-wired__shell-button-etching, .volt-wired__shell-button-curve) {
+            display: none !important;
+        }
+    }
+}
