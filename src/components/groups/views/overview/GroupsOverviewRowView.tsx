@@ -117,6 +117,7 @@ export const GroupsOverviewRowView: FC<GroupsOverviewRowViewProps> = ({ row, lis
                     <div className="volt-groups-overview-row__actions">
                         <AirSkinButton
                             caption={LocalizeText('groups.invitation.accept')}
+                            className="volt-groups-overview-row__accept"
                             disabled={disabled || answerPending}
                             height={25}
                             skinColor={0x478c27}

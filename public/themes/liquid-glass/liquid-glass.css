@@ -8349,18 +8349,18 @@ html[data-volt-touch='on'] {
 }
 
 /* The khaki and beige areas of the badge, colour and settings steps are light inner cards. */
-.volt-group-native__box:is(.is-tan, .is-dark, .is-slot, .is-outline)::before {
+.volt-group-native__box:is(.is-tan, .is-muted, .is-hovered, .is-dark, .is-slot, .is-outline)::before {
     border: 0;
     border-image: none;
     border-radius: var(--lg-radius-sm);
 }
 
-.volt-group-native__box.is-tan::before {
+.volt-group-native__box:is(.is-tan, .is-muted, .is-hovered)::before {
     border-radius: calc(8px * var(--lg-round));
     background: var(--lg-card-soft);
 }
 
-.volt-group-native__box:is(.is-white, .is-outline) > .volt-group-native__box.is-tan::before {
+.volt-group-native__box:is(.is-white, .is-outline) > .volt-group-native__box:is(.is-tan, .is-muted)::before {
     background: transparent;
 }
 
@@ -8452,11 +8452,11 @@ html[data-volt-touch='on'] {
     opacity: 0;
 }
 
-.volt-group-native__part-item:hover .volt-group-native__box.is-tan::before {
+.volt-group-native__part-item:hover .volt-group-native__box:is(.is-tan, .is-hovered)::before {
     background: var(--lg-select-hover);
 }
 
-.volt-group-native__part-item:has(> .volt-group-native__part-selected) .volt-group-native__box.is-tan::before {
+.volt-group-native__part-item:has(> .volt-group-native__part-selected) .volt-group-native__box:is(.is-tan, .is-hovered)::before {
     background: var(--lg-select-soft);
     box-shadow: inset 0 0 0 2px var(--lg-select);
 }
@@ -9656,6 +9656,140 @@ html:not([data-volt-touch='on']) .volt-wired--official .volt-wired__shell-close 
     border-radius: var(--lg-radius-sm);
     background: var(--lg-card);
     box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+/* The lists of the group windows are sunken cards, and their rows and buttons are cards on them. */
+:is(.volt-groups-overview, .volt-group-invite-friends, .volt-group-info) .air-border-filled::before {
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    -webkit-mask-box-image: none;
+    mask-border: none;
+}
+
+:is(.volt-groups-overview, .volt-group-invite-friends, .volt-group-info) .air-border-filled::after {
+    display: none;
+}
+
+:is(.volt-groups-overview__navigation, .volt-groups-overview__list, .volt-group-invite-friends__list).air-border-filled::before {
+    background: var(--lg-card-sunken);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-groups-overview__navigation-line,
+.volt-groups-overview-row__line {
+    background: var(--lg-hairline);
+}
+
+.volt-group-info__footer {
+    background-image: linear-gradient(var(--lg-hairline-strong), var(--lg-hairline-strong));
+}
+
+.volt-groups-overview__nav:hover .volt-groups-overview__nav-selection::before,
+.volt-group-info__card:not(.is-disabled):hover::before {
+    background: var(--lg-select-hover);
+}
+
+.volt-groups-overview__nav.is-selected .volt-groups-overview__nav-selection::before {
+    background: var(--air-border-color);
+    box-shadow: none;
+}
+
+.volt-groups-overview__count.air-border-filled::before {
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-danger);
+    box-shadow: none;
+}
+
+.volt-groups-overview-row__badge::before {
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card-sunken);
+}
+
+.volt-groups-overview-row__role.air-border-filled::before {
+    border-radius: var(--lg-radius-full);
+    background: var(--air-border-color);
+}
+
+/* Accept is the main action, and Reject all is a danger button. */
+.volt-groups-overview-row__accept:not(.is-disabled, :disabled)::before {
+    border-color: var(--lg-accent-edge);
+    background: var(--lg-accent);
+}
+
+.volt-groups-overview-row__accept:not(.is-disabled, :disabled):hover::before {
+    background: var(--lg-accent-hover);
+}
+
+.volt-groups-overview-row__accept:not(.is-disabled, :disabled):active::before {
+    background: var(--lg-accent-pressed);
+}
+
+.volt-groups-overview-row__accept .air-skin-button__caption {
+    filter: brightness(0);
+    opacity: 0.82;
+}
+
+.volt-groups-overview__reject-all:not(.is-disabled, :disabled)::before {
+    border-color: rgba(120, 0, 0, 0.2);
+    background: var(--lg-danger);
+}
+
+.volt-groups-overview__reject-all:not(.is-disabled, :disabled):hover::before {
+    background: var(--lg-danger-hover);
+}
+
+.volt-groups-overview__reject-all:not(.is-disabled, :disabled):active::before {
+    background: var(--lg-danger-pressed);
+}
+
+:is(.volt-groups-overview-row__accept, .volt-groups-overview__reject-all):is(.is-disabled, :disabled) .air-skin-button__caption {
+    filter: brightness(0) var(--lg-picture-flip);
+    opacity: 0.45;
+}
+
+.volt-group-search {
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-control-edge);
+}
+
+.volt-group-search:focus-within {
+    box-shadow: var(--lg-field-focus);
+}
+
+.volt-group-search > img {
+    width: 16px;
+    height: 16px;
+    content: var(--lg-magnifier);
+}
+
+@layer volt-theme-force {
+    .volt-group-search :is(.volt-group-native__field, input.volt-group-native__input) {
+        border: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+}
+
+.volt-group-invitation__header {
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    -webkit-mask-box-image: none;
+    mask-border: none;
+}
+
+.volt-group-invitation__badge {
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card-sunken);
+    -webkit-mask-box-image: none;
+    mask-border: none;
+}
+
+.volt-group-invitation__preferences {
+    border-top-color: var(--lg-hairline-strong);
 }
 
 /* The head stays inside the rounded tile. */

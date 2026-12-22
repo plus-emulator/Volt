@@ -566,6 +566,10 @@ html:where([data-volt-color-scheme='dark'])[data-volt-device='phone'] .volt-navi
     background: var(--lg-card);
 }
 
+:where(html[data-volt-color-scheme='dark']) .volt-groups-overview-row__role.air-border-filled::before {
+    background: color-mix(in srgb, var(--air-border-color) 18%, var(--lg-card));
+}
+
 :where(html[data-volt-color-scheme='dark']) .volt-group-native__field {
     background: var(--lg-card);
 }
@@ -573,12 +577,12 @@ html:where([data-volt-color-scheme='dark'])[data-volt-device='phone'] .volt-navi
 /* Group windows draw much text as dark ink on white, laid over with multiply. Here it is light ink on black, laid
    over with screen. */
 @layer volt-theme-force {
-    :where(html[data-volt-color-scheme='dark']) :is(.volt-group-native, .volt-forum, .volt-group-alert) [style*='mix-blend-mode: multiply'] {
+    :where(html[data-volt-color-scheme='dark']) :is(.volt-group-native, .volt-groups-overview, .volt-forum, .volt-group-alert) [style*='mix-blend-mode: multiply'] {
         mix-blend-mode: screen !important;
     }
 }
 
-:where(html[data-volt-color-scheme='dark']) :is(.volt-group-native, .volt-forum, .volt-group-alert) [style*='mix-blend-mode: multiply'] canvas {
+:where(html[data-volt-color-scheme='dark']) :is(.volt-group-native, .volt-groups-overview, .volt-forum, .volt-group-alert) [style*='mix-blend-mode: multiply'] canvas {
     filter: invert(1) hue-rotate(180deg);
 }
 

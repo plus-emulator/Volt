@@ -210,6 +210,7 @@ export const GroupInvitationView: FC<{}> = () => {
                         className="volt-group-invitation__scope"
                         disabled={!isSuppressed}
                         label={LocalizeText('groups.invitation.suppress.session')}
+                        popupClassName="volt-group-native__dropmenu-popup"
                         options={[
                             { value: SCOPE_ROOM, label: LocalizeText('groups.invitation.suppress.scope.room') },
                             { value: SCOPE_ALL, label: LocalizeText('groups.invitation.suppress.scope.all') }
