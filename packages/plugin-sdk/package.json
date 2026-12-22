@@ -15,7 +15,7 @@
     "volt": {
         "api": "1.9",
         "voltVersion": "3.5.1",
-        "contract": "1.2"
+        "contract": "1.3"
     },
     "keywords": [
         "volt",
