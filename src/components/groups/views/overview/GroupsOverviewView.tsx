@@ -217,8 +217,8 @@ export const GroupsOverviewView: FC<{}> = () => {
                 SendMessageComposer(new RejectAllGroupInvitationsComposer());
             },
             () => (isRejectAllAsked.current = false),
-            null,
-            null,
+            LocalizeText('generic.ok'),
+            LocalizeText('generic.cancel'),
             LocalizeText('groups.invitation.reject_all.title')
         );
     };
