@@ -102,9 +102,9 @@ export const FurnitureGiftOpeningView: FC<{}> = (props) => {
     const openSenderProfile = () => hasSender && SendMessageComposer(new GetExtendedProfileByNameMessageComposer(senderName));
 
     const avatar = hasSender ? (
-        <FurnitureGiftAvatar figure={senderFigure} isTrustedSender={isTrustedSender && !isOpened} onClick={openSenderProfile} />
+        <FurnitureGiftAvatar figure={senderFigure} isTrustedSender={isTrustedSender && !isOpened} isInFooter={isOpened} onClick={openSenderProfile} />
     ) : (
-        <FurnitureGiftAvatar imageUrl={giftIncognitoImage} isTrustedSender={isTrustedSender && !isOpened} />
+        <FurnitureGiftAvatar imageUrl={giftIncognitoImage} isTrustedSender={isTrustedSender && !isOpened} isInFooter={isOpened} />
     );
 
     return (
