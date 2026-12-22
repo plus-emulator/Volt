@@ -1,5 +1,7 @@
 import { AvatarScaleType, AvatarSetType, GetAvatarRenderManager, IAvatarImage } from '@volt/renderer';
 import { FC, useEffect, useRef, useState } from 'react';
+import staffStarImage from '../../../../assets/images/room-widgets/present-widget/giftcard-icon-bgstar.png';
+import staffIconImage from '../../../../assets/images/room-widgets/present-widget/giftcard-staff-icon.png';
 import { dataUrlToBlob } from '../../../../common/layout/avatarImageCrop';
 
 // PresentFurniWidget.updateAvatarImageContainer: the sender's cropped head (AvatarImage.getCroppedImage("head")) or the incognito bitmap is placed in the 60x140
@@ -23,6 +25,10 @@ const loadImage = (url: string): Promise<HTMLImageElement> =>
         image.src = url;
     });
 
+// staff_image stands above the head; the box of the empty avatar_image (48 high) centres it without a sender.
+const STAFF_IMAGE_TOP = 20;
+const STAFF_IMAGE_ALONE_TOP = 46;
+
 const place = (key: string, url: string, image: HTMLImageElement): Placed => ({
     key,
     url,
@@ -30,10 +36,11 @@ const place = (key: string, url: string, image: HTMLImageElement): Placed => ({
     top: Math.trunc(BOX_HEIGHT / 2 - image.naturalHeight / 2)
 });
 
-/** The sender's head (figure) or a fixed bitmap (imageUrl, the incognito sender) in the gift card's avatar box. */
-export const FurnitureGiftAvatar: FC<{ figure?: string; imageUrl?: string; onClick?: () => void }> = ({
+/** The sender's head (figure) or a fixed bitmap (imageUrl, the incognito sender) in the gift card's avatar box, with the staff star for a trusted sender. */
+export const FurnitureGiftAvatar: FC<{ figure?: string; imageUrl?: string; isTrustedSender?: boolean; onClick?: () => void }> = ({
     figure = null,
     imageUrl = null,
+    isTrustedSender = false,
     onClick = undefined
 }) => {
     const [placed, setPlaced] = useState<Placed>(null);
@@ -130,7 +137,15 @@ export const FurnitureGiftAvatar: FC<{ figure?: string; imageUrl?: string; onCli
 
     return (
         <div className="fnd-gift-avatar" onClick={onClick}>
-            {placed?.key === key && <img alt="" draggable={false} src={placed.url} style={{ left: placed.left, top: placed.top }} />}
+            {isTrustedSender && (
+                <div className="fnd-gift-staff" style={{ top: figure ? STAFF_IMAGE_TOP : STAFF_IMAGE_ALONE_TOP }}>
+                    <img alt="" draggable={false} src={staffStarImage} />
+                    <img alt="" className="fnd-gift-staff-icon" draggable={false} src={staffIconImage} />
+                </div>
+            )}
+            {placed?.key === key && (figure || !isTrustedSender) && (
+                <img alt="" draggable={false} src={placed.url} style={{ left: placed.left, top: isTrustedSender ? Math.trunc(placed.top + BOX_HEIGHT / 6) : placed.top }} />
+            )}
         </div>
     );
 };
