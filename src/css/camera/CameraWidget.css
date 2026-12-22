@@ -391,6 +391,7 @@
 
 .volt-camera-editor__help {
     position: absolute;
+    z-index: 2;
     top: 2px;
     right: 27px;
     width: 19px;
