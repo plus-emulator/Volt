@@ -127,7 +127,7 @@ export const WiredActionGiveRewardView: FC<{}> = (props) => {
             footer={<WiredSourcesSelector showUsers userSource={userSource} onChangeUsers={setUserSource} />}>
             <WiredSection title="Reward limit">
                 <div style={{ display: 'flex', alignItems: 'center', gap: 3 }}>
-                    <WiredCheckboxOption last checked={limitEnabled} label={LocalizeText('wiredfurni.params.prizelimit', ['amount'], [''])} onChange={setLimitEnabled} />
+                    <WiredCheckboxOption last wrap={false} checked={limitEnabled} label={LocalizeText('wiredfurni.params.prizelimit', ['amount'], [''])} onChange={setLimitEnabled} />
                     <WiredNumberInput ariaLabel="Reward limit" width={60} min={1} max={MAX_LIMIT} value={rewardsLimit} disabled={!limitEnabled} onChange={setRewardsLimit} />
                 </div>
                 {!limitEnabled && <WiredText wrap color={0xcc0000} text="Reward limit not set. Make sure rewards are badges or non-tradeable items." />}
