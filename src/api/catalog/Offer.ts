@@ -143,24 +143,18 @@ export class Offer implements IPurchasableOffer {
         return this._badgeCode;
     }
 
+    // The shop name of the offer, which can differ from the name of its furni.
     public get localizationName(): string {
-        if (this.usesSharedOfferLocalization) return this.sharedOfferLocalization.name;
+        const productName = GetProductDataForLocalization(this._localizationId)?.name;
+        const furniName = this.usesSharedOfferLocalization ? null : this.product?.furnitureData?.name;
 
-        const furnitureProduct = this.product;
-
-        if (furnitureProduct?.furnitureData?.name?.length) return furnitureProduct.furnitureData.name;
-
-        const productData = GetProductDataForLocalization(this._localizationId);
-
-        if (productData) return productData.name;
-
-        return LocalizeText(this._localizationId);
+        return productName || furniName || LocalizeText(this._localizationId);
     }
 
     // AIR ProductData keeps no description (session/product/ProductData.as:10-31) and Offer.localizationDescription
     // returns it, so a catalogue offer shows none; only an offer without product data falls back to its key.
     public get localizationDescription(): string {
-        if (this.usesSharedOfferLocalization) return this.sharedOfferLocalization.description;
+        if (this.usesSharedOfferLocalization && !GetProductDataForLocalization(this._localizationId)) return LocalizeText(this._localizationId);
 
         return '';
     }
@@ -181,21 +175,8 @@ export class Offer implements IPurchasableOffer {
         return this._haveOffer;
     }
 
-    // Native Offer resolves stack and deal names from getProductData(localizationId).
-    // A single offer still prefers the furni name already shown on this client.
-    // Missing product data uses LocalizeText, which returns the key itself.
     private get usesSharedOfferLocalization(): boolean {
         return this._pricingModel === Offer.PRICING_MODEL_BUNDLE || this._pricingModel === Offer.PRICING_MODEL_MULTI;
-    }
-
-    private get sharedOfferLocalization(): { name: string; description: string } {
-        const productData = GetProductDataForLocalization(this._localizationId);
-        const fallback = LocalizeText(this._localizationId);
-
-        return {
-            name: productData ? productData.name : fallback,
-            description: productData ? '' : fallback
-        };
     }
 
     private setPricingModelForProducts(): void {
