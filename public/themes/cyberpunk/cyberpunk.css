@@ -2690,50 +2690,6 @@ html[data-volt-touch='on'] .volt-friends-touch .vft-button.invite::after {
     opacity: 1;
 }
 
-/* The group overview, the friend invite list and the info cards are AIR panels with light fills. They take the dark
-   card colours, and their dark text is drawn light like in the other group windows. */
-@layer volt-theme-force {
-    :is(.volt-groups-overview__navigation, .volt-groups-overview-row, .volt-group-invite-friends__row, .volt-group-info__card) {
-        --air-border-color: var(--lg-card) !important;
-    }
-
-    :is(.volt-groups-overview__list, .volt-group-invite-friends__list) {
-        --air-border-color: var(--lg-card-sunken) !important;
-    }
-
-    .volt-groups-overview__nav-selection {
-        --air-border-color: var(--lg-card-soft) !important;
-    }
-
-    .volt-groups-overview__nav:hover .volt-groups-overview__nav-selection {
-        --air-border-color: var(--lg-select-hover) !important;
-    }
-
-    .volt-groups-overview__nav.is-selected .volt-groups-overview__nav-selection {
-        --air-border-color: #367e98 !important;
-    }
-
-    :is(.volt-groups-overview__navigation-line, .volt-groups-overview-row__line) {
-        background: var(--lg-hairline-strong) !important;
-    }
-
-    :is(.volt-groups-overview, .volt-group-invite-friends) [style*='multiply'] {
-        mix-blend-mode: screen !important;
-    }
-
-    .volt-groups-overview-row__role [style*='multiply'] {
-        mix-blend-mode: multiply !important;
-    }
-}
-
-:is(.volt-groups-overview, .volt-group-invite-friends) [style*='multiply'] canvas {
-    filter: invert(1) hue-rotate(180deg);
-}
-
-.volt-groups-overview-row__role [style*='multiply'] canvas {
-    filter: none;
-}
-
 .volt-forum__button.is-blue:disabled::before {
     background: var(--lg-card-soft);
     box-shadow: inset 0 0 0 1px var(--lg-hairline);
@@ -2838,13 +2794,6 @@ html[data-volt-touch='on'] .volt-friends-touch .vft-button.invite::after {
 
 .volt-group-native__field {
     background: var(--lg-card);
-}
-
-/* The group search box draws the white Illumina input skin around its field; here it is a dark field with a cyan edge. */
-.volt-group-search {
-    border-image: none;
-    background: var(--lg-card);
-    box-shadow: inset 0 0 0 1px rgba(62, 243, 255, 0.5);
 }
 
 /* The tabs of the group manager and the steps of group create are text tabs like every other tab row: live mono
@@ -5513,6 +5462,16 @@ html[data-volt-touch='on'] .wired-contract__footer {
 .volt-chest-preset__footer,
 .volt-chest-preset::after {
     background: var(--lg-hairline);
+}
+
+@layer volt-theme-force {
+    .volt-chest-preset__at[style*='181, 181, 181'] {
+        background: var(--lg-hairline) !important;
+    }
+
+    .has-classic-scrollbar .volt-chest-preset .volt-chest-preset__list.is-scrolling::-webkit-scrollbar-track:vertical {
+        border-color: transparent !important;
+    }
 }
 
 .volt-chest-air__footer::after {

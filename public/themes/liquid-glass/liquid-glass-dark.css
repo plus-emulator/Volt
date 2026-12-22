@@ -614,15 +614,6 @@ html:where([data-volt-color-scheme='dark'])[data-volt-device='phone'] .volt-navi
     background: var(--lg-card);
 }
 
-/* The group search box draws the white Illumina input skin around its field. In dark mode it is a field of the card
-   colour with a fine edge. */
-:where(html[data-volt-color-scheme='dark']) .volt-group-search {
-    border-image: none;
-    border-radius: var(--lg-radius-sm);
-    background: var(--lg-card);
-    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
-}
-
 /* Group windows draw much text as dark ink on white, laid over with multiply. Here it is light ink on black, laid
    over with screen. */
 @layer volt-theme-force {
@@ -643,53 +634,6 @@ html:where([data-volt-color-scheme='dark'])[data-volt-device='phone'] .volt-navi
 }
 
 :where(html[data-volt-color-scheme='dark']) .volt-group-native__box.is-yellow > .volt-group-native__button:not(:disabled) [style*='mix-blend-mode: multiply'] canvas {
-    filter: none;
-}
-
-/* The group overview, the friend invite list and the info cards are AIR panels with light fills. In dark mode they
-   take the glass card colours, and their dark text is drawn light like in the other group windows. */
-@layer volt-theme-force {
-    :where(html[data-volt-color-scheme='dark']) :is(.volt-groups-overview__navigation, .volt-groups-overview-row, .volt-group-invite-friends__row, .volt-group-info__card) {
-        --air-border-color: var(--lg-card) !important;
-    }
-
-    :where(html[data-volt-color-scheme='dark']) :is(.volt-groups-overview__list, .volt-group-invite-friends__list) {
-        --air-border-color: var(--lg-card-sunken) !important;
-    }
-
-    :where(html[data-volt-color-scheme='dark']) .volt-groups-overview__nav-selection {
-        --air-border-color: var(--lg-card-soft) !important;
-    }
-
-    :where(html[data-volt-color-scheme='dark']) .volt-groups-overview__nav:hover .volt-groups-overview__nav-selection {
-        --air-border-color: var(--lg-select-hover) !important;
-    }
-
-    :where(html[data-volt-color-scheme='dark']) .volt-groups-overview__nav.is-selected .volt-groups-overview__nav-selection {
-        --air-border-color: #367e98 !important;
-    }
-
-    :where(html[data-volt-color-scheme='dark']) :is(.volt-groups-overview__navigation-line, .volt-groups-overview-row__line) {
-        background: var(--lg-hairline-strong) !important;
-    }
-
-    :where(html[data-volt-color-scheme='dark']) :is(.volt-groups-overview, .volt-group-invite-friends, .volt-group-info) [style*='mix-blend-mode: multiply'] {
-        mix-blend-mode: screen !important;
-    }
-}
-
-:where(html[data-volt-color-scheme='dark']) :is(.volt-groups-overview, .volt-group-invite-friends, .volt-group-info) [style*='mix-blend-mode: multiply'] canvas {
-    filter: invert(1) hue-rotate(180deg);
-}
-
-/* The role badge of a group row keeps its own colour and dark ink. */
-@layer volt-theme-force {
-    :where(html[data-volt-color-scheme='dark']) .volt-groups-overview-row__role [style*='mix-blend-mode: multiply'] {
-        mix-blend-mode: multiply !important;
-    }
-}
-
-:where(html[data-volt-color-scheme='dark']) .volt-groups-overview-row__role [style*='mix-blend-mode: multiply'] canvas {
     filter: none;
 }
 
@@ -2303,5 +2247,15 @@ html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .wired-contrac
 
     .volt-chest-upgrade-air .volt-chest-upgrade-air__warning {
         color: var(--lg-text);
+    }
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .volt-chest-preset__at[style*='181, 181, 181'] {
+        background: var(--lg-hairline) !important;
+    }
+
+    :where(html[data-volt-color-scheme='dark']) .has-classic-scrollbar .volt-chest-preset .volt-chest-preset__list.is-scrolling::-webkit-scrollbar-track:vertical {
+        border-color: transparent !important;
     }
 }
