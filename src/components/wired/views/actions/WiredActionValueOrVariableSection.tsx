@@ -305,8 +305,8 @@ const NativeValueOrVariable: FC<WiredActionValueOrVariableSectionProps & { entri
                     <input className="volt-wired__input-field volt-wired__input-field--stretch volt-wired__value-input" type="text" style={{ width: `calc(100% - ${option === WIRED_VALUE_OPTION_VARIABLE ? 46 : 27}px)` }} aria-label={title} disabled={disabled} value={text} onChange={event => edit(event.target.value)} />
                     <WiredFieldText text={text} />
                     {option === WIRED_VALUE_OPTION_VARIABLE && <span title={target} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 19, minWidth: 19, zIndex: 1 }}><img src={{ furni: nativeFurniIcon, user: nativeUserIcon, global: nativeGlobalIcon, context: nativeContextIcon }[target]} alt={target} draggable={false} style={{ imageRendering: 'pixelated' }} /></span>}
-                    <button type="button" className="volt-wired__value-picker-btn" aria-label={localizeWithFallback('wiredfurni.params.variables.reference_value.popup', 'Choose variable')} disabled={disabled} onClick={toggle} style={{ width: 19, minWidth: 19, border: 0, padding: 0, background: 'transparent', zIndex: 1 }}>
-                        <img src={variableIcon} alt="" draggable={false} style={{ position: 'relative', left: 1, top: -0.5, imageRendering: 'pixelated' }} />
+                    <button type="button" className="volt-wired__value-picker-btn" aria-label={localizeWithFallback('wiredfurni.params.variables.reference_value.popup', 'Choose variable')} disabled={disabled} onClick={toggle} style={{ width: 19, minWidth: 19, border: 0, background: 'transparent', zIndex: 1 }}>
+                        <img src={variableIcon} alt="" draggable={false} style={{ imageRendering: 'pixelated' }} />
                     </button>
                 </div>
                 {open && !disabled && popupRect && portalTarget && createPortal(

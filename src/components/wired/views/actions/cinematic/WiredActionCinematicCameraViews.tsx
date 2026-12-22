@@ -369,8 +369,8 @@ export const WiredActionCinematicFxView: FC<{}> = () => {
                         {
                             id: 0,
                             label: l('cinematic.duration'),
-                            // AIR moves the label by 1px each time a row below it is shown or hidden; both rows start shown.
-                            inlineOffset: type === FX_CLEAR || type === FX_SHOCK ? 2 : 1,
+                            // Both rows below start shown, and each one that hides lays the row out again.
+                            layoutPasses: 1 + Number(type === FX_CLEAR) + Number(type !== FX_SHOCK),
                             inlineExtra: (
                                 <WiredNumberInput
                                     ariaLabel={l('cinematic.duration')}

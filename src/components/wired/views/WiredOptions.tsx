@@ -17,11 +17,23 @@ export interface WiredRadioOption {
     extra?: ReactNode;
     /** RadioButtonParam.extra1: same-row preset, disabled until this option is selected. */
     inlineExtra?: ReactNode;
-    /** Top offset of the radio and its label beside inlineExtra. */
-    inlineOffset?: number;
+    /** How often AIR has laid out the row with inlineExtra; 1 for an editor that opens and shows or hides no rows. */
+    layoutPasses?: number;
 }
 
 export interface WiredRadioGroupProps {
+const FIELD_HEIGHT = 21;
+const LABEL_HEIGHT = 16;
+
+/** RadioButtonPreset.resizeToWidth centres the label on the field, but counts the label's last offset as part of its height. */
+const inlineLabelOffset = (layoutPasses: number) => {
+    let offset = 0;
+
+    for (let pass = 0; pass < layoutPasses; pass++) offset = Math.trunc((FIELD_HEIGHT - LABEL_HEIGHT - offset) / 2);
+
+    return offset;
+};
+
     name: string;
     options: WiredRadioOption[];
     value: number;
@@ -58,7 +70,7 @@ export const WiredRadioGroup: FC<WiredRadioGroupProps> = ({ name, options, value
             {options.map((option, index) => (
                 <div key={option.id} className="volt-wired__option-cell" style={option.newLine ? { gridColumn: '1 / -1' } : undefined}>
                     <div className={option.inlineExtra ? 'volt-wired__field-row' : ''} style={option.inlineExtra ? { gap: 3 } : undefined}>
-                    <label className={`volt-wired__option ${index === options.length - 1 ? 'is-last' : ''} ${option.disabled ? 'is-disabled' : ''}`} style={option.inlineExtra ? { marginTop: option.inlineOffset ?? 1 } : undefined}>
+                    <label className={`volt-wired__option ${index === options.length - 1 ? 'is-last' : ''} ${option.disabled ? 'is-disabled' : ''}`} style={option.inlineExtra ? { marginTop: inlineLabelOffset(option.layoutPasses ?? 1) } : undefined}>
                         <input checked={value === option.id} disabled={option.disabled} name={name} type="radio" onChange={() => onChange(option.id)} />
                         {optionLabel(option.label, !option.inlineExtra)}
                     </label>

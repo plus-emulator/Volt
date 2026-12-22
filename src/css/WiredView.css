@@ -3164,6 +3164,14 @@
 
 /* ValueOrVariableInputPreset's text sits 1px further left than a NumberInputPreset's (live AIR, 1x). */
 .volt-wired .volt-wired__input-box .volt-wired__input-field.volt-wired__value-input {
+/* ValueOrVariableInputPreset.layoutInput: the two 19px icon regions start 40px from the right edge of the 21px field, so
+   the last one ends 2px before it. The 13x14 icon is centred in that region, cut to whole pixels: (3, 3). */
+html:not([data-volt-touch='on']) .volt-wired__value-picker-btn {
+    display: flex;
+    align-items: flex-start;
+    padding: 3px 0 0 1px;
+}
+
     padding-left: 2px;
 }
 
