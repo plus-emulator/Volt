@@ -3613,6 +3613,10 @@ img.volt-group-native__badge {
     box-shadow: none;
 }
 
+.fnd-gift-warning.is-trusted {
+    background: #186e09;
+}
+
 @layer volt-theme-force {
     .fnd-button.fnd-button-green:not(:disabled) {
         color: var(--cp-void) !important;

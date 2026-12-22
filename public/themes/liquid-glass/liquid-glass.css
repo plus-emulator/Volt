@@ -8217,8 +8217,12 @@ html[data-volt-touch='on'] {
     translate: none;
 }
 
-/* The handle has the fill of the panel it opens. */
+/* The handle has the fill of the panel it opens and stands right against it. */
 .volt-chat-history-handle {
+    right: -21px;
+    bottom: 165px;
+    width: 21px;
+    height: 42px;
     border-radius: 0 calc(10px * var(--lg-round)) calc(10px * var(--lg-round)) 0;
     background: var(--lg-glass-solid);
     box-shadow: var(--lg-edge), var(--lg-shadow-bar);
@@ -8226,11 +8230,15 @@ html[data-volt-touch='on'] {
 
 /* The arrow is the 7 px arrow of the room tools handle, centred on the middle line of the handle. */
 .volt-chat-history-handle::before {
+    content: '';
+    position: absolute;
     top: calc(50% - 3.5px);
     left: 8px;
     width: 7px;
     height: 7px;
-    border-color: var(--lg-text-muted);
+    border: solid var(--lg-text-muted);
+    border-width: 0 0 2px 2px;
+    transform: rotate(45deg);
 }
 
 .volt-chat-history-handle:hover {
