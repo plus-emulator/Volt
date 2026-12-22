@@ -1374,6 +1374,10 @@ input[type='radio']:checked,
     color: var(--cp-cyan);
 }
 
+.volt-catalog-window :is(.volt-catalog-standard-spinner-label, .volt-catalog-total-price-label) canvas {
+    filter: var(--cp-picture-muted);
+}
+
 /* The club purchase confirm keeps the shiny white and green pictures of Volt; here they are the plain and the main
    button of the theme. */
 .volt-club-purchase-confirm :is(.volt-club-purchase-confirm-cancel, .volt-club-purchase-confirm-submit) {

@@ -328,6 +328,10 @@ html[data-volt-color-scheme='dark'] {
     color: var(--lg-text-soft);
 }
 
+:where(html[data-volt-color-scheme='dark']) .volt-catalog-window :is(.volt-catalog-standard-spinner-label, .volt-catalog-total-price-label) canvas {
+    filter: var(--lg-dark-picture-muted);
+}
+
 :where(html[data-volt-color-scheme='dark']) .volt-club-purchase-confirm .volt-club-purchase-confirm-cancel {
     color: var(--lg-text);
 }
@@ -477,6 +481,11 @@ html[data-volt-color-scheme='dark'] {
 
 :where(html[data-volt-color-scheme='dark']) .volt-guide-tool :is(.text-black, .text-\[\#000000\]) {
     color: var(--lg-text);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-furni-gift .fnd-gift-warning {
+    background: var(--lg-card-sunken);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
 }
 
 :where(html[data-volt-color-scheme='dark']) .volt-furni-gift .fnd-gift-give {
