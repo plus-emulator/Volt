@@ -2755,7 +2755,7 @@ html[data-volt-touch='on'] .volt-friends-touch .vft-button.invite::after {
 }
 
 .volt-groups-overview-row__role.air-border-filled::before {
-    background: color-mix(in srgb, var(--air-border-color) 14%, var(--lg-card));
+    background: color-mix(in srgb, var(--air-border-fill) 14%, var(--lg-card));
 }
 
 /* The remove button of a member is a small close button of the theme, in place of the light Habbo box. */

@@ -238,6 +238,10 @@
     }
 
     /* The title line starts at the top of the 20 px close button; with a 20 px line both share one middle line. */
+    .volt-card-shell.volt-card-frame-3 {
+        --volt-card-frame-3-title-top: 2px;
+    }
+
     .volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-title {
         height: 20px !important;
         line-height: 20px !important;
@@ -9732,7 +9736,7 @@ html:not([data-volt-touch='on']) .volt-wired--official .volt-wired__shell-close 
 }
 
 .volt-groups-overview__nav.is-selected .volt-groups-overview__nav-selection::before {
-    background: var(--air-border-color);
+    background: var(--air-border-fill);
     box-shadow: none;
 }
 
@@ -9749,7 +9753,7 @@ html:not([data-volt-touch='on']) .volt-wired--official .volt-wired__shell-close 
 
 .volt-groups-overview-row__role.air-border-filled::before {
     border-radius: var(--lg-radius-full);
-    background: var(--air-border-color);
+    background: var(--air-border-fill);
 }
 
 /* The list has its own slim scroll bar in the Standard look. */
