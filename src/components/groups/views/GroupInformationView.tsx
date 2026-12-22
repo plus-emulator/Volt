@@ -28,7 +28,7 @@ import { LayoutBadgeImageView } from '../../../common';
 import { AirSkinButton, useAirButton } from '../../../common/air/AirSkinButton';
 import { NativeFontStyle } from '../../../common/native-text/NativeFont';
 import { NativeText } from '../../../common/native-text/NativeText';
-import { useGroupLeaveAndDelete, useMessageEvent } from '../../../hooks';
+import { useGroupLeaveAndDelete, useMessageEvent, usePhoneWidth } from '../../../hooks';
 import { useGroupsWindowStore } from '../../../state';
 
 const HEADER_SURFACE = 0x235061;
@@ -132,6 +132,8 @@ export const GroupInformationView: FC<GroupInformationViewProps> = ({ groupInfor
     const group = groupInformation;
     const isNotMember = group.membershipType === GroupMembershipType.NOT_MEMBER;
     const isMember = group.membershipType === GroupMembershipType.MEMBER;
+    const headingWidth = usePhoneWidth(280, 152);
+    const bodyWidth = usePhoneWidth(396, 34);
     const canJoin = isNotMember && (group.type === GroupType.REGULAR || group.type === 4);
     const canRequest = isNotMember && group.type === GroupType.EXCLUSIVE;
     const isClosed = isNotMember && group.type === GroupType.PRIVATE;
@@ -169,7 +171,7 @@ export const GroupInformationView: FC<GroupInformationViewProps> = ({ groupInfor
                     <LayoutBadgeImageView badgeCode={group.badge} isGroup={true} scale={2} />
                 </div>
                 <div className="volt-group-info__heading">
-                    <InfoText background={HEADER_SURFACE} maxWidth={280} overrides={{ size: 20, bold: true, color: 0xffffff }} text={group.title} />
+                    <InfoText background={HEADER_SURFACE} maxWidth={headingWidth} overrides={{ size: 20, bold: true, color: 0xffffff }} text={group.title} />
                     <div className="volt-group-info__type-row">
                         <InfoText background={HEADER_SURFACE} overrides={{ color: 0xc3d8df }} text={LocalizeText(`groups.detail.type.${group.type}`)} />
                         {group.canMembersDecorate && <img alt="" draggable={false} src={decorateIcon} title={LocalizeText('group.memberscandecorate')} />}
@@ -193,7 +195,7 @@ export const GroupInformationView: FC<GroupInformationViewProps> = ({ groupInfor
                 </div>
             </div>
             <div className="volt-group-info__body">
-                {group.description?.length > 0 && <InfoText maxWidth={396} overrides={{ size: 13, color: 0x303b3f }} text={group.description} />}
+                {group.description?.length > 0 && <InfoText maxWidth={bodyWidth} overrides={{ size: 13, color: 0x303b3f }} text={group.description} />}
                 <div className="volt-group-info__actions">
                     {group.roomId > -1 && (
                         <AirSkinButton
@@ -242,11 +244,11 @@ export const GroupInformationView: FC<GroupInformationViewProps> = ({ groupInfor
                         <div className="volt-group-info__pending" onClick={() => GetGroupMembers(group.id, 2)}>
                             <InfoText
                                 style={at(0, 2)}
-                                maxWidth={360}
+                                maxWidth={bodyWidth - 36}
                                 overrides={{ bold: true, color: 0x397a91 }}
                                 text={LocalizeText('groups.detail.pending', ['count'], [group.pendingRequestsCount.toString()])}
                             />
-                            <InfoText style={at(379, 0)} overrides={{ size: 18, color: 0x397a91 }} text={'›'} />
+                            <InfoText style={at(bodyWidth - 17, 0)} overrides={{ size: 18, color: 0x397a91 }} text={'›'} />
                         </div>
                     )}
                     <div className="volt-group-info__footer">

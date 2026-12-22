@@ -4,6 +4,7 @@ import { LayoutBadgeImageView } from '../../../../common';
 import { AirSkinButton } from '../../../../common/air/AirSkinButton';
 import { NativeText } from '../../../../common/native-text/NativeText';
 import { SubpixelText } from '../../../../common/native-text/SubpixelText';
+import { usePhoneWidth } from '../../../../hooks';
 import { GroupText } from '../GroupNativeLayout';
 import { GroupRow } from './GroupListDataSource';
 import { INVITATIONS_LIST, NEW_LIST } from './GroupsOverviewController';
@@ -29,6 +30,7 @@ interface GroupsOverviewRowViewProps {
 
 /** One `group_row` of the groups overview, 474 x 123 (484 wide while the list has no scrollbar); the description grows it. */
 export const GroupsOverviewRowView: FC<GroupsOverviewRowViewProps> = ({ row, listType, disabled, answerPending, onRespond }) => {
+    const descriptionWidth = usePhoneWidth(430, 66);
     const isInvitation = row.invitationId !== 0;
     const showRole = isInvitation || row.role !== 0;
     const showHomeRoom = listType !== INVITATIONS_LIST && row.homeRoomId > 0;
@@ -87,7 +89,7 @@ export const GroupsOverviewRowView: FC<GroupsOverviewRowViewProps> = ({ row, lis
                     <NativeText transparent
                         clipToWindow
                         background={0xffffff}
-                        maxWidth={430}
+                        maxWidth={descriptionWidth}
                         overrides={{ color: 0x51524a }}
                         text={row.description.replace(/\r\n?/g, '\n')}
                         textStyle="u_regular"

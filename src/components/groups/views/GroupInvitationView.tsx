@@ -4,7 +4,7 @@ import { LocalizeText, NotificationBubbleType } from '../../../api';
 import { LayoutBadgeImageView, VoltCardHeaderView, VoltCardView } from '../../../common';
 import { AirSkinButton } from '../../../common/air/AirSkinButton';
 import { HabboDropMenuView } from '../../../common/dropmenu/HabboDropMenuView';
-import { useMessageEvent, useNotification } from '../../../hooks';
+import { useMessageEvent, useNotification, usePhoneWidth } from '../../../hooks';
 import { GroupInvitation, isInvitationAnswerPending, useGroupsWindowStore } from '../../../state';
 import { answerGroupInvitation } from './GroupInvitationJobs';
 import { GroupCheck, GroupText, GroupWindowTitle } from './GroupNativeLayout';
@@ -25,6 +25,8 @@ export const GroupInvitationView: FC<{}> = () => {
     const suppressedRooms = useRef(new Set<number>());
     const suppressedEverywhere = useRef(false);
     const { showSingleBubble } = useNotification();
+    const contentWidth = usePhoneWidth(422, 44);
+    const headingWidth = usePhoneWidth(320, 146);
 
     const isRoomSuppressed = (roomId: number) => suppressedEverywhere.current || suppressedRooms.current.has(roomId);
     const notify = () => showSingleBubble(LocalizeText('groups.invitation.notification'), NotificationBubbleType.INFO, null, 'groups/invites');
@@ -122,7 +124,7 @@ export const GroupInvitationView: FC<{}> = () => {
                             className="is-static"
                             overrides={{ color: 0x335969 }}
                             text={LocalizeText('groups.invitation.question')}
-                            width={320}
+                            width={headingWidth}
                             wrap
                             x={0}
                             y={0}
@@ -132,7 +134,7 @@ export const GroupInvitationView: FC<{}> = () => {
                             className="is-static"
                             overrides={{ size: 16, bold: true, color: 0x173f50 }}
                             text={invitation.group.name}
-                            width={320}
+                            width={headingWidth}
                             wrap
                             x={0}
                             y={0}
@@ -143,7 +145,7 @@ export const GroupInvitationView: FC<{}> = () => {
                                 className="is-static"
                                 overrides={{ color: 0x335969 }}
                                 text={invitation.group.description}
-                                width={303}
+                                width={Math.min(303, headingWidth)}
                                 wrap
                                 x={0}
                                 y={0}
@@ -156,7 +158,7 @@ export const GroupInvitationView: FC<{}> = () => {
                         className="is-static"
                         overrides={{ color: 0xc42f3d }}
                         text={LocalizeText(`groups.result.${errorCode}`)}
-                        width={422}
+                        width={contentWidth}
                         wrap
                         x={0}
                         y={0}

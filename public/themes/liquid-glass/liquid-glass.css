@@ -9711,6 +9711,14 @@ html:not([data-volt-touch='on']) .volt-wired--official .volt-wired__shell-close 
     background: var(--air-border-color);
 }
 
+/* The list has its own slim scroll bar in the Standard look. */
+@layer volt-theme-force {
+    .has-classic-scrollbar .volt-groups-overview__rows::-webkit-scrollbar-track:vertical,
+    .has-classic-scrollbar .volt-groups-overview__rows::-webkit-scrollbar-thumb:vertical {
+        border-image: none !important;
+    }
+}
+
 /* Accept is the main action, and Reject all is a danger button. */
 .volt-groups-overview-row__accept:not(.is-disabled, :disabled)::before {
     border-color: var(--lg-accent-edge);

@@ -29,7 +29,7 @@ import '../../../../common/air/AirWindow.css';
 import { AirSkinButton } from '../../../../common/air/AirSkinButton';
 import { HabboDropMenuView } from '../../../../common/dropmenu/HabboDropMenuView';
 import { SubpixelText } from '../../../../common/native-text/SubpixelText';
-import { useMessageEvent, useNotification } from '../../../../hooks';
+import { useMessageEvent, useNotification, usePhoneWidth } from '../../../../hooks';
 import { isInvitationAnswerPending, useGroupsWindowStore } from '../../../../state';
 import { answerGroupInvitation } from '../GroupInvitationJobs';
 import { GROUP_SURFACE, GroupSearchBox, GroupText, GroupWindowTitle } from '../GroupNativeLayout';
@@ -74,6 +74,7 @@ export const GroupsOverviewView: FC<{}> = () => {
     const [searchInput, setSearchInput] = useState('');
     const [, changed] = useReducer((value: number) => value + 1, 0);
     const { showConfirm, showSingleBubble } = useNotification();
+    const headerWidth = usePhoneWidth(656, 24);
     const controllerRef = useRef<GroupsOverviewController>(null);
     const listRef = useRef<HTMLDivElement>(null);
     const isRejectAllAsked = useRef(false);
@@ -251,7 +252,7 @@ export const GroupsOverviewView: FC<{}> = () => {
                         style={{ position: 'absolute', left: 22, top: 17 }}
                         text={LocalizeText(`groups.list.${listType}`)}
                         textStyle="u_headline_medium"
-                        width={656}
+                        width={headerWidth}
                     />
                     <SubpixelText
                         transparent
@@ -260,8 +261,9 @@ export const GroupsOverviewView: FC<{}> = () => {
                         color={0xeaf4f5}
                         style={{ position: 'absolute', left: 22, top: 43 }}
                         text={LocalizeText(`groups.list.description.${listType}`)}
-                        textStyle="u_regular"
-                        width={656}
+                        // The longest description needs 365px.
+                        textStyle={headerWidth < 366 ? 'u_regular_11' : 'u_regular'}
+                        width={headerWidth}
                     />
                     <button
                         className="volt-groups-overview__settings"
