@@ -640,6 +640,27 @@ html:not([data-volt-touch='on']) .volt-card-shell.habbopages.volt-card-frame-3 >
     background: var(--lg-danger-pressed);
 }
 
+/* Reject all in the group invites is a red skin with a white caption. It stays a red pill, as the white caption cannot
+   be read on the white pill. While it is disabled it is a faded pill with a dim dark caption, like the other disabled
+   buttons of the light look. */
+.volt-groups-overview__reject-all:not(:disabled)::before {
+    border-color: rgba(120, 0, 0, 0.2);
+    background: var(--lg-danger);
+}
+
+.volt-groups-overview__reject-all:not(:disabled):hover::before {
+    background: var(--lg-danger-hover);
+}
+
+.volt-groups-overview__reject-all:not(:disabled):active::before {
+    background: var(--lg-danger-pressed);
+}
+
+:where(html:not([data-volt-color-scheme='dark'])) .volt-groups-overview__reject-all:disabled .air-skin-button__caption {
+    filter: brightness(0);
+    opacity: 0.38 !important;
+}
+
 /* The black buttons float over the room (furni actions); they are light glass pills like the bars, with a dark caption. */
 .air-skin-button[data-air-kind='black']::before {
     border: 0;
@@ -1308,6 +1329,11 @@ input[type='radio']:active {
 
 [data-volt-part='menu'] .volt-context-menu-header:hover {
     color: #1c7fa8;
+}
+
+/* The custom context menu of a wired keeps the dark Habbo bubble behind its title, so the title stays light there. */
+:where(html:not([data-volt-color-scheme='dark'])) .volt-wired-context-menu__title::after {
+    color: #ffffff;
 }
 
 [data-volt-part='menu-item'].disabled {
@@ -9892,12 +9918,12 @@ html:not([data-volt-touch='on']) .volt-wired--official .volt-wired__shell-close 
         background: var(--lg-card) !important;
     }
 
-    .volt-forum__message-text[style*='255, 242, 217'] {
+    .volt-forum__message-text:is([style*='255, 242, 217'], [style*='255, 244, 217']) {
         background: var(--lg-select-soft) !important;
     }
 }
 
-:is(.volt-forum__message-author[style*='198, 239, 249'], .volt-forum__message-text:is([style*='255, 255, 255'], [style*='255, 242, 217'])) canvas {
+:is(.volt-forum__message-author[style*='198, 239, 249'], .volt-forum__message-text:is([style*='255, 255, 255'], [style*='255, 242, 217'], [style*='255, 244, 217'])) canvas {
     mix-blend-mode: var(--lg-picture-blend);
     filter: grayscale(1) brightness(1.12) var(--lg-picture-flip);
 }
@@ -11628,12 +11654,16 @@ html[data-volt-touch='on'] .volt-touch-chat-send:focus-visible::before {
         right: 0 !important;
     }
 
-    /* The 28 px circle has the cross of the friends list and the info sheets. */
+    /* The 28 px circle has the cross of the friends list and the info sheets. A smaller close button (the 20 px button
+       of the mod tools drawer) gets the cross at its own size; a wider cross would stick out on the right and sit off
+       centre in the circle. */
     html[data-volt-touch='on'] [data-volt-part='window-close']::before {
         width: 28px !important;
         height: 28px !important;
+        max-width: 100% !important;
+        max-height: 100% !important;
         border-radius: 0 !important;
-        background: var(--lg-close-cross) center / 28px 28px no-repeat !important;
+        background: var(--lg-close-cross) center / contain no-repeat !important;
         transform: none !important;
     }
 
