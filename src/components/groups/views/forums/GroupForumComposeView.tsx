@@ -1,9 +1,9 @@
-import { ExtendedForumData, GuildForumThread, PostMessageMessageComposer, PostMessageMessageEvent, PostThreadMessageEvent } from '@volt/renderer';
+import { PostMessageMessageComposer } from '@volt/renderer';
 import { FC, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { CreateLinkEvent, FriendlyTime, GetGroupInformation, LocalizeText, SendMessageComposer } from '../../../../api';
 import { LayoutBadgeImageView } from '../../../../common';
 import { SubpixelText } from '../../../../common/native-text/SubpixelText';
-import { useMessageEvent } from '../../../../hooks';
+import { GroupForumCompose, useGroupForumWindowStore } from '../../../../state';
 import { flatText, GroupInput, GroupText } from '../GroupNativeLayout';
 import { FORUM_HEADER, FORUM_SURFACE, ForumButton, ForumFrame, stripTags, useBesideForum } from './GroupForumLayout';
 
@@ -18,22 +18,19 @@ const POST_COOLDOWN = 30000;
 let lastPostTime = -POST_COOLDOWN;
 
 interface GroupForumComposeViewProps {
-    compose: { kind: 'thread' } | { kind: 'reply'; threadId: number; subject: string; quote?: string; quoteSeq: number };
-    forumData: ExtendedForumData;
-    groupId: number;
+    compose: GroupForumCompose;
     onClose: () => void;
-    onThreadCreated: (thread: GuildForumThread) => void;
 }
 
 /** groupforum_compose_message: a new thread (subject and message) or a reply (the thread subject shown read-only). */
-export const GroupForumComposeView: FC<GroupForumComposeViewProps> = ({ compose, forumData, groupId, onClose, onThreadCreated }) =>
+export const GroupForumComposeView: FC<GroupForumComposeViewProps> = ({ compose, onClose }) =>
 {
-    const isReply = compose.kind === 'reply';
+    const { forumData, thread, quote, focusCount, isPosting } = compose;
+    const { groupId } = forumData;
+    const isReply = !!thread;
     const [subject, setSubject] = useState<string>('');
-    const [message, setMessage] = useState<string>(isReply && compose.quote ? compose.quote : '');
-    const [isPosting, setIsPosting] = useState<boolean>(false);
-    // Pressing Post twice before the window re-renders must still send once.
-    const postSent = useRef<boolean>(false);
+    const [message, setMessage] = useState<string>(quote ?? '');
+    const firstFocus = useRef(focusCount);
     const [now, setNow] = useState<number>(() => performance.now());
     const [isHintShown, setIsHintShown] = useState<boolean>(true);
     const clientRef = useRef<HTMLDivElement>(null);
@@ -54,15 +51,17 @@ export const GroupForumComposeView: FC<GroupForumComposeViewProps> = ({ compose,
 
         return () => observer.disconnect();
     }, []);
-    // Replying to another message while the composer is open adds its quote under the text so far.
-    const quote = isReply ? compose.quote : undefined;
-    const quoteSeq = isReply ? compose.quoteSeq : 0;
 
-    // ComposeMessageView.focus: a quote added while the window is open goes under the text so far, unless a post is on its way.
+    // ComposeMessageView.focus: a new target adds its quote under the text so far, and a reply forgets the subject typed for a new thread.
     useEffect(() =>
     {
-        if (quote && quoteSeq > 0 && !postSent.current) setMessage((previous) => (previous ? previous + '\n\n' + quote : quote));
-    }, [quote, quoteSeq]);
+        if (focusCount === firstFocus.current || isPosting) return;
+
+        firstFocus.current = focusCount;
+
+        if (isReply) setSubject('');
+        if (quote) setMessage((previous) => (previous ? previous + '\n\n' + quote : quote));
+    }, [focusCount, isPosting, isReply, quote]);
 
     // The window validates once a second, so the cooldown counts down and the first check clears the reply hint.
     useEffect(() =>
@@ -80,42 +79,22 @@ export const GroupForumComposeView: FC<GroupForumComposeViewProps> = ({ compose,
     const messageOk = message.length > MIN_LENGTH;
     const cooldown = Math.max(0, POST_COOLDOWN - (now - lastPostTime));
 
-    // The server answers a post with the new thread (a new thread) or the new message (a reply); either one closes the composer.
-    useMessageEvent<PostThreadMessageEvent>(PostThreadMessageEvent, (event) =>
-    {
-        const parser = event.getParser();
-
-        if (isReply || parser.groupId !== groupId || !isPosting) return;
-
-        onThreadCreated(parser.thread);
-    });
-
-    useMessageEvent<PostMessageMessageEvent>(PostMessageMessageEvent, (event) =>
-    {
-        const parser = event.getParser();
-
-        if (!isReply || parser.groupId !== groupId || parser.threadId !== compose.threadId || !isPosting) return;
-
-        onClose();
-    });
-
     const post = () =>
     {
         // Checked again at the moment of sending: the cooldown of an earlier post still runs.
         const remaining = POST_COOLDOWN - (performance.now() - lastPostTime);
 
-        if (postSent.current || isPosting || !subjectOk || !messageOk || remaining > 0)
+        if (useGroupForumWindowStore.getState().compose.isPosting || !subjectOk || !messageOk || remaining > 0)
         {
             setNow(performance.now());
 
             return;
         }
 
-        postSent.current = true;
         lastPostTime = performance.now();
-        setIsPosting(true);
+        useGroupForumWindowStore.setState({ compose: { ...compose, isPosting: true } });
         // The v75 text fields separate lines with a carriage return, and so do the messages the other clients show.
-        SendMessageComposer(new PostMessageMessageComposer(groupId, isReply ? compose.threadId : 0, isReply ? '' : subject, message.replace(/\r\n|\n/g, '\r')));
+        SendMessageComposer(new PostMessageMessageComposer(groupId, thread?.threadId ?? 0, isReply ? '' : subject, message.replace(/\r\n|\n/g, '\r')));
     };
 
     const getStatus = (): string =>
@@ -138,6 +117,7 @@ export const GroupForumComposeView: FC<GroupForumComposeViewProps> = ({ compose,
     const formattingHelp = stripTags(LocalizeText('groupforum.compose.formatting_help'));
     return (
         <ForumFrame
+            activation={focusCount}
             className="volt-group-forum-compose"
             height={470}
             initialPosition={useBesideForum(455)}
@@ -164,11 +144,11 @@ export const GroupForumComposeView: FC<GroupForumComposeViewProps> = ({ compose,
             </div>
             {(isReply || subject.length > 0) && (
                 <div className="volt-forum__compose-field" style={{ left: 0, top: 117, width: 444 + sizeDelta.width, height: 22 }}>
-                    {isReply && <GroupText background={0xffffff} overrides={flatText(16)} text={compose.subject} x={0} y={0} />}
+                    {isReply && <GroupText background={0xffffff} overrides={flatText(16)} text={thread.subject} x={0} y={0} />}
                 </div>
             )}
             {!isReply && (
-                <GroupInput fontSize={16} height={22} inset={2} label={LocalizeText('groupforum.compose.subject')} maxLength={120} plain value={subject} width={444 + sizeDelta.width} x={0} y={117} onChange={(value) =>
+                <GroupInput fontSize={16} height={22} inset={2} isReadOnly={isPosting} label={LocalizeText('groupforum.compose.subject')} maxLength={120} plain value={subject} width={444 + sizeDelta.width} x={0} y={117} onChange={(value) =>
                 {
                     setSubject(value); setIsHintShown(false);
                 }} />
@@ -191,7 +171,7 @@ export const GroupForumComposeView: FC<GroupForumComposeViewProps> = ({ compose,
             </div>
             {/* message_text has its own white background. */}
             <div className="volt-forum__compose-field" style={{ left: 0, top: 165, width: 444 + sizeDelta.width, height: 200 + sizeDelta.height }} />
-            <GroupInput fontSize={12} height={200 + sizeDelta.height} inset={4} label={LocalizeText('groupforum.compose.message')} maxLength={4000} multiline plain value={message} width={444 + sizeDelta.width} x={0} y={165} onChange={(value) =>
+            <GroupInput fontSize={12} height={200 + sizeDelta.height} inset={4} isReadOnly={isPosting} label={LocalizeText('groupforum.compose.message')} maxLength={4000} multiline plain value={message} width={444 + sizeDelta.width} x={0} y={165} onChange={(value) =>
             {
                 setMessage(value); setIsHintShown(false);
             }} />

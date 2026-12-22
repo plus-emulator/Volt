@@ -181,6 +181,7 @@ interface GroupInputProps {
     inset?: number;
     /** AIR InfoText: shown as the field's own text while the field is empty and not focused. */
     infoText?: string;
+    isReadOnly?: boolean;
     onChange: (value: string) => void;
 }
 
@@ -189,7 +190,7 @@ interface GroupInputProps {
  * sit inside the field (overflow, unsupported glyphs), so caret, selection, scrolling and IME stay the browser's; at rest the
  * v75 raster is drawn over the input.
  */
-export const GroupInput: FC<GroupInputProps> = ({ label, value, maxLength, x, y, width, height, multiline = false, plain = false, fontSize = 13, inset = 1, infoText = '', onChange }) =>
+export const GroupInput: FC<GroupInputProps> = ({ label, value, maxLength, x, y, width, height, multiline = false, plain = false, fontSize = 13, inset = 1, infoText = '', isReadOnly = false, onChange }) =>
 {
     const overlayRef = useRef<HTMLDivElement>(null);
     const [isEditing, setIsEditing] = useState(false);
@@ -231,6 +232,7 @@ export const GroupInput: FC<GroupInputProps> = ({ label, value, maxLength, x, y,
         'aria-label': label,
         className: 'volt-group-native__input' + (showRaster ? ' is-raster' : ''),
         maxLength,
+        readOnly: isReadOnly,
         style: plain ? { fontSize, lineHeight: Math.round(fontSize * 1.25) + 'px', paddingLeft: inset, paddingRight: inset } : undefined,
         value,
         onBlur: () => setIsEditing(false),

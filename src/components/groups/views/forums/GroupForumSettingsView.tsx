@@ -41,24 +41,25 @@ const limitLevels = ([read, postMessage, postThread, moderate]: number[]): numbe
 const minimumLevels = (levels: number[]): number[] => [0, levels[0], levels[1], 2];
 
 interface GroupForumSettingsViewProps {
-    forumData: ExtendedForumData;
-    groupId: number;
+    settings: { forumData: ExtendedForumData };
     onClose: () => void;
 }
 
-export const GroupForumSettingsView: FC<GroupForumSettingsViewProps> = ({ forumData, groupId, onClose }) => {
+export const GroupForumSettingsView: FC<GroupForumSettingsViewProps> = ({ settings, onClose }) => {
+    const { forumData } = settings;
     const [levels, setLevels] = useState<number[]>(() =>
         limitLevels([forumData.readPermissions, forumData.postMessagePermissions, forumData.postThreadPermissions, forumData.moderatePermissions])
     );
     const minimum = minimumLevels(levels);
 
     const save = () => {
-        SendMessageComposer(new UpdateForumSettingsMessageComposer(groupId, levels[0], levels[1], levels[2], levels[3]));
+        SendMessageComposer(new UpdateForumSettingsMessageComposer(forumData.groupId, levels[0], levels[1], levels[2], levels[3]));
         onClose();
     };
 
     return (
         <ForumFrame
+            activation={settings}
             className="volt-group-forum-settings"
             height={545}
             initialPosition={useBesideForum(350)}
@@ -71,7 +72,7 @@ export const GroupForumSettingsView: FC<GroupForumSettingsViewProps> = ({ forumD
             onHelp={() => CreateLinkEvent('habbopages/forums')}
         >
             <div className="volt-forum__header" style={{ width: 348 }}>
-                <div className="volt-forum__header-click" onClick={() => GetGroupInformation(groupId)} />
+                <div className="volt-forum__header-click" onClick={() => GetGroupInformation(forumData.groupId)} />
                 <div className="volt-forum__header-icon">
                     <div className="volt-forum__header-badge">
                         <LayoutBadgeImageView badgeCode={forumData.icon} isGroup={true} />

@@ -4,15 +4,18 @@ import {
     ForumsListMessageEvent,
     GuildForumThreadsEvent,
     ILinkEventTracker,
+    PostMessageMessageEvent,
+    PostThreadMessageEvent,
     RemoveLinkEventTracker,
+    ThreadMessagesMessageEvent,
     UnreadForumsCountMessageEvent,
     UpdateThreadMessageEvent
 } from '@volt/renderer';
 import { FC, useEffect } from 'react';
 import { GetConfigurationValue } from '../../../../api';
 import { useMessageEvent } from '../../../../hooks';
-import { useGroupForumUnreadStore } from '../../../../state';
-import { onForumData, onForumsList, onForumThreads, onForumThreadUpdated, onGroupForumLink, pollGroupForumUnreadCount, resetGroupForum } from './groupForumController';
+import { useGroupForumUnreadStore, useGroupForumWindowStore } from '../../../../state';
+import { onForumData, onForumMessages, onForumsList, onForumThreadCreated, onForumThreads, onForumThreadUpdated, onGroupForumLink, pollGroupForumUnreadCount, resetGroupForum } from './groupForumController';
 
 // startPollingForUnreadForumsCount: every groupforum.poll.period seconds, 300 when not configured.
 const DEFAULT_POLL_PERIOD = 300;
@@ -53,6 +56,22 @@ export const GroupForumJobs: FC<{}> = () =>
 
         onForumThreadUpdated(parser.groupId, parser.thread);
     });
+
+    useMessageEvent<ThreadMessagesMessageEvent>(ThreadMessagesMessageEvent, (event) =>
+    {
+        const parser = event.getParser();
+
+        onForumMessages(parser.groupId, parser.threadId, parser.messages);
+    });
+
+    useMessageEvent<PostThreadMessageEvent>(PostThreadMessageEvent, (event) =>
+    {
+        const parser = event.getParser();
+
+        onForumThreadCreated(parser.groupId, parser.thread);
+    });
+
+    useMessageEvent<PostMessageMessageEvent>(PostMessageMessageEvent, () => useGroupForumWindowStore.setState({ compose: null }));
 
     useMessageEvent<ForumsListMessageEvent>(ForumsListMessageEvent, (event) => onForumsList(event.getParser()));
 

@@ -196,6 +196,8 @@ interface ForumFrameProps {
     isResizable?: boolean;
     resizeAxis?: 'both' | 'vertical';
     initialPosition?: { x: number; y: number };
+    /** A new value brings the window to the front. */
+    activation?: unknown;
     onClose: () => void;
     onHelp?: () => void;
     children: ReactNode;
@@ -213,6 +215,7 @@ export const ForumFrame: FC<ForumFrameProps> = ({
     isResizable = false,
     resizeAxis = 'both',
     initialPosition,
+    activation,
     onClose,
     onHelp,
     children
@@ -222,6 +225,7 @@ export const ForumFrame: FC<ForumFrameProps> = ({
         className={`volt-forum ${className}`}
         frameStyle={3}
         initialPosition={initialPosition}
+        activation={activation}
         isResizable={isResizable}
         resizeAxis={resizeAxis}
         role="dialog"

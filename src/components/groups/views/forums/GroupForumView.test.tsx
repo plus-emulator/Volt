@@ -7,6 +7,7 @@ import {
     GetUnreadForumsCountMessageComposer,
     GuildForumThreadsEvent,
     MessageEvent,
+    PostThreadMessageEvent,
     UnreadForumsCountMessageEvent,
     UpdateForumReadMarkerEntry,
     UpdateForumReadMarkerMessageComposer
@@ -23,8 +24,7 @@ const state = vi.hoisted(() => ({
     groupInfo: vi.fn(),
     pollPeriod: 300,
     threadList: null as any,
-    threadView: null as any,
-    compose: null as any
+    threadView: null as any
 }));
 
 vi.mock('@volt/renderer', () => {
@@ -52,10 +52,14 @@ vi.mock('@volt/renderer', () => {
         ForumDataMessageEvent: class extends MessageEvent {},
         ForumsListMessageEvent: class extends MessageEvent {},
         GuildForumThreadsEvent: class extends MessageEvent {},
+        PostMessageMessageEvent: class extends MessageEvent {},
+        PostThreadMessageEvent: class extends MessageEvent {},
+        ThreadMessagesMessageEvent: class extends MessageEvent {},
         UnreadForumsCountMessageEvent: class extends MessageEvent {},
         UpdateThreadMessageEvent: class extends MessageEvent {},
         GetForumsListMessageComposer: class GetForumsListMessageComposer extends Composer {},
         GetForumStatsMessageComposer: class GetForumStatsMessageComposer extends Composer {},
+        GetMessagesMessageComposer: class GetMessagesMessageComposer extends Composer {},
         GetThreadMessageComposer: class GetThreadMessageComposer extends Composer {},
         GetThreadsMessageComposer: class GetThreadsMessageComposer extends Composer {},
         GetUnreadForumsCountMessageComposer: class GetUnreadForumsCountMessageComposer extends Composer {},
@@ -123,13 +127,7 @@ vi.mock('./GroupForumThreadView', () => ({
         return null;
     }
 }));
-vi.mock('./GroupForumComposeView', () => ({
-    GroupForumComposeView: (props: any) => {
-        state.compose = props;
-
-        return null;
-    }
-}));
+vi.mock('./GroupForumComposeView', () => ({ GroupForumComposeView: () => null }));
 vi.mock('./GroupForumSettingsView', () => ({ GroupForumSettingsView: () => null }));
 
 const dispatch = (type: typeof MessageEvent, parser: unknown) => {
@@ -201,7 +199,6 @@ beforeEach(() => {
     state.pollPeriod = 300;
     state.threadList = null;
     state.threadView = null;
-    state.compose = null;
     useGroupForumUnreadStore.setState({ unreadForumsCount: 0 });
 });
 
@@ -365,7 +362,7 @@ describe('GroupForumView forums list', () => {
 
         const reloadKey = state.threadList.reloadKey;
 
-        act(() => state.compose.onThreadCreated({ threadId: 8, lastMessageId: 120, totalMessages: 1, unreadMessagesCount: 0 }));
+        dispatch(PostThreadMessageEvent, { groupId: 5, thread: { threadId: 8, lastMessageId: 120, totalMessages: 1, unreadMessagesCount: 0 } });
 
         expect(state.threadList.pageIndex).toBe(0);
         expect(state.threadList.reloadKey).toBe(reloadKey + 1);
