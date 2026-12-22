@@ -28,10 +28,11 @@ import { VoltCardHeaderView, VoltCardView } from '../../../../common';
 import '../../../../common/air/AirWindow.css';
 import { AirSkinButton } from '../../../../common/air/AirSkinButton';
 import { HabboDropMenuView } from '../../../../common/dropmenu/HabboDropMenuView';
+import { SubpixelText } from '../../../../common/native-text/SubpixelText';
 import { useMessageEvent, useNotification } from '../../../../hooks';
 import { isInvitationAnswerPending, useGroupsWindowStore } from '../../../../state';
 import { answerGroupInvitation } from '../GroupInvitationJobs';
-import { GroupSearchBox, GroupText, GroupWindowTitle } from '../GroupNativeLayout';
+import { GROUP_SURFACE, GroupSearchBox, GroupText, GroupWindowTitle } from '../GroupNativeLayout';
 import { GroupRow, GroupSummaryData } from './GroupListDataSource';
 import { FIRST_LIST, GroupsOverviewController, INVITATIONS_LIST } from './GroupsOverviewController';
 import { GroupsOverviewRowView } from './GroupsOverviewRowView';
@@ -242,24 +243,25 @@ export const GroupsOverviewView: FC<{}> = () => {
             <div className="volt-groups-overview__header">
                 <div className="volt-groups-overview__header-inner">
                     <img alt="" className="volt-groups-overview__pattern" draggable={false} src={headerPattern} />
-                    <GroupText
-                        align="center"
-                        blend="screen"
-                        overrides={{ color: 0xffffff, size: 16 }}
+                    <SubpixelText
+                        transparent
+                        align="paragraph"
+                        background={0x235061}
+                        color={0xffffff}
+                        style={{ position: 'absolute', left: 22, top: 17 }}
                         text={LocalizeText(`groups.list.${listType}`)}
-                        textStyle="u_bold"
+                        textStyle="u_headline_medium"
                         width={656}
-                        x={22}
-                        y={17}
                     />
-                    <GroupText
-                        align="center"
-                        blend="screen"
-                        overrides={{ color: 0xeaf4f5 }}
+                    <SubpixelText
+                        transparent
+                        align="paragraph"
+                        background={0x235061}
+                        color={0xeaf4f5}
+                        style={{ position: 'absolute', left: 22, top: 43 }}
                         text={LocalizeText(`groups.list.description.${listType}`)}
+                        textStyle="u_regular"
                         width={656}
-                        x={22}
-                        y={43}
                     />
                     <button
                         className="volt-groups-overview__settings"
@@ -385,15 +387,14 @@ export const GroupsOverviewView: FC<{}> = () => {
                 </div>
             </div>
             {!!status && (
-                <GroupText
-                    align="center"
+                <SubpixelText
+                    align="paragraph"
                     background={0xd5d6cd}
                     className="volt-groups-overview__status"
-                    overrides={{ color: 0x64665a }}
+                    color={0x64665a}
                     text={status}
+                    textStyle="u_regular"
                     width={478}
-                    x={205}
-                    y={369}
                 />
             )}
             <AirSkinButton
@@ -403,17 +404,18 @@ export const GroupsOverviewView: FC<{}> = () => {
                 height={27}
                 onClick={() => controller.changePage(-1)}
             />
-            <GroupText
-                align="center"
-                overrides={{ color: 0x626457 }}
+            <SubpixelText
+                align="paragraph"
+                background={GROUP_SURFACE}
+                className="volt-groups-overview__page-text"
+                color={0x626457}
                 text={LocalizeText(
                     'groups.page',
                     ['page', 'pages', 'total'],
                     [String(controller.pageIndex + 1), String(controller.pageCount), String(controller.totalResults)]
                 )}
+                textStyle="u_regular"
                 width={302}
-                x={293}
-                y={602}
             />
             <AirSkinButton
                 caption={LocalizeText('groups.next')}

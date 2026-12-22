@@ -3,6 +3,7 @@ import { CreateLinkEvent, LocalizeText } from '../../../../api';
 import { LayoutBadgeImageView } from '../../../../common';
 import { AirSkinButton } from '../../../../common/air/AirSkinButton';
 import { NativeText } from '../../../../common/native-text/NativeText';
+import { SubpixelText } from '../../../../common/native-text/SubpixelText';
 import { GroupText } from '../GroupNativeLayout';
 import { GroupRow } from './GroupListDataSource';
 import { INVITATIONS_LIST, NEW_LIST } from './GroupsOverviewController';
@@ -67,11 +68,11 @@ export const GroupsOverviewRowView: FC<GroupsOverviewRowViewProps> = ({ row, lis
                             className="volt-groups-overview-row__role air-border-filled"
                             style={{ '--air-border-color': `#${roleFill.toString(16).padStart(6, '0')}` } as CSSProperties}
                         >
-                            <NativeText
-                                align="center"
+                            <SubpixelText
+                                align="paragraph"
                                 background={roleFill}
                                 className="volt-groups-overview-row__role-text"
-                                overrides={{ color: 0x46565b }}
+                                color={0x46565b}
                                 text={LocalizeText(isInvitation ? 'groups.role.invited' : `groups.role.${row.role}`)}
                                 textStyle="u_regular"
                                 transparent

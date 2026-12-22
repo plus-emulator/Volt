@@ -3,9 +3,10 @@ import { CSSProperties, FC, useEffect, useMemo, useState } from 'react';
 import { GetUserProfile, LocalizeText, SendMessageComposer } from '../../../api';
 import { LayoutHabboFaceView, VoltCardHeaderView, VoltCardView } from '../../../common';
 import { AirSkinButton } from '../../../common/air/AirSkinButton';
+import { SubpixelText } from '../../../common/native-text/SubpixelText';
 import { useFriendsState, useShownGroup } from '../../../hooks';
 import { friendInviteKey, FriendInviteState, InviteFriendsTarget, useGroupsWindowStore } from '../../../state';
-import { GroupSearchBox, GroupText, GroupWindowTitle } from './GroupNativeLayout';
+import { GROUP_SURFACE, GroupSearchBox, GroupText, GroupWindowTitle } from './GroupNativeLayout';
 
 const PAGE_SIZE = 50;
 
@@ -112,13 +113,14 @@ export const GroupInviteFriendsView: FC<{ target: InviteFriendsTarget }> = ({ ta
                 style={{ left: 15, top: 397, width: 86 }}
                 onClick={() => setPage(shownPage - 1)}
             />
-            <GroupText
-                align="center"
-                overrides={{ color: 0x626457 }}
+            <SubpixelText
+                align="cell"
+                background={GROUP_SURFACE}
+                className="volt-group-invite-friends__page-text"
+                color={0x626457}
                 text={LocalizeText('groups.invite_friends.page', ['page', 'pages'], [String(shownPage + 1), String(pageCount)])}
+                textStyle="u_regular"
                 width={158}
-                x={107}
-                y={403}
             />
             <AirSkinButton
                 caption={LocalizeText('groups.next')}

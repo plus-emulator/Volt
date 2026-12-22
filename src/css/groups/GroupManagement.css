@@ -824,12 +824,15 @@ textarea.volt-group-native__input::-webkit-scrollbar {
     align-items: flex-start;
     gap: 6px;
     height: 27px;
-    margin-top: 5px;
+    margin-top: 4px;
 }
 
 .volt-group-info__created-row {
     display: flex;
-    gap: 1px;
+}
+
+.volt-group-info__owner {
+    margin-left: -1px;
 }
 
 .volt-group-info__owner,
@@ -852,6 +855,11 @@ textarea.volt-group-native__input::-webkit-scrollbar {
 .volt-group-info__actions {
     position: relative;
     height: 32px;
+}
+
+/* The description's text window is 1px lower than its text. */
+* + .volt-group-info__actions {
+    margin-top: -1px;
 }
 
 .volt-group-info__actions > .air-skin-button {
@@ -1103,7 +1111,7 @@ textarea.volt-group-native__input::-webkit-scrollbar {
     width: 22px;
     height: 18px;
     margin: 0 -1px;
-    padding: 0 1px;
+    padding: 0 0 2px 2px;
     border: 1px solid #000;
     background: #fff;
     font: 11px Ubuntu, sans-serif;
