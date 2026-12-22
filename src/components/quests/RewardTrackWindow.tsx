@@ -59,7 +59,7 @@ const TASK_BAR_WIDTH = 200;
 const LEVEL_BAR_WIDTH = 260;
 const taskIconModules = import.meta.glob('../../assets/images/reward-track/air/task-*.png', { eager: true, import: 'default' }) as Record<string, string>;
 
-/** Native pixel size of reward_track_tasks_<action>. The row shows this size; the detail doubles it. */
+/** Native pixel size of reward_track_tasks_<action>. The row shows this size; the detail doubles it. Pictures of one track are 50x50. */
 const TASK_ICON_SIZE: Record<string, { w: number; h: number }> = {
     buy_from_catalogue: { w: 44, h: 52 },
     change_figure: { w: 53, h: 51 },
@@ -76,6 +76,7 @@ const TASK_ICON_SIZE: Record<string, { w: number; h: number }> = {
     pet_eat: { w: 42, h: 49 },
     pet_level: { w: 46, h: 45 },
     pet_respect: { w: 46, h: 45 },
+    place_builders_club_furni: { w: 24, h: 50 },
     place_item: { w: 24, h: 50 },
     publish_picture: { w: 52, h: 50 },
     replenish_respect: { w: 42, h: 45 },
@@ -92,10 +93,17 @@ const TASK_ICON_SIZE: Record<string, { w: number; h: number }> = {
     wear_badge: { w: 40, h: 49 }
 };
 
-const taskIcon = (actionType: string): { src: string; w: number; h: number } | null => {
+const taskIconUrl = (name: string) => taskIconModules[`../../assets/images/reward-track/air/task-${name.replace(/_/g, '-')}.png`];
+
+/** RewardTrackController.getTaskIconAssetName: a picture made for this task of this track, or else the one of its action. */
+const taskIcon = (trackId: string, taskId: string, actionType: string): { src: string; w: number; h: number } | null => {
+    const ownSrc = taskIconUrl(`${trackId}_${taskId}`);
+
+    if (ownSrc) return { src: ownSrc, w: 50, h: 50 };
+
     const key = (actionType || '').toLowerCase();
     const size = TASK_ICON_SIZE[key];
-    const src = taskIconModules[`../../assets/images/reward-track/air/task-${key.replace(/_/g, '-')}.png`];
+    const src = taskIconUrl(key);
 
     return size && src ? { src, ...size } : null;
 };
@@ -134,8 +142,8 @@ const TaskProgressBar: FC<{ ratio: number; width: number }> = ({ ratio, width })
 };
 
 /** task_image / task_info_img use pivot_point center: int((box - size) / 2) inside the 52x50 or 104x100 slot. */
-const TaskGlyph: FC<{ actionType: string; boxWidth: number; boxHeight: number; zoom?: number }> = ({ actionType, boxWidth, boxHeight, zoom = 1 }) => {
-    const icon = taskIcon(actionType);
+const TaskGlyph: FC<{ trackId: string; taskId: string; actionType: string; boxWidth: number; boxHeight: number; zoom?: number }> = ({ trackId, taskId, actionType, boxWidth, boxHeight, zoom = 1 }) => {
+    const icon = taskIcon(trackId, taskId, actionType);
 
     if (!icon) return null;
 
@@ -707,7 +715,7 @@ const TouchRewardTrackBody: FC<TouchRewardTrackBodyProps> = ({
                                                 }}
                                             >
                                                 <span className="volt-rt-touch-task-glyph">
-                                                    <TaskGlyph actionType={task.actionType} boxWidth={52} boxHeight={50} />
+                                                    <TaskGlyph trackId={track.id} taskId={task.id} actionType={task.actionType} boxWidth={52} boxHeight={50} />
                                                 </span>
                                                 <span className="volt-rt-touch-task-body">
                                                     <span className="volt-rt-touch-task-name">
@@ -744,7 +752,7 @@ const TouchRewardTrackBody: FC<TouchRewardTrackBodyProps> = ({
                                 )}
                                 <div className="volt-rt-touch-detail-head">
                                     <div className="volt-rt-touch-detail-glyph">
-                                        <TaskGlyph actionType={selectedTask.actionType} boxWidth={56} boxHeight={56} />
+                                        <TaskGlyph trackId={track.id} taskId={selectedTask.id} actionType={selectedTask.actionType} boxWidth={56} boxHeight={56} />
                                     </div>
                                     <div className="volt-rt-touch-detail-meta">
                                         <div className="volt-rt-touch-detail-name">
@@ -1157,7 +1165,7 @@ export const RewardTrackWindow: FC<RewardTrackWindowProps> = ({ trackId, onClose
                                                     onClick={() => setSelectedTaskId(task.id)}
                                                 >
                                                     <span className="volt-reward-track-task-glyph">
-                                                        <TaskGlyph actionType={task.actionType} boxWidth={52} boxHeight={50} />
+                                                        <TaskGlyph trackId={track.id} taskId={task.id} actionType={task.actionType} boxWidth={52} boxHeight={50} />
                                                     </span>
                                                     <span className="volt-reward-track-task-name">
                                                         {getRewardTrackTaskText(track.id, task.id, 'name', task.id)}
@@ -1211,7 +1219,7 @@ export const RewardTrackWindow: FC<RewardTrackWindowProps> = ({ trackId, onClose
                                 {filteredTasks.length > 0 && selectedTask && (
                                     <div className="volt-reward-track-task-info">
                                         <div className="volt-reward-track-detail-glyph">
-                                            <TaskGlyph actionType={selectedTask.actionType} boxWidth={104} boxHeight={100} zoom={2} />
+                                            <TaskGlyph trackId={track.id} taskId={selectedTask.id} actionType={selectedTask.actionType} boxWidth={104} boxHeight={100} zoom={2} />
                                         </div>
                                         <div className="volt-reward-track-detail-name">
                                             {getRewardTrackTaskText(track.id, selectedTask.id, 'name', selectedTask.id)}
