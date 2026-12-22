@@ -7,6 +7,7 @@ import {
     GetDailyTasksMessageComposer
 } from '@volt/renderer';
 import { useCallback, useMemo, useRef, useState } from 'react';
+import dailyTasksIcon from '@/assets/images/toolbar/icons/me-menu/daily-tasks.png';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { localizeWithFallback, NotificationBubbleType, SendMessageComposer, sortDailyTasks } from '../../api';
 import { useMessageEvent } from '../events';
@@ -15,7 +16,6 @@ import { useNotification } from '../notification';
 /** The official controller throttles list requests to one every ten seconds. */
 export const DAILY_TASKS_REQUEST_TIMEOUT_MS = 10000;
 
-const DAILY_TASKS_ICON = 'icon_daily_tasks_png';
 const DAILY_TASKS_LINK = 'dailytasks/open';
 
 /** DailyTasksController: the tasks of the day, their status updates and the unseen (claimable) count. */
@@ -40,7 +40,7 @@ const useDailyTasksState = () => {
         (key: string, fallback: string) => {
             if (!showSingleBubble) return;
 
-            showSingleBubble(localizeWithFallback(key, fallback), NotificationBubbleType.INFO, DAILY_TASKS_ICON, DAILY_TASKS_LINK);
+            showSingleBubble(localizeWithFallback(key, fallback), NotificationBubbleType.INFO, dailyTasksIcon, DAILY_TASKS_LINK);
         },
         [showSingleBubble]
     );
