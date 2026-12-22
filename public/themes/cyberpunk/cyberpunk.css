@@ -3560,11 +3560,11 @@ img.volt-group-native__badge {
     text-shadow: var(--cp-cyan-glow);
 }
 
-/* Gift: the warning band is one red band without the white frame, and the lime main button has a dark label. */
 .volt-camera-editor :is(.volt-camera-editor__tool, .volt-camera-editor__cancel) canvas {
     filter: none;
 }
 
+/* Gift: the warning band is one red band without the white frame, and the lime main button has a dark label. */
 .fnd-gift-warning {
     background: rgb(177, 0, 76);
     box-shadow: none;
