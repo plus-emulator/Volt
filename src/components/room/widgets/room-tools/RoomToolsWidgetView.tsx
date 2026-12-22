@@ -138,6 +138,14 @@ export const RoomToolsWidgetView: FC<{}> = (props) => {
         updateZoomScale();
     }, [roomSession?.roomId]);
 
+    // The Wired camera closes the tools, and they stay closed after it ends. The player's stored choice does not change.
+    useEffect(() => {
+        if (!cinematicControlled) return;
+
+        setIsToolsOpen(false);
+        setIsOpenHistory(false);
+    }, [cinematicControlled]);
+
     // The renderer can be zoomed from outside this toolbar (keyboard shortcuts,
     // other widgets), so resync the displayed level whenever the engine reports it.
     useVoltEvent<RoomEngineEvent>(RoomEngineEvent.ROOM_ZOOMED, (event) => {
