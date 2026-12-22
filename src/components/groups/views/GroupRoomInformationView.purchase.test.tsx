@@ -65,7 +65,8 @@ vi.mock('../../../api', () => ({
 
 vi.mock('../../../hooks', async () => ({
     useMessageEvent: (await import('../../../hooks/events/useMessageEvent')).useMessageEvent,
-    useNotification: () => ({ showConfirm: vi.fn() })
+    useNotification: () => ({ showConfirm: vi.fn() }),
+    useShownGroup: vi.fn()
 }));
 vi.mock('../../../hooks/events', async () => ({
     useMessageEvent: (await import('../../../hooks/events/useMessageEvent')).useMessageEvent

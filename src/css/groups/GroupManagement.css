@@ -491,7 +491,9 @@ textarea.volt-group-native__input::-webkit-scrollbar {
 }
 
 .volt-group-alert .volt-group-alert__ok > .volt-group-native__text {
-    position: static;
+    position: relative;
+    left: 1px;
+    top: 1px;
 }
 
 .volt-group-native .habbo-dropmenu .habbo-dropmenu-caption {
