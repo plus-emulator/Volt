@@ -1530,6 +1530,7 @@
   "wiredfurni.params.group_membership_change.join": "Joins the group",
   "wiredfurni.params.group_membership_change.leave": "Leaves the group",
   "wiredfurni.error.group_not_owned": "Select an active group that you own",
+  "wiredfurni.error.owner_only": "Only the owner of this box can read or modify it",
   "wiredmenu.error_info.9": "Wired can send a maximum of 10 group invitations to the same user per minute. Wait before sending another invitation",
   "room.error.wired.group_invitation_limit": "Too many group invitations",
   "groups.sort.name_ascending": "Alphabetically [A-Z]",

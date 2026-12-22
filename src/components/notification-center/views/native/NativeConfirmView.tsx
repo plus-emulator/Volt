@@ -59,7 +59,11 @@ export const NativeConfirmView: FC<NativeConfirmViewProps> = ({ title, message, 
                         {fluid ? cancelText : <NativeText nativeResolution transparent background={0xe9e9e1} overrides={{ underline: true }} text={cancelText} textStyle="u_regular" />}
                     </button>
                     <button className={fluid ? (danger ? 'habbo-btn-danger' : 'habbo-btn-primary') : 'volt-native-button is-thick volt-native-confirm-ok'} type="button" onClick={onConfirm}>
-                        {confirmText}
+                        {fluid ? (
+                            confirmText
+                        ) : (
+                            <NativeText background={0xffffff} style={{ mixBlendMode: 'multiply' }} text={confirmText} textStyle="button_shiny_bold" />
+                        )}
                     </button>
                 </div>
             </section>

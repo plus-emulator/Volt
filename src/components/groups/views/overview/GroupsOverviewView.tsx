@@ -372,14 +372,14 @@ export const GroupsOverviewView: FC<{}> = () => {
                     onClick={rejectAll}
                 />
             )}
-            <div className="volt-groups-overview__list air-border-filled">
-                <div ref={listRef} className={`volt-groups-overview__rows${controller.loading ? ' is-disabled' : ''}`}>
+            <div className={`volt-groups-overview__list air-border-filled${controller.loading ? ' is-disabled' : ''}`}>
+                <div ref={listRef} className="volt-groups-overview__rows">
                     {controller.entries.map((row) => (
                         <GroupsOverviewRowView
                             key={row.invitationId || row.groupId}
                             answerPending={isInvitationAnswerPending(store, row.invitationId)}
                             disabled={controller.loading}
-                            listType={listType}
+                            listType={controller.entriesListType}
                             row={row}
                             onRespond={(accept) => answerGroupInvitation(row.invitationId, accept)}
                         />

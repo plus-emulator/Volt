@@ -30,6 +30,8 @@ export class GroupsOverviewController {
     /** Shared by the personal lists; the server sorts. */
     public sortOrder = SORT_NEWEST_JOIN;
     public entries: GroupRow[] = [];
+    /** The list the entries belong to; they stay until the next page is there. */
+    public entriesListType = FIRST_LIST;
     public totalResults = 0;
     public loading = false;
     /** The result code of a failed page, 0 when the page loaded. */
@@ -259,6 +261,7 @@ export class GroupsOverviewController {
         this.loading = false;
         this.errorCode = 0;
         this.entries = entries;
+        this.entriesListType = this.listType;
         this.pageIndex = pageIndex;
         this.totalResults = totalResults;
         this.pageLoaded = true;

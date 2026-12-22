@@ -831,10 +831,6 @@ textarea.volt-group-native__input::-webkit-scrollbar {
     display: flex;
 }
 
-.volt-group-info__owner {
-    margin-left: -1px;
-}
-
 .volt-group-info__owner,
 .volt-group-info__card,
 .volt-group-info__pending,
@@ -940,7 +936,7 @@ textarea.volt-group-native__input::-webkit-scrollbar {
 .volt-group-info__footer-actions {
     position: absolute;
     top: 14px;
-    right: 0;
+    right: -1px;
     display: flex;
     gap: 12px;
 }

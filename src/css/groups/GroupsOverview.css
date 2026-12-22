@@ -190,8 +190,23 @@
     overflow-y: auto;
 }
 
-.volt-groups-overview__rows.is-disabled {
+/* A list that loads: every part fades on its own, only the buttons have a disabled skin. */
+.volt-groups-overview__list.is-disabled .volt-groups-overview__rows {
     pointer-events: none;
+}
+
+.volt-groups-overview__list.is-disabled::before,
+.volt-groups-overview__list.is-disabled::after,
+.volt-groups-overview__list.is-disabled .volt-groups-overview-row::before,
+.volt-groups-overview__list.is-disabled .volt-groups-overview-row::after,
+.volt-groups-overview__list.is-disabled .volt-groups-overview-row__badge::before,
+.volt-groups-overview__list.is-disabled .volt-groups-overview-row__heading,
+.volt-groups-overview__list.is-disabled .volt-groups-overview-row__role,
+.volt-groups-overview__list.is-disabled .volt-groups-overview-row__description,
+.volt-groups-overview__list.is-disabled .volt-groups-overview-row__line,
+.volt-groups-overview__list.is-disabled .volt-groups-overview-row__home,
+.volt-groups-overview__list.is-disabled .volt-groups-overview-row__metadata {
+    opacity: 0.5;
 }
 
 .has-classic-scrollbar .volt-groups-overview__rows::-webkit-scrollbar {
@@ -287,8 +302,18 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    box-sizing: border-box;
     width: 50px;
     height: 50px;
+    padding: 0 2px 2px 0;
+    isolation: isolate;
+}
+
+.volt-groups-overview-row__badge::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     background: url('../../assets/images/groups/group_badge_box_sunk.png') no-repeat;
 }
 

@@ -26,6 +26,8 @@ interface GroupTextProps {
     wrap?: boolean;
     /** Draw the glyphs onto a skin instead of a flat surface: black text multiplies over white, white text screens over black. */
     blend?: 'multiply' | 'screen';
+    /** For text on a surface that fades. */
+    transparent?: boolean;
     className?: string;
     onClick?: () => void;
 }
@@ -47,6 +49,7 @@ export const GroupText: FC<GroupTextProps> = ({
     leading,
     wrap = false,
     blend,
+    transparent = false,
     className = '',
     onClick
 }) =>
@@ -89,6 +92,7 @@ export const GroupText: FC<GroupTextProps> = ({
                 overrides={overrides}
                 text={toNativeText(text)}
                 textStyle={textStyle}
+                transparent={transparent}
             />
         </div>
     );

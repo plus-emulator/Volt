@@ -1404,13 +1404,14 @@ html[data-volt-images~='window.frame.base'] .volt-card-shell.volt-card-frame-3.v
 .volt-native-confirm-cancel {
     position: absolute;
     bottom: 14px;
-    left: 20px;
+    left: 19px;
     width: 100px;
     height: 17px;
 }
 
-.volt-native-confirm-ok {
+.volt-native-confirm-ok.volt-native-button.is-thick {
     position: absolute;
+    -webkit-text-stroke: 0;
     bottom: 7px;
     left: 195px;
     width: auto;

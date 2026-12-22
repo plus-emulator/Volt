@@ -55,8 +55,8 @@ export const GroupsOverviewRowView: FC<GroupsOverviewRowViewProps> = ({ row, lis
                         <LayoutBadgeImageView badgeCode={row.badgeCode} isGroup={true} />
                     </div>
                     <div className="volt-groups-overview-row__heading">
-                        <NativeText clipToWindow background={0xffffff} maxWidth={259} overrides={{ color: 0x24251f }} text={row.name} textStyle="u_bold" />
-                        <NativeText
+                        <NativeText transparent clipToWindow background={0xffffff} maxWidth={259} overrides={{ color: 0x24251f }} text={row.name} textStyle="u_bold" />
+                        <NativeText transparent
                             background={0xffffff}
                             overrides={{ color: 0x696a60 }}
                             text={LocalizeText('groups.members', ['count'], [String(row.memberCount)])}
@@ -84,7 +84,7 @@ export const GroupsOverviewRowView: FC<GroupsOverviewRowViewProps> = ({ row, lis
             </div>
             <div className="volt-groups-overview-row__description">
                 {!!row.description && (
-                    <NativeText
+                    <NativeText transparent
                         clipToWindow
                         background={0xffffff}
                         maxWidth={430}
@@ -98,12 +98,13 @@ export const GroupsOverviewRowView: FC<GroupsOverviewRowViewProps> = ({ row, lis
                 <span className="volt-groups-overview-row__line" />
                 {showHomeRoom && (
                     <div className="volt-groups-overview-row__home" onClick={() => CreateLinkEvent(`navigator/goto/${row.homeRoomId}`)}>
-                        <GroupText background={0xffffff} overrides={{ color: 0x267b91, underline: true }} text={LocalizeText('groups.home_room')} x={0} y={2} />
+                        <GroupText transparent background={0xffffff} overrides={{ color: 0x267b91, underline: true }} text={LocalizeText('groups.home_room')} x={0} y={2} />
                     </div>
                 )}
                 {showMetadata && (
                     <div className={`volt-groups-overview-row__metadata${isInvitation ? ' is-invitation' : ''}`} title={metadataTooltip}>
                         <GroupText
+                            transparent
                             background={0xffffff}
                             overrides={isInvitation ? { color: 0x626457, size: 11 } : { color: 0x4d7545 }}
                             text={metadata}

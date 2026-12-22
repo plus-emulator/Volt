@@ -4,7 +4,8 @@ import { IGroupData, LocalizeText, SendMessageComposer } from '../../../../api';
 import groupTypeIcon0 from '../../../../assets/images/groups/native/grouptype_icon_0.png';
 import groupTypeIcon1 from '../../../../assets/images/groups/native/grouptype_icon_1.png';
 import groupTypeIcon2 from '../../../../assets/images/groups/native/grouptype_icon_2.png';
-import { GroupBox, GroupCheck, GroupText } from '../GroupNativeLayout';
+import { SubpixelText } from '../../../../common/native-text/SubpixelText';
+import { GROUP_SURFACE, GroupBox, GroupCheck, GroupText } from '../GroupNativeLayout';
 import { GroupRichText } from '../GroupRichText';
 
 const STATES: string[] = ['regular', 'exclusive', 'private'];
@@ -19,6 +20,10 @@ interface GroupTabSettingsViewProps {
 
 // step_cont_5 sits at client y=111.
 const STEP_Y = 111;
+
+const Headline: FC<{ text: string; x: number; y: number }> = ({ text, x, y }) => (
+    <SubpixelText align="cell" background={GROUP_SURFACE} style={{ position: 'absolute', left: x, top: y }} text={text} textStyle="u_headline_small" width={170} />
+);
 
 export const GroupTabSettingsView: FC<GroupTabSettingsViewProps> = (props) => {
     const { groupData = null, setGroupData = null, setCloseAction = null } = props;
@@ -50,7 +55,7 @@ export const GroupTabSettingsView: FC<GroupTabSettingsViewProps> = (props) => {
 
     return (
         <div className="volt-group-native__step-body" style={{ top: STEP_Y }}>
-            <GroupText align="center" text={LocalizeText('group.edit.settings.type.caption')} textStyle="u_headline_small" width={170} x={16} y={6} />
+            <Headline text={LocalizeText('group.edit.settings.type.caption')} x={16} y={6} />
             <GroupBox height={199} kind="white" width={170} x={16} y={29}>
                 <GroupBox height={191} kind="tan" width={162} x={4} y={4}>
                     {STATES.map((state, index) => (
@@ -65,7 +70,7 @@ export const GroupTabSettingsView: FC<GroupTabSettingsViewProps> = (props) => {
             </GroupBox>
             {/* The checkbox keeps its value, and is saved, also while the group is not private. */}
             <fieldset className="volt-group-native__invitations" disabled={!isPrivate}>
-                <GroupText align="center" text={LocalizeText('group.edit.settings.invitations.caption')} textStyle="u_headline_small" width={170} x={0} y={0} />
+                <Headline text={LocalizeText('group.edit.settings.invitations.caption')} x={0} y={0} />
                 <GroupBox height={66} kind="white" width={170} x={0} y={23}>
                     <GroupBox height={58} kind={isPrivate ? 'tan' : 'muted'} width={162} x={4} y={4}>
                         <GroupCheck checked={allowsInvitations} kind="checkbox" x={5} y={5} onSelect={() => setAllowsInvitations((value) => !value)} />
@@ -73,7 +78,7 @@ export const GroupTabSettingsView: FC<GroupTabSettingsViewProps> = (props) => {
                     </GroupBox>
                 </GroupBox>
             </fieldset>
-            <GroupText align="center" text={LocalizeText('group.edit.settings.rights.caption')} textStyle="u_headline_small" width={170} x={207} y={6} />
+            <Headline text={LocalizeText('group.edit.settings.rights.caption')} x={207} y={6} />
             <GroupBox height={144} kind="white" width={170} x={207} y={29}>
                 <GroupBox height={135} kind="tan" width={162} x={4} y={4}>
                     <GroupCheck checked={groupDecorate} kind="checkbox" x={5} y={5} onSelect={() => setGroupDecorate((value) => !value)} />
