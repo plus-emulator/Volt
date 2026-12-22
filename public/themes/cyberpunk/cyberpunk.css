@@ -3570,10 +3570,6 @@ img.volt-group-native__badge {
     box-shadow: none;
 }
 
-.fnd-gift-warning.is-trusted {
-    background: rgb(24, 110, 9);
-}
-
 @layer volt-theme-force {
     .fnd-button.fnd-button-green:not(:disabled) {
         color: var(--cp-void) !important;
@@ -5484,6 +5480,12 @@ html[data-volt-touch='on'] .wired-contract__footer {
 
 .volt-chest-air__title {
     top: -2px;
+}
+
+@layer volt-theme-force {
+    [data-volt-part='window-header'] .volt-chest-air__title [data-native-text='u_frame_title'] > span {
+        letter-spacing: 0.06em !important;
+    }
 }
 
 .volt-wired-context-menu::before,

@@ -589,17 +589,17 @@ html:not([data-volt-touch='on']) .volt-card-shell.habbopages.volt-card-frame-3 >
     border-color: var(--lg-hairline);
 }
 
-.air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green'])::before {
+.air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']):where(:not(.is-disabled, :disabled))::before {
     border-color: var(--lg-accent-edge);
     background: var(--lg-accent);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
-.air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']):hover::before {
+.air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']):where(:not(.is-disabled, :disabled)):hover::before {
     background: var(--lg-accent-hover);
 }
 
-.air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']):active::before {
+.air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']):where(:not(.is-disabled, :disabled)):active::before {
     background: var(--lg-accent-pressed);
 }
 
@@ -625,6 +625,11 @@ html:not([data-volt-touch='on']) .volt-card-shell.habbopages.volt-card-frame-3 >
 .air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']) .air-skin-button__caption {
     filter: brightness(0);
     opacity: 0.82;
+}
+
+.air-skin-button:is([data-air-kind='green'], [data-air-kind='shiny-thick-green']):where(.is-disabled, :disabled) .air-skin-button__caption {
+    filter: brightness(0) var(--lg-picture-flip);
+    opacity: 0.45;
 }
 
 .air-skin-button[data-air-kind='red']::before {
@@ -8886,10 +8891,6 @@ html:not([data-volt-touch='on']) .volt-wired--official .volt-wired__shell-close 
 }
 
 @layer volt-theme-force {
-    .volt-wired__input-limit {
-        color: #ffffff !important;
-    }
-
     .volt-wired :is(.volt-wired__mini-icon-btn, .volt-wired__furni-pick-btn) {
         border-radius: calc(6px * var(--lg-round)) !important;
         background: var(--lg-card) !important;

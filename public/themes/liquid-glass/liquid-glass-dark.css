@@ -614,6 +614,10 @@ html:where([data-volt-color-scheme='dark'])[data-volt-device='phone'] .volt-navi
     background: color-mix(in srgb, var(--air-border-color) 18%, var(--lg-card));
 }
 
+:where(html[data-volt-color-scheme='dark']) .volt-groups-overview-row__role-text canvas {
+    filter: var(--lg-dark-picture-light);
+}
+
 :where(html[data-volt-color-scheme='dark']) .volt-group-native__field {
     background: var(--lg-card);
 }

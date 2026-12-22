@@ -2089,9 +2089,12 @@
     bottom: 24px;
     padding: 1px 5px;
     background: rgba(34, 34, 34, 0.7);
-    color: #fff;
     font-size: 11px;
     line-height: 14px;
+}
+
+.volt-wired .volt-wired__body .volt-wired__input-limit {
+    color: #fff !important;
 }
 
 /* Option rows (RadioButtonPreset / CheckboxOptionPreset). */
