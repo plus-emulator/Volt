@@ -41,8 +41,7 @@
     box-sizing: border-box;
     min-height: 90px;
     padding: 13px 14px 11px 88px;
-    border-radius: 4px;
-    background: #d5e3e8;
+    background: #d4e2e7;
 }
 
 .volt-group-invitation__badge {
@@ -54,14 +53,22 @@
     justify-content: center;
     width: 60px;
     height: 60px;
-    border-radius: 4px;
-    background: #f7f9fa;
+    box-sizing: border-box;
+    padding: 0 2px 2px 0;
+    background: #f6f8f9;
+}
+
+/* border style 2 (habbo_skin_border_colorless): corners of 6px. */
+.volt-group-invitation__header,
+.volt-group-invitation__badge {
+    -webkit-mask-box-image: url('../../assets/images/habbo-skin/slices/border-colorless-base.png') 6 fill / 6px stretch;
+    mask-border: url('../../assets/images/habbo-skin/slices/border-colorless-base.png') 6 fill / 6px stretch;
 }
 
 .volt-group-invitation__heading {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
     width: 320px;
 }
 
@@ -82,12 +89,6 @@
     box-sizing: border-box;
 }
 
-.volt-group-invitation__checkbox {
-    position: absolute;
-    top: 13px;
-    left: 0;
-}
-
 .volt-group-invitation__suppress {
     position: absolute;
     top: 12px;
@@ -97,8 +98,8 @@
     cursor: pointer;
 }
 
-.volt-group-invitation__suppress > .volt-group-native__text {
-    margin-top: 2px;
+.volt-group-invitation__scope .habbo-dropmenu-caption {
+    left: 11px;
 }
 
 .volt-group-invitation .habbo-dropmenu.volt-group-invitation__scope {
@@ -177,6 +178,13 @@
 
 .volt-group-invite-friends__pager {
     position: absolute !important;
+}
+
+.volt-group-invite-friends__page-text {
+    position: absolute !important;
+    left: 107px;
+    top: 403px;
+    z-index: 1;
 }
 
 /* GroupSearchBox: style 105 border, icon at (8,7), input at (31,5). */

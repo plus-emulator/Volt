@@ -29,7 +29,7 @@ export interface GroupListResult {
     entries: GroupRow[];
 }
 
-export type GroupListRequest = (requestId: number, listType: number, chunkIndex: number, pageSize: number, query: string) => void;
+export type GroupListRequest = (requestId: number, listType: number, chunkIndex: number, pageSize: number, query: string, sortOrder: number) => void;
 type PageReady = (entries: GroupRow[], pageIndex: number, totalResults: number) => void;
 type PageFailed = (resultCode: number) => void;
 
@@ -48,6 +48,7 @@ interface GroupListChunk {
 export class GroupListDataSource {
     private listType = -1;
     private query = '';
+    private sortOrder = 0;
     private pageIndex = 0;
     private totalResults = -1;
     private lastRequestId = 0;
@@ -60,11 +61,12 @@ export class GroupListDataSource {
 
     constructor(private readonly request: GroupListRequest) {}
 
-    public requestPage(listType: number, query: string, pageIndex: number, onPage: PageReady, onError: PageFailed): void {
-        if (listType !== this.listType || query !== this.query) {
+    public requestPage(listType: number, query: string, sortOrder: number, pageIndex: number, onPage: PageReady, onError: PageFailed): void {
+        if (listType !== this.listType || query !== this.query || sortOrder !== this.sortOrder) {
             this.invalidate();
             this.listType = listType;
             this.query = query;
+            this.sortOrder = sortOrder;
         }
 
         this.pageIndex = Math.max(0, pageIndex);
@@ -140,7 +142,7 @@ export class GroupListDataSource {
 
         this.requests.set(requestId, chunkIndex);
         this.syncing.add(chunkIndex);
-        this.request(requestId, this.listType, chunkIndex, CHUNK_SIZE, this.query);
+        this.request(requestId, this.listType, chunkIndex, CHUNK_SIZE, this.query, this.sortOrder);
     }
 
     /** The next chunk is asked for once the last-but-one page of this chunk is shown. */

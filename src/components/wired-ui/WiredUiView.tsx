@@ -1,6 +1,6 @@
 import { WiredUIUpdateResultEvent, WiredUIWindowType } from '@volt/renderer';
 import { FC, useCallback } from 'react';
-import { isWiredUiDialog, LocalizeText, WiredUiCutsceneWindow, WiredUiKeyboardWindow } from '../../api';
+import { isWiredUiDialog, LocalizeText, NotificationAlertType, WiredUiCutsceneWindow, WiredUiKeyboardWindow } from '../../api';
 import { DraggableWindow } from '../../common';
 import { useMessageEvent, useNotification, useRoom } from '../../hooks';
 import { useUserSettingsStore } from '../../state/userSettings';
@@ -24,7 +24,7 @@ export const WiredUiView: FC<{}> = () => {
             const { furniId, errorCode } = event.getParser();
 
             if (finishWiredUiSave(furniId, errorCode) && errorCode !== 0)
-                simpleAlert(LocalizeText(`wired.ui.error.${ errorCode }`), null, null, null, LocalizeText('wiredfurni.error.title'));
+                simpleAlert(LocalizeText(`wired.ui.error.${ errorCode }`), NotificationAlertType.WINDOW, null, null, LocalizeText('wiredfurni.error.title'));
         },
         [simpleAlert]
     );

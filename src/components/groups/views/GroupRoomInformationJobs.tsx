@@ -7,9 +7,9 @@ import {
     HabboGroupDeactivatedMessageEvent,
     RoomEntryInfoMessageEvent
 } from '@volt/renderer';
-import { FC, useEffect, useRef } from 'react';
+import { FC, useEffect } from 'react';
 import { GetRoomSession, SendMessageComposer } from '../../../api';
-import { useMessageEvent } from '../../../hooks';
+import { useMessageEvent, useShownGroup } from '../../../hooks';
 import { resetStores } from '../../../state/resetStores';
 import { useGroupRoomInformationStore } from './groupRoomInformationStore';
 
@@ -18,16 +18,10 @@ import { useGroupRoomInformationStore } from './groupRoomInformationStore';
  * It runs also when a theme replaces the right side, so the information is there when the window of Volt draws again.
  */
 export const GroupRoomInformationJobs: FC<{}> = () => {
-    const expectedGroupIdRef = useRef<number>(0);
-
-    const requestGroupInformation = (groupId: number) => {
-        expectedGroupIdRef.current = groupId;
-        SendMessageComposer(new GroupInformationComposer(groupId, false));
-    };
+    useShownGroup(useGroupRoomInformationStore((state) => state.groupId));
 
     const resetGroupState = () => {
-        expectedGroupIdRef.current = 0;
-        useGroupRoomInformationStore.setState({ groupInformation: null });
+        useGroupRoomInformationStore.setState({ groupId: 0, groupInformation: null });
     };
 
     useMessageEvent<DesktopViewEvent>(DesktopViewEvent, () => resetGroupState());
@@ -39,30 +33,31 @@ export const GroupRoomInformationJobs: FC<{}> = () => {
 
         if (!parser.roomEnter) return;
 
-        if (parser.data.habboGroupId > 0) requestGroupInformation(parser.data.habboGroupId);
-        else resetGroupState();
+        if (parser.data.habboGroupId <= 0) {
+            resetGroupState();
+
+            return;
+        }
+
+        useGroupRoomInformationStore.setState({ groupId: parser.data.habboGroupId });
+        SendMessageComposer(new GroupInformationComposer(parser.data.habboGroupId, false));
     });
 
     useMessageEvent<GroupPurchasedEvent>(GroupPurchasedEvent, (event) => {
         const parser = event.getParser();
 
-        if (GetRoomSession()?.roomId !== parser.roomId) return;
-
-        requestGroupInformation(parser.guildId);
+        // The "group created" window asks for the information when it closes.
+        if (GetRoomSession()?.roomId === parser.roomId) useGroupRoomInformationStore.setState({ groupId: parser.guildId });
     });
 
     useMessageEvent<HabboGroupDeactivatedMessageEvent>(HabboGroupDeactivatedMessageEvent, (event) => {
-        const groupId = event.getParser().groupId;
-
-        if (groupId !== expectedGroupIdRef.current && groupId !== useGroupRoomInformationStore.getState().groupInformation?.id) return;
-
-        resetGroupState();
+        if (event.getParser().groupId === useGroupRoomInformationStore.getState().groupId) resetGroupState();
     });
 
     useMessageEvent<GroupInformationEvent>(GroupInformationEvent, (event) => {
         const parser = event.getParser();
 
-        if (parser.id !== expectedGroupIdRef.current) return;
+        if (parser.id !== useGroupRoomInformationStore.getState().groupId) return;
 
         useGroupRoomInformationStore.setState({ groupInformation: parser, isOpen: true });
     });

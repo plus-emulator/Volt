@@ -1,18 +1,24 @@
 import { FC, useEffect, useMemo, useState } from 'react';
-import { LocalizeText, UnreleasedWiredText, WiredFurniType, WiredGroupMembershipChange, WiredGroupMembershipMode } from '../../../../api';
+import { LocalizeText, WiredFurniType } from '../../../../api';
 import { useUserGroups, useWired } from '../../../../hooks';
 import { WiredDropdown } from '../WiredDropdown';
 import { WiredRadioGroup } from '../WiredOptions';
 import { WiredSection } from '../WiredSection';
 import { WiredTriggerBaseView } from './WiredTriggerBaseView';
 
-/** `wf_trg_group_membership`: ints [groupMode, groupId, change], defaults [0, 0, 0]. The list holds every group of the editing user. */
+const GROUP_CURRENT_ROOM = 0;
+const GROUP_SELECTED = 1;
+
+const CHANGE_JOIN = 0;
+const CHANGE_LEAVE = 1;
+
+/** `wf_trg_group_membership`: ints [change], the text is the group id or empty for the room's own group. */
 export const WiredTriggerGroupMembershipView: FC<{}> = () => {
     const { data: groups = [], refresh: refreshGroups } = useUserGroups();
-    const { trigger = null, setIntParams = null } = useWired();
-    const [mode, setMode] = useState<number>(WiredGroupMembershipMode.ROOM_GROUP);
-    const [groupId, setGroupId] = useState(0);
-    const [change, setChange] = useState<number>(WiredGroupMembershipChange.JOINS);
+    const { trigger = null, setIntParams = null, setStringParam = null } = useWired();
+    const [groupType, setGroupType] = useState(GROUP_CURRENT_ROOM);
+    const [selectedGroupId, setSelectedGroupId] = useState(0);
+    const [change, setChange] = useState(CHANGE_JOIN);
 
     useEffect(() => {
         if (trigger) refreshGroups?.();
@@ -21,42 +27,47 @@ export const WiredTriggerGroupMembershipView: FC<{}> = () => {
     useEffect(() => {
         if (!trigger) return;
 
-        const [savedMode = 0, savedGroupId = 0, savedChange = 0] = trigger.intData ?? [];
-
-        setMode(savedMode === WiredGroupMembershipMode.PICKED_GROUP ? WiredGroupMembershipMode.PICKED_GROUP : WiredGroupMembershipMode.ROOM_GROUP);
-        setGroupId(Math.max(0, savedGroupId));
-        setChange(savedChange === WiredGroupMembershipChange.LEAVES ? WiredGroupMembershipChange.LEAVES : WiredGroupMembershipChange.JOINS);
+        setGroupType(trigger.stringData ? GROUP_SELECTED : GROUP_CURRENT_ROOM);
+        setChange(trigger.intData[0] === CHANGE_LEAVE ? CHANGE_LEAVE : CHANGE_JOIN);
     }, [trigger]);
+
+    // A new group list selects the saved group again, also over a choice that is not saved yet.
+    useEffect(() => {
+        if (trigger) setSelectedGroupId(Number(trigger.stringData || 0));
+    }, [trigger, groups]);
 
     const groupOptions = useMemo(() => groups.map((group) => ({ id: group.groupId, label: group.groupName })), [groups]);
 
-    const save = () => setIntParams([mode, mode === WiredGroupMembershipMode.PICKED_GROUP ? groupId : 0, change]);
+    const save = () => {
+        setIntParams([change]);
+        setStringParam(groupType === GROUP_SELECTED && groupOptions.some((group) => group.id === selectedGroupId) ? String(selectedGroupId) : '');
+    };
 
     return (
         <WiredTriggerBaseView hasSpecialInput={true} nativeLayout={true} requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_NONE} save={save}>
-            <WiredSection title={LocalizeText(UnreleasedWiredText.CHOOSE_GROUP)}>
+            <WiredSection title={LocalizeText('wiredfurni.params.groupselection')}>
                 <WiredRadioGroup
-                    name="groupMembershipMode"
-                    value={mode}
-                    onChange={setMode}
+                    name="groupMembershipGroup"
+                    value={groupType}
+                    onChange={setGroupType}
                     options={[
-                        { id: WiredGroupMembershipMode.ROOM_GROUP, label: LocalizeText(UnreleasedWiredText.CURRENT_GROUP) },
+                        { id: GROUP_CURRENT_ROOM, label: LocalizeText('wiredfurni.params.grouptype.0') },
                         {
-                            id: WiredGroupMembershipMode.PICKED_GROUP,
-                            label: LocalizeText(UnreleasedWiredText.SELECT_FROM_LIST),
-                            extra: <WiredDropdown caption={LocalizeText('wiredfurni.tooltip.group')} options={groupOptions} value={groupId} onChange={setGroupId} />
+                            id: GROUP_SELECTED,
+                            label: LocalizeText('wiredfurni.params.grouptype.1'),
+                            extra: <WiredDropdown caption={LocalizeText('wiredfurni.tooltip.group')} options={groupOptions} value={selectedGroupId} onChange={setSelectedGroupId} />
                         }
                     ]}
                 />
             </WiredSection>
-            <WiredSection title={LocalizeText(UnreleasedWiredText.TRIGGER_WHEN_USER)}>
+            <WiredSection title={LocalizeText('wiredfurni.params.group_membership_change')}>
                 <WiredRadioGroup
                     name="groupMembershipChange"
                     value={change}
                     onChange={setChange}
                     options={[
-                        { id: WiredGroupMembershipChange.JOINS, label: LocalizeText(UnreleasedWiredText.JOINS_GROUP) },
-                        { id: WiredGroupMembershipChange.LEAVES, label: LocalizeText(UnreleasedWiredText.LEAVES_GROUP) }
+                        { id: CHANGE_JOIN, label: LocalizeText('wiredfurni.params.group_membership_change.join') },
+                        { id: CHANGE_LEAVE, label: LocalizeText('wiredfurni.params.group_membership_change.leave') }
                     ]}
                 />
             </WiredSection>

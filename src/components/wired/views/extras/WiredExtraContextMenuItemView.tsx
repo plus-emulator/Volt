@@ -1,5 +1,5 @@
 import { FC, useEffect, useState } from 'react';
-import { createNativeVariableToken, LocalizeText, tokenOfVariableSlot, variableSlotOf, WiredFurniType } from '../../../../api';
+import { createNativeVariableToken, LocalizeText, NotificationAlertType, tokenOfVariableSlot, variableSlotOf, WiredFurniType } from '../../../../api';
 import { useNotification, useWired, useWiredNativeVariables } from '../../../../hooks';
 import { normalizeWiredValueTarget } from '../actions/WiredActionValueOrVariableSection';
 import { WiredButtonRow } from '../WiredButtonRow';
@@ -101,7 +101,7 @@ export const WiredExtraContextMenuItemView: FC<{}> = () => {
         else if ((buttonId.length && !buttonText.trim().length) || buttonText.length > 100 || /[\t\r\n]/.test(buttonText)) error = 'wiredfurni.error.context_menu.invalid_text';
         else error = [0, 2, 4, 1, 3, 5].map(index => conditionError(conditions[index])).find(Boolean) ?? null;
 
-        if (error) simpleAlert?.(LocalizeText(error), null, null, null, LocalizeText('wiredfurni.error.title'));
+        if (error) simpleAlert?.(LocalizeText(error), NotificationAlertType.WINDOW, null, null, LocalizeText('wiredfurni.error.title'));
 
         return !error;
     };

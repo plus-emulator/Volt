@@ -20,6 +20,7 @@
 .volt-groups-overview__header,
 .volt-groups-overview__navigation,
 .volt-groups-overview__search,
+.volt-groups-overview__sort,
 .volt-groups-overview__reject-all,
 .volt-groups-overview__list,
 .volt-groups-overview__page {
@@ -131,12 +132,12 @@
 /* invitation_count_badge: border style 109 0xffc44a32 at 126,10, 21x20, around the auto-sized count at 4,1. */
 .volt-groups-overview__count {
     position: absolute;
-    left: 126px;
+    left: 127px;
     top: 10px;
     z-index: 1;
     box-sizing: border-box;
-    min-width: 21px;
-    height: 20px;
+    min-width: 20px;
+    height: 19px;
     padding-right: 6px;
     --air-border-color: #c34931;
 }
@@ -144,7 +145,7 @@
 .volt-groups-overview__count > .volt-group-native__text {
     position: relative;
     display: block;
-    left: 4px;
+    left: 3px;
     top: 1px;
     z-index: 1;
 }
@@ -152,6 +153,13 @@
 .volt-groups-overview__search {
     left: 195px;
     top: 130px;
+}
+
+.volt-groups-overview .habbo-dropmenu.volt-groups-overview__sort {
+    left: 508px;
+    top: 132px;
+    width: 185px;
+    height: 25px;
 }
 
 .volt-groups-overview__reject-all {
@@ -182,8 +190,23 @@
     overflow-y: auto;
 }
 
-.volt-groups-overview__rows.is-disabled {
+/* A list that loads: every part fades on its own, only the buttons have a disabled skin. */
+.volt-groups-overview__list.is-disabled .volt-groups-overview__rows {
     pointer-events: none;
+}
+
+.volt-groups-overview__list.is-disabled::before,
+.volt-groups-overview__list.is-disabled::after,
+.volt-groups-overview__list.is-disabled .volt-groups-overview-row::before,
+.volt-groups-overview__list.is-disabled .volt-groups-overview-row::after,
+.volt-groups-overview__list.is-disabled .volt-groups-overview-row__badge::before,
+.volt-groups-overview__list.is-disabled .volt-groups-overview-row__heading,
+.volt-groups-overview__list.is-disabled .volt-groups-overview-row__role,
+.volt-groups-overview__list.is-disabled .volt-groups-overview-row__description,
+.volt-groups-overview__list.is-disabled .volt-groups-overview-row__line,
+.volt-groups-overview__list.is-disabled .volt-groups-overview-row__home,
+.volt-groups-overview__list.is-disabled .volt-groups-overview-row__metadata {
+    opacity: 0.5;
 }
 
 .has-classic-scrollbar .volt-groups-overview__rows::-webkit-scrollbar {
@@ -220,7 +243,17 @@
 }
 
 .volt-groups-overview__status {
-    z-index: 2 !important;
+    position: absolute !important;
+    left: 205px;
+    top: 369px;
+    z-index: 2;
+}
+
+.volt-groups-overview__page-text {
+    position: absolute !important;
+    left: 293px;
+    top: 602px;
+    z-index: 1;
 }
 
 .volt-groups-overview__page.is-previous {
@@ -269,8 +302,18 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    box-sizing: border-box;
     width: 50px;
     height: 50px;
+    padding: 0 2px 2px 0;
+    isolation: isolate;
+}
+
+.volt-groups-overview-row__badge::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     background: url('../../assets/images/groups/group_badge_box_sunk.png') no-repeat;
 }
 
@@ -295,6 +338,7 @@
 }
 
 .volt-groups-overview-row__role-text {
+    position: relative;
     left: 4px;
     top: 1px;
 }

@@ -58,6 +58,8 @@ interface GroupForumThreadViewProps {
     /** The page to open and the message of it to scroll to (a link to one message). */
     initialPageIndex: number;
     scrollIndex: number;
+    /** That page, when it came with the window; it is not asked for again. */
+    openedMessages?: MessageData[] | null;
     onBack: () => void;
     /** GroupForumController.getThreadLastReadMessageIndex. */
     getLastReadMessageIndex: (thread: GuildForumThread) => number;
@@ -73,6 +75,7 @@ export const GroupForumThreadView: FC<GroupForumThreadViewProps> = ({
     initialThread,
     initialPageIndex,
     scrollIndex,
+    openedMessages = null,
     getLastReadMessageIndex,
     onBack,
     onMessagesSeen,
@@ -83,6 +86,7 @@ export const GroupForumThreadView: FC<GroupForumThreadViewProps> = ({
     const [pageIndex, setPageIndex] = useState<number>(initialPageIndex);
     const viewportRef = useRef<HTMLDivElement>(null);
     const pendingScroll = useRef<number>(scrollIndex);
+    const isOpeningPage = useRef(!!openedMessages);
     // MessageListView.updateItemSizesInternal: an item is 2px narrower than the list's scrollable window, so it fills the list until the scrollbar shows.
     const [itemWidth, setItemWidth] = useState(0);
     const { report = null } = useHelp();
@@ -93,21 +97,21 @@ export const GroupForumThreadView: FC<GroupForumThreadViewProps> = ({
     const totalMessages = thread?.totalMessages ?? messages.length;
     const pageCount = Math.ceil(totalMessages / FORUM_PAGE_SIZE);
 
+    const showMessages = (page: MessageData[]) => {
+        const lastReadIndex = thread ? getLastReadMessageIndex(thread) : Infinity;
+
+        setMessages(page.map((message) => ({ message, isNew: message.messageIndex > lastReadIndex })));
+
+        // updateUnreadMessageCounts: the newest message of the page counts as seen; the marker is sent when the forum is left (GroupForumController.markForumAsRead).
+        const last = page.at(-1);
+
+        if (last) onMessagesSeen(last.messageId, last.threadId, last.messageIndex);
+    };
+
     useMessageEvent<ThreadMessagesMessageEvent>(ThreadMessagesMessageEvent, (event) => {
         const parser = event.getParser();
 
-        if (parser.groupId !== groupId || parser.threadId !== threadId || parser.startIndex !== pageIndex * FORUM_PAGE_SIZE) return;
-
-        const lastReadIndex = thread ? getLastReadMessageIndex(thread) : Infinity;
-
-        setMessages(parser.messages.map((message) => ({ message, isNew: message.messageIndex > lastReadIndex })));
-
-        // updateUnreadMessageCounts: the newest message of the page counts as seen; the marker is sent when the forum is left (GroupForumController.markForumAsRead).
-        if (parser.messages.length > 0) {
-            const last = parser.messages[parser.messages.length - 1];
-
-            onMessagesSeen(last.messageId, last.threadId, last.messageIndex);
-        }
+        if (parser.groupId === groupId && parser.threadId === threadId && parser.startIndex === pageIndex * FORUM_PAGE_SIZE) showMessages(parser.messages);
     });
 
     // GroupForumController.onPostMessageMessage: the page that holds the new message is asked for, so the window goes to it.
@@ -175,6 +179,13 @@ export const GroupForumThreadView: FC<GroupForumThreadViewProps> = ({
 
     useEffect(() => {
         if (!groupId || !threadId) return;
+
+        if (isOpeningPage.current) {
+            isOpeningPage.current = false;
+            showMessages(openedMessages);
+
+            return;
+        }
 
         SendMessageComposer(new GetMessagesMessageComposer(groupId, threadId, pageIndex * FORUM_PAGE_SIZE, FORUM_PAGE_SIZE));
     }, [groupId, threadId, pageIndex]);

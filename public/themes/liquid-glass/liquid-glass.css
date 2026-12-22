@@ -1038,6 +1038,10 @@ input[type='radio']:active {
     background: rgba(var(--lg-ink), 0.55);
 }
 
+.habbo-dropmenu-popup.habbo-dropmenu--illumina > canvas.native-skin {
+    display: none;
+}
+
 .habbo-dropmenu-popup.habbo-dropmenu--ubuntu::before {
     display: none;
 }
@@ -8345,18 +8349,18 @@ html[data-volt-touch='on'] {
 }
 
 /* The khaki and beige areas of the badge, colour and settings steps are light inner cards. */
-.volt-group-native__box:is(.is-tan, .is-dark, .is-slot, .is-outline)::before {
+.volt-group-native__box:is(.is-tan, .is-muted, .is-hovered, .is-dark, .is-slot, .is-outline)::before {
     border: 0;
     border-image: none;
     border-radius: var(--lg-radius-sm);
 }
 
-.volt-group-native__box.is-tan::before {
+.volt-group-native__box:is(.is-tan, .is-muted, .is-hovered)::before {
     border-radius: calc(8px * var(--lg-round));
     background: var(--lg-card-soft);
 }
 
-.volt-group-native__box:is(.is-white, .is-outline) > .volt-group-native__box.is-tan::before {
+.volt-group-native__box:is(.is-white, .is-outline) > .volt-group-native__box:is(.is-tan, .is-muted)::before {
     background: transparent;
 }
 
@@ -8448,11 +8452,11 @@ html[data-volt-touch='on'] {
     opacity: 0;
 }
 
-.volt-group-native__part-item:hover .volt-group-native__box.is-tan::before {
+.volt-group-native__part-item:hover .volt-group-native__box:is(.is-tan, .is-hovered)::before {
     background: var(--lg-select-hover);
 }
 
-.volt-group-native__part-item:has(> .volt-group-native__part-selected) .volt-group-native__box.is-tan::before {
+.volt-group-native__part-item:has(> .volt-group-native__part-selected) .volt-group-native__box:is(.is-tan, .is-hovered)::before {
     background: var(--lg-select-soft);
     box-shadow: inset 0 0 0 2px var(--lg-select);
 }
@@ -8865,24 +8869,39 @@ html:not([data-volt-touch='on']) .volt-wired--official .volt-wired__shell-close 
     }
 }
 
-/* The small icon button beside a field (pulse mode, pop-out) is a white rounded square like the other icon buttons. */
-.volt-wired .volt-wired__mini-icon-btn > canvas.native-skin {
+/* The small icon buttons beside a field (pulse mode, furni picks) are rounded squares like the other icon buttons. */
+.volt-wired :is(.volt-wired__mini-icon-btn, .volt-wired__furni-pick-btn) > canvas.native-skin {
     opacity: 0;
 }
 
 @layer volt-theme-force {
-    .volt-wired .volt-wired__mini-icon-btn {
+    .volt-wired :is(.volt-wired__mini-icon-btn, .volt-wired__furni-pick-btn) {
         border-radius: calc(6px * var(--lg-round)) !important;
         background: var(--lg-card) !important;
         box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
     }
 
-    .volt-wired .volt-wired__mini-icon-btn:hover:enabled {
+    .volt-wired :is(.volt-wired__mini-icon-btn, .volt-wired__furni-pick-btn):hover:enabled {
         background: var(--lg-select-hover) !important;
     }
 
-    .volt-wired .volt-wired__mini-icon-btn:active:enabled {
+    .volt-wired :is(.volt-wired__mini-icon-btn, .volt-wired__furni-pick-btn):active:enabled {
         background: var(--lg-card-sunken) !important;
+    }
+
+    .volt-wired .volt-wired__give-var-target:not(.is-active) {
+        border-color: var(--lg-control-edge) !important;
+        background: var(--lg-card) !important;
+        box-shadow: none !important;
+    }
+
+    /* A chosen pick keeps the colour of its list. */
+    .volt-wired .volt-wired__furni-pick-btn--primary.is-selected:is(:enabled, :disabled) {
+        background: #939844 !important;
+    }
+
+    .volt-wired .volt-wired__furni-pick-btn--secondary.is-selected:is(:enabled, :disabled) {
+        background: #6168ad !important;
     }
 }
 
@@ -9652,6 +9671,148 @@ html:not([data-volt-touch='on']) .volt-wired--official .volt-wired__shell-close 
     border-radius: var(--lg-radius-sm);
     background: var(--lg-card);
     box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+/* The lists of the group windows are sunken cards, and their rows and buttons are cards on them. */
+:is(.volt-groups-overview, .volt-group-invite-friends, .volt-group-info) .air-border-filled::before {
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    -webkit-mask-box-image: none;
+    mask-border: none;
+}
+
+:is(.volt-groups-overview, .volt-group-invite-friends, .volt-group-info) .air-border-filled::after {
+    display: none;
+}
+
+:is(.volt-groups-overview__navigation, .volt-groups-overview__list, .volt-group-invite-friends__list).air-border-filled::before {
+    background: var(--lg-card-sunken);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-groups-overview__navigation-line,
+.volt-groups-overview-row__line {
+    background: var(--lg-hairline);
+}
+
+.volt-group-info__footer {
+    background-image: linear-gradient(var(--lg-hairline-strong), var(--lg-hairline-strong));
+}
+
+.volt-groups-overview__nav:hover .volt-groups-overview__nav-selection::before,
+.volt-group-info__card:not(.is-disabled):hover::before {
+    background: var(--lg-select-hover);
+}
+
+.volt-groups-overview__nav.is-selected .volt-groups-overview__nav-selection::before {
+    background: var(--air-border-color);
+    box-shadow: none;
+}
+
+.volt-groups-overview__count.air-border-filled::before {
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-danger);
+    box-shadow: none;
+}
+
+.volt-groups-overview-row__badge::before {
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card-sunken);
+}
+
+.volt-groups-overview-row__role.air-border-filled::before {
+    border-radius: var(--lg-radius-full);
+    background: var(--air-border-color);
+}
+
+/* The list has its own slim scroll bar in the Standard look. */
+@layer volt-theme-force {
+    .has-classic-scrollbar .volt-groups-overview__rows::-webkit-scrollbar-track:vertical,
+    .has-classic-scrollbar .volt-groups-overview__rows::-webkit-scrollbar-thumb:vertical {
+        border-image: none !important;
+    }
+}
+
+/* Accept is the main action, and Reject all is a danger button. */
+.volt-groups-overview-row__accept:not(.is-disabled, :disabled)::before {
+    border-color: var(--lg-accent-edge);
+    background: var(--lg-accent);
+}
+
+.volt-groups-overview-row__accept:not(.is-disabled, :disabled):hover::before {
+    background: var(--lg-accent-hover);
+}
+
+.volt-groups-overview-row__accept:not(.is-disabled, :disabled):active::before {
+    background: var(--lg-accent-pressed);
+}
+
+.volt-groups-overview-row__accept .air-skin-button__caption {
+    filter: brightness(0);
+    opacity: 0.82;
+}
+
+.volt-groups-overview__reject-all:not(.is-disabled, :disabled)::before {
+    border-color: rgba(120, 0, 0, 0.2);
+    background: var(--lg-danger);
+}
+
+.volt-groups-overview__reject-all:not(.is-disabled, :disabled):hover::before {
+    background: var(--lg-danger-hover);
+}
+
+.volt-groups-overview__reject-all:not(.is-disabled, :disabled):active::before {
+    background: var(--lg-danger-pressed);
+}
+
+:is(.volt-groups-overview-row__accept, .volt-groups-overview__reject-all):is(.is-disabled, :disabled) .air-skin-button__caption {
+    filter: brightness(0) var(--lg-picture-flip);
+    opacity: 0.45;
+}
+
+.volt-group-search {
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-control-edge);
+}
+
+.volt-group-search:focus-within {
+    box-shadow: var(--lg-field-focus);
+}
+
+.volt-group-search > img {
+    width: 16px;
+    height: 16px;
+    content: var(--lg-magnifier);
+}
+
+@layer volt-theme-force {
+    .volt-group-search :is(.volt-group-native__field, input.volt-group-native__input) {
+        border: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+}
+
+.volt-group-invitation__header {
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    -webkit-mask-box-image: none;
+    mask-border: none;
+}
+
+.volt-group-invitation__badge {
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card-sunken);
+    -webkit-mask-box-image: none;
+    mask-border: none;
+}
+
+.volt-group-invitation__preferences {
+    border-top-color: var(--lg-hairline-strong);
 }
 
 /* The head stays inside the rounded tile. */
@@ -12963,6 +13124,114 @@ html[data-volt-touch='on'] {
 
 .volt-cinematic-speech__frame {
     image-rendering: auto;
+}
+
+/* Wired boxes on a touch screen: the buttons and the footer are parts of the window. */
+@layer volt-theme-force {
+    html[data-volt-touch='on'] .volt-wired__touch-footer {
+        border-color: var(--lg-hairline-strong) !important;
+        background: transparent !important;
+    }
+
+    html[data-volt-touch='on'] .volt-wired :is(.volt-wired__shell-button, .volt-wired__touch-pick-pill) {
+        border: 1px solid var(--lg-hairline-strong) !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) !important;
+        box-shadow: none !important;
+        color: var(--lg-text) !important;
+        text-shadow: none !important;
+    }
+
+    html[data-volt-touch='on'] .volt-wired .volt-wired__shell-button.volt-wired__trax-tile {
+        border-radius: var(--lg-radius-card) !important;
+    }
+
+    html[data-volt-touch='on'] .volt-wired :is(.volt-wired__shell-button, .volt-wired__touch-pick-pill):active {
+        background: var(--lg-card-sunken) !important;
+    }
+
+    html[data-volt-touch='on'] .volt-wired .volt-wired__shell-button-label {
+        color: var(--lg-text) !important;
+        text-shadow: none !important;
+    }
+
+    html[data-volt-touch='on'] .volt-wired :is(.volt-wired__input-box, .volt-wired__input-field, .volt-wired__textarea) {
+        border-color: var(--lg-control-edge) !important;
+        border-radius: var(--lg-radius-sm) !important;
+        background: var(--lg-card) !important;
+        color: var(--lg-text) !important;
+    }
+
+    html[data-volt-touch='on'] .volt-wired .volt-wired__value-picker-btn {
+        border-color: var(--lg-hairline-strong) !important;
+        background: transparent !important;
+    }
+
+    html[data-volt-touch='on'] .volt-wired--official .volt-wired__shell-close {
+        background: var(--lg-close-cross) center / 28px 28px no-repeat, radial-gradient(circle, var(--lg-close) 0 14px, transparent 14.5px) !important;
+    }
+
+    html[data-volt-touch='on'] .volt-wired :is(.volt-wired__mini-icon-btn, .volt-wired__furni-pick-btn, .volt-wired__give-var-target:not(.is-active), .volt-wired__selection-toggle:not(.is-active)) {
+        border-color: var(--lg-hairline-strong) !important;
+        border-radius: calc(6px * var(--lg-round)) !important;
+        box-shadow: none !important;
+    }
+
+    html[data-volt-touch='on'] .volt-wired :is(.volt-wired__give-var-target, .volt-wired__selection-toggle):not(.is-active) {
+        background: var(--lg-card) !important;
+    }
+
+    html[data-volt-touch='on'] .volt-wired .volt-wired__source-type-btn {
+        border-radius: calc(6px * var(--lg-round)) !important;
+    }
+
+    html[data-volt-touch='on'] .volt-wired .volt-wired__source-type-btn:not(.is-selected) {
+        border-color: var(--lg-hairline-strong) !important;
+        background: var(--lg-card) !important;
+    }
+
+    html[data-volt-touch='on'] .volt-wired-message-editor__popout {
+        border-color: var(--lg-hairline-strong) !important;
+        border-radius: calc(6px * var(--lg-round)) !important;
+        background: var(--lg-card) !important;
+    }
+
+    html[data-volt-touch='on'] .volt-wired-message-editor__popout:active {
+        background: var(--lg-card-sunken) !important;
+    }
+
+    html[data-volt-touch='on'] .volt-wired__touch-floating-bar {
+        border: 1px solid var(--lg-hairline-strong) !important;
+        border-radius: var(--lg-radius-card) !important;
+        background: var(--lg-window-fill) !important;
+        color: var(--lg-text) !important;
+    }
+
+    html[data-volt-touch='on'] .volt-wired__touch-floating-btn {
+        border: 1px solid var(--lg-control-edge) !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) !important;
+        color: var(--lg-text) !important;
+    }
+
+    html[data-volt-touch='on'] .volt-wired .volt-wired__slider-area::before {
+        border: 0 !important;
+        background: rgba(var(--lg-ink), 0.18) !important;
+    }
+
+    html[data-volt-touch='on'] .volt-wired .volt-wired__option input[type='radio'] {
+        width: 22px !important;
+        min-width: 22px !important;
+        height: 22px !important;
+        margin: 0 !important;
+        background: var(--lg-card) !important;
+    }
+
+    html[data-volt-touch='on'] .volt-wired .volt-wired__option input[type='radio']:checked {
+        background: radial-gradient(circle, #ffffff 0 4px, var(--lg-select) 4.5px) !important;
+    }
 }
 
 /* The tiles of the Trax pack picker are tall, so they are cards and not pills. */

@@ -43,6 +43,8 @@ export const VoltCardView: FC<VoltCardViewProps> = (props) => {
         onPositionChange,
         touchPresentation,
         windowName,
+        activation,
+        onDeactivate,
         ...rest
     } = props;
     const elementRef = useRef<HTMLDivElement>(null);
@@ -87,6 +89,8 @@ export const VoltCardView: FC<VoltCardViewProps> = (props) => {
                 touchPresentation={touchPresentation}
                 uniqueKey={uniqueKey}
                 windowPosition={windowPosition}
+                activation={activation}
+                onDeactivate={onDeactivate}
                 namesItsChild
             >
                 {hasNativeShadow && <NativeFrameShadow targetRef={elementRef} onReadyChange={setIsNativeShadowDrawn} />}

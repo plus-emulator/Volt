@@ -184,7 +184,11 @@ export const WiredShellHeaderView: FC<WiredShellHeaderViewProps> = ({ shellStyle
                                     {item.checked !== undefined && (
                                         <span aria-hidden="true" className={`volt-wired__shell-menu-check ${item.checked ? 'is-checked' : ''}`} />
                                     )}
-                                    <span>{item.label}</span>
+                                    {shellStyle === 'illumina' && drawsText ? (
+                                        <NativeText transparent background={0xd5d5d5} text={item.label} textStyle="il_regular" />
+                                    ) : (
+                                        <span>{item.label}</span>
+                                    )}
                                 </button>
                             ) : (
                                 <div key={`spacer-${index}`} className="volt-wired__shell-menu-spacer" role="separator" />

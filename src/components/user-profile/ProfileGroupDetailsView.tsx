@@ -33,7 +33,6 @@ export const ProfileGroupDetailsView: FC<ProfileGroupDetailsViewProps> = ({ grou
     const canJoin = status === GroupMembershipType.NOT_MEMBER && (group.type === GroupType.REGULAR || group.type === 4);
     const canRequest = status === GroupMembershipType.NOT_MEMBER && group.type === GroupType.EXCLUSIVE;
     const canLeave = group.isGuild && !group.isOwner && status === GroupMembershipType.MEMBER;
-    const canInvite = group.isGuild && (group.isOwner || group.isAdmin);
     const hasPending = group.pendingRequestsCount > 0;
     const canManage = group.isOwner && group.isGuild;
     const manageTop = hasPending ? 137 : 121;
@@ -80,7 +79,7 @@ export const ProfileGroupDetailsView: FC<ProfileGroupDetailsViewProps> = ({ grou
             >
                 {LocalizeText('group.buyfurni')}
             </button>
-            {canInvite && (
+            {group.canInvite && (
                 <button
                     type="button"
                     className="volt-profile-group-info__invite"
@@ -93,7 +92,7 @@ export const ProfileGroupDetailsView: FC<ProfileGroupDetailsViewProps> = ({ grou
                 <button
                     type="button"
                     className="volt-profile-group-info__forum"
-                    style={{ top: canInvite ? 157 : 139 }}
+                    style={{ top: group.canInvite ? 157 : 139 }}
                     onClick={() => CreateLinkEvent('groupforum/' + group.id)}
                 >
                     {LocalizeText('group.showforum')}

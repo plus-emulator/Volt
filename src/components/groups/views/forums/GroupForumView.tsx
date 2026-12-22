@@ -21,8 +21,8 @@ import {
     markForumsAsRead,
     MY_FORUMS,
     onForumMessagesSeen,
-    onForumThreadCreated,
     openForum,
+    openForumCompose,
     openForumsList,
     openThreadAtFirstUnread
 } from './groupForumController';
@@ -32,11 +32,10 @@ const LIST_ICONS = [listActive, listViewed, listMine];
 
 const WINDOW_WIDTH = 552;
 const WINDOW_HEIGHT = 565;
-// The v75 client opens the forum 100px below the top of the screen and puts its dialogs to the right of it.
+// The forum opens 100px below the top of the screen.
 const WINDOW_TOP = 100;
 
 const setWindowState = useGroupForumWindowStore.setState;
-const readForumData = () => useGroupForumWindowStore.getState().forumData;
 
 /** The group forum window. Its links, packets and the unread count poll run in `GroupForumJobs`. */
 export const GroupForumView: FC<{}> = () =>
@@ -50,104 +49,95 @@ export const GroupForumView: FC<{}> = () =>
     const forumsList = useGroupForumWindowStore((state) => state.forumsList);
     const threadsPage = useGroupForumWindowStore((state) => state.threadsPage);
     const threadsReload = useGroupForumWindowStore((state) => state.threadsReload);
+    const openedThreads = useGroupForumWindowStore((state) => state.openedThreads);
     const threadStart = useGroupForumWindowStore((state) => state.threadStart);
     const compose = useGroupForumWindowStore((state) => state.compose);
-    const isSettingsOpen = useGroupForumWindowStore((state) => state.isSettingsOpen);
+    const settings = useGroupForumWindowStore((state) => state.settings);
     const denied = useGroupForumWindowStore((state) => state.denied);
     const unreadForumsCount = useGroupForumUnreadStore((state) => state.unreadForumsCount);
 
     if (denied) return <NativeNotificationPopupView message={denied.message} title={denied.title} onClose={() => setWindowState({ denied: null })} />;
 
-    if (!isVisible) return null;
-
     const initialPosition = { x: Math.round((window.innerWidth - WINDOW_WIDTH) / 2), y: WINDOW_TOP };
-    const dialogPosition = (width: number) => ({ x: Math.min(initialPosition.x + WINDOW_WIDTH + 1, window.innerWidth - width + 1), y: WINDOW_TOP });
     const isList = mode === 'list' && !!forumsList;
     // Only forum data of the requested group is kept (see `onForumData`), so every write goes to that group.
     const effectiveGroupId = groupId;
 
     return (
         <>
-            <ForumFrame
-                className="volt-group-forum"
-                height={WINDOW_HEIGHT}
-                initialPosition={initialPosition}
-                isResizable={true}
-                minHeight={525}
-                minWidth={400}
-                title={LocalizeText('groupforum.view.window_title')}
-                uniqueKey="group-forum"
-                width={WINDOW_WIDTH}
-                onClose={closeForum}
-                onHelp={() => CreateLinkEvent('habbopages/forums')}
-            >
-                {isList ? (
-                    <ForumHeader
-                        description={LocalizeText(`groupforum.view.forums_description.${forumsList.listCode}`)}
-                        icon={LIST_ICONS[forumsList.listCode]}
-                        title={LocalizeText(`groupforum.view.forums_header.${forumsList.listCode}`)}
-                    />
-                ) : (
-                    <ForumHeader
-                        badge={forumData?.icon ?? ''}
-                        canChangeSettings={!!forumData?.canChangeSettings}
-                        description={forumData?.description ?? ''}
-                        title={forumData?.name ?? ''}
-                        onClick={() => effectiveGroupId > 0 && GetGroupInformation(effectiveGroupId)}
-                        onSettings={() => setWindowState({ isSettingsOpen: true })}
-                    />
-                )}
-                <ForumShortcuts unreadCount={unreadForumsCount} onOpenList={(listMode) => openForumsList(GROUP_FORUM_LIST_CODES[listMode] ?? MY_FORUMS)} />
-                {isList && (
-                    <GroupForumListView
-                        list={forumsList}
-                        onMarkAsRead={markForumsAsRead}
-                        onOpenForum={(id) => openForum(id, true)}
-                        onPage={(pageIndex) => openForumsList(forumsList.listCode, pageIndex * FORUM_PAGE_SIZE)}
-                    />
-                )}
-                {mode === 'threads' && forumData && (
-                    <GroupForumThreadListView
-                        forumData={forumData}
-                        getLastReadMessageIndex={getThreadLastReadMessageIndex}
-                        groupId={effectiveGroupId}
-                        pageIndex={threadsPage}
-                        reloadKey={threadsReload}
-                        onLeave={leaveForumThreads}
-                        onNewThread={() => setWindowState({ compose: { kind: 'thread' } })}
-                        onOpenThread={openThreadAtFirstUnread}
-                        onPageChange={(threadsPage) => setWindowState({ threadsPage })}
-                    />
-                )}
-                {mode === 'thread' && (
-                    <GroupForumThreadView
-                        forumData={forumData}
-                        groupId={effectiveGroupId}
-                        initialPageIndex={threadStart.pageIndex}
-                        initialThread={currentThread}
-                        scrollIndex={threadStart.scrollIndex}
-                        threadId={threadId}
-                        onBack={backToForumThreads}
-                        getLastReadMessageIndex={getThreadLastReadMessageIndex}
-                        onMessagesSeen={onForumMessagesSeen}
-                        onReply={(subject, quote) => setWindowState(({ compose: previous }) => ({ compose: { kind: 'reply', threadId, subject, quote, quoteSeq: previous && previous.kind === 'reply' && previous.threadId === threadId ? previous.quoteSeq + 1 : 0 } }))}
-                    />
-                )}
-            </ForumFrame>
-            {compose && forumData && (
-                <GroupForumComposeView
-                    compose={compose}
-                    forumData={forumData}
-                    groupId={effectiveGroupId}
-                    initialPosition={dialogPosition(455)}
-                    readForumData={readForumData}
-                    onClose={() => setWindowState({ compose: null })}
-                    onThreadCreated={onForumThreadCreated}
-                />
+            {isVisible && (
+                <ForumFrame
+                    className="volt-group-forum"
+                    height={WINDOW_HEIGHT}
+                    initialPosition={initialPosition}
+                    isResizable={true}
+                    minHeight={525}
+                    minWidth={400}
+                    title={LocalizeText('groupforum.view.window_title')}
+                    uniqueKey="group-forum"
+                    width={WINDOW_WIDTH}
+                    onClose={closeForum}
+                    onHelp={() => CreateLinkEvent('habbopages/forums')}
+                >
+                    {isList ? (
+                        <ForumHeader
+                            description={LocalizeText(`groupforum.view.forums_description.${forumsList.listCode}`)}
+                            icon={LIST_ICONS[forumsList.listCode]}
+                            title={LocalizeText(`groupforum.view.forums_header.${forumsList.listCode}`)}
+                        />
+                    ) : (
+                        <ForumHeader
+                            badge={forumData?.icon ?? ''}
+                            canChangeSettings={!!forumData?.canChangeSettings}
+                            description={forumData?.description ?? ''}
+                            title={forumData?.name ?? ''}
+                            onClick={() => effectiveGroupId > 0 && GetGroupInformation(effectiveGroupId)}
+                            onSettings={() => setWindowState({ settings: { forumData } })}
+                        />
+                    )}
+                    <ForumShortcuts unreadCount={unreadForumsCount} onOpenList={(listMode) => openForumsList(GROUP_FORUM_LIST_CODES[listMode] ?? MY_FORUMS)} />
+                    {isList && (
+                        <GroupForumListView
+                            list={forumsList}
+                            onMarkAsRead={markForumsAsRead}
+                            onOpenForum={(id) => openForum(id, true)}
+                            onPage={(pageIndex) => openForumsList(forumsList.listCode, pageIndex * FORUM_PAGE_SIZE)}
+                        />
+                    )}
+                    {mode === 'threads' && forumData && (
+                        <GroupForumThreadListView
+                            forumData={forumData}
+                            getLastReadMessageIndex={getThreadLastReadMessageIndex}
+                            groupId={effectiveGroupId}
+                            openedThreads={openedThreads}
+                            pageIndex={threadsPage}
+                            reloadKey={threadsReload}
+                            onLeave={leaveForumThreads}
+                            onNewThread={() => openForumCompose({})}
+                            onOpenThread={openThreadAtFirstUnread}
+                            onPageChange={(threadsPage) => setWindowState({ threadsPage })}
+                        />
+                    )}
+                    {mode === 'thread' && (
+                        <GroupForumThreadView
+                            key={threadStart.openCount}
+                            forumData={forumData}
+                            groupId={effectiveGroupId}
+                            initialPageIndex={threadStart.pageIndex}
+                            initialThread={currentThread}
+                            openedMessages={threadStart.messages}
+                            scrollIndex={threadStart.scrollIndex}
+                            threadId={threadId}
+                            onBack={backToForumThreads}
+                            getLastReadMessageIndex={getThreadLastReadMessageIndex}
+                            onMessagesSeen={onForumMessagesSeen}
+                            onReply={(subject, quote) => openForumCompose({ thread: { threadId, subject }, quote })}
+                        />
+                    )}
+                </ForumFrame>
             )}
-            {isSettingsOpen && forumData && (
-                <GroupForumSettingsView forumData={forumData} groupId={effectiveGroupId} initialPosition={dialogPosition(350)} readForumData={readForumData} onClose={() => setWindowState({ isSettingsOpen: false })} />
-            )}
+            {compose && <GroupForumComposeView compose={compose} onClose={() => setWindowState({ compose: null })} />}
+            {settings && <GroupForumSettingsView settings={settings} onClose={() => setWindowState({ settings: null })} />}
         </>
     );
 };

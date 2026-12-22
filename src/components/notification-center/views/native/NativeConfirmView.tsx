@@ -3,6 +3,7 @@ import { IsTouchLayout, useVoltLayout } from '../../../../api/touch';
 import { useThemeLookActive } from '../../../../plugins/useThemeLookActive';
 import { DraggableWindow, useTintedFrame } from '../../../../common';
 import { NativeText } from '../../../../common/native-text/NativeText';
+import { SubpixelText } from '../../../../common/native-text/SubpixelText';
 import { WiredMenuLabel } from '../../../../common/native-text/WiredMenuLabel';
 import { getThemeImage } from '../../../../plugins/themeImages';
 
@@ -56,10 +57,14 @@ export const NativeConfirmView: FC<NativeConfirmViewProps> = ({ title, message, 
                         {children}
                     </div>
                     <button className="volt-native-link volt-native-confirm-cancel" type="button" onClick={onCancel}>
-                        {fluid ? cancelText : <NativeText nativeResolution transparent background={0xe9e9e1} overrides={{ underline: true }} text={cancelText} textStyle="u_regular" />}
+                        {fluid ? cancelText : <SubpixelText underline align="center" background={0xe9e9e1} text={cancelText} textStyle="u_regular" width={100} />}
                     </button>
                     <button className={fluid ? (danger ? 'habbo-btn-danger' : 'habbo-btn-primary') : 'volt-native-button is-thick volt-native-confirm-ok'} type="button" onClick={onConfirm}>
-                        {confirmText}
+                        {fluid ? (
+                            confirmText
+                        ) : (
+                            <NativeText background={0xffffff} style={{ mixBlendMode: 'multiply' }} text={confirmText} textStyle="button_shiny_bold" />
+                        )}
                     </button>
                 </div>
             </section>

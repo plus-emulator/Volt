@@ -14,6 +14,8 @@ import { GroupBox, GroupText } from './GroupNativeLayout';
 interface GroupBadgeCreatorViewProps {
     badgeParts: GroupBadgePart[];
     setBadgeParts: Dispatch<SetStateAction<GroupBadgePart[]>>;
+    /** The badge with the part under the mouse, null without one. */
+    setPreviewParts: Dispatch<SetStateAction<GroupBadgePart[]>>;
 }
 
 // badge_editor: part_edit sits at x=128; its rows start at y=29, 49px high with 2px spacing.
@@ -30,8 +32,10 @@ export const GroupColorChip: FC<{ color: string; selected: boolean; onSelect: ()
 );
 
 export const GroupBadgeCreatorView: FC<GroupBadgeCreatorViewProps> = (props) => {
-    const { badgeParts = [], setBadgeParts = null } = props;
+    const { badgeParts = [], setBadgeParts = null, setPreviewParts = null } = props;
     const [selectedIndex, setSelectedIndex] = useState<number>(-1);
+    // The last part the mouse was over stays marked, and in the badge, until the picker closes.
+    const [hoveredKey, setHoveredKey] = useState<number>(null);
     const { groupCustomize = null } = useGroup();
 
     // AIR selects the first colour for a layer whose colour is not in the palette, such as an empty layer.
@@ -41,16 +45,28 @@ export const GroupBadgeCreatorView: FC<GroupBadgeCreatorViewProps> = (props) => 
         return !colors.length || colors.some((color) => color.id === part.color) ? part.color : colors[0].id;
     };
 
-    const setPartProperty = (partIndex: number, property: string, value: number) => {
+    const withPartProperty = (partIndex: number, property: string, value: number) => {
         const newBadgeParts = [...badgeParts];
 
         const part = newBadgeParts[partIndex];
         newBadgeParts[partIndex] = new GroupBadgePart(part.type, part.key, getColorId(part), part.position);
         newBadgeParts[partIndex][property] = value;
 
-        setBadgeParts(newBadgeParts);
+        return newBadgeParts;
+    };
 
-        if (property === 'key') setSelectedIndex(-1);
+    const setPartProperty = (partIndex: number, property: string, value: number) => setBadgeParts(withPartProperty(partIndex, property, value));
+
+    const hoverPart = (key: number) => {
+        setHoveredKey(key);
+        setPreviewParts(withPartProperty(selectedIndex, 'key', key));
+    };
+
+    const selectPart = (key: number) => {
+        setPartProperty(selectedIndex, 'key', key);
+        setPreviewParts(null);
+        setHoveredKey(null);
+        setSelectedIndex(-1);
     };
 
     const selectPosition = (partIndex: number, event: PointerEvent<HTMLDivElement>) => {
@@ -121,15 +137,15 @@ export const GroupBadgeCreatorView: FC<GroupBadgeCreatorViewProps> = (props) => 
                         <ClassicScrollAreaView className="volt-group-native__part-scroll" contentClassName="volt-group-native__part-scroll-content" minThumbSize={26} scrollStep={43}>
                             <div className="volt-group-native__part-grid">
                                 {isSymbol && (
-                                    <button className="volt-group-native__part-item" type="button" onClick={() => setPartProperty(selectedIndex, 'key', 0)}>
-                                        <GroupBox height={41} kind="tan" width={41} x={0} y={0} />
+                                    <button className="volt-group-native__part-item" type="button" onClick={() => selectPart(0)} onMouseEnter={() => hoverPart(0)}>
+                                        <GroupBox height={41} kind={hoveredKey === 0 ? 'hovered' : 'tan'} width={41} x={0} y={0} />
                                         <img alt="" src={badgePartEmpty} style={{ left: 2, top: 2 }} />
                                         {selected.key === 0 && <img alt="" className="volt-group-native__part-selected" src={badgePartPicker} />}
                                     </button>
                                 )}
                                 {items.map((item) => (
-                                    <button key={item.id} className="volt-group-native__part-item" type="button" onClick={() => setPartProperty(selectedIndex, 'key', item.id)}>
-                                        <GroupBox height={41} kind="tan" width={41} x={0} y={0} />
+                                    <button key={item.id} className="volt-group-native__part-item" type="button" onClick={() => selectPart(item.id)} onMouseEnter={() => hoverPart(item.id)}>
+                                        <GroupBox height={41} kind={hoveredKey === item.id ? 'hovered' : 'tan'} width={41} x={0} y={0} />
                                         <div className="volt-group-native__part-clip">
                                             <div className="volt-group-native__badge">
                                                 <LayoutBadgeImageView badgeCode={GroupBadgePart.getCode(selected.type, item.code, getColorId(selected), selected.position)} isGroup={true} />

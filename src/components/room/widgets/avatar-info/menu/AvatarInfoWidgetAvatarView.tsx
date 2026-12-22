@@ -27,7 +27,8 @@ import {
 } from '../../../../../api';
 import { Permission } from '../../../../../api/permissions';
 import { Flex } from '../../../../../common';
-import { useFriends, useHasPermission, useHelp, useIsUserIgnored, useMessageEvent, useRoom, useSessionInfo, useWiredTools } from '../../../../../hooks';
+import { useFriends, useHasPermission, useHelp, useIsUserBlocked, useIsUserIgnored, useMessageEvent, useRoom, useSessionInfo, useWiredTools } from '../../../../../hooks';
+import { useGroupRoomInformationStore } from '../../../../groups/views/groupRoomInformationStore';
 import { ContextMenuHeaderView } from '../../context-menu/ContextMenuHeaderView';
 import { ContextMenuListItemView } from '../../context-menu/ContextMenuListItemView';
 import { ContextMenuView } from '../../context-menu/ContextMenuView';
@@ -98,15 +99,17 @@ export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (
         return avatarInfo.amIOwner && controllerLevel === RoomControllerLevel.GUEST;
     }, [avatarInfo, controllerLevel]);
 
-    // AvatarInfoWidgetHandler.canInviteToGroup: room group roles 1 and 2 may invite users outside the group.
+    // AvatarInfoWidgetHandler.canInviteToGroup: the owner (role 1) and, when the group lets them, the admins (role 2) may invite users outside the group.
+    const isBlocked = useIsUserBlocked(avatarInfo.webID);
+    const roomGroup = useGroupRoomInformationStore((state) => state.groupInformation);
     const ownUserData = roomSession?.isGuildRoom ? roomSession.userDataManager.getUserDataByIndex(roomSession.ownRoomIndex) : null;
     const targetUserData = ownUserData ? roomSession.userDataManager.getUserData(avatarInfo.webID) : null;
     const canInviteToGroup =
-        !isIgnored &&
+        !isBlocked &&
         !!targetUserData &&
         ownUserData.webID !== targetUserData.webID &&
         targetUserData.roomGroupRole === 0 &&
-        (ownUserData.roomGroupRole === 1 || ownUserData.roomGroupRole === 2);
+        (ownUserData.roomGroupRole === 1 || (ownUserData.roomGroupRole === 2 && !!roomGroup && !roomGroup.ownerOnlyInvitations));
 
     const moderateMenuHasContent =
         canInviteToGroup || avatarInfo.canBeKicked || avatarInfo.canBeBanned || avatarInfo.canBeMuted || isShowGiveRights || isShowRemoveRights;

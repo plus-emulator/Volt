@@ -1,0 +1,395 @@
+/* The group windows on a phone: the fixed AIR places become rows as wide as the window. */
+html[data-volt-device='phone'] {
+    :is(.volt-groups-overview, .volt-group-info, .volt-group-invite-friends, .volt-group-invitation, .volt-group-invitation-settings) > .volt-group-native__text.is-title {
+        top: 15px !important;
+        right: 0;
+        left: 0 !important;
+        text-align: center;
+    }
+
+    /* ---------- Groups ---------- */
+
+    .volt-groups-overview.volt-card-shell.volt-card-frame-3 {
+        display: grid;
+        grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px;
+    }
+
+    .volt-groups-overview > :is(.volt-groups-overview__header, .volt-groups-overview__navigation, .volt-groups-overview__search, .volt-groups-overview__sort,
+        .volt-groups-overview__reject-all, .volt-groups-overview__list, .volt-groups-overview__page, .volt-groups-overview__page-text) {
+        position: relative !important;
+        inset: auto;
+        max-width: none;
+    }
+
+    .volt-groups-overview__header {
+        grid-row: 1;
+        grid-column: 1 / -1;
+        width: auto;
+        height: 73px;
+        margin: -4px 1px 0;
+    }
+
+    .volt-groups-overview__header-inner {
+        width: auto;
+        height: 69px;
+        right: 2px;
+    }
+
+    .volt-groups-overview__header-inner > span {
+        right: 0;
+        left: 0 !important;
+        margin: -6px auto 0;
+    }
+
+    .volt-groups-overview__settings {
+        right: 0;
+        left: auto;
+        width: 44px;
+        height: 44px;
+    }
+
+    .volt-groups-overview__settings img {
+        top: 8px;
+        right: 10px;
+        left: auto;
+    }
+
+    .volt-groups-overview__navigation {
+        display: grid;
+        grid-row: 2;
+        grid-column: 1 / -1;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        width: auto;
+        height: auto;
+        margin: 0 8px;
+        padding: 6px;
+    }
+
+    .volt-groups-overview__navigation > :is(.volt-group-native__text, .volt-groups-overview__navigation-line) {
+        display: none;
+    }
+
+    .volt-groups-overview__nav {
+        position: relative !important;
+        inset: auto !important;
+        width: auto;
+        height: 40px;
+    }
+
+    .volt-groups-overview__count {
+        right: 8px;
+        left: auto;
+    }
+
+    .volt-groups-overview__search {
+        grid-row: 3;
+        grid-column: 1;
+        width: auto !important;
+        height: 40px;
+        margin-left: 8px;
+    }
+
+    .volt-groups-overview__search > * {
+        margin-top: 5px;
+    }
+
+    .volt-groups-overview__search:last-of-type:not(:has(~ :is(.volt-groups-overview__sort, .volt-groups-overview__reject-all))) {
+        grid-column: 1 / -1;
+        margin-right: 8px;
+    }
+
+    .volt-groups-overview .habbo-dropmenu.volt-groups-overview__sort,
+    .volt-groups-overview__reject-all {
+        grid-row: 3;
+        grid-column: 2;
+        align-self: center;
+        margin-right: 8px;
+        inset: auto;
+    }
+
+    .volt-groups-overview .habbo-dropmenu.volt-groups-overview__sort {
+        width: 170px;
+    }
+
+    .volt-groups-overview__list {
+        grid-row: 4;
+        grid-column: 1 / -1;
+        width: auto;
+        height: auto;
+        margin: 0 8px;
+    }
+
+    .volt-groups-overview .volt-groups-overview__rows {
+        right: 7px;
+        bottom: 7px;
+        width: auto;
+        height: auto;
+    }
+
+    .volt-groups-overview__status {
+        position: relative !important;
+        inset: auto;
+        grid-row: 4;
+        grid-column: 1 / -1;
+        place-self: center;
+    }
+
+    .volt-groups-overview__page,
+    .volt-groups-overview__page-text {
+        grid-row: 5;
+        grid-column: 1 / -1;
+        margin: 0 8px 10px;
+    }
+
+    .volt-groups-overview__page {
+        z-index: 2;
+    }
+
+    .volt-groups-overview__page.is-next {
+        justify-self: end;
+    }
+
+    .volt-groups-overview__page-text {
+        align-self: center;
+        justify-self: center;
+    }
+
+    .volt-groups-overview-row {
+        width: 100%;
+    }
+
+    .volt-groups-overview-row__heading {
+        width: calc(100% - 61px);
+        overflow: hidden;
+    }
+
+    /* The role stands under the name, so a long name has the whole row. */
+    .volt-groups-overview-row__role {
+        top: 27px;
+    }
+
+    .volt-groups-overview-row__metadata.is-invitation {
+        width: calc(100% - 270px);
+    }
+
+    .volt-groups-overview-row__bottom:has(.volt-groups-overview-row__metadata:not(.is-invitation)) {
+        height: 64px;
+    }
+
+    .volt-groups-overview-row__metadata:not(.is-invitation) {
+        top: 38px;
+        left: 10px;
+    }
+
+    /* ---------- Group information ---------- */
+
+    .volt-group-info__header {
+        width: 100%;
+    }
+
+    .volt-group-info__manage {
+        right: 0;
+        left: auto;
+        box-sizing: border-box;
+        width: 44px;
+        height: 44px;
+        padding-left: 12px;
+    }
+
+    .volt-group-info__heading {
+        right: 0;
+        width: auto;
+    }
+
+    .volt-group-info__body {
+        flex: 0 1 auto;
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 0;
+        padding-bottom: 16px;
+        overflow-y: auto;
+    }
+
+    .volt-group-info__actions > .air-skin-button,
+    .air-border-filled.volt-group-info__card {
+        width: calc(50% - 6px) !important;
+        min-width: 0 !important;
+        max-width: none !important;
+    }
+
+    .volt-group-info__actions > .air-skin-button:not(.volt-group-info__homeroom),
+    .volt-group-info__card + .volt-group-info__card {
+        left: calc(50% + 6px);
+    }
+
+    .volt-group-info__card > :last-child {
+        right: 12px;
+        left: auto !important;
+    }
+
+    .volt-group-info__footer-actions {
+        right: 0;
+    }
+
+    /* ---------- Invite friends ---------- */
+
+    .volt-group-invite-friends > :not(.volt-card-header-shell, .is-title) {
+        margin-top: 13px;
+    }
+
+    .volt-group-invite-friends > .volt-group-search {
+        right: 15px;
+        width: auto !important;
+    }
+
+    .volt-group-invite-friends__list {
+        right: 15px;
+        bottom: 54px;
+        width: auto;
+        height: auto;
+    }
+
+    .volt-group-invite-friends__rows {
+        right: 5px;
+        bottom: 5px;
+        width: auto;
+        height: auto;
+    }
+
+    .volt-group-invite-friends > .volt-group-invite-friends__pager {
+        top: auto !important;
+        bottom: 14px;
+    }
+
+    .volt-group-invite-friends > .volt-group-invite-friends__pager:last-of-type {
+        right: 15px;
+        left: auto !important;
+    }
+
+    .volt-group-invite-friends > .volt-group-invite-friends__page-text {
+        top: auto;
+        bottom: 18px;
+        left: calc(50% - 79px);
+    }
+
+    /* ---------- Invitation and its settings ---------- */
+
+    .volt-group-invitation.volt-card-shell.volt-card-frame-3 {
+        width: calc(100vw - 16px) !important;
+        min-width: 0 !important;
+        max-width: 450px !important;
+        padding-top: 60px !important;
+    }
+
+    /* On half a pixel the frame picture shows a seam. */
+    .draggable-window[data-window-key='group-invitation'][data-volt-window-mode='dialog'] {
+        translate: round(-50%, 1px) round(-50%, 1px);
+    }
+
+    .volt-group-invitation__contents,
+    .volt-group-invitation__heading {
+        width: 100%;
+    }
+
+    .volt-group-invitation__preferences {
+        height: 66px;
+    }
+
+    .volt-group-invitation .habbo-dropmenu.volt-group-invitation__scope {
+        top: 38px;
+        left: 21px;
+    }
+
+    .volt-group-invitation-settings .habbo-dropmenu {
+        width: calc(100% - 34px) !important;
+    }
+
+    .volt-group-search .volt-group-native__field {
+        width: calc(100% - 40px) !important;
+    }
+}
+
+/* The fixed 392px pages of the group manager and the wizard scroll, and they shrink on a narrow phone. */
+html[data-volt-device='phone'] .volt-group-native__client {
+    height: calc(100% - 33px);
+    overflow: hidden auto;
+}
+
+html[data-volt-layout='phone-landscape'] .volt-group-native {
+    .volt-group-native__client {
+        left: calc(50% - 196px);
+        width: 412px;
+    }
+
+    > .is-title {
+        right: 0;
+        left: 0 !important;
+        text-align: center;
+    }
+}
+
+@media (max-width: 391px) {
+    html[data-volt-device='phone'] .volt-group-native__client canvas {
+        image-rendering: auto !important;
+    }
+
+    html[data-volt-device='phone'] .volt-group-native__client {
+        zoom: 0.95;
+    }
+}
+
+@media (max-width: 374px) {
+    html[data-volt-device='phone'] .volt-group-native__client {
+        zoom: 0.91;
+    }
+}
+
+/* In landscape the lists stand beside the shown list. */
+html[data-volt-layout='phone-landscape'] {
+    .volt-groups-overview.volt-card-shell.volt-card-frame-3 {
+        grid-template-rows: auto auto minmax(0, 1fr) auto;
+        grid-template-columns: 190px minmax(0, 1fr) auto;
+    }
+
+    .volt-groups-overview__navigation {
+        grid-row: 2 / -1;
+        grid-column: 1;
+        grid-template-columns: 1fr;
+        align-content: start;
+        margin: 0 0 10px 8px;
+        overflow-y: auto;
+    }
+
+    .volt-groups-overview__search {
+        grid-row: 2;
+        grid-column: 2;
+        margin-left: 0;
+    }
+
+    .volt-groups-overview__search:last-of-type:not(:has(~ :is(.volt-groups-overview__sort, .volt-groups-overview__reject-all))) {
+        grid-column: 2 / -1;
+    }
+
+    .volt-groups-overview .habbo-dropmenu.volt-groups-overview__sort,
+    .volt-groups-overview__reject-all {
+        grid-row: 2;
+        grid-column: 3;
+    }
+
+    .volt-groups-overview__list,
+    .volt-groups-overview__status {
+        grid-row: 3;
+        grid-column: 2 / -1;
+        margin-left: 0;
+    }
+
+    .volt-groups-overview__page,
+    .volt-groups-overview__page-text {
+        grid-row: 4;
+        grid-column: 2 / -1;
+        margin-left: 0;
+    }
+}

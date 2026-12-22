@@ -153,6 +153,16 @@
     border-image: url('../../assets/images/groups/native/border-slot-e9e9e1.png') 3 fill / 3px stretch;
 }
 
+.volt-group-native__box.is-muted::before {
+    border-width: 3px;
+    border-image: url('../../assets/images/groups/native/border-slot-d6d7ce.png') 3 fill / 3px stretch;
+}
+
+.volt-group-native__box.is-hovered::before {
+    border-width: 3px;
+    border-image: url('../../assets/images/groups/native/border-slot-d8d6c9.png') 3 fill / 3px stretch;
+}
+
 .volt-group-native__box.is-dark::before {
     border-width: 3px;
     border-image: url('../../assets/images/groups/native/border-slot-bebba5.png') 3 fill / 3px stretch;
@@ -463,17 +473,16 @@ textarea.volt-group-native__input::-webkit-scrollbar {
     width: 278px !important;
     min-width: 278px !important;
     max-width: 278px !important;
-    height: 141px !important;
+    height: auto !important;
     min-height: 141px !important;
-    max-height: 141px !important;
-    padding: 0 !important;
+    padding: 39px 0 11px 33px !important;
     line-height: 1;
     image-rendering: pixelated;
 }
 
 .volt-group-alert .volt-group-alert__ok {
-    left: 114px;
-    top: 106px;
+    position: relative;
+    margin: 10px 0 0 81px;
     width: 50px;
     height: 24px;
     display: flex;
@@ -482,7 +491,9 @@ textarea.volt-group-native__input::-webkit-scrollbar {
 }
 
 .volt-group-alert .volt-group-alert__ok > .volt-group-native__text {
-    position: static;
+    position: relative;
+    left: 1px;
+    top: 1px;
 }
 
 .volt-group-native .habbo-dropmenu .habbo-dropmenu-caption {
@@ -623,7 +634,7 @@ textarea.volt-group-native__input::-webkit-scrollbar {
     right: 3px !important;
 }
 
-.volt-group-native .habbo-dropmenu:focus-visible {
+:is(.volt-group-native, .volt-groups-overview, .volt-group-invitation, .volt-group-invitation-settings) .habbo-dropmenu:focus-visible {
     outline: 0;
 }
 
@@ -642,6 +653,7 @@ textarea.volt-group-native__input::-webkit-scrollbar {
     top: 89px;
     width: 391px;
     height: 21px;
+    background: linear-gradient(#48463d, #48463d) 0 100% / 100% 1px no-repeat;
     overflow: hidden;
 }
 
@@ -649,9 +661,9 @@ textarea.volt-group-native__input::-webkit-scrollbar {
     position: absolute;
     top: 0;
     box-sizing: border-box;
-    height: 21px;
+    height: 22px;
     margin: 0;
-    padding: 0 0 4px;
+    padding: 0 0 1px;
     border: 0;
     background: none;
     display: flex;
@@ -665,8 +677,8 @@ textarea.volt-group-native__input::-webkit-scrollbar {
     position: absolute;
     inset: 0;
     border: solid transparent;
-    border-width: 5px 5px 16px;
-    border-image: url('../../assets/images/groups/native/tab-default.png') 5 5 16 5 fill / 5px 5px 16px 5px stretch;
+    border-width: 5px 5px 2px;
+    border-image: url('../../assets/images/groups/native/tab-default.png') 5 5 2 5 fill / 5px 5px 2px 5px stretch;
     image-rendering: pixelated;
     pointer-events: none;
 }
@@ -712,6 +724,21 @@ textarea.volt-group-native__input::-webkit-scrollbar {
 
 .volt-group-native__check.is-checkbox.is-checked {
     background-image: url('../../assets/images/groups/native/checkbox-checked.png');
+}
+
+.volt-group-native__invitations {
+    position: absolute;
+    left: 16px;
+    top: 234px;
+    width: 170px;
+    height: 89px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.volt-group-native__invitations:disabled {
+    opacity: 0.5;
 }
 
 .volt-group-native__type-icon {
@@ -798,12 +825,11 @@ textarea.volt-group-native__input::-webkit-scrollbar {
     align-items: flex-start;
     gap: 6px;
     height: 27px;
-    margin-top: 5px;
+    margin-top: 4px;
 }
 
 .volt-group-info__created-row {
     display: flex;
-    gap: 1px;
 }
 
 .volt-group-info__owner,
@@ -826,6 +852,11 @@ textarea.volt-group-native__input::-webkit-scrollbar {
 .volt-group-info__actions {
     position: relative;
     height: 32px;
+}
+
+/* The description's text window is 1px lower than its text. */
+* + .volt-group-info__actions {
+    margin-top: -1px;
 }
 
 .volt-group-info__actions > .air-skin-button {
@@ -906,7 +937,7 @@ textarea.volt-group-native__input::-webkit-scrollbar {
 .volt-group-info__footer-actions {
     position: absolute;
     top: 14px;
-    right: 0;
+    right: -1px;
     display: flex;
     gap: 12px;
 }
@@ -1074,9 +1105,10 @@ textarea.volt-group-native__input::-webkit-scrollbar {
 
 .volt-group-members__page-input {
     box-sizing: border-box;
-    width: 21px;
-    height: 17px;
-    padding: 0 1px;
+    width: 22px;
+    height: 18px;
+    margin: 0 -1px;
+    padding: 0 0 2px 2px;
     border: 1px solid #000;
     background: #fff;
     font: 11px Ubuntu, sans-serif;

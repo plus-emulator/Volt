@@ -566,6 +566,10 @@ html:where([data-volt-color-scheme='dark'])[data-volt-device='phone'] .volt-navi
     background: var(--lg-card);
 }
 
+:where(html[data-volt-color-scheme='dark']) .volt-groups-overview-row__role.air-border-filled::before {
+    background: color-mix(in srgb, var(--air-border-color) 18%, var(--lg-card));
+}
+
 :where(html[data-volt-color-scheme='dark']) .volt-group-native__field {
     background: var(--lg-card);
 }
@@ -573,12 +577,12 @@ html:where([data-volt-color-scheme='dark'])[data-volt-device='phone'] .volt-navi
 /* Group windows draw much text as dark ink on white, laid over with multiply. Here it is light ink on black, laid
    over with screen. */
 @layer volt-theme-force {
-    :where(html[data-volt-color-scheme='dark']) :is(.volt-group-native, .volt-forum, .volt-group-alert) [style*='mix-blend-mode: multiply'] {
+    :where(html[data-volt-color-scheme='dark']) :is(.volt-group-native, .volt-groups-overview, .volt-forum, .volt-group-alert) [style*='mix-blend-mode: multiply'] {
         mix-blend-mode: screen !important;
     }
 }
 
-:where(html[data-volt-color-scheme='dark']) :is(.volt-group-native, .volt-forum, .volt-group-alert) [style*='mix-blend-mode: multiply'] canvas {
+:where(html[data-volt-color-scheme='dark']) :is(.volt-group-native, .volt-groups-overview, .volt-forum, .volt-group-alert) [style*='mix-blend-mode: multiply'] canvas {
     filter: invert(1) hue-rotate(180deg);
 }
 
@@ -1859,49 +1863,6 @@ html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-inventor
         .volt-wired-touch-dropdown__arrow {
             border-top-color: var(--lg-text-soft) !important;
         }
-    }
-}
-
-/* Wired boxes on a touch screen: the buttons and the footer are parts of the dark window. */
-@layer volt-theme-force {
-    html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-wired__touch-footer {
-        border-color: var(--lg-hairline-strong) !important;
-        background: transparent !important;
-    }
-
-    html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-wired :is(.volt-wired__shell-button, .volt-wired__touch-pick-pill) {
-        border: 1px solid var(--lg-hairline-strong) !important;
-        border-image: none !important;
-        border-radius: var(--lg-radius-full) !important;
-        background: var(--lg-card) !important;
-        box-shadow: none !important;
-        color: var(--lg-text) !important;
-        text-shadow: none !important;
-    }
-
-    html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-wired .volt-wired__shell-button.volt-wired__trax-tile {
-        border-radius: var(--lg-radius-card) !important;
-    }
-
-    html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-wired :is(.volt-wired__shell-button, .volt-wired__touch-pick-pill):active {
-        background: var(--lg-card-sunken) !important;
-    }
-
-    html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-wired .volt-wired__shell-button-label {
-        color: var(--lg-text) !important;
-        text-shadow: none !important;
-    }
-
-    html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-wired :is(.volt-wired__input-box, .volt-wired__input-field, .volt-wired__textarea) {
-        border-color: var(--lg-control-edge) !important;
-        border-radius: var(--lg-radius-sm) !important;
-        background: var(--lg-card) !important;
-        color: var(--lg-text) !important;
-    }
-
-    html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-wired .volt-wired__value-picker-btn {
-        border-color: var(--lg-hairline-strong) !important;
-        background: transparent !important;
     }
 }
 
