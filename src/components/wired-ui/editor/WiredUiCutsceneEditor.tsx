@@ -4,6 +4,8 @@ import inputRemoveDisabledIcon from '../../../assets/images/wired-ui/input-remov
 import inputRemoveIcon from '../../../assets/images/wired-ui/input-remove.png';
 import { NativeCenteredField } from '../../../common/native-text/NativeCenteredField';
 import { NativeText } from '../../../common/native-text/NativeText';
+import { useThemeLookActive } from '../../../plugins/useThemeLookActive';
+import { WiredMiniIconButton } from '../../wired/views/WiredFurniPickButton';
 import { WiredUiSectionTitle, WiredUiSoftText, WiredUiTextInput } from './WiredUiEditorText';
 
 const MAX_OPTIONS = 20;
@@ -30,6 +32,7 @@ export const WiredUiCutsceneEditor: FC<CutsceneEditorProps> = ({ window, width, 
     const [rowKeys, setRowKeys] = useState(() => window.options.map((_, index) => index));
     const [nextKey, setNextKey] = useState(window.options.length);
     const options = window.options;
+    const hasThemeLook = useThemeLookActive();
 
     const setOption = (index: number, change: Partial<{ id: string; text: string }>) =>
         onChange({ ...window, options: options.map((option, optionIndex) => (optionIndex === index ? { ...option, ...change } : option)) });
@@ -101,16 +104,25 @@ export const WiredUiCutsceneEditor: FC<CutsceneEditorProps> = ({ window, width, 
                         value={option.id}
                         onChange={(event) => setOption(index, { id: normalizeIdentifier(event.target.value) })}
                     />
-                    <button
-                        aria-label={LocalizeText('wired.ui.cutscene.remove_option')}
-                        className="volt-wui-remove-option"
-                        disabled={options.length <= 1}
-                        title={LocalizeText('wired.ui.cutscene.remove_option')}
-                        type="button"
-                        onClick={() => removeOption(index)}
-                    >
-                        <img alt="" draggable={false} src={options.length <= 1 ? inputRemoveDisabledIcon : inputRemoveIcon} />
-                    </button>
+                    {hasThemeLook ? (
+                        <WiredMiniIconButton
+                            disabled={options.length <= 1}
+                            icon={inputRemoveIcon}
+                            label={LocalizeText('wired.ui.cutscene.remove_option')}
+                            onClick={() => removeOption(index)}
+                        />
+                    ) : (
+                        <button
+                            aria-label={LocalizeText('wired.ui.cutscene.remove_option')}
+                            className="volt-wui-remove-option"
+                            disabled={options.length <= 1}
+                            title={LocalizeText('wired.ui.cutscene.remove_option')}
+                            type="button"
+                            onClick={() => removeOption(index)}
+                        >
+                            <img alt="" draggable={false} src={options.length <= 1 ? inputRemoveDisabledIcon : inputRemoveIcon} />
+                        </button>
+                    )}
                 </div>
             ))}
             {options.length < MAX_OPTIONS && (

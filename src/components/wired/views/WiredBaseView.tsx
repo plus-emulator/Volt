@@ -18,9 +18,10 @@ import { isUsingAdvancedSettings } from '../../../api/wired/WiredAdvancedSetting
 import volterAtlas from '../../../assets/images/wired/volter_shell_atlas.png';
 import { VoltCardContentView, VoltCardView, Text } from '../../../common';
 import { NativeText } from '../../../common/native-text/NativeText';
+import { usePictureText } from '../../../common/native-text/usePictureText';
 import { useWired, useWiredTools } from '../../../hooks';
-import { WiredBannerCanvas } from './WiredBannerCanvas';
 import { useThemeLookActive } from '../../../plugins/useThemeLookActive';
+import { WiredBannerCanvas } from './WiredBannerCanvas';
 import { useWiredTouchCollapse, WiredNativeContext } from './WiredNativeContext';
 import { WiredFurniSelectorSection, WiredFurniSelectorView } from './WiredFurniSelectorView';
 import { WiredSection, WiredSplitter } from './WiredSection';
@@ -97,9 +98,9 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
     const [pasteInto, setPasteInto] = useState(false);
     const layout = useVoltLayout();
     const isTouch = IsTouchLayout(layout);
-    const { areaSelectionActive, cancelAreaSelection, roomPickCollapsed, setRoomPickCollapsed } = useWiredTouchCollapse();
     const drawsText = usePictureText();
     const hasThemeLook = useThemeLookActive();
+    const { areaSelectionActive, cancelAreaSelection, roomPickCollapsed, setRoomPickCollapsed } = useWiredTouchCollapse();
     const {
         trigger = null,
         setTrigger = null,
@@ -412,12 +413,12 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
                     )}
                     <div className="volt-wired__summary-copy" style={headerControls ? { flex: 1 } : undefined}>
                         {shellStyle === 'illumina' ? (
-                            isTouch ? <>
+                            drawsText ? <>
+                                <NativeText transparent clipToWindow background={HEADER_SURFACE_COLOR} overrides={{ bold: true }} style={{ marginLeft: -2 }} text={summaryKind.toUpperCase()} textStyle="il_regular" />
+                                <NativeText transparent clipToWindow background={HEADER_SURFACE_COLOR} overrides={{ bold: true, size: 12, color: 0x494949 }} style={{ marginLeft: -2, marginTop: -2 }} text={summaryName.replace(/^ +/, '')} textStyle="il_regular" />
+                            </> : <>
                                 <span className="volt-wired__summary-kind">{summaryKind.toUpperCase()}</span>
                                 <span className="volt-wired__summary-title">{summaryName.replace(/^ +/, '')}</span>
-                            </> : <>
-                                <NativeText transparent clipToWindow background={HEADER_SURFACE_COLOR} overrides={{ bold: true }} text={summaryKind.toUpperCase()} textStyle="il_regular" />
-                                <NativeText transparent clipToWindow background={HEADER_SURFACE_COLOR} overrides={{ bold: true, size: 12, color: 0x494949 }} style={{ marginTop: -2 }} text={summaryName.replace(/^ +/, '')} textStyle="il_regular" />
                             </>
                         ) : (
                             <Text bold className="volt-wired__summary-title">

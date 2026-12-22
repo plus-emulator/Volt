@@ -2,6 +2,7 @@ import { FC, useContext, useLayoutEffect, useRef, useState } from 'react';
 import { Text } from '../../../common';
 import { NativeText } from '../../../common/native-text/NativeText';
 import { measureSubpixelText, SubpixelText } from '../../../common/native-text/SubpixelText';
+import { useThemeLookActive } from '../../../plugins/useThemeLookActive';
 import { useWiredNative } from './WiredNativeContext';
 import { WIRED_SOFT_TEXT_COLOR, WiredSurfaceContext } from './WiredSurface';
 
@@ -71,10 +72,11 @@ const FIRST_BASELINE = 12.25;
 const LINE_HEIGHT = 12.34;
 const ETCHING = 'drop-shadow(0 1px 0 rgba(255, 255, 255, 0.698))';
 
-/** A wrapped il_regular text with autoSize "center": AIR draws a centred field on sub-pixel pens, not on whole pixels. */
+/** A wrapped il_regular text with autoSize "center": AIR draws a centred field on sub-pixel pens, not on whole pixels. A theme gets the plain text. */
 export const WiredCenteredText: FC<{ text: string; bold?: boolean; color?: number; maxLines?: number }> = ({ text, bold = false, color = 0, maxLines = Infinity }) =>
 {
     const isNative = useWiredNative();
+    const hasThemeLook = useThemeLookActive();
     const background = useContext(WiredSurfaceContext);
     const boxRef = useRef<HTMLSpanElement>(null);
     const [field, setField] = useState<{ width: number; lines: string[] }>({ width: 0, lines: [] });
@@ -112,9 +114,10 @@ export const WiredCenteredText: FC<{ text: string; bold?: boolean; color?: numbe
             current = -1;
             observer.disconnect();
         };
-    }, [isNative, maxLines, text, textStyle]);
+    }, [hasThemeLook, isNative, maxLines, text, textStyle]);
 
     if (!isNative) return <Text bold={bold} className="text-center" wrap>{text}</Text>;
+    if (hasThemeLook) return <WiredText wrap bold={bold} color={color || undefined} text={text} />;
 
     return (
         <span ref={boxRef} className="volt-wired__native-text" style={{ position: 'relative', width: '100%', height: Math.floor(Math.max(1, field.lines.length) * LINE_HEIGHT + 4), marginBottom: 0 }}>

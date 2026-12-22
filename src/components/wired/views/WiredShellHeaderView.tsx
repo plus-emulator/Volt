@@ -1,11 +1,12 @@
 import { ButtonHTMLAttributes, FC, KeyboardEvent, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { IsTouchLayout, isWiredVolterStyle, localizeWithFallback, useVoltLayout, WiredShellStyle } from '../../../api';
+import { IsTouchLayout, isWiredVolterStyle, localizeWithFallback, WiredShellStyle } from '../../../api';
 import blueSkin from '../../../assets/images/habbo-skin/2249_habbo_skin_blue_png$87fbbf84559e7bad0222a9c697b1104d-1406111769.png';
 import plainButton from '../../../assets/images/wired/illumina_light_button_unetched.png';
 import volterAtlas from '../../../assets/images/wired/volter_shell_atlas.png';
 import { NativeCenteredField } from '../../../common/native-text/NativeCenteredField';
 import { NativeText } from '../../../common/native-text/NativeText';
+import { usePictureText } from '../../../common/native-text/usePictureText';
 import { WiredVolterMenuFrameView } from './WiredVolterFrameView';
 
 const headerOffsets = { volter: 128, volter_blue: 136, volter_green: 144, volter_yellow: 152 };
@@ -27,7 +28,7 @@ interface WiredShellHeaderViewProps {
 }
 
 export const WiredShellHeaderView: FC<WiredShellHeaderViewProps> = ({ shellStyle, title, onClose, menuItems, showMenu = true }) => {
-    const isTouch = IsTouchLayout(useVoltLayout());
+    const drawsText = usePictureText();
     const headerPatternId = useId();
     const [menuPosition, setMenuPosition] = useState<{ left: number; top: number } | null>(null);
     const toggleRef = useRef<HTMLButtonElement>(null);
@@ -102,8 +103,8 @@ export const WiredShellHeaderView: FC<WiredShellHeaderViewProps> = ({ shellStyle
                     <rect width="100%" height="100%" fill={`url(#${headerPatternId})`} />
                 </svg>
             )}
-            {shellStyle === 'illumina' && !isTouch ? (
-                <div className="volt-wired__shell-caption">
+            {shellStyle === 'illumina' && drawsText ? (
+                <div className="volt-wired__shell-caption volt-wired__shell-caption--native">
                     <NativeCenteredField>
                         <NativeText transparent truncateWidth background={0xcbcbcb} text={title} textStyle="il_frame_title" />
                     </NativeCenteredField>
@@ -223,7 +224,7 @@ const buttonRegions = {
 };
 
 export const WiredShellButton: FC<ButtonHTMLAttributes<HTMLButtonElement> & { shellStyle: WiredShellStyle }> = ({ shellStyle, children, className = '', ...props }) => {
-    const isTouch = IsTouchLayout(useVoltLayout());
+    const drawsText = usePictureText();
     const isIllumina = shellStyle === 'illumina';
     const isVolter = isWiredVolterStyle(shellStyle);
     const bitmap = isVolter ? volterAtlas : isIllumina ? plainButton : blueSkin;
@@ -262,7 +263,7 @@ export const WiredShellButton: FC<ButtonHTMLAttributes<HTMLButtonElement> & { sh
                     </span>
                 </>
             )}
-            {isIllumina && !isTouch && typeof children === 'string' ? (
+            {isIllumina && drawsText && typeof children === 'string' ? (
                 <span className="volt-wired__shell-button-label volt-wired__shell-button-label--native">
                     <NativeCenteredField>
                         <NativeText transparent truncateWidth background={0xe5e5e5} text={children} textStyle="il_button" />

@@ -857,12 +857,13 @@
 .volt-wired .volt-wired__vpicker-input-region .volt-wired__vpicker-input,
 .volt-wired__vpicker-input-region .volt-wired__vpicker-input {
     position: absolute;
-    left: 9px;
-    top: 1px;
-    width: calc(100% - 31px);
+    left: 8px;
+    top: 0;
+    box-sizing: border-box;
+    width: calc(100% - 30px);
     height: 19px;
     min-height: 0 !important;
-    padding: 0 !important;
+    padding: 2px 0 0 1px !important;
     border: 0 !important;
     border-radius: 0 !important;
     background: transparent !important;
@@ -1180,7 +1181,7 @@
     }
 
     .volt-wired__shell-caption {
-        top: 11px;
+        top: 12px;
         left: 8px;
         right: 8px;
         height: 20px;
@@ -1188,6 +1189,10 @@
         font-size: 10px;
         line-height: 13px;
         text-shadow: 0 1px rgba(255, 255, 255, 0.698);
+    }
+
+    .volt-wired__shell-caption--native {
+        top: 11px;
     }
 
     .volt-wired__shell-close,
@@ -1225,7 +1230,7 @@
         position: relative;
         z-index: 1;
         gap: 0;
-        padding: 1px 0 0 3px;
+        padding: 1px 0 0 5px;
     }
 
     .volt-wired__summary-kind {
@@ -1297,8 +1302,7 @@
         );
     }
 
-    .volt-wired__actions :is(.volt-wired__shell-button, .volt-wired__shell-button-label),
-    .volt-wired__button-row :is(.volt-wired__shell-button, .volt-wired__shell-button-label) {
+    .volt-wired__actions :is(.volt-wired__shell-button, .volt-wired__shell-button-label) {
         font-size: 10px !important;
         font-weight: 700 !important;
         line-height: 13px !important;
@@ -1468,12 +1472,6 @@
 .volt-wired__shell-button--illumina:disabled {
     --wired-button-offset-x: 0px;
     --wired-button-right-offset-x: 0px;
-}
-
-/* A disabled ButtonPreset keeps its skin; only the caption fades. */
-.volt-wired__shell-button--illumina:disabled,
-.volt-wired__shell-button--illumina:disabled .volt-wired__shell-button-label {
-    color: #6d6d6d;
 }
 
 .volt-wired__shell-button--illumina:enabled:hover {
@@ -2100,7 +2098,6 @@
 /* The row grows with a label that wraps: 4px of spacing below the taller of the box and the label. */
 .volt-wired__option--checkbox {
     box-sizing: border-box;
-    flex: none;
     height: auto;
     min-height: 25px;
     padding-bottom: 4px;
@@ -3164,15 +3161,15 @@
 
 /* ValueOrVariableInputPreset's text sits 1px further left than a NumberInputPreset's (live AIR, 1x). */
 .volt-wired .volt-wired__input-box .volt-wired__input-field.volt-wired__value-input {
+    padding-left: 2px;
+}
+
 /* ValueOrVariableInputPreset.layoutInput: the two 19px icon regions start 40px from the right edge of the 21px field, so
    the last one ends 2px before it. The 13x14 icon is centred in that region, cut to whole pixels: (3, 3). */
 html:not([data-volt-touch='on']) .volt-wired__value-picker-btn {
     display: flex;
     align-items: flex-start;
     padding: 3px 0 0 1px;
-}
-
-    padding-left: 2px;
 }
 
 /* ActionDelaySection: the number input starts 7px after the title's last glyph (live AIR, 1x). */
