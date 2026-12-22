@@ -3,16 +3,15 @@ import { FC, useRef, useState } from 'react';
 import { LocalizeText, NotificationBubbleType } from '../../../api';
 import { LayoutBadgeImageView, VoltCardHeaderView, VoltCardView } from '../../../common';
 import { AirSkinButton } from '../../../common/air/AirSkinButton';
-import { AirCheckbox } from '../../../common/air/AirWindow';
 import { HabboDropMenuView } from '../../../common/dropmenu/HabboDropMenuView';
 import { useMessageEvent, useNotification } from '../../../hooks';
 import { GroupInvitation, isInvitationAnswerPending, useGroupsWindowStore } from '../../../state';
 import { answerGroupInvitation } from './GroupInvitationJobs';
-import { GroupText, GroupWindowTitle } from './GroupNativeLayout';
+import { GroupCheck, GroupText, GroupWindowTitle } from './GroupNativeLayout';
 
 const SCOPE_ROOM = 0;
 const SCOPE_ALL = 1;
-const HEADER_COLOR = 0xd5e3e8;
+const HEADER_COLOR = 0xd4e2e7;
 
 /** AIR 44 group_invitation: one popup at a time for the invitations sent in a room; the others only notify. */
 export const GroupInvitationView: FC<{}> = () => {
@@ -190,10 +189,13 @@ export const GroupInvitationView: FC<{}> = () => {
                     />
                 </div>
                 <div className="volt-group-invitation__preferences">
-                    <AirCheckbox
+                    <GroupCheck
                         checked={isSuppressed}
-                        className="volt-group-invitation__checkbox"
-                        onChange={(event) => applySuppression(event.target.checked, scope)}
+                        kind="checkbox"
+                        label={LocalizeText('groups.invitation.suppress.session')}
+                        x={0}
+                        y={13}
+                        onSelect={() => applySuppression(!isSuppressed, scope)}
                     />
                     <div className="volt-group-invitation__suppress" onClick={() => applySuppression(!isSuppressed, scope)}>
                         <GroupText

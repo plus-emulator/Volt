@@ -115,6 +115,20 @@ export const GroupBox: FC<GroupBoxProps> = ({ kind, x, y, width, height, classNa
     </div>
 );
 
+interface GroupCheckProps {
+    checked: boolean;
+    kind: 'radio' | 'checkbox';
+    label?: string;
+    x: number;
+    y: number;
+    onSelect: () => void;
+}
+
+/** radiobutton and checkbox style 0 (habbo_skin_button_radio, habbo_skin_button_checkbox). */
+export const GroupCheck: FC<GroupCheckProps> = ({ checked, kind, label, x, y, onSelect }) => (
+    <button aria-checked={checked} aria-label={label} className={`volt-group-native__check is-${kind}${checked ? ' is-checked' : ''}`} role={kind} style={{ left: x, top: y }} type="button" onClick={onSelect} />
+);
+
 interface GroupButtonProps {
     label: string;
     x: number;
@@ -206,6 +220,8 @@ export const GroupInput: FC<GroupInputProps> = ({ label, value, maxLength, x, y,
     }, [value, infoText, isEditing, width, height, multiline]);
 
     const shownText = value.length > 0 || isEditing ? value : infoText;
+    // The field draws its border on the pixel after its right and bottom edge.
+    const borderSize = plain ? 0 : 1;
     const showRaster = !isEditing && rasterFits && shownText.length > 0;
     const inputProps = {
         'aria-label': label,
@@ -218,7 +234,7 @@ export const GroupInput: FC<GroupInputProps> = ({ label, value, maxLength, x, y,
     };
 
     return (
-        <div className={`volt-group-native__field${multiline ? ' is-multiline' : ''}${plain ? ' is-plain' : ''}${plain && value.length === 0 ? ' is-empty' : ''}`} style={{ left: x, top: y, width, height }}>
+        <div className={`volt-group-native__field${multiline ? ' is-multiline' : ''}${plain ? ' is-plain' : ''}${plain && value.length === 0 ? ' is-empty' : ''}`} style={{ left: x, top: y, width: width + borderSize, height: height + borderSize }}>
             {multiline ? (
                 <textarea {...inputProps} onChange={(event) => onChange(event.target.value)} />
             ) : (

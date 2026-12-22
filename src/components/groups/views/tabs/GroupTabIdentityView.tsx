@@ -104,7 +104,7 @@ export const GroupTabIdentityView: FC<GroupTabIdentityViewProps> = (props) => {
                         textStyle="u_bold"
                         text={LocalizeText('group.membercount', ['totalMembers'], [String(groupData.groupMembersCount ?? 0)])}
                         width={94}
-                        x={17}
+                        x={18}
                         y={110}
                         onClick={() => GetGroupMembers(groupData.groupId)}
                     />

@@ -16,9 +16,9 @@ const TABS: number[] = [1, 2, 3, SETTINGS_TAB];
 // edit_guild_tab_context sits at (-6, 89); its tab_buttons scale to their captions: [x, width, caption shift] as drawn by the v75 client.
 const TAB_RECTS: [number, number, number][] = [
     [0, 78, 2],
-    [77, 77, 1],
-    [152, 77, 1],
-    [227, 82, 2]
+    [78, 75, 1],
+    [153, 75, 1],
+    [228, 81, 1]
 ];
 
 export const GroupManagerView: FC<{}> = (props) => {
