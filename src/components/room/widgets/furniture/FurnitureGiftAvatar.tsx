@@ -6,7 +6,7 @@ import { dataUrlToBlob } from '../../../../common/layout/avatarImageCrop';
 
 // PresentFurniWidget.updateAvatarImageContainer: the sender's cropped head (AvatarImage.getCroppedImage("head")) or the incognito bitmap is placed in the
 // avatar_image_container (60x140 on the card, 45x45 beside the return gift button) at x = width / 2 - bitmapWidth / 2 and
-// y = height / 2 - bitmapHeight / 2, stored as whole pixels.
+// y = height / 2 - bitmapHeight / 2 (height / 1.5 for a trusted sender), stored as whole pixels.
 const CARD_BOX = { width: 60, height: 140 };
 const FOOTER_BOX = { width: 45, height: 45 };
 
@@ -140,7 +140,7 @@ export const FurnitureGiftAvatar: FC<{ figure?: string; imageUrl?: string; isTru
 
     return (
         <div className="fnd-gift-avatar" onClick={onClick}>
-            {isTrustedSender && (
+            {isTrustedSender && !isInFooter && (
                 <div className="fnd-gift-staff" style={{ top: figure ? STAFF_IMAGE_TOP : STAFF_IMAGE_ALONE_TOP }}>
                     <img alt="" draggable={false} src={staffStarImage} />
                     <img alt="" className="fnd-gift-staff-icon" draggable={false} src={staffIconImage} />
@@ -153,7 +153,7 @@ export const FurnitureGiftAvatar: FC<{ figure?: string; imageUrl?: string; isTru
                     src={placed.url}
                     style={{
                         left: Math.trunc(box.width / 2 - placed.width / 2),
-                        top: Math.trunc(Math.trunc(box.height / 2 - placed.height / 2) + (isTrustedSender ? box.height / 6 : 0))
+                        top: Math.trunc(box.height / (isTrustedSender ? 1.5 : 2) - placed.height / 2)
                     }}
                 />
             )}

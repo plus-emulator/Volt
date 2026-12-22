@@ -23,8 +23,9 @@
 }
 
 .volt-guide-tool-request-text {
-    max-height: 80px;
-    padding: 2px 4px 2px 2px;
+    max-height: 78px;
+    margin-bottom: 2px;
+    padding: 2px 4px 0 2px;
     overflow: hidden auto;
     font-size: 11px;
     line-height: 1.149;

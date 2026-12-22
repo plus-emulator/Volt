@@ -41,16 +41,13 @@ const useFurniturePresentWidgetState = () => {
     const openingRef = useRef(false);
     const { roomSession = null } = useRoom();
 
-    // PresentFurniWidget.hideInterface keeps the present while it is being opened, so its contents still show.
+    // PresentFurniWidget.hideInterface keeps the present while it is being opened, so its contents still show with the sender.
     const hide = () => {
         setObjectId(-1);
         setClassId(-1);
         setItemType(null);
         setText(null);
         setIsOwnerOfFurniture(false);
-        setSenderName(null);
-        setSenderFigure(null);
-        setIsTrustedSender(false);
         setPlacedItemId(-1);
         setPlacedItemType(null);
         setPlacedInRoom(false);

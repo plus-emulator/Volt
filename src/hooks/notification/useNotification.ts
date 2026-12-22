@@ -170,7 +170,9 @@ const useNotificationStore = () => {
 
             if (type === 'content_moderation.message_blocked') return GetImageLibraryUrl('album1584/NO2.png');
 
-            imageUrl = GetConfigurationValue<string>('image.library.notifications.url', '').replace('%image%', type.replace(/\./g, '_'));
+            imageUrl = GetConfigurationValue<string>('image.library.notifications.url', '')
+                .replace(/^[^?#]*/, (path) => path.replace(/([^:/])\/{2,}/g, '$1/'))
+                .replace('%image%', type.replace(/\./g, '_'));
         }
 
         if (imageUrl.startsWith(IMAGE_LIBRARY)) return GetImageLibraryUrl(LocalizeText(imageUrl.slice(IMAGE_LIBRARY.length)));
