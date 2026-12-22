@@ -1,5 +1,6 @@
 import {
     AddLinkEventTracker,
+    AuthenticatedEvent,
     CancelGroupInvitationComposer,
     GetSessionDataManager,
     GroupAdminGiveComposer,
@@ -18,7 +19,6 @@ import {
     GroupRank,
     GroupRemoveMemberComposer,
     GuildMemberMgmtFailedMessageEvent,
-    HabboGroupDeactivatedMessageEvent,
     ILinkEventTracker,
     RemoveLinkEventTracker
 } from '@volt/renderer';
@@ -89,7 +89,8 @@ export const GroupMembersView: FC<{}> = () => {
     const pendingRemoval = useRef<{ groupId: number; userId: number; name: string }>(null);
     const { showConfirm = null } = useNotification();
     const { request: requestMemberRemoval, claimReply, isCurrentSession } = useGroupMemberRemoval();
-    const isOpen = groupId > 0 && page?.data.groupId === groupId;
+    // Until the answer for another group comes, the window shows the group it showed before.
+    const isOpen = groupId > 0 && !!page;
 
     // Read by the search timer and the removal confirmation; refreshed before either can run.
     const current = useRef({ groupId, page, searchType, searchInput, isOpen });
@@ -186,6 +187,7 @@ export const GroupMembersView: FC<{}> = () => {
 
         invitationRefresh.current = false;
         setPage({ data: parser, members: [...parser.result], totalEntries: parser.totalMembersCount });
+        setHoveredActionId(-1);
         setSearchType(parser.level);
         setSearchInput(parser.query);
         setPageInput(null);
@@ -207,6 +209,7 @@ export const GroupMembersView: FC<{}> = () => {
         else members.push(parser.member);
 
         setPage({ ...page, members });
+        setHoveredActionId(-1);
     });
 
     const refreshShownGroup = (eventGroupId: number) => {
@@ -263,7 +266,7 @@ export const GroupMembersView: FC<{}> = () => {
         const owned = claimReply(parser.userId);
         const removal = pendingRemoval.current;
 
-        if (!owned || !removal || removal.groupId !== owned.groupId || removal.groupId !== groupId || removal.userId !== owned.userId) return;
+        if (!owned || !removal || removal.groupId !== owned.groupId || removal.userId !== owned.userId) return;
 
         pendingRemoval.current = null;
 
@@ -276,8 +279,8 @@ export const GroupMembersView: FC<{}> = () => {
                 [removal.name, parser.furnitureCount.toString()]
             ),
             () => {
-                // Valid only while this window still shows that group for the same signed-in user.
-                if (isSent || removal.groupId !== current.current.groupId || !isCurrentSession(owned)) return;
+                // Not valid once this window shows another group or another user signed in.
+                if (isSent || (current.current.isOpen && removal.groupId !== current.current.groupId) || !isCurrentSession(owned)) return;
 
                 isSent = true;
                 SendMessageComposer(new GroupRemoveMemberComposer(removal.groupId, removal.userId));
@@ -289,8 +292,11 @@ export const GroupMembersView: FC<{}> = () => {
         );
     });
 
-    useMessageEvent<HabboGroupDeactivatedMessageEvent>(HabboGroupDeactivatedMessageEvent, (event) => {
-        if (event.getParser().groupId === groupId) close();
+    useMessageEvent<AuthenticatedEvent>(AuthenticatedEvent, () => {
+        invitationRefresh.current = false;
+        setPendingCancels(new Set());
+
+        if (page?.data.level === SEARCH_TYPE_INVITED) close();
     });
 
     useEffect(() => {
@@ -316,7 +322,9 @@ export const GroupMembersView: FC<{}> = () => {
                 pendingRemoval.current = null;
                 invitationRefresh.current = false;
                 setSearchInput('');
-                setPage(null);
+
+                if (!current.current.isOpen) setPage(null);
+
                 setGroupId(requestedGroupId);
                 SendMessageComposer(new GroupMembersComposer(requestedGroupId, 0, '', requestedType));
             },
@@ -362,7 +370,7 @@ export const GroupMembersView: FC<{}> = () => {
 
     return (
         <>
-            <VoltCardView aria-label={title} className="volt-group-members" frameStyle={3} isResizable={false} role="dialog" uniqueKey="group-members">
+            <VoltCardView activation={data} aria-label={title} className="volt-group-members" frameStyle={3} isResizable={false} role="dialog" uniqueKey="group-members">
                 <VoltCardHeaderView headerText="" onCloseClick={close} />
                 <GroupWindowTitle title={title} width={352} />
                 <div className="volt-group-members__badge" style={{ left: 27, top: 55 }}>

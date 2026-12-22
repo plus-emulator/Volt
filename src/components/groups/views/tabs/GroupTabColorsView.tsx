@@ -34,8 +34,15 @@ const findClosestColorId = (color: string, colors: { id: number; color: string }
     return closestId;
 };
 
-/** A new group starts with the group colours closest to its badge: the top part for the primary and the base for the secondary colour. */
+let hasShownColors = false;
+
+/**
+ * A new group starts with the group colours closest to its badge: the top part for the primary and the base for the secondary colour.
+ * Once the colours were shown, for any group, it starts with the first colour of each list.
+ */
 const getStartColors = (badgeParts: GroupBadgePart[], { badgePartColors, groupColorsA, groupColorsB }: IGroupCustomize) => {
+    if (hasShownColors) return [groupColorsA[0].id, groupColorsB[0].id];
+
     const getPartColor = (part: GroupBadgePart) => (badgePartColors.find((color) => color.id === part?.color) ?? badgePartColors[0]).color;
 
     return [
@@ -97,6 +104,10 @@ export const GroupTabColorsView: FC<GroupTabColorsViewProps> = (props) => {
 
         return true;
     }, [groupData, colors, setGroupData, groupCustomize, showAlert]);
+
+    useEffect(() => {
+        if (colors) hasShownColors = true;
+    }, [colors]);
 
     useEffect(() => {
         if (!groupCustomize?.badgePartColors?.length || !groupCustomize.groupColorsA.length || !groupCustomize.groupColorsB.length || (groupData.groupColors && groupData.groupColors.length)) return;

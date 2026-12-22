@@ -1,4 +1,4 @@
-import { GroupSettingsEvent, HabboGroupDeactivatedMessageEvent } from '@volt/renderer';
+import { GroupSettingsEvent } from '@volt/renderer';
 import { FC, useState } from 'react';
 import { GroupBadgePart, IGroupData, LocalizeText } from '../../../api';
 import { useMessageEvent } from '../../../hooks';
@@ -80,14 +80,6 @@ export const GroupManagerView: FC<{}> = (props) => {
 
         setGroupData(data);
         setOpenedData(data);
-    });
-
-    useMessageEvent<HabboGroupDeactivatedMessageEvent>(HabboGroupDeactivatedMessageEvent, (event) =>
-    {
-        if (groupData?.groupId !== event.getParser().groupId) return;
-
-        setCloseAction(null);
-        setGroupData(null);
     });
 
     if (!groupData || groupData.groupId <= 0) return null;
