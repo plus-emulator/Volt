@@ -1038,6 +1038,10 @@ input[type='radio']:active {
     background: rgba(var(--lg-ink), 0.55);
 }
 
+.habbo-dropmenu-popup.habbo-dropmenu--illumina > canvas.native-skin {
+    display: none;
+}
+
 .habbo-dropmenu-popup.habbo-dropmenu--ubuntu::before {
     display: none;
 }
