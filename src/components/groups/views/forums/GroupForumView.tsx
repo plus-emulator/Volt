@@ -137,7 +137,7 @@ export const GroupForumView: FC<{}> = () =>
                 </ForumFrame>
             )}
             {compose && <GroupForumComposeView compose={compose} onClose={() => setWindowState({ compose: null })} />}
-            {settings && <GroupForumSettingsView key={settings.forumData.groupId} settings={settings} onClose={() => setWindowState({ settings: null })} />}
+            {settings && <GroupForumSettingsView settings={settings} onClose={() => setWindowState({ settings: null })} />}
         </>
     );
 };

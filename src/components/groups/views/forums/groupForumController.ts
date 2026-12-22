@@ -216,7 +216,9 @@ export const resetGroupForum = () =>
     requestedGroup = -1;
     seenMessageId = 0;
     pendingThread = null;
+    isOpening = false;
     openingForum = null;
+    opensFromList = false;
     lastReadIndexByThread = new Map();
     requestedListCode = -1;
     setState(firstState, true);

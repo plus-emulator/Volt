@@ -1,6 +1,6 @@
 import { GROUPS_PAGE_SIZE, GroupListDataSource, GroupListRequest, GroupListResult, GroupRow, GroupSummaryData } from './GroupListDataSource';
 
-export const LAST_PERSONAL_LIST = 2;
+const LAST_PERSONAL_LIST = 2;
 export const INVITATIONS_LIST = 3;
 export const FIRST_LIST = 4;
 export const NEW_LIST = 5;

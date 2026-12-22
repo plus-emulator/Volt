@@ -1,5 +1,5 @@
 import { ExtendedForumData, UpdateForumSettingsMessageComposer } from '@volt/renderer';
-import { FC, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { CreateLinkEvent, GetGroupInformation, LocalizeText, SendMessageComposer } from '../../../../api';
 import { LayoutBadgeImageView } from '../../../../common';
 import { flatText, GroupText } from '../GroupNativeLayout';
@@ -37,6 +37,8 @@ const limitLevels = ([read, postMessage, postThread, moderate]: number[]): numbe
     return [read, limitedPostMessage, Math.max(limitedPostMessage, postThread), Math.max(2, moderate)];
 };
 
+const savedLevels = (forum: ExtendedForumData) => limitLevels([forum.readPermissions, forum.postMessagePermissions, forum.postThreadPermissions, forum.moderatePermissions]);
+
 /** The lowest level each section can take; the options below it are disabled at half alpha. */
 const minimumLevels = (levels: number[]): number[] => [0, levels[0], levels[1], 2];
 
@@ -47,9 +49,10 @@ interface GroupForumSettingsViewProps {
 
 export const GroupForumSettingsView: FC<GroupForumSettingsViewProps> = ({ settings, onClose }) => {
     const { forumData } = settings;
-    const [levels, setLevels] = useState<number[]>(() =>
-        limitLevels([forumData.readPermissions, forumData.postMessagePermissions, forumData.postThreadPermissions, forumData.moderatePermissions])
-    );
+    const [levels, setLevels] = useState<number[]>(() => savedLevels(forumData));
+
+    useEffect(() => setLevels(savedLevels(forumData)), [forumData]);
+
     const minimum = minimumLevels(levels);
 
     const save = () => {

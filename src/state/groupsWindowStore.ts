@@ -86,6 +86,7 @@ export const useGroupsWindowStore = createVoltStore<GroupsWindowState>()((set) =
         set((state) => ({
             session: state.session + 1,
             isOverviewVisible: false,
+            overviewRequest: null,
             invitationSettingsRequest: null,
             isInvitationModePending: false,
             inviteFriends: null,

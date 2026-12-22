@@ -33,7 +33,7 @@ export const inviteRoomUser = (userId: number) => {
     SendMessageComposer(new InviteRoomUserToGroupComposer(userId));
 };
 
-/** The invitation state the group windows share, and the notifications of the results. It stands before those windows, so they see the new state. */
+/** The invitation state the group windows share, and the notifications of the results. */
 export const GroupInvitationJobs: FC<{}> = () => {
     const { showSingleBubble } = useNotification();
 

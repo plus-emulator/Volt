@@ -279,8 +279,8 @@ export const GroupMembersView: FC<{}> = () => {
                 [removal.name, parser.furnitureCount.toString()]
             ),
             () => {
-                // Not valid once this window shows another group or another user signed in.
-                if (isSent || (current.current.isOpen && removal.groupId !== current.current.groupId) || !isCurrentSession(owned)) return;
+                // Not valid once another user signed in.
+                if (isSent || !isCurrentSession(owned)) return;
 
                 isSent = true;
                 SendMessageComposer(new GroupRemoveMemberComposer(removal.groupId, removal.userId));
