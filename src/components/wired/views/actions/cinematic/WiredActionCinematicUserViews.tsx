@@ -1,4 +1,4 @@
-import { FC, ReactNode } from 'react';
+import { FC } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../../api';
 import { useWired } from '../../../../../hooks';
 import { WiredAdvancedSourceRows } from '../../WiredAdvancedSourceRows';
@@ -12,27 +12,6 @@ export const WiredUsageInfoSection: FC<{ text: string; collapsed?: boolean }> = 
     </WiredCollapsibleSection>
 );
 
-const UserView: FC<{ save: () => void; furni?: boolean; hideDelay?: boolean; footer: ReactNode; children?: ReactNode }> = ({
-    save,
-    furni = false,
-    hideDelay = false,
-    footer,
-    children = null
-}) => (
-    <WiredActionBaseView
-        hasSpecialInput={true}
-        nativeLayout={true}
-        advancedAlwaysVisible={true}
-        showSelection={false}
-        hideDelay={hideDelay}
-        requiresFurni={furni ? WiredFurniType.STUFF_SELECTION_OPTION_BY_ID : WiredFurniType.STUFF_SELECTION_OPTION_NONE}
-        save={save}
-        footer={footer}
-    >
-        {children}
-    </WiredActionBaseView>
-);
-
 /** `wf_act_user_walk_to_furni` (78): no ints. */
 export const WiredActionUserWalkToFurniView: FC<{}> = () => {
     const { setIntParams = null, setStringParam = null } = useWired();
@@ -43,9 +22,13 @@ export const WiredActionUserWalkToFurniView: FC<{}> = () => {
     };
 
     return (
-        <UserView
+        <WiredActionBaseView
+            hasSpecialInput={true}
+            nativeLayout={true}
+            advancedAlwaysVisible={true}
+            showSelection={false}
+            requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_BY_ID}
             save={save}
-            furni={true}
             footer={
                 <WiredAdvancedSourceRows
                     rows={[
@@ -56,6 +39,6 @@ export const WiredActionUserWalkToFurniView: FC<{}> = () => {
             }
         >
             <WiredUsageInfoSection text="wiredfurni.params.user_walk_to_furni.usage_info" />
-        </UserView>
+        </WiredActionBaseView>
     );
 };
