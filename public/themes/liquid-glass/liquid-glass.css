@@ -1176,6 +1176,12 @@ input[type='radio']:active {
         background: var(--lg-select-soft) !important;
     }
 
+    .volt-wired-context-menu__item.is-disabled {
+        background: var(--lg-card-soft) !important;
+        color: var(--lg-text-muted) !important;
+        opacity: 0.6 !important;
+    }
+
     [data-volt-part='menu-item']:active {
         background: var(--lg-card-sunken) !important;
         translate: var(--lg-press-shift) !important;
@@ -8880,6 +8886,10 @@ html:not([data-volt-touch='on']) .volt-wired--official .volt-wired__shell-close 
 }
 
 @layer volt-theme-force {
+    .volt-wired__input-limit {
+        color: #ffffff !important;
+    }
+
     .volt-wired :is(.volt-wired__mini-icon-btn, .volt-wired__furni-pick-btn) {
         border-radius: calc(6px * var(--lg-round)) !important;
         background: var(--lg-card) !important;

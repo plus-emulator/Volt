@@ -3561,9 +3561,17 @@ img.volt-group-native__badge {
 }
 
 /* Gift: the warning band is one red band without the white frame, and the lime main button has a dark label. */
+.volt-camera-editor :is(.volt-camera-editor__tool, .volt-camera-editor__cancel) canvas {
+    filter: none;
+}
+
 .fnd-gift-warning {
     background: rgb(177, 0, 76);
     box-shadow: none;
+}
+
+.fnd-gift-warning.is-trusted {
+    background: rgb(24, 110, 9);
 }
 
 @layer volt-theme-force {
@@ -5472,6 +5480,16 @@ html[data-volt-touch='on'] .wired-contract__footer {
     .has-classic-scrollbar .volt-chest-preset .volt-chest-preset__list.is-scrolling::-webkit-scrollbar-track:vertical {
         border-color: transparent !important;
     }
+}
+
+.volt-chest-air__title {
+    top: -2px;
+}
+
+.volt-wired-context-menu::before,
+.volt-wired-context-menu::after {
+    border-image: none;
+    background: none;
 }
 
 .volt-chest-air__footer::after {

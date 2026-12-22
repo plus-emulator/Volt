@@ -483,6 +483,10 @@ html[data-volt-color-scheme='dark'] {
     color: var(--lg-text);
 }
 
+:where(html[data-volt-color-scheme='dark']) .volt-camera-editor :is(.volt-camera-editor__tool, .volt-camera-editor__cancel) canvas {
+    filter: none;
+}
+
 :where(html[data-volt-color-scheme='dark']) .volt-furni-gift .fnd-gift-warning {
     background: var(--lg-card-sunken);
     box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
@@ -2255,7 +2259,7 @@ html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .wired-contrac
         background: var(--lg-hairline) !important;
     }
 
-    :where(html[data-volt-color-scheme='dark']) .has-classic-scrollbar .volt-chest-preset .volt-chest-preset__list.is-scrolling::-webkit-scrollbar-track:vertical {
+    html[data-volt-color-scheme='dark'] .volt-chest-preset .volt-chest-preset__list.is-scrolling::-webkit-scrollbar-track:vertical {
         border-color: transparent !important;
     }
 }
