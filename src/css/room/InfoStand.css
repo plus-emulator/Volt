@@ -961,6 +961,7 @@
 .volt-pet-infostand__label,
 .volt-pet-infostand__line,
 .volt-pet-infostand__level,
+.volt-pet-infostand__skill,
 .volt-pet-infostand__bar-value,
 .volt-pet-infostand__respect {
   filter: var(--volt-native-text-halo);
@@ -992,6 +993,22 @@
   left: 99px;
   line-height: 12px;
   white-space: nowrap;
+}
+
+.volt-pet-infostand__skill {
+  position: absolute;
+  top: 68px;
+  left: 86px;
+  height: 12px;
+  color: #a4a4a4;
+  line-height: 12px;
+  white-space: nowrap;
+}
+
+.volt-pet-infostand__skill-level {
+  position: absolute;
+  top: 84px;
+  left: 94px;
 }
 
 .volt-pet-infostand__image {
