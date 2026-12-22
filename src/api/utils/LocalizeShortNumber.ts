@@ -1,13 +1,9 @@
-export function LocalizeShortNumber(number: number): string {
+/** The short form of a number, such as 1.2M. It is cut off, not rounded, so a balance never shows more than the player has. */
+export function LocalizeShortNumber(number: number, decimals: number = 1): string {
     if (!number || isNaN(number)) return '0';
 
-    let abs = Math.abs(number);
-
-    const rounder = Math.pow(10, 1);
-    const isNegative = number < 0;
-
-    let key = '';
-
+    const abs = Math.abs(number);
+    const factor = Math.pow(10, decimals);
     const powers = [
         { key: 'Q', value: Math.pow(10, 15) },
         { key: 'T', value: Math.pow(10, 12) },
@@ -15,19 +11,8 @@ export function LocalizeShortNumber(number: number): string {
         { key: 'M', value: Math.pow(10, 6) },
         { key: 'K', value: 1000 }
     ];
+    const power = powers.find(({ value }) => abs >= value);
+    const short = power ? Math.floor((abs * factor) / power.value) / factor + power.key : abs.toString();
 
-    for (const power of powers) {
-        let reduced = abs / power.value;
-
-        reduced = Math.round(reduced * rounder) / rounder;
-
-        if (reduced >= 1) {
-            abs = reduced;
-            key = power.key;
-
-            break;
-        }
-    }
-
-    return (isNegative ? '-' : '') + abs + key;
+    return (number < 0 ? '-' : '') + short;
 }

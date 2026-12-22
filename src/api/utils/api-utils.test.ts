@@ -41,13 +41,13 @@ describe('LocalizeShortNumber', () => {
 
     it('keeps numbers safely under 1000 unchanged (returns as-is)', () => {
         expect(LocalizeShortNumber(42)).toBe('42');
-        // Anything that rounds to >= 1.0K (i.e. >= 950) crosses into the K bucket
-        expect(LocalizeShortNumber(949)).toBe('949');
+        expect(LocalizeShortNumber(999)).toBe('999');
     });
 
-    it('rounds 950..999 up into the K bucket (documented quirk)', () => {
-        expect(LocalizeShortNumber(950)).toBe('1K');
-        expect(LocalizeShortNumber(999)).toBe('1K');
+    it('never rounds up', () => {
+        expect(LocalizeShortNumber(100_150)).toBe('100.1K');
+        expect(LocalizeShortNumber(999_999)).toBe('999.9K');
+        expect(LocalizeShortNumber(2_147_483_647)).toBe('2.1B');
     });
 
     it('uses K for thousands', () => {
