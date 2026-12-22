@@ -1,6 +1,7 @@
 import {
     GetCommunication,
     GetEventDispatcher,
+    GetSessionDataManager,
     IMessageEvent,
     RoomSessionEvent,
     WiredEnvironmentEvent,
@@ -63,8 +64,19 @@ const replaceShown = (furniId: number, change: ((shown: ShownWiredUiWindow) => S
         shown: change ? shown.map((entry) => (entry.window.furniId === furniId ? change(entry) : entry)) : shown.filter((entry) => entry.window.furniId !== furniId)
     }));
 
-/** The Room safety modal shows once per session. Acknowledging it is kept in memory only. */
-export const requestWiredUiSafety = () => update(({ safety }) => (safety === 'hidden' ? { safety: 'showing' } : {}));
+export const WIRED_UI_WARNING_IGNORED_FLAG = 4;
+const SAFETY_COOLDOWN_MS = 60000;
+let safetyBlockedUntil = 0;
+
+/**
+ * The Room safety modal shows once per session, never when the user turned warnings off (UI flag 4), and not for a minute
+ * after the user left a room while it was still open. Acknowledging it is kept in memory only.
+ */
+export const requestWiredUiSafety = () => {
+    if (Date.now() < safetyBlockedUntil || ((GetSessionDataManager()?.uiFlags ?? 0) & WIRED_UI_WARNING_IGNORED_FLAG)) return;
+
+    update(({ safety }) => (safety === 'hidden' ? { safety: 'showing' } : {}));
+};
 
 export const acknowledgeWiredUiSafety = () => update(() => ({ safety: 'acknowledged' }));
 
@@ -151,9 +163,13 @@ export const finishWiredUiSave = (furniId: number, errorCode: number) => {
     return true;
 };
 
-/** A new room drops every window and the editor. A modal that was not acknowledged can show again. */
+/** Leaving a room drops every window and the editor. A modal that was not acknowledged can show again, after the cooldown. */
 export const clearWiredUi = () =>
-    update(({ safety }) => ({ ...INITIAL, safety: safety === 'acknowledged' ? 'acknowledged' : 'hidden' }));
+    update(({ safety }) => {
+        if (safety === 'showing') safetyBlockedUntil = Date.now() + SAFETY_COOLDOWN_MS;
+
+        return { ...INITIAL, safety: safety === 'acknowledged' ? 'acknowledged' : 'hidden' };
+    });
 
 let listeningCommunication: ReturnType<typeof GetCommunication> | null = null;
 let wiredUiEvents: IMessageEvent[] = [];
@@ -166,6 +182,7 @@ let isListeningForRooms = false;
  */
 export const listenForWiredUi = () => {
     if (!isListeningForRooms) {
+        GetEventDispatcher().subscribe<RoomSessionEvent>(RoomSessionEvent.ENDED, clearWiredUi);
         GetEventDispatcher().subscribe<RoomSessionEvent>(RoomSessionEvent.CREATED, clearWiredUi);
         isListeningForRooms = true;
     }

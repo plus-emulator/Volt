@@ -1,12 +1,14 @@
-import { UserSettingsCameraFollowComposer, UserSettingsKeyboardLayoutComposer, UserSettingsOnlineIndicatorComposer, UserSettingsRoomInvitesComposer } from '@volt/renderer';
-import { FC } from 'react';
+import { GetSessionDataManager, UserSettingsCameraFollowComposer, UserSettingsKeyboardLayoutComposer, UserSettingsOnlineIndicatorComposer, UserSettingsRoomInvitesComposer } from '@volt/renderer';
+import { FC, useEffect, useState } from 'react';
 import { DispatchMainEvent, GetConfigurationValue, localizeWithFallback, SendMessageComposer } from '../../api';
 import { HabboDropMenuView } from '../../common/dropmenu/HabboDropMenuView';
-import { useWiredTools } from '../../hooks';
-import { UserSettingsSection, useUserSettingsStore } from '../../state/userSettings';
+import { useUserDataSnapshot, useWiredTools } from '../../hooks';
 import { useChatPreferences } from '../../hooks/useChatPreferences';
 import { useCinematicCameraControlled } from '../../hooks/rooms/cinematic/useCinematicCamera';
 import { pickDarkMode, pickTheme, STANDARD_THEME, useThemeChoice } from '../../plugins/themeChoice';
+import { UserSettingsSection, useUserSettingsStore } from '../../state/userSettings';
+import { WiredUiSafetyView } from '../wired-ui/views/WiredUiSafetyView';
+import { WIRED_UI_WARNING_IGNORED_FLAG } from '../wired-ui/wiredUiStore';
 import { AirSettingsVolumeRow } from './AirSettingsVolumeRow';
 import { CustomWordFilterSettingsView } from './CustomWordFilterSettingsView';
 import { GlassClaritySetting } from './GlassClaritySetting';
@@ -39,11 +41,18 @@ export const UserSettingsView: FC<{}> = () => {
     const { accountPreferences, updateAccountPreferences } = useWiredTools();
     const { chatPreferences, updateChatPreferences } = useChatPreferences();
     const themeChoice = useThemeChoice();
+    const { uiFlags } = useUserDataSnapshot();
+    const [ confirmingIgnore, setConfirmingIgnore ] = useState(false);
+
+    useEffect(() => {
+        if (!open.other) setConfirmingIgnore(false);
+    }, [ open.other ]);
 
     const close = (section: UserSettingsSection) => useUserSettingsStore.getState().setOpen((previous) => ({ ...previous, [section]: false }));
 
     const processAction = (type: string, value?: boolean | number) => {
         const clone = userSettings.clone();
+        clone.flags = GetSessionDataManager().uiFlags;
 
         switch (type) {
             case 'room_invites':
@@ -93,6 +102,7 @@ export const UserSettingsView: FC<{}> = () => {
     const maximumLabel = localizeWithFallback('widget.memenu.settings.volume.maximum', 'Maximum volume');
     const showCameraFollow = GetConfigurationValue<boolean>('room.camera.follow_user', false);
     const showWordFilter = GetConfigurationValue<boolean>('user.custom.filter.enabled', false);
+    const showWarningSetting = GetConfigurationValue<boolean>('wired.ui.safety.ignore.enabled', true);
 
     return (
         <>
@@ -237,6 +247,26 @@ export const UserSettingsView: FC<{}> = () => {
                                 />
                                 <span>{localizeWithFallback('memenu.settings.other.disable.room.camera.follow', "Don't focus on own avatar")}</span>
                             </label>
+                        )}
+                        {showWarningSetting && (
+                            <label className="us-check-row">
+                                <input
+                                    checked={(uiFlags & WIRED_UI_WARNING_IGNORED_FLAG) !== 0}
+                                    className="us-check"
+                                    type="checkbox"
+                                    onChange={(event) => (event.target.checked ? setConfirmingIgnore(true) : GetSessionDataManager().setWiredUIWarningIgnored(false))}
+                                />
+                                <span>{localizeWithFallback('memenu.settings.other.ignore.wired.ui.warning', 'Skip custom window warnings')}</span>
+                            </label>
+                        )}
+                        {confirmingIgnore && (
+                            <WiredUiSafetyView
+                                onAcknowledge={() => {
+                                    setConfirmingIgnore(false);
+                                    GetSessionDataManager().setWiredUIWarningIgnored(true);
+                                }}
+                                onCancel={() => setConfirmingIgnore(false)}
+                            />
                         )}
                         <label className="us-check-row">
                             <input checked={accountPreferences.wiredWhisperDisabled} className="us-check" type="checkbox" onChange={(event) => updateAccountPreferences({ wiredWhisperDisabled: event.target.checked })} />
