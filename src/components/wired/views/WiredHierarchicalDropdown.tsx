@@ -291,7 +291,7 @@ export const WiredHierarchicalDropdown: FC<WiredHierarchicalDropdownProps> = ({ 
 
                                     return (
                                         <div key={index} role="option" aria-selected={selectedValue !== null && option.value === selectedValue}
-                                            className={'volt-wired-hdropdown__row' + (disabledRow ? ' is-disabled' : '')} style={{ background: hex(color) }}
+                                            className={'volt-wired-hdropdown__row' + (disabledRow ? ' is-disabled' : '') + (hovered[depth] === index ? ' is-hovered' : '')} style={{ background: hex(color) }}
                                             onPointerEnter={(event) => hover(depth, index, event.currentTarget)}
                                             onClick={(event) => choose(depth, index, event.currentTarget)}>
                                             <span className="volt-wired-hdropdown__node-label"><NativeText text={option.label} textStyle="il_regular" background={color} /></span>
