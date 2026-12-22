@@ -286,7 +286,7 @@ const WiredVariableNodeList: FC<INodeListProps> = ({ nodes, width, isRoot, posit
                         <div
                             key={`${index}:${node.name}`}
                             aria-disabled={!selectable}
-                            className={`volt-wired__vpicker-node ${selectable ? 'is-selectable' : ''}`}
+                            className={`volt-wired__vpicker-node ${selectable ? 'is-selectable' : ''} ${hovered ? 'is-hovered' : ''}`}
                             role="option"
                             title={tooltip}
                             style={{

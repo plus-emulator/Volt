@@ -30,7 +30,7 @@ export const WiredUiFrame: FC<WiredUiFrameProps> = ({ color, icon, caption, capt
     const stopDrag = (event: MouseEvent) => event.stopPropagation();
 
     return (
-        <section className={`volt-wui-frame ${ className }`} data-volt-part="window" role="dialog" aria-label={caption} style={{ width, height, ...style }}>
+        <section className={`volt-wui-frame ${ className }`} data-volt-part="window" role="dialog" aria-label={caption} style={{ '--volt-wui-color': `#${ color.toString(16).padStart(6, '0') }`, width, height, ...style } as CSSProperties}>
             <div aria-hidden="true" className="volt-wui-frame-skin" style={{ borderImageSource: skin ?? 'none' }} />
             <div className="volt-wui-frame-titlebar volt-wui-drag" data-volt-part="window-header" />
             <img alt="" className="volt-wui-frame-icon" draggable={false} src={icon} />

@@ -41,7 +41,10 @@ const DialogBody: FC<{ text: string; isPlaceholder: boolean }> = ({ text, isPlac
     if (isPlaceholder || !hasChatMarkup(text, true))
         return <NativeText nativeResolution transparent background={0xe9e9e1} leading={2} maxWidth={304} text={text} textStyle="u_regular" />;
 
-    return <div className="volt-wui-body-html" dangerouslySetInnerHTML={{ __html: RoomChatFormatter(text, true) }} />;
+    // A dark theme reads the colour of the writer from `--volt-wui-text-color` and makes it lighter.
+    const html = RoomChatFormatter(text, true).replace(/<span style="color: ?([^";]+)">/g, '<span style="color:$1;--volt-wui-text-color:$1">');
+
+    return <div className="volt-wui-body-html" dangerouslySetInnerHTML={{ __html: html }} />;
 };
 
 interface DialogButtonProps {
