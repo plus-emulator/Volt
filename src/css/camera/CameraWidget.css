@@ -1205,3 +1205,23 @@
     color: #777777;
     cursor: default;
 }
+
+/* The editor keeps its fixed AIR size. On phones it is narrower than the screen would allow, so the whole window
+   is drawn smaller instead of being cut off at the right edge. */
+@media (max-width: 600px) {
+    html[data-volt-touch='on'] .volt-camera-editor.volt-card-shell.volt-card-frame-3 {
+        zoom: 0.7;
+    }
+}
+
+@media (max-width: 429px) {
+    html[data-volt-touch='on'] .volt-camera-editor.volt-card-shell.volt-card-frame-3 {
+        zoom: 0.64;
+    }
+}
+
+@media (max-width: 374px) {
+    html[data-volt-touch='on'] .volt-camera-editor.volt-card-shell.volt-card-frame-3 {
+        zoom: 0.58;
+    }
+}
