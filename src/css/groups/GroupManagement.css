@@ -473,17 +473,16 @@ textarea.volt-group-native__input::-webkit-scrollbar {
     width: 278px !important;
     min-width: 278px !important;
     max-width: 278px !important;
-    height: 141px !important;
+    height: auto !important;
     min-height: 141px !important;
-    max-height: 141px !important;
-    padding: 0 !important;
+    padding: 39px 0 11px 33px !important;
     line-height: 1;
     image-rendering: pixelated;
 }
 
 .volt-group-alert .volt-group-alert__ok {
-    left: 114px;
-    top: 106px;
+    position: relative;
+    margin: 10px 0 0 81px;
     width: 50px;
     height: 24px;
     display: flex;
