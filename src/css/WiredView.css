@@ -1350,7 +1350,6 @@
     cursor: default;
 }
 
-/* Existing checkbox artwork is a compatibility skin; Illumina style101 remains pending. */
 .volt-wired__shell-menu-check {
     position: absolute;
     top: 1px;
@@ -1782,6 +1781,35 @@
     grid-template-columns: 12px minmax(0, 1fr) 12px;
     grid-template-rows: 11px minmax(0, 1fr) 11px;
     pointer-events: none;
+}
+
+.volt-wired__shell-menu--illumina {
+    border-radius: 2px;
+    background: #f1f1f1;
+
+    .volt-wired__shell-menu-item,
+    .volt-wired__shell-menu-spacer {
+        background: #d5d5d5;
+    }
+
+    .volt-wired__shell-menu-item:has([data-native-text]) {
+        padding: 2px 11px 0 28px;
+    }
+
+    .volt-wired__shell-menu-item:disabled [data-native-text] {
+        opacity: 0.5;
+    }
+
+    .volt-wired__shell-menu-check {
+        height: 20px;
+        background: url('../assets/images/wired/native/checkbox.png') 0 -23px no-repeat;
+        image-rendering: pixelated;
+    }
+
+    .volt-wired__shell-menu-check.is-checked {
+        background-image: url('../assets/images/wired/native/checkbox.png');
+        background-position: 0 0;
+    }
 }
 
 .volt-wired__shell-menu--volter {
@@ -3685,6 +3713,15 @@ html:not([data-volt-touch='on']) .volt-wired__value-picker-btn {
     overflow: hidden;
     font: 700 11px/13px Ubuntu, sans-serif;
     text-align: center;
+}
+
+/* The fields of an option that is not picked fade once, as a whole. */
+.volt-wired fieldset.is-faded:disabled {
+    opacity: 0.5;
+}
+
+.volt-wired fieldset.is-faded:disabled .habbo-dropmenu {
+    opacity: 1;
 }
 
 /* roomevents/Util.disableSection halves the parts of a section: button frames and splitters stay. */

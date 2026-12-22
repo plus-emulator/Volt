@@ -27,6 +27,7 @@ const useGroupState = () => {
         setGroupCustomize(customize);
     });
 
+    // Once at the start: the renderer draws every group badge from these parts.
     useEffect(() => {
         SendMessageComposer(new GroupBadgePartsComposer());
     }, []);

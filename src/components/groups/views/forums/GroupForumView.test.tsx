@@ -5,7 +5,9 @@ import {
     GetForumStatsMessageComposer,
     GetForumsListMessageComposer,
     GetUnreadForumsCountMessageComposer,
+    GuildForumThreadsEvent,
     MessageEvent,
+    PostThreadMessageEvent,
     UnreadForumsCountMessageEvent,
     UpdateForumReadMarkerEntry,
     UpdateForumReadMarkerMessageComposer
@@ -22,8 +24,7 @@ const state = vi.hoisted(() => ({
     groupInfo: vi.fn(),
     pollPeriod: 300,
     threadList: null as any,
-    threadView: null as any,
-    compose: null as any
+    threadView: null as any
 }));
 
 vi.mock('@volt/renderer', () => {
@@ -50,11 +51,17 @@ vi.mock('@volt/renderer', () => {
         UpdateForumReadMarkerEntry,
         ForumDataMessageEvent: class extends MessageEvent {},
         ForumsListMessageEvent: class extends MessageEvent {},
+        GuildForumThreadsEvent: class extends MessageEvent {},
+        PostMessageMessageEvent: class extends MessageEvent {},
+        PostThreadMessageEvent: class extends MessageEvent {},
+        ThreadMessagesMessageEvent: class extends MessageEvent {},
         UnreadForumsCountMessageEvent: class extends MessageEvent {},
         UpdateThreadMessageEvent: class extends MessageEvent {},
         GetForumsListMessageComposer: class GetForumsListMessageComposer extends Composer {},
         GetForumStatsMessageComposer: class GetForumStatsMessageComposer extends Composer {},
+        GetMessagesMessageComposer: class GetMessagesMessageComposer extends Composer {},
         GetThreadMessageComposer: class GetThreadMessageComposer extends Composer {},
+        GetThreadsMessageComposer: class GetThreadsMessageComposer extends Composer {},
         GetUnreadForumsCountMessageComposer: class GetUnreadForumsCountMessageComposer extends Composer {},
         UpdateForumReadMarkerMessageComposer: class UpdateForumReadMarkerMessageComposer extends Composer {},
         AddLinkEventTracker: (tracker: any) => state.trackers.add(tracker),
@@ -120,13 +127,7 @@ vi.mock('./GroupForumThreadView', () => ({
         return null;
     }
 }));
-vi.mock('./GroupForumComposeView', () => ({
-    GroupForumComposeView: (props: any) => {
-        state.compose = props;
-
-        return null;
-    }
-}));
+vi.mock('./GroupForumComposeView', () => ({ GroupForumComposeView: () => null }));
 vi.mock('./GroupForumSettingsView', () => ({ GroupForumSettingsView: () => null }));
 
 const dispatch = (type: typeof MessageEvent, parser: unknown) => {
@@ -183,6 +184,12 @@ const renderForum = () =>
         </>
     );
 
+// The window opens when both the data and the first threads of the forum are there.
+const answerForum = (groupId: number) => {
+    dispatch(ForumDataMessageEvent, forumData(groupId));
+    dispatch(GuildForumThreadsEvent, { groupId, startIndex: 0, threads: [] });
+};
+
 const sent = (type: unknown) => state.send.mock.calls.map(([composer]) => composer).filter((composer) => composer instanceof (type as any));
 
 beforeEach(() => {
@@ -192,7 +199,6 @@ beforeEach(() => {
     state.pollPeriod = 300;
     state.threadList = null;
     state.threadView = null;
-    state.compose = null;
     useGroupForumUnreadStore.setState({ unreadForumsCount: 0 });
 });
 
@@ -311,14 +317,14 @@ describe('GroupForumView forums list', () => {
         link('groupforum/list/active');
         dispatch(ForumsListMessageEvent, forumsList(0, [forum(5, 0)], 30, 20));
         fireEvent.click(document.querySelector('.volt-forum__forum-header'));
-        dispatch(ForumDataMessageEvent, forumData(5));
+        answerForum(5);
         state.send.mockClear();
 
         fireEvent.click(screen.getByText('leave threads'));
         expect(sent(GetForumsListMessageComposer)).toEqual([new GetForumsListMessageComposer(0, 20, 20)]);
 
         link('groupforum/9');
-        dispatch(ForumDataMessageEvent, forumData(9));
+        answerForum(9);
         state.send.mockClear();
 
         fireEvent.click(screen.getByText('leave threads'));
@@ -331,7 +337,7 @@ describe('GroupForumView forums list', () => {
         renderForum();
 
         link('groupforum/5');
-        dispatch(ForumDataMessageEvent, forumData(5));
+        answerForum(5);
 
         const thread = { threadId: 3, totalMessages: 45, unreadMessagesCount: 5 };
 
@@ -350,13 +356,13 @@ describe('GroupForumView forums list', () => {
         renderForum();
 
         link('groupforum/5');
-        dispatch(ForumDataMessageEvent, forumData(5));
+        answerForum(5);
         act(() => state.threadList.onPageChange(2));
         act(() => state.threadList.onNewThread());
 
         const reloadKey = state.threadList.reloadKey;
 
-        act(() => state.compose.onThreadCreated({ threadId: 8, lastMessageId: 120, totalMessages: 1, unreadMessagesCount: 0 }));
+        dispatch(PostThreadMessageEvent, { groupId: 5, thread: { threadId: 8, lastMessageId: 120, totalMessages: 1, unreadMessagesCount: 0 } });
 
         expect(state.threadList.pageIndex).toBe(0);
         expect(state.threadList.reloadKey).toBe(reloadKey + 1);

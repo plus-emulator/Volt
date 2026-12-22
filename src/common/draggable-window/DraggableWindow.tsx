@@ -18,6 +18,19 @@ import { TouchPresentation, useTouchWindow } from './useTouchWindow';
 
 const CURRENT_WINDOWS: HTMLElement[] = [];
 const POS_MEMORY: Map<Key, { x: number; y: number }> = new Map();
+// The window that was opened or pressed last, null after a press outside the windows.
+let activeWindow: HTMLElement | null = null;
+const DEACTIVATE_LISTENERS: Map<HTMLElement, () => void> = new Map();
+
+const setActiveWindow = (element: HTMLElement | null) => {
+    if (element === activeWindow) return;
+
+    const previous = activeWindow;
+
+    activeWindow = element;
+    DEACTIVATE_LISTENERS.get(previous)?.();
+};
+
 const BOUNDS_THRESHOLD_TOP: number = 0;
 const BOUNDS_THRESHOLD_LEFT: number = 0;
 const DRAG_OUTSIDE_PERCENT: number = 0.8;
@@ -39,6 +52,10 @@ export interface DraggableWindowProps {
     touchPresentation?: TouchPresentation;
     /** Keeps the window above the other windows, also after a click on one of them. For a dialog that waits for an answer. */
     stayOnTop?: boolean;
+    /** A new value brings the open window to the front. */
+    activation?: unknown;
+    /** Called when the window stops being the active one: another window comes to the front, or the user presses outside the windows. */
+    onDeactivate?: () => void;
     /** The public name in `data-volt-window`, for theme CSS. Without it the name is `uniqueKey` without `volt-` at the start. */
     windowName?: string;
     /** The window part inside carries `data-volt-window`, not the outer box. */
@@ -66,6 +83,8 @@ export const DraggableWindow: FC<DraggableWindowProps> = (props) => {
         onPositionChange,
         touchPresentation = 'auto',
         stayOnTop = false,
+        activation,
+        onDeactivate,
         windowName,
         namesItsChild = false
     } = props;
@@ -94,6 +113,8 @@ export const DraggableWindow: FC<DraggableWindowProps> = (props) => {
     }, []);
 
     const moveCurrentWindow = useCallback(() => {
+        setActiveWindow(elementRef.current);
+
         const index = CURRENT_WINDOWS.indexOf(elementRef.current);
         if (index === -1) {
             CURRENT_WINDOWS.push(elementRef.current);
@@ -118,6 +139,35 @@ export const DraggableWindow: FC<DraggableWindowProps> = (props) => {
         },
         [moveCurrentWindow]
     );
+
+    useEffect(() => {
+        if (activation) moveCurrentWindow();
+    }, [activation, moveCurrentWindow]);
+
+    const onDeactivateRef = useRef(onDeactivate);
+
+    useLayoutEffect(() => {
+        onDeactivateRef.current = onDeactivate;
+    });
+
+    const listensToDeactivate = !!onDeactivate;
+
+    useEffect(() => {
+        if (!listensToDeactivate) return;
+
+        const element = elementRef.current;
+        const onPointerDown = (event: PointerEvent) => {
+            if (!(event.target as Element).closest?.('.draggable-window')) setActiveWindow(null);
+        };
+
+        DEACTIVATE_LISTENERS.set(element, () => onDeactivateRef.current?.());
+        document.addEventListener('pointerdown', onPointerDown, true);
+
+        return () => {
+            DEACTIVATE_LISTENERS.delete(element);
+            document.removeEventListener('pointerdown', onPointerDown, true);
+        };
+    }, [listensToDeactivate]);
 
     const clampPosition = useCallback((newX: number, newY: number) => {
         if (unconstrainedPosition) return { x: newX, y: newY };
@@ -150,11 +200,13 @@ export const DraggableWindow: FC<DraggableWindowProps> = (props) => {
         if (!element) return;
 
         CURRENT_WINDOWS.push(element);
+        setActiveWindow(element);
         bringToTop();
 
         return () => {
             const index = CURRENT_WINDOWS.indexOf(element);
             if (index >= 0) CURRENT_WINDOWS.splice(index, 1);
+            if (activeWindow === element) activeWindow = null;
         };
     }, [handleSelector, windowPosition, uniqueKey, disableDrag, offsetLeft, offsetTop, bringToTop]);
 

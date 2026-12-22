@@ -11,8 +11,7 @@ import {
     GroupSummary,
     GuildMembershipsMessageEvent,
     HabboGroupDeactivatedMessageEvent,
-    RejectAllGroupInvitationsComposer,
-    RespondToGroupInvitationComposer
+    RejectAllGroupInvitationsComposer
 } from '@volt/renderer';
 import { FC, useEffect, useReducer, useRef, useState } from 'react';
 import { CreateLinkEvent, HasHabboClub, LocalizeText, NotificationBubbleType, SendMessageComposer } from '../../../../api';
@@ -28,9 +27,12 @@ import createIcon from '../../../../assets/images/groups/wired_add.png';
 import { VoltCardHeaderView, VoltCardView } from '../../../../common';
 import '../../../../common/air/AirWindow.css';
 import { AirSkinButton } from '../../../../common/air/AirSkinButton';
-import { useMessageEvent, useNotification } from '../../../../hooks';
-import { useGroupsWindowStore } from '../../../../state';
-import { GroupSearchBox, GroupText, GroupWindowTitle } from '../GroupNativeLayout';
+import { HabboDropMenuView } from '../../../../common/dropmenu/HabboDropMenuView';
+import { SubpixelText } from '../../../../common/native-text/SubpixelText';
+import { useMessageEvent, useNotification, usePhoneWidth } from '../../../../hooks';
+import { isInvitationAnswerPending, useGroupsWindowStore } from '../../../../state';
+import { answerGroupInvitation } from '../GroupInvitationJobs';
+import { GROUP_SURFACE, GroupSearchBox, GroupText, GroupWindowTitle } from '../GroupNativeLayout';
 import { GroupRow, GroupSummaryData } from './GroupListDataSource';
 import { FIRST_LIST, GroupsOverviewController, INVITATIONS_LIST } from './GroupsOverviewController';
 import { GroupsOverviewRowView } from './GroupsOverviewRowView';
@@ -44,6 +46,8 @@ const NAVIGATION = [
     { list: 2, top: 254, icon: adminIcon, iconX: 9, iconY: 12 },
     { list: 3, top: 298, icon: invitesIcon, iconX: 8, iconY: 13 }
 ];
+
+const SORT_ORDERS = ['name_ascending', 'name_descending', 'oldest_join', 'newest_join', 'member_count', 'member_count_lowest'];
 
 const toSummary = (group: GroupSummary): GroupSummaryData => ({
     groupId: group.groupId,
@@ -65,35 +69,20 @@ const toRow = (entry: GroupListEntry): GroupRow => ({
 
 /** Habbo's groups overview (AIR 44 `groups_overview`, 706 x 636): discover and own group lists, invitations, search and paging. */
 export const GroupsOverviewView: FC<{}> = () => {
-    const isVisible = useGroupsWindowStore((state) => state.isOverviewVisible);
-    const overviewList = useGroupsWindowStore((state) => state.overviewList);
-    const invitationCount = useGroupsWindowStore((state) => state.invitationCount);
+    const store = useGroupsWindowStore();
+    const { isOverviewVisible: isVisible, overviewRequest: request, invitationCount, rejectAllPending } = store;
     const [searchInput, setSearchInput] = useState('');
     const [, changed] = useReducer((value: number) => value + 1, 0);
     const { showConfirm, showSingleBubble } = useNotification();
-    const notifications = useRef({ showConfirm, showSingleBubble });
+    const headerWidth = usePhoneWidth(656, 24);
     const controllerRef = useRef<GroupsOverviewController>(null);
     const listRef = useRef<HTMLDivElement>(null);
-    const wasVisible = useRef(false);
-
-    notifications.current = { showConfirm, showSingleBubble };
+    const isRejectAllAsked = useRef(false);
 
     if (!controllerRef.current) {
         controllerRef.current = new GroupsOverviewController({
-            request: (requestId, listType, chunkIndex, pageSize, query) =>
-                SendMessageComposer(new GetGroupListComposer(requestId, listType, chunkIndex, pageSize, query)),
-            respond: (invitationId, answer) => SendMessageComposer(new RespondToGroupInvitationComposer(invitationId, answer)),
-            rejectAll: () => SendMessageComposer(new RejectAllGroupInvitationsComposer()),
-            notify: (key, link) => notifications.current.showSingleBubble(LocalizeText(key), NotificationBubbleType.INFO, null, link ?? null),
-            confirmRejectAll: (onConfirm, onCancel) =>
-                notifications.current.showConfirm(
-                    LocalizeText('groups.invitation.reject_all.confirm'),
-                    onConfirm,
-                    onCancel,
-                    null,
-                    null,
-                    LocalizeText('groups.invitation.reject_all.title')
-                ),
+            request: (requestId, listType, chunkIndex, pageSize, query, sortOrder) =>
+                SendMessageComposer(new GetGroupListComposer(requestId, listType, chunkIndex, pageSize, query, sortOrder)),
             pendingCount: () => useGroupsWindowStore.getState().invitationCount,
             changed
         });
@@ -104,19 +93,15 @@ export const GroupsOverviewView: FC<{}> = () => {
     useEffect(() => () => controllerRef.current.dispose(), []);
 
     useEffect(() => {
-        if (!isVisible) {
-            wasVisible.current = false;
-            controller.hide();
+        if (!request) return;
 
-            return;
-        }
-
-        if (wasVisible.current) controller.selectList(overviewList);
-        else controller.show(overviewList);
-
-        wasVisible.current = true;
+        controller.show(request.showInvites);
         setSearchInput(controller.search);
-    }, [isVisible, overviewList, controller]);
+    }, [request, controller]);
+
+    useEffect(() => {
+        if (!isVisible) controller.hide();
+    }, [isVisible, controller]);
 
     useEffect(() => {
         if (listRef.current) listRef.current.scrollTop = 0;
@@ -188,8 +173,8 @@ export const GroupsOverviewView: FC<{}> = () => {
     if (!isVisible) return null;
 
     const listType = controller.listType;
-    const store = useGroupsWindowStore.getState();
     const isInvitations = listType === INVITATIONS_LIST;
+    const searchWidth = controller.isPersonalList ? 305 : isInvitations ? 392 : 498;
     const emptyKey = controller.search.length > 0 && (listType === 4 || listType === 5) ? `groups.empty.search.${listType}` : 'groups.empty';
     const status = controller.loading
         ? LocalizeText('groups.loading')
@@ -208,7 +193,35 @@ export const GroupsOverviewView: FC<{}> = () => {
         }
 
         // The creator asks for GetGuildCreationInfo (GroupBuyDataComposer) when it opens.
-        store.setCreatorVisible(true);
+        store.openCreator();
+    };
+
+    const selectList = (list: number) => {
+        controller.selectList(list);
+        setSearchInput(controller.search);
+    };
+
+    const rejectAll = () => {
+        if (isRejectAllAsked.current) return;
+
+        isRejectAllAsked.current = true;
+        showConfirm(
+            LocalizeText('groups.invitation.reject_all.confirm'),
+            () => {
+                const { invitationCount, rejectAllPending, setRejectAllPending } = useGroupsWindowStore.getState();
+
+                isRejectAllAsked.current = false;
+
+                if (invitationCount === 0 || rejectAllPending) return;
+
+                setRejectAllPending(true);
+                SendMessageComposer(new RejectAllGroupInvitationsComposer());
+            },
+            () => (isRejectAllAsked.current = false),
+            LocalizeText('generic.ok'),
+            LocalizeText('generic.cancel'),
+            LocalizeText('groups.invitation.reject_all.title')
+        );
     };
 
     const changeSearch = (value: string) => {
@@ -224,36 +237,39 @@ export const GroupsOverviewView: FC<{}> = () => {
             isResizable={false}
             role="dialog"
             uniqueKey="groups-overview"
+            activation={request}
         >
-            <VoltCardHeaderView headerText="" onCloseClick={() => store.setOverviewVisible(false)} />
+            <VoltCardHeaderView headerText="" onCloseClick={store.closeOverview} />
             <GroupWindowTitle title={LocalizeText('groups.title')} width={706} />
             <div className="volt-groups-overview__header">
                 <div className="volt-groups-overview__header-inner">
                     <img alt="" className="volt-groups-overview__pattern" draggable={false} src={headerPattern} />
-                    <GroupText
-                        align="center"
-                        blend="screen"
-                        overrides={{ color: 0xffffff, size: 16 }}
+                    <SubpixelText
+                        transparent
+                        align="paragraph"
+                        background={0x235061}
+                        color={0xffffff}
+                        style={{ position: 'absolute', left: 22, top: 17 }}
                         text={LocalizeText(`groups.list.${listType}`)}
-                        textStyle="u_bold"
-                        width={656}
-                        x={22}
-                        y={17}
+                        textStyle="u_headline_medium"
+                        width={headerWidth}
                     />
-                    <GroupText
-                        align="center"
-                        blend="screen"
-                        overrides={{ color: 0xeaf4f5 }}
+                    <SubpixelText
+                        transparent
+                        align="paragraph"
+                        background={0x235061}
+                        color={0xeaf4f5}
+                        style={{ position: 'absolute', left: 22, top: 43 }}
                         text={LocalizeText(`groups.list.description.${listType}`)}
-                        width={656}
-                        x={22}
-                        y={43}
+                        // The longest description needs 365px.
+                        textStyle={headerWidth < 366 ? 'u_regular_11' : 'u_regular'}
+                        width={headerWidth}
                     />
                     <button
                         className="volt-groups-overview__settings"
                         title={LocalizeText('groups.settings.title')}
                         type="button"
-                        onClick={() => store.setInvitationSettingsVisible(true)}
+                        onClick={store.openInvitationSettings}
                     >
                         <img alt="" draggable={false} src={settingsIcon} />
                     </button>
@@ -285,7 +301,7 @@ export const GroupsOverviewView: FC<{}> = () => {
                             key={item.list}
                             className={`volt-groups-overview__nav${isSelected ? ' is-selected' : ''}`}
                             style={{ top: item.top }}
-                            onClick={() => store.setOverviewList(item.list)}
+                            onClick={() => selectList(item.list)}
                         >
                             <span className="volt-groups-overview__nav-selection air-border-filled" />
                             <img
@@ -331,46 +347,56 @@ export const GroupsOverviewView: FC<{}> = () => {
                 className="volt-groups-overview__search"
                 maxLength={30}
                 placeholder={LocalizeText('groups.search')}
-                width={isInvitations ? 392 : 498}
+                width={searchWidth}
                 value={searchInput}
                 onChange={changeSearch}
                 onSubmit={() => controller.submitSearch()}
             />
+            {controller.isPersonalList && (
+                <HabboDropMenuView
+                    className="volt-groups-overview__sort"
+                    label={LocalizeText(`groups.sort.${SORT_ORDERS[controller.sortOrder]}`)}
+                    nativeCaption
+                    options={SORT_ORDERS.map((name, value) => ({ value, label: LocalizeText(`groups.sort.${name}`) }))}
+                    skinStyle={3}
+                    value={controller.sortOrder}
+                    onSelect={(value) => controller.selectSortOrder(value)}
+                />
+            )}
             {isInvitations && (
                 <AirSkinButton
                     caption={LocalizeText('groups.invitation.reject_all')}
                     className="volt-groups-overview__reject-all"
-                    disabled={invitationCount === 0 || controller.rejectAllPending}
+                    disabled={invitationCount === 0 || rejectAllPending}
                     height={29}
                     skinColor={0xd94036}
                     textStyle="button_shiny_regular_white"
-                    onClick={() => controller.rejectAll()}
+                    onClick={rejectAll}
                 />
             )}
-            <div className="volt-groups-overview__list air-border-filled">
-                <div ref={listRef} className={`volt-groups-overview__rows${controller.loading ? ' is-disabled' : ''}`}>
+            <div className={`volt-groups-overview__list air-border-filled${controller.loading ? ' is-disabled' : ''}`}>
+                <div ref={listRef} className="volt-groups-overview__rows">
                     {controller.entries.map((row) => (
                         <GroupsOverviewRowView
                             key={row.invitationId || row.groupId}
-                            answerPending={controller.isAnswerPending(row.invitationId)}
+                            answerPending={isInvitationAnswerPending(store, row.invitationId)}
                             disabled={controller.loading}
-                            listType={listType}
+                            listType={controller.entriesListType}
                             row={row}
-                            onRespond={(accept) => controller.respond(row.invitationId, accept)}
+                            onRespond={(accept) => answerGroupInvitation(row.invitationId, accept)}
                         />
                     ))}
                 </div>
             </div>
             {!!status && (
-                <GroupText
-                    align="center"
+                <SubpixelText
+                    align="paragraph"
                     background={0xd5d6cd}
                     className="volt-groups-overview__status"
-                    overrides={{ color: 0x64665a }}
+                    color={0x64665a}
                     text={status}
+                    textStyle="u_regular"
                     width={478}
-                    x={205}
-                    y={369}
                 />
             )}
             <AirSkinButton
@@ -380,17 +406,18 @@ export const GroupsOverviewView: FC<{}> = () => {
                 height={27}
                 onClick={() => controller.changePage(-1)}
             />
-            <GroupText
-                align="center"
-                overrides={{ color: 0x626457 }}
+            <SubpixelText
+                align="paragraph"
+                background={GROUP_SURFACE}
+                className="volt-groups-overview__page-text"
+                color={0x626457}
                 text={LocalizeText(
                     'groups.page',
                     ['page', 'pages', 'total'],
                     [String(controller.pageIndex + 1), String(controller.pageCount), String(controller.totalResults)]
                 )}
+                textStyle="u_regular"
                 width={302}
-                x={293}
-                y={602}
             />
             <AirSkinButton
                 caption={LocalizeText('groups.next')}

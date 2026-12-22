@@ -134,6 +134,7 @@ import './css/touch/TouchWired.css';
 import './css/touch/TouchWiredTools.css';
 import './css/touch/TouchFloorplan.css';
 import './css/touch/TouchQuests.css';
+import './css/touch/TouchGroups.css';
 import './css/common/ClassicScrollbar.css';
 
 // bootstrap.ts mounts the app once the configuration has loaded.

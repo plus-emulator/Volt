@@ -36,7 +36,9 @@ interface GroupManagementWindowProps {
     description: string;
     headerImageStep: number;
     uniqueKey: string;
+    activation: unknown;
     onClose: () => void;
+    onDeactivate?: () => void;
     tabs?: ReactNode;
     children: ReactNode;
 }
@@ -48,7 +50,9 @@ export const GroupManagementWindow: FC<GroupManagementWindowProps> = ({
     description,
     headerImageStep,
     uniqueKey,
+    activation,
     onClose,
+    onDeactivate,
     tabs = null,
     children
 }) =>
@@ -66,6 +70,8 @@ export const GroupManagementWindow: FC<GroupManagementWindowProps> = ({
                 isResizable={false}
                 role="dialog"
                 uniqueKey={uniqueKey}
+                activation={activation}
+                onDeactivate={onDeactivate}
             >
                 <VoltCardHeaderView headerText="" onCloseClick={onClose} />
                 <GroupWindowTitle title={LocalizeText('group.window.title')} width={392} />
@@ -112,7 +118,6 @@ export const GroupManagementWindow: FC<GroupManagementWindowProps> = ({
                     />
                     <GroupText
                         background={GROUP_HEADER_SURFACE}
-                        height={24}
                         overrides={flatText(20, { bold: true, color: 0xffffff })}
                         text={caption}
                         width={263}

@@ -1047,6 +1047,10 @@ html[data-volt-touch='on'] .volt-wired :is(.volt-wired__furni-pick-btn, .volt-wi
     min-height: 38px !important;
     border: 1px solid #8a8a8a !important;
     border-radius: 4px !important;
+}
+
+/* A chosen one keeps the colour of its kind. */
+html[data-volt-touch='on'] .volt-wired :is(.volt-wired__furni-pick-btn, .volt-wired__mini-icon-btn, .volt-wired__selection-toggle, .volt-wired__give-var-target):not(.is-active) {
     background: linear-gradient(180deg, #fff 0%, #e4e4e4 100%) !important;
 }
 

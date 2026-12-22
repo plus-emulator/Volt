@@ -4,6 +4,7 @@ import { LocalizeText, SendMessageComposer } from '../../../../../api';
 import { centredResizeX, useAirButton } from '../../../../../common/air/AirSkinButton';
 import { NativeText } from '../../../../../common/native-text/NativeText';
 import { useCatalogData, useCatalogUiState, useUserGroups } from '../../../../../hooks';
+import { useGroupsWindowStore } from '../../../../../state';
 
 interface CatalogGuildSelectorWidgetViewProps {
     /** GuildForumSelectorCatalogWidget: the selector of the group forum page (layout guild_forum). */
@@ -42,10 +43,12 @@ export const CatalogGuildSelectorWidgetView: FC<CatalogGuildSelectorWidgetViewPr
     const { setPurchaseOptions = null } = useCatalogUiState();
     const { data: allGroups = null } = useUserGroups();
 
-    // GuildMembershipsController.registerGuildSelectorWidget: every selector asks for the user's groups again (GetGuildMemberships 384).
+    const savedLooks = useGroupsWindowStore((state) => state.savedLooks);
+
+    // GuildMembershipsController: every selector asks for the user's groups again (GetGuildMemberships 384), and again after a save in the manage window.
     useEffect(() => {
         SendMessageComposer(new CatalogGroupsComposer());
-    }, []);
+    }, [savedLooks]);
 
     const groups = useMemo(() => {
         if (!allGroups || !forumSelector) return allGroups;

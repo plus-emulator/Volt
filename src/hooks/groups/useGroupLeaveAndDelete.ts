@@ -81,8 +81,8 @@ export const useGroupLeaveAndDelete = (group: GroupInformationParser, onLeft: ()
                 SendMessageComposer(new GroupDeleteComposer(groupId));
             },
             null,
-            null,
-            null,
+            LocalizeText('generic.ok'),
+            LocalizeText('generic.cancel'),
             LocalizeText('group.deleteconfirm.title')
         );
     };

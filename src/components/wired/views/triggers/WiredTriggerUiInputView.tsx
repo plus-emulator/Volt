@@ -1,5 +1,5 @@
 import { FC, useEffect, useMemo, useState } from 'react';
-import { LocalizeText, WiredFurniType } from '../../../../api';
+import { LocalizeText, NotificationAlertType, WiredFurniType } from '../../../../api';
 import inputRemoveIcon from '../../../../assets/images/wired-ui/input-remove.png';
 import { useNotification, useWired } from '../../../../hooks';
 import { WiredUiSources } from '../common/WiredUiSources';
@@ -101,7 +101,7 @@ export const WiredTriggerUiInputView: FC<{}> = () => {
     const validate = () => {
         if (isValidSelection(values)) return true;
 
-        simpleAlert?.(LocalizeText('wired.ui.input.invalid_selection'), null, null, null, LocalizeText('wiredfurni.error.title'));
+        simpleAlert?.(LocalizeText('wired.ui.input.invalid_selection'), NotificationAlertType.WINDOW, null, null, LocalizeText('wiredfurni.error.title'));
 
         return false;
     };

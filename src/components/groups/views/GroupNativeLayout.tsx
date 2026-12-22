@@ -26,6 +26,8 @@ interface GroupTextProps {
     wrap?: boolean;
     /** Draw the glyphs onto a skin instead of a flat surface: black text multiplies over white, white text screens over black. */
     blend?: 'multiply' | 'screen';
+    /** For text on a surface that fades. */
+    transparent?: boolean;
     className?: string;
     onClick?: () => void;
 }
@@ -47,6 +49,7 @@ export const GroupText: FC<GroupTextProps> = ({
     leading,
     wrap = false,
     blend,
+    transparent = false,
     className = '',
     onClick
 }) =>
@@ -89,6 +92,7 @@ export const GroupText: FC<GroupTextProps> = ({
                 overrides={overrides}
                 text={toNativeText(text)}
                 textStyle={textStyle}
+                transparent={transparent}
             />
         </div>
     );
@@ -98,7 +102,7 @@ export const GroupText: FC<GroupTextProps> = ({
 export const flatText = (size: number, extra: Partial<NativeFontStyle> = {}): Partial<NativeFontStyle> => ({ size, sharpness: 0, thickness: 0, ...extra });
 
 interface GroupBoxProps {
-    kind: 'white' | 'outline' | 'yellow' | 'red' | 'gray' | 'cc' | 'slot' | 'tan' | 'dark';
+    kind: 'white' | 'outline' | 'yellow' | 'red' | 'gray' | 'cc' | 'slot' | 'tan' | 'muted' | 'hovered' | 'dark';
     onClick?: () => void;
     x: number;
     y: number;
@@ -108,11 +112,25 @@ interface GroupBoxProps {
     children?: ReactNode;
 }
 
-/** border style 0 (white, or tinted 0xffc300 / 0xcc0000 / 0xaaaaaa), 5 (outline), or style 3 (slot) white or tinted 0xe9e9e1 / 0xbebba5. */
+/** border style 0 (white, or tinted 0xffc300 / 0xcc0000 / 0xaaaaaa), 5 (outline), or style 3 (slot) white or tinted 0xe9e9e1 / 0xd6d7ce / 0xd8d6c9 / 0xbebba5. */
 export const GroupBox: FC<GroupBoxProps> = ({ kind, x, y, width, height, className = '', onClick, children }) => (
     <div className={`volt-group-native__box is-${kind} ${className}`} style={{ left: x, top: y, width, height }} onClick={onClick}>
         {children}
     </div>
+);
+
+interface GroupCheckProps {
+    checked: boolean;
+    kind: 'radio' | 'checkbox';
+    label?: string;
+    x: number;
+    y: number;
+    onSelect: () => void;
+}
+
+/** radiobutton and checkbox style 0 (habbo_skin_button_radio, habbo_skin_button_checkbox). */
+export const GroupCheck: FC<GroupCheckProps> = ({ checked, kind, label, x, y, onSelect }) => (
+    <button aria-checked={checked} aria-label={label} className={`volt-group-native__check is-${kind}${checked ? ' is-checked' : ''}`} role={kind} style={{ left: x, top: y }} type="button" onClick={onSelect} />
 );
 
 interface GroupButtonProps {
@@ -163,6 +181,7 @@ interface GroupInputProps {
     inset?: number;
     /** AIR InfoText: shown as the field's own text while the field is empty and not focused. */
     infoText?: string;
+    isReadOnly?: boolean;
     onChange: (value: string) => void;
 }
 
@@ -171,7 +190,7 @@ interface GroupInputProps {
  * sit inside the field (overflow, unsupported glyphs), so caret, selection, scrolling and IME stay the browser's; at rest the
  * v75 raster is drawn over the input.
  */
-export const GroupInput: FC<GroupInputProps> = ({ label, value, maxLength, x, y, width, height, multiline = false, plain = false, fontSize = 13, inset = 1, infoText = '', onChange }) =>
+export const GroupInput: FC<GroupInputProps> = ({ label, value, maxLength, x, y, width, height, multiline = false, plain = false, fontSize = 13, inset = 1, infoText = '', isReadOnly = false, onChange }) =>
 {
     const overlayRef = useRef<HTMLDivElement>(null);
     const [isEditing, setIsEditing] = useState(false);
@@ -206,11 +225,14 @@ export const GroupInput: FC<GroupInputProps> = ({ label, value, maxLength, x, y,
     }, [value, infoText, isEditing, width, height, multiline]);
 
     const shownText = value.length > 0 || isEditing ? value : infoText;
+    // The field draws its border on the pixel after its right and bottom edge.
+    const borderSize = plain ? 0 : 1;
     const showRaster = !isEditing && rasterFits && shownText.length > 0;
     const inputProps = {
         'aria-label': label,
         className: 'volt-group-native__input' + (showRaster ? ' is-raster' : ''),
         maxLength,
+        readOnly: isReadOnly,
         style: plain ? { fontSize, lineHeight: Math.round(fontSize * 1.25) + 'px', paddingLeft: inset, paddingRight: inset } : undefined,
         value,
         onBlur: () => setIsEditing(false),
@@ -218,7 +240,7 @@ export const GroupInput: FC<GroupInputProps> = ({ label, value, maxLength, x, y,
     };
 
     return (
-        <div className={`volt-group-native__field${multiline ? ' is-multiline' : ''}${plain ? ' is-plain' : ''}${plain && value.length === 0 ? ' is-empty' : ''}`} style={{ left: x, top: y, width, height }}>
+        <div className={`volt-group-native__field${multiline ? ' is-multiline' : ''}${plain ? ' is-plain' : ''}${plain && value.length === 0 ? ' is-empty' : ''}`} style={{ left: x, top: y, width: width + borderSize, height: height + borderSize }}>
             {multiline ? (
                 <textarea {...inputProps} onChange={(event) => onChange(event.target.value)} />
             ) : (

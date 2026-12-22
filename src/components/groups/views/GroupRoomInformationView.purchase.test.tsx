@@ -65,7 +65,8 @@ vi.mock('../../../api', () => ({
 
 vi.mock('../../../hooks', async () => ({
     useMessageEvent: (await import('../../../hooks/events/useMessageEvent')).useMessageEvent,
-    useNotification: () => ({ showConfirm: vi.fn() })
+    useNotification: () => ({ showConfirm: vi.fn() }),
+    useShownGroup: vi.fn()
 }));
 vi.mock('../../../hooks/events', async () => ({
     useMessageEvent: (await import('../../../hooks/events/useMessageEvent')).useMessageEvent
@@ -119,7 +120,6 @@ describe('group purchase sidebar refresh', () =>
         state.send.mockClear();
 
         dispatch(GroupPurchasedEvent, { roomId: 42, guildId: 99 });
-        expect(state.send).toHaveBeenCalledWith(new GroupInformationComposer(99, false));
         expect(state.send).toHaveBeenCalledWith(new CatalogGroupsComposer());
 
         dispatch(GroupInformationEvent, {

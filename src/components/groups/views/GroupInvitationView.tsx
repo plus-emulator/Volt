@@ -1,118 +1,105 @@
-import { GroupInvitationActionResultEvent, GroupInvitationChangedEvent, GroupSummary, RespondToGroupInvitationComposer } from '@volt/renderer';
+import { GroupInvitationActionResultEvent, GroupInvitationChangedEvent } from '@volt/renderer';
 import { FC, useRef, useState } from 'react';
-import { LocalizeText, NotificationBubbleType, SendMessageComposer } from '../../../api';
+import { LocalizeText, NotificationBubbleType } from '../../../api';
 import { LayoutBadgeImageView, VoltCardHeaderView, VoltCardView } from '../../../common';
 import { AirSkinButton } from '../../../common/air/AirSkinButton';
-import { AirCheckbox } from '../../../common/air/AirWindow';
 import { HabboDropMenuView } from '../../../common/dropmenu/HabboDropMenuView';
-import { useMessageEvent, useNotification } from '../../../hooks';
-import { GroupText, GroupWindowTitle } from './GroupNativeLayout';
-
-interface GroupInvitation {
-    invitationId: number;
-    roomId: number;
-    group: GroupSummary;
-}
+import { useMessageEvent, useNotification, usePhoneWidth } from '../../../hooks';
+import { GroupInvitation, isInvitationAnswerPending, useGroupsWindowStore } from '../../../state';
+import { answerGroupInvitation } from './GroupInvitationJobs';
+import { GroupCheck, GroupText, GroupWindowTitle } from './GroupNativeLayout';
 
 const SCOPE_ROOM = 0;
 const SCOPE_ALL = 1;
-const HEADER_COLOR = 0xd5e3e8;
+const HEADER_COLOR = 0xd4e2e7;
 
 /** AIR 44 group_invitation: one popup at a time for the invitations sent in a room; the others only notify. */
 export const GroupInvitationView: FC<{}> = () => {
-    const [queue, setQueue] = useState<GroupInvitation[]>([]);
+    const invitation = useGroupsWindowStore((state) => state.shownInvitation);
+    const pending = useGroupsWindowStore((state) => isInvitationAnswerPending(state, invitation?.invitationId));
     const [isSuppressed, setIsSuppressed] = useState(false);
     const [scope, setScope] = useState(SCOPE_ROOM);
-    const [pending, setPending] = useState(false);
     const [errorCode, setErrorCode] = useState(0);
+    const queue = useRef<GroupInvitation[]>([]);
     // "Do not show again during this session" lasts until the next login.
     const suppressedRooms = useRef(new Set<number>());
     const suppressedEverywhere = useRef(false);
     const { showSingleBubble } = useNotification();
-    const invitation = queue[0] ?? null;
+    const contentWidth = usePhoneWidth(422, 44);
+    const headingWidth = usePhoneWidth(320, 146);
 
+    const isRoomSuppressed = (roomId: number) => suppressedEverywhere.current || suppressedRooms.current.has(roomId);
+    const notify = () => showSingleBubble(LocalizeText('groups.invitation.notification'), NotificationBubbleType.INFO, null, 'groups/invites');
+
+    /** Shows the next waiting invitation as a new popup; the suppressed ones before it only notify. */
     const showNext = () => {
-        setQueue((current) => current.slice(1));
+        let next = queue.current.shift() ?? null;
+
+        while (next && isRoomSuppressed(next.roomId)) {
+            notify();
+            next = queue.current.shift() ?? null;
+        }
+
         setIsSuppressed(false);
         setScope(SCOPE_ROOM);
-        setPending(false);
         setErrorCode(0);
+        useGroupsWindowStore.getState().setShownInvitation(next);
     };
 
     const removeInvitation = (invitationId: number) => {
-        if (invitationId === invitation?.invitationId) showNext();
-        else setQueue((current) => current.filter((entry) => entry.invitationId !== invitationId));
+        queue.current = queue.current.filter((entry) => entry.invitationId !== invitationId);
+
+        if (useGroupsWindowStore.getState().shownInvitation?.invitationId === invitationId) showNext();
     };
 
     const applySuppression = (checked: boolean, nextScope: number) => {
         setIsSuppressed(checked);
         setScope(nextScope);
 
-        suppressedRooms.current.delete(invitation.roomId);
-        suppressedEverywhere.current = false;
+        suppressedEverywhere.current = checked && nextScope === SCOPE_ALL;
 
-        if (!checked) return;
-
-        if (nextScope === SCOPE_ALL) suppressedEverywhere.current = true;
-        else suppressedRooms.current.add(invitation.roomId);
+        if (checked && nextScope === SCOPE_ROOM) suppressedRooms.current.add(invitation.roomId);
+        else suppressedRooms.current.delete(invitation.roomId);
     };
 
     useMessageEvent<GroupInvitationChangedEvent>(GroupInvitationChangedEvent, (event) => {
-        const parser = event.getParser();
+        const { change, invitationId, roomId, group } = event.getParser();
+        const shown = useGroupsWindowStore.getState().shownInvitation;
 
-        if (parser.change !== 0) {
-            removeInvitation(parser.invitationId);
-
-            return;
-        }
-
-        if (!parser.roomId || suppressedEverywhere.current || suppressedRooms.current.has(parser.roomId)) {
-            showSingleBubble(LocalizeText('groups.invitation.notification'), NotificationBubbleType.INFO, null, 'groups/invites');
+        if (change === 1) {
+            removeInvitation(invitationId);
 
             return;
         }
 
-        setQueue((current) =>
-            current.some((entry) => entry.invitationId === parser.invitationId)
-                ? current
-                : [...current, { invitationId: parser.invitationId, roomId: parser.roomId, group: parser.group }]
-        );
+        if (shown?.invitationId === invitationId || queue.current.some((entry) => entry.invitationId === invitationId)) return;
+
+        if (!roomId || isRoomSuppressed(roomId)) {
+            notify();
+
+            return;
+        }
+
+        queue.current.push({ invitationId, roomId, group });
+
+        if (!shown) showNext();
     });
 
     useMessageEvent<GroupInvitationActionResultEvent>(GroupInvitationActionResultEvent, (event) => {
-        const parser = event.getParser();
+        const { action, resultCode, keepInvitation, invitationId } = event.getParser();
 
-        if (parser.action === 3) {
-            if (parser.resultCode === 0) setQueue([]);
+        if (action === 3) {
+            if (resultCode !== 0) return;
 
-            return;
-        }
-
-        const isShown = parser.invitationId === invitation?.invitationId;
-
-        if (isShown) setPending(false);
-
-        if (parser.keepInvitation) {
-            if (isShown && parser.resultCode !== 0) setErrorCode(parser.resultCode);
-
-            return;
-        }
-
-        removeInvitation(parser.invitationId);
-
-        // The overview reports its own answers; an error for the shown invitation is reported here once it is gone.
-        if (isShown && parser.resultCode !== 0) {
-            showSingleBubble(LocalizeText(`groups.result.${parser.resultCode}`), NotificationBubbleType.INFO, null, 'groups/invites');
-        }
+            queue.current = [];
+            showNext();
+        } else if (!keepInvitation) removeInvitation(invitationId);
+        else if (resultCode !== 0 && useGroupsWindowStore.getState().shownInvitation?.invitationId === invitationId) setErrorCode(resultCode);
     });
 
     if (!invitation) return null;
 
-    const answer = (value: number) => {
-        setPending(true);
-        setErrorCode(0);
-        SendMessageComposer(new RespondToGroupInvitationComposer(invitation.invitationId, value));
-    };
+    const answer = (accept: boolean) => answerGroupInvitation(invitation.invitationId, accept);
 
     return (
         <VoltCardView
@@ -122,6 +109,7 @@ export const GroupInvitationView: FC<{}> = () => {
             isResizable={false}
             role="dialog"
             uniqueKey="group-invitation"
+            activation={invitation}
         >
             <VoltCardHeaderView headerText="" onCloseClick={showNext} />
             <GroupWindowTitle title={LocalizeText('groups.invitation.title')} width={450} />
@@ -136,7 +124,7 @@ export const GroupInvitationView: FC<{}> = () => {
                             className="is-static"
                             overrides={{ color: 0x335969 }}
                             text={LocalizeText('groups.invitation.question')}
-                            width={320}
+                            width={headingWidth}
                             wrap
                             x={0}
                             y={0}
@@ -146,7 +134,7 @@ export const GroupInvitationView: FC<{}> = () => {
                             className="is-static"
                             overrides={{ size: 16, bold: true, color: 0x173f50 }}
                             text={invitation.group.name}
-                            width={320}
+                            width={headingWidth}
                             wrap
                             x={0}
                             y={0}
@@ -157,7 +145,7 @@ export const GroupInvitationView: FC<{}> = () => {
                                 className="is-static"
                                 overrides={{ color: 0x335969 }}
                                 text={invitation.group.description}
-                                width={303}
+                                width={Math.min(303, headingWidth)}
                                 wrap
                                 x={0}
                                 y={0}
@@ -170,7 +158,7 @@ export const GroupInvitationView: FC<{}> = () => {
                         className="is-static"
                         overrides={{ color: 0xc42f3d }}
                         text={LocalizeText(`groups.result.${errorCode}`)}
-                        width={422}
+                        width={contentWidth}
                         wrap
                         x={0}
                         y={0}
@@ -183,7 +171,7 @@ export const GroupInvitationView: FC<{}> = () => {
                         height={30}
                         kind="shiny-thick-green"
                         style={{ width: 100 }}
-                        onClick={() => answer(0)}
+                        onClick={() => answer(true)}
                     />
                     <AirSkinButton
                         caption={LocalizeText('groups.invitation.reject')}
@@ -191,7 +179,7 @@ export const GroupInvitationView: FC<{}> = () => {
                         height={30}
                         kind="shiny"
                         style={{ width: 100 }}
-                        onClick={() => answer(1)}
+                        onClick={() => answer(false)}
                     />
                     <AirSkinButton
                         caption={LocalizeText('groups.invitation.later')}
@@ -203,10 +191,13 @@ export const GroupInvitationView: FC<{}> = () => {
                     />
                 </div>
                 <div className="volt-group-invitation__preferences">
-                    <AirCheckbox
+                    <GroupCheck
                         checked={isSuppressed}
-                        className="volt-group-invitation__checkbox"
-                        onChange={(event) => applySuppression(event.target.checked, scope)}
+                        kind="checkbox"
+                        label={LocalizeText('groups.invitation.suppress.session')}
+                        x={0}
+                        y={13}
+                        onSelect={() => applySuppression(!isSuppressed, scope)}
                     />
                     <div className="volt-group-invitation__suppress" onClick={() => applySuppression(!isSuppressed, scope)}>
                         <GroupText
@@ -221,6 +212,7 @@ export const GroupInvitationView: FC<{}> = () => {
                         className="volt-group-invitation__scope"
                         disabled={!isSuppressed}
                         label={LocalizeText('groups.invitation.suppress.session')}
+                        popupClassName="volt-group-native__dropmenu-popup"
                         options={[
                             { value: SCOPE_ROOM, label: LocalizeText('groups.invitation.suppress.scope.room') },
                             { value: SCOPE_ALL, label: LocalizeText('groups.invitation.suppress.scope.all') }

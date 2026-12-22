@@ -3,6 +3,8 @@ import { CreateLinkEvent, LocalizeText } from '../../../../api';
 import { LayoutBadgeImageView } from '../../../../common';
 import { AirSkinButton } from '../../../../common/air/AirSkinButton';
 import { NativeText } from '../../../../common/native-text/NativeText';
+import { SubpixelText } from '../../../../common/native-text/SubpixelText';
+import { usePhoneWidth } from '../../../../hooks';
 import { GroupText } from '../GroupNativeLayout';
 import { GroupRow } from './GroupListDataSource';
 import { INVITATIONS_LIST, NEW_LIST } from './GroupsOverviewController';
@@ -28,6 +30,7 @@ interface GroupsOverviewRowViewProps {
 
 /** One `group_row` of the groups overview, 474 x 123 (484 wide while the list has no scrollbar); the description grows it. */
 export const GroupsOverviewRowView: FC<GroupsOverviewRowViewProps> = ({ row, listType, disabled, answerPending, onRespond }) => {
+    const descriptionWidth = usePhoneWidth(430, 66);
     const isInvitation = row.invitationId !== 0;
     const showRole = isInvitation || row.role !== 0;
     const showHomeRoom = listType !== INVITATIONS_LIST && row.homeRoomId > 0;
@@ -54,8 +57,8 @@ export const GroupsOverviewRowView: FC<GroupsOverviewRowViewProps> = ({ row, lis
                         <LayoutBadgeImageView badgeCode={row.badgeCode} isGroup={true} />
                     </div>
                     <div className="volt-groups-overview-row__heading">
-                        <NativeText clipToWindow background={0xffffff} maxWidth={259} overrides={{ color: 0x24251f }} text={row.name} textStyle="u_bold" />
-                        <NativeText
+                        <NativeText transparent clipToWindow background={0xffffff} maxWidth={259} overrides={{ color: 0x24251f }} text={row.name} textStyle="u_bold" />
+                        <NativeText transparent
                             background={0xffffff}
                             overrides={{ color: 0x696a60 }}
                             text={LocalizeText('groups.members', ['count'], [String(row.memberCount)])}
@@ -67,11 +70,11 @@ export const GroupsOverviewRowView: FC<GroupsOverviewRowViewProps> = ({ row, lis
                             className="volt-groups-overview-row__role air-border-filled"
                             style={{ '--air-border-color': `#${roleFill.toString(16).padStart(6, '0')}` } as CSSProperties}
                         >
-                            <NativeText
-                                align="center"
+                            <SubpixelText
+                                align="paragraph"
                                 background={roleFill}
                                 className="volt-groups-overview-row__role-text"
-                                overrides={{ color: 0x46565b }}
+                                color={0x46565b}
                                 text={LocalizeText(isInvitation ? 'groups.role.invited' : `groups.role.${row.role}`)}
                                 textStyle="u_regular"
                                 transparent
@@ -83,10 +86,10 @@ export const GroupsOverviewRowView: FC<GroupsOverviewRowViewProps> = ({ row, lis
             </div>
             <div className="volt-groups-overview-row__description">
                 {!!row.description && (
-                    <NativeText
+                    <NativeText transparent
                         clipToWindow
                         background={0xffffff}
-                        maxWidth={430}
+                        maxWidth={descriptionWidth}
                         overrides={{ color: 0x51524a }}
                         text={row.description.replace(/\r\n?/g, '\n')}
                         textStyle="u_regular"
@@ -97,12 +100,13 @@ export const GroupsOverviewRowView: FC<GroupsOverviewRowViewProps> = ({ row, lis
                 <span className="volt-groups-overview-row__line" />
                 {showHomeRoom && (
                     <div className="volt-groups-overview-row__home" onClick={() => CreateLinkEvent(`navigator/goto/${row.homeRoomId}`)}>
-                        <GroupText background={0xffffff} overrides={{ color: 0x267b91, underline: true }} text={LocalizeText('groups.home_room')} x={0} y={2} />
+                        <GroupText transparent background={0xffffff} overrides={{ color: 0x267b91, underline: true }} text={LocalizeText('groups.home_room')} x={0} y={2} />
                     </div>
                 )}
                 {showMetadata && (
                     <div className={`volt-groups-overview-row__metadata${isInvitation ? ' is-invitation' : ''}`} title={metadataTooltip}>
                         <GroupText
+                            transparent
                             background={0xffffff}
                             overrides={isInvitation ? { color: 0x626457, size: 11 } : { color: 0x4d7545 }}
                             text={metadata}
@@ -115,6 +119,7 @@ export const GroupsOverviewRowView: FC<GroupsOverviewRowViewProps> = ({ row, lis
                     <div className="volt-groups-overview-row__actions">
                         <AirSkinButton
                             caption={LocalizeText('groups.invitation.accept')}
+                            className="volt-groups-overview-row__accept"
                             disabled={disabled || answerPending}
                             height={25}
                             skinColor={0x478c27}

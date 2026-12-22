@@ -1,9 +1,9 @@
 import { ExtendedForumData, UpdateForumSettingsMessageComposer } from '@volt/renderer';
-import { FC, useRef, useState } from 'react';
-import { CreateLinkEvent, LocalizeText, SendMessageComposer } from '../../../../api';
+import { FC, useEffect, useState } from 'react';
+import { CreateLinkEvent, GetGroupInformation, LocalizeText, SendMessageComposer } from '../../../../api';
 import { LayoutBadgeImageView } from '../../../../common';
 import { flatText, GroupText } from '../GroupNativeLayout';
-import { FORUM_HEADER, ForumButton, ForumFrame } from './GroupForumLayout';
+import { FORUM_HEADER, ForumButton, ForumFrame, useBesideForum } from './GroupForumLayout';
 
 // Permission levels: 0 everybody, 1 group members, 2 group administrators, 3 the owner.
 const OPTION_KEYS = [
@@ -37,47 +37,35 @@ const limitLevels = ([read, postMessage, postThread, moderate]: number[]): numbe
     return [read, limitedPostMessage, Math.max(limitedPostMessage, postThread), Math.max(2, moderate)];
 };
 
+const savedLevels = (forum: ExtendedForumData) => limitLevels([forum.readPermissions, forum.postMessagePermissions, forum.postThreadPermissions, forum.moderatePermissions]);
+
 /** The lowest level each section can take; the options below it are disabled at half alpha. */
 const minimumLevels = (levels: number[]): number[] => [0, levels[0], levels[1], 2];
 
 interface GroupForumSettingsViewProps {
-    forumData: ExtendedForumData;
-    groupId: number;
-    /** The newest forum data of the group, read when OK is pressed. */
-    readForumData: () => ExtendedForumData | null;
-    initialPosition: { x: number; y: number };
+    settings: { forumData: ExtendedForumData };
     onClose: () => void;
 }
 
-export const GroupForumSettingsView: FC<GroupForumSettingsViewProps> = ({ forumData, groupId, readForumData, initialPosition, onClose }) => {
-    const [levels, setLevels] = useState<number[]>(() =>
-        limitLevels([forumData.readPermissions, forumData.postMessagePermissions, forumData.postThreadPermissions, forumData.moderatePermissions])
-    );
+export const GroupForumSettingsView: FC<GroupForumSettingsViewProps> = ({ settings, onClose }) => {
+    const { forumData } = settings;
+    const [levels, setLevels] = useState<number[]>(() => savedLevels(forumData));
+
+    useEffect(() => setLevels(savedLevels(forumData)), [forumData]);
+
     const minimum = minimumLevels(levels);
 
-    // Two presses before the window closes still send one update.
-    const saved = useRef<boolean>(false);
-
     const save = () => {
-        const live = readForumData();
-
-        // The right to change the settings is checked at the moment of sending: it can have been taken away while the window was open.
-        if (saved.current || !live || live.groupId !== groupId || !live.canChangeSettings) {
-            if (!saved.current) onClose();
-
-            return;
-        }
-
-        saved.current = true;
-        SendMessageComposer(new UpdateForumSettingsMessageComposer(groupId, levels[0], levels[1], levels[2], levels[3]));
+        SendMessageComposer(new UpdateForumSettingsMessageComposer(forumData.groupId, levels[0], levels[1], levels[2], levels[3]));
         onClose();
     };
 
     return (
         <ForumFrame
+            activation={settings}
             className="volt-group-forum-settings"
             height={545}
-            initialPosition={initialPosition}
+            initialPosition={useBesideForum(350)}
             isResizable={true}
             minHeight={455}
             resizeAxis="vertical"
@@ -87,6 +75,7 @@ export const GroupForumSettingsView: FC<GroupForumSettingsViewProps> = ({ forumD
             onHelp={() => CreateLinkEvent('habbopages/forums')}
         >
             <div className="volt-forum__header" style={{ width: 348 }}>
+                <div className="volt-forum__header-click" onClick={() => GetGroupInformation(forumData.groupId)} />
                 <div className="volt-forum__header-icon">
                     <div className="volt-forum__header-badge">
                         <LayoutBadgeImageView badgeCode={forumData.icon} isGroup={true} />

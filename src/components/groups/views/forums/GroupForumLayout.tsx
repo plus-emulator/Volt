@@ -1,4 +1,4 @@
-import { CSSProperties, FC, ReactNode } from 'react';
+import { CSSProperties, FC, ReactNode, useState } from 'react';
 import { useTextWindowWidths } from '../../../../common/native-text/useTextWindowWidths';
 import { FriendlyTime, LocalizeText, SendMessageComposer } from '../../../../api';
 import settingsIcon from '../../../../assets/images/groups/native/pursearea_settings_icon.png';
@@ -172,6 +172,19 @@ export const ForumDetails: FC<ForumDetailsProps> = ({ html, background, x, y }) 
     );
 };
 
+/** Where a forum dialog opens: at the right edge of the forum window, but inside the screen. */
+export const useBesideForum = (width: number) =>
+{
+    const [position] = useState(() =>
+    {
+        const bounds = document.querySelector('.volt-group-forum').getBoundingClientRect();
+
+        return { x: Math.min(Math.round(bounds.right) + 1, window.innerWidth - width + 1), y: Math.round(bounds.top) };
+    });
+
+    return position;
+};
+
 interface ForumFrameProps {
     uniqueKey?: string;
     className: string;
@@ -183,6 +196,8 @@ interface ForumFrameProps {
     isResizable?: boolean;
     resizeAxis?: 'both' | 'vertical';
     initialPosition?: { x: number; y: number };
+    /** A new value brings the window to the front. */
+    activation?: unknown;
     onClose: () => void;
     onHelp?: () => void;
     children: ReactNode;
@@ -200,6 +215,7 @@ export const ForumFrame: FC<ForumFrameProps> = ({
     isResizable = false,
     resizeAxis = 'both',
     initialPosition,
+    activation,
     onClose,
     onHelp,
     children
@@ -209,6 +225,7 @@ export const ForumFrame: FC<ForumFrameProps> = ({
         className={`volt-forum ${className}`}
         frameStyle={3}
         initialPosition={initialPosition}
+        activation={activation}
         isResizable={isResizable}
         resizeAxis={resizeAxis}
         role="dialog"
