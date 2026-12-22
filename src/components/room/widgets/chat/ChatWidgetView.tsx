@@ -17,7 +17,7 @@ const followRoomLocations = (chats: ChatBubbleMessage[]) => {
     for (const chat of chats) {
         const point = chat.elementRef && chat.roomLocation && GetRoomEngine().getRoomLocationScreenPoint(chat.roomId, chat.roomLocation, 1);
 
-        const x = point && Math.trunc(point.x);
+        const x = point && Math.round(point.x);
 
         if (!point || x === chat.location.x) continue;
 
