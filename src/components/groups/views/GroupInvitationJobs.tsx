@@ -1,8 +1,10 @@
 import {
+    AuthenticatedEvent,
     GroupInvitationActionResultEvent,
     GroupInvitationChangedEvent,
     GroupInvitationCountEvent,
     GroupInvitationSentEvent,
+    GroupInvitationSettingsEvent,
     InviteRoomUserToGroupComposer,
     RespondToGroupInvitationComposer
 } from '@volt/renderer';
@@ -37,6 +39,11 @@ export const GroupInvitationJobs: FC<{}> = () => {
 
     const notify = (key: string, link: string = null) => showSingleBubble(LocalizeText(key), NotificationBubbleType.INFO, null, link);
 
+    useMessageEvent<AuthenticatedEvent>(AuthenticatedEvent, () => {
+        roomInvites.clear();
+        useGroupsWindowStore.getState().startSession();
+    });
+
     useMessageEvent<GroupInvitationCountEvent>(GroupInvitationCountEvent, (event) =>
         useGroupsWindowStore.getState().setInvitationCount(event.getParser().pendingCount)
     );
@@ -64,6 +71,16 @@ export const GroupInvitationJobs: FC<{}> = () => {
         const isShown = parser.keepInvitation && store.shownInvitation?.invitationId === parser.invitationId;
 
         if (parser.resultCode !== 0 && !isShown) notify(`groups.result.${parser.resultCode}`, 'groups/invites');
+    });
+
+    useMessageEvent<GroupInvitationSettingsEvent>(GroupInvitationSettingsEvent, (event) => {
+        const { resultCode, mode } = event.getParser();
+        const store = useGroupsWindowStore.getState();
+
+        store.setInvitationModePending(false);
+
+        if (resultCode === 0) store.setInvitationMode(mode);
+        else notify(`groups.result.${resultCode}`);
     });
 
     useMessageEvent<GroupInvitationSentEvent>(GroupInvitationSentEvent, (event) => {

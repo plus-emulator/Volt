@@ -38,6 +38,7 @@ export const GroupsJobs: FC<{}> = () => {
     const isCreatorVisible = useGroupsWindowStore((state) => state.creatorRequest !== null);
     const [failure, setFailure] = useState<GroupAlert>(null);
     const [hcRequired, setHcRequired] = useState<GroupHcRequiredReason>(null);
+    const session = useGroupsWindowStore((state) => state.session);
     const invitationSettingsRequest = useGroupsWindowStore((state) => state.invitationSettingsRequest);
     const inviteFriends = useGroupsWindowStore((state) => state.inviteFriends);
     const inviteFriendsGroupId = useRef(0);
@@ -172,10 +173,10 @@ export const GroupsJobs: FC<{}> = () => {
                 <GroupInformationStandaloneView />
             </WidgetErrorBoundary>
             <WidgetErrorBoundary name="GroupsOverview">
-                <GroupsOverviewView />
+                <GroupsOverviewView key={session} />
             </WidgetErrorBoundary>
             <WidgetErrorBoundary name="GroupInvitation">
-                <GroupInvitationView />
+                <GroupInvitationView key={session} />
             </WidgetErrorBoundary>
             {invitationSettingsRequest && (
                 <WidgetErrorBoundary name="GroupInvitationSettings">
