@@ -104,7 +104,11 @@ export const CatalogLayoutDefaultView: FC<CatalogLayoutDefaultViewProps> = (prop
                             <>
                                 {!isBundleOffer && <CatalogPreviewControls productType={currentOffer.product.productType} roomPreviewer={roomPreviewer} />}
                                 <CatalogViewProductWidgetView fitParent={isPhone} height={previewHeight} />
-                                <CatalogAddOnBadgeWidgetView className="bg-muted rounded bottom-1 right-1 absolute" />
+                                {!!currentOffer.badgeCode && (
+                                    <div className="volt-catalog-addon-badge">
+                                        <CatalogAddOnBadgeWidgetView />
+                                    </div>
+                                )}
                             </>
                         )}
                         {/* ProductViewCatalogWidget.onPreviewProduct: without the quantity and total price widgets the price sits on the product. */}

@@ -40,7 +40,7 @@ import { useCallback, useState } from 'react';
 import wiredRejectedIcon from '../../assets/images/notifications/styles/chests_icon_rejected.png';
 import wiredSuccessfulIcon from '../../assets/images/notifications/styles/chests_icon_successful.png';
 import wiredTradingErrorIcon from '../../assets/images/notifications/styles/chests_icon_trading_error.png';
-import earningsIcon from '../../assets/images/purse-swf/icons/1747_icon_earnings_png$5e39e03f65fbbb9a85bedd0d577dc12d307477063.png';
+import loyaltyIcon from '../../assets/images/notifications/styles/if_icon_diamond.png';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import {
     GetChatStylePreviewUrl,
@@ -362,7 +362,7 @@ const useNotificationStore = () => {
 
     // New earnings wait in the vault; the bubble opens it.
     useMessageEvent<IncomeRewardNotificationEvent>(IncomeRewardNotificationEvent, () => {
-        showSingleBubble(localizeWithFallback('notification.earning.new', 'You received new earnings! Click to check it out'), NotificationBubbleType.INFO, earningsIcon, 'habboUI/open/vault');
+        showSingleBubble(localizeWithFallback('notification.earning.new', 'You received new earnings! Click to check it out'), NotificationBubbleType.EARNING, null, 'habboUI/open/vault');
     });
 
     // AIR class_1952.onRecyclerFinished: a finished recycle (status 1) shows the recycler bubble.
@@ -522,12 +522,10 @@ const useNotificationStore = () => {
 
         if (parser.amountChanged <= 0 || parser.type !== 5) return;
 
-        const imageUrl = GetConfigurationValue<string>('currency.asset.icon.url', '').replace('%type%', parser.type.toString());
-
         showSingleBubble(
             LocalizeText('notifications.text.loyalty.received', ['AMOUNT'], [parser.amountChanged.toString()]),
             NotificationBubbleType.INFO,
-            imageUrl
+            loyaltyIcon
         );
     });
 

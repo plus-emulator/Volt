@@ -1,5 +1,6 @@
 import { FC } from 'react';
 import { NotificationBubbleItem, NotificationBubbleType, OpenUrl } from '../../../../api';
+import earningIcon from '../../../../assets/images/notifications/styles/if_icon_earning.png';
 import clubIcon from '../../../../assets/images/notifications/styles/if_icon_hc.png';
 import recyclerIcon from '../../../../assets/images/notifications/styles/if_icon_recycler.png';
 import infoIcon from '../../../../assets/images/notifications/styles/if_icon_temp.png';
@@ -12,7 +13,8 @@ const STYLE_ICONS: Record<string, string> = {
     receivedcredits: infoIcon,
     [NotificationBubbleType.CLUB]: clubIcon,
     [NotificationBubbleType.VIP]: vipIcon,
-    [NotificationBubbleType.RECYCLEROK]: recyclerIcon
+    [NotificationBubbleType.RECYCLEROK]: recyclerIcon,
+    [NotificationBubbleType.EARNING]: earningIcon
 };
 
 export interface NotificationDefaultBubbleViewProps {
