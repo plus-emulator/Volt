@@ -4,6 +4,9 @@ import { IProduct } from './IProduct';
 import { IPurchasableOffer } from './IPurchasableOffer';
 import { Product } from './Product';
 
+// Product data without a text yet holds "<code> name" or "$product_<code> name$".
+const isPlaceholderName = (name: string) => /^(\S+ name|\$.+\$)$/.test(name ?? '');
+
 export class Offer implements IPurchasableOffer {
     public static PRICING_MODEL_UNKNOWN: string = 'pricing_model_unknown';
     public static PRICING_MODEL_SINGLE: string = 'pricing_model_single';
@@ -148,7 +151,7 @@ export class Offer implements IPurchasableOffer {
         const productName = GetProductDataForLocalization(this._localizationId)?.name;
         const furniName = this.usesSharedOfferLocalization ? null : this.product?.furnitureData?.name;
 
-        return productName || furniName || LocalizeText(this._localizationId);
+        return (!isPlaceholderName(productName) && productName) || furniName || LocalizeText(this._localizationId);
     }
 
     // AIR ProductData keeps no description (session/product/ProductData.as:10-31) and Offer.localizationDescription
