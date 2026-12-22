@@ -14,6 +14,7 @@ interface CameraNativeTextProps {
     color?: number;
     size?: number;
     underline?: boolean;
+    transparent?: boolean;
     className?: string;
     style?: CSSProperties;
 }
@@ -27,6 +28,7 @@ export const CameraNativeText: FC<CameraNativeTextProps> = ({
     color,
     size,
     underline,
+    transparent,
     className,
     style
 }) => {
@@ -36,7 +38,7 @@ export const CameraNativeText: FC<CameraNativeTextProps> = ({
         ...(underline === undefined ? {} : { underline })
     };
 
-    return <NativeText className={className} text={text.replace(/<br\s*\/?>/gi, '\n')} textStyle={textStyle} background={background} maxWidth={maxWidth} overrides={overrides} style={style} />;
+    return <NativeText className={className} text={text.replace(/<br\s*\/?>/gi, '\n')} textStyle={textStyle} background={background} maxWidth={maxWidth} overrides={overrides} transparent={transparent} style={style} />;
 };
 
 // auto_size="center": the TextField is placed at floor((width - fieldWidth) / 2) inside its window, never on a half pixel.
