@@ -3,7 +3,7 @@ import { CSSProperties, FC, KeyboardEvent, ReactNode, useEffect, useRef, useStat
 import confirmationIcon from '../../../assets/images/wired-ui/dialog-icon-confirmation.png';
 import informationIcon from '../../../assets/images/wired-ui/dialog-icon-information.png';
 import warningIcon from '../../../assets/images/wired-ui/dialog-icon-warning.png';
-import { hasChatMarkup, LocalizeText, RoomChatFormatter, wiredUiFrameColor, WiredUiDialogWindow, wiredUiInputPrefix, wiredUiText } from '../../../api';
+import { hasChatMarkup, IsTouchLayout, LocalizeText, RoomChatFormatter, useVoltLayout, wiredUiFrameColor, WiredUiDialogWindow, wiredUiInputPrefix, wiredUiText } from '../../../api';
 import { useTintedShinyButton } from '../../../common';
 import { NativeText } from '../../../common/native-text/NativeText';
 import { WiredUiFrame } from './WiredUiFrame';
@@ -129,6 +129,10 @@ export const WiredUiDialogView: FC<WiredUiDialogViewProps> = ({ window, onInput,
     const isWhiteText = window.type === WiredUIWindowType.CONFIRMATION;
     const isEditing = !!editing;
     const canEdit = isEditing && editing.editable;
+    // A double tap is unreliable on touch screens: there one tap on a text starts editing it. The desktop keeps the double click.
+    const layout = useVoltLayout();
+    const isTouch = IsTouchLayout(layout);
+    const tapToEdit = canEdit && isTouch;
     const showsAddButton = canEdit && window.type === WiredUIWindowType.WARNING && !hasSecondary;
     const singleMaxWidth = showsAddButton ? CONTENT_WIDTH - 2 * (16 + ADD_BUTTON_WIDTH + 10) : CONTENT_WIDTH - 32;
     const prefix = wiredUiInputPrefix(window);
@@ -136,13 +140,13 @@ export const WiredUiDialogView: FC<WiredUiDialogViewProps> = ({ window, onInput,
     const primary = wiredUiText(window.primary, 'primary', window.type);
     const secondary = wiredUiText(window.type === WiredUIWindowType.NOTIFICATION ? '' : (window.secondary ?? ''), 'secondary', window.type);
     const isBodyPlaceholder = isEditing && !window.body.length;
-    const body = isBodyPlaceholder ? LocalizeText('wired.ui.editor.empty_body') : window.body;
+    const body = isBodyPlaceholder ? LocalizeText(isTouch ? 'wired.ui.editor.empty_body.touch' : 'wired.ui.editor.empty_body') : window.body;
     const rawValue = (field: WiredUiDialogField) => {
         if (field === 'secondary') return window.type === WiredUIWindowType.NOTIFICATION ? '' : (window.secondary ?? '');
 
         return window[field];
     };
-    const editTip = canEdit ? LocalizeText('wired.ui.editor.edit') : '';
+    const editTip = canEdit ? LocalizeText(isTouch ? 'wired.ui.editor.edit.touch' : 'wired.ui.editor.edit') : '';
 
     const change = (field: WiredUiDialogField, value: string | null) => {
         setEditingField(null);
@@ -191,7 +195,7 @@ export const WiredUiDialogView: FC<WiredUiDialogViewProps> = ({ window, onInput,
             width={WIRED_UI_DIALOG_WIDTH}
             onClose={() => send('close')}
         >
-            <div className="volt-wui-dialog-title" onDoubleClick={() => startEditing('title')} {...tooltip.bind(editTip)}>
+            <div className="volt-wui-dialog-title" onClick={tapToEdit ? () => startEditing('title') : undefined} onDoubleClick={() => startEditing('title')} {...tooltip.bind(editTip)}>
                 {editingField === 'title' ? (
                     <FieldInput className="volt-wui-field-input is-title" maxLength={MAX_LENGTH.title} multiline={false} value={window.title} onDone={(value) => change('title', value)} />
                 ) : (
@@ -201,7 +205,7 @@ export const WiredUiDialogView: FC<WiredUiDialogViewProps> = ({ window, onInput,
             {editingField === 'body' ? (
                 <FieldInput className="volt-wui-field-input is-body" maxLength={MAX_LENGTH.body} multiline={true} value={window.body} onDone={(value) => change('body', value)} />
             ) : (
-                <div className="volt-wui-dialog-body" onDoubleClick={() => startEditing('body')} {...tooltip.bind(editTip)}>
+                <div className="volt-wui-dialog-body" onClick={tapToEdit ? () => startEditing('body') : undefined} onDoubleClick={() => startEditing('body')} {...tooltip.bind(editTip)}>
                     <DialogBody isPlaceholder={isBodyPlaceholder} text={body} />
                 </div>
             )}
@@ -218,7 +222,7 @@ export const WiredUiDialogView: FC<WiredUiDialogViewProps> = ({ window, onInput,
                             maxWidth={DOUBLE_BUTTON_WIDTH}
                             tooltipProps={buttonTip('secondary')}
                             width={DOUBLE_BUTTON_WIDTH}
-                            onClick={() => send('secondary')}
+                            onClick={() => (tapToEdit ? startEditing('secondary') : send('secondary'))}
                             onDoubleClick={() => startEditing('secondary')}
                         >
                             {buttonField('secondary', secondary)}
@@ -241,7 +245,7 @@ export const WiredUiDialogView: FC<WiredUiDialogViewProps> = ({ window, onInput,
                             maxWidth={DOUBLE_BUTTON_WIDTH}
                             tooltipProps={buttonTip('primary')}
                             width={DOUBLE_BUTTON_WIDTH}
-                            onClick={() => send('primary')}
+                            onClick={() => (tapToEdit ? startEditing('primary') : send('primary'))}
                             onDoubleClick={() => startEditing('primary')}
                         >
                             {buttonField('primary', primary)}
@@ -263,7 +267,7 @@ export const WiredUiDialogView: FC<WiredUiDialogViewProps> = ({ window, onInput,
                             maxWidth={singleMaxWidth}
                             tooltipProps={buttonTip('primary')}
                             width={null}
-                            onClick={() => send('primary')}
+                            onClick={() => (tapToEdit ? startEditing('primary') : send('primary'))}
                             onDoubleClick={() => startEditing('primary')}
                         >
                             {buttonField('primary', primary)}

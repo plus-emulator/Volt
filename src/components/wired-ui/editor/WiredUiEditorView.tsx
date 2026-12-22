@@ -1,6 +1,6 @@
 import { WiredUIWindow, WiredUIWindowType } from '@volt/renderer';
 import { FC, ReactNode, useRef, useState } from 'react';
-import { isWiredUiDialog, LocalizeText, WIRED_UI_CHAT_KEY, WiredUiCutsceneWindow, WiredUiKeyboardWindow } from '../../../api';
+import { isWiredUiDialog, IsTouchLayout, LocalizeText, useVoltLayout, WIRED_UI_CHAT_KEY, WiredUiCutsceneWindow, WiredUiKeyboardWindow } from '../../../api';
 import { VoltCardHeaderView, VoltCardView } from '../../../common';
 import { NativeCenteredField } from '../../../common/native-text/NativeCenteredField';
 import { NativeText } from '../../../common/native-text/NativeText';
@@ -50,6 +50,7 @@ export const WiredUiEditorView: FC<{ window: WiredUIWindow }> = ({ window: store
     const [window, setShownWindow] = useState<WiredUIWindow>(() => editableWindow(stored));
     const latest = useRef(window);
     const isKeyboard = window.type === WiredUIWindowType.KEYBOARD;
+    const isTouch = IsTouchLayout(useVoltLayout());
     const isCutscene = window.type === WiredUIWindowType.CUTSCENE;
     // The keyboard and cutscene editors fit the screen and scroll when it is too low.
     const fitsScreen = isKeyboard || isCutscene;
@@ -86,7 +87,7 @@ export const WiredUiEditorView: FC<{ window: WiredUIWindow }> = ({ window: store
                                 <WiredUiSectionTitle text={LocalizeText('wired.ui.editor.title')} />
                                 <div className="volt-wui-editor-description">
                                     <WiredUiSoftText
-                                        text={LocalizeText(isKeyboard ? 'wired.ui.keyboard.editor.description' : 'wired.ui.editor.description')}
+                                        text={LocalizeText(isKeyboard ? 'wired.ui.keyboard.editor.description' : isTouch ? 'wired.ui.editor.description.touch' : 'wired.ui.editor.description')}
                                         width={innerWidth}
                                     />
                                 </div>
