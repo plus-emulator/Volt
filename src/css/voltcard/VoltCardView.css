@@ -196,7 +196,7 @@
 
 .volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-title {
     position: absolute !important;
-    top: 2px !important;
+    top: 4px !important;
     right: 4px !important;
     left: 4px !important;
     width: auto !important;
