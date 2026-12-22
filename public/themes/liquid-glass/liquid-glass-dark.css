@@ -22,6 +22,7 @@ html[data-volt-color-scheme='dark'] {
     --lg-card: #2b3141;
     --lg-card-soft: #252a38;
     --lg-card-sunken: #151922;
+    --lg-card-hover: #394156;
     --lg-hairline: rgba(220, 228, 245, 0.12);
     --lg-hairline-strong: rgba(220, 228, 245, 0.26);
     --lg-control-edge: rgba(220, 228, 245, 0.45);
@@ -1517,7 +1518,7 @@ html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-inventor
 
     .volt-wui-button:hover:enabled {
         border-color: var(--lg-control-edge);
-        background: #394156;
+        background: var(--lg-card-hover);
     }
 
     .volt-wui-button:active:enabled {
@@ -1660,7 +1661,7 @@ html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-inventor
 
     .volt-wui-transparency:is(:hover, :active) {
         border-image: none;
-        background: #394156;
+        background: var(--lg-card-hover);
     }
 
     .volt-wui-keyboard-background {
@@ -1719,7 +1720,7 @@ html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-inventor
     .volt-wui-cutscene-choice:not(:disabled):hover .volt-wui-cutscene-face {
         border-color: var(--lg-control-edge);
         border-image: none;
-        background: #394156;
+        background: var(--lg-card-hover);
     }
 
     .volt-wui-cutscene-choice:not(:disabled):hover:active .volt-wui-cutscene-face {
@@ -1736,7 +1737,7 @@ html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-inventor
         }
 
         .volt-wui-editor .volt-wired__mini-icon-btn:hover:enabled {
-            background: #394156 !important;
+            background: var(--lg-card-hover) !important;
         }
 
         .volt-wui-editor .volt-wired__mini-icon-btn:active:enabled {
@@ -1789,12 +1790,12 @@ html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-inventor
     .volt-wired-hdropdown,
     .volt-wired-hdropdown:enabled:hover {
         border-radius: var(--lg-radius-full);
-        background: var(--lg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5 5 6.5l3-3' fill='none' stroke='%23c3c9d6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 9px center / 10px 10px no-repeat;
+        background: var(--lg-card) var(--lg-chevron-down) right 9px center / 10px 10px no-repeat;
         box-shadow: inset 0 0 0 1px var(--lg-control-edge);
     }
 
     .volt-wired-hdropdown:enabled:hover {
-        background-color: #394156;
+        background-color: var(--lg-card-hover);
     }
 
     .volt-wired-hdropdown__column {
@@ -1820,7 +1821,7 @@ html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-inventor
         }
 
         .volt-wired-hdropdown__row.is-hovered {
-            background: #394156 !important;
+            background: var(--lg-card-hover) !important;
         }
 
         .volt-wired-hdropdown__row[aria-selected='true'] {
@@ -1923,7 +1924,7 @@ html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-inventor
             width: 10px !important;
             height: 100% !important;
             margin: 0 !important;
-            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5 5 6.5l3-3' fill='none' stroke='%23c3c9d6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px 10px no-repeat !important;
+            background: var(--lg-chevron-down) center / 10px 10px no-repeat !important;
         }
 
         .volt-wired__vpicker-input-region {
@@ -1955,7 +1956,7 @@ html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-inventor
         }
 
         .volt-wired__vpicker-tab:hover {
-            background: #394156 !important;
+            background: var(--lg-card-hover) !important;
         }
 
         .volt-wired__vpicker-tab[aria-pressed='true'] {
@@ -1975,7 +1976,7 @@ html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-inventor
         }
 
         .volt-wired__vpicker-node.is-hovered {
-            background: #394156 !important;
+            background: var(--lg-card-hover) !important;
         }
 
         .volt-wired__vpicker-touch-back,
@@ -2005,11 +2006,82 @@ html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-inventor
         }
 
         .volt-wired__variable-picker-portal .volt-wired__shell-button:enabled:hover {
-            background: #394156 !important;
+            background: var(--lg-card-hover) !important;
         }
 
         .volt-wired__variable-picker-portal .volt-wired__shell-button :is(.volt-wired__shell-button-skin, .volt-wired__shell-button-etching, .volt-wired__shell-button-curve) {
             display: none !important;
         }
+    }
+}
+
+/* Variable FX box: the preview and its settings. */
+:where(html[data-volt-color-scheme='dark']) .volt-wired-fx-editor__style-content,
+:where(html[data-volt-color-scheme='dark']) .volt-wired-fx-editor__visualization,
+:where(html[data-volt-color-scheme='dark']) .volt-wired-fx-editor__change-settings {
+    border-color: var(--lg-hairline-strong);
+    background: var(--lg-card-soft);
+    box-shadow: none;
+}
+
+/* The row of icons that picks a variable source. The chosen icon keeps the colour of its source. */
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .volt-wired .volt-wired__source-type-btn {
+        border-color: var(--lg-hairline-strong) !important;
+        background: var(--lg-card) !important;
+    }
+
+    :where(html[data-volt-color-scheme='dark']) .volt-wired .volt-wired__source-type-btn:not(.is-selected):hover:enabled {
+        background: var(--lg-card-hover) !important;
+    }
+
+    :where(html[data-volt-color-scheme='dark']) .volt-wired .volt-wired__source-type-btn--furni.is-selected {
+        background: #e5be21 !important;
+    }
+
+    :where(html[data-volt-color-scheme='dark']) .volt-wired .volt-wired__source-type-btn--user.is-selected {
+        background: #30b233 !important;
+    }
+
+    :where(html[data-volt-color-scheme='dark']) .volt-wired .volt-wired__source-type-btn--global.is-selected {
+        background: #25a6b1 !important;
+    }
+
+    :where(html[data-volt-color-scheme='dark']) .volt-wired .volt-wired__source-type-btn--context.is-selected {
+        background: #da7828 !important;
+    }
+
+    :where(html[data-volt-color-scheme='dark']) .volt-wired .volt-wired__source-type-btn > canvas {
+        display: none !important;
+    }
+
+    :where(html[data-volt-color-scheme='dark']) .volt-wired .volt-wired__source-type-btn:not(.is-selected) > img {
+        filter: invert(1) !important;
+    }
+
+    :where(html[data-volt-color-scheme='dark']) .volt-wired .volt-wired__source-type-sep {
+        background: var(--lg-hairline-strong) !important;
+    }
+
+    html:where([data-volt-color-scheme='dark']):not([data-volt-touch='on']) .volt-wired__source-type-group {
+        position: relative;
+        border-radius: 6px;
+    }
+
+    html:where([data-volt-color-scheme='dark']):not([data-volt-touch='on']) .volt-wired__source-type-group::after {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        box-shadow: inset 0 0 0 1px var(--lg-control-edge);
+        content: '';
+        pointer-events: none;
+    }
+
+    html:where([data-volt-color-scheme='dark']):not([data-volt-touch='on']) .volt-wired__source-type-btn:first-child {
+        border-radius: 6px 0 0 6px !important;
+    }
+
+    html:where([data-volt-color-scheme='dark']):not([data-volt-touch='on']) .volt-wired__source-type-btn:last-child {
+        border-radius: 0 6px 6px 0 !important;
     }
 }

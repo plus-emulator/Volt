@@ -5269,3 +5269,64 @@ html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='sheet'] > :n
         display: none !important;
     }
 }
+
+/* Variable FX box: the preview and its settings. */
+.volt-wired-fx-editor__style-content,
+.volt-wired-fx-editor__visualization,
+.volt-wired-fx-editor__change-settings {
+    border-color: var(--lg-hairline-strong);
+    background: var(--lg-card-soft);
+    box-shadow: none;
+}
+
+/* The row of icons that picks a variable source. The chosen icon keeps the colour of its source. */
+@layer volt-theme-force {
+    .volt-wired .volt-wired__source-type-btn {
+        border-color: var(--lg-hairline-strong) !important;
+        background: var(--lg-card) !important;
+    }
+
+    .volt-wired .volt-wired__source-type-btn:not(.is-selected):hover:enabled {
+        background: var(--lg-select-hover) !important;
+    }
+
+    .volt-wired .volt-wired__source-type-btn--furni.is-selected {
+        background: #e5be21 !important;
+    }
+
+    .volt-wired .volt-wired__source-type-btn--user.is-selected {
+        background: #30b233 !important;
+    }
+
+    .volt-wired .volt-wired__source-type-btn--global.is-selected {
+        background: #25a6b1 !important;
+    }
+
+    .volt-wired .volt-wired__source-type-btn--context.is-selected {
+        background: #da7828 !important;
+    }
+
+    .volt-wired .volt-wired__source-type-btn > canvas {
+        display: none !important;
+    }
+
+    .volt-wired .volt-wired__source-type-btn:not(.is-selected) > img {
+        filter: invert(1) !important;
+    }
+
+    .volt-wired .volt-wired__source-type-sep {
+        background: var(--lg-hairline-strong) !important;
+    }
+
+    html:not([data-volt-touch='on']) .volt-wired__source-type-group {
+        position: relative;
+    }
+
+    html:not([data-volt-touch='on']) .volt-wired__source-type-group::after {
+        position: absolute;
+        inset: 0;
+        box-shadow: inset 0 0 0 1px var(--lg-control-edge);
+        content: '';
+        pointer-events: none;
+    }
+}
