@@ -242,7 +242,6 @@
 
 .volt-plugin-window.volt-card-shell.volt-card-frame-3 > .volt-card-header-shell {
     .volt-card-title {
-        top: 4px !important;
         right: 25px !important;
         left: 25px !important;
     }
