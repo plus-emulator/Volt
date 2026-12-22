@@ -5,6 +5,7 @@ import {
     localizeWithFallback,
     normalizeGlobalPlaceholderName,
     normalizeGlobalPlaceholderValue,
+    NotificationAlertType,
     WiredFurniType
 } from '../../../../api';
 import { Text } from '../../../../common';
@@ -100,7 +101,7 @@ export const WiredExtraGlobalPlaceholderNativeView: FC<{}> = () => {
 
         simpleAlert?.(
             localizeWithFallback('wiredfurni.error.placeholder.name_length', 'Placeholder length must be between 1 and 40 characters.'),
-            null,
+            NotificationAlertType.WINDOW,
             null,
             null,
             LocalizeText('wiredfurni.error.title')

@@ -46,7 +46,7 @@ export interface WiredRadioGroupProps {
 export const WiredRadioGroup: FC<WiredRadioGroupProps> = ({ name, options, value, onChange, columns = 1 }) =>
 {
     // Habbo greys the fields of an option that is not picked; a theme keeps its own look for them.
-    const fade = useThemeLookActive() ? undefined : 0.5;
+    const fadeClass = useThemeLookActive() ? '' : 'is-faded';
 
     // The Illumina bitmaps belong to the Illumina frame; the other frames keep their own plain radio rows.
     if (!useWiredNative())
@@ -78,9 +78,9 @@ export const WiredRadioGroup: FC<WiredRadioGroupProps> = ({ name, options, value
                         <input checked={value === option.id} disabled={option.disabled} name={name} type="radio" onChange={() => onChange(option.id)} />
                         {optionLabel(option.label, !option.inlineExtra)}
                     </label>
-                    {option.inlineExtra && <fieldset disabled={option.disabled || value !== option.id} inert={option.disabled || value !== option.id} style={{ minWidth: 0, border: 0, padding: 0, margin: 0, opacity: option.disabled || value !== option.id ? fade : undefined }}>{option.inlineExtra}</fieldset>}
+                    {option.inlineExtra && <fieldset className={fadeClass} disabled={option.disabled || value !== option.id} inert={option.disabled || value !== option.id} style={{ minWidth: 0, border: 0, padding: 0, margin: 0 }}>{option.inlineExtra}</fieldset>}
                     </div>
-                    {option.extra && <fieldset className="volt-wired__option-extra" disabled={option.disabled || value !== option.id} inert={option.disabled || value !== option.id} style={{ minWidth: 0, border: 0, padding: 0, marginTop: 0, marginRight: 0, marginBottom: 0, opacity: option.disabled || value !== option.id ? fade : undefined }}>{option.extra}</fieldset>}
+                    {option.extra && <fieldset className={`volt-wired__option-extra ${fadeClass}`} disabled={option.disabled || value !== option.id} inert={option.disabled || value !== option.id} style={{ minWidth: 0, border: 0, padding: 0, marginTop: 0, marginRight: 0, marginBottom: 0 }}>{option.extra}</fieldset>}
                 </div>
             ))}
         </div>

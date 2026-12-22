@@ -28,6 +28,7 @@ import {
     IsOwnerOfFloorFurniture,
     LocalizeText,
     localizeWithFallback,
+    NotificationAlertType,
     pasteTriggerableData,
     resetTriggerableData,
     withTriggerableData,
@@ -459,7 +460,7 @@ const useWiredState = () => {
                     parameters.map(parameter => parameter.key), parameters.map(parameter => parameter.value))
                 : parser.info;
 
-            simpleAlert(message, null, null, null, LocalizeText('wiredfurni.error.title'));
+            simpleAlert(message, NotificationAlertType.WINDOW, null, null, LocalizeText('wiredfurni.error.title'));
         }
     });
 
