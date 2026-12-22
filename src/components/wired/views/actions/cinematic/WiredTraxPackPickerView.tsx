@@ -86,6 +86,7 @@ export const WiredTraxPackPickerView: FC<{ onPick: (packId: number) => void; onC
                                     return (
                                         <WiredShellButton
                                             key={packId}
+                                            className="volt-wired__trax-tile"
                                             shellStyle={shellStyle}
                                             title={name}
                                             style={{ height: 'auto', padding: 6 }}
@@ -93,7 +94,11 @@ export const WiredTraxPackPickerView: FC<{ onPick: (packId: number) => void; onC
                                         >
                                             <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 3, height: 75 }}>
                                                 <TraxPackIcon packId={packId} />
-                                                <WiredCenteredText bold color={WIRED_SOFT_TEXT_COLOR} maxLines={2} text={name} />
+                                                {hasThemeLook ? (
+                                                    <span className="volt-wired__trax-name">{name}</span>
+                                                ) : (
+                                                    <WiredCenteredText bold color={WIRED_SOFT_TEXT_COLOR} maxLines={2} text={name} />
+                                                )}
                                             </span>
                                         </WiredShellButton>
                                     );

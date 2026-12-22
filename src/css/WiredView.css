@@ -3678,6 +3678,15 @@ html:not([data-volt-touch='on']) .volt-wired__value-picker-btn {
     background: #453b3b padding-box !important;
 }
 
+.volt-wired__trax-name {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font: 700 11px/13px Ubuntu, sans-serif;
+    text-align: center;
+}
+
 /* roomevents/Util.disableSection halves the parts of a section: button frames and splitters stay. */
 .volt-wired:not(.volt-wired--native-layout) .volt-wired__faded,
 .volt-wired__faded :is(.volt-wired__native-text, .volt-wired__text, .volt-wired__input-box) {

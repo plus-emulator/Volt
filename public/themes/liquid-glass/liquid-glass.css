@@ -12964,3 +12964,12 @@ html[data-volt-touch='on'] {
 .volt-cinematic-speech__frame {
     image-rendering: auto;
 }
+
+/* The tiles of the Trax pack picker are tall, so they are cards and not pills. */
+.volt-wired--official .volt-wired__trax-tile {
+    border-radius: var(--lg-radius-card);
+}
+
+.volt-wired__trax-name {
+    color: var(--lg-text-soft);
+}
