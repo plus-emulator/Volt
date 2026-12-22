@@ -3,7 +3,7 @@
  * (the registry native code), and opens its editor window. Codes absent here open nothing.
  * Generated from the registry and the Volt editor windows; a card without a matching window is not listed.
  */
-import { UnreleasedWiredCode, WIRED_FX_CATEGORY } from '../../../api';
+import { WIRED_FX_CATEGORY } from '../../../api';
 import { WiredActionAdjustClockView } from './actions/WiredActionAdjustClockView';
 import { WiredActionSetFurniStateToView } from './actions/WiredActionSetFurniStateToView';
 import { WiredExtraProjectileView } from './extras/WiredExtraProjectileView';
@@ -206,6 +206,8 @@ export const NativeWiredActionLayoutView = (code: number) => {
         case 62: return <WiredActionSetFurniHighlightView />;  // wf_act_set_highlight
         case 63: return <WiredActionSendLinkMessageView />;  // wf_act_send_message
         case 64: return <WiredActionSendLinkDataframeView />;  // wf_act_send_dataframe
+        case 65: return <WiredActionInviteToGroupView />;  // wf_act_invite_group
+        case 66: return <WiredActionRemoveFromGroupView />;  // wf_act_remove_group
         case 67: return <WiredActionOpenUiView />;  // wf_act_open_ui
         case 68: return <WiredActionCloseUiView />;  // wf_act_close_ui
         case 70: return <WiredActionCinematicStopView />;  // wf_act_cine_stop_camera
@@ -221,8 +223,6 @@ export const NativeWiredActionLayoutView = (code: number) => {
         case 80: return <WiredActionCinematicSpeechView />;  // wf_act_cine_speech
         case 85: return <WiredActionPlayTraxSoundView />;  // wf_act_play_trax_sound
         case 86: return <WiredActionCinematicTargetView title="wiredfurni.params.cinematic.speech.speakers" defaultIsUser={true} />;  // wf_act_cine_close_speech
-        case UnreleasedWiredCode.ACTION_INVITE_TO_GROUP: return <WiredActionInviteToGroupView />;  // wf_act_invite_to_group
-        case UnreleasedWiredCode.ACTION_REMOVE_FROM_GROUP: return <WiredActionRemoveFromGroupView />;  // wf_act_remove_from_group
     }
 
     return null;

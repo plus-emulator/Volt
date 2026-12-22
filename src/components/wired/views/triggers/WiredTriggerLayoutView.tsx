@@ -1,4 +1,4 @@
-import { UnreleasedWiredCode, WiredTriggerLayout } from '../../../../api';
+import { WiredTriggerLayout } from '../../../../api';
 import { WiredTriggerAvatarEnterRoomView } from './WiredTriggerAvatarEnterRoomView';
 import { WiredTriggerAvatarLeaveRoomView } from './WiredTriggerAvatarLeaveRoomView';
 import { WiredTriggerAvatarSaysSomethingView } from './WiredTriggerAvatarSaysSomethingView';
@@ -93,12 +93,12 @@ export const WiredTriggerLayoutView = (code: number) => {
             return <WiredTriggerReceiveLinkMessageView />;
         case WiredTriggerLayout.RECEIVE_LINK_DATAFRAME:
             return <WiredTriggerReceiveLinkDataframeView />;
+        case WiredTriggerLayout.GROUP_MEMBERSHIP_CHANGED:
+            return <WiredTriggerGroupMembershipView />;
         case WiredTriggerLayout.UI_CLOSED:
             return <WiredTriggerUiClosedView />;
         case WiredTriggerLayout.UI_INPUT:
             return <WiredTriggerUiInputView />;
-        case UnreleasedWiredCode.TRIGGER_GROUP_MEMBERSHIP:
-            return <WiredTriggerGroupMembershipView />;
         case WiredTriggerLayout.CLICK_CONTEXT_MENU:
             return <WiredTriggerClickContextMenuView />;
         case WiredTriggerLayout.USER_SKIPS_CAMERA_CONTROL:

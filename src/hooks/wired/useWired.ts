@@ -459,7 +459,7 @@ const useWiredState = () => {
                     parameters.map(parameter => parameter.key), parameters.map(parameter => parameter.value))
                 : parser.info;
 
-            simpleAlert(message, null, null, null, LocalizeText('wiredfurni.title'));
+            simpleAlert(message, null, null, null, LocalizeText('wiredfurni.error.title'));
         }
     });
 

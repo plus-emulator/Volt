@@ -103,7 +103,7 @@ export const WiredExtraGlobalPlaceholderNativeView: FC<{}> = () => {
             null,
             null,
             null,
-            LocalizeText('wiredfurni.title')
+            LocalizeText('wiredfurni.error.title')
         );
 
         return false;
