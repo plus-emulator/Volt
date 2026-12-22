@@ -1,8 +1,17 @@
 import { IObjectData, IRoomEngine } from '@volt/renderer';
+import floorIcon from '../../assets/images/inventory/air/furni-icon-floor.png';
+import landscapeIcon from '../../assets/images/inventory/air/furni-icon-landscape.png';
+import wallpaperIcon from '../../assets/images/inventory/air/furni-icon-wallpaper.png';
 import { LocalizeText } from '../utils';
 import { FurniCategory } from './FurniCategory';
 import { FurnitureItem } from './FurnitureItem';
 import { IFurnitureItem } from './IFurnitureItem';
+
+const ROOM_LAYOUT_ICONS: Record<number, string> = {
+    [FurniCategory.WALL_PAPER]: wallpaperIcon,
+    [FurniCategory.FLOOR]: floorIcon,
+    [FurniCategory.LANDSCAPE]: landscapeIcon
+};
 
 export class GroupItem {
     private _type: number;
@@ -336,12 +345,12 @@ export class GroupItem {
     private setIcon(): void {
         if (this._iconUrl) return;
 
-        let url = null;
+        let url = ROOM_LAYOUT_ICONS[this._category];
 
-        if (this.isWallItem) {
-            url = this._roomEngine.getFurnitureWallIconUrl(this._type, this._stuffData.getLegacyString());
-        } else {
-            url = this._roomEngine.getFurnitureFloorIconUrl(this._type);
+        if (!url) {
+            url = this.isWallItem
+                ? this._roomEngine.getFurnitureWallIconUrl(this._type, this._stuffData.getLegacyString())
+                : this._roomEngine.getFurnitureFloorIconUrl(this._type);
         }
 
         if (!url) return;
