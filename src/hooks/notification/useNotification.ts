@@ -107,7 +107,8 @@ export const prependSingleBubble = (alerts: NotificationBubbleItem[], item: Noti
 
 // Hotels keep their own ui-config.json on update, so Habbo's bubble notices need a built-in default.
 const DEFAULT_NOTIFICATION_CONFIG: Record<string, { display: string }> = {
-    'notification.wired.error': { display: 'BUBBLE' }
+    'notification.wired.error': { display: 'BUBBLE' },
+    'notification.content_moderation.message_blocked': { display: 'BUBBLE' }
 };
 
 const useNotificationStore = () => {
