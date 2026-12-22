@@ -1,0 +1,88 @@
+/* Pictures of the guide windows, placed as in guide_accept, user_create, user_pending, user_feedback and user_thanks. */
+.volt-guide-tool-window {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 270px;
+}
+
+.volt-guide-tool-picture {
+    position: absolute;
+    max-width: none;
+    image-rendering: var(--volt-pixel-art, pixelated);
+    pointer-events: none;
+}
+
+.volt-guide-tool .volt-guide-tool-request {
+    position: relative;
+    box-sizing: border-box;
+    width: 270px;
+    min-height: 122px;
+    padding: 10px 8px 10px 70px;
+}
+
+.volt-guide-tool-request-text {
+    max-height: 80px;
+    overflow: hidden auto;
+}
+
+.volt-guide-tool-request > .volt-guide-tool-picture.is-pending {
+    bottom: 0;
+    left: 10px;
+}
+
+.volt-guide-tool-request > .volt-guide-tool-picture.is-accept {
+    top: 35px;
+    left: 16px;
+}
+
+/* The figure stands left of the button and reaches 25px over the text field above it. */
+.volt-guide-tool-figure-row {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 5px;
+    padding-left: 78px;
+}
+
+.volt-guide-tool-figure-row.is-create {
+    min-height: 95px;
+}
+
+.volt-guide-tool-figure-row > .volt-guide-tool-picture.is-create {
+    top: -25px;
+    left: 1px;
+}
+
+.volt-guide-tool-figure-row.is-feedback {
+    min-height: 85px;
+    padding-left: 60px;
+}
+
+.volt-guide-tool-figure-row > .volt-guide-tool-picture.is-feedback {
+    top: -4px;
+    left: 0;
+}
+
+.volt-guide-tool-figure-row.is-error {
+    min-height: 91px;
+}
+
+.volt-guide-tool-figure-row > .volt-guide-tool-picture.is-error {
+    top: -6px;
+    left: 0;
+}
+
+.volt-guide-tool-guide {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.volt-guide-tool-guide > img {
+    box-sizing: content-box;
+    padding: 0 8px 0 9px;
+    image-rendering: var(--volt-pixel-art, pixelated);
+}
