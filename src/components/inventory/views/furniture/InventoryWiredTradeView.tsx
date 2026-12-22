@@ -11,7 +11,7 @@ import {
     WIRED_TRADE_RULES_AUTO,
     WIRED_TRADE_RULES_MULTIPLIER,
 } from '@volt/renderer';
-import { FC, Fragment, useMemo, useState } from 'react';
+import { FC, Fragment, useEffect, useMemo, useState } from 'react';
 import { GroupItem, localizeWithFallback, ProductImageUtility } from '../../../../api';
 import { AutoGrid, Button, Column, Flex, Grid, LayoutGridItem, Text } from '../../../../common';
 import { useInventoryFurni, useWiredTrading } from '../../../../hooks';
@@ -69,9 +69,13 @@ export const InventoryWiredTradeView: FC<{}> = () => {
             : localizeWithFallback('inventory.wired_trading.payment', 'Payment'))
         : localizeWithFallback('inventory.wired_trading.chest_deposit', 'Fill the chest');
 
-    const { groupItems = [] } = useInventoryFurni();
+    const { groupItems = [], requestInitialization } = useInventoryFurni();
     const [selected, setSelected] = useState<GroupItem>(null);
     const [quantity, setQuantity] = useState(1);
+
+    useEffect(() => {
+        requestInitialization();
+    }, [requestInitialization]);
 
     const canChangeOffer = state === WIRED_TRADING_STATE_ADDING_ITEMS;
     const waitingOnCountdown = state === WIRED_TRADING_STATE_COUNTDOWN;
