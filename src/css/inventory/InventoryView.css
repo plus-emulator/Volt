@@ -722,11 +722,7 @@
     font-kerning: none;
 }
 
-/* frame_3 titlebar of the v75 inventory: caption 2px lower, close button 3px inside the title bar. */
-.volt-inventory-window.volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-title {
-    top: 4px !important;
-}
-
+/* v75 inventory close button sits 3px inside the title bar. */
 .volt-inventory-window.volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-close-button {
     right: 3px !important;
 }

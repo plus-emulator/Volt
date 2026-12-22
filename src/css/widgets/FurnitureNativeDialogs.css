@@ -66,11 +66,6 @@
     border-image-source: var(--volt-image-button-green-pressed);
 }
 
-/* The native title sits two pixels lower in the style 3 title bar. */
-.volt-furni-gift .volt-card-title {
-    transform: translateY(2px);
-}
-
 /* packagecard_new / packagecard_new_opened */
 .volt-furni-gift {
     box-sizing: border-box;

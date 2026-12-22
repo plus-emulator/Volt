@@ -17,11 +17,7 @@
     min-height: 555px !important;
 }
 
-/* frame_3 title bar: the caption sits 2px lower and the close button 3px inside the title bar. */
-.volt-catalog-window.volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-title {
-    top: 4px !important;
-}
-
+/* The close button sits 3px inside the title bar. */
 .volt-catalog-window.volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-close-button {
     right: 3px !important;
 }

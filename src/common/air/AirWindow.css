@@ -209,9 +209,8 @@
 .air-border-filled {
     box-sizing: border-box;
     isolation: isolate;
-    /* The fill reaches the pseudo-element in an ordinary inheriting property. WebKit (Safari, every iPhone browser) resolves
-       'inherit' of the non-inheriting --air-border-color on ::before to one shared colour, so every fill of a window looked
-       the same: the selected list row of the group overview lost its blue and its white caption stood on light grey. */
+    /* The fill reaches ::before through an inheriting property. WebKit does not resolve 'inherit' of the
+       non-inheriting --air-border-color per element on ::before. */
     --air-border-fill: var(--air-border-color);
 }
 
@@ -225,6 +224,8 @@
 }
 
 .air-border-filled::before {
+    --air-border-color: var(--air-border-fill);
+
     background: var(--air-border-fill);
     -webkit-mask-box-image: url('../../assets/images/habbo-skin/slices/illumina-border-filled-mask.png') 3 fill / 3px stretch;
     mask-border: url('../../assets/images/habbo-skin/slices/illumina-border-filled-mask.png') 3 fill / 3px stretch;

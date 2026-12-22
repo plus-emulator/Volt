@@ -185,7 +185,6 @@
     height: 42px;
     display: block;
     padding: 0;
-    overflow: hidden;
     border: 6px solid transparent;
     border-image-slice: 6 fill;
     border-image-width: 6px;
@@ -210,15 +209,12 @@
 
 .habbicon-selector-item > img {
     position: absolute;
-    inset: 0;
+    top: 50%;
+    left: 50%;
     display: block;
-    width: 30px;
-    height: 30px;
-    margin: auto;
-    overflow: hidden;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: 30px 30px;
+    max-width: none;
+    aspect-ratio: 1;
+    translate: -50% -50%;
     image-rendering: var(--volt-pixel-art, pixelated);
     pointer-events: none;
 }
