@@ -1,9 +1,9 @@
 import { ExtendedForumData, UpdateForumSettingsMessageComposer } from '@volt/renderer';
-import { FC, useRef, useState } from 'react';
-import { CreateLinkEvent, LocalizeText, SendMessageComposer } from '../../../../api';
+import { FC, useState } from 'react';
+import { CreateLinkEvent, GetGroupInformation, LocalizeText, SendMessageComposer } from '../../../../api';
 import { LayoutBadgeImageView } from '../../../../common';
 import { flatText, GroupText } from '../GroupNativeLayout';
-import { FORUM_HEADER, ForumButton, ForumFrame } from './GroupForumLayout';
+import { FORUM_HEADER, ForumButton, ForumFrame, useBesideForum } from './GroupForumLayout';
 
 // Permission levels: 0 everybody, 1 group members, 2 group administrators, 3 the owner.
 const OPTION_KEYS = [
@@ -43,32 +43,16 @@ const minimumLevels = (levels: number[]): number[] => [0, levels[0], levels[1], 
 interface GroupForumSettingsViewProps {
     forumData: ExtendedForumData;
     groupId: number;
-    /** The newest forum data of the group, read when OK is pressed. */
-    readForumData: () => ExtendedForumData | null;
-    initialPosition: { x: number; y: number };
     onClose: () => void;
 }
 
-export const GroupForumSettingsView: FC<GroupForumSettingsViewProps> = ({ forumData, groupId, readForumData, initialPosition, onClose }) => {
+export const GroupForumSettingsView: FC<GroupForumSettingsViewProps> = ({ forumData, groupId, onClose }) => {
     const [levels, setLevels] = useState<number[]>(() =>
         limitLevels([forumData.readPermissions, forumData.postMessagePermissions, forumData.postThreadPermissions, forumData.moderatePermissions])
     );
     const minimum = minimumLevels(levels);
 
-    // Two presses before the window closes still send one update.
-    const saved = useRef<boolean>(false);
-
     const save = () => {
-        const live = readForumData();
-
-        // The right to change the settings is checked at the moment of sending: it can have been taken away while the window was open.
-        if (saved.current || !live || live.groupId !== groupId || !live.canChangeSettings) {
-            if (!saved.current) onClose();
-
-            return;
-        }
-
-        saved.current = true;
         SendMessageComposer(new UpdateForumSettingsMessageComposer(groupId, levels[0], levels[1], levels[2], levels[3]));
         onClose();
     };
@@ -77,7 +61,7 @@ export const GroupForumSettingsView: FC<GroupForumSettingsViewProps> = ({ forumD
         <ForumFrame
             className="volt-group-forum-settings"
             height={545}
-            initialPosition={initialPosition}
+            initialPosition={useBesideForum(350)}
             isResizable={true}
             minHeight={455}
             resizeAxis="vertical"
@@ -87,6 +71,7 @@ export const GroupForumSettingsView: FC<GroupForumSettingsViewProps> = ({ forumD
             onHelp={() => CreateLinkEvent('habbopages/forums')}
         >
             <div className="volt-forum__header" style={{ width: 348 }}>
+                <div className="volt-forum__header-click" onClick={() => GetGroupInformation(groupId)} />
                 <div className="volt-forum__header-icon">
                     <div className="volt-forum__header-badge">
                         <LayoutBadgeImageView badgeCode={forumData.icon} isGroup={true} />

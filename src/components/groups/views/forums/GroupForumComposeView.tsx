@@ -1,12 +1,11 @@
 import { ExtendedForumData, GuildForumThread, PostMessageMessageComposer, PostMessageMessageEvent, PostThreadMessageEvent } from '@volt/renderer';
 import { FC, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { CreateLinkEvent, FriendlyTime, LocalizeText, SendMessageComposer } from '../../../../api';
+import { CreateLinkEvent, FriendlyTime, GetGroupInformation, LocalizeText, SendMessageComposer } from '../../../../api';
 import { LayoutBadgeImageView } from '../../../../common';
 import { SubpixelText } from '../../../../common/native-text/SubpixelText';
 import { useMessageEvent } from '../../../../hooks';
 import { flatText, GroupInput, GroupText } from '../GroupNativeLayout';
-import { FORUM_HEADER, FORUM_SURFACE, ForumButton, ForumFrame, stripTags } from './GroupForumLayout';
-import { forumPermissionText } from './GroupForumThreadListView';
+import { FORUM_HEADER, FORUM_SURFACE, ForumButton, ForumFrame, stripTags, useBesideForum } from './GroupForumLayout';
 
 // ComposeMessageView.validateInputs: a subject or a message of 10 characters or fewer is refused, and a post follows the last one by at least 30 seconds.
 const MIN_LENGTH = 10;
@@ -21,16 +20,13 @@ let lastPostTime = -POST_COOLDOWN;
 interface GroupForumComposeViewProps {
     compose: { kind: 'thread' } | { kind: 'reply'; threadId: number; subject: string; quote?: string; quoteSeq: number };
     forumData: ExtendedForumData;
-    /** The newest forum data of the group, read when Post is pressed (the committed props can be one update behind). */
-    readForumData: () => ExtendedForumData | null;
     groupId: number;
-    initialPosition: { x: number; y: number };
     onClose: () => void;
     onThreadCreated: (thread: GuildForumThread) => void;
 }
 
 /** groupforum_compose_message: a new thread (subject and message) or a reply (the thread subject shown read-only). */
-export const GroupForumComposeView: FC<GroupForumComposeViewProps> = ({ compose, forumData, readForumData, groupId, initialPosition, onClose, onThreadCreated }) =>
+export const GroupForumComposeView: FC<GroupForumComposeViewProps> = ({ compose, forumData, groupId, onClose, onThreadCreated }) =>
 {
     const isReply = compose.kind === 'reply';
     const [subject, setSubject] = useState<string>('');
@@ -80,13 +76,9 @@ export const GroupForumComposeView: FC<GroupForumComposeViewProps> = ({ compose,
         return () => clearInterval(timer);
     }, []);
 
-    // The server trims both fields and drops a post whose trimmed text is too short without a reply, so the length rule is applied to the trimmed text
-    // (the v75 window counts the raw text); what is sent stays exactly what was typed.
-    const subjectOk = isReply || subject.trim().length > MIN_LENGTH;
-    const messageOk = message.trim().length > MIN_LENGTH;
+    const subjectOk = isReply || subject.length > MIN_LENGTH;
+    const messageOk = message.length > MIN_LENGTH;
     const cooldown = Math.max(0, POST_COOLDOWN - (now - lastPostTime));
-    const permissionError = isReply ? forumData.postMessagePermissionError : forumData.postThreadPermissionError;
-    const canPostHere = permissionError.length === 0;
 
     // The server answers a post with the new thread (a new thread) or the new message (a reply); either one closes the composer.
     useMessageEvent<PostThreadMessageEvent>(PostThreadMessageEvent, (event) =>
@@ -109,12 +101,10 @@ export const GroupForumComposeView: FC<GroupForumComposeViewProps> = ({ compose,
 
     const post = () =>
     {
-        // Checked again at the moment of sending: the posting permission can be gone by now, the cooldown of an earlier post still runs.
-        const live = readForumData();
-        const allowed = !!live && live.groupId === groupId && (isReply ? live.canPostMessage : live.canPostThread);
+        // Checked again at the moment of sending: the cooldown of an earlier post still runs.
         const remaining = POST_COOLDOWN - (performance.now() - lastPostTime);
 
-        if (postSent.current || isPosting || !subjectOk || !messageOk || !allowed || remaining > 0)
+        if (postSent.current || isPosting || !subjectOk || !messageOk || remaining > 0)
         {
             setNow(performance.now());
 
@@ -133,7 +123,6 @@ export const GroupForumComposeView: FC<GroupForumComposeViewProps> = ({ compose,
         if (isPosting) return LocalizeText('groupforum.compose.posting');
         if (!subjectOk) return LocalizeText('groupforum.compose.subject_too_short');
         if (!messageOk) return LocalizeText('groupforum.compose.message_too_short');
-        if (!canPostHere) return forumPermissionText(permissionError, isReply ? 'operation_post_message' : 'operation_post_thread');
 
         if (cooldown > 0)
         {
@@ -151,7 +140,7 @@ export const GroupForumComposeView: FC<GroupForumComposeViewProps> = ({ compose,
         <ForumFrame
             className="volt-group-forum-compose"
             height={470}
-            initialPosition={initialPosition}
+            initialPosition={useBesideForum(455)}
             isResizable={true}
             minHeight={455}
             title={LocalizeText('groupforum.compose.window_title')}
@@ -161,6 +150,7 @@ export const GroupForumComposeView: FC<GroupForumComposeViewProps> = ({ compose,
         >
             <div ref={clientRef} className="volt-forum__client-size" />
             <div className="volt-forum__header" style={{ width: 453 + sizeDelta.width }}>
+                <div className="volt-forum__header-click" onClick={() => GetGroupInformation(groupId)} />
                 <div className="volt-forum__header-icon">
                     <div className="volt-forum__header-badge">
                         <LayoutBadgeImageView badgeCode={forumData.icon} isGroup={true} />
@@ -206,7 +196,7 @@ export const GroupForumComposeView: FC<GroupForumComposeViewProps> = ({ compose,
                 setMessage(value); setIsHintShown(false);
             }} />
             <ForumButton label={LocalizeText('groupforum.compose.cancel')} width={120} x={25} y={378 + sizeDelta.height} onClick={onClose} />
-            <ForumButton disabled={isPosting || !subjectOk || !messageOk || !canPostHere || cooldown > 0} label={LocalizeText('groupforum.compose.post')} tint="blue" width={120} x={295 + sizeDelta.width} y={378 + sizeDelta.height} onClick={post} />
+            <ForumButton disabled={isPosting || !subjectOk || !messageOk || cooldown > 0} label={LocalizeText('groupforum.compose.post')} tint="blue" width={120} x={295 + sizeDelta.width} y={378 + sizeDelta.height} onClick={post} />
             {status && <GroupText background={FORUM_SURFACE} overrides={{ size: 11 }} text={status} width={424 + sizeDelta.width} wrap x={10} y={422 + sizeDelta.height} />}
         </ForumFrame>
     );

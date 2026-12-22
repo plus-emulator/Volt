@@ -23,6 +23,8 @@ export interface GroupForumWindowState {
     /** GroupForumController.var_406: the forums list last shown. It outlives the window and is only forgotten when a link opens a forum. */
     forumsList: GroupForumsListData | null;
     threadsPage: number;
+    /** The first thread page of a forum that has just opened; it came before the window. */
+    openedThreads: GuildForumThread[] | null;
     /** Changes to ask for the thread list page already shown again (after a new thread was posted). */
     threadsReload: number;
     threadStart: { pageIndex: number; scrollIndex: number };
@@ -41,6 +43,7 @@ export const useGroupForumWindowStore = createVoltStore<GroupForumWindowState>()
     forumData: null,
     forumsList: null,
     threadsPage: 0,
+    openedThreads: null,
     threadsReload: 0,
     threadStart: { pageIndex: 0, scrollIndex: 0 },
     compose: null,

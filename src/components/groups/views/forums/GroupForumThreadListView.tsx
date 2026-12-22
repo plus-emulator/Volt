@@ -7,7 +7,7 @@ import {
     UpdateThreadMessageComposer,
     UpdateThreadMessageEvent
 } from '@volt/renderer';
-import { FC, useEffect, useState } from 'react';
+import { FC, useEffect, useRef, useState } from 'react';
 import { LocalizeText, ReportType, SendMessageComposer } from '../../../../api';
 import lockedIcon from '../../../../assets/images/groups/native/forum_forum_locked.png';
 import unlockedIcon from '../../../../assets/images/groups/native/forum_forum_unlocked.png';
@@ -54,6 +54,8 @@ export const forumPermissionText = (code: string, operationKey: string): string 
 interface GroupForumThreadListViewProps {
     forumData: ExtendedForumData;
     groupId: number;
+    /** The first page, when it came with the window; it is not asked for again. */
+    openedThreads?: GuildForumThread[] | null;
     pageIndex: number;
     /** Changes whenever the controller asks for the page again (requestThreadList), e.g. after a new thread was posted. */
     reloadKey?: number;
@@ -66,8 +68,9 @@ interface GroupForumThreadListViewProps {
 }
 
 
-export const GroupForumThreadListView: FC<GroupForumThreadListViewProps> = ({ forumData, groupId, pageIndex, reloadKey = 0, getLastReadMessageIndex, onLeave, onNewThread, onOpenThread, onPageChange }) => {
-    const [threads, setThreads] = useState<GuildForumThread[]>([]);
+export const GroupForumThreadListView: FC<GroupForumThreadListViewProps> = ({ forumData, groupId, openedThreads = null, pageIndex, reloadKey = 0, getLastReadMessageIndex, onLeave, onNewThread, onOpenThread, onPageChange }) => {
+    const [threads, setThreads] = useState<GuildForumThread[]>(openedThreads ?? []);
+    const shownThreads = useRef<GuildForumThread[]>(null);
     const { report = null } = useHelp();
     const canModerate = forumData.canModerate;
     const isStaff = forumData.isStaff;
@@ -96,8 +99,15 @@ export const GroupForumThreadListView: FC<GroupForumThreadListViewProps> = ({ fo
     useEffect(() => {
         if (!groupId) return;
 
+        if (openedThreads && openedThreads !== shownThreads.current) {
+            shownThreads.current = openedThreads;
+            setThreads(openedThreads);
+
+            return;
+        }
+
         SendMessageComposer(new GetThreadsMessageComposer(groupId, pageIndex * FORUM_PAGE_SIZE, FORUM_PAGE_SIZE));
-    }, [groupId, pageIndex, reloadKey]);
+    }, [groupId, openedThreads, pageIndex, reloadKey]);
 
     // handleButtonVisibility: a visible thread can be hidden, one hidden by an admin shown again, and one deleted by staff only shown again by staff.
     const hideActionOf = (thread: GuildForumThread): 'hide' | 'unhide' | null => {

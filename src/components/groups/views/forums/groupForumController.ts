@@ -5,6 +5,7 @@ import {
     GetForumsListMessageParser,
     GetForumStatsMessageComposer,
     GetThreadMessageComposer,
+    GetThreadsMessageComposer,
     GetUnreadForumsCountMessageComposer,
     GuildForumThread,
     UpdateForumReadMarkerEntry,
@@ -29,6 +30,10 @@ interface PendingThread {
 let requestedGroup = -1;
 let seenMessageId = 0;
 let pendingThread: PendingThread = null;
+// A forum opens when its data and its first threads are there; until then the window shows what it showed before.
+let isOpening = false;
+let openingForum: ExtendedForumData = null;
+let opensFromList = false;
 // _lastReadMessageIndexByThread: the index of the newest message the reader has seen per thread of the open forum.
 let lastReadIndexByThread = new Map<number, number>();
 // _requestedForumsListCode: the list asked for last; -1 while a forum is asked for or the window is closed.
@@ -63,7 +68,7 @@ export const markForumAsRead = (force: boolean = false) =>
     const data = getState().forumData;
     const seen = seenMessageId;
 
-    if (data && (force || seen > data.lastReadMessageId))
+    if (data?.groupId === requestedGroup && (force || seen > data.lastReadMessageId))
     {
         const entry = force ? new UpdateForumReadMarkerEntry(data.groupId, Math.max(data.totalMessages, seen), seen === 0) : new UpdateForumReadMarkerEntry(data.groupId, seen, false);
 
@@ -112,8 +117,28 @@ const initForum = (id: number) =>
     requestedListCode = -1;
     requestedGroup = id;
     seenMessageId = 0;
-    setState({ groupId: id, threadId: 0, currentThread: null, forumData: null, threadsPage: 0, compose: null, isSettingsOpen: false, isVisible: true });
+    isOpening = true;
+    openingForum = null;
     SendMessageComposer(new GetForumStatsMessageComposer(id));
+};
+
+const showForum = (openedThreads: GuildForumThread[] | null) =>
+{
+    setState((state) => ({
+        groupId: openingForum.groupId,
+        forumData: openingForum,
+        forumsList: opensFromList ? state.forumsList : null,
+        mode: 'threads',
+        threadId: 0,
+        currentThread: null,
+        threadsPage: 0,
+        openedThreads,
+        compose: null,
+        isSettingsOpen: false,
+        isVisible: true
+    }));
+    isOpening = false;
+    openingForum = null;
 };
 
 // openGroupForum. A forum opened by a link forgets the forums list (linkReceived: var_406 = null), so its "Mark As Read" closes the window;
@@ -121,15 +146,19 @@ const initForum = (id: number) =>
 export const openForum = (id: number, fromList: boolean = false) =>
 {
     pendingThread = null;
-
-    if (!fromList) setState({ forumsList: null });
-
-    setState({ mode: 'threads' });
+    opensFromList = fromList;
     initForum(id);
+    SendMessageComposer(new GetThreadsMessageComposer(id, 0, FORUM_PAGE_SIZE));
+};
+
+/** onThreadList: the first threads of a forum that opens show its window. */
+export const onForumThreads = (groupId: number, threads: GuildForumThread[]) =>
+{
+    if (openingForum?.groupId === groupId && !pendingThread) showForum(threads);
 };
 
 export const openForumThreadAt = (thread: GuildForumThread, start: { pageIndex: number; scrollIndex: number } = { pageIndex: 0, scrollIndex: 0 }) =>
-    setState({ threadId: thread.threadId, currentThread: thread, threadStart: start, mode: 'thread' });
+    setState({ threadId: thread.threadId, currentThread: thread, threadStart: start, openedThreads: null, mode: 'thread' });
 
 // ThreadListView.onGoToFirstUnread: the thread opens at the message after the last one seen (goToMessageIndex).
 export const openThreadAtFirstUnread = (thread: GuildForumThread) =>
@@ -158,7 +187,7 @@ export const onForumThreadCreated = (thread: GuildForumThread) =>
 // linkReceived "groupforum/<group>/<thread>[/<message index>]": initForum, GetThread, then the page that holds the message.
 const openLinkedThread = (id: number, linkedThreadId: number, messageIndex: number) =>
 {
-    setState({ forumsList: null, mode: 'threads' });
+    opensFromList = false;
     initForum(id);
     pendingThread = { groupId: id, threadId: linkedThreadId, messageIndex };
     SendMessageComposer(new GetThreadMessageComposer(id, linkedThreadId));
@@ -170,6 +199,7 @@ export const resetGroupForum = () =>
     requestedGroup = -1;
     seenMessageId = 0;
     pendingThread = null;
+    openingForum = null;
     lastReadIndexByThread = new Map();
     requestedListCode = -1;
     setState(firstState, true);
@@ -246,7 +276,9 @@ export const onForumData = (data: ExtendedForumData) =>
     }
 
     seenMessageId = data.lastReadMessageId;
-    setState({ forumData: data });
+
+    if (isOpening) openingForum = data;
+    else setState({ forumData: data });
 };
 
 /** The thread a link asked for arrived: its page opens and scrolls to the linked message. */
@@ -254,9 +286,10 @@ export const onForumThreadUpdated = (groupId: number, thread: GuildForumThread) 
 {
     const pending = pendingThread;
 
-    if (!pending || groupId !== pending.groupId || thread.threadId !== pending.threadId || requestedGroup !== pending.groupId) return;
+    if (!pending || !openingForum || groupId !== pending.groupId || thread.threadId !== pending.threadId || requestedGroup !== pending.groupId) return;
 
     pendingThread = null;
+    showForum(null);
     openForumThreadAt(thread, { pageIndex: Math.floor(pending.messageIndex / FORUM_PAGE_SIZE), scrollIndex: pending.messageIndex % FORUM_PAGE_SIZE });
 };
 

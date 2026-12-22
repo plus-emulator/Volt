@@ -32,11 +32,10 @@ const LIST_ICONS = [listActive, listViewed, listMine];
 
 const WINDOW_WIDTH = 552;
 const WINDOW_HEIGHT = 565;
-// The v75 client opens the forum 100px below the top of the screen and puts its dialogs to the right of it.
+// The forum opens 100px below the top of the screen.
 const WINDOW_TOP = 100;
 
 const setWindowState = useGroupForumWindowStore.setState;
-const readForumData = () => useGroupForumWindowStore.getState().forumData;
 
 /** The group forum window. Its links, packets and the unread count poll run in `GroupForumJobs`. */
 export const GroupForumView: FC<{}> = () =>
@@ -50,6 +49,7 @@ export const GroupForumView: FC<{}> = () =>
     const forumsList = useGroupForumWindowStore((state) => state.forumsList);
     const threadsPage = useGroupForumWindowStore((state) => state.threadsPage);
     const threadsReload = useGroupForumWindowStore((state) => state.threadsReload);
+    const openedThreads = useGroupForumWindowStore((state) => state.openedThreads);
     const threadStart = useGroupForumWindowStore((state) => state.threadStart);
     const compose = useGroupForumWindowStore((state) => state.compose);
     const isSettingsOpen = useGroupForumWindowStore((state) => state.isSettingsOpen);
@@ -61,7 +61,6 @@ export const GroupForumView: FC<{}> = () =>
     if (!isVisible) return null;
 
     const initialPosition = { x: Math.round((window.innerWidth - WINDOW_WIDTH) / 2), y: WINDOW_TOP };
-    const dialogPosition = (width: number) => ({ x: Math.min(initialPosition.x + WINDOW_WIDTH + 1, window.innerWidth - width + 1), y: WINDOW_TOP });
     const isList = mode === 'list' && !!forumsList;
     // Only forum data of the requested group is kept (see `onForumData`), so every write goes to that group.
     const effectiveGroupId = groupId;
@@ -111,6 +110,7 @@ export const GroupForumView: FC<{}> = () =>
                         forumData={forumData}
                         getLastReadMessageIndex={getThreadLastReadMessageIndex}
                         groupId={effectiveGroupId}
+                        openedThreads={openedThreads}
                         pageIndex={threadsPage}
                         reloadKey={threadsReload}
                         onLeave={leaveForumThreads}
@@ -139,14 +139,12 @@ export const GroupForumView: FC<{}> = () =>
                     compose={compose}
                     forumData={forumData}
                     groupId={effectiveGroupId}
-                    initialPosition={dialogPosition(455)}
-                    readForumData={readForumData}
                     onClose={() => setWindowState({ compose: null })}
                     onThreadCreated={onForumThreadCreated}
                 />
             )}
             {isSettingsOpen && forumData && (
-                <GroupForumSettingsView forumData={forumData} groupId={effectiveGroupId} initialPosition={dialogPosition(350)} readForumData={readForumData} onClose={() => setWindowState({ isSettingsOpen: false })} />
+                <GroupForumSettingsView forumData={forumData} groupId={effectiveGroupId} onClose={() => setWindowState({ isSettingsOpen: false })} />
             )}
         </>
     );
