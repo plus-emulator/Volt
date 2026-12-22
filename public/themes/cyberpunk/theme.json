@@ -2,7 +2,7 @@
     "$schema": "../../../packages/plugin-sdk/contract/theme.schema.json",
     "id": "cyberpunk",
     "name": "Cyberpunk",
-    "version": "1.0.5",
+    "version": "1.0.6",
     "authors": [
         "Volt"
     ],

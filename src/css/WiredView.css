@@ -3645,37 +3645,37 @@ html:not([data-volt-touch='on']) .volt-wired__value-picker-btn {
 }
 
 @supports not selector(::-webkit-scrollbar) {
-    .volt-wired__scroll {
+    .volt-wired__scroll.has-native-bar {
         scrollbar-width: thin;
         scrollbar-color: #453b3b #fff;
     }
 }
 
 /* The AIR wired scrollbar: a 9px white rail with a lilac edge and a 5px dark lift, no arrow buttons. */
-.volt-wired__scroll::-webkit-scrollbar,
-.has-classic-scrollbar .volt-wired__scroll::-webkit-scrollbar {
+.volt-wired__scroll.has-native-bar::-webkit-scrollbar,
+.has-classic-scrollbar .volt-wired__scroll.has-native-bar::-webkit-scrollbar {
     width: 9px !important;
     background: transparent !important;
 }
 
-.volt-wired__scroll::-webkit-scrollbar-button,
-.has-classic-scrollbar .volt-wired__scroll::-webkit-scrollbar-button:single-button:vertical:decrement,
-.has-classic-scrollbar .volt-wired__scroll::-webkit-scrollbar-button:single-button:vertical:increment {
+.volt-wired__scroll.has-native-bar::-webkit-scrollbar-button,
+.has-classic-scrollbar .volt-wired__scroll.has-native-bar::-webkit-scrollbar-button:single-button:vertical:decrement,
+.has-classic-scrollbar .volt-wired__scroll.has-native-bar::-webkit-scrollbar-button:single-button:vertical:increment {
     display: none !important;
     height: 0 !important;
 }
 
-.volt-wired__scroll::-webkit-scrollbar-track,
-.has-classic-scrollbar .volt-wired__scroll::-webkit-scrollbar-track:vertical {
+.volt-wired__scroll.has-native-bar::-webkit-scrollbar-track,
+.has-classic-scrollbar .volt-wired__scroll.has-native-bar::-webkit-scrollbar-track:vertical {
     border: 1px solid #c9c5d2 !important;
     border-radius: 4px !important;
     background: #fff !important;
 }
 
-.volt-wired__scroll::-webkit-scrollbar-thumb,
-.has-classic-scrollbar .volt-wired__scroll::-webkit-scrollbar-thumb:vertical,
-.has-classic-scrollbar .volt-wired__scroll::-webkit-scrollbar-thumb:vertical:hover,
-.has-classic-scrollbar .volt-wired__scroll::-webkit-scrollbar-thumb:vertical:active {
+.volt-wired__scroll.has-native-bar::-webkit-scrollbar-thumb,
+.has-classic-scrollbar .volt-wired__scroll.has-native-bar::-webkit-scrollbar-thumb:vertical,
+.has-classic-scrollbar .volt-wired__scroll.has-native-bar::-webkit-scrollbar-thumb:vertical:hover,
+.has-classic-scrollbar .volt-wired__scroll.has-native-bar::-webkit-scrollbar-thumb:vertical:active {
     border: 2px solid transparent !important;
     border-radius: 4px !important;
     background: #453b3b padding-box !important;

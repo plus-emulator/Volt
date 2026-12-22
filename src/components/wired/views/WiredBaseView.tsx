@@ -20,6 +20,7 @@ import { VoltCardContentView, VoltCardView, Text } from '../../../common';
 import { NativeText } from '../../../common/native-text/NativeText';
 import { useWired, useWiredTools } from '../../../hooks';
 import { WiredBannerCanvas } from './WiredBannerCanvas';
+import { useThemeLookActive } from '../../../plugins/useThemeLookActive';
 import { useWiredTouchCollapse, WiredNativeContext } from './WiredNativeContext';
 import { WiredFurniSelectorSection, WiredFurniSelectorView } from './WiredFurniSelectorView';
 import { WiredSection, WiredSplitter } from './WiredSection';
@@ -97,6 +98,8 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
     const layout = useVoltLayout();
     const isTouch = IsTouchLayout(layout);
     const { areaSelectionActive, cancelAreaSelection, roomPickCollapsed, setRoomPickCollapsed } = useWiredTouchCollapse();
+    const drawsText = usePictureText();
+    const hasThemeLook = useThemeLookActive();
     const {
         trigger = null,
         setTrigger = null,
@@ -354,7 +357,7 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
     const scrolledSections = isScrolling ? (
         <div
             ref={scrollRef}
-            className={`volt-wired__scroll ${scrollOverflows ? 'is-overflowing' : ''}`}
+            className={`volt-wired__scroll ${hasThemeLook ? '' : 'has-native-bar'} ${scrollOverflows ? 'is-overflowing' : ''}`}
             style={{ maxHeight: Math.trunc(globalThis.screen.height / 1.8) - SCROLL_CHROME_HEIGHT }}
         >
             <div ref={scrollContentRef} className="volt-wired__scroll-content">

@@ -12922,3 +12922,45 @@ html[data-volt-touch='on'] {
         color: var(--lg-text) !important;
     }
 }
+
+/* ------------------------------------------------------------------ */
+/* Wired camera: the Skip button on the black bars and the speech cards */
+/* ------------------------------------------------------------------ */
+
+.volt-cinematic__caption {
+    font-family: var(--lg-font);
+}
+
+.volt-cinematic__skip {
+    padding: 4px 10px 0 9px;
+}
+
+.volt-cinematic__skip::before {
+    border-image: none;
+    border-radius: var(--lg-radius-full);
+    background: rgba(255, 255, 255, 0.16);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+    filter: none;
+    opacity: 1;
+}
+
+.volt-cinematic__skip:hover::before {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+.volt-cinematic__skip-text::after {
+    display: none;
+}
+
+.volt-cinematic-speeches {
+    --speech-edge: var(--lg-hairline-strong);
+    --speech-paper: var(--lg-card);
+    --speech-tab: var(--lg-text);
+    --speech-name: var(--lg-card);
+    --speech-text: var(--lg-text);
+    --speech-radius: 14px;
+}
+
+.volt-cinematic-speech__frame {
+    image-rendering: auto;
+}

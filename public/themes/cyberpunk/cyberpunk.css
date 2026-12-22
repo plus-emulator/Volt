@@ -4674,3 +4674,31 @@ html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='sheet'] > :n
 .volt-native-link:hover {
     color: #ffffff;
 }
+
+/* The speech cards and the Skip button of the Wired camera: square neon boxes. */
+.volt-cinematic__caption {
+    color: var(--cp-cyan);
+    font: 700 11px/16px var(--cp-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.volt-cinematic__skip::before {
+    background: var(--cp-void);
+    box-shadow: inset 0 0 0 1px var(--cp-cyan);
+}
+
+.volt-cinematic__skip:hover::before {
+    background: rgba(62, 243, 255, 0.2);
+}
+
+.volt-cinematic-speeches {
+    --speech-edge: var(--cp-magenta);
+    --speech-paper: var(--cp-void);
+    --speech-tab: var(--cp-magenta);
+    --speech-shadow: rgba(255, 62, 165, 0.25);
+    --speech-name: var(--cp-void);
+    --speech-text: var(--lg-text);
+    --speech-colour-lift: 60%;
+    --speech-radius: 0px;
+}

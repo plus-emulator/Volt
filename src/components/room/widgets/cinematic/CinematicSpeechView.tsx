@@ -17,9 +17,6 @@ const TRANSITION_MS = 160;
 const REVEAL_MS = 30;
 const HEIGHT_HISTORY_MS = 3000;
 const TOP_RISE_PER_SECOND = 1.5;
-const INK = '#24282c';
-const PAPER = '#fff8e8';
-const SHADOW = 'rgba(0, 0, 0, 0.22)';
 const PORTRAIT_SIZE = 56;
 const NEXT_HEIGHT = 28;
 const TABLE_TAB = '<tab>';
@@ -136,6 +133,8 @@ const resolveSpeaker = (roomId: number, category: number, objectId: number): Spe
 
 const isMarkupToken = (token: string) => token[0] === '[' && token.endsWith(']') && (token[1] === '/' || (token.length > 2 && token.length <= 10));
 
+const colourTag = (name: string) => `<span class="volt-cinematic-speech__colour" style="--speech-colour:${MARKUP_COLOURS.get(name)}">`;
+
 /** The text as the card's HTML: escaped first, then the [b]/[i]/[u]/[colour] pairs, the [a] table tabs and an @colour@ prefix, all in the dark-on-light chat colours. */
 const speechHtml = (text: string) => {
     const tokens =
@@ -165,7 +164,7 @@ const speechHtml = (text: string) => {
             const opener = open.pop();
             const style = name === 'b' || name === 'i' || name === 'u';
 
-            tokens[opener.index] = style ? `<${name}>` : `<span style="color:${MARKUP_COLOURS.get(name)}">`;
+            tokens[opener.index] = style ? `<${name}>` : colourTag(name);
             tokens[index] = style ? `</${name}>` : '</span>';
         } else if (tag === 'b' || tag === 'i' || tag === 'u' || MARKUP_COLOURS.has(tag)) {
             open.push({ tag, index });
@@ -175,7 +174,7 @@ const speechHtml = (text: string) => {
     let html = tokens.join('');
     const prefix = /^@([a-z]+)@ ?/.exec(html);
 
-    if (prefix && MARKUP_COLOURS.has(prefix[1])) html = `<span style="color:${MARKUP_COLOURS.get(prefix[1])}">${html.slice(prefix[0].length)}</span>`;
+    if (prefix && MARKUP_COLOURS.has(prefix[1])) html = `${colourTag(prefix[1])}${html.slice(prefix[0].length)}</span>`;
 
     if (!table) return html;
 
@@ -229,6 +228,22 @@ const lineHeight = (fontSize: number) => (Math.floor((19087 * fontSize) / 1024) 
 
 /** Flash's default tab stops when tabStops is empty: every 2.7 font sizes, cut to whole twips. */
 const tabSize = (fontSize: number) => Math.floor(fontSize * 54) / 20;
+
+/** The paint of the card frame, from the CSS of the page, so a theme can change it. Without a radius the corners are Habbo's pixel steps. */
+interface CardPaint {
+    edge: string;
+    paper: string;
+    tab: string;
+    shadow: string;
+    radius: string;
+}
+
+const readPaint = (element: HTMLElement): CardPaint => {
+    const style = getComputedStyle(element);
+    const read = (name: string) => style.getPropertyValue(`--speech-${name}`).trim();
+
+    return { edge: read('edge'), paper: read('paper'), tab: read('tab'), shadow: read('shadow'), radius: read('radius') };
+};
 
 const steppedRect = (context: CanvasRenderingContext2D, x: number, y: number, width: number, height: number) => {
     context.beginPath();
@@ -412,7 +427,7 @@ const measure = (card: SpeechCard, safe: Rect) => {
     }
 };
 
-const draw = (card: SpeechCard, rect: Rect, anchor: { x: number; y: number }) => {
+const draw = (card: SpeechCard, rect: Rect, anchor: { x: number; y: number }, paint: CardPaint) => {
     const { width, height, body } = card;
     const tailX = Math.round(Math.max(24, Math.min(width - 24, anchor.x - Math.round(rect.x))));
     const tailUp = anchor.y < rect.y + height / 2;
@@ -424,7 +439,7 @@ const draw = (card: SpeechCard, rect: Rect, anchor: { x: number; y: number }) =>
         card.name.style.left = `${tabX + 10}px`;
     }
 
-    const key = `${width}:${height}:${tailX}:${tailUp}:${tabWidth}`;
+    const key = [width, height, tailX, tailUp, tabWidth, ...Object.values(paint)].join(':');
 
     if (card.frameKey === key || !card.canvas) return;
 
@@ -436,26 +451,31 @@ const draw = (card: SpeechCard, rect: Rect, anchor: { x: number; y: number }) =>
     canvas.height = height;
 
     const context = canvas.getContext('2d');
+    const box = (colour: string, x: number, y: number, w: number, h: number) => {
+        context.fillStyle = colour;
+
+        if (!paint.radius) return steppedRect(context, x, y, w, h);
+
+        context.beginPath();
+        context.roundRect(x, y, w, h, parseFloat(paint.radius));
+        context.fill();
+    };
 
     context.clearRect(0, 0, width, height);
-    context.fillStyle = SHADOW;
-    steppedRect(context, 3, 25, width - 3, body - 22);
-    context.fillStyle = INK;
-    steppedRect(context, 0, 22, width - 3, body - 22);
-    context.fillStyle = PAPER;
-    steppedRect(context, 2, 24, width - 7, body - 26);
+    box(paint.shadow, 3, 25, width - 3, body - 22);
+    box(paint.edge, 0, 22, width - 3, body - 22);
+    box(paint.paper, 2, 24, width - 7, body - 26);
 
     const tailY = tailUp ? 24 : body - 2;
 
-    context.fillStyle = INK;
+    context.fillStyle = paint.edge;
     steppedTail(context, tailX, tailY, 11, tailUp);
-    context.fillStyle = PAPER;
+    context.fillStyle = paint.paper;
     steppedTail(context, tailX, tailY, 8, tailUp);
-    context.fillStyle = INK;
-    steppedRect(context, tabX, 0, tabWidth, 28);
+    box(paint.tab, tabX, 0, tabWidth, 28);
 };
 
-const render = (card: SpeechCard, rect: Rect, anchor: { x: number; y: number }) => {
+const render = (card: SpeechCard, rect: Rect, anchor: { x: number; y: number }, paint: CardPaint) => {
     const element = card.element;
 
     if (!element) return;
@@ -466,7 +486,7 @@ const render = (card: SpeechCard, rect: Rect, anchor: { x: number; y: number }) 
     element.style.visibility = card.fade > 0 ? 'visible' : 'hidden';
     element.style.pointerEvents = card.fade > 0 ? 'auto' : 'none';
     element.style.cursor = card.nextReady ? 'pointer' : 'default';
-    draw(card, rect, anchor);
+    draw(card, rect, anchor, paint);
 };
 
 const hide = (card: SpeechCard) => {
@@ -539,7 +559,7 @@ const beginCard = (roomId: number, card: SpeechCard, operation: SpeechOperation)
 };
 
 /** Moves one card a frame on: fade, timing, reveal and place. Returns true when the card needs a new render. */
-const updateCard = (roomId: number, card: SpeechCard, deltaTime: number, safe: Rect, placed: Rect[]) => {
+const updateCard = (roomId: number, card: SpeechCard, deltaTime: number, safe: Rect, placed: Rect[], paint: CardPaint) => {
     if (card.closing) {
         card.fade = Math.max(0, card.fade - deltaTime / TRANSITION_MS);
 
@@ -594,7 +614,7 @@ const updateCard = (roomId: number, card: SpeechCard, deltaTime: number, safe: R
     const bounds = getSpeakerBounds(roomId, card, location);
 
     if ((!bounds || !location) && card.closing && card.lastRect) {
-        render(card, card.lastRect, card.lastAnchor);
+        render(card, card.lastRect, card.lastAnchor, paint);
         placed.push(card.lastRect);
         return false;
     }
@@ -614,7 +634,7 @@ const updateCard = (roomId: number, card: SpeechCard, deltaTime: number, safe: R
 
     card.lastRect = rect;
     card.lastAnchor = anchor;
-    render(card, rect, anchor);
+    render(card, rect, anchor, paint);
     placed.push(rect);
 
     return false;
@@ -662,6 +682,7 @@ const SpeechCardView: FC<{
 /** Cinematic speech cards: one per speaker, placed next to the speaker inside the area between the letterbox bars. */
 export const CinematicSpeechView: FC<{ roomId: number; barHeight: number }> = ({ roomId, barHeight }) => {
     const cardsRef = useRef<SpeechCard[]>([]);
+    const containerRef = useRef<HTMLDivElement>(null);
     const barHeightRef = useRef(barHeight);
     const [cards, setCards] = useState<SpeechCardData[]>([]);
     const refresh = useCallback(() => setCards(cardsRef.current.map(toCardData)), []);
@@ -773,12 +794,13 @@ export const CinematicSpeechView: FC<{ roomId: number; barHeight: number }> = ({
                 height: Math.max(1, globalThis.innerHeight - bar * 2 - 24)
             };
             const placed: Rect[] = [];
+            const paint = containerRef.current && readPaint(containerRef.current);
             let changed = false;
 
             for (let index = list.length - 1; index >= 0; index--) {
                 const card = list[index];
 
-                if (updateCard(roomId, card, deltaTime, safe, placed)) changed = true;
+                if (updateCard(roomId, card, deltaTime, safe, placed, paint)) changed = true;
                 if (card.complete) list.splice(index, 1);
             }
 
@@ -795,7 +817,7 @@ export const CinematicSpeechView: FC<{ roomId: number; barHeight: number }> = ({
     if (!cards.length) return null;
 
     return (
-        <div className="volt-cinematic-speeches">
+        <div ref={containerRef} className="volt-cinematic-speeches">
             {cards.map((data) => (
                 <SpeechCardView key={data.renderKey} data={data} attach={attach} onNext={onNext} />
             ))}

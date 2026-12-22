@@ -4,6 +4,7 @@ import { LocalizeText, SendMessageComposer } from '../../../../api';
 import indicatorFrames from '../../../../assets/images/cinematic/camera-indicator.png';
 import skipIcon from '../../../../assets/images/cinematic/camera-skip.png';
 import { NativeText } from '../../../../common/native-text/NativeText';
+import { useThemeLookActive } from '../../../../plugins/useThemeLookActive';
 import { useCinematicCameraState, useCinematicLetterbox, useRoom, useWiredToolsState } from '../../../../hooks';
 import { CinematicSpeechView } from './CinematicSpeechView';
 
@@ -46,6 +47,14 @@ const useIndicatorFrame = (running: boolean) => {
     return frame;
 };
 
+/** A caption on the black bars: Habbo's pixel text, or live text that a theme can style. */
+const BarCaption: FC<{ text: string; width?: number }> = ({ text, width }) =>
+    useThemeLookActive() ? (
+        <span className="volt-cinematic__caption">{text}</span>
+    ) : (
+        <NativeText transparent background={0x000000} width={width} overrides={{ color: 0xffffff }} text={text} textStyle="bold" />
+    );
+
 /** The letterbox bars, the "WIRED CAMERA" indicator and the Skip button of a room camera held by Wired, and its speech cards. */
 export const CinematicCameraView: FC<{}> = () => {
     const { roomSession = null } = useRoom();
@@ -77,14 +86,7 @@ export const CinematicCameraView: FC<{}> = () => {
                         }}
                     />
                     <div className="volt-cinematic__indicator" style={{ top: Math.max(1, Math.round(bar / 2 - TEXT_HEIGHT / 2)), opacity: letterbox }}>
-                        <NativeText
-                            transparent
-                            background={0x000000}
-                            width={135}
-                            overrides={{ color: 0xffffff }}
-                            text={LocalizeText('wired.cinematic.indicator')}
-                            textStyle="bold"
-                        />
+                        <BarCaption text={LocalizeText('wired.cinematic.indicator')} width={135} />
                     </div>
                     {skipAllowed && (
                         <button
@@ -103,13 +105,7 @@ export const CinematicCameraView: FC<{}> = () => {
                             <img alt="" draggable={false} src={skipIcon} />
                             {/* The renderer underlines ADVANCED text only, so this pixel font gets its underline from CSS. */}
                             <span className="volt-cinematic__skip-text">
-                                <NativeText
-                                    transparent
-                                    background={0x000000}
-                                    overrides={{ color: 0xffffff }}
-                                    text={LocalizeText('wired.cinematic.skip')}
-                                    textStyle="bold"
-                                />
+                                <BarCaption text={LocalizeText('wired.cinematic.skip')} />
                             </span>
                         </button>
                     )}

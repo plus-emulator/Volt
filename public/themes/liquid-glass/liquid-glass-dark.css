@@ -1464,3 +1464,8 @@ html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-avatar-e
 html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-inventory-window .volt-inventory-filter-choice::after {
     background-color: var(--lg-text-soft);
 }
+
+/* The colours of speech card markup are dark; on the dark card they get more white. */
+:where(html[data-volt-color-scheme='dark']) .volt-cinematic-speeches {
+    --speech-colour-lift: 60%;
+}

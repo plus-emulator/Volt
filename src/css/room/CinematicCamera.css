@@ -74,7 +74,24 @@
     background: #fff;
 }
 
+.volt-cinematic__caption {
+    display: block;
+    color: #fff;
+    font: 700 12px/16px Ubuntu, sans-serif;
+    white-space: nowrap;
+}
+
+/* The paint of the speech cards. A theme can change these values; with --speech-radius the corners are round or square. */
 .volt-cinematic-speeches {
+    --speech-edge: #24282c;
+    --speech-paper: #fff8e8;
+    --speech-tab: #24282c;
+    --speech-shadow: rgba(0, 0, 0, 0.22);
+    --speech-name: #ffffff;
+    --speech-text: #24282c;
+    /* How much white the text colours of the markup get, for a dark card. */
+    --speech-colour-lift: 0%;
+
     position: fixed;
     inset: 0;
     pointer-events: none;
@@ -102,7 +119,7 @@
     box-sizing: border-box;
     padding: 2px 2px 0;
     overflow: hidden;
-    color: #ffffff;
+    color: var(--speech-name);
     font-size: 14px;
     font-weight: bold;
     line-height: 16px;
@@ -130,9 +147,13 @@
     box-sizing: border-box;
     /* Flash keeps a 2 px gutter and puts the 3 px leading under each line; CSS splits the leading, so 1.5 px less on top. */
     padding: 0.5px 2px 0;
-    color: #24282c;
+    color: var(--speech-text);
     overflow-wrap: anywhere;
     white-space: pre-wrap;
+}
+
+.volt-cinematic-speech__colour {
+    color: color-mix(in srgb, #fff var(--speech-colour-lift), var(--speech-colour));
 }
 
 .volt-cinematic-speech__tab {
@@ -144,7 +165,7 @@
     box-sizing: border-box;
     height: 22px;
     padding: 2px 2px 0;
-    color: #24282c;
+    color: var(--speech-text);
     font-size: 16px;
     line-height: 18px;
     text-align: left;

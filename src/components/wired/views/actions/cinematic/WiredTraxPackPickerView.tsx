@@ -4,6 +4,7 @@ import { IsTouchLayout, LocalizeText, resolveWiredStyle, useVoltLayout, wiredSty
 import placeholderIcon from '../../../../../assets/images/cinematic/placeholder-furni-small.png';
 import { VoltCardView } from '../../../../../common';
 import { useWiredTools } from '../../../../../hooks';
+import { useThemeLookActive } from '../../../../../plugins/useThemeLookActive';
 import { WiredNativeContext } from '../../WiredNativeContext';
 import { WiredShellButton, WiredShellHeaderView } from '../../WiredShellHeaderView';
 import { WIRED_SOFT_TEXT_COLOR } from '../../WiredSurface';
@@ -59,6 +60,7 @@ export const TraxPackIcon: FC<{ packId: number }> = ({ packId }) => {
 /** "Pick a Trax pack": 360 wide, three tiles per row with a 6px right pad, in a scroll list 366 high inside a 6px pad. */
 export const WiredTraxPackPickerView: FC<{ onPick: (packId: number) => void; onClose: () => void }> = ({ onPick, onClose }) => {
     const isTouch = IsTouchLayout(useVoltLayout());
+    const hasThemeLook = useThemeLookActive();
     const { activeWiredStyle } = useWiredTools();
     const shellStyle = resolveWiredStyle(activeWiredStyle);
     const title = LocalizeText('wiredfurni.params.trax_sound.picker_title');
@@ -76,7 +78,7 @@ export const WiredTraxPackPickerView: FC<{ onPick: (packId: number) => void; onC
                 <div role="dialog" aria-label={title}>
                     <WiredShellHeaderView shellStyle={shellStyle} title={title} onClose={onClose} menuItems={[]} showMenu={false} />
                     <div style={{ padding: 6 }}>
-                        <div className="volt-wired__scroll is-overflowing" style={{ height: 366 }}>
+                        <div className={`volt-wired__scroll is-overflowing ${hasThemeLook ? '' : 'has-native-bar'}`} style={{ height: 366 }}>
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 6, paddingRight: 6 }}>
                                 {TRAX_PACK_IDS.map((packId) => {
                                     const name = traxPackName(packId);
