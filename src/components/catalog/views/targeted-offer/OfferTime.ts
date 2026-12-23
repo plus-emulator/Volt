@@ -4,6 +4,9 @@ import { FriendlyTime, LocalizeText } from '../../../../api';
 // The offer leaves the screen 10 seconds before the server ends it.
 export const offerSecondsLeft = (offer: TargetedOfferData, now: number): number => Math.max(0, Math.floor((offer.expirationTime - now) / 1000 - 10));
 
+/** An offer without an end time never expires. */
+export const isOfferExpired = (offer: TargetedOfferData, now: number): boolean => offer.expirationTime > 0 && offerSecondsLeft(offer, now) === 0;
+
 const twoDigits = (value: number) => (value < 10 ? `0${value}` : `${value}`);
 
 export const offerTimeLeft = (seconds: number): string => {

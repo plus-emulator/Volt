@@ -11,7 +11,7 @@ import { SendMessageComposer } from '../../../../api';
 import { useMessageEvent } from '../../../../hooks';
 import { OfferBubbleView } from './OfferBubbleView';
 import { OfferConfirmView } from './OfferConfirmView';
-import { offerSecondsLeft } from './OfferTime';
+import { isOfferExpired, offerSecondsLeft } from './OfferTime';
 import { OfferWindowView } from './OfferWindowView';
 import './TargetedOfferView.css';
 
@@ -33,7 +33,7 @@ export const OfferView: FC<{}> = () => {
     const [now, setNow] = useState(() => Date.now());
 
     const show = (data: TargetedOfferData, left: number, panel: OfferPanel) => {
-        if (panel === 'window' && offerSecondsLeft(data, Date.now()) === 0) return;
+        if (panel === 'window' && isOfferExpired(data, Date.now())) return;
 
         if (panel !== 'confirm') SendMessageComposer(new SetTargetedOfferStateComposer(data.id, panel === 'window' ? STATE_OPEN : STATE_MINIMIZED));
 
@@ -63,11 +63,7 @@ export const OfferView: FC<{}> = () => {
         return () => clearInterval(timer);
     }, [expires]);
 
-    if (!offer) return null;
-
-    const secondsLeft = offerSecondsLeft(offer.data, now);
-
-    if (expires && secondsLeft === 0) return null;
+    if (!offer || isOfferExpired(offer.data, now)) return null;
 
     const buy = () => {
         const left = offer.left - quantity;
@@ -79,7 +75,7 @@ export const OfferView: FC<{}> = () => {
         else setOffer(null);
     };
 
-    const props = { offer: offer.data, left: offer.left, secondsLeft };
+    const props = { offer: offer.data, left: offer.left, secondsLeft: offerSecondsLeft(offer.data, now) };
 
     switch (offer.panel) {
         case 'window':

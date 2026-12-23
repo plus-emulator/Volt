@@ -1,6 +1,7 @@
 import { TargetedOfferData } from '@volt/renderer';
 import { FC } from 'react';
-import { GetConfigurationValue, LocalizeText } from '../../../../api';
+import { LocalizeText } from '../../../../api';
+import { OfferPicture } from './OfferPicture';
 import { localizeOfferText, offerTimeLeft } from './OfferTime';
 
 const DEFAULT_ICON = 'targetedoffers/offer_default_icon.png';
@@ -15,11 +16,7 @@ interface OfferBubbleViewProps {
 /** The minimized targeted offer beside the purse (targetedoffers_minimized). A click opens the offer again. */
 export const OfferBubbleView: FC<OfferBubbleViewProps> = ({ offer, left, secondsLeft, onOpen }) => (
     <button className="volt-targeted-offer-bubble pointer-events-auto" type="button" onClick={onOpen}>
-        <img
-            alt=""
-            className="volt-targeted-offer-bubble__icon"
-            src={GetConfigurationValue<string>('image.library.url', '') + (offer.iconImageUrl || DEFAULT_ICON)}
-        />
+        <OfferPicture className="volt-targeted-offer-bubble__icon" path={offer.iconImageUrl || DEFAULT_ICON} />
         <span className="volt-targeted-offer-bubble__text">
             <span className="volt-targeted-offer-bubble__title">{localizeOfferText(offer.title, left)}</span>
             {offer.expirationTime > 0 && (

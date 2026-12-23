@@ -1,8 +1,11 @@
 import { TargetedOfferData } from '@volt/renderer';
 import { FC } from 'react';
-import { GetConfigurationValue, IPurchasableOffer } from '../../../../api';
+import { IPurchasableOffer } from '../../../../api';
 import { CatalogPurchaseConfirmView } from '../CatalogPurchaseConfirmView';
+import { OfferPicture } from './OfferPicture';
 import { localizeOfferText } from './OfferTime';
+
+const PICTURE = 'targetedoffers/coins_diamonds_icon.png';
 
 interface OfferConfirmViewProps {
     offer: TargetedOfferData;
@@ -37,12 +40,11 @@ export const OfferConfirmView: FC<OfferConfirmViewProps> = ({ offer, left, quant
         itemIds: '',
         haveOffer: true
     };
-    const iconUrl = offer.iconImageUrl ? GetConfigurationValue<string>('image.library.url', '') + offer.iconImageUrl : null;
 
     return (
         <CatalogPurchaseConfirmView
             offer={purchasable}
-            preview={iconUrl ? <img alt="" src={iconUrl} /> : null}
+            preview={<OfferPicture path={PICTURE} />}
             quantity={quantity}
             onCancel={onCancel}
             onConfirm={onBuy}
