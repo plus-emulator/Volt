@@ -1,4 +1,4 @@
-import { AddLinkEventTracker, FurnitureType, ILinkEventTracker, IWiredTradeNode, RemoveLinkEventTracker, WIRED_TRADE_NODE_FURNI, WIRED_TRANSACTION_SUCCESS_REWARD, WiredTransactionSuccessEvent } from '@volt/renderer';
+import { AddLinkEventTracker, CreateLinkEvent, FurnitureType, ILinkEventTracker, IWiredTradeNode, RemoveLinkEventTracker, WIRED_TRADE_NODE_FURNI, WIRED_TRANSACTION_SUCCESS_REWARD, WiredTransactionSuccessEvent } from '@volt/renderer';
 import { FC, useEffect, useState } from 'react';
 import { localizeWithFallback, ProductImageUtility, WIRED_CHEST_REWARD_LINK } from '../../../../api';
 import { Button, Column, Flex, LayoutCurrencyIcon, VoltCardContentView, VoltCardHeaderView, VoltCardView, Text } from '../../../../common';
@@ -9,6 +9,23 @@ interface RewardReceipt {
     nodes: IWiredTradeNode[];
     text: string;
 }
+
+const EARNINGS_LINK = 'habboUI/open/vault';
+const EARNINGS_TEXT = 'You can claim your credits in the <a href="event:habboUI/open/vault">earnings window</a>';
+
+/** wiredrewards.earnings: a sentence with one link to the vault. */
+const EarningsText: FC = () => {
+    const text = localizeWithFallback('wiredrewards.earnings', EARNINGS_TEXT);
+    const [, before, link, after] = /^(.*?)<a\b[^>]*>(.*?)<\/a>(.*)$/s.exec(text) ?? [null, '', text, ''];
+
+    return (
+        <Text>
+            {before}
+            <button className="cursor-pointer underline" style={{ font: 'inherit' }} type="button" onClick={() => CreateLinkEvent(EARNINGS_LINK)}>{link}</button>
+            {after}
+        </Text>
+    );
+};
 
 /**
  * The reward contents of WiredTransactionSuccess (125, successType 2). It belongs to the room it arrived in and opens
@@ -59,6 +76,8 @@ export const FurnitureWiredChestRewardView: FC = () => {
 
     if (!open) return null;
 
+    const isFurni = (node: IWiredTradeNode) => node.type === WIRED_TRADE_NODE_FURNI && !!node.itemType;
+
     return (
         <VoltCardView windowName="furniture-wired-chest-reward" theme="primary-slim" className="volt-wired-chest-reward" style={{ width: 340 }}>
             <VoltCardHeaderView headerText={title} onCloseClick={close} />
@@ -66,8 +85,8 @@ export const FurnitureWiredChestRewardView: FC = () => {
                 <Column gap={2}>
                     <Text>{receipt.text || localizeWithFallback('wiredrewards.desc_default', 'Congratulations! You received some stuff :)')}</Text>
                     {receipt.nodes.map((node, index) => (
-                        <Flex key={index} alignItems="center" gap={2}>
-                            {node.type === WIRED_TRADE_NODE_FURNI && node.itemType ? (
+                        <Flex key={index} pointer alignItems="center" gap={2} onClick={() => CreateLinkEvent(isFurni(node) ? 'inventory/show' : EARNINGS_LINK)}>
+                            {isFurni(node) ? (
                                 <img
                                     alt=""
                                     width={64}
@@ -84,6 +103,7 @@ export const FurnitureWiredChestRewardView: FC = () => {
                             <Text bold>{node.amount}</Text>
                         </Flex>
                     ))}
+                    {receipt.nodes.some((node) => !isFurni(node)) && <EarningsText />}
                     <Button onClick={close}>{localizeWithFallback('wiredrewards.ok', 'Yayy')}</Button>
                 </Column>
             </VoltCardContentView>

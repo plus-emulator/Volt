@@ -265,6 +265,14 @@
     height: 17px;
 }
 
+/* earnings_unseen_indicator: (1,0) of the click region, 1px below the button */
+.volt-purse__btn--earnings .volt-purse__btn-unseen {
+    left: 1px;
+    top: 1px;
+    max-width: none;
+    image-rendering: var(--volt-pixel-art, pixelated);
+}
+
 /* background x=169 y=11 w=1 h=55 color 0xff444444 */
 .volt-purse__divider {
     position: absolute;
