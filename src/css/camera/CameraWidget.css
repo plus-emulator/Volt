@@ -411,6 +411,10 @@
     background-image: url('../../assets/images/habbo-skin/slices/help-3-pressed.png');
 }
 
+html[data-volt-touch='on'] .draggable-window .volt-camera-editor.volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-title {
+    left: 1px !important;
+}
+
 html[data-volt-touch='on'] .volt-camera-editor__help {
     top: 0;
     right: var(--volt-touch-target);
