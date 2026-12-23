@@ -110,6 +110,7 @@ interface CameraSceneUser
     effect: number;
     handItem: number;
     dance: number;
+    blocked?: boolean;
 }
 
 interface CameraScene
@@ -689,6 +690,8 @@ function placeUsers(scene: CameraScene): CameraSceneUser[]
         engine.updateRoomObjectUserLocation(scene.roomId, roomIndex, location, null, canStandUp, height, direction, headDirection);
 
         if(figure) engine.updateRoomObjectUserFigure(scene.roomId, roomIndex, figure, placed.gender || null);
+
+        if(placed.blocked) engine.updateRoomObjectUserBlocked(scene.roomId, roomIndex, true);
 
         if(placed.posture) engine.updateRoomObjectUserPosture(scene.roomId, roomIndex, placed.posture, postureParts[0]);
 
