@@ -1,6 +1,6 @@
 import { TargetedOfferData } from '@volt/renderer';
 import { FC } from 'react';
-import { GetConfigurationValue, LocalizeText, OpenUrl, SanitizeHtml } from '../../../../api';
+import { GetConfigurationValue, LocalizeText, OpenUrl, SanitizeHtml, useVoltLayout } from '../../../../api';
 import { LayoutCurrencyIcon, useTintedFrame, VoltCardContentView, VoltCardHeaderView, VoltCardView } from '../../../../common';
 import { AirSkinButton } from '../../../../common/air/AirSkinButton';
 import { usePurse } from '../../../../hooks';
@@ -10,6 +10,8 @@ import { localizeOfferText, offerTimeLeft } from './OfferTime';
 const DEFAULT_IMAGE = 'targetedoffers/offer_default.png';
 const DIAMONDS = 5;
 const MAX_QUANTITY = 999;
+const BUTTON_HEIGHT = 30;
+const PHONE_BUTTON_HEIGHT = 44;
 
 interface OfferWindowViewProps {
     offer: TargetedOfferData;
@@ -25,6 +27,7 @@ interface OfferWindowViewProps {
 export const OfferWindowView: FC<OfferWindowViewProps> = ({ offer, left, secondsLeft, quantity, onQuantity, onBuy, onMinimize }) => {
     const { getCurrencyAmount } = usePurse();
     const frameStyle = useTintedFrame(0x418db0);
+    const buttonHeight = useVoltLayout().startsWith('phone') ? PHONE_BUTTON_HEIGHT : BUTTON_HEIGHT;
     const title = localizeOfferText(offer.title, left);
     const canAfford =
         getCurrencyAmount(-1) >= offer.priceInCredits * quantity && getCurrencyAmount(offer.activityPointType) >= offer.priceInActivityPoints * quantity;
@@ -49,6 +52,7 @@ export const OfferWindowView: FC<OfferWindowViewProps> = ({ offer, left, seconds
             isResizable={false}
             style={frameStyle}
             theme="primary-slim"
+            touchPresentation="dialog"
             uniqueKey="targeted-offer"
             windowName="targeted-offer"
         >
@@ -62,20 +66,20 @@ export const OfferWindowView: FC<OfferWindowViewProps> = ({ offer, left, seconds
                     />
                 </div>
                 <div className="volt-targeted-offer__price">
-                    <span className="volt-targeted-offer__price-label">{LocalizeText('targeted.offer.price.label')}</span>
-                    <span className="volt-targeted-offer__price-credits">
+                    <div className="volt-targeted-offer__price-label">{LocalizeText('targeted.offer.price.label')}</div>
+                    <div className="volt-targeted-offer__price-credits">
                         {offer.priceInCredits * quantity}
                         <LayoutCurrencyIcon type={-1} />
-                    </span>
-                    <span className="volt-targeted-offer__price-points">
-                        <span className="volt-targeted-offer__price-plus">+</span>
+                    </div>
+                    <div className="volt-targeted-offer__price-points">
+                        <div className="volt-targeted-offer__price-plus">+</div>
                         {hasPoints ? offer.priceInActivityPoints * quantity : 0}
                         <LayoutCurrencyIcon type={hasPoints ? offer.activityPointType : DIAMONDS} />
-                    </span>
+                    </div>
                 </div>
                 <OfferPicture className="volt-targeted-offer__illustration" path={offer.imageUrl || DEFAULT_IMAGE} />
                 <div className="volt-targeted-offer__footer">
-                    <span className="volt-targeted-offer__status">{canAfford ? '' : LocalizeText('targeted.offer.not.enough.credits')}</span>
+                    <div className="volt-targeted-offer__status">{canAfford ? '' : LocalizeText('targeted.offer.not.enough.credits')}</div>
                     <div className="volt-targeted-offer__buttons">
                         {left > 1 && (
                             <label className="volt-targeted-offer__quantity">
@@ -90,7 +94,7 @@ export const OfferWindowView: FC<OfferWindowViewProps> = ({ offer, left, seconds
                         {!canAfford && shopUrl && (
                             <AirSkinButton
                                 caption={LocalizeText('targeted.offer.button.credits')}
-                                height={30}
+                                height={buttonHeight}
                                 kind="shiny-thick-green"
                                 skinColor={0x4faf4f}
                                 widthMin={189}
@@ -100,7 +104,7 @@ export const OfferWindowView: FC<OfferWindowViewProps> = ({ offer, left, seconds
                         <AirSkinButton
                             caption={LocalizeText('targeted.offer.button.buy')}
                             disabled={!canBuy}
-                            height={30}
+                            height={buttonHeight}
                             kind="shiny-thick-green"
                             skinColor={0x4faf4f}
                             widthMin={172}
@@ -110,9 +114,9 @@ export const OfferWindowView: FC<OfferWindowViewProps> = ({ offer, left, seconds
                 </div>
                 {offer.expirationTime > 0 && (
                     <div className="volt-targeted-offer__time-left">
-                        <span>{timeBefore.trim()}</span>
+                        <div>{timeBefore.trim()}</div>
                         <strong>{offerTimeLeft(secondsLeft)}</strong>
-                        <span>{timeAfter.trim()}</span>
+                        <div>{timeAfter.trim()}</div>
                     </div>
                 )}
             </VoltCardContentView>

@@ -133,8 +133,11 @@
     align-items: center;
     gap: 4px;
     width: 100px;
-    color: #666666;
     font-size: 12px;
+}
+
+.volt-targeted-offer .volt-targeted-offer__quantity span {
+    color: #666666;
 }
 
 .volt-targeted-offer__quantity input {
@@ -169,6 +172,126 @@
 .volt-targeted-offer__time-left strong {
     font-size: 24px;
     font-weight: 400;
+}
+
+/* A phone is narrower than the window, so the parts stand in a grid that scrolls. */
+html[data-volt-device='phone'] .draggable-window:has(> .volt-targeted-offer),
+html[data-volt-device='phone'] .volt-targeted-offer {
+    width: min(400px, calc(100vw - 16px - var(--volt-safe-left) - var(--volt-safe-right))) !important;
+    min-width: 0 !important;
+    height: auto !important;
+}
+
+html[data-volt-layout='phone-landscape'] .draggable-window:has(> .volt-targeted-offer),
+html[data-volt-layout='phone-landscape'] .volt-targeted-offer {
+    width: min(640px, calc(100vw - 16px - var(--volt-safe-left) - var(--volt-safe-right))) !important;
+}
+
+html[data-volt-device='phone'] .volt-targeted-offer .volt-targeted-offer__content {
+    display: grid;
+    grid-template-areas:
+        'time time'
+        'text text'
+        'price picture'
+        'footer footer';
+    grid-template-columns: 1fr 1fr;
+    column-gap: 10px;
+    align-items: center;
+    justify-items: center;
+    width: 100%;
+    height: auto;
+    max-height: calc(var(--volt-visual-height, 100dvh) - 68px - var(--volt-safe-top) - var(--volt-safe-bottom));
+    padding: 10px;
+    overflow: hidden auto !important;
+}
+
+html[data-volt-layout='phone-landscape'] .volt-targeted-offer .volt-targeted-offer__content {
+    grid-template-areas:
+        'time time time'
+        'text price picture'
+        'footer footer footer';
+    grid-template-columns: minmax(0, 1fr) 136px 100px;
+}
+
+html[data-volt-device='phone'] .volt-targeted-offer__content > * {
+    position: static;
+}
+
+html[data-volt-device='phone'] .volt-targeted-offer__content > :not(.volt-targeted-offer__footer) {
+    margin-bottom: 10px;
+}
+
+html[data-volt-device='phone'] .volt-targeted-offer__text {
+    grid-area: text;
+    align-self: stretch;
+    width: 100%;
+    height: auto;
+}
+
+html[data-volt-device='phone'] .volt-targeted-offer__title {
+    white-space: normal;
+}
+
+html[data-volt-device='phone'] .volt-targeted-offer__description {
+    width: auto;
+    max-height: none;
+}
+
+html[data-volt-device='phone'] .volt-targeted-offer__price {
+    grid-area: price;
+}
+
+html[data-volt-device='phone'] .volt-targeted-offer__illustration {
+    grid-area: picture;
+    width: 100%;
+    height: 160px;
+}
+
+html[data-volt-device='phone'] .volt-targeted-offer__footer {
+    grid-area: footer;
+    width: 100%;
+    height: auto;
+}
+
+html[data-volt-device='phone'] .volt-targeted-offer__status {
+    position: static;
+}
+
+html[data-volt-device='phone'] .volt-targeted-offer__status:not(:empty) {
+    margin-bottom: 10px;
+}
+
+html[data-volt-device='phone'] .volt-targeted-offer__buttons {
+    position: static;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+html[data-volt-device='phone'] .volt-targeted-offer__buttons .air-skin-button {
+    flex: 1 1 172px;
+}
+
+html[data-volt-device='phone'] .volt-targeted-offer__quantity {
+    flex: 1 0 100%;
+    justify-content: center;
+    width: auto;
+    font-size: 14px;
+}
+
+html[data-volt-device='phone'] .volt-targeted-offer__quantity input {
+    width: 60px;
+    height: 44px;
+    text-align: center;
+}
+
+html[data-volt-layout='phone-landscape'] .volt-targeted-offer__quantity {
+    flex: 0 0 auto;
+}
+
+html[data-volt-device='phone'] .volt-targeted-offer__time-left {
+    grid-area: time;
+    width: 100%;
+    border-radius: 6px;
 }
 
 /* targetedoffers_minimized: border style 9 in 0x686661, 192x51 */
