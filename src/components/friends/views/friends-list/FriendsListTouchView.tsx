@@ -4,14 +4,14 @@ import { GetConfigurationValue, GetUserProfile, LocalizeText, MessengerFriend, M
 import { LayoutAvatarImageView, LayoutBadgeImageView } from '../../../../common';
 import { useFriends } from '../../../../hooks';
 import { usePluginContextMenu } from '../../../../plugins/PluginSlots';
+import { FriendListSection } from './getFriendListSections';
 
 export type FriendsPanel = 'friends' | 'requests' | 'search';
 
 interface FriendsListTouchViewProps {
     rootRef: RefObject<HTMLDivElement>;
     panel: FriendsPanel;
-    onlineCaption: string;
-    offlineCaption: string;
+    sections: FriendListSection[];
     selectedFriendsIds: number[];
     changePanel: (panel: FriendsPanel) => void;
     selectFriend: (userId: number) => void;
@@ -48,7 +48,7 @@ const FriendsTouchIconButton: FC<{ icon: string; label: string; onClick: () => v
 );
 
 export const FriendsListTouchView: FC<FriendsListTouchViewProps> = ({
-    rootRef, panel, onlineCaption, offlineCaption, selectedFriendsIds, changePanel, selectFriend, onClose, onInvite, onHomepage, onRemove
+    rootRef, panel, sections, selectedFriendsIds, changePanel, selectFriend, onClose, onInvite, onHomepage, onRemove
 }) => {
     const [filter, setFilter] = useState('');
     const [closed, setClosed] = useState(() => new Set([-1]));
@@ -58,10 +58,7 @@ export const FriendsListTouchView: FC<FriendsListTouchViewProps> = ({
     const pendingCount = requests.filter((request) => request.state === MessengerRequest.PENDING).length;
     const query = filter.trim().toLowerCase();
     const matches = (friend: MessengerFriend) => !query || friend.name.toLowerCase().includes(query);
-    const sections = [
-        { id: 0, caption: onlineCaption, friends: onlineFriends.filter((friend) => friend.categoryId === 0 && matches(friend)) },
-        { id: -1, caption: offlineCaption, friends: offlineFriends.filter(matches) }
-    ];
+    const visibleSections = sections.map((section) => ({ ...section, friends: section.friends.filter(matches) }));
 
     const toggleSection = (id: number) => setClosed((previous) => {
         const next = new Set(previous);
@@ -97,12 +94,12 @@ export const FriendsListTouchView: FC<FriendsListTouchViewProps> = ({
                     onChange={(event) => setFilter(event.target.value)} />
             </div>
             <div className="vft-list">
-                {sections.map((section) => {
+                {visibleSections.map((section) => {
                     const open = !closed.has(section.id);
                     const offline = section.id === -1;
                     return <section key={section.id} className={`vft-section${offline ? ' is-offline' : ''}`}>
                         <button type="button" className={`vft-section-header${open ? ' is-open' : ''}`} aria-expanded={open} onClick={() => toggleSection(section.id)}>
-                            {`${section.caption} (${section.friends.length})`}
+                            {`${section.name} (${section.friends.length})`}
                         </button>
                         {open && section.friends.map((friend) => {
                             const canChat = friend.online || (persistentChat && (friend.persistedMessageUser || friend.pocketHabboUser));

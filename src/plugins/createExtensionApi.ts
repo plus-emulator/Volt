@@ -73,6 +73,7 @@ const SCREEN_PLACES: readonly ScreenPlace[] = [
     'room',
     'hotel-view',
     'chat-field',
+    'messenger',
     'user-infostand',
     'own-avatar-infostand',
     'pet-infostand',

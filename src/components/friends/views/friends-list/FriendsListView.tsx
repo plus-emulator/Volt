@@ -11,6 +11,7 @@ import { FriendsRemoveConfirmationView } from './FriendsListRemoveConfirmationVi
 import { FRIENDS_DIALOG_SIZES, FriendsDialogSnapshot, FriendsRoomInviteView } from './FriendsListRoomInviteView';
 import { FriendsSearchView } from './FriendsListSearchView';
 import { FriendsListTouchView } from './FriendsListTouchView';
+import { getFriendListSections } from './getFriendListSections';
 import { FriendsListSkinView } from './friends-list-group/FriendsListGroupItemView';
 import { FriendsListGroupView } from './friends-list-group/FriendsListGroupView';
 import { FriendsListRequestView } from './friends-list-request/FriendsListRequestView';
@@ -102,7 +103,7 @@ export const FriendsListView: FC<{}> = (props) => {
     const [isFriendSearchOpen, setIsFriendSearchOpen] = useState(false);
     const [friendSearchValue, setFriendSearchValue] = useState('');
     const [appliedFriendSearch, setAppliedFriendSearch] = useState('');
-    const [pages, setPages] = useState<Record<number, number>>({ 0: 0, [-1]: 0 });
+    const [pages, setPages] = useState<Record<number, number>>({});
     const [width, setWidth] = useState(230);
     const [tabHeight, setTabHeight] = useState(252);
     const [hoverInfo, setHoverInfo] = useState('');
@@ -166,23 +167,20 @@ export const FriendsListView: FC<{}> = (props) => {
     };
     const stopResize = () => { resizeStart.current = null; };
 
+    const sections = useMemo(() => getFriendListSections(onlineFriends, offlineFriends, settings?.categories), [onlineFriends, offlineFriends, settings]);
     const categories = useMemo(() => {
         const filter = (friend: MessengerFriend) => !appliedFriendSearch || friend.name.toLowerCase().includes(appliedFriendSearch);
-        const online = onlineFriends.filter((friend) => friend.categoryId === 0);
-        return [
-            { id: 0, name: settings?.categories.find((category) => category.id === 0)?.name ?? LocalizeText('friendlist.friends'), allFriends: online, friends: online.filter(filter) },
-            { id: -1, name: settings?.categories.find((category) => category.id === -1)?.name ?? LocalizeText('friendlist.friends.offlinecaption'), allFriends: offlineFriends, friends: offlineFriends.filter(filter) }
-        ];
-    }, [onlineFriends, offlineFriends, settings, appliedFriendSearch]);
-    const onlinePages = Math.max(1, Math.ceil(categories[0].friends.length / 100));
-    const offlinePages = Math.max(1, Math.ceil(categories[1].friends.length / 100));
+        return sections.map((section) => ({ id: section.id, name: section.name, allFriends: section.friends, friends: section.friends.filter(filter) }));
+    }, [sections, appliedFriendSearch]);
     useEffect(() => {
         setPages((previous) => {
-            const online = closedCategories.has(0) ? previous[0] : Math.min(previous[0], onlinePages - 1);
-            const offline = closedCategories.has(-1) ? previous[-1] : Math.min(previous[-1], offlinePages - 1);
-            return online === previous[0] && offline === previous[-1] ? previous : { 0: online, [-1]: offline };
+            const next = { ...previous };
+            for (const category of categories) {
+                if (!closedCategories.has(category.id)) next[category.id] = Math.min(previous[category.id] ?? 0, Math.max(1, Math.ceil(category.friends.length / 100)) - 1);
+            }
+            return categories.every((category) => next[category.id] === previous[category.id]) ? previous : next;
         });
-    }, [onlinePages, offlinePages, closedCategories]);
+    }, [categories, closedCategories]);
     const applyCurrentFilter = useCallback(() => {
         setAppliedFriendSearch(isFriendSearchOpen ? friendSearchValue.toLowerCase() : '');
     }, [isFriendSearchOpen, friendSearchValue]);
@@ -197,7 +195,7 @@ export const FriendsListView: FC<{}> = (props) => {
     };
     const createDialogSnapshot = (kind: keyof typeof FRIENDS_DIALOG_SIZES): FriendsDialogSnapshot => {
         const selected = new Set(selectedFriendsIds);
-        const friends = [...onlineFriends.filter((friend) => friend.categoryId === 0), ...offlineFriends].filter((friend) => selected.has(friend.id));
+        const friends = [...onlineFriends, ...offlineFriends].filter((friend) => selected.has(friend.id));
         const ids = friends.map((friend) => friend.id);
         const names = friends.map((friend) => friend.name);
         const bounds = windowRef.current?.getBoundingClientRect();
@@ -312,8 +310,8 @@ export const FriendsListView: FC<{}> = (props) => {
                 offsetTop={0}
                 touchPresentation="full"
             >
-                {isPhone ? <FriendsListTouchView rootRef={windowRef} panel={activePanel ?? 'friends'} onlineCaption={categories[0].name}
-                    offlineCaption={categories[1].name} selectedFriendsIds={selectedFriendsIds} changePanel={changePanel} selectFriend={selectFriend}
+                {isPhone ? <FriendsListTouchView rootRef={windowRef} panel={activePanel ?? 'friends'} sections={sections}
+                    selectedFriendsIds={selectedFriendsIds} changePanel={changePanel} selectFriend={selectFriend}
                     onClose={() => changeVisibility(false)} onInvite={openRoomInvite} onHomepage={openFriendHomepage} onRemove={openRemoveConfirmation} /> : <div
                     ref={windowRef}
                     style={{ width, height: (activePanel === null ? 0 : tabHeight) + 18 * (requests.length ? 3 : 2) + 62, '--hfl-tab-height': `${tabHeight}px` } as CSSProperties}
@@ -356,12 +354,12 @@ export const FriendsListView: FC<{}> = (props) => {
                             {activePanel === 'friends' && <FriendsListScrollView positionRef={friendScrollPositionRef}>{categories.map((category) => {
                                 const open = !closedCategories.has(category.id);
                                 const pageCount = Math.ceil(category.friends.length / 100);
-                                const page = Math.min(pages[category.id], Math.max(0, pageCount - 1));
+                                const page = Math.min(pages[category.id] ?? 0, Math.max(0, pageCount - 1));
                                 const visibleFriends = category.friends.slice(page * 100, (page + 1) * 100);
                                 const headerIndex = rowIndex++;
                                 const rowStartIndex = rowIndex;
                                 if (open) rowIndex += visibleFriends.length;
-                                const selectable = category.id === 0 && open && category.friends.length >= 5 && GetConfigurationValue<boolean>('friend_list.select_all.enabled', false);
+                                const selectable = category.id >= 0 && open && category.friends.length >= 5 && GetConfigurationValue<boolean>('friend_list.select_all.enabled', false);
                                 return <section key={category.id} className="hfl-section">
                                     <div className={`hfl-section-header${headerIndex % 2 ? ' alternate' : ''}${open ? '' : ' collapsed'}`}>
                                         <button type="button" className="hfl-section-toggle" aria-expanded={open} onClick={() => {

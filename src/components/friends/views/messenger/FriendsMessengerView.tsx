@@ -6,6 +6,7 @@ import SubmitSkin from '../../../../assets/images/friends/messenger-submit.png';
 import { HabbiconsDmIcon } from '../../../../assets/images/habbicons';
 import { DraggableWindow, DraggableWindowPosition, LayoutAvatarImageView, LayoutBadgeImageView } from '../../../../common';
 import { useFriends, useHelp, useMessenger, useMessengerWindow } from '../../../../hooks';
+import { PluginScreenPartsView } from '../../../../plugins/PluginSlots';
 import { useFriendsWindowsStore } from '../../../../state/friendsWindows';
 import './FriendsMessengerView.css';
 import { FriendsMessengerHabbiconPickerView } from './FriendsMessengerHabbiconPickerView';
@@ -200,6 +201,7 @@ export const FriendsMessengerView: FC = () => {
                     <button type="button" className="messenger-btn close-btn" aria-label={LocalizeText('generic.close')} onClick={closeConversation} />
                     <div ref={messagesBox} className="chat-messages" onScroll={onMessagesScroll}><FriendsMessengerThreadView thread={activeThread} /></div>
                     <div ref={inputRef} className="messenger-input-row">
+                        {activeThread.participant.id > 0 && <PluginScreenPartsView place="messenger" friendId={activeThread.participant.id} text={messageText} />}
                         <MessengerBorderView />
                         <input maxLength={120} placeholder={LocalizeText('messenger.window.input.default', ['friend_name', 'FRIEND_NAME'], [activeThread.participant.name, activeThread.participant.name])} type="text" value={messageText} onChange={(event) => setMessageText(event.target.value)} onKeyDown={onKeyDown}
                             onFocus={isTouch ? () => window.setTimeout(() => messagesBox.current?.scrollTo({ top: messagesBox.current.scrollHeight }), 350) : undefined} />
