@@ -9,8 +9,9 @@ import { GetRoomCanvas } from '../room/GetRoomCanvas';
  *
  * generateTexture.frame is in the room master's local pixels. Map the
  * viewfinder from CSS into that space: canvas.width / resolution is the
- * logical renderer size (not the backing-store scale), then invert the
- * master's world transform when it is not identity.
+ * logical renderer size (not the backing-store scale), then convert with
+ * toLocal. master.worldTransform keeps the offset of the last snapshot
+ * until the stage draws again, and a settled room does not draw.
  *
  * Pass explicit width/height (AIR 320×320 / 110×110) so a subpixel CSS
  * rect cannot resize and clear the 2D canvas.
@@ -43,20 +44,6 @@ const getViewfinderState = (target: HTMLCanvasElement): ViewfinderState =>
     return state;
 };
 
-const toMasterLocal = (master: { worldTransform?: { applyInverse?: (point: { x: number; y: number }) => { x: number; y: number } } }, screenX: number, screenY: number): { x: number; y: number } =>
-{
-    const inverse = master?.worldTransform?.applyInverse;
-
-    if(typeof inverse === 'function')
-    {
-        const point = inverse.call(master.worldTransform, { x: screenX, y: screenY });
-
-        return { x: point.x, y: point.y };
-    }
-
-    return { x: screenX, y: screenY };
-};
-
 export const getViewfinderRoomFrame = (target: HTMLCanvasElement | null, width?: number, height?: number): InstanceType<typeof VoltRectangle> | null =>
 {
     if(!target) return null;
@@ -85,8 +72,8 @@ export const getViewfinderRoomFrame = (target: HTMLCanvasElement | null, width?:
         const screenY = (dstRect.top - srcRect.top) * scaleY;
         const screenW = bufferWidth * scaleX;
         const screenH = bufferHeight * scaleY;
-        const topLeft = toMasterLocal(master, screenX, screenY);
-        const bottomRight = toMasterLocal(master, screenX + screenW, screenY + screenH);
+        const topLeft = master.toLocal({ x: screenX, y: screenY });
+        const bottomRight = master.toLocal({ x: screenX + screenW, y: screenY + screenH });
         const x = Math.round(Math.min(topLeft.x, bottomRight.x));
         const y = Math.round(Math.min(topLeft.y, bottomRight.y));
         const frameWidth = Math.max(1, Math.round(Math.abs(bottomRight.x - topLeft.x)));
