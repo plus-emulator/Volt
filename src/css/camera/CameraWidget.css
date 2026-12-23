@@ -415,15 +415,6 @@ html[data-volt-touch='on'] .draggable-window .volt-camera-editor.volt-card-shell
     left: 1px !important;
 }
 
-html[data-volt-touch='on'] .volt-camera-editor__help {
-    top: 0;
-    right: var(--volt-touch-target);
-    width: var(--volt-touch-target);
-    height: var(--volt-touch-header);
-    background-position: right 4px center;
-    background-size: 27px 28px;
-}
-
 .volt-camera-editor__layout {
     position: relative;
     width: 580px;

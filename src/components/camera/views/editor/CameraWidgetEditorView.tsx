@@ -272,7 +272,7 @@ export const CameraWidgetEditorView: FC<CameraWidgetEditorViewProps> = (props) =
                         width={584}
                     />
                 </span>
-                <button aria-label={LocalizeText('generic.help')} className="volt-camera-editor__help" type="button" onClick={() => CreateLinkEvent('habbopages/camera')} />
+                <button aria-label={LocalizeText('generic.help')} className="volt-camera-editor__help volt-card-header-info-habbopages" type="button" onClick={() => CreateLinkEvent('habbopages/camera')} />
                 <button aria-label={LocalizeText('generic.close')} className="volt-card-close-button" data-volt-part="window-close" type="button" onClick={() => processAction('close')} />
             </div>
             <div className="volt-camera-editor__layout" data-volt-part="window-content">
