@@ -68,7 +68,7 @@ const inventoryFurniTarget = (groupItem: GroupItem | null | undefined): Inventor
     groupItem
         ? {
               itemId: groupItem.getLastItem()?.id ?? -1,
-              itemIds: groupItem.items.map((item) => item.id),
+              itemIds: Object.freeze(groupItem.items.map((item) => item.id)),
               typeId: groupItem.type,
               kind: groupItem.isWallItem ? 'wall' : 'floor',
               name: groupItem.name,

@@ -141,7 +141,7 @@ Entries in the menus of Volt. `menu` names the menu, and `onClick` and `isVisibl
 | `chat-name` | a right click on a line of the chat history, or a tap on the name on a phone | `ChatNameTarget` |
 | `navigator-room` | a right click on a room in the navigator, or a long press on a phone | `NavigatorRoomTarget` |
 
-`InventoryFurniTarget` has `itemIds`, the ids of all furni of the stack, since API 1.8.
+`InventoryFurniTarget` has `itemIds`, the ids of all furni of the stack, since API 1.8. They are the ids at the moment of the click. `volt.state.inventory` has the ids that are in the inventory now.
 
 The menu `furni` is the old name of `furni-infostand`. Volt still takes it, with a warning.
 

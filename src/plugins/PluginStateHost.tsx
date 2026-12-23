@@ -85,7 +85,13 @@ const useInventory = (): InventoryState => {
         () =>
             frozen<InventoryState>({
                 loaded: isInitialized,
-                furni: (groupItems ?? []).map((item) => ({ typeId: item.type, kind: item.isWallItem ? 'wall' : 'floor', name: item.name, count: item.getTotalCount() })),
+                furni: (groupItems ?? []).map((item) => ({
+                    typeId: item.type,
+                    kind: item.isWallItem ? 'wall' : 'floor',
+                    name: item.name,
+                    count: item.getTotalCount(),
+                    itemIds: item.items.map((furni) => furni.id)
+                })),
                 badges: [...(badgeCodes ?? [])]
             }),
         [isInitialized, groupItems, badgeCodes]

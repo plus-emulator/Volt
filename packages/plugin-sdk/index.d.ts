@@ -273,7 +273,7 @@ export interface InventoryFurniTarget {
     /** The id of one furni of the stack. */
     itemId: number;
     /** The ids of all furni of the stack. Since API 1.8. */
-    itemIds: number[];
+    itemIds: readonly number[];
     typeId: number;
     kind: 'floor' | 'wall';
     name: string;
@@ -562,6 +562,8 @@ export interface InventoryFurni {
     kind: 'floor' | 'wall';
     name: string;
     count: number;
+    /** The ids of the furni, so a plugin sees which ones left the inventory. Since API 1.8. */
+    itemIds: readonly number[];
 }
 
 export interface InventoryState {
