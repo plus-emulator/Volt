@@ -7,7 +7,7 @@ import {
     RoomCameraWidgetSelectedEffect
 } from '@volt/renderer';
 import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { CameraEditorTabs, CameraEffectSelection, CameraPicture, CameraPictureThumbnail, LocalizeText } from '../../../../api';
+import { CameraEditorTabs, CameraEffectSelection, CameraPicture, CameraPictureThumbnail, IsTouchLayout, LocalizeText, useVoltLayout } from '../../../../api';
 import { VoltCardView, Slider } from '../../../../common';
 import { CameraCenteredText, CameraNativeText, CAMERA_BOX_COLOR } from '../CameraNativeText';
 import { CameraSkinButton } from '../CameraSkinButton';
@@ -43,6 +43,7 @@ export const CameraWidgetEditorView: FC<CameraWidgetEditorViewProps> = (props) =
     const [isRendering, setIsRendering] = useState(false);
     const [currentPictureUrl, setCurrentPictureUrl] = useState<string>(picture?.displayUrl ?? '');
     const requestIdRef = useRef<number>(0);
+    const isTouch = IsTouchLayout(useVoltLayout());
     const stableTexture = picture?.texture ?? null;
 
     // useCamera loads the effects once the hotel is idle; opening the editor first loads them now.
@@ -267,6 +268,7 @@ export const CameraWidgetEditorView: FC<CameraWidgetEditorViewProps> = (props) =
                         color={0xffffff}
                         text={LocalizeText('camera.editor.button.text')}
                         textStyle="u_frame_title"
+                        transparent={isTouch}
                         width={584}
                     />
                 </span>
