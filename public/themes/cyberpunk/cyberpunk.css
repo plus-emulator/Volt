@@ -1400,6 +1400,10 @@ input[type='radio']:checked,
     color: var(--cp-cyan);
 }
 
+.volt-catalog-window :is(.volt-catalog-standard-spinner-label, .volt-catalog-total-price-label) canvas {
+    filter: var(--cp-picture-muted);
+}
+
 /* The club purchase confirm keeps the shiny white and green pictures of Volt; here they are the plain and the main
    button of the theme. */
 .volt-club-purchase-confirm :is(.volt-club-purchase-confirm-cancel, .volt-club-purchase-confirm-submit) {
@@ -2712,50 +2716,6 @@ html[data-volt-touch='on'] .volt-friends-touch .vft-button.invite::after {
     opacity: 1;
 }
 
-/* The group overview, the friend invite list and the info cards are AIR panels with light fills. They take the dark
-   card colours, and their dark text is drawn light like in the other group windows. */
-@layer volt-theme-force {
-    :is(.volt-groups-overview__navigation, .volt-groups-overview-row, .volt-group-invite-friends__row, .volt-group-info__card) {
-        --air-border-color: var(--lg-card) !important;
-    }
-
-    :is(.volt-groups-overview__list, .volt-group-invite-friends__list) {
-        --air-border-color: var(--lg-card-sunken) !important;
-    }
-
-    .volt-groups-overview__nav-selection {
-        --air-border-color: var(--lg-card-soft) !important;
-    }
-
-    .volt-groups-overview__nav:hover .volt-groups-overview__nav-selection {
-        --air-border-color: var(--lg-select-hover) !important;
-    }
-
-    .volt-groups-overview__nav.is-selected .volt-groups-overview__nav-selection {
-        --air-border-color: #367e98 !important;
-    }
-
-    :is(.volt-groups-overview__navigation-line, .volt-groups-overview-row__line) {
-        background: var(--lg-hairline-strong) !important;
-    }
-
-    :is(.volt-groups-overview, .volt-group-invite-friends) [style*='multiply'] {
-        mix-blend-mode: screen !important;
-    }
-
-    .volt-groups-overview-row__role [style*='multiply'] {
-        mix-blend-mode: multiply !important;
-    }
-}
-
-:is(.volt-groups-overview, .volt-group-invite-friends) [style*='multiply'] canvas {
-    filter: invert(1) hue-rotate(180deg);
-}
-
-.volt-groups-overview-row__role [style*='multiply'] canvas {
-    filter: none;
-}
-
 .volt-forum__button.is-blue:disabled::before {
     background: var(--lg-card-soft);
     box-shadow: inset 0 0 0 1px var(--lg-hairline);
@@ -2860,13 +2820,6 @@ html[data-volt-touch='on'] .volt-friends-touch .vft-button.invite::after {
 
 .volt-group-native__field {
     background: var(--lg-card);
-}
-
-/* The group search box draws the white Illumina input skin around its field; here it is a dark field with a cyan edge. */
-.volt-group-search {
-    border-image: none;
-    background: var(--lg-card);
-    box-shadow: inset 0 0 0 1px rgba(62, 243, 255, 0.5);
 }
 
 /* The tabs of the group manager and the steps of group create are text tabs like every other tab row: live mono
@@ -3633,6 +3586,10 @@ img.volt-group-native__badge {
     text-shadow: var(--cp-cyan-glow);
 }
 
+.volt-camera-editor :is(.volt-camera-editor__tool, .volt-camera-editor__cancel) canvas {
+    filter: none;
+}
+
 /* Gift: the warning band is one red band without the white frame, and the lime main button has a dark label. */
 .fnd-gift-warning {
     background: rgb(177, 0, 76);
@@ -3660,6 +3617,13 @@ img.volt-group-native__badge {
 
 .fnd-button.fnd-button-thick.fnd-button-green:not(:disabled) {
     box-shadow: 0 0 10px rgba(183, 255, 62, 0.35);
+}
+
+/* The return gift band under an opened gift: the window black under a thin cyan line. */
+.volt-furni-gift .fnd-gift-give {
+    border-top: 1px solid var(--lg-hairline-strong);
+    border-radius: 0;
+    background: var(--cp-deep);
 }
 
 /* ------------------------------------------------------------------ */
@@ -5541,6 +5505,32 @@ html[data-volt-touch='on'] .wired-contract__footer {
 .volt-chest-preset__footer,
 .volt-chest-preset::after {
     background: var(--lg-hairline);
+}
+
+@layer volt-theme-force {
+    .volt-chest-preset__at[style*='181, 181, 181'] {
+        background: var(--lg-hairline) !important;
+    }
+
+    .has-classic-scrollbar .volt-chest-preset .volt-chest-preset__list.is-scrolling::-webkit-scrollbar-track:vertical {
+        border-color: transparent !important;
+    }
+}
+
+.volt-chest-air__title {
+    top: -2px;
+}
+
+@layer volt-theme-force {
+    [data-volt-part='window-header'] .volt-chest-air__title [data-native-text='u_frame_title'] > span {
+        letter-spacing: 0.06em !important;
+    }
+}
+
+.volt-wired-context-menu::before,
+.volt-wired-context-menu::after {
+    border-image: none;
+    background: none;
 }
 
 .volt-chest-air__footer::after {
