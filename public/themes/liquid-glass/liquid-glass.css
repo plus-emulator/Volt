@@ -2385,6 +2385,126 @@ html:not([data-volt-touch='on']) div:has(> .volt-right-side__purse) {
     filter: var(--lg-text-picture);
 }
 
+/* ------------------------------------------------------------------ */
+/* Targeted offer: the window and its bubble beside the purse          */
+/* ------------------------------------------------------------------ */
+
+.volt-targeted-offer {
+    /* The price disc: white text on this blue has 5 to 1. */
+    --lg-offer-disc: radial-gradient(circle at 35% 28%, #2f8fb8, #1a7499 62%, #155f7e);
+    --lg-offer-disc-text: #ffffff;
+    --lg-offer-disc-ring: 0 0 0 4px var(--lg-card), 0 6px 16px rgba(var(--lg-shade), 0.22);
+    --lg-offer-time: #fde4e4;
+    --lg-offer-time-text: #a01717;
+}
+
+.volt-targeted-offer .volt-targeted-offer__content {
+    color: var(--lg-text);
+    font-family: var(--lg-font);
+}
+
+.volt-targeted-offer__text {
+    padding: 14px 16px;
+    border: 0;
+    border-radius: var(--lg-radius-card);
+    background: linear-gradient(165deg, var(--lg-select-soft), var(--lg-card) 62%);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-targeted-offer__description {
+    color: var(--lg-text-soft);
+}
+
+.volt-targeted-offer__description a {
+    color: var(--lg-focus);
+}
+
+.volt-targeted-offer__price {
+    left: 243px;
+    top: 190px;
+    width: 126px;
+    height: 126px;
+    padding-top: 13px;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-offer-disc);
+    box-shadow: var(--lg-offer-disc-ring);
+    color: var(--lg-offer-disc-text);
+}
+
+.volt-targeted-offer__price-label {
+    font-size: 13px;
+    line-height: 18px;
+    color: inherit;
+}
+
+.volt-targeted-offer__price-credits,
+.volt-targeted-offer__price-points {
+    font-size: 30px;
+    line-height: 36px;
+    color: inherit;
+}
+
+.volt-targeted-offer__price-plus {
+    left: -18px;
+    font-size: 20px;
+}
+
+.volt-targeted-offer__status {
+    font-size: 14px;
+    color: var(--lg-offer-time-text);
+}
+
+.volt-targeted-offer .volt-targeted-offer__quantity span {
+    color: var(--lg-text-soft);
+}
+
+html:not([data-volt-device='phone']) .volt-targeted-offer__time-left {
+    left: 13px;
+    top: 5px;
+    width: 545px;
+}
+
+.volt-targeted-offer__time-left {
+    height: 32px;
+    border: 0;
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-offer-time);
+    color: var(--lg-offer-time-text);
+    font-size: 13px;
+}
+
+.volt-targeted-offer__time-left strong {
+    font-size: 17px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.volt-targeted-offer-bubble {
+    border: 0;
+    border-radius: calc(12px * var(--lg-round));
+    background: var(--lg-top-light), var(--lg-bar);
+    box-shadow: var(--lg-edge), var(--lg-shadow-bar);
+    color: var(--lg-text);
+    font-family: var(--lg-font);
+    transition: var(--lg-press-motion);
+}
+
+.volt-targeted-offer-bubble:active {
+    scale: var(--lg-press-scale);
+    translate: var(--lg-press-shift);
+}
+
+.volt-targeted-offer-bubble:focus-visible {
+    outline: 2px solid var(--lg-focus);
+    outline-offset: 2px;
+}
+
+.volt-targeted-offer-bubble__time {
+    color: var(--lg-text-muted);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+}
+
 /* The seasonal rows stand 5 px apart and 5 px under the purse, like the notices below them. */
 html:not([data-volt-touch='on']) .volt-purse__other {
     margin-top: 3px;
