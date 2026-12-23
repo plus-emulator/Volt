@@ -1184,13 +1184,6 @@
 .swf-friends-close::before { transform: rotate(45deg); }
 .swf-friends-close::after { transform: rotate(-45deg); }
 
-.swf-friends-category {
-    height: 17px;
-    border-top: 1px solid #7eddf4;
-    border-bottom: 1px solid #1c6d87;
-    background: #56c5ee;
-}
-
 .swf-friends-body {
     position: absolute;
     left: 4px;
@@ -2952,10 +2945,6 @@ button.swf-friends-section-header {
 
 .swf-friends-window .swf-friends-titlebar {
     height: 24px;
-}
-
-.swf-friends-window .swf-friends-category {
-    height: 17px;
 }
 
 .swf-friends-window .swf-friends-body {
