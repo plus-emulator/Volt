@@ -261,6 +261,12 @@ html:not([lang]) {
     filter: var(--cp-picture-lift);
 }
 
+/* The column headings of the Variable Leaderboard stand on its own light grey AIR header bar, which keeps its colours in
+   every look: lifting their dark ink made them light grey on light grey. */
+.volt-variable-leaderboard__bar :is([data-native-text] > canvas, span > canvas[aria-hidden='true'][style*='pixelated']) {
+    filter: none;
+}
+
 
 /* ------------------------------------------------------------------ */
 /* Tabs drawn as text pictures show their live text, like the titles   */
@@ -609,6 +615,13 @@ input[type='radio']:checked,
     mask-image: linear-gradient(90deg, transparent 38%, #000 72%);
 }
 
+/* The badge or chat style that comes with an offer stands in a square frame. */
+.volt-catalog-addon-badge,
+.volt-catalog-addon-badge.is-chat-style {
+    background: rgba(4, 4, 10, 0.72);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
 /* ------------------------------------------------------------------ */
 /* Inventory                                                           */
 /* ------------------------------------------------------------------ */
@@ -619,6 +632,25 @@ input[type='radio']:checked,
 
 .volt-inventory-window .volt-inventory-empty-desc {
     color: var(--lg-text-soft);
+}
+
+/* The chest pictures have round corners, so the chest thumbs are drawn as square boxes with a count bar. */
+.volt-inventory-thumb-chest-back.is-gold {
+    background: rgba(255, 190, 64, 0.2);
+    box-shadow: inset 0 0 0 1px #ffbe40;
+}
+
+.volt-inventory-thumb-chest-back.is-brown {
+    background: rgba(200, 160, 118, 0.18);
+    box-shadow: inset 0 0 0 1px #b58d66;
+}
+
+.volt-inventory-thumb-chest.is-gold {
+    background: linear-gradient(#ffd34d, #ffd34d) 0 100% / 100% 10px no-repeat;
+}
+
+.volt-inventory-thumb-chest.is-brown {
+    background: linear-gradient(#dcc0a4, #dcc0a4) 0 100% / 100% 10px no-repeat;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1366,6 +1398,10 @@ input[type='radio']:checked,
 
 .volt-catalog-window .volt-air-club .volt-club-center-link a {
     color: var(--cp-cyan);
+}
+
+.volt-catalog-window :is(.volt-catalog-standard-spinner-label, .volt-catalog-total-price-label) canvas {
+    filter: var(--cp-picture-muted);
 }
 
 /* The club purchase confirm keeps the shiny white and green pictures of Volt; here they are the plain and the main
@@ -2705,7 +2741,7 @@ html[data-volt-touch='on'] .volt-friends-touch .vft-button.invite::after {
 }
 
 .volt-groups-overview-row__role.air-border-filled::before {
-    background: color-mix(in srgb, var(--air-border-color) 14%, var(--lg-card));
+    background: color-mix(in srgb, var(--air-border-fill) 14%, var(--lg-card));
 }
 
 /* The remove button of a member is a small close button of the theme, in place of the light Habbo box. */
@@ -3550,10 +3586,27 @@ img.volt-group-native__badge {
     text-shadow: var(--cp-cyan-glow);
 }
 
+.volt-camera-editor :is(.volt-camera-editor__tool, .volt-camera-editor__cancel) canvas {
+    filter: none;
+}
+
 /* Gift: the warning band is one red band without the white frame, and the lime main button has a dark label. */
 .fnd-gift-warning {
     background: rgb(177, 0, 76);
     box-shadow: none;
+}
+
+.fnd-gift-warning.is-trusted {
+    background: #186e09;
+}
+
+.volt-furni-gift .fnd-gift-card.is-staff {
+    background: linear-gradient(90deg, #3a2600 0 71px, #ffbe40 71px 72px, var(--lg-card) 72px);
+    box-shadow: inset 0 0 0 1px rgba(255, 190, 64, 0.6);
+}
+
+.volt-pet-infostand__skill-level {
+    filter: none;
 }
 
 @layer volt-theme-force {
@@ -3564,6 +3617,13 @@ img.volt-group-native__badge {
 
 .fnd-button.fnd-button-thick.fnd-button-green:not(:disabled) {
     box-shadow: 0 0 10px rgba(183, 255, 62, 0.35);
+}
+
+/* The return gift band under an opened gift: the window black under a thin cyan line. */
+.volt-furni-gift .fnd-gift-give {
+    border-top: 1px solid var(--lg-hairline-strong);
+    border-radius: 0;
+    background: var(--cp-deep);
 }
 
 /* ------------------------------------------------------------------ */
@@ -5350,4 +5410,179 @@ html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='sheet'] > :n
         content: '';
         pointer-events: none;
     }
+}
+
+/* Contract editors (Payment, Trade, Reward) and "Add contract element": the boxes, the furni table and the buttons
+   are parts of the dark window. On desktop the boxes are drawn skins, which are not shown. */
+:is(.wired-contract__rule, .wired-contract__node-edit, .wired-contract__item-table, .wired-contract__remove-node, .wired-contract__remove-rule) > .wired-contract__skin {
+    opacity: 0;
+}
+
+:is(.wired-contract__rule, .wired-contract__node-edit, .wired-contract__item-table) {
+    border: 0;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+    color: var(--lg-text);
+}
+
+:is(.wired-contract__remove-node, .wired-contract__remove-rule) {
+    border-color: var(--lg-hairline-strong);
+    border-radius: var(--lg-radius-full);
+    background: var(--lg-card-soft);
+}
+
+:is(.wired-contract__section, .wired-contract__footer) {
+    border-top-color: var(--lg-hairline-strong);
+}
+
+.wired-contract__error {
+    color: var(--lg-danger);
+}
+
+.wired-contract__item-heading {
+    border-bottom-color: var(--lg-hairline);
+    background: transparent;
+}
+
+.wired-contract__item-row {
+    background: transparent;
+    color: var(--lg-text);
+}
+
+.wired-contract__item-row[data-even='true'] {
+    background: var(--lg-card-soft);
+}
+
+.wired-contract__item-row[aria-selected='true'] {
+    background: var(--lg-select-soft);
+}
+
+html[data-volt-touch='on'] .wired-contract__footer {
+    background: transparent;
+}
+
+@layer volt-theme-force {
+    .wired-contract .volt-chest__btn {
+        border: 0 !important;
+        border-image: none !important;
+        border-radius: var(--lg-radius-full) !important;
+        background: var(--lg-card) !important;
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
+        color: var(--lg-text) !important;
+        image-rendering: auto !important;
+    }
+
+    .wired-contract .volt-chest__btn:hover:not(:disabled) {
+        background: var(--lg-select-hover) !important;
+    }
+
+    .wired-contract .volt-chest__btn:active:not(:disabled) {
+        background: var(--lg-card-sunken) !important;
+    }
+}
+
+/* The open list of a Wired drop-down draws the white AIR skin over the dark card of the theme, so its items are
+   light on white. The skin is not shown. */
+.habbo-dropmenu-popup.habbo-dropmenu--illumina > canvas.native-skin {
+    opacity: 0;
+}
+
+/* Wired chests (Furni Chest, Coin Chest) and their settings, upgrade and info windows: the AIR bands, panels and
+   fields are parts of the dark window. The AIR layout and sizes stay. */
+.volt-chest-air,
+.volt-chest-preset {
+    color: var(--lg-text);
+}
+
+.volt-chest-air__header::before,
+.volt-chest-air__footer::before {
+    background: var(--lg-card-soft);
+    border-color: var(--lg-hairline);
+}
+
+.volt-chest-air__splitter,
+.volt-chest-preset__footer,
+.volt-chest-preset::after {
+    background: var(--lg-hairline);
+}
+
+@layer volt-theme-force {
+    .volt-chest-preset__at[style*='181, 181, 181'] {
+        background: var(--lg-hairline) !important;
+    }
+
+    .has-classic-scrollbar .volt-chest-preset .volt-chest-preset__list.is-scrolling::-webkit-scrollbar-track:vertical {
+        border-color: transparent !important;
+    }
+}
+
+.volt-chest-air__title {
+    top: -2px;
+}
+
+@layer volt-theme-force {
+    [data-volt-part='window-header'] .volt-chest-air__title [data-native-text='u_frame_title'] > span {
+        letter-spacing: 0.06em !important;
+    }
+}
+
+.volt-wired-context-menu::before,
+.volt-wired-context-menu::after {
+    border-image: none;
+    background: none;
+}
+
+.volt-chest-air__footer::after {
+    border-color: transparent;
+    border-image: none;
+    background: none;
+}
+
+.volt-chest-air__grid-border,
+.volt-chest-air__preview-border,
+.volt-chest-preset__box {
+    border-color: transparent;
+    border-image: none;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card-sunken);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-chest-air__item-border {
+    border-color: transparent;
+    border-image: none;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-chest-air__item:hover .volt-chest-air__item-border {
+    background: var(--lg-select-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-select-edge);
+}
+
+.volt-chest-air__input-border,
+.volt-chest-preset__field {
+    border-color: transparent;
+    border-image: none;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card-sunken);
+    box-shadow: inset 0 0 0 1px var(--lg-control-edge);
+}
+
+.volt-chest-air__bubble::before {
+    border-color: transparent;
+    border-image: none;
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong), var(--lg-shadow-window);
+}
+
+.volt-chest-air__bubble-rule {
+    color: var(--lg-text);
+}
+
+.volt-chest-upgrade-air .volt-chest-upgrade-air__warning {
+    color: var(--lg-text);
 }

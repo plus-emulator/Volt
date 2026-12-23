@@ -266,7 +266,7 @@ export const CameraWidgetCaptureView: FC<CameraWidgetCaptureViewProps> = (props)
     const hasPictures = cameraRoll.some((picture) => !!picture);
 
     return (
-        <DraggableWindow windowName="camera">
+        <DraggableWindow windowName="camera" touchPresentation="float">
             <Column center className="volt-camera-capture" gap={0}>
                 <div className="volt-camera-capture__body drag-handler">
                     <div className="volt-camera-capture__title">

@@ -1,6 +1,7 @@
 import { GuideSessionRequesterCancelsMessageComposer } from '@volt/renderer';
 import { FC } from 'react';
 import { LocalizeText, SendMessageComposer } from '../../../api';
+import pendingImage from '../../../assets/images/guide-tool/user-pending.png';
 import { Button, Column, Text } from '../../../common';
 
 interface GuideToolUserPendingViewProps {
@@ -14,11 +15,12 @@ export const GuideToolUserPendingView: FC<GuideToolUserPendingViewProps> = (prop
     const cancelRequest = () => SendMessageComposer(new GuideSessionRequesterCancelsMessageComposer());
 
     return (
-        <div className="flex flex-col">
-            <Column className="volt-card-panel p-2" gap={0}>
+        <div className="volt-guide-tool-window">
+            <Column className="volt-card-panel volt-guide-tool-request" gap={0}>
+                <img alt="" className="volt-guide-tool-picture is-pending" draggable={false} src={pendingImage} />
                 <Text bold>{LocalizeText('guide.help.request.guide.accept.request.title')}</Text>
                 <Text variant="muted">{LocalizeText('guide.help.request.type.1')}</Text>
-                <Text textBreak wrap>
+                <Text textBreak wrap className="volt-guide-tool-request-text">
                     {helpRequestDescription}
                 </Text>
             </Column>

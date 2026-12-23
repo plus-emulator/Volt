@@ -391,6 +391,7 @@
 
 .volt-camera-editor__help {
     position: absolute;
+    z-index: 2;
     top: 2px;
     right: 27px;
     width: 19px;
@@ -408,6 +409,19 @@
 
 .volt-camera-editor__help:active {
     background-image: url('../../assets/images/habbo-skin/slices/help-3-pressed.png');
+}
+
+html[data-volt-touch='on'] .draggable-window .volt-camera-editor.volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-title {
+    left: 1px !important;
+}
+
+html[data-volt-touch='on'] .volt-camera-editor__help {
+    top: 0;
+    right: var(--volt-touch-target);
+    width: var(--volt-touch-target);
+    height: var(--volt-touch-header);
+    background-position: right 4px center;
+    background-size: 27px 28px;
 }
 
 .volt-camera-editor__layout {
@@ -1204,4 +1218,24 @@
     border-image-source: url('../../assets/images/habbo-skin/slices/button-thick-disabled.png');
     color: #777777;
     cursor: default;
+}
+
+/* The editor keeps its fixed AIR size. On phones it is narrower than the screen would allow, so the whole window
+   is drawn smaller instead of being cut off at the right edge. */
+@media (max-width: 600px) {
+    html[data-volt-touch='on'] .volt-camera-editor.volt-card-shell.volt-card-frame-3 {
+        zoom: 0.7;
+    }
+}
+
+@media (max-width: 429px) {
+    html[data-volt-touch='on'] .volt-camera-editor.volt-card-shell.volt-card-frame-3 {
+        zoom: 0.64;
+    }
+}
+
+@media (max-width: 374px) {
+    html[data-volt-touch='on'] .volt-camera-editor.volt-card-shell.volt-card-frame-3 {
+        zoom: 0.58;
+    }
 }

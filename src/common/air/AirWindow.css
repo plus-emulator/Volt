@@ -209,6 +209,9 @@
 .air-border-filled {
     box-sizing: border-box;
     isolation: isolate;
+    /* The fill reaches ::before through an inheriting property. WebKit does not resolve 'inherit' of the
+       non-inheriting --air-border-color per element on ::before. */
+    --air-border-fill: var(--air-border-color);
 }
 
 .air-border-filled::before,
@@ -221,9 +224,9 @@
 }
 
 .air-border-filled::before {
-    --air-border-color: inherit;
+    --air-border-color: var(--air-border-fill);
 
-    background: var(--air-border-color);
+    background: var(--air-border-fill);
     -webkit-mask-box-image: url('../../assets/images/habbo-skin/slices/illumina-border-filled-mask.png') 3 fill / 3px stretch;
     mask-border: url('../../assets/images/habbo-skin/slices/illumina-border-filled-mask.png') 3 fill / 3px stretch;
 }

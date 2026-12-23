@@ -971,7 +971,7 @@
     "notification": {
         "notification.admin.transient": {
             "display": "POP_UP",
-            "image": "${image.library.url}/album1358/frank_wave_001.gif"
+            "image": "${image.library.url}album1358/frank_wave_001.gif"
         },
         "notification.campaign.credit.donation": {
             "display": "BUBBLE"
@@ -990,7 +990,8 @@
             "title": ""
         },
         "notification.content_moderation.message_blocked": {
-            "display": "BUBBLE"
+            "display": "BUBBLE",
+            "image": "${image.library.url}album1584/NO2.png"
         },
         "notification.feed.enabled": false,
         "notification.hotel.event": {
@@ -1041,7 +1042,7 @@
         "notification.gifting.valentine": {
             "delivery": "PERSISTENT",
             "display": "BUBBLE",
-            "image": "${image.library.url}/notifications/polaroid_photo.png"
+            "image": "${image.library.url}notifications/polaroid_photo.png"
         },
         "notification.items.enabled": true,
         "notification.mute.forbidden.time": {
@@ -1049,7 +1050,7 @@
         },
         "notification.npc.gift.received": {
             "display": "BUBBLE",
-            "image": "${image.library.url}/album1584/X1517.gif"
+            "image": "${image.library.url}album1584/X1517.gif"
         },
         "notification.wired.error": {
             "display": "BUBBLE"

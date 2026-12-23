@@ -295,7 +295,9 @@ export const CatalogWindowContent: FC<{}> = () => {
                                     </div>
                                     {usesSteps && searchResult && (
                                         <button className="volt-catalog-touch-results" type="button" onClick={() => setTouchStep('page')}>
-                                            {LocalizeText('catalog.search.results', ['count', 'needle'], [String(searchResult.offers.length), searchResult.searchValue])}
+                                            {getCatalogPlainText(
+                                                LocalizeText('catalog.search.results', ['count', 'needle'], [String(searchResult.offers.length), searchResult.searchValue])
+                                            )}
                                         </button>
                                     )}
                                     <div className="volt-catalog-navigation-shell">

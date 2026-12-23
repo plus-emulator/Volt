@@ -17,6 +17,7 @@ export interface IPurchasableOffer {
     bundlePurchaseAllowed: boolean;
     isRentOffer: boolean;
     badgeCode: string;
+    extraChatStyleCode?: string;
     localizationName: string;
     localizationDescription: string;
     isLazy: boolean;

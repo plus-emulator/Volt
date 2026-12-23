@@ -31,6 +31,7 @@ export class Offer implements IPurchasableOffer {
     private _clubLevel: number = 0;
     private _products: IProduct[];
     private _badgeCode: string;
+    private _extraChatStyleCode: string;
     private _bundlePurchaseAllowed: boolean = false;
     private _itemIds: string = '';
     private _haveOffer: boolean = false;
@@ -68,6 +69,12 @@ export class Offer implements IPurchasableOffer {
         for (const product of products) {
             if (product.productType === ProductTypeEnum.BADGE) {
                 this._badgeCode = product.extraParam;
+
+                break;
+            }
+
+            if (!this.isSingleChatStyle && product.productType === ProductTypeEnum.CHAT_STYLE) {
+                this._extraChatStyleCode = product.extraParam;
 
                 break;
             }
@@ -144,6 +151,10 @@ export class Offer implements IPurchasableOffer {
 
     public get badgeCode(): string {
         return this._badgeCode;
+    }
+
+    public get extraChatStyleCode(): string {
+        return this._extraChatStyleCode;
     }
 
     // The shop name of the offer, which can differ from the name of its furni.

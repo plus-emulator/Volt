@@ -196,7 +196,7 @@
 
 .volt-card-shell.volt-card-frame-3 > .volt-card-header-shell .volt-card-title {
     position: absolute !important;
-    top: 4px !important;
+    top: var(--volt-card-frame-3-title-top, 4px) !important;
     right: 4px !important;
     left: 4px !important;
     width: auto !important;
@@ -242,7 +242,6 @@
 
 .volt-plugin-window.volt-card-shell.volt-card-frame-3 > .volt-card-header-shell {
     .volt-card-title {
-        top: 4px !important;
         right: 25px !important;
         left: 25px !important;
     }
@@ -537,8 +536,10 @@
     touch-action: none;
 }
 
+/* Narrow screens centre their windows. A touch window that asks to float (the camera) stays where it is dragged. */
 @media (max-width: 640px) {
-    .draggable-window:not([data-native-position]) {
+    :where(html:not([data-volt-touch='on'])) .draggable-window:not([data-native-position]),
+    :where(html[data-volt-touch='on']) .draggable-window:not([data-native-position], [data-volt-window-mode='float']) {
         left: 50% !important;
         top: 50% !important;
         transform: translate(-50%, -50%) !important;

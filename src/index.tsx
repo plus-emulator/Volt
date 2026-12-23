@@ -107,6 +107,7 @@ import './css/user-settings/UserSettingsView.css';
 
 import './css/vault/VaultView.css';
 import './css/widgets/FurnitureWidgets.css';
+import './css/guide-tool/GuideTool.css';
 import './css/widgets/PollWidget.css';
 import './css/widgets/EffectBoxDialog.css';
 import './css/widgets/FurnitureNativeDialogs.css';

@@ -462,3 +462,8 @@ html[data-volt-touch='on'] .us-window--other {
     overflow-y: auto;
     overscroll-behavior: contain;
 }
+
+html[data-volt-touch='on'] .us-window--other > .us-chrome {
+    right: 0;
+    bottom: 0;
+}

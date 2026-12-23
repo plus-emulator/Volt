@@ -8,6 +8,7 @@ import {
 } from '@volt/renderer';
 import { FC, KeyboardEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { GuideToolMessageGroup, LocalizeText, SendMessageComposer, TryVisitRoom } from '../../../api';
+import guideIcon from '../../../assets/images/guide-tool/guide-icon.png';
 import { Button, Column, Flex, LayoutAvatarImageView, Text } from '../../../common';
 import { useMessageEvent } from '../../../hooks';
 import { classNames, VoltInput } from '../../../layout';
@@ -80,10 +81,13 @@ export const GuideToolOngoingView: FC<GuideToolOngoingViewProps> = (props) => {
                     </div>
                 )}
                 {!isGuide && (
-                    <Column gap={0}>
-                        <Text bold>{userName}</Text>
-                        <Text>{LocalizeText('guide.help.request.user.ongoing.guide.desc')}</Text>
-                    </Column>
+                    <div className="volt-guide-tool-guide">
+                        <img alt="" draggable={false} src={guideIcon} />
+                        <Column gap={0}>
+                            <Text bold>{userName}</Text>
+                            <Text>{LocalizeText('guide.help.request.user.ongoing.guide.desc')}</Text>
+                        </Column>
+                    </div>
                 )}
                 <Button disabled variant="danger">
                     {LocalizeText('guide.help.common.report.link')}

@@ -37,10 +37,14 @@ import {
     WiredTransactionSuccessEvent
 } from '@volt/renderer';
 import { useCallback, useState } from 'react';
-import earningsIcon from '../../assets/images/purse-swf/icons/1747_icon_earnings_png$5e39e03f65fbbb9a85bedd0d577dc12d307477063.png';
+import wiredRejectedIcon from '../../assets/images/notifications/styles/chests_icon_rejected.png';
+import wiredSuccessfulIcon from '../../assets/images/notifications/styles/chests_icon_successful.png';
+import wiredTradingErrorIcon from '../../assets/images/notifications/styles/chests_icon_trading_error.png';
+import loyaltyIcon from '../../assets/images/notifications/styles/if_icon_diamond.png';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import {
     GetChatStylePreviewUrl,
+    GetImageLibraryUrl,
     GetConfigurationValue,
     LocalizeBadgeName,
     LocalizeText,
@@ -65,6 +69,30 @@ import { PLUGIN_STATUS_LINK } from '../../plugins/pluginParts';
 const cleanText = (text: string) => (text && text.length ? text.replace(/\\r/g, '\r') : '');
 
 const HOTEL_ALERT_TOAST_MAX_LENGTH = 240;
+
+const IMAGE_LIBRARY = '${image.library.url}';
+
+/** Habbo has no picture for these types and shows them without one. "image" in ui-config still wins. */
+const TYPES_WITHOUT_IMAGE = new Set([
+    'ambassador.alert.warning',
+    'campaign.credit.donation',
+    'campaign.product.donation',
+    'casino.too_many_dice',
+    'casino.too_many_dice.placement',
+    'cbs2.sanction.trade_lock',
+    'cfh.created',
+    'figureset.redeemed.success',
+    'floorplan_editor.error',
+    'forums.delivered',
+    'forums.forum_settings_updated',
+    'friendlist.error.friend_requests_disabled',
+    'mute.forbidden.time',
+    'nux.popup',
+    'plugin',
+    'plus',
+    'purchasing.room',
+    'wired.error'
+]);
 
 const getTimeZeroPadded = (time: number) => {
     const text = '0' + time;
@@ -107,7 +135,8 @@ export const prependSingleBubble = (alerts: NotificationBubbleItem[], item: Noti
 
 // Hotels keep their own ui-config.json on update, so Habbo's bubble notices need a built-in default.
 const DEFAULT_NOTIFICATION_CONFIG: Record<string, { display: string }> = {
-    'notification.wired.error': { display: 'BUBBLE' }
+    'notification.wired.error': { display: 'BUBBLE' },
+    'notification.content_moderation.message_blocked': { display: 'BUBBLE' }
 };
 
 const useNotificationStore = () => {
@@ -136,7 +165,17 @@ const useNotificationStore = () => {
     const getNotificationImageUrl = (options: Map<string, string>, type: string) => {
         let imageUrl = options.get('image');
 
-        if (!imageUrl) imageUrl = GetConfigurationValue<string>('image.library.notifications.url', '').replace('%image%', type.replace(/\./g, '_'));
+        if (!imageUrl) {
+            if (TYPES_WITHOUT_IMAGE.has(type) || type.startsWith('mysterybox.error.')) return '';
+
+            if (type === 'content_moderation.message_blocked') return GetImageLibraryUrl('album1584/NO2.png');
+
+            imageUrl = GetConfigurationValue<string>('image.library.notifications.url', '')
+                .replace(/^[^?#]*/, (path) => path.replace(/([^:/])\/{2,}/g, '$1/'))
+                .replace('%image%', type.replace(/\./g, '_'));
+        }
+
+        if (imageUrl.startsWith(IMAGE_LIBRARY)) return GetImageLibraryUrl(LocalizeText(imageUrl.slice(IMAGE_LIBRARY.length)));
 
         return LocalizeText(imageUrl);
     };
@@ -327,7 +366,7 @@ const useNotificationStore = () => {
 
     // New earnings wait in the vault; the bubble opens it.
     useMessageEvent<IncomeRewardNotificationEvent>(IncomeRewardNotificationEvent, () => {
-        showSingleBubble(localizeWithFallback('notification.earning.new', 'You received new earnings! Click to check it out'), NotificationBubbleType.INFO, earningsIcon, 'habboUI/open/vault');
+        showSingleBubble(localizeWithFallback('notification.earning.new', 'You received new earnings! Click to check it out'), NotificationBubbleType.EARNING, null, 'habboUI/open/vault');
     });
 
     // AIR class_1952.onRecyclerFinished: a finished recycle (status 1) shows the recycler bubble.
@@ -402,6 +441,7 @@ const useNotificationStore = () => {
                 [LocalizeText(`wired_transactions.notification.fail.${ parser.failureReason }`)],
             ),
             NotificationBubbleType.INFO,
+            wiredRejectedIcon,
         );
     });
 
@@ -425,6 +465,7 @@ const useNotificationStore = () => {
                 [LocalizeText(`wired_transactions.notification.trade_error.${ parser.tradeErrorId }`)],
             ),
             NotificationBubbleType.INFO,
+            wiredTradingErrorIcon,
         );
     });
 
@@ -438,7 +479,7 @@ const useNotificationStore = () => {
         showSingleBubble(
             LocalizeText(clickToPopup ? `${ key }.click_to_popup` : key),
             NotificationBubbleType.INFO,
-            null,
+            wiredSuccessfulIcon,
             clickToPopup ? WIRED_CHEST_REWARD_LINK : null,
         );
     });
@@ -485,12 +526,10 @@ const useNotificationStore = () => {
 
         if (parser.amountChanged <= 0 || parser.type !== 5) return;
 
-        const imageUrl = GetConfigurationValue<string>('currency.asset.icon.url', '').replace('%type%', parser.type.toString());
-
         showSingleBubble(
             LocalizeText('notifications.text.loyalty.received', ['AMOUNT'], [parser.amountChanged.toString()]),
             NotificationBubbleType.INFO,
-            imageUrl
+            loyaltyIcon
         );
     });
 

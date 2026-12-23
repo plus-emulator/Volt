@@ -123,6 +123,17 @@
     image-rendering: var(--volt-pixel-art, pixelated);
 }
 
+.volt-furni-gift .fnd-gift-warning.is-trusted .fnd-gift-warning-body {
+    background: #186e09;
+}
+
+.volt-furni-gift .fnd-gift-warning.is-trusted .fnd-gift-warning-icon {
+    top: 13px;
+    left: 20px;
+    width: 30px;
+    height: 24px;
+}
+
 .volt-furni-gift .fnd-gift-warning-text {
     width: 235px;
     min-height: 30px;
@@ -161,6 +172,20 @@
     display: block;
     max-width: none;
     image-rendering: var(--volt-pixel-art, pixelated);
+}
+
+.volt-furni-gift .fnd-gift-staff {
+    position: absolute;
+    left: 3px;
+    width: 54px;
+    height: 54px;
+}
+
+.volt-furni-gift .fnd-gift-staff .fnd-gift-staff-icon {
+    top: 10px;
+    left: 10px;
+    width: 34px;
+    height: 34px;
 }
 
 .volt-furni-gift .fnd-gift-message {
@@ -210,21 +235,17 @@
     position: relative;
     flex: 0 0 81px;
     width: 81px;
-    height: 81px;
+    height: 80px;
     margin-top: 9px;
+    overflow: hidden;
 }
 
 .volt-furni-gift .fnd-gift-image img {
     position: absolute;
     top: 0;
     left: 0;
+    max-width: none;
     image-rendering: var(--volt-pixel-art, pixelated);
-}
-
-.volt-furni-gift .fnd-gift-image-product {
-    top: 50% !important;
-    left: 50% !important;
-    transform: translate(-50%, -50%);
 }
 
 .volt-furni-gift .fnd-gift-opened-text {

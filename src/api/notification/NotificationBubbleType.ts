@@ -16,4 +16,5 @@ export class NotificationBubbleType {
     public static VIP: string = 'vip';
     public static ROOMMESSAGESPOSTED: string = 'roommessagesposted';
     public static NFT_OPENING: string = 'nft_opening';
+    public static EARNING: string = 'earning';
 }
