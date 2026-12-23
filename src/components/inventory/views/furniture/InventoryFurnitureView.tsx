@@ -66,7 +66,14 @@ const PET_PRODUCT_CATEGORIES = [
 /** The plain data a plugin gets for a furni stack of the inventory. */
 const inventoryFurniTarget = (groupItem: GroupItem | null | undefined): InventoryFurniTarget | null =>
     groupItem
-        ? { itemId: groupItem.getLastItem()?.id ?? -1, typeId: groupItem.type, kind: groupItem.isWallItem ? 'wall' : 'floor', name: groupItem.name, count: groupItem.getTotalCount() }
+        ? {
+              itemId: groupItem.getLastItem()?.id ?? -1,
+              itemIds: Object.freeze(groupItem.items.map((item) => item.id)),
+              typeId: groupItem.type,
+              kind: groupItem.isWallItem ? 'wall' : 'floor',
+              name: groupItem.name,
+              count: groupItem.getTotalCount()
+          }
         : null;
 
 export const InventoryFurnitureView: FC<{
