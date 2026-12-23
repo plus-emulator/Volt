@@ -239,8 +239,15 @@
     font-weight: 700 !important;
     line-height: 13px;
     text-align: left;
-    text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+.hfl-section-name {
+    display: inline-block;
+    max-width: calc(100% - 15px);
+    /* `hidden` would move the text line. */
+    overflow: clip;
+    text-overflow: ellipsis;
 }
 
 .hfl-section-toggle > span::after {

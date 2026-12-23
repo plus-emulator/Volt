@@ -372,7 +372,7 @@ export const FriendsListView: FC<{}> = (props) => {
                                             });
                                             if (open) setSelectedFriendsIds((previous) => previous.filter((id) => !category.allFriends.some((friend) => friend.id === id)));
                                         }}>
-                                            <span>{`${category.name} (${category.friends.length})`}</span>
+                                            <span><span className="hfl-section-name">{`${category.name} (${category.friends.length})`}</span></span>
                                         </button>
                                         {selectable && <button type="button" className="hfl-select-all" onClick={() => toggleSelectFriends(category.friends.map((friend) => friend.id), category.allFriends.map((friend) => friend.id))}>
                                             {category.allFriends.every((friend) => selectedFriendsIds.includes(friend.id)) ? LocalizeText('friendlist.unselect_all') : LocalizeText('friendlist.select_all')}
