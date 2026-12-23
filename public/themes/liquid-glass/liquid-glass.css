@@ -7962,6 +7962,14 @@ html[data-volt-touch='on'] {
     box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
 }
 
+/* The boxes of the variable windows are cards too. */
+:is(.volt-wired-varmanage__box, .volt-wired-varmanage-detail__preview, .volt-wired-varmanage-detail__info-box)::before {
+    border: 1px solid var(--lg-hairline-strong);
+    border-image: none;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card);
+}
+
 /* The logs list, the variable picker and the property list show whole rows of 20 px. */
 .volt-wired-menu__table-contents > .volt-wired-menu__table-items[style*='height: 122px'] {
     height: 120px !important;
@@ -8585,7 +8593,7 @@ html[data-volt-touch='on'] {
 /* ------------------------------------------------------------------ */
 
 /* The small grey texts take the muted grey of the theme, which reads at 4.5 to 1 on the glass. */
-[data-volt-status] [class~='text-[#6b7280]'] {
+[class~='text-[#6b7280]'] {
     color: var(--lg-text-muted);
 }
 
