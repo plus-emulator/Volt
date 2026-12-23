@@ -224,7 +224,7 @@ export const WiredVariableHolderPanelView = (props: WiredVariableHolderPanelView
                 {!!onHelp && (
                     <button
                         aria-label={localizeWithFallback('generic.help', 'Help')}
-                        className="volt-wired-varmanage-detail__help"
+                        className="volt-wired-varmanage-detail__help volt-card-header-info-habbopages"
                         type="button"
                         onClick={onHelp}
                         onMouseDownCapture={(event) => event.stopPropagation()}

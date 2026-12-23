@@ -66,6 +66,7 @@ html[data-volt-color-scheme='dark'] {
     --volt-hud-strip: #1b202b !important;
     --habbo-text: #e8ebf2 !important;
     --habbo-text-muted: #a9b0bf !important;
+    --habbo-danger: #f87171 !important;
     --habbo-tab: rgba(220, 228, 245, 0.12) !important;
     --habbo-surface: #1b202b !important;
     --habbo-frame-surface: #1b202b !important;
@@ -1145,7 +1146,24 @@ html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .air-quest-tou
 }
 
 :where(html[data-volt-color-scheme='dark']) .volt-inventory-window .volt-inventory-empty-title {
-    color: #f87171;
+    color: var(--habbo-danger);
+}
+
+:where(html[data-volt-color-scheme='dark']) :is(
+    .volt-native-alert-subtitle,
+    .volt-catalog-builder-widget-error-message,
+    .volt-touch-chat-flood,
+    .volt-room-settings .ros-error,
+    .volt-room-settings .ros-link
+) {
+    color: var(--habbo-danger);
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-catalog-builder-widget-error::before {
+    border: 1px solid var(--lg-hairline-strong);
+    border-image: none;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card);
 }
 
 /* ------------------------------------------------------------------ */
@@ -2147,7 +2165,7 @@ html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-inventor
     }
 
     .wired-contract__error {
-        color: var(--lg-danger);
+        color: var(--habbo-danger);
     }
 
     .wired-contract__item-heading {
