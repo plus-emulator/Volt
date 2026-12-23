@@ -1,6 +1,6 @@
 # Extension points
 
-The `volt` object that `activate` gets is the stable API, version 1.8. This page shows each of its parts with a sample. All samples are from the sample plugin `docs/plugins/samples/tour`.
+The `volt` object that `activate` gets is the stable API, version 1.9. This page shows each of its parts with a sample. All samples are from the sample plugin `docs/plugins/samples/tour`.
 
 Rules for all parts:
 
@@ -140,6 +140,7 @@ Entries in the menus of Volt. `menu` names the menu, and `onClick` and `isVisibl
 | `friend` | a right click on a friend in the friend list, or a long press on a phone | `FriendTarget` |
 | `chat-name` | a right click on a line of the chat history, or a tap on the name on a phone | `ChatNameTarget` |
 | `navigator-room` | a right click on a room in the navigator, or a long press on a phone | `NavigatorRoomTarget` |
+| `wired-variable` | buttons for the picked variable in the Variables tab of the Wired tools, next to the Web API explorer button, since API 1.9. Volt shows them only for a custom variable, which a variable furni defines. Keep the label short: on a computer the button is 62 pixels wide. | `WiredVariableTarget` |
 
 `InventoryFurniTarget` has `itemIds`, the ids of all furni of the stack, since API 1.8. They are the ids at the moment of the click. `volt.state.inventory` has the ids that are in the inventory now.
 

@@ -66,7 +66,8 @@ const MENU_NAMES: readonly MenuName[] = [
     'inventory-furni',
     'friend',
     'chat-name',
-    'navigator-room'
+    'navigator-room',
+    'wired-variable'
 ];
 const SCREEN_PLACES: readonly ScreenPlace[] = [
     'purse',

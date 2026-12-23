@@ -1,6 +1,6 @@
 import type { ComponentType, CSSProperties, FC, ReactNode } from 'react';
 
-/** The stable plugin API. Version 1.8. Everything a plugin adds through it is removed when the plugin stops. */
+/** The stable plugin API. Version 1.9. Everything a plugin adds through it is removed when the plugin stops. */
 export interface VoltPluginApi {
     /** The plugin id. Every id the plugin gives starts with it and a dot, every link with it and a slash. */
     readonly id: string;
@@ -220,6 +220,7 @@ export interface PluginMessages {
  * - `friend`: a friend in the friend list.
  * - `chat-name`: a name in the chat history.
  * - `navigator-room`: a room in the navigator.
+ * - `wired-variable`: buttons for the picked custom variable in the Variables tab of the Wired tools. Since API 1.9.
  */
 export type MenuName = keyof MenuTargets;
 
@@ -303,6 +304,15 @@ export interface NavigatorRoomTarget {
     userCount: number;
 }
 
+/** A custom Wired variable, picked in the Variables tab of the Wired tools. */
+export interface WiredVariableTarget {
+    /** The id of the variable furni that defines the variable. */
+    itemId: number;
+    name: string;
+    /** Who holds the variable: a furni, a user, the room (`global`) or one Wired run (`context`). */
+    holder: 'furni' | 'user' | 'global' | 'context';
+}
+
 export interface MenuTargets {
     user: AvatarTarget;
     'own-avatar': AvatarTarget;
@@ -320,6 +330,7 @@ export interface MenuTargets {
     friend: FriendTarget;
     'chat-name': ChatNameTarget;
     'navigator-room': NavigatorRoomTarget;
+    'wired-variable': WiredVariableTarget;
 }
 
 export interface MenuEntry<M extends MenuName = MenuName> {
