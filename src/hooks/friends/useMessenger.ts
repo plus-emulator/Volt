@@ -1,8 +1,6 @@
 import {
     AuthenticatedEvent,
     ConsoleMessageHistoryEvent,
-    ConsoleTypingComposer,
-    FriendIsTypingEvent,
     FriendListUpdateEvent,
     GetMessengerHistoryComposer,
     GetSessionDataManager,
@@ -41,8 +39,6 @@ const useMessengerState = () => {
     const { getFriend = null } = useFriends();
     const { simpleAlert = null } = useNotification();
 
-    const [typingUserIds, setTypingUserIds] = useState<number[]>([]);
-    const typingTimersRef = useRef<Map<number, ReturnType<typeof setTimeout>>>(new Map());
     const confirmationIdRef = useRef(0);
     const historyRequestsRef = useRef(new Map<number, { cursor: string; at: number }>());
     const historyCompleteRef = useRef(new Set<number>());
@@ -193,12 +189,6 @@ const useMessengerState = () => {
         historyCompleteRef.current.clear();
     });
 
-    const sendTypingStatus = (peerId: number, isTyping: boolean) => {
-        if (!peerId || peerId <= 0) return;
-
-        SendMessageComposer(new ConsoleTypingComposer(peerId, isTyping));
-    };
-
     useMessageEvent<NewConsoleMessageEvent>(NewConsoleMessageEvent, (event) => {
         const parser = event.getParser();
         const thread = getMessageThread(parser.chatId);
@@ -290,35 +280,6 @@ const useMessengerState = () => {
         );
     });
 
-    useMessageEvent<FriendIsTypingEvent>(FriendIsTypingEvent, (event) => {
-        const parser = event.getParser();
-        const senderId = parser.senderId;
-
-        if (senderId <= 0) return;
-
-        const timers = typingTimersRef.current;
-        const existing = timers.get(senderId);
-
-        if (existing) {
-            clearTimeout(existing);
-            timers.delete(senderId);
-        }
-
-        if (parser.isTyping) {
-            setTypingUserIds((prev) => (prev.indexOf(senderId) >= 0 ? prev : [...prev, senderId]));
-
-            timers.set(
-                senderId,
-                setTimeout(() => {
-                    typingTimersRef.current.delete(senderId);
-                    setTypingUserIds((prev) => prev.filter((id) => id !== senderId));
-                }, 6000)
-            );
-        } else {
-            setTypingUserIds((prev) => prev.filter((id) => id !== senderId));
-        }
-    });
-
     useMessageEvent<InstantMessageErrorEvent>(InstantMessageErrorEvent, (event) => {
         const parser = event.getParser();
         const keys: Record<number, string> = { 3: 'receivermuted', 4: 'sendermuted', 5: 'offline', 6: 'notfriend', 7: 'busy', 8: 'receiverhasnochat', 9: 'senderhasnochat', 10: 'offline_failed', 11: 'not_group_member', 12: 'not_group_admin', 13: 'sender_im_unavailable', 14: 'recipient_im_unavailable' };
@@ -346,9 +307,7 @@ const useMessengerState = () => {
         sendMessage,
         requestHistory,
         getOfflinePlaceholder,
-        sendHabbiconMessage,
-        typingUserIds,
-        sendTypingStatus
+        sendHabbiconMessage
     };
 };
 
