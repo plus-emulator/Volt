@@ -13216,18 +13216,17 @@ html[data-volt-touch='on'] {
 }
 
 @layer volt-theme-force {
-    .volt-wired-touch-card :is(.volt-variables-explorer-main__banner, .volt-variables-explorer-connect__content > form, .volt-wired-paged-table__scroll, .volt-wired-self-donation__results) {
+    .volt-wired-touch-card :is(.volt-variables-explorer-main__banner, .volt-variables-explorer-connect__content > form, .volt-wired-self-donation__results) {
         background: var(--lg-card) !important;
         border-color: var(--lg-hairline-strong) !important;
         color: var(--lg-text) !important;
     }
 
-    .volt-wired-touch-card :is(.volt-variables-explorer-main__banner, .volt-variables-explorer-connect__content) :is(span, label, b, [class~='text-[#000000]'], [class~='text-[#555]']),
-    .volt-wired-touch-card .volt-wired-paged-table__summary {
+    .volt-wired-touch-card :is(.volt-variables-explorer-main__banner, .volt-variables-explorer-connect__content) :is(span, label, b, [class~='text-[#000000]'], [class~='text-[#555]']) {
         color: var(--lg-text) !important;
     }
 
-    .volt-wired-touch-card :is(.volt-wired-paged-table, .volt-wired-self-donation__results) {
+    .volt-wired-touch-card .volt-wired-self-donation__results {
         thead, th {
             background: var(--lg-card-sunken) !important;
             color: var(--lg-text) !important;
