@@ -358,6 +358,9 @@ export const useNavigatorStore = () => {
                     case CantConnectMessageParser.REASON_BANNED:
                         simpleAlert(LocalizeText('navigator.banned.text'), NotificationAlertType.DEFAULT, null, null, LocalizeText('navigator.banned.title'));
                         break;
+                    case CantConnectMessageParser.REASON_BLOCKED:
+                        simpleAlert(LocalizeText('navigator.blocked.text'), NotificationAlertType.DEFAULT, null, null, LocalizeText('navigator.blocked.title'));
+                        break;
                     default:
                         simpleAlert(LocalizeText('room.queue.error.title'), NotificationAlertType.DEFAULT, null, null, LocalizeText('room.queue.error.title'));
                         break;

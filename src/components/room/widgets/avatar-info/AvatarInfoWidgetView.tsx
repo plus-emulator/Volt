@@ -26,7 +26,7 @@ import {
     useVoltLayout
 } from '../../../../api';
 import { Column } from '../../../../common';
-import { useAvatarInfoWidget, useFurniPickupGuard, useMonsterPlantBreedingWidget, useVoltEvent, useRoom, useUiEvent } from '../../../../hooks';
+import { useAvatarInfoWidget, useFurniPickupGuard, useIsUserBlocked, useMonsterPlantBreedingWidget, useVoltEvent, useRoom, useUiEvent } from '../../../../hooks';
 import { describeInfoStand } from '../../../../plugins/pluginExtensions';
 import { PluginMenuGate } from '../../../../plugins/PluginSlots';
 import { InterfacePart } from '../../../../shell/interfacePart';
@@ -167,6 +167,8 @@ export const AvatarInfoWidgetView: FC<{}> = (props) => {
 
     selectedUserIndexRef.current = selectedUserIndex;
 
+    const isSelectedUserBlocked = useIsUserBlocked(selectedUserIndex !== null ? (avatarInfo as AvatarInfoUser).webID : -1);
+
     useEffect(() => {
         const request = touchMenuRequestRef.current;
 
@@ -203,7 +205,7 @@ export const AvatarInfoWidgetView: FC<{}> = (props) => {
                 <WiredContextMenuContents
                     items={wiredUnitMenu.menu}
                     showNormalMenu={wiredUnitMenu.openMenu && hasNormalMenu}
-                    title={info.name}
+                    title={isSelectedUserBlocked ? LocalizeText('infostand.blocked_user') : info.name}
                     onClick={(itemId) => (itemId === WIRED_CONTEXT_MENU_NORMAL_ITEM ? showNormalUnitMenu() : clickWiredUnitMenu(itemId))}
                 />
             </ContextMenuView>
@@ -290,6 +292,8 @@ export const AvatarInfoWidgetView: FC<{}> = (props) => {
             }
             case AvatarInfoUser.OWN_USER:
             case AvatarInfoUser.PEER:
+                if (isSelectedUserBlocked) return null;
+
                 return (
                     <InfoStandWidgetUserView
                         avatarInfo={avatarInfo as AvatarInfoUser}

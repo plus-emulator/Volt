@@ -347,6 +347,8 @@ export class MOTDNotificationEvent extends MessageEvent {}
 export class NotificationDialogMessageEvent extends MessageEvent {}
 export class PetLevelNotificationEvent extends MessageEvent {}
 export class PetReceivedMessageEvent extends MessageEvent {}
+export class BlockResultEvent extends MessageEvent {}
+export const BlockResultParser = makeEnumProxy('BlockResultParser');
 export class RespectReceivedEvent extends MessageEvent {}
 export class RoomEnterEvent extends MessageEvent {}
 export class UserBannedMessageEvent extends MessageEvent {}
