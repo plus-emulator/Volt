@@ -1,6 +1,6 @@
 import type { ComponentType, CSSProperties, FC, ReactNode } from 'react';
 
-/** The stable plugin API. Version 1.6. Everything a plugin adds through it is removed when the plugin stops. */
+/** The stable plugin API. Version 1.9. Everything a plugin adds through it is removed when the plugin stops. */
 export interface VoltPluginApi {
     /** The plugin id. Every id the plugin gives starts with it and a dot, every link with it and a slash. */
     readonly id: string;
@@ -220,6 +220,7 @@ export interface PluginMessages {
  * - `friend`: a friend in the friend list.
  * - `chat-name`: a name in the chat history.
  * - `navigator-room`: a room in the navigator.
+ * - `wired-variable`: buttons for the picked custom variable in the Variables tab of the Wired tools. Since API 1.9.
  */
 export type MenuName = keyof MenuTargets;
 
@@ -272,6 +273,8 @@ export interface MeTarget {
 export interface InventoryFurniTarget {
     /** The id of one furni of the stack. */
     itemId: number;
+    /** The ids of all furni of the stack. Since API 1.8. */
+    itemIds: readonly number[];
     typeId: number;
     kind: 'floor' | 'wall';
     name: string;
@@ -301,6 +304,15 @@ export interface NavigatorRoomTarget {
     userCount: number;
 }
 
+/** A custom Wired variable, picked in the Variables tab of the Wired tools. */
+export interface WiredVariableTarget {
+    /** The id of the variable furni that defines the variable. */
+    itemId: number;
+    name: string;
+    /** Who holds the variable: a furni, a user, the room (`global`) or one Wired run (`context`). */
+    holder: 'furni' | 'user' | 'global' | 'context';
+}
+
 export interface MenuTargets {
     user: AvatarTarget;
     'own-avatar': AvatarTarget;
@@ -318,6 +330,7 @@ export interface MenuTargets {
     friend: FriendTarget;
     'chat-name': ChatNameTarget;
     'navigator-room': NavigatorRoomTarget;
+    'wired-variable': WiredVariableTarget;
 }
 
 export interface MenuEntry<M extends MenuName = MenuName> {
@@ -452,8 +465,8 @@ export interface PluginSettings {
 }
 
 /**
- * The places for small parts: under the purse, in the room view, on the hotel view, above the chat field, at the bottom of
- * each info stand, and above each avatar in the room.
+ * The places for small parts: under the purse, in the room view, on the hotel view, above the chat field, above the message
+ * field of the messenger, at the bottom of each info stand, and above each avatar in the room.
  */
 export type ScreenPlace = keyof ScreenPlaceProps;
 
@@ -464,6 +477,12 @@ export interface ScreenPlaceProps {
     'hotel-view': {};
     /** Since API 1.6. A box above the chat field of the room, as wide as the field. Its bottom edge is the top edge of the field. */
     'chat-field': {};
+    /**
+     * Since API 1.7. A box above the message field of the messenger, as wide as the field. Its bottom edge is the top edge of
+     * the field. Volt draws it only while the open chat is with a friend. `friendId` is that friend, and `text` is what the
+     * player typed in the field and has not sent yet.
+     */
+    messenger: { friendId: number; text: string };
     'user-infostand': { target: AvatarTarget };
     'own-avatar-infostand': { target: AvatarTarget };
     'pet-infostand': { target: PetTarget };
@@ -554,6 +573,8 @@ export interface InventoryFurni {
     kind: 'floor' | 'wall';
     name: string;
     count: number;
+    /** The ids of the furni, so a plugin sees which ones left the inventory. Since API 1.8. */
+    itemIds: readonly number[];
 }
 
 export interface InventoryState {

@@ -2,10 +2,9 @@ import {
     CancelMarketplaceOfferMessageComposer,
     GetMarketplaceOwnOffersMessageComposer,
     MarketplaceCancelOfferResultEvent,
-    MarketplaceOwnOffersEvent,
-    RedeemMarketplaceOfferCreditsMessageComposer
+    MarketplaceOwnOffersEvent
 } from '@volt/renderer';
-import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { FC, useEffect, useMemo, useRef, useState } from 'react';
 import { LocalizeText, localizeWithFallback, MarketPlaceOfferState, MarketplaceOfferData, NotificationAlertType, SendMessageComposer } from '../../../../../../api';
 import { ClassicScrollAreaView } from '../../../../../../common';
 import { HabboDropMenuView } from '../../../../../../common/dropmenu/HabboDropMenuView';
@@ -26,10 +25,8 @@ const CATEGORIES = [
 ];
 
 export const CatalogLayoutMarketplaceOwnItemsView: FC<CatalogLayoutProps> = (props) => {
-    const [creditsWaiting, setCreditsWaiting] = useState(0);
     const [offers, setOffers] = useState<MarketplaceOfferData[]>([]);
     const { simpleAlert = null } = useNotification();
-    const isRedeemingRef = useRef<boolean>(false);
     const pendingCancelsRef = useRef<Set<number>>(new Set());
     const [category, setCategory] = useState<number>(MarketPlaceOfferState.ONGOING);
     const [searchInput, setSearchInput] = useState('');
@@ -59,7 +56,6 @@ export const CatalogLayoutMarketplaceOwnItemsView: FC<CatalogLayoutProps> = (pro
             return newOffer;
         });
 
-        setCreditsWaiting(parser.creditsWaiting);
         setOffers(offers);
         setLoaded(true);
     });
@@ -83,30 +79,6 @@ export const CatalogLayoutMarketplaceOwnItemsView: FC<CatalogLayoutProps> = (pro
 
         setOffers((prevValue) => prevValue.filter((value) => value.offerId !== parser.offerId));
     });
-
-    const soldOffers = useMemo(() => {
-        return offers.filter((value) => value.status === MarketPlaceOfferState.SOLD);
-    }, [offers]);
-
-    const redeemSoldOffers = useCallback(() => {
-        if (isRedeemingRef.current) return;
-
-        isRedeemingRef.current = true;
-
-        setOffers((prevValue) => {
-            const idsToDelete = soldOffers.map((value) => value.offerId);
-
-            return prevValue.filter((value) => idsToDelete.indexOf(value.offerId) === -1);
-        });
-
-        // Without this the redeem panel stays visible (creditsWaiting > 0) after
-        // the sold offers are optimistically removed, showing "get 0 sold items".
-        setCreditsWaiting(0);
-
-        SendMessageComposer(new RedeemMarketplaceOfferCreditsMessageComposer());
-
-        setTimeout(() => (isRedeemingRef.current = false), 3000);
-    }, [soldOffers]);
 
     const takeItemBack = (offerData: MarketplaceOfferData) => {
         if (pendingCancelsRef.current.has(offerData.offerId)) return;
@@ -203,15 +175,6 @@ export const CatalogLayoutMarketplaceOwnItemsView: FC<CatalogLayoutProps> = (pro
                 ))}
             </ClassicScrollAreaView>
             <NativeText background={MARKETPLACE_PAGE_BACKGROUND} className="volt-catalog-market-status is-own" text={statusText} textStyle="u_small" />
-            {/* recall_all_button / mark_as_seen_button need the recall-all and clear-history requests; until then the sold
-                credits are still redeemed from here, in the bottom button slot. */}
-            {category === MarketPlaceOfferState.SOLD && creditsWaiting > 0 && (
-                <CatalogAirShinyButton
-                    caption={LocalizeText('catalog.marketplace.offer.redeem')}
-                    rect={[249, 434, 90, 24]}
-                    onClick={redeemSoldOffers}
-                />
-            )}
         </div>
     );
 };

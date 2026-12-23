@@ -118,6 +118,14 @@ html[data-volt-color-scheme='dark'] {
 /* Purse and right side                                               */
 /* ------------------------------------------------------------------ */
 
+/* The targeted offer: a deeper disc with a dark ring, and light red text on a dark red bar. */
+:where(html[data-volt-color-scheme='dark']) .volt-targeted-offer {
+    --lg-offer-disc: radial-gradient(circle at 35% 28%, #2c84aa, #1b6684 62%, #14506a);
+    --lg-offer-disc-ring: 0 0 0 4px var(--lg-glass-solid), 0 0 0 5px var(--lg-hairline-strong), 0 8px 20px rgba(0, 0, 0, 0.45);
+    --lg-offer-time: #46222a;
+    --lg-offer-time-text: #ffb3b3;
+}
+
 /* Light tones of the purse colours, so they read on the dark bar. */
 :root:where([data-volt-color-scheme='dark']) {
     --habbo-purse-credit: #ffd45e;

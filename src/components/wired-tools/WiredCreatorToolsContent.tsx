@@ -94,9 +94,9 @@ import { WiredMonitorTabView } from './WiredMonitorTabView';
 import { WiredRoomLogsView } from './WiredRoomLogsView';
 import { WiredSelfDonationView } from './WiredSelfDonationView';
 import { WiredToolsSettingsTabView } from './WiredToolsSettingsTabView';
-import { WiredArrayInspectorView, wiredArrayVariableTypeOf } from './WiredArrayInspectorView';
 import { HOLDER_TYPE_FURNI, HOLDER_TYPE_USER, WiredHolderDescription, WiredVariableOwnersView } from './WiredVariableOwnersView';
 import { useVariablesExplorerStore } from '../../state/variablesExplorer';
+import { usePluginMenu } from '../../plugins/PluginSlots';
 import { WiredVariableHighlightBubbles } from './WiredVariableHighlightBubbles';
 import { WiredVariableHolderPanelView } from './WiredVariableHolderPanelView';
 import { WiredVariablesTabView } from './WiredVariablesTabView';
@@ -148,8 +148,6 @@ export const WiredCreatorToolsContent: FC<{ initialLink?: string | null; onIniti
     const setInspectionGiveValue = useWiredCreatorToolsUiStore((s) => s.setInspectionGiveValue);
     const isVariableManageOpen = useWiredCreatorToolsUiStore((s) => s.isVariableManageOpen);
     const setIsVariableManageOpen = useWiredCreatorToolsUiStore((s) => s.setIsVariableManageOpen);
-    const isArrayInspectorOpen = useWiredCreatorToolsUiStore((s) => s.isArrayInspectorOpen);
-    const setIsArrayInspectorOpen = useWiredCreatorToolsUiStore((s) => s.setIsArrayInspectorOpen);
     const selectedManagedVariableEntry = useWiredCreatorToolsUiStore((s) => s.selectedManagedVariableEntry);
     const setSelectedManagedVariableEntry = useWiredCreatorToolsUiStore((s) => s.setSelectedManagedVariableEntry);
     const selectedManagedHolderVariableId = useWiredCreatorToolsUiStore((s) => s.selectedManagedHolderVariableId);
@@ -747,6 +745,16 @@ export const WiredCreatorToolsContent: FC<{ initialLink?: string | null; onIniti
         return variables.find((variable) => variable.variableName === selectedKey) ?? variables[0] ?? null;
     }, [variablesByType, variablesType, selectedVariableKeys]);
     const selectedVariableItemId = selectedVariable ? customVariableItemId(selectedVariable) : null;
+    const variablePluginEntries = usePluginMenu(
+        'wired-variable',
+        useMemo(
+            () =>
+                selectedVariable && selectedVariableItemId !== null
+                    ? { itemId: selectedVariableItemId, name: selectedVariable.variableName, holder: variablesType }
+                    : null,
+            [selectedVariable, selectedVariableItemId, variablesType]
+        )
+    );
     const selectedVariableProperties = useMemo(() => buildVariableProperties(selectedVariable), [selectedVariable]);
     const selectedVariableTextValues = useMemo(() => buildVariableTextValues(selectedVariable), [selectedVariable]);
     const describeVariableHolder = useCallback(
@@ -1378,8 +1386,7 @@ export const WiredCreatorToolsContent: FC<{ initialLink?: string | null; onIniti
                                 setSelectedManagedVariableEntry(null);
                                 setIsVariableManageOpen(true);
                             }}
-                            arrayInspectorCanOpen={selectedVariableItemId !== null}
-                            onOpenArrayInspector={() => setIsArrayInspectorOpen(true)}
+                            pluginEntries={variablePluginEntries}
                             selectedVariableProperties={selectedVariableProperties}
                             selectedVariableTextValues={selectedVariableTextValues}
                             textValuesDisabled={!selectedVariable || selectedVariable.textConnector === null}
@@ -1400,14 +1407,6 @@ export const WiredCreatorToolsContent: FC<{ initialLink?: string | null; onIniti
                     describeHolder={describeVariableHolder}
                     onManage={setSelectedManagedVariableEntry}
                     onClose={() => setIsVariableManageOpen(false)}
-                />
-            )}
-            {isArrayInspectorOpen && selectedVariableItemId !== null && !!selectedVariable && (
-                <WiredArrayInspectorView
-                    definitionItemId={selectedVariableItemId}
-                    variableName={selectedVariable.variableName}
-                    variableType={wiredArrayVariableTypeOf(variablesType)}
-                    onClose={() => setIsArrayInspectorOpen(false)}
                 />
             )}
             {isRoomLogsOpen && <WiredRoomLogsView onClose={() => setIsRoomLogsOpen(false)} />}

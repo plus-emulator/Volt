@@ -20,7 +20,6 @@ const apply = <T>(prev: T, next: Updater<T>): T => (typeof next === 'function' ?
 const CLOSED_CHILD_WINDOWS = {
     isInspectionGiveOpen: false,
     isVariableManageOpen: false,
-    isArrayInspectorOpen: false,
     isManagedGiveOpen: false,
     isRoomLogsOpen: false,
     isSelfDonationOpen: false,
@@ -35,7 +34,6 @@ interface WiredCreatorToolsUiState {
 
     isInspectionGiveOpen: boolean;
     isVariableManageOpen: boolean;
-    isArrayInspectorOpen: boolean;
     isManagedGiveOpen: boolean;
     isRoomLogsOpen: boolean;
     isSelfDonationOpen: boolean;
@@ -123,7 +121,6 @@ interface WiredCreatorToolsUiState {
 
     setIsInspectionGiveOpen: (next: Updater<boolean>) => void;
     setIsVariableManageOpen: (next: boolean) => void;
-    setIsArrayInspectorOpen: (next: boolean) => void;
     setIsManagedGiveOpen: (next: Updater<boolean>) => void;
     setIsRoomLogsOpen: (next: boolean) => void;
     setIsSelfDonationOpen: (next: boolean) => void;
@@ -162,7 +159,6 @@ export const useWiredCreatorToolsUiStore = createVoltStore<WiredCreatorToolsUiSt
 
     isInspectionGiveOpen: false,
     isVariableManageOpen: false,
-    isArrayInspectorOpen: false,
     isManagedGiveOpen: false,
     isRoomLogsOpen: false,
     isSelfDonationOpen: false,
@@ -199,7 +195,6 @@ export const useWiredCreatorToolsUiStore = createVoltStore<WiredCreatorToolsUiSt
 
     setIsInspectionGiveOpen: (next) => set((state) => ({ isInspectionGiveOpen: apply(state.isInspectionGiveOpen, next) })),
     setIsVariableManageOpen: (next) => set({ isVariableManageOpen: next }),
-    setIsArrayInspectorOpen: (next) => set({ isArrayInspectorOpen: next }),
     setIsRoomLogsOpen: (next) => set({ isRoomLogsOpen: next }),
     setIsSelfDonationOpen: (next) => set({ isSelfDonationOpen: next }),
     setIsManagedGiveOpen: (next) => set((state) => ({ isManagedGiveOpen: apply(state.isManagedGiveOpen, next) })),

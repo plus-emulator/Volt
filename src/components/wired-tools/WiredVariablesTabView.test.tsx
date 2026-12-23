@@ -46,8 +46,6 @@ const renderTab = (overrides: Partial<Parameters<typeof WiredVariablesTabView>[0
             canVariableHighlight={false}
             variableManageCanOpen={false}
             onOpenManagePanel={vi.fn()}
-            arrayInspectorCanOpen={false}
-            onOpenArrayInspector={vi.fn()}
             canVariableClear={false}
             onClearVariable={vi.fn()}
             selectedVariableProperties={[]}
@@ -86,8 +84,7 @@ describe('WiredVariablesTabView', () => {
                 { key: 'user', label: 'User', icon: '' },
                 { key: 'global', label: 'Global', icon: '' }
             ],
-            showHighlight: false,
-            showArrayInspector: false
+            showHighlight: false
         });
 
         expect(screen.queryByRole('button', { name: 'Highlight' })).toBeNull();

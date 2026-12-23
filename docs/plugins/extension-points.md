@@ -1,6 +1,6 @@
 # Extension points
 
-The `volt` object that `activate` gets is the stable API, version 1.6. This page shows each of its parts with a sample. All samples are from the sample plugin `docs/plugins/samples/tour`.
+The `volt` object that `activate` gets is the stable API, version 1.9. This page shows each of its parts with a sample. All samples are from the sample plugin `docs/plugins/samples/tour`.
 
 Rules for all parts:
 
@@ -140,6 +140,9 @@ Entries in the menus of Volt. `menu` names the menu, and `onClick` and `isVisibl
 | `friend` | a right click on a friend in the friend list, or a long press on a phone | `FriendTarget` |
 | `chat-name` | a right click on a line of the chat history, or a tap on the name on a phone | `ChatNameTarget` |
 | `navigator-room` | a right click on a room in the navigator, or a long press on a phone | `NavigatorRoomTarget` |
+| `wired-variable` | buttons for the picked variable in the Variables tab of the Wired tools, next to the Web API explorer button, since API 1.9. Volt shows them only for a custom variable, which a variable furni defines. Keep the label short: on a computer the button is 62 pixels wide. | `WiredVariableTarget` |
+
+`InventoryFurniTarget` has `itemIds`, the ids of all furni of the stack, since API 1.8. They are the ids at the moment of the click. `volt.state.inventory` has the ids that are in the inventory now.
 
 The menu `furni` is the old name of `furni-infostand`. Volt still takes it, with a warning.
 
@@ -275,9 +278,11 @@ volt.settings.addTab({
 
 ## Screen parts: `volt.screen`
 
-Small parts at fixed places: under the purse (`purse`), in the room view (`room`), on the hotel view (`hotel-view`), above the chat field of the room (`chat-field`, since API 1.6), at the bottom of each info stand (`user-infostand`, `own-avatar-infostand`, `pet-infostand`, `bot-infostand`, `furni-infostand`), and above each avatar in the room (`avatar`, since API 1.5). A part in an info stand gets `target`, who or what the info stand shows. An error while a part draws removes only that part.
+Small parts at fixed places: under the purse (`purse`), in the room view (`room`), on the hotel view (`hotel-view`), above the chat field of the room (`chat-field`, since API 1.6), above the message field of the messenger (`messenger`, since API 1.7), at the bottom of each info stand (`user-infostand`, `own-avatar-infostand`, `pet-infostand`, `bot-infostand`, `furni-infostand`), and above each avatar in the room (`avatar`, since API 1.5). A part in an info stand gets `target`, who or what the info stand shows. An error while a part draws removes only that part.
 
 The place `chat-field` is a box above the chat field. It is as wide as the field, and its bottom edge is on the top edge of the field. It moves with the field in the touch layout and in every theme. The box itself takes no clicks, only its parts do. See [The chat field](#the-chat-field-voltchatfield) for a sample.
+
+The place `messenger` is a box above the message field of the messenger window. It is as wide as the field, and its bottom edge is on the top edge of the field. Volt draws it only while the open chat is with a friend, not with a group. A part gets `friendId`, the friend of the open chat, and `text`, what the player typed in the field and has not sent yet. The part draws again when the player types. The box itself takes no clicks, only its parts do.
 
 <!-- sample: docs/plugins/samples/tour/src/index.tsx#screen -->
 ```tsx

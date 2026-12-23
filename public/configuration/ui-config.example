@@ -48,6 +48,7 @@
     "wired.action.mute.user.max.length": 100,
     "wired.timezones": "",
     "wired.furni_highlight.darken_levels": "0",
+    "wired.game_earnings": true,
     "wired.selfdonation.enabled": false,
     "wired.selfdonation.max.amount": 500,
     "game.center.enabled": false,

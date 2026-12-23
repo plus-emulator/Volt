@@ -1,105 +1,124 @@
-import { GetTargetedOfferComposer, PurchaseTargetedOfferComposer, TargetedOfferData } from '@volt/renderer';
-import { Dispatch, SetStateAction, useMemo, useState } from 'react';
-import { FriendlyTime, GetConfigurationValue, LocalizeText, SanitizeHtml, SendMessageComposer } from '../../../../api';
-import { Button, Column, Flex, LayoutCurrencyIcon, VoltCardContentView, VoltCardHeaderView, VoltCardView, Text } from '../../../../common';
+import { TargetedOfferData } from '@volt/renderer';
+import { FC } from 'react';
+import { GetConfigurationValue, LocalizeText, OpenUrl, SanitizeHtml, useVoltLayout } from '../../../../api';
+import { LayoutCurrencyIcon, useTintedFrame, VoltCardContentView, VoltCardHeaderView, VoltCardView } from '../../../../common';
+import { AirSkinButton } from '../../../../common/air/AirSkinButton';
 import { usePurse } from '../../../../hooks';
+import { OfferPicture } from './OfferPicture';
+import { localizeOfferText, offerTimeLeft } from './OfferTime';
 
-let isBuyingOffer = false;
+const DEFAULT_IMAGE = 'targetedoffers/offer_default.png';
+const DIAMONDS = 5;
+const MAX_QUANTITY = 999;
+const BUTTON_HEIGHT = 30;
+const PHONE_BUTTON_HEIGHT = 44;
 
-export const OfferWindowView = (props: { offer: TargetedOfferData; setOpen: Dispatch<SetStateAction<boolean>> }) => {
-    const { offer = null, setOpen = null } = props;
+interface OfferWindowViewProps {
+    offer: TargetedOfferData;
+    left: number;
+    secondsLeft: number;
+    quantity: number;
+    onQuantity: (quantity: number) => void;
+    onBuy: () => void;
+    onMinimize: () => void;
+}
 
+/** The targeted offer window (targeted_offer_dialog). Closing it minimizes the offer to its bubble. */
+export const OfferWindowView: FC<OfferWindowViewProps> = ({ offer, left, secondsLeft, quantity, onQuantity, onBuy, onMinimize }) => {
     const { getCurrencyAmount } = usePurse();
+    const frameStyle = useTintedFrame(0x418db0);
+    const buttonHeight = useVoltLayout().startsWith('phone') ? PHONE_BUTTON_HEIGHT : BUTTON_HEIGHT;
+    const title = localizeOfferText(offer.title, left);
+    const canAfford =
+        getCurrencyAmount(-1) >= offer.priceInCredits * quantity && getCurrencyAmount(offer.activityPointType) >= offer.priceInActivityPoints * quantity;
+    const canBuy = canAfford && quantity >= 1 && quantity <= left;
+    const shopUrl = GetConfigurationValue<string>('web.shop.relativeUrl', '');
+    const hasPoints = offer.priceInActivityPoints > 0;
+    const timeLeftText = LocalizeText('targeted.offer.timeleft');
+    const [timeBefore, timeAfter = ''] = timeLeftText.split('%timeleft%');
 
-    const [amount, setAmount] = useState<number>(1);
+    const changeQuantity = (value: string) => {
+        const next = parseInt(value, 10);
 
-    const canPurchase = useMemo(() => {
-        let credits = false;
-        let points = false;
-        let limit = false;
+        if ((next === 0 && value !== '') || next > MAX_QUANTITY || next > left) return;
 
-        if (offer.priceInCredits > 0) credits = getCurrencyAmount(-1) >= offer.priceInCredits;
-
-        if (offer.priceInActivityPoints > 0) points = getCurrencyAmount(offer.activityPointType) >= offer.priceInActivityPoints;
-        else points = true;
-
-        if (offer.purchaseLimit > 0) limit = true;
-
-        return credits && points && limit;
-    }, [offer, getCurrencyAmount]);
-
-    const expirationTime = () => {
-        let expirationTime = Math.max(0, (offer.expirationTime - Date.now()) / 1000);
-
-        return FriendlyTime.format(expirationTime);
+        onQuantity(Number.isNaN(next) ? 0 : next);
     };
-
-    const buyOffer = () => {
-        if (isBuyingOffer) return;
-
-        isBuyingOffer = true;
-
-        SendMessageComposer(new PurchaseTargetedOfferComposer(offer.id, amount));
-        SendMessageComposer(new GetTargetedOfferComposer());
-
-        setTimeout(() => (isBuyingOffer = false), 5000);
-    };
-
-    if (!offer) return;
 
     return (
-        <VoltCardView className="volt-targeted-offer" theme="primary-slim" uniqueKey="targeted-offer">
-            <VoltCardHeaderView headerText={LocalizeText(offer.title)} onCloseClick={(event) => setOpen(false)} />
-            <div className="container-fluid p-1 relative justify-center items-center cursor-pointer gap-3 bg-danger">
-                {LocalizeText('targeted.offer.timeleft', ['timeleft'], [expirationTime()])}
-            </div>
-            <VoltCardContentView gap={1}>
-                <Flex fullHeight gap={1}>
-                    <Flex column className="w-75 text-black" gap={1}>
-                        <Column fullHeight className="bg-warning p-2">
-                            <h4>{LocalizeText(offer.title)}</h4>
-                            <div dangerouslySetInnerHTML={{ __html: SanitizeHtml(offer.description) }} />
-                        </Column>
-                        <Flex alignItems="center" alignSelf="center" gap={2} justifyContent="center">
-                            {offer.purchaseLimit > 1 && (
-                                <div className="flex gap-1">
-                                    <Text variant="muted">{LocalizeText('catalog.bundlewidget.quantity')}</Text>
-                                    <input
-                                        max={offer.purchaseLimit}
-                                        min={1}
-                                        type="number"
-                                        value={amount}
-                                        onChange={(evt) => setAmount(parseInt(evt.target.value))}
-                                    />
-                                </div>
-                            )}
-                            <Button disabled={!canPurchase} variant="primary" onClick={() => buyOffer()}>
-                                {LocalizeText('targeted.offer.button.buy')}
-                            </Button>
-                        </Flex>
-                    </Flex>
+        <VoltCardView
+            classNames={['volt-targeted-offer']}
+            frameStyle={3}
+            isResizable={false}
+            style={frameStyle}
+            theme="primary-slim"
+            touchPresentation="dialog"
+            uniqueKey="targeted-offer"
+            windowName="targeted-offer"
+        >
+            <VoltCardHeaderView headerText={title} onCloseClick={onMinimize} />
+            <VoltCardContentView classNames={['volt-targeted-offer__content']} overflow="visible">
+                <div className="volt-targeted-offer__text">
+                    <h2 className="volt-targeted-offer__title">{title}</h2>
                     <div
-                        className="w-50 h-full"
-                        style={{ background: `url(${GetConfigurationValue('image.library.url') + offer.imageUrl}) no-repeat center` }}
+                        className="volt-targeted-offer__description"
+                        dangerouslySetInnerHTML={{ __html: SanitizeHtml(localizeOfferText(offer.description, left)) }}
                     />
-                </Flex>
-                <Flex column alignItems="center" className="price-ray absolute" justifyContent="center">
-                    <Text>{LocalizeText('targeted.offer.price.label')}</Text>
-                    {offer.priceInCredits > 0 && (
-                        <div className="flex gap-1">
-                            <Text variant="light">{offer.priceInCredits}</Text>
-                            <LayoutCurrencyIcon type={-1} />
-                        </div>
-                    )}
-                    {offer.priceInActivityPoints > 0 && (
-                        <div className="flex gap-1">
-                            <Text className="ubuntu-bold" variant="light">
-                                +{offer.priceInActivityPoints}
-                            </Text>{' '}
-                            <LayoutCurrencyIcon type={offer.activityPointType} />
-                        </div>
-                    )}
-                </Flex>
+                </div>
+                <div className="volt-targeted-offer__price">
+                    <div className="volt-targeted-offer__price-label">{LocalizeText('targeted.offer.price.label')}</div>
+                    <div className="volt-targeted-offer__price-credits">
+                        {offer.priceInCredits * quantity}
+                        <LayoutCurrencyIcon type={-1} />
+                    </div>
+                    <div className="volt-targeted-offer__price-points">
+                        <div className="volt-targeted-offer__price-plus">+</div>
+                        {hasPoints ? offer.priceInActivityPoints * quantity : 0}
+                        <LayoutCurrencyIcon type={hasPoints ? offer.activityPointType : DIAMONDS} />
+                    </div>
+                </div>
+                <OfferPicture className="volt-targeted-offer__illustration" path={offer.imageUrl || DEFAULT_IMAGE} />
+                <div className="volt-targeted-offer__footer">
+                    <div className="volt-targeted-offer__status">{canAfford ? '' : LocalizeText('targeted.offer.not.enough.credits')}</div>
+                    <div className="volt-targeted-offer__buttons">
+                        {left > 1 && (
+                            <label className="volt-targeted-offer__quantity">
+                                <span>{LocalizeText('catalog.bundlewidget.quantity')}</span>
+                                <input
+                                    inputMode="numeric"
+                                    value={quantity > 0 ? quantity : ''}
+                                    onChange={(event) => changeQuantity(event.target.value.replace(/\D/g, ''))}
+                                />
+                            </label>
+                        )}
+                        {!canAfford && shopUrl && (
+                            <AirSkinButton
+                                caption={LocalizeText('targeted.offer.button.credits')}
+                                height={buttonHeight}
+                                kind="shiny-thick-green"
+                                skinColor={0x4faf4f}
+                                widthMin={189}
+                                onClick={() => OpenUrl(shopUrl)}
+                            />
+                        )}
+                        <AirSkinButton
+                            caption={LocalizeText('targeted.offer.button.buy')}
+                            disabled={!canBuy}
+                            height={buttonHeight}
+                            kind="shiny-thick-green"
+                            skinColor={0x4faf4f}
+                            widthMin={172}
+                            onClick={onBuy}
+                        />
+                    </div>
+                </div>
+                {offer.expirationTime > 0 && (
+                    <div className="volt-targeted-offer__time-left">
+                        <div>{timeBefore.trim()}</div>
+                        <strong>{offerTimeLeft(secondsLeft)}</strong>
+                        <div>{timeAfter.trim()}</div>
+                    </div>
+                )}
             </VoltCardContentView>
         </VoltCardView>
     );

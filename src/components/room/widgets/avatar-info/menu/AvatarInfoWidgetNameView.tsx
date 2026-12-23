@@ -1,9 +1,10 @@
-import { GetSessionDataManager } from '@volt/renderer';
+import { GetSessionDataManager, RoomObjectCategory, RoomObjectType } from '@volt/renderer';
 import { FC, useEffect, useMemo, useState } from 'react';
-import { AvatarInfoName, MessengerFriend } from '../../../../../api';
+import { AvatarInfoName, LocalizeText, MessengerFriend } from '../../../../../api';
 import { loadNativeFont, measureNativeText } from '../../../../../common/native-text/NativeFont';
 import { NativeText } from '../../../../../common/native-text/NativeText';
 import { nativeTextStyles } from '../../../../../common/native-text/NativeTextStyles';
+import { useIsUserBlocked } from '../../../../../hooks';
 import { ContextMenuView } from '../../context-menu/ContextMenuView';
 
 /** Half of the requested 24/24 centering. Native auto_size keeps the field at x=16 with a 32px remainder; the +48 total stays supported. */
@@ -24,6 +25,10 @@ interface AvatarInfoWidgetNameViewProps {
 export const AvatarInfoWidgetNameView: FC<AvatarInfoWidgetNameViewProps> = (props) => {
     const { nameInfo = null, onClose = null, isFriendEntry = false, persistent = false } = props;
 
+    const isUser = nameInfo.category === RoomObjectCategory.UNIT && nameInfo.userType === RoomObjectType.USER;
+    const isBlocked = useIsUserBlocked(isUser ? nameInfo.id : -1);
+    const name = (isBlocked ? LocalizeText('infostand.blocked_user') : nameInfo.name) ?? '';
+
     const relationIconClass = useMemo(() => {
         switch (nameInfo.relationshipStatus) {
             case MessengerFriend.RELATIONSHIP_HEART:
@@ -42,14 +47,14 @@ export const AvatarInfoWidgetNameView: FC<AvatarInfoWidgetNameViewProps> = (prop
     useEffect(() =>
     {
         let disposed = false;
-        const name = nameInfo.name ?? '';
+        const measureStyle = { ...nameMeasureStyle, italic: isBlocked };
 
-        loadNativeFont(nameMeasureStyle)
+        loadNativeFont(measureStyle)
             .then((loaded) =>
             {
                 if (disposed) return;
 
-                const textWidth = measureNativeText(loaded.font, name, nameMeasureStyle);
+                const textWidth = measureNativeText(loaded.font, name, measureStyle);
 
                 setMeasuredBubble({ name, width: Math.ceil(textWidth) + NAME_RASTER_GUTTER + NAME_BUBBLE_INSET * 2 });
             })
@@ -64,10 +69,10 @@ export const AvatarInfoWidgetNameView: FC<AvatarInfoWidgetNameViewProps> = (prop
         {
             disposed = true;
         };
-    }, [nameInfo.name]);
+    }, [name, isBlocked]);
 
     // A stored width is used only for the name it was measured for. A changed name or a failed font load falls back to the 129px skin.
-    const bubbleWidth = measuredBubble !== null && measuredBubble.name === (nameInfo.name ?? '') ? measuredBubble.width : null;
+    const bubbleWidth = measuredBubble !== null && measuredBubble.name === name ? measuredBubble.width : null;
 
     const bubbleStyle = useMemo(() => (bubbleWidth === null ? undefined : { width: bubbleWidth, minWidth: bubbleWidth }), [bubbleWidth]);
 
@@ -91,7 +96,7 @@ export const AvatarInfoWidgetNameView: FC<AvatarInfoWidgetNameViewProps> = (prop
             onClose={onClose}
         >
             {relationIconClass && <div className={`air-name-bubble__relation volt-friends-spritesheet ${relationIconClass}`} />}
-            <NativeText background={isFriendEntry ? 0x72893f : 0x2c2c2b} className="air-name-bubble__name" overrides={{ size: 11, color: 0xffffff }} text={nameInfo.name} textStyle="u_regular" />
+            <NativeText background={isFriendEntry ? 0x72893f : 0x2c2c2b} className="air-name-bubble__name" overrides={{ size: 11, color: 0xffffff, italic: isBlocked }} text={name} textStyle="u_regular" />
         </ContextMenuView>
     );
 };
