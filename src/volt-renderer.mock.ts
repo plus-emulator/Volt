@@ -347,6 +347,8 @@ export class MOTDNotificationEvent extends MessageEvent {}
 export class NotificationDialogMessageEvent extends MessageEvent {}
 export class PetLevelNotificationEvent extends MessageEvent {}
 export class PetReceivedMessageEvent extends MessageEvent {}
+export class BlockResultEvent extends MessageEvent {}
+export const BlockResultParser = makeEnumProxy('BlockResultParser');
 export class RespectReceivedEvent extends MessageEvent {}
 export class RoomEnterEvent extends MessageEvent {}
 export class UserBannedMessageEvent extends MessageEvent {}
@@ -883,28 +885,6 @@ class RecordingComposer {
 }
 
 export class WiredRoomLogsPageComposer extends RecordingComposer {}
-export class WiredArrayInspectionRequestComposer extends RecordingComposer {}
-export class WiredArrayInspectionUpdateComposer extends RecordingComposer {}
-export class WiredArrayInspectionDataEvent extends StubClass {}
-export interface IWiredArrayInspectionData {
-    definition: {
-        arrayFormat: 'simple' | 'record';
-        arrayMode: 'list' | 'slots';
-        fields: Array<{ id: number; name: string; order: number; textConnected: boolean }>;
-        itemId: number;
-        maxEntries: number;
-        name: string;
-        variableType: number;
-        writable: boolean;
-    } | null;
-    entries: Array<{ connectedText: Record<string, string>; index: number; occupied: boolean; values: Record<string, string> }>;
-    hasArray: boolean;
-    occupiedCount: number;
-    page: number;
-    pageCount: number;
-    totalIndexes: number;
-}
-
 export class WiredVariableHoldersPageComposer extends RecordingComposer {}
 export class WiredVariableHoldersPage64Composer extends RecordingComposer {}
 export class WiredLogPageEvent extends StubClass {}

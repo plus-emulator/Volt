@@ -117,8 +117,7 @@ export const useIgnoredUsersSnapshot = (): ReadonlyArray<number> =>
     });
 
 /**
- * Official `BlockedUsersManager` list (packets 485 / 697 / 1886 / 2649): the block list is
- * keyed by user id and is separate from the ignore list.
+ * The block list is keyed by user id and is separate from the ignore list.
  */
 export const useBlockedUsersSnapshot = (): ReadonlyArray<number> =>
     useExternalSnapshot(subscribeTo(VoltEventType.BLOCKED_USERS_UPDATED), () => {

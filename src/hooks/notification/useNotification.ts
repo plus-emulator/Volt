@@ -2,6 +2,8 @@ import {
     AchievementNotificationMessageEvent,
     ActivityPointNotificationMessageEvent,
     BadgeReceivedEvent,
+    BlockResultEvent,
+    BlockResultParser,
     ChatStyleNotificationMessageEvent,
     ClaimProductResultMessageEvent,
     ClubGiftNotificationEvent,
@@ -374,6 +376,12 @@ const useNotificationStore = () => {
         if (event.getParser().recyclerFinishedStatus !== RecyclerFinishedMessageEvent.FINISHED_OK) return;
 
         showSingleBubble(LocalizeText('notifications.text.recycle.ok'), NotificationBubbleType.RECYCLEROK);
+    });
+
+    useMessageEvent<BlockResultEvent>(BlockResultEvent, (event) => {
+        const key = event.getParser().result === BlockResultParser.BLOCKED ? 'notification.blocked_player' : 'notification.unblocked_player';
+
+        showSingleBubble(LocalizeText(key), NotificationBubbleType.INFO);
     });
 
     useMessageEvent<RespectReceivedEvent>(RespectReceivedEvent, (event) => {

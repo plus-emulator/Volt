@@ -3,6 +3,7 @@ import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FriendlyTime, GetConfigurationValue, IsPhoneLayout, LogOut, localizeWithFallback, useVoltLayout } from '../../api';
 import earningsIcon from '../../assets/images/purse-swf/icons/1747_icon_earnings_png$5e39e03f65fbbb9a85bedd0d577dc12d307477063.png';
 import hcIcon from '../../assets/images/purse-swf/icons/1801_hc_icon_png$2f8b554609e9c5cbbdc46bcbe5764be5-210881771.png';
+import unseenIndicator from '../../assets/images/purse-swf/icons/1784_unseen_indicator_png$d0b67597beeb8511b482f84737b145d2-1005700014.png';
 import logoutIcon from '../../assets/images/purse-swf/icons/2093_logout_icon_png.png';
 import settingsIcon from '../../assets/images/purse-swf/icons/2291_settings_icon_png$c9dcf215bb7a7e35a3f128c7c60151bc1008066621.png';
 import { Column } from '../../common';
@@ -12,6 +13,7 @@ import { nativeTextStyles } from '../../common/native-text/NativeTextStyles';
 import { useCinematicCameraControlled, usePurse } from '../../hooks';
 import { openPluginSettings, PluginScreenPartsView, usePluginSettingsTabs } from '../../plugins/PluginSlots';
 import { CompactPurseView } from './views/CompactPurseView';
+import { useVaultWindowStore } from '../../state';
 import { CurrencyView } from './views/CurrencyView';
 import { SeasonalView } from './views/SeasonalView';
 
@@ -37,6 +39,7 @@ const useHelpLabelWidth = (text: string) => {
 
 export const PurseView: FC<{}> = (props) => {
     const { purse = null, hcDisabled = false } = usePurse();
+    const hasUnseenEarnings = useVaultWindowStore((state) => state.hasUnseen);
     const [settingsMenuOpen, setSettingsMenuOpen] = useState(false);
     const pluginSettingsTabs = usePluginSettingsTabs();
     const isPhone = IsPhoneLayout(useVoltLayout());
@@ -236,6 +239,7 @@ export const PurseView: FC<{}> = (props) => {
                         >
                             <img src={earningsIcon} alt="" className="volt-purse__btn-img" />
                             <span className="volt-purse__btn-earnings">{earningsLabel}</span>
+                            {hasUnseenEarnings && <img src={unseenIndicator} alt="" className="volt-purse__btn-unseen" />}
                         </button>
                     </div>
                     <div className="volt-purse__divider" aria-hidden="true" />

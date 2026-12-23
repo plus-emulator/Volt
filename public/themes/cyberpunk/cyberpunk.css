@@ -623,6 +623,53 @@ input[type='radio']:checked,
 }
 
 /* ------------------------------------------------------------------ */
+/* Targeted offer: the window and its bubble beside the purse          */
+/* ------------------------------------------------------------------ */
+
+.volt-targeted-offer {
+    --lg-offer-disc: linear-gradient(160deg, #1a2408, #0b1006);
+    --lg-offer-disc-text: var(--cp-lime);
+    --lg-offer-disc-ring: inset 0 0 0 1px var(--cp-lime), 0 0 14px rgba(183, 255, 62, 0.3);
+    --lg-offer-time: repeating-linear-gradient(135deg, rgba(255, 82, 102, 0.16) 0 10px, rgba(255, 82, 102, 0.07) 10px 20px);
+    --lg-offer-time-text: #ff8c9a;
+}
+
+.volt-targeted-offer__text {
+    background: linear-gradient(120deg, rgba(62, 243, 255, 0.12), rgba(62, 243, 255, 0.02) 55%, rgba(255, 62, 165, 0.07)), var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+}
+
+.volt-targeted-offer__title {
+    font-family: var(--cp-mono);
+    font-size: 19px;
+    letter-spacing: 0;
+    color: var(--cp-cyan);
+    text-shadow: var(--cp-cyan-glow);
+}
+
+.volt-targeted-offer__price,
+.volt-targeted-offer__time-left {
+    font-family: var(--cp-mono);
+}
+
+.volt-targeted-offer__price-credits,
+.volt-targeted-offer__price-points {
+    font-size: 27px;
+}
+
+.volt-targeted-offer__time-left {
+    box-shadow: inset 0 0 0 1px rgba(255, 82, 102, 0.6);
+}
+
+.volt-targeted-offer-bubble {
+    font-family: var(--cp-mono);
+}
+
+.volt-targeted-offer-bubble__title {
+    color: var(--cp-cyan);
+}
+
+/* ------------------------------------------------------------------ */
 /* Inventory                                                           */
 /* ------------------------------------------------------------------ */
 
@@ -1946,6 +1993,24 @@ html:not([data-volt-touch='on']) .friends-native-dialog:not(.volt-native-motd) .
     color: var(--cp-red);
 }
 
+:is(
+    .volt-native-alert-subtitle,
+    .volt-catalog-builder-widget-error-message,
+    .volt-touch-chat-flood
+) {
+    color: var(--habbo-danger);
+}
+
+[class~='text-[#6b7280]'] {
+    color: var(--habbo-text-muted);
+}
+
+.volt-catalog-builder-widget-error::before {
+    border: 1px solid var(--lg-hairline-strong);
+    border-image: none;
+    background: var(--lg-card);
+}
+
 /* The cross and the text picture of the delete link are painted in the red of the theme. */
 .volt-room-settings .ros-remove-icon,
 .volt-room-settings .ros-remove-link canvas {
@@ -3255,6 +3320,13 @@ img.volt-group-native__badge {
 .volt-wired-menu__value-box input {
     background: var(--lg-card);
     color: var(--lg-text);
+}
+
+/* The boxes of the variable windows. */
+:is(.volt-wired-varmanage__box, .volt-wired-varmanage-detail__preview, .volt-wired-varmanage-detail__info-box)::before {
+    border: 1px solid var(--lg-hairline-strong);
+    border-image: none;
+    background: var(--lg-card);
 }
 
 .volt-wired-menu__bubble {

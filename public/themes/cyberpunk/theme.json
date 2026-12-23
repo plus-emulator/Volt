@@ -2,7 +2,7 @@
     "$schema": "../../../packages/plugin-sdk/contract/theme.schema.json",
     "id": "cyberpunk",
     "name": "Cyberpunk",
-    "version": "1.0.8",
+    "version": "1.0.9",
     "authors": [
         "Volt"
     ],
@@ -28,6 +28,7 @@
         "--habbo-surface-warm": "#07070f",
         "--habbo-panel": "#0c0f1d",
         "--habbo-close": "#ff3ea5",
+        "--habbo-danger": "#ff5266",
         "--inv-surface": "#07070f",
         "--inv-beige": "#0c0f1d",
         "--inv-border": "rgba(62, 243, 255, 0.34)",

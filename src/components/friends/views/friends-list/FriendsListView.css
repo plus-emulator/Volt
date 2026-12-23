@@ -233,11 +233,21 @@
     width: 100%;
     height: 20px;
     padding: 4px 0 0;
+    overflow: hidden;
     border: 0;
     background: transparent;
     font-weight: 700 !important;
     line-height: 13px;
     text-align: left;
+    white-space: nowrap;
+}
+
+.hfl-section-name {
+    display: inline-block;
+    max-width: calc(100% - 15px);
+    /* `hidden` would move the text line. */
+    overflow: clip;
+    text-overflow: ellipsis;
 }
 
 .hfl-section-toggle > span::after {
