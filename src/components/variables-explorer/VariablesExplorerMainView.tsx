@@ -134,8 +134,6 @@ export const VariablesExplorerMainView: FC<VariablesExplorerMainViewProps> = ({ 
                             if (scope === 'global') setHolderTarget({ scope: 'global' });
                             else setIsOwnersOpen(true);
                         }}
-                        arrayInspectorCanOpen={false}
-                        onOpenArrayInspector={() => undefined}
                         canVariableClear={!!selectedDefinition && client.hasWriteAccess}
                         onClearVariable={() => selectedDefinition && setBulkDeleteName(selectedDefinition.key)}
                         selectedVariableProperties={variableProperties(selectedDefinition)}
@@ -149,7 +147,6 @@ export const VariablesExplorerMainView: FC<VariablesExplorerMainViewProps> = ({ 
                         }}
                         variableElements={EXPLORER_VARIABLE_ELEMENTS}
                         showHighlight={false}
-                        showArrayInspector={false}
                         showTextValues={false}
                     />
                     <div className="volt-variables-explorer-main__lookup mx-3 flex flex-wrap items-center gap-2 text-[12px]">
