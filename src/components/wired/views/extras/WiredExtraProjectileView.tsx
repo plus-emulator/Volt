@@ -2,7 +2,6 @@ import { FC, PropsWithChildren, useEffect, useState } from 'react';
 import {
     clampProjectileParam,
     defaultProjectileParams,
-    isProjectileVariableEnabled,
     LocalizeText,
     localizeWithFallback,
     normalizeProjectileParams,
@@ -35,7 +34,6 @@ import {
     PROJECTILE_PARAM_TIME_TARGET,
     PROJECTILE_PARAM_COUNT,
     PROJECTILE_PARAM_TIME_USER_SOURCE,
-    toggleProjectileVariable,
     WiredFurniType
 } from '../../../../api';
 import { Text } from '../../../../common';
@@ -43,6 +41,7 @@ import { WiredSlider } from '../WiredSlider';
 import { WiredNumberInput } from '../WiredNumberInput';
 import { WiredRadioGroup, WiredCheckboxOption } from '../WiredOptions';
 import { WiredSection } from '../WiredSection';
+import { WiredSubVariableCreator } from '../WiredSubVariableCreator';
 import { WiredText } from '../WiredText';
 import { WiredDropdown } from '../WiredDropdown';
 import { useWired } from '../../../../hooks';
@@ -393,14 +392,16 @@ export const WiredExtraProjectileView: FC<{}> = () => {
                 </ProjectileSection>
 
                 <ProjectileSection open={openSections.variables} title={text('projectile.variables', 'Projectile internal variables:')} onToggle={() => toggleSection('variables')}>
-                    {PROJECTILE_INTERNAL_VARIABLES.map((variable, bit) => (
-                        <Checkbox
-                            key={variable}
-                            checked={isProjectileVariableEnabled(variablesMask, bit)}
-                            label={variable}
-                            onChange={(checked) => setParam(PROJECTILE_PARAM_INTERNAL_VARIABLES, toggleProjectileVariable(variablesMask, bit, checked))}
-                        />
-                    ))}
+                    <WiredSubVariableCreator
+                        mask={variablesMask}
+                        options={PROJECTILE_INTERNAL_VARIABLES.map(({ id, name, hasExtraText }) => ({
+                            id,
+                            name,
+                            label: LocalizeText(`wiredfurni.params.projectile.variable.${id}`),
+                            extra: hasExtraText ? LocalizeText(`wiredfurni.params.projectile.variable.${id}.extra`) : undefined
+                        }))}
+                        onChange={(mask) => setParam(PROJECTILE_PARAM_INTERNAL_VARIABLES, mask)}
+                    />
                 </ProjectileSection>
             </>
         </WiredExtraBaseView>

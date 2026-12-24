@@ -4,7 +4,6 @@ import {
     decodeProjectileTokens,
     defaultProjectileParams,
     encodeProjectileTokens,
-    isProjectileVariableEnabled,
     normalizeProjectileParams,
     PROJECTILE_PARAM_COUNT,
     PROJECTILE_PARAM_CURVE_STRENGTH,
@@ -19,8 +18,7 @@ import {
     PROJECTILE_SYSTEM_FOUR_PREFER_VERTICAL,
     PROJECTILE_TIME_PER_TILE_DEFAULT,
     PROJECTILE_TOTAL_PARAM_COUNT,
-    resolveProjectileDirection,
-    toggleProjectileVariable
+    resolveProjectileDirection
 } from './WiredProjectile';
 
 describe('projectile add-on params', () => {
@@ -69,13 +67,6 @@ describe('projectile add-on params', () => {
         expect(decodeProjectileTokens('custom:12\tinternal:@position_x')).toEqual(['custom:12', 'internal:@position_x']);
         expect(decodeProjectileTokens('custom:12')).toEqual(['custom:12', '']);
         expect(decodeProjectileTokens(null)).toEqual(['', '']);
-    });
-
-    it('turns each internal variable on and off by its bit', () => {
-        expect(isProjectileVariableEnabled(0b1000010, 1)).toBe(true);
-        expect(isProjectileVariableEnabled(0b1000010, 2)).toBe(false);
-        expect(toggleProjectileVariable(0, 6, true)).toBe(64);
-        expect(toggleProjectileVariable(127, 0, false)).toBe(126);
     });
 });
 

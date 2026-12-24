@@ -18,6 +18,7 @@ import {
 } from '../../../../api/wired/WiredFurniHighlight';
 import { Text } from '../../../../common';
 import { useWired } from '../../../../hooks';
+import { WiredColorPalette } from '../WiredColorPalette';
 import { WiredDropdown } from '../WiredDropdown';
 import { WiredSection } from '../WiredSection';
 import { WiredActionBaseView } from './WiredActionBaseView';
@@ -39,7 +40,6 @@ const ANIMATION_PULSE = 1;
 const TYPE_LABELS = ['Outline', 'Soft glow', 'Darken', 'Color tint', 'Brighten', 'Neon aura'];
 const EASING_LABELS = ['Instant', 'Linear', 'Ease in', 'Ease out', 'Ease in-out'];
 
-const hexOf = (color: number) => `#${color.toString(16).padStart(6, '0')}`;
 
 const strengthLabel = (option: WiredHighlightStrengthOption) => {
     switch (option.kind) {
@@ -172,26 +172,7 @@ export const WiredActionSetFurniHighlightView: FC<{}> = () => {
                 />
             </WiredSection>
             <WiredSection title={localizeWithFallback('wiredfurni.params.set_furni_highlight.color', 'Highlight color:')}>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(10, 18px)', gap: 3, width: 'max-content' }}>
-                    {colors.map((swatch) => (
-                        <button
-                            key={swatch}
-                            type="button"
-                            disabled={!colorEnabled}
-                            aria-label={hexOf(swatch)}
-                            aria-pressed={color === swatch}
-                            style={{
-                                width: 18,
-                                height: 18,
-                                padding: 0,
-                                border: `1px solid ${color === swatch ? '#ffffff' : '#555555'}`,
-                                boxShadow: color === swatch ? 'inset 0 0 0 1px #000000' : undefined,
-                                backgroundColor: hexOf(swatch)
-                            }}
-                            onClick={() => setColor(swatch)}
-                        />
-                    ))}
-                </div>
+                <WiredColorPalette colors={colors} value={color} disabled={!colorEnabled} onChange={setColor} />
             </WiredSection>
             <WiredSection title={localizeWithFallback('wiredfurni.params.set_furni_highlight.animation', 'Animation:')}>
                 <WiredDropdown
