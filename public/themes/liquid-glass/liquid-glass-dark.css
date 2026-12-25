@@ -1280,6 +1280,14 @@ html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-room-chi
     box-shadow: inset 0 0 0 1px rgba(255, 196, 92, 0.38);
 }
 
+html[data-volt-color-scheme='dark'] .volt-furni-infostand--temporary::before {
+    background: var(--lg-top-light), rgba(24, 42, 60, 0.95);
+}
+
+html[data-volt-color-scheme='dark'] .volt-furni-infostand--builders-club::before {
+    background: var(--lg-top-light), rgba(52, 38, 20, 0.95);
+}
+
 :where(html[data-volt-color-scheme='dark']) .volt-pet-infostand__skill-level {
     filter: none;
 }
