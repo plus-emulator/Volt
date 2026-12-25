@@ -90,11 +90,8 @@ const ProjectileSection: FC<PropsWithChildren<{ title: string; open: boolean; fi
     const { title, open, onToggle, children } = props;
 
     return (
-        <WiredSection className="volt-wired__collapsible-section" title={
-            <button aria-expanded={open} className="volt-wired__section-toggle" type="button" onClick={onToggle}>
-                <span className={open ? 'is-expanded' : ''} aria-hidden="true" />
-                <WiredText bold text={title} />
-            </button>
+        <WiredSection className="volt-wired__collapsible-section" title={title} headerOptionsRight={
+            <button aria-expanded={open} aria-label={title} className={`volt-wired__section-toggle ${open ? 'is-expanded' : ''}`} type="button" onClick={onToggle} />
         }>
             {open && <div className="flex flex-col gap-2">{children}</div>}
         </WiredSection>
