@@ -3,6 +3,7 @@ import { getNativeVariableId, LocalizeText, tokenOfVariableSlot, variableSlotOf,
 import { useWired } from '../../../../../hooks';
 import { WiredAdvancedSourceRow } from '../../WiredAdvancedSourceRows';
 import { WiredNumberInput } from '../../WiredNumberInput';
+import { WiredFurniPickButton } from '../../WiredFurniPickButton';
 import { WiredFurniSelectionSourceRow } from '../../WiredFurniSelectionSourceRow';
 import { WiredSection } from '../../WiredSection';
 import { FURNI_SOURCES, nativeSourceOptions, WiredMergedSourceSection, WiredSourceRowFence } from '../../WiredSourcesSelector';
@@ -50,6 +51,29 @@ export const useWiredSourceSlots = () => {
     };
 };
 
+const PICKED = 100;
+const PICKED_SECOND = 101;
+
+/** The pick list that belongs to a furni source: its count for the row, and the button that sends the next picks to it. */
+export const useFurniPickRow = (source: number) => {
+    const { trigger = null, furniIds = [], secondaryFurniIds = [], activePickSlot = 0, setActivePickSlot = null } = useWired();
+    const second = source === PICKED_SECOND;
+    const slot = second ? 1 : 0;
+    const row = {
+        selectionKind: second ? ('secondary' as const) : ('primary' as const),
+        selectionActive: activePickSlot === slot,
+        selectionCount: second ? secondaryFurniIds.length : furniIds.length,
+        selectionLimit: trigger?.maximumItemSelectionCount ?? 0,
+        selectionEnabledValues: [PICKED, PICKED_SECOND],
+        onSelectionActivate: () => setActivePickSlot?.(slot)
+    };
+    const toggle = second || source === PICKED
+        ? <WiredFurniPickButton kind={row.selectionKind} active={row.selectionActive} onClick={row.onSelectionActivate} />
+        : null;
+
+    return { row, toggle };
+};
+
 /** A merged furni-or-user picker with the type selector in its header; a furni target shows the picked count. */
 export const WiredCinematicTargetSection: FC<{
     title: string;
@@ -58,9 +82,12 @@ export const WiredCinematicTargetSection: FC<{
     furniSlot: number;
     userSlot: number;
     disabled?: boolean;
-}> = ({ title, targetIsUser, onTargetChange, furniSlot, userSlot, disabled = false }) => {
-    const { trigger = null, furniIds = [] } = useWired();
+    /** The box has two pick lists, so the header shows which one the next pick goes to. */
+    dualPicks?: boolean;
+}> = ({ title, targetIsUser, onTargetChange, furniSlot, userSlot, disabled = false, dualPicks = false }) => {
+    const { trigger = null } = useWired();
     const slots = useWiredSourceSlots();
+    const picks = useFurniPickRow(slots.furni(furniSlot, 100));
     const lastSource = useRef<{ furni?: number; user?: number }>({});
 
     // AIR's merged picker: a type picked for the first time starts on its first allowed source, and a type picked
@@ -99,18 +126,14 @@ export const WiredCinematicTargetSection: FC<{
     const allowed = trigger?.inputSources?.furniAllowed?.[furniSlot];
 
     return (
-        <WiredSection title={LocalizeText(title)} headerOptionsRight={selector}>
+        <WiredSection title={LocalizeText(title)} headerOptionsRight={<>{selector}{dualPicks && picks.toggle}</>}>
             <WiredSourceRowFence disabled={disabled}>
                 <WiredFurniSelectionSourceRow
                     bare
                     title={title}
                     options={allowed?.length ? nativeSourceOptions(allowed, 'furni') : FURNI_SOURCES}
                     value={slots.furni(furniSlot, 100)}
-                    selectionKind="primary"
-                    selectionActive={true}
-                    selectionCount={furniIds.length}
-                    selectionLimit={trigger?.maximumItemSelectionCount ?? 0}
-                    selectionEnabledValues={[100]}
+                    {...picks.row}
                     showSelectionToggle={false}
                     onChange={(value) => slots.setFurni(furniSlot, value)}
                 />

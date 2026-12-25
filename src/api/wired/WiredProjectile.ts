@@ -40,7 +40,7 @@ export const PROJECTILE_PARAM_BOUNDS: ReadonlyArray<readonly [number, number]> =
     [0, 1],
     [0, 100_000],
     [0, 7],
-    [0, 127],
+    [0, 255],
     [0, 1],
     [0, 1],
     [0, 2],
@@ -64,15 +64,16 @@ export const PROJECTILE_DISTANCE_NORMAL = 0;
 export const PROJECTILE_DISTANCE_OVERSHOOT = 1;
 export const PROJECTILE_DISTANCE_FIXED = 2;
 
-/** Bit order of the internal variables mask. */
-export const PROJECTILE_INTERNAL_VARIABLES: ReadonlyArray<string> = [
-    '@projectile.animation.tiles_travelled',
-    '@projectile.animation.user_collisions',
-    '@projectile.animation.furni_collisions',
-    '@projectile.animation.position.x',
-    '@projectile.animation.position.y',
-    '@projectile.animation.position.altitude',
-    '@projectile.animation.is_travelling'
+/** The projectile's own variables in the order of the editor. The id is the bit in the mask. */
+export const PROJECTILE_INTERNAL_VARIABLES: ReadonlyArray<{ id: number; name: string; hasExtraText?: boolean }> = [
+    { id: 0, name: 'animation.tiles_travelled', hasExtraText: true },
+    { id: 1, name: 'animation.user_collisions', hasExtraText: true },
+    { id: 2, name: 'animation.furni_collisions', hasExtraText: true },
+    { id: 7, name: 'animation.position' },
+    { id: 3, name: 'animation.position.x' },
+    { id: 4, name: 'animation.position.y' },
+    { id: 5, name: 'animation.position.altitude' },
+    { id: 6, name: 'animation.is_travelling', hasExtraText: true }
 ];
 
 export const defaultProjectileParams = (): number[] => {
@@ -135,11 +136,6 @@ export const decodeProjectileTokens = (raw: string | null | undefined): [string,
 
     return [time.trim(), distance.trim()];
 };
-
-export const isProjectileVariableEnabled = (mask: number, bit: number): boolean => (mask & (1 << bit)) !== 0;
-
-export const toggleProjectileVariable = (mask: number, bit: number, enabled: boolean): number =>
-    clampProjectileParam(PROJECTILE_PARAM_INTERNAL_VARIABLES, enabled ? mask | (1 << bit) : mask & ~(1 << bit));
 
 const DIFFUSE_AXIS_SLOPE = 0.41421356237309503;
 

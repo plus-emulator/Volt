@@ -33,6 +33,7 @@ import { WiredConditionUserLevelNativeView } from './WiredConditionUserLevelNati
 import { WiredConditionUserPerformsActionView } from './WiredConditionUserPerformsActionView';
 import { WiredConditionVariableAgeMatchView } from './WiredConditionVariableAgeMatchView';
 import { WiredConditionVariableValueMatchView } from './WiredConditionVariableValueMatchView';
+import { WiredConditionUserHasEffectView } from './WiredConditionUserHasEffectView';
 
 export const WiredConditionLayoutView = (code: number) => {
     switch (code) {
@@ -128,6 +129,9 @@ export const WiredConditionLayoutView = (code: number) => {
         case WiredConditionlayout.UI_IS_OPEN:
         case WiredConditionlayout.UI_NOT_OPEN:
             return <WiredConditionUiIsOpenView />;
+        case WiredConditionlayout.USER_HAS_EFFECT:
+        case WiredConditionlayout.NOT_USER_HAS_EFFECT:
+            return <WiredConditionUserHasEffectView />;
         case WiredConditionlayout.CAMERA_IS_CONTROLLED:
         case WiredConditionlayout.NOT_CAMERA_IS_CONTROLLED:
             return <WiredConditionCameraControlledView />;

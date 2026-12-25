@@ -12,6 +12,7 @@ export * from './WiredDateToString';
 export * from './WiredFurniType';
 export * from './WiredSelectionVisualizer';
 export * from './WiredSliderConverters';
+export * from './WiredSpeechVisibility';
 export * from './WiredStringDelimeter';
 export * from './WiredStyle';
 export * from './WiredTriggerLayoutCode';
