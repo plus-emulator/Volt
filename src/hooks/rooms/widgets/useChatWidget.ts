@@ -245,6 +245,7 @@ const useChatWidgetState = () => {
         );
 
         chatMessage.hideUsername = !!(event as RoomSessionChatEvent & { hideUsername?: boolean }).hideUsername;
+        chatMessage.speechIndicatorColor = event.speechIndicatorColor;
 
         if (isDisposed.current || roomToken !== roomTokenRef.current) {
             abandonLine(seq);
@@ -273,6 +274,7 @@ const useChatWidgetState = () => {
                       imageScale: chatMessage.imageScale,
                       textSize: chatMessage.textSize,
                       hideUsername: chatMessage.hideUsername,
+                      speechIndicatorColor: chatMessage.speechIndicatorColor,
                       style: styleId,
                       chatType: chatType,
                       entityType: userData.type,

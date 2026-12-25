@@ -1543,5 +1543,22 @@
   "groups.sort.member_count": "Member count (highest)",
   "groups.sort.member_count_lowest": "Member count (lowest)",
   "group.edit.settings.invitations.caption": "Group invitations",
-  "group.edit.settings.invitations.allow_private": "Allow admins to invite users when the group is private"
+  "group.edit.settings.invitations.allow_private": "Allow admins to invite users when the group is private",
+  "wiredfurni.error.speech_visibility.invalid_color": "Select a valid speech indicator colour.",
+  "wiredfurni.error.user_effect.invalid_effect": "Select an allowed effect",
+  "wiredfurni.error.user_effect.require_fx_furni": "Select FX furniture",
+  "wiredfurni.params.move_towards.distance": "Override movement distance",
+  "wiredfurni.params.move_towards.tiles": "Tiles to move:",
+  "wiredfurni.params.move_towards.usage_info": "Make furni move towards a location, using the default Habbo pathfinding algorithm",
+  "wiredfurni.params.speech_visibility.audience": "Who can see the message",
+  "wiredfurni.params.speech_visibility.indicator_color": "Indicator colour",
+  "wiredfurni.params.speech_visibility.usage_info": "Sets who can see the triggering speech. This effect does not work for whispers. If Hide message is enabled on the trigger, the speech keeps its whisper appearance",
+  "wiredfurni.params.speech_visibility.warning": "This effect currently won't work. Stack it with WIRED Trigger: User Says Keyword.",
+  "wiredfurni.params.user_effect.from_fx_furniture": "Use selected effect furniture",
+  "wiredfurni.params.user_effect.fx_furniture": "Effect furniture",
+  "wiredfurni.params.user_effect.none": "None",
+  "wiredfurni.params.user_effect.selection": "Select an effect:",
+  "wiredfurni.params.user_effect.usage_info": "Some effects, such as swimming, override the WIRED effect while active. Select \"None\" to remove the active effect",
+  "wiredfurni.params.projectile.variable.7": "Position (animation)",
+  "wiredfurni.params.general_box_warning": "Usage warning:"
 }

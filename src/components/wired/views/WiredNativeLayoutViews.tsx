@@ -42,6 +42,7 @@ import { WiredActionGiveFurniFromChestView } from './actions/WiredActionGiveFurn
 import { WiredActionGiveRewardView } from './actions/WiredActionGiveRewardView';
 import { WiredActionGiveScoreToPredefinedTeamView } from './actions/WiredActionGiveScoreToPredefinedTeamView';
 import { WiredActionGiveScoreView } from './actions/WiredActionGiveScoreView';
+import { WiredActionGiveUserEffectView } from './actions/WiredActionGiveUserEffectView';
 import { WiredActionGiveVariableView } from './actions/WiredActionGiveVariableView';
 import { WiredActionInitTransactionView } from './actions/WiredActionInitTransactionView';
 import { WiredActionJoinTeamView } from './actions/WiredActionJoinTeamView';
@@ -49,6 +50,7 @@ import { WiredActionKickFromRoomView } from './actions/WiredActionKickFromRoomVi
 import { WiredActionLeaveTeamView } from './actions/WiredActionLeaveTeamView';
 import { WiredActionMoveAndRotateFurniView } from './actions/WiredActionMoveAndRotateFurniView';
 import { WiredActionMoveFurniAsGroupView } from './actions/WiredActionMoveFurniAsGroupView';
+import { WiredActionMoveFurniTowardsView } from './actions/WiredActionMoveFurniTowardsView';
 import { WiredActionMoveFurniToView } from './actions/WiredActionMoveFurniToView';
 import { WiredActionMoveFurniView } from './actions/WiredActionMoveFurniView';
 import { WiredActionMoveRotateUserView } from './actions/WiredActionMoveRotateUserView';
@@ -62,6 +64,7 @@ import { WiredActionRemoveVariableView } from './actions/WiredActionRemoveVariab
 import { WiredActionResetView } from './actions/WiredActionResetView';
 import { WiredActionSendSignalView } from './actions/WiredActionSendSignalView';
 import { WiredActionSetAltitudeView } from './actions/WiredActionSetAltitudeView';
+import { WiredActionSetSpeechVisibilityView } from './actions/WiredActionSetSpeechVisibilityView';
 import { WiredActionTeleportToRoomView } from './actions/WiredActionTeleportToRoomView';
 import { WiredActionTeleportView } from './actions/WiredActionTeleportView';
 import { WiredActionToggleFurniStateView } from './actions/WiredActionToggleFurniStateView';
@@ -221,6 +224,9 @@ export const NativeWiredActionLayoutView = (code: number) => {
         case 78: return <WiredActionUserWalkToFurniView />;  // wf_act_user_walk_to_furni
         case 79: return <WiredActionCinematicDarknessView />;  // wf_act_cine_darkness
         case 80: return <WiredActionCinematicSpeechView />;  // wf_act_cine_speech
+        case 81: return <WiredActionMoveFurniTowardsView />;  // wf_act_move_furni_towards
+        case 82: return <WiredActionSetSpeechVisibilityView />;  // wf_act_set_speech_visibility
+        case 83: return <WiredActionGiveUserEffectView />;  // wf_act_give_user_effect
         case 85: return <WiredActionPlayTraxSoundView />;  // wf_act_play_trax_sound
         case 86: return <WiredActionCinematicTargetView title="wiredfurni.params.cinematic.speech.speakers" defaultIsUser={true} />;  // wf_act_cine_close_speech
     }

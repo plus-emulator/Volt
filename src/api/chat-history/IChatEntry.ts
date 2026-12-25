@@ -12,6 +12,7 @@ export interface IChatEntry {
     imageScale?: number;
     textSize?: import('../../components/room/widgets/chat-input/chatTextSize').ChatTextSize;
     hideUsername?: boolean;
+    speechIndicatorColor?: number;
     color?: string;
     roomId: number;
     timestamp: string;

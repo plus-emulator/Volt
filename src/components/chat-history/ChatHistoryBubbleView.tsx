@@ -30,6 +30,7 @@ export const ChatHistoryBubbleView: FC<{ entry: IChatEntry }> = ({ entry }) => {
         message.imageScale = 2;
         message.textSize = entry.textSize ?? 's';
         message.hideUsername = entry.hideUsername ?? false;
+        message.speechIndicatorColor = entry.speechIndicatorColor ?? -1;
         return message;
     }, [entry, storedImage, restoredImage]);
 

@@ -2,6 +2,7 @@ import { FC, PointerEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { ChatEntryType, ChatMessageTypeEnum, GetSessionDataManager, IChatEntry, localizeWithFallback, SanitizeChatHtml } from '../../api';
 import { LayoutAvatarImageView, VoltCardHeaderView, VoltCardView } from '../../common';
 import { chatNameTarget, usePluginContextMenu } from '../../plugins/PluginSlots';
+import { SpeechVisibilityIndicator } from '../room/widgets/chat/SpeechVisibilityIndicator';
 
 type ChatHistoryFilter = 'all' | 'whispers' | 'mentions';
 
@@ -139,6 +140,7 @@ export const ChatHistoryTouchView: FC<ChatHistoryTouchViewProps> = ({ chatHistor
                                     )}
                                 </div>
                                 <div className="volt-chat-history-line-text">
+                                    <SpeechVisibilityIndicator color={entry.speechIndicatorColor} inline />
                                     {!entry.hideUsername && <b onClick={pluginMenu.open ? (event) => pluginMenu.open(event, chatNameTarget(entry)) : undefined}>{entry.name}: </b>}
                                     <span dangerouslySetInnerHTML={{ __html: SanitizeChatHtml(entry.message ?? '') }} />
                                 </div>

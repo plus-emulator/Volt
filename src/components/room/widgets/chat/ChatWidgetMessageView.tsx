@@ -9,6 +9,7 @@ import { measureChatBubble } from './chatBubbleMetrics';
 import { getNativeChatCreation, getNativeChatGeometry } from './nativeChatScroller';
 import { getNativeDefaultSkin, isNativeAnonymousStyle } from './nativeChatSkin';
 import { NativeChatText } from './NativeChatText';
+import { SpeechVisibilityIndicator } from './SpeechVisibilityIndicator';
 
 // style_<assetId>_chat_bubble_* / _icon bitmaps, keyed by file name.
 const AIR_STYLE_IMAGES = Object.fromEntries(Object.entries(import.meta.glob('../../../../assets/images/chat/air-styles/*.png', { eager: true, import: 'default' }) as Record<string, string>)
@@ -296,6 +297,7 @@ const ChatWidgetMessageViewComponent: FC<ChatWidgetMessageViewProps> = ({
                             </span>
                         )}
                     </div>
+                    <SpeechVisibilityIndicator color={chat.speechIndicatorColor} />
                 </div>
             </div>
         );
@@ -342,6 +344,7 @@ const ChatWidgetMessageViewComponent: FC<ChatWidgetMessageViewProps> = ({
                     {!anonymous && !chat.hideUsername && <b className="username">{chat.username}: </b>}
                     <span className={messageClassName} dangerouslySetInnerHTML={{ __html: formattedText }} onClick={onClickChat} />
                 </div>
+                <SpeechVisibilityIndicator color={chat.speechIndicatorColor} />
                 {showPointer && !anonymous && (
                     <div
                         className="pointer absolute w-[9px] h-[6px] bottom-[-5px]"

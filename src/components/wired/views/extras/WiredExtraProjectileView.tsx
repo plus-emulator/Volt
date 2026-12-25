@@ -2,7 +2,6 @@ import { FC, PropsWithChildren, useEffect, useState } from 'react';
 import {
     clampProjectileParam,
     defaultProjectileParams,
-    isProjectileVariableEnabled,
     LocalizeText,
     localizeWithFallback,
     normalizeProjectileParams,
@@ -35,7 +34,6 @@ import {
     PROJECTILE_PARAM_TIME_TARGET,
     PROJECTILE_PARAM_COUNT,
     PROJECTILE_PARAM_TIME_USER_SOURCE,
-    toggleProjectileVariable,
     WiredFurniType
 } from '../../../../api';
 import { Text } from '../../../../common';
@@ -43,6 +41,7 @@ import { WiredSlider } from '../WiredSlider';
 import { WiredNumberInput } from '../WiredNumberInput';
 import { WiredRadioGroup, WiredCheckboxOption } from '../WiredOptions';
 import { WiredSection } from '../WiredSection';
+import { WiredSubVariableCreator } from '../WiredSubVariableCreator';
 import { WiredText } from '../WiredText';
 import { WiredDropdown } from '../WiredDropdown';
 import { useWired } from '../../../../hooks';
@@ -91,11 +90,8 @@ const ProjectileSection: FC<PropsWithChildren<{ title: string; open: boolean; fi
     const { title, open, onToggle, children } = props;
 
     return (
-        <WiredSection className="volt-wired__collapsible-section" title={
-            <button aria-expanded={open} className="volt-wired__section-toggle" type="button" onClick={onToggle}>
-                <span className={open ? 'is-expanded' : ''} aria-hidden="true" />
-                <WiredText bold text={title} />
-            </button>
+        <WiredSection className="volt-wired__collapsible-section" title={title} headerOptionsRight={
+            <button aria-expanded={open} aria-label={title} className={`volt-wired__section-toggle ${open ? 'is-expanded' : ''}`} type="button" onClick={onToggle} />
         }>
             {open && <div className="flex flex-col gap-2">{children}</div>}
         </WiredSection>
@@ -393,14 +389,16 @@ export const WiredExtraProjectileView: FC<{}> = () => {
                 </ProjectileSection>
 
                 <ProjectileSection open={openSections.variables} title={text('projectile.variables', 'Projectile internal variables:')} onToggle={() => toggleSection('variables')}>
-                    {PROJECTILE_INTERNAL_VARIABLES.map((variable, bit) => (
-                        <Checkbox
-                            key={variable}
-                            checked={isProjectileVariableEnabled(variablesMask, bit)}
-                            label={variable}
-                            onChange={(checked) => setParam(PROJECTILE_PARAM_INTERNAL_VARIABLES, toggleProjectileVariable(variablesMask, bit, checked))}
-                        />
-                    ))}
+                    <WiredSubVariableCreator
+                        mask={variablesMask}
+                        options={PROJECTILE_INTERNAL_VARIABLES.map(({ id, name, hasExtraText }) => ({
+                            id,
+                            name,
+                            label: LocalizeText(`wiredfurni.params.projectile.variable.${id}`),
+                            extra: hasExtraText ? LocalizeText(`wiredfurni.params.projectile.variable.${id}.extra`) : undefined
+                        }))}
+                        onChange={(mask) => setParam(PROJECTILE_PARAM_INTERNAL_VARIABLES, mask)}
+                    />
                 </ProjectileSection>
             </>
         </WiredExtraBaseView>

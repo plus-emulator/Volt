@@ -1,16 +1,9 @@
 import { FC } from 'react';
-import { LocalizeText, WiredFurniType } from '../../../../../api';
+import { WiredFurniType } from '../../../../../api';
 import { useWired } from '../../../../../hooks';
 import { WiredAdvancedSourceRows } from '../../WiredAdvancedSourceRows';
-import { WiredCollapsibleSection } from '../../WiredCollapsibleSection';
-import { WiredText } from '../../WiredText';
+import { WiredUsageInfoSection } from '../../WiredUsageSection';
 import { WiredActionBaseView } from '../WiredActionBaseView';
-
-export const WiredUsageInfoSection: FC<{ text: string; collapsed?: boolean }> = ({ text, collapsed = false }) => (
-    <WiredCollapsibleSection defaultExpanded={!collapsed} title={LocalizeText('wiredfurni.params.general_box_info')}>
-        <WiredText soft wrap text={LocalizeText(text)} />
-    </WiredCollapsibleSection>
-);
 
 /** `wf_act_user_walk_to_furni` (78): no ints. */
 export const WiredActionUserWalkToFurniView: FC<{}> = () => {
