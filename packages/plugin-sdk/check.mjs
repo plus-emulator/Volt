@@ -141,6 +141,7 @@ export const checkProject = async (root, { write = true } = {}) =>
         else if(Number(api[1]) !== sdkMajor || Number(api[2]) > sdkMinor) errors.push(`api is ${ manifest.api }, and this SDK has plugin API ${ sdkPackage.volt.api }`);
 
         if(manifest.entry !== undefined) warnings.push('plugin.json has "entry". The build writes it into dist/plugin.json, so remove it here.');
+        if(manifest.photo !== undefined) warnings.push('plugin.json has "photo". The build writes it into dist/plugin.json, so remove it here.');
         if(serverPart && manifest.messages !== undefined) errors.push('plugin.json has "messages". The build takes the number from the messages.json of the server part, so remove it here.');
 
         for(const file of manifest.styles ?? []) fileExists(file, 'the style file');
