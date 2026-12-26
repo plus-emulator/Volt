@@ -4,19 +4,8 @@ import * as ReactJsxDevRuntime from 'react/jsx-dev-runtime';
 import * as ReactJsxRuntime from 'react/jsx-runtime';
 import * as ReactDom from 'react-dom';
 import * as ReactDomClient from 'react-dom/client';
+import { frozenCopy, SHARED_MODULES_GLOBAL } from './sharedGlobal';
 import { wiredParts } from './wiredParts';
-
-/** The SDK stand-ins read their modules from this global. */
-const SHARED_MODULES_GLOBAL = '__voltSharedModules';
-
-/** Plugins get a frozen copy of each module, so they cannot change the exports that Volt and other plugins use. */
-const frozenCopy = (module: object) => {
-    const copy: Record<string, unknown> = { ...module };
-
-    if (typeof copy.default === 'object' && copy.default !== null) copy.default = Object.freeze({ ...copy.default });
-
-    return Object.freeze(copy);
-};
 
 /**
  * The libraries that keep state of their own: the drawing library of the Renderer, the animation library, the query library and the store library.
