@@ -41,11 +41,15 @@
         "api": {
             "type": "string",
             "pattern": "^\\d+\\.\\d+$",
-            "description": "The plugin API the plugin needs, such as \"1.9\"."
+            "description": "The plugin API the plugin needs, such as \"1.10\"."
         },
         "entry": {
             "type": "string",
             "description": "Written by the build."
+        },
+        "photo": {
+            "type": "string",
+            "description": "Written by the build for a plugin with src/photo.ts."
         },
         "styles": {
             "type": "array",

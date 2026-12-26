@@ -87,6 +87,21 @@ const findEntry = root =>
     return entry;
 };
 
+/** The camera page draws photos without the client, so a photo file gets only these stand-ins. */
+const PHOTO_STANDINS = [ 'renderer.js', 'pixi.js' ].map(file => join(standins, file));
+
+/** All chunks that a chunk imports, itself included. */
+const withImports = (bundle, fileName, seen = new Set()) =>
+{
+    if(!seen.has(fileName) && bundle[fileName]?.type === 'chunk')
+    {
+        seen.add(fileName);
+        bundle[fileName].imports.forEach(name => withImports(bundle, name, seen));
+    }
+
+    return seen;
+};
+
 const defineConfig = (options, manifestFile) =>
 {
     const root = resolve(options.root);
@@ -96,7 +111,11 @@ const defineConfig = (options, manifestFile) =>
 
     const manifestPath = join(root, manifestFile);
     const serverPart = options.serverPart ? resolve(root, options.serverPart) : null;
+    const entry = findEntry(root);
+    const photo = manifestFile === 'plugin.json' ? [ 'src/photo.tsx', 'src/photo.ts' ].map(file => join(root, file)).find(existsSync) : undefined;
     let contract = null;
+
+    const chunkOf = (bundle, file) => file && Object.values(bundle).find(chunk => chunk.type === 'chunk' && chunk.isEntry && chunk.facadeModuleId && resolve(chunk.facadeModuleId) === realpathSync(file));
 
     return {
         /** Read by the command volt-plugin. Vite does not use it. */
@@ -116,8 +135,8 @@ const defineConfig = (options, manifestFile) =>
         build: {
             outDir,
             emptyOutDir: true,
-            lib: { entry: findEntry(root), formats: [ 'es' ], cssFileName: 'style' },
-            rollupOptions: { output: { entryFileNames: 'index-[hash].js', chunkFileNames: '[name]-[hash].js', assetFileNames: '[name]-[hash][extname]' } }
+            lib: { entry: { index: entry, ...(photo ? { photo } : {}) }, formats: [ 'es' ], cssFileName: 'style' },
+            rollupOptions: { output: { entryFileNames: '[name]-[hash].js', chunkFileNames: '[name]-[hash].js', assetFileNames: '[name]-[hash][extname]' } }
         },
         plugins: [ noSecondCopy(root), {
             name: 'volt-plugin-manifest',
@@ -138,11 +157,20 @@ const defineConfig = (options, manifestFile) =>
                     this.error(error.message);
                 }
             },
+            generateBundle(options, bundle)
+            {
+                if(!photo) return;
+
+                const modules = [ ...withImports(bundle, chunkOf(bundle, photo).fileName) ].flatMap(name => Object.keys(bundle[name].modules));
+                const wrong = modules.find(id => id.startsWith(standins) && !PHOTO_STANDINS.includes(id));
+
+                if(wrong) this.error(`${ relative(root, photo) } uses ${ relative(standins, wrong).replace('.js', '') }. A photo file has only "volt-plugin-sdk/renderer" and "pixi.js": the camera page runs without the client.`);
+            },
             // The CSS file of the build exists only after Vite wrote its own files.
             writeBundle(options, bundle)
             {
                 const { $schema, ...manifest } = JSON.parse(readFileSync(manifestPath, 'utf8'));
-                const entry = Object.values(bundle).find(file => file.type === 'chunk' && file.isEntry);
+                const photoFile = photo ? { photo: chunkOf(bundle, photo).fileName } : {};
                 const builtStyles = Object.values(bundle).filter(file => file.type === 'asset' && file.fileName.endsWith('.css')).map(file => file.fileName);
                 const styles = [ ...(manifest.styles ?? []), ...builtStyles ];
 
@@ -150,7 +178,7 @@ const defineConfig = (options, manifestFile) =>
 
                 const messages = contract ? { messages: contract.messages } : {};
 
-                writeFileSync(join(options.dir, manifestFile), `${ JSON.stringify({ ...manifest, ...messages, entry: entry.fileName, ...(styles.length ? { styles } : {}) }, null, 4) }\n`);
+                writeFileSync(join(options.dir, manifestFile), `${ JSON.stringify({ ...manifest, ...messages, entry: chunkOf(bundle, entry).fileName, ...photoFile, ...(styles.length ? { styles } : {}) }, null, 4) }\n`);
             }
         } ]
     };
@@ -159,6 +187,7 @@ const defineConfig = (options, manifestFile) =>
 /**
  * `root` holds plugin.json, src/index.tsx and an optional public/ folder.
  * `serverPart` is the path of the messages.json of the server part, for a two-part plugin.
+ * A plugin with `src/photo.ts` also draws in photos. The build makes a file of its own from it.
  */
 export const definePluginConfig = options => defineConfig(options, 'plugin.json');
 

@@ -2,6 +2,8 @@ import 'pixi.js/browser';
 import { matteOnTransparent } from './avatarMatte';
 import { cullOpaqueSprites } from './opaqueCull';
 import { buildAvatarEffectLibraries, avatarEffectsReady } from './effectLibraries';
+import { BadgeWatch, CameraBadgeParts, CameraFurniData, readFurniData, shareBadgeParts, watchBadges, watchMannequins } from './furniData';
+import { CameraPlugin, drawPlugins } from './pluginPhotos';
 import
 {
     AvatarAction,
@@ -80,6 +82,8 @@ interface CameraSceneItem
     wallPosition: string;
     extraData: string;
     branding?: CameraSceneBranding | null;
+    data?: CameraFurniData;
+    extra?: number;
 }
 
 interface CameraSceneBranding
@@ -128,6 +132,8 @@ interface CameraScene
     backgroundColor: number;
     items: CameraSceneItem[];
     users: CameraSceneUser[];
+    badgeParts?: CameraBadgeParts;
+    plugins?: CameraPlugin[];
 }
 
 interface CameraJob
@@ -151,6 +157,7 @@ interface RoomWatch
 {
     failed: string[];
     dimmer: RoomObjectDimmerStateUpdateEvent;
+    badges: BadgeWatch;
     stop: () => void;
 }
 
@@ -177,6 +184,8 @@ const READY_BUDGET_MS = 14000;
 const TEARDOWN_DELAY_MS = 1000;
 const PREPARED_ROOM_TTL_MS = 30000;
 const PREPARE_BUDGET_MS = 10000;
+const BADGE_BUDGET_MS = 3000;
+const MANNEQUIN_BUDGET_MS = 3000;
 
 // Clients receive the room's thickness setting and use 2^clamp(value, -2, 1) (RoomVisualizationSettingsParser).
 const planeThickness = (value: number): number => Math.pow(2, Math.min(Math.max(value, -2), 1));
@@ -330,8 +339,14 @@ function assertBranding(branding: unknown): void
 
     let address: URL = null;
 
-    try { address = new URL(value.imageUrl); }
-    catch { fail('Invalid room ad'); }
+    try
+    {
+        address = new URL(value.imageUrl);
+    }
+    catch
+    {
+        fail('Invalid room ad');
+    }
 
     if(!/^https?:$/.test(address.protocol) || address.username || address.password || (value.imageUrl.length > 500)) fail('Invalid room ad');
 }
@@ -608,11 +623,12 @@ function placeFurniture(scene: CameraScene, floorItems: CameraSceneItem[], wallI
 
     for(const item of floorItems)
     {
-        const data = item.branding ? brandingData(item.branding) : new LegacyDataType();
+        const data = item.data ? readFurniData(item.data) : item.branding ? brandingData(item.branding) : new LegacyDataType();
+        const state = item.data ? parseFloat(data.getLegacyString()) : item.state;
 
         if(data instanceof LegacyDataType) data.setString(item.extraData);
 
-        if(!engine.addFurnitureFloor(scene.roomId, item.id, item.spriteId, new Vector3d(finite(item.x, 'item'), finite(item.y, 'item'), finite(item.z, 'item')), new Vector3d(facing(item.direction)), Number.isFinite(item.state) ? Math.trunc(item.state) : 0, data)) fail(`Could not place floor item ${ item.id }`);
+        if(!engine.addFurnitureFloor(scene.roomId, item.id, item.spriteId, new Vector3d(finite(item.x, 'item'), finite(item.y, 'item'), finite(item.z, 'item')), new Vector3d(facing(item.direction)), Number.isFinite(state) ? Math.trunc(state) : 0, data, item.extra ?? 0)) fail(`Could not place floor item ${ item.id }`);
     }
 
     for(const item of wallItems)
@@ -792,13 +808,15 @@ async function pump(engineTime: { value: number }, interval: number = 50): Promi
     await new Promise(resolve => setTimeout(resolve, 0));
 }
 
-async function waitUntilReady(roomId: number, users: CameraSceneUser[], libraries: Set<string>, floorCount: number, wallCount: number, failed: string[]): Promise<void>
+async function waitUntilReady(roomId: number, users: CameraSceneUser[], libraries: Set<string>, floorCount: number, wallCount: number, { failed, badges }: RoomWatch): Promise<void>
 {
     const engine = GetRoomEngine();
     const avatars = GetAvatarRenderManager();
     const figures = users.filter(user => user.figure).map(user => avatars.createFigureContainer(user.figure));
     const engineTime = { value: 0 };
     const deadline = performance.now() + READY_BUDGET_MS;
+    const mannequinsSettled = watchMannequins(roomId, MANNEQUIN_BUDGET_MS, deadline - MANNEQUIN_BUDGET_MS);
+    let complete = false;
     let settledPumps = 0;
 
     while(performance.now() < deadline)
@@ -807,8 +825,9 @@ async function waitUntilReady(roomId: number, users: CameraSceneUser[], librarie
 
         libraries.forEach(assertSupportedLibrary);
 
-        // A loaded photo is applied by the next update and drawn by the one after it.
-        settledPumps = (cameraImagesSettled() && adImagesSettled(roomId)) ? (settledPumps + 1) : 0;
+        // A furni asks for its pictures and clothes when its library is loaded, so they count from then on.
+        // A loaded picture is applied by the next update and drawn by the one after it.
+        settledPumps = (complete && cameraImagesSettled() && adImagesSettled(roomId) && badges.settled() && mannequinsSettled()) ? (settledPumps + 1) : 0;
 
         await pump(engineTime);
 
@@ -819,7 +838,9 @@ async function waitUntilReady(roomId: number, users: CameraSceneUser[], librarie
         const figuresReady = figures.every(figure => avatars.isFigureContainerReady(figure));
         const countsMatch = (engine.getRoomObjects(roomId, RoomObjectCategory.FLOOR).length === floorCount) && (engine.getRoomObjects(roomId, RoomObjectCategory.WALL).length === wallCount);
 
-        if(!instance.hasUninitializedObjects() && figuresReady && countsMatch && effectsReady(users) && (settledPumps >= 2)) return;
+        complete = (!instance.hasUninitializedObjects() && countsMatch);
+
+        if(complete && figuresReady && effectsReady(users) && (settledPumps >= 2)) return;
     }
 
     if(failed.length) fail(`Missing library ${ failed[0] }`);
@@ -938,8 +959,8 @@ function keepRoom(roomId: number, delay: number): void
 }
 
 // An opened room depends only on the scene and on the viewport fields mountDisplay reads.
-// Crop, zoom and effects are applied when the photo is taken.
-function roomKey(requested: CameraJob, scene: CameraScene = requested.scene): string
+// Crop, zoom, effects and the drawings of plugins are applied when the photo is taken.
+function roomKey(requested: CameraJob, { plugins, ...scene }: CameraScene = requested.scene): string
 {
     const { width, height, offsetX, offsetY, locationX, locationY, locationZ } = requested.viewport;
 
@@ -955,7 +976,7 @@ function shellKey(requested: CameraJob): string
 function watchRoom(roomId: number): RoomWatch
 {
     const engine = GetRoomEngine();
-    const watch: RoomWatch = { failed: [], dimmer: null, stop: null };
+    const watch: RoomWatch = { failed: [], dimmer: null, badges: watchBadges(roomId, BADGE_BUDGET_MS, performance.now() + READY_BUDGET_MS - BADGE_BUDGET_MS), stop: null };
     const onFailure = (event: RoomContentLoadedEvent) =>
     {
         if(event?.contentType) watch.failed.push(event.contentType);
@@ -985,6 +1006,7 @@ function watchRoom(roomId: number): RoomWatch
         GetEventDispatcher().removeEventListener(RoomContentLoadedEvent.RCLE_FAILURE, onFailure);
         GetEventDispatcher().removeEventListener(RoomObjectDimmerStateUpdateEvent.DIMMER_STATE, onDimmerState);
         window.removeEventListener('unhandledrejection', onRejection);
+        watch.badges.stop();
     };
 
     return watch;
@@ -1001,6 +1023,8 @@ async function openRoom(requested: CameraJob, watch: RoomWatch): Promise<OpenedR
     engine.getLegacyWallGeometry(roomId);
     renderedRoomId = roomId;
 
+    if(requested.scene.badgeParts) shareBadgeParts(requested.scene.badgeParts);
+
     const placed = buildRoom(requested.scene);
 
     mountDisplay(requested.scene, requested.viewport);
@@ -1008,7 +1032,7 @@ async function openRoom(requested: CameraJob, watch: RoomWatch): Promise<OpenedR
 
     const users = placeUsers(requested.scene);
 
-    await waitUntilReady(roomId, users, placed.libraries, placed.floorItems.length, placed.wallItems.length, watch.failed);
+    await waitUntilReady(roomId, users, placed.libraries, placed.floorItems.length, placed.wallItems.length, watch);
 
     return { key: roomKey(requested), shellKey: shellKey(requested), users, dimmer: watch.dimmer, libraries: placed.libraries, floorCount: placed.floorItems.length, wallCount: placed.wallItems.length };
 }
@@ -1026,7 +1050,7 @@ async function replaceUnits(requested: CameraJob, kept: OpenedRoom, watch: RoomW
 
     const users = placeUsers(requested.scene);
 
-    await waitUntilReady(roomId, users, kept.libraries, kept.floorCount, kept.wallCount, watch.failed);
+    await waitUntilReady(roomId, users, kept.libraries, kept.floorCount, kept.wallCount, watch);
 
     return { ...kept, key: roomKey(requested), users };
 }
@@ -1066,16 +1090,18 @@ async function renderRoom(job: CameraJob): Promise<string>
 
         if(watch.failed.length) fail(`Missing library ${ watch.failed[0] }`);
 
-        const canvas = engine.getRoomInstanceRenderingCanvas(roomId, CANVAS_ID);
-        const restore = cullOpaqueSprites(canvas.display, requested.viewport);
+        const removeDrawings = await drawPlugins(roomId, requested.scene.plugins ?? []);
+        let restore: () => void = null;
 
         try
         {
+            restore = cullOpaqueSprites(engine.getRoomInstanceRenderingCanvas(roomId, CANVAS_ID).display, requested.viewport);
             captured = await encodeCrop(roomId, requested.viewport, requested.effects, requested.zoom, requested.level);
         }
         finally
         {
-            restore();
+            restore?.();
+            removeDrawings();
         }
 
         // Kept for the next shot of the same scene; any failure tears the room down instead.
@@ -1360,7 +1386,14 @@ async function renderAvatarHead(job: AvatarImageJob): Promise<string[]>
 {
     const avatars = GetAvatarRenderManager();
     let ready = false;
-    const listener = { resetFigure: () => { ready = true; }, dispose: () => undefined, disposed: false };
+    const listener = {
+        resetFigure: () =>
+        {
+            ready = true;
+        },
+        dispose: () => undefined,
+        disposed: false
+    };
     let image = avatars.createAvatarImage(job.figure, AvatarScaleType.LARGE, job.gender, listener);
 
     // The renderer adds default parts to incomplete figures before it requests their libraries.

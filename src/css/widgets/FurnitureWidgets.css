@@ -576,7 +576,11 @@
 }
 
 .volt-mannequin {
-    width: 300px;
+    width: min(388px, calc(100vw - 16px));
+    height: 220px;
+    min-width: 0;
+    min-height: 0;
+    resize: none !important;
 
     .mannequin-preview {
         display: flex;
