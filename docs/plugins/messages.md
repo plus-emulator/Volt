@@ -120,9 +120,36 @@ const give = async (to: number, player: string) => {
 volt.messages.send(messages.wave, { times: 2 });
 ```
 
-A text name such as `volt.messages.on('kudos.state', ...)` still works in API 1.9, with a warning in the console. It is deprecated and goes in a later version.
+A text name such as `volt.messages.on('kudos.state', ...)` still works in API 1.10, with a warning in the console. It is deprecated and goes in a later version.
 
 The client part never decides. The server part checks each message: here it checks the tier, the track and the gold pass, gives each reward only once, and takes a price only once, also when the player sends the same request twice. A purchase names the price that the player confirmed, so the server part never takes another price.
+
+## Draw in photos
+
+The camera takes photos on the server, in a page without the client. The client part does not run there, so what it draws in a room is missing in photos. Since API 1.10, a plugin can draw it in the photo too:
+
+1. The `plugin.json` of the server part names one of its requests: `"photo": "<id>.<name>"`. For each photo the emulator asks this request for the player who takes the photo, with the body `{}`. It waits 0.5 seconds. Without an answer, the photo goes on without the drawing.
+2. The client part has the file `src/photo.ts`. The build makes a file of its own from it. Its default export is a function that gets `roomId` and `data`, the answer of the request:
+
+   ```ts
+   import type { PhotoDrawing } from 'volt-plugin-sdk';
+
+   const draw: PhotoDrawing<KudosAnswer> = ({ roomId, data }) => {
+       const drawing = drawInRoom(roomId, data);
+
+       return () => drawing.destroy();
+   };
+
+   export default draw;
+   ```
+
+- The function runs when the room of the photo is ready, just before the picture. The function that it returns takes the drawing away after it.
+- An answer with a web address in one of its texts is not drawn.
+- The page has only the Renderer (`volt-plugin-sdk/renderer`) and `pixi.js`. The build stops when the photo file uses anything else of Volt or the SDK at run time. Types are fine.
+- Draw at once, without a fade: there is only one picture.
+- The camera loads the files of a plugin that is in `plugins.enabled`. A plugin that fails or takes longer than 2 seconds is left out, and the photo goes on.
+- The file may load files from the folder of the plugin only. The camera blocks every other address, and then the photo fails.
+- The camera service reads `plugins.enabled` when it starts, so the owner restarts it after a change of that list.
 
 ## Rules and limits
 

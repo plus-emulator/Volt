@@ -1,6 +1,6 @@
 # Extension points
 
-The `volt` object that `activate` gets is the stable API, version 1.9. This page shows each of its parts with a sample. All samples are from the sample plugin `docs/plugins/samples/tour`.
+The `volt` object that `activate` gets is the stable API, version 1.10. This page shows each of its parts with a sample. All samples are from the sample plugin `docs/plugins/samples/tour`.
 
 Rules for all parts:
 

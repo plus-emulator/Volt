@@ -1,6 +1,6 @@
 import type { ComponentType, CSSProperties, FC, ReactNode } from 'react';
 
-/** The stable plugin API. Version 1.9. Everything a plugin adds through it is removed when the plugin stops. */
+/** The stable plugin API. Version 1.10. Everything a plugin adds through it is removed when the plugin stops. */
 export interface VoltPluginApi {
     /** The plugin id. Every id the plugin gives starts with it and a dot, every link with it and a slash. */
     readonly id: string;
@@ -819,7 +819,17 @@ export interface PluginManifest {
      * root under the plugin CSS, so a theme that sets the same name in its `values` wins. The plugin status window lists them.
      */
     values?: Record<`--${string}`, DeclaredThemeValue>;
+    /** Since API 1.10. The built file that draws in photos. The build writes it when the plugin has `src/photo.ts`. */
+    photo?: string;
 }
+
+/**
+ * Since API 1.10. The default export of `src/photo.ts` in a two-part plugin. The camera calls it in a page of its own, when the room of the
+ * photo is ready. It draws in that room and may return a function that takes the drawing away after the photo.
+ * The page has only the Renderer and `pixi.js`: no `volt` object, no interface parts and no player.
+ * `data` is the answer of the server part to the request that `photo` in its `plugin.json` names.
+ */
+export type PhotoDrawing<TData = unknown> = (photo: { readonly roomId: number; readonly data: TData }) => void | (() => void) | Promise<void | (() => void)>;
 
 export interface DeclaredThemeValue {
     /** The standard value. It may read a contract value, such as `var(--habbo-success)`, so the plugin follows every theme. */
