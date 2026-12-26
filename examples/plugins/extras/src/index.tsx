@@ -41,7 +41,7 @@ const EVENTS: PluginEventName[] = [
 ];
 
 /**
- * Every extension point of plugin API 1.5 in one plugin. Messages need a server part, so the battle pass shows them.
+ * Every extension point of plugin API 1.9 in one plugin. Messages need a server part, so the battle pass shows them.
  * Each step writes a console line that starts with [extras].
  */
 export default definePlugin({
@@ -121,6 +121,7 @@ export default definePlugin({
         volt.menus.add({ id: 'extras.friend', menu: 'friend', label: 'extras.menu.friend', onClick: (target) => tell(target.isOnline ? 'online friend' : 'friend', target) });
         volt.menus.add({ id: 'extras.chat-name', menu: 'chat-name', label: 'extras.menu.chat', onClick: (target) => tell('chat name', target) });
         volt.menus.add({ id: 'extras.room-menu', menu: 'navigator-room', label: 'extras.menu.room', onClick: (target) => tell(`room ${target.roomId}`, target) });
+        volt.menus.add({ id: 'extras.variable', menu: 'wired-variable', label: 'extras.menu.variable', onClick: (target) => tell(`${target.holder} variable`, target) });
 
         volt.roomTools.add({ id: 'extras.tool', icon: volt.asset('img/icon.png'), label: 'extras.tool', onClick: () => {
             log('room tool');
@@ -231,6 +232,21 @@ export default definePlugin({
             id: 'extras.avatar',
             place: 'avatar',
             component: ({ target }) => (target.kind === 'pet' ? null : <div className="extras-avatar-tag">{volt.text('extras.avatar.tag', { name: target.name })}</div>)
+        });
+
+        volt.screen.add({
+            id: 'extras.chat-field',
+            place: 'chat-field',
+            component: () => {
+                const { text, focused } = volt.chat.field.use();
+
+                return focused && text.startsWith(':extras') ? <div className="extras-avatar-tag">{volt.text('extras.chat.hint')}</div> : null;
+            }
+        });
+        volt.screen.add({
+            id: 'extras.messenger',
+            place: 'messenger',
+            component: ({ friendId, text }) => (text ? <div className="extras-avatar-tag">{volt.text('extras.messenger.tag', { count: text.length, friend: friendId })}</div> : null)
         });
 
         volt.screen.add({

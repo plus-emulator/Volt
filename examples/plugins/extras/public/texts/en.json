@@ -23,7 +23,10 @@
     "extras.menu.friend": "Extras: friend",
     "extras.menu.chat": "Extras: sender",
     "extras.menu.room": "Extras: room",
+    "extras.menu.variable": "Extras",
     "extras.stand.tag": "Extras tag for %name%",
     "extras.tile": "Extras: pick a tile",
-    "extras.avatar.tag": "Extras: %name%"
+    "extras.avatar.tag": "Extras: %name%",
+    "extras.chat.hint": "Try :extras-roll 20 or :extras-alert",
+    "extras.messenger.tag": "Extras: %count% characters for friend %friend%"
 }
