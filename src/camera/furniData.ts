@@ -1,4 +1,4 @@
-import { GetAssetManager, GetEventDispatcher, GetRoomEngine, GetSessionDataManager, IMessageDataWrapper, IObjectData, IRoomObject, ObjectDataFactory, RoomObjectBadgeAssetEvent, RoomObjectCategory } from '@volt/renderer';
+import { GetAssetManager, GetAvatarRenderManager, GetEventDispatcher, GetRoomEngine, GetSessionDataManager, IMessageDataWrapper, IObjectData, IRoomObject, ObjectDataFactory, RoomObjectBadgeAssetEvent, RoomObjectCategory, RoomObjectVariable } from '@volt/renderer';
 
 /** The data of a furni as the emulator sends it to clients: `structure` is the format number, and the other fields belong to that format. */
 export interface CameraFurniData
@@ -115,5 +115,31 @@ export function watchBadges(roomId: number, budget: number, latest: number): Bad
             return true;
         },
         stop: () => GetEventDispatcher().removeEventListener(RoomObjectBadgeAssetEvent.LOAD_BADGE, onLoadBadge)
+    };
+}
+
+/** The body under the clothes of a mannequin (FurnitureMannequinVisualization). */
+const MANNEQUIN_BODY = 'hd-99999-99998';
+
+/** Whether every mannequin in the room has its clothes. After the budget, or at `latest`, the photo goes on without them. */
+export function watchMannequins(roomId: number, budget: number, latest: number): () => boolean
+{
+    const avatars = GetAvatarRenderManager();
+    let deadline: number = null;
+
+    return () =>
+    {
+        const ready = GetRoomEngine().getRoomObjects(roomId, RoomObjectCategory.FLOOR).every(object =>
+        {
+            const figure = object?.model?.getValue<string>(RoomObjectVariable.FURNITURE_MANNEQUIN_FIGURE);
+
+            return !figure || avatars.isFigureContainerReady(avatars.createFigureContainer(`${ figure }.${ MANNEQUIN_BODY }`));
+        });
+
+        if(ready) return true;
+
+        deadline ??= Math.min(performance.now() + budget, latest);
+
+        return (performance.now() >= deadline);
     };
 }

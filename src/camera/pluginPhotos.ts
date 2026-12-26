@@ -1,4 +1,3 @@
-import { GetConfiguration } from '@volt/renderer';
 import type { PhotoDrawing, PluginManifest } from '../../packages/plugin-sdk';
 import { fetchJson, folderFileUrl, isValidId, versionedUrl, withTimeLimit } from '../plugins/loading';
 import { frozenCopy, SHARED_MODULES_GLOBAL } from '../plugins/sharedGlobal';
@@ -37,13 +36,21 @@ async function loadDrawing(id: string): Promise<PhotoDrawing>
     return module.default;
 }
 
+declare global
+{
+    interface Window
+    {
+        /** Tells the camera service that the room is complete, so a failed request of a plugin does not fail the photo. */
+        cameraDrawing?: () => Promise<void>;
+    }
+}
+
 /**
- * Lets the plugins draw in the room of the photo. It gives the function that takes their drawings away again.
+ * Lets the plugins draw in the room of the photo. The scene has only the plugins that the hotel enabled. It gives the function that takes their drawings away again.
  * A plugin that fails is left out, and the photo goes on.
  */
 export async function drawPlugins(roomId: number, plugins: CameraPlugin[]): Promise<() => void>
 {
-    const enabled = GetConfiguration().getValue<unknown>('plugins.enabled', []);
     const removers: (() => void)[] = [];
     let over = false;
     const attempt = async (id: string, step: () => unknown) =>
@@ -57,8 +64,10 @@ export async function drawPlugins(roomId: number, plugins: CameraPlugin[]): Prom
             console.error(`[plugins] ${ id } could not draw in the photo: ${ error?.message ?? error }`);
         }
     };
+    if(plugins.length) await window.cameraDrawing?.();
+
     const drawings = await Promise.all(plugins
-        .filter(({ id }) => isValidId(id) && Array.isArray(enabled) && enabled.includes(id))
+        .filter(({ id }) => isValidId(id))
         .map(async ({ id, data }) => ({ id, data, draw: await attempt(id, () => withTimeLimit(loadDrawing(id), LOAD_LIMIT_MS, 'its photo file did not load in time')) as PhotoDrawing })));
 
     // The drawings start in one order and share one time limit, so slow plugins do not add up.

@@ -148,8 +148,8 @@ The camera takes photos on the server, in a page without the client. The client 
 - The page has only the Renderer (`volt-plugin-sdk/renderer`) and `pixi.js`. The build stops when the photo file uses anything else of Volt or the SDK at run time. Types are fine.
 - Draw at once, without a fade: there is only one picture.
 - The camera loads the files of a plugin that is in `plugins.enabled`. A plugin that fails or takes longer than 2 seconds is left out, and the photo goes on.
-- The file may load files from the folder of the plugin only. The camera blocks every other address, and then the photo fails.
-- The camera service reads `plugins.enabled` when it starts, so the owner restarts it after a change of that list.
+- The file may load files from the folder of the plugin only. The camera blocks every other address, so that part of the drawing is missing in the photo.
+- A change of `plugins.enabled` counts from the next photo. The camera service does not need a restart.
 
 ## Rules and limits
 
