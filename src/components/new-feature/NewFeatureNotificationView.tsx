@@ -42,7 +42,11 @@ const getImageUrl = (value: string): string =>
 export const NewFeatureNotificationView: FC<{ featureKey: string }> = ({ featureKey }) =>
 {
     const [type] = useState(() => getString(`notifications.new_feature.type.${ featureKey }`) || 'normal');
-    const isReady = useNewFeatureStore((state) => state.bars[featureKey]?.isReady ?? false);
+    const isShown = useNewFeatureStore((state) => {
+        const bar = state.bars[featureKey];
+
+        return !!bar?.isReady && (!bar.claimId || bar.isClaimChecked);
+    });
     const isCancelVisible = useNewFeatureStore((state) => state.bars[featureKey]?.isCancelVisible ?? false);
     const [isHovering, setIsHovering] = useState(false);
     const [iconSize, setIconSize] = useState<{ width: number; height: number }>(null);
@@ -50,7 +54,7 @@ export const NewFeatureNotificationView: FC<{ featureKey: string }> = ({ feature
     const borderImage = useTintedSkin(borderNine, color);
 
     // Only the promo layout (new_feature_notification_promo_xml) is drawn so far.
-    if (!isReady || type !== 'promo') return null;
+    if (!isShown || type !== 'promo') return null;
 
     const imageUrl = getImageUrl(getString(`notifications.new_feature.image.${ featureKey }`));
 

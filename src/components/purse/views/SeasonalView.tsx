@@ -126,7 +126,7 @@ export const SeasonalView: FC<SeasonalViewProps> = (props) => {
     // Without a preset there are no border/font keys to read, so the XML defaults stay.
     const badgeColor = toColor(preset ? GetConfigurationValue<string>(`seasonalcurrency.preset.${preset}.border`, '') : '', DEFAULT_BADGE_COLOR);
     const nameColor = toColor(preset ? GetConfigurationValue<string>(`seasonalcurrency.preset.${preset}.font`, '') : '', DEFAULT_NAME_COLOR);
-    const page = GetConfigurationValue<string>('seasonalcurrencyindicator.page', '');
+    const page = (currencyId && GetConfigurationValue<string>(`seasonalcurrency.${currencyId}.page`, '').trim()) || GetConfigurationValue<string>('seasonalcurrencyindicator.page', '');
     // v75 looks the name up as activitypoint.name.<type> and localizes that key; the old purse.seasonal.currency.<type> only covers a missing config.
     const name = GetActivityPointName(type) || localizeWithFallback(`purse.seasonal.currency.${type}`, '');
     const formattedAmount = LocalizeFormattedNumber(amount);

@@ -10,6 +10,7 @@ import { useWiredNative } from './WiredNativeContext';
 import { WiredNumberInput } from './WiredNumberInput';
 import { WiredSection, WiredSectionProps } from './WiredSection';
 import { WiredShellButton } from './WiredShellHeaderView';
+import { useWiredPalette, wiredPaletteAsset } from './WiredPaletteContext';
 
 const THUMB_WIDTH = 12;
 const TOUCH_THUMB_WIDTH = 28;
@@ -25,6 +26,7 @@ export interface WiredSliderProps {
 
 /** SliderPreset: arrow buttons around a 12px thumb that travels the track width minus its own width. */
 export const WiredSlider: FC<WiredSliderProps> = ({ min, max, step = 1, value, disabled = false, onChange }) => {
+    const palette = useWiredPalette();
     const isTouch = IsTouchLayout(useVoltLayout());
     const areaRef = useRef<HTMLDivElement>(null);
     const drag = useRef<{ startX: number; startValue: number } | null>(null);
@@ -123,9 +125,9 @@ export const WiredSlider: FC<WiredSliderProps> = ({ min, max, step = 1, value, d
     return (
         <div className="volt-wired__slider-row">
             <WiredShellButton className="volt-wired__icon-button" disabled={disabled} shellStyle="illumina" onClick={() => moveByStep(-1)}>
-                <img alt="" draggable={false} src={arrowLeft} />
+                <img alt="" draggable={false} src={wiredPaletteAsset(palette, 'arrow-left', arrowLeft)} />
             </WiredShellButton>
-            <div className="volt-wired__slider" style={{ '--wired-slider-bg': `url(${sliderTrack})` } as CSSProperties}>
+            <div className="volt-wired__slider" style={{ '--wired-slider-bg': `url("${wiredPaletteAsset(palette, 'slider-bg', sliderTrack)}")` } as CSSProperties}>
                 <div
                     className="volt-wired__slider-area"
                     ref={areaRef}
@@ -136,7 +138,7 @@ export const WiredSlider: FC<WiredSliderProps> = ({ min, max, step = 1, value, d
                 >
                     <div
                         className="volt-wired__slider-thumb"
-                        style={{ left: position, backgroundImage: `url(${sliderThumb})` }}
+                        style={{ left: position, backgroundImage: `url("${wiredPaletteAsset(palette, 'slider-obj', sliderThumb)}")` }}
                         onPointerCancel={onThumbUp}
                         onPointerDown={onThumbDown}
                         onPointerMove={onThumbMove}
@@ -145,7 +147,7 @@ export const WiredSlider: FC<WiredSliderProps> = ({ min, max, step = 1, value, d
                 </div>
             </div>
             <WiredShellButton className="volt-wired__icon-button" disabled={disabled} shellStyle="illumina" onClick={() => moveByStep(1)}>
-                <img alt="" draggable={false} src={arrowRight} />
+                <img alt="" draggable={false} src={wiredPaletteAsset(palette, 'arrow-right', arrowRight)} />
             </WiredShellButton>
         </div>
     );

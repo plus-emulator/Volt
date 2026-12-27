@@ -22,16 +22,20 @@ import { useWired, useWiredTools } from '../../../hooks';
 import { useThemeLookActive } from '../../../plugins/useThemeLookActive';
 import { WiredBannerCanvas } from './WiredBannerCanvas';
 import { useWiredTouchCollapse, WiredNativeContext } from './WiredNativeContext';
+import { useWiredFrameTheme } from './useWiredFrameTheme';
+import { WiredAdvancedSurface, WiredPaletteProvider, wiredTextStyle } from './WiredPaletteContext';
 import { WiredFurniSelectorSection, WiredFurniSelectorView } from './WiredFurniSelectorView';
 import { WiredSection, WiredSplitter } from './WiredSection';
 import { WiredShellButton, WiredShellHeaderView } from './WiredShellHeaderView';
-import { WIRED_ADVANCED_SURFACE_COLOR, WiredSurfaceContext, WiredText } from './WiredText';
+import { WiredText } from './WiredText';
 import { WiredVolterBorderView, WiredVolterFrameView } from './WiredVolterFrameView';
 import { finalizeWiredVariablePickers } from './WiredVariablePickerHistory';
 
 // The official frame is centred while it is still its 108px minimum height and then grows downwards.
 const WIRED_OPEN_HEIGHT = 108;
 const HEADER_SURFACE_COLOR = 0xcbcbcb;
+const HOLIDAY_KIND_COLOR = 0xffdb91;
+const HOLIDAY_NAME_COLOR = 0xc3e7fb;
 // AIR FramePreset takes the header and footer off the list height before they are laid out: only their spacing and splitter count.
 const SCROLL_CHROME_HEIGHT = 17;
 
@@ -124,6 +128,10 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
     const shellStyle = resolveWiredStyle(activeWiredStyle, furniData?.className);
     const isVolter = isWiredVolterStyle(shellStyle);
     const isNative = shellStyle === 'illumina';
+    const { theme, className: paletteClass, style: paletteStyle } = useWiredFrameTheme(shellStyle);
+    const palette = theme?.palette ?? null;
+    const kindColor = theme?.isHoliday ? HOLIDAY_KIND_COLOR : palette?.ink;
+    const nameColor = theme?.isHoliday ? HOLIDAY_NAME_COLOR : (palette?.title ?? 0x494949);
     const iconOffset = { action: 0, trigger: 16, condition: 32, selector: 48, extra: 64, variable: 80 }[wiredType];
     const [summaryKind = '', summaryName = ''] = (wiredName || '').split(':', 2);
 
@@ -307,17 +315,17 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
             {footer &&
                 (advancedAlwaysVisible ? (
                     <div className="volt-wired__native-advanced">
-                        <WiredSurfaceContext.Provider value={WIRED_ADVANCED_SURFACE_COLOR}>
+                        <WiredAdvancedSurface>
                             <div className="volt-wired__native-advanced-body">{footer}</div>
-                        </WiredSurfaceContext.Provider>
+                        </WiredAdvancedSurface>
                     </div>
                 ) : footerCollapsible ? (
                     <div className="volt-wired__native-advanced">
                         {advancedToggle}
                         {showFooter && (
-                            <WiredSurfaceContext.Provider value={WIRED_ADVANCED_SURFACE_COLOR}>
+                            <WiredAdvancedSurface>
                                 <div className="volt-wired__native-advanced-body">{footer}</div>
-                            </WiredSurfaceContext.Provider>
+                            </WiredAdvancedSurface>
                         )}
                     </div>
                 ) : (
@@ -380,13 +388,14 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
 
     return (
         <WiredNativeContext.Provider value={isNative}>
+        <WiredPaletteProvider theme={theme}>
         <VoltCardView
-            className={`volt-wired volt-wired--official ${isNative ? 'volt-wired--native-layout' : ''} ${wiredStyleClassName(shellStyle)} ${isVolter ? 'volt-wired--volter' : ''} ${isVolter && shellStyle !== 'volter' ? 'volt-wired--volter-colour' : ''} ${isTouchCollapsed ? 'volt-wired--touch-collapsed' : ''}`}
+            className={`volt-wired volt-wired--official ${isNative ? 'volt-wired--native-layout' : ''} ${wiredStyleClassName(shellStyle)} ${isVolter ? 'volt-wired--volter' : ''} ${isVolter && shellStyle !== 'volter' ? 'volt-wired--volter-colour' : ''} ${isTouchCollapsed ? 'volt-wired--touch-collapsed' : ''} ${paletteClass}`}
             theme="primary-slim"
             uniqueKey="volt-wired"
             isResizable={false}
             touchPresentation={isTouch ? (supportsFurniPicking ? 'half' : 'full') : undefined}
-            style={resolvedCardStyle}
+            style={paletteStyle ? { ...paletteStyle, ...resolvedCardStyle } : resolvedCardStyle}
             initialPosition={{ x: Math.round((window.innerWidth - cardWidth) / 2), y: Math.round((window.innerHeight - WIRED_OPEN_HEIGHT) / 2) }}
         >
             {isWiredVolterStyle(shellStyle) && <WiredVolterFrameView shellStyle={shellStyle} />}
@@ -401,7 +410,7 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
                 <div className="volt-wired__section volt-wired__summary" style={headerControls ? { gap: 5, alignItems: 'center' } : undefined}>
                     {shellStyle === 'illumina' && (
                         <div className="volt-wired__banner" aria-hidden="true">
-                            <WiredBannerCanvas />
+                            <WiredBannerCanvas hasControls={!!headerControls} />
                         </div>
                     )}
                     {isVolter && iconOffset !== undefined && (
@@ -412,8 +421,8 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
                     <div className="volt-wired__summary-copy" style={headerControls ? { flex: 1 } : undefined}>
                         {shellStyle === 'illumina' ? (
                             drawsText ? <>
-                                <NativeText transparent clipToWindow background={HEADER_SURFACE_COLOR} overrides={{ bold: true }} style={{ marginLeft: -2 }} text={summaryKind.toUpperCase()} textStyle="il_regular" />
-                                <NativeText transparent clipToWindow background={HEADER_SURFACE_COLOR} overrides={{ bold: true, size: 12, color: 0x494949 }} style={{ marginLeft: -2, marginTop: -2 }} text={summaryName.replace(/^ +/, '')} textStyle="il_regular" />
+                                <NativeText transparent clipToWindow background={palette?.bannerFill ?? HEADER_SURFACE_COLOR} overrides={{ bold: true, ...(kindColor === undefined ? null : { color: kindColor }) }} style={{ marginLeft: -2 }} text={summaryKind.toUpperCase()} textStyle={wiredTextStyle(palette, 'il_regular')} />
+                                <NativeText transparent clipToWindow background={palette?.bannerFill ?? HEADER_SURFACE_COLOR} overrides={{ bold: true, size: 12, color: nameColor }} style={{ marginLeft: -2, marginTop: -2 }} text={summaryName.replace(/^ +/, '')} textStyle={wiredTextStyle(palette, 'il_regular')} />
                             </> : <>
                                 <span className="volt-wired__summary-kind">{summaryKind.toUpperCase()}</span>
                                 <span className="volt-wired__summary-title">{summaryName.replace(/^ +/, '')}</span>
@@ -476,6 +485,7 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
                 </div>,
                 document.body
             )}
+        </WiredPaletteProvider>
         </WiredNativeContext.Provider>
     );
 };

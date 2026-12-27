@@ -1,5 +1,5 @@
 import { GetRoomEngine } from '@volt/renderer';
-import { CSSProperties, Dispatch, FC, Fragment, MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent, SetStateAction, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { CSSProperties, Dispatch, FC, Fragment, MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent, SetStateAction, useEffect, useId, useMemo, useRef, useState, PropsWithChildren } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import { useWired } from '../../../../hooks';
 import { WiredNumberInput } from '../WiredNumberInput';
@@ -29,6 +29,7 @@ import borderSAsset from '../../../../assets/images/wired/native/neighborhood/bo
 import borderSWAsset from '../../../../assets/images/wired/native/neighborhood/border-SW.png';
 import borderWAsset from '../../../../assets/images/wired/native/neighborhood/border-W.png';
 import borderNWAsset from '../../../../assets/images/wired/native/neighborhood/border-NW.png';
+import { useWiredPalette, WiredPaletteImage } from '../WiredPaletteContext';
 
 type Tile = { x: number; y: number };
 
@@ -210,7 +211,7 @@ const NeighborhoodGrid: FC<{ selectedTiles: Tile[]; root: Tile; radius: number; 
         borders.push({ x: index, y: -1, image: BORDERS[0] }, { x: index, y: dimension, image: BORDERS[4] }, { x: -1, y: index, image: BORDERS[6] }, { x: dimension, y: index, image: BORDERS[2] });
     }
     borders.push({ x: -1, y: -1, image: BORDERS[7] }, { x: dimension, y: -1, image: BORDERS[1] }, { x: dimension, y: dimension, image: BORDERS[3] }, { x: -1, y: dimension, image: BORDERS[5] });
-    return <svg className="volt-wired__neighborhood-grid" data-testid="neighborhood-grid" data-radius={radius} width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={{ display: 'block', flexShrink: 0, imageRendering: 'pixelated', background: '#ccc', cursor: 'pointer' }} onContextMenu={event => event.preventDefault()} onMouseDown={onMouseDown} onMouseMove={onMouseMove} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerEnd} onPointerCancel={onPointerEnd}>
+    return <svg className="volt-wired__neighborhood-grid" data-testid="neighborhood-grid" data-radius={radius} width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={{ display: 'block', flexShrink: 0, imageRendering: 'pixelated', background: 'var(--wired-base, #ccc)', cursor: 'pointer' }} onContextMenu={event => event.preventDefault()} onMouseDown={onMouseDown} onMouseMove={onMouseMove} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerEnd} onPointerCancel={onPointerEnd}>
         <defs>
             <filter id={`${id}-selected`} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0.4 0 0 0  0 0 0.8 0 0  0 0 0 1 0" /></filter>
             <filter id={`${id}-empty`} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0.2 0 0 0 0  0 0.2 0 0 0  0 0 0.2 0 0  0 0 0 1 0" /></filter>
@@ -224,6 +225,13 @@ const NeighborhoodGrid: FC<{ selectedTiles: Tile[]; root: Tile; radius: number; 
     </svg>;
 };
 
+/** FloorEditorPreset: the grid sits in a border_view (border style 2, habbo_skin_border_colorless) coloured with advancedBackgroundColor. */
+const NeighborhoodFrame: FC<PropsWithChildren> = ({ children }) => {
+    const skin = useTintedSkin(borderColorless, useWiredPalette()?.base ?? 0xcccccc);
+
+    return <div className="volt-wired__neighborhood-frame" style={{ display: 'flex', justifyContent: 'center', padding: 4, borderStyle: 'solid', borderWidth: 1, borderColor: 'transparent', borderImage: `${skin ?? 'none'} 6 fill / 6px` }}>{children}</div>;
+};
+
 export const WiredNeighborhoodSelectorView: FC = () => {
     const [selectedTiles, setSelectedTiles] = useState<Tile[]>([]);
     const [usersAnchor, setUsersAnchor] = useState(true);
@@ -232,8 +240,6 @@ export const WiredNeighborhoodSelectorView: FC = () => {
     const [mode, setMode] = useState<DrawMode>('add');
     const [bigMode, setBigMode] = useState(false);
     const smallAllowed = !outsideSmall(selectedTiles);
-    // FloorEditorPreset: the grid sits in a border_view (border style 2, habbo_skin_border_colorless) coloured with advancedBackgroundColor.
-    const frameSkin = useTintedSkin(borderColorless, 0xcccccc);
     const { trigger, setIntParams, setUserSources, setFurniSources } = useWired();
     const userOptions = useMemo(() => nativeSourceOptions(trigger?.inputSources?.usersAllowed[0], 'users'), [trigger]);
     const furniOptions = useMemo(() => nativeSourceOptions(trigger?.inputSources?.furniAllowed[0], 'furni'), [trigger]);
@@ -264,17 +270,17 @@ export const WiredNeighborhoodSelectorView: FC = () => {
     return <WiredSelectorBaseView advancedAlwaysVisible nativeLayout hasSpecialInput requiresFurni={!usersAnchor && sourceValue === 100 ? WiredFurniType.STUFF_SELECTION_OPTION_BY_ID : WiredFurniType.STUFF_SELECTION_OPTION_NONE} selectionPreview={<></>} widthMultiplier={bigMode ? 1.7 : 1} save={save} footerCollapsible={false}
         footer={<><WiredSection title={LocalizeText('wiredfurni.params.sources.merged.title.neighborhood')} headerOption={<WiredSourceTypeSelector types={['furni', 'user']} value={usersAnchor ? 'user' : 'furni'} onChange={type => { const users = type === 'user'; if (users !== usersAnchor) { setUsersAnchor(users); setSourceValue((users ? availableUserSources : furniOptions)[0]?.value ?? (users ? 0 : 100)); } }} />}>
             <div className="volt-wired__neighborhood-source-row" style={{ display: 'flex', alignItems: 'center', gap: 5, minHeight: 31 }}>
-                <WiredShellButton shellStyle="illumina" className="volt-wired__icon-button" aria-label="Previous source" onClick={() => cycleSource(-1)}><img src={arrowLeft} alt="" /></WiredShellButton>
+                <WiredShellButton shellStyle="illumina" className="volt-wired__icon-button" aria-label="Previous source" onClick={() => cycleSource(-1)}><WiredPaletteImage name="arrow-left" light={arrowLeft} alt="" /></WiredShellButton>
                 <span style={{ flex: 1, minWidth: 0, textAlign: 'center' }}><WiredText wrap text={options[sourceIndex] ? LocalizeText(options[sourceIndex].label) : ''} /></span>
-                <WiredShellButton shellStyle="illumina" className="volt-wired__icon-button" aria-label="Next source" onClick={() => cycleSource(1)}><img src={arrowRight} alt="" /></WiredShellButton>
+                <WiredShellButton shellStyle="illumina" className="volt-wired__icon-button" aria-label="Next source" onClick={() => cycleSource(1)}><WiredPaletteImage name="arrow-right" light={arrowRight} alt="" /></WiredShellButton>
             </div>
         </WiredSection></>}>
         <WiredSection title={LocalizeText('wiredfurni.params.neighborhood_selection')}>
             <div className="volt-wired__neighborhood-toolbar" style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
                 {tools.map(tool => <Fragment key={tool.mode}><WiredShellButton shellStyle="illumina" aria-label={tool.label} aria-pressed={mode === tool.mode} className={`volt-wired__neighborhood-tool ${mode === tool.mode ? 'is-selected' : ''}`} style={{ width: 25, height: 25, minWidth: 25, flex: '0 0 25px', padding: 0, ...(mode === tool.mode ? { '--wired-button-offset-y': '-50px' } : {}) } as CSSProperties} onClick={() => setMode(tool.mode)}><img src={tool.image} alt="" style={{ imageRendering: 'pixelated' }} /></WiredShellButton>{tool.mode === 'remove' && <span className="volt-wired__neighborhood-sep" aria-hidden style={{ width: 2, height: 25, background: 'linear-gradient(to right, #777 0 1px, #fff 1px 2px)' }} />}</Fragment>)}
-                <WiredShellButton shellStyle="illumina" aria-label={bigMode ? 'Small neighborhood' : 'Large neighborhood'} disabled={!smallAllowed} className="volt-wired__neighborhood-tool" style={{ width: 25, height: 25, minWidth: 25, flex: '0 0 25px', padding: 0, marginLeft: 'auto' }} onClick={() => { if (smallAllowed) setBigMode(value => !value); }}><img src={bigMode ? reduceAsset : enlargeAsset} alt="" /></WiredShellButton>
+                <WiredShellButton shellStyle="illumina" aria-label={bigMode ? 'Small neighborhood' : 'Large neighborhood'} disabled={!smallAllowed} className="volt-wired__neighborhood-tool" style={{ width: 25, height: 25, minWidth: 25, flex: '0 0 25px', padding: 0, marginLeft: 'auto' }} onClick={() => { if (smallAllowed) setBigMode(value => !value); }}><WiredPaletteImage name={bigMode ? 'reduce-image' : 'enlarge-image'} light={bigMode ? reduceAsset : enlargeAsset} alt="" /></WiredShellButton>
             </div>
-            <div className="volt-wired__neighborhood-frame" style={{ display: 'flex', justifyContent: 'center', padding: 4, borderStyle: 'solid', borderWidth: 1, borderColor: 'transparent', borderImage: `${frameSkin ?? 'none'} 6 fill / 6px` }}><NeighborhoodGrid selectedTiles={selectedTiles} root={root} radius={bigMode ? 10 : 5} mode={mode} onChange={setSelectedTiles} onRoot={setRoot} /></div>
+            <NeighborhoodFrame><NeighborhoodGrid selectedTiles={selectedTiles} root={root} radius={bigMode ? 10 : 5} mode={mode} onChange={setSelectedTiles} onRoot={setRoot} /></NeighborhoodFrame>
             <div className="volt-wired__neighborhood-coords" style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 5 }}>
                 <WiredText text="x:" /><WiredNumberInput ariaLabel="Root x" width={20} min={-64} max={64} value={root.x} onChange={x => setRoot(current => ({ ...current, x }))} />
                 <WiredText text="y:" /><WiredNumberInput ariaLabel="Root y" width={20} min={-64} max={64} value={root.y} onChange={y => setRoot(current => ({ ...current, y }))} />

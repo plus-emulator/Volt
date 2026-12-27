@@ -50,7 +50,7 @@ export const WiredSection: FC<PropsWithChildren<WiredSectionProps>> = ({ title =
                     <div className="volt-wired__native-section-header">
                         {title !== null &&
                             (typeof title === 'string' ? (
-                                <WiredText bold wrap={isTouch} className={titleOffset ? 'volt-wired__native-text--offset' : ''} text={title} />
+                                <WiredText bold wrap={isTouch || headerOption === null} className={titleOffset ? 'volt-wired__native-text--offset' : ''} text={title} />
                             ) : (
                                 <span className="volt-wired__text volt-wired__text--bold" style={titleOffset ? { marginTop: titleOffset } : undefined}>
                                     {title}

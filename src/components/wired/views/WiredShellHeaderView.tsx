@@ -7,6 +7,7 @@ import volterAtlas from '../../../assets/images/wired/volter_shell_atlas.png';
 import { NativeCenteredField } from '../../../common/native-text/NativeCenteredField';
 import { NativeText } from '../../../common/native-text/NativeText';
 import { usePictureText } from '../../../common/native-text/usePictureText';
+import { useWiredPalette, useWiredPaletteLook, wiredPaletteAsset, wiredTextStyle } from './WiredPaletteContext';
 import { WiredVolterMenuFrameView } from './WiredVolterFrameView';
 
 const headerOffsets = { volter: 128, volter_blue: 136, volter_green: 144, volter_yellow: 152 };
@@ -29,6 +30,8 @@ interface WiredShellHeaderViewProps {
 
 export const WiredShellHeaderView: FC<WiredShellHeaderViewProps> = ({ shellStyle, title, onClose, menuItems, showMenu = true }) => {
     const drawsText = usePictureText();
+    const palette = useWiredPalette();
+    const paletteLook = useWiredPaletteLook();
     const headerPatternId = useId();
     const [menuPosition, setMenuPosition] = useState<{ left: number; top: number } | null>(null);
     const toggleRef = useRef<HTMLButtonElement>(null);
@@ -106,7 +109,7 @@ export const WiredShellHeaderView: FC<WiredShellHeaderViewProps> = ({ shellStyle
             {shellStyle === 'illumina' && drawsText ? (
                 <div className="volt-wired__shell-caption volt-wired__shell-caption--native">
                     <NativeCenteredField>
-                        <NativeText transparent truncateWidth background={0xcbcbcb} text={title} textStyle="il_frame_title" />
+                        <NativeText transparent truncateWidth background={palette?.bannerFill ?? 0xcbcbcb} overrides={palette ? { color: palette.ink } : undefined} text={title} textStyle={wiredTextStyle(palette, 'il_frame_title')} />
                     </NativeCenteredField>
                 </div>
             ) : (
@@ -149,10 +152,10 @@ export const WiredShellHeaderView: FC<WiredShellHeaderViewProps> = ({ shellStyle
                 createPortal(
                     <div
                         ref={menuRef}
-                        className={`volt-wired__shell-menu volt-wired__shell-menu--${shellStyle}`}
+                        className={`volt-wired__shell-menu volt-wired__shell-menu--${shellStyle} ${paletteLook.className}`}
                         role="menu"
                         aria-label={localizeWithFallback('wiredfurni.params.menu', 'Menu')}
-                        style={menuPosition}
+                        style={{ ...paletteLook.style, ...menuPosition }}
                         onPointerDown={(event) => {
                             event.stopPropagation();
                             event.preventDefault();
@@ -185,7 +188,7 @@ export const WiredShellHeaderView: FC<WiredShellHeaderViewProps> = ({ shellStyle
                                         <span aria-hidden="true" className={`volt-wired__shell-menu-check ${item.checked ? 'is-checked' : ''}`} />
                                     )}
                                     {shellStyle === 'illumina' && drawsText ? (
-                                        <NativeText transparent background={0xd5d5d5} text={item.label} textStyle="il_regular" />
+                                        <NativeText transparent background={palette?.menu ?? 0xd5d5d5} overrides={palette ? { color: palette.ink } : undefined} text={item.label} textStyle={wiredTextStyle(palette, 'il_regular')} />
                                     ) : (
                                         <span>{item.label}</span>
                                     )}
@@ -230,8 +233,9 @@ const buttonRegions = {
 export const WiredShellButton: FC<ButtonHTMLAttributes<HTMLButtonElement> & { shellStyle: WiredShellStyle }> = ({ shellStyle, children, className = '', ...props }) => {
     const drawsText = usePictureText();
     const isIllumina = shellStyle === 'illumina';
+    const palette = useWiredPalette();
     const isVolter = isWiredVolterStyle(shellStyle);
-    const bitmap = isVolter ? volterAtlas : isIllumina ? plainButton : blueSkin;
+    const bitmap = isVolter ? volterAtlas : isIllumina ? wiredPaletteAsset(palette, 'button', plainButton) : blueSkin;
     const bitmapWidth = isIllumina ? 11 : 490;
     const bitmapHeight = isVolter ? 360 : isIllumina ? 150 : 300;
     const buttonTop = shellStyle === 'volter' ? 100 : 200;
@@ -270,7 +274,7 @@ export const WiredShellButton: FC<ButtonHTMLAttributes<HTMLButtonElement> & { sh
             {isIllumina && drawsText && typeof children === 'string' ? (
                 <span className="volt-wired__shell-button-label volt-wired__shell-button-label--native">
                     <NativeCenteredField>
-                        <NativeText transparent truncateWidth background={0xe5e5e5} text={children} textStyle="il_button" />
+                        <NativeText transparent truncateWidth background={palette?.body ?? 0xe5e5e5} overrides={palette ? { color: palette.ink } : undefined} text={children} textStyle={wiredTextStyle(palette, 'il_button')} />
                     </NativeCenteredField>
                 </span>
             ) : (

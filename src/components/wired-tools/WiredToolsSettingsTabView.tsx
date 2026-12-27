@@ -9,12 +9,25 @@ import {
     useVoltLayout,
     WIRED_STYLE_DEFAULT,
     WIRED_STYLE_OPTIONS,
-    wiredStyleTitle
+    wiredDefaultStyleLabel,
+    wiredStyleLabel,
+    WiredStyleName
 } from '../../api';
 import { Permission } from '../../api/permissions';
 import { HabboDropMenuView } from '../../common/dropmenu/HabboDropMenuView';
 import { useHasPermission, useNotification, useRoom, useWiredTools } from '../../hooks';
 import { WiredMenuButton, WiredMenuCheckbox, WiredMenuItem, WiredMenuPanel, WiredMenuTitle } from './WiredMenuParts';
+
+const wiredStyleText = (style: WiredStyleName) => {
+    const { key, fallback } = wiredStyleLabel(style);
+    const text = localizeWithFallback(key, fallback);
+
+    if (style !== WIRED_STYLE_DEFAULT) return text;
+
+    const current = wiredDefaultStyleLabel();
+
+    return text.replace('%name%', localizeWithFallback(current.key, current.fallback));
+};
 
 const WIRED_ACCESS_EVERYONE = 1;
 const WIRED_ACCESS_USERS_WITH_RIGHTS = 2;
@@ -253,28 +266,24 @@ export const WiredToolsSettingsTabView: FC<WiredToolsSettingsTabViewProps> = ({ 
                                     <WiredMenuCheckbox checked={accountPreferences.showSystemNotifications} label="Show all system notifications" x={0} y={0} onChange={(showSystemNotifications) => updateAccountPreferences({ showSystemNotifications })} />
                                 </div>
                             </WiredMenuPanel>
-                            {GetConfigurationValue<boolean>('wired.ui_picker_enabled', false) && (
-                                <WiredMenuPanel className="volt-wt-settings-card" x={0} y={0}>
-                                    <WiredMenuTitle x={0} y={0}>
-                                        {localizeWithFallback('wiredmenu.settings.preferences.wired_style', 'Wired style:')}
-                                    </WiredMenuTitle>
-                                    <div className="volt-wt-select-wrap">
-                                        <select
-                                            className="volt-wt-select"
-                                            value={normalizeWiredStyle(accountPreferences.wiredStyle)}
-                                            onChange={(event) => updateAccountPreferences({ wiredStyle: normalizeWiredStyle(event.target.value) })}
-                                        >
-                                            {WIRED_STYLE_OPTIONS.map((style) => (
-                                                <option key={style} value={style}>
-                                                    {style === WIRED_STYLE_DEFAULT
-                                                        ? localizeWithFallback('wiredmenu.settings.preferences.wired_style.default', 'Default (Default)', ['name'], ['Default'])
-                                                        : wiredStyleTitle(style)}
-                                                </option>
-                                            ))}
-                                        </select>
-                                    </div>
-                                </WiredMenuPanel>
-                            )}
+                            <WiredMenuPanel className="volt-wt-settings-card" x={0} y={0}>
+                                <WiredMenuTitle x={0} y={0}>
+                                    {localizeWithFallback('wiredmenu.settings.preferences.wired_style', 'Wired UI style:')}
+                                </WiredMenuTitle>
+                                <div className="volt-wt-select-wrap">
+                                    <select
+                                        className="volt-wt-select"
+                                        value={normalizeWiredStyle(accountPreferences.wiredStyle)}
+                                        onChange={(event) => updateAccountPreferences({ wiredStyle: normalizeWiredStyle(event.target.value) })}
+                                    >
+                                        {WIRED_STYLE_OPTIONS.map((style) => (
+                                            <option key={style} value={style}>
+                                                {wiredStyleText(style)}
+                                            </option>
+                                        ))}
+                                    </select>
+                                </div>
+                            </WiredMenuPanel>
                             {showSelfDonation && (
                                 <WiredMenuPanel className="volt-wt-settings-card" x={0} y={0}>
                                     <WiredMenuTitle x={0} y={0}>
@@ -353,30 +362,20 @@ export const WiredToolsSettingsTabView: FC<WiredToolsSettingsTabViewProps> = ({ 
                     <WiredMenuCheckbox checked={accountPreferences.showSystemNotifications} h={19} label="Show all system notifications" w={214} x={0} y={57} onChange={(showSystemNotifications) => updateAccountPreferences({ showSystemNotifications })} />
                 </WiredMenuItem>
             </WiredMenuPanel>
-            {GetConfigurationValue<boolean>('wired.ui_picker_enabled', false) && (
-                <WiredMenuPanel h={64} w={227} x={259} y={257}>
-                    <WiredMenuTitle h={20} w={205} x={10} y={8}>
-                        {localizeWithFallback('wiredmenu.settings.preferences.wired_style', 'Wired style:')}
-                    </WiredMenuTitle>
-                    <WiredMenuItem h={25} w={206} x={10} y={29}>
-                        <div className="volt-wired-menu__dropdown-wrap">
-<select
-                            className="volt-wired-menu__dropdown"
-                            value={normalizeWiredStyle(accountPreferences.wiredStyle)}
-                            onChange={(event) => updateAccountPreferences({ wiredStyle: normalizeWiredStyle(event.target.value) })}
-                        >
-                            {WIRED_STYLE_OPTIONS.map((style) => (
-                                <option key={style} value={style}>
-                                    {style === WIRED_STYLE_DEFAULT
-                                        ? localizeWithFallback('wiredmenu.settings.preferences.wired_style.default', 'Default (Default)', ['name'], ['Default'])
-                                        : wiredStyleTitle(style)}
-                                </option>
-                            ))}
-                        </select>
-</div>
-                    </WiredMenuItem>
-                </WiredMenuPanel>
-            )}
+            <WiredMenuPanel h={64} w={227} x={259} y={257}>
+                <WiredMenuTitle h={20} w={205} x={10} y={8}>
+                    {localizeWithFallback('wiredmenu.settings.preferences.wired_style', 'Wired UI style:')}
+                </WiredMenuTitle>
+                <HabboDropMenuView
+                    nativeCaption
+                    label={localizeWithFallback('wiredmenu.settings.preferences.wired_style', 'Wired UI style:')}
+                    options={WIRED_STYLE_OPTIONS.map((style) => ({ value: style, label: wiredStyleText(style) }))}
+                    skinStyle={3}
+                    style={{ position: 'absolute', left: 10, top: 29, width: 206, height: 25 }}
+                    value={normalizeWiredStyle(accountPreferences.wiredStyle)}
+                    onSelect={(wiredStyle) => updateAccountPreferences({ wiredStyle })}
+                />
+            </WiredMenuPanel>
             {showSelfDonation && (
                 <WiredMenuPanel h={64} w={227} x={259} y={337}>
                     <WiredMenuTitle h={20} w={205} x={10} y={8}>

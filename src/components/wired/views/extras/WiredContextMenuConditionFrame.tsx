@@ -7,6 +7,8 @@ import { normalizeWiredValueTarget, WiredActionValueOrVariableSection, WiredValu
 import { WiredDropdown } from '../WiredDropdown';
 import { WiredMiniIconButton } from '../WiredFurniPickButton';
 import { WiredNativeContext } from '../WiredNativeContext';
+import { useWiredFrameTheme } from '../useWiredFrameTheme';
+import { WiredPaletteProvider } from '../WiredPaletteContext';
 import { WiredSection } from '../WiredSection';
 import { WiredShellButton, WiredShellHeaderView } from '../WiredShellHeaderView';
 import { WiredSourceRow } from '../WiredSourcesSelector';
@@ -71,6 +73,7 @@ export const WiredContextMenuConditionFrame: FC<WiredContextMenuConditionFramePr
     const isTouch = IsTouchLayout(useVoltLayout());
     const { activeWiredStyle } = useWiredTools();
     const shellStyle = resolveWiredStyle(activeWiredStyle);
+    const { theme, className: paletteClass, style: paletteStyle } = useWiredFrameTheme(shellStyle);
     const { userVariableDefinitions = [], furniVariableDefinitions = [], roomVariableDefinitions = [] } = useWiredNativeVariables();
     const target = normalizeWiredValueTarget(condition.target);
     const entries = useMemo(() => {
@@ -99,9 +102,10 @@ export const WiredContextMenuConditionFrame: FC<WiredContextMenuConditionFramePr
 
     return (
         <WiredNativeContext.Provider value={shellStyle === 'illumina'}>
-            <VoltCardView windowName="wired-context-menu-condition" className={`volt-wired volt-wired--official ${wiredStyleClassName(shellStyle)} volt-wired-condition-frame`}
+        <WiredPaletteProvider theme={theme}>
+            <VoltCardView windowName="wired-context-menu-condition" className={`volt-wired volt-wired--official ${wiredStyleClassName(shellStyle)} ${paletteClass} volt-wired-condition-frame`}
                 theme="primary-slim" isResizable={false} touchPresentation={isTouch ? 'half' : undefined}
-                style={isTouch ? undefined : { width: 250, minWidth: 250, maxWidth: 250 }}>
+                style={isTouch ? undefined : { ...paletteStyle, width: 250, minWidth: 250, maxWidth: 250 }}>
                 <div role="dialog" aria-label={title}>
                     <WiredShellHeaderView shellStyle={shellStyle} title={title} onClose={onClose} menuItems={[]} showMenu={false} />
                     <div className="volt-wired-condition-frame__body">
@@ -132,6 +136,7 @@ export const WiredContextMenuConditionFrame: FC<WiredContextMenuConditionFramePr
                     </div>
                 </div>
             </VoltCardView>
+        </WiredPaletteProvider>
         </WiredNativeContext.Provider>
     );
 };

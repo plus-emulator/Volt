@@ -1,3 +1,4 @@
+import { GetLocalizationManager } from '@volt/renderer';
 import { CreateLinkEvent, GetOptionalConfigurationValue, OpenUrl } from '../../api';
 import { createVoltStore } from '../../state/createVoltStore';
 
@@ -14,6 +15,12 @@ export interface NewFeatureBarState {
     isCancelVisible: boolean;
     autoOpenClaimId: string | null;
     isAutoOpenPending: boolean;
+    /** Set when the link is claim_product/open/<claim id>: the bar claims this product itself and stays hidden until the server says it is unclaimed. */
+    claimId: string | null;
+    isClaimChecked: boolean;
+    /** Counts the clicks that open the claim dialog; 0 is closed. */
+    claimDialogOpens: number;
+    isClaiming: boolean;
 }
 
 interface NewFeatureState {
@@ -32,7 +39,12 @@ export const showNewFeatureBars = (featureKeys: string[]) =>
         const added = featureKeys.filter((key) => !state.shownKeys.includes(key));
         const bars = { ...state.bars };
 
-        for (const key of added) bars[key] = { isReady: !getNewFeatureString(`notifications.new_feature.expiry.${ key }`), isCancelVisible: false, autoOpenClaimId: null, isAutoOpenPending: false };
+        for (const key of added)
+        {
+            const claimId = /^claim_product\/open\/([^/]+)$/.exec(getNewFeatureString(`notifications.new_feature.internal_link.${ key }`))?.[1] ?? null;
+
+            bars[key] = { isReady: !getNewFeatureString(`notifications.new_feature.expiry.${ key }`), isCancelVisible: false, autoOpenClaimId: null, isAutoOpenPending: false, claimId, isClaimChecked: false, claimDialogOpens: 0, isClaiming: false };
+        }
 
         return { shownKeys: [...state.shownKeys, ...added], bars };
     });
@@ -46,9 +58,26 @@ export const disposeNewFeatureBar = (featureKey: string) =>
         return { shownKeys: state.shownKeys.filter((key) => key !== featureKey), bars };
     });
 
+const openClaimDialog = (featureKey: string, bar: NewFeatureBarState) =>
+{
+    const texts = [ `claim_product.${ bar.claimId }.title`, `claim_product.${ bar.claimId }.desc`, 'special_items.claim' ];
+    const canOpen = !bar.isClaiming && texts.every((key) => GetLocalizationManager().hasValue(key));
+
+    updateNewFeatureBar(featureKey, { isCancelVisible: true, claimDialogOpens: bar.claimDialogOpens + (canOpen ? 1 : 0) });
+};
+
 // :412-431
 export const openNewFeatureLink = (featureKey: string) =>
 {
+    const bar = useNewFeatureStore.getState().bars[featureKey];
+
+    if (bar?.claimId)
+    {
+        openClaimDialog(featureKey, bar);
+
+        return;
+    }
+
     updateNewFeatureBar(featureKey, { autoOpenClaimId: null, isAutoOpenPending: false, isCancelVisible: true });
 
     const internalLink = getNewFeatureString(`notifications.new_feature.internal_link.${ featureKey }`);

@@ -1,6 +1,6 @@
 import { CSSProperties, FC, KeyboardEvent, MouseEvent, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { GetRoomSession, LocalizeText } from '../../../api';
+import { GetRoomSession, LocalizeText, WiredPalette } from '../../../api';
 import { IsTouchLayout, useVoltLayout } from '../../../api/touch';
 import cancelSearchIcon from '../../../assets/images/wired/var/ar_picker_cancel_search.png';
 import allIcon from '../../../assets/images/wired/var/var_picker_all.png';
@@ -22,6 +22,7 @@ import {
 } from './WiredVariablePickerData';
 import { addWiredVariablePickerHistory, getWiredVariablePickerHistory, registerWiredVariablePickerFinalizer } from './WiredVariablePickerHistory';
 import { WiredInputBorderSkin } from './WiredInputBorderSkin';
+import { useWiredPalette, useWiredPaletteLook, wiredPaletteAsset } from './WiredPaletteContext';
 
 /*
  * Port of the AIR variable picker, build WIN63-202610131318-860371703, under
@@ -62,13 +63,13 @@ const INTERNAL_TAB_ID = 4;
 const SEARCH_TAB_ID = 5;
 
 /** TabButtonConfigs.as:76: id, asset and tooltip of the six tab buttons, in order. */
-const TAB_BUTTONS: ReadonlyArray<{ id: number; icon: string; tooltip: string }> = [
-    { id: ALL_TAB_ID, icon: allIcon, tooltip: 'wiredfurni.variable_picker.tab.all' },
-    { id: RECENT_TAB_ID, icon: recentIcon, tooltip: 'wiredfurni.variable_picker.tab.recent' },
-    { id: USER_CREATED_TAB_ID, icon: userMadeIcon, tooltip: 'wiredfurni.variable_picker.tab.user_created' },
-    { id: DYNAMIC_TAB_ID, icon: smartIcon, tooltip: 'wiredfurni.variable_picker.tab.dynamic' },
-    { id: INTERNAL_TAB_ID, icon: internalIcon, tooltip: 'wiredfurni.variable_picker.tab.internal' },
-    { id: SEARCH_TAB_ID, icon: searchIcon, tooltip: 'wiredfurni.variable_picker.tab.search' }
+const TAB_BUTTONS: ReadonlyArray<{ id: number; icon: string; asset: string; tooltip: string }> = [
+    { id: ALL_TAB_ID, icon: allIcon, asset: 'var-picker-all', tooltip: 'wiredfurni.variable_picker.tab.all' },
+    { id: RECENT_TAB_ID, icon: recentIcon, asset: 'var-picker-recent', tooltip: 'wiredfurni.variable_picker.tab.recent' },
+    { id: USER_CREATED_TAB_ID, icon: userMadeIcon, asset: 'var-picker-usermade', tooltip: 'wiredfurni.variable_picker.tab.user_created' },
+    { id: DYNAMIC_TAB_ID, icon: smartIcon, asset: 'var-picker-smart', tooltip: 'wiredfurni.variable_picker.tab.dynamic' },
+    { id: INTERNAL_TAB_ID, icon: internalIcon, asset: 'var-picker-internal', tooltip: 'wiredfurni.variable_picker.tab.internal' },
+    { id: SEARCH_TAB_ID, icon: searchIcon, asset: 'var-picker-search', tooltip: 'wiredfurni.variable_picker.tab.search' }
 ];
 
 /** TabButtonView.as:226-236, 288-306: border/shadow colours and icon blend per state. */
@@ -77,6 +78,14 @@ const TAB_COLORS = {
     hover: { border: '#efefef', shadow: '#cccccc', blend: 0.5 },
     none: { border: '#fafafa', shadow: '#dddddd', blend: 0.4 }
 };
+
+const hex = (color: number | undefined) => (color === undefined ? undefined : `#${color.toString(16).padStart(6, '0')}`);
+
+const paletteTabColors = (palette: WiredPalette): typeof TAB_COLORS => ({
+    active: { border: hex(palette.selected), shadow: hex(palette.glow), blend: 1 },
+    hover: { border: hex(palette.hover), shadow: hex(palette.shadow), blend: 1 },
+    none: { border: hex(palette.inactive), shadow: hex(palette.shadow), blend: 0.72 }
+});
 
 /** VariableNodeView.as:156-160, 218-232: hover and alternating row backgrounds. */
 const NODE_HOVER_BG = '#e0e0e0';
@@ -236,6 +245,7 @@ const TouchWiredVariableNodeList: FC<{ nodes: IWiredVariableNode[]; onSelect: (e
 
 /** VariableNodeListView + VariableNodeView: one list level; hovering a node with children opens its sub-list beside it. */
 const WiredVariableNodeList: FC<INodeListProps> = ({ nodes, width, isRoot, position, onSelect }) => {
+    const palette = useWiredPalette();
     const [hover, setHover] = useState<{ index: number; left: number; top: number } | null>(null);
     const height = listHeight(nodes.length);
     // VariableNodeListView.as:52-66, 74-77: rows are the list width less the scrollbar, and 3px less inside a sub-list.
@@ -292,7 +302,8 @@ const WiredVariableNodeList: FC<INodeListProps> = ({ nodes, width, isRoot, posit
                             style={{
                                 width: rowWidth,
                                 height: NODE_HEIGHT,
-                                background: hovered ? NODE_HOVER_BG : index % 2 === 0 ? NODE_MODE1_BG : NODE_MODE2_BG
+                                background: hovered ? hex(palette?.selected) ?? NODE_HOVER_BG : index % 2 === 0 ? hex(palette?.stripe) ?? NODE_MODE1_BG : hex(palette?.stripeAlt) ?? NODE_MODE2_BG,
+                                color: hex(hovered ? palette?.ink : palette?.rowText)
                             }}
                             onMouseEnter={(event) => hoverNode(index, event.currentTarget)}
                             onClick={(event: MouseEvent<HTMLDivElement>) => {
@@ -326,6 +337,9 @@ const WiredVariableNodeList: FC<INodeListProps> = ({ nodes, width, isRoot, posit
 };
 
 export const WiredVariablePicker: FC<WiredVariablePickerProps> = (props) => {
+    const palette = useWiredPalette();
+    const paletteLook = useWiredPaletteLook();
+    const tabColors = palette ? paletteTabColors(palette) : TAB_COLORS;
     const {
         entries = [],
         selectedToken = '',
@@ -561,7 +575,7 @@ export const WiredVariablePicker: FC<WiredVariablePickerProps> = (props) => {
             />
             {isExpanded && text.length > 0 && (
                 <button aria-label="cancel" className="volt-wired__vpicker-cancel" type="button" onClick={onCancelSearch}>
-                    <img alt="" src={cancelSearchIcon} />
+                    <img alt="" src={wiredPaletteAsset(palette, 'var-picker-cancel-search', cancelSearchIcon)} />
                 </button>
             )}
         </div>
@@ -571,7 +585,7 @@ export const WiredVariablePicker: FC<WiredVariablePickerProps> = (props) => {
         <>
             <div className="volt-wired__vpicker-tabs">
                 {TAB_BUTTONS.map((tab, index) => {
-                    const colors = tab.id === tabId ? TAB_COLORS.active : hoveredTab === tab.id ? TAB_COLORS.hover : TAB_COLORS.none;
+                    const colors = tab.id === tabId ? tabColors.active : hoveredTab === tab.id ? tabColors.hover : tabColors.none;
 
                     return (
                         <button
@@ -585,7 +599,7 @@ export const WiredVariablePicker: FC<WiredVariablePickerProps> = (props) => {
                             onMouseEnter={() => setHoveredTab(tab.id)}
                             onMouseLeave={() => setHoveredTab(null)}
                         >
-                            <img alt={LocalizeText(tab.tooltip)} src={tab.icon} style={{ opacity: colors.blend }} />
+                            <img alt={LocalizeText(tab.tooltip)} src={wiredPaletteAsset(palette, tab.asset, tab.icon)} style={{ opacity: colors.blend }} />
                         </button>
                     );
                 })}
@@ -625,7 +639,7 @@ export const WiredVariablePicker: FC<WiredVariablePickerProps> = (props) => {
                 panelRect &&
                 portalTarget &&
                 createPortal(
-                    <div className="volt-wired volt-wired__variable-picker-portal">
+                    <div className={`volt-wired volt-wired__variable-picker-portal ${paletteLook.className}`} style={paletteLook.style}>
                         <div
                             ref={panelRef}
                             className="volt-wired__vpicker-expanded"

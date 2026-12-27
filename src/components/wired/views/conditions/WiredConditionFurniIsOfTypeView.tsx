@@ -4,9 +4,9 @@ import { useWired } from '../../../../hooks';
 import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
 import { FURNI_SOURCES, sortWiredSourceOptions, WiredSourceOption } from '../WiredSourcesSelector';
 import { useWiredNative } from '../WiredNativeContext';
-import { WIRED_ADVANCED_SURFACE_COLOR, WiredSurfaceContext } from '../WiredText';
 import { WiredQuantifierSection } from '../WiredOptions';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
+import { WiredAdvancedSurface } from '../WiredPaletteContext';
 
 const SOURCE_TRIGGER = 0;
 const SOURCE_SELECTED = 100;
@@ -19,7 +19,7 @@ const MATCH_FURNI_SOURCES: WiredSourceOption[] = sortWiredSourceOptions(
 type SelectionMode = 'primary' | 'secondary';
 
 const AlwaysAdvanced: FC<PropsWithChildren> = ({ children }) => useWiredNative()
-    ? <WiredSurfaceContext.Provider value={WIRED_ADVANCED_SURFACE_COLOR}><div className="volt-wired__native-advanced-body">{children}</div></WiredSurfaceContext.Provider>
+    ? <WiredAdvancedSurface><div className="volt-wired__native-advanced-body">{children}</div></WiredAdvancedSurface>
     : <>{children}</>;
 
 

@@ -13,7 +13,6 @@ import {
     CINEMATIC_VIEWERS,
     clampInt,
     readCinematicInts,
-    WIRED_WARNING_TEXT_COLOR,
     useWiredSourceSlots,
     WiredCinematicTargetSection,
     WiredLabelledNumber
@@ -358,7 +357,7 @@ export const WiredActionCinematicFxView: FC<{}> = () => {
                     caption={l('cinematic.fx.type')}
                     options={FX_TYPES.map((id) => ({ id, label: l(`cinematic.fx.${id}`) }))}
                 />
-                {FX_NEEDS_CONTROL.includes(type) && <WiredText wrap color={WIRED_WARNING_TEXT_COLOR} text={l('cinematic.fx.camera_control_warning')} />}
+                {FX_NEEDS_CONTROL.includes(type) && <WiredText wrap tone="warning" text={l('cinematic.fx.camera_control_warning')} />}
             </WiredSection>
             <WiredSection title={l('cinematic.fx.settings')}>
                 <WiredRadioGroup

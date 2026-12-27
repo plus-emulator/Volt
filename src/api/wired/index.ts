@@ -14,6 +14,7 @@ export * from './WiredSelectionVisualizer';
 export * from './WiredSliderConverters';
 export * from './WiredSpeechVisibility';
 export * from './WiredStringDelimeter';
+export * from './WiredPalettes';
 export * from './WiredStyle';
 export * from './WiredTriggerLayoutCode';
 export * from './WiredUserVariableHolders';

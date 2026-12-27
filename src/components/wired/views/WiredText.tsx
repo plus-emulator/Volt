@@ -4,6 +4,7 @@ import { NativeText } from '../../../common/native-text/NativeText';
 import { measureSubpixelText, SubpixelText } from '../../../common/native-text/SubpixelText';
 import { useThemeLookActive } from '../../../plugins/useThemeLookActive';
 import { useWiredNative } from './WiredNativeContext';
+import { useWiredPalette, wiredTextStyle, wiredTones } from './WiredPaletteContext';
 import { WIRED_SOFT_TEXT_COLOR, WiredSurfaceContext } from './WiredSurface';
 
 export { WIRED_ADVANCED_SURFACE_COLOR, WIRED_SOFT_TEXT_COLOR, WIRED_SURFACE_COLOR, WiredSurfaceContext } from './WiredSurface';
@@ -13,6 +14,8 @@ export interface WiredTextProps {
     bold?: boolean;
     soft?: boolean;
     color?: number;
+    /** A colour with a light and a dark value. */
+    tone?: keyof ReturnType<typeof wiredTones>;
     underline?: boolean;
     /** TextParam wrap mode: lines break at the width the layout gives the text field. */
     wrap?: boolean;
@@ -22,9 +25,10 @@ export interface WiredTextProps {
 }
 
 /** The il_regular text_view / text_bold_view of wired_style_illumina, drawn by the native glyph renderer. */
-export const WiredText: FC<WiredTextProps> = ({ text, bold = false, soft = false, color, underline = false, wrap = false, beside = false, className = '' }) =>
+export const WiredText: FC<WiredTextProps> = ({ text, bold = false, soft = false, color, tone, underline = false, wrap = false, beside = false, className = '' }) =>
 {
     const isNative = useWiredNative();
+    const palette = useWiredPalette();
     const background = useContext(WiredSurfaceContext);
     const boxRef = useRef<HTMLSpanElement>(null);
     const [width, setWidth] = useState<number>(undefined);
@@ -45,14 +49,15 @@ export const WiredText: FC<WiredTextProps> = ({ text, bold = false, soft = false
     // Only the Illumina frame draws il_regular; the other styles keep their own text.
     if (!isNative) return <Text bold={bold} className={className} underline={underline} variant={soft ? 'gray' : 'black'} wrap={wrap}>{text}</Text>;
 
+    const textColor = color ?? (tone ? wiredTones(palette)[tone] : soft ? (palette?.soft ?? WIRED_SOFT_TEXT_COLOR) : palette?.ink);
     const native = (
         <NativeText
             className={wrap ? '' : `volt-wired__native-text ${className}`}
             background={background}
             maxWidth={wrap ? width : undefined}
-            overrides={{ bold, underline, ...(color !== undefined ? { color } : soft ? { color: WIRED_SOFT_TEXT_COLOR } : null) }}
+            overrides={{ bold, underline, ...(textColor === undefined ? null : { color: textColor }) }}
             text={text}
-            textStyle="il_regular"
+            textStyle={wiredTextStyle(palette, 'il_regular')}
             transparent
             truncateWidth={beside}
         />
@@ -73,9 +78,10 @@ const LINE_HEIGHT = 12.34;
 const ETCHING = 'drop-shadow(0 1px 0 rgba(255, 255, 255, 0.698))';
 
 /** A wrapped il_regular text with autoSize "center": AIR draws a centred field on sub-pixel pens, not on whole pixels. A theme gets the plain text. */
-export const WiredCenteredText: FC<{ text: string; bold?: boolean; color?: number; maxLines?: number }> = ({ text, bold = false, color = 0, maxLines = Infinity }) =>
+export const WiredCenteredText: FC<{ text: string; bold?: boolean; color?: number; maxLines?: number }> = ({ text, bold = false, color, maxLines = Infinity }) =>
 {
     const isNative = useWiredNative();
+    const palette = useWiredPalette();
     const hasThemeLook = useThemeLookActive();
     const background = useContext(WiredSurfaceContext);
     const boxRef = useRef<HTMLSpanElement>(null);
@@ -117,12 +123,12 @@ export const WiredCenteredText: FC<{ text: string; bold?: boolean; color?: numbe
     }, [hasThemeLook, isNative, maxLines, text, textStyle]);
 
     if (!isNative) return <Text bold={bold} className="text-center" wrap>{text}</Text>;
-    if (hasThemeLook) return <WiredText wrap bold={bold} color={color || undefined} text={text} />;
+    if (hasThemeLook) return <WiredText wrap bold={bold} color={color} text={text} />;
 
     return (
         <span ref={boxRef} className="volt-wired__native-text" style={{ position: 'relative', width: '100%', height: Math.floor(Math.max(1, field.lines.length) * LINE_HEIGHT + 4), marginBottom: 0 }}>
             {field.lines.map((line, index) => (
-                <SubpixelText key={index} transparent align="paragraph" background={background} color={color} style={{ position: 'absolute', left: 0, top: Math.round(FIRST_BASELINE + index * LINE_HEIGHT) - Math.round(FIRST_BASELINE), filter: ETCHING }} text={line} textStyle={textStyle} width={field.width} />
+                <SubpixelText key={index} transparent align="paragraph" background={background} color={color ?? palette?.ink ?? 0} style={{ position: 'absolute', left: 0, top: Math.round(FIRST_BASELINE + index * LINE_HEIGHT) - Math.round(FIRST_BASELINE), filter: palette?.dark ? undefined : ETCHING }} text={line} textStyle={textStyle} width={field.width} />
             ))}
         </span>
     );

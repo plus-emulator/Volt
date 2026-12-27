@@ -8,6 +8,8 @@ import { WiredCheckboxOption } from '../WiredOptions';
 import { WiredNumberInput } from '../WiredNumberInput';
 import { WiredText } from '../WiredText';
 import { WiredNativeContext } from '../WiredNativeContext';
+import { useWiredFrameTheme } from '../useWiredFrameTheme';
+import { WiredPaletteProvider } from '../WiredPaletteContext';
 import { WiredShellButton, WiredShellHeaderView } from '../WiredShellHeaderView';
 
 interface Props {
@@ -27,18 +29,20 @@ export const WiredVariableFxAudienceView: FC<Props> = ({ entries, initialToken, 
     const [value, setValue] = useState(initialValue);
     const { activeWiredStyle } = useWiredTools();
     const shellStyle = resolveWiredStyle(activeWiredStyle);
+    const { theme, className: paletteClass, style: paletteStyle } = useWiredFrameTheme(shellStyle);
     const selected = flattenWiredVariablePickerEntries(entries).find(entry => entry.token === token && entry.selectable);
     const hasValue = !!selected?.hasValue;
     const title = localizeWithFallback('wiredfurni.params.variablefx.audience_popup.title', 'Variable audience');
 
     return (
         <WiredNativeContext.Provider value={shellStyle === 'illumina'}>
+        <WiredPaletteProvider theme={theme}>
             <VoltCardView windowName="wired-variable-fx-audience"
-                className={`volt-wired volt-wired--official ${wiredStyleClassName(shellStyle)} volt-wired-fx-audience`}
+                className={`volt-wired volt-wired--official ${wiredStyleClassName(shellStyle)} ${paletteClass} volt-wired-fx-audience`}
                 theme="primary-slim"
                 isResizable={false}
                 touchPresentation={isTouch ? 'half' : undefined}
-                style={isTouch ? undefined : { width: 300, minWidth: 300, maxWidth: 300 }}
+                style={isTouch ? undefined : { ...paletteStyle, width: 300, minWidth: 300, maxWidth: 300 }}
             >
                 <div role="dialog" aria-label={title}>
                     <WiredShellHeaderView shellStyle={shellStyle} title={title} onClose={onClose} menuItems={[]} showMenu={false} />
@@ -56,6 +60,7 @@ export const WiredVariableFxAudienceView: FC<Props> = ({ entries, initialToken, 
                     </div>
                 </div>
             </VoltCardView>
+        </WiredPaletteProvider>
         </WiredNativeContext.Provider>
     );
 };

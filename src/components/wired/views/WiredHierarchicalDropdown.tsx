@@ -4,6 +4,7 @@ import { IsTouchLayout, useVoltLayout } from '../../../api/touch';
 import { NativeText } from '../../../common/native-text/NativeText';
 import { WiredInputBorderSkin } from './WiredInputBorderSkin';
 import { useWiredNative } from './WiredNativeContext';
+import { useWiredPalette, useWiredPaletteLook, wiredTextStyle } from './WiredPaletteContext';
 
 export interface WiredHierarchicalOption {
     label: string;
@@ -59,6 +60,11 @@ const hex = (color: number) => `#${color.toString(16).padStart(6, '0')}`;
 /** AIR HierarchicalDropdown: the selected path as the caption, one column per open branch, a branch opens on hover. */
 export const WiredHierarchicalDropdown: FC<WiredHierarchicalDropdownProps> = ({ options, value, caption, disabled = false, onChange }) =>
 {
+    const palette = useWiredPalette();
+    const paletteLook = useWiredPaletteLook();
+    const textStyle = wiredTextStyle(palette, 'il_regular');
+    const labelColor = palette ? { color: palette.ink } : undefined;
+    const rowText = palette ? { color: palette.ink, etchingColor: undefined, etchingPosition: undefined } as const : undefined;
     const isNative = useWiredNative();
     const isTouch = IsTouchLayout(useVoltLayout());
     const fieldRef = useRef<HTMLButtonElement>(null);
@@ -273,10 +279,10 @@ export const WiredHierarchicalDropdown: FC<WiredHierarchicalDropdownProps> = ({ 
         <>
             <button ref={fieldRef} type="button" className="volt-wired-hdropdown" aria-label={caption} aria-expanded={isOpen} disabled={disabled}
                 onClick={() => (isOpen ? close() : open())}>
-                <span className="volt-wired-hdropdown__label"><NativeText text={label} textStyle="il_regular" background={0xffffff} /></span>
+                <span className="volt-wired-hdropdown__label"><NativeText text={label} textStyle={textStyle} overrides={labelColor} background={palette?.field ?? 0xffffff} /></span>
             </button>
             {isOpen && createPortal(
-                <div ref={popupRef} className="volt-wired-hdropdown__popup">
+                <div ref={popupRef} className={`volt-wired-hdropdown__popup ${paletteLook.className}`} style={paletteLook.style}>
                     {columns.map((column, depth) => (
                         <div key={depth} className="volt-wired-hdropdown__column" role="listbox" aria-label={caption}
                             style={{ left: column.left, top: column.top, width: column.width, height: column.height }}>
@@ -285,16 +291,16 @@ export const WiredHierarchicalDropdown: FC<WiredHierarchicalDropdownProps> = ({ 
                                 {column.options.map((option, index) =>
                                 {
                                     const disabledRow = !isBranch(option) && option.value === null;
-                                    const color = hovered[depth] === index ? ROW_HOVERED
-                                        : selectedValue !== null && option.value === selectedValue ? ROW_SELECTED
-                                            : index % 2 === 0 ? ROW_EVEN : ROW_ODD;
+                                    const color = hovered[depth] === index ? palette?.hover ?? ROW_HOVERED
+                                        : selectedValue !== null && option.value === selectedValue ? palette?.selected ?? ROW_SELECTED
+                                            : index % 2 === 0 ? palette?.stripe ?? ROW_EVEN : palette?.stripeAlt ?? ROW_ODD;
 
                                     return (
                                         <div key={index} role="option" aria-selected={selectedValue !== null && option.value === selectedValue}
                                             className={'volt-wired-hdropdown__row' + (disabledRow ? ' is-disabled' : '') + (hovered[depth] === index ? ' is-hovered' : '')} style={{ background: hex(color) }}
                                             onPointerEnter={(event) => hover(depth, index, event.currentTarget)}
                                             onClick={(event) => choose(depth, index, event.currentTarget)}>
-                                            <span className="volt-wired-hdropdown__node-label"><NativeText text={option.label} textStyle="il_regular" background={color} /></span>
+                                            <span className="volt-wired-hdropdown__node-label"><NativeText text={option.label} textStyle={textStyle} overrides={rowText} background={color} /></span>
                                             {isBranch(option) && <span className="volt-wired-hdropdown__branch-arrow" aria-hidden="true" />}
                                         </div>
                                     );
