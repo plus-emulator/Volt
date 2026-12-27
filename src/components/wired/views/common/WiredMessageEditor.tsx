@@ -10,6 +10,7 @@ import { WiredShellHeaderView } from '../WiredShellHeaderView';
 import { WiredText } from '../WiredText';
 import { useThemeLookActive } from '../../../../plugins/useThemeLookActive';
 import { WiredMessagePreview } from './WiredMessagePreview';
+import { useWiredPalette, useWiredPaletteLook, wiredPaletteAsset } from '../WiredPaletteContext';
 import { WiredMessageToolbarButton } from './WiredMessageToolbarButton';
 import popoutIcon from '../../../../assets/images/wired/native/message_editor_popout.png';
 
@@ -68,6 +69,9 @@ interface WiredMessageEditorProps {
 export const WiredMessageEditor: FC<WiredMessageEditorProps> = ({ value, onChange, placeholderNames = [], rows = 4, previewStyle = 34, previewUsername = '', previewType = 0, previewWidth = 0, maxLength = WIRED_MESSAGE_EDITOR_MAX_LENGTH, maxLines = WIRED_MESSAGE_EDITOR_MAX_LINES, height, disabled = false, showCompactCounter = true }) => {
     const isTouch = IsTouchLayout(useVoltLayout());
     const native = useWiredNative();
+    const palette = useWiredPalette();
+    const paletteLook = useWiredPaletteLook();
+    const popout = wiredPaletteAsset(palette, 'message-editor-popout', popoutIcon);
     const framesPopout = !useThemeLookActive() && native;
     const [open, setOpen] = useState(false);
     const [paletteOpen, setPaletteOpen] = useState(false);
@@ -130,11 +134,11 @@ export const WiredMessageEditor: FC<WiredMessageEditorProps> = ({ value, onChang
         ? createPortal(
               <WiredNativeContext.Provider value={true}>
               <VoltCardView windowName="wired-message-editor"
-                  className="volt-wired volt-wired--official volt-wired--style-illumina volt-wired-message-editor"
+                  className={`volt-wired volt-wired--official volt-wired--style-illumina volt-wired-message-editor ${paletteLook.className}`}
                   theme="primary-slim"
                   isResizable={false}
                   touchPresentation={isTouch ? 'full' : undefined}
-                  style={isTouch ? undefined : { width: POPUP_WIDTH, minWidth: POPUP_WIDTH, maxWidth: POPUP_WIDTH }}
+                  style={isTouch ? undefined : { ...paletteLook.style, width: POPUP_WIDTH, minWidth: POPUP_WIDTH, maxWidth: POPUP_WIDTH }}
               >
                   <div role="dialog" className="volt-wired-message-editor__dialog" aria-label={localizeWithFallback('wiredfurni.params.message_editor.title', 'Message editor')}>
                   <WiredShellHeaderView shellStyle="illumina" title={localizeWithFallback('wiredfurni.params.message_editor.title', 'Message editor')} onClose={() => setOpen(false)} menuItems={[]} showMenu={false} />
@@ -171,7 +175,7 @@ export const WiredMessageEditor: FC<WiredMessageEditorProps> = ({ value, onChang
                           </div>
                       )}
                       {placeholderOpen && placeholderNames.length > 0 && (
-                          <div className="absolute right-0 top-full z-10 flex max-h-40 w-[180px] flex-col overflow-y-auto rounded border border-black bg-white">
+                          <div className="absolute right-0 top-full z-10 flex max-h-40 w-[180px] flex-col overflow-y-auto rounded border border-black bg-white volt-wired-message-editor__placeholders">
                               {placeholderNames.map((name) => (
                                   <button
                                       key={name}
@@ -220,7 +224,7 @@ export const WiredMessageEditor: FC<WiredMessageEditorProps> = ({ value, onChang
                 {framesPopout ? (
                     <div className="pb-px">
                         <WiredMiniIconButton
-                            icon={popoutIcon}
+                            icon={popout}
                             size={25}
                             iconRect={[5, 5, 15, 15]}
                             disabled={disabled}
@@ -237,7 +241,7 @@ export const WiredMessageEditor: FC<WiredMessageEditorProps> = ({ value, onChang
                         title={localizeWithFallback('wiredfurni.params.message_editor.open.tooltip', 'Open the message editor')}
                         onClick={() => setOpen((current) => !current)}
                     >
-                        <img src={popoutIcon} width={15} height={15} alt="" draggable={false} />
+                        <img src={popout} width={15} height={15} alt="" draggable={false} />
                     </button>
                 )}
             </div>

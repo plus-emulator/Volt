@@ -26,6 +26,7 @@ import illuminaMoveDiag from '../../../assets/images/wired/native/move_diag.png'
 import illuminaMoveRnd from '../../../assets/images/wired/native/move_rnd.png';
 import illuminaMoveVrt from '../../../assets/images/wired/native/move_vrt.png';
 import { useWiredNative } from './WiredNativeContext';
+import { useWiredPalette, wiredPaletteAsset } from './WiredPaletteContext';
 
 /** AIR radio groups list move_0..move_7 in four columns: ↗ → ↘ ↓ / ↙ ← ↖ ↑. */
 export const WIRED_DIRECTION_GRID = [
@@ -84,12 +85,14 @@ interface WiredDirectionIconProps {
 export const WiredDirectionIcon: FC<WiredDirectionIconProps> = (props) => {
     const { direction = 0, selected = false, debugValue = null, showImage = true, icon = direction } = props;
     const native = useWiredNative();
-    const src = (native ? ILLUMINA_MOVE_ICONS : VOLTER_MOVE_ICONS)[icon];
+    const palette = useWiredPalette();
+    const paletteName = typeof icon === 'string' && icon.startsWith('rotate') ? icon.replace('_', '-') : `move-${icon}`;
+    const src = native ? wiredPaletteAsset(palette, paletteName, ILLUMINA_MOVE_ICONS[icon]) : VOLTER_MOVE_ICONS[icon];
 
     return (
         <span className="inline-flex flex-col items-center justify-center leading-none">
             {showImage && <img alt="" className={`h-auto w-auto object-contain ${native || selected ? 'brightness-100' : 'opacity-90'}`} draggable={false} src={src} />}
-            {debugValue !== null && debugValue !== undefined && <span className={`${showImage ? 'mt-[1px]' : ''} text-[9px] text-black`}>{debugValue}</span>}
+            {debugValue !== null && debugValue !== undefined && <span className={`${showImage ? 'mt-[1px]' : ''} text-[9px] text-black volt-wired__direction-value`}>{debugValue}</span>}
         </span>
     );
 };

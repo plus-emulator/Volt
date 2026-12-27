@@ -1,14 +1,44 @@
+import { WIRED_PALETTES, WiredPalette, WiredPaletteName } from './WiredPalettes';
 
-/** The native picker stores Default as an empty preference. */
+/** Default is stored as an empty preference. */
 export const WIRED_STYLE_DEFAULT = '';
-export const WIRED_STYLE_OPTIONS = [WIRED_STYLE_DEFAULT, 'volter', 'volter_blue', 'volter_green', 'volter_yellow', 'illumina', 'ubuntu'] as const;
+export const WIRED_STYLE_OPTIONS = [
+    WIRED_STYLE_DEFAULT,
+    'illumina',
+    'dark illumina',
+    'midnight illumina',
+    'twilight illumina',
+    'forest illumina',
+    'rose illumina',
+    'frost illumina',
+    'crimson illumina'
+] as const;
 
 export type WiredStyleName = (typeof WIRED_STYLE_OPTIONS)[number];
-export type WiredShellStyle = Exclude<WiredStyleName, ''>;
+export type WiredShellStyle = 'volter' | 'volter_blue' | 'volter_green' | 'volter_yellow' | 'illumina' | 'ubuntu';
 export type WiredVolterStyle = Extract<WiredShellStyle, `volter${string}`>;
+
+export interface WiredTheme {
+    palette: WiredPalette;
+    /** Midnight with the animated holiday header. */
+    isHoliday: boolean;
+}
 
 export const normalizeWiredStyle = (value: unknown): WiredStyleName =>
     typeof value === 'string' && (WIRED_STYLE_OPTIONS as readonly string[]).includes(value) ? (value as WiredStyleName) : WIRED_STYLE_DEFAULT;
+
+/** From 1 December to 6 January in UTC the default theme has the holiday header. */
+export const isWiredHolidaySeason = (date: Date = new Date()): boolean => date.getUTCMonth() === 11 || (date.getUTCMonth() === 0 && date.getUTCDate() <= 6);
+
+/** The theme of a stored style; null is the light look. */
+export const resolveWiredTheme = (value: unknown, date: Date = new Date()): WiredTheme | null => {
+    const style = normalizeWiredStyle(value);
+
+    if (style === WIRED_STYLE_DEFAULT) return { palette: WIRED_PALETTES.midnight, isHoliday: isWiredHolidaySeason(date) };
+    if (style === 'illumina') return null;
+
+    return { palette: WIRED_PALETTES[style.replace(' illumina', '') as WiredPaletteName], isHoliday: false };
+};
 
 /** v75 bRe selects prototype factories before the active ordinary factory. */
 export const resolveWiredStyle = (activeStyle: WiredShellStyle, furniClassName: string = ''): WiredShellStyle => {
@@ -55,10 +85,16 @@ export const wiredWidthMultiplier = (wiredType: string, code: number): number =>
     return 1;
 };
 
-/** "volter_blue" shown the way the official picker shows it: "Volter Blue". */
-export const wiredStyleTitle = (value: string): string =>
-    value
-        .split('_')
-        .filter(Boolean)
-        .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-        .join(' ');
+/** The key and the English text of a style in the picker. */
+export const wiredStyleLabel = (style: WiredStyleName): { key: string; fallback: string } => {
+    const name = style === WIRED_STYLE_DEFAULT ? 'default' : style === 'illumina' ? 'light' : style.replace(' illumina', '');
+
+    return {
+        key: `wiredmenu.settings.preferences.wired_style.${name}`,
+        fallback: name === 'default' ? 'Default (%name%)' : name.charAt(0).toUpperCase() + name.slice(1)
+    };
+};
+
+/** The key and the English text of the theme that Default uses now. */
+export const wiredDefaultStyleLabel = (date: Date = new Date()): { key: string; fallback: string } =>
+    isWiredHolidaySeason(date) ? { key: 'wiredmenu.settings.preferences.wired_style.holidays', fallback: 'Holidays' } : wiredStyleLabel('midnight illumina');

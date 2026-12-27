@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { IsTouchLayout, useVoltLayout } from '../../../api/touch';
 import { HabboDropMenuView } from '../../../common/dropmenu/HabboDropMenuView';
 import { useWiredNative } from './WiredNativeContext';
+import { useWiredMenuLook } from './WiredPaletteContext';
 
 export interface WiredDropdownOption {
     id: number;
@@ -143,6 +144,7 @@ export const WiredDropdown: FC<WiredDropdownProps> = (props) =>
 {
     const { options, value, caption = '', advancedCaption, disabled = false, onChange } = props;
     const isNative = useWiredNative();
+    const menuLook = useWiredMenuLook();
     const isTouch = IsTouchLayout(useVoltLayout());
     const selected = options.find((option) => option.id === value) ?? null;
 
@@ -157,7 +159,7 @@ export const WiredDropdown: FC<WiredDropdownProps> = (props) =>
         );
 
     return (
-        <HabboDropMenuView label={caption} caption={caption} skinStyle={100} disabled={disabled}
+        <HabboDropMenuView label={caption} caption={caption} skinStyle={100} illuminaLook={menuLook} disabled={disabled}
             options={options.map(option => ({ value: option.id, label: option.label, advanced: option.advanced }))}
             advancedCaption={advancedCaption} value={selected ? value : null} onSelect={onChange} />
     );

@@ -10,6 +10,7 @@ import middleXml from '../../../assets/images/wired/native/source-selector/middl
 import rightXml from '../../../assets/images/wired/native/source-selector/right.xml?raw';
 import { parseNativeSkin } from '../../mod-tools/native/NativeSkin';
 import { NativeSkinView } from '../../mod-tools/native/NativeSkinView';
+import { useWiredPalette, wiredPaletteAsset } from './WiredPaletteContext';
 
 export type WiredSourceType = 'furni' | 'user' | 'global' | 'context';
 
@@ -23,18 +24,21 @@ const TYPES = {
 };
 const SKINS = { left: parseNativeSkin(leftXml), middle: parseNativeSkin(middleXml), right: parseNativeSkin(rightXml) };
 
-export const wiredSourceTypeColor = (type: WiredSourceType, selected: boolean, hovered: boolean) => selected ? TYPES[type].selected : hovered ? TYPES[type].hover : 0xffffff;
+/** Dark palettes lighten the active type by 1.62. */
+const DARK_SELECTED: Record<WiredSourceType, number> = { furni: 0xedd163, user: 0x52d055, global: 0x3bcad7, context: 0xe59f67 };
+
+export const wiredSourceTypeColor = (type: WiredSourceType, selected: boolean, hovered: boolean, dark = false) => selected ? (dark ? DARK_SELECTED[type] : TYPES[type].selected) : hovered ? TYPES[type].hover : 0xffffff;
 
 /** NewSourceTypePicker gives the divider to an active neighbour before a hovered neighbour. */
-export const wiredSourceSplitterColor = (left: WiredSourceType, right: WiredSourceType, value: WiredSourceType, hovered: WiredSourceType | null) => {
+export const wiredSourceSplitterColor = (left: WiredSourceType, right: WiredSourceType, value: WiredSourceType, hovered: WiredSourceType | null, dark = false, base = 0x919191) => {
     const leftActive = left === value;
     const rightActive = right === value;
     const color = leftActive || (!rightActive && left === hovered)
-        ? wiredSourceTypeColor(left, leftActive, left === hovered)
-        : rightActive || right === hovered ? wiredSourceTypeColor(right, rightActive, right === hovered) : 0xffffff;
-    return ((Math.trunc(((color >> 16) & 255) * 145 / 255) << 16)
-        | (Math.trunc(((color >> 8) & 255) * 145 / 255) << 8)
-        | Math.trunc((color & 255) * 145 / 255));
+        ? wiredSourceTypeColor(left, leftActive, left === hovered, dark)
+        : rightActive || right === hovered ? wiredSourceTypeColor(right, rightActive, right === hovered, dark) : 0xffffff;
+    const channel = (shift: number) => Math.trunc((((color >> shift) & 255) * ((base >> shift) & 255)) / 255) << shift;
+
+    return channel(16) | channel(8) | channel(0);
 };
 const hex = (color: number) => `#${color.toString(16).padStart(6, '0')}`;
 
@@ -51,6 +55,7 @@ interface WiredSourceTypeSelectorProps {
 
 /** sourcetype_selector_view: 17px ends around a 7px icon, 14px middle buttons around an 8px icon, 1px dividers, 19px high. A button grows with its icon. */
 export const WiredSourceTypeSelector = ({ types, value, onChange, disabled = false, disabledTypes = [], labels = {} }: WiredSourceTypeSelectorProps) => {
+    const palette = useWiredPalette();
     const [hovered, setHovered] = useState<WiredSourceType | null>(null);
     const activeHover = disabled ? null : hovered;
 
@@ -64,7 +69,7 @@ export const WiredSourceTypeSelector = ({ types, value, onChange, disabled = fal
                 const descriptor = TYPES[type];
                 const width = descriptor.width + (side === 'middle' ? 6 : 10);
                 const label = labels[type] ?? localizeWithFallback(`wiredfurni.params.sourcetype.${descriptor.key}`, descriptor.label);
-                const color = wiredSourceTypeColor(type, selected, hovering);
+                const color = wiredSourceTypeColor(type, selected, hovering, palette?.dark);
                 return (
                     <Fragment key={type}>
                         <button
@@ -79,10 +84,10 @@ export const WiredSourceTypeSelector = ({ types, value, onChange, disabled = fal
                             onClick={() => onChange(type)}
                             style={{ position: 'relative', display: 'block', width, minWidth: width, height: 19, minHeight: 19, border: 0, borderRadius: 0, margin: 0, padding: 0, background: 'transparent', flexShrink: 0 }}
                         >
-                            <NativeSkinView skin={SKINS[side]} layout={`illumina_light_button_multi_${side}`} state={typeDisabled ? 'disabled' : selected ? 'pressed' : hovering ? 'hovering' : 'default'} atlas={atlas} width={width} height={19} color={color} style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }} />
-                            <img src={descriptor.icon} alt="" draggable={false} style={{ position: 'absolute', left: side === 'left' ? 6 : side === 'right' ? 4 : 3, top: Math.trunc(10 - (descriptor.height + 1) / 2) + (selected ? 1 : 0), maxWidth: 'none', imageRendering: 'pixelated', filter: selected ? 'brightness(0.795)' : undefined, pointerEvents: 'none' }} />
+                            <NativeSkinView skin={SKINS[side]} layout={`illumina_light_button_multi_${side}`} state={typeDisabled ? 'disabled' : selected ? 'pressed' : hovering ? 'hovering' : 'default'} atlas={wiredPaletteAsset(palette, 'button-multi', atlas)} width={width} height={19} color={color} style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }} />
+                            <img src={wiredPaletteAsset(palette, `icon-source-${descriptor.key}`, descriptor.icon)} alt="" draggable={false} style={{ position: 'absolute', left: side === 'left' ? 6 : side === 'right' ? 4 : 3, top: Math.trunc(10 - (descriptor.height + 1) / 2) + (selected ? 1 : 0), maxWidth: 'none', imageRendering: 'pixelated', filter: selected ? 'brightness(0.795)' : undefined, pointerEvents: 'none' }} />
                         </button>
-                        {index < types.length - 1 && <span className="volt-wired__source-type-sep" aria-hidden="true" style={{ display: 'block', width: 1, height: 19, flexShrink: 0, background: `linear-gradient(to bottom, ${hex(wiredSourceSplitterColor(type, types[index + 1], value, activeHover))} 0 18px, #f2f2f2 18px 19px)` }} />}
+                        {index < types.length - 1 && <span className="volt-wired__source-type-sep" aria-hidden="true" style={{ display: 'block', width: 1, height: 19, flexShrink: 0, background: `linear-gradient(to bottom, ${hex(wiredSourceSplitterColor(type, types[index + 1], value, activeHover, palette?.dark, palette?.split))} 0 18px, ${hex(palette?.menuEdge ?? 0xf2f2f2)} 18px 19px)` }} />}
                     </Fragment>
                 );
             })}

@@ -6,6 +6,8 @@ import { VoltCardView } from '../../../../../common';
 import { useWiredTools } from '../../../../../hooks';
 import { useThemeLookActive } from '../../../../../plugins/useThemeLookActive';
 import { WiredNativeContext } from '../../WiredNativeContext';
+import { useWiredFrameTheme } from '../../useWiredFrameTheme';
+import { WiredPaletteProvider } from '../../WiredPaletteContext';
 import { WiredShellButton, WiredShellHeaderView } from '../../WiredShellHeaderView';
 import { WIRED_SOFT_TEXT_COLOR } from '../../WiredSurface';
 import { WiredCenteredText } from '../../WiredText';
@@ -63,17 +65,19 @@ export const WiredTraxPackPickerView: FC<{ onPick: (packId: number) => void; onC
     const hasThemeLook = useThemeLookActive();
     const { activeWiredStyle } = useWiredTools();
     const shellStyle = resolveWiredStyle(activeWiredStyle);
+    const { theme, className: paletteClass, style: paletteStyle } = useWiredFrameTheme(shellStyle);
     const title = LocalizeText('wiredfurni.params.trax_sound.picker_title');
 
     return (
         <WiredNativeContext.Provider value={shellStyle === 'illumina'}>
+        <WiredPaletteProvider theme={theme}>
             <VoltCardView
                 windowName="wired-trax-pack-picker"
-                className={`volt-wired volt-wired--official ${wiredStyleClassName(shellStyle)}`}
+                className={`volt-wired volt-wired--official ${wiredStyleClassName(shellStyle)} ${paletteClass}`}
                 theme="primary-slim"
                 isResizable={false}
                 touchPresentation={isTouch ? 'half' : undefined}
-                style={isTouch ? undefined : { width: 360, minWidth: 360, maxWidth: 360 }}
+                style={isTouch ? undefined : { ...paletteStyle, width: 360, minWidth: 360, maxWidth: 360 }}
             >
                 <div role="dialog" aria-label={title}>
                     <WiredShellHeaderView shellStyle={shellStyle} title={title} onClose={onClose} menuItems={[]} showMenu={false} />
@@ -97,7 +101,7 @@ export const WiredTraxPackPickerView: FC<{ onPick: (packId: number) => void; onC
                                                 {hasThemeLook ? (
                                                     <span className="volt-wired__trax-name">{name}</span>
                                                 ) : (
-                                                    <WiredCenteredText bold color={WIRED_SOFT_TEXT_COLOR} maxLines={2} text={name} />
+                                                    <WiredCenteredText bold color={theme?.palette.soft ?? WIRED_SOFT_TEXT_COLOR} maxLines={2} text={name} />
                                                 )}
                                             </span>
                                         </WiredShellButton>
@@ -108,6 +112,7 @@ export const WiredTraxPackPickerView: FC<{ onPick: (packId: number) => void; onC
                     </div>
                 </div>
             </VoltCardView>
+        </WiredPaletteProvider>
         </WiredNativeContext.Provider>
     );
 };

@@ -130,7 +130,7 @@ export const WiredActionGiveRewardView: FC<{}> = (props) => {
                     <WiredCheckboxOption last wrap={false} checked={limitEnabled} label={LocalizeText('wiredfurni.params.prizelimit', ['amount'], [''])} onChange={setLimitEnabled} />
                     <WiredNumberInput ariaLabel="Reward limit" width={60} min={1} max={MAX_LIMIT} value={rewardsLimit} disabled={!limitEnabled} onChange={setRewardsLimit} />
                 </div>
-                {!limitEnabled && <WiredText wrap color={0xcc0000} text="Reward limit not set. Make sure rewards are badges or non-tradeable items." />}
+                {!limitEnabled && <WiredText wrap tone="limit" text="Reward limit not set. Make sure rewards are badges or non-tradeable items." />}
             </WiredSection>
             <WiredSection title="How often can a user be rewarded">
                 <WiredRadioGroup name="reward-interval" columns={2} value={rewardTime} onChange={setRewardTime}

@@ -4,6 +4,7 @@ import { useWired } from '../../../../hooks';
 import { WiredSlider } from '../WiredSlider';
 import { WiredRadioGroup } from '../WiredOptions';
 import { WiredSection } from '../WiredSection';
+import { WiredPaletteImage } from '../WiredPaletteContext';
 import { WiredText } from '../WiredText';
 import move0 from '../../../../assets/images/wired/native/move_0.png';
 import move2 from '../../../../assets/images/wired/native/move_2.png';
@@ -16,12 +17,12 @@ const MAX_DISTANCE = 20;
 
 // AIR class_4082: positive axis first (move_2 / move_4), then negative (move_6 / move_0).
 const HORIZONTAL_OPTIONS = [
-    { id: 1, label: <img src={move2} alt="+X" /> },
-    { id: 0, label: <img src={move6} alt="−X" /> }
+    { id: 1, label: <WiredPaletteImage name="move-2" light={move2} alt="+X" /> },
+    { id: 0, label: <WiredPaletteImage name="move-6" light={move6} alt="−X" /> }
 ];
 const VERTICAL_OPTIONS = [
-    { id: 1, label: <img src={move4} alt="+Y" /> },
-    { id: 0, label: <img src={move0} alt="−Y" /> }
+    { id: 1, label: <WiredPaletteImage name="move-4" light={move4} alt="+Y" /> },
+    { id: 0, label: <WiredPaletteImage name="move-0" light={move0} alt="−Y" /> }
 ];
 
 export const WiredActionRelativeMoveView: FC<{}> = () => {

@@ -1,7 +1,11 @@
 import { FC, useLayoutEffect, useRef } from 'react';
+import { WiredPalette } from '../../../api/wired';
 import wiredBgLeft from '../../../assets/images/wired/wired_bg_left.png';
 import wiredBgRight from '../../../assets/images/wired/wired_bg_right.png';
 import frameSkin from '../../../assets/images/friends/swf/illumina_light_border_frame.png';
+import { useWiredHolidayHeader, useWiredPalette, wiredPaletteAsset } from './WiredPaletteContext';
+import { cutBannerCorners, loadImage } from './WiredBannerImages';
+import { WiredHolidayCanvas } from './WiredHolidayCanvas';
 
 const FRAME_COLOR = 0xe2;
 // ColorTransform alpha of the three layers (blend 0.1, 0.1 and 0.12 of the wired_banner container).
@@ -12,13 +16,6 @@ const RIGHT_OFFSET_Y = -19;
 // The frame skin's three top rows are lighter and stay out of the darkening.
 const SKIN_HIGHLIGHT_ROWS = 3;
 const SKIN_HIGHLIGHT_COLOR = 228;
-
-const loadImage = (src: string) =>
-    new Promise<HTMLImageElement>((resolve) => {
-        const image = new Image();
-        image.onload = () => resolve(image);
-        image.src = src;
-    });
 
 const readPixels = (image: HTMLImageElement) => {
     const canvas = document.createElement('canvas');
@@ -36,8 +33,62 @@ const loadArtwork = () =>
 
 const SKIN_CORNER = 4;
 
+const hex = (color: number) => `#${color.toString(16).padStart(6, '0')}`;
+
+/** A palette fills the banner with its own colours and lays its two opaque pictures over them. */
+const PaletteBannerCanvas: FC<{ palette: WiredPalette }> = ({ palette }) => {
+    const canvasRef = useRef<HTMLCanvasElement>(null);
+
+    useLayoutEffect(() => {
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+
+        let cancelled = false;
+        const pictures = Promise.all([loadImage(wiredPaletteAsset(palette, 'bg-left', wiredBgLeft)), loadImage(wiredPaletteAsset(palette, 'bg-right', wiredBgRight))]);
+        const draw = async () => {
+            const [left, right] = await pictures;
+            const width = canvas.clientWidth;
+            const height = canvas.clientHeight;
+            if (cancelled || !width || !height) return;
+
+            canvas.width = width;
+            canvas.height = height;
+
+            const context = canvas.getContext('2d');
+            context.fillStyle = hex(palette.bannerFill);
+            context.fillRect(0, SKIN_HIGHLIGHT_ROWS, width, height - SKIN_HIGHLIGHT_ROWS);
+            context.fillStyle = hex(palette.bannerBevel);
+            context.fillRect(0, 0, width, SKIN_HIGHLIGHT_ROWS);
+            context.drawImage(left, 0, 0);
+            context.drawImage(right, width - right.width, RIGHT_OFFSET_Y);
+            cutBannerCorners(context, width);
+        };
+
+        draw();
+        const observer = new ResizeObserver(() => draw());
+        observer.observe(canvas);
+
+        return () => {
+            cancelled = true;
+            observer.disconnect();
+        };
+    }, [palette]);
+
+    return <canvas ref={canvasRef} className="volt-wired__banner-canvas" aria-hidden="true" />;
+};
+
+/** `hasControls`: the header has a source type selector on its right side. */
+export const WiredBannerCanvas: FC<{ hasControls?: boolean }> = ({ hasControls = false }) => {
+    const palette = useWiredPalette();
+    const isHoliday = useWiredHolidayHeader();
+
+    if (isHoliday) return <WiredHolidayCanvas hasControls={hasControls} />;
+
+    return palette ? <PaletteBannerCanvas palette={palette} /> : <LightBannerCanvas />;
+};
+
 /** Composites the illumina wired banner with the integer maths of the AIR bitmap pipeline, so every pixel matches. */
-export const WiredBannerCanvas: FC = () => {
+const LightBannerCanvas: FC = () => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
 
     useLayoutEffect(() => {

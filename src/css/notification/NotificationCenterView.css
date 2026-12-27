@@ -1401,6 +1401,12 @@ html[data-volt-images~='window.frame.base'] .volt-card-shell.volt-card-frame-3.v
     overflow-wrap: break-word;
 }
 
+.volt-native-confirm-image {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+}
+
 .volt-native-confirm-cancel {
     position: absolute;
     bottom: 14px;
@@ -1742,6 +1748,12 @@ html[data-volt-images~='window.frame.base'] .volt-card-shell.volt-card-frame-3.v
 
     .volt-native-confirm-body::after {
         display: none;
+    }
+
+    .volt-native-confirm-image {
+        position: static;
+        grid-column: 1 / -1;
+        justify-self: center;
     }
 
     .volt-native-confirm-text {
