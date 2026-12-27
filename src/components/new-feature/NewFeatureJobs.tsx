@@ -1,5 +1,7 @@
 import {
+    ClaimProductMessageComposer,
     ClaimProductResultMessageEvent,
+    ClaimProductResultMessageParser,
     GetSecondsUntilMessageComposer,
     HasClaimedProductMessageComposer,
     HasClaimedProductResponseMessageEvent,
@@ -10,6 +12,7 @@ import { FC, useEffect, useState } from 'react';
 import { GetOptionalConfigurationValue, SendMessageComposer } from '../../api';
 import { useMessageEvent, useRewardTracks, useRoom } from '../../hooks';
 import { resetStores } from '../../state/resetStores';
+import { NewFeatureClaimView } from './NewFeatureClaimView';
 import { disposeNewFeatureBar, getNewFeatureString, openNewFeatureLink, showNewFeatureBars, updateNewFeatureBar, useNewFeatureStore } from './newFeatureStore';
 
 // NewFeatureNotification.as:46-48 (AIR WIN63-202610151745-318700621, com/sulake/habbo/notifications/singular).
@@ -59,6 +62,9 @@ const NewFeatureBarJobs: FC<{ featureKey: string }> = ({ featureKey }) =>
     const isReady = useNewFeatureStore((state) => state.bars[featureKey]?.isReady ?? false);
     const autoOpenClaimId = useNewFeatureStore((state) => state.bars[featureKey]?.autoOpenClaimId ?? null);
     const isAutoOpenPending = useNewFeatureStore((state) => state.bars[featureKey]?.isAutoOpenPending ?? false);
+    const claimId = useNewFeatureStore((state) => state.bars[featureKey]?.claimId ?? null);
+    const claimDialogOpens = useNewFeatureStore((state) => state.bars[featureKey]?.claimDialogOpens ?? 0);
+    const [expiresAt, setExpiresAt] = useState<number>(null);
     const { roomSession = null } = useRoom();
 
     useEffect(() =>
@@ -80,13 +86,42 @@ const NewFeatureBarJobs: FC<{ featureKey: string }> = ({ featureKey }) =>
             return;
         }
 
+        if (claimId) setExpiresAt(Date.now() + parser.secondsUntil * 1000);
+
         updateNewFeatureBar(featureKey, { isReady: true });
     });
+
+    // A claim card goes away at its expiry. setTimeout holds at most 2^31 - 1 ms.
+    useEffect(() =>
+    {
+        if (expiresAt === null) return;
+
+        let timeout: ReturnType<typeof setTimeout>;
+
+        const wait = () =>
+        {
+            const left = expiresAt - Date.now();
+
+            if (left <= 0) disposeNewFeatureBar(featureKey);
+            else timeout = setTimeout(wait, Math.min(left, 0x7fffffff));
+        };
+
+        wait();
+
+        return () => clearTimeout(timeout);
+    }, [expiresAt, featureKey]);
 
     // :222-244
     useEffect(() =>
     {
         if (!isReady) return;
+
+        if (claimId)
+        {
+            SendMessageComposer(new HasClaimedProductMessageComposer(claimId));
+
+            return;
+        }
 
         const parts = getNewFeatureString(`notifications.new_feature.auto_open_condition.${ featureKey }`).split(':');
 
@@ -94,12 +129,30 @@ const NewFeatureBarJobs: FC<{ featureKey: string }> = ({ featureKey }) =>
 
         updateNewFeatureBar(featureKey, { autoOpenClaimId: parts[1] });
         SendMessageComposer(new HasClaimedProductMessageComposer(parts[1]));
-    }, [featureKey, isReady]);
+    }, [claimId, featureKey, isReady]);
 
     // :246-269
     useMessageEvent<HasClaimedProductResponseMessageEvent>(HasClaimedProductResponseMessageEvent, (event) =>
     {
         const parser = event.getParser();
+
+        if (claimId)
+        {
+            if (parser.claimId !== claimId || useNewFeatureStore.getState().bars[featureKey]?.isClaimChecked) return;
+
+            if (parser.hasClaimed)
+            {
+                disposeNewFeatureBar(featureKey);
+
+                return;
+            }
+
+            updateNewFeatureBar(featureKey, { isClaimChecked: true });
+
+            if (getNewFeatureString(`notifications.new_feature.auto_open_condition.${ featureKey }`) === `not_claimed:${ claimId }`) openNewFeatureLink(featureKey);
+
+            return;
+        }
 
         if (!autoOpenClaimId || parser.claimId !== autoOpenClaimId) return;
 
@@ -110,6 +163,16 @@ const NewFeatureBarJobs: FC<{ featureKey: string }> = ({ featureKey }) =>
     useMessageEvent<ClaimProductResultMessageEvent>(ClaimProductResultMessageEvent, (event) =>
     {
         const parser = event.getParser();
+
+        if (claimId)
+        {
+            if (parser.claimId !== claimId) return;
+
+            if (parser.result === ClaimProductResultMessageParser.RESULT_FAILED) updateNewFeatureBar(featureKey, { isClaiming: false });
+            else disposeNewFeatureBar(featureKey);
+
+            return;
+        }
 
         if (autoOpenClaimId && parser.claimId === autoOpenClaimId && (parser.result === 0 || parser.result === 1)) updateNewFeatureBar(featureKey, { autoOpenClaimId: null, isAutoOpenPending: false });
     });
@@ -124,7 +187,20 @@ const NewFeatureBarJobs: FC<{ featureKey: string }> = ({ featureKey }) =>
         return () => clearTimeout(timeout);
     }, [isAutoOpenPending, roomSession, featureKey]);
 
-    return null;
+    if (!claimId || !claimDialogOpens) return null;
+
+    return (
+        <NewFeatureClaimView
+            activation={claimDialogOpens}
+            claimId={claimId}
+            onCancel={() => updateNewFeatureBar(featureKey, { claimDialogOpens: 0 })}
+            onClaim={() =>
+            {
+                updateNewFeatureBar(featureKey, { claimDialogOpens: 0, isClaiming: true });
+                SendMessageComposer(new ClaimProductMessageComposer(claimId));
+            }}
+        />
+    );
 };
 
 /**
