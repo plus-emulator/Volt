@@ -6,7 +6,7 @@ const state = vi.hoisted(() => ({ trigger: { stringData: '', intData: [] as numb
 vi.mock('../../../../api', () => ({ LocalizeText: (key: string) => key, localizeWithFallback: (key: string) => key, WiredFurniType: { STUFF_SELECTION_OPTION_NONE: 0 } }));
 vi.mock('../../../../hooks', () => ({ useWired: () => state }));
 vi.mock('../../../../common', () => ({ Text: ({ children }: PropsWithChildren) => <span>{children}</span> }));
-vi.mock('../WiredText', () => ({ WiredText: ({ text, color }: { text: string; color?: number }) => <span data-color={color}>{text}</span> }));
+vi.mock('../WiredText', () => ({ WiredText: ({ text, tone }: { text: string; tone?: string }) => <span data-tone={tone}>{text}</span> }));
 vi.mock('../WiredSourcesSelector', () => ({ WiredSourcesSelector: () => null }));
 vi.mock('./WiredActionBaseView', () => ({ WiredActionBaseView: ({ children, footer, save, validate, nativeLayout }: PropsWithChildren<{ footer: ReactNode; save: () => void; validate: () => boolean; nativeLayout: boolean }>) => <WiredNativeContext.Provider value={nativeLayout}><div data-testid="editor" data-native={String(nativeLayout)}>{children}{footer}<button disabled={!validate()} onClick={save}>Save</button></div></WiredNativeContext.Provider> }));
 import { WiredActionGiveRewardView } from './WiredActionGiveRewardView';
@@ -27,7 +27,7 @@ describe('AIR Give Reward editor', () => {
         expect(screen.getByRole('textbox', { name: 'Probability 1' })).toHaveProperty('value', '');
         expect(screen.getByRole('textbox', { name: 'Probability 1' }).parentElement!.style.width).toBe('58px');
         expect((container.querySelector('.volt-wired__options--radio') as HTMLElement).style.gridTemplateColumns).toContain('repeat(2');
-        expect(screen.getByText('Reward limit not set. Make sure rewards are badges or non-tradeable items.').getAttribute('data-color')).toBe(String(0xcc0000));
+        expect(screen.getByText('Reward limit not set. Make sure rewards are badges or non-tradeable items.').getAttribute('data-tone')).toBe('limit');
         save(); expect(state.setStringParam).toHaveBeenCalledWith(''); expect(state.setIntParams).toHaveBeenCalledWith([0, 0, 0, 1]);
     });
     it('reads and edits badge/furniture rows without losing codes when badge is toggled', () => {

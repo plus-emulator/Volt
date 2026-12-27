@@ -168,7 +168,7 @@ export const WiredCustomContractView: FC<{}> = () => {
         <WiredExtraBaseView hasSpecialInput={true} requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_BY_ID} save={save} validate={validate} nativeLayout={true}>
             <>
                 <WiredSection title={localizeWithFallback('wiredfurni.params.general_box_warning', 'Usage warning:')}>
-                <span className="whitespace-pre-line" style={{ color: '#ed3033' }}>
+                <span className="whitespace-pre-line" style={{ color: 'var(--wired-red, #ed3033)' }}>
                     {localizeWithFallback(
                         'wiredfurni.params.custom_contract.usage_warning',
                         'This is a contract that can act as a Payment, Trade, or Reward contract depending on the configuration.'

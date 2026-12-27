@@ -7,6 +7,7 @@ import { WiredMiniIconButton } from '../WiredFurniPickButton';
 import { WiredNumberInput } from '../WiredNumberInput';
 import { WiredSection } from '../WiredSection';
 import { WiredSlider } from '../WiredSlider';
+import { useWiredMenuLook, useWiredPalette, wiredPaletteAsset } from '../WiredPaletteContext';
 
 /**
  * AIR ActionDelaySection (uibuilder/presets/sections/ActionDelaySection.as, build WIN63-202610131318-860371703):
@@ -32,17 +33,20 @@ const encode = (precise: boolean, standardValue: number, preciseValue: number) =
 /** MiniIconDropdownPreset: the dropdown stays hidden under the button's right edge and only its list is shown. */
 const WiredDelayModeButton: FC<{ precise: boolean; onChange: (precise: boolean) => void }> = ({ precise, onChange }) => {
     const menuRef = useRef<HabboDropMenuHandle>(null);
+    const palette = useWiredPalette();
+    const menuLook = useWiredMenuLook();
 
     return (
         <div style={{ position: 'relative' }}>
             <WiredMiniIconButton
-                icon={precise ? delayPreciseIcon : delayStandardIcon}
+                icon={precise ? wiredPaletteAsset(palette, 'delay-precise', delayPreciseIcon) : wiredPaletteAsset(palette, 'delay-standard', delayStandardIcon)}
                 label={localizeWithFallback(precise ? 'wiredfurni.params.delay.mode.precise' : 'wiredfurni.params.delay.mode.standard', precise ? 'Precise (per 0.05s)' : 'Standard (per 0.5s)')}
                 onClick={() => menuRef.current?.open()}
             />
             <HabboDropMenuView<number>
                 menuRef={menuRef}
                 skinStyle={100}
+                illuminaLook={menuLook}
                 label=""
                 className="volt-wired__delay-mode-menu"
                 style={{ position: 'absolute', left: MINI_BUTTON_SIZE - MODE_DROPDOWN_WIDTH, top: MINI_BUTTON_SIZE, width: MODE_DROPDOWN_WIDTH, visibility: 'hidden' }}

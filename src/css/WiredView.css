@@ -97,7 +97,7 @@
     }
 
     .volt-wired__summary-title {
-        color: #4a4a4a !important;
+        color: var(--wired-ink, #4a4a4a) !important;
         font-size: 15px !important;
         font-weight: 700 !important;
         line-height: 1.02;
@@ -809,7 +809,7 @@
     position: relative;
     box-sizing: border-box;
     cursor: text;
-    background: #fff;
+    background: var(--wired-field, #fff);
 }
 
 /* Collapsed: the 22px collapsed_view (search_tree_dropdown) in border style 105, with a 10x5 drop-down triangle. */
@@ -839,11 +839,11 @@
     width: 10px;
     height: 5px;
     background:
-        linear-gradient(#777 0 0) 0 0 / 10px 1px,
-        linear-gradient(#777 0 0) 1px 1px / 8px 1px,
-        linear-gradient(#777 0 0) 2px 2px / 6px 1px,
-        linear-gradient(#777 0 0) 3px 3px / 4px 1px,
-        linear-gradient(#777 0 0) 4px 4px / 2px 1px;
+        linear-gradient(var(--wired-arrow, #777) 0 0) 0 0 / 10px 1px,
+        linear-gradient(var(--wired-arrow, #777) 0 0) 1px 1px / 8px 1px,
+        linear-gradient(var(--wired-arrow, #777) 0 0) 2px 2px / 6px 1px,
+        linear-gradient(var(--wired-arrow, #777) 0 0) 3px 3px / 4px 1px,
+        linear-gradient(var(--wired-arrow, #777) 0 0) 4px 4px / 2px 1px;
     background-repeat: no-repeat;
     pointer-events: none;
 }
@@ -851,7 +851,7 @@
 /* Expanded: a plain 20px field under the tabs, a #ddd line and 4px of white before the list. */
 .volt-wired__vpicker-search .volt-wired__vpicker-input-region {
     height: 21px;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid var(--wired-line, #ddd);
 }
 
 .volt-wired .volt-wired__vpicker-input-region .volt-wired__vpicker-input,
@@ -868,7 +868,7 @@
     border-radius: 0 !important;
     background: transparent !important;
     box-shadow: none !important;
-    color: #555 !important;
+    color: var(--wired-ink, #555) !important;
     font: 9px/19px Volter, sans-serif !important;
     outline: 0;
 }
@@ -879,7 +879,7 @@
 }
 
 .volt-wired__vpicker-input::placeholder {
-    color: #808080;
+    color: var(--wired-muted, #808080);
     opacity: 1;
 }
 
@@ -910,7 +910,7 @@
     isolation: isolate;
     border: 1px solid transparent;
     background: transparent;
-    color: #555;
+    color: var(--wired-row-text, #555);
     font: 9px Volter, sans-serif;
     overflow: visible;
 }
@@ -961,11 +961,11 @@
     z-index: 1;
     padding: 2px 0 2px;
     pointer-events: auto;
-    border: 1px solid #000;
+    border: 1px solid var(--wired-panel-edge, #000);
     border-radius: 3px;
-    background: #fff;
-    box-shadow: inset -1px -1px 0 #ccc;
-    color: #555;
+    background: var(--wired-field, #fff);
+    box-shadow: inset -1px -1px 0 var(--wired-split-light, #ccc);
+    color: var(--wired-row-text, #555);
     font: 9px Volter, sans-serif;
 }
 
@@ -997,7 +997,7 @@
     height: 0;
     border-top: 5px solid transparent;
     border-bottom: 5px solid transparent;
-    border-left: 5px solid #767676;
+    border-left: 5px solid var(--wired-arrow, #767676);
 }
 
 /* An empty list: the grey text centred, 53px from the search line to the frame. */
@@ -1007,7 +1007,7 @@
     justify-content: center;
     height: 46px;
     padding: 0;
-    color: #999;
+    color: var(--wired-ink, #999);
 }
 
 /* Wired's frame margins override the WindowManager's generic frame defaults. */
@@ -1164,12 +1164,12 @@
     --wired-footer-inset: 5px;
     --wired-body-font-size: 11px;
     padding: 25px 6px 7px;
-    color: #333;
+    color: var(--wired-ink, #333);
     filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.349));
 
     &::before {
         border-width: 4px 4px 7px;
-        border-image: url('../assets/images/friends/swf/illumina_light_border_frame.png') 4 4 7 4 fill / 4px 4px 7px 4px stretch;
+        border-image: var(--wired-img-frame, url('../assets/images/friends/swf/illumina_light_border_frame.png')) 4 4 7 4 fill / 4px 4px 7px 4px stretch;
     }
 
     .volt-wired__body {
@@ -1185,10 +1185,10 @@
         left: 8px;
         right: 8px;
         height: 20px;
-        color: #000;
+        color: var(--wired-ink, #000);
         font-size: 10px;
         line-height: 13px;
-        text-shadow: 0 1px rgba(255, 255, 255, 0.698);
+        text-shadow: var(--wired-etching, 0 1px rgba(255, 255, 255, 0.698));
     }
 
     .volt-wired__shell-caption--native {
@@ -1201,14 +1201,14 @@
         right: 8px;
         width: 20px;
         height: 20px;
-        background-image: url('../assets/images/friends/swf/illumina_light_button_frame_close.png');
+        background-image: var(--wired-img-close, url('../assets/images/friends/swf/illumina_light_button_frame_close.png'));
         background-position: 0 0;
     }
 
     .volt-wired__shell-menu-toggle {
         left: 8px;
         right: auto;
-        background-image: url('../assets/images/wired/illumina_light_button_frame_menu.png');
+        background-image: var(--wired-img-menu, url('../assets/images/wired/illumina_light_button_frame_menu.png'));
     }
 
     :is(.volt-wired__shell-close, .volt-wired__shell-menu-toggle):hover {
@@ -1240,7 +1240,7 @@
         font-weight: 700;
         letter-spacing: -0.1px;
         line-height: 16px;
-        text-shadow: 0 1px rgba(255, 255, 255, 0.698);
+        text-shadow: var(--wired-etching, 0 1px rgba(255, 255, 255, 0.698));
     }
 
     .volt-wired__summary-title {
@@ -1248,12 +1248,12 @@
         min-height: 17px;
         margin-top: -2px;
         padding: 2px 0;
-        color: #494949;
+        color: var(--wired-title, #494949);
         font-size: 12px !important;
         font-weight: 700;
         letter-spacing: -0.2px;
         line-height: 13px;
-        text-shadow: 0 1px rgba(255, 255, 255, 0.698);
+        text-shadow: var(--wired-etching, 0 1px rgba(255, 255, 255, 0.698));
     }
 
     .volt-wired__banner {
@@ -1296,8 +1296,8 @@
         background: linear-gradient(
             to bottom,
             transparent 5px,
-            #aaa 5px,
-            #aaa 6px,
+            var(--wired-split, #aaa) 5px,
+            var(--wired-split, #aaa) 6px,
             transparent 6px
         );
     }
@@ -1460,11 +1460,11 @@
 
 .volt-wired__shell-button--illumina {
     height: 22px;
-    color: #333;
+    color: var(--wired-ink, #333);
     font-size: 10px;
     font-weight: 700;
     line-height: 13px;
-    text-shadow: 0 1px rgba(255, 255, 255, 0.698);
+    text-shadow: var(--wired-etching, 0 1px rgba(255, 255, 255, 0.698));
 }
 
 .volt-wired__shell-button--illumina:enabled:is(:hover, :active),
@@ -1802,12 +1802,12 @@
 
     .volt-wired__shell-menu-check {
         height: 20px;
-        background: url('../assets/images/wired/native/checkbox.png') 0 -23px no-repeat;
+        background: var(--wired-img-checkbox, url('../assets/images/wired/native/checkbox.png')) 0 -23px no-repeat;
         image-rendering: pixelated;
     }
 
     .volt-wired__shell-menu-check.is-checked {
-        background-image: url('../assets/images/wired/native/checkbox.png');
+        background-image: var(--wired-img-checkbox, url('../assets/images/wired/native/checkbox.png'));
         background-position: 0 0;
     }
 }
@@ -1888,7 +1888,7 @@
     position: relative;
     flex: none;
     height: 2px;
-    background: linear-gradient(to bottom, #aaa 0 1px, rgba(255, 255, 255, 0.686) 1px 2px);
+    background: linear-gradient(to bottom, var(--wired-split, #aaa) 0 1px, var(--wired-split-light, rgba(255, 255, 255, 0.686)) 1px 2px);
 }
 
 .volt-wired__native-section {
@@ -1921,10 +1921,10 @@
 
 .volt-wired__text {
     padding: 0 1px 0 2px;
-    color: #000;
+    color: var(--wired-ink, #000);
     font-size: 11px;
     line-height: 16px;
-    text-shadow: 0 1px rgba(255, 255, 255, 0.698);
+    text-shadow: var(--wired-etching, 0 1px rgba(255, 255, 255, 0.698));
     white-space: nowrap;
 }
 
@@ -1952,7 +1952,7 @@
 .volt-wired__input-box::before,
 .volt-wired--native-layout .volt-wired__section--body :is(input[type='text'], input[type='number'], .form-control) {
     /* The 14px end caps have transparent rounded corners, so the middle part only spans the space between them. */
-    background: url('../assets/images/wired/native/input_left.png') 0 0 no-repeat, url('../assets/images/wired/native/input_right.png') 100% 0 no-repeat, url('../assets/images/wired/native/input_mid.png') 14px 0 / calc(100% - 28px) 21px no-repeat;
+    background: var(--wired-img-input-left, url('../assets/images/wired/native/input_left.png')) 0 0 no-repeat, var(--wired-img-input-right, url('../assets/images/wired/native/input_right.png')) 100% 0 no-repeat, var(--wired-img-input-mid, url('../assets/images/wired/native/input_mid.png')) 14px 0 / calc(100% - 28px) 21px no-repeat;
 }
 
 /* A bare input is the whole border_105 box: the skin replaces the generic .volt-wired input frame and its CSS-rounded corners. */
@@ -1963,9 +1963,9 @@
     padding: 2px 4px 3px 7px !important;
     border: 0 !important;
     border-radius: 0 !important;
-    background: url('../assets/images/wired/native/input_left.png') 0 0 no-repeat, url('../assets/images/wired/native/input_right.png') 100% 0 no-repeat, url('../assets/images/wired/native/input_mid.png') 14px 0 / calc(100% - 28px) 21px no-repeat !important;
+    background: var(--wired-img-input-left, url('../assets/images/wired/native/input_left.png')) 0 0 no-repeat, var(--wired-img-input-right, url('../assets/images/wired/native/input_right.png')) 100% 0 no-repeat, var(--wired-img-input-mid, url('../assets/images/wired/native/input_mid.png')) 14px 0 / calc(100% - 28px) 21px no-repeat !important;
     box-shadow: none !important;
-    color: #4a4a4a !important;
+    color: var(--wired-ink, #4a4a4a) !important;
     font-size: 11px !important;
     line-height: 16px;
     image-rendering: pixelated;
@@ -1985,7 +1985,7 @@
     border-radius: 0 !important;
     background: transparent !important;
     box-shadow: none !important;
-    color: #4a4a4a !important;
+    color: var(--wired-ink, #4a4a4a) !important;
     font-size: 11px !important;
     line-height: 16px;
     min-height: 0 !important;
@@ -2066,11 +2066,11 @@
         display: flex;
         flex-direction: column;
         gap: 5px;
-        background: #ccc;
+        background: var(--wired-base, #ccc);
     }
 
     .volt-wired__text--soft {
-        color: #444;
+        color: var(--wired-soft, #444);
     }
 
     .volt-wired__text--wrap {
@@ -2172,7 +2172,7 @@
     padding: 0;
     border: 0;
     border-radius: 0;
-    background: url('../assets/images/wired/native/radio.png') 0 0 / 11px 24px no-repeat;
+    background: var(--wired-img-radio, url('../assets/images/wired/native/radio.png')) 0 0 / 11px 24px no-repeat;
     box-shadow: none;
     image-rendering: pixelated;
 }
@@ -2182,7 +2182,7 @@
 }
 
 .volt-wired .volt-wired__option input[type='radio']:checked {
-    background: url('../assets/images/wired/native/radio.png') 0 -12px / 11px 24px no-repeat;
+    background: var(--wired-img-radio, url('../assets/images/wired/native/radio.png')) 0 -12px / 11px 24px no-repeat;
 }
 
 .volt-wired .volt-wired__option input[type='checkbox'] {
@@ -2195,13 +2195,13 @@
     padding: 0;
     border: 0;
     border-radius: 0;
-    background: url('../assets/images/wired/native/checkbox.png') 0 -23px / 19px 43px no-repeat;
+    background: var(--wired-img-checkbox, url('../assets/images/wired/native/checkbox.png')) 0 -23px / 19px 43px no-repeat;
     box-shadow: none;
     image-rendering: pixelated;
 }
 
 .volt-wired .volt-wired__option input[type='checkbox']:checked {
-    background: url('../assets/images/wired/native/checkbox.png') 0 0 / 19px 43px no-repeat;
+    background: var(--wired-img-checkbox, url('../assets/images/wired/native/checkbox.png')) 0 0 / 19px 43px no-repeat;
 }
 
 .volt-wired .volt-wired__option input[type='checkbox']::before,
@@ -2212,10 +2212,10 @@
 .volt-wired--native-layout .volt-wired__native-advanced > .volt-wired__advanced-toggle {
     height: 16px;
     padding: 0 2px !important;
-    color: #000;
+    color: var(--wired-ink, #000);
     font-size: 11px !important;
     line-height: 16px;
-    text-shadow: 0 1px rgba(255, 255, 255, 0.698);
+    text-shadow: var(--wired-etching, 0 1px rgba(255, 255, 255, 0.698));
 }
 
 /* Views that still use the old free-form markup get the native section rhythm, option rows and text metrics. */
@@ -2244,7 +2244,7 @@
         left: -5px;
         right: -5px;
         height: 2px;
-        background: linear-gradient(to bottom, #aaa 0 1px, rgba(255, 255, 255, 0.686) 1px 2px);
+        background: linear-gradient(to bottom, var(--wired-split, #aaa) 0 1px, var(--wired-split-light, rgba(255, 255, 255, 0.686)) 1px 2px);
     }
 
     hr {
@@ -2252,7 +2252,7 @@
         height: 2px;
         margin: 0 -5px !important;
         border: 0;
-        background: linear-gradient(to bottom, #aaa 0 1px, rgba(255, 255, 255, 0.686) 1px 2px);
+        background: linear-gradient(to bottom, var(--wired-split, #aaa) 0 1px, var(--wired-split-light, rgba(255, 255, 255, 0.686)) 1px 2px);
         box-shadow: none;
         opacity: 1;
     }
@@ -2262,7 +2262,7 @@
         padding: 0 1px 0 2px;
         font-size: 11px !important;
         line-height: 16px;
-        text-shadow: 0 1px rgba(255, 255, 255, 0.698);
+        text-shadow: var(--wired-etching, 0 1px rgba(255, 255, 255, 0.698));
     }
 
     .font-bold {
@@ -2304,13 +2304,13 @@
     padding: 0;
     border: 0;
     border-radius: 0;
-    background: url('../assets/images/wired/native/radio.png') 0 0 / 11px 24px no-repeat;
+    background: var(--wired-img-radio, url('../assets/images/wired/native/radio.png')) 0 0 / 11px 24px no-repeat;
     box-shadow: none;
     image-rendering: pixelated;
 }
 
 .volt-wired.volt-wired--native-layout input[type='radio']:checked {
-    background: url('../assets/images/wired/native/radio.png') 0 -12px / 11px 24px no-repeat;
+    background: var(--wired-img-radio, url('../assets/images/wired/native/radio.png')) 0 -12px / 11px 24px no-repeat;
 }
 
 .volt-wired.volt-wired--native-layout input[type='checkbox'] {
@@ -2323,13 +2323,13 @@
     padding: 0;
     border: 0;
     border-radius: 0;
-    background: url('../assets/images/wired/native/checkbox.png') 0 -23px / 19px 43px no-repeat;
+    background: var(--wired-img-checkbox, url('../assets/images/wired/native/checkbox.png')) 0 -23px / 19px 43px no-repeat;
     box-shadow: none;
     image-rendering: pixelated;
 }
 
 .volt-wired.volt-wired--native-layout input[type='checkbox']:checked {
-    background: url('../assets/images/wired/native/checkbox.png') 0 0 / 19px 43px no-repeat;
+    background: var(--wired-img-checkbox, url('../assets/images/wired/native/checkbox.png')) 0 0 / 19px 43px no-repeat;
 }
 
 .volt-wired.volt-wired--native-layout input[type='checkbox']::before,
@@ -2347,16 +2347,16 @@
     padding: 0 28px 0 10px !important;
     border: 0 !important;
     border-radius: 0 !important;
-    background: url('../assets/images/wired/native/dropdown_left.png') 0 0 no-repeat, url('../assets/images/wired/native/dropdown_right.png') 100% 0 no-repeat, url('../assets/images/wired/native/dropdown_mid.png') 6px 0 / calc(100% - 30px) 22px no-repeat !important;
+    background: var(--wired-img-dropdown-left, url('../assets/images/wired/native/dropdown_left.png')) 0 0 no-repeat, var(--wired-img-dropdown-right, url('../assets/images/wired/native/dropdown_right.png')) 100% 0 no-repeat, var(--wired-img-dropdown-mid, url('../assets/images/wired/native/dropdown_mid.png')) 6px 0 / calc(100% - 30px) 22px no-repeat !important;
     box-shadow: none !important;
-    color: #000 !important;
+    color: var(--wired-ink, #000) !important;
     font-size: 11px !important;
     line-height: 22px;
     image-rendering: pixelated;
 }
 
 .volt-wired.volt-wired--native-layout :is(select, .form-select):hover {
-    background: url('../assets/images/wired/native/dropdown_left_hover.png') 0 0 no-repeat, url('../assets/images/wired/native/dropdown_right_hover.png') 100% 0 no-repeat, url('../assets/images/wired/native/dropdown_mid_hover.png') 6px 0 / calc(100% - 30px) 22px no-repeat !important;
+    background: var(--wired-img-dropdown-left-hover, url('../assets/images/wired/native/dropdown_left_hover.png')) 0 0 no-repeat, var(--wired-img-dropdown-right-hover, url('../assets/images/wired/native/dropdown_right_hover.png')) 100% 0 no-repeat, var(--wired-img-dropdown-mid-hover, url('../assets/images/wired/native/dropdown_mid_hover.png')) 6px 0 / calc(100% - 30px) 22px no-repeat !important;
 }
 
 .volt-wired__source-row {
@@ -2995,12 +2995,12 @@
 .volt-wired__dropdown {
     position: relative;
     height: 22px;
-    background: url('../assets/images/wired/native/dropdown_left.png') 0 0 no-repeat, url('../assets/images/wired/native/dropdown_right.png') 100% 0 no-repeat, url('../assets/images/wired/native/dropdown_mid.png') 6px 0 / calc(100% - 30px) 22px no-repeat;
+    background: var(--wired-img-dropdown-left, url('../assets/images/wired/native/dropdown_left.png')) 0 0 no-repeat, var(--wired-img-dropdown-right, url('../assets/images/wired/native/dropdown_right.png')) 100% 0 no-repeat, var(--wired-img-dropdown-mid, url('../assets/images/wired/native/dropdown_mid.png')) 6px 0 / calc(100% - 30px) 22px no-repeat;
     image-rendering: pixelated;
 }
 
 .volt-wired__dropdown:not(.is-disabled):hover {
-    background: url('../assets/images/wired/native/dropdown_left_hover.png') 0 0 no-repeat, url('../assets/images/wired/native/dropdown_right_hover.png') 100% 0 no-repeat, url('../assets/images/wired/native/dropdown_mid_hover.png') 6px 0 / calc(100% - 30px) 22px no-repeat;
+    background: var(--wired-img-dropdown-left-hover, url('../assets/images/wired/native/dropdown_left_hover.png')) 0 0 no-repeat, var(--wired-img-dropdown-right-hover, url('../assets/images/wired/native/dropdown_right_hover.png')) 100% 0 no-repeat, var(--wired-img-dropdown-mid-hover, url('../assets/images/wired/native/dropdown_mid_hover.png')) 6px 0 / calc(100% - 30px) 22px no-repeat;
 }
 
 .volt-wired__dropdown.is-disabled {
@@ -3075,7 +3075,7 @@
 /* expand_collapse_region: a 16x12 region with the white 16x10 chevron at y 1, tinted 0x999999. */
 .volt-wired .volt-wired__section-toggle { display: block; flex: 0 0 auto; width: 16px; height: 12px; margin-top: 2px; padding: 0; border: 0; background: #999; cursor: pointer; -webkit-mask: url('../assets/images/wired/native/section_collapse_down.png') 0 1px no-repeat; mask: url('../assets/images/wired/native/section_collapse_down.png') 0 1px no-repeat; }
 .volt-wired .volt-wired__section-toggle.is-expanded { -webkit-mask-image: url('../assets/images/wired/native/section_collapse_up.png'); mask-image: url('../assets/images/wired/native/section_collapse_up.png'); }
-.volt-wired-fx-editor__visualization, .volt-wired-fx-editor__change-settings { display: flex; flex-direction: column; gap: 5px; padding: 5px 6px; border: 1px solid #818181; border-radius: 3px; margin: 0; min-width: 0; background: #d9d9d9; }
+.volt-wired-fx-editor__visualization, .volt-wired-fx-editor__change-settings { display: flex; flex-direction: column; gap: 5px; padding: 5px 6px; border: 1px solid var(--wired-panel-edge, #818181); border-radius: 3px; margin: 0; min-width: 0; background: var(--wired-panel, #d9d9d9); }
 .volt-wired-fx-editor__named-row { display: flex; align-items: center; gap: 5px; min-width: 0; }
 .volt-wired-fx-editor__named-row > :first-child { flex-shrink: 0; }
 .volt-wired-fx-editor__named-row > .volt-wired__dropdown, .volt-wired-fx-editor__named-row > select, .volt-wired-fx-editor__named-row > .habbo-dropmenu { flex: 1; min-width: 0; }
@@ -3099,7 +3099,7 @@
 
 /* NamedDropdownPreset aligns every visible visualization caption to the longest one. */
 /* createSurroundingBorderContainerPreset: the preview and the settings sit in one inset panel, 5px inside its border. */
-.volt-wired-fx-editor__style-content { display: flex; flex-direction: column; gap: 5px; padding: 5px; border: 1px solid #bebebe; border-radius: 4px; background: #e2e2e2; box-shadow: inset 2px 2px 3px rgba(0, 0, 0, 0.07); }
+.volt-wired-fx-editor__style-content { display: flex; flex-direction: column; gap: 5px; padding: 5px; border: 1px solid var(--wired-inset-edge, #bebebe); border-radius: 4px; background: var(--wired-inset, #e2e2e2); box-shadow: inset 2px 2px 3px rgba(0, 0, 0, 0.07); }
 .volt-wired-fx-editor__visualization { display: grid; grid-template-columns: max-content minmax(0, 1fr); }
 .volt-wired-fx-editor__visualization > .volt-wired__native-text { grid-column: 1 / -1; }
 .volt-wired-fx-editor__visualization > .volt-wired-fx-editor__named-row { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; }
@@ -3111,9 +3111,9 @@
 .volt-wired-message-editor__toolbar { position: relative; display: flex; align-items: flex-start; height: 19px; flex-shrink: 0; }
 .volt-wired-message-editor__references { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 5px; height: 19px; }
 .volt-wired-message-editor__counter { position: absolute; right: 0; top: 1px; width: 60px; text-align: right; }
-.volt-wired-message-editor__palette { position: absolute; left: 54px; top: 19px; z-index: 2; padding: 4px; display: flex; gap: 3px; border: 1px solid #919191; background: #e2e2e2; }
+.volt-wired-message-editor__palette { position: absolute; left: 54px; top: 19px; z-index: 2; padding: 4px; display: flex; gap: 3px; border: 1px solid var(--wired-swatches-edge, #919191); background: var(--wired-swatches, #e2e2e2); }
 .volt-wired-message-editor__swatch { width: 13px; height: 14px; border: 1px solid #919191; }
-.volt-wired-message-editor__textarea { width: 100%; resize: none; padding: 3px; border: 1px solid #919191; border-radius: 0; background: #fff; color: #000; font: 11px/16px HabboAirUbuntu, sans-serif; }
+.volt-wired-message-editor__textarea { width: 100%; resize: none; padding: 3px; border: 1px solid var(--wired-panel-edge, #919191); border-radius: 0; background: var(--wired-field, #fff); color: var(--wired-ink, #000); font: 11px/16px HabboAirUbuntu, sans-serif; }
 .volt-wired-message-preview { display: flex; flex-direction: column; gap: 5px; }
 .volt-wired-message-preview__area { width: 100%; display: flex; justify-content: center; align-items: center; overflow: hidden; }
 .volt-wired-message-preview__bubble { position: absolute; top: 50%; left: 0; width: max-content; transform-origin: left center; translate: 0 -50%; pointer-events: none; }
@@ -3122,10 +3122,10 @@
 .volt-wired-message-editor__native-button { position: relative; height: 19px; padding: 0; border: 0; background: transparent; display: flex; justify-content: center; align-items: center; flex-shrink: 0; }
 .volt-wired-message-editor__native-button.is-color { margin-left: 4px; }
 .volt-wired-message-editor__button-text { position: relative; top: -1px; pointer-events: none; }
-.volt-wired-message-editor__divider { width: 1px; height: 19px; background: linear-gradient(to bottom, #919191 0 18px, #f2f2f2 18px); }
+.volt-wired-message-editor__divider { width: 1px; height: 19px; background: linear-gradient(to bottom, var(--wired-split, #919191) 0 18px, var(--wired-menu-edge, #f2f2f2) 18px); }
 .volt-wired-message-editor [role='dialog'] { pointer-events: auto; }
 .volt-wired-message-editor__body { position: relative; z-index: 1; }
-.volt-wired.volt-wired-message-editor textarea.volt-wired-message-editor__textarea { background: #fff !important; border: 1px solid #919191 !important; border-radius: 0 !important; box-shadow: none !important; }
+.volt-wired.volt-wired-message-editor textarea.volt-wired-message-editor__textarea { background: var(--wired-field, #fff) !important; color: var(--wired-ink, #000) !important; border: 1px solid var(--wired-panel-edge, #919191) !important; border-radius: 0 !important; box-shadow: none !important; }
 
 /* AIR LinkDataframe row: equally sized key/mode controls and aligned named labels. */
 .volt-wired__dataframe-row .volt-wired__native-section-inner {
@@ -3509,18 +3509,18 @@ html:not([data-volt-touch='on']) .volt-wired__value-picker-btn {
     margin: 0;
     padding: 0;
     border: 0;
-    background: url('../assets/images/wired/native/dropdown_left.png') 0 0 no-repeat,
-        url('../assets/images/wired/native/dropdown_right.png') 100% 0 no-repeat,
-        url('../assets/images/wired/native/dropdown_mid.png') 6px 0 / calc(100% - 30px) 22px no-repeat;
+    background: var(--wired-img-dropdown-left, url('../assets/images/wired/native/dropdown_left.png')) 0 0 no-repeat,
+        var(--wired-img-dropdown-right, url('../assets/images/wired/native/dropdown_right.png')) 100% 0 no-repeat,
+        var(--wired-img-dropdown-mid, url('../assets/images/wired/native/dropdown_mid.png')) 6px 0 / calc(100% - 30px) 22px no-repeat;
     text-align: left;
     cursor: pointer;
     image-rendering: pixelated;
 }
 
 .volt-wired-hdropdown:enabled:hover {
-    background: url('../assets/images/wired/native/dropdown_left_hover.png') 0 0 no-repeat,
-        url('../assets/images/wired/native/dropdown_right_hover.png') 100% 0 no-repeat,
-        url('../assets/images/wired/native/dropdown_mid_hover.png') 6px 0 / calc(100% - 30px) 22px no-repeat;
+    background: var(--wired-img-dropdown-left-hover, url('../assets/images/wired/native/dropdown_left_hover.png')) 0 0 no-repeat,
+        var(--wired-img-dropdown-right-hover, url('../assets/images/wired/native/dropdown_right_hover.png')) 100% 0 no-repeat,
+        var(--wired-img-dropdown-mid-hover, url('../assets/images/wired/native/dropdown_mid_hover.png')) 6px 0 / calc(100% - 30px) 22px no-repeat;
 }
 
 .volt-wired-hdropdown:disabled {
@@ -3550,7 +3550,7 @@ html:not([data-volt-touch='on']) .volt-wired__value-picker-btn {
     isolation: isolate;
     box-sizing: border-box;
     border: 1px solid transparent;
-    background: #fff;
+    background: var(--wired-field, #fff);
     pointer-events: auto;
 }
 
@@ -3586,7 +3586,7 @@ html:not([data-volt-touch='on']) .volt-wired__value-picker-btn {
     position: absolute;
     right: 8px;
     top: 6px;
-    border-left: 5px solid #777;
+    border-left: 5px solid var(--wired-arrow, #777);
     border-top: 5px solid transparent;
     border-bottom: 5px solid transparent;
 }
@@ -3671,7 +3671,7 @@ html:not([data-volt-touch='on']) .volt-wired__value-picker-btn {
 @supports not selector(::-webkit-scrollbar) {
     .volt-wired__scroll.has-native-bar {
         scrollbar-width: thin;
-        scrollbar-color: #453b3b #fff;
+        scrollbar-color: var(--wired-bar-thumb, #453b3b) var(--wired-bar-track, #fff);
     }
 }
 
@@ -3691,7 +3691,7 @@ html:not([data-volt-touch='on']) .volt-wired__value-picker-btn {
 
 .volt-wired__scroll.has-native-bar::-webkit-scrollbar-track,
 .has-classic-scrollbar .volt-wired__scroll.has-native-bar::-webkit-scrollbar-track:vertical {
-    border: 1px solid #c9c5d2 !important;
+    border: 1px solid var(--wired-bar-edge, #c9c5d2) !important;
     border-radius: 4px !important;
     background: #fff !important;
 }
@@ -3767,4 +3767,109 @@ html:not([data-volt-touch='on']) .volt-wired__value-picker-btn {
 
 html[data-volt-touch='on'] .volt-wired__field-row {
     align-items: center;
+}
+
+/* The Illumina palettes: the variables come from WiredPaletteContext, these rules cover what a colour swap cannot. */
+.volt-wired--palette {
+    &.volt-wired,
+    .volt-wired__summary-kind,
+    :is(.text-black, .text-dark, .text-\[\#000000\], .btn-link, .volt-wired__direction-value, .volt-wired-fx-editor__range > span, .volt-wired-leaderboard__toggle) {
+        color: var(--wired-ink) !important;
+    }
+
+    &.volt-wired .volt-wired__body textarea.form-control {
+        border-color: var(--wired-panel-edge) !important;
+        background: var(--wired-field) !important;
+        box-shadow: none !important;
+        color: var(--wired-ink) !important;
+    }
+
+    .text-muted {
+        color: var(--wired-soft) !important;
+    }
+
+    .volt-wired__input-box.is-invalid::before {
+        filter: sepia(1) saturate(6) hue-rotate(-50deg) brightness(1.35);
+    }
+
+    .volt-wired__input-limit {
+        background: color-mix(in srgb, var(--wired-limit) 70%, transparent);
+    }
+
+    .volt-wired__section-toggle {
+        background: var(--wired-img-downarrow) 0 1px no-repeat;
+        -webkit-mask: none;
+        mask: none;
+    }
+
+    .volt-wired__section-toggle.is-expanded {
+        background-image: var(--wired-img-uparrow);
+        -webkit-mask: none;
+        mask: none;
+    }
+
+    .volt-wired__vpicker-tabs {
+        background: var(--wired-inactive);
+    }
+
+    .volt-wired-message-editor__placeholders {
+        border-color: var(--wired-panel-edge);
+        background: var(--wired-field);
+        color: var(--wired-ink);
+    }
+
+    .volt-wired__scroll.has-native-bar::-webkit-scrollbar-thumb {
+        border: 0 !important;
+        background: linear-gradient(
+                to right,
+                transparent 2px,
+                var(--wired-bar-thumb-edge) 2px 3px,
+                var(--wired-bar-thumb-shade) 3px 4px,
+                var(--wired-bar-thumb) 4px 5px,
+                var(--wired-bar-thumb-shade) 5px 6px,
+                var(--wired-bar-thumb-edge) 6px 7px,
+                transparent 7px
+            )
+            content-box !important;
+    }
+
+    .volt-wired__scroll.has-native-bar::-webkit-scrollbar-track {
+        background: var(--wired-bar-track) !important;
+    }
+}
+
+.volt-wired--palette .volt-wired .volt-wired__body .volt-wired__input-limit,
+.volt-wired--palette .volt-wired__body .volt-wired__input-limit,
+.volt-wired.volt-wired--palette .volt-wired__body .volt-wired__input-limit {
+    color: var(--wired-ink) !important;
+}
+
+.volt-wired__shell-menu--illumina.volt-wired--palette {
+    border-color: var(--wired-split);
+    background: var(--wired-menu-edge);
+    color: var(--wired-ink);
+
+    .volt-wired__shell-menu-item,
+    .volt-wired__shell-menu-spacer {
+        background: var(--wired-menu);
+    }
+
+    .volt-wired__shell-menu-item:enabled:is(:hover, :focus-visible) {
+        background: var(--wired-menu-hover);
+    }
+
+    .volt-wired__shell-menu-spacer::before {
+        background: var(--wired-split);
+    }
+}
+
+.habbo-dropmenu--illumina.volt-wired--palette .habbo-dropmenu-item {
+    &:hover,
+    &.is-active {
+        background: var(--wired-list-hover);
+    }
+
+    &.is-selected {
+        background: var(--wired-list-selected);
+    }
 }

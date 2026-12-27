@@ -25,6 +25,7 @@ import { WiredSection, WiredSplitter } from '../WiredSection';
 import { WiredInputBorderSkin } from '../WiredInputBorderSkin';
 import { WiredVariablePicker } from '../WiredVariablePicker';
 import { buildWiredVariablePickerEntries, createFallbackVariableEntry, flattenWiredVariablePickerEntries, WiredVariablePickerUsage } from '../WiredVariablePickerData';
+import { useWiredPalette, useWiredPaletteLook, wiredPaletteAsset } from '../WiredPaletteContext';
 
 /**
  * The ValueOrVariable section of the official editors (AIR uiBuilder/presets/sections/ValueOrVariableSection.as:
@@ -197,6 +198,8 @@ export const WiredActionValueOrVariableSection: FC<WiredActionValueOrVariableSec
 
 /** AIR25 ValueOrVariableInputPreset: an editable number/name field with a reference chooser. */
 const NativeValueOrVariable: FC<WiredActionValueOrVariableSectionProps & { entries: ReturnType<typeof buildWiredVariablePickerEntries> }> = (props) => {
+    const palette = useWiredPalette();
+    const paletteLook = useWiredPaletteLook();
     const isTouch = IsTouchLayout(useVoltLayout());
     const { title, targetTitle, recentScope, option, literal, min, max, target, variableToken, entries, disabled = false, onOptionChange, onLiteralChange, onTargetChange, onVariableTokenChange, onValidityChange } = props;
     const targetTypes = props.targetTypes ?? ALL_TARGET_TYPES;
@@ -304,19 +307,19 @@ const NativeValueOrVariable: FC<WiredActionValueOrVariableSectionProps & { entri
                 <div ref={anchorRef} className={`volt-wired__input-box ${valid ? '' : 'is-invalid'}`} style={{ display: 'flex', justifyContent: 'flex-end', width: '100%' }}>
                     <input className="volt-wired__input-field volt-wired__input-field--stretch volt-wired__value-input" type="text" style={{ width: `calc(100% - ${option === WIRED_VALUE_OPTION_VARIABLE ? 46 : 27}px)` }} aria-label={title} disabled={disabled} value={text} onChange={event => edit(event.target.value)} />
                     <WiredFieldText text={text} />
-                    {option === WIRED_VALUE_OPTION_VARIABLE && <span title={target} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 19, minWidth: 19, zIndex: 1 }}><img src={{ furni: nativeFurniIcon, user: nativeUserIcon, global: nativeGlobalIcon, context: nativeContextIcon }[target]} alt={target} draggable={false} style={{ imageRendering: 'pixelated' }} /></span>}
+                    {option === WIRED_VALUE_OPTION_VARIABLE && <span title={target} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 19, minWidth: 19, zIndex: 1 }}><img src={wiredPaletteAsset(palette, `icon-source-${target === 'user' ? 'users' : target}`, { furni: nativeFurniIcon, user: nativeUserIcon, global: nativeGlobalIcon, context: nativeContextIcon }[target])} alt={target} draggable={false} style={{ imageRendering: 'pixelated' }} /></span>}
                     <button type="button" className="volt-wired__value-picker-btn" aria-label={localizeWithFallback('wiredfurni.params.variables.reference_value.popup', 'Choose variable')} disabled={disabled} onClick={toggle} style={{ width: 19, minWidth: 19, border: 0, background: 'transparent', zIndex: 1 }}>
                         <img src={variableIcon} alt="" draggable={false} style={{ imageRendering: 'pixelated' }} />
                     </button>
                 </div>
                 {open && !disabled && popupRect && portalTarget && createPortal(
-                    <div className="volt-wired volt-wired__variable-picker-portal">
+                    <div className={`volt-wired volt-wired__variable-picker-portal ${paletteLook.className}`} style={paletteLook.style}>
                         {/* AIR ValueOrVariablePopupPreset (uibuilder/presets/ValueOrVariablePopupPreset.as): the reference picker's
                             expanded view opens under the field with the field's width (configureExternalPopup, NewVariablePicker.as:355-383),
                             and the preset's header list sits above its tab row (L76-99). */}
                         <div ref={popupRef} role="dialog" aria-label={targetTitle} className="volt-wired__vpicker-expanded volt-wired__value-popup" style={{ left: popupRect.left, top: popupRect.top, width: popupRect.width, maxHeight: popupRect.maxHeight }}>
                             <WiredInputBorderSkin />
-                            <WiredSurfaceContext.Provider value={0xffffff}>
+                            <WiredSurfaceContext.Provider value={palette?.field ?? 0xffffff}>
                                 <div className="volt-wired__value-popup-header">
                                     {props.popupSources !== undefined ? <>
                                         {/* attachInputSource (L156-181): "Variable source:" in the soft text colour with the type selector at its

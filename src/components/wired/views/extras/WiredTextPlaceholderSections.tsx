@@ -3,8 +3,9 @@ import { LocalizeText } from '../../../../api';
 import { useWiredNative } from '../WiredNativeContext';
 import { WiredRadioGroup } from '../WiredOptions';
 import { WiredSection } from '../WiredSection';
-import { WIRED_ADVANCED_SURFACE_COLOR, WiredSurfaceContext, WiredText } from '../WiredText';
+import { WiredText } from '../WiredText';
 import { WiredTextInput } from '../WiredTextInput';
+import { useWiredPalette, WiredAdvancedSurface, wiredTones } from '../WiredPaletteContext';
 
 export const typedPlaceholderName = (value: string) => value.replace(/[^a-zA-Z0-9_ ]/g, '').replace(/ /g, '_').toLowerCase().slice(0, 32);
 /**
@@ -18,12 +19,13 @@ export const flatPlaceholderVariableName = (name: string) => name.replace('@', '
 /** AIR PlaceholderNameSection: 32-character field and selectable, two-line HTML preview at fontSize*3. */
 export const WiredPlaceholderNameSection: FC<{ name: string; onChange: (value: string) => void; capturer?: boolean }> = ({ name, onChange, capturer = false }) => {
     const native = useWiredNative();
+    const yellow = wiredTones(useWiredPalette()).yellow;
     const token = `${capturer ? '#' : '$'}(${name})`;
     const safe = token.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    const preview = LocalizeText('wiredfurni.params.texts.placeholder_preview', ['placeholder'], [safe]).replace(/#ffffaa/gi, native ? '#727514' : '#ffffaa');
+    const preview = LocalizeText('wiredfurni.params.texts.placeholder_preview', ['placeholder'], [safe]).replace(/#ffffaa/gi, native ? `#${yellow.toString(16).padStart(6, '0')}` : '#ffffaa');
     return <WiredSection title={LocalizeText(`wiredfurni.params.texts.${capturer ? 'capturer' : 'placeholder'}_name`)}>
         <WiredTextInput value={name} onChange={value => onChange(typedPlaceholderName(value))} maxLength={32} />
-        <div style={{ height: 36, marginTop: 5, font: '12px/14px Arial, sans-serif', userSelect: 'text', overflow: 'hidden' }} dangerouslySetInnerHTML={{ __html: preview }} />
+        <div style={{ height: 36, marginTop: 5, font: '12px/14px Arial, sans-serif', userSelect: 'text', overflow: 'hidden', color: 'var(--wired-ink, inherit)' }} dangerouslySetInnerHTML={{ __html: preview }} />
     </WiredSection>;
 };
 
@@ -42,4 +44,4 @@ export const WiredVariablePlaceholderModeSection: FC<{ input?: boolean; textual:
     ]} />
 </WiredSection>;
 
-export const WiredTextAlwaysAdvanced: FC<PropsWithChildren> = ({ children }) => useWiredNative() ? <WiredSurfaceContext.Provider value={WIRED_ADVANCED_SURFACE_COLOR}><div className="volt-wired__native-advanced-body">{children}</div></WiredSurfaceContext.Provider> : <>{children}</>;
+export const WiredTextAlwaysAdvanced: FC<PropsWithChildren> = ({ children }) => useWiredNative() ? <WiredAdvancedSurface><div className="volt-wired__native-advanced-body">{children}</div></WiredAdvancedSurface> : <>{children}</>;

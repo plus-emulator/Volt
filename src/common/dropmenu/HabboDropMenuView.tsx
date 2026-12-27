@@ -1,8 +1,8 @@
-import { CSSProperties, KeyboardEvent, PointerEvent, ReactNode, Ref, useCallback, useEffect, useId, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react';
+import { ComponentProps, CSSProperties, KeyboardEvent, PointerEvent, ReactNode, Ref, useCallback, useEffect, useId, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import illuminaAtlas from '../../assets/mod-tools/skins/habbo-illumina-light-skin.png';
 import illuminaXml from '../../assets/mod-tools/skins/skin-illumina-dropmenu.xml?raw';
-import { parseNativeSkin } from '../../components/mod-tools/native/NativeSkin';
+import { NativeSkin, parseNativeSkin } from '../../components/mod-tools/native/NativeSkin';
 import { NativeSkinView } from '../../components/mod-tools/native/NativeSkinView';
 import { NativeText } from '../native-text/NativeText';
 import ubuntuArrow from '../../assets/images/habbo-skin/slices/dropmenu-arrow.png';
@@ -19,6 +19,16 @@ interface DropMenuOption<T> {
     expandsAdvanced?: boolean;
 }
 
+/** Other pictures and colours for skin style 100. */
+export interface IlluminaMenuLook {
+    atlas: string;
+    skin: NativeSkin;
+    background: number;
+    text: Pick<ComponentProps<typeof NativeText>, 'textStyle' | 'overrides'>;
+    popupClassName: string;
+    popupStyle: CSSProperties;
+}
+
 interface HabboDropMenuViewProps<T> {
     label: string;
     options: readonly DropMenuOption<T>[];
@@ -32,6 +42,7 @@ interface HabboDropMenuViewProps<T> {
     advancedCaption?: string;
     /** AIR window-manager skin: Volter (0), Ubuntu (3), or Illumina (100). */
     skinStyle?: 0 | 3 | 100;
+    illuminaLook?: IlluminaMenuLook;
     /** Style 3: draw the closed caption and the item captions (u_regular labels) with the AIR text renderer. */
     nativeCaption?: boolean;
     className?: string;
@@ -54,14 +65,15 @@ interface PopupBounds {
 
 // T1e/P7: style-0 label field floor(13.95) + top/bottom margins 1/2.
 const VOLTER_ITEM_HEIGHT = 16;
-const ILLUMINA_SKIN = parseNativeSkin(illuminaXml);
-const ILLUMINA_LIST_SKIN = {
-    ...ILLUMINA_SKIN,
-    layouts: { ...ILLUMINA_SKIN.layouts, illumina_light_dropmenu_frame: {
-        ...ILLUMINA_SKIN.layouts.illumina_light_dropmenu_frame,
-        entities: ILLUMINA_SKIN.layouts.illumina_light_dropmenu_frame.entities.filter(entity => entity.name !== 'arrow')
+/** The frame of the open list has no arrow. */
+export const illuminaListSkin = (skin: NativeSkin): NativeSkin => ({
+    ...skin,
+    layouts: { ...skin.layouts, illumina_light_dropmenu_frame: {
+        ...skin.layouts.illumina_light_dropmenu_frame,
+        entities: skin.layouts.illumina_light_dropmenu_frame.entities.filter(entity => entity.name !== 'arrow')
     } }
-};
+});
+const ILLUMINA_LIST_SKIN = illuminaListSkin(parseNativeSkin(illuminaXml));
 const menuCaption = (label: string) => label.length > 200 ? label.slice(0, 200) + '...' : label;
 
 const ThumbSkin = ({ pressed, patternId }: { pressed: boolean; patternId: string }) => {
@@ -86,7 +98,7 @@ const ThumbSkin = ({ pressed, patternId }: { pressed: boolean; patternId: string
 };
 
 /** Native style-0 dropmenu; feature adapters own preference/domain values and saves. */
-export const HabboDropMenuView = <T extends string | number,>({ label, options: allOptions, value, onSelect, disabled = false, caption = '', displayCaption, advancedCaption, skinStyle = 0, nativeCaption = false, className = '', popupClassName = '', style, menuRef }: HabboDropMenuViewProps<T>): ReactNode => {
+export const HabboDropMenuView = <T extends string | number,>({ label, options: allOptions, value, onSelect, disabled = false, caption = '', displayCaption, advancedCaption, skinStyle = 0, illuminaLook, nativeCaption = false, className = '', popupClassName = '', style, menuRef }: HabboDropMenuViewProps<T>): ReactNode => {
     const id = useId();
     const [advancedExpanded, setAdvancedExpanded] = useState(false);
     const expandingRef = useRef(false);
@@ -317,19 +329,19 @@ export const HabboDropMenuView = <T extends string | number,>({ label, options: 
                 onClick={(event) => { if (event.detail === 0 && !isOpen) open(); }}
             >
                 <span className={'habbo-dropmenu-caption' + (isNativeUbuntuCaption ? ' is-native' : '')}>{skinStyle === 100 || isNativeUbuntuCaption
-                    ? <NativeText text={displayCaption ?? options[selectedIndex]?.label ?? caption} textStyle={isNativeUbuntuCaption ? 'u_regular' : 'il_regular'} background={0xffffff} />
+                    ? <NativeText text={displayCaption ?? options[selectedIndex]?.label ?? caption} textStyle={isNativeUbuntuCaption ? 'u_regular' : 'il_regular'} background={0xffffff} {...(illuminaLook && { ...illuminaLook.text, background: illuminaLook.background })} />
                     : displayCaption ?? options[selectedIndex]?.label ?? caption}</span>
                 {skinStyle !== 100 && <img className="habbo-dropmenu-arrow" src={skinStyle === 3 ? ubuntuArrow : arrow} alt="" />}
             </button>
             {isOpen && createPortal(
                 <div
                     ref={popupRef}
-                    className={'habbo-dropmenu-popup' + skinClass + ' ' + popupClassName}
-                    style={popup}
+                    className={'habbo-dropmenu-popup' + skinClass + ' ' + popupClassName + ' ' + (illuminaLook?.popupClassName ?? '')}
+                    style={{ ...illuminaLook?.popupStyle, ...popup }}
                     onKeyDown={onKeyDown}
                     onPointerDown={(event) => { event.preventDefault(); event.stopPropagation(); }}
                 >
-                    {skinStyle === 100 && <NativeSkinView atlas={illuminaAtlas} skin={ILLUMINA_LIST_SKIN}
+                    {skinStyle === 100 && <NativeSkinView atlas={illuminaLook?.atlas ?? illuminaAtlas} skin={illuminaLook?.skin ?? ILLUMINA_LIST_SKIN}
                         layout="illumina_light_dropmenu_frame" width={popup.width} height={popup.height} style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }} />}
                     <div
                         ref={viewportRef}
@@ -351,7 +363,7 @@ export const HabboDropMenuView = <T extends string | number,>({ label, options: 
                             >
                                 {/* The row draws the hover and selection colour, so the text stays transparent over it. */}
                                 <span>{skinStyle === 100 || isNativeUbuntuCaption
-                                    ? <NativeText transparent background={0xffffff} text={menuCaption(option.label)} textStyle={skinStyle === 100 ? 'il_regular' : 'u_regular'} />
+                                    ? <NativeText transparent background={0xffffff} text={menuCaption(option.label)} textStyle={skinStyle === 100 ? 'il_regular' : 'u_regular'} {...(illuminaLook && { ...illuminaLook.text, background: illuminaLook.background })} />
                                     : menuCaption(option.label)}</span>
                             </div>
                         ))}

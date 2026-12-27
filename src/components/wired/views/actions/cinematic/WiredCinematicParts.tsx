@@ -16,8 +16,6 @@ import {
     WiredValueTargetType
 } from '../WiredActionValueOrVariableSection';
 
-/** WiredStyle.warningTextColor of the light styles. */
-export const WIRED_WARNING_TEXT_COLOR = 0xb45f06;
 
 export const CINEMATIC_VIEWERS: WiredAdvancedSourceRow = { kind: 'users', slot: 0, title: 'wiredfurni.params.cinematic.viewers' };
 

@@ -18,6 +18,7 @@ import { useWiredNative } from './WiredNativeContext';
 import { WiredSection } from './WiredSection';
 import { WiredShellButton } from './WiredShellHeaderView';
 import { WiredCenteredText } from './WiredText';
+import { useWiredPalette, wiredPaletteAsset } from './WiredPaletteContext';
 
 export const FURNI_SOURCES = [
     { value: 100, label: 'wiredfurni.params.sources.furni.100' },
@@ -367,6 +368,7 @@ const SOURCE_BUTTON_HEIGHT = 20;
  */
 export const WiredSourceRow: FC<{ label: string; onPrevious: () => void; onNext: () => void; disabled?: boolean }> = ({ label, onPrevious, onNext, disabled = false }) =>
 {
+    const palette = useWiredPalette();
     const labelRef = useRef<HTMLSpanElement>(null);
     const [labelHeight, setLabelHeight] = useState(16);
 
@@ -389,7 +391,7 @@ export const WiredSourceRow: FC<{ label: string; onPrevious: () => void; onNext:
     return (
         <div className="volt-wired__slider-row volt-wired__source-row" style={{ height: rowHeight + 8 }}>
             <WiredShellButton className="volt-wired__icon-button" shellStyle="illumina" style={{ marginTop: buttonTop }} disabled={disabled} onClick={onPrevious}>
-                <img alt="" draggable={false} src={arrowLeft} />
+                <img alt="" draggable={false} src={wiredPaletteAsset(palette, 'arrow-left', arrowLeft)} />
             </WiredShellButton>
             <span className="volt-wired__source-label" style={{ marginTop: Math.trunc((rowHeight - labelHeight) / 2) }}>
                 <span ref={labelRef} className="volt-wired__source-label-text">
@@ -397,7 +399,7 @@ export const WiredSourceRow: FC<{ label: string; onPrevious: () => void; onNext:
                 </span>
             </span>
             <WiredShellButton className="volt-wired__icon-button" shellStyle="illumina" style={{ marginTop: buttonTop }} disabled={disabled} onClick={onNext}>
-                <img alt="" draggable={false} src={arrowRight} />
+                <img alt="" draggable={false} src={wiredPaletteAsset(palette, 'arrow-right', arrowRight)} />
             </WiredShellButton>
         </div>
     );

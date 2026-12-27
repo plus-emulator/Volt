@@ -19,7 +19,6 @@ import { registerSharedHook } from '@/state/useSharedHook';
 import wiredNotificationIcon from '../../assets/images/wiredtools/icon_wired_notification.png';
 import {
     createPacketCooldownGate,
-    GetConfigurationValue,
     GetRoomSession,
     LocalizeText,
     localizeWithFallback,
@@ -139,6 +138,8 @@ const PLAYTEST_TEXTS = {
 } as const;
 
 const getCurrentUnixTime = () => Math.floor(Date.now() / 1000);
+const ACTIVE_WIRED_STYLE: WiredShellStyle = 'illumina';
+
 const DEFAULT_ACCOUNT_PREFERENCES: IWiredAccountPreferences = {
     showToolbarButton: false,
     showInspectButton: false,
@@ -174,9 +175,7 @@ export const useWiredToolsStore = () => {
     const { roomSession = null } = useRoom();
     const { simpleAlert = null, showSingleBubble = null } = useNotification();
     const [accountPreferences, setAccountPreferences] = useState<IWiredAccountPreferences>(DEFAULT_ACCOUNT_PREFERENCES);
-    const [activeWiredStyle, setActiveWiredStyle] = useState<WiredShellStyle>('illumina');
     const accountPreferencesRef = useRef(DEFAULT_ACCOUNT_PREFERENCES);
-    const previousWiredStyleRef = useRef<WiredStyleName>('volter');
     const [roomSettings, setRoomSettings] = useState<IWiredRoomSettings>(DEFAULT_ROOM_SETTINGS);
     const [userVariableDefinitions, setUserVariableDefinitions] = useState<IWiredUserVariableDefinition[]>([]);
     const [userVariableAssignments, setUserVariableAssignments] = useState<Record<number, IWiredUserVariableAssignment[]>>({});
@@ -199,16 +198,6 @@ export const useWiredToolsStore = () => {
             SendMessageComposer(new WiredUserVariablesRequest64Composer());
         });
     }, [roomSettings.canInspect]);
-
-    const applyWiredStylePreference = useCallback((value: unknown) => {
-        const style = normalizeWiredStyle(value);
-
-        if (style === previousWiredStyleRef.current) return;
-
-        previousWiredStyleRef.current = style;
-
-        if (GetConfigurationValue<boolean>('wired.ui_picker_enabled', false)) setActiveWiredStyle(style || 'volter');
-    }, []);
 
     const showPlayTestNotice = useCallback(
         (kind: keyof typeof PLAYTEST_TEXTS) => {
@@ -236,7 +225,6 @@ export const useWiredToolsStore = () => {
         };
 
         accountPreferencesRef.current = preferences;
-        applyWiredStylePreference(preferences.wiredStyle);
         setAccountPreferences(preferences);
     });
 
@@ -342,8 +330,6 @@ export const useWiredToolsStore = () => {
                     ? { ...partialPreferences, wiredStyle: normalizeWiredStyle(partialPreferences.wiredStyle) }
                     : partialPreferences;
 
-            if ('wiredStyle' in preferences) applyWiredStylePreference(preferences.wiredStyle);
-
             const previous = accountPreferencesRef.current;
             const next = { ...previous, ...preferences };
 
@@ -355,7 +341,7 @@ export const useWiredToolsStore = () => {
                 new WiredMenuSettingsComposer(next.showToolbarButton, next.showInspectButton, next.playTestMode, next.wiredWhisperDisabled, next.showSystemNotifications, next.wiredStyle)
             );
         },
-        [applyWiredStylePreference, showPlayTestNotice]
+        [showPlayTestNotice]
     );
 
     const togglePlayTestMode = useCallback(
@@ -737,7 +723,7 @@ export const useWiredToolsStore = () => {
 
     return {
         accountPreferences,
-        activeWiredStyle,
+        activeWiredStyle: ACTIVE_WIRED_STYLE,
         roomSettings,
         showInspectButton,
         showToolbarButton,
