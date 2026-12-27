@@ -117,7 +117,7 @@ export const FriendsListGroupItemView: FC<{ friend: MessengerFriend; selected: b
 
     const stop = (event: MouseEvent<HTMLElement>) => event.stopPropagation();
     const relationshipName = ['none', 'heart', 'smile', 'bobba'][friend.relationshipStatus] ?? 'none';
-    const hasRelationship = friend.id > 0 && GetConfigurationValue<boolean>('relationship.status.enabled', false);
+    const hasRelationship = friend.id > 0 && GetConfigurationValue<boolean>('relationship.status.enabled', true);
     const hasChat = friend.online || (GetConfigurationValue<boolean>('friend_list.persistent_message_status.enabled', false) && (friend.persistedMessageUser || friend.pocketHabboUser));
     const name = friend.realName ? `${friend.name} (${friend.realName})` : friend.name;
     const setRelationship = (type: number) => {
