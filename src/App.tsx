@@ -62,6 +62,7 @@ const clearAccountStorage = () => {
 
 export const App: FC<{}> = (props) => {
     // Every part reads its hotel texts while it draws, so drawing from the root shows the new ones.
+    // This needs parts that the React compiler does not cache.
     useSyncExternalStore(subscribeHotelTexts, getHotelTextsRevision);
 
     const connectionState = useConnectionState();
