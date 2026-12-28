@@ -303,7 +303,7 @@ const useChatWidgetState = () => {
                 chatMessage.text = newText;
                 chatMessage.formattedText = RoomChatFormatter(newText);
                 redrawMessage(chatMessage, roomToken);
-                updateChatEntry(chatEntryId, { changedMessage: chatMessage.formattedText, originalText: chatMessage.originalText });
+                if (chatEntryId >= 0) updateChatEntry(chatEntryId, { changedMessage: chatMessage.formattedText, originalText: chatMessage.originalText });
             });
         }
 
