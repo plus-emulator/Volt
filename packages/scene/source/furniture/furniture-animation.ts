@@ -1,3 +1,4 @@
+import type { FloorFurniture } from '@volt/world';
 import { type JsonObject, mapNumberedEntries, readNumber, readObject, readObjects } from '../json-object.ts';
 
 interface AnimationFrame {
@@ -14,6 +15,8 @@ interface LayerAnimation {
 
 export type Animation = ReadonlyMap<number, LayerAnimation>;
 
+const ROLLING_ANIMATION = 2;
+const ROLLING_FRAMES = 15;
 const FIRST_FRAME: AnimationFrame = { frameNumber: 0, x: 0, y: 0 };
 
 const readFrame = ({ id, x, y }: JsonObject): AnimationFrame => ({
@@ -35,6 +38,9 @@ const readLayerAnimation = ({ frameRepeat, frameSequences, loopCount }: JsonObje
 
 export const readAnimations = (animations: unknown): ReadonlyMap<number, Animation> =>
   mapNumberedEntries(animations, ({ layers }) => mapNumberedEntries(readObject(layers), readLayerAnimation));
+
+export const chooseAnimationNumber = ({ rolledAt, state }: FloorFurniture, elapsedFrames: number): number =>
+  rolledAt !== undefined && elapsedFrames < ROLLING_FRAMES ? ROLLING_ANIMATION : Number.parseInt(state, 10) || 0;
 
 export const findAnimationFrame = (layer: LayerAnimation | undefined, elapsedFrames: number): AnimationFrame => {
   if (!layer) return FIRST_FRAME;

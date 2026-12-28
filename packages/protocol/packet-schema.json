@@ -28,6 +28,11 @@
       "usagePolicy": "integer",
       "ownerId": "integer"
     },
+    "RollerCargo": {
+      "furnitureId": "integer",
+      "fromZ": "decimal",
+      "toZ": "decimal"
+    },
     "HiddenArea": {
       "furnitureId": "integer",
       "isOn": "boolean",
@@ -198,6 +203,18 @@
       "fields": {
         "width": "integer",
         "stackingCodes": "short[]"
+      }
+    },
+    "objectsRolled": {
+      "header": 289,
+      "fields": {
+        "fromX": "integer",
+        "fromY": "integer",
+        "toX": "integer",
+        "toY": "integer",
+        "cargo": "RollerCargo[]",
+        "rollerId": "integer",
+        "rider": "OptionalRider"
       }
     },
     "stackingChanged": {

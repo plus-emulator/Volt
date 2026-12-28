@@ -1,5 +1,6 @@
 import { readAvatarDetails } from '../avatar-details.ts';
 import { readFurnitureState } from '../furniture-state.ts';
+import { readOptionalRider } from '../roller-rider.ts';
 import { readOwnedFurniture } from '../owned-furniture.ts';
 import { readRoomListing } from '../room-listing.ts';
 import { readStackingChanges } from '../stacking-changes.ts';
@@ -8,6 +9,7 @@ import type {
   FurnitureOwner,
   FloorFurniture,
   WallFurniture,
+  RollerCargo,
   HiddenArea,
   Avatar,
   AvatarStatus,
@@ -43,6 +45,12 @@ const readWallFurniture = (reader: PacketReader): WallFurniture => ({
   secondsToExpiration: reader.readInteger(),
   usagePolicy: reader.readInteger(),
   ownerId: reader.readInteger(),
+});
+
+const readRollerCargo = (reader: PacketReader): RollerCargo => ({
+  furnitureId: reader.readInteger(),
+  fromZ: reader.readDecimal(),
+  toZ: reader.readDecimal(),
 });
 
 const readHiddenArea = (reader: PacketReader): HiddenArea => ({
@@ -179,6 +187,20 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
         kind: 'stackingListed',
         width: reader.readInteger(),
         stackingCodes: reader.readList((entry) => entry.readShort()),
+      }),
+    ],
+
+    [
+      289,
+      (reader) => ({
+        kind: 'objectsRolled',
+        fromX: reader.readInteger(),
+        fromY: reader.readInteger(),
+        toX: reader.readInteger(),
+        toY: reader.readInteger(),
+        cargo: reader.readList(readRollerCargo),
+        rollerId: reader.readInteger(),
+        rider: readOptionalRider(reader),
       }),
     ],
 

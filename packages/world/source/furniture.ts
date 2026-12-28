@@ -1,16 +1,16 @@
-import type { Position } from './avatar.ts';
+import type { Movement } from './movement.ts';
 
 export interface FurnitureReference {
   readonly kind: 'floor' | 'wall';
   readonly id: number;
 }
 
-export interface FloorFurniture {
+export interface FloorFurniture extends Movement {
   readonly id: number;
   readonly typeId: number;
-  readonly position: Position;
   readonly rotation: number;
   readonly state: string;
+  readonly rolledAt: number | undefined;
 }
 
 export interface WallSpot {

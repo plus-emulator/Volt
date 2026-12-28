@@ -39,7 +39,7 @@ export class FloorCarrier {
     const origin = this.#room.floorFurniture.get(furniture.id);
     const canKeepRotation = origin !== undefined || art.rotations.includes(furniture.rotation);
     const rotation = canKeepRotation ? furniture.rotation : (art.rotations[0] ?? 0);
-    this.#cargo = { art, origin, furniture: { ...furniture, rotation } };
+    this.#cargo = { art, origin, furniture: { ...furniture, rotation, step: undefined } };
     this.#fit();
   }
 

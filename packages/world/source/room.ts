@@ -172,9 +172,9 @@ export class Room {
     this.#announce({ kind: 'furniture', furniture: { kind: 'floor', id: furniture.id } });
   }
 
-  changeFloorFurnitureState(id: number, state: string): void {
+  changeFloorFurniture(id: number, change: Partial<FloorFurniture>): void {
     const furniture = this.#floorFurniture.get(id);
-    if (furniture) this.placeFloorFurniture({ ...furniture, state });
+    if (furniture) this.placeFloorFurniture({ ...furniture, ...change });
   }
 
   removeFloorFurniture(id: number): void {

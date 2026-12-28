@@ -22,11 +22,12 @@ const ARMS: readonly BodyRegion[] = ['leftArm', 'rightArm'];
 const LEFT_SIDE: readonly BodyRegion[] = ['leftArm', 'leftItem'];
 const RIGHT_SIDE: readonly BodyRegion[] = ['rightArm', 'rightItem'];
 const HEAD: readonly BodyRegion[] = ['head'];
-const WHOLE_BODY: readonly BodyRegion[] = ['torso', 'head', ...ARMS];
+const TRUNK: readonly BodyRegion[] = ['torso', ...ARMS];
+const WHOLE_BODY: readonly BodyRegion[] = [...TRUNK, ...HEAD];
 
 const ACTIONS_BY_STRENGTH = {
-  lay: { artCode: 'lay', regions: WHOLE_BODY },
-  sit: { artCode: 'sit', regions: ['torso', ...ARMS] },
+  lay: { artCode: 'lay', regions: TRUNK },
+  sit: { artCode: 'sit', regions: TRUNK },
   useItem: { artCode: 'drk', regions: RIGHT_SIDE },
   respect: { artCode: 'respect', regions: LEFT_SIDE, framesPerStep: 15 },
   wave: { artCode: 'wav', regions: LEFT_SIDE },
@@ -50,6 +51,21 @@ const ACTIONS: readonly (readonly [string, BodyAction])[] = Object.entries(ACTIO
 
 const STANDING: RegionPose = { artCode: 'std', frameNumber: 0, shiftX: 0, shiftY: 0, turn: 0 };
 
+const LYING_HEAD_ART: Readonly<Record<string, string>> = {
+  spk: 'lsp',
+  sml: 'lsm',
+  agr: 'lag',
+  srp: 'lsr',
+  sad: 'lsa',
+  eyb: 'ley',
+};
+
+const layHead = (pose: RegionPose): RegionPose => ({
+  ...pose,
+  artCode: LYING_HEAD_ART[pose.artCode] ?? ACTIONS_BY_STRENGTH.lay.artCode,
+  shiftY: 0,
+});
+
 const poseRegion = (region: BodyRegion, activeActions: ReadonlySet<string>, frameNumber: number): RegionPose => {
   const action = ACTIONS.find(([name, { regions }]) => activeActions.has(name) && regions.includes(region))?.[1];
   if (!action) return STANDING;
@@ -69,7 +85,10 @@ const mapRegions = (poseOf: (region: BodyRegion) => RegionPose): BodyPose => ({
 });
 
 export const poseActions = (activeActions: ReadonlySet<ActionName>, frameNumber: number): BodyPose =>
-  mapRegions((region) => poseRegion(region, activeActions, frameNumber));
+  mapRegions((region) => {
+    const pose = poseRegion(region, activeActions, frameNumber);
+    return region === 'head' && activeActions.has('lay') ? layHead(pose) : pose;
+  });
 
 export const poseFrame = (regions: ReadonlyMap<string, RegionPose>): BodyPose =>
   mapRegions((region) => regions.get(region.toLowerCase()) ?? STANDING);

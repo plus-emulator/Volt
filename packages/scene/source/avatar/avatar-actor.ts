@@ -1,4 +1,4 @@
-import { type Avatar, type Expression, isStepFinished, locateAvatar, type Position, type Speech } from '@volt/world';
+import { type Avatar, type Expression, isMoving, locate, type Position, type Speech } from '@volt/world';
 import { findFrameStart, readClockFrame } from '../animation-clock.ts';
 import type { Sprite, SpriteImage } from '../sprite.ts';
 import { type AvatarMarks, findNapChange, placeHeart, placeNapMark, placeTypingMark } from './avatar-marks.ts';
@@ -76,7 +76,7 @@ export class AvatarActor {
   }
 
   update(now: number, marks: AvatarMarks): void {
-    this.#position = locateAvatar(this.#avatar, now);
+    this.#position = locate(this.#avatar, now);
     this.#updateMood(now);
     if (!this.#art) {
       this.#nextChangeAt = Number.POSITIVE_INFINITY;
@@ -143,7 +143,6 @@ export class AvatarActor {
   }
 
   #findMovementChange(now: number): number {
-    const { step } = this.#avatar;
-    return step && !isStepFinished(step, now) ? now : Number.POSITIVE_INFINITY;
+    return isMoving(this.#avatar, now) ? now : Number.POSITIVE_INFINITY;
   }
 }

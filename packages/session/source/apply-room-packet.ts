@@ -15,6 +15,7 @@ import {
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 import { EXPRESSION_NAMES } from './expression-names.ts';
 import { readAvatarStatus, readSignNumber } from './read-avatar-status.ts';
+import { applyRoll } from './apply-roll.ts';
 import { readWallSpot } from './wall-spot.ts';
 
 const WRONG_PASSWORD_ERROR = -100_002;
@@ -28,6 +29,8 @@ const readFloorFurniture = ({ id, typeId, x, y, z, rotation, state }: FurnitureE
   position: { x, y, z },
   rotation,
   state: state.value,
+  step: undefined,
+  rolledAt: undefined,
 });
 
 const readWallFurniture = ({ id, typeId, wallPosition, state }: WallEntry): WallFurniture => ({
@@ -91,8 +94,9 @@ const ROOM_PACKET_APPLIERS: PacketAppliers<Room> = {
   floorFurnitureAdded: (room, { furniture }) => room.placeFloorFurniture(readFloorFurniture(furniture)),
   floorFurnitureUpdated: (room, { furniture }) => room.placeFloorFurniture(readFloorFurniture(furniture)),
   floorFurnitureStateChanged: (room, { furnitureId, state }) =>
-    room.changeFloorFurnitureState(furnitureId, state.value),
+    room.changeFloorFurniture(furnitureId, { state: state.value }),
   floorFurnitureRemoved: (room, { furnitureId }) => room.removeFloorFurniture(furnitureId),
+  objectsRolled: applyRoll,
   wallFurnitureListed: (room, { furniture }) => {
     for (const entry of furniture) room.placeWallFurniture(readWallFurniture(entry));
   },
@@ -104,7 +108,7 @@ const ROOM_PACKET_APPLIERS: PacketAppliers<Room> = {
   },
   avatarStatusesChanged: (room, { statuses }, now) => {
     for (const status of statuses) {
-      room.changeAvatar(status.roomIndex, readAvatarStatus(status, now));
+      room.changeAvatar(status.roomIndex, readAvatarStatus(status, room.avatars.get(status.roomIndex), now));
       const signNumber = readSignNumber(status);
       if (signNumber !== undefined) room.express(status.roomIndex, { name: 'sign', signNumber });
     }

@@ -1,5 +1,5 @@
 import type { FloorFurniture, FurnitureReference } from '@volt/world';
-import { findAnimationFrame } from './furniture-animation.ts';
+import { type Animation, findAnimationFrame } from './furniture-animation.ts';
 import { chooseDirection, type FurnitureArt, type Layer } from './furniture-art.ts';
 import { DEPTH_PER_TILE, measureDepth, projectPosition } from '../projection.ts';
 import type { Sprite } from '../sprite.ts';
@@ -17,11 +17,10 @@ export interface FurniturePose {
   readonly furniture: PositionedFurniture;
   readonly art: FurnitureArt;
   readonly colorNumber: number;
+  readonly animation: Animation | undefined;
   readonly elapsedFrames: number;
   readonly opacity: number;
 }
-
-export const readAnimationNumber = (state: string): number => Number.parseInt(state, 10) || 0;
 
 const composeShadow = ({ art, furniture, opacity }: FurniturePose): Sprite | undefined => {
   const direction = chooseDirection(art, furniture.rotation);
@@ -36,9 +35,8 @@ const composeShadow = ({ art, furniture, opacity }: FurniturePose): Sprite | und
 };
 
 const composeLayer = (pose: FurniturePose, layer: Layer, layerIndex: number): Sprite | undefined => {
-  const { art, colorNumber, elapsedFrames, furniture, kind, opacity } = pose;
+  const { animation, art, colorNumber, elapsedFrames, furniture, kind, opacity } = pose;
   const direction = chooseDirection(art, furniture.rotation);
-  const animation = art.animations.get(readAnimationNumber(furniture.state));
   const { frameNumber, x, y } = findAnimationFrame(animation?.get(layerIndex), elapsedFrames);
   const asset = art.assets.get(`${art.name}_64_${LAYER_LETTERS[layerIndex]}_${direction}_${frameNumber}`);
   if (!asset) return undefined;

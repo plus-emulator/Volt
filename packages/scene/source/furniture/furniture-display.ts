@@ -1,10 +1,10 @@
-import type { FurnitureReference, Posture, Tile } from '@volt/world';
+import { type FurnitureReference, isMoving, locate, type Posture, type Tile } from '@volt/world';
 import { findFrameStart, readClockFrame } from '../animation-clock.ts';
 import type { Point } from '../projection.ts';
 import type { Sprite } from '../sprite.ts';
-import { composeFurniture, type PositionedFurniture, readAnimationNumber } from './compose-furniture.ts';
+import { composeFurniture, type PositionedFurniture } from './compose-furniture.ts';
 import { findSeatTile } from './find-seat-tile.ts';
-import { findNextChange } from './furniture-animation.ts';
+import { chooseAnimationNumber, findNextChange } from './furniture-animation.ts';
 import type { FurnitureArt } from './furniture-art.ts';
 
 export interface FurnitureLook {
@@ -118,7 +118,8 @@ export class FurnitureDisplay {
 
   #place(furniture: PositionedFurniture, look: FurnitureLook): void {
     const previous = this.#placedFurniture.get(furniture.id);
-    const isSameState = previous?.furniture.state === furniture.state;
+    const isSameState =
+      previous?.furniture.state === furniture.state && previous.furniture.rolledAt === furniture.rolledAt;
     this.#placedFurniture.set(furniture.id, {
       furniture,
       look,
@@ -133,14 +134,25 @@ export class FurnitureDisplay {
     const clockFrame = readClockFrame(now);
     const startFrame = animationStart ?? clockFrame;
     const elapsedFrames = clockFrame - startFrame;
-    const animation = look.art.animations.get(readAnimationNumber(furniture.state));
+    const animationNumber = chooseAnimationNumber(furniture, elapsedFrames);
+    const animation = look.art.animations.get(animationNumber);
+    const shownFurniture = { ...furniture, position: locate(furniture, now) };
     const opacity = this.#preview?.id === furniture.id ? PREVIEW_OPACITY : 1;
     return {
       furniture,
       look,
       animationStart: startFrame,
-      sprites: composeFurniture({ kind: this.#options.kind, furniture, ...look, elapsedFrames, opacity }),
-      nextChangeAt: findFrameStart(startFrame + findNextChange(animation, elapsedFrames)),
+      sprites: composeFurniture({
+        kind: this.#options.kind,
+        furniture: shownFurniture,
+        ...look,
+        animation,
+        elapsedFrames,
+        opacity,
+      }),
+      nextChangeAt: isMoving(furniture, now)
+        ? now
+        : findFrameStart(startFrame + findNextChange(animation, elapsedFrames)),
     };
   }
 }

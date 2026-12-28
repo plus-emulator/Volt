@@ -107,6 +107,14 @@ export class FurnitureBuilder {
       return;
     }
     const { id, state, typeId } = owned;
-    void floorCarrier.carry({ id, typeId, state, rotation, position: { x: 0, y: 0, z: 0 } });
+    void floorCarrier.carry({
+      id,
+      typeId,
+      state,
+      rotation,
+      position: { x: 0, y: 0, z: 0 },
+      step: undefined,
+      rolledAt: undefined,
+    });
   }
 }

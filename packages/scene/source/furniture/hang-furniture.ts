@@ -19,6 +19,8 @@ export const hangFurniture = (
     id,
     typeId,
     state,
+    step: undefined,
+    rolledAt: undefined,
     rotation: isLeft ? LEFT_WALL_ROTATION : RIGHT_WALL_ROTATION,
     position: isLeft
       ? { x: x + 0.5, y: y + 0.5 - stepsAcross / wallStepsPerTile, z }

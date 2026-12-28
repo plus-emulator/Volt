@@ -1,5 +1,6 @@
 import type { AvatarDetails } from '../avatar-details.ts';
 import type { FurnitureState } from '../furniture-state.ts';
+import type { OptionalRider } from '../roller-rider.ts';
 import type { OwnedFurniture } from '../owned-furniture.ts';
 import type { RoomListing } from '../room-listing.ts';
 import type { StackingChanges } from '../stacking-changes.ts';
@@ -32,6 +33,12 @@ export interface WallFurniture {
   readonly secondsToExpiration: number;
   readonly usagePolicy: number;
   readonly ownerId: number;
+}
+
+export interface RollerCargo {
+  readonly furnitureId: number;
+  readonly fromZ: number;
+  readonly toZ: number;
 }
 
 export interface HiddenArea {
@@ -189,6 +196,17 @@ export interface StackingListedPacket {
   readonly kind: 'stackingListed';
   readonly width: number;
   readonly stackingCodes: readonly number[];
+}
+
+export interface ObjectsRolledPacket {
+  readonly kind: 'objectsRolled';
+  readonly fromX: number;
+  readonly fromY: number;
+  readonly toX: number;
+  readonly toY: number;
+  readonly cargo: readonly RollerCargo[];
+  readonly rollerId: number;
+  readonly rider: OptionalRider;
 }
 
 export interface StackingChangedPacket {
@@ -409,6 +427,7 @@ export type IncomingPacket =
   | BuildingAllowedPacket
   | BuildingForbiddenPacket
   | StackingListedPacket
+  | ObjectsRolledPacket
   | StackingChangedPacket
   | InventoryListedPacket
   | InventoryAddedPacket

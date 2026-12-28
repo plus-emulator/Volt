@@ -1,5 +1,5 @@
 import type { AvatarStatus } from '@volt/protocol';
-import type { AvatarPlacement, Position, Posture } from '@volt/world';
+import type { AvatarPlacement, Movement, Position, Posture } from '@volt/world';
 
 const parseActions = (status: string): ReadonlyMap<string, string> =>
   new Map(
@@ -28,12 +28,24 @@ export const readSignNumber = ({ status }: AvatarStatus): number | undefined => 
   return signNumber === undefined ? undefined : Number(signNumber);
 };
 
-export const readAvatarStatus = (avatar: AvatarStatus, now: number): AvatarPlacement => {
+const readMovement = ({ x, y, z }: AvatarStatus, destination: string | undefined, now: number): Movement => ({
+  position: destination === undefined ? { x, y, z } : parsePosition(destination),
+  step: destination === undefined ? undefined : { origin: { x, y, z }, startedAt: now },
+});
+
+const continueStep = (previous: Movement | undefined, movement: Movement): Movement => {
+  const isArriving = previous?.position.x === movement.position.x && previous.position.y === movement.position.y;
+  return isArriving && !movement.step ? { ...movement, step: previous.step } : movement;
+};
+
+export const readAvatarStatus = (
+  avatar: AvatarStatus,
+  previous: Movement | undefined,
+  now: number,
+): AvatarPlacement => {
   const actions = parseActions(avatar.status);
-  const destination = actions.get('mv');
   return {
-    position: { x: avatar.x, y: avatar.y, z: avatar.z },
-    step: destination === undefined ? undefined : { destination: parsePosition(destination), startedAt: now },
+    ...continueStep(previous, readMovement(avatar, actions.get('mv'), now)),
     posture: choosePosture(actions),
     postureHeight: Number.parseFloat(actions.get('sit') ?? actions.get('lay') ?? '0'),
     headRotation: avatar.headRotation,
