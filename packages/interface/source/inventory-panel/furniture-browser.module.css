@@ -1,0 +1,15 @@
+@layer components {
+  .browser {
+    display: grid;
+    gap: 0.5rem;
+    min-inline-size: 18.75rem;
+    padding: 0.5rem;
+  }
+
+  .notice {
+    display: grid;
+    place-items: center;
+    block-size: 18rem;
+    margin: 0;
+  }
+}

@@ -1,0 +1,21 @@
+import type { Element as SolidElement } from 'solid-js';
+import styles from './push-button.module.css';
+
+interface PushButtonProps {
+  readonly children: SolidElement;
+  readonly isDisabled?: boolean;
+  readonly isPressed?: boolean;
+  readonly onPress: () => void;
+}
+
+export const PushButton = (props: PushButtonProps) => (
+  <button
+    class={styles['button']}
+    type="button"
+    disabled={props.isDisabled}
+    aria-pressed={props.isPressed ? 'true' : undefined}
+    onClick={() => props.onPress()}
+  >
+    {props.children}
+  </button>
+);

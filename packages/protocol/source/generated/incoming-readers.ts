@@ -1,5 +1,7 @@
 import { readAvatarDetails } from '../avatar-details.ts';
 import { readFurnitureState } from '../furniture-state.ts';
+import { readOwnedFurniture } from '../owned-furniture.ts';
+import { readStackingChanges } from '../stacking-changes.ts';
 import type { PacketReader } from '../packet-reader.ts';
 import type {
   FurnitureOwner,
@@ -135,6 +137,42 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
         floorThickness: reader.readInteger(),
       }),
     ],
+
+    [142, (reader) => ({ kind: 'buildingAllowed', roomId: reader.readInteger(), rightsLevel: reader.readInteger() })],
+
+    [1279, (reader) => ({ kind: 'buildingForbidden', roomId: reader.readInteger() })],
+
+    [
+      3448,
+      (reader) => ({
+        kind: 'stackingListed',
+        width: reader.readInteger(),
+        stackingCodes: reader.readList((entry) => entry.readShort()),
+      }),
+    ],
+
+    [361, (reader) => ({ kind: 'stackingChanged', changes: readStackingChanges(reader) })],
+
+    [
+      1748,
+      (reader) => ({
+        kind: 'inventoryListed',
+        pageCount: reader.readInteger(),
+        pageNumber: reader.readInteger(),
+        furniture: reader.readList(readOwnedFurniture),
+      }),
+    ],
+
+    [2957, (reader) => ({ kind: 'inventoryAdded', furniture: reader.readList(readOwnedFurniture) })],
+
+    [1825, (reader) => ({ kind: 'inventoryRemoved', furnitureId: reader.readInteger() })],
+
+    [
+      2856,
+      (reader) => ({ kind: 'inventoryBatchRemoved', furnitureIds: reader.readList((entry) => entry.readInteger()) }),
+    ],
+
+    [57, () => ({ kind: 'inventoryOutdated' })],
 
     [
       3852,

@@ -6,6 +6,9 @@
     --color-text-on-backdrop: #f2f5f7;
     --color-field: #e4e4e4;
     --color-field-border: #000;
+    --color-field-hovered: #fff;
+    --color-panel: #d3dbe0;
+    --color-panel-header: #2f6982;
     --color-text-on-field: #16191c;
     --color-placeholder: #5a6066;
     --color-bubble: #fff;

@@ -26,11 +26,11 @@ export class FloorPlan {
     return Math.max(0, ...this.#heights);
   }
 
-  hasTile(x: number, y: number): boolean {
-    return this.heightAt(x, y) !== undefined;
+  get levels(): readonly number[] {
+    return Array.from({ length: this.highestTile + 1 }, (_level, depth) => this.highestTile - depth);
   }
 
-  heightAt(x: number, y: number): number | undefined {
+  heightAt({ x, y }: Tile): number | undefined {
     if (x < 0 || y < 0 || x >= this.width || y >= this.length) return undefined;
     const height = this.#heights[y * this.width + x];
     return height === VOID_HEIGHT ? undefined : height;

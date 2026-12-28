@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { packFurnitureNames } from './pack-furniture-names.ts';
+import { packFurnitureTitles } from './pack-furniture-titles.ts';
 import { packWardrobe } from './pack-wardrobe.ts';
 import { loadJson } from './read-json.ts';
 
@@ -15,5 +16,6 @@ if (!furnitureCatalogue || !figureCatalogue || !figureMap) throw new Error('The 
 await mkdir(outputFolder, { recursive: true });
 await Promise.all([
   writeFile(join(outputFolder, 'furniture-names.txt'), packFurnitureNames(furnitureCatalogue)),
+  writeFile(join(outputFolder, 'furniture-titles.txt'), packFurnitureTitles(furnitureCatalogue)),
   writeFile(join(outputFolder, 'wardrobe.json'), JSON.stringify(packWardrobe(figureCatalogue, figureMap))),
 ]);

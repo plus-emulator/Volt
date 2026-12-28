@@ -12,7 +12,7 @@ import {
   Wardrobe,
 } from '@volt/scene';
 import type { Posture } from '@volt/world';
-import { type FurnitureNames, loadFurnitureNames } from './furniture-names.ts';
+import type { FurnitureNames } from './furniture-names.ts';
 
 const ROOM_SHEET = 'room';
 const BODY_BUNDLE = 'hh_human_body';
@@ -34,9 +34,9 @@ export class RoomArt {
   readonly #sheets = new Map<string, PixelSheet>();
   readonly #furnitureArt = new Map<string, Promise<FurnitureArt | undefined>>();
 
-  constructor(assetUrl: string) {
+  constructor(assetUrl: string, names: Promise<FurnitureNames>) {
     this.#assetUrl = assetUrl;
-    this.#names = loadFurnitureNames(`${assetUrl}/packed/furniture-names.txt`);
+    this.#names = names;
     this.#wardrobe = loadWardrobe(`${assetUrl}/packed/wardrobe.json`);
   }
 

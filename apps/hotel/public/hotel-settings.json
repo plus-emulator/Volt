@@ -1,1 +1,1 @@
-{ "socketUrl": "/socket", "assetUrl": "/assets" }
+{ "socketUrl": "/socket", "assetUrl": "/assets", "furnitureIconUrl": "/assets/icons" }

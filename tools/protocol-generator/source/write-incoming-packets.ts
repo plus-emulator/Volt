@@ -14,6 +14,8 @@ const SCALAR_TYPES: Readonly<Record<string, string>> = {
 const HANDWRITTEN_STRUCTURES: Readonly<Record<string, string>> = {
   AvatarDetails: '../avatar-details.ts',
   FurnitureState: '../furniture-state.ts',
+  OwnedFurniture: '../owned-furniture.ts',
+  StackingChanges: '../stacking-changes.ts',
 };
 
 export const capitalize = (name: string): string => name.charAt(0).toUpperCase() + name.slice(1);

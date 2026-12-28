@@ -1,0 +1,47 @@
+@layer components {
+  .panel {
+    position: absolute;
+    inset-block-start: 4rem;
+    inset-inline-start: 1rem;
+    box-sizing: border-box;
+    max-inline-size: calc(100% - 2rem);
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: var(--radius-field);
+    background: var(--color-panel);
+    color: var(--color-text-on-field);
+    overflow: hidden;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline-start: 0.75rem;
+    background: var(--color-panel-header);
+    color: var(--color-text-on-backdrop);
+    cursor: move;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .title {
+    margin: 0;
+    font-size: var(--font-size-body);
+  }
+
+  .close {
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 1.25rem;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+      outline-offset: -0.25rem;
+    }
+  }
+}

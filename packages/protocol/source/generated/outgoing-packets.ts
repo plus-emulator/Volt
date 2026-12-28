@@ -37,6 +37,30 @@ export const encodeUseFurniture = (packet: {
 }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(3922).writeInteger(packet.furnitureId).writeInteger(packet.parameter).finish();
 
+export const encodePlaceFurniture = (packet: { readonly placement: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1301).writeString(packet.placement).finish();
+
+export const encodeMoveFurniture = (packet: {
+  readonly furnitureId: number;
+  readonly x: number;
+  readonly y: number;
+  readonly rotation: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1988)
+    .writeInteger(packet.furnitureId)
+    .writeInteger(packet.x)
+    .writeInteger(packet.y)
+    .writeInteger(packet.rotation)
+    .finish();
+
+export const encodePickUpFurniture = (packet: {
+  readonly category: number;
+  readonly furnitureId: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3222).writeInteger(packet.category).writeInteger(packet.furnitureId).finish();
+
+export const encodeRequestInventory = (): Uint8Array<ArrayBuffer> => new PacketWriter(308).finish();
+
 export const encodeSay = (packet: {
   readonly text: string;
   readonly style: number;

@@ -132,6 +132,62 @@
         "floorThickness": "integer"
       }
     },
+    "buildingAllowed": {
+      "header": 142,
+      "fields": {
+        "roomId": "integer",
+        "rightsLevel": "integer"
+      }
+    },
+    "buildingForbidden": {
+      "header": 1279,
+      "fields": {
+        "roomId": "integer"
+      }
+    },
+    "stackingListed": {
+      "header": 3448,
+      "fields": {
+        "width": "integer",
+        "stackingCodes": "short[]"
+      }
+    },
+    "stackingChanged": {
+      "header": 361,
+      "fields": {
+        "changes": "StackingChanges"
+      }
+    },
+    "inventoryListed": {
+      "header": 1748,
+      "fields": {
+        "pageCount": "integer",
+        "pageNumber": "integer",
+        "furniture": "OwnedFurniture[]"
+      }
+    },
+    "inventoryAdded": {
+      "header": 2957,
+      "fields": {
+        "furniture": "OwnedFurniture[]"
+      }
+    },
+    "inventoryRemoved": {
+      "header": 1825,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "inventoryBatchRemoved": {
+      "header": 2856,
+      "fields": {
+        "furnitureIds": "integer[]"
+      }
+    },
+    "inventoryOutdated": {
+      "header": 57,
+      "fields": {}
+    },
     "floorFurnitureListed": {
       "header": 3852,
       "fields": {
@@ -315,6 +371,32 @@
         "furnitureId": "integer",
         "parameter": "integer"
       }
+    },
+    "placeFurniture": {
+      "header": 1301,
+      "fields": {
+        "placement": "string"
+      }
+    },
+    "moveFurniture": {
+      "header": 1988,
+      "fields": {
+        "furnitureId": "integer",
+        "x": "integer",
+        "y": "integer",
+        "rotation": "integer"
+      }
+    },
+    "pickUpFurniture": {
+      "header": 3222,
+      "fields": {
+        "category": "integer",
+        "furnitureId": "integer"
+      }
+    },
+    "requestInventory": {
+      "header": 308,
+      "fields": {}
     },
     "say": {
       "header": 91,

@@ -18,6 +18,10 @@ export class PacketReader {
     return this.#view.getUint8(this.#advance(1)) === 1;
   }
 
+  readByte(): number {
+    return this.#view.getUint8(this.#advance(1));
+  }
+
   readShort(): number {
     return this.#view.getInt16(this.#advance(2));
   }

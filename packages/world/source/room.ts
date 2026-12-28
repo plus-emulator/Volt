@@ -1,6 +1,7 @@
 import type { Avatar, AvatarPlacement } from './avatar.ts';
 import { FloorPlan, type Tile } from './floor-plan.ts';
 import type { FloorFurniture, WallFurniture } from './furniture.ts';
+import { StackingMap } from './stacking-map.ts';
 
 export interface RoomAppearance {
   readonly floor: string;
@@ -22,6 +23,7 @@ export type RoomChange =
   | { readonly kind: 'cleared' }
   | { readonly kind: 'entered' }
   | { readonly kind: 'surfaces' }
+  | { readonly kind: 'rights' }
   | { readonly kind: 'floorFurniture'; readonly id: number }
   | { readonly kind: 'wallFurniture'; readonly id: number }
   | { readonly kind: 'avatar'; readonly roomIndex: number }
@@ -40,8 +42,10 @@ const DEFAULT_APPEARANCE: RoomAppearance = {
 
 export class Room {
   #floorPlan = new FloorPlan('');
+  #stackingMap = new StackingMap(0, []);
   #appearance = DEFAULT_APPEARANCE;
   #entryTile: Tile | undefined;
+  #canBuild = false;
   readonly #floorFurniture = new Map<number, FloorFurniture>();
   readonly #wallFurniture = new Map<number, WallFurniture>();
   readonly #avatars = new Map<number, Avatar>();
@@ -51,8 +55,16 @@ export class Room {
     return this.#floorPlan;
   }
 
+  get stackingMap(): StackingMap {
+    return this.#stackingMap;
+  }
+
   get entryTile(): Tile | undefined {
     return this.#entryTile;
+  }
+
+  get canBuild(): boolean {
+    return this.#canBuild;
   }
 
   get appearance(): RoomAppearance {
@@ -78,8 +90,10 @@ export class Room {
 
   clear(): void {
     this.#floorPlan = new FloorPlan('');
+    this.#stackingMap = new StackingMap(0, []);
     this.#appearance = DEFAULT_APPEARANCE;
     this.#entryTile = undefined;
+    this.#canBuild = false;
     this.#floorFurniture.clear();
     this.#wallFurniture.clear();
     this.#avatars.clear();
@@ -97,6 +111,15 @@ export class Room {
   buildFloor(heightmap: string): void {
     this.#floorPlan = new FloorPlan(heightmap);
     this.#announce({ kind: 'surfaces' });
+  }
+
+  allowBuilding(canBuild: boolean): void {
+    this.#canBuild = canBuild;
+    this.#announce({ kind: 'rights' });
+  }
+
+  receiveStackingMap(stackingMap: StackingMap): void {
+    this.#stackingMap = stackingMap;
   }
 
   decorate(appearance: Partial<RoomAppearance>): void {

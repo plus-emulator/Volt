@@ -18,7 +18,7 @@ export const buildSurfaces = ({ appearance, entryTile, floorPlan }: Room, patter
     floorThickness,
     entryTile,
   };
-  const entryHeight = entryTile && floorPlan.heightAt(entryTile.x, entryTile.y);
+  const entryHeight = entryTile && floorPlan.heightAt(entryTile);
   const interiorFloor = entryTile ? floorPlan.withoutTile(entryTile) : floorPlan;
   return {
     doorway: entryTile && entryHeight !== undefined ? [buildTile(entryTile, entryHeight, floorPattern)] : [],

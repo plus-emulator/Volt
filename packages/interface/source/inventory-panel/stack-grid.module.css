@@ -1,0 +1,53 @@
+@layer components {
+  .viewport {
+    block-size: 18rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+
+  .grid {
+    display: grid;
+    grid-auto-rows: var(--cell-size);
+    align-content: start;
+    box-sizing: border-box;
+  }
+
+  .cell {
+    position: relative;
+    display: grid;
+    place-items: center;
+    margin: 0.0625rem;
+    padding: 0;
+    border: 0.125rem solid transparent;
+    border-radius: 0.25rem;
+    background: var(--color-field);
+    color: inherit;
+    font: inherit;
+    overflow: hidden;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--color-field-hovered);
+    }
+
+    &[aria-pressed="true"] {
+      border-color: var(--color-panel-header);
+      background: var(--color-bubble);
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+      outline-offset: -0.125rem;
+    }
+  }
+
+  .size {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0.125rem;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-shadow: 0 0 0.125rem var(--color-bubble);
+  }
+}

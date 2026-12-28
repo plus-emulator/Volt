@@ -2,7 +2,11 @@ import {
   encodeClientHello,
   encodeEnterRoom,
   encodeLogin,
+  encodeMoveFurniture,
+  encodePickUpFurniture,
+  encodePlaceFurniture,
   encodePong,
+  encodeRequestInventory,
   encodeSay,
   encodeShout,
   encodeStartTyping,
@@ -14,7 +18,8 @@ import {
   PacketStream,
   PROTOCOL_BUILD,
 } from '@volt/protocol';
-import type { Room, Speech, Tile } from '@volt/world';
+import type { FloorFurniture, Inventory, Room, Speech, Tile } from '@volt/world';
+import { applyInventoryPacket } from './apply-inventory-packet.ts';
 import { applyRoomPacket } from './apply-room-packet.ts';
 
 const CLIENT_TYPE = 'HTML5';
@@ -22,6 +27,7 @@ const BROWSER_PLATFORM = 2;
 const BROWSER_DEVICE = 1;
 const NO_TRACKING_ID = -1;
 const DEFAULT_CHAT_STYLE = 0;
+const FLOOR_CATEGORY = 2;
 
 export type SessionStatus = 'connecting' | 'signedIn' | 'refused' | 'closed';
 
@@ -29,6 +35,7 @@ interface SessionOptions {
   readonly socketUrl: string;
   readonly ticket: string;
   readonly room: Room;
+  readonly inventory: Inventory;
   readonly onStatusChange: (status: SessionStatus) => void;
 }
 
@@ -69,6 +76,24 @@ export class HotelSession {
     this.#socket.send(encodeUseFurniture({ furnitureId, parameter: 0 }));
   }
 
+  placeFurniture({ id, position, rotation }: FloorFurniture): void {
+    this.#socket.send(encodePlaceFurniture({ placement: `${id} ${position.x} ${position.y} ${rotation}` }));
+  }
+
+  moveFurniture(furniture: FloorFurniture): void {
+    const { id, position, rotation } = furniture;
+    this.#options.room.placeFloorFurniture(furniture);
+    this.#socket.send(encodeMoveFurniture({ furnitureId: id, x: position.x, y: position.y, rotation }));
+  }
+
+  pickUpFurniture(furnitureId: number): void {
+    this.#socket.send(encodePickUpFurniture({ category: FLOOR_CATEGORY, furnitureId }));
+  }
+
+  requestInventory(): void {
+    this.#socket.send(encodeRequestInventory());
+  }
+
   disconnect(): void {
     this.#socket.close();
   }
@@ -94,7 +119,17 @@ export class HotelSession {
     if (packet.kind === 'ping') this.#socket.send(encodePong());
     else if (packet.kind === 'loginAccepted') this.#changeStatus('signedIn');
     else if (packet.kind === 'loginRefused') this.#changeStatus('refused');
-    else applyRoomPacket(this.#options.room, packet.kind, packet);
+    else if (packet.kind === 'inventoryOutdated') this.#refreshInventory();
+    else this.#apply(packet);
+  }
+
+  #apply(packet: IncomingPacket): void {
+    applyRoomPacket(this.#options.room, packet.kind, packet);
+    applyInventoryPacket(this.#options.inventory, packet.kind, packet);
+  }
+
+  #refreshInventory(): void {
+    if (this.#options.inventory.furniture) this.requestInventory();
   }
 
   #changeStatus(status: SessionStatus): void {

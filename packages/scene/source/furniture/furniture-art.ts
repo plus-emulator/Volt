@@ -5,6 +5,7 @@ import { readSpriteAssets, type SpriteAsset } from '../sprite-asset.ts';
 
 const ROOM_SPRITE_SIZE = 64;
 const FULL_TURN = 360;
+const ROTATION_ANGLE = 45;
 const OPAQUE = 255;
 
 export interface Layer {
@@ -26,6 +27,7 @@ export interface FurnitureArt {
   readonly name: string;
   readonly angle: number;
   readonly size: FurnitureSize;
+  readonly rotations: readonly number[];
   readonly directions: ReadonlyMap<number, readonly Layer[]>;
   readonly colors: ReadonlyMap<number, ReadonlyMap<number, number>>;
   readonly animations: ReadonlyMap<number, Animation>;
@@ -68,6 +70,11 @@ const readSize = (logic: unknown): FurnitureSize => {
   return { width: readNumber(x, 1), length: readNumber(y, 1), height: readNumber(z, 0) };
 };
 
+const readRotations = (logic: unknown): readonly number[] => {
+  const { directions } = readObject(readObject(logic)['model']);
+  return Array.isArray(directions) ? directions.map((angle) => readNumber(angle, 0) / ROTATION_ANGLE) : [];
+};
+
 export const readFurnitureArt = (name: string, description: unknown): FurnitureArt | undefined => {
   const { logic, name: ownName, visualizations } = readObject(description);
   const visualization = readObjects(visualizations).find(({ size }) => size === ROOM_SPRITE_SIZE);
@@ -79,6 +86,7 @@ export const readFurnitureArt = (name: string, description: unknown): FurnitureA
     name: readText(ownName, name),
     angle: readNumber(angle, FULL_TURN),
     size: readSize(logic),
+    rotations: readRotations(logic),
     directions: mapNumberedEntries(directions, (direction) => readLayers(direction['layers'], commonLayers)),
     colors: mapNumberedEntries(colors, readLayerColors),
     animations: readAnimations(animations),
@@ -88,7 +96,7 @@ export const readFurnitureArt = (name: string, description: unknown): FurnitureA
 
 export const chooseDirection = ({ angle, directions }: FurnitureArt, rotation: number): number => {
   if (directions.has(rotation)) return rotation;
-  const wantedAngle = rotation * 45;
+  const wantedAngle = rotation * ROTATION_ANGLE;
   let nearestDirection = 0;
   let nearestDistance = Number.POSITIVE_INFINITY;
   for (const direction of directions.keys()) {

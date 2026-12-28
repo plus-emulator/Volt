@@ -1,0 +1,76 @@
+import type { FloorFurniture, Room, Tile } from '@volt/world';
+import { fitFurniture, turnFurniture } from './fit-furniture.ts';
+import type { FurnitureArt } from './furniture-art.ts';
+import type { FurnitureDisplay } from './furniture-display.ts';
+
+interface Cargo {
+  readonly furniture: FloorFurniture;
+  readonly origin: FloorFurniture | undefined;
+  readonly art: FurnitureArt;
+}
+
+export class FurnitureCarrier {
+  readonly #room: Room;
+  readonly #display: FurnitureDisplay;
+  #cargo: Cargo | undefined;
+  #fittedFurniture: FloorFurniture | undefined;
+  #pointedTile: Tile | undefined;
+  #requestedId: number | undefined;
+
+  constructor(room: Room, display: FurnitureDisplay) {
+    this.#room = room;
+    this.#display = display;
+  }
+
+  get carriedId(): number | undefined {
+    return this.#requestedId;
+  }
+
+  get fittedFurniture(): FloorFurniture | undefined {
+    return this.#fittedFurniture;
+  }
+
+  async carry(furniture: FloorFurniture): Promise<void> {
+    this.release();
+    this.#requestedId = furniture.id;
+    const look = await this.#display.loadLook(furniture.typeId);
+    if (!look || this.#requestedId !== furniture.id) return;
+    const { art } = look;
+    const origin = this.#room.floorFurniture.get(furniture.id);
+    const canKeepRotation = origin !== undefined || art.rotations.includes(furniture.rotation);
+    const rotation = canKeepRotation ? furniture.rotation : (art.rotations[0] ?? 0);
+    this.#cargo = { art, origin, furniture: { ...furniture, rotation } };
+    this.#fit();
+  }
+
+  pointAt(tile: Tile | undefined): void {
+    this.#pointedTile = tile;
+    this.#fit();
+  }
+
+  turn(): void {
+    if (!this.#cargo) return;
+    this.#cargo = { ...this.#cargo, furniture: turnFurniture(this.#cargo.furniture, this.#cargo.art) };
+    this.#fit();
+  }
+
+  release(): void {
+    this.#cargo = undefined;
+    this.#fittedFurniture = undefined;
+    this.#requestedId = undefined;
+    this.#display.showPreview(undefined);
+  }
+
+  #fit(): void {
+    if (!this.#cargo) return;
+    const { art, furniture, origin } = this.#cargo;
+    const { stackingMap } = this.#room;
+    const tile = this.#pointedTile;
+    const candidate = tile && { ...furniture, position: { ...tile, z: 0 } };
+    this.#fittedFurniture =
+      candidate &&
+      (fitFurniture(candidate, { art, origin, stackingMap }) ??
+        fitFurniture(turnFurniture(candidate, art), { art, origin, stackingMap }));
+    this.#display.showPreview({ id: furniture.id, furniture: this.#fittedFurniture ?? origin });
+  }
+}

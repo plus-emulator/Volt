@@ -1,0 +1,31 @@
+@layer components {
+  .button {
+    min-block-size: 2.75rem;
+    padding-inline: 0.875rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: var(--radius-field);
+    background: var(--color-field);
+    color: var(--color-text-on-field);
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--color-field-hovered);
+    }
+
+    &[aria-pressed="true"] {
+      background: var(--color-focus);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+      outline-offset: 0.0625rem;
+    }
+  }
+}

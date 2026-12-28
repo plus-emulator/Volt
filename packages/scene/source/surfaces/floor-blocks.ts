@@ -12,7 +12,8 @@ export const findFloorBlocks = (floorPlan: FloorPlan): readonly FloorBlock[] => 
   const coveredTiles = new Set<number>();
   const isRowOpen = ({ width, x, z }: FloorBlock, row: number): boolean => {
     for (let column = x; column < x + width; column += 1) {
-      if (floorPlan.heightAt(column, row) !== z || coveredTiles.has(row * floorPlan.width + column)) return false;
+      const isCovered = coveredTiles.has(row * floorPlan.width + column);
+      if (isCovered || floorPlan.heightAt({ x: column, y: row }) !== z) return false;
     }
     return true;
   };
@@ -31,7 +32,7 @@ export const findFloorBlocks = (floorPlan: FloorPlan): readonly FloorBlock[] => 
   for (let tile = 0; tile < floorPlan.width * floorPlan.length; tile += 1) {
     const x = tile % floorPlan.width;
     const y = Math.floor(tile / floorPlan.width);
-    const z = floorPlan.heightAt(x, y);
+    const z = floorPlan.heightAt({ x, y });
     if (z === undefined || coveredTiles.has(tile)) continue;
     const block = growBlock({ x, y, z, width: 1, length: 1 });
     coverBlock(block);

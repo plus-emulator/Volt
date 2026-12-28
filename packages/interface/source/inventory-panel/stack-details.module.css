@@ -1,0 +1,9 @@
+@layer components {
+  .details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-block-size: 2.75rem;
+  }
+}

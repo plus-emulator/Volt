@@ -1,8 +1,11 @@
-import type { Position, Room, RoomChange, Tile } from '@volt/world';
+import type { FloorFurniture, Position, Room, RoomChange, Tile } from '@volt/world';
 import { AvatarCast } from './avatar/avatar-cast.ts';
 import type { FigureArt } from './avatar/figure-art.ts';
+import { turnFurniture } from './furniture/fit-furniture.ts';
+import { FurnitureCarrier } from './furniture/furniture-carrier.ts';
 import { FurnitureDisplay, type FurnitureLook } from './furniture/furniture-display.ts';
 import { findSpriteOwner, type OpacityTest } from './find-sprite-owner.ts';
+import { findTile } from './find-tile.ts';
 import { type Point, projectPosition } from './projection.ts';
 import type { Sprite, SpriteOwner } from './sprite.ts';
 import { buildSurfaces, type RoomSurfaces } from './surfaces/build-surfaces.ts';
@@ -24,6 +27,7 @@ const sortByDepth = (sprites: readonly Sprite[]): readonly Sprite[] =>
   sprites.toSorted((first, second) => second.depth - first.depth);
 
 export class RoomScene {
+  readonly carrier: FurnitureCarrier;
   readonly #room: Room;
   readonly #artSource: ArtSource;
   readonly #onChange: () => void;
@@ -39,7 +43,8 @@ export class RoomScene {
     this.#room = room;
     this.#artSource = artSource;
     this.#onChange = onChange;
-    this.#furniture = new FurnitureDisplay(room, artSource.loadFurnitureLook, onChange);
+    this.#furniture = new FurnitureDisplay(room, artSource.loadFurnitureLook, () => this.#refresh());
+    this.carrier = new FurnitureCarrier(room, this.#furniture);
     this.#avatars = new AvatarCast(room, artSource.loadFigureArt, onChange);
     room.subscribe((change) => this.#follow(change));
     void this.#loadPatterns();
@@ -62,14 +67,24 @@ export class RoomScene {
     return position && projectPosition(position);
   }
 
-  findSeatTile(furnitureId: number, point: Point): Tile | undefined {
-    return this.#furniture.findSeatTile(furnitureId, point);
+  findTurnedFurniture(furniture: FloorFurniture): FloorFurniture | undefined {
+    const art = this.#furniture.findArt(furniture.id);
+    return art && turnFurniture(furniture, art);
   }
 
-  pointAt(tile: Tile | undefined): void {
-    if (tile?.x === this.#pointedTile?.x && tile?.y === this.#pointedTile?.y) return;
-    this.#pointedTile = tile;
-    this.#refresh();
+  findWalkTile(point: Point): Tile | undefined {
+    const owner = this.findOwnerAt(point);
+    if (owner?.kind === 'floorFurniture') return this.#furniture.findSeatTile(owner.id, point);
+    return owner ? undefined : findTile(point, this.#room.floorPlan);
+  }
+
+  pointAt(point: Point | undefined): void {
+    if (this.carrier.carriedId === undefined) {
+      this.#moveCursor(point && this.findWalkTile(point));
+      return;
+    }
+    this.#moveCursor(undefined);
+    this.carrier.pointAt(point && findTile(point, this.#room.stackingMap));
   }
 
   update(now: number): void {
@@ -99,6 +114,12 @@ export class RoomScene {
     this.#refresh();
   }
 
+  #moveCursor(tile: Tile | undefined): void {
+    if (tile?.x === this.#pointedTile?.x && tile?.y === this.#pointedTile?.y) return;
+    this.#pointedTile = tile;
+    this.#refresh();
+  }
+
   #refresh(): void {
     this.#isStale = true;
     this.#onChange();
@@ -120,7 +141,7 @@ export class RoomScene {
     const { tileCursor } = this.#patterns;
     if (!tileCursor || !this.#pointedTile) return [];
     const { x, y } = this.#pointedTile;
-    return [placeTileCursor({ x, y, z: this.#room.floorPlan.heightAt(x, y) ?? 0 }, tileCursor)];
+    return [placeTileCursor({ x, y, z: this.#room.floorPlan.heightAt({ x, y }) ?? 0 }, tileCursor)];
   }
 
   #isInDoorway({ x, y }: Position): boolean {

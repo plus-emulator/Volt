@@ -1,0 +1,11 @@
+@layer components {
+  .search {
+    padding: 0.5rem 0.75rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: var(--radius-field);
+    background: var(--color-bubble);
+    color: inherit;
+    font: inherit;
+    font-size: max(1rem, var(--font-size-body));
+  }
+}

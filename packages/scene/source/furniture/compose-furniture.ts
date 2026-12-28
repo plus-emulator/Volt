@@ -15,24 +15,25 @@ export interface FurniturePose {
   readonly art: FurnitureArt;
   readonly colorNumber: number;
   readonly elapsedFrames: number;
+  readonly opacity: number;
 }
 
 export const readAnimationNumber = (state: string): number => Number.parseInt(state, 10) || 0;
 
-const composeShadow = ({ art, furniture }: FurniturePose): Sprite | undefined => {
+const composeShadow = ({ art, furniture, opacity }: FurniturePose): Sprite | undefined => {
   const direction = chooseDirection(art, furniture.rotation);
   const asset = art.assets.get(`${art.name}_64_sd_${direction}_0`);
   if (!asset) return undefined;
   return {
     ...projectPosition(furniture.position),
     depth: measureDepth(furniture.position) + DEPTH_PER_TILE,
-    images: [{ ...asset, tint: WHITE, alpha: SHADOW_ALPHA, blend: 'normal' }],
+    images: [{ ...asset, tint: WHITE, alpha: SHADOW_ALPHA * opacity, blend: 'normal' }],
     owner: undefined,
   };
 };
 
 const composeLayer = (pose: FurniturePose, layer: Layer, layerIndex: number): Sprite | undefined => {
-  const { art, colorNumber, elapsedFrames, furniture } = pose;
+  const { art, colorNumber, elapsedFrames, furniture, opacity } = pose;
   const direction = chooseDirection(art, furniture.rotation);
   const animation = art.animations.get(readAnimationNumber(furniture.state));
   const { frameNumber, x, y } = findAnimationFrame(animation?.get(layerIndex), elapsedFrames);
@@ -48,7 +49,7 @@ const composeLayer = (pose: FurniturePose, layer: Layer, layerIndex: number): Sp
         offsetX: asset.offsetX + layer.x + x,
         offsetY: asset.offsetY + layer.y + y,
         tint: art.colors.get(colorNumber)?.get(layerIndex) ?? WHITE,
-        alpha: layer.alpha / OPAQUE,
+        alpha: (layer.alpha / OPAQUE) * opacity,
         blend: layer.blend,
       },
     ],

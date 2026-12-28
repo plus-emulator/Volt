@@ -1,0 +1,14 @@
+@layer components {
+  .toolbar {
+    position: absolute;
+    inset-block-end: calc(env(safe-area-inset-bottom) + 0.5rem);
+    inset-inline: 1rem;
+    display: flex;
+    gap: 0.5rem;
+    pointer-events: none;
+
+    & > * {
+      pointer-events: auto;
+    }
+  }
+}

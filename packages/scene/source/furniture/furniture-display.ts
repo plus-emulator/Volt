@@ -13,6 +13,11 @@ export interface FurnitureLook {
   readonly posture: Posture | undefined;
 }
 
+interface FurniturePreview {
+  readonly id: number;
+  readonly furniture: FloorFurniture | undefined;
+}
+
 interface PlacedFurniture {
   readonly furniture: FloorFurniture;
   readonly look: FurnitureLook;
@@ -23,15 +28,18 @@ interface PlacedFurniture {
 
 type FurnitureLookLoader = (typeId: number) => Promise<FurnitureLook | undefined>;
 
+const PREVIEW_OPACITY = 0.5;
+
 export class FurnitureDisplay {
   readonly #room: Room;
-  readonly #loadLook: FurnitureLookLoader;
+  readonly loadLook: FurnitureLookLoader;
   readonly #onChange: () => void;
   readonly #placedFurniture = new Map<number, PlacedFurniture>();
+  #preview: FurniturePreview | undefined;
 
   constructor(room: Room, loadLook: FurnitureLookLoader, onChange: () => void) {
     this.#room = room;
-    this.#loadLook = loadLook;
+    this.loadLook = loadLook;
     this.#onChange = onChange;
   }
 
@@ -50,14 +58,25 @@ export class FurnitureDisplay {
   }
 
   async follow(id: number): Promise<void> {
-    const requested = this.#room.floorFurniture.get(id);
+    const requested = this.#findFurniture(id);
     if (!requested) {
-      this.#placedFurniture.delete(id);
+      if (this.#placedFurniture.delete(id)) this.#onChange();
       return;
     }
-    const look = await this.#loadLook(requested.typeId);
-    const furniture = this.#room.floorFurniture.get(id);
+    const look = await this.loadLook(requested.typeId);
+    const furniture = this.#findFurniture(id);
     if (look && furniture?.typeId === requested.typeId) this.#place(furniture, look);
+  }
+
+  showPreview(preview: FurniturePreview | undefined): void {
+    const previousId = this.#preview?.id;
+    this.#preview = preview;
+    if (previousId !== undefined && previousId !== preview?.id) void this.follow(previousId);
+    if (preview) void this.follow(preview.id);
+  }
+
+  findArt(id: number): FurnitureArt | undefined {
+    return this.#placedFurniture.get(id)?.look.art;
   }
 
   findSeatTile(id: number, point: Point): Tile | undefined {
@@ -75,6 +94,10 @@ export class FurnitureDisplay {
       hasChanged = true;
     }
     return hasChanged;
+  }
+
+  #findFurniture(id: number): FloorFurniture | undefined {
+    return this.#preview?.id === id ? this.#preview.furniture : this.#room.floorFurniture.get(id);
   }
 
   #place(furniture: FloorFurniture, look: FurnitureLook): void {
@@ -95,11 +118,12 @@ export class FurnitureDisplay {
     const startFrame = animationStart ?? clockFrame;
     const elapsedFrames = clockFrame - startFrame;
     const animation = look.art.animations.get(readAnimationNumber(furniture.state));
+    const opacity = this.#preview?.id === furniture.id ? PREVIEW_OPACITY : 1;
     return {
       furniture,
       look,
       animationStart: startFrame,
-      sprites: composeFurniture({ furniture, ...look, elapsedFrames }),
+      sprites: composeFurniture({ furniture, ...look, elapsedFrames, opacity }),
       nextChangeAt: findFrameStart(startFrame + findNextChange(animation, elapsedFrames)),
     };
   }

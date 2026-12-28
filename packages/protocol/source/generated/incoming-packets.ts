@@ -1,5 +1,7 @@
 import type { AvatarDetails } from '../avatar-details.ts';
 import type { FurnitureState } from '../furniture-state.ts';
+import type { OwnedFurniture } from '../owned-furniture.ts';
+import type { StackingChanges } from '../stacking-changes.ts';
 
 export interface FurnitureOwner {
   readonly ownerId: number;
@@ -126,6 +128,54 @@ export interface WallSettingsPacket {
   readonly isHidden: boolean;
   readonly wallThickness: number;
   readonly floorThickness: number;
+}
+
+export interface BuildingAllowedPacket {
+  readonly kind: 'buildingAllowed';
+  readonly roomId: number;
+  readonly rightsLevel: number;
+}
+
+export interface BuildingForbiddenPacket {
+  readonly kind: 'buildingForbidden';
+  readonly roomId: number;
+}
+
+export interface StackingListedPacket {
+  readonly kind: 'stackingListed';
+  readonly width: number;
+  readonly stackingCodes: readonly number[];
+}
+
+export interface StackingChangedPacket {
+  readonly kind: 'stackingChanged';
+  readonly changes: StackingChanges;
+}
+
+export interface InventoryListedPacket {
+  readonly kind: 'inventoryListed';
+  readonly pageCount: number;
+  readonly pageNumber: number;
+  readonly furniture: readonly OwnedFurniture[];
+}
+
+export interface InventoryAddedPacket {
+  readonly kind: 'inventoryAdded';
+  readonly furniture: readonly OwnedFurniture[];
+}
+
+export interface InventoryRemovedPacket {
+  readonly kind: 'inventoryRemoved';
+  readonly furnitureId: number;
+}
+
+export interface InventoryBatchRemovedPacket {
+  readonly kind: 'inventoryBatchRemoved';
+  readonly furnitureIds: readonly number[];
+}
+
+export interface InventoryOutdatedPacket {
+  readonly kind: 'inventoryOutdated';
 }
 
 export interface FloorFurnitureListedPacket {
@@ -264,6 +314,15 @@ export type IncomingPacket =
   | RoomAppearancePacket
   | FloorPlanPacket
   | WallSettingsPacket
+  | BuildingAllowedPacket
+  | BuildingForbiddenPacket
+  | StackingListedPacket
+  | StackingChangedPacket
+  | InventoryListedPacket
+  | InventoryAddedPacket
+  | InventoryRemovedPacket
+  | InventoryBatchRemovedPacket
+  | InventoryOutdatedPacket
   | FloorFurnitureListedPacket
   | FloorFurnitureAddedPacket
   | FloorFurnitureUpdatedPacket

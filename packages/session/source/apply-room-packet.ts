@@ -1,16 +1,11 @@
 import type {
   Avatar as AvatarEntry,
   FloorFurniture as FurnitureEntry,
-  IncomingPacket,
   WallFurniture as WallEntry,
 } from '@volt/protocol';
-import type { Avatar, FloorFurniture, Room, WallFurniture } from '@volt/world';
+import { type Avatar, type FloorFurniture, type Room, StackingMap, type WallFurniture } from '@volt/world';
+import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 import { readAvatarStatus } from './read-avatar-status.ts';
-
-type PacketByKind = { readonly [Packet in IncomingPacket as Packet['kind']]: Packet };
-type RoomPacketAppliers = {
-  readonly [Kind in keyof PacketByKind]?: (room: Room, packet: PacketByKind[Kind], now: number) => void;
-};
 
 const readFloorFurniture = ({ id, typeId, x, y, z, rotation, state }: FurnitureEntry): FloorFurniture => ({
   id,
@@ -42,12 +37,18 @@ const readAvatar = ({ accountId, details, figure, name, roomIndex, rotation, x, 
   bodyRotation: rotation,
 });
 
-const ROOM_PACKET_APPLIERS: RoomPacketAppliers = {
+const ROOM_PACKET_APPLIERS: PacketAppliers<Room> = {
   roomReady: (room) => room.clear(),
   roomClosed: (room) => room.clear(),
   roomEntered: (room) => room.finishEntry(),
   roomEntryTile: (room, { x, y }) => room.markEntryTile({ x, y }),
   floorPlan: (room, { heightmap }) => room.buildFloor(heightmap),
+  buildingAllowed: (room, { rightsLevel }) => room.allowBuilding(rightsLevel > 0),
+  buildingForbidden: (room) => room.allowBuilding(false),
+  stackingListed: (room, { stackingCodes, width }) => room.receiveStackingMap(new StackingMap(width, stackingCodes)),
+  stackingChanged: (room, { changes }) => {
+    for (const { stackingCode, x, y } of changes) room.stackingMap.change({ x, y }, stackingCode);
+  },
   roomAppearance: (room, { part, value }) => room.decorate({ [part]: value }),
   wallSettings: (room, { floorThickness, isHidden, wallThickness }) =>
     room.decorate({ hasHiddenWalls: isHidden, wallThickness, floorThickness }),

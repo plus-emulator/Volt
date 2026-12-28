@@ -32,8 +32,7 @@ const locateTile = (side: WallSide, line: number, along: number): Tile =>
 const findRunStart = (floorPlan: FloorPlan, along: number, side: WallSide): WallRun | undefined => {
   const lineCount = side === 'west' ? floorPlan.width : floorPlan.length;
   for (let line = 0; line < lineCount; line += 1) {
-    const { x, y } = locateTile(side, line, along);
-    const bottom = floorPlan.heightAt(x, y);
+    const bottom = floorPlan.heightAt(locateTile(side, line, along));
     if (bottom !== undefined) return { side, line, start: along, length: 1, bottom };
   }
   return undefined;

@@ -1,4 +1,4 @@
-import { type JsonObject, readObject, readObjects } from './read-json.ts';
+import { type JsonObject, listFurnitureTypes } from './read-json.ts';
 
 const choosePosture = ({ canlayon, cansiton, canstandon }: JsonObject): string => {
   if (cansiton === true) return '|sit';
@@ -7,9 +7,7 @@ const choosePosture = ({ canlayon, cansiton, canstandon }: JsonObject): string =
 };
 
 const packNames = (section: unknown): string => {
-  const entries = readObjects(readObject(section)['furnitype']).toSorted(
-    (first, second) => Number(first['id']) - Number(second['id']),
-  );
+  const entries = listFurnitureTypes(section);
   return entries
     .map((entry, position) => {
       const step = Number(entry['id']) - Number(entries[position - 1]?.['id'] ?? 0);
