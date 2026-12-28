@@ -42,17 +42,14 @@ export const startHotel = async (container: Element): Promise<void> => {
     room,
     roomCanvas,
     builder,
-    walkTo: (tile) => session.walkTo(tile),
-    useFurniture: (furniture) => session.useFurniture(furniture),
+    walkTo: (tile) => session.avatar.walkTo(tile),
+    useFurniture: (furniture) => session.furniture.use(furniture),
     selectFurniture: (furniture) => selection.select(furniture),
   });
   showHotelInterface(container, {
     room,
     connection,
-    chat: {
-      speak: (text, volume) => session.speak(text, volume),
-      showTyping: (isTyping) => session.showTyping(isTyping),
-    },
+    avatar: session.avatar,
     navigation: createNavigatorControls(navigator, session),
     building: createBuildingControls({ inventory, session, builder, selection, loadDescriber }),
     findSpeakerPosition: (roomIndex) => roomCanvas.findSpeakerPosition(roomIndex),

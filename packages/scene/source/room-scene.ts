@@ -1,6 +1,5 @@
 import type { FloorFurniture, FurnitureReference, Position, Room, RoomChange, Tile } from '@volt/world';
-import { AvatarCast } from './avatar/avatar-cast.ts';
-import type { FigureArt } from './avatar/figure-art.ts';
+import { type AvatarArtSource, AvatarCast } from './avatar/avatar-cast.ts';
 import { turnFurniture } from './furniture/fit-furniture.ts';
 import { FloorCarrier } from './furniture/floor-carrier.ts';
 import { FurnitureDisplay, type FurnitureLookLoader } from './furniture/furniture-display.ts';
@@ -17,8 +16,7 @@ import type { SurfacePatterns } from './surfaces/surface-patterns.ts';
 import { placeTileCursor } from './surfaces/tile-cursor.ts';
 import { WindowScenery } from './surfaces/window-scenery.ts';
 
-interface ArtSource {
-  readonly loadFigureArt: (figure: string) => Promise<FigureArt | undefined>;
+interface ArtSource extends AvatarArtSource {
   readonly loadFurnitureLook: FurnitureLookLoader;
   readonly loadLandscapes: () => Promise<ReadonlyMap<string, Landscape>>;
   readonly loadSurfacePatterns: () => Promise<SurfacePatterns>;
@@ -72,7 +70,7 @@ export class RoomScene {
     this.floorCarrier = new FloorCarrier(room, this.#floorFurniture);
     this.wallCarrier = new WallCarrier(room, this.#wallFurniture);
     this.#scenery = new WindowScenery(room, artSource.loadLandscapes, () => this.#refresh());
-    this.#avatars = new AvatarCast(room, artSource.loadFigureArt, onChange);
+    this.#avatars = new AvatarCast(room, artSource, onChange);
     room.subscribe((change) => this.#follow(change));
     void this.#loadPatterns();
   }
@@ -133,13 +131,11 @@ export class RoomScene {
     if (change.kind === 'cleared') {
       this.#floorFurniture.clear();
       this.#wallFurniture.clear();
-      this.#avatars.clear();
     }
     if (change.kind === 'surfaces' || change.kind === 'cleared') this.#surfaces = undefined;
     if (change.kind === 'surfaces') this.#rehangWallFurniture();
     if (change.kind === 'furniture') this.#followFurniture(change.furniture);
-    if (change.kind === 'avatar') this.#avatars.follow(change.roomIndex);
-    if (change.kind === 'speech') this.#avatars.speak(change.speech);
+    this.#avatars.follow(change);
     this.#refresh();
   }
 

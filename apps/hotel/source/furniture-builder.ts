@@ -29,7 +29,7 @@ export class FurnitureBuilder {
   }
 
   carryFromInventory(owned: OwnedFurniture): void {
-    if (DECORATION_CATEGORIES.has(owned.category)) this.#options.session.decorateRoom(owned.id);
+    if (DECORATION_CATEGORIES.has(owned.category)) this.#options.session.furniture.decorateRoom(owned.id);
     else this.#carryOwned(owned, 0);
   }
 
@@ -49,12 +49,12 @@ export class FurnitureBuilder {
     const floorFurniture = scene.floorCarrier.fittedFurniture;
     const wallFurniture = scene.wallCarrier.fittedFurniture;
     if (this.#placedFurniture) {
-      if (floorFurniture) session.placeFloorFurniture(floorFurniture);
-      if (wallFurniture) session.hangWallFurniture(wallFurniture);
+      if (floorFurniture) session.furniture.placeOnFloor(floorFurniture);
+      if (wallFurniture) session.furniture.hang(wallFurniture);
     } else if (floorFurniture || wallFurniture) {
       this.stopCarrying();
-      if (floorFurniture) session.moveFloorFurniture(floorFurniture);
-      if (wallFurniture) session.moveWallFurniture(wallFurniture);
+      if (floorFurniture) session.furniture.moveOnFloor(floorFurniture);
+      if (wallFurniture) session.furniture.moveOnWall(wallFurniture);
     }
   }
 
@@ -62,7 +62,7 @@ export class FurnitureBuilder {
     const { room, scene, session } = this.#options;
     const furniture = kind === 'floor' ? room.floorFurniture.get(id) : undefined;
     const turnedFurniture = furniture && scene.findTurnedFurniture(furniture);
-    if (turnedFurniture) session.moveFloorFurniture(turnedFurniture);
+    if (turnedFurniture) session.furniture.moveOnFloor(turnedFurniture);
   }
 
   turnCarried(): void {
@@ -70,7 +70,7 @@ export class FurnitureBuilder {
   }
 
   pickUp(furniture: FurnitureReference): void {
-    this.#options.session.pickUpFurniture(furniture);
+    this.#options.session.furniture.pickUp(furniture);
   }
 
   stopCarrying(): void {

@@ -1,10 +1,13 @@
 import type { Posture } from '@volt/world';
 import type { SpriteImage } from '../sprite.ts';
 import type { SpriteAsset } from '../sprite-asset.ts';
-import { type BodyRegion, stackPartTypes, stackRegions } from './figure-stacking.ts';
-import type { FigurePart } from './wardrobe.ts';
+import type { BodyPose, RegionPose } from './body-pose.ts';
+import { findArtFrame } from './figure-frames.ts';
+import { stackPartTypes, stackRegions } from './figure-stacking.ts';
+import { BODY_BUNDLE, type FigurePart } from './wardrobe.ts';
 
-const WALK_FRAMES = 4;
+const DIRECTION_COUNT = 8;
+const LATER_FRAMES = [1, 2, 3];
 const HALF_CANVAS = 32;
 const MIRROR_LINE = 35;
 const LAYING_OFFSET = 2;
@@ -17,7 +20,7 @@ export interface FigurePose {
   readonly posture: Posture;
   readonly headDirection: number;
   readonly bodyDirection: number;
-  readonly artCodes: Readonly<Record<BodyRegion, string>>;
+  readonly body: BodyPose;
 }
 
 export interface PosedFigure {
@@ -25,9 +28,8 @@ export interface PosedFigure {
   readonly isAnimated: boolean;
 }
 
-interface PosedPart {
+interface PosedPart extends RegionPose {
   readonly part: FigurePart;
-  readonly artCode: string;
   readonly direction: number;
   readonly posture: Posture;
 }
@@ -67,62 +69,82 @@ const placeAsset = (posedPart: PosedPart, { frame, offsetX }: SpriteAsset): numb
   return offsetX - HALF_CANVAS + (isTurnedLeft ? UNMIRRORED_SHIFT : 0);
 };
 
+const nameAsset = (posedPart: PosedPart, artCode: string): string => {
+  const { direction, part } = posedPart;
+  return isMirrored(posedPart)
+    ? `h_${artCode}_${MIRRORED_TYPES[part.type] ?? part.type}_${part.id}_${MIRRORED_DIRECTIONS[direction]}`
+    : `h_${artCode}_${part.type}_${part.id}_${direction}`;
+};
+
+const describePose = ({ body, bodyDirection, headDirection, posture }: FigurePose): string =>
+  [
+    posture,
+    bodyDirection,
+    headDirection,
+    ...Object.values(body).flatMap(({ artCode, frameNumber, shiftX, shiftY, turn }) => [
+      artCode,
+      frameNumber,
+      shiftX,
+      shiftY,
+      turn,
+    ]),
+  ].join();
+
+export type FigureAssets = ReadonlyMap<string, SpriteAsset>;
+
 export class FigureArt {
   readonly #parts: readonly FigurePart[];
-  readonly #assets: ReadonlyMap<string, SpriteAsset>;
+  readonly #assetsByBundle: ReadonlyMap<string, FigureAssets>;
   readonly #posedFigures = new Map<string, PosedFigure>();
 
-  constructor(parts: readonly FigurePart[], assets: ReadonlyMap<string, SpriteAsset>) {
+  constructor(parts: readonly FigurePart[], assetsByBundle: ReadonlyMap<string, FigureAssets>) {
     this.#parts = parts;
-    this.#assets = assets;
+    this.#assetsByBundle = assetsByBundle;
   }
 
   get shadow(): SpriteImage | undefined {
-    const asset = this.#assets.get('h_std_sd_1_0_0');
+    const asset = this.#assetsByBundle.get(BODY_BUNDLE)?.get('h_std_sd_1_0_0');
     return asset && { ...asset, ...SHADOW_PLACEMENT, tint: 0xffffff, blend: 'normal' };
   }
 
-  pose(pose: FigurePose, frameNumber: number): PosedFigure {
-    const { artCodes, bodyDirection, headDirection, posture } = pose;
-    const { head, leftArm, rightArm } = artCodes;
-    const key = `${posture}${bodyDirection}${headDirection}${head}${leftArm}${rightArm}${frameNumber}`;
-    const knownFigure = this.#posedFigures.get(key);
+  pose(pose: FigurePose): PosedFigure {
+    const description = describePose(pose);
+    const knownFigure = this.#posedFigures.get(description);
     if (knownFigure) return knownFigure;
-    const figure = this.#compose(pose, frameNumber);
-    this.#posedFigures.set(key, figure);
+    const figure = this.#compose(pose);
+    this.#posedFigures.set(description, figure);
     return figure;
   }
 
-  #compose({ artCodes, bodyDirection, headDirection, posture }: FigurePose, frameNumber: number): PosedFigure {
-    const posedParts = stackRegions(bodyDirection).flatMap((region) =>
-      stackPartTypes(region, posture)
+  #compose({ body, bodyDirection, headDirection, posture }: FigurePose): PosedFigure {
+    const posedParts = stackRegions(bodyDirection).flatMap((region) => {
+      const regionPose = body[region];
+      const facing = region === 'head' ? headDirection : bodyDirection;
+      const direction = (facing + regionPose.turn + DIRECTION_COUNT) % DIRECTION_COUNT;
+      return stackPartTypes(region, posture)
         .flatMap((type) => this.#parts.filter((part) => part.type === type))
-        .map((part) => ({
-          part,
-          posture,
-          artCode: artCodes[region],
-          direction: region === 'head' ? headDirection : bodyDirection,
-        })),
-    );
+        .map((part) => {
+          const artFrame = findArtFrame(regionPose.artCode, part.type, regionPose.frameNumber);
+          return { ...regionPose, ...artFrame, part, posture, direction };
+        });
+    });
     return {
-      images: posedParts.flatMap((posedPart) => this.#findImage(posedPart, frameNumber)),
+      images: posedParts.flatMap((posedPart) => this.#findImage(posedPart)),
       isAnimated: posedParts.some((posedPart) => this.#countFrames(posedPart) > 1),
     };
   }
 
-  #findImage(posedPart: PosedPart, frameNumber: number): readonly SpriteImage[] {
-    const { direction, part, posture } = posedPart;
+  #findImage(posedPart: PosedPart): readonly SpriteImage[] {
+    const { artCode, direction, part, posture, shiftX, shiftY } = posedPart;
     if (direction === FACELESS_DIRECTION && (part.type === 'fc' || part.type === 'ey')) return [];
-    const partFrame = frameNumber % this.#countFrames(posedPart);
     const fallbackCode = posture === 'lay' ? 'lay' : 'std';
-    const asset =
-      this.#findAsset(posedPart, posedPart.artCode, partFrame) ?? this.#findAsset(posedPart, fallbackCode, partFrame);
+    const asset = this.#findAsset(posedPart, artCode) ?? this.#findAsset(posedPart, fallbackCode);
     if (!asset) return [];
     return [
       {
         frame: asset.frame,
-        offsetX: placeAsset(posedPart, asset),
-        offsetY: asset.offsetY,
+        offsetX: placeAsset(posedPart, asset) + shiftX,
+        offsetY: asset.offsetY + shiftY,
         isFlipped: isMirrored(posedPart) !== asset.isFlipped,
         tint: part.tint,
         alpha: 1,
@@ -131,23 +153,15 @@ export class FigureArt {
     ];
   }
 
-  #findAsset(posedPart: PosedPart, artCode: string, partFrame: number): SpriteAsset | undefined {
-    const name = this.#nameAsset(posedPart, artCode);
-    return this.#assets.get(`${name}_${partFrame}`) ?? this.#assets.get(`${name}_0`);
+  #findAsset(posedPart: PosedPart, artCode: string): SpriteAsset | undefined {
+    const assets = this.#assetsByBundle.get(posedPart.part.bundleName);
+    const name = nameAsset(posedPart, artCode);
+    return assets?.get(`${name}_${posedPart.frameNumber % this.#countFrames(posedPart)}`) ?? assets?.get(`${name}_0`);
   }
 
   #countFrames(posedPart: PosedPart): number {
-    if (posedPart.artCode === 'wlk') return WALK_FRAMES;
-    const name = this.#nameAsset(posedPart, posedPart.artCode);
-    let frameCount = 1;
-    while (this.#assets.has(`${name}_${frameCount}`)) frameCount += 1;
-    return frameCount;
-  }
-
-  #nameAsset(posedPart: PosedPart, artCode: string): string {
-    const { direction, part } = posedPart;
-    return isMirrored(posedPart)
-      ? `h_${artCode}_${MIRRORED_TYPES[part.type] ?? part.type}_${part.id}_${MIRRORED_DIRECTIONS[direction]}`
-      : `h_${artCode}_${part.type}_${part.id}_${direction}`;
+    const assets = this.#assetsByBundle.get(posedPart.part.bundleName);
+    const name = nameAsset(posedPart, posedPart.artCode);
+    return 1 + LATER_FRAMES.filter((frameNumber) => assets?.has(`${name}_${frameNumber}`)).length;
   }
 }

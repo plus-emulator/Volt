@@ -1,0 +1,23 @@
+@layer components {
+  .actions {
+    display: grid;
+    gap: 0.5rem;
+    inline-size: 22rem;
+    max-inline-size: 100%;
+    max-block-size: 60dvb;
+    box-sizing: border-box;
+    padding: 0.5rem;
+    overflow-y: auto;
+  }
+
+  .group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  .title {
+    margin: 0;
+    font-size: var(--font-size-body);
+  }
+}

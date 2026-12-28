@@ -13,7 +13,8 @@ import {
   type WallFurniture,
 } from '@volt/world';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
-import { readAvatarStatus } from './read-avatar-status.ts';
+import { EXPRESSION_NAMES } from './expression-names.ts';
+import { readAvatarStatus, readSignNumber } from './read-avatar-status.ts';
 import { readWallSpot } from './wall-spot.ts';
 
 const WRONG_PASSWORD_ERROR = -100_002;
@@ -43,6 +44,10 @@ const readAvatar = ({ accountId, details, figure, name, roomIndex, rotation, x, 
   name,
   figure,
   gender: 'gender' in details ? details.gender : '',
+  danceNumber: 0,
+  carriedItemId: 0,
+  isAsleep: false,
+  isTyping: false,
   position: { x, y, z },
   step: undefined,
   posture: 'stand',
@@ -98,8 +103,21 @@ const ROOM_PACKET_APPLIERS: PacketAppliers<Room> = {
     for (const avatar of avatars) room.addAvatar(readAvatar(avatar));
   },
   avatarStatusesChanged: (room, { statuses }, now) => {
-    for (const status of statuses) room.moveAvatar(status.roomIndex, readAvatarStatus(status, now));
+    for (const status of statuses) {
+      room.changeAvatar(status.roomIndex, readAvatarStatus(status, now));
+      const signNumber = readSignNumber(status);
+      if (signNumber !== undefined) room.express(status.roomIndex, { name: 'sign', signNumber });
+    }
   },
+  avatarExpressed: (room, { expression, roomIndex }) => {
+    const name = EXPRESSION_NAMES[expression];
+    if (name) room.express(roomIndex, { name, signNumber: undefined });
+  },
+  avatarDanced: (room, { dance, roomIndex }) => room.changeAvatar(roomIndex, { danceNumber: dance }),
+  avatarFellAsleep: (room, { isAsleep, roomIndex }) => room.changeAvatar(roomIndex, { isAsleep }),
+  avatarCarriedItem: (room, { itemId, roomIndex }) => room.changeAvatar(roomIndex, { carriedItemId: itemId }),
+  avatarTyped: (room, { roomIndex, typing }) => room.changeAvatar(roomIndex, { isTyping: typing === 1 }),
+  avatarChangedFigure: (room, { figure, gender, roomIndex }) => room.changeAvatar(roomIndex, { figure, gender }),
   avatarRemoved: (room, { roomIndex }) => room.removeAvatar(roomIndex),
   avatarSpoke: (room, { gesture, roomIndex, text }) => room.speak(roomIndex, { gesture, text, volume: 'talk' }),
   avatarShouted: (room, { gesture, roomIndex, text }) => room.speak(roomIndex, { gesture, text, volume: 'shout' }),

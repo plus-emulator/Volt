@@ -1,17 +1,12 @@
-import type { Speech } from '@volt/world';
 import { createSignal, onSettled } from 'solid-js';
+import type { AvatarControls } from '../avatar-controls.ts';
 import styles from './chat-bar.module.css';
 import { readChatLine } from './read-chat-line.ts';
 
 const LONGEST_MESSAGE = 200;
 
-export interface ChatCommands {
-  readonly speak: (text: string, volume: Speech['volume']) => void;
-  readonly showTyping: (isTyping: boolean) => void;
-}
-
 interface ChatBarProps {
-  readonly commands: ChatCommands;
+  readonly avatar: AvatarControls;
 }
 
 const isTypingElsewhere = (): boolean => document.activeElement?.matches('input, textarea, [contenteditable]') ?? false;
@@ -23,12 +18,12 @@ export const ChatBar = (props: ChatBarProps) => {
   const showTyping = (hasText: boolean): void => {
     if (hasText === isTyping) return;
     isTyping = hasText;
-    props.commands.showTyping(hasText);
+    props.avatar.showTyping(hasText);
   };
 
   const send = (field: HTMLInputElement, isShouted: boolean): void => {
     const { text, volume } = readChatLine(field.value.trim(), isShouted);
-    if (text !== '') props.commands.speak(text, volume);
+    if (text !== '') props.avatar.speak(text, volume);
     field.value = '';
     showTyping(false);
   };

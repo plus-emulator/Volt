@@ -340,5 +340,30 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
         speechColor: reader.readInteger(),
       }),
     ],
+
+    [970, (reader) => ({ kind: 'avatarExpressed', roomIndex: reader.readInteger(), expression: reader.readInteger() })],
+
+    [3415, (reader) => ({ kind: 'avatarDanced', roomIndex: reader.readInteger(), dance: reader.readInteger() })],
+
+    [3060, (reader) => ({ kind: 'avatarFellAsleep', roomIndex: reader.readInteger(), isAsleep: reader.readBoolean() })],
+
+    [78, (reader) => ({ kind: 'avatarCarriedItem', roomIndex: reader.readInteger(), itemId: reader.readInteger() })],
+
+    [3539, (reader) => ({ kind: 'avatarTyped', roomIndex: reader.readInteger(), typing: reader.readInteger() })],
+
+    [
+      3456,
+      (reader) => ({
+        kind: 'avatarChangedFigure',
+        roomIndex: reader.readInteger(),
+        figure: reader.readString(),
+        gender: reader.readString(),
+        motto: reader.readString(),
+        achievementScore: reader.readInteger(),
+        reservedText: reader.readString(),
+        reservedNumber: reader.readInteger(),
+        badgesRank: reader.readInteger(),
+      }),
+    ],
   ],
 );

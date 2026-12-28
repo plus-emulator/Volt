@@ -29,6 +29,15 @@ export interface Avatar extends AvatarPlacement {
   readonly name: string;
   readonly figure: string;
   readonly gender: string;
+  readonly danceNumber: number;
+  readonly carriedItemId: number;
+  readonly isAsleep: boolean;
+  readonly isTyping: boolean;
+}
+
+export interface Expression {
+  readonly name: 'wave' | 'kiss' | 'laugh' | 'respect' | 'sign';
+  readonly signNumber: number | undefined;
 }
 
 const interpolate = (start: number, end: number, progress: number): number => start + (end - start) * progress;

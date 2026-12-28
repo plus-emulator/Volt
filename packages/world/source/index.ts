@@ -1,6 +1,7 @@
 export {
   type Avatar,
   type AvatarPlacement,
+  type Expression,
   isStepFinished,
   locateAvatar,
   type Position,

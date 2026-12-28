@@ -1,21 +1,26 @@
 import { type AssetBundle, BundleLoader } from '@volt/assets';
 import {
+  type AvatarMarks,
+  BODY_BUNDLE,
+  type Dance,
   FigureArt,
+  type FigureAssets,
   type FurnitureArt,
   type FurnitureLookLoader,
   type Landscape,
+  type EquippedFigure,
+  readAvatarMarks,
+  readDance,
   readFurnitureArt,
   readLandscapes,
   readSpriteAssets,
   readSurfacePatterns,
-  type SpriteAsset,
   type SurfacePatterns,
   Wardrobe,
 } from '@volt/scene';
 import type { FurnitureNames } from './furniture-names.ts';
 import { RecentArt } from './recent-art.ts';
 
-const BODY_BUNDLE = 'hh_human_body';
 const POSTER_NAME = 'poster';
 const EMPTY_BUNDLE: AssetBundle = { description: undefined, sheet: undefined };
 
@@ -26,9 +31,10 @@ export class RoomArt {
   readonly #loader = new BundleLoader();
   readonly #names: Promise<FurnitureNames>;
   readonly #wardrobe: Promise<Wardrobe>;
-  readonly #figureAssets = new RecentArt((bundleName) => this.#loadFigureAssets(bundleName));
-  readonly #figureArt = new RecentArt((figure) => this.#composeFigure(figure));
-  readonly #furnitureArt = new RecentArt((artName) => this.#loadFurnitureArt(artName));
+  readonly #figureAssets = new RecentArt<Promise<FigureAssets>>();
+  readonly #figureArt = new RecentArt<Promise<FigureArt>>();
+  readonly #furnitureArt = new RecentArt<Promise<FurnitureArt | undefined>>();
+  readonly #dances = new RecentArt<Promise<Dance>>();
 
   constructor(assetUrl: string, names: Promise<FurnitureNames>) {
     this.#assetUrl = assetUrl;
@@ -37,7 +43,7 @@ export class RoomArt {
   }
 
   leaveRoom(): void {
-    for (const art of [this.#figureAssets, this.#figureArt, this.#furnitureArt]) art.leaveRoom();
+    for (const art of [this.#figureAssets, this.#figureArt, this.#furnitureArt, this.#dances]) art.leaveRoom();
   }
 
   readonly loadSurfacePatterns = async (): Promise<SurfacePatterns> =>
@@ -46,30 +52,42 @@ export class RoomArt {
   readonly loadLandscapes = async (): Promise<ReadonlyMap<string, Landscape>> =>
     readLandscapes('landscape', await this.#loadBundle('packed', 'landscape'));
 
-  readonly loadFigureArt = (figure: string): Promise<FigureArt> => this.#figureArt.find(figure);
+  readonly loadAvatarMarks = async (): Promise<AvatarMarks> =>
+    readAvatarMarks(await this.#loadBundle('packed', 'marks'));
+
+  readonly loadDance = (danceNumber: number): Promise<Dance> =>
+    this.#dances.find(String(danceNumber), async () =>
+      readDance((await this.#loadBundle('effect', `Dance${danceNumber}`)).description),
+    );
+
+  readonly loadFigureArt = (equippedFigure: EquippedFigure): Promise<FigureArt> =>
+    this.#figureArt.find(Object.values(equippedFigure).join(), () => this.#composeFigure(equippedFigure));
 
   readonly loadFurnitureLook: FurnitureLookLoader = async (kind, { state, typeId }) => {
     const names = await this.#names;
     const name = names[kind].get(typeId);
     if (!name) return undefined;
-    const { artName, colorNumber, posture } = name;
-    const art = await this.#furnitureArt.find(artName === POSTER_NAME ? `${POSTER_NAME}${state}` : artName);
+    const { colorNumber, posture } = name;
+    const artName = name.artName === POSTER_NAME ? `${POSTER_NAME}${state}` : name.artName;
+    const art = await this.#furnitureArt.find(artName, async () =>
+      readFurnitureArt(artName, await this.#loadBundle('furniture', artName)),
+    );
     return art && { art, colorNumber, posture };
   };
 
-  async #composeFigure(figure: string): Promise<FigureArt> {
-    const parts = (await this.#wardrobe).dress(figure);
-    const bundleNames = new Set(parts.map(({ bundleName = BODY_BUNDLE }) => bundleName)).add(BODY_BUNDLE);
-    const bundles = await Promise.all([...bundleNames].map((bundleName) => this.#figureAssets.find(bundleName)));
-    return new FigureArt(parts, new Map(bundles.flatMap((assets) => [...assets])));
+  async #composeFigure(equippedFigure: EquippedFigure): Promise<FigureArt> {
+    const parts = (await this.#wardrobe).dress(equippedFigure);
+    const bundleNames = new Set(parts.map(({ bundleName }) => bundleName)).add(BODY_BUNDLE);
+    const bundles = await Promise.all(
+      [...bundleNames].map(async (bundleName) => [bundleName, await this.#findFigureAssets(bundleName)] as const),
+    );
+    return new FigureArt(parts, new Map(bundles));
   }
 
-  async #loadFigureAssets(bundleName: string): Promise<ReadonlyMap<string, SpriteAsset>> {
-    return readSpriteAssets(bundleName, await this.#loadBundle('figure', bundleName));
-  }
-
-  async #loadFurnitureArt(artName: string): Promise<FurnitureArt | undefined> {
-    return readFurnitureArt(artName, await this.#loadBundle('furniture', artName));
+  #findFigureAssets(bundleName: string): Promise<FigureAssets> {
+    return this.#figureAssets.find(bundleName, async () =>
+      readSpriteAssets(bundleName, await this.#loadBundle('figure', bundleName)),
+    );
   }
 
   async #loadBundle(directory: string, bundleName: string): Promise<AssetBundle> {

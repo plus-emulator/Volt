@@ -102,3 +102,17 @@ export const encodeWhisper = (packet: { readonly text: string; readonly style: n
 export const encodeStartTyping = (): Uint8Array<ArrayBuffer> => new PacketWriter(2712).finish();
 
 export const encodeStopTyping = (): Uint8Array<ArrayBuffer> => new PacketWriter(2006).finish();
+
+export const encodeExpress = (packet: { readonly expression: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2475).writeInteger(packet.expression).finish();
+
+export const encodeDance = (packet: { readonly dance: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(349).writeInteger(packet.dance).finish();
+
+export const encodeShowSign = (packet: { readonly signNumber: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(68).writeInteger(packet.signNumber).finish();
+
+export const encodeChangePosture = (packet: { readonly posture: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(241).writeInteger(packet.posture).finish();
+
+export const encodeDropCarriedItem = (): Uint8Array<ArrayBuffer> => new PacketWriter(2688).finish();

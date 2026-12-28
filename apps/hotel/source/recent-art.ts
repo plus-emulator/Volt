@@ -1,14 +1,9 @@
 export class RecentArt<Art> {
-  readonly #load: (name: string) => Art;
   #currentArt = new Map<string, Art>();
   #previousArt = new Map<string, Art>();
 
-  constructor(load: (name: string) => Art) {
-    this.#load = load;
-  }
-
-  find(name: string): Art {
-    const art = this.#currentArt.get(name) ?? this.#previousArt.get(name) ?? this.#load(name);
+  find(name: string, load: () => Art): Art {
+    const art = this.#currentArt.get(name) ?? this.#previousArt.get(name) ?? load();
     this.#currentArt.set(name, art);
     return art;
   }

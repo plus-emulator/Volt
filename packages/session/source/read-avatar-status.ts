@@ -23,6 +23,11 @@ const choosePosture = (actions: ReadonlyMap<string, string>): Posture => {
   return actions.has('lay') ? 'lay' : 'stand';
 };
 
+export const readSignNumber = ({ status }: AvatarStatus): number | undefined => {
+  const signNumber = parseActions(status).get('sign');
+  return signNumber === undefined ? undefined : Number(signNumber);
+};
+
 export const readAvatarStatus = (avatar: AvatarStatus, now: number): AvatarPlacement => {
   const actions = parseActions(avatar.status);
   const destination = actions.get('mv');

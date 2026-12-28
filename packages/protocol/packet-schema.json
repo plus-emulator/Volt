@@ -376,6 +376,54 @@
         "y": "integer",
         "speechColor": "integer"
       }
+    },
+    "avatarExpressed": {
+      "header": 970,
+      "fields": {
+        "roomIndex": "integer",
+        "expression": "integer"
+      }
+    },
+    "avatarDanced": {
+      "header": 3415,
+      "fields": {
+        "roomIndex": "integer",
+        "dance": "integer"
+      }
+    },
+    "avatarFellAsleep": {
+      "header": 3060,
+      "fields": {
+        "roomIndex": "integer",
+        "isAsleep": "boolean"
+      }
+    },
+    "avatarCarriedItem": {
+      "header": 78,
+      "fields": {
+        "roomIndex": "integer",
+        "itemId": "integer"
+      }
+    },
+    "avatarTyped": {
+      "header": 3539,
+      "fields": {
+        "roomIndex": "integer",
+        "typing": "integer"
+      }
+    },
+    "avatarChangedFigure": {
+      "header": 3456,
+      "fields": {
+        "roomIndex": "integer",
+        "figure": "string",
+        "gender": "string",
+        "motto": "string",
+        "achievementScore": "integer",
+        "reservedText": "string",
+        "reservedNumber": "integer",
+        "badgesRank": "integer"
+      }
     }
   },
   "outgoing": {
@@ -511,6 +559,34 @@
     },
     "stopTyping": {
       "header": 2006,
+      "fields": {}
+    },
+    "express": {
+      "header": 2475,
+      "fields": {
+        "expression": "integer"
+      }
+    },
+    "dance": {
+      "header": 349,
+      "fields": {
+        "dance": "integer"
+      }
+    },
+    "showSign": {
+      "header": 68,
+      "fields": {
+        "signNumber": "integer"
+      }
+    },
+    "changePosture": {
+      "header": 241,
+      "fields": {
+        "posture": "integer"
+      }
+    },
+    "dropCarriedItem": {
+      "header": 2688,
       "fields": {}
     }
   }

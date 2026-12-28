@@ -1,52 +1,27 @@
 import {
   type DoorOpenedPacket,
-  encodeApplyDecoration,
   encodeClientHello,
   encodeEnterOpenedRoom,
   encodeEnterRoom,
   encodeLeaveRoom,
   encodeLogin,
-  encodeMoveFurniture,
-  encodeMoveWallFurniture,
-  encodePickUpFurniture,
-  encodePlaceFurniture,
   encodePong,
   encodeRequestInventory,
-  encodeSay,
   encodeSearchRooms,
-  encodeShout,
-  encodeStartTyping,
-  encodeStopTyping,
-  encodeUseFurniture,
-  encodeUseWallFurniture,
-  encodeWalk,
-  encodeWhisper,
   type IncomingPacket,
   PacketStream,
   PROTOCOL_BUILD,
 } from '@volt/protocol';
-import type {
-  FloorFurniture,
-  FurnitureReference,
-  Inventory,
-  Navigator,
-  Room,
-  RoomSearch,
-  Speech,
-  Tile,
-  WallFurniture,
-} from '@volt/world';
+import type { Inventory, Navigator, Room, RoomSearch } from '@volt/world';
 import { applyInventoryPacket } from './apply-inventory-packet.ts';
 import { applyNavigatorPacket } from './apply-navigator-packet.ts';
 import { applyRoomPacket } from './apply-room-packet.ts';
-import { writeWallPosition } from './wall-spot.ts';
+import { AvatarCommands } from './avatar-commands.ts';
+import { FurnitureCommands } from './furniture-commands.ts';
 
 const CLIENT_TYPE = 'HTML5';
 const BROWSER_PLATFORM = 2;
 const BROWSER_DEVICE = 1;
-const NO_TRACKING_ID = -1;
-const DEFAULT_CHAT_STYLE = 0;
-const PICKUP_CATEGORIES = { floor: 2, wall: 1 } as const;
 
 export type SessionStatus = 'connecting' | 'signedIn' | 'refused' | 'closed';
 
@@ -60,6 +35,8 @@ interface SessionOptions {
 }
 
 export class HotelSession {
+  readonly avatar: AvatarCommands;
+  readonly furniture: FurnitureCommands;
   readonly #options: SessionOptions;
   readonly #socket: WebSocket;
   readonly #packets = new PacketStream();
@@ -68,6 +45,8 @@ export class HotelSession {
   constructor(options: SessionOptions) {
     this.#options = options;
     this.#socket = new WebSocket(options.socketUrl);
+    this.avatar = new AvatarCommands((packet) => this.#socket.send(packet));
+    this.furniture = new FurnitureCommands(options.room, (packet) => this.#socket.send(packet));
     this.#socket.binaryType = 'arraybuffer';
     this.#socket.addEventListener('open', () => this.#signIn());
     this.#socket.addEventListener('message', ({ data: chunk }: MessageEvent<ArrayBuffer>) => this.#receive(chunk));
@@ -86,54 +65,6 @@ export class HotelSession {
 
   searchRooms({ category, query }: RoomSearch): void {
     this.#socket.send(encodeSearchRooms({ category, query }));
-  }
-
-  walkTo({ x, y }: Tile): void {
-    this.#socket.send(encodeWalk({ x, y }));
-  }
-
-  speak(text: string, volume: Speech['volume']): void {
-    const style = DEFAULT_CHAT_STYLE;
-    if (volume === 'talk') this.#socket.send(encodeSay({ text, style, trackingId: NO_TRACKING_ID }));
-    else this.#socket.send(volume === 'shout' ? encodeShout({ text, style }) : encodeWhisper({ text, style }));
-  }
-
-  showTyping(isTyping: boolean): void {
-    this.#socket.send(isTyping ? encodeStartTyping() : encodeStopTyping());
-  }
-
-  useFurniture({ id, kind }: FurnitureReference): void {
-    const use = { furnitureId: id, parameter: 0 };
-    this.#socket.send(kind === 'floor' ? encodeUseFurniture(use) : encodeUseWallFurniture(use));
-  }
-
-  placeFloorFurniture({ id, position, rotation }: FloorFurniture): void {
-    this.#socket.send(encodePlaceFurniture({ placement: `${id} ${position.x} ${position.y} ${rotation}` }));
-  }
-
-  moveFloorFurniture(furniture: FloorFurniture): void {
-    const { id, position, rotation } = furniture;
-    this.#options.room.placeFloorFurniture(furniture);
-    this.#socket.send(encodeMoveFurniture({ furnitureId: id, x: position.x, y: position.y, rotation }));
-  }
-
-  hangWallFurniture({ id, spot }: WallFurniture): void {
-    this.#socket.send(encodePlaceFurniture({ placement: `${id} ${writeWallPosition(spot)}` }));
-  }
-
-  moveWallFurniture(furniture: WallFurniture): void {
-    this.#options.room.placeWallFurniture(furniture);
-    this.#socket.send(
-      encodeMoveWallFurniture({ furnitureId: furniture.id, wallPosition: writeWallPosition(furniture.spot) }),
-    );
-  }
-
-  decorateRoom(furnitureId: number): void {
-    this.#socket.send(encodeApplyDecoration({ furnitureId }));
-  }
-
-  pickUpFurniture({ id, kind }: FurnitureReference): void {
-    this.#socket.send(encodePickUpFurniture({ category: PICKUP_CATEGORIES[kind], furnitureId: id }));
   }
 
   requestInventory(): void {

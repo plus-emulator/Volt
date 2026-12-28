@@ -1,19 +1,33 @@
-import type { Avatar, Position, Room, Speech } from '@volt/world';
+import type { Expression, Position, Room, RoomChange } from '@volt/world';
 import { AvatarActor } from './avatar-actor.ts';
+import type { AvatarMarks } from './avatar-marks.ts';
+import type { Dance } from './dance.ts';
 import type { FigureArt } from './figure-art.ts';
+import type { EquippedFigure } from './wardrobe.ts';
 
-type FigureArtLoader = (figure: string) => Promise<FigureArt | undefined>;
+export interface AvatarArtSource {
+  readonly loadAvatarMarks: () => Promise<AvatarMarks>;
+  readonly loadDance: (danceNumber: number) => Promise<Dance>;
+  readonly loadFigureArt: (equippedFigure: EquippedFigure) => Promise<FigureArt | undefined>;
+}
+
+const isSameFigure = (first: EquippedFigure, second: EquippedFigure): boolean =>
+  first.figure === second.figure &&
+  first.carriedItemId === second.carriedItemId &&
+  first.signNumber === second.signNumber;
 
 export class AvatarCast {
   readonly #room: Room;
-  readonly #loadFigureArt: FigureArtLoader;
+  readonly #artSource: AvatarArtSource;
   readonly #onChange: () => void;
   readonly #actors = new Map<number, AvatarActor>();
+  #marks: AvatarMarks = new Map();
 
-  constructor(room: Room, loadFigureArt: FigureArtLoader, onChange: () => void) {
+  constructor(room: Room, artSource: AvatarArtSource, onChange: () => void) {
     this.#room = room;
-    this.#loadFigureArt = loadFigureArt;
+    this.#artSource = artSource;
     this.#onChange = onChange;
+    void this.#loadMarks();
   }
 
   get actors(): IteratorObject<AvatarActor> {
@@ -30,42 +44,64 @@ export class AvatarCast {
     return this.#actors.get(roomIndex)?.position;
   }
 
-  clear(): void {
-    this.#actors.clear();
-  }
-
-  follow(roomIndex: number): void {
-    const avatar = this.#room.avatars.get(roomIndex);
-    if (!avatar) {
-      this.#actors.delete(roomIndex);
-      return;
-    }
-    const knownActor = this.#actors.get(roomIndex);
-    const actor = knownActor ?? new AvatarActor(avatar);
-    this.#actors.set(roomIndex, actor);
-    const hasNewFigure = !knownActor || knownActor.figure !== avatar.figure;
-    actor.follow(avatar);
-    if (hasNewFigure && avatar.kind !== 'pet') void this.#dress(actor, avatar);
+  follow(change: RoomChange): void {
+    if (change.kind === 'cleared') this.#actors.clear();
+    if (change.kind === 'avatar') this.#followAvatar(change.roomIndex);
+    if (change.kind === 'expression') this.#express(change.roomIndex, change.expression);
+    if (change.kind === 'speech') this.#actors.get(change.speech.speaker.roomIndex)?.speak(change.speech);
   }
 
   update(now: number): boolean {
     let hasChanged = false;
     for (const actor of this.#actors.values()) {
       if (actor.nextChangeAt > now) continue;
-      actor.update(now);
+      actor.update(now, this.#marks);
       hasChanged = true;
     }
     return hasChanged;
   }
 
-  speak(speech: Speech): void {
-    this.#actors.get(speech.speaker.roomIndex)?.speak(speech);
+  #followAvatar(roomIndex: number): void {
+    const avatar = this.#room.avatars.get(roomIndex);
+    if (!avatar) {
+      this.#actors.delete(roomIndex);
+      return;
+    }
+    const actor = this.#actors.get(roomIndex) ?? new AvatarActor(avatar);
+    const { danceNumber } = actor.avatar;
+    const { equippedFigure } = actor;
+    const isNew = !this.#actors.has(roomIndex);
+    this.#actors.set(roomIndex, actor);
+    actor.follow(avatar);
+    if (isNew || !isSameFigure(actor.equippedFigure, equippedFigure)) void this.#dress(actor);
+    if (isNew || avatar.danceNumber !== danceNumber) void this.#teachDance(actor);
   }
 
-  async #dress(actor: AvatarActor, { figure }: Avatar): Promise<void> {
-    const art = await this.#loadFigureArt(figure);
-    if (actor.figure !== figure) return;
+  #express(roomIndex: number, expression: Expression): void {
+    const actor = this.#actors.get(roomIndex);
+    if (!actor) return;
+    actor.express(expression);
+    if (expression.name === 'sign') void this.#dress(actor);
+  }
+
+  async #dress(actor: AvatarActor): Promise<void> {
+    const { avatar, equippedFigure } = actor;
+    if (avatar.kind === 'pet') return;
+    const art = await this.#artSource.loadFigureArt(equippedFigure);
+    if (!isSameFigure(actor.equippedFigure, equippedFigure)) return;
     actor.dress(art);
     this.#onChange();
+  }
+
+  async #teachDance(actor: AvatarActor): Promise<void> {
+    const { danceNumber } = actor.avatar;
+    const dance = danceNumber > 0 ? await this.#artSource.loadDance(danceNumber) : [];
+    if (actor.avatar.danceNumber !== danceNumber) return;
+    actor.dance(dance);
+    this.#onChange();
+  }
+
+  async #loadMarks(): Promise<void> {
+    this.#marks = await this.#artSource.loadAvatarMarks();
   }
 }

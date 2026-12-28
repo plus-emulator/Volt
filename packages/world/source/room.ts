@@ -1,4 +1,4 @@
-import type { Avatar, AvatarPlacement } from './avatar.ts';
+import type { Avatar, AvatarPlacement, Expression } from './avatar.ts';
 import { FloorPlan, type Tile } from './floor-plan.ts';
 import type { FloorFurniture, FurnitureReference, WallFurniture } from './furniture.ts';
 import { StackingMap } from './stacking-map.ts';
@@ -26,6 +26,7 @@ export type RoomChange =
   | { readonly kind: 'rights' }
   | { readonly kind: 'furniture'; readonly furniture: FurnitureReference }
   | { readonly kind: 'avatar'; readonly roomIndex: number }
+  | { readonly kind: 'expression'; readonly roomIndex: number; readonly expression: Expression }
   | { readonly kind: 'speech'; readonly speech: Speech };
 
 export type RoomRefusal = 'full' | 'banned' | 'blocked' | 'denied' | 'wrongPassword';
@@ -194,13 +195,17 @@ export class Room {
     this.#announce({ kind: 'avatar', roomIndex: avatar.roomIndex });
   }
 
-  moveAvatar(roomIndex: number, placement: AvatarPlacement): void {
+  changeAvatar(roomIndex: number, change: AvatarPlacement | Partial<Avatar>): void {
     const avatar = this.#avatars.get(roomIndex);
-    if (avatar) this.addAvatar({ ...avatar, ...placement });
+    if (avatar) this.addAvatar({ ...avatar, ...change });
   }
 
   removeAvatar(roomIndex: number): void {
     if (this.#avatars.delete(roomIndex)) this.#announce({ kind: 'avatar', roomIndex });
+  }
+
+  express(roomIndex: number, expression: Expression): void {
+    this.#announce({ kind: 'expression', roomIndex, expression });
   }
 
   speak(roomIndex: number, speech: Omit<Speech, 'speaker'>): void {

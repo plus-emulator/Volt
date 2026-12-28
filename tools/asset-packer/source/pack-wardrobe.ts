@@ -6,6 +6,7 @@ interface PackedWardrobe {
   readonly bundleNames: readonly string[];
   readonly palettes: Readonly<Record<string, Readonly<Record<string, string>>>>;
   readonly clothing: Readonly<Record<string, string>>;
+  readonly heldItems: Readonly<Record<string, string>>;
 }
 
 const indexBundles = (figureMap: JsonObject): ReadonlyMap<string, string> => {
@@ -22,7 +23,16 @@ const indexBundles = (figureMap: JsonObject): ReadonlyMap<string, string> => {
 const packPalette = (palette: JsonObject): Readonly<Record<string, string>> =>
   Object.fromEntries(readObjects(palette['colors']).map(({ hexCode, id }) => [String(id), String(hexCode)]));
 
-export const packWardrobe = (figureCatalogue: JsonObject, figureMap: JsonObject): PackedWardrobe => {
+const packHeldItems = ({ actions }: JsonObject): Readonly<Record<string, string>> => {
+  const carrying = readObjects(actions).find(({ id }) => id === 'CarryItem');
+  return Object.fromEntries(readObjects(carrying?.['params']).map(({ id, value }) => [String(id), String(value)]));
+};
+
+export const packWardrobe = (
+  figureCatalogue: JsonObject,
+  figureMap: JsonObject,
+  avatarActions: JsonObject,
+): PackedWardrobe => {
   const bundles = indexBundles(figureMap);
   const palettes = new Map(
     readObjects(figureCatalogue['palettes']).map((palette) => [palette['id'], packPalette(palette)]),
@@ -41,6 +51,7 @@ export const packWardrobe = (figureCatalogue: JsonObject, figureMap: JsonObject)
   };
   const garmentTypes = readObjects(figureCatalogue['setTypes']);
   return {
+    heldItems: packHeldItems(avatarActions),
     bundleNames: readObjects(figureMap['libraries']).map(({ id }) => String(id)),
     palettes: Object.fromEntries(
       garmentTypes.map(({ paletteId, type }) => [String(type), palettes.get(paletteId) ?? {}]),

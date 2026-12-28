@@ -347,6 +347,48 @@ export interface AvatarWhisperedPacket {
   readonly speechColor: number;
 }
 
+export interface AvatarExpressedPacket {
+  readonly kind: 'avatarExpressed';
+  readonly roomIndex: number;
+  readonly expression: number;
+}
+
+export interface AvatarDancedPacket {
+  readonly kind: 'avatarDanced';
+  readonly roomIndex: number;
+  readonly dance: number;
+}
+
+export interface AvatarFellAsleepPacket {
+  readonly kind: 'avatarFellAsleep';
+  readonly roomIndex: number;
+  readonly isAsleep: boolean;
+}
+
+export interface AvatarCarriedItemPacket {
+  readonly kind: 'avatarCarriedItem';
+  readonly roomIndex: number;
+  readonly itemId: number;
+}
+
+export interface AvatarTypedPacket {
+  readonly kind: 'avatarTyped';
+  readonly roomIndex: number;
+  readonly typing: number;
+}
+
+export interface AvatarChangedFigurePacket {
+  readonly kind: 'avatarChangedFigure';
+  readonly roomIndex: number;
+  readonly figure: string;
+  readonly gender: string;
+  readonly motto: string;
+  readonly achievementScore: number;
+  readonly reservedText: string;
+  readonly reservedNumber: number;
+  readonly badgesRank: number;
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -388,4 +430,10 @@ export type IncomingPacket =
   | RoomEnteredPacket
   | AvatarSpokePacket
   | AvatarShoutedPacket
-  | AvatarWhisperedPacket;
+  | AvatarWhisperedPacket
+  | AvatarExpressedPacket
+  | AvatarDancedPacket
+  | AvatarFellAsleepPacket
+  | AvatarCarriedItemPacket
+  | AvatarTypedPacket
+  | AvatarChangedFigurePacket;

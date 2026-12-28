@@ -2,30 +2,52 @@ import { type JsonObject, readObject, readText } from '../json-object.ts';
 
 const ID_RADIX = 36;
 const WHITE = 0xffffff;
+const HELD_ITEM_BUNDLE = 'hh_human_item';
+const PLAIN_HELD_ITEM = '1';
+export const BODY_BUNDLE = 'hh_human_body';
+
+export interface EquippedFigure {
+  readonly figure: string;
+  readonly carriedItemId: number;
+  readonly signNumber: number | undefined;
+}
 
 export interface FigurePart {
   readonly type: string;
   readonly id: string;
   readonly tint: number;
-  readonly bundleName: string | undefined;
+  readonly bundleName: string;
 }
+
+const holdItem = (type: 'ri' | 'li', id: string): FigurePart => ({
+  type,
+  id,
+  tint: WHITE,
+  bundleName: HELD_ITEM_BUNDLE,
+});
 
 export class Wardrobe {
   readonly #bundleNames: JsonObject;
   readonly #clothing: JsonObject;
+  readonly #heldItems: JsonObject;
   readonly #palettes: JsonObject;
 
   constructor(description: unknown) {
-    const { bundleNames, clothing, palettes } = readObject(description);
+    const { bundleNames, clothing, heldItems, palettes } = readObject(description);
     this.#bundleNames = readObject(bundleNames);
     this.#clothing = readObject(clothing);
+    this.#heldItems = readObject(heldItems);
     this.#palettes = readObject(palettes);
   }
 
-  dress(figure: string): readonly FigurePart[] {
-    const outfits = figure.split('.').map((garment) => this.#findGarment(garment));
-    const hiddenTypes = new Set(outfits.flatMap((outfit) => outfit.hiddenTypes));
-    return outfits.flatMap(({ parts }) => parts).filter(({ type }) => !hiddenTypes.has(type));
+  dress({ carriedItemId, figure, signNumber }: EquippedFigure): readonly FigurePart[] {
+    const garments = figure.split('.').map((garment) => this.#findGarment(garment));
+    const hiddenTypes = new Set(garments.flatMap(({ hiddenTypes: types }) => types));
+    return [
+      ...garments.flatMap(({ parts }) => parts).filter(({ type }) => !hiddenTypes.has(type)),
+      ...(carriedItemId > 0 ? [holdItem('ri', readText(this.#heldItems[carriedItemId], PLAIN_HELD_ITEM))] : []),
+      ...(signNumber === undefined ? [] : [holdItem('li', String(signNumber))]),
+    ];
   }
 
   #findGarment(garment: string): { readonly parts: readonly FigurePart[]; readonly hiddenTypes: readonly string[] } {
@@ -45,7 +67,7 @@ export class Wardrobe {
       type,
       id,
       tint: type === 'ey' ? WHITE : (tints[Number(colorLayer) - 1] ?? WHITE),
-      bundleName: readText(this.#bundleNames[Number.parseInt(bundleNumber, ID_RADIX)], '') || undefined,
+      bundleName: readText(this.#bundleNames[Number.parseInt(bundleNumber, ID_RADIX)], '') || BODY_BUNDLE,
     };
   }
 }

@@ -1,13 +1,14 @@
 import type { Room } from '@volt/world';
 import { Show } from 'solid-js';
+import type { AvatarControls } from '../avatar-controls.ts';
 import type { BuildingControls } from '../building-controls.ts';
-import { ChatBar, type ChatCommands } from '../chat-bar/chat-bar.tsx';
+import { ChatBar } from '../chat-bar/chat-bar.tsx';
 import { ChatLog } from '../chat-log/chat-log.tsx';
 import { FurnitureCard } from '../furniture-card/furniture-card.tsx';
 
 export interface RoomControls {
   readonly room: Room;
-  readonly chat: ChatCommands;
+  readonly avatar: AvatarControls;
   readonly building: BuildingControls;
   readonly findSpeakerPosition: (roomIndex: number) => number;
 }
@@ -19,7 +20,7 @@ interface RoomInterfaceProps extends RoomControls {
 export const RoomInterface = (props: RoomInterfaceProps) => (
   <>
     <ChatLog room={props.room} findSpeakerPosition={props.findSpeakerPosition} />
-    <ChatBar commands={props.chat} />
+    <ChatBar avatar={props.avatar} />
     <Show when={!props.building.isCarrying() && props.building.selectedFurniture()}>
       {(furniture) => <FurnitureCard furniture={furniture()} building={props.building} canBuild={props.canBuild} />}
     </Show>
