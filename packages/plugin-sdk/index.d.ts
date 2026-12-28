@@ -651,7 +651,8 @@ export interface PluginHotelTexts {
      * New entries come on top of the earlier ones. Returns how many Volt took, and throws a `TypeError` for a value that is not an object.
      *
      * Volt drops a replacement that does not have the same HTML tags in the same order, does not have the same `%name%` parameters, has more
-     * line breaks, starts with `event:`, `http://`, `https://`, `/` or `:`, or has `${`, `%{` or `<!` in it.
+     * line breaks, starts with `event:`, `http://`, `https://`, `/` or `:` or like another address, has `${`, `%{` or `<!` in it, is the key
+     * of a hotel text, or is much longer than the hotel text. The page "Extension points" has the full list.
      */
     replace(replacements: Record<string, string>): number;
     /** Removes all replacements of this plugin, for example before it changes the language. Volt then reports missing texts to this plugin again. */

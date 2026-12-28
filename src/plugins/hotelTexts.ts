@@ -5,19 +5,27 @@ const BATCH_MS = 250;
 const LARGEST_BATCH = 2_000;
 const LONGEST_SOURCE = 4_000;
 const LONGEST_REPLACEMENT = 8_000;
+/** A translation is longer than its source, but not without limit: a long text pushes buttons out of view. */
+const LONGER_BY = 5;
+const LONGER_BY_AT_LEAST = 40;
 const HAS_LETTER = /\p{L}/u;
 /** Values that the client opens, parses or uses as a command or a key. */
 const LOGIC_TEXT = /^[\s\p{C}]*(?:event:|https?:\/\/|[/:])|\$\{|%\{|<!/iu;
-/** A path, a file name or a code: no white space, and a slash or an underscore. */
-const CODE_TEXT = /^\S*[/_]\S*$/;
+/** What a browser can read as an address: a scheme with no space after it, a host name or a network path. */
+const ADDRESS_TEXT = /^(?:[a-z][a-z\d+.-]*:\S|www\.|\\\\)/i;
+/** Signs at the start that show nothing, and the line breaks that a browser removes from an address. */
+const UNSEEN_START = /^[\s\p{C}\p{M}]+|[\t\r\n]/gu;
+/** The shape of the key of a hotel text: no white space, and a dot inside. */
+const KEY_SHAPE = /^[^\s.]+(?:\.[^\s.]+)+$/;
 const TAG = /<\/?[a-z][a-z\d]*(?:\s+[a-z][a-z-]*(?:\s*=\s*(?:"[^"<>]*"|'[^'<>]*'|[^\s"'<>=`]+))?)*\s*\/?>/gi;
 /** A `<` that starts a tag, or that can start one when Volt puts more text after it. */
 const OPEN_TAG = /<(?![\s\d=<-])/;
 /** Two links in one text could trade their words, so that a link says something else than it does. */
 const LINK_TAG = /^<a[\s>]/i;
-const PLACEHOLDER = /%[\w.-]+%/g;
-/** Some windows also read a backslash and a letter as a line break. */
-const LINE_BREAK = /\r\n|\r|\n|\\[rn]/g;
+/** Two parameters can share a `%`, so each `%` that starts a name counts. */
+const PLACEHOLDER = /%(?=([\w.-]+)%)/g;
+/** Some windows also read a backslash and a letter, or a character reference, as a line break. */
+const LINE_BREAK = /\r\n|[\r\n\v\f\u0085\u2028\u2029]|\\[rn]|&(?:#0*1[03]|#x0*[ad]|newline);?/gi;
 
 interface MissingListener {
     pluginId: string;
@@ -37,11 +45,20 @@ let timer = 0;
 let areTextsChanged = false;
 let isSearching = false;
 
+/** A path, a file name or a code: no white space, and a slash or an underscore. */
+const isCode = (text: string) => !/\s/.test(text) && /[/_]/.test(text);
+
+const isLogic = (replacement: string) => {
+    const seen = replacement.replace(UNSEEN_START, '');
+
+    return LOGIC_TEXT.test(replacement) || LOGIC_TEXT.test(seen) || ADDRESS_TEXT.test(seen);
+};
+
 const splitTags = (text: string) => ({ tags: text.match(TAG) ?? [], words: text.split(TAG) });
 
 /** False for a text that is logic and not words to read, and for a text whose tags are not safe to tell from its words. */
 const canReplace = (text: string) => {
-    if (text.length > LONGEST_SOURCE || !HAS_LETTER.test(text) || LOGIC_TEXT.test(text) || CODE_TEXT.test(text.trim())) return false;
+    if (text.length > LONGEST_SOURCE || !HAS_LETTER.test(text) || LOGIC_TEXT.test(text) || isCode(text.trim())) return false;
 
     const { tags, words } = splitTags(text);
 
@@ -136,15 +153,17 @@ const hasSameMarkup = (source: string, replacement: string) => {
     );
 };
 
-const readPlaceholders = (text: string) => (text.match(PLACEHOLDER) ?? []).sort();
+const readPlaceholders = (text: string) => Array.from(text.matchAll(PLACEHOLDER), ([, name]) => name).sort();
 
 const isUsable = (source: string, replacement: unknown): replacement is string =>
     typeof replacement === 'string' &&
     !!replacement.trim() &&
     replacement !== source &&
-    replacement.length <= LONGEST_REPLACEMENT &&
+    replacement.length <= Math.min(LONGEST_REPLACEMENT, source.length * LONGER_BY + LONGER_BY_AT_LEAST) &&
     canReplace(source) &&
-    !LOGIC_TEXT.test(replacement) &&
+    !isLogic(replacement) &&
+    countPart(replacement, '{') <= countPart(source, '{') &&
+    !(KEY_SHAPE.test(replacement) && GetLocalizationManager().hasValue(replacement)) &&
     isSameList(readPlaceholders(source), readPlaceholders(replacement)) &&
     hasSameMarkup(source, replacement);
 

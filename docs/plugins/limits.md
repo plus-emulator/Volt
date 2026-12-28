@@ -11,7 +11,7 @@ A plugin is trusted code. It runs in the page, next to Volt, and can do what the
 | Time for a part that a theme replaced to draw | 3 seconds. Then Volt draws its own part there for the session. |
 | Time for a hook that answers with a promise | 500 ms. Then the action goes on, and the hook counts as an error. |
 | Text of a chat line that a plugin changes | 1,000 characters. A longer text is an error. |
-| Hotel text that a plugin replaces | 4,000 characters, and 8,000 characters for the new text. Volt drops a longer one. |
+| Hotel text that a plugin replaces | 4,000 characters. The new text has at most 5 times the characters of the hotel text plus 40, and never more than 8,000. Volt drops a longer one. |
 | Missing hotel texts in one report | 2,000 texts, at most every 250 ms. The rest comes in the next report. |
 | Saved values of one plugin in the browser | 256 KB |
 | Message to the server part | 8 KB of JSON |

@@ -421,10 +421,13 @@ Some hotel texts are not words to read, but values that the client uses. Volt ne
 A replacement must follow these rules:
 
 - It does not start with `event:`, `http://`, `https://`, `/` or `:`, and has no `${`, `%{` or `<!` in it.
+- It does not start like an address: `www.`, or a name with a colon and no space after it, such as `data:x`.
+- It is not the key of a hotel text, and it has no more `{` than the hotel text.
 - It has exactly the parameters of the hotel text, such as `%name%`, each the same number of times. Volt fills them in after it takes the replacement.
 - It has the same HTML tags in the same order. Each tag is exactly the same text, from `<` to `>`. Volt draws many hotel texts as HTML, with links that run actions in the client.
 - Outside the tags it has no new `<`.
-- It has no more line breaks than the hotel text.
+- It has no more line breaks than the hotel text. A character reference for a line break, such as `&#10;`, counts as one.
+- It is at most 5 times as long as the hotel text, plus 40 characters.
 
 Volt checks the tags, not the meaning. A wrong translation of a link still shows as the words of that link.
 
