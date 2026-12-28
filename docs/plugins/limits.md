@@ -10,6 +10,7 @@ A plugin is trusted code. It runs in the page, next to Volt, and can do what the
 | Time for `activate` of a plugin | 3 seconds. A later `activate` is reported. Volt does not wait for it. |
 | Time for a part that a theme replaced to draw | 3 seconds. Then Volt draws its own part there for the session. |
 | Time for a hook that answers with a promise | 500 ms. Then the action goes on, and the hook counts as an error. |
+| Text of a chat line that a plugin changes | 1,000 characters. A longer text is an error. |
 | Saved values of one plugin in the browser | 256 KB |
 | Message to the server part | 8 KB of JSON |
 | Message to the client part | 64 KB of JSON |
@@ -19,7 +20,7 @@ A plugin is trusted code. It runs in the page, next to Volt, and can do what the
 
 ## Versions
 
-- `api` in `plugin.json` is the plugin API that a plugin needs, such as `1.10`. Volt refuses a plugin that needs a newer version or another main version, and reports it.
+- `api` in `plugin.json` is the plugin API that a plugin needs, such as `1.11`. Volt refuses a plugin that needs a newer version or another main version, and reports it.
 - `contract` in `theme.json` works in the same way for a theme.
 - Open access (`volt-plugin-sdk/volt` and `volt-plugin-sdk/renderer`) has no promise between versions. Check a plugin or theme that uses it after each Volt update.
 

@@ -5,7 +5,7 @@
     "authors": [
         "Your name"
     ],
-    "api": "1.6",
+    "api": "1.11",
     "texts": {
         "en": "texts/en.json"
     }

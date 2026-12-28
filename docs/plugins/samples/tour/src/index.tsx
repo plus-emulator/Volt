@@ -244,6 +244,14 @@ const eventsAndHooks = (volt: VoltPluginApi) => {
     });
     // #endregion events
 
+    // #region chat-lines
+    volt.events.on('chat.received', (chat) => {
+        if (!chat.text.includes('brb')) return;
+
+        volt.chat.lines.setText(chat.id, chat.text.replaceAll('brb', volt.text('tour.brb')));
+    });
+    // #endregion chat-lines
+
     // #region events-room
     volt.events.on('avatar.joined', (avatar) => console.info(`[tour] ${avatar.name} came in`));
     volt.events.on('avatar.left', (avatar) => console.info(`[tour] ${avatar.name} went out`));

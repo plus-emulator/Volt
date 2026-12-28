@@ -154,6 +154,8 @@ export const defineEventSource = (name: string, start: () => () => void) => sour
 
 export const isEventName = (name: string) => sources.has(name);
 
+export const hasEventListeners = (name: string) => runningSources.has(name);
+
 export const addEventListener = (plugin: PluginInstance, name: string, handler: (value: never) => unknown) => {
     if (!events.has(name)) events.set(name, []);
 

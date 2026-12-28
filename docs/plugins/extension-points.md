@@ -1,6 +1,6 @@
 # Extension points
 
-The `volt` object that `activate` gets is the stable API, version 1.10. This page shows each of its parts with a sample. All samples are from the sample plugin `docs/plugins/samples/tour`.
+The `volt` object that `activate` gets is the stable API, version 1.11. This page shows each of its parts with a sample. All samples are from the sample plugin `docs/plugins/samples/tour`.
 
 Rules for all parts:
 
@@ -256,6 +256,27 @@ volt.screen.add({
 
         return focused && text.startsWith(':tour') ? <Text small>{volt.text('tour.hint')}</Text> : null;
     }
+});
+```
+
+## Chat lines: `volt.chat.lines`
+
+Since API 1.11. A plugin can change the text of a chat line that Volt already shows, for example to put a translation in its place.
+
+- The event `chat.received` gives each line of a player, a pet or a bot an `id`.
+- `setText(id, text)` changes the text of that line in the room and in the chat history. Call it in the handler, and the line shows the new text from the start. Call it later, and Volt changes the line in one step.
+- It gives `false` when Volt does not know the line any more, or when the text is empty. Volt knows the last 250 lines of the room the player is in.
+- The text is plain text, like a line that a player types. It can have 1,000 characters.
+- Only the text changes. The style, the name, the colour and the face stay.
+- The player can see the original text as a hint when the mouse is over the line. A report to the moderators always sends the original text.
+- When two plugins change one line, the last call wins. A changed line stays changed when the plugin stops.
+
+<!-- sample: docs/plugins/samples/tour/src/index.tsx#chat-lines -->
+```tsx
+volt.events.on('chat.received', (chat) => {
+    if (!chat.text.includes('brb')) return;
+
+    volt.chat.lines.setText(chat.id, chat.text.replaceAll('brb', volt.text('tour.brb')));
 });
 ```
 

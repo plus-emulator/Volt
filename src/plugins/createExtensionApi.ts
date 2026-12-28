@@ -7,6 +7,7 @@ import type {
     MenuName,
     PluginChat,
     PluginChatField,
+    PluginChatLines,
     PluginEvents,
     PluginGameData,
     PluginHandle,
@@ -26,7 +27,8 @@ import { LocalizeBadgeName, localizeWithFallback, PlaySound, WiredSelectionVisua
 import { LocalizeBadgeDescription } from '../api/utils/LocalizeBadgeDescription';
 import { folderFileUrl, isComponent, versionedUrl } from './loading';
 import { addChatFieldKeyHandler, setChatFieldPopup, setChatFieldText, useChatFieldState } from './chatField';
-import { addChatCommand, COMMAND_RULE, escapeHtml, installLinkHooks, isOwnCommand } from './pluginExtensions';
+import { setChatLineText } from './chatLines';
+import { addChatCommand, changedText, COMMAND_RULE, escapeHtml, installLinkHooks, isOwnCommand } from './pluginExtensions';
 import { addEventListener, addHook, isEventName } from './pluginHooks';
 import { addRecord, removeRecord, usePluginParts } from './pluginParts';
 import { guard, PluginInstance, reportPluginError } from './pluginRuntime';
@@ -355,8 +357,17 @@ export const createExtensionApi = ({ plugin, record, ownId, text, storage }: Plu
         }
     };
 
+    const lines: PluginChatLines = {
+        setText: (id, text) => {
+            const shown = changedText({ 'chat.lines.setText()': text }, 'chat.lines.setText()', '');
+
+            return !plugin.stopped && !!shown.trim() && setChatLineText(id, shown);
+        }
+    };
+
     const chat: PluginChat = {
         field,
+        lines,
         registerCommand: (command, handler) => {
             if (!isOwnCommand(pluginId, command)) throw new Error(`The command "${command}" is not allowed: ${COMMAND_RULE}`);
 

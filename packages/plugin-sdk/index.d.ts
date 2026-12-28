@@ -1,6 +1,6 @@
 import type { ComponentType, CSSProperties, FC, ReactNode } from 'react';
 
-/** The stable plugin API. Version 1.10. Everything a plugin adds through it is removed when the plugin stops. */
+/** The stable plugin API. Version 1.11. Everything a plugin adds through it is removed when the plugin stops. */
 export interface VoltPluginApi {
     /** The plugin id. Every id the plugin gives starts with it and a dot, every link with it and a slash. */
     readonly id: string;
@@ -407,6 +407,18 @@ export interface PluginChat {
     registerCommand(command: string, handler: (args: string[], text: string) => void): PluginHandle;
     /** Since API 1.6. */
     readonly field: PluginChatField;
+    /** Since API 1.11. */
+    readonly lines: PluginChatLines;
+}
+
+/** Since API 1.11. The chat lines of the room the player is in. */
+export interface PluginChatLines {
+    /**
+     * Changes the text of a chat line in the room and in the chat history. `id` comes from the event `chat.received`. The text is plain text
+     * of at most 1,000 characters. The player can still see the original text as a hover hint, and a report always sends the original text.
+     * False when Volt does not know the line any more, or the text is empty.
+     */
+    setText(id: number, text: string): boolean;
 }
 
 /** The text and the focus of the chat field of the room. */
@@ -640,6 +652,8 @@ export interface RoomAvatar {
 export type AvatarClicked = RoomAvatar;
 
 export interface ChatReceived {
+    /** Since API 1.11. The id of this chat line, for `volt.chat.lines.setText`. */
+    id: number;
     roomIndex: number;
     /** The user id, or -1 for a pet or a bot. */
     userId: number;

@@ -17,6 +17,7 @@ import {
 import type { ChatReceived, FurniTarget, InfoStandName, MenuName, MenuTargets, PluginHookValues, RoomAvatar } from '../../packages/plugin-sdk';
 import { AvatarInfoFurni, AvatarInfoPet, AvatarInfoRentableBot, AvatarInfoUser, ChatMessageTypeEnum, GetRoomSession } from '../api';
 import { getPlainNotificationText } from '../components/notification-center/views/native/getPlainNotificationText';
+import { getChatLineId } from './chatLines';
 import { PLUGIN_STATUS_LINK } from './pluginParts';
 import { defineEventSource, emitPluginEvent, hasHooks, runHooks } from './pluginHooks';
 import { guard, PluginInstance } from './pluginRuntime';
@@ -28,7 +29,7 @@ const LONGEST_HOOK_TEXT = 1000;
 /** A plugin text is plain text, never HTML. */
 export const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`);
 
-const changedText = (answer: object, key: string, current: string) => {
+export const changedText = (answer: object, key: string, current: string) => {
     if (!(key in answer)) return current;
 
     const value = (answer as Record<string, unknown>)[key];
@@ -320,6 +321,7 @@ defineEventSource('chat.received', () =>
         const user = event.session?.userDataManager.getUserDataByIndex(event.objectId);
 
         emitPluginEvent('chat.received', {
+            id: getChatLineId(event),
             roomIndex: event.objectId,
             userId: user?.type === RoomObjectType.USER ? user.webID : -1,
             name: user?.name ?? '',
