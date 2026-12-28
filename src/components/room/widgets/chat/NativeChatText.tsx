@@ -132,6 +132,8 @@ export const NativeChatText: FC<NativeChatTextProps> = ({ username, html, type, 
 
     useEffect(() => {
         let disposed = false;
+        // Only a new text waits behind the old drawing.
+        setShown((current) => (current.size && current.html === html ? { html, size: null } : current));
         const render = async () => {
             if (!runs.length) return null;
             if (runs.reduce((length, run) => length + run.text.length, 0) > 8192) return null;
