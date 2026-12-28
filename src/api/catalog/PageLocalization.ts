@@ -1,17 +1,23 @@
+import { hotelText } from '../../plugins/hotelTexts';
 import { GetConfigurationValue } from '../volt';
 import { IPageLocalization } from './IPageLocalization';
 
 export class PageLocalization implements IPageLocalization {
     private _images: string[];
     private _texts: string[];
+    private _areHotelTexts: boolean;
 
-    constructor(images: string[], texts: string[]) {
+    /** Pass false for texts that contain words of a player, such as a search. */
+    constructor(images: string[], texts: string[], areHotelTexts: boolean = true) {
         this._images = images;
         this._texts = texts;
+        this._areHotelTexts = areHotelTexts;
     }
 
     public getText(index: number): string {
         let message = this._texts[index] || '';
+
+        if (this._areHotelTexts) message = hotelText(message);
 
         if (message && message.length) message = message.replace(/\r\n|\r|\n/g, '<br />');
 
