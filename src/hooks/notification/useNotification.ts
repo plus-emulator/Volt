@@ -153,15 +153,23 @@ const useNotificationStore = () => {
 
     const getNotificationConfig = (key: string) => getMainNotificationConfig()?.[key] ?? DEFAULT_NOTIFICATION_CONFIG[key];
 
-    const getNotificationPart = (options: Map<string, string>, type: string, key: string, localize: boolean) => {
+    const getNotificationPart = (options: Map<string, string>, type: string, key: string, localize: boolean, isRaw: boolean = false) => {
         if (options.has(key)) return options.get(key);
 
         const localizeKey = ['notification', type, key].join('.');
 
         if (GetLocalizationManager().hasValue(localizeKey) || localize)
-            return LocalizeText(localizeKey, Array.from(options.keys()), Array.from(options.values()));
+            return LocalizeText(localizeKey, Array.from(options.keys()), Array.from(options.values()), isRaw);
 
         return null;
+    };
+
+    // The text of a notification can be the key of another text. Only the hotel's own text is used as a key.
+    const getNotificationText = (options: Map<string, string>, type: string, key: string, localize: boolean) => {
+        const text = getNotificationPart(options, type, key, localize, true);
+        const localized = text && LocalizeText(text);
+
+        return localized === text ? getNotificationPart(options, type, key, localize)?.replace(/\\r/g, '\r') : localized;
     };
 
     const getNotificationImageUrl = (options: Map<string, string>, type: string) => {
@@ -177,9 +185,9 @@ const useNotificationStore = () => {
                 .replace('%image%', type.replace(/\./g, '_'));
         }
 
-        if (imageUrl.startsWith(IMAGE_LIBRARY)) return GetImageLibraryUrl(LocalizeText(imageUrl.slice(IMAGE_LIBRARY.length)));
+        if (imageUrl.startsWith(IMAGE_LIBRARY)) return GetImageLibraryUrl(LocalizeText(imageUrl.slice(IMAGE_LIBRARY.length), null, null, true));
 
-        return LocalizeText(imageUrl);
+        return LocalizeText(imageUrl, null, null, true);
     };
 
     const simpleAlert = useCallback(
@@ -241,16 +249,16 @@ const useNotificationStore = () => {
         if (type === 'floorplan_editor.error') options.set('message', options.get('message').replace(/[^a-zA-Z._ ]/g, ''));
 
         const title = getNotificationPart(options, type, 'title', true);
-        const message = getNotificationPart(options, type, 'message', true).replace(/\\r/g, '\r');
-        const linkTitle = getNotificationPart(options, type, 'linkTitle', false);
-        const linkUrl = getNotificationPart(options, type, 'linkUrl', false);
+        const message = getNotificationText(options, type, 'message', true);
+        const linkTitle = getNotificationText(options, type, 'linkTitle', false);
+        const linkUrl = getNotificationPart(options, type, 'linkUrl', false, true);
         const image = getNotificationImageUrl(options, type);
         const autoCloseSeconds = getAutoCloseSeconds(options);
 
         if (options.get('display') === 'BUBBLE') {
-            showSingleBubble(LocalizeText(message), NotificationBubbleType.INFO, image, linkUrl);
+            showSingleBubble(message, NotificationBubbleType.INFO, image, linkUrl);
         } else {
-            simpleAlert(LocalizeText(message), type, linkUrl, linkTitle, title, image, autoCloseSeconds, options);
+            simpleAlert(message, type, linkUrl, linkTitle, title, image, autoCloseSeconds, options);
         }
 
         if (options.get('sound')) PlaySound(options.get('sound'));

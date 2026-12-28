@@ -61,9 +61,9 @@ export const ChatInputView: FC<{}> = (props) => {
     const [caretRequest, setCaretRequest] = useState(0);
     const comboboxProps = useChatFieldAria();
 
-    const chatModeIdWhisper = useMemo(() => LocalizeText('widgets.chatinput.mode.whisper'), []);
-    const chatModeIdShout = useMemo(() => LocalizeText('widgets.chatinput.mode.shout'), []);
-    const chatModeIdSpeak = useMemo(() => LocalizeText('widgets.chatinput.mode.speak'), []);
+    const chatModeIdWhisper = useMemo(() => LocalizeText('widgets.chatinput.mode.whisper', null, null, true), []);
+    const chatModeIdShout = useMemo(() => LocalizeText('widgets.chatinput.mode.shout', null, null, true), []);
+    const chatModeIdSpeak = useMemo(() => LocalizeText('widgets.chatinput.mode.speak', null, null, true), []);
     const maxChatLength = useMemo(() => GetConfigurationValue<number>('chat.input.maxlength', 200), []);
 
     const anotherInputHasFocus = useCallback(() => {

@@ -53,7 +53,7 @@ export const NotificationSeachAlertView: FC<NotificationDefaultAlertViewProps> =
             <hr className="my-2" />
             <Column center alignItems="center" gap={1}>
                 {!isAction && !item.clickUrl && <Button onClick={onClose}>{LocalizeText('generic.close')}</Button>}
-                {item.clickUrl && item.clickUrl.length > 0 && <Button onClick={visitUrl}>{LocalizeText(item.clickUrlText)}</Button>}
+                {item.clickUrl && item.clickUrl.length > 0 && <Button onClick={visitUrl}>{item.clickUrlText}</Button>}
             </Column>
         </LayoutNotificationAlertView>
     );

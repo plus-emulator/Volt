@@ -95,7 +95,7 @@ export const NotificationEventAlertView: FC<NotificationEventAlertViewProps> = (
             <div className="hotel-event-actions">
                 {item.clickUrl && item.clickUrl.length > 0 ? (
                     <Button className="hotel-event-visit" onClick={visitUrl}>
-                        {LocalizeText(item.clickUrlText)}
+                        {item.clickUrlText}
                     </Button>
                 ) : (
                     <Button onClick={onClose}>{LocalizeText('generic.close')}</Button>

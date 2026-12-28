@@ -11,7 +11,7 @@ export const FurnitureExchangeCreditView: FC<{}> = () => {
     if (objectId === -1) return null;
 
     const openReadMore = () => {
-        const url = LocalizeText('widget.furni.info.url');
+        const url = LocalizeText('widget.furni.info.url', null, null, true);
 
         if (url.startsWith('http')) OpenUrl(url);
     };

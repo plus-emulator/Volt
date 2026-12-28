@@ -152,7 +152,7 @@ const hasClickUserTriggerInStack = (trigger: Triggerable) => {
         const typeId = roomObject.model.getValue<number>(RoomObjectVariable.FURNITURE_TYPE_ID);
         const furniData = GetSessionDataManager().getFloorItemData(typeId);
 
-        if (isClickUserTriggerName(furniData?.className) || isClickUserTriggerName(furniData?.fullName) || isClickUserTriggerName(furniData?.name)) return true;
+        if (isClickUserTriggerName(furniData?.className) || isClickUserTriggerName(furniData?.fullName) || isClickUserTriggerName(furniData?.hotelName ?? furniData?.name)) return true;
     }
 
     return false;

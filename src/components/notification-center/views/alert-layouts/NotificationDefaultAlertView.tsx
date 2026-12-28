@@ -191,7 +191,7 @@ const LegacyNotificationDefaultAlertView: FC<NotificationDefaultAlertViewProps> 
                         <>
                             <hr className="my-2 w-full" />
                             <Button className="align-self-center px-3" onClick={visitUrl}>
-                                {LocalizeText(item.clickUrlText)}
+                                {item.clickUrlText}
                             </Button>
                         </>
                     )}
@@ -211,7 +211,7 @@ const LegacyNotificationDefaultAlertView: FC<NotificationDefaultAlertViewProps> 
                                 {LocalizeText('generic.close')}
                             </button>
                         )}
-                        {item.clickUrl && item.clickUrl.length > 0 && <Button onClick={visitUrl}>{LocalizeText(item.clickUrlText)}</Button>}
+                        {item.clickUrl && item.clickUrl.length > 0 && <Button onClick={visitUrl}>{item.clickUrlText}</Button>}
                     </Column>
                 </>
             )}
@@ -236,7 +236,7 @@ export const NotificationDefaultAlertView: FC<NotificationDefaultAlertViewProps>
     if (item.alertType === NotificationAlertType.MOTD) return <NativeMotdView messages={item.messages} title={title} onClose={onClose} />;
 
     const message = item.messages.join('\n');
-    const linkTitle = item.clickUrlText ? LocalizeText(item.clickUrlText) : '';
+    const linkTitle = item.clickUrlText ?? '';
 
     if (item.alertType === NotificationAlertType.DEFAULT || item.alertType === NotificationAlertType.MODERATION) {
         const isModeration = item.alertType === NotificationAlertType.MODERATION;
