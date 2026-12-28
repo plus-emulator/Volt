@@ -1,0 +1,282 @@
+import type { AvatarDetails } from '../avatar-details.ts';
+import type { FurnitureState } from '../furniture-state.ts';
+
+export interface FurnitureOwner {
+  readonly ownerId: number;
+  readonly ownerName: string;
+}
+
+export interface FloorFurniture {
+  readonly id: number;
+  readonly typeId: number;
+  readonly x: number;
+  readonly y: number;
+  readonly rotation: number;
+  readonly z: number;
+  readonly height: number;
+  readonly extra: number;
+  readonly state: FurnitureState;
+  readonly secondsToExpiration: number;
+  readonly usagePolicy: number;
+  readonly ownerId: number;
+}
+
+export interface WallFurniture {
+  readonly id: number;
+  readonly typeId: number;
+  readonly wallPosition: string;
+  readonly state: string;
+  readonly secondsToExpiration: number;
+  readonly usagePolicy: number;
+  readonly ownerId: number;
+}
+
+export interface HiddenArea {
+  readonly furnitureId: number;
+  readonly isOn: boolean;
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly length: number;
+  readonly isInverted: boolean;
+}
+
+export interface Avatar {
+  readonly accountId: number;
+  readonly name: string;
+  readonly motto: string;
+  readonly figure: string;
+  readonly roomIndex: number;
+  readonly x: number;
+  readonly y: number;
+  readonly z: number;
+  readonly rotation: number;
+  readonly details: AvatarDetails;
+}
+
+export interface AvatarStatus {
+  readonly roomIndex: number;
+  readonly x: number;
+  readonly y: number;
+  readonly z: number;
+  readonly headRotation: number;
+  readonly bodyRotation: number;
+  readonly reserved: number;
+  readonly status: string;
+  readonly roomGroupRole: number;
+}
+
+export interface LoginAcceptedPacket {
+  readonly kind: 'loginAccepted';
+  readonly accountId: number;
+  readonly suggestedActions: readonly number[];
+  readonly identityId: number;
+}
+
+export interface LoginRefusedPacket {
+  readonly kind: 'loginRefused';
+  readonly reason: number;
+}
+
+export interface PingPacket {
+  readonly kind: 'ping';
+}
+
+export interface RoomRefusedPacket {
+  readonly kind: 'roomRefused';
+  readonly reason: number;
+}
+
+export interface RoomClosedPacket {
+  readonly kind: 'roomClosed';
+}
+
+export interface RoomReadyPacket {
+  readonly kind: 'roomReady';
+  readonly modelName: string;
+  readonly roomId: number;
+}
+
+export interface RoomEntryTilePacket {
+  readonly kind: 'roomEntryTile';
+  readonly x: number;
+  readonly y: number;
+  readonly rotation: number;
+}
+
+export interface RoomAppearancePacket {
+  readonly kind: 'roomAppearance';
+  readonly part: string;
+  readonly value: string;
+}
+
+export interface FloorPlanPacket {
+  readonly kind: 'floorPlan';
+  readonly isZoomedIn: boolean;
+  readonly wallHeight: number;
+  readonly heightmap: string;
+  readonly hiddenAreas: readonly HiddenArea[];
+  readonly cameraX: number;
+  readonly cameraY: number;
+  readonly cameraZ: number;
+}
+
+export interface WallSettingsPacket {
+  readonly kind: 'wallSettings';
+  readonly isHidden: boolean;
+  readonly wallThickness: number;
+  readonly floorThickness: number;
+}
+
+export interface FloorFurnitureListedPacket {
+  readonly kind: 'floorFurnitureListed';
+  readonly owners: readonly FurnitureOwner[];
+  readonly furniture: readonly FloorFurniture[];
+}
+
+export interface FloorFurnitureAddedPacket {
+  readonly kind: 'floorFurnitureAdded';
+  readonly furniture: FloorFurniture;
+  readonly ownerName: string;
+}
+
+export interface FloorFurnitureUpdatedPacket {
+  readonly kind: 'floorFurnitureUpdated';
+  readonly furniture: FloorFurniture;
+}
+
+export interface FloorFurnitureStateChangedPacket {
+  readonly kind: 'floorFurnitureStateChanged';
+  readonly furnitureId: number;
+  readonly state: FurnitureState;
+}
+
+export interface FloorFurnitureRemovedPacket {
+  readonly kind: 'floorFurnitureRemoved';
+  readonly furnitureId: number;
+  readonly isExpired: boolean;
+  readonly playerId: number;
+  readonly delay: number;
+  readonly isHidden: boolean;
+}
+
+export interface WallFurnitureListedPacket {
+  readonly kind: 'wallFurnitureListed';
+  readonly owners: readonly FurnitureOwner[];
+  readonly furniture: readonly WallFurniture[];
+}
+
+export interface WallFurnitureAddedPacket {
+  readonly kind: 'wallFurnitureAdded';
+  readonly furniture: WallFurniture;
+  readonly ownerName: string;
+}
+
+export interface WallFurnitureUpdatedPacket {
+  readonly kind: 'wallFurnitureUpdated';
+  readonly furniture: WallFurniture;
+}
+
+export interface WallFurnitureRemovedPacket {
+  readonly kind: 'wallFurnitureRemoved';
+  readonly furnitureId: number;
+  readonly playerId: number;
+  readonly isHidden: boolean;
+}
+
+export interface AvatarsAddedPacket {
+  readonly kind: 'avatarsAdded';
+  readonly avatars: readonly Avatar[];
+}
+
+export interface AvatarStatusesChangedPacket {
+  readonly kind: 'avatarStatusesChanged';
+  readonly statuses: readonly AvatarStatus[];
+}
+
+export interface AvatarRemovedPacket {
+  readonly kind: 'avatarRemoved';
+  readonly roomIndex: number;
+}
+
+export interface RoomEnteredPacket {
+  readonly kind: 'roomEntered';
+  readonly roomId: number;
+  readonly isOwner: boolean;
+}
+
+export interface AvatarSpokePacket {
+  readonly kind: 'avatarSpoke';
+  readonly roomIndex: number;
+  readonly text: string;
+  readonly gesture: number;
+  readonly style: number;
+  readonly links: number;
+  readonly trackingId: number;
+  readonly receiverRoomIndex: number;
+  readonly bubbleWidth: number;
+  readonly isNameHidden: boolean;
+  readonly x: number;
+  readonly y: number;
+  readonly speechColor: number;
+}
+
+export interface AvatarShoutedPacket {
+  readonly kind: 'avatarShouted';
+  readonly roomIndex: number;
+  readonly text: string;
+  readonly gesture: number;
+  readonly style: number;
+  readonly links: number;
+  readonly trackingId: number;
+  readonly receiverRoomIndex: number;
+  readonly bubbleWidth: number;
+  readonly isNameHidden: boolean;
+  readonly x: number;
+  readonly y: number;
+  readonly speechColor: number;
+}
+
+export interface AvatarWhisperedPacket {
+  readonly kind: 'avatarWhispered';
+  readonly roomIndex: number;
+  readonly text: string;
+  readonly gesture: number;
+  readonly style: number;
+  readonly links: number;
+  readonly trackingId: number;
+  readonly receiverRoomIndex: number;
+  readonly bubbleWidth: number;
+  readonly isNameHidden: boolean;
+  readonly x: number;
+  readonly y: number;
+  readonly speechColor: number;
+}
+
+export type IncomingPacket =
+  | LoginAcceptedPacket
+  | LoginRefusedPacket
+  | PingPacket
+  | RoomRefusedPacket
+  | RoomClosedPacket
+  | RoomReadyPacket
+  | RoomEntryTilePacket
+  | RoomAppearancePacket
+  | FloorPlanPacket
+  | WallSettingsPacket
+  | FloorFurnitureListedPacket
+  | FloorFurnitureAddedPacket
+  | FloorFurnitureUpdatedPacket
+  | FloorFurnitureStateChangedPacket
+  | FloorFurnitureRemovedPacket
+  | WallFurnitureListedPacket
+  | WallFurnitureAddedPacket
+  | WallFurnitureUpdatedPacket
+  | WallFurnitureRemovedPacket
+  | AvatarsAddedPacket
+  | AvatarStatusesChangedPacket
+  | AvatarRemovedPacket
+  | RoomEnteredPacket
+  | AvatarSpokePacket
+  | AvatarShoutedPacket
+  | AvatarWhisperedPacket;

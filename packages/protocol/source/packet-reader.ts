@@ -1,0 +1,54 @@
+const UTF8_DECODER = new TextDecoder();
+
+export class PacketReader {
+  readonly #bytes: Uint8Array;
+  readonly #view: DataView;
+  #position = 0;
+
+  constructor(bytes: Uint8Array) {
+    this.#bytes = bytes;
+    this.#view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  }
+
+  get remainingBytes(): number {
+    return this.#bytes.byteLength - this.#position;
+  }
+
+  readBoolean(): boolean {
+    return this.#view.getUint8(this.#advance(1)) === 1;
+  }
+
+  readShort(): number {
+    return this.#view.getInt16(this.#advance(2));
+  }
+
+  readInteger(): number {
+    return this.#view.getInt32(this.#advance(4));
+  }
+
+  readFloat(): number {
+    return this.#view.getFloat32(this.#advance(4));
+  }
+
+  readString(): string {
+    const length = this.#view.getUint16(this.#advance(2));
+    const start = this.#advance(length);
+    return UTF8_DECODER.decode(this.#bytes.subarray(start, start + length));
+  }
+
+  readDecimal(): number {
+    return Number(this.readString());
+  }
+
+  readList<Entry>(readEntry: (reader: PacketReader) => Entry): readonly Entry[] {
+    const length = this.readInteger();
+    if (length < 0 || length > this.remainingBytes) throw new RangeError(`A packet list cannot hold ${length} entries`);
+    return Array.from({ length }, () => readEntry(this));
+  }
+
+  #advance(length: number): number {
+    const start = this.#position;
+    this.#position += length;
+    return start;
+  }
+}

@@ -11,15 +11,17 @@
   "scripts": {
     "dev": "pnpm --filter @volt/hotel dev",
     "build": "pnpm --filter @volt/hotel build",
+    "generate:protocol": "node tools/protocol-generator/source/generate-protocol.ts",
     "format": "biome format --write .",
     "check:format": "biome format .",
     "check:types": "pnpm --recursive exec tsc",
     "check:lint": "oxlint",
     "check:styles": "stylelint \"{apps,packages}/*/source/**/*.css\"",
     "check:unused": "node --env-file=tools/knip.env node_modules/knip/bin/knip.js",
+    "check:protocol": "pnpm generate:protocol --check",
     "check:repository": "node tools/code-rules/source/check-repository.ts",
     "check:download-size": "node tools/code-rules/source/check-download-size.ts",
-    "check": "pnpm check:format && pnpm check:types && pnpm check:lint && pnpm check:styles && pnpm check:unused && pnpm check:repository && pnpm build && pnpm check:download-size"
+    "check": "pnpm check:format && pnpm check:types && pnpm check:lint && pnpm check:styles && pnpm check:unused && pnpm check:protocol && pnpm check:repository && pnpm build && pnpm check:download-size"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",

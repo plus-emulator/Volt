@@ -1,0 +1,275 @@
+import { readAvatarDetails } from '../avatar-details.ts';
+import { readFurnitureState } from '../furniture-state.ts';
+import type { PacketReader } from '../packet-reader.ts';
+import type {
+  FurnitureOwner,
+  FloorFurniture,
+  WallFurniture,
+  HiddenArea,
+  Avatar,
+  AvatarStatus,
+  IncomingPacket,
+} from './incoming-packets.ts';
+
+const readFurnitureOwner = (reader: PacketReader): FurnitureOwner => ({
+  ownerId: reader.readInteger(),
+  ownerName: reader.readString(),
+});
+
+const readFloorFurniture = (reader: PacketReader): FloorFurniture => ({
+  id: reader.readInteger(),
+  typeId: reader.readInteger(),
+  x: reader.readInteger(),
+  y: reader.readInteger(),
+  rotation: reader.readInteger(),
+  z: reader.readDecimal(),
+  height: reader.readDecimal(),
+  extra: reader.readInteger(),
+  state: readFurnitureState(reader),
+  secondsToExpiration: reader.readInteger(),
+  usagePolicy: reader.readInteger(),
+  ownerId: reader.readInteger(),
+});
+
+const readWallFurniture = (reader: PacketReader): WallFurniture => ({
+  id: reader.readDecimal(),
+  typeId: reader.readInteger(),
+  wallPosition: reader.readString(),
+  state: reader.readString(),
+  secondsToExpiration: reader.readInteger(),
+  usagePolicy: reader.readInteger(),
+  ownerId: reader.readInteger(),
+});
+
+const readHiddenArea = (reader: PacketReader): HiddenArea => ({
+  furnitureId: reader.readInteger(),
+  isOn: reader.readBoolean(),
+  x: reader.readInteger(),
+  y: reader.readInteger(),
+  width: reader.readInteger(),
+  length: reader.readInteger(),
+  isInverted: reader.readBoolean(),
+});
+
+const readAvatar = (reader: PacketReader): Avatar => ({
+  accountId: reader.readInteger(),
+  name: reader.readString(),
+  motto: reader.readString(),
+  figure: reader.readString(),
+  roomIndex: reader.readInteger(),
+  x: reader.readInteger(),
+  y: reader.readInteger(),
+  z: reader.readDecimal(),
+  rotation: reader.readInteger(),
+  details: readAvatarDetails(reader),
+});
+
+const readAvatarStatus = (reader: PacketReader): AvatarStatus => ({
+  roomIndex: reader.readInteger(),
+  x: reader.readInteger(),
+  y: reader.readInteger(),
+  z: reader.readDecimal(),
+  headRotation: reader.readInteger(),
+  bodyRotation: reader.readInteger(),
+  reserved: reader.readInteger(),
+  status: reader.readString(),
+  roomGroupRole: reader.readInteger(),
+});
+
+type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
+
+export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = new Map<number, IncomingPacketReader>(
+  [
+    [
+      3479,
+      (reader) => ({
+        kind: 'loginAccepted',
+        accountId: reader.readInteger(),
+        suggestedActions: reader.readList((entry) => entry.readShort()),
+        identityId: reader.readInteger(),
+      }),
+    ],
+
+    [4000, (reader) => ({ kind: 'loginRefused', reason: reader.readInteger() })],
+
+    [2881, () => ({ kind: 'ping' })],
+
+    [3697, (reader) => ({ kind: 'roomRefused', reason: reader.readInteger() })],
+
+    [3256, () => ({ kind: 'roomClosed' })],
+
+    [366, (reader) => ({ kind: 'roomReady', modelName: reader.readString(), roomId: reader.readInteger() })],
+
+    [
+      2423,
+      (reader) => ({
+        kind: 'roomEntryTile',
+        x: reader.readInteger(),
+        y: reader.readInteger(),
+        rotation: reader.readInteger(),
+      }),
+    ],
+
+    [3968, (reader) => ({ kind: 'roomAppearance', part: reader.readString(), value: reader.readString() })],
+
+    [
+      3934,
+      (reader) => ({
+        kind: 'floorPlan',
+        isZoomedIn: reader.readBoolean(),
+        wallHeight: reader.readInteger(),
+        heightmap: reader.readString(),
+        hiddenAreas: reader.readList(readHiddenArea),
+        cameraX: reader.readInteger(),
+        cameraY: reader.readInteger(),
+        cameraZ: reader.readFloat(),
+      }),
+    ],
+
+    [
+      3621,
+      (reader) => ({
+        kind: 'wallSettings',
+        isHidden: reader.readBoolean(),
+        wallThickness: reader.readInteger(),
+        floorThickness: reader.readInteger(),
+      }),
+    ],
+
+    [
+      3852,
+      (reader) => ({
+        kind: 'floorFurnitureListed',
+        owners: reader.readList(readFurnitureOwner),
+        furniture: reader.readList(readFloorFurniture),
+      }),
+    ],
+
+    [
+      19,
+      (reader) => ({
+        kind: 'floorFurnitureAdded',
+        furniture: readFloorFurniture(reader),
+        ownerName: reader.readString(),
+      }),
+    ],
+
+    [2981, (reader) => ({ kind: 'floorFurnitureUpdated', furniture: readFloorFurniture(reader) })],
+
+    [
+      1363,
+      (reader) => ({
+        kind: 'floorFurnitureStateChanged',
+        furnitureId: reader.readDecimal(),
+        state: readFurnitureState(reader),
+      }),
+    ],
+
+    [
+      1374,
+      (reader) => ({
+        kind: 'floorFurnitureRemoved',
+        furnitureId: reader.readDecimal(),
+        isExpired: reader.readBoolean(),
+        playerId: reader.readInteger(),
+        delay: reader.readInteger(),
+        isHidden: reader.readBoolean(),
+      }),
+    ],
+
+    [
+      2354,
+      (reader) => ({
+        kind: 'wallFurnitureListed',
+        owners: reader.readList(readFurnitureOwner),
+        furniture: reader.readList(readWallFurniture),
+      }),
+    ],
+
+    [
+      100,
+      (reader) => ({
+        kind: 'wallFurnitureAdded',
+        furniture: readWallFurniture(reader),
+        ownerName: reader.readString(),
+      }),
+    ],
+
+    [2552, (reader) => ({ kind: 'wallFurnitureUpdated', furniture: readWallFurniture(reader) })],
+
+    [
+      1190,
+      (reader) => ({
+        kind: 'wallFurnitureRemoved',
+        furnitureId: reader.readDecimal(),
+        playerId: reader.readInteger(),
+        isHidden: reader.readBoolean(),
+      }),
+    ],
+
+    [2379, (reader) => ({ kind: 'avatarsAdded', avatars: reader.readList(readAvatar) })],
+
+    [3124, (reader) => ({ kind: 'avatarStatusesChanged', statuses: reader.readList(readAvatarStatus) })],
+
+    [3806, (reader) => ({ kind: 'avatarRemoved', roomIndex: reader.readDecimal() })],
+
+    [2567, (reader) => ({ kind: 'roomEntered', roomId: reader.readInteger(), isOwner: reader.readBoolean() })],
+
+    [
+      2261,
+      (reader) => ({
+        kind: 'avatarSpoke',
+        roomIndex: reader.readInteger(),
+        text: reader.readString(),
+        gesture: reader.readInteger(),
+        style: reader.readInteger(),
+        links: reader.readInteger(),
+        trackingId: reader.readInteger(),
+        receiverRoomIndex: reader.readInteger(),
+        bubbleWidth: reader.readInteger(),
+        isNameHidden: reader.readBoolean(),
+        x: reader.readInteger(),
+        y: reader.readInteger(),
+        speechColor: reader.readInteger(),
+      }),
+    ],
+
+    [
+      1263,
+      (reader) => ({
+        kind: 'avatarShouted',
+        roomIndex: reader.readInteger(),
+        text: reader.readString(),
+        gesture: reader.readInteger(),
+        style: reader.readInteger(),
+        links: reader.readInteger(),
+        trackingId: reader.readInteger(),
+        receiverRoomIndex: reader.readInteger(),
+        bubbleWidth: reader.readInteger(),
+        isNameHidden: reader.readBoolean(),
+        x: reader.readInteger(),
+        y: reader.readInteger(),
+        speechColor: reader.readInteger(),
+      }),
+    ],
+
+    [
+      1295,
+      (reader) => ({
+        kind: 'avatarWhispered',
+        roomIndex: reader.readInteger(),
+        text: reader.readString(),
+        gesture: reader.readInteger(),
+        style: reader.readInteger(),
+        links: reader.readInteger(),
+        trackingId: reader.readInteger(),
+        receiverRoomIndex: reader.readInteger(),
+        bubbleWidth: reader.readInteger(),
+        isNameHidden: reader.readBoolean(),
+        x: reader.readInteger(),
+        y: reader.readInteger(),
+        speechColor: reader.readInteger(),
+      }),
+    ],
+  ],
+);

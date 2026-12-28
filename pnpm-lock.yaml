@@ -239,6 +239,8 @@ importers:
         specifier: 8.4.6
         version: 8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
 
+  packages/protocol: {}
+
   tools/code-rules:
     dependencies:
       '@oxlint/plugins':
@@ -247,6 +249,12 @@ importers:
       oxc-parser:
         specifier: 0.164.0
         version: 0.164.0
+    devDependencies:
+      '@types/node':
+        specifier: 26.6.12
+        version: 26.6.12
+
+  tools/protocol-generator:
     devDependencies:
       '@types/node':
         specifier: 26.6.12

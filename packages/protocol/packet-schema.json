@@ -1,0 +1,328 @@
+{
+  "build": "WIN63-202612261737-810952826",
+  "structures": {
+    "FurnitureOwner": {
+      "ownerId": "integer",
+      "ownerName": "string"
+    },
+    "FloorFurniture": {
+      "id": "integer",
+      "typeId": "integer",
+      "x": "integer",
+      "y": "integer",
+      "rotation": "integer",
+      "z": "decimal",
+      "height": "decimal",
+      "extra": "integer",
+      "state": "FurnitureState",
+      "secondsToExpiration": "integer",
+      "usagePolicy": "integer",
+      "ownerId": "integer"
+    },
+    "WallFurniture": {
+      "id": "decimal",
+      "typeId": "integer",
+      "wallPosition": "string",
+      "state": "string",
+      "secondsToExpiration": "integer",
+      "usagePolicy": "integer",
+      "ownerId": "integer"
+    },
+    "HiddenArea": {
+      "furnitureId": "integer",
+      "isOn": "boolean",
+      "x": "integer",
+      "y": "integer",
+      "width": "integer",
+      "length": "integer",
+      "isInverted": "boolean"
+    },
+    "Avatar": {
+      "accountId": "integer",
+      "name": "string",
+      "motto": "string",
+      "figure": "string",
+      "roomIndex": "integer",
+      "x": "integer",
+      "y": "integer",
+      "z": "decimal",
+      "rotation": "integer",
+      "details": "AvatarDetails"
+    },
+    "AvatarStatus": {
+      "roomIndex": "integer",
+      "x": "integer",
+      "y": "integer",
+      "z": "decimal",
+      "headRotation": "integer",
+      "bodyRotation": "integer",
+      "reserved": "integer",
+      "status": "string",
+      "roomGroupRole": "integer"
+    }
+  },
+  "incoming": {
+    "loginAccepted": {
+      "header": 3479,
+      "fields": {
+        "accountId": "integer",
+        "suggestedActions": "short[]",
+        "identityId": "integer"
+      }
+    },
+    "loginRefused": {
+      "header": 4000,
+      "fields": {
+        "reason": "integer"
+      }
+    },
+    "ping": {
+      "header": 2881,
+      "fields": {}
+    },
+    "roomRefused": {
+      "header": 3697,
+      "fields": {
+        "reason": "integer"
+      }
+    },
+    "roomClosed": {
+      "header": 3256,
+      "fields": {}
+    },
+    "roomReady": {
+      "header": 366,
+      "fields": {
+        "modelName": "string",
+        "roomId": "integer"
+      }
+    },
+    "roomEntryTile": {
+      "header": 2423,
+      "fields": {
+        "x": "integer",
+        "y": "integer",
+        "rotation": "integer"
+      }
+    },
+    "roomAppearance": {
+      "header": 3968,
+      "fields": {
+        "part": "string",
+        "value": "string"
+      }
+    },
+    "floorPlan": {
+      "header": 3934,
+      "fields": {
+        "isZoomedIn": "boolean",
+        "wallHeight": "integer",
+        "heightmap": "string",
+        "hiddenAreas": "HiddenArea[]",
+        "cameraX": "integer",
+        "cameraY": "integer",
+        "cameraZ": "float"
+      }
+    },
+    "wallSettings": {
+      "header": 3621,
+      "fields": {
+        "isHidden": "boolean",
+        "wallThickness": "integer",
+        "floorThickness": "integer"
+      }
+    },
+    "floorFurnitureListed": {
+      "header": 3852,
+      "fields": {
+        "owners": "FurnitureOwner[]",
+        "furniture": "FloorFurniture[]"
+      }
+    },
+    "floorFurnitureAdded": {
+      "header": 19,
+      "fields": {
+        "furniture": "FloorFurniture",
+        "ownerName": "string"
+      }
+    },
+    "floorFurnitureUpdated": {
+      "header": 2981,
+      "fields": {
+        "furniture": "FloorFurniture"
+      }
+    },
+    "floorFurnitureStateChanged": {
+      "header": 1363,
+      "fields": {
+        "furnitureId": "decimal",
+        "state": "FurnitureState"
+      }
+    },
+    "floorFurnitureRemoved": {
+      "header": 1374,
+      "fields": {
+        "furnitureId": "decimal",
+        "isExpired": "boolean",
+        "playerId": "integer",
+        "delay": "integer",
+        "isHidden": "boolean"
+      }
+    },
+    "wallFurnitureListed": {
+      "header": 2354,
+      "fields": {
+        "owners": "FurnitureOwner[]",
+        "furniture": "WallFurniture[]"
+      }
+    },
+    "wallFurnitureAdded": {
+      "header": 100,
+      "fields": {
+        "furniture": "WallFurniture",
+        "ownerName": "string"
+      }
+    },
+    "wallFurnitureUpdated": {
+      "header": 2552,
+      "fields": {
+        "furniture": "WallFurniture"
+      }
+    },
+    "wallFurnitureRemoved": {
+      "header": 1190,
+      "fields": {
+        "furnitureId": "decimal",
+        "playerId": "integer",
+        "isHidden": "boolean"
+      }
+    },
+    "avatarsAdded": {
+      "header": 2379,
+      "fields": {
+        "avatars": "Avatar[]"
+      }
+    },
+    "avatarStatusesChanged": {
+      "header": 3124,
+      "fields": {
+        "statuses": "AvatarStatus[]"
+      }
+    },
+    "avatarRemoved": {
+      "header": 3806,
+      "fields": {
+        "roomIndex": "decimal"
+      }
+    },
+    "roomEntered": {
+      "header": 2567,
+      "fields": {
+        "roomId": "integer",
+        "isOwner": "boolean"
+      }
+    },
+    "avatarSpoke": {
+      "header": 2261,
+      "fields": {
+        "roomIndex": "integer",
+        "text": "string",
+        "gesture": "integer",
+        "style": "integer",
+        "links": "integer",
+        "trackingId": "integer",
+        "receiverRoomIndex": "integer",
+        "bubbleWidth": "integer",
+        "isNameHidden": "boolean",
+        "x": "integer",
+        "y": "integer",
+        "speechColor": "integer"
+      }
+    },
+    "avatarShouted": {
+      "header": 1263,
+      "fields": {
+        "roomIndex": "integer",
+        "text": "string",
+        "gesture": "integer",
+        "style": "integer",
+        "links": "integer",
+        "trackingId": "integer",
+        "receiverRoomIndex": "integer",
+        "bubbleWidth": "integer",
+        "isNameHidden": "boolean",
+        "x": "integer",
+        "y": "integer",
+        "speechColor": "integer"
+      }
+    },
+    "avatarWhispered": {
+      "header": 1295,
+      "fields": {
+        "roomIndex": "integer",
+        "text": "string",
+        "gesture": "integer",
+        "style": "integer",
+        "links": "integer",
+        "trackingId": "integer",
+        "receiverRoomIndex": "integer",
+        "bubbleWidth": "integer",
+        "isNameHidden": "boolean",
+        "x": "integer",
+        "y": "integer",
+        "speechColor": "integer"
+      }
+    }
+  },
+  "outgoing": {
+    "clientHello": {
+      "header": 4000,
+      "fields": {
+        "build": "string",
+        "clientType": "string",
+        "platform": "integer",
+        "deviceCategory": "integer"
+      }
+    },
+    "login": {
+      "header": 1438,
+      "fields": {
+        "ticket": "string",
+        "elapsedMilliseconds": "integer"
+      }
+    },
+    "pong": {
+      "header": 1726,
+      "fields": {}
+    },
+    "enterRoom": {
+      "header": 3363,
+      "fields": {
+        "roomId": "integer",
+        "password": "string"
+      }
+    },
+    "walk": {
+      "header": 1106,
+      "fields": {
+        "x": "integer",
+        "y": "integer"
+      }
+    },
+    "useFurniture": {
+      "header": 3922,
+      "fields": {
+        "furnitureId": "integer",
+        "parameter": "integer"
+      }
+    },
+    "say": {
+      "header": 91,
+      "fields": {
+        "text": "string",
+        "style": "integer",
+        "trackingId": "integer"
+      }
+    }
+  }
+}

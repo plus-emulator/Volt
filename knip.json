@@ -2,8 +2,7 @@
   "$schema": "./node_modules/knip/schema.json",
   "workspaces": {
     ".": { "entry": [] },
-    "apps/hotel": { "entry": ["index.html", "source/main.tsx"] },
-    "packages/*": { "entry": ["source/index.ts"] },
-    "tools/code-rules": { "entry": ["source/check-*.ts", "source/lint-plugin.ts"] }
+    "apps/hotel": { "entry": ["source/main.tsx"] },
+    "tools/code-rules": { "entry": ["source/check-*.ts"] }
   }
 }

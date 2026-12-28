@@ -21,6 +21,7 @@ const PACKAGE_BOUNDARIES: Readonly<Record<string, PackageBoundary>> = {
   '@volt/interface': { canUseBrowser: true, allowedDependencies: ['@volt/plugin-api', '@volt/world'] },
   '@volt/plugin-api': { canUseBrowser: true, allowedDependencies: ['@volt/world'] },
   '@volt/protocol': { canUseBrowser: false, allowedDependencies: [] },
+  '@volt/protocol-generator': { canUseBrowser: false, allowedDependencies: [] },
   '@volt/scene': { canUseBrowser: false, allowedDependencies: ['@volt/world'] },
   '@volt/session': { canUseBrowser: true, allowedDependencies: ['@volt/protocol', '@volt/world'] },
   '@volt/webgl': { canUseBrowser: true, allowedDependencies: ['@volt/assets', '@volt/scene'] },

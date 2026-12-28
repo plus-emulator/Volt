@@ -1,0 +1,45 @@
+import { PacketWriter } from '../packet-writer.ts';
+
+export const PROTOCOL_BUILD = 'WIN63-202612261737-810952826';
+
+export const encodeClientHello = (packet: {
+  readonly build: string;
+  readonly clientType: string;
+  readonly platform: number;
+  readonly deviceCategory: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(4000)
+    .writeString(packet.build)
+    .writeString(packet.clientType)
+    .writeInteger(packet.platform)
+    .writeInteger(packet.deviceCategory)
+    .finish();
+
+export const encodeLogin = (packet: {
+  readonly ticket: string;
+  readonly elapsedMilliseconds: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1438).writeString(packet.ticket).writeInteger(packet.elapsedMilliseconds).finish();
+
+export const encodePong = (): Uint8Array<ArrayBuffer> => new PacketWriter(1726).finish();
+
+export const encodeEnterRoom = (packet: {
+  readonly roomId: number;
+  readonly password: string;
+}): Uint8Array<ArrayBuffer> => new PacketWriter(3363).writeInteger(packet.roomId).writeString(packet.password).finish();
+
+export const encodeWalk = (packet: { readonly x: number; readonly y: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1106).writeInteger(packet.x).writeInteger(packet.y).finish();
+
+export const encodeUseFurniture = (packet: {
+  readonly furnitureId: number;
+  readonly parameter: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3922).writeInteger(packet.furnitureId).writeInteger(packet.parameter).finish();
+
+export const encodeSay = (packet: {
+  readonly text: string;
+  readonly style: number;
+  readonly trackingId: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(91).writeString(packet.text).writeInteger(packet.style).writeInteger(packet.trackingId).finish();

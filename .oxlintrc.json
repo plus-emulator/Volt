@@ -40,6 +40,7 @@
     "unicorn/filename-case": ["error", { "case": "kebabCase" }]
   },
   "overrides": [
+    { "files": ["packages/protocol/source/generated/**"], "rules": { "max-lines": "off" } },
     {
       "files": ["*.config.{js,ts}", "tools/code-rules/source/lint-plugin.ts"],
       "rules": { "import/no-default-export": "off" }
