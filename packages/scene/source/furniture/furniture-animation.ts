@@ -1,14 +1,21 @@
 import type { FloorFurniture } from '@volt/world';
 import { type JsonObject, mapNumberedEntries, readNumber, readObject, readObjects } from '../json-object.ts';
 
-interface AnimationFrame {
-  readonly frameNumber: number;
+interface Shift {
   readonly x: number;
   readonly y: number;
 }
 
-interface LayerAnimation {
-  readonly frames: readonly AnimationFrame[];
+interface AnimationFrame extends Shift {
+  readonly frameNumber: number;
+}
+
+interface DirectedFrame extends AnimationFrame {
+  readonly shifts: ReadonlyMap<number, Shift>;
+}
+
+export interface LayerAnimation {
+  readonly frames: readonly DirectedFrame[];
   readonly loopCount: number;
   readonly frameRepeat: number;
 }
@@ -19,13 +26,15 @@ const ROLLING_ANIMATION = 2;
 const ROLLING_FRAMES = 15;
 const FIRST_FRAME: AnimationFrame = { frameNumber: 0, x: 0, y: 0 };
 
-const readFrame = ({ id, x, y }: JsonObject): AnimationFrame => ({
-  frameNumber: readNumber(id, 0),
-  x: readNumber(x, 0),
-  y: readNumber(y, 0),
+const readShift = ({ x, y }: JsonObject): Shift => ({ x: readNumber(x, 0), y: readNumber(y, 0) });
+
+const readFrame = (frame: JsonObject): DirectedFrame => ({
+  ...readShift(frame),
+  frameNumber: readNumber(frame['id'], 0),
+  shifts: mapNumberedEntries(frame['offsets'], readShift),
 });
 
-const readSequence = ({ frames, loopCount }: JsonObject): readonly AnimationFrame[] => {
+const readSequence = ({ frames, loopCount }: JsonObject): readonly DirectedFrame[] => {
   const sequence = readObjects(frames).map(readFrame);
   return Array.from({ length: Math.max(1, readNumber(loopCount, 1)) }, () => sequence).flat();
 };
@@ -42,12 +51,17 @@ export const readAnimations = (animations: unknown): ReadonlyMap<number, Animati
 export const chooseAnimationNumber = ({ rolledAt, state }: FloorFurniture, elapsedFrames: number): number =>
   rolledAt !== undefined && elapsedFrames < ROLLING_FRAMES ? ROLLING_ANIMATION : Number.parseInt(state, 10) || 0;
 
-export const findAnimationFrame = (layer: LayerAnimation | undefined, elapsedFrames: number): AnimationFrame => {
+export const findAnimationFrame = (
+  layer: LayerAnimation | undefined,
+  elapsedFrames: number,
+  direction: number,
+): AnimationFrame => {
   if (!layer) return FIRST_FRAME;
   const { frameRepeat, frames, loopCount } = layer;
   const position = Math.floor(elapsedFrames / frameRepeat);
   const isFinished = loopCount > 0 && position >= frames.length * loopCount;
-  return frames[isFinished ? frames.length - 1 : position % frames.length] ?? FIRST_FRAME;
+  const frame = frames[isFinished ? frames.length - 1 : position % frames.length];
+  return frame ? { ...frame, ...frame.shifts.get(direction) } : FIRST_FRAME;
 };
 
 const findNextLayerChange = ({ frameRepeat, frames, loopCount }: LayerAnimation, elapsedFrames: number): number => {

@@ -8,17 +8,20 @@ import {
   type FurnitureArt,
   type FurnitureLookLoader,
   type Landscape,
+  type PetArt,
   type EquippedFigure,
   readAvatarMarks,
   readDance,
   readFurnitureArt,
   readLandscapes,
+  readPetArt,
   readSpriteAssets,
   readSurfacePatterns,
   type SurfacePatterns,
   Wardrobe,
 } from '@volt/scene';
 import type { FurnitureNames } from './furniture-names.ts';
+import { loadPetNames } from './pet-names.ts';
 import { RecentArt } from './recent-art.ts';
 
 const POSTER_NAME = 'poster';
@@ -34,7 +37,10 @@ export class RoomArt {
   readonly #figureAssets = new RecentArt<Promise<FigureAssets>>();
   readonly #figureArt = new RecentArt<Promise<FigureArt>>();
   readonly #furnitureArt = new RecentArt<Promise<FurnitureArt | undefined>>();
+  readonly #petArt = new RecentArt<Promise<PetArt | undefined>>();
   readonly #dances = new RecentArt<Promise<Dance>>();
+
+  #petNames: Promise<readonly string[]> | undefined;
 
   constructor(assetUrl: string, names: Promise<FurnitureNames>) {
     this.#assetUrl = assetUrl;
@@ -43,7 +49,9 @@ export class RoomArt {
   }
 
   leaveRoom(): void {
-    for (const art of [this.#figureAssets, this.#figureArt, this.#furnitureArt, this.#dances]) art.leaveRoom();
+    for (const art of [this.#figureAssets, this.#figureArt, this.#furnitureArt, this.#petArt, this.#dances]) {
+      art.leaveRoom();
+    }
   }
 
   readonly loadSurfacePatterns = async (): Promise<SurfacePatterns> =>
@@ -59,6 +67,13 @@ export class RoomArt {
     this.#dances.find(String(danceNumber), async () =>
       readDance((await this.#loadBundle('effect', `Dance${danceNumber}`)).description),
     );
+
+  readonly loadPetArt = (typeId: number): Promise<PetArt | undefined> =>
+    this.#petArt.find(String(typeId), async () => {
+      this.#petNames ??= loadPetNames(`${this.#assetUrl}/packed/pet-names.txt`);
+      const name = (await this.#petNames)[typeId];
+      return name ? readPetArt(name, await this.#loadBundle('pet', name)) : undefined;
+    });
 
   readonly loadFigureArt = (equippedFigure: EquippedFigure): Promise<FigureArt> =>
     this.#figureArt.find(Object.values(equippedFigure).join(), () => this.#composeFigure(equippedFigure));

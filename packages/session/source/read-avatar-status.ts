@@ -1,6 +1,8 @@
 import type { AvatarStatus } from '@volt/protocol';
 import type { AvatarPlacement, Movement, Position, Posture } from '@volt/world';
 
+const POSTURELESS_ACTIONS = new Set(['flatctrl', 'gst', 'sign', 'trd', 'wf']);
+
 const parseActions = (status: string): ReadonlyMap<string, string> =>
   new Map(
     status
@@ -22,6 +24,11 @@ const choosePosture = (actions: ReadonlyMap<string, string>): Posture => {
   if (actions.has('sit')) return 'sit';
   return actions.has('lay') ? 'lay' : 'stand';
 };
+
+const choosePetPosture = (actions: ReadonlyMap<string, string>): string =>
+  [...actions.keys()].findLast((name) => !POSTURELESS_ACTIONS.has(name)) ?? 'std';
+
+export const readPetGesture = ({ status }: AvatarStatus): string | undefined => parseActions(status).get('gst');
 
 export const readSignNumber = ({ status }: AvatarStatus): number | undefined => {
   const signNumber = parseActions(status).get('sign');
@@ -47,6 +54,7 @@ export const readAvatarStatus = (
   return {
     ...continueStep(previous, readMovement(avatar, actions.get('mv'), now)),
     posture: choosePosture(actions),
+    petPosture: choosePetPosture(actions),
     postureHeight: Number.parseFloat(actions.get('sit') ?? actions.get('lay') ?? '0'),
     headRotation: avatar.headRotation,
     bodyRotation: avatar.bodyRotation,

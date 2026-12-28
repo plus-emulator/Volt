@@ -27,6 +27,7 @@ export type RoomChange =
   | { readonly kind: 'furniture'; readonly furniture: FurnitureReference }
   | { readonly kind: 'avatar'; readonly roomIndex: number }
   | { readonly kind: 'expression'; readonly roomIndex: number; readonly expression: Expression }
+  | { readonly kind: 'petGesture'; readonly roomIndex: number; readonly gesture: string }
   | { readonly kind: 'speech'; readonly speech: Speech };
 
 export type RoomRefusal = 'full' | 'banned' | 'blocked' | 'denied' | 'wrongPassword';
@@ -206,6 +207,10 @@ export class Room {
 
   express(roomIndex: number, expression: Expression): void {
     this.#announce({ kind: 'expression', roomIndex, expression });
+  }
+
+  gesture(roomIndex: number, gesture: string): void {
+    this.#announce({ kind: 'petGesture', roomIndex, gesture });
   }
 
   speak(roomIndex: number, speech: Omit<Speech, 'speaker'>): void {

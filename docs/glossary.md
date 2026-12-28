@@ -25,3 +25,5 @@ Use these words in names. Do not use the words in the last column for the same t
 | mark            | A small image beside an avatar's head            | addition, icon  |
 | carried item    | What an avatar holds in its right hand           | hand item       |
 | equipped figure | A figure with its carried item and sign          | look, outfit    |
+| gesture         | A short mood on a face, such as a smile          | emotion         |
+| roller          | Furniture that carries what stands on it         | conveyor        |

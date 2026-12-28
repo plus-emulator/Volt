@@ -14,7 +14,7 @@ import {
 } from '@volt/world';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 import { EXPRESSION_NAMES } from './expression-names.ts';
-import { readAvatarStatus, readSignNumber } from './read-avatar-status.ts';
+import { readAvatarStatus, readPetGesture, readSignNumber } from './read-avatar-status.ts';
 import { applyRoll } from './apply-roll.ts';
 import { readWallSpot } from './wall-spot.ts';
 
@@ -54,6 +54,7 @@ const readAvatar = ({ accountId, details, figure, name, roomIndex, rotation, x, 
   position: { x, y, z },
   step: undefined,
   posture: 'stand',
+  petPosture: 'posture' in details ? details.posture : '',
   postureHeight: 0,
   headRotation: rotation,
   bodyRotation: rotation,
@@ -109,6 +110,8 @@ const ROOM_PACKET_APPLIERS: PacketAppliers<Room> = {
   avatarStatusesChanged: (room, { statuses }, now) => {
     for (const status of statuses) {
       room.changeAvatar(status.roomIndex, readAvatarStatus(status, room.avatars.get(status.roomIndex), now));
+      const gesture = readPetGesture(status);
+      if (gesture !== undefined) room.gesture(status.roomIndex, gesture);
       const signNumber = readSignNumber(status);
       if (signNumber !== undefined) room.express(status.roomIndex, { name: 'sign', signNumber });
     }

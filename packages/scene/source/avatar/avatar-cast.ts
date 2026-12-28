@@ -1,13 +1,17 @@
-import type { Expression, Position, Room, RoomChange } from '@volt/world';
+import type { Avatar, Expression, Position, Room, RoomChange, Speech } from '@volt/world';
 import { AvatarActor } from './avatar-actor.ts';
 import type { AvatarMarks } from './avatar-marks.ts';
 import type { Dance } from './dance.ts';
 import type { FigureArt } from './figure-art.ts';
+import { PetActor } from './pet-actor.ts';
+import type { PetArt } from './pet-art.ts';
+import { readPetFigure } from './pet-figure.ts';
 import type { EquippedFigure } from './wardrobe.ts';
 
 export interface AvatarArtSource {
   readonly loadAvatarMarks: () => Promise<AvatarMarks>;
   readonly loadDance: (danceNumber: number) => Promise<Dance>;
+  readonly loadPetArt: (typeId: number) => Promise<PetArt | undefined>;
   readonly loadFigureArt: (equippedFigure: EquippedFigure) => Promise<FigureArt | undefined>;
 }
 
@@ -20,7 +24,7 @@ export class AvatarCast {
   readonly #room: Room;
   readonly #artSource: AvatarArtSource;
   readonly #onChange: () => void;
-  readonly #actors = new Map<number, AvatarActor>();
+  readonly #actors = new Map<number, AvatarActor | PetActor>();
   #marks: AvatarMarks = new Map();
 
   constructor(room: Room, artSource: AvatarArtSource, onChange: () => void) {
@@ -30,7 +34,7 @@ export class AvatarCast {
     void this.#loadMarks();
   }
 
-  get actors(): IteratorObject<AvatarActor> {
+  get actors(): IteratorObject<AvatarActor | PetActor> {
     return this.#actors.values();
   }
 
@@ -48,7 +52,8 @@ export class AvatarCast {
     if (change.kind === 'cleared') this.#actors.clear();
     if (change.kind === 'avatar') this.#followAvatar(change.roomIndex);
     if (change.kind === 'expression') this.#express(change.roomIndex, change.expression);
-    if (change.kind === 'speech') this.#actors.get(change.speech.speaker.roomIndex)?.speak(change.speech);
+    if (change.kind === 'petGesture') this.#gesture(change.roomIndex, change.gesture);
+    if (change.kind === 'speech') this.#speak(change.speech);
   }
 
   update(now: number): boolean {
@@ -67,11 +72,25 @@ export class AvatarCast {
       this.#actors.delete(roomIndex);
       return;
     }
-    const actor = this.#actors.get(roomIndex) ?? new AvatarActor(avatar);
+    if (avatar.kind === 'pet') this.#followPet(avatar);
+    else this.#followFigure(avatar);
+  }
+
+  #followPet(pet: Avatar): void {
+    const knownActor = this.#actors.get(pet.roomIndex);
+    const actor = knownActor instanceof PetActor ? knownActor : new PetActor(pet);
+    actor.follow(pet);
+    this.#actors.set(pet.roomIndex, actor);
+    if (actor !== knownActor) void this.#dressPet(actor);
+  }
+
+  #followFigure(avatar: Avatar): void {
+    const knownActor = this.#actors.get(avatar.roomIndex);
+    const actor = knownActor instanceof AvatarActor ? knownActor : new AvatarActor(avatar);
     const { danceNumber } = actor.avatar;
     const { equippedFigure } = actor;
-    const isNew = !this.#actors.has(roomIndex);
-    this.#actors.set(roomIndex, actor);
+    const isNew = actor !== knownActor;
+    this.#actors.set(avatar.roomIndex, actor);
     actor.follow(avatar);
     if (isNew || !isSameFigure(actor.equippedFigure, equippedFigure)) void this.#dress(actor);
     if (isNew || avatar.danceNumber !== danceNumber) void this.#teachDance(actor);
@@ -79,14 +98,28 @@ export class AvatarCast {
 
   #express(roomIndex: number, expression: Expression): void {
     const actor = this.#actors.get(roomIndex);
-    if (!actor) return;
+    if (!(actor instanceof AvatarActor)) return;
     actor.express(expression);
     if (expression.name === 'sign') void this.#dress(actor);
   }
 
+  #gesture(roomIndex: number, gesture: string): void {
+    const actor = this.#actors.get(roomIndex);
+    if (actor instanceof PetActor) actor.gesture(gesture);
+  }
+
+  #speak(speech: Speech): void {
+    const actor = this.#actors.get(speech.speaker.roomIndex);
+    if (actor instanceof AvatarActor) actor.speak(speech);
+  }
+
+  async #dressPet(actor: PetActor): Promise<void> {
+    actor.dress(await this.#artSource.loadPetArt(readPetFigure(actor.avatar.figure).typeId));
+    this.#onChange();
+  }
+
   async #dress(actor: AvatarActor): Promise<void> {
-    const { avatar, equippedFigure } = actor;
-    if (avatar.kind === 'pet') return;
+    const { equippedFigure } = actor;
     const art = await this.#artSource.loadFigureArt(equippedFigure);
     if (!isSameFigure(actor.equippedFigure, equippedFigure)) return;
     actor.dress(art);

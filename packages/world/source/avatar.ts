@@ -5,6 +5,7 @@ export type Posture = 'stand' | 'walk' | 'sit' | 'lay';
 export interface AvatarPlacement extends Movement {
   readonly posture: Posture;
   readonly postureHeight: number;
+  readonly petPosture: string;
   readonly headRotation: number;
   readonly bodyRotation: number;
 }

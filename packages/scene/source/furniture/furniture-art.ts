@@ -3,6 +3,7 @@ import { type JsonObject, mapNumberedEntries, readNumber, readObject, readObject
 import type { Blend } from '../sprite.ts';
 import { type ArtBundle, readSpriteAssets, type SpriteAsset } from '../sprite-asset.ts';
 
+export const LAYER_LETTERS = 'abcdefghijklmnopqrstuvwxyz';
 const ROOM_SPRITE_SIZE = 64;
 const FULL_TURN = 360;
 const ROTATION_ANGLE = 45;
@@ -15,6 +16,7 @@ export interface Layer {
   readonly alpha: number;
   readonly blend: Blend;
   readonly isClickThrough: boolean;
+  readonly tag: string;
 }
 
 export interface FurnitureSize {
@@ -42,20 +44,21 @@ const BLENDS_BY_INK: Readonly<Record<string, Blend>> = {
   33: 'add',
 };
 
-const PLAIN_LAYER: Layer = { x: 0, y: 0, z: 0, alpha: OPAQUE, blend: 'normal', isClickThrough: false };
+const PLAIN_LAYER: Layer = { x: 0, y: 0, z: 0, alpha: OPAQUE, blend: 'normal', isClickThrough: false, tag: '' };
 
 const readBlend = (ink: unknown, fallback: Blend): Blend =>
   typeof ink === 'string' || typeof ink === 'number'
     ? (BLENDS_BY_INK[String(ink).toUpperCase()] ?? 'normal')
     : fallback;
 
-const readLayer = ({ alpha, ignoreMouse, ink, x, y, z }: JsonObject, fallback: Layer): Layer => ({
+const readLayer = ({ alpha, ignoreMouse, ink, tag, x, y, z }: JsonObject, fallback: Layer): Layer => ({
   x: readNumber(x, fallback.x),
   y: readNumber(y, fallback.y),
   z: readNumber(z, fallback.z),
   alpha: readNumber(alpha, fallback.alpha),
   blend: readBlend(ink, fallback.blend),
   isClickThrough: ignoreMouse === undefined ? fallback.isClickThrough : ignoreMouse === true,
+  tag: readText(tag, fallback.tag),
 });
 
 const readLayers = (layers: unknown, fallbacks: readonly Layer[]): readonly Layer[] => {
@@ -76,9 +79,12 @@ const readRotations = (logic: unknown): readonly number[] => {
   return Array.isArray(directions) ? directions.map((angle) => readNumber(angle, 0) / ROTATION_ANGLE) : [];
 };
 
+export const findRoomVisualization = (description: unknown): JsonObject | undefined =>
+  readObjects(readObject(description)['visualizations']).find(({ size }) => size === ROOM_SPRITE_SIZE);
+
 export const readFurnitureArt = (name: string, bundle: ArtBundle): FurnitureArt | undefined => {
-  const { logic, name: ownName, visualizations } = readObject(bundle.description);
-  const visualization = readObjects(visualizations).find(({ size }) => size === ROOM_SPRITE_SIZE);
+  const { logic, name: ownName } = readObject(bundle.description);
+  const visualization = findRoomVisualization(bundle.description);
   if (!visualization) return undefined;
   const { angle, animations, colors, directions, layerCount, layers } = visualization;
   const plainLayers = Array.from({ length: readNumber(layerCount, 0) }, () => PLAIN_LAYER);

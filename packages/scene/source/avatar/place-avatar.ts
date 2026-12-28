@@ -2,7 +2,7 @@ import type { Avatar, Position } from '@volt/world';
 import { DEPTH_PER_TILE, measureDepth, projectPosition } from '../projection.ts';
 import type { Sprite, SpriteImage } from '../sprite.ts';
 
-const AVATAR_DEPTH = -0.01 * DEPTH_PER_TILE;
+export const AVATAR_DEPTH = -0.01 * DEPTH_PER_TILE;
 const LAYING_DEPTH = -1.309 * DEPTH_PER_TILE;
 const SEAT_DROP = 32;
 const NO_SHIFT = { x: 0, y: 0 };

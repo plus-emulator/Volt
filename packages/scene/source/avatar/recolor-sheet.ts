@@ -1,0 +1,25 @@
+import { mapNumberedEntries } from '../json-object.ts';
+import type { PixelSheet } from '../sprite.ts';
+
+const ALPHA_MASK = 0xff000000;
+const CHANNEL_MASK = 0xff;
+const GREEN_SHIFT = 8;
+const BLUE_SHIFT = 16;
+
+export type ColorPalette = readonly number[];
+
+const packColor = (channels: unknown): number => {
+  const [red = 0, green = 0, blue = 0] = Array.isArray(channels) ? channels.map(Number) : [];
+  return red | (green << GREEN_SHIFT) | (blue << BLUE_SHIFT);
+};
+
+export const readColorPalettes = (palettes: unknown): ReadonlyMap<number, ColorPalette> =>
+  mapNumberedEntries(palettes, ({ rgb }) => (Array.isArray(rgb) ? rgb.map(packColor) : []));
+
+export const recolorSheet = (sheet: PixelSheet, colors: ColorPalette): PixelSheet => ({
+  ...sheet,
+  palette: Uint32Array.from(
+    sheet.palette,
+    (color) => (color & ALPHA_MASK) | (colors[(color >>> GREEN_SHIFT) & CHANNEL_MASK] ?? 0),
+  ),
+});

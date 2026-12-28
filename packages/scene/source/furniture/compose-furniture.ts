@@ -1,10 +1,9 @@
 import type { FloorFurniture, FurnitureReference } from '@volt/world';
 import { type Animation, findAnimationFrame } from './furniture-animation.ts';
-import { chooseDirection, type FurnitureArt, type Layer } from './furniture-art.ts';
+import { chooseDirection, type FurnitureArt, LAYER_LETTERS, type Layer } from './furniture-art.ts';
 import { DEPTH_PER_TILE, measureDepth, projectPosition } from '../projection.ts';
 import type { Sprite } from '../sprite.ts';
 
-const LAYER_LETTERS = 'abcdefghijklmnopqrstuvwxyz';
 const DEPTH_UNITS_PER_TILE = 1000;
 const OPAQUE = 255;
 const SHADOW_ALPHA = 48 / OPAQUE;
@@ -37,7 +36,7 @@ const composeShadow = ({ art, furniture, opacity }: FurniturePose): Sprite | und
 const composeLayer = (pose: FurniturePose, layer: Layer, layerIndex: number): Sprite | undefined => {
   const { animation, art, colorNumber, elapsedFrames, furniture, kind, opacity } = pose;
   const direction = chooseDirection(art, furniture.rotation);
-  const { frameNumber, x, y } = findAnimationFrame(animation?.get(layerIndex), elapsedFrames);
+  const { frameNumber, x, y } = findAnimationFrame(animation?.get(layerIndex), elapsedFrames, direction);
   const asset = art.assets.get(`${art.name}_64_${LAYER_LETTERS[layerIndex]}_${direction}_${frameNumber}`);
   if (!asset) return undefined;
   const layerDepth = -(layer.z + layerIndex) / DEPTH_UNITS_PER_TILE;

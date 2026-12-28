@@ -11,6 +11,7 @@ export interface SpriteAsset {
   readonly offsetX: number;
   readonly offsetY: number;
   readonly isFlipped: boolean;
+  readonly hasPalette: boolean;
 }
 
 interface TrimmedFrame {
@@ -51,7 +52,7 @@ export const readSpriteAssets = (
   const { assets, spritesheet } = readObject(description);
   const frames = readFrames(bundleName, sheet, spritesheet);
   for (const [name, entry] of Object.entries(readObject(assets))) {
-    const { flipH, source, x, y } = readObject(entry);
+    const { flipH, source, usesPalette, x, y } = readObject(entry);
     const trimmedFrame = frames.get(readText(source, name));
     if (!trimmedFrame) continue;
     const { frame, trimmedLeft, trimmedTop } = trimmedFrame;
@@ -62,6 +63,7 @@ export const readSpriteAssets = (
       offsetX: isFlipped ? left - trimmedLeft - frame.width : trimmedLeft - left,
       offsetY: trimmedTop - readNumber(y, 0),
       isFlipped,
+      hasPalette: usesPalette === true,
     });
   }
   return spriteAssets;
