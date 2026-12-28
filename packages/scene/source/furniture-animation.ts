@@ -1,0 +1,60 @@
+import { type JsonObject, mapNumberedEntries, readNumber, readObject, readObjects } from './json-object.ts';
+
+const FRAMES_PER_SECOND = 24;
+export const FRAME_MILLISECONDS = 1000 / FRAMES_PER_SECOND;
+
+interface AnimationFrame {
+  readonly frameNumber: number;
+  readonly x: number;
+  readonly y: number;
+}
+
+interface LayerAnimation {
+  readonly frames: readonly AnimationFrame[];
+  readonly loopCount: number;
+  readonly frameRepeat: number;
+}
+
+export type Animation = ReadonlyMap<number, LayerAnimation>;
+
+const FIRST_FRAME: AnimationFrame = { frameNumber: 0, x: 0, y: 0 };
+
+const readFrame = ({ id, x, y }: JsonObject): AnimationFrame => ({
+  frameNumber: readNumber(id, 0),
+  x: readNumber(x, 0),
+  y: readNumber(y, 0),
+});
+
+const readSequence = ({ frames, loopCount }: JsonObject): readonly AnimationFrame[] => {
+  const sequence = readObjects(frames).map(readFrame);
+  return Array.from({ length: Math.max(1, readNumber(loopCount, 1)) }, () => sequence).flat();
+};
+
+const readLayerAnimation = ({ frameRepeat, frameSequences, loopCount }: JsonObject): LayerAnimation => ({
+  frames: readObjects(frameSequences).flatMap(readSequence),
+  loopCount: Math.max(0, readNumber(loopCount, 1)),
+  frameRepeat: Math.max(1, readNumber(frameRepeat, 1)),
+});
+
+export const readAnimations = (animations: unknown): ReadonlyMap<number, Animation> =>
+  mapNumberedEntries(animations, ({ layers }) => mapNumberedEntries(readObject(layers), readLayerAnimation));
+
+export const findAnimationFrame = (layer: LayerAnimation | undefined, elapsedFrames: number): AnimationFrame => {
+  if (!layer) return FIRST_FRAME;
+  const { frameRepeat, frames, loopCount } = layer;
+  const position = Math.floor(elapsedFrames / frameRepeat);
+  const isFinished = loopCount > 0 && position >= frames.length * loopCount;
+  return frames[isFinished ? frames.length - 1 : position % frames.length] ?? FIRST_FRAME;
+};
+
+const findNextLayerChange = ({ frameRepeat, frames, loopCount }: LayerAnimation, elapsedFrames: number): number => {
+  if (frames.length < 2) return Number.POSITIVE_INFINITY;
+  const position = Math.floor(elapsedFrames / frameRepeat) + 1;
+  const isFinished = loopCount > 0 && position >= frames.length * loopCount;
+  return isFinished ? Number.POSITIVE_INFINITY : position * frameRepeat;
+};
+
+export const findNextChange = (animation: Animation | undefined, elapsedFrames: number): number =>
+  animation
+    ? Math.min(...animation.values().map((layer) => findNextLayerChange(layer, elapsedFrames)))
+    : Number.POSITIVE_INFINITY;

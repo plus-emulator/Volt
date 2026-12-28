@@ -1,0 +1,89 @@
+import { type Animation, readAnimations } from './furniture-animation.ts';
+import { type JsonObject, mapNumberedEntries, readNumber, readObject, readObjects, readText } from './json-object.ts';
+import type { Blend } from './sprite.ts';
+import { readSpriteAssets, type SpriteAsset } from './sprite-asset.ts';
+
+const ROOM_SPRITE_SIZE = 64;
+const FULL_TURN = 360;
+const OPAQUE = 255;
+
+export interface Layer {
+  readonly x: number;
+  readonly y: number;
+  readonly z: number;
+  readonly alpha: number;
+  readonly blend: Blend;
+  readonly isClickThrough: boolean;
+}
+
+export interface FurnitureArt {
+  readonly name: string;
+  readonly angle: number;
+  readonly directions: ReadonlyMap<number, readonly Layer[]>;
+  readonly colors: ReadonlyMap<number, ReadonlyMap<number, number>>;
+  readonly animations: ReadonlyMap<number, Animation>;
+  readonly assets: ReadonlyMap<string, SpriteAsset>;
+}
+
+const BLENDS_BY_INK: Readonly<Record<string, Blend>> = {
+  ADD: 'add',
+  SUBTRACT: 'subtract',
+  DARKEN: 'darken',
+  33: 'add',
+};
+
+const PLAIN_LAYER: Layer = { x: 0, y: 0, z: 0, alpha: OPAQUE, blend: 'normal', isClickThrough: false };
+
+const readBlend = (ink: unknown, fallback: Blend): Blend =>
+  typeof ink === 'string' || typeof ink === 'number'
+    ? (BLENDS_BY_INK[String(ink).toUpperCase()] ?? 'normal')
+    : fallback;
+
+const readLayer = ({ alpha, ignoreMouse, ink, x, y, z }: JsonObject, fallback: Layer): Layer => ({
+  x: readNumber(x, fallback.x),
+  y: readNumber(y, fallback.y),
+  z: readNumber(z, fallback.z),
+  alpha: readNumber(alpha, fallback.alpha),
+  blend: readBlend(ink, fallback.blend),
+  isClickThrough: ignoreMouse === undefined ? fallback.isClickThrough : ignoreMouse === true,
+});
+
+const readLayers = (layers: unknown, fallbacks: readonly Layer[]): readonly Layer[] => {
+  const overrides = readObject(layers);
+  return fallbacks.map((fallback, layerIndex) => readLayer(readObject(overrides[layerIndex]), fallback));
+};
+
+const readLayerColors = ({ layers }: JsonObject): ReadonlyMap<number, number> =>
+  mapNumberedEntries(layers, ({ color }) => readNumber(color, 0xffffff));
+
+export const readFurnitureArt = (name: string, description: unknown): FurnitureArt | undefined => {
+  const { visualizations } = readObject(description);
+  const visualization = readObjects(visualizations).find(({ size }) => size === ROOM_SPRITE_SIZE);
+  if (!visualization) return undefined;
+  const { angle, animations, colors, directions, layerCount, layers } = visualization;
+  const plainLayers = Array.from({ length: readNumber(layerCount, 0) }, () => PLAIN_LAYER);
+  const commonLayers = readLayers(layers, plainLayers);
+  return {
+    name: readText(readObject(description)['name'], name),
+    angle: readNumber(angle, FULL_TURN),
+    directions: mapNumberedEntries(directions, (direction) => readLayers(direction['layers'], commonLayers)),
+    colors: mapNumberedEntries(colors, readLayerColors),
+    animations: readAnimations(animations),
+    assets: readSpriteAssets(name, description),
+  };
+};
+
+export const chooseDirection = ({ angle, directions }: FurnitureArt, rotation: number): number => {
+  if (directions.has(rotation)) return rotation;
+  const wantedAngle = rotation * 45;
+  let nearestDirection = 0;
+  let nearestDistance = Number.POSITIVE_INFINITY;
+  for (const direction of directions.keys()) {
+    const turn = (direction * angle - wantedAngle + FULL_TURN) % FULL_TURN;
+    const distance = Math.min(turn, FULL_TURN - turn);
+    if (distance >= nearestDistance) continue;
+    nearestDistance = distance;
+    nearestDirection = direction;
+  }
+  return nearestDirection;
+};
