@@ -13,8 +13,10 @@ const HAS_LETTER = /\p{L}/u;
 const LOGIC_TEXT = /^[\s\p{C}]*(?:event:|https?:\/\/|[/:])|\$\{|%\{|<!/iu;
 /** What a browser can read as an address: a scheme with no space after it, a host name or a network path. */
 const ADDRESS_TEXT = /^(?:[a-z][a-z\d+.-]*:\S|www\.|\\\\)/i;
-/** Signs at the start that show nothing, and the line breaks that a browser removes from an address. */
-const UNSEEN_START = /^[\s\p{C}\p{M}]+|[\t\r\n]/gu;
+/** Signs at the start that show nothing. */
+const UNSEEN_START = /^[\s\p{C}\p{M}]+/u;
+/** A browser removes tabs and line breaks from an address, so these schemes are looked for without them. */
+const SPLIT_SCHEME = /^(?:javascript|vbscript|data|event|https?|file|blob):/i;
 /** The shape of the key of a hotel text: no white space, and a dot inside. */
 const KEY_SHAPE = /^[^\s.]+(?:\.[^\s.]+)+$/;
 const TAG = /<\/?[a-z][a-z\d]*(?:\s+[a-z][a-z-]*(?:\s*=\s*(?:"[^"<>]*"|'[^'<>]*'|[^\s"'<>=`]+))?)*\s*\/?>/gi;
@@ -51,7 +53,7 @@ const isCode = (text: string) => !/\s/.test(text) && /[/_]/.test(text);
 const isLogic = (replacement: string) => {
     const seen = replacement.replace(UNSEEN_START, '');
 
-    return LOGIC_TEXT.test(replacement) || LOGIC_TEXT.test(seen) || ADDRESS_TEXT.test(seen);
+    return LOGIC_TEXT.test(replacement) || LOGIC_TEXT.test(seen) || ADDRESS_TEXT.test(seen) || SPLIT_SCHEME.test(seen.replace(/[\t\r\n]/g, ''));
 };
 
 const splitTags = (text: string) => ({ tags: text.match(TAG) ?? [], words: text.split(TAG) });
