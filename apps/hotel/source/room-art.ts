@@ -1,6 +1,7 @@
 import { BundleLoader, type PixelSheet } from '@volt/assets';
 import {
   FigureArt,
+  type Frame,
   type FurnitureArt,
   type FurnitureLook,
   readFurnitureArt,
@@ -10,10 +11,15 @@ import {
   type SurfacePatterns,
   Wardrobe,
 } from '@volt/scene';
+import type { Posture } from '@volt/world';
 import { type FurnitureNames, loadFurnitureNames } from './furniture-names.ts';
 
 const ROOM_SHEET = 'room';
 const BODY_BUNDLE = 'hh_human_body';
+const HALF_OPAQUE = 128;
+
+const isRestingPosture = (value: string | undefined): value is Posture =>
+  value === 'sit' || value === 'stand' || value === 'lay';
 
 const loadWardrobe = async (url: string): Promise<Wardrobe> => new Wardrobe(await (await fetch(url)).json());
 
@@ -35,6 +41,12 @@ export class RoomArt {
 
   readonly findSheet = (sheetName: string): PixelSheet | undefined => this.#sheets.get(sheetName);
 
+  readonly isOpaque = ({ sheetName, x: left, y: top }: Frame, x: number, y: number): boolean => {
+    const sheet = this.#sheets.get(sheetName);
+    const alpha = sheet?.pixels[((top + y) * sheet.width + left + x) * 4 + 3] ?? 0;
+    return alpha >= HALF_OPAQUE;
+  };
+
   readonly loadSurfacePatterns = async (): Promise<SurfacePatterns> =>
     readSurfacePatterns(ROOM_SHEET, await this.#loadDescription(ROOM_SHEET, `${this.#assetUrl}/packed/room.hab`));
 
@@ -48,9 +60,10 @@ export class RoomArt {
 
   readonly loadFurnitureLook = async (typeId: number): Promise<FurnitureLook | undefined> => {
     const names = await this.#names;
-    const [artName = '', colorNumber = '0'] = names.floor.get(typeId)?.split('*') ?? [];
+    const [className = '', posture] = names.floor.get(typeId)?.split('|') ?? [];
+    const [artName = '', colorNumber = '0'] = className.split('*');
     const art = await this.#loadFurnitureArt(artName);
-    return art && { art, colorNumber: Number(colorNumber) };
+    return art && { art, colorNumber: Number(colorNumber), posture: isRestingPosture(posture) ? posture : undefined };
   };
 
   async #composeFigure(figure: string): Promise<FigureArt> {

@@ -8,7 +8,10 @@ export const startHotel = async (container: Element): Promise<void> => {
   const { assetUrl, socketUrl } = await loadHotelSettings();
   const address = new URLSearchParams(location.search);
   const room = new Room();
-  const roomCanvas = new RoomCanvas(room, new RoomArt(assetUrl), (tile) => session.walkTo(tile));
+  const roomCanvas = new RoomCanvas(room, new RoomArt(assetUrl), {
+    walkTo: (tile) => session.walkTo(tile),
+    useFurniture: (furnitureId) => session.useFurniture(furnitureId),
+  });
   const session = new HotelSession({
     socketUrl,
     ticket: address.get('sso') ?? '',

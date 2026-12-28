@@ -1,6 +1,6 @@
 import { type JsonObject, readNumber, readObject, readObjects, readText } from '../json-object.ts';
 import type { Frame } from '../sprite.ts';
-import { readSpriteAssets } from '../sprite-asset.ts';
+import { readSpriteAssets, type SpriteAsset } from '../sprite-asset.ts';
 
 const PATTERN_SIZE = 64;
 const WHITE = 0xffffff;
@@ -13,6 +13,7 @@ export interface Pattern {
 export interface SurfacePatterns {
   readonly floors: ReadonlyMap<string, Pattern>;
   readonly walls: ReadonlyMap<string, Pattern>;
+  readonly tileCursor: SpriteAsset | undefined;
 }
 
 export const PLAIN_PATTERN: Pattern = { frame: undefined, tint: WHITE };
@@ -42,5 +43,9 @@ export const readSurfacePatterns = (sheetName: string, description: unknown): Su
     );
   };
   const { floorData: floorSection, wallData: wallSection } = readObject(readObject(description)['roomVisualization']);
-  return { floors: readPatterns(floorSection), walls: readPatterns(wallSection) };
+  return {
+    floors: readPatterns(floorSection),
+    walls: readPatterns(wallSection),
+    tileCursor: assets.get('tile_cursor'),
+  };
 };

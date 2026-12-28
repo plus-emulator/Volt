@@ -1,20 +1,24 @@
-import type { Position, Room, RoomChange } from '@volt/world';
+import type { Position, Room, RoomChange, Tile } from '@volt/world';
 import { AvatarCast } from './avatar/avatar-cast.ts';
 import type { FigureArt } from './avatar/figure-art.ts';
 import { FurnitureDisplay, type FurnitureLook } from './furniture/furniture-display.ts';
-import type { Sprite } from './sprite.ts';
+import { findSpriteOwner, type OpacityTest } from './find-sprite-owner.ts';
+import type { Point } from './projection.ts';
+import type { Sprite, SpriteOwner } from './sprite.ts';
 import { buildSurfaces, type RoomSurfaces } from './surfaces/build-surfaces.ts';
 import type { SceneLayer } from './surfaces/surface.ts';
 import type { SurfacePatterns } from './surfaces/surface-patterns.ts';
+import { placeTileCursor } from './surfaces/tile-cursor.ts';
 
 interface ArtSource {
+  readonly isOpaque: OpacityTest;
   readonly loadFigureArt: (figure: string) => Promise<FigureArt | undefined>;
   readonly loadFurnitureLook: (typeId: number) => Promise<FurnitureLook | undefined>;
   readonly loadSurfacePatterns: () => Promise<SurfacePatterns>;
 }
 
 const DOORSTEP = 0.5;
-const EMPTY_PATTERNS: SurfacePatterns = { floors: new Map(), walls: new Map() };
+const EMPTY_PATTERNS: SurfacePatterns = { floors: new Map(), walls: new Map(), tileCursor: undefined };
 
 const sortByDepth = (sprites: readonly Sprite[]): readonly Sprite[] =>
   sprites.toSorted((first, second) => second.depth - first.depth);
@@ -28,6 +32,7 @@ export class RoomScene {
   #patterns = EMPTY_PATTERNS;
   #surfaces: RoomSurfaces | undefined;
   #layers: readonly SceneLayer[] = [];
+  #pointedTile: Tile | undefined;
   #isStale = false;
 
   constructor(room: Room, artSource: ArtSource, onChange: () => void) {
@@ -48,6 +53,20 @@ export class RoomScene {
     return Math.min(this.#furniture.nextChangeAt, this.#avatars.nextChangeAt);
   }
 
+  findOwnerAt(point: Point): SpriteOwner | undefined {
+    return findSpriteOwner(this.#layers.at(-1)?.sprites ?? [], point, this.#artSource.isOpaque);
+  }
+
+  findSeatTile(furnitureId: number, point: Point): Tile | undefined {
+    return this.#furniture.findSeatTile(furnitureId, point);
+  }
+
+  pointAt(tile: Tile | undefined): void {
+    if (tile?.x === this.#pointedTile?.x && tile?.y === this.#pointedTile?.y) return;
+    this.#pointedTile = tile;
+    this.#refresh();
+  }
+
   update(now: number): void {
     const hasFurnitureChange = this.#furniture.update(now);
     const hasAvatarChange = this.#avatars.update(now);
@@ -66,20 +85,23 @@ export class RoomScene {
     if (change.kind === 'floorFurniture') void this.#furniture.follow(change.id);
     if (change.kind === 'avatar') this.#avatars.follow(change.roomIndex);
     if (change.kind === 'speech') this.#avatars.speak(change.speech);
-    this.#isStale = true;
-    this.#onChange();
+    this.#refresh();
   }
 
   async #loadPatterns(): Promise<void> {
     this.#patterns = await this.#artSource.loadSurfacePatterns();
     this.#surfaces = undefined;
+    this.#refresh();
+  }
+
+  #refresh(): void {
     this.#isStale = true;
     this.#onChange();
   }
 
   #arrangeLayers({ doorway, interior }: RoomSurfaces): readonly SceneLayer[] {
     const doorwaySprites: Sprite[] = [];
-    const interiorSprites = [...this.#furniture.sprites];
+    const interiorSprites = [...this.#furniture.sprites, ...this.#placeCursor()];
     for (const { position, sprites } of this.#avatars.actors) {
       (this.#isInDoorway(position) ? doorwaySprites : interiorSprites).push(...sprites);
     }
@@ -87,6 +109,13 @@ export class RoomScene {
       { surfaces: doorway, sprites: sortByDepth(doorwaySprites) },
       { surfaces: interior, sprites: sortByDepth(interiorSprites) },
     ];
+  }
+
+  #placeCursor(): readonly Sprite[] {
+    const { tileCursor } = this.#patterns;
+    if (!tileCursor || !this.#pointedTile) return [];
+    const { x, y } = this.#pointedTile;
+    return [placeTileCursor({ x, y, z: this.#room.floorPlan.heightAt(x, y) ?? 0 }, tileCursor)];
   }
 
   #isInDoorway({ x, y }: Position): boolean {

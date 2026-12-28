@@ -1,4 +1,4 @@
-import { projectPosition, RoomScene, unprojectPoint } from '@volt/scene';
+import { type Point, projectPosition, RoomScene, unprojectPoint } from '@volt/scene';
 import { type Camera, RoomRenderer } from '@volt/webgl';
 import type { Room, Tile } from '@volt/world';
 import { DrawSchedule } from './draw-schedule.ts';
@@ -6,22 +6,27 @@ import type { RoomArt } from './room-art.ts';
 
 const CLICK_TOLERANCE = 4;
 
+interface RoomCommands {
+  readonly walkTo: (tile: Tile) => void;
+  readonly useFurniture: (furnitureId: number) => void;
+}
+
 export class RoomCanvas {
   readonly #canvas = document.createElement('canvas');
   readonly #room: Room;
+  readonly #commands: RoomCommands;
   readonly #scene: RoomScene;
   readonly #renderer: RoomRenderer;
   readonly #schedule = new DrawSchedule((now) => this.#draw(now));
-  readonly #onTileClick: (tile: Tile) => void;
-  #pan = { x: 0, y: 0 };
+  #pan: Point = { x: 0, y: 0 };
   #cssPixelsPerPixel = 1;
 
-  constructor(room: Room, art: RoomArt, onTileClick: (tile: Tile) => void) {
+  constructor(room: Room, art: RoomArt, commands: RoomCommands) {
     this.#room = room;
-    this.#onTileClick = onTileClick;
+    this.#commands = commands;
     this.#scene = new RoomScene(room, art, this.#schedule.request);
     this.#renderer = new RoomRenderer(this.#canvas, art.findSheet);
-    this.#canvas.addEventListener('pointerdown', (event) => this.#startDrag(event));
+    this.#listenToPointer();
     this.#canvas.addEventListener('webglcontextlost', (event) => event.preventDefault());
     this.#canvas.addEventListener('webglcontextrestored', () => {
       this.#renderer.restoreGraphics();
@@ -32,6 +37,18 @@ export class RoomCanvas {
   attachTo(container: Element): void {
     container.prepend(this.#canvas);
     new ResizeObserver(() => this.#fit(container)).observe(container);
+  }
+
+  #listenToPointer(): void {
+    this.#canvas.addEventListener('pointerdown', (event) => this.#startDrag(event));
+    this.#canvas.addEventListener('pointermove', (event) => {
+      if (event.buttons === 0) this.#scene.pointAt(this.#findWalkTile(this.#locatePointer(event)));
+    });
+    this.#canvas.addEventListener('pointerleave', () => this.#scene.pointAt(undefined));
+    this.#canvas.addEventListener('dblclick', (event) => {
+      const owner = this.#scene.findOwnerAt(this.#locatePointer(event));
+      if (owner?.kind === 'floorFurniture') this.#commands.useFurniture(owner.id);
+    });
   }
 
   #fit({ clientHeight, clientWidth }: Element): void {
@@ -61,7 +78,7 @@ export class RoomCanvas {
   #startDrag(start: PointerEvent): void {
     const startPan = this.#pan;
     const drag = new AbortController();
-    const measure = (event: PointerEvent): { x: number; y: number } => ({
+    const measure = (event: PointerEvent): Point => ({
       x: (event.clientX - start.clientX) / this.#cssPixelsPerPixel,
       y: (event.clientY - start.clientY) / this.#cssPixelsPerPixel,
     });
@@ -73,7 +90,7 @@ export class RoomCanvas {
     const finish = (event: PointerEvent): void => {
       drag.abort();
       const { x, y } = measure(event);
-      if (Math.hypot(x, y) < CLICK_TOLERANCE) this.#clickTile(event);
+      if (Math.hypot(x, y) < CLICK_TOLERANCE) this.#click(this.#locatePointer(event));
     };
     this.#canvas.setPointerCapture(start.pointerId);
     this.#canvas.addEventListener('pointermove', move, { signal: drag.signal });
@@ -81,15 +98,28 @@ export class RoomCanvas {
     this.#canvas.addEventListener('pointercancel', () => drag.abort(), { signal: drag.signal });
   }
 
-  #clickTile({ offsetX, offsetY }: PointerEvent): void {
+  #click(point: Point): void {
+    const tile = this.#findWalkTile(point);
+    if (tile) this.#commands.walkTo(tile);
+  }
+
+  #locatePointer({ offsetX, offsetY }: MouseEvent): Point {
     const { x, y } = this.#placeCamera();
-    const point = { x: offsetX / this.#cssPixelsPerPixel - x, y: offsetY / this.#cssPixelsPerPixel - y };
+    return { x: offsetX / this.#cssPixelsPerPixel - x, y: offsetY / this.#cssPixelsPerPixel - y };
+  }
+
+  #findWalkTile(point: Point): Tile | undefined {
+    const owner = this.#scene.findOwnerAt(point);
+    if (owner?.kind === 'floorFurniture') return this.#scene.findSeatTile(owner.id, point);
+    return owner ? undefined : this.#findFloorTile(point);
+  }
+
+  #findFloorTile(point: Point): Tile | undefined {
     const { floorPlan } = this.#room;
     for (let height = floorPlan.highestTile; height >= 0; height -= 1) {
       const tile = unprojectPoint(point, height);
-      if (floorPlan.heightAt(tile.x, tile.y) !== height) continue;
-      this.#onTileClick(tile);
-      return;
+      if (floorPlan.heightAt(tile.x, tile.y) === height) return tile;
     }
+    return undefined;
   }
 }

@@ -1,12 +1,15 @@
-import type { FloorFurniture, Room } from '@volt/world';
+import type { FloorFurniture, Posture, Room, Tile } from '@volt/world';
+import type { Point } from '../projection.ts';
 import type { Sprite } from '../sprite.ts';
 import { composeFurniture, readAnimationNumber } from './compose-furniture.ts';
+import { findSeatTile } from './find-seat-tile.ts';
 import { FRAME_MILLISECONDS, findNextChange } from './furniture-animation.ts';
 import type { FurnitureArt } from './furniture-art.ts';
 
 export interface FurnitureLook {
   readonly art: FurnitureArt;
   readonly colorNumber: number;
+  readonly posture: Posture | undefined;
 }
 
 interface PlacedFurniture {
@@ -56,6 +59,13 @@ export class FurnitureDisplay {
     const look = await this.#loadLook(requested.typeId);
     const furniture = this.#room.floorFurniture.get(id);
     if (look && furniture?.typeId === requested.typeId) this.#place(furniture, look);
+  }
+
+  findSeatTile(id: number, point: Point): Tile | undefined {
+    const placed = this.#placedFurniture.get(id);
+    if (!placed?.look.posture) return undefined;
+    const { art, posture } = placed.look;
+    return findSeatTile(placed.furniture, { size: art.size, posture }, point);
   }
 
   update(now: number): boolean {

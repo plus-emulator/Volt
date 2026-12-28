@@ -16,9 +16,16 @@ export interface Layer {
   readonly isClickThrough: boolean;
 }
 
+export interface FurnitureSize {
+  readonly width: number;
+  readonly length: number;
+  readonly height: number;
+}
+
 export interface FurnitureArt {
   readonly name: string;
   readonly angle: number;
+  readonly size: FurnitureSize;
   readonly directions: ReadonlyMap<number, readonly Layer[]>;
   readonly colors: ReadonlyMap<number, ReadonlyMap<number, number>>;
   readonly animations: ReadonlyMap<number, Animation>;
@@ -56,16 +63,22 @@ const readLayers = (layers: unknown, fallbacks: readonly Layer[]): readonly Laye
 const readLayerColors = ({ layers }: JsonObject): ReadonlyMap<number, number> =>
   mapNumberedEntries(layers, ({ color }) => readNumber(color, 0xffffff));
 
+const readSize = (logic: unknown): FurnitureSize => {
+  const { x, y, z } = readObject(readObject(readObject(logic)['model'])['dimensions']);
+  return { width: readNumber(x, 1), length: readNumber(y, 1), height: readNumber(z, 0) };
+};
+
 export const readFurnitureArt = (name: string, description: unknown): FurnitureArt | undefined => {
-  const { visualizations } = readObject(description);
+  const { logic, name: ownName, visualizations } = readObject(description);
   const visualization = readObjects(visualizations).find(({ size }) => size === ROOM_SPRITE_SIZE);
   if (!visualization) return undefined;
   const { angle, animations, colors, directions, layerCount, layers } = visualization;
   const plainLayers = Array.from({ length: readNumber(layerCount, 0) }, () => PLAIN_LAYER);
   const commonLayers = readLayers(layers, plainLayers);
   return {
-    name: readText(readObject(description)['name'], name),
+    name: readText(ownName, name),
     angle: readNumber(angle, FULL_TURN),
+    size: readSize(logic),
     directions: mapNumberedEntries(directions, (direction) => readLayers(direction['layers'], commonLayers)),
     colors: mapNumberedEntries(colors, readLayerColors),
     animations: readAnimations(animations),
