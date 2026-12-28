@@ -233,6 +233,14 @@ const stateAndGameData = (volt: VoltPluginApi) => {
     const badgeName = volt.gameData.badge('ADM').name;
     // #endregion game-data
 
+    // #region hotel-texts
+    volt.hotelTexts.onMissing((texts) => {
+        const changed = texts.filter((text) => text.includes('Habbo'));
+
+        volt.hotelTexts.replace(Object.fromEntries(changed.map((text) => [text, text.replaceAll('Habbo', 'Plus')])));
+    });
+    // #endregion hotel-texts
+
     return { RoomName, Reward, player, isStaff, hotelName, badgeName };
 };
 

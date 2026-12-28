@@ -33,6 +33,8 @@ export interface VoltPluginApi {
     readonly state: PluginStateApi;
     /** Since API 1.2. */
     readonly gameData: PluginGameData;
+    /** Since API 1.11. */
+    readonly hotelTexts: PluginHotelTexts;
     /** Since API 1.2. */
     readonly events: PluginEvents;
     /** Since API 1.2. */
@@ -637,6 +639,25 @@ export interface PluginGameData {
     badge(code: string): BadgeInfo;
     /** -1 is credits. */
     currency(type: number): CurrencyInfo;
+}
+
+/**
+ * Since API 1.11. Shows other texts in the place of the hotel texts: the localization texts, the names and descriptions of furni and
+ * products, and the captions and texts of catalog pages. Texts of players are never part of this.
+ */
+export interface PluginHotelTexts {
+    /**
+     * Gives Volt replacements: the key is a hotel text exactly as the hotel has it, the value is the text to show in its place.
+     * Returns how many Volt took. Volt drops a replacement that adds, removes or changes markup.
+     */
+    replace(replacements: Record<string, string>): number;
+    /** Removes all replacements of this plugin, for example before it changes the language. Volt then reports missing texts again. */
+    clear(): void;
+    /**
+     * Calls the handler with hotel texts that Volt drew and that no plugin has a replacement for.
+     * Texts come in batches, at most every 250 ms, each text once until `clear()`.
+     */
+    onMissing(handler: (texts: string[]) => void): PluginHandle;
 }
 
 /** An avatar in the room: a player, a pet or a bot. */

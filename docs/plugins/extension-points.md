@@ -391,6 +391,41 @@ const Reward = ({ typeId }: { typeId: number }) => {
 const badgeName = volt.gameData.badge('ADM').name;
 ```
 
+## Hotel texts: `volt.hotelTexts`
+
+Since API 1.11. A plugin can show other texts in the place of the texts of the hotel, for example a translation. This works for:
+
+- the localization texts, such as button labels and window titles;
+- the names and descriptions of furni and products;
+- the captions and the texts of catalog pages.
+
+Volt finds a replacement by the text itself, not by a key. So one replacement works in every place that shows this text.
+
+- `onMissing` gives the plugin the hotel texts that Volt drew and that have no replacement. They come in batches, at most every 250 ms, with at most 2,000 texts. Each text comes once, until a plugin calls `clear()`. Texts without a letter, such as numbers, never come.
+- `replace` gives Volt the new texts. The key is the text exactly as `onMissing` gave it. Volt then draws its open windows again, within 250 ms.
+- `clear` removes all replacements of the plugin. Call it before you change the language. Volt then reports the texts on the screen again.
+- Keep parameters such as `%name%` and `%amount%` as they are. Volt fills them in after it takes the replacement.
+- When two plugins replace the same text, the plugin with the first id in the alphabet wins.
+- Texts that players write never come to the plugin: chat, room names, mottos and group names.
+- A few places keep the old text until they open again, such as a dialog that is already open.
+
+Volt draws many hotel texts as HTML, with links that run actions in the client. So a replacement can never change the markup:
+
+- The HTML tags of the replacement must be exactly the tags of the hotel text: the same tags, each the same number of times. The order can change. A tag is everything from `<` to the next `>`.
+- Outside the tags, the replacement has no `<`, unless the hotel text has one there too. Even then, only a space, a digit, `=` or `-` can follow it.
+- A hotel text with a `>` inside a quoted value of a tag cannot be replaced.
+
+Volt drops an entry that breaks a rule, an empty text, a text that does not change, and a text that is too long. See [Limits and failures](limits.md). A dropped entry is not an error of the plugin. `replace` returns how many entries Volt took.
+
+<!-- sample: docs/plugins/samples/tour/src/index.tsx#hotel-texts -->
+```tsx
+volt.hotelTexts.onMissing((texts) => {
+    const changed = texts.filter((text) => text.includes('Habbo'));
+
+    volt.hotelTexts.replace(Object.fromEntries(changed.map((text) => [text, text.replaceAll('Habbo', 'Plus')])));
+});
+```
+
 ## Events: `volt.events`
 
 After something happened: `room.entered`, `room.left`, `avatar.clicked`, `furni.clicked`, `chat.received` and `purse.changed`. Since API 1.5 also `avatar.joined`, `avatar.left`, `furni.placed` and `furni.removed`.
