@@ -234,10 +234,12 @@ const stateAndGameData = (volt: VoltPluginApi) => {
     // #endregion game-data
 
     // #region hotel-texts
-    volt.hotelTexts.onMissing((texts) => {
-        const changed = texts.filter((text) => text.includes('Habbo'));
+    const ownWords: Record<string, string> = { Friends: 'Buddies', Inventory: 'My things' };
 
-        volt.hotelTexts.replace(Object.fromEntries(changed.map((text) => [text, text.replaceAll('Habbo', 'Plus')])));
+    volt.hotelTexts.onMissing((texts) => {
+        const known = texts.filter((text) => Object.hasOwn(ownWords, text));
+
+        volt.hotelTexts.replace(Object.fromEntries(known.map((text) => [text, ownWords[text]])));
     });
     // #endregion hotel-texts
 

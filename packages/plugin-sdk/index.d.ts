@@ -417,8 +417,8 @@ export interface PluginChat {
 export interface PluginChatLines {
     /**
      * Changes the text of a chat line in the room and in the chat history. `id` comes from the event `chat.received`. The text is plain text
-     * of at most 1,000 characters. The player can still see the original text as a hover hint, and a report always sends the original text.
-     * False when Volt does not know the line any more, or the text is empty.
+     * of at most 1,000 characters. The player can still see the original text: as a hover hint on a computer, and as a second line in the chat history
+     * on a phone. A report always sends the original text. False when nothing can show the text any more, or the text is empty.
      */
     setText(id: number, text: string): boolean;
 }
@@ -648,14 +648,18 @@ export interface PluginGameData {
 export interface PluginHotelTexts {
     /**
      * Gives Volt replacements: the key is a hotel text exactly as the hotel has it, the value is the text to show in its place.
-     * Returns how many Volt took. Volt drops a replacement that adds, removes or changes markup.
+     * New entries come on top of the earlier ones. Returns how many Volt took, and throws a `TypeError` for a value that is not an object.
+     *
+     * Volt drops a replacement that does not have the same HTML tags in the same order, does not have the same `%name%` parameters, has more
+     * line breaks, starts with `event:`, `http://`, `https://`, `/` or `:`, or has `${`, `%{` or `<!` in it.
      */
     replace(replacements: Record<string, string>): number;
-    /** Removes all replacements of this plugin, for example before it changes the language. Volt then reports missing texts again. */
+    /** Removes all replacements of this plugin, for example before it changes the language. Volt then reports missing texts to this plugin again. */
     clear(): void;
     /**
      * Calls the handler with hotel texts that Volt drew and that no plugin has a replacement for.
-     * Texts come in batches, at most every 250 ms, each text once until `clear()`.
+     * Texts come in batches, at most every 250 ms. Each handler gets a text once until its plugin calls `clear()`, and only texts that Volt
+     * draws after the handler was added. Links, paths, commands and other values that the client uses never come.
      */
     onMissing(handler: (texts: string[]) => void): PluginHandle;
 }

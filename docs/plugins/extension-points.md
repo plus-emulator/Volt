@@ -265,10 +265,10 @@ Since API 1.11. A plugin can change the text of a chat line that Volt already sh
 
 - The event `chat.received` gives each line of a player, a pet or a bot an `id`.
 - `setText(id, text)` changes the text of that line in the room and in the chat history. Call it in the handler, and the line shows the new text from the start. Call it later, and Volt changes the line in one step.
-- It gives `false` when Volt does not know the line any more, or when the text is empty. Volt knows the last 250 lines of the room the player is in.
-- The text is plain text, like a line that a player types. It can have 1,000 characters.
+- It gives `false` when nothing can show the text any more, or when the text is empty. Volt knows the last 250 lines of the room the player is in. A line of a pet or a bot is not in the chat history, so it ends with its bubble.
+- The text is plain text, like a line that a player types. It can have 1,000 characters. A bubble has a largest height, so it cuts the rest of a very long text. The chat history on a phone shows all of it.
 - Only the text changes. The style, the name, the colour and the face stay.
-- The player can see the original text as a hint when the mouse is over the line. A report to the moderators always sends the original text.
+- The player can still see the original text: on a computer as a hint when the mouse is over the line, and on a phone as a second line in the chat history. A report to the moderators always sends the original text.
 - When two plugins change one line, the last call wins. A changed line stays changed when the plugin stops.
 
 <!-- sample: docs/plugins/samples/tour/src/index.tsx#chat-lines -->
@@ -401,28 +401,42 @@ Since API 1.11. A plugin can show other texts in the place of the texts of the h
 
 Volt finds a replacement by the text itself, not by a key. So one replacement works in every place that shows this text.
 
-- `onMissing` gives the plugin the hotel texts that Volt drew and that have no replacement. They come in batches, at most every 250 ms, with at most 2,000 texts. Each text comes once, until a plugin calls `clear()`. Texts without a letter, such as numbers, never come.
-- `replace` gives Volt the new texts. The key is the text exactly as `onMissing` gave it. Volt then draws its open windows again, within 250 ms.
-- `clear` removes all replacements of the plugin. Call it before you change the language. Volt then reports the texts on the screen again.
-- Keep parameters such as `%name%` and `%amount%` as they are. Volt fills them in after it takes the replacement.
+- `onMissing` gives the plugin the hotel texts that Volt drew and that have no replacement. They come in batches, at most every 250 ms, with at most 2,000 texts. Each handler gets a text once, until its own plugin calls `clear()`. Add the handler in `activate`: it only gets the texts that Volt draws from then on.
+- `replace` gives Volt the new texts. The key is the text exactly as `onMissing` gave it. Volt then draws its open windows again, within 250 ms. New entries come on top of the entries that the plugin gave before. `replace` throws a `TypeError` for a value that is not an object.
+- `clear` removes all replacements of the plugin. Call it before you change the language. Volt then draws the hotel's own texts again and reports them to the handlers of this plugin again. Other plugins notice nothing. When the plugin has no replacements, `clear` draws nothing, and a text comes again when Volt draws it the next time.
 - When two plugins replace the same text, the plugin with the first id in the alphabet wins.
+- A replacement is never replaced again. So `Yes` can become `No` while `No` becomes `Yes`.
 - Texts that players write never come to the plugin: chat, room names, mottos and group names.
-- A few places keep the old text until they open again, such as a dialog that is already open.
+- A part that keeps a text in memory shows a replacement only when it opens again, such as a dialog that is already open.
 
-Volt draws many hotel texts as HTML, with links that run actions in the client. So a replacement can never change the markup:
+Some hotel texts are not words to read, but values that the client uses. Volt never reports or replaces these:
 
-- The HTML tags of the replacement must be exactly the tags of the hotel text: the same tags, each the same number of times. The order can change. A tag is everything from `<` to the next `>`.
-- Outside the tags, the replacement has no `<`, unless the hotel text has one there too. Even then, only a space, a digit, `=` or `-` can follow it.
-- A hotel text with a `>` inside a quoted value of a tag cannot be replaced.
+- a text that starts with `event:`, `http://`, `https://`, `/` or `:`;
+- a text with `${`, `%{` or `<!` in it;
+- a text without white space that has a `/` or a `_` in it, such as a file name;
+- a text without a letter, such as a number;
+- a text with tags that Volt cannot split safely, such as a tag that does not close or a `<` or `>` inside a quoted value.
+
+A replacement must follow these rules:
+
+- It does not start with `event:`, `http://`, `https://`, `/` or `:`, and has no `${`, `%{` or `<!` in it.
+- It has exactly the parameters of the hotel text, such as `%name%`, each the same number of times. Volt fills them in after it takes the replacement.
+- It has the same HTML tags in the same order. Each tag is exactly the same text, from `<` to `>`. Volt draws many hotel texts as HTML, with links that run actions in the client.
+- Outside the tags it has no new `<`.
+- It has no more line breaks than the hotel text.
+
+Volt checks the tags, not the meaning. A wrong translation can still swap the words of two links, so that a link says something else than it does.
 
 Volt drops an entry that breaks a rule, an empty text, a text that does not change, and a text that is too long. See [Limits and failures](limits.md). A dropped entry is not an error of the plugin. `replace` returns how many entries Volt took.
 
 <!-- sample: docs/plugins/samples/tour/src/index.tsx#hotel-texts -->
 ```tsx
-volt.hotelTexts.onMissing((texts) => {
-    const changed = texts.filter((text) => text.includes('Habbo'));
+const ownWords: Record<string, string> = { Friends: 'Buddies', Inventory: 'My things' };
 
-    volt.hotelTexts.replace(Object.fromEntries(changed.map((text) => [text, text.replaceAll('Habbo', 'Plus')])));
+volt.hotelTexts.onMissing((texts) => {
+    const known = texts.filter((text) => Object.hasOwn(ownWords, text));
+
+    volt.hotelTexts.replace(Object.fromEntries(known.map((text) => [text, ownWords[text]])));
 });
 ```
 
