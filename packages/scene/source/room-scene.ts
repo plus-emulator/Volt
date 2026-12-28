@@ -6,7 +6,7 @@ import { FloorCarrier } from './furniture/floor-carrier.ts';
 import { FurnitureDisplay, type FurnitureLookLoader } from './furniture/furniture-display.ts';
 import { hangFurniture } from './furniture/hang-furniture.ts';
 import { WallCarrier } from './furniture/wall-carrier.ts';
-import { findSpriteOwner, type OpacityTest } from './find-sprite-owner.ts';
+import { findSpriteOwner } from './find-sprite-owner.ts';
 import { findTile } from './find-tile.ts';
 import { type Point, projectPosition } from './projection.ts';
 import type { Sprite, SpriteOwner } from './sprite.ts';
@@ -18,7 +18,6 @@ import { placeTileCursor } from './surfaces/tile-cursor.ts';
 import { WindowScenery } from './surfaces/window-scenery.ts';
 
 interface ArtSource {
-  readonly isOpaque: OpacityTest;
   readonly loadFigureArt: (figure: string) => Promise<FigureArt | undefined>;
   readonly loadFurnitureLook: FurnitureLookLoader;
   readonly loadLandscapes: () => Promise<ReadonlyMap<string, Landscape>>;
@@ -92,7 +91,7 @@ export class RoomScene {
   }
 
   findOwnerAt(point: Point): SpriteOwner | undefined {
-    return findSpriteOwner(this.#layers.at(-1)?.sprites ?? [], point, this.#artSource.isOpaque);
+    return findSpriteOwner(this.#layers.at(-1)?.sprites ?? [], point);
   }
 
   findAvatarPoint(roomIndex: number): Point | undefined {

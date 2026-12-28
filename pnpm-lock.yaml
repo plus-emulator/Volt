@@ -278,9 +278,6 @@ importers:
 
   packages/webgl:
     dependencies:
-      '@volt/assets':
-        specifier: workspace:*
-        version: link:../assets
       '@volt/scene':
         specifier: workspace:*
         version: link:../scene

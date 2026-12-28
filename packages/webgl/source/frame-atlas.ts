@@ -1,4 +1,3 @@
-import type { PixelSheet } from '@volt/assets';
 import type { Frame } from '@volt/scene';
 import { type PageArea, ShelfPacker } from './shelf-packer.ts';
 
@@ -6,9 +5,7 @@ const PAGE_SIZE = 1024;
 const MAXIMUM_PAGES = 16;
 const BYTES_PER_PIXEL = 4;
 
-type SheetFinder = (sheetName: string) => PixelSheet | undefined;
-
-const readFramePixels = (sheet: PixelSheet, { height, width, x, y }: Frame): Uint8Array => {
+const readFramePixels = ({ height, sheet, width, x, y }: Frame): Uint8Array => {
   const pixels = new Uint32Array(width * height);
   for (let row = 0; row < height; row += 1) {
     const rowStart = (y + row) * sheet.width + x;
@@ -21,16 +18,14 @@ const readFramePixels = (sheet: PixelSheet, { height, width, x, y }: Frame): Uin
 
 export class FrameAtlas {
   readonly #gl: WebGL2RenderingContext;
-  readonly #findSheet: SheetFinder;
   #pageCount = 1;
   #packer = new ShelfPacker(PAGE_SIZE, this.#pageCount);
   #areas = new Map<Frame, PageArea>();
   #texture: WebGLTexture;
   #isFull = false;
 
-  constructor(gl: WebGL2RenderingContext, findSheet: SheetFinder) {
+  constructor(gl: WebGL2RenderingContext) {
     this.#gl = gl;
-    this.#findSheet = findSheet;
     this.#texture = this.#createTexture();
   }
 
@@ -46,9 +41,13 @@ export class FrameAtlas {
     return this.#isFull;
   }
 
-  restart(growth: number): void {
+  get pageCount(): number {
+    return this.#pageCount;
+  }
+
+  restart(pageCount: number): void {
     this.#isFull = false;
-    this.#pageCount = Math.min(MAXIMUM_PAGES, this.#pageCount * growth);
+    this.#pageCount = Math.min(MAXIMUM_PAGES, pageCount);
     this.#packer = new ShelfPacker(PAGE_SIZE, this.#pageCount);
     this.#areas = new Map();
     this.#gl.deleteTexture(this.#texture);
@@ -56,19 +55,18 @@ export class FrameAtlas {
   }
 
   #add(frame: Frame): PageArea | undefined {
-    const sheet = this.#findSheet(frame.sheetName);
-    if (!sheet || Math.max(frame.width, frame.height) > PAGE_SIZE) return undefined;
+    if (Math.max(frame.width, frame.height) > PAGE_SIZE) return undefined;
     const area = this.#packer.pack(frame.width, frame.height);
     if (!area) {
       this.#isFull = true;
       return undefined;
     }
     this.#areas.set(frame, area);
-    this.#upload(sheet, frame, area);
+    this.#upload(frame, area);
     return area;
   }
 
-  #upload(sheet: PixelSheet, frame: Frame, area: PageArea): void {
+  #upload(frame: Frame, area: PageArea): void {
     const gl = this.#gl;
     gl.texSubImage3D(
       gl.TEXTURE_2D_ARRAY,
@@ -81,7 +79,7 @@ export class FrameAtlas {
       1,
       gl.RGBA,
       gl.UNSIGNED_BYTE,
-      readFramePixels(sheet, frame),
+      readFramePixels(frame),
     );
   }
 

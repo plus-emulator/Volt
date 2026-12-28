@@ -1,7 +1,7 @@
 import { type Animation, readAnimations } from './furniture-animation.ts';
 import { type JsonObject, mapNumberedEntries, readNumber, readObject, readObjects, readText } from '../json-object.ts';
 import type { Blend } from '../sprite.ts';
-import { readSpriteAssets, type SpriteAsset } from '../sprite-asset.ts';
+import { type ArtBundle, readSpriteAssets, type SpriteAsset } from '../sprite-asset.ts';
 
 const ROOM_SPRITE_SIZE = 64;
 const FULL_TURN = 360;
@@ -76,8 +76,8 @@ const readRotations = (logic: unknown): readonly number[] => {
   return Array.isArray(directions) ? directions.map((angle) => readNumber(angle, 0) / ROTATION_ANGLE) : [];
 };
 
-export const readFurnitureArt = (name: string, description: unknown): FurnitureArt | undefined => {
-  const { logic, name: ownName, visualizations } = readObject(description);
+export const readFurnitureArt = (name: string, bundle: ArtBundle): FurnitureArt | undefined => {
+  const { logic, name: ownName, visualizations } = readObject(bundle.description);
   const visualization = readObjects(visualizations).find(({ size }) => size === ROOM_SPRITE_SIZE);
   if (!visualization) return undefined;
   const { angle, animations, colors, directions, layerCount, layers } = visualization;
@@ -92,7 +92,7 @@ export const readFurnitureArt = (name: string, description: unknown): FurnitureA
     directions: mapNumberedEntries(directions, (direction) => readLayers(direction['layers'], commonLayers)),
     colors: mapNumberedEntries(colors, readLayerColors),
     animations: readAnimations(animations),
-    assets: readSpriteAssets(name, description),
+    assets: readSpriteAssets(name, bundle),
   };
 };
 

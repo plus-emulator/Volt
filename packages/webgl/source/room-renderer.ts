@@ -1,4 +1,3 @@
-import type { PixelSheet } from '@volt/assets';
 import type { SceneLayer } from '@volt/scene';
 import { FrameAtlas } from './frame-atlas.ts';
 import { type BlendGroup, InstanceBuffer } from './instance-buffer.ts';
@@ -15,17 +14,15 @@ interface GraphicsState {
 
 export class RoomRenderer {
   readonly #gl: WebGL2RenderingContext;
-  readonly #findSheet: (sheetName: string) => PixelSheet | undefined;
   readonly #instances = new InstanceBuffer();
   #graphics: GraphicsState;
   #uploadedLayers: readonly SceneLayer[] | undefined;
   #drawnCamera: Camera | undefined;
 
-  constructor(canvas: HTMLCanvasElement, findSheet: (sheetName: string) => PixelSheet | undefined) {
+  constructor(canvas: HTMLCanvasElement) {
     const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: true });
     if (!gl) throw new Error('This browser has no WebGL2');
     this.#gl = gl;
-    this.#findSheet = findSheet;
     this.#graphics = this.#createGraphics();
   }
 
@@ -35,6 +32,11 @@ export class RoomRenderer {
 
   restoreGraphics(): void {
     this.#graphics = this.#createGraphics();
+    this.#uploadedLayers = undefined;
+  }
+
+  forgetFrames(): void {
+    this.#graphics.atlas.restart(1);
     this.#uploadedLayers = undefined;
   }
 
@@ -67,7 +69,7 @@ export class RoomRenderer {
     this.#instances.fill(layers, atlas);
     for (const growth of ATLAS_GROWTHS) {
       if (!atlas.isFull) break;
-      atlas.restart(growth);
+      atlas.restart(atlas.pageCount * growth);
       this.#instances.fill(layers, atlas);
     }
     this.#gl.bufferData(this.#gl.ARRAY_BUFFER, this.#instances.bytes, this.#gl.DYNAMIC_DRAW);
@@ -92,7 +94,7 @@ export class RoomRenderer {
 
   #createGraphics(): GraphicsState {
     const gl = this.#gl;
-    const graphics = { program: new SpriteProgram(gl), atlas: new FrameAtlas(gl, this.#findSheet) };
+    const graphics = { program: new SpriteProgram(gl), atlas: new FrameAtlas(gl) };
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     for (let attribute = 0; attribute < ATTRIBUTE_COUNT; attribute += 1) {
       gl.enableVertexAttribArray(attribute);

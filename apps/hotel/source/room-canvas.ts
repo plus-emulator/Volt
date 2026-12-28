@@ -16,7 +16,10 @@ export class RoomCanvas {
   constructor(room: Room, art: RoomArt) {
     this.#room = room;
     this.scene = new RoomScene(room, art, this.#schedule.request);
-    this.#renderer = new RoomRenderer(this.element, art.findSheet);
+    this.#renderer = new RoomRenderer(this.element);
+    room.subscribe(({ kind }) => {
+      if (kind === 'cleared') this.#leaveRoom(art);
+    });
     this.element.addEventListener('webglcontextlost', (event) => event.preventDefault());
     this.element.addEventListener('webglcontextrestored', () => {
       this.#renderer.restoreGraphics();
@@ -49,6 +52,12 @@ export class RoomCanvas {
   findSpeakerPosition(roomIndex: number): number {
     const point = this.scene.findAvatarPoint(roomIndex);
     return point ? (point.x + this.#placeCamera().x) * this.#cssPixelsPerPixel : this.element.clientWidth / 2;
+  }
+
+  #leaveRoom(art: RoomArt): void {
+    this.#pan = { x: 0, y: 0 };
+    this.#renderer.forgetFrames();
+    art.leaveRoom();
   }
 
   #fit({ clientHeight, clientWidth }: Element): void {

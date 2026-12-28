@@ -1,7 +1,13 @@
 import type { FurnitureReference } from '@volt/world';
 
+export interface PixelSheet {
+  readonly width: number;
+  readonly colorIndexes: ArrayLike<number>;
+  readonly palette: ArrayLike<number>;
+}
+
 export interface Frame {
-  readonly sheetName: string;
+  readonly sheet: PixelSheet;
   readonly x: number;
   readonly y: number;
   readonly width: number;

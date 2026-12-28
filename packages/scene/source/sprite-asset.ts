@@ -1,5 +1,10 @@
 import { readNumber, readObject, readText } from './json-object.ts';
-import type { Frame } from './sprite.ts';
+import type { Frame, PixelSheet } from './sprite.ts';
+
+export interface ArtBundle {
+  readonly description: unknown;
+  readonly sheet: PixelSheet | undefined;
+}
 
 export interface SpriteAsset {
   readonly frame: Frame;
@@ -14,17 +19,17 @@ interface TrimmedFrame {
   readonly trimmedTop: number;
 }
 
-const readFrames = (sheetName: string, spritesheet: unknown): ReadonlyMap<string, TrimmedFrame> =>
+const readFrames = (bundleName: string, sheet: PixelSheet, spritesheet: unknown): ReadonlyMap<string, TrimmedFrame> =>
   new Map(
     Object.entries(readObject(readObject(spritesheet)['frames'])).map(([name, entry]) => {
       const { frame, spriteSourceSize } = readObject(entry);
       const { h, w, x, y } = readObject(frame);
       const { x: trimmedLeft, y: trimmedTop } = readObject(spriteSourceSize);
       return [
-        name.replace(`${sheetName}_`, ''),
+        name.replace(`${bundleName}_`, ''),
         {
           frame: {
-            sheetName,
+            sheet,
             x: readNumber(x, 0),
             y: readNumber(y, 0),
             width: readNumber(w, 0),
@@ -37,10 +42,14 @@ const readFrames = (sheetName: string, spritesheet: unknown): ReadonlyMap<string
     }),
   );
 
-export const readSpriteAssets = (sheetName: string, description: unknown): ReadonlyMap<string, SpriteAsset> => {
-  const { assets, spritesheet } = readObject(description);
-  const frames = readFrames(sheetName, spritesheet);
+export const readSpriteAssets = (
+  bundleName: string,
+  { description, sheet }: ArtBundle,
+): ReadonlyMap<string, SpriteAsset> => {
   const spriteAssets = new Map<string, SpriteAsset>();
+  if (!sheet) return spriteAssets;
+  const { assets, spritesheet } = readObject(description);
+  const frames = readFrames(bundleName, sheet, spritesheet);
   for (const [name, entry] of Object.entries(readObject(assets))) {
     const { flipH, source, x, y } = readObject(entry);
     const trimmedFrame = frames.get(readText(source, name));

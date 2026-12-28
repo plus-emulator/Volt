@@ -8,7 +8,6 @@
     ".": "./source/index.ts"
   },
   "dependencies": {
-    "@volt/assets": "workspace:*",
     "@volt/scene": "workspace:*"
   },
   "devDependencies": {

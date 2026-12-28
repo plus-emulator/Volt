@@ -1,6 +1,6 @@
 import { readNumber, readObject, readObjects, readText } from '../json-object.ts';
 import type { Frame } from '../sprite.ts';
-import { readSpriteAssets, type SpriteAsset } from '../sprite-asset.ts';
+import { type ArtBundle, readSpriteAssets, type SpriteAsset } from '../sprite-asset.ts';
 import type { SidedAsset } from './landscape.ts';
 import { findTextureNames, nameSides, readFirst } from './material-textures.ts';
 
@@ -21,8 +21,8 @@ export interface SurfacePatterns {
 
 export const PLAIN_PATTERN: Pattern = { frame: undefined, tint: WHITE };
 
-export const readSurfacePatterns = (sheetName: string, description: unknown): SurfacePatterns => {
-  const assets = readSpriteAssets(sheetName, description);
+export const readSurfacePatterns = (bundleName: string, bundle: ArtBundle): SurfacePatterns => {
+  const assets = readSpriteAssets(bundleName, bundle);
   const readPatterns = (section: unknown): ReadonlyMap<string, Pattern> => {
     const surfaces = readObject(section);
     return new Map(
@@ -38,7 +38,7 @@ export const readSurfacePatterns = (sheetName: string, description: unknown): Su
     floorData: floorSection,
     maskData: maskSection,
     wallData: wallSection,
-  } = readObject(readObject(description)['roomVisualization']);
+  } = readObject(readObject(bundle.description)['roomVisualization']);
   const masks = readObjects(readObject(maskSection)['masks']).map(({ id, visualizations }) => {
     const { north, west } = nameSides(readFirst(visualizations)['bitmaps']);
     return [readText(id, ''), { west: assets.get(west), north: assets.get(north) }] as const;

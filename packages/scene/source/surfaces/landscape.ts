@@ -1,5 +1,5 @@
 import { type JsonObject, readNumber, readObject, readObjects, readText } from '../json-object.ts';
-import { readSpriteAssets, type SpriteAsset } from '../sprite-asset.ts';
+import { type ArtBundle, readSpriteAssets, type SpriteAsset } from '../sprite-asset.ts';
 import { findTextureNames, readFirst } from './material-textures.ts';
 import type { WallSide } from './wall-runs.ts';
 
@@ -44,9 +44,9 @@ const readClouds = (items: unknown, assets: ReadonlyMap<string, SpriteAsset>): r
   });
 };
 
-export const readLandscapes = (sheetName: string, description: unknown): ReadonlyMap<string, Landscape> => {
-  const assets = readSpriteAssets(sheetName, description);
-  const section = readObject(readObject(description)['landscapeData']);
+export const readLandscapes = (bundleName: string, bundle: ArtBundle): ReadonlyMap<string, Landscape> => {
+  const assets = readSpriteAssets(bundleName, bundle);
+  const section = readObject(readObject(bundle.description)['landscapeData']);
   const readMaterial = (layer: JsonObject | undefined): SidedAsset | undefined => {
     if (!layer) return undefined;
     const { north, west } = findTextureNames(section, layer['materialId']);
