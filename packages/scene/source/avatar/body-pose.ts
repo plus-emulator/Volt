@@ -8,6 +8,8 @@ export interface RegionPose {
   readonly shiftX: number;
   readonly shiftY: number;
   readonly turn: number;
+  readonly partId: string;
+  readonly replacedParts: ReadonlyMap<string, string>;
 }
 
 export type BodyPose = Readonly<Record<BodyRegion, RegionPose>>;
@@ -49,7 +51,28 @@ export type ActionName = keyof typeof ACTIONS_BY_STRENGTH;
 
 const ACTIONS: readonly (readonly [string, BodyAction])[] = Object.entries(ACTIONS_BY_STRENGTH);
 
-const STANDING: RegionPose = { artCode: 'std', frameNumber: 0, shiftX: 0, shiftY: 0, turn: 0 };
+const YIELDING_TO_EFFECTS = new Set<string>([
+  'kiss',
+  'laugh',
+  'speak',
+  'smile',
+  'rage',
+  'gasp',
+  'sulk',
+  'closeEyes',
+  'walk',
+  'stand',
+] satisfies ActionName[]);
+
+export const STANDING: RegionPose = {
+  artCode: 'std',
+  frameNumber: 0,
+  shiftX: 0,
+  shiftY: 0,
+  turn: 0,
+  partId: '',
+  replacedParts: new Map(),
+};
 
 const LYING_HEAD_ART: Readonly<Record<string, string>> = {
   spk: 'lsp',
@@ -66,13 +89,28 @@ const layHead = (pose: RegionPose): RegionPose => ({
   shiftY: 0,
 });
 
-const poseRegion = (region: BodyRegion, activeActions: ReadonlySet<string>, frameNumber: number): RegionPose => {
-  const action = ACTIONS.find(([name, { regions }]) => activeActions.has(name) && regions.includes(region))?.[1];
-  if (!action) return STANDING;
-  const { artCode, framesPerStep = 1 } = action;
+export interface ActivePose {
+  readonly actions: ReadonlySet<string>;
+  readonly frameNumber: number;
+  readonly effectRegions: ReadonlyMap<string, RegionPose>;
+}
+
+const poseAction = (
+  { artCode, framesPerStep = 1 }: BodyAction,
+  region: BodyRegion,
+  frameNumber: number,
+): RegionPose => {
   const step = Math.floor(frameNumber / framesPerStep) % LONGEST_LOOP;
   const hasLaughingHead = region === 'head' && artCode === ACTIONS_BY_STRENGTH.laugh.artCode;
   return { ...STANDING, artCode, frameNumber: step, shiftY: hasLaughingHead ? 1 - (step % 2) : 0 };
+};
+
+const poseRegion = (region: BodyRegion, { actions, effectRegions, frameNumber }: ActivePose): RegionPose => {
+  const effectPose = effectRegions.get(region.toLowerCase());
+  const strongest = ACTIONS.find(([name, { regions }]) => actions.has(name) && regions.includes(region));
+  if (!strongest) return effectPose ?? STANDING;
+  const [name, action] = strongest;
+  return effectPose && YIELDING_TO_EFFECTS.has(name) ? effectPose : poseAction(action, region, frameNumber);
 };
 
 const mapRegions = (poseOf: (region: BodyRegion) => RegionPose): BodyPose => ({
@@ -82,12 +120,15 @@ const mapRegions = (poseOf: (region: BodyRegion) => RegionPose): BodyPose => ({
   rightArm: poseOf('rightArm'),
   leftItem: poseOf('leftItem'),
   rightItem: poseOf('rightItem'),
+  top: poseOf('top'),
+  bottom: poseOf('bottom'),
+  behind: poseOf('behind'),
 });
 
-export const poseActions = (activeActions: ReadonlySet<ActionName>, frameNumber: number): BodyPose =>
+export const poseActions = (active: ActivePose): BodyPose =>
   mapRegions((region) => {
-    const pose = poseRegion(region, activeActions, frameNumber);
-    return region === 'head' && activeActions.has('lay') ? layHead(pose) : pose;
+    const pose = poseRegion(region, active);
+    return region === 'head' && active.actions.has('lay') ? layHead(pose) : pose;
   });
 
 export const poseFrame = (regions: ReadonlyMap<string, RegionPose>): BodyPose =>

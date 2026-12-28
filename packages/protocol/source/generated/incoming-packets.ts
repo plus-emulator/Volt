@@ -377,6 +377,13 @@ export interface AvatarDancedPacket {
   readonly dance: number;
 }
 
+export interface AvatarGotEffectPacket {
+  readonly kind: 'avatarGotEffect';
+  readonly roomIndex: number;
+  readonly effect: number;
+  readonly delay: number;
+}
+
 export interface AvatarFellAsleepPacket {
   readonly kind: 'avatarFellAsleep';
   readonly roomIndex: number;
@@ -452,6 +459,7 @@ export type IncomingPacket =
   | AvatarWhisperedPacket
   | AvatarExpressedPacket
   | AvatarDancedPacket
+  | AvatarGotEffectPacket
   | AvatarFellAsleepPacket
   | AvatarCarriedItemPacket
   | AvatarTypedPacket

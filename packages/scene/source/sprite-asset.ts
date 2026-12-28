@@ -1,4 +1,4 @@
-import { readNumber, readObject, readText } from './json-object.ts';
+import { type JsonObject, readNumber, readObject, readText } from './json-object.ts';
 import type { Frame, PixelSheet } from './sprite.ts';
 
 export interface ArtBundle {
@@ -43,28 +43,44 @@ const readFrames = (bundleName: string, sheet: PixelSheet, spritesheet: unknown)
     }),
   );
 
+const readSpriteAsset = (
+  { flipH, usesPalette, x, y }: JsonObject,
+  { frame, trimmedLeft, trimmedTop }: TrimmedFrame,
+): SpriteAsset => {
+  const isFlipped = flipH === true;
+  const left = readNumber(x, 0);
+  return {
+    frame,
+    offsetX: isFlipped ? left - trimmedLeft - frame.width : trimmedLeft - left,
+    offsetY: trimmedTop - readNumber(y, 0),
+    isFlipped,
+    hasPalette: usesPalette === true,
+  };
+};
+
+const addAliases = (spriteAssets: Map<string, SpriteAsset>, aliases: unknown): void => {
+  for (const [name, entry] of Object.entries(readObject(aliases))) {
+    const { flipH, link } = readObject(entry);
+    const asset = spriteAssets.get(readText(link, ''));
+    if (asset && !spriteAssets.has(name)) {
+      spriteAssets.set(name, { ...asset, isFlipped: asset.isFlipped !== (flipH === true) });
+    }
+  }
+};
+
 export const readSpriteAssets = (
   bundleName: string,
   { description, sheet }: ArtBundle,
 ): ReadonlyMap<string, SpriteAsset> => {
   const spriteAssets = new Map<string, SpriteAsset>();
   if (!sheet) return spriteAssets;
-  const { assets, spritesheet } = readObject(description);
+  const { aliases, assets, spritesheet } = readObject(description);
   const frames = readFrames(bundleName, sheet, spritesheet);
-  for (const [name, entry] of Object.entries(readObject(assets))) {
-    const { flipH, source, usesPalette, x, y } = readObject(entry);
-    const trimmedFrame = frames.get(readText(source, name));
-    if (!trimmedFrame) continue;
-    const { frame, trimmedLeft, trimmedTop } = trimmedFrame;
-    const isFlipped = flipH === true;
-    const left = readNumber(x, 0);
-    spriteAssets.set(name, {
-      frame,
-      offsetX: isFlipped ? left - trimmedLeft - frame.width : trimmedLeft - left,
-      offsetY: trimmedTop - readNumber(y, 0),
-      isFlipped,
-      hasPalette: usesPalette === true,
-    });
+  for (const [name, value] of Object.entries(readObject(assets))) {
+    const entry = readObject(value);
+    const trimmedFrame = frames.get(readText(entry['source'], name));
+    if (trimmedFrame) spriteAssets.set(name, readSpriteAsset(entry, trimmedFrame));
   }
+  addAliases(spriteAssets, aliases);
   return spriteAssets;
 };

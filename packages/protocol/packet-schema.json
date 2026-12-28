@@ -408,6 +408,14 @@
         "dance": "integer"
       }
     },
+    "avatarGotEffect": {
+      "header": 2113,
+      "fields": {
+        "roomIndex": "integer",
+        "effect": "integer",
+        "delay": "integer"
+      }
+    },
     "avatarFellAsleep": {
       "header": 3060,
       "fields": {

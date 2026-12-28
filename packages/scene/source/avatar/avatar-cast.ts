@@ -1,5 +1,6 @@
 import type { Avatar, Expression, Position, Room, RoomChange, Speech } from '@volt/world';
 import { AvatarActor } from './avatar-actor.ts';
+import type { AvatarEffect } from './avatar-effect.ts';
 import type { AvatarMarks } from './avatar-marks.ts';
 import type { Dance } from './dance.ts';
 import type { FigureArt } from './figure-art.ts';
@@ -10,6 +11,7 @@ import type { EquippedFigure } from './wardrobe.ts';
 
 export interface AvatarArtSource {
   readonly loadAvatarMarks: () => Promise<AvatarMarks>;
+  readonly loadEffect: (effectNumber: number) => Promise<AvatarEffect | undefined>;
   readonly loadDance: (danceNumber: number) => Promise<Dance>;
   readonly loadPetArt: (typeId: number) => Promise<PetArt | undefined>;
   readonly loadFigureArt: (equippedFigure: EquippedFigure) => Promise<FigureArt | undefined>;
@@ -87,13 +89,14 @@ export class AvatarCast {
   #followFigure(avatar: Avatar): void {
     const knownActor = this.#actors.get(avatar.roomIndex);
     const actor = knownActor instanceof AvatarActor ? knownActor : new AvatarActor(avatar);
-    const { danceNumber } = actor.avatar;
+    const { danceNumber, effectNumber } = actor.avatar;
     const { equippedFigure } = actor;
     const isNew = actor !== knownActor;
     this.#actors.set(avatar.roomIndex, actor);
     actor.follow(avatar);
     if (isNew || !isSameFigure(actor.equippedFigure, equippedFigure)) void this.#dress(actor);
     if (isNew || avatar.danceNumber !== danceNumber) void this.#teachDance(actor);
+    if (isNew || avatar.effectNumber !== effectNumber) void this.#applyEffect(actor);
   }
 
   #express(roomIndex: number, expression: Expression): void {
@@ -131,6 +134,14 @@ export class AvatarCast {
     const dance = danceNumber > 0 ? await this.#artSource.loadDance(danceNumber) : [];
     if (actor.avatar.danceNumber !== danceNumber) return;
     actor.dance(dance);
+    this.#onChange();
+  }
+
+  async #applyEffect(actor: AvatarActor): Promise<void> {
+    const { effectNumber } = actor.avatar;
+    const effect = effectNumber > 0 ? await this.#artSource.loadEffect(effectNumber) : undefined;
+    if (actor.avatar.effectNumber !== effectNumber) return;
+    actor.applyEffect(effect);
     this.#onChange();
   }
 

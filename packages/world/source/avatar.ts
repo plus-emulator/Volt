@@ -18,6 +18,7 @@ export interface Avatar extends AvatarPlacement {
   readonly figure: string;
   readonly gender: string;
   readonly danceNumber: number;
+  readonly effectNumber: number;
   readonly carriedItemId: number;
   readonly isAsleep: boolean;
   readonly isTyping: boolean;

@@ -1,6 +1,7 @@
 import type { Posture } from '@volt/world';
 
-export type BodyRegion = 'torso' | 'head' | 'leftArm' | 'rightArm' | 'leftItem' | 'rightItem';
+type FigureRegion = 'torso' | 'head' | 'leftArm' | 'rightArm' | 'leftItem' | 'rightItem';
+export type BodyRegion = FigureRegion | 'top' | 'bottom' | 'behind';
 
 const UPPER_LAYERS = ['wa', 'cc', 'ca', 'pt', 'mc'];
 const STANDING_TORSO = ['bds', 'bd', 'sh', 'lg', 'ss', 'ch', 'cp', ...UPPER_LAYERS];
@@ -18,6 +19,9 @@ const LIMB_LAYERS: Readonly<Record<Exclude<BodyRegion, 'torso'>, readonly string
   rightArm: ['rhs', 'rh', 'rs', 'rc', 'ptr', 'mcr'],
   leftItem: ['li'],
   rightItem: ['ri'],
+  top: [],
+  bottom: [],
+  behind: [],
 };
 
 const RIGHT_ARM_NEAREST: readonly BodyRegion[] = ['leftArm', 'rightItem', 'leftItem', 'torso', 'head', 'rightArm'];
@@ -34,7 +38,12 @@ const REGIONS_BY_DIRECTION: readonly (readonly BodyRegion[])[] = [
   ['rightArm', 'leftArm', 'rightItem', 'leftItem', 'torso', 'head'],
 ];
 
-export const stackRegions = (bodyDirection: number): readonly BodyRegion[] => REGIONS_BY_DIRECTION[bodyDirection] ?? [];
+export const stackRegions = (bodyDirection: number): readonly BodyRegion[] => [
+  'behind',
+  'bottom',
+  ...(REGIONS_BY_DIRECTION[bodyDirection] ?? []),
+  'top',
+];
 
 export const stackPartTypes = (region: BodyRegion, posture: Posture): readonly string[] =>
   region === 'torso' ? TORSO_LAYERS[posture] : LIMB_LAYERS[region];

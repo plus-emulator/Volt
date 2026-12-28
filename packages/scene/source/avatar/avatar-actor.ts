@@ -1,21 +1,26 @@
 import { type Avatar, type Expression, isMoving, locate, type Position, type Speech } from '@volt/world';
 import { findFrameStart, readClockFrame } from '../animation-clock.ts';
 import type { Sprite, SpriteImage } from '../sprite.ts';
+import { type AvatarEffect, listEffectFrames } from './avatar-effect.ts';
 import { type AvatarMarks, findNapChange, placeHeart, placeNapMark, placeTypingMark } from './avatar-marks.ts';
 import { AvatarMood } from './avatar-mood.ts';
 import { type BodyPose, poseActions } from './body-pose.ts';
 import type { Dance } from './dance.ts';
 import type { FigureArt } from './figure-art.ts';
-import { placeAvatar, placeShadow } from './place-avatar.ts';
+import { findGroundShift, placeAvatar, placeShadow } from './place-avatar.ts';
+import { placeEffect } from './place-effect.ts';
+import { type PosedFrame, STILL_FRAME } from './posed-frame.ts';
 import type { EquippedFigure } from './wardrobe.ts';
 
 const CLOCK_FRAMES_PER_FRAME = 2;
+const DIRECTION_COUNT = 8;
 
 export class AvatarActor {
   readonly #mood = new AvatarMood();
   #avatar: Avatar;
   #art: FigureArt | undefined;
   #dance: Dance = [];
+  #effect: AvatarEffect | undefined;
   #newSpeech: Speech | undefined;
   #newExpression: Expression | undefined;
   #signNumber: number | undefined;
@@ -64,6 +69,11 @@ export class AvatarActor {
     this.#nextChangeAt = 0;
   }
 
+  applyEffect(effect: AvatarEffect | undefined): void {
+    this.#effect = effect;
+    this.#nextChangeAt = 0;
+  }
+
   speak(speech: Speech): void {
     this.#newSpeech = speech;
     this.#nextChangeAt = 0;
@@ -84,20 +94,19 @@ export class AvatarActor {
     }
     const frameNumber = Math.floor(readClockFrame(now) / CLOCK_FRAMES_PER_FRAME);
     const danceFrame = this.#findDanceFrame(frameNumber);
+    const effectFrames = this.#listEffectFrames();
+    const effectFrame = effectFrames[frameNumber % effectFrames.length] ?? STILL_FRAME;
     const { images, isAnimated } = this.#art.pose({
       posture: this.#avatar.posture,
-      bodyDirection: this.#avatar.bodyRotation,
-      headDirection: this.#headDirection,
-      body: danceFrame ?? this.#pose(frameNumber, now),
+      bodyDirection: this.#turn(this.#avatar.bodyRotation),
+      headDirection: this.#turn(this.#headDirection),
+      body: danceFrame ?? this.#pose(frameNumber, now, effectFrame),
+      effect: this.#effect,
     });
-    this.#sprites = this.#place([...images, ...this.#placeMarks(marks, now)], this.#art.shadow);
-    const isPlaying = isAnimated || danceFrame !== undefined || this.#mood.isPlaying(now);
-    this.#nextChangeAt = Math.min(
-      this.#findMovementChange(now),
-      this.#mood.findNextChange(this.#avatar, now),
-      isPlaying ? findFrameStart((frameNumber + 1) * CLOCK_FRAMES_PER_FRAME) : Number.POSITIVE_INFINITY,
-      this.#avatar.isAsleep ? findNapChange(now) : Number.POSITIVE_INFINITY,
-    );
+    this.#sprites = this.#place([...images, ...this.#placeMarks(marks, now)], effectFrame);
+    const isPlaying = isAnimated || danceFrame !== undefined || effectFrames.length > 1 || this.#mood.isPlaying(now);
+    const nextFrameAt = findFrameStart((frameNumber + 1) * CLOCK_FRAMES_PER_FRAME);
+    this.#nextChangeAt = isPlaying ? Math.min(nextFrameAt, this.#findQuietChange(now)) : this.#findQuietChange(now);
   }
 
   get #headDirection(): number {
@@ -109,13 +118,27 @@ export class AvatarActor {
 
   #findDanceFrame(frameNumber: number): BodyPose | undefined {
     const isUpright = this.#avatar.posture === 'stand' || this.#avatar.posture === 'walk';
-    return isUpright && !this.#mood.expression ? this.#dance[frameNumber % this.#dance.length] : undefined;
+    return isUpright && !this.#effect && !this.#mood.expression
+      ? this.#dance[frameNumber % this.#dance.length]
+      : undefined;
   }
 
-  #pose(frameNumber: number, now: number): BodyPose {
+  #listEffectFrames(): readonly PosedFrame[] {
+    return this.#effect ? listEffectFrames(this.#effect, this.#avatar.posture) : [];
+  }
+
+  #turn(rotation: number): number {
+    return (rotation + (this.#effect?.turn ?? 0)) % DIRECTION_COUNT;
+  }
+
+  #pose(frameNumber: number, now: number, effectFrame: PosedFrame): BodyPose {
     const { startedAt } = this.#mood.expression ?? {};
     const startFrame = startedAt === undefined ? 0 : Math.floor(readClockFrame(startedAt) / CLOCK_FRAMES_PER_FRAME);
-    return poseActions(this.#mood.listActions(this.#avatar, now, frameNumber), frameNumber - startFrame);
+    return poseActions({
+      actions: this.#mood.listActions(this.#avatar, now, frameNumber),
+      frameNumber: frameNumber - startFrame,
+      effectRegions: effectFrame.regions,
+    });
   }
 
   #updateMood(now: number): void {
@@ -136,13 +159,24 @@ export class AvatarActor {
     ];
   }
 
-  #place(images: readonly SpriteImage[], shadow: SpriteImage | undefined): readonly Sprite[] {
+  #place(images: readonly SpriteImage[], effectFrame: PosedFrame): readonly Sprite[] {
+    const shadow = this.#art?.shadow;
     const body = placeAvatar(this.#avatar, this.#position, images);
     const hasShadow = this.#avatar.posture === 'stand' || this.#avatar.posture === 'walk';
-    return shadow && hasShadow ? [placeShadow(this.#position, shadow), body] : [body];
+    const sprites = this.#effect
+      ? placeEffect(this.#effect, {
+          body,
+          frame: effectFrame,
+          direction: this.#turn(this.#avatar.bodyRotation),
+          groundShift: findGroundShift(this.#avatar),
+        })
+      : [body];
+    return shadow && hasShadow ? [placeShadow(this.#position, shadow), ...sprites] : sprites;
   }
 
-  #findMovementChange(now: number): number {
-    return isMoving(this.#avatar, now) ? now : Number.POSITIVE_INFINITY;
+  #findQuietChange(now: number): number {
+    if (isMoving(this.#avatar, now)) return now;
+    const moodChange = this.#mood.findNextChange(this.#avatar, now);
+    return this.#avatar.isAsleep ? Math.min(moodChange, findNapChange(now)) : moodChange;
   }
 }

@@ -1,5 +1,5 @@
 import type { Avatar, Position } from '@volt/world';
-import { DEPTH_PER_TILE, measureDepth, projectPosition } from '../projection.ts';
+import { DEPTH_PER_TILE, HEIGHT_UNIT, measureDepth, projectPosition } from '../projection.ts';
 import type { Sprite, SpriteImage } from '../sprite.ts';
 
 export const AVATAR_DEPTH = -0.01 * DEPTH_PER_TILE;
@@ -11,14 +11,18 @@ const LAYING_SHIFTS: Readonly<Record<number, { readonly x: number; readonly y: n
   4: { x: -17, y: 17 },
 };
 
+const isLow = ({ posture }: Avatar): boolean => posture === 'sit' || posture === 'lay';
+
+export const findGroundShift = (avatar: Avatar): number =>
+  avatar.postureHeight * HEIGHT_UNIT - (isLow(avatar) ? SEAT_DROP : 0);
+
 export const placeAvatar = (avatar: Avatar, position: Position, images: readonly SpriteImage[]): Sprite => {
   const { bodyRotation, posture, postureHeight, roomIndex } = avatar;
   const point = projectPosition({ ...position, z: position.z + postureHeight });
   const shift = (posture === 'lay' && LAYING_SHIFTS[bodyRotation]) || NO_SHIFT;
-  const isLow = posture === 'sit' || posture === 'lay';
   return {
     x: Math.round(point.x) + shift.x,
-    y: Math.round(point.y) + shift.y + (isLow ? SEAT_DROP : 0),
+    y: Math.round(point.y) + shift.y + (isLow(avatar) ? SEAT_DROP : 0),
     depth: measureDepth(position) + (posture === 'lay' ? LAYING_DEPTH : AVATAR_DEPTH),
     images,
     owner: { kind: 'avatar', roomIndex },

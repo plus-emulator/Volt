@@ -1,7 +1,9 @@
 import type { Posture } from '@volt/world';
 import type { SpriteImage } from '../sprite.ts';
 import type { SpriteAsset } from '../sprite-asset.ts';
+import type { AvatarEffect } from './avatar-effect.ts';
 import type { BodyPose, RegionPose } from './body-pose.ts';
+import { dressForEffect, EFFECT_BUNDLE } from './dress-for-effect.ts';
 import { findArtFrame } from './figure-frames.ts';
 import { stackPartTypes, stackRegions } from './figure-stacking.ts';
 import { BODY_BUNDLE, type FigurePart } from './wardrobe.ts';
@@ -13,6 +15,7 @@ const MIRROR_LINE = 35;
 const LAYING_OFFSET = 2;
 const UNMIRRORED_SHIFT = 2;
 const FACELESS_DIRECTION = 7;
+const FACE_TYPES = new Set(['fc', 'ey']);
 
 const SHADOW_PLACEMENT = { offsetX: -17, offsetY: -7, alpha: 50 / 255 };
 
@@ -21,6 +24,7 @@ export interface FigurePose {
   readonly headDirection: number;
   readonly bodyDirection: number;
   readonly body: BodyPose;
+  readonly effect: AvatarEffect | undefined;
 }
 
 export interface PosedFigure {
@@ -32,6 +36,7 @@ interface PosedPart extends RegionPose {
   readonly part: FigurePart;
   readonly direction: number;
   readonly posture: Posture;
+  readonly effect: AvatarEffect | undefined;
 }
 
 const MIRRORED_DIRECTIONS: Readonly<Record<number, number>> = { 4: 2, 5: 1, 6: 0 };
@@ -76,17 +81,20 @@ const nameAsset = (posedPart: PosedPart, artCode: string): string => {
     : `h_${artCode}_${part.type}_${part.id}_${direction}`;
 };
 
-const describePose = ({ body, bodyDirection, headDirection, posture }: FigurePose): string =>
+const describePose = ({ body, bodyDirection, effect, headDirection, posture }: FigurePose): string =>
   [
     posture,
     bodyDirection,
     headDirection,
-    ...Object.values(body).flatMap(({ artCode, frameNumber, shiftX, shiftY, turn }) => [
+    effect?.name,
+    ...Object.values(body).flatMap(({ artCode, frameNumber, partId, replacedParts, shiftX, shiftY, turn }) => [
       artCode,
       frameNumber,
       shiftX,
       shiftY,
       turn,
+      partId,
+      ...replacedParts.values(),
     ]),
   ].join();
 
@@ -116,17 +124,18 @@ export class FigureArt {
     return figure;
   }
 
-  #compose({ body, bodyDirection, headDirection, posture }: FigurePose): PosedFigure {
+  #compose({ body, bodyDirection, effect, headDirection, posture }: FigurePose): PosedFigure {
     const posedParts = stackRegions(bodyDirection).flatMap((region) => {
       const regionPose = body[region];
       const facing = region === 'head' ? headDirection : bodyDirection;
       const direction = (facing + regionPose.turn + DIRECTION_COUNT) % DIRECTION_COUNT;
-      return stackPartTypes(region, posture)
-        .flatMap((type) => this.#parts.filter((part) => part.type === type))
-        .map((part) => {
-          const artFrame = findArtFrame(regionPose.artCode, part.type, regionPose.frameNumber);
-          return { ...regionPose, ...artFrame, part, posture, direction };
-        });
+      const figureParts = stackPartTypes(region, posture).flatMap((type) =>
+        this.#parts.filter((part) => part.type === type),
+      );
+      return dressForEffect(figureParts, region, { pose: regionPose, effect }).map((part) => {
+        const artFrame = findArtFrame(regionPose.artCode, part.type, regionPose.frameNumber);
+        return { ...regionPose, ...artFrame, part, posture, direction, effect };
+      });
     });
     return {
       images: posedParts.flatMap((posedPart) => this.#findImage(posedPart)),
@@ -135,32 +144,39 @@ export class FigureArt {
   }
 
   #findImage(posedPart: PosedPart): readonly SpriteImage[] {
-    const { artCode, direction, part, posture, shiftX, shiftY } = posedPart;
-    if (direction === FACELESS_DIRECTION && (part.type === 'fc' || part.type === 'ey')) return [];
+    const { artCode, direction, effect, part, posture, shiftX, shiftY } = posedPart;
+    if (direction === FACELESS_DIRECTION && FACE_TYPES.has(part.type)) return [];
     const fallbackCode = posture === 'lay' ? 'lay' : 'std';
     const asset = this.#findAsset(posedPart, artCode) ?? this.#findAsset(posedPart, fallbackCode);
     if (!asset) return [];
-    return [
-      {
-        frame: asset.frame,
-        offsetX: placeAsset(posedPart, asset) + shiftX,
-        offsetY: asset.offsetY + shiftY,
-        isFlipped: isMirrored(posedPart) !== asset.isFlipped,
-        tint: part.tint,
-        alpha: 1,
-        blend: 'normal',
-      },
-    ];
+    const image: SpriteImage = {
+      frame: asset.frame,
+      offsetX: placeAsset(posedPart, asset) + shiftX,
+      offsetY: asset.offsetY + shiftY,
+      isFlipped: isMirrored(posedPart) !== asset.isFlipped,
+      tint: part.tint,
+      alpha: part.alpha,
+      blend: 'normal',
+    };
+    return [effect ? effect.recolor(image) : image];
   }
 
   #findAsset(posedPart: PosedPart, artCode: string): SpriteAsset | undefined {
-    const assets = this.#assetsByBundle.get(posedPart.part.bundleName);
+    const assets = this.#findAssets(posedPart);
     const name = nameAsset(posedPart, artCode);
-    return assets?.get(`${name}_${posedPart.frameNumber % this.#countFrames(posedPart)}`) ?? assets?.get(`${name}_0`);
+    return (
+      assets?.get(`${name}_${posedPart.frameNumber}`) ??
+      assets?.get(`${name}_${posedPart.frameNumber % this.#countFrames(posedPart)}`) ??
+      assets?.get(`${name}_0`)
+    );
+  }
+
+  #findAssets({ effect, part }: PosedPart): FigureAssets | undefined {
+    return part.bundleName === EFFECT_BUNDLE ? effect?.assets : this.#assetsByBundle.get(part.bundleName);
   }
 
   #countFrames(posedPart: PosedPart): number {
-    const assets = this.#assetsByBundle.get(posedPart.part.bundleName);
+    const assets = this.#findAssets(posedPart);
     const name = nameAsset(posedPart, posedPart.artCode);
     return 1 + LATER_FRAMES.filter((frameNumber) => assets?.has(`${name}_${frameNumber}`)).length;
   }

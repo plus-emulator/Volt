@@ -17,12 +17,14 @@ export interface FigurePart {
   readonly id: string;
   readonly tint: number;
   readonly bundleName: string;
+  readonly alpha: number;
 }
 
 const holdItem = (type: 'ri' | 'li', id: string): FigurePart => ({
   type,
   id,
   tint: WHITE,
+  alpha: 1,
   bundleName: HELD_ITEM_BUNDLE,
 });
 
@@ -67,6 +69,7 @@ export class Wardrobe {
       type,
       id,
       tint: type === 'ey' ? WHITE : (tints[Number(colorLayer) - 1] ?? WHITE),
+      alpha: 1,
       bundleName: readText(this.#bundleNames[Number.parseInt(bundleNumber, ID_RADIX)], '') || BODY_BUNDLE,
     };
   }
