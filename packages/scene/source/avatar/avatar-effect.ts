@@ -2,7 +2,7 @@ import type { Posture } from '@volt/world';
 import { type JsonObject, readNumber, readObject, readObjects, readText } from '../json-object.ts';
 import { type ArtBundle, readSpriteAssets, type SpriteAsset } from '../sprite-asset.ts';
 
-import { type ImageRecolorer, readRecolorer } from './effect-colors.ts';
+import { type FigureRecolorer, readRecolorer } from './effect-colors.ts';
 import { type PosedFrame, readPosedFrames } from './posed-frame.ts';
 
 const GLOWING_INK = 33;
@@ -40,7 +40,8 @@ export interface AvatarEffect {
   readonly frames: readonly PosedFrame[];
   readonly framesByStatus: ReadonlyMap<string, readonly PosedFrame[]>;
   readonly assets: ReadonlyMap<string, SpriteAsset>;
-  readonly recolor: ImageRecolorer;
+  readonly recolor: FigureRecolorer | undefined;
+  readonly hasBodyPose: boolean;
 }
 
 const readShift = ({ dx, dy, dz }: JsonObject): SpriteShift => ({
@@ -76,13 +77,15 @@ export const readAvatarEffect = (name: string, bundle: ArtBundle): AvatarEffect 
   const { adds, avatars, directions, frames, overrides, removes, sprites } = animation;
   const additions = readObjects(adds).map(readAddition);
   const regionsByAddition = new Map(additions.map(({ region, type }) => [type, region]));
+  const posedFrames = readPosedFrames(frames, regionsByAddition);
   return {
     name,
     additions,
     turn: readNumber(readObjects(directions)[0]?.['offset'], 0),
     sprites: readObjects(sprites).map(readSprite),
     hiddenTypes: new Set(readObjects(removes).map(({ id }) => readText(id, ''))),
-    frames: readPosedFrames(frames, regionsByAddition),
+    frames: posedFrames,
+    hasBodyPose: posedFrames.some(({ regions }) => regions.size > 0),
     framesByStatus: new Map(
       readObjects(overrides).map((entry) => [
         readText(entry['override'], ''),

@@ -1,5 +1,6 @@
 import { type JsonObject, readNumber, readText } from '../json-object.ts';
-import type { Frame, PixelSheet, SpriteImage } from '../sprite.ts';
+import type { SpriteImage } from '../sprite.ts';
+import { mergeImages } from './merge-images.ts';
 
 const HEX_RADIX = 16;
 const FULL_CHANNEL = 0xff;
@@ -9,31 +10,20 @@ const GREEN_WEIGHT = 0.587;
 const BLUE_WEIGHT = 0.114;
 const GHOST_INK = 37;
 const GHOST_OPACITY = 0.5;
-const WHITE = 0xffffff;
 
 type Channels = readonly [red: number, green: number, blue: number];
-export type ImageRecolorer = (image: SpriteImage) => SpriteImage;
+export type FigureRecolorer = (image: SpriteImage) => SpriteImage;
 
-const splitTint = (tint: number): Channels => [
-  (tint >> 16) & FULL_CHANNEL,
-  (tint >> 8) & FULL_CHANNEL,
-  tint & FULL_CHANNEL,
-];
+const readChannels = (color: unknown): Channels => {
+  const code = Number.parseInt(readText(color, '').replace('#', ''), HEX_RADIX);
+  return [(code >> 16) & FULL_CHANNEL, (code >> 8) & FULL_CHANNEL, code & FULL_CHANNEL];
+};
 
-const splitPixel = (pixel: number): Channels => [
-  pixel & FULL_CHANNEL,
-  (pixel >> 8) & FULL_CHANNEL,
-  (pixel >> 16) & FULL_CHANNEL,
-];
-
-const readChannels = (color: unknown): Channels =>
-  splitTint(Number.parseInt(readText(color, '').replace('#', ''), HEX_RADIX));
-
-const measureBrightness = (pixel: number, tint: number): number => {
-  const [red, green, blue] = splitPixel(pixel);
-  const [tintRed, tintGreen, tintBlue] = splitTint(tint);
-  const light = red * tintRed * RED_WEIGHT + green * tintGreen * GREEN_WEIGHT + blue * tintBlue * BLUE_WEIGHT;
-  return light / FULL_CHANNEL ** 2;
+const measureBrightness = (pixel: number): number => {
+  const red = pixel & FULL_CHANNEL;
+  const green = (pixel >> 8) & FULL_CHANNEL;
+  const blue = (pixel >> 16) & FULL_CHANNEL;
+  return (red * RED_WEIGHT + green * GREEN_WEIGHT + blue * BLUE_WEIGHT) / FULL_CHANNEL;
 };
 
 const blendChannels = (dark: Channels, light: Channels, share: number): number => {
@@ -43,33 +33,24 @@ const blendChannels = (dark: Channels, light: Channels, share: number): number =
   return (red ?? 0) | ((green ?? 0) << 8) | ((blue ?? 0) << 16);
 };
 
-const findOrAdd = <Key, Value>(entries: Map<Key, Value>, key: Key, create: () => Value): Value => {
-  const value = entries.get(key) ?? create();
-  entries.set(key, value);
-  return value;
-};
-
-const shadeFigure = (dark: Channels, light: Channels): ImageRecolorer => {
-  const sheets = new Map<PixelSheet, Map<number, PixelSheet>>();
-  const frames = new Map<Frame, Map<number, Frame>>();
-  const shadeSheet = (sheet: PixelSheet, tint: number): PixelSheet => ({
-    ...sheet,
-    palette: Uint32Array.from(
-      sheet.palette,
-      (pixel) => (pixel & ALPHA_MASK) | blendChannels(dark, light, measureBrightness(pixel, tint)),
-    ),
-  });
-  return (image) => {
-    const sheetsByTint = findOrAdd(sheets, image.frame.sheet, () => new Map<number, PixelSheet>());
-    const sheet = findOrAdd(sheetsByTint, image.tint, () => shadeSheet(image.frame.sheet, image.tint));
-    const framesByTint = findOrAdd(frames, image.frame, () => new Map<number, Frame>());
-    const frame = findOrAdd(framesByTint, image.tint, () => ({ ...image.frame, sheet }));
-    return { ...image, frame, tint: WHITE };
+const shadeFigure =
+  (dark: Channels, light: Channels): FigureRecolorer =>
+  (image) => {
+    const { frame } = image;
+    const palette = Uint32Array.from(
+      frame.sheet.palette,
+      (pixel) => (pixel & ALPHA_MASK) | blendChannels(dark, light, measureBrightness(pixel)),
+    );
+    return { ...image, frame: { ...frame, sheet: { ...frame.sheet, palette } } };
   };
-};
 
-export const readRecolorer = (colors: JsonObject | undefined): ImageRecolorer => {
-  if (!colors) return (image) => image;
-  if (readNumber(colors['ink'], 0) === GHOST_INK) return (image) => ({ ...image, alpha: image.alpha * GHOST_OPACITY });
+export const readRecolorer = (colors: JsonObject | undefined): FigureRecolorer | undefined => {
+  if (!colors) return undefined;
+  if (readNumber(colors['ink'], 0) === GHOST_INK) return (image) => ({ ...image, alpha: GHOST_OPACITY });
   return shadeFigure(readChannels(colors['background']), readChannels(colors['foreground']));
 };
+
+export const recolorFigure = (
+  images: readonly SpriteImage[],
+  recolor: FigureRecolorer | undefined,
+): readonly SpriteImage[] => (recolor && images.length > 0 ? [recolor(mergeImages(images))] : images);

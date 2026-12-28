@@ -118,7 +118,7 @@ export class AvatarActor {
 
   #findDanceFrame(frameNumber: number): BodyPose | undefined {
     const isUpright = this.#avatar.posture === 'stand' || this.#avatar.posture === 'walk';
-    return isUpright && !this.#effect && !this.#mood.expression
+    return isUpright && !this.#effect?.hasBodyPose && !this.#mood.expression
       ? this.#dance[frameNumber % this.#dance.length]
       : undefined;
   }

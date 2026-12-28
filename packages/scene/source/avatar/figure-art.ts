@@ -4,6 +4,7 @@ import type { SpriteAsset } from '../sprite-asset.ts';
 import type { AvatarEffect } from './avatar-effect.ts';
 import type { BodyPose, RegionPose } from './body-pose.ts';
 import { dressForEffect, EFFECT_BUNDLE } from './dress-for-effect.ts';
+import { recolorFigure } from './effect-colors.ts';
 import { findArtFrame } from './figure-frames.ts';
 import { stackPartTypes, stackRegions } from './figure-stacking.ts';
 import { BODY_BUNDLE, type FigurePart } from './wardrobe.ts';
@@ -138,27 +139,31 @@ export class FigureArt {
       });
     });
     return {
-      images: posedParts.flatMap((posedPart) => this.#findImage(posedPart)),
+      images: recolorFigure(
+        posedParts.flatMap((posedPart) => this.#findImage(posedPart)),
+        effect?.recolor,
+      ),
       isAnimated: posedParts.some((posedPart) => this.#countFrames(posedPart) > 1),
     };
   }
 
   #findImage(posedPart: PosedPart): readonly SpriteImage[] {
-    const { artCode, direction, effect, part, posture, shiftX, shiftY } = posedPart;
+    const { artCode, direction, part, posture, shiftX, shiftY } = posedPart;
     if (direction === FACELESS_DIRECTION && FACE_TYPES.has(part.type)) return [];
     const fallbackCode = posture === 'lay' ? 'lay' : 'std';
     const asset = this.#findAsset(posedPart, artCode) ?? this.#findAsset(posedPart, fallbackCode);
     if (!asset) return [];
-    const image: SpriteImage = {
-      frame: asset.frame,
-      offsetX: placeAsset(posedPart, asset) + shiftX,
-      offsetY: asset.offsetY + shiftY,
-      isFlipped: isMirrored(posedPart) !== asset.isFlipped,
-      tint: part.tint,
-      alpha: part.alpha,
-      blend: 'normal',
-    };
-    return [effect ? effect.recolor(image) : image];
+    return [
+      {
+        frame: asset.frame,
+        offsetX: placeAsset(posedPart, asset) + shiftX,
+        offsetY: asset.offsetY + shiftY,
+        isFlipped: isMirrored(posedPart) !== asset.isFlipped,
+        tint: part.tint,
+        alpha: part.alpha,
+        blend: 'normal',
+      },
+    ];
   }
 
   #findAsset(posedPart: PosedPart, artCode: string): SpriteAsset | undefined {
