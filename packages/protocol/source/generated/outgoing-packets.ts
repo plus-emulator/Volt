@@ -37,6 +37,12 @@ export const encodeUseFurniture = (packet: {
 }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(3922).writeInteger(packet.furnitureId).writeInteger(packet.parameter).finish();
 
+export const encodeUseWallFurniture = (packet: {
+  readonly furnitureId: number;
+  readonly parameter: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1840).writeInteger(packet.furnitureId).writeInteger(packet.parameter).finish();
+
 export const encodePlaceFurniture = (packet: { readonly placement: string }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(1301).writeString(packet.placement).finish();
 
@@ -52,6 +58,15 @@ export const encodeMoveFurniture = (packet: {
     .writeInteger(packet.y)
     .writeInteger(packet.rotation)
     .finish();
+
+export const encodeMoveWallFurniture = (packet: {
+  readonly furnitureId: number;
+  readonly wallPosition: string;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1956).writeInteger(packet.furnitureId).writeString(packet.wallPosition).finish();
+
+export const encodeApplyDecoration = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3600).writeInteger(packet.furnitureId).finish();
 
 export const encodePickUpFurniture = (packet: {
   readonly category: number;

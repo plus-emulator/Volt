@@ -1,7 +1,7 @@
 export { FigureArt } from './avatar/figure-art.ts';
 export { Wardrobe } from './avatar/wardrobe.ts';
 export { type FurnitureArt, readFurnitureArt } from './furniture/furniture-art.ts';
-export type { FurnitureLook } from './furniture/furniture-display.ts';
+export type { FurnitureLookLoader } from './furniture/furniture-display.ts';
 export { type Point, projectPosition, unprojectPoint } from './projection.ts';
 export { RoomScene } from './room-scene.ts';
 export type { Blend, Frame, Sprite, SpriteImage, SpriteOwner } from './sprite.ts';

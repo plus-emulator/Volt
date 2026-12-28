@@ -28,7 +28,7 @@ export const createBuildingControls = (sources: ControlSources): BuildingControl
     carryFromRoom: (furniture) => builder.carryFromRoom(furniture),
     turn: (furniture) => builder.turn(furniture),
     pickUp: (furniture) => builder.pickUp(furniture),
-    use: ({ id }) => session.useFurniture(id),
+    use: (furniture) => session.useFurniture(furniture),
     deselect: () => selection.select(undefined),
   };
 };

@@ -6,6 +6,10 @@ import type {
 import { type Avatar, type FloorFurniture, type Room, StackingMap, type WallFurniture } from '@volt/world';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 import { readAvatarStatus } from './read-avatar-status.ts';
+import { readWallSpot } from './wall-spot.ts';
+
+const ZOOMED_WALL_STEPS = 16;
+const STANDARD_WALL_STEPS = 32;
 
 const readFloorFurniture = ({ id, typeId, x, y, z, rotation, state }: FurnitureEntry): FloorFurniture => ({
   id,
@@ -18,7 +22,7 @@ const readFloorFurniture = ({ id, typeId, x, y, z, rotation, state }: FurnitureE
 const readWallFurniture = ({ id, typeId, wallPosition, state }: WallEntry): WallFurniture => ({
   id,
   typeId,
-  wallPosition,
+  spot: readWallSpot(wallPosition),
   state,
 });
 
@@ -42,7 +46,8 @@ const ROOM_PACKET_APPLIERS: PacketAppliers<Room> = {
   roomClosed: (room) => room.clear(),
   roomEntered: (room) => room.finishEntry(),
   roomEntryTile: (room, { x, y }) => room.markEntryTile({ x, y }),
-  floorPlan: (room, { heightmap }) => room.buildFloor(heightmap),
+  floorPlan: (room, { heightmap, isZoomedIn }) =>
+    room.buildFloor(heightmap, isZoomedIn ? ZOOMED_WALL_STEPS : STANDARD_WALL_STEPS),
   buildingAllowed: (room, { rightsLevel }) => room.allowBuilding(rightsLevel > 0),
   buildingForbidden: (room) => room.allowBuilding(false),
   stackingListed: (room, { stackingCodes, width }) => room.receiveStackingMap(new StackingMap(width, stackingCodes)),

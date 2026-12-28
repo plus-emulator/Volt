@@ -5,8 +5,8 @@ export interface Point {
   readonly y: number;
 }
 
-const TILE_HALF_WIDTH = 32;
-const TILE_HALF_HEIGHT = 16;
+export const TILE_HALF_WIDTH = 32;
+export const TILE_HALF_HEIGHT = 16;
 export const HEIGHT_UNIT = 32;
 
 const CAMERA_TILT = Math.PI / 360;

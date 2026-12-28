@@ -1,4 +1,4 @@
-import type { FloorFurniture } from '@volt/world';
+import type { FloorFurniture, FurnitureReference } from '@volt/world';
 import { findAnimationFrame } from './furniture-animation.ts';
 import { chooseDirection, type FurnitureArt, type Layer } from './furniture-art.ts';
 import { DEPTH_PER_TILE, measureDepth, projectPosition } from '../projection.ts';
@@ -10,8 +10,11 @@ const OPAQUE = 255;
 const SHADOW_ALPHA = 48 / OPAQUE;
 const WHITE = 0xffffff;
 
+export type PositionedFurniture = FloorFurniture;
+
 export interface FurniturePose {
-  readonly furniture: FloorFurniture;
+  readonly kind: FurnitureReference['kind'];
+  readonly furniture: PositionedFurniture;
   readonly art: FurnitureArt;
   readonly colorNumber: number;
   readonly elapsedFrames: number;
@@ -33,7 +36,7 @@ const composeShadow = ({ art, furniture, opacity }: FurniturePose): Sprite | und
 };
 
 const composeLayer = (pose: FurniturePose, layer: Layer, layerIndex: number): Sprite | undefined => {
-  const { art, colorNumber, elapsedFrames, furniture, opacity } = pose;
+  const { art, colorNumber, elapsedFrames, furniture, kind, opacity } = pose;
   const direction = chooseDirection(art, furniture.rotation);
   const animation = art.animations.get(readAnimationNumber(furniture.state));
   const { frameNumber, x, y } = findAnimationFrame(animation?.get(layerIndex), elapsedFrames);
@@ -53,7 +56,7 @@ const composeLayer = (pose: FurniturePose, layer: Layer, layerIndex: number): Sp
         blend: layer.blend,
       },
     ],
-    owner: layer.isClickThrough ? undefined : { kind: 'floorFurniture', id: furniture.id },
+    owner: layer.isClickThrough ? undefined : { kind, id: furniture.id },
   };
 };
 

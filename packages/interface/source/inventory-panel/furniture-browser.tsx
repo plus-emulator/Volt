@@ -21,9 +21,8 @@ export const FurnitureBrowser = (props: FurnitureBrowserProps) => {
   const stacks = createMemo(() => stackFurniture(furniture()?.values() ?? []));
   const foundStacks = createMemo(() => searchStacks(stacks(), searchText(), describer()));
   const selectedStack = createMemo(() => foundStacks().find(({ key }) => key === selectedKey()));
-  const canPlace = ({ top }: FurnitureStack): boolean => props.canBuild && top.kind === 'floor';
   const place = (stack: FurnitureStack): void => {
-    if (canPlace(stack)) props.building.carryFromInventory(stack.top);
+    if (props.canBuild) props.building.carryFromInventory(stack.top);
   };
 
   onCleanup(inventory.subscribe(() => setFurniture(inventory.furniture)));
@@ -50,7 +49,7 @@ export const FurnitureBrowser = (props: FurnitureBrowserProps) => {
         {(stack) => (
           <StackDetails
             title={describer()(stack().top).title}
-            canPlace={canPlace(stack())}
+            canPlace={props.canBuild}
             onPlace={() => place(stack())}
           />
         )}

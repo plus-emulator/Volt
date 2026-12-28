@@ -9,17 +9,20 @@ interface DescriberSource {
   readonly iconUrl: string;
 }
 
-const pairTitles = (names: ReadonlyMap<number, string>, titles: string): ReadonlyMap<number, string> => {
+const pairTitles = (typeIds: Iterable<number>, titles: string): ReadonlyMap<number, string> => {
   const titleList = titles.split('\n');
-  return new Map([...names.keys()].map((typeId, position) => [typeId, titleList[position] ?? '']));
+  return new Map([...typeIds].map((typeId, position) => [typeId, titleList[position] ?? '']));
 };
 
 export const loadFurnitureDescriber = async (source: DescriberSource): Promise<FurnitureDescriber> => {
   const [names, response] = await Promise.all([source.names, fetch(source.titlesUrl)]);
   const [floorTitles = '', wallTitles = ''] = (await response.text()).split(SECTION_SEPARATOR);
-  const titles = { floor: pairTitles(names.floor, floorTitles), wall: pairTitles(names.wall, wallTitles) };
+  const titles = {
+    floor: pairTitles(names.floor.keys(), floorTitles),
+    wall: pairTitles(names.wall.keys(), wallTitles),
+  };
   return ({ kind, typeId }) => {
-    const [className = ''] = names[kind].get(typeId)?.split('|') ?? [];
+    const className = names[kind].get(typeId)?.className ?? '';
     return {
       title: titles[kind].get(typeId) || className,
       iconUrl: `${source.iconUrl}/${className.replace('*', '_')}_icon.png`,

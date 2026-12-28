@@ -1,8 +1,8 @@
-import type { FloorFurniture, Posture, Room, Tile } from '@volt/world';
+import type { FurnitureReference, Posture, Tile } from '@volt/world';
 import { findFrameStart, readClockFrame } from '../animation-clock.ts';
 import type { Point } from '../projection.ts';
 import type { Sprite } from '../sprite.ts';
-import { composeFurniture, readAnimationNumber } from './compose-furniture.ts';
+import { composeFurniture, type PositionedFurniture, readAnimationNumber } from './compose-furniture.ts';
 import { findSeatTile } from './find-seat-tile.ts';
 import { findNextChange } from './furniture-animation.ts';
 import type { FurnitureArt } from './furniture-art.ts';
@@ -15,32 +15,40 @@ export interface FurnitureLook {
 
 interface FurniturePreview {
   readonly id: number;
-  readonly furniture: FloorFurniture | undefined;
+  readonly furniture: PositionedFurniture | undefined;
 }
 
 interface PlacedFurniture {
-  readonly furniture: FloorFurniture;
+  readonly furniture: PositionedFurniture;
   readonly look: FurnitureLook;
   readonly animationStart: number | undefined;
   readonly sprites: readonly Sprite[];
   readonly nextChangeAt: number;
 }
 
-type FurnitureLookLoader = (typeId: number) => Promise<FurnitureLook | undefined>;
+type FurnitureModel = Pick<PositionedFurniture, 'typeId' | 'state'>;
+
+export type FurnitureLookLoader = (
+  kind: FurnitureReference['kind'],
+  model: FurnitureModel,
+) => Promise<FurnitureLook | undefined>;
+
+interface DisplayOptions {
+  readonly kind: FurnitureReference['kind'];
+  readonly findFurniture: (id: number) => PositionedFurniture | undefined;
+  readonly loadLook: FurnitureLookLoader;
+  readonly onChange: () => void;
+}
 
 const PREVIEW_OPACITY = 0.5;
 
 export class FurnitureDisplay {
-  readonly #room: Room;
-  readonly loadLook: FurnitureLookLoader;
-  readonly #onChange: () => void;
+  readonly #options: DisplayOptions;
   readonly #placedFurniture = new Map<number, PlacedFurniture>();
   #preview: FurniturePreview | undefined;
 
-  constructor(room: Room, loadLook: FurnitureLookLoader, onChange: () => void) {
-    this.#room = room;
-    this.loadLook = loadLook;
-    this.#onChange = onChange;
+  constructor(options: DisplayOptions) {
+    this.#options = options;
   }
 
   get sprites(): IteratorObject<Sprite> {
@@ -53,6 +61,10 @@ export class FurnitureDisplay {
       .reduce((earliest, { nextChangeAt }) => Math.min(earliest, nextChangeAt), Number.POSITIVE_INFINITY);
   }
 
+  loadLook(model: FurnitureModel): Promise<FurnitureLook | undefined> {
+    return this.#options.loadLook(this.#options.kind, model);
+  }
+
   clear(): void {
     this.#placedFurniture.clear();
   }
@@ -60,10 +72,10 @@ export class FurnitureDisplay {
   async follow(id: number): Promise<void> {
     const requested = this.#findFurniture(id);
     if (!requested) {
-      if (this.#placedFurniture.delete(id)) this.#onChange();
+      if (this.#placedFurniture.delete(id)) this.#options.onChange();
       return;
     }
-    const look = await this.loadLook(requested.typeId);
+    const look = await this.loadLook(requested);
     const furniture = this.#findFurniture(id);
     if (look && furniture?.typeId === requested.typeId) this.#place(furniture, look);
   }
@@ -96,11 +108,11 @@ export class FurnitureDisplay {
     return hasChanged;
   }
 
-  #findFurniture(id: number): FloorFurniture | undefined {
-    return this.#preview?.id === id ? this.#preview.furniture : this.#room.floorFurniture.get(id);
+  #findFurniture(id: number): PositionedFurniture | undefined {
+    return this.#preview?.id === id ? this.#preview.furniture : this.#options.findFurniture(id);
   }
 
-  #place(furniture: FloorFurniture, look: FurnitureLook): void {
+  #place(furniture: PositionedFurniture, look: FurnitureLook): void {
     const previous = this.#placedFurniture.get(furniture.id);
     const isSameState = previous?.furniture.state === furniture.state;
     this.#placedFurniture.set(furniture.id, {
@@ -110,7 +122,7 @@ export class FurnitureDisplay {
       sprites: [],
       nextChangeAt: 0,
     });
-    this.#onChange();
+    this.#options.onChange();
   }
 
   #compose({ animationStart, furniture, look }: PlacedFurniture, now: number): PlacedFurniture {
@@ -123,7 +135,7 @@ export class FurnitureDisplay {
       furniture,
       look,
       animationStart: startFrame,
-      sprites: composeFurniture({ furniture, ...look, elapsedFrames, opacity }),
+      sprites: composeFurniture({ kind: this.#options.kind, furniture, ...look, elapsedFrames, opacity }),
       nextChangeAt: findFrameStart(startFrame + findNextChange(animation, elapsedFrames)),
     };
   }

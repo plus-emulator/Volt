@@ -1,6 +1,6 @@
 import type { Avatar, AvatarPlacement } from './avatar.ts';
 import { FloorPlan, type Tile } from './floor-plan.ts';
-import type { FloorFurniture, WallFurniture } from './furniture.ts';
+import type { FloorFurniture, FurnitureReference, WallFurniture } from './furniture.ts';
 import { StackingMap } from './stacking-map.ts';
 
 export interface RoomAppearance {
@@ -24,8 +24,7 @@ export type RoomChange =
   | { readonly kind: 'entered' }
   | { readonly kind: 'surfaces' }
   | { readonly kind: 'rights' }
-  | { readonly kind: 'floorFurniture'; readonly id: number }
-  | { readonly kind: 'wallFurniture'; readonly id: number }
+  | { readonly kind: 'furniture'; readonly furniture: FurnitureReference }
   | { readonly kind: 'avatar'; readonly roomIndex: number }
   | { readonly kind: 'speech'; readonly speech: Speech };
 
@@ -46,6 +45,7 @@ export class Room {
   #appearance = DEFAULT_APPEARANCE;
   #entryTile: Tile | undefined;
   #canBuild = false;
+  #wallStepsPerTile = 0;
   readonly #floorFurniture = new Map<number, FloorFurniture>();
   readonly #wallFurniture = new Map<number, WallFurniture>();
   readonly #avatars = new Map<number, Avatar>();
@@ -67,6 +67,10 @@ export class Room {
     return this.#canBuild;
   }
 
+  get wallStepsPerTile(): number {
+    return this.#wallStepsPerTile;
+  }
+
   get appearance(): RoomAppearance {
     return this.#appearance;
   }
@@ -77,6 +81,10 @@ export class Room {
 
   get wallFurniture(): ReadonlyMap<number, WallFurniture> {
     return this.#wallFurniture;
+  }
+
+  findFurniture({ id, kind }: FurnitureReference): FloorFurniture | WallFurniture | undefined {
+    return kind === 'floor' ? this.#floorFurniture.get(id) : this.#wallFurniture.get(id);
   }
 
   get avatars(): ReadonlyMap<number, Avatar> {
@@ -108,7 +116,8 @@ export class Room {
     this.#entryTile = entryTile;
   }
 
-  buildFloor(heightmap: string): void {
+  buildFloor(heightmap: string, wallStepsPerTile: number): void {
+    this.#wallStepsPerTile = wallStepsPerTile;
     this.#floorPlan = new FloorPlan(heightmap);
     this.#announce({ kind: 'surfaces' });
   }
@@ -129,7 +138,7 @@ export class Room {
 
   placeFloorFurniture(furniture: FloorFurniture): void {
     this.#floorFurniture.set(furniture.id, furniture);
-    this.#announce({ kind: 'floorFurniture', id: furniture.id });
+    this.#announce({ kind: 'furniture', furniture: { kind: 'floor', id: furniture.id } });
   }
 
   changeFloorFurnitureState(id: number, state: string): void {
@@ -138,16 +147,16 @@ export class Room {
   }
 
   removeFloorFurniture(id: number): void {
-    if (this.#floorFurniture.delete(id)) this.#announce({ kind: 'floorFurniture', id });
+    if (this.#floorFurniture.delete(id)) this.#announce({ kind: 'furniture', furniture: { kind: 'floor', id } });
   }
 
   placeWallFurniture(furniture: WallFurniture): void {
     this.#wallFurniture.set(furniture.id, furniture);
-    this.#announce({ kind: 'wallFurniture', id: furniture.id });
+    this.#announce({ kind: 'furniture', furniture: { kind: 'wall', id: furniture.id } });
   }
 
   removeWallFurniture(id: number): void {
-    if (this.#wallFurniture.delete(id)) this.#announce({ kind: 'wallFurniture', id });
+    if (this.#wallFurniture.delete(id)) this.#announce({ kind: 'furniture', furniture: { kind: 'wall', id } });
   }
 
   addAvatar(avatar: Avatar): void {

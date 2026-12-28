@@ -3,7 +3,7 @@ import {
   FigureArt,
   type Frame,
   type FurnitureArt,
-  type FurnitureLook,
+  type FurnitureLookLoader,
   readFurnitureArt,
   readSpriteAssets,
   readSurfacePatterns,
@@ -11,16 +11,13 @@ import {
   type SurfacePatterns,
   Wardrobe,
 } from '@volt/scene';
-import type { Posture } from '@volt/world';
 import type { FurnitureNames } from './furniture-names.ts';
 
 const ROOM_SHEET = 'room';
 const BODY_BUNDLE = 'hh_human_body';
+const POSTER_NAME = 'poster';
 const HALF_OPAQUE = 128;
 const ALPHA_SHIFT = 24;
-
-const isRestingPosture = (value: string | undefined): value is Posture =>
-  value === 'sit' || value === 'stand' || value === 'lay';
 
 const loadWardrobe = async (url: string): Promise<Wardrobe> => new Wardrobe(await (await fetch(url)).json());
 
@@ -59,12 +56,13 @@ export class RoomArt {
     return art;
   };
 
-  readonly loadFurnitureLook = async (typeId: number): Promise<FurnitureLook | undefined> => {
+  readonly loadFurnitureLook: FurnitureLookLoader = async (kind, { state, typeId }) => {
     const names = await this.#names;
-    const [className = '', posture] = names.floor.get(typeId)?.split('|') ?? [];
-    const [artName = '', colorNumber = '0'] = className.split('*');
-    const art = await this.#loadFurnitureArt(artName);
-    return art && { art, colorNumber: Number(colorNumber), posture: isRestingPosture(posture) ? posture : undefined };
+    const name = names[kind].get(typeId);
+    if (!name) return undefined;
+    const { artName, colorNumber, posture } = name;
+    const art = await this.#loadFurnitureArt(artName === POSTER_NAME ? `${POSTER_NAME}${state}` : artName);
+    return art && { art, colorNumber, posture };
   };
 
   async #composeFigure(figure: string): Promise<FigureArt> {

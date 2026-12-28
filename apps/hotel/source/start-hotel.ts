@@ -39,8 +39,8 @@ export const startHotel = async (container: Element): Promise<void> => {
     roomCanvas,
     builder,
     walkTo: (tile) => session.walkTo(tile),
-    useFurniture: (furnitureId) => session.useFurniture(furnitureId),
-    selectFurniture: (furnitureId) => selection.select(furnitureId),
+    useFurniture: (furniture) => session.useFurniture(furniture),
+    selectFurniture: (furniture) => selection.select(furniture),
   });
   showHotelInterface(container, {
     room,

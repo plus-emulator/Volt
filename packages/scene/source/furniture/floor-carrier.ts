@@ -9,7 +9,7 @@ interface Cargo {
   readonly art: FurnitureArt;
 }
 
-export class FurnitureCarrier {
+export class FloorCarrier {
   readonly #room: Room;
   readonly #display: FurnitureDisplay;
   #cargo: Cargo | undefined;
@@ -33,7 +33,7 @@ export class FurnitureCarrier {
   async carry(furniture: FloorFurniture): Promise<void> {
     this.release();
     this.#requestedId = furniture.id;
-    const look = await this.#display.loadLook(furniture.typeId);
+    const look = await this.#display.loadLook(furniture);
     if (!look || this.#requestedId !== furniture.id) return;
     const { art } = look;
     const origin = this.#room.floorFurniture.get(furniture.id);

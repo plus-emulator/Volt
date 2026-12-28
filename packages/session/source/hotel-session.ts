@@ -1,8 +1,10 @@
 import {
+  encodeApplyDecoration,
   encodeClientHello,
   encodeEnterRoom,
   encodeLogin,
   encodeMoveFurniture,
+  encodeMoveWallFurniture,
   encodePickUpFurniture,
   encodePlaceFurniture,
   encodePong,
@@ -12,22 +14,24 @@ import {
   encodeStartTyping,
   encodeStopTyping,
   encodeUseFurniture,
+  encodeUseWallFurniture,
   encodeWalk,
   encodeWhisper,
   type IncomingPacket,
   PacketStream,
   PROTOCOL_BUILD,
 } from '@volt/protocol';
-import type { FloorFurniture, Inventory, Room, Speech, Tile } from '@volt/world';
+import type { FloorFurniture, FurnitureReference, Inventory, Room, Speech, Tile, WallFurniture } from '@volt/world';
 import { applyInventoryPacket } from './apply-inventory-packet.ts';
 import { applyRoomPacket } from './apply-room-packet.ts';
+import { writeWallPosition } from './wall-spot.ts';
 
 const CLIENT_TYPE = 'HTML5';
 const BROWSER_PLATFORM = 2;
 const BROWSER_DEVICE = 1;
 const NO_TRACKING_ID = -1;
 const DEFAULT_CHAT_STYLE = 0;
-const FLOOR_CATEGORY = 2;
+const PICKUP_CATEGORIES = { floor: 2, wall: 1 } as const;
 
 export type SessionStatus = 'connecting' | 'signedIn' | 'refused' | 'closed';
 
@@ -72,22 +76,38 @@ export class HotelSession {
     this.#socket.send(isTyping ? encodeStartTyping() : encodeStopTyping());
   }
 
-  useFurniture(furnitureId: number): void {
-    this.#socket.send(encodeUseFurniture({ furnitureId, parameter: 0 }));
+  useFurniture({ id, kind }: FurnitureReference): void {
+    const use = { furnitureId: id, parameter: 0 };
+    this.#socket.send(kind === 'floor' ? encodeUseFurniture(use) : encodeUseWallFurniture(use));
   }
 
-  placeFurniture({ id, position, rotation }: FloorFurniture): void {
+  placeFloorFurniture({ id, position, rotation }: FloorFurniture): void {
     this.#socket.send(encodePlaceFurniture({ placement: `${id} ${position.x} ${position.y} ${rotation}` }));
   }
 
-  moveFurniture(furniture: FloorFurniture): void {
+  moveFloorFurniture(furniture: FloorFurniture): void {
     const { id, position, rotation } = furniture;
     this.#options.room.placeFloorFurniture(furniture);
     this.#socket.send(encodeMoveFurniture({ furnitureId: id, x: position.x, y: position.y, rotation }));
   }
 
-  pickUpFurniture(furnitureId: number): void {
-    this.#socket.send(encodePickUpFurniture({ category: FLOOR_CATEGORY, furnitureId }));
+  hangWallFurniture({ id, spot }: WallFurniture): void {
+    this.#socket.send(encodePlaceFurniture({ placement: `${id} ${writeWallPosition(spot)}` }));
+  }
+
+  moveWallFurniture(furniture: WallFurniture): void {
+    this.#options.room.placeWallFurniture(furniture);
+    this.#socket.send(
+      encodeMoveWallFurniture({ furnitureId: furniture.id, wallPosition: writeWallPosition(furniture.spot) }),
+    );
+  }
+
+  decorateRoom(furnitureId: number): void {
+    this.#socket.send(encodeApplyDecoration({ furnitureId }));
+  }
+
+  pickUpFurniture({ id, kind }: FurnitureReference): void {
+    this.#socket.send(encodePickUpFurniture({ category: PICKUP_CATEGORIES[kind], furnitureId: id }));
   }
 
   requestInventory(): void {

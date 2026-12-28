@@ -1,5 +1,5 @@
 import type { Point } from '@volt/scene';
-import type { FloorFurniture, Room, Tile } from '@volt/world';
+import type { FurnitureReference, Room, Tile } from '@volt/world';
 import type { FurnitureBuilder } from './furniture-builder.ts';
 import type { RoomCanvas } from './room-canvas.ts';
 
@@ -11,8 +11,8 @@ interface PointerOptions {
   readonly roomCanvas: RoomCanvas;
   readonly builder: FurnitureBuilder;
   readonly walkTo: (tile: Tile) => void;
-  readonly useFurniture: (furnitureId: number) => void;
-  readonly selectFurniture: (furnitureId: number | undefined) => void;
+  readonly useFurniture: (furniture: FurnitureReference) => void;
+  readonly selectFurniture: (furniture: FurnitureReference | undefined) => void;
 }
 
 export class RoomPointer {
@@ -81,12 +81,12 @@ export class RoomPointer {
     const { room, roomCanvas, selectFurniture, walkTo } = this.#options;
     const furniture = this.#findFurniture(event);
     if (furniture && room.canBuild && this.#build(furniture, event)) return;
-    selectFurniture(furniture?.id);
+    selectFurniture(furniture);
     const tile = roomCanvas.scene.findWalkTile(roomCanvas.locatePointer(event));
     if (tile) walkTo(tile);
   }
 
-  #build(furniture: FloorFurniture, { altKey, ctrlKey, metaKey, shiftKey }: PointerEvent): boolean {
+  #build(furniture: FurnitureReference, { altKey, ctrlKey, metaKey, shiftKey }: PointerEvent): boolean {
     const { builder } = this.#options;
     if (altKey) builder.carryFromRoom(furniture);
     else if (shiftKey) builder.turn(furniture);
@@ -97,12 +97,12 @@ export class RoomPointer {
 
   #use(event: MouseEvent): void {
     const furniture = this.#findFurniture(event);
-    if (furniture && !this.#options.builder.isCarrying()) this.#options.useFurniture(furniture.id);
+    if (furniture && !this.#options.builder.isCarrying()) this.#options.useFurniture(furniture);
   }
 
-  #findFurniture(event: MouseEvent): FloorFurniture | undefined {
-    const { room, roomCanvas } = this.#options;
+  #findFurniture(event: MouseEvent): FurnitureReference | undefined {
+    const { roomCanvas } = this.#options;
     const owner = roomCanvas.scene.findOwnerAt(roomCanvas.locatePointer(event));
-    return owner?.kind === 'floorFurniture' ? room.floorFurniture.get(owner.id) : undefined;
+    return owner?.kind === 'avatar' ? undefined : owner;
   }
 }

@@ -372,6 +372,13 @@
         "parameter": "integer"
       }
     },
+    "useWallFurniture": {
+      "header": 1840,
+      "fields": {
+        "furnitureId": "integer",
+        "parameter": "integer"
+      }
+    },
     "placeFurniture": {
       "header": 1301,
       "fields": {
@@ -385,6 +392,19 @@
         "x": "integer",
         "y": "integer",
         "rotation": "integer"
+      }
+    },
+    "moveWallFurniture": {
+      "header": 1956,
+      "fields": {
+        "furnitureId": "integer",
+        "wallPosition": "string"
+      }
+    },
+    "applyDecoration": {
+      "header": 3600,
+      "fields": {
+        "furnitureId": "integer"
       }
     },
     "pickUpFurniture": {

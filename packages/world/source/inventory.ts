@@ -1,6 +1,6 @@
-export interface OwnedFurniture {
-  readonly id: number;
-  readonly kind: 'floor' | 'wall';
+import type { FurnitureReference } from './furniture.ts';
+
+export interface OwnedFurniture extends FurnitureReference {
   readonly typeId: number;
   readonly category: number;
   readonly state: string;

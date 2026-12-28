@@ -2,22 +2,12 @@ import type { FloorPlan, Tile } from '@volt/world';
 import { HEIGHT_UNIT, projectVector } from '../projection.ts';
 import { PIXELS_PER_TILE, type Surface, shade, TILE_RADIUS } from './surface.ts';
 import { type Pattern, PLAIN_PATTERN } from './surface-patterns.ts';
+import { findWallRuns, findWallTop, type WallRun } from './wall-runs.ts';
 
-const WALL_HEIGHT = 3.6;
 const DOOR_HEIGHT = 85 / HEIGHT_UNIT;
 const WEST_BRIGHTNESS = 0xcc;
 const NORTH_BRIGHTNESS = 0xff;
 const TOP_BRIGHTNESS = 0x99;
-
-type WallSide = 'west' | 'north';
-
-interface WallRun {
-  readonly side: WallSide;
-  readonly line: number;
-  readonly start: number;
-  readonly length: number;
-  readonly bottom: number;
-}
 
 interface WallStyle {
   readonly pattern: Pattern;
@@ -25,36 +15,6 @@ interface WallStyle {
   readonly floorThickness: number;
   readonly entryTile: Tile | undefined;
 }
-
-const locateTile = (side: WallSide, line: number, along: number): Tile =>
-  side === 'west' ? { x: line, y: along } : { x: along, y: line };
-
-const findRunStart = (floorPlan: FloorPlan, along: number, side: WallSide): WallRun | undefined => {
-  const lineCount = side === 'west' ? floorPlan.width : floorPlan.length;
-  for (let line = 0; line < lineCount; line += 1) {
-    const bottom = floorPlan.heightAt(locateTile(side, line, along));
-    if (bottom !== undefined) return { side, line, start: along, length: 1, bottom };
-  }
-  return undefined;
-};
-
-const joinRuns = (first: WallRun | undefined, second: WallRun): WallRun | undefined =>
-  first?.line === second.line && first.start + first.length === second.start
-    ? { ...first, length: first.length + second.length, bottom: Math.min(first.bottom, second.bottom) }
-    : undefined;
-
-const findWallRuns = (floorPlan: FloorPlan, side: WallSide): readonly WallRun[] => {
-  const runs: WallRun[] = [];
-  const extent = side === 'west' ? floorPlan.length : floorPlan.width;
-  for (let along = 0; along < extent; along += 1) {
-    const run = findRunStart(floorPlan, along, side);
-    if (!run) continue;
-    const joinedRun = joinRuns(runs.at(-1), run);
-    if (joinedRun) runs.pop();
-    runs.push(joinedRun ?? run);
-  }
-  return runs;
-};
 
 const buildFace = ({ bottom, length, line, side, start }: WallRun, top: number, { frame, tint }: Pattern): Surface => {
   const edge = line - TILE_RADIUS;
@@ -112,7 +72,7 @@ const splitAtDoor = (run: WallRun, entryTile: Tile | undefined): readonly WallRu
 };
 
 export const buildWallSurfaces = (floorPlan: FloorPlan, style: WallStyle): readonly Surface[] => {
-  const top = floorPlan.highestTile + WALL_HEIGHT;
+  const top = findWallTop(floorPlan);
   const westRuns = findWallRuns(floorPlan, 'west');
   const northRuns = findWallRuns(floorPlan, 'north');
   return [

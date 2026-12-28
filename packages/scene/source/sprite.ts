@@ -1,3 +1,5 @@
+import type { FurnitureReference } from '@volt/world';
+
 export interface Frame {
   readonly sheetName: string;
   readonly x: number;
@@ -8,8 +10,7 @@ export interface Frame {
 
 export type Blend = 'normal' | 'add' | 'subtract' | 'darken';
 
-export type SpriteOwner =
-  { readonly kind: 'floorFurniture'; readonly id: number } | { readonly kind: 'avatar'; readonly roomIndex: number };
+export type SpriteOwner = FurnitureReference | { readonly kind: 'avatar'; readonly roomIndex: number };
 
 export interface SpriteImage {
   readonly frame: Frame;
