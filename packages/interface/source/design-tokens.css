@@ -1,0 +1,19 @@
+@layer tokens, foundation, components, theme;
+
+@layer tokens {
+  :root {
+    --color-hotel-backdrop: #0e151c;
+    --color-text-on-backdrop: #f2f5f7;
+    --font-interface: ubuntu, system-ui, sans-serif;
+    --font-size-body: 0.875rem;
+  }
+}
+
+@layer foundation {
+  body {
+    margin: 0;
+    background: var(--color-hotel-backdrop);
+    color: var(--color-text-on-backdrop);
+    font: var(--font-size-body) var(--font-interface);
+  }
+}

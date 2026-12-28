@@ -1,0 +1,49 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import", "promise", "jsx-a11y"],
+  "jsPlugins": ["./tools/code-rules/source/lint-plugin.ts"],
+  "categories": { "correctness": "error", "suspicious": "error", "perf": "error" },
+  "options": { "typeAware": true, "denyWarnings": true, "respectEslintDisableDirectives": false },
+  "rules": {
+    "code-rules/no-vague-names": "error",
+    "code-rules/boolean-name-prefix": "error",
+    "code-rules/no-destructured-props": "error",
+    "complexity": ["error", 8],
+    "curly": ["error", "multi-line"],
+    "eqeqeq": "error",
+    "id-length": ["error", { "min": 2, "exceptions": ["x", "y", "z"], "properties": "never" }],
+    "max-depth": ["error", 3],
+    "max-lines": ["error", 250],
+    "max-lines-per-function": ["error", 50],
+    "max-params": ["error", 3],
+    "no-console": "error",
+    "no-param-reassign": "error",
+    "no-var": "error",
+    "prefer-const": "error",
+    "import/no-cycle": "error",
+    "import/no-default-export": "error",
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
+    "typescript/ban-ts-comment": "error",
+    "typescript/consistent-type-assertions": ["error", { "assertionStyle": "never" }],
+    "typescript/consistent-type-imports": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/no-unsafe-argument": "error",
+    "typescript/no-unsafe-assignment": "error",
+    "typescript/no-unsafe-call": "error",
+    "typescript/no-unsafe-member-access": "error",
+    "typescript/no-unsafe-return": "error",
+    "typescript/only-throw-error": "error",
+    "typescript/prefer-readonly": "error",
+    "typescript/switch-exhaustiveness-check": "error",
+    "unicorn/filename-case": ["error", { "case": "kebabCase" }]
+  },
+  "overrides": [
+    {
+      "files": ["*.config.{js,ts}", "tools/code-rules/source/lint-plugin.ts"],
+      "rules": { "import/no-default-export": "off" }
+    },
+    { "files": ["tools/**"], "rules": { "no-console": "off" } }
+  ]
+}

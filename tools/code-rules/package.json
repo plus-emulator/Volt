@@ -1,0 +1,14 @@
+{
+  "name": "@volt/code-rules",
+  "version": "0.0.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "dependencies": {
+    "@oxlint/plugins": "1.99.0",
+    "oxc-parser": "0.164.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "@volt/interface",
+  "version": "0.0.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "exports": {
+    ".": "./source/index.ts",
+    "./design-tokens.css": "./source/design-tokens.css"
+  },
+  "dependencies": {
+    "@solidjs/web": "2.0.6",
+    "solid-js": "2.0.6"
+  },
+  "devDependencies": {
+    "vite": "8.4.6"
+  }
+}

@@ -1,0 +1,9 @@
+packages:
+  - apps/*
+  - packages/*
+  - tools/*
+engineStrict: true
+minimumReleaseAge: 4320
+minimumReleaseAgeStrict: true
+savePrefix: ""
+strictPeerDependencies: true

@@ -1,0 +1,4 @@
+{
+  "firstRoomModules": ["index.html"],
+  "brotliKilobytes": { "js": 300, "css": 40 }
+}
