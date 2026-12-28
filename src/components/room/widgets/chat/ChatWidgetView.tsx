@@ -46,9 +46,11 @@ export const ChatWidgetView: FC<{}> = (props) => {
     chatMessagesRef.current = chatMessages;
     settingsRef.current = { mode: chatSettings.mode, speed: getScrollSpeed, fontScale };
 
-    const makeRoom = useCallback((chat: ChatBubbleMessage, creationMode: number) => {
+    const makeRoom = useCallback((chat: ChatBubbleMessage, creationMode: number, hasNewText = false) => {
+        if (hasNewText) scroller.markNewText(chat);
+
         pendingRef.current.set(chat, creationMode);
-    }, []);
+    }, [scroller]);
 
     useEffect(() => {
         scroller.configure(chatSettings.mode, getScrollSpeed, fontScale);

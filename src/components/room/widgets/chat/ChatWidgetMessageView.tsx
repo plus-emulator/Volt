@@ -43,7 +43,7 @@ const countTextLines = (element: HTMLElement, lineHeight: number, isTextChanged:
 
 interface ChatWidgetMessageViewProps {
     chat: ChatBubbleMessage;
-    makeRoom: (chat: ChatBubbleMessage, creationMode: number) => void;
+    makeRoom: (chat: ChatBubbleMessage, creationMode: number, hasNewText?: boolean) => void;
     mode?: number;
     bubbleWidth?: number;
     showPointer?: boolean;
@@ -84,6 +84,8 @@ const ChatWidgetMessageViewComponent: FC<ChatWidgetMessageViewProps> = ({
     const anonymous = isNativeAnonymousStyle(chat.styleId);
     // Styles drawn from their AIR regpoints (PooledChatBubble.recreate, AIR PooledChatBubble.as:116-283).
     const airStyle = AIR_CHAT_BUBBLE_STYLES[chat.styleId] ?? null;
+    // style_normal's tint mask ends before the 2px TextField gutter; shirt colour cannot alter the text surface.
+    const nativeTextEnabled = (chat.styleId === 0 || (airStyle?.notification && anonymous)) && fontScale === 1;
 
     // PooledChatBubble adds the pointer to every non-anonymous bubble, so the sprite height the chat flow stacks with
     // (displayedHeight) includes the part of the pointer below the bubble (PooledChatBubble.as:228-233, 356-359).
@@ -149,14 +151,16 @@ const ChatWidgetMessageViewComponent: FC<ChatWidgetMessageViewProps> = ({
 
         updateLineCount(element);
 
-        makeRoomRef.current?.(chat, creationMode);
+        makeRoomRef.current?.(chat, creationMode, true);
     };
 
     useLayoutEffect(() => {
         if (placedTextRef.current === chat.formattedText) return;
 
         placedTextRef.current = chat.formattedText;
-        placeNewText();
+
+        // A native text reports when it is drawn. The old drawing stays until then.
+        if (!nativeTextEnabled) placeNewText();
     }, [chat.formattedText]);
 
     useEffect(() => {
@@ -214,8 +218,6 @@ const ChatWidgetMessageViewComponent: FC<ChatWidgetMessageViewProps> = ({
 
     const messageClassName = `message [overflow-wrap:anywhere] break-words${chat.type === 2 ? ' font-bold' : ''}`;
     const maxBubbleWidth = layout === 'history' ? 335 : bubbleWidth === RoomChatSettings.CHAT_BUBBLE_WIDTH_THIN ? 240 : bubbleWidth === RoomChatSettings.CHAT_BUBBLE_WIDTH_WIDE ? 2000 : 350;
-    // style_normal's tint mask ends before the 2px TextField gutter; shirt colour cannot alter the text surface.
-    const nativeTextEnabled = (chat.styleId === 0 || (airStyle?.notification && anonymous)) && fontScale === 1;
     const unlimitedHeight = getNativeChatGeometry(chat.styleId).unlimitedHeight;
 
     if (airStyle) {
