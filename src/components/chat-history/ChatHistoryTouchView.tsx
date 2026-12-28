@@ -143,6 +143,7 @@ export const ChatHistoryTouchView: FC<ChatHistoryTouchViewProps> = ({ chatHistor
                                     <SpeechVisibilityIndicator color={entry.speechIndicatorColor} inline />
                                     {!entry.hideUsername && <b onClick={pluginMenu.open ? (event) => pluginMenu.open(event, chatNameTarget(entry)) : undefined}>{entry.name}: </b>}
                                     <span dangerouslySetInnerHTML={{ __html: SanitizeChatHtml(entry.changedMessage ?? entry.message ?? '') }} />
+                                    {!!entry.originalText && <div className="volt-chat-history-line-original">{entry.originalText}</div>}
                                 </div>
                                 {copiedIndex === index && <span className="volt-chat-history-line-copied">{localizeWithFallback('generic.copied', 'Copied')}</span>}
                             </div>

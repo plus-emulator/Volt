@@ -423,6 +423,12 @@ html[data-volt-chat-open][data-volt-keyboard='open'] .volt-chat-viewer {
     overflow-wrap: anywhere;
 }
 
+.volt-chat-history-line-original {
+    color: #77756d;
+    font-size: 11px;
+    line-height: 14px;
+}
+
 .volt-chat-history-line.is-whisper .volt-chat-history-line-text {
     font-style: italic;
 }
