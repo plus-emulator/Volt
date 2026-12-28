@@ -11,19 +11,27 @@ import { findTile } from './find-tile.ts';
 import { type Point, projectPosition } from './projection.ts';
 import type { Sprite, SpriteOwner } from './sprite.ts';
 import { buildSurfaces, type RoomSurfaces } from './surfaces/build-surfaces.ts';
+import type { Landscape } from './surfaces/landscape.ts';
 import type { SceneLayer } from './surfaces/surface.ts';
 import type { SurfacePatterns } from './surfaces/surface-patterns.ts';
 import { placeTileCursor } from './surfaces/tile-cursor.ts';
+import { WindowScenery } from './surfaces/window-scenery.ts';
 
 interface ArtSource {
   readonly isOpaque: OpacityTest;
   readonly loadFigureArt: (figure: string) => Promise<FigureArt | undefined>;
   readonly loadFurnitureLook: FurnitureLookLoader;
+  readonly loadLandscapes: () => Promise<ReadonlyMap<string, Landscape>>;
   readonly loadSurfacePatterns: () => Promise<SurfacePatterns>;
 }
 
 const DOORSTEP = 0.5;
-const EMPTY_PATTERNS: SurfacePatterns = { floors: new Map(), walls: new Map(), tileCursor: undefined };
+const EMPTY_PATTERNS: SurfacePatterns = {
+  floors: new Map(),
+  walls: new Map(),
+  masks: new Map(),
+  tileCursor: undefined,
+};
 
 const sortByDepth = (sprites: readonly Sprite[]): readonly Sprite[] =>
   sprites.toSorted((first, second) => second.depth - first.depth);
@@ -38,6 +46,7 @@ export class RoomScene {
   readonly #wallFurniture: FurnitureDisplay;
   readonly #avatars: AvatarCast;
   #patterns = EMPTY_PATTERNS;
+  readonly #scenery: WindowScenery;
   #surfaces: RoomSurfaces | undefined;
   #layers: readonly SceneLayer[] = [];
   #pointedTile: Tile | undefined;
@@ -63,6 +72,7 @@ export class RoomScene {
     });
     this.floorCarrier = new FloorCarrier(room, this.#floorFurniture);
     this.wallCarrier = new WallCarrier(room, this.#wallFurniture);
+    this.#scenery = new WindowScenery(room, artSource.loadLandscapes, () => this.#refresh());
     this.#avatars = new AvatarCast(room, artSource.loadFigureArt, onChange);
     room.subscribe((change) => this.#follow(change));
     void this.#loadPatterns();
@@ -73,7 +83,12 @@ export class RoomScene {
   }
 
   get nextChangeAt(): number {
-    return Math.min(this.#floorFurniture.nextChangeAt, this.#wallFurniture.nextChangeAt, this.#avatars.nextChangeAt);
+    return Math.min(
+      this.#floorFurniture.nextChangeAt,
+      this.#wallFurniture.nextChangeAt,
+      this.#scenery.nextChangeAt,
+      this.#avatars.nextChangeAt,
+    );
   }
 
   findOwnerAt(point: Point): SpriteOwner | undefined {
@@ -107,8 +122,10 @@ export class RoomScene {
     const hasFloorChange = this.#floorFurniture.update(now);
     const hasWallChange = this.#wallFurniture.update(now);
     const hasAvatarChange = this.#avatars.update(now);
-    if (!this.#isStale && !hasFloorChange && !hasWallChange && !hasAvatarChange) return;
+    const hasSceneryChange = this.#scenery.nextChangeAt <= now;
+    if (!this.#isStale && !hasSceneryChange && !hasFloorChange && !hasWallChange && !hasAvatarChange) return;
     this.#surfaces ??= buildSurfaces(this.#room, this.#patterns);
+    this.#scenery.update(this.#wallFurniture.placedFurniture, this.#patterns.masks, now);
     this.#layers = this.#arrangeLayers(this.#surfaces);
     this.#isStale = false;
   }
@@ -159,8 +176,8 @@ export class RoomScene {
       (this.#isInDoorway(position) ? doorwaySprites : interiorSprites).push(...sprites);
     }
     return [
-      { surfaces: doorway, sprites: sortByDepth(doorwaySprites) },
-      { surfaces: interior, sprites: sortByDepth(interiorSprites) },
+      { surfaces: doorway, windowViews: undefined, sprites: sortByDepth(doorwaySprites) },
+      { surfaces: interior, windowViews: this.#scenery.windowViews, sprites: sortByDepth(interiorSprites) },
     ];
   }
 

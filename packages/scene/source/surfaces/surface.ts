@@ -18,8 +18,14 @@ export interface Surface {
   readonly tint: number;
 }
 
+export interface WindowViews {
+  readonly openings: readonly Surface[];
+  readonly views: readonly Surface[];
+}
+
 export interface SceneLayer {
   readonly surfaces: readonly Surface[];
+  readonly windowViews: WindowViews | undefined;
   readonly sprites: readonly Sprite[];
 }
 

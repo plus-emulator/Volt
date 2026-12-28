@@ -2,7 +2,7 @@ import type { FloorPlan, Tile } from '@volt/world';
 
 const WALL_HEIGHT = 3.6;
 
-type WallSide = 'west' | 'north';
+export type WallSide = 'west' | 'north';
 
 export interface WallRun {
   readonly side: WallSide;

@@ -4,7 +4,9 @@ import {
   type Frame,
   type FurnitureArt,
   type FurnitureLookLoader,
+  type Landscape,
   readFurnitureArt,
+  readLandscapes,
   readSpriteAssets,
   readSurfacePatterns,
   type SpriteAsset,
@@ -14,6 +16,7 @@ import {
 import type { FurnitureNames } from './furniture-names.ts';
 
 const ROOM_SHEET = 'room';
+const LANDSCAPE_SHEET = 'landscape';
 const BODY_BUNDLE = 'hh_human_body';
 const POSTER_NAME = 'poster';
 const HALF_OPAQUE = 128;
@@ -47,6 +50,12 @@ export class RoomArt {
 
   readonly loadSurfacePatterns = async (): Promise<SurfacePatterns> =>
     readSurfacePatterns(ROOM_SHEET, await this.#loadDescription(ROOM_SHEET, `${this.#assetUrl}/packed/room.hab`));
+
+  readonly loadLandscapes = async (): Promise<ReadonlyMap<string, Landscape>> =>
+    readLandscapes(
+      LANDSCAPE_SHEET,
+      await this.#loadDescription(LANDSCAPE_SHEET, `${this.#assetUrl}/packed/landscape.hab`),
+    );
 
   readonly loadFigureArt = (figure: string): Promise<FigureArt> => {
     const knownArt = this.#figureArt.get(figure);

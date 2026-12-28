@@ -11,7 +11,7 @@ const TINT_FLOAT = 13;
 const INITIAL_CAPACITY = 256;
 const OPAQUE = 0xff;
 
-export type BlendGroup = 'over' | 'subtract' | 'darken';
+export type BlendGroup = 'over' | 'subtract' | 'darken' | 'opening' | 'view';
 
 export interface InstanceRun {
   readonly blendGroup: BlendGroup;
@@ -47,15 +47,23 @@ export class InstanceBuffer {
   fill(layers: readonly SceneLayer[], atlas: FrameAtlas): void {
     this.#count = 0;
     this.#runs = [];
-    for (const { sprites, surfaces } of layers) {
-      for (const surface of surfaces) this.#addSurface(surface, atlas);
+    for (const { sprites, surfaces, windowViews } of layers) {
+      this.#addSurfaces(surfaces, 'over', atlas);
+      if (windowViews) {
+        this.#addSurfaces(windowViews.openings, 'opening', atlas);
+        this.#addSurfaces(windowViews.views, 'view', atlas);
+      }
       for (const sprite of sprites) {
         for (const image of sprite.images) this.#addImage(sprite, image, atlas);
       }
     }
   }
 
-  #addSurface(surface: Surface, atlas: FrameAtlas): void {
+  #addSurfaces(surfaces: readonly Surface[], blendGroup: BlendGroup, atlas: FrameAtlas): void {
+    for (const surface of surfaces) this.#addSurface(surface, blendGroup, atlas);
+  }
+
+  #addSurface(surface: Surface, blendGroup: BlendGroup, atlas: FrameAtlas): void {
     this.#reserveInstance();
     const { across, down, frame, origin, textureHeight, textureWidth, textureX, textureY, tint } = surface;
     this.#floats.set(
@@ -65,7 +73,7 @@ export class InstanceBuffer {
     const area = frame ? atlas.locate(frame) : undefined;
     if (frame && area) this.#setAtlasArea(frame, area, 'normal');
     else this.#shorts.fill(0, this.#atlasShort, this.#atlasShort + ATLAS_SHORTS);
-    this.#finishInstance(packTint(tint, 1), 'over');
+    this.#finishInstance(packTint(tint, 1), blendGroup);
   }
 
   #addImage({ x, y }: Sprite, image: SpriteImage, atlas: FrameAtlas): void {

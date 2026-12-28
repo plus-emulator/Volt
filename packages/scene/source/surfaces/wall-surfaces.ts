@@ -16,7 +16,11 @@ interface WallStyle {
   readonly entryTile: Tile | undefined;
 }
 
-const buildFace = ({ bottom, length, line, side, start }: WallRun, top: number, { frame, tint }: Pattern): Surface => {
+export const buildFace = (
+  { bottom, length, line, side, start }: WallRun,
+  top: number,
+  { frame, tint }: Pattern,
+): Surface => {
   const edge = line - TILE_RADIUS;
   const isWest = side === 'west';
   return {

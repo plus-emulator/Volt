@@ -6,5 +6,6 @@ export { type Point, projectPosition, unprojectPoint } from './projection.ts';
 export { RoomScene } from './room-scene.ts';
 export type { Blend, Frame, Sprite, SpriteImage, SpriteOwner } from './sprite.ts';
 export { readSpriteAssets, type SpriteAsset } from './sprite-asset.ts';
+export { type Landscape, readLandscapes } from './surfaces/landscape.ts';
 export type { SceneLayer, Surface } from './surfaces/surface.ts';
 export { readSurfacePatterns, type SurfacePatterns } from './surfaces/surface-patterns.ts';

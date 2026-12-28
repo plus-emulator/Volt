@@ -1,6 +1,8 @@
-import { type JsonObject, readNumber, readObject, readObjects, readText } from '../json-object.ts';
+import { readNumber, readObject, readObjects, readText } from '../json-object.ts';
 import type { Frame } from '../sprite.ts';
 import { readSpriteAssets, type SpriteAsset } from '../sprite-asset.ts';
+import type { SidedAsset } from './landscape.ts';
+import { findTextureNames, nameSides, readFirst } from './material-textures.ts';
 
 const PATTERN_SIZE = 64;
 const WHITE = 0xffffff;
@@ -13,21 +15,11 @@ export interface Pattern {
 export interface SurfacePatterns {
   readonly floors: ReadonlyMap<string, Pattern>;
   readonly walls: ReadonlyMap<string, Pattern>;
+  readonly masks: ReadonlyMap<string, SidedAsset>;
   readonly tileCursor: SpriteAsset | undefined;
 }
 
 export const PLAIN_PATTERN: Pattern = { frame: undefined, tint: WHITE };
-
-const findById = (entries: unknown, id: unknown): JsonObject =>
-  readObjects(entries).find((entry) => entry['id'] === id) ?? {};
-
-const readFirst = (entries: unknown): JsonObject => readObjects(entries)[0] ?? {};
-
-const findTextureName = ({ materials, textures }: JsonObject, materialId: unknown): string => {
-  const matrix = readFirst(findById(materials, materialId)['matrices']);
-  const cell = readFirst(readFirst(matrix['columns'])['cells']);
-  return readText(readFirst(findById(textures, cell['textureId'])['bitmaps'])['assetName'], '');
-};
 
 export const readSurfacePatterns = (sheetName: string, description: unknown): SurfacePatterns => {
   const assets = readSpriteAssets(sheetName, description);
@@ -37,15 +29,24 @@ export const readSurfacePatterns = (sheetName: string, description: unknown): Su
       readObjects(surfaces['planes']).map(({ id, visualizations }) => {
         const visualization = readObjects(visualizations).find(({ size }) => size === PATTERN_SIZE) ?? {};
         const { color, materialId } = readFirst(visualization['allLayers']);
-        const textureName = findTextureName(surfaces, materialId);
+        const { west: textureName } = findTextureNames(surfaces, materialId);
         return [readText(id, ''), { frame: assets.get(textureName)?.frame, tint: readNumber(color, WHITE) }];
       }),
     );
   };
-  const { floorData: floorSection, wallData: wallSection } = readObject(readObject(description)['roomVisualization']);
+  const {
+    floorData: floorSection,
+    maskData: maskSection,
+    wallData: wallSection,
+  } = readObject(readObject(description)['roomVisualization']);
+  const masks = readObjects(readObject(maskSection)['masks']).map(({ id, visualizations }) => {
+    const { north, west } = nameSides(readFirst(visualizations)['bitmaps']);
+    return [readText(id, ''), { west: assets.get(west), north: assets.get(north) }] as const;
+  });
   return {
     floors: readPatterns(floorSection),
     walls: readPatterns(wallSection),
+    masks: new Map(masks),
     tileCursor: assets.get('tile_cursor'),
   };
 };

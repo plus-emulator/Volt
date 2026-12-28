@@ -55,6 +55,10 @@ export class FurnitureDisplay {
     return this.#placedFurniture.values().flatMap(({ sprites }) => sprites);
   }
 
+  get placedFurniture(): IteratorObject<PlacedFurniture> {
+    return this.#placedFurniture.values();
+  }
+
   get nextChangeAt(): number {
     return this.#placedFurniture
       .values()

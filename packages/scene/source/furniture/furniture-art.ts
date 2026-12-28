@@ -28,6 +28,7 @@ export interface FurnitureArt {
   readonly angle: number;
   readonly size: FurnitureSize;
   readonly rotations: readonly number[];
+  readonly maskName: string;
   readonly directions: ReadonlyMap<number, readonly Layer[]>;
   readonly colors: ReadonlyMap<number, ReadonlyMap<number, number>>;
   readonly animations: ReadonlyMap<number, Animation>;
@@ -87,6 +88,7 @@ export const readFurnitureArt = (name: string, description: unknown): FurnitureA
     angle: readNumber(angle, FULL_TURN),
     size: readSize(logic),
     rotations: readRotations(logic),
+    maskName: readText(readObject(logic)['maskType'], ''),
     directions: mapNumberedEntries(directions, (direction) => readLayers(direction['layers'], commonLayers)),
     colors: mapNumberedEntries(colors, readLayerColors),
     animations: readAnimations(animations),

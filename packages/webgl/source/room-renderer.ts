@@ -22,7 +22,7 @@ export class RoomRenderer {
   #drawnCamera: Camera | undefined;
 
   constructor(canvas: HTMLCanvasElement, findSheet: (sheetName: string) => PixelSheet | undefined) {
-    const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false });
+    const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: true });
     if (!gl) throw new Error('This browser has no WebGL2');
     this.#gl = gl;
     this.#findSheet = findSheet;
@@ -52,10 +52,11 @@ export class RoomRenderer {
     this.#drawnCamera = camera;
     const gl = this.#gl;
     gl.viewport(0, 0, gl.canvas.width, gl.canvas.height);
-    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
     this.#graphics.program.setCamera(camera);
     for (const { blendGroup, count, start } of this.#instances.runs) {
       this.#chooseBlending(blendGroup);
+      this.#chooseStencil(blendGroup);
       this.#graphics.program.describeInstances(start);
       gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, QUAD_VERTICES, count);
     }
@@ -75,10 +76,18 @@ export class RoomRenderer {
 
   #chooseBlending(blendGroup: BlendGroup): void {
     const gl = this.#gl;
-    const isOver = blendGroup === 'over';
+    const isOver = blendGroup !== 'subtract' && blendGroup !== 'darken';
     gl.blendFunc(gl.ONE, isOver ? gl.ONE_MINUS_SRC_ALPHA : gl.ONE);
     if (isOver) gl.blendEquation(gl.FUNC_ADD);
     else gl.blendEquation(blendGroup === 'darken' ? gl.MIN : gl.FUNC_REVERSE_SUBTRACT);
+  }
+
+  #chooseStencil(blendGroup: BlendGroup): void {
+    const gl = this.#gl;
+    const isOpening = blendGroup === 'opening';
+    gl.colorMask(!isOpening, !isOpening, !isOpening, !isOpening);
+    gl.stencilFunc(isOpening || blendGroup !== 'view' ? gl.ALWAYS : gl.EQUAL, 1, 1);
+    gl.stencilOp(gl.KEEP, gl.KEEP, isOpening ? gl.REPLACE : gl.KEEP);
   }
 
   #createGraphics(): GraphicsState {
@@ -90,6 +99,7 @@ export class RoomRenderer {
       gl.vertexAttribDivisor(attribute, 1);
     }
     gl.enable(gl.BLEND);
+    gl.enable(gl.STENCIL_TEST);
     gl.clearColor(0, 0, 0, 1);
     return graphics;
   }

@@ -20,5 +20,6 @@ void main() {
     texel = texelFetch(atlas, ivec3(ivec2(frameArea.xy) + framePoint, framePageAndGlow.x), 0);
   }
   vec4 shaded = texel * frameTint;
+  if (shaded.a == 0.0) discard;
   color = vec4(shaded.rgb * shaded.a, framePageAndGlow.y == 1u ? 0.0 : shaded.a);
 }

@@ -1,0 +1,117 @@
+import type { FloorPlan, Position } from '@volt/world';
+import { type Point, projectPosition } from '../projection.ts';
+import type { SpriteAsset } from '../sprite-asset.ts';
+import type { Landscape, SidedAsset } from './landscape.ts';
+import { PIXELS_PER_TILE, type Surface, TILE_RADIUS, type WindowViews } from './surface.ts';
+import { PLAIN_PATTERN } from './surface-patterns.ts';
+import { findWallRuns, findWallTop, type WallRun, type WallSide } from './wall-runs.ts';
+import { buildFace } from './wall-surfaces.ts';
+
+const WHITE = 0xffffff;
+const MILLISECONDS_PER_SECOND = 1000;
+const WALL_SLOPES: Readonly<Record<WallSide, number>> = { west: -0.5, north: 0.5 };
+
+export interface RoomWindow {
+  readonly side: WallSide;
+  readonly position: Position;
+  readonly maskName: string;
+}
+
+interface ViewOptions {
+  readonly floorPlan: FloorPlan;
+  readonly masks: ReadonlyMap<string, SidedAsset>;
+  readonly landscape: Landscape;
+  readonly now: number;
+}
+
+interface Backdrop {
+  readonly face: Surface;
+  readonly side: WallSide;
+  readonly distance: number;
+  readonly landscapeWidth: number;
+}
+
+const placeOnWall = (corner: Point, side: WallSide, { frame, isFlipped, offsetX, offsetY }: SpriteAsset): Surface => {
+  const slope = WALL_SLOPES[side];
+  return {
+    origin: { x: corner.x + offsetX, y: corner.y + offsetX * slope + offsetY },
+    across: { x: frame.width, y: frame.width * slope },
+    down: { x: 0, y: frame.height },
+    frame,
+    textureX: isFlipped ? frame.width : 0,
+    textureY: 0,
+    textureWidth: isFlipped ? -frame.width : frame.width,
+    textureHeight: frame.height,
+    tint: WHITE,
+  };
+};
+
+const alignToFloor = ({ distance, face, side }: Backdrop, assets: SidedAsset | undefined): readonly Surface[] => {
+  const asset = assets?.[side];
+  if (!asset) return [];
+  const { frame, isFlipped } = asset;
+  const shownHeight = Math.min(frame.height, face.textureHeight);
+  return [
+    {
+      ...face,
+      origin: { x: face.origin.x, y: face.origin.y + face.textureHeight - shownHeight },
+      down: { x: 0, y: shownHeight },
+      frame,
+      textureX: isFlipped ? -distance : distance,
+      textureY: frame.height - shownHeight,
+      textureWidth: isFlipped ? -face.textureWidth : face.textureWidth,
+      textureHeight: shownHeight,
+      tint: face.tint,
+    },
+  ];
+};
+
+const floatClouds = (
+  { distance, face, landscapeWidth, side }: Backdrop,
+  { clouds }: Landscape,
+  now: number,
+): readonly Surface[] =>
+  clouds.flatMap(({ asset, tilesPerSecond, x, y }) => {
+    const drift = (tilesPerSecond * PIXELS_PER_TILE * now) / MILLISECONDS_PER_SECOND;
+    const left = Math.trunc((x * landscapeWidth + drift) % landscapeWidth) - distance;
+    const offsetY = Math.trunc(y * face.textureHeight);
+    return [left, left - landscapeWidth]
+      .filter((offsetX) => offsetX > -asset.frame.width && offsetX < face.textureWidth)
+      .map((offsetX) => placeOnWall(face.origin, side, { ...asset, offsetX, offsetY }));
+  });
+
+const hasWindow = ({ length, line, side, start }: WallRun, windows: readonly RoomWindow[]): boolean =>
+  windows.some(({ position, side: windowSide }) => {
+    const [across, along] = windowSide === 'west' ? [position.x, position.y] : [position.y, position.x];
+    const first = start - TILE_RADIUS;
+    return side === windowSide && across === line - TILE_RADIUS && along >= first && along <= first + length;
+  });
+
+export const buildWindowViews = (
+  windows: readonly RoomWindow[],
+  { floorPlan, landscape, masks, now }: ViewOptions,
+): WindowViews => {
+  const top = findWallTop(floorPlan);
+  const runs = [...findWallRuns(floorPlan, 'west').toReversed(), ...findWallRuns(floorPlan, 'north')];
+  const landscapeWidth = runs.reduce((width, { length }) => width + length * PIXELS_PER_TILE, 0);
+  const views: Surface[] = [];
+  let distance = 0;
+  for (const run of runs) {
+    const face = buildFace(run, top, PLAIN_PATTERN);
+    if (hasWindow(run, windows)) {
+      const backdrop = { face, side: run.side, distance, landscapeWidth };
+      views.push(
+        { ...face, tint: landscape.tint },
+        ...alignToFloor(backdrop, landscape.sky),
+        ...floatClouds(backdrop, landscape, now),
+        ...alignToFloor(backdrop, landscape.skyline),
+      );
+    }
+    distance += face.textureWidth;
+  }
+  const openings = windows.flatMap(({ maskName, position, side }) => {
+    const mask = masks.get(maskName)?.[side];
+    return mask ? [placeOnWall(projectPosition(position), side, mask)] : [];
+  });
+  return { openings, views };
+};
