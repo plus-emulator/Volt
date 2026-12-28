@@ -23,6 +23,8 @@ export class ChatBubbleMessage {
     // changing the setting never resizes bubbles already on screen.
     public textSize: ChatTextSize = null;
     public imageScale: number = 1;
+    /** What the speaker wrote, once a plugin changed the text. */
+    public originalText: string = null;
     /** Where the speaker stood: the bubble keeps its place over this spot when the view moves or zooms. */
     public roomLocation: IVector3D = null;
 

@@ -23,11 +23,13 @@ export const ChatHistoryBubbleView: FC<{ entry: IChatEntry }> = ({ entry }) => {
     }, [storedImage, entry.look]);
 
     const chat = useMemo(() => {
+        const text = entry.changedMessage ?? entry.message ?? '';
         const message = new ChatBubbleMessage(
-            entry.entityId, 100, entry.roomId, entry.message ?? '', SanitizeChatHtml(entry.message ?? ''), entry.name,
+            entry.entityId, 100, entry.roomId, text, SanitizeChatHtml(text), entry.name,
             null, entry.chatType ?? 0, entry.style ?? 0, storedImage || restoredImage, entry.color
         );
         message.imageScale = 2;
+        message.originalText = entry.originalText ?? null;
         message.textSize = entry.textSize ?? 's';
         message.hideUsername = entry.hideUsername ?? false;
         message.speechIndicatorColor = entry.speechIndicatorColor ?? -1;

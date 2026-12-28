@@ -213,6 +213,7 @@ export class NativeChatScroller {
             chat.left = existing.writtenLeft;
             chat.top = existing.writtenTop;
             if (chat.elementRef) chat.elementRef.style.visibility = this.clock - existing.created > 150 ? 'visible' : 'hidden';
+            if (chat.originalText !== null) this.settleNow();
             return;
         }
         const line = mode === 1;
@@ -251,6 +252,20 @@ export class NativeChatScroller {
         this.writeVisual(bubble, initialX, body.y - overlap.y);
         if (chat.elementRef) chat.elementRef.style.visibility = 'hidden';
         if (line) this.lastScroll = this.clock;
+    }
+
+    // A changed text takes its place, and pushes its neighbours, at once. The usual slow move would leave it over them.
+    private settleNow() {
+        this.settled = this.simulate();
+        for (const bubble of this.bubbles) {
+            if (!bubble.chat) continue;
+            const shiftX = Math.trunc(bubble.body.x - bubble.overlap.x) - bubble.targetX;
+            const shiftY = Math.trunc(bubble.body.y - bubble.overlap.y) - bubble.targetY;
+            if (!shiftX && !shiftY) continue;
+            bubble.visualX += shiftX; bubble.startX += shiftX; bubble.targetX += shiftX;
+            bubble.visualY += shiftY; bubble.startY += shiftY; bubble.targetY += shiftY;
+            this.writeVisual(bubble, bubble.visualX, bubble.visualY);
+        }
     }
 
     private moveX(bubble: Collider, amount: number) {

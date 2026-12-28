@@ -145,6 +145,7 @@ export const ChatWidgetView: FC<{}> = (props) => {
                         measuredByMakeRoom
                         imageUrl={chat.imageUrl}
                         color={chat.color}
+                        formattedText={chat.formattedText}
                     />
                 ))}
             {chatWindowEnabled && <ChatWidgetWindowView />}
