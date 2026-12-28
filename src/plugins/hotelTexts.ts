@@ -6,21 +6,28 @@ const LARGEST_BATCH = 2_000;
 const LONGEST_SOURCE = 4_000;
 const LONGEST_REPLACEMENT = 8_000;
 const HAS_LETTER = /\p{L}/u;
-const TAG = /<[^>]*>/g;
-const QUOTED_VALUE = /"[^"]*"|'[^']*'/g;
-/** A `<` that can become a tag when Volt puts more text after it. */
-const OPEN_TAG = /<(?![\s\d=-])/;
+/** Values that the client opens, parses or uses as a command or a key. */
+const LOGIC_TEXT = /^[\s\p{C}]*(?:event:|https?:\/\/|[/:])|\$\{|%\{|<!/iu;
+/** A path, a file name or a code: no white space, and a slash or an underscore. */
+const CODE_TEXT = /^\S*[/_]\S*$/;
+const TAG = /<\/?[a-z][a-z\d]*(?:\s+[a-z][a-z-]*(?:\s*=\s*(?:"[^"<>]*"|'[^'<>]*'|[^\s"'<>=`]+))?)*\s*\/?>/gi;
+/** A `<` that starts a tag, or that can start one when Volt puts more text after it. */
+const OPEN_TAG = /<(?![\s\d=<-])/;
+const PLACEHOLDER = /%[\w.-]+%/g;
+/** Some windows also read a backslash and a letter as a line break. */
+const LINE_BREAK = /\r\n|\r|\n|\\[rn]/g;
 
 interface MissingListener {
+    pluginId: string;
     handler: (texts: string[]) => void;
+    /** The texts that this handler does not need again. */
+    seen: Set<string>;
     queue: string[];
 }
 
 const replacementsByPlugin = new Map<string, Map<string, string>>();
 /** The replacements of all plugins. The first plugin in the order of the ids wins. */
 let replacements: ReadonlyMap<string, string> = new Map();
-let shownTexts: ReadonlySet<string> = new Set();
-const reportedTexts = new Set<string>();
 const missingListeners: MissingListener[] = [];
 const revisionListeners = new Set<() => void>();
 let revision = 0;
@@ -28,17 +35,28 @@ let timer = 0;
 let areTextsChanged = false;
 let isSearching = false;
 
-/** The text to show for a text of the hotel. Never give it a text that a player wrote. */
+const splitTags = (text: string) => ({ tags: text.match(TAG) ?? [], words: text.split(TAG) });
+
+/** False for a text that is logic and not words to read, and for a text whose tags are not safe to tell from its words. */
+const canReplace = (text: string) =>
+    text.length <= LONGEST_SOURCE && HAS_LETTER.test(text) && !LOGIC_TEXT.test(text) && !CODE_TEXT.test(text.trim()) && !splitTags(text).words.some((words) => OPEN_TAG.test(words));
+
+/** The text to show for a text of the hotel. Never give it a text that a player wrote, or a text that it already gave. */
 export const hotelText = (text: string) => {
-    if (!text || shownTexts.has(text)) return text;
+    if (!text) return text;
 
     const replacement = replacements.get(text);
 
-    if (replacement !== undefined) return replacement;
+    if (replacement !== undefined || isSearching) return replacement ?? text;
 
-    if (missingListeners.length && !isSearching && !reportedTexts.has(text) && text.length <= LONGEST_SOURCE && HAS_LETTER.test(text)) {
-        reportedTexts.add(text);
-        for (const { queue } of missingListeners) queue.push(text);
+    for (const { seen, queue } of missingListeners) {
+        if (seen.has(text)) continue;
+
+        seen.add(text);
+
+        if (!canReplace(text)) continue;
+
+        queue.push(text);
         startBatch();
     }
 
@@ -56,13 +74,18 @@ export const searchHotelTexts = <T>(search: () => T): T => {
     }
 };
 
+const updateFilter = () => GetLocalizationManager().setTextFilter?.(replacements.size || missingListeners.length ? hotelText : null);
+
 const applyChanges = () => {
     const inPluginOrder = [...replacementsByPlugin].sort(([a], [b]) => a.localeCompare(b));
+    const merged = new Map(inPluginOrder.reverse().flatMap(([, own]) => [...own]));
 
     areTextsChanged = false;
-    replacements = new Map(inPluginOrder.reverse().flatMap(([, own]) => [...own]));
-    shownTexts = new Set(replacements.values());
-    GetLocalizationManager().setTextFilter(replacements.size || missingListeners.length ? hotelText : null);
+
+    if (merged.size === replacements.size && [...merged].every(([source, replacement]) => replacements.get(source) === replacement)) return;
+
+    replacements = merged;
+    updateFilter();
     revision++;
     for (const listener of [...revisionListeners]) listener();
 };
@@ -73,7 +96,7 @@ const runBatch = () => {
     if (areTextsChanged) applyChanges();
 
     for (const { handler, queue } of [...missingListeners]) {
-        const texts = queue.splice(0, LARGEST_BATCH).filter((text) => !replacements.has(text) && !shownTexts.has(text));
+        const texts = queue.splice(0, LARGEST_BATCH).filter((text) => !replacements.has(text));
 
         if (texts.length) handler(texts);
         if (queue.length) startBatch();
@@ -89,71 +112,73 @@ const textsChanged = () => {
     startBatch();
 };
 
-/** The tags of a text in a fixed order, and the text after the last tag. Outside the tags, a `<` can only be in that text. */
-const readMarkup = (text: string) => {
-    const end = text.lastIndexOf('>') + 1;
+const countPart = (text: string, part: string | RegExp) => text.split(part).length - 1;
 
-    return { tags: (text.slice(0, end).match(TAG) ?? []).sort(), rest: text.slice(end) };
-};
+const isSameList = (a: string[], b: string[]) => a.length === b.length && a.every((value, index) => value === b[index]);
 
-/** Hotel texts are drawn as HTML with links that run client actions, so a replacement never adds or changes a tag. */
+/** Hotel texts are drawn as HTML with links that run client actions, so a replacement never adds, changes or moves a tag. */
 const hasSameMarkup = (source: string, replacement: string) => {
-    const from = readMarkup(source);
-    const to = readMarkup(replacement);
+    const from = splitTags(source);
+    const to = splitTags(replacement);
 
-    // A `>` inside a quoted value ends the tag too early here, so the rest of that value would count as text.
-    if (from.tags.some((tag) => /["']/.test(tag.replace(QUOTED_VALUE, '')))) return false;
-
-    if (from.tags.length !== to.tags.length || from.tags.some((tag, index) => tag !== to.tags[index])) return false;
-
-    return !to.rest.includes('<') || (from.rest.includes('<') && !OPEN_TAG.test(to.rest));
+    return (
+        isSameList(from.tags, to.tags) &&
+        !to.words.some((words) => OPEN_TAG.test(words)) &&
+        countPart(replacement, '<') <= countPart(source, '<') &&
+        countPart(replacement, LINE_BREAK) <= countPart(source, LINE_BREAK)
+    );
 };
+
+const readPlaceholders = (text: string) => (text.match(PLACEHOLDER) ?? []).sort();
 
 const isUsable = (source: string, replacement: unknown): replacement is string =>
     typeof replacement === 'string' &&
-    !!source.trim() &&
     !!replacement.trim() &&
     replacement !== source &&
-    source.length <= LONGEST_SOURCE &&
     replacement.length <= LONGEST_REPLACEMENT &&
+    canReplace(source) &&
+    !LOGIC_TEXT.test(replacement) &&
+    isSameList(readPlaceholders(source), readPlaceholders(replacement)) &&
     hasSameMarkup(source, replacement);
 
 /** Gives how many replacements Volt took. */
 export const replaceHotelTexts = (pluginId: string, entries: Record<string, unknown>) => {
     const usable = Object.entries(entries).filter((entry): entry is [string, string] => isUsable(...entry));
 
-    if (usable.length) {
-        replacementsByPlugin.set(pluginId, new Map([...(replacementsByPlugin.get(pluginId) ?? []), ...usable]));
-        textsChanged();
-    }
+    if (!usable.length) return 0;
+
+    const own = replacementsByPlugin.get(pluginId) ?? new Map<string, string>();
+
+    for (const [source, replacement] of usable) own.set(source, replacement);
+
+    replacementsByPlugin.set(pluginId, own);
+    textsChanged();
 
     return usable.length;
 };
 
-export const removeHotelTexts = (pluginId: string) => {
-    replacementsByPlugin.delete(pluginId);
-    textsChanged();
+/** Removes the replacements of a plugin. From now on Volt reports each missing text to this plugin again. */
+export const clearHotelTexts = (pluginId: string) => {
+    if (replacementsByPlugin.delete(pluginId)) textsChanged();
+
+    for (const listener of missingListeners) {
+        if (listener.pluginId !== pluginId) continue;
+
+        listener.seen.clear();
+        listener.queue.length = 0;
+    }
 };
 
-/** From now on Volt reports each missing text again. */
-export const forgetReportedTexts = () => {
-    reportedTexts.clear();
-    for (const listener of missingListeners) listener.queue.length = 0;
-};
-
-/** A new handler also gets the texts that Volt already reported to others. Gives the step that removes the handler. */
-export const addMissingTextsHandler = (handler: (texts: string[]) => void) => {
-    const listener: MissingListener = { handler, queue: [...reportedTexts] };
+/** The handler gets the missing texts that Volt looks up from now on. Gives the step that removes the handler. */
+export const addMissingTextsHandler = (pluginId: string, handler: (texts: string[]) => void) => {
+    const listener: MissingListener = { pluginId, handler, seen: new Set(), queue: [] };
 
     missingListeners.push(listener);
-    textsChanged();
+    updateFilter();
 
     return () => {
         missingListeners.splice(missingListeners.indexOf(listener), 1);
-
-        if (!missingListeners.length) reportedTexts.clear();
-
-        textsChanged();
+        updateFilter();
     };
 };
 

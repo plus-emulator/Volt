@@ -29,7 +29,7 @@ import { LocalizeBadgeDescription } from '../api/utils/LocalizeBadgeDescription'
 import { folderFileUrl, isComponent, isPlainObject, versionedUrl } from './loading';
 import { addChatFieldKeyHandler, setChatFieldPopup, setChatFieldText, useChatFieldState } from './chatField';
 import { setChatLineText } from './chatLines';
-import { addMissingTextsHandler, forgetReportedTexts, removeHotelTexts, replaceHotelTexts } from './hotelTexts';
+import { addMissingTextsHandler, clearHotelTexts, replaceHotelTexts } from './hotelTexts';
 import { addChatCommand, changedText, COMMAND_RULE, escapeHtml, installLinkHooks, isOwnCommand } from './pluginExtensions';
 import { addEventListener, addHook, isEventName } from './pluginHooks';
 import { addRecord, removeRecord, usePluginParts } from './pluginParts';
@@ -519,23 +519,20 @@ export const createExtensionApi = ({ plugin, record, ownId, text, storage }: Plu
 
             if (!areTextsRecorded) {
                 areTextsRecorded = true;
-                record(() => removeHotelTexts(pluginId));
+                record(() => clearHotelTexts(pluginId));
             }
 
             return replaceHotelTexts(pluginId, replacements);
         },
         clear: () => {
-            if (plugin.stopped) return;
-
-            forgetReportedTexts();
-            removeHotelTexts(pluginId);
+            if (!plugin.stopped) clearHotelTexts(pluginId);
         },
         onMissing: (handler) => {
             checkFunction(handler, 'hotelTexts.onMissing()');
 
             if (plugin.stopped) return INERT_HANDLE;
 
-            return { remove: record(addMissingTextsHandler(guard(plugin, 'the missing texts handler', handler))) };
+            return { remove: record(addMissingTextsHandler(pluginId, guard(plugin, 'the missing texts handler', handler))) };
         }
     };
 
