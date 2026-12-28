@@ -418,7 +418,7 @@ export interface PluginChatLines {
     /**
      * Changes the text of a chat line in the room and in the chat history. `id` comes from the event `chat.received`. The text is plain text
      * of at most 1,000 characters. The player can still see the original text: as a hover hint on a computer, and as a second line in the chat history
-     * on a phone. A report always sends the original text. False when nothing can show the text any more, or the text is empty.
+     * on a phone. A report always sends the original text. False when nothing can show the text any more, or the text has no visible character.
      */
     setText(id: number, text: string): boolean;
 }

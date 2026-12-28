@@ -30,7 +30,7 @@ import { folderFileUrl, isComponent, isPlainObject, versionedUrl } from './loadi
 import { addChatFieldKeyHandler, setChatFieldPopup, setChatFieldText, useChatFieldState } from './chatField';
 import { setChatLineText } from './chatLines';
 import { addMissingTextsHandler, clearHotelTexts, replaceHotelTexts } from './hotelTexts';
-import { addChatCommand, changedText, COMMAND_RULE, escapeHtml, installLinkHooks, isOwnCommand } from './pluginExtensions';
+import { addChatCommand, changedText, COMMAND_RULE, escapeHtml, hasVisibleText, installLinkHooks, isOwnCommand } from './pluginExtensions';
 import { addEventListener, addHook, isEventName } from './pluginHooks';
 import { addRecord, removeRecord, usePluginParts } from './pluginParts';
 import { guard, PluginInstance, reportPluginError } from './pluginRuntime';
@@ -363,7 +363,7 @@ export const createExtensionApi = ({ plugin, record, ownId, text, storage }: Plu
         setText: (id, text) => {
             const shown = changedText({ 'chat.lines.setText()': text }, 'chat.lines.setText()', '');
 
-            return !plugin.stopped && !!shown.trim() && setChatLineText(id, shown);
+            return !plugin.stopped && hasVisibleText(shown) && setChatLineText(id, shown);
         }
     };
 

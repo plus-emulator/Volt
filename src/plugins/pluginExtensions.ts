@@ -29,6 +29,12 @@ const LONGEST_HOOK_TEXT = 1000;
 /** A plugin text is plain text, never HTML. */
 export const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`);
 
+/** Letters that draw as an empty place. */
+const BLANK_LETTERS = /[\u115F\u1160\u2800\u3164\uFFA0]/g;
+
+/** False for a text that shows as nothing, so a chat line never becomes an empty bubble. */
+export const hasVisibleText = (text: string) => /[\p{L}\p{N}\p{P}\p{S}]/u.test(text.replace(BLANK_LETTERS, ''));
+
 export const changedText = (answer: object, key: string, current: string) => {
     if (!(key in answer)) return current;
 

@@ -265,7 +265,7 @@ Since API 1.11. A plugin can change the text of a chat line that Volt already sh
 
 - The event `chat.received` gives each line of a player, a pet or a bot an `id`.
 - `setText(id, text)` changes the text of that line in the room and in the chat history. Call it in the handler, and the line shows the new text from the start. Call it later, and Volt changes the line in one step.
-- It gives `false` when nothing can show the text any more, or when the text is empty. Volt knows the last 250 lines of the room the player is in. A line of a pet or a bot is not in the chat history, so it ends with its bubble.
+- It gives `false` when nothing can show the text any more, or when the text has no visible character. Volt knows the last 250 lines of the room the player is in. A line of a pet or a bot is not in the chat history, so it ends with its bubble.
 - The text is plain text, like a line that a player types. It can have 1,000 characters. A bubble has a largest height, so it cuts the rest of a very long text. The chat history on a phone shows all of it.
 - Only the text changes. The style, the name, the colour and the face stay.
 - The player can still see the original text: on a computer as a hint when the mouse is over the line, and on a phone as a second line in the chat history. A report to the moderators always sends the original text.
