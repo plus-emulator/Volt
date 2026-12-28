@@ -1,15 +1,15 @@
 import { FC } from 'react';
-import { IsTouchLayout, LocalizeText, useVoltLayout } from '../../../../../api';
+import { IsTouchLayout, localizeWithFallback, useVoltLayout } from '../../../../../api';
 import { SubpixelText } from '../../../../../common/native-text/SubpixelText';
 
 const LOCALIZATION_KEY = 'catalog.purchase.select.info';
+const DEFAULT_TEXT = 'Select an item to continue.';
 
 /** purchaseWidget selection_information: ${catalog.purchase.select.info} in u_headline_small 0x666666, centred in a 341px text field (so on sub-pixel pens). */
 export const CatalogPurchaseSelectionPrompt: FC = () => {
     const isTouch = IsTouchLayout(useVoltLayout());
-    const localizedText = LocalizeText(LOCALIZATION_KEY);
-    const text =
-        !localizedText || localizedText === LOCALIZATION_KEY || localizedText === `\${${LOCALIZATION_KEY}}` ? 'Select an item to continue.' : localizedText;
+    const localizedText = localizeWithFallback(LOCALIZATION_KEY, DEFAULT_TEXT);
+    const text = localizedText === `\${${LOCALIZATION_KEY}}` ? DEFAULT_TEXT : localizedText;
 
     if (isTouch) {
         return (

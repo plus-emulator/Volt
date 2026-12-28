@@ -2,7 +2,7 @@ import { InventoryFilterSelect } from '../InventoryFilterSelect';
 import { InventoryActionButton } from '../InventoryActionButton';
 import { IRoomSession, RoomPreviewer } from '@volt/renderer';
 import { FC, useEffect, useMemo, useState } from 'react';
-import { attemptPetPlacement, IsTouchLayout, LocalizeText, UnseenItemCategory, useVoltLayout } from '../../../../api';
+import { attemptPetPlacement, IsTouchLayout, LocalizeText, localizeWithFallback, UnseenItemCategory, useVoltLayout } from '../../../../api';
 import { ClassicScrollAreaView } from '../../../../common/scroll-area/ClassicScrollAreaView';
 import { useInventoryPets, useInventoryUnseenTracker } from '../../../../hooks';
 import { InventoryCategoryEmptyView } from '../InventoryCategoryEmptyView';
@@ -99,9 +99,7 @@ export const InventoryPetView: FC<{
                     }}
                 >
                     <option value={-1}>
-                        {LocalizeText('inventory.pets.filter.type.all') === 'inventory.pets.filter.type.all'
-                            ? 'All types'
-                            : LocalizeText('inventory.pets.filter.type.all')}
+                        {localizeWithFallback('inventory.pets.filter.type.all', 'All types')}
                     </option>
                     {availableTypes.map((type) => (
                         <option key={type} value={type}>
@@ -111,9 +109,7 @@ export const InventoryPetView: FC<{
                 </InventoryFilterSelect>
                 <InventoryFilterSelect aria-label="Pet rarity" disabled>
                     <option>
-                        {LocalizeText('inventory.pets.filter.rarity.all') === 'inventory.pets.filter.rarity.all'
-                            ? 'All rarities'
-                            : LocalizeText('inventory.pets.filter.rarity.all')}
+                        {localizeWithFallback('inventory.pets.filter.rarity.all', 'All rarities')}
                     </option>
                 </InventoryFilterSelect>
             </div>

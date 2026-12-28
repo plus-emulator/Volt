@@ -11,6 +11,7 @@ import {
     IsPhoneLayout,
     LocalizeBadgeName,
     LocalizeText,
+    localizeWithFallback,
     UnseenItemCategory,
     useVoltLayout
 } from '../../api';
@@ -43,11 +44,7 @@ const TAB_LABEL_FALLBACK: Record<string, string> = {
     [TAB_BOTS]: 'Bots'
 };
 
-const tabLabel = (name: string) => {
-    const value = LocalizeText(name);
-
-    return value && value !== name ? value : TAB_LABEL_FALLBACK[name] || name;
-};
+const tabLabel = (name: string) => localizeWithFallback(name, TAB_LABEL_FALLBACK[name] || name);
 
 const TAB_FONT = '12px HabboAirUbuntu, Ubuntu, sans-serif';
 const TAB_PADDING = 24;

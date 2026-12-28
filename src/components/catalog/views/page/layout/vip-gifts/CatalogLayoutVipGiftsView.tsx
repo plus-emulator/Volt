@@ -20,10 +20,10 @@ const localizeClubGiftText = (text: ClubGiftText | null): string => {
 
     const names = ['days', 'months'];
     const values = [text.params.days.toString(), text.params.months.toString()];
-    const localized = LocalizeText(text.key, names, values);
+    const localized = LocalizeText(text.key, names, values, true);
 
     // A text pack may leave the short form empty; the long form carries the same information.
-    if ((localized && localized !== text.key) || text.key.endsWith('.long')) return localized;
+    if ((localized && localized !== text.key) || text.key.endsWith('.long')) return LocalizeText(text.key, names, values);
 
     return LocalizeText(`${text.key}.long`, names, values);
 };
