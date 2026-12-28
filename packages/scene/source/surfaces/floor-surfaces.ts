@@ -51,7 +51,5 @@ const buildEdges = (block: FloorBlock, { frame, tint }: Pattern, thickness: numb
 export const buildTile = ({ x, y }: Tile, z: number, pattern: Pattern): Surface =>
   buildTop({ x, y, z, width: 1, length: 1 }, pattern);
 
-export const buildFloorSurfaces = (floorPlan: FloorPlan, pattern: Pattern, thickness: number): readonly Surface[] => {
-  const blocks = findFloorBlocks(floorPlan).toSorted((first, second) => first.x + first.y - second.x - second.y);
-  return blocks.flatMap((block) => [...buildEdges(block, pattern, thickness), buildTop(block, pattern)]);
-};
+export const buildFloorSurfaces = (floorPlan: FloorPlan, pattern: Pattern, thickness: number): readonly Surface[] =>
+  findFloorBlocks(floorPlan).flatMap((block) => [...buildEdges(block, pattern, thickness), buildTop(block, pattern)]);

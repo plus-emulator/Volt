@@ -9,11 +9,15 @@ const WEST_BRIGHTNESS = 0xcc;
 const NORTH_BRIGHTNESS = 0xff;
 const TOP_BRIGHTNESS = 0x99;
 
+export interface Entrance extends Tile {
+  readonly height: number;
+}
+
 interface WallStyle {
   readonly pattern: Pattern;
   readonly thickness: number;
   readonly floorThickness: number;
-  readonly entryTile: Tile | undefined;
+  readonly entrance: Entrance | undefined;
 }
 
 export const buildFace = (
@@ -60,17 +64,17 @@ const coverCorner = (run: WallRun, crossingRuns: readonly WallRun[], thickness: 
   return hasCorner ? { ...run, start: run.start - thickness, length: run.length + thickness } : run;
 };
 
-const splitAtDoor = (run: WallRun, entryTile: Tile | undefined): readonly WallRun[] => {
+const splitAtDoor = (run: WallRun, entrance: Entrance | undefined): readonly WallRun[] => {
   const hasDoor =
     run.side === 'west' &&
-    entryTile?.x === run.line - 1 &&
-    entryTile.y >= run.start &&
-    entryTile.y < run.start + run.length;
+    entrance?.x === run.line - 1 &&
+    entrance.y >= run.start &&
+    entrance.y < run.start + run.length;
   if (!hasDoor) return [run];
-  const door = entryTile.y;
+  const { height, y: door } = entrance;
   return [
     { ...run, length: door - run.start },
-    { ...run, start: door, length: 1, bottom: run.bottom + DOOR_HEIGHT },
+    { ...run, start: door, length: 1, bottom: height + DOOR_HEIGHT },
     { ...run, start: door + 1, length: run.start + run.length - door - 1 },
   ].filter(({ length }) => length > 0);
 };
@@ -84,7 +88,7 @@ export const buildWallSurfaces = (floorPlan: FloorPlan, style: WallStyle): reado
     ...westRuns.map((run) => buildCap(run, top, style)),
     ...[...northRuns, ...westRuns].flatMap((run) => [
       buildEnd(run, top, style),
-      ...splitAtDoor(run, style.entryTile).map((part) => buildFace(part, top, style.pattern)),
+      ...splitAtDoor(run, style.entrance).map((part) => buildFace(part, top, style.pattern)),
     ]),
   ];
 };

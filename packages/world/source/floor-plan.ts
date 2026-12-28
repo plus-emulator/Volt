@@ -1,5 +1,7 @@
 const VOID_TILE = 'x';
 const VOID_HEIGHT = -1;
+const HIGHEST_WALL_BASE = 26;
+const NO_FIXED_WALL_HEIGHT = -1;
 const HEIGHT_RADIX = 36;
 
 export interface Tile {
@@ -11,9 +13,11 @@ export class FloorPlan {
   readonly width: number;
   readonly length: number;
   readonly #heightmap: string;
+  readonly #fixedWallHeight: number;
   readonly #heights: Int8Array;
 
-  constructor(heightmap: string) {
+  constructor(heightmap: string, fixedWallHeight = NO_FIXED_WALL_HEIGHT) {
+    this.#fixedWallHeight = fixedWallHeight;
     this.#heightmap = heightmap;
     const rows = heightmap.split(/\r\n?|\n/).filter((row) => row !== '');
     this.width = Math.max(0, ...rows.map((row) => row.length));
@@ -24,6 +28,11 @@ export class FloorPlan {
 
   get highestTile(): number {
     return Math.max(0, ...this.#heights);
+  }
+
+  get wallBase(): number {
+    const hasFixedHeight = this.#fixedWallHeight !== NO_FIXED_WALL_HEIGHT;
+    return Math.min(HIGHEST_WALL_BASE, hasFixedHeight ? this.#fixedWallHeight : this.highestTile);
   }
 
   get levels(): readonly number[] {
@@ -37,7 +46,7 @@ export class FloorPlan {
   }
 
   withoutTile({ x, y }: Tile): FloorPlan {
-    const reducedPlan = new FloorPlan(this.#heightmap);
+    const reducedPlan = new FloorPlan(this.#heightmap, this.#fixedWallHeight);
     reducedPlan.#heights[y * this.width + x] = VOID_HEIGHT;
     return reducedPlan;
   }

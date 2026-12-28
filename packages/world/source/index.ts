@@ -6,7 +6,7 @@ export {
   type Position,
   type Posture,
 } from './avatar.ts';
-export type { FloorPlan, Tile } from './floor-plan.ts';
+export { FloorPlan, type Tile } from './floor-plan.ts';
 export type { FloorFurniture, FurnitureReference, WallFurniture, WallSpot } from './furniture.ts';
 export { findStackKey, Inventory, type OwnedFurniture } from './inventory.ts';
 export { Navigator, type RoomListing, type RoomSearch, type RoomSection } from './navigator.ts';

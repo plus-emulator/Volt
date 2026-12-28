@@ -6,6 +6,7 @@ import type {
 import {
   type Avatar,
   type FloorFurniture,
+  FloorPlan,
   type Room,
   type RoomRefusal,
   StackingMap,
@@ -68,8 +69,8 @@ const ROOM_PACKET_APPLIERS: PacketAppliers<Room> = {
   },
   roomEntered: (room) => room.finishEntry(),
   roomEntryTile: (room, { x, y }) => room.markEntryTile({ x, y }),
-  floorPlan: (room, { heightmap, isZoomedIn }) =>
-    room.buildFloor(heightmap, isZoomedIn ? ZOOMED_WALL_STEPS : STANDARD_WALL_STEPS),
+  floorPlan: (room, { heightmap, isZoomedIn, wallHeight }) =>
+    room.buildFloor(new FloorPlan(heightmap, wallHeight), isZoomedIn ? ZOOMED_WALL_STEPS : STANDARD_WALL_STEPS),
   buildingAllowed: (room, { rightsLevel }) => room.allowBuilding(rightsLevel > 0),
   buildingForbidden: (room) => room.allowBuilding(false),
   stackingListed: (room, { stackingCodes, width }) => room.receiveStackingMap(new StackingMap(width, stackingCodes)),

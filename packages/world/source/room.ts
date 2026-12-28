@@ -146,9 +146,9 @@ export class Room {
     this.#entryTile = entryTile;
   }
 
-  buildFloor(heightmap: string, wallStepsPerTile: number): void {
+  buildFloor(floorPlan: FloorPlan, wallStepsPerTile: number): void {
     this.#wallStepsPerTile = wallStepsPerTile;
-    this.#floorPlan = new FloorPlan(heightmap);
+    this.#floorPlan = floorPlan;
     this.#announce({ kind: 'surfaces' });
   }
 

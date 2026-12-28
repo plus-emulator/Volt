@@ -12,7 +12,7 @@ export interface WallRun {
   readonly bottom: number;
 }
 
-export const findWallTop = ({ highestTile }: FloorPlan): number => highestTile + WALL_HEIGHT;
+export const findWallTop = ({ wallBase }: FloorPlan): number => wallBase + WALL_HEIGHT;
 
 const locateTile = (side: WallSide, line: number, along: number): Tile =>
   side === 'west' ? { x: line, y: along } : { x: along, y: line };
