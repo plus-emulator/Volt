@@ -423,6 +423,8 @@ A replacement must follow these rules:
 - It does not start with `event:`, `http://`, `https://`, `/` or `:`, and has no `${`, `%{` or `<!` in it.
 - It does not start like an address: `www.`, or a name with a colon and no space after it, such as `data:x`. Volt also finds an address that is split by a tab or a line break.
 - It is not the key of a hotel text, and it has no more `{` than the hotel text.
+- It has no more character references with a number, such as `&#27;`, than the hotel text.
+- It has no control character other than a tab or a line break, and no more characters that turn the direction of the text than the hotel text.
 - It has exactly the parameters of the hotel text, such as `%name%`, each the same number of times. Volt fills them in after it takes the replacement.
 - It has the same HTML tags in the same order. Each tag is exactly the same text, from `<` to `>`. Volt draws many hotel texts as HTML, with links that run actions in the client.
 - Outside the tags it has no new `<`.

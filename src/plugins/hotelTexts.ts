@@ -19,6 +19,9 @@ const UNSEEN_START = /^[\s\p{C}\p{M}]+/u;
 const SPLIT_SCHEME = /^(?:javascript|vbscript|data|event|https?|file|blob):/i;
 /** The shape of the key of a hotel text: no white space, and a dot inside. */
 const KEY_SHAPE = /^[^\s.]+(?:\.[^\s.]+)+$/;
+const CONTROL = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/;
+/** The characters that turn the direction of the text around them. */
+const DIRECTION = /[\u202a-\u202e\u2066-\u2069]/;
 const TAG = /<\/?[a-z][a-z\d]*(?:\s+[a-z][a-z-]*(?:\s*=\s*(?:"[^"<>]*"|'[^'<>]*'|[^\s"'<>=`]+))?)*\s*\/?>/gi;
 /** A `<` that starts a tag, or that can start one when Volt puts more text after it. */
 const OPEN_TAG = /<(?![\s\d=<-])/;
@@ -167,6 +170,9 @@ const isUsable = (source: string, replacement: unknown): replacement is string =
     canReplace(source) &&
     !isLogic(replacement) &&
     countPart(replacement, '{') <= countPart(source, '{') &&
+    countPart(replacement, '&#') <= countPart(source, '&#') &&
+    countPart(replacement, DIRECTION) <= countPart(source, DIRECTION) &&
+    !CONTROL.test(replacement) &&
     !(KEY_SHAPE.test(replacement) && GetLocalizationManager().hasValue(replacement)) &&
     isSameList(readPlaceholders(source), readPlaceholders(replacement)) &&
     hasSameMarkup(source, replacement);
