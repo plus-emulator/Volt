@@ -209,6 +209,9 @@ importers:
 
   apps/hotel:
     dependencies:
+      '@fontsource/ubuntu':
+        specifier: 6.0.0
+        version: 6.0.0
       '@solidjs/web':
         specifier: 2.0.6
         version: 2.0.6(solid-js@2.0.6)
@@ -449,6 +452,9 @@ packages:
 
   '@emnapi/wasi-threads@2.2.0':
     resolution: {integrity: sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==}
+
+  '@fontsource/ubuntu@6.0.0':
+    resolution: {integrity: sha512-mrc+jJT6Dpy1FpAz+ovejIIF2sAqyte1oPCCNW/ow499zVVMc6QeUoUr3nZdkr8R8S0KFsP2c7cZzelK5w/oJw==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -1782,6 +1788,8 @@ snapshots:
     dependencies:
       tslib: 2.9.1
     optional: true
+
+  '@fontsource/ubuntu@6.0.0': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
