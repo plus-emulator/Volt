@@ -6,11 +6,17 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "preview": "vite preview"
   },
   "dependencies": {
     "@solidjs/web": "2.0.6",
+    "@volt/assets": "workspace:*",
     "@volt/interface": "workspace:*",
+    "@volt/scene": "workspace:*",
+    "@volt/session": "workspace:*",
+    "@volt/webgl": "workspace:*",
+    "@volt/world": "workspace:*",
     "solid-js": "2.0.6"
   },
   "devDependencies": {

@@ -17,6 +17,7 @@
     "max-lines-per-function": ["error", 50],
     "max-params": ["error", 3],
     "no-console": "error",
+    "oxc/no-map-spread": "off",
     "no-param-reassign": "error",
     "no-var": "error",
     "prefer-const": "error",

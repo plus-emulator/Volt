@@ -212,9 +212,24 @@ importers:
       '@solidjs/web':
         specifier: 2.0.6
         version: 2.0.6(solid-js@2.0.6)
+      '@volt/assets':
+        specifier: workspace:*
+        version: link:../../packages/assets
       '@volt/interface':
         specifier: workspace:*
         version: link:../../packages/interface
+      '@volt/scene':
+        specifier: workspace:*
+        version: link:../../packages/scene
+      '@volt/session':
+        specifier: workspace:*
+        version: link:../../packages/session
+      '@volt/webgl':
+        specifier: workspace:*
+        version: link:../../packages/webgl
+      '@volt/world':
+        specifier: workspace:*
+        version: link:../../packages/world
       solid-js:
         specifier: 2.0.6
         version: 2.0.6
@@ -225,6 +240,8 @@ importers:
       vite:
         specifier: 8.4.6
         version: 8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
+
+  packages/assets: {}
 
   packages/interface:
     dependencies:
@@ -240,6 +257,36 @@ importers:
         version: 8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
 
   packages/protocol: {}
+
+  packages/scene:
+    dependencies:
+      '@volt/world':
+        specifier: workspace:*
+        version: link:../world
+
+  packages/session:
+    dependencies:
+      '@volt/protocol':
+        specifier: workspace:*
+        version: link:../protocol
+      '@volt/world':
+        specifier: workspace:*
+        version: link:../world
+
+  packages/webgl:
+    dependencies:
+      '@volt/assets':
+        specifier: workspace:*
+        version: link:../assets
+      '@volt/scene':
+        specifier: workspace:*
+        version: link:../scene
+    devDependencies:
+      vite:
+        specifier: 8.4.6
+        version: 8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
+
+  packages/world: {}
 
   tools/code-rules:
     dependencies:
