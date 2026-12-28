@@ -1,5 +1,5 @@
 import { type Avatar, type Expression, isMoving, locate, type Position, type Speech } from '@volt/world';
-import { findFrameStart, readClockFrame } from '../animation-clock.ts';
+import { CLOCK_FRAMES_PER_POSE, findFrameStart, readClockFrame } from '../animation-clock.ts';
 import type { Sprite, SpriteImage } from '../sprite.ts';
 import { type AvatarEffect, listEffectFrames } from './avatar-effect.ts';
 import { type AvatarMarks, findNapChange, placeHeart, placeNapMark, placeTypingMark } from './avatar-marks.ts';
@@ -12,7 +12,6 @@ import { placeEffect } from './place-effect.ts';
 import { type PosedFrame, STILL_FRAME } from './posed-frame.ts';
 import type { EquippedFigure } from './wardrobe.ts';
 
-const CLOCK_FRAMES_PER_FRAME = 2;
 const DIRECTION_COUNT = 8;
 
 export class AvatarActor {
@@ -92,7 +91,7 @@ export class AvatarActor {
       this.#nextChangeAt = Number.POSITIVE_INFINITY;
       return;
     }
-    const frameNumber = Math.floor(readClockFrame(now) / CLOCK_FRAMES_PER_FRAME);
+    const frameNumber = Math.floor(readClockFrame(now) / CLOCK_FRAMES_PER_POSE);
     const danceFrame = this.#findDanceFrame(frameNumber);
     const effectFrames = this.#listEffectFrames();
     const effectFrame = effectFrames[frameNumber % effectFrames.length] ?? STILL_FRAME;
@@ -105,7 +104,7 @@ export class AvatarActor {
     });
     this.#sprites = this.#place([...images, ...this.#placeMarks(marks, now)], effectFrame);
     const isPlaying = isAnimated || danceFrame !== undefined || effectFrames.length > 1 || this.#mood.isPlaying(now);
-    const nextFrameAt = findFrameStart((frameNumber + 1) * CLOCK_FRAMES_PER_FRAME);
+    const nextFrameAt = findFrameStart((frameNumber + 1) * CLOCK_FRAMES_PER_POSE);
     this.#nextChangeAt = isPlaying ? Math.min(nextFrameAt, this.#findQuietChange(now)) : this.#findQuietChange(now);
   }
 
@@ -133,7 +132,7 @@ export class AvatarActor {
 
   #pose(frameNumber: number, now: number, effectFrame: PosedFrame): BodyPose {
     const { startedAt } = this.#mood.expression ?? {};
-    const startFrame = startedAt === undefined ? 0 : Math.floor(readClockFrame(startedAt) / CLOCK_FRAMES_PER_FRAME);
+    const startFrame = startedAt === undefined ? 0 : Math.floor(readClockFrame(startedAt) / CLOCK_FRAMES_PER_POSE);
     return poseActions({
       actions: this.#mood.listActions(this.#avatar, now, frameNumber),
       frameNumber: frameNumber - startFrame,

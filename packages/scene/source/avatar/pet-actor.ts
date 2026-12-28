@@ -1,5 +1,5 @@
 import { type Avatar, isMoving, locate, type Position } from '@volt/world';
-import { findFrameStart, readClockFrame } from '../animation-clock.ts';
+import { alignToPose, findFrameStart, readClockFrame } from '../animation-clock.ts';
 import { measureDepth, projectPosition } from '../projection.ts';
 import type { Sprite } from '../sprite.ts';
 import type { PetArt } from './pet-art.ts';
@@ -66,7 +66,7 @@ export class PetActor {
     const clockFrame = readClockFrame(now);
     this.#position = locate(this.#pet, now);
     this.#updateGesture(now, clockFrame);
-    this.#postureStartFrame ??= clockFrame;
+    this.#postureStartFrame ??= alignToPose(clockFrame);
     this.#nextChangeAt = this.#art ? this.#draw(this.#art, now, clockFrame) : Number.POSITIVE_INFINITY;
   }
 
@@ -89,7 +89,7 @@ export class PetActor {
   #updateGesture(now: number, clockFrame: number): void {
     if (this.#gesture && now >= this.#gesture.endsAt) this.#gesture = undefined;
     if (this.#newGesture === undefined) return;
-    this.#gesture = { name: this.#newGesture, startFrame: clockFrame, endsAt: now + GESTURE_MILLISECONDS };
+    this.#gesture = { name: this.#newGesture, startFrame: alignToPose(clockFrame), endsAt: now + GESTURE_MILLISECONDS };
     this.#newGesture = undefined;
   }
 

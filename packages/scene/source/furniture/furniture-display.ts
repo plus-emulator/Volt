@@ -1,5 +1,5 @@
 import { type FurnitureReference, isMoving, locate, type Posture, type Tile } from '@volt/world';
-import { findFrameStart, readClockFrame } from '../animation-clock.ts';
+import { alignToPose, findFrameStart, readClockFrame } from '../animation-clock.ts';
 import type { Point } from '../projection.ts';
 import type { Sprite } from '../sprite.ts';
 import { composeFurniture, type PositionedFurniture } from './compose-furniture.ts';
@@ -132,7 +132,7 @@ export class FurnitureDisplay {
 
   #compose({ animationStart, furniture, look }: PlacedFurniture, now: number): PlacedFurniture {
     const clockFrame = readClockFrame(now);
-    const startFrame = animationStart ?? clockFrame;
+    const startFrame = animationStart ?? alignToPose(clockFrame);
     const elapsedFrames = clockFrame - startFrame;
     const animationNumber = chooseAnimationNumber(furniture, elapsedFrames);
     const animation = look.art.animations.get(animationNumber);
