@@ -1,0 +1,50 @@
+const VOID_TILE = 'x';
+const VOID_HEIGHT = -1;
+const HEIGHT_RADIX = 36;
+
+export interface Tile {
+  readonly x: number;
+  readonly y: number;
+}
+
+export class FloorPlan {
+  readonly width: number;
+  readonly length: number;
+  readonly #heightmap: string;
+  readonly #heights: Int8Array;
+
+  constructor(heightmap: string) {
+    this.#heightmap = heightmap;
+    const rows = heightmap.split(/\r\n?|\n/).filter((row) => row !== '');
+    this.width = Math.max(0, ...rows.map((row) => row.length));
+    this.length = rows.length;
+    this.#heights = new Int8Array(this.width * this.length).fill(VOID_HEIGHT);
+    for (const [y, row] of rows.entries()) this.#readRow(y, row);
+  }
+
+  get highestTile(): number {
+    return Math.max(0, ...this.#heights);
+  }
+
+  hasTile(x: number, y: number): boolean {
+    return this.heightAt(x, y) !== undefined;
+  }
+
+  heightAt(x: number, y: number): number | undefined {
+    if (x < 0 || y < 0 || x >= this.width || y >= this.length) return undefined;
+    const height = this.#heights[y * this.width + x];
+    return height === VOID_HEIGHT ? undefined : height;
+  }
+
+  withoutTile({ x, y }: Tile): FloorPlan {
+    const reducedPlan = new FloorPlan(this.#heightmap);
+    reducedPlan.#heights[y * this.width + x] = VOID_HEIGHT;
+    return reducedPlan;
+  }
+
+  #readRow(y: number, row: string): void {
+    for (const [x, symbol] of row.split('').entries()) {
+      if (symbol.toLowerCase() !== VOID_TILE) this.#heights[y * this.width + x] = Number.parseInt(symbol, HEIGHT_RADIX);
+    }
+  }
+}
