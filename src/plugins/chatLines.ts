@@ -4,7 +4,8 @@ const LINES_MAX = 250;
 interface ChatLine {
     /** The newest text of a plugin, kept for a bubble that does not exist yet. */
     text: string | null;
-    showText: ((text: string) => void) | null;
+    /** False when nothing shows the line any more. */
+    showText: ((text: string) => boolean) | null;
 }
 
 const lineIds = new WeakMap<object, number>();
@@ -28,7 +29,7 @@ export const getChatLineId = (event: object) => {
 };
 
 /** Gives the line of an event the step that shows a new text. A text that a plugin already gave is shown at once. */
-export const connectChatLine = (event: object, showText: (text: string) => void) => {
+export const connectChatLine = (event: object, showText: (text: string) => boolean) => {
     const line = lines.get(getChatLineId(event));
 
     if (!line) return;
@@ -38,16 +39,22 @@ export const connectChatLine = (event: object, showText: (text: string) => void)
     if (line.text !== null) showText(line.text);
 };
 
-/** False when the line is unknown. */
+/** Forgets the line of an event that got no bubble. */
+export const closeChatLine = (event: object) => {
+    const id = getChatLineId(event);
+
+    if (!lines.get(id)?.showText) lines.delete(id);
+};
+
+/** False when the line is unknown or nothing shows it any more. */
 export const setChatLineText = (id: number, text: string) => {
     const line = lines.get(id);
 
     if (!line) return false;
 
     line.text = text;
-    line.showText?.(text);
 
-    return true;
+    return line.showText?.(text) ?? true;
 };
 
 export const forgetChatLines = () => lines.clear();

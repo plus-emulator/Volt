@@ -29,7 +29,7 @@ import {
 import { AIR_CHAT_BUBBLE_STYLES } from '../../../components/room/widgets/chat/airChatStyles';
 import { captureNativeChatCreation } from '../../../components/room/widgets/chat/nativeChatScroller';
 import { getChatTextSize } from '../../../components/room/widgets/chat-input/chatTextSize';
-import { connectChatLine, forgetChatLines } from '../../../plugins/chatLines';
+import { closeChatLine, connectChatLine, forgetChatLines } from '../../../plugins/chatLines';
 import { hasEventListeners } from '../../../plugins/pluginHooks';
 import { useChatHistory } from './../../chat-history';
 import { useMessageEvent, useVoltEvent } from '../../events';
@@ -63,6 +63,11 @@ const useChatWidgetState = () => {
     const roomTokenRef = useRef(0);
     const lineQueueRef = useRef(createChatLineQueue<ChatBubbleMessage>());
     const lineFlushFrameRef = useRef(0);
+    const chatMessagesRef = useRef(chatMessages);
+    const newestShownIdRef = useRef(-1);
+
+    chatMessagesRef.current = chatMessages;
+    newestShownIdRef.current = Math.max(newestShownIdRef.current, chatMessages.at(-1)?.id ?? -1);
 
     const cancelLineFlush = () => {
         if (!lineFlushFrameRef.current) return;
@@ -297,13 +302,17 @@ const useChatWidgetState = () => {
 
         if (hasEventListeners('chat.received')) {
             connectChatLine(event, (newText) => {
-                if (isDisposed.current || roomToken !== roomTokenRef.current) return;
+                if (isDisposed.current || roomToken !== roomTokenRef.current) return false;
 
                 chatMessage.originalText ??= chatMessage.text;
                 chatMessage.text = newText;
                 chatMessage.formattedText = RoomChatFormatter(newText);
                 redrawMessage(chatMessage, roomToken);
-                if (chatEntryId >= 0) updateChatEntry(chatEntryId, { changedMessage: chatMessage.formattedText, originalText: chatMessage.originalText });
+
+                // Bubbles enter the list in the order of their ids, so a newer id is a bubble that still has to come.
+                const hasBubble = chatMessage.id > newestShownIdRef.current || chatMessagesRef.current.includes(chatMessage);
+
+                return updateChatEntry(chatEntryId, { changedMessage: chatMessage.formattedText, originalText: chatMessage.originalText }) || hasBubble;
             });
         }
 
@@ -331,6 +340,7 @@ const useChatWidgetState = () => {
         } finally {
             // Settlement is idempotent: preserve queued text, or close a failed/skipped slot.
             abandonLine(seq);
+            if (hasEventListeners('chat.received')) closeChatLine(event);
         }
     });
 
