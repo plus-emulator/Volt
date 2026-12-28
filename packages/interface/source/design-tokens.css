@@ -11,11 +11,13 @@
     --color-panel-header: #2f6982;
     --color-text-on-field: #16191c;
     --color-placeholder: #5a6066;
-    --color-bubble: #fff;
-    --color-bubble-border: #16191c;
-    --color-text-whispered: #4d5359;
+    --color-bubble: #dfdfdf;
+    --color-bubble-shine: #fff;
+    --color-bubble-border: #000;
+    --color-text-on-bubble: #000;
     --color-focus: #ffd94a;
     --radius-field: 0.5rem;
+    --radius-bubble: 0.3125rem;
     --font-interface: ubuntu, system-ui, sans-serif;
     --font-size-body: 0.875rem;
   }

@@ -2,14 +2,16 @@ import type { Posture } from '@volt/world';
 import type { SpriteImage } from '../sprite.ts';
 import type { SpriteAsset } from '../sprite-asset.ts';
 import type { AvatarEffect } from './avatar-effect.ts';
-import type { BodyPose, RegionPose } from './body-pose.ts';
+import { type BodyPose, poseFrame, type RegionPose } from './body-pose.ts';
 import { dressForEffect, EFFECT_BUNDLE } from './dress-for-effect.ts';
 import { recolorFigure } from './effect-colors.ts';
 import { findArtFrame } from './figure-frames.ts';
-import { stackPartTypes, stackRegions } from './figure-stacking.ts';
+import { type BodyRegion, stackPartTypes, stackRegions } from './figure-stacking.ts';
+import { mergeImages } from './merge-images.ts';
 import { BODY_BUNDLE, type FigurePart } from './wardrobe.ts';
 
 const DIRECTION_COUNT = 8;
+const WHITE = 0xffffff;
 const LATER_FRAMES = [1, 2, 3];
 const HALF_CANVAS = 32;
 const MIRROR_LINE = 35;
@@ -32,6 +34,19 @@ export interface PosedFigure {
   readonly images: readonly SpriteImage[];
   readonly isAnimated: boolean;
 }
+
+export interface FigurePortrait {
+  readonly head: SpriteImage;
+  readonly shirtTint: number;
+}
+
+const PORTRAIT_POSE: FigurePose = {
+  posture: 'stand',
+  headDirection: 2,
+  bodyDirection: 2,
+  body: poseFrame(new Map()),
+  effect: undefined,
+};
 
 interface PosedPart extends RegionPose {
   readonly part: FigurePart;
@@ -125,8 +140,26 @@ export class FigureArt {
     return figure;
   }
 
-  #compose({ body, bodyDirection, effect, headDirection, posture }: FigurePose): PosedFigure {
-    const posedParts = stackRegions(bodyDirection).flatMap((region) => {
+  portray(): FigurePortrait | undefined {
+    const images = this.#poseParts(PORTRAIT_POSE, ['head']).flatMap((posedPart) => this.#findImage(posedPart));
+    const shirt = this.#parts.find(({ type }) => type === 'ch');
+    return images.length > 0 ? { head: mergeImages(images), shirtTint: shirt?.tint ?? WHITE } : undefined;
+  }
+
+  #compose(pose: FigurePose): PosedFigure {
+    const posedParts = this.#poseParts(pose, stackRegions(pose.bodyDirection));
+    return {
+      images: recolorFigure(
+        posedParts.flatMap((posedPart) => this.#findImage(posedPart)),
+        pose.effect?.recolor,
+      ),
+      isAnimated: posedParts.some((posedPart) => this.#countFrames(posedPart) > 1),
+    };
+  }
+
+  #poseParts(pose: FigurePose, regions: readonly BodyRegion[]): readonly PosedPart[] {
+    const { body, bodyDirection, effect, headDirection, posture } = pose;
+    return regions.flatMap((region) => {
       const regionPose = body[region];
       const facing = region === 'head' ? headDirection : bodyDirection;
       const direction = (facing + regionPose.turn + DIRECTION_COUNT) % DIRECTION_COUNT;
@@ -138,13 +171,6 @@ export class FigureArt {
         return { ...regionPose, ...artFrame, part, posture, direction, effect };
       });
     });
-    return {
-      images: recolorFigure(
-        posedParts.flatMap((posedPart) => this.#findImage(posedPart)),
-        effect?.recolor,
-      ),
-      isAnimated: posedParts.some((posedPart) => this.#countFrames(posedPart) > 1),
-    };
   }
 
   #findImage(posedPart: PosedPart): readonly SpriteImage[] {

@@ -1,7 +1,7 @@
 export { type AvatarEffect, readAvatarEffect } from './avatar/avatar-effect.ts';
 export { type AvatarMarks, readAvatarMarks } from './avatar/avatar-marks.ts';
 export { type Dance, readDance } from './avatar/dance.ts';
-export { FigureArt, type FigureAssets } from './avatar/figure-art.ts';
+export { FigureArt, type FigureAssets, type FigurePortrait } from './avatar/figure-art.ts';
 export { type PetArt, readPetArt } from './avatar/pet-art.ts';
 export { BODY_BUNDLE, type EquippedFigure, Wardrobe } from './avatar/wardrobe.ts';
 export { type FurnitureArt, readFurnitureArt } from './furniture/furniture-art.ts';

@@ -35,7 +35,9 @@ export const startHotel = async (container: Element): Promise<void> => {
       setConnection(status);
     },
   });
-  const roomCanvas = new RoomCanvas(room, new RoomArt(assetUrl, names));
+  const [cameraShift, setCameraShift] = createSignal(0);
+  const art = new RoomArt(assetUrl, names);
+  const roomCanvas = new RoomCanvas(room, art, setCameraShift);
   const builder = new FurnitureBuilder({ room, inventory, session, scene: roomCanvas.scene });
   const selection = new FurnitureSelection(room);
   const pointer = new RoomPointer({
@@ -52,7 +54,11 @@ export const startHotel = async (container: Element): Promise<void> => {
     avatar: session.avatar,
     navigation: createNavigatorControls(navigator, session),
     building: createBuildingControls({ inventory, session, builder, selection, loadDescriber }),
-    findSpeakerPosition: (roomIndex) => roomCanvas.findSpeakerPosition(roomIndex),
+    view: {
+      cameraShift,
+      locateSpeaker: (roomIndex) => roomCanvas.locateSpeaker(roomIndex),
+      loadPortrait: async ({ figure, kind }) => (kind === 'pet' ? undefined : art.loadPortrait(figure)),
+    },
   });
   pointer.attach();
   roomCanvas.attachTo(container);

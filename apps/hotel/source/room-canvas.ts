@@ -9,12 +9,14 @@ export class RoomCanvas {
   readonly scene: RoomScene;
   readonly #room: Room;
   readonly #renderer: RoomRenderer;
+  readonly #onCameraMove: (cameraShift: number) => void;
   readonly #schedule = new DrawSchedule((now) => this.#draw(now));
   #pan: Point = { x: 0, y: 0 };
   #cssPixelsPerPixel = 1;
 
-  constructor(room: Room, art: RoomArt) {
+  constructor(room: Room, art: RoomArt, onCameraMove: (cameraShift: number) => void) {
     this.#room = room;
+    this.#onCameraMove = onCameraMove;
     this.scene = new RoomScene(room, art, this.#schedule.request);
     this.#renderer = new RoomRenderer(this.element);
     room.subscribe(({ kind }) => {
@@ -49,9 +51,8 @@ export class RoomCanvas {
     return { x: offsetX / this.#cssPixelsPerPixel - x, y: offsetY / this.#cssPixelsPerPixel - y };
   }
 
-  findSpeakerPosition(roomIndex: number): number {
-    const point = this.scene.findAvatarPoint(roomIndex);
-    return point ? (point.x + this.#placeCamera().x) * this.#cssPixelsPerPixel : this.element.clientWidth / 2;
+  locateSpeaker(roomIndex: number): number {
+    return (this.scene.findAvatarPoint(roomIndex)?.x ?? 0) * this.#cssPixelsPerPixel;
   }
 
   #leaveRoom(art: RoomArt): void {
@@ -73,7 +74,9 @@ export class RoomCanvas {
 
   #draw(now: number): number {
     this.scene.update(now);
-    this.#renderer.draw(this.scene.layers, this.#placeCamera());
+    const camera = this.#placeCamera();
+    this.#renderer.draw(this.scene.layers, camera);
+    this.#onCameraMove(camera.x * this.#cssPixelsPerPixel);
     return this.scene.nextChangeAt;
   }
 

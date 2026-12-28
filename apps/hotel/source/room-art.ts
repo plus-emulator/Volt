@@ -1,3 +1,4 @@
+import type { Portrait } from '@volt/interface';
 import { type AssetBundle, BundleLoader } from '@volt/assets';
 import {
   type AvatarEffect,
@@ -24,6 +25,7 @@ import {
 } from '@volt/scene';
 import { loadArtNames } from './art-names.ts';
 import type { FurnitureNames } from './furniture-names.ts';
+import { paintPortrait } from './paint-portrait.ts';
 import { RecentArt } from './recent-art.ts';
 
 const POSTER_NAME = 'poster';
@@ -95,6 +97,12 @@ export class RoomArt {
 
   readonly loadFigureArt = (equippedFigure: EquippedFigure): Promise<FigureArt> =>
     this.#figureArt.find(Object.values(equippedFigure).join(), () => this.#composeFigure(equippedFigure));
+
+  readonly loadPortrait = async (figure: string): Promise<Portrait | undefined> => {
+    const art = await this.loadFigureArt({ figure, carriedItemId: 0, signNumber: undefined });
+    const portrait = art.portray();
+    return portrait && paintPortrait(portrait);
+  };
 
   readonly loadFurnitureLook: FurnitureLookLoader = async (kind, { state, typeId }) => {
     const names = await this.#names;

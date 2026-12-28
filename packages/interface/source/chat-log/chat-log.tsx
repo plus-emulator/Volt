@@ -1,44 +1,45 @@
-import type { Room, Speech } from '@volt/world';
+import type { Room } from '@volt/world';
 import { createSignal, For, onCleanup } from 'solid-js';
+import { ChatBubble } from '../chat-bubble/chat-bubble.tsx';
+import type { RoomView } from '../room-view.ts';
+import { BubbleFlow } from './bubble-flow.ts';
 import styles from './chat-log.module.css';
-
-const LONGEST_LOG = 40;
-
-interface ChatBubble extends Speech {
-  readonly speakerPosition: number;
-}
 
 interface ChatLogProps {
   readonly room: Room;
-  readonly findSpeakerPosition: (roomIndex: number) => number;
+  readonly view: RoomView;
 }
 
 export const ChatLog = (props: ChatLogProps) => {
-  const [bubbles, setBubbles] = createSignal<readonly ChatBubble[]>([]);
-
+  const [log, setLog] = createSignal<HTMLElement>();
+  const flow = new BubbleFlow(() => log()?.clientHeight ?? 0);
   const stopFollowing = props.room.subscribe((change) => {
     if (change.kind !== 'speech') return;
     const { speech } = change;
-    const speakerPosition = props.findSpeakerPosition(speech.speaker.roomIndex);
-    setBubbles((shownBubbles) => [...shownBubbles.slice(1 - LONGEST_LOG), { ...speech, speakerPosition }]);
+    flow.add(speech, props.view.locateSpeaker(speech.speaker.roomIndex));
   });
-  onCleanup(stopFollowing);
-
-  const forget = (expired: ChatBubble): void => {
-    setBubbles((shownBubbles) => shownBubbles.filter((bubble) => bubble !== expired));
-  };
+  onCleanup(() => {
+    stopFollowing();
+    flow.stop();
+  });
 
   return (
-    <div class={styles['log']} role="log" aria-label="Chat">
-      <For each={bubbles()}>
-        {(bubble) => (
-          <p
-            class={[styles['bubble'], styles[bubble.volume]]}
-            style={{ '--speaker-position': `${bubble.speakerPosition}px` }}
-            onAnimationEnd={() => forget(bubble)}
-          >
-            <b>{bubble.speaker.name}:</b> {bubble.text}
-          </p>
+    <div
+      ref={setLog}
+      class={styles['log']}
+      role="log"
+      aria-label="Chat"
+      style={{ translate: `${props.view.cameraShift()}px` }}
+    >
+      <For each={flow.speeches()}>
+        {(speech) => (
+          <ChatBubble
+            speech={speech}
+            box={flow.findBox(speech)}
+            hasPointer={flow.isLatestOfSpeaker(speech)}
+            loadPortrait={props.view.loadPortrait}
+            onMeasure={(size) => flow.resize(speech, size)}
+          />
         )}
       </For>
     </div>
