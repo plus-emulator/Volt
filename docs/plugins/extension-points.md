@@ -415,7 +415,8 @@ Some hotel texts are not words to read, but values that the client uses. Volt ne
 - a text with `${`, `%{` or `<!` in it;
 - a text without white space that has a `/` or a `_` in it, such as a file name;
 - a text without a letter, such as a number;
-- a text with tags that Volt cannot split safely, such as a tag that does not close or a `<` or `>` inside a quoted value.
+- a text with tags that Volt cannot split safely, such as a tag that does not close or a `<` or `>` inside a quoted value;
+- a text with two or more links, because the links could trade their words.
 
 A replacement must follow these rules:
 
@@ -425,7 +426,7 @@ A replacement must follow these rules:
 - Outside the tags it has no new `<`.
 - It has no more line breaks than the hotel text.
 
-Volt checks the tags, not the meaning. A wrong translation can still swap the words of two links, so that a link says something else than it does.
+Volt checks the tags, not the meaning. A wrong translation of a link still shows as the words of that link.
 
 Volt drops an entry that breaks a rule, an empty text, a text that does not change, and a text that is too long. See [Limits and failures](limits.md). A dropped entry is not an error of the plugin. `replace` returns how many entries Volt took.
 

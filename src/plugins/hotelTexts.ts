@@ -13,6 +13,8 @@ const CODE_TEXT = /^\S*[/_]\S*$/;
 const TAG = /<\/?[a-z][a-z\d]*(?:\s+[a-z][a-z-]*(?:\s*=\s*(?:"[^"<>]*"|'[^'<>]*'|[^\s"'<>=`]+))?)*\s*\/?>/gi;
 /** A `<` that starts a tag, or that can start one when Volt puts more text after it. */
 const OPEN_TAG = /<(?![\s\d=<-])/;
+/** Two links in one text could trade their words, so that a link says something else than it does. */
+const LINK_TAG = /^<a[\s>]/i;
 const PLACEHOLDER = /%[\w.-]+%/g;
 /** Some windows also read a backslash and a letter as a line break. */
 const LINE_BREAK = /\r\n|\r|\n|\\[rn]/g;
@@ -38,8 +40,13 @@ let isSearching = false;
 const splitTags = (text: string) => ({ tags: text.match(TAG) ?? [], words: text.split(TAG) });
 
 /** False for a text that is logic and not words to read, and for a text whose tags are not safe to tell from its words. */
-const canReplace = (text: string) =>
-    text.length <= LONGEST_SOURCE && HAS_LETTER.test(text) && !LOGIC_TEXT.test(text) && !CODE_TEXT.test(text.trim()) && !splitTags(text).words.some((words) => OPEN_TAG.test(words));
+const canReplace = (text: string) => {
+    if (text.length > LONGEST_SOURCE || !HAS_LETTER.test(text) || LOGIC_TEXT.test(text) || CODE_TEXT.test(text.trim())) return false;
+
+    const { tags, words } = splitTags(text);
+
+    return tags.filter((tag) => LINK_TAG.test(tag)).length < 2 && !words.some((part) => OPEN_TAG.test(part));
+};
 
 /** The text to show for a text of the hotel. Never give it a text that a player wrote, or a text that it already gave. */
 export const hotelText = (text: string) => {
