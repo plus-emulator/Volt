@@ -7,10 +7,11 @@ import {
     FurnitureListRemoveMultipleEvent,
     FurnitureListRemovedEvent
 } from '@volt/renderer';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { DispatchUiEvent, getGroupItemKey, GroupItem, mergeFurniFragments, SendMessageComposer, UnseenItemCategory } from '../../api';
 import { InventoryFurniAddedEvent } from '../../events';
+import { subscribeHotelTexts } from '../../plugins/hotelTexts';
 import { useMessageEvent } from '../events';
 import { useSharedVisibility } from '../useSharedVisibility';
 import {
@@ -175,6 +176,15 @@ const useInventoryFurniState = () => {
 
         return () => window.removeEventListener('volt-localization-updated', refreshFurnitureLocalization);
     }, []);
+
+    // The items stay the same objects, so the selected furni and its preview do not start again.
+    const refreshItemTexts = useEffectEvent(() => {
+        for (const item of groupItems) item.refreshLocalization();
+
+        selectedItem?.refreshLocalization();
+    });
+
+    useEffect(() => subscribeHotelTexts(() => refreshItemTexts()), []);
 
     return {
         isVisible,

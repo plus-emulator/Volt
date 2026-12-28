@@ -1,5 +1,5 @@
 import { GetProductOfferComposer, IFurnitureData } from '@volt/renderer';
-import { GetProductDataForLocalization, SendMessageComposer } from '../volt';
+import { GetFurnitureData, GetProductDataForLocalization, SendMessageComposer } from '../volt';
 import { ICatalogPage } from './ICatalogPage';
 import { IProduct } from './IProduct';
 import { IPurchasableOffer } from './IPurchasableOffer';
@@ -97,7 +97,7 @@ export class FurnitureOffer implements IPurchasableOffer {
     }
 
     public get localizationName(): string {
-        return this._furniData?.name ?? '';
+        return (GetFurnitureData(this._furniData.id, this._furniData.type) ?? this._furniData).name ?? '';
     }
 
     // AIR FurnitureDataParser passes an empty description (FurnitureDataParser.as:257), so search results show none.

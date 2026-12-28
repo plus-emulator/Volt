@@ -160,7 +160,9 @@ export class Offer implements IPurchasableOffer {
     // The shop name of the offer, which can differ from the name of its furni.
     public get localizationName(): string {
         const productName = GetProductDataForLocalization(this._localizationId)?.name;
-        const furniName = this.usesSharedOfferLocalization ? null : this.product?.furnitureData?.name;
+        const furniture = this.usesSharedOfferLocalization ? null : this.product?.furnitureData;
+        // The offer keeps the furni data of the time it was made, so the name is read again.
+        const furniName = furniture && (GetFurnitureData(this.product.productClassId, this.product.productType) ?? furniture).name;
 
         return (!isPlaceholderName(productName) && productName) || furniName || LocalizeText(this._localizationId);
     }
