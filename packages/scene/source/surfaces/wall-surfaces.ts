@@ -64,6 +64,9 @@ const coverCorner = (run: WallRun, crossingRuns: readonly WallRun[], thickness: 
   return hasCorner ? { ...run, start: run.start - thickness, length: run.length + thickness } : run;
 };
 
+const hasOuterCorner = (run: WallRun, crossingRuns: readonly WallRun[]): boolean =>
+  crossingRuns.some(({ length, line, start }) => line === run.start + run.length && start + length === run.line);
+
 const splitAtDoor = (run: WallRun, entrance: Entrance | undefined): readonly WallRun[] => {
   const hasDoor =
     run.side === 'west' &&
@@ -86,9 +89,10 @@ export const buildWallSurfaces = (floorPlan: FloorPlan, style: WallStyle): reado
   return [
     ...northRuns.map((run) => buildCap(coverCorner(run, westRuns, style.thickness), top, style)),
     ...westRuns.map((run) => buildCap(run, top, style)),
-    ...[...northRuns, ...westRuns].flatMap((run) => [
-      buildEnd(run, top, style),
-      ...splitAtDoor(run, style.entrance).map((part) => buildFace(part, top, style.pattern)),
-    ]),
+    ...northRuns.filter((run) => !hasOuterCorner(run, westRuns)).map((run) => buildEnd(run, top, style)),
+    ...westRuns.filter((run) => !hasOuterCorner(run, northRuns)).map((run) => buildEnd(run, top, style)),
+    ...[...northRuns, ...westRuns]
+      .flatMap((run) => splitAtDoor(run, style.entrance))
+      .map((part) => buildFace(part, top, style.pattern)),
   ];
 };
