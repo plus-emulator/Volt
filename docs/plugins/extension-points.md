@@ -413,7 +413,7 @@ Some hotel texts are not words to read, but values that the client uses. Volt ne
 
 - a text that starts with `event:`, `http://`, `https://`, `/` or `:`;
 - a text with `${`, `%{` or `<!` in it;
-- a text without white space that has a `/` or a `_` in it, such as a file name;
+- a text that, without its tags, has no white space and has a `/` or a `_` in it, such as a file name;
 - a text without a letter, such as a number;
 - a text with tags that Volt cannot split safely, such as a tag that does not close or a `<` or `>` inside a quoted value;
 - a text with two or more links, because the links could trade their words.

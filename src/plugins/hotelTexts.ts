@@ -58,9 +58,11 @@ const splitTags = (text: string) => ({ tags: text.match(TAG) ?? [], words: text.
 
 /** False for a text that is logic and not words to read, and for a text whose tags are not safe to tell from its words. */
 const canReplace = (text: string) => {
-    if (text.length > LONGEST_SOURCE || !HAS_LETTER.test(text) || LOGIC_TEXT.test(text) || isCode(text.trim())) return false;
+    if (text.length > LONGEST_SOURCE || !HAS_LETTER.test(text) || LOGIC_TEXT.test(text)) return false;
 
     const { tags, words } = splitTags(text);
+
+    if (isCode(words.join('').trim())) return false;
 
     return tags.filter((tag) => LINK_TAG.test(tag)).length < 2 && !words.some((part) => OPEN_TAG.test(part));
 };
