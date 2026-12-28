@@ -37,13 +37,19 @@ export const packWardrobe = (
   const palettes = new Map(
     readObjects(figureCatalogue['palettes']).map((palette) => [palette['id'], packPalette(palette)]),
   );
-  const packParts = (parts: unknown): string =>
-    readObjects(parts)
-      .map(({ colorindex, id, type }) => {
-        const part = `${String(type)}.${String(id)}`;
-        return `${part}.${String(colorindex)}.${bundles.get(part) ?? ''}`;
+  const findBundle = ({ id, type }: JsonObject): string | undefined => bundles.get(`${String(type)}.${String(id)}`);
+  const packParts = (parts: unknown): string => {
+    const garmentParts = readObjects(parts);
+    const mappedParts = garmentParts.filter((part) => findBundle(part) !== undefined).toReversed();
+    return garmentParts
+      .map((part) => {
+        const { colorindex, id, type } = part;
+        const relatedPart = mappedParts.find((mapped) => mapped['type'] === type) ?? mappedParts[0] ?? {};
+        const bundleNumber = findBundle(part) ?? findBundle(relatedPart) ?? '';
+        return `${String(type)}.${String(id)}.${String(colorindex)}.${bundleNumber}`;
       })
       .join(' ');
+  };
   const packGarment = ({ hiddenLayers, id, parts }: JsonObject, garmentType: string): readonly [string, string] => {
     const hiddenTypes = readObjects(hiddenLayers).map(({ partType }) => String(partType));
     const suffix = hiddenTypes.length > 0 ? `/${hiddenTypes.join(' ')}` : '';
