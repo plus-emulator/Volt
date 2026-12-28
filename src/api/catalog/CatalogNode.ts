@@ -56,6 +56,10 @@ export class CatalogNode implements ICatalogNode {
         return hotelText(this._localization);
     }
 
+    public get hotelLocalization(): string {
+        return this._localization;
+    }
+
     public get pageId(): number {
         return this._pageId;
     }

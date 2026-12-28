@@ -6,6 +6,8 @@ export interface ICatalogNode {
     readonly isBranch: boolean;
     readonly isLeaf: boolean;
     readonly localization: string;
+    /** The caption that the hotel gave, when a plugin can replace `localization`. */
+    readonly hotelLocalization?: string;
     readonly pageId: number;
     readonly parentId: number;
     readonly pageName: string;

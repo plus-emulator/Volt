@@ -24,11 +24,12 @@ import {
     shouldRunCatalogSearch
 } from './catalogSearch.helpers';
 
-/** HabboCatalog.ensureSearchEntries: a furni is found by its name and by its product data name. */
-const getSearchTerms = (furniture: IFurnitureData): string[] => [
-    hotelText(furniture.name),
-    (GetProductDataForLocalization(furniture.fullName) ?? GetProductDataForLocalization(furniture.className))?.name
-];
+/** HabboCatalog.ensureSearchEntries: a furni is found by its name and by its product data name, in the words of the hotel and as Volt shows them. */
+const getSearchTerms = (furniture: IFurnitureData): string[] => {
+    const productData = GetProductDataForLocalization(furniture.fullName) ?? GetProductDataForLocalization(furniture.className);
+
+    return [furniture.name, hotelText(furniture.name), productData?.hotelName, productData?.name];
+};
 
 export interface CatalogSearchViewProps {
     onSearchSubmit?: () => void;
