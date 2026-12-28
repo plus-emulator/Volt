@@ -1,6 +1,7 @@
 import type { AvatarDetails } from '../avatar-details.ts';
 import type { FurnitureState } from '../furniture-state.ts';
 import type { OwnedFurniture } from '../owned-furniture.ts';
+import type { RoomListing } from '../room-listing.ts';
 import type { StackingChanges } from '../stacking-changes.ts';
 
 export interface FurnitureOwner {
@@ -68,6 +69,15 @@ export interface AvatarStatus {
   readonly roomGroupRole: number;
 }
 
+export interface RoomSection {
+  readonly code: string;
+  readonly title: string;
+  readonly action: number;
+  readonly isCollapsed: boolean;
+  readonly viewMode: number;
+  readonly rooms: readonly RoomListing[];
+}
+
 export interface LoginAcceptedPacket {
   readonly kind: 'loginAccepted';
   readonly accountId: number;
@@ -87,6 +97,40 @@ export interface PingPacket {
 export interface RoomRefusedPacket {
   readonly kind: 'roomRefused';
   readonly reason: number;
+}
+
+export interface HotelErrorPacket {
+  readonly kind: 'hotelError';
+  readonly code: number;
+}
+
+export interface DoorbellRungPacket {
+  readonly kind: 'doorbellRung';
+  readonly playerName: string;
+}
+
+export interface DoorOpenedPacket {
+  readonly kind: 'doorOpened';
+  readonly roomId: number;
+  readonly playerName: string;
+}
+
+export interface DoorKeptShutPacket {
+  readonly kind: 'doorKeptShut';
+  readonly roomId: number;
+  readonly playerName: string;
+}
+
+export interface RoomForwardedPacket {
+  readonly kind: 'roomForwarded';
+  readonly roomId: number;
+}
+
+export interface RoomsFoundPacket {
+  readonly kind: 'roomsFound';
+  readonly category: string;
+  readonly query: string;
+  readonly sections: readonly RoomSection[];
 }
 
 export interface RoomClosedPacket {
@@ -308,6 +352,12 @@ export type IncomingPacket =
   | LoginRefusedPacket
   | PingPacket
   | RoomRefusedPacket
+  | HotelErrorPacket
+  | DoorbellRungPacket
+  | DoorOpenedPacket
+  | DoorKeptShutPacket
+  | RoomForwardedPacket
+  | RoomsFoundPacket
   | RoomClosedPacket
   | RoomReadyPacket
   | RoomEntryTilePacket

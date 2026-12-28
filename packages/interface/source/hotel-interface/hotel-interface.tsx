@@ -1,69 +1,85 @@
-import type { Room } from '@volt/world';
+import type { RoomVisit } from '@volt/world';
 import { render } from '@solidjs/web';
-import { type Accessor, createSignal, lazy, Loading, onCleanup, Show } from 'solid-js';
-import type { BuildingControls } from '../building-controls.ts';
-import { ChatBar, type ChatCommands } from '../chat-bar/chat-bar.tsx';
-import { ChatLog } from '../chat-log/chat-log.tsx';
+import { type Accessor, createSignal, lazy, Loading, Match, Show, Switch } from 'solid-js';
 import { followRoom } from '../follow-room.ts';
-import { FurnitureCard } from '../furniture-card/furniture-card.tsx';
+import { HotelView } from '../hotel-view/hotel-view.tsx';
 import { LoadingScreen } from '../loading-screen/loading-screen.tsx';
+import type { NavigatorControls } from '../navigator-controls.ts';
+import { PushButton } from '../push-button/push-button.tsx';
+import { type RoomControls, RoomInterface } from '../room-interface/room-interface.tsx';
 import { Toolbar } from '../toolbar/toolbar.tsx';
 
 const InventoryPanel = lazy(() => import('../inventory-panel/inventory-panel.tsx'), { export: 'InventoryPanel' });
+const NavigatorPanel = lazy(() => import('../navigator-panel/navigator-panel.tsx'), { export: 'NavigatorPanel' });
 
 export type ConnectionStatus = 'connecting' | 'signedIn' | 'refused' | 'closed';
 
-export interface HotelControls {
-  readonly room: Room;
+export interface HotelControls extends RoomControls {
   readonly connection: Accessor<ConnectionStatus>;
-  readonly chat: ChatCommands;
-  readonly building: BuildingControls;
-  readonly findSpeakerPosition: (roomIndex: number) => number;
+  readonly navigation: NavigatorControls;
 }
 
-const LOADING_MESSAGES: Readonly<Record<ConnectionStatus, string>> = {
+const CONNECTION_MESSAGES: Readonly<Record<ConnectionStatus, string>> = {
   connecting: 'Loading the hotel…',
-  signedIn: 'Entering the room…',
+  signedIn: '',
   refused: 'Your login has expired. Open the hotel from the website again.',
   closed: 'The connection to the hotel was lost. Open the hotel from the website again.',
 };
 
-const RoomInterface = (props: HotelControls) => {
-  const [isInventoryOpen, setIsInventoryOpen] = createSignal(false);
+const SignedInInterface = (props: HotelControls) => {
   const canBuild = followRoom(props.room, (room) => room.canBuild);
+  const visit = followRoom<RoomVisit>(props.room, (room) => room.visit);
+  const [isInventoryOpen, setIsInventoryOpen] = createSignal(false);
+  const [isNavigatorOpen, setIsNavigatorOpen] = createSignal<boolean>(() => visit().phase === 'outside');
   return (
     <>
-      <ChatLog room={props.room} findSpeakerPosition={props.findSpeakerPosition} />
-      <ChatBar commands={props.chat} />
-      <Toolbar isInventoryOpen={isInventoryOpen()} onToggleInventory={() => setIsInventoryOpen((isOpen) => !isOpen)} />
-      <Show when={!props.building.isCarrying() && props.building.selectedFurniture()}>
-        {(furniture) => <FurnitureCard furniture={furniture()} building={props.building} canBuild={canBuild()} />}
-      </Show>
-      <Show when={isInventoryOpen() && !props.building.isCarrying()}>
-        <Loading>
+      <Switch>
+        <Match when={visit().phase === 'inside'}>
+          <RoomInterface {...props} canBuild={canBuild()} />
+        </Match>
+        <Match when={visit().phase === 'entering'}>
+          <LoadingScreen message="Entering the room…" />
+        </Match>
+        <Match when={visit().phase === 'waitingAtDoor'}>
+          <LoadingScreen message="You rang the doorbell. Waiting for someone to open the door…" />
+        </Match>
+        <Match when={visit().phase === 'outside'}>
+          <HotelView visit={visit()} onEnterRoom={props.navigation.enterRoom} />
+        </Match>
+      </Switch>
+      <Toolbar>
+        <PushButton isPressed={isNavigatorOpen()} onPress={() => setIsNavigatorOpen((isOpen) => !isOpen)}>
+          Rooms
+        </PushButton>
+        <PushButton isPressed={isInventoryOpen()} onPress={() => setIsInventoryOpen((isOpen) => !isOpen)}>
+          Inventory
+        </PushButton>
+        <Show when={visit().phase !== 'outside'}>
+          <PushButton onPress={props.navigation.leaveRoom}>Leave</PushButton>
+        </Show>
+      </Toolbar>
+      <Loading>
+        <Show when={isInventoryOpen() && !props.building.isCarrying()}>
           <InventoryPanel building={props.building} canBuild={canBuild()} onClose={() => setIsInventoryOpen(false)} />
-        </Loading>
-      </Show>
+        </Show>
+      </Loading>
+      <Loading>
+        <Show when={isNavigatorOpen()}>
+          <NavigatorPanel controls={props.navigation} onClose={() => setIsNavigatorOpen(false)} />
+        </Show>
+      </Loading>
     </>
   );
 };
 
-const HotelInterface = (props: HotelControls) => {
-  const [isInRoom, setIsInRoom] = createSignal(false);
-  const stopFollowing = props.room.subscribe(({ kind }) => {
-    if (kind === 'entered') setIsInRoom(true);
-    if (kind === 'cleared') setIsInRoom(false);
-  });
-  onCleanup(stopFollowing);
-  return (
-    <Show
-      when={isInRoom() && props.connection() === 'signedIn'}
-      fallback={<LoadingScreen message={LOADING_MESSAGES[props.connection()]} />}
-    >
-      <RoomInterface {...props} />
-    </Show>
-  );
-};
+const HotelInterface = (props: HotelControls) => (
+  <Show
+    when={props.connection() === 'signedIn'}
+    fallback={<LoadingScreen message={CONNECTION_MESSAGES[props.connection()]} />}
+  >
+    <SignedInInterface {...props} />
+  </Show>
+);
 
 export const showHotelInterface = (container: Element, controls: HotelControls): void => {
   render(() => <HotelInterface {...controls} />, container);

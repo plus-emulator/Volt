@@ -3,11 +3,20 @@ import type {
   FloorFurniture as FurnitureEntry,
   WallFurniture as WallEntry,
 } from '@volt/protocol';
-import { type Avatar, type FloorFurniture, type Room, StackingMap, type WallFurniture } from '@volt/world';
+import {
+  type Avatar,
+  type FloorFurniture,
+  type Room,
+  type RoomRefusal,
+  StackingMap,
+  type WallFurniture,
+} from '@volt/world';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 import { readAvatarStatus } from './read-avatar-status.ts';
 import { readWallSpot } from './wall-spot.ts';
 
+const WRONG_PASSWORD_ERROR = -100_002;
+const REFUSALS_BY_REASON: Readonly<Record<number, RoomRefusal>> = { 1: 'full', 4: 'banned', 5: 'blocked' };
 const ZOOMED_WALL_STEPS = 16;
 const STANDARD_WALL_STEPS = 32;
 
@@ -42,8 +51,21 @@ const readAvatar = ({ accountId, details, figure, name, roomIndex, rotation, x, 
 });
 
 const ROOM_PACKET_APPLIERS: PacketAppliers<Room> = {
-  roomReady: (room) => room.clear(),
-  roomClosed: (room) => room.clear(),
+  roomReady: (room, { roomId }) => {
+    room.clear();
+    room.startEntry(roomId);
+  },
+  roomClosed: (room) => room.leave(),
+  roomRefused: (room, { reason }) => room.refuseEntry(REFUSALS_BY_REASON[reason] ?? 'denied'),
+  hotelError: (room, { code }) => {
+    if (code === WRONG_PASSWORD_ERROR) room.refuseEntry('wrongPassword');
+  },
+  doorbellRung: (room, { playerName }) => {
+    if (playerName === '') room.waitAtDoor();
+  },
+  doorKeptShut: (room, { playerName }) => {
+    if (playerName === '') room.refuseEntry('denied');
+  },
   roomEntered: (room) => room.finishEntry(),
   roomEntryTile: (room, { x, y }) => room.markEntryTile({ x, y }),
   floorPlan: (room, { heightmap, isZoomedIn }) =>

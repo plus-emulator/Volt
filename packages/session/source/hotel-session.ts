@@ -1,7 +1,10 @@
 import {
+  type DoorOpenedPacket,
   encodeApplyDecoration,
   encodeClientHello,
+  encodeEnterOpenedRoom,
   encodeEnterRoom,
+  encodeLeaveRoom,
   encodeLogin,
   encodeMoveFurniture,
   encodeMoveWallFurniture,
@@ -10,6 +13,7 @@ import {
   encodePong,
   encodeRequestInventory,
   encodeSay,
+  encodeSearchRooms,
   encodeShout,
   encodeStartTyping,
   encodeStopTyping,
@@ -21,8 +25,19 @@ import {
   PacketStream,
   PROTOCOL_BUILD,
 } from '@volt/protocol';
-import type { FloorFurniture, FurnitureReference, Inventory, Room, Speech, Tile, WallFurniture } from '@volt/world';
+import type {
+  FloorFurniture,
+  FurnitureReference,
+  Inventory,
+  Navigator,
+  Room,
+  RoomSearch,
+  Speech,
+  Tile,
+  WallFurniture,
+} from '@volt/world';
 import { applyInventoryPacket } from './apply-inventory-packet.ts';
+import { applyNavigatorPacket } from './apply-navigator-packet.ts';
 import { applyRoomPacket } from './apply-room-packet.ts';
 import { writeWallPosition } from './wall-spot.ts';
 
@@ -40,6 +55,7 @@ interface SessionOptions {
   readonly ticket: string;
   readonly room: Room;
   readonly inventory: Inventory;
+  readonly navigator: Navigator;
   readonly onStatusChange: (status: SessionStatus) => void;
 }
 
@@ -59,7 +75,17 @@ export class HotelSession {
   }
 
   enterRoom(roomId: number, password = ''): void {
+    this.#options.room.startEntry(roomId);
     this.#socket.send(encodeEnterRoom({ roomId, password }));
+  }
+
+  leaveRoom(): void {
+    this.#options.room.leave();
+    this.#socket.send(encodeLeaveRoom());
+  }
+
+  searchRooms({ category, query }: RoomSearch): void {
+    this.#socket.send(encodeSearchRooms({ category, query }));
   }
 
   walkTo({ x, y }: Tile): void {
@@ -140,12 +166,20 @@ export class HotelSession {
     else if (packet.kind === 'loginAccepted') this.#changeStatus('signedIn');
     else if (packet.kind === 'loginRefused') this.#changeStatus('refused');
     else if (packet.kind === 'inventoryOutdated') this.#refreshInventory();
+    else if (packet.kind === 'roomForwarded') this.enterRoom(packet.roomId);
+    else if (packet.kind === 'doorOpened') this.#enterOpenedRoom(packet);
     else this.#apply(packet);
   }
 
   #apply(packet: IncomingPacket): void {
     applyRoomPacket(this.#options.room, packet.kind, packet);
+    applyNavigatorPacket(this.#options.navigator, packet.kind, packet);
     applyInventoryPacket(this.#options.inventory, packet.kind, packet);
+  }
+
+  #enterOpenedRoom({ playerName, roomId }: DoorOpenedPacket): void {
+    const isStillWaiting = this.#options.room.visit.phase === 'waitingAtDoor';
+    if (playerName === '' && isStillWaiting) this.#socket.send(encodeEnterOpenedRoom({ roomId }));
   }
 
   #refreshInventory(): void {

@@ -1,15 +1,12 @@
-import { PushButton } from '../push-button/push-button.tsx';
+import type { Element as SolidElement } from 'solid-js';
 import styles from './toolbar.module.css';
 
 interface ToolbarProps {
-  readonly isInventoryOpen: boolean;
-  readonly onToggleInventory: () => void;
+  readonly children: SolidElement;
 }
 
 export const Toolbar = (props: ToolbarProps) => (
   <nav class={styles['toolbar']} aria-label="Hotel">
-    <PushButton isPressed={props.isInventoryOpen} onPress={props.onToggleInventory}>
-      Inventory
-    </PushButton>
+    {props.children}
   </nav>
 );

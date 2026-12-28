@@ -15,6 +15,7 @@ const HANDWRITTEN_STRUCTURES: Readonly<Record<string, string>> = {
   AvatarDetails: '../avatar-details.ts',
   FurnitureState: '../furniture-state.ts',
   OwnedFurniture: '../owned-furniture.ts',
+  RoomListing: '../room-listing.ts',
   StackingChanges: '../stacking-changes.ts',
 };
 

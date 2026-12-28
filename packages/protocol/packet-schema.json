@@ -59,6 +59,14 @@
       "reserved": "integer",
       "status": "string",
       "roomGroupRole": "integer"
+    },
+    "RoomSection": {
+      "code": "string",
+      "title": "string",
+      "action": "integer",
+      "isCollapsed": "boolean",
+      "viewMode": "integer",
+      "rooms": "RoomListing[]"
     }
   },
   "incoming": {
@@ -84,6 +92,46 @@
       "header": 3697,
       "fields": {
         "reason": "integer"
+      }
+    },
+    "hotelError": {
+      "header": 680,
+      "fields": {
+        "code": "integer"
+      }
+    },
+    "doorbellRung": {
+      "header": 232,
+      "fields": {
+        "playerName": "string"
+      }
+    },
+    "doorOpened": {
+      "header": 3247,
+      "fields": {
+        "roomId": "integer",
+        "playerName": "string"
+      }
+    },
+    "doorKeptShut": {
+      "header": 3357,
+      "fields": {
+        "roomId": "integer",
+        "playerName": "string"
+      }
+    },
+    "roomForwarded": {
+      "header": 3715,
+      "fields": {
+        "roomId": "integer"
+      }
+    },
+    "roomsFound": {
+      "header": 3428,
+      "fields": {
+        "category": "string",
+        "query": "string",
+        "sections": "RoomSection[]"
       }
     },
     "roomClosed": {
@@ -356,6 +404,23 @@
       "fields": {
         "roomId": "integer",
         "password": "string"
+      }
+    },
+    "enterOpenedRoom": {
+      "header": 65442,
+      "fields": {
+        "roomId": "integer"
+      }
+    },
+    "leaveRoom": {
+      "header": 941,
+      "fields": {}
+    },
+    "searchRooms": {
+      "header": 361,
+      "fields": {
+        "category": "string",
+        "query": "string"
       }
     },
     "walk": {

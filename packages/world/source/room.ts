@@ -21,12 +21,20 @@ export interface Speech {
 
 export type RoomChange =
   | { readonly kind: 'cleared' }
-  | { readonly kind: 'entered' }
+  | { readonly kind: 'visit' }
   | { readonly kind: 'surfaces' }
   | { readonly kind: 'rights' }
   | { readonly kind: 'furniture'; readonly furniture: FurnitureReference }
   | { readonly kind: 'avatar'; readonly roomIndex: number }
   | { readonly kind: 'speech'; readonly speech: Speech };
+
+export type RoomRefusal = 'full' | 'banned' | 'blocked' | 'denied' | 'wrongPassword';
+
+export interface RoomVisit {
+  readonly phase: 'outside' | 'entering' | 'waitingAtDoor' | 'inside';
+  readonly roomId: number;
+  readonly refusal: RoomRefusal | undefined;
+}
 
 type RoomListener = (change: RoomChange) => void;
 
@@ -40,6 +48,7 @@ const DEFAULT_APPEARANCE: RoomAppearance = {
 };
 
 export class Room {
+  #visit: RoomVisit = { phase: 'outside', roomId: 0, refusal: undefined };
   #floorPlan = new FloorPlan('');
   #stackingMap = new StackingMap(0, []);
   #appearance = DEFAULT_APPEARANCE;
@@ -50,6 +59,10 @@ export class Room {
   readonly #wallFurniture = new Map<number, WallFurniture>();
   readonly #avatars = new Map<number, Avatar>();
   readonly #listeners = new Set<RoomListener>();
+
+  get visit(): RoomVisit {
+    return this.#visit;
+  }
 
   get floorPlan(): FloorPlan {
     return this.#floorPlan;
@@ -108,8 +121,25 @@ export class Room {
     this.#announce({ kind: 'cleared' });
   }
 
+  startEntry(roomId: number): void {
+    this.#changeVisit({ phase: 'entering', roomId, refusal: undefined });
+  }
+
+  waitAtDoor(): void {
+    this.#changeVisit({ ...this.#visit, phase: 'waitingAtDoor' });
+  }
+
+  refuseEntry(refusal: RoomRefusal): void {
+    this.#changeVisit({ ...this.#visit, phase: 'outside', refusal });
+  }
+
   finishEntry(): void {
-    this.#announce({ kind: 'entered' });
+    this.#changeVisit({ ...this.#visit, phase: 'inside' });
+  }
+
+  leave(): void {
+    this.clear();
+    this.#changeVisit({ ...this.#visit, phase: 'outside' });
   }
 
   markEntryTile(entryTile: Tile): void {
@@ -176,6 +206,11 @@ export class Room {
   speak(roomIndex: number, speech: Omit<Speech, 'speaker'>): void {
     const speaker = this.#avatars.get(roomIndex);
     if (speaker) this.#announce({ kind: 'speech', speech: { ...speech, speaker } });
+  }
+
+  #changeVisit(visit: RoomVisit): void {
+    this.#visit = visit;
+    this.#announce({ kind: 'visit' });
   }
 
   #announce(change: RoomChange): void {

@@ -1,6 +1,6 @@
 import { type ConnectionStatus, showHotelInterface } from '@volt/interface';
 import { HotelSession } from '@volt/session';
-import { Inventory, Room } from '@volt/world';
+import { Inventory, Navigator, Room } from '@volt/world';
 import { createSignal } from 'solid-js';
 import { createBuildingControls } from './building-controls.ts';
 import { FurnitureBuilder } from './furniture-builder.ts';
@@ -8,6 +8,7 @@ import { loadFurnitureDescriber } from './furniture-describer.ts';
 import { loadFurnitureNames } from './furniture-names.ts';
 import { FurnitureSelection } from './furniture-selection.ts';
 import { loadHotelSettings } from './hotel-settings.ts';
+import { createNavigatorControls } from './navigator-controls.ts';
 import { RoomArt } from './room-art.ts';
 import { RoomCanvas } from './room-canvas.ts';
 import { RoomPointer } from './room-pointer.ts';
@@ -17,6 +18,8 @@ export const startHotel = async (container: Element): Promise<void> => {
   const address = new URLSearchParams(location.search);
   const room = new Room();
   const inventory = new Inventory();
+  const navigator = new Navigator();
+  const firstRoomId = Number(address.get('room'));
   const names = loadFurnitureNames(`${assetUrl}/packed/furniture-names.txt`);
   const loadDescriber = () =>
     loadFurnitureDescriber({ names, titlesUrl: `${assetUrl}/packed/furniture-titles.txt`, iconUrl: furnitureIconUrl });
@@ -26,9 +29,10 @@ export const startHotel = async (container: Element): Promise<void> => {
     ticket: address.get('sso') ?? '',
     room,
     inventory,
+    navigator,
     onStatusChange: (status) => {
+      if (status === 'signedIn' && firstRoomId > 0) session.enterRoom(firstRoomId);
       setConnection(status);
-      if (status === 'signedIn') session.enterRoom(Number(address.get('room')));
     },
   });
   const roomCanvas = new RoomCanvas(room, new RoomArt(assetUrl, names));
@@ -49,6 +53,7 @@ export const startHotel = async (container: Element): Promise<void> => {
       speak: (text, volume) => session.speak(text, volume),
       showTyping: (isTyping) => session.showTyping(isTyping),
     },
+    navigation: createNavigatorControls(navigator, session),
     building: createBuildingControls({ inventory, session, builder, selection, loadDescriber }),
     findSpeakerPosition: (roomIndex) => roomCanvas.findSpeakerPosition(roomIndex),
   });

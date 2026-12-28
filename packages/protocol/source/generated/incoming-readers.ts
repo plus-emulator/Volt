@@ -1,6 +1,7 @@
 import { readAvatarDetails } from '../avatar-details.ts';
 import { readFurnitureState } from '../furniture-state.ts';
 import { readOwnedFurniture } from '../owned-furniture.ts';
+import { readRoomListing } from '../room-listing.ts';
 import { readStackingChanges } from '../stacking-changes.ts';
 import type { PacketReader } from '../packet-reader.ts';
 import type {
@@ -10,6 +11,7 @@ import type {
   HiddenArea,
   Avatar,
   AvatarStatus,
+  RoomSection,
   IncomingPacket,
 } from './incoming-packets.ts';
 
@@ -78,6 +80,15 @@ const readAvatarStatus = (reader: PacketReader): AvatarStatus => ({
   roomGroupRole: reader.readInteger(),
 });
 
+const readRoomSection = (reader: PacketReader): RoomSection => ({
+  code: reader.readString(),
+  title: reader.readString(),
+  action: reader.readInteger(),
+  isCollapsed: reader.readBoolean(),
+  viewMode: reader.readInteger(),
+  rooms: reader.readList(readRoomListing),
+});
+
 type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
 
 export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = new Map<number, IncomingPacketReader>(
@@ -97,6 +108,26 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
     [2881, () => ({ kind: 'ping' })],
 
     [3697, (reader) => ({ kind: 'roomRefused', reason: reader.readInteger() })],
+
+    [680, (reader) => ({ kind: 'hotelError', code: reader.readInteger() })],
+
+    [232, (reader) => ({ kind: 'doorbellRung', playerName: reader.readString() })],
+
+    [3247, (reader) => ({ kind: 'doorOpened', roomId: reader.readInteger(), playerName: reader.readString() })],
+
+    [3357, (reader) => ({ kind: 'doorKeptShut', roomId: reader.readInteger(), playerName: reader.readString() })],
+
+    [3715, (reader) => ({ kind: 'roomForwarded', roomId: reader.readInteger() })],
+
+    [
+      3428,
+      (reader) => ({
+        kind: 'roomsFound',
+        category: reader.readString(),
+        query: reader.readString(),
+        sections: reader.readList(readRoomSection),
+      }),
+    ],
 
     [3256, () => ({ kind: 'roomClosed' })],
 

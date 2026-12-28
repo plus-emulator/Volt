@@ -1,7 +1,7 @@
 import { createMemo, createSignal, onCleanup, onSettled, Show } from 'solid-js';
 import type { BuildingControls } from '../building-controls.ts';
+import { TextField } from '../text-field/text-field.tsx';
 import styles from './furniture-browser.module.css';
-import { SearchField } from './search-field.tsx';
 import { searchStacks } from './search-stacks.ts';
 import { StackDetails } from './stack-details.tsx';
 import { type FurnitureStack, stackFurniture } from './stack-furniture.ts';
@@ -32,7 +32,7 @@ export const FurnitureBrowser = (props: FurnitureBrowserProps) => {
 
   return (
     <div class={styles['browser']}>
-      <SearchField label="Search furniture" onSearch={setSearchText} />
+      <TextField type="search" label="Search furniture" onInput={setSearchText} />
       <Show
         when={foundStacks().length > 0}
         fallback={<p class={styles['notice']}>{furniture() ? 'No furniture found.' : 'Loading your furniture…'}</p>}
