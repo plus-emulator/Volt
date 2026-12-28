@@ -17,6 +17,7 @@ import { type FurnitureNames, loadFurnitureNames } from './furniture-names.ts';
 const ROOM_SHEET = 'room';
 const BODY_BUNDLE = 'hh_human_body';
 const HALF_OPAQUE = 128;
+const ALPHA_SHIFT = 24;
 
 const isRestingPosture = (value: string | undefined): value is Posture =>
   value === 'sit' || value === 'stand' || value === 'lay';
@@ -43,8 +44,8 @@ export class RoomArt {
 
   readonly isOpaque = ({ sheetName, x: left, y: top }: Frame, x: number, y: number): boolean => {
     const sheet = this.#sheets.get(sheetName);
-    const alpha = sheet?.pixels[((top + y) * sheet.width + left + x) * 4 + 3] ?? 0;
-    return alpha >= HALF_OPAQUE;
+    const colorIndex = sheet?.colorIndexes[(top + y) * sheet.width + left + x] ?? 0;
+    return (sheet?.palette[colorIndex] ?? 0) >>> ALPHA_SHIFT >= HALF_OPAQUE;
   };
 
   readonly loadSurfacePatterns = async (): Promise<SurfacePatterns> =>

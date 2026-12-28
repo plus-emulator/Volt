@@ -1,8 +1,5 @@
 import { type JsonObject, mapNumberedEntries, readNumber, readObject, readObjects } from '../json-object.ts';
 
-const FRAMES_PER_SECOND = 24;
-export const FRAME_MILLISECONDS = 1000 / FRAMES_PER_SECOND;
-
 interface AnimationFrame {
   readonly frameNumber: number;
   readonly x: number;

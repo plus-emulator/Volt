@@ -8,7 +8,7 @@ const loadBundle = async (url: string): Promise<AssetBundle | undefined> => {
 
 const answer = async (url: string, reply: MessagePort): Promise<void> => {
   const bundle = await loadBundle(url).catch(() => undefined);
-  reply.postMessage(bundle, bundle?.sheet ? [bundle.sheet.pixels.buffer] : []);
+  reply.postMessage(bundle, bundle?.sheet ? [bundle.sheet.colorIndexes.buffer] : []);
 };
 
 self.addEventListener('message', ({ data: url, ports: [reply] }: MessageEvent<string>) => {

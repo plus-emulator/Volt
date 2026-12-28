@@ -1,9 +1,10 @@
 import type { FloorFurniture, Posture, Room, Tile } from '@volt/world';
+import { findFrameStart, readClockFrame } from '../animation-clock.ts';
 import type { Point } from '../projection.ts';
 import type { Sprite } from '../sprite.ts';
 import { composeFurniture, readAnimationNumber } from './compose-furniture.ts';
 import { findSeatTile } from './find-seat-tile.ts';
-import { FRAME_MILLISECONDS, findNextChange } from './furniture-animation.ts';
+import { findNextChange } from './furniture-animation.ts';
 import type { FurnitureArt } from './furniture-art.ts';
 
 export interface FurnitureLook {
@@ -15,14 +16,12 @@ export interface FurnitureLook {
 interface PlacedFurniture {
   readonly furniture: FloorFurniture;
   readonly look: FurnitureLook;
-  readonly animationStartedAt: number | undefined;
+  readonly animationStart: number | undefined;
   readonly sprites: readonly Sprite[];
   readonly nextChangeAt: number;
 }
 
 type FurnitureLookLoader = (typeId: number) => Promise<FurnitureLook | undefined>;
-
-const ROUNDING_TOLERANCE = 1e-6;
 
 export class FurnitureDisplay {
   readonly #room: Room;
@@ -84,23 +83,24 @@ export class FurnitureDisplay {
     this.#placedFurniture.set(furniture.id, {
       furniture,
       look,
-      animationStartedAt: isSameState ? previous.animationStartedAt : undefined,
+      animationStart: isSameState ? previous.animationStart : undefined,
       sprites: [],
       nextChangeAt: 0,
     });
     this.#onChange();
   }
 
-  #compose({ animationStartedAt, furniture, look }: PlacedFurniture, now: number): PlacedFurniture {
-    const startedAt = animationStartedAt ?? now;
-    const elapsedFrames = Math.floor((now - startedAt) / FRAME_MILLISECONDS + ROUNDING_TOLERANCE);
+  #compose({ animationStart, furniture, look }: PlacedFurniture, now: number): PlacedFurniture {
+    const clockFrame = readClockFrame(now);
+    const startFrame = animationStart ?? clockFrame;
+    const elapsedFrames = clockFrame - startFrame;
     const animation = look.art.animations.get(readAnimationNumber(furniture.state));
     return {
       furniture,
       look,
-      animationStartedAt: startedAt,
+      animationStart: startFrame,
       sprites: composeFurniture({ furniture, ...look, elapsedFrames }),
-      nextChangeAt: startedAt + findNextChange(animation, elapsedFrames) * FRAME_MILLISECONDS,
+      nextChangeAt: findFrameStart(startFrame + findNextChange(animation, elapsedFrames)),
     };
   }
 }

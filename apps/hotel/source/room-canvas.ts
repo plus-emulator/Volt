@@ -58,8 +58,10 @@ export class RoomCanvas {
 
   #fit({ clientHeight, clientWidth }: Element): void {
     this.#cssPixelsPerPixel = Math.max(1, Math.round(devicePixelRatio)) / devicePixelRatio;
-    this.#canvas.width = Math.ceil(clientWidth / this.#cssPixelsPerPixel);
-    this.#canvas.height = Math.ceil(clientHeight / this.#cssPixelsPerPixel);
+    this.#renderer.resize(
+      Math.ceil(clientWidth / this.#cssPixelsPerPixel),
+      Math.ceil(clientHeight / this.#cssPixelsPerPixel),
+    );
     this.#canvas.style.width = `${this.#canvas.width * this.#cssPixelsPerPixel}px`;
     this.#canvas.style.height = `${this.#canvas.height * this.#cssPixelsPerPixel}px`;
     this.#schedule.request();

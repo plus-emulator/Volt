@@ -1,4 +1,5 @@
 import type { AssetBundle, PixelSheet } from './asset-bundle.ts';
+import { indexColors } from './index-colors.ts';
 import { parseJson, unpackBundle } from './bundle-index.ts';
 
 const readPixels = async (image: Uint8Array<ArrayBuffer>, mimeType: string): Promise<PixelSheet> => {
@@ -8,7 +9,7 @@ const readPixels = async (image: Uint8Array<ArrayBuffer>, mimeType: string): Pro
   if (!context) throw new Error('This browser cannot decode images in a worker');
   context.drawImage(bitmap, 0, 0);
   bitmap.close();
-  return { width, height, pixels: new Uint8Array(context.getImageData(0, 0, width, height).data.buffer) };
+  return indexColors(new Uint32Array(context.getImageData(0, 0, width, height).data.buffer), width);
 };
 
 export const decodeBundle = async (bundle: ArrayBuffer): Promise<AssetBundle> => {

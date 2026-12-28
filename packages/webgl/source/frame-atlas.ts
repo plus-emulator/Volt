@@ -8,6 +8,17 @@ const BYTES_PER_PIXEL = 4;
 
 type SheetFinder = (sheetName: string) => PixelSheet | undefined;
 
+const readFramePixels = (sheet: PixelSheet, { height, width, x, y }: Frame): Uint8Array => {
+  const pixels = new Uint32Array(width * height);
+  for (let row = 0; row < height; row += 1) {
+    const rowStart = (y + row) * sheet.width + x;
+    for (let column = 0; column < width; column += 1) {
+      pixels[row * width + column] = sheet.palette[sheet.colorIndexes[rowStart + column] ?? 0] ?? 0;
+    }
+  }
+  return new Uint8Array(pixels.buffer);
+};
+
 export class FrameAtlas {
   readonly #gl: WebGL2RenderingContext;
   readonly #findSheet: SheetFinder;
@@ -57,22 +68,20 @@ export class FrameAtlas {
     return area;
   }
 
-  #upload({ pixels, width: sheetWidth }: PixelSheet, { height, width, x, y }: Frame, area: PageArea): void {
+  #upload(sheet: PixelSheet, frame: Frame, area: PageArea): void {
     const gl = this.#gl;
-    gl.pixelStorei(gl.UNPACK_ROW_LENGTH, sheetWidth);
     gl.texSubImage3D(
       gl.TEXTURE_2D_ARRAY,
       0,
       area.x,
       area.y,
       area.page,
-      width,
-      height,
+      frame.width,
+      frame.height,
       1,
       gl.RGBA,
       gl.UNSIGNED_BYTE,
-      pixels,
-      (y * sheetWidth + x) * BYTES_PER_PIXEL,
+      readFramePixels(sheet, frame),
     );
   }
 

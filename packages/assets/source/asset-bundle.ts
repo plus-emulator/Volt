@@ -1,7 +1,7 @@
 export interface PixelSheet {
   readonly width: number;
-  readonly height: number;
-  readonly pixels: Uint8Array;
+  readonly colorIndexes: Uint8Array | Uint16Array | Uint32Array;
+  readonly palette: Uint32Array;
 }
 
 export interface AssetBundle {

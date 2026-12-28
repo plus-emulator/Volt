@@ -1,9 +1,10 @@
 import { type Avatar, isStepFinished, locateAvatar, type Position, type Speech } from '@volt/world';
+import { findFrameStart, readClockFrame } from '../animation-clock.ts';
 import type { Sprite } from '../sprite.ts';
 import { placeAvatar, placeShadow, poseAvatar } from './compose-avatar.ts';
 import type { FigureArt } from './figure-art.ts';
 
-const FRAME_MILLISECONDS = 82;
+const CLOCK_FRAMES_PER_FRAME = 2;
 const GESTURE_MILLISECONDS = 3000;
 const MILLISECONDS_PER_WORD = 1000;
 
@@ -67,7 +68,7 @@ export class AvatarActor {
       isSpeaking: now < this.#speakingUntil,
       gesture: now < this.#gestureUntil ? this.#gesture : 0,
     };
-    const frameNumber = Math.floor(now / FRAME_MILLISECONDS);
+    const frameNumber = Math.floor(readClockFrame(now) / CLOCK_FRAMES_PER_FRAME);
     const { images, isAnimated } = this.#art.pose(poseAvatar(this.#avatar, expression), frameNumber);
     const body = placeAvatar(this.#avatar, this.#position, images);
     const { shadow } = this.#art;
@@ -75,7 +76,7 @@ export class AvatarActor {
     this.#sprites = shadow && hasShadow ? [placeShadow(this.#position, shadow), body] : [body];
     this.#nextChangeAt = Math.min(
       this.#findMovementChange(now),
-      isAnimated ? (frameNumber + 1) * FRAME_MILLISECONDS : Number.POSITIVE_INFINITY,
+      isAnimated ? findFrameStart((frameNumber + 1) * CLOCK_FRAMES_PER_FRAME) : Number.POSITIVE_INFINITY,
       ignorePast(this.#speakingUntil, now),
       ignorePast(this.#gestureUntil, now),
     );

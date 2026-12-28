@@ -19,6 +19,7 @@ export class RoomRenderer {
   readonly #instances = new InstanceBuffer();
   #graphics: GraphicsState;
   #uploadedLayers: readonly SceneLayer[] | undefined;
+  #drawnCamera: Camera | undefined;
 
   constructor(canvas: HTMLCanvasElement, findSheet: (sheetName: string) => PixelSheet | undefined) {
     const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false });
@@ -37,9 +38,19 @@ export class RoomRenderer {
     this.#uploadedLayers = undefined;
   }
 
+  resize(width: number, height: number): void {
+    const { canvas } = this.#gl;
+    canvas.width = width;
+    canvas.height = height;
+    this.#drawnCamera = undefined;
+  }
+
   draw(layers: readonly SceneLayer[], camera: Camera): void {
+    const hasNewLayers = layers !== this.#uploadedLayers;
+    if (!hasNewLayers && camera.x === this.#drawnCamera?.x && camera.y === this.#drawnCamera.y) return;
+    if (hasNewLayers) this.#uploadInstances(layers);
+    this.#drawnCamera = camera;
     const gl = this.#gl;
-    if (layers !== this.#uploadedLayers) this.#uploadInstances(layers);
     gl.viewport(0, 0, gl.canvas.width, gl.canvas.height);
     gl.clear(gl.COLOR_BUFFER_BIT);
     this.#graphics.program.setCamera(camera);
