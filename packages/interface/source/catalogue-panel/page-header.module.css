@@ -1,0 +1,45 @@
+@layer components {
+  .header {
+    position: relative;
+    display: grid;
+    grid-template: auto 1fr / 2.5rem 1fr;
+    align-items: center;
+    block-size: 4.5rem;
+    padding: 0.375rem 0.5rem;
+    border-radius: var(--radius-field);
+    background: var(--color-panel-header);
+    color: var(--color-text-on-backdrop);
+    overflow: hidden;
+  }
+
+  .backdrop {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    opacity: 0.35;
+  }
+
+  .icon {
+    position: relative;
+    grid-row: 1 / -1;
+    justify-self: center;
+  }
+
+  .title {
+    position: relative;
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .text {
+    position: relative;
+    grid-column: 2;
+    align-self: start;
+    max-block-size: 2.75rem;
+    margin: 0;
+    font-size: 0.8125rem;
+    overflow-y: auto;
+  }
+}

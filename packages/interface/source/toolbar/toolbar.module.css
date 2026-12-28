@@ -5,6 +5,8 @@
     inset-inline: 1rem;
     display: flex;
     gap: 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
     pointer-events: none;
 
     & > * {

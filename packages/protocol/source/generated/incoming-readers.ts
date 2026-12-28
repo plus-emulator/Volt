@@ -1,4 +1,6 @@
 import { readAvatarDetails } from '../avatar-details.ts';
+import { readCatalogueProduct } from '../catalogue-product.ts';
+import { readCataloguePromotion } from '../catalogue-promotion.ts';
 import { readFurnitureState } from '../furniture-state.ts';
 import { readOptionalRider } from '../roller-rider.ts';
 import { readOwnedFurniture } from '../owned-furniture.ts';
@@ -15,6 +17,9 @@ import type {
   Avatar,
   AvatarStatus,
   RoomSection,
+  CatalogueNode,
+  CatalogueOffer,
+  PointsBalance,
   IncomingPacket,
 } from './incoming-packets.ts';
 
@@ -101,6 +106,37 @@ const readRoomSection = (reader: PacketReader): RoomSection => ({
   isCollapsed: reader.readBoolean(),
   viewMode: reader.readInteger(),
   rooms: reader.readList(readRoomListing),
+});
+
+const readCatalogueNode = (reader: PacketReader): CatalogueNode => ({
+  isVisible: reader.readBoolean(),
+  iconNumber: reader.readInteger(),
+  pageId: reader.readInteger(),
+  link: reader.readString(),
+  title: reader.readString(),
+  offerIds: reader.readList((entry) => entry.readInteger()),
+  children: reader.readList(readCatalogueNode),
+});
+
+const readCatalogueOffer = (reader: PacketReader): CatalogueOffer => ({
+  id: reader.readInteger(),
+  productCode: reader.readString(),
+  isRental: reader.readBoolean(),
+  credits: reader.readInteger(),
+  points: reader.readInteger(),
+  pointsType: reader.readInteger(),
+  silver: reader.readInteger(),
+  canGift: reader.readBoolean(),
+  products: reader.readList(readCatalogueProduct),
+  clubLevel: reader.readInteger(),
+  canChooseQuantity: reader.readBoolean(),
+  isPet: reader.readBoolean(),
+  imagePath: reader.readString(),
+});
+
+const readPointsBalance = (reader: PacketReader): PointsBalance => ({
+  pointsType: reader.readInteger(),
+  amount: reader.readInteger(),
 });
 
 type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
@@ -406,6 +442,68 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
         reservedText: reader.readString(),
         reservedNumber: reader.readInteger(),
         badgesRank: reader.readInteger(),
+      }),
+    ],
+
+    [3110, (reader) => ({ kind: 'creditsCounted', credits: reader.readDecimal() })],
+
+    [2782, (reader) => ({ kind: 'pointsCounted', balances: reader.readList(readPointsBalance) })],
+
+    [
+      119,
+      (reader) => ({
+        kind: 'pointsChanged',
+        amount: reader.readInteger(),
+        change: reader.readInteger(),
+        pointsType: reader.readInteger(),
+      }),
+    ],
+
+    [
+      1880,
+      (reader) => ({
+        kind: 'catalogueListed',
+        root: readCatalogueNode(reader),
+        hasNewPages: reader.readBoolean(),
+        mode: reader.readString(),
+      }),
+    ],
+
+    [
+      3377,
+      (reader) => ({
+        kind: 'cataloguePageOpened',
+        pageId: reader.readInteger(),
+        mode: reader.readString(),
+        layout: reader.readString(),
+        images: reader.readList((entry) => entry.readString()),
+        texts: reader.readList((entry) => entry.readString()),
+        offers: reader.readList(readCatalogueOffer),
+        chosenOfferId: reader.readInteger(),
+        canUseSeasonalPoints: reader.readBoolean(),
+        promotions: reader.readList(readCataloguePromotion),
+      }),
+    ],
+
+    [2574, () => ({ kind: 'catalogueChanged' })],
+
+    [1513, (reader) => ({ kind: 'purchaseCompleted', offerId: reader.readInteger() })],
+
+    [3594, (reader) => ({ kind: 'purchaseRefused', reason: reader.readInteger() })],
+
+    [2083, () => ({ kind: 'voucherAccepted' })],
+
+    [1367, () => ({ kind: 'voucherRefused' })],
+
+    [
+      2319,
+      (reader) => ({
+        kind: 'playerDescribed',
+        id: reader.readInteger(),
+        name: reader.readString(),
+        figure: reader.readString(),
+        gender: reader.readString(),
+        motto: reader.readString(),
       }),
     ],
   ],

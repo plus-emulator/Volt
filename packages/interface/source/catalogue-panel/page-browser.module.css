@@ -1,0 +1,41 @@
+@layer components {
+  .browser {
+    display: flex;
+    flex: 0 0 11rem;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-block-size: 0;
+  }
+
+  .pages {
+    flex: 1;
+    min-block-size: 0;
+    border-radius: 0.25rem;
+    background: var(--color-field);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .found {
+    display: block;
+    inline-size: 100%;
+    min-block-size: 2rem;
+    padding: 0.25rem 0.5rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--color-field-hovered);
+    }
+  }
+
+  @media (width < 40rem) {
+    .browser {
+      flex-basis: 7rem;
+    }
+  }
+}

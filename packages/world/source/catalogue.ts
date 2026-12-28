@@ -1,0 +1,107 @@
+import type { Price } from './purse.ts';
+
+export interface CatalogueNode {
+  readonly pageId: number;
+  readonly title: string;
+  readonly link: string;
+  readonly iconNumber: number;
+  readonly isVisible: boolean;
+  readonly offerIds: readonly number[];
+  readonly children: readonly CatalogueNode[];
+}
+
+export interface CatalogueProduct {
+  readonly kind: 'floor' | 'wall' | 'effect' | 'badge' | 'bot' | 'pet' | 'habbicon';
+  readonly typeId: number;
+  readonly variant: string;
+  readonly quantity: number;
+  readonly limitedEdition: { readonly size: number; readonly remaining: number } | undefined;
+}
+
+export interface CatalogueOffer extends Price {
+  readonly id: number;
+  readonly productCode: string;
+  readonly products: readonly CatalogueProduct[];
+  readonly clubLevel: number;
+  readonly canChooseQuantity: boolean;
+  readonly imagePath: string;
+}
+
+export interface CataloguePromotion {
+  readonly position: number;
+  readonly title: string;
+  readonly imagePath: string;
+  readonly pageLink: string;
+}
+
+export interface CataloguePage {
+  readonly id: number;
+  readonly layout: string;
+  readonly images: readonly string[];
+  readonly texts: readonly string[];
+  readonly offers: readonly CatalogueOffer[];
+  readonly promotions: readonly CataloguePromotion[];
+}
+
+export type PurchaseRefusal = 'unavailable' | 'rejected' | 'credits' | 'points' | 'owned' | 'undelivered';
+
+export type CatalogueChange =
+  | { readonly kind: 'listed' }
+  | { readonly kind: 'pageOpened' }
+  | { readonly kind: 'purchaseCompleted' }
+  | { readonly kind: 'purchaseRefused'; readonly reason: PurchaseRefusal }
+  | { readonly kind: 'voucherAnswered'; readonly isAccepted: boolean };
+
+const QUANTITY_WITH_FREE_ITEM = 6;
+
+export const MOST_PER_PURCHASE = 100;
+
+export const priceOffer = ({ credits, points, pointsType }: Price, quantity: number): Price => {
+  const paidQuantity = quantity - Math.floor(quantity / QUANTITY_WITH_FREE_ITEM);
+  return { credits: credits * paidQuantity, points: points * paidQuantity, pointsType };
+};
+
+export class Catalogue {
+  #nodes: readonly CatalogueNode[] | undefined;
+  #page: CataloguePage | undefined;
+  readonly #listeners = new Set<(change: CatalogueChange) => void>();
+
+  get nodes(): readonly CatalogueNode[] | undefined {
+    return this.#nodes;
+  }
+
+  get page(): CataloguePage | undefined {
+    return this.#page;
+  }
+
+  subscribe(listener: (change: CatalogueChange) => void): () => void {
+    this.#listeners.add(listener);
+    return () => this.#listeners.delete(listener);
+  }
+
+  receiveNodes(nodes: readonly CatalogueNode[]): void {
+    this.#nodes = nodes;
+    this.#announce({ kind: 'listed' });
+  }
+
+  openPage(page: CataloguePage): void {
+    this.#page = page;
+    this.#announce({ kind: 'pageOpened' });
+  }
+
+  completePurchase(): void {
+    this.#announce({ kind: 'purchaseCompleted' });
+  }
+
+  refusePurchase(reason: PurchaseRefusal): void {
+    this.#announce({ kind: 'purchaseRefused', reason });
+  }
+
+  answerVoucher(isAccepted: boolean): void {
+    this.#announce({ kind: 'voucherAnswered', isAccepted });
+  }
+
+  #announce(change: CatalogueChange): void {
+    for (const listener of this.#listeners) listener(change);
+  }
+}

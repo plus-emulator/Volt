@@ -35,6 +35,10 @@ export class RoomRenderer {
     this.#uploadedLayers = undefined;
   }
 
+  release(): void {
+    this.#gl.getExtension('WEBGL_lose_context')?.loseContext();
+  }
+
   forgetFrames(): void {
     this.#graphics.atlas.restart(1);
     this.#uploadedLayers = undefined;

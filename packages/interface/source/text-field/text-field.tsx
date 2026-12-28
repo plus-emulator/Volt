@@ -1,7 +1,7 @@
 import styles from './text-field.module.css';
 
 interface TextFieldProps {
-  readonly type: 'search' | 'password';
+  readonly type: 'search' | 'password' | 'text';
   readonly label: string;
   readonly onInput: (text: string) => void;
   readonly onEnter?: () => void;

@@ -1,0 +1,7 @@
+@layer components {
+  .price {
+    align-self: end;
+    font-size: 0.75rem;
+    font-weight: bold;
+  }
+}

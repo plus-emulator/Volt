@@ -1,4 +1,6 @@
 import type { AvatarDetails } from '../avatar-details.ts';
+import type { CatalogueProduct } from '../catalogue-product.ts';
+import type { CataloguePromotion } from '../catalogue-promotion.ts';
 import type { FurnitureState } from '../furniture-state.ts';
 import type { OptionalRider } from '../roller-rider.ts';
 import type { OwnedFurniture } from '../owned-furniture.ts';
@@ -88,6 +90,37 @@ export interface RoomSection {
   readonly isCollapsed: boolean;
   readonly viewMode: number;
   readonly rooms: readonly RoomListing[];
+}
+
+export interface CatalogueNode {
+  readonly isVisible: boolean;
+  readonly iconNumber: number;
+  readonly pageId: number;
+  readonly link: string;
+  readonly title: string;
+  readonly offerIds: readonly number[];
+  readonly children: readonly CatalogueNode[];
+}
+
+export interface CatalogueOffer {
+  readonly id: number;
+  readonly productCode: string;
+  readonly isRental: boolean;
+  readonly credits: number;
+  readonly points: number;
+  readonly pointsType: number;
+  readonly silver: number;
+  readonly canGift: boolean;
+  readonly products: readonly CatalogueProduct[];
+  readonly clubLevel: number;
+  readonly canChooseQuantity: boolean;
+  readonly isPet: boolean;
+  readonly imagePath: string;
+}
+
+export interface PointsBalance {
+  readonly pointsType: number;
+  readonly amount: number;
 }
 
 export interface LoginAcceptedPacket {
@@ -425,6 +458,74 @@ export interface AvatarChangedFigurePacket {
   readonly badgesRank: number;
 }
 
+export interface CreditsCountedPacket {
+  readonly kind: 'creditsCounted';
+  readonly credits: number;
+}
+
+export interface PointsCountedPacket {
+  readonly kind: 'pointsCounted';
+  readonly balances: readonly PointsBalance[];
+}
+
+export interface PointsChangedPacket {
+  readonly kind: 'pointsChanged';
+  readonly amount: number;
+  readonly change: number;
+  readonly pointsType: number;
+}
+
+export interface CatalogueListedPacket {
+  readonly kind: 'catalogueListed';
+  readonly root: CatalogueNode;
+  readonly hasNewPages: boolean;
+  readonly mode: string;
+}
+
+export interface CataloguePageOpenedPacket {
+  readonly kind: 'cataloguePageOpened';
+  readonly pageId: number;
+  readonly mode: string;
+  readonly layout: string;
+  readonly images: readonly string[];
+  readonly texts: readonly string[];
+  readonly offers: readonly CatalogueOffer[];
+  readonly chosenOfferId: number;
+  readonly canUseSeasonalPoints: boolean;
+  readonly promotions: readonly CataloguePromotion[];
+}
+
+export interface CatalogueChangedPacket {
+  readonly kind: 'catalogueChanged';
+}
+
+export interface PurchaseCompletedPacket {
+  readonly kind: 'purchaseCompleted';
+  readonly offerId: number;
+}
+
+export interface PurchaseRefusedPacket {
+  readonly kind: 'purchaseRefused';
+  readonly reason: number;
+}
+
+export interface VoucherAcceptedPacket {
+  readonly kind: 'voucherAccepted';
+}
+
+export interface VoucherRefusedPacket {
+  readonly kind: 'voucherRefused';
+}
+
+export interface PlayerDescribedPacket {
+  readonly kind: 'playerDescribed';
+  readonly id: number;
+  readonly name: string;
+  readonly figure: string;
+  readonly gender: string;
+  readonly motto: string;
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -475,4 +576,15 @@ export type IncomingPacket =
   | AvatarFellAsleepPacket
   | AvatarCarriedItemPacket
   | AvatarTypedPacket
-  | AvatarChangedFigurePacket;
+  | AvatarChangedFigurePacket
+  | CreditsCountedPacket
+  | PointsCountedPacket
+  | PointsChangedPacket
+  | CatalogueListedPacket
+  | CataloguePageOpenedPacket
+  | CatalogueChangedPacket
+  | PurchaseCompletedPacket
+  | PurchaseRefusedPacket
+  | VoucherAcceptedPacket
+  | VoucherRefusedPacket
+  | PlayerDescribedPacket;

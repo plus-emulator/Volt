@@ -2,17 +2,15 @@ export interface HotelSettings {
   readonly socketUrl: string;
   readonly assetUrl: string;
   readonly furnitureIconUrl: string;
+  readonly imageUrl: string;
 }
+
+const SETTING_NAMES = ['socketUrl', 'assetUrl', 'furnitureIconUrl', 'imageUrl'];
 
 const isHotelSettings = (value: unknown): value is HotelSettings =>
   typeof value === 'object' &&
   value !== null &&
-  'socketUrl' in value &&
-  typeof value.socketUrl === 'string' &&
-  'assetUrl' in value &&
-  typeof value.assetUrl === 'string' &&
-  'furnitureIconUrl' in value &&
-  typeof value.furnitureIconUrl === 'string';
+  SETTING_NAMES.every((name) => typeof new Map<string, unknown>(Object.entries(value)).get(name) === 'string');
 
 export const loadHotelSettings = async (): Promise<HotelSettings> => {
   const response = await fetch('hotel-settings.json');

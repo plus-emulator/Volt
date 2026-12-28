@@ -1,0 +1,44 @@
+import type { CatalogueControls, FurnitureDescriber, OfferDescriber } from '@volt/interface';
+import type { HotelSession } from '@volt/session';
+import type { Catalogue, Player, Purse } from '@volt/world';
+import { loadOfferDescriber } from './offer-describer.ts';
+import { openProductPreview } from './product-preview.ts';
+import type { ArtSources } from './room-art.ts';
+
+interface CatalogueSources {
+  readonly catalogue: Catalogue;
+  readonly purse: Purse;
+  readonly player: Player;
+  readonly session: HotelSession;
+  readonly artSources: ArtSources;
+  readonly imageUrl: string;
+  readonly loadDescriber: () => Promise<FurnitureDescriber>;
+}
+
+const PLAIN_FIGURE = 'hd-180-1.ch-210-66.lg-270-82.sh-290-91';
+
+export const createCatalogueControls = (sources: CatalogueSources): CatalogueControls => {
+  const { artSources, catalogue, imageUrl, loadDescriber, player, purse, session } = sources;
+  const locateImage = (path: string): string => `${imageUrl}/${path.replace(/^\//, '')}`;
+  let describer: Promise<OfferDescriber> | undefined;
+  return {
+    catalogue,
+    purse,
+    locateImage,
+    requestCatalogue: () => session.catalogue.request(),
+    openPage: (pageId) => session.catalogue.openPage(pageId),
+    buy: (purchase) => session.catalogue.buy(purchase),
+    redeemVoucher: (code) => session.catalogue.redeemVoucher(code),
+    loadOfferDescriber: () => {
+      describer ??= loadOfferDescriber({
+        packedUrl: `${artSources.assetUrl}/packed`,
+        names: artSources.names,
+        loadDescriber,
+        locateImage,
+      });
+      return describer;
+    },
+    openPreview: (container) =>
+      openProductPreview(container, { artSources, findFigure: () => player.details?.figure ?? PLAIN_FIGURE }),
+  };
+};

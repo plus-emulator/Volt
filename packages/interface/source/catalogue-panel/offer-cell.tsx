@@ -1,0 +1,27 @@
+import type { CatalogueOffer } from '@volt/world';
+import type { OfferDescription } from '../catalogue-controls.ts';
+import { IconCell } from '../icon-cell/icon-cell.tsx';
+import { PriceTag } from '../price-tag/price-tag.tsx';
+import styles from './offer-cell.module.css';
+
+interface OfferCellProps {
+  readonly offer: CatalogueOffer;
+  readonly description: OfferDescription;
+  readonly isSelected: boolean;
+  readonly locateImage: (path: string) => string;
+  readonly onSelect: () => void;
+}
+
+export const OfferCell = (props: OfferCellProps) => (
+  <IconCell
+    title={props.description.title}
+    label={props.description.title}
+    iconUrl={props.description.iconUrl}
+    isSelected={props.isSelected}
+    onSelect={props.onSelect}
+  >
+    <span class={styles['price']}>
+      <PriceTag price={props.offer} locateImage={props.locateImage} />
+    </span>
+  </IconCell>
+);

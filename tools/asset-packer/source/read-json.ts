@@ -4,7 +4,7 @@ export type JsonObject = Readonly<Record<string, unknown>>;
 
 const isJsonObject = (value: unknown): value is JsonObject => typeof value === 'object' && value !== null;
 
-const readObject = (value: unknown): JsonObject => (isJsonObject(value) ? value : {});
+export const readObject = (value: unknown): JsonObject => (isJsonObject(value) ? value : {});
 
 export const readObjects = (value: unknown): readonly JsonObject[] => Object.values(readObject(value)).map(readObject);
 

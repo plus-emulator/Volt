@@ -76,6 +76,34 @@
       "isCollapsed": "boolean",
       "viewMode": "integer",
       "rooms": "RoomListing[]"
+    },
+    "CatalogueNode": {
+      "isVisible": "boolean",
+      "iconNumber": "integer",
+      "pageId": "integer",
+      "link": "string",
+      "title": "string",
+      "offerIds": "integer[]",
+      "children": "CatalogueNode[]"
+    },
+    "CatalogueOffer": {
+      "id": "integer",
+      "productCode": "string",
+      "isRental": "boolean",
+      "credits": "integer",
+      "points": "integer",
+      "pointsType": "integer",
+      "silver": "integer",
+      "canGift": "boolean",
+      "products": "CatalogueProduct[]",
+      "clubLevel": "integer",
+      "canChooseQuantity": "boolean",
+      "isPet": "boolean",
+      "imagePath": "string"
+    },
+    "PointsBalance": {
+      "pointsType": "integer",
+      "amount": "integer"
     }
   },
   "incoming": {
@@ -460,6 +488,82 @@
         "reservedNumber": "integer",
         "badgesRank": "integer"
       }
+    },
+    "creditsCounted": {
+      "header": 3110,
+      "fields": {
+        "credits": "decimal"
+      }
+    },
+    "pointsCounted": {
+      "header": 2782,
+      "fields": {
+        "balances": "PointsBalance[]"
+      }
+    },
+    "pointsChanged": {
+      "header": 119,
+      "fields": {
+        "amount": "integer",
+        "change": "integer",
+        "pointsType": "integer"
+      }
+    },
+    "catalogueListed": {
+      "header": 1880,
+      "fields": {
+        "root": "CatalogueNode",
+        "hasNewPages": "boolean",
+        "mode": "string"
+      }
+    },
+    "cataloguePageOpened": {
+      "header": 3377,
+      "fields": {
+        "pageId": "integer",
+        "mode": "string",
+        "layout": "string",
+        "images": "string[]",
+        "texts": "string[]",
+        "offers": "CatalogueOffer[]",
+        "chosenOfferId": "integer",
+        "canUseSeasonalPoints": "boolean",
+        "promotions": "CataloguePromotion[]"
+      }
+    },
+    "catalogueChanged": {
+      "header": 2574,
+      "fields": {}
+    },
+    "purchaseCompleted": {
+      "header": 1513,
+      "fields": {
+        "offerId": "integer"
+      }
+    },
+    "purchaseRefused": {
+      "header": 3594,
+      "fields": {
+        "reason": "integer"
+      }
+    },
+    "voucherAccepted": {
+      "header": 2083,
+      "fields": {}
+    },
+    "voucherRefused": {
+      "header": 1367,
+      "fields": {}
+    },
+    "playerDescribed": {
+      "header": 2319,
+      "fields": {
+        "id": "integer",
+        "name": "string",
+        "figure": "string",
+        "gender": "string",
+        "motto": "string"
+      }
     }
   },
   "outgoing": {
@@ -630,6 +734,43 @@
     },
     "dropCarriedItem": {
       "header": 2688,
+      "fields": {}
+    },
+    "requestPurse": {
+      "header": 1474,
+      "fields": {}
+    },
+    "requestCatalogue": {
+      "header": 540,
+      "fields": {
+        "mode": "string"
+      }
+    },
+    "openCataloguePage": {
+      "header": 3742,
+      "fields": {
+        "pageId": "integer",
+        "offerId": "integer",
+        "mode": "string"
+      }
+    },
+    "buyOffer": {
+      "header": 3179,
+      "fields": {
+        "pageId": "integer",
+        "offerId": "integer",
+        "request": "string",
+        "quantity": "integer"
+      }
+    },
+    "redeemVoucher": {
+      "header": 588,
+      "fields": {
+        "code": "string"
+      }
+    },
+    "requestPlayer": {
+      "header": 1298,
       "fields": {}
     }
   }

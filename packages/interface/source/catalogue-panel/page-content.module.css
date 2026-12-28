@@ -1,0 +1,12 @@
+@layer components {
+  .article {
+    flex: 1;
+    min-inline-size: 0;
+    overflow-y: auto;
+  }
+
+  .text {
+    margin: 0;
+    white-space: pre-line;
+  }
+}

@@ -1,0 +1,14 @@
+@layer components {
+  .price {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 0.375rem;
+  }
+
+  .amount {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.125rem;
+  }
+}

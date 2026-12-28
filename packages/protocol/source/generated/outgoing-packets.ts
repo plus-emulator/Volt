@@ -122,3 +122,33 @@ export const encodeChangePosture = (packet: { readonly posture: number }): Uint8
   new PacketWriter(241).writeInteger(packet.posture).finish();
 
 export const encodeDropCarriedItem = (): Uint8Array<ArrayBuffer> => new PacketWriter(2688).finish();
+
+export const encodeRequestPurse = (): Uint8Array<ArrayBuffer> => new PacketWriter(1474).finish();
+
+export const encodeRequestCatalogue = (packet: { readonly mode: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(540).writeString(packet.mode).finish();
+
+export const encodeOpenCataloguePage = (packet: {
+  readonly pageId: number;
+  readonly offerId: number;
+  readonly mode: string;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3742).writeInteger(packet.pageId).writeInteger(packet.offerId).writeString(packet.mode).finish();
+
+export const encodeBuyOffer = (packet: {
+  readonly pageId: number;
+  readonly offerId: number;
+  readonly request: string;
+  readonly quantity: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3179)
+    .writeInteger(packet.pageId)
+    .writeInteger(packet.offerId)
+    .writeString(packet.request)
+    .writeInteger(packet.quantity)
+    .finish();
+
+export const encodeRedeemVoucher = (packet: { readonly code: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(588).writeString(packet.code).finish();
+
+export const encodeRequestPlayer = (): Uint8Array<ArrayBuffer> => new PacketWriter(1298).finish();

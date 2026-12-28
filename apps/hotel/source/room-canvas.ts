@@ -10,6 +10,7 @@ export class RoomCanvas {
   readonly #room: Room;
   readonly #renderer: RoomRenderer;
   readonly #onCameraMove: (cameraShift: number) => void;
+  readonly #fitter = new ResizeObserver(() => this.#fit());
   readonly #schedule = new DrawSchedule((now) => this.#draw(now));
   #pan: Point = { x: 0, y: 0 };
   #cssPixelsPerPixel = 1;
@@ -35,7 +36,14 @@ export class RoomCanvas {
 
   attachTo(container: Element): void {
     container.prepend(this.element);
-    new ResizeObserver(() => this.#fit(container)).observe(container);
+    this.#fitter.observe(container);
+  }
+
+  close(): void {
+    this.#fitter.disconnect();
+    this.#schedule.stop();
+    this.#renderer.release();
+    this.element.remove();
   }
 
   panFrom(start: Point, cssDistance: Point): void {
@@ -61,7 +69,8 @@ export class RoomCanvas {
     art.leaveRoom();
   }
 
-  #fit({ clientHeight, clientWidth }: Element): void {
+  #fit(): void {
+    const { clientHeight = 0, clientWidth = 0 } = this.element.parentElement ?? {};
     this.#cssPixelsPerPixel = Math.max(1, Math.round(devicePixelRatio)) / devicePixelRatio;
     this.#renderer.resize(
       Math.ceil(clientWidth / this.#cssPixelsPerPixel),

@@ -1,5 +1,5 @@
 import type { Portrait } from '@volt/interface';
-import { type AssetBundle, BundleLoader } from '@volt/assets';
+import type { AssetBundle, BundleLoader } from '@volt/assets';
 import {
   type AvatarEffect,
   type AvatarMarks,
@@ -31,11 +31,18 @@ import { RecentArt } from './recent-art.ts';
 const POSTER_NAME = 'poster';
 const EMPTY_BUNDLE: AssetBundle = { description: undefined, sheet: undefined };
 
-const loadWardrobe = async (url: string): Promise<Wardrobe> => new Wardrobe(await (await fetch(url)).json());
+export interface ArtSources {
+  readonly assetUrl: string;
+  readonly loader: BundleLoader;
+  readonly names: Promise<FurnitureNames>;
+  readonly wardrobe: Promise<Wardrobe>;
+}
+
+export const loadWardrobe = async (url: string): Promise<Wardrobe> => new Wardrobe(await (await fetch(url)).json());
 
 export class RoomArt {
   readonly #assetUrl: string;
-  readonly #loader = new BundleLoader();
+  readonly #loader: BundleLoader;
   readonly #names: Promise<FurnitureNames>;
   readonly #wardrobe: Promise<Wardrobe>;
   readonly #figureAssets = new RecentArt<Promise<FigureAssets>>();
@@ -48,10 +55,11 @@ export class RoomArt {
   #effectNames: Promise<readonly string[]> | undefined;
   #petNames: Promise<readonly string[]> | undefined;
 
-  constructor(assetUrl: string, names: Promise<FurnitureNames>) {
+  constructor({ assetUrl, loader, names, wardrobe }: ArtSources) {
     this.#assetUrl = assetUrl;
+    this.#loader = loader;
     this.#names = names;
-    this.#wardrobe = loadWardrobe(`${assetUrl}/packed/wardrobe.json`);
+    this.#wardrobe = wardrobe;
   }
 
   leaveRoom(): void {

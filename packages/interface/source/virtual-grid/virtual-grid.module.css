@@ -1,0 +1,14 @@
+@layer components {
+  .viewport {
+    block-size: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+
+  .grid {
+    display: grid;
+    place-content: start center;
+    box-sizing: border-box;
+  }
+}

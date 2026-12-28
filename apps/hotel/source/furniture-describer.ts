@@ -1,7 +1,6 @@
 import type { FurnitureDescriber } from '@volt/interface';
 import type { FurnitureNames } from './furniture-names.ts';
-
-const SECTION_SEPARATOR = '\f';
+import { loadFurnitureTexts } from './furniture-texts.ts';
 
 interface DescriberSource {
   readonly names: Promise<FurnitureNames>;
@@ -9,18 +8,9 @@ interface DescriberSource {
   readonly iconUrl: string;
 }
 
-const pairTitles = (typeIds: Iterable<number>, titles: string): ReadonlyMap<number, string> => {
-  const titleList = titles.split('\n');
-  return new Map([...typeIds].map((typeId, position) => [typeId, titleList[position] ?? '']));
-};
-
 export const loadFurnitureDescriber = async (source: DescriberSource): Promise<FurnitureDescriber> => {
-  const [names, response] = await Promise.all([source.names, fetch(source.titlesUrl)]);
-  const [floorTitles = '', wallTitles = ''] = (await response.text()).split(SECTION_SEPARATOR);
-  const titles = {
-    floor: pairTitles(names.floor.keys(), floorTitles),
-    wall: pairTitles(names.wall.keys(), wallTitles),
-  };
+  const names = await source.names;
+  const titles = await loadFurnitureTexts(source.titlesUrl, names);
   return ({ kind, typeId }) => {
     const className = names[kind].get(typeId)?.className ?? '';
     return {

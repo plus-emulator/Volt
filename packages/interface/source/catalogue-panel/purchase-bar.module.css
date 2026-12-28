@@ -1,0 +1,28 @@
+@layer components {
+  .purchase {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .price {
+    font-size: 1rem;
+  }
+
+  .quantity {
+    inline-size: 4rem;
+    min-block-size: 2.5rem;
+    box-sizing: border-box;
+    padding-inline: 0.5rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: var(--radius-field);
+    background: var(--color-bubble);
+    color: inherit;
+    font: inherit;
+    font-size: 1rem;
+  }
+
+  .notice {
+    flex: 1;
+  }
+}

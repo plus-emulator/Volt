@@ -13,6 +13,8 @@ const SCALAR_TYPES: Readonly<Record<string, string>> = {
 
 const HANDWRITTEN_STRUCTURES: Readonly<Record<string, string>> = {
   AvatarDetails: '../avatar-details.ts',
+  CatalogueProduct: '../catalogue-product.ts',
+  CataloguePromotion: '../catalogue-promotion.ts',
   FurnitureState: '../furniture-state.ts',
   OptionalRider: '../roller-rider.ts',
   OwnedFurniture: '../owned-furniture.ts',

@@ -8,6 +8,7 @@
     color: var(--color-text-on-field);
     font: inherit;
     font-weight: bold;
+    white-space: nowrap;
     cursor: pointer;
 
     &:hover {

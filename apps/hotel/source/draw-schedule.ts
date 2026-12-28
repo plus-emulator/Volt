@@ -15,6 +15,11 @@ export class DrawSchedule {
     this.#requestedFrame = requestAnimationFrame(() => this.#run());
   };
 
+  stop(): void {
+    clearTimeout(this.#timer);
+    if (this.#requestedFrame !== undefined) cancelAnimationFrame(this.#requestedFrame);
+  }
+
   #run(): void {
     this.#requestedFrame = undefined;
     const now = performance.now();

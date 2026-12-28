@@ -1,1 +1,1 @@
-export { HotelSession, type SessionStatus } from './hotel-session.ts';
+export { HotelSession, type HotelWorld, type SessionStatus } from './hotel-session.ts';
