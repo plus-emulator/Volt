@@ -166,7 +166,7 @@ const useNotificationStore = () => {
 
     // The text of a notification can be the key of another text. Only the hotel's own text is used as a key.
     const getNotificationText = (options: Map<string, string>, type: string, key: string, localize: boolean) => {
-        const text = getNotificationPart(options, type, key, localize, true);
+        const text = getNotificationPart(options, type, key, localize, true)?.replace(/\\r/g, '\r');
         const localized = text && LocalizeText(text);
 
         return localized === text ? getNotificationPart(options, type, key, localize)?.replace(/\\r/g, '\r') : localized;
