@@ -1,0 +1,26 @@
+@layer components {
+  .bar {
+    position: absolute;
+    inset-block-end: calc(env(safe-area-inset-bottom) + 4rem);
+    inset-inline: 0;
+    box-sizing: border-box;
+    inline-size: min(25rem, 100% - 2rem);
+    margin-inline: auto;
+    padding: 0.5rem 0.75rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: var(--radius-field);
+    background: var(--color-field);
+    color: var(--color-text-on-field);
+    font: inherit;
+    font-size: max(1rem, var(--font-size-body));
+
+    &::placeholder {
+      color: var(--color-placeholder);
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+      outline-offset: 0.0625rem;
+    }
+  }
+}

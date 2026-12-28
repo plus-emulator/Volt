@@ -1,4 +1,4 @@
-import type { Avatar, Room, Speech } from '@volt/world';
+import type { Avatar, Position, Room, Speech } from '@volt/world';
 import { AvatarActor } from './avatar-actor.ts';
 import type { FigureArt } from './figure-art.ts';
 
@@ -24,6 +24,10 @@ export class AvatarCast {
     return this.#actors
       .values()
       .reduce((earliest, { nextChangeAt }) => Math.min(earliest, nextChangeAt), Number.POSITIVE_INFINITY);
+  }
+
+  locate(roomIndex: number): Position | undefined {
+    return this.#actors.get(roomIndex)?.position;
   }
 
   clear(): void {

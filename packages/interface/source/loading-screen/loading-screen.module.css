@@ -1,7 +1,9 @@
 @layer components {
   .screen {
+    position: absolute;
+    inset: 0;
     display: grid;
-    min-height: 100dvh;
     place-items: center;
+    background: var(--color-hotel-backdrop);
   }
 }

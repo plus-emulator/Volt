@@ -4,13 +4,17 @@ import {
   encodeLogin,
   encodePong,
   encodeSay,
+  encodeShout,
+  encodeStartTyping,
+  encodeStopTyping,
   encodeUseFurniture,
   encodeWalk,
+  encodeWhisper,
   type IncomingPacket,
   PacketStream,
   PROTOCOL_BUILD,
 } from '@volt/protocol';
-import type { Room, Tile } from '@volt/world';
+import type { Room, Speech, Tile } from '@volt/world';
 import { applyRoomPacket } from './apply-room-packet.ts';
 
 const CLIENT_TYPE = 'HTML5';
@@ -51,8 +55,14 @@ export class HotelSession {
     this.#socket.send(encodeWalk({ x, y }));
   }
 
-  say(text: string): void {
-    this.#socket.send(encodeSay({ text, style: DEFAULT_CHAT_STYLE, trackingId: NO_TRACKING_ID }));
+  speak(text: string, volume: Speech['volume']): void {
+    const style = DEFAULT_CHAT_STYLE;
+    if (volume === 'talk') this.#socket.send(encodeSay({ text, style, trackingId: NO_TRACKING_ID }));
+    else this.#socket.send(volume === 'shout' ? encodeShout({ text, style }) : encodeWhisper({ text, style }));
+  }
+
+  showTyping(isTyping: boolean): void {
+    this.#socket.send(isTyping ? encodeStartTyping() : encodeStopTyping());
   }
 
   useFurniture(furnitureId: number): void {

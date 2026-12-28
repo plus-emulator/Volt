@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@solidjs/web": "2.0.6",
+    "@volt/world": "workspace:*",
     "solid-js": "2.0.6"
   },
   "devDependencies": {

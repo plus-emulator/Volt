@@ -1,1 +1,1 @@
-export { LoadingScreen } from './loading-screen/loading-screen.tsx';
+export { type ConnectionStatus, type HotelControls, showHotelInterface } from './hotel-interface/hotel-interface.tsx';

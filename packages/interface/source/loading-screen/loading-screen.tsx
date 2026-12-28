@@ -1,7 +1,11 @@
 import styles from './loading-screen.module.css';
 
-export const LoadingScreen = () => (
+interface LoadingScreenProps {
+  readonly message: string;
+}
+
+export const LoadingScreen = (props: LoadingScreenProps) => (
   <main class={styles['screen']}>
-    <output>Loading the hotel…</output>
+    <output>{props.message}</output>
   </main>
 );

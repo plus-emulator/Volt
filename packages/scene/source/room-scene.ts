@@ -3,7 +3,7 @@ import { AvatarCast } from './avatar/avatar-cast.ts';
 import type { FigureArt } from './avatar/figure-art.ts';
 import { FurnitureDisplay, type FurnitureLook } from './furniture/furniture-display.ts';
 import { findSpriteOwner, type OpacityTest } from './find-sprite-owner.ts';
-import type { Point } from './projection.ts';
+import { type Point, projectPosition } from './projection.ts';
 import type { Sprite, SpriteOwner } from './sprite.ts';
 import { buildSurfaces, type RoomSurfaces } from './surfaces/build-surfaces.ts';
 import type { SceneLayer } from './surfaces/surface.ts';
@@ -55,6 +55,11 @@ export class RoomScene {
 
   findOwnerAt(point: Point): SpriteOwner | undefined {
     return findSpriteOwner(this.#layers.at(-1)?.sprites ?? [], point, this.#artSource.isOpaque);
+  }
+
+  findAvatarPoint(roomIndex: number): Point | undefined {
+    const position = this.#avatars.locate(roomIndex);
+    return position && projectPosition(position);
   }
 
   findSeatTile(furnitureId: number, point: Point): Tile | undefined {

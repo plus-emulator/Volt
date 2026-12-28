@@ -43,3 +43,13 @@ export const encodeSay = (packet: {
   readonly trackingId: number;
 }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(91).writeString(packet.text).writeInteger(packet.style).writeInteger(packet.trackingId).finish();
+
+export const encodeShout = (packet: { readonly text: string; readonly style: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3662).writeString(packet.text).writeInteger(packet.style).finish();
+
+export const encodeWhisper = (packet: { readonly text: string; readonly style: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2587).writeString(packet.text).writeInteger(packet.style).finish();
+
+export const encodeStartTyping = (): Uint8Array<ArrayBuffer> => new PacketWriter(2712).finish();
+
+export const encodeStopTyping = (): Uint8Array<ArrayBuffer> => new PacketWriter(2006).finish();

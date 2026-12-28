@@ -39,6 +39,11 @@ export class RoomCanvas {
     new ResizeObserver(() => this.#fit(container)).observe(container);
   }
 
+  findSpeakerPosition(roomIndex: number): number {
+    const point = this.#scene.findAvatarPoint(roomIndex);
+    return point ? (point.x + this.#placeCamera().x) * this.#cssPixelsPerPixel : this.#canvas.clientWidth / 2;
+  }
+
   #listenToPointer(): void {
     this.#canvas.addEventListener('pointerdown', (event) => this.#startDrag(event));
     this.#canvas.addEventListener('pointermove', (event) => {

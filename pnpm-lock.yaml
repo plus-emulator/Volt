@@ -248,6 +248,9 @@ importers:
       '@solidjs/web':
         specifier: 2.0.6
         version: 2.0.6(solid-js@2.0.6)
+      '@volt/world':
+        specifier: workspace:*
+        version: link:../world
       solid-js:
         specifier: 2.0.6
         version: 2.0.6

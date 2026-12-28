@@ -323,6 +323,28 @@
         "style": "integer",
         "trackingId": "integer"
       }
+    },
+    "shout": {
+      "header": 3662,
+      "fields": {
+        "text": "string",
+        "style": "integer"
+      }
+    },
+    "whisper": {
+      "header": 2587,
+      "fields": {
+        "text": "string",
+        "style": "integer"
+      }
+    },
+    "startTyping": {
+      "header": 2712,
+      "fields": {}
+    },
+    "stopTyping": {
+      "header": 2006,
+      "fields": {}
     }
   }
 }
