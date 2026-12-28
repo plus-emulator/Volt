@@ -11,6 +11,11 @@ export class PacketWriter {
     this.#view.setUint16(this.#reserve(2), header);
   }
 
+  writeBoolean(isTrue: boolean): this {
+    this.#view.setUint8(this.#reserve(1), isTrue ? 1 : 0);
+    return this;
+  }
+
   writeInteger(value: number): this {
     this.#view.setInt32(this.#reserve(4), value);
     return this;

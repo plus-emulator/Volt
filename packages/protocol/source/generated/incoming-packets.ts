@@ -35,6 +35,11 @@ export interface WallFurniture {
   readonly ownerId: number;
 }
 
+export interface NoticeDetail {
+  readonly name: string;
+  readonly text: string;
+}
+
 export interface RollerCargo {
   readonly furnitureId: number;
   readonly fromZ: number;
@@ -109,6 +114,12 @@ export interface RoomRefusedPacket {
 export interface HotelErrorPacket {
   readonly kind: 'hotelError';
   readonly code: number;
+}
+
+export interface NoticeShownPacket {
+  readonly kind: 'noticeShown';
+  readonly topic: string;
+  readonly details: readonly NoticeDetail[];
 }
 
 export interface DoorbellRungPacket {
@@ -420,6 +431,7 @@ export type IncomingPacket =
   | PingPacket
   | RoomRefusedPacket
   | HotelErrorPacket
+  | NoticeShownPacket
   | DoorbellRungPacket
   | DoorOpenedPacket
   | DoorKeptShutPacket

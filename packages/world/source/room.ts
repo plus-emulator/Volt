@@ -1,42 +1,8 @@
 import type { Avatar, AvatarPlacement, Expression } from './avatar.ts';
 import { FloorPlan, type Tile } from './floor-plan.ts';
 import type { FloorFurniture, FurnitureReference, WallFurniture } from './furniture.ts';
+import type { PlacementRefusal, RoomAppearance, RoomChange, RoomRefusal, RoomVisit, Speech } from './room-change.ts';
 import { StackingMap } from './stacking-map.ts';
-
-export interface RoomAppearance {
-  readonly floor: string;
-  readonly wallpaper: string;
-  readonly landscape: string;
-  readonly hasHiddenWalls: boolean;
-  readonly wallThickness: number;
-  readonly floorThickness: number;
-}
-
-export interface Speech {
-  readonly speaker: Avatar;
-  readonly text: string;
-  readonly volume: 'whisper' | 'talk' | 'shout';
-  readonly gesture: number;
-}
-
-export type RoomChange =
-  | { readonly kind: 'cleared' }
-  | { readonly kind: 'visit' }
-  | { readonly kind: 'surfaces' }
-  | { readonly kind: 'rights' }
-  | { readonly kind: 'furniture'; readonly furniture: FurnitureReference }
-  | { readonly kind: 'avatar'; readonly roomIndex: number }
-  | { readonly kind: 'expression'; readonly roomIndex: number; readonly expression: Expression }
-  | { readonly kind: 'petGesture'; readonly roomIndex: number; readonly gesture: string }
-  | { readonly kind: 'speech'; readonly speech: Speech };
-
-export type RoomRefusal = 'full' | 'banned' | 'blocked' | 'denied' | 'wrongPassword';
-
-export interface RoomVisit {
-  readonly phase: 'outside' | 'entering' | 'waitingAtDoor' | 'inside';
-  readonly roomId: number;
-  readonly refusal: RoomRefusal | undefined;
-}
 
 type RoomListener = (change: RoomChange) => void;
 
@@ -56,6 +22,7 @@ export class Room {
   #appearance = DEFAULT_APPEARANCE;
   #entryTile: Tile | undefined;
   #canBuild = false;
+  #visitorsAtDoor: readonly string[] = [];
   #wallStepsPerTile = 0;
   readonly #floorFurniture = new Map<number, FloorFurniture>();
   readonly #wallFurniture = new Map<number, WallFurniture>();
@@ -80,6 +47,10 @@ export class Room {
 
   get canBuild(): boolean {
     return this.#canBuild;
+  }
+
+  get visitorsAtDoor(): readonly string[] {
+    return this.#visitorsAtDoor;
   }
 
   get wallStepsPerTile(): number {
@@ -117,6 +88,7 @@ export class Room {
     this.#appearance = DEFAULT_APPEARANCE;
     this.#entryTile = undefined;
     this.#canBuild = false;
+    this.#visitorsAtDoor = [];
     this.#floorFurniture.clear();
     this.#wallFurniture.clear();
     this.#avatars.clear();
@@ -157,6 +129,18 @@ export class Room {
   allowBuilding(canBuild: boolean): void {
     this.#canBuild = canBuild;
     this.#announce({ kind: 'rights' });
+  }
+
+  hearDoorbell(playerName: string): void {
+    this.#changeVisitors([...this.#visitorsAtDoor.filter((visitor) => visitor !== playerName), playerName]);
+  }
+
+  forgetVisitor(playerName: string): void {
+    this.#changeVisitors(this.#visitorsAtDoor.filter((visitor) => visitor !== playerName));
+  }
+
+  refusePlacement(reason: PlacementRefusal): void {
+    this.#announce({ kind: 'placementRefused', reason });
   }
 
   receiveStackingMap(stackingMap: StackingMap): void {
@@ -216,6 +200,11 @@ export class Room {
   speak(roomIndex: number, speech: Omit<Speech, 'speaker'>): void {
     const speaker = this.#avatars.get(roomIndex);
     if (speaker) this.#announce({ kind: 'speech', speech: { ...speech, speaker } });
+  }
+
+  #changeVisitors(visitorsAtDoor: readonly string[]): void {
+    this.#visitorsAtDoor = visitorsAtDoor;
+    this.#announce({ kind: 'visitors' });
   }
 
   #changeVisit(visit: RoomVisit): void {

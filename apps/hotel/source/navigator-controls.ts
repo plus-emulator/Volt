@@ -6,5 +6,6 @@ export const createNavigatorControls = (navigator: Navigator, session: HotelSess
   navigator,
   searchRooms: (search) => session.searchRooms(search),
   enterRoom: (roomId, password) => session.enterRoom(roomId, password),
+  answerDoorbell: (playerName, isWelcome) => session.answerDoorbell(playerName, isWelcome),
   leaveRoom: () => session.leaveRoom(),
 });

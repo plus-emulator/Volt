@@ -1,7 +1,7 @@
 import type { Packet, PacketSchema } from './packet-schema.ts';
 import { capitalize } from './write-incoming-packets.ts';
 
-const OUTGOING_TYPES: Readonly<Record<string, string>> = { integer: 'number', string: 'string' };
+const OUTGOING_TYPES: Readonly<Record<string, string>> = { boolean: 'boolean', integer: 'number', string: 'string' };
 
 const writeFieldType = (type: string): string => {
   const outgoingType = OUTGOING_TYPES[type];

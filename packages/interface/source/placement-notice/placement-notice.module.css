@@ -1,0 +1,26 @@
+@layer components {
+  .area {
+    position: absolute;
+    inset-block-end: calc(env(safe-area-inset-bottom) + 8rem);
+    inset-inline: 1rem;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .notice {
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: var(--radius-field);
+    background: var(--color-panel);
+    color: var(--color-text-on-field);
+    animation: expire 0.5s ease-in 4s forwards;
+  }
+
+  @keyframes expire {
+    to {
+      opacity: 0;
+    }
+  }
+}

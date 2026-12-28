@@ -1,0 +1,41 @@
+import type { Avatar, Expression } from './avatar.ts';
+import type { FurnitureReference } from './furniture.ts';
+
+export interface RoomAppearance {
+  readonly floor: string;
+  readonly wallpaper: string;
+  readonly landscape: string;
+  readonly hasHiddenWalls: boolean;
+  readonly wallThickness: number;
+  readonly floorThickness: number;
+}
+
+export interface Speech {
+  readonly speaker: Avatar;
+  readonly text: string;
+  readonly volume: 'whisper' | 'talk' | 'shout';
+  readonly gesture: number;
+}
+
+export type RoomChange =
+  | { readonly kind: 'cleared' }
+  | { readonly kind: 'visit' }
+  | { readonly kind: 'surfaces' }
+  | { readonly kind: 'rights' }
+  | { readonly kind: 'visitors' }
+  | { readonly kind: 'placementRefused'; readonly reason: PlacementRefusal }
+  | { readonly kind: 'furniture'; readonly furniture: FurnitureReference }
+  | { readonly kind: 'avatar'; readonly roomIndex: number }
+  | { readonly kind: 'expression'; readonly roomIndex: number; readonly expression: Expression }
+  | { readonly kind: 'petGesture'; readonly roomIndex: number; readonly gesture: string }
+  | { readonly kind: 'speech'; readonly speech: Speech };
+
+export type RoomRefusal = 'full' | 'banned' | 'blocked' | 'denied' | 'wrongPassword';
+
+export type PlacementRefusal = 'blocked' | 'forbidden' | 'limited';
+
+export interface RoomVisit {
+  readonly phase: 'outside' | 'entering' | 'waitingAtDoor' | 'inside';
+  readonly roomId: number;
+  readonly refusal: RoomRefusal | undefined;
+}

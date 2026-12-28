@@ -28,6 +28,12 @@ export const encodeEnterRoom = (packet: {
   readonly password: string;
 }): Uint8Array<ArrayBuffer> => new PacketWriter(3363).writeInteger(packet.roomId).writeString(packet.password).finish();
 
+export const encodeAnswerDoorbell = (packet: {
+  readonly playerName: string;
+  readonly isWelcome: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2026).writeString(packet.playerName).writeBoolean(packet.isWelcome).finish();
+
 export const encodeEnterOpenedRoom = (packet: { readonly roomId: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(65442).writeInteger(packet.roomId).finish();
 

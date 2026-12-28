@@ -1,5 +1,6 @@
 import {
   type DoorOpenedPacket,
+  encodeAnswerDoorbell,
   encodeClientHello,
   encodeEnterOpenedRoom,
   encodeEnterRoom,
@@ -63,6 +64,11 @@ export class HotelSession {
     this.#socket.send(encodeLeaveRoom());
   }
 
+  answerDoorbell(playerName: string, isWelcome: boolean): void {
+    this.#options.room.forgetVisitor(playerName);
+    this.#socket.send(encodeAnswerDoorbell({ playerName, isWelcome }));
+  }
+
   searchRooms({ category, query }: RoomSearch): void {
     this.#socket.send(encodeSearchRooms({ category, query }));
   }
@@ -98,11 +104,11 @@ export class HotelSession {
     else if (packet.kind === 'loginRefused') this.#changeStatus('refused');
     else if (packet.kind === 'inventoryOutdated') this.#refreshInventory();
     else if (packet.kind === 'roomForwarded') this.enterRoom(packet.roomId);
-    else if (packet.kind === 'doorOpened') this.#enterOpenedRoom(packet);
     else this.#apply(packet);
   }
 
   #apply(packet: IncomingPacket): void {
+    if (packet.kind === 'doorOpened') this.#enterOpenedRoom(packet);
     applyRoomPacket(this.#options.room, packet.kind, packet);
     applyNavigatorPacket(this.#options.navigator, packet.kind, packet);
     applyInventoryPacket(this.#options.inventory, packet.kind, packet);

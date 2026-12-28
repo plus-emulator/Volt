@@ -9,6 +9,7 @@ import type {
   FurnitureOwner,
   FloorFurniture,
   WallFurniture,
+  NoticeDetail,
   RollerCargo,
   HiddenArea,
   Avatar,
@@ -45,6 +46,11 @@ const readWallFurniture = (reader: PacketReader): WallFurniture => ({
   secondsToExpiration: reader.readInteger(),
   usagePolicy: reader.readInteger(),
   ownerId: reader.readInteger(),
+});
+
+const readNoticeDetail = (reader: PacketReader): NoticeDetail => ({
+  name: reader.readString(),
+  text: reader.readString(),
 });
 
 const readRollerCargo = (reader: PacketReader): RollerCargo => ({
@@ -118,6 +124,11 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
     [3697, (reader) => ({ kind: 'roomRefused', reason: reader.readInteger() })],
 
     [680, (reader) => ({ kind: 'hotelError', code: reader.readInteger() })],
+
+    [
+      251,
+      (reader) => ({ kind: 'noticeShown', topic: reader.readString(), details: reader.readList(readNoticeDetail) }),
+    ],
 
     [232, (reader) => ({ kind: 'doorbellRung', playerName: reader.readString() })],
 

@@ -7,6 +7,7 @@ import {
   type Avatar,
   type FloorFurniture,
   FloorPlan,
+  type PlacementRefusal,
   type Room,
   type RoomRefusal,
   StackingMap,
@@ -20,6 +21,12 @@ import { readWallSpot } from './wall-spot.ts';
 
 const WRONG_PASSWORD_ERROR = -100_002;
 const REFUSALS_BY_REASON: Readonly<Record<number, RoomRefusal>> = { 1: 'full', 4: 'banned', 5: 'blocked' };
+const PLACEMENT_TOPIC = 'furni_placement_error';
+const PLACEMENT_REFUSALS: Readonly<Record<string, PlacementRefusal>> = {
+  '${room.error.cant_set_item}': 'blocked',
+  '${room.error.cant_set_not_owner}': 'forbidden',
+  '${room.error.type_limit}': 'limited',
+};
 const ZOOMED_WALL_STEPS = 16;
 const STANDARD_WALL_STEPS = 32;
 
@@ -73,9 +80,16 @@ const ROOM_PACKET_APPLIERS: PacketAppliers<Room> = {
   },
   doorbellRung: (room, { playerName }) => {
     if (playerName === '') room.waitAtDoor();
+    else room.hearDoorbell(playerName);
   },
   doorKeptShut: (room, { playerName }) => {
     if (playerName === '') room.refuseEntry('denied');
+    else room.forgetVisitor(playerName);
+  },
+  doorOpened: (room, { playerName }) => room.forgetVisitor(playerName),
+  noticeShown: (room, { details, topic }) => {
+    const reason = topic === PLACEMENT_TOPIC && PLACEMENT_REFUSALS[details[0]?.text ?? ''];
+    if (reason) room.refusePlacement(reason);
   },
   roomEntered: (room) => room.finishEntry(),
   roomEntryTile: (room, { x, y }) => room.markEntryTile({ x, y }),

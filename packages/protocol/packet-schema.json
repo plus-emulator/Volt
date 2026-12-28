@@ -28,6 +28,10 @@
       "usagePolicy": "integer",
       "ownerId": "integer"
     },
+    "NoticeDetail": {
+      "name": "string",
+      "text": "string"
+    },
     "RollerCargo": {
       "furnitureId": "integer",
       "fromZ": "decimal",
@@ -103,6 +107,13 @@
       "header": 680,
       "fields": {
         "code": "integer"
+      }
+    },
+    "noticeShown": {
+      "header": 251,
+      "fields": {
+        "topic": "string",
+        "details": "NoticeDetail[]"
       }
     },
     "doorbellRung": {
@@ -477,6 +488,13 @@
       "fields": {
         "roomId": "integer",
         "password": "string"
+      }
+    },
+    "answerDoorbell": {
+      "header": 2026,
+      "fields": {
+        "playerName": "string",
+        "isWelcome": "boolean"
       }
     },
     "enterOpenedRoom": {
