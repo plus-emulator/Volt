@@ -1,7 +1,7 @@
 import { type Animation, readAnimations } from './furniture-animation.ts';
-import { type JsonObject, mapNumberedEntries, readNumber, readObject, readObjects, readText } from './json-object.ts';
-import type { Blend } from './sprite.ts';
-import { readSpriteAssets, type SpriteAsset } from './sprite-asset.ts';
+import { type JsonObject, mapNumberedEntries, readNumber, readObject, readObjects, readText } from '../json-object.ts';
+import type { Blend } from '../sprite.ts';
+import { readSpriteAssets, type SpriteAsset } from '../sprite-asset.ts';
 
 const ROOM_SPRITE_SIZE = 64;
 const FULL_TURN = 360;

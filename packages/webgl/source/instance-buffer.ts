@@ -1,4 +1,4 @@
-import type { Blend, Frame, SceneLayer, Sprite, Surface } from '@volt/scene';
+import type { Blend, Frame, SceneLayer, Sprite, SpriteImage, Surface } from '@volt/scene';
 import type { FrameAtlas } from './frame-atlas.ts';
 import type { PageArea } from './shelf-packer.ts';
 
@@ -28,11 +28,6 @@ const packTint = (tint: number, alpha: number): number => {
   return (red | green | blue | (Math.round(alpha * OPAQUE) << 24)) >>> 0;
 };
 
-const mirrorSprite = ({ frame, isFlipped, x, y }: Sprite): readonly number[] =>
-  isFlipped
-    ? [x + frame.width, y, -frame.width, 0, 0, frame.height, 0, 0, frame.width, frame.height]
-    : [x, y, frame.width, 0, 0, frame.height, 0, 0, frame.width, frame.height];
-
 export class InstanceBuffer {
   #storage = new ArrayBuffer(INITIAL_CAPACITY * INSTANCE_BYTES);
   #floats = new Float32Array(this.#storage);
@@ -52,14 +47,16 @@ export class InstanceBuffer {
   fill(layers: readonly SceneLayer[], atlas: FrameAtlas): void {
     this.#count = 0;
     this.#runs = [];
-    this.#reserve(layers.reduce((total, { sprites, surfaces }) => total + surfaces.length + sprites.length, 0));
     for (const { sprites, surfaces } of layers) {
       for (const surface of surfaces) this.#addSurface(surface, atlas);
-      for (const sprite of sprites) this.#addSprite(sprite, atlas);
+      for (const sprite of sprites) {
+        for (const image of sprite.images) this.#addImage(sprite, image, atlas);
+      }
     }
   }
 
   #addSurface(surface: Surface, atlas: FrameAtlas): void {
+    this.#reserveInstance();
     const { across, down, frame, origin, textureHeight, textureWidth, textureX, textureY, tint } = surface;
     this.#floats.set(
       [origin.x, origin.y, across.x, across.y, down.x, down.y, textureX, textureY, textureWidth, textureHeight],
@@ -71,12 +68,23 @@ export class InstanceBuffer {
     this.#finishInstance(packTint(tint, 1), 'over');
   }
 
-  #addSprite(sprite: Sprite, atlas: FrameAtlas): void {
-    const area = atlas.locate(sprite.frame);
+  #addImage({ x, y }: Sprite, image: SpriteImage, atlas: FrameAtlas): void {
+    const { alpha, blend, frame, isFlipped, offsetX, offsetY, tint } = image;
+    const area = atlas.locate(frame);
     if (!area) return;
-    this.#floats.set(mirrorSprite(sprite), this.#count * FLOATS_PER_INSTANCE);
-    this.#setAtlasArea(sprite.frame, area, sprite.blend);
-    this.#finishInstance(packTint(sprite.tint, sprite.alpha), chooseBlendGroup(sprite.blend));
+    this.#reserveInstance();
+    const floats = this.#floats;
+    const start = this.#count * FLOATS_PER_INSTANCE;
+    floats[start] = x + offsetX + (isFlipped ? frame.width : 0);
+    floats[start + 1] = y + offsetY;
+    floats[start + 2] = isFlipped ? -frame.width : frame.width;
+    floats.fill(0, start + 3, start + 5);
+    floats[start + 5] = frame.height;
+    floats.fill(0, start + 6, start + 8);
+    floats[start + 8] = frame.width;
+    floats[start + 9] = frame.height;
+    this.#setAtlasArea(frame, area, blend);
+    this.#finishInstance(packTint(tint, alpha), chooseBlendGroup(blend));
   }
 
   get #atlasShort(): number {
@@ -84,7 +92,14 @@ export class InstanceBuffer {
   }
 
   #setAtlasArea({ height, width }: Frame, { page, x, y }: PageArea, blend: Blend): void {
-    this.#shorts.set([x, y, width, height, page, blend === 'add' ? 1 : 0], this.#atlasShort);
+    const shorts = this.#shorts;
+    const start = this.#atlasShort;
+    shorts[start] = x;
+    shorts[start + 1] = y;
+    shorts[start + 2] = width;
+    shorts[start + 3] = height;
+    shorts[start + 4] = page;
+    shorts[start + 5] = blend === 'add' ? 1 : 0;
   }
 
   #finishInstance(tint: number, blendGroup: BlendGroup): void {
@@ -95,10 +110,9 @@ export class InstanceBuffer {
     this.#count += 1;
   }
 
-  #reserve(instanceCount: number): void {
-    const byteCount = instanceCount * INSTANCE_BYTES;
-    if (byteCount <= this.#storage.byteLength) return;
-    this.#storage = new ArrayBuffer(byteCount * 2);
+  #reserveInstance(): void {
+    if ((this.#count + 1) * INSTANCE_BYTES <= this.#storage.byteLength) return;
+    this.#storage = this.#storage.transfer(this.#storage.byteLength * 2);
     this.#floats = new Float32Array(this.#storage);
     this.#shorts = new Uint16Array(this.#storage);
     this.#tints = new Uint32Array(this.#storage);

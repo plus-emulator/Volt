@@ -1,5 +1,5 @@
-import type { Point } from './projection.ts';
-import type { Frame, Sprite } from './sprite.ts';
+import type { Point } from '../projection.ts';
+import type { Frame, Sprite } from '../sprite.ts';
 
 export const PIXELS_PER_TILE = 32;
 export const TILE_RADIUS = 0.5;

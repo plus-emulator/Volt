@@ -15,4 +15,4 @@ Use these words in names. Do not use the words in the last column for the same t
 | snapshot  | A read-only copy of room state for the interface | state, model    |
 | command   | A request from the interface to the session      | action, message |
 | packet    | One message on the wire between client and hotel | event, composer |
-| sprite    | One image that the renderer draws                | quad, layer     |
+| sprite    | Images drawn together at one depth               | quad, layer     |

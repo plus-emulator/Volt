@@ -1,5 +1,5 @@
 import type { FloorPlan, Tile } from '@volt/world';
-import { HEIGHT_UNIT, projectVector } from './projection.ts';
+import { HEIGHT_UNIT, projectVector } from '../projection.ts';
 import { PIXELS_PER_TILE, type Surface, shade, TILE_RADIUS } from './surface.ts';
 import { type Pattern, PLAIN_PATTERN } from './surface-patterns.ts';
 

@@ -4,6 +4,7 @@ interface PackageBoundary {
 }
 
 const PACKAGE_BOUNDARIES: Readonly<Record<string, PackageBoundary>> = {
+  '@volt/asset-packer': { canUseBrowser: false, allowedDependencies: [] },
   '@volt/assets': { canUseBrowser: true, allowedDependencies: [] },
   '@volt/code-rules': { canUseBrowser: false, allowedDependencies: [] },
   '@volt/hotel': {

@@ -1,6 +1,6 @@
-import { type JsonObject, readNumber, readObject, readObjects, readText } from './json-object.ts';
-import type { Frame } from './sprite.ts';
-import { readSpriteAssets } from './sprite-asset.ts';
+import { type JsonObject, readNumber, readObject, readObjects, readText } from '../json-object.ts';
+import type { Frame } from '../sprite.ts';
+import { readSpriteAssets } from '../sprite-asset.ts';
 
 const PATTERN_SIZE = 64;
 const WHITE = 0xffffff;

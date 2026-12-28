@@ -1,0 +1,14 @@
+import { readFile } from 'node:fs/promises';
+
+export type JsonObject = Readonly<Record<string, unknown>>;
+
+const isJsonObject = (value: unknown): value is JsonObject => typeof value === 'object' && value !== null;
+
+export const readObject = (value: unknown): JsonObject => (isJsonObject(value) ? value : {});
+
+export const readObjects = (value: unknown): readonly JsonObject[] => Object.values(readObject(value)).map(readObject);
+
+export const loadJson = async (path: string): Promise<JsonObject> => {
+  const content: unknown = JSON.parse(await readFile(path, 'utf8'));
+  return readObject(content);
+};

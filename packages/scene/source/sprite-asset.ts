@@ -8,18 +8,32 @@ export interface SpriteAsset {
   readonly isFlipped: boolean;
 }
 
-const readFrames = (sheetName: string, spritesheet: unknown): ReadonlyMap<string, Frame> =>
+interface TrimmedFrame {
+  readonly frame: Frame;
+  readonly trimmedLeft: number;
+  readonly trimmedTop: number;
+}
+
+const readFrames = (sheetName: string, spritesheet: unknown): ReadonlyMap<string, TrimmedFrame> =>
   new Map(
     Object.entries(readObject(readObject(spritesheet)['frames'])).map(([name, entry]) => {
-      const { h, w, x, y } = readObject(readObject(entry)['frame']);
-      const frame: Frame = {
-        sheetName,
-        x: readNumber(x, 0),
-        y: readNumber(y, 0),
-        width: readNumber(w, 0),
-        height: readNumber(h, 0),
-      };
-      return [name.replace(`${sheetName}_`, ''), frame];
+      const { frame, spriteSourceSize } = readObject(entry);
+      const { h, w, x, y } = readObject(frame);
+      const { x: trimmedLeft, y: trimmedTop } = readObject(spriteSourceSize);
+      return [
+        name.replace(`${sheetName}_`, ''),
+        {
+          frame: {
+            sheetName,
+            x: readNumber(x, 0),
+            y: readNumber(y, 0),
+            width: readNumber(w, 0),
+            height: readNumber(h, 0),
+          },
+          trimmedLeft: readNumber(trimmedLeft, 0),
+          trimmedTop: readNumber(trimmedTop, 0),
+        },
+      ];
     }),
   );
 
@@ -29,14 +43,15 @@ export const readSpriteAssets = (sheetName: string, description: unknown): Reado
   const spriteAssets = new Map<string, SpriteAsset>();
   for (const [name, entry] of Object.entries(readObject(assets))) {
     const { flipH, source, x, y } = readObject(entry);
-    const frame = frames.get(readText(source, name));
-    if (!frame) continue;
+    const trimmedFrame = frames.get(readText(source, name));
+    if (!trimmedFrame) continue;
+    const { frame, trimmedLeft, trimmedTop } = trimmedFrame;
     const isFlipped = flipH === true;
     const left = readNumber(x, 0);
     spriteAssets.set(name, {
       frame,
-      offsetX: isFlipped ? left - frame.width : -left,
-      offsetY: -readNumber(y, 0),
+      offsetX: isFlipped ? left - trimmedLeft - frame.width : trimmedLeft - left,
+      offsetY: trimmedTop - readNumber(y, 0),
       isFlipped,
     });
   }

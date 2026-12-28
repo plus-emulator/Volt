@@ -1,6 +1,10 @@
-export { type FurnitureArt, readFurnitureArt } from './furniture-art.ts';
+export { FigureArt } from './avatar/figure-art.ts';
+export { Wardrobe } from './avatar/wardrobe.ts';
+export { type FurnitureArt, readFurnitureArt } from './furniture/furniture-art.ts';
+export type { FurnitureLook } from './furniture/furniture-display.ts';
 export { type Point, projectPosition, unprojectPoint } from './projection.ts';
-export { type FurnitureLook, RoomScene } from './room-scene.ts';
-export type { Blend, Frame, Sprite, SpriteOwner } from './sprite.ts';
-export type { SceneLayer, Surface } from './surface.ts';
-export { readSurfacePatterns, type SurfacePatterns } from './surface-patterns.ts';
+export { RoomScene } from './room-scene.ts';
+export type { Blend, Frame, Sprite, SpriteImage, SpriteOwner } from './sprite.ts';
+export { readSpriteAssets, type SpriteAsset } from './sprite-asset.ts';
+export type { SceneLayer, Surface } from './surfaces/surface.ts';
+export { readSurfacePatterns, type SurfacePatterns } from './surfaces/surface-patterns.ts';

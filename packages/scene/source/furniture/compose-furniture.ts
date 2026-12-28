@@ -1,8 +1,8 @@
 import type { FloorFurniture } from '@volt/world';
 import { findAnimationFrame } from './furniture-animation.ts';
 import { chooseDirection, type FurnitureArt, type Layer } from './furniture-art.ts';
-import { DEPTH_PER_TILE, measureDepth, projectPosition } from './projection.ts';
-import type { Sprite } from './sprite.ts';
+import { DEPTH_PER_TILE, measureDepth, projectPosition } from '../projection.ts';
+import type { Sprite } from '../sprite.ts';
 
 const LAYER_LETTERS = 'abcdefghijklmnopqrstuvwxyz';
 const DEPTH_UNITS_PER_TILE = 1000;
@@ -23,16 +23,10 @@ const composeShadow = ({ art, furniture }: FurniturePose): Sprite | undefined =>
   const direction = chooseDirection(art, furniture.rotation);
   const asset = art.assets.get(`${art.name}_64_sd_${direction}_0`);
   if (!asset) return undefined;
-  const origin = projectPosition(furniture.position);
   return {
-    frame: asset.frame,
-    x: origin.x + asset.offsetX,
-    y: origin.y + asset.offsetY,
+    ...projectPosition(furniture.position),
     depth: measureDepth(furniture.position) + DEPTH_PER_TILE,
-    isFlipped: asset.isFlipped,
-    tint: WHITE,
-    alpha: SHADOW_ALPHA,
-    blend: 'normal',
+    images: [{ ...asset, tint: WHITE, alpha: SHADOW_ALPHA, blend: 'normal' }],
     owner: undefined,
   };
 };
@@ -44,17 +38,20 @@ const composeLayer = (pose: FurniturePose, layer: Layer, layerIndex: number): Sp
   const { frameNumber, x, y } = findAnimationFrame(animation?.get(layerIndex), elapsedFrames);
   const asset = art.assets.get(`${art.name}_64_${LAYER_LETTERS[layerIndex]}_${direction}_${frameNumber}`);
   if (!asset) return undefined;
-  const origin = projectPosition(furniture.position);
   const layerDepth = -(layer.z + layerIndex) / DEPTH_UNITS_PER_TILE;
   return {
-    frame: asset.frame,
-    x: origin.x + asset.offsetX + layer.x + x,
-    y: origin.y + asset.offsetY + layer.y + y,
+    ...projectPosition(furniture.position),
     depth: measureDepth(furniture.position) + layerDepth * DEPTH_PER_TILE,
-    isFlipped: asset.isFlipped,
-    tint: art.colors.get(colorNumber)?.get(layerIndex) ?? WHITE,
-    alpha: layer.alpha / OPAQUE,
-    blend: layer.blend,
+    images: [
+      {
+        ...asset,
+        offsetX: asset.offsetX + layer.x + x,
+        offsetY: asset.offsetY + layer.y + y,
+        tint: art.colors.get(colorNumber)?.get(layerIndex) ?? WHITE,
+        alpha: layer.alpha / OPAQUE,
+        blend: layer.blend,
+      },
+    ],
     owner: layer.isClickThrough ? undefined : { kind: 'floorFurniture', id: furniture.id },
   };
 };

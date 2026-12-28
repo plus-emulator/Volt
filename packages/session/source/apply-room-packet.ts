@@ -72,9 +72,9 @@ const ROOM_PACKET_APPLIERS: RoomPacketAppliers = {
     for (const status of statuses) room.moveAvatar(status.roomIndex, readAvatarStatus(status, now));
   },
   avatarRemoved: (room, { roomIndex }) => room.removeAvatar(roomIndex),
-  avatarSpoke: (room, { roomIndex, text }) => room.speak(roomIndex, text, 'talk'),
-  avatarShouted: (room, { roomIndex, text }) => room.speak(roomIndex, text, 'shout'),
-  avatarWhispered: (room, { roomIndex, text }) => room.speak(roomIndex, text, 'whisper'),
+  avatarSpoke: (room, { gesture, roomIndex, text }) => room.speak(roomIndex, { gesture, text, volume: 'talk' }),
+  avatarShouted: (room, { gesture, roomIndex, text }) => room.speak(roomIndex, { gesture, text, volume: 'shout' }),
+  avatarWhispered: (room, { gesture, roomIndex, text }) => room.speak(roomIndex, { gesture, text, volume: 'whisper' }),
 };
 
 export const applyRoomPacket = <Kind extends keyof PacketByKind>(

@@ -288,6 +288,12 @@ importers:
 
   packages/world: {}
 
+  tools/asset-packer:
+    devDependencies:
+      '@types/node':
+        specifier: 26.6.12
+        version: 26.6.12
+
   tools/code-rules:
     dependencies:
       '@oxlint/plugins':

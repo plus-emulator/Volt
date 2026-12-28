@@ -15,6 +15,7 @@ export interface Speech {
   readonly speaker: Avatar;
   readonly text: string;
   readonly volume: 'whisper' | 'talk' | 'shout';
+  readonly gesture: number;
 }
 
 export type RoomChange =
@@ -140,9 +141,9 @@ export class Room {
     if (this.#avatars.delete(roomIndex)) this.#announce({ kind: 'avatar', roomIndex });
   }
 
-  speak(roomIndex: number, text: string, volume: Speech['volume']): void {
+  speak(roomIndex: number, speech: Omit<Speech, 'speaker'>): void {
     const speaker = this.#avatars.get(roomIndex);
-    if (speaker) this.#announce({ kind: 'speech', speech: { speaker, text, volume } });
+    if (speaker) this.#announce({ kind: 'speech', speech: { ...speech, speaker } });
   }
 
   #announce(change: RoomChange): void {

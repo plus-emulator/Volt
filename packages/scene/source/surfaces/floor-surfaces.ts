@@ -1,6 +1,6 @@
 import type { FloorPlan, Tile } from '@volt/world';
 import { type FloorBlock, findFloorBlocks } from './floor-blocks.ts';
-import { projectVector } from './projection.ts';
+import { projectVector } from '../projection.ts';
 import { PIXELS_PER_TILE, type Surface, shade, TILE_RADIUS } from './surface.ts';
 import type { Pattern } from './surface-patterns.ts';
 

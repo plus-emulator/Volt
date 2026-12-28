@@ -14,6 +14,7 @@ export class RoomCanvas {
   readonly #schedule = new DrawSchedule((now) => this.#draw(now));
   readonly #onTileClick: (tile: Tile) => void;
   #pan = { x: 0, y: 0 };
+  #cssPixelsPerPixel = 1;
 
   constructor(room: Room, art: RoomArt, onTileClick: (tile: Tile) => void) {
     this.#room = room;
@@ -30,12 +31,15 @@ export class RoomCanvas {
 
   attachTo(container: Element): void {
     container.prepend(this.#canvas);
-    new ResizeObserver(() => this.#resize()).observe(this.#canvas);
+    new ResizeObserver(() => this.#fit(container)).observe(container);
   }
 
-  #resize(): void {
-    this.#canvas.width = Math.round(this.#canvas.clientWidth * devicePixelRatio);
-    this.#canvas.height = Math.round(this.#canvas.clientHeight * devicePixelRatio);
+  #fit({ clientHeight, clientWidth }: Element): void {
+    this.#cssPixelsPerPixel = Math.max(1, Math.round(devicePixelRatio)) / devicePixelRatio;
+    this.#canvas.width = Math.ceil(clientWidth / this.#cssPixelsPerPixel);
+    this.#canvas.height = Math.ceil(clientHeight / this.#cssPixelsPerPixel);
+    this.#canvas.style.width = `${this.#canvas.width * this.#cssPixelsPerPixel}px`;
+    this.#canvas.style.height = `${this.#canvas.height * this.#cssPixelsPerPixel}px`;
     this.#schedule.request();
   }
 
@@ -49,9 +53,8 @@ export class RoomCanvas {
     const { length, width } = this.#room.floorPlan;
     const center = projectPosition({ x: width / 2, y: length / 2, z: 0 });
     return {
-      x: Math.round(this.#canvas.width / 2 - (center.x - this.#pan.x) * devicePixelRatio),
-      y: Math.round(this.#canvas.height / 2 - (center.y - this.#pan.y) * devicePixelRatio),
-      scale: devicePixelRatio,
+      x: Math.round(this.#canvas.width / 2 - center.x + this.#pan.x),
+      y: Math.round(this.#canvas.height / 2 - center.y + this.#pan.y),
     };
   }
 
@@ -59,8 +62,8 @@ export class RoomCanvas {
     const startPan = this.#pan;
     const drag = new AbortController();
     const measure = (event: PointerEvent): { x: number; y: number } => ({
-      x: event.clientX - start.clientX,
-      y: event.clientY - start.clientY,
+      x: (event.clientX - start.clientX) / this.#cssPixelsPerPixel,
+      y: (event.clientY - start.clientY) / this.#cssPixelsPerPixel,
     });
     const move = (event: PointerEvent): void => {
       const distance = measure(event);
@@ -79,8 +82,8 @@ export class RoomCanvas {
   }
 
   #clickTile({ offsetX, offsetY }: PointerEvent): void {
-    const { scale, x, y } = this.#placeCamera();
-    const point = { x: (offsetX * devicePixelRatio - x) / scale, y: (offsetY * devicePixelRatio - y) / scale };
+    const { x, y } = this.#placeCamera();
+    const point = { x: offsetX / this.#cssPixelsPerPixel - x, y: offsetY / this.#cssPixelsPerPixel - y };
     const { floorPlan } = this.#room;
     for (let height = floorPlan.highestTile; height >= 0; height -= 1) {
       const tile = unprojectPoint(point, height);
