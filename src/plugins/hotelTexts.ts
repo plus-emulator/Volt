@@ -19,6 +19,8 @@ const UNSEEN_START = /^[\s\p{C}\p{M}]+/u;
 const SPLIT_SCHEME = /^(?:javascript|vbscript|data|event|https?|file|blob):/i;
 /** The shape of the key of a hotel text: no white space, and a dot inside. */
 const KEY_SHAPE = /^[^\s.]+(?:\.[^\s.]+)+$/;
+/** A character reference with a number, such as `&#27;` or `&#x1b`. */
+const REFERENCE = /&#x?[\da-f]+;?/gi;
 const CONTROL = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/;
 /** The characters that turn the direction of the text around them. */
 const DIRECTION = /[\u202a-\u202e\u2066-\u2069]/;
@@ -147,6 +149,23 @@ const countPart = (text: string, part: string | RegExp) => text.split(part).leng
 
 const isSameList = (a: string[], b: string[]) => a.length === b.length && a.every((value, index) => value === b[index]);
 
+const readReferences = (text: string) => (text.match(REFERENCE) ?? []).map((reference) => reference.toLowerCase());
+
+/** Every value of the part is in the whole, at most as often as there. */
+const isPartOf = (part: string[], whole: string[]) => {
+    const left = [...whole];
+
+    return part.every((value) => {
+        const index = left.indexOf(value);
+
+        if (index < 0) return false;
+
+        left.splice(index, 1);
+
+        return true;
+    });
+};
+
 /** Hotel texts are drawn as HTML with links that run client actions, so a replacement never adds, changes or moves a tag. */
 const hasSameMarkup = (source: string, replacement: string) => {
     const from = splitTags(source);
@@ -171,6 +190,7 @@ const isUsable = (source: string, replacement: unknown): replacement is string =
     !isLogic(replacement) &&
     countPart(replacement, '{') <= countPart(source, '{') &&
     countPart(replacement, '&#') <= countPart(source, '&#') &&
+    isPartOf(readReferences(replacement), readReferences(source)) &&
     countPart(replacement, DIRECTION) <= countPart(source, DIRECTION) &&
     !CONTROL.test(replacement) &&
     !(KEY_SHAPE.test(replacement) && GetLocalizationManager().hasValue(replacement)) &&
