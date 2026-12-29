@@ -1,5 +1,5 @@
 import type { Friends, Room } from '@volt/world';
-import { createSignal, Match, onSettled, Show, Switch } from 'solid-js';
+import { createSignal, Match, Switch } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
@@ -31,30 +31,23 @@ const TABS: readonly SelectOption<Tab>[] = [
 export const OwnerTabs = (props: OwnerTabsProps) => {
   const { roomId } = props.room.visit;
   const [tab, setTab] = createSignal<Tab>('general');
-  const settings = followSource(props.controls.ownership, (ownership) => ownership.findSettings(roomId));
   const hasGroup = followSource(props.room, ({ policies }) => policies.group !== undefined);
   const findPage = (): SettingsPage | undefined => {
     const name = tab();
     return name === 'rights' || name === 'words' ? undefined : name;
   };
 
-  onSettled(() => props.controls.openSettings(roomId));
-
   return (
     <div class={styles['owner']}>
       <TabBar tabs={TABS} chosen={tab()} onChoose={setTab} />
-      <Show when={settings()} fallback={<p class={styles['hint']}>Loading the settings…</p>}>
-        {(shown) => (
-          <SettingsForm
-            {...props}
-            isInside
-            hasGroup={hasGroup()}
-            page={findPage()}
-            settings={shown()}
-            onDelete={() => props.controls.deleteRoom(roomId)}
-          />
-        )}
-      </Show>
+      <SettingsForm
+        {...props}
+        isInside
+        roomId={roomId}
+        hasGroup={hasGroup()}
+        page={findPage()}
+        onDelete={() => props.controls.deleteRoom(roomId)}
+      />
       <Switch>
         <Match when={tab() === 'rights'}>
           <RightsHolders controls={props.controls} friends={props.friends} />
