@@ -25,7 +25,13 @@ export interface PanelRequest {
   readonly section: string | undefined;
 }
 
+export interface PanelOpening {
+  readonly section: string | undefined;
+}
+
+export type OpenPanelMap = ReadonlyMap<PanelName, PanelOpening>;
+
 export interface PanelToggles {
-  readonly openPanels: ReadonlySet<PanelName>;
+  readonly openPanels: OpenPanelMap;
   readonly onToggle: (name: PanelName) => void;
 }

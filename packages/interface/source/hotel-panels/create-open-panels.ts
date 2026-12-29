@@ -1,7 +1,7 @@
 import type { RoomVisit } from '@volt/world';
 import { type Accessor, createEffect, createMemo, createSignal } from 'solid-js';
 import type { FriendsSection } from '../friends-panel/friends-section.ts';
-import type { PanelName, PanelRequest } from './panel-names.ts';
+import type { OpenPanelMap, PanelName, PanelRequest } from './panel-names.ts';
 
 interface PanelSources {
   readonly panelRequest: Accessor<PanelRequest | undefined>;
@@ -9,28 +9,27 @@ interface PanelSources {
 }
 
 export interface OpenPanels {
-  readonly openPanels: Accessor<ReadonlySet<PanelName>>;
-  readonly open: (name: PanelName) => void;
+  readonly openPanels: Accessor<OpenPanelMap>;
+  readonly open: (name: PanelName, section?: string) => void;
   readonly friendsSection: Accessor<FriendsSection | undefined>;
   readonly findFriends: () => void;
   readonly openFriendsSection: (section: FriendsSection | undefined) => void;
-  readonly findSection: (name: PanelName) => string | undefined;
   readonly toggle: (name: PanelName) => void;
 }
 
-const NAVIGATOR_ONLY: ReadonlySet<PanelName> = new Set(['navigator']);
-
 export const createOpenPanels = (props: PanelSources): OpenPanels => {
   const phase = createMemo(() => props.visit.phase);
-  const [openPanels, setOpenPanels] = createSignal<ReadonlySet<PanelName>>((panels) =>
-    phase() === 'outside' ? new Set(panels) : new Set(panels).difference(NAVIGATOR_ONLY),
-  );
+  const [openPanels, setOpenPanels] = createSignal<OpenPanelMap>((panels) => {
+    const shown = new Map(panels);
+    if (phase() !== 'outside') shown.delete('navigator');
+    return shown;
+  });
   const [friendsSection, setFriendsSection] = createSignal<FriendsSection | undefined>('friends');
-  const open = (name: PanelName): void => {
-    setOpenPanels((panels) => new Set(panels).add(name));
+  const open = (name: PanelName, section?: string): void => {
+    setOpenPanels((panels) => new Map(panels).set(name, { section }));
   };
   createEffect(props.panelRequest, (request) => {
-    if (request) open(request.name);
+    if (request) open(request.name, request.section);
   });
   return {
     openPanels,
@@ -41,12 +40,12 @@ export const createOpenPanels = (props: PanelSources): OpenPanels => {
       open('friends');
     },
     openFriendsSection: setFriendsSection,
-    findSection: (name) => {
-      const request = props.panelRequest();
-      return request?.name === name ? request.section : undefined;
-    },
     toggle: (name) => {
-      setOpenPanels((panels) => panels.symmetricDifference(new Set([name])));
+      setOpenPanels((panels) => {
+        const shown = new Map(panels);
+        if (!shown.delete(name)) shown.set(name, { section: undefined });
+        return shown;
+      });
     },
   };
 };

@@ -1,19 +1,18 @@
-import { lazy, Show } from 'solid-js';
-import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
+import { lazy } from 'solid-js';
 import type { FigureControls } from '../figure-controls.ts';
+import { OpenedPanel } from './opened-panel.tsx';
+import type { PanelOpening } from './panel-names.ts';
 
 const FigurePanel = lazy(() => import('../figure-panel/figure-panel.tsx'), { export: 'FigurePanel' });
 
 interface OpenFigureProps {
   readonly controls: FigureControls;
-  readonly isOpen: boolean;
+  readonly opening: PanelOpening | undefined;
   readonly onClose: () => void;
 }
 
 export const OpenFigure = (props: OpenFigureProps) => (
-  <LoadedPanel>
-    <Show when={props.isOpen}>
-      <FigurePanel controls={props.controls} onClose={props.onClose} />
-    </Show>
-  </LoadedPanel>
+  <OpenedPanel opening={props.opening}>
+    <FigurePanel controls={props.controls} onClose={props.onClose} />
+  </OpenedPanel>
 );

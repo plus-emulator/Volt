@@ -1,6 +1,7 @@
 import type { Player, RoomVisit } from '@volt/world';
 import { lazy, Show } from 'solid-js';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
+import { PanelCall } from '../panel/panel-call.ts';
 import type { CameraControls } from '../camera-controls.ts';
 import type { CatalogueControls, WarehouseCatalogueControls } from '../catalogue-controls.ts';
 import type { FloorPreviewOpener } from '../floor-preview.ts';
@@ -12,7 +13,7 @@ import type { RoomReputationControls } from '../room-reputation-controls.ts';
 import type { SafetyControls } from '../safety-controls.ts';
 import type { WiredMenuControls } from '../wired-menu-controls.ts';
 import { type ChooserSources, OpenChoosers } from './open-choosers.tsx';
-import type { PanelName } from './panel-names.ts';
+import { OpenedPanel } from './opened-panel.tsx';
 
 const CataloguePanel = lazy(() => import('../catalogue-panel/catalogue-panel.tsx'), { export: 'CataloguePanel' });
 const CameraPanel = lazy(() => import('../camera-panel/camera-panel.tsx'), { export: 'CameraPanel' });
@@ -22,7 +23,6 @@ const WiredMenuPanel = lazy(() => import('../wired-menu-panel/wired-menu-panel.t
 
 interface RoomPanelsProps extends ChooserSources {
   readonly camera: CameraControls;
-  readonly findSection: (name: PanelName) => string | undefined;
   readonly friends: FriendsControls;
   readonly groups: GroupControls;
   readonly navigation: NavigatorControls;
@@ -44,52 +44,46 @@ const OpenWarehouse = (props: Pick<RoomPanelsProps, 'building' | 'openPanels' | 
     else props.onToggle('warehouse');
   };
   return (
-    <LoadedPanel>
-      <Show when={(isChoosing() || props.openPanels.has('warehouse')) && !props.building.isCarrying()}>
-        <CataloguePanel controls={props.warehouse} onClose={close} />
-      </Show>
-    </LoadedPanel>
+    <PanelCall value={() => props.openPanels.get('warehouse')}>
+      <LoadedPanel>
+        <Show when={(isChoosing() || props.openPanels.has('warehouse')) && !props.building.isCarrying()}>
+          <CataloguePanel controls={props.warehouse} onClose={close} />
+        </Show>
+      </LoadedPanel>
+    </PanelCall>
   );
 };
 
 export const RoomPanels = (props: RoomPanelsProps) => (
   <Show when={props.visit.phase === 'inside'}>
-    <LoadedPanel>
-      <Show when={props.openPanels.has('camera')}>
-        <CameraPanel controls={props.camera} room={props.room} onClose={() => props.onToggle('camera')} />
-      </Show>
-    </LoadedPanel>
-    <LoadedPanel>
-      <Show when={props.openPanels.has('room')}>
-        <RoomPanel
-          {...props}
-          events={props.shop.events}
-          onReport={() => props.safety.reports.start({ kind: 'room', roomId: props.visit.roomId })}
-          onEditFloor={() => props.onToggle('floor')}
-          onClose={() => props.onToggle('room')}
-        />
-      </Show>
-    </LoadedPanel>
-    <LoadedPanel>
-      <Show when={props.openPanels.has('floor')}>
-        <FloorEditor
-          controls={props.ownership}
-          openFloorPreview={props.openFloorPreview}
-          player={props.player}
-          room={props.room}
-          onClose={() => props.onToggle('floor')}
-        />
-      </Show>
-    </LoadedPanel>
-    <LoadedPanel>
-      <Show when={props.openPanels.has('wired')}>
-        <WiredMenuPanel
-          controls={props.wiredMenu}
-          wantedPage={props.findSection('wired')}
-          onClose={() => props.onToggle('wired')}
-        />
-      </Show>
-    </LoadedPanel>
+    <OpenedPanel opening={props.openPanels.get('camera')}>
+      <CameraPanel controls={props.camera} room={props.room} onClose={() => props.onToggle('camera')} />
+    </OpenedPanel>
+    <OpenedPanel opening={props.openPanels.get('room')}>
+      <RoomPanel
+        {...props}
+        events={props.shop.events}
+        onReport={() => props.safety.reports.start({ kind: 'room', roomId: props.visit.roomId })}
+        onEditFloor={() => props.onToggle('floor')}
+        onClose={() => props.onToggle('room')}
+      />
+    </OpenedPanel>
+    <OpenedPanel opening={props.openPanels.get('floor')}>
+      <FloorEditor
+        controls={props.ownership}
+        openFloorPreview={props.openFloorPreview}
+        player={props.player}
+        room={props.room}
+        onClose={() => props.onToggle('floor')}
+      />
+    </OpenedPanel>
+    <OpenedPanel opening={props.openPanels.get('wired')}>
+      <WiredMenuPanel
+        controls={props.wiredMenu}
+        wantedPage={props.openPanels.get('wired')?.section}
+        onClose={() => props.onToggle('wired')}
+      />
+    </OpenedPanel>
     <OpenWarehouse {...props} />
     <OpenChoosers {...props} />
   </Show>

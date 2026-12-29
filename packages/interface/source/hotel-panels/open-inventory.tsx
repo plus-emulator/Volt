@@ -11,6 +11,8 @@ import type { MarketplaceControls } from '../marketplace-controls.ts';
 import type { NewThingsControls } from '../new-things-controls.ts';
 import type { RoomView } from '../room-view.ts';
 import type { FurnitureStack } from '../stack-furniture.ts';
+import { OpenedPanel } from './opened-panel.tsx';
+import type { PanelOpening } from './panel-names.ts';
 
 const InventoryPanel = lazy(() => import('../inventory-panel/inventory-panel.tsx'), { export: 'InventoryPanel' });
 const SellPanel = lazy(() => import('../sell-panel/sell-panel.tsx'), { export: 'SellPanel' });
@@ -22,8 +24,7 @@ interface OpenInventoryProps {
   readonly companions: CompanionControls;
   readonly contributions: Contributions;
   readonly effects: EffectControls;
-  readonly isOpen: boolean;
-  readonly wantedSection: string | undefined;
+  readonly opening: PanelOpening | undefined;
   readonly market: MarketplaceControls;
   readonly newThings: NewThingsControls;
   readonly player: Player;
@@ -38,18 +39,17 @@ export const OpenInventory = (props: OpenInventoryProps) => {
   const [soldStack, setSoldStack] = createSignal<FurnitureStack>();
   return (
     <>
-      <LoadedPanel>
-        <Show when={props.isOpen && !props.building.isCarrying()}>
-          <InventoryPanel
-            {...props}
-            loadFigureImage={props.view.loadFigureImage}
-            music={props.shop.music}
-            openPreview={props.shop.openPreview}
-            onSell={setSoldStack}
-            onClose={props.onClose}
-          />
-        </Show>
-      </LoadedPanel>
+      <OpenedPanel opening={props.building.isCarrying() ? undefined : props.opening}>
+        <InventoryPanel
+          {...props}
+          wantedSection={props.opening?.section}
+          loadFigureImage={props.view.loadFigureImage}
+          music={props.shop.music}
+          openPreview={props.shop.openPreview}
+          onSell={setSoldStack}
+          onClose={props.onClose}
+        />
+      </OpenedPanel>
       <LoadedPanel>
         <Show when={soldStack()} keyed>
           {(stack) => <SellPanel stack={stack} controls={props.market} onClose={() => setSoldStack(undefined)} />}

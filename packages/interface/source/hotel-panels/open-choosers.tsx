@@ -1,9 +1,9 @@
 import type { Room } from '@volt/world';
-import { lazy, Show } from 'solid-js';
-import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
+import { lazy } from 'solid-js';
 import type { BuildingControls } from '../building-controls.ts';
 import type { RoomPicking } from '../room-picking.ts';
 import type { RoomSelection } from '../room-selection.ts';
+import { OpenedPanel } from './opened-panel.tsx';
 import type { PanelToggles } from './panel-names.ts';
 
 const AvatarChooser = lazy(() => import('../room-chooser/avatar-chooser.tsx'), { export: 'AvatarChooser' });
@@ -18,15 +18,11 @@ export interface ChooserSources extends PanelToggles {
 
 export const OpenChoosers = (props: ChooserSources) => (
   <>
-    <LoadedPanel>
-      <Show when={props.openPanels.has('avatars')}>
-        <AvatarChooser room={props.room} selection={props.selection} onClose={() => props.onToggle('avatars')} />
-      </Show>
-    </LoadedPanel>
-    <LoadedPanel>
-      <Show when={props.openPanels.has('furniture')}>
-        <FurnitureChooser {...props} onClose={() => props.onToggle('furniture')} />
-      </Show>
-    </LoadedPanel>
+    <OpenedPanel opening={props.openPanels.get('avatars')}>
+      <AvatarChooser room={props.room} selection={props.selection} onClose={() => props.onToggle('avatars')} />
+    </OpenedPanel>
+    <OpenedPanel opening={props.openPanels.get('furniture')}>
+      <FurnitureChooser {...props} onClose={() => props.onToggle('furniture')} />
+    </OpenedPanel>
   </>
 );

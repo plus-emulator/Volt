@@ -1,5 +1,6 @@
-import { createSignal, type Element as SolidElement } from 'solid-js';
+import { createEffect, createSignal, type Element as SolidElement, untrack, useContext } from 'solid-js';
 import { holdFocus } from './hold-focus.ts';
+import { PanelCall } from './panel-call.ts';
 import styles from './panel.module.css';
 import { PanelHeader } from './panel-header.tsx';
 
@@ -25,6 +26,13 @@ export const Panel = (props: PanelProps) => {
   const raise = (): void => {
     setLayer(claimHighestLayer());
   };
+  const call = useContext(PanelCall);
+  const openingCall = untrack(call);
+  createEffect(call, (wanted, previous) => {
+    if (wanted === undefined || wanted === previous || wanted === openingCall) return;
+    raise();
+    untrack(panel)?.focus({ preventScroll: true });
+  });
 
   const drag = ({ buttons, movementX, movementY }: PointerEvent): void => {
     if (buttons === 1) setOffset(({ x, y }) => ({ x: x + movementX, y: y + movementY }));

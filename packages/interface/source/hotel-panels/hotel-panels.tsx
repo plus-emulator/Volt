@@ -1,6 +1,5 @@
 import type { Player, Room, RoomVisit } from '@volt/world';
-import { type Accessor, lazy, Show } from 'solid-js';
-import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
+import { type Accessor, lazy } from 'solid-js';
 import type { BadgeControls } from '../badge-controls.ts';
 import type { BuildingControls } from '../building-controls.ts';
 import type { CameraControls } from '../camera-controls.ts';
@@ -38,6 +37,7 @@ import { OpenSettings } from './open-settings.tsx';
 import { OpenShop } from './open-shop.tsx';
 import { OpenTargetedOffer } from './open-targeted-offer.tsx';
 import { createOpenPanels } from './create-open-panels.ts';
+import { OpenedPanel } from './opened-panel.tsx';
 import type { PanelName, PanelRequest } from './panel-names.ts';
 import { PlayerPanels } from './player-panels.tsx';
 import { RoomPanels } from './room-panels.tsx';
@@ -84,7 +84,7 @@ interface HotelPanelsProps {
 export const HotelPanels = (props: HotelPanelsProps) => {
   const panels = createOpenPanels(props);
   const { open, openPanels, toggle } = panels;
-  const isOpen = (name: PanelName): boolean => openPanels().has(name);
+  const findOpening = (name: PanelName) => openPanels().get(name);
   return (
     <>
       <PurseCard
@@ -98,34 +98,31 @@ export const HotelPanels = (props: HotelPanelsProps) => {
         <OpenQuest controls={props.progress} links={props.shop.links} />
       </PurseCard>
       <HotelToolbar {...props} openPanels={openPanels()} onToggle={toggle} onFindFriends={panels.findFriends} />
-      <LoadedPanel>
-        <Show when={isOpen('navigator')}>
-          <NavigatorPanel controls={props.navigation} ownership={props.ownership} onClose={() => toggle('navigator')} />
-        </Show>
-      </LoadedPanel>
+      <OpenedPanel opening={findOpening('navigator')}>
+        <NavigatorPanel controls={props.navigation} ownership={props.ownership} onClose={() => toggle('navigator')} />
+      </OpenedPanel>
       <OpenShop
         controls={props.shop}
-        isOpen={isOpen('catalogue') && !props.building.isCarrying()}
+        opening={props.building.isCarrying() ? undefined : findOpening('catalogue')}
         onClose={() => toggle('catalogue')}
       />
       <OpenTargetedOffer controls={props.shop} />
       <OpenInventory
         {...props}
-        isOpen={isOpen('inventory')}
-        wantedSection={panels.findSection('inventory')}
+        opening={findOpening('inventory')}
         onOpenShop={() => open('catalogue')}
         onClose={() => toggle('inventory')}
       />
-      <OpenFigure controls={props.figure} isOpen={isOpen('figure')} onClose={() => toggle('figure')} />
+      <OpenFigure controls={props.figure} opening={findOpening('figure')} onClose={() => toggle('figure')} />
       <OpenFriends {...props} panels={panels} />
       <OpenSettings
         controls={props.preferences}
         contributions={props.contributions}
-        isOpen={isOpen('settings')}
+        opening={findOpening('settings')}
         onClose={() => toggle('settings')}
       />
-      <PlayerPanels {...props} findSection={panels.findSection} openPanels={openPanels()} onToggle={toggle} />
-      <RoomPanels {...props} findSection={panels.findSection} openPanels={openPanels()} onToggle={toggle} />
+      <PlayerPanels {...props} openPanels={openPanels()} onToggle={toggle} />
+      <RoomPanels {...props} openPanels={openPanels()} onToggle={toggle} />
     </>
   );
 };
