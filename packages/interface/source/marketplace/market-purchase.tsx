@@ -4,10 +4,10 @@ import { ConfirmationButtons } from '../confirmation-buttons/confirmation-button
 import { createConfirmation } from '../create-confirmation.ts';
 import { describeShortage } from '../describe-shortage.ts';
 import type { MarketplaceControls } from '../marketplace-controls.ts';
+import { priceInCredits } from '../price-in-credits.ts';
 import { PriceTag } from '../price-tag/price-tag.tsx';
 import { MarketHistory } from './market-history.tsx';
 import styles from './marketplace.module.css';
-import { priceInCredits } from './price-in-credits.ts';
 
 interface MarketPurchaseProps {
   readonly offer: MarketOffer;

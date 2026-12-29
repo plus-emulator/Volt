@@ -2,12 +2,12 @@ import type { MarketOffer } from '@volt/world';
 import { createMemo } from 'solid-js';
 import type { FurnitureDescriber } from '../building-controls.ts';
 import { FurnitureRow } from '../furniture-row/furniture-row.tsx';
+import { priceInCredits } from '../price-in-credits.ts';
 import { PriceTag } from '../price-tag/price-tag.tsx';
 import { SelectableRow } from '../selectable-row/selectable-row.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { Well } from '../well/well.tsx';
 import styles from './marketplace.module.css';
-import { priceInCredits } from './price-in-credits.ts';
 
 const ROW_HEIGHT = 48;
 

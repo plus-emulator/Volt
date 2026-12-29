@@ -5,12 +5,12 @@ import { describeDuration } from '../describe-duration.ts';
 import { followSource } from '../follow-source.ts';
 import { FurnitureRow } from '../furniture-row/furniture-row.tsx';
 import type { MarketplaceControls } from '../marketplace-controls.ts';
+import { priceInCredits } from '../price-in-credits.ts';
 import { PriceTag } from '../price-tag/price-tag.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { Well } from '../well/well.tsx';
 import styles from './marketplace.module.css';
-import { priceInCredits } from './price-in-credits.ts';
 
 const ROW_HEIGHT = 52;
 

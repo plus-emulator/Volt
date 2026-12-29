@@ -1,6 +1,7 @@
 import type { PremiumOffer, Price, RewardTrack } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
 import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
+import { describeShortage } from '../describe-shortage.ts';
 import { followSource } from '../follow-source.ts';
 import { PriceTag } from '../price-tag/price-tag.tsx';
 import type { ProgressControls } from '../progress-controls.ts';
@@ -36,21 +37,16 @@ export const PremiumCard = (props: PremiumCardProps) => {
   const { commands, locateImage, purse } = props.controls;
   const [isConfirming, setIsConfirming] = createSignal(false);
   const offer = () => (props.track.hasPremium ? undefined : props.track.premiumOffer);
-  const balance = followSource(purse, ({ credits, points }) => ({ credits, points }));
-  const hasEnough = (price: Price): boolean => {
-    const { credits, points } = balance();
-    return credits >= price.credits && (points.get(price.pointsType) ?? 0) >= price.points;
-  };
+  const shortage = followSource(purse, (source) => {
+    const wanted = offer();
+    return wanted ? describeShortage(source, priceOffer(wanted)) : '';
+  });
   return (
     <Show when={offer()}>
       {(shown) => (
-        <ProgressRow
-          title="Premium"
-          text={describeOffer(shown())}
-          note={hasEnough(priceOffer(shown())) ? undefined : 'You do not have enough for this.'}
-        >
+        <ProgressRow title="Premium" text={describeOffer(shown())} note={shortage() || undefined}>
           <PriceTag price={priceOffer(shown())} locateImage={locateImage} />
-          <PushButton isDisabled={!hasEnough(priceOffer(shown()))} onPress={() => setIsConfirming(true)}>
+          <PushButton isDisabled={shortage() !== ''} onPress={() => setIsConfirming(true)}>
             Get premium
           </PushButton>
           <Show when={isConfirming()}>

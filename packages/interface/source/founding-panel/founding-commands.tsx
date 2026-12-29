@@ -1,6 +1,8 @@
 import type { NewGroup } from '@volt/world';
 import { Show } from 'solid-js';
+import { describeShortage } from '../describe-shortage.ts';
 import { followSource } from '../follow-source.ts';
+import { priceInCredits } from '../price-in-credits.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { FoundingPanelProps } from './founding-panel-props.ts';
 import styles from './founding-panel.module.css';
@@ -15,16 +17,13 @@ interface FoundingCommandsProps extends FoundingPanelProps {
 
 export const FoundingCommands = (props: FoundingCommandsProps) => {
   const isClubMember = followSource(props.player, (player) => player.isClubMember);
-  const credits = followSource(props.purse, (purse) => purse.credits);
+  const shortage = followSource(props.purse, (purse) => describeShortage(purse, priceInCredits(props.options.price)));
   const isFirstStep = () => props.stepIndex === 0;
   const isLastStep = () => props.stepIndex === FOUNDING_STEPS.length - 1;
   const hasIdentity = () => props.draft.name.trim() !== '' && props.draft.roomId > 0;
   const goBack = (): void =>
     isFirstStep() ? props.controls.groups.stopFounding() : props.onChangeStep(props.stepIndex - 1);
-  const findProblem = (): string => {
-    if (!isClubMember()) return 'HC membership required';
-    return credits() < props.options.price ? 'You do not have enough credits.' : '';
-  };
+  const problem = () => (isClubMember() ? shortage() : 'HC membership required');
   return (
     <div class={styles['commands']}>
       <PushButton onPress={goBack}>{isFirstStep() ? 'Cancel' : '« Back'}</PushButton>
@@ -38,7 +37,7 @@ export const FoundingCommands = (props: FoundingCommandsProps) => {
       >
         <PurchaseBar
           price={props.options.price}
-          problem={findProblem()}
+          problem={problem()}
           onPurchase={() => props.controls.commands.found(props.draft)}
         />
       </Show>
