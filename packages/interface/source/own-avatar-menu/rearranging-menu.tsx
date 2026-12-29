@@ -6,12 +6,11 @@ import type { RoomControls } from '../room-controls.ts';
 import { RearrangeButton } from './rearrange-button.tsx';
 
 export const RearrangingMenu = (props: Pick<RoomControls, 'building' | 'player' | 'room' | 'selection' | 'view'>) => {
-  const { player, room, view } = props;
-  const ownAvatar = followSource(room, ({ avatars }) => findPlayerAvatar(avatars, player.details?.id ?? 0));
+  const ownAvatar = followSource(props.room, ({ avatars }) => findPlayerAvatar(avatars, props.player.details?.id ?? 0));
   return (
     <Show when={ownAvatar()}>
       {(avatar) => (
-        <AvatarMenu isOwn avatar={avatar()} followAvatar={view.followAvatar}>
+        <AvatarMenu isOwn avatar={avatar()} followAvatar={props.view.followAvatar}>
           <RearrangeButton building={props.building} selection={props.selection} />
         </AvatarMenu>
       )}

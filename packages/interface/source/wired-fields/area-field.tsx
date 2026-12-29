@@ -6,12 +6,11 @@ import { group, number } from './plain-fields.tsx';
 const AREA_EDGE = 64;
 
 const chooseArea: WiredField = (props) => {
-  const { form } = props;
   const [isChoosing, setIsChoosing] = createSignal(false);
   createEffect(isChoosing, (isActive) => {
     if (!isActive) return undefined;
-    return form.picking.pickArea(({ length, width, x, y }) => {
-      form.change({ numbers: [x, y, width, length] });
+    return props.form.picking.pickArea(({ length, width, x, y }) => {
+      props.form.change({ numbers: [x, y, width, length] });
       setIsChoosing(false);
     }, 'drag');
   });

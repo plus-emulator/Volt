@@ -27,29 +27,33 @@ const PICK_LISTS: readonly ListedPicks[] = [
 const NO_PICKS: readonly number[] = [];
 
 export const PickFields = (props: PickFieldsProps) => {
-  const { form } = props;
   const [wantedList, setWantedList] = createSignal<PickList | 'none'>();
   const usedLists = createMemo(() => {
-    const hasPicks = props.description.hasPicks?.(form.settings().numbers) ?? false;
-    return PICK_LISTS.filter(({ list, source }) => form.showsFurnitureSource(source) || (hasPicks && list === 'picks'));
+    const hasPicks = props.description.hasPicks?.(props.form.settings().numbers) ?? false;
+    return PICK_LISTS.filter(
+      ({ list, source }) => props.form.showsFurnitureSource(source) || (hasPicks && list === 'picks'),
+    );
   });
   const activeList = createMemo((): PickList | undefined => {
     if (!props.canChange || wantedList() === 'none') return undefined;
     return (usedLists().find(({ list }) => list === wantedList()) ?? usedLists()[0])?.list;
   });
-  createEffect(activeList, (list) => list && form.picking.pickFurniture((picked) => form.togglePick(list, picked)));
+  createEffect(
+    activeList,
+    (list) => list && props.form.picking.pickFurniture((picked) => props.form.togglePick(list, picked)),
+  );
   for (const { color, list } of PICK_LISTS) {
     const shownPicks = createMemo(() =>
-      usedLists().some((used) => used.list === list) ? form.settings()[list] : NO_PICKS,
+      usedLists().some((used) => used.list === list) ? props.form.settings()[list] : NO_PICKS,
     );
-    createEffect(shownPicks, (picks) => form.picking.highlight(picks.map(readPick), color));
+    createEffect(shownPicks, (picks) => props.form.picking.highlight(picks.map(readPick), color));
   }
   return (
     <For each={usedLists()}>
       {({ list, title }) => (
         <div class={styles['picks']} data-list={list}>
           <span class={styles['count']}>
-            {title} [{form.settings()[list].length}/{form.box.mostPicks}]
+            {title} [{props.form.settings()[list].length}/{props.form.box.mostPicks}]
           </span>
           <PushButton
             isPressed={activeList() === list}
@@ -57,7 +61,10 @@ export const PickFields = (props: PickFieldsProps) => {
           >
             {activeList() === list ? 'Click furniture' : 'Choose'}
           </PushButton>
-          <PushButton isDisabled={form.settings()[list].length === 0} onPress={() => form.change({ [list]: [] })}>
+          <PushButton
+            isDisabled={props.form.settings()[list].length === 0}
+            onPress={() => props.form.change({ [list]: [] })}
+          >
             Clear
           </PushButton>
         </div>

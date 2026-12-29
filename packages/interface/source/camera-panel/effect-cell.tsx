@@ -24,9 +24,9 @@ const OVERLAY_FOLDER = 'Habbo-Stories';
 
 const EffectSample = (props: EffectSampleProps) => {
   const layer = createMemo(async (): Promise<PhotoLayer | undefined> => {
-    const { effect, locateImage } = props;
+    const effect = props.effect;
     if (effect.kind === 'color') return { effect, strength: 1 };
-    const picture = await loadPicture(locateImage(`${OVERLAY_FOLDER}/${effect.name}.png`));
+    const picture = await loadPicture(props.locateImage(`${OVERLAY_FOLDER}/${effect.name}.png`));
     return picture && { effect, picture, strength: 1 };
   });
   return (

@@ -21,15 +21,14 @@ const writePause = (seconds: number): string =>
   `Too fast. Chat again in ${seconds} ${seconds === 1 ? 'second' : 'seconds'}.`;
 
 export const ChatBar = (props: ChatBarProps) => {
-  const { avatar, contributions, field } = props;
   const secondsPaused = createCountdown(followSource(props.room, (room) => room.policies.chatResumesAt));
-  showTypingSign(field, avatar.showTyping);
-  focusOnTyping(field);
+  showTypingSign(props.field, props.avatar.showTyping);
+  focusOnTyping(props.field);
 
   return (
     <div class={styles['bar']}>
       <div class={styles['parts']}>
-        <PlacedParts parts={contributions.parts.chatBar} place={NO_PLACE} />
+        <PlacedParts parts={props.contributions.parts.chatBar} place={NO_PLACE} />
       </div>
       <div class={styles['frame']}>
         {props.bubblePicker}
@@ -37,23 +36,23 @@ export const ChatBar = (props: ChatBarProps) => {
           <output class={styles['pause']}>{writePause(secondsPaused())}</output>
         </Show>
         <input
-          ref={field.attach}
+          ref={props.field.attach}
           hidden={secondsPaused() > 0}
           class={styles['field']}
           type="text"
-          role={field.suggestions() && 'combobox'}
-          aria-expanded={field.suggestions() && 'true'}
-          aria-controls={field.suggestions()?.listId}
-          aria-activedescendant={field.suggestions()?.activeId}
+          role={props.field.suggestions() && 'combobox'}
+          aria-expanded={props.field.suggestions() && 'true'}
+          aria-controls={props.field.suggestions()?.listId}
+          aria-activedescendant={props.field.suggestions()?.activeId}
           enterkeyhint="send"
           autocomplete="off"
           maxlength={LONGEST_MESSAGE}
           placeholder="Click here to chat…"
           aria-label="Chat message"
-          value={field.text()}
-          onInput={(event) => field.changeText(event.currentTarget.value)}
-          onFocus={() => field.changeFocus(true)}
-          onBlur={() => field.changeFocus(false)}
+          value={props.field.text()}
+          onInput={(event) => props.field.changeText(event.currentTarget.value)}
+          onFocus={() => props.field.changeFocus(true)}
+          onBlur={() => props.field.changeFocus(false)}
           onKeyDown={(event) => takeChatKey(event, props)}
         />
       </div>

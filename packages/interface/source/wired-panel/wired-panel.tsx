@@ -24,15 +24,14 @@ interface WiredPanelProps {
 
 export const WiredPanel = (props: WiredPanelProps) => {
   loadPanelArt('wired');
-  const { controls, picking } = props;
-  const { wired } = controls;
-  const { box, description } = describeServerBox(props.box, controls.readServerForms()) ?? {
+  const { wired } = props.controls;
+  const { box, description } = describeServerBox(props.box, props.controls.readServerForms()) ?? {
     box: props.box,
     description: findDescription(props.box),
   };
-  const form = new WiredForm({ box, controls, picking });
+  const form = new WiredForm({ box, controls: props.controls, picking: props.picking });
   const canChange = followSource(wired, (source) => source.canChange);
-  if (box.suggestions.variablesHash !== undefined) controls.refreshVariables(box.suggestions.variablesHash);
+  if (box.suggestions.variablesHash !== undefined) props.controls.refreshVariables(box.suggestions.variablesHash);
   const reply = followSource(wired, (source) => source.reply);
   createEffect(reply, (received) => {
     if (received?.kind === 'saved') wired.close();
@@ -52,7 +51,7 @@ export const WiredPanel = (props: WiredPanelProps) => {
         <Show when={canChange()} fallback={<p class={styles['hint']}>You can look at this box but not change it.</p>}>
           <LinkButton onPress={() => form.change(box.usualSettings)}>Usual settings</LinkButton>
           <div class={styles['buttons']}>
-            <PushButton onPress={() => controls.save(box, form.settings())}>Ready</PushButton>
+            <PushButton onPress={() => props.controls.save(box, form.settings())}>Ready</PushButton>
             <PushButton onPress={wired.close}>Cancel</PushButton>
           </div>
         </Show>
