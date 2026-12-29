@@ -1,4 +1,5 @@
 import { Show } from 'solid-js';
+import { AvatarNames } from '../avatar-names/avatar-names.tsx';
 import { AvatarParts } from '../avatar-parts/avatar-parts.tsx';
 import { OpenBubblePicker } from '../bubble-picker/open-bubble-picker.tsx';
 import { ChatBar } from '../chat-bar/chat-bar.tsx';
@@ -43,6 +44,7 @@ export const RoomInterface = (props: RoomInterfaceProps) => {
         view={props.view}
       />
       <OpenWiredRoom {...props} />
+      <AvatarNames {...props} />
       <AvatarParts parts={props.contributions.avatarParts} followAvatar={props.view.followAvatar} />
       <OpenDoorbell room={props.room} onAnswer={props.navigation.answerDoorbell} />
       <RoomNotices room={props.room} trade={props.trade.trade} wiredChests={props.wiredChests} />

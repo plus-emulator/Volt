@@ -1,0 +1,16 @@
+@layer components {
+  .name {
+    display: block;
+    padding: 0.1875rem 0.5rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: 0.25rem;
+    background: var(--color-card);
+    color: var(--color-text-on-backdrop);
+    font-weight: bold;
+    white-space: nowrap;
+  }
+
+  .friend {
+    background: var(--color-accepted);
+  }
+}

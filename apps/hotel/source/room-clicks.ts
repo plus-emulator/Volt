@@ -1,10 +1,11 @@
 import type { Point, RoomScene, SpriteOwner, TouchedFurniture } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
-import type { Room, Tile, WiredRoom } from '@volt/world';
+import type { Player, Room, Tile, WiredRoom } from '@volt/world';
 import type { FurnitureUser } from './furniture-user.ts';
 import type { RoomSelection } from './room-selection.ts';
 
 interface ClickSources {
+  readonly player: Player;
   readonly wiredRoom: WiredRoom;
   readonly room: Room;
   readonly scene: RoomScene;
@@ -41,6 +42,11 @@ export class RoomClicks {
     return (furniture === 'passThrough' && owner.kind === 'floor') || cinematic.rules?.canClickFurniture === false;
   };
 
+  canPress(owner: SpriteOwner | undefined): boolean {
+    if (!owner || this.isPassedThrough(owner)) return false;
+    return owner.kind === 'avatar' || this.#sources.user.canUse(owner);
+  }
+
   canMoveView(): boolean {
     return !this.#sources.wiredRoom.cinematic.rules;
   }
@@ -54,18 +60,26 @@ export class RoomClicks {
   };
 
   readonly click = (touched: SpriteOwner | undefined): void => {
-    const { selection, session, wiredRoom } = this.#sources;
+    const { session, wiredRoom } = this.#sources;
     const { clicks } = wiredRoom;
     const owner = this.#findReached(touched);
     clicks.closeMenu();
     this.#awaited = owner?.kind === 'avatar' && clicks.isAnswered ? owner : undefined;
-    selection.select(this.#awaited ? undefined : owner);
+    this.#select(this.#awaited ? undefined : owner);
     if (this.#awaited) session.wired.room.clicks.clickAvatar(this.#awaited.roomIndex);
     if (owner && owner.kind !== 'avatar') this.#press(owner);
   };
 
   #findReached(owner: SpriteOwner | undefined): SpriteOwner | undefined {
     return owner && this.isPassedThrough(owner) ? undefined : owner;
+  }
+
+  #select(owner: SpriteOwner | undefined): void {
+    const { player, room, selection, session } = this.#sources;
+    selection.select(owner);
+    const avatar = owner?.kind === 'avatar' ? room.avatars.get(owner.roomIndex) : undefined;
+    const isOther = avatar && !(avatar.kind === 'player' && avatar.accountId === player.details?.id);
+    if (isOther) session.avatar.turnTo(avatar.position);
   }
 
   #press(furniture: TouchedFurniture): void {
@@ -75,10 +89,10 @@ export class RoomClicks {
   }
 
   #readAnswer(): void {
-    const { selection, wiredRoom } = this.#sources;
+    const { wiredRoom } = this.#sources;
     const { answer } = wiredRoom.clicks;
     if (!answer || answer.roomIndex !== this.#awaited?.roomIndex) return;
-    if (answer.canSelect) selection.select(this.#awaited);
+    if (answer.canSelect) this.#select(this.#awaited);
     this.#awaited = undefined;
   }
 }

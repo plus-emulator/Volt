@@ -64,6 +64,11 @@ export class FurnitureUser {
     };
   }
 
+  canUse(furniture: TouchedFurniture): boolean {
+    const art = this.#options.scene.findFurnitureArt(furniture);
+    return art !== undefined && (art.purpose !== undefined || art.animations.size > 1);
+  }
+
   use(furniture: TouchedFurniture): void {
     const { scene, session } = this.#options;
     const art = scene.findFurnitureArt(furniture);
