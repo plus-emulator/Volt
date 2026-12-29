@@ -1,7 +1,7 @@
 import type { Avatar } from '@volt/world';
 import { createSignal, Match, Show, Switch } from 'solid-js';
 import { AvatarMenu } from '../avatar-menu/avatar-menu.tsx';
-import { BackButton, SubmenuButton } from '../avatar-menu/submenu-button.tsx';
+import { BackButton } from '../avatar-menu/submenu-button.tsx';
 import type { PetCare } from '../companion-controls.ts';
 import { followCarriedItem } from '../follow-carried-item.ts';
 import type { PeopleControls } from '../people-controls.ts';
@@ -11,6 +11,7 @@ import { TargetButtons } from '../target-buttons/target-buttons.tsx';
 import { DanceButtons } from './dance-buttons.tsx';
 import { DismountButton } from './dismount-button.tsx';
 import { ExpressionButtons } from './expression-buttons.tsx';
+import { MainButtons, type OwnSubmenu } from './main-buttons.tsx';
 import { SignButtons } from './sign-buttons.tsx';
 
 interface OwnAvatarMenuProps {
@@ -22,7 +23,7 @@ interface OwnAvatarMenuProps {
 
 export const OwnAvatarMenu = (props: OwnAvatarMenuProps) => {
   const { avatar, contributions, player, profile } = props.people;
-  const [submenu, setSubmenu] = createSignal<'dances' | 'expressions' | 'signs' | undefined>();
+  const [submenu, setSubmenu] = createSignal<OwnSubmenu | undefined>();
   const isCarrying = followCarriedItem(props.people);
   return (
     <AvatarMenu
@@ -33,10 +34,7 @@ export const OwnAvatarMenu = (props: OwnAvatarMenuProps) => {
       <Switch
         fallback={
           <>
-            <PushButton onPress={profile.changeLooks}>My clothes</PushButton>
-            <SubmenuButton title="Actions" onPress={() => setSubmenu('expressions')} />
-            <SubmenuButton title="Dance" onPress={() => setSubmenu('dances')} />
-            <SubmenuButton title="Signs" onPress={() => setSubmenu('signs')} />
+            <MainButtons people={props.people} onOpenSubmenu={setSubmenu} />
             <Show when={isCarrying()}>
               <PushButton onPress={avatar.dropCarriedItem}>Drop hand item</PushButton>
             </Show>
