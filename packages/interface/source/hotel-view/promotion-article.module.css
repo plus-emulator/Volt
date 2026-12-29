@@ -3,30 +3,51 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.625rem;
+
+    @media (width >= 60rem) {
+      display: grid;
+      grid-template-columns: 9.375rem 15.625rem;
+      gap: 1.875rem;
+      padding-inline-start: 2.375rem;
+    }
   }
 
   .image {
     align-self: start;
     max-inline-size: 9.375rem;
+    image-rendering: pixelated;
   }
 
   .story {
+    grid-column: 2;
     flex: 1 1 12rem;
     display: grid;
     align-content: start;
     justify-items: start;
-    gap: 0.375rem;
     min-inline-size: 0;
     overflow-wrap: anywhere;
+
+    & > :nth-child(3) {
+      min-inline-size: 11.125rem;
+      min-block-size: max(1.625rem, var(--size-control));
+      margin-block-start: 0.8125rem;
+      font-size: var(--font-size-small);
+      font-weight: bold;
+      text-align: center;
+    }
   }
 
   .title {
     margin: 0;
+    padding-block: 0.125rem 0.1875rem;
     font-size: 1.125rem;
+    line-height: 1.25rem;
   }
 
   .text {
     margin: 0;
     white-space: pre-line;
+    font-size: var(--font-size-news);
+    line-height: 1.18;
   }
 }

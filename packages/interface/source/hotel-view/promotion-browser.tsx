@@ -13,8 +13,10 @@ export const PromotionBrowser = (props: PromotionBrowserProps) => {
   const [chosenId, choose] = createSignal<number>();
   const shown = () => props.promotions.find(({ id }) => id === chosenId()) ?? props.promotions[0];
   return (
-    <section class={styles['browser']}>
-      <h2 class={styles['header']}>What’s new?</h2>
+    <section class={styles['browser']} aria-label="News">
+      <Show when={shown()}>
+        {(promotion) => <PromotionArticle promotion={promotion()} controls={props.controls} />}
+      </Show>
       <Show when={props.promotions.length > 1}>
         <div class={styles['choices']}>
           <For each={props.promotions}>
@@ -30,9 +32,6 @@ export const PromotionBrowser = (props: PromotionBrowserProps) => {
             )}
           </For>
         </div>
-      </Show>
-      <Show when={shown()}>
-        {(promotion) => <PromotionArticle promotion={promotion()} controls={props.controls} />}
       </Show>
     </section>
   );
