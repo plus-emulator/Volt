@@ -1574,6 +1574,15 @@
         "badgeRank": "integer"
       }
     },
+    "pickUpQuestioned": {
+      "header": 388,
+      "fields": {
+        "category": "integer",
+        "furnitureId": "integer",
+        "title": "string",
+        "body": "string"
+      }
+    },
     "messagesOfTheDayShown": {
       "header": 1578,
       "fields": {
@@ -4198,6 +4207,14 @@
       "fields": {
         "category": "integer",
         "furnitureId": "integer"
+      }
+    },
+    "pickUpQuestionedFurniture": {
+      "header": 3222,
+      "fields": {
+        "category": "integer",
+        "furnitureId": "integer",
+        "isConfirmed": "boolean"
       }
     },
     "requestInventory": {

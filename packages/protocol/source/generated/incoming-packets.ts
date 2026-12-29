@@ -1639,6 +1639,14 @@ export interface ProfileOpenedPacket {
   readonly badgeRank: number;
 }
 
+export interface PickUpQuestionedPacket {
+  readonly kind: 'pickUpQuestioned';
+  readonly category: number;
+  readonly furnitureId: number;
+  readonly title: string;
+  readonly body: string;
+}
+
 export interface MessagesOfTheDayShownPacket {
   readonly kind: 'messagesOfTheDayShown';
   readonly texts: readonly string[];
@@ -3939,6 +3947,7 @@ export type IncomingPacket =
   | BadgeRequirementsListedPacket
   | RelationshipsListedPacket
   | ProfileOpenedPacket
+  | PickUpQuestionedPacket
   | MessagesOfTheDayShownPacket
   | ModeratorSpokePacket
   | HotelClosesPacket

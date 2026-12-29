@@ -5,6 +5,7 @@ import {
   encodeMoveFurniture,
   encodeMoveWallFurniture,
   encodePickUpFurniture,
+  encodePickUpQuestionedFurniture,
   encodePlaceFurniture,
   encodeSpinWheel,
   encodeThrowDice,
@@ -72,5 +73,11 @@ export class FurnitureCommands {
 
   pickUp({ id, kind }: FurnitureReference): void {
     this.#send(encodePickUpFurniture({ category: PICKUP_CATEGORIES[kind], furnitureId: id }));
+  }
+
+  pickUpVariable({ id, kind }: FurnitureReference): void {
+    this.#send(
+      encodePickUpQuestionedFurniture({ category: PICKUP_CATEGORIES[kind], furnitureId: id, isConfirmed: true }),
+    );
   }
 }

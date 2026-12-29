@@ -1718,6 +1718,17 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
       }),
     ],
 
+    [
+      388,
+      (reader) => ({
+        kind: 'pickUpQuestioned',
+        category: reader.readInteger(),
+        furnitureId: reader.readInteger(),
+        title: reader.readString(),
+        body: reader.readString(),
+      }),
+    ],
+
     [1578, (reader) => ({ kind: 'messagesOfTheDayShown', texts: reader.readList((entry) => entry.readString()) })],
 
     [2508, (reader) => ({ kind: 'moderatorSpoke', text: reader.readString(), linkUrl: reader.readString() })],
