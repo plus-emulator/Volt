@@ -1,6 +1,8 @@
 import { EARNING_SHEETS } from '../sheet-names.ts';
 import type { PanelArt } from './panel-art.ts';
 
+const RANKING_EMBLEMS = ['', '_uncommon', '_rare', '_very_rare', '_mythical', '_legendary', '_unique'];
+
 export const PROGRESS_ART: PanelArt = {
   fileName: 'progress.css',
   bundle: 'habbo-window-manager-com.hab',
@@ -16,5 +18,10 @@ export const PROGRESS_ART: PanelArt = {
       name: `earning-${source}`,
       sheet: `vault_earnings_icon_${sheet}`,
     })),
+    ...RANKING_EMBLEMS.map((rarity) => ({ name: `ranking${rarity}`, sheet: `badge_rarity_badges_emblem${rarity}` })),
+    { name: 'calendar-present', sheet: 'campaign_calendar_day_generic_button' },
+    { name: 'calendar-shine', sheet: 'campaign_calendar_day_generic_activated' },
+    { name: 'calendar-opened', sheet: 'campaign_calendar_opened' },
+    { name: 'calendar-lock', sheet: 'campaign_calendar_generic_lock' },
   ],
 };
