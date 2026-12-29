@@ -24,6 +24,10 @@
     "no-constructor-return": "error",
     "no-loop-func": "error",
     "no-param-reassign": "error",
+    "no-restricted-imports": [
+      "error",
+      { "patterns": ["assert", "node:assert", "node:assert/*", "node:test", "bun:test"] }
+    ],
     "no-script-url": "error",
     "no-self-compare": "error",
     "no-unreachable-loop": "error",
