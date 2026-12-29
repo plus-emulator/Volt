@@ -13,9 +13,9 @@ export const VirtualGrid = <Entry extends object>(props: VirtualGridProps<Entry>
   const [scrollTop, setScrollTop] = createSignal(0);
   const columnCount = () => (props.cellWidth ? Math.max(1, Math.floor(size().width / props.cellWidth)) : 1);
   const rowCount = () => Math.ceil(props.entries.length / columnCount());
-  const shownRowCount = () => Math.ceil(size().height / props.cellHeight) + 1;
+  const shownRowCount = () => Math.ceil(size().height / props.cellHeight) + 2;
   const firstRow = () =>
-    Math.max(0, Math.min(Math.floor(scrollTop() / props.cellHeight), rowCount() - shownRowCount()));
+    Math.max(0, Math.min(Math.floor(scrollTop() / props.cellHeight) - 1, rowCount() - shownRowCount()));
   const firstEntry = () => firstRow() * columnCount();
   const shownEntryCount = () => Math.min(props.entries.length - firstEntry(), shownRowCount() * columnCount());
   const observer = new ResizeObserver(([measured]) => {
