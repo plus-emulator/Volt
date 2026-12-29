@@ -30,13 +30,15 @@ export const ValueField = (props: ValueFieldProps) => {
       <div class={styles['field']}>
         <TextField type="text" label={props.title} text={text()} longestText={LONGEST_VALUE} onInput={setText} />
       </div>
-      <For each={props.commands}>
-        {({ run, title }) => (
-          <PushButton isDisabled={props.isDisabled || !isPossible()} onPress={() => run(value())}>
-            {title}
-          </PushButton>
-        )}
-      </For>
+      <span class={styles['commands']}>
+        <For each={props.commands}>
+          {({ run, title }) => (
+            <PushButton isDisabled={props.isDisabled || !isPossible()} onPress={() => run(value())}>
+              {title}
+            </PushButton>
+          )}
+        </For>
+      </span>
     </div>
   );
 };
