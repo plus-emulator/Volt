@@ -1,5 +1,5 @@
 import { type Avatar, findAvatarPermissions } from '@volt/world';
-import { createSignal, Match, Show, Switch } from 'solid-js';
+import { createSignal, Match, Switch } from 'solid-js';
 import { AvatarMenu } from '../avatar-menu/avatar-menu.tsx';
 import { BackButton } from '../avatar-menu/submenu-button.tsx';
 import { followSource } from '../follow-source.ts';
@@ -7,7 +7,6 @@ import type { PeopleControls } from '../people-controls.ts';
 import { RelationshipMark } from '../relationship-icon/relationship-mark.tsx';
 import type { RoomView } from '../room-view.ts';
 import { AmbassadorButtons } from './ambassador-buttons.tsx';
-import { GroupInviteButton } from './group-invite-button.tsx';
 import { MainButtons } from './main-buttons.tsx';
 import { ModerationButtons } from './moderation-buttons.tsx';
 import type { PlayerSubmenu } from './player-submenu.ts';
@@ -15,6 +14,7 @@ import { RelationshipButtons } from './relationship-buttons.tsx';
 
 interface PlayerMenuProps {
   readonly target: Avatar;
+  readonly isBlocked: boolean;
   readonly people: PeopleControls;
   readonly followAvatar: RoomView['followAvatar'];
 }
@@ -25,6 +25,7 @@ export const PlayerMenu = (props: PlayerMenuProps) => {
   return (
     <AvatarMenu
       avatar={props.target}
+      isBlocked={props.isBlocked}
       followAvatar={props.followAvatar}
       mark={<RelationshipMark friends={props.people.friends.friends} accountId={props.target.accountId} />}
       onOpenProfile={() => props.people.profile.open(props.target.accountId)}
@@ -34,6 +35,7 @@ export const PlayerMenu = (props: PlayerMenuProps) => {
           <MainButtons
             people={props.people}
             target={props.target}
+            isBlocked={props.isBlocked}
             permissions={permissions()}
             onOpenSubmenu={setSubmenu}
           />
@@ -53,13 +55,10 @@ export const PlayerMenu = (props: PlayerMenuProps) => {
           <BackButton onPress={() => setSubmenu((shown) => (shown === 'ambassador' ? undefined : 'ambassador'))} />
         </Match>
         <Match when={submenu()}>
-          <Show when={submenu() === 'moderation'}>
-            <GroupInviteButton people={props.people} target={props.target} />
-          </Show>
           <ModerationButtons
             submenu={submenu()}
-            moderation={props.people.moderation}
-            accountId={props.target.accountId}
+            people={props.people}
+            target={props.target}
             permissions={permissions()}
             onOpenSubmenu={setSubmenu}
           />

@@ -1,5 +1,7 @@
 import type { Avatar } from '@volt/world';
 import { createSignal, type Element as SolidElement, Show } from 'solid-js';
+import { AvatarName } from '../avatar-name/avatar-name.tsx';
+import { describeAvatarName } from '../avatar-name/describe-avatar-name.ts';
 import { FollowingFrame } from '../following-frame/following-frame.tsx';
 import { placeAroundAvatar } from '../following-frame/place-frame.ts';
 import { isTyping } from '../is-typing.ts';
@@ -11,6 +13,7 @@ interface AvatarMenuProps {
   readonly followAvatar: RoomView['followAvatar'];
   readonly children: SolidElement;
   readonly isOwn?: boolean;
+  readonly isBlocked?: boolean;
   readonly mark?: SolidElement;
   readonly onOpenProfile?: () => void;
 }
@@ -19,6 +22,7 @@ const [isFolded, setFolded] = createSignal(false);
 
 export const AvatarMenu = (props: AvatarMenuProps) => {
   const [menu, setMenu] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
+  const isBlocked = () => props.isBlocked ?? false;
   let hasAppeared = false;
   const appear = (): void => {
     hasAppeared = true;
@@ -36,11 +40,18 @@ export const AvatarMenu = (props: AvatarMenuProps) => {
         class={styles['menu']}
         data-own={props.isOwn ? '' : undefined}
         tabindex={-1}
-        aria-label={`Commands for ${props.avatar.name}`}
+        aria-label={`Commands for ${describeAvatarName(props.avatar, isBlocked())}`}
       >
         <Show when={!isFolded()}>
           {props.mark && <span class={styles['mark']}>{props.mark}</span>}
-          <Show when={props.onOpenProfile} fallback={<strong class={styles['name']}>{props.avatar.name}</strong>}>
+          <Show
+            when={!isBlocked() && props.onOpenProfile}
+            fallback={
+              <strong class={styles['name']}>
+                <AvatarName avatar={props.avatar} isBlocked={isBlocked()} />
+              </strong>
+            }
+          >
             <button class={styles['name']} type="button" title="Open profile" onClick={() => props.onOpenProfile?.()}>
               {props.avatar.name}
             </button>
