@@ -1,4 +1,5 @@
 import type { Room } from './room.ts';
+import { Subscribable } from './subscribable.ts';
 
 export const NO_NETWORK = '0';
 
@@ -41,12 +42,12 @@ export interface OpenNetwork {
 
 type LinkChange = Partial<Omit<WiredLink, 'furnitureId'>>;
 
-export class WiredLinks {
-  readonly #listeners = new Set<() => void>();
+export class WiredLinks extends Subscribable {
   #open: WiredLink | undefined;
   #openNetwork: OpenNetwork | undefined;
 
   constructor(room: Room) {
+    super();
     room.subscribe(({ kind }) => {
       if (kind === 'cleared' && this.#open) this.close();
     });
@@ -60,51 +61,42 @@ export class WiredLinks {
     return this.#openNetwork;
   }
 
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   offer(furnitureId: number): void {
     if (this.#open?.furnitureId === furnitureId) return;
     this.#openNetwork = undefined;
     this.#open = { furnitureId, networkId: NO_NETWORK, isHearingOwnRoom: false, networks: [], answer: undefined };
-    this.#notify();
+    this.announce();
   }
 
   change(furnitureId: number, change: LinkChange): void {
     if (this.#open?.furnitureId !== furnitureId) return;
     this.#open = { ...this.#open, ...change };
-    this.#notify();
+    this.announce();
   }
 
   forgetNetwork(removedId: string): void {
     if (this.#openNetwork?.id === removedId) this.#openNetwork = undefined;
-    this.#notify();
+    this.announce();
   }
 
   showNetwork(id: string): void {
     this.#openNetwork = { id, connections: undefined };
-    this.#notify();
+    this.announce();
   }
 
   listConnections(id: string, connections: readonly LinkConnection[]): void {
     if (this.#openNetwork?.id !== id) return;
     this.#openNetwork = { id, connections };
-    this.#notify();
+    this.announce();
   }
 
   readonly closeNetwork = (): void => {
     this.#openNetwork = undefined;
-    this.#notify();
+    this.announce();
   };
 
   readonly close = (): void => {
     this.#open = undefined;
     this.closeNetwork();
   };
-
-  #notify(): void {
-    for (const listener of this.#listeners) listener();
-  }
 }

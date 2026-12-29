@@ -1,3 +1,5 @@
+import { Subscribable } from './subscribable.ts';
+
 export interface PlayerDetails {
   readonly id: number;
   readonly name: string;
@@ -17,13 +19,12 @@ export interface NameCheck {
   readonly suggestions: readonly string[];
 }
 
-export class Player {
+export class Player extends Subscribable {
   #details: PlayerDetails | undefined;
   #isClubMember = false;
   #ignoredIds: ReadonlySet<number> = new Set();
   #nameCheck: NameCheck | undefined;
   #permissions: ReadonlySet<string> = new Set();
-  readonly #listeners = new Set<() => void>();
 
   get details(): PlayerDetails | undefined {
     return this.#details;
@@ -45,19 +46,14 @@ export class Player {
     return this.#permissions;
   }
 
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   describe(details: PlayerDetails): void {
     this.#details = details;
-    this.#announce();
+    this.announce();
   }
 
   changeClubLevel(clubLevel: number): void {
     this.#isClubMember = clubLevel > 0;
-    this.#announce();
+    this.announce();
   }
 
   changeFigure(figure: string, gender: string): void {
@@ -66,7 +62,7 @@ export class Player {
 
   checkName(nameCheck: NameCheck): void {
     this.#nameCheck = nameCheck;
-    this.#announce();
+    this.announce();
   }
 
   changeName(name: string): void {
@@ -84,12 +80,12 @@ export class Player {
 
   permit(permissions: Iterable<string>): void {
     this.#permissions = new Set(permissions);
-    this.#announce();
+    this.announce();
   }
 
   replaceIgnored(ignoredIds: Iterable<number>): void {
     this.#ignoredIds = new Set(ignoredIds);
-    this.#announce();
+    this.announce();
   }
 
   ignore(accountId: number): void {
@@ -98,9 +94,5 @@ export class Player {
 
   stopIgnoring(accountId: number): void {
     this.replaceIgnored(this.#ignoredIds.difference(new Set([accountId])));
-  }
-
-  #announce(): void {
-    for (const listener of this.#listeners) listener();
   }
 }

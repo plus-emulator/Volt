@@ -1,6 +1,7 @@
 import { type Easing, type Fade, NO_FADE, startFade } from './fade.ts';
 import { type HolderReference, nameHolder } from './holder.ts';
 import type { Room } from './room.ts';
+import { Subscribable } from './subscribable.ts';
 
 export type HighlightStyle = 'outline' | 'softGlow' | 'darken' | 'tint' | 'brighten' | 'neon';
 
@@ -33,11 +34,11 @@ const UNDISGUISED: Disguise = { transparency: NO_FADE, isClickThrough: false, hi
 
 const FADE_MILLISECONDS = 500;
 
-export class Disguises {
+export class Disguises extends Subscribable {
   readonly #disguises = new Map<string, Disguise>();
-  readonly #listeners = new Set<() => void>();
 
   constructor(room: Room) {
+    super();
     room.subscribe((change) => {
       if (change.kind === 'cleared') this.#disguises.clear();
       if (change.kind === 'furniture' && !room.findFurniture(change.furniture)) this.#forget(change.furniture);
@@ -53,11 +54,6 @@ export class Disguises {
 
   find(holder: HolderReference): Disguise | undefined {
     return this.#disguises.get(nameHolder(holder));
-  }
-
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
   }
 
   fade(holders: readonly HolderReference[], order: FadeOrder, now: number): void {
@@ -95,7 +91,7 @@ export class Disguises {
       const name = nameHolder(holder);
       this.#disguises.set(name, disguiseAgain(this.#disguises.get(name) ?? UNDISGUISED));
     }
-    for (const listener of this.#listeners) listener();
+    this.announce();
   }
 
   #forget(holder: HolderReference): void {

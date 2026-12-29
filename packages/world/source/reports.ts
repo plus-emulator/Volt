@@ -1,3 +1,5 @@
+import { Subscribable } from './subscribable.ts';
+
 interface ReportTopic {
   readonly id: number;
   readonly name: string;
@@ -38,11 +40,10 @@ export type ReportNews = 'sent' | 'tooSoon' | 'alreadyWaiting' | 'withdrawn';
 
 export type ReportVerdict = 'useless' | 'abusive' | 'resolved';
 
-export class Reports {
+export class Reports extends Subscribable {
   #topicGroups: readonly ReportTopicGroup[] = [];
   #subject: ReportSubject | undefined;
   #waitingText: string | undefined;
-  readonly #listeners = new Set<() => void>();
 
   get topicGroups(): readonly ReportTopicGroup[] {
     return this.#topicGroups;
@@ -56,14 +57,9 @@ export class Reports {
     return this.#waitingText;
   }
 
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   listTopics(topicGroups: readonly ReportTopicGroup[]): void {
     this.#topicGroups = topicGroups;
-    this.#announce();
+    this.announce();
   }
 
   readonly start = (subject: ReportSubject): void => this.#choose(subject);
@@ -72,20 +68,16 @@ export class Reports {
 
   awaitAnswer(waitingText: string): void {
     this.#waitingText = waitingText;
-    this.#announce();
+    this.announce();
   }
 
   finish(): void {
     this.#waitingText = undefined;
-    this.#announce();
+    this.announce();
   }
 
   #choose(subject: ReportSubject | undefined): void {
     this.#subject = subject;
-    this.#announce();
-  }
-
-  #announce(): void {
-    for (const listener of this.#listeners) listener();
+    this.announce();
   }
 }

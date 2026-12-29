@@ -1,3 +1,5 @@
+import { Subscribable } from './subscribable.ts';
+
 export const RELATIONSHIPS = ['none', 'heart', 'smile', 'skull'] as const;
 
 export type Relationship = (typeof RELATIONSHIPS)[number];
@@ -48,7 +50,7 @@ export type FriendRefusal =
   | 'sameRoom'
   | 'nobodyAround';
 
-export class Friends {
+export class Friends extends Subscribable {
   #friendsById: ReadonlyMap<number, Friend> = new Map();
   #categories: readonly FriendCategory[] = [];
   #requests: readonly FriendRequest[] = [];
@@ -56,7 +58,6 @@ export class Friends {
   #newsByFriend: ReadonlyMap<number, readonly FriendNews[]> = new Map();
   #askedNames: ReadonlySet<string> = new Set();
   #limit = Number.POSITIVE_INFINITY;
-  readonly #listeners = new Set<() => void>();
 
   get friendsById(): ReadonlyMap<number, Friend> {
     return this.#friendsById;
@@ -86,24 +87,19 @@ export class Friends {
     return this.#friendsById.size >= this.#limit;
   }
 
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   limit(limit: number): void {
     this.#limit = limit;
   }
 
   listCategories(categories: readonly FriendCategory[]): void {
     this.#categories = categories;
-    this.#announce();
+    this.announce();
   }
 
   describe(friends: readonly Friend[]): void {
     const described = friends.map((friend) => [friend.id, friend] as const);
     this.#friendsById = new Map([...this.#friendsById, ...described]);
-    this.#announce();
+    this.announce();
     for (const { id } of friends) this.forgetRequest(id);
   }
 
@@ -111,12 +107,12 @@ export class Friends {
     const remaining = new Map(this.#friendsById);
     remaining.delete(friendId);
     this.#friendsById = remaining;
-    this.#announce();
+    this.announce();
   }
 
   listRequests(requests: readonly FriendRequest[]): void {
     this.#requests = requests;
-    this.#announce();
+    this.announce();
   }
 
   addRequest(request: FriendRequest): void {
@@ -130,7 +126,7 @@ export class Friends {
 
   findPlayers(players: readonly FoundPlayer[]): void {
     this.#foundPlayers = players;
-    this.#announce();
+    this.announce();
   }
 
   receiveNews(friendId: number, news: FriendNews): void {
@@ -139,27 +135,23 @@ export class Friends {
       ...olderNews.filter(({ kind }) => kind !== news.kind),
       news,
     ]);
-    this.#announce();
+    this.announce();
   }
 
   readonly forgetNews = (friendId: number): void => {
     const remaining = new Map(this.#newsByFriend);
     if (!remaining.delete(friendId)) return;
     this.#newsByFriend = remaining;
-    this.#announce();
+    this.announce();
   };
 
   ask(playerName: string): void {
     this.#askedNames = new Set([...this.#askedNames, playerName]);
-    this.#announce();
+    this.announce();
   }
 
   forgetLastAsked(): void {
     this.#askedNames = new Set([...this.#askedNames].slice(0, -1));
-    this.#announce();
-  }
-
-  #announce(): void {
-    for (const listener of this.#listeners) listener();
+    this.announce();
   }
 }

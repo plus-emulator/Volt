@@ -1,3 +1,5 @@
+import { Subscribable } from './subscribable.ts';
+
 export interface Volumes {
   readonly hotel: number;
   readonly furniture: number;
@@ -38,7 +40,7 @@ export interface WiredPreferences {
 
 const SILENT_SCREENS_FLAG = 4;
 
-export class Preferences {
+export class Preferences extends Subscribable {
   #interfaceFlags = 0;
   #volumes: Volumes = { hotel: 100, furniture: 100, music: 100, wired: 100 };
   #isIgnoringInvitations = false;
@@ -56,7 +58,6 @@ export class Preferences {
     hasEveryWiredNotice: false,
     wiredStyle: '',
   };
-  readonly #listeners = new Set<() => void>();
 
   get volumes(): Volumes {
     return this.#volumes;
@@ -98,49 +99,44 @@ export class Preferences {
     return this.#wired;
   }
 
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   changeVolumes(volumes: Partial<Volumes>): void {
     this.#volumes = { ...this.#volumes, ...volumes };
-    this.#announce();
+    this.announce();
   }
 
   ignoreInvitations(isIgnoring: boolean): void {
     this.#isIgnoringInvitations = isIgnoring;
-    this.#announce();
+    this.announce();
   }
 
   chooseOnlineNotice(onlineNotice: OnlineNotice): void {
     this.#onlineNotice = onlineNotice;
-    this.#announce();
+    this.announce();
   }
 
   keepCameraStill(isStill: boolean): void {
     this.#isCameraStill = isStill;
-    this.#announce();
+    this.announce();
   }
 
   changeChatDisplay(change: Partial<ChatDisplay>): void {
     this.#chatDisplay = { ...this.#chatDisplay, ...change };
-    this.#announce();
+    this.announce();
   }
 
   allowBubbleStyles(styleIds: Iterable<number>): void {
     this.#allowedBubbleStyles = new Set(styleIds);
-    this.#announce();
+    this.announce();
   }
 
   chooseBubbleStyle(bubbleStyle: number): void {
     this.#bubbleStyle = bubbleStyle;
-    this.#announce();
+    this.announce();
   }
 
   changeInterfaceFlags(flags: number): void {
     this.#interfaceFlags = flags;
-    this.#announce();
+    this.announce();
   }
 
   warnAboutScreens(isWarning: boolean): void {
@@ -150,10 +146,6 @@ export class Preferences {
 
   changeWired(wired: WiredPreferences): void {
     this.#wired = wired;
-    this.#announce();
-  }
-
-  #announce(): void {
-    for (const listener of this.#listeners) listener();
+    this.announce();
   }
 }

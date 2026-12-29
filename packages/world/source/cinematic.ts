@@ -10,6 +10,7 @@ import type {
 import { type Fade, type FadeTiming, holdFade, NO_FADE, startFade } from './fade.ts';
 import { type HolderReference, nameHolder } from './holder.ts';
 import type { Room } from './room.ts';
+import { Subscribable } from './subscribable.ts';
 
 const APPEAR_MILLISECONDS = 200;
 const CLEAR_MILLISECONDS = 1000;
@@ -36,8 +37,7 @@ const darken = (previous: Darkness | undefined, order: DarknessOrder, now: numbe
   };
 };
 
-export class Cinematic {
-  readonly #listeners = new Set<() => void>();
+export class Cinematic extends Subscribable {
   #hasStarted = false;
   #rules: CinematicRules | undefined;
   #zoomSteps = NO_FADE;
@@ -48,6 +48,7 @@ export class Cinematic {
   #speechCards: readonly SpeechCard[] = [];
 
   constructor(room: Room) {
+    super();
     room.subscribe(({ kind }) => {
       if (kind === 'cleared' && this.#hasStarted) this.#reset();
     });
@@ -83,11 +84,6 @@ export class Cinematic {
 
   get speechCards(): readonly SpeechCard[] {
     return this.#speechCards;
-  }
-
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
   }
 
   start(rules: CinematicRules): void {
@@ -185,6 +181,6 @@ export class Cinematic {
 
   #notify(): void {
     this.#hasStarted = true;
-    for (const listener of this.#listeners) listener();
+    this.announce();
   }
 }

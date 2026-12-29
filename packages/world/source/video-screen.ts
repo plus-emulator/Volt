@@ -1,5 +1,6 @@
 import { hasLostFurniture } from './furniture-loss.ts';
 import type { Room } from './room.ts';
+import { Subscribable } from './subscribable.ts';
 
 export interface Video {
   readonly id: string;
@@ -12,13 +13,13 @@ export interface RunningVideo {
   readonly endSeconds: number;
 }
 
-export class VideoScreen {
+export class VideoScreen extends Subscribable {
   #furnitureId: number | undefined;
   #videos: readonly Video[] = [];
   #running: RunningVideo | undefined;
-  readonly #listeners = new Set<() => void>();
 
   constructor(room: Room) {
+    super();
     room.subscribe((change) => {
       if (hasLostFurniture(room, change, this.#furnitureId)) this.close();
     });
@@ -36,11 +37,6 @@ export class VideoScreen {
     return this.#running;
   }
 
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   open(furnitureId: number): void {
     this.#replace(furnitureId);
   }
@@ -52,23 +48,19 @@ export class VideoScreen {
   listVideos(furnitureId: number, videos: readonly Video[]): void {
     if (furnitureId !== this.#furnitureId) return;
     this.#videos = videos;
-    this.#announce();
+    this.announce();
   }
 
   run(furnitureId: number, video: RunningVideo): void {
     if (furnitureId !== this.#furnitureId) return;
     this.#running = video;
-    this.#announce();
+    this.announce();
   }
 
   #replace(furnitureId: number | undefined): void {
     this.#furnitureId = furnitureId;
     this.#videos = [];
     this.#running = undefined;
-    this.#announce();
-  }
-
-  #announce(): void {
-    for (const listener of this.#listeners) listener();
+    this.announce();
   }
 }

@@ -1,4 +1,5 @@
 import type { RoomCategory, RoomListing } from './navigator.ts';
+import { Subscribable } from './subscribable.ts';
 
 export type PromotableRoom = Pick<RoomListing, 'id' | 'name'>;
 
@@ -20,11 +21,10 @@ export const LONGEST_EVENT_TEXT = 100;
 
 export const canNameEvent = (name: string): boolean => name.trim().length >= SHORTEST_EVENT_NAME;
 
-export class RoomEvents {
+export class RoomEvents extends Subscribable {
   #running: EventTexts | undefined;
   #rooms: readonly PromotableRoom[] | undefined;
   #categories: readonly RoomCategory[] = [];
-  readonly #listeners = new Set<() => void>();
 
   get running(): EventTexts | undefined {
     return this.#running;
@@ -38,27 +38,18 @@ export class RoomEvents {
     return this.#categories;
   }
 
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   describeRunning(running: EventTexts | undefined): void {
     this.#running = running;
-    this.#announce();
+    this.announce();
   }
 
   listRooms(rooms: readonly PromotableRoom[]): void {
     this.#rooms = rooms;
-    this.#announce();
+    this.announce();
   }
 
   listCategories(categories: readonly RoomCategory[]): void {
     this.#categories = categories;
-    this.#announce();
-  }
-
-  #announce(): void {
-    for (const listener of this.#listeners) listener();
+    this.announce();
   }
 }

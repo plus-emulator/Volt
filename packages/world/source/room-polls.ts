@@ -1,5 +1,6 @@
 import type { Poll, PollOffer } from './poll.ts';
 import type { Room } from './room.ts';
+import { Subscribable } from './subscribable.ts';
 
 export interface VoteCounts {
   readonly yes: number;
@@ -14,13 +15,13 @@ export interface QuickPoll {
   readonly votes: ReadonlyMap<number, keyof VoteCounts>;
 }
 
-export class RoomPolls {
+export class RoomPolls extends Subscribable {
   #offer: PollOffer | undefined;
   #poll: Poll | undefined;
   #quickPoll: QuickPoll | undefined;
-  readonly #listeners = new Set<() => void>();
 
   constructor(room: Room) {
+    super();
     room.subscribe(({ kind }) => {
       if (kind !== 'cleared') return;
       this.closePoll();
@@ -44,31 +45,26 @@ export class RoomPolls {
     return this.#quickPoll;
   }
 
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   offerPoll(offer: PollOffer): void {
     this.#offer = offer;
-    this.#announce();
+    this.announce();
   }
 
   openPoll(poll: Poll): void {
     this.#offer = undefined;
     this.#poll = poll;
-    this.#announce();
+    this.announce();
   }
 
   readonly closePoll = (): void => {
     this.#offer = undefined;
     this.#poll = undefined;
-    this.#announce();
+    this.announce();
   };
 
   showQuickPoll(quickPoll: QuickPoll | undefined): void {
     this.#quickPoll = quickPoll;
-    this.#announce();
+    this.announce();
   }
 
   countVote(accountId: number, vote: keyof VoteCounts, counts: VoteCounts): void {
@@ -82,8 +78,4 @@ export class RoomPolls {
   }
 
   readonly closeQuickPoll = (): void => this.showQuickPoll(undefined);
-
-  #announce(): void {
-    for (const listener of this.#listeners) listener();
-  }
 }

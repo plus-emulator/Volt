@@ -1,4 +1,5 @@
 import type { CatalogueOffer } from './catalogue.ts';
+import { Subscribable } from './subscribable.ts';
 
 export interface Membership {
   readonly minutesLeft: number;
@@ -36,12 +37,11 @@ export interface Payday {
 
 type ClubChange = 'described' | 'offersListed' | 'giftsListed' | 'giftTaken' | 'paydayDescribed';
 
-export class Club {
+export class Club extends Subscribable<[ClubChange]> {
   #membership: Membership | undefined;
   #offers: readonly ClubOffer[] | undefined;
   #gifts: ClubGifts | undefined;
   #payday: Payday | undefined;
-  readonly #listeners = new Set<(change: ClubChange) => void>();
 
   get membership(): Membership | undefined {
     return this.#membership;
@@ -59,36 +59,27 @@ export class Club {
     return this.#payday;
   }
 
-  subscribe(listener: (change: ClubChange) => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   describe(membership: Membership): void {
     this.#membership = membership;
-    this.#announce('described');
+    this.announce('described');
   }
 
   listOffers(offers: readonly ClubOffer[]): void {
     this.#offers = offers;
-    this.#announce('offersListed');
+    this.announce('offersListed');
   }
 
   listGifts(gifts: ClubGifts): void {
     this.#gifts = gifts;
-    this.#announce('giftsListed');
+    this.announce('giftsListed');
   }
 
   takeGift(): void {
-    this.#announce('giftTaken');
+    this.announce('giftTaken');
   }
 
   describePayday(payday: Payday): void {
     this.#payday = payday;
-    this.#announce('paydayDescribed');
-  }
-
-  #announce(change: ClubChange): void {
-    for (const listener of this.#listeners) listener(change);
+    this.announce('paydayDescribed');
   }
 }

@@ -1,4 +1,5 @@
 import type { Room } from './room.ts';
+import { Subscribable } from './subscribable.ts';
 
 export interface ScreenMessage {
   readonly kind: 'notification' | 'warning' | 'confirmation';
@@ -40,14 +41,14 @@ export interface ScreenSetup {
 
 const NO_PROBLEM = 0;
 
-export class WiredScreens {
-  readonly #listeners = new Set<() => void>();
+export class WiredScreens extends Subscribable {
   #shown: readonly WiredScreen[] = [];
   #setup: ScreenSetup | undefined;
   #isExpectingScreens = false;
   #isWarningUnderstood = false;
 
   constructor(room: Room) {
+    super();
     room.subscribe(({ kind }) => {
       if (kind !== 'cleared' || (this.#shown.length === 0 && !this.#setup)) return;
       this.#shown = [];
@@ -68,29 +69,24 @@ export class WiredScreens {
     return this.#setup;
   }
 
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   expectScreens(isExpecting: boolean): void {
     this.#isExpectingScreens = isExpecting;
-    this.#notify();
+    this.announce();
   }
 
   readonly understandWarning = (): void => {
     this.#isWarningUnderstood = true;
-    this.#notify();
+    this.announce();
   };
 
   show(screen: WiredScreen): void {
     this.#shown = [...this.#omit(screen.furnitureId), screen];
-    this.#notify();
+    this.announce();
   }
 
   close(furnitureId: number): void {
     this.#shown = this.#omit(furnitureId);
-    this.#notify();
+    this.announce();
   }
 
   offerSetup(furnitureId: number): void {
@@ -116,10 +112,6 @@ export class WiredScreens {
 
   #changeSetup(setup: ScreenSetup | undefined): void {
     this.#setup = setup;
-    this.#notify();
-  }
-
-  #notify(): void {
-    for (const listener of this.#listeners) listener();
+    this.announce();
   }
 }

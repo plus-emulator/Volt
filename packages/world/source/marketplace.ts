@@ -1,4 +1,5 @@
 import type { FurnitureReference } from './furniture.ts';
+import { Subscribable } from './subscribable.ts';
 
 export interface MarketplaceRules {
   readonly isOpen: boolean;
@@ -78,7 +79,7 @@ export const findMarketFee = (
 ): number =>
   Math.ceil(Math.round(ROUNDING_STEPS * price * (feePercent / 100 + (0.5 * price) / halfFeePrice)) / ROUNDING_STEPS);
 
-export class Marketplace {
+export class Marketplace extends Subscribable<[MarketChange]> {
   #rules: MarketplaceRules | undefined;
   #offers: readonly MarketOffer[] | undefined;
   #offerCount = 0;
@@ -87,7 +88,6 @@ export class Marketplace {
   #history: MarketHistory | undefined;
   #sellingRefusal: SellingRefusal | undefined;
   #hasDelivered = false;
-  readonly #listeners = new Set<(change: MarketChange) => void>();
 
   get rules(): MarketplaceRules | undefined {
     return this.#rules;
@@ -117,36 +117,31 @@ export class Marketplace {
     return this.#sellingRefusal;
   }
 
-  subscribe(listener: (change: MarketChange) => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   describe(rules: MarketplaceRules): void {
     this.#rules = rules;
-    this.#announce({ kind: 'described' });
+    this.announce({ kind: 'described' });
   }
 
   findOffers(offers: readonly MarketOffer[], offerCount: number): void {
     this.#offers = offers;
     this.#offerCount = offerCount;
-    this.#announce({ kind: 'offersFound' });
+    this.announce({ kind: 'offersFound' });
   }
 
   listOwn(ownOffers: readonly OwnMarketOffer[], proceeds: number): void {
     this.#ownOffers = ownOffers;
     this.#proceeds = proceeds;
-    this.#announce({ kind: 'ownListed' });
+    this.announce({ kind: 'ownListed' });
   }
 
   showHistory(history: MarketHistory): void {
     this.#history = history;
-    this.#announce({ kind: 'historyShown' });
+    this.announce({ kind: 'historyShown' });
   }
 
   checkSelling(refusal: SellingRefusal | undefined): void {
     this.#sellingRefusal = refusal;
-    this.#announce({ kind: 'sellingChecked' });
+    this.announce({ kind: 'sellingChecked' });
   }
 
   startPurchase(): void {
@@ -162,18 +157,14 @@ export class Marketplace {
   }
 
   refusePurchase(refusal: MarketPurchaseRefusal | undefined): void {
-    this.#announce({ kind: 'purchaseAnswered', refusal });
+    this.announce({ kind: 'purchaseAnswered', refusal });
   }
 
   answerPlacement(isAccepted: boolean): void {
-    this.#announce({ kind: 'offerPlaced', isAccepted });
+    this.announce({ kind: 'offerPlaced', isAccepted });
   }
 
   answerCancellation(isAccepted: boolean): void {
-    this.#announce({ kind: 'offerCancelled', isAccepted });
-  }
-
-  #announce(change: MarketChange): void {
-    for (const listener of this.#listeners) listener(change);
+    this.announce({ kind: 'offerCancelled', isAccepted });
   }
 }

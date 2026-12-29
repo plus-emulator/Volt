@@ -1,10 +1,10 @@
 import type { NamedPlayer } from './ownership.ts';
+import { Subscribable } from './subscribable.ts';
 
-export class BlockList {
+export class BlockList extends Subscribable {
   #blockedIds: ReadonlySet<number> = new Set();
   #namesById: ReadonlyMap<number, string> = new Map();
   readonly #awaitedIds = new Set<number>();
-  readonly #listeners = new Set<() => void>();
 
   get blockedIds(): ReadonlySet<number> {
     return this.#blockedIds;
@@ -14,14 +14,9 @@ export class BlockList {
     return this.#namesById;
   }
 
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   replace(accountIds: Iterable<number>): void {
     this.#blockedIds = new Set(accountIds);
-    this.#announce();
+    this.announce();
   }
 
   block(accountId: number): void {
@@ -39,11 +34,7 @@ export class BlockList {
   takeAwaitedName({ id, name }: NamedPlayer): boolean {
     if (!this.#awaitedIds.delete(id)) return false;
     this.#namesById = new Map(this.#namesById).set(id, name);
-    this.#announce();
+    this.announce();
     return true;
-  }
-
-  #announce(): void {
-    for (const listener of this.#listeners) listener();
   }
 }

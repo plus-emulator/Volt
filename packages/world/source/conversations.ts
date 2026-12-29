@@ -1,3 +1,5 @@
+import { Subscribable } from './subscribable.ts';
+
 export interface MessageRefusal {
   readonly reason: 'friendMuted' | 'playerMuted' | 'offline' | 'notFriend' | 'busy' | 'undelivered' | 'rejected';
   readonly detail: string;
@@ -25,11 +27,10 @@ const EMPTY_CONVERSATION: Conversation = { lines: [], unreadCount: 0, history: '
 
 const isWaitingLine = ({ isWaiting }: ConversationLine): boolean => isWaiting;
 
-export class Conversations {
+export class Conversations extends Subscribable {
   #conversationsById: ReadonlyMap<number, Conversation> = new Map();
   #openFriendId: number | undefined;
   #lastConfirmationId = 0;
-  readonly #listeners = new Set<() => void>();
 
   get openFriendId(): number | undefined {
     return this.#openFriendId;
@@ -47,11 +48,6 @@ export class Conversations {
     return this.#conversationsById.get(friendId) ?? EMPTY_CONVERSATION;
   }
 
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   open(friendId: number): void {
     this.#openFriendId = friendId;
     this.#change(friendId, { unreadCount: 0 });
@@ -59,7 +55,7 @@ export class Conversations {
 
   close(): void {
     this.#openFriendId = undefined;
-    this.#announce();
+    this.announce();
   }
 
   forget(friendId: number): void {
@@ -67,7 +63,7 @@ export class Conversations {
     remaining.delete(friendId);
     this.#conversationsById = remaining;
     if (this.#openFriendId === friendId) this.#openFriendId = undefined;
-    this.#announce();
+    this.announce();
   }
 
   startMessage(friendId: number, content: Pick<ConversationLine, 'text' | 'habbiconId'>): number {
@@ -137,10 +133,6 @@ export class Conversations {
 
   #change(friendId: number, change: Partial<Conversation>): void {
     this.#conversationsById = new Map(this.#conversationsById).set(friendId, { ...this.find(friendId), ...change });
-    this.#announce();
-  }
-
-  #announce(): void {
-    for (const listener of this.#listeners) listener();
+    this.announce();
   }
 }

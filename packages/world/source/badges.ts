@@ -1,3 +1,5 @@
+import { Subscribable } from './subscribable.ts';
+
 export const BADGE_RARITIES = ['common', 'uncommon', 'rare', 'epic', 'mythical', 'legendary', 'unique'] as const;
 
 export type BadgeRarity = (typeof BADGE_RARITIES)[number];
@@ -24,11 +26,10 @@ export const wearBadge = (slots: BadgeSlots, badge: Badge): BadgeSlots => {
   return freeSlot === -1 ? slots : slots.with(freeSlot, badge);
 };
 
-export class Badges {
+export class Badges extends Subscribable {
   #owned: readonly Badge[] | undefined;
   #requirements: ReadonlyMap<string, number> = new Map();
   readonly #slotsByAccount = new Map<number, BadgeSlots>();
-  readonly #listeners = new Set<() => void>();
 
   get owned(): readonly Badge[] | undefined {
     return this.#owned;
@@ -42,18 +43,13 @@ export class Badges {
     return this.#slotsByAccount.get(accountId) ?? EMPTY_SLOTS;
   }
 
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   replaceRequirements(requirements: ReadonlyMap<string, number>): void {
     this.#requirements = requirements;
   }
 
   replaceOwned(badges: readonly Badge[]): void {
     this.#owned = badges;
-    this.#announce();
+    this.announce();
   }
 
   replaceWorn(accountId: number, badges: ReadonlyMap<number, Badge>): void {
@@ -61,10 +57,6 @@ export class Badges {
       accountId,
       EMPTY_SLOTS.map((empty, position) => badges.get(position + 1) ?? empty),
     );
-    this.#announce();
-  }
-
-  #announce(): void {
-    for (const listener of this.#listeners) listener();
+    this.announce();
   }
 }

@@ -16,10 +16,9 @@ import {
   STRICT_POLICIES,
 } from './room-change.ts';
 import { StackingMap } from './stacking-map.ts';
+import { Subscribable } from './subscribable.ts';
 
-type RoomListener = (change: RoomChange) => void;
-
-export class Room {
+export class Room extends Subscribable<[RoomChange]> {
   #visit: RoomVisit = { phase: 'outside', roomId: 0, details: undefined, refusal: undefined };
   #floorPlan = new FloorPlan('');
   readonly #hiddenAreas = new Map<number, HiddenArea>();
@@ -33,7 +32,6 @@ export class Room {
   readonly #floorFurniture = new Map<number, FloorFurniture>();
   readonly #wallFurniture = new Map<number, WallFurniture>();
   readonly #avatars = new Map<number, Avatar>();
-  readonly #listeners = new Set<RoomListener>();
   readonly furnitureOwners = new FurnitureOwners();
 
   get visit(): RoomVisit {
@@ -96,11 +94,6 @@ export class Room {
     return this.#avatars;
   }
 
-  subscribe(listener: RoomListener): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   clear(): void {
     this.#floorPlan = new FloorPlan('');
     this.#hiddenAreas.clear();
@@ -113,7 +106,7 @@ export class Room {
     this.#floorFurniture.clear();
     this.#wallFurniture.clear();
     this.#avatars.clear();
-    this.#announce({ kind: 'cleared' });
+    this.announce({ kind: 'cleared' });
   }
 
   startEntry(roomId: number): void {
@@ -144,18 +137,18 @@ export class Room {
   buildFloor(floorPlan: FloorPlan, wallStepsPerTile: number): void {
     this.#wallStepsPerTile = wallStepsPerTile;
     this.#floorPlan = floorPlan;
-    this.#announce({ kind: 'surfaces' });
+    this.announce({ kind: 'surfaces' });
   }
 
   hideArea(furnitureId: number, area: HiddenArea | undefined): void {
     if (area) this.#hiddenAreas.set(furnitureId, area);
     else this.#hiddenAreas.delete(furnitureId);
-    this.#announce({ kind: 'surfaces' });
+    this.announce({ kind: 'surfaces' });
   }
 
   grantRights(rightsLevel: number): void {
     this.#rightsLevel = rightsLevel;
-    this.#announce({ kind: 'rights' });
+    this.announce({ kind: 'rights' });
   }
 
   describe(details: RoomVisit['details']): void {
@@ -164,7 +157,7 @@ export class Room {
 
   applyPolicies(policies: Partial<RoomPolicies>): void {
     this.#policies = { ...this.#policies, ...policies };
-    this.#announce({ kind: 'policies' });
+    this.announce({ kind: 'policies' });
   }
 
   hearDoorbell(playerName: string): void {
@@ -176,7 +169,7 @@ export class Room {
   }
 
   refusePlacement(reason: PlacementRefusal): void {
-    this.#announce({ kind: 'placementRefused', reason });
+    this.announce({ kind: 'placementRefused', reason });
   }
 
   receiveStackingMap(stackingMap: StackingMap): void {
@@ -185,12 +178,12 @@ export class Room {
 
   decorate(appearance: Partial<RoomAppearance>): void {
     this.#appearance = { ...this.#appearance, ...appearance };
-    this.#announce({ kind: 'surfaces' });
+    this.announce({ kind: 'surfaces' });
   }
 
   placeFloorFurniture(furniture: FloorFurniture): void {
     this.#floorFurniture.set(furniture.id, furniture);
-    this.#announce({ kind: 'furniture', furniture: { kind: 'floor', id: furniture.id } });
+    this.announce({ kind: 'furniture', furniture: { kind: 'floor', id: furniture.id } });
   }
 
   changeFloorFurniture(id: number, change: Partial<FloorFurniture>): void {
@@ -199,21 +192,21 @@ export class Room {
   }
 
   removeFloorFurniture(id: number): void {
-    if (this.#floorFurniture.delete(id)) this.#announce({ kind: 'furniture', furniture: { kind: 'floor', id } });
+    if (this.#floorFurniture.delete(id)) this.announce({ kind: 'furniture', furniture: { kind: 'floor', id } });
   }
 
   placeWallFurniture(furniture: WallFurniture): void {
     this.#wallFurniture.set(furniture.id, furniture);
-    this.#announce({ kind: 'furniture', furniture: { kind: 'wall', id: furniture.id } });
+    this.announce({ kind: 'furniture', furniture: { kind: 'wall', id: furniture.id } });
   }
 
   removeWallFurniture(id: number): void {
-    if (this.#wallFurniture.delete(id)) this.#announce({ kind: 'furniture', furniture: { kind: 'wall', id } });
+    if (this.#wallFurniture.delete(id)) this.announce({ kind: 'furniture', furniture: { kind: 'wall', id } });
   }
 
   addAvatar(avatar: Avatar): void {
     this.#avatars.set(avatar.roomIndex, avatar);
-    this.#announce({ kind: 'avatar', roomIndex: avatar.roomIndex });
+    this.announce({ kind: 'avatar', roomIndex: avatar.roomIndex });
   }
 
   changeAvatar(roomIndex: number, change: AvatarPlacement | Partial<Avatar>): void {
@@ -222,29 +215,25 @@ export class Room {
   }
 
   removeAvatar(roomIndex: number): void {
-    if (this.#avatars.delete(roomIndex)) this.#announce({ kind: 'avatar', roomIndex });
+    if (this.#avatars.delete(roomIndex)) this.announce({ kind: 'avatar', roomIndex });
   }
 
   perform(act: AvatarAct): void {
-    this.#announce(act);
+    this.announce(act);
   }
 
   speak(roomIndex: number, speech: Omit<Speech, 'speaker'>): void {
     const speaker = this.#avatars.get(roomIndex);
-    if (speaker) this.#announce({ kind: 'speech', speech: { ...speech, speaker } });
+    if (speaker) this.announce({ kind: 'speech', speech: { ...speech, speaker } });
   }
 
   #changeVisitors(visitorsAtDoor: readonly string[]): void {
     this.#visitorsAtDoor = visitorsAtDoor;
-    this.#announce({ kind: 'visitors' });
+    this.announce({ kind: 'visitors' });
   }
 
   #changeVisit(visit: RoomVisit): void {
     this.#visit = visit;
-    this.#announce({ kind: 'visit' });
-  }
-
-  #announce(change: RoomChange): void {
-    for (const listener of this.#listeners) listener(change);
+    this.announce({ kind: 'visit' });
   }
 }

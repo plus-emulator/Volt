@@ -1,13 +1,13 @@
 import type { ForumPage } from './forum.ts';
+import { Subscribable } from './subscribable.ts';
 
 const POST_PAUSE_MILLISECONDS = 30_000;
 
-export class Forums {
+export class Forums extends Subscribable {
   #isOpen = false;
   #page: ForumPage | undefined;
   #unreadCount = 0;
   #nextPostAt = 0;
-  readonly #listeners = new Set<() => void>();
 
   get isOpen(): boolean {
     return this.#isOpen;
@@ -25,37 +25,28 @@ export class Forums {
     return this.#nextPostAt;
   }
 
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   open(): void {
     this.#isOpen = true;
-    this.#announce();
+    this.announce();
   }
 
   close(): void {
     this.#isOpen = false;
     this.#page = undefined;
-    this.#announce();
+    this.announce();
   }
 
   showPage(page: ForumPage): void {
     this.#page = page;
-    this.#announce();
+    this.announce();
   }
 
   countUnread(unreadCount: number): void {
     this.#unreadCount = unreadCount;
-    this.#announce();
+    this.announce();
   }
 
   pausePosting(): void {
     this.#nextPostAt = Date.now() + POST_PAUSE_MILLISECONDS;
-  }
-
-  #announce(): void {
-    for (const listener of this.#listeners) listener();
   }
 }

@@ -1,18 +1,19 @@
 import type { Room } from './room.ts';
 import type { RoomVisit } from './room-change.ts';
+import { Subscribable } from './subscribable.ts';
 
 export interface VisitedRoom {
   readonly id: number;
   readonly name: string;
 }
 
-export class RoomTrail {
+export class RoomTrail extends Subscribable {
   #roomIds: readonly number[] = [];
   #place = -1;
   #visitedRooms: readonly VisitedRoom[] = [];
-  readonly #listeners = new Set<() => void>();
 
   constructor(room: Room) {
+    super();
     room.subscribe(({ kind }) => {
       if (kind === 'visit' && room.visit.phase === 'inside') {
         this.#visit(room.visit.roomId);
@@ -33,11 +34,6 @@ export class RoomTrail {
     return this.#visitedRooms;
   }
 
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   #visit(roomId: number): void {
     if (roomId === this.#roomIds[this.#place]) return;
     if (roomId === this.previousId) this.#place -= 1;
@@ -45,16 +41,12 @@ export class RoomTrail {
       if (roomId !== this.nextId) this.#roomIds = [...this.#roomIds.slice(0, this.#place + 1), roomId];
       this.#place += 1;
     }
-    this.#announce();
+    this.announce();
   }
 
   #remember({ details, roomId }: RoomVisit): void {
     if (!details) return;
     this.#visitedRooms = [{ id: roomId, name: details.name }, ...this.#visitedRooms.filter(({ id }) => id !== roomId)];
-    this.#announce();
-  }
-
-  #announce(): void {
-    for (const listener of this.#listeners) listener();
+    this.announce();
   }
 }

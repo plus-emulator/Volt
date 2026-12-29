@@ -1,8 +1,9 @@
-export class RoomReputation {
+import { Subscribable } from './subscribable.ts';
+
+export class RoomReputation extends Subscribable {
   #rating = 0;
   #canRate = false;
   #isStaffPick = false;
-  readonly #listeners = new Set<() => void>();
 
   get rating(): number {
     return this.#rating;
@@ -16,23 +17,14 @@ export class RoomReputation {
     return this.#isStaffPick;
   }
 
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   rate(rating: number, canRate: boolean): void {
     this.#rating = rating;
     this.#canRate = canRate;
-    this.#announce();
+    this.announce();
   }
 
   markStaffPick(isStaffPick: boolean): void {
     this.#isStaffPick = isStaffPick;
-    this.#announce();
-  }
-
-  #announce(): void {
-    for (const listener of this.#listeners) listener();
+    this.announce();
   }
 }

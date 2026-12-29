@@ -1,5 +1,6 @@
 import type { Tile } from './floor-plan.ts';
 import type { RoomSettings } from './room-settings.ts';
+import { Subscribable } from './subscribable.ts';
 
 export interface NamedPlayer {
   readonly id: number;
@@ -13,13 +14,12 @@ export type OwnershipChange =
   | { readonly kind: 'saved' }
   | { readonly kind: 'refused'; readonly reason: SettingsRefusal };
 
-export class Ownership {
+export class Ownership extends Subscribable<[OwnershipChange]> {
   #settings: RoomSettings | undefined;
   #rightsHolders: readonly NamedPlayer[] = [];
   #bannedPlayers: readonly NamedPlayer[] = [];
   #filteredWords: readonly string[] = [];
   #occupiedTiles: readonly Tile[] | undefined;
-  readonly #listeners = new Set<(change: OwnershipChange) => void>();
 
   get settings(): RoomSettings | undefined {
     return this.#settings;
@@ -41,36 +41,31 @@ export class Ownership {
     return this.#occupiedTiles;
   }
 
-  subscribe(listener: (change: OwnershipChange) => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   clear(): void {
     this.#settings = undefined;
     this.#rightsHolders = [];
     this.#bannedPlayers = [];
     this.#filteredWords = [];
     this.#occupiedTiles = undefined;
-    this.#announce({ kind: 'described' });
+    this.announce({ kind: 'described' });
   }
 
   describe(settings: RoomSettings): void {
     this.#settings = settings;
-    this.#announce({ kind: 'described' });
+    this.announce({ kind: 'described' });
   }
 
   confirmSave(): void {
-    this.#announce({ kind: 'saved' });
+    this.announce({ kind: 'saved' });
   }
 
   refuseSave(reason: SettingsRefusal): void {
-    this.#announce({ kind: 'refused', reason });
+    this.announce({ kind: 'refused', reason });
   }
 
   listRightsHolders(rightsHolders: readonly NamedPlayer[]): void {
     this.#rightsHolders = rightsHolders;
-    this.#announce({ kind: 'described' });
+    this.announce({ kind: 'described' });
   }
 
   addRightsHolder(player: NamedPlayer): void {
@@ -83,7 +78,7 @@ export class Ownership {
 
   listBannedPlayers(bannedPlayers: readonly NamedPlayer[]): void {
     this.#bannedPlayers = bannedPlayers;
-    this.#announce({ kind: 'described' });
+    this.announce({ kind: 'described' });
   }
 
   liftBan(accountId: number): void {
@@ -92,15 +87,11 @@ export class Ownership {
 
   listFilteredWords(filteredWords: readonly string[]): void {
     this.#filteredWords = filteredWords;
-    this.#announce({ kind: 'described' });
+    this.announce({ kind: 'described' });
   }
 
   listOccupiedTiles(occupiedTiles: readonly Tile[]): void {
     this.#occupiedTiles = occupiedTiles;
-    this.#announce({ kind: 'described' });
-  }
-
-  #announce(change: OwnershipChange): void {
-    for (const listener of this.#listeners) listener(change);
+    this.announce({ kind: 'described' });
   }
 }

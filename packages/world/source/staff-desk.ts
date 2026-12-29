@@ -1,4 +1,5 @@
 import type { NamedPlayer } from './ownership.ts';
+import { Subscribable } from './subscribable.ts';
 
 export interface StaffReport {
   readonly id: number;
@@ -82,12 +83,11 @@ export type StaffPage =
 
 type NumberedPage = Extract<StaffPage, { readonly id: number }>;
 
-export class StaffDesk {
+export class StaffDesk extends Subscribable {
   #reportsById: ReadonlyMap<number, StaffReport> = new Map();
   #playerTexts: readonly string[] = [];
   #roomTexts: readonly string[] = [];
   #pages: readonly StaffPage[] = [];
-  readonly #listeners = new Set<() => void>();
 
   get reportsById(): ReadonlyMap<number, StaffReport> {
     return this.#reportsById;
@@ -109,11 +109,6 @@ export class StaffDesk {
     return this.#pages.length > 1;
   }
 
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   listTexts(playerTexts: readonly string[], roomTexts: readonly string[]): void {
     this.#playerTexts = playerTexts;
     this.#roomTexts = roomTexts;
@@ -121,12 +116,12 @@ export class StaffDesk {
 
   listReports(reports: readonly StaffReport[]): void {
     this.#reportsById = new Map(reports.map((report) => [report.id, report]));
-    this.#announce();
+    this.announce();
   }
 
   changeReport(report: StaffReport): void {
     this.#reportsById = new Map(this.#reportsById).set(report.id, report);
-    this.#announce();
+    this.announce();
   }
 
   removeReport(reportId: number): void {
@@ -152,10 +147,6 @@ export class StaffDesk {
 
   #turnTo(pages: readonly StaffPage[]): void {
     this.#pages = pages;
-    this.#announce();
-  }
-
-  #announce(): void {
-    for (const listener of this.#listeners) listener();
+    this.announce();
   }
 }

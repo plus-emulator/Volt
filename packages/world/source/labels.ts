@@ -1,4 +1,5 @@
 import type { Room } from './room.ts';
+import { Subscribable } from './subscribable.ts';
 
 export interface FurnitureLabel {
   readonly furnitureId: number;
@@ -10,11 +11,11 @@ export interface FurnitureLabel {
 
 export type LabelStyle = Pick<FurnitureLabel, 'color' | 'isForEveryone' | 'isAlwaysOpen'>;
 
-export class Labels {
-  readonly #listeners = new Set<() => void>();
+export class Labels extends Subscribable {
   #labels: ReadonlyMap<number, FurnitureLabel> = new Map();
 
   constructor(room: Room) {
+    super();
     room.subscribe(({ kind }) => {
       if (kind === 'cleared' && this.#labels.size > 0) this.replace([]);
     });
@@ -24,14 +25,9 @@ export class Labels {
     return this.#labels;
   }
 
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   replace(labels: readonly FurnitureLabel[]): void {
     this.#labels = new Map(labels.map((label) => [label.furnitureId, label]));
-    for (const listener of this.#listeners) listener();
+    this.announce();
   }
 
   change(changed: readonly FurnitureLabel[], removedIds: readonly number[]): void {

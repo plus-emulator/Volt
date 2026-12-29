@@ -1,5 +1,6 @@
 import type { FurnitureReference } from './furniture.ts';
 import type { GroupLook } from './group.ts';
+import { Subscribable } from './subscribable.ts';
 
 export interface OwnedFurniture extends FurnitureReference {
   readonly typeId: number;
@@ -38,18 +39,12 @@ interface InventoryPage {
   readonly furniture: readonly OwnedFurniture[];
 }
 
-export class Inventory {
+export class Inventory extends Subscribable {
   #furniture: ReadonlyMap<number, OwnedFurniture> | undefined;
   #arrivingFurniture: readonly OwnedFurniture[] = [];
-  readonly #listeners = new Set<() => void>();
 
   get furniture(): ReadonlyMap<number, OwnedFurniture> | undefined {
     return this.#furniture;
-  }
-
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
   }
 
   receivePage({ furniture, pageCount, pageNumber }: InventoryPage): void {
@@ -71,6 +66,6 @@ export class Inventory {
 
   #replace(furniture: readonly OwnedFurniture[]): void {
     this.#furniture = new Map(furniture.map((owned) => [owned.id, owned]));
-    for (const listener of this.#listeners) listener();
+    this.announce();
   }
 }

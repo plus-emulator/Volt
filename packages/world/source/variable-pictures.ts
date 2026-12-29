@@ -1,5 +1,6 @@
 import { type HolderReference, nameHolder } from './holder.ts';
 import type { Room } from './room.ts';
+import { Subscribable } from './subscribable.ts';
 
 type PictureOptions = ReadonlyMap<string, string>;
 
@@ -48,13 +49,13 @@ const findChangeKind = (previous: PictureValue | undefined, { value }: PictureVa
 
 const readOrder = ({ picture }: ShownPicture): number => Number(picture.options.get('stack_order') ?? 0);
 
-export class VariablePictures {
-  readonly #listeners = new Set<() => void>();
+export class VariablePictures extends Subscribable {
   readonly #pictures = new Map<number, VariablePicture>();
   readonly #values = new Map<string, PictureValue & { readonly shownUntil: number }>();
   #piles: readonly PicturePile[] = [];
 
   constructor(room: Room) {
+    super();
     room.subscribe(({ kind }) => {
       if (kind !== 'cleared' || this.#pictures.size === 0) return;
       this.#pictures.clear();
@@ -65,11 +66,6 @@ export class VariablePictures {
 
   get piles(): readonly PicturePile[] {
     return this.#piles;
-  }
-
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
   }
 
   list(pictures: readonly VariablePicture[]): void {
@@ -116,6 +112,6 @@ export class VariablePictures {
         pictures: pictures.toSorted((left, right) => readOrder(right) - readOrder(left)),
       })),
     );
-    for (const listener of this.#listeners) listener();
+    this.announce();
   }
 }

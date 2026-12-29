@@ -1,4 +1,5 @@
 import type { Room } from './room.ts';
+import { Subscribable } from './subscribable.ts';
 
 export type WiredCategory = 'trigger' | 'action' | 'condition' | 'selector' | 'addon' | 'variable';
 
@@ -78,8 +79,7 @@ interface VariableChanges {
   readonly changed: readonly { readonly hash: number; readonly variable: WiredVariable }[];
 }
 
-export class Wired {
-  readonly #listeners = new Set<() => void>();
+export class Wired extends Subscribable {
   #opened: WiredBox | undefined;
   #reply: WiredReply | undefined;
   #canChange = false;
@@ -89,6 +89,7 @@ export class Wired {
   #variableHashes = new Map<string, number>();
 
   constructor(room: Room) {
+    super();
     room.subscribe((change) => {
       if (change.kind === 'cleared') this.#forgetRoom();
       if (change.kind !== 'furniture' || !this.#opened || room.findFurniture(change.furniture)) return;
@@ -124,33 +125,28 @@ export class Wired {
     return this.#variableHashes;
   }
 
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   allow({ canChange, canRead }: WiredPermissions): void {
     this.#canChange = canChange;
     this.#canRead = canRead;
-    this.#announce();
+    this.announce();
   }
 
   open(box: WiredBox): void {
     this.#opened = box;
     this.#reply = undefined;
-    this.#announce();
+    this.announce();
   }
 
   readonly close = (): void => {
     if (!this.#opened) return;
     this.#opened = undefined;
     this.#reply = undefined;
-    this.#announce();
+    this.announce();
   };
 
   answer(reply: WiredReply | undefined): void {
     this.#reply = reply;
-    this.#announce();
+    this.announce();
   }
 
   changeVariables({ changed, hash, removedIds }: VariableChanges): void {
@@ -165,7 +161,7 @@ export class Wired {
     }
     this.#variables = variables;
     this.#variablesHash = hash;
-    this.#announce();
+    this.announce();
   }
 
   #forgetRoom(): void {
@@ -175,9 +171,5 @@ export class Wired {
     this.#canChange = false;
     this.#canRead = false;
     this.close();
-  }
-
-  #announce(): void {
-    for (const listener of this.#listeners) listener();
   }
 }

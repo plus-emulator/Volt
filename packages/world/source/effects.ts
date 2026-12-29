@@ -1,3 +1,5 @@
+import { Subscribable } from './subscribable.ts';
+
 export interface OwnedEffect {
   readonly id: number;
   readonly seconds: number;
@@ -6,22 +8,16 @@ export interface OwnedEffect {
   readonly endsAt: number | undefined;
 }
 
-export class Effects {
+export class Effects extends Subscribable {
   #ownedById: ReadonlyMap<number, OwnedEffect> = new Map();
-  readonly #listeners = new Set<() => void>();
 
   get ownedById(): ReadonlyMap<number, OwnedEffect> {
     return this.#ownedById;
   }
 
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   list(effects: readonly OwnedEffect[]): void {
     this.#ownedById = new Map(effects.map((effect) => [effect.id, effect]));
-    for (const listener of this.#listeners) listener();
+    this.announce();
   }
 
   add({ id, isPermanent, seconds }: Pick<OwnedEffect, 'id' | 'isPermanent' | 'seconds'>): void {

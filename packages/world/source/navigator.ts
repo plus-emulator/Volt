@@ -1,6 +1,7 @@
 import type { RoomGroup } from './group.ts';
 import type { EventTexts } from './room-events.ts';
 import type { RoomPolicies } from './room-change.ts';
+import { Subscribable } from './subscribable.ts';
 
 export interface RoomSearch {
   readonly category: string;
@@ -64,7 +65,7 @@ export interface FoundRooms extends RoomSearch {
 
 export const EVERY_ROOM: RoomSearch = { category: 'hotel_view', query: '' };
 
-export class Navigator {
+export class Navigator extends Subscribable {
   #search = EVERY_ROOM;
   #isCreating = false;
   #widerSearch = EVERY_ROOM;
@@ -76,7 +77,6 @@ export class Navigator {
   #homeRoomId = 0;
   #savedSearches: readonly SavedSearch[] = [];
   #foldedSections: ReadonlySet<string> = new Set();
-  readonly #listeners = new Set<() => void>();
 
   get search(): RoomSearch {
     return this.#search;
@@ -118,15 +118,10 @@ export class Navigator {
     return this.#foldedSections;
   }
 
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   readonly changeSearch = (search: RoomSearch): void => {
     this.#search = search;
     this.#isCreating = false;
-    this.#announce();
+    this.announce();
   };
 
   readonly startCreating = (): void => this.#switchCreating(true);
@@ -142,27 +137,27 @@ export class Navigator {
 
   receive(foundRooms: FoundRooms): void {
     this.#foundRooms = foundRooms;
-    this.#announce();
+    this.announce();
   }
 
   listModels(models: readonly RoomModel[]): void {
     this.#models = models.toSorted((one, other) => one.requiredClubLevel - other.requiredClubLevel);
-    this.#announce();
+    this.announce();
   }
 
   listCategories(categories: readonly RoomCategory[]): void {
     this.#categories = categories;
-    this.#announce();
+    this.announce();
   }
 
   limitOwnRooms(ownRoomLimit: OwnRoomLimit): void {
     this.#ownRoomLimit = ownRoomLimit;
-    this.#announce();
+    this.announce();
   }
 
   listFavourites(roomIds: readonly number[]): void {
     this.#favouriteIds = new Set(roomIds);
-    this.#announce();
+    this.announce();
   }
 
   changeFavourite(roomId: number, isFavourite: boolean): void {
@@ -172,17 +167,17 @@ export class Navigator {
 
   chooseHomeRoom(roomId: number): void {
     this.#homeRoomId = roomId;
-    this.#announce();
+    this.announce();
   }
 
   listSavedSearches(savedSearches: readonly SavedSearch[]): void {
     this.#savedSearches = savedSearches;
-    this.#announce();
+    this.announce();
   }
 
   listFoldedSections(codes: Iterable<string>): void {
     this.#foldedSections = new Set(codes);
-    this.#announce();
+    this.announce();
   }
 
   foldSection(code: string, isFolded: boolean): void {
@@ -200,10 +195,6 @@ export class Navigator {
 
   #switchCreating(isCreating: boolean): void {
     this.#isCreating = isCreating;
-    this.#announce();
-  }
-
-  #announce(): void {
-    for (const listener of this.#listeners) listener();
+    this.announce();
   }
 }

@@ -1,12 +1,13 @@
 import type { FoundingOptions, GroupInvitationPolicy, GroupLook, GroupPage, RoomGroup } from './group.ts';
 import type { BadgeKit } from './group-badge.ts';
+import { Subscribable } from './subscribable.ts';
 
 export interface OwnGroup extends RoomGroup, GroupLook {
   readonly hasForum: boolean;
   readonly isOwner: boolean;
 }
 
-export class Groups {
+export class Groups extends Subscribable {
   #own: readonly OwnGroup[] | undefined;
   #page: GroupPage | undefined;
   #foundingOptions: FoundingOptions | undefined;
@@ -14,7 +15,6 @@ export class Groups {
   #badgesByGroupId: ReadonlyMap<number, string> = new Map();
   #invitationCount = 0;
   #invitationPolicy: GroupInvitationPolicy | undefined;
-  readonly #listeners = new Set<() => void>();
 
   get own(): readonly OwnGroup[] | undefined {
     return this.#own;
@@ -44,57 +44,48 @@ export class Groups {
     return this.#badgesByGroupId;
   }
 
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   replaceOwn(own: readonly OwnGroup[]): void {
     this.#own = own;
-    this.#announce();
+    this.announce();
   }
 
   showPage(page: GroupPage): void {
     this.#page = page;
-    this.#announce();
+    this.announce();
   }
 
   readonly closePage = (): void => {
     this.#page = undefined;
-    this.#announce();
+    this.announce();
   };
 
   prepareFounding(options: FoundingOptions): void {
     this.#foundingOptions = options;
-    this.#announce();
+    this.announce();
   }
 
   readonly stopFounding = (): void => {
     this.#foundingOptions = undefined;
-    this.#announce();
+    this.announce();
   };
 
   receiveBadgeKit(badgeKit: BadgeKit): void {
     this.#badgeKit = badgeKit;
-    this.#announce();
+    this.announce();
   }
 
   addBadges(badges: Iterable<readonly [groupId: number, badge: string]>): void {
     this.#badgesByGroupId = new Map([...this.#badgesByGroupId, ...badges]);
-    this.#announce();
+    this.announce();
   }
 
   countInvitations(invitationCount: number): void {
     this.#invitationCount = invitationCount;
-    this.#announce();
+    this.announce();
   }
 
   chooseInvitationPolicy(invitationPolicy: GroupInvitationPolicy): void {
     this.#invitationPolicy = invitationPolicy;
-    this.#announce();
-  }
-
-  #announce(): void {
-    for (const listener of this.#listeners) listener();
+    this.announce();
   }
 }

@@ -1,5 +1,6 @@
 import type { HolderReference } from './holder.ts';
 import type { Room } from './room.ts';
+import { Subscribable } from './subscribable.ts';
 
 export interface ClickRules {
   readonly avatars: 'usual' | 'walkBehind' | 'passThrough';
@@ -24,14 +25,14 @@ interface AvatarClickAnswer {
 
 const USUAL_RULES: ClickRules = { avatars: 'usual', furniture: 'usual' };
 
-export class Clicks {
-  readonly #listeners = new Set<() => void>();
+export class Clicks extends Subscribable {
   #rules = USUAL_RULES;
   #isAnswered = false;
   #answer: AvatarClickAnswer | undefined;
   #menu: HolderMenu | undefined;
 
   constructor(room: Room) {
+    super();
     room.subscribe(({ kind }) => {
       if (kind !== 'cleared') return;
       this.#rules = USUAL_RULES;
@@ -57,11 +58,6 @@ export class Clicks {
     return this.#menu;
   }
 
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   changeRules(rules: ClickRules): void {
     this.#rules = rules;
   }
@@ -77,16 +73,12 @@ export class Clicks {
 
   openMenu(menu: HolderMenu): void {
     this.#menu = menu.entries.length > 0 ? menu : undefined;
-    this.#notify();
+    this.announce();
   }
 
   readonly closeMenu = (): void => {
     if (!this.#menu) return;
     this.#menu = undefined;
-    this.#notify();
+    this.announce();
   };
-
-  #notify(): void {
-    for (const listener of this.#listeners) listener();
-  }
 }

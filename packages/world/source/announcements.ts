@@ -4,6 +4,7 @@ import type { PetNews } from './pet-news.ts';
 import type { ProgressNews } from './progress.ts';
 import type { WiredRewardResult } from './wired-reward.ts';
 import type { ReportNews, ReportVerdict } from './reports.ts';
+import { Subscribable } from './subscribable.ts';
 
 export interface HotelMessage {
   readonly kind: 'message';
@@ -38,17 +39,11 @@ export type Announcement =
   | { readonly kind: 'wiredReward'; readonly result: WiredRewardResult }
   | { readonly kind: 'progress'; readonly news: ProgressNews; readonly subject: string };
 
-export class Announcements {
+export class Announcements extends Subscribable {
   #shown: readonly Announcement[] = [];
-  readonly #listeners = new Set<() => void>();
 
   get shown(): readonly Announcement[] {
     return this.#shown;
-  }
-
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
   }
 
   add(announcement: Announcement): void {
@@ -61,6 +56,6 @@ export class Announcements {
 
   #replace(announcements: readonly Announcement[]): void {
     this.#shown = announcements;
-    for (const listener of this.#listeners) listener();
+    this.announce();
   }
 }

@@ -1,6 +1,7 @@
 import type { BadgeRarity } from './badges.ts';
 import type { Relationship } from './friends.ts';
 import type { RoomGroup } from './group.ts';
+import { Subscribable } from './subscribable.ts';
 
 interface ProfileGroup extends RoomGroup {
   readonly isFavourite: boolean;
@@ -40,10 +41,9 @@ export interface RelationshipSummary {
 
 const NO_RELATIONSHIPS: readonly RelationshipSummary[] = [];
 
-export class Profile {
+export class Profile extends Subscribable {
   #shown: PlayerProfile | undefined;
   readonly #relationshipsByAccount = new Map<number, readonly RelationshipSummary[]>();
-  readonly #listeners = new Set<() => void>();
 
   get shown(): PlayerProfile | undefined {
     return this.#shown;
@@ -51,11 +51,6 @@ export class Profile {
 
   findRelationships(accountId: number): readonly RelationshipSummary[] {
     return this.#relationshipsByAccount.get(accountId) ?? NO_RELATIONSHIPS;
-  }
-
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
   }
 
   readonly close = (): void => this.#show(undefined);
@@ -66,15 +61,11 @@ export class Profile {
 
   listRelationships(accountId: number, relationships: readonly RelationshipSummary[]): void {
     this.#relationshipsByAccount.set(accountId, relationships);
-    this.#announce();
+    this.announce();
   }
 
   #show(profile: PlayerProfile | undefined): void {
     this.#shown = profile;
-    this.#announce();
-  }
-
-  #announce(): void {
-    for (const listener of this.#listeners) listener();
+    this.announce();
   }
 }

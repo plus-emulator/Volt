@@ -1,5 +1,6 @@
 import type { GiftOrder, WrappingOptions } from './gift-order.ts';
 import type { Price } from './purse.ts';
+import { Subscribable } from './subscribable.ts';
 
 export interface CatalogueNode {
   readonly pageId: number;
@@ -82,7 +83,7 @@ export const priceOffer = ({ credits, points, pointsType }: Price, quantity: num
   return { credits: credits * paidQuantity, points: points * paidQuantity, pointsType };
 };
 
-export class Catalogue {
+export class Catalogue extends Subscribable<[CatalogueChange]> {
   #nodes: readonly CatalogueNode[] | undefined;
   #page: CataloguePage | undefined;
   #wantedPageLink = '';
@@ -90,7 +91,6 @@ export class Catalogue {
   #giftOrder: GiftOrder | undefined;
   #wrappingOptions: WrappingOptions | undefined;
   readonly #breedsByProduct = new Map<string, readonly Breed[]>();
-  readonly #listeners = new Set<(change: CatalogueChange) => void>();
 
   get nodes(): readonly CatalogueNode[] | undefined {
     return this.#nodes;
@@ -114,36 +114,31 @@ export class Catalogue {
 
   readonly chooseRecipient = (recipientName: string): void => {
     this.#recipientName = recipientName;
-    this.#announce({ kind: 'recipientChosen' });
+    this.announce({ kind: 'recipientChosen' });
   };
 
   readonly orderGift = (giftOrder: GiftOrder | undefined): void => {
     this.#giftOrder = giftOrder;
-    this.#announce({ kind: 'giftOrdered' });
+    this.announce({ kind: 'giftOrdered' });
   };
 
   findBreeds(productCode: string): readonly Breed[] | undefined {
     return this.#breedsByProduct.get(productCode);
   }
 
-  subscribe(listener: (change: CatalogueChange) => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   receiveNodes(nodes: readonly CatalogueNode[]): void {
     this.#nodes = nodes;
-    this.#announce({ kind: 'listed' });
+    this.announce({ kind: 'listed' });
   }
 
   openPage(page: CataloguePage): void {
     this.#page = page;
-    this.#announce({ kind: 'pageOpened' });
+    this.announce({ kind: 'pageOpened' });
   }
 
   wantPage(pageLink: string): void {
     this.#wantedPageLink = pageLink;
-    this.#announce({ kind: 'pageWanted' });
+    this.announce({ kind: 'pageWanted' });
   }
 
   takeWantedPageLink(): string {
@@ -154,31 +149,27 @@ export class Catalogue {
 
   listBreeds(productCode: string, breeds: readonly Breed[]): void {
     this.#breedsByProduct.set(productCode, breeds);
-    this.#announce({ kind: 'breedsListed' });
+    this.announce({ kind: 'breedsListed' });
   }
 
   answerPetName(refusal: PetNameRefusal | undefined): void {
-    this.#announce({ kind: 'petNameChecked', refusal });
+    this.announce({ kind: 'petNameChecked', refusal });
   }
 
   listWrappings(wrappingOptions: WrappingOptions): void {
     this.#wrappingOptions = wrappingOptions;
-    this.#announce({ kind: 'wrappingsListed' });
+    this.announce({ kind: 'wrappingsListed' });
   }
 
   completePurchase(): void {
-    this.#announce({ kind: 'purchaseCompleted' });
+    this.announce({ kind: 'purchaseCompleted' });
   }
 
   refusePurchase(reason: PurchaseRefusal): void {
-    this.#announce({ kind: 'purchaseRefused', reason });
+    this.announce({ kind: 'purchaseRefused', reason });
   }
 
   answerVoucher(isAccepted: boolean): void {
-    this.#announce({ kind: 'voucherAnswered', isAccepted });
-  }
-
-  #announce(change: CatalogueChange): void {
-    for (const listener of this.#listeners) listener(change);
+    this.announce({ kind: 'voucherAnswered', isAccepted });
   }
 }

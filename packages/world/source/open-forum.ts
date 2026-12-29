@@ -1,4 +1,5 @@
 import type { Forum, ForumMessage, ForumThread, ForumThreadPage } from './forum.ts';
+import { Subscribable } from './subscribable.ts';
 
 export interface OpenThread {
   readonly thread: ForumThread;
@@ -6,13 +7,12 @@ export interface OpenThread {
   readonly messages: ReadonlyMap<number, ForumMessage>;
 }
 
-export class OpenForum {
+export class OpenForum extends Subscribable {
   #groupId: number | undefined;
   #forum: Forum | undefined;
   #threadPage: ForumThreadPage | undefined;
   #openThread: OpenThread | undefined;
   readonly #askedPages = new Set<number>();
-  readonly #listeners = new Set<() => void>();
 
   get groupId(): number | undefined {
     return this.#groupId;
@@ -30,11 +30,6 @@ export class OpenForum {
     return this.#openThread;
   }
 
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   choose(groupId: number | undefined): void {
     this.#groupId = groupId;
     this.#forum = undefined;
@@ -45,13 +40,13 @@ export class OpenForum {
   describe(forum: Forum): void {
     if (forum.groupId !== this.#groupId) return;
     this.#forum = forum;
-    this.#announce();
+    this.announce();
   }
 
   listThreads(groupId: number, threadPage: ForumThreadPage): void {
     if (groupId !== this.#groupId) return;
     this.#threadPage = threadPage;
-    this.#announce();
+    this.announce();
   }
 
   readonly enterThread = (thread: ForumThread): void => {
@@ -68,7 +63,7 @@ export class OpenForum {
       const threads = this.#threadPage.threads.map((thread) => (thread.id === changed.id ? changed : thread));
       this.#threadPage = { ...this.#threadPage, threads };
     }
-    this.#announce();
+    this.announce();
   }
 
   askPage(pageNumber: number): boolean {
@@ -94,10 +89,6 @@ export class OpenForum {
 
   #showThread(openThread: OpenThread | undefined): void {
     this.#openThread = openThread;
-    this.#announce();
-  }
-
-  #announce(): void {
-    for (const listener of this.#listeners) listener();
+    this.announce();
   }
 }

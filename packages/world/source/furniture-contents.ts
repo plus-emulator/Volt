@@ -4,6 +4,7 @@ import type { FurnitureReference } from './furniture.ts';
 import type { MoodLightPreset } from './mood-light.ts';
 import type { Room } from './room.ts';
 import type { WorkbenchContent } from './workbench.ts';
+import { Subscribable } from './subscribable.ts';
 
 export interface NoteContent {
   readonly kind: 'note';
@@ -106,12 +107,12 @@ export type FurnitureContent =
   | WorkbenchContent
   | LiveContent;
 
-export class FurnitureContents {
+export class FurnitureContents extends Subscribable {
   lastSenderName = '';
-  readonly #listeners = new Set<() => void>();
   #shown: FurnitureContent | undefined;
 
   constructor(room: Room) {
+    super();
     room.subscribe((change) => {
       if (hasLostFurniture(room, change, this.#shown?.furnitureId)) this.close();
     });
@@ -121,14 +122,9 @@ export class FurnitureContents {
     return this.#shown;
   }
 
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   show(content: FurnitureContent | undefined): void {
     this.#shown = content;
-    for (const listener of this.#listeners) listener();
+    this.announce();
   }
 
   readonly close = (): void => {

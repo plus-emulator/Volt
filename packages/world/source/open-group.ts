@@ -1,11 +1,11 @@
 import type { GroupDetails, GroupManagement, MemberPage, MemberRemoval } from './group.ts';
+import { Subscribable } from './subscribable.ts';
 
-export class OpenGroup {
+export class OpenGroup extends Subscribable {
   #details: GroupDetails | undefined;
   #management: GroupManagement | undefined;
   #memberPage: MemberPage | undefined;
   #removal: MemberRemoval | undefined;
-  readonly #listeners = new Set<() => void>();
 
   get details(): GroupDetails | undefined {
     return this.#details;
@@ -23,15 +23,10 @@ export class OpenGroup {
     return this.#removal;
   }
 
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   open(details: GroupDetails): void {
     if (details.id !== this.#details?.id) this.#removal = undefined;
     this.#details = details;
-    this.#announce();
+    this.announce();
   }
 
   refresh(details: GroupDetails): void {
@@ -40,22 +35,22 @@ export class OpenGroup {
 
   manage(management: GroupManagement): void {
     this.#management = management;
-    this.#announce();
+    this.announce();
   }
 
   listMembers(memberPage: MemberPage): void {
     this.#memberPage = memberPage;
-    this.#announce();
+    this.announce();
   }
 
   askRemoval(removal: MemberRemoval): void {
     this.#removal = removal;
-    this.#announce();
+    this.announce();
   }
 
   readonly forgetRemoval = (): void => {
     this.#removal = undefined;
-    this.#announce();
+    this.announce();
   };
 
   readonly close = (): void => {
@@ -64,8 +59,4 @@ export class OpenGroup {
     this.#memberPage = undefined;
     this.forgetRemoval();
   };
-
-  #announce(): void {
-    for (const listener of this.#listeners) listener();
-  }
 }

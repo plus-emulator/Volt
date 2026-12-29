@@ -1,4 +1,5 @@
 import type { Price } from './purse.ts';
+import { Subscribable } from './subscribable.ts';
 
 export type HabbiconState = 'missing' | 'claimable' | 'owned' | 'favourite' | 'locked' | 'onlyInSet';
 
@@ -21,10 +22,9 @@ export const isOwnedHabbicon = ({ state }: Habbicon): boolean => state === 'owne
 export const listHabbicons = ({ habbicons, reward }: HabbiconSet): readonly Habbicon[] =>
   reward ? [...habbicons, reward] : habbicons;
 
-export class Habbicons {
+export class Habbicons extends Subscribable {
   #sets: readonly HabbiconSet[] | undefined;
   #recentIds: readonly number[] = [];
-  readonly #listeners = new Set<() => void>();
 
   get sets(): readonly HabbiconSet[] | undefined {
     return this.#sets;
@@ -34,14 +34,9 @@ export class Habbicons {
     return this.#recentIds;
   }
 
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   listSets(sets: readonly HabbiconSet[]): void {
     this.#sets = sets;
-    this.#announce();
+    this.announce();
   }
 
   update(statesById: ReadonlyMap<number, HabbiconState>, recentIds: readonly number[]): void {
@@ -55,10 +50,6 @@ export class Habbicons {
       habbicons: set.habbicons.map(change),
       reward: set.reward && change(set.reward),
     }));
-    this.#announce();
-  }
-
-  #announce(): void {
-    for (const listener of this.#listeners) listener();
+    this.announce();
   }
 }

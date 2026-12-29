@@ -10,6 +10,7 @@ import {
 } from './snowstorm-match.ts';
 import type { MatchRanking } from './snowstorm-ranking.ts';
 import type { Price } from './purse.ts';
+import { Subscribable } from './subscribable.ts';
 
 export type SnowstormRefusal = 'alreadyPlaying' | 'noMatchesLeft' | 'failed';
 
@@ -39,14 +40,13 @@ const UNKNOWN_FACTS: SnowstormFacts = {
   ranking: undefined,
 };
 
-export class Snowstorm {
+export class Snowstorm extends Subscribable {
   readonly feed = new MatchFeed();
   #facts = UNKNOWN_FACTS;
   #lobby: SnowstormLobby | undefined;
   #arena: OpenArena | undefined;
   #result: MatchResult | undefined;
   #speeches: readonly ArenaSpeech[] = [];
-  readonly #listeners = new Set<() => void>();
 
   get facts(): SnowstormFacts {
     return this.#facts;
@@ -72,14 +72,9 @@ export class Snowstorm {
     return this.#arena !== undefined || this.#result !== undefined;
   }
 
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   learn(facts: Partial<SnowstormFacts>): void {
     this.#facts = { ...this.#facts, ...facts };
-    this.#announce();
+    this.announce();
   }
 
   openLobby(lobby: Omit<SnowstormLobby, 'queuePosition' | 'startsAt'>): void {
@@ -90,7 +85,7 @@ export class Snowstorm {
 
   changeLobby(change: Partial<SnowstormLobby>): void {
     if (this.#lobby) this.#lobby = { ...this.#lobby, ...change };
-    this.#announce();
+    this.announce();
   }
 
   addPlayer(player: LobbyPlayer): void {
@@ -105,51 +100,47 @@ export class Snowstorm {
     this.#result = undefined;
     this.#speeches = [];
     this.#arena = { name: this.#lobby?.arenaName ?? '', plan, players, readyPlayerIds: new Set(), isLoading: true };
-    this.#announce();
+    this.announce();
   }
 
   changeArena(change: Partial<Pick<OpenArena, 'readyPlayerIds' | 'isLoading'>>): void {
     if (this.#arena) this.#arena = { ...this.#arena, ...change };
-    this.#announce();
+    this.announce();
   }
 
   hear(playerId: number, text: string): void {
     const speaker = this.#arena?.players.find((player) => player.playerId === playerId);
     if (!speaker) return;
     this.#speeches = [...this.#speeches, { speaker, text }].slice(-MOST_SPEECHES);
-    this.#announce();
+    this.announce();
   }
 
   finishMatch(result: MatchResult): void {
     this.#arena = undefined;
     this.#lobby = undefined;
     this.#result = result;
-    this.#announce();
+    this.announce();
   }
 
   acceptRematch(playerId: number): void {
     if (!this.#result) return;
     this.#result = { ...this.#result, rematchIds: new Set(this.#result.rematchIds).add(playerId) };
-    this.#announce();
+    this.announce();
   }
 
   closeRematch(): void {
     if (this.#result) this.#result = { ...this.#result, canRematch: false };
-    this.#announce();
+    this.announce();
   }
 
   leave(): void {
     this.#arena = undefined;
     this.#lobby = undefined;
     this.#result = undefined;
-    this.#announce();
+    this.announce();
   }
 
   #listOthers(playerId: number): readonly LobbyPlayer[] {
     return this.#lobby?.players.filter((player) => player.playerId !== playerId) ?? [];
-  }
-
-  #announce(): void {
-    for (const listener of this.#listeners) listener();
   }
 }

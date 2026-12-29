@@ -1,4 +1,5 @@
 import type { ArenaPlan, ArenaRecord, TurnReport } from './snowstorm-arena.ts';
+import { Subscribable } from './subscribable.ts';
 
 export interface TeamMember {
   readonly playerId: number;
@@ -62,15 +63,8 @@ export type MatchNews =
       readonly report: TurnReport;
     };
 
-export class MatchFeed {
-  readonly #listeners = new Set<(news: MatchNews) => void>();
-
-  subscribe(listener: (news: MatchNews) => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
+export class MatchFeed extends Subscribable<[MatchNews]> {
   report(news: MatchNews): void {
-    for (const listener of this.#listeners) listener(news);
+    this.announce(news);
   }
 }

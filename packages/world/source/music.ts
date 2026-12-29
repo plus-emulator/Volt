@@ -1,4 +1,5 @@
 import type { Room } from './room.ts';
+import { Subscribable } from './subscribable.ts';
 
 export interface Song {
   readonly id: number;
@@ -37,16 +38,16 @@ const PREVIEW_MILLISECONDS = 40_000;
 const LONGEST_SKIPPED_INTRO = 15_000;
 const TOLERATED_DRIFT_MILLISECONDS = 1000;
 
-export class Music {
+export class Music extends Subscribable {
   #songs: ReadonlyMap<number, Song> = new Map();
   readonly #askedSongIds = new Set<number>();
   #playlist: Playlist | undefined;
   #discs: readonly MusicTrack[] = [];
   #playback: Playback | undefined;
   #preview: SongPreview | undefined;
-  readonly #listeners = new Set<() => void>();
 
   constructor(room: Room) {
+    super();
     room.subscribe(({ kind }) => {
       if (kind === 'cleared') this.#clear();
     });
@@ -72,24 +73,19 @@ export class Music {
     return this.#preview;
   }
 
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   describeSongs(songs: readonly Song[]): void {
     this.#songs = new Map([...this.#songs, ...songs.map((song) => [song.id, song] as const)]);
-    this.#announce();
+    this.announce();
   }
 
   listPlaylist(playlist: Playlist): void {
     this.#playlist = playlist;
-    this.#announce();
+    this.announce();
   }
 
   listDiscs(discs: readonly MusicTrack[]): void {
     this.#discs = discs;
-    this.#announce();
+    this.announce();
   }
 
   play(playback: Playback): void {
@@ -97,12 +93,12 @@ export class Music {
     const isSameSong = current?.songId === playback.songId && current.position === playback.position;
     const isInTime = isSameSong && Math.abs(current.startedAt - playback.startedAt) < TOLERATED_DRIFT_MILLISECONDS;
     this.#playback = isInTime ? { ...playback, startedAt: current.startedAt } : playback;
-    this.#announce();
+    this.announce();
   }
 
   stop(): void {
     this.#playback = undefined;
-    this.#announce();
+    this.announce();
   }
 
   playNext(): void {
@@ -115,20 +111,20 @@ export class Music {
       position: current.nextPosition,
       startedAt: current.startedAt + song.milliseconds,
     };
-    this.#announce();
+    this.announce();
   }
 
   startPreview({ id, milliseconds }: Song, now: number): void {
     const skippedIntro = Math.min(LONGEST_SKIPPED_INTRO, Math.max(0, milliseconds - PREVIEW_MILLISECONDS));
     const startedAt = now - skippedIntro;
     this.#preview = { songId: id, startedAt, endsAt: Math.min(now + PREVIEW_MILLISECONDS, startedAt + milliseconds) };
-    this.#announce();
+    this.announce();
   }
 
   readonly endPreview = (): void => {
     if (!this.#preview) return;
     this.#preview = undefined;
-    this.#announce();
+    this.announce();
   };
 
   askForUnknownSongs(offeredSongId = 0): readonly number[] {
@@ -147,9 +143,5 @@ export class Music {
     this.#discs = [];
     this.#preview = undefined;
     this.stop();
-  }
-
-  #announce(): void {
-    for (const listener of this.#listeners) listener();
   }
 }

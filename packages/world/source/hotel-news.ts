@@ -1,3 +1,5 @@
+import { Subscribable } from './subscribable.ts';
+
 export interface HotelPromotion {
   readonly id: number;
   readonly title: string;
@@ -13,10 +15,9 @@ export interface BonusRare {
   readonly creditsLeft: number;
 }
 
-export class HotelNews {
+export class HotelNews extends Subscribable {
   #promotions: readonly HotelPromotion[] = [];
   #bonusRare: BonusRare | undefined;
-  readonly #listeners = new Set<() => void>();
 
   get promotions(): readonly HotelPromotion[] {
     return this.#promotions;
@@ -26,22 +27,13 @@ export class HotelNews {
     return this.#bonusRare;
   }
 
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   listPromotions(promotions: readonly HotelPromotion[]): void {
     this.#promotions = promotions;
-    this.#announce();
+    this.announce();
   }
 
   showBonusRare(bonusRare: BonusRare | undefined): void {
     this.#bonusRare = bonusRare;
-    this.#announce();
-  }
-
-  #announce(): void {
-    for (const listener of this.#listeners) listener();
+    this.announce();
   }
 }

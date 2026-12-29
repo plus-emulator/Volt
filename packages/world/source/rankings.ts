@@ -1,5 +1,6 @@
 import type { Position } from './movement.ts';
 import type { Room } from './room.ts';
+import { Subscribable } from './subscribable.ts';
 
 export type RankingFact = 'name' | 'value' | 'changedAt' | 'createdAt' | 'level' | 'valueText';
 
@@ -91,11 +92,11 @@ export const listRankingRows = (shown: ShownRanking): readonly RankingRow[] => {
     .filter(({ rank }) => rank >= firstRank && rank < firstRank + shown.pageSize);
 };
 
-export class Rankings {
-  readonly #listeners = new Set<() => void>();
+export class Rankings extends Subscribable {
   #shown: readonly ShownRanking[] = [];
 
   constructor(room: Room) {
+    super();
     room.subscribe(({ kind }) => {
       if (kind === 'cleared' && this.#shown.length > 0) this.#replace([]);
     });
@@ -103,11 +104,6 @@ export class Rankings {
 
   get shown(): readonly ShownRanking[] {
     return this.#shown;
-  }
-
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
   }
 
   list(rankings: readonly Ranking[]): void {
@@ -139,6 +135,6 @@ export class Rankings {
 
   #replace(shown: readonly ShownRanking[]): void {
     this.#shown = shown;
-    for (const listener of this.#listeners) listener();
+    this.announce();
   }
 }

@@ -1,5 +1,6 @@
 import type { Price } from './purse.ts';
 import type { Room } from './room.ts';
+import { Subscribable } from './subscribable.ts';
 
 export interface Viewpoint {
   readonly width: number;
@@ -47,15 +48,15 @@ export const PHOTO_SIZE = 320;
 export const ROOM_PICTURE_SIZE = 110;
 export const MOST_SHOTS = 5;
 
-export class Camera {
+export class Camera extends Subscribable<[CameraChange]> {
   #prices: CameraPrices | undefined;
   #shots: readonly CameraPhoto[] = [];
   #print: CameraPhoto | undefined;
   #isBlocked = false;
   #awaited: { readonly request: PhotoRequest; readonly id: string } | undefined;
-  readonly #listeners = new Set<(change: CameraChange) => void>();
 
   constructor(room: Room) {
+    super();
     room.subscribe(({ kind }) => {
       if (kind === 'cleared') this.#empty();
     });
@@ -79,11 +80,6 @@ export class Camera {
 
   get awaitedRequest(): PhotoRequest | undefined {
     return this.#awaited?.request;
-  }
-
-  subscribe(listener: (change: CameraChange) => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
   }
 
   describePrices(prices: CameraPrices): void {
@@ -140,8 +136,8 @@ export class Camera {
     this.announce({ kind: 'described' });
   };
 
-  announce(change: CameraChange): void {
-    for (const listener of this.#listeners) listener(change);
+  override announce(change: CameraChange): void {
+    super.announce(change);
   }
 
   #empty(): void {

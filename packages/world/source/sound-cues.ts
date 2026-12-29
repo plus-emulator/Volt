@@ -1,4 +1,5 @@
 import type { SoundOwner } from './sound-owner.ts';
+import { Subscribable } from './subscribable.ts';
 
 export type SoundCue =
   | { readonly kind: 'hotelSound'; readonly name: string; readonly owner?: SoundOwner }
@@ -10,15 +11,8 @@ export type SoundCue =
       readonly speed: number;
     };
 
-export class SoundCues {
-  readonly #listeners = new Set<(cue: SoundCue) => void>();
-
-  subscribe(listener: (cue: SoundCue) => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
+export class SoundCues extends Subscribable<[SoundCue]> {
   give(cue: SoundCue): void {
-    for (const listener of this.#listeners) listener(cue);
+    this.announce(cue);
   }
 }

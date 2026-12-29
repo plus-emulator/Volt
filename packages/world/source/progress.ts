@@ -6,6 +6,7 @@ import type { Earning } from './earnings.ts';
 import type { Quest, QuestCategory } from './quest.ts';
 import type { RewardTrack } from './reward-track.ts';
 import type { TalentLevel } from './talent-track.ts';
+import { Subscribable } from './subscribable.ts';
 
 export type ProgressNews =
   | 'questEnded'
@@ -18,7 +19,7 @@ export type ProgressNews =
   | 'claimRefused'
   | 'premiumRefused';
 
-export class Progress {
+export class Progress extends Subscribable {
   #achievements: ReadonlyMap<number, Achievement> | undefined;
   #achievementScore = 0;
   #activeQuest: Quest | undefined;
@@ -31,7 +32,6 @@ export class Progress {
   #openingDay: number | undefined;
   #badgeRanking: BadgeRanking | undefined;
   #earnings: readonly Earning[] | undefined;
-  readonly #listeners = new Set<() => void>();
 
   get achievements(): ReadonlyMap<number, Achievement> | undefined {
     return this.#achievements;
@@ -81,31 +81,26 @@ export class Progress {
     return this.#earnings;
   }
 
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   listAchievements(achievements: readonly Achievement[]): void {
     this.#achievements = new Map(achievements.map((achievement) => [achievement.id, achievement]));
-    this.#announce();
+    this.announce();
   }
 
   changeAchievement(achievement: Achievement): void {
     if (!this.#achievements) return;
     this.#achievements = new Map(this.#achievements).set(achievement.id, achievement);
-    this.#announce();
+    this.announce();
   }
 
   changeAchievementScore(score: number): void {
     this.#achievementScore = score;
-    this.#announce();
+    this.announce();
   }
 
   listQuests(questCategories: readonly QuestCategory[]): void {
     this.#questCategories = questCategories;
     this.#activeQuest = questCategories.find(({ quest }) => quest?.isActive)?.quest;
-    this.#announce();
+    this.announce();
   }
 
   startQuest(quest: Quest): void {
@@ -113,28 +108,28 @@ export class Progress {
     this.#questCategories = this.#questCategories?.map((category) =>
       category.name === quest.category ? { ...category, quest } : category,
     );
-    this.#announce();
+    this.announce();
   }
 
   cancelQuest(): void {
     this.#activeQuest = undefined;
-    this.#announce();
+    this.announce();
   }
 
   finishQuest(quest: Quest): void {
     this.#activeQuest = undefined;
     this.#finishedQuest = quest;
-    this.#announce();
+    this.announce();
   }
 
   readonly dismissFinishedQuest = (): void => {
     this.#finishedQuest = undefined;
-    this.#announce();
+    this.announce();
   };
 
   listDailyTasks(tasks: readonly DailyTask[]): void {
     this.#dailyTasks = new Map(tasks.map((task) => [task.id, task]));
-    this.#announce();
+    this.announce();
   }
 
   addDailyTasks(tasks: readonly DailyTask[]): void {
@@ -145,29 +140,29 @@ export class Progress {
     const task = this.#dailyTasks.get(id);
     if (!task) return;
     this.#dailyTasks = new Map(this.#dailyTasks).set(id, { ...task, ...change });
-    this.#announce();
+    this.announce();
   }
 
   listRewardTracks(tracks: readonly RewardTrack[]): void {
     this.#rewardTracks = new Map(tracks.map((track) => [track.id, track]));
-    this.#announce();
+    this.announce();
   }
 
   changeRewardTrack(id: string, change: (track: RewardTrack) => Partial<RewardTrack>): void {
     const track = this.#rewardTracks.get(id);
     if (!track) return;
     this.#rewardTracks = new Map(this.#rewardTracks).set(id, { ...track, ...change(track) });
-    this.#announce();
+    this.announce();
   }
 
   listTalentLevels(trackName: string, levels: readonly TalentLevel[]): void {
     this.#talentTracks = new Map(this.#talentTracks).set(trackName, levels);
-    this.#announce();
+    this.announce();
   }
 
   showCalendar(calendar: Calendar): void {
     this.#calendar = calendar;
-    this.#announce();
+    this.announce();
   }
 
   awaitDoor(day: number): void {
@@ -183,15 +178,11 @@ export class Progress {
 
   showBadgeRanking(badgeRanking: BadgeRanking): void {
     this.#badgeRanking = badgeRanking;
-    this.#announce();
+    this.announce();
   }
 
   listEarnings(earnings: readonly Earning[]): void {
     this.#earnings = earnings;
-    this.#announce();
-  }
-
-  #announce(): void {
-    for (const listener of this.#listeners) listener();
+    this.announce();
   }
 }

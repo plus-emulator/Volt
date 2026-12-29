@@ -1,3 +1,5 @@
+import { Subscribable } from './subscribable.ts';
+
 export interface CompanionReference {
   readonly kind: 'pet' | 'bot';
   readonly id: number;
@@ -54,9 +56,8 @@ export interface BotSpeech {
 
 type CompanionsById = ReadonlyMap<number, OwnedCompanion>;
 
-export class Companions {
+export class Companions extends Subscribable {
   readonly #ownedByKind = new Map<CompanionReference['kind'], CompanionsById>();
-  readonly #listeners = new Set<() => void>();
   #watchedPetId = 0;
   #petCondition: PetCondition | undefined;
   #petTricks: PetTricks | undefined;
@@ -78,14 +79,9 @@ export class Companions {
     return this.#ownedByKind.get(kind);
   }
 
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   list(kind: CompanionReference['kind'], companions: Iterable<OwnedCompanion>): void {
     this.#ownedByKind.set(kind, new Map([...companions].map((companion) => [companion.id, companion])));
-    this.#announce();
+    this.announce();
   }
 
   add(companion: OwnedCompanion): void {
@@ -107,20 +103,16 @@ export class Companions {
   describePet(petCondition: PetCondition): void {
     if (petCondition.id !== this.#watchedPetId) return;
     this.#petCondition = petCondition;
-    this.#announce();
+    this.announce();
   }
 
   listTricks(petTricks: PetTricks): void {
     this.#petTricks = petTricks;
-    this.#announce();
+    this.announce();
   }
 
   describeSpeech(botSpeech: BotSpeech): void {
     this.#botSpeech = botSpeech;
-    this.#announce();
-  }
-
-  #announce(): void {
-    for (const listener of this.#listeners) listener();
+    this.announce();
   }
 }

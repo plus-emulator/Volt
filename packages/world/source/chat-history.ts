@@ -1,6 +1,7 @@
 import type { Avatar } from './avatar.ts';
 import type { Room } from './room.ts';
 import type { Speech } from './room-change.ts';
+import { Subscribable } from './subscribable.ts';
 
 const LONGEST_HISTORY = 1000;
 
@@ -13,12 +14,12 @@ export interface PastSpeech {
   readonly spokenAt: number;
 }
 
-export class ChatHistory {
+export class ChatHistory extends Subscribable {
   #speeches: readonly PastSpeech[] = [];
   #lastId = 0;
-  readonly #listeners = new Set<() => void>();
 
   constructor(room: Room) {
+    super();
     room.subscribe((change) => {
       if (change.kind === 'speech') this.#remember(change.speech, room.visit.roomId);
     });
@@ -26,11 +27,6 @@ export class ChatHistory {
 
   get speeches(): readonly PastSpeech[] {
     return this.#speeches;
-  }
-
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
   }
 
   listSpeechesOf(accountId: number): readonly PastSpeech[] {
@@ -41,6 +37,6 @@ export class ChatHistory {
     this.#lastId += 1;
     const speech = { id: this.#lastId, roomId, speaker: { accountId, kind, name }, text, volume, spokenAt: Date.now() };
     this.#speeches = [...this.#speeches.slice(1 - LONGEST_HISTORY), speech];
-    for (const listener of this.#listeners) listener();
+    this.announce();
   }
 }

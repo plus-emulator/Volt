@@ -1,5 +1,6 @@
 import type { OwnedFurniture } from './inventory.ts';
 import type { Player } from './player.ts';
+import { Subscribable } from './subscribable.ts';
 
 export interface TradeSide {
   readonly accountId: number;
@@ -17,14 +18,14 @@ export type TradeEnding =
   | 'partnerTrading'
   | 'alreadyTrading';
 
-export class Trade {
+export class Trade extends Subscribable {
   readonly #player: Player;
-  readonly #listeners = new Set<() => void>();
   #sides: readonly TradeSide[] = [];
   #isAwaitingConfirmation = false;
   #ending: TradeEnding | undefined;
 
   constructor(player: Player) {
+    super();
     this.#player = player;
   }
 
@@ -44,42 +45,33 @@ export class Trade {
     return this.#ending;
   }
 
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   changeSides(sides: readonly TradeSide[]): void {
     this.#sides = sides;
     this.#isAwaitingConfirmation = false;
     this.#ending = undefined;
-    this.#announce();
+    this.announce();
   }
 
   markAcceptance(accepterId: number, hasAccepted: boolean): void {
     this.#sides = this.#sides.map((side) => (side.accountId === accepterId ? { ...side, hasAccepted } : side));
-    this.#announce();
+    this.announce();
   }
 
   awaitConfirmation(): void {
     this.#sides = this.#sides.map((side) => ({ ...side, hasAccepted: false }));
     this.#isAwaitingConfirmation = true;
-    this.#announce();
+    this.announce();
   }
 
   finish(ending: TradeEnding): void {
     this.#sides = [];
     this.#isAwaitingConfirmation = false;
     this.#ending = ending;
-    this.#announce();
+    this.announce();
   }
 
   refuse(ending: TradeEnding): void {
     this.#ending = ending;
-    this.#announce();
-  }
-
-  #announce(): void {
-    for (const listener of this.#listeners) listener();
+    this.announce();
   }
 }

@@ -1,5 +1,6 @@
 import { Catalogue } from './catalogue.ts';
 import type { FurnitureReference } from './furniture.ts';
+import { Subscribable } from './subscribable.ts';
 
 export interface WarehouseFurniture extends Pick<FurnitureReference, 'kind'> {
   readonly offerId: number;
@@ -19,12 +20,11 @@ export interface WarehousePlacement {
     | { readonly kind: 'wall'; readonly wallPosition: string };
 }
 
-export class Warehouse {
+export class Warehouse extends Subscribable {
   readonly stock = new Catalogue();
   #limit = 0;
   #placedCount = 0;
   #hidingPlacement: WarehousePlacement | undefined;
-  readonly #listeners = new Set<() => void>();
 
   get limit(): number {
     return this.#limit;
@@ -38,32 +38,23 @@ export class Warehouse {
     return this.#hidingPlacement;
   }
 
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
   changeLimit(limit: number): void {
     this.#limit = limit;
-    this.#announce();
+    this.announce();
   }
 
   countPlaced(placedCount: number): void {
     this.#placedCount = placedCount;
-    this.#announce();
+    this.announce();
   }
 
   questionPlacement(placement: WarehousePlacement): void {
     this.#hidingPlacement = placement;
-    this.#announce();
+    this.announce();
   }
 
   forgetQuestion(): void {
     this.#hidingPlacement = undefined;
-    this.#announce();
-  }
-
-  #announce(): void {
-    for (const listener of this.#listeners) listener();
+    this.announce();
   }
 }
