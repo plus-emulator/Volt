@@ -1,4 +1,5 @@
 import type { FurnitureNames } from './furniture-names.ts';
+import { loadText } from './load-text.ts';
 
 const SECTION_SEPARATOR = '\f';
 
@@ -13,7 +14,6 @@ const pairTexts = (typeIds: Iterable<number>, section: string): ReadonlyMap<numb
 };
 
 export const loadFurnitureTexts = async (url: string, names: FurnitureNames): Promise<FurnitureTexts> => {
-  const response = await fetch(url);
-  const [floorSection = '', wallSection = ''] = (await response.text()).split(SECTION_SEPARATOR);
+  const [floorSection = '', wallSection = ''] = (await loadText(url)).split(SECTION_SEPARATOR);
   return { floor: pairTexts(names.floor.keys(), floorSection), wall: pairTexts(names.wall.keys(), wallSection) };
 };

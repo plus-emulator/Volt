@@ -1,4 +1,5 @@
-import { lazy, Loading, Show } from 'solid-js';
+import { lazy, Show } from 'solid-js';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { followSource } from '../follow-source.ts';
 import type { RoomControls } from '../room-controls.ts';
 
@@ -9,7 +10,7 @@ export const OpenTrade = (props: Pick<RoomControls, 'building' | 'room' | 'trade
     ownSide && partnerSide ? { ownSide, partnerSide } : undefined,
   );
   return (
-    <Loading>
+    <LoadedPanel>
       <Show when={sides()}>
         {(shown) => (
           <TradePanel
@@ -21,6 +22,6 @@ export const OpenTrade = (props: Pick<RoomControls, 'building' | 'room' | 'trade
           />
         )}
       </Show>
-    </Loading>
+    </LoadedPanel>
   );
 };

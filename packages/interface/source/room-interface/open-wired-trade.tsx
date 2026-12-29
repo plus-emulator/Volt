@@ -1,4 +1,5 @@
-import { lazy, Loading, Show } from 'solid-js';
+import { lazy, Show } from 'solid-js';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { followSource } from '../follow-source.ts';
 import type { WiredChestControls } from '../wired-chest-controls.ts';
 
@@ -10,7 +11,7 @@ export const OpenWiredTrade = (props: { readonly controls: WiredChestControls })
   const trade = followSource(chests, ({ content }) => content.trade);
   const reward = followSource(chests, ({ content }) => content.shownReward);
   return (
-    <Loading>
+    <LoadedPanel>
       <Show when={trade()}>
         {(running) => (
           <Show when={running().terms} keyed>
@@ -27,6 +28,6 @@ export const OpenWiredTrade = (props: { readonly controls: WiredChestControls })
           />
         )}
       </Show>
-    </Loading>
+    </LoadedPanel>
   );
 };

@@ -1,5 +1,6 @@
 import type { Player, RoomVisit } from '@volt/world';
-import { lazy, Loading, Show } from 'solid-js';
+import { lazy, Show } from 'solid-js';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { CameraControls } from '../camera-controls.ts';
 import type { CatalogueControls, WarehouseCatalogueControls } from '../catalogue-controls.ts';
 import type { FloorPreviewOpener } from '../floor-preview.ts';
@@ -39,22 +40,22 @@ const OpenWarehouse = (props: Pick<RoomPanelsProps, 'building' | 'openPanels' | 
     else props.onToggle('warehouse');
   };
   return (
-    <Loading>
+    <LoadedPanel>
       <Show when={(isChoosing() || props.openPanels.has('warehouse')) && !props.building.isCarrying()}>
         <CataloguePanel controls={props.warehouse} onClose={close} />
       </Show>
-    </Loading>
+    </LoadedPanel>
   );
 };
 
 export const RoomPanels = (props: RoomPanelsProps) => (
   <Show when={props.visit.phase === 'inside'}>
-    <Loading>
+    <LoadedPanel>
       <Show when={props.openPanels.has('camera')}>
         <CameraPanel controls={props.camera} room={props.room} onClose={() => props.onToggle('camera')} />
       </Show>
-    </Loading>
-    <Loading>
+    </LoadedPanel>
+    <LoadedPanel>
       <Show when={props.openPanels.has('room')}>
         <RoomPanel
           {...props}
@@ -65,8 +66,8 @@ export const RoomPanels = (props: RoomPanelsProps) => (
           onClose={() => props.onToggle('room')}
         />
       </Show>
-    </Loading>
-    <Loading>
+    </LoadedPanel>
+    <LoadedPanel>
       <Show when={props.openPanels.has('floor')}>
         <FloorEditor
           controls={props.ownership}
@@ -76,12 +77,12 @@ export const RoomPanels = (props: RoomPanelsProps) => (
           onClose={() => props.onToggle('floor')}
         />
       </Show>
-    </Loading>
-    <Loading>
+    </LoadedPanel>
+    <LoadedPanel>
       <Show when={props.openPanels.has('wired')}>
         <WiredMenuPanel controls={props.wiredMenu} onClose={() => props.onToggle('wired')} />
       </Show>
-    </Loading>
+    </LoadedPanel>
     <OpenWarehouse {...props} />
     <OpenChoosers {...props} />
   </Show>

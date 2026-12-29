@@ -1,4 +1,5 @@
-import { createSignal, createUniqueId, type Element as SolidElement, Loading, Show } from 'solid-js';
+import { createSignal, createUniqueId, type Element as SolidElement, Show } from 'solid-js';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import styles from './picker-button.module.css';
 
@@ -34,9 +35,9 @@ export const PickerButton = (props: PickerButtonProps) => {
         aria-label={props.label}
         onToggle={(event) => setOpen(event.newState === 'open')}
       >
-        <Loading>
+        <LoadedPanel>
           <Show when={isOpen()}>{props.children(() => picker()?.hidePopover())}</Show>
-        </Loading>
+        </LoadedPanel>
       </dialog>
     </>
   );

@@ -1,5 +1,6 @@
 import type { Friend, Player } from '@volt/world';
-import { lazy, Loading, Show } from 'solid-js';
+import { lazy, Show } from 'solid-js';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { Contributions } from '../contributions.ts';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
@@ -33,7 +34,7 @@ export const OpenFriends = (props: OpenFriendsProps) => {
   const report = ({ id, name }: Friend): void => props.safety.reports.start({ kind: 'friend', accountId: id, name });
   return (
     <>
-      <Loading>
+      <LoadedPanel>
         <Show when={props.panels.openPanels().has('friends')}>
           <FriendsPanel
             controls={props.friends}
@@ -44,9 +45,9 @@ export const OpenFriends = (props: OpenFriendsProps) => {
             onClose={() => props.panels.toggle('friends')}
           />
         </Show>
-      </Loading>
+      </LoadedPanel>
       <div class={styles['beside']}>
-        <Loading>
+        <LoadedPanel>
           <Show when={openFriend()}>
             {(friend) => (
               <ConversationPanel
@@ -62,7 +63,7 @@ export const OpenFriends = (props: OpenFriendsProps) => {
               />
             )}
           </Show>
-        </Loading>
+        </LoadedPanel>
       </div>
     </>
   );

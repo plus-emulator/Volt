@@ -1,5 +1,6 @@
 import type { FloorFurniture, HighScores } from '@volt/world';
-import { createSignal, lazy, Loading, onCleanup, Show } from 'solid-js';
+import { createSignal, lazy, onCleanup, Show } from 'solid-js';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { RoomControls } from '../room-controls.ts';
 
 const HighScoreBoard = lazy(() => import('../high-score-board/high-score-board.tsx'), { export: 'HighScoreBoard' });
@@ -27,10 +28,10 @@ export const OpenHighScores = (props: Pick<RoomControls, 'room' | 'view'>) => {
     }),
   );
   return (
-    <Loading>
+    <LoadedPanel>
       <Show when={board()}>
         {(shown) => <HighScoreBoard position={shown().position} highScores={shown().highScores} view={props.view} />}
       </Show>
-    </Loading>
+    </LoadedPanel>
   );
 };

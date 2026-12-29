@@ -2,6 +2,7 @@ import type { FurnitureDescriber, OfferDescriber } from '@volt/interface';
 import type { CatalogueProduct } from '@volt/world';
 import type { FurnitureNames } from './furniture-names.ts';
 import { loadFurnitureTexts } from './furniture-texts.ts';
+import { loadText } from './load-text.ts';
 
 interface OfferSources {
   readonly packedUrl: string;
@@ -26,8 +27,7 @@ const findFurniture = (product: CatalogueProduct | undefined): Parameters<Furnit
 };
 
 const loadProductTitles = async (url: string): Promise<ReadonlyMap<string, string>> => {
-  const response = await fetch(url);
-  const lines = (await response.text()).split('\n');
+  const lines = (await loadText(url)).split('\n');
   return new Map(
     lines.map((line) => {
       const separator = line.indexOf('|');

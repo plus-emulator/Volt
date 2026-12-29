@@ -1,5 +1,6 @@
 import type { RoomVisit } from '@volt/world';
-import { createEffect, createSignal, type Element as SolidElement, lazy, Loading, onCleanup, Show } from 'solid-js';
+import { createEffect, createSignal, type Element as SolidElement, lazy, onCleanup, Show } from 'solid-js';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { ProgressControls } from '../progress-controls.ts';
 import type { RoomView } from '../room-view.ts';
@@ -45,7 +46,7 @@ export const FriendBar = (props: FriendBarProps) => {
     <div ref={(bar) => observer.observe(bar)} class={styles['bar']}>
       {props.children}
       <ConversationsButton controls={props.controls} />
-      <Loading>
+      <LoadedPanel>
         <Show when={hasArrived() && tabCapacity() > 0}>
           <FriendTabs
             capacity={tabCapacity()}
@@ -56,7 +57,7 @@ export const FriendBar = (props: FriendBarProps) => {
             onOpenProfile={props.onOpenProfile}
           />
         </Show>
-      </Loading>
+      </LoadedPanel>
     </div>
   );
 };

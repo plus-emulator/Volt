@@ -1,4 +1,5 @@
-import { lazy, Loading, Show } from 'solid-js';
+import { lazy, Show } from 'solid-js';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { followSource } from '../follow-source.ts';
 import type { RoomControls } from '../room-controls.ts';
 
@@ -12,10 +13,10 @@ interface ShownContentProps {
 export const ShownContent = (props: ShownContentProps) => {
   const content = followSource(props.controls.contents.contents, ({ shown }) => shown);
   return (
-    <Loading>
+    <LoadedPanel>
       <Show when={content()}>
         {(shown) => <ContentPanel content={shown()} controls={props.controls} canBuild={props.canBuild} />}
       </Show>
-    </Loading>
+    </LoadedPanel>
   );
 };

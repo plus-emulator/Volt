@@ -1,5 +1,6 @@
 import type { BadgeDescriber } from '@volt/interface';
 import type { Badges } from '@volt/world';
+import { loadText } from './load-text.ts';
 
 const ROMAN_NUMERALS: readonly (readonly [string, number])[] = [
   ['L', 50],
@@ -22,7 +23,7 @@ const writeRoman = (level: number): string => {
 };
 
 export const loadBadgeDescriber = async (url: string, badges: Badges): Promise<BadgeDescriber> => {
-  const lines = (await (await fetch(url)).text()).split('\n');
+  const lines = (await loadText(url)).split('\n');
   const textsByCode = new Map(lines.map((line) => [line.slice(0, line.indexOf('\t')), line]));
   return (code) => {
     const [level = ''] = /\d*$/.exec(code) ?? [];

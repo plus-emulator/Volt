@@ -33,6 +33,7 @@ import { type FurnitureNames, nameFurnitureIcon } from './furniture-names.ts';
 import { FurniturePictures } from './furniture-pictures.ts';
 import type { GroupBadgeComposer } from './group-badge-composer.ts';
 import type { HabbiconLoader } from './habbicon-loader.ts';
+import { loadText } from './load-text.ts';
 import { paintImage } from './paint-image.ts';
 import { paintPortrait } from './paint-portrait.ts';
 import { RecentArt } from './recent-art.ts';
@@ -64,7 +65,8 @@ export interface ArtSources {
 
 type Likeness = Pick<Avatar, 'figure' | 'kind'>;
 
-export const loadWardrobe = async (url: string): Promise<Wardrobe> => new Wardrobe(await (await fetch(url)).json());
+export const loadWardrobe = async (url: string): Promise<Wardrobe> =>
+  new Wardrobe(JSON.parse((await loadText(url)) || '{}'));
 
 export class RoomArt {
   readonly loadHabbicon: HabbiconLoader['load'];

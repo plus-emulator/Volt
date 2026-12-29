@@ -1,5 +1,6 @@
 import type { Player } from '@volt/world';
-import { lazy, Loading, Show } from 'solid-js';
+import { lazy, Show } from 'solid-js';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { GroupControls } from '../group-controls.ts';
 import type { HabbiconControls } from '../habbicon-controls.ts';
 import type { ProfileControls } from '../profile-controls.ts';
@@ -30,32 +31,32 @@ interface PlayerPanelsProps extends PanelToggles {
 
 export const PlayerPanels = (props: PlayerPanelsProps) => (
   <>
-    <Loading>
+    <LoadedPanel>
       <Show when={props.openPanels.has('groups')}>
         <GroupsPanel controls={props.groups} onClose={() => props.onToggle('groups')} />
       </Show>
-    </Loading>
-    <Loading>
+    </LoadedPanel>
+    <LoadedPanel>
       <Show when={props.openPanels.has('habbicons')}>
         <HabbiconPanel controls={props.habbicons} onClose={() => props.onToggle('habbicons')} />
       </Show>
-    </Loading>
+    </LoadedPanel>
     <OpenProgress
       {...props}
       isOpen={props.openPanels.has('progress')}
       wantedSection={props.findSection('progress')}
       onClose={() => props.onToggle('progress')}
     />
-    <Loading>
+    <LoadedPanel>
       <Show when={props.openPanels.has('earnings')}>
         <EarningsPanel controls={props.progress} onClose={() => props.onToggle('earnings')} />
       </Show>
-    </Loading>
-    <Loading>
+    </LoadedPanel>
+    <LoadedPanel>
       <Show when={props.openPanels.has('safety')}>
         <SafetyPanel controls={props.safety} player={props.player} onClose={() => props.onToggle('safety')} />
       </Show>
-    </Loading>
+    </LoadedPanel>
     <OpenSnowstorm
       controls={props.snowstorm}
       isOpen={props.openPanels.has('snowstorm')}

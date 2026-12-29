@@ -1,4 +1,5 @@
-import { lazy, Loading, Show } from 'solid-js';
+import { lazy, Show } from 'solid-js';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { RoomControls } from '../room-controls.ts';
@@ -25,7 +26,7 @@ export const OpenWiredRoom = (props: OpenWiredRoomProps) => {
   const link = followSource(props.wiredRoom.state.links, ({ open }) => open);
   const menu = followSource(props.wiredRoom.state.clicks, (clicks) => clicks.menu);
   return (
-    <Loading>
+    <LoadedPanel>
       <Show when={hasCinematic()}>
         <CinematicStage {...props} />
       </Show>
@@ -50,6 +51,6 @@ export const OpenWiredRoom = (props: OpenWiredRoomProps) => {
           />
         )}
       </Show>
-    </Loading>
+    </LoadedPanel>
   );
 };

@@ -1,5 +1,6 @@
 import type { FurnitureFinder } from '@volt/interface';
 import type { Posture } from '@volt/world';
+import { loadText } from './load-text.ts';
 
 export interface FurnitureName {
   readonly className: string;
@@ -86,8 +87,7 @@ class PackedNames implements FurnitureNameList {
 }
 
 export const loadFurnitureNames = async (url: string): Promise<FurnitureNames> => {
-  const response = await fetch(url);
-  const [floorList = '', wallList = ''] = (await response.text()).split('\n\n');
+  const [floorList = '', wallList = ''] = (await loadText(url)).split('\n\n');
   return { floor: new PackedNames(floorList), wall: new PackedNames(wallList) };
 };
 

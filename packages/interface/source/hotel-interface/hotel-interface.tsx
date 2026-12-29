@@ -1,6 +1,7 @@
 import type { RoomVisit } from '@volt/world';
 import { render } from '@solidjs/web';
-import { type Accessor, lazy, Loading, Match, Show, Switch } from 'solid-js';
+import { type Accessor, Errored, lazy, Match, Show, Switch } from 'solid-js';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { AnnouncementControls } from '../announcement-controls.ts';
 import type { CameraControls } from '../camera-controls.ts';
 import type { CatalogueControls, WarehouseCatalogueControls } from '../catalogue-controls.ts';
@@ -78,7 +79,7 @@ const HotelStage = (props: HotelStageProps) => (
       <LoadingScreen message="You rang the doorbell. Waiting for someone to open the door…" />
     </Match>
     <Match when={props.visit.phase === 'outside'}>
-      <Loading>
+      <LoadedPanel>
         <HotelView
           visit={props.visit}
           news={props.news}
@@ -87,7 +88,7 @@ const HotelStage = (props: HotelStageProps) => (
           loadFigureImage={props.view.loadFigureImage}
           onEnterRoom={props.navigation.enterRoom}
         />
-      </Loading>
+      </LoadedPanel>
     </Match>
   </Switch>
 );
@@ -107,9 +108,9 @@ const SignedInInterface = (props: HotelControls) => {
           </>
         }
       >
-        <Loading>
+        <LoadedPanel>
           <ArenaScreen controls={props.snowstorm} />
-        </Loading>
+        </LoadedPanel>
       </Show>
       <OpenProfile {...props} />
       <OpenContributions contributions={props.contributions} />
@@ -132,5 +133,17 @@ const HotelInterface = (props: HotelControls) => (
 );
 
 export const showHotelInterface = (container: Element, controls: HotelControls): void => {
-  render(() => <HotelInterface {...controls} />, container);
+  render(
+    () => (
+      <Errored
+        fallback={(error) => {
+          reportError(error());
+          return <LoadingScreen message="Something went wrong. Open the hotel from the website again." />;
+        }}
+      >
+        <HotelInterface {...controls} />
+      </Errored>
+    ),
+    container,
+  );
 };

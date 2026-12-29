@@ -1,4 +1,5 @@
-import { lazy, Loading, onSettled, Show } from 'solid-js';
+import { lazy, onSettled, Show } from 'solid-js';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { followSource } from '../follow-source.ts';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -27,10 +28,10 @@ export const OpenTargetedOffer = (props: { readonly controls: CatalogueControls 
   const offer = followSource(props.controls.targeted.targetedOffers, (source) => source.offer);
   const openOffer = () => (offer()?.isMinimized ? undefined : offer());
   return (
-    <Loading>
+    <LoadedPanel>
       <Show when={openOffer()?.id} keyed>
         <Show when={openOffer()}>{(shown) => <TargetedOfferPanel offer={shown()} controls={props.controls} />}</Show>
       </Show>
-    </Loading>
+    </LoadedPanel>
   );
 };

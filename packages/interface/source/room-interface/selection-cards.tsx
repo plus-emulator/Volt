@@ -1,5 +1,6 @@
 import type { Avatar } from '@volt/world';
-import { lazy, Loading, Show } from 'solid-js';
+import { lazy, Show } from 'solid-js';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { RoomControls } from '../room-controls.ts';
 
 const FurnitureCard = lazy(() => import('../furniture-card/furniture-card.tsx'), { export: 'FurnitureCard' });
@@ -10,12 +11,12 @@ const identify = (avatar: Avatar | undefined): string | undefined => avatar && `
 
 export const SelectionCards = (props: RoomControls) => (
   <>
-    <Loading>
+    <LoadedPanel>
       <Show when={!props.building.isCarrying() && props.selection.furniture()}>
         {(furniture) => <FurnitureCard furniture={furniture()} controls={props} />}
       </Show>
-    </Loading>
-    <Loading>
+    </LoadedPanel>
+    <LoadedPanel>
       <Show when={!props.building.isCarrying() && identify(props.selection.avatar())} keyed>
         <Show when={props.selection.avatar()}>
           {(target) => (
@@ -25,6 +26,6 @@ export const SelectionCards = (props: RoomControls) => (
           )}
         </Show>
       </Show>
-    </Loading>
+    </LoadedPanel>
   </>
 );

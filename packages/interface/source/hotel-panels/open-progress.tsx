@@ -1,4 +1,5 @@
-import { lazy, Loading, Show } from 'solid-js';
+import { lazy, Show } from 'solid-js';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { ProfileControls } from '../profile-controls.ts';
 import type { ProgressControls } from '../progress-controls.ts';
 import type { RoomView } from '../room-view.ts';
@@ -15,7 +16,7 @@ interface OpenProgressProps {
 }
 
 export const OpenProgress = (props: OpenProgressProps) => (
-  <Loading>
+  <LoadedPanel>
     <Show when={props.isOpen}>
       <ProgressPanel
         controls={props.progress}
@@ -25,5 +26,5 @@ export const OpenProgress = (props: OpenProgressProps) => (
         onClose={props.onClose}
       />
     </Show>
-  </Loading>
+  </LoadedPanel>
 );

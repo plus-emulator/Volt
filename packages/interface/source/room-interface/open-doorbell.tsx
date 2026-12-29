@@ -1,5 +1,6 @@
 import type { Room } from '@volt/world';
-import { lazy, Loading, Show } from 'solid-js';
+import { lazy, Show } from 'solid-js';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 
@@ -13,10 +14,10 @@ interface OpenDoorbellProps {
 export const OpenDoorbell = (props: OpenDoorbellProps) => {
   const visitors = followSource(props.room, (room) => room.visitorsAtDoor);
   return (
-    <Loading>
+    <LoadedPanel>
       <Show when={visitors().length > 0}>
         <DoorbellPanel visitors={visitors()} onAnswer={props.onAnswer} />
       </Show>
-    </Loading>
+    </LoadedPanel>
   );
 };

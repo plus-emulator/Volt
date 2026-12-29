@@ -1,4 +1,5 @@
-import { lazy, Loading, Show } from 'solid-js';
+import { lazy, Show } from 'solid-js';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { followSource } from '../follow-source.ts';
 import type { HotelControls } from './hotel-interface.tsx';
 
@@ -14,7 +15,7 @@ export const OpenGroups = (props: HotelControls) => {
   };
   return (
     <>
-      <Loading>
+      <LoadedPanel>
         <Show when={details()}>
           {(shown) => (
             <GroupPanel
@@ -28,14 +29,14 @@ export const OpenGroups = (props: HotelControls) => {
             />
           )}
         </Show>
-      </Loading>
-      <Loading>
+      </LoadedPanel>
+      <LoadedPanel>
         <Show when={foundingOptions()}>
           {(options) => (
             <FoundingPanel options={options()} controls={props.groups} player={props.player} purse={props.shop.purse} />
           )}
         </Show>
-      </Loading>
+      </LoadedPanel>
     </>
   );
 };

@@ -1,4 +1,5 @@
-import { lazy, Loading, Show } from 'solid-js';
+import { lazy, Show } from 'solid-js';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { AnnouncementControls } from '../announcement-controls.ts';
 import type { BadgeControls } from '../badge-controls.ts';
 import { followSource } from '../follow-source.ts';
@@ -17,7 +18,7 @@ interface ShownAnnouncementsProps {
 export const ShownAnnouncements = (props: ShownAnnouncementsProps) => {
   const shown = followSource(props.announcements.announcements, (announcements) => announcements.shown);
   return (
-    <Loading>
+    <LoadedPanel>
       <Show when={shown().length > 0}>
         <AnnouncementList
           shown={shown()}
@@ -26,6 +27,6 @@ export const ShownAnnouncements = (props: ShownAnnouncementsProps) => {
           progress={props.progress}
         />
       </Show>
-    </Loading>
+    </LoadedPanel>
   );
 };

@@ -1,5 +1,7 @@
+import { loadText } from './load-text.ts';
+
 export const loadMessageTexts = async (url: string): Promise<ReadonlyMap<string, string>> => {
-  const lines = (await (await fetch(url)).text()).split('\n');
+  const lines = (await loadText(url)).split('\n');
   return new Map(
     lines.map((line) => {
       const separator = line.indexOf('\t');

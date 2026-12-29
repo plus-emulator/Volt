@@ -1,4 +1,5 @@
-import { lazy, Loading, Show } from 'solid-js';
+import { lazy, Show } from 'solid-js';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { Contributions } from '../contributions.ts';
 import { followSource } from '../follow-source.ts';
 
@@ -16,16 +17,16 @@ export const OpenContributions = (props: OpenContributionsProps) => {
   const firstQuestion = followSource(props.contributions.questions, ({ entries }) => entries[0]);
   return (
     <>
-      <Loading>
+      <LoadedPanel>
         <Show when={panels().length > 0}>
           <ContributedPanels panels={panels()} />
         </Show>
-      </Loading>
-      <Loading>
+      </LoadedPanel>
+      <LoadedPanel>
         <Show when={firstQuestion()} keyed>
           {(question) => <QuestionCard question={question} />}
         </Show>
-      </Loading>
+      </LoadedPanel>
     </>
   );
 };

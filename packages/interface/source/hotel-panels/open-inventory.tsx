@@ -1,5 +1,6 @@
 import type { Player, Room } from '@volt/world';
-import { createSignal, lazy, Loading, Show } from 'solid-js';
+import { createSignal, lazy, Show } from 'solid-js';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { BadgeControls } from '../badge-controls.ts';
 import type { BuildingControls } from '../building-controls.ts';
 import type { CatalogueControls } from '../catalogue-controls.ts';
@@ -37,7 +38,7 @@ export const OpenInventory = (props: OpenInventoryProps) => {
   const [soldStack, setSoldStack] = createSignal<FurnitureStack>();
   return (
     <>
-      <Loading>
+      <LoadedPanel>
         <Show when={props.isOpen && !props.building.isCarrying()}>
           <InventoryPanel
             {...props}
@@ -48,12 +49,12 @@ export const OpenInventory = (props: OpenInventoryProps) => {
             onClose={props.onClose}
           />
         </Show>
-      </Loading>
-      <Loading>
+      </LoadedPanel>
+      <LoadedPanel>
         <Show when={soldStack()} keyed>
           {(stack) => <SellPanel stack={stack} controls={props.market} onClose={() => setSoldStack(undefined)} />}
         </Show>
-      </Loading>
+      </LoadedPanel>
     </>
   );
 };

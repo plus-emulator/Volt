@@ -1,5 +1,6 @@
 import type { Player, Room, RoomVisit } from '@volt/world';
-import { type Accessor, lazy, Loading, Show } from 'solid-js';
+import { type Accessor, lazy, Show } from 'solid-js';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { BadgeControls } from '../badge-controls.ts';
 import type { BuildingControls } from '../building-controls.ts';
 import type { CameraControls } from '../camera-controls.ts';
@@ -95,11 +96,11 @@ export const HotelPanels = (props: HotelPanelsProps) => {
         <OpenQuest controls={props.progress} links={props.shop.links} />
       </PurseCard>
       <HotelToolbar {...props} openPanels={openPanels()} onToggle={toggle} onFindFriends={panels.findFriends} />
-      <Loading>
+      <LoadedPanel>
         <Show when={isOpen('navigator')}>
           <NavigatorPanel controls={props.navigation} onClose={() => toggle('navigator')} />
         </Show>
-      </Loading>
+      </LoadedPanel>
       <OpenShop
         controls={props.shop}
         isOpen={isOpen('catalogue') && !props.building.isCarrying()}

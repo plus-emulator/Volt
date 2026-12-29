@@ -1,4 +1,5 @@
-import { lazy, Loading, Show } from 'solid-js';
+import { lazy, Show } from 'solid-js';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { followSource } from '../follow-source.ts';
 import type { WiredChestControls } from '../wired-chest-controls.ts';
 
@@ -7,7 +8,7 @@ const ChestPanel = lazy(() => import('../chest-panel/chest-panel.tsx'), { export
 export const OpenChest = (props: { readonly controls: WiredChestControls }) => {
   const chest = followSource(props.controls.chests, ({ content }) => content.chest);
   return (
-    <Loading>
+    <LoadedPanel>
       <Show when={chest()}>
         {(opened) => (
           <Show when={opened().furnitureId} keyed>
@@ -15,6 +16,6 @@ export const OpenChest = (props: { readonly controls: WiredChestControls }) => {
           </Show>
         )}
       </Show>
-    </Loading>
+    </LoadedPanel>
   );
 };
