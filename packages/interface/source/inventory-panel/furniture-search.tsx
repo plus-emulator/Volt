@@ -1,5 +1,5 @@
 import { SelectField } from '../select-field/select-field.tsx';
-import type { FurnitureQuery } from './create-furniture-query.ts';
+import type { FurnitureQuery } from './create-furniture-choice.ts';
 import { PLACE_OPTIONS, TYPE_OPTIONS } from './furniture-filters.ts';
 
 interface FurnitureSearchProps {

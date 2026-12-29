@@ -4,12 +4,13 @@ import { SearchRow } from '../search-row/search-row.tsx';
 import type { FurnitureStack } from '../stack-furniture.ts';
 import { createFurnitureChoice, type FurnitureSources } from './create-furniture-choice.ts';
 import { FurnitureDetails } from './furniture-details.tsx';
+import { FurnitureSearch } from './furniture-search.tsx';
 import { OwnedBrowser } from './owned-browser.tsx';
 import { OwnedGrid } from './owned-grid.tsx';
 import { StackGrid } from './stack-grid.tsx';
 
 interface FurnitureBrowserProps extends FurnitureSources {
-  readonly filter?: SolidElement;
+  readonly hasFilters?: boolean;
   readonly openPreview?: ProductPreviewOpener | undefined;
   readonly onOpenShop?: () => void;
   readonly children: (stack: () => FurnitureStack) => SolidElement;
@@ -17,15 +18,17 @@ interface FurnitureBrowserProps extends FurnitureSources {
 }
 
 export const FurnitureBrowser = (props: FurnitureBrowserProps) => {
-  const { describer, foundStacks, furniture, hasNewFurniture, selectedStack, setSearchText, setSelectedKey } =
-    createFurnitureChoice(props);
+  const choice = createFurnitureChoice(props);
+  const { describer, foundStacks, furniture, hasNewFurniture, selectedStack, setSearchText, setSelectedKey } = choice;
 
   return (
     <OwnedBrowser
       search={
         <Show when={furniture()?.size}>
           <SearchRow label="Search furniture" onSearch={setSearchText}>
-            {props.filter}
+            <Show when={props.hasFilters}>
+              <FurnitureSearch query={choice.query()} onChange={choice.setQuery} />
+            </Show>
           </SearchRow>
         </Show>
       }

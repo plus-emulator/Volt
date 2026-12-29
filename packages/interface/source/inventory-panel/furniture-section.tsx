@@ -10,9 +10,7 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { DiscPreview } from '../song-preview/disc-preview.tsx';
 import { TargetButtons } from '../target-buttons/target-buttons.tsx';
 import { viewNewThings } from '../view-new-things.ts';
-import { createFurnitureQuery } from './create-furniture-query.ts';
 import { FurnitureBrowser } from './furniture-browser.tsx';
-import { FurnitureSearch } from './furniture-search.tsx';
 import type { FurnitureStack } from '../stack-furniture.ts';
 
 const IS_COARSE = matchMedia('(pointer: coarse)').matches;
@@ -32,13 +30,11 @@ export const FurnitureSection = (props: FurnitureSectionProps) => {
   const place = ({ top }: FurnitureStack): void => {
     if (props.canBuild) props.building.carryFromInventory(top);
   };
-  const { isWanted, query, setQuery } = createFurnitureQuery();
   const newIds = viewNewThings(props.newThings, 'furniture');
   return (
     <Loading>
       <FurnitureBrowser
-        canShow={isWanted}
-        filter={<FurnitureSearch query={query()} onChange={setQuery} />}
+        hasFilters
         building={props.building}
         newIds={newIds()}
         openPreview={props.openPreview}
