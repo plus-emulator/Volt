@@ -1,0 +1,18 @@
+@layer components {
+  .row {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+  }
+
+  .slot {
+    display: grid;
+    aspect-ratio: 1;
+  }
+
+  .number {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: 0.125rem;
+    font-size: 0.75rem;
+  }
+}

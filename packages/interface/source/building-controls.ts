@@ -6,7 +6,9 @@ interface FurnitureDescription {
   readonly iconUrl: string;
 }
 
-export type FurnitureDescriber = (furniture: Pick<OwnedFurniture, 'kind' | 'typeId'>) => FurnitureDescription;
+export type FurnitureDescriber = (
+  furniture: Pick<OwnedFurniture, 'kind' | 'typeId'> & { readonly state?: string },
+) => FurnitureDescription;
 
 export interface SelectedFurniture extends FurnitureReference {
   readonly typeId: number;

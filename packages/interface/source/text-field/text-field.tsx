@@ -5,6 +5,7 @@ interface TextFieldProps {
   readonly label: string;
   readonly text?: string;
   readonly longestText?: number;
+  readonly step?: number;
   readonly isDisabled?: boolean;
   readonly onInput: (text: string) => void;
   readonly onEnter?: () => void;
@@ -18,6 +19,7 @@ export const TextField = (props: TextFieldProps) => (
     aria-label={props.label}
     autocomplete="off"
     value={props.text ?? ''}
+    step={props.step}
     maxlength={props.longestText}
     disabled={props.isDisabled}
     onInput={(event) => props.onInput(event.currentTarget.value)}

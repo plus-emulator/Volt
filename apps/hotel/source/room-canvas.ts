@@ -16,6 +16,7 @@ export class RoomCanvas {
   #cssPixelsPerPixel = 1;
 
   constructor(room: Room, art: RoomArt, onCameraMove: (cameraShift: number) => void) {
+    this.element.className = 'roomCanvas';
     this.#room = room;
     this.#onCameraMove = onCameraMove;
     this.scene = new RoomScene(room, art, this.#schedule.request);

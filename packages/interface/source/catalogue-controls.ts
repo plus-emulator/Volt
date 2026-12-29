@@ -1,4 +1,13 @@
-import type { Catalogue, CatalogueOffer, CatalogueProduct, GroupLook, Purse, Warehouse } from '@volt/world';
+import type {
+  Catalogue,
+  CatalogueOffer,
+  CatalogueProduct,
+  GroupLook,
+  Purse,
+  Warehouse,
+  WarehouseFurniture,
+} from '@volt/world';
+import type { Accessor } from 'solid-js';
 import type { PetNames } from './companion-controls.ts';
 import type { GroupControls } from './group-controls.ts';
 import type { RoomView } from './room-view.ts';
@@ -26,7 +35,12 @@ interface Purchase {
 
 export interface WarehouseControls {
   readonly warehouse: Warehouse;
-  readonly place: (offer: CatalogueOffer) => void;
+  readonly heldFurniture: Accessor<WarehouseFurniture | undefined>;
+  readonly isChoosing: Accessor<boolean>;
+  readonly hold: (furniture: WarehouseFurniture) => () => void;
+  readonly choose: (onChoose: (furniture: WarehouseFurniture) => void) => () => void;
+  readonly stopChoosing: () => void;
+  readonly take: (offer: CatalogueOffer) => void;
 }
 
 export interface CatalogueControls {
@@ -46,4 +60,8 @@ export interface CatalogueControls {
   readonly loadOfferDescriber: () => Promise<OfferDescriber>;
   readonly openPreview: (container: Element) => ProductPreview;
   readonly locateImage: (path: string) => string;
+}
+
+export interface WarehouseCatalogueControls extends CatalogueControls {
+  readonly warehouse: WarehouseControls;
 }

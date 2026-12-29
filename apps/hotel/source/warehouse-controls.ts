@@ -1,14 +1,19 @@
-import type { CatalogueControls, Contributions } from '@volt/interface';
+import type { CatalogueControls, Contributions, WarehouseCatalogueControls } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
-import type { CatalogueOffer, Warehouse } from '@volt/world';
-import type { RoomBuilder } from './room-builder.ts';
+import type { CatalogueOffer, Warehouse, WarehouseFurniture } from '@volt/world';
+import { createSignal } from 'solid-js';
+import type { RoomStage } from './room-stage.ts';
 
 interface WarehouseSources {
   readonly shop: CatalogueControls;
   readonly warehouse: Warehouse;
   readonly session: HotelSession;
-  readonly carryFromWarehouse: RoomBuilder['carryFromWarehouse'];
+  readonly stage: Pick<RoomStage, 'carryFromWarehouse' | 'heldFurniture'>;
   readonly questions: Contributions['questions'];
+}
+
+interface FurnitureChoice {
+  readonly onChoose: (furniture: WarehouseFurniture) => void;
 }
 
 const HIDE_ROOM_TEXT =
@@ -34,8 +39,19 @@ const askBeforeHiding = ({ questions, session, warehouse }: WarehouseSources): v
   });
 };
 
-export const createWarehouseControls = (sources: WarehouseSources): CatalogueControls => {
-  const { carryFromWarehouse, session, shop, warehouse } = sources;
+const readFurniture = ({ id, products }: CatalogueOffer): WarehouseFurniture | undefined => {
+  const [product] = products;
+  if (product?.kind !== 'floor' && product?.kind !== 'wall') return undefined;
+  return { offerId: id, kind: product.kind, typeId: product.typeId, variant: product.variant };
+};
+
+export const createWarehouseControls = (sources: WarehouseSources): WarehouseCatalogueControls => {
+  const { session, shop, warehouse } = sources;
+  const { carryFromWarehouse, heldFurniture } = sources.stage;
+  const [choice, setChoice] = createSignal<FurnitureChoice>();
+  const stopChoosing = (): void => {
+    setChoice(undefined);
+  };
   askBeforeHiding(sources);
   return {
     ...shop,
@@ -45,11 +61,20 @@ export const createWarehouseControls = (sources: WarehouseSources): CatalogueCon
     openPage: (pageId) => session.warehouse.openPage(pageId),
     warehouse: {
       warehouse,
-      place: ({ id, products }: CatalogueOffer) => {
-        const [product] = products;
-        if (product?.kind === 'floor' || product?.kind === 'wall') {
-          carryFromWarehouse({ offerId: id, kind: product.kind, typeId: product.typeId, variant: product.variant });
-        }
+      heldFurniture,
+      isChoosing: () => choice() !== undefined,
+      hold: carryFromWarehouse,
+      choose: (onChoose) => {
+        setChoice({ onChoose });
+        return stopChoosing;
+      },
+      stopChoosing,
+      take: (offer) => {
+        const furniture = readFurniture(offer);
+        if (!furniture) return;
+        const { onChoose = carryFromWarehouse } = choice() ?? {};
+        stopChoosing();
+        onChoose(furniture);
       },
     },
   };

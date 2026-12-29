@@ -1,0 +1,6 @@
+@layer components {
+  .choice {
+    flex: 1;
+    min-inline-size: 0;
+  }
+}

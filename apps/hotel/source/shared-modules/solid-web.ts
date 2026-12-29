@@ -1,4 +1,5 @@
 export {
+  addEvent,
   claimElement,
   className,
   createComponent,

@@ -1,4 +1,12 @@
-export { CheckField, FigureImage, PaintedImage, PushButton, SelectField, TextField } from '@volt/interface/parts';
+export {
+  CheckField,
+  FigureImage,
+  IconCell,
+  PaintedImage,
+  PushButton,
+  SelectField,
+  TextField,
+} from '@volt/interface/parts';
 export type {
   ButtonTargets,
   FurniturePainter,
@@ -19,6 +27,6 @@ export {
   isText,
   isTrueOrFalse,
 } from './guards.ts';
-export type { Friend } from '@volt/world';
+export type { Friend, WarehouseFurniture } from '@volt/world';
 export type { ClientMessage, PluginMessenger, ServerMessage, ServerQuestion } from './messages.ts';
 export type * from './plugin.ts';

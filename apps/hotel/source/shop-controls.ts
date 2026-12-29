@@ -22,7 +22,6 @@ export const createShopControls = (
     loadPetNames,
     view: stage.view,
   });
-  const { carryFromWarehouse } = stage;
   const { questions } = contributions;
-  return { shop, warehouse: createWarehouseControls({ ...world, shop, session, carryFromWarehouse, questions }) };
+  return { shop, warehouse: createWarehouseControls({ ...world, shop, session, stage, questions }) };
 };

@@ -38,3 +38,7 @@ The build now writes to `client`. It wrote to `assets` before, which is also whe
 ## One lint exception
 
 The command list is a `listbox` with `option` elements, because a native list cannot show descriptions or keep the focus in the chat bar. `prefer-tag-over-role` is off for its components.
+
+## The build bar picks from the client's warehouse
+
+The old build bar had its own list of Builders Club furniture. The new one asks the client to open the Warehouse, where the button then says "Choose". The player gets previews and the page tree, and the plugin holds no catalogue code. Dragging furniture from the Warehouse to a slot is gone.

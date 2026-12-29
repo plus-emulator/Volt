@@ -33,20 +33,26 @@ export const startHotel = async (container: Element): Promise<void> => {
   const stage = createRoomStage({ ...world, session, artSources, loadDescriber });
   const chatField = new ChatField();
   const contributions = createContributions();
-  showHotelInterface(
-    container,
-    createHotelControls({
-      world,
-      session,
-      settings,
-      artSources,
-      stage,
-      connection,
-      loadDescriber,
-      chatField,
-      contributions,
-    }),
-  );
+  const controls = createHotelControls({
+    world,
+    session,
+    settings,
+    artSources,
+    stage,
+    connection,
+    loadDescriber,
+    chatField,
+    contributions,
+  });
+  showHotelInterface(container, controls);
   stage.attachTo(container);
-  await openPlugins({ world, session, chatField, contributions, settings, stage });
+  await openPlugins({
+    warehouse: controls.warehouse.warehouse,
+    world,
+    session,
+    chatField,
+    contributions,
+    settings,
+    stage,
+  });
 };

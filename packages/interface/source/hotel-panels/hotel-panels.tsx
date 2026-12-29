@@ -3,7 +3,7 @@ import { createSignal, lazy, Loading, Show } from 'solid-js';
 import type { AvatarControls } from '../avatar-controls.ts';
 import type { BadgeControls } from '../badge-controls.ts';
 import type { BuildingControls } from '../building-controls.ts';
-import type { CatalogueControls } from '../catalogue-controls.ts';
+import type { CatalogueControls, WarehouseCatalogueControls } from '../catalogue-controls.ts';
 import type { FigureControls } from '../figure-controls.ts';
 import type { CompanionControls } from '../companion-controls.ts';
 import type { Contributions } from '../contributions.ts';
@@ -43,7 +43,7 @@ interface HotelPanelsProps {
   readonly canBuild: boolean;
   readonly view: RoomView;
   readonly visit: RoomVisit;
-  readonly warehouse: CatalogueControls;
+  readonly warehouse: WarehouseCatalogueControls;
 }
 
 const NAVIGATOR_ONLY: ReadonlySet<PanelName> = new Set(['navigator']);

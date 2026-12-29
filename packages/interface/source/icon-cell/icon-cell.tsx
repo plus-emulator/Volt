@@ -4,7 +4,7 @@ import styles from './icon-cell.module.css';
 interface IconCellProps {
   readonly title: string;
   readonly label: string;
-  readonly iconUrl?: string;
+  readonly iconUrl?: string | undefined;
   readonly isSelected: boolean;
   readonly children?: SolidElement;
   readonly onSelect: () => void;

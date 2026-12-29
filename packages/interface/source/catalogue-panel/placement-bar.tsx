@@ -10,18 +10,19 @@ interface PlacementBarProps {
 }
 
 export const PlacementBar = (props: PlacementBarProps) => {
-  const { place, warehouse } = props.controls;
+  const { isChoosing, take, warehouse } = props.controls;
   const usage = followSource(warehouse, ({ limit, placedCount }) => ({ limit, placedCount }));
-  const placeOffer = (): void => {
-    if (props.offer) place(props.offer);
+  const isFull = () => !isChoosing() && usage().placedCount >= usage().limit;
+  const takeOffer = (): void => {
+    if (props.offer) take(props.offer);
   };
   return (
     <footer class={styles['bar']}>
       <span>
         {usage().placedCount} of {usage().limit} placed
       </span>
-      <PushButton isDisabled={!props.offer || usage().placedCount >= usage().limit} onPress={placeOffer}>
-        Place
+      <PushButton isDisabled={!props.offer || isFull()} onPress={takeOffer}>
+        {isChoosing() ? 'Choose' : 'Place'}
       </PushButton>
     </footer>
   );

@@ -10,7 +10,6 @@ interface OfferSources {
   readonly locateImage: (path: string) => string;
 }
 
-const POSTER_CLASS = 'poster';
 const PATTERN_IMAGES: Readonly<Record<string, (variant: string) => string>> = {
   floor: (variant) => `catalogue/th_floor_${variant}.png`,
   wallpaper: (variant) => `catalogue/th_wall_${variant}.png`,
@@ -45,9 +44,7 @@ const createIconLocator = (
   const locateFurnitureIcon = (kind: 'floor' | 'wall', { typeId, variant }: CatalogueProduct): string => {
     const className = names[kind].get(typeId)?.className ?? '';
     const patternImage = kind === 'wall' ? PATTERN_IMAGES[className]?.(variant) : undefined;
-    const { iconUrl } = describeFurniture({ kind, typeId });
-    if (patternImage) return locateImage(patternImage);
-    return className === POSTER_CLASS ? iconUrl.replace(POSTER_CLASS, `${POSTER_CLASS}${variant}`) : iconUrl;
+    return patternImage ? locateImage(patternImage) : describeFurniture({ kind, typeId, state: variant }).iconUrl;
   };
   return (product: CatalogueProduct): string => {
     const { kind } = product;

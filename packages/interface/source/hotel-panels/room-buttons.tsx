@@ -1,4 +1,4 @@
-import type { Room, RoomVisit } from '@volt/world';
+import { canUseWarehouse, type Room, type RoomVisit } from '@volt/world';
 import { Show } from 'solid-js';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { followSource } from '../follow-source.ts';
@@ -13,16 +13,14 @@ interface RoomButtonsProps {
   readonly onToggle: (name: PanelName) => void;
 }
 
-const GROUP_ADMIN = 3;
-
 export const RoomButtons = (props: RoomButtonsProps) => {
-  const rightsLevel = followSource(props.room, (room) => room.rightsLevel);
+  const hasWarehouse = followSource(props.room, canUseWarehouse);
   return (
     <Show when={props.visit.phase !== 'outside'}>
       <PushButton isPressed={props.openPanels.has('room')} onPress={() => props.onToggle('room')}>
         This room
       </PushButton>
-      <Show when={rightsLevel() >= GROUP_ADMIN}>
+      <Show when={hasWarehouse()}>
         <PushButton isPressed={props.openPanels.has('warehouse')} onPress={() => props.onToggle('warehouse')}>
           Warehouse
         </PushButton>

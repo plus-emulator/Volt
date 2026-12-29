@@ -101,6 +101,8 @@ Use these words in names. Do not use the words in the last column for the same t
 | setting         | A choice a player makes for their own client       | option, preference |
 | warehouse       | The furniture Builders Club lets a player place    | BC catalogue       |
 | painter         | Draws pictures of furniture or a figure for panels | renderer, sketch   |
+| build profile   | Nine slots of furniture a player builds with       | loadout, preset    |
+| slot            | One of the nine places on the build bar            | cell, hotkey       |
 | member          | A player who belongs to a group                    | user               |
 | administrator   | A member who manages the members of a group        | admin, manager     |
 | founding        | Making a new group for credits                     | creation, buying   |

@@ -2,7 +2,7 @@ import type { Room, RoomVisit } from '@volt/world';
 import { lazy, Loading, Show } from 'solid-js';
 import type { AvatarControls } from '../avatar-controls.ts';
 import type { BuildingControls } from '../building-controls.ts';
-import type { CatalogueControls } from '../catalogue-controls.ts';
+import type { WarehouseCatalogueControls } from '../catalogue-controls.ts';
 import type { GroupControls } from '../group-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
@@ -19,11 +19,26 @@ interface RoomPanelsProps {
   readonly ownership: OwnershipControls;
   readonly room: Room;
   readonly building: BuildingControls;
-  readonly warehouse: CatalogueControls;
+  readonly warehouse: WarehouseCatalogueControls;
   readonly visit: RoomVisit;
   readonly openPanels: ReadonlySet<PanelName>;
   readonly onToggle: (name: PanelName) => void;
 }
+
+const OpenWarehouse = (props: Pick<RoomPanelsProps, 'building' | 'openPanels' | 'onToggle' | 'warehouse'>) => {
+  const { isChoosing, stopChoosing } = props.warehouse.warehouse;
+  const close = (): void => {
+    if (isChoosing()) stopChoosing();
+    else props.onToggle('warehouse');
+  };
+  return (
+    <Loading>
+      <Show when={(isChoosing() || props.openPanels.has('warehouse')) && !props.building.isCarrying()}>
+        <CataloguePanel controls={props.warehouse} onClose={close} />
+      </Show>
+    </Loading>
+  );
+};
 
 export const RoomPanels = (props: RoomPanelsProps) => (
   <Show when={props.visit.phase === 'inside'}>
@@ -43,10 +58,6 @@ export const RoomPanels = (props: RoomPanelsProps) => (
         />
       </Show>
     </Loading>
-    <Loading>
-      <Show when={props.openPanels.has('warehouse') && !props.building.isCarrying()}>
-        <CataloguePanel controls={props.warehouse} onClose={() => props.onToggle('warehouse')} />
-      </Show>
-    </Loading>
+    <OpenWarehouse {...props} />
   </Show>
 );

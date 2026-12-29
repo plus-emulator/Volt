@@ -1,0 +1,11 @@
+@layer components {
+  .grip {
+    align-self: stretch;
+    flex: none;
+    inline-size: 1.25rem;
+    border-radius: 0.25rem;
+    background: radial-gradient(circle, var(--color-panel-header) 0.125rem, transparent 0.15rem) center / 0.5rem 0.5rem;
+    cursor: move;
+    touch-action: none;
+  }
+}

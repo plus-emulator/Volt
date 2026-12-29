@@ -24,7 +24,12 @@ export {
   priceOffer,
   type PurchaseRefusal,
 } from './catalogue.ts';
-export { type AvatarPermissions, canInviteToRoomGroup, findAvatarPermissions } from './avatar-permissions.ts';
+export {
+  type AvatarPermissions,
+  canInviteToRoomGroup,
+  canUseWarehouse,
+  findAvatarPermissions,
+} from './avatar-permissions.ts';
 export { Closet, type SavedFigure } from './closet.ts';
 export { canPlaceCompanion, type CompanionPermissions, findCompanionPermissions } from './companion-permissions.ts';
 export {
@@ -132,4 +137,4 @@ export type { NewRoom, RoomBasics, RoomSettings, RoomSettingsDraft } from './roo
 export { StackingMap } from './stacking-map.ts';
 export { Trade, type TradeEnding, type TradeSide } from './trade.ts';
 export { listAreaTiles, spanTiles, type TileArea } from './tile-area.ts';
-export { Warehouse, type WarehousePlacement } from './warehouse.ts';
+export { Warehouse, type WarehouseFurniture, type WarehousePlacement } from './warehouse.ts';

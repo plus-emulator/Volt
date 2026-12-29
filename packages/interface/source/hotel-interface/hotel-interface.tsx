@@ -2,7 +2,7 @@ import type { RoomVisit } from '@volt/world';
 import { render } from '@solidjs/web';
 import { type Accessor, Match, Show, Switch } from 'solid-js';
 import type { AnnouncementControls } from '../announcement-controls.ts';
-import type { CatalogueControls } from '../catalogue-controls.ts';
+import type { CatalogueControls, WarehouseCatalogueControls } from '../catalogue-controls.ts';
 import { followSource } from '../follow-source.ts';
 import type { FigureControls } from '../figure-controls.ts';
 import type { FriendsControls } from '../friends-controls.ts';
@@ -29,7 +29,7 @@ export interface HotelControls extends RoomControls {
   readonly shop: CatalogueControls;
   readonly figure: FigureControls;
   readonly friends: FriendsControls;
-  readonly warehouse: CatalogueControls;
+  readonly warehouse: WarehouseCatalogueControls;
 }
 
 const CONNECTION_MESSAGES: Readonly<Record<ConnectionStatus, string>> = {

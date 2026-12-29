@@ -39,6 +39,7 @@ export interface RoomStage {
   readonly picking: RoomPicking;
   readonly selection: SelectionControls;
   readonly view: RoomView;
+  readonly heldFurniture: RoomBuilder['heldFurniture'];
   readonly carryFromWarehouse: RoomBuilder['carryFromWarehouse'];
   readonly carryCompanion: (companion: OwnedCompanion) => void;
   readonly attachTo: (container: Element) => void;
@@ -79,6 +80,7 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
       loadPortrait: art.loadPortrait,
       loadFigureImage: art.loadFigureImage,
     },
+    heldFurniture: builder.heldFurniture,
     carryFromWarehouse: (furniture) => builder.carryFromWarehouse(furniture),
     carryCompanion: (companion) => builder.carryCompanion(companion),
     attachTo: (container) => {

@@ -7,7 +7,13 @@ interface Cargo {
   readonly furniture: FloorFurniture;
   readonly origin: FloorFurniture | undefined;
   readonly art: FurnitureArt;
+  readonly height: number | undefined;
 }
+
+const raiseFurniture = (furniture: FloorFurniture, height = furniture.position.z): FloorFurniture => ({
+  ...furniture,
+  position: { ...furniture.position, z: height },
+});
 
 export class FloorCarrier {
   readonly #room: Room;
@@ -30,7 +36,7 @@ export class FloorCarrier {
     return this.#fittedFurniture;
   }
 
-  async carry(furniture: FloorFurniture): Promise<void> {
+  async carry(furniture: FloorFurniture, height?: number): Promise<void> {
     this.release();
     this.#requestedId = furniture.id;
     const look = await this.#display.loadLook(furniture);
@@ -39,7 +45,7 @@ export class FloorCarrier {
     const origin = this.#room.floorFurniture.get(furniture.id);
     const canKeepRotation = origin !== undefined || art.rotations.includes(furniture.rotation);
     const rotation = canKeepRotation ? furniture.rotation : (art.rotations[0] ?? 0);
-    this.#cargo = { art, origin, furniture: { ...furniture, rotation, step: undefined } };
+    this.#cargo = { art, height, origin, furniture: { ...furniture, rotation, step: undefined } };
     this.#fit();
   }
 
@@ -63,14 +69,15 @@ export class FloorCarrier {
 
   #fit(): void {
     if (!this.#cargo) return;
-    const { art, furniture, origin } = this.#cargo;
+    const { art, furniture, height, origin } = this.#cargo;
     const { stackingMap } = this.#room;
     const tile = this.#pointedTile;
     const candidate = tile && { ...furniture, position: { ...tile, z: 0 } };
-    this.#fittedFurniture =
+    const fittedFurniture =
       candidate &&
       (fitFurniture(candidate, { art, origin, stackingMap }) ??
         fitFurniture(turnFurniture(candidate, art), { art, origin, stackingMap }));
+    this.#fittedFurniture = fittedFurniture && raiseFurniture(fittedFurniture, height);
     this.#display.showPreview({ id: furniture.id, furniture: this.#fittedFurniture ?? origin });
   }
 }

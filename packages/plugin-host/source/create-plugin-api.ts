@@ -6,9 +6,18 @@ import {
   type FurniturePainterLoader,
   type RoomLighting,
   type RoomPicking,
+  type WarehouseControls,
 } from '@volt/interface';
-import type { HotelState, PluginApi } from '@volt/plugin-api';
-import type { Announcements, FloorFurniture, Inventory, Player, Purse, Room } from '@volt/world';
+import type { HotelState, PluginApi, PluginWarehouse } from '@volt/plugin-api';
+import {
+  type Announcements,
+  canUseWarehouse,
+  type FloorFurniture,
+  type Inventory,
+  type Player,
+  type Purse,
+  type Room,
+} from '@volt/world';
 import { createSignal } from 'solid-js';
 import { createPluginSetting } from './create-plugin-setting.ts';
 import type { PluginLink } from './plugin-link.ts';
@@ -30,6 +39,7 @@ export interface HostSources {
   readonly player: Player;
   readonly purse: Purse;
   readonly room: Room;
+  readonly warehouse: WarehouseControls;
 }
 
 export interface PluginFiles {
@@ -46,6 +56,7 @@ const followHotel = ({ inventory, player, purse, room }: HostSources): HotelStat
   permissions: followSource(player, ({ permissions }) => permissions),
   visit: followSource(room, ({ visit }) => visit),
   canBuild: followSource(room, ({ canBuild }) => canBuild),
+  canUseWarehouse: followSource(room, canUseWarehouse),
   credits: followSource(purse, ({ credits }) => credits),
   points: followSource(purse, ({ points }) => points),
   ownedFurniture: followSource(inventory, ({ furniture }) => furniture),
@@ -60,6 +71,12 @@ const createPluginPicking = (run: PluginRun, picking: RoomPicking): RoomPicking 
 const createPluginLighting = (run: PluginRun, lighting: RoomLighting): RoomLighting => {
   return { showLamps: (settings) => run.keep(lighting.showLamps(settings)) };
 };
+
+const createPluginWarehouse = (run: PluginRun, warehouse: WarehouseControls): PluginWarehouse => ({
+  heldFurniture: warehouse.heldFurniture,
+  hold: (furniture) => run.keep(warehouse.hold(furniture)),
+  choose: (onChoose) => run.keep(warehouse.choose(run.protect(onChoose))),
+});
 
 const watchFurniture = (room: Room, onPlace: (furniture: FloorFurniture) => void): (() => void) => {
   for (const furniture of room.floorFurniture.values()) onPlace(furniture);
@@ -146,6 +163,7 @@ export const createPluginApi = (run: PluginRun, sources: HostSources, files: Plu
     messages: createPluginMessenger(run, files.link),
     notices: createPluginNotices(run, { announcements, questions: contributions.questions }),
     storage: createPluginStorage(run.id),
+    warehouse: createPluginWarehouse(run, sources.warehouse),
     text: (key, values = {}) =>
       Object.entries(values).reduce(
         (text, [name, value]) => text.replaceAll(`%${name}%`, String(value)),

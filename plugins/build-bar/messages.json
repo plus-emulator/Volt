@@ -1,0 +1,223 @@
+{
+  "$comment": "Written by the build from the [Message] records. Do not edit.",
+  "format": 1,
+  "plugin": "buildbar",
+  "messages": 1,
+  "toClient": [],
+  "fromClient": [
+    {
+      "name": "buildbar.use",
+      "type": "UseMessage"
+    }
+  ],
+  "requests": [
+    {
+      "name": "buildbar.add",
+      "type": "AddRequest",
+      "answer": "BarAnswer"
+    },
+    {
+      "name": "buildbar.clear_slot",
+      "type": "ClearSlotRequest",
+      "answer": "BarAnswer"
+    },
+    {
+      "name": "buildbar.open",
+      "type": "OpenRequest",
+      "answer": "BarAnswer"
+    },
+    {
+      "name": "buildbar.remove",
+      "type": "RemoveRequest",
+      "answer": "BarAnswer"
+    },
+    {
+      "name": "buildbar.rename",
+      "type": "RenameRequest",
+      "answer": "BarAnswer"
+    },
+    {
+      "name": "buildbar.select",
+      "type": "SelectRequest",
+      "answer": "BarAnswer"
+    },
+    {
+      "name": "buildbar.set_slot",
+      "type": "SetSlotRequest",
+      "answer": "BarAnswer"
+    }
+  ],
+  "types": {
+    "AddRequest": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "name",
+          "type": "string"
+        }
+      ]
+    },
+    "BarAnswer": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "error",
+          "type": "string"
+        },
+        {
+          "name": "profiles",
+          "type": "ProfileView[]"
+        },
+        {
+          "name": "active",
+          "type": "int"
+        },
+        {
+          "name": "mostProfiles",
+          "type": "int"
+        },
+        {
+          "name": "longestName",
+          "type": "int"
+        }
+      ]
+    },
+    "ClearSlotRequest": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "profileId",
+          "type": "int"
+        },
+        {
+          "name": "slot",
+          "type": "int"
+        }
+      ]
+    },
+    "OpenRequest": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "firstName",
+          "type": "string"
+        }
+      ]
+    },
+    "ProfileView": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "id",
+          "type": "int"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "slots",
+          "type": "SlotView[]"
+        }
+      ]
+    },
+    "RemoveRequest": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "profileId",
+          "type": "int"
+        }
+      ]
+    },
+    "RenameRequest": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "profileId",
+          "type": "int"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        }
+      ]
+    },
+    "SelectRequest": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "profileId",
+          "type": "int"
+        }
+      ]
+    },
+    "SetSlotRequest": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "profileId",
+          "type": "int"
+        },
+        {
+          "name": "furni",
+          "type": "SlotView"
+        }
+      ]
+    },
+    "SlotView": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "slot",
+          "type": "int"
+        },
+        {
+          "name": "offerId",
+          "type": "int"
+        },
+        {
+          "name": "typeId",
+          "type": "int"
+        },
+        {
+          "name": "wall",
+          "type": "bool"
+        },
+        {
+          "name": "param",
+          "type": "string"
+        },
+        {
+          "name": "direction",
+          "type": "int"
+        },
+        {
+          "name": "state",
+          "type": "int"
+        }
+      ]
+    },
+    "UseMessage": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "typeId",
+          "type": "int"
+        },
+        {
+          "name": "hasHeight",
+          "type": "bool"
+        },
+        {
+          "name": "height",
+          "type": "double"
+        },
+        {
+          "name": "state",
+          "type": "int"
+        }
+      ]
+    }
+  }
+}

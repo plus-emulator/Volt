@@ -1,4 +1,14 @@
 import { Catalogue } from './catalogue.ts';
+import type { FurnitureReference } from './furniture.ts';
+
+export interface WarehouseFurniture extends Pick<FurnitureReference, 'kind'> {
+  readonly offerId: number;
+  readonly typeId: number;
+  readonly variant: string;
+  readonly rotation?: number | undefined;
+  readonly state?: string | undefined;
+  readonly height?: number | undefined;
+}
 
 export interface WarehousePlacement {
   readonly pageId: number;

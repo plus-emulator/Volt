@@ -9,6 +9,7 @@ import type {
   RoomLighting,
   RoomPicking,
   TargetButton,
+  WarehouseControls,
 } from '@volt/interface';
 import type { FloorFurniture, Inventory, PlayerDetails, Purse, RoomVisit } from '@volt/world';
 import type { Accessor, Component } from 'solid-js';
@@ -77,10 +78,13 @@ export interface HotelState {
   readonly permissions: Accessor<ReadonlySet<string>>;
   readonly visit: Accessor<RoomVisit>;
   readonly canBuild: Accessor<boolean>;
+  readonly canUseWarehouse: Accessor<boolean>;
   readonly credits: Accessor<Purse['credits']>;
   readonly points: Accessor<Purse['points']>;
   readonly ownedFurniture: Accessor<Inventory['furniture']>;
 }
+
+export type PluginWarehouse = Pick<WarehouseControls, 'choose' | 'heldFurniture' | 'hold'>;
 
 export interface PluginApi {
   readonly id: string;
@@ -107,6 +111,7 @@ export interface PluginApi {
   readonly addSetting: (setting: PluginSetting) => Accessor<boolean>;
   readonly addToolbarButton: (button: PluginToolbarButton) => () => void;
   readonly watchFurniture: (onPlace: (furniture: FloorFurniture) => void) => () => void;
+  readonly warehouse: PluginWarehouse;
   readonly wait: (milliseconds: number, onEnd: () => void) => () => void;
 }
 
