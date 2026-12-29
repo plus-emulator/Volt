@@ -56,6 +56,7 @@ export class OwnershipCommands {
 
   readonly openSettings = (roomId: number): void => {
     if (roomId === this.#room.visit.roomId) this.ownership.clear(roomId);
+    else this.ownership.forgetSettings(roomId);
     this.#send(encodeRequestRoomCategories());
     this.requestSettings(roomId);
   };

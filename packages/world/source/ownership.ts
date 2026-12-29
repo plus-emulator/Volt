@@ -50,6 +50,10 @@ export class Ownership extends Subscribable<[OwnershipChange]> {
     this.announce({ kind: 'described' });
   }
 
+  forgetSettings(roomId: number): void {
+    if (this.#settingsByRoom.delete(roomId)) this.announce({ kind: 'described' });
+  }
+
   describe(settings: RoomSettings): void {
     this.#settingsByRoom.set(settings.roomId, settings);
     this.announce({ kind: 'described' });
