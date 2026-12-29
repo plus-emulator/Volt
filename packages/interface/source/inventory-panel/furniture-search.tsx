@@ -1,10 +1,6 @@
 import { SelectField } from '../select-field/select-field.tsx';
-import { PLACE_OPTIONS, type PLACE_FILTERS, TYPE_OPTIONS, type TYPE_FILTERS } from './furniture-filters.ts';
-
-export interface FurnitureQuery {
-  readonly place: keyof typeof PLACE_FILTERS;
-  readonly type: keyof typeof TYPE_FILTERS;
-}
+import type { FurnitureQuery } from './create-furniture-query.ts';
+import { PLACE_OPTIONS, TYPE_OPTIONS } from './furniture-filters.ts';
 
 interface FurnitureSearchProps {
   readonly query: FurnitureQuery;

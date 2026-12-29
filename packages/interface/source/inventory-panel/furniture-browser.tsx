@@ -10,7 +10,7 @@ import { StackGrid } from './stack-grid.tsx';
 
 interface FurnitureBrowserProps extends FurnitureSources {
   readonly filter?: SolidElement;
-  readonly openPreview?: ProductPreviewOpener;
+  readonly openPreview?: ProductPreviewOpener | undefined;
   readonly onOpenShop?: () => void;
   readonly children: (stack: () => FurnitureStack) => SolidElement;
   readonly onChoose: (stack: FurnitureStack) => void;

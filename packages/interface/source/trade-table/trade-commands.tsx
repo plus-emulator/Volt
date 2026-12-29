@@ -22,7 +22,7 @@ const ConfirmButton = (props: ConfirmButtonProps) => {
   const readyAt = performance.now() + CHECKING_MILLISECONDS;
   const secondsLeft = createCountdown(() => readyAt);
   return (
-    <PushButton isMainAction isDisabled={props.hasConfirmed || secondsLeft() > 0} onPress={props.onConfirm}>
+    <PushButton isDisabled={props.hasConfirmed || secondsLeft() > 0} onPress={props.onConfirm}>
       {secondsLeft() > 0 ? `Please wait... ${secondsLeft()}` : 'Confirm'}
     </PushButton>
   );
@@ -32,7 +32,7 @@ export const TradeCommands = (props: TradeCommandsProps) => (
   <>
     <Switch
       fallback={
-        <PushButton isMainAction isDisabled={!props.canAccept} onPress={() => props.commands.accept()}>
+        <PushButton isDisabled={!props.canAccept} onPress={() => props.commands.accept()}>
           Accept trade
         </PushButton>
       }

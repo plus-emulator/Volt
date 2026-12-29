@@ -6,6 +6,7 @@ import { OpenBubblePicker } from '../bubble-picker/open-bubble-picker.tsx';
 import { ChatBar } from '../chat-bar/chat-bar.tsx';
 import { ChatLog } from '../chat-log/chat-log.tsx';
 import { OpenHabbiconPicker } from '../habbicon-picker/open-habbicon-picker.tsx';
+import type { CatalogueControls } from '../catalogue-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { followSource } from '../follow-source.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
@@ -28,6 +29,7 @@ interface RoomInterfaceProps extends RoomControls {
   readonly canBuild: boolean;
   readonly navigation: NavigatorControls;
   readonly preferences: PreferenceControls;
+  readonly shop: Pick<CatalogueControls, 'openPreview'>;
 }
 
 const NO_PLACE = {};
@@ -70,7 +72,7 @@ export const RoomInterface = (props: RoomInterfaceProps) => {
       <OpenPolls {...props} />
       <OpenVideoScreen controls={props.contents} room={props.room} view={props.view} />
       <SelectionCards {...props} />
-      <OpenTrade {...props} />
+      <OpenTrade {...props} openPreview={props.shop.openPreview} />
       <OpenContent controls={props} canBuild={props.canBuild} />
       <OpenWired controls={props.wired} picking={props.picking} />
       <OpenChests controls={props.wiredChests} />

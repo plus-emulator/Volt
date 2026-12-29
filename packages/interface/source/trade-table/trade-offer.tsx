@@ -1,5 +1,5 @@
 import type { TradeSide } from '@volt/world';
-import { createMemo, Show } from 'solid-js';
+import { createMemo } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { FurnitureDescriber } from '../building-controls.ts';
 import { StackGrid } from '../inventory-panel/stack-grid.tsx';
@@ -10,6 +10,7 @@ interface TradeOfferProps {
   readonly traderName: string;
   readonly verb: string;
   readonly side: TradeSide;
+  readonly isLocked: boolean;
   readonly describe: FurnitureDescriber;
   readonly onWithdraw?: ((furnitureId: number) => void) | undefined;
 }
@@ -17,7 +18,7 @@ interface TradeOfferProps {
 export const TradeOffer = (props: TradeOfferProps) => {
   const stacks = createMemo(() => stackFurniture(props.side.furniture));
   return (
-    <section class={styles['offer']} data-accepted={props.side.hasAccepted ? '' : undefined}>
+    <section class={styles['offer']}>
       <h3 class={styles['title']}>
         <b>{props.traderName}</b> {props.verb}
       </h3>
@@ -30,18 +31,13 @@ export const TradeOffer = (props: TradeOfferProps) => {
         />
       </div>
       <p class={styles['summary']}>
+        <span class={styles['lock']}>
+          <ArtIcon name={props.isLocked ? 'offer-locked' : 'offer-open'} title={props.isLocked ? 'Accepted' : ''} />
+        </span>
         <span>
           {props.side.furniture.length} {props.side.furniture.length === 1 ? 'item' : 'items'}
         </span>
-        <Show when={props.side.credits > 0}>
-          <span>{props.side.credits} credits</span>
-        </Show>
-        <Show when={props.side.hasAccepted}>
-          <span class={styles['acceptance']}>
-            <ArtIcon name="password" title="" />
-            Accepted
-          </span>
-        </Show>
+        <span>{props.side.credits} credits</span>
       </p>
     </section>
   );

@@ -1,45 +1,50 @@
 @layer components {
   .offer {
+    --slot: 2.75rem;
+    --gutter: 1.0625rem;
+    --grid-align: start;
+
+    position: relative;
+    flex: 1 1 0;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
     justify-items: center;
-    gap: 0.25rem;
     min-inline-size: 0;
+
+    @media (pointer: coarse) {
+      --slot: 3.5625rem;
+    }
+
+    & + &::before {
+      position: absolute;
+      inset-block: 0.75rem 1.75rem;
+      inset-inline-start: -0.5rem;
+      inline-size: 0.0625rem;
+      background: var(--color-shade);
+      box-shadow: 0.0625rem 0 0 var(--color-well-rim);
+      opacity: 0.3;
+      content: "";
+    }
   }
 
   .title {
-    margin: 0;
+    margin: 0 0 0.4375rem;
     font-size: var(--font-size-body);
     font-weight: normal;
+    line-height: 1.0625rem;
     text-align: center;
     overflow-wrap: anywhere;
   }
 
   .furniture {
-    --slot: 2.625rem;
-    --slot-gutter: 1.0625rem;
-
-    box-sizing: content-box;
-    inline-size: min(100% - 0.5rem, 3 * var(--slot) + var(--slot-gutter));
+    box-sizing: border-box;
+    inline-size: calc(3 * var(--slot) + var(--gutter));
     block-size: calc(3 * var(--slot));
-    padding: 0.125rem;
-    border: 0.125rem solid #1c4051;
-    border-radius: 0.375rem;
+    margin-inline-end: calc(-1 * var(--gutter));
     background:
-      #1c4051
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 126 126' fill='none' stroke='%23ccc' stroke-opacity='.4'%3E%3Crect x='1.5' y='1.5' width='39' height='39' rx='3'/%3E%3Crect x='43.5' y='1.5' width='39' height='39' rx='3'/%3E%3Crect x='85.5' y='1.5' width='39' height='39' rx='3'/%3E%3Crect x='1.5' y='43.5' width='39' height='39' rx='3'/%3E%3Crect x='43.5' y='43.5' width='39' height='39' rx='3'/%3E%3Crect x='85.5' y='43.5' width='39' height='39' rx='3'/%3E%3Crect x='1.5' y='85.5' width='39' height='39' rx='3'/%3E%3Crect x='43.5' y='85.5' width='39' height='39' rx='3'/%3E%3Crect x='85.5' y='85.5' width='39' height='39' rx='3'/%3E%3C/svg%3E")
-      content-box 0 0 / calc(3 * var(--slot)) no-repeat;
-    color: var(--color-text-on-field);
-
-    .offer[data-accepted] & {
-      border-color: #7ec850;
-    }
-
-    @media (pointer: coarse) {
-      --slot: 3rem;
-      --slot-gutter: 0rem;
-    }
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 44' fill='none' stroke='%23000' stroke-opacity='.16'%3E%3Crect x='2.5' y='2.5' width='39' height='39' rx='4'/%3E%3Crect x='46.5' y='2.5' width='39' height='39' rx='4'/%3E%3Crect x='90.5' y='2.5' width='39' height='39' rx='4'/%3E%3Cpath d='M4.5 40V8q0-3.5 3.5-3.5h32M48.5 40V8q0-3.5 3.5-3.5h32M92.5 40V8q0-3.5 3.5-3.5h32' stroke-width='3' stroke-opacity='.04'/%3E%3C/svg%3E")
+      0 0 / calc(3 * var(--slot)) repeat-y;
 
     @media (width < 48rem) {
       block-size: calc(2 * var(--slot));
@@ -47,18 +52,19 @@
   }
 
   .summary {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0 0.625rem;
-    min-block-size: 1.25rem;
+    display: grid;
+    grid-template: "lock furniture" 1.125rem "lock credits" 1.125rem / 2rem auto;
+    justify-content: start;
+    column-gap: 0.1875rem;
+    box-sizing: border-box;
+    inline-size: calc(3 * var(--slot));
     margin: 0;
+    padding: 0.125rem 0 0 0.6875rem;
+    line-height: 1.125rem;
   }
 
-  .acceptance {
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    font-weight: bold;
+  .lock {
+    grid-area: lock;
+    align-self: center;
   }
 }
