@@ -14,10 +14,13 @@ import { type LampSwitch, LampSwitches } from './lamp-switches.ts';
 import { shapeBody, shapeFloorFurniture, shapeWallFurniture } from './light-shapes.ts';
 
 interface RoomContents {
+  readonly hasNewFurniture: boolean;
   readonly floorFurniture: Iterable<PlacedFurniture>;
   readonly wallFurniture: Iterable<PlacedFurniture>;
   readonly avatars: Iterable<{ readonly position: Position; readonly sprites: readonly Sprite[] }>;
 }
+
+type FurnitureLight = Pick<LampLight, 'lamps' | 'blockers'>;
 
 const LOWEST_BULB = 0.3;
 
@@ -27,8 +30,8 @@ const measureNearestLamp = (lamps: readonly Lamp[], { place }: LightShape): numb
     Number.POSITIVE_INFINITY,
   );
 
-const findBlockers = (lamps: readonly Lamp[], shapes: Iterable<LightShape>, reach: number): readonly LightShape[] =>
-  Array.from(shapes)
+const findBlockers = (lamps: readonly Lamp[], shapes: readonly LightShape[], reach: number): readonly LightShape[] =>
+  shapes
     .filter(({ kind }) => kind === 'box' || kind === 'body')
     .map((shape) => ({ shape, squaredDistance: measureNearestLamp(lamps, shape) }))
     .filter(({ squaredDistance }) => squaredDistance < reach ** 2)
@@ -45,9 +48,12 @@ const placeLamp = ({ bulb, level }: LampSwitch, position: Position, place: Posit
 export class RoomLamps {
   readonly #onChange: () => void;
   readonly #switches = new LampSwitches();
-  readonly #knownShapes = new WeakMap<readonly Sprite[], LightShape>();
+  #knownShapes = new WeakMap<readonly Sprite[], LightShape>();
+  #shapes = new WeakMap<readonly SpriteImage[], LightShape>();
+  #furnitureLight: FurnitureLight | undefined;
   #settings: LampSettings | undefined;
   #light: LampLight | undefined;
+  #updatedAt = 0;
 
   constructor(onChange: () => void) {
     this.#onChange = onChange;
@@ -66,30 +72,53 @@ export class RoomLamps {
     return () => this.#follow(undefined);
   };
 
-  update({ avatars, floorFurniture, wallFurniture }: RoomContents, now: number): void {
+  update({ avatars, hasNewFurniture, ...furniture }: RoomContents, now: number): void {
     if (!this.#settings) {
       this.#light = undefined;
       this.#switches.clear();
       return;
     }
-    const placedFurniture = [...floorFurniture];
-    this.#switches.fade(placedFurniture, this.#settings, now);
-    this.#light = this.#switches.hasLight
-      ? this.#cast({ avatars, wallFurniture, floorFurniture: placedFurniture }, this.#settings, now)
-      : undefined;
+    const elapsed = now - this.#updatedAt;
+    this.#updatedAt = now;
+    if (hasNewFurniture || this.#switches.isFading) {
+      const floorFurniture = [...furniture.floorFurniture];
+      this.#switches.fade(floorFurniture, this.#settings, elapsed);
+      this.#furnitureLight = this.#switches.hasLight
+        ? this.#lightFurniture({ ...furniture, floorFurniture }, this.#settings, now)
+        : undefined;
+    }
+    this.#light = this.#furnitureLight && this.#cast(this.#furnitureLight, avatars, this.#settings);
   }
 
   #follow(settings: LampSettings | undefined): void {
     this.#settings = settings;
+    this.#knownShapes = new WeakMap();
+    this.#shapes = new WeakMap();
     this.#onChange();
   }
 
-  #cast({ avatars, floorFurniture, wallFurniture }: RoomContents, settings: LampSettings, now: number): LampLight {
-    const lamps: Lamp[] = [];
-    const shapes = new Map<readonly SpriteImage[], LightShape>();
-    const addShape = (sprites: readonly Sprite[], shape: LightShape): void => {
-      for (const { images } of sprites) shapes.set(images, shape);
+  #cast({ blockers, lamps }: FurnitureLight, avatars: RoomContents['avatars'], settings: LampSettings): LampLight {
+    const bodies: LightShape[] = [];
+    for (const { position, sprites } of avatars) {
+      const shape = this.#remember(sprites, () => shapeBody(position, sprites));
+      this.#shine(sprites, shape);
+      if (sprites.length > 0) bodies.push(shape);
+    }
+    return {
+      settings,
+      lamps,
+      blockers: findBlockers(lamps, [...blockers, ...bodies], settings.reach),
+      shapes: this.#shapes,
     };
+  }
+
+  #lightFurniture(
+    { floorFurniture, wallFurniture }: Pick<RoomContents, 'floorFurniture' | 'wallFurniture'>,
+    { reach }: LampSettings,
+    now: number,
+  ): FurnitureLight {
+    const lamps: Lamp[] = [];
+    const shapes: LightShape[] = [];
     for (const { furniture, look, sprites } of floorFurniture) {
       const position = locate(furniture, now);
       const shape = this.#remember(sprites, () =>
@@ -98,24 +127,27 @@ export class RoomLamps {
       const lampSwitch = this.#switches.find(furniture.id);
       const isLit = lampSwitch !== undefined && lampSwitch.level > 0 && lamps.length < MOST_LAMPS;
       if (isLit) lamps.push(placeLamp(lampSwitch, position, shape.place));
-      addShape(sprites, isLit ? { ...shape, kind: 'lamp', size: { x: lampSwitch.level, y: 0, z: 0 } } : shape);
+      else shapes.push(shape);
+      if (lampSwitch) {
+        this.#shine(sprites, isLit ? { ...shape, kind: 'lamp', size: { x: lampSwitch.level, y: 0, z: 0 } } : shape);
+      }
     }
     for (const { furniture, sprites } of wallFurniture) {
-      addShape(
-        sprites,
-        this.#remember(sprites, () => shapeWallFurniture(furniture)),
-      );
+      this.#remember(sprites, () => shapeWallFurniture(furniture));
     }
-    for (const { position, sprites } of avatars) {
-      const shape = this.#remember(sprites, () => shapeBody(position, sprites));
-      addShape(sprites, shape);
-    }
-    return { settings, lamps, blockers: findBlockers(lamps, new Set(shapes.values()), settings.reach), shapes };
+    return { lamps, blockers: findBlockers(lamps, shapes, reach) };
   }
 
   #remember(sprites: readonly Sprite[], measure: () => LightShape): LightShape {
-    const shape = this.#knownShapes.get(sprites) ?? measure();
+    const knownShape = this.#knownShapes.get(sprites);
+    if (knownShape) return knownShape;
+    const shape = measure();
     this.#knownShapes.set(sprites, shape);
+    this.#shine(sprites, shape);
     return shape;
+  }
+
+  #shine(sprites: readonly Sprite[], shape: LightShape): void {
+    for (const { images } of sprites) this.#shapes.set(images, shape);
   }
 }

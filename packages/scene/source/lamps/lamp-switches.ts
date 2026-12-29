@@ -22,7 +22,6 @@ const isOn = ({ furniture, look }: PlacedFurniture, { reversedLampTypes }: LampS
 
 export class LampSwitches {
   #switches = new Map<number, LampSwitch>();
-  #fadedAt = 0;
   #isFading = false;
 
   get isFading(): boolean {
@@ -42,9 +41,8 @@ export class LampSwitches {
     this.#isFading = false;
   }
 
-  fade(floorFurniture: readonly PlacedFurniture[], settings: LampSettings, now: number): void {
-    const step = Math.min((now - this.#fadedAt) / FADE_MILLISECONDS, LARGEST_FADE_STEP);
-    this.#fadedAt = now;
+  fade(floorFurniture: readonly PlacedFurniture[], settings: LampSettings, elapsed: number): void {
+    const step = Math.min(elapsed / FADE_MILLISECONDS, LARGEST_FADE_STEP);
     this.#isFading = false;
     this.#switches = new Map(
       floorFurniture

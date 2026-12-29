@@ -199,6 +199,7 @@ export class RoomScene {
     this.#scenery.update(wall.placedFurniture, this.#patterns.masks, now);
     this.lamps.update(
       {
+        hasNewFurniture,
         floorFurniture: floor.placedFurniture,
         wallFurniture: wall.placedFurniture,
         avatars: this.#avatars.members,

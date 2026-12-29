@@ -30,5 +30,5 @@ export interface LampLight {
   readonly settings: LampSettings;
   readonly lamps: readonly Lamp[];
   readonly blockers: readonly LightShape[];
-  readonly shapes: ReadonlyMap<readonly SpriteImage[], LightShape>;
+  readonly shapes: Pick<ReadonlyMap<readonly SpriteImage[], LightShape>, 'get'>;
 }
