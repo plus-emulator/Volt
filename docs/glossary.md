@@ -78,6 +78,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | invitation      | A text that asks friends to come to a room         | friend request     |
 | habbicon        | A picture for a conversation or above an avatar    | emoji, sticker     |
 | habbicon set    | Habbicons that give a reward once a player has all | collection         |
+| Habbo page      | A page of text that the hotel serves for a link    | info page          |
 | motto           | The line a player shows under their name           | status, bio        |
 | respect         | A thumbs-up a player gives a few times a day       | like               |
 | rights          | The owner's permission to build in a room          | controller         |

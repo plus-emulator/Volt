@@ -79,20 +79,21 @@ Create `/var/www/hotel/next/hotel-settings.json`:
 }
 ```
 
-| Setting            | What it is                                                                                    |
-| ------------------ | --------------------------------------------------------------------------------------------- |
-| `socketUrl`        | The emulator's WebSocket. Use the address in `socket.url` of Volt's `renderer-config.json`    |
-| `assetUrl`         | The folder given as `--assets`                                                                |
-| `furnitureIconUrl` | Furniture icons, `<class name>_icon.png`                                                      |
-| `imageUrl`         | Hotel images, with `album1584`, `catalogue`, `effects`, `newroom`, `reception` and `wallet`   |
-| `soundUrl`         | Hotel sounds, such as `credits.mp3`                                                           |
-| `sampleUrl`        | Songs and furniture sounds, `sound_machine_sample_<number>.mp3`                               |
-| `pluginUrls`       | Folders of plugins to load. `dist/plugins` holds the official ones, each with a `plugin.json` |
-| `themes`           | Themes a player may choose, each with a `title` and a `stylesheetUrl`                         |
-| `recycler`         | The recycler's `slotCount` and `ducketPrice`, as set in the emulator                          |
-| `logoutUrl`        | Optional: the page that logs a player out. Without it there is no Log out button              |
+| Setting            | What it is                                                                                                                                                                                                      |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `socketUrl`        | The emulator's WebSocket. Use the address in `socket.url` of Volt's `renderer-config.json`                                                                                                                      |
+| `assetUrl`         | The folder given as `--assets`                                                                                                                                                                                  |
+| `furnitureIconUrl` | Furniture icons, `<class name>_icon.png`                                                                                                                                                                        |
+| `imageUrl`         | Hotel images, with `album1584`, `catalogue`, `effects`, `newroom`, `reception` and `wallet`                                                                                                                     |
+| `soundUrl`         | Hotel sounds, such as `credits.mp3`                                                                                                                                                                             |
+| `sampleUrl`        | Songs and furniture sounds, `sound_machine_sample_<number>.mp3`                                                                                                                                                 |
+| `pluginUrls`       | Folders of plugins to load. `dist/plugins` holds the official ones, each with a `plugin.json`                                                                                                                   |
+| `themes`           | Themes a player may choose, each with a `title` and a `stylesheetUrl`                                                                                                                                           |
+| `recycler`         | The recycler's `slotCount` and `ducketPrice`, as set in the emulator                                                                                                                                            |
+| `logoutUrl`        | Optional: the page that logs a player out. Without it there is no Log out button                                                                                                                                |
+| `habboPagesUrl`    | Optional: the folder of Habbo pages, as in `habbopages.url` of Volt's `ui-config.json`. A link `habbopages/<path>` opens `<habboPagesUrl><path>` as plain text with links. Without it such links show a message |
 
-All settings but `logoutUrl` are required. An address may be relative to the page. Some plugins also need their server part in the emulator; without it they do not start.
+All settings but `logoutUrl` and `habboPagesUrl` are required. An address may be relative to the page. Some plugins also need their server part in the emulator; without it they do not start.
 
 ## 5. Serve the files
 

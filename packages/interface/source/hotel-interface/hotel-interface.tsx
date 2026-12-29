@@ -4,6 +4,7 @@ import { type Accessor, Errored, lazy, Match, Show, Switch } from 'solid-js';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { AnnouncementControls } from '../announcement-controls.ts';
 import type { CameraControls } from '../camera-controls.ts';
+import type { HabboPageControls } from '../habbo-page-controls.ts';
 import type { CatalogueControls, WarehouseCatalogueControls } from '../catalogue-controls.ts';
 import { followSource } from '../follow-source.ts';
 import type { FigureControls } from '../figure-controls.ts';
@@ -40,6 +41,7 @@ export interface HotelControls extends RoomControls {
   readonly announcements: AnnouncementControls;
   readonly camera: CameraControls;
   readonly connection: Accessor<ConnectionStatus>;
+  readonly habboPages: HabboPageControls;
   readonly logoutUrl: string | undefined;
   readonly market: MarketplaceControls;
   readonly navigation: NavigatorControls;

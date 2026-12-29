@@ -3,6 +3,7 @@ import { lazy } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import type { GroupControls } from '../group-controls.ts';
 import type { HabbiconControls } from '../habbicon-controls.ts';
+import type { HabboPageControls } from '../habbo-page-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { ProfileControls } from '../profile-controls.ts';
 import type { ProgressControls } from '../progress-controls.ts';
@@ -19,12 +20,14 @@ const DragonAdoptionPanel = lazy(() => import('../dragon-adoption-panel/dragon-a
 });
 const EarningsPanel = lazy(() => import('../earnings-panel/earnings-panel.tsx'), { export: 'EarningsPanel' });
 const GroupsPanel = lazy(() => import('../groups-panel/groups-panel.tsx'), { export: 'GroupsPanel' });
+const HabboPagePanel = lazy(() => import('../habbo-page-panel/habbo-page-panel.tsx'), { export: 'HabboPagePanel' });
 const HabbiconPanel = lazy(() => import('../habbicon-panel/habbicon-panel.tsx'), { export: 'HabbiconPanel' });
 const SafetyPanel = lazy(() => import('../safety-panel/safety-panel.tsx'), { export: 'SafetyPanel' });
 
 interface PlayerPanelsProps extends PanelToggles {
   readonly groups: GroupControls;
   readonly habbicons: HabbiconControls;
+  readonly habboPages: HabboPageControls;
   readonly navigation: NavigatorControls;
   readonly player: Player;
   readonly profile: ProfileControls;
@@ -46,6 +49,13 @@ export const PlayerPanels = (props: PlayerPanelsProps) => (
     </OpenedPanel>
     <OpenedPanel opening={props.openPanels.get('habbicons')}>
       <HabbiconPanel controls={props.habbicons} onClose={() => props.onToggle('habbicons')} />
+    </OpenedPanel>
+    <OpenedPanel opening={props.openPanels.get('habbo-page')}>
+      <HabboPagePanel
+        controls={props.habboPages}
+        path={props.openPanels.get('habbo-page')?.section ?? ''}
+        onClose={() => props.onToggle('habbo-page')}
+      />
     </OpenedPanel>
     <OpenProgress {...props} opening={props.openPanels.get('progress')} onClose={() => props.onToggle('progress')} />
     <OpenedPanel opening={props.openPanels.get('earnings')}>

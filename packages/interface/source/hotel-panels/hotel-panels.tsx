@@ -12,6 +12,7 @@ import type { EffectControls } from '../effect-controls.ts';
 import type { FloorPreviewOpener } from '../floor-preview.ts';
 import type { GroupControls } from '../group-controls.ts';
 import type { HabbiconControls } from '../habbicon-controls.ts';
+import type { HabboPageControls } from '../habbo-page-controls.ts';
 import type { MarketplaceControls } from '../marketplace-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { NewThingsControls } from '../new-things-controls.ts';
@@ -56,6 +57,7 @@ interface HotelPanelsProps {
   readonly effects: EffectControls;
   readonly groups: GroupControls;
   readonly habbicons: HabbiconControls;
+  readonly habboPages: HabboPageControls;
   readonly logoutUrl: string | undefined;
   readonly market: MarketplaceControls;
   readonly navigation: NavigatorControls;

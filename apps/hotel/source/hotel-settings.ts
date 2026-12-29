@@ -11,10 +11,12 @@ export interface HotelSettings {
   readonly themes: readonly Theme[];
   readonly recycler: RecyclerSettings;
   readonly logoutUrl?: string;
+  readonly habboPagesUrl?: string;
 }
 
 const LONGEST_WAIT_MILLISECONDS = 30_000;
 const SETTING_NAMES = ['socketUrl', 'assetUrl', 'furnitureIconUrl', 'imageUrl', 'soundUrl', 'sampleUrl'];
+const OPTIONAL_SETTING_NAMES = ['logoutUrl', 'habboPagesUrl'];
 
 const isRecyclerSettings = (value: unknown): value is RecyclerSettings =>
   typeof value === 'object' &&
@@ -34,7 +36,7 @@ const isTheme = (value: unknown): value is Theme =>
 
 const hasTexts = (settings: ReadonlyMap<string, unknown>): boolean =>
   SETTING_NAMES.every((name) => typeof settings.get(name) === 'string') &&
-  ['string', 'undefined'].includes(typeof settings.get('logoutUrl'));
+  OPTIONAL_SETTING_NAMES.every((name) => ['string', 'undefined'].includes(typeof settings.get(name)));
 
 const isHotelSettings = (value: unknown): value is HotelSettings => {
   if (typeof value !== 'object' || value === null) return false;

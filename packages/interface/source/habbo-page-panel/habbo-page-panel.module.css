@@ -1,0 +1,13 @@
+@layer components {
+  .page {
+    box-sizing: border-box;
+    inline-size: 26.125rem;
+    max-inline-size: 100%;
+    max-block-size: 30rem;
+    margin: 0;
+    padding: 0.5rem 0.75rem 0.75rem;
+    overflow-y: auto;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+}

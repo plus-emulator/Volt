@@ -11,6 +11,7 @@ import { createGroupControls } from './group-controls.ts';
 import { createHabbiconControls } from './habbicon-controls.ts';
 import { createHotelNewsControls } from './hotel-news-controls.ts';
 import type { HotelSettings } from './hotel-settings.ts';
+import { loadHabboPage } from './load-habbo-page.ts';
 import { loadMessageTexts } from './message-texts.ts';
 import { createNavigatorControls } from './navigator-controls.ts';
 import { createPreferenceControls } from './preference-controls.ts';
@@ -34,11 +35,21 @@ export interface ControlSources {
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
 }
 
-const createAnnouncementControls = ({ settings, stage, world }: ControlSources): HotelControls['announcements'] => ({
-  announcements: world.announcements,
-  links: stage.links,
-  loadMessageTexts: () => loadMessageTexts(`${settings.assetUrl}/packed/message-texts.txt`),
-  loadCarriedItemTitles: () => loadMessageTexts(`${settings.assetUrl}/packed/carried-item-titles.txt`),
+const createHotelTextControls = ({
+  settings,
+  stage,
+  world,
+}: ControlSources): Pick<HotelControls, 'announcements' | 'habboPages'> => ({
+  announcements: {
+    announcements: world.announcements,
+    links: stage.links,
+    loadMessageTexts: () => loadMessageTexts(`${settings.assetUrl}/packed/message-texts.txt`),
+    loadCarriedItemTitles: () => loadMessageTexts(`${settings.assetUrl}/packed/carried-item-titles.txt`),
+  },
+  habboPages: {
+    links: stage.links,
+    loadPage: async (path) => (settings.habboPagesUrl ? loadHabboPage(settings.habboPagesUrl, path) : undefined),
+  },
 });
 
 const createSafetyControls = ({
@@ -106,7 +117,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
   const preferences = createPreferenceControls(session, settings, createArrowWalking(sources));
   const profile = createProfileControls(sources);
   return {
-    announcements: createAnnouncementControls(sources),
+    ...createHotelTextControls(sources),
     ...createAvatarControls(sources),
     badges,
     building: stage.building,

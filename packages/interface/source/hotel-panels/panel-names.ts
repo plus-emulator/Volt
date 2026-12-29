@@ -11,6 +11,7 @@ export type PanelName =
   | 'furniture'
   | 'groups'
   | 'habbicons'
+  | 'habbo-page'
   | 'progress'
   | 'earnings'
   | 'safety'

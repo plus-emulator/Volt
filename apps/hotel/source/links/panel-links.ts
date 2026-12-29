@@ -27,6 +27,7 @@ export const createToolLinks = ({ openPanel, room }: LinkSources): LinkReaders =
     'furni-chooser': open('furniture'),
     games: open('snowstorm'),
     habbicons: open('habbicons'),
+    habbopages: (path) => () => openPanel('habbo-page', path.join('/')),
     'user-chooser': open('avatars', canUseChooser(room)),
     'wired-tools':
       ([action, page]) =>
