@@ -1,11 +1,10 @@
 import type { PetNames } from '@volt/interface';
-import { loadText } from './load-text.ts';
 
 const SECTION_SEPARATOR = '\f';
 const INDIVIDUAL_TYPES = new Set([15, 16]);
 
-export const loadPetNames = async (url: string): Promise<PetNames> => {
-  const [petSection = '', trickSection = ''] = (await loadText(url)).split(SECTION_SEPARATOR);
+export const readPetNames = (text: string): PetNames => {
+  const [petSection = '', trickSection = ''] = text.split(SECTION_SEPARATOR);
   const petNames = petSection.split('\n').map((line) => line.split('|'));
   const trickNames = trickSection.split('\n');
   const nameType = (typeId: number): string => petNames[typeId]?.[0] ?? '';

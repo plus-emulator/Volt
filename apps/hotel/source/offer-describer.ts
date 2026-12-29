@@ -9,6 +9,7 @@ interface OfferSources {
   readonly names: Promise<FurnitureNames>;
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
   readonly locateImage: (path: string) => string;
+  readonly onFailure: () => void;
 }
 
 const PATTERN_IMAGES: Readonly<Record<string, (variant: string) => string>> = {
@@ -26,8 +27,8 @@ const findFurniture = (product: CatalogueProduct | undefined): Parameters<Furnit
   return { kind: product.kind, typeId: product.typeId };
 };
 
-const loadProductTitles = async (url: string): Promise<ReadonlyMap<string, string>> => {
-  const lines = (await loadText(url)).split('\n');
+const loadProductTitles = async (url: string, onFailure: () => void): Promise<ReadonlyMap<string, string>> => {
+  const lines = (await loadText(url, onFailure)).split('\n');
   return new Map(
     lines.map((line) => {
       const separator = line.indexOf('|');
@@ -55,12 +56,14 @@ const createIconLocator = (
 };
 
 export const loadOfferDescriber = async (sources: OfferSources): Promise<OfferDescriber> => {
-  const { locateImage, packedUrl } = sources;
+  const { locateImage, onFailure, packedUrl } = sources;
   const [names, describeFurniture, titles, texts] = await Promise.all([
     sources.names,
     sources.loadDescriber(),
-    loadProductTitles(`${packedUrl}/product-titles.txt`),
-    sources.names.then((loadedNames) => loadFurnitureTexts(`${packedUrl}/furniture-descriptions.txt`, loadedNames)),
+    loadProductTitles(`${packedUrl}/product-titles.txt`, onFailure),
+    sources.names.then((loadedNames) =>
+      loadFurnitureTexts(`${packedUrl}/furniture-descriptions.txt`, loadedNames, onFailure),
+    ),
   ]);
   const locateIcon = createIconLocator(names, describeFurniture, locateImage);
   return ({ imagePath, productCode, products }) => {

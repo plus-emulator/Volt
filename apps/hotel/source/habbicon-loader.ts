@@ -1,23 +1,20 @@
 import type { BundleLoader } from '@volt/assets';
 import { type HabbiconArt, readHabbicons } from '@volt/scene';
+import { keepLoaded } from './keep-loaded.ts';
 
 export class HabbiconLoader {
-  readonly #loader: BundleLoader;
-  readonly #url: string;
-  #art: Promise<ReadonlyMap<number, HabbiconArt>> | undefined;
+  readonly #loadArt: () => Promise<ReadonlyMap<number, HabbiconArt>>;
 
   constructor(loader: BundleLoader, url: string) {
-    this.#loader = loader;
-    this.#url = url;
+    this.#loadArt = keepLoaded(async (forget) => {
+      const bundle = await loader.load(url);
+      if (bundle) return readHabbicons(bundle);
+      forget();
+      return new Map();
+    });
   }
 
   readonly load = async (habbiconId: number): Promise<HabbiconArt | undefined> => {
-    this.#art ??= this.#loadArt();
-    return (await this.#art).get(habbiconId);
+    return (await this.#loadArt()).get(habbiconId);
   };
-
-  async #loadArt(): Promise<ReadonlyMap<number, HabbiconArt>> {
-    const bundle = await this.#loader.load(this.#url);
-    return bundle ? readHabbicons(bundle) : new Map();
-  }
 }

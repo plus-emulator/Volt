@@ -2,8 +2,8 @@ import type { BuildingControls, FurnitureDescriber, FurniturePainterLoader, Pane
 import { isBillboard, type RoomScene } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
 import type { Inventory } from '@volt/world';
-import type { FurnitureTexts } from './furniture-texts.ts';
 import type { FurnitureUser } from './furniture-user.ts';
+import { keepLoaded } from './keep-loaded.ts';
 import type { ArtSources, RoomArt } from './room-art.ts';
 import type { RoomBuilder } from './room-builder.ts';
 
@@ -35,11 +35,10 @@ export const createBuildingControls = (sources: ControlSources): BuildingControl
     describer ??= sources.loadDescriber();
     return describer;
   };
-  let shopOffers: Promise<FurnitureTexts> | undefined;
-  const loadShopOffers = async (): Promise<FurnitureTexts> => {
+  const loadShopOffers = keepLoaded(async (forget) => {
     const { loadFurnitureTexts } = await import('./furniture-texts.ts');
-    return loadFurnitureTexts(`${artSources.assetUrl}/packed/shop-offer-ids.txt`, await artSources.names);
-  };
+    return loadFurnitureTexts(`${artSources.assetUrl}/packed/shop-offer-ids.txt`, await artSources.names, forget);
+  });
   return {
     inventory,
     isCarrying: builder.isCarrying,
@@ -63,8 +62,7 @@ export const createBuildingControls = (sources: ControlSources): BuildingControl
     },
     saveBillboard: (furnitureId, billboard) => session.furnitureSettings.changeBillboard(furnitureId, billboard),
     loadShopOffer: async ({ kind, typeId }) => {
-      shopOffers ??= loadShopOffers();
-      const offers = await shopOffers;
+      const offers = await loadShopOffers();
       return Number(offers[kind].get(typeId)) || undefined;
     },
     openShopOffer: (offerId) => followLink(`catalog/open/offerId/${offerId}`),

@@ -1,7 +1,8 @@
-import type { BadgeControls, BadgeDescriber } from '@volt/interface';
+import type { BadgeControls } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
 import type { Badges } from '@volt/world';
-import { loadBadgeDescriber } from './badge-describer.ts';
+import { createBadgeDescriber } from './badge-describer.ts';
+import { keepText } from './keep-loaded.ts';
 
 interface BadgeSources {
   readonly badges: Badges;
@@ -11,19 +12,13 @@ interface BadgeSources {
 }
 
 export const createBadgeControls = ({ assetUrl, badges, locateBadge, session }: BadgeSources): BadgeControls => {
-  let describer: Promise<BadgeDescriber> | undefined;
-  let achievementDescriber: Promise<BadgeDescriber> | undefined;
+  const keepDescriber = (fileName: string) =>
+    keepText(`${assetUrl}/packed/${fileName}`, (texts) => createBadgeDescriber(texts, badges));
   return {
     badges,
     locateBadge,
-    loadDescriber: () => {
-      describer ??= loadBadgeDescriber(`${assetUrl}/packed/badge-texts.txt`, badges);
-      return describer;
-    },
-    loadAchievementDescriber: () => {
-      achievementDescriber ??= loadBadgeDescriber(`${assetUrl}/packed/achievement-texts.txt`, badges);
-      return achievementDescriber;
-    },
+    loadDescriber: keepDescriber('badge-texts.txt'),
+    loadAchievementDescriber: keepDescriber('achievement-texts.txt'),
     requestOwned: session.belongings.badges.requestOwned,
     requestWorn: session.belongings.badges.requestWorn,
     wear: session.belongings.badges.wear,

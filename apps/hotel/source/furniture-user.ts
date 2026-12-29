@@ -1,7 +1,7 @@
 import type { FurnitureArt, FurniturePurpose, RoomScene, TouchedFurniture } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
 import type { FurnitureContents, FurnitureReference, Player, Room } from '@volt/world';
-import type { FurnitureUses } from './furniture-uses.ts';
+import { keepLoaded } from './keep-loaded.ts';
 import { SCORE_STEPS } from './score-steps.ts';
 
 export interface UserOptions {
@@ -24,7 +24,10 @@ const BUILDER_PURPOSES: ReadonlySet<FurniturePurpose> = new Set([
 
 export class FurnitureUser {
   readonly #options: UserOptions;
-  #uses: Promise<FurnitureUses> | undefined;
+  readonly #loadUses = keepLoaded(async () => {
+    const { FurnitureUses } = await import('./furniture-uses.ts');
+    return new FurnitureUses(this.#options);
+  });
 
   constructor(options: UserOptions) {
     this.#options = options;
@@ -63,13 +66,7 @@ export class FurnitureUser {
   };
 
   async #usePurpose(furniture: TouchedFurniture, art: FurnitureArt, purpose: FurniturePurpose): Promise<void> {
-    this.#uses ??= this.#loadUses();
-    (await this.#uses).use(furniture, art, purpose);
-  }
-
-  async #loadUses(): Promise<FurnitureUses> {
-    const { FurnitureUses } = await import('./furniture-uses.ts');
-    return new FurnitureUses(this.#options);
+    (await this.#loadUses()).use(furniture, art, purpose);
   }
 
   #isOwn(id: number): boolean {

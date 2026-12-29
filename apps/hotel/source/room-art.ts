@@ -27,11 +27,11 @@ import {
   type SurfacePatterns,
   Wardrobe,
 } from '@volt/scene';
-import { loadArtNames } from './art-names.ts';
 import { type FurnitureNames, nameFurnitureIcon } from './furniture-names.ts';
 import { FurniturePictures } from './furniture-pictures.ts';
 import type { GroupBadgeComposer } from './group-badge-composer.ts';
 import type { HabbiconLoader } from './habbicon-loader.ts';
+import { keepText } from './keep-loaded.ts';
 import { loadText } from './load-text.ts';
 import { paintImage } from './paint-image.ts';
 import { paintPortrait } from './paint-portrait.ts';
@@ -64,6 +64,8 @@ export interface ArtSources {
 
 type Likeness = Pick<Avatar, 'figure' | 'kind'>;
 
+const readLines = (text: string): readonly string[] => text.split('\n');
+
 export const loadWardrobe = async (url: string): Promise<Wardrobe> =>
   new Wardrobe(JSON.parse((await loadText(url)) || '{}'));
 
@@ -83,8 +85,8 @@ export class RoomArt {
   readonly #dances = new RecentArt<Promise<Dance>>();
   readonly #landscapes = new RecentArt<Promise<Landscape | undefined>>();
 
-  #effectNames: Promise<readonly string[]> | undefined;
-  #petNames: Promise<readonly string[]> | undefined;
+  readonly #loadEffectNames: () => Promise<readonly string[]>;
+  readonly #loadPetNames: () => Promise<readonly string[]>;
 
   constructor(sources: ArtSources) {
     const { assetUrl, badgeComposer, furnitureIconUrl, habbicons, loader, locateBadge, names, wardrobe } = sources;
@@ -101,6 +103,8 @@ export class RoomArt {
     this.#loader = loader;
     this.#names = names;
     this.#wardrobe = wardrobe;
+    this.#loadEffectNames = keepText(`${assetUrl}/packed/effect-names.txt`, readLines);
+    this.#loadPetNames = keepText(`${assetUrl}/packed/pet-names.txt`, readLines);
   }
 
   leaveRoom(): void {
@@ -139,15 +143,13 @@ export class RoomArt {
 
   readonly loadEffect = (effectNumber: number): Promise<AvatarEffect | undefined> =>
     this.#effects.find(String(effectNumber), async () => {
-      this.#effectNames ??= loadArtNames(`${this.#assetUrl}/packed/effect-names.txt`);
-      const name = (await this.#effectNames)[effectNumber];
+      const name = (await this.#loadEffectNames())[effectNumber];
       return name ? readAvatarEffect(name, await this.#loadBundle('effect', name)) : undefined;
     });
 
   readonly loadPetArt = (typeId: number): Promise<PetArt | undefined> =>
     this.#petArt.find(String(typeId), async () => {
-      this.#petNames ??= loadArtNames(`${this.#assetUrl}/packed/pet-names.txt`);
-      const name = (await this.#petNames)[typeId];
+      const name = (await this.#loadPetNames())[typeId];
       return name ? readPetArt(name, await this.#loadBundle('pet', name)) : undefined;
     });
 

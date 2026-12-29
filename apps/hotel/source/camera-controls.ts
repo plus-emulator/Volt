@@ -1,12 +1,8 @@
-import type { CameraControls, HotelControls, PhotoEffect } from '@volt/interface';
+import type { CameraControls, HotelControls } from '@volt/interface';
 import { addStylesheet } from './add-stylesheet.ts';
 import type { ControlSources } from './hotel-controls.ts';
+import { keepText } from './keep-loaded.ts';
 import { PLAIN_ZOOM_LEVEL } from './room-zoom.ts';
-
-const loadEffects = async (assetUrl: string): Promise<readonly PhotoEffect[]> => {
-  const { loadPhotoEffects } = await import('./photo-effects.ts');
-  return loadPhotoEffects(`${assetUrl}/packed/photo-effects.txt`);
-};
 
 export const createCameraControls = (
   { session, settings, stage, world }: ControlSources,
@@ -14,7 +10,6 @@ export const createCameraControls = (
 ): CameraControls => {
   const { camera: commands } = session;
   let isArtAdded = false;
-  let effects: Promise<readonly PhotoEffect[]> | undefined;
   return {
     camera: world.camera,
     progress: world.progress,
@@ -32,10 +27,10 @@ export const createCameraControls = (
     },
     commands,
     requestAchievements: session.progress.requestAchievements,
-    loadPhotoEffects: () => {
-      effects ??= loadEffects(settings.assetUrl);
-      return effects;
-    },
+    loadPhotoEffects: keepText(`${settings.assetUrl}/packed/photo-effects.txt`, async (text) => {
+      const { readPhotoEffects } = await import('./photo-effects.ts');
+      return readPhotoEffects(text);
+    }),
     locateImage,
   };
 };

@@ -10,7 +10,5 @@ const readEffect = (line: string, position: number): PhotoEffect => {
   return { ...description, kind: kind === 'frame' ? 'frame' : 'texture', blend };
 };
 
-export const loadPhotoEffects = async (url: string): Promise<readonly PhotoEffect[]> => {
-  const response = await fetch(url);
-  return response.ok ? (await response.text()).split('\n').map(readEffect) : [];
-};
+export const readPhotoEffects = (text: string): readonly PhotoEffect[] =>
+  text === '' ? [] : text.split('\n').map(readEffect);

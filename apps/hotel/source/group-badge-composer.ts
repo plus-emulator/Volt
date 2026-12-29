@@ -1,6 +1,7 @@
 import type { BundleLoader } from '@volt/assets';
 import { type BadgePartAssets, composeGroupBadge, readSpriteAssets, type SpriteImage } from '@volt/scene';
 import type { BadgeKit, Groups } from '@volt/world';
+import { keepLoaded } from './keep-loaded.ts';
 
 interface ComposerOptions {
   readonly assetUrl: string;
@@ -12,7 +13,7 @@ interface ComposerOptions {
 export class GroupBadgeComposer {
   readonly #options: ComposerOptions;
   #badgeKit: Promise<BadgeKit> | undefined;
-  #assets: Promise<BadgePartAssets> | undefined;
+  readonly #loadAssets = keepLoaded((forget) => this.#loadBadgeParts(forget));
 
   constructor(options: ComposerOptions) {
     this.#options = options;
@@ -24,8 +25,7 @@ export class GroupBadgeComposer {
   };
 
   readonly compose = async (code: string): Promise<SpriteImage> => {
-    this.#assets ??= this.#loadAssets();
-    const [badgeKit, assets] = await Promise.all([this.loadBadgeKit(), this.#assets]);
+    const [badgeKit, assets] = await Promise.all([this.loadBadgeKit(), this.#loadAssets()]);
     return composeGroupBadge(code, badgeKit, assets);
   };
 
@@ -41,9 +41,11 @@ export class GroupBadgeComposer {
     });
   }
 
-  async #loadAssets(): Promise<BadgePartAssets> {
+  async #loadBadgeParts(forget: () => void): Promise<BadgePartAssets> {
     const { assetUrl, loader } = this.#options;
     const bundle = await loader.load(`${assetUrl}/packed/group-badge.volt`);
-    return bundle ? readSpriteAssets(bundle) : new Map();
+    if (bundle) return readSpriteAssets(bundle);
+    forget();
+    return new Map();
   }
 }

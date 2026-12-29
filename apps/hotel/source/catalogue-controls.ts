@@ -15,6 +15,7 @@ import type {
 import type { HotelSession } from '@volt/session';
 import type { Catalogue, Club, Player, Purse, RoomEvents, TargetedOffers } from '@volt/world';
 import { createPaletteLoader } from './contents-controls.ts';
+import { keepLoaded } from './keep-loaded.ts';
 import type { ArtSources } from './room-art.ts';
 
 interface CatalogueSources {
@@ -49,23 +50,22 @@ const openLazyPreview = async (
   return openProductPreview(container, { artSources, findFigure: () => player.details?.figure ?? PLAIN_FIGURE });
 };
 
-const loadDescriberOfOffers = async ({
-  artSources,
-  loadDescriber,
-  locateImage,
-}: CatalogueSources): Promise<OfferDescriber> => {
+const loadDescriberOfOffers = async (
+  { artSources, loadDescriber, locateImage }: CatalogueSources,
+  onFailure: () => void,
+): Promise<OfferDescriber> => {
   const { loadOfferDescriber } = await import('./offer-describer.ts');
   return loadOfferDescriber({
     packedUrl: `${artSources.assetUrl}/packed`,
     names: artSources.names,
     loadDescriber,
     locateImage,
+    onFailure,
   });
 };
 
 export const createCatalogueControls = (sources: CatalogueSources): CatalogueControls => {
   const { artSources, catalogue, locateImage, purse, session } = sources;
-  let describer: Promise<OfferDescriber> | undefined;
   return {
     title: 'Shop',
     catalogue,
@@ -92,10 +92,7 @@ export const createCatalogueControls = (sources: CatalogueSources): CatalogueCon
     loadPetNames: sources.loadPetNames,
     loadFigureImage: sources.view.loadFigureImage,
     redeemVoucher: (code) => session.shop.catalogue.redeemVoucher(code),
-    loadOfferDescriber: () => {
-      describer ??= loadDescriberOfOffers(sources);
-      return describer;
-    },
+    loadOfferDescriber: keepLoaded((forget) => loadDescriberOfOffers(sources, forget)),
     loadOfferTitles: sources.loadOfferTitles,
     openPreview: (container) => openLazyPreview(container, sources),
   };
