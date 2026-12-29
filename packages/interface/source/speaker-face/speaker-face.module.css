@@ -11,6 +11,7 @@
     padding-block-end: 0.0625rem;
     border-inline-end: 0.0625rem solid var(--color-bubble-border);
     border-radius: calc(var(--radius-bubble) - 0.0625rem) 0 0 calc(var(--radius-bubble) - 0.0625rem);
+    background: var(--shirt-color);
     overflow: hidden;
   }
 

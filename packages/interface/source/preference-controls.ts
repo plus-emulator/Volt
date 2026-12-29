@@ -1,8 +1,12 @@
-import type { OnlineNotice, Preferences } from '@volt/world';
+import type { ChatDisplay, OnlineNotice, Preferences } from '@volt/world';
 
 export interface PreferenceControls {
   readonly preferences: Preferences;
   readonly saveVolumes: () => void;
   readonly chooseOnlineNotice: (onlineNotice: OnlineNotice) => void;
+  readonly changeChatDisplay: (change: Partial<Omit<ChatDisplay, 'textSize'>>) => void;
+  readonly chooseTextSize: (textSize: number) => void;
+  readonly chooseBubbleStyle: (bubbleStyle: number) => void;
+  readonly loadChoosableBubbles: () => Promise<readonly number[]>;
   readonly ignoreInvitations: (isIgnoring: boolean) => void;
 }

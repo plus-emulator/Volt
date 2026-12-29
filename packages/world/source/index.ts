@@ -141,7 +141,18 @@ export { type NamedPlayer, Ownership, type SettingsRefusal } from './ownership.t
 export { findThumbnailPath, type Photo, readPhoto } from './photo.ts';
 export { Player, type PlayerDetails } from './player.ts';
 export { OpenGroup } from './open-group.ts';
-export { ONLINE_NOTICES, type OnlineNotice, Preferences, type SoundChannel, type Volumes } from './preferences.ts';
+export {
+  BUBBLE_WIDTHS,
+  type BubbleWidth,
+  CHAT_SPEEDS,
+  type ChatDisplay,
+  type ChatSpeed,
+  ONLINE_NOTICES,
+  type OnlineNotice,
+  Preferences,
+  type SoundChannel,
+  type Volumes,
+} from './preferences.ts';
 export { type PlayerProfile, Profile, type RelationshipSummary } from './profile.ts';
 export { Progress, type ProgressNews } from './progress.ts';
 export { type Price, Purse } from './purse.ts';

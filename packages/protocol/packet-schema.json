@@ -2141,6 +2141,12 @@
       "fields": {
         "category": "byte"
       }
+    },
+    "bubbleStylesAllowed": {
+      "header": 9340,
+      "fields": {
+        "styleIds": "integer[]"
+      }
     }
   },
   "outgoing": {
@@ -3473,6 +3479,22 @@
       "header": 1671,
       "fields": {
         "category": "byte"
+      }
+    },
+    "chooseBubbleStyle": {
+      "header": 2054,
+      "fields": {
+        "styleId": "integer",
+        "textSize": "integer"
+      }
+    },
+    "changeChatDisplay": {
+      "header": 3231,
+      "fields": {
+        "hasOldChat": "boolean",
+        "mode": "integer",
+        "bubbleWidth": "integer",
+        "speed": "integer"
       }
     }
   }

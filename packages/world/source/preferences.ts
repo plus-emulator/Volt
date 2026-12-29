@@ -11,10 +11,28 @@ export const ONLINE_NOTICES = ['everyone', 'relationships', 'nobody'] as const;
 
 export type OnlineNotice = (typeof ONLINE_NOTICES)[number];
 
+export const BUBBLE_WIDTHS = ['wide', 'normal', 'thin'] as const;
+
+export type BubbleWidth = (typeof BUBBLE_WIDTHS)[number];
+
+export const CHAT_SPEEDS = ['fast', 'normal', 'slow'] as const;
+
+export type ChatSpeed = (typeof CHAT_SPEEDS)[number];
+
+export interface ChatDisplay {
+  readonly bubbleWidth: BubbleWidth;
+  readonly isLineByLine: boolean;
+  readonly speed: ChatSpeed;
+  readonly textSize: number;
+}
+
 export class Preferences {
   #volumes: Volumes = { hotel: 100, furniture: 100, music: 100, wired: 100 };
   #isIgnoringInvitations = false;
   #onlineNotice: OnlineNotice = 'everyone';
+  #chatDisplay: ChatDisplay = { bubbleWidth: 'normal', isLineByLine: false, speed: 'normal', textSize: 0 };
+  #allowedBubbleStyles: ReadonlySet<number> = new Set();
+  #bubbleStyle: number | undefined;
   readonly #listeners = new Set<() => void>();
 
   get volumes(): Volumes {
@@ -27,6 +45,18 @@ export class Preferences {
 
   get onlineNotice(): OnlineNotice {
     return this.#onlineNotice;
+  }
+
+  get chatDisplay(): ChatDisplay {
+    return this.#chatDisplay;
+  }
+
+  get allowedBubbleStyles(): ReadonlySet<number> {
+    return this.#allowedBubbleStyles;
+  }
+
+  get bubbleStyle(): number | undefined {
+    return this.#bubbleStyle;
   }
 
   subscribe(listener: () => void): () => void {
@@ -46,6 +76,21 @@ export class Preferences {
 
   chooseOnlineNotice(onlineNotice: OnlineNotice): void {
     this.#onlineNotice = onlineNotice;
+    this.#announce();
+  }
+
+  changeChatDisplay(change: Partial<ChatDisplay>): void {
+    this.#chatDisplay = { ...this.#chatDisplay, ...change };
+    this.#announce();
+  }
+
+  allowBubbleStyles(styleIds: Iterable<number>): void {
+    this.#allowedBubbleStyles = new Set(styleIds);
+    this.#announce();
+  }
+
+  chooseBubbleStyle(bubbleStyle: number): void {
+    this.#bubbleStyle = bubbleStyle;
     this.#announce();
   }
 

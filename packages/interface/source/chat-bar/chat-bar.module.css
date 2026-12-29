@@ -1,6 +1,8 @@
 @layer components {
   .bar {
     position: absolute;
+    display: flex;
+    gap: 0.25rem;
     inset-block-end: calc(env(safe-area-inset-bottom) + 4rem);
     inset-inline: 0;
     inline-size: min(25rem, 100% - 2rem);
@@ -15,7 +17,8 @@
 
   .field {
     box-sizing: border-box;
-    inline-size: 100%;
+    flex: 1;
+    min-inline-size: 0;
     padding: 0.5rem 0.75rem;
     border: 0.0625rem solid var(--color-field-border);
     border-radius: var(--radius-field);

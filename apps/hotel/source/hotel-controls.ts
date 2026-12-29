@@ -6,6 +6,7 @@ import { createGroupControls } from './group-controls.ts';
 import type { HotelSettings } from './hotel-settings.ts';
 import { loadMessageTexts } from './message-texts.ts';
 import { createNavigatorControls } from './navigator-controls.ts';
+import { createPreferenceControls } from './preference-controls.ts';
 import { createProgressControls } from './progress-controls.ts';
 import type { ArtSources } from './room-art.ts';
 import type { RoomStage } from './room-stage.ts';
@@ -55,7 +56,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     panelRequest: stage.panelRequest,
     picking: stage.picking,
     player: world.player,
-    preferences: session.preferences,
+    preferences: createPreferenceControls({ session, bubbleUrl: `${assetUrl}/packed/bubbles` }),
     profile: { profile: world.profile, open: session.profile.open },
     room: world.room,
     selection: stage.selection,

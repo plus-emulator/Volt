@@ -1,18 +1,25 @@
-import type { Room } from '@volt/world';
+import type { Preferences, Room } from '@volt/world';
 import { createSignal, For, onCleanup } from 'solid-js';
 import { ChatBubble } from '../chat-bubble/chat-bubble.tsx';
+import { followSource } from '../follow-source.ts';
 import type { RoomView } from '../room-view.ts';
 import { BubbleFlow } from './bubble-flow.ts';
+import { describeChatDisplay } from './describe-chat-display.ts';
 import styles from './chat-log.module.css';
 
 interface ChatLogProps {
   readonly room: Room;
+  readonly preferences: Preferences;
   readonly view: RoomView;
 }
 
 export const ChatLog = (props: ChatLogProps) => {
   const [log, setLog] = createSignal<HTMLElement>();
-  const flow = new BubbleFlow(() => log()?.clientHeight ?? 0);
+  const display = followSource(props.preferences, (source) => source.chatDisplay);
+  const flow = new BubbleFlow({
+    findHighestRise: () => log()?.clientHeight ?? 0,
+    readDisplay: () => props.preferences.chatDisplay,
+  });
   const stopFollowing = props.room.subscribe((change) => {
     if (change.kind !== 'speech') return;
     const { speech } = change;
@@ -29,7 +36,7 @@ export const ChatLog = (props: ChatLogProps) => {
       class={styles['log']}
       role="log"
       aria-label="Chat"
-      style={{ translate: `${props.view.cameraShift().x}px` }}
+      style={{ ...describeChatDisplay(display()), translate: `${props.view.cameraShift().x}px` }}
     >
       <For each={flow.speeches()}>
         {(speech) => (

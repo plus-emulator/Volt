@@ -1142,3 +1142,22 @@ export const encodeRequestEarnings = (): Uint8Array<ArrayBuffer> => new PacketWr
 
 export const encodeClaimEarnings = (packet: { readonly category: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(1671).writeByte(packet.category).finish();
+
+export const encodeChooseBubbleStyle = (packet: {
+  readonly styleId: number;
+  readonly textSize: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2054).writeInteger(packet.styleId).writeInteger(packet.textSize).finish();
+
+export const encodeChangeChatDisplay = (packet: {
+  readonly hasOldChat: boolean;
+  readonly mode: number;
+  readonly bubbleWidth: number;
+  readonly speed: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3231)
+    .writeBoolean(packet.hasOldChat)
+    .writeInteger(packet.mode)
+    .writeInteger(packet.bubbleWidth)
+    .writeInteger(packet.speed)
+    .finish();

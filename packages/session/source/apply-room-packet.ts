@@ -4,6 +4,7 @@ import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 import { EXPRESSION_NAMES } from './expression-names.ts';
 import { readAvatarStatus, readPetGesture, readSignNumber } from './read-avatar-status.ts';
 import { readRoomPolicies } from './read-room-policies.ts';
+import { readSpeech } from './read-speech.ts';
 
 const WRONG_PASSWORD_ERROR = -100_002;
 const REFUSALS_BY_REASON: Readonly<Record<number, RoomRefusal>> = { 1: 'full', 4: 'banned', 5: 'blocked' };
@@ -130,9 +131,9 @@ const ROOM_PACKET_APPLIERS: PacketAppliers<Room> = {
     room.changeAvatar(roomIndex, { achievementScore, figure, gender, motto }),
   avatarChangedGroup: (room, { groupId, groupName, roomIndex }) => room.changeAvatar(roomIndex, { groupId, groupName }),
   avatarRemoved: (room, { roomIndex }) => room.removeAvatar(roomIndex),
-  avatarSpoke: (room, { gesture, roomIndex, text }) => room.speak(roomIndex, { gesture, text, volume: 'talk' }),
-  avatarShouted: (room, { gesture, roomIndex, text }) => room.speak(roomIndex, { gesture, text, volume: 'shout' }),
-  avatarWhispered: (room, { gesture, roomIndex, text }) => room.speak(roomIndex, { gesture, text, volume: 'whisper' }),
+  avatarSpoke: (room, packet) => room.speak(packet.roomIndex, readSpeech(packet, 'talk')),
+  avatarShouted: (room, packet) => room.speak(packet.roomIndex, readSpeech(packet, 'shout')),
+  avatarWhispered: (room, packet) => room.speak(packet.roomIndex, readSpeech(packet, 'whisper')),
 };
 
 export const applyRoomPacket = <Kind extends keyof PacketByKind>(

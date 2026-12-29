@@ -1,11 +1,22 @@
 import {
+  encodeChangeChatDisplay,
   encodeChangeVolumes,
+  encodeChooseBubbleStyle,
   encodeChooseOnlineNotice,
   encodeIgnoreInvitations,
   encodeRequestPreferences,
 } from '@volt/protocol';
-import { ONLINE_NOTICES, type OnlineNotice, type Preferences } from '@volt/world';
+import {
+  BUBBLE_WIDTHS,
+  CHAT_SPEEDS,
+  type ChatDisplay,
+  ONLINE_NOTICES,
+  type OnlineNotice,
+  type Preferences,
+} from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
+
+const SAME_BUBBLE_STYLE = -1;
 
 export class PreferenceCommands {
   readonly preferences: Preferences;
@@ -27,6 +38,29 @@ export class PreferenceCommands {
   readonly chooseOnlineNotice = (onlineNotice: OnlineNotice): void => {
     this.preferences.chooseOnlineNotice(onlineNotice);
     this.#send(encodeChooseOnlineNotice({ choice: ONLINE_NOTICES.indexOf(onlineNotice) }));
+  };
+
+  readonly changeChatDisplay = (change: Partial<Omit<ChatDisplay, 'textSize'>>): void => {
+    this.preferences.changeChatDisplay(change);
+    const { bubbleWidth, isLineByLine, speed } = this.preferences.chatDisplay;
+    this.#send(
+      encodeChangeChatDisplay({
+        hasOldChat: false,
+        mode: isLineByLine ? 1 : 0,
+        bubbleWidth: BUBBLE_WIDTHS.indexOf(bubbleWidth),
+        speed: CHAT_SPEEDS.indexOf(speed),
+      }),
+    );
+  };
+
+  readonly chooseTextSize = (textSize: number): void => {
+    this.preferences.changeChatDisplay({ textSize });
+    this.#send(encodeChooseBubbleStyle({ styleId: SAME_BUBBLE_STYLE, textSize }));
+  };
+
+  readonly chooseBubbleStyle = (styleId: number): void => {
+    this.preferences.chooseBubbleStyle(styleId);
+    this.#send(encodeChooseBubbleStyle({ styleId, textSize: this.preferences.chatDisplay.textSize }));
   };
 
   readonly ignoreInvitations = (isIgnoring: boolean): void => {

@@ -13,7 +13,7 @@ export const SpeakerFace = (props: SpeakerFaceProps) => {
   return (
     <Show when={portrait()}>
       {(shown) => (
-        <span class={styles['backdrop']} style={{ 'background-color': shown().shirtColor }}>
+        <span class={styles['backdrop']} data-face style={{ '--shirt-color': shown().shirtColor }}>
           <canvas ref={(canvas) => paintCanvas(canvas, shown().face)} class={styles['face']} />
         </span>
       )}

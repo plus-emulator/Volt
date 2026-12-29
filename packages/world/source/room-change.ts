@@ -1,3 +1,4 @@
+import type { BubbleWidth } from './preferences.ts';
 import type { Avatar, Expression } from './avatar.ts';
 import type { FurnitureReference } from './furniture.ts';
 import type { RoomGroup } from './group.ts';
@@ -41,6 +42,10 @@ export interface Speech {
   readonly text: string;
   readonly volume: 'whisper' | 'talk' | 'shout';
   readonly gesture: number;
+  readonly bubbleStyle: number;
+  readonly bubbleWidth: BubbleWidth | undefined;
+  readonly isNameHidden: boolean;
+  readonly audienceNumber: number;
 }
 
 export type RoomChange =

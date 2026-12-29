@@ -8,7 +8,7 @@ const HAB_HEADER_BYTES = 20;
 const SHORT_BYTES = 2;
 const LONG_BYTES = 4;
 
-interface BundleFile {
+export interface BundleFile {
   readonly name: string;
   readonly content: Buffer;
 }
@@ -19,7 +19,7 @@ export interface SourceBundle {
   readonly picture: Picture | undefined;
 }
 
-const readHabFiles = (bundle: Buffer): readonly BundleFile[] => {
+export const readHabFiles = (bundle: Buffer): readonly BundleFile[] => {
   if (!bundle.toString('latin1').startsWith(HAB_SIGNATURE)) throw new Error('The file is not a HAB bundle');
   const payloadStart = HAB_HEADER_BYTES + bundle.readUInt32LE(8);
   const index: unknown = JSON.parse(inflateSync(bundle.subarray(HAB_HEADER_BYTES, payloadStart)).toString());

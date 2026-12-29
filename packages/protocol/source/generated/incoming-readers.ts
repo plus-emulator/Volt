@@ -2012,5 +2012,7 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
     [197, (reader) => ({ kind: 'earningsClaimed', category: reader.readByte(), isPaid: reader.readBoolean() })],
 
     [505, (reader) => ({ kind: 'earningsAdded', category: reader.readByte() })],
+
+    [9340, (reader) => ({ kind: 'bubbleStylesAllowed', styleIds: reader.readList((entry) => entry.readInteger()) })],
   ],
 );

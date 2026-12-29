@@ -1,14 +1,18 @@
-import { createEffect, onSettled } from 'solid-js';
+import { createEffect, type Element as SolidElement, onSettled } from 'solid-js';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import styles from './chat-bar.module.css';
 import { type ChatControls, takeChatKey } from './take-chat-key.ts';
+
+interface ChatBarProps extends ChatControls {
+  readonly children: SolidElement;
+}
 
 const LONGEST_MESSAGE = 200;
 const NO_PLACE = {};
 
 const isTypingElsewhere = (): boolean => document.activeElement?.matches('input, textarea, [contenteditable]') ?? false;
 
-export const ChatBar = (props: ChatControls) => {
+export const ChatBar = (props: ChatBarProps) => {
   const { avatar, contributions, field } = props;
 
   const focusField = ({ ctrlKey, key, metaKey }: KeyboardEvent): void => {
@@ -54,6 +58,7 @@ export const ChatBar = (props: ChatControls) => {
         onBlur={() => field.changeFocus(false)}
         onKeyDown={(event) => takeChatKey(event, props)}
       />
+      {props.children}
     </div>
   );
 };

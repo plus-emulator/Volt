@@ -192,3 +192,6 @@ Use these words in names. Do not use the words in the last column for the same t
 | calendar door   | One day of a calendar, with a reward behind it     | window             |
 | badge ranking   | The players with the most badges                   | leaderboard        |
 | earnings        | Currency that waits until the player claims it     | vault, income      |
+| bubble          | The shape around one line of chat                  | balloon            |
+| bubble style    | The look of a bubble, chosen by number             | skin, theme        |
+| audience        | The players who can see a line of chat             | receivers          |

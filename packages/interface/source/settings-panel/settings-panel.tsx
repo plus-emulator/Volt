@@ -9,6 +9,7 @@ import { Panel } from '../panel/panel.tsx';
 import { PanelBody } from '../panel-body/panel-body.tsx';
 import type { PreferenceControls } from '../preference-controls.ts';
 import { SelectField, type SelectOption } from '../select-field/select-field.tsx';
+import { ChatSettings } from './chat-settings.tsx';
 
 interface SettingsPanelProps {
   readonly controls: PreferenceControls;
@@ -58,6 +59,7 @@ export const SettingsPanel = (props: SettingsPanelProps) => {
           value={onlineNotice()}
           onChange={chooseOnlineNotice}
         />
+        <ChatSettings controls={props.controls} />
         <CheckField title="Ignore invitations" isChecked={isIgnoringInvitations()} onChange={ignoreInvitations} />
         <For each={settings()}>
           {({ isOn, onChange, title }) => <CheckField title={title} isChecked={isOn()} onChange={onChange} />}

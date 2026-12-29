@@ -1,5 +1,7 @@
-import { ONLINE_NOTICES, type Preferences } from '@volt/world';
+import { BUBBLE_WIDTHS, CHAT_SPEEDS, ONLINE_NOTICES, type Preferences } from '@volt/world';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+
+const LINE_BY_LINE = 1;
 
 const PREFERENCES_PACKET_APPLIERS: PacketAppliers<Preferences> = {
   preferencesListed: (preferences, packet) => {
@@ -12,7 +14,14 @@ const PREFERENCES_PACKET_APPLIERS: PacketAppliers<Preferences> = {
     });
     preferences.ignoreInvitations(isIgnoringInvitations);
     preferences.chooseOnlineNotice(ONLINE_NOTICES[onlineNotice] ?? 'everyone');
+    preferences.changeChatDisplay({
+      bubbleWidth: BUBBLE_WIDTHS[packet.bubbleWidth] ?? 'normal',
+      isLineByLine: packet.chatMode === LINE_BY_LINE,
+      speed: CHAT_SPEEDS[packet.scrollSpeed] ?? 'normal',
+      textSize: packet.chatSize,
+    });
   },
+  bubbleStylesAllowed: (preferences, { styleIds }) => preferences.allowBubbleStyles(styleIds),
 };
 
 export const applyPreferencesPacket = <Kind extends keyof PacketByKind>(

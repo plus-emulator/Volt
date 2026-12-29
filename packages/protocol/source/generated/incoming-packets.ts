@@ -2012,6 +2012,11 @@ export interface EarningsAddedPacket {
   readonly category: number;
 }
 
+export interface BubbleStylesAllowedPacket {
+  readonly kind: 'bubbleStylesAllowed';
+  readonly styleIds: readonly number[];
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -2229,4 +2234,5 @@ export type IncomingPacket =
   | BadgeRankingListedPacket
   | EarningsListedPacket
   | EarningsClaimedPacket
-  | EarningsAddedPacket;
+  | EarningsAddedPacket
+  | BubbleStylesAllowedPacket;

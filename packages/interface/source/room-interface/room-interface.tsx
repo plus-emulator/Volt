@@ -1,9 +1,11 @@
 import { AvatarParts } from '../avatar-parts/avatar-parts.tsx';
+import { OpenBubblePicker } from '../bubble-picker/open-bubble-picker.tsx';
 import { ChatBar } from '../chat-bar/chat-bar.tsx';
 import { ChatLog } from '../chat-log/chat-log.tsx';
 import { DoorbellCard } from '../doorbell-card/doorbell-card.tsx';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
+import type { PreferenceControls } from '../preference-controls.ts';
 import type { RoomControls } from '../room-controls.ts';
 import { RoomNotices } from '../room-notices/room-notices.tsx';
 import { OpenHighScores } from './open-high-scores.tsx';
@@ -15,6 +17,7 @@ import { SelectionCards } from './selection-cards.tsx';
 interface RoomInterfaceProps extends RoomControls {
   readonly canBuild: boolean;
   readonly navigation: NavigatorControls;
+  readonly preferences: PreferenceControls;
 }
 
 const NO_PLACE = {};
@@ -22,11 +25,13 @@ const NO_PLACE = {};
 export const RoomInterface = (props: RoomInterfaceProps) => (
   <>
     <PlacedParts parts={props.contributions.parts.room} place={NO_PLACE} />
-    <ChatLog room={props.room} view={props.view} />
+    <ChatLog room={props.room} preferences={props.preferences.preferences} view={props.view} />
     <AvatarParts parts={props.contributions.avatarParts} followAvatar={props.view.followAvatar} />
     <DoorbellCard room={props.room} onAnswer={props.navigation.answerDoorbell} />
     <RoomNotices room={props.room} trade={props.trade.trade} />
-    <ChatBar avatar={props.avatar} contributions={props.contributions} field={props.chatField} />
+    <ChatBar avatar={props.avatar} contributions={props.contributions} field={props.chatField}>
+      <OpenBubblePicker controls={props.preferences} />
+    </ChatBar>
     <SelectionCards {...props} />
     <OpenTrade {...props} />
     <ShownContent controls={props} canBuild={props.canBuild} />
