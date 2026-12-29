@@ -2,19 +2,18 @@
   .bar {
     flex: 1;
     display: flex;
-    gap: 0.0625rem;
     align-items: start;
     justify-content: end;
     min-inline-size: 6.125rem;
     contain: inline-size;
 
-    & > hr {
-      margin-inline-end: 0.125rem;
-    }
-
     @media not (pointer: coarse) {
-      & > button {
-        margin-block-start: 0.25rem;
+      & > [aria-expanded="false"] {
+        margin-inline-start: -0.9375rem;
+      }
+
+      &:has(> [aria-expanded="false"]) hr {
+        visibility: hidden;
       }
     }
 
@@ -26,6 +25,31 @@
       margin-inline-start: auto;
       background: var(--color-bar-edge);
       contain: none;
+    }
+  }
+
+  .tools {
+    display: flex;
+    gap: 0.0625rem;
+    align-items: start;
+    block-size: var(--size-bar);
+
+    @media not (pointer: coarse) {
+      inline-size: 9.375rem;
+
+      & > hr {
+        margin-inline: 0.0625rem 0.9375rem;
+      }
+
+      & > button {
+        block-size: calc(100% - 0.25rem);
+        margin-block-start: 0.1875rem;
+      }
+
+      & > button:nth-of-type(3) {
+        inline-size: 1.9375rem;
+        margin-inline-start: -0.4375rem;
+      }
     }
   }
 

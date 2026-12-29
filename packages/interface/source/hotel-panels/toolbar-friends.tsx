@@ -25,7 +25,7 @@ export const ToolbarFriends = (props: ToolbarFriendsProps) => (
     onFindFriends={props.onFindFriends}
     onOpenProfile={props.profile.open}
   >
-    <PanelButton name="friends" title="Friends" toggles={props}>
+    <PanelButton name="friends" iconAt={[0, 0]} title="Friends" toggles={props}>
       <FriendRequestCount controls={props.friends} />
     </PanelButton>
   </FriendBar>

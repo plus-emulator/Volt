@@ -20,6 +20,7 @@ export const ConversationsButton = (props: { readonly controls: FriendsControls 
       {(friendId) => (
         <ToolbarButton
           icon={<ArtIcon name="conversations" title="Chats" />}
+          iconAt={[0, 0]}
           title="Chats"
           isPressed={isOpen()}
           onPress={() => (isOpen() ? conversations.close() : openConversation(friendId()))}

@@ -1,4 +1,4 @@
-import type { Catalogue, CatalogueOffer, Purse, Warehouse, WarehouseFurniture, WrappedGift } from '@volt/world';
+import type { Catalogue, CatalogueOffer, Purse, Room, Warehouse, WarehouseFurniture, WrappedGift } from '@volt/world';
 import type { Accessor } from 'solid-js';
 import type { BadgeControls } from './badge-controls.ts';
 import type { ClubControls } from './club-controls.ts';
@@ -37,6 +37,7 @@ interface Purchase {
 
 export interface WarehouseControls {
   readonly warehouse: Warehouse;
+  readonly room: Room;
   readonly heldFurniture: Accessor<WarehouseFurniture | undefined>;
   readonly isChoosing: Accessor<boolean>;
   readonly hold: (furniture: WarehouseFurniture) => () => void;

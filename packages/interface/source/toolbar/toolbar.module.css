@@ -8,12 +8,16 @@
     align-items: start;
     box-sizing: content-box;
     block-size: var(--size-bar);
+    padding-block: 0.125rem env(safe-area-inset-bottom);
     padding-inline: var(--edge-start) var(--edge-end);
-    padding-block-end: env(safe-area-inset-bottom);
-    border-block-start: 0.125rem solid var(--color-bar-edge);
-    background: var(--color-bar);
-    overflow-x: auto;
+    border-block-start: 0.125rem solid var(--color-toolbar-edge);
+    background: var(--color-toolbar);
+    box-shadow: inset 0 -0.0625rem 0 var(--color-toolbar-edge);
     scrollbar-width: none;
+
+    @media (width < 60rem) or (pointer: coarse) {
+      overflow-x: auto;
+    }
 
     @media (width < 48rem) {
       gap: 0;
@@ -22,6 +26,51 @@
 
     @media (height < 16rem) {
       display: none;
+    }
+
+    & > :first-child {
+      margin-inline-end: -0.25rem;
+
+      @media (width < 48rem) {
+        margin-inline-end: 0;
+      }
+    }
+  }
+
+  .toolbar [data-label] {
+    @media not (pointer: coarse) {
+      &::before {
+        position: fixed;
+        inset-block-end: calc(var(--edge-bottom) - 0.125rem);
+        z-index: 1;
+        padding: 0.5rem 0.75rem;
+        border-radius: var(--radius-field);
+        background: var(--color-tooltip);
+        box-shadow: 0 0.125rem 0 var(--color-shadow-strong);
+        color: var(--color-text-on-backdrop);
+        font-size: var(--font-size-label);
+        line-height: 0.625rem;
+        white-space: nowrap;
+        opacity: 0;
+        content: attr(data-label);
+        pointer-events: none;
+        translate: -50%;
+      }
+
+      &:is(:hover, :focus-visible)::before {
+        opacity: 1;
+        transition: opacity 0s 0.5s;
+      }
+    }
+  }
+
+  @supports (position-area: block-start) {
+    .toolbar [data-label]::before {
+      position-anchor: var(--label-anchor);
+      position-area: block-start;
+      inset: auto;
+      margin-block-end: -0.125rem;
+      translate: none;
     }
   }
 

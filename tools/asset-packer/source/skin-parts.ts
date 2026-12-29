@@ -102,6 +102,7 @@ export const SKIN_ICONS: readonly SkinIcon[] = [
   { name: 'scroll-down', sheet: UBUNTU_SHEET, region: [160, 140, 17, 16] },
   { name: 'scroll-track', sheet: UBUNTU_SHEET, region: [160, 130, 17, 2] },
   { name: 'hotel-view', sheet: 'bottom_bar_logo' },
+  { name: 'home-room', sheet: 'bottom_bar_home' },
   { name: 'navigator', sheet: 'bottom_bar_navigator' },
   { name: 'progress', sheet: 'bottom_bar_progression' },
   { name: 'catalogue', sheet: 'bottom_bar_shop' },

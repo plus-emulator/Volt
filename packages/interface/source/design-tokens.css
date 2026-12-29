@@ -54,6 +54,24 @@
     --color-text-on-bubble: #000;
     --color-shade: rgb(14 21 28 / 72%);
     --color-shadow: rgb(0 0 0 / 35%);
+    --color-shadow-strong: rgb(0 0 0 / 50%);
+    --color-link: #7ecaee;
+    --color-tooltip: #212121;
+    --color-tool-title: #bbb;
+    --color-picture-backdrop: #c4c4bc;
+    --color-tag: #f1a700;
+    --color-event: #f5c14d;
+    --color-report: #ececec;
+    --color-report-low: #dadada;
+    --color-report-edge: #a6a6a2;
+    --color-report-pressed: #c4c4c4;
+    --color-create-room: #00b1ed;
+    --color-random-room: #5cb537;
+    --color-promote-room: #edbb00;
+    --color-crowd-none: #cbcac1;
+    --color-crowd-quiet: #63b162;
+    --color-crowd-busy: #ffb11b;
+    --color-crowd-nearly-full: #c2332c;
     --color-card: #2b2924;
     --color-selection: #3d3d3d;
     --color-selection-rule: #333;
@@ -62,6 +80,8 @@
     --color-buy-edge: #000;
     --color-buy-hovered: #e4e4e4;
     --color-buy-text: #151515;
+    --color-toolbar: rgb(46 45 41 / 64%);
+    --color-toolbar-edge: rgb(104 102 97 / 64%);
     --color-bar: rgb(46 45 41 / 85%);
     --color-bar-edge: #3b3933;
     --color-picker: rgb(36 35 30 / 85%);
@@ -83,6 +103,9 @@
     --radius-field: 0.375rem;
     --radius-window: 0.5rem;
     --radius-bubble: 0.3125rem;
+    --radius-button: 0.3125rem;
+    --radius-tag: 0.1875rem;
+    --radius-row: 0.125rem;
     --size-control: 1.5rem;
     --size-bar: 2.875rem;
     --edge-top: env(safe-area-inset-top);
@@ -93,11 +116,19 @@
     --panel-bottom: calc(var(--edge-bottom) + 3.5rem);
     --font-interface: ubuntu, system-ui, sans-serif;
     --font-size-body: 0.75rem;
+    --font-size-label: 0.5625rem;
+    --font-size-small: 0.625rem;
+    --font-size-news: 0.6875rem;
+    --font-size-dense: 0.75rem;
+    --font-size-large: 0.875rem;
+    --font-size-title: 1rem;
     --font-card: var(--font-size-body) var(--font-interface);
 
     @media (pointer: coarse) {
       --size-control: 2.75rem;
       --font-size-body: 0.875rem;
+      --font-size-small: 0.75rem;
+      --font-size-news: 0.875rem;
     }
 
     @media (width < 60rem) or (height < 30rem) {

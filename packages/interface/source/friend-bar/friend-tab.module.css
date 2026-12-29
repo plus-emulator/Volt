@@ -36,8 +36,12 @@
   }
 
   .finder {
+    padding-inline-start: 2.3125rem;
     border-image: var(--art-finder-tab);
     background: #4fa7c4;
+    font-size: var(--font-size-dense);
+    line-height: 0.8125rem;
+    text-shadow: none;
   }
 
   .face {
@@ -55,7 +59,8 @@
   }
 
   .finder .face {
-    inset-block: -0.3125rem auto;
+    inset-block: -0.1875rem auto;
+    inset-inline-start: 0.1875rem;
     block-size: auto;
   }
 

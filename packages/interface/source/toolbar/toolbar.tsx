@@ -4,7 +4,9 @@ import { FoldArrow } from '../fold-arrow/fold-arrow.tsx';
 import styles from './toolbar.module.css';
 
 interface ToolbarProps {
+  readonly foldedStart: SolidElement;
   readonly children: SolidElement;
+  readonly foldedEnd: SolidElement;
   readonly end: SolidElement;
 }
 
@@ -19,8 +21,12 @@ export const Toolbar = (props: ToolbarProps) => {
         onPress={() => setIsFolded(!isFolded())}
       />
       <div class={styles['buttons']} hidden={isFolded()}>
-        {props.children}
-        <BarDivider />
+        {props.foldedStart}
+      </div>
+      {props.children}
+      <BarDivider />
+      <div class={styles['buttons']} hidden={isFolded()}>
+        {props.foldedEnd}
       </div>
       {props.end}
     </nav>

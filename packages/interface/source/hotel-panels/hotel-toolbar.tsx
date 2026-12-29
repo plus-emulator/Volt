@@ -1,9 +1,7 @@
-import { canManageRoom, type NewThingKind, type Player, type Room, type RoomVisit } from '@volt/world';
+import type { NewThingKind, Player, RoomVisit } from '@volt/world';
 import { Show } from 'solid-js';
-import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import type { Contributions } from '../contributions.ts';
-import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { GroupControls } from '../group-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
@@ -12,7 +10,6 @@ import type { NewThingsControls } from '../new-things-controls.ts';
 import type { PreferenceControls } from '../preference-controls.ts';
 import type { ProfileControls } from '../profile-controls.ts';
 import type { ProgressControls } from '../progress-controls.ts';
-import { ProgressCount } from '../progress-count/progress-count.tsx';
 import type { RoomReputationControls } from '../room-reputation-controls.ts';
 import type { RoomSelection } from '../room-selection.ts';
 import type { RoomView } from '../room-view.ts';
@@ -27,6 +24,7 @@ import type { PanelToggles } from './panel-names.ts';
 import { RoomPanelButtons } from './room-panel-buttons.tsx';
 import { StaffButton } from './staff-button.tsx';
 import { ToolbarFriends } from './toolbar-friends.tsx';
+import { TravelButtons } from './travel-buttons.tsx';
 
 interface HotelToolbarProps extends PanelToggles {
   readonly contributions: Contributions;
@@ -39,7 +37,6 @@ interface HotelToolbarProps extends PanelToggles {
   readonly profile: ProfileControls;
   readonly progress: ProgressControls;
   readonly reputation: RoomReputationControls;
-  readonly room: Room;
   readonly selection: RoomSelection;
   readonly shop: CatalogueControls;
   readonly staff: StaffControls;
@@ -52,39 +49,30 @@ interface HotelToolbarProps extends PanelToggles {
 const INVENTORY_KINDS: readonly NewThingKind[] = ['furniture', 'pet', 'bot', 'badge'];
 
 export const HotelToolbar = (props: HotelToolbarProps) => {
-  const hasWarehouse = followSource(props.room, canManageRoom);
   const isInRoom = () => props.visit.phase === 'inside';
   return (
     <>
       <Show when={isInRoom()}>
         <RoomPanelButtons {...props} />
       </Show>
-      <Toolbar end={<ToolbarFriends {...props} />}>
-        <Show when={props.visit.phase !== 'outside'}>
-          <ToolbarButton
-            icon={<ArtIcon name="hotel-view" title="Leave the room" />}
-            title="Leave the room"
-            onPress={props.navigation.leaveRoom}
-          />
+      <Toolbar
+        foldedStart={<TravelButtons {...props} />}
+        foldedEnd={<StaffButton player={props.player} staff={props.staff} />}
+        end={<ToolbarFriends {...props} />}
+      >
+        <PanelButton name="catalogue" iconAt={[4, 1]} title="Shop" toggles={props} />
+        <PanelButton name="warehouse" iconAt={[6, 3]} title="BC Warehouse" toggles={props} />
+        <Show when={isInRoom()}>
+          <PanelButton name="inventory" iconAt={[0, 0]} title="My stuff" toggles={props}>
+            <NewThingsCount newThings={props.newThings.newThings} kinds={INVENTORY_KINDS} />
+          </PanelButton>
         </Show>
-        <PanelButton name="navigator" title="Rooms" toggles={props} />
-        <PanelButton name="progress" title="Progress" toggles={props}>
-          <ProgressCount progress={props.progress.progress} />
-        </PanelButton>
-        <PanelButton name="catalogue" title="Shop" toggles={props} />
-        <PanelButton name="snowstorm" title="SnowStorm" toggles={props} />
-        <Show when={isInRoom() && hasWarehouse()}>
-          <PanelButton name="warehouse" title="Warehouse" toggles={props} />
-        </Show>
-        <PanelButton name="inventory" title="Inventory" toggles={props}>
-          <NewThingsCount newThings={props.newThings.newThings} kinds={INVENTORY_KINDS} />
-        </PanelButton>
         <OwnMenu {...props} isInRoom={isInRoom()} />
         <Show when={isInRoom()}>
-          <PanelButton name="camera" title="Camera" toggles={props} />
+          <PanelButton name="camera" iconAt={[3, 0]} title="Habbo Camera" toggles={props} />
         </Show>
+        <PanelButton name="snowstorm" iconAt={[10, 3]} title="SnowStorm" toggles={props} />
         <ContributedButtons button={ToolbarButton} buttons={props.contributions.toolbarButtons} />
-        <StaffButton player={props.player} staff={props.staff} />
       </Toolbar>
     </>
   );

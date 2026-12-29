@@ -1,31 +1,48 @@
 @layer components {
   .arrow {
+    --sign-start: 0.25rem;
+
+    position: relative;
     flex: none;
     inline-size: 0.9375rem;
     block-size: 2.875rem;
     padding: 0;
     border: 0;
-    background: var(--color-bar-edge);
+    background: none;
     color: var(--color-text-on-backdrop);
     font: inherit;
     cursor: pointer;
     image-rendering: pixelated;
 
     &::before {
+      position: absolute;
+      inset: 0 0.0625rem 0.1875rem 0;
+      border-start-end-radius: var(--radius-button);
+      border-end-end-radius: var(--radius-button);
+      background: var(--color-bar-edge);
+      content: "";
+    }
+
+    &::after {
+      position: absolute;
+      inset-block-start: 0.9375rem;
+      inset-inline-start: var(--sign-start);
       content: var(--icon-tools-arrow, "‹");
     }
 
-    &[data-side="end"],
-    &[data-side="start"][aria-expanded="false"] {
+    &[data-side="end"] {
+      --sign-start: 0.3125rem;
+
+      margin-block-start: -0.0625rem;
       scale: -1 1;
+
+      &::before {
+        inset-block: 0.0625rem 0.125rem;
+      }
     }
 
-    &[data-side="end"][aria-expanded="false"] {
-      scale: 1;
-    }
-
-    &:hover {
-      filter: brightness(1.3);
+    &[aria-expanded="false"]::after {
+      scale: -1 1;
     }
 
     &:focus-visible {
@@ -35,6 +52,11 @@
 
     @media (pointer: coarse) {
       inline-size: 2.75rem;
+
+      &,
+      &[data-side="end"] {
+        --sign-start: 1.1875rem;
+      }
     }
   }
 }
