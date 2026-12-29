@@ -3,6 +3,7 @@ import {
   type Contributions,
   followSource,
   type FurnitureDescriber,
+  type FurniturePainterLoader,
   type RoomLighting,
   type RoomPicking,
 } from '@volt/interface';
@@ -23,6 +24,7 @@ export interface HostSources {
   readonly contributions: Contributions;
   readonly inventory: Inventory;
   readonly loadFurnitureDescriber: () => Promise<FurnitureDescriber>;
+  readonly loadFurniturePainter: FurniturePainterLoader;
   readonly lighting: RoomLighting;
   readonly picking: RoomPicking;
   readonly player: Player;
@@ -66,6 +68,17 @@ const watchFurniture = (room: Room, onPlace: (furniture: FloorFurniture) => void
     const furniture = room.floorFurniture.get(change.furniture.id);
     if (furniture) onPlace(furniture);
   });
+};
+
+const handleKeys = (handler: (event: KeyboardEvent) => boolean): (() => void) => {
+  const listening = new AbortController();
+  const offerKey = (event: KeyboardEvent): void => {
+    if (!handler(event)) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  };
+  window.addEventListener('keydown', offerKey, { capture: true, signal: listening.signal });
+  return () => listening.abort();
 };
 
 const createContributionMethods = (run: PluginRun, contributions: Contributions) => {
@@ -139,6 +152,8 @@ export const createPluginApi = (run: PluginRun, sources: HostSources, files: Plu
         files.texts[key] ?? key,
       ),
     loadFurnitureDescriber: sources.loadFurnitureDescriber,
+    loadFurniturePainter: sources.loadFurniturePainter,
+    handleKeys: (handler) => run.keep(handleKeys(run.protectChoice(handler))),
     locateFile: (path) => `${files.folderUrl}/${path}`,
     wait: (milliseconds, onEnd) => {
       const stop = run.keep(() => clearTimeout(timer));

@@ -2,6 +2,7 @@ import type {
   BuildingControls,
   ContentsControls,
   FurnitureDescriber,
+  FurniturePainterLoader,
   RoomLighting,
   RoomPicking,
   RoomSelection as SelectionControls,
@@ -34,6 +35,7 @@ export interface RoomStage {
   readonly building: BuildingControls;
   readonly contents: ContentsControls;
   readonly lighting: RoomLighting;
+  readonly loadFurniturePainter: FurniturePainterLoader;
   readonly picking: RoomPicking;
   readonly selection: SelectionControls;
   readonly view: RoomView;
@@ -64,6 +66,11 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
     building: createBuildingControls({ inventory, session, builder, user, loadDescriber }),
     contents: createContentsControls(session.contents, roomCanvas.scene),
     lighting: roomCanvas.scene,
+    loadFurniturePainter: async ({ kind, state, typeId }) => {
+      const look = await art.loadFurnitureLook(kind, { typeId, state });
+      const { createFurniturePainter } = await import('./furniture-painter.ts');
+      return look && createFurniturePainter(look);
+    },
     picking: picker,
     selection,
     view: {

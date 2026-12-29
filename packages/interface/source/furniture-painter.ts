@@ -1,0 +1,11 @@
+import type { OwnedFurniture } from '@volt/world';
+
+export interface FurniturePainter {
+  readonly rotations: readonly number[];
+  readonly states: readonly number[];
+  readonly paint: (rotation: number, state: string) => ImageData | undefined;
+}
+
+export type FurniturePainterLoader = (
+  furniture: Pick<OwnedFurniture, 'kind' | 'typeId' | 'state'>,
+) => Promise<FurniturePainter | undefined>;

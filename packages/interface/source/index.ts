@@ -19,6 +19,7 @@ export {
 } from './contributions.ts';
 export { followSource } from './follow-source.ts';
 export type { FriendsControls } from './friends-controls.ts';
+export type { FurniturePainter, FurniturePainterLoader } from './furniture-painter.ts';
 export type { GroupControls } from './group-controls.ts';
 export type { NavigatorControls } from './navigator-controls.ts';
 export type { ProfileControls } from './profile-controls.ts';

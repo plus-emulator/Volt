@@ -1,5 +1,12 @@
-export { CheckField, FigureImage, PushButton, SelectField, TextField } from '@volt/interface/parts';
-export type { ButtonTargets, LampSettings, PartPlaces, PlacedPart, TargetButton } from '@volt/interface';
+export { CheckField, FigureImage, PaintedImage, PushButton, SelectField, TextField } from '@volt/interface/parts';
+export type {
+  ButtonTargets,
+  FurniturePainter,
+  LampSettings,
+  PartPlaces,
+  PlacedPart,
+  TargetButton,
+} from '@volt/interface';
 export {
   type Guard,
   isDictionaryOf,

@@ -1,6 +1,6 @@
 import type { Avatar } from '@volt/world';
-import { createMemo, Show } from 'solid-js';
-import { paintCanvas } from '../paint-canvas.ts';
+import { createMemo } from 'solid-js';
+import { PaintedImage } from '../painted-image/painted-image.tsx';
 import type { RoomView } from '../room-view.ts';
 import styles from './figure-image.module.css';
 
@@ -15,9 +15,7 @@ export const FigureImage = (props: FigureImageProps) => {
   const image = createMemo(() => props.loadFigureImage({ figure: figure(), kind: kind() }));
   return (
     <span class={styles['frame']}>
-      <Show when={image()} keyed>
-        {(shown) => <canvas ref={(canvas) => paintCanvas(canvas, shown)} />}
-      </Show>
+      <PaintedImage image={image()} />
     </span>
   );
 };

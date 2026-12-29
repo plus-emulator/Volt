@@ -3,6 +3,7 @@ import type {
   ChatField,
   Contribution,
   FurnitureDescriber,
+  FurniturePainterLoader,
   PartPlaces,
   PlacedPart,
   RoomLighting,
@@ -92,7 +93,9 @@ export interface PluginApi {
   readonly notices: PluginNotices;
   readonly storage: PluginStorage;
   readonly text: (key: string, values?: Readonly<Record<string, string | number>>) => string;
+  readonly handleKeys: (handler: (event: KeyboardEvent) => boolean) => () => void;
   readonly loadFurnitureDescriber: () => Promise<FurnitureDescriber>;
+  readonly loadFurniturePainter: FurniturePainterLoader;
   readonly locateFile: (path: string) => string;
   readonly addButton: <Name extends keyof ButtonTargets>(
     place: Name,

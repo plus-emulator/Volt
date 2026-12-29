@@ -22,6 +22,7 @@ export const openPlugins = async (sources: PluginSources): Promise<void> => {
     chatField,
     contributions,
     loadFurnitureDescriber: stage.building.loadDescriber,
+    loadFurniturePainter: stage.loadFurniturePainter,
     folderUrls: pluginUrls,
     lighting: stage.lighting,
     picking: stage.picking,
