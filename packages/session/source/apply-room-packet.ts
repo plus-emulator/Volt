@@ -26,6 +26,7 @@ const PLACEMENT_REFUSALS: Readonly<Record<string, PlacementRefusal>> = {
   '${room.error.type_limit}': 'limited',
 };
 const PET_REFUSALS: Readonly<Record<number, PlacementRefusal>> = { 1: 'petsForbidden', 2: 'petsLimited', 4: 'blocked' };
+const MILLISECONDS_PER_SECOND = 1000;
 const ZOOMED_WALL_STEPS = 16;
 const STANDARD_WALL_STEPS = 32;
 
@@ -110,6 +111,8 @@ export const applyRoomPacket = createApplier<Room>({
     room.applyPolicies({ ...policies, isMuted: policies.isMuted || room.policies.isMuted });
   },
   roomMuted: (room, { isMuted }) => room.applyPolicies({ isMuted }),
+  chatPaused: (room, { seconds }) =>
+    room.applyPolicies({ chatResumesAt: performance.now() + seconds * MILLISECONDS_PER_SECOND }),
   roomFlagsChanged: (room, { isChooserBlocked }) => room.applyPolicies({ isChooserBlocked }),
   roomEntryTile: (room, entryTile) => room.markEntryTile(entryTile),
   floorPlan: (room, { heightmap, hiddenAreas, isZoomedIn, wallHeight }) => {

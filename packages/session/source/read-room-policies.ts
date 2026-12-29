@@ -8,7 +8,7 @@ export const readRoomPolicies = ({
   kickPolicy,
   mutePolicy,
   room,
-}: RoomDescribedPacket): Omit<RoomPolicies, 'isChooserBlocked'> => ({
+}: RoomDescribedPacket): Omit<RoomPolicies, 'isChooserBlocked' | 'chatResumesAt'> => ({
   trade: TRADE_POLICIES[room.tradePolicy] ?? 'nobody',
   kick: KICK_POLICIES[kickPolicy] ?? 'rightsHolders',
   mute: POWER_POLICIES[mutePolicy] ?? 'owner',

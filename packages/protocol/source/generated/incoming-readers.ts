@@ -2936,6 +2936,8 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
 
     [468, (reader) => ({ kind: 'roomMuted', isMuted: reader.readBoolean() })],
 
+    [3193, (reader) => ({ kind: 'chatPaused', seconds: reader.readInteger() })],
+
     [2730, (reader) => ({ kind: 'occupiedTilesListed', tiles: reader.readList(readOccupiedTile) })],
 
     [

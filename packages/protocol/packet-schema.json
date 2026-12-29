@@ -2996,6 +2996,12 @@
         "isMuted": "boolean"
       }
     },
+    "chatPaused": {
+      "header": 3193,
+      "fields": {
+        "seconds": "integer"
+      }
+    },
     "occupiedTilesListed": {
       "header": 2730,
       "fields": {

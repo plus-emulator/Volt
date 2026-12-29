@@ -2889,6 +2889,11 @@ export interface RoomMutedPacket {
   readonly isMuted: boolean;
 }
 
+export interface ChatPausedPacket {
+  readonly kind: 'chatPaused';
+  readonly seconds: number;
+}
+
 export interface OccupiedTilesListedPacket {
   readonly kind: 'occupiedTilesListed';
   readonly tiles: readonly OccupiedTile[];
@@ -4130,6 +4135,7 @@ export type IncomingPacket =
   | BlockedChangedPacket
   | PlayerMutedPacket
   | RoomMutedPacket
+  | ChatPausedPacket
   | OccupiedTilesListedPacket
   | StaffDeskOpenedPacket
   | StaffReportChangedPacket

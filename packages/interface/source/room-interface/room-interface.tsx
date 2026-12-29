@@ -52,6 +52,7 @@ export const RoomInterface = (props: RoomInterfaceProps) => {
         <ChatBar
           avatar={props.avatar}
           contributions={props.contributions}
+          room={props.room}
           field={props.chatField}
           selection={props.selection}
           readCommand={props.readChatCommand}

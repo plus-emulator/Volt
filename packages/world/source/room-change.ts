@@ -19,6 +19,7 @@ export interface RoomPolicies {
   readonly ban: 'owner' | 'rightsHolders';
   readonly isMuted: boolean;
   readonly isChooserBlocked: boolean;
+  readonly chatResumesAt: number;
   readonly group: RoomGroup | undefined;
 }
 
@@ -38,6 +39,7 @@ export const STRICT_POLICIES: RoomPolicies = {
   ban: 'owner',
   isMuted: false,
   isChooserBlocked: false,
+  chatResumesAt: 0,
   group: undefined,
 };
 
