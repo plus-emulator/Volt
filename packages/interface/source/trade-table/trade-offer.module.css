@@ -1,6 +1,7 @@
 @layer components {
   .offer {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-content: start;
     justify-items: center;
     gap: 0.25rem;
@@ -27,6 +28,10 @@
 
     .offer[data-accepted] & {
       border-color: #7ec850;
+    }
+
+    @media (width < 48rem) {
+      block-size: 6.25rem;
     }
   }
 

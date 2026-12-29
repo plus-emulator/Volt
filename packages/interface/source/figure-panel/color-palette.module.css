@@ -1,6 +1,6 @@
 @layer components {
   .palette {
-    --size-color: max(1.75rem, var(--size-control));
+    --size-color: max(1.75rem, calc(var(--size-control) + 0.25rem));
 
     display: grid;
     flex: 1;

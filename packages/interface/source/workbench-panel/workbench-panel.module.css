@@ -37,6 +37,11 @@
     min-block-size: 6.75rem;
     max-block-size: 6.75rem;
     overflow-y: auto;
+
+    @media (height < 45rem) {
+      min-block-size: 3.5rem;
+      max-block-size: 3.5rem;
+    }
   }
 
   .note {

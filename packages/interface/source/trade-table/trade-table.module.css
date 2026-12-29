@@ -5,6 +5,10 @@
     inline-size: 29.875rem;
     max-inline-size: 100%;
     overflow-y: auto;
+
+    @media (width < 48rem) {
+      --browser-height: 6rem;
+    }
   }
 
   .offers {
