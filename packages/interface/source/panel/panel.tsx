@@ -1,5 +1,7 @@
 import { createSignal, type Element as SolidElement } from 'solid-js';
+import { holdFocus } from './hold-focus.ts';
 import styles from './panel.module.css';
+import { PanelHeader } from './panel-header.tsx';
 
 interface PanelProps {
   readonly title: string;
@@ -18,6 +20,7 @@ const claimHighestLayer = (): number => {
 
 export const Panel = (props: PanelProps) => {
   const [offset, setOffset] = createSignal({ x: 0, y: 0 });
+  const [panel, setPanel] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
   const [layer, setLayer] = createSignal(claimHighestLayer());
   const raise = (): void => {
     setLayer(claimHighestLayer());
@@ -27,9 +30,13 @@ export const Panel = (props: PanelProps) => {
     if (buttons === 1) setOffset(({ x, y }) => ({ x: x + movementX, y: y + movementY }));
   };
 
+  holdFocus(panel, () => props.onClose());
+
   return (
     <section
+      ref={setPanel}
       class={styles['panel']}
+      tabindex={-1}
       aria-label={props.title}
       data-see-through={props.isSeeThrough ? '' : undefined}
       data-art={props.art}
@@ -45,22 +52,7 @@ export const Panel = (props: PanelProps) => {
       onPointerDown={raise}
       onFocusIn={raise}
     >
-      <header
-        class={styles['header']}
-        onPointerDown={(event) => event.currentTarget.setPointerCapture(event.pointerId)}
-        onPointerMove={drag}
-      >
-        <h2 class={styles['title']}>{props.title}</h2>
-        <button
-          class={styles['close']}
-          type="button"
-          aria-label="Close"
-          onPointerDown={(event) => event.stopPropagation()}
-          onClick={() => props.onClose()}
-        >
-          <span class={styles['cross']}>×</span>
-        </button>
-      </header>
+      <PanelHeader title={props.title} onDrag={drag} onClose={props.onClose} />
       {props.children}
     </section>
   );

@@ -47,9 +47,15 @@ export class RoomPointer {
     element.addEventListener('dblclick', (event) => this.#use(event));
     followWheel(element, { zoom, turnCarried: (step) => builder.turnCarried(step) });
     element.addEventListener('contextmenu', (event) => event.preventDefault());
-    document.addEventListener('keydown', ({ key }) => {
-      if (key === 'Escape') builder.stopCarrying();
-    });
+    document.addEventListener(
+      'keydown',
+      (event) => {
+        if (event.key !== 'Escape' || !builder.isCarrying()) return;
+        event.preventDefault();
+        builder.stopCarrying();
+      },
+      { capture: true },
+    );
   }
 
   #press(start: PointerEvent): void {

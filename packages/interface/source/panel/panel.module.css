@@ -19,6 +19,10 @@
     overflow: hidden;
     translate: var(--shift-x) var(--shift-y);
 
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+    }
+
     @media (width < 48rem) {
       inset-inline: 0.25rem;
       inline-size: fit-content;

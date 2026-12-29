@@ -1,18 +1,18 @@
 import type { ScreenKeyboard } from '@volt/world';
 import { createSignal, onCleanup } from 'solid-js';
+import { isTyping } from '../is-typing.ts';
 import { findScreenKey, SCREEN_KEYS } from './key-names.ts';
 
 const MILLISECONDS_BEFORE_REPEAT = 400;
 const MILLISECONDS_BETWEEN_REPEATS = 100;
 
-const TEXT_KEY_TAKERS = 'input, textarea, select, [contenteditable]';
-const PRESS_KEY_TAKERS = `${TEXT_KEY_TAKERS}, a, button:focus-visible`;
+const PRESS_KEY_TAKERS = 'a, button:focus-visible';
 const PRESS_KEYS: ReadonlySet<string> = new Set(['Enter', ' ']);
 
 const isMeantForPage = ({ altKey, ctrlKey, key, metaKey }: KeyboardEvent): boolean => {
-  const takers = PRESS_KEYS.has(key) ? PRESS_KEY_TAKERS : TEXT_KEY_TAKERS;
-  const isTaken = document.activeElement?.matches(takers) ?? false;
-  return altKey || ctrlKey || metaKey || isTaken || document.querySelector(':modal') !== null;
+  const hasShortcut = altKey || ctrlKey || metaKey;
+  const isPress = PRESS_KEYS.has(key) && document.activeElement?.matches(PRESS_KEY_TAKERS);
+  return hasShortcut || isPress || isTyping() || document.querySelector(':modal') !== null;
 };
 
 const swallow = (event: Event): void => {
