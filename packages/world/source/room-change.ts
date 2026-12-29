@@ -70,7 +70,7 @@ export type RoomChange =
   | { readonly kind: 'avatar'; readonly roomIndex: number }
   | { readonly kind: 'speech'; readonly speech: Speech };
 
-export type RoomRefusal = 'full' | 'banned' | 'blocked' | 'denied' | 'wrongPassword';
+export type RoomRefusal = 'full' | 'banned' | 'blocked' | 'denied' | 'wrongPassword' | 'kicked';
 
 export type PlacementRefusal = 'blocked' | 'forbidden' | 'limited' | 'petsForbidden' | 'petsLimited';
 

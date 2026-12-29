@@ -18,6 +18,7 @@ import { readSpeech } from './read-speech.ts';
 
 const JUMP_EXPRESSION = 10;
 const WRONG_PASSWORD_ERROR = -100_002;
+const KICKED_ERROR = 4008;
 const REFUSALS_BY_REASON: Readonly<Record<number, RoomRefusal>> = { 1: 'full', 4: 'banned', 5: 'blocked' };
 const PLACEMENT_REFUSALS: Readonly<Record<string, PlacementRefusal>> = {
   '${room.error.cant_set_item}': 'blocked',
@@ -85,6 +86,7 @@ export const applyRoomPacket = createApplier<Room>({
   roomRefused: (room, { reason }) => room.refuseEntry(REFUSALS_BY_REASON[reason] ?? 'denied'),
   hotelError: (room, { code }) => {
     if (code === WRONG_PASSWORD_ERROR) room.refuseEntry('wrongPassword');
+    if (code === KICKED_ERROR) room.refuseEntry('kicked');
   },
   doorbellRung: (room, { playerName }) => {
     if (playerName === '') room.waitAtDoor();

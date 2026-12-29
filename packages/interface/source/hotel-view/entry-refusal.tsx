@@ -13,6 +13,7 @@ const REFUSAL_MESSAGES: Readonly<Record<RoomRefusal, string>> = {
   banned: 'You are banned from this room.',
   blocked: 'The owner of this room has blocked you.',
   denied: 'Nobody opened the door.',
+  kicked: 'You were kicked out of the room.',
   wrongPassword: 'You need the right password to enter this room.',
 };
 
