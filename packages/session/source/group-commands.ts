@@ -71,6 +71,10 @@ export class GroupCommands {
     this.#send(encodeRequestGroup({ groupId, isOpening: true }));
   };
 
+  readonly describe = (groupId: number): void => {
+    this.#send(encodeRequestGroup({ groupId, isOpening: false }));
+  };
+
   readonly search = (search: GroupSearch): void => {
     const { list, order, pageNumber, query } = search;
     this.#lastSearch = search;
@@ -146,7 +150,7 @@ export class GroupCommands {
   }
 
   #refreshGroup(): void {
-    const { details } = this.#openGroup;
-    if (details) this.#send(encodeRequestGroup({ groupId: details.id, isOpening: false }));
+    const groupId = this.#openGroup.details?.id ?? this.#groups.described?.id;
+    if (groupId !== undefined) this.describe(groupId);
   }
 }

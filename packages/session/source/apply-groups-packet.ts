@@ -26,6 +26,7 @@ export const applyGroupsPacket = createApplier<GroupsWorld>({
   groupDescribed: ({ groups, openGroup }, packet) => {
     groups.addBadges([[packet.id, packet.badge]]);
     const details = readGroupDetails(packet);
+    groups.describe(details);
     if (packet.isOpening) openGroup.open(details);
     else openGroup.refresh(details);
   },

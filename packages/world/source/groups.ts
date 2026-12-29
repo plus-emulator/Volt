@@ -1,4 +1,4 @@
-import type { FoundingOptions, GroupInvitationPolicy, GroupLook, GroupPage, RoomGroup } from './group.ts';
+import type { FoundingOptions, GroupDetails, GroupInvitationPolicy, GroupLook, GroupPage, RoomGroup } from './group.ts';
 import type { BadgeKit } from './group-badge.ts';
 import { Subscribable } from './subscribable.ts';
 
@@ -15,6 +15,7 @@ export class Groups extends Subscribable {
   #badgesByGroupId: ReadonlyMap<number, string> = new Map();
   #invitationCount = 0;
   #invitationPolicy: GroupInvitationPolicy | undefined;
+  #described: GroupDetails | undefined;
 
   get own(): readonly OwnGroup[] | undefined {
     return this.#own;
@@ -38,6 +39,15 @@ export class Groups extends Subscribable {
 
   get invitationPolicy(): GroupInvitationPolicy | undefined {
     return this.#invitationPolicy;
+  }
+
+  get described(): GroupDetails | undefined {
+    return this.#described;
+  }
+
+  describe(details: GroupDetails): void {
+    this.#described = details;
+    this.announce();
   }
 
   get badgesByGroupId(): ReadonlyMap<number, string> {

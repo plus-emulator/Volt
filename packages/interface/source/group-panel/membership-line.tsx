@@ -11,7 +11,7 @@ interface MembershipLineProps {
   readonly onDelete: () => void;
 }
 
-const ROLE_TEXTS: Readonly<Record<GroupRole, string>> = {
+export const ROLE_TEXTS: Readonly<Record<GroupRole, string>> = {
   none: 'You are not a member of this Group',
   requested: 'Membership requested',
   invited: 'You are invited to this Group',

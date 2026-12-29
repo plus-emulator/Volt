@@ -15,7 +15,8 @@ interface ProfilePanelProps {
   readonly shown: PlayerProfile;
   readonly people: Pick<PeopleControls, 'badges' | 'friends' | 'groups' | 'player' | 'profile' | 'safety'>;
   readonly view: RoomView;
-  readonly onBrowseRooms: (ownerName: string) => void;
+  readonly onBrowseRooms: (query: string) => void;
+  readonly onEnterRoom: (roomId: number) => void;
 }
 
 export const ProfilePanel = (props: ProfilePanelProps) => {
@@ -44,18 +45,25 @@ export const ProfilePanel = (props: ProfilePanelProps) => {
             </div>
           </section>
           <section class={styles['others']}>
-            <span>
-              <b>Friends:</b> {props.shown.friendCount}
-            </span>
             <ProfileRelationships
               accountId={props.shown.accountId}
+              friendCount={props.shown.friendCount}
+              isOwnProfile={isOwnProfile()}
               controls={props.people.profile}
               loadPortrait={props.view.loadPortrait}
+              onMeetPlayers={props.people.friends.meetPlayers}
             />
           </section>
         </div>
-        <ProfileNumbers shown={props.shown} onBrowseRooms={() => props.onBrowseRooms(props.shown.name)} />
-        <ProfileGroups groups={props.shown.groups} controls={props.people.groups} />
+        <ProfileNumbers shown={props.shown} onBrowseRooms={() => props.onBrowseRooms(`owner:${props.shown.name}`)} />
+        <ProfileGroups
+          groups={props.shown.groups}
+          isOwnProfile={isOwnProfile()}
+          controls={props.people.groups}
+          onEnterRoom={props.onEnterRoom}
+          onBrowseGroups={() => props.onBrowseRooms('group:')}
+          onFavouriteChanged={() => props.people.profile.open(props.shown.accountId)}
+        />
       </div>
     </Panel>
   );
