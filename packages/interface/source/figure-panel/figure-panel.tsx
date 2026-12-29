@@ -6,6 +6,7 @@ import styles from './figure-panel.module.css';
 
 interface FigurePanelProps {
   readonly controls: FigureControls;
+  readonly rules: Promise<string>;
   readonly onClose: () => void;
 }
 
@@ -13,7 +14,7 @@ export const FigurePanel = (props: FigurePanelProps) => (
   <Panel title="Change Your Looks" onClose={props.onClose}>
     <div class={styles['figure']}>
       <Loading fallback={<p class={styles['notice']}>Loading your clothes…</p>}>
-        <FigureEditor controls={props.controls} />
+        <FigureEditor controls={props.controls} rules={props.rules} />
       </Loading>
     </div>
   </Panel>

@@ -5,7 +5,7 @@ import type { PanelOpening } from './panel-names.ts';
 
 interface OpenPanelProps {
   readonly opening: PanelOpening | undefined;
-  readonly children: SolidElement;
+  readonly children: SolidElement | (() => SolidElement);
 }
 
 export const OpenPanel = (props: OpenPanelProps) => (

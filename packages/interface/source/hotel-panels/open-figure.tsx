@@ -13,6 +13,9 @@ interface OpenFigureProps {
 
 export const OpenFigure = (props: OpenFigureProps) => (
   <OpenPanel opening={props.opening}>
-    <FigurePanel controls={props.controls} onClose={props.onClose} />
+    {() => {
+      const rules = props.controls.loadFigureRules();
+      return <FigurePanel controls={props.controls} rules={rules} onClose={props.onClose} />;
+    }}
   </OpenPanel>
 );

@@ -14,6 +14,7 @@ import { loadPanelArt } from '../panel-art.ts';
 
 interface FigureEditorProps {
   readonly controls: FigureControls;
+  readonly rules: Promise<string>;
 }
 
 interface NameplateProps {
@@ -39,9 +40,9 @@ const Nameplate = (props: NameplateProps) => (
 
 export const FigureEditor = (props: FigureEditorProps) => {
   loadPanelArt('clothes', 'clothes-editor');
-  const { closet, commands, loadFigureRules, openPainter, player } = props.controls;
+  const { closet, commands, openPainter, player } = props.controls;
   const painter = openPainter();
-  const rules = createMemo(async () => readFigureRules(await loadFigureRules()));
+  const rules = createMemo(async () => readFigureRules(await props.rules));
   const isClubMember = followSource(player, (source) => source.isClubMember);
   const ownedGarmentIds = followSource(closet, (source) => source.ownedGarmentIds);
   const tailor = createMemo(
