@@ -3,7 +3,6 @@ import { ROOM_LOG_LEVELS } from '../room-log-levels.ts';
 import { SelectField, type SelectOption } from '../select-field/select-field.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import type { RoomLogSearch } from '../wired-menu-controls.ts';
-import { ANY_KIND } from './room-log-kinds.ts';
 import styles from './wired-menu-panel.module.css';
 
 interface RoomLogFiltersProps {
@@ -11,6 +10,7 @@ interface RoomLogFiltersProps {
   readonly onChange: (change: Partial<RoomLogSearch>) => void;
 }
 
+export const ANY_KIND = -1;
 const LONGEST_QUERY = 64;
 
 const LEVEL_OPTIONS: readonly SelectOption<number>[] = [

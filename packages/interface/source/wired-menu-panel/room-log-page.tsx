@@ -4,10 +4,9 @@ import { followSource } from '../follow-source.ts';
 import { PageTurner } from '../page-turner/page-turner.tsx';
 import type { RoomLogSearch } from '../wired-menu-controls.ts';
 import { countPages } from '../count-pages.ts';
-import { RoomLogFilters } from './room-log-filters.tsx';
+import { ANY_KIND, RoomLogFilters } from './room-log-filters.tsx';
 import { RoomLogLines } from './room-log-lines.tsx';
 import styles from './wired-menu-panel.module.css';
-import { ANY_KIND } from './room-log-kinds.ts';
 import type { WiredPageProps } from './wired-page-props.ts';
 
 const FIRST_PAGE = 1;
