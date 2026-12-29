@@ -47,6 +47,8 @@ import { StaffCommands } from './staff-commands.ts';
 import { TradeCommands } from './trade-commands.ts';
 import { WiredCommands } from './wired-commands.ts';
 
+const LONGEST_ARRIVAL_MILLISECONDS = 30_000;
+
 export type SessionStatus = 'connecting' | 'signedIn' | 'refused' | 'closed';
 
 interface SessionOptions {
@@ -123,6 +125,9 @@ export class HotelSession {
       onMessage: (chunk) => this.#receive(chunk),
       onClose: () => this.#changeStatus('closed'),
     });
+    setTimeout(() => {
+      if (this.#isArriving) this.disconnect();
+    }, LONGEST_ARRIVAL_MILLISECONDS);
   }
 
   enterRoom(roomId: number, password = ''): void {
