@@ -7,6 +7,7 @@ import type {
   Club,
   Companions,
   FurnitureContents,
+  Habbicons,
   Inventory,
   Music,
   Marketplace,
@@ -28,6 +29,7 @@ import type {
   Wired,
 } from '@volt/world';
 import type { AnnouncementsWorld } from './apply-announcements-packet.ts';
+import type { ForumsWorld } from './apply-forums-packet.ts';
 import type { FriendsWorld } from './apply-friends-packet.ts';
 import type { GroupsWorld } from './apply-groups-packet.ts';
 import type { ProgressWorld } from './apply-progress-packet.ts';
@@ -36,6 +38,7 @@ import type { SoundCuesWorld } from './give-sound-cue.ts';
 
 export interface HotelWorld
   extends AnnouncementsWorld,
+    ForumsWorld,
     FriendsWorld,
     GroupsWorld,
     ProgressWorld,
@@ -49,6 +52,7 @@ export interface HotelWorld
   readonly closet: Closet;
   readonly companions: Companions;
   readonly contents: FurnitureContents;
+  readonly habbicons: Habbicons;
   readonly inventory: Inventory;
   readonly music: Music;
   readonly marketplace: Marketplace;

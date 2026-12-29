@@ -1,6 +1,8 @@
 import {
   encodeBlockPlayer,
   encodeOpenProfile,
+  encodeReportForumMessage,
+  encodeReportForumThread,
   encodeRequestBlocked,
   encodeSendReport,
   encodeUnblockPlayer,
@@ -21,10 +23,22 @@ interface SafetySurroundings {
   readonly reports: Reports;
 }
 
-const locateSubject = (subject: ReportSubject) => ({
+const locateSubject = (subject: Exclude<ReportSubject, { readonly kind: 'forum' }>) => ({
   reportedId: subject.kind === 'room' ? NO_PLAYER : subject.accountId,
   roomId: subject.kind === 'friend' ? NO_ROOM : subject.roomId,
 });
+
+const encodeReport = ({ evidence, subject, text, topicId }: Report): Uint8Array<ArrayBuffer> => {
+  if (subject.kind === 'forum') {
+    const { groupId, messageId, threadId } = subject;
+    return messageId === undefined
+      ? encodeReportForumThread({ groupId, threadId, topicId, text })
+      : encodeReportForumMessage({ groupId, threadId, messageId, topicId, text });
+  }
+  const { reportedId, roomId } = locateSubject(subject);
+  const spokenTexts = evidence.slice(-MOST_EVIDENCE).map((line) => ({ accountId: reportedId, text: line }));
+  return encodeSendReport({ text, topicId, reportedId, roomId, evidence: spokenTexts });
+};
 
 export class SafetyCommands {
   readonly #announcements: Announcements;
@@ -40,17 +54,15 @@ export class SafetyCommands {
     this.#send = send;
   }
 
-  readonly sendReport = ({ evidence, subject, text, topicId }: Report): void => {
+  readonly sendReport = (report: Report): void => {
     if (performance.now() - this.#lastReportAt < REPORT_PAUSE_MILLISECONDS) {
       this.#announcements.add({ kind: 'report', news: 'tooSoon' });
       return;
     }
-    const { reportedId, roomId } = locateSubject(subject);
-    const spokenTexts = evidence.slice(-MOST_EVIDENCE).map((line) => ({ accountId: reportedId, text: line }));
-    this.#send(encodeSendReport({ text, topicId, reportedId, roomId, evidence: spokenTexts }));
+    this.#send(encodeReport(report));
     this.#lastReportAt = performance.now();
     this.#reports.close();
-    this.#reports.awaitAnswer(text);
+    this.#reports.awaitAnswer(report.text);
     this.#announcements.add({ kind: 'report', news: 'sent' });
   };
 

@@ -1,6 +1,7 @@
 import type { BuildingControls } from './building-controls.ts';
 import type { ContentsControls } from './contents-controls.ts';
 import type { CompanionControls } from './companion-controls.ts';
+import type { HabbiconControls } from './habbicon-controls.ts';
 import type { MusicControls } from './music-controls.ts';
 import type { PeopleControls } from './people-controls.ts';
 import type { RoomPicking } from './room-picking.ts';
@@ -12,6 +13,7 @@ export interface RoomControls extends PeopleControls {
   readonly building: BuildingControls;
   readonly contents: ContentsControls;
   readonly companions: CompanionControls;
+  readonly habbicons: HabbiconControls;
   readonly music: MusicControls;
   readonly picking: RoomPicking;
   readonly selection: RoomSelection;

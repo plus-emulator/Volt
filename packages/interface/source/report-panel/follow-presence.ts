@@ -9,7 +9,7 @@ export const followPresence = (
   subject: ReportSubject,
   { friends, room }: Pick<PeopleControls, 'friends' | 'room'>,
 ): Accessor<Presence> => {
-  if (subject.kind === 'room') return () => 'online';
+  if (subject.kind === 'room' || subject.kind === 'forum') return () => 'online';
   const isInRoom = followSource(room, ({ avatars }) => findPlayerAvatar(avatars, subject.accountId) !== undefined);
   const friend = followSource(friends.friends, ({ friendsById }) => friendsById.get(subject.accountId));
   return () => {

@@ -31,6 +31,7 @@ export interface GroupDetails extends RoomGroup {
   readonly isFavourite: boolean;
   readonly canMembersDecorate: boolean;
   readonly canInvite: boolean;
+  readonly hasForum: boolean;
 }
 
 export interface GroupDraft {

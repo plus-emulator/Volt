@@ -17,7 +17,15 @@ export type ReportSubject =
       readonly speechId: number | undefined;
     }
   | { readonly kind: 'friend'; readonly accountId: number; readonly name: string }
-  | { readonly kind: 'room'; readonly roomId: number };
+  | { readonly kind: 'room'; readonly roomId: number }
+  | {
+      readonly kind: 'forum';
+      readonly accountId: number;
+      readonly name: string;
+      readonly groupId: number;
+      readonly threadId: number;
+      readonly messageId: number | undefined;
+    };
 
 export interface Report {
   readonly subject: ReportSubject;

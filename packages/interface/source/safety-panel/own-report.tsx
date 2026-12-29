@@ -25,8 +25,8 @@ export const OwnReport = (props: OwnReportProps) => {
         )}
       </Show>
       <p class={styles['text']}>
-        To report somebody, choose their avatar, a line of past chat, or a conversation with a friend. You can report a
-        room under “This room”.
+        To report somebody, choose their avatar, a line of past chat, a conversation with a friend, or a message in a
+        forum. You can report a room under “This room”.
       </p>
     </>
   );

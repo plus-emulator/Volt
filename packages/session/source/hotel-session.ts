@@ -22,15 +22,15 @@ import { applyPacket } from './apply-packet.ts';
 import { AvatarCommands } from './avatar-commands.ts';
 import { BadgeCommands } from './badge-commands.ts';
 import { CameraCommands } from './camera-commands.ts';
+import { CommunityCommands } from './community-commands.ts';
 import { ContentsCommands } from './contents-commands.ts';
 import { FigureCommands } from './figure-commands.ts';
 import { CompanionCommands } from './companion-commands.ts';
 import { FriendCommands } from './friend-commands.ts';
 import { FurnitureCommands } from './furniture-commands.ts';
-import { GroupCommands } from './group-commands.ts';
 import { FurnitureSettingsCommands } from './furniture-settings-commands.ts';
+import { HabbiconCommands } from './habbicon-commands.ts';
 import type { HotelWorld } from './hotel-world.ts';
-import { MemberCommands } from './member-commands.ts';
 import { ModerationCommands } from './moderation-commands.ts';
 import { MusicCommands } from './music-commands.ts';
 import { NavigatorCommands } from './navigator-commands.ts';
@@ -64,13 +64,13 @@ export class HotelSession {
   readonly avatar: AvatarCommands;
   readonly badges: BadgeCommands;
   readonly camera: CameraCommands;
+  readonly community: CommunityCommands;
   readonly contents: ContentsCommands;
   readonly figure: FigureCommands;
   readonly companions: CompanionCommands;
   readonly friends: FriendCommands;
   readonly furniture: FurnitureCommands;
-  readonly groups: GroupCommands;
-  readonly members: MemberCommands;
+  readonly habbicons: HabbiconCommands;
   readonly furnitureSettings: FurnitureSettingsCommands;
   readonly moderation: ModerationCommands;
   readonly music: MusicCommands;
@@ -99,12 +99,12 @@ export class HotelSession {
     this.badges = new BadgeCommands(send);
     this.camera = new CameraCommands(options.world.camera, send);
     this.contents = new ContentsCommands(options.world, send);
+    this.community = new CommunityCommands(options.world, send);
     this.figure = new FigureCommands(send);
     this.companions = new CompanionCommands(options.world, send);
     this.friends = new FriendCommands(options.world, send);
     this.furniture = new FurnitureCommands(options.world.room, send);
-    this.groups = new GroupCommands(options.world, send);
-    this.members = new MemberCommands(options.world.openGroup, send);
+    this.habbicons = new HabbiconCommands(send);
     this.furnitureSettings = new FurnitureSettingsCommands(send);
     this.moderation = new ModerationCommands(options.world.room, send);
     this.music = new MusicCommands(options.world.music, send);
@@ -166,6 +166,7 @@ export class HotelSession {
     this.#socket.send(encodeRequestIgnored());
     this.safety.requestBlocked();
     this.friends.requestEverything();
+    this.community.forums.countUnread();
     this.preferences.request();
     if (this.#options.firstRoomId > 0) this.enterRoom(this.#options.firstRoomId);
     this.progress.requestEarnings();
@@ -201,8 +202,7 @@ export class HotelSession {
     if (packet.kind === 'homeRoomChosen') this.#arriveAtHome(packet.homeRoomId);
     if (packet.kind === 'groupFounded') this.#showFoundedGroup(packet);
     applyPacket(this.#options.world, packet);
-    this.groups.follow(packet.kind);
-    this.members.follow(packet.kind);
+    this.community.follow(packet);
     this.music.follow(packet.kind);
     this.progress.follow(packet.kind);
   }
@@ -220,7 +220,7 @@ export class HotelSession {
 
   #showFoundedGroup({ groupId, roomId }: GroupFoundedPacket): void {
     this.#requestRoomDetails(roomId);
-    this.groups.open(groupId);
+    this.community.groups.open(groupId);
   }
 
   #requestRoomDetails(roomId: number): void {

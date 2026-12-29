@@ -32,6 +32,7 @@ import { loadArtNames } from './art-names.ts';
 import type { FurnitureNames } from './furniture-names.ts';
 import { FurniturePictures } from './furniture-pictures.ts';
 import type { GroupBadgeComposer } from './group-badge-composer.ts';
+import type { HabbiconLoader } from './habbicon-loader.ts';
 import { paintImage } from './paint-image.ts';
 import { paintPortrait } from './paint-portrait.ts';
 import { RecentArt } from './recent-art.ts';
@@ -52,6 +53,7 @@ export interface ArtSources {
   readonly names: Promise<FurnitureNames>;
   readonly wardrobe: Promise<Wardrobe>;
   readonly badgeComposer: GroupBadgeComposer;
+  readonly habbicons: HabbiconLoader;
 }
 
 type Likeness = Pick<Avatar, 'figure' | 'kind'>;
@@ -59,6 +61,7 @@ type Likeness = Pick<Avatar, 'figure' | 'kind'>;
 export const loadWardrobe = async (url: string): Promise<Wardrobe> => new Wardrobe(await (await fetch(url)).json());
 
 export class RoomArt {
+  readonly loadHabbicon: HabbiconLoader['load'];
   readonly loadPicture: PictureLoader;
   readonly #pictures: FurniturePictures;
   readonly #assetUrl: string;
@@ -77,9 +80,10 @@ export class RoomArt {
   #effectNames: Promise<readonly string[]> | undefined;
   #petNames: Promise<readonly string[]> | undefined;
 
-  constructor({ assetUrl, badgeComposer, loader, locateBadge, names, wardrobe }: ArtSources) {
+  constructor({ assetUrl, badgeComposer, habbicons, loader, locateBadge, names, wardrobe }: ArtSources) {
     this.#pictures = new FurniturePictures({ locateBadge, loadFigure: (figure) => this.#loadPlainFigure(figure) });
     this.loadPicture = this.#pictures.load;
+    this.loadHabbicon = habbicons.load;
     this.#assetUrl = assetUrl;
     this.#badgeComposer = badgeComposer;
     this.#loader = loader;

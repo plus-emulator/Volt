@@ -54,7 +54,7 @@ export const FriendActions = (props: FriendActionsProps) => {
       >
         <span class={styles['question']}>Remove {props.friend.name}?</span>
         <PushButton onPress={() => setIsRemoving(false)}>Cancel</PushButton>
-        <PushButton onPress={() => props.controls.remove(props.friend.id)}>Remove</PushButton>
+        <PushButton onPress={() => props.controls.remove([props.friend.id])}>Remove</PushButton>
       </Show>
     </div>
   );

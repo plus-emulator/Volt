@@ -1,0 +1,93 @@
+import type {
+  ForumMessage as MessageEntry,
+  ForumOpenedPacket,
+  ForumsListedPacket,
+  ForumThread as ThreadEntry,
+  Forum as ForumEntry,
+} from '@volt/protocol';
+import {
+  type Forum,
+  FORUM_AUDIENCES,
+  type ForumAudience,
+  type ForumMessage,
+  type ForumPage,
+  type ForumThread,
+  type ForumVisibility,
+  type ListedForum,
+} from '@volt/world';
+import { FORUM_LISTS, FORUM_PAGE_SIZE, VISIBILITY_NUMBERS } from './forum-numbers.ts';
+
+const MILLISECONDS_PER_SECOND = 1000;
+
+const readMoment = (secondsAgo: number): number => Date.now() - secondsAgo * MILLISECONDS_PER_SECOND;
+
+const readAudience = (audience: number): ForumAudience => FORUM_AUDIENCES[audience] ?? 'owner';
+
+const readVisibility = (visibility: number): ForumVisibility => {
+  if (visibility === VISIBILITY_NUMBERS.removed) return 'removed';
+  return visibility === VISIBILITY_NUMBERS.hidden ? 'hidden' : 'visible';
+};
+
+const readListedForum = (entry: ForumEntry): ListedForum => ({
+  groupId: entry.groupId,
+  name: entry.name,
+  badge: entry.badge,
+  threadCount: entry.threadCount,
+  messageCount: entry.messageCount,
+  unreadCount: entry.unreadCount,
+  lastMessageId: entry.lastMessageId,
+  lastAuthorName: entry.lastAuthorName,
+  lastMessageAt: readMoment(entry.secondsSinceLast),
+});
+
+export const readForumPage = ({ forumCount, forums, listNumber, start }: ForumsListedPacket): ForumPage => ({
+  list: FORUM_LISTS[listNumber] ?? 'own',
+  pageNumber: Math.floor(start / FORUM_PAGE_SIZE),
+  pageCount: Math.ceil(forumCount / FORUM_PAGE_SIZE),
+  forums: forums.map(readListedForum),
+});
+
+export const readForum = (packet: ForumOpenedPacket): Forum => ({
+  ...readListedForum(packet.forum),
+  rules: {
+    readers: readAudience(packet.readers),
+    repliers: readAudience(packet.repliers),
+    starters: readAudience(packet.starters),
+    moderators: readAudience(packet.moderators),
+  },
+  canRead: packet.readRefusal === '',
+  canReply: packet.replyRefusal === '',
+  canStart: packet.startRefusal === '',
+  canModerate: packet.moderateRefusal === '',
+  canChangeRules: packet.canChangeSettings,
+  isStaff: packet.isStaff,
+});
+
+export const readForumThread = (entry: ThreadEntry): ForumThread => ({
+  id: entry.id,
+  authorId: entry.authorId,
+  authorName: entry.authorName,
+  title: entry.title,
+  isPinned: entry.isPinned,
+  isLocked: entry.isLocked,
+  messageCount: entry.messageCount,
+  unreadCount: entry.unreadCount,
+  lastMessageId: entry.lastMessageId,
+  lastAuthorName: entry.lastAuthorName,
+  lastMessageAt: readMoment(entry.secondsSinceLast),
+  visibility: readVisibility(entry.visibility),
+  moderatorName: entry.moderatorName,
+});
+
+export const readForumMessage = (entry: MessageEntry): ForumMessage => ({
+  id: entry.id,
+  position: entry.position,
+  authorId: entry.authorId,
+  authorName: entry.authorName,
+  authorFigure: entry.authorFigure,
+  authorMessageCount: entry.authorMessageCount,
+  sentAt: readMoment(entry.secondsAgo),
+  text: entry.text,
+  visibility: readVisibility(entry.visibility),
+  moderatorName: entry.moderatorName,
+});

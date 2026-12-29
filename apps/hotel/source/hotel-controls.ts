@@ -4,6 +4,7 @@ import { createBadgeControls } from './badge-controls.ts';
 import { createCameraControls } from './camera-controls.ts';
 import { createCompanionControls } from './companion-controls.ts';
 import { createGroupControls } from './group-controls.ts';
+import { createHabbiconControls } from './habbicon-controls.ts';
 import type { HotelSettings } from './hotel-settings.ts';
 import { loadMessageTexts } from './message-texts.ts';
 import { createNavigatorControls } from './navigator-controls.ts';
@@ -60,6 +61,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     figure,
     friends: session.friends,
     groups,
+    habbicons: createHabbiconControls(sources, shopControls.shop.locateImage),
     moderation: session.moderation,
     music: session.music,
     navigation: createNavigatorControls({ ...world, session, imageUrl, openPanel: stage.openPanel }),

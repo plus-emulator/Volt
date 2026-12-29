@@ -16,6 +16,7 @@ export type PanelName =
   | 'floor'
   | 'friends'
   | 'groups'
+  | 'habbicons'
   | 'progress'
   | 'actions'
   | 'safety'

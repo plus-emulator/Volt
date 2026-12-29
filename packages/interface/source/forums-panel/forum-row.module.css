@@ -1,0 +1,52 @@
+@layer components {
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+    padding: 0.25rem 0.5rem;
+    border: 0;
+    border-radius: 0.25rem;
+    background: var(--color-field);
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+
+    &:disabled {
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+      outline-offset: -0.125rem;
+    }
+
+    &:hover:enabled {
+      background: var(--color-field-hovered);
+    }
+  }
+
+  .hidden {
+    opacity: 0.6;
+  }
+
+  .words {
+    flex: 1;
+    display: grid;
+    min-inline-size: 0;
+  }
+
+  .title,
+  .note {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .note {
+    color: var(--color-placeholder);
+    font-size: 0.75rem;
+  }
+}

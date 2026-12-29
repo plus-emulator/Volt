@@ -1,35 +1,4 @@
 @layer components {
-  .opener {
-    padding-inline: 0.75rem;
-    border: 0.0625rem solid var(--color-field-border);
-    border-radius: var(--radius-field);
-    background: var(--color-field);
-    color: var(--color-text-on-field);
-    font: inherit;
-    font-weight: bold;
-    cursor: pointer;
-
-    &:hover {
-      background: var(--color-field-hovered);
-    }
-
-    &:focus-visible {
-      outline: 0.125rem solid var(--color-focus);
-      outline-offset: 0.0625rem;
-    }
-  }
-
-  .picker {
-    inset-block: auto calc(env(safe-area-inset-bottom) + 7rem);
-    box-sizing: border-box;
-    inline-size: min(25rem, 100% - 2rem);
-    padding: 0;
-    border: 0.0625rem solid var(--color-field-border);
-    border-radius: var(--radius-field);
-    background: var(--color-panel);
-    overflow: hidden;
-  }
-
   .choices {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));

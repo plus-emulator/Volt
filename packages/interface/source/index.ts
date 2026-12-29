@@ -40,6 +40,7 @@ export type { FloorPreview } from './floor-preview.ts';
 export type { FriendsControls } from './friends-controls.ts';
 export type { FurniturePainter, FurniturePainterLoader } from './furniture-painter.ts';
 export type { GroupControls } from './group-controls.ts';
+export type { HabbiconControls } from './habbicon-controls.ts';
 export type { MusicControls } from './music-controls.ts';
 export {
   loadRewardDescriber,

@@ -1,0 +1,27 @@
+import { lazy, Loading, Show } from 'solid-js';
+import { followSource } from '../follow-source.ts';
+import type { PeopleControls } from '../people-controls.ts';
+import type { RoomView } from '../room-view.ts';
+
+const ForumsPanel = lazy(() => import('../forums-panel/forums-panel.tsx'), { export: 'ForumsPanel' });
+
+interface OpenForumsProps extends PeopleControls {
+  readonly view: RoomView;
+}
+
+export const OpenForums = (props: OpenForumsProps) => {
+  const isOpen = followSource(props.groups.forums.forums, (forums) => forums.isOpen);
+  return (
+    <Loading>
+      <Show when={isOpen()}>
+        <ForumsPanel
+          groups={props.groups}
+          player={props.player}
+          loadPortrait={props.view.loadPortrait}
+          onOpenProfile={props.profile.open}
+          onReport={props.safety.reports.start}
+        />
+      </Show>
+    </Loading>
+  );
+};

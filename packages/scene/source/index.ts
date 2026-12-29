@@ -2,6 +2,7 @@ export { type AvatarEffect, readAvatarEffect } from './avatar/avatar-effect.ts';
 export { type AvatarMarks, readAvatarMarks } from './avatar/avatar-marks.ts';
 export { type Dance, readDance } from './avatar/dance.ts';
 export { FigureArt, type FigureAssets, type FigurePortrait } from './avatar/figure-art.ts';
+export { type HabbiconArt, readHabbicons } from './avatar/habbicon-art.ts';
 export { type PetArt, readPetArt } from './avatar/pet-art.ts';
 export { readPetFigure } from './avatar/pet-figure.ts';
 export { BARE_BODY, BODY_BUNDLE, type EquippedFigure, Wardrobe } from './avatar/wardrobe.ts';

@@ -136,6 +136,10 @@ export {
   writePieceCode,
 } from './group-badge.ts';
 export { Groups, type OwnGroup } from './groups.ts';
+export * from './forum.ts';
+export { Forums } from './forums.ts';
+export { OpenForum, type OpenThread } from './open-forum.ts';
+export * from './habbicons.ts';
 export { type GateGender, readGateFigure } from './gate-figures.ts';
 export { type AreaHider, type HiddenArea, readAreaHider } from './hidden-area.ts';
 export { type HighScores, SCORE_PERIODS, SCORE_RULES, type ScorePeriod, type ScoreRule } from './high-scores.ts';
@@ -198,6 +202,7 @@ export { type PrizeLevel, Recycler, type RecyclerPrize, type RecyclerStatus } fr
 export { Room } from './room.ts';
 export * from './room-events.ts';
 export type {
+  AvatarAct,
   PlacementRefusal,
   RoomAppearance,
   RoomChange,

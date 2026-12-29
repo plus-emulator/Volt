@@ -50,7 +50,13 @@ export interface Speech {
   readonly audienceNumber: number;
 }
 
+export type AvatarAct =
+  | { readonly kind: 'expression'; readonly roomIndex: number; readonly expression: Expression }
+  | { readonly kind: 'petGesture'; readonly roomIndex: number; readonly gesture: string }
+  | { readonly kind: 'habbicon'; readonly roomIndex: number; readonly habbiconId: number };
+
 export type RoomChange =
+  | AvatarAct
   | { readonly kind: 'cleared' }
   | { readonly kind: 'visit' }
   | { readonly kind: 'surfaces' }
@@ -59,8 +65,6 @@ export type RoomChange =
   | { readonly kind: 'placementRefused'; readonly reason: PlacementRefusal }
   | { readonly kind: 'furniture'; readonly furniture: FurnitureReference }
   | { readonly kind: 'avatar'; readonly roomIndex: number }
-  | { readonly kind: 'expression'; readonly roomIndex: number; readonly expression: Expression }
-  | { readonly kind: 'petGesture'; readonly roomIndex: number; readonly gesture: string }
   | { readonly kind: 'speech'; readonly speech: Speech };
 
 export type RoomRefusal = 'full' | 'banned' | 'blocked' | 'denied' | 'wrongPassword';

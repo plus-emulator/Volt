@@ -8,5 +8,6 @@ interface GroupsCountProps {
 
 export const GroupsCount = (props: GroupsCountProps) => {
   const invitationCount = followSource(props.controls.groups, (groups) => groups.invitationCount);
-  return <CountBadge count={invitationCount()} label="group invitations" />;
+  const unreadForumCount = followSource(props.controls.forums.forums, (forums) => forums.unreadCount);
+  return <CountBadge count={invitationCount() + unreadForumCount()} label="group invitations and unread forums" />;
 };

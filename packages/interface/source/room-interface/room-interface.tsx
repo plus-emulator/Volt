@@ -3,6 +3,7 @@ import { OpenBubblePicker } from '../bubble-picker/open-bubble-picker.tsx';
 import { ChatBar } from '../chat-bar/chat-bar.tsx';
 import { ChatLog } from '../chat-log/chat-log.tsx';
 import { DoorbellCard } from '../doorbell-card/doorbell-card.tsx';
+import { OpenHabbiconPicker } from '../habbicon-picker/open-habbicon-picker.tsx';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import type { PreferenceControls } from '../preference-controls.ts';
@@ -31,6 +32,7 @@ export const RoomInterface = (props: RoomInterfaceProps) => (
     <DoorbellCard room={props.room} onAnswer={props.navigation.answerDoorbell} />
     <RoomNotices room={props.room} trade={props.trade.trade} />
     <ChatBar avatar={props.avatar} contributions={props.contributions} field={props.chatField}>
+      <OpenHabbiconPicker controls={props.habbicons} onChoose={props.habbicons.commands.use} />
       <OpenBubblePicker controls={props.preferences} />
     </ChatBar>
     <OpenVideoScreen controls={props.contents} room={props.room} view={props.view} />

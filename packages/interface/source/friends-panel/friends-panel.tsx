@@ -4,6 +4,7 @@ import type { Contributions } from '../contributions.ts';
 import { FadingNotice, type Notice } from '../fading-notice/fading-notice.tsx';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
+import type { HabbiconControls } from '../habbicon-controls.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { RoomView } from '../room-view.ts';
 import { ConversationView } from './conversation-view.tsx';
@@ -13,6 +14,7 @@ import { FriendsTabs } from './friends-tabs.tsx';
 interface FriendsPanelProps {
   readonly controls: FriendsControls;
   readonly contributions: Contributions;
+  readonly habbicons: HabbiconControls;
   readonly loadPortrait: RoomView['loadPortrait'];
   readonly onOpenProfile: (accountId: number) => void;
   readonly onReport: (friend: Friend) => void;

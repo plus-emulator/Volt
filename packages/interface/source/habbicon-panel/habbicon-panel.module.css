@@ -1,0 +1,19 @@
+@layer components {
+  .cells {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 3.25rem);
+    justify-content: center;
+  }
+
+  .missing {
+    filter: grayscale(1);
+    opacity: 0.45;
+  }
+
+  .sign {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0.125rem;
+    font-weight: bold;
+  }
+}

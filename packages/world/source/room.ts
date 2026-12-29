@@ -1,8 +1,9 @@
-import type { Avatar, AvatarPlacement, Expression } from './avatar.ts';
+import type { Avatar, AvatarPlacement } from './avatar.ts';
 import { type EntryTile, FloorPlan } from './floor-plan.ts';
 import type { FloorFurniture, FurnitureReference, WallFurniture } from './furniture.ts';
 import { concealAreas, type HiddenArea } from './hidden-area.ts';
 import {
+  type AvatarAct,
   DEFAULT_APPEARANCE,
   type PlacementRefusal,
   type RoomAppearance,
@@ -218,12 +219,8 @@ export class Room {
     if (this.#avatars.delete(roomIndex)) this.#announce({ kind: 'avatar', roomIndex });
   }
 
-  express(roomIndex: number, expression: Expression): void {
-    this.#announce({ kind: 'expression', roomIndex, expression });
-  }
-
-  gesture(roomIndex: number, gesture: string): void {
-    this.#announce({ kind: 'petGesture', roomIndex, gesture });
+  perform(act: AvatarAct): void {
+    this.#announce(act);
   }
 
   speak(roomIndex: number, speech: Omit<Speech, 'speaker'>): void {

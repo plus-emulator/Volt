@@ -2,11 +2,13 @@ import { type Avatar, type Expression, isMoving, locate, type Position, type Spe
 import { CLOCK_FRAMES_PER_POSE, findFrameStart, readClockFrame } from '../animation-clock.ts';
 import type { Sprite, SpriteImage } from '../sprite.ts';
 import { type AvatarEffect, listEffectFrames } from './avatar-effect.ts';
+import { AvatarHabbicon } from './avatar-habbicon.ts';
 import { type AvatarMarks, findNapChange, placeHeart, placeNapMark, placeTypingMark } from './avatar-marks.ts';
 import { AvatarMood } from './avatar-mood.ts';
 import { type BodyPose, poseActions } from './body-pose.ts';
 import type { Dance } from './dance.ts';
 import type { FigureArt } from './figure-art.ts';
+import type { HabbiconArt } from './habbicon-art.ts';
 import { findGroundShift, placeAvatar, placeShadow } from './place-avatar.ts';
 import { placeEffect } from './place-effect.ts';
 import { type PosedFrame, STILL_FRAME } from './posed-frame.ts';
@@ -16,6 +18,7 @@ const DIRECTION_COUNT = 8;
 
 export class AvatarActor {
   readonly #mood = new AvatarMood();
+  readonly #habbicon = new AvatarHabbicon();
   #avatar: Avatar;
   #art: FigureArt | undefined;
   #dance: Dance = [];
@@ -84,9 +87,15 @@ export class AvatarActor {
     this.#nextChangeAt = 0;
   }
 
+  showHabbicon(art: HabbiconArt): void {
+    this.#habbicon.show(art);
+    this.#nextChangeAt = 0;
+  }
+
   update(now: number, marks: AvatarMarks): void {
     this.#position = locate(this.#avatar, now);
     this.#updateMood(now);
+    this.#habbicon.update(now);
     if (!this.#art) {
       this.#nextChangeAt = Number.POSITIVE_INFINITY;
       return;
@@ -154,6 +163,7 @@ export class AvatarActor {
     return [
       ...(isTyping ? placeTypingMark(marks) : []),
       ...(isAsleep ? placeNapMark(marks, this.#avatar, now) : []),
+      ...this.#habbicon.place(this.#avatar, now),
       ...(expression?.name === 'kiss' ? placeHeart(marks, bodyRotation, now - expression.startedAt) : []),
     ];
   }
@@ -175,7 +185,7 @@ export class AvatarActor {
 
   #findQuietChange(now: number): number {
     if (isMoving(this.#avatar, now)) return now;
-    const moodChange = this.#mood.findNextChange(this.#avatar, now);
+    const moodChange = Math.min(this.#mood.findNextChange(this.#avatar, now), this.#habbicon.findNextChange(now));
     return this.#avatar.isAsleep ? Math.min(moodChange, findNapChange(now)) : moodChange;
   }
 }

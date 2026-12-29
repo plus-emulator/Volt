@@ -1,0 +1,16 @@
+@layer components {
+  .viewport {
+    block-size: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+
+  .row {
+    display: flow-root;
+  }
+
+  .space {
+    overflow-anchor: none;
+  }
+}

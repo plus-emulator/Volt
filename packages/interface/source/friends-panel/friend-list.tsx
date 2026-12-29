@@ -8,7 +8,7 @@ import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { arrangeFriends, type FriendHeading } from './arrange-friends.ts';
 import styles from './friend-list.module.css';
 import { FriendRow } from './friend-row.tsx';
-import { InvitationForm } from './invitation-form.tsx';
+import { type FriendTask, FriendTasks } from './friend-tasks.tsx';
 
 const ROW_HEIGHT = 48;
 
@@ -26,15 +26,20 @@ const readHeading = (entry: Friend | FriendHeading): string => ('heading' in ent
 export const FriendList = (props: FriendListProps) => {
   const { conversations } = props.controls;
   const [searchText, setSearchText] = createSignal('');
-  const [invitedIds, setInvitedIds] = createSignal<ReadonlySet<number> | undefined>();
+  const [task, setTask] = createSignal<FriendTask>();
+  const [chosenIds, setChosenIds] = createSignal<ReadonlySet<number>>(new Set());
   const shownFriends = createMemo(() => arrangeFriends(props.friendsById, props.categories, searchText()));
   const findUnreadCount = followSource(
     conversations,
     (source) => (friendId: number) => source.find(friendId).unreadCount,
   );
   const choose = ({ id, isOnline }: Friend): void => {
-    if (!invitedIds()) props.controls.openConversation(id);
-    else if (isOnline) setInvitedIds((ids) => ids?.symmetricDifference(new Set([id])));
+    if (!task()) props.controls.openConversation(id);
+    else if (isOnline || task() === 'removing') setChosenIds((ids) => ids.symmetricDifference(new Set([id])));
+  };
+  const changeTask = (nextTask: FriendTask | undefined): void => {
+    setChosenIds(new Set<number>());
+    setTask(nextTask);
   };
 
   return (
@@ -52,7 +57,7 @@ export const FriendList = (props: FriendListProps) => {
                   <FriendRow
                     friend={friend()}
                     unreadCount={findUnreadCount()(friend().id)}
-                    isChosen={invitedIds()?.has(friend().id) ?? false}
+                    isChosen={chosenIds().has(friend().id)}
                     loadPortrait={props.loadPortrait}
                     onChoose={() => choose(friend())}
                   />
@@ -63,12 +68,7 @@ export const FriendList = (props: FriendListProps) => {
         </Show>
       </div>
       <Show when={props.friendsById.size > 0}>
-        <InvitationForm
-          invitedIds={invitedIds()}
-          onStart={() => setInvitedIds(new Set<number>())}
-          onStop={() => setInvitedIds(undefined)}
-          onSend={(text) => props.controls.invite([...(invitedIds() ?? [])], text)}
-        />
+        <FriendTasks controls={props.controls} task={task()} chosenIds={chosenIds()} onChangeTask={changeTask} />
       </Show>
     </>
   );

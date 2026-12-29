@@ -1434,3 +1434,172 @@ export const encodeBuyRoomEvent = (packet: {
     .writeString(packet.text)
     .writeInteger(packet.categoryId)
     .finish();
+
+export const encodeRequestForums = (packet: {
+  readonly listNumber: number;
+  readonly start: number;
+  readonly count: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3549).writeInteger(packet.listNumber).writeInteger(packet.start).writeInteger(packet.count).finish();
+
+export const encodeRequestForum = (packet: { readonly groupId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3683).writeInteger(packet.groupId).finish();
+
+export const encodeRequestForumThreads = (packet: {
+  readonly groupId: number;
+  readonly start: number;
+  readonly count: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(912).writeInteger(packet.groupId).writeInteger(packet.start).writeInteger(packet.count).finish();
+
+export const encodeRequestForumMessages = (packet: {
+  readonly groupId: number;
+  readonly threadId: number;
+  readonly start: number;
+  readonly count: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2934)
+    .writeInteger(packet.groupId)
+    .writeInteger(packet.threadId)
+    .writeInteger(packet.start)
+    .writeInteger(packet.count)
+    .finish();
+
+export const encodePostInForum = (packet: {
+  readonly groupId: number;
+  readonly threadId: number;
+  readonly title: string;
+  readonly text: string;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3125)
+    .writeInteger(packet.groupId)
+    .writeInteger(packet.threadId)
+    .writeString(packet.title)
+    .writeString(packet.text)
+    .finish();
+
+export const encodeChangeForumThread = (packet: {
+  readonly groupId: number;
+  readonly threadId: number;
+  readonly isPinned: boolean;
+  readonly isLocked: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(145)
+    .writeInteger(packet.groupId)
+    .writeInteger(packet.threadId)
+    .writeBoolean(packet.isPinned)
+    .writeBoolean(packet.isLocked)
+    .finish();
+
+export const encodeModerateForumThread = (packet: {
+  readonly groupId: number;
+  readonly threadId: number;
+  readonly visibility: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2363)
+    .writeInteger(packet.groupId)
+    .writeInteger(packet.threadId)
+    .writeInteger(packet.visibility)
+    .finish();
+
+export const encodeModerateForumMessage = (packet: {
+  readonly groupId: number;
+  readonly threadId: number;
+  readonly messageId: number;
+  readonly visibility: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2436)
+    .writeInteger(packet.groupId)
+    .writeInteger(packet.threadId)
+    .writeInteger(packet.messageId)
+    .writeInteger(packet.visibility)
+    .finish();
+
+export const encodeMarkForumRead = (packet: {
+  readonly forumCount: number;
+  readonly groupId: number;
+  readonly messageId: number;
+  readonly isWholeForum: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3187)
+    .writeInteger(packet.forumCount)
+    .writeInteger(packet.groupId)
+    .writeInteger(packet.messageId)
+    .writeBoolean(packet.isWholeForum)
+    .finish();
+
+export const encodeCountUnreadForums = (): Uint8Array<ArrayBuffer> => new PacketWriter(2867).finish();
+
+export const encodeChangeForumSettings = (packet: {
+  readonly groupId: number;
+  readonly readers: number;
+  readonly repliers: number;
+  readonly starters: number;
+  readonly moderators: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1883)
+    .writeInteger(packet.groupId)
+    .writeInteger(packet.readers)
+    .writeInteger(packet.repliers)
+    .writeInteger(packet.starters)
+    .writeInteger(packet.moderators)
+    .finish();
+
+export const encodeReportForumThread = (packet: {
+  readonly groupId: number;
+  readonly threadId: number;
+  readonly topicId: number;
+  readonly text: string;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1582)
+    .writeInteger(packet.groupId)
+    .writeInteger(packet.threadId)
+    .writeInteger(packet.topicId)
+    .writeString(packet.text)
+    .finish();
+
+export const encodeReportForumMessage = (packet: {
+  readonly groupId: number;
+  readonly threadId: number;
+  readonly messageId: number;
+  readonly topicId: number;
+  readonly text: string;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(141)
+    .writeInteger(packet.groupId)
+    .writeInteger(packet.threadId)
+    .writeInteger(packet.messageId)
+    .writeInteger(packet.topicId)
+    .writeString(packet.text)
+    .finish();
+
+export const encodeRequestHabbicons = (): Uint8Array<ArrayBuffer> => new PacketWriter(2564).finish();
+
+export const encodeBuyHabbicon = (packet: { readonly habbiconId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1709).writeInteger(packet.habbiconId).finish();
+
+export const encodeBuyHabbiconSet = (packet: { readonly setId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3613).writeInteger(packet.setId).finish();
+
+export const encodeClaimHabbicon = (packet: { readonly habbiconId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(898).writeInteger(packet.habbiconId).finish();
+
+export const encodeAddFavouriteHabbicon = (packet: { readonly habbiconId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3389).writeInteger(packet.habbiconId).finish();
+
+export const encodeRemoveFavouriteHabbicon = (packet: { readonly habbiconId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2746).writeInteger(packet.habbiconId).finish();
+
+export const encodeUseHabbicon = (packet: { readonly habbiconId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(852).writeInteger(packet.habbiconId).finish();
+
+export const encodeSendHabbicon = (packet: {
+  readonly friendId: number;
+  readonly habbiconId: number;
+  readonly confirmationId: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3761)
+    .writeInteger(packet.friendId)
+    .writeInteger(packet.habbiconId)
+    .writeInteger(packet.confirmationId)
+    .finish();

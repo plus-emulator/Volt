@@ -5,6 +5,7 @@ import type { AvatarEffect } from './avatar-effect.ts';
 import type { AvatarMarks } from './avatar-marks.ts';
 import type { Dance } from './dance.ts';
 import type { FigureArt } from './figure-art.ts';
+import type { HabbiconArt } from './habbicon-art.ts';
 import { PetActor } from './pet-actor.ts';
 import type { PetArt } from './pet-art.ts';
 import { readPetFigure } from './pet-figure.ts';
@@ -14,6 +15,7 @@ export interface AvatarArtSource {
   readonly loadAvatarMarks: () => Promise<AvatarMarks>;
   readonly loadEffect: (effectNumber: number) => Promise<AvatarEffect | undefined>;
   readonly loadDance: (danceNumber: number) => Promise<Dance>;
+  readonly loadHabbicon: (habbiconId: number) => Promise<HabbiconArt | undefined>;
   readonly loadPetArt: (typeId: number) => Promise<PetArt | undefined>;
   readonly loadFigureArt: (equippedFigure: EquippedFigure) => Promise<FigureArt | undefined>;
 }
@@ -77,6 +79,7 @@ export class AvatarCast {
     if (change.kind === 'cleared') this.#actors.clear();
     if (change.kind === 'avatar') this.#followAvatar(change.roomIndex);
     if (change.kind === 'expression') this.#express(change.roomIndex, change.expression);
+    if (change.kind === 'habbicon') void this.#showHabbicon(change.roomIndex, change.habbiconId);
     if (change.kind === 'petGesture') this.#gesture(change.roomIndex, change.gesture);
     if (change.kind === 'speech') this.#speak(change.speech);
   }
@@ -132,6 +135,14 @@ export class AvatarCast {
   #gesture(roomIndex: number, gesture: string): void {
     const actor = this.#actors.get(roomIndex);
     if (actor instanceof PetActor) actor.gesture(gesture);
+  }
+
+  async #showHabbicon(roomIndex: number, habbiconId: number): Promise<void> {
+    const actor = this.#actors.get(roomIndex);
+    const art = await this.#artSource.loadHabbicon(habbiconId);
+    if (!art || !(actor instanceof AvatarActor)) return;
+    actor.showHabbicon(art);
+    this.#onChange();
   }
 
   #speak(speech: Speech): void {

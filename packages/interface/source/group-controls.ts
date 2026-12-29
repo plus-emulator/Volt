@@ -8,6 +8,7 @@ import type {
   NewGroup,
   OpenGroup,
 } from '@volt/world';
+import type { ForumControls } from './forum-controls.ts';
 
 interface GroupCommands {
   readonly open: (groupId: number) => void;
@@ -45,6 +46,7 @@ export interface GroupControls {
   readonly openGroup: OpenGroup;
   readonly commands: GroupCommands;
   readonly members: MemberCommands;
+  readonly forums: ForumControls;
   readonly loadBadgeKit: () => Promise<BadgeKit>;
   readonly loadBadgeImage: (code: string) => Promise<ImageData>;
 }

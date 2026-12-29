@@ -41,6 +41,11 @@
     opacity: 0.6;
   }
 
+  .habbicon {
+    display: inline;
+    margin: 0;
+  }
+
   .time {
     margin-inline-start: 0.5rem;
     color: var(--color-placeholder);

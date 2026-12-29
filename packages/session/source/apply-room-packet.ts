@@ -116,15 +116,22 @@ const ROOM_PACKET_APPLIERS: PacketAppliers<Room> = {
     for (const status of statuses) {
       room.changeAvatar(status.roomIndex, readAvatarStatus(status, room.avatars.get(status.roomIndex), now));
       const gesture = readPetGesture(status);
-      if (gesture !== undefined) room.gesture(status.roomIndex, gesture);
+      if (gesture !== undefined) room.perform({ kind: 'petGesture', roomIndex: status.roomIndex, gesture });
       const signNumber = readSignNumber(status);
-      if (signNumber !== undefined) room.express(status.roomIndex, { name: 'sign', signNumber });
+      if (signNumber !== undefined) {
+        room.perform({
+          kind: 'expression',
+          roomIndex: status.roomIndex,
+          expression: { name: 'sign', signNumber },
+        });
+      }
     }
   },
   avatarExpressed: (room, { expression, roomIndex }) => {
     const name = EXPRESSION_NAMES[expression];
-    if (name) room.express(roomIndex, { name, signNumber: undefined });
+    if (name) room.perform({ kind: 'expression', roomIndex, expression: { name, signNumber: undefined } });
   },
+  avatarUsedHabbicon: (room, { habbiconId, roomIndex }) => room.perform({ kind: 'habbicon', roomIndex, habbiconId }),
   avatarDanced: (room, { dance, roomIndex }) => room.changeAvatar(roomIndex, { danceNumber: dance }),
   avatarGotEffect: (room, { effect, roomIndex }) => room.changeAvatar(roomIndex, { effectNumber: effect }),
   avatarFellAsleep: (room, { isAsleep, roomIndex }) => room.changeAvatar(roomIndex, { isAsleep }),

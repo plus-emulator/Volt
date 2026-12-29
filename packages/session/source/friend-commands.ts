@@ -10,6 +10,7 @@ import {
   encodeRequestFriendship,
   encodeRequestPastMessages,
   encodeSearchPlayers,
+  encodeSendHabbicon,
   encodeSendPrivateMessage,
 } from '@volt/protocol';
 import {
@@ -21,6 +22,8 @@ import {
   type Room,
 } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
+
+const MOST_REMOVED_AT_ONCE = 100;
 
 interface FriendsSurroundings {
   readonly friends: Friends;
@@ -74,8 +77,10 @@ export class FriendCommands {
     this.#send(encodeDeclineFriendRequests({ hasAll: true, playerIds: [] }));
   };
 
-  readonly remove = (friendId: number): void => {
-    this.#send(encodeRemoveFriends({ friendIds: [friendId] }));
+  readonly remove = (friendIds: readonly number[]): void => {
+    for (let start = 0; start < friendIds.length; start += MOST_REMOVED_AT_ONCE) {
+      this.#send(encodeRemoveFriends({ friendIds: friendIds.slice(start, start + MOST_REMOVED_AT_ONCE) }));
+    }
   };
 
   readonly follow = (friendId: number): void => {
@@ -102,7 +107,12 @@ export class FriendCommands {
   };
 
   readonly sendMessage = (friendId: number, text: string): void => {
-    const confirmationId = this.conversations.startMessage(friendId, text);
+    const confirmationId = this.conversations.startMessage(friendId, { text, habbiconId: 0 });
     this.#send(encodeSendPrivateMessage({ friendId, text, confirmationId }));
+  };
+
+  readonly sendHabbicon = (friendId: number, habbiconId: number): void => {
+    const confirmationId = this.conversations.startMessage(friendId, { text: '', habbiconId });
+    this.#send(encodeSendHabbicon({ friendId, habbiconId, confirmationId }));
   };
 }

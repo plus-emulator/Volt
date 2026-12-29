@@ -1,0 +1,50 @@
+import type { Friend } from '@volt/world';
+import { createSignal } from 'solid-js';
+import type { Contributions } from '../contributions.ts';
+import type { FriendsControls } from '../friends-controls.ts';
+import type { HabbiconControls } from '../habbicon-controls.ts';
+import { OpenHabbiconPicker } from '../habbicon-picker/open-habbicon-picker.tsx';
+import { PlacedParts } from '../placed-parts/placed-parts.tsx';
+import { PushButton } from '../push-button/push-button.tsx';
+import { TextField } from '../text-field/text-field.tsx';
+import styles from './entry-form.module.css';
+
+interface MessageFormProps {
+  readonly controls: FriendsControls;
+  readonly contributions: Contributions;
+  readonly habbicons: HabbiconControls;
+  readonly friend: Friend;
+}
+
+const LONGEST_MESSAGE = 255;
+
+export const MessageForm = (props: MessageFormProps) => {
+  const [text, setText] = createSignal('');
+  const send = (): void => {
+    const message = text().trim();
+    if (message !== '') props.controls.sendMessage(props.friend.id, message);
+    setText('');
+  };
+  return (
+    <>
+      <PlacedParts parts={props.contributions.parts.conversation} place={{ friend: props.friend, text: text() }} />
+      <div class={styles['form']}>
+        <TextField
+          type="text"
+          label={`Message ${props.friend.name}`}
+          text={text()}
+          longestText={LONGEST_MESSAGE}
+          onInput={setText}
+          onEnter={send}
+        />
+        <OpenHabbiconPicker
+          controls={props.habbicons}
+          onChoose={(habbiconId) => props.controls.sendHabbicon(props.friend.id, habbiconId)}
+        />
+        <PushButton isDisabled={text().trim() === ''} onPress={send}>
+          Send
+        </PushButton>
+      </div>
+    </>
+  );
+};

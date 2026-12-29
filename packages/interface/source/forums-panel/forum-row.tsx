@@ -1,0 +1,29 @@
+import type { ListedForum } from '@volt/world';
+import { CountBadge } from '../count-badge/count-badge.tsx';
+import { describeMoment } from '../describe-moment.ts';
+import type { GroupControls } from '../group-controls.ts';
+import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
+import styles from './forum-row.module.css';
+
+interface ForumRowProps {
+  readonly forum: ListedForum;
+  readonly groups: GroupControls;
+}
+
+const describeForum = ({ lastAuthorName, lastMessageAt, messageCount, threadCount }: ListedForum): string =>
+  messageCount === 0
+    ? 'No messages yet'
+    : `Threads: ${threadCount}. Last message by ${lastAuthorName}, ${describeMoment(lastMessageAt)}`;
+
+export const ForumRow = (props: ForumRowProps) => (
+  <li>
+    <button class={styles['row']} type="button" onClick={() => props.groups.forums.commands.open(props.forum.groupId)}>
+      <GroupBadgeImage code={props.forum.badge} loadBadgeImage={props.groups.loadBadgeImage} />
+      <span class={styles['words']}>
+        <b class={styles['title']}>{props.forum.name}</b>
+        <span class={styles['note']}>{describeForum(props.forum)}</span>
+      </span>
+      <CountBadge count={props.forum.unreadCount} label="new messages" />
+    </button>
+  </li>
+);

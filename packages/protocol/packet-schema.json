@@ -491,6 +491,77 @@
       "id": "integer",
       "name": "string",
       "canChoose": "boolean"
+    },
+    "Forum": {
+      "groupId": "integer",
+      "name": "string",
+      "description": "string",
+      "badge": "string",
+      "threadCount": "integer",
+      "score": "integer",
+      "messageCount": "integer",
+      "unreadCount": "integer",
+      "lastMessageId": "integer",
+      "lastAuthorId": "integer",
+      "lastAuthorName": "string",
+      "secondsSinceLast": "integer"
+    },
+    "ForumThread": {
+      "id": "integer",
+      "authorId": "integer",
+      "authorName": "string",
+      "title": "string",
+      "isPinned": "boolean",
+      "isLocked": "boolean",
+      "secondsSinceStart": "integer",
+      "messageCount": "integer",
+      "unreadCount": "integer",
+      "lastMessageId": "integer",
+      "lastAuthorId": "integer",
+      "lastAuthorName": "string",
+      "secondsSinceLast": "integer",
+      "visibility": "byte",
+      "moderatorId": "integer",
+      "moderatorName": "string",
+      "secondsSinceModeration": "integer"
+    },
+    "ForumMessage": {
+      "id": "integer",
+      "position": "integer",
+      "authorId": "integer",
+      "authorName": "string",
+      "authorFigure": "string",
+      "secondsAgo": "integer",
+      "text": "string",
+      "visibility": "byte",
+      "moderatorId": "integer",
+      "moderatorName": "string",
+      "secondsSinceModeration": "integer",
+      "authorMessageCount": "integer"
+    },
+    "Habbicon": {
+      "id": "integer",
+      "code": "string",
+      "setId": "integer",
+      "state": "integer",
+      "credits": "integer",
+      "points": "integer",
+      "pointsType": "integer"
+    },
+    "HabbiconSet": {
+      "id": "integer",
+      "code": "string",
+      "isComplete": "boolean",
+      "rewardId": "integer",
+      "rewardState": "integer",
+      "credits": "integer",
+      "points": "integer",
+      "pointsType": "integer",
+      "habbicons": "Habbicon[]"
+    },
+    "OwnHabbicon": {
+      "id": "integer",
+      "state": "integer"
     }
   },
   "incoming": {
@@ -2625,6 +2696,105 @@
       "fields": {
         "categories": "EventCategory[]"
       }
+    },
+    "forumsListed": {
+      "header": 3011,
+      "fields": {
+        "listNumber": "integer",
+        "forumCount": "integer",
+        "start": "integer",
+        "forums": "Forum[]"
+      }
+    },
+    "forumOpened": {
+      "header": 734,
+      "fields": {
+        "forum": "Forum",
+        "readers": "integer",
+        "repliers": "integer",
+        "starters": "integer",
+        "moderators": "integer",
+        "readRefusal": "string",
+        "replyRefusal": "string",
+        "startRefusal": "string",
+        "moderateRefusal": "string",
+        "reportRefusal": "string",
+        "canChangeSettings": "boolean",
+        "isStaff": "boolean"
+      }
+    },
+    "forumThreadsListed": {
+      "header": 2295,
+      "fields": {
+        "groupId": "integer",
+        "start": "integer",
+        "threads": "ForumThread[]"
+      }
+    },
+    "forumThreadChanged": {
+      "header": 2626,
+      "fields": {
+        "groupId": "integer",
+        "thread": "ForumThread"
+      }
+    },
+    "forumThreadStarted": {
+      "header": 3977,
+      "fields": {
+        "groupId": "integer",
+        "thread": "ForumThread"
+      }
+    },
+    "forumMessagesListed": {
+      "header": 1711,
+      "fields": {
+        "groupId": "integer",
+        "threadId": "integer",
+        "start": "integer",
+        "messages": "ForumMessage[]"
+      }
+    },
+    "forumReplySent": {
+      "header": 10,
+      "fields": {
+        "groupId": "integer",
+        "threadId": "integer",
+        "message": "ForumMessage"
+      }
+    },
+    "forumMessageChanged": {
+      "header": 1075,
+      "fields": {
+        "groupId": "integer",
+        "threadId": "integer",
+        "message": "ForumMessage"
+      }
+    },
+    "unreadForumsCounted": {
+      "header": 1605,
+      "fields": {
+        "unreadCount": "integer"
+      }
+    },
+    "habbiconsListed": {
+      "header": 1496,
+      "fields": {
+        "sets": "HabbiconSet[]"
+      }
+    },
+    "ownHabbiconsListed": {
+      "header": 3299,
+      "fields": {
+        "habbicons": "OwnHabbicon[]",
+        "recentIds": "integer[]"
+      }
+    },
+    "avatarUsedHabbicon": {
+      "header": 3163,
+      "fields": {
+        "roomIndex": "integer",
+        "habbiconId": "integer"
+      }
     }
   },
   "outgoing": {
@@ -4318,6 +4488,162 @@
         "isExtending": "boolean",
         "text": "string",
         "categoryId": "integer"
+      }
+    },
+    "requestForums": {
+      "header": 3549,
+      "fields": {
+        "listNumber": "integer",
+        "start": "integer",
+        "count": "integer"
+      }
+    },
+    "requestForum": {
+      "header": 3683,
+      "fields": {
+        "groupId": "integer"
+      }
+    },
+    "requestForumThreads": {
+      "header": 912,
+      "fields": {
+        "groupId": "integer",
+        "start": "integer",
+        "count": "integer"
+      }
+    },
+    "requestForumMessages": {
+      "header": 2934,
+      "fields": {
+        "groupId": "integer",
+        "threadId": "integer",
+        "start": "integer",
+        "count": "integer"
+      }
+    },
+    "postInForum": {
+      "header": 3125,
+      "fields": {
+        "groupId": "integer",
+        "threadId": "integer",
+        "title": "string",
+        "text": "string"
+      }
+    },
+    "changeForumThread": {
+      "header": 145,
+      "fields": {
+        "groupId": "integer",
+        "threadId": "integer",
+        "isPinned": "boolean",
+        "isLocked": "boolean"
+      }
+    },
+    "moderateForumThread": {
+      "header": 2363,
+      "fields": {
+        "groupId": "integer",
+        "threadId": "integer",
+        "visibility": "integer"
+      }
+    },
+    "moderateForumMessage": {
+      "header": 2436,
+      "fields": {
+        "groupId": "integer",
+        "threadId": "integer",
+        "messageId": "integer",
+        "visibility": "integer"
+      }
+    },
+    "markForumRead": {
+      "header": 3187,
+      "fields": {
+        "forumCount": "integer",
+        "groupId": "integer",
+        "messageId": "integer",
+        "isWholeForum": "boolean"
+      }
+    },
+    "countUnreadForums": {
+      "header": 2867,
+      "fields": {}
+    },
+    "changeForumSettings": {
+      "header": 1883,
+      "fields": {
+        "groupId": "integer",
+        "readers": "integer",
+        "repliers": "integer",
+        "starters": "integer",
+        "moderators": "integer"
+      }
+    },
+    "reportForumThread": {
+      "header": 1582,
+      "fields": {
+        "groupId": "integer",
+        "threadId": "integer",
+        "topicId": "integer",
+        "text": "string"
+      }
+    },
+    "reportForumMessage": {
+      "header": 141,
+      "fields": {
+        "groupId": "integer",
+        "threadId": "integer",
+        "messageId": "integer",
+        "topicId": "integer",
+        "text": "string"
+      }
+    },
+    "requestHabbicons": {
+      "header": 2564,
+      "fields": {}
+    },
+    "buyHabbicon": {
+      "header": 1709,
+      "fields": {
+        "habbiconId": "integer"
+      }
+    },
+    "buyHabbiconSet": {
+      "header": 3613,
+      "fields": {
+        "setId": "integer"
+      }
+    },
+    "claimHabbicon": {
+      "header": 898,
+      "fields": {
+        "habbiconId": "integer"
+      }
+    },
+    "addFavouriteHabbicon": {
+      "header": 3389,
+      "fields": {
+        "habbiconId": "integer"
+      }
+    },
+    "removeFavouriteHabbicon": {
+      "header": 2746,
+      "fields": {
+        "habbiconId": "integer"
+      }
+    },
+    "useHabbicon": {
+      "header": 852,
+      "fields": {
+        "habbiconId": "integer"
+      }
+    },
+    "sendHabbicon": {
+      "header": 3761,
+      "fields": {
+        "friendId": "integer",
+        "habbiconId": "integer",
+        "confirmationId": "integer"
       }
     }
   }

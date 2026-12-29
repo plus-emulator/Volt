@@ -587,6 +587,83 @@ export interface EventCategory {
   readonly canChoose: boolean;
 }
 
+export interface Forum {
+  readonly groupId: number;
+  readonly name: string;
+  readonly description: string;
+  readonly badge: string;
+  readonly threadCount: number;
+  readonly score: number;
+  readonly messageCount: number;
+  readonly unreadCount: number;
+  readonly lastMessageId: number;
+  readonly lastAuthorId: number;
+  readonly lastAuthorName: string;
+  readonly secondsSinceLast: number;
+}
+
+export interface ForumThread {
+  readonly id: number;
+  readonly authorId: number;
+  readonly authorName: string;
+  readonly title: string;
+  readonly isPinned: boolean;
+  readonly isLocked: boolean;
+  readonly secondsSinceStart: number;
+  readonly messageCount: number;
+  readonly unreadCount: number;
+  readonly lastMessageId: number;
+  readonly lastAuthorId: number;
+  readonly lastAuthorName: string;
+  readonly secondsSinceLast: number;
+  readonly visibility: number;
+  readonly moderatorId: number;
+  readonly moderatorName: string;
+  readonly secondsSinceModeration: number;
+}
+
+export interface ForumMessage {
+  readonly id: number;
+  readonly position: number;
+  readonly authorId: number;
+  readonly authorName: string;
+  readonly authorFigure: string;
+  readonly secondsAgo: number;
+  readonly text: string;
+  readonly visibility: number;
+  readonly moderatorId: number;
+  readonly moderatorName: string;
+  readonly secondsSinceModeration: number;
+  readonly authorMessageCount: number;
+}
+
+export interface Habbicon {
+  readonly id: number;
+  readonly code: string;
+  readonly setId: number;
+  readonly state: number;
+  readonly credits: number;
+  readonly points: number;
+  readonly pointsType: number;
+}
+
+export interface HabbiconSet {
+  readonly id: number;
+  readonly code: string;
+  readonly isComplete: boolean;
+  readonly rewardId: number;
+  readonly rewardState: number;
+  readonly credits: number;
+  readonly points: number;
+  readonly pointsType: number;
+  readonly habbicons: readonly Habbicon[];
+}
+
+export interface OwnHabbicon {
+  readonly id: number;
+  readonly state: number;
+}
+
 export interface LoginAcceptedPacket {
   readonly kind: 'loginAccepted';
   readonly accountId: number;
@@ -2473,6 +2550,93 @@ export interface EventCategoriesListedPacket {
   readonly categories: readonly EventCategory[];
 }
 
+export interface ForumsListedPacket {
+  readonly kind: 'forumsListed';
+  readonly listNumber: number;
+  readonly forumCount: number;
+  readonly start: number;
+  readonly forums: readonly Forum[];
+}
+
+export interface ForumOpenedPacket {
+  readonly kind: 'forumOpened';
+  readonly forum: Forum;
+  readonly readers: number;
+  readonly repliers: number;
+  readonly starters: number;
+  readonly moderators: number;
+  readonly readRefusal: string;
+  readonly replyRefusal: string;
+  readonly startRefusal: string;
+  readonly moderateRefusal: string;
+  readonly reportRefusal: string;
+  readonly canChangeSettings: boolean;
+  readonly isStaff: boolean;
+}
+
+export interface ForumThreadsListedPacket {
+  readonly kind: 'forumThreadsListed';
+  readonly groupId: number;
+  readonly start: number;
+  readonly threads: readonly ForumThread[];
+}
+
+export interface ForumThreadChangedPacket {
+  readonly kind: 'forumThreadChanged';
+  readonly groupId: number;
+  readonly thread: ForumThread;
+}
+
+export interface ForumThreadStartedPacket {
+  readonly kind: 'forumThreadStarted';
+  readonly groupId: number;
+  readonly thread: ForumThread;
+}
+
+export interface ForumMessagesListedPacket {
+  readonly kind: 'forumMessagesListed';
+  readonly groupId: number;
+  readonly threadId: number;
+  readonly start: number;
+  readonly messages: readonly ForumMessage[];
+}
+
+export interface ForumReplySentPacket {
+  readonly kind: 'forumReplySent';
+  readonly groupId: number;
+  readonly threadId: number;
+  readonly message: ForumMessage;
+}
+
+export interface ForumMessageChangedPacket {
+  readonly kind: 'forumMessageChanged';
+  readonly groupId: number;
+  readonly threadId: number;
+  readonly message: ForumMessage;
+}
+
+export interface UnreadForumsCountedPacket {
+  readonly kind: 'unreadForumsCounted';
+  readonly unreadCount: number;
+}
+
+export interface HabbiconsListedPacket {
+  readonly kind: 'habbiconsListed';
+  readonly sets: readonly HabbiconSet[];
+}
+
+export interface OwnHabbiconsListedPacket {
+  readonly kind: 'ownHabbiconsListed';
+  readonly habbicons: readonly OwnHabbicon[];
+  readonly recentIds: readonly number[];
+}
+
+export interface AvatarUsedHabbiconPacket {
+  readonly kind: 'avatarUsedHabbicon';
+  readonly roomIndex: number;
+  readonly habbiconId: number;
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -2734,4 +2898,16 @@ export type IncomingPacket =
   | TargetedOfferShownPacket
   | TargetedOfferMissingPacket
   | PromotableRoomsListedPacket
-  | EventCategoriesListedPacket;
+  | EventCategoriesListedPacket
+  | ForumsListedPacket
+  | ForumOpenedPacket
+  | ForumThreadsListedPacket
+  | ForumThreadChangedPacket
+  | ForumThreadStartedPacket
+  | ForumMessagesListedPacket
+  | ForumReplySentPacket
+  | ForumMessageChangedPacket
+  | UnreadForumsCountedPacket
+  | HabbiconsListedPacket
+  | OwnHabbiconsListedPacket
+  | AvatarUsedHabbiconPacket;

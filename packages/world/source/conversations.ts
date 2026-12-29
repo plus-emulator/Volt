@@ -8,6 +8,7 @@ export interface ConversationLine {
   readonly id: string;
   readonly confirmationId: number;
   readonly text: string;
+  readonly habbiconId: number;
   readonly isOwn: boolean;
   readonly isWaiting: boolean;
   readonly sentAt: number;
@@ -65,13 +66,13 @@ export class Conversations {
     this.#announce();
   }
 
-  startMessage(friendId: number, text: string): number {
+  startMessage(friendId: number, content: Pick<ConversationLine, 'text' | 'habbiconId'>): number {
     this.#lastConfirmationId += 1;
     this.#append(friendId, {
+      ...content,
       kind: 'message',
       id: '',
       confirmationId: this.#lastConfirmationId,
-      text,
       isOwn: true,
       isWaiting: true,
       sentAt: Date.now(),

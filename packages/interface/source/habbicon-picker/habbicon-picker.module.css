@@ -1,0 +1,15 @@
+@layer components {
+  .picker {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.5rem;
+
+    & p {
+      margin: 0;
+    }
+  }
+
+  .own {
+    block-size: min(10rem, 100dvb - 14rem);
+  }
+}

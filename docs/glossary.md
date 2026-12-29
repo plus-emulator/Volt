@@ -15,7 +15,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | model           | A floor plan that a new room can start from        | layout, template   |
 | capacity        | The most visitors a room lets in                   | limit, max users   |
 | access          | How the door lets visitors in                      | door mode, lock    |
-| favourite       | A room a player keeps in a list of their own       | bookmark, star     |
+| favourite       | A room, group or habbicon a player keeps at hand   | bookmark, star     |
 | home room       | The one room a player returns to with one press    | start room         |
 | ownership       | What a room's owner sees and changes about it      | administration     |
 | filtered word   | A word the chat of a room replaces                 | banned word        |
@@ -53,9 +53,10 @@ Use these words in names. Do not use the words in the last column for the same t
 | friend request  | A question to become friends                       | invite             |
 | relationship    | The heart, smile or skull given to a friend        | status             |
 | private message | A text only one friend can read                    | whisper, console   |
-| conversation    | The private messages shared with one friend        | thread, chat       |
+| conversation    | The private messages shared with one friend        | chat, dialog       |
 | invitation      | A text that asks friends to come to a room         | friend request     |
-| habbicon        | A picture sent as a private message                | emoji, sticker     |
+| habbicon        | A picture for a conversation or above an avatar    | emoji, sticker     |
+| habbicon set    | Habbicons that give a reward once a player has all | collection         |
 | motto           | The line a player shows under their name           | status, bio        |
 | respect         | A thumbs-up a player gives a few times a day       | like               |
 | rights          | The owner's permission to build in a room          | controller         |
@@ -109,6 +110,10 @@ Use these words in names. Do not use the words in the last column for the same t
 | group room      | The room that belongs to a group                   | headquarters       |
 | group access    | How a player becomes a member of a group           | group type         |
 | group look      | The badge and colours on furniture of a group      | custom data        |
+| forum           | The place where a group writes messages            | board              |
+| thread          | Forum messages under one title                     | topic, discussion  |
+| reply           | A forum message after the first one of a thread    | comment, post      |
+| forum rules     | Who may read, reply, start threads and moderate    | permissions        |
 | badge piece     | One drawing in a group badge, with its place       | layer              |
 | badge part      | A drawing the hotel offers for a badge piece       | asset              |
 | badge kit       | All parts and colours to make group badges from    | editor data        |
@@ -194,7 +199,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | earnings        | Currency that waits until the player claims it     | vault, income      |
 | bubble          | The shape around one line of chat                  | balloon            |
 | bubble style    | The look of a bubble, chosen by number             | skin, theme        |
-| audience        | The players who can see a line of chat             | receivers          |
+| audience        | Who sees a line of chat, or may use a forum        | receivers          |
 | report          | A player asks the hotel staff to look at trouble   | ticket, issue      |
 | topic           | What a report is about, chosen from a list         | category, reason   |
 | evidence        | The spoken lines a player adds to a report         | proof, log         |

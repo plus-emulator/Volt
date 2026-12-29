@@ -48,6 +48,7 @@ export const readGroupDetails = (packet: GroupDescribedPacket): GroupDetails => 
     isFavourite: packet.isFavourite,
     canMembersDecorate: packet.canMembersDecorate,
     canInvite: role === 'owner' || (role === 'administrator' && !packet.isInvitingOwnerOnly),
+    hasForum: packet.hasForum,
   };
 };
 

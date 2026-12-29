@@ -97,6 +97,12 @@ import type {
   RecyclerLevel,
   PromotableRoom,
   EventCategory,
+  Forum,
+  ForumThread,
+  ForumMessage,
+  Habbicon,
+  HabbiconSet,
+  OwnHabbicon,
   IncomingPacket,
 } from './incoming-packets.ts';
 
@@ -657,6 +663,83 @@ const readEventCategory = (reader: PacketReader): EventCategory => ({
   id: reader.readInteger(),
   name: reader.readString(),
   canChoose: reader.readBoolean(),
+});
+
+const readForum = (reader: PacketReader): Forum => ({
+  groupId: reader.readInteger(),
+  name: reader.readString(),
+  description: reader.readString(),
+  badge: reader.readString(),
+  threadCount: reader.readInteger(),
+  score: reader.readInteger(),
+  messageCount: reader.readInteger(),
+  unreadCount: reader.readInteger(),
+  lastMessageId: reader.readInteger(),
+  lastAuthorId: reader.readInteger(),
+  lastAuthorName: reader.readString(),
+  secondsSinceLast: reader.readInteger(),
+});
+
+const readForumThread = (reader: PacketReader): ForumThread => ({
+  id: reader.readInteger(),
+  authorId: reader.readInteger(),
+  authorName: reader.readString(),
+  title: reader.readString(),
+  isPinned: reader.readBoolean(),
+  isLocked: reader.readBoolean(),
+  secondsSinceStart: reader.readInteger(),
+  messageCount: reader.readInteger(),
+  unreadCount: reader.readInteger(),
+  lastMessageId: reader.readInteger(),
+  lastAuthorId: reader.readInteger(),
+  lastAuthorName: reader.readString(),
+  secondsSinceLast: reader.readInteger(),
+  visibility: reader.readByte(),
+  moderatorId: reader.readInteger(),
+  moderatorName: reader.readString(),
+  secondsSinceModeration: reader.readInteger(),
+});
+
+const readForumMessage = (reader: PacketReader): ForumMessage => ({
+  id: reader.readInteger(),
+  position: reader.readInteger(),
+  authorId: reader.readInteger(),
+  authorName: reader.readString(),
+  authorFigure: reader.readString(),
+  secondsAgo: reader.readInteger(),
+  text: reader.readString(),
+  visibility: reader.readByte(),
+  moderatorId: reader.readInteger(),
+  moderatorName: reader.readString(),
+  secondsSinceModeration: reader.readInteger(),
+  authorMessageCount: reader.readInteger(),
+});
+
+const readHabbicon = (reader: PacketReader): Habbicon => ({
+  id: reader.readInteger(),
+  code: reader.readString(),
+  setId: reader.readInteger(),
+  state: reader.readInteger(),
+  credits: reader.readInteger(),
+  points: reader.readInteger(),
+  pointsType: reader.readInteger(),
+});
+
+const readHabbiconSet = (reader: PacketReader): HabbiconSet => ({
+  id: reader.readInteger(),
+  code: reader.readString(),
+  isComplete: reader.readBoolean(),
+  rewardId: reader.readInteger(),
+  rewardState: reader.readInteger(),
+  credits: reader.readInteger(),
+  points: reader.readInteger(),
+  pointsType: reader.readInteger(),
+  habbicons: reader.readList(readHabbicon),
+});
+
+const readOwnHabbicon = (reader: PacketReader): OwnHabbicon => ({
+  id: reader.readInteger(),
+  state: reader.readInteger(),
 });
 
 type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
@@ -2488,5 +2571,104 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
     ],
 
     [2569, (reader) => ({ kind: 'eventCategoriesListed', categories: reader.readList(readEventCategory) })],
+
+    [
+      3011,
+      (reader) => ({
+        kind: 'forumsListed',
+        listNumber: reader.readInteger(),
+        forumCount: reader.readInteger(),
+        start: reader.readInteger(),
+        forums: reader.readList(readForum),
+      }),
+    ],
+
+    [
+      734,
+      (reader) => ({
+        kind: 'forumOpened',
+        forum: readForum(reader),
+        readers: reader.readInteger(),
+        repliers: reader.readInteger(),
+        starters: reader.readInteger(),
+        moderators: reader.readInteger(),
+        readRefusal: reader.readString(),
+        replyRefusal: reader.readString(),
+        startRefusal: reader.readString(),
+        moderateRefusal: reader.readString(),
+        reportRefusal: reader.readString(),
+        canChangeSettings: reader.readBoolean(),
+        isStaff: reader.readBoolean(),
+      }),
+    ],
+
+    [
+      2295,
+      (reader) => ({
+        kind: 'forumThreadsListed',
+        groupId: reader.readInteger(),
+        start: reader.readInteger(),
+        threads: reader.readList(readForumThread),
+      }),
+    ],
+
+    [
+      2626,
+      (reader) => ({ kind: 'forumThreadChanged', groupId: reader.readInteger(), thread: readForumThread(reader) }),
+    ],
+
+    [
+      3977,
+      (reader) => ({ kind: 'forumThreadStarted', groupId: reader.readInteger(), thread: readForumThread(reader) }),
+    ],
+
+    [
+      1711,
+      (reader) => ({
+        kind: 'forumMessagesListed',
+        groupId: reader.readInteger(),
+        threadId: reader.readInteger(),
+        start: reader.readInteger(),
+        messages: reader.readList(readForumMessage),
+      }),
+    ],
+
+    [
+      10,
+      (reader) => ({
+        kind: 'forumReplySent',
+        groupId: reader.readInteger(),
+        threadId: reader.readInteger(),
+        message: readForumMessage(reader),
+      }),
+    ],
+
+    [
+      1075,
+      (reader) => ({
+        kind: 'forumMessageChanged',
+        groupId: reader.readInteger(),
+        threadId: reader.readInteger(),
+        message: readForumMessage(reader),
+      }),
+    ],
+
+    [1605, (reader) => ({ kind: 'unreadForumsCounted', unreadCount: reader.readInteger() })],
+
+    [1496, (reader) => ({ kind: 'habbiconsListed', sets: reader.readList(readHabbiconSet) })],
+
+    [
+      3299,
+      (reader) => ({
+        kind: 'ownHabbiconsListed',
+        habbicons: reader.readList(readOwnHabbicon),
+        recentIds: reader.readList((entry) => entry.readInteger()),
+      }),
+    ],
+
+    [
+      3163,
+      (reader) => ({ kind: 'avatarUsedHabbicon', roomIndex: reader.readInteger(), habbiconId: reader.readInteger() }),
+    ],
   ],
 );

@@ -22,35 +22,46 @@ const ROLE_TEXTS: Readonly<Record<GroupRole, string>> = {
   owner: 'You own this group.',
 };
 
-export const GroupSummary = (props: GroupPanelProps) => (
-  <div class={styles['page']}>
-    <div class={styles['summary']}>
-      <GroupBadgeImage code={props.details.badge} loadBadgeImage={props.controls.loadBadgeImage} />
-      <div class={styles['words']}>
-        <strong>{props.details.name}</strong>
-        <span>
-          {props.details.memberCount} of {props.details.capacity} members
-        </span>
+export const GroupSummary = (props: GroupPanelProps) => {
+  const openForum = (): void => {
+    props.controls.forums.commands.open(props.details.id);
+    props.controls.openGroup.close();
+  };
+  return (
+    <div class={styles['page']}>
+      <div class={styles['summary']}>
+        <GroupBadgeImage code={props.details.badge} loadBadgeImage={props.controls.loadBadgeImage} />
+        <div class={styles['words']}>
+          <strong>{props.details.name}</strong>
+          <span>
+            {props.details.memberCount} of {props.details.capacity} members
+          </span>
+        </div>
       </div>
-    </div>
-    <p class={styles['text']}>{props.details.description}</p>
-    <p class={styles['text']}>
-      <Show when={props.details.foundedOn} fallback={<>Founded by {props.details.ownerName}.</>}>
-        {(date) => (
-          <>
-            Founded by {props.details.ownerName} on {describeDate(date())}.
-          </>
-        )}
-      </Show>{' '}
-      {ACCESS_TEXTS[props.details.access]}{' '}
-      {props.details.canMembersDecorate ? 'Members can decorate the group room.' : ''}
-    </p>
-    <Show when={props.details.roomId > 0}>
+      <p class={styles['text']}>{props.details.description}</p>
+      <p class={styles['text']}>
+        <Show when={props.details.foundedOn} fallback={<>Founded by {props.details.ownerName}.</>}>
+          {(date) => (
+            <>
+              Founded by {props.details.ownerName} on {describeDate(date())}.
+            </>
+          )}
+        </Show>{' '}
+        {ACCESS_TEXTS[props.details.access]}{' '}
+        {props.details.canMembersDecorate ? 'Members can decorate the group room.' : ''}
+      </p>
       <div class={styles['buttons']}>
-        <PushButton onPress={() => props.onEnterRoom(props.details.roomId)}>Go to {props.details.roomName}</PushButton>
+        <Show when={props.details.roomId > 0}>
+          <PushButton onPress={() => props.onEnterRoom(props.details.roomId)}>
+            Go to {props.details.roomName}
+          </PushButton>
+        </Show>
+        <Show when={props.details.hasForum}>
+          <PushButton onPress={openForum}>Open the forum</PushButton>
+        </Show>
       </div>
-    </Show>
-    <p class={styles['text']}>{ROLE_TEXTS[props.details.role]}</p>
-    <MembershipButtons {...props} />
-  </div>
-);
+      <p class={styles['text']}>{ROLE_TEXTS[props.details.role]}</p>
+      <MembershipButtons {...props} />
+    </div>
+  );
+};

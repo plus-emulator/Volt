@@ -11,6 +11,7 @@ import type { Contributions } from '../contributions.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { FloorPreviewOpener } from '../floor-preview.ts';
 import type { GroupControls } from '../group-controls.ts';
+import type { HabbiconControls } from '../habbicon-controls.ts';
 import type { MarketplaceControls } from '../marketplace-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
@@ -33,6 +34,7 @@ import type { PanelName, PanelRequest } from './panel-buttons.tsx';
 import { RoomPanels } from './room-panels.tsx';
 
 const GroupsPanel = lazy(() => import('../groups-panel/groups-panel.tsx'), { export: 'GroupsPanel' });
+const HabbiconPanel = lazy(() => import('../habbicon-panel/habbicon-panel.tsx'), { export: 'HabbiconPanel' });
 const NavigatorPanel = lazy(() => import('../navigator-panel/navigator-panel.tsx'), { export: 'NavigatorPanel' });
 const SafetyPanel = lazy(() => import('../safety-panel/safety-panel.tsx'), { export: 'SafetyPanel' });
 
@@ -46,6 +48,7 @@ interface HotelPanelsProps {
   readonly contributions: Contributions;
   readonly friends: FriendsControls;
   readonly groups: GroupControls;
+  readonly habbicons: HabbiconControls;
   readonly market: MarketplaceControls;
   readonly navigation: NavigatorControls;
   readonly openFloorPreview: FloorPreviewOpener;
@@ -94,6 +97,11 @@ export const HotelPanels = (props: HotelPanelsProps) => {
       <Loading>
         <Show when={isOpen('groups')}>
           <GroupsPanel controls={props.groups} onClose={() => toggle('groups')} />
+        </Show>
+      </Loading>
+      <Loading>
+        <Show when={isOpen('habbicons')}>
+          <HabbiconPanel controls={props.habbicons} onClose={() => toggle('habbicons')} />
         </Show>
       </Loading>
       <OpenProgress {...props} isOpen={isOpen('progress')} onClose={() => toggle('progress')} />
