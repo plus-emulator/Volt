@@ -25,7 +25,7 @@ import { TileMarks } from './surfaces/tile-marks.ts';
 import { WindowScenery } from './surfaces/window-scenery.ts';
 
 interface ArtSource extends AvatarArtSource, FurnitureArtSource {
-  readonly loadLandscapes: () => Promise<ReadonlyMap<string, Landscape>>;
+  readonly loadLandscape: (id: string) => Promise<Landscape | undefined>;
   readonly loadSurfacePatterns: () => Promise<SurfacePatterns>;
 }
 
@@ -70,7 +70,7 @@ export class RoomScene {
     });
     this.floorCarrier = new FloorCarrier(room, this.#furnishings.floor);
     this.wallCarrier = new WallCarrier(room, this.#furnishings.wall);
-    this.#scenery = new WindowScenery(room, artSource.loadLandscapes, () => this.#refresh());
+    this.#scenery = new WindowScenery(room, artSource.loadLandscape, () => this.#refresh());
     this.#avatars = new AvatarCast(room, artSource, onChange);
     this.companionCarrier = new CompanionCarrier({ room, cast: this.#avatars, onChange: () => this.#refresh() });
     room.subscribe((change) => this.#follow(change));

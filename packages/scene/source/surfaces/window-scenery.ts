@@ -5,11 +5,10 @@ import type { Landscape, SidedAsset } from './landscape.ts';
 import type { WindowViews } from './surface.ts';
 import { buildWindowViews, type RoomWindow } from './window-views.ts';
 
-const DEFAULT_LANDSCAPE = 'default';
 const LEFT_WALL_ROTATION = 2;
 const MILLISECONDS_BETWEEN_CLOUD_MOVES = 500;
 
-type LandscapeLoader = () => Promise<ReadonlyMap<string, Landscape>>;
+type LandscapeLoader = (id: string) => Promise<Landscape | undefined>;
 
 interface HungFurniture {
   readonly furniture: PositionedFurniture;
@@ -18,16 +17,16 @@ interface HungFurniture {
 
 export class WindowScenery {
   readonly #room: Room;
-  readonly #loadLandscapes: LandscapeLoader;
+  readonly #loadLandscape: LandscapeLoader;
   readonly #onChange: () => void;
-  #landscapes: ReadonlyMap<string, Landscape> | undefined;
-  #isLoading = false;
+  #landscapeId = '';
+  #landscape: Landscape | undefined;
   #windowViews: WindowViews | undefined;
   #nextChangeAt = Number.POSITIVE_INFINITY;
 
-  constructor(room: Room, loadLandscapes: LandscapeLoader, onChange: () => void) {
+  constructor(room: Room, loadLandscape: LandscapeLoader, onChange: () => void) {
     this.#room = room;
-    this.#loadLandscapes = loadLandscapes;
+    this.#loadLandscape = loadLandscape;
     this.#onChange = onChange;
   }
 
@@ -44,20 +43,13 @@ export class WindowScenery {
     this.#nextChangeAt = Number.POSITIVE_INFINITY;
     const windows = this.#findWindows(hungFurniture);
     if (windows.length === 0) return;
-    const landscape = this.#findLandscape();
-    if (!landscape) {
-      void this.#load();
-      return;
-    }
-    const { entryTile, floorPlan } = this.#room;
+    const { appearance, entryTile, floorPlan } = this.#room;
+    if (appearance.landscape !== this.#landscapeId) void this.#load(appearance.landscape);
+    const landscape = this.#landscape;
+    if (!landscape) return;
     const interiorFloor = entryTile ? floorPlan.withoutTile(entryTile) : floorPlan;
     this.#windowViews = buildWindowViews(windows, { floorPlan: interiorFloor, landscape, masks, now });
     if (landscape.clouds.length > 0) this.#nextChangeAt = now + MILLISECONDS_BETWEEN_CLOUD_MOVES;
-  }
-
-  #findLandscape(): Landscape | undefined {
-    const { landscape } = this.#room.appearance;
-    return this.#landscapes?.get(landscape) ?? this.#landscapes?.get(DEFAULT_LANDSCAPE);
   }
 
   #findWindows(hungFurniture: Iterable<HungFurniture>): readonly RoomWindow[] {
@@ -69,10 +61,12 @@ export class WindowScenery {
     })).filter(({ maskName }) => maskName !== '');
   }
 
-  async #load(): Promise<void> {
-    if (this.#isLoading) return;
-    this.#isLoading = true;
-    this.#landscapes = await this.#loadLandscapes();
+  async #load(landscapeId: string): Promise<void> {
+    this.#landscapeId = landscapeId;
+    this.#landscape = undefined;
+    const landscape = await this.#loadLandscape(landscapeId);
+    if (landscapeId !== this.#landscapeId) return;
+    this.#landscape = landscape;
     this.#onChange();
   }
 }

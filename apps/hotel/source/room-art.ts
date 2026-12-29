@@ -19,7 +19,7 @@ import {
   readAvatarMarks,
   readDance,
   readFurnitureArt,
-  readLandscapes,
+  readLandscape,
   readPetArt,
   readPetFigure,
   readSpriteAssets,
@@ -39,6 +39,7 @@ import { RecentArt } from './recent-art.ts';
 
 const POSTER_NAME = 'poster';
 const FACE_PREFIX = 'hd-';
+const DEFAULT_LANDSCAPE = 'default';
 const PET_BACKDROP = 'transparent';
 const EMPTY_BUNDLE: ArtBundle = {
   description: undefined,
@@ -80,6 +81,7 @@ export class RoomArt {
   readonly #petArt = new RecentArt<Promise<PetArt | undefined>>();
   readonly #effects = new RecentArt<Promise<AvatarEffect | undefined>>();
   readonly #dances = new RecentArt<Promise<Dance>>();
+  readonly #landscapes = new RecentArt<Promise<Landscape | undefined>>();
 
   #effectNames: Promise<readonly string[]> | undefined;
   #petNames: Promise<readonly string[]> | undefined;
@@ -104,6 +106,7 @@ export class RoomArt {
       this.#petArt,
       this.#effects,
       this.#dances,
+      this.#landscapes,
       this.#pictures,
     ]) {
       art.leaveRoom();
@@ -113,8 +116,13 @@ export class RoomArt {
   readonly loadSurfacePatterns = async (): Promise<SurfacePatterns> =>
     readSurfacePatterns(await this.#loadBundle('packed', 'room'));
 
-  readonly loadLandscapes = async (): Promise<ReadonlyMap<string, Landscape>> =>
-    readLandscapes(await this.#loadBundle('packed', 'landscape'));
+  readonly loadLandscape = (id: string): Promise<Landscape | undefined> =>
+    this.#landscapes.find(
+      id,
+      async () =>
+        readLandscape(await this.#loadBundle('packed/landscapes', encodeURIComponent(id))) ??
+        readLandscape(await this.#loadBundle('packed/landscapes', DEFAULT_LANDSCAPE)),
+    );
 
   readonly loadAvatarMarks = async (): Promise<AvatarMarks> =>
     readAvatarMarks(await this.#loadBundle('packed', 'marks'));

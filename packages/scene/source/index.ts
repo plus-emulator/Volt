@@ -43,6 +43,6 @@ export type {
   TouchedFurniture,
 } from './sprite.ts';
 export { type ArtBundle, readSpriteAssets, type SpriteAsset } from './sprite-asset.ts';
-export { type Landscape, readLandscapes } from './surfaces/landscape.ts';
+export { type Landscape, readLandscape } from './surfaces/landscape.ts';
 export type { SceneLayer, Surface, SurfacePlane } from './surfaces/surface.ts';
 export { readSurfacePatterns, type SurfacePatterns } from './surfaces/surface-patterns.ts';

@@ -44,7 +44,7 @@ const readClouds = (items: unknown, assets: ReadonlyMap<string, SpriteAsset>): r
   });
 };
 
-export const readLandscapes = (bundle: ArtBundle): ReadonlyMap<string, Landscape> => {
+export const readLandscape = (bundle: ArtBundle): Landscape | undefined => {
   const assets = readSpriteAssets(bundle);
   const section = readObject(readObject(bundle.description)['landscapeData']);
   const readMaterial = (layer: JsonObject | undefined): SidedAsset | undefined => {
@@ -52,16 +52,14 @@ export const readLandscapes = (bundle: ArtBundle): ReadonlyMap<string, Landscape
     const { north, west } = findTextureNames(section, layer['materialId']);
     return { west: assets.get(west), north: assets.get(north) };
   };
-  const readLandscape = ({ animatedVisualization }: JsonObject): Landscape => {
-    const layers = readObjects(readFirst(animatedVisualization)['allLayers']);
-    const [skyLayer, skylineLayer] = layers.filter(({ materialId }) => materialId !== undefined);
-    const colorLayer = layers.find(({ color }) => color !== undefined);
-    return {
-      tint: readTint(skyLayer?.['backgroundColor'] ?? colorLayer?.['color']),
-      sky: readMaterial(skyLayer),
-      clouds: readClouds(layers.find(({ items }) => items !== undefined)?.['items'], assets),
-      skyline: readMaterial(skylineLayer),
-    };
+  const layers = readObjects(readFirst(readFirst(section['planes'])['animatedVisualization'])['allLayers']);
+  if (layers.length === 0) return undefined;
+  const [skyLayer, skylineLayer] = layers.filter(({ materialId }) => materialId !== undefined);
+  const colorLayer = layers.find(({ color }) => color !== undefined);
+  return {
+    tint: readTint(skyLayer?.['backgroundColor'] ?? colorLayer?.['color']),
+    sky: readMaterial(skyLayer),
+    clouds: readClouds(layers.find(({ items }) => items !== undefined)?.['items'], assets),
+    skyline: readMaterial(skylineLayer),
   };
-  return new Map(readObjects(section['planes']).map((plane) => [readText(plane['id'], ''), readLandscape(plane)]));
 };

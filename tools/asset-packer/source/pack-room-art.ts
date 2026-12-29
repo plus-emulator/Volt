@@ -1,15 +1,16 @@
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 import { encodeBundle } from './encode-bundle.ts';
+import { nameFrame } from './name-frame.ts';
 import { type JsonObject, loadJson, readObject } from './read-json.ts';
 import { readPng } from './read-png.ts';
+import { splitLandscapes } from './split-landscapes.ts';
 import { stackPictures } from './stack-pictures.ts';
 
 const [artFolder, outputFolder] = process.argv.slice(2);
 if (!artFolder || !outputFolder) throw new Error('Usage: pack-room-art <renderer art folder> <output folder>');
 
 const ROOM_IMAGE = /^room_(?:(?:floor|wall)_texture_64|door_64|.*_64$)/;
-const LANDSCAPE_IMAGE = /landscape_64(?!.*_item_)|_64_.*anim_item/;
 const TILE_CURSOR_ORIGIN = { x: 32, y: 19 };
 const MARK_IMAGES = {
   typing: 'typing',
@@ -41,6 +42,16 @@ const packBundle = async (
   await writeFile(join(outputFolder, `${name}.volt`), bundle);
 };
 
+const packLandscape = async (id: string, description: JsonObject): Promise<void> => {
+  const assets = readObject(description['assets']);
+  const imageNames = new Set(Object.entries(assets).map(([name, asset]) => nameFrame(name, asset)));
+  const imagePaths = Array.from(
+    imageNames,
+    (name) => [`landscapes/${id}_${name}`, `room/images/room_${name}.png`] as const,
+  );
+  await packBundle(`landscapes/${id}`, description, new Map(imagePaths));
+};
+
 const placeAtOrigin = (names: Iterable<string>): JsonObject =>
   Object.fromEntries(Array.from(names, (name) => [name, { x: 0, y: 0 }]));
 
@@ -61,11 +72,12 @@ const badgeParts = (await listImages('group_badge')).map((name) => name.replace(
 const roomPaths = roomImages
   .filter((name) => ROOM_IMAGE.test(name) && !name.includes('landscape'))
   .map((name) => [name, `room/images/${name}.png`] as const);
-const landscapePaths = roomImages
-  .filter((name) => LANDSCAPE_IMAGE.test(name))
-  .map((name) => [name.replace('room_', 'landscape_'), `room/images/${name}.png`] as const);
+const landscapes = splitLandscapes(
+  readObject(omitExtras(landscapeRules)),
+  Object.fromEntries(placements.filter(([name]) => name.includes('landscape_64'))),
+);
 
-await mkdir(outputFolder, { recursive: true });
+await mkdir(join(outputFolder, 'landscapes'), { recursive: true });
 await Promise.all([
   packBundle(
     'room',
@@ -78,14 +90,7 @@ await Promise.all([
     },
     new Map([...roomPaths, ['room_tile_cursor', 'tile_cursor/images/tile_cursor_64_a_0_0.png']]),
   ),
-  packBundle(
-    'landscape',
-    {
-      assets: Object.fromEntries(placements.filter(([name]) => name.includes('landscape_64'))),
-      landscapeData: omitExtras(landscapeRules),
-    },
-    new Map(landscapePaths),
-  ),
+  ...landscapes.entries().map(([id, description]) => packLandscape(id, description)),
   packBundle(
     'marks',
     { assets: placeAtOrigin(Object.keys(MARK_IMAGES)) },
