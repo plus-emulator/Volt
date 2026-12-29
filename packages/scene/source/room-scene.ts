@@ -33,6 +33,8 @@ interface DressSource {
   readonly subscribe: (listener: () => void) => () => void;
 }
 
+const SURFACE_CHANGES = new Set<RoomChange['kind']>(['surfaces', 'floorPlan', 'cleared']);
+
 type WalkTileFinder = (point: Point, owner: SpriteOwner | undefined) => Tile | undefined;
 
 export class RoomScene {
@@ -221,10 +223,8 @@ export class RoomScene {
   }
 
   #follow(change: RoomChange): void {
-    if (change.kind === 'cleared') this.#furnishings.clear();
-    if (change.kind === 'surfaces' || change.kind === 'cleared') this.#surfaces = undefined;
-    if (change.kind === 'surfaces') this.#furnishings.rehang();
-    if (change.kind === 'furniture') this.#furnishings.follow(change.furniture);
+    if (SURFACE_CHANGES.has(change.kind)) this.#surfaces = undefined;
+    this.#furnishings.follow(change);
     this.#avatars.follow(change);
     this.#light.follow(change);
     this.#refresh();

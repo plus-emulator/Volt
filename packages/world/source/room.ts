@@ -147,7 +147,7 @@ export class Room extends Subscribable<[RoomChange]> {
   buildFloor(floorPlan: FloorPlan, wallStepsPerTile: number): void {
     this.#wallStepsPerTile = wallStepsPerTile;
     this.#floorPlan = floorPlan;
-    this.announce({ kind: 'surfaces' });
+    this.announce({ kind: 'floorPlan' });
   }
 
   hideArea(furnitureId: number, area: HiddenArea | undefined): void {

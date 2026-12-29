@@ -65,6 +65,7 @@ export type RoomChange =
   | AvatarAct
   | { readonly kind: 'cleared' }
   | { readonly kind: 'visit' }
+  | { readonly kind: 'floorPlan' }
   | { readonly kind: 'surfaces' }
   | { readonly kind: 'rights' }
   | { readonly kind: 'policies' }

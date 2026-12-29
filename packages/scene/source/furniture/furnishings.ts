@@ -1,4 +1,4 @@
-import { type Backdrop, type FurnitureReference, readBackdrop, type Room } from '@volt/world';
+import { type Backdrop, type FurnitureReference, readBackdrop, type Room, type RoomChange } from '@volt/world';
 import type { SpriteOwner } from '../sprite.ts';
 import type { FurnitureArt } from './furniture-art.ts';
 import { FurnitureDisplay, type FurnitureLookLoader, type PictureLoader } from './furniture-display.ts';
@@ -61,15 +61,10 @@ export class Furnishings {
     return owner?.kind === 'floor' ? this.floor.findSeatHeight(owner.id) : undefined;
   }
 
-  follow({ id, kind }: FurnitureReference): void {
-    void this[kind].follow(id);
-  }
-
-  rehang(): void {
-    for (const id of this.#room.wallFurniture.keys()) void this.wall.follow(id);
-  }
-
-  clear(): void {
+  follow(change: RoomChange): void {
+    if (change.kind === 'furniture') void this[change.furniture.kind].follow(change.furniture.id);
+    if (change.kind === 'floorPlan') this.#rehang();
+    if (change.kind !== 'cleared') return;
     this.floor.clear();
     this.wall.clear();
   }
@@ -77,5 +72,9 @@ export class Furnishings {
   update(now: number): boolean {
     const hasFloorChanged = this.floor.update(now);
     return this.wall.update(now) || hasFloorChanged;
+  }
+
+  #rehang(): void {
+    for (const id of this.#room.wallFurniture.keys()) void this.wall.follow(id);
   }
 }
