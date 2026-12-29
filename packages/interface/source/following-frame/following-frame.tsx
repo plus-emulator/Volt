@@ -1,7 +1,7 @@
 import { createSignal, type Element as SolidElement, onSettled } from 'solid-js';
 import type { ScreenPoint } from '../room-view.ts';
 import styles from './following-frame.module.css';
-import type { FramePlacer } from './place-frame.ts';
+import { type FramePlacer, type FrameSize, measureFrame } from './place-frame.ts';
 
 interface FollowingFrameProps {
   readonly follow: (onMove: (point: ScreenPoint | undefined) => void) => () => void;
@@ -17,17 +17,23 @@ export const FollowingFrame = (props: FollowingFrameProps) => {
     const element = frame();
     if (!element) return undefined;
     let shownPoint: ScreenPoint | undefined;
+    let size: FrameSize = { width: 0, height: 0, areaWidth: 0, areaHeight: 0, cards: [] };
     const move = (point: ScreenPoint | undefined): void => {
       shownPoint = point;
       element.hidden = !point;
       if (!point) return;
-      const { x, y } = props.place(point, element);
+      const { x, y } = props.place(point, size);
       const pointerShift = point.x - x;
       element.style.setProperty('--pointer-shift', `${pointerShift}px`);
-      element.toggleAttribute('data-beside', Math.abs(pointerShift) > element.offsetWidth / 2);
+      element.toggleAttribute('data-beside', Math.abs(pointerShift) > size.width / 2);
       element.style.translate = `calc(${x}px - 50%) calc(${y}px - 100%)`;
     };
-    const fitter = new ResizeObserver(() => move(shownPoint));
+    const fitter = new ResizeObserver(() => {
+      const area = element.offsetParent;
+      if (area && size.areaWidth === 0) fitter.observe(area);
+      size = measureFrame(element, props.isClearOfCards === true);
+      move(shownPoint);
+    });
     fitter.observe(element);
     if (props.isClearOfCards) {
       for (const card of document.querySelectorAll('[data-keep-clear]')) fitter.observe(card);

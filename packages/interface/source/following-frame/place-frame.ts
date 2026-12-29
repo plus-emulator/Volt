@@ -1,6 +1,14 @@
 import type { ScreenPoint } from '../room-view.ts';
 
-export type FramePlacer = (head: ScreenPoint, frame: HTMLElement) => ScreenPoint;
+export interface FrameSize {
+  readonly width: number;
+  readonly height: number;
+  readonly areaWidth: number;
+  readonly areaHeight: number;
+  readonly cards: readonly Space[];
+}
+
+export type FramePlacer = (head: ScreenPoint, size: FrameSize) => ScreenPoint;
 
 const HALF_AVATAR_WIDTH = 32;
 const TOOLBAR_HEIGHT = 48;
@@ -16,18 +24,12 @@ interface Space {
 const keepBetween = (lowest: number, value: number, highest: number): number =>
   Math.max(lowest, Math.min(highest, value));
 
-const findLowestEdge = (frame: HTMLElement): number => (frame.offsetParent?.clientHeight ?? 0) - TOOLBAR_HEIGHT;
+const keepAcross = (x: number, { areaWidth, width }: FrameSize): number =>
+  keepBetween(width / 2, x, areaWidth - width / 2);
 
-const keepAcross = (x: number, frame: HTMLElement): number => {
-  const halfWidth = frame.offsetWidth / 2;
-  return keepBetween(halfWidth, x, (frame.offsetParent?.clientWidth ?? 0) - halfWidth);
-};
-
-const findCards = (frame: HTMLElement): readonly Space[] => {
-  const parent = frame.offsetParent;
-  if (!parent) return [];
-  const origin = parent.getBoundingClientRect();
-  return [...parent.querySelectorAll('[data-keep-clear]')]
+const measureCards = (area: Element): readonly Space[] => {
+  const origin = area.getBoundingClientRect();
+  return [...area.querySelectorAll('[data-keep-clear]')]
     .map((element) => element.getBoundingClientRect())
     .filter(({ height, width }) => width > 0 && height > 0)
     .map(({ bottom, left, right, top }) => ({
@@ -38,41 +40,49 @@ const findCards = (frame: HTMLElement): readonly Space[] => {
     }));
 };
 
-const isOverCard = ({ x, y }: ScreenPoint, frame: HTMLElement, card: Space): boolean =>
-  x + frame.offsetWidth / 2 > card.left &&
-  x - frame.offsetWidth / 2 < card.right &&
-  y > card.top &&
-  y - frame.offsetHeight < card.bottom;
-
-export const placeOnHead: FramePlacer = (head) => head;
-
-export const placeInView: FramePlacer = ({ x, y }, frame) => ({
-  x: keepAcross(x, frame),
-  y: Math.max(frame.offsetHeight, y),
-});
-
-const placeBesideAvatar: FramePlacer = (head, frame) => {
-  const { offsetHeight, offsetWidth } = frame;
-  const lowestEdge = findLowestEdge(frame);
-  if (head.y >= offsetHeight) return { x: keepAcross(head.x, frame), y: Math.min(head.y, lowestEdge) };
-  const distance = offsetWidth / 2 + HALF_AVATAR_WIDTH;
-  const hasSpaceOnLeft = head.x >= distance + offsetWidth / 2;
+export const measureFrame = (frame: HTMLElement, isClearOfCards: boolean): FrameSize => {
+  const area = frame.offsetParent;
   return {
-    x: keepAcross(hasSpaceOnLeft ? head.x - distance : head.x + distance, frame),
-    y: keepBetween(0, offsetHeight, lowestEdge),
+    width: frame.offsetWidth,
+    height: frame.offsetHeight,
+    areaWidth: area?.clientWidth ?? 0,
+    areaHeight: area?.clientHeight ?? 0,
+    cards: area && isClearOfCards ? measureCards(area) : [],
   };
 };
 
-export const placeAroundAvatar: FramePlacer = (head, frame) => {
-  const point = placeBesideAvatar(head, frame);
-  const cards = findCards(frame);
+const isOverCard = ({ x, y }: ScreenPoint, { height, width }: FrameSize, card: Space): boolean =>
+  x + width / 2 > card.left && x - width / 2 < card.right && y > card.top && y - height < card.bottom;
+
+export const placeOnHead: FramePlacer = (head) => head;
+
+export const placeInView: FramePlacer = ({ x, y }, size) => ({
+  x: keepAcross(x, size),
+  y: Math.max(size.height, y),
+});
+
+const placeBesideAvatar: FramePlacer = (head, size) => {
+  const { height, width } = size;
+  const lowestEdge = size.areaHeight - TOOLBAR_HEIGHT;
+  if (head.y >= height) return { x: keepAcross(head.x, size), y: Math.min(head.y, lowestEdge) };
+  const distance = width / 2 + HALF_AVATAR_WIDTH;
+  const hasSpaceOnLeft = head.x >= distance + width / 2;
+  return {
+    x: keepAcross(hasSpaceOnLeft ? head.x - distance : head.x + distance, size),
+    y: keepBetween(0, height, lowestEdge),
+  };
+};
+
+export const placeAroundAvatar: FramePlacer = (head, size) => {
+  const point = placeBesideAvatar(head, size);
+  const { cards, height, width } = size;
   const isClear = (place: ScreenPoint): boolean =>
-    place.x >= frame.offsetWidth / 2 && cards.every((card) => !isOverCard(place, frame, card));
+    place.x >= width / 2 && cards.every((card) => !isOverCard(place, size, card));
   const highestTop = Math.min(...cards.map(({ top }) => top));
   const places = [
     point,
-    ...cards.map(({ left }) => ({ x: left - CARD_GAP - frame.offsetWidth / 2, y: point.y })),
-    { x: point.x, y: Math.max(frame.offsetHeight, highestTop - CARD_GAP) },
+    ...cards.map(({ left }) => ({ x: left - CARD_GAP - width / 2, y: point.y })),
+    { x: point.x, y: Math.max(height, highestTop - CARD_GAP) },
   ];
   return places.find(isClear) ?? point;
 };
