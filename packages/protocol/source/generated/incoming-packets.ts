@@ -2,6 +2,7 @@ import type { AvatarDetails } from '../avatar-details.ts';
 import type { CatalogueProduct } from '../catalogue-product.ts';
 import type { CataloguePromotion } from '../catalogue-promotion.ts';
 import type { ChatRecord } from '../chat-record.ts';
+import type { CompletedTransaction } from '../completed-transaction.ts';
 import type { Friend } from '../friend.ts';
 import type { FriendChange } from '../friend-change.ts';
 import type { FurnitureState } from '../furniture-state.ts';
@@ -21,6 +22,7 @@ import type { Quest } from '../quest.ts';
 import type { RewardTrack } from '../reward-track.ts';
 import type { RoomListing } from '../room-listing.ts';
 import type { StackingChanges } from '../stacking-changes.ts';
+import type { StoredFurniture } from '../stored-furniture.ts';
 import type { TradeSide } from '../trade-side.ts';
 import type { WarehousePlacement } from '../warehouse-placement.ts';
 import type { WiredContext } from '../wired-context.ts';
@@ -2141,7 +2143,7 @@ export interface WiredRefusedPacket {
 export interface WiredPermissionsPacket {
   readonly kind: 'wiredPermissions';
   readonly canChange: boolean;
-  readonly canOpen: boolean;
+  readonly canRead: boolean;
 }
 
 export interface WiredVariablesChangedPacket {
@@ -3046,6 +3048,55 @@ export interface WiredMenuRefusedPacket {
   readonly reason: number;
 }
 
+export interface ChestOfferedPacket {
+  readonly kind: 'chestOffered';
+  readonly furnitureId: number;
+}
+
+export interface ChestSettingsSavedPacket {
+  readonly kind: 'chestSettingsSaved';
+  readonly furnitureId: number;
+  readonly isNoticeForm: boolean;
+}
+
+export interface ChestUpgradedPacket {
+  readonly kind: 'chestUpgraded';
+  readonly furnitureId: number;
+  readonly result: number;
+}
+
+export interface ChestCreditsCountedPacket {
+  readonly kind: 'chestCreditsCounted';
+  readonly furnitureId: number;
+  readonly credits: number;
+  readonly isUpdate: boolean;
+}
+
+export interface ChestFurnitureListedPacket {
+  readonly kind: 'chestFurnitureListed';
+  readonly furnitureId: number;
+  readonly pageCount: number;
+  readonly pageNumber: number;
+  readonly furniture: readonly StoredFurniture[];
+}
+
+export interface ChestFurnitureChangedPacket {
+  readonly kind: 'chestFurnitureChanged';
+  readonly furnitureId: number;
+  readonly removedIds: readonly number[];
+  readonly added: readonly StoredFurniture[];
+}
+
+export interface TransactionFailedPacket {
+  readonly kind: 'transactionFailed';
+  readonly reason: number;
+}
+
+export interface TransactionCompletedPacket {
+  readonly kind: 'transactionCompleted';
+  readonly transaction: CompletedTransaction;
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -3359,4 +3410,12 @@ export type IncomingPacket =
   | HoldingsListedPacket
   | PlayerHoldingsListedPacket
   | WiredObjectInspectedPacket
-  | WiredMenuRefusedPacket;
+  | WiredMenuRefusedPacket
+  | ChestOfferedPacket
+  | ChestSettingsSavedPacket
+  | ChestUpgradedPacket
+  | ChestCreditsCountedPacket
+  | ChestFurnitureListedPacket
+  | ChestFurnitureChangedPacket
+  | TransactionFailedPacket
+  | TransactionCompletedPacket;

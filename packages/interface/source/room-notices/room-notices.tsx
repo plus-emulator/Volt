@@ -1,11 +1,14 @@
-import type { PlacementRefusal, Room, Trade, TradeEnding } from '@volt/world';
-import { createSignal, onCleanup } from 'solid-js';
+import type { PlacementRefusal, Room, Trade, TradeEnding, WiredChests } from '@volt/world';
+import { createEffect, createSignal, onCleanup } from 'solid-js';
 import { FadingNotice, type Notice } from '../fading-notice/fading-notice.tsx';
+import { followSource } from '../follow-source.ts';
+import { describeChestNews } from './describe-chest-news.ts';
 import styles from './room-notices.module.css';
 
 interface RoomNoticesProps {
   readonly room: Room;
   readonly trade: Trade;
+  readonly chests: WiredChests;
 }
 
 const PLACEMENT_MESSAGES: Readonly<Record<PlacementRefusal, string>> = {
@@ -39,6 +42,11 @@ export const RoomNotices = (props: RoomNoticesProps) => {
       if (ending) setNotice({ message: TRADE_MESSAGES[ending] });
     }),
   );
+  const chestNews = followSource(props.chests, ({ content }) => content.news);
+  createEffect(chestNews, (news) => {
+    const message = news && describeChestNews(news);
+    if (message) setNotice({ message });
+  });
   return (
     <div class={styles['area']}>
       <FadingNotice notice={notice()} onFade={() => setNotice(undefined)} />

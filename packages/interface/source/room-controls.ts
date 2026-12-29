@@ -11,6 +11,7 @@ import type { RoomPicking } from './room-picking.ts';
 import type { RoomReputationControls } from './room-reputation-controls.ts';
 import type { RoomSelection } from './room-selection.ts';
 import type { RoomView } from './room-view.ts';
+import type { WiredChestControls } from './wired-chest-controls.ts';
 import type { WiredControls } from './wired-controls.ts';
 
 export interface RoomControls extends PeopleControls {
@@ -27,4 +28,5 @@ export interface RoomControls extends PeopleControls {
   readonly selection: RoomSelection;
   readonly view: RoomView;
   readonly wired: WiredControls;
+  readonly wiredChests: WiredChestControls;
 }

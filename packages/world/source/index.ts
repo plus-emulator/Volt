@@ -222,15 +222,8 @@ export { Trade, type TradeEnding, type TradeSide } from './trade.ts';
 export type { TalentLevel, TalentStatus, TalentTask } from './talent-track.ts';
 export { listAreaTiles, spanTiles, type TileArea } from './tile-area.ts';
 export { Warehouse, type WarehouseFurniture, type WarehousePlacement } from './warehouse.ts';
-export {
-  NO_VARIABLE,
-  type PickList,
-  Wired,
-  type WiredBox,
-  type WiredCategory,
-  type WiredReply,
-  type WiredSettings,
-  type WiredSuggestions,
-  type WiredVariable,
-} from './wired.ts';
+export * from './wired.ts';
+export * from './chest-rights.ts';
+export * from './chest-settings.ts';
+export * from './wired-chests.ts';
 export * from './wired-menu.ts';

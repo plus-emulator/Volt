@@ -68,6 +68,8 @@ export class PreferenceCommands {
   readonly keepCameraStill = (isStill: boolean): void => {
     this.preferences.keepCameraStill(isStill);
     this.#send(encodeKeepCameraStill({ isStill }));
+  };
+
   readonly switchPlayTest = (isWiredPlayTest: boolean): void => {
     const wired = { ...this.preferences.wired, isWiredPlayTest };
     this.preferences.changeWired(wired);

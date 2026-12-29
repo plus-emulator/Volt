@@ -2,6 +2,7 @@ import { readAvatarDetails } from '../avatar-details.ts';
 import { readCatalogueProduct } from '../catalogue-product.ts';
 import { readCataloguePromotion } from '../catalogue-promotion.ts';
 import { readChatRecord } from '../chat-record.ts';
+import { readCompletedTransaction } from '../completed-transaction.ts';
 import { readFriend } from '../friend.ts';
 import { readFriendChange } from '../friend-change.ts';
 import { readFurnitureState } from '../furniture-state.ts';
@@ -21,6 +22,7 @@ import { readQuest } from '../quest.ts';
 import { readRewardTrack } from '../reward-track.ts';
 import { readRoomListing } from '../room-listing.ts';
 import { readStackingChanges } from '../stacking-changes.ts';
+import { readStoredFurniture } from '../stored-furniture.ts';
 import { readTradeSide } from '../trade-side.ts';
 import { readWarehousePlacement } from '../warehouse-placement.ts';
 import { readWiredContext } from '../wired-context.ts';
@@ -2189,7 +2191,7 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
       }),
     ],
 
-    [629, (reader) => ({ kind: 'wiredPermissions', canChange: reader.readBoolean(), canOpen: reader.readBoolean() })],
+    [629, (reader) => ({ kind: 'wiredPermissions', canChange: reader.readBoolean(), canRead: reader.readBoolean() })],
 
     [
       1020,
@@ -3122,5 +3124,53 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
     [2496, (reader) => ({ kind: 'wiredObjectInspected', inspected: readInspectedObject(reader) })],
 
     [291, (reader) => ({ kind: 'wiredMenuRefused', reason: reader.readShort() })],
+
+    [1269, (reader) => ({ kind: 'chestOffered', furnitureId: reader.readInteger() })],
+
+    [
+      2488,
+      (reader) => ({
+        kind: 'chestSettingsSaved',
+        furnitureId: reader.readInteger(),
+        isNoticeForm: reader.readBoolean(),
+      }),
+    ],
+
+    [2246, (reader) => ({ kind: 'chestUpgraded', furnitureId: reader.readInteger(), result: reader.readInteger() })],
+
+    [
+      3136,
+      (reader) => ({
+        kind: 'chestCreditsCounted',
+        furnitureId: reader.readInteger(),
+        credits: reader.readInteger(),
+        isUpdate: reader.readBoolean(),
+      }),
+    ],
+
+    [
+      389,
+      (reader) => ({
+        kind: 'chestFurnitureListed',
+        furnitureId: reader.readInteger(),
+        pageCount: reader.readInteger(),
+        pageNumber: reader.readInteger(),
+        furniture: reader.readList(readStoredFurniture),
+      }),
+    ],
+
+    [
+      3866,
+      (reader) => ({
+        kind: 'chestFurnitureChanged',
+        furnitureId: reader.readInteger(),
+        removedIds: reader.readList((entry) => entry.readInteger()),
+        added: reader.readList(readStoredFurniture),
+      }),
+    ],
+
+    [3099, (reader) => ({ kind: 'transactionFailed', reason: reader.readInteger() })],
+
+    [3008, (reader) => ({ kind: 'transactionCompleted', transaction: readCompletedTransaction(reader) })],
   ],
 );

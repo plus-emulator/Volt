@@ -45,6 +45,7 @@ import {
   VideoScreen,
   Warehouse,
   Wired,
+  WiredChests,
   WiredMenu,
 } from '@volt/world';
 
@@ -101,6 +102,7 @@ export const createHotelWorld = (): HotelWorld => {
     videoScreen: new VideoScreen(room),
     warehouse: new Warehouse(),
     wired: new Wired(room),
+    wiredChests: new WiredChests(room),
     wiredMenu: new WiredMenu(room),
   };
 };

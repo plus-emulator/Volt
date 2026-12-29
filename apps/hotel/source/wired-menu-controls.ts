@@ -10,7 +10,7 @@ export const createWiredMenuControls = (
   menu: world.wiredMenu,
   wired: world.wired,
   room: world.room,
-  commands: session.wiredMenu,
+  commands: session.wiredTools.menu,
   picking: stage.picking,
   preferences,
   refreshVariables: () => session.wired.refreshVariables(UNKNOWN_HASH),

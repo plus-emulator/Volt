@@ -46,7 +46,7 @@ import { StaffCommands } from './staff-commands.ts';
 import { TradeCommands } from './trade-commands.ts';
 import { WorkbenchCommands } from './workbench-commands.ts';
 import { WiredCommands } from './wired-commands.ts';
-import { WiredMenuCommands } from './wired-menu-commands.ts';
+import { WiredToolCommands } from './wired-tool-commands.ts';
 
 const CLIENT_TYPE = 'HTML5';
 const BROWSER_PLATFORM = 2;
@@ -88,7 +88,7 @@ export class HotelSession {
   readonly trade: TradeCommands;
   readonly workbench: WorkbenchCommands;
   readonly wired: WiredCommands;
-  readonly wiredMenu: WiredMenuCommands;
+  readonly wiredTools: WiredToolCommands;
   readonly #options: SessionOptions;
   readonly #socket: WebSocket;
   readonly #packets = new PacketStream();
@@ -124,7 +124,7 @@ export class HotelSession {
     this.trade = new TradeCommands(send);
     this.workbench = new WorkbenchCommands(options.world.contents, send);
     this.wired = new WiredCommands(options.world.wired, send);
-    this.wiredMenu = new WiredMenuCommands(options.world.wiredMenu, send);
+    this.wiredTools = new WiredToolCommands(options.world, send);
     this.#socket.binaryType = 'arraybuffer';
     this.#socket.addEventListener('open', () => this.#signIn());
     this.#socket.addEventListener('message', ({ data: chunk }: MessageEvent<ArrayBuffer>) => this.#receive(chunk));
@@ -210,6 +210,7 @@ export class HotelSession {
     this.companions.follow(packet);
     this.music.follow(packet.kind);
     this.progress.follow(packet.kind);
+    this.wiredTools.follow(packet);
   }
 
   #arrive(homeRoomId: number): void {

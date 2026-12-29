@@ -14,7 +14,7 @@ import { type FurnitureStack, stackFurniture } from '../stack-furniture.ts';
 import { StackGrid } from './stack-grid.tsx';
 
 interface FurnitureBrowserProps {
-  readonly building: BuildingControls;
+  readonly building: Pick<BuildingControls, 'inventory' | 'loadDescriber' | 'requestInventory'>;
   readonly canShow?: (furniture: OwnedFurniture) => boolean;
   readonly filter?: SolidElement;
   readonly newIds?: ReadonlySet<NewThingId>;

@@ -1,0 +1,28 @@
+import type { StoredFurniture } from '@volt/protocol';
+import type { OwnedFurniture } from '@volt/world';
+import { readGroupLook } from './read-group-look.ts';
+import { readSeedRarity } from './read-seed-rarity.ts';
+
+type TradedFurniture = Pick<StoredFurniture, 'canStack' | 'category' | 'id' | 'kind' | 'state' | 'typeId'>;
+
+export const readTradedFurniture = ({
+  canStack,
+  category,
+  id,
+  kind,
+  state,
+  typeId,
+}: TradedFurniture): OwnedFurniture => ({
+  id,
+  kind,
+  typeId,
+  category,
+  state: state.value,
+  wrapping: 0,
+  groupLook: readGroupLook(state),
+  seedRarity: readSeedRarity(state),
+  canStack,
+  canTrade: true,
+  canSell: false,
+  canRecycle: false,
+});

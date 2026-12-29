@@ -1,0 +1,37 @@
+import type {
+  ChestDisplay,
+  ChestNotices,
+  ChestSafety,
+  FurnitureType,
+  Player,
+  Purse,
+  Room,
+  Wired,
+  WiredChests,
+} from '@volt/world';
+import type { BuildingControls } from './building-controls.ts';
+import type { FurnitureFinder } from './contents-controls.ts';
+
+interface WiredChestCommands {
+  readonly close: () => void;
+  readonly startDeposit: (furnitureId: number) => void;
+  readonly empty: (furnitureId: number) => void;
+  readonly withdrawCredits: (furnitureId: number, credits: number) => void;
+  readonly withdrawFurniture: (furnitureId: number, type: FurnitureType, amount: number) => void;
+  readonly changeSafety: (furnitureId: number, safety: ChestSafety) => void;
+  readonly changeSettings: (furnitureId: number, settings: ChestDisplay) => void;
+  readonly changeNotices: (furnitureId: number, notices: ChestNotices) => void;
+  readonly upgrade: (furnitureId: number, steps: number) => void;
+  readonly lockAll: (isLocked: boolean, isForEveryone: boolean) => void;
+}
+
+export interface WiredChestControls {
+  readonly chests: WiredChests;
+  readonly commands: WiredChestCommands;
+  readonly wired: Wired;
+  readonly room: Room;
+  readonly player: Player;
+  readonly purse: Purse;
+  readonly building: BuildingControls;
+  readonly loadFurnitureFinder: () => Promise<FurnitureFinder>;
+}

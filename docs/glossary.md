@@ -175,6 +175,12 @@ Use these words in names. Do not use the words in the last column for the same t
 | inspection      | Looking at the variables of one holder             | debugging          |
 | roll back       | Putting a room back as it was at its last reload   | undo, reset        |
 | play test       | A player tries a room as if they were a visitor    | preview            |
+| chest           | Furniture that stores credits or other furniture   | storage            |
+| transaction     | One exchange between a player and chests           | payment, transfer  |
+| deposit         | Putting furniture or credits in a chest            | insert             |
+| withdrawal      | Taking furniture or credits out of a chest         | extraction         |
+| donation        | A deposit by a player who may not withdraw         | gift               |
+| lid             | The part of a chest that shows it open or closed   | state              |
 | refusal         | The reason the hotel does not accept a request     | error              |
 | cast            | Throwing a fishing line into deep water            | throw              |
 | float           | The red and white part of a line that shows a bite | bobber             |

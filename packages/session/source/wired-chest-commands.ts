@@ -1,0 +1,62 @@
+import {
+  encodeChangeChestNotices,
+  encodeChangeChestSafety,
+  encodeChangeChestSettings,
+  encodeCloseChest,
+  encodeEmptyChest,
+  encodeLockChests,
+  encodeOpenChest,
+  encodeStartDeposit,
+  encodeUpgradeChest,
+  encodeWithdrawChestCredits,
+  encodeWithdrawChestFurniture,
+  type IncomingPacket,
+} from '@volt/protocol';
+import type { ChestDisplay, ChestNotices, ChestSafety, FurnitureType, WiredChests } from '@volt/world';
+import type { PacketSender } from './packet-sender.ts';
+
+export class WiredChestCommands {
+  readonly chests: WiredChests;
+  readonly #send: PacketSender;
+
+  constructor(chests: WiredChests, send: PacketSender) {
+    this.chests = chests;
+    this.#send = send;
+  }
+
+  follow(packet: IncomingPacket): void {
+    if (packet.kind === 'chestOffered') this.#send(encodeOpenChest(packet));
+  }
+
+  readonly close = (): void => {
+    const { chest } = this.chests.content;
+    if (!chest) return;
+    this.chests.show({ chest: undefined });
+    this.#send(encodeCloseChest(chest));
+  };
+
+  readonly startDeposit = (furnitureId: number): void => this.#send(encodeStartDeposit({ furnitureId }));
+
+  readonly empty = (furnitureId: number): void => this.#send(encodeEmptyChest({ furnitureId }));
+
+  readonly withdrawCredits = (furnitureId: number, credits: number): void =>
+    this.#send(encodeWithdrawChestCredits({ furnitureId, credits }));
+
+  readonly withdrawFurniture = (furnitureId: number, { kind, ...type }: FurnitureType, amount: number): void =>
+    this.#send(encodeWithdrawChestFurniture({ ...type, furnitureId, isWall: kind === 'wall', amount }));
+
+  readonly changeSafety = (furnitureId: number, safety: ChestSafety): void =>
+    this.#send(encodeChangeChestSafety({ ...safety, furnitureId }));
+
+  readonly changeSettings = (furnitureId: number, settings: ChestDisplay): void =>
+    this.#send(encodeChangeChestSettings({ ...settings, furnitureId }));
+
+  readonly changeNotices = (furnitureId: number, notices: ChestNotices): void =>
+    this.#send(encodeChangeChestNotices({ ...notices, furnitureId }));
+
+  readonly upgrade = (furnitureId: number, steps: number): void =>
+    this.#send(encodeUpgradeChest({ furnitureId, steps }));
+
+  readonly lockAll = (isLocked: boolean, isForEveryone: boolean): void =>
+    this.#send(encodeLockChests({ isLocked, isForEveryone }));
+}

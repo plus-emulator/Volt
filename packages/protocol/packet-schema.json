@@ -2206,7 +2206,7 @@
       "header": 629,
       "fields": {
         "canChange": "boolean",
-        "canOpen": "boolean"
+        "canRead": "boolean"
       }
     },
     "wiredVariablesChanged": {
@@ -3227,6 +3227,63 @@
       "header": 291,
       "fields": {
         "reason": "short"
+      }
+    },
+    "chestOffered": {
+      "header": 1269,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "chestSettingsSaved": {
+      "header": 2488,
+      "fields": {
+        "furnitureId": "integer",
+        "isNoticeForm": "boolean"
+      }
+    },
+    "chestUpgraded": {
+      "header": 2246,
+      "fields": {
+        "furnitureId": "integer",
+        "result": "integer"
+      }
+    },
+    "chestCreditsCounted": {
+      "header": 3136,
+      "fields": {
+        "furnitureId": "integer",
+        "credits": "integer",
+        "isUpdate": "boolean"
+      }
+    },
+    "chestFurnitureListed": {
+      "header": 389,
+      "fields": {
+        "furnitureId": "integer",
+        "pageCount": "integer",
+        "pageNumber": "integer",
+        "furniture": "StoredFurniture[]"
+      }
+    },
+    "chestFurnitureChanged": {
+      "header": 3866,
+      "fields": {
+        "furnitureId": "integer",
+        "removedIds": "integer[]",
+        "added": "StoredFurniture[]"
+      }
+    },
+    "transactionFailed": {
+      "header": 3099,
+      "fields": {
+        "reason": "integer"
+      }
+    },
+    "transactionCompleted": {
+      "header": 3008,
+      "fields": {
+        "transaction": "CompletedTransaction"
       }
     }
   },
@@ -5371,6 +5428,96 @@
         "variableId": "string",
         "value": "integer",
         "change": "integer"
+      }
+    },
+    "openChest": {
+      "header": 2502,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "closeChest": {
+      "header": 1235,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "startDeposit": {
+      "header": 2409,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "emptyChest": {
+      "header": 2744,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "withdrawChestFurniture": {
+      "header": 28,
+      "fields": {
+        "furnitureId": "integer",
+        "isWall": "boolean",
+        "typeId": "integer",
+        "posterId": "string",
+        "amount": "integer"
+      }
+    },
+    "withdrawChestCredits": {
+      "header": 511,
+      "fields": {
+        "furnitureId": "integer",
+        "credits": "integer"
+      }
+    },
+    "changeChestSafety": {
+      "header": 3296,
+      "fields": {
+        "furnitureId": "integer",
+        "isLocked": "boolean",
+        "isLockedOnLeaving": "boolean",
+        "capacity": "integer"
+      }
+    },
+    "changeChestSettings": {
+      "header": 3431,
+      "fields": {
+        "furnitureId": "integer",
+        "name": "string",
+        "description": "string",
+        "canEveryoneOpen": "boolean",
+        "canEveryoneDonate": "boolean",
+        "lidMode": "integer",
+        "previewMode": "integer",
+        "previewAmount": "integer",
+        "isWired": "boolean"
+      }
+    },
+    "changeChestNotices": {
+      "header": 3939,
+      "fields": {
+        "furnitureId": "integer",
+        "noticeMode": "integer",
+        "hasFullNotice": "boolean",
+        "hasDonationNotice": "boolean",
+        "hasWithdrawalNotice": "boolean",
+        "hasEmptyNotice": "boolean",
+        "hasWiredNotice": "boolean"
+      }
+    },
+    "upgradeChest": {
+      "header": 2116,
+      "fields": {
+        "furnitureId": "integer",
+        "steps": "integer"
+      }
+    },
+    "lockChests": {
+      "header": 3008,
+      "fields": {
+        "isLocked": "boolean",
+        "isForEveryone": "boolean"
       }
     }
   }

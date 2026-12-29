@@ -17,6 +17,7 @@ import type { RoomStage } from './room-stage.ts';
 import { openFloorPreview } from './floor-preview.ts';
 import { createShopControls } from './shop-controls.ts';
 import { createWiredMenuControls } from './wired-menu-controls.ts';
+import { createWiredChestControls } from './wired-chest-controls.ts';
 import { createWiredControls } from './wired-controls.ts';
 
 export interface ControlSources {
@@ -106,6 +107,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     trade: { trade: world.trade, commands: session.trade },
     view: stage.view,
     wired: createWiredControls(session.wired, world.player),
+    wiredChests: createWiredChestControls(sources),
     wiredMenu: createWiredMenuControls(sources, preferences),
   };
 };

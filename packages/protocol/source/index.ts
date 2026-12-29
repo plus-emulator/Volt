@@ -16,6 +16,7 @@ export type { Quest } from './quest.ts';
 export type { RewardTrack } from './reward-track.ts';
 export type { RoomListing } from './room-listing.ts';
 export { PacketStream } from './packet-stream.ts';
+export type { StoredFurniture } from './stored-furniture.ts';
 export type { TradeSide } from './trade-side.ts';
 export type { WiredContext } from './wired-context.ts';
 export type { AvatarGlide, FurnitureGlide, WiredMove } from './wired-move.ts';

@@ -1840,3 +1840,103 @@ export const encodeChangeWiredValue = (packet: {
     .writeInteger(packet.value)
     .writeInteger(packet.change)
     .finish();
+
+export const encodeOpenChest = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2502).writeInteger(packet.furnitureId).finish();
+
+export const encodeCloseChest = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1235).writeInteger(packet.furnitureId).finish();
+
+export const encodeStartDeposit = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2409).writeInteger(packet.furnitureId).finish();
+
+export const encodeEmptyChest = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2744).writeInteger(packet.furnitureId).finish();
+
+export const encodeWithdrawChestFurniture = (packet: {
+  readonly furnitureId: number;
+  readonly isWall: boolean;
+  readonly typeId: number;
+  readonly posterId: string;
+  readonly amount: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(28)
+    .writeInteger(packet.furnitureId)
+    .writeBoolean(packet.isWall)
+    .writeInteger(packet.typeId)
+    .writeString(packet.posterId)
+    .writeInteger(packet.amount)
+    .finish();
+
+export const encodeWithdrawChestCredits = (packet: {
+  readonly furnitureId: number;
+  readonly credits: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(511).writeInteger(packet.furnitureId).writeInteger(packet.credits).finish();
+
+export const encodeChangeChestSafety = (packet: {
+  readonly furnitureId: number;
+  readonly isLocked: boolean;
+  readonly isLockedOnLeaving: boolean;
+  readonly capacity: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3296)
+    .writeInteger(packet.furnitureId)
+    .writeBoolean(packet.isLocked)
+    .writeBoolean(packet.isLockedOnLeaving)
+    .writeInteger(packet.capacity)
+    .finish();
+
+export const encodeChangeChestSettings = (packet: {
+  readonly furnitureId: number;
+  readonly name: string;
+  readonly description: string;
+  readonly canEveryoneOpen: boolean;
+  readonly canEveryoneDonate: boolean;
+  readonly lidMode: number;
+  readonly previewMode: number;
+  readonly previewAmount: number;
+  readonly isWired: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3431)
+    .writeInteger(packet.furnitureId)
+    .writeString(packet.name)
+    .writeString(packet.description)
+    .writeBoolean(packet.canEveryoneOpen)
+    .writeBoolean(packet.canEveryoneDonate)
+    .writeInteger(packet.lidMode)
+    .writeInteger(packet.previewMode)
+    .writeInteger(packet.previewAmount)
+    .writeBoolean(packet.isWired)
+    .finish();
+
+export const encodeChangeChestNotices = (packet: {
+  readonly furnitureId: number;
+  readonly noticeMode: number;
+  readonly hasFullNotice: boolean;
+  readonly hasDonationNotice: boolean;
+  readonly hasWithdrawalNotice: boolean;
+  readonly hasEmptyNotice: boolean;
+  readonly hasWiredNotice: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3939)
+    .writeInteger(packet.furnitureId)
+    .writeInteger(packet.noticeMode)
+    .writeBoolean(packet.hasFullNotice)
+    .writeBoolean(packet.hasDonationNotice)
+    .writeBoolean(packet.hasWithdrawalNotice)
+    .writeBoolean(packet.hasEmptyNotice)
+    .writeBoolean(packet.hasWiredNotice)
+    .finish();
+
+export const encodeUpgradeChest = (packet: {
+  readonly furnitureId: number;
+  readonly steps: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2116).writeInteger(packet.furnitureId).writeInteger(packet.steps).finish();
+
+export const encodeLockChests = (packet: {
+  readonly isLocked: boolean;
+  readonly isForEveryone: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3008).writeBoolean(packet.isLocked).writeBoolean(packet.isForEveryone).finish();

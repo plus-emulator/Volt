@@ -1,4 +1,4 @@
-import type { Room } from './room.ts';
+import { RoomContent } from './room-content.ts';
 
 export const FURNITURE_HOLDER = 0;
 export const PLAYER_HOLDER = 1;
@@ -92,42 +92,15 @@ export type WiredMenuRefusal = 'failed' | 'noHolders' | 'noHoldings' | 'unknownP
 export type ValueChange = 'set' | 'create' | 'delete';
 
 interface WiredMenuContent {
-  readonly load?: WiredLoad | undefined;
-  readonly faults?: readonly WiredFault[] | undefined;
-  readonly roomLog?: RoomLogPage | undefined;
-  readonly roomSettings?: WiredRoomSettings | undefined;
-  readonly holders?: VariableHolders | undefined;
-  readonly holdings?: HoldingsPage | undefined;
-  readonly playerHoldings?: PlayerHoldings | undefined;
-  readonly inspected?: InspectedObject | undefined;
-  readonly refusal?: WiredMenuRefusal | undefined;
+  readonly load: WiredLoad | undefined;
+  readonly faults: readonly WiredFault[] | undefined;
+  readonly roomLog: RoomLogPage | undefined;
+  readonly roomSettings: WiredRoomSettings | undefined;
+  readonly holders: VariableHolders | undefined;
+  readonly holdings: HoldingsPage | undefined;
+  readonly playerHoldings: PlayerHoldings | undefined;
+  readonly inspected: InspectedObject | undefined;
+  readonly refusal: WiredMenuRefusal | undefined;
 }
 
-export class WiredMenu {
-  #content: WiredMenuContent = {};
-  readonly #listeners = new Set<() => void>();
-
-  constructor(room: Room) {
-    room.subscribe(({ kind }) => {
-      if (kind === 'cleared') this.#replace({});
-    });
-  }
-
-  get content(): WiredMenuContent {
-    return this.#content;
-  }
-
-  subscribe(listener: () => void): () => void {
-    this.#listeners.add(listener);
-    return () => this.#listeners.delete(listener);
-  }
-
-  show(change: WiredMenuContent): void {
-    this.#replace({ ...this.#content, ...change });
-  }
-
-  #replace(content: WiredMenuContent): void {
-    this.#content = content;
-    for (const listener of this.#listeners) listener();
-  }
-}
+export class WiredMenu extends RoomContent<WiredMenuContent> {}

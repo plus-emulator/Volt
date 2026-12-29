@@ -8,6 +8,7 @@ import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import type { PreferenceControls } from '../preference-controls.ts';
 import type { RoomControls } from '../room-controls.ts';
 import { RoomNotices } from '../room-notices/room-notices.tsx';
+import { OpenChest } from './open-chest.tsx';
 import { OpenDoorbell } from './open-doorbell.tsx';
 import { OpenHighScores } from './open-high-scores.tsx';
 import { OpenPolls } from './open-polls.tsx';
@@ -31,7 +32,7 @@ export const RoomInterface = (props: RoomInterfaceProps) => (
     <ChatLog room={props.room} preferences={props.preferences.preferences} view={props.view} />
     <AvatarParts parts={props.contributions.avatarParts} followAvatar={props.view.followAvatar} />
     <OpenDoorbell room={props.room} onAnswer={props.navigation.answerDoorbell} />
-    <RoomNotices room={props.room} trade={props.trade.trade} />
+    <RoomNotices room={props.room} trade={props.trade.trade} chests={props.wiredChests.chests} />
     <ChatBar avatar={props.avatar} contributions={props.contributions} field={props.chatField}>
       <OpenHabbiconPicker controls={props.habbicons} onChoose={props.habbicons.commands.use} />
       <OpenBubblePicker controls={props.preferences} />
@@ -42,6 +43,7 @@ export const RoomInterface = (props: RoomInterfaceProps) => (
     <OpenTrade {...props} />
     <ShownContent controls={props} canBuild={props.canBuild} />
     <OpenWired controls={props.wired} picking={props.picking} />
+    <OpenChest controls={props.wiredChests} />
     <OpenHighScores room={props.room} view={props.view} />
   </>
 );

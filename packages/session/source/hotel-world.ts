@@ -32,6 +32,7 @@ import type {
   VideoScreen,
   Warehouse,
   Wired,
+  WiredChests,
   WiredMenu,
 } from '@volt/world';
 import type { AnnouncementsWorld } from './apply-announcements-packet.ts';
@@ -83,5 +84,6 @@ export interface HotelWorld
   readonly videoScreen: VideoScreen;
   readonly warehouse: Warehouse;
   readonly wired: Wired;
+  readonly wiredChests: WiredChests;
   readonly wiredMenu: WiredMenu;
 }
