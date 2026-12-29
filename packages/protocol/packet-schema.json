@@ -4086,6 +4086,12 @@
       "header": 1726,
       "fields": {}
     },
+    "requestEcho": {
+      "header": 963,
+      "fields": {
+        "number": "integer"
+      }
+    },
     "enterRoom": {
       "header": 3363,
       "fields": {

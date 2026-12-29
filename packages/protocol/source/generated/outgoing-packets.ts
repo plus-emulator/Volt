@@ -27,6 +27,9 @@ export const encodeLogin = (packet: {
 
 export const encodePong = (): Uint8Array<ArrayBuffer> => new PacketWriter(1726).finish();
 
+export const encodeRequestEcho = (packet: { readonly number: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(963).writeInteger(packet.number).finish();
+
 export const encodeEnterRoom = (packet: {
   readonly roomId: number;
   readonly password: string;
