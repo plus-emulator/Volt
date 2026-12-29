@@ -4,6 +4,7 @@ import {
   type ConversationLine,
   type Conversations,
   type Friend,
+  type FriendNews,
   type FriendRefusal,
   type Friends,
   type MessageRefusal,
@@ -29,6 +30,8 @@ interface MessageEntry {
 }
 
 const FOLLOW_REFUSALS: readonly FriendRefusal[] = ['notFriend', 'offline', 'outsideRooms', 'followingForbidden'];
+
+const NEWS_KINDS: readonly FriendNews['kind'][] = ['eventStarted', 'achieved', 'questFinished'];
 
 const REQUEST_REFUSALS: ReadonlyMap<number, FriendRefusal> = new Map([
   [7, 'blockedByThem'],
@@ -101,6 +104,10 @@ const FRIENDS_PACKET_APPLIERS: PacketAppliers<FriendsWorld> = {
   },
   friendRequestsListed: ({ friends }, { requests }) => friends.listRequests(requests),
   friendRequestReceived: ({ friends }, { figure, name, playerId }) => friends.addRequest({ playerId, name, figure }),
+  friendNewsReceived: ({ friends }, { friendId, news, subject }) => {
+    const kind = NEWS_KINDS[news];
+    if (kind) friends.receiveNews(Number(friendId), { kind, subject });
+  },
   friendRequestRefused: ({ announcements, friends }, { reason }) => {
     friends.forgetLastAsked();
     announcements.add({ kind: 'friendRefused', reason: REQUEST_REFUSALS.get(reason) ?? 'rejected' });

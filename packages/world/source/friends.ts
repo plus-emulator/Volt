@@ -31,6 +31,11 @@ export interface FoundPlayer {
   readonly isOnline: boolean;
 }
 
+export interface FriendNews {
+  readonly kind: 'eventStarted' | 'achieved' | 'questFinished';
+  readonly subject: string;
+}
+
 export type FriendRefusal =
   | 'listFull'
   | 'blockedByThem'
@@ -47,6 +52,7 @@ export class Friends {
   #categories: readonly FriendCategory[] = [];
   #requests: readonly FriendRequest[] = [];
   #foundPlayers: readonly FoundPlayer[] = [];
+  #newsByFriend: ReadonlyMap<number, readonly FriendNews[]> = new Map();
   #askedNames: ReadonlySet<string> = new Set();
   #limit = Number.POSITIVE_INFINITY;
   readonly #listeners = new Set<() => void>();
@@ -65,6 +71,10 @@ export class Friends {
 
   get foundPlayers(): readonly FoundPlayer[] {
     return this.#foundPlayers;
+  }
+
+  get newsByFriend(): ReadonlyMap<number, readonly FriendNews[]> {
+    return this.#newsByFriend;
   }
 
   get askedNames(): ReadonlySet<string> {
@@ -121,6 +131,22 @@ export class Friends {
     this.#foundPlayers = players;
     this.#announce();
   }
+
+  receiveNews(friendId: number, news: FriendNews): void {
+    const olderNews = this.#newsByFriend.get(friendId) ?? [];
+    this.#newsByFriend = new Map(this.#newsByFriend).set(friendId, [
+      ...olderNews.filter(({ kind }) => kind !== news.kind),
+      news,
+    ]);
+    this.#announce();
+  }
+
+  readonly forgetNews = (friendId: number): void => {
+    const remaining = new Map(this.#newsByFriend);
+    if (!remaining.delete(friendId)) return;
+    this.#newsByFriend = remaining;
+    this.#announce();
+  };
 
   ask(playerName: string): void {
     this.#askedNames = new Set([...this.#askedNames, playerName]);

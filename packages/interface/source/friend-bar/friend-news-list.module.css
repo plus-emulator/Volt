@@ -1,0 +1,17 @@
+@layer components {
+  .news {
+    display: grid;
+    flex: 1 0 100%;
+    gap: 0.25rem;
+    margin: 0 0 0.25rem;
+    color: var(--color-text-on-backdrop);
+    font-size: 0.75rem;
+    text-shadow: 0 0.0625rem 0 var(--color-shadow);
+  }
+
+  .name {
+    margin: 0;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+  }
+}

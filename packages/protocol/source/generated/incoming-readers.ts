@@ -1193,6 +1193,16 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
     ],
 
     [
+      1424,
+      (reader) => ({
+        kind: 'friendNewsReceived',
+        friendId: reader.readString(),
+        news: reader.readInteger(),
+        subject: reader.readString(),
+      }),
+    ],
+
+    [
       640,
       (reader) => ({ kind: 'friendRequestRefused', refusedHeader: reader.readInteger(), reason: reader.readInteger() }),
     ],
@@ -3104,6 +3114,8 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
         rules: reader.readList(readClubGiftRule),
       }),
     ],
+
+    [855, (reader) => ({ kind: 'clubGiftsCounted', giftCount: reader.readInteger() })],
 
     [2581, () => ({ kind: 'clubGiftTaken' })],
 

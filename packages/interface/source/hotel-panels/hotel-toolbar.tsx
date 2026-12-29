@@ -85,10 +85,10 @@ export const HotelToolbar = (props: HotelToolbarProps) => {
         <ContributedButtons buttons={props.contributions.toolbarButtons} />
         <StaffButton player={props.player} staff={props.staff} />
         <FriendBar
+          {...props}
           controls={props.friends}
           phase={props.visit.phase}
           loadPortrait={props.view.loadPortrait}
-          onFindFriends={props.onFindFriends}
           onOpenProfile={props.profile.open}
         >
           <PanelButton name="friends" title="Friends" toggles={props}>

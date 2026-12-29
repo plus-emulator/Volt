@@ -80,6 +80,7 @@ export {
   type FoundPlayer,
   type Friend,
   type FriendCategory,
+  type FriendNews,
   type FriendRefusal,
   type FriendRequest,
   Friends,

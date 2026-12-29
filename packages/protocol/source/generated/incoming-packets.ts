@@ -1073,6 +1073,13 @@ export interface FriendRequestReceivedPacket {
   readonly figure: string;
 }
 
+export interface FriendNewsReceivedPacket {
+  readonly kind: 'friendNewsReceived';
+  readonly friendId: string;
+  readonly news: number;
+  readonly subject: string;
+}
+
 export interface FriendRequestRefusedPacket {
   readonly kind: 'friendRequestRefused';
   readonly refusedHeader: number;
@@ -3026,6 +3033,11 @@ export interface ClubGiftsListedPacket {
   readonly rules: readonly ClubGiftRule[];
 }
 
+export interface ClubGiftsCountedPacket {
+  readonly kind: 'clubGiftsCounted';
+  readonly giftCount: number;
+}
+
 export interface ClubGiftTakenPacket {
   readonly kind: 'clubGiftTaken';
 }
@@ -3823,6 +3835,7 @@ export type IncomingPacket =
   | FriendsChangedPacket
   | FriendRequestsListedPacket
   | FriendRequestReceivedPacket
+  | FriendNewsReceivedPacket
   | FriendRequestRefusedPacket
   | FollowRefusedPacket
   | PlayersFoundPacket
@@ -4094,6 +4107,7 @@ export type IncomingPacket =
   | ClubDescribedPacket
   | ClubOffersListedPacket
   | ClubGiftsListedPacket
+  | ClubGiftsCountedPacket
   | ClubGiftTakenPacket
   | PaydayDescribedPacket
   | RecyclerDescribedPacket

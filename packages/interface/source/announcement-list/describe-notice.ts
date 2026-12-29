@@ -11,6 +11,8 @@ import { describeProgressNews } from './describe-progress-news.ts';
 import { describeMute, describeReportNews } from './describe-safety-news.ts';
 import { describeWiredReward } from './describe-wired-reward.ts';
 
+const CLUB_GIFTS_LINK = 'catalog/open/club_gifts';
+
 export type NoticeContent = Exclude<Announcement, { readonly kind: 'closing' | 'reportAnswered' }>;
 
 export interface NoticeSources {
@@ -46,6 +48,10 @@ const NOTICE_DESCRIBERS: NoticeDescribers = {
   },
   renamed: ({ name }) => ({ message: `Your name is now ${name}.` }),
   friendOnline: ({ name }) => ({ message: `${name} is online.` }),
+  clubGiftsReady: ({ giftCount }, { controls }) => ({
+    message: `You can choose ${giftCount === 1 ? 'a club gift' : `${giftCount} club gifts`}. Press here to see them.`,
+    onPress: () => controls.links.follow(CLUB_GIFTS_LINK),
+  }),
   friendRefused: ({ reason }) => ({ message: describeFriendRefusal(reason) }),
   pet: ({ news }) => ({ message: describePetNews(news.kind, news) }),
   group: ({ name, news }) => ({ message: describeGroupNews(news, name) }),

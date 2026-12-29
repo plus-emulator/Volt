@@ -934,6 +934,14 @@
         "figure": "string"
       }
     },
+    "friendNewsReceived": {
+      "header": 1424,
+      "fields": {
+        "friendId": "string",
+        "news": "integer",
+        "subject": "string"
+      }
+    },
     "friendRequestRefused": {
       "header": 640,
       "fields": {
@@ -3144,6 +3152,12 @@
         "availableCount": "integer",
         "offers": "CatalogueOffer[]",
         "rules": "ClubGiftRule[]"
+      }
+    },
+    "clubGiftsCounted": {
+      "header": 855,
+      "fields": {
+        "giftCount": "integer"
       }
     },
     "clubGiftTaken": {

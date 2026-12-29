@@ -1,6 +1,7 @@
 import type { RoomVisit } from '@volt/world';
 import { createEffect, createSignal, type Element as SolidElement, lazy, Loading, onCleanup, Show } from 'solid-js';
 import type { FriendsControls } from '../friends-controls.ts';
+import type { ProgressControls } from '../progress-controls.ts';
 import type { RoomView } from '../room-view.ts';
 import { ConversationsButton } from './conversations-button.tsx';
 import styles from './friend-bar.module.css';
@@ -11,6 +12,7 @@ interface FriendBarProps {
   readonly controls: FriendsControls;
   readonly children: SolidElement;
   readonly phase: RoomVisit['phase'];
+  readonly progress: ProgressControls;
   readonly loadPortrait: RoomView['loadPortrait'];
   readonly onFindFriends: () => void;
   readonly onOpenProfile: (accountId: number) => void;
@@ -48,6 +50,7 @@ export const FriendBar = (props: FriendBarProps) => {
           <FriendTabs
             capacity={tabCapacity()}
             controls={props.controls}
+            progress={props.progress}
             loadPortrait={props.loadPortrait}
             onFindFriends={props.onFindFriends}
             onOpenProfile={props.onOpenProfile}
