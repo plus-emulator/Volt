@@ -106,6 +106,12 @@ const SignedInInterface = (props: HotelControls) => {
           <>
             <HotelStage {...props} canBuild={canBuild()} visit={visit()} />
             <HotelPanels {...props} canBuild={canBuild()} visit={visit()} />
+            <OpenProfile {...props} />
+            <OpenContributions contributions={props.contributions} />
+            <OpenGroups {...props} />
+            <OpenForums {...props} />
+            <OpenReport {...props} />
+            <OpenStaffDesk {...props} />
           </>
         }
       >
@@ -113,13 +119,7 @@ const SignedInInterface = (props: HotelControls) => {
           <ArenaScreen controls={props.snowstorm} />
         </LoadedPanel>
       </Show>
-      <OpenProfile {...props} />
-      <OpenContributions contributions={props.contributions} />
-      <OpenGroups {...props} />
-      <OpenForums {...props} />
       <ShownAnnouncements announcements={props.announcements} badges={props.badges} progress={props.progress} />
-      <OpenReport {...props} />
-      <OpenStaffDesk {...props} />
     </>
   );
 };
