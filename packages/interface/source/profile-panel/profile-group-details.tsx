@@ -23,7 +23,7 @@ export const ProfileGroupDetails = (props: ProfileGroupDetailsProps) => (
     <div class={styles['heading']}>
       <b>{props.details.name}</b>
       <small>
-        Created <Show when={props.details.foundedOn}>{(date) => describeDate(date())}</Show> by{' '}
+        Created <Show when={props.details.foundedOn}>{(date) => <time>{describeDate(date())}</time>}</Show> by{' '}
         {props.details.ownerName}
       </small>
       <p class={styles['description']}>{props.details.description}</p>
