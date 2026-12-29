@@ -8,6 +8,7 @@ export interface BubbleSize {
 
 export interface BubbleBox extends BubbleSize {
   readonly center: number;
+  readonly pointerShift: number;
   readonly rise: number;
 }
 

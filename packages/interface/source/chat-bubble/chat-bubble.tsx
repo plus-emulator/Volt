@@ -22,6 +22,7 @@ const findBubbleStyle = ({ bubbleStyle, speaker }: Speech): number =>
 
 const describePlace = ({ bubbleWidth }: Speech, box: BubbleBox | undefined): Record<string, string> => ({
   '--center': `${box?.center ?? 0}px`,
+  '--pointer-shift': `${box?.pointerShift ?? 0}px`,
   '--rise': `${box?.rise ?? 0}px`,
   ...(bubbleWidth && { '--widest-bubble': WIDEST_BUBBLES[bubbleWidth] }),
 });

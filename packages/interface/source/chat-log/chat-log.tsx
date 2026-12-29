@@ -18,6 +18,10 @@ export const ChatLog = (props: ChatLogProps) => {
   const [log, setLog] = createSignal<HTMLElement>();
   const display = followSource(props.preferences, (source) => source.chatDisplay);
   const flow = new BubbleFlow({
+    findVisibleSpan: () => {
+      const start = -props.view.cameraShift().x;
+      return { start, end: start + (log()?.clientWidth ?? 0) };
+    },
     findHighestRise: () => log()?.clientHeight ?? 0,
     readDisplay: () => props.preferences.chatDisplay,
   });

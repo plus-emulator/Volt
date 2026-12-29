@@ -8,10 +8,23 @@ const RISE_STEP = 19;
 
 type BoxBySpeech = ReadonlyMap<Speech, BubbleBox>;
 
+interface Span {
+  readonly start: number;
+  readonly end: number;
+}
+
 interface BubbleFlowOptions {
+  readonly findVisibleSpan: () => Span;
   readonly findHighestRise: () => number;
   readonly readDisplay: () => ChatDisplay;
 }
+
+const EDGE_GAP = 4;
+
+const keepInside = (center: number, width: number, { end, start }: Span): number => {
+  const reach = width / 2 + EDGE_GAP;
+  return Math.max(start + reach, Math.min(center, end - reach));
+};
 
 const restack = (boxBySpeech: BoxBySpeech, isLineByLine: boolean): BoxBySpeech => {
   const boxes = stackBubbles([...boxBySpeech.values()], isLineByLine);
@@ -23,7 +36,7 @@ export class BubbleFlow {
   readonly #setSpeeches: Setter<readonly Speech[]>;
   readonly #boxBySpeech: Accessor<BoxBySpeech>;
   readonly #setBoxBySpeech: Setter<BoxBySpeech>;
-  readonly #centers = new WeakMap<Speech, number>();
+  readonly #speakerCenters = new WeakMap<Speech, number>();
   readonly #options: BubbleFlowOptions;
   #riseTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -42,17 +55,19 @@ export class BubbleFlow {
     return this.speeches().findLast(({ speaker }) => speaker.roomIndex === roomIndex) === speech;
   }
 
-  add(speech: Speech, center: number): void {
-    this.#centers.set(speech, center);
+  add(speech: Speech, speakerCenter: number): void {
+    this.#speakerCenters.set(speech, speakerCenter);
     this.#setSpeeches((speeches) => [...speeches.slice(1 - LONGEST_LOG), speech]);
     this.#riseTimer ??= this.#scheduleRise();
   }
 
   resize(speech: Speech, size: BubbleSize): void {
     this.#setBoxBySpeech((boxBySpeech) => {
-      const { center = this.#centers.get(speech) ?? 0, rise = 0 } = boxBySpeech.get(speech) ?? {};
+      const speakerCenter = this.#speakerCenters.get(speech) ?? 0;
+      const center = keepInside(speakerCenter, size.width, this.#options.findVisibleSpan());
+      const rise = boxBySpeech.get(speech)?.rise ?? 0;
       return restack(
-        new Map(boxBySpeech).set(speech, { ...size, center, rise }),
+        new Map(boxBySpeech).set(speech, { ...size, center, pointerShift: speakerCenter - center, rise }),
         this.#options.readDisplay().isLineByLine,
       );
     });
