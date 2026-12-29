@@ -15,30 +15,26 @@ export const followGesture = (element: HTMLElement, start: PointerEvent, gesture
   const measure = ({ clientX, clientY }: PointerEvent): void => {
     isClick &&= Math.hypot(clientX - start.clientX, clientY - start.clientY) < tolerance;
   };
+  const listen = (type: 'pointermove' | 'pointerup' | 'pointercancel', act: (event: PointerEvent) => void): void =>
+    element.addEventListener(
+      type,
+      (event) => {
+        if (event.pointerId === start.pointerId) act(event);
+      },
+      { signal },
+    );
   element.setPointerCapture(start.pointerId);
-  element.addEventListener(
-    'pointermove',
-    (event) => {
-      measure(event);
-      gesture.move(event, isClick);
-    },
-    { signal },
-  );
-  element.addEventListener(
-    'pointerup',
-    (event) => {
-      press.abort();
-      measure(event);
-      gesture.finish(event, isClick);
-    },
-    { signal },
-  );
-  element.addEventListener(
-    'pointercancel',
-    () => {
-      press.abort();
-      gesture.cancel?.();
-    },
-    { signal },
-  );
+  listen('pointermove', (event) => {
+    measure(event);
+    gesture.move(event, isClick);
+  });
+  listen('pointerup', (event) => {
+    press.abort();
+    measure(event);
+    gesture.finish(event, isClick);
+  });
+  listen('pointercancel', () => {
+    press.abort();
+    gesture.cancel?.();
+  });
 };

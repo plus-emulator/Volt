@@ -53,6 +53,7 @@ export class RoomPointer {
   }
 
   #press(start: PointerEvent): void {
+    if (!start.isPrimary) return;
     const { element } = this.#options.roomCanvas;
     const gesture = this.#startCarrying(start) ?? this.#startArea(start) ?? this.#startPanning(start);
     followGesture(element, start, gesture);
