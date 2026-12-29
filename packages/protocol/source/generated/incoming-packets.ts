@@ -426,8 +426,8 @@ export interface RankingRow {
   readonly name: string;
   readonly figure: string;
   readonly value: string;
-  readonly createdAt: LongNumber;
-  readonly changedAt: LongNumber;
+  readonly createdAt: number;
+  readonly changedAt: number;
   readonly level: OptionalText;
   readonly valueText: OptionalText;
 }

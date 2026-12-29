@@ -13,8 +13,8 @@ export interface VariablePicture {
   readonly color: number;
   readonly size: number;
   readonly shape: number;
-  readonly lowest: number;
-  readonly highest: number;
+  readonly lowest: bigint;
+  readonly highest: bigint;
   readonly options: PictureOptions;
 }
 
@@ -23,8 +23,8 @@ export interface PictureValue {
   readonly pictureId: number;
   readonly holder: HolderReference;
   readonly isFirst: boolean;
-  readonly value: number;
-  readonly range: readonly number[];
+  readonly value: bigint;
+  readonly range: readonly bigint[];
   readonly options: PictureOptions;
 }
 

@@ -338,8 +338,8 @@
       "name": "string",
       "figure": "string",
       "value": "string",
-      "createdAt": "LongNumber",
-      "changedAt": "LongNumber",
+      "createdAt": "long",
+      "changedAt": "long",
       "level": "OptionalText",
       "valueText": "OptionalText"
     },

@@ -12,7 +12,7 @@ const MOST_ROWS = 20;
 
 const countHearts = (shown: ShownPicture, heartsInRow: number): number => {
   const [lowest, highest] = readRange(shown);
-  return Math.max(0, Math.min(Math.trunc(shown.value - lowest), highest - lowest, heartsInRow * MOST_ROWS));
+  return Math.max(0, Math.min(Number(shown.value - lowest), Number(highest - lowest), heartsInRow * MOST_ROWS));
 };
 
 export const PictureHearts = (props: PictureHeartsProps) => {

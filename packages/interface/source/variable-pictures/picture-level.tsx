@@ -15,9 +15,7 @@ export const PictureLevel = (props: { readonly shown: ShownPicture }) => {
       <span class={styles['levelNumber']}>{readLevel(props.shown)}</span>
       <div class={styles['points']}>
         <Show when={hasPoints()}>
-          <span>
-            {props.shown.value}/{readRange(props.shown)[1]}
-          </span>
+          <span>{`${props.shown.value}/${readRange(props.shown)[1]}`}</span>
         </Show>
         <PictureBar shown={props.shown} shape={barShape()} />
       </div>

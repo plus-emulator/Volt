@@ -543,8 +543,8 @@ const readRankingRow = (reader: PacketReader): RankingRow => ({
   name: reader.readString(),
   figure: reader.readString(),
   value: reader.readString(),
-  createdAt: readLongNumber(reader),
-  changedAt: readLongNumber(reader),
+  createdAt: reader.readLong(),
+  changedAt: reader.readLong(),
   level: readOptionalText(reader),
   valueText: readOptionalText(reader),
 });

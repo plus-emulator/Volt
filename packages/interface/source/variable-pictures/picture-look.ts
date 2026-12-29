@@ -35,7 +35,7 @@ const LEVEL_HUES = 245;
 
 const readNumber = (shown: ShownPicture, option: string): number => Number(shown.options.get(option) ?? 0);
 
-export const readRange = ({ picture, range }: ShownPicture): readonly [lowest: number, highest: number] => {
+export const readRange = ({ picture, range }: ShownPicture): readonly [lowest: bigint, highest: bigint] => {
   const [lowest = picture.lowest, highest = picture.highest] = range;
   return [lowest, highest];
 };
@@ -43,7 +43,7 @@ export const readRange = ({ picture, range }: ShownPicture): readonly [lowest: n
 export const readFilledPart = (shown: ShownPicture): number => {
   if (shown.options.get('is_maxed') === 'true') return 1;
   const [lowest, highest] = readRange(shown);
-  return Math.max(0, Math.min(1, (shown.value - lowest) / (highest - lowest)));
+  return Math.max(0, Math.min(1, Number(shown.value - lowest) / Number(highest - lowest)));
 };
 
 export const readLevel = (shown: ShownPicture): number => readNumber(shown, 'current_level');

@@ -1,8 +1,8 @@
 import type { PacketReader } from './packet-reader.ts';
 
-export type LongNumber = number;
+export type LongNumber = bigint;
 
-const LOW_HALF_SIZE = 2 ** 32;
+const LOW_HALF_BITS = 32n;
 
 export const readLongNumber = (reader: PacketReader): LongNumber =>
-  reader.readInteger() * LOW_HALF_SIZE + (reader.readInteger() >>> 0);
+  (BigInt(reader.readInteger()) << LOW_HALF_BITS) | BigInt(reader.readInteger() >>> 0);
