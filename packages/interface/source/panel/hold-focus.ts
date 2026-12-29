@@ -27,7 +27,8 @@ export const holdFocus = (panel: Accessor<HTMLElement | undefined>, close: () =>
   const closeOnKey = (event: KeyboardEvent): void => {
     if (!isClosingKey(event)) return;
     event.preventDefault();
-    close();
+    if (isTyping()) panel()?.focus({ preventScroll: true });
+    else close();
   };
   onSettled(() => {
     panel()?.addEventListener('keydown', closeOnKey);

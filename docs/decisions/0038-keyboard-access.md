@@ -10,6 +10,8 @@ A panel leaves focus alone while a field has it. Panels also open by themselves,
 
 Escape does its closest job first: it puts carried furniture back, closes a menu, a list or a dialog, or empties a search field. Only then does it close the panel. The room therefore listens before the panels do and marks the key as used.
 
+In a text field, Escape first moves the focus from the field to its panel, and only the next Escape closes the panel. Otherwise a player who leaves a field with Escape loses what they typed.
+
 ## Space presses a button
 
 Typing anywhere starts a chat message, except for Space. Space belongs to the control that has focus.
