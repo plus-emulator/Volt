@@ -58,7 +58,7 @@ export const ProfileIdentity = (props: ProfileIdentityProps) => (
     </div>
     <Show when={props.isOwnProfile}>
       <div class={styles['changes']}>
-        <LinkButton onPress={props.people.profile.changeLooks}>Change Looks</LinkButton>
+        <LinkButton onPress={props.people.profile.changeFigure}>Change Looks</LinkButton>
         <LinkButton onPress={props.people.profile.changeBadges}>Change Badges</LinkButton>
       </div>
     </Show>
