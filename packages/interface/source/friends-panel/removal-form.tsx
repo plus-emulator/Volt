@@ -1,36 +1,33 @@
-import { createSignal, Show } from 'solid-js';
+import type { Friend } from '@volt/world';
+import type { FriendsControls } from '../friends-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
-import styles from './friend-actions.module.css';
+import styles from './friend-list-footer.module.css';
 
 interface RemovalFormProps {
-  readonly chosenCount: number;
-  readonly onRemove: () => void;
+  readonly friends: readonly Friend[];
+  readonly onRemove: FriendsControls['remove'];
   readonly onStop: () => void;
 }
 
-const countFriends = (count: number): string => (count === 1 ? '1 friend' : `${count} friends`);
+const MOST_NAMES = 5;
+
+const describeFriends = (friends: readonly Friend[]): string =>
+  friends.length > MOST_NAMES ? `${friends.length} friends` : friends.map(({ name }) => name).join(', ');
 
 export const RemovalForm = (props: RemovalFormProps) => {
-  const [hasAsked, setHasAsked] = createSignal(false);
-  const isAsking = () => hasAsked() && props.chosenCount > 0;
+  const remove = (): void => {
+    props.onRemove(props.friends.map(({ id }) => id));
+    props.onStop();
+  };
   return (
-    <div class={styles['actions']}>
-      <span class={styles['question']}>
-        {isAsking()
-          ? `Remove ${countFriends(props.chosenCount)}?`
-          : `Choose who to remove: ${props.chosenCount} chosen`}
-      </span>
-      <PushButton onPress={props.onStop}>Cancel</PushButton>
-      <Show
-        when={isAsking()}
-        fallback={
-          <PushButton isDisabled={props.chosenCount === 0} onPress={() => setHasAsked(true)}>
-            Remove
-          </PushButton>
-        }
-      >
-        <PushButton onPress={props.onRemove}>Yes, remove</PushButton>
-      </Show>
-    </div>
+    <>
+      <span>Remove friends: {describeFriends(props.friends)}?</span>
+      <div class={styles['buttons']}>
+        <PushButton onPress={props.onStop}>Cancel</PushButton>
+        <PushButton isDisabled={props.friends.length === 0} onPress={remove}>
+          Yes, remove
+        </PushButton>
+      </div>
+    </>
   );
 };

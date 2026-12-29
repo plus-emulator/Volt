@@ -1,10 +1,11 @@
 import type { FriendRequest } from '@volt/world';
-import { For, Show } from 'solid-js';
+import { For } from 'solid-js';
 import type { FriendsControls } from '../friends-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { RoomView } from '../room-view.ts';
+import footerStyles from './friend-list-footer.module.css';
+import { PlayerLine } from './player-line.tsx';
 import styles from './player-row.module.css';
-import { PlayerSummary } from './player-summary.tsx';
 
 interface FriendRequestsProps {
   readonly controls: FriendsControls;
@@ -12,27 +13,43 @@ interface FriendRequestsProps {
   readonly loadPortrait: RoomView['loadPortrait'];
 }
 
-export const FriendRequests = (props: FriendRequestsProps) => (
-  <>
-    <ul class={styles['rows']}>
-      <For each={props.requests} fallback={<li>Nobody is waiting for your answer.</li>}>
-        {({ figure, name, playerId }) => (
-          <li class={styles['row']}>
-            <PlayerSummary
-              name={name}
-              figure={figure}
-              note="wants to be friends"
-              isOnline
-              loadPortrait={props.loadPortrait}
-            />
-            <PushButton onPress={() => props.controls.acceptRequest(playerId)}>Accept</PushButton>
-            <PushButton onPress={() => props.controls.declineRequest(playerId)}>Decline</PushButton>
-          </li>
-        )}
-      </For>
-    </ul>
-    <Show when={props.requests.length > 1}>
-      <PushButton onPress={() => props.controls.declineAllRequests()}>Decline all</PushButton>
-    </Show>
-  </>
-);
+export const FriendRequests = (props: FriendRequestsProps) => {
+  const acceptAll = (): void => {
+    for (const { playerId } of props.requests) props.controls.acceptRequest(playerId);
+  };
+  return (
+    <>
+      <ul class={styles['rows']}>
+        <For each={props.requests} fallback={<li class={styles['row']}>No friend requests</li>}>
+          {(request) => (
+            <li class={styles['row']}>
+              <PlayerLine player={request} isOnline loadPortrait={props.loadPortrait} />
+              <PushButton
+                label={`Accept ${request.name}`}
+                onPress={() => props.controls.acceptRequest(request.playerId)}
+              >
+                ✓
+              </PushButton>
+              <PushButton
+                label={`Decline ${request.name}`}
+                onPress={() => props.controls.declineRequest(request.playerId)}
+              >
+                ✕
+              </PushButton>
+            </li>
+          )}
+        </For>
+      </ul>
+      <footer class={footerStyles['footer']}>
+        <div class={footerStyles['buttons']}>
+          <PushButton isDisabled={props.requests.length === 0} onPress={acceptAll}>
+            Accept all
+          </PushButton>
+          <PushButton isDisabled={props.requests.length === 0} onPress={props.controls.declineAllRequests}>
+            Decline all
+          </PushButton>
+        </div>
+      </footer>
+    </>
+  );
+};

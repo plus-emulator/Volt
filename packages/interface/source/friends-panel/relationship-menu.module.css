@@ -1,0 +1,45 @@
+@layer components {
+  .opener {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    gap: 0.125rem;
+    min-inline-size: 1.875rem;
+    min-block-size: var(--size-control);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+
+    &::after {
+      content: "▾";
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+      outline-offset: -0.125rem;
+    }
+  }
+
+  .menu {
+    padding: 0.125rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: var(--radius-field);
+    background: var(--color-field-hovered);
+    color: var(--color-text-on-field);
+
+    &:popover-open {
+      display: grid;
+    }
+
+    @supports (position-area: block-end) {
+      inset: auto;
+      margin: 0;
+      position-area: block-end;
+      position-try-fallbacks: flip-block;
+    }
+  }
+}

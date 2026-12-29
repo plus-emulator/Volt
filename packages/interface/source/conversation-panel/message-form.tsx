@@ -7,7 +7,7 @@ import { OpenHabbiconPicker } from '../habbicon-picker/open-habbicon-picker.tsx'
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
-import styles from './entry-form.module.css';
+import styles from './message-form.module.css';
 
 interface MessageFormProps {
   readonly controls: FriendsControls;
@@ -31,7 +31,7 @@ export const MessageForm = (props: MessageFormProps) => {
       <div class={styles['form']}>
         <TextField
           type="text"
-          label={`Message ${props.friend.name}`}
+          label={`Click here to type to ${props.friend.name}`}
           text={text()}
           longestText={LONGEST_MESSAGE}
           onInput={setText}
@@ -42,7 +42,7 @@ export const MessageForm = (props: MessageFormProps) => {
           onChoose={(habbiconId) => props.controls.sendHabbicon(props.friend.id, habbiconId)}
         />
         <PushButton isDisabled={text().trim() === ''} onPress={send}>
-          Send
+          Say
         </PushButton>
       </div>
     </>

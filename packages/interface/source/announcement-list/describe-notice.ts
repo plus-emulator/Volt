@@ -3,6 +3,7 @@ import type { AnnouncementControls } from '../announcement-controls.ts';
 import type { BadgeControls } from '../badge-controls.ts';
 import type { Notice } from '../fading-notice/fading-notice.tsx';
 import type { ProgressControls } from '../progress-controls.ts';
+import { describeFriendRefusal } from './describe-friend-refusal.ts';
 import { describeGroupNews } from './describe-group-news.ts';
 import { describeMessage } from './describe-message.ts';
 import { describePetNews } from './describe-pet-news.ts';
@@ -39,6 +40,7 @@ const NOTICE_DESCRIBERS: NoticeDescribers = {
   muted: ({ seconds }) => ({ message: describeMute(seconds) }),
   report: ({ news }) => ({ message: describeReportNews(news) }),
   friendOnline: ({ name }) => ({ message: `${name} is online.` }),
+  friendRefused: ({ reason }) => ({ message: describeFriendRefusal(reason) }),
   pet: ({ news }) => ({ message: describePetNews(news) }),
   group: ({ name, news }) => ({ message: describeGroupNews(news, name) }),
   progress: (content, { progress }) => describeProgressNews(content, progress),

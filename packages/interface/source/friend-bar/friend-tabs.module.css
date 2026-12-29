@@ -1,0 +1,34 @@
+@layer components {
+  .tabs {
+    display: flex;
+    align-items: center;
+    gap: 0.1875rem;
+  }
+
+  .arrow {
+    flex: none;
+    inline-size: 1.8125rem;
+    block-size: 1.9375rem;
+    padding: 0;
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: var(--radius-field);
+    background: var(--color-bar-edge);
+    color: inherit;
+    font: inherit;
+    font-size: 1.25rem;
+    cursor: pointer;
+
+    &:hover {
+      filter: brightness(1.2);
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+    }
+  }
+}

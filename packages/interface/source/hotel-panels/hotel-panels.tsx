@@ -67,7 +67,8 @@ interface HotelPanelsProps {
 }
 
 export const HotelPanels = (props: HotelPanelsProps) => {
-  const { open, openPanels, toggle } = createOpenPanels(props);
+  const panels = createOpenPanels(props);
+  const { open, openPanels, toggle } = panels;
   const isOpen = (name: PanelName): boolean => openPanels().has(name);
   return (
     <>
@@ -78,7 +79,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
         onOpenPanel={open}
         onTogglePanel={toggle}
       />
-      <HotelToolbar {...props} openPanels={openPanels()} onToggle={toggle} />
+      <HotelToolbar {...props} openPanels={openPanels()} onToggle={toggle} onFindFriends={panels.findFriends} />
       <Loading>
         <Show when={isOpen('navigator')}>
           <NavigatorPanel controls={props.navigation} onClose={() => toggle('navigator')} />
@@ -92,7 +93,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
       <OpenTargetedOffer controls={props.shop} />
       <OpenInventory {...props} isOpen={isOpen('inventory')} onClose={() => toggle('inventory')} />
       <OpenFigure controls={props.figure} isOpen={isOpen('figure')} onClose={() => toggle('figure')} />
-      <OpenFriends {...props} isOpen={isOpen('friends')} onClose={() => toggle('friends')} />
+      <OpenFriends {...props} panels={panels} />
       <OpenSettings
         controls={props.preferences}
         settings={props.contributions.settings}

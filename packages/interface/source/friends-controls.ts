@@ -13,6 +13,7 @@ export interface FriendsControls {
   readonly changeRelationship: (friendId: number, relationship: Relationship) => void;
   readonly invite: (friendIds: readonly number[], text: string) => void;
   readonly openConversation: (friendId: number) => void;
+  readonly leaveConversation: (friendId: number) => void;
   readonly requestPastMessages: (friendId: number) => void;
   readonly sendMessage: (friendId: number, text: string) => void;
   readonly sendHabbicon: (friendId: number, habbiconId: number) => void;

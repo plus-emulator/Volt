@@ -1,0 +1,56 @@
+@layer components {
+  .faces {
+    flex: none;
+    display: flex;
+    gap: 0.125rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .choice {
+    position: relative;
+    flex: none;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    padding: 0;
+    border: 0.0625rem solid transparent;
+    border-radius: var(--radius-field);
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--color-field);
+    }
+
+    &[aria-pressed="true"] {
+      border-color: var(--color-placeholder);
+      background: var(--color-bubble);
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+      outline-offset: -0.125rem;
+    }
+
+    & > :nth-child(2) {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-end: 0;
+    }
+  }
+
+  .face {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    block-size: 100%;
+    overflow: hidden;
+  }
+
+  .offline {
+    filter: grayscale(1);
+    opacity: 0.6;
+  }
+}

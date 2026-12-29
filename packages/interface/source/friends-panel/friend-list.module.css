@@ -2,15 +2,11 @@
   .list {
     flex: 1;
     min-block-size: 0;
+    background: var(--color-field-hovered);
   }
 
-  .heading {
-    align-self: end;
+  .note {
     margin: 0;
-    padding: 0.375rem 0.5rem;
-    overflow: hidden;
-    font-size: 1rem;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    padding: 0.375rem;
   }
 }

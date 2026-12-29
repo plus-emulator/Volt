@@ -1,0 +1,9 @@
+@layer components {
+  .beside {
+    display: contents;
+
+    @media (width >= 48rem) {
+      --panel-start: 20rem;
+    }
+  }
+}

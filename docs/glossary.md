@@ -53,6 +53,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | points          | Any currency besides credits, chosen by type       | activity points    |
 | voucher         | A code that gives a player something               | coupon             |
 | friend          | A player who agreed to be on the player's list     | buddy, contact     |
+| friend bar      | The online friends as tabs in the toolbar          | contact bar        |
 | friend request  | A question to become friends                       | invite             |
 | relationship    | The heart, smile or skull given to a friend        | status             |
 | private message | A text only one friend can read                    | whisper, console   |

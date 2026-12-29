@@ -1,36 +1,69 @@
+import type { Friend, Player } from '@volt/world';
 import { lazy, Loading, Show } from 'solid-js';
 import type { Contributions } from '../contributions.ts';
+import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { HabbiconControls } from '../habbicon-controls.ts';
 import type { ProfileControls } from '../profile-controls.ts';
 import type { RoomView } from '../room-view.ts';
 import type { SafetyControls } from '../safety-controls.ts';
+import type { OpenPanels } from './create-open-panels.ts';
+import styles from './open-friends.module.css';
 
+const ConversationPanel = lazy(() => import('../conversation-panel/conversation-panel.tsx'), {
+  export: 'ConversationPanel',
+});
 const FriendsPanel = lazy(() => import('../friends-panel/friends-panel.tsx'), { export: 'FriendsPanel' });
 
 interface OpenFriendsProps {
   readonly friends: FriendsControls;
   readonly contributions: Contributions;
   readonly habbicons: HabbiconControls;
+  readonly player: Player;
   readonly profile: ProfileControls;
   readonly safety: SafetyControls;
   readonly view: RoomView;
-  readonly isOpen: boolean;
-  readonly onClose: () => void;
+  readonly panels: OpenPanels;
 }
 
-export const OpenFriends = (props: OpenFriendsProps) => (
-  <Loading>
-    <Show when={props.isOpen}>
-      <FriendsPanel
-        controls={props.friends}
-        contributions={props.contributions}
-        habbicons={props.habbicons}
-        onOpenProfile={props.profile.open}
-        onReport={({ id, name }) => props.safety.reports.start({ kind: 'friend', accountId: id, name })}
-        loadPortrait={props.view.loadPortrait}
-        onClose={props.onClose}
-      />
-    </Show>
-  </Loading>
-);
+export const OpenFriends = (props: OpenFriendsProps) => {
+  const friendsById = followSource(props.friends.friends, (friends) => friends.friendsById);
+  const openFriendId = followSource(props.friends.conversations, (conversations) => conversations.openFriendId);
+  const openFriend = () => friendsById().get(openFriendId() ?? 0);
+  const report = ({ id, name }: Friend): void => props.safety.reports.start({ kind: 'friend', accountId: id, name });
+  return (
+    <>
+      <Loading>
+        <Show when={props.panels.openPanels().has('friends')}>
+          <FriendsPanel
+            controls={props.friends}
+            openSection={props.panels.friendsSection()}
+            loadPortrait={props.view.loadPortrait}
+            onOpenSection={props.panels.openFriendsSection}
+            onOpenProfile={props.profile.open}
+            onClose={() => props.panels.toggle('friends')}
+          />
+        </Show>
+      </Loading>
+      <div class={styles['beside']}>
+        <Loading>
+          <Show when={openFriend()}>
+            {(friend) => (
+              <ConversationPanel
+                friend={friend()}
+                friendsById={friendsById()}
+                controls={props.friends}
+                contributions={props.contributions}
+                habbicons={props.habbicons}
+                player={props.player}
+                loadPortrait={props.view.loadPortrait}
+                onOpenProfile={props.profile.open}
+                onReport={report}
+              />
+            )}
+          </Show>
+        </Loading>
+      </div>
+    </>
+  );
+};

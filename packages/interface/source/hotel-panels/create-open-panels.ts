@@ -1,5 +1,6 @@
 import type { RoomVisit } from '@volt/world';
 import { type Accessor, createEffect, createSignal } from 'solid-js';
+import type { FriendsSection } from '../friends-panel/friends-section.ts';
 import type { PanelName, PanelRequest } from './panel-names.ts';
 
 interface PanelSources {
@@ -7,9 +8,12 @@ interface PanelSources {
   readonly visit: RoomVisit;
 }
 
-interface OpenPanels {
+export interface OpenPanels {
   readonly openPanels: Accessor<ReadonlySet<PanelName>>;
   readonly open: (name: PanelName) => void;
+  readonly friendsSection: Accessor<FriendsSection | undefined>;
+  readonly findFriends: () => void;
+  readonly openFriendsSection: (section: FriendsSection | undefined) => void;
   readonly toggle: (name: PanelName) => void;
 }
 
@@ -19,6 +23,7 @@ export const createOpenPanels = (props: PanelSources): OpenPanels => {
   const [openPanels, setOpenPanels] = createSignal<ReadonlySet<PanelName>>((panels) =>
     props.visit.phase === 'outside' ? new Set(panels) : new Set(panels).difference(NAVIGATOR_ONLY),
   );
+  const [friendsSection, setFriendsSection] = createSignal<FriendsSection | undefined>('friends');
   const open = (name: PanelName): void => {
     setOpenPanels((panels) => new Set(panels).add(name));
   };
@@ -28,6 +33,12 @@ export const createOpenPanels = (props: PanelSources): OpenPanels => {
   return {
     openPanels,
     open,
+    friendsSection,
+    findFriends: () => {
+      setFriendsSection('search');
+      open('friends');
+    },
+    openFriendsSection: setFriendsSection,
     toggle: (name) => {
       setOpenPanels((panels) => panels.symmetricDifference(new Set([name])));
     },

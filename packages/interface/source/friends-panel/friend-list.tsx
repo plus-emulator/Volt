@@ -1,75 +1,66 @@
 import type { Friend, FriendCategory } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
-import { followSource } from '../follow-source.ts';
+import { followUnreadCounts } from '../follow-unread-counts.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { RoomView } from '../room-view.ts';
-import { TextField } from '../text-field/text-field.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
-import { arrangeFriends, type FriendHeading } from './arrange-friends.ts';
+import { arrangeFriends, OFFLINE_CATEGORY } from './arrange-friends.ts';
+import { FriendListEntry } from './friend-list-entry.tsx';
+import { FriendListFooter } from './friend-list-footer.tsx';
 import styles from './friend-list.module.css';
-import { FriendRow } from './friend-row.tsx';
-import { type FriendTask, FriendTasks } from './friend-tasks.tsx';
 
-const ROW_HEIGHT = 48;
+const ROW_HEIGHT = matchMedia('(pointer: coarse)').matches ? 44 : 24;
 
 interface FriendListProps {
   readonly controls: FriendsControls;
   readonly categories: readonly FriendCategory[];
   readonly friendsById: ReadonlyMap<number, Friend>;
   readonly loadPortrait: RoomView['loadPortrait'];
+  readonly onOpenProfile: (accountId: number) => void;
 }
 
-const readFriend = (entry: Friend | FriendHeading): Friend | undefined => ('heading' in entry ? undefined : entry);
+const listFirstFoldedIds = ({ friendsById }: FriendsControls['friends']): ReadonlySet<number> =>
+  new Set(friendsById.values().some(({ isOnline }) => isOnline) ? [OFFLINE_CATEGORY.id] : []);
 
-const readHeading = (entry: Friend | FriendHeading): string => ('heading' in entry ? entry.heading : '');
+const toggle = (ids: ReadonlySet<number>, id: number): ReadonlySet<number> => ids.symmetricDifference(new Set([id]));
 
 export const FriendList = (props: FriendListProps) => {
-  const { conversations } = props.controls;
+  const { conversations, friends } = props.controls;
   const [searchText, setSearchText] = createSignal('');
-  const [task, setTask] = createSignal<FriendTask>();
+  const [foldedIds, setFoldedIds] = createSignal(listFirstFoldedIds(friends));
   const [chosenIds, setChosenIds] = createSignal<ReadonlySet<number>>(new Set());
-  const shownFriends = createMemo(() => arrangeFriends(props.friendsById, props.categories, searchText()));
-  const findUnreadCount = followSource(
-    conversations,
-    (source) => (friendId: number) => source.find(friendId).unreadCount,
+  const countUnread = followUnreadCounts(conversations);
+  const entries = createMemo(() =>
+    arrangeFriends(props.friendsById, {
+      categories: props.categories,
+      foldedIds: foldedIds(),
+      searchText: searchText(),
+    }),
   );
-  const choose = ({ id, isOnline }: Friend): void => {
-    if (!task()) props.controls.openConversation(id);
-    else if (isOnline || task() === 'removing') setChosenIds((ids) => ids.symmetricDifference(new Set([id])));
-  };
-  const changeTask = (nextTask: FriendTask | undefined): void => {
-    setChosenIds(new Set<number>());
-    setTask(nextTask);
-  };
+  const chosenFriends = () => [...chosenIds()].flatMap((friendId) => props.friendsById.get(friendId) ?? []);
 
   return (
     <>
-      <TextField type="search" label="Search your friends" onInput={setSearchText} />
       <div class={styles['list']}>
         <Show
-          when={shownFriends().length > 0}
-          fallback={<p>{searchText() ? 'No friends found.' : 'You have no friends yet. Find players to ask them.'}</p>}
+          when={props.friendsById.size > 0}
+          fallback={<p class={styles['note']}>No friends yet. Look for players under Search.</p>}
         >
-          <VirtualGrid entries={shownFriends()} cellHeight={ROW_HEIGHT}>
+          <VirtualGrid entries={entries()} cellHeight={ROW_HEIGHT}>
             {(entry) => (
-              <Show when={readFriend(entry())} fallback={<h3 class={styles['heading']}>{readHeading(entry())}</h3>}>
-                {(friend) => (
-                  <FriendRow
-                    friend={friend()}
-                    unreadCount={findUnreadCount()(friend().id)}
-                    isChosen={chosenIds().has(friend().id)}
-                    loadPortrait={props.loadPortrait}
-                    onChoose={() => choose(friend())}
-                  />
-                )}
-              </Show>
+              <FriendListEntry
+                {...props}
+                entry={entry()}
+                chosenIds={chosenIds()}
+                countUnread={countUnread}
+                onChoose={(friendId) => setChosenIds((ids) => toggle(ids, friendId))}
+                onFold={(categoryId) => setFoldedIds((ids) => toggle(ids, categoryId))}
+              />
             )}
           </VirtualGrid>
         </Show>
       </div>
-      <Show when={props.friendsById.size > 0}>
-        <FriendTasks controls={props.controls} task={task()} chosenIds={chosenIds()} onChangeTask={changeTask} />
-      </Show>
+      <FriendListFooter controls={props.controls} chosenFriends={chosenFriends()} onSearch={setSearchText} />
     </>
   );
 };

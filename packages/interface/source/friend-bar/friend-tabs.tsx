@@ -1,0 +1,62 @@
+import { createMemo, createSignal, For, Show } from 'solid-js';
+import { followSource } from '../follow-source.ts';
+import { followUnreadCounts } from '../follow-unread-counts.ts';
+import type { FriendsControls } from '../friends-controls.ts';
+import type { RoomView } from '../room-view.ts';
+import { FindFriendsTab } from './find-friends-tab.tsx';
+import { FriendTab } from './friend-tab.tsx';
+import styles from './friend-tabs.module.css';
+import { listOnlineFriends } from './list-online-friends.ts';
+
+interface FriendTabsProps {
+  readonly capacity: number;
+  readonly controls: FriendsControls;
+  readonly loadPortrait: RoomView['loadPortrait'];
+  readonly onFindFriends: () => void;
+  readonly onOpenProfile: (accountId: number) => void;
+}
+
+export const FriendTabs = (props: FriendTabsProps) => {
+  const friendsById = followSource(props.controls.friends, (source) => source.friendsById);
+  const countUnread = followUnreadCounts(props.controls.conversations);
+  const onlineFriends = createMemo(() => listOnlineFriends(friendsById(), countUnread));
+  const [wantedPosition, setWantedPosition] = createSignal(0);
+  const lastPosition = () => Math.max(0, onlineFriends().length + 1 - props.capacity);
+  const position = () => Math.min(wantedPosition(), lastPosition());
+  const turn = (tabCount: number): void => {
+    setWantedPosition(Math.max(0, Math.min(position() + tabCount, lastPosition())));
+  };
+
+  return (
+    <div class={styles['tabs']}>
+      <Show when={lastPosition() > 0}>
+        <button
+          class={styles['arrow']}
+          type="button"
+          aria-label="Previous friends"
+          disabled={position() === 0}
+          onClick={() => turn(-props.capacity)}
+        >
+          ‹
+        </button>
+      </Show>
+      <For each={onlineFriends().slice(position(), position() + props.capacity)} keyed={({ id }) => id}>
+        {(friend) => <FriendTab {...props} friend={friend()} unreadCount={countUnread(friend().id)} />}
+      </For>
+      <Show when={position() === lastPosition()}>
+        <FindFriendsTab onPress={props.onFindFriends} />
+      </Show>
+      <Show when={lastPosition() > 0}>
+        <button
+          class={styles['arrow']}
+          type="button"
+          aria-label="Next friends"
+          disabled={position() === lastPosition()}
+          onClick={() => turn(props.capacity)}
+        >
+          ›
+        </button>
+      </Show>
+    </div>
+  );
+};

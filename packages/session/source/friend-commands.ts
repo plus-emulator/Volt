@@ -14,8 +14,10 @@ import {
   encodeSendPrivateMessage,
 } from '@volt/protocol';
 import {
+  type Announcements,
   type Conversations,
   findPlayerAvatar,
+  type FriendRefusal,
   type Friends,
   type Relationship,
   RELATIONSHIPS,
@@ -26,6 +28,7 @@ import type { PacketSender } from './packet-sender.ts';
 const MOST_REMOVED_AT_ONCE = 100;
 
 interface FriendsSurroundings {
+  readonly announcements: Announcements;
   readonly friends: Friends;
   readonly conversations: Conversations;
   readonly room: Room;
@@ -34,12 +37,14 @@ interface FriendsSurroundings {
 export class FriendCommands {
   readonly friends: Friends;
   readonly conversations: Conversations;
+  readonly #announcements: Announcements;
   readonly #room: Room;
   readonly #send: PacketSender;
 
-  constructor({ conversations, friends, room }: FriendsSurroundings, send: PacketSender) {
+  constructor({ announcements, conversations, friends, room }: FriendsSurroundings, send: PacketSender) {
     this.friends = friends;
     this.conversations = conversations;
+    this.#announcements = announcements;
     this.#room = room;
     this.#send = send;
   }
@@ -55,7 +60,7 @@ export class FriendCommands {
 
   readonly requestFriendship = (playerName: string): void => {
     if (this.friends.isFull) {
-      this.friends.refuse('listFull');
+      this.#refuse('listFull');
       return;
     }
     this.friends.ask(playerName);
@@ -63,7 +68,7 @@ export class FriendCommands {
   };
 
   readonly acceptRequest = (playerId: number): void => {
-    if (this.friends.isFull) this.friends.refuse('listFull');
+    if (this.friends.isFull) this.#refuse('listFull');
     else this.#send(encodeAcceptFriendRequests({ playerIds: [playerId] }));
   };
 
@@ -84,7 +89,7 @@ export class FriendCommands {
   };
 
   readonly follow = (friendId: number): void => {
-    if (findPlayerAvatar(this.#room.avatars, friendId)) this.friends.refuse('sameRoom');
+    if (findPlayerAvatar(this.#room.avatars, friendId)) this.#refuse('sameRoom');
     else this.#send(encodeFollowFriend({ friendId }));
   };
 
@@ -101,6 +106,12 @@ export class FriendCommands {
     if (this.conversations.find(friendId).history === 'unasked') this.requestPastMessages(friendId);
   };
 
+  readonly leaveConversation = (friendId: number): void => {
+    this.conversations.forget(friendId);
+    const nextFriendId = this.conversations.friendIds.at(-1);
+    if (nextFriendId !== undefined) this.openConversation(nextFriendId);
+  };
+
   readonly requestPastMessages = (friendId: number): void => {
     const beforeMessageId = this.conversations.startHistory(friendId);
     if (beforeMessageId !== undefined) this.#send(encodeRequestPastMessages({ friendId, beforeMessageId }));
@@ -115,4 +126,8 @@ export class FriendCommands {
     const confirmationId = this.conversations.startMessage(friendId, { text: '', habbiconId });
     this.#send(encodeSendHabbicon({ friendId, habbiconId, confirmationId }));
   };
+
+  #refuse(reason: FriendRefusal): void {
+    this.#announcements.add({ kind: 'friendRefused', reason });
+  }
 }

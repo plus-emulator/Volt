@@ -3,7 +3,8 @@ import { Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import type { Contributions } from '../contributions.ts';
 import { followSource } from '../follow-source.ts';
-import { FriendsCount } from '../friends-count/friends-count.tsx';
+import { FriendBar } from '../friend-bar/friend-bar.tsx';
+import { FriendRequestCount } from '../friend-request-count/friend-request-count.tsx';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { GroupControls } from '../group-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
@@ -35,6 +36,7 @@ interface HotelToolbarProps extends PanelToggles {
   readonly staff: StaffControls;
   readonly view: RoomView;
   readonly visit: RoomVisit;
+  readonly onFindFriends: () => void;
 }
 
 export const HotelToolbar = (props: HotelToolbarProps) => {
@@ -45,18 +47,7 @@ export const HotelToolbar = (props: HotelToolbarProps) => {
       <Show when={isInRoom()}>
         <RoomTools isRoomOpen={props.openPanels.has('room')} onToggleRoom={() => props.onToggle('room')} />
       </Show>
-      <Toolbar
-        end={
-          <>
-            <TargetedOfferButton controls={props.shop.targeted} />
-            <ContributedButtons buttons={props.contributions.toolbarButtons} />
-            <StaffButton player={props.player} staff={props.staff} />
-            <PanelButton name="friends" title="Friends" toggles={props}>
-              <FriendsCount controls={props.friends} />
-            </PanelButton>
-          </>
-        }
-      >
+      <Toolbar>
         <Show when={props.visit.phase !== 'outside'}>
           <ToolbarButton icon="hotel-view" title="Leave the room" onPress={props.navigation.leaveRoom} />
         </Show>
@@ -73,6 +64,20 @@ export const HotelToolbar = (props: HotelToolbarProps) => {
         <Show when={isInRoom()}>
           <PanelButton name="camera" title="Camera" toggles={props} />
         </Show>
+        <TargetedOfferButton controls={props.shop.targeted} />
+        <ContributedButtons buttons={props.contributions.toolbarButtons} />
+        <StaffButton player={props.player} staff={props.staff} />
+        <FriendBar
+          controls={props.friends}
+          phase={props.visit.phase}
+          loadPortrait={props.view.loadPortrait}
+          onFindFriends={props.onFindFriends}
+          onOpenProfile={props.profile.open}
+        >
+          <PanelButton name="friends" title="Friends" toggles={props}>
+            <FriendRequestCount controls={props.friends} />
+          </PanelButton>
+        </FriendBar>
       </Toolbar>
     </>
   );

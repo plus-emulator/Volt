@@ -1,0 +1,41 @@
+@layer components {
+  .conversation {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    box-sizing: border-box;
+    inline-size: 20rem;
+    max-inline-size: 100%;
+    block-size: min(25rem, 100dvb - 14rem);
+    min-block-size: 14rem;
+    padding: 0.5rem;
+  }
+
+  .partner {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin: 0;
+    font-size: inherit;
+    white-space: nowrap;
+
+    &::before,
+    &::after {
+      flex: 1;
+      border-block-start: 0.0625rem solid var(--color-placeholder);
+      opacity: 0.4;
+      content: "";
+    }
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+
+    & > :last-child {
+      margin-inline-start: auto;
+    }
+  }
+}

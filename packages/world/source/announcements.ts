@@ -1,3 +1,4 @@
+import type { FriendRefusal } from './friends.ts';
 import type { GroupNews } from './group.ts';
 import type { PetNews } from './pet-news.ts';
 import type { ProgressNews } from './progress.ts';
@@ -23,6 +24,7 @@ export type Announcement =
   | { readonly kind: 'closing'; readonly minutes: number }
   | { readonly kind: 'respected'; readonly respectCount: number }
   | { readonly kind: 'friendOnline'; readonly name: string }
+  | { readonly kind: 'friendRefused'; readonly reason: FriendRefusal }
   | { readonly kind: 'muted'; readonly seconds: number }
   | { readonly kind: 'report'; readonly news: ReportNews }
   | { readonly kind: 'reportAnswered'; readonly verdict: ReportVerdict }

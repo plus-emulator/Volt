@@ -2,7 +2,7 @@
   .panel {
     position: absolute;
     inset-block-start: 3rem;
-    inset-inline-start: 1rem;
+    inset-inline-start: var(--panel-start, 1rem);
     box-sizing: border-box;
     max-inline-size: calc(100% - 2rem);
     padding: 0 0.125rem 0.25rem;

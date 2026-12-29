@@ -1,10 +1,11 @@
 import type { Friend } from '@volt/world';
-import { createEffect, createSignal, For, Show } from 'solid-js';
+import { createEffect, createSignal, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { RoomView } from '../room-view.ts';
 import { TextField } from '../text-field/text-field.tsx';
-import { FoundPlayerRow } from './found-player-row.tsx';
+import { FoundPlayers } from './found-players.tsx';
+import footerStyles from './friend-list-footer.module.css';
 import styles from './player-row.module.css';
 
 const TYPING_PAUSE_MILLISECONDS = 250;
@@ -13,12 +14,15 @@ interface PlayerSearchProps {
   readonly controls: FriendsControls;
   readonly friendsById: ReadonlyMap<number, Friend>;
   readonly loadPortrait: RoomView['loadPortrait'];
+  readonly onOpenProfile: (accountId: number) => void;
 }
 
 export const PlayerSearch = (props: PlayerSearchProps) => {
   const { friends } = props.controls;
   const [query, setQuery] = createSignal('');
   const foundPlayers = followSource(friends, (source) => source.foundPlayers);
+  const playersByFriendship = () =>
+    Object.groupBy(foundPlayers(), ({ id }) => (props.friendsById.has(id) ? 'friends' : 'others'));
 
   createEffect(
     () => query().trim(),
@@ -31,21 +35,15 @@ export const PlayerSearch = (props: PlayerSearchProps) => {
 
   return (
     <>
-      <TextField type="search" label="Name of a player" onInput={setQuery} />
-      <ul class={styles['rows']}>
+      <div class={styles['rows']}>
         <Show when={query().trim() !== ''}>
-          <For each={foundPlayers()} fallback={<li>No players found.</li>}>
-            {(player) => (
-              <FoundPlayerRow
-                player={player}
-                isFriend={props.friendsById.has(player.id)}
-                controls={props.controls}
-                loadPortrait={props.loadPortrait}
-              />
-            )}
-          </For>
+          <FoundPlayers {...props} title="Friends" players={playersByFriendship().friends ?? []} />
+          <FoundPlayers {...props} title="Other players" players={playersByFriendship().others ?? []} />
         </Show>
-      </ul>
+      </div>
+      <footer class={footerStyles['footer']}>
+        <TextField type="search" label="Name of a player" text={query()} onInput={setQuery} />
+      </footer>
     </>
   );
 };

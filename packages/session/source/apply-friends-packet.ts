@@ -101,8 +101,12 @@ const FRIENDS_PACKET_APPLIERS: PacketAppliers<FriendsWorld> = {
   },
   friendRequestsListed: ({ friends }, { requests }) => friends.listRequests(requests),
   friendRequestReceived: ({ friends }, { figure, name, playerId }) => friends.addRequest({ playerId, name, figure }),
-  friendRequestRefused: ({ friends }, { reason }) => friends.refuseRequest(REQUEST_REFUSALS.get(reason) ?? 'rejected'),
-  followRefused: ({ friends }, { reason }) => friends.refuse(FOLLOW_REFUSALS[reason] ?? 'rejected'),
+  friendRequestRefused: ({ announcements, friends }, { reason }) => {
+    friends.forgetLastAsked();
+    announcements.add({ kind: 'friendRefused', reason: REQUEST_REFUSALS.get(reason) ?? 'rejected' });
+  },
+  followRefused: ({ announcements }, { reason }) =>
+    announcements.add({ kind: 'friendRefused', reason: FOLLOW_REFUSALS[reason] ?? 'rejected' }),
   playersFound: ({ friends, player }, packet) =>
     friends.findPlayers([...packet.friends, ...packet.strangers].filter(({ id }) => id !== player.details?.id)),
   privateMessageReceived: ({ conversations }, packet) =>

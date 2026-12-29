@@ -1,34 +1,38 @@
 import type { Friend, FriendCategory } from '@volt/world';
+import { compareNames } from '../compare-names.ts';
 
 export interface FriendHeading {
-  readonly heading: string;
+  readonly categoryId: number;
+  readonly name: string;
+  readonly friendCount: number;
+  readonly isFolded: boolean;
 }
 
-const UNSORTED: FriendCategory = { id: 0, name: 'Online' };
-const OFFLINE: FriendCategory = { id: -1, name: 'Offline' };
-const NAME_ORDER = new Intl.Collator(undefined, { sensitivity: 'base', numeric: true });
+export type FriendEntry = Friend | FriendHeading;
 
-const findFriends = (friendsById: ReadonlyMap<number, Friend>, searchText: string): readonly Friend[] => {
-  const wantedText = searchText.trim().toLowerCase();
-  return [...friendsById.values()]
-    .filter(({ name }) => name.toLowerCase().includes(wantedText))
-    .toSorted(
-      (one, other) => Number(other.isOnline) - Number(one.isOnline) || NAME_ORDER.compare(one.name, other.name),
-    );
-};
+interface FriendArrangement {
+  readonly categories: readonly FriendCategory[];
+  readonly foldedIds: ReadonlySet<number>;
+  readonly searchText: string;
+}
+
+export const OFFLINE_CATEGORY: FriendCategory = { id: -1, name: 'Offline Friends' };
+
+const UNSORTED: FriendCategory = { id: 0, name: 'Friends' };
 
 export const arrangeFriends = (
   friendsById: ReadonlyMap<number, Friend>,
-  categories: readonly FriendCategory[],
-  searchText: string,
-): readonly (Friend | FriendHeading)[] => {
-  const foundFriends = findFriends(friendsById, searchText);
-  if (categories.length === 0) return foundFriends;
-  const friendsByCategory = Map.groupBy(foundFriends, ({ categoryId, isOnline }) =>
-    isOnline ? categoryId : OFFLINE.id,
+  { categories, foldedIds, searchText }: FriendArrangement,
+): readonly FriendEntry[] => {
+  const wantedText = searchText.trim().toLowerCase();
+  const friendsByCategory = Map.groupBy(
+    [...friendsById.values()].filter(({ name }) => name.toLowerCase().includes(wantedText)).toSorted(compareNames),
+    ({ categoryId, isOnline }) => (isOnline ? categoryId : OFFLINE_CATEGORY.id),
   );
-  return [UNSORTED, ...categories, OFFLINE].flatMap(({ id, name }) => {
-    const friends = friendsByCategory.get(id);
-    return friends ? [{ heading: name }, ...friends] : [];
+  return [UNSORTED, ...categories, OFFLINE_CATEGORY].flatMap(({ id, name }): readonly FriendEntry[] => {
+    const friends = friendsByCategory.get(id) ?? [];
+    const isFolded = wantedText === '' && foldedIds.has(id);
+    const heading = { categoryId: id, name, friendCount: friends.length, isFolded };
+    return isFolded ? [heading] : [heading, ...friends];
   });
 };

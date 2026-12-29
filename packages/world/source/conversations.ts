@@ -35,6 +35,10 @@ export class Conversations {
     return this.#openFriendId;
   }
 
+  get friendIds(): readonly number[] {
+    return [...this.#conversationsById.keys()];
+  }
+
   get unreadCount(): number {
     return this.#conversationsById.values().reduce((total, { unreadCount }) => total + unreadCount, 0);
   }
@@ -102,7 +106,8 @@ export class Conversations {
   }
 
   receiveHistory(friendId: number, pastLines: readonly ConversationLine[]): void {
-    const { lines } = this.find(friendId);
+    const { history, lines } = this.find(friendId);
+    if (history !== 'loading') return;
     const knownIds = new Set(lines.map(({ id }) => id));
     this.#change(friendId, {
       lines: [...pastLines.filter(({ id }) => !knownIds.has(id)), ...lines],

@@ -1,0 +1,36 @@
+@layer components {
+  .button {
+    flex: none;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-inline-size: 1.5rem;
+    min-block-size: 1.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+
+    @media (pointer: coarse) {
+      min-inline-size: 2.5rem;
+      min-block-size: var(--size-control);
+    }
+
+    &:hover > * {
+      translate: -0.0625rem -0.0625rem;
+      filter: drop-shadow(0.0625rem 0.0625rem 0 var(--color-shadow));
+    }
+
+    &:active > * {
+      translate: 0;
+      filter: brightness(0.8);
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+      outline-offset: -0.125rem;
+    }
+  }
+}

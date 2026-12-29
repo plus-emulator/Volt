@@ -42,12 +42,6 @@ export type FriendRefusal =
   | 'followingForbidden'
   | 'sameRoom';
 
-export type FriendsChange =
-  | { readonly kind: 'friends' }
-  | { readonly kind: 'requests' }
-  | { readonly kind: 'playersFound' }
-  | { readonly kind: 'refused'; readonly reason: FriendRefusal };
-
 export class Friends {
   #friendsById: ReadonlyMap<number, Friend> = new Map();
   #categories: readonly FriendCategory[] = [];
@@ -55,7 +49,7 @@ export class Friends {
   #foundPlayers: readonly FoundPlayer[] = [];
   #askedNames: ReadonlySet<string> = new Set();
   #limit = Number.POSITIVE_INFINITY;
-  readonly #listeners = new Set<(change: FriendsChange) => void>();
+  readonly #listeners = new Set<() => void>();
 
   get friendsById(): ReadonlyMap<number, Friend> {
     return this.#friendsById;
@@ -81,7 +75,7 @@ export class Friends {
     return this.#friendsById.size >= this.#limit;
   }
 
-  subscribe(listener: (change: FriendsChange) => void): () => void {
+  subscribe(listener: () => void): () => void {
     this.#listeners.add(listener);
     return () => this.#listeners.delete(listener);
   }
@@ -92,13 +86,13 @@ export class Friends {
 
   listCategories(categories: readonly FriendCategory[]): void {
     this.#categories = categories;
-    this.#announce({ kind: 'friends' });
+    this.#announce();
   }
 
   describe(friends: readonly Friend[]): void {
     const described = friends.map((friend) => [friend.id, friend] as const);
     this.#friendsById = new Map([...this.#friendsById, ...described]);
-    this.#announce({ kind: 'friends' });
+    this.#announce();
     for (const { id } of friends) this.forgetRequest(id);
   }
 
@@ -106,12 +100,12 @@ export class Friends {
     const remaining = new Map(this.#friendsById);
     remaining.delete(friendId);
     this.#friendsById = remaining;
-    this.#announce({ kind: 'friends' });
+    this.#announce();
   }
 
   listRequests(requests: readonly FriendRequest[]): void {
     this.#requests = requests;
-    this.#announce({ kind: 'requests' });
+    this.#announce();
   }
 
   addRequest(request: FriendRequest): void {
@@ -125,24 +119,20 @@ export class Friends {
 
   findPlayers(players: readonly FoundPlayer[]): void {
     this.#foundPlayers = players;
-    this.#announce({ kind: 'playersFound' });
+    this.#announce();
   }
 
   ask(playerName: string): void {
     this.#askedNames = new Set([...this.#askedNames, playerName]);
-    this.#announce({ kind: 'requests' });
+    this.#announce();
   }
 
-  refuseRequest(reason: FriendRefusal): void {
+  forgetLastAsked(): void {
     this.#askedNames = new Set([...this.#askedNames].slice(0, -1));
-    this.refuse(reason);
+    this.#announce();
   }
 
-  refuse(reason: FriendRefusal): void {
-    this.#announce({ kind: 'refused', reason });
-  }
-
-  #announce(change: FriendsChange): void {
-    for (const listener of this.#listeners) listener(change);
+  #announce(): void {
+    for (const listener of this.#listeners) listener();
   }
 }
