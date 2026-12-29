@@ -25,21 +25,12 @@
   }
 
   .menu {
+    inset: min(var(--button-bottom), 100% - 4 * var(--size-control) - 0.5rem) auto auto var(--button-left);
+    margin: 0;
     padding: 0.125rem;
     border: 0.0625rem solid var(--color-field-border);
     border-radius: var(--radius-field);
     background: var(--color-field-hovered);
     color: var(--color-text-on-field);
-
-    &:popover-open {
-      display: grid;
-    }
-
-    @supports (position-area: block-end) {
-      inset: auto;
-      margin: 0;
-      position-area: block-end;
-      position-try-fallbacks: flip-block;
-    }
   }
 }
