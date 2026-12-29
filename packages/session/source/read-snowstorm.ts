@@ -6,6 +6,7 @@ import type {
   SnowstormLobby as SnowstormLobbyPacket,
 } from '@volt/protocol';
 import type { ArenaPlan, LobbyPlayer, MatchOffer, MatchResult, SnowstormLobby, SnowstormRefusal } from '@volt/world';
+import { addSeconds } from './add-seconds.ts';
 
 const DRAW = 2;
 const MATCH_COUNTS_BY_TEXT_KEY: Readonly<Record<string, number>> = {
@@ -14,10 +15,6 @@ const MATCH_COUNTS_BY_TEXT_KEY: Readonly<Record<string, number>> = {
   GET_SNOWWAR_TOKENS3: 300,
 };
 const REFUSALS_BY_NUMBER: Readonly<Record<number, SnowstormRefusal>> = { 6: 'alreadyPlaying', 8: 'noMatchesLeft' };
-
-const MILLISECONDS_PER_SECOND = 1000;
-
-export const findEnd = (seconds: number, now: number): number => now + seconds * MILLISECONDS_PER_SECOND;
 
 export const readRefusal = (reason: number): SnowstormRefusal => REFUSALS_BY_NUMBER[reason] ?? 'failed';
 
@@ -75,7 +72,7 @@ export const readMatchResult = (
       team,
     })),
   ),
-  rematchEndsAt: findEnd(rematchSeconds, now),
+  rematchEndsAt: addSeconds(now, rematchSeconds),
   rematchIds: new Set(),
   canRematch: true,
 });

@@ -17,15 +17,15 @@ import {
   type TalentLevel,
   type TalentStatus,
 } from '@volt/world';
+import { addSeconds } from './add-seconds.ts';
 import { readReward, readRewards } from './read-reward.ts';
 
 const REWARD_STATUSES: readonly RewardStatus[] = ['ahead', 'ready', 'claimed'];
 const TALENT_STATUSES: readonly TalentStatus[] = ['locked', 'open', 'finished'];
 const EARNED_POINTS_TYPES: readonly number[] = [0, CREDITS_TYPE];
 const NO_QUEST_ID = 0;
-const MILLISECONDS_PER_SECOND = 1000;
 
-const readEnd = (secondsLeft: number): number => Date.now() + secondsLeft * MILLISECONDS_PER_SECOND;
+const readEnd = (secondsLeft: number): number => addSeconds(Date.now(), secondsLeft);
 
 const readTalentStatus = (status: number): TalentStatus => TALENT_STATUSES[status] ?? 'locked';
 

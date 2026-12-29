@@ -12,6 +12,7 @@ import {
   type Preferences,
   RELATIONSHIPS,
 } from '@volt/world';
+import { addSeconds } from './add-seconds.ts';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 
 export interface FriendsWorld {
@@ -47,8 +48,6 @@ const MESSAGE_REFUSALS: ReadonlyMap<number, MessageRefusal['reason']> = new Map(
   [10, 'undelivered'],
 ]);
 
-const MILLISECONDS_PER_SECOND = 1000;
-
 const readFriend = ({ category, figure, id, isOnline, motto, name, relationship }: FriendEntry): Friend => ({
   id,
   name,
@@ -67,7 +66,7 @@ const readLine = ({ content, id, secondsAgo, senderId }: MessageEntry, friendId:
   habbiconId: content.habbiconId,
   isOwn: senderId !== friendId,
   isWaiting: false,
-  sentAt: Date.now() - secondsAgo * MILLISECONDS_PER_SECOND,
+  sentAt: addSeconds(Date.now(), -secondsAgo),
   refusal: undefined,
 });
 

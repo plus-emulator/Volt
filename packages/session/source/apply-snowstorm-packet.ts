@@ -1,8 +1,8 @@
 import type { Snowstorm } from '@volt/world';
+import { addSeconds } from './add-seconds.ts';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 import { readMatchRanking, readWeeklyRanking } from './read-match-ranking.ts';
 import {
-  findEnd,
   readArenaPlan,
   readLobby,
   readLobbyPlayer,
@@ -15,12 +15,12 @@ const AVAILABLE = 0;
 
 const SNOWSTORM_PACKET_APPLIERS: PacketAppliers<Snowstorm> = {
   snowstormDescribed: (snowstorm, { blockedSeconds, matchesLeft, status }, now) =>
-    snowstorm.learn({ isAvailable: status === AVAILABLE, blockedUntil: findEnd(blockedSeconds, now), matchesLeft }),
+    snowstorm.learn({ isAvailable: status === AVAILABLE, blockedUntil: addSeconds(now, blockedSeconds), matchesLeft }),
   matchesCounted: (snowstorm, { matchesLeft }) => snowstorm.learn({ matchesLeft, refusal: undefined }),
   matchOffersListed: (snowstorm, { offers }) => snowstorm.learn({ offers: offers.map(readMatchOffer) }),
   joiningRefused: (snowstorm, { reason }) => snowstorm.learn({ refusal: readRefusal(reason) }),
   startingFailed: (snowstorm) => snowstorm.learn({ refusal: 'failed' }),
-  joiningBlocked: (snowstorm, { seconds }, now) => snowstorm.learn({ blockedUntil: findEnd(seconds, now) }),
+  joiningBlocked: (snowstorm, { seconds }, now) => snowstorm.learn({ blockedUntil: addSeconds(now, seconds) }),
   lobbyOpened: (snowstorm, { lobby }) => snowstorm.openLobby(readLobby(lobby)),
   lobbyJoined: (snowstorm, { lobby }) => snowstorm.openLobby(readLobby(lobby)),
   matchPrepared: (snowstorm, { lobby }) => snowstorm.openLobby(readLobby(lobby)),
@@ -28,7 +28,7 @@ const SNOWSTORM_PACKET_APPLIERS: PacketAppliers<Snowstorm> = {
   lobbyPlayerLeft: (snowstorm, { playerId }) => snowstorm.removePlayer(playerId),
   arenaQueued: (snowstorm, { position }) => snowstorm.changeLobby({ queuePosition: position }),
   lobbyCountdownStarted: (snowstorm, { seconds }, now) =>
-    snowstorm.changeLobby({ startsAt: findEnd(seconds, now), queuePosition: undefined }),
+    snowstorm.changeLobby({ startsAt: addSeconds(now, seconds), queuePosition: undefined }),
   lobbyCountdownStopped: (snowstorm) => snowstorm.changeLobby({ startsAt: undefined, queuePosition: undefined }),
   arenaEntered: (snowstorm, packet) => snowstorm.enterArena(readArenaPlan(packet), packet.players),
   arenaLoadingCounted: (snowstorm, { readyPlayerIds }) =>

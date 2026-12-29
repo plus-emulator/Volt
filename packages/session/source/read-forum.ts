@@ -15,11 +15,10 @@ import {
   type ForumVisibility,
   type ListedForum,
 } from '@volt/world';
+import { addSeconds } from './add-seconds.ts';
 import { FORUM_LISTS, FORUM_PAGE_SIZE, VISIBILITY_NUMBERS } from './forum-numbers.ts';
 
-const MILLISECONDS_PER_SECOND = 1000;
-
-const readMoment = (secondsAgo: number): number => Date.now() - secondsAgo * MILLISECONDS_PER_SECOND;
+const readMoment = (secondsAgo: number): number => addSeconds(Date.now(), -secondsAgo);
 
 const readAudience = (audience: number): ForumAudience => FORUM_AUDIENCES[audience] ?? 'owner';
 

@@ -1,10 +1,8 @@
 import type { Effects } from '@volt/world';
+import { addSeconds } from './add-seconds.ts';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 
-const MILLISECONDS_PER_SECOND = 1000;
 const NOT_STARTED = -1;
-
-const findEnd = (seconds: number): number => Date.now() + seconds * MILLISECONDS_PER_SECOND;
 
 const EFFECTS_PACKET_APPLIERS: PacketAppliers<Effects> = {
   effectsListed: (effects, packet) =>
@@ -14,12 +12,12 @@ const EFFECTS_PACKET_APPLIERS: PacketAppliers<Effects> = {
         seconds: duration,
         isPermanent,
         unusedCount: quantity,
-        endsAt: secondsLeft === NOT_STARTED ? undefined : findEnd(secondsLeft),
+        endsAt: secondsLeft === NOT_STARTED ? undefined : addSeconds(Date.now(), secondsLeft),
       })),
     ),
   effectAdded: (effects, { duration, effectId, isPermanent }) =>
     effects.add({ id: effectId, isPermanent, seconds: duration }),
-  effectStarted: (effects, { duration, effectId }) => effects.start(effectId, findEnd(duration)),
+  effectStarted: (effects, { duration, effectId }) => effects.start(effectId, addSeconds(Date.now(), duration)),
   effectExpired: (effects, { effectId }) => effects.expire(effectId),
 };
 

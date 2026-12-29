@@ -1,4 +1,5 @@
 import { Inventory, type TransactionKind, type WiredChests } from '@volt/world';
+import { addSeconds } from './add-seconds.ts';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 import { openTradeSide, readTradeSide } from './read-trade-side.ts';
 import { readTradedFurniture } from './read-traded-furniture.ts';
@@ -47,7 +48,7 @@ const WIRED_CHESTS_PACKET_APPLIERS: PacketAppliers<WiredChests> = {
     chests.show({
       trade: {
         terms,
-        endsAt: secondsLeft > 0 ? now + secondsLeft * 1000 : undefined,
+        endsAt: secondsLeft > 0 ? addSeconds(now, secondsLeft) : undefined,
         given: openTradeSide(NOBODY),
         received: openTradeSide(NOBODY),
         canAccept: false,

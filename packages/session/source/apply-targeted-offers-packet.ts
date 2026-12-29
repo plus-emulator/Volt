@@ -1,11 +1,10 @@
 import type { TargetedOffers } from '@volt/world';
+import { addSeconds } from './add-seconds.ts';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 import { MINIMIZED_OFFER } from './targeted-offer-states.ts';
 
-const MILLISECONDS_PER_SECOND = 1000;
-
 const findEnd = (secondsLeft: number): Date | undefined =>
-  secondsLeft > 0 ? new Date(Date.now() + secondsLeft * MILLISECONDS_PER_SECOND) : undefined;
+  secondsLeft > 0 ? new Date(addSeconds(Date.now(), secondsLeft)) : undefined;
 
 const TARGETED_OFFERS_PACKET_APPLIERS: PacketAppliers<TargetedOffers> = {
   targetedOfferShown: (targetedOffers, packet) =>
