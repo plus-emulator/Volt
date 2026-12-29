@@ -18,12 +18,11 @@ export const followArrivedFriends = ({ friends, room }: ArrivalSources): Accesso
     if (kind !== 'player' || seen.has(roomIndex) || !friends.friendsById.has(accountId)) return;
     seen.add(roomIndex);
     setArrived((roomIndexes) => [...roomIndexes, roomIndex]);
-    timers.add(
-      setTimeout(
-        () => setArrived((roomIndexes) => roomIndexes.filter((index) => index !== roomIndex)),
-        SHOWN_MILLISECONDS,
-      ),
-    );
+    const timer = setTimeout(() => {
+      timers.delete(timer);
+      setArrived((roomIndexes) => roomIndexes.filter((index) => index !== roomIndex));
+    }, SHOWN_MILLISECONDS);
+    timers.add(timer);
   };
   const look = (roomIndex: number): void => {
     const avatar = room.avatars.get(roomIndex);
