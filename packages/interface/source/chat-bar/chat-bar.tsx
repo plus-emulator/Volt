@@ -1,4 +1,5 @@
 import { type Element as SolidElement, onSettled } from 'solid-js';
+import { isTyping } from '../is-typing.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import styles from './chat-bar.module.css';
 import { showTypingSign } from './show-typing-sign.ts';
@@ -11,13 +12,13 @@ interface ChatBarProps extends ChatControls {
 const LONGEST_MESSAGE = 200;
 const NO_PLACE = {};
 
-const isTypingElsewhere = (): boolean => document.activeElement?.matches('input, textarea, [contenteditable]') ?? false;
+const isPressing = (key: string): boolean => key === ' ' && document.activeElement !== document.body;
 
 export const ChatBar = (props: ChatBarProps) => {
   const { avatar, contributions, field } = props;
 
   const focusField = ({ ctrlKey, key, metaKey }: KeyboardEvent): void => {
-    if (key.length === 1 && !ctrlKey && !metaKey && !isTypingElsewhere()) field.focus();
+    if (key.length === 1 && !ctrlKey && !metaKey && !isTyping() && !isPressing(key)) field.focus();
   };
 
   showTypingSign(field, avatar.showTyping);
