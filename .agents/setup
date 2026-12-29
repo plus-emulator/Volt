@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+pinned_node=$(<.node-version)
+installed_node=$(node --version 2>/dev/null || echo v0)
+oldest_node=$(printf '%s\n' "$pinned_node" "${installed_node#v}" | sort --version-sort | head -1)
+
+if [[ $oldest_node != "$pinned_node" ]]; then
+  echo "Installing Node.js $pinned_node over $installed_node"
+  release="node-v$pinned_node-linux-$(uname -m | sed 's/x86_64/x64/; s/aarch64/arm64/')"
+  curl --fail --silent --show-error --location "https://nodejs.org/dist/v$pinned_node/$release.tar.xz" |
+    sudo tar --extract --xz --strip-components=1 --directory=/usr/local "$release/bin/node"
+fi
+
+time pnpm install --frozen-lockfile --prefer-offline
