@@ -12,6 +12,22 @@ interface RankingRowCellsProps {
   readonly onOpenProfile: (accountId: number) => void;
 }
 
+const RankedPlayer = (props: Omit<RankingRowCellsProps, 'columns'>) => (
+  <Show when={props.row.name} fallback="Unknown player">
+    <button
+      class={styles['player']}
+      type="button"
+      aria-label={props.row.name}
+      onClick={() => props.onOpenProfile(props.row.accountId)}
+    >
+      <span class={styles['face']}>
+        <PlayerFace figure={props.row.figure} loadPortrait={props.loadPortrait} />
+      </span>
+      <span class={styles['name']}>{props.row.name}</span>
+    </button>
+  </Show>
+);
+
 export const RankingRowCells = (props: RankingRowCellsProps) => (
   <tr>
     <td class={styles['rank']}>{props.row.rank}</td>
@@ -19,17 +35,7 @@ export const RankingRowCells = (props: RankingRowCellsProps) => (
       {(column) => (
         <td title={writeRankingFact(props.row, column().fact)}>
           <Show when={column().fact === 'name'} fallback={writeRankingFact(props.row, column().fact)}>
-            <button
-              class={styles['player']}
-              type="button"
-              aria-label={props.row.name}
-              onClick={() => props.onOpenProfile(props.row.accountId)}
-            >
-              <span class={styles['face']}>
-                <PlayerFace figure={props.row.figure} loadPortrait={props.loadPortrait} />
-              </span>
-              <span class={styles['name']}>{props.row.name}</span>
-            </button>
+            <RankedPlayer {...props} />
           </Show>
         </td>
       )}
