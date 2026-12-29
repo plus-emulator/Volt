@@ -5,6 +5,7 @@ import { ProgressBar } from '../progress-bar/progress-bar.tsx';
 import type { ProgressControls, ProgressDescriber } from '../progress-controls.ts';
 import { ProgressRow } from '../progress-row/progress-row.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
+import { findQuestImagePath } from '../quest-card/find-quest-image-path.ts';
 import { RewardOffer } from '../reward-offer/reward-offer.tsx';
 
 interface QuestRowProps {
@@ -12,20 +13,6 @@ interface QuestRowProps {
   readonly describe: ProgressDescriber;
   readonly controls: ProgressControls;
 }
-
-const QUESTS_WITH_FOUR_PICTURES: ReadonlySet<string> = new Set([
-  'MOVEITEM',
-  'ENTEROTHERSROOM',
-  'CHANGEFIGURE',
-  'FINDLIFEGUARDTOWER',
-  'SCRATCHAPET',
-]);
-
-const nameImage = ({ category, imageVersion, name }: Quest): string => {
-  const firstPicture = QUESTS_WITH_FOUR_PICTURES.has(name) ? '_a' : '';
-  const pictureName = `${category}_${name}${imageVersion}${firstPicture}`;
-  return `Quests/${pictureName.toLowerCase()}.png`;
-};
 
 export const QuestRow = (props: QuestRowProps) => {
   const description = () => props.describe(`quests.${props.quest.category}.${props.quest.name}`);
@@ -36,7 +23,7 @@ export const QuestRow = (props: QuestRowProps) => {
   };
   return (
     <ProgressRow
-      iconUrl={props.controls.locateImage(nameImage(props.quest))}
+      iconUrl={props.controls.locateImage(findQuestImagePath(props.quest))}
       title={description().title}
       text={props.quest.isActive ? description().hint || description().text : description().text}
       note={describePlace()}

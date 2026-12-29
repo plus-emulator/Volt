@@ -1,4 +1,5 @@
 import type { Progress } from '@volt/world';
+import type { Element as SolidElement } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { CLUB_PAGE_LINK } from '../club-controls.ts';
@@ -14,6 +15,7 @@ interface PurseCardProps {
   readonly controls: Pick<CatalogueControls, 'catalogue' | 'club' | 'purse' | 'locateImage'>;
   readonly parts: ContributionList<PlacedPart<object>>;
   readonly progress: Progress;
+  readonly children: SolidElement;
   readonly onOpenPanel: (name: 'catalogue') => void;
   readonly onTogglePanel: (name: 'earnings' | 'safety' | 'settings') => void;
 }
@@ -47,6 +49,7 @@ export const PurseCard = (props: PurseCardProps) => {
           </button>
         </div>
       </div>
+      {props.children}
       <PlacedParts parts={props.parts} place={NO_PLACE} />
     </div>
   );

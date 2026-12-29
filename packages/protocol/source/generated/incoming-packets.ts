@@ -2667,6 +2667,11 @@ export interface AchievementChangedPacket {
   readonly achievement: Achievement;
 }
 
+export interface AchievementScoreChangedPacket {
+  readonly kind: 'achievementScoreChanged';
+  readonly score: number;
+}
+
 export interface QuestsListedPacket {
   readonly kind: 'questsListed';
   readonly quests: readonly Quest[];
@@ -4041,6 +4046,7 @@ export type IncomingPacket =
   | WiredSamplePlayedPacket
   | AchievementsListedPacket
   | AchievementChangedPacket
+  | AchievementScoreChangedPacket
   | QuestsListedPacket
   | QuestStartedPacket
   | QuestCancelledPacket

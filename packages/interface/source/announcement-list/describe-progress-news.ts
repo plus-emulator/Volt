@@ -5,7 +5,6 @@ import type { ProgressControls } from '../progress-controls.ts';
 type NewsAnnouncement = Extract<Announcement, { readonly kind: 'progress' }>;
 
 const NEWS_MESSAGES: Readonly<Record<ProgressNews, (title: string) => string>> = {
-  questFinished: (title) => `You finished the quest “${title}”.`,
   questEnded: (title) => `The quest “${title}” is over.`,
   taskFinished: (title) => `Daily task “${title}” is done. Claim your reward in Progress.`,
   bonusTaskAdded: (title) => `You did every daily task. Now try the bonus task “${title}”.`,

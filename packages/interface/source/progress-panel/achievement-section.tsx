@@ -19,6 +19,7 @@ const countLevels = (achievements: readonly Achievement[]): string => {
 export const AchievementSection = (props: SectionProps) => {
   const { commands, loadDescriber, progress } = props.controls;
   const achievements = followSource(progress, (source) => source.achievements);
+  const score = followSource(progress, (source) => source.achievementScore);
   const [chosenCategory, setChosenCategory] = createSignal(EVERY_CATEGORY);
   const describer = createMemo(() => loadDescriber());
   const listed = createMemo(() => [...(achievements()?.values() ?? [])]);
@@ -37,6 +38,9 @@ export const AchievementSection = (props: SectionProps) => {
   onSettled(commands.requestAchievements);
   return (
     <Show when={achievements()} fallback={<p>Loading your achievements…</p>}>
+      <p>
+        Your achievement score: <b>{score().toLocaleString()}</b>
+      </p>
       <SelectField
         title="Levels reached"
         options={categories()}

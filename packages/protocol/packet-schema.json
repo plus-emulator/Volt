@@ -2739,6 +2739,12 @@
         "achievement": "Achievement"
       }
     },
+    "achievementScoreChanged": {
+      "header": 1931,
+      "fields": {
+        "score": "integer"
+      }
+    },
     "questsListed": {
       "header": 1571,
       "fields": {
@@ -5488,6 +5494,10 @@
     },
     "requestQuests": {
       "header": 625,
+      "fields": {}
+    },
+    "startNextQuest": {
+      "header": 2684,
       "fields": {}
     },
     "startQuest": {

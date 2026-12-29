@@ -38,12 +38,14 @@ const countTrackRewards = ({ progress }: ProgressWorld, trackId: string): number
 const PROGRESS_PACKET_APPLIERS: PacketAppliers<ProgressWorld> = {
   achievementsListed: ({ progress }, { achievements }) => progress.listAchievements(achievements),
   achievementChanged: ({ progress }, { achievement }) => progress.changeAchievement(achievement),
+  achievementScoreChanged: ({ progress }, { score }) => progress.changeAchievementScore(score),
   questsListed: ({ progress }, { quests }) => progress.listQuests(quests.map(readQuestCategory)),
-  questStarted: ({ progress }, { quest }) => progress.changeQuest(readQuest(quest)),
+  questStarted: ({ progress }, { quest }) => progress.startQuest(readQuest(quest)),
   questCancelled: (world, { isExpired, quest }) => {
+    world.progress.cancelQuest();
     if (isExpired) announce(world, 'questEnded', nameQuest(quest));
   },
-  questCompleted: (world, { quest }) => announce(world, 'questFinished', nameQuest(quest)),
+  questCompleted: ({ progress }, { quest }) => progress.finishQuest(readQuest(quest)),
   dailyTasksListed: ({ progress }, { tasks }) => progress.listDailyTasks(tasks.map(readDailyTask)),
   dailyTasksAdded: (world, { tasks }) => {
     world.progress.addDailyTasks(tasks.map(readDailyTask));

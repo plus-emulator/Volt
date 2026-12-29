@@ -13,6 +13,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | chooser         | A list of all avatars or furniture in the room     | picker             |
 | navigator       | The searchable list of rooms                       | browser            |
 | section         | Rooms under one title in the navigator             | result block       |
+| quest card      | The quest a player works on, shown beside the room | tracker            |
 | room card       | What the navigator tells about one room            | popup, bubble      |
 | extent          | How much of a section the hotel lists              | action             |
 | saved search    | A room search a player keeps                       | quick link         |

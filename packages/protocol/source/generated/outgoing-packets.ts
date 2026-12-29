@@ -1279,6 +1279,8 @@ export const encodeRequestAchievements = (): Uint8Array<ArrayBuffer> => new Pack
 
 export const encodeRequestQuests = (): Uint8Array<ArrayBuffer> => new PacketWriter(625).finish();
 
+export const encodeStartNextQuest = (): Uint8Array<ArrayBuffer> => new PacketWriter(2684).finish();
+
 export const encodeStartQuest = (packet: { readonly questId: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(314).writeInteger(packet.questId).finish();
 

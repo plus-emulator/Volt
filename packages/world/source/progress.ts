@@ -8,7 +8,6 @@ import type { RewardTrack } from './reward-track.ts';
 import type { TalentLevel } from './talent-track.ts';
 
 export type ProgressNews =
-  | 'questFinished'
   | 'questEnded'
   | 'taskFinished'
   | 'bonusTaskAdded'
@@ -21,6 +20,9 @@ export type ProgressNews =
 
 export class Progress {
   #achievements: ReadonlyMap<number, Achievement> | undefined;
+  #achievementScore = 0;
+  #activeQuest: Quest | undefined;
+  #finishedQuest: Quest | undefined;
   #questCategories: readonly QuestCategory[] | undefined;
   #dailyTasks: ReadonlyMap<number, DailyTask> = new Map();
   #rewardTracks: ReadonlyMap<string, RewardTrack> = new Map();
@@ -33,6 +35,18 @@ export class Progress {
 
   get achievements(): ReadonlyMap<number, Achievement> | undefined {
     return this.#achievements;
+  }
+
+  get achievementScore(): number {
+    return this.#achievementScore;
+  }
+
+  get activeQuest(): Quest | undefined {
+    return this.#activeQuest;
+  }
+
+  get finishedQuest(): Quest | undefined {
+    return this.#finishedQuest;
   }
 
   get questCategories(): readonly QuestCategory[] | undefined {
@@ -83,17 +97,40 @@ export class Progress {
     this.#announce();
   }
 
-  listQuests(questCategories: readonly QuestCategory[]): void {
-    this.#questCategories = questCategories;
+  changeAchievementScore(score: number): void {
+    this.#achievementScore = score;
     this.#announce();
   }
 
-  changeQuest(quest: Quest): void {
+  listQuests(questCategories: readonly QuestCategory[]): void {
+    this.#questCategories = questCategories;
+    this.#activeQuest = questCategories.find(({ quest }) => quest?.isActive)?.quest;
+    this.#announce();
+  }
+
+  startQuest(quest: Quest): void {
+    this.#activeQuest = quest;
     this.#questCategories = this.#questCategories?.map((category) =>
       category.name === quest.category ? { ...category, quest } : category,
     );
     this.#announce();
   }
+
+  cancelQuest(): void {
+    this.#activeQuest = undefined;
+    this.#announce();
+  }
+
+  finishQuest(quest: Quest): void {
+    this.#activeQuest = undefined;
+    this.#finishedQuest = quest;
+    this.#announce();
+  }
+
+  readonly dismissFinishedQuest = (): void => {
+    this.#finishedQuest = undefined;
+    this.#announce();
+  };
 
   listDailyTasks(tasks: readonly DailyTask[]): void {
     this.#dailyTasks = new Map(tasks.map((task) => [task.id, task]));

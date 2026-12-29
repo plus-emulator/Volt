@@ -2755,6 +2755,8 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
 
     [3537, (reader) => ({ kind: 'achievementChanged', achievement: readAchievement(reader) })],
 
+    [1931, (reader) => ({ kind: 'achievementScoreChanged', score: reader.readInteger() })],
+
     [1571, (reader) => ({ kind: 'questsListed', quests: reader.readList(readQuest), canOpen: reader.readBoolean() })],
 
     [3916, (reader) => ({ kind: 'questStarted', quest: readQuest(reader) })],

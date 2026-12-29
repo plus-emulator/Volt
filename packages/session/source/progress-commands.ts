@@ -10,6 +10,7 @@ import {
   encodeRequestEarnings,
   encodeRequestQuests,
   encodeRequestTalentTrack,
+  encodeStartNextQuest,
   encodeStartQuest,
   type IncomingPacket,
 } from '@volt/protocol';
@@ -41,6 +42,11 @@ export class ProgressCommands {
 
   readonly startQuest = (questId: number): void => {
     this.#send(encodeStartQuest({ questId }));
+  };
+
+  readonly startNextQuest = (): void => {
+    this.#progress.dismissFinishedQuest();
+    this.#send(encodeStartNextQuest());
   };
 
   readonly cancelQuest = (questId: number): void => {
