@@ -33,7 +33,7 @@ import { ShownAnnouncements } from './shown-announcements.tsx';
 const ArenaScreen = lazy(() => import('../arena-screen/arena-screen.tsx'), { export: 'ArenaScreen' });
 const HotelView = lazy(() => import('../hotel-view/hotel-view.tsx'), { export: 'HotelView' });
 
-export type ConnectionStatus = 'connecting' | 'signedIn' | 'refused' | 'closed';
+export type ConnectionStatus = 'connecting' | 'signedIn' | 'refused' | 'silent' | 'ended' | 'unreachable';
 
 export interface HotelControls extends RoomControls {
   readonly announcements: AnnouncementControls;
@@ -60,7 +60,11 @@ const CONNECTION_MESSAGES: Readonly<Record<ConnectionStatus, string>> = {
   connecting: 'Loading the hotel…',
   signedIn: '',
   refused: 'Your login has expired. Open the hotel from the website again.',
-  closed: 'The connection to the hotel was lost. Open the hotel from the website again.',
+  silent: 'The hotel stopped answering. Check your internet connection, then open the hotel from the website again.',
+  ended:
+    'The hotel signed you out here, perhaps because you signed in somewhere else. To play here, open the hotel from the website again.',
+  unreachable:
+    'The hotel cannot be reached. It may be restarting. Open the hotel from the website again in a few minutes.',
 };
 
 interface HotelStageProps extends HotelControls {

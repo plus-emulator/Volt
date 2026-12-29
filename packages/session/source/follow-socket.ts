@@ -1,22 +1,30 @@
 import { encodeRequestEcho } from '@volt/protocol';
 import type { EarlySocket } from './open-socket.ts';
+import { probeHotel } from './probe-hotel.ts';
 import { watchSilence } from './watch-silence.ts';
+
+type SocketEnding = 'silent' | 'ended' | 'unreachable';
 
 interface SocketListeners {
   readonly onMessage: (chunk: ArrayBuffer) => void;
-  readonly onClose: () => void;
+  readonly onEnd: (ending: SocketEnding) => void;
 }
 
-export const followSocket = ({ socket, takeChunks }: EarlySocket, { onClose, onMessage }: SocketListeners): void => {
-  const close = (): void => {
+export const followSocket = ({ socket, takeChunks }: EarlySocket, { onEnd, onMessage }: SocketListeners): void => {
+  const stopFollowing = (): void => {
     watch.stop();
-    onClose();
+    socket.removeEventListener('close', close);
+  };
+  const close = (): void => {
+    stopFollowing();
+    void probeHotel(socket.url).then((isReachable) => onEnd(isReachable ? 'ended' : 'unreachable'));
   };
   const watch = watchSilence({
     onSilence: () => socket.send(encodeRequestEcho({ number: 0 })),
     onDeath: () => {
+      stopFollowing();
       socket.close();
-      close();
+      onEnd('silent');
     },
   });
   queueMicrotask(() => {

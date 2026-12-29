@@ -49,7 +49,7 @@ import { WiredCommands } from './wired-commands.ts';
 
 const LONGEST_ARRIVAL_MILLISECONDS = 30_000;
 
-export type SessionStatus = 'connecting' | 'signedIn' | 'refused' | 'closed';
+export type SessionStatus = 'connecting' | 'signedIn' | 'refused' | 'silent' | 'ended' | 'unreachable';
 
 interface SessionOptions {
   readonly earlySocket: EarlySocket;
@@ -121,7 +121,7 @@ export class HotelSession {
     this.wired = new WiredCommands(options.world, send);
     followSocket(options.earlySocket, {
       onMessage: (chunk) => this.#receive(chunk),
-      onClose: () => this.#changeStatus('closed'),
+      onEnd: (ending) => this.#changeStatus(ending === 'ended' && this.#isArriving ? 'refused' : ending),
     });
     setTimeout(() => {
       if (this.#isArriving) this.disconnect();
