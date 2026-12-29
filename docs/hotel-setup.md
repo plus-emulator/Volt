@@ -39,6 +39,8 @@ These commands fill the folder `packed` in the asset folder. Run them again when
 | `pnpm pack:habbicons <habbicon folder> <hotel texts> <packed>` | The habbicon art                                                              |
 | `pnpm pack:snowstorm <folder with bundles> <asset folder>`     | `habbo-games-com.hab` and `habbo-room-object-visualization-lib.hab`           |
 
+The client loads the hotel's own images as they are. Image editors often leave their notes in a file: a currency icon in `wallet` of 20 by 20 pixels can weigh 24 KB, of which 0.6 KB is the picture. `magick mogrify -strip <file>` removes the notes.
+
 ## 4. Fill the hotel view
 
 The hotel view shows four pictures from the folder `reception` in `imageUrl`: `sky.png` fills the width and is repeated sideways, `left.png` and `right.png` stand in the bottom corners, and `logo.png` hangs from the top. The player's avatar stands 118 pixels from the left and 34 pixels from the bottom of `left.png`. Without the pictures the client draws a plain night sky.
