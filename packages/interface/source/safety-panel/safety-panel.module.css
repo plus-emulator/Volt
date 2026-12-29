@@ -101,6 +101,11 @@
     background: var(--color-field);
   }
 
+  .entered {
+    background: var(--color-field-hovered);
+    font-style: italic;
+  }
+
   .words {
     flex: 1;
     display: -webkit-box;

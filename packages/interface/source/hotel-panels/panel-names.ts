@@ -14,6 +14,7 @@ export type PanelName =
   | 'habbicons'
   | 'habbo-page'
   | 'progress'
+  | 'past-chat'
   | 'earnings'
   | 'safety'
   | 'room'

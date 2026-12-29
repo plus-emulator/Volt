@@ -23,6 +23,7 @@ const EarningsPanel = lazy(() => import('../earnings-panel/earnings-panel.tsx'),
 const GroupsPanel = lazy(() => import('../groups-panel/groups-panel.tsx'), { export: 'GroupsPanel' });
 const HabboPagePanel = lazy(() => import('../habbo-page-panel/habbo-page-panel.tsx'), { export: 'HabboPagePanel' });
 const HabbiconPanel = lazy(() => import('../habbicon-panel/habbicon-panel.tsx'), { export: 'HabbiconPanel' });
+const PastChatPanel = lazy(() => import('../past-chat-panel/past-chat-panel.tsx'), { export: 'PastChatPanel' });
 const SafetyPanel = lazy(() => import('../safety-panel/safety-panel.tsx'), { export: 'SafetyPanel' });
 
 interface PlayerPanelsProps extends PanelToggles {
@@ -72,6 +73,9 @@ export const PlayerPanels = (props: PlayerPanelsProps) => (
     </OpenedPanel>
     <OpenedPanel opening={props.openPanels.get('safety')}>
       <SafetyPanel controls={props.safety} player={props.player} onClose={() => props.onToggle('safety')} />
+    </OpenedPanel>
+    <OpenedPanel opening={props.openPanels.get('past-chat')}>
+      <PastChatPanel controls={props.safety} player={props.player} onClose={() => props.onToggle('past-chat')} />
     </OpenedPanel>
     <OpenedPanel opening={props.openPanels.get('dragon-adoption')}>
       <DragonAdoptionPanel controls={props.shop} onClose={() => props.onToggle('dragon-adoption')} />

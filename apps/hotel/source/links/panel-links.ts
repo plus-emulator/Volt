@@ -38,7 +38,7 @@ export const createToolLinks = ({ openPanel, player, preferences, room, staffDes
       canOpen ? () => openPanel(name) : undefined;
   return {
     camera: open('camera'),
-    'chat-history': open('safety'),
+    'chat-history': open('past-chat'),
     'floor-editor': open('floor', isRoomOwner(room)),
     'furni-chooser': open('furniture'),
     'mod-tools': ([action]) => {

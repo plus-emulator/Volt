@@ -41,7 +41,7 @@ export const RoomPanelButtons = (props: RoomPanelButtonsProps) => {
     <RoomTools controls={props.preferences}>
       <ZoomRow zoom={props.view.zoom} />
       <PanelTool icon="room" name="room" title="Settings" />
-      <PanelTool icon="past-chat" name="safety" title="Chat history" />
+      <PanelTool icon="past-chat" name="past-chat" title="Chat history" />
       <PraiseTool controls={props.reputation} />
       <RoomLinkTool roomId={props.visit.roomId} />
       <Show when={canReadWired()}>

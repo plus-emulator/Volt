@@ -1,0 +1,13 @@
+@layer components {
+  .history {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    box-sizing: border-box;
+    inline-size: 25.8125rem;
+    max-inline-size: 100%;
+    block-size: 30rem;
+    max-block-size: 100%;
+    padding: 0.5rem 0.25rem 0.25rem;
+  }
+}

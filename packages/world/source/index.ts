@@ -40,7 +40,7 @@ export {
 } from './catalogue.ts';
 export * from './avatar-permissions.ts';
 export { BlockList } from './block-list.ts';
-export { ChatHistory, type PastSpeech } from './chat-history.ts';
+export { ChatHistory, type PastSpeech, type RoomEntry } from './chat-history.ts';
 export { Camera, MOST_SHOTS, PHOTO_SIZE, ROOM_PICTURE_SIZE } from './camera.ts';
 export type { CameraPhoto, PhotoReply, PhotoRequest, PrintOrder, Viewpoint } from './camera.ts';
 export { Club, type ClubGift, type ClubOffer, type Membership, type Payday } from './club.ts';
