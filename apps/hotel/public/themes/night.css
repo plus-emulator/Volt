@@ -31,6 +31,13 @@
     --color-found-row: #2b2e34;
     --color-found-row-striped: #24262b;
     --color-found-row-tools: #1b1d21;
+    --color-new: #4f7a35;
+    --color-count: #30333a;
+    --color-count-edge: #5a606b;
+    --color-count-text: #9fd0ea;
+    --color-level: #a3b096;
+    --color-level-bar: #6f8236;
+    --color-level-bar-shade: #4a5420;
     --color-bubble: #3b3f48;
     --color-own-message: #1f4a5c;
     --color-focus: #ffd94a;

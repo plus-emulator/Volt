@@ -1,35 +1,50 @@
 import type { Avatar, NewThingId } from '@volt/world';
+import { Show } from 'solid-js';
 import { FigureImage } from '../figure-image/figure-image.tsx';
+import { FRAMED_SIZE } from '../icon-cell/framed-size.ts';
 import { IconCell } from '../icon-cell/icon-cell.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
+import styles from './figure-grid.module.css';
 
 const CELL_WIDTH = 80;
 const CELL_HEIGHT = 104;
 
 interface NamedFigure extends Pick<Avatar, 'figure' | 'kind' | 'name'> {
   readonly id: number;
+  readonly level?: number;
 }
 
-interface FigureGridProps {
-  readonly figures: readonly NamedFigure[];
+interface FigureGridProps<Figure> {
+  readonly figures: readonly Figure[];
+  readonly isFramed?: boolean;
   readonly newIds?: ReadonlySet<NewThingId>;
   readonly selectedId: number | undefined;
   readonly onSelect: (id: number) => void;
-  readonly onChoose?: (id: number) => void;
+  readonly onChoose?: (figure: Figure) => void;
 }
 
-export const FigureGrid = (props: FigureGridProps) => (
-  <VirtualGrid entries={props.figures} cellWidth={CELL_WIDTH} cellHeight={CELL_HEIGHT}>
+export const FigureGrid = <Figure extends NamedFigure>(props: FigureGridProps<Figure>) => (
+  <VirtualGrid
+    entries={props.figures}
+    cellWidth={props.isFramed ? FRAMED_SIZE : CELL_WIDTH}
+    cellHeight={props.isFramed ? FRAMED_SIZE : CELL_HEIGHT}
+  >
     {(entry) => (
       <IconCell
         title={entry().name}
         label={entry().name}
+        isFramed={props.isFramed}
         isNew={props.newIds?.has(entry().id)}
         isSelected={entry().id === props.selectedId}
         onSelect={() => props.onSelect(entry().id)}
-        onChoose={() => props.onChoose?.(entry().id)}
+        onChoose={() => props.onChoose?.(entry())}
       >
-        <FigureImage avatar={entry()} />
+        <span class={styles['figure']} data-framed={props.isFramed ? entry().kind : undefined}>
+          <FigureImage avatar={entry()} />
+        </span>
+        <Show when={entry().kind === 'pet' && entry().level}>
+          <span class={styles['level']}>{entry().level}</span>
+        </Show>
       </IconCell>
     )}
   </VirtualGrid>

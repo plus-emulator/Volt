@@ -1,6 +1,5 @@
 import { type Element as SolidElement, Show } from 'solid-js';
 import { PushButton } from '../push-button/push-button.tsx';
-import { Well } from '../well/well.tsx';
 import styles from './owned-grid.module.css';
 
 type OwnedThings = 'furniture' | 'pets' | 'bots';
@@ -41,7 +40,7 @@ const EmptyInventory = (props: Pick<OwnedGridProps, 'things' | 'onOpenShop'>) =>
 
 export const OwnedGrid = (props: OwnedGridProps) => (
   <div class={styles['grid']}>
-    <Show when={props.isEmpty} fallback={<Well>{props.children}</Well>}>
+    <Show when={props.isEmpty} fallback={props.children}>
       <Show
         when={props.ownedCount === 0}
         fallback={

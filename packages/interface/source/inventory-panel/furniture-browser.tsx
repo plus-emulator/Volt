@@ -1,22 +1,15 @@
-import type { NewThingId, OwnedFurniture } from '@volt/world';
-import { createMemo, createSignal, type Element as SolidElement, onSettled, Show } from 'solid-js';
-import type { BuildingControls } from '../building-controls.ts';
-import { followSource } from '../follow-source.ts';
+import { type Element as SolidElement, Show } from 'solid-js';
 import type { ProductPreviewOpener } from '../product-preview.ts';
-import { putNewFirst } from '../put-new-first.ts';
 import { SearchRow } from '../search-row/search-row.tsx';
+import type { FurnitureStack } from '../stack-furniture.ts';
+import { createFurnitureChoice, type FurnitureSources } from './create-furniture-choice.ts';
+import { FurnitureDetails } from './furniture-details.tsx';
 import { OwnedBrowser } from './owned-browser.tsx';
 import { OwnedGrid } from './owned-grid.tsx';
-import { searchStacks } from './search-stacks.ts';
-import { FurnitureDetails } from './furniture-details.tsx';
-import { type FurnitureStack, stackFurniture } from '../stack-furniture.ts';
 import { StackGrid } from './stack-grid.tsx';
 
-interface FurnitureBrowserProps {
-  readonly building: Pick<BuildingControls, 'inventory' | 'loadDescriber' | 'requestInventory'>;
-  readonly canShow?: (furniture: OwnedFurniture) => boolean;
+interface FurnitureBrowserProps extends FurnitureSources {
   readonly filter?: SolidElement;
-  readonly newIds?: ReadonlySet<NewThingId>;
   readonly openPreview?: ProductPreviewOpener;
   readonly onOpenShop?: () => void;
   readonly children: (stack: () => FurnitureStack) => SolidElement;
@@ -24,23 +17,18 @@ interface FurnitureBrowserProps {
 }
 
 export const FurnitureBrowser = (props: FurnitureBrowserProps) => {
-  const furniture = followSource(props.building.inventory, (inventory) => inventory.furniture);
-  const [selectedKey, setSelectedKey] = createSignal<string>();
-  const [searchText, setSearchText] = createSignal('');
-  const describer = createMemo(() => props.building.loadDescriber());
-  const shownFurniture = () => [...(furniture()?.values() ?? [])].filter((owned) => props.canShow?.(owned) ?? true);
-  const hasNewFurniture = ({ furniture: stacked }: FurnitureStack): boolean =>
-    stacked.some(({ id }) => props.newIds?.has(id));
-  const stacks = createMemo(() => putNewFirst(stackFurniture(shownFurniture()), hasNewFurniture));
-  const foundStacks = createMemo(() => searchStacks(stacks(), searchText(), describer()));
-  const selectedStack = createMemo(() => foundStacks().find(({ key }) => key === selectedKey()) ?? foundStacks()[0]);
-
-  onSettled(() => {
-    if (!props.building.inventory.furniture) props.building.requestInventory();
-  });
+  const { describer, foundStacks, furniture, hasNewFurniture, selectedStack, setSearchText, setSelectedKey } =
+    createFurnitureChoice(props);
 
   return (
     <OwnedBrowser
+      search={
+        <Show when={furniture()?.size}>
+          <SearchRow label="Search furniture" onSearch={setSearchText}>
+            {props.filter}
+          </SearchRow>
+        </Show>
+      }
       details={
         <Show when={selectedStack()}>
           {(stack) => (
@@ -51,9 +39,6 @@ export const FurnitureBrowser = (props: FurnitureBrowserProps) => {
         </Show>
       }
     >
-      <SearchRow label="Search furniture" onSearch={setSearchText}>
-        {props.filter}
-      </SearchRow>
       <OwnedGrid
         things="furniture"
         ownedCount={furniture()?.size}

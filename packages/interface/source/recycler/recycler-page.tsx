@@ -72,7 +72,7 @@ export const RecyclerPage = (props: RecyclerPageProps) => {
       <RecyclerSlots controls={props.controls.recycling} recycling={recycling} />
       <FurnitureBrowser
         building={building}
-        canShow={({ canRecycle, id }) => canRecycle && !chosenIds().has(id)}
+        canShow={({ canRecycle = false, id }) => canRecycle && !chosenIds().has(id)}
         onChoose={recycling.choose}
       >
         {(stack) => (

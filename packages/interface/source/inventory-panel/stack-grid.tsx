@@ -1,11 +1,10 @@
 import { createMemo, Show } from 'solid-js';
 import type { FurnitureDescriber } from '../building-controls.ts';
+import { FRAMED_SIZE } from '../icon-cell/framed-size.ts';
 import { IconCell } from '../icon-cell/icon-cell.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import type { FurnitureStack } from '../stack-furniture.ts';
 import styles from './stack-grid.module.css';
-
-const CELL_SIZE = matchMedia('(pointer: coarse)').matches ? 48 : 42;
 
 interface StackGridProps {
   readonly stacks: readonly FurnitureStack[];
@@ -27,6 +26,7 @@ const StackCell = (props: StackCellProps) => {
       title={description().title}
       label={`${description().title}, ${props.stack.furniture.length}`}
       iconUrl={description().iconUrl}
+      isFramed
       isNew={props.hasNewFurniture?.(props.stack)}
       isSelected={props.stack.key === props.selectedKey}
       onSelect={() => props.onSelect(props.stack)}
@@ -40,18 +40,16 @@ const StackCell = (props: StackCellProps) => {
 };
 
 export const StackGrid = (props: StackGridProps) => (
-  <div class={styles['stacks']}>
-    <VirtualGrid entries={props.stacks} cellWidth={CELL_SIZE} cellHeight={CELL_SIZE}>
-      {(stack) => (
-        <StackCell
-          stack={stack()}
-          selectedKey={props.selectedKey}
-          describe={props.describe}
-          hasNewFurniture={props.hasNewFurniture}
-          onSelect={props.onSelect}
-          onChoose={props.onChoose}
-        />
-      )}
-    </VirtualGrid>
-  </div>
+  <VirtualGrid entries={props.stacks} cellWidth={FRAMED_SIZE} cellHeight={FRAMED_SIZE}>
+    {(stack) => (
+      <StackCell
+        stack={stack()}
+        selectedKey={props.selectedKey}
+        describe={props.describe}
+        hasNewFurniture={props.hasNewFurniture}
+        onSelect={props.onSelect}
+        onChoose={props.onChoose}
+      />
+    )}
+  </VirtualGrid>
 );

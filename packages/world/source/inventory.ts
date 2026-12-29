@@ -12,7 +12,7 @@ export interface OwnedFurniture extends FurnitureReference {
   readonly canStack: boolean;
   readonly canTrade: boolean;
   readonly canSell: boolean;
-  readonly canRecycle: boolean;
+  readonly canRecycle: boolean | undefined;
 }
 
 const POSTER_CATEGORY = 6;

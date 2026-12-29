@@ -1,0 +1,19 @@
+@layer components {
+  .count {
+    --rim: var(--color-panel);
+
+    display: inline-block;
+    margin-inline-start: -0.3125rem;
+    line-height: 1.0625rem;
+    vertical-align: top;
+    text-shadow:
+      0.0625rem 0 var(--rim),
+      -0.0625rem 0 var(--rim),
+      0 0.0625rem var(--rim),
+      0 -0.0625rem var(--rim);
+
+    &[data-use="recycle"] {
+      margin-inline-start: -0.5rem;
+    }
+  }
+}

@@ -1,17 +1,21 @@
 @layer components {
-  .stacks {
-    block-size: 100%;
-  }
-
   .size {
     position: absolute;
     inset-block-start: 0.125rem;
-    inset-inline-end: 0.125rem;
-    padding: 0 0.1875rem;
-    border-radius: 0.125rem;
-    background: #2f6982;
-    color: var(--color-text-on-backdrop);
+    inset-inline-end: 0.0625rem;
+    box-sizing: border-box;
+    min-inline-size: 0.6875rem;
+    padding: 0 0.125rem 0 0.1875rem;
+    border: 0.0625rem solid var(--color-count-edge);
+    border-inline-end: 0;
+    background: var(--color-count);
+    color: var(--color-count-text);
     font-size: 0.625rem;
-    line-height: 0.875rem;
+    line-height: 0.8125rem;
+
+    @media not (pointer: coarse) {
+      font: var(--font-card);
+      line-height: 0.8125rem;
+    }
   }
 }

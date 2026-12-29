@@ -5,6 +5,7 @@ interface IconCellProps {
   readonly title: string;
   readonly label: string;
   readonly iconUrl?: string | undefined;
+  readonly isFramed?: boolean | undefined;
   readonly isNew?: boolean | undefined;
   readonly isSelected: boolean;
   readonly children?: SolidElement;
@@ -14,7 +15,7 @@ interface IconCellProps {
 
 export const IconCell = (props: IconCellProps) => (
   <button
-    class={styles['cell']}
+    class={styles[props.isFramed ? 'framed' : 'cell']}
     type="button"
     title={props.title}
     aria-label={props.isNew ? `${props.label}, new` : props.label}

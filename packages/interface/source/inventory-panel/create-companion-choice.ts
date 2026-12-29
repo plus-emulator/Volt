@@ -1,4 +1,4 @@
-import type { CompanionReference } from '@volt/world';
+import { canPlaceCompanion, type CompanionReference, type OwnedCompanion, type Room } from '@volt/world';
 import { createMemo, createSignal, onSettled } from 'solid-js';
 import type { CompanionControls } from '../companion-controls.ts';
 import { followSource } from '../follow-source.ts';
@@ -11,6 +11,7 @@ interface CompanionSources {
   readonly kind: CompanionReference['kind'];
   readonly companions: CompanionControls;
   readonly newThings: NewThingsControls;
+  readonly room: Room;
 }
 
 export const createCompanionChoice = (props: CompanionSources) => {
@@ -22,10 +23,14 @@ export const createCompanionChoice = (props: CompanionSources) => {
   const owned = createMemo(() => ownedById()?.values().toArray());
   const shown = createMemo(() => putNewFirst(findCompanions(owned() ?? [], query()), ({ id }) => newIds().has(id)));
   const selected = () => shown().find(({ id }) => id === selectedId()) ?? shown()[0];
+  const canPlace = followSource(props.room, (room) => canPlaceCompanion(room, props.kind));
+  const place = (companion: OwnedCompanion): void => {
+    if (canPlace()) props.companions.carry(companion);
+  };
 
   onSettled(() => {
     if (!ownedById()) commands.requestOwned(props.kind);
   });
 
-  return { newIds, owned, query, select, selected, setQuery, shown };
+  return { canPlace, newIds, owned, place, query, select, selected, setQuery, shown };
 };

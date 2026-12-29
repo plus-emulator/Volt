@@ -24,5 +24,5 @@ export const readTradedFurniture = ({
   canStack,
   canTrade: true,
   canSell: false,
-  canRecycle: false,
+  canRecycle: undefined,
 });

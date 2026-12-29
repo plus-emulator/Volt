@@ -1,20 +1,29 @@
 @layer components {
-  .cell {
+  .cell,
+  .framed {
     position: relative;
     display: grid;
     place-items: center;
-    margin: 0.0625rem;
     padding: 0;
     border: 0;
     border-radius: 0.25rem;
-    background: var(--color-panel);
-    box-shadow:
-      inset 0 0 0 0.0625rem color-mix(in srgb, var(--color-well-edge) 60%, var(--color-well-rim)),
-      inset 0 0 0 0.125rem var(--color-well-rim);
     color: inherit;
     font: inherit;
     overflow: hidden;
     cursor: pointer;
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+      outline-offset: -0.125rem;
+    }
+  }
+
+  .cell {
+    margin: 0.0625rem;
+    background: var(--color-panel);
+    box-shadow:
+      inset 0 0 0 0.0625rem color-mix(in srgb, var(--color-well-edge) 60%, var(--color-well-rim)),
+      inset 0 0 0 0.125rem var(--color-well-rim);
 
     &:hover {
       background: var(--color-field-hovered);
@@ -37,10 +46,30 @@
       border-radius: 50%;
       background: var(--color-accepted);
     }
+  }
 
-    &:focus-visible {
-      outline: 0.125rem solid var(--color-focus);
-      outline-offset: -0.125rem;
+  .framed {
+    margin: 0.125rem;
+    background: var(--color-well);
+    box-shadow: inset 0 0 0 0.0625rem var(--color-field-border);
+
+    &[data-new] {
+      background: var(--color-new);
+    }
+
+    &[aria-pressed="true"] {
+      box-shadow:
+        0 0 0 0.0625rem var(--color-field-border),
+        0 0.0625rem 0 0.0625rem var(--color-shade);
+
+      &::before {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        border: 0.125rem solid var(--color-text-on-backdrop);
+        border-radius: inherit;
+        content: "";
+      }
     }
   }
 
