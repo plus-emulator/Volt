@@ -1,4 +1,5 @@
 import { For, Show } from 'solid-js';
+import { followSource } from '../follow-source.ts';
 import { FollowingFrame } from '../following-frame/following-frame.tsx';
 import { placeOnHead } from '../following-frame/place-frame.ts';
 import { RelationshipMark } from '../relationship-icon/relationship-mark.tsx';
@@ -19,23 +20,26 @@ export const AvatarNames = (props: Pick<RoomControls, 'friends' | 'room' | 'sele
   const isFriend = (roomIndex: number): boolean => arrivedFriends().includes(roomIndex);
   return (
     <For each={shownIndexes()}>
-      {(roomIndex) => (
-        <Show when={props.room.avatars.get(roomIndex)}>
-          {(avatar) => (
-            <FollowingFrame
-              place={placeOnHead}
-              follow={(onMove) => props.view.followHolder({ kind: 'avatar', id: roomIndex }, onMove)}
-            >
-              <span class={[styles['name'], isFriend(roomIndex) && styles['friend']]}>
-                <Show when={avatar().kind === 'player'}>
-                  <RelationshipMark friends={props.friends.friends} accountId={avatar().accountId} />
-                </Show>
-                {avatar().name}
-              </span>
-            </FollowingFrame>
-          )}
-        </Show>
-      )}
+      {(roomIndex) => {
+        const shownAvatar = followSource(props.room, (room) => room.avatars.get(roomIndex));
+        return (
+          <Show when={shownAvatar()}>
+            {(avatar) => (
+              <FollowingFrame
+                place={placeOnHead}
+                follow={(onMove) => props.view.followHolder({ kind: 'avatar', id: roomIndex }, onMove)}
+              >
+                <span class={[styles['name'], isFriend(roomIndex) && styles['friend']]}>
+                  <Show when={avatar().kind === 'player'}>
+                    <RelationshipMark friends={props.friends.friends} accountId={avatar().accountId} />
+                  </Show>
+                  {avatar().name}
+                </span>
+              </FollowingFrame>
+            )}
+          </Show>
+        );
+      }}
     </For>
   );
 };
