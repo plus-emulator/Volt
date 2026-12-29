@@ -116,7 +116,7 @@ export class RoomScene {
   }
 
   findOwnerAt(point: Point): SpriteOwner | undefined {
-    return findSpriteOwner(this.#layers.at(-1)?.sprites ?? [], point);
+    return findSpriteOwner(this.#layers, point);
   }
 
   findAvatarPoint(roomIndex: number): Point | undefined {
