@@ -41,9 +41,7 @@ export const HotelView = (props: HotelViewProps) => {
         </Show>
         <PlacedParts parts={props.parts} place={NO_PLACE} />
         <Loading>
-          <Show when={bonusRare()}>
-            {(shown) => <BonusRareCard bonusRare={shown()} describeRare={props.news.describeRare} />}
-          </Show>
+          <Show when={bonusRare()}>{(shown) => <BonusRareCard bonusRare={shown()} controls={props.news} />}</Show>
         </Loading>
         <Show when={promotions().length > 0}>
           <PromotionBrowser promotions={promotions()} controls={props.news} />

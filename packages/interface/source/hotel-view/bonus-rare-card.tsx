@@ -1,30 +1,42 @@
 import type { BonusRare } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
 import type { HotelNewsControls } from '../hotel-news-controls.ts';
-import { ProgressBar } from '../progress-bar/progress-bar.tsx';
+import { PushButton } from '../push-button/push-button.tsx';
 import styles from './bonus-rare-card.module.css';
 
 interface BonusRareCardProps {
   readonly bonusRare: BonusRare;
-  readonly describeRare: HotelNewsControls['describeRare'];
+  readonly controls: HotelNewsControls;
 }
 
+const SHOP_LINK = 'catalog/open';
+
 export const BonusRareCard = (props: BonusRareCardProps) => {
-  const description = createMemo(() => props.describeRare(props.bonusRare.className));
+  const description = createMemo(() => props.controls.describeRare(props.bonusRare.className));
+  const spentCredits = () => props.bonusRare.credits - props.bonusRare.creditsLeft;
   return (
     <Show when={description()}>
       {(rare) => (
         <section class={styles['card']}>
-          <img src={rare().iconUrl} alt="" />
+          <img class={styles['teaser']} src={rare().iconUrl} alt="" />
           <div class={styles['offer']}>
             <h2 class={styles['title']}>
               {rare().title} every {props.bonusRare.credits} credits!
             </h2>
-            <ProgressBar
-              label="Credits bought for the bonus rare"
-              progress={props.bonusRare.credits - props.bonusRare.creditsLeft}
-              goal={props.bonusRare.credits}
-            />
+            <div class={styles['bar']}>
+              <progress
+                class={styles['fill']}
+                aria-label="Credits spent for the bonus rare"
+                value={spentCredits()}
+                max={Math.max(1, props.bonusRare.credits)}
+              />
+              <span class={styles['status']}>
+                {spentCredits().toLocaleString()} / {props.bonusRare.credits.toLocaleString()}
+              </span>
+            </div>
+          </div>
+          <div class={styles['open']}>
+            <PushButton onPress={() => props.controls.links.follow(SHOP_LINK)}>Open the shop</PushButton>
           </div>
         </section>
       )}

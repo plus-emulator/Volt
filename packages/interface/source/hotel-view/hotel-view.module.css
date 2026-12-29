@@ -10,9 +10,10 @@
     inset-block: calc(var(--edge-top) + 0.75rem) calc(var(--edge-bottom) + 0.75rem);
     inset-inline-start: 16rem;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-content: start;
     gap: 0.75rem;
-    inline-size: min(31.25rem, 100% - 25.5rem);
+    inline-size: min(37.5rem, 100% - 25.5rem);
     overflow-y: auto;
   }
 

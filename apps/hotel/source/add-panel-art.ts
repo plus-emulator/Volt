@@ -22,5 +22,6 @@ export const addPanelArt = (world: HotelWorld, packedUrl: string): void => {
   addArtWhenShown(world.forums, ({ isOpen }) => isOpen, `${packedUrl}/forums.css`);
   addArtWhenShown(world.ownership, ({ occupiedTiles }) => occupiedTiles !== undefined, `${packedUrl}/floor-editor.css`);
   addArtWhenShown(world.contents, ({ shown }) => shown !== undefined, `${packedUrl}/furniture.css`);
+  addArtWhenShown(world.hotelNews, ({ bonusRare }) => bonusRare !== undefined, `${packedUrl}/hotel-view.css`);
   addArtWhenShown(world.progress, ({ achievements }) => achievements !== undefined, `${packedUrl}/progress.css`);
 };
