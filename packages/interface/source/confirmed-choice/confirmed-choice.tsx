@@ -38,8 +38,8 @@ export const ConfirmedChoice = (props: ConfirmedChoiceProps) => {
         <>
           <p class={styles['question']}>{introduction()}</p>
           <div class={styles['choices']}>
-            <For each={props.choices}>
-              {({ id, title }) => <PushButton onPress={() => choose(id)}>{title}</PushButton>}
+            <For each={props.choices} keyed={({ id }) => id}>
+              {(choice) => <PushButton onPress={() => choose(choice().id)}>{choice().title}</PushButton>}
             </For>
           </div>
         </>
