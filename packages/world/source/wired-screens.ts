@@ -40,17 +40,21 @@ export interface ScreenSetup {
 }
 
 const NO_PROBLEM = 0;
+const WARNING_PAUSE_MILLISECONDS = 60_000;
 
 export class WiredScreens extends Subscribable {
   #shown: readonly WiredScreen[] = [];
   #setup: ScreenSetup | undefined;
-  #isExpectingScreens = false;
+  #needsWarning = false;
   #isWarningUnderstood = false;
+  #nextWarningAt = 0;
 
   constructor(room: Room) {
     super();
     room.subscribe(({ kind }) => {
-      if (kind !== 'cleared' || (this.#shown.length === 0 && !this.#setup)) return;
+      if (kind !== 'cleared') return;
+      if (this.#needsWarning) this.#postponeWarning();
+      if (this.#shown.length === 0 && !this.#setup) return;
       this.#shown = [];
       this.closeSetup();
     });
@@ -61,8 +65,7 @@ export class WiredScreens extends Subscribable {
   }
 
   get needsWarning(): boolean {
-    if (this.#isWarningUnderstood) return false;
-    return this.#isExpectingScreens || this.#shown.some(({ content }) => content.kind !== 'keyboard');
+    return this.#needsWarning;
   }
 
   get setup(): ScreenSetup | undefined {
@@ -70,17 +73,19 @@ export class WiredScreens extends Subscribable {
   }
 
   expectScreens(isExpecting: boolean): void {
-    this.#isExpectingScreens = isExpecting;
+    if (isExpecting) this.#requestWarning();
     this.announce();
   }
 
   readonly understandWarning = (): void => {
     this.#isWarningUnderstood = true;
+    this.#needsWarning = false;
     this.announce();
   };
 
   show(screen: WiredScreen): void {
     this.#shown = [...this.#omit(screen.furnitureId), screen];
+    if (screen.content.kind !== 'keyboard') this.#requestWarning();
     this.announce();
   }
 
@@ -105,6 +110,16 @@ export class WiredScreens extends Subscribable {
   }
 
   readonly closeSetup = (): void => this.#changeSetup(undefined);
+
+  #requestWarning(): void {
+    if (!this.#isWarningUnderstood && Date.now() >= this.#nextWarningAt) this.#needsWarning = true;
+  }
+
+  #postponeWarning(): void {
+    this.#needsWarning = false;
+    this.#nextWarningAt = Date.now() + WARNING_PAUSE_MILLISECONDS;
+    this.announce();
+  }
 
   #omit(furnitureId: number): readonly WiredScreen[] {
     return this.#shown.filter((screen) => screen.furnitureId !== furnitureId);
