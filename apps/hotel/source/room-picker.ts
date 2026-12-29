@@ -34,8 +34,10 @@ export class RoomPicker implements RoomPicking {
   readonly showArea: RoomPicking['showArea'];
   readonly #room: Room;
   readonly #furniturePickers = new Pickers<Pick<FurnitureReference>>();
+  readonly #avatarPickers = new Pickers<Pick<number>>();
   readonly #areaPickers = new Pickers<AreaPicker>();
   readonly pickFurniture = this.#furniturePickers.add;
+  readonly pickAvatar = this.#avatarPickers.add;
 
   constructor(room: Room, scene: RoomScene) {
     this.#room = room;
@@ -48,6 +50,12 @@ export class RoomPicker implements RoomPicking {
   hasPicked({ id, kind }: FurnitureReference): boolean {
     const pick = this.#furniturePickers.newest;
     pick?.({ id, kind });
+    return pick !== undefined;
+  }
+
+  hasPickedAvatar(roomIndex: number): boolean {
+    const pick = this.#avatarPickers.newest;
+    pick?.(roomIndex);
     return pick !== undefined;
   }
 

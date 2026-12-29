@@ -101,7 +101,7 @@ export interface PluginApi {
   readonly chatField: Pick<ChatField, 'focus' | 'handleKeys' | 'isFocused' | 'showSuggestions' | 'text' | 'write'>;
   readonly state: HotelState;
   readonly lighting: RoomLighting;
-  readonly picking: Omit<RoomPicking, 'showArea'>;
+  readonly picking: Omit<RoomPicking, 'pickAvatar' | 'showArea'>;
   readonly messages: PluginMessenger;
   readonly notices: PluginNotices;
   readonly storage: PluginStorage;

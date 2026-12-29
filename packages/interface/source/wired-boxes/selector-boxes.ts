@@ -1,7 +1,8 @@
+import { FURNITURE_HOLDER, PLAYER_HOLDER } from '@volt/world';
 import { area } from '../wired-fields/area-field.tsx';
 import { avatarAction } from '../wired-fields/avatar-action-field.tsx';
 import { bits, check, choice, listOptions, number } from '../wired-fields/plain-fields.tsx';
-import { FURNITURE_HOLDER, furniture, holder, PLAYER_HOLDER } from '../wired-fields/source-fields.tsx';
+import { furniture, holder } from '../wired-fields/source-fields.tsx';
 import { names, text } from '../wired-fields/text-fields.tsx';
 import { nearbyTiles } from '../wired-fields/tile-field.tsx';
 import { variable } from '../wired-fields/variable-fields.tsx';

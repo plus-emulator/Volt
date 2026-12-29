@@ -1,5 +1,5 @@
+import { FURNITURE_HOLDER, PLAYER_HOLDER, ROOM_HOLDER } from '@volt/world';
 import { bits, check, choice, group, linkedChoice, listOptions, number, when } from '../wired-fields/plain-fields.tsx';
-import { FURNITURE_HOLDER, PLAYER_HOLDER, ROOM_HOLDER } from '../wired-fields/source-fields.tsx';
 import { longNumber } from '../wired-fields/special-fields.tsx';
 import { textChoice } from '../wired-fields/text-fields.tsx';
 import { variable } from '../wired-fields/variable-fields.tsx';

@@ -167,6 +167,14 @@ Use these words in names. Do not use the words in the last column for the same t
 | pick            | Furniture chosen for a box by clicking it          | selection          |
 | placeholder     | A name in a text that Wired replaces               | token              |
 | signal          | What one stack sends to start another              | event              |
+| Wired menu      | The panel with the tools for all Wired in a room   | creator tools      |
+| Wired load      | How much Wired a room runs, against its limits     | usage, cost        |
+| fault           | Something that Wired in a room could not do        | error, exception   |
+| room log        | The lines that boxes and the hotel wrote in a room | console            |
+| holding         | A variable that the hotel keeps for a player       | assignment         |
+| inspection      | Looking at the variables of one holder             | debugging          |
+| roll back       | Putting a room back as it was at its last reload   | undo, reset        |
+| play test       | A player tries a room as if they were a visitor    | preview            |
 | refusal         | The reason the hotel does not accept a request     | error              |
 | cast            | Throwing a fishing line into deep water            | throw              |
 | float           | The red and white part of a line that shows a bite | bobber             |

@@ -16,6 +16,7 @@ import type { ArtSources } from './room-art.ts';
 import type { RoomStage } from './room-stage.ts';
 import { openFloorPreview } from './floor-preview.ts';
 import { createShopControls } from './shop-controls.ts';
+import { createWiredMenuControls } from './wired-menu-controls.ts';
 import { createWiredControls } from './wired-controls.ts';
 
 export interface ControlSources {
@@ -66,6 +67,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
   const groups = createGroupControls({ ...world, session, badgeComposer: artSources.badgeComposer });
   const badges = createBadgeControls({ badges: world.badges, session, ...artSources });
   const shopControls = createShopControls(sources, { badges, groups, loadPetNames: companions.loadPetNames });
+  const preferences = createPreferenceControls(session, settings);
   return {
     announcements: createAnnouncementControls(sources),
     avatar: session.avatar,
@@ -92,7 +94,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     panelRequest: stage.panelRequest,
     picking: stage.picking,
     player: world.player,
-    preferences: createPreferenceControls(session, settings),
+    preferences,
     profile: createProfileControls(sources),
     ...createOpinionControls(sources),
     room: world.room,
@@ -104,5 +106,6 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     trade: { trade: world.trade, commands: session.trade },
     view: stage.view,
     wired: createWiredControls(session.wired, world.player),
+    wiredMenu: createWiredMenuControls(sources, preferences),
   };
 };

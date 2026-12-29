@@ -1,6 +1,6 @@
 import { For } from 'solid-js';
 import { Well } from '../well/well.tsx';
-import styles from './staff-panel.module.css';
+import styles from './fact-list.module.css';
 
 interface FactListProps {
   readonly facts: Readonly<Record<string, string | number>>;

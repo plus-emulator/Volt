@@ -7,6 +7,13 @@ export interface FurnitureReference {
   readonly id: number;
 }
 
+export const readPick = (pick: number): FurnitureReference => ({
+  id: Math.abs(pick),
+  kind: pick < 0 ? 'wall' : 'floor',
+});
+
+export const writePick = ({ id, kind }: FurnitureReference): number => (kind === 'wall' ? -id : id);
+
 export interface FloorFurniture extends Movement {
   readonly id: number;
   readonly typeId: number;

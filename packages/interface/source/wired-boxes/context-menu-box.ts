@@ -1,5 +1,5 @@
+import { FURNITURE_HOLDER, PLAYER_HOLDER, ROOM_HOLDER } from '@volt/world';
 import { check, choice, group, listOptions, when } from '../wired-fields/plain-fields.tsx';
-import { FURNITURE_HOLDER, PLAYER_HOLDER, ROOM_HOLDER } from '../wired-fields/source-fields.tsx';
 import { text } from '../wired-fields/text-fields.tsx';
 import { amount, variable } from '../wired-fields/variable-fields.tsx';
 import { ALL_COMPARISONS, LONGEST_NAME } from './shared-choices.ts';

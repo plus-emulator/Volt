@@ -10,6 +10,7 @@ import { readGroupInvitationChange } from '../group-invitation.ts';
 import { readGroupList } from '../group-list.ts';
 import { readGroupMember } from '../group-member.ts';
 import { readHashedVariable } from '../wired-variable.ts';
+import { readInspectedObject } from '../inspected-object.ts';
 import { readMarketFurniture } from '../market-furniture.ts';
 import { readMessageContent } from '../message-content.ts';
 import { readMoodLightSettings } from '../mood-light-settings.ts';
@@ -24,6 +25,7 @@ import { readTradeSide } from '../trade-side.ts';
 import { readWarehousePlacement } from '../warehouse-placement.ts';
 import { readWiredContext } from '../wired-context.ts';
 import { readWiredMove } from '../wired-move.ts';
+import { readWiredVariable } from '../wired-variable.ts';
 import type { PacketReader } from '../packet-reader.ts';
 import type {
   FurnitureOwner,
@@ -112,6 +114,11 @@ import type {
   PollQuestionGroup,
   VoteCount,
   SavedSearch,
+  WiredFault,
+  RoomLogLine,
+  HolderValue,
+  Holding,
+  PlayerHolding,
   IncomingPacket,
 } from './incoming-packets.ts';
 
@@ -816,6 +823,48 @@ const readSavedSearch = (reader: PacketReader): SavedSearch => ({
   category: reader.readString(),
   query: reader.readString(),
   unused: reader.readString(),
+});
+
+const readWiredFault = (reader: PacketReader): WiredFault => ({
+  id: reader.readInteger(),
+  name: reader.readString(),
+  category: reader.readString(),
+  count: reader.readInteger(),
+  millisecondsAgo: reader.readLong(),
+});
+
+const readRoomLogLine = (reader: PacketReader): RoomLogLine => ({
+  id: reader.readLong(),
+  level: reader.readByte(),
+  origin: reader.readByte(),
+  text: reader.readString(),
+  writtenAt: reader.readLong(),
+  writtenAtText: reader.readString(),
+});
+
+const readHolderValue = (reader: PacketReader): HolderValue => ({
+  holderId: reader.readInteger(),
+  value: reader.readInteger(),
+});
+
+const readHolding = (reader: PacketReader): Holding => ({
+  holderType: reader.readInteger(),
+  accountId: reader.readInteger(),
+  name: reader.readString(),
+  value: reader.readInteger(),
+  createdAt: reader.readLong(),
+  createdAtText: reader.readString(),
+  changedAt: reader.readLong(),
+  changedAtText: reader.readString(),
+});
+
+const readPlayerHolding = (reader: PacketReader): PlayerHolding => ({
+  variableId: reader.readString(),
+  value: reader.readInteger(),
+  createdAt: reader.readLong(),
+  createdAtText: reader.readString(),
+  changedAt: reader.readLong(),
+  changedAtText: reader.readString(),
 });
 
 type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
@@ -2990,5 +3039,88 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
         wrongIds: reader.readList((entry) => entry.readInteger()),
       }),
     ],
+
+    [
+      2936,
+      (reader) => ({
+        kind: 'wiredLoadMeasured',
+        cost: reader.readDouble(),
+        mostCost: reader.readDouble(),
+        isHeavy: reader.readBoolean(),
+        floorFurniture: reader.readInteger(),
+        mostFloorFurniture: reader.readInteger(),
+        wallFurniture: reader.readInteger(),
+        mostWallFurniture: reader.readInteger(),
+        furnitureVariables: reader.readInteger(),
+        mostFurnitureVariables: reader.readInteger(),
+        playerVariables: reader.readInteger(),
+        mostPlayerVariables: reader.readInteger(),
+        roomVariables: reader.readInteger(),
+        mostRoomVariables: reader.readInteger(),
+      }),
+    ],
+
+    [1292, (reader) => ({ kind: 'wiredFaultsListed', faults: reader.readList(readWiredFault) })],
+
+    [
+      1987,
+      (reader) => ({
+        kind: 'roomLogListed',
+        lineCount: reader.readInteger(),
+        pageNumber: reader.readInteger(),
+        pageSize: reader.readInteger(),
+        lines: reader.readList(readRoomLogLine),
+      }),
+    ],
+
+    [
+      3940,
+      (reader) => ({
+        kind: 'wiredSettingsShown',
+        changers: reader.readInteger(),
+        readers: reader.readInteger(),
+        timeZone: reader.readString(),
+      }),
+    ],
+
+    [
+      1323,
+      (reader) => ({
+        kind: 'wiredHoldersListed',
+        holderKind: reader.readInteger(),
+        variable: readWiredVariable(reader),
+        holders: reader.readList(readHolderValue),
+      }),
+    ],
+
+    [
+      1929,
+      (reader) => ({
+        kind: 'holdingsListed',
+        variableId: reader.readString(),
+        holdingCount: reader.readInteger(),
+        pageNumber: reader.readInteger(),
+        pageSize: reader.readInteger(),
+        holdings: reader.readList(readHolding),
+        holderType: reader.readInteger(),
+        order: reader.readInteger(),
+      }),
+    ],
+
+    [
+      161,
+      (reader) => ({
+        kind: 'playerHoldingsListed',
+        holderType: reader.readInteger(),
+        accountId: reader.readInteger(),
+        name: reader.readString(),
+        figure: reader.readString(),
+        holdings: reader.readList(readPlayerHolding),
+      }),
+    ],
+
+    [2496, (reader) => ({ kind: 'wiredObjectInspected', inspected: readInspectedObject(reader) })],
+
+    [291, (reader) => ({ kind: 'wiredMenuRefused', reason: reader.readShort() })],
   ],
 );

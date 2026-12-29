@@ -1,4 +1,4 @@
-import type { FurnitureReference, PickList } from '@volt/world';
+import { type PickList, readPick } from '@volt/world';
 import { createEffect, createMemo, createSignal, For } from 'solid-js';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { HighlightColor } from '../room-picking.ts';
@@ -26,8 +26,6 @@ const PICK_LISTS: readonly ListedPicks[] = [
 
 const NO_PICKS: readonly number[] = [];
 
-const readReference = (pick: number): FurnitureReference => ({ id: Math.abs(pick), kind: pick < 0 ? 'wall' : 'floor' });
-
 export const PickFields = (props: PickFieldsProps) => {
   const { form } = props;
   const [wantedList, setWantedList] = createSignal<PickList | 'none'>();
@@ -44,7 +42,7 @@ export const PickFields = (props: PickFieldsProps) => {
     const shownPicks = createMemo(() =>
       usedLists().some((used) => used.list === list) ? form.settings()[list] : NO_PICKS,
     );
-    createEffect(shownPicks, (picks) => form.picking.highlight(picks.map(readReference), color));
+    createEffect(shownPicks, (picks) => form.picking.highlight(picks.map(readPick), color));
   }
   return (
     <For each={usedLists()}>

@@ -29,6 +29,12 @@ export interface WiredVariable {
   readonly canBeWritten: boolean;
   readonly hasValue: boolean;
   readonly isHidden: boolean;
+  readonly availability: number;
+  readonly canBeIntercepted: boolean;
+  readonly isAlwaysAvailable: boolean;
+  readonly hasCreationTime: boolean;
+  readonly hasUpdateTime: boolean;
+  readonly valueNames: ReadonlyMap<number, string>;
 }
 
 export interface WiredSuggestions {
@@ -61,6 +67,11 @@ export type WiredReply =
   | { readonly kind: 'keyCreated'; readonly isReadKey: boolean; readonly key: string }
   | { readonly kind: 'refused'; readonly reason: string; readonly details: ReadonlyMap<string, string> };
 
+interface WiredPermissions {
+  readonly canChange: boolean;
+  readonly canRead: boolean;
+}
+
 interface VariableChanges {
   readonly hash: number;
   readonly removedIds: readonly string[];
@@ -72,6 +83,7 @@ export class Wired {
   #opened: WiredBox | undefined;
   #reply: WiredReply | undefined;
   #canChange = false;
+  #canRead = false;
   #variablesHash = 0;
   #variables: ReadonlyMap<string, WiredVariable> = new Map();
   #variableHashes = new Map<string, number>();
@@ -96,6 +108,10 @@ export class Wired {
     return this.#canChange;
   }
 
+  get canRead(): boolean {
+    return this.#canRead;
+  }
+
   get variables(): ReadonlyMap<string, WiredVariable> {
     return this.#variables;
   }
@@ -113,8 +129,9 @@ export class Wired {
     return () => this.#listeners.delete(listener);
   }
 
-  allowChanges(canChange: boolean): void {
+  allow({ canChange, canRead }: WiredPermissions): void {
     this.#canChange = canChange;
+    this.#canRead = canRead;
     this.#announce();
   }
 
@@ -156,6 +173,7 @@ export class Wired {
     this.#variableHashes = new Map();
     this.#variablesHash = 0;
     this.#canChange = false;
+    this.#canRead = false;
     this.close();
   }
 

@@ -45,6 +45,7 @@ import {
   VideoScreen,
   Warehouse,
   Wired,
+  WiredMenu,
 } from '@volt/world';
 
 const createSafetyWorld = (): Pick<HotelWorld, 'blockList' | 'quizzes' | 'reports'> => ({
@@ -100,5 +101,6 @@ export const createHotelWorld = (): HotelWorld => {
     videoScreen: new VideoScreen(room),
     warehouse: new Warehouse(),
     wired: new Wired(room),
+    wiredMenu: new WiredMenu(room),
   };
 };

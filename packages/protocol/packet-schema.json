@@ -620,6 +620,43 @@
       "category": "string",
       "query": "string",
       "unused": "string"
+    },
+    "WiredFault": {
+      "id": "integer",
+      "name": "string",
+      "category": "string",
+      "count": "integer",
+      "millisecondsAgo": "long"
+    },
+    "RoomLogLine": {
+      "id": "long",
+      "level": "byte",
+      "origin": "byte",
+      "text": "string",
+      "writtenAt": "long",
+      "writtenAtText": "string"
+    },
+    "HolderValue": {
+      "holderId": "integer",
+      "value": "integer"
+    },
+    "Holding": {
+      "holderType": "integer",
+      "accountId": "integer",
+      "name": "string",
+      "value": "integer",
+      "createdAt": "long",
+      "createdAtText": "string",
+      "changedAt": "long",
+      "changedAtText": "string"
+    },
+    "PlayerHolding": {
+      "variableId": "string",
+      "value": "integer",
+      "createdAt": "long",
+      "createdAtText": "string",
+      "changedAt": "long",
+      "changedAtText": "string"
     }
   },
   "incoming": {
@@ -3108,6 +3145,89 @@
         "code": "string",
         "wrongIds": "integer[]"
       }
+    },
+    "wiredLoadMeasured": {
+      "header": 2936,
+      "fields": {
+        "cost": "double",
+        "mostCost": "double",
+        "isHeavy": "boolean",
+        "floorFurniture": "integer",
+        "mostFloorFurniture": "integer",
+        "wallFurniture": "integer",
+        "mostWallFurniture": "integer",
+        "furnitureVariables": "integer",
+        "mostFurnitureVariables": "integer",
+        "playerVariables": "integer",
+        "mostPlayerVariables": "integer",
+        "roomVariables": "integer",
+        "mostRoomVariables": "integer"
+      }
+    },
+    "wiredFaultsListed": {
+      "header": 1292,
+      "fields": {
+        "faults": "WiredFault[]"
+      }
+    },
+    "roomLogListed": {
+      "header": 1987,
+      "fields": {
+        "lineCount": "integer",
+        "pageNumber": "integer",
+        "pageSize": "integer",
+        "lines": "RoomLogLine[]"
+      }
+    },
+    "wiredSettingsShown": {
+      "header": 3940,
+      "fields": {
+        "changers": "integer",
+        "readers": "integer",
+        "timeZone": "string"
+      }
+    },
+    "wiredHoldersListed": {
+      "header": 1323,
+      "fields": {
+        "holderKind": "integer",
+        "variable": "WiredVariable",
+        "holders": "HolderValue[]"
+      }
+    },
+    "holdingsListed": {
+      "header": 1929,
+      "fields": {
+        "variableId": "string",
+        "holdingCount": "integer",
+        "pageNumber": "integer",
+        "pageSize": "integer",
+        "holdings": "Holding[]",
+        "holderType": "integer",
+        "order": "integer"
+      }
+    },
+    "playerHoldingsListed": {
+      "header": 161,
+      "fields": {
+        "holderType": "integer",
+        "accountId": "integer",
+        "name": "string",
+        "figure": "string",
+        "holdings": "PlayerHolding[]"
+      }
+    },
+    "wiredObjectInspected": {
+      "header": 2496,
+      "fields": {
+        "inspected": "InspectedObject"
+      }
+    },
+    "wiredMenuRefused": {
+      "header": 291,
+      "fields": {
+        "reason": "short"
+      }
     }
   },
   "outgoing": {
@@ -5143,6 +5263,114 @@
       "fields": {
         "code": "string",
         "answers": "integer[]"
+      }
+    },
+    "requestWiredLoad": {
+      "header": 2989,
+      "fields": {}
+    },
+    "requestWiredFaults": {
+      "header": 1909,
+      "fields": {}
+    },
+    "clearWiredFaults": {
+      "header": 3688,
+      "fields": {}
+    },
+    "requestRoomLog": {
+      "header": 835,
+      "fields": {
+        "pageNumber": "integer",
+        "pageSize": "integer",
+        "level": "integer",
+        "origin": "integer",
+        "words": "string"
+      }
+    },
+    "requestWiredSettings": {
+      "header": 537,
+      "fields": {}
+    },
+    "changeWiredSettings": {
+      "header": 3390,
+      "fields": {
+        "changers": "integer",
+        "readers": "integer",
+        "timeZone": "string"
+      }
+    },
+    "changeWiredPreferences": {
+      "header": 1142,
+      "fields": {
+        "hasWiredMenu": "boolean",
+        "hasWiredInspector": "boolean",
+        "isWiredPlayTest": "boolean",
+        "reservedNumber": "integer",
+        "isWiredWhisperDisabled": "boolean",
+        "hasEveryWiredNotice": "boolean",
+        "wiredStyle": "string"
+      }
+    },
+    "reloadRoom": {
+      "header": 2953,
+      "fields": {
+        "isRollingBack": "boolean"
+      }
+    },
+    "requestHolders": {
+      "header": 1670,
+      "fields": {
+        "variableId": "string"
+      }
+    },
+    "clearVariable": {
+      "header": 1940,
+      "fields": {
+        "variableId": "string"
+      }
+    },
+    "requestHoldings": {
+      "header": 2637,
+      "fields": {
+        "variableId": "string",
+        "pageNumber": "integer",
+        "pageSize": "integer",
+        "order": "integer",
+        "holderType": "integer"
+      }
+    },
+    "requestPlayerHoldings": {
+      "header": 530,
+      "fields": {
+        "holderType": "integer",
+        "accountId": "integer"
+      }
+    },
+    "changePlayerHolding": {
+      "header": 1368,
+      "fields": {
+        "holderType": "integer",
+        "accountId": "integer",
+        "variableId": "string",
+        "value": "integer",
+        "change": "integer"
+      }
+    },
+    "inspectWiredObject": {
+      "header": 2160,
+      "fields": {
+        "holder": "integer",
+        "objectId": "integer"
+      }
+    },
+    "changeWiredValue": {
+      "header": 3393,
+      "fields": {
+        "holder": "integer",
+        "objectId": "integer",
+        "variableId": "string",
+        "value": "integer",
+        "change": "integer"
       }
     }
   }

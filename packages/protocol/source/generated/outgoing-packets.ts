@@ -1721,3 +1721,122 @@ export const encodeAnswerQuiz = (packet: {
   readonly code: string;
   readonly answers: readonly number[];
 }): Uint8Array<ArrayBuffer> => new PacketWriter(999).writeString(packet.code).writeIntegerList(packet.answers).finish();
+
+export const encodeRequestWiredLoad = (): Uint8Array<ArrayBuffer> => new PacketWriter(2989).finish();
+
+export const encodeRequestWiredFaults = (): Uint8Array<ArrayBuffer> => new PacketWriter(1909).finish();
+
+export const encodeClearWiredFaults = (): Uint8Array<ArrayBuffer> => new PacketWriter(3688).finish();
+
+export const encodeRequestRoomLog = (packet: {
+  readonly pageNumber: number;
+  readonly pageSize: number;
+  readonly level: number;
+  readonly origin: number;
+  readonly words: string;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(835)
+    .writeInteger(packet.pageNumber)
+    .writeInteger(packet.pageSize)
+    .writeInteger(packet.level)
+    .writeInteger(packet.origin)
+    .writeString(packet.words)
+    .finish();
+
+export const encodeRequestWiredSettings = (): Uint8Array<ArrayBuffer> => new PacketWriter(537).finish();
+
+export const encodeChangeWiredSettings = (packet: {
+  readonly changers: number;
+  readonly readers: number;
+  readonly timeZone: string;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3390)
+    .writeInteger(packet.changers)
+    .writeInteger(packet.readers)
+    .writeString(packet.timeZone)
+    .finish();
+
+export const encodeChangeWiredPreferences = (packet: {
+  readonly hasWiredMenu: boolean;
+  readonly hasWiredInspector: boolean;
+  readonly isWiredPlayTest: boolean;
+  readonly reservedNumber: number;
+  readonly isWiredWhisperDisabled: boolean;
+  readonly hasEveryWiredNotice: boolean;
+  readonly wiredStyle: string;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1142)
+    .writeBoolean(packet.hasWiredMenu)
+    .writeBoolean(packet.hasWiredInspector)
+    .writeBoolean(packet.isWiredPlayTest)
+    .writeInteger(packet.reservedNumber)
+    .writeBoolean(packet.isWiredWhisperDisabled)
+    .writeBoolean(packet.hasEveryWiredNotice)
+    .writeString(packet.wiredStyle)
+    .finish();
+
+export const encodeReloadRoom = (packet: { readonly isRollingBack: boolean }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2953).writeBoolean(packet.isRollingBack).finish();
+
+export const encodeRequestHolders = (packet: { readonly variableId: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1670).writeString(packet.variableId).finish();
+
+export const encodeClearVariable = (packet: { readonly variableId: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1940).writeString(packet.variableId).finish();
+
+export const encodeRequestHoldings = (packet: {
+  readonly variableId: string;
+  readonly pageNumber: number;
+  readonly pageSize: number;
+  readonly order: number;
+  readonly holderType: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2637)
+    .writeString(packet.variableId)
+    .writeInteger(packet.pageNumber)
+    .writeInteger(packet.pageSize)
+    .writeInteger(packet.order)
+    .writeInteger(packet.holderType)
+    .finish();
+
+export const encodeRequestPlayerHoldings = (packet: {
+  readonly holderType: number;
+  readonly accountId: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(530).writeInteger(packet.holderType).writeInteger(packet.accountId).finish();
+
+export const encodeChangePlayerHolding = (packet: {
+  readonly holderType: number;
+  readonly accountId: number;
+  readonly variableId: string;
+  readonly value: number;
+  readonly change: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1368)
+    .writeInteger(packet.holderType)
+    .writeInteger(packet.accountId)
+    .writeString(packet.variableId)
+    .writeInteger(packet.value)
+    .writeInteger(packet.change)
+    .finish();
+
+export const encodeInspectWiredObject = (packet: {
+  readonly holder: number;
+  readonly objectId: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2160).writeInteger(packet.holder).writeInteger(packet.objectId).finish();
+
+export const encodeChangeWiredValue = (packet: {
+  readonly holder: number;
+  readonly objectId: number;
+  readonly variableId: string;
+  readonly value: number;
+  readonly change: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3393)
+    .writeInteger(packet.holder)
+    .writeInteger(packet.objectId)
+    .writeString(packet.variableId)
+    .writeInteger(packet.value)
+    .writeInteger(packet.change)
+    .finish();

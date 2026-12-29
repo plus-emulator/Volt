@@ -1,3 +1,4 @@
+import { FURNITURE_HOLDER, PLAYER_HOLDER, ROOM_HOLDER } from '@volt/world';
 import { onCleanup, Show } from 'solid-js';
 import { StepField } from '../step-field/step-field.tsx';
 import type { SourceKind, WiredField, WiredForm } from '../wired-panel/wired-form.ts';
@@ -14,9 +15,6 @@ export interface HolderField extends SourceSlots {
   readonly holders?: readonly number[];
 }
 
-export const FURNITURE_HOLDER = 0;
-export const PLAYER_HOLDER = 1;
-export const ROOM_HOLDER = -10;
 export const STACK_HOLDER = -20;
 
 const FURNITURE_SOURCE_TITLES: ReadonlyMap<number, string> = new Map([

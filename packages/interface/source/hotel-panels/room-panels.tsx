@@ -9,12 +9,14 @@ import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
 import type { RoomReputationControls } from '../room-reputation-controls.ts';
 import type { SafetyControls } from '../safety-controls.ts';
+import type { WiredMenuControls } from '../wired-menu-controls.ts';
 import type { PanelName } from './panel-names.ts';
 
 const CataloguePanel = lazy(() => import('../catalogue-panel/catalogue-panel.tsx'), { export: 'CataloguePanel' });
 const CameraPanel = lazy(() => import('../camera-panel/camera-panel.tsx'), { export: 'CameraPanel' });
 const FloorEditor = lazy(() => import('../floor-editor/floor-editor.tsx'), { export: 'FloorEditor' });
 const RoomPanel = lazy(() => import('../room-panel/room-panel.tsx'), { export: 'RoomPanel' });
+const WiredMenuPanel = lazy(() => import('../wired-menu-panel/wired-menu-panel.tsx'), { export: 'WiredMenuPanel' });
 
 interface RoomPanelsProps {
   readonly camera: CameraControls;
@@ -29,6 +31,7 @@ interface RoomPanelsProps {
   readonly building: BuildingControls;
   readonly shop: CatalogueControls;
   readonly warehouse: WarehouseCatalogueControls;
+  readonly wiredMenu: WiredMenuControls;
   readonly visit: RoomVisit;
   readonly openPanels: ReadonlySet<PanelName>;
   readonly onToggle: (name: PanelName) => void;
@@ -76,6 +79,11 @@ export const RoomPanels = (props: RoomPanelsProps) => (
           room={props.room}
           onClose={() => props.onToggle('floor')}
         />
+      </Show>
+    </Loading>
+    <Loading>
+      <Show when={props.openPanels.has('wired')}>
+        <WiredMenuPanel controls={props.wiredMenu} onClose={() => props.onToggle('wired')} />
       </Show>
     </Loading>
     <OpenWarehouse {...props} />

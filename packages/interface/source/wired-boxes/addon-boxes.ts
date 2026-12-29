@@ -1,3 +1,4 @@
+import { FURNITURE_HOLDER, PLAYER_HOLDER } from '@volt/world';
 import {
   bits,
   check,
@@ -10,7 +11,7 @@ import {
   type Options,
   when,
 } from '../wired-fields/plain-fields.tsx';
-import { FURNITURE_HOLDER, furniture, PLAYER_HOLDER, players, STACK_HOLDER } from '../wired-fields/source-fields.tsx';
+import { furniture, players, STACK_HOLDER } from '../wired-fields/source-fields.tsx';
 import { shareButton, webKey } from '../wired-fields/special-fields.tsx';
 import { longText, text } from '../wired-fields/text-fields.tsx';
 import { amount, variable } from '../wired-fields/variable-fields.tsx';

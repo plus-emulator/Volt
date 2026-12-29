@@ -30,6 +30,10 @@ export class PacketReader {
     return this.#view.getInt32(this.#advance(4));
   }
 
+  readLong(): number {
+    return Number(this.#view.getBigInt64(this.#advance(8)));
+  }
+
   readFloat(): number {
     return this.#view.getFloat32(this.#advance(4));
   }

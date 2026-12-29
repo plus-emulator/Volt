@@ -93,7 +93,7 @@ const WIRED_PACKET_APPLIERS: PacketAppliers<Wired> = {
   wiredRefused: (wired, { details, reason }) =>
     wired.answer({ kind: 'refused', reason, details: new Map(details.map(({ name, value }) => [name, value])) }),
   wiredKeyCreated: (wired, { isReadKey, key }) => wired.answer({ kind: 'keyCreated', isReadKey, key }),
-  wiredPermissions: (wired, { canChange }) => wired.allowChanges(canChange),
+  wiredPermissions: (wired, permissions) => wired.allow(permissions),
   wiredVariablesChanged: (wired, packet) => wired.changeVariables(packet),
 };
 

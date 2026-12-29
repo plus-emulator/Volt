@@ -17,6 +17,7 @@ export const createPreferenceControls = (
     chooseOnlineNotice: preferences.chooseOnlineNotice,
     keepCameraStill: preferences.keepCameraStill,
     ignoreInvitations: preferences.ignoreInvitations,
+    switchPlayTest: preferences.switchPlayTest,
     changeChatDisplay: preferences.changeChatDisplay,
     chooseTextSize: preferences.chooseTextSize,
     chooseBubbleStyle: preferences.chooseBubbleStyle,

@@ -37,6 +37,7 @@ import { applyTargetedOffersPacket } from './apply-targeted-offers-packet.ts';
 import { applyTradePacket } from './apply-trade-packet.ts';
 import { applyVideoPacket } from './apply-video-packet.ts';
 import { applyWarehousePacket } from './apply-warehouse-packet.ts';
+import { applyWiredMenuPacket } from './apply-wired-menu-packet.ts';
 import { applyWiredPacket } from './apply-wired-packet.ts';
 import { giveSoundCue } from './give-sound-cue.ts';
 import type { HotelWorld } from './hotel-world.ts';
@@ -78,6 +79,7 @@ export const applyPacket = (world: HotelWorld, packet: IncomingPacket): void => 
   applyVideoPacket(world.videoScreen, packet.kind, packet);
   applyWarehousePacket(world.warehouse, packet.kind, packet);
   applyWiredPacket(world.wired, packet.kind, packet);
+  applyWiredMenuPacket(world.wiredMenu, packet.kind, packet);
   applyMusicPacket(world.music, packet.kind, packet);
   applyPreferencesPacket(world.preferences, packet.kind, packet);
   applySafetyPacket(world, packet.kind, packet);

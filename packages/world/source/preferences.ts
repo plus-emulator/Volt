@@ -26,6 +26,16 @@ export interface ChatDisplay {
   readonly textSize: number;
 }
 
+export interface WiredPreferences {
+  readonly hasWiredMenu: boolean;
+  readonly hasWiredInspector: boolean;
+  readonly isWiredPlayTest: boolean;
+  readonly reservedNumber: number;
+  readonly isWiredWhisperDisabled: boolean;
+  readonly hasEveryWiredNotice: boolean;
+  readonly wiredStyle: string;
+}
+
 export class Preferences {
   #volumes: Volumes = { hotel: 100, furniture: 100, music: 100, wired: 100 };
   #isIgnoringInvitations = false;
@@ -34,6 +44,15 @@ export class Preferences {
   #chatDisplay: ChatDisplay = { bubbleWidth: 'normal', isLineByLine: false, speed: 'normal', textSize: 0 };
   #allowedBubbleStyles: ReadonlySet<number> = new Set();
   #bubbleStyle: number | undefined;
+  #wired: WiredPreferences = {
+    hasWiredMenu: true,
+    hasWiredInspector: true,
+    isWiredPlayTest: false,
+    reservedNumber: 0,
+    isWiredWhisperDisabled: false,
+    hasEveryWiredNotice: false,
+    wiredStyle: '',
+  };
   readonly #listeners = new Set<() => void>();
 
   get volumes(): Volumes {
@@ -62,6 +81,10 @@ export class Preferences {
 
   get bubbleStyle(): number | undefined {
     return this.#bubbleStyle;
+  }
+
+  get wired(): WiredPreferences {
+    return this.#wired;
   }
 
   subscribe(listener: () => void): () => void {
@@ -101,6 +124,11 @@ export class Preferences {
 
   chooseBubbleStyle(bubbleStyle: number): void {
     this.#bubbleStyle = bubbleStyle;
+    this.#announce();
+  }
+
+  changeWired(wired: WiredPreferences): void {
+    this.#wired = wired;
     this.#announce();
   }
 

@@ -13,7 +13,8 @@ export type PanelName =
   | 'safety'
   | 'room'
   | 'settings'
-  | 'warehouse';
+  | 'warehouse'
+  | 'wired';
 
 export interface PanelRequest {
   readonly name: PanelName;

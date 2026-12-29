@@ -1,3 +1,4 @@
+import { PLAYER_HOLDER, ROOM_HOLDER } from '@volt/world';
 import {
   choice,
   group,
@@ -7,7 +8,6 @@ import {
   number,
   when,
 } from '../wired-fields/plain-fields.tsx';
-import { PLAYER_HOLDER, ROOM_HOLDER } from '../wired-fields/source-fields.tsx';
 import { longText, text } from '../wired-fields/text-fields.tsx';
 import { variable } from '../wired-fields/variable-fields.tsx';
 import type { WiredField } from '../wired-panel/wired-form.ts';

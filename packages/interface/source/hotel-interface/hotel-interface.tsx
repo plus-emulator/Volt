@@ -19,6 +19,7 @@ import type { PreferenceControls } from '../preference-controls.ts';
 import type { ProgressControls } from '../progress-controls.ts';
 import type { RoomControls } from '../room-controls.ts';
 import { RoomInterface } from '../room-interface/room-interface.tsx';
+import type { WiredMenuControls } from '../wired-menu-controls.ts';
 import { OpenContributions } from './open-contributions.tsx';
 import { OpenForums } from './open-forums.tsx';
 import { OpenGroups } from './open-groups.tsx';
@@ -47,6 +48,7 @@ export interface HotelControls extends RoomControls {
   readonly figure: FigureControls;
   readonly friends: FriendsControls;
   readonly warehouse: WarehouseCatalogueControls;
+  readonly wiredMenu: WiredMenuControls;
 }
 
 const CONNECTION_MESSAGES: Readonly<Record<ConnectionStatus, string>> = {

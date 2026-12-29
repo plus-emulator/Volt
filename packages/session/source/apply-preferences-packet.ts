@@ -21,6 +21,7 @@ const PREFERENCES_PACKET_APPLIERS: PacketAppliers<Preferences> = {
       speed: CHAT_SPEEDS[packet.scrollSpeed] ?? 'normal',
       textSize: packet.chatSize,
     });
+    preferences.changeWired({ ...packet, reservedNumber: packet.reservedWiredNumber });
   },
   bubbleStylesAllowed: (preferences, { styleIds }) => preferences.allowBubbleStyles(styleIds),
 };

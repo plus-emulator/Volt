@@ -15,7 +15,7 @@ export interface WiredVariable {
   readonly isLimitedToStack: boolean;
   readonly hasCreationTime: boolean;
   readonly hasUpdateTime: boolean;
-  readonly valueNames: readonly string[] | undefined;
+  readonly valueNames: ReadonlyMap<number, string>;
 }
 
 export interface HashedVariable {
@@ -23,14 +23,14 @@ export interface HashedVariable {
   readonly variable: WiredVariable;
 }
 
-const readValueName = (reader: PacketReader): string => {
-  reader.readInteger();
-  return reader.readString();
-};
+const NO_VALUE_NAMES: ReadonlyMap<number, string> = new Map();
 
-const readValueNames = (reader: PacketReader): readonly string[] => {
-  const names = reader.readList(readValueName);
-  return reader.readBoolean() ? [...names, reader.readString()] : names;
+const readValueName = (reader: PacketReader): readonly [number, string] => [reader.readInteger(), reader.readString()];
+
+const readValueNames = (reader: PacketReader): ReadonlyMap<number, string> => {
+  const names = new Map(reader.readList(readValueName));
+  if (reader.readBoolean()) reader.readString();
+  return names;
 };
 
 export const readWiredVariable = (reader: PacketReader): WiredVariable => ({
@@ -48,7 +48,7 @@ export const readWiredVariable = (reader: PacketReader): WiredVariable => ({
   isLimitedToStack: reader.readBoolean(),
   hasCreationTime: reader.readBoolean(),
   hasUpdateTime: reader.readBoolean(),
-  valueNames: reader.readBoolean() ? readValueNames(reader) : undefined,
+  valueNames: reader.readBoolean() ? readValueNames(reader) : NO_VALUE_NAMES,
 });
 
 export const readHashedVariable = (reader: PacketReader): HashedVariable => ({

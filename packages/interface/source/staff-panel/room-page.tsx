@@ -3,7 +3,7 @@ import { Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { ClosingForm } from './closing-form.tsx';
-import { FactList } from './fact-list.tsx';
+import { FactList } from '../fact-list/fact-list.tsx';
 import { RoomTextForm } from './room-text-form.tsx';
 import type { StaffPageProps } from './staff-page-props.ts';
 import styles from './staff-panel.module.css';

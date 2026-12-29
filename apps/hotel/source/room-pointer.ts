@@ -124,16 +124,17 @@ export class RoomPointer {
   #click(event: PointerEvent): void {
     const { roomCanvas, select, walkTo } = this.#options;
     const owner = this.#findOwner(event);
-    if (owner && owner.kind !== 'avatar' && this.#hasTakenClick(owner, event)) return;
+    if (owner && this.#hasTakenClick(owner, event)) return;
     select(owner);
     const tile = roomCanvas.scene.findWalkTile(roomCanvas.locatePointer(event));
     if (tile) walkTo(tile);
   }
 
-  #hasTakenClick(furniture: TouchedFurniture, event: PointerEvent): boolean {
+  #hasTakenClick(owner: SpriteOwner, event: PointerEvent): boolean {
     const { picker, pressFurniture, room } = this.#options;
-    if (picker.hasPicked(furniture) || (room.canBuild && this.#build(furniture, event))) return true;
-    pressFurniture(furniture);
+    if (owner.kind === 'avatar') return picker.hasPickedAvatar(owner.roomIndex);
+    if (picker.hasPicked(owner) || (room.canBuild && this.#build(owner, event))) return true;
+    pressFurniture(owner);
     return false;
   }
 

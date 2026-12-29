@@ -85,8 +85,10 @@ export {
   type FloorFurniture,
   type FurnitureReference,
   PLAIN_FURNITURE,
+  readPick,
   type WallFurniture,
   type WallSpot,
+  writePick,
 } from './furniture.ts';
 export * from './furniture-contents.ts';
 export type {
@@ -152,6 +154,7 @@ export {
   Preferences,
   type SoundChannel,
   type Volumes,
+  type WiredPreferences,
 } from './preferences.ts';
 export { type PlayerProfile, Profile, type RelationshipSummary } from './profile.ts';
 export { Progress, type ProgressNews } from './progress.ts';
@@ -230,3 +233,4 @@ export {
   type WiredSuggestions,
   type WiredVariable,
 } from './wired.ts';
+export * from './wired-menu.ts';

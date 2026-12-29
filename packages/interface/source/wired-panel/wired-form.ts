@@ -5,6 +5,7 @@ import {
   type WiredBox,
   type WiredSettings,
   type WiredVariable,
+  writePick,
 } from '@volt/world';
 import { type Accessor, createSignal, type Element as SolidElement, type Setter } from 'solid-js';
 import { followSource } from '../follow-source.ts';
@@ -107,10 +108,10 @@ export class WiredForm {
     return this.#furnitureSlots().some((slot) => this.readSource('furnitureSources', slot) === source);
   }
 
-  togglePick(list: PickList, { id, kind }: FurnitureReference): void {
+  togglePick(list: PickList, furniture: FurnitureReference): void {
     const { canPickWalls, mostPicks } = this.box;
-    if (kind === 'wall' && !canPickWalls) return;
-    const pick = kind === 'wall' ? -id : id;
+    if (furniture.kind === 'wall' && !canPickWalls) return;
+    const pick = writePick(furniture);
     this.#update(({ [list]: picks }) => {
       if (picks.includes(pick)) return { [list]: picks.filter((picked) => picked !== pick) };
       return picks.length < mostPicks ? { [list]: [...picks, pick] } : {};

@@ -9,6 +9,7 @@ const SCALAR_TYPES: Readonly<Record<string, string>> = {
   double: 'number',
   float: 'number',
   integer: 'number',
+  long: 'number',
   longString: 'string',
   short: 'number',
   string: 'string',
@@ -27,6 +28,7 @@ const HANDWRITTEN_STRUCTURES: Readonly<Record<string, string>> = {
   GroupList: '../group-list.ts',
   GroupMember: '../group-member.ts',
   HashedVariable: '../wired-variable.ts',
+  InspectedObject: '../inspected-object.ts',
   MarketFurniture: '../market-furniture.ts',
   MessageContent: '../message-content.ts',
   MoodLightSettings: '../mood-light-settings.ts',
@@ -41,6 +43,7 @@ const HANDWRITTEN_STRUCTURES: Readonly<Record<string, string>> = {
   WarehousePlacement: '../warehouse-placement.ts',
   WiredContext: '../wired-context.ts',
   WiredMove: '../wired-move.ts',
+  WiredVariable: '../wired-variable.ts',
 };
 
 export const capitalize = (name: string): string => name.charAt(0).toUpperCase() + name.slice(1);

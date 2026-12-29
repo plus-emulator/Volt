@@ -10,6 +10,7 @@ import type { GroupInvitationChange } from '../group-invitation.ts';
 import type { GroupList } from '../group-list.ts';
 import type { GroupMember } from '../group-member.ts';
 import type { HashedVariable } from '../wired-variable.ts';
+import type { InspectedObject } from '../inspected-object.ts';
 import type { MarketFurniture } from '../market-furniture.ts';
 import type { MessageContent } from '../message-content.ts';
 import type { MoodLightSettings } from '../mood-light-settings.ts';
@@ -24,6 +25,7 @@ import type { TradeSide } from '../trade-side.ts';
 import type { WarehousePlacement } from '../warehouse-placement.ts';
 import type { WiredContext } from '../wired-context.ts';
 import type { WiredMove } from '../wired-move.ts';
+import type { WiredVariable } from '../wired-variable.ts';
 
 export interface FurnitureOwner {
   readonly ownerId: number;
@@ -729,6 +731,48 @@ export interface SavedSearch {
   readonly category: string;
   readonly query: string;
   readonly unused: string;
+}
+
+export interface WiredFault {
+  readonly id: number;
+  readonly name: string;
+  readonly category: string;
+  readonly count: number;
+  readonly millisecondsAgo: number;
+}
+
+export interface RoomLogLine {
+  readonly id: number;
+  readonly level: number;
+  readonly origin: number;
+  readonly text: string;
+  readonly writtenAt: number;
+  readonly writtenAtText: string;
+}
+
+export interface HolderValue {
+  readonly holderId: number;
+  readonly value: number;
+}
+
+export interface Holding {
+  readonly holderType: number;
+  readonly accountId: number;
+  readonly name: string;
+  readonly value: number;
+  readonly createdAt: number;
+  readonly createdAtText: string;
+  readonly changedAt: number;
+  readonly changedAtText: string;
+}
+
+export interface PlayerHolding {
+  readonly variableId: string;
+  readonly value: number;
+  readonly createdAt: number;
+  readonly createdAtText: string;
+  readonly changedAt: number;
+  readonly changedAtText: string;
 }
 
 export interface LoginAcceptedPacket {
@@ -2928,6 +2972,80 @@ export interface QuizGradedPacket {
   readonly wrongIds: readonly number[];
 }
 
+export interface WiredLoadMeasuredPacket {
+  readonly kind: 'wiredLoadMeasured';
+  readonly cost: number;
+  readonly mostCost: number;
+  readonly isHeavy: boolean;
+  readonly floorFurniture: number;
+  readonly mostFloorFurniture: number;
+  readonly wallFurniture: number;
+  readonly mostWallFurniture: number;
+  readonly furnitureVariables: number;
+  readonly mostFurnitureVariables: number;
+  readonly playerVariables: number;
+  readonly mostPlayerVariables: number;
+  readonly roomVariables: number;
+  readonly mostRoomVariables: number;
+}
+
+export interface WiredFaultsListedPacket {
+  readonly kind: 'wiredFaultsListed';
+  readonly faults: readonly WiredFault[];
+}
+
+export interface RoomLogListedPacket {
+  readonly kind: 'roomLogListed';
+  readonly lineCount: number;
+  readonly pageNumber: number;
+  readonly pageSize: number;
+  readonly lines: readonly RoomLogLine[];
+}
+
+export interface WiredSettingsShownPacket {
+  readonly kind: 'wiredSettingsShown';
+  readonly changers: number;
+  readonly readers: number;
+  readonly timeZone: string;
+}
+
+export interface WiredHoldersListedPacket {
+  readonly kind: 'wiredHoldersListed';
+  readonly holderKind: number;
+  readonly variable: WiredVariable;
+  readonly holders: readonly HolderValue[];
+}
+
+export interface HoldingsListedPacket {
+  readonly kind: 'holdingsListed';
+  readonly variableId: string;
+  readonly holdingCount: number;
+  readonly pageNumber: number;
+  readonly pageSize: number;
+  readonly holdings: readonly Holding[];
+  readonly holderType: number;
+  readonly order: number;
+}
+
+export interface PlayerHoldingsListedPacket {
+  readonly kind: 'playerHoldingsListed';
+  readonly holderType: number;
+  readonly accountId: number;
+  readonly name: string;
+  readonly figure: string;
+  readonly holdings: readonly PlayerHolding[];
+}
+
+export interface WiredObjectInspectedPacket {
+  readonly kind: 'wiredObjectInspected';
+  readonly inspected: InspectedObject;
+}
+
+export interface WiredMenuRefusedPacket {
+  readonly kind: 'wiredMenuRefused';
+  readonly reason: number;
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -3232,4 +3350,13 @@ export type IncomingPacket =
   | PetPackageOpenedPacket
   | PetPackageAnsweredPacket
   | QuizStartedPacket
-  | QuizGradedPacket;
+  | QuizGradedPacket
+  | WiredLoadMeasuredPacket
+  | WiredFaultsListedPacket
+  | RoomLogListedPacket
+  | WiredSettingsShownPacket
+  | WiredHoldersListedPacket
+  | HoldingsListedPacket
+  | PlayerHoldingsListedPacket
+  | WiredObjectInspectedPacket
+  | WiredMenuRefusedPacket;

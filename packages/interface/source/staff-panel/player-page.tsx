@@ -2,7 +2,7 @@ import type { PlayerRecord } from '@volt/world';
 import { Show } from 'solid-js';
 import { describeElapsed } from '../describe-time.ts';
 import { PushButton } from '../push-button/push-button.tsx';
-import { FactList } from './fact-list.tsx';
+import { FactList } from '../fact-list/fact-list.tsx';
 import { SanctionForm } from './sanction-form.tsx';
 import type { StaffPageProps } from './staff-page-props.ts';
 import styles from './staff-panel.module.css';

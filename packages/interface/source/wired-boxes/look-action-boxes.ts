@@ -1,3 +1,4 @@
+import { FURNITURE_HOLDER, PLAYER_HOLDER } from '@volt/world';
 import type { ColorOption } from '../color-choice/color-choice.tsx';
 import {
   check,
@@ -9,7 +10,7 @@ import {
   note,
   when,
 } from '../wired-fields/plain-fields.tsx';
-import { FURNITURE_HOLDER, holder, PLAYER_HOLDER, players } from '../wired-fields/source-fields.tsx';
+import { holder, players } from '../wired-fields/source-fields.tsx';
 import { describe, type WiredDescriptions } from './wired-description.ts';
 
 const TARGETS = [FURNITURE_HOLDER, PLAYER_HOLDER];

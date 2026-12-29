@@ -20,6 +20,7 @@ import type { RoomView } from '../room-view.ts';
 import type { StaffControls } from '../staff-controls.ts';
 import { Toolbar } from '../toolbar/toolbar.tsx';
 import { ToolbarButton } from '../toolbar-button/toolbar-button.tsx';
+import type { WiredMenuControls } from '../wired-menu-controls.ts';
 import { ContributedButtons } from './contributed-buttons.tsx';
 import { TargetedOfferButton } from './open-targeted-offer.tsx';
 import { OwnMenu } from './own-menu.tsx';
@@ -42,6 +43,7 @@ interface HotelToolbarProps extends PanelToggles {
   readonly staff: StaffControls;
   readonly view: RoomView;
   readonly visit: RoomVisit;
+  readonly wiredMenu: WiredMenuControls;
   readonly onFindFriends: () => void;
 }
 
@@ -49,11 +51,16 @@ const INVENTORY_KINDS: readonly NewThingKind[] = ['furniture', 'pet', 'bot', 'ba
 
 export const HotelToolbar = (props: HotelToolbarProps) => {
   const hasWarehouse = followSource(props.room, canUseWarehouse);
+  const canReadWired = followSource(props.wiredMenu.wired, (wired) => wired.canRead);
   const isInRoom = () => props.visit.phase === 'inside';
   return (
     <>
       <Show when={isInRoom()}>
-        <RoomTools isRoomOpen={props.openPanels.has('room')} onToggleRoom={() => props.onToggle('room')} />
+        <RoomTools isRoomOpen={props.openPanels.has('room')} onToggleRoom={() => props.onToggle('room')}>
+          <Show when={canReadWired()}>
+            <PanelButton name="wired" title="Wired" toggles={props} />
+          </Show>
+        </RoomTools>
       </Show>
       <Toolbar>
         <Show when={props.visit.phase !== 'outside'}>

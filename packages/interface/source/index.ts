@@ -64,3 +64,4 @@ export type { Portrait, RoomView, ScreenPoint } from './room-view.ts';
 export type { SafetyControls } from './safety-controls.ts';
 export type { StaffControls } from './staff-controls.ts';
 export type { WiredControls } from './wired-controls.ts';
+export type { WiredMenuControls } from './wired-menu-controls.ts';

@@ -24,6 +24,7 @@ import type { SafetyControls } from '../safety-controls.ts';
 import type { StaffControls } from '../staff-controls.ts';
 import type { RoomSelection } from '../room-selection.ts';
 import type { RoomView } from '../room-view.ts';
+import type { WiredMenuControls } from '../wired-menu-controls.ts';
 import { PurseCard } from '../purse-card/purse-card.tsx';
 import { HotelToolbar } from './hotel-toolbar.tsx';
 import { OpenFigure } from './open-figure.tsx';
@@ -70,6 +71,7 @@ interface HotelPanelsProps {
   readonly view: RoomView;
   readonly visit: RoomVisit;
   readonly warehouse: WarehouseCatalogueControls;
+  readonly wiredMenu: WiredMenuControls;
 }
 
 export const HotelPanels = (props: HotelPanelsProps) => {
