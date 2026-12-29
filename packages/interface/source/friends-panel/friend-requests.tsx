@@ -4,7 +4,7 @@ import type { FriendsControls } from '../friends-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { RoomView } from '../room-view.ts';
 import footerStyles from './friend-list-footer.module.css';
-import { PlayerLine } from './player-line.tsx';
+import { PlayerSummary } from './player-summary.tsx';
 import styles from './player-row.module.css';
 
 interface FriendRequestsProps {
@@ -23,7 +23,7 @@ export const FriendRequests = (props: FriendRequestsProps) => {
         <For each={props.requests} fallback={<li class={styles['row']}>No friend requests</li>}>
           {(request) => (
             <li class={styles['row']}>
-              <PlayerLine player={request} isOnline loadPortrait={props.loadPortrait} />
+              <PlayerSummary name={request.name} figure={request.figure} isOnline loadPortrait={props.loadPortrait} />
               <PushButton
                 label={`Accept ${request.name}`}
                 onPress={() => props.controls.acceptRequest(request.playerId)}

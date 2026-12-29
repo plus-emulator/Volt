@@ -4,7 +4,7 @@ import { ArtButton } from '../art-button/art-button.tsx';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { RoomView } from '../room-view.ts';
-import { PlayerLine } from './player-line.tsx';
+import { PlayerSummary } from './player-summary.tsx';
 import styles from './player-row.module.css';
 
 interface FoundPlayersProps {
@@ -26,7 +26,12 @@ export const FoundPlayers = (props: FoundPlayersProps) => {
       <For each={props.players}>
         {(player) => (
           <div class={styles['row']} title={player.motto}>
-            <PlayerLine player={player} isOnline={player.isOnline} loadPortrait={props.loadPortrait} />
+            <PlayerSummary
+              name={player.name}
+              figure={player.figure}
+              isOnline={player.isOnline}
+              loadPortrait={props.loadPortrait}
+            />
             <Show when={!friendsById().has(player.id) && !askedNames().has(player.name)}>
               <ArtButton
                 icon="friend-ask-for-friend"

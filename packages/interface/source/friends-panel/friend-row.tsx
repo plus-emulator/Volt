@@ -4,7 +4,7 @@ import { ArtButton } from '../art-button/art-button.tsx';
 import { CountBadge } from '../count-badge/count-badge.tsx';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { RoomView } from '../room-view.ts';
-import { PlayerLine } from './player-line.tsx';
+import { PlayerSummary } from './player-summary.tsx';
 import styles from './player-row.module.css';
 import { RelationshipMenu } from './relationship-menu.tsx';
 
@@ -28,7 +28,12 @@ export const FriendRow = (props: FriendRowProps) => (
       onClick={() => props.onChoose()}
       onDblClick={() => props.controls.openConversation(props.friend.id)}
     >
-      <PlayerLine player={props.friend} isOnline={props.friend.isOnline} loadPortrait={props.loadPortrait} />
+      <PlayerSummary
+        name={props.friend.name}
+        figure={props.friend.figure}
+        isOnline={props.friend.isOnline}
+        loadPortrait={props.loadPortrait}
+      />
       <CountBadge count={props.unreadCount} label="unread messages" />
     </button>
     <RelationshipMenu
