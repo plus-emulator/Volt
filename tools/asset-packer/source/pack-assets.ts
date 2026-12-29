@@ -12,6 +12,7 @@ import {
 import { packFigureRules } from './pack-figure-rules.ts';
 import { packFurnitureNames } from './pack-furniture-names.ts';
 import { packFurnitureDescriptions, packFurnitureTitles } from './pack-furniture-titles.ts';
+import { packFurnitureTraits } from './pack-furniture-traits.ts';
 import { packShopOfferIds, packWarehouseOfferIds } from './pack-offer-ids.ts';
 import { packPetTitles } from './pack-pet-titles.ts';
 import { packProductTitles } from './pack-product-titles.ts';
@@ -63,6 +64,7 @@ await Promise.all([
   writeFile(join(outputFolder, 'furniture-names.txt'), packFurnitureNames(furnitureCatalogue)),
   writeFile(join(outputFolder, 'furniture-titles.txt'), packFurnitureTitles(furnitureCatalogue)),
   writeFile(join(outputFolder, 'furniture-descriptions.txt'), packFurnitureDescriptions(furnitureCatalogue)),
+  writeFile(join(outputFolder, 'furniture-traits.txt'), packFurnitureTraits(furnitureCatalogue)),
   writeFile(join(outputFolder, 'shop-offer-ids.txt'), packShopOfferIds(furnitureCatalogue)),
   writeFile(join(outputFolder, 'warehouse-offer-ids.txt'), packWarehouseOfferIds(furnitureCatalogue)),
   writeFile(join(outputFolder, 'product-titles.txt'), packProductTitles(productCatalogue, furnitureCatalogue)),

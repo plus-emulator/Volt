@@ -21,6 +21,7 @@ const readOwnedFurniture = ({
   typeId,
   category,
   state: state.value,
+  limitedEdition: state.limitedEdition,
   wrapping: extra,
   groupLook: readGroupLook(state),
   seedRarity: readSeedRarity(state),

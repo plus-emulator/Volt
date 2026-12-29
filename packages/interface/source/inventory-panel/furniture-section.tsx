@@ -34,8 +34,8 @@ export const FurnitureSection = (props: FurnitureSectionProps) => {
   return (
     <Loading>
       <FurnitureBrowser
-        hasFilters
         building={props.building}
+        loadTraits={props.building.loadTraits}
         newIds={newIds()}
         openPreview={props.openPreview}
         onOpenShop={props.onOpenShop}

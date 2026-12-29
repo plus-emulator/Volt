@@ -10,7 +10,6 @@ import { OwnedGrid } from './owned-grid.tsx';
 import { StackGrid } from './stack-grid.tsx';
 
 interface FurnitureBrowserProps extends FurnitureSources {
-  readonly hasFilters?: boolean;
   readonly openPreview?: ProductPreviewOpener | undefined;
   readonly onOpenShop?: () => void;
   readonly children: (stack: () => FurnitureStack) => SolidElement;
@@ -26,7 +25,7 @@ export const FurnitureBrowser = (props: FurnitureBrowserProps) => {
       search={
         <Show when={furniture()?.size}>
           <SearchRow label="Search furniture" onSearch={setSearchText}>
-            <Show when={props.hasFilters}>
+            <Show when={props.loadTraits}>
               <FurnitureSearch query={choice.query()} onChange={choice.setQuery} />
             </Show>
           </SearchRow>

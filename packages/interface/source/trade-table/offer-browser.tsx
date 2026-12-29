@@ -38,7 +38,7 @@ export const OfferBrowser = (props: OfferBrowserProps) => {
     <FurnitureBrowser
       building={props.building}
       canShow={canShow}
-      hasFilters
+      loadTraits={props.building.loadTraits}
       openPreview={props.openPreview}
       onChoose={(stack) => offerFrom(stack, 1)}
     >

@@ -1,8 +1,8 @@
-import type { FurnitureReference } from './furniture.ts';
+import type { FloorFurniture, FurnitureReference } from './furniture.ts';
 import type { GroupLook } from './group.ts';
 import { Subscribable } from './subscribable.ts';
 
-export interface OwnedFurniture extends FurnitureReference {
+export interface OwnedFurniture extends FurnitureReference, Pick<FloorFurniture, 'limitedEdition'> {
   readonly typeId: number;
   readonly category: number;
   readonly state: string;

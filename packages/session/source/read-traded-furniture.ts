@@ -18,6 +18,7 @@ export const readTradedFurniture = ({
   typeId,
   category,
   state: state.value,
+  limitedEdition: state.limitedEdition,
   wrapping: 0,
   groupLook: readGroupLook(state),
   seedRarity: readSeedRarity(state),
