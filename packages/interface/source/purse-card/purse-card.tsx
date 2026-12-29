@@ -5,6 +5,7 @@ import type { CatalogueControls } from '../catalogue-controls.ts';
 import type { ContributionList } from '../contribution-list.ts';
 import type { PlacedPart } from '../contributions.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
+import { SettingsMenu } from '../settings-menu/settings-menu.tsx';
 import { SeasonalBalances } from '../seasonal-balances/seasonal-balances.tsx';
 import { ClubButton } from './club-button.tsx';
 import { EarningsButton } from './earnings-button.tsx';
@@ -17,7 +18,8 @@ interface PurseCardProps {
   readonly parts: ContributionList<PlacedPart<object>>;
   readonly progress: Progress;
   readonly children: SolidElement;
-  readonly onTogglePanel: (name: 'club' | 'earnings' | 'safety' | 'settings') => void;
+  readonly onTogglePanel: (name: 'club' | 'earnings' | 'safety') => void;
+  readonly onOpenSettings: (section: string) => void;
 }
 
 const NO_PLACE = {};
@@ -42,14 +44,7 @@ export const PurseCard = (props: PurseCardProps) => {
               </a>
             )}
           </Show>
-          <button
-            class={styles['settings']}
-            type="button"
-            title="Settings"
-            onClick={() => props.onTogglePanel('settings')}
-          >
-            <ArtIcon name="settings" title="Settings" />
-          </button>
+          <SettingsMenu openerClass={styles['settings']} onOpen={props.onOpenSettings} />
         </div>
       </div>
       <SeasonalBalances purse={props.controls.purse} locateImage={props.controls.locateImage} />

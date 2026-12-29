@@ -15,6 +15,11 @@ interface OpenSettingsProps {
 
 export const OpenSettings = (props: OpenSettingsProps) => (
   <OpenedPanel opening={props.opening}>
-    <SettingsPanel controls={props.controls} contributions={props.contributions} onClose={props.onClose} />
+    <SettingsPanel
+      controls={props.controls}
+      contributions={props.contributions}
+      section={props.opening?.section}
+      onClose={props.onClose}
+    />
   </OpenedPanel>
 );

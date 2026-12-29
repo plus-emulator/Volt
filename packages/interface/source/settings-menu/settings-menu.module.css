@@ -1,0 +1,52 @@
+@layer components {
+  .menu {
+    position-anchor: --purse;
+    inset: auto;
+    box-sizing: border-box;
+    inline-size: 12rem;
+    margin: 0.0625rem 0 0;
+    padding: 0.4375rem;
+    border: 0.125rem solid var(--color-bar-edge);
+    border-radius: var(--radius-field);
+    background: var(--color-card);
+    color: var(--color-text-on-backdrop);
+    position-area: block-end span-inline-start;
+
+    &:popover-open {
+      display: grid;
+      gap: 0.1875rem;
+    }
+
+    &::backdrop {
+      background: none;
+    }
+  }
+
+  .item {
+    box-sizing: border-box;
+    block-size: 1.0625rem;
+    padding: 0 0 0 0.1875rem;
+    border: 0;
+    border-radius: 0.1875rem;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: normal;
+    text-align: start;
+    cursor: pointer;
+
+    @media (pointer: coarse) {
+      block-size: var(--size-control);
+    }
+
+    &:hover {
+      background: var(--color-bar-edge);
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+      outline-offset: -0.125rem;
+    }
+  }
+}

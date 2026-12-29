@@ -38,6 +38,11 @@ export const createToolLinks = ({ openPanel, player, room, staffDesk }: LinkSour
     habbicons: open('habbicons'),
     habbopages: (path) => () => openPanel('habbo-page', path.join('/')),
     'user-chooser': open('avatars', canUseChooser(room)),
+    settings: open('settings'),
+    'user-settings':
+      ([, section]) =>
+      () =>
+        openPanel('settings', section),
     'wired-tools':
       ([action, page]) =>
       () =>
@@ -65,7 +70,6 @@ export const createPanelLinks = (sources: LinkSources): LinkReaders => {
   };
   const openFigure: LinkReader = () => () => openPanel('figure');
   const openFriends: LinkReader = () => () => openPanel('friends');
-  const openSettings: LinkReader = () => () => openPanel('settings');
   const openProgress =
     (section: string): LinkReader =>
     () =>
@@ -98,9 +102,7 @@ export const createPanelLinks = (sources: LinkSources): LinkReaders => {
         openPanel('progress', section === 'achievements' ? section : 'quests'),
     quests: openProgress('quests'),
     reward_track: openProgress('reward-tracks'),
-    settings: openSettings,
     talent: openProgress('talents'),
-    'user-settings': openSettings,
     wiredmenu:
       ([, page = '']) =>
       () =>

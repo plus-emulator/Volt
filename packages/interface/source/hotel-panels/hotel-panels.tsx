@@ -96,6 +96,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
         parts={props.contributions.parts.purse}
         progress={props.progress.progress}
         onTogglePanel={toggle}
+        onOpenSettings={(section) => open('settings', section)}
       >
         <OpenQuest controls={props.progress} links={props.shop.links} />
         <TargetedOfferBar controls={props.shop} />
