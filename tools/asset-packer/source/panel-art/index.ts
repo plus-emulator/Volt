@@ -15,6 +15,7 @@ export { GROUPS_ART } from './groups.ts';
 export { HELP_ART } from './help.ts';
 export { HOTEL_VIEW_ART } from './hotel-view.ts';
 export { INVENTORY_ART } from './inventory.ts';
+export { MUSIC_ART } from './music.ts';
 export { MYSTERY_KEYS_ART } from './mystery-keys.ts';
 export { NOTICES_ART } from './notices.ts';
 export { PEOPLE_ART } from './people.ts';

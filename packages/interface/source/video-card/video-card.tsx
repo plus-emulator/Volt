@@ -1,10 +1,11 @@
 import type { Room, RunningVideo } from '@volt/world';
-import { For, Show } from 'solid-js';
+import { Show } from 'solid-js';
 import type { ContentsControls } from '../contents-controls.ts';
 import { followSource } from '../follow-source.ts';
-import { PushButton } from '../push-button/push-button.tsx';
 import type { RoomView } from '../room-view.ts';
 import styles from './video-card.module.css';
+import { VideoList } from './video-list.tsx';
+import { loadPanelArt } from '../panel-art.ts';
 
 interface VideoCardProps {
   readonly furnitureId: number;
@@ -24,6 +25,7 @@ const locatePlayer = ({ endSeconds, id, startSeconds }: RunningVideo): string =>
 };
 
 export const VideoCard = (props: VideoCardProps) => {
+  loadPanelArt('music');
   const { chooseVideo, skipVideo, videoScreen } = props.controls;
   const running = followSource(videoScreen, (screen) => screen.running);
   const videos = followSource(videoScreen, (screen) => screen.videos);
@@ -54,21 +56,13 @@ export const VideoCard = (props: VideoCardProps) => {
           />
         )}
       </Show>
-      <div class={styles['videos']}>
-        <For each={videos()}>
-          {({ id, title }) => (
-            <PushButton isPressed={id === running()?.id} onPress={() => chooseVideo(props.furnitureId, id)}>
-              {title}
-            </PushButton>
-          )}
-        </For>
-      </div>
-      <div class={styles['buttons']}>
-        <Show when={videos().length > 0}>
-          <PushButton onPress={() => skipVideo(props.furnitureId)}>Another video</PushButton>
-        </Show>
-        <PushButton onPress={videoScreen.close}>Close</PushButton>
-      </div>
+      <VideoList
+        videos={videos()}
+        runningId={running()?.id}
+        onChoose={(id) => chooseVideo(props.furnitureId, id)}
+        onSkip={() => skipVideo(props.furnitureId)}
+        onClose={videoScreen.close}
+      />
     </section>
   );
 };

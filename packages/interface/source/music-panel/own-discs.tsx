@@ -1,8 +1,12 @@
 import type { Playlist, Song } from '@volt/world';
+import { createSignal } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import { IconCell } from '../icon-cell/icon-cell.tsx';
 import type { MusicControls } from '../music-controls.ts';
-import { PushButton } from '../push-button/push-button.tsx';
-import { TrackList } from './track-list.tsx';
+import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
+import { Well } from '../well/well.tsx';
+import { ChosenDisc } from './chosen-disc.tsx';
+import styles from './music-panel.module.css';
 
 interface OwnDiscsProps {
   readonly controls: MusicControls;
@@ -10,20 +14,52 @@ interface OwnDiscsProps {
   readonly songs: ReadonlyMap<number, Song>;
 }
 
+const TILE_WIDTH = 91;
+const TILE_HEIGHT = 104;
+
 export const OwnDiscs = (props: OwnDiscsProps) => {
   const discs = followSource(props.controls.music, (music) => music.discs);
+  const [chosenDiscId, setChosenDiscId] = createSignal<number | undefined>(undefined);
+  const chosenDisc = () => discs().find(({ discId }) => discId === chosenDiscId());
   const isFull = () => props.playlist.tracks.length >= props.playlist.capacity;
+  const add = (discId: number): void => {
+    if (isFull()) return;
+    props.controls.addDisc(discId);
+    setChosenDiscId(undefined);
+  };
   return (
-    <TrackList title="Your discs" tracks={discs()} songs={props.songs} emptyText="You have no discs in your inventory.">
-      {(track, songTitle) => (
-        <PushButton
-          label={`Add ${songTitle()}`}
-          isDisabled={isFull()}
-          onPress={() => props.controls.addDisc(track().discId)}
-        >
-          Add
-        </PushButton>
-      )}
-    </TrackList>
+    <Well>
+      <section class={styles['pane']}>
+        <h3 class={styles['band']} data-tone="discs">
+          My music
+        </h3>
+        <div class={styles['discs']}>
+          <VirtualGrid entries={discs()} cellWidth={TILE_WIDTH} cellHeight={TILE_HEIGHT}>
+            {(disc) => {
+              const title = () => props.songs.get(disc().songId)?.title ?? 'Unknown song';
+              return (
+                <IconCell
+                  title={title()}
+                  label={title()}
+                  isSelected={disc().discId === chosenDiscId()}
+                  onSelect={() => setChosenDiscId((chosen) => (chosen === disc().discId ? undefined : disc().discId))}
+                  onChoose={() => add(disc().discId)}
+                >
+                  <span class={styles['picture']} />
+                  <span class={styles['label']}>{title()}</span>
+                </IconCell>
+              );
+            }}
+          </VirtualGrid>
+        </div>
+        <ChosenDisc
+          song={props.songs.get(chosenDisc()?.songId ?? 0)}
+          isChosen={chosenDisc() !== undefined}
+          hasDiscs={discs().length > 0}
+          isFull={isFull()}
+          onAdd={() => add(chosenDiscId() ?? 0)}
+        />
+      </section>
+    </Well>
   );
 };
