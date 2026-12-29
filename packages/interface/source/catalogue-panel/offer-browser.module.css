@@ -18,9 +18,8 @@
 
   .offers {
     flex: 1;
+    display: grid;
     min-block-size: 6rem;
-    border-radius: 0.25rem;
-    background: var(--color-bubble);
   }
 
   @media (width < 40rem) {

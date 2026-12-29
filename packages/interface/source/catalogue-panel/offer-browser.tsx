@@ -2,6 +2,7 @@ import type { CatalogueOffer, CataloguePage } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
+import { Well } from '../well/well.tsx';
 import type { GroupChoice } from './choose-group.ts';
 import styles from './offer-browser.module.css';
 import { OfferCell } from './offer-cell.tsx';
@@ -45,18 +46,20 @@ export const OfferBrowser = (props: OfferBrowserProps) => {
         )}
       </Show>
       <div class={styles['offers']}>
-        <VirtualGrid entries={props.page.offers} cellWidth={CELL_WIDTH} cellHeight={CELL_HEIGHT}>
-          {(entry) => (
-            <OfferCell
-              offer={entry()}
-              description={describer()(entry())}
-              isSelected={entry() === offer()}
-              locateImage={props.controls.locateImage}
-              hasPrice={!props.controls.warehouse}
-              onSelect={() => setOffer(entry())}
-            />
-          )}
-        </VirtualGrid>
+        <Well>
+          <VirtualGrid entries={props.page.offers} cellWidth={CELL_WIDTH} cellHeight={CELL_HEIGHT}>
+            {(entry) => (
+              <OfferCell
+                offer={entry()}
+                description={describer()(entry())}
+                isSelected={entry() === offer()}
+                locateImage={props.controls.locateImage}
+                hasPrice={!props.controls.warehouse}
+                onSelect={() => setOffer(entry())}
+              />
+            )}
+          </VirtualGrid>
+        </Well>
       </div>
       <OfferFooter page={props.page} offer={offer()} controls={props.controls} groupChoice={props.groupChoice} />
     </div>

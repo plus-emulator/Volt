@@ -12,6 +12,10 @@
     align-items: center;
     justify-content: flex-end;
     gap: 0.5rem;
+
+    & > :last-child {
+      min-inline-size: 8rem;
+    }
   }
 
   .price {

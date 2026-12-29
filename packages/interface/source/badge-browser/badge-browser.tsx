@@ -2,14 +2,11 @@ import type { Badge } from '@volt/world';
 import { createMemo, createSignal, Loading, onSettled, Show } from 'solid-js';
 import type { BadgeControls } from '../badge-controls.ts';
 import { followSource } from '../follow-source.ts';
-import { IconCell } from '../icon-cell/icon-cell.tsx';
 import { TextField } from '../text-field/text-field.tsx';
-import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import styles from './badge-browser.module.css';
+import { BadgeGrid } from './badge-grid.tsx';
 import { BadgeCommands } from './badge-commands.tsx';
 import { WornBadges } from './worn-badges.tsx';
-
-const CELL_SIZE = 48;
 
 interface BadgeBrowserProps {
   readonly accountId: number;
@@ -34,34 +31,33 @@ export const BadgeBrowser = (props: BadgeBrowserProps) => {
   });
 
   return (
-    <div class={styles['browser']}>
-      <WornBadges slots={slots()} chosenCode={chosenCode()} locateBadge={locateBadge} onChoose={setChosenCode} />
-      <TextField type="search" label="Search badges" onInput={setSearchText} />
-      <div class={styles['badges']}>
-        <Loading>
-          <Show
-            when={shownBadges().length > 0}
-            fallback={<p class={styles['notice']}>{owned() ? 'No other badges.' : 'Loading your badges…'}</p>}
-          >
-            <VirtualGrid entries={shownBadges()} cellWidth={CELL_SIZE} cellHeight={CELL_SIZE}>
-              {(badge) => (
-                <IconCell
-                  title={describer()(badge().code).title}
-                  label={describer()(badge().code).title}
-                  iconUrl={locateBadge(badge().code)}
-                  isSelected={badge().code === chosenCode()}
-                  onSelect={() => setChosenCode(badge().code)}
-                />
-              )}
-            </VirtualGrid>
-          </Show>
-        </Loading>
+    <div class={styles['frame']}>
+      <div class={styles['browser']}>
+        <div class={styles['worn']}>
+          <strong>You wear</strong>
+          <WornBadges slots={slots()} chosenCode={chosenCode()} locateBadge={locateBadge} onChoose={setChosenCode} />
+        </div>
+        <TextField type="search" label="Search badges" onInput={setSearchText} />
+        <div class={styles['badges']}>
+          <Loading>
+            <BadgeGrid
+              badges={shownBadges()}
+              chosenCode={chosenCode()}
+              describe={describer()}
+              locateBadge={locateBadge}
+              notice={owned() ? 'No other badges.' : 'Loading your badges…'}
+              onChoose={setChosenCode}
+            />
+          </Loading>
+        </div>
+        <div class={styles['details']}>
+          <Loading>
+            <Show when={chosenBadge()}>
+              {(badge) => <BadgeCommands badge={badge()} slots={slots()} controls={props.controls} />}
+            </Show>
+          </Loading>
+        </div>
       </div>
-      <Loading>
-        <Show when={chosenBadge()}>
-          {(badge) => <BadgeCommands badge={badge()} slots={slots()} controls={props.controls} />}
-        </Show>
-      </Loading>
     </div>
   );
 };

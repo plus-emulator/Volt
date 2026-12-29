@@ -6,7 +6,6 @@ export type {
   OfferDescriber,
   OfferDescription,
   OfferTitle,
-  ProductPreview,
   WarehouseCatalogueControls,
   WarehouseControls,
 } from './catalogue-controls.ts';
@@ -17,6 +16,7 @@ export type {
   FurnitureSearch,
   SelectedFurniture,
 } from './building-controls.ts';
+export type { ProductPreview, StagedProduct } from './product-preview.ts';
 export type { CompanionControls, PetNames } from './companion-controls.ts';
 export { type ConnectionStatus, type HotelControls, showHotelInterface } from './hotel-interface/hotel-interface.tsx';
 export type { ContentsControls, FurnitureFinder } from './contents-controls.ts';

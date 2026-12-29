@@ -2,6 +2,7 @@ import type { Player, Room } from '@volt/world';
 import { createSignal, lazy, Loading, Show } from 'solid-js';
 import type { BadgeControls } from '../badge-controls.ts';
 import type { BuildingControls } from '../building-controls.ts';
+import type { CatalogueControls } from '../catalogue-controls.ts';
 import type { CompanionControls } from '../companion-controls.ts';
 import type { Contributions } from '../contributions.ts';
 import type { MarketplaceControls } from '../marketplace-controls.ts';
@@ -21,6 +22,7 @@ interface OpenInventoryProps {
   readonly market: MarketplaceControls;
   readonly player: Player;
   readonly room: Room;
+  readonly shop: Pick<CatalogueControls, 'openPreview'>;
   readonly view: RoomView;
   readonly onClose: () => void;
 }
@@ -34,6 +36,7 @@ export const OpenInventory = (props: OpenInventoryProps) => {
           <InventoryPanel
             {...props}
             loadFigureImage={props.view.loadFigureImage}
+            openPreview={props.shop.openPreview}
             onSell={setSoldStack}
             onClose={props.onClose}
           />

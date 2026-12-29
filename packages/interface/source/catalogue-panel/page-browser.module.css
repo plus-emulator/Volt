@@ -1,16 +1,21 @@
 @layer components {
   .browser {
-    flex: 0 0 11rem;
+    display: grid;
+    flex: 0 0 11.5rem;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+    gap: 0.25rem;
     min-block-size: 0;
-    border-radius: 0.25rem;
-    background: var(--color-field);
+  }
+
+  .pages {
+    block-size: 100%;
     overflow-y: auto;
     overscroll-behavior: contain;
   }
 
   @media (width < 40rem) {
     .browser {
-      flex-basis: 7rem;
+      flex-basis: 9rem;
     }
   }
 }

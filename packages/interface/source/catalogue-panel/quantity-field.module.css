@@ -1,14 +1,14 @@
 @layer components {
   .quantity {
     inline-size: 4rem;
-    min-block-size: 2.5rem;
+    min-block-size: var(--size-control);
     box-sizing: border-box;
     padding-inline: 0.5rem;
     border: 0.0625rem solid var(--color-field-border);
+    border-image: var(--art-field);
     border-radius: var(--radius-field);
-    background: var(--color-bubble);
+    background: var(--color-field-hovered);
     color: inherit;
     font: inherit;
-    font-size: 1rem;
   }
 }

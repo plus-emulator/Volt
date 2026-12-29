@@ -1,13 +1,4 @@
-import type {
-  Catalogue,
-  CatalogueOffer,
-  CatalogueProduct,
-  GroupLook,
-  Purse,
-  Warehouse,
-  WarehouseFurniture,
-  WrappedGift,
-} from '@volt/world';
+import type { Catalogue, CatalogueOffer, Purse, Warehouse, WarehouseFurniture, WrappedGift } from '@volt/world';
 import type { Accessor } from 'solid-js';
 import type { BadgeControls } from './badge-controls.ts';
 import type { ClubControls } from './club-controls.ts';
@@ -15,6 +6,7 @@ import type { PetNames } from './companion-controls.ts';
 import type { FurniturePainterLoader } from './furniture-painter.ts';
 import type { GroupControls } from './group-controls.ts';
 import type { MarketplaceControls } from './marketplace-controls.ts';
+import type { ProductPreviewOpener } from './product-preview.ts';
 import type { RecyclerControls } from './recycler-controls.ts';
 import type { RoomEventControls } from './room-event-controls.ts';
 import type { RoomView } from './room-view.ts';
@@ -32,12 +24,6 @@ export interface OfferTitle {
   readonly offerId: number;
   readonly title: string;
   readonly iconUrl: string;
-}
-
-export interface ProductPreview {
-  readonly show: (product: CatalogueProduct, groupLook: GroupLook | undefined) => void;
-  readonly turn: () => void;
-  readonly close: () => void;
 }
 
 interface Purchase {
@@ -83,7 +69,7 @@ export interface CatalogueControls {
   readonly redeemVoucher: (code: string) => void;
   readonly loadOfferDescriber: () => Promise<OfferDescriber>;
   readonly loadOfferTitles: () => Promise<readonly OfferTitle[]>;
-  readonly openPreview: (container: Element) => ProductPreview;
+  readonly openPreview: ProductPreviewOpener;
   readonly locateImage: (path: string) => string;
 }
 

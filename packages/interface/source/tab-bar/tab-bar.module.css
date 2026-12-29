@@ -9,7 +9,7 @@
   }
 
   .tab {
-    flex: none;
+    flex: var(--tab-growth, 0) 0 auto;
     block-size: 2rem;
     padding-inline: 0.75rem;
     border: 0.0625rem solid var(--color-field-border);

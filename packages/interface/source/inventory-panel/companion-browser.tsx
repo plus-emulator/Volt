@@ -3,9 +3,11 @@ import { createMemo, createSignal, onSettled, Show } from 'solid-js';
 import type { CompanionControls } from '../companion-controls.ts';
 import { FigureGrid } from '../figure-grid/figure-grid.tsx';
 import { followSource } from '../follow-source.ts';
+import type { ProductPreviewOpener } from '../product-preview.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { RoomView } from '../room-view.ts';
-import styles from './companion-browser.module.css';
+import { OwnedBrowser } from './owned-browser.tsx';
+import { OwnedGrid } from './owned-grid.tsx';
 import { StackDetails } from './stack-details.tsx';
 
 interface CompanionBrowserProps {
@@ -13,6 +15,7 @@ interface CompanionBrowserProps {
   readonly companions: CompanionControls;
   readonly room: Room;
   readonly loadFigureImage: RoomView['loadFigureImage'];
+  readonly openPreview: ProductPreviewOpener;
 }
 
 const EMPTY_MESSAGES = { pet: 'You have no pets here.', bot: 'You have no bots here.' };
@@ -23,7 +26,7 @@ export const CompanionBrowser = (props: CompanionBrowserProps) => {
   const canPlace = followSource(props.room, (room) => canPlaceCompanion(room, props.kind));
   const [selectedId, setSelectedId] = createSignal<number>();
   const petNames = createMemo(() => loadPetNames());
-  const selected = () => owned()?.get(selectedId() ?? 0);
+  const selected = () => owned()?.get(selectedId() ?? 0) ?? owned()?.values().next().value;
   const describe = ({ figure, kind, level, motto }: OwnedCompanion): string =>
     kind === 'pet' ? `${petNames().nameFigure(figure)}, level ${level}` : motto;
   const place = (companion: OwnedCompanion | undefined): void => {
@@ -34,31 +37,36 @@ export const CompanionBrowser = (props: CompanionBrowserProps) => {
     if (!owned()) commands.requestOwned(props.kind);
   });
 
+  const findNotice = () => (owned() ? EMPTY_MESSAGES[props.kind] : 'Loading…');
+
   return (
-    <div class={styles['browser']}>
-      <Show
-        when={owned()?.size}
-        fallback={<p class={styles['notice']}>{owned() ? EMPTY_MESSAGES[props.kind] : 'Loading…'}</p>}
-      >
-        <div class={styles['companions']}>
-          <FigureGrid
-            figures={[...(owned()?.values() ?? [])]}
-            selectedId={selectedId()}
-            loadFigureImage={props.loadFigureImage}
-            onSelect={setSelectedId}
-            onChoose={(id) => place(owned()?.get(id))}
-          />
-        </div>
-      </Show>
-      <Show when={selected()}>
-        {(companion) => (
-          <StackDetails title={companion().name} text={describe(companion())}>
-            <PushButton isDisabled={!canPlace()} onPress={() => place(companion())}>
-              Place in room
-            </PushButton>
-          </StackDetails>
-        )}
-      </Show>
-    </div>
+    <OwnedBrowser
+      details={
+        <Show when={selected()}>
+          {(companion) => (
+            <StackDetails
+              title={companion().name}
+              text={describe(companion())}
+              product={{ kind: props.kind, typeId: 0, variant: companion().figure }}
+              openPreview={props.openPreview}
+            >
+              <PushButton isMainAction isDisabled={!canPlace()} onPress={() => place(companion())}>
+                Place in room
+              </PushButton>
+            </StackDetails>
+          )}
+        </Show>
+      }
+    >
+      <OwnedGrid isEmpty={!selected()} notice={findNotice()}>
+        <FigureGrid
+          figures={[...(owned()?.values() ?? [])]}
+          selectedId={selected()?.id}
+          loadFigureImage={props.loadFigureImage}
+          onSelect={setSelectedId}
+          onChoose={(id) => place(owned()?.get(id))}
+        />
+      </OwnedGrid>
+    </OwnedBrowser>
   );
 };

@@ -1,7 +1,6 @@
-import type { ProductPreview } from '@volt/interface';
+import type { ProductPreview, StagedProduct } from '@volt/interface';
 import {
   type Avatar,
-  type CatalogueProduct,
   type FloorFurniture,
   FloorPlan,
   type GroupLook,
@@ -29,7 +28,7 @@ const DECORATIONS: Readonly<Record<string, 'floor' | 'wallpaper' | 'landscape'>>
   landscape: 'landscape',
 };
 
-const placeOnFloor = ({ typeId, variant }: CatalogueProduct, groupLook: GroupLook | undefined): FloorFurniture => ({
+const placeOnFloor = ({ typeId, variant }: StagedProduct, groupLook: GroupLook | undefined): FloorFurniture => ({
   ...PLAIN_FURNITURE,
   id: SHOWN_ID,
   typeId,
@@ -54,9 +53,9 @@ interface PreviewOptions {
 export const openProductPreview = (container: Element, { artSources, findFigure }: PreviewOptions): ProductPreview => {
   const room = new Room();
   const roomCanvas = new RoomCanvas(room, new RoomArt(artSources), () => undefined);
-  let shownProduct: CatalogueProduct | undefined;
+  let shownProduct: StagedProduct | undefined;
 
-  const showWallProduct = async (product: CatalogueProduct): Promise<void> => {
+  const showWallProduct = async (product: StagedProduct): Promise<void> => {
     const { typeId, variant } = product;
     const names = await artSources.names;
     if (shownProduct !== product) return;
@@ -69,7 +68,7 @@ export const openProductPreview = (container: Element, { artSources, findFigure 
   };
   const showAvatar = (kind: Avatar['kind'], figure: string, effectNumber = 0): void =>
     room.addAvatar({ ...poseAvatar({ kind, figure }), roomIndex: SHOWN_ID, effectNumber, position: CENTER });
-  const show = (product: CatalogueProduct, groupLook: GroupLook | undefined): void => {
+  const show = (product: StagedProduct, groupLook: GroupLook | undefined): void => {
     shownProduct = product;
     room.clear();
     room.buildFloor(FLOOR_PLAN, WALL_STEPS_PER_TILE);

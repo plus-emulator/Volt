@@ -2,9 +2,8 @@
   .garments {
     position: relative;
     flex: 1;
+    display: grid;
     min-block-size: 0;
-    border-radius: 0.25rem;
-    background: var(--color-bubble);
   }
 
   .notice {

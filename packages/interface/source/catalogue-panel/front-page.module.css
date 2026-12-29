@@ -53,6 +53,12 @@
 
   .voucher {
     display: flex;
+    justify-self: end;
+    box-sizing: border-box;
+    inline-size: min(22rem, 100%);
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    background: #50b9ec;
     align-items: center;
     gap: 0.5rem;
   }

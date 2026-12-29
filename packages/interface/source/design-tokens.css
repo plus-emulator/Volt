@@ -12,6 +12,12 @@
     --color-title-bar: var(--color-panel-header);
     --color-text-on-field: #151515;
     --color-placeholder: #5a6066;
+    --color-well: #d1d0ca;
+    --color-well-edge: #73736f;
+    --color-well-rim: #f4f4f0;
+    --color-chosen: #63c5e9;
+    --color-chosen-edge: #82d1ed;
+    --color-shop-header: #0e3f52;
     --color-bubble: #dfdfdf;
     --color-bubble-shine: #fff;
     --color-bubble-border: #000;

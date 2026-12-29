@@ -2,6 +2,7 @@ import { createMemo, createSignal } from 'solid-js';
 import { FadingNotice, type Notice } from '../fading-notice/fading-notice.tsx';
 import type { FigurePainter } from '../figure-controls.ts';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
+import { Well } from '../well/well.tsx';
 import type { ChosenFigure } from './chosen-figure.ts';
 import type { FigureColor, Garment } from './figure-rules.ts';
 import styles from './garment-browser.module.css';
@@ -38,18 +39,20 @@ export const GarmentBrowser = (props: GarmentBrowserProps) => {
   return (
     <>
       <div class={styles['garments']}>
-        <VirtualGrid entries={garments()} cellWidth={CELL_SIZE} cellHeight={CELL_SIZE}>
-          {(garment) => (
-            <GarmentCell
-              garment={garment()}
-              description={garment().id > 0 ? props.tailor.describeGarment(props.type, tryOn(garment())) : ''}
-              canWear={props.tailor.canWear(garment())}
-              isSelected={(props.chosen.garmentIds.get(props.type) ?? NO_GARMENT.id) === garment().id}
-              loadGarmentImage={props.painter.loadGarmentImage}
-              onSelect={() => choose(garment(), () => tryOn(garment()))}
-            />
-          )}
-        </VirtualGrid>
+        <Well>
+          <VirtualGrid entries={garments()} cellWidth={CELL_SIZE} cellHeight={CELL_SIZE}>
+            {(garment) => (
+              <GarmentCell
+                garment={garment()}
+                description={garment().id > 0 ? props.tailor.describeGarment(props.type, tryOn(garment())) : ''}
+                canWear={props.tailor.canWear(garment())}
+                isSelected={(props.chosen.garmentIds.get(props.type) ?? NO_GARMENT.id) === garment().id}
+                loadGarmentImage={props.painter.loadGarmentImage}
+                onSelect={() => choose(garment(), () => tryOn(garment()))}
+              />
+            )}
+          </VirtualGrid>
+        </Well>
         <div class={styles['notice']}>
           <FadingNotice notice={notice()} onFade={() => setNotice(undefined)} />
         </div>

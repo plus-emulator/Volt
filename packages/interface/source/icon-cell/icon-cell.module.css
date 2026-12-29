@@ -7,7 +7,7 @@
     padding: 0;
     border: 0.125rem solid transparent;
     border-radius: 0.25rem;
-    background: var(--color-field);
+    background: none;
     color: inherit;
     font: inherit;
     overflow: hidden;
@@ -18,8 +18,8 @@
     }
 
     &[aria-pressed="true"] {
-      border-color: var(--color-panel-header);
-      background: var(--color-bubble);
+      border-color: var(--color-chosen);
+      background: var(--color-field-hovered);
     }
 
     &:focus-visible {

@@ -1,7 +1,6 @@
-import { createSignal, Loading, Show } from 'solid-js';
+import { Loading, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { Panel } from '../panel/panel.tsx';
-import { TextField } from '../text-field/text-field.tsx';
 import styles from './catalogue-panel.module.css';
 import { DepartmentTabs } from './department-tabs.tsx';
 import { followCatalogue } from './follow-catalogue.ts';
@@ -18,16 +17,10 @@ const ShopNotice = () => <p class={styles['notice']}>Loading…</p>;
 
 export const CataloguePanel = (props: CataloguePanelProps) => {
   const { collapse, follow, open, page, path, tabs } = followCatalogue(props.controls);
-  const [searchText, setSearchText] = createSignal('');
   return (
     <Panel title={props.controls.title} onClose={props.onClose}>
       <div class={styles['catalogue']}>
-        <div class={styles['top']}>
-          <DepartmentTabs tabs={tabs()} openTab={path()[0]} onOpen={follow} />
-          <div class={styles['search']}>
-            <TextField type="search" label="Search" onInput={setSearchText} />
-          </div>
-        </div>
+        <DepartmentTabs tabs={tabs()} openTab={path()[0]} onOpen={follow} />
         <Show when={page()} fallback={<ShopNotice />}>
           {(shownPage) => (
             <>
@@ -36,7 +29,6 @@ export const CataloguePanel = (props: CataloguePanelProps) => {
                 <PageBrowser
                   tabs={tabs()}
                   path={path()}
-                  searchedText={searchText().trim().toLowerCase()}
                   controls={props.controls}
                   onOpen={(wanted, chosenOfferId) => open((node) => node === wanted, chosenOfferId)}
                   onCollapse={collapse}

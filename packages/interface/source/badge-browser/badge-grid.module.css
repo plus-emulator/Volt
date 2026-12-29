@@ -1,0 +1,6 @@
+@layer components {
+  .notice {
+    place-self: center;
+    margin: 0;
+  }
+}
