@@ -16,10 +16,24 @@ const takeTicket = (): string => {
   return ticket;
 };
 
+const FIRST_ROOM_TEXTS = ['furniture-names.txt', 'wardrobe.json'];
+
+const preloadFirstRoomTexts = (assetUrl: string): void => {
+  for (const file of FIRST_ROOM_TEXTS) {
+    const link = document.createElement('link');
+    link.rel = 'preload';
+    link.as = 'fetch';
+    link.crossOrigin = 'anonymous';
+    link.href = `${assetUrl}/packed/${file}`;
+    document.head.append(link);
+  }
+};
+
 const connect = async (): Promise<Connection> => {
   const loader = new BundleLoader();
   const ticket = takeTicket();
   const settings = await loadHotelSettings();
+  preloadFirstRoomTexts(settings.assetUrl);
   return { loader, settings, earlySocket: openSocket(settings.socketUrl, ticket) };
 };
 
