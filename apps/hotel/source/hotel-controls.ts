@@ -45,6 +45,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     moderation: session.moderation,
     navigation: createNavigatorControls({ ...world, session, imageUrl }),
     ownership: session.ownership,
+    picking: stage.picking,
     player: world.player,
     profile: { profile: world.profile, open: session.profile.open },
     room: world.room,

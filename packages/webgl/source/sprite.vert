@@ -8,12 +8,12 @@ layout(location = 1) in vec2 across;
 layout(location = 2) in vec2 down;
 layout(location = 3) in vec4 textureArea;
 layout(location = 4) in uvec4 atlasArea;
-layout(location = 5) in uvec2 pageAndGlow;
+layout(location = 5) in uvec2 pageAndFlags;
 layout(location = 6) in vec4 tint;
 
 out vec2 texturePoint;
 flat out uvec4 frameArea;
-flat out uvec2 framePageAndGlow;
+flat out uvec2 framePageAndFlags;
 flat out vec4 frameTint;
 
 void main() {
@@ -22,6 +22,6 @@ void main() {
   gl_Position = vec4(point / viewportSize * vec2(2, -2) + vec2(-1, 1), 0, 1);
   texturePoint = textureArea.xy + textureArea.zw * corner;
   frameArea = atlasArea;
-  framePageAndGlow = pageAndGlow;
+  framePageAndFlags = pageAndFlags;
   frameTint = tint;
 }

@@ -1,4 +1,4 @@
-import type { Blend, Frame, SceneLayer, Sprite, SpriteImage, Surface } from '@volt/scene';
+import type { Blend, Frame, HighlightColor, SceneLayer, Sprite, SpriteImage, Surface } from '@volt/scene';
 import type { FrameAtlas } from './frame-atlas.ts';
 import type { PageArea } from './shelf-packer.ts';
 
@@ -10,6 +10,8 @@ const ATLAS_SHORTS = 6;
 const TINT_FLOAT = 13;
 const INITIAL_CAPACITY = 256;
 const OPAQUE = 0xff;
+const GLOW_FLAG = 1;
+const HIGHLIGHT_FLAGS: Readonly<Record<HighlightColor, number>> = { green: 2, blue: 4, purple: 6 };
 
 export type BlendGroup = 'over' | 'subtract' | 'darken' | 'opening' | 'view';
 
@@ -71,12 +73,12 @@ export class InstanceBuffer {
       this.#count * FLOATS_PER_INSTANCE,
     );
     const area = frame ? atlas.locate(frame) : undefined;
-    if (frame && area) this.#setAtlasArea(frame, area, 'normal');
+    if (frame && area) this.#setAtlasArea(frame, area, 0);
     else this.#shorts.fill(0, this.#atlasShort, this.#atlasShort + ATLAS_SHORTS);
     this.#finishInstance(packTint(tint, 1), blendGroup);
   }
 
-  #addImage({ x, y }: Sprite, image: SpriteImage, atlas: FrameAtlas): void {
+  #addImage({ highlight, x, y }: Sprite, image: SpriteImage, atlas: FrameAtlas): void {
     const { alpha, blend, frame, isFlipped, offsetX, offsetY, tint } = image;
     const area = atlas.locate(frame);
     if (!area) return;
@@ -91,7 +93,7 @@ export class InstanceBuffer {
     floats.fill(0, start + 6, start + 8);
     floats[start + 8] = frame.width;
     floats[start + 9] = frame.height;
-    this.#setAtlasArea(frame, area, blend);
+    this.#setAtlasArea(frame, area, (blend === 'add' ? GLOW_FLAG : 0) + (highlight ? HIGHLIGHT_FLAGS[highlight] : 0));
     this.#finishInstance(packTint(tint, alpha), chooseBlendGroup(blend));
   }
 
@@ -99,7 +101,7 @@ export class InstanceBuffer {
     return this.#count * SHORTS_PER_INSTANCE + ATLAS_SHORT;
   }
 
-  #setAtlasArea({ height, width }: Frame, { page, x, y }: PageArea, blend: Blend): void {
+  #setAtlasArea({ height, width }: Frame, { page, x, y }: PageArea, flags: number): void {
     const shorts = this.#shorts;
     const start = this.#atlasShort;
     shorts[start] = x;
@@ -107,7 +109,7 @@ export class InstanceBuffer {
     shorts[start + 2] = width;
     shorts[start + 3] = height;
     shorts[start + 4] = page;
-    shorts[start + 5] = blend === 'add' ? 1 : 0;
+    shorts[start + 5] = flags;
   }
 
   #finishInstance(tint: number, blendGroup: BlendGroup): void {

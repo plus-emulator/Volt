@@ -2,6 +2,7 @@ import type {
   BuildingControls,
   ContentsControls,
   FurnitureDescriber,
+  RoomPicking,
   RoomSelection as SelectionControls,
   RoomView,
 } from '@volt/interface';
@@ -14,6 +15,7 @@ import { FurnitureUser } from './furniture-user.ts';
 import { RoomBuilder } from './room-builder.ts';
 import { type ArtSources, RoomArt } from './room-art.ts';
 import { RoomCanvas } from './room-canvas.ts';
+import { RoomPicker } from './room-picker.ts';
 import { RoomPointer } from './room-pointer.ts';
 import { RoomSelection } from './room-selection.ts';
 
@@ -30,6 +32,7 @@ interface StageSources {
 export interface RoomStage {
   readonly building: BuildingControls;
   readonly contents: ContentsControls;
+  readonly picking: RoomPicking;
   readonly selection: SelectionControls;
   readonly view: RoomView;
   readonly carryCompanion: (companion: OwnedCompanion) => void;
@@ -44,8 +47,10 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
   const builder = new RoomBuilder({ room, inventory, session, scene: roomCanvas.scene });
   const user = new FurnitureUser({ ...sources, scene: roomCanvas.scene });
   const selection = new RoomSelection(room);
+  const picker = new RoomPicker(room, roomCanvas.scene);
   const pointer = new RoomPointer({
     room,
+    picker,
     roomCanvas,
     builder,
     walkTo: (tile) => session.avatar.walkTo(tile),
@@ -55,6 +60,7 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
   return {
     building: createBuildingControls({ inventory, session, builder, user, loadDescriber }),
     contents: createContentsControls(session.contents, roomCanvas.scene),
+    picking: picker,
     selection,
     view: {
       cameraShift,

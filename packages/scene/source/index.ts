@@ -12,9 +12,19 @@ export {
   readFurnitureArt,
 } from './furniture/furniture-art.ts';
 export type { FurnitureLookLoader } from './furniture/furniture-display.ts';
+export { findTile } from './find-tile.ts';
 export { type Point, projectPosition, unprojectPoint } from './projection.ts';
 export { RoomScene } from './room-scene.ts';
-export type { Blend, Frame, PixelSheet, Sprite, SpriteImage, SpriteOwner, TouchedFurniture } from './sprite.ts';
+export type {
+  Blend,
+  Frame,
+  HighlightColor,
+  PixelSheet,
+  Sprite,
+  SpriteImage,
+  SpriteOwner,
+  TouchedFurniture,
+} from './sprite.ts';
 export { type ArtBundle, readSpriteAssets, type SpriteAsset } from './sprite-asset.ts';
 export { type Landscape, readLandscapes } from './surfaces/landscape.ts';
 export type { SceneLayer, Surface } from './surfaces/surface.ts';

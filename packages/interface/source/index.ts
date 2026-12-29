@@ -21,5 +21,6 @@ export { followSource } from './follow-source.ts';
 export type { FriendsControls } from './friends-controls.ts';
 export type { NavigatorControls } from './navigator-controls.ts';
 export type { ProfileControls } from './profile-controls.ts';
+export type { HighlightColor, RoomPicking } from './room-picking.ts';
 export type { RoomSelection } from './room-selection.ts';
 export type { Portrait, RoomView } from './room-view.ts';

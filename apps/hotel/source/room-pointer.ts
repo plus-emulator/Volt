@@ -1,7 +1,8 @@
-import type { Point, SpriteOwner, TouchedFurniture } from '@volt/scene';
+import type { SpriteOwner, TouchedFurniture } from '@volt/scene';
 import type { FurnitureReference, Room, Tile } from '@volt/world';
 import type { RoomBuilder } from './room-builder.ts';
 import type { RoomCanvas } from './room-canvas.ts';
+import type { RoomPicker } from './room-picker.ts';
 
 const CLICK_TOLERANCE = 4;
 const MILLISECONDS_BETWEEN_TURNS = 150;
@@ -10,9 +11,16 @@ interface PointerOptions {
   readonly room: Room;
   readonly roomCanvas: RoomCanvas;
   readonly builder: RoomBuilder;
+  readonly picker: RoomPicker;
   readonly walkTo: (tile: Tile) => void;
   readonly useFurniture: (furniture: TouchedFurniture) => void;
   readonly select: (owner: SpriteOwner | undefined) => void;
+}
+
+interface Gesture {
+  readonly move: (event: PointerEvent) => void;
+  readonly finish: (event: PointerEvent, isClick: boolean) => void;
+  readonly cancel?: () => void;
 }
 
 export class RoomPointer {
@@ -40,30 +48,64 @@ export class RoomPointer {
   }
 
   #press(start: PointerEvent): void {
-    const { builder, roomCanvas } = this.#options;
-    const { element } = roomCanvas;
-    const isCarrying = builder.isCarrying();
-    const startPan = roomCanvas.pan;
+    const { element } = this.#options.roomCanvas;
+    const gesture = this.#startCarrying(start) ?? this.#startArea(start) ?? this.#startPanning(start);
     const press = new AbortController();
-    const measure = (event: PointerEvent): Point => ({
-      x: event.clientX - start.clientX,
-      y: event.clientY - start.clientY,
-    });
-    const move = (event: PointerEvent): void => {
-      if (isCarrying) this.#hover(event);
-      else roomCanvas.panFrom(startPan, measure(event));
-    };
-    const finish = (event: PointerEvent): void => {
-      press.abort();
-      const { x, y } = measure(event);
-      if (isCarrying) builder.drop();
-      else if (Math.hypot(x, y) < CLICK_TOLERANCE) this.#click(event);
-    };
-    if (isCarrying) this.#hover(start);
+    const { signal } = press;
     element.setPointerCapture(start.pointerId);
-    element.addEventListener('pointermove', move, { signal: press.signal });
-    element.addEventListener('pointerup', finish, { signal: press.signal });
-    element.addEventListener('pointercancel', () => press.abort(), { signal: press.signal });
+    element.addEventListener('pointermove', (event) => gesture.move(event), { signal });
+    element.addEventListener(
+      'pointerup',
+      (event) => {
+        press.abort();
+        const distance = Math.hypot(event.clientX - start.clientX, event.clientY - start.clientY);
+        gesture.finish(event, distance < CLICK_TOLERANCE);
+      },
+      { signal },
+    );
+    element.addEventListener(
+      'pointercancel',
+      () => {
+        press.abort();
+        gesture.cancel?.();
+      },
+      { signal },
+    );
+  }
+
+  #startCarrying(start: PointerEvent): Gesture | undefined {
+    const { builder } = this.#options;
+    if (!builder.isCarrying()) return undefined;
+    this.#hover(start);
+    return { move: (event) => this.#hover(event), finish: () => builder.drop() };
+  }
+
+  #startArea(start: PointerEvent): Gesture | undefined {
+    const { picker, roomCanvas } = this.#options;
+    const drag = start.shiftKey ? picker.startArea(roomCanvas.locatePointer(start)) : undefined;
+    return (
+      drag && {
+        move: (event) => drag.extend(roomCanvas.locatePointer(event)),
+        finish: (event, isClick) => {
+          if (isClick) drag.cancel();
+          else drag.finish();
+          if (isClick) this.#click(event);
+        },
+        cancel: drag.cancel,
+      }
+    );
+  }
+
+  #startPanning(start: PointerEvent): Gesture {
+    const { roomCanvas } = this.#options;
+    const startPan = roomCanvas.pan;
+    return {
+      move: ({ clientX, clientY }) =>
+        roomCanvas.panFrom(startPan, { x: clientX - start.clientX, y: clientY - start.clientY }),
+      finish: (event, isClick) => {
+        if (isClick) this.#click(event);
+      },
+    };
   }
 
   #turnCarried(now: number): void {
@@ -78,9 +120,11 @@ export class RoomPointer {
   }
 
   #click(event: PointerEvent): void {
-    const { room, roomCanvas, select, walkTo } = this.#options;
+    const { picker, room, roomCanvas, select, walkTo } = this.#options;
     const owner = this.#findOwner(event);
-    if (owner && owner.kind !== 'avatar' && room.canBuild && this.#build(owner, event)) return;
+    if (owner && owner.kind !== 'avatar') {
+      if (picker.hasPicked(owner) || (room.canBuild && this.#build(owner, event))) return;
+    }
     select(owner);
     const tile = roomCanvas.scene.findWalkTile(roomCanvas.locatePointer(event));
     if (tile) walkTo(tile);

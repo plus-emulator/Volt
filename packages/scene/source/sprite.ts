@@ -16,6 +16,8 @@ export interface Frame {
 
 export type Blend = 'normal' | 'add' | 'subtract' | 'darken';
 
+export type HighlightColor = 'green' | 'blue' | 'purple';
+
 export interface TouchedFurniture extends FurnitureReference {
   readonly layerTag: string;
 }
@@ -38,4 +40,5 @@ export interface Sprite {
   readonly depth: number;
   readonly images: readonly SpriteImage[];
   readonly owner: SpriteOwner | undefined;
+  readonly highlight?: HighlightColor;
 }

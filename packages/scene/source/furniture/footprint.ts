@@ -1,4 +1,4 @@
-import type { FloorFurniture, Tile } from '@volt/world';
+import { type FloorFurniture, listAreaTiles, type Tile } from '@volt/world';
 import type { FurnitureSize } from './furniture-art.ts';
 
 const isTurned = (rotation: number): boolean => rotation % 4 === 2;
@@ -17,8 +17,5 @@ export const listCoveredTiles = (
   { length, width }: FurnitureSize,
 ): readonly Tile[] => {
   const [spanX, spanY] = isTurned(rotation) ? [length, width] : [width, length];
-  return Array.from({ length: spanX * spanY }, (_tile, tileNumber) => ({
-    x: position.x + (tileNumber % spanX),
-    y: position.y + Math.floor(tileNumber / spanX),
-  }));
+  return listAreaTiles({ x: position.x, y: position.y, width: spanX, length: spanY });
 };
