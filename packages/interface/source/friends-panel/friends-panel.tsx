@@ -1,4 +1,3 @@
-import { onCleanup, onSettled } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
@@ -26,8 +25,6 @@ export const FriendsPanel = (props: FriendsPanelProps) => {
   const friendsById = followSource(friends, (source) => source.friendsById);
   const categories = followSource(friends, (source) => source.categories);
   const requests = followSource(friends, (source) => source.requests);
-  onSettled(() => props.controls.openList());
-  onCleanup(() => props.controls.closeList());
   const describeRequests = () => (requests().length > 0 ? `Friend Requests (${requests().length})` : 'Friend Requests');
   return (
     <Panel title="Friends" onClose={props.onClose}>

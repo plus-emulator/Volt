@@ -3,8 +3,6 @@ import type { Conversations, Friends, Relationship } from '@volt/world';
 export interface FriendsControls {
   readonly friends: Friends;
   readonly conversations: Conversations;
-  readonly openList: () => void;
-  readonly closeList: () => void;
   readonly searchPlayers: (query: string) => void;
   readonly meetPlayers: () => void;
   readonly requestFriendship: (playerName: string) => void;
