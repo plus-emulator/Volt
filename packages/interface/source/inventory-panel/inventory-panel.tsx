@@ -10,6 +10,7 @@ import type { EffectControls } from '../effect-controls.ts';
 import styles from './inventory-panel.module.css';
 import type { ProductPreviewOpener } from '../product-preview.ts';
 import { Panel } from '../panel/panel.tsx';
+import type { MusicControls } from '../music-controls.ts';
 import type { NewThingsControls } from '../new-things-controls.ts';
 import { NewThingsCount } from '../new-things-count/new-things-count.tsx';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
@@ -25,6 +26,7 @@ interface InventoryPanelProps {
   readonly companions: CompanionControls;
   readonly contributions: Contributions;
   readonly effects: EffectControls;
+  readonly music: MusicControls;
   readonly newThings: NewThingsControls;
   readonly room: Room;
   readonly loadFigureImage: RoomView['loadFigureImage'];
@@ -65,6 +67,7 @@ export const InventoryPanel = (props: InventoryPanelProps) => {
               <FurnitureSection
                 building={props.building}
                 canBuild={props.canBuild}
+                music={props.music}
                 newThings={props.newThings}
                 openPreview={props.openPreview}
                 onOpenShop={props.onOpenShop}

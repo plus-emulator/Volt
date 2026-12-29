@@ -1,4 +1,4 @@
-import type { Song, SoundCue, Volumes } from '@volt/world';
+import type { Playback, Song, SongPreview, SoundCue, Volumes } from '@volt/world';
 import { SongPlayer } from './song-player.ts';
 import { SoundLibrary } from './sound-library.ts';
 import { SoundMixer } from './sound-mixer.ts';
@@ -41,8 +41,8 @@ export class SoundPlayer {
     this.#songPlayer.prepare(song);
   }
 
-  async playSong(song: Song, startedAt: number): Promise<void> {
-    await this.#songPlayer.play(song, startedAt);
+  async playSong(song: Song, playback: Playback | SongPreview): Promise<void> {
+    await this.#songPlayer.play(song, playback);
   }
 
   stopSong(): void {

@@ -27,7 +27,7 @@ interface OpenInventoryProps {
   readonly newThings: NewThingsControls;
   readonly player: Player;
   readonly room: Room;
-  readonly shop: Pick<CatalogueControls, 'openPreview'>;
+  readonly shop: Pick<CatalogueControls, 'music' | 'openPreview'>;
   readonly view: RoomView;
   readonly onOpenShop: () => void;
   readonly onClose: () => void;
@@ -42,6 +42,7 @@ export const OpenInventory = (props: OpenInventoryProps) => {
           <InventoryPanel
             {...props}
             loadFigureImage={props.view.loadFigureImage}
+            music={props.shop.music}
             openPreview={props.shop.openPreview}
             onSell={setSoldStack}
             onClose={props.onClose}

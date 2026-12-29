@@ -1,4 +1,4 @@
-import type { Song } from '@volt/world';
+import type { Playback, Song, SongPreview } from '@volt/world';
 import { BEAT_SECONDS, type Clip, readArrangement } from './read-arrangement.ts';
 import { FRAMES_PER_SECOND, type SoundMixer } from './sound-mixer.ts';
 
@@ -13,11 +13,14 @@ interface PreparedSong {
 interface SongEntry {
   readonly beginsAt: number;
   readonly elapsedSeconds: number;
+  readonly fader: GainNode | undefined;
 }
 
 const FRAMES_PER_BEAT = BEAT_SECONDS * FRAMES_PER_SECOND;
 const MILLISECONDS_PER_SECOND = 1000;
 const LEAD_SECONDS = 0.05;
+const FADE_IN_SECONDS = 0.5;
+const FADE_OUT_SECONDS = 2;
 
 const fitToBeats = (sample: AudioBuffer): AudioBuffer => {
   const beats = Math.max(1, Math.round(sample.length / FRAMES_PER_BEAT));
@@ -48,7 +51,7 @@ export class SongPlayer {
     return this.#prepared;
   }
 
-  async play(song: Song, startedAt: number): Promise<void> {
+  async play(song: Song, playback: Playback | SongPreview): Promise<void> {
     const playing = { ...this.prepare(song) };
     this.#playing = playing;
     const samples = await playing.samples;
@@ -56,8 +59,9 @@ export class SongPlayer {
     if (this.#playing !== playing) return;
     const beginsAt = this.#mixer.now + LEAD_SECONDS;
     this.#silence(beginsAt);
-    const elapsedSeconds = (performance.now() - startedAt) / MILLISECONDS_PER_SECOND;
-    this.#sources = this.#schedule(playing.clips, samples, { beginsAt, elapsedSeconds });
+    const elapsedSeconds = (performance.now() - playback.startedAt) / MILLISECONDS_PER_SECOND;
+    const fader = 'endsAt' in playback ? this.#fade(beginsAt, playback) : undefined;
+    this.#sources = this.#schedule(playing.clips, samples, { beginsAt, elapsedSeconds, fader });
   }
 
   stop(): void {
@@ -70,6 +74,17 @@ export class SongPlayer {
     this.#prepared = undefined;
   }
 
+  #fade(beginsAt: number, { endsAt }: SongPreview): GainNode {
+    const fader = this.#mixer.createFader('music');
+    const silentAt = beginsAt + (endsAt - performance.now()) / MILLISECONDS_PER_SECOND;
+    fader.gain
+      .setValueAtTime(0, beginsAt)
+      .linearRampToValueAtTime(1, beginsAt + FADE_IN_SECONDS)
+      .setValueAtTime(1, silentAt - FADE_OUT_SECONDS)
+      .linearRampToValueAtTime(0, silentAt);
+    return fader;
+  }
+
   #silence(silentAt: number): void {
     for (const source of this.#sources) source.stop(silentAt);
     this.#sources = [];
@@ -78,7 +93,7 @@ export class SongPlayer {
   #schedule(
     clips: readonly Clip[],
     samples: Samples,
-    { beginsAt, elapsedSeconds }: SongEntry,
+    { beginsAt, elapsedSeconds, fader }: SongEntry,
   ): readonly AudioBufferSourceNode[] {
     const songStart = beginsAt - elapsedSeconds;
     return clips.flatMap(({ endsAt, sampleId, startsAt }) => {
@@ -87,6 +102,7 @@ export class SongPlayer {
       const missedSeconds = Math.max(0, elapsedSeconds - startsAt);
       const source = this.#mixer.start(sample, {
         channel: 'music',
+        fader,
         startsAt: songStart + startsAt + missedSeconds,
         offset: missedSeconds % sample.duration,
       });

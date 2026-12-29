@@ -3,6 +3,7 @@ import {
   encodeRemoveDisc,
   encodeRequestCurrentSong,
   encodeRequestDiscs,
+  encodeRequestOfficialSong,
   encodeRequestPlaylist,
   encodeRequestSongs,
   encodeUseFurniture,
@@ -25,14 +26,23 @@ export class MusicCommands {
     this.#send = send;
   }
 
-  follow(kind: IncomingPacket['kind']): void {
-    if (kind === 'roomEntered') this.#send(encodeRequestCurrentSong());
-    if (SONG_CHANGES.has(kind)) this.#requestUnknownSongs();
+  follow(packet: IncomingPacket): void {
+    if (packet.kind === 'roomEntered') this.#send(encodeRequestCurrentSong());
+    if (packet.kind === 'officialSongFound') this.#requestUnknownSongs(packet.songId);
+    if (SONG_CHANGES.has(packet.kind)) this.#requestUnknownSongs();
   }
 
   readonly requestTracks = (): void => {
     this.#send(encodeRequestPlaylist());
-    this.#send(encodeRequestDiscs());
+    this.requestDiscs();
+  };
+
+  readonly requestDiscs = (): void => this.#send(encodeRequestDiscs());
+
+  readonly requestOfferedSong = (songKey: string): void => {
+    const songId = Number(songKey);
+    if (songId > 0) this.#requestUnknownSongs(songId);
+    else this.#send(encodeRequestOfficialSong({ code: songKey }));
   };
 
   readonly play = (furnitureId: number, position: number): void => {
@@ -53,8 +63,8 @@ export class MusicCommands {
     this.#send(encodeRemoveDisc({ position }));
   };
 
-  #requestUnknownSongs(): void {
-    const songIds = this.music.askForUnknownSongs();
+  #requestUnknownSongs(offeredSongId?: number): void {
+    const songIds = this.music.askForUnknownSongs(offeredSongId);
     for (let start = 0; start < songIds.length; start += MOST_SONGS_PER_REQUEST) {
       this.#send(encodeRequestSongs({ songIds: songIds.slice(start, start + MOST_SONGS_PER_REQUEST) }));
     }

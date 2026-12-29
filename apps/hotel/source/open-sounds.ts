@@ -1,9 +1,10 @@
 import type { RoomScene } from '@volt/scene';
-import type { Music, Preferences, Room, SoundCues } from '@volt/world';
+import type { Announcements, Music, Preferences, Room, SoundCues } from '@volt/world';
 import type { HotelSettings } from './hotel-settings.ts';
 import { SongConductor } from './song-conductor.ts';
 
 interface SoundSources {
+  readonly announcements: Announcements;
   readonly furnitureSounds: RoomScene['furnitureSounds'];
   readonly music: Music;
   readonly preferences: Preferences;
@@ -25,7 +26,7 @@ const waitForGesture = (): Promise<void> =>
   });
 
 export const openSounds = async (sources: SoundSources): Promise<void> => {
-  const { furnitureSounds, music, preferences, room, settings, soundCues } = sources;
+  const { announcements, furnitureSounds, music, preferences, room, settings, soundCues } = sources;
   furnitureSounds.subscribe((sound) => soundCues.give({ kind: 'sample', channel: 'furniture', ...sound }));
   await waitForGesture();
   const { SoundPlayer } = await import('@volt/sound');
@@ -39,5 +40,5 @@ export const openSounds = async (sources: SoundSources): Promise<void> => {
   room.subscribe(({ kind }) => {
     if (kind === 'cleared') player.leaveRoom();
   });
-  new SongConductor({ music, preferences, player }).follow();
+  new SongConductor({ announcements, music, preferences, player }).follow();
 };

@@ -2653,6 +2653,12 @@ export interface DiscsListedPacket {
   readonly tracks: readonly MusicTrack[];
 }
 
+export interface OfficialSongFoundPacket {
+  readonly kind: 'officialSongFound';
+  readonly code: string;
+  readonly songId: number;
+}
+
 export interface SongStartedPacket {
   readonly kind: 'songStarted';
   readonly songId: number;
@@ -4061,6 +4067,7 @@ export type IncomingPacket =
   | SongsDescribedPacket
   | PlaylistListedPacket
   | DiscsListedPacket
+  | OfficialSongFoundPacket
   | SongStartedPacket
   | WiredSamplePlayedPacket
   | AchievementsListedPacket

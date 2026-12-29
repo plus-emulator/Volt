@@ -2,6 +2,7 @@ import type { CatalogueOffer, CatalogueProduct, GroupLook } from '@volt/world';
 import { createMemo, type Element as SolidElement, For, Show } from 'solid-js';
 import type { CatalogueControls, OfferDescription } from '../catalogue-controls.ts';
 import { ProductStage } from '../product-stage/product-stage.tsx';
+import { SongPreview } from '../song-preview/song-preview.tsx';
 import styles from './offer-preview.module.css';
 
 interface OfferPreviewProps {
@@ -9,6 +10,7 @@ interface OfferPreviewProps {
   readonly groupLook?: GroupLook | undefined;
   readonly description: OfferDescription;
   readonly contents?: SolidElement;
+  readonly songKey?: string | undefined;
   readonly controls: CatalogueControls;
 }
 
@@ -32,6 +34,9 @@ export const OfferPreview = (props: OfferPreviewProps) => {
       <div class={styles['description']}>
         <strong>{props.description.title}</strong>
         <span>{props.description.text}</span>
+        <Show when={props.songKey}>
+          {(songKey) => <SongPreview songKey={songKey()} controls={props.controls.music} />}
+        </Show>
         <For each={props.offer.products}>
           {({ limitedEdition }) => (
             <Show when={limitedEdition}>

@@ -1,7 +1,8 @@
 import type { SoundPlayer } from '@volt/sound';
-import type { Music, Playback, Preferences, Song } from '@volt/world';
+import type { Announcements, Music, Playback, Preferences, Song, SongPreview } from '@volt/world';
 
 interface ConductorOptions {
+  readonly announcements: Announcements;
   readonly music: Music;
   readonly preferences: Preferences;
   readonly player: SoundPlayer;
@@ -11,7 +12,7 @@ const PREPARATION_MILLISECONDS = 10_000;
 
 export class SongConductor {
   readonly #options: ConductorOptions;
-  #played: Playback | undefined;
+  #played: Playback | SongPreview | undefined;
   #preparationTimer: ReturnType<typeof setTimeout> | undefined;
   #endTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -23,18 +24,37 @@ export class SongConductor {
 
   follow(): void {
     const { music, preferences } = this.#options;
-    const playback = preferences.volumes.music > 0 ? music.playback : undefined;
+    const isSilent = preferences.volumes.music === 0;
+    if (isSilent && music.preview) this.#refusePreview();
+    const playback = music.preview ?? music.playback;
     const song = playback && music.songs.get(playback.songId);
-    if (song && playback) this.#play(song, playback);
+    if (!isSilent && song) this.#play(song, playback);
     else if (this.#played) this.#stop();
   }
 
-  #play(song: Song, playback: Playback): void {
+  #refusePreview(): void {
+    const { announcements, music } = this.#options;
+    const text = 'Turn up the music in Settings to hear this song.';
+    announcements.add({ kind: 'notice', text, imageUrl: undefined, onPress: undefined });
+    music.endPreview();
+  }
+
+  #play(song: Song, playback: Playback | SongPreview): void {
     if (this.#played?.songId === playback.songId && this.#played.startedAt === playback.startedAt) return;
-    const { music, player } = this.#options;
+    const { player } = this.#options;
     this.#clearTimers();
     this.#played = playback;
-    void player.playSong(song, playback.startedAt);
+    void player.playSong(song, playback);
+    if ('endsAt' in playback) this.#followPreview(playback);
+    else this.#followSong(song, playback);
+  }
+
+  #followPreview({ endsAt }: SongPreview): void {
+    this.#endTimer = setTimeout(this.#options.music.endPreview, endsAt - performance.now());
+  }
+
+  #followSong(song: Song, playback: Playback): void {
+    const { music } = this.#options;
     const millisecondsLeft = playback.startedAt + song.milliseconds - performance.now();
     this.#preparationTimer = setTimeout(() => this.#prepareNext(), millisecondsLeft - PREPARATION_MILLISECONDS);
     this.#endTimer = setTimeout(() => music.playNext(), millisecondsLeft);

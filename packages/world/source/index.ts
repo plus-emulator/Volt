@@ -146,9 +146,9 @@ export { type AreaHider, type HiddenArea, readAreaHider } from './hidden-area.ts
 export { type HighScores, SCORE_PERIODS, SCORE_RULES, type ScorePeriod, type ScoreRule } from './high-scores.ts';
 export { type HolderReference, nameHolder } from './holder.ts';
 export { type BonusRare, HotelNews, type HotelPromotion } from './hotel-news.ts';
-export { findStackKey, Inventory, type OwnedFurniture } from './inventory.ts';
+export { DISC_CATEGORY, findStackKey, Inventory, type OwnedFurniture } from './inventory.ts';
 export { findClothes, type Mannequin, readMannequin, wearClothes } from './mannequin.ts';
-export { Music, type MusicTrack, type Playback, type Playlist, type Song } from './music.ts';
+export { Music, type MusicTrack, type Playback, type Playlist, type Song, type SongPreview } from './music.ts';
 export * from './marketplace.ts';
 export { type MoodLight, type MoodLightPreset, readMoodLight } from './mood-light.ts';
 export { isMoving, locate, type Movement, type Position, STEP_MILLISECONDS } from './movement.ts';

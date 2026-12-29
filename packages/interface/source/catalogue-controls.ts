@@ -7,6 +7,7 @@ import type { FurniturePainterLoader } from './furniture-painter.ts';
 import type { GroupControls } from './group-controls.ts';
 import type { LinkControls } from './link-controls.ts';
 import type { MarketplaceControls } from './marketplace-controls.ts';
+import type { MusicControls } from './music-controls.ts';
 import type { ProductPreviewOpener } from './product-preview.ts';
 import type { RecyclerControls } from './recycler-controls.ts';
 import type { RoomEventControls } from './room-event-controls.ts';
@@ -52,6 +53,7 @@ export interface CatalogueControls {
   readonly groups: GroupControls;
   readonly links: LinkControls;
   readonly market: MarketplaceControls;
+  readonly music: MusicControls;
   readonly purse: Purse;
   readonly recycling: RecyclerControls;
   readonly events: RoomEventControls;

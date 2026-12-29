@@ -15,6 +15,7 @@ export interface OwnedFurniture extends FurnitureReference {
 }
 
 const POSTER_CATEGORY = 6;
+export const DISC_CATEGORY = 8;
 
 export const findStackKey = ({
   canStack,
@@ -27,7 +28,7 @@ export const findStackKey = ({
   typeId,
 }: OwnedFurniture): string => {
   if (!canStack) return `${id}`;
-  const look = category === POSTER_CATEGORY ? state : (groupLook?.id ?? seedRarity ?? '');
+  const look = category === POSTER_CATEGORY || category === DISC_CATEGORY ? state : (groupLook?.id ?? seedRarity ?? '');
   return `${kind}:${typeId}:${look}`;
 };
 

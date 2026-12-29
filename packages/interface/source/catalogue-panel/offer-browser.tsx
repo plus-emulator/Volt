@@ -11,6 +11,7 @@ import { OfferContents } from './offer-contents.tsx';
 import { OfferFooter } from './offer-footer.tsx';
 import { OfferPreview } from './offer-preview.tsx';
 
+const SONG_LAYOUT = 'soundmachine';
 const CELL_WIDTH = 56;
 const CELL_HEIGHT = 76;
 
@@ -46,6 +47,7 @@ export const OfferBrowser = (props: OfferBrowserProps) => {
             contents={shownOffer().products.length > 1 && <OfferContents offer={shownOffer()} describe={describer()} />}
             controls={props.controls}
             groupLook={props.groupChoice?.group()}
+            songKey={props.page.layout === SONG_LAYOUT ? shownOffer().products[0]?.variant : undefined}
           />
         )}
       </Show>

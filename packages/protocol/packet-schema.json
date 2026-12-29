@@ -2723,6 +2723,13 @@
         "tracks": "MusicTrack[]"
       }
     },
+    "officialSongFound": {
+      "header": 1699,
+      "fields": {
+        "code": "string",
+        "songId": "integer"
+      }
+    },
     "songStarted": {
       "header": 2770,
       "fields": {
@@ -5495,6 +5502,12 @@
     "requestDiscs": {
       "header": 3267,
       "fields": {}
+    },
+    "requestOfficialSong": {
+      "header": 3566,
+      "fields": {
+        "code": "string"
+      }
     },
     "requestCurrentSong": {
       "header": 2384,

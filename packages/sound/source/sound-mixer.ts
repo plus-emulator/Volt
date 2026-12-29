@@ -5,6 +5,7 @@ const LOUDEST_VOLUME = 100;
 
 interface SoundStart {
   readonly channel: SoundChannel;
+  readonly fader?: GainNode | undefined;
   readonly startsAt?: number;
   readonly offset?: number;
 }
@@ -36,9 +37,15 @@ export class SoundMixer {
     return this.#context.resume();
   }
 
-  start(buffer: AudioBuffer, { channel, offset = 0, startsAt = 0 }: SoundStart): AudioBufferSourceNode {
+  createFader(channel: SoundChannel): GainNode {
+    const fader = new GainNode(this.#context);
+    fader.connect(this.#channels[channel]);
+    return fader;
+  }
+
+  start(buffer: AudioBuffer, { channel, fader, offset = 0, startsAt = 0 }: SoundStart): AudioBufferSourceNode {
     const source = new AudioBufferSourceNode(this.#context, { buffer });
-    source.connect(this.#channels[channel]);
+    source.connect(fader ?? this.#channels[channel]);
     source.addEventListener('ended', () => this.#finish(source));
     this.#playing.add(source);
     source.start(startsAt, offset);

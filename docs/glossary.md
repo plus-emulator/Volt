@@ -91,6 +91,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | bundle          | One file with the art and description of a thing   | package, library   |
 | shared bundle   | A bundle `hh_human_*` with many garments           | collection         |
 | purpose         | What using a piece of furniture does               | logic, type        |
+| song preview    | A part of a song that plays before a player buys   | sample, demo       |
 | content         | What a piece of furniture shows when used          | widget, data       |
 | note            | A small paper on a wall that holds a text          | sticky, post-it    |
 | plaque          | The engraved metal sheet of a trophy               | sign, certificate  |

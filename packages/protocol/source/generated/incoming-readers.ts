@@ -2742,6 +2742,8 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
 
     [1308, (reader) => ({ kind: 'discsListed', tracks: reader.readList(readMusicTrack) })],
 
+    [1699, (reader) => ({ kind: 'officialSongFound', code: reader.readString(), songId: reader.readInteger() })],
+
     [
       2770,
       (reader) => ({

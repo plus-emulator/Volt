@@ -2,6 +2,7 @@ import type { Room } from './room.ts';
 
 export interface Song {
   readonly id: number;
+  readonly code: string;
   readonly title: string;
   readonly creator: string;
   readonly arrangement: string;
@@ -26,6 +27,14 @@ export interface Playback {
   readonly startedAt: number;
 }
 
+export interface SongPreview {
+  readonly songId: number;
+  readonly startedAt: number;
+  readonly endsAt: number;
+}
+
+const PREVIEW_MILLISECONDS = 40_000;
+const LONGEST_SKIPPED_INTRO = 15_000;
 const TOLERATED_DRIFT_MILLISECONDS = 1000;
 
 export class Music {
@@ -34,6 +43,7 @@ export class Music {
   #playlist: Playlist | undefined;
   #discs: readonly MusicTrack[] = [];
   #playback: Playback | undefined;
+  #preview: SongPreview | undefined;
   readonly #listeners = new Set<() => void>();
 
   constructor(room: Room) {
@@ -56,6 +66,10 @@ export class Music {
 
   get playback(): Playback | undefined {
     return this.#playback;
+  }
+
+  get preview(): SongPreview | undefined {
+    return this.#preview;
   }
 
   subscribe(listener: () => void): () => void {
@@ -104,10 +118,24 @@ export class Music {
     this.#announce();
   }
 
-  askForUnknownSongs(): readonly number[] {
+  startPreview({ id, milliseconds }: Song, now: number): void {
+    const skippedIntro = Math.min(LONGEST_SKIPPED_INTRO, Math.max(0, milliseconds - PREVIEW_MILLISECONDS));
+    const startedAt = now - skippedIntro;
+    this.#preview = { songId: id, startedAt, endsAt: Math.min(now + PREVIEW_MILLISECONDS, startedAt + milliseconds) };
+    this.#announce();
+  }
+
+  readonly endPreview = (): void => {
+    if (!this.#preview) return;
+    this.#preview = undefined;
+    this.#announce();
+  };
+
+  askForUnknownSongs(offeredSongId = 0): readonly number[] {
     const tracks = [...(this.#playlist?.tracks ?? []), ...this.#discs];
     const playedIds = this.#playback ? [this.#playback.songId, this.#playback.nextSongId] : [];
-    const unknownIds = new Set([...playedIds, ...tracks.map(({ songId }) => songId)]).difference(this.#askedSongIds);
+    const wantedIds = [...playedIds, ...tracks.map(({ songId }) => songId), offeredSongId];
+    const unknownIds = new Set(wantedIds.filter((songId) => songId > 0)).difference(this.#askedSongIds);
     for (const songId of unknownIds) this.#askedSongIds.add(songId);
     return [...unknownIds];
   }
@@ -117,6 +145,7 @@ export class Music {
     this.#askedSongIds.clear();
     this.#playlist = undefined;
     this.#discs = [];
+    this.#preview = undefined;
     this.stop();
   }
 

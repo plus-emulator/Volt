@@ -188,7 +188,7 @@ export class HotelSession {
     applyPacket(this.#options.world, packet);
     this.community.follow(packet);
     this.companions.follow(packet);
-    this.music.follow(packet.kind);
+    this.music.follow(packet);
     this.progress.follow(packet.kind);
     this.wired.follow(packet);
     this.snowstorm.follow(packet.kind);

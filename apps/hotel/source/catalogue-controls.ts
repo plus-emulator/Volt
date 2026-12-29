@@ -73,6 +73,7 @@ export const createCatalogueControls = (sources: CatalogueSources): CatalogueCon
     groups: sources.groups,
     links: sources.links,
     market: sources.market,
+    music: session.music,
     purse,
     recycling: sources.recycling,
     events: { roomEvents: sources.roomEvents, commands: session.shop.roomEvents },
