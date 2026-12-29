@@ -1,6 +1,7 @@
-import { createEffect, type Element as SolidElement, onSettled } from 'solid-js';
+import { type Element as SolidElement, onSettled } from 'solid-js';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import styles from './chat-bar.module.css';
+import { showTypingSign } from './show-typing-sign.ts';
 import { type ChatControls, takeChatKey } from './take-chat-key.ts';
 
 interface ChatBarProps extends ChatControls {
@@ -19,12 +20,7 @@ export const ChatBar = (props: ChatBarProps) => {
     if (key.length === 1 && !ctrlKey && !metaKey && !isTypingElsewhere()) field.focus();
   };
 
-  createEffect(
-    () => field.text() !== '',
-    (isTyping, wasTyping) => {
-      if (isTyping !== (wasTyping ?? false)) avatar.showTyping(isTyping);
-    },
-  );
+  showTypingSign(field, avatar.showTyping);
 
   onSettled(() => {
     document.addEventListener('keydown', focusField);

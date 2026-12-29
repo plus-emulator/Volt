@@ -53,6 +53,7 @@ export const RoomInterface = (props: RoomInterfaceProps) => {
           avatar={props.avatar}
           contributions={props.contributions}
           field={props.chatField}
+          selection={props.selection}
           readCommand={props.readChatCommand}
         >
           <OpenHabbiconPicker controls={props.habbicons} onChoose={props.habbicons.commands.use} />

@@ -5,11 +5,14 @@ interface ChatLine {
   readonly volume: Speech['volume'];
 }
 
-const SHOUT_COMMAND = ':shout ';
-const WHISPER_COMMAND = ':whisper ';
+const SHOUT_COMMAND = ':shout';
+export const WHISPER_COMMAND = ':whisper';
 
 export const readChatLine = (line: string, isShouted: boolean): ChatLine => {
-  if (line.startsWith(WHISPER_COMMAND)) return { text: line.slice(WHISPER_COMMAND.length), volume: 'whisper' };
-  if (line.startsWith(SHOUT_COMMAND)) return { text: line.slice(SHOUT_COMMAND.length), volume: 'shout' };
+  const [command = '', listenerName, ...words] = line.split(' ');
+  if (command === WHISPER_COMMAND) {
+    return { text: words.length > 0 ? `${listenerName} ${words.join(' ')}` : '', volume: 'whisper' };
+  }
+  if (command === SHOUT_COMMAND) return { text: line.slice(SHOUT_COMMAND.length + 1), volume: 'shout' };
   return { text: line, volume: isShouted ? 'shout' : 'talk' };
 };
