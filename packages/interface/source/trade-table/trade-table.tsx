@@ -33,6 +33,7 @@ export const TradeTable = (props: TradeTableProps) => {
           onOffer={props.commands.offer}
         />
       </Show>
+      <output class={styles['advice']}>{props.advice}</output>
       <div class={styles['offers']}>
         <TradeOffer
           traderName="You"
@@ -47,7 +48,6 @@ export const TradeTable = (props: TradeTableProps) => {
           )}
         </Show>
       </div>
-      <output class={styles['advice']}>{props.advice}</output>
       <div class={styles['commands']}>
         <TradeCommands
           commands={props.commands}

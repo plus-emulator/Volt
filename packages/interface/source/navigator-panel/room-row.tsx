@@ -2,7 +2,6 @@ import type { RoomListing } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { NavigatorControls } from '../navigator-controls.ts';
-import { PushButton } from '../push-button/push-button.tsx';
 import { RoomCard } from '../room-card/room-card.tsx';
 import { RoomPicture } from '../room-picture/room-picture.tsx';
 import styles from './room-row.module.css';
@@ -64,13 +63,15 @@ export const RoomRow = (props: RoomRowProps) => {
             {(label) => <ArtIcon name={props.listing.access} title={label()} />}
           </Show>
         </button>
-        <PushButton
-          label={`About ${props.listing.name}`}
-          isPressed={isCardOpen()}
-          onPress={() => setIsCardOpen((isOpen) => !isOpen)}
+        <button
+          class={styles['about']}
+          type="button"
+          aria-label={`About ${props.listing.name}`}
+          aria-pressed={isCardOpen() ? 'true' : 'false'}
+          onClick={() => setIsCardOpen((isOpen) => !isOpen)}
         >
           <ArtIcon name="room-card" title="i" />
-        </PushButton>
+        </button>
       </div>
       <Show when={isCardOpen()}>
         <RoomCard listing={props.listing} controls={props.controls} />
