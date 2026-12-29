@@ -2,8 +2,8 @@
   .row {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(var(--badge-columns, 5), 2.625rem);
-    grid-auto-rows: 2.625rem;
+    grid-template-columns: repeat(var(--badge-columns, 5), max(2.625rem, var(--size-control)));
+    grid-auto-rows: max(2.625rem, var(--size-control));
     gap: 0.0625rem;
   }
 
@@ -25,16 +25,18 @@
   }
 
   .note {
+    --color-placeholder: #5a6066;
+
     position: absolute;
     inset: var(--badge-note-inset, calc(100% + 0.25rem) auto auto 0);
     z-index: 1;
     box-sizing: border-box;
-    inline-size: 11rem;
+    inline-size: min(11rem, 100vi - 13rem);
     padding: 0.5rem;
     border: 0.0625rem solid var(--color-field-border);
     border-radius: var(--radius-field);
-    background: var(--color-panel);
-    color: #000;
+    background: var(--color-speech);
+    color: var(--color-text-on-bubble);
     pointer-events: none;
   }
 }
