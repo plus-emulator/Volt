@@ -16,7 +16,7 @@
 
   .empty {
     margin: 0.0625rem;
-    background: #cfcfca;
+    background: var(--color-well);
     border-radius: 0.25rem;
   }
 }

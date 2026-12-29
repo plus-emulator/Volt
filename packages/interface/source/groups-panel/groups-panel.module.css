@@ -20,8 +20,8 @@
     gap: 0.25rem;
     margin-inline: -0.5rem;
     padding: 0.75rem 1rem;
-    border: 0.125rem solid #486f81;
-    background: #235061;
+    border: 0.125rem solid var(--color-group-header-edge);
+    background: var(--color-group-header);
     color: #eaf4f5;
   }
 
@@ -46,7 +46,7 @@
     margin: 0;
     padding: 0.375rem;
     border-radius: 0.375rem;
-    background: #d6d7ce;
+    background: var(--color-well);
     overflow-y: auto;
     list-style: none;
   }

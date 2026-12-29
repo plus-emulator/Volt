@@ -20,6 +20,8 @@
     --color-chosen: #63c5e9;
     --color-chosen-edge: #82d1ed;
     --color-shop-header: #0e3f52;
+    --color-group-header: #235061;
+    --color-group-header-edge: #486f81;
     --color-bubble: #dfdfdf;
     --color-speech: #dfdfdf;
     --color-bubble-shine: #fff;
@@ -31,6 +33,9 @@
     --color-bar: rgb(46 45 41 / 85%);
     --color-bar-edge: #3b3933;
     --color-friend-tab: #3a7349;
+    --color-blue-team: #1077ac;
+    --color-red-team: #c93c2e;
+    --color-snow: #dcf3f8;
     --color-focus: #ffd94a;
     --color-accepted: #3f8a3c;
     --color-alert: #b3261e;

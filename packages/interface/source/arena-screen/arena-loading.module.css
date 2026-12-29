@@ -7,13 +7,13 @@
     align-items: center;
     gap: 1rem;
     padding-block-start: 6.5rem;
-    background: var(--icon-snowstorm-sky) top center no-repeat #dcf3f8;
+    background: var(--icon-snowstorm-sky) top center no-repeat var(--color-snow);
   }
 
   .title,
   .name {
     margin: 0;
-    color: #1077ac;
+    color: var(--color-blue-team);
   }
 
   .players {

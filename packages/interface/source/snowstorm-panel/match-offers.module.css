@@ -14,7 +14,7 @@
   }
 
   .number {
-    color: #1077ac;
+    color: var(--color-blue-team);
     font-size: 1.25rem;
   }
 

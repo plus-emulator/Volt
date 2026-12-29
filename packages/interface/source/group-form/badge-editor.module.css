@@ -16,6 +16,6 @@
   .parts {
     block-size: 16rem;
     border-radius: 0.375rem;
-    background: #d6d7ce;
+    background: var(--color-well);
   }
 }

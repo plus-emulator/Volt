@@ -46,7 +46,7 @@
     border-radius: 50%;
     color: #fff;
     font-size: 1.5rem;
-    text-shadow: 0 0 0.1875rem #1077ac;
+    text-shadow: 0 0 0.1875rem var(--color-blue-team);
 
     &[data-turn="gained"] {
       --flash: #b7ff4b;

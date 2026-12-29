@@ -5,8 +5,8 @@
     align-items: start;
     gap: 0.875rem;
     padding: 0.625rem 0.75rem;
-    border: 0.125rem solid #486f81;
-    background: #235061;
+    border: 0.125rem solid var(--color-group-header-edge);
+    background: var(--color-group-header);
     color: #c3d8df;
   }
 

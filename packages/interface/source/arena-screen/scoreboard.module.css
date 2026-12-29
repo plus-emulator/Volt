@@ -22,28 +22,28 @@
   .blue {
     inset-inline-start: 1.8125rem;
     text-shadow:
-      0 0 0.1875rem #1077ac,
-      0 0 0.1875rem #1077ac;
+      0 0 0.1875rem var(--color-blue-team),
+      0 0 0.1875rem var(--color-blue-team);
   }
 
   .red {
     inset-inline-start: 6.5rem;
     text-shadow:
-      0 0 0.1875rem #c93c2e,
-      0 0 0.1875rem #c93c2e;
+      0 0 0.1875rem var(--color-red-team),
+      0 0 0.1875rem var(--color-red-team);
   }
 
   .time {
     position: absolute;
     inset-block-end: 0.875rem;
     inset-inline: 0;
-    color: #1077ac;
+    color: var(--color-blue-team);
     font-size: 1.625rem;
     font-variant-numeric: tabular-nums;
     font-weight: bold;
 
     &[data-hurry] {
-      color: #c93c2e;
+      color: var(--color-red-team);
     }
   }
 }

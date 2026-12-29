@@ -17,13 +17,13 @@
     padding: 0.75rem;
     border: 0.125rem solid #fff;
     border-radius: 0.75rem;
-    background: #dcf3f8;
+    background: var(--color-snow);
     overflow-y: auto;
   }
 
   .title {
     margin: 0;
-    color: #1077ac;
+    color: var(--color-blue-team);
     font-size: 1.5rem;
     text-align: center;
   }

@@ -9,7 +9,7 @@
     block-size: 31rem;
     max-block-size: calc(100dvb - 9rem);
     padding: 6.5rem 0.75rem 0.5rem;
-    background: var(--icon-snowstorm-sky) top center no-repeat #dcf3f8;
+    background: var(--icon-snowstorm-sky) top center no-repeat var(--color-snow);
     overflow: auto;
 
     & p,
@@ -19,7 +19,7 @@
   }
 
   .headline {
-    color: #1077ac;
+    color: var(--color-blue-team);
     font-size: 1.25rem;
     text-align: center;
   }

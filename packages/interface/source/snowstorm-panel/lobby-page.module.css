@@ -12,7 +12,7 @@
   }
 
   .status {
-    color: #1077ac;
+    color: var(--color-blue-team);
     font-size: 1rem;
     font-weight: bold;
     text-align: center;

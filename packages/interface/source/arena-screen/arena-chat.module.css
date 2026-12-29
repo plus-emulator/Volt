@@ -34,14 +34,14 @@
     gap: 0.375rem;
     max-inline-size: 100%;
     padding-inline-end: 0.625rem;
-    border: 0.0625rem solid #1077ac;
+    border: 0.0625rem solid var(--color-blue-team);
     border-radius: var(--radius-bubble);
     background: #e4f3ff;
     overflow-wrap: anywhere;
     animation: fade-speech 0.5s ease-in 7s forwards;
 
     &[data-team="2"] {
-      border-color: #c93c2e;
+      border-color: var(--color-red-team);
       background: #ffe9e7;
     }
 
