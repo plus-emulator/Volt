@@ -28,6 +28,7 @@ export const startHotel = async (container: Element): Promise<void> => {
     `${assetUrl}/packed/floor-editor.css`,
   );
   addPanelArt(world.contents, ({ shown }) => shown !== undefined, `${assetUrl}/packed/furniture.css`);
+  addPanelArt(world.progress, ({ achievements }) => achievements !== undefined, `${assetUrl}/packed/progress.css`);
   const names = loadFurnitureNames(`${assetUrl}/packed/furniture-names.txt`);
   const loadDescriber = () =>
     loadFurnitureDescriber({ names, titlesUrl: `${assetUrl}/packed/furniture-titles.txt`, iconUrl: furnitureIconUrl });
