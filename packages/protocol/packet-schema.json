@@ -1183,7 +1183,10 @@
         "isReserved": "boolean",
         "respectsReceived": "integer",
         "respectsLeft": "integer",
-        "scratchesLeft": "integer"
+        "scratchesLeft": "integer",
+        "hasFriendStream": "boolean",
+        "lastOnlineAt": "string",
+        "canChangeName": "boolean"
       }
     },
     "roomDescribed": {
@@ -3036,6 +3039,21 @@
       "header": 2253,
       "fields": {
         "codes": "string[]"
+      }
+    },
+    "nameChecked": {
+      "header": 2533,
+      "fields": {
+        "outcome": "integer",
+        "name": "string",
+        "suggestions": "string[]"
+      }
+    },
+    "nameChanged": {
+      "header": 1747,
+      "fields": {
+        "outcome": "integer",
+        "name": "string"
       }
     }
   },
@@ -5028,6 +5046,24 @@
       "fields": {
         "code": "string",
         "viewMode": "integer"
+      }
+    },
+    "checkName": {
+      "header": 3866,
+      "fields": {
+        "name": "string"
+      }
+    },
+    "changeName": {
+      "header": 998,
+      "fields": {
+        "name": "string"
+      }
+    },
+    "keepCameraStill": {
+      "header": 1951,
+      "fields": {
+        "isStill": "boolean"
       }
     }
   }

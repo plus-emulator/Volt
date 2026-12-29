@@ -30,6 +30,7 @@ export class Preferences {
   #volumes: Volumes = { hotel: 100, furniture: 100, music: 100, wired: 100 };
   #isIgnoringInvitations = false;
   #onlineNotice: OnlineNotice = 'everyone';
+  #isCameraStill = false;
   #chatDisplay: ChatDisplay = { bubbleWidth: 'normal', isLineByLine: false, speed: 'normal', textSize: 0 };
   #allowedBubbleStyles: ReadonlySet<number> = new Set();
   #bubbleStyle: number | undefined;
@@ -45,6 +46,10 @@ export class Preferences {
 
   get onlineNotice(): OnlineNotice {
     return this.#onlineNotice;
+  }
+
+  get isCameraStill(): boolean {
+    return this.#isCameraStill;
   }
 
   get chatDisplay(): ChatDisplay {
@@ -76,6 +81,11 @@ export class Preferences {
 
   chooseOnlineNotice(onlineNotice: OnlineNotice): void {
     this.#onlineNotice = onlineNotice;
+    this.#announce();
+  }
+
+  keepCameraStill(isStill: boolean): void {
+    this.#isCameraStill = isStill;
     this.#announce();
   }
 

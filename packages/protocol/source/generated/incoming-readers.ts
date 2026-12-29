@@ -1291,6 +1291,9 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
         respectsReceived: reader.readInteger(),
         respectsLeft: reader.readInteger(),
         scratchesLeft: reader.readInteger(),
+        hasFriendStream: reader.readBoolean(),
+        lastOnlineAt: reader.readString(),
+        canChangeName: reader.readBoolean(),
       }),
     ],
 
@@ -2914,5 +2917,17 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
     [2575, (reader) => ({ kind: 'savedSearchesListed', searches: reader.readList(readSavedSearch) })],
 
     [2253, (reader) => ({ kind: 'foldedSectionsListed', codes: reader.readList((entry) => entry.readString()) })],
+
+    [
+      2533,
+      (reader) => ({
+        kind: 'nameChecked',
+        outcome: reader.readInteger(),
+        name: reader.readString(),
+        suggestions: reader.readList((entry) => entry.readString()),
+      }),
+    ],
+
+    [1747, (reader) => ({ kind: 'nameChanged', outcome: reader.readInteger(), name: reader.readString() })],
   ],
 );

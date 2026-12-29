@@ -10,5 +10,6 @@ export interface PreferenceControls {
   readonly chooseTextSize: (textSize: number) => void;
   readonly chooseBubbleStyle: (bubbleStyle: number) => void;
   readonly loadChoosableBubbles: () => Promise<readonly number[]>;
+  readonly keepCameraStill: (isStill: boolean) => void;
   readonly ignoreInvitations: (isIgnoring: boolean) => void;
 }

@@ -13,7 +13,16 @@ import type {
 } from '@volt/interface';
 import type { RoomScene } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
-import type { Announcements, Catalogue, FurnitureContents, Inventory, OwnedCompanion, Player, Room } from '@volt/world';
+import type {
+  Announcements,
+  Catalogue,
+  FurnitureContents,
+  Inventory,
+  OwnedCompanion,
+  Player,
+  Preferences,
+  Room,
+} from '@volt/world';
 import { type Accessor, createSignal } from 'solid-js';
 import { createBuildingControls } from './building-controls.ts';
 import { createContentsControls } from './contents-controls.ts';
@@ -33,6 +42,7 @@ interface StageSources {
   readonly figure: FigureControls;
   readonly room: Room;
   readonly player: Player;
+  readonly preferences: Preferences;
   readonly contents: FurnitureContents;
   readonly inventory: Inventory;
   readonly session: HotelSession;
@@ -68,11 +78,12 @@ const createPainterLoader =
   };
 
 export const createRoomStage = (sources: StageSources): RoomStage => {
-  const { artSources, inventory, room, session } = sources;
+  const { artSources, inventory, player, preferences, room, session } = sources;
   const [panelRequest, setPanelRequest] = createSignal<PanelRequest>();
   const art = new RoomArt(artSources);
   const { roomCanvas, view } = createRoomView(room, art);
   const { scene } = roomCanvas;
+  roomCanvas.keepInView(() => (preferences.isCameraStill ? 0 : (player.details?.id ?? 0)));
   const builder = new RoomBuilder({ room, inventory, session, scene });
   const openPanel = (name: PanelName): void => {
     setPanelRequest({ name });

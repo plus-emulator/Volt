@@ -26,8 +26,9 @@ const ONLINE_NOTICE_OPTIONS: readonly SelectOption<OnlineNotice>[] = [
 ];
 
 export const SettingsPanel = (props: SettingsPanelProps) => {
-  const { chooseOnlineNotice, ignoreInvitations, preferences } = props.controls;
+  const { chooseOnlineNotice, ignoreInvitations, keepCameraStill, preferences } = props.controls;
   const isIgnoringInvitations = followSource(preferences, (source) => source.isIgnoringInvitations);
+  const isCameraStill = followSource(preferences, (source) => source.isCameraStill);
   const onlineNotice = followSource(preferences, (source) => source.onlineNotice);
   const settings = followSource(props.settings, ({ entries }) => entries);
   return (
@@ -43,6 +44,13 @@ export const SettingsPanel = (props: SettingsPanelProps) => {
         </SettingsGroup>
         <SettingsGroup title="Chat">
           <ChatSettings controls={props.controls} />
+        </SettingsGroup>
+        <SettingsGroup title="Room">
+          <CheckField
+            title="Move the room along when I walk"
+            isChecked={!isCameraStill()}
+            onChange={(isMoving) => keepCameraStill(!isMoving)}
+          />
         </SettingsGroup>
         <SettingsGroup title="Friends">
           <SelectField

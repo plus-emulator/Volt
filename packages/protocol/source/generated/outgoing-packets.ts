@@ -1695,3 +1695,12 @@ export const encodeChangeSectionView = (packet: {
   readonly code: string;
   readonly viewMode: number;
 }): Uint8Array<ArrayBuffer> => new PacketWriter(822).writeString(packet.code).writeInteger(packet.viewMode).finish();
+
+export const encodeCheckName = (packet: { readonly name: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3866).writeString(packet.name).finish();
+
+export const encodeChangeName = (packet: { readonly name: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(998).writeString(packet.name).finish();
+
+export const encodeKeepCameraStill = (packet: { readonly isStill: boolean }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1951).writeBoolean(packet.isStill).finish();

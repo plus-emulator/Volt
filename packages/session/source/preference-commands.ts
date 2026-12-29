@@ -4,6 +4,7 @@ import {
   encodeChooseBubbleStyle,
   encodeChooseOnlineNotice,
   encodeIgnoreInvitations,
+  encodeKeepCameraStill,
   encodeRequestPreferences,
 } from '@volt/protocol';
 import {
@@ -61,6 +62,11 @@ export class PreferenceCommands {
   readonly chooseBubbleStyle = (styleId: number): void => {
     this.preferences.chooseBubbleStyle(styleId);
     this.#send(encodeChooseBubbleStyle({ styleId, textSize: this.preferences.chatDisplay.textSize }));
+  };
+
+  readonly keepCameraStill = (isStill: boolean): void => {
+    this.preferences.keepCameraStill(isStill);
+    this.#send(encodeKeepCameraStill({ isStill }));
   };
 
   readonly ignoreInvitations = (isIgnoring: boolean): void => {

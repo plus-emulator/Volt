@@ -1224,6 +1224,9 @@ export interface PlayerDescribedPacket {
   readonly respectsReceived: number;
   readonly respectsLeft: number;
   readonly scratchesLeft: number;
+  readonly hasFriendStream: boolean;
+  readonly lastOnlineAt: string;
+  readonly canChangeName: boolean;
 }
 
 export interface RoomDescribedPacket {
@@ -2866,6 +2869,19 @@ export interface FoldedSectionsListedPacket {
   readonly codes: readonly string[];
 }
 
+export interface NameCheckedPacket {
+  readonly kind: 'nameChecked';
+  readonly outcome: number;
+  readonly name: string;
+  readonly suggestions: readonly string[];
+}
+
+export interface NameChangedPacket {
+  readonly kind: 'nameChanged';
+  readonly outcome: number;
+  readonly name: string;
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -3161,4 +3177,6 @@ export type IncomingPacket =
   | QuickPollFinishedPacket
   | CarriedItemReceivedPacket
   | SavedSearchesListedPacket
-  | FoldedSectionsListedPacket;
+  | FoldedSectionsListedPacket
+  | NameCheckedPacket
+  | NameChangedPacket;

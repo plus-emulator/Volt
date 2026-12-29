@@ -1,11 +1,17 @@
 import type { RoomView } from '@volt/interface';
 import { type Point, projectPosition, RoomScene } from '@volt/scene';
 import { type Camera, RoomRenderer } from '@volt/webgl';
-import type { Avatar, Position, Room, Viewpoint } from '@volt/world';
+import { type Avatar, findPlayerAvatar, type Position, type Room, type Viewpoint } from '@volt/world';
 import { DrawSchedule } from './draw-schedule.ts';
 import { findHeadHeight } from './find-head-height.ts';
 import { locateViewpoint } from './locate-viewpoint.ts';
 import type { RoomArt } from './room-art.ts';
+
+const EDGE_SHARE = 0.25;
+const NO_PLAYER = 0;
+
+const findExcess = (place: number, size: number): number =>
+  place - Math.min(Math.max(place, size * EDGE_SHARE), size * (1 - EDGE_SHARE));
 
 export class RoomCanvas {
   readonly element = document.createElement('canvas');
@@ -17,6 +23,8 @@ export class RoomCanvas {
   readonly #schedule = new DrawSchedule((now) => this.#draw(now));
   readonly #followers = new Set<() => void>();
   #pan: Point = { x: 0, y: 0 };
+  #findKeptPlayer = (): number => NO_PLAYER;
+  #keptPoint: Point | undefined;
   #cssPixelsPerPixel = 1;
 
   constructor(room: Room, art: RoomArt, onCameraMove: (cameraShift: Point) => void) {
@@ -53,6 +61,10 @@ export class RoomCanvas {
       },
     });
   };
+
+  keepInView(findPlayer: () => number): void {
+    this.#findKeptPlayer = findPlayer;
+  }
 
   attachTo(container: Element): void {
     container.prepend(this.element);
@@ -100,6 +112,19 @@ export class RoomCanvas {
     return () => this.#followers.delete(follow);
   };
 
+  #followKeptPlayer(): void {
+    const avatar = findPlayerAvatar(this.#room.avatars, this.#findKeptPlayer());
+    const point = avatar && this.scene.findAvatarPoint(avatar.roomIndex);
+    const hasMoved = point?.x !== this.#keptPoint?.x || point?.y !== this.#keptPoint?.y;
+    this.#keptPoint = point;
+    if (!point || !hasMoved) return;
+    const camera = this.#placeCamera();
+    this.#pan = {
+      x: this.#pan.x - findExcess(point.x + camera.x, this.element.width),
+      y: this.#pan.y - findExcess(point.y + camera.y, this.element.height),
+    };
+  }
+
   #locateHead({ accountId, kind }: Pick<Avatar, 'accountId' | 'kind'>): Point | undefined {
     const avatar = this.#room.avatars.values().find((other) => other.kind === kind && other.accountId === accountId);
     const point = avatar && this.scene.findAvatarPoint(avatar.roomIndex);
@@ -131,6 +156,7 @@ export class RoomCanvas {
 
   #draw(now: number): number {
     this.scene.update(now);
+    this.#followKeptPlayer();
     const camera = this.#placeCamera();
     this.#renderer.draw(this.scene, camera);
     this.#onCameraMove({ x: camera.x * this.#cssPixelsPerPixel, y: camera.y * this.#cssPixelsPerPixel });

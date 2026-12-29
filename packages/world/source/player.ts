@@ -6,12 +6,22 @@ export interface PlayerDetails {
   readonly motto: string;
   readonly respectsLeft: number;
   readonly scratchesLeft: number;
+  readonly canChangeName: boolean;
+}
+
+export type NameVerdict = 'free' | 'short' | 'long' | 'invalid' | 'taken';
+
+export interface NameCheck {
+  readonly name: string;
+  readonly verdict: NameVerdict;
+  readonly suggestions: readonly string[];
 }
 
 export class Player {
   #details: PlayerDetails | undefined;
   #isClubMember = false;
   #ignoredIds: ReadonlySet<number> = new Set();
+  #nameCheck: NameCheck | undefined;
   #permissions: ReadonlySet<string> = new Set();
   readonly #listeners = new Set<() => void>();
 
@@ -25,6 +35,10 @@ export class Player {
 
   get ignoredIds(): ReadonlySet<number> {
     return this.#ignoredIds;
+  }
+
+  get nameCheck(): NameCheck | undefined {
+    return this.#nameCheck;
   }
 
   get permissions(): ReadonlySet<string> {
@@ -48,6 +62,16 @@ export class Player {
 
   changeFigure(figure: string, gender: string): void {
     if (this.#details) this.describe({ ...this.#details, figure, gender });
+  }
+
+  checkName(nameCheck: NameCheck): void {
+    this.#nameCheck = nameCheck;
+    this.#announce();
+  }
+
+  changeName(name: string): void {
+    this.#nameCheck = undefined;
+    if (this.#details) this.describe({ ...this.#details, name, canChangeName: false });
   }
 
   spendRespect(): void {

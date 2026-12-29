@@ -8,6 +8,7 @@ import { RelationshipList } from '../relationship-list/relationship-list.tsx';
 import type { RoomView } from '../room-view.ts';
 import { SelectionCard } from '../selection-card/selection-card.tsx';
 import styles from './avatar-card.module.css';
+import { ChangeName } from './change-name.tsx';
 import { MottoField } from './motto-field.tsx';
 
 interface AvatarCardProps {
@@ -54,6 +55,9 @@ export const AvatarCard = (props: AvatarCardProps) => {
           <MottoField motto={props.target.motto} onChange={avatar.changeMotto} />
         </Show>
       </div>
+      <Show when={props.isOwnAvatar}>
+        <ChangeName avatar={avatar} player={props.people.player} />
+      </Show>
       <p class={styles['score']}>
         Achievement score: <span>{props.target.achievementScore}</span>
       </p>

@@ -151,7 +151,7 @@ export { type NewThingId, type NewThingKind, NewThings } from './new-things.ts';
 export * from './navigator.ts';
 export { type NamedPlayer, Ownership, type SettingsRefusal } from './ownership.ts';
 export { findPrintId, findRoomPicturePath, findThumbnailPath, type Photo, readPhoto } from './photo.ts';
-export { Player, type PlayerDetails } from './player.ts';
+export * from './player.ts';
 export { OpenGroup } from './open-group.ts';
 export {
   BUBBLE_WIDTHS,

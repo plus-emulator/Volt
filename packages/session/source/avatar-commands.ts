@@ -1,4 +1,6 @@
 import {
+  encodeChangeName,
+  encodeCheckName,
   encodeChangeMotto,
   encodeChangePosture,
   encodeDance,
@@ -72,6 +74,14 @@ export class AvatarCommands {
 
   readonly changeMotto = (motto: string): void => {
     this.#send(encodeChangeMotto({ motto }));
+  };
+
+  readonly checkName = (name: string): void => {
+    this.#send(encodeCheckName({ name }));
+  };
+
+  readonly changeName = (name: string): void => {
+    this.#send(encodeChangeName({ name }));
   };
 
   readonly respect = (accountId: number): void => {

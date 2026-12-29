@@ -9,5 +9,7 @@ export interface AvatarControls {
   readonly dropCarriedItem: () => void;
   readonly giveCarriedItem: (accountId: number) => void;
   readonly changeMotto: (motto: string) => void;
+  readonly checkName: (name: string) => void;
+  readonly changeName: (name: string) => void;
   readonly respect: (accountId: number) => void;
 }

@@ -15,6 +15,7 @@ export const createPreferenceControls = (
     theme: createThemeControls(themes),
     saveVolumes: preferences.saveVolumes,
     chooseOnlineNotice: preferences.chooseOnlineNotice,
+    keepCameraStill: preferences.keepCameraStill,
     ignoreInvitations: preferences.ignoreInvitations,
     changeChatDisplay: preferences.changeChatDisplay,
     chooseTextSize: preferences.chooseTextSize,
