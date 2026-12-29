@@ -47,7 +47,7 @@ const NOTICE_DESCRIBERS: NoticeDescribers = {
     return { message: `${giverName} gave you: ${titles.get(`handitem${itemId}`) ?? 'something'}` };
   },
   renamed: ({ name }) => ({ message: `Your name is now ${name}.` }),
-  friendOnline: ({ name }) => ({ message: `${name} is online.` }),
+  friendOnline: ({ figure, name }) => ({ message: `${name} is online`, figure }),
   clubGiftsReady: ({ giftCount }, { controls }) => ({
     message: `You can choose ${giftCount === 1 ? 'a club gift' : `${giftCount} club gifts`}. Press here to see them.`,
     onPress: () => controls.links.follow(CLUB_GIFTS_LINK),

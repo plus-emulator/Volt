@@ -75,7 +75,7 @@ const announceArrival = ({ announcements, friends, preferences }: FriendsWorld, 
   const isWanted =
     preferences.onlineNotice === 'everyone' ||
     (preferences.onlineNotice === 'relationships' && friend.relationship !== 'none');
-  if (isArriving && isWanted) announcements.add({ kind: 'friendOnline', name: friend.name });
+  if (isArriving && isWanted) announcements.add({ kind: 'friendOnline', name: friend.name, figure: friend.figure });
 };
 
 const describeFriend = (world: FriendsWorld, entry: FriendEntry): void => {

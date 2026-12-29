@@ -3,6 +3,7 @@ import { For, Show } from 'solid-js';
 import type { AnnouncementControls } from '../announcement-controls.ts';
 import type { BadgeControls } from '../badge-controls.ts';
 import type { ProgressControls } from '../progress-controls.ts';
+import type { RoomView } from '../room-view.ts';
 import styles from './announcement-list.module.css';
 import { AnnouncementNotice } from './announcement-notice.tsx';
 import { isFadingMessage } from './describe-message.ts';
@@ -14,6 +15,7 @@ interface AnnouncementListProps {
   readonly controls: AnnouncementControls;
   readonly badges: BadgeControls;
   readonly progress: ProgressControls;
+  readonly loadPortrait: RoomView['loadPortrait'];
 }
 
 const ALERT_KINDS: ReadonlySet<Announcement['kind']> = new Set(['closing', 'reportAnswered']);
@@ -36,6 +38,7 @@ export const AnnouncementList = (props: AnnouncementListProps) => {
               controls={props.controls}
               badges={props.badges}
               progress={props.progress}
+              loadPortrait={props.loadPortrait}
               onFade={() => dismiss(notice)}
             />
           )}

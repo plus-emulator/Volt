@@ -119,7 +119,12 @@ const SignedInInterface = (props: HotelControls) => {
           <ArenaScreen controls={props.snowstorm} />
         </LoadedPanel>
       </Show>
-      <ShownAnnouncements announcements={props.announcements} badges={props.badges} progress={props.progress} />
+      <ShownAnnouncements
+        announcements={props.announcements}
+        badges={props.badges}
+        progress={props.progress}
+        loadPortrait={props.view.loadPortrait}
+      />
     </>
   );
 };
