@@ -38,5 +38,9 @@
     background: var(--color-speech);
     color: var(--color-text-on-bubble);
     pointer-events: none;
+
+    @media (height < 36rem) {
+      inset: calc(100% + 0.25rem) auto auto 0;
+    }
   }
 }

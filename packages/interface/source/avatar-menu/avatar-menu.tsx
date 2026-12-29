@@ -30,7 +30,7 @@ export const AvatarMenu = (props: AvatarMenuProps) => {
       if (point && !hasAppeared) appear();
     });
   return (
-    <FollowingFrame follow={follow} place={placeAroundAvatar}>
+    <FollowingFrame follow={follow} place={placeAroundAvatar} isClearOfCards>
       <nav
         ref={setMenu}
         class={styles['menu']}

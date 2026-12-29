@@ -10,6 +10,7 @@ interface SelectionCardProps {
   readonly source?: FurnitureSource;
   readonly children: SolidElement;
   readonly commands?: SolidElement;
+  readonly isCentred?: boolean;
   readonly onClose: () => void;
 }
 
@@ -18,7 +19,12 @@ export const SelectionCard = (props: SelectionCardProps) => {
   holdFocus(stand, () => props.onClose());
   return (
     <aside ref={setStand} class={styles['stand']} tabindex={-1} aria-label={props.label}>
-      <div class={styles['card']} data-source={props.source}>
+      <div
+        class={styles['card']}
+        data-source={props.source}
+        data-centred={props.isCentred ? '' : undefined}
+        data-keep-clear
+      >
         <header class={styles['header']}>
           <strong class={styles['title']}>{props.title}</strong>
           <button class={styles['close']} type="button" aria-label="Close" onClick={() => props.onClose()}>
@@ -27,7 +33,9 @@ export const SelectionCard = (props: SelectionCardProps) => {
         </header>
         {props.children}
       </div>
-      <div class={styles['commands']}>{props.commands}</div>
+      <div class={styles['commands']} data-keep-clear>
+        {props.commands}
+      </div>
     </aside>
   );
 };

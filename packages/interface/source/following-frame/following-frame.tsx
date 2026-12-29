@@ -7,6 +7,7 @@ interface FollowingFrameProps {
   readonly follow: (onMove: (point: ScreenPoint | undefined) => void) => () => void;
   readonly place: FramePlacer;
   readonly children: SolidElement;
+  readonly isClearOfCards?: boolean;
 }
 
 export const FollowingFrame = (props: FollowingFrameProps) => {
@@ -28,6 +29,9 @@ export const FollowingFrame = (props: FollowingFrameProps) => {
     };
     const fitter = new ResizeObserver(() => move(shownPoint));
     fitter.observe(element);
+    if (props.isClearOfCards) {
+      for (const card of document.querySelectorAll('[data-keep-clear]')) fitter.observe(card);
+    }
     const stopFollowing = props.follow(move);
     return () => {
       fitter.disconnect();

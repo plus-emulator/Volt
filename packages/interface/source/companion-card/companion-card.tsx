@@ -50,6 +50,7 @@ export const CompanionCard = (props: CompanionCardProps) => {
     <>
       <SelectionCard
         label={`Selected ${kind()}`}
+        isCentred={isPet()}
         title={props.target.name}
         onClose={selection.deselect}
         commands={
