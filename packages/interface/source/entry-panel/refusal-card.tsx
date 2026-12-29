@@ -1,5 +1,5 @@
 import type { RoomRefusal } from '@volt/world';
-import { DialogCard } from '../dialog-card/dialog-card.tsx';
+import { ModalCard } from '../modal-card/modal-card.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 
 interface RefusalCardProps {
@@ -29,12 +29,12 @@ const REFUSAL_TEXTS: Readonly<Record<RoomRefusal, RefusalTexts>> = {
 };
 
 export const RefusalCard = (props: RefusalCardProps) => (
-  <DialogCard
+  <ModalCard
     look="alert"
     title={REFUSAL_TEXTS[props.refusal].title}
     text={REFUSAL_TEXTS[props.refusal].text}
     onClose={props.onClose}
   >
     {(close) => <PushButton onPress={close}>Close</PushButton>}
-  </DialogCard>
+  </ModalCard>
 );

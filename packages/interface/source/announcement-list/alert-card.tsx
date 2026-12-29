@@ -1,5 +1,5 @@
 import { createMemo, Match, Show, Switch } from 'solid-js';
-import { DialogCard } from '../dialog-card/dialog-card.tsx';
+import { ModalCard } from '../modal-card/modal-card.tsx';
 import { isWebAddress } from '../is-web-address.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
 import type { LinkControls } from '../link-controls.ts';
@@ -47,7 +47,7 @@ const AlertLink = (props: AlertLinkProps) => {
 };
 
 export const AlertCard = (props: AlertCardProps) => (
-  <DialogCard look={props.look} title={props.description.title} text={props.description.text} onClose={props.onClose}>
+  <ModalCard look={props.look} title={props.description.title} text={props.description.text} onClose={props.onClose}>
     {(close) => (
       <>
         <Show when={props.look === 'alert'}>
@@ -68,5 +68,5 @@ export const AlertCard = (props: AlertCardProps) => (
         </Show>
       </>
     )}
-  </DialogCard>
+  </ModalCard>
 );

@@ -1,6 +1,6 @@
 import { createSignal, Show } from 'solid-js';
 import type { Question } from '../contributions.ts';
-import { DialogCard } from '../dialog-card/dialog-card.tsx';
+import { ModalCard } from '../modal-card/modal-card.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
@@ -17,7 +17,7 @@ export const QuestionCard = (props: QuestionCardProps) => {
     close();
   };
   return (
-    <DialogCard
+    <ModalCard
       title={props.question.title}
       text={props.question.text}
       field={(close) =>
@@ -42,6 +42,6 @@ export const QuestionCard = (props: QuestionCardProps) => {
           <PushButton onPress={() => accept(close)}>{props.question.acceptTitle}</PushButton>
         </>
       )}
-    </DialogCard>
+    </ModalCard>
   );
 };

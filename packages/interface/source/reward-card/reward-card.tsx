@@ -1,7 +1,7 @@
 import type { TransactionReward } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
 import type { BuildingControls } from '../building-controls.ts';
-import { DialogCard } from '../dialog-card/dialog-card.tsx';
+import { ModalCard } from '../modal-card/modal-card.tsx';
 import { ExchangeParts } from '../exchange-parts/exchange-parts.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 
@@ -15,7 +15,7 @@ export const RewardCard = (props: RewardCardProps) => {
   const describer = createMemo(() => props.loadDescriber());
   const hasCredits = () => props.reward.parts.some(({ furniture }) => !furniture);
   return (
-    <DialogCard
+    <ModalCard
       title="Rewards"
       text={props.reward.text || 'Congratulations! You received some stuff :)'}
       field={() => (
@@ -29,6 +29,6 @@ export const RewardCard = (props: RewardCardProps) => {
       onClose={props.onClose}
     >
       {(close) => <PushButton onPress={close}>Yayy</PushButton>}
-    </DialogCard>
+    </ModalCard>
   );
 };

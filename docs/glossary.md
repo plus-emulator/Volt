@@ -119,6 +119,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | room tools      | The folding list of tools at the left of a room    | sidebar, dock      |
 | server form     | Wired fields that a server part describes          | way 2, editor      |
 | part            | A small component a plugin places in the interface | widget             |
+| modal card      | The card under alerts and questions                | dialog, popup      |
 | question        | A card that waits for the player's answer          | prompt, dialog     |
 | contract        | The messages a server part sends and accepts       | schema             |
 | friend category | A group a player sorts friends into                | folder             |

@@ -1,7 +1,7 @@
 import { createSignal, Show } from 'solid-js';
 import { CheckField } from '../check-field/check-field.tsx';
 import { CountdownButton, waitForReading } from '../countdown-button/countdown-button.tsx';
-import { DialogCard } from '../dialog-card/dialog-card.tsx';
+import { ModalCard } from '../modal-card/modal-card.tsx';
 import { followSource } from '../follow-source.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
 import type { PreferenceControls } from '../preference-controls.ts';
@@ -26,7 +26,7 @@ export const ScreenWarningField = (props: ScreenWarningFieldProps) => {
         onChange={(isWanted) => (isWanted ? warnAboutScreens(true) : setIsAsking(true))}
       />
       <Show when={isAsking()}>
-        <DialogCard title="Turn off window warnings?" text={QUESTION} onClose={() => setIsAsking(false)}>
+        <ModalCard title="Turn off window warnings?" text={QUESTION} onClose={() => setIsAsking(false)}>
           {(close) => {
             const secondsLeft = waitForReading();
             return (
@@ -43,7 +43,7 @@ export const ScreenWarningField = (props: ScreenWarningFieldProps) => {
               </>
             );
           }}
-        </DialogCard>
+        </ModalCard>
       </Show>
     </>
   );

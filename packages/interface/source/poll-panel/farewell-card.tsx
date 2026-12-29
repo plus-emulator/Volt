@@ -1,4 +1,4 @@
-import { DialogCard } from '../dialog-card/dialog-card.tsx';
+import { ModalCard } from '../modal-card/modal-card.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 
 interface FarewellCardProps {
@@ -7,7 +7,7 @@ interface FarewellCardProps {
 }
 
 export const FarewellCard = (props: FarewellCardProps) => (
-  <DialogCard title="Thanks!" text={props.farewell || 'Thanks for your response.'} onClose={props.onClose}>
+  <ModalCard title="Thanks!" text={props.farewell || 'Thanks for your response.'} onClose={props.onClose}>
     {(close) => <PushButton onPress={close}>OK</PushButton>}
-  </DialogCard>
+  </ModalCard>
 );

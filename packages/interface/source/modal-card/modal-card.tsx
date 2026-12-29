@@ -3,9 +3,9 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { createShift } from '../panel/create-shift.ts';
 import { PanelHeader } from '../panel/panel-header.tsx';
 import { loadPanelArt } from '../panel-art.ts';
-import styles from './dialog-card.module.css';
+import styles from './modal-card.module.css';
 
-interface DialogCardProps {
+interface ModalCardProps {
   readonly title: string;
   readonly text: string;
   readonly look?: 'alert' | 'news';
@@ -15,7 +15,7 @@ interface DialogCardProps {
   readonly onClose: () => void;
 }
 
-export const DialogCard = (props: DialogCardProps) => {
+export const ModalCard = (props: ModalCardProps) => {
   const [card, setCard] = createSignal<HTMLDialogElement | undefined>(undefined, { ownedWrite: true });
   const shift = createShift();
   loadPanelArt('alert');
