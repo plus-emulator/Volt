@@ -1,0 +1,7 @@
+@layer components {
+  .preview {
+    flex: none;
+    display: block;
+    image-rendering: pixelated;
+  }
+}

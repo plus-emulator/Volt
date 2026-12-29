@@ -9,7 +9,7 @@ interface OpenBubblePickerProps {
 }
 
 export const OpenBubblePicker = (props: OpenBubblePickerProps) => (
-  <PickerButton icon="bubble-picker" title="Bubble" label="Choose your chat bubble">
+  <PickerButton look="block" icon="bubble-picker" title="Bubble" label="Choose your chat bubble">
     {(close) => <BubblePicker controls={props.controls} onChoose={close} />}
   </PickerButton>
 );

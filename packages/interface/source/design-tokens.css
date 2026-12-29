@@ -32,6 +32,10 @@
     --color-card: #2b2924;
     --color-bar: rgb(46 45 41 / 85%);
     --color-bar-edge: #3b3933;
+    --color-picker: rgb(36 35 30 / 85%);
+    --color-chat-field: #e5e5e5;
+    --color-name: rgb(44 44 43 / 95%);
+    --color-friend-name: #72893f;
     --color-friend-tab: #3a7349;
     --color-blue-team: #1077ac;
     --color-red-team: #c93c2e;

@@ -1,35 +1,75 @@
 @layer components {
+  .picker {
+    display: grid;
+    gap: 0.375rem;
+    inline-size: 14.625rem;
+    padding: 0.375rem;
+  }
+
   .choices {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
-    gap: 0.25rem;
-    max-block-size: min(20rem, 100dvb - var(--edge-top) - var(--edge-bottom) - 4rem);
-    padding: 0.5rem;
+    grid-template-columns: repeat(4, 1fr);
+    max-block-size: min(14rem, 100dvb - var(--edge-top) - var(--edge-bottom) - 7rem);
     overflow-y: auto;
+    scrollbar-width: thin;
   }
 
   .choice {
     display: grid;
     place-items: center;
-    min-block-size: 3.5rem;
-    padding: 0.25rem;
-    border: 0.125rem solid transparent;
-    border-radius: 0.25rem;
-    background: var(--color-field);
-    font: inherit;
+    min-block-size: 2.1875rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.375rem;
+    background: none;
+    overflow: hidden;
     cursor: pointer;
 
-    &:hover {
-      background: var(--color-field-hovered);
-    }
-
+    &:hover,
     &[aria-pressed="true"] {
-      border-color: var(--color-panel-header);
+      background: rgb(255 255 255 / 20%);
     }
 
     &:focus-visible {
       outline: 0.125rem solid var(--color-focus);
       outline-offset: -0.125rem;
+    }
+  }
+
+  .sizes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0;
+    padding: 0.1875rem 0.625rem;
+    border: 0;
+    border-radius: 0.375rem;
+    background: rgb(0 0 0 / 25%);
+    font-weight: bold;
+  }
+
+  .size {
+    min-inline-size: 1.25rem;
+    min-block-size: max(1.25rem, var(--size-control) - 0.25rem);
+    padding: 0 0.25rem;
+    border: 0;
+    border-radius: 1rem;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+
+    &:hover {
+      background: rgb(255 255 255 / 20%);
+    }
+
+    &[aria-pressed="true"] {
+      background: #fff;
+      color: var(--color-text-on-bright);
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
     }
   }
 }

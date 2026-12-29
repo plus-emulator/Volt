@@ -6,11 +6,17 @@ const HabbiconPicker = lazy(() => import('./habbicon-picker.tsx'), { export: 'Ha
 
 interface OpenHabbiconPickerProps {
   readonly controls: HabbiconControls;
+  readonly look: 'field' | 'note';
   readonly onChoose: (habbiconId: number) => void;
 }
 
 export const OpenHabbiconPicker = (props: OpenHabbiconPickerProps) => (
-  <PickerButton icon="habbicon-picker" title="Habbicon" label="Choose a habbicon">
+  <PickerButton
+    look={props.look}
+    icon={props.look === 'note' ? 'sticky-note' : 'habbicon-picker'}
+    title="Habbicon"
+    label="Choose a habbicon"
+  >
     {(close) => <HabbiconPicker controls={props.controls} onChoose={props.onChoose} onClose={close} />}
   </PickerButton>
 );

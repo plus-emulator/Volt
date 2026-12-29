@@ -17,6 +17,8 @@ export interface BubbleStyle {
   readonly textColor: string;
   readonly measures: (name: string) => readonly number[];
   readonly base: BubbleImage;
+  readonly preview: BubbleImage;
+  readonly tint: BubbleImage | undefined;
   readonly pointer: BubbleImage | undefined;
   readonly icon: BubbleImage | undefined;
   readonly emblem: BubbleImage | undefined;
@@ -39,7 +41,8 @@ const readStyle = (tag: string, findFile: FileFinder): BubbleStyle => {
   const prefix = `style_${attributes.get('assetId')}`;
   const properties = readProperties(findFile(`${prefix}_regpoints`)?.toString() ?? '');
   const base = readImage(findFile(`${prefix}_chat_bubble_base`));
-  if (!base) throw new Error(`The bubble style ${prefix} has no image`);
+  const preview = readImage(findFile(`${prefix}_selector_preview`));
+  if (!base || !preview) throw new Error(`The bubble style ${prefix} has no image`);
   return {
     id: Number(attributes.get('id')),
     isChoosable: attributes.get('systemStyle') !== 'true',
@@ -48,6 +51,8 @@ const readStyle = (tag: string, findFile: FileFinder): BubbleStyle => {
     textColor: (properties.get('textColorRGB') ?? '0x000000').replace('0x', '#').toLowerCase(),
     measures: (name) => properties.get(name)?.split(',').map(Number) ?? [],
     base,
+    preview,
+    tint: readImage(findFile(`${prefix}_chat_bubble_color`)),
     pointer: readImage(findFile(`${prefix}_chat_bubble_pointer`)),
     icon: readImage(findFile(`${prefix}_icon`)),
     emblem: readImage(findFile(`${prefix}_chat_bubble_emblem`)),

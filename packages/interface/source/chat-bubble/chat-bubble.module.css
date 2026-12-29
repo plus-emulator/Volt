@@ -43,15 +43,6 @@
     translate: -50% -50%;
   }
 
-  .sample {
-    --text-scale: 1;
-
-    position: relative;
-    inset: auto;
-    padding-inline-start: 0.625rem;
-    visibility: visible;
-  }
-
   .audience {
     position: absolute;
     inset-block-start: -0.125rem;

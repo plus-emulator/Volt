@@ -1,15 +1,28 @@
 @layer components {
   .picker {
+    --color-field-hovered: rgb(255 255 255 / 20%);
+
     display: grid;
     gap: 0.5rem;
-    padding: 0.5rem;
+    inline-size: 15.3125rem;
+    box-sizing: border-box;
+    padding: 0.5rem 0.375rem;
 
     & p {
       margin: 0;
+      padding: 0.5rem;
+      text-align: center;
     }
   }
 
+  .commands {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem;
+  }
+
   .own {
-    block-size: min(10rem, 100dvb - 14rem);
+    block-size: min(8.25rem, 100dvb - 14rem);
+    scrollbar-width: thin;
   }
 }

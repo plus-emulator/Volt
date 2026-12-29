@@ -1,7 +1,7 @@
 import type { PrizeLevel, RecyclerPrize } from '@volt/world';
 import { createMemo, onSettled, Show } from 'solid-js';
 import type { FurnitureDescriber } from '../building-controls.ts';
-import { BubbleSample } from '../chat-bubble/bubble-sample.tsx';
+import { BubblePreview } from '../bubble-preview/bubble-preview.tsx';
 import { followSource } from '../follow-source.ts';
 import { FurnitureRow } from '../furniture-row/furniture-row.tsx';
 import type { RecyclerControls } from '../recycler-controls.ts';
@@ -37,7 +37,7 @@ export const RecyclerPrizesPage = (props: RecyclerPrizesPageProps) => {
           {(entry) => (
             <FurnitureRow {...describePrize(entry().prize, describer())} note={entry().note}>
               <Show when={entry().prize.kind === 'chatStyle'}>
-                <BubbleSample bubbleStyle={entry().prize.typeId} />
+                <BubblePreview bubbleStyle={entry().prize.typeId} />
               </Show>
             </FurnitureRow>
           )}

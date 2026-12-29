@@ -38,6 +38,7 @@ export const MessageForm = (props: MessageFormProps) => {
           onEnter={send}
         />
         <OpenHabbiconPicker
+          look="field"
           controls={props.habbicons}
           onChoose={(habbiconId) => props.controls.sendHabbicon(props.friend.id, habbiconId)}
         />

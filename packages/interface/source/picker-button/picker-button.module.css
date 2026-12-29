@@ -1,20 +1,10 @@
 @layer components {
   .opener {
-    min-inline-size: var(--size-control);
-    min-block-size: var(--size-control);
-    padding-inline: 0.75rem;
-    border: 0.0625rem solid var(--color-field-border);
-    border-radius: var(--radius-field);
-    background: var(--color-field);
-    image-rendering: pixelated;
-    color: var(--color-text-on-field);
+    flex: none;
     font: inherit;
     font-weight: bold;
+    image-rendering: pixelated;
     cursor: pointer;
-
-    &:hover {
-      background: var(--color-field-hovered);
-    }
 
     &:focus-visible {
       outline: 0.125rem solid var(--color-focus);
@@ -22,21 +12,90 @@
     }
   }
 
-  .picker {
-    inset-block: auto calc(var(--edge-bottom) + 3.5rem);
-    box-sizing: border-box;
-    inline-size: min(25rem, 100% - 2rem);
-    padding: 0;
+  .field {
+    min-inline-size: var(--size-control);
+    min-block-size: var(--size-control);
+    padding-inline: 0.75rem;
     border: 0.0625rem solid var(--color-field-border);
     border-radius: var(--radius-field);
-    background: var(--color-panel);
+    background: var(--color-field);
+    color: var(--color-text-on-field);
+
+    &:hover {
+      background: var(--color-field-hovered);
+    }
+  }
+
+  .block {
+    display: flex;
+    align-items: center;
+    gap: 0.3125rem;
+    inline-size: 3.5625rem;
+    margin: -0.125rem 0 -0.125rem -0.125rem;
+    padding: 0 0 0 0.625rem;
+    border: 0;
+    background: var(--icon-bubble-block) 0 0 / 100% 100%;
+    color: var(--color-text-on-bright);
+
+    &::before {
+      border: solid transparent;
+      border-width: 0.3125rem 0.3125rem 0;
+      border-block-start-color: #4c4c4c;
+      content: "";
+    }
+
+    &:hover {
+      filter: brightness(1.1);
+    }
+  }
+
+  .note {
+    position: relative;
+    align-self: center;
+    display: grid;
+    justify-items: start;
+    min-inline-size: 2.5625rem;
+    min-block-size: 2.375rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      background:
+        var(--icon-sticky-note-clip) 23px 2px no-repeat,
+        var(--icon-sticky-note-fold) 24px 26px no-repeat;
+      content: "";
+    }
+
+    &:hover {
+      filter: brightness(1.1);
+    }
+  }
+
+  .picker {
+    outline: none;
+    inset-block: auto calc(var(--edge-bottom) + 3.5rem);
+    max-inline-size: calc(100% - 1rem);
+    padding: 0;
+    border: 0;
+    border-radius: 0.5rem;
+    background: var(--color-picker);
+    color: var(--color-text-on-backdrop);
     overflow: hidden;
+
+    &[data-look="block"] {
+      --picker-area: block-start span-inline-end;
+    }
 
     @media (width >= 48rem) {
       @supports (position-area: block-start) {
         inset: 0;
-        margin: 0;
-        position-area: block-start;
+        margin: 0 0 0.875rem;
+        position-area: var(--picker-area, block-start);
+        position-try-fallbacks: flip-block;
       }
     }
   }

@@ -4,6 +4,7 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import styles from './picker-button.module.css';
 
 interface PickerButtonProps {
+  readonly look: 'block' | 'field' | 'note';
   readonly icon: string;
   readonly title: string;
   readonly label: string;
@@ -17,7 +18,7 @@ export const PickerButton = (props: PickerButtonProps) => {
   return (
     <>
       <button
-        class={styles['opener']}
+        class={[styles['opener'], styles[props.look]]}
         type="button"
         title={props.label}
         aria-label={props.label}
@@ -30,6 +31,7 @@ export const PickerButton = (props: PickerButtonProps) => {
         ref={setPicker}
         id={pickerId}
         class={styles['picker']}
+        data-look={props.look}
         style={{ 'position-anchor': `--${pickerId}` }}
         popover="auto"
         aria-label={props.label}

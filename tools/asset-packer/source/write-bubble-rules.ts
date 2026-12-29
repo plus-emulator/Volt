@@ -1,8 +1,11 @@
 import type { BubbleImage, BubbleStyle } from './read-bubble-styles.ts';
+import { readPng } from './read-png.ts';
+import { traceOutline } from './trace-outline.ts';
 
 const PIXELS_PER_REM = 16;
 const TEXT_INSET = 2;
 const TEXT_OUTSET = 3;
+const FACE_SINK = 10;
 
 type Declarations = Readonly<Record<string, string>>;
 
@@ -11,11 +14,26 @@ const SHARED_BUBBLE: Declarations = {
   'border-radius': '0',
   background: 'none',
   'box-shadow': 'none',
-  'line-height': '1.2',
+  'line-height': 'round(1.2em,1px)',
   'image-rendering': 'pixelated',
 };
-const SHARED_FACE: Declarations = { 'align-items': 'center', border: '0', 'border-radius': '0', background: 'none' };
+const SHARED_FACE: Declarations = {
+  display: 'grid',
+  'align-content': 'start',
+  'justify-items': 'center',
+  border: '0',
+  'border-radius': '0',
+  background: 'none',
+};
 const HIDDEN: Declarations = { display: 'none' };
+const TINTED_FACE: Declarations = { overflow: 'visible' };
+const SHARED_TINT: Declarations = {
+  position: 'absolute',
+  'z-index': '-1',
+  'inset-block': '0',
+  'inset-inline-start': '0',
+  content: '""',
+};
 const SHARED_POINTER: Declarations = { border: '0', rotate: 'none', translate: '-50%' };
 const SHARED_SYMBOL: Declarations = { position: 'absolute', content: '""' };
 
@@ -58,10 +76,21 @@ const describeText = ({ measures, textColor }: BubbleStyle): Declarations => {
   };
 };
 
-const describeFace = ({ measures }: BubbleStyle): Declarations => {
+const describeFace = ({ base, measures }: BubbleStyle): Declarations => {
   const [x = 0, y = 0] = measures('faceXY');
-  return { 'inline-size': writePixels(x * 2), 'block-size': writePixels(y * 2) };
+  const canSink = base.height <= y * 2;
+  return {
+    'inline-size': writePixels(x * 2),
+    'grid-template-rows': `minmax(0,${writePixels(canSink ? y * 2 + FACE_SINK : y * 2)})`,
+    'align-items': canSink ? 'end' : 'center',
+  };
 };
+
+const describePreview = ({ id, preview }: BubbleStyle): Declarations => ({
+  'inline-size': writePixels(preview.width),
+  'block-size': writePixels(preview.height),
+  background: `url(${id}-preview.png)`,
+});
 
 const describePointer = ({ base, id, measures, pointer }: BubbleStyle): Declarations => {
   const [top = base.height] = measures('pointerY');
@@ -70,6 +99,32 @@ const describePointer = ({ base, id, measures, pointer }: BubbleStyle): Declarat
     'inline-size': writePixels(pointer?.width ?? 0),
     'block-size': writePixels(pointer?.height ?? 0),
     background: `url(${id}-pointer.png)`,
+  };
+};
+
+const describeTintArt = ({ base, id, measures, tint }: BubbleStyle): Declarations => {
+  const [, top = 0] = measures('9sliceXY');
+  const [, middleHeight = 1] = measures('9sliceWH');
+  const bottom = base.height - top - middleHeight;
+  return {
+    'inline-size': writePixels(tint?.width ?? 0),
+    border: '0 solid transparent',
+    'border-image': `url(${id}-tint.png) ${top} 0 ${bottom} fill/${writePixels(top, 0, bottom)}`,
+    'mix-blend-mode': 'darken',
+  };
+};
+
+const describeTint = ({ base, measures, tint }: BubbleStyle): Declarations => {
+  const [, top = 0] = measures('9sliceXY');
+  const corners = tint ? traceOutline(readPng(tint.content)) : [];
+  const outline = corners.map(([column, row]) =>
+    row > top ? `${column}px calc(100% - ${base.height - row}px)` : writePixels(column, row),
+  );
+  return {
+    'inline-size': writePixels(tint?.width ?? 0),
+    background: 'var(--shirt-color)',
+    'clip-path': `polygon(${outline.join()})`,
+    'mix-blend-mode': 'multiply',
   };
 };
 
@@ -90,6 +145,7 @@ const describeSymbol = (style: BubbleStyle): Declarations => {
 export const writeBubbleRules = (styles: readonly BubbleStyle[]): string => {
   const facedStyles = styles.filter(hasFace);
   const pointedStyles = styles.filter(hasPointer);
+  const tintedStyles = styles.filter(({ tint }) => tint);
   const symbolStyles = styles.filter(findSymbol);
   return [
     writeRule(listSelectors(styles), SHARED_BUBBLE),
@@ -99,8 +155,15 @@ export const writeBubbleRules = (styles: readonly BubbleStyle[]): string => {
     writeRule(`${listSelectors(styles.filter((style) => !hasFace(style)))} [data-face]`, HIDDEN),
     writeRule(`${listSelectors(styles.filter(({ isAnonymous }) => isAnonymous))} [data-name]`, HIDDEN),
     writeRule(`${listSelectors(symbolStyles)}::before`, SHARED_SYMBOL),
+    ...styles.map((style) => writeRule(`[data-bubble-preview="${style.id}"]`, describePreview(style))),
     ...styles.map((style) => writeRule(select(style), { ...describeArt(style), ...describeText(style) })),
     ...facedStyles.map((style) => writeRule(`${select(style)} [data-face]`, describeFace(style))),
+    ...tintedStyles.flatMap((style) => [
+      writeRule(`${select(style)} [data-face]`, TINTED_FACE),
+      writeRule(`${select(style)} [data-face]::before,${select(style)} [data-face]::after`, SHARED_TINT),
+      writeRule(`${select(style)} [data-face]::before`, describeTintArt(style)),
+      writeRule(`${select(style)} [data-face]::after`, describeTint(style)),
+    ]),
     ...pointedStyles.map((style) => writeRule(`${select(style)}::after`, describePointer(style))),
     ...symbolStyles.map((style) => writeRule(`${select(style)}::before`, describeSymbol(style))),
   ].join('\n');

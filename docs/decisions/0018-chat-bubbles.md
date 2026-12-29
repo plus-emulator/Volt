@@ -8,9 +8,17 @@ Accepted on 29 December 2026.
 
 A bubble carries its style number in `data-bubble`. The packed stylesheet stretches the image with `border-image`, so a bubble needs no canvas and no code of its own. A hotel can add or change a style without a new build of the client.
 
-The stylesheet holds 92 styles in 2.4 KB after Brotli. The browser downloads an image only when a bubble with that style appears. The packer drops everything from the images that is not visible, such as editing history and colour profiles, which shrinks them from about 650 KB to 58 KB.
+The stylesheet holds 93 styles in 3.0 KB after Brotli. The browser downloads an image only when a bubble with that style appears. The packer drops everything from the images that is not visible, such as editing history and colour profiles, which shrinks them from about 650 KB to 58 KB.
 
-The plain style, number 0, stays part of the client. Chat works without the packed files.
+The client has a plain shape of its own, so chat works without the packed files.
+
+## The shirt colours the plain bubble
+
+In style 0 the part behind the face takes the colour of the speaker's shirt. The stylesheet multiplies the shirt colour with a grey image. The packer traces the outline of that image and writes it as a `clip-path`, because browsers do not agree on a mask that stretches like a border image. No bubble needs a canvas.
+
+## The picker shows the official previews
+
+Each style has a small preview image. The previews add 44 KB, which the browser downloads only when the player opens the picker.
 
 ## The hotel decides who may use a style
 
