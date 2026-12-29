@@ -47,6 +47,10 @@
     grid-template-columns: 1fr 6.5rem;
     align-items: center;
     margin-block-end: 0.6875rem;
+
+    & ::placeholder {
+      opacity: 0;
+    }
   }
 
   .commands {
