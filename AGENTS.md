@@ -28,7 +28,7 @@ Volt 2 is a browser client for PlusEMU hotels: a Solid interface over our own We
 
 ## Solid
 
-- A component function runs once. Read `props.name` where you use it, and never destructure props.
+- A component function runs once. Read `props.name` where you use it. Destructure only the bundles that never change, which `no-destructured-props.ts` lists.
 - Derive values with a function or a memo. Do not copy one signal into another.
 - A value that a memo or a `followSource` read returns keeps its identity while its content is the same. A new object per announcement rebuilds every reader.
 - Rows built from packets are keyed by id. A list that can pass 50 rows is virtual.

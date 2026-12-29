@@ -27,7 +27,7 @@ A worker sees only its brief. It needs:
 - The check that proves the work, with its pass mark: a sequence in the hotel, a number before and after, zero differing pixels.
 - The form of the final message, under 500 words: what works and how it was seen, numbers, what was left and why, what was not checked, faults outside the task.
 
-Tell workers to commit on their branch, one commit per subject, and never to push, merge or rebase. A decision that code cannot express goes to `docs/decisions/draft-<branch>.md`; the orchestrator numbers it.
+Tell workers to commit on their branch, one commit per subject, and never to push or merge. A worker rebases only when you name the commit to rebase onto. A decision that code cannot express goes to `docs/decisions/draft-<branch>.md`; the orchestrator numbers it.
 
 A finding from a review is a claim. The worker reproduces or measures it first, and reports "not a fault" with what it saw when it does not hold.
 
@@ -49,10 +49,11 @@ History on `next` is linear, and every commit on it passes `pnpm check`.
 
 1. Tag the branch tip `before-merge/<branch>`, then rebase the worker's commits onto the current integration branch in its worktree. A worker that is still working keeps its branch; take its finished commits with `git cherry-pick` instead.
 2. After a rebase: `pnpm install --offline`, `pnpm generate:protocol`, `pnpm generate:messages`, then `pnpm check`.
-3. Resolve a conflict by understanding both sides. Files that many branches extend (`packet-schema.json`, `apply-packet.ts`, `hotel-world.ts`, `hotel-controls.ts`, `glossary.md`) usually need both additions.
-4. Number draft decisions in merge order and fix links to them.
-5. Fast-forward the integration branch, restart the client, and run the round's key checks once on the combined result.
-6. Before a push, scan the outgoing diff for binary files, data URLs, secrets and art made from Habbo's files. Push to `next` only when the owner has asked for pushes, and wait for the GitHub check.
+3. Resolve a conflict by understanding both sides. Files that many branches extend (`packet-schema.json`, `apply-packet.ts`, `hotel-world.ts`, `hotel-controls.ts`, `glossary.md`) usually need both additions. When a branch conflicts in more than a handful of files, tag the integration commit and have its worker rebase onto the tag; it knows its change best.
+4. Two workers sometimes build the same part twice, such as two loaders for window art. Keep one, convert the other's callers, and say which you kept.
+5. Number draft decisions in merge order and fix links to them.
+6. Fast-forward the integration branch, restart the client, and run the round's key checks once on the combined result.
+7. Before a push, scan the outgoing diff for binary files, data URLs, secrets and art made from Habbo's files. Push to `next` only when the owner has asked for pushes, and wait for the GitHub check.
 
 ## Keep the round honest
 
