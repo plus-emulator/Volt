@@ -1,8 +1,8 @@
 import type { Forums } from '@volt/world';
 import { onCleanup } from 'solid-js';
 import { type Confirmation, createConfirmation } from '../create-confirmation.ts';
+import { MILLISECONDS_PER_SECOND } from '../milliseconds-per-second.ts';
 
-const MILLISECONDS_PER_SECOND = 1000;
 const SILENCE_NOTICE = 'The hotel did not accept this message.';
 
 export interface Writing extends Pick<Confirmation, 'notice' | 'stage'> {

@@ -1,6 +1,7 @@
 import type { Song } from '@volt/world';
 import { createEffect, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import { MILLISECONDS_PER_SECOND } from '../milliseconds-per-second.ts';
 import type { MusicControls } from '../music-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { SECONDS_PER_MINUTE, writeClockPart } from '../write-duration.ts';
@@ -10,8 +11,6 @@ interface SongPreviewProps {
   readonly songKey: string;
   readonly controls: MusicControls;
 }
-
-const MILLISECONDS_PER_SECOND = 1000;
 
 const describeSong = ({ creator, milliseconds, title }: Song): string => {
   const seconds = Math.floor(milliseconds / MILLISECONDS_PER_SECOND);

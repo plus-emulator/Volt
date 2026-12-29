@@ -1,6 +1,5 @@
 import { type Accessor, createEffect, createSignal, untrack } from 'solid-js';
-
-const MILLISECONDS_PER_SECOND = 1000;
+import { MILLISECONDS_PER_SECOND } from './milliseconds-per-second.ts';
 
 const countSeconds = (endsAt: number | undefined): number =>
   Math.max(0, Math.ceil(((endsAt ?? 0) - performance.now()) / MILLISECONDS_PER_SECOND));

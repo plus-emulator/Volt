@@ -1,6 +1,7 @@
+import { MILLISECONDS_PER_SECOND } from './milliseconds-per-second.ts';
+
 const DATE_FORMAT = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' });
 const DISTANCE_FORMAT = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' });
-const MILLISECONDS_PER_SECOND = 1000;
 
 const SECONDS_PER_UNIT = [
   ['year', 31_536_000],
