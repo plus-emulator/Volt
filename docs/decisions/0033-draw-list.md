@@ -36,6 +36,18 @@ One frame in 789 was dropped while changing rooms, and none in the other trials.
 
 JavaScript memory after changing rooms read 44.6 MB, and 35.6 MB before. We measured the same rooms again in a test browser with a forced collection. Both renderers then kept 3 to 5 MB, after 12 room changes as after 180, so the difference is garbage that was not collected yet.
 
+He also ran it once on an iPhone with an Apple graphics card, Safari 27.4, a 60 Hz display and a pixel ratio of 3.
+
+| Trial              | Script per drawn frame | 95% frame time | Dropped frames |
+| ------------------ | ---------------------- | -------------- | -------------- |
+| Small room at rest | 0.77 ms                | 16.8 to 16.9 ms | 0 of about 480 |
+| Full room at rest  | 1.66 ms                | 16.8 to 16.9 ms | 0 of about 480 |
+| Full room dragged  | 0.74 ms                | 16.8 to 16.9 ms | 0 of about 480 |
+| Crowd              | 1.71 ms                | 16.8 to 16.9 ms | 0 of about 480 |
+| Changing rooms     | 1.32 ms                | 24.6 ms        | 12 of 270      |
+
+The first four are at the display's limit. Draw calls were 4 and textures 8 to 16 MB, as on the PC. Rooms opened in 58 ms, the slowest in 67 ms.
+
 ## Left out
 
 Sprites outside the view are still written. After the changes above, writing costs too little to pay for a new list whenever the view moves.
