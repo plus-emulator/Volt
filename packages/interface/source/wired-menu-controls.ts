@@ -8,7 +8,7 @@ export interface RoomLogSearch {
   readonly pageNumber: number;
   readonly level: number;
   readonly origin: number;
-  readonly words: string;
+  readonly query: string;
 }
 
 interface HoldingsSearch {

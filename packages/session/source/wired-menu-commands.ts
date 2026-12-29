@@ -26,7 +26,7 @@ interface RoomLogSearch {
   readonly pageNumber: number;
   readonly level: number;
   readonly origin: number;
-  readonly words: string;
+  readonly query: string;
 }
 
 interface HoldingsSearch {
@@ -57,8 +57,8 @@ export class WiredMenuCommands {
 
   readonly clearFaults = (): void => this.#send(encodeClearWiredFaults());
 
-  readonly searchRoomLog = (search: RoomLogSearch): void =>
-    this.#send(encodeRequestRoomLog({ ...search, pageSize: ROOM_LOG_PAGE_SIZE }));
+  readonly searchRoomLog = ({ query, ...search }: RoomLogSearch): void =>
+    this.#send(encodeRequestRoomLog({ ...search, words: query, pageSize: ROOM_LOG_PAGE_SIZE }));
 
   readonly requestRoomSettings = (): void => this.#send(encodeRequestWiredSettings());
 

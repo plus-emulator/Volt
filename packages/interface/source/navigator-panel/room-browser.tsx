@@ -1,4 +1,5 @@
-import { createEffect, onSettled, Show } from 'solid-js';
+import { onSettled, Show } from 'solid-js';
+import { followSearch } from '../follow-search.ts';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
@@ -9,7 +10,6 @@ import { SavedSearches } from './saved-searches.tsx';
 import { SearchBar } from './search-bar.tsx';
 
 const EVENTS_CATEGORY = 'roomads_view';
-const TYPING_PAUSE_MILLISECONDS = 250;
 const CATEGORIES = [
   { value: 'official_view', title: 'Public' },
   { value: 'hotel_view', title: 'All rooms' },
@@ -28,11 +28,7 @@ export const RoomBrowser = (props: RoomBrowserProps) => {
   const foundRooms = followSource(navigator, (source) => source.foundRooms);
   const findShownRooms = () => (foundRooms()?.category === search().category ? foundRooms() : undefined);
 
-  createEffect(search, (wanted) => {
-    const timer = setTimeout(() => searchRooms(wanted), wanted.query === '' ? 0 : TYPING_PAUSE_MILLISECONDS);
-    return () => clearTimeout(timer);
-  });
-
+  followSearch(search, searchRooms);
   onSettled(props.controls.choices.requestChoices);
 
   return (

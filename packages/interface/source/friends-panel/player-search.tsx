@@ -1,5 +1,6 @@
 import type { Friend } from '@volt/world';
-import { createEffect, createSignal, Show } from 'solid-js';
+import { createMemo, createSignal, Show } from 'solid-js';
+import { followSearch } from '../follow-search.ts';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { RoomView } from '../room-view.ts';
@@ -8,8 +9,6 @@ import { FoundPlayers } from './found-players.tsx';
 import footerStyles from './friend-list-footer.module.css';
 import { MeetingOffer } from './meeting-offer.tsx';
 import styles from './player-row.module.css';
-
-const TYPING_PAUSE_MILLISECONDS = 250;
 
 interface PlayerSearchProps {
   readonly controls: FriendsControls;
@@ -21,23 +20,22 @@ interface PlayerSearchProps {
 export const PlayerSearch = (props: PlayerSearchProps) => {
   const { friends } = props.controls;
   const [query, setQuery] = createSignal('');
+  const name = createMemo(() => query().trim());
   const foundPlayers = followSource(friends, (source) => source.foundPlayers);
   const playersByFriendship = () =>
     Object.groupBy(foundPlayers(), ({ id }) => (props.friendsById.has(id) ? 'friends' : 'others'));
 
-  createEffect(
-    () => query().trim(),
-    (name) => {
-      if (name === '') return undefined;
-      const timer = setTimeout(() => props.controls.searchPlayers(name), TYPING_PAUSE_MILLISECONDS);
-      return () => clearTimeout(timer);
+  followSearch(
+    () => ({ query: name() }),
+    (wanted) => {
+      if (wanted.query !== '') props.controls.searchPlayers(wanted.query);
     },
   );
 
   return (
     <>
       <div class={styles['rows']}>
-        <Show when={query().trim() !== ''} fallback={<MeetingOffer onAccept={props.controls.meetPlayers} />}>
+        <Show when={name() !== ''} fallback={<MeetingOffer onAccept={props.controls.meetPlayers} />}>
           <FoundPlayers {...props} title="Friends" players={playersByFriendship().friends ?? []} />
           <FoundPlayers {...props} title="Other players" players={playersByFriendship().others ?? []} />
         </Show>

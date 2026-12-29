@@ -10,7 +10,7 @@ interface RoomLogFiltersProps {
   readonly onChange: (change: Partial<RoomLogSearch>) => void;
 }
 
-const LONGEST_WORDS = 64;
+const LONGEST_QUERY = 64;
 
 const LEVEL_OPTIONS: readonly SelectOption<number>[] = [
   { value: ANY_KIND, title: 'Every level' },
@@ -42,9 +42,9 @@ export const RoomLogFilters = (props: RoomLogFiltersProps) => (
     <TextField
       type="search"
       label="Search the log"
-      longestText={LONGEST_WORDS}
-      text={props.search.words}
-      onInput={(words) => props.onChange({ words })}
+      longestText={LONGEST_QUERY}
+      text={props.search.query}
+      onInput={(query) => props.onChange({ query })}
     />
     <PushButton onPress={() => props.onChange({})}>Refresh</PushButton>
   </div>

@@ -1,4 +1,5 @@
-import { createEffect, createSignal, Show } from 'solid-js';
+import { createSignal, Show } from 'solid-js';
+import { followSearch } from '../follow-search.ts';
 import { followSource } from '../follow-source.ts';
 import { PageTurner } from '../page-turner/page-turner.tsx';
 import type { RoomLogSearch } from '../wired-menu-controls.ts';
@@ -10,7 +11,7 @@ import { ANY_KIND } from './room-log-kinds.ts';
 import type { WiredPageProps } from './wired-page-props.ts';
 
 const FIRST_PAGE = 1;
-const TYPING_PAUSE_MILLISECONDS = 300;
+
 export const RoomLogPage = (props: WiredPageProps) => {
   const { commands, menu } = props.controls;
   const roomLog = followSource(menu, ({ content }) => content.roomLog);
@@ -18,15 +19,12 @@ export const RoomLogPage = (props: WiredPageProps) => {
     pageNumber: FIRST_PAGE,
     level: ANY_KIND,
     origin: ANY_KIND,
-    words: '',
+    query: '',
   });
   const change = (wanted: Partial<RoomLogSearch>): void => {
     setSearch((previous) => ({ ...previous, pageNumber: FIRST_PAGE, ...wanted }));
   };
-  createEffect(search, (wanted) => {
-    const timer = setTimeout(() => commands.searchRoomLog(wanted), TYPING_PAUSE_MILLISECONDS);
-    return () => clearTimeout(timer);
-  });
+  followSearch(search, commands.searchRoomLog);
   return (
     <div class={styles['page']}>
       <RoomLogFilters search={search()} onChange={change} />
