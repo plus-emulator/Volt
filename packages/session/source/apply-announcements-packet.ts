@@ -71,7 +71,11 @@ export const applyAnnouncementsPacket = createApplier<AnnouncementsWorld>({
     if (!giver || player.ignoredIds.has(giver.accountId)) return;
     announcements.add({ kind: 'itemReceived', giverName: giver.name, itemId });
   },
-  clubGiftsCounted: ({ announcements }, { giftCount }) => announcements.add({ kind: 'clubGiftsReady', giftCount }),
+  clubGiftsCounted: ({ announcements }, { giftCount }) => {
+    const outdated = announcements.shown.find(({ kind }) => kind === 'clubGiftsReady');
+    if (outdated) announcements.dismiss(outdated);
+    if (giftCount > 0) announcements.add({ kind: 'clubGiftsReady', giftCount });
+  },
   nameChanged: ({ announcements }, { name }) => announcements.add({ kind: 'renamed', name }),
   wiredRewardGiven: ({ announcements }, { result }) =>
     announcements.add({ kind: 'wiredReward', result: REWARD_RESULTS.get(result) ?? 'unavailable' }),
