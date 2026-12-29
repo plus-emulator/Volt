@@ -2,7 +2,6 @@
   .card {
     --card-width: 20rem;
     --card-height: 20rem;
-    --color-text-on-field: var(--color-text-on-backdrop);
 
     position: absolute;
     inset-block-start: clamp(
