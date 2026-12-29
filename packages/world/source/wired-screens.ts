@@ -77,6 +77,7 @@ export class WiredScreens {
   }
 
   offerSetup(furnitureId: number): void {
+    if (this.#setup?.furnitureId === furnitureId) return;
     this.#changeSetup({ furnitureId, screen: undefined, problem: NO_PROBLEM });
   }
 

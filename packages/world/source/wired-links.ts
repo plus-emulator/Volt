@@ -66,6 +66,7 @@ export class WiredLinks {
   }
 
   offer(furnitureId: number): void {
+    if (this.#open?.furnitureId === furnitureId) return;
     this.#openNetwork = undefined;
     this.#open = { furnitureId, networkId: NO_NETWORK, isHearingOwnRoom: false, networks: [], answer: undefined };
     this.#notify();

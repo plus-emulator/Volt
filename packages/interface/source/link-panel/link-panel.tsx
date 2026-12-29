@@ -1,5 +1,5 @@
 import type { LinkNetwork, WiredLink, WiredLinks } from '@volt/world';
-import { onSettled, Show } from 'solid-js';
+import { createEffect, createMemo, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { LinkControls } from '../wired-room-controls.ts';
@@ -18,7 +18,8 @@ interface LinkPanelProps {
 export const LinkPanel = (props: LinkPanelProps) => {
   const openNetwork = followSource(props.links, (links) => links.openNetwork);
   const network = () => props.link.networks.find(({ id }) => id === openNetwork()?.id);
-  onSettled(() => props.controls.request(props.link.furnitureId));
+  const furnitureId = createMemo(() => props.link.furnitureId);
+  createEffect(furnitureId, (id) => props.controls.request(id));
 
   const manage = ({ id }: LinkNetwork): void => {
     props.links.showNetwork(id);

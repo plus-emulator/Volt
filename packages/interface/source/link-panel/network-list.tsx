@@ -31,13 +31,17 @@ export const NetworkList = (props: NetworkListProps) => {
       </div>
       <Well>
         <ul class={styles['list']}>
-          <For each={props.link.networks.toSorted(compareNetworks)} fallback={<li>You have no networks yet.</li>}>
+          <For
+            each={props.link.networks.toSorted(compareNetworks)}
+            keyed={({ id }) => id}
+            fallback={<li>You have no networks yet.</li>}
+          >
             {(network) => (
               <NetworkRow
-                network={network}
-                isChosen={network.id === props.link.networkId}
-                onConnect={() => choose({ networkId: network.id })}
-                onManage={() => props.onManage(network)}
+                network={network()}
+                isChosen={network().id === props.link.networkId}
+                onConnect={() => choose({ networkId: network().id })}
+                onManage={() => props.onManage(network())}
               />
             )}
           </For>

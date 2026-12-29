@@ -1,5 +1,5 @@
 import type { ScreenSetup } from '@volt/world';
-import { onSettled, Show } from 'solid-js';
+import { createEffect, createMemo, Show } from 'solid-js';
 import { Panel } from '../panel/panel.tsx';
 import { PanelBody } from '../panel-body/panel-body.tsx';
 import type { ScreenControls } from '../wired-room-controls.ts';
@@ -13,7 +13,8 @@ interface ScreenSetupPanelProps {
 }
 
 export const ScreenSetupPanel = (props: ScreenSetupPanelProps) => {
-  onSettled(() => props.controls.requestSetup(props.setup.furnitureId));
+  const furnitureId = createMemo(() => props.setup.furnitureId);
+  createEffect(furnitureId, (id) => props.controls.requestSetup(id));
   return (
     <Panel title="Wired window" onClose={props.onClose}>
       <PanelBody>
