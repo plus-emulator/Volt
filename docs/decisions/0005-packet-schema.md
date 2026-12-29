@@ -7,3 +7,5 @@ Accepted on 28 December 2026.
 The states of furniture and the details of avatars change shape with a number inside the packet. Their readers are written by hand, because support for such shapes would make the generator larger than the two readers it replaces.
 
 The file length and function length rules skip generated files, because nobody edits them.
+
+`panelPackets` in the schema names the panel packets. Their readers go into a file of their own, which the client downloads with the first such packet. [The first room pays only for itself](draft-load-diet.md) says when a packet belongs in that list.

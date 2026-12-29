@@ -1,6 +1,6 @@
 import type { Forums, OpenForum } from '@volt/world';
 import { FORUM_PAGE_SIZE } from './forum-numbers.ts';
-import { createApplier } from './packet-appliers.ts';
+import { createPanelApplier } from './packet-appliers.ts';
 import { readForum, readForumMessage, readForumPage, readForumThread } from './read-forum.ts';
 
 export interface ForumsWorld {
@@ -8,9 +8,8 @@ export interface ForumsWorld {
   readonly openForum: OpenForum;
 }
 
-export const applyForumsPacket = createApplier<ForumsWorld>({
+export const applyForumsPacket = createPanelApplier<ForumsWorld>({
   forumsListed: ({ forums }, packet) => forums.showPage(readForumPage(packet)),
-  unreadForumsCounted: ({ forums }, { unreadCount }) => forums.countUnread(unreadCount),
   forumOpened: ({ openForum }, packet) => openForum.describe(readForum(packet)),
   forumThreadsListed: ({ openForum }, { groupId, start, threads }) =>
     openForum.listThreads(groupId, {

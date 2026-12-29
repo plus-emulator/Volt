@@ -11,6 +11,7 @@ export interface PacketSchema {
   readonly build: string;
   readonly structures: Readonly<Record<string, Fields>>;
   readonly incoming: Readonly<Record<string, Packet>>;
+  readonly panelPackets: readonly string[];
   readonly outgoing: Readonly<Record<string, Packet>>;
 }
 
@@ -32,6 +33,8 @@ const isPacketSchema = (value: unknown): value is PacketSchema =>
   isString(value['build']) &&
   isRecordOf(value['structures'], isFields) &&
   isRecordOf(value['incoming'], isPacket) &&
+  Array.isArray(value['panelPackets']) &&
+  value['panelPackets'].every(isString) &&
   isRecordOf(value['outgoing'], isPacket);
 
 export const readPacketSchema = (path: string): PacketSchema => {

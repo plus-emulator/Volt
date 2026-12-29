@@ -1,9 +1,4 @@
-import type { IncomingPacket } from './generated/incoming-packets.ts';
-import { INCOMING_PACKET_READERS } from './generated/incoming-readers.ts';
-import { PacketReader } from './packet-reader.ts';
-
 const SIZE_BYTES = 4;
-const HEADER_BYTES = 2;
 const LARGEST_PACKET_BYTES = 0xffffff;
 
 const joinBytes = (first: Uint8Array, second: Uint8Array): Uint8Array => {
@@ -12,11 +7,6 @@ const joinBytes = (first: Uint8Array, second: Uint8Array): Uint8Array => {
   joined.set(first);
   joined.set(second, first.byteLength);
   return joined;
-};
-
-export const decodePacket = (frame: Uint8Array): IncomingPacket | undefined => {
-  const header = new DataView(frame.buffer, frame.byteOffset, HEADER_BYTES).getUint16(0);
-  return INCOMING_PACKET_READERS.get(header)?.(new PacketReader(frame.subarray(HEADER_BYTES)));
 };
 
 export class PacketStream {

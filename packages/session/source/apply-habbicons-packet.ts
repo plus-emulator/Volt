@@ -1,6 +1,6 @@
 import type { Habbicon as HabbiconEntry, HabbiconSet as SetEntry } from '@volt/protocol';
 import type { Habbicon, Habbicons, HabbiconSet, HabbiconState } from '@volt/world';
-import { createApplier } from './packet-appliers.ts';
+import { createPanelApplier } from './packet-appliers.ts';
 
 const HABBICON_STATES: readonly HabbiconState[] = ['missing', 'claimable', 'owned', 'favourite', 'locked', 'onlyInSet'];
 const NO_PRICE = { credits: 0, points: 0, pointsType: 0 };
@@ -30,7 +30,7 @@ const readSet = ({
   reward: rewardId > 0 ? { id: rewardId, state: readState(rewardState), price: NO_PRICE } : undefined,
 });
 
-export const applyHabbiconsPacket = createApplier<Habbicons>({
+export const applyHabbiconsPacket = createPanelApplier<Habbicons>({
   habbiconsListed: (habbicons, { sets }) => habbicons.listSets(sets.map(readSet)),
   ownHabbiconsListed: (habbicons, packet) =>
     habbicons.update(new Map(packet.habbicons.map(({ id, state }) => [id, readState(state)])), packet.recentIds),

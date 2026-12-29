@@ -1,12 +1,10 @@
 import type {
-  BadgePart as PartEntry,
-  BadgePartsListedPacket,
   GroupDescribedPacket,
   GroupList,
   GroupManagementOpenedPacket,
   GroupMembersListedPacket,
 } from '@volt/protocol';
-import type { BadgeKit, BadgePart, GroupDetails, GroupManagement, GroupPage, GroupRole, MemberPage } from '@volt/world';
+import type { GroupDetails, GroupManagement, GroupPage, GroupRole, MemberPage } from '@volt/world';
 import {
   GROUP_ACCESS_BY_NUMBER,
   GROUP_LISTS,
@@ -18,7 +16,6 @@ import {
 
 const ROLES_BY_MEMBERSHIP: readonly GroupRole[] = ['none', 'member', 'requested'];
 const UNKNOWN_DATE = '01-01-1970';
-const IMAGE_EXTENSION = /\.\w+$/;
 
 const readFoundingDate = (text: string): Date | undefined => {
   const [day = 1, month = 1, year = 0] = text.split('-').map(Number);
@@ -87,19 +84,4 @@ export const readGroupPage = ({
   pageNumber,
   pageCount: Math.ceil(groupCount / pageSize),
   groups: groups.map((group) => ({ ...group, role: LISTED_ROLES[group.role] ?? 'none' })),
-});
-
-const readParts = (parts: readonly PartEntry[], codeIds: readonly number[]): readonly BadgePart[] =>
-  parts.map(({ firstImage, id, secondImage }, index) => ({
-    id,
-    codeId: codeIds[index] ?? id,
-    images: [firstImage, secondImage].map((image) => image.replace(IMAGE_EXTENSION, '')),
-  }));
-
-export const readBadgeKit = (packet: BadgePartsListedPacket): BadgeKit => ({
-  bases: readParts(packet.bases, packet.baseCodeIds),
-  symbols: readParts(packet.symbols, packet.symbolCodeIds),
-  partColors: packet.partColors,
-  firstColors: packet.firstColors,
-  secondColors: packet.secondColors,
 });

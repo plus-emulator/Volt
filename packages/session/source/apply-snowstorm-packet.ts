@@ -1,6 +1,6 @@
 import type { Snowstorm } from '@volt/world';
 import { addSeconds } from './add-seconds.ts';
-import { createApplier } from './packet-appliers.ts';
+import { createPanelApplier } from './packet-appliers.ts';
 import { readMatchRanking, readWeeklyRanking } from './read-match-ranking.ts';
 import {
   readArenaPlan,
@@ -13,7 +13,7 @@ import {
 
 const AVAILABLE = 0;
 
-export const applySnowstormPacket = createApplier<Snowstorm>({
+export const applySnowstormPacket = createPanelApplier<Snowstorm>({
   snowstormDescribed: (snowstorm, { blockedSeconds, matchesLeft, status }, now) =>
     snowstorm.learn({ isAvailable: status === AVAILABLE, blockedUntil: addSeconds(now, blockedSeconds), matchesLeft }),
   matchesCounted: (snowstorm, { matchesLeft }) => snowstorm.learn({ matchesLeft, refusal: undefined }),

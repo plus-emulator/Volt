@@ -1,6 +1,6 @@
 import type { FurnitureContents, FurnitureReference, MoodLightPreset, WorkbenchContent } from '@volt/world';
 import { SURFACES_COVERAGE } from './mood-light-coverages.ts';
-import { createApplier } from './packet-appliers.ts';
+import { createPanelApplier } from './packet-appliers.ts';
 import { readPetNameRefusal } from './read-pet-name-refusal.ts';
 
 const NOTE = /^(?:([\da-f]{6})(?: |$))?(.*)$/is;
@@ -18,7 +18,7 @@ const updateWorkbench = (contents: FurnitureContents, change: Partial<WorkbenchC
   if (shown?.kind === 'workbench') contents.show({ ...shown, ...change });
 };
 
-export const applyContentsPacket = createApplier<FurnitureContents>({
+export const applyContentsPacket = createPanelApplier<FurnitureContents>({
   noteOpened: (contents, { content, furnitureId }) => {
     const [, color = DEFAULT_NOTE_COLOR, text = ''] = NOTE.exec(content) ?? [];
     contents.show({ kind: 'note', furnitureId: Number(furnitureId), color, text });

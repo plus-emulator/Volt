@@ -1,6 +1,6 @@
 import { Inventory, type TransactionKind, type WiredChests } from '@volt/world';
 import { addSeconds } from './add-seconds.ts';
-import { createApplier } from './packet-appliers.ts';
+import { createPanelApplier } from './packet-appliers.ts';
 import { openTradeSide, readTradeSide } from './read-trade-side.ts';
 import { readTradedFurniture } from './read-traded-furniture.ts';
 
@@ -16,7 +16,7 @@ const ONE_CHEST = 0;
 const findStored = ({ content: { chest } }: WiredChests, furnitureId: number): Inventory | undefined =>
   chest?.kind === 'furniture' && chest.furnitureId === furnitureId ? chest.stored : undefined;
 
-export const applyWiredChestsPacket = createApplier<WiredChests>({
+export const applyWiredChestsPacket = createPanelApplier<WiredChests>({
   chestCreditsCounted: (chests, { credits, furnitureId, isUpdate }) => {
     if (isUpdate && chests.content.chest?.furnitureId !== furnitureId) return;
     chests.show({ chest: { kind: 'credits', furnitureId, credits } });

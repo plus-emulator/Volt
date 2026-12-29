@@ -1,0 +1,45 @@
+import type { IncomingPacket } from '@volt/protocol';
+import { applyCataloguePacket } from './apply-catalogue-packet.ts';
+import { applyCompanionsPacket } from './apply-companions-packet.ts';
+import { applyContentsPacket } from './apply-contents-packet.ts';
+import { applyDragonAdoptionPacket } from './apply-dragon-adoption-packet.ts';
+import { applyForumsPacket } from './apply-forums-packet.ts';
+import { applyGroupsPacket } from './apply-groups-packet.ts';
+import { applyHabbiconsPacket } from './apply-habbicons-packet.ts';
+import { applyInventoryPacket } from './apply-inventory-packet.ts';
+import { applyMarketplacePacket } from './apply-marketplace-packet.ts';
+import { applyOwnershipPacket } from './apply-ownership-packet.ts';
+import { applyProfilePacket } from './apply-profile-packet.ts';
+import { applyProgressPanelPacket } from './apply-progress-panel-packet.ts';
+import { applyRecyclerPacket } from './apply-recycler-packet.ts';
+import { applySnowstormPacket } from './apply-snowstorm-packet.ts';
+import { applyStaffPacket } from './apply-staff-packet.ts';
+import { applyTradePacket } from './apply-trade-packet.ts';
+import { applyWiredChestsPacket } from './apply-wired-chests-packet.ts';
+import { applyWiredMenuPacket } from './apply-wired-menu-packet.ts';
+import { applyWiredPacket } from './apply-wired-packet.ts';
+import type { HotelWorld } from './hotel-world.ts';
+
+export { decodePanelPacket } from '@volt/protocol/panel-packets.ts';
+
+export const applyPanelPacket = (world: HotelWorld, packet: IncomingPacket): void => {
+  applyOwnershipPacket(world.ownership, packet.kind, packet);
+  applyCataloguePacket(world, packet.kind, packet);
+  applyContentsPacket(world.contents, packet.kind, packet);
+  applyCompanionsPacket(world.companions, packet.kind, packet);
+  applyDragonAdoptionPacket(world.dragonAdoption, packet.kind, packet);
+  applyForumsPacket(world, packet.kind, packet);
+  applyGroupsPacket(world, packet.kind, packet);
+  applyHabbiconsPacket(world.habbicons, packet.kind, packet);
+  applyInventoryPacket(world.inventory, packet.kind, packet);
+  applyMarketplacePacket(world.marketplace, packet.kind, packet);
+  applyRecyclerPacket(world.recycler, packet.kind, packet);
+  applyTradePacket(world.trade, packet.kind, packet);
+  applyProfilePacket(world.profile, packet.kind, packet);
+  applyWiredPacket(world.wired, packet.kind, packet);
+  applyWiredChestsPacket(world.wiredChests, packet.kind, packet);
+  applyWiredMenuPacket(world.wiredMenu, packet.kind, packet);
+  applySnowstormPacket(world.snowstorm, packet.kind, packet);
+  applyStaffPacket(world.staffDesk, packet.kind, packet);
+  applyProgressPanelPacket(world, packet.kind, packet);
+};

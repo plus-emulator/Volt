@@ -1,6 +1,10 @@
 import type { Packet, PacketSchema } from './packet-schema.ts';
 
+type Fields = Packet['fields'];
+
 const LIST_SUFFIX = '[]';
+const HOTEL = 'hotel';
+const PANEL = 'panel';
 
 const SCALAR_TYPES: Readonly<Record<string, string>> = {
   boolean: 'boolean',
@@ -90,37 +94,111 @@ const writeFieldReads = (fields: Packet['fields']): string =>
     .map(([field, type]) => `${field}: ${writeRead(type)},`)
     .join('\n');
 
-const writeImports = (prefix: string): string =>
-  Object.entries(HANDWRITTEN_STRUCTURES)
-    .map(([structure, path]) => `import ${prefix === '' ? 'type ' : ''}{ ${prefix}${structure} } from '${path}';`)
+const writeImports = (structures: readonly string[], prefix = ''): string =>
+  structures
+    .flatMap((structure) => {
+      const path = HANDWRITTEN_STRUCTURES[structure];
+      return path ? [`import ${prefix === '' ? 'type ' : ''}{ ${prefix}${structure} } from '${path}';`] : [];
+    })
     .join('\n');
 
-export const writeIncomingTypes = ({ incoming, structures }: PacketSchema): string =>
+const writePacketUnion = (name: string, packetNames: readonly string[]): string =>
+  `export type ${name} = ${packetNames.map((packetName) => `${capitalize(packetName)}Packet`).join(' | ')};`;
+
+export const writeIncomingTypes = ({ incoming, structures, panelPackets }: PacketSchema): string =>
   [
-    writeImports(''),
+    writeImports(Object.keys(HANDWRITTEN_STRUCTURES)),
     ...Object.entries(structures).map(([name, fields]) => writeInterface(name, fields)),
     ...Object.entries(incoming).map(([name, { fields }]) => writeInterface(`${capitalize(name)}Packet`, fields, name)),
-    `export type IncomingPacket = ${Object.keys(incoming)
-      .map((name) => `${capitalize(name)}Packet`)
-      .join(' | ')};`,
+    writePacketUnion('IncomingPacket', Object.keys(incoming)),
+    writePacketUnion('PanelPacket', panelPackets),
   ].join('\n\n');
 
-export const writeIncomingReaders = ({ incoming, structures }: PacketSchema): string =>
-  [
+const listFieldTypes = (packets: readonly Fields[]): readonly string[] =>
+  packets.flatMap((fields) => Object.values(fields).map((type) => type.replace(LIST_SUFFIX, '')));
+
+const collectStructures = (packets: readonly Fields[], structures: PacketSchema['structures']): ReadonlySet<string> => {
+  const names = new Set(listFieldTypes(packets));
+  for (const name of names) for (const type of listFieldTypes([structures[name] ?? {}])) names.add(type);
+  return names;
+};
+
+const writeStructureReader = (name: string, fields: Packet['fields'], isExported: boolean): string =>
+  `${isExported ? 'export ' : ''}const read${name} = (${Object.keys(fields).length > 0 ? 'reader' : '_reader'}: PacketReader): ${name} => ({ ${writeFieldReads(fields)} });`;
+
+const writePacketReader = ([name, { fields, header }]: readonly [string, Packet]): string =>
+  `[${header}, (${Object.keys(fields).length > 0 ? 'reader' : ''}) => ({ kind: '${name}', ${writeFieldReads(fields)} })],`;
+
+interface ReaderGroup {
+  readonly mapName: string;
+  readonly packets: readonly (readonly [string, Packet])[];
+  readonly structures: ReadonlySet<string>;
+  readonly importedStructures: ReadonlySet<string>;
+  readonly exportedStructures: ReadonlySet<string>;
+}
+
+const writeReaders = (schema: PacketSchema, group: ReaderGroup): string => {
+  const { exportedStructures, importedStructures, mapName, packets, structures } = group;
+  const ownStructures = Object.entries(schema.structures).filter(
+    ([name]) => structures.has(name) && !importedStructures.has(name),
+  );
+  const usedTypes = new Set(
+    listFieldTypes([...packets.map(([, { fields }]) => fields), ...ownStructures.map(([, fields]) => fields)]),
+  );
+  const importedReaders = Object.keys(schema.structures)
+    .filter((name) => importedStructures.has(name) && usedTypes.has(name))
+    .map((name) => `read${name}`);
+  return [
     [
-      writeImports('read'),
+      writeImports(
+        Object.keys(HANDWRITTEN_STRUCTURES).filter((name) => usedTypes.has(name)),
+        'read',
+      ),
       "import type { PacketReader } from '../packet-reader.ts';",
-      `import type { ${[...Object.keys(structures), 'IncomingPacket'].join(', ')} } from './incoming-packets.ts';`,
+      `import type { ${[...ownStructures.map(([name]) => name), 'IncomingPacket'].join(', ')} } from './incoming-packets.ts';`,
+      ...(importedReaders.length > 0 ? [`import { ${importedReaders.join(', ')} } from './incoming-readers.ts';`] : []),
     ].join('\n'),
-    ...Object.entries(structures).map(
-      ([name, fields]) =>
-        `const read${name} = (${Object.keys(fields).length > 0 ? 'reader' : '_reader'}: PacketReader): ${name} => ({ ${writeFieldReads(fields)} });`,
-    ),
+    ...ownStructures.map(([name, fields]) => writeStructureReader(name, fields, exportedStructures.has(name))),
     'type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;',
-    'export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = new Map<number, IncomingPacketReader>([',
-    ...Object.entries(incoming).map(
-      ([name, { fields, header }]) =>
-        `[${header}, (${Object.keys(fields).length > 0 ? 'reader' : ''}) => ({ kind: '${name}', ${writeFieldReads(fields)} })],`,
-    ),
+    `export const ${mapName}: ReadonlyMap<number, IncomingPacketReader> = new Map<number, IncomingPacketReader>([`,
+    ...packets.map(writePacketReader),
     ']);',
   ].join('\n\n');
+};
+
+const NO_STRUCTURES: ReadonlySet<string> = new Set();
+
+export const writeIncomingReaders = (
+  schema: PacketSchema,
+): Readonly<Record<'incoming-readers.ts' | 'panel-readers.ts', string>> => {
+  const { [HOTEL]: hotelPackets = [], [PANEL]: panelPackets = [] } = Object.groupBy(
+    Object.entries(schema.incoming),
+    ([name]) => (schema.panelPackets.includes(name) ? PANEL : HOTEL),
+  );
+  const collect = (packets: typeof hotelPackets) =>
+    collectStructures(
+      packets.map(([, { fields }]) => fields),
+      schema.structures,
+    );
+  const hotelStructures = collect(hotelPackets);
+  const panelStructures = collect(panelPackets);
+  return {
+    'incoming-readers.ts': [
+      writeReaders(schema, {
+        mapName: 'INCOMING_PACKET_READERS',
+        packets: hotelPackets,
+        structures: hotelStructures,
+        importedStructures: NO_STRUCTURES,
+        exportedStructures: panelStructures,
+      }),
+      `export const PANEL_PACKET_HEADERS: ReadonlySet<number> = new Set([${panelPackets.map(([, { header }]) => header).join(', ')}]);`,
+    ].join('\n\n'),
+    'panel-readers.ts': writeReaders(schema, {
+      mapName: 'PANEL_PACKET_READERS',
+      packets: panelPackets,
+      structures: panelStructures,
+      importedStructures: hotelStructures,
+      exportedStructures: NO_STRUCTURES,
+    }),
+  };
+};

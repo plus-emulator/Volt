@@ -2,7 +2,7 @@ import type { BredSeed as BredSeedPacket, OwnedBot, OwnedPet } from '@volt/proto
 import type { BredSeed, Companions, OwnedCompanion } from '@volt/world';
 import { BOT_SETTINGS } from './bot-settings.ts';
 import { readBotSpeech } from './bot-speech.ts';
-import { createApplier } from './packet-appliers.ts';
+import { createPanelApplier } from './packet-appliers.ts';
 import { readPetCondition } from './read-pet-condition.ts';
 import { writePetFigure } from './write-pet-figure.ts';
 
@@ -31,7 +31,7 @@ const readSeed = ({ furnitureId, hasMutation, ownerId, ownerName, rarity, typeId
 
 const readBot = (bot: OwnedBot): OwnedCompanion => ({ ...bot, kind: 'bot', level: 0 });
 
-export const applyCompanionsPacket = createApplier<Companions>({
+export const applyCompanionsPacket = createPanelApplier<Companions>({
   petsListed: (companions, { pets }) => companions.list('pet', pets.map(readPet)),
   petAdded: (companions, { pet }) => companions.add(readPet(pet)),
   petRemoved: (companions, { petId }) => companions.remove({ kind: 'pet', id: petId }),

@@ -21,14 +21,15 @@ export class ShopCommands {
   readonly targetedOffers: TargetedOfferCommands;
   readonly warehouse: WarehouseCommands;
 
-  constructor({ dragonAdoption, marketplace, targetedOffers, warehouse }: ShopWorld, send: PacketSender) {
-    this.catalogue = new CatalogueCommands(send);
+  constructor(world: ShopWorld, send: PacketSender, sendFromPanel: PacketSender) {
+    const { dragonAdoption, marketplace, targetedOffers, warehouse } = world;
+    this.catalogue = new CatalogueCommands(sendFromPanel);
     this.club = new ClubCommands(send);
-    this.dragonAdoption = new DragonAdoptionCommands(dragonAdoption, send);
-    this.market = new MarketplaceCommands(marketplace, send);
-    this.recycler = new RecyclerCommands(send);
+    this.dragonAdoption = new DragonAdoptionCommands(dragonAdoption, sendFromPanel);
+    this.market = new MarketplaceCommands(marketplace, sendFromPanel);
+    this.recycler = new RecyclerCommands(sendFromPanel);
     this.roomEvents = new RoomEventCommands(send);
     this.targetedOffers = new TargetedOfferCommands(targetedOffers, send);
-    this.warehouse = new WarehouseCommands(warehouse, send);
+    this.warehouse = new WarehouseCommands(warehouse, sendFromPanel);
   }
 }

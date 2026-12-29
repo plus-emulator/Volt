@@ -7,8 +7,8 @@ import {
   JOIN_REFUSALS,
   MEMBER_REFUSALS,
 } from './group-refusals.ts';
-import { createApplier } from './packet-appliers.ts';
-import { readBadgeKit, readGroupDetails, readGroupManagement, readGroupPage, readMemberPage } from './read-group.ts';
+import { createPanelApplier } from './packet-appliers.ts';
+import { readGroupDetails, readGroupManagement, readGroupPage, readMemberPage } from './read-group.ts';
 
 export interface GroupsWorld {
   readonly announcements: Announcements;
@@ -22,7 +22,7 @@ const SUCCEEDED = 0;
 const announce = ({ announcements }: GroupsWorld, news: GroupNews | undefined, name = ''): void =>
   announcements.add({ kind: 'group', news: news ?? 'unavailable', name });
 
-export const applyGroupsPacket = createApplier<GroupsWorld>({
+export const applyGroupsPacket = createPanelApplier<GroupsWorld>({
   groupDescribed: ({ groups, openGroup }, packet) => {
     groups.addBadges([[packet.id, packet.badge]]);
     const details = readGroupDetails(packet);
@@ -39,7 +39,6 @@ export const applyGroupsPacket = createApplier<GroupsWorld>({
   },
   foundingOptionsListed: ({ groups }, options) => groups.prepareFounding(options),
   groupFounded: ({ groups }) => groups.stopFounding(),
-  badgePartsListed: ({ groups }, packet) => groups.receiveBadgeKit(readBadgeKit(packet)),
   ownGroupsListed: ({ groups, player }, { groups: own }) =>
     groups.replaceOwn(own.map((group) => ({ ...group, isOwner: group.ownerId === player.details?.id }))),
   groupsListed: ({ groups }, { list }) => groups.showPage(readGroupPage(list)),
@@ -47,8 +46,6 @@ export const applyGroupsPacket = createApplier<GroupsWorld>({
   groupMemberRefused: (world, { reason }) => announce(world, MEMBER_REFUSALS[reason]),
   groupJoinRefused: (world, { reason }) => announce(world, JOIN_REFUSALS[reason]),
   groupEditRefused: (world, { reason }) => announce(world, EDIT_REFUSALS[reason]),
-  groupBadgesListed: ({ groups }, { badges }) => groups.addBadges(badges.map(({ badge, groupId }) => [groupId, badge])),
-  groupInvitationsCounted: ({ groups }, { invitationCount }) => groups.countInvitations(invitationCount),
   groupInvitationChanged: (world, { change: { invitationCount, newGroupName } }) => {
     world.groups.countInvitations(invitationCount);
     if (newGroupName !== undefined) announce(world, 'invited', newGroupName);

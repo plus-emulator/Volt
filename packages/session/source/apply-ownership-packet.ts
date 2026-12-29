@@ -1,6 +1,6 @@
 import type { RoomSettingsDescribedPacket } from '@volt/protocol';
 import type { Ownership, RoomSettings, SettingsRefusal } from '@volt/world';
-import { createApplier } from './packet-appliers.ts';
+import { createPanelApplier } from './packet-appliers.ts';
 import {
   ACCESS_BY_NUMBER,
   FLOOD_FILTERS,
@@ -32,7 +32,7 @@ const readRoomSettings = (packet: RoomSettingsDescribedPacket): RoomSettings => 
   hasHiddenWalls: packet.wallHiding === 1,
 });
 
-export const applyOwnershipPacket = createApplier<Ownership>({
+export const applyOwnershipPacket = createPanelApplier<Ownership>({
   roomSettingsDescribed: (ownership, packet) => ownership.describe(readRoomSettings(packet)),
   roomSettingsSaved: (ownership, { roomId }) => ownership.confirmSave(roomId),
   roomSettingsRefused: (ownership, { detail, roomId }) =>

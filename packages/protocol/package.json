@@ -6,6 +6,7 @@
   "type": "module",
   "exports": {
     ".": "./source/index.ts",
+    "./panel-packets.ts": "./source/decode-panel-packet.ts",
     "./sign-in-packets.ts": "./source/generated/sign-in-packets.ts"
   }
 }

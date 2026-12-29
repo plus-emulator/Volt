@@ -10,7 +10,7 @@ const schema = readPacketSchema(`${PROTOCOL_DIRECTORY}/packet-schema.json`);
 
 const generatedFiles = {
   'incoming-packets.ts': writeIncomingTypes(schema),
-  'incoming-readers.ts': writeIncomingReaders(schema),
+  ...writeIncomingReaders(schema),
   'outgoing-packets.ts': writeOutgoingPackets(schema),
   'sign-in-packets.ts': writeSignInPackets(schema),
 };

@@ -1,5 +1,5 @@
 import { BADGE_RARITIES, type Profile, RELATIONSHIPS } from '@volt/world';
-import { createApplier } from './packet-appliers.ts';
+import { createPanelApplier } from './packet-appliers.ts';
 
 const ONLINE = 1;
 
@@ -11,7 +11,7 @@ const readDate = (text: string): Date | undefined => {
   return new Date(Number(year), month - 1, day);
 };
 
-export const applyProfilePacket = createApplier<Profile>({
+export const applyProfilePacket = createPanelApplier<Profile>({
   profileOpened: (profile, { badgeRank, presence, rarityCounts, registeredOn, ...details }) =>
     profile.open({
       ...details,

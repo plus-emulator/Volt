@@ -1,6 +1,6 @@
 import type { OwnedFurniture as OwnedEntry } from '@volt/protocol';
 import type { Inventory, OwnedFurniture } from '@volt/world';
-import { createApplier } from './packet-appliers.ts';
+import { createPanelApplier } from './packet-appliers.ts';
 import { readGroupLook } from './read-group-look.ts';
 import { readSeedRarity } from './read-seed-rarity.ts';
 
@@ -30,7 +30,7 @@ const readOwnedFurniture = ({
   canRecycle,
 });
 
-export const applyInventoryPacket = createApplier<Inventory>({
+export const applyInventoryPacket = createPanelApplier<Inventory>({
   inventoryListed: (inventory, { furniture, pageCount, pageNumber }) =>
     inventory.receivePage({ pageCount, pageNumber, furniture: furniture.map(readOwnedFurniture) }),
   inventoryAdded: (inventory, { furniture }) => inventory.add(furniture.map(readOwnedFurniture)),

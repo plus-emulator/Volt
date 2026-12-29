@@ -1,5 +1,5 @@
 import type { WiredMenu, WiredMenuRefusal } from '@volt/world';
-import { createApplier } from './packet-appliers.ts';
+import { createPanelApplier } from './packet-appliers.ts';
 
 const REFUSALS: ReadonlyMap<number, WiredMenuRefusal> = new Map([
   [2, 'noHolders'],
@@ -8,7 +8,7 @@ const REFUSALS: ReadonlyMap<number, WiredMenuRefusal> = new Map([
   [7, 'ownerOnly'],
 ]);
 
-export const applyWiredMenuPacket = createApplier<WiredMenu>({
+export const applyWiredMenuPacket = createPanelApplier<WiredMenu>({
   wiredLoadMeasured: (menu, packet) =>
     menu.show({
       load: {

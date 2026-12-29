@@ -1,4 +1,4 @@
-import type { IncomingPacket } from '@volt/protocol';
+import type { IncomingPacket, PanelPacket } from '@volt/protocol';
 
 export type PacketByKind = { readonly [Packet in IncomingPacket as Packet['kind']]: Packet };
 
@@ -10,3 +10,6 @@ export const createApplier =
   <Target>(appliers: PacketAppliers<Target>) =>
   <Kind extends keyof PacketByKind>(target: Target, kind: Kind, packet: PacketByKind[Kind]): void =>
     appliers[kind]?.(target, packet, performance.now());
+
+export const createPanelApplier = <Target>(appliers: Pick<PacketAppliers<Target>, PanelPacket['kind']>) =>
+  createApplier<Target>(appliers);

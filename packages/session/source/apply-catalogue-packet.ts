@@ -1,6 +1,6 @@
 import type { Catalogue, CatalogueOffer, PurchaseRefusal, Warehouse } from '@volt/world';
 import { WAREHOUSE_MODE } from './catalogue-modes.ts';
-import { createApplier } from './packet-appliers.ts';
+import { createPanelApplier } from './packet-appliers.ts';
 import { readCatalogueOffer } from './read-catalogue-offer.ts';
 import { readPetNameRefusal } from './read-pet-name-refusal.ts';
 
@@ -27,7 +27,7 @@ const findChosenOfferId = (mode: string, chosenOfferId: number, offers: readonly
   return mode === WAREHOUSE_MODE && !hasChosenOffer ? (offers[0]?.id ?? chosenOfferId) : chosenOfferId;
 };
 
-export const applyCataloguePacket = createApplier<CatalogueWorld>({
+export const applyCataloguePacket = createPanelApplier<CatalogueWorld>({
   catalogueListed: (world, { mode, root }) => chooseCatalogue(world, mode).receiveNodes(root.children),
   cataloguePageOpened: (world, { chosenOfferId, images, layout, mode, offers, pageId, promotions, texts }) => {
     const pageOffers = offers.map(readCatalogueOffer);

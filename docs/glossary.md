@@ -40,6 +40,8 @@ Use these words in names. Do not use the words in the last column for the same t
 | command         | A request from the interface to the session        | action, message    |
 | chat command    | A line in the chat that acts instead of being said | slash command      |
 | packet          | One message on the wire between client and hotel   | event, composer    |
+| panel packet    | A packet that only an open panel needs             | window packet      |
+| hotel packet    | A packet from the hotel that is not a panel packet | first-room packet  |
 | sprite          | Images drawn together at one depth                 | quad, layer        |
 | draw list       | Everything one frame draws, in drawing order       | batch, instances   |
 | expression      | A short act an avatar plays once, such as a wave   | emote              |

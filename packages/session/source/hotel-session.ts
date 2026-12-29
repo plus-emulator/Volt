@@ -1,5 +1,4 @@
 import {
-  decodePacket,
   type DoorOpenedPacket,
   encodeEnterOpenedRoom,
   encodeEnterRoom,
@@ -15,7 +14,6 @@ import {
   PacketStream,
 } from '@volt/protocol';
 import type { PluginMessage } from '@volt/world';
-import { applyPacket } from './apply-packet.ts';
 import { AvatarCommands } from './avatar-commands.ts';
 import { BelongingsCommands } from './belongings-commands.ts';
 import { CameraCommands } from './camera-commands.ts';
@@ -33,12 +31,12 @@ import { MusicCommands } from './music-commands.ts';
 import { NavigatorCommands } from './navigator-commands.ts';
 import type { EarlySocket } from './open-socket.ts';
 import { OwnershipCommands } from './ownership-commands.ts';
+import { PacketIntake } from './packet-intake.ts';
 import type { PacketSender } from './packet-sender.ts';
 import { PollCommands } from './poll-commands.ts';
 import { PreferenceCommands } from './preference-commands.ts';
 import { ProfileCommands } from './profile-commands.ts';
 import { ProgressCommands } from './progress-commands.ts';
-import { rationErrors } from './ration-errors.ts';
 import { RoomReputationCommands } from './room-reputation-commands.ts';
 import { SafetyCommands } from './safety-commands.ts';
 import { SessionEnding, type SessionStatus } from './session-ending.ts';
@@ -87,18 +85,25 @@ export class HotelSession {
   readonly #socket: WebSocket;
   readonly #packets = new PacketStream();
   readonly #ending: SessionEnding;
-  readonly #reportUnreadablePacket = rationErrors();
+  readonly #intake: PacketIntake;
   #isArriving = true;
 
   constructor(options: SessionOptions) {
     this.#options = options;
     this.#socket = options.earlySocket.socket;
     this.#ending = new SessionEnding(options.onStatusChange);
+    this.#intake = new PacketIntake(options.world, (packet) => {
+      if (!this.#isBlockedName(packet)) this.#handle(packet);
+    });
     const send: PacketSender = (packet) => this.#socket.send(packet);
+    const sendFromPanel: PacketSender = (packet) => {
+      send(packet);
+      void this.#intake.loadPanelPackets();
+    };
     this.avatar = new AvatarCommands(options.world.player, send);
     this.belongings = new BelongingsCommands(options.world, send);
     this.camera = new CameraCommands(options.world.camera, send);
-    this.contents = new ContentsCommands(options.world, send);
+    this.contents = new ContentsCommands(options.world, sendFromPanel);
     this.community = new CommunityCommands(options.world, send);
     this.figure = new FigureCommands(send);
     this.companions = new CompanionCommands(options.world, send);
@@ -108,17 +113,17 @@ export class HotelSession {
     this.moderation = new ModerationCommands(options.world.room, send);
     this.music = new MusicCommands(options.world.music, send);
     this.navigator = new NavigatorCommands(options.world, send);
-    this.ownership = new OwnershipCommands(options.world, send);
+    this.ownership = new OwnershipCommands(options.world, sendFromPanel);
     this.polls = new PollCommands(send);
     this.preferences = new PreferenceCommands(options.world.preferences, send);
-    this.profile = new ProfileCommands(send);
+    this.profile = new ProfileCommands(sendFromPanel);
     this.progress = new ProgressCommands(options.world.progress, send);
     this.reputation = new RoomReputationCommands(options.world, send);
     this.safety = new SafetyCommands(options.world, send);
-    this.shop = new ShopCommands(options.world, send);
-    this.snowstorm = new SnowstormCommands(options.world, this, send);
-    this.staff = new StaffCommands(options.world.staffDesk, send);
-    this.trade = new TradeCommands(send);
+    this.shop = new ShopCommands(options.world, send, sendFromPanel);
+    this.snowstorm = new SnowstormCommands(options.world, this, sendFromPanel);
+    this.staff = new StaffCommands(options.world.staffDesk, sendFromPanel);
+    this.trade = new TradeCommands(sendFromPanel);
     this.wired = new WiredCommands(options.world, send);
     followSocket(options.earlySocket, {
       onMessage: (chunk) => this.#receive(chunk),
@@ -141,6 +146,7 @@ export class HotelSession {
 
   requestInventory(): void {
     this.#socket.send(encodeRequestInventory());
+    void this.#intake.loadPanelPackets();
   }
 
   sendPluginMessage(message: PluginMessage): void {
@@ -165,19 +171,10 @@ export class HotelSession {
 
   #receive(chunk: ArrayBuffer): void {
     try {
-      for (const frame of this.#packets.split(new Uint8Array(chunk))) this.#receiveFrame(frame);
+      for (const frame of this.#packets.split(new Uint8Array(chunk))) this.#intake.receive(frame);
     } catch (error) {
       reportError(error);
       this.disconnect();
-    }
-  }
-
-  #receiveFrame(frame: Uint8Array): void {
-    try {
-      const packet = decodePacket(frame);
-      if (packet && !this.#isBlockedName(packet)) this.#handle(packet);
-    } catch (error) {
-      this.#reportUnreadablePacket(error);
     }
   }
 
@@ -202,7 +199,7 @@ export class HotelSession {
     if (packet.kind === 'pluginMessageReceived') this.#options.world.pluginMessages.receive(packet);
     if (packet.kind === 'homeRoomChosen') this.#arrive(packet.homeRoomId);
     if (packet.kind === 'groupFounded') this.#showFoundedGroup(packet);
-    applyPacket(this.#options.world, packet);
+    this.#intake.apply(packet);
     this.navigator.follow(packet);
     this.community.follow(packet);
     this.companions.follow(packet);

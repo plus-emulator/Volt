@@ -1,5 +1,5 @@
 import type { Trade, TradeEnding } from '@volt/world';
-import { createApplier } from './packet-appliers.ts';
+import { createPanelApplier } from './packet-appliers.ts';
 import { openTradeSide, readTradeSide } from './read-trade-side.ts';
 
 const ENDINGS_BY_REASON: Readonly<Record<number, TradeEnding>> = {
@@ -10,7 +10,7 @@ const ENDINGS_BY_REASON: Readonly<Record<number, TradeEnding>> = {
   8: 'partnerTrading',
 };
 
-export const applyTradePacket = createApplier<Trade>({
+export const applyTradePacket = createPanelApplier<Trade>({
   tradeStarted: (trade, { firstAccountId, secondAccountId }) =>
     trade.changeSides([openTradeSide(firstAccountId), openTradeSide(secondAccountId)]),
   tradeChanged: (trade, { first, second }) => trade.changeSides([readTradeSide(first), readTradeSide(second)]),

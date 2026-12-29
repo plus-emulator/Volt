@@ -1,0 +1,1835 @@
+import { readArenaEvent } from '../arena-event.ts';
+import { readArenaRecord } from '../arena-record.ts';
+import { readCataloguePromotion } from '../catalogue-promotion.ts';
+import { readChatRecord } from '../chat-record.ts';
+import { readCompletedTransaction } from '../completed-transaction.ts';
+import { readFurnitureState } from '../furniture-state.ts';
+import { readGroupInvitationAnswer } from '../group-invitation.ts';
+import { readGroupInvitationChange } from '../group-invitation.ts';
+import { readGroupList } from '../group-list.ts';
+import { readGroupMember } from '../group-member.ts';
+import { readHashedVariable } from '../wired-variable.ts';
+import { readInspectedObject } from '../inspected-object.ts';
+import { readMarketFurniture } from '../market-furniture.ts';
+import { readMoodLightSettings } from '../mood-light-settings.ts';
+import { readOwnMarketOffer } from '../own-market-offer.ts';
+import { readOwnedFurniture } from '../owned-furniture.ts';
+import { readQuest } from '../quest.ts';
+import { readStoredFurniture } from '../stored-furniture.ts';
+import { readTradeSide } from '../trade-side.ts';
+import { readWiredContext } from '../wired-context.ts';
+import { readWiredContract } from '../wired-contract.ts';
+import { readWiredTradeTerms } from '../wired-trade-terms.ts';
+import { readWiredVariable } from '../wired-variable.ts';
+import type { PacketReader } from '../packet-reader.ts';
+import type {
+  CatalogueNode,
+  BadgeRarityCount,
+  RelationshipSummary,
+  ProfileGroup,
+  NamedPlayer,
+  OwnedPet,
+  OwnedBot,
+  Breed,
+  BadgePiece,
+  FoundingRoom,
+  Craftable,
+  Ingredient,
+  WiredRefusalDetail,
+  WiredSources,
+  WiredRules,
+  WiredBox,
+  TalentTask,
+  TalentReward,
+  TalentLevel,
+  RankedPlayer,
+  PastVisit,
+  OccupiedTile,
+  MarketOffer,
+  MarketDay,
+  RecyclerProduct,
+  RecyclerLevel,
+  Forum,
+  ForumThread,
+  ForumMessage,
+  Habbicon,
+  HabbiconSet,
+  OwnHabbicon,
+  BredSeed,
+  WiredFault,
+  RoomLogLine,
+  HolderValue,
+  Holding,
+  PlayerHolding,
+  Transaction,
+  LobbyPlayer,
+  SnowstormLobby,
+  ArenaPlayer,
+  ArenaFurniture,
+  Subturn,
+  TurnReport,
+  ContestantResult,
+  TeamResult,
+  RankedContestant,
+  MatchOffer,
+  IncomingPacket,
+} from './incoming-packets.ts';
+import { readCatalogueOffer, readPetPart, readAchievement } from './incoming-readers.ts';
+
+const readCatalogueNode = (reader: PacketReader): CatalogueNode => ({
+  isVisible: reader.readBoolean(),
+  iconNumber: reader.readInteger(),
+  pageId: reader.readInteger(),
+  link: reader.readString(),
+  title: reader.readString(),
+  offerIds: reader.readList((entry) => entry.readInteger()),
+  children: reader.readList(readCatalogueNode),
+});
+
+const readBadgeRarityCount = (reader: PacketReader): BadgeRarityCount => ({
+  rarity: reader.readByte(),
+  badgeCount: reader.readInteger(),
+});
+
+const readRelationshipSummary = (reader: PacketReader): RelationshipSummary => ({
+  relationship: reader.readInteger(),
+  friendCount: reader.readInteger(),
+  friendId: reader.readInteger(),
+  friendName: reader.readString(),
+  friendFigure: reader.readString(),
+});
+
+const readProfileGroup = (reader: PacketReader): ProfileGroup => ({
+  id: reader.readInteger(),
+  name: reader.readString(),
+  badge: reader.readString(),
+  firstColor: reader.readString(),
+  secondColor: reader.readString(),
+  isFavourite: reader.readBoolean(),
+  ownerId: reader.readInteger(),
+  hasForum: reader.readBoolean(),
+});
+
+const readNamedPlayer = (reader: PacketReader): NamedPlayer => ({
+  id: reader.readInteger(),
+  name: reader.readString(),
+});
+
+const readOwnedPet = (reader: PacketReader): OwnedPet => ({
+  id: reader.readInteger(),
+  name: reader.readString(),
+  typeId: reader.readInteger(),
+  paletteNumber: reader.readInteger(),
+  color: reader.readString(),
+  breedNumber: reader.readInteger(),
+  parts: reader.readList(readPetPart),
+  level: reader.readInteger(),
+  rarity: reader.readInteger(),
+});
+
+const readOwnedBot = (reader: PacketReader): OwnedBot => ({
+  id: reader.readInteger(),
+  name: reader.readString(),
+  motto: reader.readString(),
+  gender: reader.readString(),
+  figure: reader.readString(),
+});
+
+const readBreed = (reader: PacketReader): Breed => ({
+  typeId: reader.readInteger(),
+  breedNumber: reader.readInteger(),
+  paletteNumber: reader.readInteger(),
+  isSellable: reader.readBoolean(),
+  isRare: reader.readBoolean(),
+});
+
+const readBadgePiece = (reader: PacketReader): BadgePiece => ({
+  partId: reader.readInteger(),
+  colorId: reader.readInteger(),
+  position: reader.readInteger(),
+});
+
+const readFoundingRoom = (reader: PacketReader): FoundingRoom => ({
+  id: reader.readInteger(),
+  name: reader.readString(),
+  hasRightsHolders: reader.readBoolean(),
+});
+
+const readCraftable = (reader: PacketReader): Craftable => ({
+  recipeCode: reader.readString(),
+  productCode: reader.readString(),
+  className: reader.readString(),
+});
+
+const readIngredient = (reader: PacketReader): Ingredient => ({
+  amount: reader.readInteger(),
+  className: reader.readString(),
+});
+
+const readWiredRefusalDetail = (reader: PacketReader): WiredRefusalDetail => ({
+  name: reader.readString(),
+  value: reader.readString(),
+});
+
+const readWiredSources = (reader: PacketReader): WiredSources => ({
+  values: reader.readList((entry) => entry.readInteger()),
+});
+
+const readWiredRules = (reader: PacketReader): WiredRules => ({
+  isSupported: reader.readBoolean(),
+  furnitureSources: reader.readList(readWiredSources),
+  playerSources: reader.readList(readWiredSources),
+  usualFurnitureSources: reader.readList((entry) => entry.readInteger()),
+  usualPlayerSources: reader.readList((entry) => entry.readInteger()),
+  canPickWalls: reader.readBoolean(),
+});
+
+const readWiredBox = (reader: PacketReader): WiredBox => ({
+  mostPicks: reader.readInteger(),
+  picks: reader.readList((entry) => entry.readInteger()),
+  secondPicks: reader.readList((entry) => entry.readInteger()),
+  typeId: reader.readInteger(),
+  furnitureId: reader.readInteger(),
+  text: reader.readString(),
+  numbers: reader.readList((entry) => entry.readInteger()),
+  variableIds: reader.readList((entry) => entry.readString()),
+  furnitureSources: reader.readList((entry) => entry.readInteger()),
+  playerSources: reader.readList((entry) => entry.readInteger()),
+  code: reader.readInteger(),
+});
+
+const readTalentTask = (reader: PacketReader): TalentTask => ({
+  achievementId: reader.readInteger(),
+  level: reader.readInteger(),
+  badgeCode: reader.readString(),
+  status: reader.readInteger(),
+  progress: reader.readInteger(),
+  goal: reader.readInteger(),
+});
+
+const readTalentReward = (reader: PacketReader): TalentReward => ({
+  productCode: reader.readString(),
+  clubDays: reader.readInteger(),
+});
+
+const readTalentLevel = (reader: PacketReader): TalentLevel => ({
+  level: reader.readInteger(),
+  status: reader.readInteger(),
+  tasks: reader.readList(readTalentTask),
+  perks: reader.readList((entry) => entry.readString()),
+  rewards: reader.readList(readTalentReward),
+});
+
+const readRankedPlayer = (reader: PacketReader): RankedPlayer => ({
+  accountId: reader.readInteger(),
+  name: reader.readString(),
+  figure: reader.readString(),
+  rank: reader.readInteger(),
+  score: reader.readInteger(),
+});
+
+const readPastVisit = (reader: PacketReader): PastVisit => ({
+  roomId: reader.readInteger(),
+  roomName: reader.readString(),
+  hour: reader.readInteger(),
+  minute: reader.readInteger(),
+});
+
+const readOccupiedTile = (reader: PacketReader): OccupiedTile => ({ x: reader.readInteger(), y: reader.readInteger() });
+
+const readMarketOffer = (reader: PacketReader): MarketOffer => ({
+  id: reader.readInteger(),
+  state: reader.readInteger(),
+  furniture: readMarketFurniture(reader),
+  price: reader.readInteger(),
+  minutesLeft: reader.readInteger(),
+  averagePrice: reader.readInteger(),
+  offerCount: reader.readInteger(),
+});
+
+const readMarketDay = (reader: PacketReader): MarketDay => ({
+  dayOffset: reader.readInteger(),
+  averagePrice: reader.readInteger(),
+  soldCount: reader.readInteger(),
+});
+
+const readRecyclerProduct = (reader: PacketReader): RecyclerProduct => ({
+  code: reader.readString(),
+  amount: reader.readInteger(),
+  kind: reader.readString(),
+  typeId: reader.readInteger(),
+});
+
+const readRecyclerLevel = (reader: PacketReader): RecyclerLevel => ({
+  level: reader.readInteger(),
+  odds: reader.readInteger(),
+  products: reader.readList(readRecyclerProduct),
+});
+
+const readForum = (reader: PacketReader): Forum => ({
+  groupId: reader.readInteger(),
+  name: reader.readString(),
+  description: reader.readString(),
+  badge: reader.readString(),
+  threadCount: reader.readInteger(),
+  score: reader.readInteger(),
+  messageCount: reader.readInteger(),
+  unreadCount: reader.readInteger(),
+  lastMessageId: reader.readInteger(),
+  lastAuthorId: reader.readInteger(),
+  lastAuthorName: reader.readString(),
+  secondsSinceLast: reader.readInteger(),
+});
+
+const readForumThread = (reader: PacketReader): ForumThread => ({
+  id: reader.readInteger(),
+  authorId: reader.readInteger(),
+  authorName: reader.readString(),
+  title: reader.readString(),
+  isPinned: reader.readBoolean(),
+  isLocked: reader.readBoolean(),
+  secondsSinceStart: reader.readInteger(),
+  messageCount: reader.readInteger(),
+  unreadCount: reader.readInteger(),
+  lastMessageId: reader.readInteger(),
+  lastAuthorId: reader.readInteger(),
+  lastAuthorName: reader.readString(),
+  secondsSinceLast: reader.readInteger(),
+  visibility: reader.readByte(),
+  moderatorId: reader.readInteger(),
+  moderatorName: reader.readString(),
+  secondsSinceModeration: reader.readInteger(),
+});
+
+const readForumMessage = (reader: PacketReader): ForumMessage => ({
+  id: reader.readInteger(),
+  position: reader.readInteger(),
+  authorId: reader.readInteger(),
+  authorName: reader.readString(),
+  authorFigure: reader.readString(),
+  secondsAgo: reader.readInteger(),
+  text: reader.readString(),
+  visibility: reader.readByte(),
+  moderatorId: reader.readInteger(),
+  moderatorName: reader.readString(),
+  secondsSinceModeration: reader.readInteger(),
+  authorMessageCount: reader.readInteger(),
+});
+
+const readHabbicon = (reader: PacketReader): Habbicon => ({
+  id: reader.readInteger(),
+  code: reader.readString(),
+  setId: reader.readInteger(),
+  state: reader.readInteger(),
+  credits: reader.readInteger(),
+  points: reader.readInteger(),
+  pointsType: reader.readInteger(),
+});
+
+const readHabbiconSet = (reader: PacketReader): HabbiconSet => ({
+  id: reader.readInteger(),
+  code: reader.readString(),
+  isComplete: reader.readBoolean(),
+  rewardId: reader.readInteger(),
+  rewardState: reader.readInteger(),
+  credits: reader.readInteger(),
+  points: reader.readInteger(),
+  pointsType: reader.readInteger(),
+  habbicons: reader.readList(readHabbicon),
+});
+
+const readOwnHabbicon = (reader: PacketReader): OwnHabbicon => ({
+  id: reader.readInteger(),
+  state: reader.readInteger(),
+});
+
+const readBredSeed = (reader: PacketReader): BredSeed => ({
+  furnitureId: reader.readInteger(),
+  typeId: reader.readInteger(),
+  className: reader.readString(),
+  ownerId: reader.readInteger(),
+  ownerName: reader.readString(),
+  rarity: reader.readInteger(),
+  hasMutation: reader.readBoolean(),
+});
+
+const readWiredFault = (reader: PacketReader): WiredFault => ({
+  id: reader.readInteger(),
+  name: reader.readString(),
+  category: reader.readString(),
+  count: reader.readInteger(),
+  millisecondsAgo: reader.readLong(),
+});
+
+const readRoomLogLine = (reader: PacketReader): RoomLogLine => ({
+  id: reader.readLong(),
+  level: reader.readByte(),
+  origin: reader.readByte(),
+  text: reader.readString(),
+  writtenAt: reader.readLong(),
+  writtenAtText: reader.readString(),
+});
+
+const readHolderValue = (reader: PacketReader): HolderValue => ({
+  holderId: reader.readInteger(),
+  value: reader.readInteger(),
+});
+
+const readHolding = (reader: PacketReader): Holding => ({
+  holderType: reader.readInteger(),
+  accountId: reader.readInteger(),
+  name: reader.readString(),
+  value: reader.readInteger(),
+  createdAt: reader.readLong(),
+  createdAtText: reader.readString(),
+  changedAt: reader.readLong(),
+  changedAtText: reader.readString(),
+});
+
+const readPlayerHolding = (reader: PacketReader): PlayerHolding => ({
+  variableId: reader.readString(),
+  value: reader.readInteger(),
+  createdAt: reader.readLong(),
+  createdAtText: reader.readString(),
+  changedAt: reader.readLong(),
+  changedAtText: reader.readString(),
+});
+
+const readTransaction = (reader: PacketReader): Transaction => ({
+  id: reader.readLong(),
+  roomId: reader.readInteger(),
+  origin: reader.readInteger(),
+  note: reader.readString(),
+  accountId: reader.readInteger(),
+  playerName: reader.readString(),
+  happenedAt: reader.readLong(),
+  time: reader.readString(),
+  chestCount: reader.readInteger(),
+  takenFurniture: reader.readInteger(),
+  storedFurniture: reader.readInteger(),
+  takenCredits: reader.readInteger(),
+  storedCredits: reader.readInteger(),
+});
+
+const readLobbyPlayer = (reader: PacketReader): LobbyPlayer => ({
+  playerId: reader.readInteger(),
+  name: reader.readString(),
+  figure: reader.readString(),
+  gender: reader.readString(),
+  team: reader.readInteger(),
+  level: reader.readInteger(),
+  totalScore: reader.readInteger(),
+  scoreToNextLevel: reader.readInteger(),
+});
+
+const readSnowstormLobby = (reader: PacketReader): SnowstormLobby => ({
+  matchId: reader.readInteger(),
+  arenaName: reader.readString(),
+  gameType: reader.readInteger(),
+  arenaNumber: reader.readInteger(),
+  teamCount: reader.readInteger(),
+  capacity: reader.readInteger(),
+  ownerName: reader.readString(),
+  entryId: reader.readInteger(),
+  players: reader.readList(readLobbyPlayer),
+});
+
+const readArenaPlayer = (reader: PacketReader): ArenaPlayer => ({
+  playerId: reader.readInteger(),
+  name: reader.readString(),
+  figure: reader.readString(),
+  gender: reader.readString(),
+  team: reader.readInteger(),
+});
+
+const readArenaFurniture = (reader: PacketReader): ArenaFurniture => ({
+  className: reader.readString(),
+  id: reader.readInteger(),
+  x: reader.readInteger(),
+  y: reader.readInteger(),
+  width: reader.readInteger(),
+  length: reader.readInteger(),
+  height: reader.readInteger(),
+  rotation: reader.readInteger(),
+  altitude: reader.readInteger(),
+  canStandOn: reader.readBoolean(),
+  state: readFurnitureState(reader),
+});
+
+const readSubturn = (reader: PacketReader): Subturn => ({ events: reader.readList(readArenaEvent) });
+
+const readTurnReport = (reader: PacketReader): TurnReport => ({
+  turn: reader.readInteger(),
+  checksum: reader.readInteger(),
+  subturns: reader.readList(readSubturn),
+});
+
+const readContestantResult = (reader: PacketReader): ContestantResult => ({
+  name: reader.readString(),
+  playerId: reader.readInteger(),
+  figure: reader.readString(),
+  gender: reader.readString(),
+  score: reader.readInteger(),
+  countedScore: reader.readInteger(),
+  knockouts: reader.readInteger(),
+  timesKnockedOut: reader.readInteger(),
+  hits: reader.readInteger(),
+  hitsTaken: reader.readInteger(),
+  thrownSnowballs: reader.readInteger(),
+  madeSnowballs: reader.readInteger(),
+  takenSnowballs: reader.readInteger(),
+  hitsOnTeammates: reader.readInteger(),
+  knockoutsOfTeammates: reader.readInteger(),
+});
+
+const readTeamResult = (reader: PacketReader): TeamResult => ({
+  team: reader.readInteger(),
+  score: reader.readInteger(),
+  players: reader.readList(readContestantResult),
+});
+
+const readRankedContestant = (reader: PacketReader): RankedContestant => ({
+  id: reader.readInteger(),
+  score: reader.readInteger(),
+  rank: reader.readInteger(),
+  name: reader.readString(),
+  figure: reader.readString(),
+  gender: reader.readString(),
+});
+
+const readMatchOffer = (reader: PacketReader): MatchOffer => ({
+  id: reader.readInteger(),
+  textKey: reader.readString(),
+  credits: reader.readInteger(),
+  points: reader.readInteger(),
+  pointsType: reader.readInteger(),
+});
+
+type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
+
+export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = new Map<number, IncomingPacketReader>([
+  [
+    1748,
+    (reader) => ({
+      kind: 'inventoryListed',
+      pageCount: reader.readInteger(),
+      pageNumber: reader.readInteger(),
+      furniture: reader.readList(readOwnedFurniture),
+    }),
+  ],
+
+  [2957, (reader) => ({ kind: 'inventoryAdded', furniture: reader.readList(readOwnedFurniture) })],
+
+  [1825, (reader) => ({ kind: 'inventoryRemoved', furnitureId: reader.readInteger() })],
+
+  [
+    2856,
+    (reader) => ({ kind: 'inventoryBatchRemoved', furnitureIds: reader.readList((entry) => entry.readInteger()) }),
+  ],
+
+  [
+    1880,
+    (reader) => ({
+      kind: 'catalogueListed',
+      root: readCatalogueNode(reader),
+      hasNewPages: reader.readBoolean(),
+      mode: reader.readString(),
+    }),
+  ],
+
+  [
+    3377,
+    (reader) => ({
+      kind: 'cataloguePageOpened',
+      pageId: reader.readInteger(),
+      mode: reader.readString(),
+      layout: reader.readString(),
+      images: reader.readList((entry) => entry.readString()),
+      texts: reader.readList((entry) => entry.readString()),
+      offers: reader.readList(readCatalogueOffer),
+      chosenOfferId: reader.readInteger(),
+      canUseSeasonalPoints: reader.readBoolean(),
+      promotions: reader.readList(readCataloguePromotion),
+    }),
+  ],
+
+  [1513, (reader) => ({ kind: 'purchaseCompleted', offerId: reader.readInteger() })],
+
+  [3594, (reader) => ({ kind: 'purchaseRefused', reason: reader.readInteger() })],
+
+  [
+    2658,
+    (reader) => ({ kind: 'productClaimChecked', claimName: reader.readString(), isClaimed: reader.readBoolean() }),
+  ],
+
+  [3458, (reader) => ({ kind: 'productClaimAnswered', claimName: reader.readString(), answer: reader.readInteger() })],
+
+  [2083, () => ({ kind: 'voucherAccepted' })],
+
+  [1367, () => ({ kind: 'voucherRefused' })],
+
+  [
+    2191,
+    (reader) => ({
+      kind: 'tradeStarted',
+      firstAccountId: reader.readInteger(),
+      canFirstTrade: reader.readInteger(),
+      secondAccountId: reader.readInteger(),
+      canSecondTrade: reader.readInteger(),
+    }),
+  ],
+
+  [1434, (reader) => ({ kind: 'tradeRefused', reason: reader.readInteger(), playerName: reader.readString() })],
+
+  [1223, (reader) => ({ kind: 'tradeChanged', first: readTradeSide(reader), second: readTradeSide(reader) })],
+
+  [2503, (reader) => ({ kind: 'tradeAccepted', accountId: reader.readInteger(), acceptance: reader.readInteger() })],
+
+  [2280, () => ({ kind: 'tradeAwaitsConfirmation' })],
+
+  [3601, () => ({ kind: 'tradeCompleted' })],
+
+  [24, (reader) => ({ kind: 'tradeClosed', accountId: reader.readInteger(), reason: reader.readInteger() })],
+
+  [
+    1746,
+    (reader) => ({
+      kind: 'relationshipsListed',
+      accountId: reader.readInteger(),
+      relationships: reader.readList(readRelationshipSummary),
+    }),
+  ],
+
+  [
+    1262,
+    (reader) => ({
+      kind: 'profileOpened',
+      accountId: reader.readInteger(),
+      name: reader.readString(),
+      figure: reader.readString(),
+      motto: reader.readString(),
+      registeredOn: reader.readString(),
+      achievementScore: reader.readInteger(),
+      friendCount: reader.readInteger(),
+      isFriend: reader.readBoolean(),
+      hasAskedFriendship: reader.readBoolean(),
+      presence: reader.readByte(),
+      groups: reader.readList(readProfileGroup),
+      secondsSinceVisit: reader.readInteger(),
+      canOpen: reader.readBoolean(),
+      isHidden: reader.readBoolean(),
+      level: reader.readInteger(),
+      levelProgress: reader.readInteger(),
+      starGems: reader.readInteger(),
+      canShowGames: reader.readBoolean(),
+      canShowCollection: reader.readBoolean(),
+      badgeCount: reader.readInteger(),
+      achievementLevel: reader.readInteger(),
+      rarityCounts: reader.readList(readBadgeRarityCount),
+      badgeRank: reader.readInteger(),
+    }),
+  ],
+
+  [
+    139,
+    (reader) => ({
+      kind: 'roomSettingsDescribed',
+      roomId: reader.readInteger(),
+      name: reader.readString(),
+      description: reader.readString(),
+      access: reader.readInteger(),
+      category: reader.readInteger(),
+      capacity: reader.readInteger(),
+      suggestedCapacity: reader.readInteger(),
+      tags: reader.readList((entry) => entry.readString()),
+      tradePolicy: reader.readInteger(),
+      petEntry: reader.readInteger(),
+      petEating: reader.readInteger(),
+      walkingThrough: reader.readInteger(),
+      wallHiding: reader.readInteger(),
+      wallThickness: reader.readInteger(),
+      floorThickness: reader.readInteger(),
+      floodFilter: reader.readInteger(),
+      isDoorTileExit: reader.readBoolean(),
+      canFallAsleep: reader.readBoolean(),
+      secondsToSleep: reader.readInteger(),
+      hasIdleKick: reader.readBoolean(),
+      secondsToIdleKick: reader.readInteger(),
+      hasSilentPets: reader.readBoolean(),
+      mutePolicy: reader.readInteger(),
+      kickPolicy: reader.readInteger(),
+      banPolicy: reader.readInteger(),
+      isLocked: reader.readBoolean(),
+    }),
+  ],
+
+  [2699, (reader) => ({ kind: 'roomSettingsSaved', roomId: reader.readInteger() })],
+
+  [
+    2153,
+    (reader) => ({
+      kind: 'roomSettingsRefused',
+      roomId: reader.readInteger(),
+      reason: reader.readInteger(),
+      detail: reader.readString(),
+    }),
+  ],
+
+  [
+    3979,
+    (reader) => ({
+      kind: 'rightsHoldersListed',
+      roomId: reader.readInteger(),
+      players: reader.readList(readNamedPlayer),
+    }),
+  ],
+
+  [748, (reader) => ({ kind: 'rightsGiven', roomId: reader.readInteger(), player: readNamedPlayer(reader) })],
+
+  [462, (reader) => ({ kind: 'rightsRemoved', roomId: reader.readInteger(), accountId: reader.readInteger() })],
+
+  [
+    2282,
+    (reader) => ({
+      kind: 'bannedPlayersListed',
+      roomId: reader.readInteger(),
+      players: reader.readList(readNamedPlayer),
+    }),
+  ],
+
+  [1462, (reader) => ({ kind: 'banLifted', roomId: reader.readInteger(), accountId: reader.readInteger() })],
+
+  [2667, (reader) => ({ kind: 'filteredWordsListed', words: reader.readList((entry) => entry.readString()) })],
+
+  [2545, (reader) => ({ kind: 'noteOpened', furnitureId: reader.readString(), content: reader.readString() })],
+
+  [
+    1949,
+    (reader) => ({
+      kind: 'moodLightOpened',
+      settings: readMoodLightSettings(reader),
+      isOn: reader.readBoolean(),
+      furnitureId: reader.readInteger(),
+    }),
+  ],
+
+  [
+    106,
+    (reader) => ({
+      kind: 'giftOpened',
+      productKind: reader.readString(),
+      typeId: reader.readInteger(),
+      productName: reader.readString(),
+      furnitureId: reader.readInteger(),
+      placedKind: reader.readString(),
+      isInRoom: reader.readBoolean(),
+      state: reader.readString(),
+    }),
+  ],
+
+  [
+    3863,
+    (reader) => ({
+      kind: 'petsListed',
+      pageCount: reader.readInteger(),
+      pageNumber: reader.readInteger(),
+      pets: reader.readList(readOwnedPet),
+    }),
+  ],
+
+  [1874, (reader) => ({ kind: 'petAdded', pet: readOwnedPet(reader), isNew: reader.readBoolean() })],
+
+  [700, (reader) => ({ kind: 'petRemoved', petId: reader.readInteger() })],
+
+  [3725, (reader) => ({ kind: 'botsListed', bots: reader.readList(readOwnedBot) })],
+
+  [
+    386,
+    (reader) => ({
+      kind: 'petDescribed',
+      id: reader.readInteger(),
+      name: reader.readString(),
+      level: reader.readInteger(),
+      highestLevel: reader.readInteger(),
+      experience: reader.readInteger(),
+      experienceGoal: reader.readInteger(),
+      energy: reader.readInteger(),
+      fullEnergy: reader.readInteger(),
+      happiness: reader.readInteger(),
+      fullHappiness: reader.readInteger(),
+      scratches: reader.readInteger(),
+      ownerId: reader.readInteger(),
+      ageInDays: reader.readInteger(),
+      ownerName: reader.readString(),
+      breedNumber: reader.readInteger(),
+      hasSaddle: reader.readBoolean(),
+      isRidden: reader.readBoolean(),
+      skillLevels: reader.readList((entry) => entry.readInteger()),
+      ridingPolicy: reader.readInteger(),
+      canBreed: reader.readBoolean(),
+      canHarvest: reader.readBoolean(),
+      canRevive: reader.readBoolean(),
+      rarity: reader.readInteger(),
+      fullWellbeing: reader.readInteger(),
+      wellbeing: reader.readInteger(),
+      growth: reader.readInteger(),
+      hasBreedingPermission: reader.readBoolean(),
+    }),
+  ],
+
+  [
+    903,
+    (reader) => ({
+      kind: 'petTricksListed',
+      petId: reader.readInteger(),
+      tricks: reader.readList((entry) => entry.readInteger()),
+      learnedTricks: reader.readList((entry) => entry.readInteger()),
+    }),
+  ],
+
+  [
+    3667,
+    (reader) => ({
+      kind: 'botSettingDescribed',
+      botId: reader.readInteger(),
+      setting: reader.readInteger(),
+      value: reader.readString(),
+    }),
+  ],
+
+  [2154, (reader) => ({ kind: 'breedsListed', productCode: reader.readString(), breeds: reader.readList(readBreed) })],
+
+  [1133, (reader) => ({ kind: 'petNameChecked', reason: reader.readInteger(), detail: reader.readString() })],
+
+  [
+    3763,
+    (reader) => ({
+      kind: 'groupDescribed',
+      id: reader.readInteger(),
+      isVisible: reader.readBoolean(),
+      access: reader.readInteger(),
+      name: reader.readString(),
+      description: reader.readString(),
+      badge: reader.readString(),
+      roomId: reader.readInteger(),
+      roomName: reader.readString(),
+      membership: reader.readInteger(),
+      memberCount: reader.readInteger(),
+      isFavourite: reader.readBoolean(),
+      foundedOn: reader.readString(),
+      isOwner: reader.readBoolean(),
+      isAdministrator: reader.readBoolean(),
+      ownerName: reader.readString(),
+      isOpening: reader.readBoolean(),
+      canMembersDecorate: reader.readBoolean(),
+      requestCount: reader.readInteger(),
+      hasForum: reader.readBoolean(),
+      capacity: reader.readInteger(),
+      isInvitingOwnerOnly: reader.readBoolean(),
+    }),
+  ],
+
+  [
+    2767,
+    (reader) => ({
+      kind: 'foundingOptionsListed',
+      price: reader.readInteger(),
+      rooms: reader.readList(readFoundingRoom),
+      badgePieces: reader.readList(readBadgePiece),
+    }),
+  ],
+
+  [
+    15,
+    (reader) => ({
+      kind: 'groupManagementOpened',
+      rooms: reader.readList(readFoundingRoom),
+      isOwner: reader.readBoolean(),
+      groupId: reader.readInteger(),
+      name: reader.readString(),
+      description: reader.readString(),
+      roomId: reader.readInteger(),
+      firstColorId: reader.readInteger(),
+      secondColorId: reader.readInteger(),
+      access: reader.readInteger(),
+      decorators: reader.readInteger(),
+      isLocked: reader.readBoolean(),
+      websiteUrl: reader.readString(),
+      badgePieces: reader.readList(readBadgePiece),
+      badge: reader.readString(),
+      memberCount: reader.readInteger(),
+      canAdministratorsInvite: reader.readBoolean(),
+    }),
+  ],
+
+  [
+    3872,
+    (reader) => ({
+      kind: 'groupMembersListed',
+      groupId: reader.readInteger(),
+      groupName: reader.readString(),
+      roomId: reader.readInteger(),
+      badge: reader.readString(),
+      memberCount: reader.readInteger(),
+      members: reader.readList(readGroupMember),
+      canManage: reader.readBoolean(),
+      pageSize: reader.readInteger(),
+      pageNumber: reader.readInteger(),
+      filter: reader.readInteger(),
+      query: reader.readString(),
+    }),
+  ],
+
+  [
+    3616,
+    (reader) => ({
+      kind: 'groupMemberChanged',
+      groupId: reader.readInteger(),
+      role: reader.readInteger(),
+      accountId: reader.readInteger(),
+    }),
+  ],
+
+  [3071, (reader) => ({ kind: 'groupMemberRemoved', groupId: reader.readInteger(), accountId: reader.readInteger() })],
+
+  [
+    2317,
+    (reader) => ({
+      kind: 'groupMembershipRequested',
+      groupId: reader.readInteger(),
+      role: reader.readInteger(),
+      accountId: reader.readInteger(),
+      playerName: reader.readString(),
+    }),
+  ],
+
+  [179, (reader) => ({ kind: 'groupMemberRefused', groupId: reader.readInteger(), reason: reader.readInteger() })],
+
+  [869, (reader) => ({ kind: 'groupFounded', roomId: reader.readInteger(), groupId: reader.readInteger() })],
+
+  [1806, (reader) => ({ kind: 'groupDeleted', groupId: reader.readInteger() })],
+
+  [2593, (reader) => ({ kind: 'groupChanged', groupId: reader.readInteger() })],
+
+  [1487, (reader) => ({ kind: 'groupJoinRefused', reason: reader.readInteger() })],
+
+  [18, (reader) => ({ kind: 'groupEditRefused', reason: reader.readInteger() })],
+
+  [
+    1779,
+    (reader) => ({
+      kind: 'memberFurnitureCounted',
+      accountId: reader.readInteger(),
+      furnitureCount: reader.readInteger(),
+    }),
+  ],
+
+  [1549, (reader) => ({ kind: 'ownGroupsListed', groups: reader.readList(readProfileGroup) })],
+
+  [2366, (reader) => ({ kind: 'groupsListed', list: readGroupList(reader) })],
+
+  [3181, (reader) => ({ kind: 'groupInvitationAnswered', answer: readGroupInvitationAnswer(reader) })],
+
+  [49, (reader) => ({ kind: 'groupInvitationChanged', change: readGroupInvitationChange(reader) })],
+
+  [
+    3447,
+    (reader) => ({ kind: 'groupInvitationPolicyShown', result: reader.readInteger(), policy: reader.readInteger() }),
+  ],
+
+  [
+    2661,
+    (reader) => ({
+      kind: 'groupInvitationSent',
+      groupId: reader.readInteger(),
+      accountId: reader.readInteger(),
+      result: reader.readInteger(),
+    }),
+  ],
+
+  [
+    2241,
+    (reader) => ({ kind: 'friendLockStarted', furnitureId: reader.readInteger(), isStarting: reader.readBoolean() }),
+  ],
+
+  [2896, (reader) => ({ kind: 'friendLockClosed', furnitureId: reader.readInteger() })],
+
+  [
+    3015,
+    (reader) => ({
+      kind: 'craftablesListed',
+      craftables: reader.readList(readCraftable),
+      ingredients: reader.readList((entry) => entry.readString()),
+    }),
+  ],
+
+  [2913, (reader) => ({ kind: 'recipeDescribed', ingredients: reader.readList(readIngredient) })],
+
+  [
+    2125,
+    (reader) => ({ kind: 'recipesCounted', otherRecipeCount: reader.readInteger(), isComplete: reader.readBoolean() }),
+  ],
+
+  [
+    2783,
+    (reader) => ({ kind: 'craftingFinished', isSuccessful: reader.readBoolean(), product: readCraftable(reader) }),
+  ],
+
+  [3692, () => ({ kind: 'mysteryBoxWaits' })],
+
+  [2638, () => ({ kind: 'mysteryBoxReleased' })],
+
+  [3220, (reader) => ({ kind: 'mysteryPrizeWon', productKind: reader.readString(), typeId: reader.readInteger() })],
+
+  [1851, () => ({ kind: 'recipientUnknown' })],
+
+  [
+    2824,
+    (reader) => ({
+      kind: 'giftUnaffordable',
+      isMissingCredits: reader.readBoolean(),
+      isMissingPoints: reader.readBoolean(),
+    }),
+  ],
+
+  [
+    321,
+    (reader) => ({
+      kind: 'wiredTriggerOpened',
+      box: readWiredBox(reader),
+      rules: readWiredRules(reader),
+      contexts: reader.readList(readWiredContext),
+      usualNumbers: reader.readList((entry) => entry.readInteger()),
+    }),
+  ],
+
+  [
+    2444,
+    (reader) => ({
+      kind: 'wiredActionOpened',
+      box: readWiredBox(reader),
+      delay: reader.readInteger(),
+      rules: readWiredRules(reader),
+      contexts: reader.readList(readWiredContext),
+      usualNumbers: reader.readList((entry) => entry.readInteger()),
+    }),
+  ],
+
+  [
+    1584,
+    (reader) => ({
+      kind: 'wiredConditionOpened',
+      box: readWiredBox(reader),
+      quantifier: reader.readInteger(),
+      rules: readWiredRules(reader),
+      quantified: reader.readByte(),
+      isNegative: reader.readBoolean(),
+      contexts: reader.readList(readWiredContext),
+      usualNumbers: reader.readList((entry) => entry.readInteger()),
+    }),
+  ],
+
+  [
+    59,
+    (reader) => ({
+      kind: 'wiredSelectorOpened',
+      box: readWiredBox(reader),
+      isFilter: reader.readBoolean(),
+      isInverted: reader.readBoolean(),
+      rules: readWiredRules(reader),
+      contexts: reader.readList(readWiredContext),
+      usualNumbers: reader.readList((entry) => entry.readInteger()),
+    }),
+  ],
+
+  [
+    1300,
+    (reader) => ({
+      kind: 'wiredAddonOpened',
+      box: readWiredBox(reader),
+      rules: readWiredRules(reader),
+      contexts: reader.readList(readWiredContext),
+      usualNumbers: reader.readList((entry) => entry.readInteger()),
+    }),
+  ],
+
+  [
+    268,
+    (reader) => ({
+      kind: 'wiredVariableOpened',
+      box: readWiredBox(reader),
+      rules: readWiredRules(reader),
+      contexts: reader.readList(readWiredContext),
+      usualNumbers: reader.readList((entry) => entry.readInteger()),
+    }),
+  ],
+
+  [3200, () => ({ kind: 'wiredSaved' })],
+
+  [
+    615,
+    (reader) => ({
+      kind: 'wiredRefused',
+      reason: reader.readString(),
+      details: reader.readList(readWiredRefusalDetail),
+    }),
+  ],
+
+  [
+    1020,
+    (reader) => ({
+      kind: 'wiredVariablesChanged',
+      hash: reader.readInteger(),
+      isLast: reader.readBoolean(),
+      removedIds: reader.readList((entry) => entry.readString()),
+      changed: reader.readList(readHashedVariable),
+    }),
+  ],
+
+  [
+    799,
+    (reader) => ({
+      kind: 'wiredKeyCreated',
+      furnitureId: reader.readInteger(),
+      isReadKey: reader.readBoolean(),
+      key: reader.readString(),
+    }),
+  ],
+
+  [
+    437,
+    (reader) => ({
+      kind: 'achievementsListed',
+      achievements: reader.readList(readAchievement),
+      openCategory: reader.readString(),
+    }),
+  ],
+
+  [1571, (reader) => ({ kind: 'questsListed', quests: reader.readList(readQuest), canOpen: reader.readBoolean() })],
+
+  [
+    1816,
+    (reader) => ({
+      kind: 'trackRewardClaimed',
+      trackId: reader.readString(),
+      rewardId: reader.readString(),
+      result: reader.readInteger(),
+    }),
+  ],
+
+  [
+    3675,
+    (reader) => ({
+      kind: 'premiumBought',
+      trackId: reader.readString(),
+      result: reader.readInteger(),
+      trackPoints: reader.readInteger(),
+    }),
+  ],
+
+  [
+    3917,
+    (reader) => ({ kind: 'talentTrackListed', name: reader.readString(), levels: reader.readList(readTalentLevel) }),
+  ],
+
+  [
+    847,
+    (reader) => ({
+      kind: 'talentLevelReached',
+      name: reader.readString(),
+      level: reader.readInteger(),
+      perks: reader.readList((entry) => entry.readString()),
+      rewards: reader.readList(readTalentReward),
+    }),
+  ],
+
+  [
+    1091,
+    (reader) => ({
+      kind: 'calendarShown',
+      name: reader.readString(),
+      image: reader.readString(),
+      today: reader.readInteger(),
+      dayCount: reader.readInteger(),
+      openedDays: reader.readList((entry) => entry.readInteger()),
+      missedDays: reader.readList((entry) => entry.readInteger()),
+    }),
+  ],
+
+  [
+    1309,
+    (reader) => ({
+      kind: 'calendarDoorOpened',
+      isOpened: reader.readBoolean(),
+      productCode: reader.readString(),
+      image: reader.readString(),
+      className: reader.readString(),
+    }),
+  ],
+
+  [
+    3153,
+    (reader) => ({
+      kind: 'badgeRankingListed',
+      scope: reader.readInteger(),
+      rarity: reader.readInteger(),
+      page: reader.readInteger(),
+      pageSize: reader.readInteger(),
+      playerCount: reader.readInteger(),
+      players: reader.readList(readRankedPlayer),
+      hasOwnRank: reader.readBoolean(),
+      ownRank: readRankedPlayer(reader),
+    }),
+  ],
+
+  [2730, (reader) => ({ kind: 'occupiedTilesListed', tiles: reader.readList(readOccupiedTile) })],
+
+  [
+    2729,
+    (reader) => ({
+      kind: 'reportChatListed',
+      reportId: reader.readInteger(),
+      senderId: reader.readInteger(),
+      reportedId: reader.readInteger(),
+      chatRecordId: reader.readInteger(),
+      chat: readChatRecord(reader),
+    }),
+  ],
+
+  [912, (reader) => ({ kind: 'roomChatListed', chat: readChatRecord(reader) })],
+
+  [
+    2980,
+    (reader) => ({
+      kind: 'playerChatListed',
+      accountId: reader.readInteger(),
+      playerName: reader.readString(),
+      chats: reader.readList(readChatRecord),
+    }),
+  ],
+
+  [
+    918,
+    (reader) => ({
+      kind: 'playerInspected',
+      accountId: reader.readInteger(),
+      name: reader.readString(),
+      figure: reader.readString(),
+      minutesSinceRegistration: reader.readInteger(),
+      minutesSinceVisit: reader.readInteger(),
+      isOnline: reader.readBoolean(),
+      reportCount: reader.readInteger(),
+      abusiveReportCount: reader.readInteger(),
+      cautionCount: reader.readInteger(),
+      banCount: reader.readInteger(),
+      tradeLockCount: reader.readInteger(),
+      tradeLockEnd: reader.readString(),
+      lastPurchase: reader.readString(),
+      identityId: reader.readInteger(),
+      identityBanCount: reader.readInteger(),
+      email: reader.readString(),
+      classification: reader.readString(),
+    }),
+  ],
+
+  [
+    1643,
+    (reader) => ({
+      kind: 'roomInspected',
+      roomId: reader.readInteger(),
+      visitorCount: reader.readInteger(),
+      isOwnerInside: reader.readBoolean(),
+      ownerId: reader.readInteger(),
+      ownerName: reader.readString(),
+      isExisting: reader.readBoolean(),
+      name: reader.readString(),
+      description: reader.readString(),
+      tags: reader.readList((entry) => entry.readString()),
+      hasEvent: reader.readBoolean(),
+    }),
+  ],
+
+  [
+    634,
+    (reader) => ({
+      kind: 'pastVisitsListed',
+      accountId: reader.readInteger(),
+      playerName: reader.readString(),
+      visits: reader.readList(readPastVisit),
+    }),
+  ],
+
+  [
+    2680,
+    (reader) => ({
+      kind: 'marketplaceDescribed',
+      isOpen: reader.readBoolean(),
+      commission: reader.readInteger(),
+      tokenCredits: reader.readInteger(),
+      tokens: reader.readInteger(),
+      lowestPrice: reader.readInteger(),
+      highestPrice: reader.readInteger(),
+      offerHours: reader.readInteger(),
+      averageDays: reader.readInteger(),
+      feePercent: reader.readInteger(),
+      revenueLimit: reader.readInteger(),
+      halfFeePrice: reader.readInteger(),
+    }),
+  ],
+
+  [
+    2526,
+    (reader) => ({
+      kind: 'marketOffersFound',
+      offers: reader.readList(readMarketOffer),
+      offerCount: reader.readInteger(),
+    }),
+  ],
+
+  [
+    2404,
+    (reader) => ({
+      kind: 'ownMarketOffersListed',
+      proceeds: reader.readInteger(),
+      offers: reader.readList(readOwnMarketOffer),
+    }),
+  ],
+
+  [
+    3760,
+    (reader) => ({
+      kind: 'marketHistoryDescribed',
+      averagePrice: reader.readInteger(),
+      offerCount: reader.readInteger(),
+      dayCount: reader.readInteger(),
+      days: reader.readList(readMarketDay),
+      furnitureKind: reader.readInteger(),
+      typeId: reader.readInteger(),
+      lowestPrice: reader.readInteger(),
+      suggestedPrice: reader.readInteger(),
+    }),
+  ],
+
+  [
+    3793,
+    (reader) => ({
+      kind: 'marketPurchaseAnswered',
+      answer: reader.readInteger(),
+      newOfferId: reader.readInteger(),
+      newPrice: reader.readInteger(),
+      offerId: reader.readInteger(),
+    }),
+  ],
+
+  [
+    2086,
+    (reader) => ({ kind: 'marketOfferCancelled', offerId: reader.readInteger(), isCancelled: reader.readBoolean() }),
+  ],
+
+  [1483, (reader) => ({ kind: 'sellingChecked', answer: reader.readInteger(), tokens: reader.readInteger() })],
+
+  [2243, (reader) => ({ kind: 'marketOfferAnswered', answer: reader.readInteger() })],
+
+  [447, (reader) => ({ kind: 'recyclerDescribed', status: reader.readInteger(), secondsToWait: reader.readInteger() })],
+
+  [599, (reader) => ({ kind: 'recyclingFinished', answer: reader.readInteger(), boxId: reader.readInteger() })],
+
+  [3658, (reader) => ({ kind: 'recyclerPrizesListed', levels: reader.readList(readRecyclerLevel) })],
+
+  [
+    42,
+    (reader) => ({
+      kind: 'wrappingsListed',
+      isOpen: reader.readBoolean(),
+      price: reader.readInteger(),
+      paidBoxTypeIds: reader.readList((entry) => entry.readInteger()),
+      boxNumbers: reader.readList((entry) => entry.readInteger()),
+      ribbonNumbers: reader.readList((entry) => entry.readInteger()),
+      freeBoxTypeIds: reader.readList((entry) => entry.readInteger()),
+    }),
+  ],
+
+  [
+    3011,
+    (reader) => ({
+      kind: 'forumsListed',
+      listNumber: reader.readInteger(),
+      forumCount: reader.readInteger(),
+      start: reader.readInteger(),
+      forums: reader.readList(readForum),
+    }),
+  ],
+
+  [
+    734,
+    (reader) => ({
+      kind: 'forumOpened',
+      forum: readForum(reader),
+      readers: reader.readInteger(),
+      repliers: reader.readInteger(),
+      starters: reader.readInteger(),
+      moderators: reader.readInteger(),
+      readRefusal: reader.readString(),
+      replyRefusal: reader.readString(),
+      startRefusal: reader.readString(),
+      moderateRefusal: reader.readString(),
+      reportRefusal: reader.readString(),
+      canChangeSettings: reader.readBoolean(),
+      isStaff: reader.readBoolean(),
+    }),
+  ],
+
+  [
+    2295,
+    (reader) => ({
+      kind: 'forumThreadsListed',
+      groupId: reader.readInteger(),
+      start: reader.readInteger(),
+      threads: reader.readList(readForumThread),
+    }),
+  ],
+
+  [2626, (reader) => ({ kind: 'forumThreadChanged', groupId: reader.readInteger(), thread: readForumThread(reader) })],
+
+  [3977, (reader) => ({ kind: 'forumThreadStarted', groupId: reader.readInteger(), thread: readForumThread(reader) })],
+
+  [
+    1711,
+    (reader) => ({
+      kind: 'forumMessagesListed',
+      groupId: reader.readInteger(),
+      threadId: reader.readInteger(),
+      start: reader.readInteger(),
+      messages: reader.readList(readForumMessage),
+    }),
+  ],
+
+  [
+    10,
+    (reader) => ({
+      kind: 'forumReplySent',
+      groupId: reader.readInteger(),
+      threadId: reader.readInteger(),
+      message: readForumMessage(reader),
+    }),
+  ],
+
+  [
+    1075,
+    (reader) => ({
+      kind: 'forumMessageChanged',
+      groupId: reader.readInteger(),
+      threadId: reader.readInteger(),
+      message: readForumMessage(reader),
+    }),
+  ],
+
+  [1496, (reader) => ({ kind: 'habbiconsListed', sets: reader.readList(readHabbiconSet) })],
+
+  [
+    3299,
+    (reader) => ({
+      kind: 'ownHabbiconsListed',
+      habbicons: reader.readList(readOwnHabbicon),
+      recentIds: reader.readList((entry) => entry.readInteger()),
+    }),
+  ],
+
+  [1127, (reader) => ({ kind: 'petsBred', seed: readBredSeed(reader), secondSeed: readBredSeed(reader) })],
+
+  [1122, (reader) => ({ kind: 'petPackageOpened', furnitureId: reader.readInteger() })],
+
+  [
+    2228,
+    (reader) => ({
+      kind: 'petPackageAnswered',
+      furnitureId: reader.readInteger(),
+      reason: reader.readInteger(),
+      detail: reader.readString(),
+    }),
+  ],
+
+  [
+    2936,
+    (reader) => ({
+      kind: 'wiredLoadMeasured',
+      cost: reader.readDouble(),
+      mostCost: reader.readDouble(),
+      isHeavy: reader.readBoolean(),
+      floorFurniture: reader.readInteger(),
+      mostFloorFurniture: reader.readInteger(),
+      wallFurniture: reader.readInteger(),
+      mostWallFurniture: reader.readInteger(),
+      furnitureVariables: reader.readInteger(),
+      mostFurnitureVariables: reader.readInteger(),
+      playerVariables: reader.readInteger(),
+      mostPlayerVariables: reader.readInteger(),
+      roomVariables: reader.readInteger(),
+      mostRoomVariables: reader.readInteger(),
+    }),
+  ],
+
+  [1292, (reader) => ({ kind: 'wiredFaultsListed', faults: reader.readList(readWiredFault) })],
+
+  [
+    1987,
+    (reader) => ({
+      kind: 'roomLogListed',
+      lineCount: reader.readInteger(),
+      pageNumber: reader.readInteger(),
+      pageSize: reader.readInteger(),
+      lines: reader.readList(readRoomLogLine),
+    }),
+  ],
+
+  [
+    3940,
+    (reader) => ({
+      kind: 'wiredSettingsShown',
+      changers: reader.readInteger(),
+      readers: reader.readInteger(),
+      timeZone: reader.readString(),
+    }),
+  ],
+
+  [
+    1323,
+    (reader) => ({
+      kind: 'wiredHoldersListed',
+      holderKind: reader.readInteger(),
+      variable: readWiredVariable(reader),
+      holders: reader.readList(readHolderValue),
+    }),
+  ],
+
+  [
+    1929,
+    (reader) => ({
+      kind: 'holdingsListed',
+      variableId: reader.readString(),
+      holdingCount: reader.readInteger(),
+      pageNumber: reader.readInteger(),
+      pageSize: reader.readInteger(),
+      holdings: reader.readList(readHolding),
+      holderType: reader.readInteger(),
+      order: reader.readInteger(),
+    }),
+  ],
+
+  [
+    161,
+    (reader) => ({
+      kind: 'playerHoldingsListed',
+      holderType: reader.readInteger(),
+      accountId: reader.readInteger(),
+      name: reader.readString(),
+      figure: reader.readString(),
+      holdings: reader.readList(readPlayerHolding),
+    }),
+  ],
+
+  [2496, (reader) => ({ kind: 'wiredObjectInspected', inspected: readInspectedObject(reader) })],
+
+  [291, (reader) => ({ kind: 'wiredMenuRefused', reason: reader.readShort() })],
+
+  [1269, (reader) => ({ kind: 'chestOffered', furnitureId: reader.readInteger() })],
+
+  [
+    2488,
+    (reader) => ({ kind: 'chestSettingsSaved', furnitureId: reader.readInteger(), isNoticeForm: reader.readBoolean() }),
+  ],
+
+  [2246, (reader) => ({ kind: 'chestUpgraded', furnitureId: reader.readInteger(), result: reader.readInteger() })],
+
+  [
+    3136,
+    (reader) => ({
+      kind: 'chestCreditsCounted',
+      furnitureId: reader.readInteger(),
+      credits: reader.readInteger(),
+      isUpdate: reader.readBoolean(),
+    }),
+  ],
+
+  [
+    389,
+    (reader) => ({
+      kind: 'chestFurnitureListed',
+      furnitureId: reader.readInteger(),
+      pageCount: reader.readInteger(),
+      pageNumber: reader.readInteger(),
+      furniture: reader.readList(readStoredFurniture),
+    }),
+  ],
+
+  [
+    3866,
+    (reader) => ({
+      kind: 'chestFurnitureChanged',
+      furnitureId: reader.readInteger(),
+      removedIds: reader.readList((entry) => entry.readInteger()),
+      added: reader.readList(readStoredFurniture),
+    }),
+  ],
+
+  [3099, (reader) => ({ kind: 'transactionFailed', reason: reader.readInteger() })],
+
+  [3008, (reader) => ({ kind: 'transactionCompleted', transaction: readCompletedTransaction(reader) })],
+
+  [
+    1511,
+    (reader) => ({
+      kind: 'wiredTradeStarted',
+      terms: readWiredTradeTerms(reader),
+      hasOpenTerms: reader.readBoolean(),
+      isReplacement: reader.readBoolean(),
+      secondsLeft: reader.readInteger(),
+    }),
+  ],
+
+  [
+    1319,
+    (reader) => ({
+      kind: 'wiredTradeChanged',
+      given: readTradeSide(reader),
+      received: readTradeSide(reader),
+      canAccept: reader.readBoolean(),
+      times: reader.readInteger(),
+    }),
+  ],
+
+  [1915, (reader) => ({ kind: 'wiredTradeCancelled', reason: reader.readInteger() })],
+
+  [2315, () => ({ kind: 'wiredTradeCompleted' })],
+
+  [2013, (reader) => ({ kind: 'wiredOfferRefused', reason: reader.readInteger() })],
+
+  [1228, (reader) => ({ kind: 'contractOffered', furnitureId: reader.readInteger() })],
+
+  [1732, (reader) => ({ kind: 'contractShown', contract: readWiredContract(reader) })],
+
+  [
+    2478,
+    (reader) => ({
+      kind: 'contractAnswered',
+      furnitureId: reader.readInteger(),
+      isSaved: reader.readBoolean(),
+      problem: reader.readString(),
+    }),
+  ],
+
+  [
+    1873,
+    (reader) => ({
+      kind: 'transactionsListed',
+      scope: reader.readInteger(),
+      scopeId: reader.readLong(),
+      total: reader.readInteger(),
+      pageNumber: reader.readInteger(),
+      pageSize: reader.readInteger(),
+      transactions: reader.readList(readTransaction),
+    }),
+  ],
+
+  [198, (reader) => ({ kind: 'sandboxFurnitureAnswered', result: reader.readInteger() })],
+
+  [
+    3772,
+    (reader) => ({
+      kind: 'snowstormDescribed',
+      status: reader.readInteger(),
+      blockedSeconds: reader.readInteger(),
+      playedMatches: reader.readInteger(),
+      matchesLeft: reader.readInteger(),
+    }),
+  ],
+
+  [
+    2553,
+    (reader) => ({
+      kind: 'matchesCounted',
+      gameType: reader.readInteger(),
+      matchesLeft: reader.readInteger(),
+      playedMatches: reader.readInteger(),
+    }),
+  ],
+
+  [2778, (reader) => ({ kind: 'lobbyOpened', lobby: readSnowstormLobby(reader) })],
+
+  [116, (reader) => ({ kind: 'lobbyJoined', lobby: readSnowstormLobby(reader) })],
+
+  [
+    2466,
+    (reader) => ({ kind: 'lobbyPlayerJoined', player: readLobbyPlayer(reader), hasSwitchedTeam: reader.readBoolean() }),
+  ],
+
+  [1984, (reader) => ({ kind: 'lobbyPlayerLeft', playerId: reader.readInteger() })],
+
+  [569, (reader) => ({ kind: 'arenaQueued', position: reader.readInteger() })],
+
+  [1719, (reader) => ({ kind: 'lobbyCountdownStarted', seconds: reader.readInteger() })],
+
+  [3240, () => ({ kind: 'lobbyCountdownStopped' })],
+
+  [2732, (reader) => ({ kind: 'joiningRefused', reason: reader.readInteger() })],
+
+  [3488, (reader) => ({ kind: 'startingFailed', reason: reader.readInteger() })],
+
+  [2353, (reader) => ({ kind: 'joiningBlocked', seconds: reader.readInteger() })],
+
+  [2968, (reader) => ({ kind: 'matchPrepared', lobby: readSnowstormLobby(reader) })],
+
+  [
+    3222,
+    (reader) => ({
+      kind: 'arenaEntered',
+      gameType: reader.readInteger(),
+      arenaNumber: reader.readInteger(),
+      teamCount: reader.readInteger(),
+      players: reader.readList(readArenaPlayer),
+      width: reader.readInteger(),
+      length: reader.readInteger(),
+      heightmap: reader.readString(),
+      furniture: reader.readList(readArenaFurniture),
+    }),
+  ],
+
+  [1710, (reader) => ({ kind: 'arenaLoadingRequested', gameType: reader.readInteger() })],
+
+  [
+    334,
+    (reader) => ({
+      kind: 'arenaLoadingCounted',
+      percentage: reader.readInteger(),
+      readyPlayerIds: reader.readList((entry) => entry.readInteger()),
+    }),
+  ],
+
+  [
+    1515,
+    (reader) => ({
+      kind: 'matchCountdownStarted',
+      gameType: reader.readInteger(),
+      roomType: reader.readString(),
+      seconds: reader.readInteger(),
+      objects: reader.readList(readArenaRecord),
+    }),
+  ],
+
+  [2189, (reader) => ({ kind: 'matchStarted', seconds: reader.readInteger() })],
+
+  [3294, (reader) => ({ kind: 'turnReported', report: readTurnReport(reader) })],
+
+  [
+    3270,
+    (reader) => ({
+      kind: 'arenaRestored',
+      header: reader.readInteger(),
+      secondsLeft: reader.readInteger(),
+      totalSeconds: reader.readInteger(),
+      objects: reader.readList(readArenaRecord),
+      footer: reader.readInteger(),
+      teamCount: reader.readInteger(),
+      report: readTurnReport(reader),
+    }),
+  ],
+
+  [
+    3070,
+    (reader) => ({
+      kind: 'matchEnded',
+      rematchSeconds: reader.readInteger(),
+      isDeathMatch: reader.readBoolean(),
+      outcome: reader.readInteger(),
+      winningTeam: reader.readInteger(),
+      teams: reader.readList(readTeamResult),
+      mostKnockoutsId: reader.readInteger(),
+      mostHitsId: reader.readInteger(),
+    }),
+  ],
+
+  [1315, (reader) => ({ kind: 'previousRoomReturned', roomId: reader.readInteger() })],
+
+  [2644, (reader) => ({ kind: 'rematchAccepted', playerId: reader.readInteger() })],
+
+  [827, (reader) => ({ kind: 'arenaSpeechHeard', playerId: reader.readInteger(), text: reader.readString() })],
+
+  [
+    862,
+    (reader) => ({
+      kind: 'totalScoresListed',
+      entries: reader.readList(readRankedContestant),
+      entryCount: reader.readInteger(),
+      gameType: reader.readInteger(),
+    }),
+  ],
+
+  [
+    3628,
+    (reader) => ({
+      kind: 'friendScoresListed',
+      entries: reader.readList(readRankedContestant),
+      entryCount: reader.readInteger(),
+      gameType: reader.readInteger(),
+    }),
+  ],
+
+  [
+    3882,
+    (reader) => ({
+      kind: 'weeklyScoresListed',
+      year: reader.readInteger(),
+      week: reader.readInteger(),
+      oldestWeek: reader.readInteger(),
+      weeksAgo: reader.readInteger(),
+      minutesToReset: reader.readInteger(),
+      entries: reader.readList(readRankedContestant),
+      entryCount: reader.readInteger(),
+      gameType: reader.readInteger(),
+    }),
+  ],
+
+  [
+    1048,
+    (reader) => ({
+      kind: 'weeklyFriendScoresListed',
+      year: reader.readInteger(),
+      week: reader.readInteger(),
+      oldestWeek: reader.readInteger(),
+      weeksAgo: reader.readInteger(),
+      minutesToReset: reader.readInteger(),
+      entries: reader.readList(readRankedContestant),
+      entryCount: reader.readInteger(),
+      gameType: reader.readInteger(),
+    }),
+  ],
+
+  [
+    127,
+    (reader) => ({
+      kind: 'groupScoresListed',
+      entries: reader.readList(readRankedContestant),
+      entryCount: reader.readInteger(),
+      gameType: reader.readInteger(),
+      ownGroupId: reader.readInteger(),
+    }),
+  ],
+
+  [
+    1461,
+    (reader) => ({
+      kind: 'weeklyGroupScoresListed',
+      year: reader.readInteger(),
+      week: reader.readInteger(),
+      oldestWeek: reader.readInteger(),
+      weeksAgo: reader.readInteger(),
+      minutesToReset: reader.readInteger(),
+      entries: reader.readList(readRankedContestant),
+      entryCount: reader.readInteger(),
+      gameType: reader.readInteger(),
+      ownGroupId: reader.readInteger(),
+    }),
+  ],
+
+  [3133, (reader) => ({ kind: 'matchOffersListed', offers: reader.readList(readMatchOffer) })],
+]);
