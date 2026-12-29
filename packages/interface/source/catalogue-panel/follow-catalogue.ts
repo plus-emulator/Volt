@@ -1,7 +1,7 @@
 import type { CatalogueNode, CataloguePage } from '@volt/world';
 import { type Accessor, createSignal, onCleanup, onSettled } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
-import { type CataloguePath, findPath, listVisibleChildren } from './catalogue-path.ts';
+import { type CataloguePath, findPath, listVisibleChildren, reachPage } from './catalogue-path.ts';
 
 const OFFER_LINK = /^offerId\/(\d+)$/;
 
@@ -19,7 +19,8 @@ export const followCatalogue = ({ catalogue, openPage, requestCatalogue }: Catal
   const [page, setPage] = createSignal(catalogue.page);
   const [path, setPath] = createSignal<CataloguePath>([]);
 
-  const follow = (newPath: CataloguePath, chosenOfferId?: number): void => {
+  const follow = (wantedPath: CataloguePath, chosenOfferId?: number): void => {
+    const newPath = reachPage(wantedPath);
     const pageId = newPath.at(-1)?.pageId ?? 0;
     setPath(newPath);
     if (pageId > 0) openPage(pageId, chosenOfferId);

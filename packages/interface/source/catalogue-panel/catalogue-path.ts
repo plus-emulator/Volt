@@ -17,6 +17,12 @@ export const findPath = (
   return undefined;
 };
 
+export const reachPage = (path: CataloguePath): CataloguePath => {
+  const folder = path.at(-1);
+  const [firstChild] = listVisibleChildren(folder?.children ?? []);
+  return !firstChild || (folder && folder.pageId > 0) ? path : reachPage([...path, firstChild]);
+};
+
 export const findFirstPage = (node: CatalogueNode): CataloguePath => {
   const [firstChild] = listVisibleChildren(node.children);
   return firstChild ? [node, firstChild] : [node];

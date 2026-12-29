@@ -5,7 +5,7 @@ import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import styles from './catalogue-search.module.css';
 import { listMatches } from './search-catalogue.ts';
 
-const ROW_HEIGHT = 40;
+const ROW_HEIGHT = matchMedia('(pointer: coarse)').matches ? 44 : 40;
 
 interface CatalogueSearchProps {
   readonly nodes: readonly CatalogueNode[];
