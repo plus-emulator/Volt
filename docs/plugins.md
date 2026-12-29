@@ -107,4 +107,4 @@ The client catches errors in `activate`, handlers, components, effects and messa
 
 ## A server part
 
-Put the `messages.json` that the emulator's build writes beside `plugin.json`, and run `pnpm generate:messages` for typed messages in `source/generated`. The client starts the plugin only while the server part runs with the same message version, and reports its errors there. `plugins/delete-furniture` is a small example.
+Put the `messages.json` that the emulator's build writes beside `plugin.json`, and run `pnpm generate:messages` for typed messages in `source/generated`. A plugin may send only messages whose name starts with its id and a dot, such as `namecall.ring`; the client refuses any other name. The client starts the plugin only while the server part runs with the same message version, and reports its errors there. `plugins/delete-furniture` is a small example.

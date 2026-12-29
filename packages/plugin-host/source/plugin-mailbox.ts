@@ -12,6 +12,11 @@ const readContent = <Content>(message: PluginMessage, isContent: Guard<Content>)
 };
 
 export const createPluginMessenger = (run: PluginRun, link: PluginLink): PluginMessenger => {
+  const checkName = (name: string): void => {
+    if (typeof name !== 'string' || !name.startsWith(`${run.id}.`)) {
+      throw new Error(`The plugin ${run.id} may not send ${name}`);
+    }
+  };
   const listenersByName = new Map<string, Set<(message: PluginMessage) => void>>();
   const openQuestions = new Map<number, (message: PluginMessage) => void>();
   let lastQuestionNumber = 0;
@@ -30,8 +35,12 @@ export const createPluginMessenger = (run: PluginRun, link: PluginLink): PluginM
       listenersByName.set(name, listeners.add(listener));
       return run.keep(() => listeners.delete(listener));
     },
-    send: ({ content, name }) => link.send(name, content),
+    send: ({ content, name }) => {
+      checkName(name);
+      link.send(name, content);
+    },
     ask: async ({ content, isAnswer, name }) => {
+      checkName(name);
       lastQuestionNumber += 1;
       const questionNumber = lastQuestionNumber;
       const { promise, resolve } = Promise.withResolvers<PluginMessage | undefined>();
