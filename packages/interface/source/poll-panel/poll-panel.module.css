@@ -63,7 +63,7 @@
       margin-inline-start: 0.625rem;
       padding-inline-end: 2rem;
       border-color: var(--color-well);
-      border-image: none;
+      border-image-source: none;
       background: var(--icon-poll-pen) no-repeat right 0.8125rem top 0.625rem / auto var(--color-field-hovered);
       font-weight: bold;
     }
