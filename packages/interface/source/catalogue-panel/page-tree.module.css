@@ -21,8 +21,9 @@
     color: var(--color-placeholder);
     font: inherit;
     font-weight: bold;
+    line-height: 1.2;
     text-align: start;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
     cursor: pointer;
 
     &:hover {
