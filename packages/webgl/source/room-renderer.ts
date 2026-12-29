@@ -24,7 +24,7 @@ const isSameShift = (shift: RoomShift, drawn: RoomShift | undefined): boolean =>
 export class RoomRenderer {
   readonly #gl: WebGL2RenderingContext;
   readonly #isSeeThrough: boolean;
-  readonly #drawList = new DrawList();
+  #drawList = new DrawList();
   #graphics: GraphicsState;
   #filledLayers: Picture['layers'] | undefined;
   #isAtlasOverflowing = false;
@@ -58,6 +58,7 @@ export class RoomRenderer {
   forgetFrames(): void {
     const { usedPageCount } = this.#graphics.atlas;
     this.#restartAtlas(2 ** Math.ceil(Math.log2(Math.max(1, usedPageCount))));
+    this.#drawList = new DrawList();
     this.#filledLayers = undefined;
     this.forgetPicture();
   }
