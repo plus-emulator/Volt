@@ -2,6 +2,7 @@ import type { CataloguePage } from '@volt/world';
 import { lazy, Match, Switch } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 
+const BuildersClubPage = lazy(() => import('../club/builders-club-page.tsx'), { export: 'BuildersClubPage' });
 const ClubPage = lazy(() => import('../club/club-page.tsx'), { export: 'ClubPage' });
 const ClubGiftsPage = lazy(() => import('../club/club-gifts-page.tsx'), { export: 'ClubGiftsPage' });
 const MarketPage = lazy(() => import('../marketplace/market-page.tsx'), { export: 'MarketPage' });
@@ -13,6 +14,8 @@ const RecyclerPrizesPage = lazy(() => import('../recycler/recycler-prizes-page.t
 const RoomEventPage = lazy(() => import('../room-event/room-event-page.tsx'), { export: 'RoomEventPage' });
 
 export const SERVICE_LAYOUTS: ReadonlySet<string> = new Set([
+  'builders_club_addons',
+  'builders_club_loyalty',
   'club_buy',
   'club_gifts',
   'vip_buy',
@@ -32,6 +35,9 @@ export const ServicePage = (props: ServicePageProps) => (
   <Switch>
     <Match when={props.page.layout === 'vip_buy' || props.page.layout === 'club_buy'}>
       <ClubPage page={props.page} controls={props.controls} />
+    </Match>
+    <Match when={props.page.layout === 'builders_club_loyalty' || props.page.layout === 'builders_club_addons'}>
+      <BuildersClubPage page={props.page} controls={props.controls} />
     </Match>
     <Match when={props.page.layout === 'club_gifts'}>
       <ClubGiftsPage controls={props.controls} />
