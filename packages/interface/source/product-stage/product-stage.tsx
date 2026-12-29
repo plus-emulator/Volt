@@ -1,6 +1,7 @@
 import type { GroupLook } from '@volt/world';
 import { createEffect, createMemo, onCleanup, Show } from 'solid-js';
-import type { ProductPreview, ProductPreviewOpener, StagedProduct } from '../product-preview.ts';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
+import type { ProductPreview, ProductPreviewOpener, StagedProduct, TurnStep } from '../product-preview.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import styles from './product-stage.module.css';
 
@@ -27,6 +28,7 @@ export const ProductStage = (props: ProductStageProps) => {
     ({ groupLook, product }) => void preview?.then(({ show }) => show(product, groupLook)),
   );
   onCleanup(() => void preview?.then(({ close }) => close()));
+  const turn = (step: TurnStep): void => void preview?.then((shown) => shown.turn(step));
   return (
     <div class={styles['frame']}>
       <div
@@ -37,8 +39,11 @@ export const ProductStage = (props: ProductStageProps) => {
       />
       <Show when={props.product.kind !== 'wall'}>
         <div class={styles['turn']}>
-          <PushButton label="Rotate" onPress={() => void preview?.then(({ turn }) => turn())}>
-            ↻
+          <PushButton label="Turn left" onPress={() => turn(-1)}>
+            <ArtIcon name="arrow-left" title="←" />
+          </PushButton>
+          <PushButton label="Turn right" onPress={() => turn(1)}>
+            <ArtIcon name="arrow-right" title="→" />
           </PushButton>
         </div>
       </Show>

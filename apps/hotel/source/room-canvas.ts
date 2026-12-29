@@ -108,6 +108,10 @@ export class RoomCanvas {
     this.element.remove();
   }
 
+  get zoom(): number {
+    return this.#zoom;
+  }
+
   panFrom(start: Point, cssDistance: Point): void {
     this.#pan = {
       x: start.x + cssDistance.x / this.pixelSize(),

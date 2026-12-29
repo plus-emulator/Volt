@@ -1,4 +1,4 @@
-import type { ProductPreview, StagedProduct } from '@volt/interface';
+import type { ProductPreview, StagedProduct, TurnStep } from '@volt/interface';
 import {
   type Avatar,
   type FloorFurniture,
@@ -9,19 +9,20 @@ import {
   Room,
   type WallFurniture,
 } from '@volt/world';
+import { ProductFraming } from './product-framing.ts';
 import { poseAvatar } from './pose-avatar.ts';
 import { type ArtSources, RoomArt } from './room-art.ts';
 import { RoomCanvas } from './room-canvas.ts';
+import { turnProduct } from './turn-product.ts';
 
 const SHOWN_ID = 1;
 const WALL_STEPS_PER_TILE = 32;
-const FLOOR_PLAN = new FloorPlan('000\n000\n000', 0);
+const ROOM_SIZE = 7;
+const FLOOR_PLAN = new FloorPlan(Array.from({ length: ROOM_SIZE }, () => '0'.repeat(ROOM_SIZE)).join('\n'), 0);
 const CENTER: Position = { x: 1, y: 1, z: 0 };
 const FRONT_ROTATION = 2;
-const ROTATION_COUNT = 8;
 const NEUTRAL_APPEARANCE = { floor: '110', wallpaper: '99999', landscape: '1.1' };
 const WINDOW_CLASS = 'window_double_default';
-const PREVIEW_SHIFTS = { floor: { x: 0, y: 48 }, wall: { x: -48, y: 80 } };
 const DECORATIONS: Readonly<Record<string, 'floor' | 'wallpaper' | 'landscape'>> = {
   floor: 'floor',
   wallpaper: 'wallpaper',
@@ -54,7 +55,8 @@ interface PreviewOptions {
 
 export const openProductPreview = (container: Element, { artSources, findFigure }: PreviewOptions): ProductPreview => {
   const room = new Room();
-  const roomCanvas = new RoomCanvas(room, new RoomArt(artSources));
+  const roomCanvas = new RoomCanvas(room, new RoomArt(artSources), { onShift: () => framing.frameShown() });
+  const framing = new ProductFraming(room, roomCanvas, SHOWN_ID);
   let shownProduct: StagedProduct | undefined;
 
   const showWallProduct = async (product: StagedProduct): Promise<void> => {
@@ -62,9 +64,15 @@ export const openProductPreview = (container: Element, { artSources, findFigure 
     const names = await artSources.names;
     if (shownProduct !== product) return;
     const decoration = DECORATIONS[names.wall.get(typeId)?.className ?? ''];
-    if (decoration) room.decorate({ [decoration]: variant });
-    if (!decoration) room.placeWallFurniture(hangOnWall(typeId, variant));
-    if (decoration !== 'landscape') return;
+    if (!decoration) {
+      room.placeWallFurniture(hangOnWall(typeId, variant));
+      return;
+    }
+    room.decorate({ [decoration]: variant });
+    if (decoration !== 'landscape') {
+      framing.frameTile(CENTER);
+      return;
+    }
     const window = names.wall.entries().find(([, { className }]) => className === WINDOW_CLASS);
     if (window) room.placeWallFurniture(hangOnWall(window[0], ''));
   };
@@ -72,23 +80,18 @@ export const openProductPreview = (container: Element, { artSources, findFigure 
     room.addAvatar({ ...poseAvatar({ kind, figure }), roomIndex: SHOWN_ID, effectNumber, position: CENTER });
   const show = (product: StagedProduct, groupLook: GroupLook | undefined): void => {
     shownProduct = product;
+    framing.reset();
     room.clear();
     room.buildFloor(FLOOR_PLAN, WALL_STEPS_PER_TILE);
     room.decorate(NEUTRAL_APPEARANCE);
-    roomCanvas.panFrom({ x: 0, y: 0 }, product.kind === 'wall' ? PREVIEW_SHIFTS.wall : PREVIEW_SHIFTS.floor);
     if (product.kind === 'floor') room.placeFloorFurniture(placeOnFloor(product, groupLook));
     else if (product.kind === 'effect') showAvatar('player', findFigure(), product.typeId);
     else if (product.kind === 'bot' || product.kind === 'pet') showAvatar(product.kind, product.variant);
     else void showWallProduct(product);
   };
-  const turn = (): void => {
-    const furniture = room.floorFurniture.get(SHOWN_ID);
-    const avatar = room.avatars.get(SHOWN_ID);
-    const turnedFurniture = furniture && roomCanvas.scene.findTurnedFurniture(furniture);
-    if (turnedFurniture) room.placeFloorFurniture(turnedFurniture);
-    if (!avatar) return;
-    const rotation = (avatar.bodyRotation + 1) % ROTATION_COUNT;
-    room.changeAvatar(SHOWN_ID, { bodyRotation: rotation, headRotation: rotation });
+  const turn = (step: TurnStep): void => {
+    framing.reset();
+    turnProduct({ room, scene: roomCanvas.scene, shownId: SHOWN_ID }, step);
   };
 
   roomCanvas.attachTo(container);

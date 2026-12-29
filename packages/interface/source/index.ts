@@ -18,7 +18,7 @@ export type {
   FurnitureTraitFinder,
   SelectedFurniture,
 } from './building-controls.ts';
-export type { ProductPreview, StagedProduct } from './product-preview.ts';
+export type { ProductPreview, StagedProduct, TurnStep } from './product-preview.ts';
 export type { CompanionControls, PetNames } from './companion-controls.ts';
 export {
   type ConnectionStatus,
