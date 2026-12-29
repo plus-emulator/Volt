@@ -15,6 +15,7 @@ import { OpenSnowstorm } from './open-snowstorm.tsx';
 import { OpenedPanel } from './opened-panel.tsx';
 import type { PanelToggles } from './panel-names.ts';
 
+const ClubCenter = lazy(() => import('../club-center/club-center.tsx'), { export: 'ClubCenter' });
 const DragonAdoptionPanel = lazy(() => import('../dragon-adoption-panel/dragon-adoption-panel.tsx'), {
   export: 'DragonAdoptionPanel',
 });
@@ -58,6 +59,14 @@ export const PlayerPanels = (props: PlayerPanelsProps) => (
       />
     </OpenedPanel>
     <OpenProgress {...props} opening={props.openPanels.get('progress')} onClose={() => props.onToggle('progress')} />
+    <OpenedPanel opening={props.openPanels.get('club')}>
+      <ClubCenter
+        controls={props.shop}
+        player={props.player}
+        loadFigureImage={props.view.loadFigureImage}
+        onClose={() => props.onToggle('club')}
+      />
+    </OpenedPanel>
     <OpenedPanel opening={props.openPanels.get('earnings')}>
       <EarningsPanel controls={props.progress} onClose={() => props.onToggle('earnings')} />
     </OpenedPanel>

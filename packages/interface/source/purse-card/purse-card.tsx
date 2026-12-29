@@ -2,7 +2,6 @@ import type { Progress } from '@volt/world';
 import { type Element as SolidElement, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { CatalogueControls } from '../catalogue-controls.ts';
-import { CLUB_PAGE_LINK } from '../club-controls.ts';
 import type { ContributionList } from '../contribution-list.ts';
 import type { PlacedPart } from '../contributions.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
@@ -13,28 +12,23 @@ import { PurseBalances } from './purse-balances.tsx';
 import styles from './purse-card.module.css';
 
 interface PurseCardProps {
-  readonly controls: Pick<CatalogueControls, 'catalogue' | 'club' | 'purse' | 'locateImage'>;
+  readonly controls: Pick<CatalogueControls, 'club' | 'purse' | 'locateImage'>;
   readonly logoutUrl: string | undefined;
   readonly parts: ContributionList<PlacedPart<object>>;
   readonly progress: Progress;
   readonly children: SolidElement;
-  readonly onOpenPanel: (name: 'catalogue') => void;
-  readonly onTogglePanel: (name: 'earnings' | 'safety' | 'settings') => void;
+  readonly onTogglePanel: (name: 'club' | 'earnings' | 'safety' | 'settings') => void;
 }
 
 const NO_PLACE = {};
 
 export const PurseCard = (props: PurseCardProps) => {
-  const openClubPage = (): void => {
-    props.controls.catalogue.wantPage(CLUB_PAGE_LINK);
-    props.onOpenPanel('catalogue');
-  };
   return (
     <div class={styles['corner']}>
       <div class={styles['purse']}>
         <PurseBalances purse={props.controls.purse} locateImage={props.controls.locateImage} />
         <div class={styles['offers']}>
-          <ClubButton controls={props.controls.club} onPress={openClubPage} />
+          <ClubButton controls={props.controls.club} onPress={() => props.onTogglePanel('club')} />
           <EarningsButton progress={props.progress} onPress={() => props.onTogglePanel('earnings')} />
         </div>
         <div class={styles['commands']}>

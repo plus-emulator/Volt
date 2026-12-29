@@ -4,6 +4,7 @@ export type PanelName =
   | 'navigator'
   | 'camera'
   | 'catalogue'
+  | 'club'
   | 'inventory'
   | 'figure'
   | 'floor'

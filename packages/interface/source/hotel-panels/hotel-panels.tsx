@@ -95,7 +95,6 @@ export const HotelPanels = (props: HotelPanelsProps) => {
         logoutUrl={props.logoutUrl}
         parts={props.contributions.parts.purse}
         progress={props.progress.progress}
-        onOpenPanel={open}
         onTogglePanel={toggle}
       >
         <OpenQuest controls={props.progress} links={props.shop.links} />

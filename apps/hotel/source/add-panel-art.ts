@@ -52,4 +52,5 @@ export const addPanelArt = (world: HotelWorld, packedUrl: string): void => {
   addArtWhenShown(world.roomPolls, ({ hasPoll }) => hasPoll, `${packedUrl}/polls.css`);
   addArtWhenShown(world.progress, ({ achievements }) => achievements !== undefined, `${packedUrl}/progress.css`);
   addArtWhenShown(world.friends, ({ isOpen }) => isOpen, `${packedUrl}/friends.css`);
+  addArtWhenShown(world.club, ({ payday }) => payday !== undefined, `${packedUrl}/club-center.css`);
 };
