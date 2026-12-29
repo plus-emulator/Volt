@@ -20,7 +20,7 @@ import { StackingMap } from './stacking-map.ts';
 type RoomListener = (change: RoomChange) => void;
 
 export class Room {
-  #visit: RoomVisit = { phase: 'outside', roomId: 0, refusal: undefined };
+  #visit: RoomVisit = { phase: 'outside', roomId: 0, roomName: '', refusal: undefined };
   #floorPlan = new FloorPlan('');
   readonly #hiddenAreas = new Map<number, HiddenArea>();
   #stackingMap = new StackingMap(0, []);
@@ -117,7 +117,11 @@ export class Room {
   }
 
   startEntry(roomId: number): void {
-    this.#changeVisit({ phase: 'entering', roomId, refusal: undefined });
+    this.#changeVisit({ phase: 'entering', roomId, roomName: '', refusal: undefined });
+  }
+
+  nameVisit(roomName: string): void {
+    if (roomName !== this.#visit.roomName) this.#changeVisit({ ...this.#visit, roomName });
   }
 
   waitAtDoor(): void {

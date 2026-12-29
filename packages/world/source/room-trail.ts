@@ -1,13 +1,23 @@
 import type { Room } from './room.ts';
+import type { RoomVisit } from './room-change.ts';
+
+export interface VisitedRoom {
+  readonly id: number;
+  readonly name: string;
+}
 
 export class RoomTrail {
   #roomIds: readonly number[] = [];
   #place = -1;
+  #visitedRooms: readonly VisitedRoom[] = [];
   readonly #listeners = new Set<() => void>();
 
   constructor(room: Room) {
     room.subscribe(({ kind }) => {
-      if (kind === 'visit' && room.visit.phase === 'inside') this.#visit(room.visit.roomId);
+      if (kind === 'visit' && room.visit.phase === 'inside') {
+        this.#visit(room.visit.roomId);
+        this.#remember(room.visit);
+      }
     });
   }
 
@@ -17,6 +27,10 @@ export class RoomTrail {
 
   get nextId(): number | undefined {
     return this.#roomIds[this.#place + 1];
+  }
+
+  get visitedRooms(): readonly VisitedRoom[] {
+    return this.#visitedRooms;
   }
 
   subscribe(listener: () => void): () => void {
@@ -31,6 +45,16 @@ export class RoomTrail {
       if (roomId !== this.nextId) this.#roomIds = [...this.#roomIds.slice(0, this.#place + 1), roomId];
       this.#place += 1;
     }
+    this.#announce();
+  }
+
+  #remember({ roomId, roomName }: RoomVisit): void {
+    if (roomName === '') return;
+    this.#visitedRooms = [{ id: roomId, name: roomName }, ...this.#visitedRooms.filter(({ id }) => id !== roomId)];
+    this.#announce();
+  }
+
+  #announce(): void {
     for (const listener of this.#listeners) listener();
   }
 }

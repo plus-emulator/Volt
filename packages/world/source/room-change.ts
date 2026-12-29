@@ -76,5 +76,6 @@ export type PlacementRefusal = 'blocked' | 'forbidden' | 'limited' | 'petsForbid
 export interface RoomVisit {
   readonly phase: 'outside' | 'entering' | 'waitingAtDoor' | 'inside';
   readonly roomId: number;
+  readonly roomName: string;
   readonly refusal: RoomRefusal | undefined;
 }

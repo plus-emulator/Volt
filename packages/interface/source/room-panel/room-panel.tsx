@@ -15,6 +15,7 @@ import { RoomRating } from './room-rating.tsx';
 import { RoomSafetyButtons } from './room-safety-buttons.tsx';
 import { RoomShortcuts } from './room-shortcuts.tsx';
 import { RunningEvent } from './running-event.tsx';
+import { VisitedRooms } from './visited-rooms.tsx';
 import styles from './room-panel.module.css';
 
 interface RoomPanelProps {
@@ -46,6 +47,7 @@ export const RoomPanel = (props: RoomPanelProps) => {
         <FavouriteButtons navigation={props.navigation} roomId={props.room.visit.roomId} />
         <RoomRating controls={props.reputation} player={props.player} />
         <RoomShortcuts roomId={props.room.visit.roomId} onOpenChatHistory={props.onOpenChatHistory} />
+        <VisitedRooms navigation={props.navigation} roomId={props.room.visit.roomId} />
         <RunningEvent controls={props.events} room={props.room} />
         <RoomSafetyButtons
           controls={props.ownership}
