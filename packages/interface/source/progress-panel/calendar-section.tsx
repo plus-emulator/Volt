@@ -16,7 +16,7 @@ export const CalendarSection = (props: SectionProps) => {
   const calendar = followSource(progress, (source) => source.calendar);
   const describer = createMemo(() => loadDescriber());
   return (
-    <Show when={calendar()}>
+    <Show when={calendar()} fallback="No calendar is open right now.">
       {(shown) => (
         <>
           <strong>{describer()(`campaign.calendar.${shown().name}`).title}</strong>
