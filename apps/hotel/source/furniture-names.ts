@@ -8,46 +8,91 @@ export interface FurnitureName {
   readonly posture: Posture | undefined;
 }
 
+type FurnitureNameList = Pick<ReadonlyMap<number, FurnitureName>, 'entries' | 'get' | 'keys'>;
+
 export interface FurnitureNames {
-  readonly floor: ReadonlyMap<number, FurnitureName>;
-  readonly wall: ReadonlyMap<number, FurnitureName>;
+  readonly floor: FurnitureNameList;
+  readonly wall: FurnitureNameList;
 }
 
 const isRestingPosture = (value: string | undefined): value is Posture =>
   value === 'sit' || value === 'stand' || value === 'lay';
 
-const parseName = (entry: string): FurnitureName => {
-  const [className = '', posture] = entry.split('|');
-  const [artName = '', colorNumber = '0'] = className.replaceAll('.', '_').split('*');
-  return {
-    className,
-    artName,
-    colorNumber: Number(colorNumber),
-    posture: isRestingPosture(posture) ? posture : undefined,
-  };
-};
+class PackedName implements FurnitureName {
+  readonly className: string;
+  readonly posture: Posture | undefined;
 
-const parseNames = (list: string): ReadonlyMap<number, FurnitureName> => {
-  const names = new Map<number, FurnitureName>();
-  let typeId = 0;
-  for (const entry of list.split('\n')) {
-    const separator = entry.indexOf('|');
-    typeId += separator === 0 ? 1 : Number(entry.slice(0, separator));
-    names.set(typeId, parseName(entry.slice(separator + 1)));
+  constructor(entry: string) {
+    const [className = '', posture] = entry.split('|');
+    this.className = className;
+    this.posture = isRestingPosture(posture) ? posture : undefined;
   }
-  return names;
-};
+
+  get artName(): string {
+    return this.#splitClassName()[0] ?? '';
+  }
+
+  get colorNumber(): number {
+    return Number(this.#splitClassName()[1] ?? 0);
+  }
+
+  #splitClassName(): readonly string[] {
+    return this.className.replaceAll('.', '_').split('*');
+  }
+}
+
+class PackedNames implements FurnitureNameList {
+  readonly #list: string;
+  readonly #typeIds: Uint32Array;
+  readonly #starts: Uint32Array;
+
+  constructor(list: string) {
+    const typeIds: number[] = [];
+    const starts: number[] = [];
+    let typeId = 0;
+    for (let lineStart = 0; lineStart <= list.length; ) {
+      const separator = list.indexOf('|', lineStart);
+      typeId += separator === lineStart ? 1 : Number(list.slice(lineStart, separator));
+      typeIds.push(typeId);
+      starts.push(separator + 1);
+      const lineEnd = list.indexOf('\n', separator);
+      lineStart = lineEnd < 0 ? Number.POSITIVE_INFINITY : lineEnd + 1;
+    }
+    this.#list = list;
+    this.#typeIds = Uint32Array.from(typeIds);
+    this.#starts = Uint32Array.from(starts);
+  }
+
+  get(typeId: number): FurnitureName | undefined {
+    const position = this.#typeIds.indexOf(typeId);
+    return position < 0 ? undefined : this.#read(position);
+  }
+
+  keys(): MapIterator<number> {
+    return this.#typeIds.values();
+  }
+
+  entries(): MapIterator<[number, FurnitureName]> {
+    return this.#typeIds.entries().map(([position, typeId]) => [typeId, this.#read(position)]);
+  }
+
+  #read(position: number): FurnitureName {
+    const start = this.#starts[position] ?? 0;
+    const end = this.#list.indexOf('\n', start);
+    return new PackedName(this.#list.slice(start, end < 0 ? undefined : end));
+  }
+}
 
 export const loadFurnitureNames = async (url: string): Promise<FurnitureNames> => {
   const response = await fetch(url);
   const [floorList = '', wallList = ''] = (await response.text()).split('\n\n');
-  return { floor: parseNames(floorList), wall: parseNames(wallList) };
+  return { floor: new PackedNames(floorList), wall: new PackedNames(wallList) };
 };
 
 export const createFurnitureFinder = (names: FurnitureNames): FurnitureFinder => {
   const furnitureByClass = new Map<string, ReturnType<FurnitureFinder>>();
   for (const kind of ['wall', 'floor'] as const) {
-    for (const [typeId, { className }] of names[kind]) furnitureByClass.set(className, { kind, typeId });
+    for (const [typeId, { className }] of names[kind].entries()) furnitureByClass.set(className, { kind, typeId });
   }
   return (className) => furnitureByClass.get(className);
 };
