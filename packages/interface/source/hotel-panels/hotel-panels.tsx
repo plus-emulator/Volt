@@ -25,19 +25,16 @@ import { PurseCard } from '../purse-card/purse-card.tsx';
 import { HotelToolbar } from './hotel-toolbar.tsx';
 import { OpenFigure } from './open-figure.tsx';
 import { OpenFriends } from './open-friends.tsx';
-import { OpenProgress } from './open-progress.tsx';
 import { OpenInventory } from './open-inventory.tsx';
 import { OpenSettings } from './open-settings.tsx';
 import { OpenShop } from './open-shop.tsx';
 import { OpenTargetedOffer } from './open-targeted-offer.tsx';
 import { createOpenPanels } from './create-open-panels.ts';
 import type { PanelName, PanelRequest } from './panel-names.ts';
+import { PlayerPanels } from './player-panels.tsx';
 import { RoomPanels } from './room-panels.tsx';
 
-const GroupsPanel = lazy(() => import('../groups-panel/groups-panel.tsx'), { export: 'GroupsPanel' });
-const HabbiconPanel = lazy(() => import('../habbicon-panel/habbicon-panel.tsx'), { export: 'HabbiconPanel' });
 const NavigatorPanel = lazy(() => import('../navigator-panel/navigator-panel.tsx'), { export: 'NavigatorPanel' });
-const SafetyPanel = lazy(() => import('../safety-panel/safety-panel.tsx'), { export: 'SafetyPanel' });
 
 interface HotelPanelsProps {
   readonly avatar: AvatarControls;
@@ -70,11 +67,17 @@ interface HotelPanelsProps {
 }
 
 export const HotelPanels = (props: HotelPanelsProps) => {
-  const { openPanels, toggle } = createOpenPanels(props);
+  const { open, openPanels, toggle } = createOpenPanels(props);
   const isOpen = (name: PanelName): boolean => openPanels().has(name);
   return (
     <>
-      <PurseCard controls={props.shop} parts={props.contributions.parts.purse} onTogglePanel={toggle} />
+      <PurseCard
+        controls={props.shop}
+        parts={props.contributions.parts.purse}
+        progress={props.progress.progress}
+        onOpenPanel={open}
+        onTogglePanel={toggle}
+      />
       <HotelToolbar {...props} openPanels={openPanels()} onToggle={toggle} />
       <Loading>
         <Show when={isOpen('navigator')}>
@@ -96,22 +99,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
         isOpen={isOpen('settings')}
         onClose={() => toggle('settings')}
       />
-      <Loading>
-        <Show when={isOpen('groups')}>
-          <GroupsPanel controls={props.groups} onClose={() => toggle('groups')} />
-        </Show>
-      </Loading>
-      <Loading>
-        <Show when={isOpen('habbicons')}>
-          <HabbiconPanel controls={props.habbicons} onClose={() => toggle('habbicons')} />
-        </Show>
-      </Loading>
-      <OpenProgress {...props} isOpen={isOpen('progress')} onClose={() => toggle('progress')} />
-      <Loading>
-        <Show when={isOpen('safety')}>
-          <SafetyPanel controls={props.safety} player={props.player} onClose={() => toggle('safety')} />
-        </Show>
-      </Loading>
+      <PlayerPanels {...props} openPanels={openPanels()} onToggle={toggle} />
       <RoomPanels {...props} openPanels={openPanels()} onToggle={toggle} />
     </>
   );

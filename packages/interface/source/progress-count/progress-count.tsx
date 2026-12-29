@@ -8,8 +8,8 @@ interface ProgressCountProps {
 
 export const ProgressCount = (props: ProgressCountProps) => {
   const readyCount = followSource(props.progress, (progress) => {
-    const { calendar, dailyTasks, earnings, rewardTracks } = countReady(progress);
-    return calendar + dailyTasks + earnings + rewardTracks;
+    const { calendar, dailyTasks, rewardTracks } = countReady(progress);
+    return calendar + dailyTasks + rewardTracks;
   });
   return <CountBadge count={readyCount()} label="rewards to claim" />;
 };

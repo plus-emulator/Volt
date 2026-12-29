@@ -9,6 +9,7 @@ interface PanelSources {
 
 interface OpenPanels {
   readonly openPanels: Accessor<ReadonlySet<PanelName>>;
+  readonly open: (name: PanelName) => void;
   readonly toggle: (name: PanelName) => void;
 }
 
@@ -18,11 +19,15 @@ export const createOpenPanels = (props: PanelSources): OpenPanels => {
   const [openPanels, setOpenPanels] = createSignal<ReadonlySet<PanelName>>((panels) =>
     props.visit.phase === 'outside' ? new Set(panels) : new Set(panels).difference(NAVIGATOR_ONLY),
   );
+  const open = (name: PanelName): void => {
+    setOpenPanels((panels) => new Set(panels).add(name));
+  };
   createEffect(props.panelRequest, (request) => {
-    if (request) setOpenPanels((panels) => new Set(panels).add(request.name));
+    if (request) open(request.name);
   });
   return {
     openPanels,
+    open,
     toggle: (name) => {
       setOpenPanels((panels) => panels.symmetricDifference(new Set([name])));
     },

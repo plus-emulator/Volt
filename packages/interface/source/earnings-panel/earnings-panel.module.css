@@ -1,0 +1,17 @@
+@layer components {
+  .earnings {
+    display: grid;
+    gap: 0.5rem;
+    box-sizing: border-box;
+    inline-size: 24rem;
+    max-inline-size: 100%;
+    padding: 0.5rem;
+  }
+
+  .sources {
+    block-size: 20rem;
+    max-block-size: calc(100dvb - 15rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}

@@ -8,7 +8,6 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { AchievementSection } from './achievement-section.tsx';
 import { CalendarSection } from './calendar-section.tsx';
 import { DailyTaskSection } from './daily-task-section.tsx';
-import { EarningsSection } from './earnings-section.tsx';
 import styles from './progress-panel.module.css';
 import { QuestSection } from './quest-section.tsx';
 import { RankingSection } from './ranking-section.tsx';
@@ -36,7 +35,6 @@ const SECTIONS: readonly Section[] = [
   { title: 'Talents', component: TalentSection },
   CALENDAR,
   { title: 'Badge ranking', component: RankingSection },
-  { title: 'Earnings', component: EarningsSection, readyName: 'earnings' },
 ];
 
 export const ProgressPanel = (props: ProgressPanelProps) => {

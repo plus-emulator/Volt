@@ -19,6 +19,10 @@ export class ClubCommands {
 
   readonly requestMembership = (): void => {
     this.#send(encodeRequestClub({ name: CLUB_NAME }));
+  };
+
+  readonly requestOffers = (): void => {
+    this.requestMembership();
     this.#send(encodeRequestClubOffers({ windowId: SHOP_WINDOW }));
     this.#send(encodeRequestPayday());
   };

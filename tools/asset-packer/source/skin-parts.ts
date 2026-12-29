@@ -83,6 +83,8 @@ export const SKIN_ICONS: readonly SkinIcon[] = [
   { name: 'staff', sheet: 'me_menu_me_guide' },
   { name: 'room', sheet: 'roomtools_gear' },
   { name: 'settings', sheet: 'pursearea_settings_icon' },
+  { name: 'club', sheet: 'pursearea_hc_icon' },
+  { name: 'earnings', sheet: 'pursearea_icon_earnings' },
   { name: 'fold', sheet: 'newnavigator_button_category_collapse' },
   { name: 'unfold', sheet: 'newnavigator_button_category_expand' },
   { name: 'visitors', sheet: 'newnavigator_icon_usercount' },

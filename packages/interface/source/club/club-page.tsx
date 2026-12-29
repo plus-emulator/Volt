@@ -28,10 +28,10 @@ export const ClubPage = (props: ClubPageProps) => {
   const offers = followSource(club, (source) => source.offers ?? []);
   const payday = followSource(club, (source) => source.payday);
   const selectedOffer = () => offers().find(({ id }) => id === selectedId());
-  onSettled(commands.requestMembership);
+  onSettled(commands.requestOffers);
   onCleanup(
     catalogue.subscribe(({ kind }) => {
-      if (kind === 'purchaseCompleted') commands.requestMembership();
+      if (kind === 'purchaseCompleted') commands.requestOffers();
     }),
   );
   return (

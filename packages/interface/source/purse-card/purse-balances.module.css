@@ -1,0 +1,30 @@
+@layer components {
+  .balances {
+    display: grid;
+    align-content: start;
+    gap: 0.125rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .balance {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    gap: 0.25rem;
+
+    &[data-currency="credits"] {
+      color: #d5af22;
+    }
+
+    &[data-currency="duckets"] {
+      color: #d787d7;
+    }
+
+    &[data-currency="diamonds"] {
+      order: -1;
+      color: #38caeb;
+    }
+  }
+}
