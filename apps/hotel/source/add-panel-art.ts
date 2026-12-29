@@ -1,10 +1,11 @@
+import type { HotelWorld } from '@volt/session';
 import { addStylesheet } from './add-stylesheet.ts';
 
 interface PanelSource {
   readonly subscribe: (listener: () => void) => () => void;
 }
 
-export const addPanelArt = <Source extends PanelSource>(
+const addArtWhenShown = <Source extends PanelSource>(
   source: Source,
   hasPanel: (source: Source) => boolean,
   url: string,
@@ -14,4 +15,12 @@ export const addPanelArt = <Source extends PanelSource>(
     stop();
     addStylesheet(url);
   });
+};
+
+export const addPanelArt = (world: HotelWorld, packedUrl: string): void => {
+  addArtWhenShown(world.wired, ({ opened }) => opened !== undefined, `${packedUrl}/wired.css`);
+  addArtWhenShown(world.forums, ({ isOpen }) => isOpen, `${packedUrl}/forums.css`);
+  addArtWhenShown(world.ownership, ({ occupiedTiles }) => occupiedTiles !== undefined, `${packedUrl}/floor-editor.css`);
+  addArtWhenShown(world.contents, ({ shown }) => shown !== undefined, `${packedUrl}/furniture.css`);
+  addArtWhenShown(world.progress, ({ achievements }) => achievements !== undefined, `${packedUrl}/progress.css`);
 };

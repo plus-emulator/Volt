@@ -22,19 +22,11 @@ interface HotelSources {
 
 export const startHotel = async (container: Element, { connection, loader }: HotelSources): Promise<void> => {
   const { settings, socket } = await connection;
-  const { assetUrl, furnitureIconUrl, imageUrl } = settings;
+  const { assetUrl, furnitureIconUrl } = settings;
   addStylesheet(`${assetUrl}/packed/skin.css`);
   const address = new URLSearchParams(location.search);
   const world = createHotelWorld();
-  addPanelArt(world.wired, ({ opened }) => opened !== undefined, `${assetUrl}/packed/wired.css`);
-  addPanelArt(world.forums, ({ isOpen }) => isOpen, `${assetUrl}/packed/forums.css`);
-  addPanelArt(
-    world.ownership,
-    ({ occupiedTiles }) => occupiedTiles !== undefined,
-    `${assetUrl}/packed/floor-editor.css`,
-  );
-  addPanelArt(world.contents, ({ shown }) => shown !== undefined, `${assetUrl}/packed/furniture.css`);
-  addPanelArt(world.progress, ({ achievements }) => achievements !== undefined, `${assetUrl}/packed/progress.css`);
+  addPanelArt(world, `${assetUrl}/packed`);
   const names = loadFurnitureNames(`${assetUrl}/packed/furniture-names.txt`);
   const loadDescriber = () =>
     loadFurnitureDescriber({ names, titlesUrl: `${assetUrl}/packed/furniture-titles.txt`, iconUrl: furnitureIconUrl });
@@ -48,15 +40,7 @@ export const startHotel = async (container: Element, { connection, loader }: Hot
       setStatus(newStatus);
     },
   });
-  const artSources = createArtSources({
-    assetUrl,
-    furnitureIconUrl,
-    imageUrl,
-    groups: world.groups,
-    loader,
-    names,
-    session,
-  });
+  const artSources = createArtSources({ settings, groups: world.groups, loader, names, session });
   const figure = createFigureControls({ ...world, session, artSources });
   const stage = createRoomStage({ ...world, session, artSources, figure, loadDescriber });
   const chatField = new ChatField();

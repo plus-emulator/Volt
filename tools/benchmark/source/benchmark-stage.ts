@@ -23,6 +23,7 @@ export class BenchmarkStage {
     this.#loader = new WatchedLoader(loader);
     const art = new RoomArt({
       assetUrl: ASSET_URL,
+      furnitureIconUrl: `${ASSET_URL}/icons`,
       loader: this.#loader,
       badgeComposer: new GroupBadgeComposer({
         assetUrl: ASSET_URL,
