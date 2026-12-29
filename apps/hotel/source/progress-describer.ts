@@ -1,4 +1,5 @@
 import type { ProgressDescriber } from '@volt/interface';
+import { readMessageTexts } from './message-texts.ts';
 
 const readName = (key: string): string => {
   const words = key.slice(key.lastIndexOf('.') + 1).replaceAll('_', ' ');
@@ -6,10 +7,9 @@ const readName = (key: string): string => {
 };
 
 export const createProgressDescriber = (texts: string): ProgressDescriber => {
-  const lines = texts.split('\n');
-  const linesByKey = new Map(lines.map((line) => [line.slice(0, line.indexOf('\t')), line]));
+  const textsByKey = readMessageTexts(texts);
   return (key) => {
-    const [, title = '', text = '', hint = ''] = linesByKey.get(key)?.split('\t') ?? [];
+    const [title = '', text = '', hint = ''] = textsByKey.get(key)?.split('\t') ?? [];
     return { title: title || readName(key), text, hint };
   };
 };

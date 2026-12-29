@@ -1,5 +1,6 @@
 import type { BadgeDescriber } from '@volt/interface';
 import type { Badges } from '@volt/world';
+import { readMessageTexts } from './message-texts.ts';
 
 const ROMAN_NUMERALS: readonly (readonly [string, number])[] = [
   ['L', 50],
@@ -22,12 +23,11 @@ const writeRoman = (level: number): string => {
 };
 
 export const createBadgeDescriber = (texts: string, badges: Badges): BadgeDescriber => {
-  const lines = texts.split('\n');
-  const textsByCode = new Map(lines.map((line) => [line.slice(0, line.indexOf('\t')), line]));
+  const textsByCode = readMessageTexts(texts);
   return (code) => {
     const [level = ''] = /\d*$/.exec(code) ?? [];
     const line = textsByCode.get(code) ?? textsByCode.get(code.slice(0, code.length - level.length)) ?? '';
-    const [, title = '', text = ''] = line
+    const [title = '', text = ''] = line
       .replaceAll('%roman%', writeRoman(Number(level)))
       .replaceAll('%limit%', String(badges.findRequirement(code)))
       .split('\t');
