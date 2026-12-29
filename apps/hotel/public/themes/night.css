@@ -30,6 +30,9 @@
     --icon-scroll-track: initial;
     --icon-unchecked: initial;
     --icon-checked: initial;
+    --art-answer-button: var(--art-night-button);
+    --art-answer-button-hovered: var(--art-night-button-hovered);
+    --art-answer-button-pressed: var(--art-night-button-pressed);
     --art-button: var(--art-night-button);
     --art-button-hovered: var(--art-night-button-hovered);
     --art-button-pressed: var(--art-night-button-pressed);

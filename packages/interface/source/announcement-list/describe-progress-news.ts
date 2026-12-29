@@ -1,6 +1,6 @@
 import type { Announcement, ProgressNews } from '@volt/world';
-import type { Notice } from '../fading-notice/fading-notice.tsx';
 import type { ProgressControls } from '../progress-controls.ts';
+import type { NoticeDescription } from './notice-box.tsx';
 
 type NewsAnnouncement = Extract<Announcement, { readonly kind: 'progress' }>;
 
@@ -16,7 +16,7 @@ const NEWS_MESSAGES: Readonly<Record<ProgressNews, (title: string) => string>> =
   premiumRefused: () => 'The hotel could not sell you premium.',
 };
 
-const describeDoor = async (className: string, controls: ProgressControls): Promise<Notice> => {
+const describeDoor = async (className: string, controls: ProgressControls): Promise<NoticeDescription> => {
   const furniture = (await controls.loadFurnitureFinder())(className);
   if (!furniture) return { message: NEWS_MESSAGES.doorOpened(className) };
   const { iconUrl, title } = (await controls.loadRewardDescriber())({ ...furniture, amount: 1 });
@@ -26,7 +26,7 @@ const describeDoor = async (className: string, controls: ProgressControls): Prom
 export const describeProgressNews = async (
   { news, subject }: NewsAnnouncement,
   controls: ProgressControls,
-): Promise<Notice> => {
+): Promise<NoticeDescription> => {
   if (news === 'doorOpened') return describeDoor(subject, controls);
   const describe = await (subject.startsWith('quests.') ? controls.loadQuestDescriber() : controls.loadDescriber());
   return { message: NEWS_MESSAGES[news](describe(subject).title) };

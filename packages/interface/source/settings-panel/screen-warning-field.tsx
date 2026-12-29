@@ -3,8 +3,8 @@ import { CheckField } from '../check-field/check-field.tsx';
 import { CountdownButton, waitForReading } from '../countdown-button/countdown-button.tsx';
 import { DialogCard } from '../dialog-card/dialog-card.tsx';
 import { followSource } from '../follow-source.ts';
+import { LinkButton } from '../link-button/link-button.tsx';
 import type { PreferenceControls } from '../preference-controls.ts';
-import { PushButton } from '../push-button/push-button.tsx';
 
 interface ScreenWarningFieldProps {
   readonly controls: PreferenceControls;
@@ -31,7 +31,7 @@ export const ScreenWarningField = (props: ScreenWarningFieldProps) => {
             const secondsLeft = waitForReading();
             return (
               <>
-                <PushButton onPress={close}>Keep warnings on</PushButton>
+                <LinkButton onPress={close}>Keep warnings on</LinkButton>
                 <CountdownButton
                   title="Turn off warnings"
                   secondsLeft={secondsLeft()}

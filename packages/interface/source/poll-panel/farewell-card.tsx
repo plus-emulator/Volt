@@ -8,10 +8,6 @@ interface FarewellCardProps {
 
 export const FarewellCard = (props: FarewellCardProps) => (
   <DialogCard title="Thanks!" text={props.farewell || 'Thanks for your response.'} onClose={props.onClose}>
-    {(close) => (
-      <PushButton isMainAction onPress={close}>
-        OK
-      </PushButton>
-    )}
+    {(close) => <PushButton onPress={close}>OK</PushButton>}
   </DialogCard>
 );

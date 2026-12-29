@@ -1,3 +1,5 @@
+import type { SkinPart } from './skin-parts.ts';
+
 export const GARMENT_TABS = {
   hr: 'head_hair',
   ha: 'head_hats',
@@ -31,3 +33,17 @@ export const EARNING_SHEETS: Readonly<Record<string, string>> = {
   wiredChests: 'chests',
   agencies: 'rpgs',
 };
+
+const THICK_BUTTON_STATES = [
+  { suffix: '', region: [32, 50, 11, 24] },
+  { suffix: '-hovered', region: [44, 50, 12, 24] },
+  { suffix: '-pressed', region: [57, 50, 11, 24] },
+] as const;
+
+export const THICK_BUTTONS: readonly SkinPart[] = THICK_BUTTON_STATES.map(({ region, suffix }) => ({
+  name: `thick-button${suffix}`,
+  sheet: 'habbo_blue_skin_png',
+  region,
+  slices: [5],
+  tint: { color: [0xef, 0xef, 0xef], rows: Number.POSITIVE_INFINITY },
+}));

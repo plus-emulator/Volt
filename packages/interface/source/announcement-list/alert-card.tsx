@@ -1,10 +1,11 @@
 import { createMemo, Match, Show, Switch } from 'solid-js';
 import { DialogCard } from '../dialog-card/dialog-card.tsx';
 import { isWebAddress } from '../is-web-address.ts';
+import { LinkButton } from '../link-button/link-button.tsx';
 import type { LinkControls } from '../link-controls.ts';
-import { loadPanelArt } from '../panel-art.ts';
 import { PushButton } from '../push-button/push-button.tsx';
-import { WebLink } from '../push-button/web-link.tsx';
+
+type AlertLook = 'alert' | 'news';
 
 export interface AlertDescription {
   readonly title: string;
@@ -13,12 +14,14 @@ export interface AlertDescription {
 }
 
 interface AlertCardProps {
+  readonly look: AlertLook;
   readonly description: AlertDescription;
   readonly links: LinkControls;
   readonly onClose: () => void;
 }
 
 interface AlertLinkProps {
+  readonly look: AlertLook;
   readonly url: string;
   readonly title: string;
   readonly links: LinkControls;
@@ -30,41 +33,40 @@ const AlertLink = (props: AlertLinkProps) => {
   return (
     <Switch>
       <Match when={isWebAddress(props.url)}>
-        <WebLink address={props.url}>{props.title}</WebLink>
+        <a href={props.url} target="_blank" rel="noreferrer">
+          {props.title}
+        </a>
       </Match>
       <Match when={canFollow()(props.url)}>
-        <PushButton onPress={props.onFollow}>{props.title}</PushButton>
+        <Show when={props.look === 'news'} fallback={<LinkButton onPress={props.onFollow}>{props.title}</LinkButton>}>
+          <PushButton onPress={props.onFollow}>{props.title}</PushButton>
+        </Show>
       </Match>
     </Switch>
   );
 };
 
-export const AlertCard = (props: AlertCardProps) => {
-  loadPanelArt('alert');
-  return (
-    <DialogCard
-      title={props.description.title}
-      text={props.description.text}
-      picture="alert-frank"
-      onClose={props.onClose}
-    >
-      {(close) => (
-        <>
-          <Show when={props.description.link}>
-            {(link) => (
-              <AlertLink
-                {...link()}
-                links={props.links}
-                onFollow={() => {
-                  close();
-                  props.links.follow(link().url);
-                }}
-              />
-            )}
-          </Show>
+export const AlertCard = (props: AlertCardProps) => (
+  <DialogCard look={props.look} title={props.description.title} text={props.description.text} onClose={props.onClose}>
+    {(close) => (
+      <>
+        <Show when={props.look === 'alert'}>
           <PushButton onPress={close}>Close</PushButton>
-        </>
-      )}
-    </DialogCard>
-  );
-};
+        </Show>
+        <Show when={props.description.link}>
+          {(link) => (
+            <AlertLink
+              {...link()}
+              look={props.look}
+              links={props.links}
+              onFollow={() => {
+                close();
+                props.links.follow(link().url);
+              }}
+            />
+          )}
+        </Show>
+      </>
+    )}
+  </DialogCard>
+);

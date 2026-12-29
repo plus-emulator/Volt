@@ -1,5 +1,6 @@
 import { Portal } from '@solidjs/web';
 import { DialogCard } from '../dialog-card/dialog-card.tsx';
+import { LinkButton } from '../link-button/link-button.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 
 interface ConfirmationCardProps {
@@ -15,7 +16,7 @@ export const ConfirmationCard = (props: ConfirmationCardProps) => (
     <DialogCard title={props.question} text={props.consequence} onClose={props.onClose}>
       {(close) => (
         <>
-          <PushButton onPress={close}>Cancel</PushButton>
+          <LinkButton onPress={close}>Cancel</LinkButton>
           <PushButton
             onPress={() => {
               close();

@@ -1,0 +1,113 @@
+@layer components {
+  .notice {
+    --fade: 1s;
+
+    display: grid;
+    grid-template-columns: 3.125rem minmax(0, 1fr);
+    gap: 0.5rem;
+    align-items: start;
+    box-sizing: border-box;
+    inline-size: 11.875rem;
+    min-block-size: 4.125rem;
+    padding: 0.5rem;
+    border: 0;
+    border-radius: 0.3125rem;
+    background: #3d3d3d;
+    color: #fff;
+    font: var(--font-card);
+    font-weight: bold;
+    text-align: start;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: opacity var(--fade) linear;
+    animation: expire var(--fade) linear calc(var(--fade) + 15s) forwards;
+
+    @starting-style {
+      opacity: 0;
+    }
+
+    &:hover {
+      animation-play-state: paused;
+    }
+
+    &[data-leaving] {
+      animation: leave var(--fade) linear forwards;
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+    }
+
+    &[data-look="friend"] {
+      --fade: 0.8s;
+
+      position: relative;
+      display: block;
+      inline-size: auto;
+      min-block-size: 2.125rem;
+      margin-inline-end: 2.875rem;
+      padding: 0 1.75rem 0 1.125rem;
+      border-radius: 0.4375rem 0 0 0.4375rem;
+      background:
+        var(--icon-online-arrow, linear-gradient(transparent 0 0)) 0.4375rem center / 0.375rem 0.5rem no-repeat,
+        var(--icon-online-start, linear-gradient(#2e2d2c 0 0)) 0 0 / 0.4375rem 100% no-repeat,
+        var(--icon-online-middle, linear-gradient(#2e2d2c 0 0)) 0.4375rem 0 / calc(100% - 0.4375rem) 100% no-repeat;
+      font: 0.875rem var(--font-interface);
+      white-space: nowrap;
+      image-rendering: pixelated;
+      animation-delay: calc(var(--fade) + 8s);
+
+      &[data-leaving] {
+        animation-delay: 0s;
+      }
+    }
+  }
+
+  .picture {
+    display: grid;
+    place-items: center;
+    block-size: 3.125rem;
+
+    & > img {
+      max-inline-size: 3.125rem;
+      max-block-size: 3.125rem;
+      image-rendering: pixelated;
+    }
+  }
+
+  .face {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: -2.875rem;
+    display: grid;
+    place-items: center;
+    inline-size: 3.3125rem;
+    block-size: 3.3125rem;
+    translate: 0 -50%;
+    border-radius: 50%;
+    background: #30452a;
+    overflow: hidden;
+    image-rendering: pixelated;
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      background:
+        var(--icon-online-ring, radial-gradient(transparent 62%, #2f8a2f 63% 70%, #000 71%)) center / 100% no-repeat;
+      content: "";
+    }
+  }
+
+  @keyframes expire {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes leave {
+    to {
+      opacity: 0;
+    }
+  }
+}

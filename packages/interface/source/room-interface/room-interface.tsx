@@ -1,4 +1,5 @@
 import { Show } from 'solid-js';
+import type { AnnouncementControls } from '../announcement-controls.ts';
 import { AvatarNames } from '../avatar-names/avatar-names.tsx';
 import { AvatarParts } from '../avatar-parts/avatar-parts.tsx';
 import { OpenBubblePicker } from '../bubble-picker/open-bubble-picker.tsx';
@@ -10,7 +11,7 @@ import { followSource } from '../follow-source.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import type { PreferenceControls } from '../preference-controls.ts';
 import type { RoomControls } from '../room-controls.ts';
-import { RoomNotices } from '../room-notices/room-notices.tsx';
+import { announceRoomNews } from '../room-notices/announce-room-news.ts';
 import { OpenChest } from './open-chest.tsx';
 import { OpenContract } from './open-contract.tsx';
 import { OpenDoorbell } from './open-doorbell.tsx';
@@ -25,6 +26,7 @@ import { ShownContent } from './shown-content.tsx';
 import { SelectionCards } from './selection-cards.tsx';
 
 interface RoomInterfaceProps extends RoomControls {
+  readonly announcements: AnnouncementControls;
   readonly canBuild: boolean;
   readonly navigation: NavigatorControls;
   readonly preferences: PreferenceControls;
@@ -35,6 +37,12 @@ const NO_PLACE = {};
 export const RoomInterface = (props: RoomInterfaceProps) => {
   const cinematicRules = followSource(props.wiredRoom.state.cinematic, ({ rules }) => rules);
   const hasHiddenBubbles = followSource(props.preferences.preferences, (source) => source.hasHiddenBubbles);
+  announceRoomNews({
+    announcements: props.announcements.announcements,
+    room: props.room,
+    trade: props.trade.trade,
+    wiredChests: props.wiredChests,
+  });
   return (
     <>
       <PlacedParts parts={props.contributions.parts.room} place={NO_PLACE} />
@@ -48,7 +56,6 @@ export const RoomInterface = (props: RoomInterfaceProps) => {
       <AvatarNames {...props} />
       <AvatarParts parts={props.contributions.avatarParts} followAvatar={props.view.followAvatar} />
       <OpenDoorbell room={props.room} onAnswer={props.navigation.answerDoorbell} />
-      <RoomNotices room={props.room} trade={props.trade.trade} wiredChests={props.wiredChests} />
       <Show when={cinematicRules()?.canChat !== false}>
         <ChatBar
           avatar={props.avatar}

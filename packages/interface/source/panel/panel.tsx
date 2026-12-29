@@ -1,6 +1,7 @@
 import { createEffect, createSignal, type Element as SolidElement, untrack, useContext } from 'solid-js';
 import { holdFocus } from './hold-focus.ts';
 import { PanelCall } from './panel-call.ts';
+import { createShift } from './create-shift.ts';
 import styles from './panel.module.css';
 import { PanelHeader } from './panel-header.tsx';
 
@@ -20,7 +21,7 @@ const claimHighestLayer = (): number => {
 };
 
 export const Panel = (props: PanelProps) => {
-  const [offset, setOffset] = createSignal({ x: 0, y: 0 });
+  const shift = createShift();
   const [panel, setPanel] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
   const [layer, setLayer] = createSignal(claimHighestLayer());
   const raise = (): void => {
@@ -34,10 +35,6 @@ export const Panel = (props: PanelProps) => {
     untrack(panel)?.focus({ preventScroll: true });
   });
 
-  const drag = ({ buttons, movementX, movementY }: PointerEvent): void => {
-    if (buttons === 1) setOffset(({ x, y }) => ({ x: x + movementX, y: y + movementY }));
-  };
-
   holdFocus(panel, () => props.onClose());
 
   return (
@@ -49,8 +46,7 @@ export const Panel = (props: PanelProps) => {
       data-see-through={props.isSeeThrough ? '' : undefined}
       data-art={props.art}
       style={{
-        '--shift-x': `${offset().x}px`,
-        '--shift-y': `${offset().y}px`,
+        ...shift.style(),
         'z-index': layer(),
         ...(props.art && {
           '--panel-art': `var(--icon-${props.art})`,
@@ -60,7 +56,7 @@ export const Panel = (props: PanelProps) => {
       onPointerDown={raise}
       onFocusIn={raise}
     >
-      <PanelHeader title={props.title} onDrag={drag} onClose={props.onClose} />
+      <PanelHeader title={props.title} onDrag={shift.drag} onClose={props.onClose} />
       {props.children}
     </section>
   );

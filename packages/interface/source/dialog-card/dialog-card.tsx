@@ -1,11 +1,14 @@
 import { createSignal, type Element as SolidElement, onSettled, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
+import { createShift } from '../panel/create-shift.ts';
+import { PanelHeader } from '../panel/panel-header.tsx';
+import { loadPanelArt } from '../panel-art.ts';
 import styles from './dialog-card.module.css';
 
 interface DialogCardProps {
   readonly title: string;
   readonly text: string;
-  readonly picture?: string;
+  readonly look?: 'alert' | 'news';
   readonly field?: (close: () => void) => SolidElement;
   readonly children: (close: () => void) => SolidElement;
   readonly isLocked?: boolean;
@@ -14,6 +17,8 @@ interface DialogCardProps {
 
 export const DialogCard = (props: DialogCardProps) => {
   const [card, setCard] = createSignal<HTMLDialogElement | undefined>(undefined, { ownedWrite: true });
+  const shift = createShift();
+  loadPanelArt('alert');
   const close = (): void => card()?.close();
   onSettled(() => card()?.showModal());
   return (
@@ -21,6 +26,9 @@ export const DialogCard = (props: DialogCardProps) => {
       ref={setCard}
       class={styles['card']}
       aria-label={props.title}
+      data-look={props.look}
+      data-locked={props.isLocked ? '' : undefined}
+      style={shift.style()}
       onKeyDown={(event) => {
         if (event.key === 'Escape' && props.isLocked) event.preventDefault();
       }}
@@ -29,11 +37,15 @@ export const DialogCard = (props: DialogCardProps) => {
       }}
       onClose={() => props.onClose()}
     >
-      <h2 class={styles['title']}>{props.title}</h2>
-      <Show when={props.picture}>{(name) => <ArtIcon name={name()} title="" />}</Show>
-      <p class={styles['text']}>{props.text}</p>
-      {props.field?.(close)}
+      <div class={styles['body']}>
+        <Show when={props.look === 'alert'}>
+          <ArtIcon name="alert-frank" title="" />
+        </Show>
+        <p class={styles['text']}>{props.text}</p>
+        {props.field?.(close)}
+      </div>
       <div class={styles['commands']}>{props.children(close)}</div>
+      <PanelHeader title={props.title} onDrag={shift.drag} onClose={close} />
     </dialog>
   );
 };

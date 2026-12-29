@@ -13,6 +13,9 @@ interface OpenAlertProps {
   readonly onClose: () => void;
 }
 
+const findLook = (alert: AlertContent): 'alert' | 'news' =>
+  alert.kind === 'message' && alert.topic !== '' ? 'news' : 'alert';
+
 export const OpenAlert = (props: OpenAlertProps) => {
   const describe = async (alert: AlertContent): Promise<AlertDescription> => {
     if (alert.kind === 'closing') {
@@ -27,7 +30,14 @@ export const OpenAlert = (props: OpenAlertProps) => {
   return (
     <Loading>
       <Show when={description()} keyed>
-        {(shown) => <AlertCard links={props.controls.links} description={shown} onClose={props.onClose} />}
+        {(shown) => (
+          <AlertCard
+            look={findLook(props.alert)}
+            links={props.controls.links}
+            description={shown}
+            onClose={props.onClose}
+          />
+        )}
       </Show>
     </Loading>
   );

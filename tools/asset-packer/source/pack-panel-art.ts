@@ -8,8 +8,8 @@ if (!bundleFolder || !outputFolder) throw new Error('Usage: pack-panel-art <fold
 
 await mkdir(outputFolder, { recursive: true });
 await Promise.all(
-  Object.values(PANEL_ART).map(async ({ bundle, fileName, icons }) =>
-    writeArt(join(outputFolder, fileName), await cutArt(join(bundleFolder, bundle), { parts: [], icons })),
+  Object.values(PANEL_ART).map(async ({ bundle, fileName, icons, parts = [] }) =>
+    writeArt(join(outputFolder, fileName), await cutArt(join(bundleFolder, bundle), { parts, icons })),
   ),
 );
 console.log(`Packed the art of ${Object.keys(PANEL_ART).length} kinds of panels`);

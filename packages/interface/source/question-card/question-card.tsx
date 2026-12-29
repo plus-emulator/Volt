@@ -1,6 +1,7 @@
 import { createSignal, Show } from 'solid-js';
 import type { Question } from '../contributions.ts';
 import { DialogCard } from '../dialog-card/dialog-card.tsx';
+import { LinkButton } from '../link-button/link-button.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 
@@ -37,11 +38,9 @@ export const QuestionCard = (props: QuestionCardProps) => {
       {(close) => (
         <>
           <Show when={declineTitle}>
-            <PushButton onPress={close}>{declineTitle}</PushButton>
+            <LinkButton onPress={close}>{declineTitle}</LinkButton>
           </Show>
-          <PushButton isMainAction onPress={() => accept(close)}>
-            {acceptTitle}
-          </PushButton>
+          <PushButton onPress={() => accept(close)}>{acceptTitle}</PushButton>
         </>
       )}
     </DialogCard>

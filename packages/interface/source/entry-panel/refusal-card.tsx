@@ -30,14 +30,11 @@ const REFUSAL_TEXTS: Readonly<Record<RoomRefusal, RefusalTexts>> = {
 
 export const RefusalCard = (props: RefusalCardProps) => (
   <DialogCard
+    look="alert"
     title={REFUSAL_TEXTS[props.refusal].title}
     text={REFUSAL_TEXTS[props.refusal].text}
     onClose={props.onClose}
   >
-    {(close) => (
-      <PushButton isMainAction onPress={close}>
-        OK
-      </PushButton>
-    )}
+    {(close) => <PushButton onPress={close}>Close</PushButton>}
   </DialogCard>
 );
