@@ -1,11 +1,10 @@
 import { type AreaHider, readAreaHider, type TileArea } from '@volt/world';
 import { createEffect, createSignal, onCleanup } from 'solid-js';
-import { ButtonRow } from '../button-row/button-row.tsx';
 import { followFurniture } from '../live-panels/follow-furniture.ts';
 import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
 import { Panel } from '../panel/panel.tsx';
-import { PanelBody } from '../panel-body/panel-body.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
+import styles from './area-hider-panel.module.css';
 import { AreaOptions } from './area-options.tsx';
 
 const NO_AREA = { x: 0, y: 0, width: 0, length: 0 };
@@ -34,21 +33,27 @@ export const AreaHiderPanel = (props: LivePanelProps) => {
   onCleanup(() => showArea(undefined));
   return (
     <Panel title="Hide an area" onClose={props.onClose}>
-      <PanelBody>
-        <p>{describeArea()}</p>
-        <ButtonRow>
-          <PushButton isDisabled={hider().isOn || !hasArea()} onPress={() => changeArea(NO_AREA)}>
-            Clear
+      <div class={styles['hider']}>
+        <div class={styles['box']}>
+          <h3>Area</h3>
+          <p>{describeArea()}</p>
+          <div class={styles['choice']}>
+            <PushButton isDisabled={hider().isOn || isPicking()} onPress={() => setIsPicking(true)}>
+              Choose the area
+            </PushButton>
+            <PushButton isDisabled={hider().isOn || !hasArea()} onPress={() => changeArea(NO_AREA)}>
+              Clear
+            </PushButton>
+          </div>
+          <h3>Options</h3>
+          <AreaOptions hider={hider()} onChange={change} />
+        </div>
+        <div class={styles['switch']}>
+          <PushButton isMainAction onPress={() => switchFurniture(props.furnitureId)}>
+            {hider().isOn ? 'Show the area' : 'Hide the area'}
           </PushButton>
-          <PushButton isDisabled={hider().isOn || isPicking()} onPress={() => setIsPicking(true)}>
-            Choose the area
-          </PushButton>
-        </ButtonRow>
-        <AreaOptions hider={hider()} onChange={change} />
-        <PushButton isMainAction onPress={() => switchFurniture(props.furnitureId)}>
-          {hider().isOn ? 'Show the area' : 'Hide the area'}
-        </PushButton>
-      </PanelBody>
+        </div>
+      </div>
     </Panel>
   );
 };
