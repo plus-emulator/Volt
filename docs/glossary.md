@@ -80,6 +80,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | purpose         | What using a piece of furniture does               | logic, type        |
 | content         | What a piece of furniture shows when used          | widget, data       |
 | note            | A small paper on a wall that holds a text          | sticky, post-it    |
+| plaque          | The engraved metal sheet of a trophy               | sign, certificate  |
 | mood light      | Wall furniture that colours the room               | dimmer             |
 | preset          | One of the three stored colours of a mood light    | slot               |
 | gift            | Furniture wrapped in a box with a message          | present            |
@@ -239,6 +240,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | poster          | A print a player bought to hang on a wall          | picture            |
 | viewpoint       | The part of a room that a photo shows              | viewport, crop     |
 | viewfinder      | The hole in the camera through which to aim        | preview            |
+| shutter         | The button that takes the photo                    | trigger            |
 | photo effect    | A colour change, texture or frame for a photo      | filter             |
 | photo layer     | A photo effect with its strength on one photo      | selection          |
 | room picture    | The small picture of a room in the navigator       | thumbnail          |

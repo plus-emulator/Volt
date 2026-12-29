@@ -1,4 +1,4 @@
-import { type Element as SolidElement, Show } from 'solid-js';
+import { Show } from 'solid-js';
 import { Panel } from '../panel/panel.tsx';
 import styles from './plaque.module.css';
 
@@ -14,7 +14,7 @@ interface PlaqueProps {
   readonly onClose: () => void;
 }
 
-export const Plaque = (props: PlaqueProps): SolidElement => (
+export const Plaque = (props: PlaqueProps) => (
   <Panel title={props.title} art={`plaque-${props.metal}`} onClose={props.onClose}>
     <div class={styles['plaque']} data-metal={props.metal}>
       <strong class={styles['title']}>{props.title}</strong>
