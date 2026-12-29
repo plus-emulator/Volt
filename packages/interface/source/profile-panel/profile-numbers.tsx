@@ -30,10 +30,10 @@ export const ProfileNumbers = (props: ProfileNumbersProps) => (
     </div>
     <Show when={props.shown.rarityCounts.length > 0}>
       <ul class={styles['rarities']}>
-        <For each={props.shown.rarityCounts}>
-          {({ badgeCount, rarity }) => (
+        <For each={props.shown.rarityCounts} keyed={({ rarity }) => rarity}>
+          {(count) => (
             <li>
-              {badgeCount} {rarity}
+              {count().badgeCount} {count().rarity}
             </li>
           )}
         </For>
