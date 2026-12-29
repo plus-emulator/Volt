@@ -20,7 +20,7 @@ export const QuestionPanel = (props: QuestionPanelProps) => (
       <p>{props.children}</p>
       <ButtonRow>
         <PushButton onPress={props.onRefuse}>{props.refusal}</PushButton>
-        <PushButton isDisabled={props.isDisabled ?? false} onPress={props.onConsent}>
+        <PushButton isMainAction isDisabled={props.isDisabled ?? false} onPress={props.onConsent}>
           {props.consent}
         </PushButton>
       </ButtonRow>

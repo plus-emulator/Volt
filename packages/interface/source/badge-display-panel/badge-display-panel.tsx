@@ -12,20 +12,27 @@ export const BadgeDisplayPanel = (props: LivePanelProps) => {
   const display = () => readBadgeDisplay(furniture());
   const describer = createMemo(() => loadDescriber());
   return (
-    <Panel title="Badge" onClose={props.onClose}>
-      <Loading>
-        <Show when={display().badgeCode} fallback={<PanelBody>This display holds no badge.</PanelBody>}>
-          {(badgeCode) => (
-            <Plaque
-              title={describer()(badgeCode()).title}
-              imageUrl={locateBadge(badgeCode())}
-              text={describer()(badgeCode()).text}
-              date={display().date}
-              name={display().ownerName}
-            />
-          )}
-        </Show>
-      </Loading>
-    </Panel>
+    <Loading>
+      <Show
+        when={display().badgeCode}
+        fallback={
+          <Panel title="Badge" onClose={props.onClose}>
+            <PanelBody>This display holds no badge.</PanelBody>
+          </Panel>
+        }
+      >
+        {(badgeCode) => (
+          <Plaque
+            metal="gold"
+            title={describer()(badgeCode()).title}
+            imageUrl={locateBadge(badgeCode())}
+            text={describer()(badgeCode()).text}
+            date={display().date}
+            name={display().ownerName}
+            onClose={props.onClose}
+          />
+        )}
+      </Show>
+    </Loading>
   );
 };

@@ -60,8 +60,14 @@ export const PANEL_ART: readonly PanelArt[] = [
     fileName: 'furniture.css',
     bundle: 'habbo-room-ui-com.hab',
     icons: [
-      ...TROPHY_METALS.map((metal) => ({ name: `plaque-${metal}`, sheet: `trophy_bg_${metal}` })),
+      ...TROPHY_METALS.flatMap((metal): readonly SkinIcon[] => [
+        { name: `plaque-${metal}`, sheet: `trophy_bg_${metal}` },
+        { name: `plaque-${metal}-close`, sheet: `trophy_bg_${metal}`, region: [319, 5, 15, 16] },
+      ]),
       { name: 'sticky-note', sheet: 'stickie_blanco' },
+      { name: 'sticky-note-close', sheet: 'stickie_close' },
+      { name: 'sticky-note-bin', sheet: 'stickie_remove' },
+      { name: 'mannequin-backdrop', sheet: 'mannequin_preview_bg_png' },
       { name: 'light-switched-off', sheet: 'dimmer_info' },
       { name: 'gift-card', sheet: 'giftcard_blank' },
       { name: 'gift-star', sheet: 'gift_icon_background' },

@@ -2,6 +2,8 @@
   .friends {
     display: flex;
     justify-content: space-around;
+    padding-block: 0.5rem;
+    background: var(--color-field-hovered);
     text-align: center;
   }
 

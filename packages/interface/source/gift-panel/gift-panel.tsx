@@ -28,6 +28,7 @@ export const GiftPanel = (props: GiftPanelProps) => (
           )}
         </Show>
         <p class={styles['message']}>{props.gift.message}</p>
+        <b class={styles['sender']}>{props.gift.senderName}</b>
       </div>
       <p class={styles['advice']}>
         {props.gift.isFromStaff
@@ -35,7 +36,7 @@ export const GiftPanel = (props: GiftPanelProps) => (
           : 'Never visit a website that a gift message links to. It may steal your account.'}
       </p>
       <Show when={props.gift.canOpen}>
-        <PushButton onPress={() => props.controls.openGift(props.gift.furnitureId, props.gift.senderName)}>
+        <PushButton isMainAction onPress={() => props.controls.openGift(props.gift.furnitureId, props.gift.senderName)}>
           Open the gift
         </PushButton>
       </Show>

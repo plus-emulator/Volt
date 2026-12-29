@@ -1,4 +1,31 @@
 @layer components {
+  .workbench {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    box-sizing: border-box;
+    inline-size: 34rem;
+    max-inline-size: 100%;
+    max-block-size: calc(100dvb - 11rem);
+    padding: 0.75rem;
+    overflow-y: auto;
+
+    @media (width < 34rem) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .column {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    min-inline-size: 0;
+
+    & p {
+      margin: 0;
+    }
+  }
+
   .section {
     display: grid;
     gap: 0.25rem;
@@ -8,10 +35,9 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, 3.25rem);
     grid-auto-rows: 3.25rem;
+    min-block-size: 6.75rem;
     max-block-size: 6.75rem;
     overflow-y: auto;
-    border-radius: 0.25rem;
-    background: var(--color-bubble);
   }
 
   .note {

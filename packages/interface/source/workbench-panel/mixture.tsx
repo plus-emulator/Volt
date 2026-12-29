@@ -29,6 +29,7 @@ export const Mixture = (props: MixtureProps) => (
     />
     <p>{describeMixture(props.workbench.mixture)}</p>
     <PushButton
+      isMainAction
       isDisabled={!props.isOwn || !props.workbench.mixture?.isComplete}
       onPress={() =>
         props.controls.craftMixture(

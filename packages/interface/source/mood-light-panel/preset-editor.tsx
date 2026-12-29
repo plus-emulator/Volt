@@ -1,16 +1,13 @@
 import type { MoodLightPreset } from '@volt/world';
-import { For } from 'solid-js';
 import { CheckField } from '../check-field/check-field.tsx';
 import { ColorChoice, type ColorOption } from '../color-choice/color-choice.tsx';
-import { LabelledField } from '../labelled-field/labelled-field.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
-import styles from './mood-light-panel.module.css';
+import { SliderField } from '../slider-field/slider-field.tsx';
+import { TabBar } from '../tab-bar/tab-bar.tsx';
 
 interface PresetEditorProps {
   readonly presets: readonly MoodLightPreset[];
   readonly preset: MoodLightPreset;
   readonly onChange: (preset: MoodLightPreset) => void;
-  readonly onApply: () => void;
 }
 
 const DIMMEST = 76;
@@ -26,36 +23,35 @@ const LIGHT_COLORS: readonly ColorOption[] = [
   { name: 'Grey', hexCode: '000000' },
 ];
 
-export const PresetEditor = (props: PresetEditorProps) => (
-  <>
-    <div class={styles['presets']}>
-      <For each={props.presets}>
-        {(preset) => (
-          <PushButton isPressed={preset.number === props.preset.number} onPress={() => props.onChange(preset)}>
-            Preset {preset.number}
-          </PushButton>
-        )}
-      </For>
-    </div>
-    <ColorChoice
-      options={LIGHT_COLORS}
-      chosenCode={props.preset.color.toString(16).padStart(COLOR_DIGITS, '0')}
-      onChoose={(hexCode) => props.onChange({ ...props.preset, color: Number.parseInt(hexCode, 16) })}
-    />
-    <LabelledField title="Brightness">
-      <input
-        type="range"
-        min={DIMMEST}
-        max={BRIGHTEST}
-        value={props.preset.intensity}
-        onInput={(event) => props.onChange({ ...props.preset, intensity: event.currentTarget.valueAsNumber })}
+export const PresetEditor = (props: PresetEditorProps) => {
+  const choosePreset = (chosenNumber: number): void => {
+    const chosen = props.presets.find(({ number }) => number === chosenNumber);
+    if (chosen) props.onChange(chosen);
+  };
+  return (
+    <>
+      <TabBar
+        tabs={props.presets.map(({ number }) => ({ value: number, title: `Preset ${number}` }))}
+        chosen={props.preset.number}
+        onChoose={choosePreset}
       />
-    </LabelledField>
-    <CheckField
-      title="Colour only the walls and the floor"
-      isChecked={props.preset.isForSurfacesOnly}
-      onChange={(isForSurfacesOnly) => props.onChange({ ...props.preset, isForSurfacesOnly })}
-    />
-    <PushButton onPress={props.onApply}>Apply to the room</PushButton>
-  </>
-);
+      <ColorChoice
+        options={LIGHT_COLORS}
+        chosenCode={props.preset.color.toString(16).padStart(COLOR_DIGITS, '0')}
+        onChoose={(hexCode) => props.onChange({ ...props.preset, color: Number.parseInt(hexCode, 16) })}
+      />
+      <SliderField
+        title="Brightness"
+        value={props.preset.intensity}
+        least={DIMMEST}
+        most={BRIGHTEST}
+        onChange={(intensity) => props.onChange({ ...props.preset, intensity })}
+      />
+      <CheckField
+        title="Colour only the walls and the floor"
+        isChecked={props.preset.isForSurfacesOnly}
+        onChange={(isForSurfacesOnly) => props.onChange({ ...props.preset, isForSurfacesOnly })}
+      />
+    </>
+  );
+};

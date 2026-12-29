@@ -41,6 +41,7 @@ export interface ContentsControls {
   readonly skipVideo: (furnitureId: number) => void;
   readonly switchFurniture: (furnitureId: number) => void;
   readonly loadFurnitureFinder: () => Promise<FurnitureFinder>;
+  readonly loadColorNumber: (typeId: number) => Promise<number>;
   readonly loadRecolorPalette: (typeId: number) => Promise<readonly string[]>;
   readonly openGateFigure: (furnitureId: number, gender: GateGender) => FigureControls;
 }

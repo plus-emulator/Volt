@@ -45,7 +45,7 @@ export const AreaHiderPanel = (props: LivePanelProps) => {
           </PushButton>
         </ButtonRow>
         <AreaOptions hider={hider()} onChange={change} />
-        <PushButton onPress={() => switchFurniture(props.furnitureId)}>
+        <PushButton isMainAction onPress={() => switchFurniture(props.furnitureId)}>
           {hider().isOn ? 'Show the area' : 'Hide the area'}
         </PushButton>
       </PanelBody>

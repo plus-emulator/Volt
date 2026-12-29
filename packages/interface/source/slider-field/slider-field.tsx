@@ -9,6 +9,7 @@ interface SliderFieldProps {
   readonly value: number;
   readonly least?: number;
   readonly most: number;
+  readonly exactMost?: number;
   readonly step?: number;
   readonly exactStep?: number;
   readonly onChange: (value: number) => void;
@@ -18,11 +19,12 @@ interface SliderFieldProps {
 export const SliderField = (props: SliderFieldProps) => {
   const least = () => props.least ?? 0;
   const step = () => props.step ?? 1;
+  const exactMost = () => props.exactMost ?? props.most;
   const choose = (value: number): void => {
     props.onChange(value);
     props.onSettle?.(value);
   };
-  const move = (distance: number): void => choose(Math.min(props.most, Math.max(least(), props.value + distance)));
+  const move = (distance: number): void => choose(Math.min(exactMost(), Math.max(least(), props.value + distance)));
   return (
     <div class={styles['field']}>
       <div class={styles['heading']}>
@@ -32,7 +34,7 @@ export const SliderField = (props: SliderFieldProps) => {
             <NumberInput
               label={props.title}
               least={least()}
-              most={props.most}
+              most={exactMost()}
               step={exactStep()}
               value={props.value}
               onChange={choose}

@@ -1,26 +1,66 @@
 @layer components {
   .note {
     display: grid;
-    gap: 0.75rem;
     box-sizing: border-box;
-    inline-size: 21rem;
-    max-inline-size: 100%;
-    padding: 0.75rem;
+    inline-size: 11.5625rem;
+    block-size: 11.125rem;
+    padding: 1.5rem 0.3125rem 1.1875rem;
+    background: var(--panel-art) var(--color-note);
+    background-blend-mode: multiply;
+    mask: var(--panel-art);
+
+    @media (pointer: coarse) {
+      zoom: 1.75;
+    }
+  }
+
+  .tools {
+    position: absolute;
+    inset-block-start: 0.25rem;
+    inset-inline-start: 0.5625rem;
+    z-index: 2;
+    display: flex;
+    gap: 0.5rem;
+
+    & > fieldset {
+      gap: 0.1875rem;
+    }
+
+    & > fieldset > button {
+      inline-size: 0.625rem;
+      block-size: 0.625rem;
+      border-radius: 0;
+
+      &[aria-pressed="true"],
+      &:focus-visible {
+        outline-width: 0.0625rem;
+      }
+    }
+  }
+
+  .bin {
+    display: grid;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 0.0625rem solid var(--color-panel-header);
+    }
   }
 
   .text {
-    box-sizing: border-box;
-    inline-size: 100%;
-    padding: 0.75rem;
+    padding: 0.125rem 0.25rem;
     border: 0;
-    border-radius: 0.125rem;
-    color: var(--color-text-on-bubble);
+    background: none;
+    color: inherit;
     font: inherit;
-    font-size: max(1rem, var(--font-size-body));
+    font-size: 0.75rem;
     resize: none;
 
     &:focus-visible {
-      outline: 0.125rem solid var(--color-panel-header);
+      outline: none;
     }
   }
 }

@@ -52,6 +52,7 @@ export const createContentsControls = (sources: ContentsSources): ContentsContro
     skipVideo: contents.skipVideo,
     switchFurniture: (furnitureId) => furniture.use({ kind: 'floor', id: furnitureId }),
     loadFurnitureFinder: async () => createFurnitureFinder(await names),
+    loadColorNumber: async (typeId) => (await names).floor.get(typeId)?.colorNumber ?? 0,
     loadRecolorPalette: createPaletteLoader(names),
     openGateFigure: createGateFigureControls({ figure, room, settings: furnitureSettings }),
   };

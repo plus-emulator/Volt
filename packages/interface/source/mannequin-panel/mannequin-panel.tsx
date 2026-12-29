@@ -1,6 +1,5 @@
 import { isRoomOwner, readMannequin, wearClothes } from '@volt/world';
 import { Loading, Show } from 'solid-js';
-import { ButtonRow } from '../button-row/button-row.tsx';
 import { FigureImage } from '../figure-image/figure-image.tsx';
 import { followSource } from '../follow-source.ts';
 import { followFurniture } from '../live-panels/follow-furniture.ts';
@@ -27,12 +26,14 @@ export const MannequinPanel = (props: LivePanelProps) => {
     <Panel title="Mannequin" onClose={props.onClose}>
       <PanelBody>
         <div class={styles['outfit']}>
-          <Loading>
-            <FigureImage
-              avatar={{ kind: 'player', figure: wearClothes(wearer()?.figure ?? '', mannequin().clothes) }}
-              loadFigureImage={props.controls.view.loadFigureImage}
-            />
-          </Loading>
+          <span class={styles['mannequin']}>
+            <Loading>
+              <FigureImage
+                avatar={{ kind: 'player', figure: wearClothes(wearer()?.figure ?? '', mannequin().clothes) }}
+                loadFigureImage={props.controls.view.loadFigureImage}
+              />
+            </Loading>
+          </span>
           <div class={styles['name']}>
             <Show when={isOwner()} fallback={<strong>{mannequin().name}</strong>}>
               <ClothesName
@@ -40,19 +41,17 @@ export const MannequinPanel = (props: LivePanelProps) => {
                 onRename={(name) => settings.nameMannequin(props.furnitureId, name)}
               />
             </Show>
+            <Show when={isOwner()}>
+              <PushButton onPress={() => settings.dressMannequin(props.furnitureId)}>Give it my clothes</PushButton>
+            </Show>
+            <PushButton isMainAction isDisabled={!canWear()} onPress={wear}>
+              Wear these clothes
+            </PushButton>
           </div>
         </div>
         <Show when={!canWear()}>
           <p>These clothes do not fit your figure. They are made for the other gender.</p>
         </Show>
-        <ButtonRow>
-          <Show when={isOwner()}>
-            <PushButton onPress={() => settings.dressMannequin(props.furnitureId)}>Give it my clothes</PushButton>
-          </Show>
-          <PushButton isDisabled={!canWear()} onPress={wear}>
-            Wear these clothes
-          </PushButton>
-        </ButtonRow>
       </PanelBody>
     </Panel>
   );

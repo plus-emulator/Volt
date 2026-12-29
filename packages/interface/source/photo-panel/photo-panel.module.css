@@ -9,9 +9,12 @@
   }
 
   .image {
+    box-sizing: border-box;
     inline-size: 100%;
+    padding: 0.375rem;
+    border: 0.0625rem solid var(--color-well-edge);
     max-block-size: 60dvb;
-    background: var(--color-shade);
+    background: #fff;
     object-fit: contain;
   }
 

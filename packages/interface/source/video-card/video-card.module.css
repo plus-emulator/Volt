@@ -2,6 +2,7 @@
   .card {
     --card-width: 20rem;
     --card-height: 20rem;
+    --color-text-on-field: var(--color-text-on-backdrop);
 
     position: absolute;
     inset-block-start: clamp(
@@ -20,11 +21,13 @@
     box-sizing: border-box;
     inline-size: var(--card-width);
     max-block-size: var(--card-height);
-    padding: 0.375rem;
+    padding: 0.625rem;
     border: 0.0625rem solid var(--color-field-border);
-    border-radius: var(--radius-field);
-    background: var(--color-panel);
-    color: var(--color-text-on-field);
+    border-image: var(--art-card);
+    border-radius: var(--radius-window);
+    background: var(--color-card) padding-box;
+    color: var(--color-text-on-backdrop);
+    image-rendering: pixelated;
   }
 
   .player {

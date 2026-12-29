@@ -7,6 +7,7 @@ import { Panel } from '../panel/panel.tsx';
 import { PanelBody } from '../panel-body/panel-body.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { SelectField, type SelectOption } from '../select-field/select-field.tsx';
+import { Well } from '../well/well.tsx';
 import { writeHexColor } from '../write-hex-color.ts';
 import styles from './recolor-panel.module.css';
 
@@ -35,17 +36,21 @@ export const RecolorPanel = (props: LivePanelProps) => {
   return (
     <Panel title="Change the colour" onClose={props.onClose}>
       <PanelBody>
-        <div class={styles['palette']}>
-          <Loading>
-            <ColorChoice
-              options={palette().map((hexCode) => ({ hexCode, name: `#${hexCode}` }))}
-              chosenCode={colorCode()}
-              onChoose={setColorCode}
-            />
-          </Loading>
-        </div>
+        <Well>
+          <div class={styles['palette']}>
+            <Loading>
+              <ColorChoice
+                options={palette().map((hexCode) => ({ hexCode, name: `#${hexCode}` }))}
+                chosenCode={colorCode()}
+                onChoose={setColorCode}
+              />
+            </Loading>
+          </div>
+        </Well>
         <SelectField title="Change" options={SCOPES} value={scope()} onChange={setScope} />
-        <PushButton onPress={recolor}>Change the colour</PushButton>
+        <PushButton isMainAction onPress={recolor}>
+          Change the colour
+        </PushButton>
       </PanelBody>
     </Panel>
   );

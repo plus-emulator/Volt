@@ -32,42 +32,44 @@ const Workbench = (props: WorkbenchPanelProps) => {
     return `You made ${findMaterial()(outcome.madeClassName).title}.`;
   };
   return (
-    <>
-      <p class={styles['status']}>{describeStatus()}</p>
-      <MaterialGrid title="Recipes" materials={workshop.recipes()} onSelect={workshop.openRecipe} />
-      <MaterialGrid title="Your ingredients" materials={workshop.stock()} onSelect={workshop.addIngredient} />
-      <Switch>
-        <Match when={recipeCode()}>
-          {(code) => (
-            <RecipeDetails
+    <div class={styles['workbench']}>
+      <div class={styles['column']}>
+        <MaterialGrid title="Recipes" materials={workshop.recipes()} onSelect={workshop.openRecipe} />
+        <MaterialGrid title="Your ingredients" materials={workshop.stock()} onSelect={workshop.addIngredient} />
+      </div>
+      <div class={styles['column']}>
+        <p class={styles['status']}>{describeStatus()}</p>
+        <Switch>
+          <Match when={recipeCode()}>
+            {(code) => (
+              <RecipeDetails
+                workbench={props.workbench}
+                recipeCode={code()}
+                findMaterial={findMaterial()}
+                isOwn={isOwn()}
+                controls={contents.workbench}
+              />
+            )}
+          </Match>
+          <Match when={mixture().length > 0}>
+            <Mixture
               workbench={props.workbench}
-              recipeCode={code()}
-              findMaterial={findMaterial()}
+              mixture={mixture()}
               isOwn={isOwn()}
               controls={contents.workbench}
+              onRemove={workshop.removeIngredient}
             />
-          )}
-        </Match>
-        <Match when={mixture().length > 0}>
-          <Mixture
-            workbench={props.workbench}
-            mixture={mixture()}
-            isOwn={isOwn()}
-            controls={contents.workbench}
-            onRemove={workshop.removeIngredient}
-          />
-        </Match>
-      </Switch>
-    </>
+          </Match>
+        </Switch>
+      </div>
+    </div>
   );
 };
 
 export const WorkbenchPanel = (props: WorkbenchPanelProps) => (
   <Panel title="Crafting table" onClose={props.controls.contents.contents.close}>
-    <PanelBody>
-      <Loading fallback={<p>Loading the recipes…</p>}>
-        <Workbench workbench={props.workbench} controls={props.controls} />
-      </Loading>
-    </PanelBody>
+    <Loading fallback={<PanelBody>Loading the recipes…</PanelBody>}>
+      <Workbench workbench={props.workbench} controls={props.controls} />
+    </Loading>
   </Panel>
 );

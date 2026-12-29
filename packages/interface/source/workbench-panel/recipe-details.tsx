@@ -25,6 +25,7 @@ export const RecipeDetails = (props: RecipeDetailsProps) => {
     <Show when={props.workbench.recipe} fallback={<p>Reading the recipe…</p>}>
       <MaterialGrid title="This recipe needs" materials={listNeeded()} />
       <PushButton
+        isMainAction
         isDisabled={!props.isOwn || !hasEverything()}
         onPress={() => props.controls.craft(props.workbench.furnitureId, props.recipeCode)}
       >

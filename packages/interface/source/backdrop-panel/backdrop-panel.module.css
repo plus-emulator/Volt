@@ -1,6 +1,15 @@
 @layer components {
+  .preview {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
   .swatch {
-    block-size: 3rem;
+    flex: none;
+    inline-size: 2rem;
+    block-size: 2rem;
     border: 0.0625rem solid var(--color-field-border);
     border-radius: var(--radius-field);
     background: var(--tone);

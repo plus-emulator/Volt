@@ -1,9 +1,9 @@
 import type { NoteContent } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { ColorChoice, type ColorOption } from '../color-choice/color-choice.tsx';
 import type { ContentsControls } from '../contents-controls.ts';
 import { Panel } from '../panel/panel.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
 import styles from './note-panel.module.css';
 
 interface NotePanelProps {
@@ -27,27 +27,34 @@ const NOTE_COLORS: readonly ColorOption[] = [
 export const NotePanel = (props: NotePanelProps) => {
   const [text, setText] = createSignal(() => props.note.text);
   return (
-    <Panel title="Note" onClose={props.controls.contents.close}>
-      <div class={styles['note']}>
+    <Panel title="Note" art="sticky-note" onClose={props.controls.contents.close}>
+      <div class={styles['note']} style={{ '--color-note': `#${props.note.color}` }}>
+        <Show when={props.canWrite}>
+          <div class={styles['tools']}>
+            <button
+              class={styles['bin']}
+              type="button"
+              title="Throw away"
+              onClick={() => props.controls.removeNote(props.note.furnitureId)}
+            >
+              <ArtIcon name="sticky-note-bin" title="🗑" />
+            </button>
+            <ColorChoice
+              options={NOTE_COLORS}
+              chosenCode={props.note.color}
+              onChoose={(color) => props.controls.writeNote({ ...props.note, text: text(), color })}
+            />
+          </div>
+        </Show>
         <textarea
           class={styles['text']}
           aria-label="Text of the note"
-          rows="9"
           maxlength={LONGEST_TEXT}
           readonly={!props.canWrite}
           value={text()}
-          style={{ background: `#${props.note.color}` }}
           onInput={(event) => setText(event.currentTarget.value)}
           onChange={() => props.controls.writeNote({ ...props.note, text: text() })}
         />
-        <Show when={props.canWrite}>
-          <ColorChoice
-            options={NOTE_COLORS}
-            chosenCode={props.note.color}
-            onChoose={(color) => props.controls.writeNote({ ...props.note, text: text(), color })}
-          />
-          <PushButton onPress={() => props.controls.removeNote(props.note.furnitureId)}>Throw away</PushButton>
-        </Show>
       </div>
     </Panel>
   );

@@ -1,13 +1,22 @@
 @layer components {
   .outfit {
     display: flex;
-    align-items: center;
     gap: 0.75rem;
+  }
+
+  .mannequin {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 5.1875rem;
+    block-size: 8.125rem;
+    background: var(--icon-mannequin-backdrop);
   }
 
   .name {
     display: grid;
     flex: 1;
+    align-content: center;
     gap: 0.5rem;
     min-inline-size: 0;
   }

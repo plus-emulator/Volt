@@ -1,7 +1,7 @@
 @layer components {
   .palette {
     max-block-size: 15rem;
-    padding: 0.1875rem;
+    padding: 0.25rem;
     overflow-y: auto;
     overscroll-behavior: contain;
   }

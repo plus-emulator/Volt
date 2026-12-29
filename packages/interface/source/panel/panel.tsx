@@ -5,6 +5,7 @@ interface PanelProps {
   readonly title: string;
   readonly children: SolidElement;
   readonly isSeeThrough?: boolean;
+  readonly art?: string;
   readonly onClose: () => void;
 }
 
@@ -31,7 +32,15 @@ export const Panel = (props: PanelProps) => {
       class={styles['panel']}
       aria-label={props.title}
       data-see-through={props.isSeeThrough ? '' : undefined}
-      style={{ translate: `${offset().x}px ${offset().y}px`, 'z-index': layer() }}
+      data-art={props.art}
+      style={{
+        translate: `${offset().x}px ${offset().y}px`,
+        'z-index': layer(),
+        ...(props.art && {
+          '--panel-art': `var(--icon-${props.art})`,
+          '--panel-art-close': `var(--icon-${props.art}-close)`,
+        }),
+      }}
       onPointerDown={raise}
       onFocusIn={raise}
     >

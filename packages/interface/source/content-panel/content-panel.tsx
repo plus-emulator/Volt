@@ -37,7 +37,7 @@ export const ContentPanel = (props: ContentPanelProps) => {
         {(note) => <NotePanel note={note()} canWrite={props.canBuild} controls={contents} />}
       </Match>
       <Match when={find('trophy')}>
-        {(trophy) => <TrophyPanel trophy={trophy()} building={building} onClose={close} />}
+        {(trophy) => <TrophyPanel trophy={trophy()} building={building} controls={contents} />}
       </Match>
       <Match when={find('moodLight')}>
         {(moodLight) => <MoodLightPanel moodLight={moodLight()} room={room} controls={contents} />}

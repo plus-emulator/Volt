@@ -11,10 +11,8 @@
     position: absolute;
     inset-block-end: 4.1875rem;
     display: grid;
-    grid-template-rows: auto auto 1fr auto;
     box-sizing: border-box;
     inline-size: 16.5rem;
-    block-size: 20.5rem;
     border: 0.0625rem solid var(--color-bubble-border);
     border-radius: var(--radius-bubble);
     background: var(--color-field);
@@ -37,7 +35,7 @@
     margin: 0.1875rem;
     padding: 0.125rem;
     border-radius: 0.1875rem 0.1875rem 0 0;
-    background: var(--color-panel-header);
+    background: #3f3f3f;
     color: var(--color-text-on-backdrop);
     font-size: inherit;
     text-align: center;
@@ -52,11 +50,14 @@
   }
 
   .scores {
+    box-sizing: border-box;
+    min-block-size: 6rem;
+    max-block-size: 15.875rem;
     margin: 0;
     margin-inline: 0.1875rem;
     padding: 0;
     overflow-y: auto;
-    background: #000;
+    background: #676767;
     color: #fff;
     list-style: none;
   }
