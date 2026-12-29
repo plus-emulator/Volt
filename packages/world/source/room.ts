@@ -171,6 +171,7 @@ export class Room extends Subscribable<[RoomChange]> {
 
   hearDoorbell(playerName: string): void {
     this.#changeVisitors([...this.#visitorsAtDoor.filter((visitor) => visitor !== playerName), playerName]);
+    this.announce({ kind: 'doorbell' });
   }
 
   forgetVisitor(playerName: string): void {

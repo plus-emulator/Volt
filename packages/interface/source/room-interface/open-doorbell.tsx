@@ -15,7 +15,7 @@ export const OpenDoorbell = (props: OpenDoorbellProps) => {
   const visitors = followSource(props.room, (room) => room.visitorsAtDoor);
   return (
     <LoadedPanel when={visitors().length > 0}>
-      <WaitingVisitors visitors={visitors()} onAnswer={props.onAnswer} />
+      <WaitingVisitors room={props.room} visitors={visitors()} onAnswer={props.onAnswer} />
     </LoadedPanel>
   );
 };

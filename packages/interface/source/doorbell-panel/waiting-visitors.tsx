@@ -1,29 +1,29 @@
-import { createSignal, Show } from 'solid-js';
+import type { Room } from '@volt/world';
+import { createSignal, onCleanup, Show } from 'solid-js';
 import { PushButton } from '../push-button/push-button.tsx';
 import { DoorbellPanel } from './doorbell-panel.tsx';
 import styles from './waiting-visitors.module.css';
 
 interface WaitingVisitorsProps {
+  readonly room: Room;
   readonly visitors: readonly string[];
   readonly onAnswer: (playerName: string, isWelcome: boolean) => void;
 }
 
 export const WaitingVisitors = (props: WaitingVisitorsProps) => {
-  const [hiddenVisitors, setHiddenVisitors] = createSignal<readonly string[]>([]);
-  const isHidden = () => props.visitors.every((visitor) => hiddenVisitors().includes(visitor));
+  const [isHidden, setIsHidden] = createSignal(false);
+  onCleanup(
+    props.room.subscribe(({ kind }) => {
+      if (kind === 'doorbell') setIsHidden(false);
+    }),
+  );
   return (
     <Show
       when={isHidden()}
-      fallback={
-        <DoorbellPanel
-          visitors={props.visitors}
-          onAnswer={props.onAnswer}
-          onClose={() => setHiddenVisitors(props.visitors)}
-        />
-      }
+      fallback={<DoorbellPanel visitors={props.visitors} onAnswer={props.onAnswer} onClose={() => setIsHidden(true)} />}
     >
       <div class={styles['reminder']}>
-        <PushButton label="Show who is ringing the doorbell" onPress={() => setHiddenVisitors([])}>
+        <PushButton label="Show who is ringing the doorbell" onPress={() => setIsHidden(false)}>
           Doorbell ({props.visitors.length})
         </PushButton>
       </div>
