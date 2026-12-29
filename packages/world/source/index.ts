@@ -1,4 +1,4 @@
-export type { Avatar, AvatarPlacement, Expression, Posture } from './avatar.ts';
+export { type Avatar, type AvatarPlacement, type Expression, findPlayerAvatar, type Posture } from './avatar.ts';
 export {
   Catalogue,
   type CatalogueChange,
@@ -11,7 +11,23 @@ export {
   priceOffer,
   type PurchaseRefusal,
 } from './catalogue.ts';
+export { type AvatarPermissions, findAvatarPermissions } from './avatar-permissions.ts';
+export {
+  type Conversation,
+  type ConversationLine,
+  Conversations,
+  type MessageRefusal,
+} from './conversations.ts';
 export { FloorPlan, type Tile } from './floor-plan.ts';
+export {
+  type FoundPlayer,
+  type Friend,
+  type FriendRefusal,
+  type FriendRequest,
+  Friends,
+  type Relationship,
+  RELATIONSHIPS,
+} from './friends.ts';
 export type { FloorFurniture, FurnitureReference, WallFurniture, WallSpot } from './furniture.ts';
 export { findStackKey, Inventory, type OwnedFurniture } from './inventory.ts';
 export { isMoving, locate, type Movement, type Position } from './movement.ts';
@@ -19,5 +35,14 @@ export { Navigator, type RoomListing, type RoomSearch, type RoomSection } from '
 export { Player, type PlayerDetails } from './player.ts';
 export { type Price, Purse } from './purse.ts';
 export { Room } from './room.ts';
-export type { PlacementRefusal, RoomAppearance, RoomChange, RoomRefusal, RoomVisit, Speech } from './room-change.ts';
+export type {
+  PlacementRefusal,
+  RoomAppearance,
+  RoomChange,
+  RoomPolicies,
+  RoomRefusal,
+  RoomVisit,
+  Speech,
+} from './room-change.ts';
 export { StackingMap } from './stacking-map.ts';
+export { Trade, type TradeEnding, type TradeSide } from './trade.ts';

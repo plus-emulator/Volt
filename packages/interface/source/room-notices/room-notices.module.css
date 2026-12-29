@@ -1,0 +1,10 @@
+@layer components {
+  .area {
+    position: absolute;
+    inset-block-end: calc(env(safe-area-inset-bottom) + 8rem);
+    inset-inline: 1rem;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+}

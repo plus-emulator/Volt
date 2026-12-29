@@ -1,7 +1,7 @@
 import { BundleLoader } from '@volt/assets';
 import { type ConnectionStatus, showHotelInterface } from '@volt/interface';
 import { HotelSession, type HotelWorld } from '@volt/session';
-import { Catalogue, Inventory, Navigator, Player, Purse, Room } from '@volt/world';
+import { Catalogue, Conversations, Friends, Inventory, Navigator, Player, Purse, Room, Trade } from '@volt/world';
 import { createSignal } from 'solid-js';
 import { createCatalogueControls } from './catalogue-controls.ts';
 import { loadFurnitureDescriber } from './furniture-describer.ts';
@@ -11,20 +11,23 @@ import { createNavigatorControls } from './navigator-controls.ts';
 import { type ArtSources, loadWardrobe } from './room-art.ts';
 import { createRoomStage } from './room-stage.ts';
 
-const createWorld = (): HotelWorld => ({
+const createWorld = (player: Player): HotelWorld => ({
   room: new Room(),
   inventory: new Inventory(),
   navigator: new Navigator(),
   catalogue: new Catalogue(),
-  player: new Player(),
+  friends: new Friends(),
+  conversations: new Conversations(),
+  player,
   purse: new Purse(),
+  trade: new Trade(player),
 });
 
 export const startHotel = async (container: Element): Promise<void> => {
   const { assetUrl, furnitureIconUrl, imageUrl, socketUrl } = await loadHotelSettings();
   const address = new URLSearchParams(location.search);
   const firstRoomId = Number(address.get('room'));
-  const world = createWorld();
+  const world = createWorld(new Player());
   const names = loadFurnitureNames(`${assetUrl}/packed/furniture-names.txt`);
   const loadDescriber = () =>
     loadFurnitureDescriber({ names, titlesUrl: `${assetUrl}/packed/furniture-titles.txt`, iconUrl: furnitureIconUrl });
@@ -44,13 +47,18 @@ export const startHotel = async (container: Element): Promise<void> => {
     names,
     wardrobe: loadWardrobe(`${assetUrl}/packed/wardrobe.json`),
   };
-  const { attachTo, building, view } = createRoomStage({ ...world, session, artSources, loadDescriber });
+  const { attachTo, building, selection, view } = createRoomStage({ ...world, session, artSources, loadDescriber });
   showHotelInterface(container, {
     room: world.room,
     connection,
+    player: world.player,
     avatar: session.avatar,
+    moderation: session.moderation,
+    trade: { trade: world.trade, commands: session.trade },
+    selection,
     navigation: createNavigatorControls(world.navigator, session),
     building,
+    friends: session.friends,
     shop: createCatalogueControls({ ...world, session, artSources, imageUrl, loadDescriber }),
     view,
   });

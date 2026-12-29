@@ -35,4 +35,19 @@ Use these words in names. Do not use the words in the last column for the same t
 | purse           | The credits and points a player owns             | wallet           |
 | points          | Any currency besides credits, chosen by type     | activity points  |
 | voucher         | A code that gives a player something             | coupon           |
+| friend          | A player who agreed to be on the player's list   | buddy, contact   |
+| friend request  | A question to become friends                     | invite           |
+| relationship    | The heart, smile or skull given to a friend      | status           |
+| private message | A text only one friend can read                  | whisper, console |
+| conversation    | The private messages shared with one friend      | thread, chat     |
+| invitation      | A text that asks friends to come to a room       | friend request   |
+| habbicon        | A picture sent as a private message              | emoji, sticker   |
+| motto           | The line a player shows under their name         | status, bio      |
+| respect         | A thumbs-up a player gives a few times a day     | like             |
+| rights          | The owner's permission to build in a room        | controller       |
+| rights level    | How much a player may do in a room, 0 to 4       | role, rank       |
+| policy          | Who may trade, kick, mute or ban in a room       | setting          |
+| trade           | An exchange of furniture between two players     | deal             |
+| trade side      | What one player gives in a trade                 | offer, party     |
+| acceptance      | A player agrees to a trade, before confirming it | approval         |
 | bundle          | One file with the art and description of a thing | package, library |

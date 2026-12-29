@@ -1,0 +1,43 @@
+import type { Avatar } from './avatar.ts';
+import type { Room } from './room.ts';
+
+const RIGHTS_HOLDER = 1;
+const GROUP_ADMINISTRATOR = 3;
+const ROOM_OWNER = 4;
+
+export interface AvatarPermissions {
+  readonly canTrade: boolean;
+  readonly canKick: boolean;
+  readonly canMute: boolean;
+  readonly canBan: boolean;
+  readonly canGiveRights: boolean;
+  readonly canRemoveRights: boolean;
+}
+
+type RoomRules = Pick<Room, 'policies' | 'rightsLevel'>;
+
+const isOwner = ({ rightsLevel }: Pick<Room, 'rightsLevel'>): boolean => rightsLevel >= ROOM_OWNER;
+
+const hasPower = ({ policies, rightsLevel }: RoomRules, policy: 'owner' | 'rightsHolders'): boolean => {
+  if (isOwner({ rightsLevel })) return true;
+  const hasRights = rightsLevel === RIGHTS_HOLDER || rightsLevel >= GROUP_ADMINISTRATOR;
+  return hasRights && (policies.hasGroup || policy === 'rightsHolders');
+};
+
+const canTrade = (room: RoomRules): boolean =>
+  room.policies.trade === 'everyone' || (room.policies.trade === 'owner' && isOwner(room));
+
+const canKick = (room: RoomRules): boolean =>
+  hasPower(room, 'rightsHolders') || (room.policies.kick === 'everyone' && !room.policies.hasGroup);
+
+export const findAvatarPermissions = (room: RoomRules, target: Avatar): AvatarPermissions => {
+  const isProtected = isOwner(target);
+  return {
+    canTrade: canTrade(room),
+    canKick: !isProtected && canKick(room),
+    canMute: !isProtected && hasPower(room, room.policies.mute),
+    canBan: !isProtected && hasPower(room, room.policies.ban),
+    canGiveRights: !isProtected && isOwner(room) && target.rightsLevel !== RIGHTS_HOLDER,
+    canRemoveRights: isOwner(room) && target.rightsLevel === RIGHTS_HOLDER,
+  };
+};

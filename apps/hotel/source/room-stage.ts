@@ -1,13 +1,18 @@
-import type { BuildingControls, FurnitureDescriber, RoomView } from '@volt/interface';
+import type {
+  BuildingControls,
+  FurnitureDescriber,
+  RoomSelection as SelectionControls,
+  RoomView,
+} from '@volt/interface';
 import type { HotelSession } from '@volt/session';
 import type { Inventory, Room } from '@volt/world';
 import { createSignal } from 'solid-js';
 import { createBuildingControls } from './building-controls.ts';
 import { FurnitureBuilder } from './furniture-builder.ts';
-import { FurnitureSelection } from './furniture-selection.ts';
 import { type ArtSources, RoomArt } from './room-art.ts';
 import { RoomCanvas } from './room-canvas.ts';
 import { RoomPointer } from './room-pointer.ts';
+import { RoomSelection } from './room-selection.ts';
 
 interface StageSources {
   readonly room: Room;
@@ -19,6 +24,7 @@ interface StageSources {
 
 interface RoomStage {
   readonly building: BuildingControls;
+  readonly selection: SelectionControls;
   readonly view: RoomView;
   readonly attachTo: (container: Element) => void;
 }
@@ -29,21 +35,23 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
   const art = new RoomArt(artSources);
   const roomCanvas = new RoomCanvas(room, art, setCameraShift);
   const builder = new FurnitureBuilder({ room, inventory, session, scene: roomCanvas.scene });
-  const selection = new FurnitureSelection(room);
+  const selection = new RoomSelection(room);
   const pointer = new RoomPointer({
     room,
     roomCanvas,
     builder,
     walkTo: (tile) => session.avatar.walkTo(tile),
     useFurniture: (furniture) => session.furniture.use(furniture),
-    selectFurniture: (furniture) => selection.select(furniture),
+    select: (owner) => selection.select(owner),
   });
   return {
-    building: createBuildingControls({ inventory, session, builder, selection, loadDescriber }),
+    building: createBuildingControls({ inventory, session, builder, loadDescriber }),
+    selection,
     view: {
       cameraShift,
       locateSpeaker: (roomIndex) => roomCanvas.locateSpeaker(roomIndex),
       loadPortrait: async ({ figure, kind }) => (kind === 'pet' ? undefined : art.loadPortrait(figure)),
+      loadFigureImage: async ({ figure, kind }) => (kind === 'pet' ? undefined : art.loadFigureImage(figure)),
     },
     attachTo: (container) => {
       pointer.attach();

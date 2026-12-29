@@ -10,6 +10,14 @@ export interface RoomAppearance {
   readonly floorThickness: number;
 }
 
+export interface RoomPolicies {
+  readonly trade: 'nobody' | 'owner' | 'everyone';
+  readonly kick: 'rightsHolders' | 'everyone';
+  readonly mute: 'owner' | 'rightsHolders';
+  readonly ban: 'owner' | 'rightsHolders';
+  readonly hasGroup: boolean;
+}
+
 export interface Speech {
   readonly speaker: Avatar;
   readonly text: string;

@@ -2,13 +2,14 @@ import type { OwnedFurniture as OwnedEntry } from '@volt/protocol';
 import type { Inventory, OwnedFurniture } from '@volt/world';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 
-const readOwnedFurniture = ({ canStack, category, id, kind, state, typeId }: OwnedEntry): OwnedFurniture => ({
+const readOwnedFurniture = ({ canStack, canTrade, category, id, kind, state, typeId }: OwnedEntry): OwnedFurniture => ({
   id,
   kind,
   typeId,
   category,
   state: state.value,
   canStack,
+  canTrade,
 });
 
 const INVENTORY_PACKET_APPLIERS: PacketAppliers<Inventory> = {

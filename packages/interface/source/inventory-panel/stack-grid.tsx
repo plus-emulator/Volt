@@ -12,7 +12,7 @@ interface StackGridProps {
   readonly selectedKey: string | undefined;
   readonly describe: FurnitureDescriber;
   readonly onSelect: (stack: FurnitureStack) => void;
-  readonly onPlace: (stack: FurnitureStack) => void;
+  readonly onChoose?: ((stack: FurnitureStack) => void) | undefined;
 }
 
 interface StackCellProps extends Omit<StackGridProps, 'stacks'> {
@@ -24,14 +24,14 @@ const StackCell = (props: StackCellProps) => {
   return (
     <IconCell
       title={description().title}
-      label={`${description().title}, ${props.stack.size}`}
+      label={`${description().title}, ${props.stack.furniture.length}`}
       iconUrl={description().iconUrl}
       isSelected={props.stack.key === props.selectedKey}
       onSelect={() => props.onSelect(props.stack)}
-      onChoose={() => props.onPlace(props.stack)}
+      onChoose={() => props.onChoose?.(props.stack)}
     >
-      <Show when={props.stack.size > 1}>
-        <span class={styles['size']}>{props.stack.size}</span>
+      <Show when={props.stack.furniture.length > 1}>
+        <span class={styles['size']}>{props.stack.furniture.length}</span>
       </Show>
     </IconCell>
   );
@@ -46,7 +46,7 @@ export const StackGrid = (props: StackGridProps) => (
           selectedKey={props.selectedKey}
           describe={props.describe}
           onSelect={props.onSelect}
-          onPlace={props.onPlace}
+          onChoose={props.onChoose}
         />
       )}
     </VirtualGrid>

@@ -1,0 +1,16 @@
+@layer components {
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+
+    & > :last-child {
+      margin-inline-start: auto;
+    }
+  }
+
+  .question {
+    flex: 1;
+    overflow-wrap: anywhere;
+  }
+}

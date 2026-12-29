@@ -1,0 +1,24 @@
+@layer components {
+  .friends {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    box-sizing: border-box;
+    inline-size: 24rem;
+    max-inline-size: 100%;
+    block-size: 30rem;
+    max-block-size: calc(100dvb - 15rem);
+    min-block-size: 14rem;
+    padding: 0.5rem;
+  }
+
+  .notice {
+    position: absolute;
+    inset-block-start: 6.75rem;
+    inset-inline: 0.5rem;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+}

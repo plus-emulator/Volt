@@ -3,7 +3,7 @@ import styles from './virtual-grid.module.css';
 
 interface VirtualGridProps<Entry> {
   readonly entries: readonly Entry[];
-  readonly cellWidth: number;
+  readonly cellWidth?: number;
   readonly cellHeight: number;
   readonly children: (entry: () => Entry) => SolidElement;
 }
@@ -11,7 +11,7 @@ interface VirtualGridProps<Entry> {
 export const VirtualGrid = <Entry extends object>(props: VirtualGridProps<Entry>) => {
   const [size, setSize] = createSignal({ width: 0, height: 0 });
   const [scrollTop, setScrollTop] = createSignal(0);
-  const columnCount = () => Math.max(1, Math.floor(size().width / props.cellWidth));
+  const columnCount = () => (props.cellWidth ? Math.max(1, Math.floor(size().width / props.cellWidth)) : 1);
   const rowCount = () => Math.ceil(props.entries.length / columnCount());
   const shownRowCount = () => Math.ceil(size().height / props.cellHeight) + 1;
   const firstRow = () =>
@@ -35,7 +35,7 @@ export const VirtualGrid = <Entry extends object>(props: VirtualGridProps<Entry>
           'block-size': `${rowCount() * props.cellHeight}px`,
           'padding-block-start': `${firstRow() * props.cellHeight}px`,
           'grid-auto-rows': `${props.cellHeight}px`,
-          'grid-template-columns': `repeat(${columnCount()}, ${props.cellWidth}px)`,
+          'grid-template-columns': props.cellWidth ? `repeat(${columnCount()}, ${props.cellWidth}px)` : '100%',
         }}
       >
         <Repeat count={shownEntryCount()} from={firstEntry()}>

@@ -151,4 +151,131 @@ export const encodeBuyOffer = (packet: {
 export const encodeRedeemVoucher = (packet: { readonly code: string }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(588).writeString(packet.code).finish();
 
+export const encodeRequestFriends = (): Uint8Array<ArrayBuffer> => new PacketWriter(329).finish();
+
+export const encodeRequestFriendRequests = (): Uint8Array<ArrayBuffer> => new PacketWriter(649).finish();
+
+export const encodeRequestFriendship = (packet: { readonly playerName: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2188).writeString(packet.playerName).finish();
+
+export const encodeAcceptFriendRequests = (packet: {
+  readonly playerIds: readonly number[];
+}): Uint8Array<ArrayBuffer> => new PacketWriter(1467).writeIntegerList(packet.playerIds).finish();
+
+export const encodeDeclineFriendRequests = (packet: {
+  readonly hasAll: boolean;
+  readonly playerIds: readonly number[];
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3667).writeBoolean(packet.hasAll).writeIntegerList(packet.playerIds).finish();
+
+export const encodeRemoveFriends = (packet: { readonly friendIds: readonly number[] }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2852).writeIntegerList(packet.friendIds).finish();
+
+export const encodeSearchPlayers = (packet: { readonly query: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1907).writeString(packet.query).finish();
+
+export const encodeFollowFriend = (packet: { readonly friendId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1834).writeInteger(packet.friendId).finish();
+
+export const encodeChangeRelationship = (packet: {
+  readonly friendId: number;
+  readonly relationship: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3111).writeInteger(packet.friendId).writeInteger(packet.relationship).finish();
+
+export const encodeSendPrivateMessage = (packet: {
+  readonly friendId: number;
+  readonly text: string;
+  readonly confirmationId: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(430)
+    .writeInteger(packet.friendId)
+    .writeString(packet.text)
+    .writeInteger(packet.confirmationId)
+    .finish();
+
+export const encodeRequestPastMessages = (packet: {
+  readonly friendId: number;
+  readonly beforeMessageId: string;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3333).writeInteger(packet.friendId).writeString(packet.beforeMessageId).finish();
+
+export const encodeInviteFriends = (packet: {
+  readonly friendIds: readonly number[];
+  readonly text: string;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1850).writeIntegerList(packet.friendIds).writeString(packet.text).finish();
+
 export const encodeRequestPlayer = (): Uint8Array<ArrayBuffer> => new PacketWriter(1298).finish();
+
+export const encodeRequestRoomDetails = (packet: {
+  readonly roomId: number;
+  readonly entering: number;
+  readonly forwarding: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1431)
+    .writeInteger(packet.roomId)
+    .writeInteger(packet.entering)
+    .writeInteger(packet.forwarding)
+    .finish();
+
+export const encodeRespectPlayer = (packet: { readonly accountId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2743).writeInteger(packet.accountId).finish();
+
+export const encodeGiveCarriedItem = (packet: { readonly accountId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1609).writeInteger(packet.accountId).finish();
+
+export const encodeChangeMotto = (packet: { readonly motto: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(693).writeString(packet.motto).finish();
+
+export const encodeKickPlayer = (packet: { readonly accountId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(873).writeInteger(packet.accountId).finish();
+
+export const encodeMutePlayer = (packet: {
+  readonly accountId: number;
+  readonly roomId: number;
+  readonly minutes: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3043)
+    .writeInteger(packet.accountId)
+    .writeInteger(packet.roomId)
+    .writeInteger(packet.minutes)
+    .finish();
+
+export const encodeBanPlayer = (packet: {
+  readonly accountId: number;
+  readonly roomId: number;
+  readonly duration: string;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(22).writeInteger(packet.accountId).writeInteger(packet.roomId).writeString(packet.duration).finish();
+
+export const encodeGiveRights = (packet: { readonly accountId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1416).writeInteger(packet.accountId).finish();
+
+export const encodeRemoveRights = (packet: { readonly accountIds: readonly number[] }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3904).writeIntegerList(packet.accountIds).finish();
+
+export const encodeRequestIgnored = (): Uint8Array<ArrayBuffer> => new PacketWriter(380).finish();
+
+export const encodeIgnorePlayer = (packet: { readonly accountId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1505).writeInteger(packet.accountId).finish();
+
+export const encodeStopIgnoring = (packet: { readonly accountId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(207).writeInteger(packet.accountId).finish();
+
+export const encodeStartTrade = (packet: { readonly roomIndex: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(432).writeInteger(packet.roomIndex).finish();
+
+export const encodeOfferFurniture = (packet: { readonly furnitureIds: readonly number[] }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1228).writeIntegerList(packet.furnitureIds).finish();
+
+export const encodeWithdrawFurniture = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2551).writeInteger(packet.furnitureId).finish();
+
+export const encodeAcceptTrade = (): Uint8Array<ArrayBuffer> => new PacketWriter(3461).finish();
+
+export const encodeReconsiderTrade = (): Uint8Array<ArrayBuffer> => new PacketWriter(2516).finish();
+
+export const encodeConfirmTrade = (): Uint8Array<ArrayBuffer> => new PacketWriter(3901).finish();
+
+export const encodeCancelTrade = (): Uint8Array<ArrayBuffer> => new PacketWriter(1294).finish();

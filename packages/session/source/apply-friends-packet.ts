@@ -1,0 +1,113 @@
+import type { Friend as FriendEntry, MessageContent } from '@volt/protocol';
+import {
+  type ConversationLine,
+  type Conversations,
+  type Friend,
+  type FriendRefusal,
+  type Friends,
+  type MessageRefusal,
+  type Player,
+  RELATIONSHIPS,
+} from '@volt/world';
+import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+
+export interface FriendsWorld {
+  readonly friends: Friends;
+  readonly conversations: Conversations;
+  readonly player: Player;
+}
+
+interface MessageEntry {
+  readonly id: string;
+  readonly content: MessageContent;
+  readonly secondsAgo: number;
+  readonly senderId: number;
+}
+
+const FOLLOW_REFUSALS: readonly FriendRefusal[] = ['notFriend', 'offline', 'outsideRooms', 'followingForbidden'];
+
+const REQUEST_REFUSALS: ReadonlyMap<number, FriendRefusal> = new Map([
+  [7, 'blockedByThem'],
+  [8, 'blockedByYou'],
+]);
+
+const MESSAGE_REFUSALS: ReadonlyMap<number, MessageRefusal['reason']> = new Map([
+  [3, 'friendMuted'],
+  [4, 'playerMuted'],
+  [5, 'offline'],
+  [6, 'notFriend'],
+  [7, 'busy'],
+  [10, 'undelivered'],
+]);
+
+const MILLISECONDS_PER_SECOND = 1000;
+
+const readFriend = ({ figure, id, isOnline, motto, name, relationship }: FriendEntry): Friend => ({
+  id,
+  name,
+  figure,
+  motto,
+  isOnline,
+  relationship: RELATIONSHIPS[relationship] ?? 'none',
+});
+
+const readLine = ({ content, id, secondsAgo, senderId }: MessageEntry, friendId: number): ConversationLine => ({
+  kind: 'message',
+  id,
+  confirmationId: 0,
+  text: content.text,
+  isOwn: senderId !== friendId,
+  isWaiting: false,
+  sentAt: Date.now() - secondsAgo * MILLISECONDS_PER_SECOND,
+  refusal: undefined,
+});
+
+const FRIENDS_PACKET_APPLIERS: PacketAppliers<FriendsWorld> = {
+  friendLimits: ({ friends }, { limit }) => friends.limit(limit),
+  friendsListed: ({ friends }, packet) => friends.describe(packet.friends.map(readFriend)),
+  friendsChanged: ({ conversations, friends }, { changes }) => {
+    for (const change of changes) {
+      if (change.kind === 'described') friends.describe([readFriend(change.friend)]);
+      else {
+        friends.remove(change.friendId);
+        conversations.forget(change.friendId);
+      }
+    }
+  },
+  friendRequestsListed: ({ friends }, { requests }) => friends.listRequests(requests),
+  friendRequestReceived: ({ friends }, { figure, name, playerId }) => friends.addRequest({ playerId, name, figure }),
+  friendRequestRefused: ({ friends }, { reason }) => friends.refuse(REQUEST_REFUSALS.get(reason) ?? 'rejected'),
+  followRefused: ({ friends }, { reason }) => friends.refuse(FOLLOW_REFUSALS[reason] ?? 'rejected'),
+  playersFound: ({ friends, player }, packet) =>
+    friends.findPlayers([...packet.friends, ...packet.strangers].filter(({ id }) => id !== player.details?.id)),
+  privateMessageReceived: ({ conversations }, packet) =>
+    conversations.receive(packet.friendId, {
+      ...readLine(packet, packet.friendId),
+      confirmationId: packet.confirmationId,
+    }),
+  privateMessageRefused: ({ conversations }, { detail, friendId, reason }) =>
+    conversations.refuse(friendId, { reason: MESSAGE_REFUSALS.get(reason) ?? 'rejected', detail }),
+  alertShown: ({ conversations }, { text }) => conversations.refuseWaiting({ reason: 'rejected', detail: text }),
+  pastMessagesListed: ({ conversations }, { friendId, messages }) =>
+    conversations.receiveHistory(
+      friendId,
+      messages.map((message) => readLine(message, friendId)),
+    ),
+  invitationReceived: ({ conversations }, { friendId, text }) =>
+    conversations.receive(friendId, {
+      kind: 'invitation',
+      id: '',
+      confirmationId: 0,
+      text,
+      isOwn: false,
+      isWaiting: false,
+      sentAt: Date.now(),
+      refusal: undefined,
+    }),
+};
+
+export const applyFriendsPacket = <Kind extends keyof PacketByKind>(
+  world: FriendsWorld,
+  kind: Kind,
+  packet: PacketByKind[Kind],
+): void => FRIENDS_PACKET_APPLIERS[kind]?.(world, packet, performance.now());

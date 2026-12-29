@@ -8,6 +8,7 @@ export interface AvatarPlacement extends Movement {
   readonly petPosture: string;
   readonly headRotation: number;
   readonly bodyRotation: number;
+  readonly rightsLevel: number;
 }
 
 export interface Avatar extends AvatarPlacement {
@@ -17,6 +18,9 @@ export interface Avatar extends AvatarPlacement {
   readonly name: string;
   readonly figure: string;
   readonly gender: string;
+  readonly motto: string;
+  readonly groupName: string;
+  readonly achievementScore: number;
   readonly danceNumber: number;
   readonly effectNumber: number;
   readonly carriedItemId: number;
@@ -28,3 +32,6 @@ export interface Expression {
   readonly name: 'wave' | 'kiss' | 'laugh' | 'respect' | 'sign';
   readonly signNumber: number | undefined;
 }
+
+export const findPlayerAvatar = (avatars: ReadonlyMap<number, Avatar>, accountId: number): Avatar | undefined =>
+  avatars.values().find((avatar) => avatar.kind === 'player' && avatar.accountId === accountId);

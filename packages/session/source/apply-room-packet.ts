@@ -17,6 +17,7 @@ import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 import { EXPRESSION_NAMES } from './expression-names.ts';
 import { readAvatarStatus, readPetGesture, readSignNumber } from './read-avatar-status.ts';
 import { applyRoll } from './apply-roll.ts';
+import { readRoomPolicies } from './read-room-policies.ts';
 import { readWallSpot } from './wall-spot.ts';
 
 const WRONG_PASSWORD_ERROR = -100_002;
@@ -47,13 +48,28 @@ const readWallFurniture = ({ id, typeId, wallPosition, state }: WallEntry): Wall
   state,
 });
 
-const readAvatar = ({ accountId, details, figure, name, roomIndex, rotation, x, y, z }: AvatarEntry): Avatar => ({
+const readAvatar = ({
+  accountId,
+  details,
+  figure,
+  motto,
+  name,
+  roomIndex,
+  rotation,
+  x,
+  y,
+  z,
+}: AvatarEntry): Avatar => ({
   kind: details.kind,
   roomIndex,
   accountId,
   name,
   figure,
   gender: 'gender' in details ? details.gender : '',
+  motto,
+  groupName: 'groupName' in details ? details.groupName : '',
+  achievementScore: 'achievementScore' in details ? details.achievementScore : 0,
+  rightsLevel: 0,
   danceNumber: 0,
   effectNumber: 0,
   carriedItemId: 0,
@@ -92,11 +108,14 @@ const ROOM_PACKET_APPLIERS: PacketAppliers<Room> = {
     if (reason) room.refusePlacement(reason);
   },
   roomEntered: (room) => room.finishEntry(),
+  roomDescribed: (room, description) => {
+    if (description.room.id === room.visit.roomId) room.applyPolicies(readRoomPolicies(description));
+  },
   roomEntryTile: (room, { x, y }) => room.markEntryTile({ x, y }),
   floorPlan: (room, { heightmap, isZoomedIn, wallHeight }) =>
     room.buildFloor(new FloorPlan(heightmap, wallHeight), isZoomedIn ? ZOOMED_WALL_STEPS : STANDARD_WALL_STEPS),
-  buildingAllowed: (room, { rightsLevel }) => room.allowBuilding(rightsLevel > 0),
-  buildingForbidden: (room) => room.allowBuilding(false),
+  buildingAllowed: (room, { rightsLevel }) => room.grantRights(rightsLevel),
+  buildingForbidden: (room) => room.grantRights(0),
   stackingListed: (room, { stackingCodes, width }) => room.receiveStackingMap(new StackingMap(width, stackingCodes)),
   stackingChanged: (room, { changes }) => {
     for (const { stackingCode, x, y } of changes) room.stackingMap.change({ x, y }, stackingCode);
@@ -140,7 +159,8 @@ const ROOM_PACKET_APPLIERS: PacketAppliers<Room> = {
   avatarFellAsleep: (room, { isAsleep, roomIndex }) => room.changeAvatar(roomIndex, { isAsleep }),
   avatarCarriedItem: (room, { itemId, roomIndex }) => room.changeAvatar(roomIndex, { carriedItemId: itemId }),
   avatarTyped: (room, { roomIndex, typing }) => room.changeAvatar(roomIndex, { isTyping: typing === 1 }),
-  avatarChangedFigure: (room, { figure, gender, roomIndex }) => room.changeAvatar(roomIndex, { figure, gender }),
+  avatarChangedFigure: (room, { achievementScore, figure, gender, motto, roomIndex }) =>
+    room.changeAvatar(roomIndex, { achievementScore, figure, gender, motto }),
   avatarRemoved: (room, { roomIndex }) => room.removeAvatar(roomIndex),
   avatarSpoke: (room, { gesture, roomIndex, text }) => room.speak(roomIndex, { gesture, text, volume: 'talk' }),
   avatarShouted: (room, { gesture, roomIndex, text }) => room.speak(roomIndex, { gesture, text, volume: 'shout' }),

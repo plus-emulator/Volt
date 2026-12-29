@@ -58,5 +58,6 @@ export const readAvatarStatus = (
     postureHeight: Number.parseFloat(actions.get('sit') ?? actions.get('lay') ?? '0'),
     headRotation: avatar.headRotation,
     bodyRotation: avatar.bodyRotation,
+    rightsLevel: Number(actions.get('flatctrl') ?? 0),
   };
 };

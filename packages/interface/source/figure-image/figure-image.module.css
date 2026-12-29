@@ -1,0 +1,10 @@
+@layer components {
+  .frame {
+    display: grid;
+    flex: none;
+    place-items: end center;
+    inline-size: 4.5rem;
+    block-size: 6rem;
+    overflow: hidden;
+  }
+}

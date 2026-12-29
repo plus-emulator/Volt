@@ -1,6 +1,6 @@
 import type { Room } from '@volt/world';
 import { For, Show } from 'solid-js';
-import { followRoom } from '../follow-room.ts';
+import { followSource } from '../follow-source.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import styles from './doorbell-card.module.css';
 
@@ -10,7 +10,7 @@ interface DoorbellCardProps {
 }
 
 export const DoorbellCard = (props: DoorbellCardProps) => {
-  const visitors = followRoom(props.room, (room) => room.visitorsAtDoor);
+  const visitors = followSource(props.room, (room) => room.visitorsAtDoor);
   return (
     <Show when={visitors().length > 0}>
       <ul class={styles['card']} aria-label="Visitors at the door">

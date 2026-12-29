@@ -2,8 +2,13 @@
   .details {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 0.5rem;
     min-block-size: 2.75rem;
+  }
+
+  .title {
+    flex: 1;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
   }
 }

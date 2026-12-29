@@ -1,0 +1,138 @@
+export interface MessageRefusal {
+  readonly reason: 'friendMuted' | 'playerMuted' | 'offline' | 'notFriend' | 'busy' | 'undelivered' | 'rejected';
+  readonly detail: string;
+}
+
+export interface ConversationLine {
+  readonly kind: 'message' | 'invitation';
+  readonly id: string;
+  readonly confirmationId: number;
+  readonly text: string;
+  readonly isOwn: boolean;
+  readonly isWaiting: boolean;
+  readonly sentAt: number;
+  readonly refusal: MessageRefusal | undefined;
+}
+
+export interface Conversation {
+  readonly lines: readonly ConversationLine[];
+  readonly unreadCount: number;
+  readonly history: 'unasked' | 'loading' | 'partial' | 'complete';
+}
+
+const EMPTY_CONVERSATION: Conversation = { lines: [], unreadCount: 0, history: 'unasked' };
+
+const isWaitingLine = ({ isWaiting }: ConversationLine): boolean => isWaiting;
+
+export class Conversations {
+  #conversationsById: ReadonlyMap<number, Conversation> = new Map();
+  #openFriendId: number | undefined;
+  #lastConfirmationId = 0;
+  readonly #listeners = new Set<() => void>();
+
+  get openFriendId(): number | undefined {
+    return this.#openFriendId;
+  }
+
+  get unreadCount(): number {
+    return this.#conversationsById.values().reduce((total, { unreadCount }) => total + unreadCount, 0);
+  }
+
+  find(friendId: number): Conversation {
+    return this.#conversationsById.get(friendId) ?? EMPTY_CONVERSATION;
+  }
+
+  subscribe(listener: () => void): () => void {
+    this.#listeners.add(listener);
+    return () => this.#listeners.delete(listener);
+  }
+
+  open(friendId: number): void {
+    this.#openFriendId = friendId;
+    this.#change(friendId, { unreadCount: 0 });
+  }
+
+  close(): void {
+    this.#openFriendId = undefined;
+    this.#announce();
+  }
+
+  forget(friendId: number): void {
+    const remaining = new Map(this.#conversationsById);
+    remaining.delete(friendId);
+    this.#conversationsById = remaining;
+    if (this.#openFriendId === friendId) this.#openFriendId = undefined;
+    this.#announce();
+  }
+
+  startMessage(friendId: number, text: string): number {
+    this.#lastConfirmationId += 1;
+    this.#append(friendId, {
+      kind: 'message',
+      id: '',
+      confirmationId: this.#lastConfirmationId,
+      text,
+      isOwn: true,
+      isWaiting: true,
+      sentAt: Date.now(),
+      refusal: undefined,
+    });
+    return this.#lastConfirmationId;
+  }
+
+  receive(friendId: number, line: ConversationLine): void {
+    const { lines, unreadCount } = this.find(friendId);
+    const isConfirmation = ({ confirmationId, isOwn }: ConversationLine): boolean =>
+      isOwn && line.isOwn && confirmationId > 0 && confirmationId === line.confirmationId;
+    if (lines.some(isConfirmation)) {
+      this.#change(friendId, { lines: lines.map((known) => (isConfirmation(known) ? line : known)) });
+      return;
+    }
+    const isUnread = !line.isOwn && friendId !== this.#openFriendId;
+    this.#append(friendId, line);
+    if (isUnread) this.#change(friendId, { unreadCount: unreadCount + 1 });
+  }
+
+  startHistory(friendId: number): string | undefined {
+    const { history, lines } = this.find(friendId);
+    if (history === 'loading' || history === 'complete') return undefined;
+    this.#change(friendId, { history: 'loading' });
+    return lines.find(({ id }) => id !== '')?.id ?? '';
+  }
+
+  receiveHistory(friendId: number, pastLines: readonly ConversationLine[]): void {
+    const { lines } = this.find(friendId);
+    const knownIds = new Set(lines.map(({ id }) => id));
+    this.#change(friendId, {
+      lines: [...pastLines.filter(({ id }) => !knownIds.has(id)), ...lines],
+      history: pastLines.length > 0 ? 'partial' : 'complete',
+    });
+  }
+
+  refuse(friendId: number, refusal: MessageRefusal): void {
+    const { lines } = this.find(friendId);
+    const refused = lines.find(isWaitingLine);
+    if (!refused) return;
+    this.#change(friendId, {
+      lines: lines.map((line) => (line === refused ? { ...line, isWaiting: false, refusal } : line)),
+    });
+  }
+
+  refuseWaiting(refusal: MessageRefusal): void {
+    const [friendId] = this.#conversationsById.entries().find(([, { lines }]) => lines.some(isWaitingLine)) ?? [];
+    if (friendId !== undefined) this.refuse(friendId, refusal);
+  }
+
+  #append(friendId: number, line: ConversationLine): void {
+    this.#change(friendId, { lines: [...this.find(friendId).lines, line] });
+  }
+
+  #change(friendId: number, change: Partial<Conversation>): void {
+    this.#conversationsById = new Map(this.#conversationsById).set(friendId, { ...this.find(friendId), ...change });
+    this.#announce();
+  }
+
+  #announce(): void {
+    for (const listener of this.#listeners) listener();
+  }
+}

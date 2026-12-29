@@ -1,7 +1,12 @@
 import type { Packet, PacketSchema } from './packet-schema.ts';
 import { capitalize } from './write-incoming-packets.ts';
 
-const OUTGOING_TYPES: Readonly<Record<string, string>> = { boolean: 'boolean', integer: 'number', string: 'string' };
+const OUTGOING_TYPES: Readonly<Record<string, string>> = {
+  boolean: 'boolean',
+  integer: 'number',
+  'integer[]': 'readonly number[]',
+  string: 'string',
+};
 
 const writeFieldType = (type: string): string => {
   const outgoingType = OUTGOING_TYPES[type];
@@ -9,13 +14,15 @@ const writeFieldType = (type: string): string => {
   return outgoingType;
 };
 
+const nameWriter = (type: string): string => `write${capitalize(type).replace('[]', 'List')}`;
+
 const writeOutgoingPacket = (name: string, { fields, header }: Packet): string => {
   const entries = Object.entries(fields);
   const parameters =
     entries.length === 0
       ? ''
       : `packet: { ${entries.map(([field, type]) => `readonly ${field}: ${writeFieldType(type)}`).join('; ')} }`;
-  const writes = entries.map(([field, type]) => `.write${capitalize(type)}(packet.${field})`).join('');
+  const writes = entries.map(([field, type]) => `.${nameWriter(type)}(packet.${field})`).join('');
   return `export const encode${capitalize(name)} = (${parameters}): Uint8Array<ArrayBuffer> => new PacketWriter(${header})${writes}.finish();`;
 };
 

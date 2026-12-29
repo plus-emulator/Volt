@@ -5,6 +5,7 @@ export interface OwnedFurniture extends FurnitureReference {
   readonly category: number;
   readonly state: string;
   readonly canStack: boolean;
+  readonly canTrade: boolean;
 }
 
 const POSTER_CATEGORY = 6;

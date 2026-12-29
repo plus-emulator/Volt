@@ -15,7 +15,6 @@ export interface SelectedFurniture extends FurnitureReference {
 export interface BuildingControls {
   readonly inventory: Inventory;
   readonly isCarrying: Accessor<boolean>;
-  readonly selectedFurniture: Accessor<SelectedFurniture | undefined>;
   readonly requestInventory: () => void;
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
   readonly carryFromInventory: (furniture: OwnedFurniture) => void;
@@ -23,5 +22,4 @@ export interface BuildingControls {
   readonly turn: (furniture: FurnitureReference) => void;
   readonly pickUp: (furniture: FurnitureReference) => void;
   readonly use: (furniture: FurnitureReference) => void;
-  readonly deselect: () => void;
 }

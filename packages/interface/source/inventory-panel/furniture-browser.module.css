@@ -1,15 +1,20 @@
 @layer components {
   .browser {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.5rem;
     min-inline-size: 18.75rem;
     padding: 0.5rem;
   }
 
+  .stacks {
+    block-size: var(--browser-height, 18rem);
+  }
+
   .notice {
     display: grid;
     place-items: center;
-    block-size: 18rem;
+    block-size: var(--browser-height, 18rem);
     margin: 0;
   }
 }

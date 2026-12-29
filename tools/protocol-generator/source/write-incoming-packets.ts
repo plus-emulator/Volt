@@ -15,11 +15,15 @@ const HANDWRITTEN_STRUCTURES: Readonly<Record<string, string>> = {
   AvatarDetails: '../avatar-details.ts',
   CatalogueProduct: '../catalogue-product.ts',
   CataloguePromotion: '../catalogue-promotion.ts',
+  Friend: '../friend.ts',
+  FriendChange: '../friend-change.ts',
   FurnitureState: '../furniture-state.ts',
+  MessageContent: '../message-content.ts',
   OptionalRider: '../roller-rider.ts',
   OwnedFurniture: '../owned-furniture.ts',
   RoomListing: '../room-listing.ts',
   StackingChanges: '../stacking-changes.ts',
+  TradeSide: '../trade-side.ts',
 };
 
 export const capitalize = (name: string): string => name.charAt(0).toUpperCase() + name.slice(1);

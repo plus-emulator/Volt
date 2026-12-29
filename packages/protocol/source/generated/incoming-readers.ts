@@ -1,17 +1,25 @@
 import { readAvatarDetails } from '../avatar-details.ts';
 import { readCatalogueProduct } from '../catalogue-product.ts';
 import { readCataloguePromotion } from '../catalogue-promotion.ts';
+import { readFriend } from '../friend.ts';
+import { readFriendChange } from '../friend-change.ts';
 import { readFurnitureState } from '../furniture-state.ts';
+import { readMessageContent } from '../message-content.ts';
 import { readOptionalRider } from '../roller-rider.ts';
 import { readOwnedFurniture } from '../owned-furniture.ts';
 import { readRoomListing } from '../room-listing.ts';
 import { readStackingChanges } from '../stacking-changes.ts';
+import { readTradeSide } from '../trade-side.ts';
 import type { PacketReader } from '../packet-reader.ts';
 import type {
   FurnitureOwner,
   FloorFurniture,
   WallFurniture,
   NoticeDetail,
+  FriendCategory,
+  FriendRequest,
+  FoundPlayer,
+  PastMessage,
   RollerCargo,
   HiddenArea,
   Avatar,
@@ -56,6 +64,38 @@ const readWallFurniture = (reader: PacketReader): WallFurniture => ({
 const readNoticeDetail = (reader: PacketReader): NoticeDetail => ({
   name: reader.readString(),
   text: reader.readString(),
+});
+
+const readFriendCategory = (reader: PacketReader): FriendCategory => ({
+  id: reader.readInteger(),
+  name: reader.readString(),
+});
+
+const readFriendRequest = (reader: PacketReader): FriendRequest => ({
+  playerId: reader.readInteger(),
+  name: reader.readString(),
+  figure: reader.readString(),
+});
+
+const readFoundPlayer = (reader: PacketReader): FoundPlayer => ({
+  id: reader.readInteger(),
+  name: reader.readString(),
+  motto: reader.readString(),
+  isOnline: reader.readBoolean(),
+  canFollow: reader.readBoolean(),
+  externalName: reader.readString(),
+  gender: reader.readInteger(),
+  figure: reader.readString(),
+  lastVisitAt: reader.readString(),
+});
+
+const readPastMessage = (reader: PacketReader): PastMessage => ({
+  senderId: reader.readInteger(),
+  senderName: reader.readString(),
+  senderFigure: reader.readString(),
+  content: readMessageContent(reader),
+  secondsAgo: reader.readInteger(),
+  id: reader.readString(),
 });
 
 const readRollerCargo = (reader: PacketReader): RollerCargo => ({
@@ -165,6 +205,109 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
       251,
       (reader) => ({ kind: 'noticeShown', topic: reader.readString(), details: reader.readList(readNoticeDetail) }),
     ],
+
+    [223, (reader) => ({ kind: 'alertShown', text: reader.readString() })],
+
+    [
+      1195,
+      (reader) => ({
+        kind: 'friendLimits',
+        limit: reader.readInteger(),
+        standardLimit: reader.readInteger(),
+        clubLimit: reader.readInteger(),
+        categories: reader.readList(readFriendCategory),
+      }),
+    ],
+
+    [
+      377,
+      (reader) => ({
+        kind: 'friendsListed',
+        pageCount: reader.readInteger(),
+        page: reader.readInteger(),
+        friends: reader.readList(readFriend),
+      }),
+    ],
+
+    [
+      573,
+      (reader) => ({
+        kind: 'friendsChanged',
+        categories: reader.readList(readFriendCategory),
+        changes: reader.readList(readFriendChange),
+      }),
+    ],
+
+    [
+      1853,
+      (reader) => ({
+        kind: 'friendRequestsListed',
+        requestCount: reader.readInteger(),
+        requests: reader.readList(readFriendRequest),
+      }),
+    ],
+
+    [
+      1556,
+      (reader) => ({
+        kind: 'friendRequestReceived',
+        playerId: reader.readInteger(),
+        name: reader.readString(),
+        figure: reader.readString(),
+      }),
+    ],
+
+    [
+      640,
+      (reader) => ({ kind: 'friendRequestRefused', refusedHeader: reader.readInteger(), reason: reader.readInteger() }),
+    ],
+
+    [2454, (reader) => ({ kind: 'followRefused', reason: reader.readInteger() })],
+
+    [
+      2274,
+      (reader) => ({
+        kind: 'playersFound',
+        friends: reader.readList(readFoundPlayer),
+        strangers: reader.readList(readFoundPlayer),
+      }),
+    ],
+
+    [
+      275,
+      (reader) => ({
+        kind: 'privateMessageReceived',
+        friendId: reader.readInteger(),
+        content: readMessageContent(reader),
+        secondsAgo: reader.readInteger(),
+        id: reader.readString(),
+        confirmationId: reader.readInteger(),
+        senderId: reader.readInteger(),
+        senderName: reader.readString(),
+        senderFigure: reader.readString(),
+      }),
+    ],
+
+    [
+      3186,
+      (reader) => ({
+        kind: 'privateMessageRefused',
+        reason: reader.readInteger(),
+        friendId: reader.readInteger(),
+        detail: reader.readString(),
+      }),
+    ],
+
+    [
+      3703,
+      (reader) => ({
+        kind: 'pastMessagesListed',
+        friendId: reader.readInteger(),
+        messages: reader.readList(readPastMessage),
+      }),
+    ],
+
+    [3825, (reader) => ({ kind: 'invitationReceived', friendId: reader.readInteger(), text: reader.readString() })],
 
     [232, (reader) => ({ kind: 'doorbellRung', playerName: reader.readString() })],
 
@@ -504,7 +647,55 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
         figure: reader.readString(),
         gender: reader.readString(),
         motto: reader.readString(),
+        reservedText: reader.readString(),
+        isReserved: reader.readBoolean(),
+        respectsReceived: reader.readInteger(),
+        respectsLeft: reader.readInteger(),
+        petRespectsLeft: reader.readInteger(),
       }),
     ],
+
+    [
+      3913,
+      (reader) => ({
+        kind: 'roomDescribed',
+        isEntering: reader.readBoolean(),
+        room: readRoomListing(reader),
+        isForwarding: reader.readBoolean(),
+        isStaffPick: reader.readBoolean(),
+        isGroupMember: reader.readBoolean(),
+        isMuted: reader.readBoolean(),
+        mutePolicy: reader.readInteger(),
+        kickPolicy: reader.readInteger(),
+        banPolicy: reader.readInteger(),
+      }),
+    ],
+
+    [883, (reader) => ({ kind: 'ignoredListed', accountIds: reader.readList((entry) => entry.readInteger()) })],
+
+    [1026, (reader) => ({ kind: 'ignoredChanged', outcome: reader.readInteger(), accountId: reader.readInteger() })],
+
+    [
+      2191,
+      (reader) => ({
+        kind: 'tradeStarted',
+        firstAccountId: reader.readInteger(),
+        canFirstTrade: reader.readInteger(),
+        secondAccountId: reader.readInteger(),
+        canSecondTrade: reader.readInteger(),
+      }),
+    ],
+
+    [1434, (reader) => ({ kind: 'tradeRefused', reason: reader.readInteger(), playerName: reader.readString() })],
+
+    [1223, (reader) => ({ kind: 'tradeChanged', first: readTradeSide(reader), second: readTradeSide(reader) })],
+
+    [2503, (reader) => ({ kind: 'tradeAccepted', accountId: reader.readInteger(), acceptance: reader.readInteger() })],
+
+    [2280, () => ({ kind: 'tradeAwaitsConfirmation' })],
+
+    [3601, () => ({ kind: 'tradeCompleted' })],
+
+    [24, (reader) => ({ kind: 'tradeClosed', accountId: reader.readInteger(), reason: reader.readInteger() })],
   ],
 );

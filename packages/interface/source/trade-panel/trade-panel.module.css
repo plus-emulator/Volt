@@ -1,0 +1,25 @@
+@layer components {
+  .trade {
+    --browser-height: 9rem;
+
+    inline-size: min(26rem, 100vw - 2.125rem);
+  }
+
+  .offers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    padding: 0.5rem 0.5rem 0;
+  }
+
+  .advice {
+    margin: 0;
+    padding: 1rem 0.75rem;
+  }
+
+  .commands {
+    display: flex;
+    justify-content: end;
+    padding: 0 0.5rem 0.5rem;
+  }
+}

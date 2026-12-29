@@ -2,13 +2,15 @@ import type { RoomVisit } from '@volt/world';
 import { render } from '@solidjs/web';
 import { type Accessor, Match, Show, Switch } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
-import { followRoom } from '../follow-room.ts';
+import { followSource } from '../follow-source.ts';
+import type { FriendsControls } from '../friends-controls.ts';
 import { HotelPanels } from '../hotel-panels/hotel-panels.tsx';
 import { HotelView } from '../hotel-view/hotel-view.tsx';
 import { LoadingScreen } from '../loading-screen/loading-screen.tsx';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { PurseCard } from '../purse-card/purse-card.tsx';
-import { type RoomControls, RoomInterface } from '../room-interface/room-interface.tsx';
+import type { RoomControls } from '../room-controls.ts';
+import { RoomInterface } from '../room-interface/room-interface.tsx';
 
 export type ConnectionStatus = 'connecting' | 'signedIn' | 'refused' | 'closed';
 
@@ -16,6 +18,7 @@ export interface HotelControls extends RoomControls {
   readonly connection: Accessor<ConnectionStatus>;
   readonly navigation: NavigatorControls;
   readonly shop: CatalogueControls;
+  readonly friends: FriendsControls;
 }
 
 const CONNECTION_MESSAGES: Readonly<Record<ConnectionStatus, string>> = {
@@ -48,12 +51,12 @@ const HotelStage = (props: HotelStageProps) => (
 );
 
 const SignedInInterface = (props: HotelControls) => {
-  const canBuild = followRoom(props.room, (room) => room.canBuild);
-  const visit = followRoom<RoomVisit>(props.room, (room) => room.visit);
+  const canBuild = followSource(props.room, (room) => room.canBuild);
+  const visit = followSource(props.room, (room): RoomVisit => room.visit);
   return (
     <>
-      <HotelStage {...props} canBuild={canBuild()} visit={visit()} />
       <PurseCard purse={props.shop.purse} locateImage={props.shop.locateImage} />
+      <HotelStage {...props} canBuild={canBuild()} visit={visit()} />
       <HotelPanels {...props} canBuild={canBuild()} visit={visit()} />
     </>
   );

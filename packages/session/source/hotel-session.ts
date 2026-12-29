@@ -7,23 +7,32 @@ import {
   encodeLeaveRoom,
   encodeLogin,
   encodePong,
+  encodeRequestIgnored,
   encodeRequestInventory,
   encodeRequestPlayer,
   encodeRequestPurse,
+  encodeRequestRoomDetails,
   encodeSearchRooms,
   type IncomingPacket,
   PacketStream,
   PROTOCOL_BUILD,
+  type RoomEnteredPacket,
 } from '@volt/protocol';
-import type { Catalogue, Inventory, Navigator, Player, Purse, Room, RoomSearch } from '@volt/world';
+import type { Catalogue, Inventory, Navigator, Player, Purse, Room, RoomSearch, Trade } from '@volt/world';
 import { applyCataloguePacket } from './apply-catalogue-packet.ts';
+import { applyFriendsPacket, type FriendsWorld } from './apply-friends-packet.ts';
 import { applyInventoryPacket } from './apply-inventory-packet.ts';
 import { applyNavigatorPacket } from './apply-navigator-packet.ts';
+import { applyPlayerPacket } from './apply-player-packet.ts';
 import { applyPursePacket } from './apply-purse-packet.ts';
 import { applyRoomPacket } from './apply-room-packet.ts';
+import { applyTradePacket } from './apply-trade-packet.ts';
 import { AvatarCommands } from './avatar-commands.ts';
 import { CatalogueCommands } from './catalogue-commands.ts';
+import { FriendCommands } from './friend-commands.ts';
 import { FurnitureCommands } from './furniture-commands.ts';
+import { ModerationCommands } from './moderation-commands.ts';
+import { TradeCommands } from './trade-commands.ts';
 
 const CLIENT_TYPE = 'HTML5';
 const BROWSER_PLATFORM = 2;
@@ -31,13 +40,14 @@ const BROWSER_DEVICE = 1;
 
 export type SessionStatus = 'connecting' | 'signedIn' | 'refused' | 'closed';
 
-export interface HotelWorld {
+export interface HotelWorld extends FriendsWorld {
   readonly room: Room;
   readonly inventory: Inventory;
   readonly navigator: Navigator;
   readonly player: Player;
   readonly purse: Purse;
   readonly catalogue: Catalogue;
+  readonly trade: Trade;
 }
 
 interface SessionOptions {
@@ -50,7 +60,10 @@ interface SessionOptions {
 export class HotelSession {
   readonly avatar: AvatarCommands;
   readonly catalogue: CatalogueCommands;
+  readonly friends: FriendCommands;
   readonly furniture: FurnitureCommands;
+  readonly moderation: ModerationCommands;
+  readonly trade: TradeCommands;
   readonly #options: SessionOptions;
   readonly #socket: WebSocket;
   readonly #packets = new PacketStream();
@@ -59,9 +72,12 @@ export class HotelSession {
   constructor(options: SessionOptions) {
     this.#options = options;
     this.#socket = new WebSocket(options.socketUrl);
-    this.avatar = new AvatarCommands((packet) => this.#socket.send(packet));
+    this.avatar = new AvatarCommands(options.world.player, (packet) => this.#socket.send(packet));
     this.catalogue = new CatalogueCommands((packet) => this.#socket.send(packet));
+    this.friends = new FriendCommands(options.world, (packet) => this.#socket.send(packet));
     this.furniture = new FurnitureCommands(options.world.room, (packet) => this.#socket.send(packet));
+    this.moderation = new ModerationCommands(options.world.room, (packet) => this.#socket.send(packet));
+    this.trade = new TradeCommands((packet) => this.#socket.send(packet));
     this.#socket.binaryType = 'arraybuffer';
     this.#socket.addEventListener('open', () => this.#signIn());
     this.#socket.addEventListener('message', ({ data: chunk }: MessageEvent<ArrayBuffer>) => this.#receive(chunk));
@@ -111,6 +127,8 @@ export class HotelSession {
   #welcome(): void {
     this.#socket.send(encodeRequestPlayer());
     this.#socket.send(encodeRequestPurse());
+    this.#socket.send(encodeRequestIgnored());
+    this.friends.requestEverything();
     this.#changeStatus('signedIn');
   }
 
@@ -123,7 +141,6 @@ export class HotelSession {
     else if (packet.kind === 'loginAccepted') this.#welcome();
     else if (packet.kind === 'loginRefused') this.#changeStatus('refused');
     else if (packet.kind === 'inventoryOutdated') this.#refreshInventory();
-    else if (packet.kind === 'playerDescribed') this.#options.world.player.describe(packet);
     else if (packet.kind === 'catalogueChanged') this.#refreshCatalogue();
     else if (packet.kind === 'roomForwarded') this.enterRoom(packet.roomId);
     else this.#apply(packet);
@@ -131,16 +148,24 @@ export class HotelSession {
 
   #apply(packet: IncomingPacket): void {
     if (packet.kind === 'doorOpened') this.#enterOpenedRoom(packet);
+    if (packet.kind === 'roomEntered') this.#requestRoomDetails(packet);
     applyRoomPacket(this.#options.world.room, packet.kind, packet);
     applyNavigatorPacket(this.#options.world.navigator, packet.kind, packet);
+    applyPlayerPacket(this.#options.world.player, packet.kind, packet);
     applyPursePacket(this.#options.world.purse, packet.kind, packet);
     applyCataloguePacket(this.#options.world.catalogue, packet.kind, packet);
+    applyFriendsPacket(this.#options.world, packet.kind, packet);
     applyInventoryPacket(this.#options.world.inventory, packet.kind, packet);
+    applyTradePacket(this.#options.world.trade, packet.kind, packet);
   }
 
   #enterOpenedRoom({ playerName, roomId }: DoorOpenedPacket): void {
     const isStillWaiting = this.#options.world.room.visit.phase === 'waitingAtDoor';
     if (playerName === '' && isStillWaiting) this.#socket.send(encodeEnterOpenedRoom({ roomId }));
+  }
+
+  #requestRoomDetails({ roomId }: RoomEnteredPacket): void {
+    this.#socket.send(encodeRequestRoomDetails({ roomId, entering: 1, forwarding: 0 }));
   }
 
   #refreshInventory(): void {

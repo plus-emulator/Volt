@@ -1,0 +1,104 @@
+import {
+  encodeAcceptFriendRequests,
+  encodeChangeRelationship,
+  encodeDeclineFriendRequests,
+  encodeFollowFriend,
+  encodeInviteFriends,
+  encodeRemoveFriends,
+  encodeRequestFriendRequests,
+  encodeRequestFriends,
+  encodeRequestFriendship,
+  encodeRequestPastMessages,
+  encodeSearchPlayers,
+  encodeSendPrivateMessage,
+} from '@volt/protocol';
+import {
+  type Conversations,
+  findPlayerAvatar,
+  type Friends,
+  type Relationship,
+  RELATIONSHIPS,
+  type Room,
+} from '@volt/world';
+import type { PacketSender } from './packet-sender.ts';
+
+interface FriendsSurroundings {
+  readonly friends: Friends;
+  readonly conversations: Conversations;
+  readonly room: Room;
+}
+
+export class FriendCommands {
+  readonly friends: Friends;
+  readonly conversations: Conversations;
+  readonly #room: Room;
+  readonly #send: PacketSender;
+
+  constructor({ conversations, friends, room }: FriendsSurroundings, send: PacketSender) {
+    this.friends = friends;
+    this.conversations = conversations;
+    this.#room = room;
+    this.#send = send;
+  }
+
+  readonly requestEverything = (): void => {
+    this.#send(encodeRequestFriends());
+    this.#send(encodeRequestFriendRequests());
+  };
+
+  readonly searchPlayers = (query: string): void => {
+    this.#send(encodeSearchPlayers({ query }));
+  };
+
+  readonly requestFriendship = (playerName: string): void => {
+    if (this.friends.isFull) this.friends.refuse('listFull');
+    else this.#send(encodeRequestFriendship({ playerName }));
+  };
+
+  readonly acceptRequest = (playerId: number): void => {
+    if (this.friends.isFull) this.friends.refuse('listFull');
+    else this.#send(encodeAcceptFriendRequests({ playerIds: [playerId] }));
+  };
+
+  readonly declineRequest = (playerId: number): void => {
+    this.friends.forgetRequest(playerId);
+    this.#send(encodeDeclineFriendRequests({ hasAll: false, playerIds: [playerId] }));
+  };
+
+  readonly declineAllRequests = (): void => {
+    this.friends.listRequests([]);
+    this.#send(encodeDeclineFriendRequests({ hasAll: true, playerIds: [] }));
+  };
+
+  readonly remove = (friendId: number): void => {
+    this.#send(encodeRemoveFriends({ friendIds: [friendId] }));
+  };
+
+  readonly follow = (friendId: number): void => {
+    if (findPlayerAvatar(this.#room.avatars, friendId)) this.friends.refuse('sameRoom');
+    else this.#send(encodeFollowFriend({ friendId }));
+  };
+
+  readonly changeRelationship = (friendId: number, relationship: Relationship): void => {
+    this.#send(encodeChangeRelationship({ friendId, relationship: RELATIONSHIPS.indexOf(relationship) }));
+  };
+
+  readonly invite = (friendIds: readonly number[], text: string): void => {
+    this.#send(encodeInviteFriends({ friendIds, text }));
+  };
+
+  readonly openConversation = (friendId: number): void => {
+    this.conversations.open(friendId);
+    if (this.conversations.find(friendId).history === 'unasked') this.requestPastMessages(friendId);
+  };
+
+  readonly requestPastMessages = (friendId: number): void => {
+    const beforeMessageId = this.conversations.startHistory(friendId);
+    if (beforeMessageId !== undefined) this.#send(encodeRequestPastMessages({ friendId, beforeMessageId }));
+  };
+
+  readonly sendMessage = (friendId: number, text: string): void => {
+    const confirmationId = this.conversations.startMessage(friendId, text);
+    this.#send(encodeSendPrivateMessage({ friendId, text, confirmationId }));
+  };
+}

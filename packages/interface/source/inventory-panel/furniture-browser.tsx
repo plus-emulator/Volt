@@ -1,5 +1,7 @@
-import { createMemo, createSignal, onCleanup, onSettled, Show } from 'solid-js';
+import type { OwnedFurniture } from '@volt/world';
+import { createMemo, createSignal, type Element as SolidElement, onSettled, Show } from 'solid-js';
 import type { BuildingControls } from '../building-controls.ts';
+import { followSource } from '../follow-source.ts';
 import { TextField } from '../text-field/text-field.tsx';
 import styles from './furniture-browser.module.css';
 import { searchStacks } from './search-stacks.ts';
@@ -9,23 +11,22 @@ import { StackGrid } from './stack-grid.tsx';
 
 interface FurnitureBrowserProps {
   readonly building: BuildingControls;
-  readonly canBuild: boolean;
+  readonly canShow?: (furniture: OwnedFurniture) => boolean;
+  readonly children: (stack: () => FurnitureStack) => SolidElement;
+  readonly onChoose: (stack: FurnitureStack) => void;
 }
 
 export const FurnitureBrowser = (props: FurnitureBrowserProps) => {
   const { inventory, loadDescriber, requestInventory } = props.building;
-  const [furniture, setFurniture] = createSignal(inventory.furniture);
+  const furniture = followSource(inventory, () => inventory.furniture);
   const [selectedKey, setSelectedKey] = createSignal<string>();
   const [searchText, setSearchText] = createSignal('');
   const describer = createMemo(() => loadDescriber());
-  const stacks = createMemo(() => stackFurniture(furniture()?.values() ?? []));
+  const shownFurniture = () => [...(furniture()?.values() ?? [])].filter((owned) => props.canShow?.(owned) ?? true);
+  const stacks = createMemo(() => stackFurniture(shownFurniture()));
   const foundStacks = createMemo(() => searchStacks(stacks(), searchText(), describer()));
   const selectedStack = createMemo(() => foundStacks().find(({ key }) => key === selectedKey()));
-  const place = (stack: FurnitureStack): void => {
-    if (props.canBuild) props.building.carryFromInventory(stack.top);
-  };
 
-  onCleanup(inventory.subscribe(() => setFurniture(inventory.furniture)));
   onSettled(() => {
     if (!inventory.furniture) requestInventory();
   });
@@ -37,22 +38,18 @@ export const FurnitureBrowser = (props: FurnitureBrowserProps) => {
         when={foundStacks().length > 0}
         fallback={<p class={styles['notice']}>{furniture() ? 'No furniture found.' : 'Loading your furniture…'}</p>}
       >
-        <StackGrid
-          stacks={foundStacks()}
-          selectedKey={selectedKey()}
-          describe={describer()}
-          onSelect={({ key }) => setSelectedKey(key)}
-          onPlace={place}
-        />
+        <div class={styles['stacks']}>
+          <StackGrid
+            stacks={foundStacks()}
+            selectedKey={selectedKey()}
+            describe={describer()}
+            onSelect={({ key }) => setSelectedKey(key)}
+            onChoose={props.onChoose}
+          />
+        </div>
       </Show>
       <Show when={selectedStack()}>
-        {(stack) => (
-          <StackDetails
-            title={describer()(stack().top).title}
-            canPlace={props.canBuild}
-            onPlace={() => place(stack())}
-          />
-        )}
+        {(stack) => <StackDetails title={describer()(stack().top).title}>{props.children(stack)}</StackDetails>}
       </Show>
     </div>
   );

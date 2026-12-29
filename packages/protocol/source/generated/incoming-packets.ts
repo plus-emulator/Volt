@@ -1,11 +1,15 @@
 import type { AvatarDetails } from '../avatar-details.ts';
 import type { CatalogueProduct } from '../catalogue-product.ts';
 import type { CataloguePromotion } from '../catalogue-promotion.ts';
+import type { Friend } from '../friend.ts';
+import type { FriendChange } from '../friend-change.ts';
 import type { FurnitureState } from '../furniture-state.ts';
+import type { MessageContent } from '../message-content.ts';
 import type { OptionalRider } from '../roller-rider.ts';
 import type { OwnedFurniture } from '../owned-furniture.ts';
 import type { RoomListing } from '../room-listing.ts';
 import type { StackingChanges } from '../stacking-changes.ts';
+import type { TradeSide } from '../trade-side.ts';
 
 export interface FurnitureOwner {
   readonly ownerId: number;
@@ -40,6 +44,38 @@ export interface WallFurniture {
 export interface NoticeDetail {
   readonly name: string;
   readonly text: string;
+}
+
+export interface FriendCategory {
+  readonly id: number;
+  readonly name: string;
+}
+
+export interface FriendRequest {
+  readonly playerId: number;
+  readonly name: string;
+  readonly figure: string;
+}
+
+export interface FoundPlayer {
+  readonly id: number;
+  readonly name: string;
+  readonly motto: string;
+  readonly isOnline: boolean;
+  readonly canFollow: boolean;
+  readonly externalName: string;
+  readonly gender: number;
+  readonly figure: string;
+  readonly lastVisitAt: string;
+}
+
+export interface PastMessage {
+  readonly senderId: number;
+  readonly senderName: string;
+  readonly senderFigure: string;
+  readonly content: MessageContent;
+  readonly secondsAgo: number;
+  readonly id: string;
 }
 
 export interface RollerCargo {
@@ -153,6 +189,93 @@ export interface NoticeShownPacket {
   readonly kind: 'noticeShown';
   readonly topic: string;
   readonly details: readonly NoticeDetail[];
+}
+
+export interface AlertShownPacket {
+  readonly kind: 'alertShown';
+  readonly text: string;
+}
+
+export interface FriendLimitsPacket {
+  readonly kind: 'friendLimits';
+  readonly limit: number;
+  readonly standardLimit: number;
+  readonly clubLimit: number;
+  readonly categories: readonly FriendCategory[];
+}
+
+export interface FriendsListedPacket {
+  readonly kind: 'friendsListed';
+  readonly pageCount: number;
+  readonly page: number;
+  readonly friends: readonly Friend[];
+}
+
+export interface FriendsChangedPacket {
+  readonly kind: 'friendsChanged';
+  readonly categories: readonly FriendCategory[];
+  readonly changes: readonly FriendChange[];
+}
+
+export interface FriendRequestsListedPacket {
+  readonly kind: 'friendRequestsListed';
+  readonly requestCount: number;
+  readonly requests: readonly FriendRequest[];
+}
+
+export interface FriendRequestReceivedPacket {
+  readonly kind: 'friendRequestReceived';
+  readonly playerId: number;
+  readonly name: string;
+  readonly figure: string;
+}
+
+export interface FriendRequestRefusedPacket {
+  readonly kind: 'friendRequestRefused';
+  readonly refusedHeader: number;
+  readonly reason: number;
+}
+
+export interface FollowRefusedPacket {
+  readonly kind: 'followRefused';
+  readonly reason: number;
+}
+
+export interface PlayersFoundPacket {
+  readonly kind: 'playersFound';
+  readonly friends: readonly FoundPlayer[];
+  readonly strangers: readonly FoundPlayer[];
+}
+
+export interface PrivateMessageReceivedPacket {
+  readonly kind: 'privateMessageReceived';
+  readonly friendId: number;
+  readonly content: MessageContent;
+  readonly secondsAgo: number;
+  readonly id: string;
+  readonly confirmationId: number;
+  readonly senderId: number;
+  readonly senderName: string;
+  readonly senderFigure: string;
+}
+
+export interface PrivateMessageRefusedPacket {
+  readonly kind: 'privateMessageRefused';
+  readonly reason: number;
+  readonly friendId: number;
+  readonly detail: string;
+}
+
+export interface PastMessagesListedPacket {
+  readonly kind: 'pastMessagesListed';
+  readonly friendId: number;
+  readonly messages: readonly PastMessage[];
+}
+
+export interface InvitationReceivedPacket {
+  readonly kind: 'invitationReceived';
+  readonly friendId: number;
+  readonly text: string;
 }
 
 export interface DoorbellRungPacket {
@@ -524,6 +647,75 @@ export interface PlayerDescribedPacket {
   readonly figure: string;
   readonly gender: string;
   readonly motto: string;
+  readonly reservedText: string;
+  readonly isReserved: boolean;
+  readonly respectsReceived: number;
+  readonly respectsLeft: number;
+  readonly petRespectsLeft: number;
+}
+
+export interface RoomDescribedPacket {
+  readonly kind: 'roomDescribed';
+  readonly isEntering: boolean;
+  readonly room: RoomListing;
+  readonly isForwarding: boolean;
+  readonly isStaffPick: boolean;
+  readonly isGroupMember: boolean;
+  readonly isMuted: boolean;
+  readonly mutePolicy: number;
+  readonly kickPolicy: number;
+  readonly banPolicy: number;
+}
+
+export interface IgnoredListedPacket {
+  readonly kind: 'ignoredListed';
+  readonly accountIds: readonly number[];
+}
+
+export interface IgnoredChangedPacket {
+  readonly kind: 'ignoredChanged';
+  readonly outcome: number;
+  readonly accountId: number;
+}
+
+export interface TradeStartedPacket {
+  readonly kind: 'tradeStarted';
+  readonly firstAccountId: number;
+  readonly canFirstTrade: number;
+  readonly secondAccountId: number;
+  readonly canSecondTrade: number;
+}
+
+export interface TradeRefusedPacket {
+  readonly kind: 'tradeRefused';
+  readonly reason: number;
+  readonly playerName: string;
+}
+
+export interface TradeChangedPacket {
+  readonly kind: 'tradeChanged';
+  readonly first: TradeSide;
+  readonly second: TradeSide;
+}
+
+export interface TradeAcceptedPacket {
+  readonly kind: 'tradeAccepted';
+  readonly accountId: number;
+  readonly acceptance: number;
+}
+
+export interface TradeAwaitsConfirmationPacket {
+  readonly kind: 'tradeAwaitsConfirmation';
+}
+
+export interface TradeCompletedPacket {
+  readonly kind: 'tradeCompleted';
+}
+
+export interface TradeClosedPacket {
+  readonly kind: 'tradeClosed';
+  readonly accountId: number;
+  readonly reason: number;
 }
 
 export type IncomingPacket =
@@ -533,6 +725,19 @@ export type IncomingPacket =
   | RoomRefusedPacket
   | HotelErrorPacket
   | NoticeShownPacket
+  | AlertShownPacket
+  | FriendLimitsPacket
+  | FriendsListedPacket
+  | FriendsChangedPacket
+  | FriendRequestsListedPacket
+  | FriendRequestReceivedPacket
+  | FriendRequestRefusedPacket
+  | FollowRefusedPacket
+  | PlayersFoundPacket
+  | PrivateMessageReceivedPacket
+  | PrivateMessageRefusedPacket
+  | PastMessagesListedPacket
+  | InvitationReceivedPacket
   | DoorbellRungPacket
   | DoorOpenedPacket
   | DoorKeptShutPacket
@@ -587,4 +792,14 @@ export type IncomingPacket =
   | PurchaseRefusedPacket
   | VoucherAcceptedPacket
   | VoucherRefusedPacket
-  | PlayerDescribedPacket;
+  | PlayerDescribedPacket
+  | RoomDescribedPacket
+  | IgnoredListedPacket
+  | IgnoredChangedPacket
+  | TradeStartedPacket
+  | TradeRefusedPacket
+  | TradeChangedPacket
+  | TradeAcceptedPacket
+  | TradeAwaitsConfirmationPacket
+  | TradeCompletedPacket
+  | TradeClosedPacket;

@@ -1,7 +1,15 @@
 import type { Avatar, AvatarPlacement, Expression } from './avatar.ts';
 import { FloorPlan, type Tile } from './floor-plan.ts';
 import type { FloorFurniture, FurnitureReference, WallFurniture } from './furniture.ts';
-import type { PlacementRefusal, RoomAppearance, RoomChange, RoomRefusal, RoomVisit, Speech } from './room-change.ts';
+import type {
+  PlacementRefusal,
+  RoomAppearance,
+  RoomChange,
+  RoomPolicies,
+  RoomRefusal,
+  RoomVisit,
+  Speech,
+} from './room-change.ts';
 import { StackingMap } from './stacking-map.ts';
 
 type RoomListener = (change: RoomChange) => void;
@@ -15,13 +23,22 @@ const DEFAULT_APPEARANCE: RoomAppearance = {
   floorThickness: 0,
 };
 
+const STRICT_POLICIES: RoomPolicies = {
+  trade: 'nobody',
+  kick: 'rightsHolders',
+  mute: 'owner',
+  ban: 'owner',
+  hasGroup: false,
+};
+
 export class Room {
   #visit: RoomVisit = { phase: 'outside', roomId: 0, refusal: undefined };
   #floorPlan = new FloorPlan('');
   #stackingMap = new StackingMap(0, []);
   #appearance = DEFAULT_APPEARANCE;
   #entryTile: Tile | undefined;
-  #canBuild = false;
+  #rightsLevel = 0;
+  #policies = STRICT_POLICIES;
   #visitorsAtDoor: readonly string[] = [];
   #wallStepsPerTile = 0;
   readonly #floorFurniture = new Map<number, FloorFurniture>();
@@ -45,8 +62,16 @@ export class Room {
     return this.#entryTile;
   }
 
+  get rightsLevel(): number {
+    return this.#rightsLevel;
+  }
+
   get canBuild(): boolean {
-    return this.#canBuild;
+    return this.#rightsLevel > 0;
+  }
+
+  get policies(): RoomPolicies {
+    return this.#policies;
   }
 
   get visitorsAtDoor(): readonly string[] {
@@ -87,7 +112,8 @@ export class Room {
     this.#stackingMap = new StackingMap(0, []);
     this.#appearance = DEFAULT_APPEARANCE;
     this.#entryTile = undefined;
-    this.#canBuild = false;
+    this.#rightsLevel = 0;
+    this.#policies = STRICT_POLICIES;
     this.#visitorsAtDoor = [];
     this.#floorFurniture.clear();
     this.#wallFurniture.clear();
@@ -126,8 +152,13 @@ export class Room {
     this.#announce({ kind: 'surfaces' });
   }
 
-  allowBuilding(canBuild: boolean): void {
-    this.#canBuild = canBuild;
+  grantRights(rightsLevel: number): void {
+    this.#rightsLevel = rightsLevel;
+    this.#announce({ kind: 'rights' });
+  }
+
+  applyPolicies(policies: RoomPolicies): void {
+    this.#policies = policies;
     this.#announce({ kind: 'rights' });
   }
 

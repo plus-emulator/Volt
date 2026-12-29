@@ -7,4 +7,7 @@ export interface AvatarControls {
   readonly dance: (danceNumber: number) => void;
   readonly changePosture: (isSitting: boolean) => void;
   readonly dropCarriedItem: () => void;
+  readonly giveCarriedItem: (accountId: number) => void;
+  readonly changeMotto: (motto: string) => void;
+  readonly respect: (accountId: number) => void;
 }

@@ -50,6 +50,9 @@ const poseAvatar = (figure: string, effectNumber: number): Avatar => ({
   name: '',
   figure,
   gender: 'M',
+  motto: '',
+  groupName: '',
+  achievementScore: 0,
   danceNumber: 0,
   effectNumber,
   carriedItemId: 0,
@@ -62,6 +65,7 @@ const poseAvatar = (figure: string, effectNumber: number): Avatar => ({
   petPosture: '',
   headRotation: FRONT_ROTATION,
   bodyRotation: FRONT_ROTATION,
+  rightsLevel: 0,
 });
 
 interface PreviewOptions {

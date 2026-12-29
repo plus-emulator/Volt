@@ -1,4 +1,4 @@
-import type { Point } from '@volt/scene';
+import type { Point, SpriteOwner } from '@volt/scene';
 import type { FurnitureReference, Room, Tile } from '@volt/world';
 import type { FurnitureBuilder } from './furniture-builder.ts';
 import type { RoomCanvas } from './room-canvas.ts';
@@ -12,7 +12,7 @@ interface PointerOptions {
   readonly builder: FurnitureBuilder;
   readonly walkTo: (tile: Tile) => void;
   readonly useFurniture: (furniture: FurnitureReference) => void;
-  readonly selectFurniture: (furniture: FurnitureReference | undefined) => void;
+  readonly select: (owner: SpriteOwner | undefined) => void;
 }
 
 export class RoomPointer {
@@ -78,10 +78,10 @@ export class RoomPointer {
   }
 
   #click(event: PointerEvent): void {
-    const { room, roomCanvas, selectFurniture, walkTo } = this.#options;
-    const furniture = this.#findFurniture(event);
-    if (furniture && room.canBuild && this.#build(furniture, event)) return;
-    selectFurniture(furniture);
+    const { room, roomCanvas, select, walkTo } = this.#options;
+    const owner = this.#findOwner(event);
+    if (owner && owner.kind !== 'avatar' && room.canBuild && this.#build(owner, event)) return;
+    select(owner);
     const tile = roomCanvas.scene.findWalkTile(roomCanvas.locatePointer(event));
     if (tile) walkTo(tile);
   }
@@ -96,13 +96,12 @@ export class RoomPointer {
   }
 
   #use(event: MouseEvent): void {
-    const furniture = this.#findFurniture(event);
-    if (furniture && !this.#options.builder.isCarrying()) this.#options.useFurniture(furniture);
+    const owner = this.#findOwner(event);
+    if (owner && owner.kind !== 'avatar' && !this.#options.builder.isCarrying()) this.#options.useFurniture(owner);
   }
 
-  #findFurniture(event: MouseEvent): FurnitureReference | undefined {
+  #findOwner(event: MouseEvent): SpriteOwner | undefined {
     const { roomCanvas } = this.#options;
-    const owner = roomCanvas.scene.findOwnerAt(roomCanvas.locatePointer(event));
-    return owner?.kind === 'avatar' ? undefined : owner;
+    return roomCanvas.scene.findOwnerAt(roomCanvas.locatePointer(event));
   }
 }

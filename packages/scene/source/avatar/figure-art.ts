@@ -40,13 +40,16 @@ export interface FigurePortrait {
   readonly shirtTint: number;
 }
 
-const PORTRAIT_POSE: FigurePose = {
+const faceToward = (direction: number): FigurePose => ({
   posture: 'stand',
-  headDirection: 2,
-  bodyDirection: 2,
+  headDirection: direction,
+  bodyDirection: direction,
   body: poseFrame(new Map()),
   effect: undefined,
-};
+});
+
+const PORTRAIT_POSE = faceToward(2);
+const FULL_FIGURE_POSE = faceToward(4);
 
 interface PosedPart extends RegionPose {
   readonly part: FigurePart;
@@ -144,6 +147,11 @@ export class FigureArt {
     const images = this.#poseParts(PORTRAIT_POSE, ['head']).flatMap((posedPart) => this.#findImage(posedPart));
     const shirt = this.#parts.find(({ type }) => type === 'ch');
     return images.length > 0 ? { head: mergeImages(images), shirtTint: shirt?.tint ?? WHITE } : undefined;
+  }
+
+  drawFullFigure(): SpriteImage | undefined {
+    const { images } = this.pose(FULL_FIGURE_POSE);
+    return images.length > 0 ? mergeImages(images) : undefined;
   }
 
   #compose(pose: FigurePose): PosedFigure {

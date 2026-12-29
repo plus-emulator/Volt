@@ -25,6 +25,7 @@ import {
 } from '@volt/scene';
 import { loadArtNames } from './art-names.ts';
 import type { FurnitureNames } from './furniture-names.ts';
+import { paintImage } from './paint-image.ts';
 import { paintPortrait } from './paint-portrait.ts';
 import { RecentArt } from './recent-art.ts';
 
@@ -111,9 +112,13 @@ export class RoomArt {
     this.#figureArt.find(Object.values(equippedFigure).join(), () => this.#composeFigure(equippedFigure));
 
   readonly loadPortrait = async (figure: string): Promise<Portrait | undefined> => {
-    const art = await this.loadFigureArt({ figure, carriedItemId: 0, signNumber: undefined });
-    const portrait = art.portray();
+    const portrait = (await this.#loadPlainFigure(figure)).portray();
     return portrait && paintPortrait(portrait);
+  };
+
+  readonly loadFigureImage = async (figure: string): Promise<ImageData | undefined> => {
+    const image = (await this.#loadPlainFigure(figure)).drawFullFigure();
+    return image && paintImage(image);
   };
 
   readonly loadFurnitureLook: FurnitureLookLoader = async (kind, { state, typeId }) => {
@@ -127,6 +132,10 @@ export class RoomArt {
     );
     return art && { art, colorNumber, posture };
   };
+
+  #loadPlainFigure(figure: string): Promise<FigureArt> {
+    return this.loadFigureArt({ figure, carriedItemId: 0, signNumber: undefined });
+  }
 
   async #composeFigure(equippedFigure: EquippedFigure): Promise<FigureArt> {
     const parts = (await this.#wardrobe).dress(equippedFigure);

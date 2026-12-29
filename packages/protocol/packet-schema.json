@@ -32,6 +32,34 @@
       "name": "string",
       "text": "string"
     },
+    "FriendCategory": {
+      "id": "integer",
+      "name": "string"
+    },
+    "FriendRequest": {
+      "playerId": "integer",
+      "name": "string",
+      "figure": "string"
+    },
+    "FoundPlayer": {
+      "id": "integer",
+      "name": "string",
+      "motto": "string",
+      "isOnline": "boolean",
+      "canFollow": "boolean",
+      "externalName": "string",
+      "gender": "integer",
+      "figure": "string",
+      "lastVisitAt": "string"
+    },
+    "PastMessage": {
+      "senderId": "integer",
+      "senderName": "string",
+      "senderFigure": "string",
+      "content": "MessageContent",
+      "secondsAgo": "integer",
+      "id": "string"
+    },
     "RollerCargo": {
       "furnitureId": "integer",
       "fromZ": "decimal",
@@ -142,6 +170,106 @@
       "fields": {
         "topic": "string",
         "details": "NoticeDetail[]"
+      }
+    },
+    "alertShown": {
+      "header": 223,
+      "fields": {
+        "text": "string"
+      }
+    },
+    "friendLimits": {
+      "header": 1195,
+      "fields": {
+        "limit": "integer",
+        "standardLimit": "integer",
+        "clubLimit": "integer",
+        "categories": "FriendCategory[]"
+      }
+    },
+    "friendsListed": {
+      "header": 377,
+      "fields": {
+        "pageCount": "integer",
+        "page": "integer",
+        "friends": "Friend[]"
+      }
+    },
+    "friendsChanged": {
+      "header": 573,
+      "fields": {
+        "categories": "FriendCategory[]",
+        "changes": "FriendChange[]"
+      }
+    },
+    "friendRequestsListed": {
+      "header": 1853,
+      "fields": {
+        "requestCount": "integer",
+        "requests": "FriendRequest[]"
+      }
+    },
+    "friendRequestReceived": {
+      "header": 1556,
+      "fields": {
+        "playerId": "integer",
+        "name": "string",
+        "figure": "string"
+      }
+    },
+    "friendRequestRefused": {
+      "header": 640,
+      "fields": {
+        "refusedHeader": "integer",
+        "reason": "integer"
+      }
+    },
+    "followRefused": {
+      "header": 2454,
+      "fields": {
+        "reason": "integer"
+      }
+    },
+    "playersFound": {
+      "header": 2274,
+      "fields": {
+        "friends": "FoundPlayer[]",
+        "strangers": "FoundPlayer[]"
+      }
+    },
+    "privateMessageReceived": {
+      "header": 275,
+      "fields": {
+        "friendId": "integer",
+        "content": "MessageContent",
+        "secondsAgo": "integer",
+        "id": "string",
+        "confirmationId": "integer",
+        "senderId": "integer",
+        "senderName": "string",
+        "senderFigure": "string"
+      }
+    },
+    "privateMessageRefused": {
+      "header": 3186,
+      "fields": {
+        "reason": "integer",
+        "friendId": "integer",
+        "detail": "string"
+      }
+    },
+    "pastMessagesListed": {
+      "header": 3703,
+      "fields": {
+        "friendId": "integer",
+        "messages": "PastMessage[]"
+      }
+    },
+    "invitationReceived": {
+      "header": 3825,
+      "fields": {
+        "friendId": "integer",
+        "text": "string"
       }
     },
     "doorbellRung": {
@@ -562,7 +690,84 @@
         "name": "string",
         "figure": "string",
         "gender": "string",
-        "motto": "string"
+        "motto": "string",
+        "reservedText": "string",
+        "isReserved": "boolean",
+        "respectsReceived": "integer",
+        "respectsLeft": "integer",
+        "petRespectsLeft": "integer"
+      }
+    },
+    "roomDescribed": {
+      "header": 3913,
+      "fields": {
+        "isEntering": "boolean",
+        "room": "RoomListing",
+        "isForwarding": "boolean",
+        "isStaffPick": "boolean",
+        "isGroupMember": "boolean",
+        "isMuted": "boolean",
+        "mutePolicy": "integer",
+        "kickPolicy": "integer",
+        "banPolicy": "integer"
+      }
+    },
+    "ignoredListed": {
+      "header": 883,
+      "fields": {
+        "accountIds": "integer[]"
+      }
+    },
+    "ignoredChanged": {
+      "header": 1026,
+      "fields": {
+        "outcome": "integer",
+        "accountId": "integer"
+      }
+    },
+    "tradeStarted": {
+      "header": 2191,
+      "fields": {
+        "firstAccountId": "integer",
+        "canFirstTrade": "integer",
+        "secondAccountId": "integer",
+        "canSecondTrade": "integer"
+      }
+    },
+    "tradeRefused": {
+      "header": 1434,
+      "fields": {
+        "reason": "integer",
+        "playerName": "string"
+      }
+    },
+    "tradeChanged": {
+      "header": 1223,
+      "fields": {
+        "first": "TradeSide",
+        "second": "TradeSide"
+      }
+    },
+    "tradeAccepted": {
+      "header": 2503,
+      "fields": {
+        "accountId": "integer",
+        "acceptance": "integer"
+      }
+    },
+    "tradeAwaitsConfirmation": {
+      "header": 2280,
+      "fields": {}
+    },
+    "tradeCompleted": {
+      "header": 3601,
+      "fields": {}
+    },
+    "tradeClosed": {
+      "header": 24,
+      "fields": {
+        "accountId": "integer",
+        "reason": "integer"
       }
     }
   },
@@ -769,8 +974,192 @@
         "code": "string"
       }
     },
+    "requestFriends": {
+      "header": 329,
+      "fields": {}
+    },
+    "requestFriendRequests": {
+      "header": 649,
+      "fields": {}
+    },
+    "requestFriendship": {
+      "header": 2188,
+      "fields": {
+        "playerName": "string"
+      }
+    },
+    "acceptFriendRequests": {
+      "header": 1467,
+      "fields": {
+        "playerIds": "integer[]"
+      }
+    },
+    "declineFriendRequests": {
+      "header": 3667,
+      "fields": {
+        "hasAll": "boolean",
+        "playerIds": "integer[]"
+      }
+    },
+    "removeFriends": {
+      "header": 2852,
+      "fields": {
+        "friendIds": "integer[]"
+      }
+    },
+    "searchPlayers": {
+      "header": 1907,
+      "fields": {
+        "query": "string"
+      }
+    },
+    "followFriend": {
+      "header": 1834,
+      "fields": {
+        "friendId": "integer"
+      }
+    },
+    "changeRelationship": {
+      "header": 3111,
+      "fields": {
+        "friendId": "integer",
+        "relationship": "integer"
+      }
+    },
+    "sendPrivateMessage": {
+      "header": 430,
+      "fields": {
+        "friendId": "integer",
+        "text": "string",
+        "confirmationId": "integer"
+      }
+    },
+    "requestPastMessages": {
+      "header": 3333,
+      "fields": {
+        "friendId": "integer",
+        "beforeMessageId": "string"
+      }
+    },
+    "inviteFriends": {
+      "header": 1850,
+      "fields": {
+        "friendIds": "integer[]",
+        "text": "string"
+      }
+    },
     "requestPlayer": {
       "header": 1298,
+      "fields": {}
+    },
+    "requestRoomDetails": {
+      "header": 1431,
+      "fields": {
+        "roomId": "integer",
+        "entering": "integer",
+        "forwarding": "integer"
+      }
+    },
+    "respectPlayer": {
+      "header": 2743,
+      "fields": {
+        "accountId": "integer"
+      }
+    },
+    "giveCarriedItem": {
+      "header": 1609,
+      "fields": {
+        "accountId": "integer"
+      }
+    },
+    "changeMotto": {
+      "header": 693,
+      "fields": {
+        "motto": "string"
+      }
+    },
+    "kickPlayer": {
+      "header": 873,
+      "fields": {
+        "accountId": "integer"
+      }
+    },
+    "mutePlayer": {
+      "header": 3043,
+      "fields": {
+        "accountId": "integer",
+        "roomId": "integer",
+        "minutes": "integer"
+      }
+    },
+    "banPlayer": {
+      "header": 22,
+      "fields": {
+        "accountId": "integer",
+        "roomId": "integer",
+        "duration": "string"
+      }
+    },
+    "giveRights": {
+      "header": 1416,
+      "fields": {
+        "accountId": "integer"
+      }
+    },
+    "removeRights": {
+      "header": 3904,
+      "fields": {
+        "accountIds": "integer[]"
+      }
+    },
+    "requestIgnored": {
+      "header": 380,
+      "fields": {}
+    },
+    "ignorePlayer": {
+      "header": 1505,
+      "fields": {
+        "accountId": "integer"
+      }
+    },
+    "stopIgnoring": {
+      "header": 207,
+      "fields": {
+        "accountId": "integer"
+      }
+    },
+    "startTrade": {
+      "header": 432,
+      "fields": {
+        "roomIndex": "integer"
+      }
+    },
+    "offerFurniture": {
+      "header": 1228,
+      "fields": {
+        "furnitureIds": "integer[]"
+      }
+    },
+    "withdrawFurniture": {
+      "header": 2551,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "acceptTrade": {
+      "header": 3461,
+      "fields": {}
+    },
+    "reconsiderTrade": {
+      "header": 2516,
+      "fields": {}
+    },
+    "confirmTrade": {
+      "header": 3901,
+      "fields": {}
+    },
+    "cancelTrade": {
+      "header": 1294,
       "fields": {}
     }
   }

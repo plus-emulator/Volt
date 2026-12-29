@@ -1,0 +1,6 @@
+@layer components {
+  .list {
+    flex: 1;
+    min-block-size: 0;
+  }
+}

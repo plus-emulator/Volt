@@ -8,23 +8,33 @@ export class PacketWriter {
   #length = FRAME_SIZE_BYTES;
 
   constructor(header: number) {
-    this.#view.setUint16(this.#reserve(2), header);
+    const start = this.#reserve(2);
+    this.#view.setUint16(start, header);
   }
 
   writeBoolean(isTrue: boolean): this {
-    this.#view.setUint8(this.#reserve(1), isTrue ? 1 : 0);
+    const start = this.#reserve(1);
+    this.#view.setUint8(start, isTrue ? 1 : 0);
     return this;
   }
 
   writeInteger(value: number): this {
-    this.#view.setInt32(this.#reserve(4), value);
+    const start = this.#reserve(4);
+    this.#view.setInt32(start, value);
+    return this;
+  }
+
+  writeIntegerList(values: readonly number[]): this {
+    this.writeInteger(values.length);
+    for (const value of values) this.writeInteger(value);
     return this;
   }
 
   writeString(text: string): this {
     const encodedText = UTF8_ENCODER.encode(text);
-    this.#view.setUint16(this.#reserve(2), encodedText.byteLength);
-    this.#bytes.set(encodedText, this.#reserve(encodedText.byteLength));
+    const start = this.#reserve(2 + encodedText.byteLength);
+    this.#view.setUint16(start, encodedText.byteLength);
+    this.#bytes.set(encodedText, start + 2);
     return this;
   }
 

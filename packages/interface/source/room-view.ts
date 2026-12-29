@@ -8,5 +8,6 @@ export interface Portrait {
 export interface RoomView {
   readonly cameraShift: () => number;
   readonly locateSpeaker: (roomIndex: number) => number;
-  readonly loadPortrait: (speaker: Avatar) => Promise<Portrait | undefined>;
+  readonly loadPortrait: (speaker: Pick<Avatar, 'figure' | 'kind'>) => Promise<Portrait | undefined>;
+  readonly loadFigureImage: (avatar: Pick<Avatar, 'figure' | 'kind'>) => Promise<ImageData | undefined>;
 }

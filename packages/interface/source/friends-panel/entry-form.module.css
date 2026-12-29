@@ -1,0 +1,10 @@
+@layer components {
+  .form {
+    display: flex;
+    gap: 0.375rem;
+
+    & > input {
+      flex: 1;
+    }
+  }
+}
