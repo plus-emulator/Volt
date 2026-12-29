@@ -1,16 +1,90 @@
 @layer components {
-  .closet {
+  .tabs {
     display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 0.5rem;
-    min-inline-size: 0;
-    min-block-size: 17rem;
+    grid-area: tabs;
+    align-items: end;
+    padding-inline: 0.5625rem;
+    overflow-x: auto;
+    background: linear-gradient(var(--color-shop-header) 1.9375rem, transparent 1.9375rem);
+    scrollbar-width: none;
+  }
+
+  .tab {
+    display: grid;
+    flex: none;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: 3.25rem;
+    block-size: 2rem;
+    margin-inline-end: 0.0625rem;
+    padding: 0;
+    border: 0.0625rem solid var(--color-field-border);
+    border-block-end: 0;
+    border-radius: 0.375rem 0.375rem 0 0;
+    background: color-mix(in srgb, var(--color-well) 55%, var(--color-well-edge));
+    color: var(--color-text-on-field);
+    font: inherit;
+    font-size: 0.6875rem;
+    image-rendering: pixelated;
+    cursor: pointer;
+
+    &:hover {
+      background: color-mix(in srgb, var(--color-well) 75%, var(--color-well-edge));
+    }
+
+    &[aria-pressed="true"] {
+      block-size: 2.1875rem;
+      background: var(--color-panel);
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+      outline-offset: -0.25rem;
+    }
+  }
+
+  .closet {
+    display: grid;
+    grid-area: closet;
+    grid-template-rows: 2.1875rem minmax(0, 1fr) auto;
+    gap: 0.8125rem;
+    min-block-size: 0;
+    padding: 0.625rem 0 1.1875rem 1.3125rem;
   }
 
   .kinds {
-    --row-gap: 0.375rem;
+    display: flex;
+    margin: 0;
+    border: 0;
+    gap: 0.3125rem;
+    padding: 0 0 0 0.375rem;
+  }
 
+  .kind {
+    display: grid;
     flex: none;
+    place-items: center;
+    inline-size: 2.9375rem;
+    block-size: max(2.1875rem, var(--size-control));
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-text-on-field);
+    font: inherit;
+    font-size: 0.6875rem;
+    image-rendering: pixelated;
+    cursor: pointer;
+
+    &:hover {
+      filter: brightness(1.1);
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+    }
+
+    &[aria-pressed="true"] {
+      font-weight: bold;
+    }
   }
 }

@@ -35,7 +35,7 @@ export const WearButton = (props: WearButtonProps) => {
   return (
     <div class={styles['wear']}>
       <PushButton isDisabled={isPausing() || isWorn()} onPress={wear}>
-        {isPausing() && isWorn() ? 'Saved' : 'Save'}
+        {isPausing() && isWorn() ? 'Saved' : 'Save changes'}
       </PushButton>
       <Show when={isRefused()}>
         <p class={styles['refusal']} role="alert">

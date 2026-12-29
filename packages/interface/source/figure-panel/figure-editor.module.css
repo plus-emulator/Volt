@@ -1,29 +1,116 @@
 @layer components {
-  .fitting {
-    display: grid;
-    flex: 0 0 10rem;
-    grid-template-rows: minmax(9rem, 1fr) auto;
-    gap: 0.5rem;
+  .editor {
+    display: flex;
+    block-size: 30.625rem;
+    max-block-size: 100%;
   }
 
-  .commands {
+  .stage {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.375rem;
+    grid-template:
+      "plate plate" 4.9375rem
+      "tabs tabs" 2.1875rem
+      "closet model" minmax(0, 1fr)
+      / minmax(0, 21.9375rem) 7.8125rem;
+    column-gap: 0.0625rem;
+    box-sizing: border-box;
+    inline-size: 30.625rem;
+    max-inline-size: 100%;
+    padding-inline-start: 0.0625rem;
+  }
+
+  .nameplate {
+    position: relative;
+    display: flex;
+    grid-area: plate;
+    justify-content: center;
+    padding-block-start: 0.9375rem;
+    background: var(--color-shop-header);
+    color: var(--color-text-on-backdrop);
+  }
+
+  .name {
+    font-size: 0.875rem;
+  }
+
+  .toggle {
+    position: absolute;
+    inset-block-start: 0.5625rem;
+    inset-inline-end: 0.5625rem;
+    display: grid;
+    place-items: center;
+    inline-size: 3.4375rem;
+    block-size: max(1.875rem, var(--size-control));
+    padding: 0;
+    border: 0.0625rem solid var(--color-field-border);
+    border-image: var(--art-button);
+    border-radius: var(--radius-field);
+    background: var(--color-field);
+    color: var(--color-text-on-field);
+    font: inherit;
+    font-size: 0.6875rem;
+    image-rendering: pixelated;
+    cursor: pointer;
+
+    &:hover {
+      border-image: var(--art-button-hovered);
+      background: var(--color-field-hovered);
+    }
+
+    &:active,
+    &[aria-pressed="true"] {
+      border-image: var(--art-button-pressed);
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+    }
+  }
+
+  .model {
+    display: grid;
+    grid-area: model;
+    grid-template-rows: auto 1fr;
+    justify-items: center;
+    padding-block: 3rem 1.1875rem;
 
     & > :last-child {
-      grid-column: 1 / -1;
+      align-self: end;
+      min-inline-size: 6.25rem;
+      font-weight: bold;
     }
   }
 
   @media (width < 40rem) {
-    .fitting {
-      flex-basis: auto;
-      grid-template: 12.5rem / 8rem minmax(0, 1fr);
+    .editor {
+      flex-direction: column;
+      inline-size: 30.625rem;
+      max-inline-size: 100%;
+      block-size: auto;
     }
 
-    .commands {
-      align-content: center;
+    .stage {
+      grid-template:
+        "plate model" auto
+        "tabs tabs" 2.1875rem
+        "closet closet" minmax(18rem, 1fr)
+        / minmax(0, 1fr) 7.8125rem;
+    }
+
+    .nameplate {
+      flex-direction: column;
+      gap: 0.5rem;
+      align-items: center;
+      justify-content: start;
+    }
+
+    .toggle {
+      position: static;
+    }
+
+    .model {
+      padding-block: 0.25rem;
+      background: var(--color-shop-header);
     }
   }
 }

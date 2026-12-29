@@ -1,0 +1,36 @@
+@layer components {
+  .gender {
+    display: flex;
+    gap: 0.1875rem;
+    align-items: center;
+    inline-size: 6.25rem;
+    block-size: 2.1875rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-text-on-field);
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+    }
+
+    &[aria-pressed="false"] {
+      font-weight: normal;
+    }
+  }
+
+  .icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 2.9375rem;
+    block-size: 2.1875rem;
+  }
+}

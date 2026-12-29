@@ -1,20 +1,40 @@
 import { createMemo, createSignal, Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { FigureControls } from '../figure-controls.ts';
 import { followSource } from '../follow-source.ts';
-import { PushButton } from '../push-button/push-button.tsx';
 import { type ChosenFigure, readChosenFigure } from './chosen-figure.ts';
 import { ClosetBrowser } from './closet-browser.tsx';
 import { FigurePreview } from './figure-preview.tsx';
 import { readFigureRules } from './figure-rules.ts';
-import { GenderButtons } from './gender-buttons.tsx';
-import { randomizeFigure } from './randomize-figure.ts';
 import styles from './figure-editor.module.css';
+import { SavedFigures } from './saved-figures.tsx';
 import { Tailor } from './tailor.ts';
 import { WearButton } from './wear-button.tsx';
 
 interface FigureEditorProps {
   readonly controls: FigureControls;
 }
+
+interface NameplateProps {
+  readonly name: string;
+  readonly isWardrobeOpen: boolean;
+  readonly onToggle: () => void;
+}
+
+const Nameplate = (props: NameplateProps) => (
+  <header class={styles['nameplate']}>
+    <strong class={styles['name']}>{props.name}</strong>
+    <button
+      class={styles['toggle']}
+      type="button"
+      title="My Wardrobe"
+      aria-pressed={props.isWardrobeOpen ? 'true' : 'false'}
+      onClick={() => props.onToggle()}
+    >
+      <ArtIcon name="closet-wardrobe" title="Wardrobe" />
+    </button>
+  </header>
+);
 
 export const FigureEditor = (props: FigureEditorProps) => {
   const { closet, commands, loadFigureRules, openPainter, player } = props.controls;
@@ -25,33 +45,44 @@ export const FigureEditor = (props: FigureEditorProps) => {
   const tailor = createMemo(
     () => new Tailor(rules(), { isClubMember: isClubMember(), ownedGarmentIds: ownedGarmentIds() }),
   );
+  const name = followSource(player, ({ details }) => details?.name ?? '');
   const wornFigure = followSource(player, ({ details }) => details?.figure ?? '');
   const wornGender = followSource(player, ({ details }) => details?.gender ?? '');
   const worn = createMemo(() => readChosenFigure({ figure: wornFigure(), gender: wornGender() }));
   const [chosen, setChosen] = createSignal<ChosenFigure>(() => worn());
+  const [isWardrobeOpen, setIsWardrobeOpen] = createSignal(true);
   const chosenFigure = createMemo(() => tailor().describe(chosen()));
 
   return (
-    <>
-      <section class={styles['fitting']} aria-label="Preview">
-        <FigurePreview figure={chosenFigure().figure} loadTurnedFigure={painter.loadTurnedFigure} />
-        <div class={styles['commands']}>
-          <Show when={!props.controls.hasFixedGender}>
-            <GenderButtons chosen={chosen()} tailor={tailor()} onChoose={setChosen} />
-          </Show>
-          <PushButton onPress={() => setChosen(randomizeFigure(tailor(), chosen().gender))}>Random</PushButton>
-          <PushButton onPress={() => setChosen(worn())}>Undo</PushButton>
+    <div class={styles['editor']}>
+      <div class={styles['stage']}>
+        <Nameplate
+          name={name()}
+          isWardrobeOpen={isWardrobeOpen()}
+          onToggle={() => setIsWardrobeOpen((isOpen) => !isOpen)}
+        />
+        <ClosetBrowser
+          controls={props.controls}
+          painter={painter}
+          tailor={tailor()}
+          chosen={chosen()}
+          onChoose={setChosen}
+        />
+        <section class={styles['model']} aria-label="Preview">
+          <FigurePreview figure={chosenFigure().figure} loadTurnedFigure={painter.loadTurnedFigure} />
           <WearButton worn={tailor().describe(worn())} chosen={chosenFigure()} onWear={commands.wear} />
-        </div>
-      </section>
-      <ClosetBrowser
-        controls={props.controls}
-        painter={painter}
-        tailor={tailor()}
-        chosen={chosen()}
-        isClubMember={isClubMember()}
-        onChoose={setChosen}
-      />
-    </>
+        </section>
+      </div>
+      <Show when={isWardrobeOpen()}>
+        <SavedFigures
+          controls={props.controls}
+          painter={painter}
+          tailor={tailor()}
+          chosen={chosen()}
+          isClubMember={isClubMember()}
+          onChoose={setChosen}
+        />
+      </Show>
+    </div>
   );
 };

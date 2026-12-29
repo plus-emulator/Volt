@@ -1,12 +1,14 @@
 interface GarmentGroup {
   readonly title: string;
+  readonly icon: string;
   readonly types: readonly { readonly type: string; readonly title: string }[];
 }
 
 export const GARMENT_GROUPS: readonly GarmentGroup[] = [
-  { title: 'Body', types: [{ type: 'hd', title: 'Face and body' }] },
+  { title: 'Body', icon: 'generic', types: [{ type: 'hd', title: 'Face and body' }] },
   {
     title: 'Head',
+    icon: 'head',
     types: [
       { type: 'hr', title: 'Hair' },
       { type: 'ha', title: 'Hats' },
@@ -17,6 +19,7 @@ export const GARMENT_GROUPS: readonly GarmentGroup[] = [
   },
   {
     title: 'Top',
+    icon: 'torso',
     types: [
       { type: 'ch', title: 'Shirts' },
       { type: 'cp', title: 'Prints' },
@@ -26,6 +29,7 @@ export const GARMENT_GROUPS: readonly GarmentGroup[] = [
   },
   {
     title: 'Bottom',
+    icon: 'legs',
     types: [
       { type: 'lg', title: 'Trousers' },
       { type: 'sh', title: 'Shoes' },
@@ -34,6 +38,7 @@ export const GARMENT_GROUPS: readonly GarmentGroup[] = [
   },
   {
     title: 'More',
+    icon: 'misc',
     types: [
       { type: 'pt', title: 'Companions' },
       { type: 'mc', title: 'Other' },

@@ -1,4 +1,5 @@
-import { For } from 'solid-js';
+import { For, Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import styles from './color-palette.module.css';
 import type { FigureColor } from './figure-rules.ts';
 
@@ -27,7 +28,13 @@ export const ColorPalette = (props: ColorPaletteProps) => (
           data-locked={props.canWear(color) ? undefined : ''}
           style={{ '--color': color.hexCode }}
           onClick={() => props.onChoose(color)}
-        />
+        >
+          <Show when={color.isClubOnly}>
+            <span class={styles['club']}>
+              <ArtIcon name="club-small" title="HC" />
+            </span>
+          </Show>
+        </button>
       )}
     </For>
   </fieldset>

@@ -1,6 +1,6 @@
 import { createMemo, Loading, Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { FigurePainter } from '../figure-controls.ts';
-import { IconCell } from '../icon-cell/icon-cell.tsx';
 import { paintCanvas } from '../paint-canvas.ts';
 import type { Garment } from './figure-rules.ts';
 import styles from './garment-cell.module.css';
@@ -35,20 +35,30 @@ const nameGarment = ({ id, isClubOnly, isSold }: Garment): string => {
 export const GarmentCell = (props: GarmentCellProps) => {
   const name = createMemo(() => nameGarment(props.garment));
   return (
-    <IconCell title={name()} label={name()} isSelected={props.isSelected} onSelect={props.onSelect}>
+    <button
+      class={styles['cell']}
+      type="button"
+      title={name()}
+      aria-label={name()}
+      aria-pressed={props.isSelected ? 'true' : 'false'}
+      data-locked={props.canWear ? undefined : ''}
+      onClick={() => props.onSelect()}
+    >
       <Show when={props.description} fallback={<span class={styles['none']}>None</span>}>
-        <span class={styles['frame']} data-locked={props.canWear ? undefined : ''}>
-          <Loading>
-            <GarmentImage description={props.description} loadGarmentImage={props.loadGarmentImage} />
-          </Loading>
+        <Loading>
+          <GarmentImage description={props.description} loadGarmentImage={props.loadGarmentImage} />
+        </Loading>
+      </Show>
+      <Show when={props.garment.isClubOnly}>
+        <span class={styles['club']}>
+          <ArtIcon name="club-small" title="HC" />
         </span>
       </Show>
-      <Show when={props.garment.isClubOnly || props.garment.isSold}>
-        <span class={styles['mark']}>
-          {props.garment.isClubOnly && 'HC'}
-          {props.garment.isSold && '★'}
+      <Show when={props.garment.isSold}>
+        <span class={styles['sold']}>
+          <ArtIcon name="garment-sold" title="★" />
         </span>
       </Show>
-    </IconCell>
+    </button>
   );
 };

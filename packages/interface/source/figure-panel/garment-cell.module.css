@@ -1,12 +1,31 @@
 @layer components {
-  .frame {
+  .cell {
+    position: relative;
     display: grid;
     place-items: center;
     inline-size: 3.125rem;
     block-size: 3.125rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--color-text-on-field);
+    font: inherit;
+    cursor: pointer;
 
-    &[data-locked] {
-      opacity: 0.35;
+    &:hover {
+      background: var(--icon-garment-hilite, color-mix(in srgb, var(--color-well) 50%, transparent)) center no-repeat;
+      background-size: contain;
+    }
+
+    &[aria-pressed="true"] {
+      background: var(--icon-garment-hilite, var(--color-well)) center no-repeat;
+      background-size: contain;
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+      outline-offset: -0.125rem;
     }
   }
 
@@ -14,21 +33,29 @@
     max-inline-size: 100%;
     max-block-size: 100%;
     min-block-size: 0;
+
+    [data-locked] > & {
+      opacity: 0.35;
+    }
   }
 
   .none {
     font-size: 0.75rem;
   }
 
-  .mark {
+  .club {
     position: absolute;
-    inset-block-end: 0;
-    inset-inline-end: 0;
-    padding-inline: 0.1875rem;
-    border-start-start-radius: 0.25rem;
-    background: var(--color-focus);
-    color: var(--color-text-on-bright);
-    font-size: 0.625rem;
+    inset-block-start: 2.5rem;
+    inset-inline-start: 2.5rem;
+    font-size: 0.5rem;
     font-weight: bold;
+    line-height: 0.5625rem;
+  }
+
+  .sold {
+    position: absolute;
+    inset-block-start: 1.875rem;
+    inset-inline-start: 0;
+    font-size: 0.75rem;
   }
 }

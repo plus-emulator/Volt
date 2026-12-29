@@ -1,11 +1,12 @@
 import { For } from 'solid-js';
-import { PushButton } from '../push-button/push-button.tsx';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { ChosenFigure } from './chosen-figure.ts';
+import styles from './gender-buttons.module.css';
 import type { Tailor } from './tailor.ts';
 
 const GENDERS = [
-  { gender: 'F', title: 'Girl' },
   { gender: 'M', title: 'Boy' },
+  { gender: 'F', title: 'Girl' },
 ];
 
 interface GenderButtonsProps {
@@ -24,9 +25,17 @@ export const GenderButtons = (props: GenderButtonsProps) => {
   return (
     <For each={GENDERS}>
       {({ gender, title }) => (
-        <PushButton isPressed={props.chosen.gender === gender} onPress={() => changeGender(gender)}>
+        <button
+          class={styles['gender']}
+          type="button"
+          aria-pressed={props.chosen.gender === gender ? 'true' : 'false'}
+          onClick={() => changeGender(gender)}
+        >
+          <span class={styles['icon']}>
+            <ArtIcon name={props.chosen.gender === gender ? `gender-${gender}` : `gender-${gender}-off`} title="" />
+          </span>
           {title}
-        </PushButton>
+        </button>
       )}
     </For>
   );

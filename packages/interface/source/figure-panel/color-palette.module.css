@@ -1,39 +1,62 @@
 @layer components {
   .palette {
-    --size-color: max(1.75rem, calc(var(--size-control) + 0.25rem));
+    --swatch-width: 0.9375rem;
+    --swatch-height: 1.4375rem;
 
     display: grid;
     flex: 1;
-    grid-template-columns: repeat(auto-fill, var(--size-color));
-    grid-auto-rows: var(--size-color);
-    place-content: start center;
+    grid-template-columns: repeat(auto-fill, var(--swatch-width));
+    grid-auto-rows: var(--swatch-height);
+    align-content: start;
     min-inline-size: 0;
     margin: 0;
     padding: 0;
     border: 0;
     overflow-y: auto;
-    scrollbar-gutter: stable;
+
+    @media (pointer: coarse) {
+      --swatch-width: 2.75rem;
+      --swatch-height: 2.75rem;
+    }
   }
 
   .color {
-    margin: 0.125rem;
+    position: relative;
+    margin: 0 0.0625rem 0.125rem;
     padding: 0;
-    border: 0.0625rem solid var(--color-field-border);
-    border-radius: 0.25rem;
-    background: var(--color);
+    border: 0.0625rem solid var(--color-well-edge);
+    border-radius: 0.125rem;
+    background:
+      var(--icon-swatch-frame, none) center / 100% 100% no-repeat,
+      var(--color);
+    image-rendering: pixelated;
     cursor: pointer;
 
-    &[data-club] {
-      background: linear-gradient(135deg, var(--color-focus) 0.4375rem, var(--color) 0.4375rem);
+    &:hover {
+      background-image: var(--icon-swatch-frame-hovered, none);
+    }
+
+    &[aria-pressed="true"] {
+      border-color: var(--color-field-border);
+      background-image: var(--icon-swatch-frame-chosen, none);
+      box-shadow: 0 0 0 0.0625rem var(--color-field-hovered);
     }
 
     &[data-locked] {
-      opacity: 0.35;
+      opacity: 0.45;
     }
 
-    &[aria-pressed="true"],
     &:focus-visible {
-      outline: 0.125rem solid var(--color-panel-header);
+      outline: 0.125rem solid var(--color-focus);
     }
+  }
+
+  .club {
+    position: absolute;
+    inset-block-start: 0.5625rem;
+    inset-inline-start: 0.125rem;
+    color: var(--color-text-on-bright);
+    font-size: 0.4375rem;
+    line-height: 1;
   }
 }

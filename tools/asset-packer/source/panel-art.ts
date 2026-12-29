@@ -1,3 +1,4 @@
+import { CLOTHES_EDITOR_ART } from './clothes-editor-art.ts';
 import { EARNING_SHEETS, GARMENT_TABS } from './sheet-names.ts';
 import type { SkinIcon, SkinTint } from './skin-parts.ts';
 
@@ -239,4 +240,5 @@ export const PANEL_ART: readonly PanelArt[] = [
       sheet: `${sheet}_png`,
     })),
   },
+  CLOTHES_EDITOR_ART,
 ];

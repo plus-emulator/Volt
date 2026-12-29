@@ -18,6 +18,7 @@ export const createFigureControls = ({ artSources, closet, player, session }: Fi
   commands: session.figure,
   loadFigureRules: () => {
     addStylesheet(`${artSources.assetUrl}/packed/clothes.css`);
+    addStylesheet(`${artSources.assetUrl}/packed/clothes-editor.css`);
     return loadText(`${artSources.assetUrl}/packed/figure-rules.txt`);
   },
   openPainter: () => {
