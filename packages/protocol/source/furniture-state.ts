@@ -9,6 +9,7 @@ export interface FurnitureState {
   readonly texts: readonly string[];
   readonly numbers: readonly number[];
   readonly highScores: HighScores | undefined;
+  readonly damage: Damage | undefined;
   readonly limitedEdition: LimitedEdition | undefined;
 }
 
@@ -16,6 +17,11 @@ interface HighScores {
   readonly ruleNumber: number;
   readonly periodNumber: number;
   readonly scores: readonly { readonly score: number; readonly playerNames: readonly string[] }[];
+}
+
+interface Damage {
+  readonly hits: number;
+  readonly hitsNeeded: number;
 }
 
 interface LimitedEdition {
@@ -31,6 +37,7 @@ const EMPTY_CONTENT: FurnitureContent = {
   texts: [],
   numbers: [],
   highScores: undefined,
+  damage: undefined,
 };
 
 const readString = (reader: PacketReader): string => reader.readString();
@@ -60,7 +67,7 @@ const readHighScores = (reader: PacketReader): FurnitureContent => ({
 const readCrackable = (reader: PacketReader): FurnitureContent => ({
   ...EMPTY_CONTENT,
   value: reader.readString(),
-  numbers: [reader.readInteger(), reader.readInteger()],
+  damage: { hits: reader.readInteger(), hitsNeeded: reader.readInteger() },
 });
 
 const readTexts = (reader: PacketReader): FurnitureContent => {

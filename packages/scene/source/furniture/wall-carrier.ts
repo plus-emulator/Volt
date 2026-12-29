@@ -38,7 +38,14 @@ export class WallCarrier {
     if (!this.#cargo || !this.#size) return;
     const { id, state, typeId } = this.#cargo;
     const spot = point && findWallSpot(point, this.#room, this.#size);
-    this.#fittedFurniture = spot && { id, typeId, state, spot, ownerId: PLAIN_FURNITURE.ownerId };
+    this.#fittedFurniture = spot && {
+      id,
+      typeId,
+      state,
+      spot,
+      ownerId: PLAIN_FURNITURE.ownerId,
+      usableBy: PLAIN_FURNITURE.usableBy,
+    };
     const shownFurniture = this.#fittedFurniture ?? this.#room.wallFurniture.get(id);
     this.#display.showPreview({ id, furniture: shownFurniture && hangFurniture(shownFurniture, this.#room) });
   }

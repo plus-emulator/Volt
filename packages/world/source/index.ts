@@ -92,12 +92,15 @@ export { type Engraving, readEngraving } from './friend-lock.ts';
 export {
   type FloorFurniture,
   type FurnitureReference,
+  type FurnitureUsers,
   PLAIN_FURNITURE,
   readPick,
   type WallFurniture,
   type WallSpot,
   writePick,
 } from './furniture.ts';
+export { findFurniturePermissions, type FurniturePermissions } from './furniture-permissions.ts';
+export { findFurnitureSource } from './furniture-source.ts';
 export * from './furniture-contents.ts';
 export type {
   FoundingOptions,

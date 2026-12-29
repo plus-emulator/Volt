@@ -6,6 +6,7 @@ import type {
 } from '@volt/protocol';
 import {
   type FloorFurniture,
+  type FurnitureUsers,
   type HighScores,
   PLAIN_FURNITURE,
   type Room,
@@ -17,7 +18,12 @@ import { applyRoll } from './apply-roll.ts';
 import { applyWiredMove } from './apply-wired-move.ts';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 import { readGroupLook } from './read-group-look.ts';
+import { readSeedRarity } from './read-seed-rarity.ts';
 import { readWallSpot } from './wall-spot.ts';
+
+const USERS_BY_POLICY: Readonly<Record<number, FurnitureUsers>> = { 1: 'rightsHolders', 2: 'everyone' };
+
+const readUsers = (usagePolicy: number): FurnitureUsers => USERS_BY_POLICY[usagePolicy] ?? 'nobody';
 
 const readHighScores = ({
   periodNumber,
@@ -34,6 +40,8 @@ const readState = (state: FurnitureState) => ({
   properties: state.properties,
   texts: state.texts,
   numbers: state.numbers,
+  damage: state.damage,
+  seedRarity: readSeedRarity(state),
   highScores: state.highScores && readHighScores(state.highScores),
   groupLook: readGroupLook(state),
 });
@@ -45,6 +53,7 @@ const readFloorFurniture = ({
   rotation,
   state,
   typeId,
+  usagePolicy,
   x,
   y,
   z,
@@ -57,14 +66,17 @@ const readFloorFurniture = ({
   ...readState(state),
   wrapping: extra,
   ownerId,
+  limitedEdition: state.limitedEdition,
+  usableBy: readUsers(usagePolicy),
 });
 
-const readWallFurniture = ({ id, ownerId, typeId, wallPosition, state }: WallEntry): WallFurniture => ({
+const readWallFurniture = ({ id, ownerId, typeId, usagePolicy, wallPosition, state }: WallEntry): WallFurniture => ({
   id,
   typeId,
   ownerId,
   spot: readWallSpot(wallPosition),
   state,
+  usableBy: readUsers(usagePolicy),
 });
 
 const recolorFurniture = (room: Room, { blue, furnitureIds, green, red }: Recoloring): void => {

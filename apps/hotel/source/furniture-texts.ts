@@ -2,7 +2,7 @@ import type { FurnitureNames } from './furniture-names.ts';
 
 const SECTION_SEPARATOR = '\f';
 
-interface FurnitureTexts {
+export interface FurnitureTexts {
   readonly floor: ReadonlyMap<number, string>;
   readonly wall: ReadonlyMap<number, string>;
 }

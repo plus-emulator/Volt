@@ -13,7 +13,7 @@ import {
 import type { HotelState, PluginApi, PluginWarehouse } from '@volt/plugin-api';
 import {
   type Announcements,
-  canUseWarehouse,
+  canManageRoom,
   type FloorFurniture,
   type Inventory,
   type Player,
@@ -61,7 +61,7 @@ const followHotel = ({ inventory, player, purse, room }: HostSources): HotelStat
   permissions: followSource(player, ({ permissions }) => permissions),
   visit: followSource(room, ({ visit }) => visit),
   canBuild: followSource(room, ({ canBuild }) => canBuild),
-  canUseWarehouse: followSource(room, canUseWarehouse),
+  canUseWarehouse: followSource(room, canManageRoom),
   credits: followSource(purse, ({ credits }) => credits),
   points: followSource(purse, ({ points }) => points),
   ownedFurniture: followSource(inventory, ({ furniture }) => furniture),

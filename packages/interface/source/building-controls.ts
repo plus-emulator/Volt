@@ -1,4 +1,4 @@
-import type { FurnitureReference, Inventory, OwnedFurniture } from '@volt/world';
+import type { FloorFurniture, FurnitureReference, Inventory, OwnedFurniture } from '@volt/world';
 import type { Accessor } from 'solid-js';
 import type { FurniturePainterLoader } from './furniture-painter.ts';
 
@@ -17,12 +17,15 @@ export interface FoundFurniture extends FurnitureDescription, Pick<OwnedFurnitur
 
 export type FurnitureSearch = (words: string) => readonly FoundFurniture[];
 
-export interface SelectedFurniture extends FurnitureReference {
+export interface SelectedFurniture
+  extends FurnitureReference,
+    Pick<FloorFurniture, 'damage' | 'limitedEdition' | 'usableBy'> {
   readonly typeId: number;
   readonly state: string;
   readonly ownerId: number;
   readonly ownerName: string;
   readonly groupId: number | undefined;
+  readonly seedRarity: number | undefined;
 }
 
 export interface BuildingControls {
@@ -37,4 +40,10 @@ export interface BuildingControls {
   readonly turn: (furniture: FurnitureReference) => void;
   readonly pickUp: (furniture: FurnitureReference) => void;
   readonly use: (furniture: FurnitureReference) => void;
+  readonly hasPurposeForPlayer: (furniture: FurnitureReference) => boolean;
+  readonly loadShopOffer: (
+    furniture: FurnitureReference & Pick<OwnedFurniture, 'typeId'>,
+  ) => Promise<number | undefined>;
+  readonly openShopOffer: (offerId: number) => void;
+  readonly openWarehouse: () => void;
 }

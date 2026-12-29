@@ -1,6 +1,15 @@
 import type { RoomSelection as SelectionControls, SelectedFurniture } from '@volt/interface';
 import type { SpriteOwner } from '@volt/scene';
-import { type Avatar, findPlayerAvatar, type FurnitureReference, type HolderReference, type Room } from '@volt/world';
+import {
+  type Avatar,
+  findPlayerAvatar,
+  type FloorFurniture,
+  type FurnitureReference,
+  type HolderReference,
+  PLAIN_FURNITURE,
+  type Room,
+  type WallFurniture,
+} from '@volt/world';
 import { type Accessor, createSignal, type Setter } from 'solid-js';
 
 const identifyHolder = (owner: SpriteOwner): HolderReference =>
@@ -8,6 +17,13 @@ const identifyHolder = (owner: SpriteOwner): HolderReference =>
 
 const isSameHolder = (first: HolderReference | undefined, second: HolderReference | undefined): boolean =>
   first?.kind === second?.kind && first?.id === second?.id;
+
+const describeExtras = (
+  furniture: FloorFurniture | WallFurniture,
+): Pick<SelectedFurniture, 'damage' | 'groupId' | 'limitedEdition' | 'seedRarity'> => {
+  const { damage, groupLook, limitedEdition, seedRarity } = 'damage' in furniture ? furniture : PLAIN_FURNITURE;
+  return { damage, limitedEdition, groupId: groupLook?.id, seedRarity };
+};
 
 export class RoomSelection implements SelectionControls {
   readonly furniture: Accessor<SelectedFurniture | undefined>;
@@ -18,6 +34,7 @@ export class RoomSelection implements SelectionControls {
   readonly #setPointed: Setter<HolderReference | undefined>;
   readonly #room: Room;
   #owner: SpriteOwner | undefined;
+  #shownFurniture: FloorFurniture | WallFurniture | undefined;
 
   constructor(room: Room) {
     this.#room = room;
@@ -25,7 +42,7 @@ export class RoomSelection implements SelectionControls {
     [this.avatar, this.#setAvatar] = createSignal<Avatar>();
     [this.pointed, this.#setPointed] = createSignal<HolderReference | undefined>(undefined, { equals: isSameHolder });
     room.subscribe((change) => {
-      if (change.kind === 'cleared' || change.kind === 'furniture') this.#dropRemovedFurniture();
+      if (change.kind === 'cleared' || change.kind === 'furniture') this.#followFurniture();
       if (change.kind === 'cleared' || change.kind === 'avatar') this.#followAvatar();
     });
   }
@@ -52,14 +69,18 @@ export class RoomSelection implements SelectionControls {
 
   #describeFurniture({ id, kind }: FurnitureReference): SelectedFurniture | undefined {
     const furniture = this.#room.findFurniture({ id, kind });
+    this.#shownFurniture = furniture;
     if (!furniture) return undefined;
-    const groupId = 'groupLook' in furniture ? furniture.groupLook?.id : undefined;
-    const { ownerId, state, typeId } = furniture;
-    return { id, kind, typeId, state, groupId, ownerId, ownerName: this.#room.furnitureOwners.findName(ownerId) };
+    const { ownerId, state, typeId, usableBy } = furniture;
+    const ownerName = this.#room.furnitureOwners.findName(ownerId);
+    return { id, kind, typeId, state, ownerId, ownerName, usableBy, ...describeExtras(furniture) };
   }
 
-  #dropRemovedFurniture(): void {
-    if (this.#owner && this.#owner.kind !== 'avatar' && !this.#room.findFurniture(this.#owner)) this.deselect();
+  #followFurniture(): void {
+    if (!this.#owner || this.#owner.kind === 'avatar') return;
+    const furniture = this.#room.findFurniture(this.#owner);
+    if (!furniture) this.deselect();
+    else if (furniture !== this.#shownFurniture) this.#setFurniture(this.#describeFurniture(this.#owner));
   }
 
   #followAvatar(): void {

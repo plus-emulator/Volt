@@ -14,6 +14,18 @@ export const readPick = (pick: number): FurnitureReference => ({
 
 export const writePick = ({ id, kind }: FurnitureReference): number => (kind === 'wall' ? -id : id);
 
+interface LimitedEdition {
+  readonly serialNumber: number;
+  readonly seriesSize: number;
+}
+
+interface Damage {
+  readonly hits: number;
+  readonly hitsNeeded: number;
+}
+
+export type FurnitureUsers = 'nobody' | 'rightsHolders' | 'everyone';
+
 export interface FloorFurniture extends Movement {
   readonly id: number;
   readonly typeId: number;
@@ -27,6 +39,10 @@ export interface FloorFurniture extends Movement {
   readonly texts: readonly string[];
   readonly numbers: readonly number[];
   readonly highScores: HighScores | undefined;
+  readonly limitedEdition: LimitedEdition | undefined;
+  readonly damage: Damage | undefined;
+  readonly seedRarity: number | undefined;
+  readonly usableBy: FurnitureUsers;
 }
 
 export const PLAIN_FURNITURE: Omit<FloorFurniture, 'id' | 'typeId' | 'position' | 'rotation' | 'state'> = {
@@ -39,6 +55,10 @@ export const PLAIN_FURNITURE: Omit<FloorFurniture, 'id' | 'typeId' | 'position' 
   texts: [],
   numbers: [],
   highScores: undefined,
+  limitedEdition: undefined,
+  damage: undefined,
+  seedRarity: undefined,
+  usableBy: 'nobody',
 };
 
 export interface WallSpot {
@@ -55,4 +75,5 @@ export interface WallFurniture {
   readonly ownerId: number;
   readonly spot: WallSpot;
   readonly state: string;
+  readonly usableBy: FurnitureUsers;
 }

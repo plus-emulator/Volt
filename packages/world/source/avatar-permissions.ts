@@ -18,6 +18,11 @@ type RoomRules = Pick<Room, 'policies' | 'rightsLevel'>;
 
 export const isRoomOwner = ({ rightsLevel }: Pick<Room, 'rightsLevel'>): boolean => rightsLevel >= ROOM_OWNER;
 
+export const isRightsHolder = ({ rightsLevel }: Pick<Room, 'rightsLevel'>): boolean => rightsLevel >= RIGHTS_HOLDER;
+
+export const canManageRoom = ({ rightsLevel }: Pick<Room, 'rightsLevel'>): boolean =>
+  rightsLevel >= GROUP_ADMINISTRATOR;
+
 const hasPower = ({ policies, rightsLevel }: RoomRules, policy: 'owner' | 'rightsHolders'): boolean => {
   if (isRoomOwner({ rightsLevel })) return true;
   const hasRights = rightsLevel === RIGHTS_HOLDER || rightsLevel >= GROUP_ADMINISTRATOR;
@@ -28,10 +33,7 @@ export const canInviteToRoomGroup = ({ policies, rightsLevel }: RoomRules, { isR
   policies.group !== undefined && !isRoomGroupMember && rightsLevel >= GROUP_ADMINISTRATOR;
 
 export const canUseChooser = ({ policies, rightsLevel }: RoomRules): boolean =>
-  !policies.isChooserBlocked || rightsLevel >= RIGHTS_HOLDER;
-
-export const canUseWarehouse = ({ rightsLevel }: Pick<Room, 'rightsLevel'>): boolean =>
-  rightsLevel >= GROUP_ADMINISTRATOR;
+  !policies.isChooserBlocked || isRightsHolder({ rightsLevel });
 
 const canTrade = (room: RoomRules): boolean =>
   room.policies.trade === 'everyone' || (room.policies.trade === 'owner' && isRoomOwner(room));

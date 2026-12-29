@@ -11,6 +11,10 @@
     }
   }
 
+  .fact {
+    margin: 0;
+  }
+
   .owner {
     padding-inline: 0;
     border: 0;

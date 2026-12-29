@@ -42,6 +42,7 @@ const hangOnWall = (typeId: number, state: string): WallFurniture => ({
   id: SHOWN_ID,
   typeId,
   ownerId: PLAIN_FURNITURE.ownerId,
+  usableBy: PLAIN_FURNITURE.usableBy,
   state,
   spot: { side: 'right', x: 1, y: -1, stepsAcross: 16, stepsDown: 64 },
 });

@@ -3,7 +3,6 @@ import type {
   ContentsControls,
   FigureControls,
   FurnitureDescriber,
-  FurniturePainterLoader,
   PanelName,
   PanelRequest,
   RoomLighting,
@@ -76,14 +75,6 @@ export interface RoomStage {
   readonly attachTo: (container: Element) => void;
 }
 
-const createPainterLoader =
-  (art: RoomArt): FurniturePainterLoader =>
-  async ({ kind, state, typeId, wrapping = 0 }) => {
-    const look = await art.loadFurnitureLook(kind, { typeId, state });
-    const { createFurniturePainter } = await import('./furniture-painter.ts');
-    return look && createFurniturePainter(look, wrapping);
-  };
-
 export const createRoomStage = (sources: StageSources): RoomStage => {
   const { artSources, inventory, player, preferences, room, session, wiredRoom } = sources;
   const [panelRequest, setPanelRequest] = createSignal<PanelRequest>();
@@ -115,7 +106,7 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
   });
   return {
     ...viewing,
-    building: createBuildingControls({ ...sources, builder, user, loadFurniturePainter: createPainterLoader(art) }),
+    building: createBuildingControls({ ...sources, art, builder, followLink, openPanel, user }),
     followLink,
     openPanel,
     panelRequest,

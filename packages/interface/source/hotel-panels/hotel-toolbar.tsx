@@ -1,4 +1,4 @@
-import { canUseWarehouse, type NewThingKind, type Player, type Room, type RoomVisit } from '@volt/world';
+import { canManageRoom, type NewThingKind, type Player, type Room, type RoomVisit } from '@volt/world';
 import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { CatalogueControls } from '../catalogue-controls.ts';
@@ -50,7 +50,7 @@ interface HotelToolbarProps extends PanelToggles {
 const INVENTORY_KINDS: readonly NewThingKind[] = ['furniture', 'pet', 'bot', 'badge'];
 
 export const HotelToolbar = (props: HotelToolbarProps) => {
-  const hasWarehouse = followSource(props.room, canUseWarehouse);
+  const hasWarehouse = followSource(props.room, canManageRoom);
   const isInRoom = () => props.visit.phase === 'inside';
   return (
     <>

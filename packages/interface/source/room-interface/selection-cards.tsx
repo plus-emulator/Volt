@@ -6,17 +6,13 @@ const FurnitureCard = lazy(() => import('../furniture-card/furniture-card.tsx'),
 const CompanionCard = lazy(() => import('../companion-card/companion-card.tsx'), { export: 'CompanionCard' });
 const SelectedPlayer = lazy(() => import('./selected-player.tsx'), { export: 'SelectedPlayer' });
 
-interface SelectionCardsProps extends RoomControls {
-  readonly canBuild: boolean;
-}
-
 const identify = (avatar: Avatar | undefined): string | undefined => avatar && `${avatar.kind} ${avatar.accountId}`;
 
-export const SelectionCards = (props: SelectionCardsProps) => (
+export const SelectionCards = (props: RoomControls) => (
   <>
     <Loading>
       <Show when={!props.building.isCarrying() && props.selection.furniture()}>
-        {(furniture) => <FurnitureCard furniture={furniture()} controls={props} canBuild={props.canBuild} />}
+        {(furniture) => <FurnitureCard furniture={furniture()} controls={props} />}
       </Show>
     </Loading>
     <Loading>

@@ -1,6 +1,13 @@
 import type { FurnitureArt, FurniturePurpose, RoomScene, TouchedFurniture } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
-import { type FurnitureContents, type LiveTopic, type Player, readEngraving, type Room } from '@volt/world';
+import {
+  type FurnitureContents,
+  type FurnitureReference,
+  type LiveTopic,
+  type Player,
+  readEngraving,
+  type Room,
+} from '@volt/world';
 
 interface UserOptions {
   readonly room: Room;
@@ -13,6 +20,14 @@ interface UserOptions {
 
 type Use = (furniture: TouchedFurniture, art: FurnitureArt) => void;
 
+const OWNER_PURPOSES: ReadonlySet<FurniturePurpose> = new Set(['credits', 'oneTimeUse', 'petTreatment', 'seed']);
+const BUILDER_PURPOSES: ReadonlySet<FurniturePurpose> = new Set([
+  'areaHider',
+  'backdrop',
+  'figureGate',
+  'recolorable',
+  'stackHeight',
+]);
 const RESTING_DICE_STATES = new Set(['', '0', '100']);
 const TROPHY_LINE_SEPARATOR = '\t';
 const WALK_HEIGHT_CLASS = 'tile_walkmagic';
@@ -67,6 +82,13 @@ export class FurnitureUser {
   canUse(furniture: TouchedFurniture): boolean {
     const art = this.#options.scene.findFurnitureArt(furniture);
     return art !== undefined && (art.purpose !== undefined || art.animations.size > 1);
+  }
+
+  hasPurposeForPlayer({ id, kind }: FurnitureReference): boolean {
+    const purpose = this.#options.scene.findFurnitureArt({ id, kind })?.purpose;
+    if (!purpose) return false;
+    if (OWNER_PURPOSES.has(purpose)) return this.#isOwn(id);
+    return this.#options.room.canBuild || !BUILDER_PURPOSES.has(purpose);
   }
 
   use(furniture: TouchedFurniture): void {

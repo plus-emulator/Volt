@@ -1,8 +1,9 @@
-import type { BuildingControls, FurnitureDescriber, FurniturePainterLoader } from '@volt/interface';
+import type { BuildingControls, FurnitureDescriber, FurniturePainterLoader, PanelName } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
 import type { Inventory } from '@volt/world';
+import type { FurnitureTexts } from './furniture-texts.ts';
 import type { FurnitureUser } from './furniture-user.ts';
-import type { ArtSources } from './room-art.ts';
+import type { ArtSources, RoomArt } from './room-art.ts';
 import type { RoomBuilder } from './room-builder.ts';
 
 interface ControlSources {
@@ -10,17 +11,32 @@ interface ControlSources {
   readonly session: HotelSession;
   readonly user: FurnitureUser;
   readonly builder: RoomBuilder;
-  readonly artSources: Pick<ArtSources, 'names'>;
+  readonly artSources: Pick<ArtSources, 'assetUrl' | 'names'>;
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
-  readonly loadFurniturePainter: FurniturePainterLoader;
+  readonly art: RoomArt;
+  readonly followLink: (link: string) => void;
+  readonly openPanel: (name: PanelName) => void;
 }
 
+const createPainterLoader =
+  (art: RoomArt): FurniturePainterLoader =>
+  async ({ kind, state, typeId, wrapping = 0 }) => {
+    const look = await art.loadFurnitureLook(kind, { typeId, state });
+    const { createFurniturePainter } = await import('./furniture-painter.ts');
+    return look && createFurniturePainter(look, wrapping);
+  };
+
 export const createBuildingControls = (sources: ControlSources): BuildingControls => {
-  const { artSources, builder, inventory, loadFurniturePainter, session, user } = sources;
+  const { artSources, builder, inventory, followLink, session, user } = sources;
   let describer: Promise<FurnitureDescriber> | undefined;
   const loadDescriber = (): Promise<FurnitureDescriber> => {
     describer ??= sources.loadDescriber();
     return describer;
+  };
+  let shopOffers: Promise<FurnitureTexts> | undefined;
+  const loadShopOffers = async (): Promise<FurnitureTexts> => {
+    const { loadFurnitureTexts } = await import('./furniture-texts.ts');
+    return loadFurnitureTexts(`${artSources.assetUrl}/packed/shop-offer-ids.txt`, await artSources.names);
   };
   return {
     inventory,
@@ -30,12 +46,20 @@ export const createBuildingControls = (sources: ControlSources): BuildingControl
       const { createFurnitureSearch } = await import('./furniture-search.ts');
       return createFurnitureSearch(await artSources.names, await loadDescriber());
     },
-    loadFurniturePainter,
+    loadFurniturePainter: createPainterLoader(sources.art),
     requestInventory: () => session.requestInventory(),
     carryFromInventory: (furniture) => builder.carryFromInventory(furniture),
     carryFromRoom: (furniture) => builder.carryFromRoom(furniture),
     turn: (furniture) => builder.turn(furniture),
     pickUp: (furniture) => builder.pickUp(furniture),
     use: ({ id, kind }) => user.use({ id, kind, layerTag: '' }),
+    hasPurposeForPlayer: (furniture) => user.hasPurposeForPlayer(furniture),
+    loadShopOffer: async ({ kind, typeId }) => {
+      shopOffers ??= loadShopOffers();
+      const offers = await shopOffers;
+      return Number(offers[kind].get(typeId)) || undefined;
+    },
+    openShopOffer: (offerId) => followLink(`catalog/open/offerId/${offerId}`),
+    openWarehouse: () => sources.openPanel('warehouse'),
   };
 };
