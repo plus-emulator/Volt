@@ -7,5 +7,6 @@ export interface WiredControls {
   readonly applySnapshot: (furnitureId: number) => void;
   readonly shareAddons: (furnitureId: number) => void;
   readonly readOwnFigure: () => string;
+  readonly readServerForms: () => string;
   readonly createKey: (furnitureId: number, isReadKey: boolean) => void;
 }

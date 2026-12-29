@@ -5,6 +5,7 @@ import { LinkButton } from '../link-button/link-button.tsx';
 import { Panel } from '../panel/panel.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { findDescription } from '../wired-boxes/find-description.ts';
+import { describeServerBox } from '../wired-boxes/describe-server-box.ts';
 import type { RoomPicking } from '../room-picking.ts';
 import type { WiredControls } from '../wired-controls.ts';
 import { CategoryFields } from './category-fields.tsx';
@@ -21,10 +22,13 @@ interface WiredPanelProps {
 }
 
 export const WiredPanel = (props: WiredPanelProps) => {
-  const { box, controls, picking } = props;
+  const { controls, picking } = props;
   const { wired } = controls;
+  const { box, description } = describeServerBox(props.box, controls.readServerForms()) ?? {
+    box: props.box,
+    description: findDescription(props.box),
+  };
   const form = new WiredForm({ box, controls, picking });
-  const description = findDescription(box);
   const canChange = followSource(wired, (source) => source.canChange);
   if (box.suggestions.variablesHash !== undefined) controls.refreshVariables(box.suggestions.variablesHash);
   const reply = followSource(wired, (source) => source.reply);

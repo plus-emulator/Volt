@@ -13,7 +13,7 @@ export const createWiredToolControls = (
   const { loadDescriber, session, settings, stage, world } = sources;
   const wiredChests = createWiredChestControls(sources);
   return {
-    wired: createWiredControls(session.wired, world.player),
+    wired: createWiredControls(session.wired, world),
     wiredChests,
     wiredRoom: createWiredRoomControls(world.wiredRoom, session.wired.room, settings.assetUrl),
     wiredMenu: {

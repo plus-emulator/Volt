@@ -6,9 +6,16 @@ export interface PluginMessage {
 
 type MessageListener = (message: PluginMessage) => void;
 
+const WIRED_FORMS_NAME = 'volt.wired';
+
 export class PluginMessages {
   #waitingMessages: readonly PluginMessage[] = [];
   #listener: MessageListener | undefined;
+  #wiredForms = '';
+
+  get wiredForms(): string {
+    return this.#wiredForms;
+  }
 
   listen(listener: MessageListener): void {
     this.#listener = listener;
@@ -17,7 +24,8 @@ export class PluginMessages {
   }
 
   receive(message: PluginMessage): void {
-    if (this.#listener) this.#listener(message);
+    if (message.name === WIRED_FORMS_NAME) this.#wiredForms = message.content;
+    else if (this.#listener) this.#listener(message);
     else this.#waitingMessages = [...this.#waitingMessages, message];
   }
 }
