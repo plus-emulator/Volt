@@ -4,6 +4,7 @@ import { createCountdown } from '../create-countdown.ts';
 import { describeDuration } from '../describe-duration.ts';
 import type { EffectControls } from '../effect-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
+import { SECONDS_PER_MINUTE } from '../write-duration.ts';
 import styles from './effect-chooser.module.css';
 
 interface ChosenEffectProps {
@@ -13,8 +14,6 @@ interface ChosenEffectProps {
   readonly isWorn: boolean;
   readonly commands: EffectControls['commands'];
 }
-
-const SECONDS_PER_MINUTE = 60;
 
 const describeRest = ({ isPermanent, seconds }: OwnedEffect): string =>
   isPermanent ? 'Never runs out' : `Lasts ${describeDuration(seconds / SECONDS_PER_MINUTE)} once you start it`;

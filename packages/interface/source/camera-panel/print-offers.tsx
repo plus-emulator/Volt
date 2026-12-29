@@ -6,6 +6,7 @@ import { type Confirmation, createConfirmation } from '../create-confirmation.ts
 import { describeDuration } from '../describe-duration.ts';
 import { describeShortage } from '../describe-shortage.ts';
 import { followSource } from '../follow-source.ts';
+import { SECONDS_PER_MINUTE } from '../write-duration.ts';
 import styles from './camera-panel.module.css';
 
 interface PrintOffersProps {
@@ -14,7 +15,6 @@ interface PrintOffersProps {
 }
 
 const SILENCE_NOTICE = 'The hotel did not answer. Look in your inventory before you try again.';
-const SECONDS_PER_MINUTE = 60;
 
 const describeRefusal = (secondsToWait: number): string =>
   secondsToWait > 0

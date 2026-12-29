@@ -1,4 +1,5 @@
 import type { ReportNews, ReportVerdict } from '@volt/world';
+import { SECONDS_PER_MINUTE } from '../write-duration.ts';
 
 const REPORT_NEWS_MESSAGES: Readonly<Record<ReportNews, string>> = {
   sent: 'Your report is on its way to the hotel staff.',
@@ -13,8 +14,6 @@ const VERDICT_MESSAGES: Readonly<Record<ReportVerdict, string>> = {
     'The hotel staff looked into your report and found nothing to act on. Choose the lines that show the problem.',
   abusive: 'The hotel staff found that your report was misuse. Report only when something is really wrong.',
 };
-
-const SECONDS_PER_MINUTE = 60;
 
 export const describeReportNews = (news: ReportNews): string => REPORT_NEWS_MESSAGES[news];
 

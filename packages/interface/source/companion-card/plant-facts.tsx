@@ -1,26 +1,13 @@
 import type { PlantCondition } from '@volt/world';
 import { For, Show } from 'solid-js';
 import { describePlantRarity } from '../describe-plant-rarity.ts';
+import { splitSeconds, writeClockPart } from '../write-duration.ts';
 import { Gauge } from './gauge.tsx';
 import styles from './pet-facts.module.css';
 
-const SECONDS_PER_MINUTE = 60;
-const SECONDS_PER_HOUR = 3600;
-
-const pad = (amount: number): string => String(amount).padStart(2, '0');
-
-const splitSeconds = (seconds: number): readonly [number, number, number] => {
-  const whole = Math.max(0, Math.floor(seconds));
-  return [
-    Math.floor(whole / SECONDS_PER_HOUR),
-    Math.floor((whole % SECONDS_PER_HOUR) / SECONDS_PER_MINUTE),
-    whole % SECONDS_PER_MINUTE,
-  ];
-};
-
 const describeWellbeing = (seconds: number): string => {
   const [hours, minutes, rest] = splitSeconds(seconds);
-  return `${hours}:${pad(minutes)}:${pad(rest)}`;
+  return `${hours}:${writeClockPart(minutes)}:${writeClockPart(rest)}`;
 };
 
 const describeGrown = ({ canBreed, secondsToLive }: PlantCondition): string => {
@@ -35,7 +22,7 @@ const GrowthClock = (props: { readonly seconds: number }) => (
     <For each={splitSeconds(props.seconds)}>
       {(amount, index) => (
         <span class={styles['cell']}>
-          <b>{pad(amount)}</b>
+          <b>{writeClockPart(amount)}</b>
           <small>{CLOCK_UNITS[index()]}</small>
         </span>
       )}

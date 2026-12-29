@@ -3,6 +3,7 @@ import { createEffect, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { MusicControls } from '../music-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
+import { SECONDS_PER_MINUTE, writeClockPart } from '../write-duration.ts';
 import styles from './song-preview.module.css';
 
 interface SongPreviewProps {
@@ -10,13 +11,11 @@ interface SongPreviewProps {
   readonly controls: MusicControls;
 }
 
-const SECONDS_PER_MINUTE = 60;
 const MILLISECONDS_PER_SECOND = 1000;
 
 const describeSong = ({ creator, milliseconds, title }: Song): string => {
   const seconds = Math.floor(milliseconds / MILLISECONDS_PER_SECOND);
-  const clockSeconds = String(seconds % SECONDS_PER_MINUTE).padStart(2, '0');
-  return `${title} by ${creator}, ${Math.floor(seconds / SECONDS_PER_MINUTE)}:${clockSeconds}`;
+  return `${title} by ${creator}, ${Math.floor(seconds / SECONDS_PER_MINUTE)}:${writeClockPart(seconds % SECONDS_PER_MINUTE)}`;
 };
 
 export const SongPreview = (props: SongPreviewProps) => {

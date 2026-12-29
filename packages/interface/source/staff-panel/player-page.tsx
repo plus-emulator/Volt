@@ -2,6 +2,7 @@ import type { PlayerRecord } from '@volt/world';
 import { Show } from 'solid-js';
 import { describeElapsed } from '../describe-time.ts';
 import { PushButton } from '../push-button/push-button.tsx';
+import { SECONDS_PER_MINUTE } from '../write-duration.ts';
 import { FactList } from '../fact-list/fact-list.tsx';
 import { SanctionForm } from './sanction-form.tsx';
 import type { StaffPageProps } from './staff-page-props.ts';
@@ -11,8 +12,6 @@ interface PlayerPageProps extends StaffPageProps {
   readonly id: number;
   readonly record: PlayerRecord | undefined;
 }
-
-const SECONDS_PER_MINUTE = 60;
 
 const listFacts = (record: PlayerRecord): Readonly<Record<string, string | number>> => ({
   Name: record.name,
