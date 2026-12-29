@@ -67,6 +67,11 @@ export class PacketReader {
 
   #advance(length: number): number {
     const start = this.#position;
+    if (length < 0 || length > this.#bytes.byteLength - start) {
+      throw new RangeError(
+        `A packet field of ${length} bytes at byte ${start} leaves the ${this.#bytes.byteLength} bytes of its packet`,
+      );
+    }
     this.#position += length;
     return start;
   }
