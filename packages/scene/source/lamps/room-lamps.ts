@@ -21,15 +21,18 @@ interface RoomContents {
 
 const LOWEST_BULB = 0.3;
 
-const findNearestLamp = (lamps: readonly Lamp[], { place }: LightShape): number =>
-  Math.min(...lamps.map(({ bulb }) => Math.hypot(bulb.x - place.x, bulb.y - place.y)));
+const measureNearestLamp = (lamps: readonly Lamp[], { place }: LightShape): number =>
+  lamps.reduce(
+    (nearest, { bulb }) => Math.min(nearest, (bulb.x - place.x) ** 2 + (bulb.y - place.y) ** 2),
+    Number.POSITIVE_INFINITY,
+  );
 
 const findBlockers = (lamps: readonly Lamp[], shapes: Iterable<LightShape>, reach: number): readonly LightShape[] =>
   Array.from(shapes)
     .filter(({ kind }) => kind === 'box' || kind === 'body')
-    .map((shape) => ({ shape, distance: findNearestLamp(lamps, shape) }))
-    .filter(({ distance }) => distance < reach)
-    .toSorted((first, second) => first.distance - second.distance)
+    .map((shape) => ({ shape, squaredDistance: measureNearestLamp(lamps, shape) }))
+    .filter(({ squaredDistance }) => squaredDistance < reach ** 2)
+    .toSorted((first, second) => first.squaredDistance - second.squaredDistance)
     .slice(0, MOST_BLOCKERS)
     .map(({ shape }) => shape);
 
@@ -86,7 +89,12 @@ export class RoomLamps {
       if (isLit) lamps.push(placeLamp(lampSwitch, position, shape.place));
       addShape(sprites, isLit ? { ...shape, kind: 'lamp', size: { x: lampSwitch.level, y: 0, z: 0 } } : shape);
     }
-    for (const { furniture, sprites } of wallFurniture) addShape(sprites, shapeWallFurniture(furniture));
+    for (const { furniture, sprites } of wallFurniture) {
+      addShape(
+        sprites,
+        this.#remember(sprites, () => shapeWallFurniture(furniture)),
+      );
+    }
     for (const { position, sprites } of avatars) {
       const shape = this.#remember(sprites, () => shapeBody(position, sprites));
       addShape(sprites, shape);

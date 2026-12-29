@@ -8,7 +8,7 @@ Every animation step used to compose, sort and write every sprite of the room. I
 
 Sprites never change after they are made. A layer that shows the same picture keeps its sprite object, so the same object means the same picture. The draw list relies on this: it leaves the entry of a sprite alone when the same object comes at the same place. Code that changes how a sprite looks must return a new object.
 
-While a lamp shines every sprite is written again, because its light can change when the sprite does not.
+While a lamp shines, an entry also holds the shape that catches the light and its number among the blockers. Both must be the same as before, so the lamps hand out the same shape object as long as the furniture or avatar keeps its sprites.
 
 ## Layers without art keep an empty sprite
 

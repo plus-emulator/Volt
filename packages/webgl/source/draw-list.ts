@@ -6,6 +6,7 @@ import type {
   Lamp,
   LightColor,
   LampLight,
+  LightShape,
   SceneLayer,
   Sprite,
   SpriteImage,
@@ -50,6 +51,13 @@ interface ImageOptions {
   readonly shape: readonly number[];
 }
 
+interface WrittenSprite {
+  readonly sprite: Sprite;
+  readonly shape: LightShape | undefined;
+  readonly blockerNumber: number | undefined;
+  readonly entryCount: number;
+}
+
 export interface EntryRun {
   readonly blendGroup: BlendGroup;
   readonly start: number;
@@ -65,12 +73,14 @@ const describePlane = (plane: SurfacePlane | undefined): readonly number[] => {
   return [x * offset, y * offset, z * offset, LIGHT_KINDS.flat, x, y, z, 0];
 };
 
-const describeShape = ({ blockers, shapes }: LampLight, images: Sprite['images']): readonly number[] => {
-  const shape = shapes.get(images);
+const describeShape = (shape: LightShape | undefined, blockerNumber = 0): readonly number[] => {
   if (!shape) return UNLIT;
   const { kind, place, size } = shape;
-  return [place.x, place.y, place.z, LIGHT_KINDS[kind], size.x, size.y, size.z, blockers.indexOf(shape) + 1];
+  return [place.x, place.y, place.z, LIGHT_KINDS[kind], size.x, size.y, size.z, blockerNumber];
 };
+
+const numberBlockers = (lampLight: LampLight | undefined): ReadonlyMap<LightShape | undefined, number> =>
+  new Map(lampLight?.blockers.map((shape, position) => [shape, position + 1]));
 
 const mixTint = (color: LightColor): number =>
   color.reduce((tint, channel) => (tint << 8) | Math.round(channel * OPAQUE), 0);
@@ -89,10 +99,9 @@ export class DrawList {
   #words = new Uint32Array(this.#storage);
   #count = 0;
   #runs: EntryRun[] = [];
-  #writtenSprites: (Sprite | undefined)[] = [];
-  #entryCounts: number[] = [];
+  #writtenSprites: (WrittenSprite | undefined)[] = [];
   #blendGroups: BlendGroup[] = [];
-  #isLampLit = false;
+  #blockerNumbers: ReadonlyMap<LightShape | undefined, number> = new Map();
 
   get runs(): readonly EntryRun[] {
     return this.#runs;
@@ -111,24 +120,19 @@ export class DrawList {
   }
 
   fill({ lampLight, layers }: Picture, atlas: FrameAtlas): void {
-    this.#startOver(lampLight !== undefined);
+    this.#count = 0;
+    this.#runs = [];
+    this.#blockerNumbers = numberBlockers(lampLight);
     for (const { sprites, surfaces, windowViews } of layers) {
       this.#addSurfaces(surfaces, 'over', atlas);
       if (windowViews) {
         this.#addSurfaces(windowViews.openings, 'opening', atlas);
         this.#addSurfaces(windowViews.views, 'view', atlas);
       }
-      for (const sprite of sprites) this.#addSprite(sprite, lampLight, atlas);
+      for (const sprite of sprites) this.#addSprite(sprite, lampLight?.shapes.get(sprite.images), atlas);
     }
     for (const lamp of lampLight?.lamps ?? []) this.#addHalo(lamp);
     this.#writtenSprites.length = this.#count;
-  }
-
-  #startOver(isLampLit: boolean): void {
-    if (isLampLit || this.#isLampLit) this.forget();
-    this.#isLampLit = isLampLit;
-    this.#count = 0;
-    this.#runs = [];
   }
 
   #addSurfaces(surfaces: readonly Surface[], blendGroup: BlendGroup, atlas: FrameAtlas): void {
@@ -160,17 +164,18 @@ export class DrawList {
     this.#finishEntry(packTint(mixTint(color), level), 'over');
   }
 
-  #addSprite(sprite: Sprite, lampLight: LampLight | undefined, atlas: FrameAtlas): void {
+  #addSprite(sprite: Sprite, shape: LightShape | undefined, atlas: FrameAtlas): void {
     const start = this.#count;
-    if (this.#writtenSprites[start] === sprite) {
-      this.#keepEntries(this.#entryCounts[start] ?? 0);
+    const written = this.#writtenSprites[start];
+    const blockerNumber = this.#blockerNumbers.get(shape);
+    if (written?.sprite === sprite && written.shape === shape && written.blockerNumber === blockerNumber) {
+      this.#keepEntries(written.entryCount);
       return;
     }
-    const shape = lampLight ? describeShape(lampLight, sprite.images) : UNLIT;
-    for (const image of sprite.images) this.#addImage(sprite, image, { atlas, shape });
-    if (this.#count === start) return;
-    this.#writtenSprites[start] = sprite;
-    this.#entryCounts[start] = this.#count - start;
+    const options = { atlas, shape: describeShape(shape, blockerNumber) };
+    for (const image of sprite.images) this.#addImage(sprite, image, options);
+    const entryCount = this.#count - start;
+    if (entryCount > 0) this.#writtenSprites[start] = { sprite, shape, blockerNumber, entryCount };
   }
 
   #keepEntries(count: number): void {
