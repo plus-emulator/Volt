@@ -1,67 +1,148 @@
 # Set up a hotel
 
-The client is a folder of static files. It needs a PlusEMU emulator and the hotel's art in the client's own format.
+The client is a folder of static files. This guide adds it to a hotel that already runs PlusEMU with Volt, at `/next/`, so both clients work side by side. The paths are those of the PlusEMU installer: the hotel is in `/var/www/hotel`, with Volt in `client` and the art in `hotel-files`. Replace them if yours differ.
 
-## 1. Build the client
+## 1. Get the sources
 
-`pnpm build` writes the client to `apps/hotel/dist`. Serve that folder with compression and, like the asset folder, over HTTP/2: over HTTP/1.1 slow art keeps panels from opening. `pnpm build:plugins <folder>` builds the plugins.
+You need Git, Node 26.15.1 or later, pnpm 12 and `rsync`. You can also do everything on your own computer and upload the results. Run all commands of this guide in the folder `volt-next`.
 
-Edit `hotel-settings.json` in the served folder:
+```sh
+git clone --branch next https://github.com/plus-emulator/Volt volt-next
+git clone --depth 1 https://github.com/plus-emulator/Volt-Renderer volt-renderer
+git clone --depth 1 https://github.com/plus-emulator/Volt volt-source
+cd volt-next
+pnpm install
+```
 
-| Setting            | What it is                                                             |
-| ------------------ | ---------------------------------------------------------------------- |
-| `socketUrl`        | The emulator's WebSocket                                               |
-| `assetUrl`         | The asset folder described below                                       |
-| `furnitureIconUrl` | Furniture icons, `<class name>_icon.png`                               |
-| `imageUrl`         | Hotel images, with `album1584`, `catalogue`, `newroom` and `reception` |
-| `soundUrl`         | Hotel sounds                                                           |
-| `sampleUrl`        | Songs and furniture sounds                                             |
-| `pluginUrls`       | Addresses of plugins to load                                           |
-| `themes`           | Themes a player may choose, each with a `title` and a `stylesheetUrl`  |
-| `recycler`         | The recycler's `slotCount` and `ducketPrice`, as set in the emulator   |
+pnpm may say that packages await approval. The client does not need them.
 
-## 2. Convert the art
+The windows, chat bubbles and Wired pictures of Habbo come from the official client. They are optional: without them the client uses its own plain look. Install the Habbo launcher from habbo.com, find `app.asar` in its folder `resources`, and run `npx @electron/asar extract <app.asar> ../habbo`. The bundles are in the folder that holds `habbo-window-manager-com.hab`.
 
-Put the `.hab` or `.nitro` bundles in the asset folder, in `figure`, `furniture`, `effect` and `pet`. Then run `pnpm convert:assets <asset folder>`. It writes a `.volt` file beside each bundle and skips bundles that did not change. The bundles `hh_human_*` hold many garments each, so they become a folder with one file per garment; only `hh_human_body` stays whole. The client loads only `.volt` files, so the server does not need the sources.
+## 2. Prepare the art
 
-## 3. Pack the rest
+One command converts and packs everything:
 
-These commands fill the folder `packed` in the asset folder. Run them again when their source changes.
+```sh
+H=/var/www/hotel
+pnpm pack:hotel \
+  --assets $H/hotel-files/assets \
+  --gamedata $H/hotel-files/gamedata \
+  --configuration $H/client/configuration \
+  --renderer ../volt-renderer \
+  --habbicons $H/hotel-files/habbicons/habbo-225e1f8a \
+  --official <folder with the official bundles>
+```
 
-| Command                                                        | Source                                                                        |
-| -------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| `pnpm pack:assets <gamedata folder> <packed>`                  | `FurnitureData.json`, `FigureData.json`, `ExternalTexts.json` and five others |
-| `pnpm pack:room-art <renderer art folder> <packed>`            | `packages/assets/src/assets` of Volt-Renderer                                 |
-| `pnpm pack:skin <window manager bundle> <packed>`              | `habbo-window-manager-com.hab` of the official client                         |
-| `pnpm pack:bubbles <chat bundle> <packed>/bubbles`             | `habbo-free-flow-chat-com.hab` of the official client                         |
-| `pnpm pack:photo-effects <ui settings> <hotel texts> <packed>` | The camera effects in Volt's `ui-config`                                      |
-| `pnpm pack:pictures <room object bundle> <packed>/pictures`    | `habbo-room-object-visualization-lib.hab` of the official client              |
-| `pnpm pack:habbicons <habbicon folder> <hotel texts> <packed>` | The habbicon art                                                              |
-| `pnpm pack:snowstorm <folder with bundles> <asset folder>`     | `habbo-games-com.hab` and `habbo-room-object-visualization-lib.hab`           |
+Leave out `--habbicons` or `--official` if you do not have them. The first run takes a few minutes for 17,700 bundles. Later runs take seconds, because they skip bundles that did not change. Run the command again after you add furniture or change the texts. Volt's own files stay as they are.
 
-The client loads the hotel's own images as they are. Image editors often leave their notes in a file: a currency icon in `wallet` of 20 by 20 pixels can weigh 24 KB, of which 0.6 KB is the picture. `magick mogrify -strip <file>` removes the notes.
+- `assets` holds the `.hab` or `.nitro` bundles in `figure`, `furniture`, `effect` and `pet`. Each gets a `.volt` file beside it. The client loads only those, so a server that does not run Volt does not need the sources. The bundles `hh_human_*` hold many garments each, so they become a folder with one file per garment; only `hh_human_body` stays whole.
+- `gamedata` holds `FurnitureData.json`, `FigureData.json`, `FigureMap.json`, `HabboAvatarActions.json`, `EffectMap.json`, `ProductData.json` and `ExternalTexts.json`.
+- `configuration` holds Volt's `pets.json` and `ui-config.json`.
 
-## 4. Fill the hotel view
+`package.json` lists the single steps as `convert:assets` and `pack:*`. Each prints what it needs when you run it without arguments.
+
+Two kinds of icons are outside the folder with the other hotel images, so copy them:
+
+```sh
+cp -r $H/hotel-files/images/wallet $H/hotel-files/c_images/
+cp -r ../volt-source/src/assets/images/avatareditor/effects $H/hotel-files/c_images/
+```
+
+`wallet` holds one icon for each currency, `<number>.png`. Add the missing ones if your hotel has more currencies. Image editors often leave their notes in a file: an icon of 20 by 20 pixels can weigh 24 KB, of which 0.6 KB is the picture. `magick mogrify -strip <file>` removes the notes.
+
+## 3. Build the client
+
+```sh
+pnpm build
+pnpm build:plugins dist/plugins
+rsync -a --delete --exclude /hotel-settings.json --exclude /plugins apps/hotel/dist/ $H/next/
+rsync -a --delete dist/plugins/ $H/next/plugins/
+```
+
+To update, run `git pull`, `pnpm install`, the command of step 2 and these commands. They keep your `hotel-settings.json`.
+
+## 4. Write the settings
+
+Create `/var/www/hotel/next/hotel-settings.json`:
+
+```json
+{
+  "socketUrl": "/ws",
+  "assetUrl": "/hotel-files/assets",
+  "furnitureIconUrl": "/hotel-files/c_images/hof_furni/icons",
+  "imageUrl": "/hotel-files/c_images",
+  "soundUrl": "/hotel-files/assets/sounds",
+  "sampleUrl": "/hotel-files/c_images/hof_furni/mp3",
+  "pluginUrls": ["plugins/lampglow"],
+  "themes": [{ "title": "Night", "stylesheetUrl": "themes/night.css" }],
+  "recycler": { "slotCount": 8, "ducketPrice": 10 }
+}
+```
+
+| Setting            | What it is                                                                                    |
+| ------------------ | --------------------------------------------------------------------------------------------- |
+| `socketUrl`        | The emulator's WebSocket. Use the address in `socket.url` of Volt's `renderer-config.json`    |
+| `assetUrl`         | The folder given as `--assets`                                                                |
+| `furnitureIconUrl` | Furniture icons, `<class name>_icon.png`                                                      |
+| `imageUrl`         | Hotel images, with `album1584`, `catalogue`, `effects`, `newroom`, `reception` and `wallet`   |
+| `soundUrl`         | Hotel sounds, such as `credits.mp3`                                                           |
+| `sampleUrl`        | Songs and furniture sounds, `sound_machine_sample_<number>.mp3`                               |
+| `pluginUrls`       | Folders of plugins to load. `dist/plugins` holds the official ones, each with a `plugin.json` |
+| `themes`           | Themes a player may choose, each with a `title` and a `stylesheetUrl`                         |
+| `recycler`         | The recycler's `slotCount` and `ducketPrice`, as set in the emulator                          |
+
+All settings are required. An address may be relative to the page. Some plugins also need their server part in the emulator; without it they do not start.
+
+## 5. Serve the files
+
+Use HTTPS with HTTP/2 and compression. Over HTTP/1.1 slow art keeps panels from opening. For nginx, add this to the hotel's `server` block, beside `location /client/`:
+
+```nginx
+location /next/ {
+    alias /var/www/hotel/next/;
+    index index.html;
+    expires -1;
+    location ~ ^/next/client/ { expires max; }
+}
+```
+
+Then run `nginx -t && systemctl reload nginx`. The installer's site already has HTTP/2, compression, the WebSocket and `/hotel-files/`. Running the installer again rewrites its site file, so add the block again afterwards.
+
+A hotel without the installer also needs this in the `server` block:
+
+```nginx
+listen 443 ssl;
+http2 on;
+gzip on;
+gzip_types text/plain text/css application/json application/javascript text/javascript;
+
+location /hotel-files/ { alias /var/www/hotel/hotel-files/; expires 7d; }
+location = /ws {
+    proxy_pass http://127.0.0.1:2096;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_read_timeout 1d;
+}
+```
+
+With another web server, let browsers keep `next/client` for a year, because a changed file there gets another name, and the art for a day or more. Send `Cache-Control: no-cache` with an `ETag` for everything else in `next`. A player who returns then downloads less than 6 KB.
+
+## 6. Let players in
+
+Send a player to `/next/?sso=<ticket>`, with the ticket the website gives to PlusEMU. Add `&room=<id>` to start in a room. To make this the hotel's client, let the website's play page open `/next/` instead of `/client/`.
+
+If something is missing, open the browser's developer tools. The network list shows each file that answers 404, and the console says why a plugin did not start.
+
+## 7. Fill the hotel view
 
 The hotel view shows four pictures from the folder `reception` in `imageUrl`: `sky.png` fills the width and is repeated sideways, `left.png` and `right.png` stand in the bottom corners, and `logo.png` hangs from the top. The player's avatar stands 118 pixels from the left and 34 pixels from the bottom of `left.png`. Without the pictures the client draws a plain night sky.
 
 The news comes from the table `server_landing`, with pictures in `imageUrl`.
 
-## 5. Let browsers keep the files
-
-A player who returns downloads less than 6 KB when the server sends these `Cache-Control` headers:
-
-| Files                                  | Header                                | Why                                   |
-| -------------------------------------- | ------------------------------------- | ------------------------------------- |
-| `client`                               | `public, max-age=31536000, immutable` | A changed file gets another name      |
-| The asset folder                       | `public, max-age=86400`               | New art appears within a day          |
-| `index.html` and `hotel-settings.json` | `no-cache`, with an `ETag`            | They name the files of the last build |
-
-## 6. Let players in
-
-Send a player to `/?sso=<ticket>`, with the ticket the website gives to PlusEMU. Add `&room=<id>` to start in a room.
-
-## 6. Measure the speed
+## 8. Measure the speed
 
 `pnpm benchmark` builds a page that measures the client's drawing on the device that opens it, and serves it with the art from `HOTEL_ART`, by default `http://127.0.0.1:8099`. The page needs no emulator. Press Start, wait a minute and copy the table.
 

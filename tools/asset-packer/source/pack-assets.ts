@@ -19,8 +19,10 @@ import { packProgressTexts, packQuestTexts } from './pack-progress-texts.ts';
 import { packWardrobe } from './pack-wardrobe.ts';
 import { loadJson } from './read-json.ts';
 
-const [gamedataFolder, outputFolder] = process.argv.slice(2);
-if (!gamedataFolder || !outputFolder) throw new Error('Usage: pack-assets <gamedata folder> <output folder>');
+const [gamedataFolder, petsPath, outputFolder] = process.argv.slice(2);
+if (!gamedataFolder || !petsPath || !outputFolder) {
+  throw new Error('Usage: pack-assets <gamedata folder> <pets.json> <output folder>');
+}
 
 const [
   furnitureCatalogue,
@@ -33,15 +35,15 @@ const [
   hotelTexts,
 ] = await Promise.all(
   [
-    'FurnitureData.json',
-    'FigureData.json',
-    'FigureMap.json',
-    'HabboAvatarActions.json',
-    'pets.json',
-    'EffectMap.json',
-    'ProductData.json',
-    'ExternalTexts.json',
-  ].map((name) => loadJson(join(gamedataFolder, name))),
+    join(gamedataFolder, 'FurnitureData.json'),
+    join(gamedataFolder, 'FigureData.json'),
+    join(gamedataFolder, 'FigureMap.json'),
+    join(gamedataFolder, 'HabboAvatarActions.json'),
+    petsPath,
+    join(gamedataFolder, 'EffectMap.json'),
+    join(gamedataFolder, 'ProductData.json'),
+    join(gamedataFolder, 'ExternalTexts.json'),
+  ].map(loadJson),
 );
 const isComplete =
   furnitureCatalogue &&

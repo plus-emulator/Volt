@@ -12,6 +12,7 @@
     "dev": "pnpm --filter @volt/hotel dev",
     "build": "pnpm --filter @volt/hotel build",
     "benchmark": "pnpm --filter @volt/benchmark build && pnpm --filter @volt/benchmark preview",
+    "pack:hotel": "node tools/asset-packer/source/pack-hotel.ts",
     "pack:assets": "node tools/asset-packer/source/pack-assets.ts",
     "convert:assets": "node tools/asset-packer/source/convert-assets.ts",
     "pack:bubbles": "node tools/asset-packer/source/pack-bubbles.ts",
