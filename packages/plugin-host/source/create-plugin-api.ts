@@ -176,8 +176,8 @@ const createContributionMethods = (run: PluginRun, contributions: Contributions)
       run.keep(
         contributions[BUTTON_LISTS[place]].add({
           ...button,
-          count,
-          isVisible,
+          count: run.protectReading(count, 0),
+          isVisible: run.protectChoice(isVisible),
           id: nameEntry(id),
           onPress: run.protect(onPress),
         }),

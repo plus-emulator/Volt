@@ -1,3 +1,5 @@
+import { NotReadyError } from 'solid-js';
+
 const MOST_ERRORS = 3;
 
 type Handler<Inputs extends readonly unknown[], Result> = (...inputs: Inputs) => Result;
@@ -48,12 +50,19 @@ export class PluginRun {
   }
 
   protectChoice<Inputs extends readonly unknown[]>(handler: Handler<Inputs, boolean>): Handler<Inputs, boolean> {
+    return this.protectReading(handler, false);
+  }
+
+  protectReading<Inputs extends readonly unknown[], Value>(
+    handler: Handler<Inputs, Value>,
+    fallback: Value,
+  ): Handler<Inputs, Value> {
     return (...inputs) => {
       try {
         return handler(...inputs);
       } catch (error) {
-        this.fail('handler', error);
-        return false;
+        if (!(error instanceof NotReadyError)) this.fail('handler', error);
+        return fallback;
       }
     };
   }
@@ -72,7 +81,7 @@ export class PluginRun {
   fail(kind: string, error: unknown): void {
     this.#errorCount += 1;
     this.#options.onError(kind, error);
-    if (this.#errorCount === MOST_ERRORS) this.stop();
+    if (this.#errorCount === MOST_ERRORS) queueMicrotask(() => this.stop());
   }
 
   stop(): void {
