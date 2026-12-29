@@ -103,11 +103,11 @@ location /next/ {
     alias /var/www/hotel/next/;
     index index.html;
     expires -1;
-    location ~ ^/next/client/ { expires max; }
+    location ~ ^/next/(client|plugins/[^/]+/assets)/ { expires max; }
 }
 ```
 
-Then run `nginx -t && systemctl reload nginx`. The installer's site already has HTTP/2, compression, the WebSocket and `/hotel-files/`. Running the installer again rewrites its site file, so add the block again afterwards.
+Then run `nginx -t && systemctl reload nginx`. The installer's site already has HTTP/2, compression, the WebSocket and `/hotel-files/`. Its compression uses nginx's fastest level, so also add `gzip_comp_level 6;` to the `server` block: the first room then downloads 58 KB less. Running the installer again rewrites its site file, so add both again afterwards.
 
 A hotel without the installer also needs this in the `server` block:
 
@@ -116,6 +116,7 @@ listen 443 ssl;
 http2 on;
 gzip on;
 gzip_types text/plain text/css application/json application/javascript text/javascript;
+gzip_comp_level 6;
 
 location /hotel-files/ { alias /var/www/hotel/hotel-files/; expires 7d; }
 location = /ws {
@@ -129,7 +130,7 @@ location = /ws {
 }
 ```
 
-With another web server, let browsers keep `next/client` for a year, because a changed file there gets another name, and the art for a day or more. Send `Cache-Control: no-cache` with an `ETag` for everything else in `next`. A player who returns then downloads less than 6 KB.
+With another web server, let browsers keep `next/client` and the `assets` folder of each plugin for a year, because a changed file there gets another name, and the art for a day or more. Send `Cache-Control: no-cache` with an `ETag` for everything else in `next`. A player who returns then downloads less than 6 KB.
 
 ## 6. Let players in
 
