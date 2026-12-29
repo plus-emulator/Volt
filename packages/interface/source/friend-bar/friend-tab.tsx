@@ -1,5 +1,6 @@
 import { createUniqueId, Show } from 'solid-js';
 import { CountBadge } from '../count-badge/count-badge.tsx';
+import { HiddenText } from '../hidden-text/hidden-text.tsx';
 import { PlayerFace } from '../player-face/player-face.tsx';
 import type { RoomView } from '../room-view.ts';
 import { FriendTabMenu, type FriendTabMenuProps } from './friend-tab-menu.tsx';
@@ -28,7 +29,7 @@ export const FriendTab = (props: FriendTabProps) => {
         <CountBadge count={props.unreadCount} label="unread messages" />
         <Show when={props.news}>
           <span class={styles['mark']} title="Has news">
-            !
+            !<HiddenText> has news</HiddenText>
           </span>
         </Show>
       </button>

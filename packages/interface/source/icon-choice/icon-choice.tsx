@@ -15,7 +15,6 @@ export const IconChoice = (props: IconChoiceProps) => (
   <button
     class={styles['choice']}
     type="button"
-    aria-label={props.title}
     aria-pressed={props.isChosen ? 'true' : undefined}
     popovertarget={props.menuId}
     popovertargetaction="hide"

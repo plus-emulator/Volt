@@ -14,14 +14,26 @@ interface MeMenuProps {
 
 export const MeMenu = (props: MeMenuProps) => {
   const menuId = createUniqueId();
+  const openerId = createUniqueId();
+  const countId = createUniqueId();
   const figure = followSource(props.player, ({ details }) => details?.figure ?? '');
   return (
     <>
-      <button class={styles['opener']} type="button" title="Me" aria-label="Me" popovertarget={menuId}>
+      <button
+        id={openerId}
+        class={styles['opener']}
+        type="button"
+        title="Me"
+        aria-label="Me"
+        aria-labelledby={`${openerId} ${countId}`}
+        popovertarget={menuId}
+      >
         <span class={styles['portrait']}>
           <PlayerFace figure={figure()} loadPortrait={props.loadPortrait} />
         </span>
-        <span class={styles['count']}>{props.count}</span>
+        <span id={countId} class={styles['count']}>
+          {props.count}
+        </span>
       </button>
       <div id={menuId} class={styles['menu']} popover="auto">
         {props.children(menuId)}
