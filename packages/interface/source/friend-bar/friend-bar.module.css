@@ -12,6 +12,12 @@
       margin-inline-end: 0.125rem;
     }
 
+    @media not (pointer: coarse) {
+      & > button {
+        margin-block-start: 0.25rem;
+      }
+    }
+
     @media (width < 48rem) {
       position: sticky;
       flex: none;
