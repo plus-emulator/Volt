@@ -4,6 +4,15 @@
   "private": true,
   "license": "GPL-3.0-only",
   "type": "module",
+  "exports": {
+    "./furniture-names.ts": "./source/furniture-names.ts",
+    "./group-badge-composer.ts": "./source/group-badge-composer.ts",
+    "./habbicon-loader.ts": "./source/habbicon-loader.ts",
+    "./pose-avatar.ts": "./source/pose-avatar.ts",
+    "./room-art.ts": "./source/room-art.ts",
+    "./room-canvas.css": "./source/room-canvas.css",
+    "./room-canvas.ts": "./source/room-canvas.ts"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",

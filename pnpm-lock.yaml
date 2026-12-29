@@ -506,6 +506,37 @@ importers:
         specifier: 26.6.12
         version: 26.6.12
 
+  tools/benchmark:
+    dependencies:
+      '@solidjs/web':
+        specifier: 2.0.6
+        version: 2.0.6(solid-js@2.0.6)
+      '@volt/assets':
+        specifier: workspace:*
+        version: link:../../packages/assets
+      '@volt/hotel':
+        specifier: workspace:*
+        version: link:../../apps/hotel
+      '@volt/interface':
+        specifier: workspace:*
+        version: link:../../packages/interface
+      '@volt/webgl':
+        specifier: workspace:*
+        version: link:../../packages/webgl
+      '@volt/world':
+        specifier: workspace:*
+        version: link:../../packages/world
+      solid-js:
+        specifier: 2.0.6
+        version: 2.0.6
+    devDependencies:
+      '@solidjs/vite-plugin':
+        specifier: 3.0.1
+        version: 3.0.1(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+      vite:
+        specifier: 8.4.6
+        version: 8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
+
   tools/code-rules:
     dependencies:
       '@oxlint/plugins':

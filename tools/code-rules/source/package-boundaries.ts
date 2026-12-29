@@ -8,6 +8,10 @@ const PLUGIN_BOUNDARY: PackageBoundary = { canUseBrowser: true, allowedDependenc
 const PACKAGE_BOUNDARIES: Readonly<Record<string, PackageBoundary>> = {
   '@volt/asset-packer': { canUseBrowser: false, allowedDependencies: [] },
   '@volt/assets': { canUseBrowser: true, allowedDependencies: [] },
+  '@volt/benchmark': {
+    canUseBrowser: true,
+    allowedDependencies: ['@volt/assets', '@volt/hotel', '@volt/interface', '@volt/webgl', '@volt/world'],
+  },
   '@volt/code-rules': { canUseBrowser: false, allowedDependencies: [] },
   '@volt/hotel': {
     canUseBrowser: true,

@@ -321,3 +321,5 @@ Use these words in names. Do not use the words in the last column for the same t
 | connection      | One Wired link that uses a network                 | endpoint, member   |
 | ranking         | A board that sorts players by a variable           | leaderboard        |
 | ranking part    | Up to 50 rows of a ranking, sent together          | chunk              |
+| benchmark       | The page that measures how fast rooms are drawn    | speed test         |
+| trial           | One room and activity that the benchmark measures  | scenario, scene    |

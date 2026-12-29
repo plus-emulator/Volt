@@ -1,0 +1,46 @@
+@layer components {
+  .table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    background: var(--color-panel);
+    color: var(--color-text-on-bright);
+
+    & caption {
+      padding: 0.5rem;
+      background: var(--color-panel-header);
+      color: var(--color-text-on-backdrop);
+      font-weight: bold;
+      text-align: start;
+    }
+
+    & th,
+    & td {
+      padding: 0.375rem 0.5rem;
+      border-block-end: 0.0625rem solid var(--color-well);
+      vertical-align: top;
+    }
+
+    & th {
+      font-weight: normal;
+      text-align: start;
+    }
+
+    & td {
+      font-weight: bold;
+      font-variant-numeric: tabular-nums;
+      text-align: end;
+    }
+  }
+
+  .verdict {
+    margin-inline-start: 0.375rem;
+    padding-inline: 0.375rem;
+    border-radius: var(--radius-field);
+    background: var(--color-accepted);
+    color: var(--color-text-on-backdrop);
+
+    &[data-verdict="fail"] {
+      background: var(--color-alert);
+    }
+  }
+}

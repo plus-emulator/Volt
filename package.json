@@ -11,6 +11,7 @@
   "scripts": {
     "dev": "pnpm --filter @volt/hotel dev",
     "build": "pnpm --filter @volt/hotel build",
+    "benchmark": "pnpm --filter @volt/benchmark build && pnpm --filter @volt/benchmark preview",
     "pack:assets": "node tools/asset-packer/source/pack-assets.ts",
     "convert:assets": "node tools/asset-packer/source/convert-assets.ts",
     "pack:bubbles": "node tools/asset-packer/source/pack-bubbles.ts",
@@ -28,7 +29,7 @@
     "check:format": "biome format .",
     "check:types": "pnpm --recursive exec tsc",
     "check:lint": "oxlint",
-    "check:styles": "stylelint \"{apps,packages,plugins}/*/source/**/*.css\"",
+    "check:styles": "stylelint \"{apps,packages,plugins,tools}/*/source/**/*.css\"",
     "check:unused": "node --env-file=tools/knip.env node_modules/knip/bin/knip.js",
     "check:protocol": "pnpm generate:protocol --check",
     "check:messages": "pnpm generate:messages --check",

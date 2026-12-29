@@ -58,3 +58,14 @@ A player who returns downloads less than 6 KB when the server sends these `Cache
 ## 6. Let players in
 
 Send a player to `/?sso=<ticket>`, with the ticket the website gives to PlusEMU. Add `&room=<id>` to start in a room.
+
+## 6. Measure the speed
+
+`pnpm benchmark` builds a page that measures the client's drawing on the device that opens it, and serves it with the art from `HOTEL_ART`, by default `http://127.0.0.1:8099`. The page needs no emulator. Press Start, wait a minute and copy the table.
+
+To put the page on a hotel's website, serve `tools/benchmark/dist` from the same address as the asset folder, which must be at `/assets`. Chrome tells the exact JavaScript memory only if the page and its scripts carry the headers `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`.
+
+- Frame times never fall below the time between two pictures of the display. The script time shows how much room is left.
+- The display rate is measured once, before the first room. Frames also count as dropped when a display lowers its rate to save power.
+- The first run downloads the art, so its rooms open later than in the next run.
+- The panels of the client are not part of the page.
