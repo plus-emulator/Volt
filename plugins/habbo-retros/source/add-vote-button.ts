@@ -12,6 +12,14 @@ export const addVoteButton = (
     return shown?.toolbar && (shown.canVote || shown.collect);
   };
   createEffect(isShown, (hasReason) =>
-    hasReason ? hotel.addToolbarButton({ id: 'vote', title: hotel.text('vote'), count: () => 1, onPress }) : undefined,
+    hasReason
+      ? hotel.addToolbarButton({
+          id: 'vote',
+          title: hotel.text('vote'),
+          iconUrl: hotel.locateFile('icon.png'),
+          count: () => 1,
+          onPress,
+        })
+      : undefined,
   );
 };

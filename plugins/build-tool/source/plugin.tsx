@@ -18,6 +18,7 @@ export const plugin: Plugin = {
     hotel.addToolbarButton({
       id: 'build',
       title: hotel.text('title'),
+      iconUrl: hotel.locateFile('icon.png'),
       isVisible: isInRoom,
       onPress: () => (panel.isOpen() ? panel.close() : panel.open()),
     });

@@ -1,5 +1,6 @@
 import type { Player } from '@volt/world';
 import { Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { CountBadge } from '../count-badge/count-badge.tsx';
 import { followSource } from '../follow-source.ts';
 import type { StaffControls } from '../staff-controls.ts';
@@ -21,7 +22,7 @@ export const StaffButton = (props: StaffButtonProps) => {
   const toggle = (): void => (isOpen() ? desk.close() : desk.open({ kind: 'reports' }));
   return (
     <Show when={isStaff()}>
-      <ToolbarButton icon="staff" title="Staff" isPressed={isOpen()} onPress={toggle}>
+      <ToolbarButton icon={<ArtIcon name="staff" title="Staff" />} title="Staff" isPressed={isOpen()} onPress={toggle}>
         <CountBadge count={untakenCount()} label="reports that nobody handles" />
       </ToolbarButton>
     </Show>

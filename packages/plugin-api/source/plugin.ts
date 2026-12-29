@@ -36,6 +36,7 @@ export interface PanelHandle {
 
 export interface PluginToolbarButton extends Contribution {
   readonly title: string;
+  readonly iconUrl: string;
   readonly count?: Accessor<number>;
   readonly isVisible?: Accessor<boolean>;
   readonly onPress: () => void;

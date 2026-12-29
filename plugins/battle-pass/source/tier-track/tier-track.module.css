@@ -16,6 +16,7 @@
   .gold {
     grid-row: 1;
     background: var(--color-focus);
+    color: var(--color-text-on-bright);
   }
 
   .free {

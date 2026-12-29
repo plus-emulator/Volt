@@ -62,6 +62,7 @@
 
     & .mark {
       background: var(--color-focus);
+      color: var(--color-text-on-bright);
     }
   }
 }

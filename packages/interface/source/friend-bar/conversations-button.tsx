@@ -1,5 +1,6 @@
 import type { Conversations } from '@volt/world';
 import { Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { CountBadge } from '../count-badge/count-badge.tsx';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
@@ -18,7 +19,7 @@ export const ConversationsButton = (props: { readonly controls: FriendsControls 
     <Show when={nextFriendId()}>
       {(friendId) => (
         <ToolbarButton
-          icon="conversations"
+          icon={<ArtIcon name="conversations" title="Chats" />}
           title="Chats"
           isPressed={isOpen()}
           onPress={() => (isOpen() ? conversations.close() : openConversation(friendId()))}

@@ -1,12 +1,12 @@
 import { For } from 'solid-js';
 import type { ContributionList } from '../contribution-list.ts';
-import type { ToolbarButton } from '../contributions.ts';
+import type { ToolbarButton as ContributedButton } from '../contributions.ts';
 import { CountBadge } from '../count-badge/count-badge.tsx';
 import { followSource } from '../follow-source.ts';
-import { PushButton } from '../push-button/push-button.tsx';
+import { ToolbarButton } from '../toolbar-button/toolbar-button.tsx';
 
 interface ContributedButtonsProps {
-  readonly buttons: ContributionList<ToolbarButton>;
+  readonly buttons: ContributionList<ContributedButton>;
 }
 
 export const ContributedButtons = (props: ContributedButtonsProps) => {
@@ -14,11 +14,10 @@ export const ContributedButtons = (props: ContributedButtonsProps) => {
   const visibleButtons = () => buttons().filter(({ isVisible }) => isVisible());
   return (
     <For each={visibleButtons()}>
-      {({ count, onPress, title }) => (
-        <PushButton onPress={onPress}>
-          {title}
+      {({ count, iconUrl, onPress, title }) => (
+        <ToolbarButton icon={<img src={iconUrl} alt="" />} title={title} onPress={onPress}>
           <CountBadge count={count()} label={title} />
-        </PushButton>
+        </ToolbarButton>
       )}
     </For>
   );

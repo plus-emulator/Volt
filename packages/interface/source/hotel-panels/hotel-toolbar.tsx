@@ -1,5 +1,6 @@
 import { canUseWarehouse, type Player, type Room, type RoomVisit } from '@volt/world';
 import { Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import type { Contributions } from '../contributions.ts';
 import { followSource } from '../follow-source.ts';
@@ -49,7 +50,11 @@ export const HotelToolbar = (props: HotelToolbarProps) => {
       </Show>
       <Toolbar>
         <Show when={props.visit.phase !== 'outside'}>
-          <ToolbarButton icon="hotel-view" title="Leave the room" onPress={props.navigation.leaveRoom} />
+          <ToolbarButton
+            icon={<ArtIcon name="hotel-view" title="Leave the room" />}
+            title="Leave the room"
+            onPress={props.navigation.leaveRoom}
+          />
         </Show>
         <PanelButton name="navigator" title="Rooms" toggles={props} />
         <PanelButton name="progress" title="Progress" toggles={props}>

@@ -13,6 +13,7 @@ export const plugin: Plugin = {
     hotel.addToolbarButton({
       id: 'open',
       title,
+      iconUrl: hotel.locateFile('icon.png'),
       count: () => {
         const news = pass.news();
         return news ? news.season.tiers.reduce((count, tier) => count + countReady(tier, news.progress), 0) : 0;
