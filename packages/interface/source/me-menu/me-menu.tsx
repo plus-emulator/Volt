@@ -1,7 +1,7 @@
 import type { Player } from '@volt/world';
-import { createMemo, createUniqueId, type Element as SolidElement, Loading } from 'solid-js';
+import { createUniqueId, type Element as SolidElement } from 'solid-js';
 import { followSource } from '../follow-source.ts';
-import { PaintedImage } from '../painted-image/painted-image.tsx';
+import { PlayerFace } from '../player-face/player-face.tsx';
 import type { RoomView } from '../room-view.ts';
 import styles from './me-menu.module.css';
 
@@ -15,14 +15,11 @@ interface MeMenuProps {
 export const MeMenu = (props: MeMenuProps) => {
   const menuId = createUniqueId();
   const figure = followSource(props.player, ({ details }) => details?.figure ?? '');
-  const portrait = createMemo(() => props.loadPortrait({ kind: 'player', figure: figure() }));
   return (
     <>
       <button class={styles['opener']} type="button" title="Me" aria-label="Me" popovertarget={menuId}>
         <span class={styles['portrait']}>
-          <Loading>
-            <PaintedImage image={portrait()?.face} />
-          </Loading>
+          <PlayerFace figure={figure()} loadPortrait={props.loadPortrait} />
         </span>
         <span class={styles['count']}>{props.count}</span>
       </button>

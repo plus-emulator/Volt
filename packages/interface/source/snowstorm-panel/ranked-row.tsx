@@ -1,5 +1,5 @@
 import type { MatchRankingScope, RankedContestant } from '@volt/world';
-import { Loading, Show } from 'solid-js';
+import { Show } from 'solid-js';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { SpeakerFace } from '../speaker-face/speaker-face.tsx';
@@ -26,9 +26,7 @@ export const RankedRow = (props: RankedRowProps) => {
         <Show
           when={isGroup()}
           fallback={
-            <Loading>
-              <SpeakerFace speaker={{ figure: props.entry.figure, kind: 'player' }} loadPortrait={loadPortrait} />
-            </Loading>
+            <SpeakerFace speaker={{ figure: props.entry.figure, kind: 'player' }} loadPortrait={loadPortrait} />
           }
         >
           <GroupBadgeImage code={props.entry.figure} loadBadgeImage={groups.loadBadgeImage} />

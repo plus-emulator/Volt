@@ -1,5 +1,5 @@
 import { RELATIONSHIPS } from '@volt/world';
-import { For, Loading, Show } from 'solid-js';
+import { For, Show } from 'solid-js';
 import type { ProfileControls } from '../profile-controls.ts';
 import { RelationshipIcon } from '../relationship-icon/relationship-icon.tsx';
 import { describeOthers } from '../relationship-list/describe-others.ts';
@@ -38,12 +38,10 @@ export const ProfileRelationships = (props: ProfileRelationshipsProps) => {
                       >
                         <b>{shown().friendName}</b>
                         <span class={styles['face']}>
-                          <Loading>
-                            <SpeakerFace
-                              speaker={{ figure: shown().friendFigure, kind: 'player' }}
-                              loadPortrait={props.loadPortrait}
-                            />
-                          </Loading>
+                          <SpeakerFace
+                            speaker={{ figure: shown().friendFigure, kind: 'player' }}
+                            loadPortrait={props.loadPortrait}
+                          />
                         </span>
                       </button>
                       <span class={styles['note']}>{describeOthers(shown().friendCount)}</span>

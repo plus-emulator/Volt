@@ -7,14 +7,12 @@ interface PlayerFaceProps {
   readonly loadPortrait: RoomView['loadPortrait'];
 }
 
-const PaintedFace = (props: PlayerFaceProps) => {
+export const PlayerFace = (props: PlayerFaceProps) => {
   const figure = createMemo(() => props.figure);
   const portrait = createMemo(() => props.loadPortrait({ kind: 'player', figure: figure() }));
-  return <PaintedImage image={portrait()?.face} />;
+  return (
+    <Loading>
+      <PaintedImage image={portrait()?.face} />
+    </Loading>
+  );
 };
-
-export const PlayerFace = (props: PlayerFaceProps) => (
-  <Loading>
-    <PaintedFace figure={props.figure} loadPortrait={props.loadPortrait} />
-  </Loading>
-);

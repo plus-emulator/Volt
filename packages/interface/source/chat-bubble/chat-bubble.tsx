@@ -1,5 +1,5 @@
 import type { Speech } from '@volt/world';
-import { createSignal, Loading, onSettled, Show } from 'solid-js';
+import { createSignal, onSettled, Show } from 'solid-js';
 import { WIDEST_BUBBLES } from '../chat-log/describe-chat-display.ts';
 import type { BubbleBox, BubbleSize } from '../chat-log/stack-bubbles.ts';
 import type { RoomView } from '../room-view.ts';
@@ -53,9 +53,7 @@ export const ChatBubble = (props: ChatBubbleProps) => {
       data-bubble={findBubbleStyle(props.speech)}
       style={describePlace(props.speech, props.box)}
     >
-      <Loading>
-        <SpeakerFace speaker={props.speech.speaker} loadPortrait={props.loadPortrait} />
-      </Loading>
+      <SpeakerFace speaker={props.speech.speaker} loadPortrait={props.loadPortrait} />
       <Show when={AUDIENCE_COLORS[props.speech.audienceNumber]}>
         {(color) => (
           <span class={styles['audience']} title="Only some players see this" style={{ '--audience-color': color() }} />

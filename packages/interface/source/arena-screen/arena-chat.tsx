@@ -1,5 +1,5 @@
 import type { Snowstorm } from '@volt/world';
-import { createSignal, For, Loading } from 'solid-js';
+import { createSignal, For } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { RoomView } from '../room-view.ts';
 import { SpeakerFace } from '../speaker-face/speaker-face.tsx';
@@ -29,12 +29,10 @@ export const ArenaChat = (props: ArenaChatProps) => {
           {(speech) => (
             <li class={styles['speech']} data-team={speech.speaker.team}>
               <span class={styles['face']}>
-                <Loading>
-                  <SpeakerFace
-                    speaker={{ figure: speech.speaker.figure, kind: 'player' }}
-                    loadPortrait={props.loadPortrait}
-                  />
-                </Loading>
+                <SpeakerFace
+                  speaker={{ figure: speech.speaker.figure, kind: 'player' }}
+                  loadPortrait={props.loadPortrait}
+                />
               </span>
               <span>
                 <b>{speech.speaker.name}:</b> {speech.text}

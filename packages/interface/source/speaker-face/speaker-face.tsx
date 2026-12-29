@@ -1,4 +1,4 @@
-import { createMemo, Show } from 'solid-js';
+import { createMemo, Loading, Show } from 'solid-js';
 import { PaintedImage } from '../painted-image/painted-image.tsx';
 import type { RoomView } from '../room-view.ts';
 import styles from './speaker-face.module.css';
@@ -11,12 +11,14 @@ interface SpeakerFaceProps {
 export const SpeakerFace = (props: SpeakerFaceProps) => {
   const portrait = createMemo(() => props.loadPortrait(props.speaker));
   return (
-    <Show when={portrait()}>
-      {(shown) => (
-        <span class={styles['backdrop']} data-face style={{ '--shirt-color': shown().shirtColor }}>
-          <PaintedImage image={shown().face} />
-        </span>
-      )}
-    </Show>
+    <Loading>
+      <Show when={portrait()}>
+        {(shown) => (
+          <span class={styles['backdrop']} data-face style={{ '--shirt-color': shown().shirtColor }}>
+            <PaintedImage image={shown().face} />
+          </span>
+        )}
+      </Show>
+    </Loading>
   );
 };

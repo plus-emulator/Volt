@@ -1,5 +1,5 @@
 import type { Player } from '@volt/world';
-import { createMemo, Loading, Show } from 'solid-js';
+import { createMemo, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { RoomView } from '../room-view.ts';
 import type { OwnContestant } from '../snowstorm-controls.ts';
@@ -35,11 +35,7 @@ export const OwnScore = (props: OwnScoreProps) => {
     <div class={styles['card']}>
       <span class={styles['face']}>
         <Show when={figure()}>
-          {(shown) => (
-            <Loading>
-              <SpeakerFace speaker={{ figure: shown(), kind: 'player' }} loadPortrait={props.loadPortrait} />
-            </Loading>
-          )}
+          {(shown) => <SpeakerFace speaker={{ figure: shown(), kind: 'player' }} loadPortrait={props.loadPortrait} />}
         </Show>
       </span>
       <span class={styles['energy']} style={{ '--energy': `var(--icon-energy-${standing().hitPoints})` }}>
