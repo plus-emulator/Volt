@@ -1,5 +1,5 @@
-import { readFile, writeFile } from 'node:fs/promises';
-import { readHabFiles } from './read-bundle.ts';
+import { writeFile } from 'node:fs/promises';
+import { openImages } from './open-images.ts';
 import { type Picture, readPng } from './read-png.ts';
 import type { Region, SkinIcon, SkinPart, SkinTint } from './skin-parts.ts';
 import { stripPng } from './strip-png.ts';
@@ -35,7 +35,7 @@ const tintPicture = (picture: Picture, tint: SkinTint): Picture => ({
   ),
 });
 
-const writeImage = (png: Buffer): string => `url(data:image/png;base64,${png.toString('base64')})`;
+export const writeImage = (png: Buffer): string => `url(data:image/png;base64,${png.toString('base64')})`;
 
 const cutImage = (sheet: Buffer, region: Region | undefined, tint: SkinTint | undefined): string => {
   if (!region && !tint) return writeImage(stripPng(sheet));
@@ -45,12 +45,7 @@ const cutImage = (sheet: Buffer, region: Region | undefined, tint: SkinTint | un
 };
 
 export const cutArt = async (bundlePath: string, { icons, parts }: ArtList): Promise<readonly string[]> => {
-  const files = new Map(readHabFiles(await readFile(bundlePath)).map(({ content, name }) => [name, content]));
-  const findSheet = (name: string): Buffer => {
-    const sheet = files.get(name);
-    if (!sheet) throw new Error(`The bundle has no image ${name}`);
-    return sheet;
-  };
+  const findSheet = await openImages(bundlePath);
   const describePart = ({ name, region, sheet, slices, tint }: SkinPart): string => {
     const widths = slices.map((slice) => `${slice}px`).join(' ');
     return `--art-${name}:${cutImage(findSheet(sheet), region, tint)} ${slices.join(' ')} fill/${widths}`;
