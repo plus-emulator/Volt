@@ -24,14 +24,14 @@ interface Kind {
 }
 
 interface ClosetTabsProps {
-  readonly groups: readonly { readonly title: string; readonly icon: string }[];
+  readonly tabs: readonly { readonly title: string; readonly icon: string }[];
   readonly chosenTitle: string | undefined;
   readonly onOpen: (title: string) => void;
 }
 
 const ClosetTabs = (props: ClosetTabsProps) => (
   <nav class={styles['tabs']} aria-label="Clothes">
-    <For each={props.groups}>
+    <For each={props.tabs}>
       {({ icon, title }) => (
         <button
           class={styles['tab']}
@@ -86,7 +86,7 @@ export const ClosetBrowser = (props: ClosetBrowserProps) => {
   };
   return (
     <>
-      <ClosetTabs groups={groups()} chosenTitle={groupTitle()} onOpen={open} />
+      <ClosetTabs tabs={groups()} chosenTitle={groupTitle()} onOpen={open} />
       <div class={styles['closet']}>
         <fieldset class={styles['kinds']} aria-label="Kinds">
           <Show

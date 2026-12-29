@@ -18,8 +18,8 @@ export const OfferFooter = (props: OfferFooterProps) => {
   const isClubMember = followSource(props.controls.club.club, ({ membership }) => (membership?.minutesLeft ?? 0) > 0);
   return (
     <Switch>
-      <Match when={props.controls.warehouse}>
-        {(warehouse) => <PlacementBar offer={props.offer} controls={warehouse()} />}
+      <Match when={props.controls.warehouse} keyed>
+        {(warehouse) => <PlacementBar offer={props.offer} controls={warehouse} />}
       </Match>
       <Match when={props.offer && props.offer.clubLevel > 0 && !isClubMember()}>
         <ClubOnlyBar catalogue={props.controls.catalogue} />

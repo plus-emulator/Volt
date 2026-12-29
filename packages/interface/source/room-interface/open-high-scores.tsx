@@ -15,10 +15,11 @@ const isOpenBoard = (furniture: FloorFurniture): furniture is ScoreBoard =>
   furniture.highScores !== undefined && furniture.state === OPEN_STATE;
 
 export const OpenHighScores = (props: Pick<RoomControls, 'room' | 'view'>) => {
-  const { floorFurniture } = props.room;
-  const [board, setBoard] = createSignal<ScoreBoard | undefined>([...floorFurniture.values()].findLast(isOpenBoard));
+  const [board, setBoard] = createSignal<ScoreBoard | undefined>(
+    [...props.room.floorFurniture.values()].findLast(isOpenBoard),
+  );
   const follow = (id: number): void => {
-    const furniture = floorFurniture.get(id);
+    const furniture = props.room.floorFurniture.get(id);
     if (furniture && isOpenBoard(furniture)) setBoard(furniture);
     else setBoard((shown) => (shown?.id === id ? undefined : shown));
   };

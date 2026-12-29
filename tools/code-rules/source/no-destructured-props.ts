@@ -3,6 +3,23 @@ import { defineRule, type ESTree } from '@oxlint/plugins';
 type ComponentFunction = ESTree.ArrowFunctionExpression | ESTree.Function;
 
 const COMPONENT_NAME = /^[A-Z][a-zA-Z\d]*$/;
+const FIXED_PROPS = new Set([
+  'bucket',
+  'companions',
+  'controls',
+  'groups',
+  'hotel',
+  'line',
+  'navigation',
+  'people',
+  'polls',
+  'profiles',
+  'staff',
+  'tool',
+  'warehouse',
+  'wiredChests',
+  'wiredRoom',
+]);
 
 const findName = (node: ComponentFunction): string => {
   const { parent } = node;
@@ -18,8 +35,15 @@ const isComponent = (node: ComponentFunction): boolean => {
 const findTarget = (value: ESTree.Node): ESTree.Node | undefined => {
   const { parent } = value;
   if (parent?.type === 'VariableDeclarator') return parent.id;
+  if (parent?.type === 'MemberExpression' && parent.object === value) return findTarget(parent);
   return parent?.type === 'AssignmentExpression' ? parent.left : undefined;
 };
+
+const findPropName = ({ parent }: ESTree.Node): string | undefined =>
+  parent?.type === 'MemberExpression' && parent.property.type === 'Identifier' ? parent.property.name : undefined;
+
+const isReference = (node: ESTree.Node): boolean =>
+  node.type === 'MemberExpression' ? isReference(node.object) : node.type === 'Identifier';
 
 export const noDestructuredProps = defineRule({
   create(context) {
@@ -31,15 +55,25 @@ export const noDestructuredProps = defineRule({
       const [props] = node.params;
       if (!isComponent(node)) return;
       checkTarget(props);
-      const variables = context.sourceCode.getDeclaredVariables(node);
-      const references = variables.find(({ identifiers }) => identifiers.some((name) => name === props))?.references;
-      for (const { identifier } of references ?? []) checkTarget(findTarget(identifier));
+      const variable = context.sourceCode
+        .getDeclaredVariables(node)
+        .find(({ identifiers }) => identifiers[0] === props);
+      for (const { from, identifier } of variable?.references ?? []) {
+        const propName = findPropName(identifier);
+        const canRead = propName && (FIXED_PROPS.has(propName) || from.variableScope.block !== node);
+        if (!canRead) checkTarget(findTarget(identifier));
+      }
     };
 
     return {
       ArrowFunctionExpression: checkComponent,
       FunctionDeclaration: checkComponent,
       FunctionExpression: checkComponent,
+      JSXAttribute({ name, value }) {
+        if (typeof name.name !== 'string' || !FIXED_PROPS.has(name.name)) return;
+        if (value?.type !== 'JSXExpressionContainer' || isReference(value.expression)) return;
+        context.report({ node: value, message: `Components read "${name.name}" once. Pass an object that stays.` });
+      },
     };
   },
 });

@@ -20,13 +20,12 @@ const VERDICT_TEXTS: Readonly<Record<NameVerdict, string>> = {
 };
 
 const NameForm = (props: ChangeNameProps) => {
-  const { changeName, checkName } = props.avatar;
   const [draft, setDraft] = createSignal('');
   const answer = followSource(props.player, ({ nameCheck }) => nameCheck);
   const shownAnswer = () => (answer()?.name === draft() ? answer() : undefined);
   const check = (name: string): void => {
     setDraft(name);
-    checkName(name);
+    props.avatar.checkName(name);
   };
   return (
     <>
@@ -36,12 +35,12 @@ const NameForm = (props: ChangeNameProps) => {
         text={draft()}
         longestText={LONGEST_NAME}
         onInput={setDraft}
-        onEnter={() => checkName(draft())}
+        onEnter={() => props.avatar.checkName(draft())}
       />
       <Show
         when={shownAnswer()}
         fallback={
-          <PushButton isDisabled={draft() === ''} onPress={() => checkName(draft())}>
+          <PushButton isDisabled={draft() === ''} onPress={() => props.avatar.checkName(draft())}>
             Check name
           </PushButton>
         }
@@ -53,7 +52,7 @@ const NameForm = (props: ChangeNameProps) => {
               {(suggestion) => <PushButton onPress={() => check(suggestion)}>{suggestion}</PushButton>}
             </For>
             <Show when={shown().verdict === 'free'}>
-              <PushButton isMainAction onPress={() => changeName(shown().name)}>
+              <PushButton isMainAction onPress={() => props.avatar.changeName(shown().name)}>
                 Take this name
               </PushButton>
             </Show>

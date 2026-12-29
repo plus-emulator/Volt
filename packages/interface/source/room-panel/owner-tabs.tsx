@@ -29,7 +29,6 @@ const TABS: readonly SelectOption<Tab>[] = [
 ];
 
 export const OwnerTabs = (props: OwnerTabsProps) => {
-  const { roomId } = props.room.visit;
   const [tab, setTab] = createSignal<Tab>('general');
   const hasGroup = followSource(props.room, ({ policies }) => policies.group !== undefined);
   const findPage = (): SettingsPage | undefined => {
@@ -43,10 +42,10 @@ export const OwnerTabs = (props: OwnerTabsProps) => {
       <SettingsForm
         {...props}
         isInside
-        roomId={roomId}
+        roomId={props.room.visit.roomId}
         hasGroup={hasGroup()}
         page={findPage()}
-        onDelete={() => props.controls.deleteRoom(roomId)}
+        onDelete={() => props.controls.deleteRoom(props.room.visit.roomId)}
       />
       <Switch>
         <Match when={tab() === 'rights'}>

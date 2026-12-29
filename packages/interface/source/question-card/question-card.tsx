@@ -10,8 +10,7 @@ interface QuestionCardProps {
 }
 
 export const QuestionCard = (props: QuestionCardProps) => {
-  const { acceptTitle, declineTitle, field, onAnswer, text, title } = props.question;
-  const [answer, setAnswer] = createSignal(field?.text ?? '');
+  const [answer, setAnswer] = createSignal(props.question.field?.text ?? '');
   let acceptedAnswer: string | undefined;
   const accept = (close: () => void): void => {
     acceptedAnswer = answer();
@@ -19,28 +18,28 @@ export const QuestionCard = (props: QuestionCardProps) => {
   };
   return (
     <DialogCard
-      title={title}
-      text={text}
+      title={props.question.title}
+      text={props.question.text}
       field={(close) =>
-        field && (
+        props.question.field && (
           <TextField
-            type={field.type}
-            label={title}
+            type={props.question.field.type}
+            label={props.question.title}
             text={answer()}
-            longestText={field.longestText}
+            longestText={props.question.field.longestText}
             onInput={setAnswer}
             onEnter={() => accept(close)}
           />
         )
       }
-      onClose={() => onAnswer(acceptedAnswer)}
+      onClose={() => props.question.onAnswer(acceptedAnswer)}
     >
       {(close) => (
         <>
-          <Show when={declineTitle}>
-            <LinkButton onPress={close}>{declineTitle}</LinkButton>
+          <Show when={props.question.declineTitle}>
+            <LinkButton onPress={close}>{props.question.declineTitle}</LinkButton>
           </Show>
-          <PushButton onPress={() => accept(close)}>{acceptTitle}</PushButton>
+          <PushButton onPress={() => accept(close)}>{props.question.acceptTitle}</PushButton>
         </>
       )}
     </DialogCard>

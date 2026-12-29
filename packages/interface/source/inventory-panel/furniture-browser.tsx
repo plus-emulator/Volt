@@ -24,11 +24,10 @@ interface FurnitureBrowserProps {
 }
 
 export const FurnitureBrowser = (props: FurnitureBrowserProps) => {
-  const { inventory, loadDescriber, requestInventory } = props.building;
-  const furniture = followSource(inventory, () => inventory.furniture);
+  const furniture = followSource(props.building.inventory, (inventory) => inventory.furniture);
   const [selectedKey, setSelectedKey] = createSignal<string>();
   const [searchText, setSearchText] = createSignal('');
-  const describer = createMemo(() => loadDescriber());
+  const describer = createMemo(() => props.building.loadDescriber());
   const shownFurniture = () => [...(furniture()?.values() ?? [])].filter((owned) => props.canShow?.(owned) ?? true);
   const hasNewFurniture = ({ furniture: stacked }: FurnitureStack): boolean =>
     stacked.some(({ id }) => props.newIds?.has(id));
@@ -37,7 +36,7 @@ export const FurnitureBrowser = (props: FurnitureBrowserProps) => {
   const selectedStack = createMemo(() => foundStacks().find(({ key }) => key === selectedKey()) ?? foundStacks()[0]);
 
   onSettled(() => {
-    if (!inventory.furniture) requestInventory();
+    if (!props.building.inventory.furniture) props.building.requestInventory();
   });
 
   return (

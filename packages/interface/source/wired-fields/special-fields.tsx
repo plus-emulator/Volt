@@ -100,12 +100,11 @@ export const manyDeletions: WiredField = (props) => (
 export const webKey = (title: string, isReadKey: boolean): WiredField => {
   const part = isReadKey ? READ_KEY : WRITE_KEY;
   return (props) => {
-    const { wired } = props.form.controls;
     const receiveKey = (): void => {
-      const { reply } = wired;
+      const { reply } = props.form.controls.wired;
       if (reply?.kind === 'keyCreated' && reply.isReadKey === isReadKey) storeKey(props.form, part, reply.key);
     };
-    onCleanup(wired.subscribe(receiveKey));
+    onCleanup(props.form.controls.wired.subscribe(receiveKey));
     return (
       <LabelledField title={title}>
         <input class={textStyles['field']} readonly value={props.form.readPart(part)} />

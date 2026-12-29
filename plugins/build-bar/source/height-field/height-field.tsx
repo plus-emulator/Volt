@@ -10,21 +10,24 @@ interface HeightFieldProps {
 const STEP = 0.1;
 
 export const HeightField = (props: HeightFieldProps) => {
-  const { change, choice } = props.height;
   const readHeight = (text: string): void => {
     const height = Number.parseFloat(text);
-    if (Number.isFinite(height)) change({ isOn: true, height });
+    if (Number.isFinite(height)) props.height.change({ isOn: true, height });
   };
   return (
     <div class={styles['height']}>
-      <CheckField title={props.title} isChecked={choice().isOn} onChange={(isOn) => change({ ...choice(), isOn })} />
+      <CheckField
+        title={props.title}
+        isChecked={props.height.choice().isOn}
+        onChange={(isOn) => props.height.change({ ...props.height.choice(), isOn })}
+      />
       <div class={styles['number']}>
         <TextField
           type="number"
           label={props.title}
           step={STEP}
-          text={String(choice().height)}
-          isDisabled={!choice().isOn}
+          text={String(props.height.choice().height)}
+          isDisabled={!props.height.choice().isOn}
           onInput={readHeight}
         />
       </div>
