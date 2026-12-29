@@ -1,13 +1,8 @@
 import { encodeRateRoom, encodeToggleStaffPick } from '@volt/protocol';
-import type { Room, RoomReputation } from '@volt/world';
+import type { ReputationWorld } from './apply-room-reputation-packet.ts';
 import type { PacketSender } from './packet-sender.ts';
 
 const THUMBS_UP = 1;
-
-interface ReputationWorld {
-  readonly room: Room;
-  readonly roomReputation: RoomReputation;
-}
 
 export class RoomReputationCommands {
   readonly #world: ReputationWorld;

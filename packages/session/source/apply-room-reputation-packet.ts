@@ -1,13 +1,20 @@
-import type { RoomReputation } from '@volt/world';
+import type { Room, RoomReputation } from '@volt/world';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 
-const ROOM_REPUTATION_PACKET_APPLIERS: PacketAppliers<RoomReputation> = {
-  roomRated: (reputation, { canRate, rating }) => reputation.rate(rating, canRate),
-  roomDescribed: (reputation, { isStaffPick }) => reputation.markStaffPick(isStaffPick),
+export interface ReputationWorld {
+  readonly room: Room;
+  readonly roomReputation: RoomReputation;
+}
+
+const ROOM_REPUTATION_PACKET_APPLIERS: PacketAppliers<ReputationWorld> = {
+  roomRated: ({ roomReputation }, { canRate, rating }) => roomReputation.rate(rating, canRate),
+  roomDescribed: ({ room, roomReputation }, { isStaffPick, room: described }) => {
+    if (described.id === room.visit.roomId) roomReputation.markStaffPick(isStaffPick);
+  },
 };
 
 export const applyRoomReputationPacket = <Kind extends keyof PacketByKind>(
-  reputation: RoomReputation,
+  world: ReputationWorld,
   kind: Kind,
   packet: PacketByKind[Kind],
-): void => ROOM_REPUTATION_PACKET_APPLIERS[kind]?.(reputation, packet, performance.now());
+): void => ROOM_REPUTATION_PACKET_APPLIERS[kind]?.(world, packet, performance.now());

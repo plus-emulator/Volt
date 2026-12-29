@@ -72,7 +72,7 @@ export const applyPacket = (world: HotelWorld, packet: IncomingPacket): void => 
   applyRecyclerPacket(world.recycler, packet.kind, packet);
   applyRoomEventsPacket(world.roomEvents, packet.kind, packet);
   applyRoomPollsPacket(world.roomPolls, packet.kind, packet);
-  applyRoomReputationPacket(world.roomReputation, packet.kind, packet);
+  applyRoomReputationPacket(world, packet.kind, packet);
   applyTargetedOffersPacket(world.targetedOffers, packet.kind, packet);
   applyTradePacket(world.trade, packet.kind, packet);
   applyBadgesPacket(world.badges, packet.kind, packet);
