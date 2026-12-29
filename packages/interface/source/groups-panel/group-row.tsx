@@ -45,8 +45,9 @@ export const GroupRow = (props: GroupRowProps) => {
         <Show when={!isInvitation() && props.group.roomId > 0}>
           <LinkButton onPress={() => props.onEnterRoom(props.group.roomId)}>Go to home room</LinkButton>
         </Show>
+        <Show when={props.group.creationDate}>{(date) => <span class={styles['byline']}>Created {date()}</span>}</Show>
         <Show when={isInvitation()}>
-          <span class={styles['inviter']}>By {props.group.inviterName}</span>
+          <span class={styles['byline']}>By {props.group.inviterName}</span>
           <PushButton isMainAction onPress={() => answer(true)}>
             Accept
           </PushButton>

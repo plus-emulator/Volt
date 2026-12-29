@@ -125,6 +125,7 @@ export interface ListedGroup extends RoomGroup {
   readonly roomId: number;
   readonly invitationId: number;
   readonly inviterName: string;
+  readonly creationDate: string;
 }
 
 export interface GroupPage extends Omit<GroupSearch, 'order'> {
