@@ -1,12 +1,11 @@
-import type { RoomView } from '@volt/interface';
 import { type Point, projectPosition, RoomScene } from '@volt/scene';
 import { type Camera, RoomRenderer } from '@volt/webgl';
-import { type Avatar, findPlayerAvatar, type Room, type Viewpoint } from '@volt/world';
+import { findPlayerAvatar, type Room, type Viewpoint } from '@volt/world';
 import { DrawSchedule } from './draw-schedule.ts';
-import { findHeadHeight } from './find-head-height.ts';
 import type { Director, Framing } from './framing.ts';
 import { locateViewpoint } from './locate-viewpoint.ts';
 import type { RoomArt } from './room-art.ts';
+import { ScreenFollowers } from './screen-followers.ts';
 
 const EDGE_SHARE = 0.25;
 const NO_PLAYER = 0;
@@ -24,13 +23,13 @@ interface CanvasOptions {
 export class RoomCanvas {
   readonly element = document.createElement('canvas');
   readonly scene: RoomScene;
+  readonly followers: ScreenFollowers;
   readonly #room: Room;
   readonly #renderer: RoomRenderer;
   readonly #onCameraMove: CanvasOptions['onCameraMove'];
   readonly #fixedPixelSize: number | undefined;
   readonly #fitter = new ResizeObserver(() => this.#fit());
   readonly #schedule = new DrawSchedule((now) => this.#draw(now));
-  readonly #followers = new Set<() => void>();
   #pan: Point = { x: 0, y: 0 };
   #findKeptPlayer = (): number => NO_PLAYER;
   #keptPoint: Point | undefined;
@@ -45,6 +44,11 @@ export class RoomCanvas {
     this.#onCameraMove = onCameraMove;
     this.#fixedPixelSize = zoom;
     this.scene = new RoomScene(room, art, this.#schedule.request);
+    this.followers = new ScreenFollowers({
+      room,
+      scene: this.scene,
+      locateOnScreen: (point) => this.#locateOnScreen(point),
+    });
     this.#renderer = new RoomRenderer(this.element, isSeeThrough);
     room.subscribe(({ kind }) => {
       if (kind === 'cleared') this.#leaveRoom(art);
@@ -131,31 +135,6 @@ export class RoomCanvas {
     return (this.scene.findAvatarPoint(roomIndex)?.x ?? 0) * this.pixelSize();
   }
 
-  readonly followAvatar: RoomView['followAvatar'] = ({ accountId, kind }, onMove) =>
-    this.#follow(() => {
-      const avatars = this.#room.avatars.values();
-      return this.#findHead(avatars.find((avatar) => avatar.kind === kind && avatar.accountId === accountId));
-    }, onMove);
-
-  readonly followHolder: RoomView['followHolder'] = ({ id, kind }, onMove) =>
-    this.#follow(
-      () =>
-        kind === 'avatar' ? this.#findHead(this.#room.avatars.get(id)) : this.scene.findFurnitureTop({ id, kind }),
-      onMove,
-    );
-
-  #follow(findTop: () => Point | undefined, onMove: (top: Point | undefined) => void): () => void {
-    let shownTop: Point | undefined;
-    const follow = (): void => {
-      const top = this.#locateOnScreen(findTop());
-      if (top?.x !== shownTop?.x || top?.y !== shownTop?.y) onMove(top);
-      shownTop = top;
-    };
-    this.#followers.add(follow);
-    follow();
-    return () => this.#followers.delete(follow);
-  }
-
   #findPlayerPoint(playerId: number): Point | undefined {
     const avatar = findPlayerAvatar(this.#room.avatars, playerId);
     return avatar && this.scene.findAvatarPoint(avatar.roomIndex);
@@ -173,13 +152,7 @@ export class RoomCanvas {
     };
   }
 
-  #findHead(avatar: Avatar | undefined): Point | undefined {
-    const point = avatar && this.scene.findAvatarPoint(avatar.roomIndex);
-    return point && { x: point.x, y: point.y - findHeadHeight(avatar) };
-  }
-
-  #locateOnScreen(point: Point | undefined): Point | undefined {
-    if (!point) return undefined;
+  #locateOnScreen(point: Point): Point {
     const camera = this.#placeCamera();
     return { x: (point.x + camera.x) * this.pixelSize(), y: (point.y + camera.y) * this.pixelSize() };
   }
@@ -216,7 +189,7 @@ export class RoomCanvas {
     const camera = this.#placeCamera();
     this.#renderer.draw(this.scene, camera);
     this.#onCameraMove?.({ x: camera.x * this.pixelSize(), y: camera.y * this.pixelSize() });
-    for (const follow of this.#followers) follow();
+    this.followers.update();
     return Math.min(this.scene.nextChangeAt, this.#director?.findNextChange(now) ?? Number.POSITIVE_INFINITY);
   }
 

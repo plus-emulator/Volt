@@ -32,8 +32,8 @@ export const createRoomView = (room: Room, art: RoomArt): RoomViewParts => {
     view: {
       zoom,
       cameraShift,
-      followAvatar: roomCanvas.followAvatar,
-      followHolder: roomCanvas.followHolder,
+      followAvatar: roomCanvas.followers.followAvatar,
+      followHolder: roomCanvas.followers.followHolder,
       locatePosition: (position) => {
         const { x, y } = projectPosition(position);
         return { x: x * pixelSize(), y: y * pixelSize() };

@@ -71,7 +71,7 @@ export const openArena = async (container: Element, sources: ArenaSources): Prom
     pointed,
     chosenLob,
     chooseLob,
-    followContestant: stage.roomCanvas.followAvatar,
+    followContestant: stage.roomCanvas.followers.followAvatar,
     holdSnowball: control.holdSnowball,
     close: () => {
       stop();
