@@ -31,7 +31,8 @@ export class CompanionCarrier {
     this.#pointedTile = undefined;
   }
 
-  pointAt(tile: Tile | undefined): void {
+  pointAt(pointedTile: Tile | undefined): void {
+    const tile = this.#findFloorTile(pointedTile);
     if (!this.#companion || (tile?.x === this.#pointedTile?.x && tile?.y === this.#pointedTile?.y)) return;
     this.#pointedTile = tile;
     this.#show();
@@ -41,6 +42,10 @@ export class CompanionCarrier {
     if (!this.#companion) return;
     this.#companion = undefined;
     this.#show();
+  }
+
+  #findFloorTile(tile: Tile | undefined): Tile | undefined {
+    return tile && this.#options.room.floorPlan.heightAt(tile) !== undefined ? tile : undefined;
   }
 
   #show(): void {
