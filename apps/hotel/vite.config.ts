@@ -1,9 +1,10 @@
 import solid from '@solidjs/vite-plugin';
 import { defineConfig } from 'vite';
 import { shareModules } from './share-modules.ts';
+import { startEarly } from './start-early.ts';
 
 export default defineConfig({
-  plugins: [solid(), shareModules()],
+  plugins: [solid(), shareModules(), startEarly()],
   build: { assetsDir: 'client', manifest: true, target: 'baseline-widely-available' },
   server: {
     proxy: {

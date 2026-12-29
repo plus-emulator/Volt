@@ -1,10 +1,8 @@
 import {
   type DoorOpenedPacket,
-  encodeClientHello,
   encodeEnterOpenedRoom,
   encodeEnterRoom,
   encodeLeaveRoom,
-  encodeLogin,
   encodePong,
   encodeRequestIgnored,
   encodeRequestInventory,
@@ -15,7 +13,6 @@ import {
   type GroupFoundedPacket,
   type IncomingPacket,
   PacketStream,
-  PROTOCOL_BUILD,
 } from '@volt/protocol';
 import type { PluginMessage } from '@volt/world';
 import { applyPacket } from './apply-packet.ts';
@@ -24,6 +21,7 @@ import { BelongingsCommands } from './belongings-commands.ts';
 import { CameraCommands } from './camera-commands.ts';
 import { CommunityCommands } from './community-commands.ts';
 import { ContentsCommands } from './contents-commands.ts';
+import { followSocket } from './follow-socket.ts';
 import { FigureCommands } from './figure-commands.ts';
 import { CompanionCommands } from './companion-commands.ts';
 import { FriendCommands } from './friend-commands.ts';
@@ -42,19 +40,16 @@ import { ProgressCommands } from './progress-commands.ts';
 import { RoomReputationCommands } from './room-reputation-commands.ts';
 import { SafetyCommands } from './safety-commands.ts';
 import { ShopCommands } from './shop-commands.ts';
+import { signIn } from './sign-in.ts';
 import { SnowstormCommands } from './snowstorm-commands.ts';
 import { StaffCommands } from './staff-commands.ts';
 import { TradeCommands } from './trade-commands.ts';
 import { WiredCommands } from './wired-commands.ts';
 
-const CLIENT_TYPE = 'HTML5';
-const BROWSER_PLATFORM = 2;
-const BROWSER_DEVICE = 1;
-
 export type SessionStatus = 'connecting' | 'signedIn' | 'refused' | 'closed';
 
 interface SessionOptions {
-  readonly socketUrl: string;
+  readonly socket: WebSocket;
   readonly ticket: string;
   readonly firstRoomId: number;
   readonly world: HotelWorld;
@@ -95,7 +90,7 @@ export class HotelSession {
 
   constructor(options: SessionOptions) {
     this.#options = options;
-    this.#socket = new WebSocket(options.socketUrl);
+    this.#socket = options.socket;
     const send: PacketSender = (packet) => this.#socket.send(packet);
     this.avatar = new AvatarCommands(options.world.player, send);
     this.belongings = new BelongingsCommands(options.world, send);
@@ -122,10 +117,11 @@ export class HotelSession {
     this.staff = new StaffCommands(options.world.staffDesk, send);
     this.trade = new TradeCommands(send);
     this.wired = new WiredCommands(options.world, send);
-    this.#socket.binaryType = 'arraybuffer';
-    this.#socket.addEventListener('open', () => this.#signIn());
-    this.#socket.addEventListener('message', ({ data: chunk }: MessageEvent<ArrayBuffer>) => this.#receive(chunk));
-    this.#socket.addEventListener('close', () => this.#changeStatus('closed'));
+    followSocket(this.#socket, {
+      onOpen: () => signIn(options.ticket, send),
+      onMessage: (chunk) => this.#receive(chunk),
+      onClose: () => this.#changeStatus('closed'),
+    });
   }
 
   enterRoom(roomId: number, password = ''): void {
@@ -148,19 +144,6 @@ export class HotelSession {
 
   disconnect(): void {
     this.#socket.close();
-  }
-
-  #signIn(): void {
-    const { ticket } = this.#options;
-    this.#socket.send(
-      encodeClientHello({
-        build: PROTOCOL_BUILD,
-        clientType: CLIENT_TYPE,
-        platform: BROWSER_PLATFORM,
-        deviceCategory: BROWSER_DEVICE,
-      }),
-    );
-    this.#socket.send(encodeLogin({ ticket, elapsedMilliseconds: Math.round(performance.now()) }));
   }
 
   #welcome(): void {

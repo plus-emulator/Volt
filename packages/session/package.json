@@ -5,7 +5,8 @@
   "license": "GPL-3.0-only",
   "type": "module",
   "exports": {
-    ".": "./source/index.ts"
+    ".": "./source/index.ts",
+    "./open-socket.ts": "./source/open-socket.ts"
   },
   "dependencies": {
     "@volt/protocol": "workspace:*",

@@ -1,22 +1,28 @@
+import type { BundleLoader } from '@volt/assets';
 import { ChatField, type ConnectionStatus, createContributions, showHotelInterface } from '@volt/interface';
 import { HotelSession } from '@volt/session';
 import { createSignal } from 'solid-js';
 import { addPanelArt } from './add-panel-art.ts';
 import { addStylesheet } from './add-stylesheet.ts';
+import type { Connection } from './connection.ts';
 import { createArtSources } from './create-art-sources.ts';
 import { createFigureControls } from './figure-controls.ts';
 import { loadFurnitureDescriber } from './furniture-describer.ts';
 import { loadFurnitureNames } from './furniture-names.ts';
 import { createHotelControls } from './hotel-controls.ts';
-import { loadHotelSettings } from './hotel-settings.ts';
 import { createHotelWorld } from './hotel-world.ts';
 import { openPlugins } from './open-plugins.ts';
 import { openSounds } from './open-sounds.ts';
 import { createRoomStage } from './room-stage.ts';
 
-export const startHotel = async (container: Element): Promise<void> => {
-  const settings = await loadHotelSettings();
-  const { assetUrl, furnitureIconUrl, imageUrl, socketUrl } = settings;
+interface HotelSources {
+  readonly connection: Promise<Connection>;
+  readonly loader: BundleLoader;
+}
+
+export const startHotel = async (container: Element, { connection, loader }: HotelSources): Promise<void> => {
+  const { settings, socket } = await connection;
+  const { assetUrl, furnitureIconUrl, imageUrl } = settings;
   addStylesheet(`${assetUrl}/packed/skin.css`);
   const address = new URLSearchParams(location.search);
   const world = createHotelWorld();
@@ -32,17 +38,17 @@ export const startHotel = async (container: Element): Promise<void> => {
   const names = loadFurnitureNames(`${assetUrl}/packed/furniture-names.txt`);
   const loadDescriber = () =>
     loadFurnitureDescriber({ names, titlesUrl: `${assetUrl}/packed/furniture-titles.txt`, iconUrl: furnitureIconUrl });
-  const [connection, setConnection] = createSignal<ConnectionStatus>('connecting');
+  const [status, setStatus] = createSignal<ConnectionStatus>('connecting');
   const session = new HotelSession({
-    socketUrl,
+    socket,
     ticket: address.get('sso') ?? '',
     firstRoomId: Number(address.get('room')),
     world,
-    onStatusChange: (status) => {
-      setConnection(status);
+    onStatusChange: (newStatus) => {
+      setStatus(newStatus);
     },
   });
-  const artSources = createArtSources({ assetUrl, imageUrl, groups: world.groups, names, session });
+  const artSources = createArtSources({ assetUrl, imageUrl, groups: world.groups, loader, names, session });
   const figure = createFigureControls({ ...world, session, artSources });
   const stage = createRoomStage({ ...world, session, artSources, figure, loadDescriber });
   const chatField = new ChatField();
@@ -54,7 +60,7 @@ export const startHotel = async (container: Element): Promise<void> => {
     artSources,
     figure,
     stage,
-    connection,
+    connection: status,
     loadDescriber,
     chatField,
     contributions,

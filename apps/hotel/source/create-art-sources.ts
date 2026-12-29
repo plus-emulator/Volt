@@ -1,4 +1,4 @@
-import { BundleLoader } from '@volt/assets';
+import type { BundleLoader } from '@volt/assets';
 import type { HotelSession } from '@volt/session';
 import type { Groups } from '@volt/world';
 import type { FurnitureNames } from './furniture-names.ts';
@@ -10,12 +10,12 @@ interface ArtOptions {
   readonly assetUrl: string;
   readonly imageUrl: string;
   readonly groups: Groups;
+  readonly loader: BundleLoader;
   readonly names: Promise<FurnitureNames>;
   readonly session: HotelSession;
 }
 
-export const createArtSources = ({ assetUrl, groups, imageUrl, names, session }: ArtOptions): ArtSources => {
-  const loader = new BundleLoader();
+export const createArtSources = ({ assetUrl, groups, imageUrl, loader, names, session }: ArtOptions): ArtSources => {
   const { requestBadgeKit } = session.community.groups;
   return {
     assetUrl,

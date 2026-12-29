@@ -1,6 +1,6 @@
 {
   "extends": "../../tsconfig.base.json",
-  "include": ["source", "share-modules.ts", "vite.config.ts"],
+  "include": ["source", "share-modules.ts", "start-early.ts", "vite.config.ts"],
   "compilerOptions": {
     "lib": ["ES2025", "DOM", "DOM.Iterable"],
     "jsx": "preserve",
