@@ -1,6 +1,6 @@
 # Volt Next
 
-A browser client for [PlusEMU](https://github.com/plus-emulator/PlusEMU) hotels, written from scratch in TypeScript with Solid 2 and its own WebGL2 room renderer. Today it shows a loading screen; the first playable room comes next.
+A browser client for [PlusEMU](https://github.com/plus-emulator/PlusEMU) hotels, written from scratch in TypeScript with Solid 2 and its own WebGL2 room renderer. Players can walk, chat, decorate, shop, trade, and manage rooms, groups, pets and bots. Hotels add features with plugins.
 
 ## Start
 
@@ -11,12 +11,16 @@ pnpm install
 pnpm dev
 ```
 
+The hotel's addresses are in `apps/hotel/public/hotel-settings.json`. `pnpm convert:assets <folder>` turns art into the client's own format, and `pnpm build:plugins <folder>` builds the plugins.
+
 `pnpm check` runs every rule and a production build. `pnpm format` fixes the layout of the code.
 
 ## Where things are
 
 - `apps/hotel` starts the client.
-- `packages/interface` holds the Solid windows and panels, one folder per feature.
+- `packages/interface` holds the Solid panels, one folder per feature.
+- `packages/scene` and `packages/webgl` decide what a room shows and draw it.
+- `plugins` holds the official plugins, and `packages/plugin-api` is what a plugin may use.
 - `tools/code-rules` holds the rules that ordinary linters do not have.
 - `docs/decisions` explains choices that code cannot.
 
