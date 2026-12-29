@@ -89,11 +89,20 @@ export const findAnimationFrame = (
   return frame ? { ...frame, ...frame.shifts.get(direction) } : FIRST_FRAME;
 };
 
+const isSameFrame = (first: DirectedFrame | undefined, second: DirectedFrame | undefined): boolean =>
+  first?.frameNumber === second?.frameNumber &&
+  first?.x === second?.x &&
+  first?.y === second?.y &&
+  first?.shifts.size === 0 &&
+  second?.shifts.size === 0;
+
 const findNextLayerChange = ({ frameRepeat, frames, loopCount }: LayerAnimation, elapsedFrames: number): number => {
-  if (frames.length < 2) return Number.POSITIVE_INFINITY;
-  const position = Math.floor(elapsedFrames / frameRepeat) + 1;
-  const isFinished = loopCount > 0 && position >= frames.length * loopCount;
-  return isFinished ? Number.POSITIVE_INFINITY : position * frameRepeat;
+  const position = Math.floor(elapsedFrames / frameRepeat);
+  const end = loopCount > 0 ? frames.length * loopCount : Number.POSITIVE_INFINITY;
+  const shownFrame = frames[position % frames.length];
+  let next = position + 1;
+  while (next < position + frames.length && isSameFrame(frames[next % frames.length], shownFrame)) next += 1;
+  return frames.length < 2 || next >= end ? Number.POSITIVE_INFINITY : next * frameRepeat;
 };
 
 export const findNextChange = (animation: Animation | undefined, elapsedFrames: number): number =>
