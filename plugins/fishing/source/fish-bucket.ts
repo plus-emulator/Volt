@@ -56,17 +56,17 @@ export const sumPrices = (entries: readonly BucketEntry[]): readonly Price[] => 
 };
 
 export const createFishBucket = (hotel: PluginApi): FishBucket => {
-  const { describeCurrency, locateFile, messages, notices, sounds, text } = hotel;
+  const { describeCurrency, locateFile, messages, notices, sounds, state, text } = hotel;
   const [allFish, setAllFish] = createSignal<readonly FishView[]>([]);
   const [rows, setRows] = createSignal<readonly BucketRow[]>([]);
   const [isSelling, setIsSelling] = createSignal(false);
   messages.listen(fishMessage, ({ fish }) => setAllFish(fish));
   messages.listen(bucketMessage, (bucket) => setRows(bucket.rows));
 
-  const report = async (answer: SellAnswer | undefined): Promise<void> => {
+  const report = async (answer: SellAnswer | undefined, creditsBefore: number): Promise<void> => {
     const { error = 'no_answer', paid = [], sold = 0 } = answer ?? {};
     if (sold > 0) {
-      sounds.play('credits');
+      if (state.credits() === creditsBefore) sounds.play('credits');
       const prices = paid.map(
         ({ amount, currency }) => `${amount.toLocaleString()} ${describeCurrency(currency).name}`,
       );
@@ -84,9 +84,10 @@ export const createFishBucket = (hotel: PluginApi): FishBucket => {
     });
     if (!isSure || isSelling()) return;
     setIsSelling(true);
+    const creditsBefore = state.credits();
     const answer = await messages.ask(askSell({ fishId: fish?.id ?? EVERY_FISH }));
     setIsSelling(false);
-    await report(answer);
+    await report(answer, creditsBefore);
   };
 
   return {
