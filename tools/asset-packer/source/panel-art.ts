@@ -124,6 +124,13 @@ export const PANEL_ART: readonly PanelArt[] = [
       { name: 'profile-rooms', sheet: 'extended_profile_rooms' },
       { name: 'profile-badges', sheet: 'badge_rarity_badges_emblem' },
       { name: 'profile-level', sheet: 'extended_profile_icon_level' },
+      { name: 'conversation-caution', sheet: 'messenger_caution' },
+    ],
+  },
+  {
+    fileName: 'groups.css',
+    bundle: 'habbo-window-manager-com.hab',
+    icons: [
       { name: 'group-list-popular', sheet: 'group_groups_trending_icon' },
       { name: 'group-list-newest', sheet: 'group_groups_new_icon' },
       { name: 'group-list-joined', sheet: 'group_groups_small_icon' },
@@ -132,7 +139,17 @@ export const PANEL_ART: readonly PanelArt[] = [
       { name: 'group-list-invitations', sheet: 'group_groups_invites_icon' },
       { name: 'group-list-forums', sheet: 'forum_forum_small_icon' },
       { name: 'group-list-founding', sheet: 'wired_add' },
-      { name: 'conversation-caution', sheet: 'messenger_caution' },
+      { name: 'group-settings', sheet: 'group_groups_settings_icon' },
+      { name: 'group-list-pattern', sheet: 'group_groups_header_pattern' },
+      { name: 'group-page-pattern', sheet: 'group_groups_details_header_pattern' },
+    ],
+  },
+  {
+    fileName: 'staff.css',
+    bundle: 'habbo-window-manager-com.hab',
+    icons: [
+      { name: 'staff-reports', sheet: 'tools_file_icon' },
+      { name: 'staff-room', sheet: 'roomtools_history_open_icon' },
     ],
   },
   {

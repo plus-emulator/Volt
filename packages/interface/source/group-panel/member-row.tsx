@@ -1,10 +1,12 @@
 import type { GroupMember } from '@volt/world';
 import { Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
 import { PlayerSummary } from '../friends-panel/player-summary.tsx';
 import type { GroupPanelProps } from './group-panel-props.ts';
 import styles from './group-panel.module.css';
 import { MemberButtons } from './member-buttons.tsx';
+import { ROLE_ICONS } from './membership-line.tsx';
 import { RemovalCard } from './removal-card.tsx';
 
 interface MemberRowProps extends GroupPanelProps {
@@ -14,9 +16,7 @@ interface MemberRowProps extends GroupPanelProps {
 const describeMember = ({ memberSince, role }: GroupMember): string => {
   if (role === 'requested') return 'Membership requested';
   if (role === 'invited') return `Invited on ${memberSince}`;
-  const title = { owner: 'Group owner', administrator: 'Administrator', member: 'Member', none: '' }[role];
-  if (role === 'member') return `Joined ${memberSince}`;
-  return memberSince === '' ? title : `${title}, joined ${memberSince}`;
+  return memberSince === '' ? '' : `Since ${memberSince}`;
 };
 
 export const MemberRow = (props: MemberRowProps) => {
@@ -39,6 +39,7 @@ export const MemberRow = (props: MemberRowProps) => {
           loadPortrait={props.loadPortrait}
         />
       </button>
+      <Show when={ROLE_ICONS[props.member.role]}>{(icon) => <ArtIcon name={icon().name} title={icon().title} />}</Show>
       <MemberButtons ownRole={props.details.role} {...props} />
       <Show when={removal()}>
         {(asked) => (

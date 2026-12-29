@@ -1,5 +1,6 @@
 import type { StaffPage } from '@volt/world';
 import { type Accessor, Match, Show, Switch } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
 import { Panel } from '../panel/panel.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -38,10 +39,14 @@ export const StaffPanel = (props: StaffPanelProps) => {
             Back
           </PushButton>
           <PushButton isPressed={props.page.kind === 'reports'} onPress={() => desk.open({ kind: 'reports' })}>
+            <ArtIcon name="staff-reports" title="" />
             Reports
           </PushButton>
           <Show when={visit().phase === 'inside'}>
-            <PushButton onPress={() => commands.inspectRoom(visit().roomId)}>This room</PushButton>
+            <PushButton onPress={() => commands.inspectRoom(visit().roomId)}>
+              <ArtIcon name="staff-room" title="" />
+              This room
+            </PushButton>
           </Show>
         </div>
         <Switch>

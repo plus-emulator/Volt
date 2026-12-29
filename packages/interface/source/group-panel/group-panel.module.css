@@ -49,8 +49,9 @@
   .rows {
     flex: 1;
     display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
     align-content: start;
-    gap: 0.125rem;
+    gap: 0.25rem;
     min-block-size: 0;
     margin: 0;
     padding: 0;
@@ -72,7 +73,7 @@
 
   .player {
     display: flex;
-    flex: 1 1 9rem;
+    flex: 1 1 6rem;
     min-inline-size: 0;
     min-block-size: max(2.1875rem, var(--size-control));
     padding: 0;

@@ -1,4 +1,5 @@
 import { Show } from 'solid-js';
+import { ArtButton } from '../art-button/art-button.tsx';
 import { countMembers } from '../count-members.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { GroupCard } from './group-card.tsx';
@@ -25,7 +26,12 @@ export const GroupSummary = (props: GroupSummaryProps) => {
     <div class={styles['summary']}>
       <GroupHeader details={props.details} loadBadgeImage={props.controls.loadBadgeImage}>
         <Show when={props.details.role === 'owner'}>
-          <PushButton onPress={() => props.onOpenPage('settings')}>Manage</PushButton>
+          <ArtButton
+            icon="group-settings"
+            title="Manage"
+            label="Manage this group"
+            onPress={() => props.onOpenPage('settings')}
+          />
         </Show>
       </GroupHeader>
       <div class={styles['body']}>

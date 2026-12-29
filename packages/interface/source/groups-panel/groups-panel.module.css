@@ -22,6 +22,7 @@
     padding: 0.75rem 1rem;
     border: 0.125rem solid var(--color-group-header-edge);
     background: var(--color-group-header);
+    background-image: var(--icon-group-list-pattern);
     color: #eaf4f5;
   }
 

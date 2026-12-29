@@ -20,9 +20,9 @@ const ROLE_TEXTS: Readonly<Record<GroupRole, string>> = {
   owner: 'You are the owner of this Group',
 };
 
-const ROLE_ICONS: Readonly<Partial<Record<GroupRole, string>>> = {
-  administrator: 'group-list-administered',
-  owner: 'group-list-owned',
+export const ROLE_ICONS: Readonly<Partial<Record<GroupRole, { readonly name: string; readonly title: string }>>> = {
+  administrator: { name: 'group-list-administered', title: 'Administrator' },
+  owner: { name: 'group-list-owned', title: 'Group owner' },
 };
 
 const MEMBER_ROLES: ReadonlySet<GroupRole> = new Set(['member', 'administrator', 'owner']);
@@ -32,7 +32,7 @@ export const MembershipLine = (props: MembershipLineProps) => {
   return (
     <>
       <span class={styles['role']}>
-        <Show when={ROLE_ICONS[props.details.role]}>{(icon) => <ArtIcon name={icon()} title="" />}</Show>
+        <Show when={ROLE_ICONS[props.details.role]}>{(icon) => <ArtIcon name={icon().name} title="" />}</Show>
         {ROLE_TEXTS[props.details.role]}
       </span>
       <Show when={MEMBER_ROLES.has(props.details.role)}>
