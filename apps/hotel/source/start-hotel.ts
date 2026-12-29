@@ -48,7 +48,15 @@ export const startHotel = async (container: Element, { connection, loader }: Hot
       setStatus(newStatus);
     },
   });
-  const artSources = createArtSources({ assetUrl, imageUrl, groups: world.groups, loader, names, session });
+  const artSources = createArtSources({
+    assetUrl,
+    furnitureIconUrl,
+    imageUrl,
+    groups: world.groups,
+    loader,
+    names,
+    session,
+  });
   const figure = createFigureControls({ ...world, session, artSources });
   const stage = createRoomStage({ ...world, session, artSources, figure, loadDescriber });
   const chatField = new ChatField();

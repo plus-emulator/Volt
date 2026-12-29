@@ -3,6 +3,7 @@ import { alignToPose, findFrameStart, readClockFrame } from '../animation-clock.
 import { outline } from '../outline.ts';
 import type { Point } from '../projection.ts';
 import type { Sprite, SpriteImage } from '../sprite.ts';
+import { findNextFloat } from './chest-contents.ts';
 import { composeFurniture, type PositionedFurniture } from './compose-furniture.ts';
 import { findSeatTile } from './find-seat-tile.ts';
 import { findPlayingAnimation, listCurrentAnimations, planAnimations } from './animation-queue.ts';
@@ -166,7 +167,7 @@ export class FurnitureDisplay {
 
   async #hangPicture(furniture: PositionedFurniture, art: FurnitureArt): Promise<void> {
     const loading = this.#options.loadPicture(art, furniture);
-    if (!loading) return;
+    if (!loading && !this.#placedFurniture.get(furniture.id)?.picture) return;
     const picture = await loading;
     const placed = this.#placedFurniture.get(furniture.id);
     if (placed?.furniture !== furniture) return;
@@ -182,6 +183,7 @@ export class FurnitureDisplay {
     const queue = listCurrentAnimations(furniture, animations, elapsedFrames);
     const playing = findPlayingAnimation(look.art, queue, elapsedFrames);
     const shownFurniture = { ...furniture, position: locate(furniture, now) };
+    const nextFrame = Math.min(playing.nextChange, findNextFloat(look.art, picture, elapsedFrames));
     const opacity = this.#preview?.id === furniture.id ? PREVIEW_OPACITY : 1;
     return {
       ...placed,
@@ -195,7 +197,7 @@ export class FurnitureDisplay {
         elapsedFrames: playing.elapsedFrames,
         opacity,
       }),
-      nextChangeAt: isMoving(furniture, now) ? now : findFrameStart(startFrame + playing.nextChange),
+      nextChangeAt: isMoving(furniture, now) ? now : findFrameStart(startFrame + nextFrame),
     };
   }
 }

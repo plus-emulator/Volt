@@ -8,6 +8,7 @@ import { type ArtSources, loadWardrobe } from './room-art.ts';
 
 interface ArtOptions {
   readonly assetUrl: string;
+  readonly furnitureIconUrl: string;
   readonly imageUrl: string;
   readonly groups: Groups;
   readonly loader: BundleLoader;
@@ -15,10 +16,19 @@ interface ArtOptions {
   readonly session: HotelSession;
 }
 
-export const createArtSources = ({ assetUrl, groups, imageUrl, loader, names, session }: ArtOptions): ArtSources => {
+export const createArtSources = ({
+  assetUrl,
+  furnitureIconUrl,
+  groups,
+  imageUrl,
+  loader,
+  names,
+  session,
+}: ArtOptions): ArtSources => {
   const { requestBadgeKit } = session.community.groups;
   return {
     assetUrl,
+    furnitureIconUrl,
     loader,
     badgeComposer: new GroupBadgeComposer({ assetUrl, loader, groups, requestBadgeKit }),
     habbicons: new HabbiconLoader(loader, `${assetUrl}/packed/habbicons.volt`),

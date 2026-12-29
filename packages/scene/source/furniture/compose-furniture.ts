@@ -1,6 +1,13 @@
-import { type FloorFurniture, type FurnitureReference, readBillboard, readChosenColor } from '@volt/world';
+import {
+  type FloorFurniture,
+  type FurnitureReference,
+  hasNoWired,
+  readBillboard,
+  readChosenColor,
+} from '@volt/world';
 import { DEPTH_PER_TILE, measureDepth, projectPosition } from '../projection.ts';
 import type { Sprite, SpriteImage, SpriteOwner } from '../sprite.ts';
+import { composeChestContents } from './chest-contents.ts';
 import { findDigit, isDigit } from './digits.ts';
 import { type Animation, type AnimationFrame, findAnimationFrame } from './furniture-animation.ts';
 import { chooseDirection, type FurnitureArt, GROUP_BADGE_TAG, LAYER_LETTERS, type Layer } from './furniture-art.ts';
@@ -24,6 +31,7 @@ const RIBBONS_PER_BOX = 1000;
 const WRAPPING_VISUALIZATION = 'furniture_gift_wrapped';
 const BILLBOARD_LAYER = 'branded_image';
 const RECOLORABLE_LAYER = 'recolorable';
+const WIRED_EMBLEM_LAYER = 'wired_emblem';
 
 export type PositionedFurniture = FloorFurniture;
 
@@ -114,6 +122,7 @@ const findOwner = ({ art, furniture, kind }: FurniturePose, layer: Layer): Sprit
 const composeLayer = (pose: FurniturePose, posedLayer: PosedLayer): Sprite | undefined => {
   const { furniture, opacity } = pose;
   const { layer, layerIndex } = posedLayer;
+  if (layer.tag === WIRED_EMBLEM_LAYER && hasNoWired(furniture)) return undefined;
   const images = findLayerImages(pose, posedLayer);
   if (images.length === 0) return undefined;
   const layerDepth = findBillboardDepth(pose, layer) - (layer.z + layerIndex) / DEPTH_UNITS_PER_TILE;
@@ -133,5 +142,6 @@ export const composeFurniture = (pose: FurniturePose): readonly Sprite[] => {
   return [
     composeShadow(pose),
     ...layers.map((layer, layerIndex) => composeLayer(pose, { layer, layerIndex, direction })),
+    ...composeChestContents(pose, layers.length),
   ].filter((sprite) => sprite !== undefined);
 };

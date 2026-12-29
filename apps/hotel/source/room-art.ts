@@ -29,7 +29,7 @@ import {
   Wardrobe,
 } from '@volt/scene';
 import { loadArtNames } from './art-names.ts';
-import type { FurnitureNames } from './furniture-names.ts';
+import { type FurnitureNames, nameFurnitureIcon } from './furniture-names.ts';
 import { FurniturePictures } from './furniture-pictures.ts';
 import type { GroupBadgeComposer } from './group-badge-composer.ts';
 import type { HabbiconLoader } from './habbicon-loader.ts';
@@ -53,6 +53,7 @@ interface ArtLoader {
 
 export interface ArtSources {
   readonly assetUrl: string;
+  readonly furnitureIconUrl: string;
   readonly locateBadge: (code: string) => string;
   readonly loader: ArtLoader;
   readonly names: Promise<FurnitureNames>;
@@ -86,8 +87,14 @@ export class RoomArt {
   #effectNames: Promise<readonly string[]> | undefined;
   #petNames: Promise<readonly string[]> | undefined;
 
-  constructor({ assetUrl, badgeComposer, habbicons, loader, locateBadge, names, wardrobe }: ArtSources) {
-    this.#pictures = new FurniturePictures({ locateBadge, loadFigure: (figure) => this.#loadPlainFigure(figure) });
+  constructor(sources: ArtSources) {
+    const { assetUrl, badgeComposer, furnitureIconUrl, habbicons, loader, locateBadge, names, wardrobe } = sources;
+    this.#pictures = new FurniturePictures({
+      locateBadge,
+      locateIcon: async ({ kind, typeId }) =>
+        `${furnitureIconUrl}/${nameFurnitureIcon((await names)[kind].get(typeId)?.className ?? '')}`,
+      loadFigure: (figure) => this.#loadPlainFigure(figure),
+    });
     this.loadPicture = this.#pictures.load;
     this.loadHabbicon = habbicons.load;
     this.#assetUrl = assetUrl;

@@ -10,6 +10,8 @@ import {
 import {
   findThumbnailPath,
   type FloorFurniture,
+  type FurnitureType,
+  listFloatingFurniture,
   readBadgeDisplay,
   readBillboard,
   readMannequin,
@@ -20,6 +22,7 @@ import { RecentArt } from './recent-art.ts';
 
 interface PictureSources {
   readonly locateBadge: (code: string) => string;
+  readonly locateIcon: (type: FurnitureType) => Promise<string>;
   readonly loadFigure: (figure: string) => Promise<FigureArt>;
 }
 
@@ -87,7 +90,7 @@ export class FurniturePictures {
   readonly #pictures = new RecentArt<Promise<LayerPicture | undefined>>();
   readonly #finders: Readonly<Record<string, PictureFinder>>;
 
-  constructor({ loadFigure, locateBadge }: PictureSources) {
+  constructor({ loadFigure, locateBadge, locateIcon }: PictureSources) {
     this.#finders = {
       furniture_badge_display: (furniture) => {
         const { badgeCode } = readBadgeDisplay(furniture);
@@ -107,6 +110,18 @@ export class FurniturePictures {
             const { frame, offsetX, offsetY } = image;
             return { width: frame.width, height: frame.height, tiles: [{ frame, x: offsetX, y: offsetY }] };
           },
+        };
+      },
+      furniture_furnichest: (furniture) => {
+        const types = listFloatingFurniture(furniture);
+        if (types.length === 0) return undefined;
+        const loadIcon = async (type: FurnitureType): Promise<LayerPicture['tiles']> => {
+          const icon = await loadPlainPicture(await locateIcon(type)).catch(() => undefined);
+          return icon?.tiles ?? [];
+        };
+        return {
+          name: types.map(({ kind, typeId }) => `${kind}${typeId}`).join(),
+          load: async () => ({ width: 0, height: 0, tiles: (await Promise.all(types.map(loadIcon))).flat() }),
         };
       },
       furniture_external_image: findPhoto,
