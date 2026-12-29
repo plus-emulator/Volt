@@ -4,8 +4,6 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import type { Contributions } from '../contributions.ts';
 import { followSource } from '../follow-source.ts';
-import { FriendBar } from '../friend-bar/friend-bar.tsx';
-import { FriendRequestCount } from '../friend-request-count/friend-request-count.tsx';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { GroupControls } from '../group-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
@@ -28,6 +26,7 @@ import { PanelButton } from './panel-button.tsx';
 import type { PanelToggles } from './panel-names.ts';
 import { RoomPanelButtons } from './room-panel-buttons.tsx';
 import { StaffButton } from './staff-button.tsx';
+import { ToolbarFriends } from './toolbar-friends.tsx';
 
 interface HotelToolbarProps extends PanelToggles {
   readonly contributions: Contributions;
@@ -60,21 +59,7 @@ export const HotelToolbar = (props: HotelToolbarProps) => {
       <Show when={isInRoom()}>
         <RoomPanelButtons {...props} />
       </Show>
-      <Toolbar
-        end={
-          <FriendBar
-            {...props}
-            controls={props.friends}
-            phase={props.visit.phase}
-            loadPortrait={props.view.loadPortrait}
-            onOpenProfile={props.profile.open}
-          >
-            <PanelButton name="friends" title="Friends" toggles={props}>
-              <FriendRequestCount controls={props.friends} />
-            </PanelButton>
-          </FriendBar>
-        }
-      >
+      <Toolbar end={<ToolbarFriends {...props} />}>
         <Show when={props.visit.phase !== 'outside'}>
           <ToolbarButton
             icon={<ArtIcon name="hotel-view" title="Leave the room" />}

@@ -55,8 +55,7 @@
   }
 
   .finder .face {
-    inset-block-end: auto;
-    inset-block-start: -0.3125rem;
+    inset-block: -0.3125rem auto;
     block-size: auto;
   }
 

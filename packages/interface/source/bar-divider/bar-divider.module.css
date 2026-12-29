@@ -4,7 +4,8 @@
     align-self: start;
     inline-size: 0.0625rem;
     block-size: 2.5rem;
-    margin-block-start: 0.0625rem;
+    margin: 0.0625rem 0 0;
+    border: 0;
     background: var(--icon-bar-divider, linear-gradient(rgb(255 255 255 / 15%) 0 0));
   }
 }

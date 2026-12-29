@@ -5,11 +5,15 @@
     block-size: 2.875rem;
     padding: 0;
     border: 0;
-    background:
-      var(--icon-tools-arrow, linear-gradient(var(--color-text-on-backdrop) 0 0)) center / 0.375rem 0.5rem no-repeat,
-      var(--color-bar-edge);
+    background: var(--color-bar-edge);
+    color: var(--color-text-on-backdrop);
+    font: inherit;
     cursor: pointer;
     image-rendering: pixelated;
+
+    &::before {
+      content: var(--icon-tools-arrow, "‹");
+    }
 
     &[data-side="end"],
     &[data-side="start"][aria-expanded="false"] {

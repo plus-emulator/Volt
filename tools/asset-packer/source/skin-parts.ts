@@ -34,8 +34,8 @@ const BAR_BROWN: SkinTint = { color: [0x3b, 0x39, 0x33], rows: EVERY_ROW };
 const COUNT_RED: SkinTint = { color: [0xee, 0x29, 0x24], rows: EVERY_ROW };
 const FRIEND_GREEN: SkinTint = { color: [0x9c, 0xba, 0x56], rows: EVERY_ROW };
 const FINDER_BLUE: SkinTint = { color: [0x74, 0xdb, 0xfa], rows: EVERY_ROW };
-const QUEST_GREEN: SkinTint = { color: [0x43, 0xf2, 0x93], rows: EVERY_ROW };
-const OFFER_BROWN: SkinTint = { color: [0xee, 0x82, 0x26], rows: EVERY_ROW };
+const QUEST_GREEN: SkinTint = { color: [0x32, 0xb3, 0x6d], rows: EVERY_ROW };
+const OFFER_BROWN: SkinTint = { color: [0xb0, 0x60, 0x1c], rows: EVERY_ROW };
 const FEATURE_SHEET = 'skin_ubuntu_bg_9';
 const FRIEND_BAR_BUNDLE = 'habbo-friend-bar-com.hab';
 
