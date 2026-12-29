@@ -1,11 +1,12 @@
-import { createEffect, Show } from 'solid-js';
+import { createEffect, onSettled, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
-import { TextField } from '../text-field/text-field.tsx';
 import styles from './navigator-panel.module.css';
 import { RoomSections } from './room-sections.tsx';
+import { SavedSearches } from './saved-searches.tsx';
+import { SearchBar } from './search-bar.tsx';
 
 const TYPING_PAUSE_MILLISECONDS = 250;
 const CATEGORIES = [
@@ -31,6 +32,8 @@ export const RoomBrowser = (props: RoomBrowserProps) => {
     return () => clearTimeout(timer);
   });
 
+  onSettled(props.controls.choices.requestChoices);
+
   return (
     <div class={styles['navigator']}>
       <TabBar
@@ -39,15 +42,14 @@ export const RoomBrowser = (props: RoomBrowserProps) => {
         onChoose={(category) => changeSearch({ ...search(), category })}
       />
       <div class={styles['search']}>
-        <TextField
-          type="search"
-          label="Search rooms"
-          text={search().query}
-          onInput={(query) => changeSearch({ ...search(), query })}
-        />
+        <SearchBar controls={props.controls} />
         <div class={styles['results']}>
+          <SavedSearches
+            controls={props.controls}
+            nameCategory={(category) => CATEGORIES.find(({ value }) => value === category)?.title}
+          />
           <Show when={findShownRooms()} fallback={<p>Loading rooms…</p>}>
-            {(shownRooms) => <RoomSections sections={shownRooms().sections} onEnterRoom={enterRoom} />}
+            {(shownRooms) => <RoomSections sections={shownRooms().sections} controls={props.controls} />}
           </Show>
         </div>
         <div class={styles['buttons']}>

@@ -148,14 +148,7 @@ export * from './marketplace.ts';
 export { type MoodLight, type MoodLightPreset, readMoodLight } from './mood-light.ts';
 export { isMoving, locate, type Movement, type Position, STEP_MILLISECONDS } from './movement.ts';
 export { type NewThingId, type NewThingKind, NewThings } from './new-things.ts';
-export {
-  Navigator,
-  type RoomCategory,
-  type RoomListing,
-  type RoomModel,
-  type RoomSearch,
-  type RoomSection,
-} from './navigator.ts';
+export * from './navigator.ts';
 export { type NamedPlayer, Ownership, type SettingsRefusal } from './ownership.ts';
 export { findPrintId, findRoomPicturePath, findThumbnailPath, type Photo, readPhoto } from './photo.ts';
 export { Player, type PlayerDetails } from './player.ts';

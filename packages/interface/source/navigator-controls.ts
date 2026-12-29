@@ -1,7 +1,16 @@
 import type { Navigator, NewRoom, Player, RoomSearch } from '@volt/world';
 import type { Accessor } from 'solid-js';
 
+interface NavigatorChoices {
+  readonly requestChoices: () => void;
+  readonly saveSearch: (search: RoomSearch) => void;
+  readonly forgetSearch: (searchId: number) => void;
+  readonly foldSection: (code: string, isFolded: boolean) => void;
+  readonly showPictures: (code: string, hasPictures: boolean) => void;
+}
+
 export interface NavigatorControls {
+  readonly choices: NavigatorChoices;
   readonly navigator: Navigator;
   readonly player: Player;
   readonly search: Accessor<RoomSearch>;

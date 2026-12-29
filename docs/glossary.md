@@ -11,6 +11,8 @@ Use these words in names. Do not use the words in the last column for the same t
 | figure          | The clothes and body parts of an avatar            | look, outfit       |
 | furniture       | An object placed in a room                         | furni, item        |
 | navigator       | The searchable list of rooms                       | browser            |
+| section         | Rooms under one title in the navigator             | result block       |
+| saved search    | A room search a player keeps                       | quick link         |
 | hotel view      | What a player sees outside every room              | lobby, desktop     |
 | reception       | The picture behind the hotel view                  | landing, backdrop  |
 | hotel news      | The promotions and bonus rare on the hotel view    | landing view       |

@@ -3,7 +3,7 @@ import type { Navigator, RoomListing } from '@volt/world';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 import { ACCESS_BY_NUMBER } from './room-policy-numbers.ts';
 
-const PICTURE_VIEW = 1;
+export const PICTURE_VIEW = 1;
 
 const readRoomListing = (entry: ListingEntry): RoomListing => {
   const { access, capacity, description, id, name, ownerName, playerCount } = entry;
@@ -28,6 +28,8 @@ const NAVIGATOR_PACKET_APPLIERS: PacketAppliers<Navigator> = {
   ownRoomLimitDescribed: (navigator, { most, refusal }) => navigator.limitOwnRooms({ most, isReached: refusal !== 0 }),
   favouritesListed: (navigator, { roomIds }) => navigator.listFavourites(roomIds),
   favouriteChanged: (navigator, { isFavourite, roomId }) => navigator.changeFavourite(roomId, isFavourite),
+  savedSearchesListed: (navigator, { searches }) => navigator.listSavedSearches(searches),
+  foldedSectionsListed: (navigator, { codes }) => navigator.listFoldedSections(codes),
   homeRoomChosen: (navigator, { homeRoomId }) => navigator.chooseHomeRoom(homeRoomId),
 };
 

@@ -111,6 +111,7 @@ import type {
   PollQuestion,
   PollQuestionGroup,
   VoteCount,
+  SavedSearch,
   IncomingPacket,
 } from './incoming-packets.ts';
 
@@ -808,6 +809,13 @@ const readPollQuestionGroup = (reader: PacketReader): PollQuestionGroup => ({
 const readVoteCount = (reader: PacketReader): VoteCount => ({
   answer: reader.readString(),
   count: reader.readInteger(),
+});
+
+const readSavedSearch = (reader: PacketReader): SavedSearch => ({
+  id: reader.readInteger(),
+  category: reader.readString(),
+  query: reader.readString(),
+  unused: reader.readString(),
 });
 
 type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
@@ -2902,5 +2910,9 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
       3823,
       (reader) => ({ kind: 'carriedItemReceived', giverIndex: reader.readInteger(), itemId: reader.readInteger() }),
     ],
+
+    [2575, (reader) => ({ kind: 'savedSearchesListed', searches: reader.readList(readSavedSearch) })],
+
+    [2253, (reader) => ({ kind: 'foldedSectionsListed', codes: reader.readList((entry) => entry.readString()) })],
   ],
 );

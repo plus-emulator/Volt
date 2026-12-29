@@ -614,6 +614,12 @@
     "VoteCount": {
       "answer": "string",
       "count": "integer"
+    },
+    "SavedSearch": {
+      "id": "integer",
+      "category": "string",
+      "query": "string",
+      "unused": "string"
     }
   },
   "incoming": {
@@ -3019,6 +3025,18 @@
         "giverIndex": "integer",
         "itemId": "integer"
       }
+    },
+    "savedSearchesListed": {
+      "header": 2575,
+      "fields": {
+        "searches": "SavedSearch[]"
+      }
+    },
+    "foldedSectionsListed": {
+      "header": 2253,
+      "fields": {
+        "codes": "string[]"
+      }
     }
   },
   "outgoing": {
@@ -4974,6 +4992,42 @@
         "pollId": "integer",
         "questionId": "integer",
         "answers": "string[]"
+      }
+    },
+    "requestNavigatorChoices": {
+      "header": 103,
+      "fields": {}
+    },
+    "saveSearch": {
+      "header": 1534,
+      "fields": {
+        "category": "string",
+        "query": "string"
+      }
+    },
+    "forgetSearch": {
+      "header": 19,
+      "fields": {
+        "searchId": "integer"
+      }
+    },
+    "foldSection": {
+      "header": 246,
+      "fields": {
+        "code": "string"
+      }
+    },
+    "unfoldSection": {
+      "header": 1143,
+      "fields": {
+        "code": "string"
+      }
+    },
+    "changeSectionView": {
+      "header": 822,
+      "fields": {
+        "code": "string",
+        "viewMode": "integer"
       }
     }
   }

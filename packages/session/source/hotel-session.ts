@@ -109,7 +109,7 @@ export class HotelSession {
     this.furnitureSettings = new FurnitureSettingsCommands(send);
     this.moderation = new ModerationCommands(options.world.room, send);
     this.music = new MusicCommands(options.world.music, send);
-    this.navigator = new NavigatorCommands(send);
+    this.navigator = new NavigatorCommands(options.world.navigator, send);
     this.ownership = new OwnershipCommands(options.world, send);
     this.polls = new PollCommands(send);
     this.preferences = new PreferenceCommands(options.world.preferences, send);

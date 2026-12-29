@@ -1674,3 +1674,24 @@ export const encodeAnswerPoll = (packet: {
     .writeInteger(packet.questionId)
     .writeStringList(packet.answers)
     .finish();
+
+export const encodeRequestNavigatorChoices = (): Uint8Array<ArrayBuffer> => new PacketWriter(103).finish();
+
+export const encodeSaveSearch = (packet: {
+  readonly category: string;
+  readonly query: string;
+}): Uint8Array<ArrayBuffer> => new PacketWriter(1534).writeString(packet.category).writeString(packet.query).finish();
+
+export const encodeForgetSearch = (packet: { readonly searchId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(19).writeInteger(packet.searchId).finish();
+
+export const encodeFoldSection = (packet: { readonly code: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(246).writeString(packet.code).finish();
+
+export const encodeUnfoldSection = (packet: { readonly code: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1143).writeString(packet.code).finish();
+
+export const encodeChangeSectionView = (packet: {
+  readonly code: string;
+  readonly viewMode: number;
+}): Uint8Array<ArrayBuffer> => new PacketWriter(822).writeString(packet.code).writeInteger(packet.viewMode).finish();

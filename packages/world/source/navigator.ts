@@ -3,6 +3,10 @@ export interface RoomSearch {
   readonly query: string;
 }
 
+export interface SavedSearch extends RoomSearch {
+  readonly id: number;
+}
+
 export interface RoomListing {
   readonly id: number;
   readonly name: string;
@@ -47,6 +51,8 @@ export class Navigator {
   #ownRoomLimit: OwnRoomLimit | undefined;
   #favouriteIds: ReadonlySet<number> = new Set();
   #homeRoomId = 0;
+  #savedSearches: readonly SavedSearch[] = [];
+  #foldedSections: ReadonlySet<string> = new Set();
   readonly #listeners = new Set<() => void>();
 
   get foundRooms(): FoundRooms | undefined {
@@ -71,6 +77,14 @@ export class Navigator {
 
   get homeRoomId(): number {
     return this.#homeRoomId;
+  }
+
+  get savedSearches(): readonly SavedSearch[] {
+    return this.#savedSearches;
+  }
+
+  get foldedSections(): ReadonlySet<string> {
+    return this.#foldedSections;
   }
 
   subscribe(listener: () => void): () => void {
@@ -111,6 +125,29 @@ export class Navigator {
   chooseHomeRoom(roomId: number): void {
     this.#homeRoomId = roomId;
     this.#announce();
+  }
+
+  listSavedSearches(savedSearches: readonly SavedSearch[]): void {
+    this.#savedSearches = savedSearches;
+    this.#announce();
+  }
+
+  listFoldedSections(codes: Iterable<string>): void {
+    this.#foldedSections = new Set(codes);
+    this.#announce();
+  }
+
+  foldSection(code: string, isFolded: boolean): void {
+    const section = new Set([code]);
+    this.listFoldedSections(isFolded ? this.#foldedSections.union(section) : this.#foldedSections.difference(section));
+  }
+
+  showPictures(code: string, hasPictures: boolean): void {
+    if (!this.#foundRooms) return;
+    const sections = this.#foundRooms.sections.map((section) =>
+      section.code === code ? { ...section, hasPictures } : section,
+    );
+    this.receive({ ...this.#foundRooms, sections });
   }
 
   #announce(): void {

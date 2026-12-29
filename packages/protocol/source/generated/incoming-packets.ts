@@ -724,6 +724,13 @@ export interface VoteCount {
   readonly count: number;
 }
 
+export interface SavedSearch {
+  readonly id: number;
+  readonly category: string;
+  readonly query: string;
+  readonly unused: string;
+}
+
 export interface LoginAcceptedPacket {
   readonly kind: 'loginAccepted';
   readonly accountId: number;
@@ -2849,6 +2856,16 @@ export interface CarriedItemReceivedPacket {
   readonly itemId: number;
 }
 
+export interface SavedSearchesListedPacket {
+  readonly kind: 'savedSearchesListed';
+  readonly searches: readonly SavedSearch[];
+}
+
+export interface FoldedSectionsListedPacket {
+  readonly kind: 'foldedSectionsListed';
+  readonly codes: readonly string[];
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -3142,4 +3159,6 @@ export type IncomingPacket =
   | QuickPollStartedPacket
   | QuickPollAnsweredPacket
   | QuickPollFinishedPacket
-  | CarriedItemReceivedPacket;
+  | CarriedItemReceivedPacket
+  | SavedSearchesListedPacket
+  | FoldedSectionsListedPacket;

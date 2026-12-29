@@ -30,6 +30,7 @@ export const createNavigatorControls = ({
       changeSearch({ ...EVERY_ROOM, query: `owner:${ownerName}` });
       openPanel('navigator');
     },
+    choices: session.navigator,
     searchRooms: session.navigator.searchRooms,
     enterRoom: (roomId, password) => session.enterRoom(roomId, password),
     answerDoorbell: session.moderation.answerDoorbell,
