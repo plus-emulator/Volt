@@ -1,4 +1,5 @@
 import { LARGEST_INTEGER } from '../integer-limits.ts';
+import { ROOM_LOG_LEVELS } from '../room-log-levels.ts';
 import { check, choice, listOptions, note, number, when } from '../wired-fields/plain-fields.tsx';
 import { MOST_ROWS, rows, rowText } from '../wired-fields/row-fields.tsx';
 import { furniture, players } from '../wired-fields/source-fields.tsx';
@@ -43,13 +44,11 @@ const TURNS = [
   { value: 10, title: 'Counterclockwise', icon: 'turn-ccw' },
 ];
 
-const LOG_LEVELS = listOptions(['Information', 'Warning', 'Error', 'Debugging']);
-
 const botName = text('Name of the bot', { longest: LONGEST_NAME });
 const whichBot = players(0, 'Which bot');
 const points = number(0, 'Points, below zero to take them', { least: -1000, most: 1000 });
 const timesPerGame = number(1, 'Times per game, 0 for no limit', { least: 0, most: 10 });
-const logFields = [longText('Message', { longest: LONGEST_MESSAGE }), choice(0, 'Kind', LOG_LEVELS)];
+const logFields = [longText('Message', { longest: LONGEST_MESSAGE }), choice(0, 'Level', listOptions(ROOM_LOG_LEVELS))];
 
 const botSpeech = (secondVolume: string) => [
   botName,

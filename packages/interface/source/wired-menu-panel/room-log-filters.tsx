@@ -1,8 +1,9 @@
 import { PushButton } from '../push-button/push-button.tsx';
+import { ROOM_LOG_LEVELS } from '../room-log-levels.ts';
 import { SelectField, type SelectOption } from '../select-field/select-field.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import type { RoomLogSearch } from '../wired-menu-controls.ts';
-import { ANY_KIND, LOG_LEVELS } from './room-log-kinds.ts';
+import { ANY_KIND } from './room-log-kinds.ts';
 import styles from './wired-menu-panel.module.css';
 
 interface RoomLogFiltersProps {
@@ -14,7 +15,7 @@ const LONGEST_QUERY = 64;
 
 const LEVEL_OPTIONS: readonly SelectOption<number>[] = [
   { value: ANY_KIND, title: 'Every level' },
-  ...LOG_LEVELS.map((title, value) => ({ value, title })),
+  ...ROOM_LOG_LEVELS.map((title, value) => ({ value, title })),
 ];
 
 const ORIGIN_OPTIONS: readonly SelectOption<number>[] = [
