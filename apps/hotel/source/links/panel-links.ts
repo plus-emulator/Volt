@@ -1,4 +1,5 @@
-import { CLUB_PAGE_LINK } from '@volt/interface';
+import { CLUB_PAGE_LINK, type PanelName } from '@volt/interface';
+import { canUseChooser, isRoomOwner } from '@volt/world';
 import type { LinkReader, LinkReaders, LinkSources } from './link-target.ts';
 
 const INVENTORY_SECTIONS: ReadonlyMap<string, string> = new Map([
@@ -13,6 +14,26 @@ const WIRED_PAGES: ReadonlyMap<string, string> = new Map([
   ['variable_overview', 'variables'],
   ['inspection', 'inspection'],
 ]);
+
+export const createToolLinks = ({ openPanel, room }: LinkSources): LinkReaders => {
+  const open =
+    (name: PanelName, canOpen = true): LinkReader =>
+    () =>
+      canOpen ? () => openPanel(name) : undefined;
+  return {
+    camera: open('camera'),
+    'chat-history': open('safety'),
+    'floor-editor': open('floor', isRoomOwner(room)),
+    'furni-chooser': open('furniture'),
+    games: open('snowstorm'),
+    habbicons: open('habbicons'),
+    'user-chooser': open('avatars', canUseChooser(room)),
+    'wired-tools':
+      ([action, page]) =>
+      () =>
+        openPanel('wired', action === 'tab' ? page : undefined),
+  };
+};
 
 export const createPanelLinks = ({ catalogue, openPanel, reports, room }: LinkSources): LinkReaders => {
   const openShop = (pageLink: string) => (): void => {
