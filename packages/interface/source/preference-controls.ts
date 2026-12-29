@@ -19,6 +19,7 @@ export interface PreferenceControls {
   readonly loadChoosableBubbles: () => Promise<readonly number[]>;
   readonly keepCameraStill: (isStill: boolean) => void;
   readonly warnAboutScreens: (isWarning: boolean) => void;
+  readonly hideWhispersFromWired: (isHidden: boolean) => void;
   readonly switchPlayTest: (isPlayTest: boolean) => void;
   readonly ignoreInvitations: (isIgnoring: boolean) => void;
 }

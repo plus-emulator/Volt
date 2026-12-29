@@ -16,6 +16,7 @@ import {
   ONLINE_NOTICES,
   type OnlineNotice,
   type Preferences,
+  type WiredPreferences,
 } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
 
@@ -72,9 +73,11 @@ export class PreferenceCommands {
   };
 
   readonly switchPlayTest = (isWiredPlayTest: boolean): void => {
-    const wired = { ...this.preferences.wired, isWiredPlayTest };
-    this.preferences.changeWired(wired);
-    this.#send(encodeChangeWiredPreferences(wired));
+    this.#changeWired({ isWiredPlayTest });
+  };
+
+  readonly hideWhispersFromWired = (isWiredWhisperDisabled: boolean): void => {
+    this.#changeWired({ isWiredWhisperDisabled });
   };
 
   readonly warnAboutScreens = (isWarning: boolean): void => {
@@ -86,4 +89,9 @@ export class PreferenceCommands {
     this.preferences.ignoreInvitations(isIgnoring);
     this.#send(encodeIgnoreInvitations({ isIgnoring }));
   };
+
+  #changeWired(change: Partial<WiredPreferences>): void {
+    this.preferences.changeWired({ ...this.preferences.wired, ...change });
+    this.#send(encodeChangeWiredPreferences(this.preferences.wired));
+  }
 }

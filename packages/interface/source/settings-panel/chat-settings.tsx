@@ -27,8 +27,9 @@ const SPEED_OPTIONS: readonly SelectOption<ChatSpeed>[] = [
 ];
 
 export const ChatSettings = (props: ChatSettingsProps) => {
-  const { changeChatDisplay, chooseTextSize, preferences } = props.controls;
+  const { changeChatDisplay, chooseTextSize, hideWhispersFromWired, preferences } = props.controls;
   const display = followSource(preferences, (source) => source.chatDisplay);
+  const isHiddenFromWired = followSource(preferences, ({ wired }) => wired.isWiredWhisperDisabled);
   return (
     <>
       <SelectField
@@ -53,6 +54,11 @@ export const ChatSettings = (props: ChatSettingsProps) => {
         title="Show chat line by line"
         isChecked={display().isLineByLine}
         onChange={(isLineByLine) => changeChatDisplay({ isLineByLine })}
+      />
+      <CheckField
+        title="Hide my whispers from Wired"
+        isChecked={isHiddenFromWired()}
+        onChange={hideWhispersFromWired}
       />
     </>
   );

@@ -20,6 +20,7 @@ export const createPreferenceControls = (
     keepCameraStill: preferences.keepCameraStill,
     ignoreInvitations: preferences.ignoreInvitations,
     warnAboutScreens: preferences.warnAboutScreens,
+    hideWhispersFromWired: preferences.hideWhispersFromWired,
     switchPlayTest: preferences.switchPlayTest,
     changeChatDisplay: preferences.changeChatDisplay,
     chooseTextSize: preferences.chooseTextSize,
