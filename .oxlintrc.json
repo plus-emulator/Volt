@@ -22,6 +22,7 @@
     "oxc/no-map-spread": "off",
     "no-param-reassign": "error",
     "no-script-url": "error",
+    "no-useless-assignment": "error",
     "no-var": "error",
     "prefer-const": "error",
     "import/no-cycle": "error",
