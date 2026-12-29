@@ -1,51 +1,59 @@
 import { type FloorPlanDraft, LONGEST_FLOOR, type TileArea } from '@volt/world';
-import { createEffect, createMemo } from 'solid-js';
-import { createTileDrag } from './create-tile-drag.ts';
+import { createMemo, createSignal } from 'solid-js';
+import { createTileCursor } from './create-tile-cursor.ts';
+import { describeTile } from './describe-tile.ts';
 import styles from './floor-editor.module.css';
-import { paintFloorMap } from './paint-floor-map.ts';
+import { FloorMap } from './floor-map.tsx';
+import type { PaintedFloorMap } from './paint-floor-map.ts';
 
 interface FloorMapFieldProps {
   readonly draft: FloorPlanDraft;
   readonly occupiedKeys: ReadonlySet<string>;
+  readonly hintId: string;
   readonly onPaint: (area: TileArea) => void;
 }
 
 const GROWTH_STEP = 8;
 
 export const FloorMapField = (props: FloorMapFieldProps) => {
-  let canvas: HTMLCanvasElement | undefined;
+  const [hasCursor, setHasCursor] = createSignal(false);
   const tilesPerSide = createMemo(() => {
     const { length, width } = props.draft.plan;
     const { x, y } = props.draft.entryTile;
     const longestSide = Math.max(length, width, x + 1, y + 1) + 1;
     return Math.min(LONGEST_FLOOR, Math.ceil(longestSide / GROWTH_STEP) * GROWTH_STEP);
   });
-  const { cancel, extend, finish, markedArea, start } = createTileDrag(tilesPerSide, (area) => props.onPaint(area));
-
-  createEffect(
-    () => ({
-      plan: props.draft.plan,
-      entryTile: props.draft.entryTile,
-      occupiedKeys: props.occupiedKeys,
-      markedArea: markedArea(),
-      tilesPerSide: tilesPerSide(),
-    }),
-    (map) => {
-      if (canvas) paintFloorMap(canvas, map);
-    },
-  );
+  const cursor = createTileCursor({
+    firstTile: props.draft.entryTile,
+    tilesPerSide,
+    onPaint: (area) => props.onPaint(area),
+  });
+  const map = (): PaintedFloorMap => ({
+    plan: props.draft.plan,
+    entryTile: props.draft.entryTile,
+    occupiedKeys: props.occupiedKeys,
+    tilesPerSide: tilesPerSide(),
+    markedArea: hasCursor() ? cursor.area() : undefined,
+    cursorTile: hasCursor() ? cursor.tile() : undefined,
+  });
 
   return (
-    <canvas
-      ref={(field) => {
-        canvas = field;
-      }}
-      class={styles['map']}
-      aria-label="The floor from above"
-      onPointerDown={start}
-      onPointerMove={extend}
-      onPointerUp={finish}
-      onPointerCancel={cancel}
-    />
+    <div class={styles['field']}>
+      <FloorMap map={map()} onPaint={props.onPaint} />
+      <input
+        class={styles['cursor']}
+        type="range"
+        aria-label="Tile of the floor"
+        aria-describedby={props.hintId}
+        aria-valuetext={describeTile(map(), cursor.tile(), cursor.area())}
+        min={0}
+        max={tilesPerSide() ** 2 - 1}
+        value={cursor.tile().y * tilesPerSide() + cursor.tile().x}
+        onInput={({ currentTarget: { valueAsNumber } }) => cursor.place(valueAsNumber)}
+        onFocus={() => setHasCursor(true)}
+        onBlur={() => setHasCursor(false)}
+        onKeyDown={cursor.takeKey}
+      />
+    </div>
   );
 };

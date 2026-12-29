@@ -24,6 +24,25 @@
     min-inline-size: 0;
   }
 
+  .field {
+    position: relative;
+    border-radius: 0.25rem;
+
+    &:has(:focus-visible) {
+      outline: 0.125rem solid var(--color-focus);
+      outline-offset: -0.125rem;
+    }
+  }
+
+  .cursor {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
   .map {
     display: block;
     inline-size: 100%;

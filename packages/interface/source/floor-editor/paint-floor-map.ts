@@ -1,28 +1,35 @@
 import { type FloorPlan, listAreaTiles, type Tile, type TileArea, writeTileKey } from '@volt/world';
 
-export interface FloorMap {
+interface Ring {
+  readonly color: string;
+  readonly pixels: number;
+}
+
+export interface PaintedFloorMap {
   readonly plan: FloorPlan;
   readonly entryTile: Tile;
   readonly occupiedKeys: ReadonlySet<string>;
   readonly markedArea: TileArea | undefined;
+  readonly cursorTile: Tile | undefined;
   readonly tilesPerSide: number;
 }
 
 const TILE_PIXELS = 24;
 const GAP_PIXELS = 1;
-const DOOR_RING_PIXELS = 4;
 const FURNITURE_STRIPE_PIXELS = 5;
 const HUE_STEP = 29;
 const FIRST_HUE = 200;
 const VOID_COLOR = '#1b2833';
 const INK_COLOR = '#16191c';
-const DOOR_COLOR = '#ffd94a';
+const DOOR_RING: Ring = { color: '#ffd94a', pixels: 4 };
+const CURSOR_EDGE: Ring = { color: INK_COLOR, pixels: 6 };
+const CURSOR_RING: Ring = { color: '#ffffff', pixels: 3 };
 const MARK_COLOR = 'rgb(255 255 255 / 55%)';
 
 const colorHeight = (height: number | undefined): string =>
   height === undefined ? VOID_COLOR : `hsl(${FIRST_HUE + height * HUE_STEP} 60% 72%)`;
 
-const paintTile = (context: CanvasRenderingContext2D, { x, y }: Tile, map: FloorMap): void => {
+const paintTile = (context: CanvasRenderingContext2D, { x, y }: Tile, map: PaintedFloorMap): void => {
   const height = map.plan.heightAt({ x, y });
   const side = TILE_PIXELS - GAP_PIXELS;
   const left = x * TILE_PIXELS;
@@ -37,8 +44,20 @@ const paintTile = (context: CanvasRenderingContext2D, { x, y }: Tile, map: Floor
   }
 };
 
-export const paintFloorMap = (canvas: HTMLCanvasElement, map: FloorMap): void => {
-  const { entryTile, markedArea, tilesPerSide } = map;
+const ringTile = (context: CanvasRenderingContext2D, { x, y }: Tile, { color, pixels }: Ring): void => {
+  const side = TILE_PIXELS - GAP_PIXELS - pixels;
+  context.strokeStyle = color;
+  context.lineWidth = pixels;
+  context.strokeRect(x * TILE_PIXELS + pixels / 2, y * TILE_PIXELS + pixels / 2, side, side);
+};
+
+const markArea = (context: CanvasRenderingContext2D, { length, width, x, y }: TileArea): void => {
+  context.fillStyle = MARK_COLOR;
+  context.fillRect(x * TILE_PIXELS, y * TILE_PIXELS, width * TILE_PIXELS, length * TILE_PIXELS);
+};
+
+export const paintFloorMap = (canvas: HTMLCanvasElement, map: PaintedFloorMap): void => {
+  const { cursorTile, entryTile, markedArea, tilesPerSide } = map;
   const context = canvas.getContext('2d');
   if (!context) return;
   canvas.width = tilesPerSide * TILE_PIXELS;
@@ -49,17 +68,9 @@ export const paintFloorMap = (canvas: HTMLCanvasElement, map: FloorMap): void =>
   for (const tile of listAreaTiles({ x: 0, y: 0, width: tilesPerSide, length: tilesPerSide })) {
     paintTile(context, tile, map);
   }
-  context.strokeStyle = DOOR_COLOR;
-  context.lineWidth = DOOR_RING_PIXELS;
-  const ringSide = TILE_PIXELS - GAP_PIXELS - DOOR_RING_PIXELS;
-  const ringInset = DOOR_RING_PIXELS / 2;
-  context.strokeRect(entryTile.x * TILE_PIXELS + ringInset, entryTile.y * TILE_PIXELS + ringInset, ringSide, ringSide);
-  if (!markedArea) return;
-  context.fillStyle = MARK_COLOR;
-  context.fillRect(
-    markedArea.x * TILE_PIXELS,
-    markedArea.y * TILE_PIXELS,
-    markedArea.width * TILE_PIXELS,
-    markedArea.length * TILE_PIXELS,
-  );
+  ringTile(context, entryTile, DOOR_RING);
+  if (markedArea) markArea(context, markedArea);
+  if (!cursorTile) return;
+  ringTile(context, cursorTile, CURSOR_EDGE);
+  ringTile(context, cursorTile, CURSOR_RING);
 };

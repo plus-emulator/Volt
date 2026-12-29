@@ -7,7 +7,7 @@ import {
   trimPlan,
   writeTileKey,
 } from '@volt/world';
-import { createMemo, createSignal, onSettled } from 'solid-js';
+import { createMemo, createSignal, createUniqueId, onSettled } from 'solid-js';
 import type { FloorPreviewOpener } from '../floor-preview.ts';
 import { followSource } from '../follow-source.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
@@ -38,6 +38,7 @@ const readDraft = ({ appearance, entryTile, floorPlan }: Room): FloorPlanDraft =
 });
 
 export const FloorEditor = (props: FloorEditorProps) => {
+  const hintId = createUniqueId();
   const [draft, setDraft] = createSignal(readDraft(props.room));
   const [brush, setBrush] = createSignal<FloorBrush>({ kind: 'draw', height: 0 });
   const isClubMember = followSource(props.player, (player) => player.isClubMember);
@@ -62,9 +63,10 @@ export const FloorEditor = (props: FloorEditorProps) => {
         <div class={styles['fields']}>
           <div class={styles['column']}>
             <BrushBar brush={brush()} onChange={(part) => setBrush((previous) => ({ ...previous, ...part }))} />
-            <FloorMapField draft={draft()} occupiedKeys={occupiedKeys()} onPaint={paint} />
-            <p class={styles['hint']}>
-              Press a tile or drag over an area. A dark bar marks furniture: those tiles keep their height.
+            <FloorMapField draft={draft()} occupiedKeys={occupiedKeys()} hintId={hintId} onPaint={paint} />
+            <p id={hintId} class={styles['hint']}>
+              Press a tile or drag over an area. With a keyboard, move with the arrow keys, hold Shift to mark an area
+              and press Space. A dark bar marks furniture: those tiles keep their height.
             </p>
           </div>
           <div class={styles['column']}>
