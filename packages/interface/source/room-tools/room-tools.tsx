@@ -1,4 +1,4 @@
-import { type Element as SolidElement, Show } from 'solid-js';
+import type { Element as SolidElement } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
 import type { PreferenceControls } from '../preference-controls.ts';
@@ -22,9 +22,9 @@ export const RoomTools = (props: RoomToolsProps) => {
       >
         <ArtIcon name="tools-arrow" title="‹" />
       </button>
-      <Show when={isOpen()}>
-        <div class={styles['list']}>{props.children}</div>
-      </Show>
+      <div class={styles['list']} hidden={!isOpen()}>
+        {props.children}
+      </div>
     </section>
   );
 };

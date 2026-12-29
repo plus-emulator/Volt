@@ -8,7 +8,7 @@ export const ZoomRow = (props: { readonly zoom: RoomZoom }) => (
     <button
       class={styles['step']}
       type="button"
-      title="Zoom in"
+      title="Click to zoom in"
       disabled={!props.zoom.canChange(1)}
       onClick={() => props.zoom.change(1)}
     >
@@ -17,7 +17,7 @@ export const ZoomRow = (props: { readonly zoom: RoomZoom }) => (
     <button
       class={styles['step']}
       type="button"
-      title="Zoom out"
+      title="Click to zoom out"
       disabled={!props.zoom.canChange(-1)}
       onClick={() => props.zoom.change(-1)}
     >
