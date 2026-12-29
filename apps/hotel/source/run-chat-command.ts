@@ -3,6 +3,7 @@ import { askToCollect } from './ask-to-collect.ts';
 import type { ControlSources } from './hotel-controls.ts';
 import { shakeRoom, swingRoom } from './play-room-prank.ts';
 import { saveScreenshot } from './save-screenshot.ts';
+import { showClientCard, showPluginCard } from './show-client-card.ts';
 
 interface ChatCommand {
   readonly run: (sources: ControlSources, word: string) => void;
@@ -33,6 +34,17 @@ const openWiredMenu = (page?: string): ChatCommand => ({
     if (world.wired.canRead) stage.openPanel('wired', page);
   },
 });
+
+const CLIENT_CARD: ChatCommand = { run: showClientCard };
+const FRAME_RATE: ChatCommand = {
+  run: ({ world }) =>
+    world.announcements.add({
+      kind: 'notice',
+      text: 'Volt 2 draws only when something changes, so it has no frame rate to set.',
+      imageUrl: undefined,
+      onPress: undefined,
+    }),
+};
 
 const COMMANDS: ReadonlyMap<string, ChatCommand> = new Map([
   [':d', LAUGH],
@@ -109,6 +121,13 @@ const COMMANDS: ReadonlyMap<string, ChatCommand> = new Map([
   [':pickall', { run: (sources) => askToCollect(sources, ':pickall') }],
   [':pickallbc', { run: (sources) => askToCollect(sources, ':pickallbc') }],
   [':ejectall', { run: (sources) => askToCollect(sources, ':ejectall') }],
+  [':client', CLIENT_CARD],
+  [':volt', CLIENT_CARD],
+  [':nitro', CLIENT_CARD],
+  [':billsonnn', CLIENT_CARD],
+  [':clientplugins', { run: showPluginCard, canRun: ({ world }) => world.player.permissions.has('moderation.tool') }],
+  [':fps', FRAME_RATE],
+  [':togglefps', FRAME_RATE],
 ]);
 
 const nameSelectedAvatar = (line: string, { stage }: ControlSources): string => {
