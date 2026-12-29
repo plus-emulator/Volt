@@ -19,7 +19,7 @@ const FILTERS: readonly SelectOption<RoomFilter>[] = [
 ];
 
 export const SearchBar = (props: SearchBarProps) => {
-  const { choices, navigator } = props.controls;
+  const { choices, navigator, searchRooms } = props.controls;
   const search = followSource(navigator, (source) => source.search);
   const savedSearches = followSource(navigator, (source) => source.savedSearches);
   const wanted = () => splitRoomQuery(search().query);
@@ -39,6 +39,9 @@ export const SearchBar = (props: SearchBarProps) => {
       <TextField type="search" label="Search rooms" text={wanted().text} onInput={(text) => changeQuery({ text })} />
       <PushButton isDisabled={wanted().text === '' || isSaved()} onPress={() => choices.saveSearch(search())}>
         Save
+      </PushButton>
+      <PushButton label="Search again" onPress={() => searchRooms(search())}>
+        ↻
       </PushButton>
     </div>
   );
