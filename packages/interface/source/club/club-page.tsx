@@ -1,33 +1,32 @@
 import type { CataloguePage, Membership } from '@volt/world';
-import { createSignal, onCleanup, onSettled, Show } from 'solid-js';
+import { For, onCleanup, onSettled, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
-import { PurchaseBar } from '../catalogue-panel/purchase-bar.tsx';
 import { describeDuration } from '../describe-duration.ts';
 import { followSource } from '../follow-source.ts';
-import { ClubOffers } from './club-offers.tsx';
+import { LinkButton } from '../link-button/link-button.tsx';
+import { loadPanelArt } from '../panel-art.ts';
+import { ClubOfferCard } from './club-offers.tsx';
 import styles from './club-page.module.css';
-import { PaydayFacts } from './payday-facts.tsx';
 
 interface ClubPageProps {
   readonly page: CataloguePage;
   readonly controls: CatalogueControls;
 }
 
-const SUCCESS_NOTICE = 'Welcome to the club.';
+const CLUB_CENTER_LINK = 'habboUI/open/hccenter';
 
-const describeMembership = ({ elapsedDays, minutesLeft }: Membership): string => {
-  if (minutesLeft > 0) return `Your membership lasts another ${describeDuration(minutesLeft)}.`;
-  return elapsedDays > 0 ? 'Your membership has ended.' : 'You are not a member yet.';
+const describeMembership = (membership: Membership | undefined): string => {
+  if (!membership || membership.minutesLeft <= 0) return 'Get exclusive clothes and hair styles and so much more!';
+  return `Your membership lasts another ${describeDuration(membership.minutesLeft)}.`;
 };
 
 export const ClubPage = (props: ClubPageProps) => {
   const { catalogue } = props.controls;
   const { club, commands } = props.controls.club;
-  const [selectedId, setSelectedId] = createSignal<number>();
   const membership = followSource(club, (source) => source.membership);
   const offers = followSource(club, (source) => source.offers ?? []);
-  const payday = followSource(club, (source) => source.payday);
-  const selectedOffer = () => offers().find(({ id }) => id === selectedId());
+  const isMember = () => (membership()?.minutesLeft ?? 0) > 0;
+  loadPanelArt('club-center');
   onSettled(commands.requestOffers);
   onCleanup(
     catalogue.subscribe(({ kind }) => {
@@ -35,26 +34,29 @@ export const ClubPage = (props: ClubPageProps) => {
     }),
   );
   return (
-    <div class={styles['club']}>
-      <Show when={membership()} fallback="Loading…">
-        {(current) => <strong>{describeMembership(current())}</strong>}
+    <div class={styles['vip']}>
+      <Show when={props.page.images[1]}>
+        {(image) => (
+          <img class={styles['teaser']} src={props.controls.locateImage(`catalogue/${image()}.gif`)} alt="" />
+        )}
       </Show>
-      <Show when={payday()}>
-        {(next) => <PaydayFacts payday={next()} isMember={(membership()?.minutesLeft ?? 0) > 0} />}
-      </Show>
-      <ClubOffers
-        offers={offers()}
-        selectedId={selectedId()}
-        locateImage={props.controls.locateImage}
-        onSelect={setSelectedId}
-      />
-      <Show when={selectedId()} keyed>
-        <Show when={selectedOffer()}>
+      <div class={styles['copy']}>
+        <strong>{isMember() ? 'Extend HC!' : 'Join HC!'}</strong>
+        <span>{describeMembership(membership())}</span>
+      </div>
+      <ul class={styles['cards']}>
+        <For each={offers()} keyed={({ id }) => id}>
           {(offer) => (
-            <PurchaseBar page={props.page} offer={offer()} controls={props.controls} successNotice={SUCCESS_NOTICE} />
+            <li>
+              <ClubOfferCard page={props.page} offer={offer()} controls={props.controls} />
+            </li>
           )}
-        </Show>
-      </Show>
+        </For>
+      </ul>
+      <p class={styles['center']}>
+        Find out about HC Payday, gifts, benefits and more in the{' '}
+        <LinkButton onPress={() => props.controls.links.follow(CLUB_CENTER_LINK)}>HC Center &gt;&gt;</LinkButton>
+      </p>
     </div>
   );
 };
