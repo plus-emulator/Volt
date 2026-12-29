@@ -15,6 +15,11 @@
           : !document.createElement('canvas').getContext('webgl2') &&
             'This browser cannot draw the hotel, because WebGL 2 is off. Turn on hardware acceleration in its settings, or use another browser.';
         if (!problem) return;
+        if (window.URL && history.replaceState) {
+          var address = new URL(location.href);
+          address.searchParams.delete('sso');
+          history.replaceState(null, '', address.href);
+        }
         var hotel = document.querySelector('.hotel');
         hotel.className = 'refusal';
         hotel.textContent = problem;
