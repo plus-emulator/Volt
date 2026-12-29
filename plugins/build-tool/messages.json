@@ -1,0 +1,248 @@
+{
+  "$comment": "Written by the build from the [Message] records. Do not edit.",
+  "format": 1,
+  "plugin": "buildtool",
+  "messages": 2,
+  "toClient": [
+    {
+      "name": "buildtool.selection",
+      "type": "SelectionMessage"
+    }
+  ],
+  "fromClient": [],
+  "requests": [
+    {
+      "name": "buildtool.clear",
+      "type": "ClearRequest",
+      "answer": "BuildResult"
+    },
+    {
+      "name": "buildtool.copy",
+      "type": "CopyRequest",
+      "answer": "BuildResult"
+    },
+    {
+      "name": "buildtool.grow",
+      "type": "GrowRequest",
+      "answer": "BuildResult"
+    },
+    {
+      "name": "buildtool.height",
+      "type": "HeightRequest",
+      "answer": "BuildResult"
+    },
+    {
+      "name": "buildtool.move",
+      "type": "MoveRequest",
+      "answer": "BuildResult"
+    },
+    {
+      "name": "buildtool.pick_up",
+      "type": "PickUpRequest",
+      "answer": "BuildResult"
+    },
+    {
+      "name": "buildtool.raise",
+      "type": "RaiseRequest",
+      "answer": "BuildResult"
+    },
+    {
+      "name": "buildtool.redo",
+      "type": "RedoRequest",
+      "answer": "BuildResult"
+    },
+    {
+      "name": "buildtool.rotate",
+      "type": "RotateRequest",
+      "answer": "BuildResult"
+    },
+    {
+      "name": "buildtool.select",
+      "type": "SelectRequest",
+      "answer": "BuildResult"
+    },
+    {
+      "name": "buildtool.select_area",
+      "type": "SelectAreaRequest",
+      "answer": "BuildResult"
+    },
+    {
+      "name": "buildtool.state",
+      "type": "StateRequest",
+      "answer": "BuildResult"
+    },
+    {
+      "name": "buildtool.undo",
+      "type": "UndoRequest",
+      "answer": "BuildResult"
+    }
+  ],
+  "types": {
+    "BuildResult": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "ok",
+          "type": "bool"
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "done",
+          "type": "int",
+          "optional": true
+        },
+        {
+          "name": "failed",
+          "type": "int",
+          "optional": true
+        }
+      ]
+    },
+    "ClearRequest": {
+      "kind": "record",
+      "fields": []
+    },
+    "CopyRequest": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "direction",
+          "type": "Direction"
+        }
+      ]
+    },
+    "Direction": {
+      "kind": "enum",
+      "members": ["North", "East", "South", "West"]
+    },
+    "Grow": {
+      "kind": "enum",
+      "members": ["Area", "SameKind"]
+    },
+    "GrowRequest": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "how",
+          "type": "Grow"
+        }
+      ]
+    },
+    "HeightRequest": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "height",
+          "type": "double"
+        }
+      ]
+    },
+    "MoveRequest": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "direction",
+          "type": "Direction"
+        }
+      ]
+    },
+    "PickUpRequest": {
+      "kind": "record",
+      "fields": []
+    },
+    "RaiseRequest": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "by",
+          "type": "double"
+        }
+      ]
+    },
+    "RedoRequest": {
+      "kind": "record",
+      "fields": []
+    },
+    "RotateRequest": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "rotation",
+          "type": "int"
+        }
+      ]
+    },
+    "SelectAreaRequest": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "x",
+          "type": "int"
+        },
+        {
+          "name": "y",
+          "type": "int"
+        },
+        {
+          "name": "width",
+          "type": "int"
+        },
+        {
+          "name": "length",
+          "type": "int"
+        }
+      ]
+    },
+    "SelectRequest": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "furni",
+          "type": "FurniId"
+        }
+      ]
+    },
+    "SelectionMessage": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "count",
+          "type": "int"
+        },
+        {
+          "name": "limit",
+          "type": "int"
+        },
+        {
+          "name": "canUndo",
+          "type": "bool"
+        },
+        {
+          "name": "canRedo",
+          "type": "bool"
+        },
+        {
+          "name": "furni",
+          "type": "FurniId[]"
+        }
+      ]
+    },
+    "StateRequest": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "state",
+          "type": "int"
+        }
+      ]
+    },
+    "UndoRequest": {
+      "kind": "record",
+      "fields": []
+    }
+  }
+}

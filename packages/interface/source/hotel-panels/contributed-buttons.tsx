@@ -11,8 +11,9 @@ interface ContributedButtonsProps {
 
 export const ContributedButtons = (props: ContributedButtonsProps) => {
   const buttons = followSource(props.buttons, ({ entries }) => entries);
+  const visibleButtons = () => buttons().filter(({ isVisible }) => isVisible());
   return (
-    <For each={buttons()}>
+    <For each={visibleButtons()}>
       {({ count, onPress, title }) => (
         <PushButton onPress={onPress}>
           {title}

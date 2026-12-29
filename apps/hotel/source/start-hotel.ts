@@ -54,5 +54,5 @@ export const startHotel = async (container: Element): Promise<void> => {
     }),
   );
   stage.attachTo(container);
-  await openPlugins({ world, session, chatField, contributions, settings, building: stage.building });
+  await openPlugins({ world, session, chatField, contributions, settings, stage });
 };

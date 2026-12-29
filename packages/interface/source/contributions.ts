@@ -32,6 +32,7 @@ export interface TargetButton<Target> extends Contribution {
 export interface ToolbarButton extends Contribution {
   readonly title: string;
   readonly count: Accessor<number>;
+  readonly isVisible: Accessor<boolean>;
   readonly onPress: () => void;
 }
 

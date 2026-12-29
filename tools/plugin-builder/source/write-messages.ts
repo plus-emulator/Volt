@@ -43,7 +43,10 @@ const writeGuardDeclaration = (name: string, contractType: ContractType): string
   contractType.kind === 'enum'
     ? `const is${name} = isOneOf(${contractType.members.map((member) => `'${member}'`).join(', ')});`
     : `const is${name} = isRecordOf<${name}>({ ${contractType.fields
-        .map(({ name: field, type }) => `${field}: ${writeGuard(type)}`)
+        .map(({ name: field, optional, type }) => {
+          const guard = writeGuard(type);
+          return `${field}: ${optional ? `isMissingOr(${guard})` : guard}`;
+        })
         .join(', ')} });`;
 
 const pascalize = (messageName: string): string =>
@@ -92,6 +95,7 @@ const IMPORTED_NAMES = [
   'type ServerMessage',
   'type ServerQuestion',
   'isListOf',
+  'isMissingOr',
   'isNothingOr',
   'isNumber',
   'isOneOf',

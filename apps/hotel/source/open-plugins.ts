@@ -1,5 +1,6 @@
-import type { BuildingControls, ChatField, Contributions } from '@volt/interface';
+import type { ChatField, Contributions } from '@volt/interface';
 import type { HotelSession, HotelWorld } from '@volt/session';
+import type { RoomStage } from './room-stage.ts';
 import type { HotelSettings } from './hotel-settings.ts';
 
 interface PluginSources {
@@ -7,12 +8,12 @@ interface PluginSources {
   readonly session: HotelSession;
   readonly chatField: ChatField;
   readonly contributions: Contributions;
-  readonly building: BuildingControls;
+  readonly stage: RoomStage;
   readonly settings: HotelSettings;
 }
 
 export const openPlugins = async (sources: PluginSources): Promise<void> => {
-  const { building, chatField, contributions, session, settings, world } = sources;
+  const { chatField, contributions, session, settings, stage, world } = sources;
   const { pluginUrls } = settings;
   if (pluginUrls.length === 0) return;
   const { startPlugins } = await import('@volt/plugin-host');
@@ -20,8 +21,9 @@ export const openPlugins = async (sources: PluginSources): Promise<void> => {
     ...world,
     chatField,
     contributions,
-    loadFurnitureDescriber: building.loadDescriber,
+    loadFurnitureDescriber: stage.building.loadDescriber,
     folderUrls: pluginUrls,
+    picking: stage.picking,
     messages: world.pluginMessages,
     send: (message) => session.sendPluginMessage(message),
     onProblem: (folderUrl, error) => reportError(new Error(`Problem in the plugin ${folderUrl}`, { cause: error })),

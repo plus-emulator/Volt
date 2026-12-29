@@ -1,0 +1,17 @@
+@layer components {
+  .tool {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-inline-size: 22rem;
+  }
+
+  .row {
+    display: flex;
+    gap: 0.5rem;
+
+    & > * {
+      flex: 1;
+    }
+  }
+}

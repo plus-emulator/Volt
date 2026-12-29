@@ -1,0 +1,21 @@
+@layer components {
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .title {
+    flex: 1;
+    font-weight: bold;
+  }
+
+  .field {
+    display: flex;
+    inline-size: 5rem;
+
+    & > * {
+      min-inline-size: 0;
+    }
+  }
+}

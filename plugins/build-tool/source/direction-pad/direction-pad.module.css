@@ -1,0 +1,17 @@
+@layer components {
+  .pad {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    flex: 1;
+    gap: 0.25rem;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .title {
+    padding: 0;
+    font-weight: bold;
+  }
+}

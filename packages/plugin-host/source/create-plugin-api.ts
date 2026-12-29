@@ -1,4 +1,10 @@
-import { type ChatField, type Contributions, followSource, type FurnitureDescriber } from '@volt/interface';
+import {
+  type ChatField,
+  type Contributions,
+  followSource,
+  type FurnitureDescriber,
+  type RoomPicking,
+} from '@volt/interface';
 import type { HotelState, PluginApi } from '@volt/plugin-api';
 import type { Announcements, Inventory, Player, Purse, Room } from '@volt/world';
 import { createSignal } from 'solid-js';
@@ -15,6 +21,7 @@ export interface HostSources {
   readonly contributions: Contributions;
   readonly inventory: Inventory;
   readonly loadFurnitureDescriber: () => Promise<FurnitureDescriber>;
+  readonly picking: RoomPicking;
   readonly player: Player;
   readonly purse: Purse;
   readonly room: Room;
@@ -27,14 +34,22 @@ export interface PluginFiles {
 }
 
 const NO_COUNT = (): number => 0;
+const isAlways = (): boolean => true;
 
 const followHotel = ({ inventory, player, purse, room }: HostSources): HotelState => ({
   player: followSource(player, ({ details }) => details),
   permissions: followSource(player, ({ permissions }) => permissions),
   visit: followSource(room, ({ visit }) => visit),
+  canBuild: followSource(room, ({ canBuild }) => canBuild),
   credits: followSource(purse, ({ credits }) => credits),
   points: followSource(purse, ({ points }) => points),
   ownedFurniture: followSource(inventory, ({ furniture }) => furniture),
+});
+
+const createPluginPicking = (run: PluginRun, picking: RoomPicking): RoomPicking => ({
+  highlight: (furniture, color) => run.keep(picking.highlight(furniture, color)),
+  pickFurniture: (onPick) => run.keep(picking.pickFurniture(run.protect(onPick))),
+  pickArea: (onPick) => run.keep(picking.pickArea(run.protect(onPick))),
 });
 
 const createContributionMethods = (run: PluginRun, contributions: Contributions) => {
@@ -69,9 +84,15 @@ const createContributionMethods = (run: PluginRun, contributions: Contributions)
     },
     addPart: (place, { component, id, ...part }) =>
       run.keep(contributions.parts[place].add({ ...part, id: nameEntry(id), component: protectPart(run, component) })),
-    addToolbarButton: ({ count = NO_COUNT, id, onPress, ...button }) =>
+    addToolbarButton: ({ count = NO_COUNT, id, isVisible = isAlways, onPress, ...button }) =>
       run.keep(
-        contributions.toolbarButtons.add({ ...button, count, id: nameEntry(id), onPress: run.protect(onPress) }),
+        contributions.toolbarButtons.add({
+          ...button,
+          count,
+          isVisible,
+          id: nameEntry(id),
+          onPress: run.protect(onPress),
+        }),
       ),
   } satisfies Partial<PluginApi>;
 };
@@ -89,7 +110,8 @@ export const createPluginApi = (run: PluginRun, sources: HostSources, files: Plu
       write: (text) => chatField.write(text),
       handleKeys: (handler) => run.keep(chatField.handleKeys(run.protectChoice(handler))),
     },
-    hotel: followHotel(sources),
+    state: followHotel(sources),
+    picking: createPluginPicking(run, sources.picking),
     messages: createPluginMessenger(run, files.link),
     notices: createPluginNotices(run, { announcements, questions: contributions.questions }),
     storage: createPluginStorage(run.id),

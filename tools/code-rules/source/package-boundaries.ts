@@ -23,6 +23,7 @@ const PACKAGE_BOUNDARIES: Readonly<Record<string, PackageBoundary>> = {
     ],
   },
   '@volt/interface': { canUseBrowser: true, allowedDependencies: ['@volt/world'] },
+  '@volt/build-tool': PLUGIN_BOUNDARY,
   '@volt/command-list': PLUGIN_BOUNDARY,
   '@volt/delete-furniture': PLUGIN_BOUNDARY,
   '@volt/friend-categories': PLUGIN_BOUNDARY,

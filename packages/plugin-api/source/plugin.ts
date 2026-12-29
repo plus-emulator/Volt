@@ -5,6 +5,7 @@ import type {
   FurnitureDescriber,
   PartPlaces,
   PlacedPart,
+  RoomPicking,
   TargetButton,
 } from '@volt/interface';
 import type { Inventory, PlayerDetails, Purse, RoomVisit } from '@volt/world';
@@ -30,6 +31,7 @@ export interface PanelHandle {
 export interface PluginToolbarButton extends Contribution {
   readonly title: string;
   readonly count?: Accessor<number>;
+  readonly isVisible?: Accessor<boolean>;
   readonly onPress: () => void;
 }
 
@@ -67,6 +69,7 @@ export interface HotelState {
   readonly player: Accessor<PlayerDetails | undefined>;
   readonly permissions: Accessor<ReadonlySet<string>>;
   readonly visit: Accessor<RoomVisit>;
+  readonly canBuild: Accessor<boolean>;
   readonly credits: Accessor<Purse['credits']>;
   readonly points: Accessor<Purse['points']>;
   readonly ownedFurniture: Accessor<Inventory['furniture']>;
@@ -76,7 +79,8 @@ export interface PluginApi {
   readonly id: string;
   readonly version: string;
   readonly chatField: Pick<ChatField, 'focus' | 'handleKeys' | 'isFocused' | 'showSuggestions' | 'text' | 'write'>;
-  readonly hotel: HotelState;
+  readonly state: HotelState;
+  readonly picking: RoomPicking;
   readonly messages: PluginMessenger;
   readonly notices: PluginNotices;
   readonly storage: PluginStorage;
