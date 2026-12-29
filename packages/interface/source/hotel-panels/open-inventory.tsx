@@ -22,6 +22,7 @@ interface OpenInventoryProps {
   readonly contributions: Contributions;
   readonly effects: EffectControls;
   readonly isOpen: boolean;
+  readonly wantedSection: string | undefined;
   readonly market: MarketplaceControls;
   readonly newThings: NewThingsControls;
   readonly player: Player;

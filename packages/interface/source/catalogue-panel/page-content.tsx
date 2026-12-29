@@ -1,13 +1,13 @@
 import type { CataloguePage } from '@volt/world';
 import { Match, Show, Switch } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
+import { LinkedText } from '../linked-text/linked-text.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { FrontPage } from './front-page.tsx';
 import { GROUP_OFFER_LAYOUTS, GroupOfferBrowser } from './group-offer-browser.tsx';
 import { OfferBrowser } from './offer-browser.tsx';
 import styles from './page-content.module.css';
 import { PetOrder } from './pet-order.tsx';
-import { readPlainText } from './read-plain-text.ts';
 import { hasServicePage, ServicePage } from './service-page.tsx';
 
 interface PageContentProps {
@@ -22,7 +22,6 @@ const FRONT_PAGE_LAYOUTS = new Set(['frontpage', 'frontpage4', 'frontpage_featur
 
 export const PageContent = (props: PageContentProps) => {
   const petOffer = () => (props.page.layout === PET_LAYOUT ? props.page.offers[0] : undefined);
-  const listTexts = () => props.page.texts.slice(1).map(readPlainText).filter(Boolean);
   return (
     <Switch>
       <Match when={FRONT_PAGE_LAYOUTS.has(props.page.layout)}>
@@ -45,7 +44,9 @@ export const PageContent = (props: PageContentProps) => {
           <Show when={props.page.images[1]}>
             {(image) => <img src={props.controls.locateImage(`catalogue/${image()}.gif`)} alt="" />}
           </Show>
-          <p class={styles['text']}>{listTexts().join('\n\n')}</p>
+          <p class={styles['text']}>
+            <LinkedText markup={props.page.texts.slice(1).filter(Boolean).join('\n\n')} links={props.controls.links} />
+          </p>
           <Show when={props.page.layout === GROUP_FOUNDING_LAYOUT}>
             <PushButton onPress={props.controls.groups.commands.prepareFounding}>Found a group</PushButton>
           </Show>

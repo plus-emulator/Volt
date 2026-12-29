@@ -1,5 +1,5 @@
 import type { Player, Room } from '@volt/world';
-import { createSignal, Loading, Match, Switch } from 'solid-js';
+import { createEffect, createSignal, Loading, Match, Switch } from 'solid-js';
 import { BadgeBrowser } from '../badge-browser/badge-browser.tsx';
 import type { BadgeControls } from '../badge-controls.ts';
 import type { BuildingControls } from '../building-controls.ts';
@@ -29,6 +29,7 @@ interface InventoryPanelProps {
   readonly room: Room;
   readonly loadFigureImage: RoomView['loadFigureImage'];
   readonly canBuild: boolean;
+  readonly wantedSection: string | undefined;
   readonly openPreview: ProductPreviewOpener;
   readonly onSell: (stack: FurnitureStack) => void;
   readonly onClose: () => void;
@@ -44,42 +45,50 @@ const SECTIONS = [
 
 const [section, setSection] = createSignal<(typeof SECTIONS)[number]['value']>('furniture');
 
-export const InventoryPanel = (props: InventoryPanelProps) => (
-  <Panel title="Inventory" onClose={props.onClose}>
-    <div class={styles['inventory']}>
-      <TabBar tabs={SECTIONS} chosen={section()} onChoose={setSection}>
-        {(tab) => tab !== 'effect' && <NewThingsCount newThings={props.newThings.newThings} kinds={[tab]} />}
-      </TabBar>
-      <Loading>
-        <Switch>
-          <Match when={section() === 'furniture'}>
-            <FurnitureSection
-              building={props.building}
-              canBuild={props.canBuild}
-              newThings={props.newThings}
-              openPreview={props.openPreview}
-              onSell={props.onSell}
-              buttons={props.contributions.buttons.ownedFurniture}
-            />
-          </Match>
-          <Match when={section() === 'pet'}>
-            <CompanionBrowser kind="pet" {...props} />
-          </Match>
-          <Match when={section() === 'bot'}>
-            <CompanionBrowser kind="bot" {...props} />
-          </Match>
-          <Match when={section() === 'badge'}>
-            <BadgeBrowser
-              accountId={props.player.details?.id ?? 0}
-              controls={props.badges}
-              newThings={props.newThings}
-            />
-          </Match>
-          <Match when={section() === 'effect'}>
-            <EffectChooser controls={props.effects} player={props.player} room={props.room} />
-          </Match>
-        </Switch>
-      </Loading>
-    </div>
-  </Panel>
-);
+export const InventoryPanel = (props: InventoryPanelProps) => {
+  createEffect(
+    () => SECTIONS.find(({ value }) => value === props.wantedSection)?.value,
+    (wanted) => {
+      if (wanted) setSection(wanted);
+    },
+  );
+  return (
+    <Panel title="Inventory" onClose={props.onClose}>
+      <div class={styles['inventory']}>
+        <TabBar tabs={SECTIONS} chosen={section()} onChoose={setSection}>
+          {(tab) => tab !== 'effect' && <NewThingsCount newThings={props.newThings.newThings} kinds={[tab]} />}
+        </TabBar>
+        <Loading>
+          <Switch>
+            <Match when={section() === 'furniture'}>
+              <FurnitureSection
+                building={props.building}
+                canBuild={props.canBuild}
+                newThings={props.newThings}
+                openPreview={props.openPreview}
+                onSell={props.onSell}
+                buttons={props.contributions.buttons.ownedFurniture}
+              />
+            </Match>
+            <Match when={section() === 'pet'}>
+              <CompanionBrowser kind="pet" {...props} />
+            </Match>
+            <Match when={section() === 'bot'}>
+              <CompanionBrowser kind="bot" {...props} />
+            </Match>
+            <Match when={section() === 'badge'}>
+              <BadgeBrowser
+                accountId={props.player.details?.id ?? 0}
+                controls={props.badges}
+                newThings={props.newThings}
+              />
+            </Match>
+            <Match when={section() === 'effect'}>
+              <EffectChooser controls={props.effects} player={props.player} room={props.room} />
+            </Match>
+          </Switch>
+        </Loading>
+      </div>
+    </Panel>
+  );
+};

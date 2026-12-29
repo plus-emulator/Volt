@@ -1,4 +1,4 @@
-import type { GroupControls, NavigatorControls, PanelName } from '@volt/interface';
+import type { GroupControls, LinkControls, NavigatorControls, PanelName } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
 import { EVERY_ROOM, type Navigator, type Player, type Reports, type Room, RoomTrail } from '@volt/world';
 
@@ -9,15 +9,15 @@ interface NavigatorSources {
   readonly session: HotelSession;
   readonly reports: Reports;
   readonly groups: GroupControls;
-  readonly followLink: (link: string) => void;
+  readonly links: LinkControls;
   readonly imageUrl: string;
   readonly openPanel: (name: PanelName) => void;
 }
 
 export const createNavigatorControls = ({
-  followLink,
   groups,
   imageUrl,
+  links,
   navigator,
   openPanel,
   player,
@@ -34,7 +34,7 @@ export const createNavigatorControls = ({
     openPanel('navigator');
   },
   openProfile: session.profile.open,
-  openEventShop: () => followLink('catalog/open/room_ad'),
+  openEventShop: () => links.follow('catalog/open/room_ad'),
   reportRoom: (roomId) => reports.start({ kind: 'room', roomId }),
   choices: session.navigator,
   searchRooms: session.navigator.searchRooms,

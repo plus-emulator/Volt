@@ -1,5 +1,7 @@
 import type { Club } from '@volt/world';
 
+export const CLUB_PAGE_LINK = 'hc_membership';
+
 export interface ClubControls {
   readonly club: Club;
   readonly commands: {

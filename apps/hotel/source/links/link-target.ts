@@ -1,0 +1,19 @@
+import type { PanelName } from '@volt/interface';
+import type { HotelSession } from '@volt/session';
+import type { Announcements, Catalogue, Navigator, Reports, Room } from '@volt/world';
+
+export interface LinkSources {
+  readonly announcements: Announcements;
+  readonly catalogue: Catalogue;
+  readonly navigator: Navigator;
+  readonly reports: Reports;
+  readonly room: Room;
+  readonly session: HotelSession;
+  readonly openPanel: (name: PanelName, section?: string) => void;
+}
+
+type LinkTarget = () => void;
+
+export type LinkReader = (path: readonly string[]) => LinkTarget | undefined;
+
+export type LinkReaders = Readonly<Record<string, LinkReader>>;

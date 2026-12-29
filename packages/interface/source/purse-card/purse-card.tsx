@@ -1,6 +1,7 @@
 import type { Progress } from '@volt/world';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { CatalogueControls } from '../catalogue-controls.ts';
+import { CLUB_PAGE_LINK } from '../club-controls.ts';
 import type { ContributionList } from '../contribution-list.ts';
 import type { PlacedPart } from '../contributions.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
@@ -18,7 +19,6 @@ interface PurseCardProps {
 }
 
 const NO_PLACE = {};
-const CLUB_PAGE_LINK = 'hc_membership';
 
 export const PurseCard = (props: PurseCardProps) => {
   const openClubPage = (): void => {

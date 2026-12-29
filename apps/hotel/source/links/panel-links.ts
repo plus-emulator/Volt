@@ -1,0 +1,56 @@
+import { CLUB_PAGE_LINK } from '@volt/interface';
+import type { LinkReader, LinkReaders, LinkSources } from './link-target.ts';
+
+const INVENTORY_SECTIONS: Readonly<Record<string, string>> = {
+  furni: 'furniture',
+  pets: 'pet',
+  bots: 'bot',
+  badges: 'badge',
+  effects: 'effect',
+};
+
+export const createPanelLinks = ({ catalogue, openPanel, reports, room }: LinkSources): LinkReaders => {
+  const openShop = (pageLink: string) => (): void => {
+    if (pageLink) catalogue.wantPage(pageLink);
+    openPanel('catalogue');
+  };
+  const openFigure: LinkReader = () => () => openPanel('figure');
+  const openFriends: LinkReader = () => () => openPanel('friends');
+  const openSettings: LinkReader = () => () => openPanel('settings');
+  const openProgress =
+    (section: string): LinkReader =>
+    () =>
+    () =>
+      openPanel('progress', section);
+  return {
+    achievements: openProgress('achievements'),
+    'avatar-editor': openFigure,
+    avatareditor: openFigure,
+    'badge-leaderboard': openProgress('badge-ranking'),
+    badge_leaderboard: openProgress('badge-ranking'),
+    catalog: ([action, ...page]) => (action === 'warehouse' ? () => openPanel('warehouse') : openShop(page.join('/'))),
+    dailytasks: openProgress('daily-tasks'),
+    friends: openFriends,
+    'friends-messenger': openFriends,
+    habboUI: ([, window]) => (window === 'vault' ? () => openPanel('earnings') : openShop(CLUB_PAGE_LINK)),
+    help: ([action]) =>
+      action === 'report' && room.visit.phase === 'inside'
+        ? () => reports.start({ kind: 'room', roomId: room.visit.roomId })
+        : () => openPanel('safety'),
+    inventory:
+      ([, tab = '']) =>
+      () =>
+        openPanel('inventory', INVENTORY_SECTIONS[tab]),
+    openView: ([view]) => (view === 'calendar' ? () => openPanel('progress', 'calendar') : undefined),
+    questengine:
+      ([section]) =>
+      () =>
+        openPanel('progress', section === 'achievements' ? section : 'quests'),
+    quests: openProgress('quests'),
+    reward_track: openProgress('reward-tracks'),
+    settings: openSettings,
+    talent: openProgress('talents'),
+    'user-settings': openSettings,
+    wiredmenu: () => () => openPanel('wired'),
+  };
+};

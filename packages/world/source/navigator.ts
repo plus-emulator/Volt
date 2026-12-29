@@ -66,6 +66,7 @@ export const EVERY_ROOM: RoomSearch = { category: 'hotel_view', query: '' };
 
 export class Navigator {
   #search = EVERY_ROOM;
+  #isCreating = false;
   #widerSearch = EVERY_ROOM;
   #foundRooms: FoundRooms | undefined;
   #models: readonly RoomModel[] = [];
@@ -79,6 +80,10 @@ export class Navigator {
 
   get search(): RoomSearch {
     return this.#search;
+  }
+
+  get isCreating(): boolean {
+    return this.#isCreating;
   }
 
   get foundRooms(): FoundRooms | undefined {
@@ -122,6 +127,10 @@ export class Navigator {
     this.#search = search;
     this.#announce();
   };
+
+  readonly startCreating = (): void => this.#switchCreating(true);
+
+  readonly stopCreating = (): void => this.#switchCreating(false);
 
   readonly expandSection = (category: string): void => {
     this.#widerSearch = this.#search;
@@ -186,6 +195,11 @@ export class Navigator {
       section.code === code ? { ...section, hasPictures } : section,
     );
     this.receive({ ...this.#foundRooms, sections });
+  }
+
+  #switchCreating(isCreating: boolean): void {
+    this.#isCreating = isCreating;
+    this.#announce();
   }
 
   #announce(): void {

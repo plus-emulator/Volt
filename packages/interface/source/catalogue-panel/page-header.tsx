@@ -1,11 +1,13 @@
 import type { CatalogueNode, CataloguePage } from '@volt/world';
 import { Show } from 'solid-js';
+import type { LinkControls } from '../link-controls.ts';
+import { LinkedText } from '../linked-text/linked-text.tsx';
 import styles from './page-header.module.css';
-import { readPlainText } from './read-plain-text.ts';
 
 interface PageHeaderProps {
   readonly page: CataloguePage;
   readonly node: CatalogueNode | undefined;
+  readonly links: LinkControls;
   readonly locateImage: (path: string) => string;
 }
 
@@ -22,6 +24,8 @@ export const PageHeader = (props: PageHeaderProps) => (
         </>
       )}
     </Show>
-    <p class={styles['text']}>{readPlainText(props.page.texts[0])}</p>
+    <p class={styles['text']}>
+      <LinkedText markup={props.page.texts[0] ?? ''} links={props.links} />
+    </p>
   </header>
 );

@@ -24,6 +24,7 @@ export type { PanelName, PanelRequest } from './hotel-panels/panel-names.ts';
 export type { EffectControls } from './effect-controls.ts';
 export type { FigureControls, TurnedFigure } from './figure-controls.ts';
 export { ChatField, type SuggestionList } from './chat-field.ts';
+export { CLUB_PAGE_LINK } from './club-controls.ts';
 export { findPointsName, locatePointsImage } from './currency.ts';
 export { type Contribution, ContributionList } from './contribution-list.ts';
 export {
@@ -42,6 +43,7 @@ export type { FriendsControls } from './friends-controls.ts';
 export type { FurniturePainter, FurniturePainterLoader } from './furniture-painter.ts';
 export type { GroupControls } from './group-controls.ts';
 export type { HabbiconControls } from './habbicon-controls.ts';
+export type { LinkControls } from './link-controls.ts';
 export type { MusicControls } from './music-controls.ts';
 export {
   loadRewardDescriber,

@@ -10,6 +10,7 @@ interface OpenProgressProps {
   readonly profile: ProfileControls;
   readonly view: RoomView;
   readonly isOpen: boolean;
+  readonly wantedSection: string | undefined;
   readonly onClose: () => void;
 }
 
@@ -19,6 +20,7 @@ export const OpenProgress = (props: OpenProgressProps) => (
       <ProgressPanel
         controls={props.progress}
         loadPortrait={props.view.loadPortrait}
+        wantedSection={props.wantedSection}
         onOpenProfile={props.profile.open}
         onClose={props.onClose}
       />

@@ -1,6 +1,7 @@
 import type { CatalogueOffer, CataloguePage } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
+import { LinkedText } from '../linked-text/linked-text.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { Well } from '../well/well.tsx';
 import type { GroupChoice } from './choose-group.ts';
@@ -8,7 +9,6 @@ import styles from './offer-browser.module.css';
 import { OfferCell } from './offer-cell.tsx';
 import { OfferFooter } from './offer-footer.tsx';
 import { OfferPreview } from './offer-preview.tsx';
-import { readPlainText } from './read-plain-text.ts';
 
 const CELL_WIDTH = 56;
 const CELL_HEIGHT = 76;
@@ -19,12 +19,14 @@ interface OfferBrowserProps {
   readonly groupChoice?: GroupChoice;
 }
 
-const OfferTeaser = (props: Pick<OfferBrowserProps, 'page'> & Pick<CatalogueControls, 'locateImage'>) => (
+const OfferTeaser = (props: Pick<OfferBrowserProps, 'page'> & Pick<CatalogueControls, 'links' | 'locateImage'>) => (
   <div class={styles['teaser']}>
     <Show when={props.page.images[1]}>
       {(image) => <img src={props.locateImage(`catalogue/${image()}.gif`)} alt="" />}
     </Show>
-    <p>{readPlainText(props.page.texts[1]) || 'Choose something to see it here.'}</p>
+    <p>
+      <LinkedText markup={props.page.texts[1] || 'Choose something to see it here.'} links={props.links} />
+    </p>
   </div>
 );
 
@@ -35,7 +37,7 @@ export const OfferBrowser = (props: OfferBrowserProps) => {
   const describer = createMemo(() => props.controls.loadOfferDescriber());
   return (
     <div class={styles['browser']}>
-      <Show when={offer()} fallback={<OfferTeaser page={props.page} locateImage={props.controls.locateImage} />}>
+      <Show when={offer()} fallback={<OfferTeaser {...props.controls} page={props.page} />}>
         {(shownOffer) => (
           <OfferPreview
             offer={shownOffer()}

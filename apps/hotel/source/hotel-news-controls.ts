@@ -12,6 +12,6 @@ export const createHotelNewsControls = (
     const furniture = createFurnitureFinder(await artSources.names)(className);
     return furniture && (await loadDescriber())(furniture);
   },
-  followLink: stage.followLink,
+  links: stage.links,
   locateImage,
 });

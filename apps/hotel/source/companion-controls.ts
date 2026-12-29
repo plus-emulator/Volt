@@ -7,7 +7,7 @@ interface CompanionSources {
   readonly companions: Companions;
   readonly session: HotelSession;
   readonly assetUrl: string;
-  readonly stage: Pick<RoomStage, 'companionMover' | 'followLink'>;
+  readonly stage: Pick<RoomStage, 'companionMover' | 'links'>;
 }
 
 const FOOD_SHOP_LINK = 'catalog/open/pet_accessories';
@@ -28,7 +28,7 @@ export const createCompanionControls = ({
     companions,
     commands: session.companions,
     ...stage.companionMover,
-    openFoodShop: () => stage.followLink(FOOD_SHOP_LINK),
+    openFoodShop: () => stage.links.follow(FOOD_SHOP_LINK),
     loadPetNames: () => {
       petNames ??= loadNames(assetUrl);
       return petNames;

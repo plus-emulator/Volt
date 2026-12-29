@@ -17,30 +17,33 @@ import { TalentSection } from './talent-section.tsx';
 import { TrackSection } from './track-section.tsx';
 
 interface ProgressPanelProps extends SectionProps {
+  readonly wantedSection: string | undefined;
   readonly onClose: () => void;
 }
 
 interface Section {
   readonly title: string;
-  readonly icon: string;
+  readonly name: string;
   readonly component: Component<SectionProps>;
   readonly readyName?: keyof ReadyCounts;
 }
 
-const ACHIEVEMENTS: Section = { title: 'Achievements', icon: 'achievements', component: AchievementSection };
-const CALENDAR: Section = { title: 'Calendar', icon: 'calendar', component: CalendarSection, readyName: 'calendar' };
+const ACHIEVEMENTS: Section = { title: 'Achievements', name: 'achievements', component: AchievementSection };
+const CALENDAR: Section = { title: 'Calendar', name: 'calendar', component: CalendarSection, readyName: 'calendar' };
 const SECTIONS: readonly Section[] = [
   ACHIEVEMENTS,
-  { title: 'Quests', icon: 'quests', component: QuestSection },
-  { title: 'Daily tasks', icon: 'daily-tasks', component: DailyTaskSection, readyName: 'dailyTasks' },
-  { title: 'Reward tracks', icon: 'reward-tracks', component: TrackSection, readyName: 'rewardTracks' },
-  { title: 'Talents', icon: 'talents', component: TalentSection },
+  { title: 'Quests', name: 'quests', component: QuestSection },
+  { title: 'Daily tasks', name: 'daily-tasks', component: DailyTaskSection, readyName: 'dailyTasks' },
+  { title: 'Reward tracks', name: 'reward-tracks', component: TrackSection, readyName: 'rewardTracks' },
+  { title: 'Talents', name: 'talents', component: TalentSection },
   CALENDAR,
-  { title: 'Badge ranking', icon: 'badge-ranking', component: RankingSection },
+  { title: 'Badge ranking', name: 'badge-ranking', component: RankingSection },
 ];
 
 export const ProgressPanel = (props: ProgressPanelProps) => {
-  const [openSection, setOpenSection] = createSignal(ACHIEVEMENTS);
+  const [openSection, setOpenSection] = createSignal<Section>(
+    (previous) => SECTIONS.find(({ name }) => name === props.wantedSection) ?? previous ?? ACHIEVEMENTS,
+  );
   const readyCounts = followSource(props.controls.progress, countReady);
   const hasCalendar = followSource(props.controls.progress, ({ calendar }) => calendar !== undefined);
   const sections = () => SECTIONS.filter((section) => section !== CALENDAR || hasCalendar());
@@ -52,7 +55,7 @@ export const ProgressPanel = (props: ProgressPanelProps) => {
             <For each={sections()}>
               {(section) => (
                 <IconChoice
-                  icon={section.icon}
+                  icon={section.name}
                   title={section.title}
                   isChosen={section === openSection()}
                   onPress={() => setOpenSection(section)}

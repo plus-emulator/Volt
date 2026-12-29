@@ -103,7 +103,12 @@ export const HotelPanels = (props: HotelPanelsProps) => {
         onClose={() => toggle('catalogue')}
       />
       <OpenTargetedOffer controls={props.shop} />
-      <OpenInventory {...props} isOpen={isOpen('inventory')} onClose={() => toggle('inventory')} />
+      <OpenInventory
+        {...props}
+        isOpen={isOpen('inventory')}
+        wantedSection={panels.findSection('inventory')}
+        onClose={() => toggle('inventory')}
+      />
       <OpenFigure controls={props.figure} isOpen={isOpen('figure')} onClose={() => toggle('figure')} />
       <OpenFriends {...props} panels={panels} />
       <OpenSettings
@@ -112,7 +117,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
         isOpen={isOpen('settings')}
         onClose={() => toggle('settings')}
       />
-      <PlayerPanels {...props} openPanels={openPanels()} onToggle={toggle} />
+      <PlayerPanels {...props} findSection={panels.findSection} openPanels={openPanels()} onToggle={toggle} />
       <RoomPanels {...props} openPanels={openPanels()} onToggle={toggle} />
     </>
   );

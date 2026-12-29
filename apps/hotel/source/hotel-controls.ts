@@ -33,8 +33,9 @@ export interface ControlSources {
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
 }
 
-const createAnnouncementControls = ({ settings, world }: ControlSources): HotelControls['announcements'] => ({
+const createAnnouncementControls = ({ settings, stage, world }: ControlSources): HotelControls['announcements'] => ({
   announcements: world.announcements,
+  links: stage.links,
   loadMessageTexts: () => loadMessageTexts(`${settings.assetUrl}/packed/message-texts.txt`),
   loadCarriedItemTitles: () => loadMessageTexts(`${settings.assetUrl}/packed/carried-item-titles.txt`),
 });

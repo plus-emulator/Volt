@@ -4,6 +4,7 @@ import type {
   FurnitureDescriber,
   FurniturePainterLoader,
   GroupControls,
+  LinkControls,
   OfferDescriber,
   PetNames,
   ProductPreview,
@@ -21,6 +22,7 @@ interface CatalogueSources {
   readonly catalogue: Catalogue;
   readonly club: Club;
   readonly groups: GroupControls;
+  readonly links: LinkControls;
   readonly market: MarketplaceControls;
   readonly purse: Purse;
   readonly recycling: RecyclerControls;
@@ -69,6 +71,7 @@ export const createCatalogueControls = (sources: CatalogueSources): CatalogueCon
     catalogue,
     club: { club: sources.club, commands: session.shop.club },
     groups: sources.groups,
+    links: sources.links,
     market: sources.market,
     purse,
     recycling: sources.recycling,

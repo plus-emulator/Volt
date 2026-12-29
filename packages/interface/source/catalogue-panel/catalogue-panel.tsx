@@ -24,7 +24,7 @@ export const CataloguePanel = (props: CataloguePanelProps) => {
         <Show when={page()} fallback={<ShopNotice />}>
           {(shownPage) => (
             <>
-              <PageHeader page={shownPage()} node={path().at(-1)} locateImage={props.controls.locateImage} />
+              <PageHeader {...props.controls} page={shownPage()} node={path().at(-1)} />
               <div class={styles['page']}>
                 <PageBrowser
                   tabs={tabs()}

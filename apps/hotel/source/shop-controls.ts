@@ -32,6 +32,7 @@ export const createShopControls = (
     },
     badges,
     groups,
+    links: stage.links,
     session,
     artSources,
     locateImage,

@@ -3,6 +3,7 @@ import type {
   ContentsControls,
   FigureControls,
   FurnitureDescriber,
+  LinkControls,
   PanelName,
   PanelRequest,
   RoomLighting,
@@ -17,8 +18,10 @@ import type {
   Catalogue,
   FurnitureContents,
   Inventory,
+  Navigator,
   Player,
   Preferences,
+  Reports,
   Room,
   WiredRoom,
 } from '@volt/world';
@@ -27,7 +30,7 @@ import { createBuildingControls } from './building-controls.ts';
 import { createContentsControls } from './contents-controls.ts';
 import { dressRoom } from './dress-room.ts';
 import { FurnitureUser } from './furniture-user.ts';
-import { createLinkFollower } from './link-follower.ts';
+import { createLinks } from './links/create-links.ts';
 import { RoomBuilder } from './room-builder.ts';
 import { type ArtSources, RoomArt } from './room-art.ts';
 import { RoomPicker } from './room-picker.ts';
@@ -49,6 +52,8 @@ interface StageSources {
   readonly preferences: Preferences;
   readonly contents: FurnitureContents;
   readonly inventory: Inventory;
+  readonly navigator: Navigator;
+  readonly reports: Reports;
   readonly session: HotelSession;
   readonly artSources: ArtSources;
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
@@ -57,8 +62,8 @@ interface StageSources {
 
 export interface RoomStage {
   readonly furnitureSounds: RoomScene['furnitureSounds'];
-  readonly followLink: (link: string) => void;
-  readonly openPanel: (name: PanelName) => void;
+  readonly links: LinkControls;
+  readonly openPanel: (name: PanelName, section?: string) => void;
   readonly panelRequest: Accessor<PanelRequest | undefined>;
   readonly building: BuildingControls;
   readonly contents: ContentsControls;
@@ -86,11 +91,11 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
     preferences.isCameraStill || wiredRoom.cinematic.aim ? NO_PLAYER : (player.details?.id ?? NO_PLAYER),
   );
   const builder = new RoomBuilder({ player, room, inventory, session, scene });
-  const openPanel = (name: PanelName): void => {
-    setPanelRequest({ name });
+  const openPanel = (name: PanelName, section?: string): void => {
+    setPanelRequest({ name, section });
   };
-  const followLink = createLinkFollower({ ...sources, openPanel });
-  const user = new FurnitureUser({ ...sources, scene, followLink });
+  const links = createLinks({ ...sources, openPanel });
+  const user = new FurnitureUser({ ...sources, scene, followLink: links.follow });
   const selection = new RoomSelection(room);
   const picker = new RoomPicker(room, scene);
   const pointer = new RoomPointer({
@@ -106,8 +111,8 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
   });
   return {
     ...viewing,
-    building: createBuildingControls({ ...sources, art, builder, followLink, openPanel, scene, user }),
-    followLink,
+    building: createBuildingControls({ ...sources, art, builder, followLink: links.follow, openPanel, scene, user }),
+    links,
     openPanel,
     panelRequest,
     furnitureSounds: scene.furnitureSounds,

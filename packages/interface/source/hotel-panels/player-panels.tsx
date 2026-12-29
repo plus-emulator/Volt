@@ -9,7 +9,7 @@ import type { SafetyControls } from '../safety-controls.ts';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { OpenProgress } from './open-progress.tsx';
 import { OpenSnowstorm } from './open-snowstorm.tsx';
-import type { PanelToggles } from './panel-names.ts';
+import type { PanelName, PanelToggles } from './panel-names.ts';
 
 const EarningsPanel = lazy(() => import('../earnings-panel/earnings-panel.tsx'), { export: 'EarningsPanel' });
 const GroupsPanel = lazy(() => import('../groups-panel/groups-panel.tsx'), { export: 'GroupsPanel' });
@@ -25,6 +25,7 @@ interface PlayerPanelsProps extends PanelToggles {
   readonly safety: SafetyControls;
   readonly snowstorm: SnowstormControls;
   readonly view: RoomView;
+  readonly findSection: (name: PanelName) => string | undefined;
 }
 
 export const PlayerPanels = (props: PlayerPanelsProps) => (
@@ -39,7 +40,12 @@ export const PlayerPanels = (props: PlayerPanelsProps) => (
         <HabbiconPanel controls={props.habbicons} onClose={() => props.onToggle('habbicons')} />
       </Show>
     </Loading>
-    <OpenProgress {...props} isOpen={props.openPanels.has('progress')} onClose={() => props.onToggle('progress')} />
+    <OpenProgress
+      {...props}
+      isOpen={props.openPanels.has('progress')}
+      wantedSection={props.findSection('progress')}
+      onClose={() => props.onToggle('progress')}
+    />
     <Loading>
       <Show when={props.openPanels.has('earnings')}>
         <EarningsPanel controls={props.progress} onClose={() => props.onToggle('earnings')} />

@@ -21,6 +21,7 @@ export type PanelName =
 
 export interface PanelRequest {
   readonly name: PanelName;
+  readonly section: string | undefined;
 }
 
 export interface PanelToggles {

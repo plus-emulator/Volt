@@ -5,6 +5,7 @@ import type { ClubControls } from './club-controls.ts';
 import type { PetNames } from './companion-controls.ts';
 import type { FurniturePainterLoader } from './furniture-painter.ts';
 import type { GroupControls } from './group-controls.ts';
+import type { LinkControls } from './link-controls.ts';
 import type { MarketplaceControls } from './marketplace-controls.ts';
 import type { ProductPreviewOpener } from './product-preview.ts';
 import type { RecyclerControls } from './recycler-controls.ts';
@@ -49,6 +50,7 @@ export interface CatalogueControls {
   readonly catalogue: Catalogue;
   readonly club: ClubControls;
   readonly groups: GroupControls;
+  readonly links: LinkControls;
   readonly market: MarketplaceControls;
   readonly purse: Purse;
   readonly recycling: RecyclerControls;

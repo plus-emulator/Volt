@@ -14,6 +14,7 @@ export interface OpenPanels {
   readonly friendsSection: Accessor<FriendsSection | undefined>;
   readonly findFriends: () => void;
   readonly openFriendsSection: (section: FriendsSection | undefined) => void;
+  readonly findSection: (name: PanelName) => string | undefined;
   readonly toggle: (name: PanelName) => void;
 }
 
@@ -39,6 +40,10 @@ export const createOpenPanels = (props: PanelSources): OpenPanels => {
       open('friends');
     },
     openFriendsSection: setFriendsSection,
+    findSection: (name) => {
+      const request = props.panelRequest();
+      return request?.name === name ? request.section : undefined;
+    },
     toggle: (name) => {
       setOpenPanels((panels) => panels.symmetricDifference(new Set([name])));
     },
