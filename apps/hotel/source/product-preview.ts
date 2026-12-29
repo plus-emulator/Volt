@@ -21,7 +21,7 @@ const FRONT_ROTATION = 2;
 const ROTATION_COUNT = 8;
 const NEUTRAL_APPEARANCE = { floor: '110', wallpaper: '99999', landscape: '1.1' };
 const WINDOW_CLASS = 'window_double_default';
-const CAMERA_SHIFTS = { floor: { x: 0, y: 48 }, wall: { x: -48, y: 64 } };
+const CAMERA_SHIFTS = { floor: { x: 0, y: 48 }, wall: { x: -48, y: 80 } };
 const DECORATIONS: Readonly<Record<string, 'floor' | 'wallpaper' | 'landscape'>> = {
   floor: 'floor',
   wallpaper: 'wallpaper',
