@@ -60,6 +60,7 @@ const COMMENT_FINDERS: Readonly<Record<string, CommentFinder>> = {
   '.mjs': findScriptComments,
   '.mts': findScriptComments,
   '.png': findNothing,
+  '.py': findHashComments,
   '.sh': findHashComments,
   '.svg': findMarkupComments,
   '.ts': findScriptComments,

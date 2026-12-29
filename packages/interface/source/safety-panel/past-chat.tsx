@@ -22,10 +22,10 @@ const asSpeech = (line: PastLine): PastSpeech | undefined => ('speaker' in line 
 
 const findMoment = (line: PastLine): number => ('spokenAt' in line ? line.spokenAt : line.enteredAt);
 
-const PastRoom = (props: { readonly line: PastLine }) => (
+const PastRoom = (props: { readonly entry: PastLine }) => (
   <div class={[styles['row'], styles['entered']]}>
-    <time>{describeMoment(findMoment(props.line))}</time>
-    <span class={styles['words']}>{'name' in props.line ? props.line.name : ''}</span>
+    <time>{describeMoment(findMoment(props.entry))}</time>
+    <span class={styles['words']}>{'name' in props.entry ? props.entry.name : ''}</span>
   </div>
 );
 
@@ -54,7 +54,7 @@ export const PastChat = (props: PastChatProps) => {
         >
           <VirtualGrid entries={foundSpeeches()} cellHeight={ROW_HEIGHT}>
             {(line) => (
-              <Show when={asSpeech(line())} fallback={<PastRoom line={line()} />}>
+              <Show when={asSpeech(line())} fallback={<PastRoom entry={line()} />}>
                 {(speech) => (
                   <div class={styles['row']}>
                     <time>{describeMoment(speech().spokenAt)}</time>

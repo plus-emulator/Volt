@@ -55,7 +55,7 @@ export const lazyPanelBoundary = defineRule({
         lazyNames = findLazyNames(program);
       },
       JSXElement(element) {
-        if (isCondition(element) && element.parent && readElementName(element.parent) === 'LoadedPanel') {
+        if (isCondition(element) && readElementName(element.parent) === 'LoadedPanel') {
           context.report({
             node: element.openingElement,
             message:

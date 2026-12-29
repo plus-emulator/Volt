@@ -81,7 +81,7 @@
       overflow: hidden;
     }
 
-    .card:not([data-look]):has(> .commands > :only-child) > & {
+    .card:where(:not([data-look])):has(> .commands > :only-child) > & {
       min-block-size: 3.5625rem;
       margin-inline: 1.8125rem;
     }
@@ -173,7 +173,7 @@
         font-weight: bold;
       }
 
-      & > :last-child:not(:first-child) {
+      & > :last-child:where(:not(:first-child)) {
         font-weight: normal;
       }
     }
