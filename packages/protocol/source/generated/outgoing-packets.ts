@@ -1603,3 +1603,31 @@ export const encodeSendHabbicon = (packet: {
     .writeInteger(packet.habbiconId)
     .writeInteger(packet.confirmationId)
     .finish();
+
+export const encodeRidePet = (packet: {
+  readonly petId: number;
+  readonly isMounting: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2138).writeInteger(packet.petId).writeBoolean(packet.isMounting).finish();
+
+export const encodeToggleRidingPolicy = (packet: { readonly petId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2510).writeInteger(packet.petId).finish();
+
+export const encodeTakeOffSaddle = (packet: { readonly petId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1374).writeInteger(packet.petId).finish();
+
+export const encodeTreatPet = (packet: {
+  readonly furnitureId: number;
+  readonly petId: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(633).writeInteger(packet.furnitureId).writeInteger(packet.petId).finish();
+
+export const encodeToggleBreedingPermission = (packet: { readonly petId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1083).writeInteger(packet.petId).finish();
+
+export const encodeBreedPlants = (packet: {
+  readonly state: number;
+  readonly petId: number;
+  readonly partnerId: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3656).writeInteger(packet.state).writeInteger(packet.petId).writeInteger(packet.partnerId).finish();

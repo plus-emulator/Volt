@@ -1,4 +1,4 @@
-import type { Posture } from '@volt/world';
+import type { Avatar, Posture } from '@volt/world';
 import { type JsonObject, readNumber, readObject, readObjects, readText } from '../json-object.ts';
 import { type ArtBundle, readSpriteAssets, type SpriteAsset } from '../sprite-asset.ts';
 
@@ -7,6 +7,7 @@ import { type PosedFrame, readPosedFrames } from './posed-frame.ts';
 
 const GLOWING_INK = 33;
 const PERCENT = 100;
+const JUMPING_STATUS = 'ridejump';
 const STATUS_BY_POSTURE: Readonly<Record<Posture, string>> = { stand: 'std', walk: 'mv', sit: 'sit', lay: 'lay' };
 
 interface SpriteShift {
@@ -97,5 +98,7 @@ export const readAvatarEffect = (name: string, bundle: ArtBundle): AvatarEffect 
   };
 };
 
-export const listEffectFrames = ({ frames, framesByStatus }: AvatarEffect, posture: Posture): readonly PosedFrame[] =>
-  framesByStatus.get(STATUS_BY_POSTURE[posture]) ?? frames;
+export const listEffectFrames = (
+  { frames, framesByStatus }: AvatarEffect,
+  { isJumping, posture }: Pick<Avatar, 'isJumping' | 'posture'>,
+): readonly PosedFrame[] => framesByStatus.get(isJumping ? JUMPING_STATUS : STATUS_BY_POSTURE[posture]) ?? frames;

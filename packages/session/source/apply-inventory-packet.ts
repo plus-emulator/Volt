@@ -2,6 +2,7 @@ import type { OwnedFurniture as OwnedEntry } from '@volt/protocol';
 import type { Inventory, OwnedFurniture } from '@volt/world';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 import { readGroupLook } from './read-group-look.ts';
+import { readSeedRarity } from './read-seed-rarity.ts';
 
 const readOwnedFurniture = ({
   canRecycle,
@@ -22,6 +23,7 @@ const readOwnedFurniture = ({
   state: state.value,
   wrapping: extra,
   groupLook: readGroupLook(state),
+  seedRarity: readSeedRarity(state),
   canStack,
   canTrade,
   canSell,

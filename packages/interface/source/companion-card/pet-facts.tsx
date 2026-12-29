@@ -1,7 +1,8 @@
 import { createEffect, For, Show } from 'solid-js';
 import type { CompanionControls } from '../companion-controls.ts';
-import { followSource } from '../follow-source.ts';
+import { followCondition } from './follow-condition.ts';
 import styles from './pet-facts.module.css';
+import { PlantFacts } from './plant-facts.tsx';
 
 interface PetFactsProps {
   readonly petId: number;
@@ -18,31 +19,37 @@ const countDays = (days: number): string => (days === 1 ? '1 day' : `${days} day
 
 export const PetFacts = (props: PetFactsProps) => {
   const { commands, companions } = props.controls;
-  const latestCondition = followSource(companions, ({ petCondition }) => petCondition);
-  const condition = () => (latestCondition()?.id === props.petId ? latestCondition() : undefined);
+  const condition = followCondition(companions, () => props.petId);
   createEffect(() => props.petId, commands.requestCondition);
   return (
     <Show when={condition()}>
       {(pet) => (
-        <>
-          <p class={styles['fact']}>
-            Level {pet().level} of {pet().highestLevel}, {countDays(pet().ageInDays)} old
-          </p>
-          <div class={styles['meters']}>
-            <For each={METERS}>
-              {({ amount, highest, title }) => (
-                <>
-                  <span>{title}</span>
-                  <meter class={styles['meter']} max={pet()[highest]} value={pet()[amount]} aria-label={title} />
-                  <span>
-                    {pet()[amount]}/{pet()[highest]}
-                  </span>
-                </>
-              )}
-            </For>
-          </div>
-          <p class={styles['fact']}>Scratches: {pet().scratches}</p>
-        </>
+        <Show
+          when={pet().plant}
+          fallback={
+            <>
+              <p class={styles['fact']}>
+                Level {pet().level} of {pet().highestLevel}, {countDays(pet().ageInDays)} old
+              </p>
+              <div class={styles['meters']}>
+                <For each={METERS}>
+                  {({ amount, highest, title }) => (
+                    <>
+                      <span>{title}</span>
+                      <meter class={styles['meter']} max={pet()[highest]} value={pet()[amount]} aria-label={title} />
+                      <span>
+                        {pet()[amount]}/{pet()[highest]}
+                      </span>
+                    </>
+                  )}
+                </For>
+              </div>
+              <p class={styles['fact']}>Scratches: {pet().scratches}</p>
+            </>
+          }
+        >
+          {(plant) => <PlantFacts plant={plant()} />}
+        </Show>
       )}
     </Show>
   );

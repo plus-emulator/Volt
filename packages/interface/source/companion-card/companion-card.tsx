@@ -45,8 +45,8 @@ export const CompanionCard = (props: CompanionCardProps) => {
   return (
     <SelectionCard label={`Selected ${kind()}`} summary={summary()} onClose={selection.deselect}>
       <Switch>
-        <Match when={isPet()}>
-          <PetCommands pet={props.target} controls={props.controls} canTrain={permissions().canChange}>
+        <Match when={isPet() && props.target.accountId} keyed>
+          <PetCommands pet={props.target} controls={props.controls} isOwn={permissions().canChange}>
             {pickUpButton()}
           </PetCommands>
         </Match>

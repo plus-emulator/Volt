@@ -8,7 +8,7 @@ import { PanelBody } from '../panel-body/panel-body.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 
-interface HeightEditorProps extends LivePanelProps {
+interface HeightEditorProps extends Omit<LivePanelProps, 'topic'> {
   readonly title: string;
   readonly advice: string;
   readonly height: number;

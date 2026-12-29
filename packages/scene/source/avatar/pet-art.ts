@@ -16,6 +16,7 @@ import { type ColorPalette, readColorPalettes, recolorPalette } from './recolor-
 
 const HEAD_TAGS = new Set(['head', 'hair']);
 const SADDLE_TAG = 'saddle';
+const RIDER_LAYER = 10;
 const STILL_POSTURE = 'std';
 const DEAD_POSTURE = 'ded';
 const PORTRAIT_ROTATION = 2;
@@ -23,7 +24,7 @@ const SHADOW = { tint: 0xffffff, alpha: 48 / 255, blend: 'normal' } as const;
 
 export interface PetPose {
   readonly figure: PetFigure;
-  readonly pet: Pick<Avatar, 'bodyRotation' | 'headRotation' | 'petPosture'>;
+  readonly pet: Pick<Avatar, 'bodyRotation' | 'headRotation' | 'isRidden' | 'petPosture'>;
   readonly gesture: string | undefined;
   readonly postureFrame: number;
   readonly gestureFrame: number;
@@ -36,6 +37,11 @@ interface PetArtOptions {
   readonly postures: AnimationNumbers;
   readonly gestures: AnimationNumbers;
   readonly palettes: ReadonlyMap<number, ColorPalette>;
+}
+
+export interface PosedPet {
+  readonly behindRider: readonly SpriteImage[];
+  readonly beforeRider: readonly SpriteImage[];
 }
 
 interface PosedLayer {
@@ -78,9 +84,15 @@ export class PetArt {
     return mergeLayers(this.#poseStill(figure));
   }
 
-  pose(pose: PetPose): readonly SpriteImage[] {
-    return this.#poseLayers(pose).map(({ image }) => image);
+  pose(pose: PetPose): PosedPet {
+    const layers = this.#poseLayers(pose);
+    const isBeforeRider = ({ depth }: PosedLayer): boolean => pose.pet.isRidden && depth > RIDER_LAYER;
+    return {
+      behindRider: layers.filter((layer) => !isBeforeRider(layer)).map(({ image }) => image),
+      beforeRider: layers.filter(isBeforeRider).map(({ image }) => image),
+    };
   }
+
   countFramesToChange(pose: PetPose): number {
     const { animations } = this.#options.art;
     const { gestureFrame, postureFrame } = pose;
@@ -93,7 +105,12 @@ export class PetArt {
   #poseStill(figure: string): readonly PosedLayer[] {
     return this.#poseLayers({
       figure: readPetFigure(figure),
-      pet: { bodyRotation: PORTRAIT_ROTATION, headRotation: PORTRAIT_ROTATION, petPosture: STILL_POSTURE },
+      pet: {
+        bodyRotation: PORTRAIT_ROTATION,
+        headRotation: PORTRAIT_ROTATION,
+        isRidden: false,
+        petPosture: STILL_POSTURE,
+      },
       gesture: undefined,
       postureFrame: 0,
       gestureFrame: 0,
@@ -105,7 +122,7 @@ export class PetArt {
     const layers = art.directions.get(chooseDirection(art, pose.pet.bodyRotation)) ?? [];
     return layers
       .map(({ tag }, layerIndex) => {
-        const isHidden = tag === SADDLE_TAG && pose.pet.petPosture === 'lay';
+        const isHidden = tag === SADDLE_TAG && (pose.pet.isRidden || pose.pet.petPosture === 'lay');
         return isHidden ? undefined : this.#poseLayer(pose, layerIndex, HEAD_TAGS.has(tag));
       })
       .filter((layer) => layer !== undefined)

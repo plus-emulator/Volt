@@ -2,10 +2,11 @@ import { type Avatar, isMoving, locate, type Position } from '@volt/world';
 import { alignToPose, findFrameStart, readClockFrame } from '../animation-clock.ts';
 import { measureDepth, projectPosition } from '../projection.ts';
 import type { Sprite } from '../sprite.ts';
-import type { PetArt } from './pet-art.ts';
+import type { PetArt, PosedPet } from './pet-art.ts';
 import { readPetFigure } from './pet-figure.ts';
 import { AVATAR_DEPTH, placeShadow } from './place-avatar.ts';
 
+const RIDER_CLEARANCE = 0.001;
 const GESTURE_MILLISECONDS = 3000;
 
 interface Gesture {
@@ -13,6 +14,11 @@ interface Gesture {
   readonly startFrame: number;
   readonly endsAt: number;
 }
+
+const surroundRider = (body: Sprite, beforeRider: Sprite['images']): readonly Sprite[] => [
+  { ...body, depth: body.depth + RIDER_CLEARANCE },
+  { ...body, depth: body.depth - RIDER_CLEARANCE, images: beforeRider },
+];
 
 export class PetActor {
   #pet: Avatar;
@@ -93,16 +99,19 @@ export class PetActor {
     this.#newGesture = undefined;
   }
 
-  #place(art: PetArt, images: Sprite['images']): readonly Sprite[] {
+  #place(art: PetArt, { beforeRider, behindRider }: PosedPet): readonly Sprite[] {
     const { x, y } = projectPosition(this.#position);
     const shadow = art.findShadow(this.#pet);
     const body: Sprite = {
       x: Math.round(x),
       y: Math.round(y),
       depth: measureDepth(this.#position) + AVATAR_DEPTH,
-      images,
+      images: behindRider,
       owner: { kind: 'avatar', roomIndex: this.#pet.roomIndex },
     };
-    return shadow ? [placeShadow(this.#position, shadow), body] : [body];
+    return [
+      ...(shadow ? [placeShadow(this.#position, shadow)] : []),
+      ...(this.#pet.isRidden ? surroundRider(body, beforeRider) : [body]),
+    ];
   }
 }

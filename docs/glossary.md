@@ -237,3 +237,14 @@ Use these words in names. Do not use the words in the last column for the same t
 | photo layer     | A photo effect with its strength on one photo      | selection          |
 | room picture    | The small picture of a room in the navigator       | thumbnail          |
 | video screen    | Furniture that plays a video from YouTube          | television, TV     |
+| rider           | An avatar that sits on a horse                     | jockey             |
+| horse           | A pet that can wear a saddle and carry a rider     | pony               |
+| treatment       | Furniture that is used up to change a pet          | pet product        |
+| coat            | The colour of the body of a horse                  | body dye           |
+| plant           | A pet that grows from a seed and stays in place    | monsterplant       |
+| seed            | Furniture that becomes a plant                     | egg                |
+| plant rarity    | How special a plant or seed is, from 0 to 11       | level              |
+| potion          | A treatment for a plant                            | supplement         |
+| partner         | The second plant when two plants breed             | mate               |
+| nest            | Furniture in which two pets breed                  | breeding box       |
+| effect stage    | One effect in a short row, such as a splash        | phase              |

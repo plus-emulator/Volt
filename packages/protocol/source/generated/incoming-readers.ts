@@ -103,6 +103,7 @@ import type {
   Habbicon,
   HabbiconSet,
   OwnHabbicon,
+  BredSeed,
   IncomingPacket,
 } from './incoming-packets.ts';
 
@@ -740,6 +741,16 @@ const readHabbiconSet = (reader: PacketReader): HabbiconSet => ({
 const readOwnHabbicon = (reader: PacketReader): OwnHabbicon => ({
   id: reader.readInteger(),
   state: reader.readInteger(),
+});
+
+const readBredSeed = (reader: PacketReader): BredSeed => ({
+  furnitureId: reader.readInteger(),
+  typeId: reader.readInteger(),
+  className: reader.readString(),
+  ownerId: reader.readInteger(),
+  ownerName: reader.readString(),
+  rarity: reader.readInteger(),
+  hasMutation: reader.readBoolean(),
 });
 
 type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
@@ -2670,5 +2681,48 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
       3163,
       (reader) => ({ kind: 'avatarUsedHabbicon', roomIndex: reader.readInteger(), habbiconId: reader.readInteger() }),
     ],
+
+    [
+      2270,
+      (reader) => ({
+        kind: 'horseChanged',
+        roomIndex: reader.readInteger(),
+        petId: reader.readInteger(),
+        typeId: reader.readInteger(),
+        paletteNumber: reader.readInteger(),
+        color: reader.readString(),
+        breedNumber: reader.readInteger(),
+        parts: reader.readList(readPetPart),
+        hasSaddle: reader.readBoolean(),
+        isRidden: reader.readBoolean(),
+      }),
+    ],
+
+    [
+      2017,
+      (reader) => ({
+        kind: 'plantChanged',
+        roomIndex: reader.readInteger(),
+        petId: reader.readInteger(),
+        canBreed: reader.readBoolean(),
+        canHarvest: reader.readBoolean(),
+        canRevive: reader.readBoolean(),
+        hasBreedingPermission: reader.readBoolean(),
+      }),
+    ],
+
+    [
+      490,
+      (reader) => ({
+        kind: 'petTreated',
+        petId: reader.readInteger(),
+        accountId: reader.readInteger(),
+        treatment: reader.readInteger(),
+      }),
+    ],
+
+    [1127, (reader) => ({ kind: 'petsBred', seed: readBredSeed(reader), secondSeed: readBredSeed(reader) })],
+
+    [473, (reader) => ({ kind: 'nestRefused', reason: reader.readInteger() })],
   ],
 );

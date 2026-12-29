@@ -1,11 +1,20 @@
 import type { Avatar as AvatarEntry } from '@volt/protocol';
-import { type Avatar, FloorPlan, type PlacementRefusal, type Room, type RoomRefusal, StackingMap } from '@volt/world';
+import {
+  type Avatar,
+  findRiddenPet,
+  FloorPlan,
+  type PlacementRefusal,
+  type Room,
+  type RoomRefusal,
+  StackingMap,
+} from '@volt/world';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 import { EXPRESSION_NAMES } from './expression-names.ts';
 import { readAvatarStatus, readPetGesture, readSignNumber } from './read-avatar-status.ts';
 import { readRoomPolicies } from './read-room-policies.ts';
 import { readSpeech } from './read-speech.ts';
 
+const JUMP_EXPRESSION = 10;
 const WRONG_PASSWORD_ERROR = -100_002;
 const REFUSALS_BY_REASON: Readonly<Record<number, RoomRefusal>> = { 1: 'full', 4: 'banned', 5: 'blocked' };
 export const PLACEMENT_TOPIC = 'furni_placement_error';
@@ -17,6 +26,11 @@ const PLACEMENT_REFUSALS: Readonly<Record<string, PlacementRefusal>> = {
 const PET_REFUSALS: Readonly<Record<number, PlacementRefusal>> = { 1: 'petsForbidden', 2: 'petsLimited', 4: 'blocked' };
 const ZOOMED_WALL_STEPS = 16;
 const STANDARD_WALL_STEPS = 32;
+
+const readPetState = (details: AvatarEntry['details']): Pick<Avatar, 'canBreed' | 'isRidden' | 'petPosture'> =>
+  details.kind === 'pet'
+    ? { petPosture: details.posture, isRidden: details.isRidden, canBreed: details.canBreed }
+    : { petPosture: '', isRidden: false, canBreed: false };
 
 const readAvatar = ({
   accountId,
@@ -45,17 +59,24 @@ const readAvatar = ({
   isRoomGroupMember: 'roomGroupRole' in details && details.roomGroupRole > 0,
   danceNumber: 0,
   effectNumber: 0,
+  effectDelay: 0,
   carriedItemId: 0,
   isAsleep: false,
   isTyping: false,
+  isJumping: false,
   position: { x, y, z },
   step: undefined,
   posture: 'stand',
-  petPosture: 'posture' in details ? details.posture : '',
+  ...readPetState(details),
   postureHeight: 0,
   headRotation: rotation,
   bodyRotation: rotation,
 });
+
+const freeRiddenPet = (room: Room, rider: Avatar | undefined): void => {
+  const pet = rider && findRiddenPet(room.avatars, rider);
+  if (pet) room.changeAvatar(pet.roomIndex, { isRidden: false });
+};
 
 const keepActivity = (avatar: Avatar, known: Avatar | undefined): Avatar => {
   if (known?.accountId !== avatar.accountId) return avatar;
@@ -128,19 +149,24 @@ const ROOM_PACKET_APPLIERS: PacketAppliers<Room> = {
     }
   },
   avatarExpressed: (room, { expression, roomIndex }) => {
+    room.changeAvatar(roomIndex, { isJumping: expression === JUMP_EXPRESSION });
     const name = EXPRESSION_NAMES[expression];
     if (name) room.perform({ kind: 'expression', roomIndex, expression: { name, signNumber: undefined } });
   },
   avatarUsedHabbicon: (room, { habbiconId, roomIndex }) => room.perform({ kind: 'habbicon', roomIndex, habbiconId }),
   avatarDanced: (room, { dance, roomIndex }) => room.changeAvatar(roomIndex, { danceNumber: dance }),
-  avatarGotEffect: (room, { effect, roomIndex }) => room.changeAvatar(roomIndex, { effectNumber: effect }),
+  avatarGotEffect: (room, { delay, effect, roomIndex }) =>
+    room.changeAvatar(roomIndex, { effectNumber: effect, effectDelay: delay }),
   avatarFellAsleep: (room, { isAsleep, roomIndex }) => room.changeAvatar(roomIndex, { isAsleep }),
   avatarCarriedItem: (room, { itemId, roomIndex }) => room.changeAvatar(roomIndex, { carriedItemId: itemId }),
   avatarTyped: (room, { roomIndex, typing }) => room.changeAvatar(roomIndex, { isTyping: typing === 1 }),
   avatarChangedFigure: (room, { achievementScore, figure, gender, motto, roomIndex }) =>
     room.changeAvatar(roomIndex, { achievementScore, figure, gender, motto }),
   avatarChangedGroup: (room, { groupId, groupName, roomIndex }) => room.changeAvatar(roomIndex, { groupId, groupName }),
-  avatarRemoved: (room, { roomIndex }) => room.removeAvatar(roomIndex),
+  avatarRemoved: (room, { roomIndex }) => {
+    freeRiddenPet(room, room.avatars.get(roomIndex));
+    room.removeAvatar(roomIndex);
+  },
   avatarSpoke: (room, packet) => room.speak(packet.roomIndex, readSpeech(packet, 'talk')),
   avatarShouted: (room, packet) => room.speak(packet.roomIndex, readSpeech(packet, 'shout')),
   avatarWhispered: (room, packet) => room.speak(packet.roomIndex, readSpeech(packet, 'whisper')),

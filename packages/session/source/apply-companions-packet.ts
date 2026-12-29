@@ -3,17 +3,10 @@ import type { Companions, OwnedCompanion } from '@volt/world';
 import { BOT_SETTINGS } from './bot-settings.ts';
 import { readBotSpeech } from './bot-speech.ts';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { readPetCondition } from './read-pet-condition.ts';
+import { writePetFigure } from './write-pet-figure.ts';
 
 const BREEDING_TRICK = 46;
-
-const writePetFigure = ({ color, paletteNumber, parts, typeId }: OwnedPet): string =>
-  [
-    typeId,
-    paletteNumber,
-    color,
-    parts.length,
-    ...parts.flatMap((part) => [part.layerNumber, part.partNumber, part.paletteNumber]),
-  ].join(' ');
 
 const readPet = (pet: OwnedPet): OwnedCompanion => ({
   kind: 'pet',
@@ -32,7 +25,7 @@ const COMPANIONS_PACKET_APPLIERS: PacketAppliers<Companions> = {
   petAdded: (companions, { pet }) => companions.add(readPet(pet)),
   petRemoved: (companions, { petId }) => companions.remove({ kind: 'pet', id: petId }),
   botsListed: (companions, { bots }) => companions.list('bot', bots.map(readBot)),
-  petDescribed: (companions, condition) => companions.describePet(condition),
+  petDescribed: (companions, condition) => companions.describePet(readPetCondition(condition)),
   petTricksListed: (companions, { learnedTricks, petId, tricks }) =>
     companions.listTricks({
       petId,

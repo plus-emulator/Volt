@@ -5,6 +5,7 @@ import type { Notice } from '../fading-notice/fading-notice.tsx';
 import type { ProgressControls } from '../progress-controls.ts';
 import { describeGroupNews } from './describe-group-news.ts';
 import { describeMessage } from './describe-message.ts';
+import { describePetNews } from './describe-pet-news.ts';
 import { describeProgressNews } from './describe-progress-news.ts';
 import { describeMute, describeReportNews } from './describe-safety-news.ts';
 
@@ -38,6 +39,7 @@ const NOTICE_DESCRIBERS: NoticeDescribers = {
   muted: ({ seconds }) => ({ message: describeMute(seconds) }),
   report: ({ news }) => ({ message: describeReportNews(news) }),
   friendOnline: ({ name }) => ({ message: `${name} is online.` }),
+  pet: ({ news }) => ({ message: describePetNews(news) }),
   group: ({ name, news }) => ({ message: describeGroupNews(news, name) }),
   progress: (content, { progress }) => describeProgressNews(content, progress),
   achieved: async ({ badgeCode }, { badges }) => {

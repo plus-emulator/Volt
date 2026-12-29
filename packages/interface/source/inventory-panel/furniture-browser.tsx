@@ -1,6 +1,7 @@
 import type { OwnedFurniture } from '@volt/world';
 import { createMemo, createSignal, type Element as SolidElement, onSettled, Show } from 'solid-js';
 import type { BuildingControls } from '../building-controls.ts';
+import { describePlantRarity } from '../describe-plant-rarity.ts';
 import { followSource } from '../follow-source.ts';
 import { TextField } from '../text-field/text-field.tsx';
 import styles from './furniture-browser.module.css';
@@ -15,6 +16,9 @@ interface FurnitureBrowserProps {
   readonly children: (stack: () => FurnitureStack) => SolidElement;
   readonly onChoose: (stack: FurnitureStack) => void;
 }
+
+const describeSeed = ({ seedRarity }: OwnedFurniture): string =>
+  seedRarity === undefined ? '' : `Rarity: ${describePlantRarity(seedRarity)}`;
 
 export const FurnitureBrowser = (props: FurnitureBrowserProps) => {
   const { inventory, loadDescriber, requestInventory } = props.building;
@@ -49,7 +53,11 @@ export const FurnitureBrowser = (props: FurnitureBrowserProps) => {
         </div>
       </Show>
       <Show when={selectedStack()}>
-        {(stack) => <StackDetails title={describer()(stack().top).title}>{props.children(stack)}</StackDetails>}
+        {(stack) => (
+          <StackDetails title={describer()(stack().top).title} text={describeSeed(stack().top)}>
+            {props.children(stack)}
+          </StackDetails>
+        )}
       </Show>
     </div>
   );

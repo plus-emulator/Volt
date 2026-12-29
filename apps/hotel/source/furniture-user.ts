@@ -16,6 +16,7 @@ type Use = (furniture: TouchedFurniture, art: FurnitureArt) => void;
 const RESTING_DICE_STATES = new Set(['', '0', '100']);
 const TROPHY_LINE_SEPARATOR = '\t';
 const WALK_HEIGHT_CLASS = 'tile_walkmagic';
+const HORSE_CLASS = 'horse_';
 const SCORE_STEPS: Readonly<Record<string, number>> = { dec: 1, inc: 2 };
 const RESET_SCORE = 3;
 const START_CLOCK = 1;
@@ -44,15 +45,16 @@ export class FurnitureUser {
       moodLight: () => contents.openMoodLight(),
       musicPlayer: this.#show('musicPlayer'),
       note: ({ id }) => contents.openNote(id),
-      oneTimeUse: (box) => {
-        if (this.#isOwn(box.id)) this.#show('oneTimeUse')(box);
-      },
+      oneTimeUse: this.#showToOwner('oneTimeUse'),
+      petTreatment: (treatment, { name }) =>
+        this.#showToOwner(name.startsWith(HORSE_CLASS) ? 'horseTreatment' : 'plantTreatment')(treatment),
       photo: this.#show('photo'),
       recolorable: this.#showToBuilders('recolorable'),
       recyclerBox: this.#show('recyclerBox'),
       scoreboard: (scoreboard) => {
         if (!(scoreboard.layerTag in SCORE_STEPS)) furniture.use(scoreboard, RESET_SCORE);
       },
+      seed: this.#showToOwner('seed'),
       stackHeight: (tile, { name }) =>
         this.#showToBuilders(name.startsWith(WALK_HEIGHT_CLASS) ? 'walkHeight' : 'stackHeight')(tile),
       trophy: ({ id }) => this.#readTrophy(id),
@@ -89,6 +91,12 @@ export class FurnitureUser {
   #showToBuilders(topic: LiveTopic): (furniture: TouchedFurniture) => void {
     return (furniture) => {
       if (this.#options.room.canBuild) this.#show(topic)(furniture);
+    };
+  }
+
+  #showToOwner(topic: LiveTopic): (furniture: TouchedFurniture) => void {
+    return (furniture) => {
+      if (this.#isOwn(furniture.id)) this.#show(topic)(furniture);
     };
   }
 

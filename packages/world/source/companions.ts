@@ -11,6 +11,16 @@ export interface OwnedCompanion extends CompanionReference {
   readonly level: number;
 }
 
+export interface PlantCondition {
+  readonly rarity: number;
+  readonly secondsToGrow: number;
+  readonly secondsToLive: number;
+  readonly longestSecondsToLive: number;
+  readonly canBreed: boolean;
+  readonly canRevive: boolean;
+  readonly hasBreedingPermission: boolean;
+}
+
 export interface PetCondition {
   readonly id: number;
   readonly level: number;
@@ -23,6 +33,9 @@ export interface PetCondition {
   readonly fullHappiness: number;
   readonly scratches: number;
   readonly ageInDays: number;
+  readonly hasSaddle: boolean;
+  readonly canEveryoneRide: boolean;
+  readonly plant: PlantCondition | undefined;
 }
 
 export interface PetTricks {
@@ -44,6 +57,7 @@ type CompanionsById = ReadonlyMap<number, OwnedCompanion>;
 export class Companions {
   readonly #ownedByKind = new Map<CompanionReference['kind'], CompanionsById>();
   readonly #listeners = new Set<() => void>();
+  #watchedPetId = 0;
   #petCondition: PetCondition | undefined;
   #petTricks: PetTricks | undefined;
   #botSpeech: BotSpeech | undefined;
@@ -86,7 +100,12 @@ export class Companions {
     this.list(kind, remaining);
   }
 
+  watchPet(petId: number): void {
+    this.#watchedPetId = petId;
+  }
+
   describePet(petCondition: PetCondition): void {
+    if (petCondition.id !== this.#watchedPetId) return;
     this.#petCondition = petCondition;
     this.#announce();
   }

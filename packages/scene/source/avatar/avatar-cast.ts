@@ -4,6 +4,7 @@ import { AvatarActor } from './avatar-actor.ts';
 import type { AvatarEffect } from './avatar-effect.ts';
 import type { AvatarMarks } from './avatar-marks.ts';
 import type { Dance } from './dance.ts';
+import { planEffect } from './effect-stages.ts';
 import type { FigureArt } from './figure-art.ts';
 import type { HabbiconArt } from './habbicon-art.ts';
 import { PetActor } from './pet-actor.ts';
@@ -173,9 +174,14 @@ export class AvatarCast {
 
   async #applyEffect(actor: AvatarActor): Promise<void> {
     const { effectNumber } = actor.avatar;
-    const effect = effectNumber > 0 ? await this.#artSource.loadEffect(effectNumber) : undefined;
+    const stages = await Promise.all(
+      planEffect(actor.playedEffectNumber, actor.avatar).map(async (stage) => ({
+        ...stage,
+        effect: stage.effectNumber > 0 ? await this.#artSource.loadEffect(stage.effectNumber) : undefined,
+      })),
+    );
     if (actor.avatar.effectNumber !== effectNumber) return;
-    actor.applyEffect(effect);
+    actor.playEffect(stages);
     this.#onChange();
   }
 

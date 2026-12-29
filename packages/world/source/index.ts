@@ -51,6 +51,7 @@ export {
   type OwnedCompanion,
   type PetCondition,
   type PetTricks,
+  type PlantCondition,
 } from './companions.ts';
 export {
   type Conversation,
@@ -60,6 +61,7 @@ export {
 } from './conversations.ts';
 export type { DailyTask } from './daily-task.ts';
 export { type Earning, EARNING_SOURCES, type EarningSource } from './earnings.ts';
+export type { NestRefusal, PetNews, PlantTreatment } from './pet-news.ts';
 export { type PluginMessage, PluginMessages } from './plugin-messages.ts';
 export {
   changeTiles,
@@ -199,6 +201,7 @@ export {
   type ReportVerdict,
 } from './reports.ts';
 export { type PrizeLevel, Recycler, type RecyclerPrize, type RecyclerStatus } from './recycler.ts';
+export { findRiddenPet, isRiding } from './riding.ts';
 export { Room } from './room.ts';
 export * from './room-events.ts';
 export type {
@@ -229,6 +232,7 @@ export { type Craftable, EMPTY_WORKBENCH, type Ingredient, type WorkbenchContent
 export { type RunningVideo, type Video, VideoScreen } from './video-screen.ts';
 export { canWalkUnder } from './walk-height.ts';
 export { type TargetedOffer, TargetedOffers } from './targeted-offers.ts';
+export * from './treatments.ts';
 export { Trade, type TradeEnding, type TradeSide } from './trade.ts';
 export type { TalentLevel, TalentStatus, TalentTask } from './talent-track.ts';
 export { listAreaTiles, spanTiles, type TileArea } from './tile-area.ts';

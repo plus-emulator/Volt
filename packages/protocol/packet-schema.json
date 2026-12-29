@@ -562,6 +562,15 @@
     "OwnHabbicon": {
       "id": "integer",
       "state": "integer"
+    },
+    "BredSeed": {
+      "furnitureId": "integer",
+      "typeId": "integer",
+      "className": "string",
+      "ownerId": "integer",
+      "ownerName": "string",
+      "rarity": "integer",
+      "hasMutation": "boolean"
     }
   },
   "incoming": {
@@ -2795,6 +2804,52 @@
         "roomIndex": "integer",
         "habbiconId": "integer"
       }
+    },
+    "horseChanged": {
+      "header": 2270,
+      "fields": {
+        "roomIndex": "integer",
+        "petId": "integer",
+        "typeId": "integer",
+        "paletteNumber": "integer",
+        "color": "string",
+        "breedNumber": "integer",
+        "parts": "PetPart[]",
+        "hasSaddle": "boolean",
+        "isRidden": "boolean"
+      }
+    },
+    "plantChanged": {
+      "header": 2017,
+      "fields": {
+        "roomIndex": "integer",
+        "petId": "integer",
+        "canBreed": "boolean",
+        "canHarvest": "boolean",
+        "canRevive": "boolean",
+        "hasBreedingPermission": "boolean"
+      }
+    },
+    "petTreated": {
+      "header": 490,
+      "fields": {
+        "petId": "integer",
+        "accountId": "integer",
+        "treatment": "integer"
+      }
+    },
+    "petsBred": {
+      "header": 1127,
+      "fields": {
+        "seed": "BredSeed",
+        "secondSeed": "BredSeed"
+      }
+    },
+    "nestRefused": {
+      "header": 473,
+      "fields": {
+        "reason": "integer"
+      }
     }
   },
   "outgoing": {
@@ -4644,6 +4699,46 @@
         "friendId": "integer",
         "habbiconId": "integer",
         "confirmationId": "integer"
+      }
+    },
+    "ridePet": {
+      "header": 2138,
+      "fields": {
+        "petId": "integer",
+        "isMounting": "boolean"
+      }
+    },
+    "toggleRidingPolicy": {
+      "header": 2510,
+      "fields": {
+        "petId": "integer"
+      }
+    },
+    "takeOffSaddle": {
+      "header": 1374,
+      "fields": {
+        "petId": "integer"
+      }
+    },
+    "treatPet": {
+      "header": 633,
+      "fields": {
+        "furnitureId": "integer",
+        "petId": "integer"
+      }
+    },
+    "toggleBreedingPermission": {
+      "header": 1083,
+      "fields": {
+        "petId": "integer"
+      }
+    },
+    "breedPlants": {
+      "header": 3656,
+      "fields": {
+        "state": "integer",
+        "petId": "integer",
+        "partnerId": "integer"
       }
     }
   }

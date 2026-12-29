@@ -664,6 +664,16 @@ export interface OwnHabbicon {
   readonly state: number;
 }
 
+export interface BredSeed {
+  readonly furnitureId: number;
+  readonly typeId: number;
+  readonly className: string;
+  readonly ownerId: number;
+  readonly ownerName: string;
+  readonly rarity: number;
+  readonly hasMutation: boolean;
+}
+
 export interface LoginAcceptedPacket {
   readonly kind: 'loginAccepted';
   readonly accountId: number;
@@ -2637,6 +2647,47 @@ export interface AvatarUsedHabbiconPacket {
   readonly habbiconId: number;
 }
 
+export interface HorseChangedPacket {
+  readonly kind: 'horseChanged';
+  readonly roomIndex: number;
+  readonly petId: number;
+  readonly typeId: number;
+  readonly paletteNumber: number;
+  readonly color: string;
+  readonly breedNumber: number;
+  readonly parts: readonly PetPart[];
+  readonly hasSaddle: boolean;
+  readonly isRidden: boolean;
+}
+
+export interface PlantChangedPacket {
+  readonly kind: 'plantChanged';
+  readonly roomIndex: number;
+  readonly petId: number;
+  readonly canBreed: boolean;
+  readonly canHarvest: boolean;
+  readonly canRevive: boolean;
+  readonly hasBreedingPermission: boolean;
+}
+
+export interface PetTreatedPacket {
+  readonly kind: 'petTreated';
+  readonly petId: number;
+  readonly accountId: number;
+  readonly treatment: number;
+}
+
+export interface PetsBredPacket {
+  readonly kind: 'petsBred';
+  readonly seed: BredSeed;
+  readonly secondSeed: BredSeed;
+}
+
+export interface NestRefusedPacket {
+  readonly kind: 'nestRefused';
+  readonly reason: number;
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -2910,4 +2961,9 @@ export type IncomingPacket =
   | UnreadForumsCountedPacket
   | HabbiconsListedPacket
   | OwnHabbiconsListedPacket
-  | AvatarUsedHabbiconPacket;
+  | AvatarUsedHabbiconPacket
+  | HorseChangedPacket
+  | PlantChangedPacket
+  | PetTreatedPacket
+  | PetsBredPacket
+  | NestRefusedPacket;

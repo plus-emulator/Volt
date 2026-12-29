@@ -12,8 +12,10 @@ import { OneTimeUsePanel } from '../one-time-use-panel/one-time-use-panel.tsx';
 import { PhotoPanel } from '../photo-panel/photo-panel.tsx';
 import { RecolorPanel } from '../recolor-panel/recolor-panel.tsx';
 import { RecyclerBoxPanel } from '../recycler-box-panel/recycler-box-panel.tsx';
+import { SeedPanel } from '../seed-panel/seed-panel.tsx';
 import { StackHeightPanel } from '../stack-height-panel/stack-height-panel.tsx';
 import { WalkHeightPanel } from '../stack-height-panel/walk-height-panel.tsx';
+import { TreatmentPanel } from '../treatment-panel/treatment-panel.tsx';
 import type { LivePanelProps } from './live-panel-props.ts';
 
 const PANELS: Readonly<Record<LiveTopic, Component<LivePanelProps>>> = {
@@ -22,23 +24,27 @@ const PANELS: Readonly<Record<LiveTopic, Component<LivePanelProps>>> = {
   badgeDisplay: BadgeDisplayPanel,
   engraving: EngravingPanel,
   figureGate: FigureGatePanel,
+  horseTreatment: TreatmentPanel,
   mannequin: MannequinPanel,
   musicPlayer: MusicPanel,
   oneTimeUse: OneTimeUsePanel,
   photo: PhotoPanel,
+  plantTreatment: TreatmentPanel,
   recolorable: RecolorPanel,
   recyclerBox: RecyclerBoxPanel,
+  seed: SeedPanel,
   stackHeight: StackHeightPanel,
   walkHeight: WalkHeightPanel,
 };
 
-interface LivePanelsProps extends Omit<LivePanelProps, 'furnitureId'> {
+interface LivePanelsProps extends Omit<LivePanelProps, 'furnitureId' | 'topic'> {
   readonly content: LiveContent;
 }
 
 export const LivePanels = (props: LivePanelsProps) => (
   <Dynamic
     component={PANELS[props.content.topic]}
+    topic={props.content.topic}
     furnitureId={props.content.furnitureId}
     controls={props.controls}
     canBuild={props.canBuild}

@@ -2,6 +2,7 @@ import type { TradeSide as TradeSideEntry } from '@volt/protocol';
 import type { Trade, TradeEnding, TradeSide } from '@volt/world';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 import { readGroupLook } from './read-group-look.ts';
+import { readSeedRarity } from './read-seed-rarity.ts';
 
 const ENDINGS_BY_REASON: Readonly<Record<number, TradeEnding>> = {
   1: 'forbiddenInHotel',
@@ -24,6 +25,7 @@ const readSide = ({ accountId, credits, furniture }: TradeSideEntry): TradeSide 
     state: state.value,
     wrapping: 0,
     groupLook: readGroupLook(state),
+    seedRarity: readSeedRarity(state),
     canStack,
     canTrade: true,
     canSell: false,

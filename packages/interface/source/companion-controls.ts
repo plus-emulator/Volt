@@ -7,7 +7,19 @@ export interface PetNames {
   readonly nameTrick: (trick: number) => string;
 }
 
+export interface PetCare {
+  readonly mount: (petId: number) => void;
+  readonly dismount: (petId: number) => void;
+  readonly toggleRidingPolicy: (petId: number) => void;
+  readonly takeOffSaddle: (petId: number) => void;
+  readonly treat: (petId: number, furnitureId: number) => void;
+  readonly water: (petId: number) => void;
+  readonly toggleBreedingPermission: (petId: number) => void;
+  readonly breed: (petId: number, partnerId: number) => void;
+}
+
 interface CompanionCommands {
+  readonly care: PetCare;
   readonly requestOwned: (kind: CompanionReference['kind']) => void;
   readonly pickUp: (companion: CompanionReference) => void;
   readonly requestCondition: (petId: number) => void;

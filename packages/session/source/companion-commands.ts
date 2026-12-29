@@ -10,11 +10,20 @@ import {
   encodeRequestPets,
   encodeRequestPetTricks,
   encodeScratchPet,
+  type IncomingPacket,
 } from '@volt/protocol';
 import type { BotSpeech, CompanionReference, Companions, Player, Tile } from '@volt/world';
 import { BOT_SETTINGS } from './bot-settings.ts';
 import { writeBotSpeech } from './bot-speech.ts';
 import type { PacketSender } from './packet-sender.ts';
+import { PetCareCommands } from './pet-care-commands.ts';
+
+const CONDITION_CHANGES: ReadonlySet<IncomingPacket['kind']> = new Set([
+  'horseChanged',
+  'petGainedExperience',
+  'petTreated',
+  'plantChanged',
+]);
 
 interface CompanionOwner {
   readonly companions: Companions;
@@ -22,6 +31,7 @@ interface CompanionOwner {
 }
 
 export class CompanionCommands {
+  readonly care: PetCareCommands;
   readonly #companions: Companions;
   readonly #player: Player;
   readonly #send: PacketSender;
@@ -30,6 +40,7 @@ export class CompanionCommands {
     this.#companions = companions;
     this.#player = player;
     this.#send = send;
+    this.care = new PetCareCommands(send);
   }
 
   readonly requestOwned = (kind: CompanionReference['kind']): void => {
@@ -45,12 +56,14 @@ export class CompanionCommands {
   };
 
   readonly requestCondition = (petId: number): void => {
+    this.#companions.watchPet(petId);
     this.#send(encodeRequestPetCondition({ petId }));
   };
 
-  readonly refreshCondition = (petId: number): void => {
-    if (this.#companions.petCondition?.id === petId) this.requestCondition(petId);
-  };
+  follow(packet: IncomingPacket): void {
+    const hasChanged = CONDITION_CHANGES.has(packet.kind) && 'petId' in packet;
+    if (hasChanged && packet.petId === this.#companions.petCondition?.id) this.requestCondition(packet.petId);
+  }
 
   readonly requestTricks = (petId: number): void => {
     this.#send(encodeRequestPetTricks({ petId }));

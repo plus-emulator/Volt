@@ -1,0 +1,54 @@
+import {
+  encodeBreedPlants,
+  encodeRequestPetCondition,
+  encodeRidePet,
+  encodeScratchPet,
+  encodeTakeOffSaddle,
+  encodeToggleBreedingPermission,
+  encodeToggleRidingPolicy,
+  encodeTreatPet,
+} from '@volt/protocol';
+import type { PacketSender } from './packet-sender.ts';
+
+const START_BREEDING = 0;
+
+export class PetCareCommands {
+  readonly #send: PacketSender;
+
+  constructor(send: PacketSender) {
+    this.#send = send;
+  }
+
+  readonly mount = (petId: number): void => {
+    this.#send(encodeRidePet({ petId, isMounting: true }));
+  };
+
+  readonly dismount = (petId: number): void => {
+    this.#send(encodeRidePet({ petId, isMounting: false }));
+  };
+
+  readonly toggleRidingPolicy = (petId: number): void => {
+    this.#send(encodeToggleRidingPolicy({ petId }));
+  };
+
+  readonly takeOffSaddle = (petId: number): void => {
+    this.#send(encodeTakeOffSaddle({ petId }));
+  };
+
+  readonly treat = (petId: number, furnitureId: number): void => {
+    this.#send(encodeTreatPet({ furnitureId, petId }));
+  };
+
+  readonly water = (petId: number): void => {
+    this.#send(encodeScratchPet({ petId }));
+    this.#send(encodeRequestPetCondition({ petId }));
+  };
+
+  readonly toggleBreedingPermission = (petId: number): void => {
+    this.#send(encodeToggleBreedingPermission({ petId }));
+  };
+
+  readonly breed = (petId: number, partnerId: number): void => {
+    this.#send(encodeBreedPlants({ state: START_BREEDING, petId, partnerId }));
+  };
+}

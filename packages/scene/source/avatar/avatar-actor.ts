@@ -1,4 +1,4 @@
-import { type Avatar, type Expression, isMoving, locate, type Position, type Speech } from '@volt/world';
+import { type Avatar, type Expression, isMoving, isRiding, locate, type Position, type Speech } from '@volt/world';
 import { CLOCK_FRAMES_PER_POSE, findFrameStart, readClockFrame } from '../animation-clock.ts';
 import type { Sprite, SpriteImage } from '../sprite.ts';
 import { type AvatarEffect, listEffectFrames } from './avatar-effect.ts';
@@ -7,6 +7,7 @@ import { type AvatarMarks, findNapChange, placeHeart, placeNapMark, placeTypingM
 import { AvatarMood } from './avatar-mood.ts';
 import { type BodyPose, poseActions } from './body-pose.ts';
 import type { Dance } from './dance.ts';
+import { EffectPlayer, type PlayedEffect } from './effect-player.ts';
 import type { FigureArt } from './figure-art.ts';
 import type { HabbiconArt } from './habbicon-art.ts';
 import { findGroundShift, placeAvatar, placeShadow } from './place-avatar.ts';
@@ -19,10 +20,10 @@ const DIRECTION_COUNT = 8;
 export class AvatarActor {
   readonly #mood = new AvatarMood();
   readonly #habbicon = new AvatarHabbicon();
+  readonly #effects = new EffectPlayer();
   #avatar: Avatar;
   #art: FigureArt | undefined;
   #dance: Dance = [];
-  #effect: AvatarEffect | undefined;
   #newSpeech: Speech | undefined;
   #newExpression: Expression | undefined;
   #signNumber: number | undefined;
@@ -42,6 +43,10 @@ export class AvatarActor {
   get equippedFigure(): EquippedFigure {
     const { carriedItemId, figure } = this.#avatar;
     return { figure, carriedItemId, signNumber: this.#signNumber };
+  }
+
+  get playedEffectNumber(): number {
+    return this.#effects.effectNumber;
   }
 
   get position(): Position {
@@ -71,8 +76,8 @@ export class AvatarActor {
     this.#nextChangeAt = 0;
   }
 
-  applyEffect(effect: AvatarEffect | undefined): void {
-    this.#effect = effect;
+  playEffect(stages: readonly PlayedEffect[]): void {
+    this.#effects.start(stages);
     this.#nextChangeAt = 0;
   }
 
@@ -96,6 +101,7 @@ export class AvatarActor {
     this.#position = locate(this.#avatar, now);
     this.#updateMood(now);
     this.#habbicon.update(now);
+    this.#effects.update(now);
     if (!this.#art) {
       this.#nextChangeAt = Number.POSITIVE_INFINITY;
       return;
@@ -117,6 +123,14 @@ export class AvatarActor {
     this.#nextChangeAt = isPlaying ? Math.min(nextFrameAt, this.#findQuietChange(now)) : this.#findQuietChange(now);
   }
 
+  get #effect(): AvatarEffect | undefined {
+    return this.#effects.effect;
+  }
+
+  get #isUpright(): boolean {
+    return this.#avatar.posture === 'stand' || this.#avatar.posture === 'walk';
+  }
+
   get #headDirection(): number {
     const { bodyRotation, headRotation, isAsleep, posture } = this.#avatar;
     const expression = this.#mood.expression?.name;
@@ -125,14 +139,13 @@ export class AvatarActor {
   }
 
   #findDanceFrame(frameNumber: number): BodyPose | undefined {
-    const isUpright = this.#avatar.posture === 'stand' || this.#avatar.posture === 'walk';
-    return isUpright && !this.#effect?.hasBodyPose && !this.#mood.expression
+    return this.#isUpright && !this.#effect?.hasBodyPose && !this.#mood.expression
       ? this.#dance[frameNumber % this.#dance.length]
       : undefined;
   }
 
   #listEffectFrames(): readonly PosedFrame[] {
-    return this.#effect ? listEffectFrames(this.#effect, this.#avatar.posture) : [];
+    return this.#effect ? listEffectFrames(this.#effect, this.#avatar) : [];
   }
 
   #turn(rotation: number): number {
@@ -171,7 +184,7 @@ export class AvatarActor {
   #place(images: readonly SpriteImage[], effectFrame: PosedFrame): readonly Sprite[] {
     const shadow = this.#art?.shadow;
     const body = placeAvatar(this.#avatar, this.#position, images);
-    const hasShadow = this.#avatar.posture === 'stand' || this.#avatar.posture === 'walk';
+    const hasShadow = this.#isUpright && !isRiding(this.#avatar);
     const sprites = this.#effect
       ? placeEffect(this.#effect, {
           body,
@@ -185,7 +198,11 @@ export class AvatarActor {
 
   #findQuietChange(now: number): number {
     if (isMoving(this.#avatar, now)) return now;
-    const moodChange = Math.min(this.#mood.findNextChange(this.#avatar, now), this.#habbicon.findNextChange(now));
-    return this.#avatar.isAsleep ? Math.min(moodChange, findNapChange(now)) : moodChange;
+    return Math.min(
+      this.#mood.findNextChange(this.#avatar, now),
+      this.#habbicon.findNextChange(now),
+      this.#effects.nextChangeAt,
+      this.#avatar.isAsleep ? findNapChange(now) : Number.POSITIVE_INFINITY,
+    );
   }
 }

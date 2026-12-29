@@ -1,4 +1,5 @@
 import type { GroupNews } from './group.ts';
+import type { PetNews } from './pet-news.ts';
 import type { ProgressNews } from './progress.ts';
 import type { ReportNews, ReportVerdict } from './reports.ts';
 
@@ -26,6 +27,7 @@ export type Announcement =
   | { readonly kind: 'report'; readonly news: ReportNews }
   | { readonly kind: 'reportAnswered'; readonly verdict: ReportVerdict }
   | { readonly kind: 'achieved'; readonly badgeCode: string }
+  | { readonly kind: 'pet'; readonly news: PetNews }
   | { readonly kind: 'group'; readonly news: GroupNews; readonly name: string }
   | { readonly kind: 'progress'; readonly news: ProgressNews; readonly subject: string };
 

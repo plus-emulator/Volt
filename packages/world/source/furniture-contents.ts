@@ -68,12 +68,15 @@ export type LiveTopic =
   | 'badgeDisplay'
   | 'engraving'
   | 'figureGate'
+  | 'horseTreatment'
   | 'mannequin'
   | 'musicPlayer'
   | 'oneTimeUse'
   | 'photo'
+  | 'plantTreatment'
   | 'recolorable'
   | 'recyclerBox'
+  | 'seed'
   | 'stackHeight'
   | 'walkHeight';
 

@@ -7,6 +7,7 @@ export interface OwnedFurniture extends FurnitureReference {
   readonly state: string;
   readonly wrapping: number;
   readonly groupLook: GroupLook | undefined;
+  readonly seedRarity: number | undefined;
   readonly canStack: boolean;
   readonly canTrade: boolean;
   readonly canSell: boolean;
@@ -15,9 +16,18 @@ export interface OwnedFurniture extends FurnitureReference {
 
 const POSTER_CATEGORY = 6;
 
-export const findStackKey = ({ canStack, category, groupLook, id, kind, state, typeId }: OwnedFurniture): string => {
+export const findStackKey = ({
+  canStack,
+  category,
+  groupLook,
+  id,
+  kind,
+  seedRarity,
+  state,
+  typeId,
+}: OwnedFurniture): string => {
   if (!canStack) return `${id}`;
-  const look = category === POSTER_CATEGORY ? state : (groupLook?.id ?? '');
+  const look = category === POSTER_CATEGORY ? state : (groupLook?.id ?? seedRarity ?? '');
   return `${kind}:${typeId}:${look}`;
 };
 

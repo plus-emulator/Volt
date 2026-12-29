@@ -198,11 +198,11 @@ export class HotelSession {
     if (packet.kind === 'doorOpened') this.#enterOpenedRoom(packet);
     if (packet.kind === 'roomEntered' || packet.kind === 'roomChanged') this.#requestRoomDetails(packet.roomId);
     if (packet.kind === 'pluginMessageReceived') this.#options.world.pluginMessages.receive(packet);
-    if (packet.kind === 'petGainedExperience') this.companions.refreshCondition(packet.petId);
     if (packet.kind === 'homeRoomChosen') this.#arriveAtHome(packet.homeRoomId);
     if (packet.kind === 'groupFounded') this.#showFoundedGroup(packet);
     applyPacket(this.#options.world, packet);
     this.community.follow(packet);
+    this.companions.follow(packet);
     this.music.follow(packet.kind);
     this.progress.follow(packet.kind);
   }

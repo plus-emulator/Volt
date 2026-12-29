@@ -26,9 +26,13 @@ export interface Avatar extends AvatarPlacement {
   readonly achievementScore: number;
   readonly danceNumber: number;
   readonly effectNumber: number;
+  readonly effectDelay: number;
   readonly carriedItemId: number;
   readonly isAsleep: boolean;
   readonly isTyping: boolean;
+  readonly isJumping: boolean;
+  readonly isRidden: boolean;
+  readonly canBreed: boolean;
 }
 
 export interface Expression {

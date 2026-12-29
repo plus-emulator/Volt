@@ -1,7 +1,7 @@
 import type { PetNames } from '@volt/interface';
 
 const SECTION_SEPARATOR = '\f';
-const HORSE_TYPE = 15;
+const INDIVIDUAL_TYPES = new Set([15, 16]);
 
 export const loadPetNames = async (url: string): Promise<PetNames> => {
   const response = await fetch(url);
@@ -16,7 +16,7 @@ export const loadPetNames = async (url: string): Promise<PetNames> => {
     nameBreed,
     nameFigure: (figure) => {
       const [typeId = 0, paletteNumber = 0] = figure.split(' ').map(Number);
-      return typeId === HORSE_TYPE ? nameType(typeId) : nameBreed(typeId, paletteNumber);
+      return INDIVIDUAL_TYPES.has(typeId) ? nameType(typeId) : nameBreed(typeId, paletteNumber);
     },
     nameTrick: (trick) => trickNames[trick] ?? '',
   };

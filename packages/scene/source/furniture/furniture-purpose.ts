@@ -15,10 +15,12 @@ export type FurniturePurpose =
   | 'musicPlayer'
   | 'note'
   | 'oneTimeUse'
+  | 'petTreatment'
   | 'photo'
   | 'recolorable'
   | 'recyclerBox'
   | 'scoreboard'
+  | 'seed'
   | 'stackHeight'
   | 'trophy'
   | 'video'
@@ -48,7 +50,9 @@ export const PURPOSES_BY_LOGIC: Readonly<Record<string, FurniturePurpose>> = {
   furniture_jukebox: 'musicPlayer',
   furniture_lovelock: 'friendLock',
   furniture_mannequin: 'mannequin',
+  furniture_monsterplant_seed: 'seed',
   furniture_one_way_door: 'gate',
+  furniture_pet_customization: 'petTreatment',
   furniture_present: 'gift',
   furniture_purchasable_clothing: 'oneTimeUse',
   furniture_recolorable: 'recolorable',
