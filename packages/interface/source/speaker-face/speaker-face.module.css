@@ -9,7 +9,7 @@
     box-sizing: border-box;
     inline-size: var(--face-width);
     padding-block-end: 0.0625rem;
-    border-inline-end: 0.0625rem solid var(--color-bubble-border);
+    border-inline-end: var(--face-divider, none);
     border-radius: calc(var(--radius-bubble) - 0.0625rem) 0 0 calc(var(--radius-bubble) - 0.0625rem);
     background: var(--shirt-color);
     overflow: hidden;

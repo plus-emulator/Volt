@@ -27,12 +27,7 @@ export const SelectionCards = (props: SelectionCardsProps) => (
       <Show when={props.selection.avatar()}>
         {(target) => (
           <Show when={target().kind === 'player'} fallback={<CompanionCard target={target()} controls={props} />}>
-            <AvatarCard
-              target={target()}
-              people={props}
-              loadFigureImage={props.view.loadFigureImage}
-              onClose={props.selection.deselect}
-            />
+            <AvatarCard target={target()} people={props} view={props.view} onClose={props.selection.deselect} />
           </Show>
         )}
       </Show>

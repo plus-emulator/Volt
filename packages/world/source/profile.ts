@@ -42,16 +42,15 @@ const NO_RELATIONSHIPS: readonly RelationshipSummary[] = [];
 
 export class Profile {
   #shown: PlayerProfile | undefined;
-  #relationshipsOwnerId = 0;
-  #relationships = NO_RELATIONSHIPS;
+  readonly #relationshipsByAccount = new Map<number, readonly RelationshipSummary[]>();
   readonly #listeners = new Set<() => void>();
 
   get shown(): PlayerProfile | undefined {
     return this.#shown;
   }
 
-  get relationships(): readonly RelationshipSummary[] {
-    return this.#relationshipsOwnerId === this.#shown?.accountId ? this.#relationships : NO_RELATIONSHIPS;
+  findRelationships(accountId: number): readonly RelationshipSummary[] {
+    return this.#relationshipsByAccount.get(accountId) ?? NO_RELATIONSHIPS;
   }
 
   subscribe(listener: () => void): () => void {
@@ -66,8 +65,7 @@ export class Profile {
   }
 
   listRelationships(accountId: number, relationships: readonly RelationshipSummary[]): void {
-    this.#relationshipsOwnerId = accountId;
-    this.#relationships = relationships;
+    this.#relationshipsByAccount.set(accountId, relationships);
     this.#announce();
   }
 

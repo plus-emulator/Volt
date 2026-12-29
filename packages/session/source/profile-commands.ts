@@ -1,4 +1,4 @@
-import { encodeOpenProfile, encodeRequestRelationships, encodeRequestWornBadges } from '@volt/protocol';
+import { encodeOpenProfile, encodeRequestRelationships } from '@volt/protocol';
 import type { PacketSender } from './packet-sender.ts';
 
 export class ProfileCommands {
@@ -10,7 +10,9 @@ export class ProfileCommands {
 
   readonly open = (accountId: number): void => {
     this.#send(encodeOpenProfile({ accountId, canOpen: true }));
+  };
+
+  readonly requestRelationships = (accountId: number): void => {
     this.#send(encodeRequestRelationships({ accountId }));
-    this.#send(encodeRequestWornBadges({ accountId }));
   };
 }

@@ -1,6 +1,7 @@
 @layer components {
   .bubble {
     --face-width: 1.625rem;
+    --face-divider: 0.0625rem solid var(--color-bubble-border);
 
     position: absolute;
     inset-block-start: 100%;

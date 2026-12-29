@@ -41,6 +41,7 @@ interface StageSources {
 
 export interface RoomStage {
   readonly furnitureSounds: RoomScene['furnitureSounds'];
+  readonly openPanel: (name: PanelName) => void;
   readonly panelRequest: Accessor<PanelRequest | undefined>;
   readonly building: BuildingControls;
   readonly contents: ContentsControls;
@@ -93,6 +94,7 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
   });
   return {
     building: createBuildingControls({ inventory, session, builder, user, loadDescriber }),
+    openPanel,
     panelRequest,
     furnitureSounds: scene.furnitureSounds,
     contents: createContentsControls({ ...sources, scene, user, openPanel }),

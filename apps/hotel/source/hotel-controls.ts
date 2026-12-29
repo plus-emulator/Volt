@@ -27,6 +27,14 @@ export interface ControlSources {
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
 }
 
+const createSafetyControls = ({ session, settings, world }: ControlSources): HotelControls['safety'] => ({
+  reports: world.reports,
+  blockList: world.blockList,
+  chatHistory: world.chatHistory,
+  commands: session.safety,
+  loadTopicTexts: () => loadMessageTexts(`${settings.assetUrl}/packed/report-topics.txt`),
+});
+
 export const createHotelControls = (sources: ControlSources): HotelControls => {
   const { artSources, connection, figure, session, settings, stage, world } = sources;
   const { assetUrl, imageUrl } = settings;
@@ -52,22 +60,20 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     groups,
     moderation: session.moderation,
     music: session.music,
-    navigation: createNavigatorControls({ ...world, session, imageUrl }),
+    navigation: createNavigatorControls({ ...world, session, imageUrl, openPanel: stage.openPanel }),
     openFloorPreview: (container) => openFloorPreview(container, { artSources, room: world.room }),
     ownership: session.ownership,
     panelRequest: stage.panelRequest,
     picking: stage.picking,
     player: world.player,
     preferences: createPreferenceControls({ session, bubbleUrl: `${assetUrl}/packed/bubbles` }),
-    profile: { profile: world.profile, open: session.profile.open },
-    room: world.room,
-    safety: {
-      reports: world.reports,
-      blockList: world.blockList,
-      chatHistory: world.chatHistory,
-      commands: session.safety,
-      loadTopicTexts: () => loadMessageTexts(`${assetUrl}/packed/report-topics.txt`),
+    profile: {
+      profile: world.profile,
+      open: session.profile.open,
+      requestRelationships: session.profile.requestRelationships,
     },
+    room: world.room,
+    safety: createSafetyControls(sources),
     selection: stage.selection,
     progress: createProgressControls(sources, { badges, shop: shopControls.shop }),
     ...shopControls,

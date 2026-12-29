@@ -1,4 +1,4 @@
-import { createEffect, createSignal, For, Show } from 'solid-js';
+import { createEffect, For, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -7,10 +7,9 @@ import styles from './navigator-panel.module.css';
 import { RoomSections } from './room-sections.tsx';
 
 const TYPING_PAUSE_MILLISECONDS = 250;
-const POPULAR_CATEGORY = 'hotel_view';
 const CATEGORIES = [
   { code: 'official_view', title: 'Public' },
-  { code: POPULAR_CATEGORY, title: 'All rooms' },
+  { code: 'hotel_view', title: 'All rooms' },
   { code: 'roomads_view', title: 'Events' },
   { code: 'myworld_view', title: 'My world' },
 ];
@@ -21,33 +20,36 @@ interface RoomBrowserProps {
 }
 
 export const RoomBrowser = (props: RoomBrowserProps) => {
-  const { enterRoom, navigator, searchRooms } = props.controls;
-  const [category, setCategory] = createSignal(POPULAR_CATEGORY);
-  const [query, setQuery] = createSignal('');
+  const { changeSearch, enterRoom, navigator, search, searchRooms } = props.controls;
   const foundRooms = followSource(navigator, (source) => source.foundRooms);
   const homeRoomId = followSource(navigator, (source) => source.homeRoomId);
-  const findShownRooms = () => (foundRooms()?.category === category() ? foundRooms() : undefined);
+  const findShownRooms = () => (foundRooms()?.category === search().category ? foundRooms() : undefined);
 
-  createEffect(
-    () => ({ category: category(), query: query() }),
-    (search) => {
-      const timer = setTimeout(() => searchRooms(search), search.query === '' ? 0 : TYPING_PAUSE_MILLISECONDS);
-      return () => clearTimeout(timer);
-    },
-  );
+  createEffect(search, (wanted) => {
+    const timer = setTimeout(() => searchRooms(wanted), wanted.query === '' ? 0 : TYPING_PAUSE_MILLISECONDS);
+    return () => clearTimeout(timer);
+  });
 
   return (
     <div class={styles['navigator']}>
       <div class={styles['buttons']}>
         <For each={CATEGORIES}>
           {({ code, title }) => (
-            <PushButton isPressed={category() === code} onPress={() => setCategory(code)}>
+            <PushButton
+              isPressed={search().category === code}
+              onPress={() => changeSearch({ ...search(), category: code })}
+            >
               {title}
             </PushButton>
           )}
         </For>
       </div>
-      <TextField type="search" label="Search rooms" onInput={setQuery} />
+      <TextField
+        type="search"
+        label="Search rooms"
+        text={search().query}
+        onInput={(query) => changeSearch({ ...search(), query })}
+      />
       <div class={styles['results']}>
         <Show when={findShownRooms()} fallback={<p>Loading rooms…</p>}>
           {(shownRooms) => <RoomSections sections={shownRooms().sections} onEnterRoom={enterRoom} />}

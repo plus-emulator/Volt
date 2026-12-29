@@ -8,20 +8,21 @@ import { followSource } from '../follow-source.ts';
 import { FriendButton } from '../friend-button/friend-button.tsx';
 import { Panel } from '../panel/panel.tsx';
 import type { PeopleControls } from '../people-controls.ts';
+import { PushButton } from '../push-button/push-button.tsx';
+import { RelationshipList } from '../relationship-list/relationship-list.tsx';
 import type { RoomView } from '../room-view.ts';
 import { ProfileFacts } from './profile-facts.tsx';
 import { ProfileGroups } from './profile-groups.tsx';
 import styles from './profile-panel.module.css';
-import { RelationshipList } from './relationship-list.tsx';
 
 interface ProfilePanelProps {
   readonly shown: PlayerProfile;
   readonly people: Pick<PeopleControls, 'badges' | 'friends' | 'groups' | 'player' | 'profile' | 'safety'>;
   readonly view: RoomView;
+  readonly onBrowseRooms: (ownerName: string) => void;
 }
 
 export const ProfilePanel = (props: ProfilePanelProps) => {
-  const relationships = followSource(props.people.profile.profile, (profile) => profile.relationships);
   const ownId = followSource(props.people.player, ({ details }) => details?.id);
   return (
     <Panel title={props.shown.name} onClose={() => props.people.profile.profile.close()}>
@@ -36,8 +37,9 @@ export const ProfilePanel = (props: ProfilePanelProps) => {
           <ProfileFacts shown={props.shown} />
         </div>
         <BadgeRow accountId={props.shown.accountId} controls={props.people.badges} />
-        <Show when={props.shown.accountId !== ownId()}>
-          <ButtonRow>
+        <ButtonRow>
+          <PushButton onPress={() => props.onBrowseRooms(props.shown.name)}>Rooms</PushButton>
+          <Show when={props.shown.accountId !== ownId()}>
             <FriendButton
               accountId={props.shown.accountId}
               playerName={props.shown.name}
@@ -49,12 +51,12 @@ export const ProfilePanel = (props: ProfilePanelProps) => {
               controls={props.people.safety}
               friends={props.people.friends.friends}
             />
-          </ButtonRow>
-        </Show>
+          </Show>
+        </ButtonRow>
         <RelationshipList
-          relationships={relationships()}
+          accountId={props.shown.accountId}
+          controls={props.people.profile}
           loadPortrait={props.view.loadPortrait}
-          onOpenProfile={props.people.profile.open}
         />
         <ProfileGroups groups={props.shown.groups} controls={props.people.groups} />
       </div>
