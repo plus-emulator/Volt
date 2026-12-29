@@ -21,7 +21,7 @@ interface OwnAvatarMenuProps {
 }
 
 export const OwnAvatarMenu = (props: OwnAvatarMenuProps) => {
-  const { avatar, contributions, profile } = props.people;
+  const { avatar, contributions, player, profile } = props.people;
   const [submenu, setSubmenu] = createSignal<'dances' | 'expressions' | 'signs' | undefined>();
   const isCarrying = followCarriedItem(props.people);
   return (
@@ -46,10 +46,10 @@ export const OwnAvatarMenu = (props: OwnAvatarMenuProps) => {
         }
       >
         <Match when={submenu() === 'expressions'}>
-          <ExpressionButtons posture={props.target.posture} controls={avatar} />
+          <ExpressionButtons player={player} posture={props.target.posture} controls={avatar} />
         </Match>
         <Match when={submenu() === 'dances'}>
-          <DanceButtons danceNumber={props.target.danceNumber} onDance={avatar.dance} />
+          <DanceButtons player={player} danceNumber={props.target.danceNumber} onDance={avatar.dance} />
         </Match>
         <Match when={submenu() === 'signs'}>
           <SignButtons onShow={(signNumber) => avatar.express({ name: 'sign', signNumber })} />

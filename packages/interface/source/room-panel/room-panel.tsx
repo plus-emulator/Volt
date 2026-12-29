@@ -13,6 +13,7 @@ import { OwnerTabs } from './owner-tabs.tsx';
 import { FavouriteButtons } from './favourite-buttons.tsx';
 import { RoomRating } from './room-rating.tsx';
 import { RoomSafetyButtons } from './room-safety-buttons.tsx';
+import { RoomShortcuts } from './room-shortcuts.tsx';
 import { RunningEvent } from './running-event.tsx';
 import styles from './room-panel.module.css';
 
@@ -24,6 +25,7 @@ interface RoomPanelProps {
   readonly player: Player;
   readonly reputation: RoomReputationControls;
   readonly room: Room;
+  readonly onOpenChatHistory: () => void;
   readonly onReport: () => void;
   readonly onEditFloor: () => void;
   readonly onClose: () => void;
@@ -43,6 +45,7 @@ export const RoomPanel = (props: RoomPanelProps) => {
         </Show>
         <FavouriteButtons navigation={props.navigation} roomId={props.room.visit.roomId} />
         <RoomRating controls={props.reputation} player={props.player} />
+        <RoomShortcuts roomId={props.room.visit.roomId} onOpenChatHistory={props.onOpenChatHistory} />
         <RunningEvent controls={props.events} room={props.room} />
         <RoomSafetyButtons
           controls={props.ownership}

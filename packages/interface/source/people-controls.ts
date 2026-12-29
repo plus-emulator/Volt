@@ -1,4 +1,5 @@
 import type { Player, Room } from '@volt/world';
+import type { AnnouncementControls } from './announcement-controls.ts';
 import type { AvatarControls } from './avatar-controls.ts';
 import type { BadgeControls } from './badge-controls.ts';
 import type { ChatField } from './chat-field.ts';
@@ -12,6 +13,7 @@ import type { StaffControls } from './staff-controls.ts';
 import type { TradeControls } from './trade-controls.ts';
 
 export interface PeopleControls {
+  readonly announcements: AnnouncementControls;
   readonly room: Room;
   readonly player: Player;
   readonly avatar: AvatarControls;

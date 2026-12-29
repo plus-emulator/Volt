@@ -63,6 +63,10 @@
     overflow-wrap: anywhere;
   }
 
+  .carried {
+    margin: 0;
+  }
+
   .score {
     display: flex;
     justify-content: space-between;

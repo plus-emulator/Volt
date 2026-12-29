@@ -59,6 +59,7 @@ export const RoomPanels = (props: RoomPanelsProps) => (
         <RoomPanel
           {...props}
           events={props.shop.events}
+          onOpenChatHistory={() => props.onToggle('safety')}
           onReport={() => props.safety.reports.start({ kind: 'room', roomId: props.visit.roomId })}
           onEditFloor={() => props.onToggle('floor')}
           onClose={() => props.onToggle('room')}
