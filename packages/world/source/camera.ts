@@ -136,8 +136,16 @@ export class Camera extends Subscribable<[CameraChange]> {
     this.announce({ kind: 'described' });
   };
 
-  override announce(change: CameraChange): void {
-    super.announce(change);
+  confirmPoster(): void {
+    this.announce({ kind: 'posterBought' });
+  }
+
+  refusePoster(): void {
+    this.announce({ kind: 'posterRefused' });
+  }
+
+  answerPublishing(isPublished: boolean, secondsToWait: number): void {
+    this.announce(isPublished ? { kind: 'published' } : { kind: 'publishingRefused', secondsToWait });
   }
 
   #empty(): void {

@@ -1,8 +1,18 @@
-import type { Camera } from '@volt/world';
+import { type Camera, findPrintId, type PhotoReply, readPhotoDetails } from '@volt/world';
 import { createApplier } from './packet-appliers.ts';
-import { readPhotoReply } from './read-photo-reply.ts';
 
 const DUCKETS = 0;
+
+const readPhotoReply = (details: string): PhotoReply => {
+  const { readText } = readPhotoDetails(details);
+  const path = readText('url');
+  const printId = findPrintId(path);
+  return {
+    requestId: readText('requestId'),
+    shotId: readText('draftId'),
+    print: printId ? { id: printId, path } : undefined,
+  };
+};
 
 export const applyCameraPacket = createApplier<Camera>({
   cameraPriced: (camera, { posterCredits, posterPoints, publishingPoints }) =>
@@ -16,8 +26,7 @@ export const applyCameraPacket = createApplier<Camera>({
     if (isSaved) camera.saveRoomPicture();
     else camera.refuse(isLimitReached);
   },
-  posterBought: (camera) => camera.announce({ kind: 'posterBought' }),
-  alertShown: (camera) => camera.announce({ kind: 'posterRefused' }),
-  publishingAnswered: (camera, { isPublished, secondsToWait }) =>
-    camera.announce(isPublished ? { kind: 'published' } : { kind: 'publishingRefused', secondsToWait }),
+  posterBought: (camera) => camera.confirmPoster(),
+  alertShown: (camera) => camera.refusePoster(),
+  publishingAnswered: (camera, { isPublished, secondsToWait }) => camera.answerPublishing(isPublished, secondsToWait),
 });
