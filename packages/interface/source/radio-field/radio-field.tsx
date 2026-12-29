@@ -13,7 +13,11 @@ export const RadioField = <Value extends string | number>(props: RadioFieldProps
   return (
     <fieldset class={styles['field']} disabled={props.isDisabled}>
       <legend class={styles['title']}>{props.title}</legend>
-      <div class={styles['options']} data-in-row={props.isInRow ? '' : undefined}>
+      <div
+        class={styles['options']}
+        data-in-row={props.isInRow ? '' : undefined}
+        data-has-icons={props.options.some(({ icon }) => icon) ? '' : undefined}
+      >
         <For each={props.options}>
           {({ icon, title, value }) => (
             <label class={checkStyles['field']} title={icon && title}>

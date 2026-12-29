@@ -2,13 +2,6 @@
   .group {
     display: grid;
     gap: 0.5rem;
-    padding-block-start: 0.5rem;
-    border-block-start: 0.0625rem solid var(--color-field-border);
-
-    &:first-child {
-      padding-block-start: 0;
-      border-block-start: 0;
-    }
   }
 
   .checks {

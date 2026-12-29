@@ -10,6 +10,28 @@ const FAR = 64;
 const HIGHEST = 8000;
 const HUNDREDTH = 0.01;
 
+const MOVES = [
+  { value: 0, title: 'Not at all' },
+  { value: 4, title: '↗ Up right', icon: 'move-0' },
+  { value: 8, title: '→ Right', icon: 'move-1' },
+  { value: 5, title: '↘ Down right', icon: 'move-2' },
+  { value: 9, title: '↓ Down', icon: 'move-3' },
+  { value: 6, title: '↙ Down left', icon: 'move-4' },
+  { value: 10, title: '← Left', icon: 'move-5' },
+  { value: 7, title: '↖ Up left', icon: 'move-6' },
+  { value: 11, title: '↑ Up', icon: 'move-7' },
+  { value: 2, title: '↘ or ↖', icon: 'move-diag' },
+  { value: 3, title: '↗ or ↙', icon: 'move-vrt' },
+  { value: 1, title: 'In a random direction', icon: 'move-rnd' },
+];
+
+const TURNS = [
+  { value: 0, title: 'Not at all' },
+  { value: 1, title: 'Clockwise', icon: 'turn-cw' },
+  { value: 2, title: 'Counterclockwise', icon: 'turn-ccw' },
+  { value: 3, title: 'In a random direction' },
+];
+
 const signalFields = [
   check(0, 'Send a signal for each piece of furniture'),
   check(1, 'Send a signal for each avatar'),
@@ -36,29 +58,7 @@ export const FURNITURE_ACTION_BOXES: WiredDescriptions = {
     furniture(),
     snapshotButton,
   ),
-  4: describe(
-    'Move and turn furniture',
-    choice(
-      0,
-      'Move',
-      listOptions([
-        'Not at all',
-        'In a random direction',
-        '↘ or ↖',
-        '↗ or ↙',
-        '↗ Up right',
-        '↘ Down right',
-        '↙ Down left',
-        '↖ Up left',
-        '→ Right',
-        '↓ Down',
-        '← Left',
-        '↑ Up',
-      ]),
-    ),
-    choice(1, 'Turn', listOptions(['Not at all', 'Clockwise', 'Counterclockwise', 'In a random direction'])),
-    furniture(),
-  ),
+  4: describe('Move and turn furniture', choice(0, 'Move', MOVES), choice(1, 'Turn', TURNS), furniture()),
   11: describe('Furniture chases avatars', furniture()),
   12: describe('Furniture flees from avatars', furniture()),
   13: describe(

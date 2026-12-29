@@ -38,8 +38,8 @@ const NOTICE_STYLES = [
 const TURNS = [
   { value: -1, title: 'Not at all' },
   ...DIRECTIONS,
-  { value: 9, title: 'Clockwise' },
-  { value: 10, title: 'Counterclockwise' },
+  { value: 9, title: 'Clockwise', icon: 'turn-cw' },
+  { value: 10, title: 'Counterclockwise', icon: 'turn-ccw' },
 ];
 
 const LOG_LEVELS = listOptions(['Information', 'Warning', 'Error', 'Debugging']);

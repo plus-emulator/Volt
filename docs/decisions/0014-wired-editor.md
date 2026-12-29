@@ -12,6 +12,8 @@ The hotel sends the allowed sources, the usual settings and the most furniture a
 
 A list of chosen furniture appears only while a visible source asks for it. PlusEMU drops a save with more than the allowed furniture without an answer, so the form never exceeds the limit.
 
+Few choices are radio buttons and sources are a row with arrows, as in the official window. "Ready" closes the window when the hotel has saved the box. A refusal keeps it open.
+
 A box without a description shows a short explanation, because an emulator can be newer than the client.
 
 PlusEMU reports what Wired moves and switches in two batched packets, 2401 and 63. A move brings its own duration, so a step now holds one. Curves, jumps and overshooting are read and drawn as straight moves.

@@ -19,3 +19,7 @@ The images are small. The first room uses 15 of them, so one file of 16 KB saves
 ## Controls grow on touch screens
 
 Controls are 24 pixels high for a mouse, as in the official client, and 44 pixels high for a finger.
+
+## Panels bring their own art
+
+`pnpm pack:panel-art <folder with bundles> <output folder>` writes `wired.css` and `furniture.css`. They hold art that only the Wired editor or the dialogs of furniture show, such as the trophy plaques and the sticky note. The client adds such a stylesheet when the first panel of its kind opens, so the first room does not load it.

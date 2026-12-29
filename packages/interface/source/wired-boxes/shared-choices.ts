@@ -6,7 +6,7 @@ export const LARGEST_INTEGER = 2_147_483_647;
 
 export const TEAMS = listOptions(['Red', 'Green', 'Blue', 'Yellow'], 1);
 
-export const DIRECTIONS = listOptions([
+export const DIRECTIONS = [
   '↗ Up right',
   '→ Right',
   '↘ Down right',
@@ -15,7 +15,7 @@ export const DIRECTIONS = listOptions([
   '← Left',
   '↖ Up left',
   '↑ Up',
-]);
+].map((title, value) => ({ value, title, icon: `move-${value}` }));
 
 export const COMPARISONS = listOptions(['Lower than', 'Equal to', 'Higher than']);
 

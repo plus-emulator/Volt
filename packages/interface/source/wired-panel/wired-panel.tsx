@@ -1,6 +1,7 @@
 import type { WiredBox } from '@volt/world';
-import { For, Show } from 'solid-js';
+import { createEffect, For, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import { LinkButton } from '../link-button/link-button.tsx';
 import { Panel } from '../panel/panel.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { findDescription } from '../wired-boxes/find-description.ts';
@@ -9,8 +10,9 @@ import type { WiredControls } from '../wired-controls.ts';
 import { CategoryFields } from './category-fields.tsx';
 import { PickFields } from './pick-fields.tsx';
 import { WiredForm } from './wired-form.ts';
+import { WiredHeading } from './wired-heading.tsx';
 import styles from './wired-panel.module.css';
-import { WiredReplyText } from './wired-reply-text.tsx';
+import { WiredRefusalText } from './wired-refusal-text.tsx';
 
 interface WiredPanelProps {
   readonly picking: RoomPicking;
@@ -25,19 +27,25 @@ export const WiredPanel = (props: WiredPanelProps) => {
   const description = findDescription(box);
   const canChange = followSource(wired, (source) => source.canChange);
   if (box.suggestions.variablesHash !== undefined) controls.refreshVariables(box.suggestions.variablesHash);
+  const reply = followSource(wired, (source) => source.reply);
+  createEffect(reply, (received) => {
+    if (received?.kind === 'saved') wired.close();
+  });
   return (
-    <Panel title={description.title} onClose={wired.close}>
+    <Panel title="Wired" onClose={wired.close}>
       <div class={styles['box']}>
+        <WiredHeading category={box.category} title={description.title} />
         <fieldset class={styles['fields']} disabled={!canChange()}>
           <For each={description.fields}>{(Field) => <Field form={form} />}</For>
-          <CategoryFields form={form} description={description} />
           <PickFields form={form} description={description} canChange={canChange()} />
+          <CategoryFields form={form} description={description} />
         </fieldset>
-        <WiredReplyText wired={wired} />
+        <WiredRefusalText reply={reply()} />
         <Show when={canChange()} fallback={<p class={styles['hint']}>You can look at this box but not change it.</p>}>
+          <LinkButton onPress={() => form.change(box.usualSettings)}>Usual settings</LinkButton>
           <div class={styles['buttons']}>
-            <PushButton onPress={() => controls.save(box, form.settings())}>Save</PushButton>
-            <PushButton onPress={() => form.change(box.usualSettings)}>Usual settings</PushButton>
+            <PushButton onPress={() => controls.save(box, form.settings())}>Ready</PushButton>
+            <PushButton onPress={wired.close}>Cancel</PushButton>
           </div>
         </Show>
       </div>

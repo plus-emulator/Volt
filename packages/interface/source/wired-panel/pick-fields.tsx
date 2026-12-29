@@ -51,7 +51,7 @@ export const PickFields = (props: PickFieldsProps) => {
       {({ list, title }) => (
         <div class={styles['picks']} data-list={list}>
           <span class={styles['count']}>
-            {title}: {form.settings()[list].length} of {form.box.mostPicks}
+            {title} [{form.settings()[list].length}/{form.box.mostPicks}]
           </span>
           <PushButton
             isPressed={activeList() === list}

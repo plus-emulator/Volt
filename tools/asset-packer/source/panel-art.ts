@@ -20,7 +20,7 @@ export const PANEL_ART: readonly PanelArt[] = [
         name: `wired-${category}`,
         sheet: `wired_type_icons_icon_${category}`,
       })),
-      ...WIRED_MOVES.map((move) => ({ name: `move-${move}`, sheet: `wired_styles_illumina_move_${move}` })),
+      ...WIRED_MOVES.map((move) => ({ name: `move-${move}`, sheet: `wired_styles_volter_move_${move}` })),
       ...WIRED_TURNS.map((turn) => ({ name: `turn-${turn}`, sheet: `wired_styles_illumina_rotate_${turn}` })),
     ],
   },

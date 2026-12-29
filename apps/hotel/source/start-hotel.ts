@@ -1,6 +1,7 @@
 import { ChatField, type ConnectionStatus, createContributions, showHotelInterface } from '@volt/interface';
 import { HotelSession } from '@volt/session';
 import { createSignal } from 'solid-js';
+import { addPanelArt } from './add-panel-art.ts';
 import { addStylesheet } from './add-stylesheet.ts';
 import { createArtSources } from './create-art-sources.ts';
 import { createFigureControls } from './figure-controls.ts';
@@ -19,6 +20,8 @@ export const startHotel = async (container: Element): Promise<void> => {
   addStylesheet(`${assetUrl}/packed/skin.css`);
   const address = new URLSearchParams(location.search);
   const world = createHotelWorld();
+  addPanelArt(world.wired, ({ opened }) => opened !== undefined, `${assetUrl}/packed/wired.css`);
+  addPanelArt(world.contents, ({ shown }) => shown !== undefined, `${assetUrl}/packed/furniture.css`);
   const names = loadFurnitureNames(`${assetUrl}/packed/furniture-names.txt`);
   const loadDescriber = () =>
     loadFurnitureDescriber({ names, titlesUrl: `${assetUrl}/packed/furniture-titles.txt`, iconUrl: furnitureIconUrl });

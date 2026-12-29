@@ -1,6 +1,7 @@
 import { onCleanup, Show } from 'solid-js';
-import { SelectField } from '../select-field/select-field.tsx';
+import { StepField } from '../step-field/step-field.tsx';
 import type { SourceKind, WiredField, WiredForm } from '../wired-panel/wired-form.ts';
+import { ChoiceField } from './choice-field.tsx';
 import type { Options } from './plain-fields.tsx';
 
 interface SourceSlots {
@@ -67,7 +68,7 @@ const source =
   (kind: SourceKind, slot: number, title: string): WiredField =>
   (props) => (
     <Show when={listSources(props.form, kind, slot).length > 1}>
-      <SelectField
+      <StepField
         title={title}
         options={listSources(props.form, kind, slot)}
         value={props.form.readSource(kind, slot)}
@@ -109,7 +110,7 @@ export const holder =
   (title: string, field: HolderField): WiredField =>
   (props) => (
     <>
-      <SelectField
+      <ChoiceField
         title={title}
         options={listHolders(field.holders)}
         value={props.form.readNumber(field.at)}

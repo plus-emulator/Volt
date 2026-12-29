@@ -1,7 +1,7 @@
 import { Match, Show, Switch } from 'solid-js';
 import { CheckField } from '../check-field/check-field.tsx';
-import { NumberField } from '../number-field/number-field.tsx';
-import { SelectField } from '../select-field/select-field.tsx';
+import { RadioField } from '../radio-field/radio-field.tsx';
+import { SliderField } from '../slider-field/slider-field.tsx';
 import type { WiredDescription } from '../wired-boxes/wired-description.ts';
 import type { WiredForm } from './wired-form.ts';
 
@@ -42,18 +42,18 @@ interface CategoryFieldsProps {
 export const CategoryFields = (props: CategoryFieldsProps) => (
   <Switch>
     <Match when={props.form.box.category === 'action' && !props.description.isImmediate}>
-      <NumberField
-        title="Wait before it runs, in seconds"
-        least={0}
+      <SliderField
+        title="Wait in seconds"
         most={LONGEST_DELAY_SECONDS}
-        step={EXACT_STEP_SECONDS}
+        step={1 / HALVES_PER_SECOND}
+        exactStep={EXACT_STEP_SECONDS}
         value={readDelay(props.form.settings().delay)}
         onChange={(seconds) => props.form.change({ delay: Math.round(writeDelay(seconds)) })}
       />
     </Match>
     <Match when={props.form.box.category === 'condition'}>
       <Show when={props.form.box.quantified > 0}>
-        <SelectField
+        <RadioField
           title="The condition is true if"
           options={nameQuantifiers(props.form.box.quantified, props.form.box.isNegative)}
           value={props.form.settings().quantifier}

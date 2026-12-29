@@ -4,6 +4,7 @@ import { CheckField } from '../check-field/check-field.tsx';
 import { NumberField } from '../number-field/number-field.tsx';
 import { SelectField } from '../select-field/select-field.tsx';
 import type { WiredField, WiredForm } from '../wired-panel/wired-form.ts';
+import { ChoiceField } from './choice-field.tsx';
 import type { Options } from './plain-fields.tsx';
 import { type HolderField, HolderSource, listHolders, nameHolder } from './source-fields.tsx';
 
@@ -60,7 +61,7 @@ const VariableHolder = (props: { readonly form: WiredForm; readonly field: Varia
     <Show when={props.field.at !== undefined && { at: props.field.at }}>
       {(position) => (
         <>
-          <SelectField
+          <ChoiceField
             title="Held by"
             options={listHolders(props.field.holders)}
             value={props.form.readNumber(position().at)}
@@ -130,7 +131,7 @@ export const amount = (title: string, field: AmountField): WiredField => {
   const Variable = variable('Variable', { need: 'hasValue', ...field });
   return (props) => (
     <>
-      <SelectField
+      <ChoiceField
         title={title}
         options={AMOUNT_OPTIONS}
         value={props.form.readNumber(field.optionAt)}

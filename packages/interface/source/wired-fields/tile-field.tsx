@@ -46,7 +46,7 @@ export const nearbyTiles =
       props.form.writeNumber(word, props.form.readNumber(word) ^ bit);
     };
     return (
-      <fieldset class={styles['tiles']} aria-label="Tiles around the middle">
+      <fieldset class={styles['tiles']} aria-label="Tiles around the middle" data-wide>
         <For each={TILES}>
           {(tile) => (
             <button

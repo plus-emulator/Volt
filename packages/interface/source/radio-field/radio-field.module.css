@@ -10,17 +10,31 @@
   }
 
   .title {
+    float: inline-start;
+    inline-size: 100%;
     padding: 0;
     font-weight: bold;
   }
 
   .options {
     display: grid;
+    clear: both;
 
     &[data-in-row] {
       display: flex;
       flex-wrap: wrap;
       column-gap: 1rem;
+    }
+
+    &[data-has-icons] {
+      display: grid;
+      grid-template-columns: repeat(4, auto);
+      justify-content: start;
+      gap: 0.125rem 0.75rem;
+
+      & > label:not([title]) {
+        grid-column: 1 / -1;
+      }
     }
   }
 }
