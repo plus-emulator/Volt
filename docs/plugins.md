@@ -152,6 +152,7 @@ A plugin has the same rights as the client. Hotels should load only plugins they
 - The client removes everything a plugin adds when the plugin stops. Most `add`, `watch` and `pick` functions also return a function that removes it earlier.
 - Plugin sounds follow the player's volume for hotel sounds. Browsers allow no sound before the player's first click.
 - Put every text in `texts` and read it with `text`. `%name%` in a text is a value you pass.
+- Give the content of a panel a plain size, with `max-inline-size: 100%`. The content is a column in a panel that stays between the purse and the toolbar. What does not fit scrolls. An element with a fixed `block-size` and a smaller `min-block-size` shrinks first.
 - Use the shared parts, such as `PushButton`, `TabBar` and `SelectField`, so the plugin follows the hotel's theme.
 
 ## Talk to a server part
