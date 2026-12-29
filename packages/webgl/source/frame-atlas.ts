@@ -68,10 +68,14 @@ export class FrameAtlas {
 
   uploadWaitingFrames(deadline: number): void {
     this.#texture ??= this.#createTexture();
+    let startedAt = performance.now();
     for (const [frame, area] of this.#waitingAreas) {
       this.#upload(frame, area);
       this.#waitingAreas.delete(frame);
-      if (performance.now() > deadline) return;
+      const finishedAt = performance.now();
+      const lastUploadTime = finishedAt - startedAt;
+      if (finishedAt + lastUploadTime > deadline) return;
+      startedAt = finishedAt;
     }
   }
 

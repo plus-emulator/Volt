@@ -6,7 +6,9 @@ After the atlas learned to plan before it uploads, the longest frame of a room c
 
 ## A frame uploads until 8 ms of script have passed
 
-The room canvas gives the renderer a deadline 8 ms after the frame began. The atlas uploads one waiting frame after another and stops at the deadline, but always uploads at least one. Frames that spent their time on the scene therefore upload less. A fixed budget of 4 ms per frame was slower, because it also uploaded in frames that were already full.
+The room canvas gives the renderer a deadline 8 ms after the frame began. The atlas uploads one waiting frame after another and always uploads at least one. It stops when the next upload would pass the deadline if it took as long as the last one. Frames that spent their time on the scene therefore upload less. A fixed budget of 4 ms per frame was slower, because it also uploaded in frames that were already full.
+
+The atlas first stopped only once the deadline had passed, so most frames of a room change ran for 8 to 10 ms: the last upload always went past the deadline. With the forecast, frames of 8 to 10 ms in 8 rounds of 12 changes in Chromium slowed four times fell from 204 to 106, and frames over 8 ms fell from 536 to 419. The machine was busy with other work during that run, so frame times and opening times varied too much to compare. Tightening the deadline to 6 ms, with the scene built in portions of 3 ms, removed most of the same frames but opened rooms 22 ms later (81 ms to 103 ms, median of 10 rounds), because every frame uploaded less.
 
 ## The old picture stays until all art is uploaded
 
@@ -27,3 +29,7 @@ We changed rooms as the benchmark does, in 8 alternating rounds of 12 changes in
 ## Left out
 
 Expanding the colours in the shader would remove the work instead of spreading it, but it needs a second texture for the palettes, a palette number in each entry and integer textures. Expanding them in the art worker would double the memory of the art the worker sends. Neither was needed to fit the longest frame into the time of a frame.
+
+Building the scene in portions, with furniture and avatars composed until 4 ms before the upload deadline, did not reduce frames over 8 ms in alternating rounds (3.92 per change against 3.75, and 4.92 against 4.50). Every update still dresses and sorts the whole room, so more updates per change cost more in all. A tighter portion of 3 ms helped only together with the 6 ms deadline, which opened rooms later. Reading art descriptions in the bundle worker was left out because the main thread spends a median of 1 ms (at most 6 ms) on each arriving bundle.
+
+Turning colour indexes into pixels with local variables and one running index took 1.15 times as long as the plain loop, so the loop stays.
