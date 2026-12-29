@@ -1,5 +1,6 @@
 import type { Catalogue, CatalogueOffer, PurchaseRefusal, Warehouse } from '@volt/world';
 import { WAREHOUSE_MODE } from './catalogue-modes.ts';
+import { keepImageName, keepImagePath } from './image-names.ts';
 import { createPanelApplier } from './packet-appliers.ts';
 import { readCatalogueOffer } from './read-catalogue-offer.ts';
 import { readPetNameRefusal } from './read-pet-name-refusal.ts';
@@ -34,9 +35,9 @@ export const applyCataloguePacket = createPanelApplier<CatalogueWorld>({
     chooseCatalogue(world, mode).openPage({
       id: pageId,
       layout,
-      images,
+      images: images.map(keepImageName),
       texts,
-      promotions,
+      promotions: promotions.map((promotion) => ({ ...promotion, imagePath: keepImagePath(promotion.imagePath) })),
       offers: pageOffers,
       chosenOfferId: findChosenOfferId(mode, chosenOfferId, pageOffers),
     });

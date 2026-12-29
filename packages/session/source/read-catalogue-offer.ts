@@ -1,5 +1,6 @@
 import type { CatalogueOffer as OfferEntry, CatalogueProduct as ProductEntry } from '@volt/protocol';
 import type { CatalogueOffer, CatalogueProduct } from '@volt/world';
+import { keepImagePath } from './image-names.ts';
 
 const PRODUCT_KINDS: ReadonlyMap<string, CatalogueProduct['kind']> = new Map([
   ['s', 'floor'],
@@ -27,5 +28,5 @@ export const readCatalogueOffer = (entry: OfferEntry): CatalogueOffer => ({
   clubLevel: entry.clubLevel,
   canGift: entry.canGift,
   canChooseQuantity: entry.canChooseQuantity,
-  imagePath: entry.imagePath,
+  imagePath: keepImagePath(entry.imagePath),
 });
