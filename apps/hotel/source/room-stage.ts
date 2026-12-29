@@ -38,6 +38,7 @@ import { RoomSelection } from './room-selection.ts';
 import { RoomClicks } from './room-clicks.ts';
 import type { RoomCanvas } from './room-canvas.ts';
 import { createRoomView } from './room-view.ts';
+import type { RoomZoom } from './room-zoom.ts';
 
 const NO_PLAYER = 0;
 
@@ -70,7 +71,8 @@ export interface RoomStage {
   readonly heldFurniture: RoomBuilder['heldFurniture'];
   readonly carryFromWarehouse: RoomBuilder['carryFromWarehouse'];
   readonly carryCompanion: (companion: OwnedCompanion) => void;
-  readonly pixelSize: RoomCanvas['pixelSize'];
+  readonly pixelSize: Accessor<number>;
+  readonly zoom: RoomZoom;
   readonly locateViewpoint: RoomCanvas['locateViewpoint'];
   readonly attachTo: (container: Element) => void;
 }
@@ -87,7 +89,7 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
   const { artSources, inventory, player, preferences, room, session, wiredRoom } = sources;
   const [panelRequest, setPanelRequest] = createSignal<PanelRequest>();
   const art = new RoomArt(artSources);
-  const { roomCanvas, view } = createRoomView(room, art);
+  const { roomCanvas, ...viewing } = createRoomView(room, art);
   const { scene } = roomCanvas;
   dressRoom(roomCanvas, wiredRoom);
   roomCanvas.keepInView(() =>
@@ -106,12 +108,14 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
     clicks: new RoomClicks({ ...sources, scene, selection, user }),
     picker,
     roomCanvas,
+    zoom: viewing.zoom,
     builder,
     walkTo: (tile) => session.avatar.walkTo(tile),
     useFurniture: (furniture) => user.use(furniture),
     pointAt: (owner) => selection.pointAt(owner),
   });
   return {
+    ...viewing,
     building: createBuildingControls({ ...sources, builder, user, loadFurniturePainter: createPainterLoader(art) }),
     followLink,
     openPanel,
@@ -121,11 +125,9 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
     lighting: scene,
     picking: picker,
     selection,
-    view,
     heldFurniture: builder.heldFurniture,
     carryFromWarehouse: (furniture) => builder.carryFromWarehouse(furniture),
     carryCompanion: (companion) => builder.carryCompanion(companion),
-    pixelSize: roomCanvas.pixelSize,
     locateViewpoint: roomCanvas.locateViewpoint,
     attachTo: (container) => {
       pointer.attach();

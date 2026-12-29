@@ -60,7 +60,7 @@ export type { RecyclerControls, RecyclerSettings } from './recycler-controls.ts'
 export type { AreaGesture, HighlightColor, RoomPicking } from './room-picking.ts';
 export type { LampSettings, RoomLighting } from './room-lighting.ts';
 export type { RoomSelection } from './room-selection.ts';
-export type { Portrait, RoomView, ScreenPoint } from './room-view.ts';
+export type { Portrait, RoomView, RoomZoom, ScreenPoint } from './room-view.ts';
 export type { SafetyControls } from './safety-controls.ts';
 export type * from './snowstorm-controls.ts';
 export type { StaffControls } from './staff-controls.ts';

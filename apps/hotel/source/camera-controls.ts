@@ -2,6 +2,7 @@ import type { CameraControls, HotelControls, PhotoEffect } from '@volt/interface
 import { addStylesheet } from './add-stylesheet.ts';
 import type { ControlSources } from './hotel-controls.ts';
 import { loadPhotoEffects } from './photo-effects.ts';
+import { PLAIN_ZOOM_LEVEL } from './room-zoom.ts';
 
 export const createCameraControls = (
   { session, settings, stage, world }: ControlSources,
@@ -19,6 +20,7 @@ export const createCameraControls = (
       open: (frame) => {
         if (!isArtAdded) addStylesheet(`${settings.assetUrl}/packed/camera.css`);
         isArtAdded = true;
+        stage.zoom.show(PLAIN_ZOOM_LEVEL);
         commands.open(stage.locateViewpoint(frame));
       },
       takeShot: (frame) => commands.takeShot(stage.locateViewpoint(frame)),

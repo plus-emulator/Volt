@@ -55,7 +55,7 @@ export const HotelToolbar = (props: HotelToolbarProps) => {
   return (
     <>
       <Show when={isInRoom()}>
-        <RoomPanelButtons toggles={props} wiredMenu={props.wiredMenu} />
+        <RoomPanelButtons {...props} />
       </Show>
       <Toolbar>
         <Show when={props.visit.phase !== 'outside'}>

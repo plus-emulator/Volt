@@ -139,8 +139,8 @@ export class RoomBuilder {
     if (turnedFurniture) session.furniture.moveOnFloor(turnedFurniture);
   }
 
-  turnCarried(): void {
-    this.#options.scene.floorCarrier.turn();
+  turnCarried(step: number): void {
+    this.#options.scene.floorCarrier.turn(step);
   }
 
   pickUp(furniture: FurnitureReference): void {

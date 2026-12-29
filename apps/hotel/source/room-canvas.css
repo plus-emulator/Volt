@@ -11,4 +11,8 @@ canvas {
 .roomCanvas {
   position: absolute;
   touch-action: none;
+
+  &[data-zoom="out"] {
+    image-rendering: auto;
+  }
 }

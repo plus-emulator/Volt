@@ -5,8 +5,8 @@ import type { RoomBuilder } from './room-builder.ts';
 import type { RoomCanvas } from './room-canvas.ts';
 import type { RoomClicks } from './room-clicks.ts';
 import type { RoomPicker } from './room-picker.ts';
-
-const MILLISECONDS_BETWEEN_TURNS = 150;
+import { followWheel } from './room-wheel.ts';
+import type { RoomZoom } from './room-zoom.ts';
 
 interface PointerOptions {
   readonly room: Room;
@@ -14,6 +14,7 @@ interface PointerOptions {
   readonly builder: RoomBuilder;
   readonly clicks: RoomClicks;
   readonly picker: RoomPicker;
+  readonly zoom: RoomZoom;
   readonly walkTo: (tile: Tile) => void;
   readonly useFurniture: (furniture: TouchedFurniture) => void;
   readonly pointAt: (owner: SpriteOwner | undefined) => void;
@@ -21,14 +22,13 @@ interface PointerOptions {
 
 export class RoomPointer {
   readonly #options: PointerOptions;
-  #lastTurnAt = 0;
 
   constructor(options: PointerOptions) {
     this.#options = options;
   }
 
   attach(): void {
-    const { builder, roomCanvas } = this.#options;
+    const { builder, roomCanvas, zoom } = this.#options;
     const { element, scene } = roomCanvas;
     element.addEventListener('pointerdown', (event) => this.#press(event));
     element.addEventListener('pointermove', (event) => {
@@ -39,7 +39,7 @@ export class RoomPointer {
       this.#options.pointAt(undefined);
     });
     element.addEventListener('dblclick', (event) => this.#use(event));
-    element.addEventListener('wheel', ({ timeStamp }) => this.#turnCarried(timeStamp), { passive: true });
+    followWheel(element, { zoom, turnCarried: (step) => builder.turnCarried(step) });
     element.addEventListener('contextmenu', (event) => event.preventDefault());
     document.addEventListener('keydown', ({ key }) => {
       if (key === 'Escape') builder.stopCarrying();
@@ -90,12 +90,6 @@ export class RoomPointer {
     };
   }
 
-  #turnCarried(now: number): void {
-    if (now - this.#lastTurnAt < MILLISECONDS_BETWEEN_TURNS) return;
-    this.#lastTurnAt = now;
-    this.#options.builder.turnCarried();
-  }
-
   #hover(event: PointerEvent): void {
     const { clicks, pointAt, roomCanvas } = this.#options;
     roomCanvas.scene.pointAt(roomCanvas.locatePointer(event), clicks.findWalkTile);
@@ -103,6 +97,15 @@ export class RoomPointer {
   }
 
   #click(event: PointerEvent): void {
+    const { altKey, ctrlKey, metaKey, offsetX, offsetY, shiftKey } = event;
+    if (altKey && (ctrlKey || metaKey)) {
+      this.#options.zoom.change(shiftKey ? -1 : 1, { x: offsetX, y: offsetY });
+      return;
+    }
+    this.#touch(event);
+  }
+
+  #touch(event: PointerEvent): void {
     const { clicks, roomCanvas, walkTo } = this.#options;
     const owner = this.#findOwner(event);
     if (owner && this.#hasTakenClick(owner, event)) return;

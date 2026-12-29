@@ -27,7 +27,7 @@ export class RoomCanvas {
   readonly #room: Room;
   readonly #renderer: RoomRenderer;
   readonly #onCameraMove: CanvasOptions['onCameraMove'];
-  readonly #zoom: number | undefined;
+  readonly #fixedPixelSize: number | undefined;
   readonly #fitter = new ResizeObserver(() => this.#fit());
   readonly #schedule = new DrawSchedule((now) => this.#draw(now));
   readonly #followers = new Set<() => void>();
@@ -35,6 +35,7 @@ export class RoomCanvas {
   #findKeptPlayer = (): number => NO_PLAYER;
   #keptPoint: Point | undefined;
   #cssPixelsPerPixel = 1;
+  #zoom = 1;
   #director: Director | undefined;
   #framing = PLAIN_FRAMING;
 
@@ -42,7 +43,7 @@ export class RoomCanvas {
     this.element.className = 'roomCanvas';
     this.#room = room;
     this.#onCameraMove = onCameraMove;
-    this.#zoom = zoom;
+    this.#fixedPixelSize = zoom;
     this.scene = new RoomScene(room, art, this.#schedule.request);
     this.#renderer = new RoomRenderer(this.element, isSeeThrough);
     room.subscribe(({ kind }) => {
@@ -101,6 +102,19 @@ export class RoomCanvas {
       y: start.y + cssDistance.y / this.pixelSize(),
     };
     this.#schedule.request();
+  }
+
+  zoomTo(zoom: number, kept?: Point): void {
+    const { clientHeight, clientWidth } = this.element;
+    const { x, y } = kept ?? { x: clientWidth / 2, y: clientHeight / 2 };
+    const pixelSize = this.pixelSize();
+    this.#zoom = zoom;
+    this.#fit();
+    const spread = 1 / this.pixelSize() - 1 / pixelSize;
+    this.#pan = {
+      x: this.#pan.x + (x - clientWidth / 2) * spread,
+      y: this.#pan.y + (y - clientHeight / 2) * spread,
+    };
   }
 
   locatePointer({ offsetX, offsetY }: MouseEvent): Point {
@@ -173,10 +187,14 @@ export class RoomCanvas {
 
   #fit(): void {
     const { clientHeight = 0, clientWidth = 0 } = this.element.parentElement ?? {};
-    this.#cssPixelsPerPixel = this.#zoom
-      ? Math.max(this.#zoom, 1 / devicePixelRatio)
-      : Math.max(1, Math.round(devicePixelRatio)) / devicePixelRatio;
-    if (this.#zoom) this.#framing = { ...PLAIN_FRAMING, zoom: this.#zoom / this.#cssPixelsPerPixel };
+    const plainPixelSize = Math.max(1, Math.round(devicePixelRatio)) / devicePixelRatio;
+    this.#cssPixelsPerPixel = this.#fixedPixelSize
+      ? Math.max(this.#fixedPixelSize, 1 / devicePixelRatio)
+      : plainPixelSize * this.#zoom;
+    if (this.#fixedPixelSize) {
+      this.#framing = { ...PLAIN_FRAMING, zoom: this.#fixedPixelSize / this.#cssPixelsPerPixel };
+    }
+    this.element.dataset['zoom'] = this.#zoom < 1 ? 'out' : 'in';
     this.#renderer.resize(
       Math.ceil(clientWidth / this.#cssPixelsPerPixel),
       Math.ceil(clientHeight / this.#cssPixelsPerPixel),

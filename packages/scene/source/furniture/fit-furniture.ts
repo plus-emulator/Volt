@@ -10,8 +10,8 @@ interface FittingRoom {
   readonly stackingMap: StackingMap;
 }
 
-export const turnFurniture = (furniture: FloorFurniture, { rotations }: FurnitureArt): FloorFurniture => {
-  const nextRotation = rotations[(rotations.indexOf(furniture.rotation) + 1) % rotations.length];
+export const turnFurniture = (furniture: FloorFurniture, { rotations }: FurnitureArt, step = 1): FloorFurniture => {
+  const nextRotation = rotations.at((rotations.indexOf(furniture.rotation) + step) % rotations.length);
   return { ...furniture, rotation: nextRotation ?? furniture.rotation };
 };
 

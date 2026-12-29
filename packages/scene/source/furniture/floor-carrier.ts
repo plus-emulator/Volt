@@ -54,9 +54,9 @@ export class FloorCarrier {
     this.#fit();
   }
 
-  turn(): void {
+  turn(step: number): void {
     if (!this.#cargo) return;
-    this.#cargo = { ...this.#cargo, furniture: turnFurniture(this.#cargo.furniture, this.#cargo.art) };
+    this.#cargo = { ...this.#cargo, furniture: turnFurniture(this.#cargo.furniture, this.#cargo.art, step) };
     this.#fit();
   }
 

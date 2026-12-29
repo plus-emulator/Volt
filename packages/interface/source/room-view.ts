@@ -12,7 +12,14 @@ export interface ScreenPoint {
 
 type FollowedAvatar = Pick<Avatar, 'accountId' | 'kind'>;
 
+export interface RoomZoom {
+  readonly level: () => number;
+  readonly canChange: (steps: number) => boolean;
+  readonly change: (steps: number) => void;
+}
+
 export interface RoomView {
+  readonly zoom: RoomZoom;
   readonly followAvatar: (avatar: FollowedAvatar, onMove: (head: ScreenPoint | undefined) => void) => () => void;
   readonly followHolder: (holder: HolderReference, onMove: (top: ScreenPoint | undefined) => void) => () => void;
   readonly cameraShift: () => ScreenPoint;
