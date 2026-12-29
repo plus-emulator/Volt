@@ -29,8 +29,12 @@ const loadModule = async (url: string): Promise<Plugin> => {
   return loadedModule.plugin;
 };
 
-export const loadPlugin = async (folderUrl: string): Promise<LoadedPlugin> => {
+export const loadPlugin = async (
+  folderUrl: string,
+  claim: (manifest: PluginManifest) => void,
+): Promise<LoadedPlugin> => {
   const manifest = await loadPluginManifest(folderUrl);
+  claim(manifest);
   const locate = (path: string): string => new URL(`${folderUrl}/${path}`, location.href).href;
   const [plugin] = await Promise.all([
     loadModule(locate(manifest.entry)),

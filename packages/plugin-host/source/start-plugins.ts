@@ -17,6 +17,7 @@ class PluginShelf {
   readonly #options: PluginOptions;
   readonly #link: PluginLink;
   readonly #loadedPlugins = new Map<string, LoadedPlugin>();
+  readonly #claimedFolders = new Map<string, string>();
   readonly #runs = new Map<string, { readonly run: PluginRun; readonly start: number }>();
   #serverPlugins: ReadonlyMap<string, ServerPlugin> = new Map();
 
@@ -30,12 +31,18 @@ class PluginShelf {
 
   async add(folderUrl: string): Promise<void> {
     try {
-      const plugin = await loadPlugin(folderUrl);
+      const plugin = await loadPlugin(folderUrl, ({ id }) => this.#claim(id, folderUrl));
       this.#loadedPlugins.set(plugin.manifest.id, plugin);
       this.#follow(plugin);
     } catch (error) {
       this.#options.onProblem(folderUrl, error);
     }
+  }
+
+  #claim(id: string, folderUrl: string): void {
+    const claimedFolder = this.#claimedFolders.get(id);
+    if (claimedFolder) throw new Error(`The plugins ${claimedFolder} and ${folderUrl} both use the id ${id}`);
+    this.#claimedFolders.set(id, folderUrl);
   }
 
   #findStart({ id, messages }: PluginManifest): number | undefined {

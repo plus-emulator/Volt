@@ -11,9 +11,13 @@ export interface PluginManifest {
 }
 
 const API_VERSION = /^2\.0$/;
+const PLUGIN_ID = /^[a-z][a-z\d-]*$/;
+const CLIENT_ID = 'volt';
+
+const isPluginId = (value: unknown): value is string => isText(value) && PLUGIN_ID.test(value) && value !== CLIENT_ID;
 
 const isPluginManifest = isRecordOf<PluginManifest>({
-  id: isText,
+  id: isPluginId,
   version: isText,
   api: isText,
   entry: isText,

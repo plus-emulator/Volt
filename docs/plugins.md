@@ -6,7 +6,7 @@ A plugin adds a feature to the hotel without changing the client. It is a folder
 
 Clone the client at the version your hotel runs and run `pnpm install`. Make the empty folder `plugins/name-call` with three files.
 
-`plugin.json`: the `id`, in lower-case letters and digits, names the plugin everywhere. Every text the player sees belongs in `texts`.
+`plugin.json`: the `id` names the plugin everywhere. It starts with a lower-case letter and holds only lower-case letters, digits and `-`, so it matches `^[a-z][a-z0-9-]*$`. The id `volt` belongs to the client, and an id that another plugin in the hotel already has is refused. Every text the player sees belongs in `texts`.
 
 ```json
 {

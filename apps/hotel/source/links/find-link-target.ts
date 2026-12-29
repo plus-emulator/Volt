@@ -8,8 +8,6 @@ const ROOM_ID = /^\d+$/;
 
 export const findLinkTarget = (link: string, sources: LinkSources): LinkTarget | undefined => {
   const place = link.replace(EVENT_PREFIX, '');
-  const contributedLink = sources.contributions.links.entries.find(({ id }) => `${place}/`.startsWith(`${id}/`));
-  if (contributedLink) return () => contributedLink.onOpen(place);
   const [section = '', ...path] = place.split('/');
   if (ROOM_ID.test(section)) return () => sources.session.enterRoom(Number(section));
   const readers = {
@@ -18,5 +16,8 @@ export const findLinkTarget = (link: string, sources: LinkSources): LinkTarget |
     ...createPanelLinks(sources),
     ...createToolLinks(sources),
   };
-  return Object.entries(readers).find(([name]) => name === section)?.[1](path);
+  const reader = Object.entries(readers).find(([name]) => name === section)?.[1];
+  if (reader) return reader(path);
+  const contributedLink = sources.contributions.links.entries.find(({ id }) => `${place}/`.startsWith(`${id}/`));
+  return contributedLink && (() => contributedLink.onOpen(place));
 };
