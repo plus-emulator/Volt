@@ -27,8 +27,10 @@ export const createPluginNotices = (run: PluginRun, { announcements, questions }
   };
 
   return {
-    show: (text, imageUrl, onPress) =>
-      announcements.add({ kind: 'notice', text, imageUrl, onPress: onPress && run.protect(onPress) }),
+    show: (text, imageUrl, onPress) => {
+      if (run.isStopped) return;
+      announcements.add({ kind: 'notice', text, imageUrl, onPress: onPress && run.protect(onPress) });
+    },
     alert: async ({ text, title }) => {
       await ask({ title, text, acceptTitle: 'Close', declineTitle: undefined, field: undefined });
     },

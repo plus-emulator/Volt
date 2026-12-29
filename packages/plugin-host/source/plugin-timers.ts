@@ -7,11 +7,11 @@ export const createPluginTimers = (run: PluginRun): Pick<PluginApi, 'repeat' | '
     return run.keep(() => clearInterval(timer));
   },
   wait: (milliseconds, onEnd) => {
-    const stop = run.keep(() => clearTimeout(timer));
     const timer = setTimeout(() => {
       stop();
       run.protect(onEnd)();
     }, milliseconds);
+    const stop = run.keep(() => clearTimeout(timer));
     return stop;
   },
 });

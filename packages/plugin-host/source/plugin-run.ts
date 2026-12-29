@@ -15,6 +15,7 @@ export class PluginRun {
   readonly #options: RunOptions;
   readonly #removals = new Set<() => void>();
   #errorCount = 0;
+  #isStopped = false;
 
   constructor(options: RunOptions) {
     this.#options = options;
@@ -22,11 +23,16 @@ export class PluginRun {
     this.version = options.version;
   }
 
+  get isStopped(): boolean {
+    return this.#isStopped;
+  }
+
   keep(remove: () => void): () => void {
     const removeOnce = (): void => {
       if (this.#removals.delete(removeOnce)) remove();
     };
     this.#removals.add(removeOnce);
+    if (this.#isStopped) removeOnce();
     return removeOnce;
   }
 
@@ -70,6 +76,8 @@ export class PluginRun {
   }
 
   stop(): void {
+    if (this.#isStopped) return;
+    this.#isStopped = true;
     for (const remove of this.#removals) remove();
     this.#options.onStop();
   }

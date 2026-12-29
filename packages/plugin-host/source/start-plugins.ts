@@ -75,7 +75,7 @@ class PluginShelf {
     const { id, messages, texts, version } = manifest;
     try {
       await plugin.activate(createPluginApi(run, this.#options, { folderUrl, texts, link: this.#link }));
-      if (messages !== undefined) this.#link.reportReady({ id, messages, start }, version);
+      if (messages !== undefined && !run.isStopped) this.#link.reportReady({ id, messages, start }, version);
     } catch (error) {
       run.fail('activate', error);
       run.stop();
