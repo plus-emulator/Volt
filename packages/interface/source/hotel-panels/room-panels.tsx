@@ -11,6 +11,7 @@ import type { RoomReputationControls } from '../room-reputation-controls.ts';
 import type { SafetyControls } from '../safety-controls.ts';
 import type { WiredMenuControls } from '../wired-menu-controls.ts';
 import { type ChooserSources, OpenChoosers } from './open-choosers.tsx';
+import type { PanelName } from './panel-names.ts';
 
 const CataloguePanel = lazy(() => import('../catalogue-panel/catalogue-panel.tsx'), { export: 'CataloguePanel' });
 const CameraPanel = lazy(() => import('../camera-panel/camera-panel.tsx'), { export: 'CameraPanel' });
@@ -20,6 +21,7 @@ const WiredMenuPanel = lazy(() => import('../wired-menu-panel/wired-menu-panel.t
 
 interface RoomPanelsProps extends ChooserSources {
   readonly camera: CameraControls;
+  readonly findSection: (name: PanelName) => string | undefined;
   readonly groups: GroupControls;
   readonly navigation: NavigatorControls;
   readonly openFloorPreview: FloorPreviewOpener;
@@ -80,7 +82,11 @@ export const RoomPanels = (props: RoomPanelsProps) => (
     </LoadedPanel>
     <LoadedPanel>
       <Show when={props.openPanels.has('wired')}>
-        <WiredMenuPanel controls={props.wiredMenu} onClose={() => props.onToggle('wired')} />
+        <WiredMenuPanel
+          controls={props.wiredMenu}
+          wantedPage={props.findSection('wired')}
+          onClose={() => props.onToggle('wired')}
+        />
       </Show>
     </LoadedPanel>
     <OpenWarehouse {...props} />

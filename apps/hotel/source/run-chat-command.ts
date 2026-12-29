@@ -28,11 +28,11 @@ const FLOOR_EDITOR: ChatCommand = {
     if (isRoomOwner(world.room)) stage.openPanel('floor');
   },
 };
-const WIRED_MENU: ChatCommand = {
+const openWiredMenu = (page?: string): ChatCommand => ({
   run: ({ stage, world }) => {
-    if (world.wired.canRead) stage.openPanel('wired');
+    if (world.wired.canRead) stage.openPanel('wired', page);
   },
-};
+});
 
 const COMMANDS: ReadonlyMap<string, ChatCommand> = new Map([
   [':d', LAUGH],
@@ -88,12 +88,12 @@ const COMMANDS: ReadonlyMap<string, ChatCommand> = new Map([
   ],
   [':floor', FLOOR_EDITOR],
   [':bcfloor', FLOOR_EDITOR],
-  [':wired', WIRED_MENU],
-  [':wf', WIRED_MENU],
-  [':var', WIRED_MENU],
-  [':variables', WIRED_MENU],
-  [':inspect', WIRED_MENU],
-  [':inspection', WIRED_MENU],
+  [':wired', openWiredMenu()],
+  [':wf', openWiredMenu()],
+  [':var', openWiredMenu('variables')],
+  [':variables', openWiredMenu('variables')],
+  [':inspect', openWiredMenu('inspection')],
+  [':inspection', openWiredMenu('inspection')],
   [
     ':settings',
     {

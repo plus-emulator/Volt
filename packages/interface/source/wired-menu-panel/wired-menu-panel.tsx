@@ -3,13 +3,13 @@ import { ROOM_HOLDER, type WiredSubject } from '@volt/world';
 import { type Component, createSignal, lazy, Loading, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { Panel } from '../panel/panel.tsx';
-import type { SelectOption } from '../select-field/select-field.tsx';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
 import type { WiredMenuControls } from '../wired-menu-controls.ts';
 import styles from './wired-menu-panel.module.css';
 import type { WiredPageProps } from './wired-page-props.ts';
 
 interface WiredMenuPanelProps {
+  readonly wantedPage: string | undefined;
   readonly controls: WiredMenuControls;
   readonly onClose: () => void;
 }
@@ -21,19 +21,21 @@ const InspectionPage = lazy(() => import('./inspection-page.tsx'), { export: 'In
 const ChestsPage = lazy(() => import('./chests-page.tsx'), { export: 'ChestsPage' });
 const RoomSettingsPage = lazy(() => import('./room-settings-page.tsx'), { export: 'RoomSettingsPage' });
 
-const PAGES: readonly SelectOption<Component<WiredPageProps>>[] = [
-  { title: 'Monitor', value: MonitorPage },
-  { title: 'Log', value: RoomLogPage },
-  { title: 'Variables', value: VariablesPage },
-  { title: 'Inspect', value: InspectionPage },
-  { title: 'Chests', value: ChestsPage },
-  { title: 'Settings', value: RoomSettingsPage },
+const PAGES: readonly { title: string; name: string; value: Component<WiredPageProps> }[] = [
+  { title: 'Monitor', name: 'monitor', value: MonitorPage },
+  { title: 'Log', name: 'log', value: RoomLogPage },
+  { title: 'Variables', name: 'variables', value: VariablesPage },
+  { title: 'Inspect', name: 'inspection', value: InspectionPage },
+  { title: 'Chests', name: 'chests', value: ChestsPage },
+  { title: 'Settings', name: 'settings', value: RoomSettingsPage },
 ];
 
 const THIS_ROOM: WiredSubject = { holder: ROOM_HOLDER, objectId: 0 };
 
 export const WiredMenuPanel = (props: WiredMenuPanelProps) => {
-  const [openPage, setOpenPage] = createSignal<{ readonly page: Component<WiredPageProps> }>({ page: MonitorPage });
+  const [openPage, setOpenPage] = createSignal<{ readonly page: Component<WiredPageProps> }>((previous) => ({
+    page: PAGES.find(({ name }) => name === props.wantedPage)?.value ?? previous?.page ?? MonitorPage,
+  }));
   const [subject, setSubject] = createSignal(THIS_ROOM);
   const canRead = followSource(props.controls.wired, (wired) => wired.canRead);
   const inspect = (wanted: WiredSubject): void => {

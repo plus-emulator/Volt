@@ -123,7 +123,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
         onClose={() => toggle('settings')}
       />
       <PlayerPanels {...props} findSection={panels.findSection} openPanels={openPanels()} onToggle={toggle} />
-      <RoomPanels {...props} openPanels={openPanels()} onToggle={toggle} />
+      <RoomPanels {...props} findSection={panels.findSection} openPanels={openPanels()} onToggle={toggle} />
     </>
   );
 };

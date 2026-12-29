@@ -9,6 +9,11 @@ const INVENTORY_SECTIONS: ReadonlyMap<string, string> = new Map([
   ['effects', 'effect'],
 ]);
 
+const WIRED_PAGES: ReadonlyMap<string, string> = new Map([
+  ['variable_overview', 'variables'],
+  ['inspection', 'inspection'],
+]);
+
 export const createPanelLinks = ({ catalogue, openPanel, reports, room }: LinkSources): LinkReaders => {
   const openShop = (pageLink: string) => (): void => {
     if (pageLink) catalogue.wantPage(pageLink);
@@ -51,6 +56,9 @@ export const createPanelLinks = ({ catalogue, openPanel, reports, room }: LinkSo
     settings: openSettings,
     talent: openProgress('talents'),
     'user-settings': openSettings,
-    wiredmenu: () => () => openPanel('wired'),
+    wiredmenu:
+      ([, page = '']) =>
+      () =>
+        openPanel('wired', WIRED_PAGES.get(page)),
   };
 };
