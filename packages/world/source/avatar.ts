@@ -9,6 +9,7 @@ export interface AvatarPlacement extends Movement {
   readonly headRotation: number;
   readonly bodyRotation: number;
   readonly rightsLevel: number;
+  readonly isRoomGroupMember: boolean;
 }
 
 export interface Avatar extends AvatarPlacement {
@@ -20,6 +21,7 @@ export interface Avatar extends AvatarPlacement {
   readonly figure: string;
   readonly gender: string;
   readonly motto: string;
+  readonly groupId: number;
   readonly groupName: string;
   readonly achievementScore: number;
   readonly danceNumber: number;

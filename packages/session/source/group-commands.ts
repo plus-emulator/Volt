@@ -1,0 +1,141 @@
+import {
+  encodeChangeGroupBadge,
+  encodeChangeGroupColors,
+  encodeChangeGroupIdentity,
+  encodeChangeGroupRules,
+  encodeChooseFavouriteGroup,
+  encodeClearFavouriteGroup,
+  encodeDeleteGroup,
+  encodeFoundGroup,
+  encodeJoinGroup,
+  encodeRequestBadgeParts,
+  encodeRequestFoundingOptions,
+  encodeRequestGroup,
+  encodeRequestGroupBadges,
+  encodeRequestGroupManagement,
+  encodeRequestGroups,
+  encodeRequestOwnGroups,
+  type IncomingPacket,
+} from '@volt/protocol';
+import type { BadgePiece, GroupManagement, Groups, GroupSearch, NewGroup, OpenGroup } from '@volt/world';
+import { ADMINISTRATORS_DECORATE, GROUP_ACCESS_BY_NUMBER, GROUP_LISTS, MEMBERS_DECORATE } from './group-numbers.ts';
+import type { PacketSender } from './packet-sender.ts';
+
+const PAGE_SIZE = 20;
+const UNUSED_REQUEST_ID = 0;
+const DEFAULT_ORDER = 0;
+const NO_PART = 0;
+
+const GROUP_CHANGES: ReadonlySet<IncomingPacket['kind']> = new Set([
+  'groupChanged',
+  'groupMemberChanged',
+  'groupMemberRemoved',
+  'groupMemberRefused',
+  'groupMembershipRequested',
+  'favouriteGroupChanged',
+  'groupInvitationAnswered',
+]);
+const LIST_CHANGES: ReadonlySet<IncomingPacket['kind']> = new Set([
+  'groupDeleted',
+  'groupFounded',
+  'groupMemberRemoved',
+  'groupInvitationAnswered',
+  'groupInvitationChanged',
+]);
+
+const writePieces = (pieces: readonly BadgePiece[]): readonly number[] =>
+  pieces
+    .filter(({ partId }) => partId !== NO_PART)
+    .flatMap(({ colorId, partId, position }) => [partId, colorId, position]);
+
+export class GroupCommands {
+  readonly #groups: Groups;
+  readonly #openGroup: OpenGroup;
+  readonly #send: PacketSender;
+
+  constructor({ groups, openGroup }: { readonly groups: Groups; readonly openGroup: OpenGroup }, send: PacketSender) {
+    this.#groups = groups;
+    this.#openGroup = openGroup;
+    this.#send = send;
+  }
+
+  readonly open = (groupId: number): void => {
+    this.#send(encodeRequestGroup({ groupId, isOpening: true }));
+  };
+
+  readonly search = ({ list, pageNumber, query }: GroupSearch): void => {
+    this.#send(
+      encodeRequestGroups({
+        requestId: UNUSED_REQUEST_ID,
+        listNumber: GROUP_LISTS.indexOf(list),
+        pageNumber,
+        pageSize: PAGE_SIZE,
+        query,
+        order: DEFAULT_ORDER,
+      }),
+    );
+  };
+
+  readonly requestOwn = (): void => {
+    this.#send(encodeRequestOwnGroups());
+  };
+
+  readonly requestRoomBadges = (): void => {
+    this.#send(encodeRequestGroupBadges());
+  };
+
+  readonly requestBadgeKit = (): void => {
+    this.#send(encodeRequestBadgeParts());
+  };
+
+  readonly prepareFounding = (): void => {
+    this.#send(encodeRequestFoundingOptions());
+  };
+
+  readonly found = ({ badgePieces, ...group }: NewGroup): void => {
+    this.#send(encodeFoundGroup({ ...group, badgeNumbers: writePieces(badgePieces) }));
+  };
+
+  readonly join = (groupId: number): void => {
+    this.#send(encodeJoinGroup({ groupId }));
+  };
+
+  readonly changeFavourite = (groupId: number, isFavourite: boolean): void => {
+    this.#send(isFavourite ? encodeChooseFavouriteGroup({ groupId }) : encodeClearFavouriteGroup());
+  };
+
+  readonly requestManagement = (groupId: number): void => {
+    this.#send(encodeRequestGroupManagement({ groupId }));
+  };
+
+  readonly change = (group: GroupManagement): void => {
+    const { canAdministratorsInvite, firstColorId, groupId, secondColorId } = group;
+    this.#send(encodeChangeGroupIdentity(group));
+    this.#send(encodeChangeGroupBadge({ groupId, badgeNumbers: writePieces(group.badgePieces) }));
+    this.#send(encodeChangeGroupColors({ groupId, firstColorId, secondColorId }));
+    this.#send(
+      encodeChangeGroupRules({
+        groupId,
+        access: GROUP_ACCESS_BY_NUMBER.indexOf(group.access),
+        decorators: group.canMembersDecorate ? MEMBERS_DECORATE : ADMINISTRATORS_DECORATE,
+        canAdministratorsInvite,
+      }),
+    );
+    this.requestManagement(groupId);
+    this.#refreshGroup();
+  };
+
+  readonly delete = (groupId: number): void => {
+    this.#send(encodeDeleteGroup({ groupId }));
+  };
+
+  follow(kind: IncomingPacket['kind']): void {
+    if (GROUP_CHANGES.has(kind)) this.#refreshGroup();
+    if (LIST_CHANGES.has(kind) && this.#groups.page) this.search(this.#groups.page);
+  }
+
+  #refreshGroup(): void {
+    const { details } = this.#openGroup;
+    if (details) this.#send(encodeRequestGroup({ groupId: details.id, isOpening: false }));
+  }
+}

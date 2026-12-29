@@ -1,0 +1,50 @@
+import type {
+  BadgeKit,
+  GroupInvitationPolicy,
+  GroupManagement,
+  Groups,
+  GroupSearch,
+  MemberSearch,
+  NewGroup,
+  OpenGroup,
+} from '@volt/world';
+
+interface GroupCommands {
+  readonly open: (groupId: number) => void;
+  readonly search: (search: GroupSearch) => void;
+  readonly requestOwn: () => void;
+  readonly requestRoomBadges: () => void;
+  readonly prepareFounding: () => void;
+  readonly found: (group: NewGroup) => void;
+  readonly join: (groupId: number) => void;
+  readonly changeFavourite: (groupId: number, isFavourite: boolean) => void;
+  readonly requestManagement: (groupId: number) => void;
+  readonly change: (group: GroupManagement) => void;
+  readonly delete: (groupId: number) => void;
+}
+
+interface MemberCommands {
+  readonly search: (search: MemberSearch) => void;
+  readonly accept: (groupId: number, accountId: number) => void;
+  readonly decline: (groupId: number, accountId: number) => void;
+  readonly promote: (groupId: number, accountId: number) => void;
+  readonly demote: (groupId: number, accountId: number) => void;
+  readonly askRemoval: (groupId: number, accountId: number) => void;
+  readonly remove: (groupId: number, accountId: number) => void;
+  readonly inviteFriend: (groupId: number, accountId: number) => void;
+  readonly inviteAvatar: (accountId: number) => void;
+  readonly cancelInvitation: (groupId: number, invitationId: number) => void;
+  readonly answerInvitation: (invitationId: number, isAccepted: boolean) => void;
+  readonly declineAllInvitations: () => void;
+  readonly requestInvitationPolicy: () => void;
+  readonly changeInvitationPolicy: (policy: GroupInvitationPolicy) => void;
+}
+
+export interface GroupControls {
+  readonly groups: Groups;
+  readonly openGroup: OpenGroup;
+  readonly commands: GroupCommands;
+  readonly members: MemberCommands;
+  readonly loadBadgeKit: () => Promise<BadgeKit>;
+  readonly loadBadgeImage: (code: string) => Promise<ImageData>;
+}

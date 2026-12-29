@@ -4,6 +4,7 @@ import { followSource } from '../follow-source.ts';
 import { FriendButton } from '../friend-button/friend-button.tsx';
 import type { PeopleControls } from '../people-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
+import { GroupInviteButton } from './group-invite-button.tsx';
 
 const SCRATCHING_HAND = 999_999_999;
 
@@ -41,6 +42,7 @@ export const SocialButtons = (props: SocialButtonsProps) => {
       <Show when={isCarrying()}>
         <PushButton onPress={() => props.people.avatar.giveCarriedItem(props.target.accountId)}>Give item</PushButton>
       </Show>
+      <GroupInviteButton people={props.people} target={props.target} />
       <IgnoreButton people={props.people} target={props.target} />
     </>
   );

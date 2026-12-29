@@ -18,6 +18,7 @@ import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 import { EXPRESSION_NAMES } from './expression-names.ts';
 import { readAvatarStatus, readPetGesture, readSignNumber } from './read-avatar-status.ts';
 import { applyRoll } from './apply-roll.ts';
+import { readGroupLook } from './read-group-look.ts';
 import { readRoomPolicies } from './read-room-policies.ts';
 import { readWallSpot } from './wall-spot.ts';
 
@@ -51,6 +52,7 @@ const readFloorFurniture = ({
   rotation,
   state: state.value,
   properties: state.properties,
+  groupLook: readGroupLook(state),
   wrapping: extra,
   ownerId,
 });
@@ -82,9 +84,11 @@ const readAvatar = ({
   figure,
   gender: 'gender' in details ? details.gender : '',
   motto,
+  groupId: 'groupId' in details ? details.groupId : 0,
   groupName: 'groupName' in details ? details.groupName : '',
   achievementScore: 'achievementScore' in details ? details.achievementScore : 0,
   rightsLevel: 0,
+  isRoomGroupMember: 'roomGroupRole' in details && details.roomGroupRole > 0,
   danceNumber: 0,
   effectNumber: 0,
   carriedItemId: 0,
@@ -151,7 +155,11 @@ const ROOM_PACKET_APPLIERS: PacketAppliers<Room> = {
   floorFurnitureAdded: (room, { furniture }) => room.placeFloorFurniture(readFloorFurniture(furniture)),
   floorFurnitureUpdated: (room, { furniture }) => room.placeFloorFurniture(readFloorFurniture(furniture)),
   floorFurnitureStateChanged: (room, { furnitureId, state }) =>
-    room.changeFloorFurniture(furnitureId, { state: state.value, properties: state.properties }),
+    room.changeFloorFurniture(furnitureId, {
+      state: state.value,
+      properties: state.properties,
+      groupLook: readGroupLook(state),
+    }),
   gateMoved: (room, { furnitureId, isOpen }) => room.changeFloorFurniture(furnitureId, { state: String(isOpen) }),
   floorFurnitureRemoved: (room, { furnitureId }) => room.removeFloorFurniture(furnitureId),
   objectsRolled: applyRoll,
@@ -184,6 +192,7 @@ const ROOM_PACKET_APPLIERS: PacketAppliers<Room> = {
   avatarTyped: (room, { roomIndex, typing }) => room.changeAvatar(roomIndex, { isTyping: typing === 1 }),
   avatarChangedFigure: (room, { achievementScore, figure, gender, motto, roomIndex }) =>
     room.changeAvatar(roomIndex, { achievementScore, figure, gender, motto }),
+  avatarChangedGroup: (room, { groupId, groupName, roomIndex }) => room.changeAvatar(roomIndex, { groupId, groupName }),
   avatarRemoved: (room, { roomIndex }) => room.removeAvatar(roomIndex),
   avatarSpoke: (room, { gesture, roomIndex, text }) => room.speak(roomIndex, { gesture, text, volume: 'talk' }),
   avatarShouted: (room, { gesture, roomIndex, text }) => room.speak(roomIndex, { gesture, text, volume: 'shout' }),

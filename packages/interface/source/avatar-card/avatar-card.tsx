@@ -24,6 +24,7 @@ export const AvatarCard = (props: AvatarCardProps) => {
         <AvatarSummary
           avatar={props.target}
           badges={props.people.badges}
+          groups={props.people.groups}
           isOwnAvatar={isOwnAvatar()}
           loadFigureImage={props.loadFigureImage}
           onChangeMotto={props.people.avatar.changeMotto}

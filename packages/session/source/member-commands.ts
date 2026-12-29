@@ -1,0 +1,104 @@
+import {
+  encodeAcceptGroupMember,
+  encodeAnswerGroupInvitation,
+  encodeCancelGroupInvitation,
+  encodeChangeGroupInvitationPolicy,
+  encodeCountMemberFurniture,
+  encodeDeclineGroupInvitations,
+  encodeDeclineGroupMember,
+  encodeDemoteGroupMember,
+  encodeInviteAvatarToGroup,
+  encodeInviteFriendToGroup,
+  encodePromoteGroupMember,
+  encodeRemoveGroupMember,
+  encodeRequestGroupInvitationPolicy,
+  encodeRequestGroupMembers,
+  type IncomingPacket,
+} from '@volt/protocol';
+import type { GroupInvitationPolicy, MemberSearch, OpenGroup } from '@volt/world';
+import { GROUP_INVITATION_POLICIES, MEMBER_FILTERS } from './group-numbers.ts';
+import type { PacketSender } from './packet-sender.ts';
+
+const ACCEPT = 0;
+const DECLINE = 1;
+
+const MEMBER_CHANGES: ReadonlySet<IncomingPacket['kind']> = new Set([
+  'groupMemberChanged',
+  'groupMemberRemoved',
+  'groupMemberRefused',
+  'groupMembershipRequested',
+  'groupInvitationAnswered',
+  'groupInvitationSent',
+]);
+
+export class MemberCommands {
+  readonly #openGroup: OpenGroup;
+  readonly #send: PacketSender;
+
+  constructor(openGroup: OpenGroup, send: PacketSender) {
+    this.#openGroup = openGroup;
+    this.#send = send;
+  }
+
+  readonly search = ({ filter, groupId, pageNumber, query }: MemberSearch): void => {
+    this.#send(encodeRequestGroupMembers({ groupId, pageNumber, query, filter: MEMBER_FILTERS.indexOf(filter) }));
+  };
+
+  readonly accept = (groupId: number, accountId: number): void => {
+    this.#send(encodeAcceptGroupMember({ groupId, accountId }));
+  };
+
+  readonly decline = (groupId: number, accountId: number): void => {
+    this.#send(encodeDeclineGroupMember({ groupId, accountId }));
+  };
+
+  readonly promote = (groupId: number, accountId: number): void => {
+    this.#send(encodePromoteGroupMember({ groupId, accountId }));
+  };
+
+  readonly demote = (groupId: number, accountId: number): void => {
+    this.#send(encodeDemoteGroupMember({ groupId, accountId }));
+  };
+
+  readonly askRemoval = (groupId: number, accountId: number): void => {
+    this.#send(encodeCountMemberFurniture({ groupId, accountId }));
+  };
+
+  readonly remove = (groupId: number, accountId: number): void => {
+    this.#openGroup.forgetRemoval();
+    this.#send(encodeRemoveGroupMember({ groupId, accountId }));
+  };
+
+  readonly inviteFriend = (groupId: number, accountId: number): void => {
+    this.#send(encodeInviteFriendToGroup({ groupId, accountId }));
+  };
+
+  readonly inviteAvatar = (accountId: number): void => {
+    this.#send(encodeInviteAvatarToGroup({ accountId }));
+  };
+
+  readonly cancelInvitation = (groupId: number, invitationId: number): void => {
+    this.#send(encodeCancelGroupInvitation({ groupId, invitationId }));
+  };
+
+  readonly answerInvitation = (invitationId: number, isAccepted: boolean): void => {
+    this.#send(encodeAnswerGroupInvitation({ invitationId, answer: isAccepted ? ACCEPT : DECLINE }));
+  };
+
+  readonly declineAllInvitations = (): void => {
+    this.#send(encodeDeclineGroupInvitations());
+  };
+
+  readonly requestInvitationPolicy = (): void => {
+    this.#send(encodeRequestGroupInvitationPolicy());
+  };
+
+  readonly changeInvitationPolicy = (policy: GroupInvitationPolicy): void => {
+    this.#send(encodeChangeGroupInvitationPolicy({ policy: GROUP_INVITATION_POLICIES.indexOf(policy) }));
+  };
+
+  follow(kind: IncomingPacket['kind']): void {
+    const { memberPage } = this.#openGroup;
+    if (MEMBER_CHANGES.has(kind) && memberPage) this.search(memberPage);
+  }
+}

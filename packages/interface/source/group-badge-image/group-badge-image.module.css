@@ -1,0 +1,9 @@
+@layer components {
+  .frame {
+    position: relative;
+    display: grid;
+    flex: none;
+    inline-size: 2.4375rem;
+    block-size: 2.4375rem;
+  }
+}

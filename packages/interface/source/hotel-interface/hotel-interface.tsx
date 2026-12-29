@@ -15,6 +15,7 @@ import { PurseCard } from '../purse-card/purse-card.tsx';
 import type { RoomControls } from '../room-controls.ts';
 import { RoomInterface } from '../room-interface/room-interface.tsx';
 import { OpenContributions } from './open-contributions.tsx';
+import { OpenGroups } from './open-groups.tsx';
 import { OpenProfile } from './open-profile.tsx';
 import { ShownAnnouncements } from './shown-announcements.tsx';
 
@@ -78,6 +79,7 @@ const SignedInInterface = (props: HotelControls) => {
       <HotelPanels {...props} canBuild={canBuild()} visit={visit()} />
       <OpenProfile {...props} />
       <OpenContributions contributions={props.contributions} />
+      <OpenGroups {...props} />
       <ShownAnnouncements announcements={props.announcements} badges={props.badges} />
     </>
   );

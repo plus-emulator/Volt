@@ -1,14 +1,13 @@
-import { BundleLoader } from '@volt/assets';
 import { ChatField, type ConnectionStatus, createContributions, showHotelInterface } from '@volt/interface';
 import { HotelSession } from '@volt/session';
 import { createSignal } from 'solid-js';
+import { createArtSources } from './create-art-sources.ts';
 import { loadFurnitureDescriber } from './furniture-describer.ts';
 import { loadFurnitureNames } from './furniture-names.ts';
 import { createHotelControls } from './hotel-controls.ts';
 import { loadHotelSettings } from './hotel-settings.ts';
 import { createHotelWorld } from './hotel-world.ts';
 import { openPlugins } from './open-plugins.ts';
-import { type ArtSources, loadWardrobe } from './room-art.ts';
 import { createRoomStage } from './room-stage.ts';
 
 export const startHotel = async (container: Element): Promise<void> => {
@@ -30,12 +29,7 @@ export const startHotel = async (container: Element): Promise<void> => {
       setConnection(status);
     },
   });
-  const artSources: ArtSources = {
-    assetUrl,
-    loader: new BundleLoader(),
-    names,
-    wardrobe: loadWardrobe(`${assetUrl}/packed/wardrobe.json`),
-  };
+  const artSources = createArtSources({ assetUrl, groups: world.groups, names, session });
   const stage = createRoomStage({ ...world, session, artSources, loadDescriber });
   const chatField = new ChatField();
   const contributions = createContributions();

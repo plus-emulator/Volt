@@ -4,6 +4,10 @@ import { readCataloguePromotion } from '../catalogue-promotion.ts';
 import { readFriend } from '../friend.ts';
 import { readFriendChange } from '../friend-change.ts';
 import { readFurnitureState } from '../furniture-state.ts';
+import { readGroupInvitationAnswer } from '../group-invitation.ts';
+import { readGroupInvitationChange } from '../group-invitation.ts';
+import { readGroupList } from '../group-list.ts';
+import { readGroupMember } from '../group-member.ts';
 import { readMessageContent } from '../message-content.ts';
 import { readMoodLightSettings } from '../mood-light-settings.ts';
 import { readOptionalRider } from '../roller-rider.ts';
@@ -46,6 +50,11 @@ import type {
   OwnedPet,
   OwnedBot,
   Breed,
+  BadgePiece,
+  BadgePart,
+  GroupBadge,
+  NumberedColor,
+  FoundingRoom,
   IncomingPacket,
 } from './incoming-packets.ts';
 
@@ -311,6 +320,34 @@ const readBreed = (reader: PacketReader): Breed => ({
   paletteNumber: reader.readInteger(),
   isSellable: reader.readBoolean(),
   isRare: reader.readBoolean(),
+});
+
+const readBadgePiece = (reader: PacketReader): BadgePiece => ({
+  partId: reader.readInteger(),
+  colorId: reader.readInteger(),
+  position: reader.readInteger(),
+});
+
+const readBadgePart = (reader: PacketReader): BadgePart => ({
+  id: reader.readInteger(),
+  firstImage: reader.readString(),
+  secondImage: reader.readString(),
+});
+
+const readGroupBadge = (reader: PacketReader): GroupBadge => ({
+  groupId: reader.readInteger(),
+  badge: reader.readString(),
+});
+
+const readNumberedColor = (reader: PacketReader): NumberedColor => ({
+  id: reader.readInteger(),
+  hexCode: reader.readString(),
+});
+
+const readFoundingRoom = (reader: PacketReader): FoundingRoom => ({
+  id: reader.readInteger(),
+  name: reader.readString(),
+  hasRightsHolders: reader.readBoolean(),
 });
 
 type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
@@ -1214,5 +1251,185 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
     [3665, (reader) => ({ kind: 'warehousePlacedCounted', placedCount: reader.readInteger() })],
 
     [423, (reader) => ({ kind: 'warehousePlacementQuestioned', placement: readWarehousePlacement(reader) })],
+
+    [
+      3763,
+      (reader) => ({
+        kind: 'groupDescribed',
+        id: reader.readInteger(),
+        isVisible: reader.readBoolean(),
+        access: reader.readInteger(),
+        name: reader.readString(),
+        description: reader.readString(),
+        badge: reader.readString(),
+        roomId: reader.readInteger(),
+        roomName: reader.readString(),
+        membership: reader.readInteger(),
+        memberCount: reader.readInteger(),
+        isFavourite: reader.readBoolean(),
+        foundedOn: reader.readString(),
+        isOwner: reader.readBoolean(),
+        isAdministrator: reader.readBoolean(),
+        ownerName: reader.readString(),
+        isOpening: reader.readBoolean(),
+        canMembersDecorate: reader.readBoolean(),
+        requestCount: reader.readInteger(),
+        hasForum: reader.readBoolean(),
+        capacity: reader.readInteger(),
+        isInvitingOwnerOnly: reader.readBoolean(),
+      }),
+    ],
+
+    [
+      2767,
+      (reader) => ({
+        kind: 'foundingOptionsListed',
+        price: reader.readInteger(),
+        rooms: reader.readList(readFoundingRoom),
+        badgePieces: reader.readList(readBadgePiece),
+      }),
+    ],
+
+    [
+      2549,
+      (reader) => ({
+        kind: 'badgePartsListed',
+        bases: reader.readList(readBadgePart),
+        symbols: reader.readList(readBadgePart),
+        partColors: reader.readList(readNumberedColor),
+        firstColors: reader.readList(readNumberedColor),
+        secondColors: reader.readList(readNumberedColor),
+        baseCodeIds: reader.readList((entry) => entry.readInteger()),
+        symbolCodeIds: reader.readList((entry) => entry.readInteger()),
+      }),
+    ],
+
+    [
+      15,
+      (reader) => ({
+        kind: 'groupManagementOpened',
+        rooms: reader.readList(readFoundingRoom),
+        isOwner: reader.readBoolean(),
+        groupId: reader.readInteger(),
+        name: reader.readString(),
+        description: reader.readString(),
+        roomId: reader.readInteger(),
+        firstColorId: reader.readInteger(),
+        secondColorId: reader.readInteger(),
+        access: reader.readInteger(),
+        decorators: reader.readInteger(),
+        isLocked: reader.readBoolean(),
+        websiteUrl: reader.readString(),
+        badgePieces: reader.readList(readBadgePiece),
+        badge: reader.readString(),
+        memberCount: reader.readInteger(),
+        canAdministratorsInvite: reader.readBoolean(),
+      }),
+    ],
+
+    [
+      3872,
+      (reader) => ({
+        kind: 'groupMembersListed',
+        groupId: reader.readInteger(),
+        groupName: reader.readString(),
+        roomId: reader.readInteger(),
+        badge: reader.readString(),
+        memberCount: reader.readInteger(),
+        members: reader.readList(readGroupMember),
+        canManage: reader.readBoolean(),
+        pageSize: reader.readInteger(),
+        pageNumber: reader.readInteger(),
+        filter: reader.readInteger(),
+        query: reader.readString(),
+      }),
+    ],
+
+    [
+      3616,
+      (reader) => ({
+        kind: 'groupMemberChanged',
+        groupId: reader.readInteger(),
+        role: reader.readInteger(),
+        accountId: reader.readInteger(),
+      }),
+    ],
+
+    [
+      3071,
+      (reader) => ({ kind: 'groupMemberRemoved', groupId: reader.readInteger(), accountId: reader.readInteger() }),
+    ],
+
+    [
+      2317,
+      (reader) => ({
+        kind: 'groupMembershipRequested',
+        groupId: reader.readInteger(),
+        role: reader.readInteger(),
+        accountId: reader.readInteger(),
+        playerName: reader.readString(),
+      }),
+    ],
+
+    [179, (reader) => ({ kind: 'groupMemberRefused', groupId: reader.readInteger(), reason: reader.readInteger() })],
+
+    [869, (reader) => ({ kind: 'groupFounded', roomId: reader.readInteger(), groupId: reader.readInteger() })],
+
+    [1806, (reader) => ({ kind: 'groupDeleted', groupId: reader.readInteger() })],
+
+    [2593, (reader) => ({ kind: 'groupChanged', groupId: reader.readInteger() })],
+
+    [1487, (reader) => ({ kind: 'groupJoinRefused', reason: reader.readInteger() })],
+
+    [18, (reader) => ({ kind: 'groupEditRefused', reason: reader.readInteger() })],
+
+    [129, (reader) => ({ kind: 'favouriteGroupChanged', accountId: reader.readInteger() })],
+
+    [
+      124,
+      (reader) => ({
+        kind: 'avatarChangedGroup',
+        roomIndex: reader.readInteger(),
+        groupId: reader.readInteger(),
+        status: reader.readInteger(),
+        groupName: reader.readString(),
+      }),
+    ],
+
+    [
+      1779,
+      (reader) => ({
+        kind: 'memberFurnitureCounted',
+        accountId: reader.readInteger(),
+        furnitureCount: reader.readInteger(),
+      }),
+    ],
+
+    [1549, (reader) => ({ kind: 'ownGroupsListed', groups: reader.readList(readProfileGroup) })],
+
+    [2366, (reader) => ({ kind: 'groupsListed', list: readGroupList(reader) })],
+
+    [3181, (reader) => ({ kind: 'groupInvitationAnswered', answer: readGroupInvitationAnswer(reader) })],
+
+    [3185, (reader) => ({ kind: 'groupInvitationsCounted', invitationCount: reader.readInteger() })],
+
+    [49, (reader) => ({ kind: 'groupInvitationChanged', change: readGroupInvitationChange(reader) })],
+
+    [1982, (reader) => ({ kind: 'groupBadgesListed', badges: reader.readList(readGroupBadge) })],
+
+    [
+      3447,
+      (reader) => ({ kind: 'groupInvitationPolicyShown', result: reader.readInteger(), policy: reader.readInteger() }),
+    ],
+
+    [
+      2661,
+      (reader) => ({
+        kind: 'groupInvitationSent',
+        groupId: reader.readInteger(),
+        accountId: reader.readInteger(),
+        result: reader.readInteger(),
+      }),
+    ],
   ],
 );

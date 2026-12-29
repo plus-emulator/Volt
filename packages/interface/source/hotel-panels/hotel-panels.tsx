@@ -8,20 +8,20 @@ import type { FigureControls } from '../figure-controls.ts';
 import type { CompanionControls } from '../companion-controls.ts';
 import type { Contributions } from '../contributions.ts';
 import type { FriendsControls } from '../friends-controls.ts';
+import type { GroupControls } from '../group-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
 import type { ProfileControls } from '../profile-controls.ts';
 import type { RoomView } from '../room-view.ts';
-import { Toolbar } from '../toolbar/toolbar.tsx';
-import { ContributedButtons } from './contributed-buttons.tsx';
+import { HotelToolbar } from './hotel-toolbar.tsx';
 import { OpenFigure } from './open-figure.tsx';
-import { OpenSettings, SettingsButton } from './open-settings.tsx';
-import { PanelButtons, type PanelName } from './panel-buttons.tsx';
-import { RoomButtons } from './room-buttons.tsx';
+import { OpenSettings } from './open-settings.tsx';
+import type { PanelName } from './panel-buttons.tsx';
 import { RoomPanels } from './room-panels.tsx';
 
 const CataloguePanel = lazy(() => import('../catalogue-panel/catalogue-panel.tsx'), { export: 'CataloguePanel' });
 const FriendsPanel = lazy(() => import('../friends-panel/friends-panel.tsx'), { export: 'FriendsPanel' });
+const GroupsPanel = lazy(() => import('../groups-panel/groups-panel.tsx'), { export: 'GroupsPanel' });
 const InventoryPanel = lazy(() => import('../inventory-panel/inventory-panel.tsx'), { export: 'InventoryPanel' });
 const NavigatorPanel = lazy(() => import('../navigator-panel/navigator-panel.tsx'), { export: 'NavigatorPanel' });
 
@@ -33,6 +33,7 @@ interface HotelPanelsProps {
   readonly companions: CompanionControls;
   readonly contributions: Contributions;
   readonly friends: FriendsControls;
+  readonly groups: GroupControls;
   readonly navigation: NavigatorControls;
   readonly ownership: OwnershipControls;
   readonly player: Player;
@@ -57,12 +58,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
   };
   return (
     <>
-      <Toolbar>
-        <PanelButtons friends={props.friends} openPanels={openPanels()} onToggle={toggle} />
-        <ContributedButtons buttons={props.contributions.toolbarButtons} />
-        <SettingsButton settings={props.contributions.settings} openPanels={openPanels()} onToggle={toggle} />
-        <RoomButtons {...props} openPanels={openPanels()} onToggle={toggle} />
-      </Toolbar>
+      <HotelToolbar {...props} openPanels={openPanels()} onToggle={toggle} />
       <Loading>
         <Show when={isOpen('navigator')}>
           <NavigatorPanel controls={props.navigation} onClose={() => toggle('navigator')} />
@@ -91,6 +87,11 @@ export const HotelPanels = (props: HotelPanelsProps) => {
         </Show>
       </Loading>
       <OpenSettings settings={props.contributions.settings} openPanels={openPanels()} onToggle={toggle} />
+      <Loading>
+        <Show when={isOpen('groups')}>
+          <GroupsPanel controls={props.groups} onClose={() => toggle('groups')} />
+        </Show>
+      </Loading>
       <RoomPanels {...props} openPanels={openPanels()} onToggle={toggle} />
     </>
   );

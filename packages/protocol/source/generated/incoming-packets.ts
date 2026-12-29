@@ -4,6 +4,10 @@ import type { CataloguePromotion } from '../catalogue-promotion.ts';
 import type { Friend } from '../friend.ts';
 import type { FriendChange } from '../friend-change.ts';
 import type { FurnitureState } from '../furniture-state.ts';
+import type { GroupInvitationAnswer } from '../group-invitation.ts';
+import type { GroupInvitationChange } from '../group-invitation.ts';
+import type { GroupList } from '../group-list.ts';
+import type { GroupMember } from '../group-member.ts';
 import type { MessageContent } from '../message-content.ts';
 import type { MoodLightSettings } from '../mood-light-settings.ts';
 import type { OptionalRider } from '../roller-rider.ts';
@@ -275,6 +279,34 @@ export interface Breed {
   readonly paletteNumber: number;
   readonly isSellable: boolean;
   readonly isRare: boolean;
+}
+
+export interface BadgePiece {
+  readonly partId: number;
+  readonly colorId: number;
+  readonly position: number;
+}
+
+export interface BadgePart {
+  readonly id: number;
+  readonly firstImage: string;
+  readonly secondImage: string;
+}
+
+export interface GroupBadge {
+  readonly groupId: number;
+  readonly badge: string;
+}
+
+export interface NumberedColor {
+  readonly id: number;
+  readonly hexCode: string;
+}
+
+export interface FoundingRoom {
+  readonly id: number;
+  readonly name: string;
+  readonly hasRightsHolders: boolean;
 }
 
 export interface LoginAcceptedPacket {
@@ -1233,6 +1265,199 @@ export interface WarehousePlacementQuestionedPacket {
   readonly placement: WarehousePlacement;
 }
 
+export interface GroupDescribedPacket {
+  readonly kind: 'groupDescribed';
+  readonly id: number;
+  readonly isVisible: boolean;
+  readonly access: number;
+  readonly name: string;
+  readonly description: string;
+  readonly badge: string;
+  readonly roomId: number;
+  readonly roomName: string;
+  readonly membership: number;
+  readonly memberCount: number;
+  readonly isFavourite: boolean;
+  readonly foundedOn: string;
+  readonly isOwner: boolean;
+  readonly isAdministrator: boolean;
+  readonly ownerName: string;
+  readonly isOpening: boolean;
+  readonly canMembersDecorate: boolean;
+  readonly requestCount: number;
+  readonly hasForum: boolean;
+  readonly capacity: number;
+  readonly isInvitingOwnerOnly: boolean;
+}
+
+export interface FoundingOptionsListedPacket {
+  readonly kind: 'foundingOptionsListed';
+  readonly price: number;
+  readonly rooms: readonly FoundingRoom[];
+  readonly badgePieces: readonly BadgePiece[];
+}
+
+export interface BadgePartsListedPacket {
+  readonly kind: 'badgePartsListed';
+  readonly bases: readonly BadgePart[];
+  readonly symbols: readonly BadgePart[];
+  readonly partColors: readonly NumberedColor[];
+  readonly firstColors: readonly NumberedColor[];
+  readonly secondColors: readonly NumberedColor[];
+  readonly baseCodeIds: readonly number[];
+  readonly symbolCodeIds: readonly number[];
+}
+
+export interface GroupManagementOpenedPacket {
+  readonly kind: 'groupManagementOpened';
+  readonly rooms: readonly FoundingRoom[];
+  readonly isOwner: boolean;
+  readonly groupId: number;
+  readonly name: string;
+  readonly description: string;
+  readonly roomId: number;
+  readonly firstColorId: number;
+  readonly secondColorId: number;
+  readonly access: number;
+  readonly decorators: number;
+  readonly isLocked: boolean;
+  readonly websiteUrl: string;
+  readonly badgePieces: readonly BadgePiece[];
+  readonly badge: string;
+  readonly memberCount: number;
+  readonly canAdministratorsInvite: boolean;
+}
+
+export interface GroupMembersListedPacket {
+  readonly kind: 'groupMembersListed';
+  readonly groupId: number;
+  readonly groupName: string;
+  readonly roomId: number;
+  readonly badge: string;
+  readonly memberCount: number;
+  readonly members: readonly GroupMember[];
+  readonly canManage: boolean;
+  readonly pageSize: number;
+  readonly pageNumber: number;
+  readonly filter: number;
+  readonly query: string;
+}
+
+export interface GroupMemberChangedPacket {
+  readonly kind: 'groupMemberChanged';
+  readonly groupId: number;
+  readonly role: number;
+  readonly accountId: number;
+}
+
+export interface GroupMemberRemovedPacket {
+  readonly kind: 'groupMemberRemoved';
+  readonly groupId: number;
+  readonly accountId: number;
+}
+
+export interface GroupMembershipRequestedPacket {
+  readonly kind: 'groupMembershipRequested';
+  readonly groupId: number;
+  readonly role: number;
+  readonly accountId: number;
+  readonly playerName: string;
+}
+
+export interface GroupMemberRefusedPacket {
+  readonly kind: 'groupMemberRefused';
+  readonly groupId: number;
+  readonly reason: number;
+}
+
+export interface GroupFoundedPacket {
+  readonly kind: 'groupFounded';
+  readonly roomId: number;
+  readonly groupId: number;
+}
+
+export interface GroupDeletedPacket {
+  readonly kind: 'groupDeleted';
+  readonly groupId: number;
+}
+
+export interface GroupChangedPacket {
+  readonly kind: 'groupChanged';
+  readonly groupId: number;
+}
+
+export interface GroupJoinRefusedPacket {
+  readonly kind: 'groupJoinRefused';
+  readonly reason: number;
+}
+
+export interface GroupEditRefusedPacket {
+  readonly kind: 'groupEditRefused';
+  readonly reason: number;
+}
+
+export interface FavouriteGroupChangedPacket {
+  readonly kind: 'favouriteGroupChanged';
+  readonly accountId: number;
+}
+
+export interface AvatarChangedGroupPacket {
+  readonly kind: 'avatarChangedGroup';
+  readonly roomIndex: number;
+  readonly groupId: number;
+  readonly status: number;
+  readonly groupName: string;
+}
+
+export interface MemberFurnitureCountedPacket {
+  readonly kind: 'memberFurnitureCounted';
+  readonly accountId: number;
+  readonly furnitureCount: number;
+}
+
+export interface OwnGroupsListedPacket {
+  readonly kind: 'ownGroupsListed';
+  readonly groups: readonly ProfileGroup[];
+}
+
+export interface GroupsListedPacket {
+  readonly kind: 'groupsListed';
+  readonly list: GroupList;
+}
+
+export interface GroupInvitationAnsweredPacket {
+  readonly kind: 'groupInvitationAnswered';
+  readonly answer: GroupInvitationAnswer;
+}
+
+export interface GroupInvitationsCountedPacket {
+  readonly kind: 'groupInvitationsCounted';
+  readonly invitationCount: number;
+}
+
+export interface GroupInvitationChangedPacket {
+  readonly kind: 'groupInvitationChanged';
+  readonly change: GroupInvitationChange;
+}
+
+export interface GroupBadgesListedPacket {
+  readonly kind: 'groupBadgesListed';
+  readonly badges: readonly GroupBadge[];
+}
+
+export interface GroupInvitationPolicyShownPacket {
+  readonly kind: 'groupInvitationPolicyShown';
+  readonly result: number;
+  readonly policy: number;
+}
+
+export interface GroupInvitationSentPacket {
+  readonly kind: 'groupInvitationSent';
+  readonly groupId: number;
+  readonly accountId: number;
+  readonly result: number;
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -1368,4 +1593,29 @@ export type IncomingPacket =
   | PluginMessageReceivedPacket
   | WarehouseLimitChangedPacket
   | WarehousePlacedCountedPacket
-  | WarehousePlacementQuestionedPacket;
+  | WarehousePlacementQuestionedPacket
+  | GroupDescribedPacket
+  | FoundingOptionsListedPacket
+  | BadgePartsListedPacket
+  | GroupManagementOpenedPacket
+  | GroupMembersListedPacket
+  | GroupMemberChangedPacket
+  | GroupMemberRemovedPacket
+  | GroupMembershipRequestedPacket
+  | GroupMemberRefusedPacket
+  | GroupFoundedPacket
+  | GroupDeletedPacket
+  | GroupChangedPacket
+  | GroupJoinRefusedPacket
+  | GroupEditRefusedPacket
+  | FavouriteGroupChangedPacket
+  | AvatarChangedGroupPacket
+  | MemberFurnitureCountedPacket
+  | OwnGroupsListedPacket
+  | GroupsListedPacket
+  | GroupInvitationAnsweredPacket
+  | GroupInvitationsCountedPacket
+  | GroupInvitationChangedPacket
+  | GroupBadgesListedPacket
+  | GroupInvitationPolicyShownPacket
+  | GroupInvitationSentPacket;

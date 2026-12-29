@@ -2,6 +2,7 @@ import type { CatalogueOffer, CataloguePage } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
+import type { GroupChoice } from './choose-group.ts';
 import styles from './offer-browser.module.css';
 import { OfferCell } from './offer-cell.tsx';
 import { OfferFooter } from './offer-footer.tsx';
@@ -14,26 +15,31 @@ const CELL_HEIGHT = 76;
 interface OfferBrowserProps {
   readonly page: CataloguePage;
   readonly controls: CatalogueControls;
+  readonly groupChoice?: GroupChoice;
 }
+
+const OfferTeaser = (props: Pick<OfferBrowserProps, 'page'> & Pick<CatalogueControls, 'locateImage'>) => (
+  <div class={styles['teaser']}>
+    <Show when={props.page.images[1]}>
+      {(image) => <img src={props.locateImage(`catalogue/${image()}.gif`)} alt="" />}
+    </Show>
+    <p>{readPlainText(props.page.texts[1]) || 'Choose something to see it here.'}</p>
+  </div>
+);
 
 export const OfferBrowser = (props: OfferBrowserProps) => {
   const [offer, setOffer] = createSignal<CatalogueOffer>();
   const describer = createMemo(() => props.controls.loadOfferDescriber());
   return (
     <div class={styles['browser']}>
-      <Show
-        when={offer()}
-        fallback={
-          <div class={styles['teaser']}>
-            <Show when={props.page.images[1]}>
-              {(image) => <img src={props.controls.locateImage(`catalogue/${image()}.gif`)} alt="" />}
-            </Show>
-            <p>{readPlainText(props.page.texts[1]) || 'Choose something to see it here.'}</p>
-          </div>
-        }
-      >
+      <Show when={offer()} fallback={<OfferTeaser page={props.page} locateImage={props.controls.locateImage} />}>
         {(shownOffer) => (
-          <OfferPreview offer={shownOffer()} description={describer()(shownOffer())} controls={props.controls} />
+          <OfferPreview
+            offer={shownOffer()}
+            description={describer()(shownOffer())}
+            controls={props.controls}
+            groupLook={props.groupChoice?.group()}
+          />
         )}
       </Show>
       <div class={styles['offers']}>
@@ -50,7 +56,7 @@ export const OfferBrowser = (props: OfferBrowserProps) => {
           )}
         </VirtualGrid>
       </div>
-      <OfferFooter page={props.page} offer={offer()} controls={props.controls} />
+      <OfferFooter page={props.page} offer={offer()} controls={props.controls} groupChoice={props.groupChoice} />
     </div>
   );
 };

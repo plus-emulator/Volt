@@ -10,6 +10,7 @@ export type FurnitureDescriber = (furniture: Pick<OwnedFurniture, 'kind' | 'type
 
 export interface SelectedFurniture extends FurnitureReference {
   readonly typeId: number;
+  readonly groupId: number | undefined;
 }
 
 export interface BuildingControls {

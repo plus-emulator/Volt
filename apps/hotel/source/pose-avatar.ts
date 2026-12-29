@@ -11,6 +11,7 @@ export const poseAvatar = ({ figure, kind }: Pick<Avatar, 'figure' | 'kind'>): A
   name: '',
   gender: 'M',
   motto: '',
+  groupId: 0,
   groupName: '',
   achievementScore: 0,
   danceNumber: 0,
@@ -26,4 +27,5 @@ export const poseAvatar = ({ figure, kind }: Pick<Avatar, 'figure' | 'kind'>): A
   headRotation: FRONT_ROTATION,
   bodyRotation: FRONT_ROTATION,
   rightsLevel: 0,
+  isRoomGroupMember: false,
 });

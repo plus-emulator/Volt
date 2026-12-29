@@ -1,3 +1,5 @@
+import type { GroupNews } from './group.ts';
+
 export interface HotelMessage {
   readonly kind: 'message';
   readonly topic: string;
@@ -12,7 +14,8 @@ export type Announcement =
   | { readonly kind: 'notice'; readonly text: string; readonly imageUrl: string | undefined }
   | { readonly kind: 'closing'; readonly minutes: number }
   | { readonly kind: 'respected'; readonly respectCount: number }
-  | { readonly kind: 'achieved'; readonly badgeCode: string };
+  | { readonly kind: 'achieved'; readonly badgeCode: string }
+  | { readonly kind: 'group'; readonly news: GroupNews; readonly name: string };
 
 export class Announcements {
   #shown: readonly Announcement[] = [];

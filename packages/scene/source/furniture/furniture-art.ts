@@ -32,6 +32,7 @@ export interface FurnitureArt {
   readonly purpose: FurniturePurpose | undefined;
   readonly credits: number;
   readonly isWrapping: boolean;
+  readonly hasGroupBadge: boolean;
   readonly angle: number;
   readonly size: FurnitureSize;
   readonly rotations: readonly number[];
@@ -52,6 +53,8 @@ const PURPOSES_BY_LOGIC: Readonly<Record<string, FurniturePurpose>> = {
   furniture_one_way_door: 'gate',
 };
 const WRAPPING_VISUALIZATION = 'furniture_gift_wrapped';
+const GROUP_VISUALIZATION = 'furniture_guild_customized';
+export const GROUP_BADGE_TAG = 'BADGE';
 const DEFAULT_NOTE_COLOR_NUMBER = 4;
 
 const BLENDS_BY_INK: Readonly<Record<string, Blend>> = {
@@ -111,6 +114,7 @@ export const readFurnitureArt = (name: string, bundle: ArtBundle): FurnitureArt 
     purpose: PURPOSES_BY_LOGIC[readText(logicType, '')],
     credits: Number(readObject(logic)['credits']) || 0,
     isWrapping: readText(visualizationType, '').startsWith(WRAPPING_VISUALIZATION),
+    hasGroupBadge: visualizationType === GROUP_VISUALIZATION && commonLayers.some(({ tag }) => tag === GROUP_BADGE_TAG),
     angle: readNumber(angle, FULL_TURN),
     size: readSize(logic),
     rotations: readRotations(logic),

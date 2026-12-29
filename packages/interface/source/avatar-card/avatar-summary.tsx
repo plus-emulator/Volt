@@ -3,13 +3,16 @@ import { Loading, Show } from 'solid-js';
 import type { BadgeControls } from '../badge-controls.ts';
 import { BadgeRow } from '../badge-row/badge-row.tsx';
 import { FigureImage } from '../figure-image/figure-image.tsx';
+import type { GroupControls } from '../group-controls.ts';
 import type { RoomView } from '../room-view.ts';
 import styles from './avatar-card.module.css';
+import { FavouriteGroup } from './favourite-group.tsx';
 import { MottoField } from './motto-field.tsx';
 
 interface AvatarSummaryProps {
   readonly avatar: Avatar;
   readonly badges: BadgeControls;
+  readonly groups: GroupControls;
   readonly isOwnAvatar: boolean;
   readonly loadFigureImage: RoomView['loadFigureImage'];
   readonly onChangeMotto: (motto: string) => void;
@@ -26,7 +29,7 @@ export const AvatarSummary = (props: AvatarSummaryProps) => (
         <MottoField motto={props.avatar.motto} onChange={props.onChangeMotto} />
       </Show>
       <Show when={props.avatar.groupName}>
-        <p class={styles['fact']}>Group: {props.avatar.groupName}</p>
+        {(name) => <FavouriteGroup id={props.avatar.groupId} name={name()} controls={props.groups} />}
       </Show>
       <p class={styles['fact']}>Achievement score: {props.avatar.achievementScore}</p>
       <BadgeRow accountId={props.avatar.accountId} controls={props.badges} />

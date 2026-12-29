@@ -1,5 +1,6 @@
 import type { Avatar, Expression } from './avatar.ts';
 import type { FurnitureReference } from './furniture.ts';
+import type { RoomGroup } from './group.ts';
 
 export interface RoomAppearance {
   readonly floor: string;
@@ -15,7 +16,7 @@ export interface RoomPolicies {
   readonly kick: 'rightsHolders' | 'everyone';
   readonly mute: 'owner' | 'rightsHolders';
   readonly ban: 'owner' | 'rightsHolders';
-  readonly hasGroup: boolean;
+  readonly group: RoomGroup | undefined;
 }
 
 export interface Speech {

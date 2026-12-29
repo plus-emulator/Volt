@@ -59,5 +59,6 @@ export const readAvatarStatus = (
     headRotation: avatar.headRotation,
     bodyRotation: avatar.bodyRotation,
     rightsLevel: Number(actions.get('flatctrl') ?? 0),
+    isRoomGroupMember: avatar.roomGroupRole > 0,
   };
 };

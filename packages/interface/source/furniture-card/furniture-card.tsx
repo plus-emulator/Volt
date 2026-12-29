@@ -11,6 +11,7 @@ interface FurnitureCardProps {
   readonly building: BuildingControls;
   readonly canBuild: boolean;
   readonly buttons: ContributionList<TargetButton<SelectedFurniture>>;
+  readonly onOpenGroup: (groupId: number) => void;
   readonly onClose: () => void;
 }
 
@@ -35,6 +36,9 @@ export const FurnitureCard = (props: FurnitureCardProps) => {
       </Show>
       <PushButton onPress={() => props.building.use(props.furniture)}>Use</PushButton>
       <TargetButtons buttons={props.buttons} target={props.furniture} />
+      <Show when={props.furniture.groupId}>
+        {(groupId) => <PushButton onPress={() => props.onOpenGroup(groupId())}>Group</PushButton>}
+      </Show>
     </SelectionCard>
   );
 };

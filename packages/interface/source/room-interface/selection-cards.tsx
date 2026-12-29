@@ -18,6 +18,7 @@ export const SelectionCards = (props: SelectionCardsProps) => (
           building={props.building}
           canBuild={props.canBuild}
           buttons={props.contributions.buttons.furniture}
+          onOpenGroup={props.groups.commands.open}
           onClose={props.selection.deselect}
         />
       )}

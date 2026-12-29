@@ -1,6 +1,8 @@
 import type { Room } from '@volt/world';
-import { Match, Switch } from 'solid-js';
+import { Match, Show, Switch } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import type { GroupControls } from '../group-controls.ts';
+import { GroupLink } from '../group-link/group-link.tsx';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
 import { Panel } from '../panel/panel.tsx';
@@ -10,6 +12,7 @@ import { FavouriteButtons } from './favourite-buttons.tsx';
 import styles from './room-panel.module.css';
 
 interface RoomPanelProps {
+  readonly groups: GroupControls;
   readonly navigation: NavigatorControls;
   readonly ownership: OwnershipControls;
   readonly room: Room;
@@ -21,10 +24,14 @@ const ROOM_OWNER = 4;
 
 export const RoomPanel = (props: RoomPanelProps) => {
   const rightsLevel = followSource(props.room, (room) => room.rightsLevel);
+  const group = followSource(props.room, (room) => room.policies.group);
   return (
     <Panel title="This room" onClose={props.onClose}>
       <div class={styles['room']}>
         <FavouriteButtons navigation={props.navigation} roomId={props.room.visit.roomId} />
+        <Show when={group()}>
+          {(shown) => <GroupLink group={shown()} note="The group of this room" controls={props.groups} />}
+        </Show>
         <Switch>
           <Match when={rightsLevel() === ROOM_OWNER}>
             <OwnerTabs navigation={props.navigation} controls={props.ownership} room={props.room} />

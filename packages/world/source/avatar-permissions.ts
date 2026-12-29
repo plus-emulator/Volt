@@ -21,14 +21,17 @@ export const isRoomOwner = ({ rightsLevel }: Pick<Room, 'rightsLevel'>): boolean
 const hasPower = ({ policies, rightsLevel }: RoomRules, policy: 'owner' | 'rightsHolders'): boolean => {
   if (isRoomOwner({ rightsLevel })) return true;
   const hasRights = rightsLevel === RIGHTS_HOLDER || rightsLevel >= GROUP_ADMINISTRATOR;
-  return hasRights && (policies.hasGroup || policy === 'rightsHolders');
+  return hasRights && (policies.group !== undefined || policy === 'rightsHolders');
 };
+
+export const canInviteToRoomGroup = ({ policies, rightsLevel }: RoomRules, { isRoomGroupMember }: Avatar): boolean =>
+  policies.group !== undefined && !isRoomGroupMember && rightsLevel >= GROUP_ADMINISTRATOR;
 
 const canTrade = (room: RoomRules): boolean =>
   room.policies.trade === 'everyone' || (room.policies.trade === 'owner' && isRoomOwner(room));
 
 const canKick = (room: RoomRules): boolean =>
-  hasPower(room, 'rightsHolders') || (room.policies.kick === 'everyone' && !room.policies.hasGroup);
+  hasPower(room, 'rightsHolders') || (room.policies.kick === 'everyone' && !room.policies.group);
 
 export const findAvatarPermissions = (room: RoomRules, target: Avatar): AvatarPermissions => {
   const isProtected = isRoomOwner(target);

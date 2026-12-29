@@ -232,6 +232,29 @@
       "paletteNumber": "integer",
       "isSellable": "boolean",
       "isRare": "boolean"
+    },
+    "BadgePiece": {
+      "partId": "integer",
+      "colorId": "integer",
+      "position": "integer"
+    },
+    "BadgePart": {
+      "id": "integer",
+      "firstImage": "string",
+      "secondImage": "string"
+    },
+    "GroupBadge": {
+      "groupId": "integer",
+      "badge": "string"
+    },
+    "NumberedColor": {
+      "id": "integer",
+      "hexCode": "string"
+    },
+    "FoundingRoom": {
+      "id": "integer",
+      "name": "string",
+      "hasRightsHolders": "boolean"
     }
   },
   "incoming": {
@@ -1317,6 +1340,224 @@
       "fields": {
         "placement": "WarehousePlacement"
       }
+    },
+    "groupDescribed": {
+      "header": 3763,
+      "fields": {
+        "id": "integer",
+        "isVisible": "boolean",
+        "access": "integer",
+        "name": "string",
+        "description": "string",
+        "badge": "string",
+        "roomId": "integer",
+        "roomName": "string",
+        "membership": "integer",
+        "memberCount": "integer",
+        "isFavourite": "boolean",
+        "foundedOn": "string",
+        "isOwner": "boolean",
+        "isAdministrator": "boolean",
+        "ownerName": "string",
+        "isOpening": "boolean",
+        "canMembersDecorate": "boolean",
+        "requestCount": "integer",
+        "hasForum": "boolean",
+        "capacity": "integer",
+        "isInvitingOwnerOnly": "boolean"
+      }
+    },
+    "foundingOptionsListed": {
+      "header": 2767,
+      "fields": {
+        "price": "integer",
+        "rooms": "FoundingRoom[]",
+        "badgePieces": "BadgePiece[]"
+      }
+    },
+    "badgePartsListed": {
+      "header": 2549,
+      "fields": {
+        "bases": "BadgePart[]",
+        "symbols": "BadgePart[]",
+        "partColors": "NumberedColor[]",
+        "firstColors": "NumberedColor[]",
+        "secondColors": "NumberedColor[]",
+        "baseCodeIds": "integer[]",
+        "symbolCodeIds": "integer[]"
+      }
+    },
+    "groupManagementOpened": {
+      "header": 15,
+      "fields": {
+        "rooms": "FoundingRoom[]",
+        "isOwner": "boolean",
+        "groupId": "integer",
+        "name": "string",
+        "description": "string",
+        "roomId": "integer",
+        "firstColorId": "integer",
+        "secondColorId": "integer",
+        "access": "integer",
+        "decorators": "integer",
+        "isLocked": "boolean",
+        "websiteUrl": "string",
+        "badgePieces": "BadgePiece[]",
+        "badge": "string",
+        "memberCount": "integer",
+        "canAdministratorsInvite": "boolean"
+      }
+    },
+    "groupMembersListed": {
+      "header": 3872,
+      "fields": {
+        "groupId": "integer",
+        "groupName": "string",
+        "roomId": "integer",
+        "badge": "string",
+        "memberCount": "integer",
+        "members": "GroupMember[]",
+        "canManage": "boolean",
+        "pageSize": "integer",
+        "pageNumber": "integer",
+        "filter": "integer",
+        "query": "string"
+      }
+    },
+    "groupMemberChanged": {
+      "header": 3616,
+      "fields": {
+        "groupId": "integer",
+        "role": "integer",
+        "accountId": "integer"
+      }
+    },
+    "groupMemberRemoved": {
+      "header": 3071,
+      "fields": {
+        "groupId": "integer",
+        "accountId": "integer"
+      }
+    },
+    "groupMembershipRequested": {
+      "header": 2317,
+      "fields": {
+        "groupId": "integer",
+        "role": "integer",
+        "accountId": "integer",
+        "playerName": "string"
+      }
+    },
+    "groupMemberRefused": {
+      "header": 179,
+      "fields": {
+        "groupId": "integer",
+        "reason": "integer"
+      }
+    },
+    "groupFounded": {
+      "header": 869,
+      "fields": {
+        "roomId": "integer",
+        "groupId": "integer"
+      }
+    },
+    "groupDeleted": {
+      "header": 1806,
+      "fields": {
+        "groupId": "integer"
+      }
+    },
+    "groupChanged": {
+      "header": 2593,
+      "fields": {
+        "groupId": "integer"
+      }
+    },
+    "groupJoinRefused": {
+      "header": 1487,
+      "fields": {
+        "reason": "integer"
+      }
+    },
+    "groupEditRefused": {
+      "header": 18,
+      "fields": {
+        "reason": "integer"
+      }
+    },
+    "favouriteGroupChanged": {
+      "header": 129,
+      "fields": {
+        "accountId": "integer"
+      }
+    },
+    "avatarChangedGroup": {
+      "header": 124,
+      "fields": {
+        "roomIndex": "integer",
+        "groupId": "integer",
+        "status": "integer",
+        "groupName": "string"
+      }
+    },
+    "memberFurnitureCounted": {
+      "header": 1779,
+      "fields": {
+        "accountId": "integer",
+        "furnitureCount": "integer"
+      }
+    },
+    "ownGroupsListed": {
+      "header": 1549,
+      "fields": {
+        "groups": "ProfileGroup[]"
+      }
+    },
+    "groupsListed": {
+      "header": 2366,
+      "fields": {
+        "list": "GroupList"
+      }
+    },
+    "groupInvitationAnswered": {
+      "header": 3181,
+      "fields": {
+        "answer": "GroupInvitationAnswer"
+      }
+    },
+    "groupInvitationsCounted": {
+      "header": 3185,
+      "fields": {
+        "invitationCount": "integer"
+      }
+    },
+    "groupInvitationChanged": {
+      "header": 49,
+      "fields": {
+        "change": "GroupInvitationChange"
+      }
+    },
+    "groupBadgesListed": {
+      "header": 1982,
+      "fields": {
+        "badges": "GroupBadge[]"
+      }
+    },
+    "groupInvitationPolicyShown": {
+      "header": 3447,
+      "fields": {
+        "result": "integer",
+        "policy": "integer"
+      }
+    },
+    "groupInvitationSent": {
+      "header": 2661,
+      "fields": {
+        "groupId": "integer",
+        "accountId": "integer",
+        "result": "integer"
+      }
     }
   },
   "outgoing": {
@@ -2044,6 +2285,203 @@
         "variant": "string",
         "wallPosition": "string",
         "canHideRoom": "boolean"
+      }
+    },
+    "requestGroup": {
+      "header": 1034,
+      "fields": {
+        "groupId": "integer",
+        "isOpening": "boolean"
+      }
+    },
+    "requestFoundingOptions": {
+      "header": 2792,
+      "fields": {}
+    },
+    "requestBadgeParts": {
+      "header": 1485,
+      "fields": {}
+    },
+    "foundGroup": {
+      "header": 2155,
+      "fields": {
+        "name": "string",
+        "description": "string",
+        "roomId": "integer",
+        "firstColorId": "integer",
+        "secondColorId": "integer",
+        "badgeNumbers": "integer[]"
+      }
+    },
+    "requestGroupManagement": {
+      "header": 2036,
+      "fields": {
+        "groupId": "integer"
+      }
+    },
+    "changeGroupIdentity": {
+      "header": 1405,
+      "fields": {
+        "groupId": "integer",
+        "name": "string",
+        "description": "string"
+      }
+    },
+    "changeGroupBadge": {
+      "header": 375,
+      "fields": {
+        "groupId": "integer",
+        "badgeNumbers": "integer[]"
+      }
+    },
+    "changeGroupColors": {
+      "header": 198,
+      "fields": {
+        "groupId": "integer",
+        "firstColorId": "integer",
+        "secondColorId": "integer"
+      }
+    },
+    "changeGroupRules": {
+      "header": 1954,
+      "fields": {
+        "groupId": "integer",
+        "access": "integer",
+        "decorators": "integer",
+        "canAdministratorsInvite": "boolean"
+      }
+    },
+    "deleteGroup": {
+      "header": 1494,
+      "fields": {
+        "groupId": "integer"
+      }
+    },
+    "joinGroup": {
+      "header": 2067,
+      "fields": {
+        "groupId": "integer"
+      }
+    },
+    "chooseFavouriteGroup": {
+      "header": 422,
+      "fields": {
+        "groupId": "integer"
+      }
+    },
+    "clearFavouriteGroup": {
+      "header": 1117,
+      "fields": {}
+    },
+    "requestGroupMembers": {
+      "header": 2700,
+      "fields": {
+        "groupId": "integer",
+        "pageNumber": "integer",
+        "query": "string",
+        "filter": "integer"
+      }
+    },
+    "acceptGroupMember": {
+      "header": 2429,
+      "fields": {
+        "groupId": "integer",
+        "accountId": "integer"
+      }
+    },
+    "declineGroupMember": {
+      "header": 2297,
+      "fields": {
+        "groupId": "integer",
+        "accountId": "integer"
+      }
+    },
+    "promoteGroupMember": {
+      "header": 766,
+      "fields": {
+        "groupId": "integer",
+        "accountId": "integer"
+      }
+    },
+    "demoteGroupMember": {
+      "header": 2149,
+      "fields": {
+        "groupId": "integer",
+        "accountId": "integer"
+      }
+    },
+    "countMemberFurniture": {
+      "header": 3686,
+      "fields": {
+        "groupId": "integer",
+        "accountId": "integer"
+      }
+    },
+    "removeGroupMember": {
+      "header": 2780,
+      "fields": {
+        "groupId": "integer",
+        "accountId": "integer"
+      }
+    },
+    "requestGroups": {
+      "header": 3873,
+      "fields": {
+        "requestId": "integer",
+        "listNumber": "integer",
+        "pageNumber": "integer",
+        "pageSize": "integer",
+        "query": "string",
+        "order": "integer"
+      }
+    },
+    "requestGroupBadges": {
+      "header": 2578,
+      "fields": {}
+    },
+    "requestOwnGroups": {
+      "header": 3127,
+      "fields": {}
+    },
+    "answerGroupInvitation": {
+      "header": 2778,
+      "fields": {
+        "invitationId": "integer",
+        "answer": "integer"
+      }
+    },
+    "declineGroupInvitations": {
+      "header": 1616,
+      "fields": {}
+    },
+    "cancelGroupInvitation": {
+      "header": 2884,
+      "fields": {
+        "groupId": "integer",
+        "invitationId": "integer"
+      }
+    },
+    "requestGroupInvitationPolicy": {
+      "header": 2119,
+      "fields": {}
+    },
+    "changeGroupInvitationPolicy": {
+      "header": 1535,
+      "fields": {
+        "policy": "integer"
+      }
+    },
+    "inviteFriendToGroup": {
+      "header": 2815,
+      "fields": {
+        "groupId": "integer",
+        "accountId": "integer"
+      }
+    },
+    "inviteAvatarToGroup": {
+      "header": 4,
+      "fields": {
+        "accountId": "integer"
       }
     }
   }

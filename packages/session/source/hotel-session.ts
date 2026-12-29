@@ -14,6 +14,7 @@ import {
   encodeRequestRoomDetails,
   encodeSearchRooms,
   encodeSendPluginMessage,
+  type GroupFoundedPacket,
   type IncomingPacket,
   PacketStream,
   PROTOCOL_BUILD,
@@ -28,7 +29,9 @@ import { FigureCommands } from './figure-commands.ts';
 import { CompanionCommands } from './companion-commands.ts';
 import { FriendCommands } from './friend-commands.ts';
 import { FurnitureCommands } from './furniture-commands.ts';
+import { GroupCommands } from './group-commands.ts';
 import type { HotelWorld } from './hotel-world.ts';
+import { MemberCommands } from './member-commands.ts';
 import { ModerationCommands } from './moderation-commands.ts';
 import { NavigatorCommands } from './navigator-commands.ts';
 import { OwnershipCommands } from './ownership-commands.ts';
@@ -58,6 +61,8 @@ export class HotelSession {
   readonly companions: CompanionCommands;
   readonly friends: FriendCommands;
   readonly furniture: FurnitureCommands;
+  readonly groups: GroupCommands;
+  readonly members: MemberCommands;
   readonly moderation: ModerationCommands;
   readonly navigator: NavigatorCommands;
   readonly ownership: OwnershipCommands;
@@ -80,6 +85,8 @@ export class HotelSession {
     this.companions = new CompanionCommands(options.world, (packet) => this.#socket.send(packet));
     this.friends = new FriendCommands(options.world, (packet) => this.#socket.send(packet));
     this.furniture = new FurnitureCommands(options.world.room, (packet) => this.#socket.send(packet));
+    this.groups = new GroupCommands(options.world, (packet) => this.#socket.send(packet));
+    this.members = new MemberCommands(options.world.openGroup, (packet) => this.#socket.send(packet));
     this.moderation = new ModerationCommands(options.world.room, (packet) => this.#socket.send(packet));
     this.navigator = new NavigatorCommands((packet) => this.#socket.send(packet));
     this.ownership = new OwnershipCommands(options.world, (packet) => this.#socket.send(packet));
@@ -163,12 +170,20 @@ export class HotelSession {
     if (packet.kind === 'roomEntered' || packet.kind === 'roomChanged') this.#requestRoomDetails(packet.roomId);
     if (packet.kind === 'pluginMessageReceived') this.#options.world.pluginMessages.receive(packet);
     if (packet.kind === 'petGainedExperience') this.companions.refreshCondition(packet.petId);
+    if (packet.kind === 'groupFounded') this.#showFoundedGroup(packet);
     applyPacket(this.#options.world, packet);
+    this.groups.follow(packet.kind);
+    this.members.follow(packet.kind);
   }
 
   #enterOpenedRoom({ playerName, roomId }: DoorOpenedPacket): void {
     const isStillWaiting = this.#options.world.room.visit.phase === 'waitingAtDoor';
     if (playerName === '' && isStillWaiting) this.#socket.send(encodeEnterOpenedRoom({ roomId }));
+  }
+
+  #showFoundedGroup({ groupId, roomId }: GroupFoundedPacket): void {
+    this.#requestRoomDetails(roomId);
+    this.groups.open(groupId);
   }
 
   #requestRoomDetails(roomId: number): void {

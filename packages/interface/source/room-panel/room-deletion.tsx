@@ -12,7 +12,7 @@ interface RoomDeletionProps {
 
 export const RoomDeletion = (props: RoomDeletionProps) => {
   const [isAsking, setIsAsking] = createSignal(false);
-  const hasGroup = followSource(props.room, (room) => room.policies.hasGroup);
+  const hasGroup = followSource(props.room, (room) => room.policies.group !== undefined);
   return (
     <div class={styles['buttons']}>
       <Show

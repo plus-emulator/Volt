@@ -3,6 +3,7 @@ import { createMemo, Loading } from 'solid-js';
 import type { AnnouncementControls } from '../announcement-controls.ts';
 import type { BadgeControls } from '../badge-controls.ts';
 import { FadingNotice, type Notice } from '../fading-notice/fading-notice.tsx';
+import { describeGroupNews } from './describe-group-news.ts';
 import { describeMessage } from './describe-message.ts';
 
 export type NoticeContent = Exclude<Announcement, { readonly kind: 'closing' }>;
@@ -23,6 +24,7 @@ export const AnnouncementNotice = (props: AnnouncementNoticeProps) => {
     if (content.kind === 'message') {
       return { message: describeMessage(content, await props.controls.loadMessageTexts()).text };
     }
+    if (content.kind === 'group') return { message: describeGroupNews(content.news, content.name) };
     const { title } = (await props.badges.loadDescriber())(content.badgeCode);
     return { message: `You earned ${title}!`, imageUrl: props.badges.locateBadge(content.badgeCode) };
   };

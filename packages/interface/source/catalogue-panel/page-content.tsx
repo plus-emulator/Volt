@@ -1,7 +1,9 @@
 import type { CataloguePage } from '@volt/world';
 import { Match, Show, Switch } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
+import { PushButton } from '../push-button/push-button.tsx';
 import { FrontPage } from './front-page.tsx';
+import { GroupOfferBrowser } from './group-offer-browser.tsx';
 import { OfferBrowser } from './offer-browser.tsx';
 import styles from './page-content.module.css';
 import { PetOrder } from './pet-order.tsx';
@@ -13,6 +15,8 @@ interface PageContentProps {
   readonly onOpenLink: (link: string) => void;
 }
 
+const GROUP_FURNITURE_LAYOUT = 'guild_custom_furni';
+const GROUP_FOUNDING_LAYOUT = 'guild_frontpage';
 const PET_LAYOUT = 'pets';
 const FRONT_PAGE_LAYOUTS = new Set(['frontpage', 'frontpage4', 'frontpage_featured']);
 
@@ -27,6 +31,9 @@ export const PageContent = (props: PageContentProps) => {
       <Match when={petOffer()} keyed>
         {(offer) => <PetOrder page={props.page} offer={offer} controls={props.controls} />}
       </Match>
+      <Match when={props.page.layout === GROUP_FURNITURE_LAYOUT}>
+        <GroupOfferBrowser page={props.page} controls={props.controls} />
+      </Match>
       <Match when={props.page.offers.length > 0}>
         <OfferBrowser page={props.page} controls={props.controls} />
       </Match>
@@ -36,6 +43,9 @@ export const PageContent = (props: PageContentProps) => {
             {(image) => <img src={props.controls.locateImage(`catalogue/${image()}.gif`)} alt="" />}
           </Show>
           <p class={styles['text']}>{listTexts().join('\n\n')}</p>
+          <Show when={props.page.layout === GROUP_FOUNDING_LAYOUT}>
+            <PushButton onPress={props.controls.groups.commands.prepareFounding}>Found a group</PushButton>
+          </Show>
         </article>
       </Match>
     </Switch>

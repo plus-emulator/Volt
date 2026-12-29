@@ -11,6 +11,7 @@ export {
   type FurniturePurpose,
   readFurnitureArt,
 } from './furniture/furniture-art.ts';
+export { type BadgePartAssets, composeGroupBadge } from './group-badge/compose-group-badge.ts';
 export type { FurnitureLookLoader } from './furniture/furniture-display.ts';
 export { findTile } from './find-tile.ts';
 export {

@@ -1,5 +1,6 @@
-import type { Catalogue, CatalogueOffer, CatalogueProduct, Purse, Warehouse } from '@volt/world';
+import type { Catalogue, CatalogueOffer, CatalogueProduct, GroupLook, Purse, Warehouse } from '@volt/world';
 import type { PetNames } from './companion-controls.ts';
+import type { GroupControls } from './group-controls.ts';
 import type { RoomView } from './room-view.ts';
 
 export interface OfferDescription {
@@ -11,7 +12,7 @@ export interface OfferDescription {
 export type OfferDescriber = (offer: CatalogueOffer) => OfferDescription;
 
 export interface ProductPreview {
-  readonly show: (product: CatalogueProduct) => void;
+  readonly show: (product: CatalogueProduct, groupLook: GroupLook | undefined) => void;
   readonly turn: () => void;
   readonly close: () => void;
 }
@@ -32,6 +33,7 @@ export interface CatalogueControls {
   readonly title: string;
   readonly warehouse?: WarehouseControls;
   readonly catalogue: Catalogue;
+  readonly groups: GroupControls;
   readonly purse: Purse;
   readonly requestCatalogue: () => void;
   readonly openPage: (pageId: number) => void;

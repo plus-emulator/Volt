@@ -7,5 +7,5 @@ export const readRoomPolicies = ({ banPolicy, kickPolicy, mutePolicy, room }: Ro
   kick: KICK_POLICIES[kickPolicy] ?? 'rightsHolders',
   mute: POWER_POLICIES[mutePolicy] ?? 'owner',
   ban: POWER_POLICIES[banPolicy] ?? 'owner',
-  hasGroup: room.group !== undefined,
+  group: room.group,
 });

@@ -1,8 +1,10 @@
 import type { FloorFurniture, FurnitureReference } from '@volt/world';
 import { type Animation, findAnimationFrame } from './furniture-animation.ts';
-import { chooseDirection, type FurnitureArt, LAYER_LETTERS, type Layer } from './furniture-art.ts';
+import { chooseDirection, type FurnitureArt, GROUP_BADGE_TAG, LAYER_LETTERS, type Layer } from './furniture-art.ts';
 import { DEPTH_PER_TILE, measureDepth, projectPosition } from '../projection.ts';
-import type { Sprite } from '../sprite.ts';
+import type { SpriteAsset } from '../sprite-asset.ts';
+import { findGroupTint } from './group-tint.ts';
+import type { Sprite, SpriteImage } from '../sprite.ts';
 
 const DEPTH_UNITS_PER_TILE = 1000;
 const OPAQUE = 255;
@@ -18,6 +20,7 @@ export interface FurniturePose {
   readonly furniture: PositionedFurniture;
   readonly art: FurnitureArt;
   readonly colorNumber: number;
+  readonly groupBadge: SpriteImage | undefined;
   readonly animation: Animation | undefined;
   readonly elapsedFrames: number;
   readonly opacity: number;
@@ -40,12 +43,22 @@ const wrapLayer = (wrapping: number, layerIndex: number, animatedFrame: number):
   return layerIndex === RIBBON_LAYER ? wrapping % RIBBONS_PER_BOX : Math.floor(wrapping / RIBBONS_PER_BOX);
 };
 
+const findAsset = (
+  { art, groupBadge }: FurniturePose,
+  { tag }: Layer,
+  frameName: string,
+): SpriteAsset | SpriteImage | undefined =>
+  art.hasGroupBadge && tag === GROUP_BADGE_TAG ? groupBadge : art.assets.get(`${art.name}_64_${frameName}`);
+
+const findTint = ({ art, colorNumber, furniture }: FurniturePose, layer: Layer, layerIndex: number): number =>
+  findGroupTint(layer.tag, furniture.groupLook) ?? art.colors.get(colorNumber)?.get(layerIndex) ?? WHITE;
+
 const composeLayer = (pose: FurniturePose, layer: Layer, layerIndex: number): Sprite | undefined => {
-  const { animation, art, colorNumber, elapsedFrames, furniture, kind, opacity } = pose;
+  const { animation, art, elapsedFrames, furniture, kind, opacity } = pose;
   const direction = chooseDirection(art, furniture.rotation);
   const { frameNumber: animatedFrame, x, y } = findAnimationFrame(animation?.get(layerIndex), elapsedFrames, direction);
   const frameNumber = art.isWrapping ? wrapLayer(furniture.wrapping, layerIndex, animatedFrame) : animatedFrame;
-  const asset = art.assets.get(`${art.name}_64_${LAYER_LETTERS[layerIndex]}_${direction}_${frameNumber}`);
+  const asset = findAsset(pose, layer, `${LAYER_LETTERS[layerIndex]}_${direction}_${frameNumber}`);
   if (!asset) return undefined;
   const layerDepth = -(layer.z + layerIndex) / DEPTH_UNITS_PER_TILE;
   return {
@@ -56,7 +69,7 @@ const composeLayer = (pose: FurniturePose, layer: Layer, layerIndex: number): Sp
         ...asset,
         offsetX: asset.offsetX + layer.x + x,
         offsetY: asset.offsetY + layer.y + y,
-        tint: art.colors.get(colorNumber)?.get(layerIndex) ?? WHITE,
+        tint: findTint(pose, layer, layerIndex),
         alpha: (layer.alpha / OPAQUE) * opacity,
         blend: layer.blend,
       },

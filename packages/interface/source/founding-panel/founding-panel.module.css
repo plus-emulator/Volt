@@ -1,0 +1,25 @@
+@layer components {
+  .founding {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    box-sizing: border-box;
+    inline-size: 25rem;
+    max-inline-size: 100%;
+    block-size: 34rem;
+    max-block-size: calc(100dvb - 11rem);
+    padding: 0.5rem;
+  }
+
+  .hint {
+    margin: 0;
+  }
+
+  .purchase {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+}

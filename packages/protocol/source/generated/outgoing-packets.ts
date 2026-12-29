@@ -563,3 +563,179 @@ export const encodeHangWarehouseFurniture = (packet: {
     .writeString(packet.wallPosition)
     .writeBoolean(packet.canHideRoom)
     .finish();
+
+export const encodeRequestGroup = (packet: {
+  readonly groupId: number;
+  readonly isOpening: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1034).writeInteger(packet.groupId).writeBoolean(packet.isOpening).finish();
+
+export const encodeRequestFoundingOptions = (): Uint8Array<ArrayBuffer> => new PacketWriter(2792).finish();
+
+export const encodeRequestBadgeParts = (): Uint8Array<ArrayBuffer> => new PacketWriter(1485).finish();
+
+export const encodeFoundGroup = (packet: {
+  readonly name: string;
+  readonly description: string;
+  readonly roomId: number;
+  readonly firstColorId: number;
+  readonly secondColorId: number;
+  readonly badgeNumbers: readonly number[];
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2155)
+    .writeString(packet.name)
+    .writeString(packet.description)
+    .writeInteger(packet.roomId)
+    .writeInteger(packet.firstColorId)
+    .writeInteger(packet.secondColorId)
+    .writeIntegerList(packet.badgeNumbers)
+    .finish();
+
+export const encodeRequestGroupManagement = (packet: { readonly groupId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2036).writeInteger(packet.groupId).finish();
+
+export const encodeChangeGroupIdentity = (packet: {
+  readonly groupId: number;
+  readonly name: string;
+  readonly description: string;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1405).writeInteger(packet.groupId).writeString(packet.name).writeString(packet.description).finish();
+
+export const encodeChangeGroupBadge = (packet: {
+  readonly groupId: number;
+  readonly badgeNumbers: readonly number[];
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(375).writeInteger(packet.groupId).writeIntegerList(packet.badgeNumbers).finish();
+
+export const encodeChangeGroupColors = (packet: {
+  readonly groupId: number;
+  readonly firstColorId: number;
+  readonly secondColorId: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(198)
+    .writeInteger(packet.groupId)
+    .writeInteger(packet.firstColorId)
+    .writeInteger(packet.secondColorId)
+    .finish();
+
+export const encodeChangeGroupRules = (packet: {
+  readonly groupId: number;
+  readonly access: number;
+  readonly decorators: number;
+  readonly canAdministratorsInvite: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1954)
+    .writeInteger(packet.groupId)
+    .writeInteger(packet.access)
+    .writeInteger(packet.decorators)
+    .writeBoolean(packet.canAdministratorsInvite)
+    .finish();
+
+export const encodeDeleteGroup = (packet: { readonly groupId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1494).writeInteger(packet.groupId).finish();
+
+export const encodeJoinGroup = (packet: { readonly groupId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2067).writeInteger(packet.groupId).finish();
+
+export const encodeChooseFavouriteGroup = (packet: { readonly groupId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(422).writeInteger(packet.groupId).finish();
+
+export const encodeClearFavouriteGroup = (): Uint8Array<ArrayBuffer> => new PacketWriter(1117).finish();
+
+export const encodeRequestGroupMembers = (packet: {
+  readonly groupId: number;
+  readonly pageNumber: number;
+  readonly query: string;
+  readonly filter: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2700)
+    .writeInteger(packet.groupId)
+    .writeInteger(packet.pageNumber)
+    .writeString(packet.query)
+    .writeInteger(packet.filter)
+    .finish();
+
+export const encodeAcceptGroupMember = (packet: {
+  readonly groupId: number;
+  readonly accountId: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2429).writeInteger(packet.groupId).writeInteger(packet.accountId).finish();
+
+export const encodeDeclineGroupMember = (packet: {
+  readonly groupId: number;
+  readonly accountId: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2297).writeInteger(packet.groupId).writeInteger(packet.accountId).finish();
+
+export const encodePromoteGroupMember = (packet: {
+  readonly groupId: number;
+  readonly accountId: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(766).writeInteger(packet.groupId).writeInteger(packet.accountId).finish();
+
+export const encodeDemoteGroupMember = (packet: {
+  readonly groupId: number;
+  readonly accountId: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2149).writeInteger(packet.groupId).writeInteger(packet.accountId).finish();
+
+export const encodeCountMemberFurniture = (packet: {
+  readonly groupId: number;
+  readonly accountId: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3686).writeInteger(packet.groupId).writeInteger(packet.accountId).finish();
+
+export const encodeRemoveGroupMember = (packet: {
+  readonly groupId: number;
+  readonly accountId: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2780).writeInteger(packet.groupId).writeInteger(packet.accountId).finish();
+
+export const encodeRequestGroups = (packet: {
+  readonly requestId: number;
+  readonly listNumber: number;
+  readonly pageNumber: number;
+  readonly pageSize: number;
+  readonly query: string;
+  readonly order: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3873)
+    .writeInteger(packet.requestId)
+    .writeInteger(packet.listNumber)
+    .writeInteger(packet.pageNumber)
+    .writeInteger(packet.pageSize)
+    .writeString(packet.query)
+    .writeInteger(packet.order)
+    .finish();
+
+export const encodeRequestGroupBadges = (): Uint8Array<ArrayBuffer> => new PacketWriter(2578).finish();
+
+export const encodeRequestOwnGroups = (): Uint8Array<ArrayBuffer> => new PacketWriter(3127).finish();
+
+export const encodeAnswerGroupInvitation = (packet: {
+  readonly invitationId: number;
+  readonly answer: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2778).writeInteger(packet.invitationId).writeInteger(packet.answer).finish();
+
+export const encodeDeclineGroupInvitations = (): Uint8Array<ArrayBuffer> => new PacketWriter(1616).finish();
+
+export const encodeCancelGroupInvitation = (packet: {
+  readonly groupId: number;
+  readonly invitationId: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2884).writeInteger(packet.groupId).writeInteger(packet.invitationId).finish();
+
+export const encodeRequestGroupInvitationPolicy = (): Uint8Array<ArrayBuffer> => new PacketWriter(2119).finish();
+
+export const encodeChangeGroupInvitationPolicy = (packet: { readonly policy: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1535).writeInteger(packet.policy).finish();
+
+export const encodeInviteFriendToGroup = (packet: {
+  readonly groupId: number;
+  readonly accountId: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2815).writeInteger(packet.groupId).writeInteger(packet.accountId).finish();
+
+export const encodeInviteAvatarToGroup = (packet: { readonly accountId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(4).writeInteger(packet.accountId).finish();

@@ -31,7 +31,9 @@ export class RoomSelection implements SelectionControls {
 
   #describeFurniture({ id, kind }: FurnitureReference): SelectedFurniture | undefined {
     const furniture = this.#room.findFurniture({ id, kind });
-    return furniture && { id, kind, typeId: furniture.typeId };
+    if (!furniture) return undefined;
+    const groupId = 'groupLook' in furniture ? furniture.groupLook?.id : undefined;
+    return { id, kind, typeId: furniture.typeId, groupId };
   }
 
   #dropRemovedFurniture(): void {

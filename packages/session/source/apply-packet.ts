@@ -6,6 +6,7 @@ import { applyClosetPacket } from './apply-closet-packet.ts';
 import { applyCompanionsPacket } from './apply-companions-packet.ts';
 import { applyContentsPacket } from './apply-contents-packet.ts';
 import { applyFriendsPacket } from './apply-friends-packet.ts';
+import { applyGroupsPacket } from './apply-groups-packet.ts';
 import { applyInventoryPacket } from './apply-inventory-packet.ts';
 import { applyNavigatorPacket } from './apply-navigator-packet.ts';
 import { applyOwnershipPacket } from './apply-ownership-packet.ts';
@@ -28,6 +29,7 @@ export const applyPacket = (world: HotelWorld, packet: IncomingPacket): void => 
   applyContentsPacket(world.contents, packet.kind, packet);
   applyCompanionsPacket(world.companions, packet.kind, packet);
   applyFriendsPacket(world, packet.kind, packet);
+  applyGroupsPacket(world, packet.kind, packet);
   applyInventoryPacket(world.inventory, packet.kind, packet);
   applyTradePacket(world.trade, packet.kind, packet);
   applyBadgesPacket(world.badges, packet.kind, packet);

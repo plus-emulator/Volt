@@ -1,7 +1,7 @@
-import { type FurnitureReference, isMoving, locate, type Posture, type Tile } from '@volt/world';
+import { type FurnitureReference, type GroupLook, isMoving, locate, type Posture, type Tile } from '@volt/world';
 import { alignToPose, findFrameStart, readClockFrame } from '../animation-clock.ts';
 import type { Point } from '../projection.ts';
-import type { Sprite } from '../sprite.ts';
+import type { Sprite, SpriteImage } from '../sprite.ts';
 import { composeFurniture, type PositionedFurniture } from './compose-furniture.ts';
 import { findSeatTile } from './find-seat-tile.ts';
 import { chooseAnimationNumber, findNextChange } from './furniture-animation.ts';
@@ -11,6 +11,7 @@ export interface FurnitureLook {
   readonly art: FurnitureArt;
   readonly colorNumber: number;
   readonly posture: Posture | undefined;
+  readonly groupBadge: SpriteImage | undefined;
 }
 
 interface FurniturePreview {
@@ -26,7 +27,9 @@ export interface PlacedFurniture {
   readonly nextChangeAt: number;
 }
 
-type FurnitureModel = Pick<PositionedFurniture, 'typeId' | 'state'>;
+interface FurnitureModel extends Pick<PositionedFurniture, 'typeId' | 'state'> {
+  readonly groupLook?: GroupLook | undefined;
+}
 
 export type FurnitureLookLoader = (
   kind: FurnitureReference['kind'],

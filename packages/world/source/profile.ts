@@ -1,9 +1,8 @@
 import type { BadgeRarity } from './badges.ts';
 import type { Relationship } from './friends.ts';
+import type { RoomGroup } from './group.ts';
 
-interface ProfileGroup {
-  readonly id: number;
-  readonly name: string;
+interface ProfileGroup extends RoomGroup {
   readonly isFavourite: boolean;
 }
 

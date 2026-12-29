@@ -24,7 +24,7 @@ export {
   priceOffer,
   type PurchaseRefusal,
 } from './catalogue.ts';
-export { type AvatarPermissions, findAvatarPermissions } from './avatar-permissions.ts';
+export { type AvatarPermissions, canInviteToRoomGroup, findAvatarPermissions } from './avatar-permissions.ts';
 export { Closet, type SavedFigure } from './closet.ts';
 export { canPlaceCompanion, type CompanionPermissions, findCompanionPermissions } from './companion-permissions.ts';
 export {
@@ -70,6 +70,38 @@ export {
   type OpenedGiftContent,
   type TrophyContent,
 } from './furniture-contents.ts';
+export type {
+  FoundingOptions,
+  GroupAccess,
+  GroupDetails,
+  GroupDraft,
+  GroupInvitationPolicy,
+  GroupListName,
+  GroupLook,
+  GroupManagement,
+  GroupMember,
+  GroupNews,
+  GroupPage,
+  GroupRole,
+  GroupSearch,
+  ListedGroup,
+  MemberFilter,
+  MemberPage,
+  MemberRemoval,
+  MemberSearch,
+  NewGroup,
+  RoomGroup,
+} from './group.ts';
+export {
+  type BadgeKit,
+  type BadgePart,
+  type BadgePiece,
+  type GroupColor,
+  MOST_BADGE_PIECES,
+  writeBadgeCode,
+  writePieceCode,
+} from './group-badge.ts';
+export { Groups, type OwnGroup } from './groups.ts';
 export { findStackKey, Inventory, type OwnedFurniture } from './inventory.ts';
 export { type MoodLight, type MoodLightPreset, readMoodLight } from './mood-light.ts';
 export { isMoving, locate, type Movement, type Position } from './movement.ts';
@@ -83,6 +115,7 @@ export {
 } from './navigator.ts';
 export { type NamedPlayer, Ownership, type SettingsRefusal } from './ownership.ts';
 export { Player, type PlayerDetails } from './player.ts';
+export { OpenGroup } from './open-group.ts';
 export { type PlayerProfile, Profile, type RelationshipSummary } from './profile.ts';
 export { type Price, Purse } from './purse.ts';
 export { Room } from './room.ts';

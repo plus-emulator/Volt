@@ -23,11 +23,13 @@ import {
   readPetFigure,
   readSpriteAssets,
   readSurfacePatterns,
+  type SpriteImage,
   type SurfacePatterns,
   Wardrobe,
 } from '@volt/scene';
 import { loadArtNames } from './art-names.ts';
 import type { FurnitureNames } from './furniture-names.ts';
+import type { GroupBadgeComposer } from './group-badge-composer.ts';
 import { paintImage } from './paint-image.ts';
 import { paintPortrait } from './paint-portrait.ts';
 import { RecentArt } from './recent-art.ts';
@@ -46,6 +48,7 @@ export interface ArtSources {
   readonly loader: BundleLoader;
   readonly names: Promise<FurnitureNames>;
   readonly wardrobe: Promise<Wardrobe>;
+  readonly badgeComposer: GroupBadgeComposer;
 }
 
 type Likeness = Pick<Avatar, 'figure' | 'kind'>;
@@ -57,6 +60,8 @@ export class RoomArt {
   readonly #loader: BundleLoader;
   readonly #names: Promise<FurnitureNames>;
   readonly #wardrobe: Promise<Wardrobe>;
+  readonly #badgeComposer: GroupBadgeComposer;
+  readonly #groupBadges = new RecentArt<Promise<SpriteImage>>();
   readonly #figureAssets = new RecentArt<Promise<FigureAssets>>();
   readonly #figureArt = new RecentArt<Promise<FigureArt>>();
   readonly #furnitureArt = new RecentArt<Promise<FurnitureArt | undefined>>();
@@ -67,8 +72,9 @@ export class RoomArt {
   #effectNames: Promise<readonly string[]> | undefined;
   #petNames: Promise<readonly string[]> | undefined;
 
-  constructor({ assetUrl, loader, names, wardrobe }: ArtSources) {
+  constructor({ assetUrl, badgeComposer, loader, names, wardrobe }: ArtSources) {
     this.#assetUrl = assetUrl;
+    this.#badgeComposer = badgeComposer;
     this.#loader = loader;
     this.#names = names;
     this.#wardrobe = wardrobe;
@@ -76,6 +82,7 @@ export class RoomArt {
 
   leaveRoom(): void {
     for (const art of [
+      this.#groupBadges,
       this.#figureAssets,
       this.#figureArt,
       this.#furnitureArt,
@@ -146,7 +153,7 @@ export class RoomArt {
     return image && paintImage(image);
   };
 
-  readonly loadFurnitureLook: FurnitureLookLoader = async (kind, { state, typeId }) => {
+  readonly loadFurnitureLook: FurnitureLookLoader = async (kind, { groupLook, state, typeId }) => {
     const names = await this.#names;
     const name = names[kind].get(typeId);
     if (!name) return undefined;
@@ -156,8 +163,17 @@ export class RoomArt {
       readFurnitureArt(artName, await this.#loadBundle('furniture', artName)),
     );
     if (!art) return undefined;
-    return { art, colorNumber: art.purpose === 'note' ? findNoteColorNumber(art, state) : colorNumber, posture };
+    return {
+      art,
+      colorNumber: art.purpose === 'note' ? findNoteColorNumber(art, state) : colorNumber,
+      groupBadge: art.hasGroupBadge && groupLook ? await this.#loadGroupBadge(groupLook.badge) : undefined,
+      posture,
+    };
   };
+
+  #loadGroupBadge(code: string): Promise<SpriteImage> {
+    return this.#groupBadges.find(code, () => this.#badgeComposer.compose(code));
+  }
 
   #loadPetOf(figure: string): Promise<PetArt | undefined> {
     return this.loadPetArt(readPetFigure(figure).typeId);

@@ -1,5 +1,5 @@
 import type { PlayerProfile } from '@volt/world';
-import { For, Loading, Show } from 'solid-js';
+import { Loading, Show } from 'solid-js';
 import { BadgeRow } from '../badge-row/badge-row.tsx';
 import { FigureImage } from '../figure-image/figure-image.tsx';
 import { followSource } from '../follow-source.ts';
@@ -8,12 +8,13 @@ import { Panel } from '../panel/panel.tsx';
 import type { PeopleControls } from '../people-controls.ts';
 import type { RoomView } from '../room-view.ts';
 import { ProfileFacts } from './profile-facts.tsx';
+import { ProfileGroups } from './profile-groups.tsx';
 import styles from './profile-panel.module.css';
 import { RelationshipList } from './relationship-list.tsx';
 
 interface ProfilePanelProps {
   readonly shown: PlayerProfile;
-  readonly people: Pick<PeopleControls, 'badges' | 'friends' | 'player' | 'profile'>;
+  readonly people: Pick<PeopleControls, 'badges' | 'friends' | 'groups' | 'player' | 'profile'>;
   readonly view: RoomView;
 }
 
@@ -48,19 +49,7 @@ export const ProfilePanel = (props: ProfilePanelProps) => {
           loadPortrait={props.view.loadPortrait}
           onOpenProfile={props.people.profile.open}
         />
-        <Show when={props.shown.groups.length > 0}>
-          <h3 class={styles['heading']}>Groups</h3>
-          <ul class={styles['groups']}>
-            <For each={props.shown.groups}>
-              {({ isFavourite, name }) => (
-                <li>
-                  {name}
-                  {isFavourite ? ' ★' : ''}
-                </li>
-              )}
-            </For>
-          </ul>
-        </Show>
+        <ProfileGroups groups={props.shown.groups} controls={props.people.groups} />
       </div>
     </Panel>
   );

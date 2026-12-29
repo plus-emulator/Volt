@@ -3,6 +3,8 @@ export type { CatalogueProduct } from './catalogue-product.ts';
 export type { CataloguePromotion } from './catalogue-promotion.ts';
 export type { Friend } from './friend.ts';
 export type { FurnitureState } from './furniture-state.ts';
+export type { GroupMember } from './group-member.ts';
+export type { GroupList } from './group-list.ts';
 export type * from './generated/incoming-packets.ts';
 export * from './generated/outgoing-packets.ts';
 export type { MessageContent } from './message-content.ts';

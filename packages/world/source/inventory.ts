@@ -1,21 +1,22 @@
 import type { FurnitureReference } from './furniture.ts';
+import type { GroupLook } from './group.ts';
 
 export interface OwnedFurniture extends FurnitureReference {
   readonly typeId: number;
   readonly category: number;
   readonly state: string;
   readonly wrapping: number;
+  readonly groupLook: GroupLook | undefined;
   readonly canStack: boolean;
   readonly canTrade: boolean;
 }
 
 const POSTER_CATEGORY = 6;
-const GROUP_CATEGORY = 17;
 
-export const findStackKey = ({ canStack, category, id, kind, state, typeId }: OwnedFurniture): string => {
+export const findStackKey = ({ canStack, category, groupLook, id, kind, state, typeId }: OwnedFurniture): string => {
   if (!canStack) return `${id}`;
-  const hasOwnLook = category === POSTER_CATEGORY || category === GROUP_CATEGORY;
-  return `${kind}:${typeId}:${hasOwnLook ? state : ''}`;
+  const look = category === POSTER_CATEGORY ? state : (groupLook?.id ?? '');
+  return `${kind}:${typeId}:${look}`;
 };
 
 interface InventoryPage {

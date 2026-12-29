@@ -3,6 +3,7 @@ import { lazy, Loading, Show } from 'solid-js';
 import type { AvatarControls } from '../avatar-controls.ts';
 import type { BuildingControls } from '../building-controls.ts';
 import type { CatalogueControls } from '../catalogue-controls.ts';
+import type { GroupControls } from '../group-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
 import type { PanelName } from './panel-buttons.tsx';
@@ -13,6 +14,7 @@ const RoomPanel = lazy(() => import('../room-panel/room-panel.tsx'), { export: '
 
 interface RoomPanelsProps {
   readonly avatar: AvatarControls;
+  readonly groups: GroupControls;
   readonly navigation: NavigatorControls;
   readonly ownership: OwnershipControls;
   readonly room: Room;
@@ -33,6 +35,7 @@ export const RoomPanels = (props: RoomPanelsProps) => (
     <Loading>
       <Show when={props.openPanels.has('room')}>
         <RoomPanel
+          groups={props.groups}
           navigation={props.navigation}
           ownership={props.ownership}
           room={props.room}

@@ -28,7 +28,7 @@ const STRICT_POLICIES: RoomPolicies = {
   kick: 'rightsHolders',
   mute: 'owner',
   ban: 'owner',
-  hasGroup: false,
+  group: undefined,
 };
 
 export class Room {

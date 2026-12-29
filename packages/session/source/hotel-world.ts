@@ -17,8 +17,9 @@ import type {
 } from '@volt/world';
 import type { AnnouncementsWorld } from './apply-announcements-packet.ts';
 import type { FriendsWorld } from './apply-friends-packet.ts';
+import type { GroupsWorld } from './apply-groups-packet.ts';
 
-export interface HotelWorld extends AnnouncementsWorld, FriendsWorld {
+export interface HotelWorld extends AnnouncementsWorld, FriendsWorld, GroupsWorld {
   readonly badges: Badges;
   readonly catalogue: Catalogue;
   readonly closet: Closet;

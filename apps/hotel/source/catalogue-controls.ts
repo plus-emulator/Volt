@@ -1,4 +1,11 @@
-import type { CatalogueControls, FurnitureDescriber, OfferDescriber, PetNames, RoomView } from '@volt/interface';
+import type {
+  CatalogueControls,
+  FurnitureDescriber,
+  GroupControls,
+  OfferDescriber,
+  PetNames,
+  RoomView,
+} from '@volt/interface';
 import type { HotelSession } from '@volt/session';
 import type { Catalogue, Player, Purse } from '@volt/world';
 import { loadOfferDescriber } from './offer-describer.ts';
@@ -7,6 +14,7 @@ import type { ArtSources } from './room-art.ts';
 
 interface CatalogueSources {
   readonly catalogue: Catalogue;
+  readonly groups: GroupControls;
   readonly purse: Purse;
   readonly player: Player;
   readonly session: HotelSession;
@@ -26,6 +34,7 @@ export const createCatalogueControls = (sources: CatalogueSources): CatalogueCon
   return {
     title: 'Shop',
     catalogue,
+    groups: sources.groups,
     purse,
     locateImage,
     requestCatalogue: () => session.catalogue.request(),

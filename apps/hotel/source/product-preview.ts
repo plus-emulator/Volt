@@ -4,6 +4,7 @@ import {
   type CatalogueProduct,
   type FloorFurniture,
   FloorPlan,
+  type GroupLook,
   PLAIN_FURNITURE,
   type Position,
   Room,
@@ -28,13 +29,14 @@ const DECORATIONS: Readonly<Record<string, 'floor' | 'wallpaper' | 'landscape'>>
   landscape: 'landscape',
 };
 
-const placeOnFloor = ({ typeId, variant }: CatalogueProduct): FloorFurniture => ({
+const placeOnFloor = ({ typeId, variant }: CatalogueProduct, groupLook: GroupLook | undefined): FloorFurniture => ({
   ...PLAIN_FURNITURE,
   id: SHOWN_ID,
   typeId,
   state: variant,
   rotation: FRONT_ROTATION,
   position: CENTER,
+  groupLook,
 });
 
 const hangOnWall = (typeId: number, state: string): WallFurniture => ({
@@ -67,13 +69,13 @@ export const openProductPreview = (container: Element, { artSources, findFigure 
   };
   const showAvatar = (kind: Avatar['kind'], figure: string, effectNumber = 0): void =>
     room.addAvatar({ ...poseAvatar({ kind, figure }), roomIndex: SHOWN_ID, effectNumber, position: CENTER });
-  const show = (product: CatalogueProduct): void => {
+  const show = (product: CatalogueProduct, groupLook: GroupLook | undefined): void => {
     shownProduct = product;
     room.clear();
     room.buildFloor(FLOOR_PLAN, WALL_STEPS_PER_TILE);
     room.decorate(NEUTRAL_APPEARANCE);
     roomCanvas.panFrom({ x: 0, y: 0 }, product.kind === 'wall' ? CAMERA_SHIFTS.wall : CAMERA_SHIFTS.floor);
-    if (product.kind === 'floor') room.placeFloorFurniture(placeOnFloor(product));
+    if (product.kind === 'floor') room.placeFloorFurniture(placeOnFloor(product, groupLook));
     else if (product.kind === 'effect') showAvatar('player', findFigure(), product.typeId);
     else if (product.kind === 'bot' || product.kind === 'pet') showAvatar(product.kind, product.variant);
     else void showWallProduct(product);

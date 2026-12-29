@@ -4,6 +4,7 @@ import type { BadgeControls } from './badge-controls.ts';
 import type { ChatField } from './chat-field.ts';
 import type { Contributions } from './contributions.ts';
 import type { FriendsControls } from './friends-controls.ts';
+import type { GroupControls } from './group-controls.ts';
 import type { ModerationControls } from './moderation-controls.ts';
 import type { ProfileControls } from './profile-controls.ts';
 import type { TradeControls } from './trade-controls.ts';
@@ -16,6 +17,7 @@ export interface PeopleControls {
   readonly chatField: ChatField;
   readonly contributions: Contributions;
   readonly friends: FriendsControls;
+  readonly groups: GroupControls;
   readonly moderation: ModerationControls;
   readonly profile: ProfileControls;
   readonly trade: TradeControls;

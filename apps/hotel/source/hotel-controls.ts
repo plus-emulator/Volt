@@ -1,17 +1,17 @@
 import type { ChatField, Contributions, FurnitureDescriber, HotelControls } from '@volt/interface';
 import type { HotelSession, HotelWorld } from '@volt/session';
 import { createBadgeControls } from './badge-controls.ts';
-import { createCatalogueControls } from './catalogue-controls.ts';
 import { createCompanionControls } from './companion-controls.ts';
 import { createFigureControls } from './figure-controls.ts';
+import { createGroupControls } from './group-controls.ts';
 import type { HotelSettings } from './hotel-settings.ts';
 import { loadMessageTexts } from './message-texts.ts';
 import { createNavigatorControls } from './navigator-controls.ts';
 import type { ArtSources } from './room-art.ts';
 import type { RoomStage } from './room-stage.ts';
-import { createWarehouseControls } from './warehouse-controls.ts';
+import { createShopControls } from './shop-controls.ts';
 
-interface ControlSources {
+export interface ControlSources {
   readonly world: HotelWorld;
   readonly session: HotelSession;
   readonly settings: HotelSettings;
@@ -24,19 +24,10 @@ interface ControlSources {
 }
 
 export const createHotelControls = (sources: ControlSources): HotelControls => {
-  const { artSources, connection, loadDescriber, session, settings, stage, world } = sources;
+  const { artSources, connection, session, settings, stage, world } = sources;
   const { assetUrl, imageUrl } = settings;
   const companions = createCompanionControls({ ...world, session, assetUrl, carry: stage.carryCompanion });
-  const { loadPetNames } = companions;
-  const shop = createCatalogueControls({
-    ...world,
-    session,
-    artSources,
-    imageUrl,
-    loadDescriber,
-    loadPetNames,
-    view: stage.view,
-  });
+  const groups = createGroupControls({ ...world, session, badgeComposer: artSources.badgeComposer });
   return {
     announcements: {
       announcements: world.announcements,
@@ -52,6 +43,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     contributions: sources.contributions,
     figure: createFigureControls({ ...world, session, artSources }),
     friends: session.friends,
+    groups,
     moderation: session.moderation,
     navigation: createNavigatorControls({ ...world, session, imageUrl }),
     ownership: session.ownership,
@@ -60,15 +52,8 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     profile: { profile: world.profile, open: session.profile.open },
     room: world.room,
     selection: stage.selection,
-    shop,
+    ...createShopControls(sources, { groups, loadPetNames: companions.loadPetNames }),
     trade: { trade: world.trade, commands: session.trade },
     view: stage.view,
-    warehouse: createWarehouseControls({
-      shop,
-      session,
-      warehouse: world.warehouse,
-      carryFromWarehouse: stage.carryFromWarehouse,
-      questions: sources.contributions.questions,
-    }),
   };
 };

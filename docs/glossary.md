@@ -100,3 +100,14 @@ Use these words in names. Do not use the words in the last column for the same t
 | blocker         | Furniture or an avatar that casts a shadow         | occluder, caster   |
 | setting         | A choice a player makes for their own client       | option, preference |
 | warehouse       | The furniture Builders Club lets a player place    | BC catalogue       |
+| member          | A player who belongs to a group                    | user               |
+| administrator   | A member who manages the members of a group        | admin, manager     |
+| founding        | Making a new group for credits                     | creation, buying   |
+| group room      | The room that belongs to a group                   | headquarters       |
+| group access    | How a player becomes a member of a group           | group type         |
+| group look      | The badge and colours on furniture of a group      | custom data        |
+| badge piece     | One drawing in a group badge, with its place       | layer              |
+| badge part      | A drawing the hotel offers for a badge piece       | asset              |
+| badge kit       | All parts and colours to make group badges from    | editor data        |
+| base            | The first piece of a group badge                   | background         |
+| symbol          | A small piece on top of the base                   | icon               |

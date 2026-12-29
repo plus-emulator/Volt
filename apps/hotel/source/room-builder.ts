@@ -181,7 +181,7 @@ export class RoomBuilder {
       void wallCarrier.carry(owned);
       return;
     }
-    const { id, state, typeId, wrapping } = owned;
-    void floorCarrier.carry(createCargo({ id, typeId, state, wrapping, rotation }));
+    const { groupLook, id, state, typeId, wrapping } = owned;
+    void floorCarrier.carry(createCargo({ id, typeId, state, wrapping, groupLook, rotation }));
   }
 }

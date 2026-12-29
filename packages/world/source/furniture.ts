@@ -1,3 +1,4 @@
+import type { GroupLook } from './group.ts';
 import type { Movement } from './movement.ts';
 
 export interface FurnitureReference {
@@ -14,6 +15,7 @@ export interface FloorFurniture extends Movement {
   readonly ownerId: number;
   readonly wrapping: number;
   readonly properties: ReadonlyMap<string, string>;
+  readonly groupLook: GroupLook | undefined;
 }
 
 export const PLAIN_FURNITURE: Omit<FloorFurniture, 'id' | 'typeId' | 'position' | 'rotation' | 'state'> = {
@@ -22,6 +24,7 @@ export const PLAIN_FURNITURE: Omit<FloorFurniture, 'id' | 'typeId' | 'position' 
   ownerId: 0,
   wrapping: 0,
   properties: new Map(),
+  groupLook: undefined,
 };
 
 export interface WallSpot {
