@@ -16,5 +16,6 @@ export const WIRED_ART: PanelArt = {
     ...WIRED_TURNS.map((turn) => ({ name: `turn-${turn}`, sheet: `wired_styles_illumina_rotate_${turn}` })),
     { name: 'wired-banner-left', sheet: 'illumina_wired_bg_left' },
     { name: 'wired-banner-right', sheet: 'illumina_wired_bg_right' },
+    { name: 'wired-box-lines', sheet: 'wired_box_lines_png' },
   ],
 };

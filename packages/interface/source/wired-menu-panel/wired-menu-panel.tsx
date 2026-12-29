@@ -7,6 +7,7 @@ import { TabBar } from '../tab-bar/tab-bar.tsx';
 import type { WiredMenuControls } from '../wired-menu-controls.ts';
 import styles from './wired-menu-panel.module.css';
 import type { WiredPageProps } from './wired-page-props.ts';
+import { loadPanelArt } from '../panel-art.ts';
 
 interface WiredMenuPanelProps {
   readonly wantedPage: string | undefined;
@@ -33,6 +34,7 @@ const PAGES: readonly { title: string; name: string; value: Component<WiredPageP
 const THIS_ROOM: WiredSubject = { holder: ROOM_HOLDER, objectId: 0 };
 
 export const WiredMenuPanel = (props: WiredMenuPanelProps) => {
+  loadPanelArt('wired');
   const [openPage, setOpenPage] = createSignal<{ readonly page: Component<WiredPageProps> }>((previous) => ({
     page: PAGES.find(({ name }) => name === props.wantedPage)?.value ?? previous?.page ?? MonitorPage,
   }));
@@ -50,6 +52,7 @@ export const WiredMenuPanel = (props: WiredMenuPanelProps) => {
           fallback={<p class={styles['text']}>The owner of this room does not let you look at its Wired.</p>}
         >
           <TabBar tabs={PAGES} chosen={openPage().page} onChoose={(page) => setOpenPage({ page })} />
+          <h3 class={styles['band']}>{PAGES.find(({ value }) => value === openPage().page)?.title}</h3>
           <Loading fallback={<p class={styles['text']}>Loading…</p>}>
             <Dynamic component={openPage().page} controls={props.controls} subject={subject()} onInspect={inspect} />
           </Loading>
