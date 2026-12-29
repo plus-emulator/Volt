@@ -230,6 +230,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | perk            | Something a talent level allows, such as trading   | permission         |
 | calendar        | A campaign with a door to open on each day         | advent             |
 | calendar door   | One day of a calendar, with a reward behind it     | window             |
+| badge rank      | The place of one player in the badge ranking       | position           |
 | badge ranking   | The players with the most badges                   | leaderboard        |
 | earnings        | Currency that waits until the player claims it     | vault, income      |
 | bubble          | The shape around one line of chat                  | balloon            |

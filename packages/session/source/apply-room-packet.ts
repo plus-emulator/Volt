@@ -32,6 +32,8 @@ const readPetState = (details: AvatarEntry['details']): Pick<Avatar, 'canBreed' 
     ? { petPosture: details.posture, isRidden: details.isRidden, canBreed: details.canBreed }
     : { petPosture: '', isRidden: false, canBreed: false };
 
+const readBadgeRank = (badgesRank: number): number | undefined => (badgesRank > 0 ? badgesRank : undefined);
+
 const readAvatar = ({
   accountId,
   details,
@@ -55,6 +57,7 @@ const readAvatar = ({
   groupId: 'groupId' in details ? details.groupId : 0,
   groupName: 'groupName' in details ? details.groupName : '',
   achievementScore: 'achievementScore' in details ? details.achievementScore : 0,
+  badgeRank: 'badgesRank' in details ? readBadgeRank(details.badgesRank) : undefined,
   rightsLevel: 0,
   isRoomGroupMember: 'roomGroupRole' in details && details.roomGroupRole > 0,
   danceNumber: 0,
@@ -162,8 +165,8 @@ const ROOM_PACKET_APPLIERS: PacketAppliers<Room> = {
   avatarFellAsleep: (room, { isAsleep, roomIndex }) => room.changeAvatar(roomIndex, { isAsleep }),
   avatarCarriedItem: (room, { itemId, roomIndex }) => room.changeAvatar(roomIndex, { carriedItemId: itemId }),
   avatarTyped: (room, { roomIndex, typing }) => room.changeAvatar(roomIndex, { isTyping: typing === 1 }),
-  avatarChangedFigure: (room, { achievementScore, figure, gender, motto, roomIndex }) =>
-    room.changeAvatar(roomIndex, { achievementScore, figure, gender, motto }),
+  avatarChangedFigure: (room, { achievementScore, badgesRank, figure, gender, motto, roomIndex }) =>
+    room.changeAvatar(roomIndex, { achievementScore, badgeRank: readBadgeRank(badgesRank), figure, gender, motto }),
   avatarChangedGroup: (room, { groupId, groupName, roomIndex }) => room.changeAvatar(roomIndex, { groupId, groupName }),
   avatarRemoved: (room, { roomIndex }) => {
     freeRiddenPet(room, room.avatars.get(roomIndex));

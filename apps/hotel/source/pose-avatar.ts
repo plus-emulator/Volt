@@ -14,6 +14,7 @@ export const poseAvatar = ({ figure, kind }: Pick<Avatar, 'figure' | 'kind'>): A
   groupId: 0,
   groupName: '',
   achievementScore: 0,
+  badgeRank: undefined,
   danceNumber: 0,
   effectNumber: 0,
   effectDelay: 0,

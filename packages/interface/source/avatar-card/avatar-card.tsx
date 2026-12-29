@@ -1,7 +1,6 @@
 import type { Avatar } from '@volt/world';
 import { Loading, Show } from 'solid-js';
 import { BadgeRow } from '../badge-row/badge-row.tsx';
-import { isCarrying } from '../follow-carried-item.ts';
 import { FigureImage } from '../figure-image/figure-image.tsx';
 import { GroupBadgeButton } from '../group-badge-button/group-badge-button.tsx';
 import type { PeopleControls } from '../people-controls.ts';
@@ -9,7 +8,7 @@ import { RelationshipList } from '../relationship-list/relationship-list.tsx';
 import type { RoomView } from '../room-view.ts';
 import { SelectionCard } from '../selection-card/selection-card.tsx';
 import styles from './avatar-card.module.css';
-import { CarriedItem } from './carried-item.tsx';
+import { AvatarFacts } from './avatar-facts.tsx';
 import { ChangeName } from './change-name.tsx';
 import { MottoField } from './motto-field.tsx';
 
@@ -60,12 +59,7 @@ export const AvatarCard = (props: AvatarCardProps) => {
       <Show when={props.isOwnAvatar}>
         <ChangeName avatar={avatar} player={props.people.player} />
       </Show>
-      <p class={styles['score']}>
-        Achievement score: <span>{props.target.achievementScore}</span>
-      </p>
-      <Show when={isCarrying(props.target)}>
-        <CarriedItem itemId={props.target.carriedItemId} controls={props.people.announcements} />
-      </Show>
+      <AvatarFacts avatar={props.target} announcements={props.people.announcements} />
       <RelationshipList accountId={props.target.accountId} controls={profile} />
     </SelectionCard>
   );

@@ -30,6 +30,7 @@ export interface Avatar extends AvatarPlacement {
   readonly groupId: number;
   readonly groupName: string;
   readonly achievementScore: number;
+  readonly badgeRank: number | undefined;
   readonly danceNumber: number;
   readonly effectNumber: number;
   readonly effectDelay: number;
