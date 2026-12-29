@@ -50,6 +50,7 @@ export class FloorCarrier {
   }
 
   pointAt(tile: Tile | undefined): void {
+    if (tile?.x === this.#pointedTile?.x && tile?.y === this.#pointedTile?.y) return;
     this.#pointedTile = tile;
     this.#fit();
   }
