@@ -44,9 +44,14 @@ export const GroupSummary = (props: GroupSummaryProps) => {
           <JoinButton details={props.details} onJoin={props.controls.commands.join} />
         </div>
         <div class={styles['actions']}>
-          <GroupCard title="Members" note={describeMembers(props.details)} onOpen={() => props.onOpenPage('members')} />
+          <GroupCard
+            icon="group-list-joined"
+            title="Members"
+            note={describeMembers(props.details)}
+            onOpen={() => props.onOpenPage('members')}
+          />
           <Show when={props.details.hasForum}>
-            <GroupCard title="Forum" note="Discussions" onOpen={openForum} />
+            <GroupCard icon="group-list-forums" title="Forum" note="Discussions" onOpen={openForum} />
           </Show>
         </div>
         <GroupFooter {...props} />

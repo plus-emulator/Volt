@@ -10,6 +10,22 @@ const WIRED_CATEGORIES = ['trigger', 'action', 'condition', 'selector', 'addon',
 const WIRED_MOVES = ['0', '1', '2', '3', '4', '5', '6', '7', 'diag', 'vrt', 'rnd'];
 const WIRED_TURNS = ['cw', 'ccw'];
 const TROPHY_METALS = ['gold', 'silver', 'bronze'];
+const GARMENT_TABS = {
+  hr: 'head_hair',
+  ha: 'head_hats',
+  he: 'head_accessories',
+  ea: 'head_eyewear',
+  fa: 'head_face_accessories',
+  ch: 'top_shirt',
+  cp: 'top_prints',
+  cc: 'top_jacket',
+  ca: 'top_accessories',
+  lg: 'bottom_trousers',
+  sh: 'bottom_shoes',
+  wa: 'bottom_accessories',
+  pt: 'icon_misc_pets',
+  mc: 'icon_misc_misc',
+};
 
 export const PANEL_ART: readonly PanelArt[] = [
   {
@@ -91,6 +107,32 @@ export const PANEL_ART: readonly PanelArt[] = [
       { name: 'sign-11', sheet: 'sign_icon_heart' },
       { name: 'sign-12', sheet: 'sign_icon_skull' },
       ...[13, 14, 15, 16, 17].map((sign) => ({ name: `sign-${sign}`, sheet: `sign_icon_${sign}` })),
+    ],
+  },
+  {
+    fileName: 'clothes.css',
+    bundle: 'habbo-window-manager-com.hab',
+    icons: Object.entries(GARMENT_TABS).map(([type, tab]) => ({
+      name: `garment-${type}`,
+      sheet: `avatar_editor_tabs_${tab}`,
+    })),
+  },
+  {
+    fileName: 'people.css',
+    bundle: 'habbo-window-manager-com.hab',
+    icons: [
+      { name: 'profile-rooms', sheet: 'extended_profile_rooms' },
+      { name: 'profile-badges', sheet: 'badge_rarity_badges_emblem' },
+      { name: 'profile-level', sheet: 'extended_profile_icon_level' },
+      { name: 'group-list-popular', sheet: 'group_groups_trending_icon' },
+      { name: 'group-list-newest', sheet: 'group_groups_new_icon' },
+      { name: 'group-list-joined', sheet: 'group_groups_small_icon' },
+      { name: 'group-list-owned', sheet: 'newnavigator_icon_group_owner' },
+      { name: 'group-list-administered', sheet: 'newnavigator_icon_group_admin' },
+      { name: 'group-list-invitations', sheet: 'group_groups_invites_icon' },
+      { name: 'group-list-forums', sheet: 'forum_forum_small_icon' },
+      { name: 'group-list-founding', sheet: 'wired_add' },
+      { name: 'conversation-caution', sheet: 'messenger_caution' },
     ],
   },
   {

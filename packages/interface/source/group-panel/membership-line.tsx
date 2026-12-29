@@ -1,5 +1,6 @@
 import type { GroupDetails, GroupRole } from '@volt/world';
 import { Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
 import styles from './membership-line.module.css';
 
@@ -19,13 +20,21 @@ const ROLE_TEXTS: Readonly<Record<GroupRole, string>> = {
   owner: 'You are the owner of this Group',
 };
 
+const ROLE_ICONS: Readonly<Partial<Record<GroupRole, string>>> = {
+  administrator: 'group-list-administered',
+  owner: 'group-list-owned',
+};
+
 const MEMBER_ROLES: ReadonlySet<GroupRole> = new Set(['member', 'administrator', 'owner']);
 
 export const MembershipLine = (props: MembershipLineProps) => {
   const isOwner = () => props.details.role === 'owner';
   return (
     <>
-      <span class={styles['role']}>{ROLE_TEXTS[props.details.role]}</span>
+      <span class={styles['role']}>
+        <Show when={ROLE_ICONS[props.details.role]}>{(icon) => <ArtIcon name={icon()} title="" />}</Show>
+        {ROLE_TEXTS[props.details.role]}
+      </span>
       <Show when={MEMBER_ROLES.has(props.details.role)}>
         <LinkButton onPress={() => props.onChangeFavourite(!props.details.isFavourite)}>
           {props.details.isFavourite ? 'Remove favourite' : 'Make favourite'}

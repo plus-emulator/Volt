@@ -1,5 +1,6 @@
 import type { Friend, Player } from '@volt/world';
 import { createMemo, For } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { HabbiconControls } from '../habbicon-controls.ts';
@@ -33,7 +34,9 @@ export const ConversationLines = (props: ConversationLinesProps) => {
       }}
     >
       <p class={styles['advice']}>
-        Never share your password or personal details. The hotel may read conversations to keep players safe.
+        <ArtIcon name="conversation-caution" title="" />
+        Sharing your password or personal details online is dangerous. We may monitor these conversations for your
+        safety.
       </p>
       <ol class={styles['lines']}>
         <For each={lines()} fallback={<li>No messages yet.</li>}>

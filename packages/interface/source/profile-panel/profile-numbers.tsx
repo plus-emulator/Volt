@@ -1,6 +1,7 @@
 import type { PlayerProfile } from '@volt/world';
 import { For, Show } from 'solid-js';
-import { PushButton } from '../push-button/push-button.tsx';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
+import { LinkButton } from '../link-button/link-button.tsx';
 import styles from './profile-panel.module.css';
 
 interface ProfileNumbersProps {
@@ -11,12 +12,21 @@ interface ProfileNumbersProps {
 export const ProfileNumbers = (props: ProfileNumbersProps) => (
   <section>
     <div class={styles['numbers']}>
-      <PushButton onPress={props.onBrowseRooms}>Rooms</PushButton>
-      <span>
-        <b>Badges {props.shown.badgeCount}</b>
+      <span class={styles['number']}>
+        <ArtIcon name="profile-rooms" title="" />
+        <LinkButton onPress={props.onBrowseRooms}>
+          <b>Rooms</b>
+        </LinkButton>
+      </span>
+      <span class={styles['number']}>
+        <ArtIcon name="profile-badges" title="" />
+        Badges {props.shown.badgeCount}
         <Show when={props.shown.badgeRank}>{(rank) => <> (#{rank()})</>}</Show>
       </span>
-      <b>Level {props.shown.level}</b>
+      <span class={styles['number']}>
+        <ArtIcon name="profile-level" title="" />
+        Level {props.shown.level}
+      </span>
     </div>
     <Show when={props.shown.rarityCounts.length > 0}>
       <ul class={styles['rarities']}>

@@ -1,6 +1,6 @@
 import { createMemo, createSignal, For, Show } from 'solid-js';
 import type { FigureControls, FigurePainter } from '../figure-controls.ts';
-import { PushButton } from '../push-button/push-button.tsx';
+import { IconChoice } from '../icon-choice/icon-choice.tsx';
 import { ScrollRow } from '../scroll-row/scroll-row.tsx';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
 import type { ChosenFigure } from './chosen-figure.ts';
@@ -46,9 +46,12 @@ export const ClosetBrowser = (props: ClosetBrowserProps) => {
           <ScrollRow>
             <For each={types()}>
               {({ title, type }) => (
-                <PushButton isPressed={shownType() === type} onPress={() => setChosenType(type)}>
-                  {title}
-                </PushButton>
+                <IconChoice
+                  icon={`garment-${type}`}
+                  title={title}
+                  isChosen={shownType() === type}
+                  onPress={() => setChosenType(type)}
+                />
               )}
             </For>
           </ScrollRow>

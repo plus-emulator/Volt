@@ -4,8 +4,8 @@ import { BlockButton } from '../block-button/block-button.tsx';
 import { describeDate, describeElapsed } from '../describe-time.ts';
 import { FigureImage } from '../figure-image/figure-image.tsx';
 import { FriendButton } from '../friend-button/friend-button.tsx';
+import { LinkButton } from '../link-button/link-button.tsx';
 import type { PeopleControls } from '../people-controls.ts';
-import { PushButton } from '../push-button/push-button.tsx';
 import type { RoomView } from '../room-view.ts';
 import styles from './profile-panel.module.css';
 
@@ -41,15 +41,7 @@ export const ProfileIdentity = (props: ProfileIdentityProps) => (
         <span class={styles['presence']} data-online={props.shown.isOnline ? '' : undefined}>
           {props.shown.isOnline ? 'Online' : 'Offline'}
         </span>
-        <Show
-          when={!props.isOwnProfile}
-          fallback={
-            <>
-              <PushButton onPress={props.people.profile.changeLooks}>Change Looks</PushButton>
-              <PushButton onPress={props.people.profile.changeBadges}>Change Badges</PushButton>
-            </>
-          }
-        >
+        <Show when={!props.isOwnProfile}>
           <FriendButton
             accountId={props.shown.accountId}
             playerName={props.shown.name}
@@ -64,5 +56,11 @@ export const ProfileIdentity = (props: ProfileIdentityProps) => (
         </Show>
       </div>
     </div>
+    <Show when={props.isOwnProfile}>
+      <div class={styles['changes']}>
+        <LinkButton onPress={props.people.profile.changeLooks}>Change Looks</LinkButton>
+        <LinkButton onPress={props.people.profile.changeBadges}>Change Badges</LinkButton>
+      </div>
+    </Show>
   </div>
 );

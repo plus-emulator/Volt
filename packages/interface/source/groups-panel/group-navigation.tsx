@@ -1,5 +1,6 @@
 import type { GroupListName } from '@volt/world';
 import { For, Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { CountBadge } from '../count-badge/count-badge.tsx';
 import { followSource } from '../follow-source.ts';
 import type { GroupControls } from '../group-controls.ts';
@@ -34,6 +35,7 @@ export const GroupNavigation = (props: GroupNavigationProps) => {
                   aria-pressed={props.chosen === name ? 'true' : 'false'}
                   onClick={() => props.onChoose(name)}
                 >
+                  <ArtIcon name={`group-list-${name}`} title="" />
                   {GROUP_LISTS[name].title}
                   <Show when={name === 'invitations'}>
                     <CountBadge count={invitationCount()} label="invitations" />
@@ -46,10 +48,12 @@ export const GroupNavigation = (props: GroupNavigationProps) => {
       </For>
       <section class={styles['section']}>
         <button class={styles['choice']} type="button" onClick={() => props.controls.forums.commands.browse()}>
+          <ArtIcon name="group-list-forums" title="" />
           Forums
           <CountBadge count={unreadForumCount()} label="unread forums" />
         </button>
         <button class={styles['choice']} type="button" onClick={() => props.controls.commands.prepareFounding()}>
+          <ArtIcon name="group-list-founding" title="" />
           Create a group
         </button>
       </section>

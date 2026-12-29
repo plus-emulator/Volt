@@ -24,4 +24,8 @@ export const addPanelArt = (world: HotelWorld, packedUrl: string): void => {
   addArtWhenShown(world.contents, ({ shown }) => shown !== undefined, `${packedUrl}/furniture.css`);
   addArtWhenShown(world.hotelNews, ({ bonusRare }) => bonusRare !== undefined, `${packedUrl}/hotel-view.css`);
   addArtWhenShown(world.progress, ({ achievements }) => achievements !== undefined, `${packedUrl}/progress.css`);
+  addArtWhenShown(world.profile, ({ shown }) => shown !== undefined, `${packedUrl}/people.css`);
+  addArtWhenShown(world.groups, ({ page }) => page !== undefined, `${packedUrl}/people.css`);
+  addArtWhenShown(world.openGroup, ({ details }) => details !== undefined, `${packedUrl}/people.css`);
+  addArtWhenShown(world.conversations, ({ openFriendId }) => openFriendId !== undefined, `${packedUrl}/people.css`);
 };

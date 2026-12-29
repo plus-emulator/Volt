@@ -62,7 +62,7 @@
   .description {
     margin: 0;
     padding: 0 0.5rem 0.25rem;
-    color: #51524a;
+    color: var(--color-placeholder);
     overflow-wrap: anywhere;
   }
 
