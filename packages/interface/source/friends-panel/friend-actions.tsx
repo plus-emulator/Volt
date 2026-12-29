@@ -3,11 +3,12 @@ import { createSignal, For, Show } from 'solid-js';
 import type { FriendsControls } from '../friends-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import styles from './friend-actions.module.css';
-import { RELATIONSHIP_SIGNS } from './relationship-signs.ts';
+import { RELATIONSHIP_SIGNS } from '../relationship-signs.ts';
 
 interface FriendActionsProps {
   readonly controls: FriendsControls;
   readonly friend: Friend;
+  readonly onOpenProfile: (accountId: number) => void;
 }
 
 const CHOOSABLE_RELATIONSHIPS = RELATIONSHIPS.filter((relationship) => relationship !== 'none');
@@ -20,6 +21,7 @@ export const FriendActions = (props: FriendActionsProps) => {
         when={isRemoving()}
         fallback={
           <>
+            <PushButton onPress={() => props.onOpenProfile(props.friend.id)}>Profile</PushButton>
             <PushButton isDisabled={!props.friend.isOnline} onPress={() => props.controls.follow(props.friend.id)}>
               Follow
             </PushButton>

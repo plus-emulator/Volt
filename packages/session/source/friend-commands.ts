@@ -51,8 +51,12 @@ export class FriendCommands {
   };
 
   readonly requestFriendship = (playerName: string): void => {
-    if (this.friends.isFull) this.friends.refuse('listFull');
-    else this.#send(encodeRequestFriendship({ playerName }));
+    if (this.friends.isFull) {
+      this.friends.refuse('listFull');
+      return;
+    }
+    this.friends.ask(playerName);
+    this.#send(encodeRequestFriendship({ playerName }));
   };
 
   readonly acceptRequest = (playerId: number): void => {

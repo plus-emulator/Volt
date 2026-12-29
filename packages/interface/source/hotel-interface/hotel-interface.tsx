@@ -11,6 +11,7 @@ import type { NavigatorControls } from '../navigator-controls.ts';
 import { PurseCard } from '../purse-card/purse-card.tsx';
 import type { RoomControls } from '../room-controls.ts';
 import { RoomInterface } from '../room-interface/room-interface.tsx';
+import { OpenProfile } from './open-profile.tsx';
 
 export type ConnectionStatus = 'connecting' | 'signedIn' | 'refused' | 'closed';
 
@@ -58,6 +59,7 @@ const SignedInInterface = (props: HotelControls) => {
       <PurseCard purse={props.shop.purse} locateImage={props.shop.locateImage} />
       <HotelStage {...props} canBuild={canBuild()} visit={visit()} />
       <HotelPanels {...props} canBuild={canBuild()} visit={visit()} />
+      <OpenProfile {...props} />
     </>
   );
 };

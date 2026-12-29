@@ -1,5 +1,5 @@
-import type { Friend, FoundPlayer } from '@volt/world';
-import { createEffect, createSignal, For, onCleanup, Show } from 'solid-js';
+import type { Friend } from '@volt/world';
+import { createEffect, createSignal, For, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { RoomView } from '../room-view.ts';
@@ -18,19 +18,8 @@ interface PlayerSearchProps {
 export const PlayerSearch = (props: PlayerSearchProps) => {
   const { friends } = props.controls;
   const [query, setQuery] = createSignal('');
-  const [askedIds, setAskedIds] = createSignal<readonly number[]>([]);
   const foundPlayers = followSource(friends, (source) => source.foundPlayers);
 
-  const ask = ({ id, name }: FoundPlayer): void => {
-    setAskedIds((ids) => [...ids, id]);
-    props.controls.requestFriendship(name);
-  };
-
-  onCleanup(
-    friends.subscribe(({ kind }) => {
-      if (kind === 'refused') setAskedIds((ids) => ids.slice(0, -1));
-    }),
-  );
   createEffect(
     () => query().trim(),
     (name) => {
@@ -50,10 +39,8 @@ export const PlayerSearch = (props: PlayerSearchProps) => {
               <FoundPlayerRow
                 player={player}
                 isFriend={props.friendsById.has(player.id)}
-                isAsked={askedIds().includes(player.id)}
+                controls={props.controls}
                 loadPortrait={props.loadPortrait}
-                onAsk={() => ask(player)}
-                onMessage={() => props.controls.openConversation(player.id)}
               />
             )}
           </For>

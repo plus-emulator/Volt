@@ -28,6 +28,13 @@ import type {
   CatalogueNode,
   CatalogueOffer,
   PointsBalance,
+  OwnedBadge,
+  WornBadge,
+  BadgeLevel,
+  BadgeRequirements,
+  BadgeRarityCount,
+  RelationshipSummary,
+  ProfileGroup,
   IncomingPacket,
 } from './incoming-packets.ts';
 
@@ -177,6 +184,54 @@ const readCatalogueOffer = (reader: PacketReader): CatalogueOffer => ({
 const readPointsBalance = (reader: PacketReader): PointsBalance => ({
   pointsType: reader.readInteger(),
   amount: reader.readInteger(),
+});
+
+const readOwnedBadge = (reader: PacketReader): OwnedBadge => ({
+  id: reader.readInteger(),
+  code: reader.readString(),
+  ownerCount: reader.readInteger(),
+  rarity: reader.readInteger(),
+});
+
+const readWornBadge = (reader: PacketReader): WornBadge => ({
+  slot: reader.readInteger(),
+  code: reader.readString(),
+  ownerCount: reader.readInteger(),
+  rarity: reader.readInteger(),
+});
+
+const readBadgeLevel = (reader: PacketReader): BadgeLevel => ({
+  level: reader.readInteger(),
+  requirement: reader.readInteger(),
+});
+
+const readBadgeRequirements = (reader: PacketReader): BadgeRequirements => ({
+  name: reader.readString(),
+  levels: reader.readList(readBadgeLevel),
+});
+
+const readBadgeRarityCount = (reader: PacketReader): BadgeRarityCount => ({
+  rarity: reader.readByte(),
+  badgeCount: reader.readInteger(),
+});
+
+const readRelationshipSummary = (reader: PacketReader): RelationshipSummary => ({
+  relationship: reader.readInteger(),
+  friendCount: reader.readInteger(),
+  friendId: reader.readInteger(),
+  friendName: reader.readString(),
+  friendFigure: reader.readString(),
+});
+
+const readProfileGroup = (reader: PacketReader): ProfileGroup => ({
+  id: reader.readInteger(),
+  name: reader.readString(),
+  badge: reader.readString(),
+  firstColor: reader.readString(),
+  secondColor: reader.readString(),
+  isFavourite: reader.readBoolean(),
+  ownerId: reader.readInteger(),
+  hasForum: reader.readBoolean(),
 });
 
 type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
@@ -697,5 +752,65 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
     [3601, () => ({ kind: 'tradeCompleted' })],
 
     [24, (reader) => ({ kind: 'tradeClosed', accountId: reader.readInteger(), reason: reader.readInteger() })],
+
+    [
+      2465,
+      (reader) => ({
+        kind: 'badgesListed',
+        pageCount: reader.readInteger(),
+        page: reader.readInteger(),
+        badges: reader.readList(readOwnedBadge),
+      }),
+    ],
+
+    [
+      3478,
+      (reader) => ({
+        kind: 'wornBadgesListed',
+        accountId: reader.readInteger(),
+        badges: reader.readList(readWornBadge),
+      }),
+    ],
+
+    [658, (reader) => ({ kind: 'badgeRequirementsListed', requirements: reader.readList(readBadgeRequirements) })],
+
+    [
+      1746,
+      (reader) => ({
+        kind: 'relationshipsListed',
+        accountId: reader.readInteger(),
+        relationships: reader.readList(readRelationshipSummary),
+      }),
+    ],
+
+    [
+      1262,
+      (reader) => ({
+        kind: 'profileOpened',
+        accountId: reader.readInteger(),
+        name: reader.readString(),
+        figure: reader.readString(),
+        motto: reader.readString(),
+        registeredOn: reader.readString(),
+        achievementScore: reader.readInteger(),
+        friendCount: reader.readInteger(),
+        isFriend: reader.readBoolean(),
+        hasAskedFriendship: reader.readBoolean(),
+        presence: reader.readByte(),
+        groups: reader.readList(readProfileGroup),
+        secondsSinceVisit: reader.readInteger(),
+        canOpen: reader.readBoolean(),
+        isHidden: reader.readBoolean(),
+        level: reader.readInteger(),
+        levelProgress: reader.readInteger(),
+        starGems: reader.readInteger(),
+        canShowGames: reader.readBoolean(),
+        canShowCollection: reader.readBoolean(),
+        badgeCount: reader.readInteger(),
+        achievementLevel: reader.readInteger(),
+        rarityCounts: reader.readList(readBadgeRarityCount),
+        badgeRank: reader.readInteger(),
+      }),
+    ],
   ],
 );

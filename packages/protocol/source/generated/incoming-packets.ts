@@ -159,6 +159,54 @@ export interface PointsBalance {
   readonly amount: number;
 }
 
+export interface OwnedBadge {
+  readonly id: number;
+  readonly code: string;
+  readonly ownerCount: number;
+  readonly rarity: number;
+}
+
+export interface WornBadge {
+  readonly slot: number;
+  readonly code: string;
+  readonly ownerCount: number;
+  readonly rarity: number;
+}
+
+export interface BadgeLevel {
+  readonly level: number;
+  readonly requirement: number;
+}
+
+export interface BadgeRequirements {
+  readonly name: string;
+  readonly levels: readonly BadgeLevel[];
+}
+
+export interface BadgeRarityCount {
+  readonly rarity: number;
+  readonly badgeCount: number;
+}
+
+export interface RelationshipSummary {
+  readonly relationship: number;
+  readonly friendCount: number;
+  readonly friendId: number;
+  readonly friendName: string;
+  readonly friendFigure: string;
+}
+
+export interface ProfileGroup {
+  readonly id: number;
+  readonly name: string;
+  readonly badge: string;
+  readonly firstColor: string;
+  readonly secondColor: string;
+  readonly isFavourite: boolean;
+  readonly ownerId: number;
+  readonly hasForum: boolean;
+}
+
 export interface LoginAcceptedPacket {
   readonly kind: 'loginAccepted';
   readonly accountId: number;
@@ -718,6 +766,57 @@ export interface TradeClosedPacket {
   readonly reason: number;
 }
 
+export interface BadgesListedPacket {
+  readonly kind: 'badgesListed';
+  readonly pageCount: number;
+  readonly page: number;
+  readonly badges: readonly OwnedBadge[];
+}
+
+export interface WornBadgesListedPacket {
+  readonly kind: 'wornBadgesListed';
+  readonly accountId: number;
+  readonly badges: readonly WornBadge[];
+}
+
+export interface BadgeRequirementsListedPacket {
+  readonly kind: 'badgeRequirementsListed';
+  readonly requirements: readonly BadgeRequirements[];
+}
+
+export interface RelationshipsListedPacket {
+  readonly kind: 'relationshipsListed';
+  readonly accountId: number;
+  readonly relationships: readonly RelationshipSummary[];
+}
+
+export interface ProfileOpenedPacket {
+  readonly kind: 'profileOpened';
+  readonly accountId: number;
+  readonly name: string;
+  readonly figure: string;
+  readonly motto: string;
+  readonly registeredOn: string;
+  readonly achievementScore: number;
+  readonly friendCount: number;
+  readonly isFriend: boolean;
+  readonly hasAskedFriendship: boolean;
+  readonly presence: number;
+  readonly groups: readonly ProfileGroup[];
+  readonly secondsSinceVisit: number;
+  readonly canOpen: boolean;
+  readonly isHidden: boolean;
+  readonly level: number;
+  readonly levelProgress: number;
+  readonly starGems: number;
+  readonly canShowGames: boolean;
+  readonly canShowCollection: boolean;
+  readonly badgeCount: number;
+  readonly achievementLevel: number;
+  readonly rarityCounts: readonly BadgeRarityCount[];
+  readonly badgeRank: number;
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -802,4 +901,9 @@ export type IncomingPacket =
   | TradeAcceptedPacket
   | TradeAwaitsConfirmationPacket
   | TradeCompletedPacket
-  | TradeClosedPacket;
+  | TradeClosedPacket
+  | BadgesListedPacket
+  | WornBadgesListedPacket
+  | BadgeRequirementsListedPacket
+  | RelationshipsListedPacket
+  | ProfileOpenedPacket;

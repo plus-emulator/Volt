@@ -1,6 +1,7 @@
 import type { Avatar } from '@volt/world';
 import { Show } from 'solid-js';
 import type { PeopleControls } from '../people-controls.ts';
+import { PushButton } from '../push-button/push-button.tsx';
 import type { RoomView } from '../room-view.ts';
 import { SelectionCard } from '../selection-card/selection-card.tsx';
 import { AvatarSummary } from './avatar-summary.tsx';
@@ -23,6 +24,7 @@ export const AvatarCard = (props: AvatarCardProps) => {
       summary={
         <AvatarSummary
           avatar={props.target}
+          badges={props.people.badges}
           isOwnAvatar={isOwnAvatar()}
           loadFigureImage={props.loadFigureImage}
           onChangeMotto={props.people.avatar.changeMotto}
@@ -30,6 +32,9 @@ export const AvatarCard = (props: AvatarCardProps) => {
       }
       onClose={props.onClose}
     >
+      <Show when={isPlayer()}>
+        <PushButton onPress={() => props.people.profile.open(props.target.accountId)}>Profile</PushButton>
+      </Show>
       <Show when={isPlayer() && !isOwnAvatar()}>
         <PlayerCommands people={props.people} target={props.target} onWhisper={props.onWhisper} />
       </Show>

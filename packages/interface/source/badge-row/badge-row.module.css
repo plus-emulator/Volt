@@ -1,0 +1,39 @@
+@layer components {
+  .row {
+    position: relative;
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .badge {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.25rem;
+    background: none;
+
+    &:hover {
+      background: var(--color-field-hovered);
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+    }
+  }
+
+  .note {
+    position: absolute;
+    inset-block-start: calc(100% + 0.25rem);
+    inset-inline: 0;
+    min-inline-size: 13rem;
+    z-index: 1;
+    padding: 0.5rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: var(--radius-field);
+    background: var(--color-field-hovered);
+    pointer-events: none;
+  }
+}

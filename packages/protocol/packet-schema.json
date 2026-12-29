@@ -132,6 +132,47 @@
     "PointsBalance": {
       "pointsType": "integer",
       "amount": "integer"
+    },
+    "OwnedBadge": {
+      "id": "integer",
+      "code": "string",
+      "ownerCount": "integer",
+      "rarity": "integer"
+    },
+    "WornBadge": {
+      "slot": "integer",
+      "code": "string",
+      "ownerCount": "integer",
+      "rarity": "integer"
+    },
+    "BadgeLevel": {
+      "level": "integer",
+      "requirement": "integer"
+    },
+    "BadgeRequirements": {
+      "name": "string",
+      "levels": "BadgeLevel[]"
+    },
+    "BadgeRarityCount": {
+      "rarity": "byte",
+      "badgeCount": "integer"
+    },
+    "RelationshipSummary": {
+      "relationship": "integer",
+      "friendCount": "integer",
+      "friendId": "integer",
+      "friendName": "string",
+      "friendFigure": "string"
+    },
+    "ProfileGroup": {
+      "id": "integer",
+      "name": "string",
+      "badge": "string",
+      "firstColor": "string",
+      "secondColor": "string",
+      "isFavourite": "boolean",
+      "ownerId": "integer",
+      "hasForum": "boolean"
     }
   },
   "incoming": {
@@ -769,6 +810,62 @@
         "accountId": "integer",
         "reason": "integer"
       }
+    },
+    "badgesListed": {
+      "header": 2465,
+      "fields": {
+        "pageCount": "integer",
+        "page": "integer",
+        "badges": "OwnedBadge[]"
+      }
+    },
+    "wornBadgesListed": {
+      "header": 3478,
+      "fields": {
+        "accountId": "integer",
+        "badges": "WornBadge[]"
+      }
+    },
+    "badgeRequirementsListed": {
+      "header": 658,
+      "fields": {
+        "requirements": "BadgeRequirements[]"
+      }
+    },
+    "relationshipsListed": {
+      "header": 1746,
+      "fields": {
+        "accountId": "integer",
+        "relationships": "RelationshipSummary[]"
+      }
+    },
+    "profileOpened": {
+      "header": 1262,
+      "fields": {
+        "accountId": "integer",
+        "name": "string",
+        "figure": "string",
+        "motto": "string",
+        "registeredOn": "string",
+        "achievementScore": "integer",
+        "friendCount": "integer",
+        "isFriend": "boolean",
+        "hasAskedFriendship": "boolean",
+        "presence": "byte",
+        "groups": "ProfileGroup[]",
+        "secondsSinceVisit": "integer",
+        "canOpen": "boolean",
+        "isHidden": "boolean",
+        "level": "integer",
+        "levelProgress": "integer",
+        "starGems": "integer",
+        "canShowGames": "boolean",
+        "canShowCollection": "boolean",
+        "badgeCount": "integer",
+        "achievementLevel": "integer",
+        "rarityCounts": "BadgeRarityCount[]",
+        "badgeRank": "integer"
+      }
     }
   },
   "outgoing": {
@@ -1161,6 +1258,35 @@
     "cancelTrade": {
       "header": 1294,
       "fields": {}
+    },
+    "openProfile": {
+      "header": 2482,
+      "fields": {
+        "accountId": "integer",
+        "canOpen": "boolean"
+      }
+    },
+    "requestRelationships": {
+      "header": 3857,
+      "fields": {
+        "accountId": "integer"
+      }
+    },
+    "requestWornBadges": {
+      "header": 1088,
+      "fields": {
+        "accountId": "integer"
+      }
+    },
+    "requestBadges": {
+      "header": 1703,
+      "fields": {}
+    },
+    "wearBadges": {
+      "header": 1066,
+      "fields": {
+        "codes": "NumberedStrings"
+      }
     }
   }
 }

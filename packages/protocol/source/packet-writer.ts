@@ -38,6 +38,11 @@ export class PacketWriter {
     return this;
   }
 
+  writeNumberedStrings(texts: readonly string[]): this {
+    for (const [position, text] of texts.entries()) this.writeInteger(position + 1).writeString(text);
+    return this;
+  }
+
   finish(): Uint8Array<ArrayBuffer> {
     this.#view.setInt32(0, this.#length - FRAME_SIZE_BYTES);
     return this.#bytes.subarray(0, this.#length);

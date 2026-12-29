@@ -18,20 +18,35 @@ import {
   PROTOCOL_BUILD,
   type RoomEnteredPacket,
 } from '@volt/protocol';
-import type { Catalogue, Inventory, Navigator, Player, Purse, Room, RoomSearch, Trade } from '@volt/world';
+import type {
+  Badges,
+  Catalogue,
+  Inventory,
+  Navigator,
+  Player,
+  Profile,
+  Purse,
+  Room,
+  RoomSearch,
+  Trade,
+} from '@volt/world';
+import { applyBadgesPacket } from './apply-badges-packet.ts';
 import { applyCataloguePacket } from './apply-catalogue-packet.ts';
 import { applyFriendsPacket, type FriendsWorld } from './apply-friends-packet.ts';
 import { applyInventoryPacket } from './apply-inventory-packet.ts';
 import { applyNavigatorPacket } from './apply-navigator-packet.ts';
 import { applyPlayerPacket } from './apply-player-packet.ts';
+import { applyProfilePacket } from './apply-profile-packet.ts';
 import { applyPursePacket } from './apply-purse-packet.ts';
 import { applyRoomPacket } from './apply-room-packet.ts';
 import { applyTradePacket } from './apply-trade-packet.ts';
 import { AvatarCommands } from './avatar-commands.ts';
+import { BadgeCommands } from './badge-commands.ts';
 import { CatalogueCommands } from './catalogue-commands.ts';
 import { FriendCommands } from './friend-commands.ts';
 import { FurnitureCommands } from './furniture-commands.ts';
 import { ModerationCommands } from './moderation-commands.ts';
+import { ProfileCommands } from './profile-commands.ts';
 import { TradeCommands } from './trade-commands.ts';
 
 const CLIENT_TYPE = 'HTML5';
@@ -48,6 +63,8 @@ export interface HotelWorld extends FriendsWorld {
   readonly purse: Purse;
   readonly catalogue: Catalogue;
   readonly trade: Trade;
+  readonly badges: Badges;
+  readonly profile: Profile;
 }
 
 interface SessionOptions {
@@ -59,10 +76,12 @@ interface SessionOptions {
 
 export class HotelSession {
   readonly avatar: AvatarCommands;
+  readonly badges: BadgeCommands;
   readonly catalogue: CatalogueCommands;
   readonly friends: FriendCommands;
   readonly furniture: FurnitureCommands;
   readonly moderation: ModerationCommands;
+  readonly profile: ProfileCommands;
   readonly trade: TradeCommands;
   readonly #options: SessionOptions;
   readonly #socket: WebSocket;
@@ -73,10 +92,12 @@ export class HotelSession {
     this.#options = options;
     this.#socket = new WebSocket(options.socketUrl);
     this.avatar = new AvatarCommands(options.world.player, (packet) => this.#socket.send(packet));
+    this.badges = new BadgeCommands((packet) => this.#socket.send(packet));
     this.catalogue = new CatalogueCommands((packet) => this.#socket.send(packet));
     this.friends = new FriendCommands(options.world, (packet) => this.#socket.send(packet));
     this.furniture = new FurnitureCommands(options.world.room, (packet) => this.#socket.send(packet));
     this.moderation = new ModerationCommands(options.world.room, (packet) => this.#socket.send(packet));
+    this.profile = new ProfileCommands((packet) => this.#socket.send(packet));
     this.trade = new TradeCommands((packet) => this.#socket.send(packet));
     this.#socket.binaryType = 'arraybuffer';
     this.#socket.addEventListener('open', () => this.#signIn());
@@ -157,6 +178,8 @@ export class HotelSession {
     applyFriendsPacket(this.#options.world, packet.kind, packet);
     applyInventoryPacket(this.#options.world.inventory, packet.kind, packet);
     applyTradePacket(this.#options.world.trade, packet.kind, packet);
+    applyBadgesPacket(this.#options.world.badges, packet.kind, packet);
+    applyProfilePacket(this.#options.world.profile, packet.kind, packet);
   }
 
   #enterOpenedRoom({ playerName, roomId }: DoorOpenedPacket): void {

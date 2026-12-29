@@ -1,5 +1,7 @@
 import type { FoundPlayer } from '@volt/world';
 import { Show } from 'solid-js';
+import { FriendButton } from '../friend-button/friend-button.tsx';
+import type { FriendsControls } from '../friends-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { RoomView } from '../room-view.ts';
 import styles from './player-row.module.css';
@@ -8,10 +10,8 @@ import { PlayerSummary } from './player-summary.tsx';
 interface FoundPlayerRowProps {
   readonly player: FoundPlayer;
   readonly isFriend: boolean;
-  readonly isAsked: boolean;
+  readonly controls: FriendsControls;
   readonly loadPortrait: RoomView['loadPortrait'];
-  readonly onAsk: () => void;
-  readonly onMessage: () => void;
 }
 
 export const FoundPlayerRow = (props: FoundPlayerRowProps) => (
@@ -23,10 +23,9 @@ export const FoundPlayerRow = (props: FoundPlayerRowProps) => (
       isOnline={props.player.isOnline}
       loadPortrait={props.loadPortrait}
     />
-    <Show when={!props.isFriend} fallback={<PushButton onPress={props.onMessage}>Message</PushButton>}>
-      <PushButton isDisabled={props.isAsked} onPress={props.onAsk}>
-        {props.isAsked ? 'Asked' : 'Ask to be friends'}
-      </PushButton>
+    <Show when={props.isFriend}>
+      <PushButton onPress={() => props.controls.openConversation(props.player.id)}>Message</PushButton>
     </Show>
+    <FriendButton accountId={props.player.id} playerName={props.player.name} controls={props.controls} />
   </li>
 );

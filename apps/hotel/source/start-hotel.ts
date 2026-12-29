@@ -1,8 +1,21 @@
 import { BundleLoader } from '@volt/assets';
 import { type ConnectionStatus, showHotelInterface } from '@volt/interface';
 import { HotelSession, type HotelWorld } from '@volt/session';
-import { Catalogue, Conversations, Friends, Inventory, Navigator, Player, Purse, Room, Trade } from '@volt/world';
+import {
+  Badges,
+  Catalogue,
+  Conversations,
+  Friends,
+  Inventory,
+  Navigator,
+  Player,
+  Profile,
+  Purse,
+  Room,
+  Trade,
+} from '@volt/world';
 import { createSignal } from 'solid-js';
+import { createBadgeControls } from './badge-controls.ts';
 import { createCatalogueControls } from './catalogue-controls.ts';
 import { loadFurnitureDescriber } from './furniture-describer.ts';
 import { loadFurnitureNames } from './furniture-names.ts';
@@ -21,6 +34,8 @@ const createWorld = (player: Player): HotelWorld => ({
   player,
   purse: new Purse(),
   trade: new Trade(player),
+  badges: new Badges(),
+  profile: new Profile(),
 });
 
 export const startHotel = async (container: Element): Promise<void> => {
@@ -54,6 +69,8 @@ export const startHotel = async (container: Element): Promise<void> => {
     player: world.player,
     avatar: session.avatar,
     moderation: session.moderation,
+    badges: createBadgeControls({ badges: world.badges, session, assetUrl, imageUrl }),
+    profile: { profile: world.profile, open: session.profile.open },
     trade: { trade: world.trade, commands: session.trade },
     selection,
     navigation: createNavigatorControls(world.navigator, session),

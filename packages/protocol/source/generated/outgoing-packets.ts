@@ -279,3 +279,20 @@ export const encodeReconsiderTrade = (): Uint8Array<ArrayBuffer> => new PacketWr
 export const encodeConfirmTrade = (): Uint8Array<ArrayBuffer> => new PacketWriter(3901).finish();
 
 export const encodeCancelTrade = (): Uint8Array<ArrayBuffer> => new PacketWriter(1294).finish();
+
+export const encodeOpenProfile = (packet: {
+  readonly accountId: number;
+  readonly canOpen: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2482).writeInteger(packet.accountId).writeBoolean(packet.canOpen).finish();
+
+export const encodeRequestRelationships = (packet: { readonly accountId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3857).writeInteger(packet.accountId).finish();
+
+export const encodeRequestWornBadges = (packet: { readonly accountId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1088).writeInteger(packet.accountId).finish();
+
+export const encodeRequestBadges = (): Uint8Array<ArrayBuffer> => new PacketWriter(1703).finish();
+
+export const encodeWearBadges = (packet: { readonly codes: readonly string[] }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1066).writeNumberedStrings(packet.codes).finish();

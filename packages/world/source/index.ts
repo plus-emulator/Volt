@@ -1,5 +1,15 @@
 export { type Avatar, type AvatarPlacement, type Expression, findPlayerAvatar, type Posture } from './avatar.ts';
 export {
+  type Badge,
+  BADGE_RARITIES,
+  type BadgeRarity,
+  Badges,
+  type BadgeSlots,
+  moveBadge,
+  removeBadge,
+  wearBadge,
+} from './badges.ts';
+export {
   Catalogue,
   type CatalogueChange,
   type CatalogueNode,
@@ -33,6 +43,7 @@ export { findStackKey, Inventory, type OwnedFurniture } from './inventory.ts';
 export { isMoving, locate, type Movement, type Position } from './movement.ts';
 export { Navigator, type RoomListing, type RoomSearch, type RoomSection } from './navigator.ts';
 export { Player, type PlayerDetails } from './player.ts';
+export { type PlayerProfile, Profile, type RelationshipSummary } from './profile.ts';
 export { type Price, Purse } from './purse.ts';
 export { Room } from './room.ts';
 export type {

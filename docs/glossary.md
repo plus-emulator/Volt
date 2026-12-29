@@ -50,4 +50,8 @@ Use these words in names. Do not use the words in the last column for the same t
 | trade           | An exchange of furniture between two players     | deal             |
 | trade side      | What one player gives in a trade                 | offer, party     |
 | acceptance      | A player agrees to a trade, before confirming it | approval         |
+| badge           | A small picture a player earns and may wear      | medal            |
+| rarity          | How few players own a badge, in seven steps      | tier             |
+| profile         | What a player shows about themselves             | account, card    |
+| group           | Players who joined under one name and badge      | guild            |
 | bundle          | One file with the art and description of a thing | package, library |

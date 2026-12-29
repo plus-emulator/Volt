@@ -46,6 +46,7 @@ export class Friends {
   #friendsById: ReadonlyMap<number, Friend> = new Map();
   #requests: readonly FriendRequest[] = [];
   #foundPlayers: readonly FoundPlayer[] = [];
+  #askedNames: ReadonlySet<string> = new Set();
   #limit = Number.POSITIVE_INFINITY;
   readonly #listeners = new Set<(change: FriendsChange) => void>();
 
@@ -59,6 +60,10 @@ export class Friends {
 
   get foundPlayers(): readonly FoundPlayer[] {
     return this.#foundPlayers;
+  }
+
+  get askedNames(): ReadonlySet<string> {
+    return this.#askedNames;
   }
 
   get isFull(): boolean {
@@ -105,6 +110,16 @@ export class Friends {
   findPlayers(players: readonly FoundPlayer[]): void {
     this.#foundPlayers = players;
     this.#announce({ kind: 'playersFound' });
+  }
+
+  ask(playerName: string): void {
+    this.#askedNames = new Set([...this.#askedNames, playerName]);
+    this.#announce({ kind: 'requests' });
+  }
+
+  refuseRequest(reason: FriendRefusal): void {
+    this.#askedNames = new Set([...this.#askedNames].slice(0, -1));
+    this.refuse(reason);
   }
 
   refuse(reason: FriendRefusal): void {

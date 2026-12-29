@@ -5,6 +5,7 @@ const OUTGOING_TYPES: Readonly<Record<string, string>> = {
   boolean: 'boolean',
   integer: 'number',
   'integer[]': 'readonly number[]',
+  NumberedStrings: 'readonly string[]',
   string: 'string',
 };
 

@@ -4,6 +4,7 @@ const LIST_SUFFIX = '[]';
 
 const SCALAR_TYPES: Readonly<Record<string, string>> = {
   boolean: 'boolean',
+  byte: 'number',
   decimal: 'number',
   float: 'number',
   integer: 'number',

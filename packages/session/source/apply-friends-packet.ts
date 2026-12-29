@@ -76,7 +76,7 @@ const FRIENDS_PACKET_APPLIERS: PacketAppliers<FriendsWorld> = {
   },
   friendRequestsListed: ({ friends }, { requests }) => friends.listRequests(requests),
   friendRequestReceived: ({ friends }, { figure, name, playerId }) => friends.addRequest({ playerId, name, figure }),
-  friendRequestRefused: ({ friends }, { reason }) => friends.refuse(REQUEST_REFUSALS.get(reason) ?? 'rejected'),
+  friendRequestRefused: ({ friends }, { reason }) => friends.refuseRequest(REQUEST_REFUSALS.get(reason) ?? 'rejected'),
   followRefused: ({ friends }, { reason }) => friends.refuse(FOLLOW_REFUSALS[reason] ?? 'rejected'),
   playersFound: ({ friends, player }, packet) =>
     friends.findPlayers([...packet.friends, ...packet.strangers].filter(({ id }) => id !== player.details?.id)),

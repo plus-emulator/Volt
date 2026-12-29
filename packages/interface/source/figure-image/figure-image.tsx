@@ -5,7 +5,7 @@ import type { RoomView } from '../room-view.ts';
 import styles from './figure-image.module.css';
 
 interface FigureImageProps {
-  readonly avatar: Avatar;
+  readonly avatar: Pick<Avatar, 'figure' | 'kind'>;
   readonly loadFigureImage: RoomView['loadFigureImage'];
 }
 

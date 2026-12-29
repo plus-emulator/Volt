@@ -1,10 +1,12 @@
-import type { RoomVisit } from '@volt/world';
+import type { Player, RoomVisit } from '@volt/world';
 import { createSignal, lazy, Loading, Show } from 'solid-js';
 import type { AvatarControls } from '../avatar-controls.ts';
+import type { BadgeControls } from '../badge-controls.ts';
 import type { BuildingControls } from '../building-controls.ts';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
+import type { ProfileControls } from '../profile-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { RoomView } from '../room-view.ts';
 import { Toolbar } from '../toolbar/toolbar.tsx';
@@ -18,9 +20,12 @@ const NavigatorPanel = lazy(() => import('../navigator-panel/navigator-panel.tsx
 
 interface HotelPanelsProps {
   readonly avatar: AvatarControls;
+  readonly badges: BadgeControls;
   readonly building: BuildingControls;
   readonly friends: FriendsControls;
   readonly navigation: NavigatorControls;
+  readonly player: Player;
+  readonly profile: ProfileControls;
   readonly shop: CatalogueControls;
   readonly canBuild: boolean;
   readonly view: RoomView;
@@ -57,13 +62,14 @@ export const HotelPanels = (props: HotelPanelsProps) => {
       </Loading>
       <Loading>
         <Show when={isOpen('inventory') && !props.building.isCarrying()}>
-          <InventoryPanel building={props.building} canBuild={props.canBuild} onClose={() => toggle('inventory')} />
+          <InventoryPanel {...props} onClose={() => toggle('inventory')} />
         </Show>
       </Loading>
       <Loading>
         <Show when={isOpen('friends')}>
           <FriendsPanel
             controls={props.friends}
+            onOpenProfile={props.profile.open}
             loadPortrait={props.view.loadPortrait}
             onClose={() => toggle('friends')}
           />

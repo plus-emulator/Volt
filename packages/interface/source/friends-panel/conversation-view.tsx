@@ -15,6 +15,7 @@ interface ConversationViewProps {
   readonly controls: FriendsControls;
   readonly friend: Friend;
   readonly loadPortrait: RoomView['loadPortrait'];
+  readonly onOpenProfile: (accountId: number) => void;
 }
 
 const LONGEST_MESSAGE = 255;
@@ -40,7 +41,7 @@ export const ConversationView = (props: ConversationViewProps) => {
           loadPortrait={props.loadPortrait}
         />
       </header>
-      <FriendActions friend={props.friend} controls={props.controls} />
+      <FriendActions friend={props.friend} controls={props.controls} onOpenProfile={props.onOpenProfile} />
       <ConversationLines
         lines={conversation().lines}
         onReachStart={() => props.controls.requestPastMessages(props.friend.id)}

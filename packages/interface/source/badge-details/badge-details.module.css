@@ -1,0 +1,37 @@
+@layer components {
+  .details {
+    display: grid;
+    gap: 0.125rem;
+    font-size: 0.8125rem;
+    overflow-wrap: anywhere;
+  }
+
+  .rarity {
+    color: var(--rarity-color, var(--color-placeholder));
+    font-weight: bold;
+
+    &::first-letter {
+      text-transform: uppercase;
+    }
+
+    &[data-rarity="rare"] {
+      --rarity-color: #2f6d2b;
+    }
+
+    &[data-rarity="epic"] {
+      --rarity-color: #1f5f97;
+    }
+
+    &[data-rarity="mythical"] {
+      --rarity-color: #7a3c8b;
+    }
+
+    &[data-rarity="legendary"] {
+      --rarity-color: #a8231a;
+    }
+
+    &[data-rarity="unique"] {
+      --rarity-color: #7d5a00;
+    }
+  }
+}

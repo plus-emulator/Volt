@@ -12,6 +12,7 @@ import { FriendsTabs } from './friends-tabs.tsx';
 interface FriendsPanelProps {
   readonly controls: FriendsControls;
   readonly loadPortrait: RoomView['loadPortrait'];
+  readonly onOpenProfile: (accountId: number) => void;
   readonly onClose: () => void;
 }
 

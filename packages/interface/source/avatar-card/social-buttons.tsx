@@ -1,6 +1,7 @@
 import { type Avatar, findPlayerAvatar } from '@volt/world';
-import { createSignal, Show } from 'solid-js';
+import { Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import { FriendButton } from '../friend-button/friend-button.tsx';
 import type { PeopleControls } from '../people-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 
@@ -10,24 +11,6 @@ interface SocialButtonsProps {
   readonly canTrade: boolean;
   readonly onWhisper: (playerName: string) => void;
 }
-
-const FriendButton = (props: Pick<SocialButtonsProps, 'people' | 'target'>) => {
-  const [hasAsked, setAsked] = createSignal(false);
-  const isFriend = followSource(props.people.friends.friends, ({ friendsById }) =>
-    friendsById.has(props.target.accountId),
-  );
-  const ask = (): void => {
-    setAsked(true);
-    props.people.friends.requestFriendship(props.target.name);
-  };
-  return (
-    <Show when={!isFriend()}>
-      <PushButton isDisabled={hasAsked()} onPress={ask}>
-        {hasAsked() ? 'Request sent' : 'Add friend'}
-      </PushButton>
-    </Show>
-  );
-};
 
 const IgnoreButton = (props: Pick<SocialButtonsProps, 'people' | 'target'>) => {
   const isIgnored = followSource(props.people.player, ({ ignoredIds }) => ignoredIds.has(props.target.accountId));
@@ -50,7 +33,7 @@ export const SocialButtons = (props: SocialButtonsProps) => {
       <Show when={props.canTrade}>
         <PushButton onPress={() => props.people.trade.commands.start(props.target.roomIndex)}>Trade</PushButton>
       </Show>
-      <FriendButton people={props.people} target={props.target} />
+      <FriendButton accountId={props.target.accountId} playerName={props.target.name} controls={props.people.friends} />
       <PushButton isDisabled={respectsLeft() === 0} onPress={() => props.people.avatar.respect(props.target.accountId)}>
         Respect ({respectsLeft()})
       </PushButton>
