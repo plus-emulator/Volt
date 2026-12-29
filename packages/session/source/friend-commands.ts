@@ -4,6 +4,7 @@ import {
   encodeDeclineFriendRequests,
   encodeFollowFriend,
   encodeInviteFriends,
+  encodeMeetPlayers,
   encodeRemoveFriends,
   encodeRequestFriendRequests,
   encodeRequestFriends,
@@ -56,6 +57,10 @@ export class FriendCommands {
 
   readonly searchPlayers = (query: string): void => {
     this.#send(encodeSearchPlayers({ query }));
+  };
+
+  readonly meetPlayers = (): void => {
+    this.#send(encodeMeetPlayers());
   };
 
   readonly requestFriendship = (playerName: string): void => {

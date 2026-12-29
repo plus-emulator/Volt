@@ -45,7 +45,8 @@ export type FriendRefusal =
   | 'offline'
   | 'outsideRooms'
   | 'followingForbidden'
-  | 'sameRoom';
+  | 'sameRoom'
+  | 'nobodyAround';
 
 export class Friends {
   #friendsById: ReadonlyMap<number, Friend> = new Map();

@@ -4,6 +4,7 @@ export interface FriendsControls {
   readonly friends: Friends;
   readonly conversations: Conversations;
   readonly searchPlayers: (query: string) => void;
+  readonly meetPlayers: () => void;
   readonly requestFriendship: (playerName: string) => void;
   readonly acceptRequest: (playerId: number) => void;
   readonly declineRequest: (playerId: number) => void;

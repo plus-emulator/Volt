@@ -181,6 +181,8 @@ export const encodeRemoveFriends = (packet: { readonly friendIds: readonly numbe
 export const encodeSearchPlayers = (packet: { readonly query: string }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(1907).writeString(packet.query).finish();
 
+export const encodeMeetPlayers = (): Uint8Array<ArrayBuffer> => new PacketWriter(2739).finish();
+
 export const encodeFollowFriend = (packet: { readonly friendId: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(1834).writeInteger(packet.friendId).finish();
 

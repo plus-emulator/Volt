@@ -1073,6 +1073,11 @@ export interface FriendRequestReceivedPacket {
   readonly figure: string;
 }
 
+export interface FriendMeetingAnsweredPacket {
+  readonly kind: 'friendMeetingAnswered';
+  readonly isFound: boolean;
+}
+
 export interface FriendNewsReceivedPacket {
   readonly kind: 'friendNewsReceived';
   readonly friendId: string;
@@ -3835,6 +3840,7 @@ export type IncomingPacket =
   | FriendsChangedPacket
   | FriendRequestsListedPacket
   | FriendRequestReceivedPacket
+  | FriendMeetingAnsweredPacket
   | FriendNewsReceivedPacket
   | FriendRequestRefusedPacket
   | FollowRefusedPacket

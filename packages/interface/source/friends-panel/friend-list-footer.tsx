@@ -10,6 +10,8 @@ import { RemovalForm } from './removal-form.tsx';
 interface FriendListFooterProps {
   readonly controls: Pick<FriendsControls, 'invite' | 'remove'>;
   readonly chosenFriends: readonly Friend[];
+  readonly hasEveryoneChosen: boolean;
+  readonly onChooseEveryone: () => void;
   readonly onSearch: (text: string) => void;
 }
 
@@ -28,23 +30,28 @@ export const FriendListFooter = (props: FriendListFooterProps) => {
     <footer class={styles['footer']}>
       <Switch
         fallback={
-          <div class={styles['buttons']}>
-            <PushButton
-              label="Invite friends"
-              isDisabled={invitedFriends().length === 0}
-              onPress={() => setTask('inviting')}
-            >
-              Invite
-            </PushButton>
+          <>
             <TextField type="search" label="Search friends" text={searchText()} onInput={search} />
-            <PushButton
-              label="Remove friends"
-              isDisabled={props.chosenFriends.length === 0}
-              onPress={() => setTask('removing')}
-            >
-              Remove
-            </PushButton>
-          </div>
+            <div class={styles['buttons']}>
+              <PushButton onPress={props.onChooseEveryone}>
+                {props.hasEveryoneChosen ? 'Unselect all' : 'Select all'}
+              </PushButton>
+              <PushButton
+                label="Invite friends"
+                isDisabled={invitedFriends().length === 0}
+                onPress={() => setTask('inviting')}
+              >
+                Invite
+              </PushButton>
+              <PushButton
+                label="Remove friends"
+                isDisabled={props.chosenFriends.length === 0}
+                onPress={() => setTask('removing')}
+              >
+                Remove
+              </PushButton>
+            </div>
+          </>
         }
       >
         <Match when={task() === 'inviting'}>

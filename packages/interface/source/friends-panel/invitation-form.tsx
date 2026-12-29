@@ -27,7 +27,7 @@ export const InvitationForm = (props: InvitationFormProps) => {
   return (
     <>
       <span>
-        Inviting {props.friends.length === 1 ? '1 friend' : `${props.friends.length} friends`} to this room. Make sure
+        Inviting {props.friends.length === 1 ? '1 friend' : `${props.friends.length} friends`} to come to you. Make sure
         you can be followed.
       </span>
       <TextField

@@ -4,7 +4,7 @@ import { followUnreadCounts } from '../follow-unread-counts.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { RoomView } from '../room-view.ts';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
-import { arrangeFriends, OFFLINE_CATEGORY } from './arrange-friends.ts';
+import { arrangeFriends, findFriends, OFFLINE_CATEGORY } from './arrange-friends.ts';
 import { FriendListEntry } from './friend-list-entry.tsx';
 import { FriendListFooter } from './friend-list-footer.tsx';
 import styles from './friend-list.module.css';
@@ -37,6 +37,8 @@ export const FriendList = (props: FriendListProps) => {
       searchText: searchText(),
     }),
   );
+  const findShownIds = () => findFriends(props.friendsById, searchText()).map(({ id }) => id);
+  const hasEveryoneChosen = () => chosenIds().size > 0 && chosenIds().isSupersetOf(new Set(findShownIds()));
   const chosenFriends = () => [...chosenIds()].flatMap((friendId) => props.friendsById.get(friendId) ?? []);
 
   return (
@@ -60,7 +62,13 @@ export const FriendList = (props: FriendListProps) => {
           </VirtualGrid>
         </Show>
       </div>
-      <FriendListFooter controls={props.controls} chosenFriends={chosenFriends()} onSearch={setSearchText} />
+      <FriendListFooter
+        controls={props.controls}
+        chosenFriends={chosenFriends()}
+        hasEveryoneChosen={hasEveryoneChosen()}
+        onChooseEveryone={() => setChosenIds(new Set(hasEveryoneChosen() ? [] : findShownIds()))}
+        onSearch={setSearchText}
+      />
     </>
   );
 };

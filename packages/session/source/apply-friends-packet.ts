@@ -104,6 +104,9 @@ const FRIENDS_PACKET_APPLIERS: PacketAppliers<FriendsWorld> = {
   },
   friendRequestsListed: ({ friends }, { requests }) => friends.listRequests(requests),
   friendRequestReceived: ({ friends }, { figure, name, playerId }) => friends.addRequest({ playerId, name, figure }),
+  friendMeetingAnswered: ({ announcements }, { isFound }) => {
+    if (!isFound) announcements.add({ kind: 'friendRefused', reason: 'nobodyAround' });
+  },
   friendNewsReceived: ({ friends }, { friendId, news, subject }) => {
     const kind = NEWS_KINDS[news];
     if (kind) friends.receiveNews(Number(friendId), { kind, subject });

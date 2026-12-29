@@ -10,6 +10,7 @@ const REFUSAL_MESSAGES: Readonly<Record<FriendRefusal, string>> = {
   outsideRooms: 'Your friend is not in a room.',
   followingForbidden: 'Your friend does not want to be followed.',
   sameRoom: 'Your friend is in this room.',
+  nobodyAround: 'Nobody is in a room right now.',
 };
 
 export const describeFriendRefusal = (refusal: FriendRefusal): string => REFUSAL_MESSAGES[refusal];

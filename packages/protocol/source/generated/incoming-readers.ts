@@ -1192,6 +1192,8 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
       }),
     ],
 
+    [2992, (reader) => ({ kind: 'friendMeetingAnswered', isFound: reader.readBoolean() })],
+
     [
       1424,
       (reader) => ({

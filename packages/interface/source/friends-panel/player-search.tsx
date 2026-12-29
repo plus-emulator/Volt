@@ -6,6 +6,7 @@ import type { RoomView } from '../room-view.ts';
 import { TextField } from '../text-field/text-field.tsx';
 import { FoundPlayers } from './found-players.tsx';
 import footerStyles from './friend-list-footer.module.css';
+import { MeetingOffer } from './meeting-offer.tsx';
 import styles from './player-row.module.css';
 
 const TYPING_PAUSE_MILLISECONDS = 250;
@@ -36,7 +37,7 @@ export const PlayerSearch = (props: PlayerSearchProps) => {
   return (
     <>
       <div class={styles['rows']}>
-        <Show when={query().trim() !== ''}>
+        <Show when={query().trim() !== ''} fallback={<MeetingOffer onAccept={props.controls.meetPlayers} />}>
           <FoundPlayers {...props} title="Friends" players={playersByFriendship().friends ?? []} />
           <FoundPlayers {...props} title="Other players" players={playersByFriendship().others ?? []} />
         </Show>
