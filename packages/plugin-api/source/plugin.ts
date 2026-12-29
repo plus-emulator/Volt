@@ -139,6 +139,7 @@ export type PluginWarehouse = Pick<WarehouseControls, 'choose' | 'heldFurniture'
 export interface PluginApi {
   readonly id: string;
   readonly version: string;
+  readonly stopSignal: AbortSignal;
   readonly chatField: Pick<
     ChatField,
     'changeMessages' | 'focus' | 'handleKeys' | 'isFocused' | 'showSuggestions' | 'text' | 'write'

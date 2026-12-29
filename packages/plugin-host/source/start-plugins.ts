@@ -4,6 +4,7 @@ import { type LoadedPlugin, loadPlugin } from './load-plugin.ts';
 import { type LinkSources, PluginLink, type ServerPlugin } from './plugin-link.ts';
 import type { PluginManifest } from './plugin-manifest.ts';
 import { PluginRun } from './plugin-run.ts';
+import { runContained } from './run-contained.ts';
 
 const CLIENT_ONLY_START = 0;
 
@@ -67,7 +68,7 @@ class PluginShelf {
         },
       });
       this.#runs.set(id, { run, start });
-      void this.#activate(loaded, run, start);
+      runContained(run, () => void this.#activate(loaded, run, start));
     });
   }
 
@@ -77,8 +78,7 @@ class PluginShelf {
       await plugin.activate(createPluginApi(run, this.#options, { folderUrl, texts, link: this.#link }));
       if (messages !== undefined && !run.isStopped) this.#link.reportReady({ id, messages, start }, version);
     } catch (error) {
-      run.fail('activate', error);
-      run.stop();
+      run.crash('activate', error);
     }
   }
 }

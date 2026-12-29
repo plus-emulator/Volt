@@ -1,4 +1,6 @@
+import type { Guard } from '@volt/plugin-api';
 import { NotReadyError } from 'solid-js';
+import { BusyMeter } from './busy-meter.ts';
 
 const MOST_ERRORS = 3;
 
@@ -16,8 +18,11 @@ export class PluginRun {
   readonly version: string;
   readonly #options: RunOptions;
   readonly #removals = new Set<() => void>();
+  readonly #stopping = new AbortController();
+  readonly #busyMeter = new BusyMeter((milliseconds) =>
+    this.fail('slow', new Error(`Its handlers held the hotel up for ${Math.round(milliseconds)} ms`)),
+  );
   #errorCount = 0;
-  #isStopped = false;
 
   constructor(options: RunOptions) {
     this.#options = options;
@@ -25,8 +30,12 @@ export class PluginRun {
     this.version = options.version;
   }
 
+  get stopSignal(): AbortSignal {
+    return this.#stopping.signal;
+  }
+
   get isStopped(): boolean {
-    return this.#isStopped;
+    return this.stopSignal.aborted;
   }
 
   keep(remove: () => void): () => void {
@@ -34,48 +43,44 @@ export class PluginRun {
       if (this.#removals.delete(removeOnce)) remove();
     };
     this.#removals.add(removeOnce);
-    if (this.#isStopped) removeOnce();
+    if (this.isStopped) removeOnce();
     return removeOnce;
   }
 
   protect<Inputs extends readonly unknown[]>(handler: Handler<Inputs, unknown>): Handler<Inputs, void> {
-    return (...inputs) => {
-      try {
+    return (...inputs) =>
+      this.#attempt(() => {
         const outcome = handler(...inputs);
         if (outcome instanceof Promise) outcome.catch((error: unknown) => this.fail('handler', error));
-      } catch (error) {
-        this.fail('handler', error);
-      }
-    };
+      }, undefined);
   }
 
-  protectChoice<Inputs extends readonly unknown[]>(handler: Handler<Inputs, boolean>): Handler<Inputs, boolean> {
-    return this.protectReading(handler, false);
+  protectChoice<Inputs extends readonly unknown[]>(handler: Handler<Inputs, unknown>): Handler<Inputs, boolean> {
+    return this.protectReading((...inputs) => handler(...inputs) === true, false);
   }
 
   protectReading<Inputs extends readonly unknown[], Value>(
     handler: Handler<Inputs, Value>,
     fallback: Value,
   ): Handler<Inputs, Value> {
-    return (...inputs) => {
+    const read = (...inputs: Inputs): Value => {
       try {
         return handler(...inputs);
       } catch (error) {
-        if (!(error instanceof NotReadyError)) this.fail('handler', error);
-        return fallback;
+        if (error instanceof NotReadyError) return fallback;
+        throw error;
       }
     };
+    return (...inputs) => this.#attempt(() => read(...inputs), fallback);
   }
 
-  protectChange<Value>(handler: Handler<[Value], Value>): Handler<[Value], Value> {
-    return (value) => {
-      try {
-        return handler(value);
-      } catch (error) {
-        this.fail('handler', error);
-        return value;
-      }
-    };
+  protectChange<Value>(handler: Handler<[Value], unknown>, isValue: Guard<Value>): Handler<[Value], Value> {
+    return (value) =>
+      this.#attempt(() => {
+        const changedValue = handler(value);
+        if (!isValue(changedValue)) throw new TypeError('A changed value has another type');
+        return changedValue;
+      }, value);
   }
 
   fail(kind: string, error: unknown): void {
@@ -84,10 +89,29 @@ export class PluginRun {
     if (this.#errorCount === MOST_ERRORS) queueMicrotask(() => this.stop());
   }
 
+  crash(kind: string, error: unknown): void {
+    this.fail(kind, error);
+    queueMicrotask(() => this.stop());
+  }
+
   stop(): void {
-    if (this.#isStopped) return;
-    this.#isStopped = true;
+    if (this.isStopped) return;
+    this.#stopping.abort();
     for (const remove of this.#removals) remove();
-    this.#options.onStop();
+    try {
+      this.#options.onStop();
+    } catch (error) {
+      this.#options.onError('stop', error);
+    }
+  }
+
+  #attempt<Outcome>(work: () => Outcome, fallback: Outcome): Outcome {
+    if (this.isStopped) return fallback;
+    try {
+      return this.#busyMeter.measure(work);
+    } catch (error) {
+      this.fail('handler', error);
+      return fallback;
+    }
   }
 }

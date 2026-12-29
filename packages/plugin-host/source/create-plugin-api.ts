@@ -11,7 +11,7 @@ import {
   type RoomSelection,
   type WarehouseControls,
 } from '@volt/interface';
-import type { HotelState, PluginApi, PluginLinks, PluginWarehouse } from '@volt/plugin-api';
+import { type HotelState, isText, type PluginApi, type PluginLinks, type PluginWarehouse } from '@volt/plugin-api';
 import {
   type Announcements,
   type Badges,
@@ -33,7 +33,7 @@ import { createPluginSounds } from './plugin-sounds.ts';
 import { createPluginStorage } from './plugin-storage.ts';
 import { createPluginTimers } from './plugin-timers.ts';
 import { createPluginWatchers } from './plugin-watchers.ts';
-import { protectPart } from './protected-part.tsx';
+import { protectPanel, protectPart } from './protected-part.tsx';
 
 export interface HostSources extends RewardSources {
   readonly announcements: Announcements;
@@ -101,7 +101,7 @@ const createPluginChatField = (run: PluginRun, chatField: ChatField): PluginApi[
   focus: () => chatField.focus(),
   write: (text) => chatField.write(text),
   handleKeys: (handler) => run.keep(chatField.handleKeys(run.protectChoice(handler))),
-  changeMessages: (changer) => run.keep(chatField.changeMessages(run.protectChange(changer))),
+  changeMessages: (changer) => run.keep(chatField.changeMessages(run.protectChange(changer, isText))),
 });
 
 const createPluginLinks = (run: PluginRun, { contributions, followLink }: HostSources): PluginLinks => ({
@@ -163,7 +163,7 @@ const createContributionMethods = (run: PluginRun, contributions: Contributions)
           ...panel,
           id: nameEntry(id),
           isOpen,
-          component: protectPart(run, component),
+          component: protectPanel(run, component),
           onClose: close,
         }),
       );
@@ -191,6 +191,7 @@ export const createPluginApi = (run: PluginRun, sources: HostSources, files: Plu
   return {
     id: run.id,
     version: run.version,
+    stopSignal: run.stopSignal,
     chatField: createPluginChatField(run, chatField),
     state: followHotel(sources),
     lighting: createPluginLighting(run, sources.lighting),

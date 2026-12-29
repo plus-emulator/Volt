@@ -33,9 +33,19 @@ An avatar part stays above the head of one player. The room canvas tells it the 
 
 ## When a plugin fails
 
-The host catches errors in handlers, components and messages, and reports them to the server part. After three errors it stops the plugin and removes everything the plugin added. A question that the hotel does not answer within five seconds gives `undefined`, and that is not an error.
+The host catches errors in handlers, components, effects and messages, and reports them to the server part. After three errors it stops the plugin and removes everything the plugin added, also what the plugin still adds afterwards. A question that the hotel does not answer within five seconds gives `undefined`, and that is not an error.
 
-This protects the hotel against mistakes. It does not protect against a hostile plugin, because a plugin runs with the same rights as the client.
+Two errors stop a plugin at once: one in `activate`, and one in an effect that `activate` created. Solid stops the whole client when an effect outside every error boundary throws, so each plugin runs inside a boundary of its own. An effect that a plugin creates after an `await` has no owner and would escape it. The shared `createEffect` refuses it.
+
+A part that waits for data has its own loading boundary. Without one it kept the furniture card or the whole room interface from appearing.
+
+The host cannot interrupt a slow handler. It counts an error when the handlers of one plugin take more than one second within about two seconds.
+
+This protects the hotel against mistakes. It does not protect against a hostile plugin, because a plugin runs with the same rights as the client. The host also cannot see what a plugin does behind its back:
+
+- An endless loop freezes the page.
+- Listeners and timers that a plugin adds to the page itself go on after it stops, unless it passes `stopSignal`. Their errors reach the console and are not counted.
+- A stylesheet applies to the whole page and stays until the page reloads.
 
 ## Client files moved
 

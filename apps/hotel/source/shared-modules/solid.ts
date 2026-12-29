@@ -1,5 +1,5 @@
+export { createEffect } from '../create-effect.ts';
 export {
-  createEffect,
   createMemo,
   createSignal,
   Errored,

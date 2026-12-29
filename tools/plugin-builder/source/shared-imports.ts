@@ -2,12 +2,19 @@ import { readFileSync } from 'node:fs';
 
 const SHARED_MODULES_FOLDER = 'apps/hotel/source/shared-modules';
 
+const EXPORT_LIST = /export\s*\{([^}]*)\}/g;
+
+const splitNames = (names: string): readonly string[] =>
+  names
+    .split(',')
+    .map((name) => name.trim())
+    .filter((name) => name !== '');
+
 const readSharedNames = (fileName: string): ReadonlySet<string> =>
   new Set(
     readFileSync(`${SHARED_MODULES_FOLDER}/${fileName}`, 'utf8')
-      .matchAll(/^ {2}(\w+),$/gm)
-      .map(([, name]) => name)
-      .filter((name) => name !== undefined),
+      .matchAll(EXPORT_LIST)
+      .flatMap(([, names = '']) => splitNames(names)),
   );
 
 const SHARED_NAMES = new Map([
@@ -24,7 +31,7 @@ export const findUnsharedImports = (code: string): readonly string[] =>
     .matchAll(IMPORT_STATEMENT)
     .flatMap(([, names = '', moduleName = '']) => {
       const sharedNames = SHARED_NAMES.get(moduleName);
-      const importedNames = names.split(',').map((name) => name.trim().replace(/\s.*$/, ''));
+      const importedNames = splitNames(names).map((name) => name.replace(/\s.*$/, ''));
       return sharedNames ? importedNames.filter((name) => !sharedNames.has(name)) : [];
     })
     .toArray();

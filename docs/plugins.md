@@ -120,7 +120,7 @@ Put the built folder on a web server and add its address to `pluginUrls` in the 
 "pluginUrls": ["/assets/plugins/namecall"]
 ```
 
-Reload the hotel. The Name call button is in the toolbar, and `:namecall-calls` opens the same panel. The switch is in the settings. Errors of a plugin are in the browser console. After three errors the client stops the plugin and removes everything it added, sounds included.
+Reload the hotel. The Name call button is in the toolbar, and `:namecall-calls` opens the same panel. The switch is in the settings. Errors of a plugin are in the browser console. After three errors the client stops the plugin and removes everything it added, sounds included. Handlers that hold the hotel up for more than a second count as an error.
 
 ## 4. Publish
 
@@ -150,6 +150,8 @@ A plugin has the same rights as the client. Hotels should load only plugins they
 | Run code later                          | `wait` and `repeat`                                                       |
 
 - The client removes everything a plugin adds when the plugin stops. Most `add`, `watch` and `pick` functions also return a function that removes it earlier.
+- Create effects in a component, or in `activate` before the first `await`. An effect that throws in `activate` stops the plugin at once.
+- Give your own listeners the signal of the plugin, so they end with it: `addEventListener('resize', measure, { signal: hotel.stopSignal })`.
 - Plugin sounds follow the player's volume for hotel sounds. Browsers allow no sound before the player's first click.
 - Put every text in `texts` and read it with `text`. `%name%` in a text is a value you pass.
 - Give the content of a panel a plain size, with `max-inline-size: 100%`. The content is a column in a panel that stays between the purse and the toolbar. What does not fit scrolls. An element with a fixed `block-size` and a smaller `min-block-size` shrinks first.
