@@ -1,3 +1,5 @@
+import { readPhotoDetails } from './photo-details.ts';
+
 export interface Photo {
   readonly path: string;
   readonly takenBy: string;
@@ -8,28 +10,15 @@ export interface Photo {
 const CAMERA_PATH = /^\/camera\/([\da-f-]{32,36})\.png$/i;
 const MILLISECONDS_PER_SECOND = 1000;
 
-const parseDetails = (furnitureState: string): ReadonlyMap<string, unknown> => {
-  try {
-    const details: unknown = JSON.parse(furnitureState);
-    return new Map(typeof details === 'object' && details !== null ? Object.entries(details) : []);
-  } catch {
-    return new Map();
-  }
-};
-
 export const readPhoto = (furnitureState: string): Photo | undefined => {
-  const details = parseDetails(furnitureState);
-  const readText = (name: string): string => {
-    const detail = details.get(name);
-    return typeof detail === 'string' ? detail : '';
-  };
+  const { readNumber, readText } = readPhotoDetails(furnitureState);
   const path = readText('w').replace(/_small\.png$/i, '.png');
   if (!CAMERA_PATH.test(path)) return undefined;
-  const seconds = Number(details.get('t')) || 0;
+  const seconds = readNumber('t');
   return {
     path,
     takenBy: readText('n') || readText('o'),
-    takenById: Number(details.get('oi')) || 0,
+    takenById: readNumber('oi'),
     takenAt: seconds > 0 ? new Date(seconds * MILLISECONDS_PER_SECOND) : undefined,
   };
 };

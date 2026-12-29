@@ -134,6 +134,7 @@ export { type NewThingId, type NewThingKind, NewThings } from './new-things.ts';
 export * from './navigator.ts';
 export { joinRoomQuery, type RoomFilter, splitRoomQuery } from './room-query.ts';
 export { type NamedPlayer, Ownership, type SettingsRefusal } from './ownership.ts';
+export { readPhotoDetails } from './photo-details.ts';
 export { findPrintId, findRoomPicturePath, findThumbnailPath, type Photo, readPhoto } from './photo.ts';
 export * from './player.ts';
 export { OpenGroup } from './open-group.ts';
