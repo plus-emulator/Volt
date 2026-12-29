@@ -1,7 +1,7 @@
 import type { SnowstormLobby } from '@volt/world';
 import { For, Show } from 'solid-js';
 import { createCountdown } from '../create-countdown.ts';
-import { PushButton } from '../push-button/push-button.tsx';
+import { LinkButton } from '../link-button/link-button.tsx';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { TeamPlace } from '../team-place/team-place.tsx';
 import styles from './lobby-page.module.css';
@@ -54,7 +54,9 @@ export const LobbyPage = (props: LobbyPageProps) => {
           )}
         </For>
       </div>
-      <PushButton onPress={props.controls.commands.leave}>Leave the lobby</PushButton>
+      <div class={styles['leave']}>
+        <LinkButton onPress={props.controls.commands.leave}>Cancel</LinkButton>
+      </div>
     </>
   );
 };

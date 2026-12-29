@@ -1,11 +1,11 @@
 @layer components {
   .wide {
-    --size-control: 2.75rem;
+    --size-control: 3.125rem;
 
     display: grid;
-    flex: none;
-    inline-size: min(12rem, 100%);
-    margin-inline: auto;
+    flex: 0 1 11.875rem;
+    min-inline-size: 0;
+    margin-inline: auto 0;
     font-size: 1rem;
   }
 }

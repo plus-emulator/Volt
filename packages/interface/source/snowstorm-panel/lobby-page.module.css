@@ -35,4 +35,9 @@
     padding: 0;
     list-style: none;
   }
+
+  .leave {
+    display: grid;
+    min-block-size: 2.25rem;
+  }
 }

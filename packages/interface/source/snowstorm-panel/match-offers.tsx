@@ -17,7 +17,6 @@ const describeOffer = ({ matchCount }: MatchOffer): string => (matchCount ? `${m
 
 interface OfferChoicesProps {
   readonly offers: readonly MatchOffer[];
-  readonly locateImage: (path: string) => string;
   readonly onChoose: (offer: MatchOffer) => void;
 }
 
@@ -31,10 +30,15 @@ const OfferChoices = (props: OfferChoicesProps) => (
           aria-label={`Buy ${describeOffer(offer())}`}
           onClick={() => props.onChoose(offer())}
         >
-          <span class={styles['picture']} style={{ '--picture': `var(--icon-matches-${offer().matchCount ?? 0})` }}>
+          <span
+            class={styles['picture']}
+            style={{
+              '--picture': `var(--icon-matches-${offer().matchCount ?? 0})`,
+              '--hover-picture': `var(--icon-matches-${offer().matchCount ?? 0}-hover)`,
+            }}
+          >
             {describeOffer(offer())}
           </span>
-          <PriceTag price={offer()} locateImage={props.locateImage} />
         </button>
       )}
     </For>
@@ -63,7 +67,7 @@ export const MatchOffers = (props: MatchOffersProps) => {
       </p>
       <Show
         when={stage() !== 'choosing' && chosen()}
-        fallback={<OfferChoices offers={props.offers} locateImage={shop.locateImage} onChoose={choose} />}
+        fallback={<OfferChoices offers={props.offers} onChoose={choose} />}
       >
         {(offer) => (
           <div class={styles['choices']}>

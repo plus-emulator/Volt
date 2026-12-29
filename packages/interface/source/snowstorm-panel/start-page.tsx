@@ -2,7 +2,7 @@ import { UNLIMITED_MATCHES } from '@volt/world';
 import { Show } from 'solid-js';
 import { createCountdown } from '../create-countdown.ts';
 import { followSource } from '../follow-source.ts';
-import { PushButton } from '../push-button/push-button.tsx';
+import { LinkButton } from '../link-button/link-button.tsx';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { MatchOffers } from './match-offers.tsx';
 import styles from './snowstorm-panel.module.css';
@@ -39,15 +39,17 @@ export const StartPage = (props: StartPageProps) => {
       <div class={styles['teaser']} />
       <output class={styles['centered']}>{notice()}</output>
       <div class={styles['links']}>
-        <PushButton onPress={() => props.onOpenPage('lessons')}>How to play</PushButton>
-        <PushButton onPress={() => props.onOpenPage('ranking')}>Leaderboard</PushButton>
+        <LinkButton onPress={() => props.onOpenPage('lessons')}>How to play</LinkButton>
+        <LinkButton onPress={() => props.onOpenPage('ranking')}>Leaderboard</LinkButton>
       </div>
-      <Show when={facts().matchesLeft !== UNLIMITED_MATCHES}>
-        <MatchOffers controls={props.controls} matchesLeft={facts().matchesLeft} offers={facts().offers} />
-      </Show>
-      <WideButton isDisabled={!canPlay()} onPress={commands.join}>
-        Play now!
-      </WideButton>
+      <div class={styles['footer']}>
+        <Show when={facts().matchesLeft !== UNLIMITED_MATCHES}>
+          <MatchOffers controls={props.controls} matchesLeft={facts().matchesLeft} offers={facts().offers} />
+        </Show>
+        <WideButton isDisabled={!canPlay()} onPress={commands.join}>
+          Play now!
+        </WideButton>
+      </div>
     </>
   );
 };
