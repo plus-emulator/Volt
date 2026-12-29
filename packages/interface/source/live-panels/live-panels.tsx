@@ -1,6 +1,6 @@
 import type { LiveContent, LiveTopic } from '@volt/world';
 import type { Component } from 'solid-js';
-import { Dynamic } from '@solidjs/web';
+import { dynamic } from '@solidjs/web';
 import { AreaHiderPanel } from '../area-hider-panel/area-hider-panel.tsx';
 import { BackdropPanel } from '../backdrop-panel/backdrop-panel.tsx';
 import { BadgeDisplayPanel } from '../badge-display-panel/badge-display-panel.tsx';
@@ -41,13 +41,15 @@ interface LivePanelsProps extends Omit<LivePanelProps, 'furnitureId' | 'topic'> 
   readonly content: LiveContent;
 }
 
-export const LivePanels = (props: LivePanelsProps) => (
-  <Dynamic
-    component={PANELS[props.content.topic]}
-    topic={props.content.topic}
-    furnitureId={props.content.furnitureId}
-    controls={props.controls}
-    canBuild={props.canBuild}
-    onClose={props.onClose}
-  />
-);
+export const LivePanels = (props: LivePanelsProps) => {
+  const LivePanel = dynamic(() => PANELS[props.content.topic]);
+  return (
+    <LivePanel
+      topic={props.content.topic}
+      furnitureId={props.content.furnitureId}
+      controls={props.controls}
+      canBuild={props.canBuild}
+      onClose={props.onClose}
+    />
+  );
+};

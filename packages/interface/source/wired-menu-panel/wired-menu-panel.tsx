@@ -1,4 +1,4 @@
-import { Dynamic } from '@solidjs/web';
+import { dynamic } from '@solidjs/web';
 import { ROOM_HOLDER, type WiredSubject } from '@volt/world';
 import { type Component, createSignal, lazy, Loading, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
@@ -38,6 +38,7 @@ export const WiredMenuPanel = (props: WiredMenuPanelProps) => {
   const [openPage, setOpenPage] = createSignal<{ readonly page: Component<WiredPageProps> }>((previous) => ({
     page: PAGES.find(({ name }) => name === props.wantedPage)?.value ?? previous?.page ?? MonitorPage,
   }));
+  const OpenPage = dynamic(() => openPage().page);
   const [subject, setSubject] = createSignal(THIS_ROOM);
   const canRead = followSource(props.controls.wired, (wired) => wired.canRead);
   const inspect = (wanted: WiredSubject): void => {
@@ -54,7 +55,7 @@ export const WiredMenuPanel = (props: WiredMenuPanelProps) => {
           <TabBar tabs={PAGES} chosen={openPage().page} onChoose={(page) => setOpenPage({ page })} />
           <h3 class={styles['band']}>{PAGES.find(({ value }) => value === openPage().page)?.title}</h3>
           <Loading fallback={<p class={styles['text']}>Loading…</p>}>
-            <Dynamic component={openPage().page} controls={props.controls} subject={subject()} onInspect={inspect} />
+            <OpenPage controls={props.controls} subject={subject()} onInspect={inspect} />
           </Loading>
         </Show>
       </div>

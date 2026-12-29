@@ -1,4 +1,4 @@
-import { Dynamic } from '@solidjs/web';
+import { dynamic } from '@solidjs/web';
 import { type Component, createSignal, For, Loading } from 'solid-js';
 import { countReady, type ReadyCounts } from '@volt/world';
 import { CountBadge } from '../count-badge/count-badge.tsx';
@@ -46,6 +46,7 @@ export const ProgressPanel = (props: ProgressPanelProps) => {
   const [openSection, setOpenSection] = createSignal<Section>(
     (previous) => SECTIONS.find(({ name }) => name === props.wantedSection) ?? previous ?? ACHIEVEMENTS,
   );
+  const OpenSection = dynamic(() => openSection().component);
   const readyCounts = followSource(props.controls.progress, countReady);
   const hasCalendar = followSource(props.controls.progress, ({ calendar }) => calendar !== undefined);
   const sections = () => SECTIONS.filter((section) => section !== CALENDAR || hasCalendar());
@@ -70,8 +71,7 @@ export const ProgressPanel = (props: ProgressPanelProps) => {
         </nav>
         <section class={styles['section']} aria-label={openSection().title}>
           <Loading fallback={<p>Loading…</p>}>
-            <Dynamic
-              component={openSection().component}
+            <OpenSection
               controls={props.controls}
               loadPortrait={props.loadPortrait}
               onOpenProfile={props.onOpenProfile}

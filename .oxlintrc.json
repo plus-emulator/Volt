@@ -30,6 +30,7 @@
     "typescript/ban-ts-comment": "error",
     "typescript/consistent-type-assertions": ["error", { "assertionStyle": "never" }],
     "typescript/consistent-type-imports": "error",
+    "typescript/no-deprecated": "error",
     "typescript/no-explicit-any": "error",
     "typescript/no-misused-promises": "error",
     "typescript/no-non-null-assertion": "error",
@@ -51,6 +52,10 @@
     {
       "files": ["plugins/*/source/generated/**"],
       "rules": { "code-rules/boolean-name-prefix": "off", "code-rules/no-vague-names": "off", "max-lines": "off" }
+    },
+    {
+      "files": ["packages/interface/source/is-composing.ts"],
+      "rules": { "typescript/no-deprecated": "off" }
     },
     {
       "files": ["plugins/habbo-retros/source/vote-token.ts"],
