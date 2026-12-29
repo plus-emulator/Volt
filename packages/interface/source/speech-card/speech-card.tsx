@@ -18,7 +18,7 @@ interface SpeechCardProps {
 const finishSpeech = ({ card, controls }: SpeechCardProps, ending: SpeechEnding): void => {
   const { room, wiredRoom } = controls;
   wiredRoom.cinematic.finishSpeechCard(room.visit.roomId, card.speechId, ending);
-  wiredRoom.state.cinematic.closeSpeechCard(card.speaker);
+  wiredRoom.snapshot.cinematic.closeSpeechCard(card.speaker);
 };
 
 export const SpeechCard = (props: SpeechCardProps) => {

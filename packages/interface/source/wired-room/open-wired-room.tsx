@@ -19,12 +19,12 @@ interface OpenWiredRoomProps extends RoomControls, OpenScreensProps {
 }
 
 export const OpenWiredRoom = (props: OpenWiredRoomProps) => {
-  const hasCinematic = followSource(props.wiredRoom.state.cinematic, ({ hasStarted }) => hasStarted);
-  const hasLabels = followSource(props.wiredRoom.state.labels, ({ byFurnitureId }) => byFurnitureId.size > 0);
-  const hasPictures = followSource(props.wiredRoom.state.pictures, ({ piles }) => piles.length > 0);
-  const hasRankings = followSource(props.wiredRoom.state.rankings, ({ shown }) => shown.length > 0);
-  const link = followSource(props.wiredRoom.state.links, ({ open }) => open);
-  const menu = followSource(props.wiredRoom.state.clicks, (clicks) => clicks.menu);
+  const hasCinematic = followSource(props.wiredRoom.snapshot.cinematic, ({ hasStarted }) => hasStarted);
+  const hasLabels = followSource(props.wiredRoom.snapshot.labels, ({ byFurnitureId }) => byFurnitureId.size > 0);
+  const hasPictures = followSource(props.wiredRoom.snapshot.pictures, ({ piles }) => piles.length > 0);
+  const hasRankings = followSource(props.wiredRoom.snapshot.rankings, ({ shown }) => shown.length > 0);
+  const link = followSource(props.wiredRoom.snapshot.links, ({ open }) => open);
+  const menu = followSource(props.wiredRoom.snapshot.clicks, (clicks) => clicks.menu);
   return (
     <>
       <LoadedPanel when={hasCinematic()}>
@@ -47,7 +47,7 @@ export const OpenWiredRoom = (props: OpenWiredRoomProps) => {
         {(open) => (
           <LinkPanel
             link={open()}
-            links={props.wiredRoom.state.links}
+            links={props.wiredRoom.snapshot.links}
             controls={props.wiredRoom.links}
             onVisit={props.navigation.enterRoom}
           />

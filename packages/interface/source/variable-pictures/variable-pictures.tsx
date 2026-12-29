@@ -8,7 +8,7 @@ import { ShownPicture } from './shown-picture.tsx';
 import styles from './variable-pictures.module.css';
 
 export const VariablePictures = (props: Pick<RoomControls, 'selection' | 'view' | 'wiredRoom'>) => {
-  const piles = followSource(props.wiredRoom.state.pictures, (pictures) => pictures.piles);
+  const piles = followSource(props.wiredRoom.snapshot.pictures, (pictures) => pictures.piles);
   const locateArt = (name: string): string => `${props.wiredRoom.pictureArtUrl}/${name}.png`;
   const pointedName = (): string | undefined => {
     const holder = props.selection.pointed();

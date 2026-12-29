@@ -9,8 +9,8 @@ import styles from './furniture-labels.module.css';
 import { LabelEditor } from './label-editor.tsx';
 
 export const FurnitureLabels = (props: Pick<RoomControls, 'selection' | 'view' | 'wired' | 'wiredRoom'>) => {
-  const { state } = props.wiredRoom;
-  const labels = followSource(state.labels, ({ byFurnitureId }) => byFurnitureId);
+  const { snapshot } = props.wiredRoom;
+  const labels = followSource(snapshot.labels, ({ byFurnitureId }) => byFurnitureId);
   const canChange = followSource(props.wired.wired, (wired) => wired.canChange);
   const isSelected = ({ furnitureId }: FurnitureLabel): boolean => {
     const furniture = props.selection.furniture();

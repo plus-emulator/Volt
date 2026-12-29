@@ -33,7 +33,7 @@ interface RoomInterfaceProps extends RoomControls {
 const NO_PLACE = {};
 
 export const RoomInterface = (props: RoomInterfaceProps) => {
-  const cinematicRules = followSource(props.wiredRoom.state.cinematic, ({ rules }) => rules);
+  const cinematicRules = followSource(props.wiredRoom.snapshot.cinematic, ({ rules }) => rules);
   const hasHiddenBubbles = followSource(props.preferences.preferences, (source) => source.hasHiddenBubbles);
   announceRoomNews({
     announcements: props.announcements.announcements,

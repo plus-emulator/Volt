@@ -39,7 +39,7 @@ export interface ScreenControls {
 }
 
 export interface WiredRoomControls {
-  readonly state: WiredRoom;
+  readonly snapshot: WiredRoom;
   readonly cinematic: CinematicControls;
   readonly labels: LabelControls;
   readonly links: LinkControls;

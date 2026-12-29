@@ -8,12 +8,12 @@ import { MessageScreen } from './message-screen.tsx';
 import { readChoices, readKeyboard, readMessage } from './read-content.ts';
 
 interface WiredScreensProps {
-  readonly state: Screens;
+  readonly snapshot: Screens;
   readonly controls: ScreenControls;
 }
 
 export const WiredScreens = (props: WiredScreensProps) => {
-  const shown = followSource(props.state, (screens) => screens.shown);
+  const shown = followSource(props.snapshot, (screens) => screens.shown);
   return (
     <For each={shown()}>
       {(screen) => {

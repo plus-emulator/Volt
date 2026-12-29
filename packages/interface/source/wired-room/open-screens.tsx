@@ -16,24 +16,24 @@ export interface OpenScreensProps {
 }
 
 export const OpenScreens = (props: OpenScreensProps) => {
-  const hasScreens = followSource(props.wiredRoom.state.screens, ({ shown }) => shown.length > 0);
+  const hasScreens = followSource(props.wiredRoom.snapshot.screens, ({ shown }) => shown.length > 0);
   const isWarning = followSource(props.preferences.preferences, (preferences) => preferences.isWarningAboutScreens);
-  const isWarningNeeded = followSource(props.wiredRoom.state.screens, (screens) => screens.isWarningNeeded);
-  const setup = followSource(props.wiredRoom.state.screens, (screens) => screens.setup);
+  const isWarningNeeded = followSource(props.wiredRoom.snapshot.screens, (screens) => screens.isWarningNeeded);
+  const setup = followSource(props.wiredRoom.snapshot.screens, (screens) => screens.setup);
   return (
     <>
       <LoadedPanel when={hasScreens()}>
-        <WiredScreens state={props.wiredRoom.state.screens} controls={props.wiredRoom.screens} />
+        <WiredScreens snapshot={props.wiredRoom.snapshot.screens} controls={props.wiredRoom.screens} />
       </LoadedPanel>
       <LoadedPanel when={isWarning() && isWarningNeeded()}>
-        <ScreenWarning onUnderstand={props.wiredRoom.state.screens.understandWarning} />
+        <ScreenWarning onUnderstand={props.wiredRoom.snapshot.screens.understandWarning} />
       </LoadedPanel>
       <LoadedPanel when={setup()}>
         {(opened) => (
           <ScreenSetupPanel
             setup={opened()}
             controls={props.wiredRoom.screens}
-            onClose={props.wiredRoom.state.screens.closeSetup}
+            onClose={props.wiredRoom.snapshot.screens.closeSetup}
           />
         )}
       </LoadedPanel>

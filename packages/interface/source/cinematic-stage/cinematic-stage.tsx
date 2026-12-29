@@ -7,7 +7,7 @@ import { SpeechCard } from '../speech-card/speech-card.tsx';
 import styles from './cinematic-stage.module.css';
 
 export const CinematicStage = (props: RoomControls) => {
-  const { cinematic } = props.wiredRoom.state;
+  const { cinematic } = props.wiredRoom.snapshot;
   const rules = followSource(cinematic, (source) => source.rules);
   const speechCards = followSource(cinematic, (source) => source.speechCards);
   const canChangeWired = followSource(props.wired.wired, (wired) => wired.canChange);

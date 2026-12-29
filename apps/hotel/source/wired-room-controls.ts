@@ -3,11 +3,11 @@ import type { HotelSession } from '@volt/session';
 import type { WiredRoom } from '@volt/world';
 
 export const createWiredRoomControls = (
-  state: WiredRoom,
+  snapshot: WiredRoom,
   commands: HotelSession['wired']['room'],
   assetUrl: string,
 ): WiredRoomControls => ({
-  state,
+  snapshot,
   cinematic: commands.cinematic,
   labels: commands.labels,
   links: commands.links,

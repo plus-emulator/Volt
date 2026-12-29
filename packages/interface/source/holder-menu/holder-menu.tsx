@@ -16,7 +16,7 @@ interface HolderMenuProps {
 export const HolderMenu = (props: HolderMenuProps) => {
   const choose = (entryId: number): void => {
     props.controls.chooseMenuEntry(props.menu.holder, entryId);
-    props.controls.state.clicks.closeMenu();
+    props.controls.snapshot.clicks.closeMenu();
   };
   return (
     <FollowingFrame place={placeInView} follow={(onMove) => props.view.followHolder(props.menu.holder, onMove)}>

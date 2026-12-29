@@ -21,7 +21,7 @@ const hasSameRows = (one: ShownRanking, other: ShownRanking): boolean =>
   String(listRankingParts(one)) === String(listRankingParts(other));
 
 const PlacedRanking = (props: PlacedRankingProps) => {
-  const { rankings, state } = props.controls.wiredRoom;
+  const { rankings, snapshot } = props.controls.wiredRoom;
   const [isOpen, setIsOpen] = createSignal(!SMALL_SCREEN.matches);
   const [layer, setLayer] = createSignal(0);
   const fold = (): void => {
@@ -42,8 +42,8 @@ const PlacedRanking = (props: PlacedRankingProps) => {
         isOpen={isOpen()}
         onFold={fold}
         loadPortrait={props.controls.view.loadPortrait}
-        onChoose={(variableId) => state.rankings.chooseVariable(props.ranking.id, variableId)}
-        onTurn={(pageNumber) => state.rankings.turnPage(props.ranking.id, pageNumber)}
+        onChoose={(variableId) => snapshot.rankings.chooseVariable(props.ranking.id, variableId)}
+        onTurn={(pageNumber) => snapshot.rankings.turnPage(props.ranking.id, pageNumber)}
         onOpenProfile={props.controls.profile.open}
       />
     </div>
@@ -51,7 +51,7 @@ const PlacedRanking = (props: PlacedRankingProps) => {
 };
 
 export const RankingBoards = (props: RoomControls) => {
-  const shown = followSource(props.wiredRoom.state.rankings, (rankings) => rankings.shown);
+  const shown = followSource(props.wiredRoom.snapshot.rankings, (rankings) => rankings.shown);
   return (
     <div class={styles['boards']}>
       <For each={shown()} keyed={({ id }) => id}>
