@@ -86,12 +86,12 @@ export class RoomPointer {
     const { clicks, roomCanvas } = this.#options;
     const startPan = roomCanvas.pan;
     return {
-      move: ({ clientX, clientY }) => {
-        if (!clicks.canMoveView()) return;
+      move: ({ clientX, clientY }, isClick) => {
+        if (isClick || !clicks.canMoveView()) return;
         roomCanvas.panFrom(startPan, { x: clientX - start.clientX, y: clientY - start.clientY });
       },
-      finish: (event, isClick) => {
-        if (isClick) this.#click(event);
+      finish: (_end, isClick) => {
+        if (isClick) this.#click(start);
       },
     };
   }

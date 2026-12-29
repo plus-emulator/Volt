@@ -35,11 +35,12 @@ export const followArenaPointer = ({ control, onPoint, takeChosenLob, stage }: P
   element.addEventListener('pointerdown', (start) => {
     const startPan = roomCanvas.pan;
     followGesture(element, start, {
-      move: ({ clientX, clientY }) =>
-        roomCanvas.panFrom(startPan, { x: clientX - start.clientX, y: clientY - start.clientY }),
+      move: ({ clientX, clientY }, isClick) => {
+        if (!isClick) roomCanvas.panFrom(startPan, { x: clientX - start.clientX, y: clientY - start.clientY });
+      },
       finish: (event, isClick) => {
         if (!isClick) return;
-        const aim = aimWith(event);
+        const aim = aimWith(start);
         control.click(aim, readLob(event) ?? takeChosenLob());
         pointAt(aim);
       },
