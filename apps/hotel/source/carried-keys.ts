@@ -19,10 +19,20 @@ interface SteeredTile {
 const isTypingIn = (target: EventTarget | null): boolean =>
   target instanceof Element && target.matches('input, textarea, select, [contenteditable]');
 
-export const followCarriedKeys = ({ builder, player, room, scene }: KeySources): void => {
+const findShownTile = ({ companionCarrier, floorCarrier }: RoomScene, { kind }: Carrying): Tile | undefined =>
+  kind === 'companion' ? companionCarrier.pointedTile : floorCarrier.fittedFurniture?.position;
+
+const findFirstTile = ({ player, room, scene }: KeySources): Tile | undefined =>
+  room.floorFurniture.get(scene.floorCarrier.carriedId ?? 0)?.position ??
+  findPlayerAvatar(room.avatars, player.details?.id ?? 0)?.position;
+
+export const followCarriedKeys = (sources: KeySources): void => {
+  const { builder, room, scene } = sources;
   let steered: SteeredTile | undefined;
   const findStart = (carrying: Carrying): Tile | undefined =>
-    steered?.carrying === carrying ? steered.tile : findPlayerAvatar(room.avatars, player.details?.id ?? 0)?.position;
+    findShownTile(scene, carrying) ??
+    (steered?.carrying === carrying ? steered.tile : undefined) ??
+    findFirstTile(sources);
   const point = (carrying: Carrying, step: Tile): void => {
     const start = findStart(carrying);
     const tile = start && { x: start.x + step.x, y: start.y + step.y };

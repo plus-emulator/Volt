@@ -31,7 +31,6 @@ interface BuilderOptions {
 }
 
 const DECORATION_CATEGORIES = new Set([2, 3, 4]);
-
 const WAREHOUSE_PREVIEW_ID = -1;
 const ROTATION_COUNT = 8;
 const COMPANION_TURN = 2;
@@ -113,8 +112,9 @@ export class RoomBuilder {
       this.#carryAvatar(poseAvatar(companion), (tile) => session.companions.place(companion, tile));
     },
     move: (companion: Avatar): void => {
-      const { session } = this.#options;
+      const { scene, session } = this.#options;
       this.#carryAvatar(companion, (tile) => session.companions.move(companion, tile, companion.bodyRotation));
+      scene.companionCarrier.pointAt(companion.position);
     },
     turn: (companion: Avatar): void => {
       const rotation = (companion.bodyRotation + COMPANION_TURN) % ROTATION_COUNT;
