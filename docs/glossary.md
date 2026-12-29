@@ -294,6 +294,8 @@ Use these words in names. Do not use the words in the last column for the same t
 | video screen    | Furniture that plays a video from YouTube          | television, TV     |
 | rider           | An avatar that sits on a horse                     | jockey             |
 | horse           | A pet that can wear a saddle and carry a rider     | pony               |
+| riding skill    | How high a horse jumps, rising with its level      | skill threshold    |
+| wellbeing       | How long a plant lives before it needs water       | health             |
 | treatment       | Furniture that is used up to change a pet          | pet product        |
 | coat            | The colour of the body of a horse                  | body dye           |
 | plant           | A pet that grows from a seed and stays in place    | monsterplant       |

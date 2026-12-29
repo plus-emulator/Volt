@@ -1,50 +1,55 @@
-import { createEffect, For, Show } from 'solid-js';
+import type { Avatar, PetCondition } from '@volt/world';
+import { createEffect, Loading, Show } from 'solid-js';
 import type { CompanionControls } from '../companion-controls.ts';
+import { FigureImage } from '../figure-image/figure-image.tsx';
+import type { RoomView } from '../room-view.ts';
 import { followCondition } from './follow-condition.ts';
-import { Gauge } from './gauge.tsx';
+import { PetGauges } from './pet-gauges.tsx';
+import { PetStanding } from './pet-standing.tsx';
 import styles from './pet-facts.module.css';
 import { PlantFacts } from './plant-facts.tsx';
 
 interface PetFactsProps {
-  readonly petId: number;
+  readonly pet: Avatar;
+  readonly breed: string;
   readonly controls: CompanionControls;
+  readonly loadFigureImage: RoomView['loadFigureImage'];
 }
-
-const METERS = [
-  { title: 'Happiness', amount: 'happiness', highest: 'fullHappiness' },
-  { title: 'Experience', amount: 'experience', highest: 'experienceGoal' },
-  { title: 'Energy', amount: 'energy', highest: 'fullEnergy' },
-] as const;
 
 const countDays = (days: number): string => (days === 1 ? '1 day' : `${days} days`);
 
+const ConditionFacts = (props: { readonly condition: PetCondition }) => (
+  <Show when={props.condition.plant} fallback={<PetGauges condition={props.condition} />}>
+    {(plant) => <PlantFacts plant={plant()} />}
+  </Show>
+);
+
 export const PetFacts = (props: PetFactsProps) => {
   const { commands, companions } = props.controls;
-  const condition = followCondition(companions, () => props.petId);
-  createEffect(() => props.petId, commands.requestCondition);
+  const condition = followCondition(companions, () => props.pet.accountId);
+  createEffect(() => props.pet.accountId, commands.requestCondition);
   return (
-    <Show when={condition()}>
-      {(pet) => (
-        <Show
-          when={pet().plant}
-          fallback={
-            <div class={styles['facts']}>
-              <b class={styles['level']}>
-                Level: {pet().level} / {pet().highestLevel}
-              </b>
-              <For each={METERS}>
-                {({ amount, highest, title }) => (
-                  <Gauge title={title} amount={pet()[amount]} highest={pet()[highest]} look={amount} />
-                )}
-              </For>
-              <span>Been scratched: {pet().scratches}</span>
-              <span>Age: {countDays(pet().ageInDays)}</span>
-            </div>
-          }
-        >
-          {(plant) => <PlantFacts plant={plant()} />}
-        </Show>
-      )}
-    </Show>
+    <div class={styles['facts']}>
+      <Show when={!condition()?.plant}>
+        <p class={styles['breed']}>{props.breed}</p>
+      </Show>
+      <div class={styles['looks']}>
+        <span class={styles['picture']}>
+          <Loading>
+            <FigureImage avatar={props.pet} loadFigureImage={props.loadFigureImage} />
+          </Loading>
+        </span>
+        <Show when={condition()}>{(shown) => <PetStanding pet={props.pet} condition={shown()} />}</Show>
+      </div>
+      <Show when={condition()}>
+        {(shown) => (
+          <>
+            <ConditionFacts condition={shown()} />
+            <p class={styles['line']}>Age: {countDays(shown().ageInDays)}</p>
+          </>
+        )}
+      </Show>
+      <p class={styles['line']}>Owner: {props.pet.owner?.name}</p>
+    </div>
   );
 };

@@ -27,5 +27,6 @@ export const readPetCondition = (packet: PetDescribedPacket): PetCondition => ({
   ageInDays: packet.ageInDays,
   hasSaddle: packet.hasSaddle,
   canEveryoneRide: packet.ridingPolicy === EVERYONE_RIDES,
+  skillLevels: packet.skillLevels,
   plant: packet.fullWellbeing > 0 ? readPlantCondition(packet) : undefined,
 });

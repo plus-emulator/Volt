@@ -37,6 +37,7 @@ export interface PetCondition {
   readonly ageInDays: number;
   readonly hasSaddle: boolean;
   readonly canEveryoneRide: boolean;
+  readonly skillLevels: readonly number[];
   readonly plant: PlantCondition | undefined;
 }
 
