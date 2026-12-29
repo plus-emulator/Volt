@@ -84,9 +84,16 @@
       block-size: auto;
       min-block-size: 0;
     }
+  }
 
-    .create {
-      block-size: var(--size-control);
+  @media (height < 30rem) and (40rem <= width < 52rem) {
+    .query {
+      grid-template-columns: 1fr auto auto;
+      align-content: start;
+
+      & > :first-child {
+        grid-column: 1 / -1;
+      }
     }
   }
 }
