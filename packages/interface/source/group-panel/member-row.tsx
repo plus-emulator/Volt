@@ -5,7 +5,7 @@ import { PlayerSummary } from '../friends-panel/player-summary.tsx';
 import type { GroupPanelProps } from './group-panel-props.ts';
 import styles from './group-panel.module.css';
 import { MemberButtons } from './member-buttons.tsx';
-import { RemovalQuestion } from './removal-question.tsx';
+import { RemovalCard } from './removal-card.tsx';
 
 interface MemberRowProps extends GroupPanelProps {
   readonly member: GroupMember;
@@ -39,13 +39,14 @@ export const MemberRow = (props: MemberRowProps) => {
           loadPortrait={props.loadPortrait}
         />
       </button>
-      <Show when={removal()} fallback={<MemberButtons ownRole={props.details.role} {...props} />}>
+      <MemberButtons ownRole={props.details.role} {...props} />
+      <Show when={removal()}>
         {(asked) => (
-          <RemovalQuestion
+          <RemovalCard
             question={`Remove ${props.member.name} from the group?`}
-            buttonTitle="Remove"
+            confirmTitle="Remove"
             removal={asked()}
-            onCancel={props.controls.openGroup.forgetRemoval}
+            onClose={props.controls.openGroup.forgetRemoval}
             onConfirm={() => props.controls.members.remove(props.details.id, props.member.accountId)}
           />
         )}

@@ -1,6 +1,7 @@
 import { isRoomOwner, type Room } from '@volt/world';
-import { createSignal, Show } from 'solid-js';
+import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
+import { ConfirmedButton } from '../confirmed-button/confirmed-button.tsx';
 import { followSource } from '../follow-source.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -14,17 +15,6 @@ interface RoomSafetyButtonsProps {
 }
 
 const RIGHTS_HOLDER = 1;
-
-const GiveUpRights = (props: Pick<RoomSafetyButtonsProps, 'controls'>) => {
-  const [isAsking, setIsAsking] = createSignal(false);
-  return (
-    <Show when={isAsking()} fallback={<PushButton onPress={() => setIsAsking(true)}>Give up my rights</PushButton>}>
-      <span class={styles['question']}>Give up your rights in this room? Only the owner can give them back.</span>
-      <PushButton onPress={() => setIsAsking(false)}>Cancel</PushButton>
-      <PushButton onPress={props.controls.giveUpRights}>Give up</PushButton>
-    </Show>
-  );
-};
 
 export const RoomSafetyButtons = (props: RoomSafetyButtonsProps) => {
   const isOwner = followSource(props.room, isRoomOwner);
@@ -46,7 +36,12 @@ export const RoomSafetyButtons = (props: RoomSafetyButtonsProps) => {
         <PushButton onPress={props.onEditFloor}>Change the floor</PushButton>
       </Show>
       <Show when={hasGivenRights()}>
-        <GiveUpRights controls={props.controls} />
+        <ConfirmedButton
+          title="Give up my rights"
+          question="Give up your rights in this room?"
+          consequence="Only the owner can give them back."
+          onConfirm={props.controls.giveUpRights}
+        />
       </Show>
     </div>
   );

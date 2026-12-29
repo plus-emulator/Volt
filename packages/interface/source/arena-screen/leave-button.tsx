@@ -1,6 +1,5 @@
 import { createSignal, Show } from 'solid-js';
-import { DialogCard } from '../dialog-card/dialog-card.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
+import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import styles from './leave-button.module.css';
 
 export const LeaveButton = (props: { readonly onLeave: () => void }) => {
@@ -15,18 +14,13 @@ export const LeaveButton = (props: { readonly onLeave: () => void }) => {
         onClick={() => setIsAsking(true)}
       />
       <Show when={isAsking()}>
-        <DialogCard
-          title="Leave the game?"
-          text="You get no score for this game, and you may have to wait a few minutes before the next one."
+        <ConfirmationCard
+          question="Leave the game?"
+          consequence="You get no score for this game, and you may have to wait a few minutes before the next one."
+          confirmTitle="Leave the game"
+          onConfirm={props.onLeave}
           onClose={() => setIsAsking(false)}
-        >
-          {(close) => (
-            <>
-              <PushButton onPress={close}>Cancel</PushButton>
-              <PushButton onPress={props.onLeave}>Leave the game</PushButton>
-            </>
-          )}
-        </DialogCard>
+        />
       </Show>
     </>
   );

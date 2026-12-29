@@ -1,6 +1,5 @@
-import { Portal } from '@solidjs/web';
 import { createSignal, Show } from 'solid-js';
-import { DialogCard } from '../dialog-card/dialog-card.tsx';
+import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 
 interface ConfirmedButtonProps {
@@ -16,23 +15,13 @@ export const ConfirmedButton = (props: ConfirmedButtonProps) => {
     <>
       <PushButton onPress={() => setIsAsking(true)}>{props.title}</PushButton>
       <Show when={isAsking()}>
-        <Portal>
-          <DialogCard title={props.question} text={props.consequence} onClose={() => setIsAsking(false)}>
-            {(close) => (
-              <>
-                <PushButton onPress={close}>Cancel</PushButton>
-                <PushButton
-                  onPress={() => {
-                    close();
-                    props.onConfirm();
-                  }}
-                >
-                  {props.title}
-                </PushButton>
-              </>
-            )}
-          </DialogCard>
-        </Portal>
+        <ConfirmationCard
+          question={props.question}
+          consequence={props.consequence}
+          confirmTitle={props.title}
+          onConfirm={props.onConfirm}
+          onClose={() => setIsAsking(false)}
+        />
       </Show>
     </>
   );

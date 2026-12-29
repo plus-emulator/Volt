@@ -1,7 +1,7 @@
 import { Show } from 'solid-js';
 import { ButtonRow } from '../button-row/button-row.tsx';
+import { ConfirmedButton } from '../confirmed-button/confirmed-button.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
-import { ChestEmptying } from './chest-emptying.tsx';
 import { ChestLock } from './chest-lock.tsx';
 import type { ChestPageProps } from './chest-page-props.ts';
 import styles from './chest-panel.module.css';
@@ -40,7 +40,16 @@ export const ChestContents = (props: ChestPageProps) => (
         </PushButton>
       </Show>
       <Show when={props.rights.canWithdraw && props.settings.amount > 0}>
-        <ChestEmptying onEmpty={() => props.controls.commands.empty(props.chest.furnitureId)} />
+        <ConfirmedButton
+          title="Take everything"
+          question="Take everything?"
+          consequence={
+            props.chest.kind === 'credits'
+              ? 'All the credits go to your purse.'
+              : 'All the furniture goes to your inventory.'
+          }
+          onConfirm={() => props.controls.commands.empty(props.chest.furnitureId)}
+        />
       </Show>
     </ButtonRow>
     <Show when={props.settings.isWired}>

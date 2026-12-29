@@ -1,5 +1,6 @@
 import type { PremiumOffer, Price, RewardTrack } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
+import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import { followSource } from '../follow-source.ts';
 import { PriceTag } from '../price-tag/price-tag.tsx';
 import type { ProgressControls } from '../progress-controls.ts';
@@ -19,6 +20,9 @@ const priceOffer = ({ credits, diamonds }: PremiumOffer): Price => ({
   pointsType: DIAMONDS_TYPE,
 });
 
+const describeCost = ({ credits, diamonds }: PremiumOffer): string =>
+  [...(credits > 0 ? [`${credits} credits`] : []), ...(diamonds > 0 ? [`${diamonds} diamonds`] : [])].join(' and ');
+
 const describeOffer = ({ boost, instantPoints }: PremiumOffer): string => {
   const fasterPercentage = Math.round((boost - 1) * 100);
   return [
@@ -37,10 +41,6 @@ export const PremiumCard = (props: PremiumCardProps) => {
     const { credits, points } = balance();
     return credits >= price.credits && (points.get(price.pointsType) ?? 0) >= price.points;
   };
-  const buy = (): void => {
-    setIsConfirming(false);
-    commands.buyPremium(props.track.id);
-  };
   return (
     <Show when={offer()}>
       {(shown) => (
@@ -50,16 +50,17 @@ export const PremiumCard = (props: PremiumCardProps) => {
           note={hasEnough(priceOffer(shown())) ? undefined : 'You do not have enough for this.'}
         >
           <PriceTag price={priceOffer(shown())} locateImage={locateImage} />
-          <Show
-            when={isConfirming()}
-            fallback={
-              <PushButton isDisabled={!hasEnough(priceOffer(shown()))} onPress={() => setIsConfirming(true)}>
-                Get premium
-              </PushButton>
-            }
-          >
-            <PushButton onPress={buy}>Confirm</PushButton>
-            <PushButton onPress={() => setIsConfirming(false)}>Cancel</PushButton>
+          <PushButton isDisabled={!hasEnough(priceOffer(shown()))} onPress={() => setIsConfirming(true)}>
+            Get premium
+          </PushButton>
+          <Show when={isConfirming()}>
+            <ConfirmationCard
+              question="Get premium?"
+              consequence={`You pay ${describeCost(shown())}. ${describeOffer(shown())}`}
+              confirmTitle="Get premium"
+              onConfirm={() => commands.buyPremium(props.track.id)}
+              onClose={() => setIsConfirming(false)}
+            />
           </Show>
         </ProgressRow>
       )}
