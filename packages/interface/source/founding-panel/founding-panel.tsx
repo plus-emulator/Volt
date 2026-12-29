@@ -1,5 +1,5 @@
 import type { NewGroup } from '@volt/world';
-import { createSignal, Loading } from 'solid-js';
+import { createSignal, Loading, untrack } from 'solid-js';
 import { GroupFormHeading } from '../group-form/group-form-heading.tsx';
 import { GroupForm } from '../group-form/group-form.tsx';
 import { Panel } from '../panel/panel.tsx';
@@ -18,7 +18,7 @@ export const FoundingPanel = (props: FoundingPanelProps) => {
     name: '',
     description: '',
     roomId: 0,
-    badgePieces: props.options.badgePieces,
+    badgePieces: untrack(() => props.options.badgePieces),
     firstColorId: FIRST_COLOR_ID,
     secondColorId: FIRST_COLOR_ID,
   });
