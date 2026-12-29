@@ -25,7 +25,6 @@ const PLAIN_SHEET = 'habbo_blue_skin_png';
 const EVERY_ROW = Number.POSITIVE_INFINITY;
 const TITLE_BAR_ROWS = 33;
 const WINDOW_BLUE: SkinTint = { color: [0x41, 0x8d, 0xb0], rows: TITLE_BAR_ROWS };
-const MENU_GREY: SkinTint = { color: [0x96, 0x92, 0x8d], rows: EVERY_ROW };
 const NIGHT_BROWN: SkinTint = { color: [0x3b, 0x39, 0x33], rows: EVERY_ROW };
 const MAIN_ACTION_GREEN: SkinTint = { color: [0x00, 0xaa, 0x00], rows: EVERY_ROW };
 
@@ -52,7 +51,6 @@ const listButtonParts = (name: string, y: number, tint?: SkinTint): readonly Ski
 export const SKIN_PARTS: readonly SkinPart[] = [
   { name: 'window', sheet: UBUNTU_SHEET, region: [10, 10, 26, 55], slices: [33, 10, 10], tint: WINDOW_BLUE },
   { name: 'card', sheet: UBUNTU_SHEET, region: [80, 10, 20, 20], slices: [8], tint: NIGHT_BROWN },
-  { name: 'menu', sheet: UBUNTU_SHEET, region: [10, 190, 25, 22], slices: [5, 5, 6], tint: MENU_GREY },
   { name: 'field', sheet: PLAIN_SHEET, region: [0, 29, 18, 18], slices: [6] },
   { name: 'select', sheet: PLAIN_SHEET, region: [164, 0, 24, 22], slices: [3, 20, 3, 3] },
   { name: 'tab', sheet: UBUNTU_SHEET, region: [70, 100, 20, 32], slices: [0, 9] },
@@ -144,6 +142,9 @@ export const SKIN_ICONS: readonly SkinIcon[] = [
   { name: 'relationship-skull', sheet: 'relationship_status_bobba' },
   { name: 'habbicon-picker', sheet: 'icon_habbicon_fav' },
   { name: 'bubble-block', sheet: 'common_chat_style_block' },
+  { name: 'card-close', sheet: PLAIN_SHEET, region: [377, 116, 15, 15] },
+  { name: 'pen', sheet: 'common_small_pen' },
+  { name: 'buy-one', sheet: 'infostand_furni_shop' },
   { name: 'sticky-note', sheet: 'habbicons_sticky_note' },
   { name: 'sticky-note-clip', sheet: 'habbicons_clip' },
   { name: 'sticky-note-fold', sheet: 'habbicons_sticky_note2' },

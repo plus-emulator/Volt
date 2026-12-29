@@ -30,6 +30,9 @@
     --color-shade: rgb(14 21 28 / 72%);
     --color-shadow: rgb(0 0 0 / 35%);
     --color-card: #2b2924;
+    --color-selection: #3d3d3d;
+    --color-selection-rule: #333;
+    --color-selection-well: #666;
     --color-bar: rgb(46 45 41 / 85%);
     --color-bar-edge: #3b3933;
     --color-picker: rgb(36 35 30 / 85%);
@@ -58,6 +61,7 @@
     --panel-bottom: calc(var(--edge-bottom) + 3.5rem);
     --font-interface: ubuntu, system-ui, sans-serif;
     --font-size-body: 0.75rem;
+    --font-card: var(--font-size-body) var(--font-interface);
 
     @media (pointer: coarse) {
       --size-control: 2.75rem;

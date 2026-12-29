@@ -1,5 +1,5 @@
 import type { FurniturePermissions } from '@volt/world';
-import { createMemo, Loading, Show } from 'solid-js';
+import { Show } from 'solid-js';
 import type { SelectedFurniture } from '../building-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { RoomControls } from '../room-controls.ts';
@@ -15,7 +15,6 @@ export const FurnitureCommands = (props: FurnitureCommandsProps) => {
   const { building, contributions } = props.controls;
   const canUse = () => props.permissions.canUse || building.hasPurposeForPlayer(props.furniture);
   const canPickUp = () => props.permissions.canCollect || props.permissions.canSendBack;
-  const offerId = createMemo(() => building.loadShopOffer(props.furniture));
   return (
     <>
       <Show when={props.permissions.canMove}>
@@ -32,11 +31,6 @@ export const FurnitureCommands = (props: FurnitureCommandsProps) => {
       <Show when={canUse()}>
         <PushButton onPress={() => building.use(props.furniture)}>Use</PushButton>
       </Show>
-      <Loading>
-        <Show when={offerId()}>
-          {(id) => <PushButton onPress={() => building.openShopOffer(id())}>Buy one</PushButton>}
-        </Show>
-      </Loading>
       <TargetButtons buttons={contributions.buttons.furniture} target={props.furniture} />
     </>
   );

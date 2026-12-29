@@ -22,4 +22,8 @@ Controls are 24 pixels high for a mouse, as in the official client, and 44 pixel
 
 ## Panels bring their own art
 
-`pnpm pack:panel-art <folder with bundles> <output folder>` writes `wired.css`, `forums.css`, `floor-editor.css`, `camera.css`, `furniture.css` and `progress.css`. Each holds art that only one kind of panel shows, such as the trophy plaques and the sticky note in the dialogs of furniture. The client adds such a stylesheet when the first panel of its kind opens, so the first room does not load it.
+`pnpm pack:panel-art <folder with bundles> <output folder>` writes `wired.css`, `forums.css`, `floor-editor.css`, `camera.css`, `furniture.css`, `signs.css` and `progress.css`. Each holds art that only one kind of panel shows, such as the trophy plaques and the sticky note in the dialogs of furniture. The client adds such a stylesheet when the first panel of its kind opens, so the first room does not load it.
+
+## Cards use the pixel font of the official client
+
+`pack:skin` also packs the two Volter fonts of the bundle as `volter.woff` and `volter-bold.woff`, 48 KB together. The browser loads them when the first card opens. The skin sets the font only for a mouse, because its 9 pixel letters are too small for a finger. Without the skin a card uses the font of the interface.

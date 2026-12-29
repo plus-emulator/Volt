@@ -103,7 +103,7 @@ export {
   writePick,
 } from './furniture.ts';
 export { findFurniturePermissions, type FurniturePermissions } from './furniture-permissions.ts';
-export { findFurnitureSource } from './furniture-source.ts';
+export { type FurnitureSource, findFurnitureSource } from './furniture-source.ts';
 export * from './furniture-contents.ts';
 export * from './group.ts';
 export {

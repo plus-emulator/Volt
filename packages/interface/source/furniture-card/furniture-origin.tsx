@@ -1,12 +1,13 @@
 import { findFurnitureSource } from '@volt/world';
 import { Match, Switch } from 'solid-js';
-import type { SelectedFurniture } from '../building-controls.ts';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
+import type { BuildingControls, SelectedFurniture } from '../building-controls.ts';
 import styles from './furniture-card.module.css';
 
 interface FurnitureOriginProps {
   readonly furniture: SelectedFurniture;
   readonly onOpenProfile: (playerId: number) => void;
-  readonly onOpenWarehouse: () => void;
+  readonly building: BuildingControls;
 }
 
 export const FurnitureOrigin = (props: FurnitureOriginProps) => {
@@ -14,7 +15,7 @@ export const FurnitureOrigin = (props: FurnitureOriginProps) => {
   return (
     <Switch>
       <Match when={source() === 'warehouse'}>
-        <button class={styles['owner']} type="button" onClick={() => props.onOpenWarehouse()}>
+        <button class={styles['owner']} type="button" onClick={() => props.building.openWarehouse()}>
           From the warehouse
         </button>
       </Match>
@@ -24,7 +25,8 @@ export const FurnitureOrigin = (props: FurnitureOriginProps) => {
       <Match when={props.furniture.ownerName}>
         {(ownerName) => (
           <button class={styles['owner']} type="button" onClick={() => props.onOpenProfile(props.furniture.ownerId)}>
-            Owner: {ownerName()}
+            <ArtIcon name="small-profile" title="Owner:" />
+            {ownerName()}
           </button>
         )}
       </Match>

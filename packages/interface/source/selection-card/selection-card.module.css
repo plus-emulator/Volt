@@ -8,8 +8,9 @@
     --color-text-on-field: var(--color-text-on-backdrop);
 
     position: absolute;
+    z-index: 1;
     inset-block-end: calc(var(--edge-bottom) + 0.5rem);
-    inset-inline-end: calc(var(--edge-end) + 0.625rem);
+    inset-inline-end: calc(var(--edge-end) + 0.3125rem);
     display: grid;
     justify-items: end;
     gap: 0.5rem;
@@ -23,7 +24,7 @@
     }
 
     &:focus-visible {
-      outline: 0.125rem solid var(--color-focus);
+      outline: none;
     }
 
     @media (width < 48rem) {
@@ -40,20 +41,30 @@
     --color-field-border: #888;
     --color-field-hovered: #666;
     --color-placeholder: #cfcfcf;
+    --color-text-on-field: #fff;
 
     display: grid;
-    gap: 0.25rem;
+    gap: 0.1875rem;
     box-sizing: border-box;
     inline-size: 11.875rem;
-    padding: 0.5rem;
-    border: 0.0625rem solid #000;
-    border-image: var(--art-card);
-    border-radius: var(--radius-window);
-    background: var(--color-card) padding-box;
+    padding: 0.625rem;
+    border-radius: 0.375rem;
+    background: var(--color-selection);
+    font: var(--font-card);
+
+    &[data-source="warehouse"] {
+      --color-selection: #331c00;
+      --color-selection-rule: #543d18;
+    }
+
+    &[data-source="wired"] {
+      --color-selection: #142b44;
+      --color-selection-rule: #2f4c6b;
+    }
 
     & > * + * {
-      padding-block-start: 0.25rem;
-      border-block-start: 0.0625rem solid #4a4842;
+      padding-block-start: 0.1875rem;
+      border-block-start: 0.0625rem solid var(--color-selection-rule);
     }
   }
 
@@ -72,20 +83,19 @@
   .close {
     position: relative;
     flex: none;
-    inline-size: 1rem;
-    block-size: 1rem;
+    inline-size: 0.9375rem;
+    block-size: 0.9375rem;
+    margin: -0.25rem -0.25rem 0 0;
     padding: 0;
     border: 0;
     background: none;
     color: inherit;
-    font: inherit;
-    font-size: 1rem;
-    line-height: 1;
+    font: 1rem / 0.9375rem var(--font-interface);
     cursor: pointer;
 
     &::after {
       position: absolute;
-      inset: min(-0.5rem, (1rem - var(--size-control)) / 2);
+      inset: min(-0.5rem, (0.9375rem - var(--size-control)) / 2);
       content: "";
     }
 

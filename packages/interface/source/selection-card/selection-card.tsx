@@ -1,10 +1,13 @@
+import type { FurnitureSource } from '@volt/world';
 import { createSignal, type Element as SolidElement } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { holdFocus } from '../panel/hold-focus.ts';
 import styles from './selection-card.module.css';
 
 interface SelectionCardProps {
   readonly label: string;
   readonly title: SolidElement;
+  readonly source?: FurnitureSource;
   readonly children: SolidElement;
   readonly commands?: SolidElement;
   readonly onClose: () => void;
@@ -15,11 +18,11 @@ export const SelectionCard = (props: SelectionCardProps) => {
   holdFocus(stand, () => props.onClose());
   return (
     <aside ref={setStand} class={styles['stand']} tabindex={-1} aria-label={props.label}>
-      <div class={styles['card']}>
+      <div class={styles['card']} data-source={props.source}>
         <header class={styles['header']}>
           <strong class={styles['title']}>{props.title}</strong>
           <button class={styles['close']} type="button" aria-label="Close" onClick={() => props.onClose()}>
-            ×
+            <ArtIcon name="card-close" title="×" />
           </button>
         </header>
         {props.children}

@@ -1,4 +1,4 @@
-import { findFurniturePermissions } from '@volt/world';
+import { findFurniturePermissions, findFurnitureSource } from '@volt/world';
 import { createMemo, Loading, Show } from 'solid-js';
 import type { SelectedFurniture } from '../building-controls.ts';
 import { followSource } from '../follow-source.ts';
@@ -12,6 +12,7 @@ import { FurnitureCommands } from './furniture-commands.tsx';
 import { FurnitureFacts } from './furniture-facts.tsx';
 import { FurnitureOrigin } from './furniture-origin.tsx';
 import { FurniturePicture } from './furniture-picture.tsx';
+import { FurniturePurchase } from './furniture-purchase.tsx';
 import { PlayingSong } from './playing-song.tsx';
 
 interface FurnitureCardProps {
@@ -32,6 +33,7 @@ export const FurnitureCard = (props: FurnitureCardProps) => {
       label="Selected furniture"
       title={<Loading fallback="…">{describer()(props.furniture).title}</Loading>}
       commands={<FurnitureCommands furniture={props.furniture} permissions={permissions()} controls={props.controls} />}
+      source={findFurnitureSource(props.furniture.id)}
       onClose={selection.deselect}
     >
       <div class={styles['picture']}>
@@ -39,12 +41,8 @@ export const FurnitureCard = (props: FurnitureCardProps) => {
           <FurniturePicture furniture={props.furniture} loadFurniturePainter={building.loadFurniturePainter} />
         </Loading>
       </div>
-      <FurnitureOrigin
-        furniture={props.furniture}
-        onOpenProfile={profile.open}
-        onOpenWarehouse={building.openWarehouse}
-      />
-      <FurnitureFacts furniture={props.furniture} permissions={permissions()} />
+      <FurnitureOrigin furniture={props.furniture} building={building} onOpenProfile={profile.open} />
+      <FurnitureFacts furniture={props.furniture} />
       <Show when={building.isMusicPlayer(props.furniture)}>
         <PlayingSong music={music.music} />
       </Show>
@@ -60,6 +58,10 @@ export const FurnitureCard = (props: FurnitureCardProps) => {
             Group Info
           </GroupBadgeButton>
         )}
+      </Show>
+      <FurniturePurchase furniture={props.furniture} building={building} />
+      <Show when={permissions().canSeeId}>
+        <p class={styles['fact']}>id: {props.furniture.id}</p>
       </Show>
       <PlacedParts parts={contributions.parts.furnitureCard} place={{ furniture: props.furniture }} />
     </SelectionCard>

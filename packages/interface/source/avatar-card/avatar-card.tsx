@@ -29,6 +29,7 @@ export const AvatarCard = (props: AvatarCardProps) => {
       label="Selected avatar"
       title={
         <button class={styles['name']} type="button" title="Click to view profile" onClick={openProfile}>
+          <span class={styles['home']} />
           {props.target.name}
         </button>
       }

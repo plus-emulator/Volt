@@ -1,4 +1,3 @@
-import type { FurniturePermissions } from '@volt/world';
 import { Show } from 'solid-js';
 import type { SelectedFurniture } from '../building-controls.ts';
 import { describePlantRarity } from '../describe-plant-rarity.ts';
@@ -6,7 +5,6 @@ import styles from './furniture-card.module.css';
 
 interface FurnitureFactsProps {
   readonly furniture: SelectedFurniture;
-  readonly permissions: FurniturePermissions;
 }
 
 export const FurnitureFacts = (props: FurnitureFactsProps) => (
@@ -27,9 +25,6 @@ export const FurnitureFacts = (props: FurnitureFactsProps) => (
     </Show>
     <Show when={props.furniture.seedRarity !== undefined}>
       <p class={styles['fact']}>Rarity: {describePlantRarity(props.furniture.seedRarity ?? 0)}</p>
-    </Show>
-    <Show when={props.permissions.canSeeId}>
-      <p class={styles['fact']}>Id: {props.furniture.id}</p>
     </Show>
   </>
 );

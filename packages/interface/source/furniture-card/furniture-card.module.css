@@ -16,7 +16,18 @@
     margin: 0;
   }
 
+  .purchase > button {
+    display: flex;
+    align-items: center;
+    gap: 0.3125rem;
+    padding-inline: 0.25rem 0.375rem;
+    font: inherit;
+  }
+
   .owner {
+    display: flex;
+    align-items: center;
+    gap: 0.4375rem;
     padding-inline: 0;
     border: 0;
     background: none;

@@ -12,16 +12,11 @@ interface AvatarFactsProps {
 
 export const AvatarFacts = (props: AvatarFactsProps) => (
   <>
+    <Show when={props.avatar.badgeRank}>{(rank) => <p class={styles['score']}>Badge rank: #{rank()}</p>}</Show>
     <p class={styles['score']}>
-      Achievement score: <span>{props.avatar.achievementScore}</span>
+      Achievement score:
+      <span>{props.avatar.achievementScore}</span>
     </p>
-    <Show when={props.avatar.badgeRank}>
-      {(rank) => (
-        <p class={styles['score']}>
-          Badge rank: <span>#{rank()}</span>
-        </p>
-      )}
-    </Show>
     <Show when={isCarrying(props.avatar)}>
       <CarriedItem itemId={props.avatar.carriedItemId} controls={props.announcements} />
     </Show>
