@@ -8,6 +8,7 @@ import type { Contributions } from '../contributions.ts';
 import { Panel } from '../panel/panel.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { RoomView } from '../room-view.ts';
+import type { FurnitureStack } from '../stack-furniture.ts';
 import { CompanionBrowser } from './companion-browser.tsx';
 import { FurnitureSection } from './furniture-section.tsx';
 import styles from './inventory-panel.module.css';
@@ -21,6 +22,7 @@ interface InventoryPanelProps {
   readonly room: Room;
   readonly loadFigureImage: RoomView['loadFigureImage'];
   readonly canBuild: boolean;
+  readonly onSell: (stack: FurnitureStack) => void;
   readonly onClose: () => void;
 }
 
@@ -50,6 +52,7 @@ export const InventoryPanel = (props: InventoryPanelProps) => (
           <FurnitureSection
             building={props.building}
             canBuild={props.canBuild}
+            onSell={props.onSell}
             buttons={props.contributions.buttons.ownedFurniture}
           />
         </Match>

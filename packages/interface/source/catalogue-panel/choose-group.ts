@@ -10,9 +10,12 @@ export interface GroupChoice {
   readonly found: () => void;
 }
 
-export const chooseGroup = ({ commands, groups: source }: GroupControls): GroupChoice => {
+export const chooseGroup = (
+  { commands, groups: source }: GroupControls,
+  canBuyFor: (group: OwnGroup) => boolean,
+): GroupChoice => {
   const [chosenId, choose] = createSignal(0);
-  const groups = followSource(source, ({ own }) => own ?? []);
+  const groups = followSource(source, ({ own }) => own?.filter(canBuyFor) ?? []);
   onSettled(commands.requestOwn);
   return {
     groups,

@@ -21,9 +21,3 @@ export const findFirstPage = (node: CatalogueNode): CataloguePath => {
   const [firstChild] = listVisibleChildren(node.children);
   return firstChild ? [node, firstChild] : [node];
 };
-
-export const searchPages = (nodes: readonly CatalogueNode[], searchText: string): readonly CatalogueNode[] =>
-  listVisibleChildren(nodes).flatMap((node) => [
-    ...(node.pageId > 0 && node.title.toLowerCase().includes(searchText) ? [node] : []),
-    ...searchPages(node.children, searchText),
-  ]);

@@ -1,17 +1,10 @@
-import { type JsonObject, listFurnitureTypes } from './read-json.ts';
+import { packFurnitureColumn } from './pack-furniture-column.ts';
+import type { JsonObject } from './read-json.ts';
 
-const SECTION_SEPARATOR = '\f';
-
-const packTexts = ({ roomitemtypes, wallitemtypes }: JsonObject, field: string): string =>
-  [roomitemtypes, wallitemtypes]
-    .map((section) =>
-      listFurnitureTypes(section)
-        .map(({ classname, [field]: text }) =>
-          typeof text === 'string' && text !== `${String(classname)} desc` ? text.replaceAll(/\s+/g, ' ').trim() : '',
-        )
-        .join('\n'),
-    )
-    .join(SECTION_SEPARATOR);
+const packTexts = (furnitureCatalogue: JsonObject, field: string): string =>
+  packFurnitureColumn(furnitureCatalogue, ({ classname, [field]: text }) =>
+    typeof text === 'string' && text !== `${String(classname)} desc` ? text.replaceAll(/\s+/g, ' ').trim() : '',
+  );
 
 export const packFurnitureTitles = (furnitureCatalogue: JsonObject): string => packTexts(furnitureCatalogue, 'name');
 

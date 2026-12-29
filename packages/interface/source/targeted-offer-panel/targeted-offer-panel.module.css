@@ -1,0 +1,10 @@
+@layer components {
+  .image {
+    justify-self: center;
+    max-inline-size: 100%;
+  }
+
+  .text {
+    white-space: pre-line;
+  }
+}

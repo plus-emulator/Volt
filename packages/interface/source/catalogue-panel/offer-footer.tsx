@@ -1,11 +1,9 @@
 import type { CatalogueOffer, CataloguePage } from '@volt/world';
-import { Match, Show, Switch } from 'solid-js';
+import { Match, Switch } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import type { GroupChoice } from './choose-group.ts';
 import { PlacementBar } from './placement-bar.tsx';
 import { PurchaseBar } from './purchase-bar.tsx';
-
-const UNSOLD_LAYOUTS = new Set(['guild_forum', 'roomads']);
 
 interface OfferFooterProps {
   readonly page: CataloguePage;
@@ -21,9 +19,7 @@ export const OfferFooter = (props: OfferFooterProps) => (
     </Match>
     <Match when={props.offer} keyed>
       {(offer) => (
-        <Show when={!UNSOLD_LAYOUTS.has(props.page.layout)} fallback={<p>This client cannot buy this yet.</p>}>
-          <PurchaseBar page={props.page} offer={offer} controls={props.controls} groupChoice={props.groupChoice} />
-        </Show>
+        <PurchaseBar page={props.page} offer={offer} controls={props.controls} groupChoice={props.groupChoice} />
       )}
     </Match>
   </Switch>

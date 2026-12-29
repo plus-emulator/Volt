@@ -10,9 +10,11 @@ import { readGroupInvitationChange } from '../group-invitation.ts';
 import { readGroupList } from '../group-list.ts';
 import { readGroupMember } from '../group-member.ts';
 import { readHashedVariable } from '../wired-variable.ts';
+import { readMarketFurniture } from '../market-furniture.ts';
 import { readMessageContent } from '../message-content.ts';
 import { readMoodLightSettings } from '../mood-light-settings.ts';
 import { readOptionalRider } from '../roller-rider.ts';
+import { readOwnMarketOffer } from '../own-market-offer.ts';
 import { readOwnedFurniture } from '../owned-furniture.ts';
 import { readQuest } from '../quest.ts';
 import { readRewardTrack } from '../reward-track.ts';
@@ -87,6 +89,14 @@ import type {
   StaffReport,
   PastVisit,
   OccupiedTile,
+  MarketOffer,
+  MarketDay,
+  ClubOffer,
+  ClubGiftRule,
+  RecyclerProduct,
+  RecyclerLevel,
+  PromotableRoom,
+  EventCategory,
   IncomingPacket,
 } from './incoming-packets.ts';
 
@@ -583,6 +593,71 @@ const readPastVisit = (reader: PacketReader): PastVisit => ({
 });
 
 const readOccupiedTile = (reader: PacketReader): OccupiedTile => ({ x: reader.readInteger(), y: reader.readInteger() });
+
+const readMarketOffer = (reader: PacketReader): MarketOffer => ({
+  id: reader.readInteger(),
+  state: reader.readInteger(),
+  furniture: readMarketFurniture(reader),
+  price: reader.readInteger(),
+  minutesLeft: reader.readInteger(),
+  averagePrice: reader.readInteger(),
+  offerCount: reader.readInteger(),
+});
+
+const readMarketDay = (reader: PacketReader): MarketDay => ({
+  dayOffset: reader.readInteger(),
+  averagePrice: reader.readInteger(),
+  soldCount: reader.readInteger(),
+});
+
+const readClubOffer = (reader: PacketReader): ClubOffer => ({
+  id: reader.readInteger(),
+  name: reader.readString(),
+  isReserved: reader.readBoolean(),
+  credits: reader.readInteger(),
+  points: reader.readInteger(),
+  pointsType: reader.readInteger(),
+  isBest: reader.readBoolean(),
+  months: reader.readInteger(),
+  extraDays: reader.readInteger(),
+  canGift: reader.readBoolean(),
+  daysLeft: reader.readInteger(),
+  endYear: reader.readInteger(),
+  endMonth: reader.readInteger(),
+  endDay: reader.readInteger(),
+});
+
+const readClubGiftRule = (reader: PacketReader): ClubGiftRule => ({
+  offerId: reader.readInteger(),
+  isForClub: reader.readBoolean(),
+  neededDays: reader.readInteger(),
+  isUnlocked: reader.readBoolean(),
+});
+
+const readRecyclerProduct = (reader: PacketReader): RecyclerProduct => ({
+  code: reader.readString(),
+  amount: reader.readInteger(),
+  kind: reader.readString(),
+  typeId: reader.readInteger(),
+});
+
+const readRecyclerLevel = (reader: PacketReader): RecyclerLevel => ({
+  level: reader.readInteger(),
+  odds: reader.readInteger(),
+  products: reader.readList(readRecyclerProduct),
+});
+
+const readPromotableRoom = (reader: PacketReader): PromotableRoom => ({
+  id: reader.readInteger(),
+  name: reader.readString(),
+  isUnavailable: reader.readBoolean(),
+});
+
+const readEventCategory = (reader: PacketReader): EventCategory => ({
+  id: reader.readInteger(),
+  name: reader.readString(),
+  canChoose: reader.readBoolean(),
+});
 
 type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
 
@@ -2184,5 +2259,189 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
         visits: reader.readList(readPastVisit),
       }),
     ],
+
+    [
+      2680,
+      (reader) => ({
+        kind: 'marketplaceDescribed',
+        isOpen: reader.readBoolean(),
+        commission: reader.readInteger(),
+        tokenCredits: reader.readInteger(),
+        tokens: reader.readInteger(),
+        lowestPrice: reader.readInteger(),
+        highestPrice: reader.readInteger(),
+        offerHours: reader.readInteger(),
+        averageDays: reader.readInteger(),
+        feePercent: reader.readInteger(),
+        revenueLimit: reader.readInteger(),
+        halfFeePrice: reader.readInteger(),
+      }),
+    ],
+
+    [
+      2526,
+      (reader) => ({
+        kind: 'marketOffersFound',
+        offers: reader.readList(readMarketOffer),
+        offerCount: reader.readInteger(),
+      }),
+    ],
+
+    [
+      2404,
+      (reader) => ({
+        kind: 'ownMarketOffersListed',
+        proceeds: reader.readInteger(),
+        offers: reader.readList(readOwnMarketOffer),
+      }),
+    ],
+
+    [
+      3760,
+      (reader) => ({
+        kind: 'marketHistoryDescribed',
+        averagePrice: reader.readInteger(),
+        offerCount: reader.readInteger(),
+        dayCount: reader.readInteger(),
+        days: reader.readList(readMarketDay),
+        furnitureKind: reader.readInteger(),
+        typeId: reader.readInteger(),
+        lowestPrice: reader.readInteger(),
+        suggestedPrice: reader.readInteger(),
+      }),
+    ],
+
+    [
+      3793,
+      (reader) => ({
+        kind: 'marketPurchaseAnswered',
+        answer: reader.readInteger(),
+        newOfferId: reader.readInteger(),
+        newPrice: reader.readInteger(),
+        offerId: reader.readInteger(),
+      }),
+    ],
+
+    [
+      2086,
+      (reader) => ({ kind: 'marketOfferCancelled', offerId: reader.readInteger(), isCancelled: reader.readBoolean() }),
+    ],
+
+    [1483, (reader) => ({ kind: 'sellingChecked', answer: reader.readInteger(), tokens: reader.readInteger() })],
+
+    [2243, (reader) => ({ kind: 'marketOfferAnswered', answer: reader.readInteger() })],
+
+    [
+      3305,
+      (reader) => ({
+        kind: 'clubDescribed',
+        name: reader.readString(),
+        daysLeft: reader.readInteger(),
+        periodsElapsed: reader.readInteger(),
+        monthsAhead: reader.readInteger(),
+        reason: reader.readInteger(),
+        hasEverJoined: reader.readBoolean(),
+        isReserved: reader.readBoolean(),
+        reservedDays: reader.readInteger(),
+        elapsedDays: reader.readInteger(),
+        minutesLeft: reader.readInteger(),
+        minutesSinceChange: reader.readInteger(),
+      }),
+    ],
+
+    [
+      2876,
+      (reader) => ({
+        kind: 'clubOffersListed',
+        offers: reader.readList(readClubOffer),
+        windowId: reader.readInteger(),
+      }),
+    ],
+
+    [
+      1271,
+      (reader) => ({
+        kind: 'clubGiftsListed',
+        daysUntilNext: reader.readInteger(),
+        availableCount: reader.readInteger(),
+        offers: reader.readList(readCatalogueOffer),
+        rules: reader.readList(readClubGiftRule),
+      }),
+    ],
+
+    [2581, () => ({ kind: 'clubGiftTaken' })],
+
+    [
+      3178,
+      (reader) => ({
+        kind: 'paydayDescribed',
+        streakDays: reader.readInteger(),
+        joinedOn: reader.readString(),
+        rewardShare: reader.readDouble(),
+        missedCredits: reader.readInteger(),
+        rewardedCredits: reader.readInteger(),
+        spentCredits: reader.readInteger(),
+        streakBonus: reader.readInteger(),
+        spendingBonus: reader.readInteger(),
+        minutesUntilPayday: reader.readInteger(),
+      }),
+    ],
+
+    [
+      447,
+      (reader) => ({ kind: 'recyclerDescribed', status: reader.readInteger(), secondsToWait: reader.readInteger() }),
+    ],
+
+    [599, (reader) => ({ kind: 'recyclingFinished', answer: reader.readInteger(), boxId: reader.readInteger() })],
+
+    [3658, (reader) => ({ kind: 'recyclerPrizesListed', levels: reader.readList(readRecyclerLevel) })],
+
+    [
+      42,
+      (reader) => ({
+        kind: 'wrappingsListed',
+        isOpen: reader.readBoolean(),
+        price: reader.readInteger(),
+        paidBoxTypeIds: reader.readList((entry) => entry.readInteger()),
+        boxNumbers: reader.readList((entry) => entry.readInteger()),
+        ribbonNumbers: reader.readList((entry) => entry.readInteger()),
+        freeBoxTypeIds: reader.readList((entry) => entry.readInteger()),
+      }),
+    ],
+
+    [
+      1087,
+      (reader) => ({
+        kind: 'targetedOfferShown',
+        trackingState: reader.readInteger(),
+        id: reader.readInteger(),
+        identifier: reader.readString(),
+        productCode: reader.readString(),
+        credits: reader.readInteger(),
+        points: reader.readInteger(),
+        pointsType: reader.readInteger(),
+        limit: reader.readInteger(),
+        secondsLeft: reader.readInteger(),
+        title: reader.readString(),
+        text: reader.readString(),
+        imagePath: reader.readString(),
+        iconPath: reader.readString(),
+        type: reader.readInteger(),
+        productCodes: reader.readList((entry) => entry.readString()),
+      }),
+    ],
+
+    [2394, () => ({ kind: 'targetedOfferMissing' })],
+
+    [
+      1538,
+      (reader) => ({
+        kind: 'promotableRoomsListed',
+        isOpen: reader.readBoolean(),
+        rooms: reader.readList(readPromotableRoom),
+      }),
+    ],
+
+    [2569, (reader) => ({ kind: 'eventCategoriesListed', categories: reader.readList(readEventCategory) })],
   ],
 );

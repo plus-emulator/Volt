@@ -58,10 +58,10 @@ export interface RoomStage {
 
 const createPainterLoader =
   (art: RoomArt): FurniturePainterLoader =>
-  async ({ kind, state, typeId }) => {
+  async ({ kind, state, typeId, wrapping = 0 }) => {
     const look = await art.loadFurnitureLook(kind, { typeId, state });
     const { createFurniturePainter } = await import('./furniture-painter.ts');
-    return look && createFurniturePainter(look);
+    return look && createFurniturePainter(look, wrapping);
   };
 
 export const createRoomStage = (sources: StageSources): RoomStage => {

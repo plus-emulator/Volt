@@ -1,13 +1,18 @@
-import { type CatalogueOffer, priceOffer, type PurchaseRefusal } from '@volt/world';
-import { type Accessor, createSignal, onCleanup } from 'solid-js';
+import { type Catalogue, type CatalogueOffer, priceOffer, type PurchaseRefusal } from '@volt/world';
+import { onCleanup } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
-import { findPointsName } from '../currency.ts';
-
-type PurchaseStage = 'choosing' | 'confirming' | 'buying';
+import { type Confirmation, createConfirmation } from '../create-confirmation.ts';
+import { describeShortage } from '../describe-shortage.ts';
 
 interface PurchaseTarget {
   readonly pageId: number;
   readonly offer: CatalogueOffer;
+  readonly successNotice?: string | undefined;
+}
+
+interface PurchaseOutcome {
+  readonly successNotice: string;
+  readonly onBought?: () => void;
 }
 
 interface PurchaseDetails {
@@ -15,18 +20,14 @@ interface PurchaseDetails {
   readonly request: string;
 }
 
-export interface OngoingPurchase {
-  readonly stage: Accessor<PurchaseStage>;
-  readonly notice: Accessor<string>;
+export interface OngoingPurchase extends Pick<Confirmation, 'stage' | 'notice' | 'cancel'> {
   readonly start: (quantity: number) => void;
-  readonly cancel: () => void;
   readonly confirm: (details: PurchaseDetails) => void;
 }
 
-const ANSWER_TIMEOUT_MILLISECONDS = 10_000;
-const GIFT_MESSAGE = 'Bought. Your gift is on its way.';
-const SUCCESS_MESSAGE = 'Bought. You find it in your inventory.';
-const REFUSAL_MESSAGES: Readonly<Record<PurchaseRefusal | 'unanswered', string>> = {
+export const SUCCESS_MESSAGE = 'Bought. You find it in your inventory.';
+const SILENCE_MESSAGE = 'The hotel did not sell this to you.';
+export const REFUSAL_MESSAGES: Readonly<Record<PurchaseRefusal, string>> = {
   unavailable: 'This offer is not available right now.',
   rejected: 'The hotel refused this purchase.',
   credits: 'You do not have enough credits.',
@@ -34,44 +35,36 @@ const REFUSAL_MESSAGES: Readonly<Record<PurchaseRefusal | 'unanswered', string>>
   owned: 'You already own this.',
   undelivered: 'The hotel could not deliver this.',
   recipient: 'A gift only reaches a player who is online.',
-  unanswered: 'The hotel did not sell this to you.',
+  blocked: 'This player does not accept gifts from you.',
 };
 
-export const createPurchase = (controls: CatalogueControls, { offer, pageId }: PurchaseTarget): OngoingPurchase => {
-  const [stage, setStage] = createSignal<PurchaseStage>('choosing');
-  const [notice, setNotice] = createSignal('');
-  let answerTimer: ReturnType<typeof setTimeout> | undefined;
-
-  const finish = (message: string): void => {
-    clearTimeout(answerTimer);
-    answerTimer = undefined;
-    setStage('choosing');
-    setNotice(message);
-  };
-  const succeed = (): void => {
-    const isGift = controls.catalogue.recipientName !== '';
-    finish(isGift ? GIFT_MESSAGE : SUCCESS_MESSAGE);
-    if (isGift) controls.catalogue.chooseRecipient('');
-  };
-  const start = (quantity: number): void => {
-    const shortage = controls.purse.findShortage(priceOffer(offer, quantity));
-    if (shortage === 'points') setNotice(`You do not have enough ${findPointsName(offer.pointsType)}.`);
-    else setNotice(shortage ? REFUSAL_MESSAGES[shortage] : '');
-    if (!shortage) setStage('confirming');
-  };
-  const confirm = ({ quantity, request }: PurchaseDetails): void => {
-    setStage('buying');
-    answerTimer = setTimeout(() => finish(REFUSAL_MESSAGES.unanswered), ANSWER_TIMEOUT_MILLISECONDS);
-    controls.buy({ pageId, offerId: offer.id, request, quantity });
-  };
-
-  onCleanup(() => clearTimeout(answerTimer));
+export const createPurchaseConfirmation = (
+  catalogue: Catalogue,
+  { onBought, successNotice }: PurchaseOutcome,
+): Confirmation => {
+  const confirmation = createConfirmation(SILENCE_MESSAGE);
   onCleanup(
-    controls.catalogue.subscribe((change) => {
-      if (answerTimer === undefined) return;
-      if (change.kind === 'purchaseCompleted') succeed();
-      else if (change.kind === 'purchaseRefused') finish(REFUSAL_MESSAGES[change.reason]);
+    catalogue.subscribe((change) => {
+      if (change.kind === 'purchaseRefused') confirmation.settle(REFUSAL_MESSAGES[change.reason]);
+      if (change.kind !== 'purchaseCompleted' || confirmation.stage() !== 'waiting') return;
+      confirmation.settle(successNotice);
+      onBought?.();
     }),
   );
-  return { stage, notice, start, cancel: () => finish(''), confirm };
+  return confirmation;
+};
+
+export const createPurchase = (
+  controls: CatalogueControls,
+  { offer, pageId, successNotice = SUCCESS_MESSAGE }: PurchaseTarget,
+): OngoingPurchase => {
+  const { catalogue, purse } = controls;
+  const { ask, cancel, notice, send, stage } = createPurchaseConfirmation(catalogue, { successNotice });
+  return {
+    stage,
+    notice,
+    cancel,
+    start: (quantity) => ask(describeShortage(purse, priceOffer(offer, quantity))),
+    confirm: ({ quantity, request }) => send(() => controls.buy({ pageId, offerId: offer.id, request, quantity })),
+  };
 };

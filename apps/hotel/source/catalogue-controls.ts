@@ -2,13 +2,16 @@ import type {
   BadgeControls,
   CatalogueControls,
   FurnitureDescriber,
+  FurniturePainterLoader,
   GroupControls,
   OfferDescriber,
   PetNames,
+  MarketplaceControls,
+  RecyclerControls,
   RoomView,
 } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
-import type { Catalogue, Player, Purse } from '@volt/world';
+import type { Catalogue, Club, Player, Purse, RoomEvents, TargetedOffers } from '@volt/world';
 import { createPaletteLoader } from './contents-controls.ts';
 import { loadOfferDescriber } from './offer-describer.ts';
 import { openProductPreview } from './product-preview.ts';
@@ -17,13 +20,20 @@ import type { ArtSources } from './room-art.ts';
 interface CatalogueSources {
   readonly badges: BadgeControls;
   readonly catalogue: Catalogue;
+  readonly club: Club;
   readonly groups: GroupControls;
+  readonly market: MarketplaceControls;
   readonly purse: Purse;
+  readonly recycling: RecyclerControls;
   readonly player: Player;
+  readonly roomEvents: RoomEvents;
+  readonly targetedOffers: TargetedOffers;
   readonly session: HotelSession;
   readonly artSources: ArtSources;
-  readonly imageUrl: string;
+  readonly locateImage: (path: string) => string;
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
+  readonly loadOfferTitles: CatalogueControls['loadOfferTitles'];
+  readonly loadFurniturePainter: FurniturePainterLoader;
   readonly loadPetNames: () => Promise<PetNames>;
   readonly view: RoomView;
 }
@@ -31,28 +41,32 @@ interface CatalogueSources {
 const PLAIN_FIGURE = 'hd-180-1.ch-210-66.lg-270-82.sh-290-91';
 
 export const createCatalogueControls = (sources: CatalogueSources): CatalogueControls => {
-  const { artSources, catalogue, imageUrl, loadDescriber, player, purse, session } = sources;
-  const locateImage = (path: string): string => `${imageUrl}/${path.replace(/^\//, '')}`;
+  const { artSources, catalogue, loadDescriber, locateImage, player, purse, session } = sources;
   let describer: Promise<OfferDescriber> | undefined;
   return {
     title: 'Shop',
     catalogue,
+    club: { club: sources.club, commands: session.shop.club },
     groups: sources.groups,
+    market: sources.market,
     purse,
+    recycling: sources.recycling,
+    events: { roomEvents: sources.roomEvents, commands: session.shop.roomEvents },
+    targeted: { targetedOffers: sources.targetedOffers, commands: session.shop.targetedOffers },
     locateImage,
-    requestCatalogue: () => session.catalogue.request(),
-    openPage: (pageId) => session.catalogue.openPage(pageId),
-    buy: (purchase) => {
-      if (catalogue.recipientName) session.catalogue.give(purchase, catalogue.recipientName);
-      else session.catalogue.buy(purchase);
-    },
+    requestCatalogue: () => session.shop.catalogue.request(),
+    openPage: (pageId, chosenOfferId) => session.shop.catalogue.openPage(pageId, chosenOfferId),
+    buy: (purchase) => session.shop.catalogue.buy(purchase),
+    requestWrappings: () => session.shop.catalogue.requestWrappings(),
+    give: (gift) => session.shop.catalogue.give(gift),
+    loadFurniturePainter: sources.loadFurniturePainter,
     badges: sources.badges,
     loadRecolorPalette: createPaletteLoader(artSources.names),
-    requestBreeds: (productCode) => session.catalogue.requestBreeds(productCode),
-    checkPetName: (name) => session.catalogue.checkPetName(name),
+    requestBreeds: (productCode) => session.shop.catalogue.requestBreeds(productCode),
+    checkPetName: (name) => session.shop.catalogue.checkPetName(name),
     loadPetNames: sources.loadPetNames,
     loadFigureImage: sources.view.loadFigureImage,
-    redeemVoucher: (code) => session.catalogue.redeemVoucher(code),
+    redeemVoucher: (code) => session.shop.catalogue.redeemVoucher(code),
     loadOfferDescriber: () => {
       describer ??= loadOfferDescriber({
         packedUrl: `${artSources.assetUrl}/packed`,
@@ -62,6 +76,7 @@ export const createCatalogueControls = (sources: CatalogueSources): CatalogueCon
       });
       return describer;
     },
+    loadOfferTitles: sources.loadOfferTitles,
     openPreview: (container) =>
       openProductPreview(container, { artSources, findFigure: () => player.details?.figure ?? PLAIN_FIGURE }),
   };

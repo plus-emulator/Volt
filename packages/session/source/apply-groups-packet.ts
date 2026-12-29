@@ -1,4 +1,4 @@
-import type { Announcements, GroupNews, Groups, OpenGroup } from '@volt/world';
+import type { Announcements, GroupNews, Groups, OpenGroup, Player } from '@volt/world';
 import { GROUP_INVITATION_POLICIES } from './group-numbers.ts';
 import {
   ANSWER_REFUSALS,
@@ -14,6 +14,7 @@ export interface GroupsWorld {
   readonly announcements: Announcements;
   readonly groups: Groups;
   readonly openGroup: OpenGroup;
+  readonly player: Player;
 }
 
 const SUCCEEDED = 0;
@@ -38,7 +39,8 @@ const GROUPS_PACKET_APPLIERS: PacketAppliers<GroupsWorld> = {
   foundingOptionsListed: ({ groups }, options) => groups.prepareFounding(options),
   groupFounded: ({ groups }) => groups.stopFounding(),
   badgePartsListed: ({ groups }, packet) => groups.receiveBadgeKit(readBadgeKit(packet)),
-  ownGroupsListed: ({ groups }, { groups: own }) => groups.replaceOwn(own),
+  ownGroupsListed: ({ groups, player }, { groups: own }) =>
+    groups.replaceOwn(own.map((group) => ({ ...group, isOwner: group.ownerId === player.details?.id }))),
   groupsListed: ({ groups }, { list }) => groups.showPage(readGroupPage(list)),
   groupMembershipRequested: (world, { playerName }) => announce(world, 'membershipRequested', playerName),
   groupMemberRefused: (world, { reason }) => announce(world, MEMBER_REFUSALS[reason]),

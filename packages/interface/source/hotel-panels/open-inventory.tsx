@@ -1,0 +1,49 @@
+import type { Player, Room } from '@volt/world';
+import { createSignal, lazy, Loading, Show } from 'solid-js';
+import type { BadgeControls } from '../badge-controls.ts';
+import type { BuildingControls } from '../building-controls.ts';
+import type { CompanionControls } from '../companion-controls.ts';
+import type { Contributions } from '../contributions.ts';
+import type { MarketplaceControls } from '../marketplace-controls.ts';
+import type { RoomView } from '../room-view.ts';
+import type { FurnitureStack } from '../stack-furniture.ts';
+
+const InventoryPanel = lazy(() => import('../inventory-panel/inventory-panel.tsx'), { export: 'InventoryPanel' });
+const SellPanel = lazy(() => import('../sell-panel/sell-panel.tsx'), { export: 'SellPanel' });
+
+interface OpenInventoryProps {
+  readonly badges: BadgeControls;
+  readonly building: BuildingControls;
+  readonly canBuild: boolean;
+  readonly companions: CompanionControls;
+  readonly contributions: Contributions;
+  readonly isOpen: boolean;
+  readonly market: MarketplaceControls;
+  readonly player: Player;
+  readonly room: Room;
+  readonly view: RoomView;
+  readonly onClose: () => void;
+}
+
+export const OpenInventory = (props: OpenInventoryProps) => {
+  const [soldStack, setSoldStack] = createSignal<FurnitureStack>();
+  return (
+    <>
+      <Loading>
+        <Show when={props.isOpen && !props.building.isCarrying()}>
+          <InventoryPanel
+            {...props}
+            loadFigureImage={props.view.loadFigureImage}
+            onSell={setSoldStack}
+            onClose={props.onClose}
+          />
+        </Show>
+      </Loading>
+      <Loading>
+        <Show when={soldStack()} keyed>
+          {(stack) => <SellPanel stack={stack} controls={props.market} onClose={() => setSoldStack(undefined)} />}
+        </Show>
+      </Loading>
+    </>
+  );
+};

@@ -6,6 +6,7 @@ import type { RoomStage } from './room-stage.ts';
 
 interface WarehouseSources {
   readonly shop: CatalogueControls;
+  readonly loadOfferTitles: CatalogueControls['loadOfferTitles'];
   readonly warehouse: Warehouse;
   readonly session: HotelSession;
   readonly stage: Pick<RoomStage, 'carryFromWarehouse' | 'heldFurniture'>;
@@ -34,7 +35,8 @@ const askBeforeHiding = ({ questions, session, warehouse }: WarehouseSources): v
       acceptTitle: 'Place it',
       declineTitle: 'Cancel',
       field: undefined,
-      onAnswer: (answer) => (answer === undefined ? warehouse.forgetQuestion() : session.warehouse.hideRoomToPlace()),
+      onAnswer: (answer) =>
+        answer === undefined ? warehouse.forgetQuestion() : session.shop.warehouse.hideRoomToPlace(),
     });
   });
 };
@@ -57,8 +59,9 @@ export const createWarehouseControls = (sources: WarehouseSources): WarehouseCat
     ...shop,
     title: 'Warehouse',
     catalogue: warehouse.stock,
-    requestCatalogue: () => session.warehouse.request(),
-    openPage: (pageId) => session.warehouse.openPage(pageId),
+    requestCatalogue: () => session.shop.warehouse.request(),
+    openPage: (pageId, chosenOfferId) => session.shop.warehouse.openPage(pageId, chosenOfferId),
+    loadOfferTitles: sources.loadOfferTitles,
     warehouse: {
       warehouse,
       heldFurniture,

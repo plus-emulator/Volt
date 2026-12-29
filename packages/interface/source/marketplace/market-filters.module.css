@@ -1,0 +1,11 @@
+@layer components {
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+    gap: 0.375rem;
+  }
+
+  .name {
+    grid-column: 1 / -1;
+  }
+}

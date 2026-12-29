@@ -10,9 +10,11 @@ import type { GroupInvitationChange } from '../group-invitation.ts';
 import type { GroupList } from '../group-list.ts';
 import type { GroupMember } from '../group-member.ts';
 import type { HashedVariable } from '../wired-variable.ts';
+import type { MarketFurniture } from '../market-furniture.ts';
 import type { MessageContent } from '../message-content.ts';
 import type { MoodLightSettings } from '../mood-light-settings.ts';
 import type { OptionalRider } from '../roller-rider.ts';
+import type { OwnMarketOffer } from '../own-market-offer.ts';
 import type { OwnedFurniture } from '../owned-furniture.ts';
 import type { Quest } from '../quest.ts';
 import type { RewardTrack } from '../reward-track.ts';
@@ -518,6 +520,71 @@ export interface PastVisit {
 export interface OccupiedTile {
   readonly x: number;
   readonly y: number;
+}
+
+export interface MarketOffer {
+  readonly id: number;
+  readonly state: number;
+  readonly furniture: MarketFurniture;
+  readonly price: number;
+  readonly minutesLeft: number;
+  readonly averagePrice: number;
+  readonly offerCount: number;
+}
+
+export interface MarketDay {
+  readonly dayOffset: number;
+  readonly averagePrice: number;
+  readonly soldCount: number;
+}
+
+export interface ClubOffer {
+  readonly id: number;
+  readonly name: string;
+  readonly isReserved: boolean;
+  readonly credits: number;
+  readonly points: number;
+  readonly pointsType: number;
+  readonly isBest: boolean;
+  readonly months: number;
+  readonly extraDays: number;
+  readonly canGift: boolean;
+  readonly daysLeft: number;
+  readonly endYear: number;
+  readonly endMonth: number;
+  readonly endDay: number;
+}
+
+export interface ClubGiftRule {
+  readonly offerId: number;
+  readonly isForClub: boolean;
+  readonly neededDays: number;
+  readonly isUnlocked: boolean;
+}
+
+export interface RecyclerProduct {
+  readonly code: string;
+  readonly amount: number;
+  readonly kind: string;
+  readonly typeId: number;
+}
+
+export interface RecyclerLevel {
+  readonly level: number;
+  readonly odds: number;
+  readonly products: readonly RecyclerProduct[];
+}
+
+export interface PromotableRoom {
+  readonly id: number;
+  readonly name: string;
+  readonly isUnavailable: boolean;
+}
+
+export interface EventCategory {
+  readonly id: number;
+  readonly name: string;
+  readonly canChoose: boolean;
 }
 
 export interface LoginAcceptedPacket {
@@ -2197,6 +2264,177 @@ export interface PastVisitsListedPacket {
   readonly visits: readonly PastVisit[];
 }
 
+export interface MarketplaceDescribedPacket {
+  readonly kind: 'marketplaceDescribed';
+  readonly isOpen: boolean;
+  readonly commission: number;
+  readonly tokenCredits: number;
+  readonly tokens: number;
+  readonly lowestPrice: number;
+  readonly highestPrice: number;
+  readonly offerHours: number;
+  readonly averageDays: number;
+  readonly feePercent: number;
+  readonly revenueLimit: number;
+  readonly halfFeePrice: number;
+}
+
+export interface MarketOffersFoundPacket {
+  readonly kind: 'marketOffersFound';
+  readonly offers: readonly MarketOffer[];
+  readonly offerCount: number;
+}
+
+export interface OwnMarketOffersListedPacket {
+  readonly kind: 'ownMarketOffersListed';
+  readonly proceeds: number;
+  readonly offers: readonly OwnMarketOffer[];
+}
+
+export interface MarketHistoryDescribedPacket {
+  readonly kind: 'marketHistoryDescribed';
+  readonly averagePrice: number;
+  readonly offerCount: number;
+  readonly dayCount: number;
+  readonly days: readonly MarketDay[];
+  readonly furnitureKind: number;
+  readonly typeId: number;
+  readonly lowestPrice: number;
+  readonly suggestedPrice: number;
+}
+
+export interface MarketPurchaseAnsweredPacket {
+  readonly kind: 'marketPurchaseAnswered';
+  readonly answer: number;
+  readonly newOfferId: number;
+  readonly newPrice: number;
+  readonly offerId: number;
+}
+
+export interface MarketOfferCancelledPacket {
+  readonly kind: 'marketOfferCancelled';
+  readonly offerId: number;
+  readonly isCancelled: boolean;
+}
+
+export interface SellingCheckedPacket {
+  readonly kind: 'sellingChecked';
+  readonly answer: number;
+  readonly tokens: number;
+}
+
+export interface MarketOfferAnsweredPacket {
+  readonly kind: 'marketOfferAnswered';
+  readonly answer: number;
+}
+
+export interface ClubDescribedPacket {
+  readonly kind: 'clubDescribed';
+  readonly name: string;
+  readonly daysLeft: number;
+  readonly periodsElapsed: number;
+  readonly monthsAhead: number;
+  readonly reason: number;
+  readonly hasEverJoined: boolean;
+  readonly isReserved: boolean;
+  readonly reservedDays: number;
+  readonly elapsedDays: number;
+  readonly minutesLeft: number;
+  readonly minutesSinceChange: number;
+}
+
+export interface ClubOffersListedPacket {
+  readonly kind: 'clubOffersListed';
+  readonly offers: readonly ClubOffer[];
+  readonly windowId: number;
+}
+
+export interface ClubGiftsListedPacket {
+  readonly kind: 'clubGiftsListed';
+  readonly daysUntilNext: number;
+  readonly availableCount: number;
+  readonly offers: readonly CatalogueOffer[];
+  readonly rules: readonly ClubGiftRule[];
+}
+
+export interface ClubGiftTakenPacket {
+  readonly kind: 'clubGiftTaken';
+}
+
+export interface PaydayDescribedPacket {
+  readonly kind: 'paydayDescribed';
+  readonly streakDays: number;
+  readonly joinedOn: string;
+  readonly rewardShare: number;
+  readonly missedCredits: number;
+  readonly rewardedCredits: number;
+  readonly spentCredits: number;
+  readonly streakBonus: number;
+  readonly spendingBonus: number;
+  readonly minutesUntilPayday: number;
+}
+
+export interface RecyclerDescribedPacket {
+  readonly kind: 'recyclerDescribed';
+  readonly status: number;
+  readonly secondsToWait: number;
+}
+
+export interface RecyclingFinishedPacket {
+  readonly kind: 'recyclingFinished';
+  readonly answer: number;
+  readonly boxId: number;
+}
+
+export interface RecyclerPrizesListedPacket {
+  readonly kind: 'recyclerPrizesListed';
+  readonly levels: readonly RecyclerLevel[];
+}
+
+export interface WrappingsListedPacket {
+  readonly kind: 'wrappingsListed';
+  readonly isOpen: boolean;
+  readonly price: number;
+  readonly paidBoxTypeIds: readonly number[];
+  readonly boxNumbers: readonly number[];
+  readonly ribbonNumbers: readonly number[];
+  readonly freeBoxTypeIds: readonly number[];
+}
+
+export interface TargetedOfferShownPacket {
+  readonly kind: 'targetedOfferShown';
+  readonly trackingState: number;
+  readonly id: number;
+  readonly identifier: string;
+  readonly productCode: string;
+  readonly credits: number;
+  readonly points: number;
+  readonly pointsType: number;
+  readonly limit: number;
+  readonly secondsLeft: number;
+  readonly title: string;
+  readonly text: string;
+  readonly imagePath: string;
+  readonly iconPath: string;
+  readonly type: number;
+  readonly productCodes: readonly string[];
+}
+
+export interface TargetedOfferMissingPacket {
+  readonly kind: 'targetedOfferMissing';
+}
+
+export interface PromotableRoomsListedPacket {
+  readonly kind: 'promotableRoomsListed';
+  readonly isOpen: boolean;
+  readonly rooms: readonly PromotableRoom[];
+}
+
+export interface EventCategoriesListedPacket {
+  readonly kind: 'eventCategoriesListed';
+  readonly categories: readonly EventCategory[];
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -2431,4 +2669,25 @@ export type IncomingPacket =
   | PlayerChatListedPacket
   | PlayerInspectedPacket
   | RoomInspectedPacket
-  | PastVisitsListedPacket;
+  | PastVisitsListedPacket
+  | MarketplaceDescribedPacket
+  | MarketOffersFoundPacket
+  | OwnMarketOffersListedPacket
+  | MarketHistoryDescribedPacket
+  | MarketPurchaseAnsweredPacket
+  | MarketOfferCancelledPacket
+  | SellingCheckedPacket
+  | MarketOfferAnsweredPacket
+  | ClubDescribedPacket
+  | ClubOffersListedPacket
+  | ClubGiftsListedPacket
+  | ClubGiftTakenPacket
+  | PaydayDescribedPacket
+  | RecyclerDescribedPacket
+  | RecyclingFinishedPacket
+  | RecyclerPrizesListedPacket
+  | WrappingsListedPacket
+  | TargetedOfferShownPacket
+  | TargetedOfferMissingPacket
+  | PromotableRoomsListedPacket
+  | EventCategoriesListedPacket;

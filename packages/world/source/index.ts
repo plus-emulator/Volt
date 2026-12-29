@@ -39,6 +39,7 @@ export {
 } from './avatar-permissions.ts';
 export { BlockList } from './block-list.ts';
 export { ChatHistory, type PastSpeech } from './chat-history.ts';
+export { Club, type ClubGift, type ClubOffer, type Membership, type Payday } from './club.ts';
 export { Closet, type SavedFigure } from './closet.ts';
 export { canPlaceCompanion, type CompanionPermissions, findCompanionPermissions } from './companion-permissions.ts';
 export {
@@ -79,6 +80,7 @@ export {
   type Relationship,
   RELATIONSHIPS,
 } from './friends.ts';
+export * from './gift-order.ts';
 export { type Engraving, readEngraving } from './friend-lock.ts';
 export {
   type FloorFurniture,
@@ -139,6 +141,7 @@ export { type HighScores, SCORE_PERIODS, SCORE_RULES, type ScorePeriod, type Sco
 export { findStackKey, Inventory, type OwnedFurniture } from './inventory.ts';
 export { findClothes, type Mannequin, readMannequin, wearClothes } from './mannequin.ts';
 export { Music, type MusicTrack, type Playback, type Playlist, type Song } from './music.ts';
+export * from './marketplace.ts';
 export { type MoodLight, type MoodLightPreset, readMoodLight } from './mood-light.ts';
 export { isMoving, locate, type Movement, type Position, STEP_MILLISECONDS } from './movement.ts';
 export {
@@ -190,7 +193,9 @@ export {
   type ReportTopicGroup,
   type ReportVerdict,
 } from './reports.ts';
+export { type PrizeLevel, Recycler, type RecyclerPrize, type RecyclerStatus } from './recycler.ts';
 export { Room } from './room.ts';
+export * from './room-events.ts';
 export type {
   PlacementRefusal,
   RoomAppearance,
@@ -216,6 +221,7 @@ export {
 export { StackingMap } from './stacking-map.ts';
 export { type Craftable, EMPTY_WORKBENCH, type Ingredient, type WorkbenchContent } from './workbench.ts';
 export { canWalkUnder } from './walk-height.ts';
+export { type TargetedOffer, TargetedOffers } from './targeted-offers.ts';
 export { Trade, type TradeEnding, type TradeSide } from './trade.ts';
 export type { TalentLevel, TalentStatus, TalentTask } from './talent-track.ts';
 export { listAreaTiles, spanTiles, type TileArea } from './tile-area.ts';

@@ -1,4 +1,4 @@
-import { Loading } from 'solid-js';
+import { Loading, Show } from 'solid-js';
 import type { BuildingControls } from '../building-controls.ts';
 import type { ContributionList } from '../contribution-list.ts';
 import type { TargetButton } from '../contributions.ts';
@@ -10,6 +10,7 @@ import type { FurnitureStack } from '../stack-furniture.ts';
 interface FurnitureSectionProps {
   readonly building: BuildingControls;
   readonly canBuild: boolean;
+  readonly onSell: (stack: FurnitureStack) => void;
   readonly buttons: ContributionList<TargetButton<FurnitureStack>>;
 }
 
@@ -23,6 +24,9 @@ export const FurnitureSection = (props: FurnitureSectionProps) => {
         {(stack) => (
           <>
             <TargetButtons buttons={props.buttons} target={stack()} />
+            <Show when={stack().top.canSell}>
+              <PushButton onPress={() => props.onSell(stack())}>Sell</PushButton>
+            </Show>
             <PushButton isDisabled={!props.canBuild} onPress={() => place(stack())}>
               Place in room
             </PushButton>

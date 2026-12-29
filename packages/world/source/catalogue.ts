@@ -1,3 +1,4 @@
+import type { GiftOrder, WrappingOptions } from './gift-order.ts';
 import type { Price } from './purse.ts';
 
 export interface CatalogueNode {
@@ -41,10 +42,12 @@ export interface CataloguePage {
   readonly images: readonly string[];
   readonly texts: readonly string[];
   readonly offers: readonly CatalogueOffer[];
+  readonly chosenOfferId: number;
   readonly promotions: readonly CataloguePromotion[];
 }
 
-export type PurchaseRefusal = 'unavailable' | 'rejected' | 'credits' | 'points' | 'owned' | 'undelivered' | 'recipient';
+export type PurchaseRefusal =
+  'unavailable' | 'rejected' | 'credits' | 'points' | 'owned' | 'undelivered' | 'recipient' | 'blocked';
 
 export interface Breed {
   readonly typeId: number;
@@ -61,6 +64,8 @@ export type CatalogueChange =
   | { readonly kind: 'listed' }
   | { readonly kind: 'pageOpened' }
   | { readonly kind: 'recipientChosen' }
+  | { readonly kind: 'giftOrdered' }
+  | { readonly kind: 'wrappingsListed' }
   | { readonly kind: 'breedsListed' }
   | { readonly kind: 'petNameChecked'; readonly refusal: PetNameRefusal | undefined }
   | { readonly kind: 'purchaseCompleted' }
@@ -80,6 +85,8 @@ export class Catalogue {
   #nodes: readonly CatalogueNode[] | undefined;
   #page: CataloguePage | undefined;
   #recipientName = '';
+  #giftOrder: GiftOrder | undefined;
+  #wrappingOptions: WrappingOptions | undefined;
   readonly #breedsByProduct = new Map<string, readonly Breed[]>();
   readonly #listeners = new Set<(change: CatalogueChange) => void>();
 
@@ -95,9 +102,22 @@ export class Catalogue {
     return this.#recipientName;
   }
 
+  get giftOrder(): GiftOrder | undefined {
+    return this.#giftOrder;
+  }
+
+  get wrappingOptions(): WrappingOptions | undefined {
+    return this.#wrappingOptions;
+  }
+
   readonly chooseRecipient = (recipientName: string): void => {
     this.#recipientName = recipientName;
     this.#announce({ kind: 'recipientChosen' });
+  };
+
+  readonly orderGift = (giftOrder: GiftOrder | undefined): void => {
+    this.#giftOrder = giftOrder;
+    this.#announce({ kind: 'giftOrdered' });
   };
 
   findBreeds(productCode: string): readonly Breed[] | undefined {
@@ -126,6 +146,11 @@ export class Catalogue {
 
   answerPetName(refusal: PetNameRefusal | undefined): void {
     this.#announce({ kind: 'petNameChecked', refusal });
+  }
+
+  listWrappings(wrappingOptions: WrappingOptions): void {
+    this.#wrappingOptions = wrappingOptions;
+    this.#announce({ kind: 'wrappingsListed' });
   }
 
   completePurchase(): void {

@@ -6,12 +6,19 @@ import type {
   Purse,
   Warehouse,
   WarehouseFurniture,
+  WrappedGift,
 } from '@volt/world';
 import type { Accessor } from 'solid-js';
 import type { BadgeControls } from './badge-controls.ts';
+import type { ClubControls } from './club-controls.ts';
 import type { PetNames } from './companion-controls.ts';
+import type { FurniturePainterLoader } from './furniture-painter.ts';
 import type { GroupControls } from './group-controls.ts';
+import type { MarketplaceControls } from './marketplace-controls.ts';
+import type { RecyclerControls } from './recycler-controls.ts';
+import type { RoomEventControls } from './room-event-controls.ts';
 import type { RoomView } from './room-view.ts';
+import type { TargetedOfferControls } from './targeted-offer-controls.ts';
 
 export interface OfferDescription {
   readonly title: string;
@@ -20,6 +27,12 @@ export interface OfferDescription {
 }
 
 export type OfferDescriber = (offer: CatalogueOffer) => OfferDescription;
+
+export interface OfferTitle {
+  readonly offerId: number;
+  readonly title: string;
+  readonly iconUrl: string;
+}
 
 export interface ProductPreview {
   readonly show: (product: CatalogueProduct, groupLook: GroupLook | undefined) => void;
@@ -48,19 +61,28 @@ export interface CatalogueControls {
   readonly title: string;
   readonly warehouse?: WarehouseControls;
   readonly catalogue: Catalogue;
+  readonly club: ClubControls;
   readonly groups: GroupControls;
+  readonly market: MarketplaceControls;
   readonly purse: Purse;
+  readonly recycling: RecyclerControls;
+  readonly events: RoomEventControls;
+  readonly targeted: TargetedOfferControls;
   readonly badges: BadgeControls;
   readonly loadRecolorPalette: (typeId: number) => Promise<readonly string[]>;
   readonly requestCatalogue: () => void;
-  readonly openPage: (pageId: number) => void;
+  readonly openPage: (pageId: number, chosenOfferId?: number) => void;
   readonly buy: (purchase: Purchase) => void;
+  readonly requestWrappings: () => void;
+  readonly give: (gift: WrappedGift) => void;
+  readonly loadFurniturePainter: FurniturePainterLoader;
   readonly requestBreeds: (productCode: string) => void;
   readonly checkPetName: (name: string) => void;
   readonly loadPetNames: () => Promise<PetNames>;
   readonly loadFigureImage: RoomView['loadFigureImage'];
   readonly redeemVoucher: (code: string) => void;
   readonly loadOfferDescriber: () => Promise<OfferDescriber>;
+  readonly loadOfferTitles: () => Promise<readonly OfferTitle[]>;
   readonly openPreview: (container: Element) => ProductPreview;
   readonly locateImage: (path: string) => string;
 }

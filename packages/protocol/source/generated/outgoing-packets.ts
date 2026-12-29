@@ -1319,3 +1319,103 @@ export const encodeCloseRoom = (packet: {
     .writeInteger(packet.renaming)
     .writeInteger(packet.kicking)
     .finish();
+
+export const encodeRequestMarketplace = (): Uint8Array<ArrayBuffer> => new PacketWriter(3193).finish();
+
+export const encodeSearchMarketOffers = (packet: {
+  readonly lowestPrice: number;
+  readonly highestPrice: number;
+  readonly query: string;
+  readonly order: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(543)
+    .writeInteger(packet.lowestPrice)
+    .writeInteger(packet.highestPrice)
+    .writeString(packet.query)
+    .writeInteger(packet.order)
+    .finish();
+
+export const encodeBuyMarketOffer = (packet: { readonly offerId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1890).writeInteger(packet.offerId).finish();
+
+export const encodeCancelMarketOffer = (packet: { readonly offerId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3144).writeInteger(packet.offerId).finish();
+
+export const encodeRequestOwnMarketOffers = (): Uint8Array<ArrayBuffer> => new PacketWriter(1873).finish();
+
+export const encodePlaceMarketOffer = (packet: {
+  readonly price: number;
+  readonly furnitureKind: number;
+  readonly furnitureIds: readonly number[];
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3860)
+    .writeInteger(packet.price)
+    .writeInteger(packet.furnitureKind)
+    .writeIntegerList(packet.furnitureIds)
+    .finish();
+
+export const encodeCheckSelling = (): Uint8Array<ArrayBuffer> => new PacketWriter(3227).finish();
+
+export const encodeRequestMarketHistory = (packet: {
+  readonly furnitureKind: number;
+  readonly typeId: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(711).writeInteger(packet.furnitureKind).writeInteger(packet.typeId).finish();
+
+export const encodeRequestClub = (packet: { readonly name: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(928).writeString(packet.name).finish();
+
+export const encodeRequestClubOffers = (packet: { readonly windowId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3053).writeInteger(packet.windowId).finish();
+
+export const encodeRequestClubGifts = (): Uint8Array<ArrayBuffer> => new PacketWriter(3623).finish();
+
+export const encodeTakeClubGift = (packet: { readonly productCode: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2768).writeString(packet.productCode).finish();
+
+export const encodeRequestPayday = (): Uint8Array<ArrayBuffer> => new PacketWriter(642).finish();
+
+export const encodeRequestRecycler = (): Uint8Array<ArrayBuffer> => new PacketWriter(3998).finish();
+
+export const encodeRequestRecyclerPrizes = (): Uint8Array<ArrayBuffer> => new PacketWriter(3339).finish();
+
+export const encodeRecycle = (packet: { readonly furnitureIds: readonly number[] }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2923).writeIntegerList(packet.furnitureIds).finish();
+
+export const encodeRequestWrappings = (): Uint8Array<ArrayBuffer> => new PacketWriter(3711).finish();
+
+export const encodeRequestTargetedOffer = (): Uint8Array<ArrayBuffer> => new PacketWriter(1032).finish();
+
+export const encodeBuyTargetedOffer = (packet: {
+  readonly offerId: number;
+  readonly amount: number;
+}): Uint8Array<ArrayBuffer> => new PacketWriter(1938).writeInteger(packet.offerId).writeInteger(packet.amount).finish();
+
+export const encodeChangeTargetedOfferState = (packet: {
+  readonly offerId: number;
+  readonly trackingState: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3657).writeInteger(packet.offerId).writeInteger(packet.trackingState).finish();
+
+export const encodeRequestPromotableRooms = (): Uint8Array<ArrayBuffer> => new PacketWriter(210).finish();
+
+export const encodeRequestEventCategories = (): Uint8Array<ArrayBuffer> => new PacketWriter(2280).finish();
+
+export const encodeBuyRoomEvent = (packet: {
+  readonly pageId: number;
+  readonly offerId: number;
+  readonly roomId: number;
+  readonly name: string;
+  readonly isExtending: boolean;
+  readonly text: string;
+  readonly categoryId: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2264)
+    .writeInteger(packet.pageId)
+    .writeInteger(packet.offerId)
+    .writeInteger(packet.roomId)
+    .writeString(packet.name)
+    .writeBoolean(packet.isExtending)
+    .writeString(packet.text)
+    .writeInteger(packet.categoryId)
+    .finish();

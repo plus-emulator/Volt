@@ -1,0 +1,45 @@
+@layer components {
+  .fields {
+    display: grid;
+    gap: 0.5rem;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .message {
+    box-sizing: border-box;
+    inline-size: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: var(--radius-field);
+    background: var(--color-bubble);
+    color: inherit;
+    font: inherit;
+    font-size: 1rem;
+    resize: none;
+  }
+
+  .picture {
+    display: grid;
+    place-items: center;
+    block-size: 6rem;
+    border-radius: 0.25rem;
+    background: var(--color-field);
+  }
+
+  .shape {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .purchase {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    gap: 0.5rem;
+  }
+}

@@ -4,6 +4,8 @@ import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 import { readGroupLook } from './read-group-look.ts';
 
 const readOwnedFurniture = ({
+  canRecycle,
+  canSell,
   canStack,
   canTrade,
   category,
@@ -22,6 +24,8 @@ const readOwnedFurniture = ({
   groupLook: readGroupLook(state),
   canStack,
   canTrade,
+  canSell,
+  canRecycle,
 });
 
 const INVENTORY_PACKET_APPLIERS: PacketAppliers<Inventory> = {

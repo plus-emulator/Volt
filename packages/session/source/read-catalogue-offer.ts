@@ -1,0 +1,31 @@
+import type { CatalogueOffer as OfferEntry, CatalogueProduct as ProductEntry } from '@volt/protocol';
+import type { CatalogueOffer, CatalogueProduct } from '@volt/world';
+
+const PRODUCT_KINDS: ReadonlyMap<string, CatalogueProduct['kind']> = new Map([
+  ['s', 'floor'],
+  ['i', 'wall'],
+  ['e', 'effect'],
+  ['b', 'badge'],
+  ['r', 'bot'],
+  ['p', 'pet'],
+  ['habbicon', 'habbicon'],
+]);
+
+const readProducts = (entries: readonly ProductEntry[]): readonly CatalogueProduct[] =>
+  entries.flatMap((entry) => {
+    const kind = PRODUCT_KINDS.get(entry.kind);
+    return kind ? [{ ...entry, kind }] : [];
+  });
+
+export const readCatalogueOffer = (entry: OfferEntry): CatalogueOffer => ({
+  id: entry.id,
+  productCode: entry.productCode,
+  credits: entry.credits,
+  points: entry.points,
+  pointsType: entry.pointsType,
+  products: readProducts(entry.products),
+  clubLevel: entry.clubLevel,
+  canGift: entry.canGift,
+  canChooseQuantity: entry.canChooseQuantity,
+  imagePath: entry.imagePath,
+});

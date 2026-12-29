@@ -94,6 +94,7 @@ export class GroupCommands {
 
   readonly found = ({ badgePieces, ...group }: NewGroup): void => {
     this.#send(encodeFoundGroup({ ...group, badgeNumbers: writePieces(badgePieces) }));
+    this.requestOwn();
   };
 
   readonly join = (groupId: number): void => {

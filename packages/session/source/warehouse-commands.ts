@@ -26,8 +26,8 @@ export class WarehouseCommands {
     this.#send(encodeRequestCatalogue({ mode: WAREHOUSE_MODE }));
   }
 
-  openPage(pageId: number): void {
-    this.#send(encodeOpenCataloguePage({ pageId, offerId: NO_CHOSEN_OFFER, mode: WAREHOUSE_MODE }));
+  openPage(pageId: number, chosenOfferId = NO_CHOSEN_OFFER): void {
+    this.#send(encodeOpenCataloguePage({ pageId, offerId: chosenOfferId, mode: WAREHOUSE_MODE }));
   }
 
   placeOnFloor({ offerId, variant }: WarehouseOffer, { position, rotation }: FloorFurniture): void {

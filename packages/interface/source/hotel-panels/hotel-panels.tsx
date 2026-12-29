@@ -10,6 +10,7 @@ import type { Contributions } from '../contributions.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { FloorPreviewOpener } from '../floor-preview.ts';
 import type { GroupControls } from '../group-controls.ts';
+import type { MarketplaceControls } from '../marketplace-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
 import type { PreferenceControls } from '../preference-controls.ts';
@@ -22,14 +23,15 @@ import { HotelToolbar } from './hotel-toolbar.tsx';
 import { OpenFigure } from './open-figure.tsx';
 import { OpenFriends } from './open-friends.tsx';
 import { OpenProgress } from './open-progress.tsx';
+import { OpenInventory } from './open-inventory.tsx';
 import { OpenSettings } from './open-settings.tsx';
+import { OpenShop } from './open-shop.tsx';
+import { OpenTargetedOffer } from './open-targeted-offer.tsx';
 import { createOpenPanels } from './create-open-panels.ts';
 import type { PanelName, PanelRequest } from './panel-buttons.tsx';
 import { RoomPanels } from './room-panels.tsx';
 
-const CataloguePanel = lazy(() => import('../catalogue-panel/catalogue-panel.tsx'), { export: 'CataloguePanel' });
 const GroupsPanel = lazy(() => import('../groups-panel/groups-panel.tsx'), { export: 'GroupsPanel' });
-const InventoryPanel = lazy(() => import('../inventory-panel/inventory-panel.tsx'), { export: 'InventoryPanel' });
 const NavigatorPanel = lazy(() => import('../navigator-panel/navigator-panel.tsx'), { export: 'NavigatorPanel' });
 const SafetyPanel = lazy(() => import('../safety-panel/safety-panel.tsx'), { export: 'SafetyPanel' });
 
@@ -42,6 +44,7 @@ interface HotelPanelsProps {
   readonly contributions: Contributions;
   readonly friends: FriendsControls;
   readonly groups: GroupControls;
+  readonly market: MarketplaceControls;
   readonly navigation: NavigatorControls;
   readonly openFloorPreview: FloorPreviewOpener;
   readonly ownership: OwnershipControls;
@@ -71,16 +74,13 @@ export const HotelPanels = (props: HotelPanelsProps) => {
           <NavigatorPanel controls={props.navigation} onClose={() => toggle('navigator')} />
         </Show>
       </Loading>
-      <Loading>
-        <Show when={isOpen('catalogue') && !props.building.isCarrying()}>
-          <CataloguePanel controls={props.shop} onClose={() => toggle('catalogue')} />
-        </Show>
-      </Loading>
-      <Loading>
-        <Show when={isOpen('inventory') && !props.building.isCarrying()}>
-          <InventoryPanel {...props} loadFigureImage={props.view.loadFigureImage} onClose={() => toggle('inventory')} />
-        </Show>
-      </Loading>
+      <OpenShop
+        controls={props.shop}
+        isOpen={isOpen('catalogue') && !props.building.isCarrying()}
+        onClose={() => toggle('catalogue')}
+      />
+      <OpenTargetedOffer controls={props.shop} />
+      <OpenInventory {...props} isOpen={isOpen('inventory')} onClose={() => toggle('inventory')} />
       <OpenFigure controls={props.figure} isOpen={isOpen('figure')} onClose={() => toggle('figure')} />
       <OpenFriends {...props} isOpen={isOpen('friends')} onClose={() => toggle('friends')} />
       <OpenSettings

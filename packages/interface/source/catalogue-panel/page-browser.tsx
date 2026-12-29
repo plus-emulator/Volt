@@ -1,49 +1,45 @@
 import type { CatalogueNode } from '@volt/world';
-import { createSignal, For, Show } from 'solid-js';
-import { TextField } from '../text-field/text-field.tsx';
-import { type CataloguePath, searchPages } from './catalogue-path.ts';
+import { Loading, Show } from 'solid-js';
+import type { CatalogueControls } from '../catalogue-controls.ts';
+import type { CataloguePath } from './catalogue-path.ts';
+import { CatalogueSearch } from './catalogue-search.tsx';
 import styles from './page-browser.module.css';
 import { PageTree } from './page-tree.tsx';
 
 interface PageBrowserProps {
-  readonly nodes: readonly CatalogueNode[];
+  readonly tabs: readonly CatalogueNode[];
   readonly path: CataloguePath;
-  readonly locateImage: (path: string) => string;
-  readonly onOpen: (node: CatalogueNode) => void;
+  readonly searchedText: string;
+  readonly controls: CatalogueControls;
+  readonly onOpen: (node: CatalogueNode, chosenOfferId?: number) => void;
   readonly onCollapse: (path: CataloguePath) => void;
 }
 
 export const PageBrowser = (props: PageBrowserProps) => {
-  const [searchText, setSearchText] = createSignal('');
-  const wantedText = () => searchText().trim().toLowerCase();
+  const nodes = () => props.path[0]?.children ?? [];
   return (
-    <div class={styles['browser']}>
-      <TextField type="search" label="Search pages" onInput={setSearchText} />
-      <div class={styles['pages']}>
+    <Show when={nodes().length > 0 || props.searchedText !== ''}>
+      <div class={styles['browser']}>
         <Show
-          when={wantedText()}
+          when={props.searchedText}
           fallback={
             <PageTree
-              nodes={props.nodes}
+              nodes={nodes()}
               depth={1}
               path={props.path}
-              locateImage={props.locateImage}
+              locateImage={props.controls.locateImage}
               onOpen={props.onOpen}
               onCollapse={props.onCollapse}
             />
           }
         >
           {(text) => (
-            <For each={searchPages(props.nodes, text())} fallback={<p>No pages found.</p>}>
-              {(node) => (
-                <button class={styles['found']} type="button" onClick={() => props.onOpen(node)}>
-                  {node.title}
-                </button>
-              )}
-            </For>
+            <Loading fallback={<p>Searching…</p>}>
+              <CatalogueSearch nodes={props.tabs} text={text()} controls={props.controls} onOpen={props.onOpen} />
+            </Loading>
           )}
         </Show>
       </div>
-    </div>
+    </Show>
   );
 };

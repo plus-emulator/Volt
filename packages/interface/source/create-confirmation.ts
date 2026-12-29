@@ -1,0 +1,44 @@
+import { type Accessor, createSignal, onCleanup } from 'solid-js';
+
+type ConfirmationStage = 'choosing' | 'confirming' | 'waiting';
+
+export interface Confirmation {
+  readonly stage: Accessor<ConfirmationStage>;
+  readonly notice: Accessor<string>;
+  readonly ask: (refusal?: string) => void;
+  readonly cancel: () => void;
+  readonly send: (sendCommand: () => void) => void;
+  readonly settle: (notice: string) => void;
+}
+
+const ANSWER_TIMEOUT_MILLISECONDS = 10_000;
+
+export const createConfirmation = (silenceNotice: string): Confirmation => {
+  const [stage, setStage] = createSignal<ConfirmationStage>('choosing');
+  const [notice, setNotice] = createSignal('');
+  let answerTimer: ReturnType<typeof setTimeout> | undefined;
+
+  const settle = (message: string): void => {
+    if (answerTimer === undefined) return;
+    clearTimeout(answerTimer);
+    answerTimer = undefined;
+    setStage('choosing');
+    setNotice(message);
+  };
+  const ask = (refusal = ''): void => {
+    setNotice(refusal);
+    if (refusal === '') setStage('confirming');
+  };
+  const send = (sendCommand: () => void): void => {
+    setStage('waiting');
+    answerTimer = setTimeout(() => settle(silenceNotice), ANSWER_TIMEOUT_MILLISECONDS);
+    sendCommand();
+  };
+  const cancel = (): void => {
+    setStage('choosing');
+    setNotice('');
+  };
+
+  onCleanup(() => clearTimeout(answerTimer));
+  return { stage, notice, ask, cancel, send, settle };
+};

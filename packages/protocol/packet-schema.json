@@ -434,6 +434,63 @@
     "OccupiedTile": {
       "x": "integer",
       "y": "integer"
+    },
+    "MarketOffer": {
+      "id": "integer",
+      "state": "integer",
+      "furniture": "MarketFurniture",
+      "price": "integer",
+      "minutesLeft": "integer",
+      "averagePrice": "integer",
+      "offerCount": "integer"
+    },
+    "MarketDay": {
+      "dayOffset": "integer",
+      "averagePrice": "integer",
+      "soldCount": "integer"
+    },
+    "ClubOffer": {
+      "id": "integer",
+      "name": "string",
+      "isReserved": "boolean",
+      "credits": "integer",
+      "points": "integer",
+      "pointsType": "integer",
+      "isBest": "boolean",
+      "months": "integer",
+      "extraDays": "integer",
+      "canGift": "boolean",
+      "daysLeft": "integer",
+      "endYear": "integer",
+      "endMonth": "integer",
+      "endDay": "integer"
+    },
+    "ClubGiftRule": {
+      "offerId": "integer",
+      "isForClub": "boolean",
+      "neededDays": "integer",
+      "isUnlocked": "boolean"
+    },
+    "RecyclerProduct": {
+      "code": "string",
+      "amount": "integer",
+      "kind": "string",
+      "typeId": "integer"
+    },
+    "RecyclerLevel": {
+      "level": "integer",
+      "odds": "integer",
+      "products": "RecyclerProduct[]"
+    },
+    "PromotableRoom": {
+      "id": "integer",
+      "name": "string",
+      "isUnavailable": "boolean"
+    },
+    "EventCategory": {
+      "id": "integer",
+      "name": "string",
+      "canChoose": "boolean"
     }
   },
   "incoming": {
@@ -2335,6 +2392,196 @@
         "playerName": "string",
         "visits": "PastVisit[]"
       }
+    },
+    "marketplaceDescribed": {
+      "header": 2680,
+      "fields": {
+        "isOpen": "boolean",
+        "commission": "integer",
+        "tokenCredits": "integer",
+        "tokens": "integer",
+        "lowestPrice": "integer",
+        "highestPrice": "integer",
+        "offerHours": "integer",
+        "averageDays": "integer",
+        "feePercent": "integer",
+        "revenueLimit": "integer",
+        "halfFeePrice": "integer"
+      }
+    },
+    "marketOffersFound": {
+      "header": 2526,
+      "fields": {
+        "offers": "MarketOffer[]",
+        "offerCount": "integer"
+      }
+    },
+    "ownMarketOffersListed": {
+      "header": 2404,
+      "fields": {
+        "proceeds": "integer",
+        "offers": "OwnMarketOffer[]"
+      }
+    },
+    "marketHistoryDescribed": {
+      "header": 3760,
+      "fields": {
+        "averagePrice": "integer",
+        "offerCount": "integer",
+        "dayCount": "integer",
+        "days": "MarketDay[]",
+        "furnitureKind": "integer",
+        "typeId": "integer",
+        "lowestPrice": "integer",
+        "suggestedPrice": "integer"
+      }
+    },
+    "marketPurchaseAnswered": {
+      "header": 3793,
+      "fields": {
+        "answer": "integer",
+        "newOfferId": "integer",
+        "newPrice": "integer",
+        "offerId": "integer"
+      }
+    },
+    "marketOfferCancelled": {
+      "header": 2086,
+      "fields": {
+        "offerId": "integer",
+        "isCancelled": "boolean"
+      }
+    },
+    "sellingChecked": {
+      "header": 1483,
+      "fields": {
+        "answer": "integer",
+        "tokens": "integer"
+      }
+    },
+    "marketOfferAnswered": {
+      "header": 2243,
+      "fields": {
+        "answer": "integer"
+      }
+    },
+    "clubDescribed": {
+      "header": 3305,
+      "fields": {
+        "name": "string",
+        "daysLeft": "integer",
+        "periodsElapsed": "integer",
+        "monthsAhead": "integer",
+        "reason": "integer",
+        "hasEverJoined": "boolean",
+        "isReserved": "boolean",
+        "reservedDays": "integer",
+        "elapsedDays": "integer",
+        "minutesLeft": "integer",
+        "minutesSinceChange": "integer"
+      }
+    },
+    "clubOffersListed": {
+      "header": 2876,
+      "fields": {
+        "offers": "ClubOffer[]",
+        "windowId": "integer"
+      }
+    },
+    "clubGiftsListed": {
+      "header": 1271,
+      "fields": {
+        "daysUntilNext": "integer",
+        "availableCount": "integer",
+        "offers": "CatalogueOffer[]",
+        "rules": "ClubGiftRule[]"
+      }
+    },
+    "clubGiftTaken": {
+      "header": 2581,
+      "fields": {}
+    },
+    "paydayDescribed": {
+      "header": 3178,
+      "fields": {
+        "streakDays": "integer",
+        "joinedOn": "string",
+        "rewardShare": "double",
+        "missedCredits": "integer",
+        "rewardedCredits": "integer",
+        "spentCredits": "integer",
+        "streakBonus": "integer",
+        "spendingBonus": "integer",
+        "minutesUntilPayday": "integer"
+      }
+    },
+    "recyclerDescribed": {
+      "header": 447,
+      "fields": {
+        "status": "integer",
+        "secondsToWait": "integer"
+      }
+    },
+    "recyclingFinished": {
+      "header": 599,
+      "fields": {
+        "answer": "integer",
+        "boxId": "integer"
+      }
+    },
+    "recyclerPrizesListed": {
+      "header": 3658,
+      "fields": {
+        "levels": "RecyclerLevel[]"
+      }
+    },
+    "wrappingsListed": {
+      "header": 42,
+      "fields": {
+        "isOpen": "boolean",
+        "price": "integer",
+        "paidBoxTypeIds": "integer[]",
+        "boxNumbers": "integer[]",
+        "ribbonNumbers": "integer[]",
+        "freeBoxTypeIds": "integer[]"
+      }
+    },
+    "targetedOfferShown": {
+      "header": 1087,
+      "fields": {
+        "trackingState": "integer",
+        "id": "integer",
+        "identifier": "string",
+        "productCode": "string",
+        "credits": "integer",
+        "points": "integer",
+        "pointsType": "integer",
+        "limit": "integer",
+        "secondsLeft": "integer",
+        "title": "string",
+        "text": "string",
+        "imagePath": "string",
+        "iconPath": "string",
+        "type": "integer",
+        "productCodes": "string[]"
+      }
+    },
+    "targetedOfferMissing": {
+      "header": 2394,
+      "fields": {}
+    },
+    "promotableRoomsListed": {
+      "header": 1538,
+      "fields": {
+        "isOpen": "boolean",
+        "rooms": "PromotableRoom[]"
+      }
+    },
+    "eventCategoriesListed": {
+      "header": 2569,
+      "fields": {
+        "categories": "EventCategory[]"
+      }
     }
   },
   "outgoing": {
@@ -3868,6 +4115,136 @@
         "locking": "integer",
         "renaming": "integer",
         "kicking": "integer"
+      }
+    },
+    "requestMarketplace": {
+      "header": 3193,
+      "fields": {}
+    },
+    "searchMarketOffers": {
+      "header": 543,
+      "fields": {
+        "lowestPrice": "integer",
+        "highestPrice": "integer",
+        "query": "string",
+        "order": "integer"
+      }
+    },
+    "buyMarketOffer": {
+      "header": 1890,
+      "fields": {
+        "offerId": "integer"
+      }
+    },
+    "cancelMarketOffer": {
+      "header": 3144,
+      "fields": {
+        "offerId": "integer"
+      }
+    },
+    "requestOwnMarketOffers": {
+      "header": 1873,
+      "fields": {}
+    },
+    "placeMarketOffer": {
+      "header": 3860,
+      "fields": {
+        "price": "integer",
+        "furnitureKind": "integer",
+        "furnitureIds": "integer[]"
+      }
+    },
+    "checkSelling": {
+      "header": 3227,
+      "fields": {}
+    },
+    "requestMarketHistory": {
+      "header": 711,
+      "fields": {
+        "furnitureKind": "integer",
+        "typeId": "integer"
+      }
+    },
+    "requestClub": {
+      "header": 928,
+      "fields": {
+        "name": "string"
+      }
+    },
+    "requestClubOffers": {
+      "header": 3053,
+      "fields": {
+        "windowId": "integer"
+      }
+    },
+    "requestClubGifts": {
+      "header": 3623,
+      "fields": {}
+    },
+    "takeClubGift": {
+      "header": 2768,
+      "fields": {
+        "productCode": "string"
+      }
+    },
+    "requestPayday": {
+      "header": 642,
+      "fields": {}
+    },
+    "requestRecycler": {
+      "header": 3998,
+      "fields": {}
+    },
+    "requestRecyclerPrizes": {
+      "header": 3339,
+      "fields": {}
+    },
+    "recycle": {
+      "header": 2923,
+      "fields": {
+        "furnitureIds": "integer[]"
+      }
+    },
+    "requestWrappings": {
+      "header": 3711,
+      "fields": {}
+    },
+    "requestTargetedOffer": {
+      "header": 1032,
+      "fields": {}
+    },
+    "buyTargetedOffer": {
+      "header": 1938,
+      "fields": {
+        "offerId": "integer",
+        "amount": "integer"
+      }
+    },
+    "changeTargetedOfferState": {
+      "header": 3657,
+      "fields": {
+        "offerId": "integer",
+        "trackingState": "integer"
+      }
+    },
+    "requestPromotableRooms": {
+      "header": 210,
+      "fields": {}
+    },
+    "requestEventCategories": {
+      "header": 2280,
+      "fields": {}
+    },
+    "buyRoomEvent": {
+      "header": 2264,
+      "fields": {
+        "pageId": "integer",
+        "offerId": "integer",
+        "roomId": "integer",
+        "name": "string",
+        "isExtending": "boolean",
+        "text": "string",
+        "categoryId": "integer"
       }
     }
   }

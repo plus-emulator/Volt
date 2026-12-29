@@ -7,9 +7,9 @@ interface CatalogueVisit {
   readonly tabs: Accessor<readonly CatalogueNode[]>;
   readonly page: Accessor<CataloguePage | undefined>;
   readonly path: Accessor<CataloguePath>;
-  readonly follow: (path: CataloguePath) => void;
+  readonly follow: (path: CataloguePath, chosenOfferId?: number) => void;
   readonly collapse: (path: CataloguePath) => void;
-  readonly open: (isWanted: (node: CatalogueNode) => boolean) => void;
+  readonly open: (isWanted: (node: CatalogueNode) => boolean, chosenOfferId?: number) => void;
 }
 
 export const followCatalogue = ({ catalogue, openPage, requestCatalogue }: CatalogueControls): CatalogueVisit => {
@@ -17,14 +17,14 @@ export const followCatalogue = ({ catalogue, openPage, requestCatalogue }: Catal
   const [page, setPage] = createSignal(catalogue.page);
   const [path, setPath] = createSignal<CataloguePath>([]);
 
-  const follow = (newPath: CataloguePath): void => {
+  const follow = (newPath: CataloguePath, chosenOfferId?: number): void => {
     const pageId = newPath.at(-1)?.pageId ?? 0;
     setPath(newPath);
-    if (pageId > 0) openPage(pageId);
+    if (pageId > 0) openPage(pageId, chosenOfferId);
   };
-  const open = (isWanted: (node: CatalogueNode) => boolean): void => {
+  const open = (isWanted: (node: CatalogueNode) => boolean, chosenOfferId?: number): void => {
     const wantedPath = findPath(catalogue.nodes ?? [], isWanted);
-    if (wantedPath) follow(wantedPath);
+    if (wantedPath) follow(wantedPath, chosenOfferId);
   };
   const showNodes = (): void => {
     const shownTabs = listVisibleChildren(catalogue.nodes ?? []);

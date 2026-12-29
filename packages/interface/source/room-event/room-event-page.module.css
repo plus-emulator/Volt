@@ -1,0 +1,19 @@
+@layer components {
+  .page {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-inline-size: 0;
+    overflow-y: auto;
+  }
+
+  .fields {
+    display: grid;
+    gap: 0.5rem;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+}

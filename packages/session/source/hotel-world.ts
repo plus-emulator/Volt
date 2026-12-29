@@ -3,10 +3,12 @@ import type {
   Catalogue,
   ChatHistory,
   Closet,
+  Club,
   Companions,
   FurnitureContents,
   Inventory,
   Music,
+  Marketplace,
   Navigator,
   Ownership,
   Player,
@@ -14,6 +16,11 @@ import type {
   Preferences,
   Profile,
   StaffDesk,
+  Purse,
+  Recycler,
+  Room,
+  RoomEvents,
+  TargetedOffers,
   Trade,
   Warehouse,
   Wired,
@@ -35,11 +42,13 @@ export interface HotelWorld
   readonly badges: Badges;
   readonly catalogue: Catalogue;
   readonly chatHistory: ChatHistory;
+  readonly club: Club;
   readonly closet: Closet;
   readonly companions: Companions;
   readonly contents: FurnitureContents;
   readonly inventory: Inventory;
   readonly music: Music;
+  readonly marketplace: Marketplace;
   readonly navigator: Navigator;
   readonly ownership: Ownership;
   readonly player: Player;
@@ -47,6 +56,11 @@ export interface HotelWorld
   readonly preferences: Preferences;
   readonly profile: Profile;
   readonly staffDesk: StaffDesk;
+  readonly purse: Purse;
+  readonly recycler: Recycler;
+  readonly room: Room;
+  readonly roomEvents: RoomEvents;
+  readonly targetedOffers: TargetedOffers;
   readonly trade: Trade;
   readonly warehouse: Warehouse;
   readonly wired: Wired;

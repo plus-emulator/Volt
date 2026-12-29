@@ -5,5 +5,6 @@
   "imageUrl": "/assets/images",
   "soundUrl": "/assets/sounds",
   "sampleUrl": "/assets/samples",
-  "pluginUrls": []
+  "pluginUrls": [],
+  "recycler": { "slotCount": 8, "ducketPrice": 10 }
 }

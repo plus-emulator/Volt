@@ -211,3 +211,14 @@ Use these words in names. Do not use the words in the last column for the same t
 | entry tile      | The tile behind the door, where visitors appear    | door position      |
 | floor plan      | The tiles of a room with their heights             | heightmap, layout  |
 | brush           | What pressing a tile does in the floor editor      | tool, mode         |
+| marketplace     | Where players sell furniture to each other         | auction, bazaar    |
+| market offer    | Furniture that a player sells in the marketplace   | listing, sale      |
+| fee             | What the marketplace keeps of a price              | tax, commission    |
+| proceeds        | Credits from sold market offers, not collected yet | earnings, income   |
+| membership      | The time for which a player is in the club         | subscription       |
+| payday          | The day the club pays some spent credits back      | kickback           |
+| recycler        | Turns furniture into a box with a prize            | ecotron            |
+| prize           | What a recycler box can hold                       | reward             |
+| prize level     | The prizes that share one chance                   | tier               |
+| room event      | A paid notice that something happens in a room     | room ad, promotion |
+| targeted offer  | An offer the hotel shows without being asked       | special, deal      |

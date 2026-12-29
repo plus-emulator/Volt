@@ -1,7 +1,10 @@
 import type { FoundingOptions, GroupInvitationPolicy, GroupLook, GroupPage, RoomGroup } from './group.ts';
 import type { BadgeKit } from './group-badge.ts';
 
-export interface OwnGroup extends RoomGroup, GroupLook {}
+export interface OwnGroup extends RoomGroup, GroupLook {
+  readonly hasForum: boolean;
+  readonly isOwner: boolean;
+}
 
 export class Groups {
   #own: readonly OwnGroup[] | undefined;

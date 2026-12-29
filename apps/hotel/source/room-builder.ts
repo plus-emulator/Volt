@@ -114,7 +114,7 @@ export class RoomBuilder {
 
   #dropOnFloor(furniture: FloorFurniture): void {
     const { session } = this.#options;
-    if (this.#warehouseFurniture) session.warehouse.placeOnFloor(this.#warehouseFurniture, furniture);
+    if (this.#warehouseFurniture) session.shop.warehouse.placeOnFloor(this.#warehouseFurniture, furniture);
     else if (this.#placedFurniture) session.furniture.placeOnFloor(furniture);
     else {
       this.stopCarrying();
@@ -124,7 +124,7 @@ export class RoomBuilder {
 
   #dropOnWall(furniture: WallFurniture): void {
     const { session } = this.#options;
-    if (this.#warehouseFurniture) session.warehouse.hang(this.#warehouseFurniture, furniture);
+    if (this.#warehouseFurniture) session.shop.warehouse.hang(this.#warehouseFurniture, furniture);
     else if (this.#placedFurniture) session.furniture.hang(furniture);
     else {
       this.stopCarrying();

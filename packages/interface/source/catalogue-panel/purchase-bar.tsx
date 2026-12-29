@@ -14,19 +14,25 @@ interface PurchaseBarProps {
   readonly page: CataloguePage;
   readonly offer: CatalogueOffer;
   readonly controls: CatalogueControls;
-  readonly groupChoice: GroupChoice | undefined;
+  readonly groupChoice?: GroupChoice | undefined;
+  readonly successNotice?: string;
 }
 
 export const PurchaseBar = (props: PurchaseBarProps) => {
-  const purchase = createPurchase(props.controls, { pageId: props.page.id, offer: props.offer });
-  const [chosenQuantity, setQuantity] = createSignal(1);
+  const purchase = createPurchase(props.controls, {
+    pageId: props.page.id,
+    offer: props.offer,
+    successNotice: props.successNotice,
+  });
+  const [quantity, setQuantity] = createSignal(1);
   const [typedRequest, setTypedRequest] = createSignal('');
   const { catalogue } = props.controls;
   const recipientName = followSource(catalogue, (source) => source.recipientName);
-  const quantity = () => (recipientName() ? 1 : chosenQuantity());
-  const isGiftRefused = () => recipientName() !== '' && !props.offer.canGift;
   const request = () => (props.groupChoice ? String(props.groupChoice.group()?.id ?? '') : typedRequest());
   const isRequestNeeded = () => hasRequestField(props.page.layout) || props.groupChoice !== undefined;
+  const canStart = () => !isRequestNeeded() || request() !== '';
+  const isChoosing = () => purchase.stage() === 'choosing';
+  const orderGift = (): void => catalogue.orderGift({ pageId: props.page.id, offer: props.offer, request: request() });
 
   return (
     <>
@@ -38,23 +44,21 @@ export const PurchaseBar = (props: PurchaseBarProps) => {
       />
       <PurchaseFooter
         purchase={purchase}
-        notice={isGiftRefused() ? 'This cannot be given as a gift.' : purchase.notice()}
+        notice={purchase.notice()}
         price={priceOffer(props.offer, quantity())}
-        canStart={(!isRequestNeeded() || request() !== '') && !isGiftRefused()}
+        canStart={canStart()}
         locateImage={props.controls.locateImage}
         onStart={() => purchase.start(quantity())}
         onConfirm={() => purchase.confirm({ quantity: quantity(), request: request() })}
       >
         <Show when={props.groupChoice}>{(choice) => <GroupField choice={choice()} />}</Show>
-        <Show when={recipientName()}>
-          {(name) => (
-            <PushButton label={`Buy for yourself instead of ${name()}`} onPress={() => catalogue.chooseRecipient('')}>
-              A gift for {name()} ×
-            </PushButton>
-          )}
+        <Show when={props.offer.canGift && !props.groupChoice && isChoosing()}>
+          <PushButton isDisabled={!canStart()} onPress={orderGift}>
+            {recipientName() ? `Give to ${recipientName()}` : 'Give'}
+          </PushButton>
         </Show>
-        <Show when={props.offer.canChooseQuantity && !recipientName()}>
-          <QuantityField quantity={quantity()} isDisabled={purchase.stage() !== 'choosing'} onChange={setQuantity} />
+        <Show when={props.offer.canChooseQuantity}>
+          <QuantityField quantity={quantity()} isDisabled={!isChoosing()} onChange={setQuantity} />
         </Show>
       </PurchaseFooter>
     </>

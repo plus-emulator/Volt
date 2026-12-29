@@ -28,7 +28,9 @@ const OfferTeaser = (props: Pick<OfferBrowserProps, 'page'> & Pick<CatalogueCont
 );
 
 export const OfferBrowser = (props: OfferBrowserProps) => {
-  const [offer, setOffer] = createSignal<CatalogueOffer>();
+  const [offer, setOffer] = createSignal<CatalogueOffer | undefined>(() =>
+    props.page.offers.find(({ id }) => id === props.page.chosenOfferId),
+  );
   const describer = createMemo(() => props.controls.loadOfferDescriber());
   return (
     <div class={styles['browser']}>

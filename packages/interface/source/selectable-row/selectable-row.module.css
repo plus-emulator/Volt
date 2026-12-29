@@ -1,0 +1,25 @@
+@layer components {
+  .row {
+    inline-size: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--color-field-hovered);
+    }
+
+    &[aria-pressed="true"] {
+      background: var(--color-own-message);
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+      outline-offset: -0.125rem;
+    }
+  }
+}

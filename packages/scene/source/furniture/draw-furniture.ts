@@ -1,4 +1,4 @@
-import { PLAIN_FURNITURE } from '@volt/world';
+import { type FloorFurniture, PLAIN_FURNITURE } from '@volt/world';
 import { mergeImages } from '../avatar/merge-images.ts';
 import type { SpriteImage } from '../sprite.ts';
 import { composeFurniture } from './compose-furniture.ts';
@@ -14,12 +14,15 @@ export const listStates = ({ animations }: FurnitureArt): readonly number[] =>
     .filter((state) => state < FIRST_TRANSITION)
     .toSorted((first, second) => first - second);
 
-export const drawFurniture = (look: FurnitureLook, rotation: number, state: string): readonly SpriteImage[] =>
+export const drawFurniture = (
+  look: FurnitureLook,
+  { rotation, state, wrapping }: Pick<FloorFurniture, 'rotation' | 'state' | 'wrapping'>,
+): readonly SpriteImage[] =>
   composeFurniture({
     ...look,
     kind: 'floor',
     picture: undefined,
-    furniture: { ...PLAIN_FURNITURE, id: 0, typeId: 0, rotation, state, position: { x: 0, y: 0, z: 0 } },
+    furniture: { ...PLAIN_FURNITURE, id: 0, typeId: 0, rotation, state, wrapping, position: { x: 0, y: 0, z: 0 } },
     animation: look.art.animations.get(readStateNumber(state)),
     elapsedFrames: FRAMES_UNTIL_SETTLED,
     opacity: 1,

@@ -26,6 +26,8 @@ const readSide = ({ accountId, credits, furniture }: TradeSideEntry): TradeSide 
     groupLook: readGroupLook(state),
     canStack,
     canTrade: true,
+    canSell: false,
+    canRecycle: false,
   })),
 });
 

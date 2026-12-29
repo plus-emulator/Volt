@@ -21,7 +21,6 @@ import type { PluginMessage } from '@volt/world';
 import { applyPacket } from './apply-packet.ts';
 import { AvatarCommands } from './avatar-commands.ts';
 import { BadgeCommands } from './badge-commands.ts';
-import { CatalogueCommands } from './catalogue-commands.ts';
 import { ContentsCommands } from './contents-commands.ts';
 import { FigureCommands } from './figure-commands.ts';
 import { CompanionCommands } from './companion-commands.ts';
@@ -40,9 +39,9 @@ import { PreferenceCommands } from './preference-commands.ts';
 import { ProfileCommands } from './profile-commands.ts';
 import { ProgressCommands } from './progress-commands.ts';
 import { SafetyCommands } from './safety-commands.ts';
+import { ShopCommands } from './shop-commands.ts';
 import { StaffCommands } from './staff-commands.ts';
 import { TradeCommands } from './trade-commands.ts';
-import { WarehouseCommands } from './warehouse-commands.ts';
 import { WorkbenchCommands } from './workbench-commands.ts';
 import { WiredCommands } from './wired-commands.ts';
 
@@ -63,7 +62,6 @@ interface SessionOptions {
 export class HotelSession {
   readonly avatar: AvatarCommands;
   readonly badges: BadgeCommands;
-  readonly catalogue: CatalogueCommands;
   readonly contents: ContentsCommands;
   readonly figure: FigureCommands;
   readonly companions: CompanionCommands;
@@ -80,9 +78,9 @@ export class HotelSession {
   readonly profile: ProfileCommands;
   readonly progress: ProgressCommands;
   readonly safety: SafetyCommands;
+  readonly shop: ShopCommands;
   readonly staff: StaffCommands;
   readonly trade: TradeCommands;
-  readonly warehouse: WarehouseCommands;
   readonly workbench: WorkbenchCommands;
   readonly wired: WiredCommands;
   readonly #options: SessionOptions;
@@ -97,7 +95,6 @@ export class HotelSession {
     const send: PacketSender = (packet) => this.#socket.send(packet);
     this.avatar = new AvatarCommands(options.world.player, send);
     this.badges = new BadgeCommands(send);
-    this.catalogue = new CatalogueCommands(send);
     this.contents = new ContentsCommands(options.world.contents, send);
     this.figure = new FigureCommands(send);
     this.companions = new CompanionCommands(options.world, send);
@@ -114,9 +111,9 @@ export class HotelSession {
     this.profile = new ProfileCommands(send);
     this.progress = new ProgressCommands(options.world.progress, send);
     this.safety = new SafetyCommands(options.world, send);
+    this.shop = new ShopCommands(options.world, send);
     this.staff = new StaffCommands(options.world.staffDesk, send);
     this.trade = new TradeCommands(send);
-    this.warehouse = new WarehouseCommands(options.world.warehouse, send);
     this.workbench = new WorkbenchCommands(options.world.contents, send);
     this.wired = new WiredCommands(options.world.wired, send);
     this.#socket.binaryType = 'arraybuffer';
@@ -232,8 +229,8 @@ export class HotelSession {
   }
 
   #refreshCatalogue(): void {
-    if (this.#options.world.catalogue.nodes) this.catalogue.request();
-    if (this.#options.world.warehouse.stock.nodes) this.warehouse.request();
+    if (this.#options.world.catalogue.nodes) this.shop.catalogue.request();
+    if (this.#options.world.warehouse.stock.nodes) this.shop.warehouse.request();
   }
 
   #changeStatus(status: SessionStatus): void {

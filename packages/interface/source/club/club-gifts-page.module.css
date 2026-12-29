@@ -1,0 +1,23 @@
+@layer components {
+  .gifts {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-inline-size: 0;
+    min-block-size: 0;
+  }
+
+  .rows {
+    flex: 1;
+    min-block-size: 6rem;
+    border-radius: 0.25rem;
+    background: var(--color-field);
+  }
+
+  .buttons {
+    display: flex;
+    justify-content: end;
+    gap: 0.5rem;
+  }
+}

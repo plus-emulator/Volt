@@ -1,38 +1,22 @@
-import type { CatalogueOffer as OfferEntry, CatalogueProduct as ProductEntry } from '@volt/protocol';
-import type {
-  Catalogue,
-  CatalogueOffer,
-  CatalogueProduct,
-  PetNameRefusal,
-  PurchaseRefusal,
-  Warehouse,
-} from '@volt/world';
+import type { Catalogue, PetNameRefusal, PurchaseRefusal, Warehouse } from '@volt/world';
 import { WAREHOUSE_MODE } from './catalogue-modes.ts';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { readCatalogueOffer } from './read-catalogue-offer.ts';
 
 interface CatalogueWorld {
   readonly catalogue: Catalogue;
   readonly warehouse: Warehouse;
 }
 
-const PRODUCT_KINDS: ReadonlyMap<string, CatalogueProduct['kind']> = new Map([
-  ['s', 'floor'],
-  ['i', 'wall'],
-  ['e', 'effect'],
-  ['b', 'badge'],
-  ['r', 'bot'],
-  ['p', 'pet'],
-  ['habbicon', 'habbicon'],
-]);
-
-const REFUSALS_BY_NUMBER: readonly PurchaseRefusal[] = [
-  'unavailable',
-  'rejected',
-  'credits',
-  'points',
-  'owned',
-  'undelivered',
-];
+const REFUSALS_BY_NUMBER: Readonly<Record<number, PurchaseRefusal>> = {
+  0: 'unavailable',
+  1: 'rejected',
+  2: 'credits',
+  3: 'points',
+  4: 'owned',
+  5: 'undelivered',
+  13: 'blocked',
+};
 
 const PET_NAME_REFUSALS: Readonly<Record<number, PetNameRefusal['reason']>> = {
   1: 'tooLong',
@@ -41,38 +25,20 @@ const PET_NAME_REFUSALS: Readonly<Record<number, PetNameRefusal['reason']>> = {
   4: 'forbiddenWords',
 };
 
-const readProducts = (entries: readonly ProductEntry[]): readonly CatalogueProduct[] =>
-  entries.flatMap((entry) => {
-    const kind = PRODUCT_KINDS.get(entry.kind);
-    return kind ? [{ ...entry, kind }] : [];
-  });
-
-const readOffer = (entry: OfferEntry): CatalogueOffer => ({
-  id: entry.id,
-  productCode: entry.productCode,
-  credits: entry.credits,
-  points: entry.points,
-  pointsType: entry.pointsType,
-  products: readProducts(entry.products),
-  clubLevel: entry.clubLevel,
-  canGift: entry.canGift,
-  canChooseQuantity: entry.canChooseQuantity,
-  imagePath: entry.imagePath,
-});
-
 const chooseCatalogue = ({ catalogue, warehouse }: CatalogueWorld, mode: string): Catalogue =>
   mode === WAREHOUSE_MODE ? warehouse.stock : catalogue;
 
 const CATALOGUE_PACKET_APPLIERS: PacketAppliers<CatalogueWorld> = {
   catalogueListed: (world, { mode, root }) => chooseCatalogue(world, mode).receiveNodes(root.children),
-  cataloguePageOpened: (world, { images, layout, mode, offers, pageId, promotions, texts }) =>
+  cataloguePageOpened: (world, { chosenOfferId, images, layout, mode, offers, pageId, promotions, texts }) =>
     chooseCatalogue(world, mode).openPage({
       id: pageId,
       layout,
       images,
       texts,
       promotions,
-      offers: offers.map(readOffer),
+      offers: offers.map(readCatalogueOffer),
+      chosenOfferId,
     }),
   breedsListed: ({ catalogue }, { breeds, productCode }) =>
     catalogue.listBreeds(
@@ -88,6 +54,7 @@ const CATALOGUE_PACKET_APPLIERS: PacketAppliers<CatalogueWorld> = {
   recipientUnknown: ({ catalogue }) => catalogue.refusePurchase('recipient'),
   giftUnaffordable: ({ catalogue }, { isMissingCredits }) =>
     catalogue.refusePurchase(isMissingCredits ? 'credits' : 'points'),
+  wrappingsListed: ({ catalogue }, options) => catalogue.listWrappings(options),
   voucherAccepted: ({ catalogue }) => catalogue.answerVoucher(true),
   voucherRefused: ({ catalogue }) => catalogue.answerVoucher(false),
 };

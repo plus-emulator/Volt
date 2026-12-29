@@ -4,6 +4,7 @@ export type {
   CatalogueControls,
   OfferDescriber,
   OfferDescription,
+  OfferTitle,
   ProductPreview,
   WarehouseCatalogueControls,
   WarehouseControls,
@@ -45,10 +46,12 @@ export {
   type RewardDescription,
   type RewardSources,
 } from './load-reward-describer.ts';
+export type { MarketplaceControls } from './marketplace-controls.ts';
 export type { NavigatorControls } from './navigator-controls.ts';
 export type { PreferenceControls } from './preference-controls.ts';
 export type { ProfileControls } from './profile-controls.ts';
 export type { ProgressControls, ProgressDescriber } from './progress-controls.ts';
+export type { RecyclerControls, RecyclerSettings } from './recycler-controls.ts';
 export type { AreaGesture, HighlightColor, RoomPicking } from './room-picking.ts';
 export type { LampSettings, RoomLighting } from './room-lighting.ts';
 export type { RoomSelection } from './room-selection.ts';

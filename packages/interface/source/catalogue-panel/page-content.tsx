@@ -3,11 +3,12 @@ import { Match, Show, Switch } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { FrontPage } from './front-page.tsx';
-import { GroupOfferBrowser } from './group-offer-browser.tsx';
+import { GROUP_OFFER_LAYOUTS, GroupOfferBrowser } from './group-offer-browser.tsx';
 import { OfferBrowser } from './offer-browser.tsx';
 import styles from './page-content.module.css';
 import { PetOrder } from './pet-order.tsx';
 import { readPlainText } from './read-plain-text.ts';
+import { hasServicePage, ServicePage } from './service-page.tsx';
 
 interface PageContentProps {
   readonly page: CataloguePage;
@@ -15,7 +16,6 @@ interface PageContentProps {
   readonly onOpenLink: (link: string) => void;
 }
 
-const GROUP_FURNITURE_LAYOUT = 'guild_custom_furni';
 const GROUP_FOUNDING_LAYOUT = 'guild_frontpage';
 const PET_LAYOUT = 'pets';
 const FRONT_PAGE_LAYOUTS = new Set(['frontpage', 'frontpage4', 'frontpage_featured']);
@@ -28,10 +28,13 @@ export const PageContent = (props: PageContentProps) => {
       <Match when={FRONT_PAGE_LAYOUTS.has(props.page.layout)}>
         <FrontPage page={props.page} controls={props.controls} onOpenLink={props.onOpenLink} />
       </Match>
+      <Match when={hasServicePage(props.page)}>
+        <ServicePage page={props.page} controls={props.controls} />
+      </Match>
       <Match when={petOffer()} keyed>
         {(offer) => <PetOrder page={props.page} offer={offer} controls={props.controls} />}
       </Match>
-      <Match when={props.page.layout === GROUP_FURNITURE_LAYOUT}>
+      <Match when={GROUP_OFFER_LAYOUTS.has(props.page.layout)}>
         <GroupOfferBrowser page={props.page} controls={props.controls} />
       </Match>
       <Match when={props.page.offers.length > 0}>
