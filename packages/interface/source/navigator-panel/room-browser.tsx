@@ -8,11 +8,12 @@ import { RoomSections } from './room-sections.tsx';
 import { SavedSearches } from './saved-searches.tsx';
 import { SearchBar } from './search-bar.tsx';
 
+const EVENTS_CATEGORY = 'roomads_view';
 const TYPING_PAUSE_MILLISECONDS = 250;
 const CATEGORIES = [
   { value: 'official_view', title: 'Public' },
   { value: 'hotel_view', title: 'All rooms' },
-  { value: 'roomads_view', title: 'Events' },
+  { value: EVENTS_CATEGORY, title: 'Events' },
   { value: 'myworld_view', title: 'My world' },
 ];
 
@@ -49,7 +50,13 @@ export const RoomBrowser = (props: RoomBrowserProps) => {
             nameCategory={(category) => CATEGORIES.find(({ value }) => value === category)?.title}
           />
           <Show when={findShownRooms()} fallback={<p>Loading rooms…</p>}>
-            {(shownRooms) => <RoomSections sections={shownRooms().sections} controls={props.controls} />}
+            {(shownRooms) => (
+              <RoomSections
+                sections={shownRooms().sections}
+                hasEventNames={shownRooms().category === EVENTS_CATEGORY}
+                controls={props.controls}
+              />
+            )}
           </Show>
         </div>
         <NavigatorFooter {...props} />

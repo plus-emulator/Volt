@@ -1,4 +1,4 @@
-import type { RoomSection } from '@volt/world';
+import type { RoomListing, RoomSection } from '@volt/world';
 import { For } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
@@ -8,6 +8,7 @@ import { SectionButtons } from './section-buttons.tsx';
 
 interface RoomSectionsProps {
   readonly sections: readonly RoomSection[];
+  readonly hasEventNames: boolean;
   readonly controls: NavigatorControls;
 }
 
@@ -26,6 +27,7 @@ export const RoomSections = (props: RoomSectionsProps) => {
   const foldedSections = followSource(navigator, (source) => source.foldedSections);
   const isFolded = ({ code }: RoomSection): boolean => foldedSections().has(code);
   const findFilledSections = () => props.sections.filter(({ rooms }) => rooms.length > 0);
+  const nameRoom = ({ event, name }: RoomListing): string => (props.hasEventNames && event?.name) || name;
   return (
     <For each={findFilledSections()} fallback={<p>No rooms found.</p>}>
       {(section) => (
@@ -42,7 +44,12 @@ export const RoomSections = (props: RoomSectionsProps) => {
             <For each={section.rooms}>
               {(listing) => (
                 <li>
-                  <RoomRow listing={listing} hasPicture={section.hasPictures} controls={props.controls} />
+                  <RoomRow
+                    listing={listing}
+                    title={nameRoom(listing)}
+                    hasPicture={section.hasPictures}
+                    controls={props.controls}
+                  />
                 </li>
               )}
             </For>

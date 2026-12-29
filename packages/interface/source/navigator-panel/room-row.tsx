@@ -9,6 +9,7 @@ import styles from './room-row.module.css';
 
 interface RoomRowProps {
   readonly listing: RoomListing;
+  readonly title: string;
   readonly hasPicture: boolean;
   readonly controls: NavigatorControls;
 }
@@ -54,7 +55,7 @@ export const RoomRow = (props: RoomRowProps) => {
               url={props.listing.picturePath && locatePicture(props.listing.picturePath)}
             />
           </Show>
-          <span class={styles['name']}>{props.listing.event?.name || props.listing.name}</span>
+          <span class={styles['name']}>{props.title}</span>
           <span class={styles['owner']}>{props.listing.ownerName}</span>
           <Show when={props.listing.group}>
             {(group) => <ArtIcon name="group-room" title={`Room of ${group().name}`} />}
