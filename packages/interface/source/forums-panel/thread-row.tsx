@@ -15,8 +15,8 @@ interface ThreadRowProps {
 const describeThread = (thread: ForumThread): string =>
   [
     thread.title !== '' && describeModeration(thread),
-    `By ${thread.authorName}`,
-    `last message by ${thread.lastAuthorName}, ${describeMoment(thread.lastMessageAt)}`,
+    thread.authorName && `By ${thread.authorName}`,
+    `last message${thread.lastAuthorName && ` by ${thread.lastAuthorName}`}, ${describeMoment(thread.lastMessageAt)}`,
   ]
     .filter(Boolean)
     .join(' · ');
