@@ -1,5 +1,6 @@
 import type { Progress } from '@volt/world';
-import { type Element as SolidElement, Show } from 'solid-js';
+import { type Element as SolidElement, Loading, lazy, Show } from 'solid-js';
+import { followSource } from '../follow-source.ts';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import type { ContributionList } from '../contribution-list.ts';
@@ -23,8 +24,13 @@ interface PurseCardProps {
 }
 
 const NO_PLACE = {};
+const MysteryKeys = lazy(() => import('../mystery-keys/mystery-keys.tsx'), { export: 'MysteryKeys' });
 
 export const PurseCard = (props: PurseCardProps) => {
+  const hasMysteryKeys = followSource(
+    props.controls.purse,
+    ({ mysteryKeys }) => mysteryKeys.boxColor !== '' || mysteryKeys.keyColor !== '',
+  );
   return (
     <div class={styles['corner']}>
       <div class={styles['purse']}>
@@ -48,6 +54,11 @@ export const PurseCard = (props: PurseCardProps) => {
         </div>
       </div>
       <SeasonalBalances purse={props.controls.purse} locateImage={props.controls.locateImage} />
+      <Show when={hasMysteryKeys()}>
+        <Loading>
+          <MysteryKeys purse={props.controls.purse} />
+        </Loading>
+      </Show>
       {props.children}
       <PlacedParts parts={props.parts} place={NO_PLACE} />
     </div>

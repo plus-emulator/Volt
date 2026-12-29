@@ -252,4 +252,11 @@ export const PANEL_ART: readonly PanelArt[] = [
       { name: 'club-credits', sheet: 'hc_center_hc_center_icon_credits' },
     ],
   },
+  {
+    fileName: 'mystery-keys.css',
+    bundle: WINDOW_BUNDLE,
+    icons: ['box_base', 'box_overlay', 'key_base', 'key_overlay', 'box_small', 'key_small', 'tracker_border'].map(
+      (part) => ({ name: `mystery-${part.replace('_', '-')}`, sheet: `mysterybox_${part}` }),
+    ),
+  },
 ];

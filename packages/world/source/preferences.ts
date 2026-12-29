@@ -47,6 +47,7 @@ export class Preferences extends Subscribable {
   #isIgnoringInvitations = false;
   #onlineNotice: OnlineNotice = 'everyone';
   #isCameraStill = false;
+  #hasHiddenBubbles = false;
   #chatDisplay: ChatDisplay = { bubbleWidth: 'normal', isLineByLine: false, speed: 'normal', textSize: 0 };
   #allowedBubbleStyles: ReadonlySet<number> = new Set();
   #bubbleStyle: number | undefined;
@@ -116,6 +117,15 @@ export class Preferences extends Subscribable {
 
   chooseOnlineNotice(onlineNotice: OnlineNotice): void {
     this.#onlineNotice = onlineNotice;
+    this.announce();
+  }
+
+  get hasHiddenBubbles(): boolean {
+    return this.#hasHiddenBubbles;
+  }
+
+  hideBubbles(isHidden: boolean): void {
+    this.#hasHiddenBubbles = isHidden;
     this.announce();
   }
 

@@ -6,8 +6,14 @@ export interface Price {
   readonly pointsType: number;
 }
 
+export interface MysteryKeys {
+  readonly boxColor: string;
+  readonly keyColor: string;
+}
+
 export class Purse extends Subscribable {
   #credits = 0;
+  #mysteryKeys: MysteryKeys = { boxColor: '', keyColor: '' };
   #points: ReadonlyMap<number, number> = new Map();
 
   get credits(): number {
@@ -16,6 +22,15 @@ export class Purse extends Subscribable {
 
   get points(): ReadonlyMap<number, number> {
     return this.#points;
+  }
+
+  get mysteryKeys(): MysteryKeys {
+    return this.#mysteryKeys;
+  }
+
+  countMysteryKeys(mysteryKeys: MysteryKeys): void {
+    this.#mysteryKeys = mysteryKeys;
+    this.announce();
   }
 
   countCredits(credits: number): void {

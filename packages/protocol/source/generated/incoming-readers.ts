@@ -2302,6 +2302,8 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
       (reader) => ({ kind: 'craftingFinished', isSuccessful: reader.readBoolean(), product: readCraftable(reader) }),
     ],
 
+    [653, (reader) => ({ kind: 'mysteryKeysCounted', boxColor: reader.readString(), keyColor: reader.readString() })],
+
     [3692, () => ({ kind: 'mysteryBoxWaits' })],
 
     [2638, () => ({ kind: 'mysteryBoxReleased' })],

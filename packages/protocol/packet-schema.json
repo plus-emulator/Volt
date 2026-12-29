@@ -2274,6 +2274,13 @@
         "product": "Craftable"
       }
     },
+    "mysteryKeysCounted": {
+      "header": 653,
+      "fields": {
+        "boxColor": "string",
+        "keyColor": "string"
+      }
+    },
     "mysteryBoxWaits": {
       "header": 3692,
       "fields": {}

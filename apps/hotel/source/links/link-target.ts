@@ -1,6 +1,16 @@
 import type { Contributions, PanelName } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
-import type { Announcements, Catalogue, Navigator, Player, Reports, Room, StaffDesk, Wired } from '@volt/world';
+import type {
+  Announcements,
+  Catalogue,
+  Navigator,
+  Player,
+  Preferences,
+  Reports,
+  Room,
+  StaffDesk,
+  Wired,
+} from '@volt/world';
 
 export interface LinkSources {
   readonly announcements: Announcements;
@@ -8,6 +18,7 @@ export interface LinkSources {
   readonly contributions: Contributions;
   readonly navigator: Navigator;
   readonly player: Player;
+  readonly preferences: Preferences;
   readonly reports: Reports;
   readonly room: Room;
   readonly session: HotelSession;

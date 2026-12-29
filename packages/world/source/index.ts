@@ -152,7 +152,7 @@ export {
 } from './preferences.ts';
 export { type PlayerProfile, Profile, type RelationshipSummary } from './profile.ts';
 export { Progress, type ProgressNews } from './progress.ts';
-export { type Price, Purse } from './purse.ts';
+export { type MysteryKeys, type Price, Purse } from './purse.ts';
 export type { Quest, QuestCategory } from './quest.ts';
 export { countReady, type ReadyCounts } from './ready-counts.ts';
 export { readChosenColor, RECOLOR_SCOPES, type RecolorScope, splitColor } from './recolorable.ts';

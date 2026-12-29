@@ -2256,6 +2256,12 @@ export interface CraftingFinishedPacket {
   readonly product: Craftable;
 }
 
+export interface MysteryKeysCountedPacket {
+  readonly kind: 'mysteryKeysCounted';
+  readonly boxColor: string;
+  readonly keyColor: string;
+}
+
 export interface MysteryBoxWaitsPacket {
   readonly kind: 'mysteryBoxWaits';
 }
@@ -4041,6 +4047,7 @@ export type IncomingPacket =
   | RecipeDescribedPacket
   | RecipesCountedPacket
   | CraftingFinishedPacket
+  | MysteryKeysCountedPacket
   | MysteryBoxWaitsPacket
   | MysteryBoxReleasedPacket
   | MysteryPrizeWonPacket

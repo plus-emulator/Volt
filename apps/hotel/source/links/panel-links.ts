@@ -1,5 +1,5 @@
 import { CLUB_PAGE_LINK, type PanelName } from '@volt/interface';
-import { canUseChooser, isRoomOwner } from '@volt/world';
+import { canUseChooser, isRoomOwner, type Preferences } from '@volt/world';
 import type { LinkReader, LinkReaders, LinkSources } from './link-target.ts';
 
 const INVENTORY_SECTIONS: ReadonlyMap<string, string> = new Map([
@@ -15,7 +15,23 @@ const WIRED_PAGES: ReadonlyMap<string, string> = new Map([
   ['inspection', 'inspection'],
 ]);
 
-export const createToolLinks = ({ openPanel, player, room, staffDesk }: LinkSources): LinkReaders => {
+const BUBBLE_CHOICES: ReadonlyMap<string, (isHidden: boolean) => boolean> = new Map<
+  string,
+  (isHidden: boolean) => boolean
+>([
+  ['show', () => true],
+  ['hide', () => false],
+  ['toggle', (isHidden: boolean) => !isHidden],
+]);
+
+const readBubbleLink =
+  (preferences: Preferences): LinkReader =>
+  ([choice = '']) => {
+    const choose = BUBBLE_CHOICES.get(choice);
+    return choose && (() => preferences.hideBubbles(choose(preferences.hasHiddenBubbles)));
+  };
+
+export const createToolLinks = ({ openPanel, player, preferences, room, staffDesk }: LinkSources): LinkReaders => {
   const open =
     (name: PanelName, canOpen = true): LinkReader =>
     () =>
@@ -38,6 +54,7 @@ export const createToolLinks = ({ openPanel, player, room, staffDesk }: LinkSour
     habbicons: open('habbicons'),
     habbopages: (path) => () => openPanel('habbo-page', path.join('/')),
     'user-chooser': open('avatars', canUseChooser(room)),
+    voltbubblehidden: readBubbleLink(preferences),
     settings: open('settings'),
     'user-settings':
       ([, section]) =>
