@@ -20,13 +20,13 @@ export const ChestContents = (props: ChestPageProps) => (
         />
       )}
     </Show>
-    <Show when={props.chest.kind === 'furniture' && props.chest}>
+    <Show when={props.chest.kind === 'furniture' && props.chest} keyed>
       {(chest) => (
         <StoredFurniture
-          stored={chest().stored}
+          stored={chest.stored}
           loadDescriber={props.controls.building.loadDescriber}
           canWithdraw={props.rights.canWithdraw}
-          onWithdraw={(type, amount) => props.controls.commands.withdrawFurniture(chest().furnitureId, type, amount)}
+          onWithdraw={(type, amount) => props.controls.commands.withdrawFurniture(chest.furnitureId, type, amount)}
         />
       )}
     </Show>
