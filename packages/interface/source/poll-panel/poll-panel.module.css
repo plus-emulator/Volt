@@ -1,0 +1,84 @@
+@layer components {
+  .poll {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    inline-size: 23.5rem;
+    max-inline-size: 100%;
+  }
+
+  .offer {
+    display: grid;
+    align-content: space-between;
+    gap: 1rem;
+    box-sizing: border-box;
+    min-block-size: 7rem;
+    margin: 0.1875rem;
+    padding: 0.625rem 0.5rem;
+    border-radius: var(--radius-field);
+    background: var(--color-field-hovered);
+  }
+
+  .summary {
+    margin: 0;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+
+  .commands {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    gap: 1.5rem;
+
+    & > :last-child {
+      min-inline-size: 5rem;
+    }
+  }
+
+  .question {
+    display: grid;
+    gap: 0.625rem;
+    padding: 0.625rem 0.5rem;
+    overflow-wrap: anywhere;
+
+    & strong,
+    & legend {
+      font-weight: normal;
+      white-space: pre-line;
+    }
+
+    & label {
+      min-block-size: max(2rem, var(--size-control));
+    }
+
+    & > label + label {
+      margin-block-start: -0.625rem;
+    }
+
+    & textarea {
+      inline-size: 18.75rem;
+      max-inline-size: 100%;
+      block-size: 5.625rem;
+      margin-inline-start: 0.625rem;
+      padding-inline-end: 2rem;
+      border-color: var(--color-well);
+      border-image: none;
+      background: var(--icon-poll-pen) no-repeat right 0.8125rem top 0.625rem / auto var(--color-field-hovered);
+      font-weight: bold;
+    }
+  }
+
+  .number {
+    align-self: center;
+    margin-inline-end: auto;
+
+    & + * {
+      margin-inline-end: 1rem;
+    }
+
+    & ~ :last-child {
+      min-inline-size: 5rem;
+    }
+  }
+}

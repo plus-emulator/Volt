@@ -39,7 +39,7 @@ export const OpenQuiz = (props: OpenQuizProps) => {
             <span>
               Question {answers().length + 1} of {props.quiz.questionIds.length}
             </span>
-            <PollQuestionForm question={asked} onAnswer={([choice]) => answer(Number(choice))} />
+            <PollQuestionForm question={asked} answerTitle="Next" onAnswer={([choice]) => answer(Number(choice))} />
           </>
         )}
       </Match>

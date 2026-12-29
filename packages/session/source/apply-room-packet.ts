@@ -133,7 +133,7 @@ export const applyRoomPacket = createApplier<Room>({
     for (const status of statuses) {
       room.changeAvatar(status.roomIndex, readAvatarStatus(status, room.avatars.get(status.roomIndex), now));
       const gesture = readPetGesture(status);
-      if (gesture !== undefined) room.perform({ kind: 'petGesture', roomIndex: status.roomIndex, gesture });
+      if (gesture !== undefined) room.perform({ kind: 'gesture', roomIndex: status.roomIndex, gesture });
       const signNumber = readSignNumber(status);
       if (signNumber !== undefined) {
         room.perform({

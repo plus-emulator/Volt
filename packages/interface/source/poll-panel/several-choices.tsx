@@ -11,11 +11,14 @@ interface SeveralChoicesProps {
 
 export const SeveralChoices = (props: SeveralChoicesProps) => {
   const toggle = (value: string, isChosen: boolean): void =>
-    props.onChange(isChosen ? [...props.chosen, value] : props.chosen.filter((chosen) => chosen !== value));
+    props.onChange(
+      props.choices
+        .map((choice) => choice.value)
+        .filter((choice) => (choice === value ? isChosen : props.chosen.includes(choice))),
+    );
   return (
     <>
       <strong>{props.title}</strong>
-      <p>You can choose more than one.</p>
       <For each={props.choices}>
         {(choice) => (
           <CheckField

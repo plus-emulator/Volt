@@ -1,25 +1,37 @@
 import type { PollOffer } from '@volt/world';
-import { ButtonRow } from '../button-row/button-row.tsx';
-import { PanelBody } from '../panel-body/panel-body.tsx';
+import { LinkButton } from '../link-button/link-button.tsx';
 import { Panel } from '../panel/panel.tsx';
 import type { PollControls } from '../poll-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
+import { PollHeader } from './poll-header.tsx';
+import styles from './poll-panel.module.css';
 
 interface PollOfferCardProps {
   readonly offer: PollOffer;
   readonly controls: PollControls;
 }
 
-export const PollOfferCard = (props: PollOfferCardProps) => (
-  <Panel title={props.offer.title} onClose={props.controls.roomPolls.closePoll}>
-    <PanelBody>
-      <p>{props.offer.summary}</p>
-      <ButtonRow>
-        <PushButton onPress={props.controls.roomPolls.closePoll}>Not now</PushButton>
-        <PushButton isMainAction onPress={() => props.controls.commands.start(props.offer.pollId)}>
-          Answer the poll
-        </PushButton>
-      </ButtonRow>
-    </PanelBody>
-  </Panel>
-);
+export const PollOfferCard = (props: PollOfferCardProps) => {
+  const { commands, roomPolls } = props.controls;
+  const decline = (): void => {
+    commands.decline(props.offer.pollId);
+    roomPolls.closePoll();
+  };
+  return (
+    <Panel title="Poll" onClose={decline}>
+      <div class={styles['poll']}>
+        <PollHeader icon="poll-offer" headline={props.offer.title || 'Poll'} />
+        <div class={styles['offer']}>
+          <p class={styles['summary']}>{props.offer.summary || "We'd like to ask something..."}</p>
+          <div class={styles['commands']}>
+            <LinkButton onPress={decline}>Cancel...</LinkButton>
+            <LinkButton onPress={roomPolls.closePoll}>Later...</LinkButton>
+            <PushButton isMainAction onPress={() => commands.start(props.offer.pollId)}>
+              OK
+            </PushButton>
+          </div>
+        </div>
+      </div>
+    </Panel>
+  );
+};

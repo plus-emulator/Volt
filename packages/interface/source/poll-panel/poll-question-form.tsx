@@ -1,5 +1,5 @@
 import type { PollChoice, PollQuestion } from '@volt/world';
-import { createSignal, Match, Switch } from 'solid-js';
+import { createSignal, type Element as SolidElement, Match, Switch } from 'solid-js';
 import { ButtonRow } from '../button-row/button-row.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { RadioField } from '../radio-field/radio-field.tsx';
@@ -12,6 +12,8 @@ export interface AskedQuestion extends Pick<PollQuestion, 'kind' | 'text'> {
 
 interface PollQuestionFormProps {
   readonly question: AskedQuestion;
+  readonly answerTitle: string;
+  readonly children?: SolidElement;
   readonly onAnswer: (answers: readonly string[]) => void;
 }
 
@@ -53,8 +55,9 @@ export const PollQuestionForm = (props: PollQuestionFormProps) => {
         </Match>
       </Switch>
       <ButtonRow>
+        {props.children}
         <PushButton isMainAction isDisabled={!hasAnswer()} onPress={() => props.onAnswer(answers())}>
-          Next
+          {props.answerTitle}
         </PushButton>
       </ButtonRow>
     </>

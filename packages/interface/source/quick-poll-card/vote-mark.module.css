@@ -1,0 +1,23 @@
+@layer components {
+  .mark {
+    display: grid;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    border-radius: var(--radius-field);
+    background: var(--color-yes);
+    color: var(--color-text-on-backdrop);
+    font-weight: bold;
+    animation: stay 3s;
+
+    &[data-vote="no"] {
+      background: var(--color-no);
+    }
+  }
+
+  @keyframes stay {
+    to {
+      opacity: 1;
+    }
+  }
+}

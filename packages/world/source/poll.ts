@@ -34,6 +34,9 @@ const listFollowUps = ({ choices, followUps }: PollQuestion, answer: readonly st
   return followUps.filter(({ category }) => category > 0 && chosenCategories.has(category));
 };
 
+export const countQuestions = ({ questions }: Poll): number =>
+  questions.length + questions.filter(({ followUps }) => followUps.length > 0).length;
+
 export const findNextQuestion = ({ questions }: Poll, answers: PollAnswers): PollQuestion | undefined =>
   questions
     .flatMap((question) => [question, ...listFollowUps(question, answers.get(question.id) ?? [])])

@@ -83,7 +83,7 @@ export class AvatarCast {
     if (change.kind === 'avatar') this.#followAvatar(change.roomIndex);
     if (change.kind === 'expression') this.#express(change.roomIndex, change.expression);
     if (change.kind === 'habbicon') void this.#showHabbicon(change.roomIndex, change.habbiconId);
-    if (change.kind === 'petGesture') this.#gesture(change.roomIndex, change.gesture);
+    if (change.kind === 'gesture') this.#gesture(change.roomIndex, change.gesture);
     if (change.kind === 'speech') this.#speak(change.speech);
   }
 
@@ -140,8 +140,7 @@ export class AvatarCast {
   }
 
   #gesture(roomIndex: number, gesture: string): void {
-    const actor = this.#actors.get(roomIndex);
-    if (actor instanceof PetActor) actor.gesture(gesture);
+    this.#actors.get(roomIndex)?.gesture(gesture);
   }
 
   async #showHabbicon(roomIndex: number, habbiconId: number): Promise<void> {

@@ -29,6 +29,7 @@ export class AvatarActor {
   #art: FigureArt | undefined;
   #dance: Dance = [];
   #newSpeech: Speech | undefined;
+  #newGesture: string | undefined;
   #newExpression: Expression | undefined;
   #signNumber: number | undefined;
   #sprites: readonly Sprite[] = [];
@@ -91,6 +92,11 @@ export class AvatarActor {
 
   speak(speech: Speech): void {
     this.#newSpeech = speech;
+    this.#nextChangeAt = 0;
+  }
+
+  gesture(name: string): void {
+    this.#newGesture = name;
     this.#nextChangeAt = 0;
   }
 
@@ -178,8 +184,10 @@ export class AvatarActor {
 
   #updateMood(now: number): void {
     if (this.#newSpeech) this.#mood.speak(this.#newSpeech, now);
+    if (this.#newGesture) this.#mood.gesture(this.#newGesture, now);
     if (this.#newExpression) this.#mood.express(this.#newExpression, now);
     this.#newSpeech = undefined;
+    this.#newGesture = undefined;
     this.#newExpression = undefined;
     this.#mood.update(this.#avatar, now);
   }

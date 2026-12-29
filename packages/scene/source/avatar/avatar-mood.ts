@@ -34,8 +34,14 @@ export class AvatarMood {
 
   speak({ gesture, text }: Speech, now: number): void {
     this.#speakingUntil = now + text.split(' ').length * MILLISECONDS_PER_WORD;
-    this.#gesture = GESTURES[gesture];
-    this.#gestureUntil = now + GESTURE_MILLISECONDS;
+    this.#showGesture(GESTURES[gesture], now);
+  }
+
+  gesture(name: string, now: number): void {
+    this.#showGesture(
+      GESTURES.find((action) => action === name),
+      now,
+    );
   }
 
   express(expression: Expression, now: number): void {
@@ -87,6 +93,11 @@ export class AvatarMood {
       isAsleep ? Number.POSITIVE_INFINITY : nextBlink,
     ];
     return Math.min(...moments.filter((moment) => moment > now));
+  }
+
+  #showGesture(gesture: ActionName | undefined, now: number): void {
+    this.#gesture = gesture;
+    this.#gestureUntil = now + GESTURE_MILLISECONDS;
   }
 
   #chooseItemAction(now: number): ActionName | undefined {

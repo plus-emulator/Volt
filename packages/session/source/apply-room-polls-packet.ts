@@ -5,6 +5,7 @@ import { createApplier } from './packet-appliers.ts';
 const QUESTION_KINDS: Readonly<Record<number, PollQuestion['kind']>> = { 1: 'single', 2: 'several' };
 const YES = '1';
 const NO = '0';
+const RESULT_MILLISECONDS = 4000;
 
 const readQuestion = ({ category, choices, id, text, type }: QuestionEntry): PollQuestion => ({
   id,
@@ -22,25 +23,27 @@ const readCounts = (counts: readonly VoteCount[]): VoteCounts => {
 
 export const applyRoomPollsPacket = createApplier<RoomPolls>({
   pollOffered: (roomPolls, offer) => roomPolls.offerPoll(offer),
-  pollDescribed: (roomPolls, { farewell, pollId, questions, title }) =>
+  pollDescribed: (roomPolls, { farewell, isScored, pollId, questions, title }) =>
     roomPolls.openPoll({
       id: pollId,
       title,
       farewell,
       questions: questions.map(({ followUps, question }) => ({
         ...readQuestion(question),
-        followUps: followUps.map(readQuestion),
+        followUps: isScored ? followUps.map(readQuestion) : [],
       })),
     }),
   quickPollStarted: (roomPolls, { milliseconds, questionId, text }, now) =>
     roomPolls.showQuickPoll({
       questionId,
       text,
-      endsAt: now + milliseconds,
+      closesAt: now + milliseconds + RESULT_MILLISECONDS,
+      isOver: false,
       counts: { yes: 0, no: 0 },
       votes: new Map(),
     }),
   quickPollAnswered: (roomPolls, { accountId, answer, counts }) =>
     roomPolls.countVote(accountId, answer === YES ? 'yes' : 'no', readCounts(counts)),
-  quickPollFinished: (roomPolls, { counts }) => roomPolls.finishQuickPoll(readCounts(counts)),
+  quickPollFinished: (roomPolls, { counts }, now) =>
+    roomPolls.finishQuickPoll(readCounts(counts), now + RESULT_MILLISECONDS),
 });

@@ -1,0 +1,35 @@
+@layer components {
+  .header {
+    --header-height: 5.9375rem;
+    --picture-size: 5rem;
+    --picture-gap: 1.25rem;
+
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: var(--picture-gap);
+    box-sizing: border-box;
+    min-block-size: var(--header-height);
+    padding: 0.375rem 0.625rem;
+    background: var(--color-shop-header);
+    color: var(--color-text-on-backdrop);
+
+    &[data-icon="poll-question"] {
+      --header-height: 3.75rem;
+      --picture-size: 2.5rem;
+      --picture-gap: 1.875rem;
+    }
+  }
+
+  .picture {
+    flex: none;
+    inline-size: var(--picture-size);
+    block-size: var(--picture-size);
+  }
+
+  .headline {
+    margin: 0;
+    font-size: 1.125rem;
+    overflow-wrap: anywhere;
+  }
+}

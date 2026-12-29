@@ -1,10 +1,12 @@
-import { findNextQuestion, type Poll, type PollAnswers } from '@volt/world';
+import { countQuestions, findNextQuestion, type Poll, type PollAnswers } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
-import { ButtonRow } from '../button-row/button-row.tsx';
-import type { PollControls } from '../poll-controls.ts';
-import { PanelBody } from '../panel-body/panel-body.tsx';
+import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
+import { LinkButton } from '../link-button/link-button.tsx';
 import { Panel } from '../panel/panel.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
+import type { PollControls } from '../poll-controls.ts';
+import { FarewellCard } from './farewell-card.tsx';
+import { PollHeader } from './poll-header.tsx';
+import styles from './poll-panel.module.css';
 import { PollQuestionForm } from './poll-question-form.tsx';
 
 interface PollPanelProps {
@@ -13,34 +15,45 @@ interface PollPanelProps {
 }
 
 export const PollPanel = (props: PollPanelProps) => {
+  const { closePoll } = props.controls.roomPolls;
   const [answers, setAnswers] = createSignal<PollAnswers>(new Map());
+  const [isStopping, setIsStopping] = createSignal(false);
   const question = () => findNextQuestion(props.poll, answers());
   const answer = (questionId: number, chosen: readonly string[]): void => {
     props.controls.commands.answer(props.poll.id, questionId, chosen);
     setAnswers((known) => new Map(known).set(questionId, chosen));
   };
-  const close = (): void => {
-    if (question()) props.controls.commands.decline(props.poll.id);
-    props.controls.roomPolls.closePoll();
-  };
   return (
-    <Panel title={props.poll.title} onClose={close}>
-      <PanelBody>
-        <Show
-          when={question()}
-          keyed
-          fallback={
-            <>
-              <p>{props.poll.farewell}</p>
-              <ButtonRow>
-                <PushButton onPress={close}>Close</PushButton>
-              </ButtonRow>
-            </>
-          }
-        >
-          {(asked) => <PollQuestionForm question={asked} onAnswer={(chosen) => answer(asked.id, chosen)} />}
-        </Show>
-      </PanelBody>
-    </Panel>
+    <Show
+      when={question() !== undefined}
+      fallback={<FarewellCard farewell={props.poll.farewell} onClose={closePoll} />}
+    >
+      <Panel title="Question" onClose={() => setIsStopping(true)}>
+        <div class={styles['poll']}>
+          <PollHeader icon="poll-question" headline={props.poll.title} />
+          <div class={styles['question']}>
+            <Show when={question()} keyed>
+              {(asked) => (
+                <PollQuestionForm question={asked} answerTitle="OK" onAnswer={(chosen) => answer(asked.id, chosen)}>
+                  <span class={styles['number']}>
+                    Question {answers().size + 1}/{countQuestions(props.poll)}
+                  </span>
+                  <LinkButton onPress={() => setIsStopping(true)}>Cancel</LinkButton>
+                </PollQuestionForm>
+              )}
+            </Show>
+          </div>
+        </div>
+      </Panel>
+      <Show when={isStopping()}>
+        <ConfirmationCard
+          question="Cancel poll"
+          consequence={"Stop answering?\nAre you sure you want to stop answering the poll? You can't continue later."}
+          confirmTitle="OK"
+          onConfirm={closePoll}
+          onClose={() => setIsStopping(false)}
+        />
+      </Show>
+    </Show>
   );
 };

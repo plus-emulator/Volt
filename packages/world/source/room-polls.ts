@@ -10,18 +10,23 @@ export interface VoteCounts {
 export interface QuickPoll {
   readonly questionId: number;
   readonly text: string;
-  readonly endsAt: number | undefined;
+  readonly closesAt: number;
+  readonly isOver: boolean;
   readonly counts: VoteCounts;
   readonly votes: ReadonlyMap<number, keyof VoteCounts>;
 }
 
+const VOTE_GESTURES: Readonly<Record<keyof VoteCounts, string>> = { yes: 'smile', no: 'sulk' };
+
 export class RoomPolls extends Subscribable {
+  readonly #room: Room;
   #offer: PollOffer | undefined;
   #poll: Poll | undefined;
   #quickPoll: QuickPoll | undefined;
 
   constructor(room: Room) {
     super();
+    this.#room = room;
     room.subscribe(({ kind }) => {
       if (kind !== 'cleared') return;
       this.closePoll();
@@ -71,10 +76,15 @@ export class RoomPolls extends Subscribable {
     if (!this.#quickPoll) return;
     const votes = new Map(this.#quickPoll.votes).set(accountId, vote);
     this.showQuickPoll({ ...this.#quickPoll, counts, votes });
+    const voter = this.#room.avatars
+      .values()
+      .find((avatar) => avatar.kind === 'player' && avatar.accountId === accountId);
+    if (voter) this.#room.perform({ kind: 'gesture', roomIndex: voter.roomIndex, gesture: VOTE_GESTURES[vote] });
   }
 
-  finishQuickPoll(counts: VoteCounts): void {
-    if (this.#quickPoll) this.showQuickPoll({ ...this.#quickPoll, counts, endsAt: undefined, votes: new Map() });
+  finishQuickPoll(counts: VoteCounts, closesAt: number): void {
+    if (!this.#quickPoll) return;
+    this.showQuickPoll({ ...this.#quickPoll, counts, closesAt, isOver: true, votes: new Map() });
   }
 
   readonly closeQuickPoll = (): void => this.showQuickPoll(undefined);

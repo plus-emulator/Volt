@@ -3,40 +3,64 @@
     position: absolute;
     inset-block-start: calc(var(--edge-top) + 1rem);
     inset-inline: 0;
-    display: grid;
-    gap: 0.5rem;
-    justify-items: center;
-    box-sizing: border-box;
-    inline-size: 18rem;
+    inline-size: fit-content;
     max-inline-size: calc(100% - 2rem);
     margin-inline: auto;
-    padding: 0.75rem;
-    border: 0.0625rem solid var(--color-field-border);
     border-radius: var(--radius-field);
-    background: var(--color-panel);
-    color: var(--color-text-on-field);
+    background: var(--color-quick-poll);
+    color: var(--color-text-on-backdrop);
     overflow-wrap: anywhere;
     text-align: center;
   }
 
-  .counts {
+  .question {
     display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    gap: 0.375rem;
-    inline-size: 100%;
+    align-content: space-between;
+    justify-items: center;
+    box-sizing: border-box;
+    inline-size: 22.5rem;
+    max-inline-size: 100%;
+    min-block-size: 8.125rem;
+    padding: 0.3125rem 1rem 0.375rem;
   }
 
-  .vote {
-    display: block;
-    padding: 0.125rem 0.5rem;
-    border-radius: var(--radius-bubble);
-    background: var(--color-accepted);
-    color: var(--color-text-on-backdrop);
-    font-weight: bold;
+  .topic {
+    font-size: 1.4375rem;
+    font-stretch: condensed;
+    font-weight: normal;
+    line-height: 2.125rem;
+  }
+
+  .votes {
+    display: flex;
+    gap: 4.4375rem;
+  }
+
+  .result {
+    display: grid;
+    grid-template-columns: 2rem 1fr 2rem;
+    gap: 0.5rem;
+    box-sizing: border-box;
+    inline-size: 12.5rem;
+    min-block-size: 3.9375rem;
+    padding: 0.375rem 0.5rem;
+  }
+
+  .count {
+    min-inline-size: 2rem;
+    block-size: 2rem;
+    border-radius: var(--radius-field);
+    background: var(--color-yes);
+    font-size: 0.875rem;
+    line-height: 2rem;
 
     &[data-vote="no"] {
-      background: var(--color-alert);
+      background: var(--color-no);
     }
+  }
+
+  .asked {
+    align-self: center;
+    font-stretch: condensed;
   }
 }
