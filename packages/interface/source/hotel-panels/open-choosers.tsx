@@ -1,5 +1,6 @@
 import type { Room } from '@volt/world';
-import { lazy, Loading, Show } from 'solid-js';
+import { lazy, Show } from 'solid-js';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { BuildingControls } from '../building-controls.ts';
 import type { RoomPicking } from '../room-picking.ts';
 import type { RoomSelection } from '../room-selection.ts';
@@ -17,15 +18,15 @@ export interface ChooserSources extends PanelToggles {
 
 export const OpenChoosers = (props: ChooserSources) => (
   <>
-    <Loading>
+    <LoadedPanel>
       <Show when={props.openPanels.has('avatars')}>
         <AvatarChooser room={props.room} selection={props.selection} onClose={() => props.onToggle('avatars')} />
       </Show>
-    </Loading>
-    <Loading>
+    </LoadedPanel>
+    <LoadedPanel>
       <Show when={props.openPanels.has('furniture')}>
         <FurnitureChooser {...props} onClose={() => props.onToggle('furniture')} />
       </Show>
-    </Loading>
+    </LoadedPanel>
   </>
 );

@@ -1,4 +1,5 @@
-import { lazy, Loading, Show } from 'solid-js';
+import { lazy, Show } from 'solid-js';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { followSource } from '../follow-source.ts';
 import type { LinkControls } from '../link-controls.ts';
 import type { ProgressControls } from '../progress-controls.ts';
@@ -16,10 +17,10 @@ export const OpenQuest = (props: OpenQuestProps) => {
     ({ activeQuest, finishedQuest }) => (activeQuest ?? finishedQuest) !== undefined,
   );
   return (
-    <Loading>
+    <LoadedPanel>
       <Show when={hasQuest()}>
         <QuestCard controls={props.controls} links={props.links} />
       </Show>
-    </Loading>
+    </LoadedPanel>
   );
 };
