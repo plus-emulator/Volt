@@ -8,6 +8,7 @@
     "code-rules/no-vague-names": "error",
     "code-rules/boolean-name-prefix": "error",
     "code-rules/no-destructured-props": "error",
+    "code-rules/lazy-panel-boundary": "error",
     "complexity": ["error", 8],
     "curly": ["error", "multi-line"],
     "eqeqeq": "error",

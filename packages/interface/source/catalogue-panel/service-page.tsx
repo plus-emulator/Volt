@@ -1,6 +1,7 @@
 import type { CataloguePage } from '@volt/world';
-import { lazy, Match, Switch } from 'solid-js';
+import { lazy } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 
 const BuildersClubPage = lazy(() => import('../club/builders-club-page.tsx'), { export: 'BuildersClubPage' });
 const ClubPage = lazy(() => import('../club/club-page.tsx'), { export: 'ClubPage' });
@@ -32,30 +33,30 @@ interface ServicePageProps {
 }
 
 export const ServicePage = (props: ServicePageProps) => (
-  <Switch>
-    <Match when={props.page.layout === 'vip_buy' || props.page.layout === 'club_buy'}>
+  <>
+    <LoadedPanel when={props.page.layout === 'vip_buy' || props.page.layout === 'club_buy'}>
       <ClubPage page={props.page} controls={props.controls} />
-    </Match>
-    <Match when={props.page.layout === 'builders_club_loyalty' || props.page.layout === 'builders_club_addons'}>
+    </LoadedPanel>
+    <LoadedPanel when={props.page.layout === 'builders_club_loyalty' || props.page.layout === 'builders_club_addons'}>
       <BuildersClubPage page={props.page} controls={props.controls} />
-    </Match>
-    <Match when={props.page.layout === 'club_gifts'}>
+    </LoadedPanel>
+    <LoadedPanel when={props.page.layout === 'club_gifts'}>
       <ClubGiftsPage controls={props.controls} />
-    </Match>
-    <Match when={props.page.layout === 'marketplace'}>
+    </LoadedPanel>
+    <LoadedPanel when={props.page.layout === 'marketplace'}>
       <MarketPage controls={props.controls.market} />
-    </Match>
-    <Match when={props.page.layout === 'marketplace_own_items'}>
+    </LoadedPanel>
+    <LoadedPanel when={props.page.layout === 'marketplace_own_items'}>
       <OwnOffersPage controls={props.controls.market} />
-    </Match>
-    <Match when={props.page.layout === 'recycler'}>
+    </LoadedPanel>
+    <LoadedPanel when={props.page.layout === 'recycler'}>
       <RecyclerPage controls={props.controls} />
-    </Match>
-    <Match when={props.page.layout === 'recycler_prizes'}>
+    </LoadedPanel>
+    <LoadedPanel when={props.page.layout === 'recycler_prizes'}>
       <RecyclerPrizesPage controls={props.controls.recycling} />
-    </Match>
-    <Match when={props.page.layout === 'roomads' && props.page.offers[0]} keyed>
-      {(offer) => <RoomEventPage page={props.page} offer={offer} controls={props.controls} />}
-    </Match>
-  </Switch>
+    </LoadedPanel>
+    <LoadedPanel when={props.page.layout === 'roomads' && props.page.offers[0]} isKeyed>
+      {(offer) => <RoomEventPage page={props.page} offer={offer()} controls={props.controls} />}
+    </LoadedPanel>
+  </>
 );

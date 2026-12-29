@@ -4,6 +4,7 @@ import { CreditsPanel } from '../credits-panel/credits-panel.tsx';
 import { FriendLockPanel } from '../friend-lock-panel/friend-lock-panel.tsx';
 import { GiftPanel } from '../gift-panel/gift-panel.tsx';
 import { MoodLightPanel } from '../mood-light-panel/mood-light-panel.tsx';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { MysteryBoxPanel } from '../mystery-box-panel/mystery-box-panel.tsx';
 import { NotePanel } from '../note-panel/note-panel.tsx';
 import { OpenedGiftPanel } from '../opened-gift-panel/opened-gift-panel.tsx';
@@ -33,36 +34,40 @@ export const ContentPanel = (props: ContentPanelProps) => {
   const find = <Kind extends FurnitureContent['kind']>(kind: Kind): ContentOfKind<Kind> | undefined =>
     hasKind(props.content, kind) ? props.content : undefined;
   return (
-    <Switch>
-      <Match when={find('note')}>
-        {(note) => <NotePanel note={note()} canWrite={props.canBuild} controls={contents} />}
-      </Match>
-      <Match when={find('trophy')}>
-        {(trophy) => <TrophyPanel trophy={trophy()} building={building} controls={contents} />}
-      </Match>
-      <Match when={find('moodLight')}>
-        {(moodLight) => <MoodLightPanel moodLight={moodLight()} room={room} controls={contents} />}
-      </Match>
-      <Match when={find('credits')}>{(offer) => <CreditsPanel offer={offer()} controls={contents} />}</Match>
-      <Match when={find('gift')}>
-        {(gift) => <GiftPanel gift={gift()} controls={contents} loadFigureImage={view.loadFigureImage} />}
-      </Match>
-      <Match when={find('openedGift')}>
-        {(gift) => <OpenedGiftPanel gift={gift()} building={building} onGiveBack={contents.giveBack} onClose={close} />}
-      </Match>
-      <Match when={find('friendLock')}>{(lock) => <FriendLockPanel lock={lock()} controls={contents} />}</Match>
-      <Match when={find('mysteryBox')}>
-        <MysteryBoxPanel controls={contents} />
-      </Match>
-      <Match when={find('petPackage')}>
-        {(petPackage) => <PetPackagePanel petPackage={petPackage()} controls={contents} />}
-      </Match>
-      <Match when={find('workbench')}>
+    <>
+      <Switch>
+        <Match when={find('note')}>
+          {(note) => <NotePanel note={note()} canWrite={props.canBuild} controls={contents} />}
+        </Match>
+        <Match when={find('trophy')}>
+          {(trophy) => <TrophyPanel trophy={trophy()} building={building} controls={contents} />}
+        </Match>
+        <Match when={find('moodLight')}>
+          {(moodLight) => <MoodLightPanel moodLight={moodLight()} room={room} controls={contents} />}
+        </Match>
+        <Match when={find('credits')}>{(offer) => <CreditsPanel offer={offer()} controls={contents} />}</Match>
+        <Match when={find('gift')}>
+          {(gift) => <GiftPanel gift={gift()} controls={contents} loadFigureImage={view.loadFigureImage} />}
+        </Match>
+        <Match when={find('openedGift')}>
+          {(gift) => (
+            <OpenedGiftPanel gift={gift()} building={building} onGiveBack={contents.giveBack} onClose={close} />
+          )}
+        </Match>
+        <Match when={find('friendLock')}>{(lock) => <FriendLockPanel lock={lock()} controls={contents} />}</Match>
+        <Match when={find('mysteryBox')}>
+          <MysteryBoxPanel controls={contents} />
+        </Match>
+        <Match when={find('petPackage')}>
+          {(petPackage) => <PetPackagePanel petPackage={petPackage()} controls={contents} />}
+        </Match>
+      </Switch>
+      <LoadedPanel when={find('workbench')}>
         {(workbench) => <WorkbenchPanel workbench={workbench()} controls={props.controls} />}
-      </Match>
-      <Match when={find('live')}>
+      </LoadedPanel>
+      <LoadedPanel when={find('live')}>
         {(live) => <LivePanels content={live()} controls={props.controls} canBuild={props.canBuild} onClose={close} />}
-      </Match>
-    </Switch>
+      </LoadedPanel>
+    </>
   );
 };

@@ -27,7 +27,7 @@ export const FigureGatePanel = (props: LivePanelProps) => {
         </For>
       </div>
       <div class={styles['editor']}>
-        <Loading fallback={<p>Loading the clothes…</p>}>
+        <Loading on={gender()} fallback={<p>Loading the clothes…</p>}>
           <Show when={figure()} keyed>
             {(controls) => <FigureEditor controls={controls} />}
           </Show>
