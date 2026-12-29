@@ -98,7 +98,7 @@ export const readFurnitureArt = (name: string, bundle: ArtBundle): FurnitureArt 
     directions: mapNumberedEntries(directions, (direction) => readLayers(direction['layers'], commonLayers)),
     colors: mapNumberedEntries(colors, readLayerColors),
     animations: readAnimations(animations),
-    assets: readSpriteAssets(name, bundle),
+    assets: readSpriteAssets(bundle),
   };
 };
 

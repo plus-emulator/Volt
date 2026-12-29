@@ -12,6 +12,7 @@
     "dev": "pnpm --filter @volt/hotel dev",
     "build": "pnpm --filter @volt/hotel build",
     "pack:assets": "node tools/asset-packer/source/pack-assets.ts",
+    "convert:assets": "node tools/asset-packer/source/convert-assets.ts",
     "generate:protocol": "node tools/protocol-generator/source/generate-protocol.ts",
     "format": "biome format --write .",
     "check:format": "biome format .",

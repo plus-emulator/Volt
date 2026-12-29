@@ -2,7 +2,6 @@ import type { Avatar } from '@volt/world';
 import type { SpriteImage } from '../sprite.ts';
 import { type ArtBundle, readSpriteAssets, type SpriteAsset } from '../sprite-asset.ts';
 
-const MARK_BUNDLE = 'marks';
 const TYPING_PLACE = { offsetX: 14, offsetY: -83 };
 const HEAD_SIDE_HEIGHT = -70;
 const LAYING_DROP = 45;
@@ -17,7 +16,7 @@ const HEART_EASING = 0.9;
 
 export type AvatarMarks = ReadonlyMap<string, SpriteAsset>;
 
-export const readAvatarMarks = (bundle: ArtBundle): AvatarMarks => readSpriteAssets(MARK_BUNDLE, bundle);
+export const readAvatarMarks = (bundle: ArtBundle): AvatarMarks => readSpriteAssets(bundle);
 
 const limitShare = (share: number): number => Math.min(1, Math.max(0, share));
 

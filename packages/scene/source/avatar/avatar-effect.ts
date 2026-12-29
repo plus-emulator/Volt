@@ -92,7 +92,7 @@ export const readAvatarEffect = (name: string, bundle: ArtBundle): AvatarEffect 
         readPosedFrames(entry['frames'], regionsByAddition),
       ]),
     ),
-    assets: readSpriteAssets(name, bundle),
+    assets: readSpriteAssets(bundle),
     recolor: readRecolorer(readObjects(avatars)[0]),
   };
 };

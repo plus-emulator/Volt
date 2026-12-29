@@ -2,36 +2,37 @@
 
 Use these words in names. Do not use the words in the last column for the same thing.
 
-| Word            | Meaning                                          | Not             |
-| --------------- | ------------------------------------------------ | --------------- |
-| hotel           | One PlusEMU server and its website               | server, site    |
-| room            | A place that avatars enter                       | map, level      |
-| avatar          | A figure in a room: a player, bot or pet         | unit, user      |
-| player          | The person who is signed in                      | user, habbo     |
-| figure          | The clothes and body parts of an avatar          | look, outfit    |
-| furniture       | An object placed in a room                       | furni, item     |
-| navigator       | The searchable list of rooms                     | browser         |
-| hotel view      | What a player sees outside every room            | lobby, desktop  |
-| visit           | How far the player is into entering a room       | session         |
-| tile            | One square of the room floor                     | square, cell    |
-| panel           | A window of the interface                        | view, dialog    |
-| snapshot        | A read-only copy of room state for the interface | state, model    |
-| command         | A request from the interface to the session      | action, message |
-| packet          | One message on the wire between client and hotel | event, composer |
-| sprite          | Images drawn together at one depth               | quad, layer     |
-| expression      | A short act an avatar plays once, such as a wave | emote           |
-| sign            | A numbered card an avatar holds up               | placard         |
-| dance           | A looping movement chosen by number              | animation       |
-| mark            | A small image beside an avatar's head            | addition, icon  |
-| carried item    | What an avatar holds in its right hand           | hand item       |
-| equipped figure | A figure with its carried item and sign          | look, outfit    |
-| gesture         | A short mood on a face, such as a smile          | emotion         |
-| roller          | Furniture that carries what stands on it         | conveyor        |
-| visitor         | A player who waits at the door of a room         | guest           |
-| catalogue       | The pages of offers a hotel sells, shown as Shop | store, catalog  |
-| offer           | One thing a player can buy, with its price       | deal, item      |
-| product         | What an offer delivers                           | article         |
-| promotion       | A picture on the front page that opens a page    | advert          |
-| purse           | The credits and points a player owns             | wallet          |
-| points          | Any currency besides credits, chosen by type     | activity points |
-| voucher         | A code that gives a player something             | coupon          |
+| Word            | Meaning                                          | Not              |
+| --------------- | ------------------------------------------------ | ---------------- |
+| hotel           | One PlusEMU server and its website               | server, site     |
+| room            | A place that avatars enter                       | map, level       |
+| avatar          | A figure in a room: a player, bot or pet         | unit, user       |
+| player          | The person who is signed in                      | user, habbo      |
+| figure          | The clothes and body parts of an avatar          | look, outfit     |
+| furniture       | An object placed in a room                       | furni, item      |
+| navigator       | The searchable list of rooms                     | browser          |
+| hotel view      | What a player sees outside every room            | lobby, desktop   |
+| visit           | How far the player is into entering a room       | session          |
+| tile            | One square of the room floor                     | square, cell     |
+| panel           | A window of the interface                        | view, dialog     |
+| snapshot        | A read-only copy of room state for the interface | state, model     |
+| command         | A request from the interface to the session      | action, message  |
+| packet          | One message on the wire between client and hotel | event, composer  |
+| sprite          | Images drawn together at one depth               | quad, layer      |
+| expression      | A short act an avatar plays once, such as a wave | emote            |
+| sign            | A numbered card an avatar holds up               | placard          |
+| dance           | A looping movement chosen by number              | animation        |
+| mark            | A small image beside an avatar's head            | addition, icon   |
+| carried item    | What an avatar holds in its right hand           | hand item        |
+| equipped figure | A figure with its carried item and sign          | look, outfit     |
+| gesture         | A short mood on a face, such as a smile          | emotion          |
+| roller          | Furniture that carries what stands on it         | conveyor         |
+| visitor         | A player who waits at the door of a room         | guest            |
+| catalogue       | The pages of offers a hotel sells, shown as Shop | store, catalog   |
+| offer           | One thing a player can buy, with its price       | deal, item       |
+| product         | What an offer delivers                           | article          |
+| promotion       | A picture on the front page that opens a page    | advert           |
+| purse           | The credits and points a player owns             | wallet           |
+| points          | Any currency besides credits, chosen by type     | activity points  |
+| voucher         | A code that gives a player something             | coupon           |
+| bundle          | One file with the art and description of a thing | package, library |

@@ -8,10 +8,10 @@ import {
   readFurnitureArt,
 } from '../furniture/furniture-art.ts';
 import { readNumber, readObject, readObjects, readText } from '../json-object.ts';
-import type { Frame, PixelSheet, SpriteImage } from '../sprite.ts';
+import type { Frame, SpriteImage } from '../sprite.ts';
 import type { ArtBundle, SpriteAsset } from '../sprite-asset.ts';
 import { chooseCustomPart, type PetFigure } from './pet-figure.ts';
-import { type ColorPalette, readColorPalettes, recolorSheet } from './recolor-sheet.ts';
+import { type ColorPalette, readColorPalettes, recolorPalette } from './recolor-palette.ts';
 
 const HEAD_TAGS = new Set(['head', 'hair']);
 const SADDLE_TAG = 'saddle';
@@ -48,7 +48,7 @@ const hasFrames = (animation: LayerAnimation | undefined): animation is LayerAni
 
 export class PetArt {
   readonly #options: PetArtOptions;
-  readonly #sheets = new Map<number, PixelSheet>();
+  readonly #palettes = new Map<number, Uint32Array>();
   readonly #frames = new Map<string, Frame>();
 
   constructor(options: PetArtOptions) {
@@ -131,9 +131,9 @@ export class PetArt {
     const colors = this.#options.palettes.get(paletteNumber);
     if (!hasPalette || !colors) return frame;
     const frameKey = `${name}@${paletteNumber}`;
-    const sheet = this.#sheets.get(paletteNumber) ?? recolorSheet(frame.sheet, colors);
-    const recoloredFrame = this.#frames.get(frameKey) ?? { ...frame, sheet };
-    this.#sheets.set(paletteNumber, sheet);
+    const palette = this.#palettes.get(paletteNumber) ?? recolorPalette(frame.sheet.palette, colors);
+    const recoloredFrame = this.#frames.get(frameKey) ?? { ...frame, sheet: { ...frame.sheet, palette } };
+    this.#palettes.set(paletteNumber, palette);
     this.#frames.set(frameKey, recoloredFrame);
     return recoloredFrame;
   }

@@ -1,9 +1,10 @@
 import { type JsonObject, readNumber, readObject, readText } from './json-object.ts';
-import type { Frame, PixelSheet } from './sprite.ts';
+import type { Frame } from './sprite.ts';
 
 export interface ArtBundle {
   readonly description: unknown;
-  readonly sheet: PixelSheet | undefined;
+  readonly palette: Uint32Array;
+  readonly colorIndexes: Uint8Array | Uint16Array | Uint32Array;
 }
 
 export interface SpriteAsset {
@@ -20,28 +21,18 @@ interface TrimmedFrame {
   readonly trimmedTop: number;
 }
 
-const readFrames = (bundleName: string, sheet: PixelSheet, spritesheet: unknown): ReadonlyMap<string, TrimmedFrame> =>
-  new Map(
-    Object.entries(readObject(readObject(spritesheet)['frames'])).map(([name, entry]) => {
-      const { frame, spriteSourceSize } = readObject(entry);
-      const { h, w, x, y } = readObject(frame);
-      const { x: trimmedLeft, y: trimmedTop } = readObject(spriteSourceSize);
-      return [
-        name.replace(`${bundleName}_`, ''),
-        {
-          frame: {
-            sheet,
-            x: readNumber(x, 0),
-            y: readNumber(y, 0),
-            width: readNumber(w, 0),
-            height: readNumber(h, 0),
-          },
-          trimmedLeft: readNumber(trimmedLeft, 0),
-          trimmedTop: readNumber(trimmedTop, 0),
-        },
-      ];
+const readFrames = ({ colorIndexes, description, palette }: ArtBundle): ReadonlyMap<string, TrimmedFrame> => {
+  let frameStart = 0;
+  return new Map(
+    Object.entries(readObject(readObject(description)['frames'])).map(([name, entry]) => {
+      const [width = 0, height = 0, trimmedLeft = 0, trimmedTop = 0] = Object.values(readObject(entry)).map(Number);
+      const frameEnd = frameStart + width * height;
+      const sheet = { width, colorIndexes: colorIndexes.subarray(frameStart, frameEnd), palette };
+      frameStart = frameEnd;
+      return [name, { frame: { sheet, x: 0, y: 0, width, height }, trimmedLeft, trimmedTop }];
     }),
   );
+};
 
 const readSpriteAsset = (
   { flipH, usesPalette, x, y }: JsonObject,
@@ -68,14 +59,10 @@ const addAliases = (spriteAssets: Map<string, SpriteAsset>, aliases: unknown): v
   }
 };
 
-export const readSpriteAssets = (
-  bundleName: string,
-  { description, sheet }: ArtBundle,
-): ReadonlyMap<string, SpriteAsset> => {
+export const readSpriteAssets = (bundle: ArtBundle): ReadonlyMap<string, SpriteAsset> => {
   const spriteAssets = new Map<string, SpriteAsset>();
-  if (!sheet) return spriteAssets;
-  const { aliases, assets, spritesheet } = readObject(description);
-  const frames = readFrames(bundleName, sheet, spritesheet);
+  const { aliases, assets } = readObject(bundle.description);
+  const frames = readFrames(bundle);
   for (const [name, value] of Object.entries(readObject(assets))) {
     const entry = readObject(value);
     const trimmedFrame = frames.get(readText(entry['source'], name));

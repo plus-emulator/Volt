@@ -21,8 +21,8 @@ export interface SurfacePatterns {
 
 export const PLAIN_PATTERN: Pattern = { frame: undefined, tint: WHITE };
 
-export const readSurfacePatterns = (bundleName: string, bundle: ArtBundle): SurfacePatterns => {
-  const assets = readSpriteAssets(bundleName, bundle);
+export const readSurfacePatterns = (bundle: ArtBundle): SurfacePatterns => {
+  const assets = readSpriteAssets(bundle);
   const readPatterns = (section: unknown): ReadonlyMap<string, Pattern> => {
     const surfaces = readObject(section);
     return new Map(

@@ -29,7 +29,11 @@ import { paintPortrait } from './paint-portrait.ts';
 import { RecentArt } from './recent-art.ts';
 
 const POSTER_NAME = 'poster';
-const EMPTY_BUNDLE: AssetBundle = { description: undefined, sheet: undefined };
+const EMPTY_BUNDLE: AssetBundle = {
+  description: undefined,
+  palette: new Uint32Array(),
+  colorIndexes: new Uint8Array(),
+};
 
 export interface ArtSources {
   readonly assetUrl: string;
@@ -76,10 +80,10 @@ export class RoomArt {
   }
 
   readonly loadSurfacePatterns = async (): Promise<SurfacePatterns> =>
-    readSurfacePatterns('room', await this.#loadBundle('packed', 'room'));
+    readSurfacePatterns(await this.#loadBundle('packed', 'room'));
 
   readonly loadLandscapes = async (): Promise<ReadonlyMap<string, Landscape>> =>
-    readLandscapes('landscape', await this.#loadBundle('packed', 'landscape'));
+    readLandscapes(await this.#loadBundle('packed', 'landscape'));
 
   readonly loadAvatarMarks = async (): Promise<AvatarMarks> =>
     readAvatarMarks(await this.#loadBundle('packed', 'marks'));
@@ -135,11 +139,11 @@ export class RoomArt {
 
   #findFigureAssets(bundleName: string): Promise<FigureAssets> {
     return this.#figureAssets.find(bundleName, async () =>
-      readSpriteAssets(bundleName, await this.#loadBundle('figure', bundleName)),
+      readSpriteAssets(await this.#loadBundle('figure', bundleName)),
     );
   }
 
   async #loadBundle(directory: string, bundleName: string): Promise<AssetBundle> {
-    return (await this.#loader.load(`${this.#assetUrl}/${directory}/${bundleName}.hab`)) ?? EMPTY_BUNDLE;
+    return (await this.#loader.load(`${this.#assetUrl}/${directory}/${bundleName}.volt`)) ?? EMPTY_BUNDLE;
   }
 }

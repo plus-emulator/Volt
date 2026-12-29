@@ -1,10 +1,7 @@
-export interface PixelSheet {
-  readonly width: number;
-  readonly colorIndexes: Uint8Array | Uint16Array | Uint32Array;
-  readonly palette: Uint32Array;
-}
+export type ColorIndexes = Uint8Array<ArrayBuffer> | Uint16Array<ArrayBuffer> | Uint32Array<ArrayBuffer>;
 
 export interface AssetBundle {
   readonly description: unknown;
-  readonly sheet: PixelSheet | undefined;
+  readonly palette: Uint32Array<ArrayBuffer>;
+  readonly colorIndexes: ColorIndexes;
 }

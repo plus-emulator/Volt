@@ -44,8 +44,8 @@ const readClouds = (items: unknown, assets: ReadonlyMap<string, SpriteAsset>): r
   });
 };
 
-export const readLandscapes = (bundleName: string, bundle: ArtBundle): ReadonlyMap<string, Landscape> => {
-  const assets = readSpriteAssets(bundleName, bundle);
+export const readLandscapes = (bundle: ArtBundle): ReadonlyMap<string, Landscape> => {
+  const assets = readSpriteAssets(bundle);
   const section = readObject(readObject(bundle.description)['landscapeData']);
   const readMaterial = (layer: JsonObject | undefined): SidedAsset | undefined => {
     if (!layer) return undefined;
