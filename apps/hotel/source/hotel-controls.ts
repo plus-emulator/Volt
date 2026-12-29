@@ -54,6 +54,7 @@ const createProfileControls = ({ session, stage, world }: ControlSources): Hotel
   profile: world.profile,
   open: session.profile.open,
   changeLooks: () => stage.openPanel('figure'),
+  changeBadges: () => stage.openPanel('inventory', 'badge'),
   requestRelationships: session.profile.requestRelationships,
 });
 

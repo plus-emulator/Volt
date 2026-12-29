@@ -43,7 +43,12 @@ export const ProfileIdentity = (props: ProfileIdentityProps) => (
         </span>
         <Show
           when={!props.isOwnProfile}
-          fallback={<PushButton onPress={props.people.profile.changeLooks}>Change Looks</PushButton>}
+          fallback={
+            <>
+              <PushButton onPress={props.people.profile.changeLooks}>Change Looks</PushButton>
+              <PushButton onPress={props.people.profile.changeBadges}>Change Badges</PushButton>
+            </>
+          }
         >
           <FriendButton
             accountId={props.shown.accountId}
