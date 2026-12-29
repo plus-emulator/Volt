@@ -38,6 +38,7 @@ import { PollCommands } from './poll-commands.ts';
 import { PreferenceCommands } from './preference-commands.ts';
 import { ProfileCommands } from './profile-commands.ts';
 import { ProgressCommands } from './progress-commands.ts';
+import { rationErrors } from './ration-errors.ts';
 import { RoomReputationCommands } from './room-reputation-commands.ts';
 import { SafetyCommands } from './safety-commands.ts';
 import { SessionEnding, type SessionStatus } from './session-ending.ts';
@@ -86,6 +87,7 @@ export class HotelSession {
   readonly #socket: WebSocket;
   readonly #packets = new PacketStream();
   readonly #ending: SessionEnding;
+  readonly #reportUnreadablePacket = rationErrors();
   #isArriving = true;
 
   constructor(options: SessionOptions) {
@@ -175,7 +177,7 @@ export class HotelSession {
       const packet = decodePacket(frame);
       if (packet && !this.#isBlockedName(packet)) this.#handle(packet);
     } catch (error) {
-      reportError(error);
+      this.#reportUnreadablePacket(error);
     }
   }
 
