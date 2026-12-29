@@ -6,6 +6,7 @@ import { TextField } from '../text-field/text-field.tsx';
 import { createPurchase } from './create-purchase.ts';
 import styles from './pet-order.module.css';
 import { PurchaseFooter } from './purchase-footer.tsx';
+import { ShortageCard } from './shortage-card.tsx';
 
 const LONGEST_NAME = 15;
 
@@ -52,6 +53,7 @@ export const PetPurchaseBar = (props: PetPurchaseBarProps) => {
         onStart={() => checkPetName(name())}
         onConfirm={() => purchase.confirm({ quantity: 1, request: `${name()}\n${props.appearance}` })}
       />
+      <ShortageCard purchase={purchase} />
     </>
   );
 };

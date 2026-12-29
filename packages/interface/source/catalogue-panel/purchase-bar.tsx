@@ -9,6 +9,7 @@ import { GroupField } from './group-field.tsx';
 import { PurchaseFooter } from './purchase-footer.tsx';
 import { QuantityField } from './quantity-field.tsx';
 import { hasRequestField, RequestField } from './request-field.tsx';
+import { ShortageCard } from './shortage-card.tsx';
 
 interface PurchaseBarProps {
   readonly page: CataloguePage;
@@ -62,6 +63,7 @@ export const PurchaseBar = (props: PurchaseBarProps) => {
           <QuantityField quantity={quantity()} isDisabled={!isChoosing()} onChange={setQuantity} />
         </Show>
       </PurchaseFooter>
+      <ShortageCard purchase={purchase} />
     </>
   );
 };

@@ -1,8 +1,8 @@
 import { type Catalogue, type CatalogueOffer, priceOffer, type PurchaseRefusal } from '@volt/world';
-import { onCleanup } from 'solid-js';
+import { type Accessor, createSignal, onCleanup } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { type Confirmation, createConfirmation } from '../create-confirmation.ts';
-import { describeShortage } from '../describe-shortage.ts';
+import { findPointsName } from '../currency.ts';
 
 interface PurchaseTarget {
   readonly pageId: number;
@@ -21,6 +21,8 @@ interface PurchaseDetails {
 }
 
 export interface OngoingPurchase extends Pick<Confirmation, 'stage' | 'notice' | 'cancel'> {
+  readonly shortCurrency: Accessor<string>;
+  readonly dismissShortage: () => void;
   readonly start: (quantity: number) => void;
   readonly confirm: (details: PurchaseDetails) => void;
 }
@@ -60,11 +62,20 @@ export const createPurchase = (
 ): OngoingPurchase => {
   const { catalogue, purse } = controls;
   const { ask, cancel, notice, send, stage } = createPurchaseConfirmation(catalogue, { successNotice });
+  const [shortCurrency, setShortCurrency] = createSignal('');
+  const start = (quantity: number): void => {
+    const price = priceOffer(offer, quantity);
+    const shortage = purse.findShortage(price);
+    if (shortage) setShortCurrency(shortage === 'credits' ? 'credits' : findPointsName(price.pointsType));
+    else ask();
+  };
   return {
     stage,
     notice,
     cancel,
-    start: (quantity) => ask(describeShortage(purse, priceOffer(offer, quantity))),
+    shortCurrency,
+    dismissShortage: () => setShortCurrency(''),
+    start,
     confirm: ({ quantity, request }) => send(() => controls.buy({ pageId, offerId: offer.id, request, quantity })),
   };
 };
