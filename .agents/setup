@@ -14,3 +14,5 @@ if [[ $oldest_node != "$pinned_node" ]]; then
 fi
 
 time pnpm install --frozen-lockfile --prefer-offline
+
+git config core.hooksPath "$PWD/.agents/hooks"

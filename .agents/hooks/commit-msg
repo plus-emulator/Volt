@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+checker=$HOME/.agents/skills/git-conventions/scripts/check-message.sh
+if [[ ! -f $checker ]]; then
+  echo "dstack is not installed. Run .agents/resume, then commit again." >&2
+  exit 1
+fi
+
+sed --in-place '/^Amp-Thread-ID: /d' "$1"
+bash "$checker" commit "$1"

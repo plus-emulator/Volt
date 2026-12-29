@@ -72,6 +72,13 @@ Volt 2 is a browser client for PlusEMU hotels: a Solid interface over our own We
 - A fault is reproduced before it is fixed. A report says what was seen to work, and names what was not checked.
 - Decision records are `docs/decisions/<number>-<subject>.md`: what was decided and why, in plain short sentences, one decision each.
 
+## Commits
+
+- A commit message is `type(scope): subject`, as the dstack skill `git-conventions` says. The `commit-msg` hook in `.agents/hooks` refuses any other message and removes tool trailers.
+- The scope is the feature a player sees, such as `shop`, `wired` or `friends`. Otherwise it is the package, tool or plugin that holds most of the change.
+- A new look is `feat`, or `fix` when the old look was a fault. `style` means a change of code formatting only.
+- `.agents/resume` installs dstack in every orb, and `.agents/setup` switches the hook on.
+
 ## Skills
 
 - `checking-in-the-hotel`: run a change in a hotel, compare it with Volt, measure it.

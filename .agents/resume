@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+dstack=$HOME/.local/share/dstack
+if [[ -d $dstack/.git ]]; then
+  git -C "$dstack" pull --quiet --ff-only || echo "dstack keeps its installed version, because the update failed." >&2
+else
+  git clone --quiet --depth 1 https://github.com/DennisJGH/dstack "$dstack"
+fi
+bash "$dstack/scripts/install-portable-pstack.sh" --codex
