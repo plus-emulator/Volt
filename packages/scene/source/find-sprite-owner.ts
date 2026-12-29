@@ -11,10 +11,10 @@ export const isOpaque = ({ sheet, x: left, y: top }: Frame, x: number, y: number
 };
 
 const hasOpaquePixel = ({ x, y }: Point, image: SpriteImage): boolean => {
-  const { blend, frame, isFlipped, offsetX, offsetY } = image;
+  const { frame, isFlipped, offsetX, offsetY } = image;
   const column = Math.floor(x - offsetX);
   const row = Math.floor(y - offsetY);
-  if (blend !== 'normal' || column < 0 || row < 0 || column >= frame.width || row >= frame.height) return false;
+  if (column < 0 || row < 0 || column >= frame.width || row >= frame.height) return false;
   return isOpaque(frame, isFlipped ? frame.width - 1 - column : column, row);
 };
 
