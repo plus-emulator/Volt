@@ -26,6 +26,14 @@ export const wearBadge = (slots: BadgeSlots, badge: Badge): BadgeSlots => {
   return freeSlot === -1 ? slots : slots.with(freeSlot, badge);
 };
 
+const isSameBadge = (badge: Badge | undefined, other: Badge | undefined): boolean =>
+  badge === other ||
+  (badge !== undefined &&
+    other !== undefined &&
+    badge.code === other.code &&
+    badge.ownerCount === other.ownerCount &&
+    badge.rarity === other.rarity);
+
 export class Badges extends Subscribable {
   #owned: readonly Badge[] | undefined;
   #requirements: ReadonlyMap<string, number> = new Map();
@@ -53,9 +61,13 @@ export class Badges extends Subscribable {
   }
 
   replaceWorn(accountId: number, badges: ReadonlyMap<number, Badge>): void {
+    const shown = this.findWorn(accountId);
     this.#slotsByAccount.set(
       accountId,
-      EMPTY_SLOTS.map((empty, position) => badges.get(position + 1) ?? empty),
+      shown.map((badge, position) => {
+        const worn = badges.get(position + 1);
+        return isSameBadge(badge, worn) ? badge : worn;
+      }),
     );
     this.announce();
   }
