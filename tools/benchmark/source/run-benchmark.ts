@@ -4,7 +4,7 @@ import { averageMiddleHalf } from './frame-statistics.ts';
 import { mapInOrder } from './map-in-order.ts';
 import { recordFrames, wait } from './record-frames.ts';
 import { describeTrial, type Report } from './report.ts';
-import { chooseTargets } from './targets.ts';
+import { canReachTarget, chooseTargets } from './targets.ts';
 import { TRIALS } from './trials.ts';
 
 const DISPLAY_CHECK_MILLISECONDS = 1500;
@@ -38,6 +38,11 @@ export const runBenchmark = async (container: Element, onProgress: (message: str
     targets,
     trials,
     warnings: [
+      ...(canReachTarget(displayInterval, targets)
+        ? []
+        : [
+            `This device showed only ${Math.round(1000 / displayInterval)} frames per second before a room was open, so the frame times cannot be judged. Turn off power saving, let the device cool down and run it again.`,
+          ]),
       ...(hasGraphicsCard(graphicsCard)
         ? []
         : ['This browser draws without a graphics card, so the frame times say nothing about the device.']),

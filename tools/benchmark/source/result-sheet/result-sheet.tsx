@@ -9,8 +9,11 @@ interface ResultSheetProps {
   readonly report: Report;
 }
 
-const summarize = (failureCount: number): string =>
-  failureCount === 0 ? 'Every target is met' : `${failureCount} targets are missed`;
+const summarize = (report: Report): string => {
+  const failureCount = countFailures(report);
+  if (failureCount > 0) return `${failureCount} targets are missed`;
+  return report.warnings.length > 0 ? 'No target is missed, but read the warning' : 'Every target is met';
+};
 
 export const ResultSheet = (props: ResultSheetProps) => {
   const [copyLabel, setCopyLabel] = createSignal('Copy as Markdown');
@@ -24,7 +27,7 @@ export const ResultSheet = (props: ResultSheetProps) => {
   };
   return (
     <main class={styles['sheet']}>
-      <h1>{summarize(countFailures(props.report))}</h1>
+      <h1>{summarize(props.report)}</h1>
       <For each={props.report.warnings}>{(warning) => <p class={styles['warning']}>{warning}</p>}</For>
       <p>{describeTargets(props.report.targets)}</p>
       <div class={styles['buttons']}>

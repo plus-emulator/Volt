@@ -1,5 +1,5 @@
 import { countDroppedFrames, findPercentile } from './frame-statistics.ts';
-import { CLOCK_TOLERANCE, MEGABYTE, type Targets } from './targets.ts';
+import { canReachTarget, CLOCK_TOLERANCE, MEGABYTE, type Targets } from './targets.ts';
 import type { TrialResult } from './trials.ts';
 
 export interface Measurement {
@@ -46,7 +46,9 @@ export const describeTrial = (
       {
         label: 'Frame time, 95%',
         value: writeMilliseconds(slowFrame),
-        hasPassed: slowFrame <= targets.frameMilliseconds + CLOCK_TOLERANCE,
+        ...(canReachTarget(displayInterval, targets) && {
+          hasPassed: slowFrame <= targets.frameMilliseconds + CLOCK_TOLERANCE,
+        }),
       },
       { label: 'Frame time, 99%', value: writeMilliseconds(findPercentile(frameTimes, 99)) },
       {

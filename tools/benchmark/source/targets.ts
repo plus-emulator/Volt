@@ -10,6 +10,9 @@ export interface Targets {
 
 const ROOM_TARGETS = { drawCalls: 10, textureMegabytes: 25 };
 
+export const canReachTarget = (displayInterval: number, { frameMilliseconds }: Targets): boolean =>
+  displayInterval <= frameMilliseconds + CLOCK_TOLERANCE;
+
 export const chooseTargets = (): Targets =>
   matchMedia('(pointer: coarse)').matches
     ? { ...ROOM_TARGETS, device: 'phone', frameMilliseconds: 33 }
