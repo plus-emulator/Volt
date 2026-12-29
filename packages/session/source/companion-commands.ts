@@ -1,5 +1,7 @@
 import {
   encodeChangeBotSetting,
+  encodeMoveBot,
+  encodeMovePet,
   encodePickUpBot,
   encodePickUpPet,
   encodePlaceBot,
@@ -12,7 +14,7 @@ import {
   encodeScratchPet,
   type IncomingPacket,
 } from '@volt/protocol';
-import type { BotSpeech, CompanionReference, Companions, Player, Tile } from '@volt/world';
+import type { Avatar, BotSpeech, CompanionReference, Companions, Player, Tile } from '@volt/world';
 import { BOT_SETTINGS } from './bot-settings.ts';
 import { writeBotSpeech } from './bot-speech.ts';
 import type { PacketSender } from './packet-sender.ts';
@@ -50,6 +52,11 @@ export class CompanionCommands {
 
   readonly place = ({ id, kind }: CompanionReference, { x, y }: Tile): void => {
     this.#send(kind === 'pet' ? encodePlacePet({ petId: id, x, y }) : encodePlaceBot({ botId: id, x, y }));
+  };
+
+  readonly move = ({ accountId, kind, roomIndex }: Avatar, { x, y }: Tile, rotation: number): void => {
+    if (kind === 'bot') this.#send(encodeMoveBot({ roomIndex, x, y, rotation }));
+    if (kind === 'pet') this.#send(encodeMovePet({ petId: accountId, x, y, rotation }));
   };
 
   readonly pickUp = ({ id, kind }: CompanionReference): void => {

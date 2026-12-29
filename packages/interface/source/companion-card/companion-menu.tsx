@@ -33,6 +33,10 @@ export const CompanionMenu = (props: CompanionMenuProps) => {
           <BotCommandList bot={props.target} controls={companions} onStart={props.onStart} />
         </Match>
       </Switch>
+      <Show when={props.permissions.canMove}>
+        <PushButton onPress={() => companions.move(props.target)}>Move</PushButton>
+        <PushButton onPress={() => companions.turn(props.target)}>Rotate</PushButton>
+      </Show>
       <Show when={props.permissions.canPickUp}>
         <PushButton onPress={pickUp}>Pick up</PushButton>
       </Show>

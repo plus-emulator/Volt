@@ -20,7 +20,7 @@ export const SelectionCards = (props: SelectionCardsProps) => (
       </Show>
     </Loading>
     <Loading>
-      <Show when={identify(props.selection.avatar())} keyed>
+      <Show when={!props.building.isCarrying() && identify(props.selection.avatar())} keyed>
         <Show when={props.selection.avatar()}>
           {(target) => (
             <Show when={target().kind === 'player'} fallback={<CompanionCard target={target()} controls={props} />}>

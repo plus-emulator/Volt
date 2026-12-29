@@ -26,7 +26,7 @@ export const CompanionCard = (props: CompanionCardProps) => {
   const isPet = () => kind() === 'pet';
   const petNames = createMemo(() => companions.loadPetNames());
   const permissions = followSource(room, () => findCompanionPermissions(room, player, props.target));
-  const hasMenu = () => isPet() || permissions().canChange || permissions().canPickUp;
+  const hasMenu = () => isPet() || permissions().canChange || permissions().canPickUp || permissions().canMove;
   return (
     <>
       <SelectionCard label={`Selected ${kind()}`} title={props.target.name} onClose={selection.deselect}>

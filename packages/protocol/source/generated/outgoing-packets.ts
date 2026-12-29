@@ -486,6 +486,19 @@ export const encodePlacePet = (packet: {
 }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(1054).writeInteger(packet.petId).writeInteger(packet.x).writeInteger(packet.y).finish();
 
+export const encodeMovePet = (packet: {
+  readonly petId: number;
+  readonly x: number;
+  readonly y: number;
+  readonly rotation: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2844)
+    .writeInteger(packet.petId)
+    .writeInteger(packet.x)
+    .writeInteger(packet.y)
+    .writeInteger(packet.rotation)
+    .finish();
+
 export const encodePickUpPet = (packet: { readonly petId: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(1687).writeInteger(packet.petId).finish();
 
@@ -504,6 +517,19 @@ export const encodePlaceBot = (packet: {
   readonly y: number;
 }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(3625).writeInteger(packet.botId).writeInteger(packet.x).writeInteger(packet.y).finish();
+
+export const encodeMoveBot = (packet: {
+  readonly roomIndex: number;
+  readonly x: number;
+  readonly y: number;
+  readonly rotation: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2152)
+    .writeInteger(packet.roomIndex)
+    .writeInteger(packet.x)
+    .writeInteger(packet.y)
+    .writeInteger(packet.rotation)
+    .finish();
 
 export const encodePickUpBot = (packet: { readonly botId: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(486).writeInteger(packet.botId).finish();

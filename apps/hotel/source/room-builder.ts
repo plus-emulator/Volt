@@ -2,20 +2,27 @@ import type { RoomScene } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
 import {
   findStackKey,
+  type Avatar,
+  findCompanionPermissions,
   type FloorFurniture,
   type FurnitureReference,
   type Inventory,
   type OwnedCompanion,
   type OwnedFurniture,
   PLAIN_FURNITURE,
+  type Player,
   type Room,
+  type Tile,
   type WallFurniture,
   type WarehouseFurniture,
 } from '@volt/world';
 import { type Accessor, createSignal, type Setter } from 'solid-js';
 import { poseAvatar } from './pose-avatar.ts';
 
+export type BuildingShortcut = 'move' | 'turn' | 'pickUp';
+
 interface BuilderOptions {
+  readonly player: Player;
   readonly room: Room;
   readonly inventory: Inventory;
   readonly session: HotelSession;
@@ -25,6 +32,8 @@ interface BuilderOptions {
 const DECORATION_CATEGORIES = new Set([2, 3, 4]);
 
 const WAREHOUSE_PREVIEW_ID = -1;
+const ROTATION_COUNT = 8;
+const COMPANION_TURN = 2;
 
 const createCargo = (furniture: Pick<FloorFurniture, 'id' | 'typeId'> & Partial<FloorFurniture>): FloorFurniture => ({
   ...PLAIN_FURNITURE,
@@ -41,7 +50,7 @@ export class RoomBuilder {
   readonly #setHeldFurniture: Setter<WarehouseFurniture | undefined>;
   readonly #options: BuilderOptions;
   #placedFurniture: OwnedFurniture | undefined;
-  #placedCompanion: OwnedCompanion | undefined;
+  #placeCompanion: ((tile: Tile) => void) | undefined;
   #warehouseFurniture: WarehouseFurniture | undefined;
 
   constructor(options: BuilderOptions) {
@@ -85,23 +94,54 @@ export class RoomBuilder {
     };
   }
 
-  carryCompanion(companion: OwnedCompanion): void {
+  readonly companionMover = {
+    carry: (companion: OwnedCompanion): void => {
+      const { session } = this.#options;
+      this.#carryAvatar(poseAvatar(companion), (tile) => session.companions.place(companion, tile));
+    },
+    move: (companion: Avatar): void => {
+      const { session } = this.#options;
+      this.#carryAvatar(companion, (tile) => session.companions.move(companion, tile, companion.bodyRotation));
+    },
+    turn: (companion: Avatar): void => {
+      const rotation = (companion.bodyRotation + COMPANION_TURN) % ROTATION_COUNT;
+      this.#options.session.companions.move(companion, companion.position, rotation);
+    },
+  };
+
+  changeCompanion(roomIndex: number, shortcut: BuildingShortcut): boolean {
+    const { player, room, session } = this.#options;
+    const companion = room.avatars.get(roomIndex);
+    if (!companion || !findCompanionPermissions(room, player, companion).canMove) return false;
+    if (shortcut === 'move') this.companionMover.move(companion);
+    else if (shortcut === 'turn') this.companionMover.turn(companion);
+    else session.companions.pickUp({ kind: companion.kind === 'pet' ? 'pet' : 'bot', id: companion.accountId });
+    return true;
+  }
+
+  changeFurniture(furniture: FurnitureReference, shortcut: BuildingShortcut): void {
+    if (shortcut === 'move') this.carryFromRoom(furniture);
+    else if (shortcut === 'turn') this.turn(furniture);
+    else this.pickUp(furniture);
+  }
+
+  #carryAvatar(avatar: Avatar, place: (tile: Tile) => void): void {
     this.stopCarrying();
-    this.#placedCompanion = companion;
+    this.#placeCompanion = place;
     this.#setIsCarrying(true);
-    this.#options.scene.companionCarrier.carry(poseAvatar(companion));
+    this.#options.scene.companionCarrier.carry(avatar);
   }
 
   drop(): void {
-    if (this.#placedCompanion) this.#dropCompanion(this.#placedCompanion);
+    if (this.#placeCompanion) this.#dropCompanion(this.#placeCompanion);
     else this.#dropFurniture();
   }
 
-  #dropCompanion(companion: OwnedCompanion): void {
+  #dropCompanion(place: (tile: Tile) => void): void {
     const { pointedTile } = this.#options.scene.companionCarrier;
     if (!pointedTile) return;
     this.stopCarrying();
-    this.#options.session.companions.place(companion, pointedTile);
+    place(pointedTile);
   }
 
   #dropFurniture(): void {
@@ -149,7 +189,7 @@ export class RoomBuilder {
 
   stopCarrying(): void {
     this.#placedFurniture = undefined;
-    this.#placedCompanion = undefined;
+    this.#placeCompanion = undefined;
     this.#warehouseFurniture = undefined;
     this.#setHeldFurniture(undefined);
     this.#options.scene.floorCarrier.release();

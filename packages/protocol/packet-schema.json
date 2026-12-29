@@ -4671,6 +4671,15 @@
         "y": "integer"
       }
     },
+    "movePet": {
+      "header": 2844,
+      "fields": {
+        "petId": "integer",
+        "x": "integer",
+        "y": "integer",
+        "rotation": "integer"
+      }
+    },
     "pickUpPet": {
       "header": 1687,
       "fields": {
@@ -4701,6 +4710,15 @@
         "botId": "integer",
         "x": "integer",
         "y": "integer"
+      }
+    },
+    "moveBot": {
+      "header": 2152,
+      "fields": {
+        "roomIndex": "integer",
+        "x": "integer",
+        "y": "integer",
+        "rotation": "integer"
       }
     },
     "pickUpBot": {

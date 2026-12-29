@@ -18,7 +18,6 @@ import type {
   Catalogue,
   FurnitureContents,
   Inventory,
-  OwnedCompanion,
   Player,
   Preferences,
   Room,
@@ -70,7 +69,7 @@ export interface RoomStage {
   readonly view: RoomView;
   readonly heldFurniture: RoomBuilder['heldFurniture'];
   readonly carryFromWarehouse: RoomBuilder['carryFromWarehouse'];
-  readonly carryCompanion: (companion: OwnedCompanion) => void;
+  readonly companionMover: RoomBuilder['companionMover'];
   readonly pixelSize: Accessor<number>;
   readonly zoom: RoomZoom;
   readonly canvas: Pick<RoomCanvas, 'element' | 'locateViewpoint' | 'takePicture'>;
@@ -95,7 +94,7 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
   roomCanvas.keepInView(() =>
     preferences.isCameraStill || wiredRoom.cinematic.aim ? NO_PLAYER : (player.details?.id ?? NO_PLAYER),
   );
-  const builder = new RoomBuilder({ room, inventory, session, scene });
+  const builder = new RoomBuilder({ player, room, inventory, session, scene });
   const openPanel = (name: PanelName): void => {
     setPanelRequest({ name });
   };
@@ -127,7 +126,7 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
     selection,
     heldFurniture: builder.heldFurniture,
     carryFromWarehouse: (furniture) => builder.carryFromWarehouse(furniture),
-    carryCompanion: (companion) => builder.carryCompanion(companion),
+    companionMover: builder.companionMover,
     canvas: roomCanvas,
     attachTo: (container) => {
       pointer.attach();

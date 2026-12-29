@@ -1,4 +1,4 @@
-import type { BotSpeech, CompanionReference, Companions, OwnedCompanion } from '@volt/world';
+import type { Avatar, BotSpeech, CompanionReference, Companions, OwnedCompanion } from '@volt/world';
 
 export interface PetNames {
   readonly nameType: (typeId: number) => string;
@@ -38,5 +38,7 @@ export interface CompanionControls {
   readonly companions: Companions;
   readonly commands: CompanionCommands;
   readonly carry: (companion: OwnedCompanion) => void;
+  readonly move: (companion: Avatar) => void;
+  readonly turn: (companion: Avatar) => void;
   readonly loadPetNames: () => Promise<PetNames>;
 }

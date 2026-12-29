@@ -1,7 +1,7 @@
 import type { SpriteOwner, TouchedFurniture } from '@volt/scene';
-import type { FurnitureReference, Room, Tile } from '@volt/world';
+import type { Room, Tile } from '@volt/world';
 import { followGesture, type Gesture } from './pointer-gesture.ts';
-import type { RoomBuilder } from './room-builder.ts';
+import type { BuildingShortcut, RoomBuilder } from './room-builder.ts';
 import type { RoomCanvas } from './room-canvas.ts';
 import type { RoomClicks } from './room-clicks.ts';
 import type { RoomPicker } from './room-picker.ts';
@@ -19,6 +19,12 @@ interface PointerOptions {
   readonly useFurniture: (furniture: TouchedFurniture) => void;
   readonly pointAt: (owner: SpriteOwner | undefined) => void;
 }
+
+const readShortcut = ({ altKey, ctrlKey, metaKey, shiftKey }: PointerEvent): BuildingShortcut | undefined => {
+  if (altKey) return 'move';
+  if (shiftKey) return 'turn';
+  return ctrlKey || metaKey ? 'pickUp' : undefined;
+};
 
 export class RoomPointer {
   readonly #options: PointerOptions;
@@ -92,8 +98,10 @@ export class RoomPointer {
 
   #hover(event: PointerEvent): void {
     const { clicks, pointAt, roomCanvas } = this.#options;
-    roomCanvas.scene.pointAt(roomCanvas.locatePointer(event), clicks.findWalkTile);
-    pointAt(roomCanvas.scene.pointedOwner);
+    const { element, scene } = roomCanvas;
+    scene.pointAt(roomCanvas.locatePointer(event), clicks.findWalkTile);
+    element.style.cursor = clicks.canPress(scene.pointedOwner) ? 'pointer' : '';
+    pointAt(scene.pointedOwner);
   }
 
   #click(event: PointerEvent): void {
@@ -115,17 +123,15 @@ export class RoomPointer {
   }
 
   #hasTakenClick(owner: SpriteOwner, event: PointerEvent): boolean {
-    const { picker, room } = this.#options;
-    if (owner.kind === 'avatar') return picker.hasPickedAvatar(owner.roomIndex);
-    return picker.hasPicked(owner) || (room.canBuild && this.#build(owner, event));
-  }
-
-  #build(furniture: FurnitureReference, { altKey, ctrlKey, metaKey, shiftKey }: PointerEvent): boolean {
-    const { builder } = this.#options;
-    if (altKey) builder.carryFromRoom(furniture);
-    else if (shiftKey) builder.turn(furniture);
-    else if (ctrlKey || metaKey) builder.pickUp(furniture);
-    else return false;
+    const { builder, picker, room } = this.#options;
+    const shortcut = readShortcut(event);
+    if (owner.kind === 'avatar') {
+      if (picker.hasPickedAvatar(owner.roomIndex)) return true;
+      return shortcut !== undefined && builder.changeCompanion(owner.roomIndex, shortcut);
+    }
+    if (picker.hasPicked(owner)) return true;
+    if (!shortcut || !room.canBuild) return false;
+    builder.changeFurniture(owner, shortcut);
     return true;
   }
 
