@@ -24,9 +24,5 @@
     &[aria-pressed="true"] {
       background: var(--color-panel-header);
     }
-
-    &:focus-visible {
-      outline: 0.125rem solid var(--color-focus);
-    }
   }
 }

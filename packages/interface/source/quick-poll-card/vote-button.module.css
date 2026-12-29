@@ -31,9 +31,5 @@
     &:active {
       filter: brightness(0.85);
     }
-
-    &:focus-visible {
-      outline: 0.125rem solid var(--color-focus);
-    }
   }
 }

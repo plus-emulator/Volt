@@ -38,10 +38,6 @@
     &:active {
       translate: 0 0.0625rem;
     }
-
-    &:focus-visible {
-      outline: 0.125rem solid var(--color-focus);
-    }
   }
 
   @media (width < 40rem) {

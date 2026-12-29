@@ -66,9 +66,5 @@
       color: var(--color-text-on-backdrop);
       font-weight: bold;
     }
-
-    &:focus-visible {
-      outline: 0.125rem solid var(--color-focus);
-    }
   }
 }

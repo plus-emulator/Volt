@@ -64,7 +64,6 @@
     overflow-y: auto;
 
     &:focus-visible {
-      outline: 0.125rem solid var(--color-focus);
       outline-offset: -0.125rem;
     }
 
@@ -91,10 +90,6 @@
     margin: 0;
     overflow-wrap: anywhere;
     white-space: pre-line;
-
-    &:focus-visible {
-      outline: 0.125rem solid var(--color-focus);
-    }
 
     .card[data-look="alert"] & {
       padding-inline-end: 1rem;

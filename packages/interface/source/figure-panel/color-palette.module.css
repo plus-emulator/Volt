@@ -45,10 +45,6 @@
     &[data-locked] {
       opacity: 0.45;
     }
-
-    &:focus-visible {
-      outline: 0.125rem solid var(--color-focus);
-    }
   }
 
   .club {

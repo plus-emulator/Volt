@@ -19,9 +19,5 @@
     &:hover {
       background: #c33a32;
     }
-
-    &:focus-visible {
-      outline: 0.125rem solid var(--color-focus);
-    }
   }
 }

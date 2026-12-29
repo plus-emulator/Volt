@@ -25,9 +25,5 @@
     &:checked {
       content: var(--icon-checked);
     }
-
-    &:focus-visible {
-      outline: 0.125rem solid var(--color-focus);
-    }
   }
 }

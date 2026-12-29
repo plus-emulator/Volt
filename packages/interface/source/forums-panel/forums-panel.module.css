@@ -72,10 +72,6 @@
     &:hover {
       text-decoration: underline;
     }
-
-    &:focus-visible {
-      outline: 0.125rem solid var(--color-focus);
-    }
   }
 
   .buttons {

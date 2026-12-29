@@ -20,9 +20,5 @@
       text-decoration: none;
       cursor: default;
     }
-
-    &:focus-visible {
-      outline: 0.125rem solid var(--color-focus);
-    }
   }
 }

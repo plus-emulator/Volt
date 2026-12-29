@@ -16,9 +16,5 @@
     &:hover {
       background: var(--color-field-hovered);
     }
-
-    &:focus-visible {
-      outline: 0.125rem solid var(--color-focus);
-    }
   }
 }

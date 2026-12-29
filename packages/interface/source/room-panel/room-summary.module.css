@@ -65,10 +65,6 @@
       text-decoration: underline;
     }
 
-    &:focus-visible {
-      outline: 0.125rem solid var(--color-focus);
-    }
-
     @media (pointer: coarse) {
       min-block-size: var(--size-control);
     }
@@ -104,10 +100,6 @@
 
     &:hover {
       background: var(--color-field-hovered);
-    }
-
-    &:focus-visible {
-      outline: 0.125rem solid var(--color-focus);
     }
 
     @media (pointer: coarse) {
@@ -169,10 +161,6 @@
 
     &:active {
       background: var(--color-report-pressed);
-    }
-
-    &:focus-visible {
-      outline: 0.125rem solid var(--color-focus);
     }
   }
 

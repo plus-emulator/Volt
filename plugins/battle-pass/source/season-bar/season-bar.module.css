@@ -12,10 +12,6 @@
     font-weight: bold;
     text-align: end;
     cursor: pointer;
-
-    &:focus-visible {
-      outline: 0.125rem solid var(--color-focus);
-    }
   }
 
   .gold {

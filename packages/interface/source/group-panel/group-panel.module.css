@@ -82,10 +82,6 @@
     color: inherit;
     font: inherit;
     cursor: pointer;
-
-    &:focus-visible {
-      outline: 0.125rem solid var(--color-focus);
-    }
   }
 
   .friends {

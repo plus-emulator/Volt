@@ -37,9 +37,5 @@
       opacity: 0.2;
       cursor: default;
     }
-
-    &:focus-visible {
-      outline: 0.125rem solid var(--color-focus);
-    }
   }
 }

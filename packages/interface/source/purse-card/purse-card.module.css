@@ -82,10 +82,6 @@
       filter: brightness(1.15);
     }
 
-    &:focus-visible {
-      outline: 0.125rem solid var(--color-focus);
-    }
-
     &[data-ready]::after {
       position: absolute;
       inset-block-start: 0.0625rem;
@@ -129,10 +125,6 @@
 
     &:hover {
       filter: brightness(1.15);
-    }
-
-    &:focus-visible {
-      outline: 0.125rem solid var(--color-focus);
     }
   }
 

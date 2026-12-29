@@ -35,10 +35,6 @@
       animation: leave var(--fade) linear forwards;
     }
 
-    &:focus-visible {
-      outline: 0.125rem solid var(--color-focus);
-    }
-
     &[data-look="friend"] {
       --fade: 0.8s;
 
