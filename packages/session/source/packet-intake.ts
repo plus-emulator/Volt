@@ -36,6 +36,7 @@ const LOADING_FAILURE = {
 export class PacketIntake {
   readonly #world: HotelWorld;
   readonly #handle: (packet: IncomingPacket) => void;
+  readonly #onUnreadablePacket: () => void;
   readonly #reportUnreadablePacket = rationErrors();
   #panelPackets: PanelPackets | undefined;
   #loading: Promise<void> | undefined;
@@ -44,9 +45,10 @@ export class PacketIntake {
   #waitingSteps: (() => void)[] | undefined;
   #roomLosses: RoomLoss[] = [];
 
-  constructor(world: HotelWorld, handle: (packet: IncomingPacket) => void) {
+  constructor(world: HotelWorld, handle: (packet: IncomingPacket) => void, onUnreadablePacket: () => void) {
     this.#world = world;
     this.#handle = handle;
+    this.#onUnreadablePacket = onUnreadablePacket;
   }
 
   receive(frame: Uint8Array): void {
@@ -134,6 +136,7 @@ export class PacketIntake {
       step();
     } catch (error) {
       this.#reportUnreadablePacket(error);
+      this.#onUnreadablePacket();
     }
   }
 }

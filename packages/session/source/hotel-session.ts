@@ -5,7 +5,6 @@ import {
   encodeLeaveRoom,
   encodePong,
   encodeRequestIgnored,
-  encodeRequestInventory,
   encodeRequestPlayer,
   encodeRequestPurse,
   encodeSendPluginMessage,
@@ -25,6 +24,7 @@ import { CompanionCommands } from './companion-commands.ts';
 import { FriendCommands } from './friend-commands.ts';
 import { FurnitureCommands } from './furniture-commands.ts';
 import { FurnitureSettingsCommands } from './furniture-settings-commands.ts';
+import { InventoryCommands } from './inventory-commands.ts';
 import type { HotelWorld } from './hotel-world.ts';
 import { ModerationCommands } from './moderation-commands.ts';
 import { MusicCommands } from './music-commands.ts';
@@ -66,6 +66,7 @@ export class HotelSession {
   readonly friends: FriendCommands;
   readonly furniture: FurnitureCommands;
   readonly furnitureSettings: FurnitureSettingsCommands;
+  readonly inventory: InventoryCommands;
   readonly moderation: ModerationCommands;
   readonly music: MusicCommands;
   readonly navigator: NavigatorCommands;
@@ -92,9 +93,13 @@ export class HotelSession {
     this.#options = options;
     this.#socket = options.earlySocket.socket;
     this.#ending = new SessionEnding(options.onStatusChange);
-    this.#intake = new PacketIntake(options.world, (packet) => {
-      if (!this.#isBlockedName(packet)) this.#handle(packet);
-    });
+    this.#intake = new PacketIntake(
+      options.world,
+      (packet) => {
+        if (!this.#isBlockedName(packet)) this.#handle(packet);
+      },
+      () => this.inventory.stopAwaiting(),
+    );
     const send: PacketSender = (packet) => this.#socket.send(packet);
     const sendFromPanel: PacketSender = (packet) => {
       send(packet);
@@ -110,6 +115,7 @@ export class HotelSession {
     this.friends = new FriendCommands(options.world, send);
     this.furniture = new FurnitureCommands(options.world.room, send);
     this.furnitureSettings = new FurnitureSettingsCommands(send);
+    this.inventory = new InventoryCommands(options.world.inventory, sendFromPanel);
     this.moderation = new ModerationCommands(options.world.room, send);
     this.music = new MusicCommands(options.world.music, send);
     this.navigator = new NavigatorCommands(options.world, send);
@@ -142,11 +148,6 @@ export class HotelSession {
   leaveRoom(): void {
     this.#options.world.room.leave();
     this.#socket.send(encodeLeaveRoom());
-  }
-
-  requestInventory(): void {
-    this.#socket.send(encodeRequestInventory());
-    this.#intake.expectPanelPackets();
   }
 
   sendPluginMessage(message: PluginMessage): void {
@@ -187,7 +188,6 @@ export class HotelSession {
     if (packet.kind === 'ping') this.#socket.send(encodePong());
     else if (packet.kind === 'loginAccepted') this.#welcome();
     else if (packet.kind === 'loginRefused') this.#ending.endWithReason(packet.reason, this.#isArriving);
-    else if (packet.kind === 'inventoryOutdated') this.#refreshInventory();
     else if (packet.kind === 'catalogueChanged') this.#refreshCatalogue();
     else if (packet.kind === 'roomForwarded' || packet.kind === 'roomCreated') this.enterRoom(packet.roomId);
     else this.#apply(packet);
@@ -202,6 +202,7 @@ export class HotelSession {
     this.#intake.apply(packet);
     this.navigator.follow(packet);
     this.community.follow(packet);
+    this.inventory.follow(packet);
     this.companions.follow(packet);
     this.music.follow(packet);
     this.progress.follow(packet.kind);
@@ -224,10 +225,6 @@ export class HotelSession {
   #showFoundedGroup({ groupId, roomId }: GroupFoundedPacket): void {
     this.navigator.requestRoomDetails(roomId);
     this.community.groups.open(groupId);
-  }
-
-  #refreshInventory(): void {
-    if (this.#options.world.inventory.furniture) this.requestInventory();
   }
 
   #refreshCatalogue(): void {

@@ -50,7 +50,7 @@ export const createBuildingControls = (sources: ControlSources): BuildingControl
       return createFurnitureSearch(await artSources.names, await loadDescriber());
     },
     loadFurniturePainter: createPainterLoader(sources.art),
-    requestInventory: () => session.requestInventory(),
+    requestInventory: session.inventory.request,
     carryFromInventory: (furniture) => builder.carryFromInventory(furniture),
     carryFromRoom: (furniture) => builder.carryFromRoom(furniture),
     turn: (furniture) => builder.turn(furniture),
