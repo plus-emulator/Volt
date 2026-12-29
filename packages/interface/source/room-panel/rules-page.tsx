@@ -1,4 +1,5 @@
 import type { RoomSettings } from '@volt/world';
+import { Show } from 'solid-js';
 import { RadioField } from '../radio-field/radio-field.tsx';
 import type { SelectOption } from '../select-field/select-field.tsx';
 import type { OwnershipControls } from '../ownership-controls.ts';
@@ -8,6 +9,7 @@ import type { SettingsPageProps } from './settings-page-props.ts';
 
 interface RulesPageProps extends SettingsPageProps {
   readonly controls: OwnershipControls;
+  readonly isInside: boolean;
 }
 
 const POWER_OPTIONS: readonly SelectOption<RoomSettings['mutePolicy']>[] = [
@@ -54,9 +56,11 @@ export const RulesPage = (props: RulesPageProps) => (
       value={props.draft.floodFilter}
       onChange={(floodFilter) => props.onChange({ floodFilter })}
     />
-    <strong>Banned players</strong>
-    <div class={styles['list']}>
-      <BannedPlayers controls={props.controls} />
-    </div>
+    <Show when={props.isInside}>
+      <strong>Banned players</strong>
+      <div class={styles['list']}>
+        <BannedPlayers controls={props.controls} />
+      </div>
+    </Show>
   </>
 );

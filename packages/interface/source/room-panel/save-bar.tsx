@@ -27,10 +27,11 @@ export const SaveBar = (props: SaveBarProps) => {
 
   onCleanup(
     ownership.subscribe((change) => {
+      if (change.kind === 'described' || change.roomId !== props.draft.roomId) return;
       if (change.kind === 'refused') setNotice({ message: REFUSAL_MESSAGES[change.reason] });
       if (change.kind !== 'saved') return;
       setNotice({ message: 'Saved.' });
-      requestSettings();
+      requestSettings(change.roomId);
     }),
   );
 

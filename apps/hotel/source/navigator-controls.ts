@@ -39,6 +39,10 @@ export const createNavigatorControls = ({
   },
   openProfile: session.profile.open,
   openEventShop: () => links.follow('catalog/open/room_ad'),
+  openSettings: (listing) => {
+    if (room.visit.phase === 'inside' && room.visit.roomId === listing.id) openPanel('room');
+    else navigator.edit(listing);
+  },
   reportRoom: (roomId) => reports.start({ kind: 'room', roomId }),
   choices: session.navigator,
   searchRooms: session.navigator.searchRooms,

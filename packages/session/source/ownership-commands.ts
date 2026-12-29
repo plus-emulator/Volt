@@ -54,14 +54,14 @@ export class OwnershipCommands {
     this.#send = send;
   }
 
-  readonly openSettings = (): void => {
-    this.ownership.clear();
+  readonly openSettings = (roomId: number): void => {
+    if (roomId === this.#room.visit.roomId) this.ownership.clear(roomId);
     this.#send(encodeRequestRoomCategories());
-    this.requestSettings();
+    this.requestSettings(roomId);
   };
 
-  readonly requestSettings = (): void => {
-    this.#send(encodeRequestRoomSettings({ roomId: this.#room.visit.roomId }));
+  readonly requestSettings = (roomId: number): void => {
+    this.#send(encodeRequestRoomSettings({ roomId }));
   };
 
   readonly saveSettings = (draft: RoomSettingsDraft): void => {
@@ -80,8 +80,7 @@ export class OwnershipCommands {
     );
   };
 
-  readonly deleteRoom = (): void => {
-    const { roomId } = this.#room.visit;
+  readonly deleteRoom = (roomId: number): void => {
     this.#send(encodeDeleteRoom({ roomId }));
     if (this.#navigator.homeRoomId === roomId) this.#navigator.chooseHomeRoom(0);
   };

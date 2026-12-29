@@ -2,10 +2,10 @@ import type { FloorPlanDraft, Ownership, RoomSettingsDraft } from '@volt/world';
 
 export interface OwnershipControls {
   readonly ownership: Ownership;
-  readonly openSettings: () => void;
-  readonly requestSettings: () => void;
+  readonly openSettings: (roomId: number) => void;
+  readonly requestSettings: (roomId: number) => void;
   readonly saveSettings: (draft: RoomSettingsDraft) => void;
-  readonly deleteRoom: () => void;
+  readonly deleteRoom: (roomId: number) => void;
   readonly switchMute: () => void;
   readonly giveUpRights: () => void;
   readonly requestOccupiedTiles: () => void;

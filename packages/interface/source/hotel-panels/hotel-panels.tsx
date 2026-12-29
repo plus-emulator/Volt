@@ -100,7 +100,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
       <HotelToolbar {...props} openPanels={openPanels()} onToggle={toggle} onFindFriends={panels.findFriends} />
       <LoadedPanel>
         <Show when={isOpen('navigator')}>
-          <NavigatorPanel controls={props.navigation} onClose={() => toggle('navigator')} />
+          <NavigatorPanel controls={props.navigation} ownership={props.ownership} onClose={() => toggle('navigator')} />
         </Show>
       </LoadedPanel>
       <OpenShop

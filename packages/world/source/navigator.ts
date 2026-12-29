@@ -68,6 +68,7 @@ export const EVERY_ROOM: RoomSearch = { category: 'hotel_view', query: '' };
 export class Navigator extends Subscribable {
   #search = EVERY_ROOM;
   #isCreating = false;
+  #editedRoom: RoomListing | undefined;
   #widerSearch = EVERY_ROOM;
   #foundRooms: FoundRooms | undefined;
   #models: readonly RoomModel[] = [];
@@ -84,6 +85,10 @@ export class Navigator extends Subscribable {
 
   get isCreating(): boolean {
     return this.#isCreating;
+  }
+
+  get editedRoom(): RoomListing | undefined {
+    return this.#editedRoom;
   }
 
   get foundRooms(): FoundRooms | undefined {
@@ -121,12 +126,18 @@ export class Navigator extends Subscribable {
   readonly changeSearch = (search: RoomSearch): void => {
     this.#search = search;
     this.#isCreating = false;
+    this.#editedRoom = undefined;
     this.announce();
   };
 
   readonly startCreating = (): void => this.#switchCreating(true);
 
   readonly stopCreating = (): void => this.#switchCreating(false);
+
+  readonly edit = (room: RoomListing | undefined): void => {
+    this.#editedRoom = room;
+    this.announce();
+  };
 
   readonly expandSection = (category: string): void => {
     this.#widerSearch = this.#search;

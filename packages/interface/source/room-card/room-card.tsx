@@ -23,7 +23,7 @@ const TRADERS: Readonly<Record<RoomListing['trade'], string>> = {
 };
 
 export const RoomCard = (props: RoomCardProps) => {
-  const { browseRooms, groups, openProfile, player, reportRoom } = props.controls;
+  const { browseRooms, groups, openProfile, openSettings, player, reportRoom } = props.controls;
   const isOwn = followSource(player, ({ details }) => details?.id === props.listing.ownerId);
   return (
     <div class={styles['card']}>
@@ -60,7 +60,10 @@ export const RoomCard = (props: RoomCardProps) => {
         </For>
       </div>
       <FavouriteButtons navigation={props.controls} roomId={props.listing.id} />
-      <Show when={!isOwn()}>
+      <Show
+        when={!isOwn()}
+        fallback={<PushButton onPress={() => openSettings(props.listing)}>Room settings</PushButton>}
+      >
         <PushButton onPress={() => reportRoom(props.listing.id)}>
           <ArtIcon name="report" title="" /> Report this room
         </PushButton>

@@ -1,4 +1,4 @@
-import type { Room, RoomSettings, RoomSettingsDraft } from '@volt/world';
+import type { RoomSettings, RoomSettingsDraft } from '@volt/world';
 import { createSignal, Match, Show, Switch } from 'solid-js';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
@@ -15,9 +15,11 @@ export type SettingsPage = 'general' | 'access' | 'rules' | 'club';
 interface SettingsFormProps {
   readonly navigation: NavigatorControls;
   readonly controls: OwnershipControls;
-  readonly room: Room;
+  readonly hasGroup: boolean;
+  readonly isInside: boolean;
   readonly settings: RoomSettings;
   readonly page: SettingsPage | undefined;
+  readonly onDelete: () => void;
 }
 
 export const SettingsForm = (props: SettingsFormProps) => {
@@ -40,7 +42,7 @@ export const SettingsForm = (props: SettingsFormProps) => {
             <AccessPage draft={draft()} onChange={change} />
           </Match>
           <Match when={props.page === 'rules'}>
-            <RulesPage controls={props.controls} draft={draft()} onChange={change} />
+            <RulesPage controls={props.controls} isInside={props.isInside} draft={draft()} onChange={change} />
           </Match>
           <Match when={props.page === 'club'}>
             <ClubPage draft={draft()} isClubMember={isClubMember()} onChange={change} />

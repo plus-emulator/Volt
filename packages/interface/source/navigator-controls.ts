@@ -1,4 +1,4 @@
-import type { Navigator, NewRoom, Player, RoomSearch, RoomTrail } from '@volt/world';
+import type { Navigator, NewRoom, Player, RoomListing, RoomSearch, RoomTrail } from '@volt/world';
 import type { Contributions } from './contributions.ts';
 import type { GroupControls } from './group-controls.ts';
 
@@ -20,6 +20,7 @@ export interface NavigatorControls {
   readonly browseRooms: (query: string) => void;
   readonly openProfile: (accountId: number) => void;
   readonly openEventShop: () => void;
+  readonly openSettings: (listing: RoomListing) => void;
   readonly reportRoom: (roomId: number) => void;
   readonly searchRooms: (search: RoomSearch) => void;
   readonly enterRoom: (roomId: number, password?: string) => void;

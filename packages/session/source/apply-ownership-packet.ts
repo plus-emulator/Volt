@@ -34,8 +34,9 @@ const readRoomSettings = (packet: RoomSettingsDescribedPacket): RoomSettings => 
 
 export const applyOwnershipPacket = createApplier<Ownership>({
   roomSettingsDescribed: (ownership, packet) => ownership.describe(readRoomSettings(packet)),
-  roomSettingsSaved: (ownership) => ownership.confirmSave(),
-  roomSettingsRefused: (ownership, { detail }) => ownership.refuseSave(REFUSALS_BY_DETAIL[detail] ?? 'rejected'),
+  roomSettingsSaved: (ownership, { roomId }) => ownership.confirmSave(roomId),
+  roomSettingsRefused: (ownership, { detail, roomId }) =>
+    ownership.refuseSave(roomId, REFUSALS_BY_DETAIL[detail] ?? 'rejected'),
   rightsHoldersListed: (ownership, { players }) => ownership.listRightsHolders(players),
   rightsGiven: (ownership, { player }) => ownership.addRightsHolder(player),
   rightsRemoved: (ownership, { accountId }) => ownership.removeRightsHolder(accountId),

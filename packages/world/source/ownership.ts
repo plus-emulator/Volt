@@ -11,19 +11,15 @@ export type SettingsRefusal = 'sleepTime' | 'idleKickTime' | 'rejected';
 
 export type OwnershipChange =
   | { readonly kind: 'described' }
-  | { readonly kind: 'saved' }
-  | { readonly kind: 'refused'; readonly reason: SettingsRefusal };
+  | { readonly kind: 'saved'; readonly roomId: number }
+  | { readonly kind: 'refused'; readonly roomId: number; readonly reason: SettingsRefusal };
 
 export class Ownership extends Subscribable<[OwnershipChange]> {
-  #settings: RoomSettings | undefined;
+  readonly #settingsByRoom = new Map<number, RoomSettings>();
   #rightsHolders: readonly NamedPlayer[] = [];
   #bannedPlayers: readonly NamedPlayer[] = [];
   #filteredWords: readonly string[] = [];
   #occupiedTiles: readonly Tile[] | undefined;
-
-  get settings(): RoomSettings | undefined {
-    return this.#settings;
-  }
 
   get rightsHolders(): readonly NamedPlayer[] {
     return this.#rightsHolders;
@@ -41,8 +37,12 @@ export class Ownership extends Subscribable<[OwnershipChange]> {
     return this.#occupiedTiles;
   }
 
-  clear(): void {
-    this.#settings = undefined;
+  findSettings(roomId: number): RoomSettings | undefined {
+    return this.#settingsByRoom.get(roomId);
+  }
+
+  clear(roomId: number): void {
+    this.#settingsByRoom.delete(roomId);
     this.#rightsHolders = [];
     this.#bannedPlayers = [];
     this.#filteredWords = [];
@@ -51,16 +51,16 @@ export class Ownership extends Subscribable<[OwnershipChange]> {
   }
 
   describe(settings: RoomSettings): void {
-    this.#settings = settings;
+    this.#settingsByRoom.set(settings.roomId, settings);
     this.announce({ kind: 'described' });
   }
 
-  confirmSave(): void {
-    this.announce({ kind: 'saved' });
+  confirmSave(roomId: number): void {
+    this.announce({ kind: 'saved', roomId });
   }
 
-  refuseSave(reason: SettingsRefusal): void {
-    this.announce({ kind: 'refused', reason });
+  refuseSave(roomId: number, reason: SettingsRefusal): void {
+    this.announce({ kind: 'refused', roomId, reason });
   }
 
   listRightsHolders(rightsHolders: readonly NamedPlayer[]): void {

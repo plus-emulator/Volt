@@ -29,20 +29,31 @@ const TABS: readonly SelectOption<Tab>[] = [
 ];
 
 export const OwnerTabs = (props: OwnerTabsProps) => {
+  const { roomId } = props.room.visit;
   const [tab, setTab] = createSignal<Tab>('general');
-  const settings = followSource(props.controls.ownership, (ownership) => ownership.settings);
+  const settings = followSource(props.controls.ownership, (ownership) => ownership.findSettings(roomId));
+  const hasGroup = followSource(props.room, ({ policies }) => policies.group !== undefined);
   const findPage = (): SettingsPage | undefined => {
     const name = tab();
     return name === 'rights' || name === 'words' ? undefined : name;
   };
 
-  onSettled(props.controls.openSettings);
+  onSettled(() => props.controls.openSettings(roomId));
 
   return (
     <div class={styles['owner']}>
       <TabBar tabs={TABS} chosen={tab()} onChoose={setTab} />
       <Show when={settings()} fallback={<p class={styles['hint']}>Loading the settings…</p>}>
-        {(shown) => <SettingsForm {...props} page={findPage()} settings={shown()} />}
+        {(shown) => (
+          <SettingsForm
+            {...props}
+            isInside
+            hasGroup={hasGroup()}
+            page={findPage()}
+            settings={shown()}
+            onDelete={() => props.controls.deleteRoom(roomId)}
+          />
+        )}
       </Show>
       <Switch>
         <Match when={tab() === 'rights'}>
