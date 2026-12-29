@@ -29,6 +29,8 @@ export const SelectedPlayer = (props: SelectedPlayerProps) => {
         <OwnAvatarMenu
           target={props.target}
           people={props.controls}
+          building={props.controls.building}
+          selection={selection}
           care={companions.commands.care}
           followAvatar={view.followAvatar}
         />

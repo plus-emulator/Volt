@@ -121,17 +121,17 @@ export class RoomPointer {
   }
 
   #touch(event: PointerEvent): void {
-    const { clicks, picker, roomCanvas, walkTo } = this.#options;
+    const { builder, clicks, picker, roomCanvas, walkTo } = this.#options;
     const owner = this.#findOwner(event);
     if (owner && this.#hasTakenClick(owner, event)) return;
     clicks.click(owner);
     const tile = clicks.findWalkTile(roomCanvas.locatePointer(event), owner);
-    if (tile && !picker.hasPickedTile(tile)) walkTo(tile);
+    if (tile && !picker.hasPickedTile(tile) && !builder.isRearranging()) walkTo(tile);
   }
 
   #hasTakenClick(owner: SpriteOwner, event: PointerEvent): boolean {
     const { builder, picker, room } = this.#options;
-    const shortcut = readShortcut(event);
+    const shortcut = this.#chooseShortcut(event);
     if (owner.kind === 'avatar') {
       if (picker.hasPickedAvatar(owner.roomIndex)) return true;
       return shortcut !== undefined && builder.changeCompanion(owner.roomIndex, shortcut);
@@ -142,10 +142,15 @@ export class RoomPointer {
     return true;
   }
 
+  #chooseShortcut(event: PointerEvent) {
+    return readShortcut(event) ?? (this.#options.builder.isRearranging() ? 'move' : undefined);
+  }
+
   #use(event: MouseEvent): void {
     const { builder, clicks, useFurniture } = this.#options;
     const owner = this.#findOwner(event);
-    if (!owner || owner.kind === 'avatar' || builder.isCarrying() || clicks.isPassedThrough(owner)) return;
+    if (builder.isCarrying() || builder.isRearranging()) return;
+    if (!owner || owner.kind === 'avatar' || clicks.isPassedThrough(owner)) return;
     useFurniture(owner);
   }
 

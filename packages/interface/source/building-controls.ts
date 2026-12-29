@@ -32,6 +32,8 @@ export interface SelectedFurniture
 export interface BuildingControls {
   readonly inventory: Inventory;
   readonly isCarrying: Accessor<boolean>;
+  readonly isRearranging: Accessor<boolean>;
+  readonly rearrange: (isWanted: boolean) => void;
   readonly requestInventory: () => void;
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
   readonly loadFurniturePainter: FurniturePainterLoader;

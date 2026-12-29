@@ -37,6 +37,8 @@ export const createBuildingControls = (sources: ControlSources): BuildingControl
   return {
     inventory,
     isCarrying: builder.isCarrying,
+    isRearranging: builder.isRearranging,
+    rearrange: (isWanted) => builder.rearrange(isWanted),
     loadDescriber,
     loadSearch: async () => {
       const { createFurnitureSearch } = await import('./furniture-search.ts');

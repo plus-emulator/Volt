@@ -45,8 +45,10 @@ const createCargo = (furniture: Pick<FloorFurniture, 'id' | 'typeId'> & Partial<
 
 export class RoomBuilder {
   readonly isCarrying: Accessor<boolean>;
+  readonly isRearranging: Accessor<boolean>;
   readonly heldFurniture: Accessor<WarehouseFurniture | undefined>;
   readonly #setIsCarrying: Setter<boolean>;
+  readonly #setIsRearranging: Setter<boolean>;
   readonly #setHeldFurniture: Setter<WarehouseFurniture | undefined>;
   readonly #options: BuilderOptions;
   #placedFurniture: OwnedFurniture | undefined;
@@ -56,12 +58,18 @@ export class RoomBuilder {
   constructor(options: BuilderOptions) {
     this.#options = options;
     [this.isCarrying, this.#setIsCarrying] = createSignal(false);
+    [this.isRearranging, this.#setIsRearranging] = createSignal(false);
     [this.heldFurniture, this.#setHeldFurniture] = createSignal<WarehouseFurniture>();
     options.inventory.subscribe(() => this.#continueStack());
     options.room.subscribe((change) => {
-      if (change.kind === 'cleared' || change.kind === 'rights') this.stopCarrying();
+      if (change.kind === 'cleared' || change.kind === 'rights') this.rearrange(false);
       if (change.kind === 'furniture') this.#followCarried(change.furniture);
     });
+  }
+
+  rearrange(isWanted: boolean): void {
+    this.stopCarrying();
+    this.#setIsRearranging(isWanted);
   }
 
   carryFromInventory(owned: OwnedFurniture): void {

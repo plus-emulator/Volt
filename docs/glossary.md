@@ -122,6 +122,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | reach           | How many tiles away the light of a lamp ends       | radius, range      |
 | blocker         | Furniture or an avatar that casts a shadow         | occluder, caster   |
 | setting         | A choice a player makes for their own client       | option, preference |
+| rearranging     | Moving furniture with plain clicks, not walking    | decorate mode      |
 | warehouse       | The furniture Builders Club lets a player place    | BC catalogue       |
 | painter         | Draws pictures of furniture or a figure for panels | renderer, sketch   |
 | build profile   | Nine slots of furniture a player builds with       | loadout, preset    |

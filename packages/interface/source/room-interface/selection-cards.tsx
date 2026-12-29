@@ -6,6 +6,7 @@ import type { RoomControls } from '../room-controls.ts';
 const FurnitureCard = lazy(() => import('../furniture-card/furniture-card.tsx'), { export: 'FurnitureCard' });
 const CompanionCard = lazy(() => import('../companion-card/companion-card.tsx'), { export: 'CompanionCard' });
 const SelectedPlayer = lazy(() => import('./selected-player.tsx'), { export: 'SelectedPlayer' });
+const RearrangingMenu = lazy(() => import('../own-avatar-menu/rearranging-menu.tsx'), { export: 'RearrangingMenu' });
 
 const identify = (avatar: Avatar | undefined): string | undefined => avatar && `${avatar.kind} ${avatar.accountId}`;
 
@@ -25,6 +26,11 @@ export const SelectionCards = (props: RoomControls) => (
             </Show>
           )}
         </Show>
+      </Show>
+    </LoadedPanel>
+    <LoadedPanel>
+      <Show when={props.building.isRearranging() && !props.selection.avatar()}>
+        <RearrangingMenu {...props} />
       </Show>
     </LoadedPanel>
   </>
