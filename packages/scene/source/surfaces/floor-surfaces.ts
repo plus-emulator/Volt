@@ -17,6 +17,7 @@ const buildTop = ({ length, width, x, y, z }: FloorBlock, { frame, tint }: Patte
   textureWidth: width * PIXELS_PER_TILE,
   textureHeight: length * PIXELS_PER_TILE,
   tint,
+  plane: { facing: 'up', offset: z },
 });
 
 const buildEdges = (block: FloorBlock, { frame, tint }: Pattern, thickness: number): readonly Surface[] => {
@@ -36,6 +37,7 @@ const buildEdges = (block: FloorBlock, { frame, tint }: Pattern, thickness: numb
       textureX: x * PIXELS_PER_TILE,
       textureWidth: width * PIXELS_PER_TILE,
       tint: shade(tint, LEFT_EDGE_BRIGHTNESS),
+      plane: { facing: 'south', offset: front },
     },
     {
       ...edge,
@@ -44,6 +46,7 @@ const buildEdges = (block: FloorBlock, { frame, tint }: Pattern, thickness: numb
       textureX: 0,
       textureWidth: length * PIXELS_PER_TILE,
       tint: shade(tint, RIGHT_EDGE_BRIGHTNESS),
+      plane: { facing: 'east', offset: x + width - TILE_RADIUS },
     },
   ];
 };

@@ -1,10 +1,4 @@
-#version 300 es
-precision highp float;
-precision highp int;
-precision highp sampler2DArray;
-
 uniform sampler2DArray atlas;
-uniform vec3 roomLight;
 
 in vec2 texturePoint;
 flat in uvec4 frameArea;
@@ -25,7 +19,7 @@ void main() {
   }
   vec4 shaded = texel * frameTint;
   if (shaded.a == 0.0) discard;
-  vec3 lit = shaded.rgb * roomLight;
+  vec3 lit = shaded.rgb * findLight();
   uint highlight = framePageAndFlags.y >> 1;
   if (highlight > 0u) lit = mix(lit, HIGHLIGHTS[highlight - 1u], HIGHLIGHT_STRENGTH);
   bool isGlowing = (framePageAndFlags.y & 1u) == 1u;

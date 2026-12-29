@@ -5,10 +5,11 @@ import type {
   FurnitureDescriber,
   PartPlaces,
   PlacedPart,
+  RoomLighting,
   RoomPicking,
   TargetButton,
 } from '@volt/interface';
-import type { Inventory, PlayerDetails, Purse, RoomVisit } from '@volt/world';
+import type { FloorFurniture, Inventory, PlayerDetails, Purse, RoomVisit } from '@volt/world';
 import type { Accessor, Component } from 'solid-js';
 import type { Guard } from './guards.ts';
 import type { PluginMessenger } from './messages.ts';
@@ -33,6 +34,11 @@ export interface PluginToolbarButton extends Contribution {
   readonly count?: Accessor<number>;
   readonly isVisible?: Accessor<boolean>;
   readonly onPress: () => void;
+}
+
+export interface PluginSetting extends Contribution {
+  readonly title: string;
+  readonly isInitiallyOn: boolean;
 }
 
 export interface PluginQuestion {
@@ -80,6 +86,7 @@ export interface PluginApi {
   readonly version: string;
   readonly chatField: Pick<ChatField, 'focus' | 'handleKeys' | 'isFocused' | 'showSuggestions' | 'text' | 'write'>;
   readonly state: HotelState;
+  readonly lighting: RoomLighting;
   readonly picking: RoomPicking;
   readonly messages: PluginMessenger;
   readonly notices: PluginNotices;
@@ -94,7 +101,9 @@ export interface PluginApi {
   readonly addChatCommand: (command: string, onUse: (words: readonly string[]) => void) => () => void;
   readonly addPanel: (panel: PluginPanel) => PanelHandle;
   readonly addPart: <Name extends keyof PartPlaces>(place: Name, part: PlacedPart<PartPlaces[Name]>) => () => void;
+  readonly addSetting: (setting: PluginSetting) => Accessor<boolean>;
   readonly addToolbarButton: (button: PluginToolbarButton) => () => void;
+  readonly watchFurniture: (onPlace: (furniture: FloorFurniture) => void) => () => void;
   readonly wait: (milliseconds: number, onEnd: () => void) => () => void;
 }
 

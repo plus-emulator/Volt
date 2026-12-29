@@ -1,13 +1,11 @@
 import {
   type FloorFurniture,
   type FurnitureReference,
-  listAreaTiles,
   type MoodLightPreset,
   type Position,
   type Room,
   type RoomChange,
   type Tile,
-  type TileArea,
 } from '@volt/world';
 import { type AvatarArtSource, AvatarCast } from './avatar/avatar-cast.ts';
 import { CompanionCarrier } from './avatar/companion-carrier.ts';
@@ -20,6 +18,8 @@ import { Highlights } from './furniture/highlights.ts';
 import { WallCarrier } from './furniture/wall-carrier.ts';
 import { findSpriteOwner } from './find-sprite-owner.ts';
 import { findTile } from './find-tile.ts';
+import type { LampLight, LampSettings } from './lamps/lamp-light.ts';
+import { RoomLamps } from './lamps/room-lamps.ts';
 import { type Point, projectPosition } from './projection.ts';
 import type { Sprite, SpriteOwner } from './sprite.ts';
 import { buildSurfaces, type RoomSurfaces } from './surfaces/build-surfaces.ts';
@@ -27,7 +27,7 @@ import type { Landscape } from './surfaces/landscape.ts';
 import { RoomLight } from './surfaces/room-light.ts';
 import type { SceneLayer } from './surfaces/surface.ts';
 import type { SurfacePatterns } from './surfaces/surface-patterns.ts';
-import { placeTileCursor } from './surfaces/tile-cursor.ts';
+import { TileMarks } from './surfaces/tile-marks.ts';
 import { WindowScenery } from './surfaces/window-scenery.ts';
 
 interface ArtSource extends AvatarArtSource {
@@ -37,7 +37,6 @@ interface ArtSource extends AvatarArtSource {
 }
 
 const DOORSTEP = 0.5;
-const AREA_DEPTH = Number.NEGATIVE_INFINITY;
 const EMPTY_PATTERNS: SurfacePatterns = {
   floors: new Map(),
   walls: new Map(),
@@ -52,6 +51,7 @@ export class RoomScene {
   readonly floorCarrier: FloorCarrier;
   readonly wallCarrier: WallCarrier;
   readonly companionCarrier: CompanionCarrier;
+  readonly tileMarks = new TileMarks(() => this.#refresh());
   readonly highlights = new Highlights(() => this.#refresh());
   readonly #room: Room;
   readonly #artSource: ArtSource;
@@ -60,12 +60,11 @@ export class RoomScene {
   readonly #wallFurniture: FurnitureDisplay;
   readonly #avatars: AvatarCast;
   readonly #light: RoomLight;
+  readonly #lamps = new RoomLamps();
   #patterns = EMPTY_PATTERNS;
   readonly #scenery: WindowScenery;
   #surfaces: RoomSurfaces | undefined;
   #layers: readonly SceneLayer[] = [];
-  #pointedTile: Tile | undefined;
-  #markedArea: TileArea | undefined;
   #isStale = false;
 
   constructor(room: Room, artSource: ArtSource, onChange: () => void) {
@@ -104,6 +103,10 @@ export class RoomScene {
     return this.#light.color;
   }
 
+  get lampLight(): LampLight | undefined {
+    return this.#lamps.light;
+  }
+
   get nextChangeAt(): number {
     return Math.min(
       this.#floorFurniture.nextChangeAt,
@@ -111,6 +114,7 @@ export class RoomScene {
       this.#scenery.nextChangeAt,
       this.#avatars.nextChangeAt,
       this.#light.nextChangeAt,
+      this.#lamps.nextChangeAt,
     );
   }
 
@@ -132,6 +136,15 @@ export class RoomScene {
     this.#refresh();
   }
 
+  readonly showLamps = (settings: LampSettings): (() => void) => {
+    this.#lamps.show(settings);
+    this.#refresh();
+    return () => {
+      this.#lamps.show(undefined);
+      this.#refresh();
+    };
+  };
+
   findTurnedFurniture(furniture: FloorFurniture): FloorFurniture | undefined {
     const art = this.#floorFurniture.findArt(furniture.id);
     return art && turnFurniture(furniture, art);
@@ -148,15 +161,10 @@ export class RoomScene {
     const hasCargo = floorCarrier.carriedId !== undefined || wallCarrier.carriedId !== undefined;
     const isCarrying = hasCargo || companionCarrier.isCarrying;
     const tile = point && findTile(point, this.#room.stackingMap);
-    this.#moveCursor(point && !isCarrying ? this.findWalkTile(point) : undefined);
+    this.tileMarks.pointAt(point && !isCarrying ? this.findWalkTile(point) : undefined);
     floorCarrier.pointAt(tile);
     companionCarrier.pointAt(tile);
     wallCarrier.pointAt(point);
-  }
-
-  markArea(area: TileArea | undefined): void {
-    this.#markedArea = area;
-    this.#refresh();
   }
 
   update(now: number): void {
@@ -166,11 +174,20 @@ export class RoomScene {
       this.#avatars.update(now),
       this.#light.update(now),
       this.#scenery.nextChangeAt <= now,
+      this.#lamps.nextChangeAt <= now,
       this.#isStale,
     ];
     if (!changes.includes(true)) return;
     this.#surfaces ??= buildSurfaces(this.#room, this.#patterns);
     this.#scenery.update(this.#wallFurniture.placedFurniture, this.#patterns.masks, now);
+    this.#lamps.update(
+      {
+        floorFurniture: this.#floorFurniture.placedFurniture,
+        wallFurniture: this.#wallFurniture.placedFurniture,
+        avatars: this.#avatars.members,
+      },
+      now,
+    );
     this.#layers = this.#arrangeLayers(this.#light.illuminate(this.#surfaces));
     this.#isStale = false;
   }
@@ -202,12 +219,6 @@ export class RoomScene {
     this.#refresh();
   }
 
-  #moveCursor(tile: Tile | undefined): void {
-    if (tile?.x === this.#pointedTile?.x && tile?.y === this.#pointedTile?.y) return;
-    this.#pointedTile = tile;
-    this.#refresh();
-  }
-
   #refresh(): void {
     this.#isStale = true;
     this.#onChange();
@@ -216,7 +227,10 @@ export class RoomScene {
   #arrangeLayers({ doorway, interior }: RoomSurfaces): readonly SceneLayer[] {
     const doorwaySprites: Sprite[] = [];
     const furnitureSprites = [...this.#floorFurniture.sprites, ...this.#wallFurniture.sprites];
-    const interiorSprites = [...this.highlights.apply(furnitureSprites), ...this.#placeCursors()];
+    const interiorSprites = [
+      ...this.highlights.apply(furnitureSprites),
+      ...this.tileMarks.place(this.#room.floorPlan, this.#patterns.tileCursor),
+    ];
     for (const { position, sprites } of this.#avatars.members) {
       (this.#isInDoorway(position) ? doorwaySprites : interiorSprites).push(...sprites);
     }
@@ -224,21 +238,6 @@ export class RoomScene {
       { surfaces: doorway, windowViews: undefined, sprites: sortByDepth(doorwaySprites) },
       { surfaces: interior, windowViews: this.#scenery.windowViews, sprites: sortByDepth(interiorSprites) },
     ];
-  }
-
-  #placeCursors(): readonly Sprite[] {
-    const { tileCursor } = this.#patterns;
-    if (!tileCursor) return [];
-    const place = (tile: Tile): readonly Sprite[] => {
-      const z = this.#room.floorPlan.heightAt(tile);
-      return z === undefined ? [] : [placeTileCursor({ ...tile, z }, tileCursor)];
-    };
-    if (this.#markedArea) {
-      return listAreaTiles(this.#markedArea)
-        .flatMap(place)
-        .map((cursor) => ({ ...cursor, depth: AREA_DEPTH }));
-    }
-    return this.#pointedTile ? place(this.#pointedTile) : [];
   }
 
   #isInDoorway({ x, y }: Position): boolean {

@@ -3,7 +3,8 @@ import { FriendsCount } from '../friends-count/friends-count.tsx';
 import type { FriendsControls } from '../friends-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 
-export type PanelName = 'navigator' | 'catalogue' | 'inventory' | 'figure' | 'friends' | 'actions' | 'room';
+export type PanelName =
+  'navigator' | 'catalogue' | 'inventory' | 'figure' | 'friends' | 'actions' | 'room' | 'settings';
 
 interface PanelButtonsProps {
   readonly friends: FriendsControls;

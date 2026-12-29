@@ -3,11 +3,13 @@ import {
   type Contributions,
   followSource,
   type FurnitureDescriber,
+  type RoomLighting,
   type RoomPicking,
 } from '@volt/interface';
 import type { HotelState, PluginApi } from '@volt/plugin-api';
-import type { Announcements, Inventory, Player, Purse, Room } from '@volt/world';
+import type { Announcements, FloorFurniture, Inventory, Player, Purse, Room } from '@volt/world';
 import { createSignal } from 'solid-js';
+import { createPluginSetting } from './create-plugin-setting.ts';
 import type { PluginLink } from './plugin-link.ts';
 import { createPluginMessenger } from './plugin-mailbox.ts';
 import { createPluginNotices } from './plugin-notices.ts';
@@ -21,6 +23,7 @@ export interface HostSources {
   readonly contributions: Contributions;
   readonly inventory: Inventory;
   readonly loadFurnitureDescriber: () => Promise<FurnitureDescriber>;
+  readonly lighting: RoomLighting;
   readonly picking: RoomPicking;
   readonly player: Player;
   readonly purse: Purse;
@@ -51,6 +54,19 @@ const createPluginPicking = (run: PluginRun, picking: RoomPicking): RoomPicking 
   pickFurniture: (onPick) => run.keep(picking.pickFurniture(run.protect(onPick))),
   pickArea: (onPick) => run.keep(picking.pickArea(run.protect(onPick))),
 });
+
+const createPluginLighting = (run: PluginRun, lighting: RoomLighting): RoomLighting => {
+  return { showLamps: (settings) => run.keep(lighting.showLamps(settings)) };
+};
+
+const watchFurniture = (room: Room, onPlace: (furniture: FloorFurniture) => void): (() => void) => {
+  for (const furniture of room.floorFurniture.values()) onPlace(furniture);
+  return room.subscribe((change) => {
+    if (change.kind !== 'furniture' || change.furniture.kind !== 'floor') return;
+    const furniture = room.floorFurniture.get(change.furniture.id);
+    if (furniture) onPlace(furniture);
+  });
+};
 
 const createContributionMethods = (run: PluginRun, contributions: Contributions) => {
   const nameEntry = (id: string): string => `${run.id}.${id}`;
@@ -84,6 +100,7 @@ const createContributionMethods = (run: PluginRun, contributions: Contributions)
     },
     addPart: (place, { component, id, ...part }) =>
       run.keep(contributions.parts[place].add({ ...part, id: nameEntry(id), component: protectPart(run, component) })),
+    addSetting: (setting) => createPluginSetting(run, contributions.settings, setting),
     addToolbarButton: ({ count = NO_COUNT, id, isVisible = isAlways, onPress, ...button }) =>
       run.keep(
         contributions.toolbarButtons.add({
@@ -111,6 +128,7 @@ export const createPluginApi = (run: PluginRun, sources: HostSources, files: Plu
       handleKeys: (handler) => run.keep(chatField.handleKeys(run.protectChoice(handler))),
     },
     state: followHotel(sources),
+    lighting: createPluginLighting(run, sources.lighting),
     picking: createPluginPicking(run, sources.picking),
     messages: createPluginMessenger(run, files.link),
     notices: createPluginNotices(run, { announcements, questions: contributions.questions }),
@@ -130,6 +148,7 @@ export const createPluginApi = (run: PluginRun, sources: HostSources, files: Plu
       }, milliseconds);
       return stop;
     },
+    watchFurniture: (onPlace) => run.keep(watchFurniture(sources.room, run.protect(onPlace))),
     ...createContributionMethods(run, contributions),
   };
 };

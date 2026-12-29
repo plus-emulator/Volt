@@ -2,6 +2,7 @@ import type {
   BuildingControls,
   ContentsControls,
   FurnitureDescriber,
+  RoomLighting,
   RoomPicking,
   RoomSelection as SelectionControls,
   RoomView,
@@ -32,6 +33,7 @@ interface StageSources {
 export interface RoomStage {
   readonly building: BuildingControls;
   readonly contents: ContentsControls;
+  readonly lighting: RoomLighting;
   readonly picking: RoomPicking;
   readonly selection: SelectionControls;
   readonly view: RoomView;
@@ -60,6 +62,7 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
   return {
     building: createBuildingControls({ inventory, session, builder, user, loadDescriber }),
     contents: createContentsControls(session.contents, roomCanvas.scene),
+    lighting: roomCanvas.scene,
     picking: picker,
     selection,
     view: {

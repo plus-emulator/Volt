@@ -15,6 +15,7 @@ import type { RoomView } from '../room-view.ts';
 import { Toolbar } from '../toolbar/toolbar.tsx';
 import { ContributedButtons } from './contributed-buttons.tsx';
 import { OpenFigure } from './open-figure.tsx';
+import { OpenSettings, SettingsButton } from './open-settings.tsx';
 import { PanelButtons, type PanelName } from './panel-buttons.tsx';
 import { RoomButtons } from './room-buttons.tsx';
 import { RoomPanels } from './room-panels.tsx';
@@ -58,6 +59,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
       <Toolbar>
         <PanelButtons friends={props.friends} openPanels={openPanels()} onToggle={toggle} />
         <ContributedButtons buttons={props.contributions.toolbarButtons} />
+        <SettingsButton settings={props.contributions.settings} openPanels={openPanels()} onToggle={toggle} />
         <RoomButtons {...props} isRoomOpen={isOpen('room')} onToggleRoom={() => toggle('room')} />
       </Toolbar>
       <Loading>
@@ -87,6 +89,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
           />
         </Show>
       </Loading>
+      <OpenSettings settings={props.contributions.settings} openPanels={openPanels()} onToggle={toggle} />
       <RoomPanels {...props} openPanels={openPanels()} onToggle={toggle} />
     </>
   );

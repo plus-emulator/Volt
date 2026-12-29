@@ -2,94 +2,100 @@
 
 Use these words in names. Do not use the words in the last column for the same thing.
 
-| Word            | Meaning                                            | Not              |
-| --------------- | -------------------------------------------------- | ---------------- |
-| hotel           | One PlusEMU server and its website                 | server, site     |
-| room            | A place that avatars enter                         | map, level       |
-| avatar          | A figure in a room: a player, bot or pet           | unit, user       |
-| player          | The person who is signed in                        | user, habbo      |
-| figure          | The clothes and body parts of an avatar            | look, outfit     |
-| furniture       | An object placed in a room                         | furni, item      |
-| navigator       | The searchable list of rooms                       | browser          |
-| hotel view      | What a player sees outside every room              | lobby, desktop   |
-| model           | A floor plan that a new room can start from        | layout, template |
-| capacity        | The most visitors a room lets in                   | limit, max users |
-| access          | How the door lets visitors in                      | door mode, lock  |
-| favourite       | A room a player keeps in a list of their own       | bookmark, star   |
-| home room       | The one room a player returns to with one press    | start room       |
-| ownership       | What a room's owner sees and changes about it      | administration   |
-| filtered word   | A word the chat of a room replaces                 | banned word      |
-| club            | The paid membership with extra choices             | HC, VIP          |
-| visit           | How far the player is into entering a room         | session          |
-| tile            | One square of the room floor                       | square, cell     |
-| panel           | A window of the interface                          | view, dialog     |
-| snapshot        | A read-only copy of room state for the interface   | state, model     |
-| command         | A request from the interface to the session        | action, message  |
-| packet          | One message on the wire between client and hotel   | event, composer  |
-| sprite          | Images drawn together at one depth                 | quad, layer      |
-| expression      | A short act an avatar plays once, such as a wave   | emote            |
-| sign            | A numbered card an avatar holds up                 | placard          |
-| dance           | A looping movement chosen by number                | animation        |
-| mark            | A small image beside an avatar's head              | addition, icon   |
-| carried item    | What an avatar holds in its right hand             | hand item        |
-| garment         | One part of a figure that a player chooses         | clothing, set    |
-| garment type    | The place of a garment on a figure, such as `hr`   | category, slot   |
-| sold garment    | A garment that only its buyers can wear            | sellable         |
-| figure rules    | Which garments and colours exist, and for whom     | figure data      |
-| closet          | The sold garments and saved figures of a player    | wardrobe         |
-| saved figure    | A figure a player keeps to wear another day        | outfit, look     |
-| equipped figure | A figure with its carried item and sign            | look, outfit     |
-| gesture         | A short mood on a face, such as a smile            | emotion          |
-| roller          | Furniture that carries what stands on it           | conveyor         |
-| visitor         | A player who waits at the door of a room           | guest            |
-| catalogue       | The pages of offers a hotel sells, shown as Shop   | store, catalog   |
-| offer           | One thing a player can buy, with its price         | deal, item       |
-| product         | What an offer delivers                             | article          |
-| promotion       | A picture on the front page that opens a page      | advert           |
-| purse           | The credits and points a player owns               | wallet           |
-| points          | Any currency besides credits, chosen by type       | activity points  |
-| voucher         | A code that gives a player something               | coupon           |
-| friend          | A player who agreed to be on the player's list     | buddy, contact   |
-| friend request  | A question to become friends                       | invite           |
-| relationship    | The heart, smile or skull given to a friend        | status           |
-| private message | A text only one friend can read                    | whisper, console |
-| conversation    | The private messages shared with one friend        | thread, chat     |
-| invitation      | A text that asks friends to come to a room         | friend request   |
-| habbicon        | A picture sent as a private message                | emoji, sticker   |
-| motto           | The line a player shows under their name           | status, bio      |
-| respect         | A thumbs-up a player gives a few times a day       | like             |
-| rights          | The owner's permission to build in a room          | controller       |
-| rights level    | How much a player may do in a room, 0 to 4         | role, rank       |
-| policy          | Who may trade, kick, mute or ban in a room         | setting          |
-| trade           | An exchange of furniture between two players       | deal             |
-| trade side      | What one player gives in a trade                   | offer, party     |
-| acceptance      | A player agrees to a trade, before confirming it   | approval         |
-| badge           | A small picture a player earns and may wear        | medal            |
-| rarity          | How few players own a badge, in seven steps        | tier             |
-| profile         | What a player shows about themselves               | account, card    |
-| group           | Players who joined under one name and badge        | guild            |
-| announcement    | News from the hotel, shown as an alert or notice   | notification     |
-| alert           | An announcement that stays until it is closed      | dialog, popup    |
-| notice          | A short text that fades by itself                  | toast, bubble    |
-| bundle          | One file with the art and description of a thing   | package, library |
-| purpose         | What using a piece of furniture does               | logic, type      |
-| content         | What a piece of furniture shows when used          | widget, data     |
-| note            | A small paper on a wall that holds a text          | sticky, post-it  |
-| mood light      | Wall furniture that colours the room               | dimmer           |
-| preset          | One of the three stored colours of a mood light    | slot             |
-| gift            | Furniture wrapped in a box with a message          | present          |
-| wrapping        | The box and ribbon of a gift                       | extra, skin      |
-| gate            | Furniture that lets avatars through one way        | door             |
-| companion       | A pet or bot that a player owns                    | entity           |
-| breed           | One kind of a pet type, with its own palette       | race             |
-| trick           | Something a pet does when its owner asks           | pet command      |
-| condition       | The level, energy and other facts of a pet         | pet info, stats  |
-| scratch         | A pat a player gives a pet a few times a day       | pet respect      |
-| speech          | The lines a bot says and how often it says them    | bot chat         |
-| plugin          | A feature a hotel adds without changing the client | addon, extension |
-| server part     | The half of a plugin that runs in the emulator     | backend          |
-| contribution    | Something a plugin adds, such as a panel or button | hook, slot       |
-| part            | A small component a plugin places in the interface | widget           |
-| question        | A card that waits for the player's answer          | prompt, dialog   |
-| contract        | The messages a server part sends and accepts       | schema           |
-| friend category | A group a player sorts friends into                | folder           |
+| Word            | Meaning                                            | Not                |
+| --------------- | -------------------------------------------------- | ------------------ |
+| hotel           | One PlusEMU server and its website                 | server, site       |
+| room            | A place that avatars enter                         | map, level         |
+| avatar          | A figure in a room: a player, bot or pet           | unit, user         |
+| player          | The person who is signed in                        | user, habbo        |
+| figure          | The clothes and body parts of an avatar            | look, outfit       |
+| furniture       | An object placed in a room                         | furni, item        |
+| navigator       | The searchable list of rooms                       | browser            |
+| hotel view      | What a player sees outside every room              | lobby, desktop     |
+| model           | A floor plan that a new room can start from        | layout, template   |
+| capacity        | The most visitors a room lets in                   | limit, max users   |
+| access          | How the door lets visitors in                      | door mode, lock    |
+| favourite       | A room a player keeps in a list of their own       | bookmark, star     |
+| home room       | The one room a player returns to with one press    | start room         |
+| ownership       | What a room's owner sees and changes about it      | administration     |
+| filtered word   | A word the chat of a room replaces                 | banned word        |
+| club            | The paid membership with extra choices             | HC, VIP            |
+| visit           | How far the player is into entering a room         | session            |
+| tile            | One square of the room floor                       | square, cell       |
+| panel           | A window of the interface                          | view, dialog       |
+| snapshot        | A read-only copy of room state for the interface   | state, model       |
+| command         | A request from the interface to the session        | action, message    |
+| packet          | One message on the wire between client and hotel   | event, composer    |
+| sprite          | Images drawn together at one depth                 | quad, layer        |
+| expression      | A short act an avatar plays once, such as a wave   | emote              |
+| sign            | A numbered card an avatar holds up                 | placard            |
+| dance           | A looping movement chosen by number                | animation          |
+| mark            | A small image beside an avatar's head              | addition, icon     |
+| carried item    | What an avatar holds in its right hand             | hand item          |
+| garment         | One part of a figure that a player chooses         | clothing, set      |
+| garment type    | The place of a garment on a figure, such as `hr`   | category, slot     |
+| sold garment    | A garment that only its buyers can wear            | sellable           |
+| figure rules    | Which garments and colours exist, and for whom     | figure data        |
+| closet          | The sold garments and saved figures of a player    | wardrobe           |
+| saved figure    | A figure a player keeps to wear another day        | outfit, look       |
+| equipped figure | A figure with its carried item and sign            | look, outfit       |
+| gesture         | A short mood on a face, such as a smile            | emotion            |
+| roller          | Furniture that carries what stands on it           | conveyor           |
+| visitor         | A player who waits at the door of a room           | guest              |
+| catalogue       | The pages of offers a hotel sells, shown as Shop   | store, catalog     |
+| offer           | One thing a player can buy, with its price         | deal, item         |
+| product         | What an offer delivers                             | article            |
+| promotion       | A picture on the front page that opens a page      | advert             |
+| purse           | The credits and points a player owns               | wallet             |
+| points          | Any currency besides credits, chosen by type       | activity points    |
+| voucher         | A code that gives a player something               | coupon             |
+| friend          | A player who agreed to be on the player's list     | buddy, contact     |
+| friend request  | A question to become friends                       | invite             |
+| relationship    | The heart, smile or skull given to a friend        | status             |
+| private message | A text only one friend can read                    | whisper, console   |
+| conversation    | The private messages shared with one friend        | thread, chat       |
+| invitation      | A text that asks friends to come to a room         | friend request     |
+| habbicon        | A picture sent as a private message                | emoji, sticker     |
+| motto           | The line a player shows under their name           | status, bio        |
+| respect         | A thumbs-up a player gives a few times a day       | like               |
+| rights          | The owner's permission to build in a room          | controller         |
+| rights level    | How much a player may do in a room, 0 to 4         | role, rank         |
+| policy          | Who may trade, kick, mute or ban in a room         | setting            |
+| trade           | An exchange of furniture between two players       | deal               |
+| trade side      | What one player gives in a trade                   | offer, party       |
+| acceptance      | A player agrees to a trade, before confirming it   | approval           |
+| badge           | A small picture a player earns and may wear        | medal              |
+| rarity          | How few players own a badge, in seven steps        | tier               |
+| profile         | What a player shows about themselves               | account, card      |
+| group           | Players who joined under one name and badge        | guild              |
+| announcement    | News from the hotel, shown as an alert or notice   | notification       |
+| alert           | An announcement that stays until it is closed      | dialog, popup      |
+| notice          | A short text that fades by itself                  | toast, bubble      |
+| bundle          | One file with the art and description of a thing   | package, library   |
+| purpose         | What using a piece of furniture does               | logic, type        |
+| content         | What a piece of furniture shows when used          | widget, data       |
+| note            | A small paper on a wall that holds a text          | sticky, post-it    |
+| mood light      | Wall furniture that colours the room               | dimmer             |
+| preset          | One of the three stored colours of a mood light    | slot               |
+| gift            | Furniture wrapped in a box with a message          | present            |
+| wrapping        | The box and ribbon of a gift                       | extra, skin        |
+| gate            | Furniture that lets avatars through one way        | door               |
+| companion       | A pet or bot that a player owns                    | entity             |
+| breed           | One kind of a pet type, with its own palette       | race               |
+| trick           | Something a pet does when its owner asks           | pet command        |
+| condition       | The level, energy and other facts of a pet         | pet info, stats    |
+| scratch         | A pat a player gives a pet a few times a day       | pet respect        |
+| speech          | The lines a bot says and how often it says them    | bot chat           |
+| plugin          | A feature a hotel adds without changing the client | addon, extension   |
+| server part     | The half of a plugin that runs in the emulator     | backend            |
+| contribution    | Something a plugin adds, such as a panel or button | hook, slot         |
+| part            | A small component a plugin places in the interface | widget             |
+| question        | A card that waits for the player's answer          | prompt, dialog     |
+| contract        | The messages a server part sends and accepts       | schema             |
+| friend category | A group a player sorts friends into                | folder             |
+| lamp            | Furniture that lights the room around it           | light, torch       |
+| bulb            | The point of a lamp that its light comes from      | source, origin     |
+| halo            | The soft glow around a bulb                        | aura, bloom        |
+| reach           | How many tiles away the light of a lamp ends       | radius, range      |
+| blocker         | Furniture or an avatar that casts a shadow         | occluder, caster   |
+| setting         | A choice a player makes for their own client       | option, preference |

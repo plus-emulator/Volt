@@ -50,18 +50,18 @@ export class RoomPicker implements RoomPicking {
     const start = pick && findTile(point, this.#room.floorPlan);
     if (!start) return undefined;
     let area = spanTiles(start, start);
-    this.#scene.markArea(area);
+    this.#scene.tileMarks.markArea(area);
     return {
       extend: (end) => {
         const tile = findTile(end, this.#room.floorPlan);
         if (tile) area = spanTiles(start, tile);
-        this.#scene.markArea(area);
+        this.#scene.tileMarks.markArea(area);
       },
       finish: () => {
-        this.#scene.markArea(undefined);
+        this.#scene.tileMarks.markArea(undefined);
         pick(area);
       },
-      cancel: () => this.#scene.markArea(undefined),
+      cancel: () => this.#scene.tileMarks.markArea(undefined),
     };
   }
 }

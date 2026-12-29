@@ -27,6 +27,7 @@ const PACKAGE_BOUNDARIES: Readonly<Record<string, PackageBoundary>> = {
   '@volt/command-list': PLUGIN_BOUNDARY,
   '@volt/delete-furniture': PLUGIN_BOUNDARY,
   '@volt/friend-categories': PLUGIN_BOUNDARY,
+  '@volt/lamp-glow': PLUGIN_BOUNDARY,
   '@volt/plugin-api': { canUseBrowser: true, allowedDependencies: ['@volt/interface', '@volt/world'] },
   '@volt/plugin-builder': { canUseBrowser: false, allowedDependencies: ['@volt/plugin-api'] },
   '@volt/plugin-host': {

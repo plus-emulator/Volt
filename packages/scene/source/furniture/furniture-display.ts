@@ -18,7 +18,7 @@ interface FurniturePreview {
   readonly furniture: PositionedFurniture | undefined;
 }
 
-interface PlacedFurniture {
+export interface PlacedFurniture {
   readonly furniture: PositionedFurniture;
   readonly look: FurnitureLook;
   readonly animationStart: number | undefined;

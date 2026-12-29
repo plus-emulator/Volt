@@ -1,19 +1,48 @@
-import type { Blend, Frame, HighlightColor, SceneLayer, Sprite, SpriteImage, Surface } from '@volt/scene';
+import type {
+  Blend,
+  Frame,
+  HighlightColor,
+  Lamp,
+  LightColor,
+  LampLight,
+  SceneLayer,
+  Sprite,
+  SpriteImage,
+  Surface,
+  SurfacePlane,
+} from '@volt/scene';
+import { projectPosition } from '@volt/scene';
 import type { FrameAtlas } from './frame-atlas.ts';
+import { HALO_PIXELS, LIGHT_KINDS } from './light-kinds.ts';
 import type { PageArea } from './shelf-packer.ts';
 
-export const INSTANCE_BYTES = 56;
+export const INSTANCE_BYTES = 88;
 const FLOATS_PER_INSTANCE = INSTANCE_BYTES / 4;
 const SHORTS_PER_INSTANCE = INSTANCE_BYTES / 2;
 const ATLAS_SHORT = 20;
 const ATLAS_SHORTS = 6;
+const FLAGS_SHORT = 5;
 const TINT_FLOAT = 13;
+const SHAPE_FLOAT = 14;
 const INITIAL_CAPACITY = 256;
 const OPAQUE = 0xff;
 const GLOW_FLAG = 1;
 const HIGHLIGHT_FLAGS: Readonly<Record<HighlightColor, number>> = { green: 2, blue: 4, purple: 6 };
 
+const UNLIT: readonly number[] = [0, 0, 0, LIGHT_KINDS.unlit, 0, 0, 0, 0];
+
+export interface Picture {
+  readonly layers: readonly SceneLayer[];
+  readonly light: number;
+  readonly lampLight: LampLight | undefined;
+}
+
 export type BlendGroup = 'over' | 'subtract' | 'darken' | 'opening' | 'view';
+
+interface ImageOptions {
+  readonly atlas: FrameAtlas;
+  readonly shape: readonly number[];
+}
 
 export interface InstanceRun {
   readonly blendGroup: BlendGroup;
@@ -22,6 +51,23 @@ export interface InstanceRun {
 }
 
 const chooseBlendGroup = (blend: Blend): BlendGroup => (blend === 'normal' || blend === 'add' ? 'over' : blend);
+
+const describePlane = (plane: SurfacePlane | undefined): readonly number[] => {
+  if (!plane) return UNLIT;
+  const { facing, offset } = plane;
+  const [x, y, z] = [Number(facing === 'east'), Number(facing === 'south'), Number(facing === 'up')];
+  return [x * offset, y * offset, z * offset, LIGHT_KINDS.flat, x, y, z, 0];
+};
+
+const describeShape = ({ blockers, shapes }: LampLight, images: Sprite['images']): readonly number[] => {
+  const shape = shapes.get(images);
+  if (!shape) return UNLIT;
+  const { kind, place, size } = shape;
+  return [place.x, place.y, place.z, LIGHT_KINDS[kind], size.x, size.y, size.z, blockers.indexOf(shape) + 1];
+};
+
+const mixTint = (color: LightColor): number =>
+  color.reduce((tint, channel) => (tint << 8) | Math.round(channel * OPAQUE), 0);
 
 const packTint = (tint: number, alpha: number): number => {
   const red = (tint >> 16) & 0xff;
@@ -46,7 +92,7 @@ export class InstanceBuffer {
     return new Uint8Array(this.#storage, 0, this.#count * INSTANCE_BYTES);
   }
 
-  fill(layers: readonly SceneLayer[], atlas: FrameAtlas): void {
+  fill({ lampLight, layers }: Picture, atlas: FrameAtlas): void {
     this.#count = 0;
     this.#runs = [];
     for (const { sprites, surfaces, windowViews } of layers) {
@@ -55,10 +101,9 @@ export class InstanceBuffer {
         this.#addSurfaces(windowViews.openings, 'opening', atlas);
         this.#addSurfaces(windowViews.views, 'view', atlas);
       }
-      for (const sprite of sprites) {
-        for (const image of sprite.images) this.#addImage(sprite, image, atlas);
-      }
+      for (const sprite of sprites) this.#addSprite(sprite, lampLight, atlas);
     }
+    for (const lamp of lampLight?.lamps ?? []) this.#addHalo(lamp);
   }
 
   #addSurfaces(surfaces: readonly Surface[], blendGroup: BlendGroup, atlas: FrameAtlas): void {
@@ -67,7 +112,7 @@ export class InstanceBuffer {
 
   #addSurface(surface: Surface, blendGroup: BlendGroup, atlas: FrameAtlas): void {
     this.#reserveInstance();
-    const { across, down, frame, origin, textureHeight, textureWidth, textureX, textureY, tint } = surface;
+    const { across, down, frame, origin, plane, textureHeight, textureWidth, textureX, textureY, tint } = surface;
     this.#floats.set(
       [origin.x, origin.y, across.x, across.y, down.x, down.y, textureX, textureY, textureWidth, textureHeight],
       this.#count * FLOATS_PER_INSTANCE,
@@ -75,10 +120,30 @@ export class InstanceBuffer {
     const area = frame ? atlas.locate(frame) : undefined;
     if (frame && area) this.#setAtlasArea(frame, area, 0);
     else this.#shorts.fill(0, this.#atlasShort, this.#atlasShort + ATLAS_SHORTS);
+    this.#setShape(blendGroup === 'over' ? describePlane(plane) : UNLIT);
     this.#finishInstance(packTint(tint, 1), blendGroup);
   }
 
-  #addImage({ highlight, x, y }: Sprite, image: SpriteImage, atlas: FrameAtlas): void {
+  #addHalo({ bulb, color, level }: Lamp): void {
+    this.#reserveInstance();
+    const { x, y } = projectPosition(bulb);
+    const size = HALO_PIXELS * 2;
+    this.#floats.set(
+      [x - HALO_PIXELS, y - HALO_PIXELS, size, 0, 0, size, 0, 0, 0, 0],
+      this.#count * FLOATS_PER_INSTANCE,
+    );
+    this.#shorts.fill(0, this.#atlasShort, this.#atlasShort + ATLAS_SHORTS);
+    this.#shorts[this.#atlasShort + FLAGS_SHORT] = GLOW_FLAG;
+    this.#setShape([bulb.x, bulb.y, bulb.z, LIGHT_KINDS.halo, 0, 0, 0, 0]);
+    this.#finishInstance(packTint(mixTint(color), level), 'over');
+  }
+
+  #addSprite(sprite: Sprite, lampLight: LampLight | undefined, atlas: FrameAtlas): void {
+    const shape = lampLight ? describeShape(lampLight, sprite.images) : UNLIT;
+    for (const image of sprite.images) this.#addImage(sprite, image, { atlas, shape });
+  }
+
+  #addImage({ highlight, x, y }: Sprite, image: SpriteImage, { atlas, shape }: ImageOptions): void {
     const { alpha, blend, frame, isFlipped, offsetX, offsetY, tint } = image;
     const area = atlas.locate(frame);
     if (!area) return;
@@ -94,6 +159,7 @@ export class InstanceBuffer {
     floats[start + 8] = frame.width;
     floats[start + 9] = frame.height;
     this.#setAtlasArea(frame, area, (blend === 'add' ? GLOW_FLAG : 0) + (highlight ? HIGHLIGHT_FLAGS[highlight] : 0));
+    this.#setShape(shape);
     this.#finishInstance(packTint(tint, alpha), chooseBlendGroup(blend));
   }
 
@@ -110,6 +176,10 @@ export class InstanceBuffer {
     shorts[start + 3] = height;
     shorts[start + 4] = page;
     shorts[start + 5] = flags;
+  }
+
+  #setShape(shape: readonly number[]): void {
+    this.#floats.set(shape, this.#count * FLOATS_PER_INSTANCE + SHAPE_FLOAT);
   }
 
   #finishInstance(tint: number, blendGroup: BlendGroup): void {

@@ -1,0 +1,50 @@
+{
+  "$comment": "Written by the build from the [Message] records. Do not edit.",
+  "format": 1,
+  "plugin": "lampglow",
+  "messages": 2,
+  "toClient": [],
+  "fromClient": [],
+  "requests": [
+    {
+      "name": "lampglow.lamps",
+      "type": "LampsRequest",
+      "answer": "LampsAnswer"
+    }
+  ],
+  "types": {
+    "LampsAnswer": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "room",
+          "type": "int"
+        },
+        {
+          "name": "lamps",
+          "type": "int[]"
+        },
+        {
+          "name": "reversedLamps",
+          "type": "int[]"
+        },
+        {
+          "name": "brightness",
+          "type": "int"
+        },
+        {
+          "name": "reach",
+          "type": "int"
+        },
+        {
+          "name": "roomDim",
+          "type": "int"
+        }
+      ]
+    },
+    "LampsRequest": {
+      "kind": "record",
+      "fields": []
+    }
+  }
+}

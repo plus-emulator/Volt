@@ -1,0 +1,8 @@
+{
+  "id": "lampglow",
+  "version": "2.0.0",
+  "api": "2.0",
+  "texts": {
+    "light": "Lamps light the room"
+  }
+}

@@ -43,6 +43,12 @@ export interface ContributedPanel extends Contribution {
   readonly onClose: () => void;
 }
 
+export interface SwitchSetting extends Contribution {
+  readonly title: string;
+  readonly isOn: Accessor<boolean>;
+  readonly onChange: (isOn: boolean) => void;
+}
+
 interface ChatCommand extends Contribution {
   readonly onUse: (words: readonly string[]) => void;
 }
@@ -66,6 +72,7 @@ export interface Contributions {
   readonly chatCommands: ContributionList<ChatCommand>;
   readonly panels: ContributionList<ContributedPanel>;
   readonly questions: ContributionList<Question>;
+  readonly settings: ContributionList<SwitchSetting>;
   readonly toolbarButtons: ContributionList<ToolbarButton>;
   readonly parts: { readonly [Name in keyof PartPlaces]: ContributionList<PlacedPart<PartPlaces[Name]>> };
   readonly buttons: { readonly [Name in keyof ButtonTargets]: ContributionList<TargetButton<ButtonTargets[Name]>> };
@@ -75,6 +82,7 @@ export const createContributions = (): Contributions => ({
   chatCommands: new ContributionList(),
   panels: new ContributionList(),
   questions: new ContributionList(),
+  settings: new ContributionList(),
   toolbarButtons: new ContributionList(),
   parts: {
     chatBar: new ContributionList(),

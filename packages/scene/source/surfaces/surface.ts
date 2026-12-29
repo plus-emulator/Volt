@@ -6,6 +6,11 @@ export const TILE_RADIUS = 0.5;
 
 const STANDARD_THICKNESS = 0.25;
 
+export interface SurfacePlane {
+  readonly facing: 'east' | 'south' | 'up';
+  readonly offset: number;
+}
+
 export interface Surface {
   readonly origin: Point;
   readonly across: Point;
@@ -16,6 +21,7 @@ export interface Surface {
   readonly textureWidth: number;
   readonly textureHeight: number;
   readonly tint: number;
+  readonly plane?: SurfacePlane;
 }
 
 export interface WindowViews {

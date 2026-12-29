@@ -39,6 +39,7 @@ export const buildFace = (
     textureWidth: length * PIXELS_PER_TILE,
     textureHeight: (top - bottom) * PIXELS_PER_TILE,
     tint: shade(tint, isWest ? WEST_BRIGHTNESS : NORTH_BRIGHTNESS),
+    plane: { facing: isWest ? 'east' : 'south', offset: edge },
   };
 };
 
@@ -46,6 +47,7 @@ const buildCap = (run: WallRun, top: number, { pattern, thickness }: WallStyle):
   ...buildFace(run, top, { frame: undefined, tint: pattern.tint }),
   down: run.side === 'west' ? projectVector(-thickness, 0, 0) : projectVector(0, -thickness, 0),
   tint: shade(pattern.tint, TOP_BRIGHTNESS),
+  plane: { facing: 'up', offset: top },
 });
 
 const buildEnd = (run: WallRun, top: number, { floorThickness, pattern, thickness }: WallStyle): Surface => {
@@ -56,6 +58,7 @@ const buildEnd = (run: WallRun, top: number, { floorThickness, pattern, thicknes
     origin: isWest ? face.origin : { x: face.origin.x + face.across.x, y: face.origin.y + face.across.y },
     across: isWest ? projectVector(-thickness, 0, 0) : projectVector(0, -thickness, 0),
     tint: shade(pattern.tint, isWest ? NORTH_BRIGHTNESS : WEST_BRIGHTNESS),
+    plane: { facing: isWest ? 'south' : 'east', offset: run.start + run.length - TILE_RADIUS },
   };
 };
 

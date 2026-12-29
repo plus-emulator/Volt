@@ -1,0 +1,10 @@
+@layer components {
+  .settings {
+    display: grid;
+    gap: 0.5rem;
+    inline-size: 18rem;
+    max-inline-size: 100%;
+    box-sizing: border-box;
+    padding: 0.75rem;
+  }
+}

@@ -23,6 +23,7 @@ export const openPlugins = async (sources: PluginSources): Promise<void> => {
     contributions,
     loadFurnitureDescriber: stage.building.loadDescriber,
     folderUrls: pluginUrls,
+    lighting: stage.lighting,
     picking: stage.picking,
     messages: world.pluginMessages,
     send: (message) => session.sendPluginMessage(message),

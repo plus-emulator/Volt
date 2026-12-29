@@ -13,6 +13,15 @@ export {
 } from './furniture/furniture-art.ts';
 export type { FurnitureLookLoader } from './furniture/furniture-display.ts';
 export { findTile } from './find-tile.ts';
+export {
+  type Lamp,
+  type LampLight,
+  type LampSettings,
+  type LightColor,
+  type LightShape,
+  MOST_BLOCKERS,
+  MOST_LAMPS,
+} from './lamps/lamp-light.ts';
 export { type Point, projectPosition, unprojectPoint } from './projection.ts';
 export { RoomScene } from './room-scene.ts';
 export type {
@@ -27,5 +36,5 @@ export type {
 } from './sprite.ts';
 export { type ArtBundle, readSpriteAssets, type SpriteAsset } from './sprite-asset.ts';
 export { type Landscape, readLandscapes } from './surfaces/landscape.ts';
-export type { SceneLayer, Surface } from './surfaces/surface.ts';
+export type { SceneLayer, Surface, SurfacePlane } from './surfaces/surface.ts';
 export { readSurfacePatterns, type SurfacePatterns } from './surfaces/surface-patterns.ts';

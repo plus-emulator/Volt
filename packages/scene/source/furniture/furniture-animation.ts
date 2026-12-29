@@ -48,7 +48,7 @@ const readLayerAnimation = ({ frameRepeat, frameSequences, loopCount }: JsonObje
 export const readAnimations = (animations: unknown): ReadonlyMap<number, Animation> =>
   mapNumberedEntries(animations, ({ layers }) => mapNumberedEntries(readObject(layers), readLayerAnimation));
 
-const readStateNumber = (state: string): number => {
+export const readStateNumber = (state: string): number => {
   const moodLight = readMoodLight(state);
   return moodLight ? Number(moodLight.isOn) : Number.parseInt(state, 10) || 0;
 };
