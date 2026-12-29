@@ -164,7 +164,7 @@ export class Room {
 
   applyPolicies(policies: Partial<RoomPolicies>): void {
     this.#policies = { ...this.#policies, ...policies };
-    this.#announce({ kind: 'rights' });
+    this.#announce({ kind: 'policies' });
   }
 
   hearDoorbell(playerName: string): void {

@@ -63,6 +63,7 @@ export type RoomChange =
   | { readonly kind: 'visit' }
   | { readonly kind: 'surfaces' }
   | { readonly kind: 'rights' }
+  | { readonly kind: 'policies' }
   | { readonly kind: 'visitors' }
   | { readonly kind: 'placementRefused'; readonly reason: PlacementRefusal }
   | { readonly kind: 'furniture'; readonly furniture: FurnitureReference }
