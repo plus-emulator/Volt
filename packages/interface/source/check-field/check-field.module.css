@@ -3,8 +3,12 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    min-block-size: var(--size-control);
+    min-block-size: 1.25rem;
     cursor: pointer;
+
+    @media (pointer: coarse) {
+      min-block-size: var(--size-control);
+    }
 
     &:has(:disabled) {
       opacity: 0.5;

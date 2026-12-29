@@ -25,7 +25,7 @@ export const ModelGrid = (props: ModelGridProps) => (
               isSelected={name === props.selectedName}
               onSelect={() => props.onSelect(name)}
             >
-              {tileCount} tiles
+              <span class={styles['size']}>{tileCount} tiles</span>
             </IconCell>
           )}
         </For>
