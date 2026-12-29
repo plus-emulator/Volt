@@ -29,7 +29,7 @@ export const GroupHeader = (props: GroupHeaderProps) => (
         {props.details.canMembersDecorate ? ' · Members can decorate' : ''}
       </span>
       <span>
-        Created <Show when={props.details.foundedOn}>{(date) => describeDate(date())}</Show> by{' '}
+        Created <Show when={props.details.foundedOn}>{(date) => <>{describeDate(date())}</>}</Show> by{' '}
         {props.details.ownerName}
       </span>
     </div>
