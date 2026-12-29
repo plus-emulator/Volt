@@ -20,6 +20,7 @@
     --color-accepted: #3f8a3c;
     --color-alert: #b3261e;
     --color-own-message: #c4e3f0;
+    --layer-notices: 1000000;
     --radius-field: 0.5rem;
     --radius-bubble: 0.3125rem;
     --font-interface: ubuntu, system-ui, sans-serif;
