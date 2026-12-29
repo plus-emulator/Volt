@@ -10,6 +10,7 @@ import type { BadgeKit, BadgePart, GroupDetails, GroupManagement, GroupPage, Gro
 import {
   GROUP_ACCESS_BY_NUMBER,
   GROUP_LISTS,
+  LISTED_ROLES,
   MEMBER_FILTERS,
   MEMBER_ROLES,
   MEMBERS_DECORATE,
@@ -85,7 +86,7 @@ export const readGroupPage = ({
   query,
   pageNumber,
   pageCount: Math.ceil(groupCount / pageSize),
-  groups,
+  groups: groups.map((group) => ({ ...group, role: LISTED_ROLES[group.role] ?? 'none' })),
 });
 
 const readParts = (parts: readonly PartEntry[], codeIds: readonly number[]): readonly BadgePart[] =>

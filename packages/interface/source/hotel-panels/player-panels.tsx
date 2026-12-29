@@ -3,6 +3,7 @@ import { lazy } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import type { GroupControls } from '../group-controls.ts';
 import type { HabbiconControls } from '../habbicon-controls.ts';
+import type { NavigatorControls } from '../navigator-controls.ts';
 import type { ProfileControls } from '../profile-controls.ts';
 import type { ProgressControls } from '../progress-controls.ts';
 import type { RoomView } from '../room-view.ts';
@@ -24,6 +25,7 @@ const SafetyPanel = lazy(() => import('../safety-panel/safety-panel.tsx'), { exp
 interface PlayerPanelsProps extends PanelToggles {
   readonly groups: GroupControls;
   readonly habbicons: HabbiconControls;
+  readonly navigation: NavigatorControls;
   readonly player: Player;
   readonly profile: ProfileControls;
   readonly progress: ProgressControls;
@@ -36,7 +38,11 @@ interface PlayerPanelsProps extends PanelToggles {
 export const PlayerPanels = (props: PlayerPanelsProps) => (
   <>
     <OpenedPanel opening={props.openPanels.get('groups')}>
-      <GroupsPanel controls={props.groups} onClose={() => props.onToggle('groups')} />
+      <GroupsPanel
+        controls={props.groups}
+        onEnterRoom={props.navigation.enterRoom}
+        onClose={() => props.onToggle('groups')}
+      />
     </OpenedPanel>
     <OpenedPanel opening={props.openPanels.get('habbicons')}>
       <HabbiconPanel controls={props.habbicons} onClose={() => props.onToggle('habbicons')} />

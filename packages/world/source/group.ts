@@ -116,6 +116,8 @@ export interface GroupSearch {
 export interface ListedGroup extends RoomGroup {
   readonly description: string;
   readonly memberCount: number;
+  readonly role: GroupRole;
+  readonly roomId: number;
   readonly invitationId: number;
   readonly inviterName: string;
 }

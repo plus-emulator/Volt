@@ -1,35 +1,59 @@
-import type { ListedGroup } from '@volt/world';
+import type { GroupRole, ListedGroup } from '@volt/world';
 import { Show } from 'solid-js';
 import { countMembers } from '../count-members.ts';
 import type { GroupControls } from '../group-controls.ts';
 import { GroupLink } from '../group-link/group-link.tsx';
+import { LinkButton } from '../link-button/link-button.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import styles from './groups-panel.module.css';
 
 interface GroupRowProps {
   readonly group: ListedGroup;
   readonly controls: GroupControls;
+  readonly onEnterRoom: (roomId: number) => void;
 }
 
-const describeGroup = ({ inviterName, memberCount }: ListedGroup): string =>
-  inviterName === '' ? countMembers(memberCount) : `${countMembers(memberCount)}, invited by ${inviterName}`;
+const ROLE_TAGS: Readonly<Partial<Record<GroupRole, string>>> = {
+  member: 'Member',
+  administrator: 'Admin',
+  owner: 'Owner',
+};
 
-export const GroupRow = (props: GroupRowProps) => (
-  <li class={styles['card']}>
-    <GroupLink group={props.group} note={describeGroup(props.group)} controls={props.controls} />
-    <Show when={props.group.description}>{(description) => <p class={styles['description']}>{description()}</p>}</Show>
-    <Show when={props.group.invitationId > 0}>
-      <div class={styles['buttons']}>
-        <PushButton
-          isMainAction
-          onPress={() => props.controls.members.answerInvitation(props.group.invitationId, true)}
-        >
-          Accept
-        </PushButton>
-        <PushButton onPress={() => props.controls.members.answerInvitation(props.group.invitationId, false)}>
-          Decline
-        </PushButton>
+const findTag = ({ invitationId, role }: ListedGroup): string | undefined =>
+  invitationId > 0 ? 'Invited' : ROLE_TAGS[role];
+
+export const GroupRow = (props: GroupRowProps) => {
+  const isInvitation = () => props.group.invitationId > 0;
+  const answer = (isAccepted: boolean): void =>
+    props.controls.members.answerInvitation(props.group.invitationId, isAccepted);
+  return (
+    <li class={styles['card']}>
+      <div class={styles['top']}>
+        <GroupLink group={props.group} note={countMembers(props.group.memberCount)} controls={props.controls} />
+        <Show when={findTag(props.group)}>
+          {(tag) => (
+            <span class={styles['role']} data-role={isInvitation() ? 'invited' : props.group.role}>
+              {tag()}
+            </span>
+          )}
+        </Show>
       </div>
-    </Show>
-  </li>
-);
+      <Show when={props.group.description}>
+        {(description) => <p class={styles['description']}>{description()}</p>}
+      </Show>
+      <div class={styles['bottom']}>
+        <Show when={!isInvitation() && props.group.roomId > 0}>
+          <LinkButton onPress={() => props.onEnterRoom(props.group.roomId)}>Go to home room</LinkButton>
+        </Show>
+        <Show when={isInvitation()}>
+          <span class={styles['inviter']}>By {props.group.inviterName}</span>
+          <PushButton isMainAction onPress={() => answer(true)}>
+            Accept
+          </PushButton>
+          <PushButton onPress={() => answer(false)}>Reject</PushButton>
+        </Show>
+        <PushButton onPress={() => props.controls.commands.open(props.group.id)}>View group</PushButton>
+      </div>
+    </li>
+  );
+};

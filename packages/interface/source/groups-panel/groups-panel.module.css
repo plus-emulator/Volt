@@ -55,16 +55,73 @@
   .card {
     display: grid;
     gap: 0.25rem;
-    padding: 0.25rem;
-    border-radius: 0.375rem;
+    padding: 0.375rem 0.5rem;
+    border: 0.0625rem solid var(--color-well-edge);
+    border-radius: 0.25rem;
     background: var(--color-field);
+  }
+
+  .top {
+    display: flex;
+    align-items: start;
+    gap: 0.5rem;
+  }
+
+  .role {
+    flex: none;
+    box-sizing: border-box;
+    inline-size: 7rem;
+    margin-block-start: 0.125rem;
+    padding: 0.0625rem 0.25rem;
+    border: 0.0625rem solid var(--color-well-edge);
+    border-radius: 0.25rem;
+    background: #efefe8;
+    color: #46565b;
+    line-height: 1rem;
+    text-align: center;
+
+    &[data-role="member"] {
+      background: #e3eddb;
+    }
+
+    &[data-role="administrator"] {
+      background: #e2ecf8;
+    }
+
+    &[data-role="owner"] {
+      background: #fff2cc;
+    }
+
+    &[data-role="invited"] {
+      background: #ffedd3;
+    }
   }
 
   .description {
     margin: 0;
-    padding: 0 0.5rem 0.25rem;
+    padding: 0 0.375rem;
     color: var(--color-placeholder);
     overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+
+  .bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem;
+    padding-block-start: 0.25rem;
+    border-block-start: 0.0625rem solid var(--color-well);
+
+    & > :last-child {
+      min-inline-size: 7.25rem;
+      margin-inline-start: auto;
+    }
+  }
+
+  .inviter {
+    color: var(--color-placeholder);
+    font-size: 0.6875rem;
   }
 
   .buttons {

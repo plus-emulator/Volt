@@ -10,6 +10,7 @@ import { InvitationPolicyField } from './invitation-policy-field.tsx';
 interface GroupResultsProps {
   readonly page: GroupPage;
   readonly controls: GroupControls;
+  readonly onEnterRoom: (roomId: number) => void;
   readonly onTurn: (pageNumber: number) => void;
 }
 
@@ -17,7 +18,7 @@ export const GroupResults = (props: GroupResultsProps) => (
   <>
     <ul class={styles['rows']}>
       <For each={props.page.groups} fallback={<li>No groups found.</li>}>
-        {(group) => <GroupRow group={group} controls={props.controls} />}
+        {(group) => <GroupRow group={group} controls={props.controls} onEnterRoom={props.onEnterRoom} />}
       </For>
     </ul>
     <PageTurner pageNumber={props.page.pageNumber} pageCount={props.page.pageCount} onTurn={props.onTurn} />
@@ -25,8 +26,8 @@ export const GroupResults = (props: GroupResultsProps) => (
       <Show when={props.page.groups.length > 0}>
         <div class={styles['buttons']}>
           <ConfirmedButton
-            title="Decline all"
-            question="Decline every invitation?"
+            title="Reject all"
+            question="Reject all group invitations?"
             consequence="These groups must invite you again before you can accept."
             onConfirm={props.controls.members.declineAllInvitations}
           />

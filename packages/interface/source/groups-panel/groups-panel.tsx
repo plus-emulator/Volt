@@ -12,6 +12,7 @@ import styles from './groups-panel.module.css';
 
 interface GroupsPanelProps {
   readonly controls: GroupControls;
+  readonly onEnterRoom: (roomId: number) => void;
   readonly onClose: () => void;
 }
 
@@ -53,6 +54,7 @@ export const GroupsPanel = (props: GroupsPanelProps) => {
               <GroupResults
                 page={shown()}
                 controls={props.controls}
+                onEnterRoom={props.onEnterRoom}
                 onTurn={(pageNumber) => commands.search(describeSearch(pageNumber))}
               />
             )}
