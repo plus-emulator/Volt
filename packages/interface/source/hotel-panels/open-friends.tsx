@@ -9,7 +9,7 @@ import type { ProfileControls } from '../profile-controls.ts';
 import type { RoomView } from '../room-view.ts';
 import type { SafetyControls } from '../safety-controls.ts';
 import type { OpenPanels } from './create-open-panels.ts';
-import { OpenedPanel } from './opened-panel.tsx';
+import { OpenPanel } from './open-panel.tsx';
 import styles from './open-friends.module.css';
 
 const ConversationPanel = lazy(() => import('../conversation-panel/conversation-panel.tsx'), {
@@ -35,7 +35,7 @@ export const OpenFriends = (props: OpenFriendsProps) => {
   const report = ({ id, name }: Friend): void => props.safety.reports.start({ kind: 'friend', accountId: id, name });
   return (
     <>
-      <OpenedPanel opening={props.panels.openPanels().get('friends')}>
+      <OpenPanel opening={props.panels.openPanels().get('friends')}>
         <FriendsPanel
           controls={props.friends}
           openSection={props.panels.friendsSection()}
@@ -44,7 +44,7 @@ export const OpenFriends = (props: OpenFriendsProps) => {
           onOpenProfile={props.profile.open}
           onClose={() => props.panels.toggle('friends')}
         />
-      </OpenedPanel>
+      </OpenPanel>
       <div class={styles['beside']}>
         <LoadedPanel when={openFriend()}>
           {(friend) => (

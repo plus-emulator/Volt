@@ -1,7 +1,7 @@
 import { lazy } from 'solid-js';
 import type { Contributions } from '../contributions.ts';
 import type { PreferenceControls } from '../preference-controls.ts';
-import { OpenedPanel } from './opened-panel.tsx';
+import { OpenPanel } from './open-panel.tsx';
 import type { PanelOpening } from './panel-names.ts';
 
 const SettingsPanel = lazy(() => import('../settings-panel/settings-panel.tsx'), { export: 'SettingsPanel' });
@@ -14,12 +14,12 @@ interface OpenSettingsProps {
 }
 
 export const OpenSettings = (props: OpenSettingsProps) => (
-  <OpenedPanel opening={props.opening}>
+  <OpenPanel opening={props.opening}>
     <SettingsPanel
       controls={props.controls}
       contributions={props.contributions}
       section={props.opening?.section}
       onClose={props.onClose}
     />
-  </OpenedPanel>
+  </OpenPanel>
 );

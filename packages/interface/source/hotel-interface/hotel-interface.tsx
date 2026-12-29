@@ -30,7 +30,7 @@ import { OpenGroups } from './open-groups.tsx';
 import { OpenReport } from './open-report.tsx';
 import { OpenStaffDesk } from './open-staff-desk.tsx';
 import { OpenProfile } from './open-profile.tsx';
-import { ShownAnnouncements } from './shown-announcements.tsx';
+import { OpenAnnouncements } from './open-announcements.tsx';
 import { PanelArtLoader } from '../panel-art.ts';
 
 const ArenaScreen = lazy(() => import('../arena-screen/arena-screen.tsx'), { export: 'ArenaScreen' });
@@ -152,7 +152,7 @@ const SignedInInterface = (props: HotelControls) => {
       <LoadedPanel when={isPlaying()}>
         <ArenaScreen controls={props.snowstorm} />
       </LoadedPanel>
-      <ShownAnnouncements
+      <OpenAnnouncements
         announcements={props.announcements}
         badges={props.badges}
         progress={props.progress}

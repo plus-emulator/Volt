@@ -12,7 +12,7 @@ import type { SafetyControls } from '../safety-controls.ts';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { OpenProgress } from './open-progress.tsx';
 import { OpenSnowstorm } from './open-snowstorm.tsx';
-import { OpenedPanel } from './opened-panel.tsx';
+import { OpenPanel } from './open-panel.tsx';
 import type { PanelToggles } from './panel-names.ts';
 
 const ClubCenter = lazy(() => import('../club-center/club-center.tsx'), { export: 'ClubCenter' });
@@ -42,44 +42,44 @@ interface PlayerPanelsProps extends PanelToggles {
 
 export const PlayerPanels = (props: PlayerPanelsProps) => (
   <>
-    <OpenedPanel opening={props.openPanels.get('groups')}>
+    <OpenPanel opening={props.openPanels.get('groups')}>
       <GroupsPanel
         controls={props.groups}
         onEnterRoom={props.navigation.enterRoom}
         onClose={() => props.onToggle('groups')}
       />
-    </OpenedPanel>
-    <OpenedPanel opening={props.openPanels.get('habbicons')}>
+    </OpenPanel>
+    <OpenPanel opening={props.openPanels.get('habbicons')}>
       <HabbiconPanel controls={props.habbicons} onClose={() => props.onToggle('habbicons')} />
-    </OpenedPanel>
-    <OpenedPanel opening={props.openPanels.get('habbo-page')}>
+    </OpenPanel>
+    <OpenPanel opening={props.openPanels.get('habbo-page')}>
       <HabboPagePanel
         controls={props.habboPages}
         path={props.openPanels.get('habbo-page')?.section ?? ''}
         onClose={() => props.onToggle('habbo-page')}
       />
-    </OpenedPanel>
+    </OpenPanel>
     <OpenProgress {...props} opening={props.openPanels.get('progress')} onClose={() => props.onToggle('progress')} />
-    <OpenedPanel opening={props.openPanels.get('club')}>
+    <OpenPanel opening={props.openPanels.get('club')}>
       <ClubCenter
         controls={props.shop}
         player={props.player}
         loadFigureImage={props.view.loadFigureImage}
         onClose={() => props.onToggle('club')}
       />
-    </OpenedPanel>
-    <OpenedPanel opening={props.openPanels.get('earnings')}>
+    </OpenPanel>
+    <OpenPanel opening={props.openPanels.get('earnings')}>
       <EarningsPanel controls={props.progress} onClose={() => props.onToggle('earnings')} />
-    </OpenedPanel>
-    <OpenedPanel opening={props.openPanels.get('safety')}>
+    </OpenPanel>
+    <OpenPanel opening={props.openPanels.get('safety')}>
       <SafetyPanel controls={props.safety} player={props.player} onClose={() => props.onToggle('safety')} />
-    </OpenedPanel>
-    <OpenedPanel opening={props.openPanels.get('past-chat')}>
+    </OpenPanel>
+    <OpenPanel opening={props.openPanels.get('past-chat')}>
       <PastChatPanel controls={props.safety} player={props.player} onClose={() => props.onToggle('past-chat')} />
-    </OpenedPanel>
-    <OpenedPanel opening={props.openPanels.get('dragon-adoption')}>
+    </OpenPanel>
+    <OpenPanel opening={props.openPanels.get('dragon-adoption')}>
       <DragonAdoptionPanel controls={props.shop} onClose={() => props.onToggle('dragon-adoption')} />
-    </OpenedPanel>
+    </OpenPanel>
     <OpenSnowstorm
       controls={props.snowstorm}
       opening={props.openPanels.get('snowstorm')}

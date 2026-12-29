@@ -5,12 +5,12 @@ import type { RoomControls } from '../room-controls.ts';
 
 const ContentPanel = lazy(() => import('../content-panel/content-panel.tsx'), { export: 'ContentPanel' });
 
-interface ShownContentProps {
+interface OpenContentProps {
   readonly controls: RoomControls;
   readonly canBuild: boolean;
 }
 
-export const ShownContent = (props: ShownContentProps) => {
+export const OpenContent = (props: OpenContentProps) => {
   const content = followSource(props.controls.contents.contents, ({ shown }) => shown);
   return (
     <LoadedPanel when={content()}>

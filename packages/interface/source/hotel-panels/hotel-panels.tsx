@@ -39,7 +39,7 @@ import { OpenSettings } from './open-settings.tsx';
 import { OpenShop } from './open-shop.tsx';
 import { OpenTargetedOffer } from './open-targeted-offer.tsx';
 import { createOpenPanels } from './create-open-panels.ts';
-import { OpenedPanel } from './opened-panel.tsx';
+import { OpenPanel } from './open-panel.tsx';
 import type { PanelName, PanelRequest } from './panel-names.ts';
 import { PlayerPanels } from './player-panels.tsx';
 import { RoomPanels } from './room-panels.tsx';
@@ -102,9 +102,9 @@ export const HotelPanels = (props: HotelPanelsProps) => {
         <TargetedOfferBar controls={props.shop} />
       </PurseCard>
       <HotelToolbar {...props} openPanels={openPanels()} onToggle={toggle} onFindFriends={panels.findFriends} />
-      <OpenedPanel opening={findOpening('navigator')}>
+      <OpenPanel opening={findOpening('navigator')}>
         <NavigatorPanel controls={props.navigation} ownership={props.ownership} onClose={() => toggle('navigator')} />
-      </OpenedPanel>
+      </OpenPanel>
       <OpenShop
         controls={props.shop}
         opening={props.building.isCarrying() ? undefined : findOpening('catalogue')}

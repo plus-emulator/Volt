@@ -11,7 +11,7 @@ import type { MarketplaceControls } from '../marketplace-controls.ts';
 import type { NewThingsControls } from '../new-things-controls.ts';
 import type { RoomView } from '../room-view.ts';
 import type { FurnitureStack } from '../stack-furniture.ts';
-import { OpenedPanel } from './opened-panel.tsx';
+import { OpenPanel } from './open-panel.tsx';
 import type { PanelOpening } from './panel-names.ts';
 
 const InventoryPanel = lazy(() => import('../inventory-panel/inventory-panel.tsx'), { export: 'InventoryPanel' });
@@ -39,7 +39,7 @@ export const OpenInventory = (props: OpenInventoryProps) => {
   const [soldStack, setSoldStack] = createSignal<FurnitureStack>();
   return (
     <>
-      <OpenedPanel opening={props.building.isCarrying() ? undefined : props.opening}>
+      <OpenPanel opening={props.building.isCarrying() ? undefined : props.opening}>
         <InventoryPanel
           {...props}
           wantedSection={props.opening?.section}
@@ -49,7 +49,7 @@ export const OpenInventory = (props: OpenInventoryProps) => {
           onSell={setSoldStack}
           onClose={props.onClose}
         />
-      </OpenedPanel>
+      </OpenPanel>
       <LoadedPanel when={soldStack()} isKeyed>
         {(stack) => <SellPanel stack={stack()} controls={props.market} onClose={() => setSoldStack(undefined)} />}
       </LoadedPanel>

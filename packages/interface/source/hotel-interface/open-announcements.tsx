@@ -10,14 +10,14 @@ const AnnouncementList = lazy(() => import('../announcement-list/announcement-li
   export: 'AnnouncementList',
 });
 
-interface ShownAnnouncementsProps {
+interface OpenAnnouncementsProps {
   readonly announcements: AnnouncementControls;
   readonly badges: BadgeControls;
   readonly progress: ProgressControls;
   readonly loadPortrait: RoomView['loadPortrait'];
 }
 
-export const ShownAnnouncements = (props: ShownAnnouncementsProps) => {
+export const OpenAnnouncements = (props: OpenAnnouncementsProps) => {
   const shown = followSource(props.announcements.announcements, (announcements) => announcements.shown);
   return (
     <LoadedPanel when={shown().length > 0}>

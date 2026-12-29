@@ -1,6 +1,6 @@
 import { defineRule, type ESTree } from '@oxlint/plugins';
 
-const BOUNDARIES = new Set(['LoadedPanel', 'OpenedPanel', 'PickerButton']);
+const BOUNDARIES = new Set(['LoadedPanel', 'OpenPanel', 'PickerButton']);
 const CONDITIONS = new Set(['Show', 'Switch', 'Match', 'For', 'Index', 'Repeat']);
 
 const readElementName = (node: ESTree.Node): string | undefined =>

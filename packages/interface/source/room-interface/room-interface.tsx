@@ -12,8 +12,7 @@ import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import type { PreferenceControls } from '../preference-controls.ts';
 import type { RoomControls } from '../room-controls.ts';
 import { announceRoomNews } from '../room-notices/announce-room-news.ts';
-import { OpenChest } from './open-chest.tsx';
-import { OpenContract } from './open-contract.tsx';
+import { OpenChests } from './open-chests.tsx';
 import { OpenDoorbell } from './open-doorbell.tsx';
 import { OpenWiredRoom } from '../wired-room/open-wired-room.tsx';
 import { OpenHighScores } from './open-high-scores.tsx';
@@ -21,8 +20,7 @@ import { OpenPolls } from './open-polls.tsx';
 import { OpenTrade } from './open-trade.tsx';
 import { OpenVideoScreen } from './open-video-screen.tsx';
 import { OpenWired } from './open-wired.tsx';
-import { OpenWiredTrade } from './open-wired-trade.tsx';
-import { ShownContent } from './shown-content.tsx';
+import { OpenContent } from './open-content.tsx';
 import { SelectionCards } from './selection-cards.tsx';
 
 interface RoomInterfaceProps extends RoomControls {
@@ -73,11 +71,9 @@ export const RoomInterface = (props: RoomInterfaceProps) => {
       <OpenVideoScreen controls={props.contents} room={props.room} view={props.view} />
       <SelectionCards {...props} />
       <OpenTrade {...props} />
-      <ShownContent controls={props} canBuild={props.canBuild} />
+      <OpenContent controls={props} canBuild={props.canBuild} />
       <OpenWired controls={props.wired} picking={props.picking} />
-      <OpenChest controls={props.wiredChests} />
-      <OpenWiredTrade controls={props.wiredChests} />
-      <OpenContract controls={props.wiredChests} />
+      <OpenChests controls={props.wiredChests} />
       <OpenHighScores room={props.room} view={props.view} />
     </>
   );

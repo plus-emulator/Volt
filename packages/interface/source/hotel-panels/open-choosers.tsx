@@ -3,7 +3,7 @@ import { lazy } from 'solid-js';
 import type { BuildingControls } from '../building-controls.ts';
 import type { RoomPicking } from '../room-picking.ts';
 import type { RoomSelection } from '../room-selection.ts';
-import { OpenedPanel } from './opened-panel.tsx';
+import { OpenPanel } from './open-panel.tsx';
 import type { PanelToggles } from './panel-names.ts';
 
 const AvatarChooser = lazy(() => import('../room-chooser/avatar-chooser.tsx'), { export: 'AvatarChooser' });
@@ -18,11 +18,11 @@ export interface ChooserSources extends PanelToggles {
 
 export const OpenChoosers = (props: ChooserSources) => (
   <>
-    <OpenedPanel opening={props.openPanels.get('avatars')}>
+    <OpenPanel opening={props.openPanels.get('avatars')}>
       <AvatarChooser room={props.room} selection={props.selection} onClose={() => props.onToggle('avatars')} />
-    </OpenedPanel>
-    <OpenedPanel opening={props.openPanels.get('furniture')}>
+    </OpenPanel>
+    <OpenPanel opening={props.openPanels.get('furniture')}>
       <FurnitureChooser {...props} onClose={() => props.onToggle('furniture')} />
-    </OpenedPanel>
+    </OpenPanel>
   </>
 );
