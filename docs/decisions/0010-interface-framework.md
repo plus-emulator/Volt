@@ -19,6 +19,8 @@ Solid and Svelte are equally fast. Within one run they differed by less than 0.4
 
 The first opening after the page loads is the weak spot of Solid. Only React was slower. A profile showed no single cause: the time is spread over many small functions that run for the first time.
 
+Svelte is the more mature project. Version 5 has been stable since October 2024, and its lead developer wrote 24% of the commits of the last twelve months. Solid 2 has been stable since 17 November 2026, and its lead developer wrote 81%. We accept that risk for two reasons. Compiled Svelte components import `svelte/internal/client`, which is private, so a Svelte update could break plugins that were built before it. Our linter checks the script of a Svelte file, but not its markup.
+
 The framework hardly matters in a room, because our own renderer draws it. In a profile of the client, Solid took no measurable time while the player stood still, 0.3% of the time while chatting and 1.4% while opening five panels.
 
-Compare again when a framework saves more than 1 ms per action and has a stable, maintained release.
+Compare again when a framework saves more than 1 ms per action and has a stable, maintained release, or when Solid loses its lead developer.
