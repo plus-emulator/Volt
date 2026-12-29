@@ -36,7 +36,7 @@
       linear-gradient(var(--gauge-shine) 0 0.25rem, var(--gauge-color) 0.25rem) 0 0 / calc(var(--share) * 100%) 100%
       no-repeat,
       #3a3a3a;
-    color: #fff;
+    color: var(--color-text-on-dark);
     line-height: 0.9375rem;
     text-align: center;
     white-space: nowrap;

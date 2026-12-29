@@ -18,7 +18,7 @@
     margin: 0;
 
     & dt {
-      font-size: 0.75rem;
+      font-size: var(--font-size-dense);
     }
 
     & dd {

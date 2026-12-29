@@ -13,7 +13,7 @@
     inline-size: max(var(--choice-size, 2.25rem), var(--size-control));
     block-size: max(var(--choice-size, 2.25rem), var(--size-control));
     border: 0.0625rem solid var(--color-field-border);
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
     background: var(--color);
 
     &[aria-pressed="true"],

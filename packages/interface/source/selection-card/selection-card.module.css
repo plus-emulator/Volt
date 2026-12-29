@@ -50,7 +50,7 @@
     box-sizing: border-box;
     inline-size: 11.875rem;
     padding: 0.625rem;
-    border-radius: 0.375rem;
+    border-radius: var(--radius-field);
     background: var(--color-selection);
     font: var(--font-card);
 

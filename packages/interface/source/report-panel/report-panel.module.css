@@ -15,7 +15,7 @@
 
   .problem {
     padding: 0.5rem 0.625rem;
-    border-radius: 0.375rem;
+    border-radius: var(--radius-field);
     background: #fc9228;
   }
 }

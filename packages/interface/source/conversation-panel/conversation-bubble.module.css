@@ -35,7 +35,7 @@
     line-height: 0.9375rem;
 
     @media (pointer: coarse) {
-      font-size: 0.75rem;
+      font-size: var(--font-size-dense);
     }
   }
 
@@ -98,7 +98,7 @@
     box-sizing: border-box;
     min-block-size: 3.5625rem;
     border: 0.0625rem solid var(--color-well-edge);
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
     background: #d1efde;
     color: var(--color-text-on-bright);
 

@@ -7,7 +7,7 @@
     min-inline-size: 0;
     min-block-size: 2.75rem;
     padding: 0.125rem 0.5rem;
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
     background: var(--color-field);
     text-align: start;
 
@@ -34,6 +34,6 @@
 
   .note {
     color: var(--color-placeholder);
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
   }
 }

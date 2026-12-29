@@ -90,7 +90,7 @@
     background: var(--icon-clock-cell) top / 100% 1.4375rem no-repeat;
 
     & > b {
-      color: #fff;
+      color: var(--color-text-on-dark);
       line-height: 1.4375rem;
     }
 

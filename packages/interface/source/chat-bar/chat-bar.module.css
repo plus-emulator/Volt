@@ -33,7 +33,7 @@
     min-inline-size: 0;
     min-block-size: max(2.375rem, var(--size-control));
     border: 0.125rem solid #000;
-    border-radius: 0.5rem;
+    border-radius: var(--radius-window);
     background: var(--color-chat-field);
 
     &:has(.field:focus-visible) {

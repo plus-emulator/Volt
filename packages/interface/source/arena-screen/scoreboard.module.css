@@ -6,7 +6,7 @@
     inline-size: 11.75rem;
     block-size: 9.1875rem;
     background: var(--icon-scoreboard) no-repeat;
-    color: #fff;
+    color: var(--color-text-on-dark);
     font-size: 1.25rem;
     text-align: center;
     pointer-events: none;

@@ -29,7 +29,7 @@
     justify-self: center;
     inline-size: 100%;
     max-inline-size: 19rem;
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
 
     &:has(:focus-visible) {
       outline: 0.125rem solid var(--color-focus);
@@ -49,7 +49,7 @@
   .map {
     display: block;
     inline-size: 100%;
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
     background: var(--color-hotel-backdrop);
     cursor: crosshair;
     touch-action: none;
@@ -76,7 +76,7 @@
   .stage {
     block-size: 18.75rem;
     border: 0.0625rem solid var(--color-well-edge);
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
     background: var(--color-hotel-backdrop);
     cursor: move;
     overflow: hidden;

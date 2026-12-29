@@ -5,7 +5,7 @@
     gap: 0.375rem;
     min-inline-size: 2.625rem;
     min-block-size: 2.625rem;
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
 
     &:hover {
       background: var(--color-field-hovered);

@@ -23,9 +23,9 @@
     inline-size: 100%;
     block-size: 8.75rem;
     padding: 0 0 0.5rem;
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
     background: linear-gradient(#fc852d, #fd6f42 50%, #d8372f);
-    color: #fff;
+    color: var(--color-text-on-dark);
     text-shadow: 0 0.0625rem 0 #0e0f1f;
     cursor: default;
 

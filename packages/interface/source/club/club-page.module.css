@@ -55,7 +55,7 @@
     min-block-size: 4.6875rem;
     padding: 0.25rem;
     border: 0.0625rem solid var(--color-offer-card-edge);
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
     background: var(--color-offer-card);
     color: var(--color-text-on-field);
   }

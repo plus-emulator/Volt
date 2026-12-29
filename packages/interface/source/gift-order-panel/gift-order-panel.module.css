@@ -33,7 +33,7 @@
     box-sizing: border-box;
     block-size: 5.125rem;
     border: 0.0625rem solid var(--color-well);
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
     background: var(--color-field);
     overflow: hidden;
   }

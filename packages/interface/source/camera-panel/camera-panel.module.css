@@ -154,7 +154,7 @@
     place-content: start space-evenly;
     block-size: 22rem;
     overflow-y: auto;
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
   }
 
   .offers {

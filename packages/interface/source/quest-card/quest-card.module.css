@@ -8,9 +8,9 @@
     padding: 0.4375rem 0.5rem 0.5rem;
     border: 0.0625rem solid #2f8a55;
     border-image: var(--art-quest-bar);
-    border-radius: 0.375rem;
+    border-radius: var(--radius-field);
     background: #13452a;
-    color: #fff;
+    color: var(--color-text-on-dark);
     font-size: 0.8125rem;
     image-rendering: pixelated;
     pointer-events: auto;

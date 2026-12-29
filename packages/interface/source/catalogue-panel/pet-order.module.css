@@ -12,7 +12,7 @@
   .breeds {
     flex: 1;
     min-block-size: 6.5rem;
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
     background: var(--color-bubble);
   }
 

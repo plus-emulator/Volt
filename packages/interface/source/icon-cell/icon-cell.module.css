@@ -4,7 +4,7 @@
     position: relative;
     display: grid;
     place-items: center;
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
     overflow: hidden;
 
     &:focus-visible {

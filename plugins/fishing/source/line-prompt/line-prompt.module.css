@@ -19,7 +19,7 @@
     border: 0.0625rem solid var(--color-field-border);
     border-radius: var(--radius-field);
     background: #1f7cb4;
-    color: #fff;
+    color: var(--color-text-on-dark);
     overflow: hidden;
 
     &:focus-visible {

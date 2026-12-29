@@ -50,7 +50,7 @@
   .awardTitle,
   .awardName,
   .matchesCount {
-    color: #fff;
+    color: var(--color-text-on-dark);
     font-weight: bold;
     text-shadow:
       0.0625rem 0 var(--stroke),

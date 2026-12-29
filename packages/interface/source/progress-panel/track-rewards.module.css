@@ -14,7 +14,7 @@
     grid-row: 2;
     padding-block-start: 0.25rem;
     border-block-start: 0.8125rem solid var(--color-well);
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
     font-weight: bold;
     text-align: center;
 
@@ -32,10 +32,10 @@
     min-block-size: 3.5rem;
     padding: 0.25rem;
     border: 0.0625rem solid var(--color-well-edge);
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
     background: #f9efe0;
     color: var(--color-text-on-bright);
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
   }
 
   .premium {

@@ -73,7 +73,7 @@
   .slot {
     inline-size: 2.4375rem;
     block-size: 2.4375rem;
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
     background: var(--icon-mystery-tracker-border, var(--color-bar-edge)) center no-repeat;
   }
 

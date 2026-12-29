@@ -6,7 +6,7 @@
     padding: 0.125rem 0.5rem;
     border-radius: var(--radius-field);
     background: var(--color-blue-team);
-    color: #fff;
+    color: var(--color-text-on-dark);
     font-weight: bold;
     white-space: nowrap;
     pointer-events: none;

@@ -2,6 +2,6 @@
   .picture {
     inline-size: var(--picture-size, 3.4375rem);
     block-size: var(--picture-size, 3.4375rem);
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
   }
 }

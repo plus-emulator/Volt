@@ -91,7 +91,7 @@
     position: absolute;
     inset-block-end: 0;
     inset-inline-end: 0.125rem;
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
     font-weight: bold;
   }
 }

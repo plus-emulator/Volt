@@ -12,7 +12,7 @@
     place-items: center;
     inline-size: 3.5rem;
     block-size: 3.5rem;
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
     background: var(--color-field-hovered);
     overflow: hidden;
 

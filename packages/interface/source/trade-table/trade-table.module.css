@@ -65,7 +65,7 @@
     min-block-size: 1.75rem;
     margin: 0.4375rem 0.5625rem 0 0.5rem;
     padding: 0.375rem 0.4375rem;
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
     background: #fc9228;
     color: var(--color-text-on-bright);
   }

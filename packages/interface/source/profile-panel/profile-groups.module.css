@@ -35,7 +35,7 @@
     place-items: center;
     padding: 0.0625rem;
     border: 0.0625rem solid transparent;
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
 
     &:hover {
       background: var(--color-field-hovered);
@@ -51,7 +51,7 @@
     display: grid;
     min-block-size: 14rem;
     border: 0.0625rem solid var(--color-well-edge);
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
   }
 
   .group {
@@ -134,7 +134,7 @@
     min-block-size: max(1.875rem, var(--size-control));
     padding: 0 0.75rem;
     border: 0.0625rem solid var(--color-well-edge);
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
     background: var(--color-field);
 
     &:hover {

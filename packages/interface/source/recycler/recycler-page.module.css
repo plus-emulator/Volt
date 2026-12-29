@@ -14,7 +14,7 @@
     flex: 1;
     min-inline-size: 0;
     min-block-size: 0;
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
     background: var(--color-field);
   }
 
@@ -33,7 +33,7 @@
   .slot {
     margin: 0.0625rem;
     border: 0.125rem dashed var(--color-placeholder);
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
   }
 
   .purchase {

@@ -55,7 +55,7 @@
     align-self: center;
     padding: 0.125rem 1.5rem;
     border: 0.125rem solid var(--color-field-border);
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
     background: var(--color-selection-well);
     color: var(--color-text-on-backdrop);
     font-size: 0.875rem;

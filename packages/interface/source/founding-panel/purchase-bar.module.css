@@ -7,7 +7,7 @@
     gap: 0.5rem;
     padding: 0.375rem 0.625rem;
     border: 0.0625rem solid var(--color-field-border);
-    border-radius: 0.375rem;
+    border-radius: var(--radius-field);
     background: #ffc300;
   }
 }

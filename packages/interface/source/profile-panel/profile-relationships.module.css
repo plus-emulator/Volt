@@ -23,7 +23,7 @@
     min-block-size: var(--size-control);
     padding: 0 0.25rem 0 0.5rem;
     border: 0.0625rem solid var(--color-placeholder);
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
     background: var(--color-field-hovered);
     text-decoration: underline;
   }

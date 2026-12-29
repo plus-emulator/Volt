@@ -13,7 +13,7 @@
     block-size: 0.8125rem;
     padding-inline: 0.1875rem;
     box-sizing: border-box;
-    border-radius: 0.375rem;
+    border-radius: var(--radius-field);
     background: var(--color-offer-count);
     color: var(--color-text-on-backdrop);
     font-size: 0.625rem;
@@ -23,7 +23,7 @@
 
   .price {
     align-self: start;
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
     font-weight: bold;
 
     & > span {

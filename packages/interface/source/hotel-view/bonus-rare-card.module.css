@@ -42,7 +42,7 @@
     place-items: center;
     block-size: 1.4375rem;
     margin-inline: 0.125rem;
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
     background:
       var(--icon-bar-start) left no-repeat,
       var(--icon-bar-end) right no-repeat,
@@ -81,7 +81,7 @@
   .status {
     position: relative;
     color: var(--color-text-on-bright);
-    font-size: 0.75rem;
+    font-size: var(--font-size-dense);
     font-weight: bold;
   }
 

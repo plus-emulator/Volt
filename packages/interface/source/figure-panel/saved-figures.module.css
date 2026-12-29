@@ -40,7 +40,7 @@
     padding: 0.1875rem 0.1875rem 0.1875rem 0.25rem;
     overflow-y: auto;
     border: 0.0625rem solid var(--color-well-edge);
-    border-radius: 0.375rem;
+    border-radius: var(--radius-field);
     background: color-mix(in srgb, var(--color-well) 85%, var(--color-panel));
     list-style: none;
   }

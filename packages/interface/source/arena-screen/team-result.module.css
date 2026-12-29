@@ -4,7 +4,7 @@
     grid-area: blue;
     align-content: start;
     gap: 0.125rem;
-    color: #fff;
+    color: var(--color-text-on-dark);
     font-weight: bold;
 
     &[data-team="2"] {
@@ -87,7 +87,7 @@
 
     & dd {
       margin: 0;
-      font-size: 0.75rem;
+      font-size: var(--font-size-dense);
       text-shadow:
         0.0625rem 0 #69c,
         -0.0625rem 0 #69c,

@@ -12,7 +12,7 @@
     inline-size: var(--slot-size);
     block-size: var(--slot-size);
     border: 0.0625rem solid var(--color-bar-edge);
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
     background: var(--color-shade);
 
     &:has([aria-pressed="true"]) {

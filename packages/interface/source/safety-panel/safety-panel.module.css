@@ -97,7 +97,7 @@
     min-inline-size: 0;
     margin-block-end: 0.125rem;
     padding-inline-start: 0.5rem;
-    border-radius: 0.25rem;
+    border-radius: var(--radius-inner);
     background: var(--color-field);
   }
 

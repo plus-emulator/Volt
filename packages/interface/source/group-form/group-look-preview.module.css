@@ -10,7 +10,7 @@
     place-items: center;
     block-size: 5.75rem;
     border: 0.25rem solid var(--color-well);
-    border-radius: 0.375rem;
+    border-radius: var(--radius-field);
     background: var(--color-field);
 
     & > * {
@@ -22,7 +22,7 @@
   .colors {
     block-size: 2.375rem;
     border: 0.25rem solid var(--color-well);
-    border-radius: 0.375rem;
+    border-radius: var(--radius-field);
     background: linear-gradient(to right, var(--first-color) 50%, var(--second-color) 50%);
   }
 }
