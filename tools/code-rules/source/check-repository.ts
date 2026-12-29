@@ -1,10 +1,11 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
-import { basename } from 'node:path';
+import { basename, dirname, extname } from 'node:path';
 import { findComments } from './find-comments.ts';
+import { findEscapes } from './find-escapes.ts';
 import { isTestPackage, isTestPath } from './find-test-usage.ts';
-import { findBoundaryViolations } from './package-boundaries.ts';
-import { readPackageManifest, readTypeLibraries } from './package-manifest.ts';
+import { findGlobalDeclarations, findPackageViolations } from './package-boundaries.ts';
+import { readPackageManifest, readTypeConfiguration } from './package-manifest.ts';
 import { findVagueWord } from './vague-words.ts';
 
 const listRepositoryFiles = (): readonly string[] =>
@@ -12,29 +13,65 @@ const listRepositoryFiles = (): readonly string[] =>
     .split('\0')
     .filter((path) => path !== '' && path !== 'pnpm-lock.yaml' && existsSync(path));
 
+const ROOT_CONFIGURATIONS = new Set([
+  '.oxlintrc.json',
+  'biome.json',
+  'knip.json',
+  'stylelint.config.js',
+  'tools/knip.env',
+]);
+const CONFIGURATION_PATH = /(?:^|\/)\.?(?:biome|eslint|knip|oxlint|stylelint)[^/]*$/;
+
+const CHECK_FIELDS = new Set(['knip', 'stylelint']);
+
 const findPathViolations = (path: string): readonly string[] => {
   const vagueWord = findVagueWord(path);
+  const isStrayConfiguration = CONFIGURATION_PATH.test(path) && !ROOT_CONFIGURATIONS.has(path);
   return [
-    ...(isTestPath(path) ? [`${path}: the client has no tests`] : []),
-    ...(vagueWord ? [`${path}: the path uses the vague word "${vagueWord}"`] : []),
+    ...(isTestPath(path) ? ['the client has no tests'] : []),
+    ...(vagueWord ? [`the path uses the vague word "${vagueWord}"`] : []),
+    ...(isStrayConfiguration ? ['only the root of the repository configures the checks'] : []),
   ];
 };
 
 const findManifestViolations = (path: string): readonly string[] => {
-  const { name, dependencies } = readPackageManifest(path);
+  const manifest = readPackageManifest(path);
   return [
-    ...dependencies.filter(isTestPackage).map((dependency) => `${path}: test library ${dependency} is not allowed`),
+    ...manifest.dependencies.filter(isTestPackage).map((dependency) => `test library ${dependency} is not allowed`),
+    ...manifest.aliases.map((dependency) => `${dependency} needs an exact version, not another name or path`),
+    ...manifest.fieldNames.filter((name) => CHECK_FIELDS.has(name)).map((name) => `${name} is configured in the root`),
     ...(path === 'package.json'
       ? []
-      : findBoundaryViolations({ name, dependencies, typeLibraries: readTypeLibraries(path) })),
+      : findPackageViolations({
+          folder: basename(dirname(path)),
+          manifest,
+          configuration: readTypeConfiguration(path),
+        })),
   ];
 };
 
-const findFileViolations = (path: string): readonly string[] => [
-  ...findPathViolations(path),
-  ...findComments(path, readFileSync(path, 'utf8')).map((comment) => `${path}: comment "${comment}"`),
-  ...(basename(path) === 'package.json' ? findManifestViolations(path) : []),
-];
+const CODE_EXTENSIONS = new Set(['.css', '.html', '.js', '.json', '.ts', '.tsx']);
+
+const findContentViolations = (path: string, content: string): readonly string[] => {
+  if (!CODE_EXTENSIONS.has(extname(path))) return [];
+  const [, folder = ''] = path.split('/');
+  return [
+    ...findEscapes(path, content).map((target) => `"${target}" leaves the package`),
+    ...(extname(path) === '.ts'
+      ? findGlobalDeclarations(folder, content).map((name) => `a package without a browser may not declare ${name}`)
+      : []),
+  ];
+};
+
+const findFileViolations = (path: string): readonly string[] => {
+  const content = readFileSync(path, 'utf8');
+  return [
+    ...findPathViolations(path),
+    ...findComments(path, content).map((comment) => `comment "${comment}"`),
+    ...findContentViolations(path, content),
+    ...(basename(path) === 'package.json' ? findManifestViolations(path) : []),
+  ].map((violation) => `${path}: ${violation}`);
+};
 
 const violations = listRepositoryFiles().flatMap(findFileViolations);
 for (const violation of violations) console.error(violation);

@@ -1,3 +1,6 @@
+import { BASE_CONFIGURATION } from './find-escapes.ts';
+import type { PackageManifest, TypeConfiguration } from './package-manifest.ts';
+
 interface PackageBoundary {
   readonly canUseBrowser: boolean;
   readonly allowedDependencies: readonly string[];
@@ -55,22 +58,45 @@ const PACKAGE_BOUNDARIES: Readonly<Record<string, PackageBoundary>> = {
 };
 
 interface PackageUsage {
-  readonly name: string;
-  readonly dependencies: readonly string[];
-  readonly typeLibraries: readonly string[];
+  readonly folder: string;
+  readonly manifest: PackageManifest;
+  readonly configuration: TypeConfiguration;
 }
 
-export const findBoundaryViolations = ({ name, dependencies, typeLibraries }: PackageUsage): readonly string[] => {
-  const boundary = PACKAGE_BOUNDARIES[name];
-  if (!boundary) return [`${name} has no entry in package-boundaries.ts`];
-  const { allowedDependencies, canUseBrowser } = boundary;
-  const forbiddenDependencies = dependencies.filter(
-    (dependency) => dependency.startsWith('@volt/') && !allowedDependencies.includes(dependency),
-  );
-  const hasForbiddenBrowserTypes =
-    !canUseBrowser && typeLibraries.some((library) => /^(?:dom|webworker)/i.test(library));
+const BROWSER_TYPES = /^(?:lib\.)?(?:dom|webworker)|^vite\b|^@types\/web/i;
+const OWN_OPTIONS = new Set(['jsx', 'jsxImportSource', 'lib', 'types']);
+const GLOBAL_DECLARATION =
+  /^\s*(?:export )?declare (?:abstract )?(?:class|const|function|let|namespace|var|global)\b *(\w*)/gm;
+const SHARED_GLOBALS = new Set(['TextDecoder', 'TextEncoder']);
+
+const canUseBrowser = (folder: string): boolean => PACKAGE_BOUNDARIES[`@volt/${folder}`]?.canUseBrowser ?? false;
+
+const findConfigurationViolations = (folder: string, configuration: TypeConfiguration): readonly string[] => {
+  const { base, optionNames, typeLibraries } = configuration;
+  const hasBrowserTypes = typeLibraries.some((library) => BROWSER_TYPES.test(library));
   return [
-    ...forbiddenDependencies.map((dependency) => `${name} may not depend on ${dependency}`),
-    ...(hasForbiddenBrowserTypes ? [`${name} may not use browser types`] : []),
+    ...(base === BASE_CONFIGURATION ? [] : [`tsconfig.json must extend ${BASE_CONFIGURATION}`]),
+    ...optionNames.filter((name) => !OWN_OPTIONS.has(name)).map((name) => `tsconfig.json may not set ${name}`),
+    ...(hasBrowserTypes && !canUseBrowser(folder) ? ['browser types are not allowed'] : []),
   ];
 };
+
+export const findPackageViolations = ({ configuration, folder, manifest }: PackageUsage): readonly string[] => {
+  const boundary = PACKAGE_BOUNDARIES[manifest.name];
+  if (!boundary) return [`${manifest.name} has no entry in package-boundaries.ts`];
+  const { allowedDependencies } = boundary;
+  return [
+    ...(manifest.name === `@volt/${folder}` ? [] : [`${manifest.name} must have the name of its folder`]),
+    ...manifest.dependencies
+      .filter((dependency) => dependency.startsWith('@volt/') && !allowedDependencies.includes(dependency))
+      .map((dependency) => `${manifest.name} may not depend on ${dependency}`),
+    ...findConfigurationViolations(folder, configuration),
+  ];
+};
+
+export const findGlobalDeclarations = (folder: string, content: string): readonly string[] =>
+  canUseBrowser(folder)
+    ? []
+    : [...content.matchAll(GLOBAL_DECLARATION)]
+        .map(([, name = '']) => name)
+        .filter((name) => !SHARED_GLOBALS.has(name));
