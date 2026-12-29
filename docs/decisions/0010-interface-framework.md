@@ -17,7 +17,7 @@ We built the inventory window in each of them, with 5,000 pieces of furniture in
 
 Solid and Svelte are equally fast. Within one run they differed by less than 0.4 ms per action, and neither won every action. Ripple beat Solid on every action in both runs they shared, by 0.2 to 0.7 ms. It has had no release since 29 October 2026 and needs its own file type.
 
-The first opening after the page loads is the weak spot of Solid. Only React was slower. We have not traced the cause.
+The first opening after the page loads is the weak spot of Solid. Only React was slower. A profile showed no single cause: the time is spread over many small functions that run for the first time.
 
 The framework hardly matters in a room, because our own renderer draws it. In a profile of the client, Solid took no measurable time while the player stood still, 0.3% of the time while chatting and 1.4% while opening five panels.
 
