@@ -17,9 +17,14 @@ const locateTile = ({ clientX, clientY, currentTarget }: MapPointerEvent, tilesP
   return { x: fit((clientX - left) / width), y: fit((clientY - top) / height) };
 };
 
+const AREA_FIELDS: readonly (keyof TileArea)[] = ['x', 'y', 'width', 'length'];
+
+const isSameArea = (first: TileArea | undefined, second: TileArea | undefined): boolean =>
+  AREA_FIELDS.every((field) => first?.[field] === second?.[field]);
+
 export const createTileDrag = (tilesPerSide: Accessor<number>, onFinish: (area: TileArea) => void): TileDrag => {
   let firstTile: Tile | undefined;
-  const [markedArea, setMarkedArea] = createSignal<TileArea | undefined>();
+  const [markedArea, setMarkedArea] = createSignal<TileArea | undefined>(undefined, { equals: isSameArea });
   const measureArea = (event: MapPointerEvent): TileArea | undefined =>
     firstTile && spanTiles(firstTile, locateTile(event, tilesPerSide()));
   const extend = (event: MapPointerEvent): void => {

@@ -60,8 +60,12 @@ export const paintFloorMap = (canvas: HTMLCanvasElement, map: PaintedFloorMap): 
   const { cursorTile, entryTile, markedArea, tilesPerSide } = map;
   const context = canvas.getContext('2d');
   if (!context) return;
-  canvas.width = tilesPerSide * TILE_PIXELS;
-  canvas.height = tilesPerSide * TILE_PIXELS;
+  const side = tilesPerSide * TILE_PIXELS;
+  if (canvas.width === side && canvas.height === side) context.clearRect(0, 0, side, side);
+  else {
+    canvas.width = side;
+    canvas.height = side;
+  }
   context.font = '600 13px ubuntu, sans-serif';
   context.textAlign = 'center';
   context.textBaseline = 'middle';
