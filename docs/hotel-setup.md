@@ -17,6 +17,7 @@ Edit `hotel-settings.json` in the served folder:
 | `soundUrl`         | Hotel sounds                                                           |
 | `sampleUrl`        | Songs and furniture sounds                                             |
 | `pluginUrls`       | Addresses of plugins to load                                           |
+| `themes`           | Themes a player may choose, each with a `title` and a `stylesheetUrl`  |
 | `recycler`         | The recycler's `slotCount` and `ducketPrice`, as set in the emulator   |
 
 ## 2. Convert the art

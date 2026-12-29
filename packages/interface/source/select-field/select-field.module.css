@@ -7,7 +7,10 @@
     border: 0.0625rem solid var(--color-field-border);
     border-image: var(--art-select);
     border-radius: var(--radius-field);
-    background: var(--color-field-hovered);
+    background:
+      conic-gradient(from -45deg at 50% 100%, currentcolor 90deg, transparent 0) right 0.5rem center / 0.5rem 0.25rem
+      no-repeat,
+      var(--color-field-hovered);
     color: inherit;
     font: inherit;
     image-rendering: pixelated;

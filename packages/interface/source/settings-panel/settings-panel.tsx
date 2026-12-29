@@ -10,6 +10,7 @@ import type { PreferenceControls } from '../preference-controls.ts';
 import { SelectField, type SelectOption } from '../select-field/select-field.tsx';
 import { SettingsGroup } from './settings-group.tsx';
 import { ChatSettings } from './chat-settings.tsx';
+import { ThemeField } from './theme-field.tsx';
 import { VolumeFields } from './volume-fields.tsx';
 
 interface SettingsPanelProps {
@@ -32,6 +33,11 @@ export const SettingsPanel = (props: SettingsPanelProps) => {
   return (
     <Panel title="Settings" onClose={props.onClose}>
       <PanelBody>
+        <Show when={props.controls.theme.themes.length > 0}>
+          <SettingsGroup title="Look">
+            <ThemeField controls={props.controls.theme} />
+          </SettingsGroup>
+        </Show>
         <SettingsGroup title="Sounds">
           <VolumeFields controls={props.controls} />
         </SettingsGroup>

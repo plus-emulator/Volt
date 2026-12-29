@@ -1,17 +1,18 @@
 import type { PreferenceControls } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
 import { addStylesheet } from './add-stylesheet.ts';
+import type { HotelSettings } from './hotel-settings.ts';
+import { createThemeControls } from './theme-controls.ts';
 
-interface PreferenceSources {
-  readonly session: HotelSession;
-  readonly bubbleUrl: string;
-}
-
-export const createPreferenceControls = ({ bubbleUrl, session }: PreferenceSources): PreferenceControls => {
-  const { preferences } = session;
+export const createPreferenceControls = (
+  { preferences }: HotelSession,
+  { assetUrl, themes }: HotelSettings,
+): PreferenceControls => {
+  const bubbleUrl = `${assetUrl}/packed/bubbles`;
   addStylesheet(`${bubbleUrl}/bubbles.css`);
   return {
     preferences: preferences.preferences,
+    theme: createThemeControls(themes),
     saveVolumes: preferences.saveVolumes,
     chooseOnlineNotice: preferences.chooseOnlineNotice,
     ignoreInvitations: preferences.ignoreInvitations,

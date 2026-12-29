@@ -78,7 +78,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     panelRequest: stage.panelRequest,
     picking: stage.picking,
     player: world.player,
-    preferences: createPreferenceControls({ session, bubbleUrl: `${assetUrl}/packed/bubbles` }),
+    preferences: createPreferenceControls(session, settings),
     profile: createProfileControls(sources),
     room: world.room,
     safety: createSafetyControls(sources),

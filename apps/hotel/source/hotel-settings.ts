@@ -1,4 +1,4 @@
-import type { RecyclerSettings } from '@volt/interface';
+import type { RecyclerSettings, Theme } from '@volt/interface';
 
 export interface HotelSettings {
   readonly socketUrl: string;
@@ -8,6 +8,7 @@ export interface HotelSettings {
   readonly soundUrl: string;
   readonly sampleUrl: string;
   readonly pluginUrls: readonly string[];
+  readonly themes: readonly Theme[];
   readonly recycler: RecyclerSettings;
 }
 
@@ -21,15 +22,26 @@ const isRecyclerSettings = (value: unknown): value is RecyclerSettings =>
   'ducketPrice' in value &&
   typeof value.ducketPrice === 'number';
 
+const isTheme = (value: unknown): value is Theme =>
+  typeof value === 'object' &&
+  value !== null &&
+  'title' in value &&
+  typeof value.title === 'string' &&
+  'stylesheetUrl' in value &&
+  typeof value.stylesheetUrl === 'string';
+
 const isHotelSettings = (value: unknown): value is HotelSettings => {
   if (typeof value !== 'object' || value === null) return false;
   const settings = new Map<string, unknown>(Object.entries(value));
   const pluginUrls = settings.get('pluginUrls');
+  const themes = settings.get('themes');
   return (
     SETTING_NAMES.every((name) => typeof settings.get(name) === 'string') &&
     isRecyclerSettings(settings.get('recycler')) &&
     Array.isArray(pluginUrls) &&
-    pluginUrls.every((url) => typeof url === 'string')
+    pluginUrls.every((url) => typeof url === 'string') &&
+    Array.isArray(themes) &&
+    themes.every(isTheme)
   );
 };
 

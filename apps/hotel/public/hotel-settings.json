@@ -6,5 +6,6 @@
   "soundUrl": "/assets/sounds",
   "sampleUrl": "/assets/samples",
   "pluginUrls": [],
+  "themes": [{ "title": "Night", "stylesheetUrl": "themes/night.css" }],
   "recycler": { "slotCount": 8, "ducketPrice": 10 }
 }
