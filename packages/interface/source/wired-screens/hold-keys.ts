@@ -5,7 +5,15 @@ import { findScreenKey, SCREEN_KEYS } from './key-names.ts';
 const MILLISECONDS_BEFORE_REPEAT = 400;
 const MILLISECONDS_BETWEEN_REPEATS = 100;
 
-const isTyping = (): boolean => document.activeElement?.matches('input, textarea, [contenteditable]') ?? false;
+const TEXT_KEY_TAKERS = 'input, textarea, select, [contenteditable]';
+const PRESS_KEY_TAKERS = `${TEXT_KEY_TAKERS}, a, button:focus-visible`;
+const PRESS_KEYS: ReadonlySet<string> = new Set(['Enter', ' ']);
+
+const isMeantForPage = ({ altKey, ctrlKey, key, metaKey }: KeyboardEvent): boolean => {
+  const takers = PRESS_KEYS.has(key) ? PRESS_KEY_TAKERS : TEXT_KEY_TAKERS;
+  const isTaken = document.activeElement?.matches(takers) ?? false;
+  return altKey || ctrlKey || metaKey || isTaken || document.querySelector(':modal') !== null;
+};
 
 const swallow = (event: Event): void => {
   event.preventDefault();
@@ -36,8 +44,7 @@ export const holdKeys = (keyboard: () => ScreenKeyboard, onAnswer: (input: strin
     if (keyboard().isRepeating) repeat(input, MILLISECONDS_BEFORE_REPEAT);
   };
   const takeKey = (event: KeyboardEvent): void => {
-    const hasShortcut = event.ctrlKey || event.metaKey || event.altKey;
-    const key = isTyping() || hasShortcut ? undefined : findScreenKey(keyboard(), event);
+    const key = isMeantForPage(event) ? undefined : findScreenKey(keyboard(), event);
     if (key === undefined) return;
     swallow(event);
     if (!event.repeat) press(key);

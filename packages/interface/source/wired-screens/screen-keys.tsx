@@ -26,6 +26,12 @@ export const ScreenKeys = (props: ScreenKeysProps) => {
                   event.preventDefault();
                   props.onPress(key);
                 }}
+                onKeyDown={(event) => {
+                  if (event.key !== 'Enter' && event.key !== ' ') return;
+                  event.preventDefault();
+                  event.stopPropagation();
+                  if (!event.repeat) props.onPress(key);
+                }}
               >
                 {SCREEN_KEYS.get(key)?.title}
               </button>
