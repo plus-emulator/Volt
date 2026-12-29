@@ -17,6 +17,7 @@ export interface RoomPolicies {
   readonly kick: 'rightsHolders' | 'everyone';
   readonly mute: 'owner' | 'rightsHolders';
   readonly ban: 'owner' | 'rightsHolders';
+  readonly isMuted: boolean;
   readonly group: RoomGroup | undefined;
 }
 
@@ -34,6 +35,7 @@ export const STRICT_POLICIES: RoomPolicies = {
   kick: 'rightsHolders',
   mute: 'owner',
   ban: 'owner',
+  isMuted: false,
   group: undefined,
 };
 

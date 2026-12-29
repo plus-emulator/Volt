@@ -1,5 +1,5 @@
 import type { Avatar, AvatarPlacement, Expression } from './avatar.ts';
-import { FloorPlan, type Tile } from './floor-plan.ts';
+import { type EntryTile, FloorPlan } from './floor-plan.ts';
 import type { FloorFurniture, FurnitureReference, WallFurniture } from './furniture.ts';
 import { concealAreas, type HiddenArea } from './hidden-area.ts';
 import {
@@ -23,7 +23,7 @@ export class Room {
   readonly #hiddenAreas = new Map<number, HiddenArea>();
   #stackingMap = new StackingMap(0, []);
   #appearance = DEFAULT_APPEARANCE;
-  #entryTile: Tile | undefined;
+  #entryTile: EntryTile | undefined;
   #rightsLevel = 0;
   #policies = STRICT_POLICIES;
   #visitorsAtDoor: readonly string[] = [];
@@ -49,7 +49,7 @@ export class Room {
     return this.#stackingMap;
   }
 
-  get entryTile(): Tile | undefined {
+  get entryTile(): EntryTile | undefined {
     return this.#entryTile;
   }
 
@@ -134,7 +134,7 @@ export class Room {
     this.#changeVisit({ ...this.#visit, phase: 'outside' });
   }
 
-  markEntryTile(entryTile: Tile): void {
+  markEntryTile(entryTile: EntryTile): void {
     this.#entryTile = entryTile;
   }
 

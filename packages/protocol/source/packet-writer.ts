@@ -2,6 +2,11 @@ const UTF8_ENCODER = new TextEncoder();
 const FRAME_SIZE_BYTES = 4;
 const INITIAL_CAPACITY = 64;
 
+export interface SpokenText {
+  readonly accountId: number;
+  readonly text: string;
+}
+
 export class PacketWriter {
   #bytes = new Uint8Array(INITIAL_CAPACITY);
   #view = new DataView(this.#bytes.buffer);
@@ -60,6 +65,12 @@ export class PacketWriter {
   writeStringList(texts: readonly string[]): this {
     this.writeInteger(texts.length);
     for (const text of texts) this.writeString(text);
+    return this;
+  }
+
+  writeSpokenTexts(spokenTexts: readonly SpokenText[]): this {
+    this.writeInteger(spokenTexts.length);
+    for (const { accountId, text } of spokenTexts) this.writeInteger(accountId).writeString(text);
     return this;
   }
 

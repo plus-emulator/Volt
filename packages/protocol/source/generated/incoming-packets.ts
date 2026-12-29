@@ -1,6 +1,7 @@
 import type { AvatarDetails } from '../avatar-details.ts';
 import type { CatalogueProduct } from '../catalogue-product.ts';
 import type { CataloguePromotion } from '../catalogue-promotion.ts';
+import type { ChatRecord } from '../chat-record.ts';
 import type { Friend } from '../friend.ts';
 import type { FriendChange } from '../friend-change.ts';
 import type { FurnitureState } from '../furniture-state.ts';
@@ -463,6 +464,60 @@ export interface Earning {
   readonly currency: number;
   readonly amount: number;
   readonly productCode: string;
+}
+
+export interface ReportTopic {
+  readonly name: string;
+  readonly id: number;
+  readonly treatment: string;
+}
+
+export interface ReportTopicGroup {
+  readonly name: string;
+  readonly topics: readonly ReportTopic[];
+}
+
+export interface OwnReport {
+  readonly id: string;
+  readonly sentAt: string;
+  readonly text: string;
+}
+
+export interface ReportPattern {
+  readonly text: string;
+  readonly start: number;
+  readonly end: number;
+}
+
+export interface StaffReport {
+  readonly id: number;
+  readonly state: number;
+  readonly subjectType: number;
+  readonly topicId: number;
+  readonly ageInMilliseconds: number;
+  readonly priority: number;
+  readonly groupingId: number;
+  readonly senderId: number;
+  readonly senderName: string;
+  readonly reportedId: number;
+  readonly reportedName: string;
+  readonly handlerId: number;
+  readonly handlerName: string;
+  readonly text: string;
+  readonly chatRecordId: number;
+  readonly patterns: readonly ReportPattern[];
+}
+
+export interface PastVisit {
+  readonly roomId: number;
+  readonly roomName: string;
+  readonly hour: number;
+  readonly minute: number;
+}
+
+export interface OccupiedTile {
+  readonly x: number;
+  readonly y: number;
 }
 
 export interface LoginAcceptedPacket {
@@ -2017,6 +2072,131 @@ export interface BubbleStylesAllowedPacket {
   readonly styleIds: readonly number[];
 }
 
+export interface ReportTopicsListedPacket {
+  readonly kind: 'reportTopicsListed';
+  readonly groups: readonly ReportTopicGroup[];
+}
+
+export interface OwnReportsListedPacket {
+  readonly kind: 'ownReportsListed';
+  readonly reports: readonly OwnReport[];
+}
+
+export interface ReportAnsweredPacket {
+  readonly kind: 'reportAnswered';
+  readonly verdict: number;
+  readonly text: string;
+}
+
+export interface BlockedListedPacket {
+  readonly kind: 'blockedListed';
+  readonly accountIds: readonly number[];
+}
+
+export interface BlockedChangedPacket {
+  readonly kind: 'blockedChanged';
+  readonly outcome: number;
+  readonly accountId: number;
+}
+
+export interface PlayerMutedPacket {
+  readonly kind: 'playerMuted';
+  readonly seconds: number;
+}
+
+export interface RoomMutedPacket {
+  readonly kind: 'roomMuted';
+  readonly isMuted: boolean;
+}
+
+export interface OccupiedTilesListedPacket {
+  readonly kind: 'occupiedTilesListed';
+  readonly tiles: readonly OccupiedTile[];
+}
+
+export interface StaffDeskOpenedPacket {
+  readonly kind: 'staffDeskOpened';
+  readonly reports: readonly StaffReport[];
+  readonly playerTexts: readonly string[];
+  readonly reservedTexts: readonly string[];
+  readonly canReadReports: boolean;
+  readonly canReadChat: boolean;
+  readonly canCaution: boolean;
+  readonly canKick: boolean;
+  readonly canBan: boolean;
+  readonly canCautionRoom: boolean;
+  readonly canKickRoom: boolean;
+  readonly roomTexts: readonly string[];
+}
+
+export interface StaffReportChangedPacket {
+  readonly kind: 'staffReportChanged';
+  readonly report: StaffReport;
+}
+
+export interface ReportChatListedPacket {
+  readonly kind: 'reportChatListed';
+  readonly reportId: number;
+  readonly senderId: number;
+  readonly reportedId: number;
+  readonly chatRecordId: number;
+  readonly chat: ChatRecord;
+}
+
+export interface RoomChatListedPacket {
+  readonly kind: 'roomChatListed';
+  readonly chat: ChatRecord;
+}
+
+export interface PlayerChatListedPacket {
+  readonly kind: 'playerChatListed';
+  readonly accountId: number;
+  readonly playerName: string;
+  readonly chats: readonly ChatRecord[];
+}
+
+export interface PlayerInspectedPacket {
+  readonly kind: 'playerInspected';
+  readonly accountId: number;
+  readonly name: string;
+  readonly figure: string;
+  readonly minutesSinceRegistration: number;
+  readonly minutesSinceVisit: number;
+  readonly isOnline: boolean;
+  readonly reportCount: number;
+  readonly abusiveReportCount: number;
+  readonly cautionCount: number;
+  readonly banCount: number;
+  readonly tradeLockCount: number;
+  readonly tradeLockEnd: string;
+  readonly lastPurchase: string;
+  readonly identityId: number;
+  readonly identityBanCount: number;
+  readonly email: string;
+  readonly classification: string;
+}
+
+export interface RoomInspectedPacket {
+  readonly kind: 'roomInspected';
+  readonly roomId: number;
+  readonly visitorCount: number;
+  readonly isOwnerInside: boolean;
+  readonly ownerId: number;
+  readonly ownerName: string;
+  readonly isExisting: boolean;
+  readonly name: string;
+  readonly description: string;
+  readonly tags: readonly string[];
+  readonly hasEvent: boolean;
+}
+
+export interface PastVisitsListedPacket {
+  readonly kind: 'pastVisitsListed';
+  readonly accountId: number;
+  readonly playerName: string;
+  readonly visits: readonly PastVisit[];
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -2235,4 +2415,20 @@ export type IncomingPacket =
   | EarningsListedPacket
   | EarningsClaimedPacket
   | EarningsAddedPacket
-  | BubbleStylesAllowedPacket;
+  | BubbleStylesAllowedPacket
+  | ReportTopicsListedPacket
+  | OwnReportsListedPacket
+  | ReportAnsweredPacket
+  | BlockedListedPacket
+  | BlockedChangedPacket
+  | PlayerMutedPacket
+  | RoomMutedPacket
+  | OccupiedTilesListedPacket
+  | StaffDeskOpenedPacket
+  | StaffReportChangedPacket
+  | ReportChatListedPacket
+  | RoomChatListedPacket
+  | PlayerChatListedPacket
+  | PlayerInspectedPacket
+  | RoomInspectedPacket
+  | PastVisitsListedPacket;

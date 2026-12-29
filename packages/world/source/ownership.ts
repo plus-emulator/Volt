@@ -1,3 +1,4 @@
+import type { Tile } from './floor-plan.ts';
 import type { RoomSettings } from './room-settings.ts';
 
 export interface NamedPlayer {
@@ -17,6 +18,7 @@ export class Ownership {
   #rightsHolders: readonly NamedPlayer[] = [];
   #bannedPlayers: readonly NamedPlayer[] = [];
   #filteredWords: readonly string[] = [];
+  #occupiedTiles: readonly Tile[] = [];
   readonly #listeners = new Set<(change: OwnershipChange) => void>();
 
   get settings(): RoomSettings | undefined {
@@ -33,6 +35,10 @@ export class Ownership {
 
   get filteredWords(): readonly string[] {
     return this.#filteredWords;
+  }
+
+  get occupiedTiles(): readonly Tile[] {
+    return this.#occupiedTiles;
   }
 
   subscribe(listener: (change: OwnershipChange) => void): () => void {
@@ -85,6 +91,11 @@ export class Ownership {
 
   listFilteredWords(filteredWords: readonly string[]): void {
     this.#filteredWords = filteredWords;
+    this.#announce({ kind: 'described' });
+  }
+
+  listOccupiedTiles(occupiedTiles: readonly Tile[]): void {
+    this.#occupiedTiles = occupiedTiles;
     this.#announce({ kind: 'described' });
   }
 

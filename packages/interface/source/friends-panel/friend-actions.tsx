@@ -13,6 +13,7 @@ interface FriendActionsProps {
   readonly friend: Friend;
   readonly buttons: ContributionList<TargetButton<Friend>>;
   readonly onOpenProfile: (accountId: number) => void;
+  readonly onReport: (friend: Friend) => void;
 }
 
 const CHOOSABLE_RELATIONSHIPS = RELATIONSHIPS.filter((relationship) => relationship !== 'none');
@@ -46,6 +47,7 @@ export const FriendActions = (props: FriendActionsProps) => {
               }}
             </For>
             <TargetButtons buttons={props.buttons} target={props.friend} />
+            <PushButton onPress={() => props.onReport(props.friend)}>Report</PushButton>
             <PushButton onPress={() => setIsRemoving(true)}>Remove</PushButton>
           </>
         }

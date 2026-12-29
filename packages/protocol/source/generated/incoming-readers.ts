@@ -1,6 +1,7 @@
 import { readAvatarDetails } from '../avatar-details.ts';
 import { readCatalogueProduct } from '../catalogue-product.ts';
 import { readCataloguePromotion } from '../catalogue-promotion.ts';
+import { readChatRecord } from '../chat-record.ts';
 import { readFriend } from '../friend.ts';
 import { readFriendChange } from '../friend-change.ts';
 import { readFurnitureState } from '../furniture-state.ts';
@@ -79,6 +80,13 @@ import type {
   TalentLevel,
   RankedPlayer,
   Earning,
+  ReportTopic,
+  ReportTopicGroup,
+  OwnReport,
+  ReportPattern,
+  StaffReport,
+  PastVisit,
+  OccupiedTile,
   IncomingPacket,
 } from './incoming-packets.ts';
 
@@ -524,6 +532,57 @@ const readEarning = (reader: PacketReader): Earning => ({
   amount: reader.readInteger(),
   productCode: reader.readString(),
 });
+
+const readReportTopic = (reader: PacketReader): ReportTopic => ({
+  name: reader.readString(),
+  id: reader.readInteger(),
+  treatment: reader.readString(),
+});
+
+const readReportTopicGroup = (reader: PacketReader): ReportTopicGroup => ({
+  name: reader.readString(),
+  topics: reader.readList(readReportTopic),
+});
+
+const readOwnReport = (reader: PacketReader): OwnReport => ({
+  id: reader.readString(),
+  sentAt: reader.readString(),
+  text: reader.readString(),
+});
+
+const readReportPattern = (reader: PacketReader): ReportPattern => ({
+  text: reader.readString(),
+  start: reader.readInteger(),
+  end: reader.readInteger(),
+});
+
+const readStaffReport = (reader: PacketReader): StaffReport => ({
+  id: reader.readInteger(),
+  state: reader.readInteger(),
+  subjectType: reader.readInteger(),
+  topicId: reader.readInteger(),
+  ageInMilliseconds: reader.readInteger(),
+  priority: reader.readInteger(),
+  groupingId: reader.readInteger(),
+  senderId: reader.readInteger(),
+  senderName: reader.readString(),
+  reportedId: reader.readInteger(),
+  reportedName: reader.readString(),
+  handlerId: reader.readInteger(),
+  handlerName: reader.readString(),
+  text: reader.readString(),
+  chatRecordId: reader.readInteger(),
+  patterns: reader.readList(readReportPattern),
+});
+
+const readPastVisit = (reader: PacketReader): PastVisit => ({
+  roomId: reader.readInteger(),
+  roomName: reader.readString(),
+  hour: reader.readInteger(),
+  minute: reader.readInteger(),
+});
+
+const readOccupiedTile = (reader: PacketReader): OccupiedTile => ({ x: reader.readInteger(), y: reader.readInteger() });
 
 type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
 
@@ -2014,5 +2073,116 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
     [505, (reader) => ({ kind: 'earningsAdded', category: reader.readByte() })],
 
     [9340, (reader) => ({ kind: 'bubbleStylesAllowed', styleIds: reader.readList((entry) => entry.readInteger()) })],
+
+    [3176, (reader) => ({ kind: 'reportTopicsListed', groups: reader.readList(readReportTopicGroup) })],
+
+    [3055, (reader) => ({ kind: 'ownReportsListed', reports: reader.readList(readOwnReport) })],
+
+    [1797, (reader) => ({ kind: 'reportAnswered', verdict: reader.readInteger(), text: reader.readString() })],
+
+    [3834, (reader) => ({ kind: 'blockedListed', accountIds: reader.readList((entry) => entry.readInteger()) })],
+
+    [210, (reader) => ({ kind: 'blockedChanged', outcome: reader.readInteger(), accountId: reader.readInteger() })],
+
+    [3177, (reader) => ({ kind: 'playerMuted', seconds: reader.readInteger() })],
+
+    [468, (reader) => ({ kind: 'roomMuted', isMuted: reader.readBoolean() })],
+
+    [2730, (reader) => ({ kind: 'occupiedTilesListed', tiles: reader.readList(readOccupiedTile) })],
+
+    [
+      1066,
+      (reader) => ({
+        kind: 'staffDeskOpened',
+        reports: reader.readList(readStaffReport),
+        playerTexts: reader.readList((entry) => entry.readString()),
+        reservedTexts: reader.readList((entry) => entry.readString()),
+        canReadReports: reader.readBoolean(),
+        canReadChat: reader.readBoolean(),
+        canCaution: reader.readBoolean(),
+        canKick: reader.readBoolean(),
+        canBan: reader.readBoolean(),
+        canCautionRoom: reader.readBoolean(),
+        canKickRoom: reader.readBoolean(),
+        roomTexts: reader.readList((entry) => entry.readString()),
+      }),
+    ],
+
+    [2883, (reader) => ({ kind: 'staffReportChanged', report: readStaffReport(reader) })],
+
+    [
+      2729,
+      (reader) => ({
+        kind: 'reportChatListed',
+        reportId: reader.readInteger(),
+        senderId: reader.readInteger(),
+        reportedId: reader.readInteger(),
+        chatRecordId: reader.readInteger(),
+        chat: readChatRecord(reader),
+      }),
+    ],
+
+    [912, (reader) => ({ kind: 'roomChatListed', chat: readChatRecord(reader) })],
+
+    [
+      2980,
+      (reader) => ({
+        kind: 'playerChatListed',
+        accountId: reader.readInteger(),
+        playerName: reader.readString(),
+        chats: reader.readList(readChatRecord),
+      }),
+    ],
+
+    [
+      918,
+      (reader) => ({
+        kind: 'playerInspected',
+        accountId: reader.readInteger(),
+        name: reader.readString(),
+        figure: reader.readString(),
+        minutesSinceRegistration: reader.readInteger(),
+        minutesSinceVisit: reader.readInteger(),
+        isOnline: reader.readBoolean(),
+        reportCount: reader.readInteger(),
+        abusiveReportCount: reader.readInteger(),
+        cautionCount: reader.readInteger(),
+        banCount: reader.readInteger(),
+        tradeLockCount: reader.readInteger(),
+        tradeLockEnd: reader.readString(),
+        lastPurchase: reader.readString(),
+        identityId: reader.readInteger(),
+        identityBanCount: reader.readInteger(),
+        email: reader.readString(),
+        classification: reader.readString(),
+      }),
+    ],
+
+    [
+      1643,
+      (reader) => ({
+        kind: 'roomInspected',
+        roomId: reader.readInteger(),
+        visitorCount: reader.readInteger(),
+        isOwnerInside: reader.readBoolean(),
+        ownerId: reader.readInteger(),
+        ownerName: reader.readString(),
+        isExisting: reader.readBoolean(),
+        name: reader.readString(),
+        description: reader.readString(),
+        tags: reader.readList((entry) => entry.readString()),
+        hasEvent: reader.readBoolean(),
+      }),
+    ],
+
+    [
+      634,
+      (reader) => ({
+        kind: 'pastVisitsListed',
+        accountId: reader.readInteger(),
+        playerName: reader.readString(),
+        visits: reader.readList(readPastVisit),
+      }),
+    ],
   ],
 );

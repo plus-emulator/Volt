@@ -1,4 +1,4 @@
-import type { FriendRefusal } from '@volt/world';
+import type { Friend, FriendRefusal } from '@volt/world';
 import { createSignal, onCleanup, Show } from 'solid-js';
 import type { Contributions } from '../contributions.ts';
 import { FadingNotice, type Notice } from '../fading-notice/fading-notice.tsx';
@@ -15,6 +15,7 @@ interface FriendsPanelProps {
   readonly contributions: Contributions;
   readonly loadPortrait: RoomView['loadPortrait'];
   readonly onOpenProfile: (accountId: number) => void;
+  readonly onReport: (friend: Friend) => void;
   readonly onClose: () => void;
 }
 

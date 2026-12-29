@@ -8,15 +8,19 @@ import type { FigureControls } from '../figure-controls.ts';
 import type { CompanionControls } from '../companion-controls.ts';
 import type { Contributions } from '../contributions.ts';
 import type { FriendsControls } from '../friends-controls.ts';
+import type { FloorPreviewOpener } from '../floor-preview.ts';
 import type { GroupControls } from '../group-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
 import type { PreferenceControls } from '../preference-controls.ts';
 import type { ProfileControls } from '../profile-controls.ts';
 import type { ProgressControls } from '../progress-controls.ts';
+import type { SafetyControls } from '../safety-controls.ts';
+import type { StaffControls } from '../staff-controls.ts';
 import type { RoomView } from '../room-view.ts';
 import { HotelToolbar } from './hotel-toolbar.tsx';
 import { OpenFigure } from './open-figure.tsx';
+import { OpenFriends } from './open-friends.tsx';
 import { OpenProgress } from './open-progress.tsx';
 import { OpenSettings } from './open-settings.tsx';
 import { createOpenPanels } from './create-open-panels.ts';
@@ -24,10 +28,10 @@ import type { PanelName, PanelRequest } from './panel-buttons.tsx';
 import { RoomPanels } from './room-panels.tsx';
 
 const CataloguePanel = lazy(() => import('../catalogue-panel/catalogue-panel.tsx'), { export: 'CataloguePanel' });
-const FriendsPanel = lazy(() => import('../friends-panel/friends-panel.tsx'), { export: 'FriendsPanel' });
 const GroupsPanel = lazy(() => import('../groups-panel/groups-panel.tsx'), { export: 'GroupsPanel' });
 const InventoryPanel = lazy(() => import('../inventory-panel/inventory-panel.tsx'), { export: 'InventoryPanel' });
 const NavigatorPanel = lazy(() => import('../navigator-panel/navigator-panel.tsx'), { export: 'NavigatorPanel' });
+const SafetyPanel = lazy(() => import('../safety-panel/safety-panel.tsx'), { export: 'SafetyPanel' });
 
 interface HotelPanelsProps {
   readonly avatar: AvatarControls;
@@ -39,6 +43,7 @@ interface HotelPanelsProps {
   readonly friends: FriendsControls;
   readonly groups: GroupControls;
   readonly navigation: NavigatorControls;
+  readonly openFloorPreview: FloorPreviewOpener;
   readonly ownership: OwnershipControls;
   readonly panelRequest: Accessor<PanelRequest | undefined>;
   readonly player: Player;
@@ -46,6 +51,8 @@ interface HotelPanelsProps {
   readonly profile: ProfileControls;
   readonly progress: ProgressControls;
   readonly room: Room;
+  readonly safety: SafetyControls;
+  readonly staff: StaffControls;
   readonly shop: CatalogueControls;
   readonly canBuild: boolean;
   readonly view: RoomView;
@@ -75,17 +82,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
         </Show>
       </Loading>
       <OpenFigure controls={props.figure} isOpen={isOpen('figure')} onClose={() => toggle('figure')} />
-      <Loading>
-        <Show when={isOpen('friends')}>
-          <FriendsPanel
-            controls={props.friends}
-            contributions={props.contributions}
-            onOpenProfile={props.profile.open}
-            loadPortrait={props.view.loadPortrait}
-            onClose={() => toggle('friends')}
-          />
-        </Show>
-      </Loading>
+      <OpenFriends {...props} isOpen={isOpen('friends')} onClose={() => toggle('friends')} />
       <OpenSettings
         controls={props.preferences}
         settings={props.contributions.settings}
@@ -98,6 +95,11 @@ export const HotelPanels = (props: HotelPanelsProps) => {
         </Show>
       </Loading>
       <OpenProgress {...props} isOpen={isOpen('progress')} onClose={() => toggle('progress')} />
+      <Loading>
+        <Show when={isOpen('safety')}>
+          <SafetyPanel controls={props.safety} player={props.player} onClose={() => toggle('safety')} />
+        </Show>
+      </Loading>
       <RoomPanels {...props} openPanels={openPanels()} onToggle={toggle} />
     </>
   );

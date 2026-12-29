@@ -5,8 +5,9 @@ import {
   encodeRemoveFavourite,
   encodeRequestOwnRoomLimit,
   encodeRequestRoomCategories,
+  encodeSearchRooms,
 } from '@volt/protocol';
-import type { NewRoom } from '@volt/world';
+import type { NewRoom, RoomSearch } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
 import { TRADE_POLICIES } from './room-policy-numbers.ts';
 
@@ -16,6 +17,10 @@ export class NavigatorCommands {
   constructor(send: PacketSender) {
     this.#send = send;
   }
+
+  readonly searchRooms = ({ category, query }: RoomSearch): void => {
+    this.#send(encodeSearchRooms({ category, query }));
+  };
 
   readonly prepareRoom = (): void => {
     this.#send(encodeRequestRoomCategories());

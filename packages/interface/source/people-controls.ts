@@ -7,6 +7,8 @@ import type { FriendsControls } from './friends-controls.ts';
 import type { GroupControls } from './group-controls.ts';
 import type { ModerationControls } from './moderation-controls.ts';
 import type { ProfileControls } from './profile-controls.ts';
+import type { SafetyControls } from './safety-controls.ts';
+import type { StaffControls } from './staff-controls.ts';
 import type { TradeControls } from './trade-controls.ts';
 
 export interface PeopleControls {
@@ -20,5 +22,7 @@ export interface PeopleControls {
   readonly groups: GroupControls;
   readonly moderation: ModerationControls;
   readonly profile: ProfileControls;
+  readonly safety: SafetyControls;
+  readonly staff: StaffControls;
   readonly trade: TradeControls;
 }

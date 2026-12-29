@@ -1,5 +1,6 @@
 import { type Avatar, findPlayerAvatar } from '@volt/world';
 import { Show } from 'solid-js';
+import { BlockButton } from '../block-button/block-button.tsx';
 import { followSource } from '../follow-source.ts';
 import { FriendButton } from '../friend-button/friend-button.tsx';
 import type { PeopleControls } from '../people-controls.ts';
@@ -29,6 +30,11 @@ export const SocialButtons = (props: SocialButtonsProps) => {
     const { carriedItemId = 0 } = findPlayerAvatar(avatars, props.people.player.details?.id ?? 0) ?? {};
     return carriedItemId > 0 && carriedItemId !== SCRATCHING_HAND;
   });
+  const report = (): void => {
+    const { accountId, name } = props.target;
+    const { roomId } = props.people.room.visit;
+    props.people.safety.reports.start({ kind: 'player', accountId, name, roomId, speechId: undefined });
+  };
   return (
     <>
       <PushButton onPress={() => props.people.chatField.write(`:whisper ${props.target.name} `)}>Whisper</PushButton>
@@ -44,6 +50,12 @@ export const SocialButtons = (props: SocialButtonsProps) => {
       </Show>
       <GroupInviteButton people={props.people} target={props.target} />
       <IgnoreButton people={props.people} target={props.target} />
+      <BlockButton
+        accountId={props.target.accountId}
+        controls={props.people.safety}
+        friends={props.people.friends.friends}
+      />
+      <PushButton onPress={report}>Report</PushButton>
     </>
   );
 };

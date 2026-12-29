@@ -1,4 +1,4 @@
-import { PacketWriter } from '../packet-writer.ts';
+import { PacketWriter, type SpokenText } from '../packet-writer.ts';
 
 export const PROTOCOL_BUILD = 'WIN63-202612261737-810952826';
 
@@ -1160,4 +1160,162 @@ export const encodeChangeChatDisplay = (packet: {
     .writeInteger(packet.mode)
     .writeInteger(packet.bubbleWidth)
     .writeInteger(packet.speed)
+    .finish();
+
+export const encodeSendReport = (packet: {
+  readonly text: string;
+  readonly topicId: number;
+  readonly reportedId: number;
+  readonly roomId: number;
+  readonly evidence: readonly SpokenText[];
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3523)
+    .writeString(packet.text)
+    .writeInteger(packet.topicId)
+    .writeInteger(packet.reportedId)
+    .writeInteger(packet.roomId)
+    .writeSpokenTexts(packet.evidence)
+    .finish();
+
+export const encodeWithdrawReport = (): Uint8Array<ArrayBuffer> => new PacketWriter(981).finish();
+
+export const encodeRequestBlocked = (): Uint8Array<ArrayBuffer> => new PacketWriter(1811).finish();
+
+export const encodeBlockPlayer = (packet: { readonly accountId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3110).writeInteger(packet.accountId).finish();
+
+export const encodeUnblockPlayer = (packet: { readonly accountId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(436).writeInteger(packet.accountId).finish();
+
+export const encodeSwitchRoomMute = (): Uint8Array<ArrayBuffer> => new PacketWriter(1577).finish();
+
+export const encodeGiveUpRights = (packet: { readonly roomId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1594).writeInteger(packet.roomId).finish();
+
+export const encodeRequestOccupiedTiles = (): Uint8Array<ArrayBuffer> => new PacketWriter(3680).finish();
+
+export const encodeSaveFloorPlan = (packet: {
+  readonly heightmap: string;
+  readonly doorX: number;
+  readonly doorY: number;
+  readonly doorRotation: number;
+  readonly wallThickness: number;
+  readonly floorThickness: number;
+  readonly wallHeight: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(758)
+    .writeString(packet.heightmap)
+    .writeInteger(packet.doorX)
+    .writeInteger(packet.doorY)
+    .writeInteger(packet.doorRotation)
+    .writeInteger(packet.wallThickness)
+    .writeInteger(packet.floorThickness)
+    .writeInteger(packet.wallHeight)
+    .finish();
+
+export const encodeWarnAsAmbassador = (packet: { readonly accountId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2471).writeInteger(packet.accountId).finish();
+
+export const encodeTakeReports = (packet: { readonly reportIds: readonly number[] }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1928).writeIntegerList(packet.reportIds).finish();
+
+export const encodeReleaseReports = (packet: { readonly reportIds: readonly number[] }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2861).writeIntegerList(packet.reportIds).finish();
+
+export const encodeCloseReports = (packet: {
+  readonly verdict: number;
+  readonly reportIds: readonly number[];
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3497).writeInteger(packet.verdict).writeIntegerList(packet.reportIds).finish();
+
+export const encodeRequestReportChat = (packet: { readonly reportId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(191).writeInteger(packet.reportId).finish();
+
+export const encodeInspectPlayer = (packet: { readonly accountId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(516).writeInteger(packet.accountId).finish();
+
+export const encodeRequestPlayerChat = (packet: { readonly accountId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(792).writeInteger(packet.accountId).finish();
+
+export const encodeRequestPastVisits = (packet: { readonly accountId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1276).writeInteger(packet.accountId).finish();
+
+export const encodeInspectRoom = (packet: { readonly roomId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1317).writeInteger(packet.roomId).finish();
+
+export const encodeRequestRoomChat = (packet: {
+  readonly roomType: number;
+  readonly roomId: number;
+}): Uint8Array<ArrayBuffer> => new PacketWriter(407).writeInteger(packet.roomType).writeInteger(packet.roomId).finish();
+
+export const encodeMessagePlayer = (packet: {
+  readonly accountId: number;
+  readonly text: string;
+  readonly topicId: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3198).writeInteger(packet.accountId).writeString(packet.text).writeInteger(packet.topicId).finish();
+
+export const encodeCautionPlayer = (packet: {
+  readonly accountId: number;
+  readonly text: string;
+  readonly topicId: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1862).writeInteger(packet.accountId).writeString(packet.text).writeInteger(packet.topicId).finish();
+
+export const encodeMutePlayerInHotel = (packet: {
+  readonly accountId: number;
+  readonly text: string;
+  readonly topicId: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2689).writeInteger(packet.accountId).writeString(packet.text).writeInteger(packet.topicId).finish();
+
+export const encodeKickPlayerFromHotel = (packet: {
+  readonly accountId: number;
+  readonly text: string;
+  readonly topicId: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1008).writeInteger(packet.accountId).writeString(packet.text).writeInteger(packet.topicId).finish();
+
+export const encodeBanPlayerFromHotel = (packet: {
+  readonly accountId: number;
+  readonly text: string;
+  readonly topicId: number;
+  readonly sanctionNumber: number;
+  readonly isAvatarOnly: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1329)
+    .writeInteger(packet.accountId)
+    .writeString(packet.text)
+    .writeInteger(packet.topicId)
+    .writeInteger(packet.sanctionNumber)
+    .writeBoolean(packet.isAvatarOnly)
+    .finish();
+
+export const encodeLockTrading = (packet: {
+  readonly accountId: number;
+  readonly text: string;
+  readonly minutes: number;
+  readonly topicId: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2554)
+    .writeInteger(packet.accountId)
+    .writeString(packet.text)
+    .writeInteger(packet.minutes)
+    .writeInteger(packet.topicId)
+    .finish();
+
+export const encodeAddressRoom = (packet: { readonly tone: number; readonly text: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1828).writeInteger(packet.tone).writeString(packet.text).finish();
+
+export const encodeCloseRoom = (packet: {
+  readonly roomId: number;
+  readonly locking: number;
+  readonly renaming: number;
+  readonly kicking: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3438)
+    .writeInteger(packet.roomId)
+    .writeInteger(packet.locking)
+    .writeInteger(packet.renaming)
+    .writeInteger(packet.kicking)
     .finish();

@@ -10,6 +10,7 @@ import { createPreferenceControls } from './preference-controls.ts';
 import { createProgressControls } from './progress-controls.ts';
 import type { ArtSources } from './room-art.ts';
 import type { RoomStage } from './room-stage.ts';
+import { openFloorPreview } from './floor-preview.ts';
 import { createShopControls } from './shop-controls.ts';
 import { createWiredControls } from './wired-controls.ts';
 
@@ -52,6 +53,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     moderation: session.moderation,
     music: session.music,
     navigation: createNavigatorControls({ ...world, session, imageUrl }),
+    openFloorPreview: (container) => openFloorPreview(container, { artSources, room: world.room }),
     ownership: session.ownership,
     panelRequest: stage.panelRequest,
     picking: stage.picking,
@@ -59,9 +61,17 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     preferences: createPreferenceControls({ session, bubbleUrl: `${assetUrl}/packed/bubbles` }),
     profile: { profile: world.profile, open: session.profile.open },
     room: world.room,
+    safety: {
+      reports: world.reports,
+      blockList: world.blockList,
+      chatHistory: world.chatHistory,
+      commands: session.safety,
+      loadTopicTexts: () => loadMessageTexts(`${assetUrl}/packed/report-topics.txt`),
+    },
     selection: stage.selection,
     progress: createProgressControls(sources, { badges, shop: shopControls.shop }),
     ...shopControls,
+    staff: { desk: world.staffDesk, commands: session.staff },
     trade: { trade: world.trade, commands: session.trade },
     view: stage.view,
     wired: createWiredControls(session.wired, world.player),

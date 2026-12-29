@@ -1,4 +1,5 @@
 import {
+  encodeAnswerDoorbell,
   encodeBanPlayer,
   encodeGiveRights,
   encodeIgnorePlayer,
@@ -20,6 +21,11 @@ export class ModerationCommands {
     this.#room = room;
     this.#send = send;
   }
+
+  readonly answerDoorbell = (playerName: string, isWelcome: boolean): void => {
+    this.#room.forgetVisitor(playerName);
+    this.#send(encodeAnswerDoorbell({ playerName, isWelcome }));
+  };
 
   readonly kick = (accountId: number): void => {
     this.#send(encodeKickPlayer({ accountId }));

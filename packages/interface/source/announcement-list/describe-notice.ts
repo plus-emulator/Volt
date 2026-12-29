@@ -6,8 +6,9 @@ import type { ProgressControls } from '../progress-controls.ts';
 import { describeGroupNews } from './describe-group-news.ts';
 import { describeMessage } from './describe-message.ts';
 import { describeProgressNews } from './describe-progress-news.ts';
+import { describeMute, describeReportNews } from './describe-safety-news.ts';
 
-export type NoticeContent = Exclude<Announcement, { readonly kind: 'closing' }>;
+export type NoticeContent = Exclude<Announcement, { readonly kind: 'closing' | 'reportAnswered' }>;
 
 export interface NoticeSources {
   readonly controls: AnnouncementControls;
@@ -34,6 +35,8 @@ const NOTICE_DESCRIBERS: NoticeDescribers = {
   message: async (content, { controls }) => ({
     message: describeMessage(content, await controls.loadMessageTexts()).text,
   }),
+  muted: ({ seconds }) => ({ message: describeMute(seconds) }),
+  report: ({ news }) => ({ message: describeReportNews(news) }),
   friendOnline: ({ name }) => ({ message: `${name} is online.` }),
   group: ({ name, news }) => ({ message: describeGroupNews(news, name) }),
   progress: (content, { progress }) => describeProgressNews(content, progress),

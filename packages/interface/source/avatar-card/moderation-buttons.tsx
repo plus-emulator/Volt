@@ -4,6 +4,7 @@ import type { ModerationControls } from '../moderation-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 
 const MUTE_MINUTES = [2, 5, 10];
+const AMBASSADOR_MUTE = { minutes: 1080, title: 'Mute 18 hours' };
 const BANS = [
   { duration: 'hour', title: 'Ban for an hour' },
   { duration: 'day', title: 'Ban for a day' },
@@ -14,6 +15,7 @@ interface ModerationButtonsProps {
   readonly accountId: number;
   readonly moderation: ModerationControls;
   readonly permissions: AvatarPermissions;
+  readonly isAmbassador: boolean;
 }
 
 export const ModerationButtons = (props: ModerationButtonsProps) => (
@@ -33,6 +35,11 @@ export const ModerationButtons = (props: ModerationButtonsProps) => (
           <PushButton onPress={() => props.moderation.mute(props.accountId, minutes)}>Mute {minutes} min</PushButton>
         )}
       </For>
+      <Show when={props.isAmbassador}>
+        <PushButton onPress={() => props.moderation.mute(props.accountId, AMBASSADOR_MUTE.minutes)}>
+          {AMBASSADOR_MUTE.title}
+        </PushButton>
+      </Show>
     </Show>
     <Show when={props.permissions.canBan}>
       <For each={BANS}>

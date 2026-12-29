@@ -1,6 +1,5 @@
 import {
   type DoorOpenedPacket,
-  encodeAnswerDoorbell,
   encodeClientHello,
   encodeEnterOpenedRoom,
   encodeEnterRoom,
@@ -12,14 +11,13 @@ import {
   encodeRequestPlayer,
   encodeRequestPurse,
   encodeRequestRoomDetails,
-  encodeSearchRooms,
   encodeSendPluginMessage,
   type GroupFoundedPacket,
   type IncomingPacket,
   PacketStream,
   PROTOCOL_BUILD,
 } from '@volt/protocol';
-import type { PluginMessage, RoomSearch } from '@volt/world';
+import type { PluginMessage } from '@volt/world';
 import { applyPacket } from './apply-packet.ts';
 import { AvatarCommands } from './avatar-commands.ts';
 import { BadgeCommands } from './badge-commands.ts';
@@ -37,9 +35,12 @@ import { ModerationCommands } from './moderation-commands.ts';
 import { MusicCommands } from './music-commands.ts';
 import { NavigatorCommands } from './navigator-commands.ts';
 import { OwnershipCommands } from './ownership-commands.ts';
+import type { PacketSender } from './packet-sender.ts';
 import { PreferenceCommands } from './preference-commands.ts';
 import { ProfileCommands } from './profile-commands.ts';
 import { ProgressCommands } from './progress-commands.ts';
+import { SafetyCommands } from './safety-commands.ts';
+import { StaffCommands } from './staff-commands.ts';
 import { TradeCommands } from './trade-commands.ts';
 import { WarehouseCommands } from './warehouse-commands.ts';
 import { WorkbenchCommands } from './workbench-commands.ts';
@@ -78,6 +79,8 @@ export class HotelSession {
   readonly preferences: PreferenceCommands;
   readonly profile: ProfileCommands;
   readonly progress: ProgressCommands;
+  readonly safety: SafetyCommands;
+  readonly staff: StaffCommands;
   readonly trade: TradeCommands;
   readonly warehouse: WarehouseCommands;
   readonly workbench: WorkbenchCommands;
@@ -91,28 +94,31 @@ export class HotelSession {
   constructor(options: SessionOptions) {
     this.#options = options;
     this.#socket = new WebSocket(options.socketUrl);
-    this.avatar = new AvatarCommands(options.world.player, (packet) => this.#socket.send(packet));
-    this.badges = new BadgeCommands((packet) => this.#socket.send(packet));
-    this.catalogue = new CatalogueCommands((packet) => this.#socket.send(packet));
-    this.contents = new ContentsCommands(options.world.contents, (packet) => this.#socket.send(packet));
-    this.figure = new FigureCommands((packet) => this.#socket.send(packet));
-    this.companions = new CompanionCommands(options.world, (packet) => this.#socket.send(packet));
-    this.friends = new FriendCommands(options.world, (packet) => this.#socket.send(packet));
-    this.furniture = new FurnitureCommands(options.world.room, (packet) => this.#socket.send(packet));
-    this.groups = new GroupCommands(options.world, (packet) => this.#socket.send(packet));
-    this.members = new MemberCommands(options.world.openGroup, (packet) => this.#socket.send(packet));
-    this.furnitureSettings = new FurnitureSettingsCommands((packet) => this.#socket.send(packet));
-    this.moderation = new ModerationCommands(options.world.room, (packet) => this.#socket.send(packet));
-    this.music = new MusicCommands(options.world.music, (packet) => this.#socket.send(packet));
-    this.navigator = new NavigatorCommands((packet) => this.#socket.send(packet));
-    this.ownership = new OwnershipCommands(options.world, (packet) => this.#socket.send(packet));
-    this.preferences = new PreferenceCommands(options.world.preferences, (packet) => this.#socket.send(packet));
-    this.profile = new ProfileCommands((packet) => this.#socket.send(packet));
-    this.progress = new ProgressCommands(options.world.progress, (packet) => this.#socket.send(packet));
-    this.trade = new TradeCommands((packet) => this.#socket.send(packet));
-    this.warehouse = new WarehouseCommands(options.world.warehouse, (packet) => this.#socket.send(packet));
-    this.workbench = new WorkbenchCommands(options.world.contents, (packet) => this.#socket.send(packet));
-    this.wired = new WiredCommands(options.world.wired, (packet) => this.#socket.send(packet));
+    const send: PacketSender = (packet) => this.#socket.send(packet);
+    this.avatar = new AvatarCommands(options.world.player, send);
+    this.badges = new BadgeCommands(send);
+    this.catalogue = new CatalogueCommands(send);
+    this.contents = new ContentsCommands(options.world.contents, send);
+    this.figure = new FigureCommands(send);
+    this.companions = new CompanionCommands(options.world, send);
+    this.friends = new FriendCommands(options.world, send);
+    this.furniture = new FurnitureCommands(options.world.room, send);
+    this.groups = new GroupCommands(options.world, send);
+    this.members = new MemberCommands(options.world.openGroup, send);
+    this.furnitureSettings = new FurnitureSettingsCommands(send);
+    this.moderation = new ModerationCommands(options.world.room, send);
+    this.music = new MusicCommands(options.world.music, send);
+    this.navigator = new NavigatorCommands(send);
+    this.ownership = new OwnershipCommands(options.world, send);
+    this.preferences = new PreferenceCommands(options.world.preferences, send);
+    this.profile = new ProfileCommands(send);
+    this.progress = new ProgressCommands(options.world.progress, send);
+    this.safety = new SafetyCommands(options.world, send);
+    this.staff = new StaffCommands(options.world.staffDesk, send);
+    this.trade = new TradeCommands(send);
+    this.warehouse = new WarehouseCommands(options.world.warehouse, send);
+    this.workbench = new WorkbenchCommands(options.world.contents, send);
+    this.wired = new WiredCommands(options.world.wired, send);
     this.#socket.binaryType = 'arraybuffer';
     this.#socket.addEventListener('open', () => this.#signIn());
     this.#socket.addEventListener('message', ({ data: chunk }: MessageEvent<ArrayBuffer>) => this.#receive(chunk));
@@ -127,15 +133,6 @@ export class HotelSession {
   leaveRoom(): void {
     this.#options.world.room.leave();
     this.#socket.send(encodeLeaveRoom());
-  }
-
-  answerDoorbell(playerName: string, isWelcome: boolean): void {
-    this.#options.world.room.forgetVisitor(playerName);
-    this.#socket.send(encodeAnswerDoorbell({ playerName, isWelcome }));
-  }
-
-  searchRooms({ category, query }: RoomSearch): void {
-    this.#socket.send(encodeSearchRooms({ category, query }));
   }
 
   requestInventory(): void {
@@ -167,6 +164,7 @@ export class HotelSession {
     this.#socket.send(encodeRequestPlayer());
     this.#socket.send(encodeRequestPurse());
     this.#socket.send(encodeRequestIgnored());
+    this.safety.requestBlocked();
     this.friends.requestEverything();
     this.preferences.request();
     if (this.#options.firstRoomId > 0) this.enterRoom(this.#options.firstRoomId);
@@ -175,7 +173,14 @@ export class HotelSession {
   }
 
   #receive(chunk: ArrayBuffer): void {
-    for (const packet of this.#packets.decode(new Uint8Array(chunk))) this.#handle(packet);
+    for (const packet of this.#packets.decode(new Uint8Array(chunk))) {
+      if (!this.#isBlockedName(packet)) this.#handle(packet);
+    }
+  }
+
+  #isBlockedName(packet: IncomingPacket): boolean {
+    if (packet.kind !== 'profileOpened') return false;
+    return this.#options.world.blockList.takeAwaitedName({ id: packet.accountId, name: packet.name });
   }
 
   #handle(packet: IncomingPacket): void {

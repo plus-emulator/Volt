@@ -41,6 +41,7 @@ const OWNERSHIP_PACKET_APPLIERS: PacketAppliers<Ownership> = {
   rightsRemoved: (ownership, { accountId }) => ownership.removeRightsHolder(accountId),
   bannedPlayersListed: (ownership, { players }) => ownership.listBannedPlayers(players),
   banLifted: (ownership, { accountId }) => ownership.liftBan(accountId),
+  occupiedTilesListed: (ownership, { tiles }) => ownership.listOccupiedTiles(tiles),
   filteredWordsListed: (ownership, { words }) => ownership.listFilteredWords(words),
 };
 

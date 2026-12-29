@@ -17,6 +17,7 @@ const HANDWRITTEN_STRUCTURES: Readonly<Record<string, string>> = {
   AvatarDetails: '../avatar-details.ts',
   CatalogueProduct: '../catalogue-product.ts',
   CataloguePromotion: '../catalogue-promotion.ts',
+  ChatRecord: '../chat-record.ts',
   Friend: '../friend.ts',
   FriendChange: '../friend-change.ts',
   FurnitureState: '../furniture-state.ts',

@@ -34,6 +34,7 @@ export {
   type TargetButton,
 } from './contributions.ts';
 export { followSource } from './follow-source.ts';
+export type { FloorPreview } from './floor-preview.ts';
 export type { FriendsControls } from './friends-controls.ts';
 export type { FurniturePainter, FurniturePainterLoader } from './furniture-painter.ts';
 export type { GroupControls } from './group-controls.ts';
@@ -52,4 +53,6 @@ export type { AreaGesture, HighlightColor, RoomPicking } from './room-picking.ts
 export type { LampSettings, RoomLighting } from './room-lighting.ts';
 export type { RoomSelection } from './room-selection.ts';
 export type { Portrait, RoomView, ScreenPoint } from './room-view.ts';
+export type { SafetyControls } from './safety-controls.ts';
+export type { StaffControls } from './staff-controls.ts';
 export type { WiredControls } from './wired-controls.ts';

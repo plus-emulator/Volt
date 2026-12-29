@@ -18,6 +18,8 @@ import { applyProfilePacket } from './apply-profile-packet.ts';
 import { applyProgressPacket } from './apply-progress-packet.ts';
 import { applyPursePacket } from './apply-purse-packet.ts';
 import { applyRoomPacket } from './apply-room-packet.ts';
+import { applySafetyPacket } from './apply-safety-packet.ts';
+import { applyStaffPacket } from './apply-staff-packet.ts';
 import { applyTradePacket } from './apply-trade-packet.ts';
 import { applyWarehousePacket } from './apply-warehouse-packet.ts';
 import { applyWiredPacket } from './apply-wired-packet.ts';
@@ -48,4 +50,6 @@ export const applyPacket = (world: HotelWorld, packet: IncomingPacket): void => 
   applyWiredPacket(world.wired, packet.kind, packet);
   applyMusicPacket(world.music, packet.kind, packet);
   applyPreferencesPacket(world.preferences, packet.kind, packet);
+  applySafetyPacket(world, packet.kind, packet);
+  applyStaffPacket(world.staffDesk, packet.kind, packet);
 };

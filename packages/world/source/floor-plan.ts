@@ -9,6 +9,10 @@ export interface Tile {
   readonly y: number;
 }
 
+export interface EntryTile extends Tile {
+  readonly rotation: number;
+}
+
 export class FloorPlan {
   readonly width: number;
   readonly length: number;
@@ -24,6 +28,10 @@ export class FloorPlan {
     this.length = rows.length;
     this.#heights = new Int8Array(this.width * this.length).fill(VOID_HEIGHT);
     for (const [y, row] of rows.entries()) this.#readRow(y, row);
+  }
+
+  get fixedWallHeight(): number {
+    return this.#fixedWallHeight;
   }
 
   get highestTile(): number {

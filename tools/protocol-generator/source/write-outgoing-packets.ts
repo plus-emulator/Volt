@@ -9,6 +9,7 @@ const OUTGOING_TYPES: Readonly<Record<string, string>> = {
   'integer[]': 'readonly number[]',
   longString: 'string',
   NumberedStrings: 'readonly string[]',
+  SpokenTexts: 'readonly SpokenText[]',
   string: 'string',
   'string[]': 'readonly string[]',
 };
@@ -33,7 +34,7 @@ const writeOutgoingPacket = (name: string, { fields, header }: Packet): string =
 
 export const writeOutgoingPackets = ({ build, outgoing }: PacketSchema): string =>
   [
-    "import { PacketWriter } from '../packet-writer.ts';",
+    "import { PacketWriter, type SpokenText } from '../packet-writer.ts';",
     `export const PROTOCOL_BUILD = '${build}';`,
     ...Object.entries(outgoing).map(([name, packet]) => writeOutgoingPacket(name, packet)),
   ].join('\n\n');

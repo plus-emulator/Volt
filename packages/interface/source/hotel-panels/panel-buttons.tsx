@@ -12,10 +12,12 @@ export type PanelName =
   | 'catalogue'
   | 'inventory'
   | 'figure'
+  | 'floor'
   | 'friends'
   | 'groups'
   | 'progress'
   | 'actions'
+  | 'safety'
   | 'room'
   | 'settings'
   | 'warehouse';
@@ -41,6 +43,7 @@ const PANEL_BUTTONS: readonly { readonly name: PanelName; readonly title: string
   { name: 'groups', title: 'Groups' },
   { name: 'progress', title: 'Progress' },
   { name: 'actions', title: 'Actions' },
+  { name: 'safety', title: 'Safety' },
   { name: 'settings', title: 'Settings' },
 ];
 

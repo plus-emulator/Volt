@@ -18,7 +18,7 @@ export const describeMessage = (
 ): { readonly title: string; readonly text: string } => {
   const topic = `notification.${message.topic}`;
   const find = (part: 'message' | 'title', sent: string): string =>
-    readPlainText(fillPlaceholders(sent || (texts.get(`${topic}.${part}`) ?? ''), texts));
+    readPlainText(fillPlaceholders(texts.get(sent || `${topic}.${part}`) ?? sent, texts));
   return {
     title: find('title', message.title) || 'Message from the hotel',
     text: find('message', message.text) || message.topic,

@@ -1,23 +1,29 @@
-import type { Room, RoomVisit } from '@volt/world';
+import type { Player, Room, RoomVisit } from '@volt/world';
 import { lazy, Loading, Show } from 'solid-js';
 import type { AvatarControls } from '../avatar-controls.ts';
 import type { BuildingControls } from '../building-controls.ts';
 import type { WarehouseCatalogueControls } from '../catalogue-controls.ts';
+import type { FloorPreviewOpener } from '../floor-preview.ts';
 import type { GroupControls } from '../group-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
+import type { SafetyControls } from '../safety-controls.ts';
 import type { PanelName } from './panel-buttons.tsx';
 
 const CataloguePanel = lazy(() => import('../catalogue-panel/catalogue-panel.tsx'), { export: 'CataloguePanel' });
 const ActionPanel = lazy(() => import('../action-panel/action-panel.tsx'), { export: 'ActionPanel' });
+const FloorEditor = lazy(() => import('../floor-editor/floor-editor.tsx'), { export: 'FloorEditor' });
 const RoomPanel = lazy(() => import('../room-panel/room-panel.tsx'), { export: 'RoomPanel' });
 
 interface RoomPanelsProps {
   readonly avatar: AvatarControls;
   readonly groups: GroupControls;
   readonly navigation: NavigatorControls;
+  readonly openFloorPreview: FloorPreviewOpener;
   readonly ownership: OwnershipControls;
+  readonly player: Player;
   readonly room: Room;
+  readonly safety: SafetyControls;
   readonly building: BuildingControls;
   readonly warehouse: WarehouseCatalogueControls;
   readonly visit: RoomVisit;
@@ -54,7 +60,20 @@ export const RoomPanels = (props: RoomPanelsProps) => (
           navigation={props.navigation}
           ownership={props.ownership}
           room={props.room}
+          onReport={() => props.safety.reports.start({ kind: 'room', roomId: props.visit.roomId })}
+          onEditFloor={() => props.onToggle('floor')}
           onClose={() => props.onToggle('room')}
+        />
+      </Show>
+    </Loading>
+    <Loading>
+      <Show when={props.openPanels.has('floor')}>
+        <FloorEditor
+          controls={props.ownership}
+          openFloorPreview={props.openFloorPreview}
+          player={props.player}
+          room={props.room}
+          onClose={() => props.onToggle('floor')}
         />
       </Show>
     </Loading>

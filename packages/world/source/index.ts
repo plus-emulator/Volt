@@ -37,6 +37,8 @@ export {
   findAvatarPermissions,
   isRoomOwner,
 } from './avatar-permissions.ts';
+export { BlockList } from './block-list.ts';
+export { ChatHistory, type PastSpeech } from './chat-history.ts';
 export { Closet, type SavedFigure } from './closet.ts';
 export { canPlaceCompanion, type CompanionPermissions, findCompanionPermissions } from './companion-permissions.ts';
 export {
@@ -56,7 +58,17 @@ export {
 export type { DailyTask } from './daily-task.ts';
 export { type Earning, EARNING_SOURCES, type EarningSource } from './earnings.ts';
 export { type PluginMessage, PluginMessages } from './plugin-messages.ts';
-export { FloorPlan, type Tile } from './floor-plan.ts';
+export {
+  changeTiles,
+  changeWallHeight,
+  type FloorPlanDraft,
+  HIGHEST_FLOOR,
+  LONGEST_FLOOR,
+  trimPlan,
+  writeHeightmap,
+  writeTileKey,
+} from './floor-plan-draft.ts';
+export { type EntryTile, FloorPlan, type Tile } from './floor-plan.ts';
 export {
   type FoundPlayer,
   type Friend,
@@ -170,6 +182,14 @@ export {
   type TrackReward,
   type TrackTask,
 } from './reward-track.ts';
+export {
+  type Report,
+  type ReportNews,
+  Reports,
+  type ReportSubject,
+  type ReportTopicGroup,
+  type ReportVerdict,
+} from './reports.ts';
 export { Room } from './room.ts';
 export type {
   PlacementRefusal,
@@ -182,6 +202,17 @@ export type {
 } from './room-change.ts';
 export type { NewRoom, RoomBasics, RoomSettings, RoomSettingsDraft } from './room-settings.ts';
 export { type SoundCue, SoundCues } from './sound-cues.ts';
+export {
+  type ChatRecordLine,
+  type PastVisit,
+  type PlayerRecord,
+  type RoomClosing,
+  type RoomRecord,
+  type Sanction,
+  StaffDesk,
+  type StaffPage,
+  type StaffReport,
+} from './staff-desk.ts';
 export { StackingMap } from './stacking-map.ts';
 export { type Craftable, EMPTY_WORKBENCH, type Ingredient, type WorkbenchContent } from './workbench.ts';
 export { canWalkUnder } from './walk-height.ts';

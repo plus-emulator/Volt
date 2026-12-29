@@ -1,6 +1,14 @@
+import type { RoomAppearance } from '@volt/world';
 import { SelectField } from '../select-field/select-field.tsx';
-import styles from './room-panel.module.css';
-import type { ClubPageProps } from './settings-page-props.ts';
+import styles from './thickness-fields.module.css';
+
+type Thickness = Pick<RoomAppearance, 'floorThickness' | 'wallThickness'>;
+
+interface ThicknessFieldsProps {
+  readonly draft: Thickness;
+  readonly isClubMember: boolean;
+  readonly onChange: (part: Partial<Thickness>) => void;
+}
 
 const THICKNESS_OPTIONS = [
   { value: -2, title: 'Thinnest' },
@@ -9,7 +17,7 @@ const THICKNESS_OPTIONS = [
   { value: 1, title: 'Thick' },
 ];
 
-export const ThicknessFields = (props: ClubPageProps) => (
+export const ThicknessFields = (props: ThicknessFieldsProps) => (
   <div class={styles['pair']}>
     <SelectField
       title="Walls"

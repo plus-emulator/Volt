@@ -387,6 +387,53 @@
       "currency": "byte",
       "amount": "integer",
       "productCode": "string"
+    },
+    "ReportTopic": {
+      "name": "string",
+      "id": "integer",
+      "treatment": "string"
+    },
+    "ReportTopicGroup": {
+      "name": "string",
+      "topics": "ReportTopic[]"
+    },
+    "OwnReport": {
+      "id": "string",
+      "sentAt": "string",
+      "text": "string"
+    },
+    "ReportPattern": {
+      "text": "string",
+      "start": "integer",
+      "end": "integer"
+    },
+    "StaffReport": {
+      "id": "integer",
+      "state": "integer",
+      "subjectType": "integer",
+      "topicId": "integer",
+      "ageInMilliseconds": "integer",
+      "priority": "integer",
+      "groupingId": "integer",
+      "senderId": "integer",
+      "senderName": "string",
+      "reportedId": "integer",
+      "reportedName": "string",
+      "handlerId": "integer",
+      "handlerName": "string",
+      "text": "string",
+      "chatRecordId": "integer",
+      "patterns": "ReportPattern[]"
+    },
+    "PastVisit": {
+      "roomId": "integer",
+      "roomName": "string",
+      "hour": "integer",
+      "minute": "integer"
+    },
+    "OccupiedTile": {
+      "x": "integer",
+      "y": "integer"
     }
   },
   "incoming": {
@@ -2147,6 +2194,147 @@
       "fields": {
         "styleIds": "integer[]"
       }
+    },
+    "reportTopicsListed": {
+      "header": 3176,
+      "fields": {
+        "groups": "ReportTopicGroup[]"
+      }
+    },
+    "ownReportsListed": {
+      "header": 3055,
+      "fields": {
+        "reports": "OwnReport[]"
+      }
+    },
+    "reportAnswered": {
+      "header": 1797,
+      "fields": {
+        "verdict": "integer",
+        "text": "string"
+      }
+    },
+    "blockedListed": {
+      "header": 3834,
+      "fields": {
+        "accountIds": "integer[]"
+      }
+    },
+    "blockedChanged": {
+      "header": 210,
+      "fields": {
+        "outcome": "integer",
+        "accountId": "integer"
+      }
+    },
+    "playerMuted": {
+      "header": 3177,
+      "fields": {
+        "seconds": "integer"
+      }
+    },
+    "roomMuted": {
+      "header": 468,
+      "fields": {
+        "isMuted": "boolean"
+      }
+    },
+    "occupiedTilesListed": {
+      "header": 2730,
+      "fields": {
+        "tiles": "OccupiedTile[]"
+      }
+    },
+    "staffDeskOpened": {
+      "header": 1066,
+      "fields": {
+        "reports": "StaffReport[]",
+        "playerTexts": "string[]",
+        "reservedTexts": "string[]",
+        "canReadReports": "boolean",
+        "canReadChat": "boolean",
+        "canCaution": "boolean",
+        "canKick": "boolean",
+        "canBan": "boolean",
+        "canCautionRoom": "boolean",
+        "canKickRoom": "boolean",
+        "roomTexts": "string[]"
+      }
+    },
+    "staffReportChanged": {
+      "header": 2883,
+      "fields": {
+        "report": "StaffReport"
+      }
+    },
+    "reportChatListed": {
+      "header": 2729,
+      "fields": {
+        "reportId": "integer",
+        "senderId": "integer",
+        "reportedId": "integer",
+        "chatRecordId": "integer",
+        "chat": "ChatRecord"
+      }
+    },
+    "roomChatListed": {
+      "header": 912,
+      "fields": {
+        "chat": "ChatRecord"
+      }
+    },
+    "playerChatListed": {
+      "header": 2980,
+      "fields": {
+        "accountId": "integer",
+        "playerName": "string",
+        "chats": "ChatRecord[]"
+      }
+    },
+    "playerInspected": {
+      "header": 918,
+      "fields": {
+        "accountId": "integer",
+        "name": "string",
+        "figure": "string",
+        "minutesSinceRegistration": "integer",
+        "minutesSinceVisit": "integer",
+        "isOnline": "boolean",
+        "reportCount": "integer",
+        "abusiveReportCount": "integer",
+        "cautionCount": "integer",
+        "banCount": "integer",
+        "tradeLockCount": "integer",
+        "tradeLockEnd": "string",
+        "lastPurchase": "string",
+        "identityId": "integer",
+        "identityBanCount": "integer",
+        "email": "string",
+        "classification": "string"
+      }
+    },
+    "roomInspected": {
+      "header": 1643,
+      "fields": {
+        "roomId": "integer",
+        "visitorCount": "integer",
+        "isOwnerInside": "boolean",
+        "ownerId": "integer",
+        "ownerName": "string",
+        "isExisting": "boolean",
+        "name": "string",
+        "description": "string",
+        "tags": "string[]",
+        "hasEvent": "boolean"
+      }
+    },
+    "pastVisitsListed": {
+      "header": 634,
+      "fields": {
+        "accountId": "integer",
+        "playerName": "string",
+        "visits": "PastVisit[]"
+      }
     }
   },
   "outgoing": {
@@ -3495,6 +3683,191 @@
         "mode": "integer",
         "bubbleWidth": "integer",
         "speed": "integer"
+      }
+    },
+    "sendReport": {
+      "header": 3523,
+      "fields": {
+        "text": "string",
+        "topicId": "integer",
+        "reportedId": "integer",
+        "roomId": "integer",
+        "evidence": "SpokenTexts"
+      }
+    },
+    "withdrawReport": {
+      "header": 981,
+      "fields": {}
+    },
+    "requestBlocked": {
+      "header": 1811,
+      "fields": {}
+    },
+    "blockPlayer": {
+      "header": 3110,
+      "fields": {
+        "accountId": "integer"
+      }
+    },
+    "unblockPlayer": {
+      "header": 436,
+      "fields": {
+        "accountId": "integer"
+      }
+    },
+    "switchRoomMute": {
+      "header": 1577,
+      "fields": {}
+    },
+    "giveUpRights": {
+      "header": 1594,
+      "fields": {
+        "roomId": "integer"
+      }
+    },
+    "requestOccupiedTiles": {
+      "header": 3680,
+      "fields": {}
+    },
+    "saveFloorPlan": {
+      "header": 758,
+      "fields": {
+        "heightmap": "string",
+        "doorX": "integer",
+        "doorY": "integer",
+        "doorRotation": "integer",
+        "wallThickness": "integer",
+        "floorThickness": "integer",
+        "wallHeight": "integer"
+      }
+    },
+    "warnAsAmbassador": {
+      "header": 2471,
+      "fields": {
+        "accountId": "integer"
+      }
+    },
+    "takeReports": {
+      "header": 1928,
+      "fields": {
+        "reportIds": "integer[]"
+      }
+    },
+    "releaseReports": {
+      "header": 2861,
+      "fields": {
+        "reportIds": "integer[]"
+      }
+    },
+    "closeReports": {
+      "header": 3497,
+      "fields": {
+        "verdict": "integer",
+        "reportIds": "integer[]"
+      }
+    },
+    "requestReportChat": {
+      "header": 191,
+      "fields": {
+        "reportId": "integer"
+      }
+    },
+    "inspectPlayer": {
+      "header": 516,
+      "fields": {
+        "accountId": "integer"
+      }
+    },
+    "requestPlayerChat": {
+      "header": 792,
+      "fields": {
+        "accountId": "integer"
+      }
+    },
+    "requestPastVisits": {
+      "header": 1276,
+      "fields": {
+        "accountId": "integer"
+      }
+    },
+    "inspectRoom": {
+      "header": 1317,
+      "fields": {
+        "roomId": "integer"
+      }
+    },
+    "requestRoomChat": {
+      "header": 407,
+      "fields": {
+        "roomType": "integer",
+        "roomId": "integer"
+      }
+    },
+    "messagePlayer": {
+      "header": 3198,
+      "fields": {
+        "accountId": "integer",
+        "text": "string",
+        "topicId": "integer"
+      }
+    },
+    "cautionPlayer": {
+      "header": 1862,
+      "fields": {
+        "accountId": "integer",
+        "text": "string",
+        "topicId": "integer"
+      }
+    },
+    "mutePlayerInHotel": {
+      "header": 2689,
+      "fields": {
+        "accountId": "integer",
+        "text": "string",
+        "topicId": "integer"
+      }
+    },
+    "kickPlayerFromHotel": {
+      "header": 1008,
+      "fields": {
+        "accountId": "integer",
+        "text": "string",
+        "topicId": "integer"
+      }
+    },
+    "banPlayerFromHotel": {
+      "header": 1329,
+      "fields": {
+        "accountId": "integer",
+        "text": "string",
+        "topicId": "integer",
+        "sanctionNumber": "integer",
+        "isAvatarOnly": "boolean"
+      }
+    },
+    "lockTrading": {
+      "header": 2554,
+      "fields": {
+        "accountId": "integer",
+        "text": "string",
+        "minutes": "integer",
+        "topicId": "integer"
+      }
+    },
+    "addressRoom": {
+      "header": 1828,
+      "fields": {
+        "tone": "integer",
+        "text": "string"
+      }
+    },
+    "closeRoom": {
+      "header": 3438,
+      "fields": {
+        "roomId": "integer",
+        "locking": "integer",
+        "renaming": "integer",
+        "kicking": "integer"
       }
     }
   }

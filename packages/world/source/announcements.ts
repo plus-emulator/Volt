@@ -1,5 +1,6 @@
 import type { GroupNews } from './group.ts';
 import type { ProgressNews } from './progress.ts';
+import type { ReportNews, ReportVerdict } from './reports.ts';
 
 export interface HotelMessage {
   readonly kind: 'message';
@@ -21,6 +22,9 @@ export type Announcement =
   | { readonly kind: 'closing'; readonly minutes: number }
   | { readonly kind: 'respected'; readonly respectCount: number }
   | { readonly kind: 'friendOnline'; readonly name: string }
+  | { readonly kind: 'muted'; readonly seconds: number }
+  | { readonly kind: 'report'; readonly news: ReportNews }
+  | { readonly kind: 'reportAnswered'; readonly verdict: ReportVerdict }
   | { readonly kind: 'achieved'; readonly badgeCode: string }
   | { readonly kind: 'group'; readonly news: GroupNews; readonly name: string }
   | { readonly kind: 'progress'; readonly news: ProgressNews; readonly subject: string };

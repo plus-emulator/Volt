@@ -1,9 +1,9 @@
 import { Show } from 'solid-js';
 import { CheckField } from '../check-field/check-field.tsx';
+import { ThicknessFields } from '../thickness-fields/thickness-fields.tsx';
 import { IdleField } from './idle-field.tsx';
 import styles from './room-panel.module.css';
 import type { ClubPageProps } from './settings-page-props.ts';
-import { ThicknessFields } from './thickness-fields.tsx';
 
 export const ClubPage = (props: ClubPageProps) => (
   <>

@@ -89,9 +89,12 @@ const ROOM_PACKET_APPLIERS: PacketAppliers<Room> = {
   petPlacementRefused: (room, { reason }) => room.refusePlacement(PET_REFUSALS[reason] ?? 'blocked'),
   roomEntered: (room) => room.finishEntry(),
   roomDescribed: (room, description) => {
-    if (description.room.id === room.visit.roomId) room.applyPolicies(readRoomPolicies(description));
+    if (description.room.id !== room.visit.roomId) return;
+    const policies = readRoomPolicies(description);
+    room.applyPolicies({ ...policies, isMuted: policies.isMuted || room.policies.isMuted });
   },
-  roomEntryTile: (room, { x, y }) => room.markEntryTile({ x, y }),
+  roomMuted: (room, { isMuted }) => room.applyPolicies({ ...room.policies, isMuted }),
+  roomEntryTile: (room, entryTile) => room.markEntryTile(entryTile),
   floorPlan: (room, { heightmap, hiddenAreas, isZoomedIn, wallHeight }) => {
     room.buildFloor(new FloorPlan(heightmap, wallHeight), isZoomedIn ? ZOOMED_WALL_STEPS : STANDARD_WALL_STEPS);
     for (const area of hiddenAreas) room.hideArea(area.furnitureId, area.isOn ? area : undefined);

@@ -19,6 +19,7 @@ interface ConversationViewProps {
   readonly friend: Friend;
   readonly loadPortrait: RoomView['loadPortrait'];
   readonly onOpenProfile: (accountId: number) => void;
+  readonly onReport: (friend: Friend) => void;
 }
 
 const LONGEST_MESSAGE = 255;
@@ -49,6 +50,7 @@ export const ConversationView = (props: ConversationViewProps) => {
         controls={props.controls}
         buttons={props.contributions.buttons.friend}
         onOpenProfile={props.onOpenProfile}
+        onReport={props.onReport}
       />
       <ConversationLines
         lines={conversation().lines}

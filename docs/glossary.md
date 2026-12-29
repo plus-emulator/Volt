@@ -195,3 +195,19 @@ Use these words in names. Do not use the words in the last column for the same t
 | bubble          | The shape around one line of chat                  | balloon            |
 | bubble style    | The look of a bubble, chosen by number             | skin, theme        |
 | audience        | The players who can see a line of chat             | receivers          |
+| report          | A player asks the hotel staff to look at trouble   | ticket, issue      |
+| topic           | What a report is about, chosen from a list         | category, reason   |
+| evidence        | The spoken lines a player adds to a report         | proof, log         |
+| verdict         | How staff close a report                           | resolution         |
+| block           | Keeping a player away from your rooms and gifts    | ban, ignore        |
+| past chat       | The lines spoken since the player signed in        | history, log       |
+| staff desk      | The reports and records that hotel staff work with | mod tools          |
+| record          | What staff see about a player or room              | user info          |
+| sanction        | A measure staff take against a player              | punishment         |
+| caution         | A sanction that only warns                         | alert              |
+| trade lock      | A sanction that forbids trading for some time      | trade ban          |
+| closing         | What staff do to a room that breaks the rules      | room action        |
+| ambassador      | A player who may warn others for the hotel         | helper, guide      |
+| entry tile      | The tile behind the door, where visitors appear    | door position      |
+| floor plan      | The tiles of a room with their heights             | heightmap, layout  |
+| brush           | What pressing a tile does in the floor editor      | tool, mode         |

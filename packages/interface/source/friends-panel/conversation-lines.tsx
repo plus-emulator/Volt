@@ -1,5 +1,6 @@
 import type { ConversationLine, MessageRefusal } from '@volt/world';
 import { For, Show } from 'solid-js';
+import { describeMoment } from '../describe-moment.ts';
 import styles from './conversation-lines.module.css';
 
 interface ConversationLinesProps {
@@ -20,14 +21,6 @@ const REFUSAL_MESSAGES: Readonly<Record<MessageRefusal['reason'], string>> = {
   rejected: 'Not sent: the hotel refused this message.',
 };
 
-const TIME_FORMAT = new Intl.DateTimeFormat(undefined, { timeStyle: 'short' });
-const DATE_FORMAT = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
-
-const describeTime = (sentAt: number): string => {
-  const isToday = new Date(sentAt).toDateString() === new Date().toDateString();
-  return (isToday ? TIME_FORMAT : DATE_FORMAT).format(sentAt);
-};
-
 export const ConversationLines = (props: ConversationLinesProps) => (
   <div
     class={styles['viewport']}
@@ -43,7 +36,7 @@ export const ConversationLines = (props: ConversationLinesProps) => (
               <b>Invites you to a room: </b>
             </Show>
             {text || HABBICON_TEXT}
-            <time class={styles['time']}>{describeTime(sentAt)}</time>
+            <time class={styles['time']}>{describeMoment(sentAt)}</time>
             <Show when={refusal}>
               {(shown) => (
                 <span class={styles['refusal']} role="alert">

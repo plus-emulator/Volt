@@ -4,6 +4,7 @@ import { followSource } from '../follow-source.ts';
 import type { PeopleControls } from '../people-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { ModerationButtons } from './moderation-buttons.tsx';
+import { OfficialButtons } from './official-buttons.tsx';
 import { SocialButtons } from './social-buttons.tsx';
 
 interface PlayerCommandsProps {
@@ -14,6 +15,7 @@ interface PlayerCommandsProps {
 export const PlayerCommands = (props: PlayerCommandsProps) => {
   const [isModerating, setModerating] = createSignal(false);
   const permissions = followSource(props.people.room, (room) => findAvatarPermissions(room, props.target));
+  const isAmbassador = followSource(props.people.player, (player) => player.permissions.has('ambassador'));
   const canModerate = () => {
     const { canTrade: _canTrade, ...powers } = permissions();
     return Object.values(powers).includes(true);
@@ -27,6 +29,7 @@ export const PlayerCommands = (props: PlayerCommandsProps) => {
           <Show when={canModerate()}>
             <PushButton onPress={() => setModerating(true)}>Moderate</PushButton>
           </Show>
+          <OfficialButtons people={props.people} target={props.target} isAmbassador={isAmbassador()} />
         </>
       }
     >
@@ -34,6 +37,7 @@ export const PlayerCommands = (props: PlayerCommandsProps) => {
         accountId={props.target.accountId}
         moderation={props.people.moderation}
         permissions={permissions()}
+        isAmbassador={isAmbassador()}
       />
       <PushButton onPress={() => setModerating(false)}>Back</PushButton>
     </Show>

@@ -1,7 +1,12 @@
 import type { JsonObject } from './read-json.ts';
 
-export const packMessageTexts = (texts: JsonObject): string =>
+const packTexts = (texts: JsonObject, keyPattern: RegExp): string =>
   Object.entries(texts)
-    .filter(([key, text]) => /^(?:notification|room\.error|mysterybox\.error)\./.test(key) && typeof text === 'string')
+    .filter(([key, text]) => keyPattern.test(key) && typeof text === 'string')
     .map(([key, text]) => `${key}\t${String(text).replaceAll(/\r?\n|\\r|\\n/g, '<br>')}`)
     .join('\n');
+
+export const packMessageTexts = (texts: JsonObject): string =>
+  packTexts(texts, /^(?:notification|room\.error|mysterybox\.error)\./);
+
+export const packReportTopics = (texts: JsonObject): string => packTexts(texts, /^help\.cfh\.(?:reason|topic)\./);

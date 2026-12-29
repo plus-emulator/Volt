@@ -17,9 +17,9 @@ export const createNavigatorControls = ({
 }: NavigatorSources): NavigatorControls => ({
   navigator,
   player,
-  searchRooms: (search) => session.searchRooms(search),
+  searchRooms: session.navigator.searchRooms,
   enterRoom: (roomId, password) => session.enterRoom(roomId, password),
-  answerDoorbell: (playerName, isWelcome) => session.answerDoorbell(playerName, isWelcome),
+  answerDoorbell: session.moderation.answerDoorbell,
   leaveRoom: () => session.leaveRoom(),
   prepareRoom: session.navigator.prepareRoom,
   createRoom: session.navigator.createRoom,

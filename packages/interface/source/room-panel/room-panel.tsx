@@ -9,6 +9,7 @@ import { Panel } from '../panel/panel.tsx';
 import { FilteredWords } from './filtered-words.tsx';
 import { OwnerTabs } from './owner-tabs.tsx';
 import { FavouriteButtons } from './favourite-buttons.tsx';
+import { RoomSafetyButtons } from './room-safety-buttons.tsx';
 import styles from './room-panel.module.css';
 
 interface RoomPanelProps {
@@ -16,6 +17,8 @@ interface RoomPanelProps {
   readonly navigation: NavigatorControls;
   readonly ownership: OwnershipControls;
   readonly room: Room;
+  readonly onReport: () => void;
+  readonly onEditFloor: () => void;
   readonly onClose: () => void;
 }
 
@@ -29,6 +32,12 @@ export const RoomPanel = (props: RoomPanelProps) => {
     <Panel title="This room" onClose={props.onClose}>
       <div class={styles['room']}>
         <FavouriteButtons navigation={props.navigation} roomId={props.room.visit.roomId} />
+        <RoomSafetyButtons
+          controls={props.ownership}
+          room={props.room}
+          onReport={props.onReport}
+          onEditFloor={props.onEditFloor}
+        />
         <Show when={group()}>
           {(shown) => <GroupLink group={shown()} note="The group of this room" controls={props.groups} />}
         </Show>

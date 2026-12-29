@@ -1,17 +1,28 @@
 import {
   encodeChangeFilteredWord,
   encodeDeleteRoom,
+  encodeGiveUpRights,
   encodeLiftBan,
   encodeRemoveAllRights,
   encodeRemoveRights,
   encodeRequestBannedPlayers,
   encodeRequestFilteredWords,
+  encodeRequestOccupiedTiles,
   encodeRequestRightsHolders,
   encodeRequestRoomCategories,
   encodeRequestRoomSettings,
+  encodeSaveFloorPlan,
   encodeSaveRoomSettings,
+  encodeSwitchRoomMute,
 } from '@volt/protocol';
-import type { Navigator, Ownership, Room, RoomSettingsDraft } from '@volt/world';
+import {
+  type FloorPlanDraft,
+  type Navigator,
+  type Ownership,
+  type Room,
+  type RoomSettingsDraft,
+  writeHeightmap,
+} from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
 import {
   ACCESS_BY_NUMBER,
@@ -72,6 +83,33 @@ export class OwnershipCommands {
     const { roomId } = this.#room.visit;
     this.#send(encodeDeleteRoom({ roomId }));
     if (this.#navigator.homeRoomId === roomId) this.#navigator.chooseHomeRoom(0);
+  };
+
+  readonly switchMute = (): void => {
+    this.#send(encodeSwitchRoomMute());
+  };
+
+  readonly giveUpRights = (): void => {
+    this.#send(encodeGiveUpRights({ roomId: this.#room.visit.roomId }));
+  };
+
+  readonly requestOccupiedTiles = (): void => {
+    this.ownership.listOccupiedTiles([]);
+    this.#send(encodeRequestOccupiedTiles());
+  };
+
+  readonly saveFloorPlan = ({ entryTile, floorThickness, plan, wallThickness }: FloorPlanDraft): void => {
+    this.#send(
+      encodeSaveFloorPlan({
+        heightmap: writeHeightmap(plan),
+        doorX: entryTile.x,
+        doorY: entryTile.y,
+        doorRotation: entryTile.rotation,
+        wallThickness,
+        floorThickness,
+        wallHeight: plan.fixedWallHeight,
+      }),
+    );
   };
 
   readonly requestRightsHolders = (): void => {

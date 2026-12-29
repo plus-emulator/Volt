@@ -6,6 +6,7 @@ import type { CatalogueControls, WarehouseCatalogueControls } from '../catalogue
 import { followSource } from '../follow-source.ts';
 import type { FigureControls } from '../figure-controls.ts';
 import type { FriendsControls } from '../friends-controls.ts';
+import type { FloorPreviewOpener } from '../floor-preview.ts';
 import { HotelPanels } from '../hotel-panels/hotel-panels.tsx';
 import type { PanelRequest } from '../hotel-panels/panel-buttons.tsx';
 import { HotelView } from '../hotel-view/hotel-view.tsx';
@@ -19,6 +20,8 @@ import type { RoomControls } from '../room-controls.ts';
 import { RoomInterface } from '../room-interface/room-interface.tsx';
 import { OpenContributions } from './open-contributions.tsx';
 import { OpenGroups } from './open-groups.tsx';
+import { OpenReport } from './open-report.tsx';
+import { OpenStaffDesk } from './open-staff-desk.tsx';
 import { OpenProfile } from './open-profile.tsx';
 import { ShownAnnouncements } from './shown-announcements.tsx';
 
@@ -28,6 +31,7 @@ export interface HotelControls extends RoomControls {
   readonly announcements: AnnouncementControls;
   readonly connection: Accessor<ConnectionStatus>;
   readonly navigation: NavigatorControls;
+  readonly openFloorPreview: FloorPreviewOpener;
   readonly ownership: OwnershipControls;
   readonly panelRequest: Accessor<PanelRequest | undefined>;
   readonly preferences: PreferenceControls;
@@ -87,6 +91,8 @@ const SignedInInterface = (props: HotelControls) => {
       <OpenContributions contributions={props.contributions} />
       <OpenGroups {...props} />
       <ShownAnnouncements announcements={props.announcements} badges={props.badges} progress={props.progress} />
+      <OpenReport {...props} />
+      <OpenStaffDesk {...props} />
     </>
   );
 };

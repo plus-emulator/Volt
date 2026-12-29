@@ -16,8 +16,10 @@ interface AnnouncementListProps {
   readonly progress: ProgressControls;
 }
 
+const ALERT_KINDS: ReadonlySet<Announcement['kind']> = new Set(['closing', 'reportAnswered']);
+
 const isNotice = (announcement: Announcement): announcement is NoticeContent =>
-  announcement.kind === 'message' ? isFadingMessage(announcement) : announcement.kind !== 'closing';
+  announcement.kind === 'message' ? isFadingMessage(announcement) : !ALERT_KINDS.has(announcement.kind);
 
 const isAlert = (announcement: Announcement): announcement is AlertContent => !isNotice(announcement);
 
