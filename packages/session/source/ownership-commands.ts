@@ -1,6 +1,7 @@
 import {
   encodeChangeFilteredWord,
   encodeDeleteRoom,
+  encodeGiveRights,
   encodeGiveUpRights,
   encodeLiftBan,
   encodeRemoveAllRights,
@@ -114,6 +115,10 @@ export class OwnershipCommands {
 
   readonly requestRightsHolders = (): void => {
     this.#send(encodeRequestRightsHolders());
+  };
+
+  readonly giveRights = (accountId: number): void => {
+    this.#send(encodeGiveRights({ accountId }));
   };
 
   readonly removeRights = (accountId: number): void => {

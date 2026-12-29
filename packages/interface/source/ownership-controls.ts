@@ -11,6 +11,7 @@ export interface OwnershipControls {
   readonly requestOccupiedTiles: () => void;
   readonly saveFloorPlan: (draft: FloorPlanDraft) => void;
   readonly requestRightsHolders: () => void;
+  readonly giveRights: (accountId: number) => void;
   readonly removeRights: (accountId: number) => void;
   readonly removeAllRights: () => void;
   readonly requestBannedPlayers: () => void;

@@ -4,6 +4,7 @@ import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { CameraControls } from '../camera-controls.ts';
 import type { CatalogueControls, WarehouseCatalogueControls } from '../catalogue-controls.ts';
 import type { FloorPreviewOpener } from '../floor-preview.ts';
+import type { FriendsControls } from '../friends-controls.ts';
 import type { GroupControls } from '../group-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
@@ -22,6 +23,7 @@ const WiredMenuPanel = lazy(() => import('../wired-menu-panel/wired-menu-panel.t
 interface RoomPanelsProps extends ChooserSources {
   readonly camera: CameraControls;
   readonly findSection: (name: PanelName) => string | undefined;
+  readonly friends: FriendsControls;
   readonly groups: GroupControls;
   readonly navigation: NavigatorControls;
   readonly openFloorPreview: FloorPreviewOpener;

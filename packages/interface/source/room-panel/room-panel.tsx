@@ -2,6 +2,7 @@ import type { Player, Room } from '@volt/world';
 import { Match, Show, Switch } from 'solid-js';
 import { FavouriteButtons } from '../favourite-buttons/favourite-buttons.tsx';
 import { followSource } from '../follow-source.ts';
+import type { FriendsControls } from '../friends-controls.ts';
 import type { GroupControls } from '../group-controls.ts';
 import { GroupLink } from '../group-link/group-link.tsx';
 import type { NavigatorControls } from '../navigator-controls.ts';
@@ -20,6 +21,7 @@ import styles from './room-panel.module.css';
 
 interface RoomPanelProps {
   readonly events: RoomEventControls;
+  readonly friends: FriendsControls;
   readonly groups: GroupControls;
   readonly navigation: NavigatorControls;
   readonly ownership: OwnershipControls;
@@ -57,7 +59,12 @@ export const RoomPanel = (props: RoomPanelProps) => {
         />
         <Switch>
           <Match when={rightsLevel() === ROOM_OWNER}>
-            <OwnerTabs navigation={props.navigation} controls={props.ownership} room={props.room} />
+            <OwnerTabs
+              navigation={props.navigation}
+              controls={props.ownership}
+              friends={props.friends.friends}
+              room={props.room}
+            />
           </Match>
           <Match when={rightsLevel() === RIGHTS_HOLDER}>
             <FilteredWords controls={props.ownership} />

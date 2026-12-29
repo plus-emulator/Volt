@@ -1,4 +1,4 @@
-import type { Room } from '@volt/world';
+import type { Friends, Room } from '@volt/world';
 import { createSignal, Match, onSettled, Show, Switch } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
@@ -13,6 +13,7 @@ import { SettingsForm, type SettingsPage } from './settings-form.tsx';
 interface OwnerTabsProps {
   readonly navigation: NavigatorControls;
   readonly controls: OwnershipControls;
+  readonly friends: Friends;
   readonly room: Room;
 }
 
@@ -45,7 +46,7 @@ export const OwnerTabs = (props: OwnerTabsProps) => {
       </Show>
       <Switch>
         <Match when={tab() === 'rights'}>
-          <RightsHolders controls={props.controls} />
+          <RightsHolders controls={props.controls} friends={props.friends} />
         </Match>
         <Match when={tab() === 'words'}>
           <FilteredWords controls={props.controls} />
