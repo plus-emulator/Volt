@@ -45,7 +45,20 @@ export const createToolLinks = ({ openPanel, player, room, staffDesk }: LinkSour
   };
 };
 
-export const createPanelLinks = ({ catalogue, openPanel, reports, room }: LinkSources): LinkReaders => {
+const refuseWiredMenu = ({ contributions }: LinkSources): void => {
+  const close = contributions.questions.add({
+    id: 'wiredmenu',
+    title: 'Invalid room',
+    text: 'You need to be in your own room or a room with Wired read rights to open the Wired menu.',
+    acceptTitle: 'OK',
+    declineTitle: undefined,
+    field: undefined,
+    onAnswer: () => close(),
+  });
+};
+
+export const createPanelLinks = (sources: LinkSources): LinkReaders => {
+  const { catalogue, openPanel, reports, room, wired } = sources;
   const openShop = (pageLink: string) => (): void => {
     if (pageLink) catalogue.wantPage(pageLink);
     openPanel('catalogue');
@@ -91,6 +104,6 @@ export const createPanelLinks = ({ catalogue, openPanel, reports, room }: LinkSo
     wiredmenu:
       ([, page = '']) =>
       () =>
-        openPanel('wired', WIRED_PAGES.get(page)),
+        wired.canRead ? openPanel('wired', WIRED_PAGES.get(page)) : refuseWiredMenu(sources),
   };
 };
