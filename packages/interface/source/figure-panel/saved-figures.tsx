@@ -78,7 +78,7 @@ export const SavedFigures = (props: SavedFiguresProps) => {
     if (props.isClubMember && !closet.savedFigures) commands.requestSaved();
   });
   return (
-    <section class={styles['wardrobe']} aria-label="My wardrobe">
+    <section class={styles['closet']} aria-label="My wardrobe">
       <h3 class={styles['title']}>
         My Wardrobe
         <span class={styles['club']} title={CLUB_ONLY}>

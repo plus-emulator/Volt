@@ -18,7 +18,7 @@ interface FigureEditorProps {
 
 interface NameplateProps {
   readonly name: string;
-  readonly isWardrobeOpen: boolean;
+  readonly isClosetOpen: boolean;
   readonly onToggle: () => void;
 }
 
@@ -29,7 +29,7 @@ const Nameplate = (props: NameplateProps) => (
       class={styles['toggle']}
       type="button"
       title="My Wardrobe"
-      aria-pressed={props.isWardrobeOpen ? 'true' : 'false'}
+      aria-pressed={props.isClosetOpen ? 'true' : 'false'}
       onClick={() => props.onToggle()}
     >
       <ArtIcon name="closet-wardrobe" title="Wardrobe" />
@@ -52,16 +52,12 @@ export const FigureEditor = (props: FigureEditorProps) => {
   const wornGender = followSource(player, ({ details }) => details?.gender ?? '');
   const worn = createMemo(() => readChosenFigure({ figure: wornFigure(), gender: wornGender() }));
   const [chosen, setChosen] = createSignal<ChosenFigure>(() => worn());
-  const [isWardrobeOpen, setIsWardrobeOpen] = createSignal(true);
+  const [isClosetOpen, setIsClosetOpen] = createSignal(true);
   const chosenFigure = createMemo(() => tailor().describe(chosen()));
   return (
     <div class={styles['editor']}>
       <div class={styles['stage']}>
-        <Nameplate
-          name={name()}
-          isWardrobeOpen={isWardrobeOpen()}
-          onToggle={() => setIsWardrobeOpen((isOpen) => !isOpen)}
-        />
+        <Nameplate name={name()} isClosetOpen={isClosetOpen()} onToggle={() => setIsClosetOpen((isOpen) => !isOpen)} />
         <ClosetBrowser
           controls={props.controls}
           painter={painter}
@@ -74,7 +70,7 @@ export const FigureEditor = (props: FigureEditorProps) => {
           <WearButton worn={tailor().describe(worn())} chosen={chosenFigure()} onWear={commands.wear} />
         </section>
       </div>
-      <Show when={isWardrobeOpen()}>
+      <Show when={isClosetOpen()}>
         <SavedFigures
           controls={props.controls}
           painter={painter}
