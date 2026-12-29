@@ -12,6 +12,8 @@ Escape does its closest job first: it puts carried furniture back, closes a menu
 
 In a text field, Escape first moves the focus from the field to its panel, and only the next Escape closes the panel. Otherwise a player who leaves a field with Escape loses what they typed.
 
+When the element with focus disappears, for example a button that opens another page of the panel, the panel takes the focus back. Otherwise the focus would fall out of the panel and Escape would do nothing.
+
 ## Space presses a button
 
 Typing anywhere starts a chat message, except for Space. Space belongs to the control that has focus.

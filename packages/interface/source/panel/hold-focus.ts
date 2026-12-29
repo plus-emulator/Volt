@@ -21,6 +21,20 @@ const findOpener = (): HTMLElement | undefined => {
   return opener instanceof HTMLElement ? opener : undefined;
 };
 
+const refocusAfterRemoval = (panel: HTMLElement): (() => void) => {
+  let focused: Element | undefined;
+  const rememberFocus = ({ target }: FocusEvent): void => {
+    if (target instanceof Element) focused = target;
+  };
+  const observer = new MutationObserver(() => {
+    if (focused?.isConnected === false && document.activeElement === document.body)
+      panel.focus({ preventScroll: true });
+  });
+  panel.addEventListener('focusin', rememberFocus);
+  observer.observe(panel, { childList: true, subtree: true });
+  return () => observer.disconnect();
+};
+
 export const holdFocus = (panel: Accessor<HTMLElement | undefined>, close: () => void): void => {
   const opener = findOpener();
   const hasFocus = (): boolean => panel()?.contains(document.activeElement) ?? false;
@@ -31,8 +45,11 @@ export const holdFocus = (panel: Accessor<HTMLElement | undefined>, close: () =>
     else close();
   };
   onSettled(() => {
-    panel()?.addEventListener('keydown', closeOnKey);
-    if (!isTyping() && !hasFocus()) panel()?.focus({ preventScroll: true });
+    const element = panel();
+    if (!element) return undefined;
+    element.addEventListener('keydown', closeOnKey);
+    if (!isTyping() && !hasFocus()) element.focus({ preventScroll: true });
+    return refocusAfterRemoval(element);
   });
   const returnFocus = (): void => {
     if (document.activeElement === document.body) opener?.focus({ preventScroll: true });
