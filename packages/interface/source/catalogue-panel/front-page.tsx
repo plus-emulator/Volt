@@ -16,6 +16,7 @@ export const FrontPage = (props: FrontPageProps) => {
   const [code, setCode] = createSignal('');
   const [voucherNotice, setVoucherNotice] = createSignal('');
   const redeem = (): void => {
+    setVoucherNotice('');
     if (code().trim() !== '') redeemVoucher(code().trim());
   };
   onCleanup(
