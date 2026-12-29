@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
-  "files": { "includes": ["**", "!pnpm-lock.yaml", "!.amp"] },
+  "files": { "includes": ["**", "!pnpm-lock.yaml", "!.amp", "!.agents/skills/**/SKILL.md"] },
   "linter": { "enabled": false },
   "assist": { "enabled": false },
   "formatter": { "indentStyle": "space", "lineWidth": 120 },
