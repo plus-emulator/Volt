@@ -27,7 +27,7 @@ const NOTE_COLORS: readonly ColorOption[] = [
 export const NotePanel = (props: NotePanelProps) => {
   const [text, setText] = createSignal(() => props.note.text);
   return (
-    <Panel title="Note" art="sticky-note" onClose={props.controls.contents.close}>
+    <Panel title="Note" art="note-paper" onClose={props.controls.contents.close}>
       <div class={styles['note']} style={{ '--color-note': `#${props.note.color}` }}>
         <Show when={props.canWrite}>
           <div class={styles['tools']}>
@@ -37,7 +37,7 @@ export const NotePanel = (props: NotePanelProps) => {
               title="Throw away"
               onClick={() => props.controls.removeNote(props.note.furnitureId)}
             >
-              <ArtIcon name="sticky-note-bin" title="🗑" />
+              <ArtIcon name="note-paper-bin" title="🗑" />
             </button>
             <ColorChoice
               options={NOTE_COLORS}
