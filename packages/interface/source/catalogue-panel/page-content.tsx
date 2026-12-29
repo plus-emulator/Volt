@@ -26,7 +26,8 @@ const isLoneArticle = ({ layout, offers, texts }: CataloguePage): boolean =>
   !SERVICE_LAYOUTS.has(layout) &&
   !texts.slice(1).some(Boolean);
 
-export const findHeaderText = (page: CataloguePage): string => (isLoneArticle(page) ? '' : (page.texts[0] ?? ''));
+export const findHeaderText = (page: CataloguePage): string =>
+  isLoneArticle(page) || FRONT_PAGE_LAYOUTS.has(page.layout) ? '' : (page.texts[0] ?? '');
 
 const findArticleText = (page: CataloguePage): string =>
   page.texts

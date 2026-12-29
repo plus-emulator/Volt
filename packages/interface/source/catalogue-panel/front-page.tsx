@@ -40,6 +40,7 @@ export const FrontPage = (props: FrontPageProps) => {
         </For>
       </div>
       <div class={styles['voucher']}>
+        <span class={styles['voucherLabel']}>Redeem a voucher code here:</span>
         <TextField type="text" label="Voucher code" longestText={LONGEST_CODE} onInput={setCode} onEnter={redeem} />
         <PushButton isDisabled={code().trim() === ''} onPress={redeem}>
           Redeem
