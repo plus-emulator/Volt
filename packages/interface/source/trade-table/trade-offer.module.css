@@ -17,21 +17,32 @@
   }
 
   .furniture {
-    box-sizing: border-box;
-    inline-size: min(100%, 10.75rem);
-    block-size: 9.25rem;
+    --slot: 2.625rem;
+    --slot-gutter: 1.0625rem;
+
+    box-sizing: content-box;
+    inline-size: min(100% - 0.5rem, 3 * var(--slot) + var(--slot-gutter));
+    block-size: calc(3 * var(--slot));
     padding: 0.125rem;
     border: 0.125rem solid #1c4051;
     border-radius: 0.375rem;
-    background: #1c4051;
+    background:
+      #1c4051
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 126 126' fill='none' stroke='%23ccc' stroke-opacity='.4'%3E%3Crect x='1.5' y='1.5' width='39' height='39' rx='3'/%3E%3Crect x='43.5' y='1.5' width='39' height='39' rx='3'/%3E%3Crect x='85.5' y='1.5' width='39' height='39' rx='3'/%3E%3Crect x='1.5' y='43.5' width='39' height='39' rx='3'/%3E%3Crect x='43.5' y='43.5' width='39' height='39' rx='3'/%3E%3Crect x='85.5' y='43.5' width='39' height='39' rx='3'/%3E%3Crect x='1.5' y='85.5' width='39' height='39' rx='3'/%3E%3Crect x='43.5' y='85.5' width='39' height='39' rx='3'/%3E%3Crect x='85.5' y='85.5' width='39' height='39' rx='3'/%3E%3C/svg%3E")
+      content-box 0 0 / calc(3 * var(--slot)) no-repeat;
     color: var(--color-text-on-field);
 
     .offer[data-accepted] & {
       border-color: #7ec850;
     }
 
+    @media (pointer: coarse) {
+      --slot: 3rem;
+      --slot-gutter: 0rem;
+    }
+
     @media (width < 48rem) {
-      block-size: 6.25rem;
+      block-size: calc(2 * var(--slot));
     }
   }
 

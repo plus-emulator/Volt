@@ -15,6 +15,8 @@ interface TradePanelProps {
   readonly partnerSide: TradeSide;
 }
 
+const hasOffer = ({ credits, furniture }: TradeSide): boolean => furniture.length > 0 || credits > 0;
+
 export const TradePanel = (props: TradePanelProps) => {
   const isAwaitingConfirmation = followSource(props.controls.trade, (trade) => trade.isAwaitingConfirmation);
   const partnerName = createMemo(() => findPlayerAvatar(props.room.avatars, props.partnerSide.accountId)?.name ?? '');
@@ -36,7 +38,7 @@ export const TradePanel = (props: TradePanelProps) => {
           otherVerb="is offering"
           advice={advice()}
           isAwaitingConfirmation={isAwaitingConfirmation()}
-          canAccept
+          canAccept={hasOffer(props.ownSide) || hasOffer(props.partnerSide)}
           canGoBack={false}
         />
       </Loading>
