@@ -6,6 +6,8 @@ interface Highlight {
   readonly color: HighlightColor;
 }
 
+const canTakeColor = ({ images }: Sprite): boolean => images.every(({ blend }) => blend === 'normal');
+
 export class Highlights {
   readonly #highlights = new Set<Highlight>();
   readonly #onChange: () => void;
@@ -33,7 +35,7 @@ export class Highlights {
     return sprites.map((sprite) => {
       const { owner } = sprite;
       const highlight = owner && owner.kind !== 'avatar' ? colors.get(nameHolder(owner)) : undefined;
-      return highlight ? { ...sprite, highlight } : sprite;
+      return highlight && canTakeColor(sprite) ? { ...sprite, highlight } : sprite;
     });
   }
 }
