@@ -42,13 +42,11 @@ export const AvatarCard = (props: AvatarCardProps) => {
         </button>
         <div class={styles['badges']}>
           <BadgeRow accountId={props.target.accountId} controls={badges}>
-            <Show when={props.target.groupName}>
-              {(name) => (
-                <span class={styles['group']}>
-                  <GroupBadgeButton groupId={props.target.groupId} title={name()} controls={groups} />
-                </span>
-              )}
-            </Show>
+            <span class={styles['group']}>
+              <Show when={props.target.groupName}>
+                {(name) => <GroupBadgeButton groupId={props.target.groupId} title={name()} controls={groups} />}
+              </Show>
+            </span>
           </BadgeRow>
         </div>
       </div>
@@ -60,8 +58,10 @@ export const AvatarCard = (props: AvatarCardProps) => {
       <Show when={props.isChangingName}>
         <ChangeName avatar={avatar} player={props.people.player} />
       </Show>
-      <AvatarFacts avatar={props.target} announcements={props.people.announcements} />
-      <RelationshipList accountId={props.target.accountId} controls={profile} />
+      <AvatarFacts avatar={props.target} isOwnAvatar={props.isOwnAvatar} announcements={props.people.announcements} />
+      <div class={styles['relationships']}>
+        <RelationshipList accountId={props.target.accountId} controls={profile} />
+      </div>
       <PlacedParts parts={contributions.parts.avatarCard} place={{ avatar: props.target }} />
     </SelectionCard>
   );

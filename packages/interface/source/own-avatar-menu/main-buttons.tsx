@@ -5,6 +5,7 @@ import { followCarriedItem } from '../follow-carried-item.ts';
 import { followSource } from '../follow-source.ts';
 import type { PeopleControls } from '../people-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
+import { RANKING_LINK } from '../ranking-link.ts';
 import { RearrangeButton, type RearrangeButtonProps } from './rearrange-button.tsx';
 
 export type OwnSubmenu = 'dances' | 'expressions' | 'signs';
@@ -15,8 +16,6 @@ export interface MainButtonsProps extends RearrangeButtonProps {
   readonly onChangeName: () => void;
   readonly onOpenSubmenu: (submenu: OwnSubmenu) => void;
 }
-
-const RANKING_LINK = 'badge-leaderboard/show';
 
 export const MainButtons = (props: MainButtonsProps) => {
   const { announcements, avatar, player, profile, room } = props.people;

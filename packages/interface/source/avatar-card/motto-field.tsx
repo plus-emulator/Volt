@@ -12,6 +12,16 @@ interface MottoFieldProps {
 
 export const MottoField = (props: MottoFieldProps) => {
   const [draft, setDraft] = createDraft(() => props.motto);
+  let hasUnsentText = false;
+  const write = (text: string): void => {
+    hasUnsentText = true;
+    setDraft(text);
+  };
+  const send = (): void => {
+    const motto = draft().trim();
+    if (hasUnsentText && motto !== props.motto) props.onChange(motto);
+    hasUnsentText = false;
+  };
   return (
     <div class={styles['ownMotto']}>
       <span class={styles['pen']}>
@@ -19,12 +29,16 @@ export const MottoField = (props: MottoFieldProps) => {
       </span>
       <TextField
         type="text"
-        label="Update your motto…"
+        label="Update your motto..."
         text={draft()}
         longestText={LONGEST_MOTTO}
-        onInput={setDraft}
-        onEnter={() => props.onChange(draft().trim())}
+        onInput={write}
+        onEnter={send}
+        onLeave={send}
       />
+      <span class={styles['length']}>
+        {draft().length}/{LONGEST_MOTTO}
+      </span>
     </div>
   );
 };
