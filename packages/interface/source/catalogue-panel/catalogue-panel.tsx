@@ -2,6 +2,7 @@ import { Loading, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { Panel } from '../panel/panel.tsx';
 import styles from './catalogue-panel.module.css';
+import { findPath } from './catalogue-path.ts';
 import { DepartmentTabs } from './department-tabs.tsx';
 import { followCatalogue } from './follow-catalogue.ts';
 import { PageBrowser } from './page-browser.tsx';
@@ -17,6 +18,7 @@ const ShopNotice = () => <p class={styles['notice']}>Loading…</p>;
 
 export const CataloguePanel = (props: CataloguePanelProps) => {
   const { collapse, follow, open, page, path, tabs } = followCatalogue(props.controls);
+  const shownNode = () => findPath(tabs(), ({ pageId }) => pageId === page()?.id)?.at(-1);
   return (
     <Panel title={props.controls.title} onClose={props.onClose}>
       <div class={styles['catalogue']}>
@@ -24,7 +26,7 @@ export const CataloguePanel = (props: CataloguePanelProps) => {
         <Show when={page()} fallback={<ShopNotice />}>
           {(shownPage) => (
             <>
-              <PageHeader {...props.controls} page={shownPage()} node={path().at(-1)} />
+              <PageHeader {...props.controls} page={shownPage()} node={shownNode()} />
               <div class={styles['page']}>
                 <PageBrowser
                   tabs={tabs()}
