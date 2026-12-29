@@ -26,6 +26,7 @@ Run `pnpm check` before you hand over a change. It must pass without exceptions:
 - `world` is the only writer of room state.
 - `scene` turns room state into sorted sprites and finds what the pointer hits.
 - `webgl` draws the sorted sprites.
+- `snowstorm` works out each step of a SnowStorm match in whole numbers.
 - `assets` loads, decodes and caches files.
 - `sound` plays songs, samples and hotel sounds.
 - `interface` reads snapshots and sends commands. It never sees packets or sprites.

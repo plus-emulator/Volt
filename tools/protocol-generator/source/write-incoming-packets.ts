@@ -16,6 +16,8 @@ const SCALAR_TYPES: Readonly<Record<string, string>> = {
 };
 
 const HANDWRITTEN_STRUCTURES: Readonly<Record<string, string>> = {
+  ArenaEvent: '../arena-event.ts',
+  ArenaRecord: '../arena-record.ts',
   AvatarDetails: '../avatar-details.ts',
   CatalogueProduct: '../catalogue-product.ts',
   CataloguePromotion: '../catalogue-promotion.ts',

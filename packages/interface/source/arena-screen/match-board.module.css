@@ -1,0 +1,26 @@
+@layer components {
+  .countdown {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 8rem;
+    font-weight: bold;
+    text-shadow: 0 0 0.75rem #1077ac;
+    pointer-events: none;
+    animation: count-down 1s ease-out both;
+  }
+
+  @keyframes count-down {
+    0% {
+      scale: 1.6;
+      opacity: 0;
+    }
+
+    30% {
+      scale: 1;
+      opacity: 1;
+    }
+  }
+}

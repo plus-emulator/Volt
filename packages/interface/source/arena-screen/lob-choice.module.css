@@ -1,0 +1,13 @@
+@layer components {
+  .choice {
+    position: absolute;
+    inset-block-end: calc(env(safe-area-inset-bottom) + 0.5rem);
+    inset-inline-end: 0.5rem;
+    display: none;
+    gap: 0.25rem;
+
+    @media (pointer: coarse) {
+      display: grid;
+    }
+  }
+}

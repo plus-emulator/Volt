@@ -107,15 +107,18 @@ const describePose = ({ body, bodyDirection, effect, headDirection, posture }: F
     bodyDirection,
     headDirection,
     effect?.name,
-    ...Object.values(body).flatMap(({ artCode, frameNumber, partId, replacedParts, shiftX, shiftY, turn }) => [
-      artCode,
-      frameNumber,
-      shiftX,
-      shiftY,
-      turn,
-      partId,
-      ...replacedParts.values(),
-    ]),
+    ...Object.values(body).flatMap(
+      ({ artCode, frameNumber, isHidden, partId, replacedParts, shiftX, shiftY, turn }) => [
+        artCode,
+        frameNumber,
+        shiftX,
+        shiftY,
+        turn,
+        isHidden,
+        partId,
+        ...replacedParts.values(),
+      ],
+    ),
   ].join();
 
 export type FigureAssets = ReadonlyMap<string, SpriteAsset>;
@@ -178,6 +181,7 @@ export class FigureArt {
     const { body, bodyDirection, effect, headDirection, posture } = pose;
     return regions.flatMap((region) => {
       const regionPose = body[region];
+      if (regionPose.isHidden) return [];
       const facing = region === 'head' ? headDirection : bodyDirection;
       const direction = (facing + regionPose.turn + DIRECTION_COUNT) % DIRECTION_COUNT;
       const figureParts = stackPartTypes(region, posture).flatMap((type) =>

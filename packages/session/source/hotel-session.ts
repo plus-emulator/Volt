@@ -42,10 +42,10 @@ import { ProgressCommands } from './progress-commands.ts';
 import { RoomReputationCommands } from './room-reputation-commands.ts';
 import { SafetyCommands } from './safety-commands.ts';
 import { ShopCommands } from './shop-commands.ts';
+import { SnowstormCommands } from './snowstorm-commands.ts';
 import { StaffCommands } from './staff-commands.ts';
 import { TradeCommands } from './trade-commands.ts';
 import { WiredCommands } from './wired-commands.ts';
-import { WiredToolCommands } from './wired-tool-commands.ts';
 
 const CLIENT_TYPE = 'HTML5';
 const BROWSER_PLATFORM = 2;
@@ -83,10 +83,10 @@ export class HotelSession {
   readonly reputation: RoomReputationCommands;
   readonly safety: SafetyCommands;
   readonly shop: ShopCommands;
+  readonly snowstorm: SnowstormCommands;
   readonly staff: StaffCommands;
   readonly trade: TradeCommands;
   readonly wired: WiredCommands;
-  readonly wiredTools: WiredToolCommands;
   readonly #options: SessionOptions;
   readonly #socket: WebSocket;
   readonly #packets = new PacketStream();
@@ -118,10 +118,10 @@ export class HotelSession {
     this.reputation = new RoomReputationCommands(options.world, send);
     this.safety = new SafetyCommands(options.world, send);
     this.shop = new ShopCommands(options.world, send);
+    this.snowstorm = new SnowstormCommands(options.world, this, send);
     this.staff = new StaffCommands(options.world.staffDesk, send);
     this.trade = new TradeCommands(send);
-    this.wired = new WiredCommands(options.world.wired, send);
-    this.wiredTools = new WiredToolCommands(options.world, send);
+    this.wired = new WiredCommands(options.world, send);
     this.#socket.binaryType = 'arraybuffer';
     this.#socket.addEventListener('open', () => this.#signIn());
     this.#socket.addEventListener('message', ({ data: chunk }: MessageEvent<ArrayBuffer>) => this.#receive(chunk));
@@ -207,7 +207,8 @@ export class HotelSession {
     this.companions.follow(packet);
     this.music.follow(packet.kind);
     this.progress.follow(packet.kind);
-    this.wiredTools.follow(packet);
+    this.wired.tools.follow(packet);
+    this.snowstorm.follow(packet.kind);
   }
 
   #arrive(homeRoomId: number): void {

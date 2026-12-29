@@ -26,13 +26,13 @@ export interface CastMember {
   readonly sprites: readonly Sprite[];
 }
 
-const PREVIEW_OPACITY = 0.5;
+const FADED_OPACITY = 0.5;
 
 const fade = ({ position, sprites }: CastMember): CastMember => ({
   position,
   sprites: sprites.map((sprite) => ({
     ...sprite,
-    images: sprite.images.map((image) => ({ ...image, alpha: image.alpha * PREVIEW_OPACITY })),
+    images: sprite.images.map((image) => ({ ...image, alpha: image.alpha * FADED_OPACITY })),
   })),
 });
 
@@ -57,7 +57,7 @@ export class AvatarCast {
   }
 
   get members(): IteratorObject<CastMember> {
-    return this.#actors.values().map((actor) => (actor.avatar === this.#preview ? fade(actor) : actor));
+    return this.#actors.values().map((actor) => (this.#isFaded(actor.avatar) ? fade(actor) : actor));
   }
 
   get nextChangeAt(): number {
@@ -93,6 +93,10 @@ export class AvatarCast {
       hasChanged = true;
     }
     return hasChanged;
+  }
+
+  #isFaded(avatar: Avatar): boolean {
+    return avatar === this.#preview || avatar.arenaPose?.isShielded === true;
   }
 
   #followAvatar(roomIndex: number): void {

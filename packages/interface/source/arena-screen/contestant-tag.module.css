@@ -1,0 +1,18 @@
+@layer components {
+  .tag {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    padding: 0.125rem 0.5rem;
+    border-radius: var(--radius-field);
+    background: #1077ac;
+    color: #fff;
+    font-weight: bold;
+    white-space: nowrap;
+    pointer-events: none;
+
+    &[data-team="2"] {
+      background: #c93c2e;
+    }
+  }
+}

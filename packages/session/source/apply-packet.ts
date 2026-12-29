@@ -32,6 +32,7 @@ import { applyRoomPacket } from './apply-room-packet.ts';
 import { applyRoomPollsPacket } from './apply-room-polls-packet.ts';
 import { applyRoomReputationPacket } from './apply-room-reputation-packet.ts';
 import { applySafetyPacket } from './apply-safety-packet.ts';
+import { applySnowstormPacket } from './apply-snowstorm-packet.ts';
 import { applyStaffPacket } from './apply-staff-packet.ts';
 import { applyTargetedOffersPacket } from './apply-targeted-offers-packet.ts';
 import { applyTradePacket } from './apply-trade-packet.ts';
@@ -85,5 +86,6 @@ export const applyPacket = (world: HotelWorld, packet: IncomingPacket): void => 
   applyMusicPacket(world.music, packet.kind, packet);
   applyPreferencesPacket(world.preferences, packet.kind, packet);
   applySafetyPacket(world, packet.kind, packet);
+  applySnowstormPacket(world.snowstorm, packet.kind, packet);
   applyStaffPacket(world.staffDesk, packet.kind, packet);
 };

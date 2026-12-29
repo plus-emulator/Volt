@@ -1991,3 +1991,169 @@ export const encodeRequestSandboxFurniture = (packet: {
     .writeInteger(packet.amount)
     .writeString(packet.reason)
     .finish();
+
+export const encodeRequestSnowstorm = (): Uint8Array<ArrayBuffer> => new PacketWriter(1866).finish();
+
+export const encodeJoinLobby = (): Uint8Array<ArrayBuffer> => new PacketWriter(2794).finish();
+
+export const encodeLeaveLobby = (): Uint8Array<ArrayBuffer> => new PacketWriter(2339).finish();
+
+export const encodeReportArenaLoaded = (packet: { readonly percentage: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(403).writeInteger(packet.percentage).finish();
+
+export const encodeLeaveMatch = (): Uint8Array<ArrayBuffer> => new PacketWriter(2750).finish();
+
+export const encodeSayInArena = (packet: { readonly text: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2917).writeString(packet.text).finish();
+
+export const encodeRequestRematch = (): Uint8Array<ArrayBuffer> => new PacketWriter(259).finish();
+
+export const encodeChooseGoal = (packet: {
+  readonly x: number;
+  readonly y: number;
+  readonly turn: number;
+  readonly subturn: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1483)
+    .writeInteger(packet.x)
+    .writeInteger(packet.y)
+    .writeInteger(packet.turn)
+    .writeInteger(packet.subturn)
+    .finish();
+
+export const encodeThrowAtTile = (packet: {
+  readonly x: number;
+  readonly y: number;
+  readonly style: number;
+  readonly turn: number;
+  readonly subturn: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3076)
+    .writeInteger(packet.x)
+    .writeInteger(packet.y)
+    .writeInteger(packet.style)
+    .writeInteger(packet.turn)
+    .writeInteger(packet.subturn)
+    .finish();
+
+export const encodeThrowAtContestant = (packet: {
+  readonly contestantId: number;
+  readonly style: number;
+  readonly turn: number;
+  readonly subturn: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(208)
+    .writeInteger(packet.contestantId)
+    .writeInteger(packet.style)
+    .writeInteger(packet.turn)
+    .writeInteger(packet.subturn)
+    .finish();
+
+export const encodeMakeSnowball = (packet: {
+  readonly turn: number;
+  readonly subturn: number;
+}): Uint8Array<ArrayBuffer> => new PacketWriter(2217).writeInteger(packet.turn).writeInteger(packet.subturn).finish();
+
+export const encodeRequestArenaState = (packet: { readonly reason: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3533).writeInteger(packet.reason).finish();
+
+export const encodeRequestTotalScores = (packet: {
+  readonly gameType: number;
+  readonly startRank: number;
+  readonly direction: number;
+  readonly viewSize: number;
+  readonly pageSize: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3985)
+    .writeInteger(packet.gameType)
+    .writeInteger(packet.startRank)
+    .writeInteger(packet.direction)
+    .writeInteger(packet.viewSize)
+    .writeInteger(packet.pageSize)
+    .finish();
+
+export const encodeRequestFriendScores = (packet: {
+  readonly gameType: number;
+  readonly startRank: number;
+  readonly direction: number;
+  readonly viewSize: number;
+  readonly pageSize: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2961)
+    .writeInteger(packet.gameType)
+    .writeInteger(packet.startRank)
+    .writeInteger(packet.direction)
+    .writeInteger(packet.viewSize)
+    .writeInteger(packet.pageSize)
+    .finish();
+
+export const encodeRequestGroupScores = (packet: {
+  readonly gameType: number;
+  readonly startRank: number;
+  readonly direction: number;
+  readonly viewSize: number;
+  readonly pageSize: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1766)
+    .writeInteger(packet.gameType)
+    .writeInteger(packet.startRank)
+    .writeInteger(packet.direction)
+    .writeInteger(packet.viewSize)
+    .writeInteger(packet.pageSize)
+    .finish();
+
+export const encodeRequestWeeklyScores = (packet: {
+  readonly gameType: number;
+  readonly weeksAgo: number;
+  readonly startRank: number;
+  readonly direction: number;
+  readonly viewSize: number;
+  readonly pageSize: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2763)
+    .writeInteger(packet.gameType)
+    .writeInteger(packet.weeksAgo)
+    .writeInteger(packet.startRank)
+    .writeInteger(packet.direction)
+    .writeInteger(packet.viewSize)
+    .writeInteger(packet.pageSize)
+    .finish();
+
+export const encodeRequestWeeklyFriendScores = (packet: {
+  readonly gameType: number;
+  readonly weeksAgo: number;
+  readonly startRank: number;
+  readonly direction: number;
+  readonly viewSize: number;
+  readonly pageSize: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2204)
+    .writeInteger(packet.gameType)
+    .writeInteger(packet.weeksAgo)
+    .writeInteger(packet.startRank)
+    .writeInteger(packet.direction)
+    .writeInteger(packet.viewSize)
+    .writeInteger(packet.pageSize)
+    .finish();
+
+export const encodeRequestWeeklyGroupScores = (packet: {
+  readonly gameType: number;
+  readonly weeksAgo: number;
+  readonly startRank: number;
+  readonly direction: number;
+  readonly viewSize: number;
+  readonly pageSize: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2903)
+    .writeInteger(packet.gameType)
+    .writeInteger(packet.weeksAgo)
+    .writeInteger(packet.startRank)
+    .writeInteger(packet.direction)
+    .writeInteger(packet.viewSize)
+    .writeInteger(packet.pageSize)
+    .finish();
+
+export const encodeRequestMatchOffers = (): Uint8Array<ArrayBuffer> => new PacketWriter(2809).finish();
+
+export const encodeBuyMatches = (packet: { readonly offerId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1020).writeInteger(packet.offerId).finish();

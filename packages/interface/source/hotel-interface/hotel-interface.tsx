@@ -20,6 +20,7 @@ import type { ProgressControls } from '../progress-controls.ts';
 import type { RoomControls } from '../room-controls.ts';
 import { RoomInterface } from '../room-interface/room-interface.tsx';
 import type { WiredMenuControls } from '../wired-menu-controls.ts';
+import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { OpenContributions } from './open-contributions.tsx';
 import { OpenForums } from './open-forums.tsx';
 import { OpenGroups } from './open-groups.tsx';
@@ -28,6 +29,7 @@ import { OpenStaffDesk } from './open-staff-desk.tsx';
 import { OpenProfile } from './open-profile.tsx';
 import { ShownAnnouncements } from './shown-announcements.tsx';
 
+const ArenaScreen = lazy(() => import('../arena-screen/arena-screen.tsx'), { export: 'ArenaScreen' });
 const HotelView = lazy(() => import('../hotel-view/hotel-view.tsx'), { export: 'HotelView' });
 
 export type ConnectionStatus = 'connecting' | 'signedIn' | 'refused' | 'closed';
@@ -45,6 +47,7 @@ export interface HotelControls extends RoomControls {
   readonly preferences: PreferenceControls;
   readonly progress: ProgressControls;
   readonly shop: CatalogueControls;
+  readonly snowstorm: SnowstormControls;
   readonly figure: FigureControls;
   readonly friends: FriendsControls;
   readonly warehouse: WarehouseCatalogueControls;
@@ -92,10 +95,22 @@ const HotelStage = (props: HotelStageProps) => (
 const SignedInInterface = (props: HotelControls) => {
   const canBuild = followSource(props.room, (room) => room.canBuild);
   const visit = followSource(props.room, (room): RoomVisit => room.visit);
+  const isPlaying = followSource(props.snowstorm.snowstorm, (snowstorm) => snowstorm.isPlaying);
   return (
     <>
-      <HotelStage {...props} canBuild={canBuild()} visit={visit()} />
-      <HotelPanels {...props} canBuild={canBuild()} visit={visit()} />
+      <Show
+        when={isPlaying()}
+        fallback={
+          <>
+            <HotelStage {...props} canBuild={canBuild()} visit={visit()} />
+            <HotelPanels {...props} canBuild={canBuild()} visit={visit()} />
+          </>
+        }
+      >
+        <Loading>
+          <ArenaScreen controls={props.snowstorm} />
+        </Loading>
+      </Show>
       <OpenProfile {...props} />
       <OpenContributions contributions={props.contributions} />
       <OpenGroups {...props} />

@@ -64,6 +64,7 @@ const readAvatar = ({
   isAsleep: false,
   isTyping: false,
   isJumping: false,
+  arenaPose: undefined,
   position: { x, y, z },
   step: undefined,
   posture: 'stand',

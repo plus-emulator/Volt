@@ -1,7 +1,7 @@
 import type { Portrait, TurnedFigure } from '@volt/interface';
 import type { Avatar } from '@volt/world';
-import type { AssetBundle, BundleLoader } from '@volt/assets';
 import {
+  type ArtBundle,
   type AvatarEffect,
   type AvatarMarks,
   BODY_BUNDLE,
@@ -40,16 +40,20 @@ import { RecentArt } from './recent-art.ts';
 const POSTER_NAME = 'poster';
 const FACE_PREFIX = 'hd-';
 const PET_BACKDROP = 'transparent';
-const EMPTY_BUNDLE: AssetBundle = {
+const EMPTY_BUNDLE: ArtBundle = {
   description: undefined,
   palette: new Uint32Array(),
   colorIndexes: new Uint8Array(),
 };
 
+interface ArtLoader {
+  readonly load: (url: string) => Promise<ArtBundle | undefined>;
+}
+
 export interface ArtSources {
   readonly assetUrl: string;
   readonly locateBadge: (code: string) => string;
-  readonly loader: BundleLoader;
+  readonly loader: ArtLoader;
   readonly names: Promise<FurnitureNames>;
   readonly wardrobe: Promise<Wardrobe>;
   readonly badgeComposer: GroupBadgeComposer;
@@ -65,7 +69,7 @@ export class RoomArt {
   readonly loadPicture: PictureLoader;
   readonly #pictures: FurniturePictures;
   readonly #assetUrl: string;
-  readonly #loader: BundleLoader;
+  readonly #loader: ArtLoader;
   readonly #names: Promise<FurnitureNames>;
   readonly #wardrobe: Promise<Wardrobe>;
   readonly #badgeComposer: GroupBadgeComposer;
@@ -210,7 +214,7 @@ export class RoomArt {
     );
   }
 
-  async #loadBundle(directory: string, bundleName: string): Promise<AssetBundle> {
+  async #loadBundle(directory: string, bundleName: string): Promise<ArtBundle> {
     return (await this.#loader.load(`${this.#assetUrl}/${directory}/${bundleName}.volt`)) ?? EMPTY_BUNDLE;
   }
 }

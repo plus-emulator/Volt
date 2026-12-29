@@ -1,7 +1,7 @@
 import type { FurnitureFinder } from '@volt/interface';
 import type { Posture } from '@volt/world';
 
-interface FurnitureName {
+export interface FurnitureName {
   readonly className: string;
   readonly artName: string;
   readonly colorNumber: number;

@@ -1,0 +1,69 @@
+@layer components {
+  .card {
+    position: absolute;
+    inset-block-end: calc(env(safe-area-inset-bottom) + 0.5rem);
+    inset-inline-start: 0.5rem;
+    inline-size: 10.6875rem;
+    block-size: 4.5625rem;
+    background: var(--icon-own-score) no-repeat;
+  }
+
+  .face {
+    --face-width: 4rem;
+
+    position: absolute;
+    inset-block: 0.125rem;
+    inset-inline-start: 0.25rem;
+    inline-size: var(--face-width);
+
+    & [data-face] {
+      align-items: center;
+      background: none;
+    }
+
+    & canvas {
+      zoom: 1;
+    }
+  }
+
+  .energy {
+    position: absolute;
+    inset-block-start: 0.875rem;
+    inset-inline-start: 4.5625rem;
+    inline-size: 0.5rem;
+    block-size: 2.875rem;
+    content: var(--energy);
+  }
+
+  .score {
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-start: 6.25rem;
+    display: grid;
+    place-items: center;
+    inline-size: 3.5625rem;
+    block-size: 3.5625rem;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 1.5rem;
+    text-shadow: 0 0 0.1875rem #1077ac;
+
+    &[data-turn="gained"] {
+      --flash: #b7ff4b;
+
+      animation: flash 0.4s ease-out;
+    }
+
+    &[data-turn="hurt"] {
+      --flash: #ff6b5b;
+
+      animation: flash 0.4s ease-out;
+    }
+  }
+
+  @keyframes flash {
+    from {
+      background: var(--flash);
+    }
+  }
+}

@@ -16,15 +16,17 @@ interface GraphicsState {
 
 export class RoomRenderer {
   readonly #gl: WebGL2RenderingContext;
+  readonly #isSeeThrough: boolean;
   readonly #instances = new InstanceBuffer();
   #graphics: GraphicsState;
   #drawnPicture: Picture | undefined;
   #drawnCamera: Camera | undefined;
 
-  constructor(canvas: HTMLCanvasElement) {
-    const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: true });
+  constructor(canvas: HTMLCanvasElement, isSeeThrough = false) {
+    const gl = canvas.getContext('webgl2', { alpha: isSeeThrough, antialias: false, depth: false, stencil: true });
     if (!gl) throw new Error('This browser has no WebGL2');
     this.#gl = gl;
+    this.#isSeeThrough = isSeeThrough;
     this.#graphics = this.#createGraphics();
   }
 
@@ -100,7 +102,8 @@ export class RoomRenderer {
   }
 
   #chooseBackdrop(color: number): void {
-    this.#gl.clearColor(...splitColor(color), 1);
+    if (this.#isSeeThrough) this.#gl.clearColor(0, 0, 0, 0);
+    else this.#gl.clearColor(...splitColor(color), 1);
   }
 
   #chooseBlending(blendGroup: BlendGroup): void {

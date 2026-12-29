@@ -70,6 +70,7 @@ export const HotelToolbar = (props: HotelToolbarProps) => {
           <ProgressCount progress={props.progress.progress} />
         </PanelButton>
         <PanelButton name="catalogue" title="Shop" toggles={props} />
+        <PanelButton name="snowstorm" title="SnowStorm" toggles={props} />
         <Show when={isInRoom() && hasWarehouse()}>
           <PanelButton name="warehouse" title="Warehouse" toggles={props} />
         </Show>

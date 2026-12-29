@@ -6,7 +6,9 @@ import type { ProfileControls } from '../profile-controls.ts';
 import type { ProgressControls } from '../progress-controls.ts';
 import type { RoomView } from '../room-view.ts';
 import type { SafetyControls } from '../safety-controls.ts';
+import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { OpenProgress } from './open-progress.tsx';
+import { OpenSnowstorm } from './open-snowstorm.tsx';
 import type { PanelToggles } from './panel-names.ts';
 
 const EarningsPanel = lazy(() => import('../earnings-panel/earnings-panel.tsx'), { export: 'EarningsPanel' });
@@ -21,6 +23,7 @@ interface PlayerPanelsProps extends PanelToggles {
   readonly profile: ProfileControls;
   readonly progress: ProgressControls;
   readonly safety: SafetyControls;
+  readonly snowstorm: SnowstormControls;
   readonly view: RoomView;
 }
 
@@ -47,5 +50,12 @@ export const PlayerPanels = (props: PlayerPanelsProps) => (
         <SafetyPanel controls={props.safety} player={props.player} onClose={() => props.onToggle('safety')} />
       </Show>
     </Loading>
+    <OpenSnowstorm
+      controls={props.snowstorm}
+      isOpen={props.openPanels.has('snowstorm')}
+      onClose={() => {
+        if (props.openPanels.has('snowstorm')) props.onToggle('snowstorm');
+      }}
+    />
   </>
 );

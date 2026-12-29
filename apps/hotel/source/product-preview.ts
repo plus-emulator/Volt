@@ -53,7 +53,7 @@ interface PreviewOptions {
 
 export const openProductPreview = (container: Element, { artSources, findFigure }: PreviewOptions): ProductPreview => {
   const room = new Room();
-  const roomCanvas = new RoomCanvas(room, new RoomArt(artSources), () => undefined);
+  const roomCanvas = new RoomCanvas(room, new RoomArt(artSources));
   let shownProduct: StagedProduct | undefined;
 
   const showWallProduct = async (product: StagedProduct): Promise<void> => {

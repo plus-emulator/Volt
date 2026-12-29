@@ -1,0 +1,52 @@
+@layer components {
+  .offers {
+    display: grid;
+    flex: none;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 5rem;
+  }
+
+  .label {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .number {
+    color: #1077ac;
+    font-size: 1.25rem;
+  }
+
+  .choices {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    gap: 0.5rem;
+  }
+
+  .offer {
+    display: grid;
+    justify-items: center;
+    gap: 0.125rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+
+    &:hover {
+      filter: brightness(1.08);
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+      outline-offset: 0.125rem;
+    }
+  }
+
+  .picture {
+    content: var(--picture);
+  }
+}

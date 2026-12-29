@@ -1,0 +1,30 @@
+@layer components {
+  .screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: #b6dfec;
+    color: var(--color-text-on-field);
+    image-rendering: pixelated;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  .stage {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    touch-action: none;
+
+    & canvas {
+      position: relative;
+      display: block;
+      image-rendering: auto;
+    }
+
+    & img {
+      max-inline-size: none;
+      pointer-events: none;
+    }
+  }
+}

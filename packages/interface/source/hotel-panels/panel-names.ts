@@ -13,6 +13,7 @@ export type PanelName =
   | 'safety'
   | 'room'
   | 'settings'
+  | 'snowstorm'
   | 'warehouse'
   | 'wired';
 

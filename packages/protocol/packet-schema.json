@@ -672,6 +672,92 @@
       "storedFurniture": "integer",
       "takenCredits": "integer",
       "storedCredits": "integer"
+    },
+    "LobbyPlayer": {
+      "playerId": "integer",
+      "name": "string",
+      "figure": "string",
+      "gender": "string",
+      "team": "integer",
+      "level": "integer",
+      "totalScore": "integer",
+      "scoreToNextLevel": "integer"
+    },
+    "SnowstormLobby": {
+      "matchId": "integer",
+      "arenaName": "string",
+      "gameType": "integer",
+      "arenaNumber": "integer",
+      "teamCount": "integer",
+      "capacity": "integer",
+      "ownerName": "string",
+      "entryId": "integer",
+      "players": "LobbyPlayer[]"
+    },
+    "ArenaPlayer": {
+      "playerId": "integer",
+      "name": "string",
+      "figure": "string",
+      "gender": "string",
+      "team": "integer"
+    },
+    "ArenaFurniture": {
+      "className": "string",
+      "id": "integer",
+      "x": "integer",
+      "y": "integer",
+      "width": "integer",
+      "length": "integer",
+      "height": "integer",
+      "rotation": "integer",
+      "altitude": "integer",
+      "canStandOn": "boolean",
+      "state": "FurnitureState"
+    },
+    "Subturn": {
+      "events": "ArenaEvent[]"
+    },
+    "TurnReport": {
+      "turn": "integer",
+      "checksum": "integer",
+      "subturns": "Subturn[]"
+    },
+    "ContestantResult": {
+      "name": "string",
+      "playerId": "integer",
+      "figure": "string",
+      "gender": "string",
+      "score": "integer",
+      "countedScore": "integer",
+      "knockouts": "integer",
+      "timesKnockedOut": "integer",
+      "hits": "integer",
+      "hitsTaken": "integer",
+      "thrownSnowballs": "integer",
+      "madeSnowballs": "integer",
+      "takenSnowballs": "integer",
+      "hitsOnTeammates": "integer",
+      "knockoutsOfTeammates": "integer"
+    },
+    "TeamResult": {
+      "team": "integer",
+      "score": "integer",
+      "players": "ContestantResult[]"
+    },
+    "RankedContestant": {
+      "id": "integer",
+      "score": "integer",
+      "rank": "integer",
+      "name": "string",
+      "figure": "string",
+      "gender": "string"
+    },
+    "MatchOffer": {
+      "id": "integer",
+      "textKey": "string",
+      "credits": "integer",
+      "points": "integer",
+      "pointsType": "integer"
     }
   },
   "incoming": {
@@ -3371,6 +3457,249 @@
       "fields": {
         "result": "integer"
       }
+    },
+    "snowstormDescribed": {
+      "header": 3772,
+      "fields": {
+        "status": "integer",
+        "blockedSeconds": "integer",
+        "playedMatches": "integer",
+        "matchesLeft": "integer"
+      }
+    },
+    "matchesCounted": {
+      "header": 2553,
+      "fields": {
+        "gameType": "integer",
+        "matchesLeft": "integer",
+        "playedMatches": "integer"
+      }
+    },
+    "lobbyOpened": {
+      "header": 2778,
+      "fields": {
+        "lobby": "SnowstormLobby"
+      }
+    },
+    "lobbyJoined": {
+      "header": 116,
+      "fields": {
+        "lobby": "SnowstormLobby"
+      }
+    },
+    "lobbyPlayerJoined": {
+      "header": 2466,
+      "fields": {
+        "player": "LobbyPlayer",
+        "hasSwitchedTeam": "boolean"
+      }
+    },
+    "lobbyPlayerLeft": {
+      "header": 1984,
+      "fields": {
+        "playerId": "integer"
+      }
+    },
+    "arenaQueued": {
+      "header": 569,
+      "fields": {
+        "position": "integer"
+      }
+    },
+    "lobbyCountdownStarted": {
+      "header": 1719,
+      "fields": {
+        "seconds": "integer"
+      }
+    },
+    "lobbyCountdownStopped": {
+      "header": 3240,
+      "fields": {}
+    },
+    "joiningRefused": {
+      "header": 2732,
+      "fields": {
+        "reason": "integer"
+      }
+    },
+    "startingFailed": {
+      "header": 3488,
+      "fields": {
+        "reason": "integer"
+      }
+    },
+    "joiningBlocked": {
+      "header": 2353,
+      "fields": {
+        "seconds": "integer"
+      }
+    },
+    "matchPrepared": {
+      "header": 2968,
+      "fields": {
+        "lobby": "SnowstormLobby"
+      }
+    },
+    "arenaEntered": {
+      "header": 3222,
+      "fields": {
+        "gameType": "integer",
+        "arenaNumber": "integer",
+        "teamCount": "integer",
+        "players": "ArenaPlayer[]",
+        "width": "integer",
+        "length": "integer",
+        "heightmap": "string",
+        "furniture": "ArenaFurniture[]"
+      }
+    },
+    "arenaLoadingRequested": {
+      "header": 1710,
+      "fields": {
+        "gameType": "integer"
+      }
+    },
+    "arenaLoadingCounted": {
+      "header": 334,
+      "fields": {
+        "percentage": "integer",
+        "readyPlayerIds": "integer[]"
+      }
+    },
+    "matchCountdownStarted": {
+      "header": 1515,
+      "fields": {
+        "gameType": "integer",
+        "roomType": "string",
+        "seconds": "integer",
+        "objects": "ArenaRecord[]"
+      }
+    },
+    "matchStarted": {
+      "header": 2189,
+      "fields": {
+        "seconds": "integer"
+      }
+    },
+    "turnReported": {
+      "header": 3294,
+      "fields": {
+        "report": "TurnReport"
+      }
+    },
+    "arenaRestored": {
+      "header": 3270,
+      "fields": {
+        "header": "integer",
+        "secondsLeft": "integer",
+        "totalSeconds": "integer",
+        "objects": "ArenaRecord[]",
+        "footer": "integer",
+        "teamCount": "integer",
+        "report": "TurnReport"
+      }
+    },
+    "matchEnded": {
+      "header": 3070,
+      "fields": {
+        "rematchSeconds": "integer",
+        "isDeathMatch": "boolean",
+        "outcome": "integer",
+        "winningTeam": "integer",
+        "teams": "TeamResult[]",
+        "mostKnockoutsId": "integer",
+        "mostHitsId": "integer"
+      }
+    },
+    "previousRoomReturned": {
+      "header": 1315,
+      "fields": {
+        "roomId": "integer"
+      }
+    },
+    "rematchAccepted": {
+      "header": 2644,
+      "fields": {
+        "playerId": "integer"
+      }
+    },
+    "arenaSpeechHeard": {
+      "header": 827,
+      "fields": {
+        "playerId": "integer",
+        "text": "string"
+      }
+    },
+    "totalScoresListed": {
+      "header": 862,
+      "fields": {
+        "entries": "RankedContestant[]",
+        "entryCount": "integer",
+        "gameType": "integer"
+      }
+    },
+    "friendScoresListed": {
+      "header": 3628,
+      "fields": {
+        "entries": "RankedContestant[]",
+        "entryCount": "integer",
+        "gameType": "integer"
+      }
+    },
+    "weeklyScoresListed": {
+      "header": 3882,
+      "fields": {
+        "year": "integer",
+        "week": "integer",
+        "oldestWeek": "integer",
+        "weeksAgo": "integer",
+        "minutesToReset": "integer",
+        "entries": "RankedContestant[]",
+        "entryCount": "integer",
+        "gameType": "integer"
+      }
+    },
+    "weeklyFriendScoresListed": {
+      "header": 1048,
+      "fields": {
+        "year": "integer",
+        "week": "integer",
+        "oldestWeek": "integer",
+        "weeksAgo": "integer",
+        "minutesToReset": "integer",
+        "entries": "RankedContestant[]",
+        "entryCount": "integer",
+        "gameType": "integer"
+      }
+    },
+    "groupScoresListed": {
+      "header": 127,
+      "fields": {
+        "entries": "RankedContestant[]",
+        "entryCount": "integer",
+        "gameType": "integer",
+        "ownGroupId": "integer"
+      }
+    },
+    "weeklyGroupScoresListed": {
+      "header": 1461,
+      "fields": {
+        "year": "integer",
+        "week": "integer",
+        "oldestWeek": "integer",
+        "weeksAgo": "integer",
+        "minutesToReset": "integer",
+        "entries": "RankedContestant[]",
+        "entryCount": "integer",
+        "gameType": "integer",
+        "ownGroupId": "integer"
+      }
+    },
+    "matchOffersListed": {
+      "header": 3133,
+      "fields": {
+        "offers": "MatchOffer[]"
+      }
     }
   },
   "outgoing": {
@@ -5658,6 +5987,152 @@
         "posterId": "string",
         "amount": "integer",
         "reason": "string"
+      }
+    },
+    "requestSnowstorm": {
+      "header": 1866,
+      "fields": {}
+    },
+    "joinLobby": {
+      "header": 2794,
+      "fields": {}
+    },
+    "leaveLobby": {
+      "header": 2339,
+      "fields": {}
+    },
+    "reportArenaLoaded": {
+      "header": 403,
+      "fields": {
+        "percentage": "integer"
+      }
+    },
+    "leaveMatch": {
+      "header": 2750,
+      "fields": {}
+    },
+    "sayInArena": {
+      "header": 2917,
+      "fields": {
+        "text": "string"
+      }
+    },
+    "requestRematch": {
+      "header": 259,
+      "fields": {}
+    },
+    "chooseGoal": {
+      "header": 1483,
+      "fields": {
+        "x": "integer",
+        "y": "integer",
+        "turn": "integer",
+        "subturn": "integer"
+      }
+    },
+    "throwAtTile": {
+      "header": 3076,
+      "fields": {
+        "x": "integer",
+        "y": "integer",
+        "style": "integer",
+        "turn": "integer",
+        "subturn": "integer"
+      }
+    },
+    "throwAtContestant": {
+      "header": 208,
+      "fields": {
+        "contestantId": "integer",
+        "style": "integer",
+        "turn": "integer",
+        "subturn": "integer"
+      }
+    },
+    "makeSnowball": {
+      "header": 2217,
+      "fields": {
+        "turn": "integer",
+        "subturn": "integer"
+      }
+    },
+    "requestArenaState": {
+      "header": 3533,
+      "fields": {
+        "reason": "integer"
+      }
+    },
+    "requestTotalScores": {
+      "header": 3985,
+      "fields": {
+        "gameType": "integer",
+        "startRank": "integer",
+        "direction": "integer",
+        "viewSize": "integer",
+        "pageSize": "integer"
+      }
+    },
+    "requestFriendScores": {
+      "header": 2961,
+      "fields": {
+        "gameType": "integer",
+        "startRank": "integer",
+        "direction": "integer",
+        "viewSize": "integer",
+        "pageSize": "integer"
+      }
+    },
+    "requestGroupScores": {
+      "header": 1766,
+      "fields": {
+        "gameType": "integer",
+        "startRank": "integer",
+        "direction": "integer",
+        "viewSize": "integer",
+        "pageSize": "integer"
+      }
+    },
+    "requestWeeklyScores": {
+      "header": 2763,
+      "fields": {
+        "gameType": "integer",
+        "weeksAgo": "integer",
+        "startRank": "integer",
+        "direction": "integer",
+        "viewSize": "integer",
+        "pageSize": "integer"
+      }
+    },
+    "requestWeeklyFriendScores": {
+      "header": 2204,
+      "fields": {
+        "gameType": "integer",
+        "weeksAgo": "integer",
+        "startRank": "integer",
+        "direction": "integer",
+        "viewSize": "integer",
+        "pageSize": "integer"
+      }
+    },
+    "requestWeeklyGroupScores": {
+      "header": 2903,
+      "fields": {
+        "gameType": "integer",
+        "weeksAgo": "integer",
+        "startRank": "integer",
+        "direction": "integer",
+        "viewSize": "integer",
+        "pageSize": "integer"
+      }
+    },
+    "requestMatchOffers": {
+      "header": 2809,
+      "fields": {}
+    },
+    "buyMatches": {
+      "header": 1020,
+      "fields": {
+        "offerId": "integer"
       }
     }
   }

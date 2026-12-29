@@ -16,7 +16,7 @@ import type { ArtSources } from './room-art.ts';
 import type { RoomStage } from './room-stage.ts';
 import { openFloorPreview } from './floor-preview.ts';
 import { createShopControls } from './shop-controls.ts';
-import { createWiredControls } from './wired-controls.ts';
+import { createSnowstormControls } from './snowstorm-controls.ts';
 import { createWiredToolControls } from './wired-tool-controls.ts';
 
 export interface ControlSources {
@@ -68,6 +68,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
   const badges = createBadgeControls({ badges: world.badges, session, ...artSources });
   const shopControls = createShopControls(sources, { badges, groups, loadPetNames: companions.loadPetNames });
   const preferences = createPreferenceControls(session, settings);
+  const profile = createProfileControls(sources);
   return {
     announcements: createAnnouncementControls(sources),
     avatar: session.avatar,
@@ -95,17 +96,17 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     picking: stage.picking,
     player: world.player,
     preferences,
-    profile: createProfileControls(sources),
     ...createOpinionControls(sources),
+    profile,
     room: world.room,
     safety: createSafetyControls(sources),
     selection: stage.selection,
     progress: createProgressControls(sources, { badges, shop: shopControls.shop }),
     ...shopControls,
+    snowstorm: createSnowstormControls(sources, { groups, profile, shop: shopControls.shop }),
     staff: { desk: world.staffDesk, commands: session.staff },
     trade: { trade: world.trade, commands: session.trade },
     view: stage.view,
-    wired: createWiredControls(session.wired, world.player),
     ...createWiredToolControls(sources, preferences),
   };
 };

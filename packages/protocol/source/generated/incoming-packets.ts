@@ -1,3 +1,5 @@
+import type { ArenaEvent } from '../arena-event.ts';
+import type { ArenaRecord } from '../arena-record.ts';
 import type { AvatarDetails } from '../avatar-details.ts';
 import type { CatalogueProduct } from '../catalogue-product.ts';
 import type { CataloguePromotion } from '../catalogue-promotion.ts';
@@ -793,6 +795,102 @@ export interface Transaction {
   readonly storedFurniture: number;
   readonly takenCredits: number;
   readonly storedCredits: number;
+}
+
+export interface LobbyPlayer {
+  readonly playerId: number;
+  readonly name: string;
+  readonly figure: string;
+  readonly gender: string;
+  readonly team: number;
+  readonly level: number;
+  readonly totalScore: number;
+  readonly scoreToNextLevel: number;
+}
+
+export interface SnowstormLobby {
+  readonly matchId: number;
+  readonly arenaName: string;
+  readonly gameType: number;
+  readonly arenaNumber: number;
+  readonly teamCount: number;
+  readonly capacity: number;
+  readonly ownerName: string;
+  readonly entryId: number;
+  readonly players: readonly LobbyPlayer[];
+}
+
+export interface ArenaPlayer {
+  readonly playerId: number;
+  readonly name: string;
+  readonly figure: string;
+  readonly gender: string;
+  readonly team: number;
+}
+
+export interface ArenaFurniture {
+  readonly className: string;
+  readonly id: number;
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly length: number;
+  readonly height: number;
+  readonly rotation: number;
+  readonly altitude: number;
+  readonly canStandOn: boolean;
+  readonly state: FurnitureState;
+}
+
+export interface Subturn {
+  readonly events: readonly ArenaEvent[];
+}
+
+export interface TurnReport {
+  readonly turn: number;
+  readonly checksum: number;
+  readonly subturns: readonly Subturn[];
+}
+
+export interface ContestantResult {
+  readonly name: string;
+  readonly playerId: number;
+  readonly figure: string;
+  readonly gender: string;
+  readonly score: number;
+  readonly countedScore: number;
+  readonly knockouts: number;
+  readonly timesKnockedOut: number;
+  readonly hits: number;
+  readonly hitsTaken: number;
+  readonly thrownSnowballs: number;
+  readonly madeSnowballs: number;
+  readonly takenSnowballs: number;
+  readonly hitsOnTeammates: number;
+  readonly knockoutsOfTeammates: number;
+}
+
+export interface TeamResult {
+  readonly team: number;
+  readonly score: number;
+  readonly players: readonly ContestantResult[];
+}
+
+export interface RankedContestant {
+  readonly id: number;
+  readonly score: number;
+  readonly rank: number;
+  readonly name: string;
+  readonly figure: string;
+  readonly gender: string;
+}
+
+export interface MatchOffer {
+  readonly id: number;
+  readonly textKey: string;
+  readonly credits: number;
+  readonly points: number;
+  readonly pointsType: number;
 }
 
 export interface LoginAcceptedPacket {
@@ -3177,6 +3275,219 @@ export interface SandboxFurnitureAnsweredPacket {
   readonly result: number;
 }
 
+export interface SnowstormDescribedPacket {
+  readonly kind: 'snowstormDescribed';
+  readonly status: number;
+  readonly blockedSeconds: number;
+  readonly playedMatches: number;
+  readonly matchesLeft: number;
+}
+
+export interface MatchesCountedPacket {
+  readonly kind: 'matchesCounted';
+  readonly gameType: number;
+  readonly matchesLeft: number;
+  readonly playedMatches: number;
+}
+
+export interface LobbyOpenedPacket {
+  readonly kind: 'lobbyOpened';
+  readonly lobby: SnowstormLobby;
+}
+
+export interface LobbyJoinedPacket {
+  readonly kind: 'lobbyJoined';
+  readonly lobby: SnowstormLobby;
+}
+
+export interface LobbyPlayerJoinedPacket {
+  readonly kind: 'lobbyPlayerJoined';
+  readonly player: LobbyPlayer;
+  readonly hasSwitchedTeam: boolean;
+}
+
+export interface LobbyPlayerLeftPacket {
+  readonly kind: 'lobbyPlayerLeft';
+  readonly playerId: number;
+}
+
+export interface ArenaQueuedPacket {
+  readonly kind: 'arenaQueued';
+  readonly position: number;
+}
+
+export interface LobbyCountdownStartedPacket {
+  readonly kind: 'lobbyCountdownStarted';
+  readonly seconds: number;
+}
+
+export interface LobbyCountdownStoppedPacket {
+  readonly kind: 'lobbyCountdownStopped';
+}
+
+export interface JoiningRefusedPacket {
+  readonly kind: 'joiningRefused';
+  readonly reason: number;
+}
+
+export interface StartingFailedPacket {
+  readonly kind: 'startingFailed';
+  readonly reason: number;
+}
+
+export interface JoiningBlockedPacket {
+  readonly kind: 'joiningBlocked';
+  readonly seconds: number;
+}
+
+export interface MatchPreparedPacket {
+  readonly kind: 'matchPrepared';
+  readonly lobby: SnowstormLobby;
+}
+
+export interface ArenaEnteredPacket {
+  readonly kind: 'arenaEntered';
+  readonly gameType: number;
+  readonly arenaNumber: number;
+  readonly teamCount: number;
+  readonly players: readonly ArenaPlayer[];
+  readonly width: number;
+  readonly length: number;
+  readonly heightmap: string;
+  readonly furniture: readonly ArenaFurniture[];
+}
+
+export interface ArenaLoadingRequestedPacket {
+  readonly kind: 'arenaLoadingRequested';
+  readonly gameType: number;
+}
+
+export interface ArenaLoadingCountedPacket {
+  readonly kind: 'arenaLoadingCounted';
+  readonly percentage: number;
+  readonly readyPlayerIds: readonly number[];
+}
+
+export interface MatchCountdownStartedPacket {
+  readonly kind: 'matchCountdownStarted';
+  readonly gameType: number;
+  readonly roomType: string;
+  readonly seconds: number;
+  readonly objects: readonly ArenaRecord[];
+}
+
+export interface MatchStartedPacket {
+  readonly kind: 'matchStarted';
+  readonly seconds: number;
+}
+
+export interface TurnReportedPacket {
+  readonly kind: 'turnReported';
+  readonly report: TurnReport;
+}
+
+export interface ArenaRestoredPacket {
+  readonly kind: 'arenaRestored';
+  readonly header: number;
+  readonly secondsLeft: number;
+  readonly totalSeconds: number;
+  readonly objects: readonly ArenaRecord[];
+  readonly footer: number;
+  readonly teamCount: number;
+  readonly report: TurnReport;
+}
+
+export interface MatchEndedPacket {
+  readonly kind: 'matchEnded';
+  readonly rematchSeconds: number;
+  readonly isDeathMatch: boolean;
+  readonly outcome: number;
+  readonly winningTeam: number;
+  readonly teams: readonly TeamResult[];
+  readonly mostKnockoutsId: number;
+  readonly mostHitsId: number;
+}
+
+export interface PreviousRoomReturnedPacket {
+  readonly kind: 'previousRoomReturned';
+  readonly roomId: number;
+}
+
+export interface RematchAcceptedPacket {
+  readonly kind: 'rematchAccepted';
+  readonly playerId: number;
+}
+
+export interface ArenaSpeechHeardPacket {
+  readonly kind: 'arenaSpeechHeard';
+  readonly playerId: number;
+  readonly text: string;
+}
+
+export interface TotalScoresListedPacket {
+  readonly kind: 'totalScoresListed';
+  readonly entries: readonly RankedContestant[];
+  readonly entryCount: number;
+  readonly gameType: number;
+}
+
+export interface FriendScoresListedPacket {
+  readonly kind: 'friendScoresListed';
+  readonly entries: readonly RankedContestant[];
+  readonly entryCount: number;
+  readonly gameType: number;
+}
+
+export interface WeeklyScoresListedPacket {
+  readonly kind: 'weeklyScoresListed';
+  readonly year: number;
+  readonly week: number;
+  readonly oldestWeek: number;
+  readonly weeksAgo: number;
+  readonly minutesToReset: number;
+  readonly entries: readonly RankedContestant[];
+  readonly entryCount: number;
+  readonly gameType: number;
+}
+
+export interface WeeklyFriendScoresListedPacket {
+  readonly kind: 'weeklyFriendScoresListed';
+  readonly year: number;
+  readonly week: number;
+  readonly oldestWeek: number;
+  readonly weeksAgo: number;
+  readonly minutesToReset: number;
+  readonly entries: readonly RankedContestant[];
+  readonly entryCount: number;
+  readonly gameType: number;
+}
+
+export interface GroupScoresListedPacket {
+  readonly kind: 'groupScoresListed';
+  readonly entries: readonly RankedContestant[];
+  readonly entryCount: number;
+  readonly gameType: number;
+  readonly ownGroupId: number;
+}
+
+export interface WeeklyGroupScoresListedPacket {
+  readonly kind: 'weeklyGroupScoresListed';
+  readonly year: number;
+  readonly week: number;
+  readonly oldestWeek: number;
+  readonly weeksAgo: number;
+  readonly minutesToReset: number;
+  readonly entries: readonly RankedContestant[];
+  readonly entryCount: number;
+  readonly gameType: number;
+  readonly ownGroupId: number;
+}
+
+export interface MatchOffersListedPacket {
+  readonly kind: 'matchOffersListed';
+  readonly offers: readonly MatchOffer[];
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -3508,4 +3819,35 @@ export type IncomingPacket =
   | ContractShownPacket
   | ContractAnsweredPacket
   | TransactionsListedPacket
-  | SandboxFurnitureAnsweredPacket;
+  | SandboxFurnitureAnsweredPacket
+  | SnowstormDescribedPacket
+  | MatchesCountedPacket
+  | LobbyOpenedPacket
+  | LobbyJoinedPacket
+  | LobbyPlayerJoinedPacket
+  | LobbyPlayerLeftPacket
+  | ArenaQueuedPacket
+  | LobbyCountdownStartedPacket
+  | LobbyCountdownStoppedPacket
+  | JoiningRefusedPacket
+  | StartingFailedPacket
+  | JoiningBlockedPacket
+  | MatchPreparedPacket
+  | ArenaEnteredPacket
+  | ArenaLoadingRequestedPacket
+  | ArenaLoadingCountedPacket
+  | MatchCountdownStartedPacket
+  | MatchStartedPacket
+  | TurnReportedPacket
+  | ArenaRestoredPacket
+  | MatchEndedPacket
+  | PreviousRoomReturnedPacket
+  | RematchAcceptedPacket
+  | ArenaSpeechHeardPacket
+  | TotalScoresListedPacket
+  | FriendScoresListedPacket
+  | WeeklyScoresListedPacket
+  | WeeklyFriendScoresListedPacket
+  | GroupScoresListedPacket
+  | WeeklyGroupScoresListedPacket
+  | MatchOffersListedPacket;

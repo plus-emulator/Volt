@@ -13,12 +13,19 @@ const NO_PLAYER = 0;
 const findExcess = (place: number, size: number): number =>
   place - Math.min(Math.max(place, size * EDGE_SHARE), size * (1 - EDGE_SHARE));
 
+interface CanvasOptions {
+  readonly onCameraMove?: (cameraShift: Point) => void;
+  readonly zoom?: number;
+  readonly isSeeThrough?: boolean;
+}
+
 export class RoomCanvas {
   readonly element = document.createElement('canvas');
   readonly scene: RoomScene;
   readonly #room: Room;
   readonly #renderer: RoomRenderer;
-  readonly #onCameraMove: (cameraShift: Point) => void;
+  readonly #onCameraMove: CanvasOptions['onCameraMove'];
+  readonly #zoom: number | undefined;
   readonly #fitter = new ResizeObserver(() => this.#fit());
   readonly #schedule = new DrawSchedule((now) => this.#draw(now));
   readonly #followers = new Set<() => void>();
@@ -27,12 +34,13 @@ export class RoomCanvas {
   #keptPoint: Point | undefined;
   #cssPixelsPerPixel = 1;
 
-  constructor(room: Room, art: RoomArt, onCameraMove: (cameraShift: Point) => void) {
+  constructor(room: Room, art: RoomArt, { isSeeThrough = false, onCameraMove, zoom }: CanvasOptions = {}) {
     this.element.className = 'roomCanvas';
     this.#room = room;
     this.#onCameraMove = onCameraMove;
+    this.#zoom = zoom;
     this.scene = new RoomScene(room, art, this.#schedule.request);
-    this.#renderer = new RoomRenderer(this.element);
+    this.#renderer = new RoomRenderer(this.element, isSeeThrough);
     room.subscribe(({ kind }) => {
       if (kind === 'cleared') this.#leaveRoom(art);
     });
@@ -148,7 +156,7 @@ export class RoomCanvas {
 
   #fit(): void {
     const { clientHeight = 0, clientWidth = 0 } = this.element.parentElement ?? {};
-    this.#cssPixelsPerPixel = Math.max(1, Math.round(devicePixelRatio)) / devicePixelRatio;
+    this.#cssPixelsPerPixel = this.#zoom ?? Math.max(1, Math.round(devicePixelRatio)) / devicePixelRatio;
     this.#renderer.resize(
       Math.ceil(clientWidth / this.#cssPixelsPerPixel),
       Math.ceil(clientHeight / this.#cssPixelsPerPixel),
@@ -163,7 +171,7 @@ export class RoomCanvas {
     this.#followKeptPlayer();
     const camera = this.#placeCamera();
     this.#renderer.draw(this.scene, camera);
-    this.#onCameraMove({ x: camera.x * this.#cssPixelsPerPixel, y: camera.y * this.#cssPixelsPerPixel });
+    this.#onCameraMove?.({ x: camera.x * this.#cssPixelsPerPixel, y: camera.y * this.#cssPixelsPerPixel });
     for (const follow of this.#followers) follow();
     return this.scene.nextChangeAt;
   }

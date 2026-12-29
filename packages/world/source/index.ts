@@ -1,6 +1,13 @@
 export { type Achievement, countReachedLevels } from './achievement.ts';
 export { type Announcement, Announcements, type HotelMessage } from './announcements.ts';
-export { type Avatar, type AvatarPlacement, type Expression, findPlayerAvatar, type Posture } from './avatar.ts';
+export {
+  type ArenaPose,
+  type Avatar,
+  type AvatarPlacement,
+  type Expression,
+  findPlayerAvatar,
+  type Posture,
+} from './avatar.ts';
 export { type Backdrop, type BackdropTone, mixTone, readBackdrop } from './backdrop.ts';
 export { readBadgeDisplay } from './badge-display.ts';
 export type { RankedPlayer, RankingScope } from './badge-ranking.ts';
@@ -200,6 +207,10 @@ export type {
   Speech,
 } from './room-change.ts';
 export type { NewRoom, RoomBasics, RoomSettings, RoomSettingsDraft } from './room-settings.ts';
+export * from './snowstorm.ts';
+export type { ArenaEvent, ArenaFurniture, ArenaPlan, ArenaRecord, TurnReport } from './snowstorm-arena.ts';
+export type * from './snowstorm-match.ts';
+export * from './snowstorm-ranking.ts';
 export { type SoundCue, SoundCues } from './sound-cues.ts';
 export {
   type ChatRecordLine,

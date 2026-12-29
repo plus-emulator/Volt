@@ -287,3 +287,19 @@ Use these words in names. Do not use the words in the last column for the same t
 | nest            | Furniture in which two pets breed                  | breeding box       |
 | effect          | A look around an avatar that lasts for some time   | enable, FX         |
 | effect stage    | One effect in a short row, such as a splash        | phase              |
+| SnowStorm       | The snowball game between a blue and a red team    | SnowWar            |
+| match           | One round of SnowStorm, from countdown to result   | game, session      |
+| match offer     | A number of matches a player can buy               | tokens             |
+| lobby           | Where players wait until a match starts            | waiting room       |
+| arena           | The place in which a match is played               | level, field       |
+| contestant      | A player in a match, as a figure in the arena      | avatar, actor      |
+| turn            | A step of 150 ms that the hotel confirms           | tick, round        |
+| subturn         | A third of a turn, the shortest step in a match    | frame, tick        |
+| hit points      | How many hits a contestant still takes, 0 to 5     | health, lives      |
+| knockout        | The hit that takes the last hit point              | kill               |
+| lob             | A throw in an arc, over obstacles                  | high throw         |
+| pile            | Furniture with a few snowballs to take             | stack              |
+| machine         | Furniture that makes snowballs to take             | dispenser          |
+| ray gun         | Furniture that fires seven snowballs at once       | cannon             |
+| rematch         | Another match for the same players                 | replay             |
+| match ranking   | The best SnowStorm scores by week or of all time   | leaderboard        |

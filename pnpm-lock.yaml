@@ -233,6 +233,9 @@ importers:
       '@volt/session':
         specifier: workspace:*
         version: link:../../packages/session
+      '@volt/snowstorm':
+        specifier: workspace:*
+        version: link:../../packages/snowstorm
       '@volt/sound':
         specifier: workspace:*
         version: link:../../packages/sound
@@ -325,6 +328,12 @@ importers:
       '@volt/protocol':
         specifier: workspace:*
         version: link:../protocol
+      '@volt/world':
+        specifier: workspace:*
+        version: link:../world
+
+  packages/snowstorm:
+    dependencies:
       '@volt/world':
         specifier: workspace:*
         version: link:../world

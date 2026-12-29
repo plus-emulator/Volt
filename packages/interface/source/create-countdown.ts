@@ -2,19 +2,22 @@ import { type Accessor, createEffect, createSignal } from 'solid-js';
 
 const MILLISECONDS_PER_SECOND = 1000;
 
-const countSeconds = (endsAt: number): number =>
-  Math.max(0, Math.ceil((endsAt - Date.now()) / MILLISECONDS_PER_SECOND));
+const countSeconds = (endsAt: number | undefined): number =>
+  Math.max(0, Math.ceil(((endsAt ?? 0) - performance.now()) / MILLISECONDS_PER_SECOND));
 
-export const createCountdown = (readEnd: () => number | undefined): Accessor<number> => {
+export const createCountdown = (readEnd: Accessor<number | undefined>): Accessor<number> => {
   const [secondsLeft, setSecondsLeft] = createSignal(0);
-  createEffect(readEnd, (endsAt = 0) => {
-    const update = (): void => {
-      setSecondsLeft(countSeconds(endsAt));
-      if (countSeconds(endsAt) === 0) clearInterval(timer);
+  createEffect(readEnd, (endsAt) => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const tick = (): void => {
+      const seconds = countSeconds(endsAt);
+      setSecondsLeft(seconds);
+      if (seconds === 0 || endsAt === undefined) return;
+      const nextTickAt = endsAt - (seconds - 1) * MILLISECONDS_PER_SECOND;
+      timer = setTimeout(tick, nextTickAt - performance.now());
     };
-    const timer = setInterval(update, MILLISECONDS_PER_SECOND);
-    update();
-    return () => clearInterval(timer);
+    tick();
+    return () => clearTimeout(timer);
   });
   return secondsLeft;
 };

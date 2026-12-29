@@ -8,6 +8,7 @@ export interface RegionPose {
   readonly shiftX: number;
   readonly shiftY: number;
   readonly turn: number;
+  readonly isHidden: boolean;
   readonly partId: string;
   readonly replacedParts: ReadonlyMap<string, string>;
 }
@@ -70,6 +71,7 @@ export const STANDING: RegionPose = {
   shiftX: 0,
   shiftY: 0,
   turn: 0,
+  isHidden: false,
   partId: '',
   replacedParts: new Map(),
 };

@@ -32,11 +32,11 @@ const ROOM_POLLS_PACKET_APPLIERS: PacketAppliers<RoomPolls> = {
         followUps: followUps.map(readQuestion),
       })),
     }),
-  quickPollStarted: (roomPolls, { milliseconds, questionId, text }) =>
+  quickPollStarted: (roomPolls, { milliseconds, questionId, text }, now) =>
     roomPolls.showQuickPoll({
       questionId,
       text,
-      endsAt: Date.now() + milliseconds,
+      endsAt: now + milliseconds,
       counts: { yes: 0, no: 0 },
       votes: new Map(),
     }),

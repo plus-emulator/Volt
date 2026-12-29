@@ -1,0 +1,49 @@
+@layer components {
+  .board {
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-end: 0.5rem;
+    inline-size: 11.75rem;
+    block-size: 9.1875rem;
+    background: var(--icon-scoreboard) no-repeat;
+    color: #fff;
+    font-size: 1.25rem;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .blue,
+  .red {
+    position: absolute;
+    inset-block-start: 2.75rem;
+    inline-size: 3.5rem;
+  }
+
+  .blue {
+    inset-inline-start: 1.8125rem;
+    text-shadow:
+      0 0 0.1875rem #1077ac,
+      0 0 0.1875rem #1077ac;
+  }
+
+  .red {
+    inset-inline-start: 6.5rem;
+    text-shadow:
+      0 0 0.1875rem #c93c2e,
+      0 0 0.1875rem #c93c2e;
+  }
+
+  .time {
+    position: absolute;
+    inset-block-end: 0.875rem;
+    inset-inline: 0;
+    color: #1077ac;
+    font-size: 1.625rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: bold;
+
+    &[data-hurry] {
+      color: #c93c2e;
+    }
+  }
+}

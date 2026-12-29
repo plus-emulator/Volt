@@ -20,6 +20,7 @@ import type {
   PluginMessages,
   Preferences,
   Profile,
+  Snowstorm,
   StaffDesk,
   Purse,
   Recycler,
@@ -72,6 +73,7 @@ export interface HotelWorld
   readonly pluginMessages: PluginMessages;
   readonly preferences: Preferences;
   readonly profile: Profile;
+  readonly snowstorm: Snowstorm;
   readonly staffDesk: StaffDesk;
   readonly purse: Purse;
   readonly recycler: Recycler;

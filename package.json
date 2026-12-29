@@ -19,6 +19,7 @@
     "pack:panel-art": "node tools/asset-packer/source/pack-panel-art.ts",
     "pack:photo-effects": "node tools/asset-packer/source/pack-photo-effects.ts",
     "pack:habbicons": "node tools/asset-packer/source/pack-habbicons.ts",
+    "pack:snowstorm": "node tools/asset-packer/source/pack-snowstorm.ts",
     "build:plugins": "node tools/plugin-builder/source/build-plugins.ts",
     "generate:messages": "node tools/plugin-builder/source/generate-messages.ts",
     "generate:protocol": "node tools/protocol-generator/source/generate-protocol.ts",

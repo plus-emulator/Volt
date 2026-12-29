@@ -1,0 +1,24 @@
+@layer components {
+  .stage {
+    display: grid;
+    flex: 1;
+    place-items: center;
+    min-block-size: 10.5rem;
+  }
+
+  .film {
+    background: var(--film) 0 0 no-repeat;
+    animation: play-film calc(var(--frame-count) * 0.5s) steps(var(--frame-count)) infinite;
+  }
+
+  .text {
+    min-block-size: 3.5rem;
+    text-align: center;
+  }
+
+  @keyframes play-film {
+    to {
+      background-position: 0 var(--film-length);
+    }
+  }
+}

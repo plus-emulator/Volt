@@ -23,6 +23,7 @@ export const poseAvatar = ({ figure, kind }: Pick<Avatar, 'figure' | 'kind'>): A
   isJumping: false,
   isRidden: false,
   canBreed: false,
+  arenaPose: undefined,
   position: { x: 0, y: 0, z: 0 },
   step: undefined,
   posture: 'stand',

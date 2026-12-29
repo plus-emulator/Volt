@@ -84,6 +84,7 @@ export const SKIN_ICONS: readonly SkinIcon[] = [
   { name: 'navigator', sheet: 'bottom_bar_navigator' },
   { name: 'progress', sheet: 'bottom_bar_progression' },
   { name: 'catalogue', sheet: 'bottom_bar_shop' },
+  { name: 'snowstorm', sheet: 'bottom_bar_games' },
   { name: 'warehouse', sheet: 'bottom_bar_buildersclub' },
   { name: 'inventory', sheet: 'bottom_bar_inventory' },
   { name: 'camera', sheet: 'bottom_bar_camera' },

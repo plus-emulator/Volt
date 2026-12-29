@@ -11,7 +11,9 @@ import {
   encodeShareWiredAddons,
 } from '@volt/protocol';
 import type { Wired, WiredBox, WiredCategory, WiredSettings } from '@volt/world';
+import type { HotelWorld } from './hotel-world.ts';
 import type { PacketSender } from './packet-sender.ts';
+import { WiredToolCommands } from './wired-tool-commands.ts';
 
 type SavedWired = WiredSettings & Pick<WiredBox, 'furnitureId'>;
 
@@ -26,10 +28,12 @@ const SAVE_ENCODERS: Readonly<Record<WiredCategory, (saved: SavedWired) => Uint8
 
 export class WiredCommands {
   readonly wired: Wired;
+  readonly tools: WiredToolCommands;
   readonly #send: PacketSender;
 
-  constructor(wired: Wired, send: PacketSender) {
-    this.wired = wired;
+  constructor(world: Pick<HotelWorld, 'wired' | 'wiredChests' | 'wiredMenu'>, send: PacketSender) {
+    this.wired = world.wired;
+    this.tools = new WiredToolCommands(world, send);
     this.#send = send;
   }
 

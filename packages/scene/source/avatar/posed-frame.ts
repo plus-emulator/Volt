@@ -25,6 +25,7 @@ const readPose = ({ action, base, dd, dx, dy, frame, items }: JsonObject): Regio
   shiftX: readNumber(dx, 0),
   shiftY: readNumber(dy, 0),
   turn: readNumber(dd, 0),
+  isHidden: false,
   partId: readText(base, ''),
   replacedParts: new Map(readObjects(items).map((item) => [readText(item['id'], ''), readText(item['base'], '')])),
 });

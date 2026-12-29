@@ -1,10 +1,10 @@
 import type { SpriteOwner, TouchedFurniture } from '@volt/scene';
 import type { FurnitureReference, Room, Tile } from '@volt/world';
+import { followGesture, type Gesture } from './pointer-gesture.ts';
 import type { RoomBuilder } from './room-builder.ts';
 import type { RoomCanvas } from './room-canvas.ts';
 import type { RoomPicker } from './room-picker.ts';
 
-const CLICK_TOLERANCE = 4;
 const MILLISECONDS_BETWEEN_TURNS = 150;
 
 interface PointerOptions {
@@ -16,12 +16,6 @@ interface PointerOptions {
   readonly useFurniture: (furniture: TouchedFurniture) => void;
   readonly pressFurniture: (furniture: TouchedFurniture) => void;
   readonly select: (owner: SpriteOwner | undefined) => void;
-}
-
-interface Gesture {
-  readonly move: (event: PointerEvent) => void;
-  readonly finish: (event: PointerEvent, isClick: boolean) => void;
-  readonly cancel?: () => void;
 }
 
 export class RoomPointer {
@@ -51,27 +45,7 @@ export class RoomPointer {
   #press(start: PointerEvent): void {
     const { element } = this.#options.roomCanvas;
     const gesture = this.#startCarrying(start) ?? this.#startArea(start) ?? this.#startPanning(start);
-    const press = new AbortController();
-    const { signal } = press;
-    element.setPointerCapture(start.pointerId);
-    element.addEventListener('pointermove', (event) => gesture.move(event), { signal });
-    element.addEventListener(
-      'pointerup',
-      (event) => {
-        press.abort();
-        const distance = Math.hypot(event.clientX - start.clientX, event.clientY - start.clientY);
-        gesture.finish(event, distance < CLICK_TOLERANCE);
-      },
-      { signal },
-    );
-    element.addEventListener(
-      'pointercancel',
-      () => {
-        press.abort();
-        gesture.cancel?.();
-      },
-      { signal },
-    );
+    followGesture(element, start, gesture);
   }
 
   #startCarrying(start: PointerEvent): Gesture | undefined {

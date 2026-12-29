@@ -1,0 +1,10 @@
+@layer components {
+  .rows {
+    flex: 1;
+    min-block-size: 8rem;
+  }
+
+  .reset {
+    text-align: center;
+  }
+}

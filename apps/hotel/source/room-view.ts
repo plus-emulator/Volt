@@ -12,7 +12,7 @@ export const createRoomView = (
   art: RoomArt,
 ): { readonly roomCanvas: RoomCanvas; readonly view: RoomView } => {
   const [cameraShift, setCameraShift] = createSignal<Point>({ x: 0, y: 0 }, { equals: isSamePoint });
-  const roomCanvas = new RoomCanvas(room, art, setCameraShift);
+  const roomCanvas = new RoomCanvas(room, art, { onCameraMove: setCameraShift });
   return {
     roomCanvas,
     view: {

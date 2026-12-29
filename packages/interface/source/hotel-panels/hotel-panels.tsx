@@ -21,6 +21,7 @@ import type { ProfileControls } from '../profile-controls.ts';
 import type { ProgressControls } from '../progress-controls.ts';
 import type { RoomReputationControls } from '../room-reputation-controls.ts';
 import type { SafetyControls } from '../safety-controls.ts';
+import type { SnowstormControls } from '../snowstorm-controls.ts';
 import type { StaffControls } from '../staff-controls.ts';
 import type { RoomSelection } from '../room-selection.ts';
 import type { RoomView } from '../room-view.ts';
@@ -64,6 +65,7 @@ interface HotelPanelsProps {
   readonly reputation: RoomReputationControls;
   readonly room: Room;
   readonly safety: SafetyControls;
+  readonly snowstorm: SnowstormControls;
   readonly staff: StaffControls;
   readonly selection: RoomSelection;
   readonly shop: CatalogueControls;

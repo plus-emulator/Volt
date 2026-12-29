@@ -1,0 +1,68 @@
+@layer components {
+  .rack {
+    position: absolute;
+    inset-block-start: 5.25rem;
+    inset-inline-start: 0.5rem;
+    inline-size: 3.5625rem;
+  }
+
+  .places {
+    position: relative;
+    display: grid;
+    gap: 0.4375rem;
+    box-sizing: border-box;
+    block-size: 12.625rem;
+    padding: 0.875rem;
+    background: var(--icon-snowball-rack) no-repeat;
+  }
+
+  .place {
+    inline-size: 1.8125rem;
+    block-size: 1.8125rem;
+
+    &[data-content="filled"],
+    &[data-content="growing"] {
+      background: var(--icon-snowball) no-repeat;
+    }
+
+    &[data-content="growing"] {
+      animation: grow-snowball 1s linear both;
+    }
+  }
+
+  .places[data-empty] .place {
+    border-radius: 50%;
+    animation: warn-empty 0.4s ease-out;
+  }
+
+  .make {
+    display: block;
+    inline-size: 3.5625rem;
+    block-size: 3.625rem;
+    padding: 0;
+    border: 0;
+    background: var(--icon-make-snowball) no-repeat;
+    cursor: pointer;
+    touch-action: none;
+
+    &:active {
+      background-image: var(--icon-make-snowball-pressed);
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+    }
+  }
+
+  @keyframes grow-snowball {
+    from {
+      scale: 0.1;
+    }
+  }
+
+  @keyframes warn-empty {
+    from {
+      background: #ff4b4b;
+    }
+  }
+}

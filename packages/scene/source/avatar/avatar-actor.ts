@@ -1,6 +1,7 @@
 import { type Avatar, type Expression, isMoving, isRiding, locate, type Position, type Speech } from '@volt/world';
 import { CLOCK_FRAMES_PER_POSE, findFrameStart, readClockFrame } from '../animation-clock.ts';
 import type { Sprite, SpriteImage } from '../sprite.ts';
+import { poseInArena } from './arena-pose.ts';
 import { type AvatarEffect, listEffectFrames } from './avatar-effect.ts';
 import { AvatarHabbicon } from './avatar-habbicon.ts';
 import { type AvatarMarks, findNapChange, placeHeart, placeNapMark, placeTypingMark } from './avatar-marks.ts';
@@ -16,6 +17,8 @@ import { type PosedFrame, STILL_FRAME } from './posed-frame.ts';
 import type { EquippedFigure } from './wardrobe.ts';
 
 const DIRECTION_COUNT = 8;
+
+const countPoses = (now: number): number => Math.floor(readClockFrame(now) / CLOCK_FRAMES_PER_POSE);
 
 export class AvatarActor {
   readonly #mood = new AvatarMood();
@@ -106,7 +109,7 @@ export class AvatarActor {
       this.#nextChangeAt = Number.POSITIVE_INFINITY;
       return;
     }
-    const frameNumber = Math.floor(readClockFrame(now) / CLOCK_FRAMES_PER_POSE);
+    const frameNumber = countPoses(now);
     const danceFrame = this.#findDanceFrame(frameNumber);
     const effectFrames = this.#listEffectFrames();
     const effectFrame = effectFrames[frameNumber % effectFrames.length] ?? STILL_FRAME;
@@ -154,12 +157,16 @@ export class AvatarActor {
 
   #pose(frameNumber: number, now: number, effectFrame: PosedFrame): BodyPose {
     const { startedAt } = this.#mood.expression ?? {};
-    const startFrame = startedAt === undefined ? 0 : Math.floor(readClockFrame(startedAt) / CLOCK_FRAMES_PER_POSE);
-    return poseActions({
+    const startFrame = startedAt === undefined ? 0 : countPoses(startedAt);
+    const body = poseActions({
       actions: this.#mood.listActions(this.#avatar, now, frameNumber),
       frameNumber: frameNumber - startFrame,
       effectRegions: effectFrame.regions,
     });
+    const { arenaPose, bodyRotation: direction } = this.#avatar;
+    return arenaPose
+      ? poseInArena(body, arenaPose, { direction, elapsedFrames: countPoses(now) - countPoses(arenaPose.startedAt) })
+      : body;
   }
 
   #updateMood(now: number): void {

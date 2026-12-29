@@ -1,0 +1,54 @@
+@layer components {
+  .shade {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 0.5rem;
+    background: rgb(16 60 90 / 45%);
+  }
+
+  .card {
+    display: grid;
+    gap: 0.75rem;
+    box-sizing: border-box;
+    inline-size: min(36rem, 100%);
+    max-block-size: 100%;
+    padding: 0.75rem;
+    border: 0.125rem solid #fff;
+    border-radius: 0.75rem;
+    background: #dcf3f8;
+    overflow-y: auto;
+  }
+
+  .title {
+    margin: 0;
+    color: #1077ac;
+    font-size: 1.5rem;
+    text-align: center;
+  }
+
+  .teams {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 0.75rem;
+  }
+
+  .awards,
+  .commands {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  .award {
+    display: grid;
+    justify-items: center;
+    gap: 0.25rem;
+  }
+
+  .commands {
+    gap: 0.5rem;
+  }
+}

@@ -2,6 +2,12 @@ import type { Movement } from './movement.ts';
 
 export type Posture = 'stand' | 'walk' | 'sit' | 'lay';
 
+export interface ArenaPose {
+  readonly activity: 'standing' | 'running' | 'throwing' | 'making' | 'stunned';
+  readonly startedAt: number;
+  readonly isShielded: boolean;
+}
+
 export interface AvatarPlacement extends Movement {
   readonly posture: Posture;
   readonly postureHeight: number;
@@ -33,6 +39,7 @@ export interface Avatar extends AvatarPlacement {
   readonly isJumping: boolean;
   readonly isRidden: boolean;
   readonly canBreed: boolean;
+  readonly arenaPose: ArenaPose | undefined;
 }
 
 export interface Expression {

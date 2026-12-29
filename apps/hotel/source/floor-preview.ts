@@ -12,7 +12,7 @@ interface PreviewSources {
 
 export const openFloorPreview = (container: Element, { artSources, room }: PreviewSources): FloorPreview => {
   const previewRoom = new Room();
-  const roomCanvas = new RoomCanvas(previewRoom, new RoomArt(artSources), () => undefined);
+  const roomCanvas = new RoomCanvas(previewRoom, new RoomArt(artSources));
   const { element } = roomCanvas;
   element.addEventListener('pointerdown', ({ pointerId }) => element.setPointerCapture(pointerId));
   element.addEventListener('pointermove', ({ buttons, movementX, movementY }) => {

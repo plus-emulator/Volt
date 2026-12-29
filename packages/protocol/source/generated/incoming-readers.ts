@@ -1,3 +1,5 @@
+import { readArenaEvent } from '../arena-event.ts';
+import { readArenaRecord } from '../arena-record.ts';
 import { readAvatarDetails } from '../avatar-details.ts';
 import { readCatalogueProduct } from '../catalogue-product.ts';
 import { readCataloguePromotion } from '../catalogue-promotion.ts';
@@ -124,6 +126,16 @@ import type {
   Holding,
   PlayerHolding,
   Transaction,
+  LobbyPlayer,
+  SnowstormLobby,
+  ArenaPlayer,
+  ArenaFurniture,
+  Subturn,
+  TurnReport,
+  ContestantResult,
+  TeamResult,
+  RankedContestant,
+  MatchOffer,
   IncomingPacket,
 } from './incoming-packets.ts';
 
@@ -886,6 +898,100 @@ const readTransaction = (reader: PacketReader): Transaction => ({
   storedFurniture: reader.readInteger(),
   takenCredits: reader.readInteger(),
   storedCredits: reader.readInteger(),
+});
+
+const readLobbyPlayer = (reader: PacketReader): LobbyPlayer => ({
+  playerId: reader.readInteger(),
+  name: reader.readString(),
+  figure: reader.readString(),
+  gender: reader.readString(),
+  team: reader.readInteger(),
+  level: reader.readInteger(),
+  totalScore: reader.readInteger(),
+  scoreToNextLevel: reader.readInteger(),
+});
+
+const readSnowstormLobby = (reader: PacketReader): SnowstormLobby => ({
+  matchId: reader.readInteger(),
+  arenaName: reader.readString(),
+  gameType: reader.readInteger(),
+  arenaNumber: reader.readInteger(),
+  teamCount: reader.readInteger(),
+  capacity: reader.readInteger(),
+  ownerName: reader.readString(),
+  entryId: reader.readInteger(),
+  players: reader.readList(readLobbyPlayer),
+});
+
+const readArenaPlayer = (reader: PacketReader): ArenaPlayer => ({
+  playerId: reader.readInteger(),
+  name: reader.readString(),
+  figure: reader.readString(),
+  gender: reader.readString(),
+  team: reader.readInteger(),
+});
+
+const readArenaFurniture = (reader: PacketReader): ArenaFurniture => ({
+  className: reader.readString(),
+  id: reader.readInteger(),
+  x: reader.readInteger(),
+  y: reader.readInteger(),
+  width: reader.readInteger(),
+  length: reader.readInteger(),
+  height: reader.readInteger(),
+  rotation: reader.readInteger(),
+  altitude: reader.readInteger(),
+  canStandOn: reader.readBoolean(),
+  state: readFurnitureState(reader),
+});
+
+const readSubturn = (reader: PacketReader): Subturn => ({ events: reader.readList(readArenaEvent) });
+
+const readTurnReport = (reader: PacketReader): TurnReport => ({
+  turn: reader.readInteger(),
+  checksum: reader.readInteger(),
+  subturns: reader.readList(readSubturn),
+});
+
+const readContestantResult = (reader: PacketReader): ContestantResult => ({
+  name: reader.readString(),
+  playerId: reader.readInteger(),
+  figure: reader.readString(),
+  gender: reader.readString(),
+  score: reader.readInteger(),
+  countedScore: reader.readInteger(),
+  knockouts: reader.readInteger(),
+  timesKnockedOut: reader.readInteger(),
+  hits: reader.readInteger(),
+  hitsTaken: reader.readInteger(),
+  thrownSnowballs: reader.readInteger(),
+  madeSnowballs: reader.readInteger(),
+  takenSnowballs: reader.readInteger(),
+  hitsOnTeammates: reader.readInteger(),
+  knockoutsOfTeammates: reader.readInteger(),
+});
+
+const readTeamResult = (reader: PacketReader): TeamResult => ({
+  team: reader.readInteger(),
+  score: reader.readInteger(),
+  players: reader.readList(readContestantResult),
+});
+
+const readRankedContestant = (reader: PacketReader): RankedContestant => ({
+  id: reader.readInteger(),
+  score: reader.readInteger(),
+  rank: reader.readInteger(),
+  name: reader.readString(),
+  figure: reader.readString(),
+  gender: reader.readString(),
+});
+
+const readMatchOffer = (reader: PacketReader): MatchOffer => ({
+  id: reader.readInteger(),
+  textKey: reader.readString(),
+  credits: reader.readInteger(),
+  points: reader.readInteger(),
+  pointsType: reader.readInteger(),
 });
 
 type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
@@ -3248,5 +3354,209 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
     ],
 
     [198, (reader) => ({ kind: 'sandboxFurnitureAnswered', result: reader.readInteger() })],
+
+    [
+      3772,
+      (reader) => ({
+        kind: 'snowstormDescribed',
+        status: reader.readInteger(),
+        blockedSeconds: reader.readInteger(),
+        playedMatches: reader.readInteger(),
+        matchesLeft: reader.readInteger(),
+      }),
+    ],
+
+    [
+      2553,
+      (reader) => ({
+        kind: 'matchesCounted',
+        gameType: reader.readInteger(),
+        matchesLeft: reader.readInteger(),
+        playedMatches: reader.readInteger(),
+      }),
+    ],
+
+    [2778, (reader) => ({ kind: 'lobbyOpened', lobby: readSnowstormLobby(reader) })],
+
+    [116, (reader) => ({ kind: 'lobbyJoined', lobby: readSnowstormLobby(reader) })],
+
+    [
+      2466,
+      (reader) => ({
+        kind: 'lobbyPlayerJoined',
+        player: readLobbyPlayer(reader),
+        hasSwitchedTeam: reader.readBoolean(),
+      }),
+    ],
+
+    [1984, (reader) => ({ kind: 'lobbyPlayerLeft', playerId: reader.readInteger() })],
+
+    [569, (reader) => ({ kind: 'arenaQueued', position: reader.readInteger() })],
+
+    [1719, (reader) => ({ kind: 'lobbyCountdownStarted', seconds: reader.readInteger() })],
+
+    [3240, () => ({ kind: 'lobbyCountdownStopped' })],
+
+    [2732, (reader) => ({ kind: 'joiningRefused', reason: reader.readInteger() })],
+
+    [3488, (reader) => ({ kind: 'startingFailed', reason: reader.readInteger() })],
+
+    [2353, (reader) => ({ kind: 'joiningBlocked', seconds: reader.readInteger() })],
+
+    [2968, (reader) => ({ kind: 'matchPrepared', lobby: readSnowstormLobby(reader) })],
+
+    [
+      3222,
+      (reader) => ({
+        kind: 'arenaEntered',
+        gameType: reader.readInteger(),
+        arenaNumber: reader.readInteger(),
+        teamCount: reader.readInteger(),
+        players: reader.readList(readArenaPlayer),
+        width: reader.readInteger(),
+        length: reader.readInteger(),
+        heightmap: reader.readString(),
+        furniture: reader.readList(readArenaFurniture),
+      }),
+    ],
+
+    [1710, (reader) => ({ kind: 'arenaLoadingRequested', gameType: reader.readInteger() })],
+
+    [
+      334,
+      (reader) => ({
+        kind: 'arenaLoadingCounted',
+        percentage: reader.readInteger(),
+        readyPlayerIds: reader.readList((entry) => entry.readInteger()),
+      }),
+    ],
+
+    [
+      1515,
+      (reader) => ({
+        kind: 'matchCountdownStarted',
+        gameType: reader.readInteger(),
+        roomType: reader.readString(),
+        seconds: reader.readInteger(),
+        objects: reader.readList(readArenaRecord),
+      }),
+    ],
+
+    [2189, (reader) => ({ kind: 'matchStarted', seconds: reader.readInteger() })],
+
+    [3294, (reader) => ({ kind: 'turnReported', report: readTurnReport(reader) })],
+
+    [
+      3270,
+      (reader) => ({
+        kind: 'arenaRestored',
+        header: reader.readInteger(),
+        secondsLeft: reader.readInteger(),
+        totalSeconds: reader.readInteger(),
+        objects: reader.readList(readArenaRecord),
+        footer: reader.readInteger(),
+        teamCount: reader.readInteger(),
+        report: readTurnReport(reader),
+      }),
+    ],
+
+    [
+      3070,
+      (reader) => ({
+        kind: 'matchEnded',
+        rematchSeconds: reader.readInteger(),
+        isDeathMatch: reader.readBoolean(),
+        outcome: reader.readInteger(),
+        winningTeam: reader.readInteger(),
+        teams: reader.readList(readTeamResult),
+        mostKnockoutsId: reader.readInteger(),
+        mostHitsId: reader.readInteger(),
+      }),
+    ],
+
+    [1315, (reader) => ({ kind: 'previousRoomReturned', roomId: reader.readInteger() })],
+
+    [2644, (reader) => ({ kind: 'rematchAccepted', playerId: reader.readInteger() })],
+
+    [827, (reader) => ({ kind: 'arenaSpeechHeard', playerId: reader.readInteger(), text: reader.readString() })],
+
+    [
+      862,
+      (reader) => ({
+        kind: 'totalScoresListed',
+        entries: reader.readList(readRankedContestant),
+        entryCount: reader.readInteger(),
+        gameType: reader.readInteger(),
+      }),
+    ],
+
+    [
+      3628,
+      (reader) => ({
+        kind: 'friendScoresListed',
+        entries: reader.readList(readRankedContestant),
+        entryCount: reader.readInteger(),
+        gameType: reader.readInteger(),
+      }),
+    ],
+
+    [
+      3882,
+      (reader) => ({
+        kind: 'weeklyScoresListed',
+        year: reader.readInteger(),
+        week: reader.readInteger(),
+        oldestWeek: reader.readInteger(),
+        weeksAgo: reader.readInteger(),
+        minutesToReset: reader.readInteger(),
+        entries: reader.readList(readRankedContestant),
+        entryCount: reader.readInteger(),
+        gameType: reader.readInteger(),
+      }),
+    ],
+
+    [
+      1048,
+      (reader) => ({
+        kind: 'weeklyFriendScoresListed',
+        year: reader.readInteger(),
+        week: reader.readInteger(),
+        oldestWeek: reader.readInteger(),
+        weeksAgo: reader.readInteger(),
+        minutesToReset: reader.readInteger(),
+        entries: reader.readList(readRankedContestant),
+        entryCount: reader.readInteger(),
+        gameType: reader.readInteger(),
+      }),
+    ],
+
+    [
+      127,
+      (reader) => ({
+        kind: 'groupScoresListed',
+        entries: reader.readList(readRankedContestant),
+        entryCount: reader.readInteger(),
+        gameType: reader.readInteger(),
+        ownGroupId: reader.readInteger(),
+      }),
+    ],
+
+    [
+      1461,
+      (reader) => ({
+        kind: 'weeklyGroupScoresListed',
+        year: reader.readInteger(),
+        week: reader.readInteger(),
+        oldestWeek: reader.readInteger(),
+        weeksAgo: reader.readInteger(),
+        minutesToReset: reader.readInteger(),
+        entries: reader.readList(readRankedContestant),
+        entryCount: reader.readInteger(),
+        gameType: reader.readInteger(),
+        ownGroupId: reader.readInteger(),
+      }),
+    ],
+
+    [3133, (reader) => ({ kind: 'matchOffersListed', offers: reader.readList(readMatchOffer) })],
   ],
 );

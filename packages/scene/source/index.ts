@@ -13,6 +13,7 @@ export {
   readFurnitureArt,
 } from './furniture/furniture-art.ts';
 export { type BadgePartAssets, composeGroupBadge } from './group-badge/compose-group-badge.ts';
+export { enlargeSmallArt } from './furniture/enlarge-art.ts';
 export { drawFurniture, listStates } from './furniture/draw-furniture.ts';
 export type { FurnitureLook, FurnitureLookLoader, PictureLoader } from './furniture/furniture-display.ts';
 export type { FurniturePurpose } from './furniture/furniture-purpose.ts';

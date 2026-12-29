@@ -1,0 +1,21 @@
+@layer components {
+  .leave {
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline-start: 0;
+    inline-size: 4.25rem;
+    block-size: 3.125rem;
+    padding: 0;
+    border: 0;
+    background: var(--icon-leave-match) no-repeat;
+    cursor: pointer;
+
+    &:active {
+      background-image: var(--icon-leave-match-pressed);
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+    }
+  }
+}
