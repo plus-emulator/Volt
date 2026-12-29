@@ -1207,6 +1207,13 @@ export interface PetNameCheckedPacket {
   readonly detail: string;
 }
 
+export interface PluginMessageReceivedPacket {
+  readonly kind: 'pluginMessageReceived';
+  readonly name: string;
+  readonly questionNumber: number;
+  readonly content: string;
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -1338,4 +1345,5 @@ export type IncomingPacket =
   | PetTricksListedPacket
   | BotSettingDescribedPacket
   | BreedsListedPacket
-  | PetNameCheckedPacket;
+  | PetNameCheckedPacket
+  | PluginMessageReceivedPacket;

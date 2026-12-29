@@ -46,6 +46,14 @@
       "rules": { "max-lines": "off", "max-lines-per-function": "off" }
     },
     {
+      "files": ["plugins/*/source/generated/**"],
+      "rules": { "code-rules/boolean-name-prefix": "off" }
+    },
+    {
+      "files": ["plugins/command-list/source/command-*/*.tsx"],
+      "rules": { "jsx-a11y/prefer-tag-over-role": "off" }
+    },
+    {
       "files": ["*.config.{js,ts}", "tools/code-rules/source/lint-plugin.ts"],
       "rules": { "import/no-default-export": "off" }
     },

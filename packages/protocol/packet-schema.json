@@ -1288,6 +1288,14 @@
         "reason": "integer",
         "detail": "string"
       }
+    },
+    "pluginMessageReceived": {
+      "header": 4090,
+      "fields": {
+        "name": "string",
+        "questionNumber": "integer",
+        "content": "longString"
+      }
     }
   },
   "outgoing": {
@@ -1985,6 +1993,14 @@
       "header": 1213,
       "fields": {
         "name": "string"
+      }
+    },
+    "sendPluginMessage": {
+      "header": 4090,
+      "fields": {
+        "name": "string",
+        "questionNumber": "integer",
+        "content": "longString"
       }
     }
   }

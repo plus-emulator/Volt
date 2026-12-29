@@ -1,5 +1,5 @@
 import type { FurnitureDescriber } from '../building-controls.ts';
-import type { FurnitureStack } from './stack-furniture.ts';
+import type { FurnitureStack } from '../stack-furniture.ts';
 
 export const searchStacks = (
   stacks: readonly FurnitureStack[],

@@ -7,7 +7,6 @@ const AvatarCard = lazy(() => import('../avatar-card/avatar-card.tsx'), { export
 
 interface SelectionCardsProps extends RoomControls {
   readonly canBuild: boolean;
-  readonly onWhisper: (playerName: string) => void;
 }
 
 export const SelectionCards = (props: SelectionCardsProps) => (
@@ -18,6 +17,7 @@ export const SelectionCards = (props: SelectionCardsProps) => (
           furniture={furniture()}
           building={props.building}
           canBuild={props.canBuild}
+          buttons={props.contributions.buttons.furniture}
           onClose={props.selection.deselect}
         />
       )}
@@ -30,7 +30,6 @@ export const SelectionCards = (props: SelectionCardsProps) => (
               target={target()}
               people={props}
               loadFigureImage={props.view.loadFigureImage}
-              onWhisper={props.onWhisper}
               onClose={props.selection.deselect}
             />
           </Show>

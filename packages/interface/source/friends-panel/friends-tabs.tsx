@@ -1,4 +1,4 @@
-import type { Friend } from '@volt/world';
+import type { Friend, FriendCategory } from '@volt/world';
 import { createSignal, For, Match, Show, Switch } from 'solid-js';
 import { CountBadge } from '../count-badge/count-badge.tsx';
 import { followSource } from '../follow-source.ts';
@@ -12,6 +12,7 @@ import { PlayerSearch } from './player-search.tsx';
 
 interface FriendsTabsProps {
   readonly controls: FriendsControls;
+  readonly categories: readonly FriendCategory[];
   readonly friendsById: ReadonlyMap<number, Friend>;
   readonly loadPortrait: RoomView['loadPortrait'];
 }

@@ -38,6 +38,14 @@ export class PacketWriter {
     return this;
   }
 
+  writeLongString(text: string): this {
+    const encodedText = UTF8_ENCODER.encode(text);
+    this.writeInteger(encodedText.byteLength);
+    const start = this.#reserve(encodedText.byteLength);
+    this.#bytes.set(encodedText, start);
+    return this;
+  }
+
   writeNumberedStrings(texts: readonly string[]): this {
     for (const [position, text] of texts.entries()) this.writeInteger(position + 1).writeString(text);
     return this;

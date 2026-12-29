@@ -1,5 +1,6 @@
 import type { FriendRefusal } from '@volt/world';
 import { createSignal, onCleanup, Show } from 'solid-js';
+import type { Contributions } from '../contributions.ts';
 import { FadingNotice, type Notice } from '../fading-notice/fading-notice.tsx';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
@@ -11,6 +12,7 @@ import { FriendsTabs } from './friends-tabs.tsx';
 
 interface FriendsPanelProps {
   readonly controls: FriendsControls;
+  readonly contributions: Contributions;
   readonly loadPortrait: RoomView['loadPortrait'];
   readonly onOpenProfile: (accountId: number) => void;
   readonly onClose: () => void;
@@ -32,6 +34,7 @@ export const FriendsPanel = (props: FriendsPanelProps) => {
   const { conversations, friends } = props.controls;
   const [notice, setNotice] = createSignal<Notice | undefined>();
   const friendsById = followSource(friends, (source) => source.friendsById);
+  const categories = followSource(friends, (source) => source.categories);
   const openFriendId = followSource(conversations, (source) => source.openFriendId);
   const openFriend = () => friendsById().get(openFriendId() ?? 0);
 
@@ -45,7 +48,10 @@ export const FriendsPanel = (props: FriendsPanelProps) => {
   return (
     <Panel title="Friends" onClose={props.onClose}>
       <div class={styles['friends']}>
-        <Show when={openFriend()} fallback={<FriendsTabs friendsById={friendsById()} {...props} />}>
+        <Show
+          when={openFriend()}
+          fallback={<FriendsTabs categories={categories()} friendsById={friendsById()} {...props} />}
+        >
           {(friend) => <ConversationView friend={friend()} {...props} />}
         </Show>
         <div class={styles['notice']}>

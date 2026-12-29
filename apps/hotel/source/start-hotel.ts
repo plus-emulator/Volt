@@ -1,5 +1,5 @@
 import { BundleLoader } from '@volt/assets';
-import { type ConnectionStatus, showHotelInterface } from '@volt/interface';
+import { ChatField, type ConnectionStatus, createContributions, showHotelInterface } from '@volt/interface';
 import { HotelSession } from '@volt/session';
 import { createSignal } from 'solid-js';
 import { loadFurnitureDescriber } from './furniture-describer.ts';
@@ -7,6 +7,7 @@ import { loadFurnitureNames } from './furniture-names.ts';
 import { createHotelControls } from './hotel-controls.ts';
 import { loadHotelSettings } from './hotel-settings.ts';
 import { createHotelWorld } from './hotel-world.ts';
+import { openPlugins } from './open-plugins.ts';
 import { type ArtSources, loadWardrobe } from './room-art.ts';
 import { createRoomStage } from './room-stage.ts';
 
@@ -36,9 +37,22 @@ export const startHotel = async (container: Element): Promise<void> => {
     wardrobe: loadWardrobe(`${assetUrl}/packed/wardrobe.json`),
   };
   const stage = createRoomStage({ ...world, session, artSources, loadDescriber });
+  const chatField = new ChatField();
+  const contributions = createContributions();
   showHotelInterface(
     container,
-    createHotelControls({ world, session, settings, artSources, stage, connection, loadDescriber }),
+    createHotelControls({
+      world,
+      session,
+      settings,
+      artSources,
+      stage,
+      connection,
+      loadDescriber,
+      chatField,
+      contributions,
+    }),
   );
   stage.attachTo(container);
+  await openPlugins({ world, session, chatField, contributions, settings, building: stage.building });
 };

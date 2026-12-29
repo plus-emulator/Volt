@@ -1,0 +1,180 @@
+{
+  "$comment": "Written by the build from the [Message] records. Do not edit.",
+  "format": 1,
+  "plugin": "friendcategories",
+  "messages": 1,
+  "toClient": [
+    {
+      "name": "friendcategories.typing",
+      "type": "TypingMessage"
+    }
+  ],
+  "fromClient": [
+    {
+      "name": "friendcategories.type",
+      "type": "TypeMessage"
+    }
+  ],
+  "requests": [
+    {
+      "name": "friendcategories.add",
+      "type": "AddRequest",
+      "answer": "CategoriesAnswer"
+    },
+    {
+      "name": "friendcategories.list",
+      "type": "ListRequest",
+      "answer": "CategoriesAnswer"
+    },
+    {
+      "name": "friendcategories.move",
+      "type": "MoveRequest",
+      "answer": "CategoriesAnswer"
+    },
+    {
+      "name": "friendcategories.remove",
+      "type": "RemoveRequest",
+      "answer": "CategoriesAnswer"
+    },
+    {
+      "name": "friendcategories.rename",
+      "type": "RenameRequest",
+      "answer": "CategoriesAnswer"
+    }
+  ],
+  "types": {
+    "AddRequest": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "friend",
+          "type": "PlayerId"
+        }
+      ]
+    },
+    "CategoriesAnswer": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "error",
+          "type": "string"
+        },
+        {
+          "name": "categories",
+          "type": "CategoryView[]"
+        },
+        {
+          "name": "friendCategoryId",
+          "type": "int"
+        },
+        {
+          "name": "mostCategories",
+          "type": "int"
+        },
+        {
+          "name": "longestName",
+          "type": "int"
+        }
+      ]
+    },
+    "CategoryView": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "id",
+          "type": "int"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        }
+      ]
+    },
+    "ListRequest": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "friend",
+          "type": "PlayerId"
+        }
+      ]
+    },
+    "MoveRequest": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "friend",
+          "type": "PlayerId"
+        },
+        {
+          "name": "categoryId",
+          "type": "int"
+        }
+      ]
+    },
+    "RemoveRequest": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "categoryId",
+          "type": "int"
+        },
+        {
+          "name": "friend",
+          "type": "PlayerId"
+        }
+      ]
+    },
+    "RenameRequest": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "categoryId",
+          "type": "int"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "friend",
+          "type": "PlayerId"
+        }
+      ]
+    },
+    "TypeMessage": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "friend",
+          "type": "PlayerId"
+        },
+        {
+          "name": "typing",
+          "type": "bool"
+        }
+      ]
+    },
+    "TypingMessage": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "friend",
+          "type": "PlayerId"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "typing",
+          "type": "bool"
+        }
+      ]
+    }
+  }
+}

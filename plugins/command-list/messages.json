@@ -1,0 +1,47 @@
+{
+  "$comment": "Written by the build from the [Message] records. Do not edit.",
+  "format": 1,
+  "plugin": "commandlist",
+  "messages": 1,
+  "toClient": [],
+  "fromClient": [],
+  "requests": [
+    {
+      "name": "commandlist.commands",
+      "type": "CommandsRequest",
+      "answer": "CommandsAnswer"
+    }
+  ],
+  "types": {
+    "CommandView": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "usage",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "type": "string"
+        }
+      ]
+    },
+    "CommandsAnswer": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "commands",
+          "type": "CommandView[]"
+        }
+      ]
+    },
+    "CommandsRequest": {
+      "kind": "record",
+      "fields": []
+    }
+  }
+}

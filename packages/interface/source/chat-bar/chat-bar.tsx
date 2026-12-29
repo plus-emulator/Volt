@@ -1,72 +1,59 @@
-import { createEffect, createSignal, onSettled } from 'solid-js';
-import type { AvatarControls } from '../avatar-controls.ts';
+import { createEffect, onSettled } from 'solid-js';
+import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import styles from './chat-bar.module.css';
-import { readChatLine } from './read-chat-line.ts';
+import { type ChatControls, takeChatKey } from './take-chat-key.ts';
 
 const LONGEST_MESSAGE = 200;
-
-export interface ChatDraft {
-  readonly text: string;
-}
-
-interface ChatBarProps {
-  readonly avatar: AvatarControls;
-  readonly draft: ChatDraft | undefined;
-}
+const NO_PLACE = {};
 
 const isTypingElsewhere = (): boolean => document.activeElement?.matches('input, textarea, [contenteditable]') ?? false;
 
-const reportChanges = (show: (isTyping: boolean) => void): ((isTyping: boolean) => void) => {
-  let isShown = false;
-  return (isTyping) => {
-    if (isTyping !== isShown) show(isTyping);
-    isShown = isTyping;
-  };
-};
+export const ChatBar = (props: ChatControls) => {
+  const { avatar, contributions, field } = props;
 
-export const ChatBar = (props: ChatBarProps) => {
-  const [input, setInput] = createSignal<HTMLInputElement>();
-  const showTyping = reportChanges((isTyping) => props.avatar.showTyping(isTyping));
-
-  const send = (field: HTMLInputElement, isShouted: boolean): void => {
-    const { text, volume } = readChatLine(field.value.trim(), isShouted);
-    if (text !== '') props.avatar.speak(text, volume);
-    field.value = '';
-    showTyping(false);
-  };
-
-  const focusInput = ({ ctrlKey, key, metaKey }: KeyboardEvent): void => {
-    if (key.length === 1 && !ctrlKey && !metaKey && !isTypingElsewhere()) input()?.focus();
+  const focusField = ({ ctrlKey, key, metaKey }: KeyboardEvent): void => {
+    if (key.length === 1 && !ctrlKey && !metaKey && !isTypingElsewhere()) field.focus();
   };
 
   createEffect(
-    () => ({ draft: props.draft, field: input() }),
-    ({ draft, field }) => {
-      if (!draft || !field) return;
-      field.value = draft.text;
-      field.focus();
+    () => field.text() !== '',
+    (isTyping, wasTyping) => {
+      if (isTyping !== (wasTyping ?? false)) avatar.showTyping(isTyping);
     },
   );
 
   onSettled(() => {
-    document.addEventListener('keydown', focusInput);
-    return () => document.removeEventListener('keydown', focusInput);
+    document.addEventListener('keydown', focusField);
+    return () => {
+      document.removeEventListener('keydown', focusField);
+      field.attach(undefined);
+    };
   });
 
   return (
-    <input
-      ref={setInput}
-      class={styles['bar']}
-      type="text"
-      enterkeyhint="send"
-      autocomplete="off"
-      maxlength={LONGEST_MESSAGE}
-      placeholder="Click here to chat…"
-      aria-label="Chat message"
-      onInput={(event) => showTyping(event.currentTarget.value !== '')}
-      onKeyDown={(event) => {
-        if (event.key === 'Enter' && !event.isComposing) send(event.currentTarget, event.shiftKey);
-      }}
-    />
+    <div class={styles['bar']}>
+      <div class={styles['parts']}>
+        <PlacedParts parts={contributions.parts.chatBar} place={NO_PLACE} />
+      </div>
+      <input
+        ref={field.attach}
+        class={styles['field']}
+        type="text"
+        role={field.suggestions() && 'combobox'}
+        aria-expanded={field.suggestions() && 'true'}
+        aria-controls={field.suggestions()?.listId}
+        aria-activedescendant={field.suggestions()?.activeId}
+        enterkeyhint="send"
+        autocomplete="off"
+        maxlength={LONGEST_MESSAGE}
+        placeholder="Click here to chat…"
+        aria-label="Chat message"
+        value={field.text()}
+        onInput={(event) => field.changeText(event.currentTarget.value)}
+        onFocus={() => field.changeFocus(true)}
+        onBlur={() => field.changeFocus(false)}
+        onKeyDown={(event) => takeChatKey(event, props)}
+      />
+    </div>
   );
 };

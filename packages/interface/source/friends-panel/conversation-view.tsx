@@ -1,7 +1,9 @@
 import type { Friend } from '@volt/world';
 import { createSignal } from 'solid-js';
+import type { Contributions } from '../contributions.ts';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
+import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { RoomView } from '../room-view.ts';
 import { TextField } from '../text-field/text-field.tsx';
@@ -13,6 +15,7 @@ import { PlayerSummary } from './player-summary.tsx';
 
 interface ConversationViewProps {
   readonly controls: FriendsControls;
+  readonly contributions: Contributions;
   readonly friend: Friend;
   readonly loadPortrait: RoomView['loadPortrait'];
   readonly onOpenProfile: (accountId: number) => void;
@@ -41,11 +44,17 @@ export const ConversationView = (props: ConversationViewProps) => {
           loadPortrait={props.loadPortrait}
         />
       </header>
-      <FriendActions friend={props.friend} controls={props.controls} onOpenProfile={props.onOpenProfile} />
+      <FriendActions
+        friend={props.friend}
+        controls={props.controls}
+        buttons={props.contributions.buttons.friend}
+        onOpenProfile={props.onOpenProfile}
+      />
       <ConversationLines
         lines={conversation().lines}
         onReachStart={() => props.controls.requestPastMessages(props.friend.id)}
       />
+      <PlacedParts parts={props.contributions.parts.conversation} place={{ friend: props.friend, text: text() }} />
       <div class={form['form']}>
         <TextField
           type="text"

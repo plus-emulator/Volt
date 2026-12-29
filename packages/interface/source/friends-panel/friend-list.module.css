@@ -3,4 +3,14 @@
     flex: 1;
     min-block-size: 0;
   }
+
+  .heading {
+    align-self: end;
+    margin: 0;
+    padding: 0.375rem 0.5rem;
+    overflow: hidden;
+    font-size: 1rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }

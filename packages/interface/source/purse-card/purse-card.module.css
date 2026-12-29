@@ -1,8 +1,14 @@
 @layer components {
-  .purse {
+  .corner {
     position: absolute;
     inset-block-start: calc(env(safe-area-inset-top) + 0.5rem);
     inset-inline-end: 0.5rem;
+    display: grid;
+    gap: 0.5rem;
+    justify-items: end;
+  }
+
+  .purse {
     display: grid;
     gap: 0.25rem;
     margin: 0;

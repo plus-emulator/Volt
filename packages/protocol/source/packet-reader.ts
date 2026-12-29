@@ -35,9 +35,11 @@ export class PacketReader {
   }
 
   readString(): string {
-    const length = this.#view.getUint16(this.#advance(2));
-    const start = this.#advance(length);
-    return UTF8_DECODER.decode(this.#bytes.subarray(start, start + length));
+    return this.#readText(this.#view.getUint16(this.#advance(2)));
+  }
+
+  readLongString(): string {
+    return this.#readText(this.readInteger());
   }
 
   readDecimal(): number {
@@ -48,6 +50,11 @@ export class PacketReader {
     const length = this.readInteger();
     if (length < 0 || length > this.remainingBytes) throw new RangeError(`A packet list cannot hold ${length} entries`);
     return Array.from({ length }, () => readEntry(this));
+  }
+
+  #readText(length: number): string {
+    const start = this.#advance(length);
+    return UTF8_DECODER.decode(this.#bytes.subarray(start, start + length));
   }
 
   #advance(length: number): number {

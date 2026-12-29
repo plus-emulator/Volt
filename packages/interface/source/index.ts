@@ -6,6 +6,18 @@ export type { CompanionControls, PetNames } from './companion-controls.ts';
 export { type ConnectionStatus, type HotelControls, showHotelInterface } from './hotel-interface/hotel-interface.tsx';
 export type { ContentsControls } from './contents-controls.ts';
 export type { FigureControls, TurnedFigure } from './figure-controls.ts';
+export { ChatField, type SuggestionList } from './chat-field.ts';
+export { type Contribution, ContributionList } from './contribution-list.ts';
+export {
+  type ButtonTargets,
+  type Contributions,
+  createContributions,
+  type PartPlaces,
+  type PlacedPart,
+  type Question,
+  type TargetButton,
+} from './contributions.ts';
+export { followSource } from './follow-source.ts';
 export type { FriendsControls } from './friends-controls.ts';
 export type { NavigatorControls } from './navigator-controls.ts';
 export type { ProfileControls } from './profile-controls.ts';

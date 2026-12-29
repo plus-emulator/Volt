@@ -1,0 +1,20 @@
+{
+  "name": "@volt/plugin-host",
+  "version": "0.0.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "exports": {
+    ".": "./source/index.ts"
+  },
+  "dependencies": {
+    "@solidjs/web": "2.0.6",
+    "@volt/interface": "workspace:*",
+    "@volt/plugin-api": "workspace:*",
+    "@volt/world": "workspace:*",
+    "solid-js": "2.0.6"
+  },
+  "devDependencies": {
+    "vite": "8.4.6"
+  }
+}

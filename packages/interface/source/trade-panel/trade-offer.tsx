@@ -1,7 +1,7 @@
 import type { TradeSide } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
 import type { FurnitureDescriber } from '../building-controls.ts';
-import { stackFurniture } from '../inventory-panel/stack-furniture.ts';
+import { stackFurniture } from '../stack-furniture.ts';
 import { StackGrid } from '../inventory-panel/stack-grid.tsx';
 import styles from './trade-offer.module.css';
 

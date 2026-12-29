@@ -3,9 +3,19 @@
     position: absolute;
     inset-block-end: calc(env(safe-area-inset-bottom) + 4rem);
     inset-inline: 0;
-    box-sizing: border-box;
     inline-size: min(25rem, 100% - 2rem);
     margin-inline: auto;
+  }
+
+  .parts {
+    position: absolute;
+    inset-block-end: 100%;
+    inset-inline: 0;
+  }
+
+  .field {
+    box-sizing: border-box;
+    inline-size: 100%;
     padding: 0.5rem 0.75rem;
     border: 0.0625rem solid var(--color-field-border);
     border-radius: var(--radius-field);

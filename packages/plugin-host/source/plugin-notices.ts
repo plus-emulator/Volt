@@ -1,0 +1,45 @@
+import type { ContributionList, Question } from '@volt/interface';
+import type { PluginNotices } from '@volt/plugin-api';
+import type { Announcements } from '@volt/world';
+import type { PluginRun } from './plugin-run.ts';
+
+interface NoticeSources {
+  readonly announcements: Announcements;
+  readonly questions: ContributionList<Question>;
+}
+
+type AskedQuestion = Omit<Question, 'id' | 'onAnswer'>;
+
+export const createPluginNotices = (run: PluginRun, { announcements, questions }: NoticeSources): PluginNotices => {
+  const ask = (question: AskedQuestion): Promise<string | undefined> => {
+    const { promise, resolve } = Promise.withResolvers<string | undefined>();
+    const remove = run.keep(
+      questions.add({
+        ...question,
+        id: run.id,
+        onAnswer: (answer) => {
+          remove();
+          resolve(answer);
+        },
+      }),
+    );
+    return promise;
+  };
+
+  return {
+    show: (text, imageUrl) => announcements.add({ kind: 'notice', text, imageUrl }),
+    alert: async ({ text, title }) => {
+      await ask({ title, text, acceptTitle: 'Close', declineTitle: undefined, field: undefined });
+    },
+    confirm: async ({ acceptTitle = 'Yes', declineTitle = 'Cancel', text, title }) =>
+      (await ask({ title, text, acceptTitle, declineTitle, field: undefined })) !== undefined,
+    askNumber: async ({ acceptTitle = 'OK', declineTitle = 'Cancel', highest, text, title }) => {
+      const longestText = String(highest).length;
+      const field = { type: 'number', text: '1', longestText } as const;
+      const answer = await ask({ title, text, acceptTitle, declineTitle, field });
+      return answer === undefined ? undefined : Math.min(highest, Math.max(1, Math.trunc(Number(answer))));
+    },
+    askText: ({ acceptTitle = 'Save', declineTitle = 'Cancel', longestText, startText = '', text, title }) =>
+      ask({ title, text, acceptTitle, declineTitle, field: { type: 'text', text: startText, longestText } }),
+  };
+};

@@ -221,6 +221,12 @@ importers:
       '@volt/interface':
         specifier: workspace:*
         version: link:../../packages/interface
+      '@volt/plugin-api':
+        specifier: workspace:*
+        version: link:../../packages/plugin-api
+      '@volt/plugin-host':
+        specifier: workspace:*
+        version: link:../../packages/plugin-host
       '@volt/scene':
         specifier: workspace:*
         version: link:../../packages/scene
@@ -262,6 +268,47 @@ importers:
         specifier: 8.4.6
         version: 8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
 
+  packages/plugin-api:
+    dependencies:
+      '@solidjs/web':
+        specifier: 2.0.6
+        version: 2.0.6(solid-js@2.0.6)
+      '@volt/interface':
+        specifier: workspace:*
+        version: link:../interface
+      '@volt/world':
+        specifier: workspace:*
+        version: link:../world
+      solid-js:
+        specifier: 2.0.6
+        version: 2.0.6
+    devDependencies:
+      vite:
+        specifier: 8.4.6
+        version: 8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
+
+  packages/plugin-host:
+    dependencies:
+      '@solidjs/web':
+        specifier: 2.0.6
+        version: 2.0.6(solid-js@2.0.6)
+      '@volt/interface':
+        specifier: workspace:*
+        version: link:../interface
+      '@volt/plugin-api':
+        specifier: workspace:*
+        version: link:../plugin-api
+      '@volt/world':
+        specifier: workspace:*
+        version: link:../world
+      solid-js:
+        specifier: 2.0.6
+        version: 2.0.6
+    devDependencies:
+      vite:
+        specifier: 8.4.6
+        version: 8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
+
   packages/protocol: {}
 
   packages/scene:
@@ -291,6 +338,54 @@ importers:
 
   packages/world: {}
 
+  plugins/command-list:
+    dependencies:
+      '@solidjs/web':
+        specifier: 2.0.6
+        version: 2.0.6(solid-js@2.0.6)
+      '@volt/plugin-api':
+        specifier: workspace:*
+        version: link:../../packages/plugin-api
+      solid-js:
+        specifier: 2.0.6
+        version: 2.0.6
+    devDependencies:
+      vite:
+        specifier: 8.4.6
+        version: 8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
+
+  plugins/delete-furniture:
+    dependencies:
+      '@solidjs/web':
+        specifier: 2.0.6
+        version: 2.0.6(solid-js@2.0.6)
+      '@volt/plugin-api':
+        specifier: workspace:*
+        version: link:../../packages/plugin-api
+      solid-js:
+        specifier: 2.0.6
+        version: 2.0.6
+    devDependencies:
+      vite:
+        specifier: 8.4.6
+        version: 8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
+
+  plugins/friend-categories:
+    dependencies:
+      '@solidjs/web':
+        specifier: 2.0.6
+        version: 2.0.6(solid-js@2.0.6)
+      '@volt/plugin-api':
+        specifier: workspace:*
+        version: link:../../packages/plugin-api
+      solid-js:
+        specifier: 2.0.6
+        version: 2.0.6
+    devDependencies:
+      vite:
+        specifier: 8.4.6
+        version: 8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
+
   tools/asset-packer:
     devDependencies:
       '@types/node':
@@ -305,6 +400,22 @@ importers:
       oxc-parser:
         specifier: 0.164.0
         version: 0.164.0
+    devDependencies:
+      '@types/node':
+        specifier: 26.6.12
+        version: 26.6.12
+
+  tools/plugin-builder:
+    dependencies:
+      '@solidjs/vite-plugin':
+        specifier: 3.0.1
+        version: 3.0.1(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
+      '@volt/plugin-api':
+        specifier: workspace:*
+        version: link:../../packages/plugin-api
+      vite:
+        specifier: 8.4.6
+        version: 8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
     devDependencies:
       '@types/node':
         specifier: 26.6.12

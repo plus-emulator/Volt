@@ -1,13 +1,17 @@
 import { type Friend, RELATIONSHIPS } from '@volt/world';
 import { createSignal, For, Show } from 'solid-js';
+import type { ContributionList } from '../contribution-list.ts';
+import type { TargetButton } from '../contributions.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import styles from './friend-actions.module.css';
 import { RELATIONSHIP_SIGNS } from '../relationship-signs.ts';
+import { TargetButtons } from '../target-buttons/target-buttons.tsx';
 
 interface FriendActionsProps {
   readonly controls: FriendsControls;
   readonly friend: Friend;
+  readonly buttons: ContributionList<TargetButton<Friend>>;
   readonly onOpenProfile: (accountId: number) => void;
 }
 
@@ -41,6 +45,7 @@ export const FriendActions = (props: FriendActionsProps) => {
                 );
               }}
             </For>
+            <TargetButtons buttons={props.buttons} target={props.friend} />
             <PushButton onPress={() => setIsRemoving(true)}>Remove</PushButton>
           </>
         }

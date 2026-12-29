@@ -8,6 +8,7 @@ import type {
   Navigator,
   Ownership,
   Player,
+  PluginMessages,
   Profile,
   Purse,
   Room,
@@ -26,6 +27,7 @@ export interface HotelWorld extends AnnouncementsWorld, FriendsWorld {
   readonly navigator: Navigator;
   readonly ownership: Ownership;
   readonly player: Player;
+  readonly pluginMessages: PluginMessages;
   readonly profile: Profile;
   readonly purse: Purse;
   readonly room: Room;

@@ -1,6 +1,6 @@
-import { createSignal, onSettled, Show } from 'solid-js';
+import { Show } from 'solid-js';
+import { DialogCard } from '../dialog-card/dialog-card.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
-import styles from './alert-card.module.css';
 
 export interface AlertDescription {
   readonly title: string;
@@ -13,14 +13,10 @@ interface AlertCardProps {
   readonly onClose: () => void;
 }
 
-export const AlertCard = (props: AlertCardProps) => {
-  const [card, setCard] = createSignal<HTMLDialogElement | undefined>(undefined, { ownedWrite: true });
-  onSettled(() => card()?.showModal());
-  return (
-    <dialog ref={setCard} class={styles['card']} aria-label={props.description.title} onClose={() => props.onClose()}>
-      <h2 class={styles['title']}>{props.description.title}</h2>
-      <p class={styles['text']}>{props.description.text}</p>
-      <div class={styles['commands']}>
+export const AlertCard = (props: AlertCardProps) => (
+  <DialogCard title={props.description.title} text={props.description.text} onClose={props.onClose}>
+    {(close) => (
+      <>
         <Show when={props.description.link}>
           {(link) => (
             <a href={link().url} target="_blank" rel="noreferrer">
@@ -28,8 +24,8 @@ export const AlertCard = (props: AlertCardProps) => {
             </a>
           )}
         </Show>
-        <PushButton onPress={props.onClose}>Close</PushButton>
-      </div>
-    </dialog>
-  );
-};
+        <PushButton onPress={close}>Close</PushButton>
+      </>
+    )}
+  </DialogCard>
+);

@@ -4,6 +4,7 @@ import { BadgeBrowser } from '../badge-browser/badge-browser.tsx';
 import type { BadgeControls } from '../badge-controls.ts';
 import type { BuildingControls } from '../building-controls.ts';
 import type { CompanionControls } from '../companion-controls.ts';
+import type { Contributions } from '../contributions.ts';
 import { Panel } from '../panel/panel.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { RoomView } from '../room-view.ts';
@@ -16,6 +17,7 @@ interface InventoryPanelProps {
   readonly badges: BadgeControls;
   readonly building: BuildingControls;
   readonly companions: CompanionControls;
+  readonly contributions: Contributions;
   readonly room: Room;
   readonly loadFigureImage: RoomView['loadFigureImage'];
   readonly canBuild: boolean;
@@ -45,7 +47,11 @@ export const InventoryPanel = (props: InventoryPanelProps) => (
     <Loading>
       <Switch>
         <Match when={section() === 'furniture'}>
-          <FurnitureSection building={props.building} canBuild={props.canBuild} />
+          <FurnitureSection
+            building={props.building}
+            canBuild={props.canBuild}
+            buttons={props.contributions.buttons.ownedFurniture}
+          />
         </Match>
         <Match when={section() === 'pets'}>
           <CompanionBrowser kind="pet" {...props} />

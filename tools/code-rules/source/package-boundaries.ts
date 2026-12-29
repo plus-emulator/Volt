@@ -3,6 +3,8 @@ interface PackageBoundary {
   readonly allowedDependencies: readonly string[];
 }
 
+const PLUGIN_BOUNDARY: PackageBoundary = { canUseBrowser: true, allowedDependencies: ['@volt/plugin-api'] };
+
 const PACKAGE_BOUNDARIES: Readonly<Record<string, PackageBoundary>> = {
   '@volt/asset-packer': { canUseBrowser: false, allowedDependencies: [] },
   '@volt/assets': { canUseBrowser: true, allowedDependencies: [] },
@@ -13,14 +15,23 @@ const PACKAGE_BOUNDARIES: Readonly<Record<string, PackageBoundary>> = {
       '@volt/assets',
       '@volt/interface',
       '@volt/plugin-api',
+      '@volt/plugin-host',
       '@volt/scene',
       '@volt/session',
       '@volt/webgl',
       '@volt/world',
     ],
   },
-  '@volt/interface': { canUseBrowser: true, allowedDependencies: ['@volt/plugin-api', '@volt/world'] },
-  '@volt/plugin-api': { canUseBrowser: true, allowedDependencies: ['@volt/world'] },
+  '@volt/interface': { canUseBrowser: true, allowedDependencies: ['@volt/world'] },
+  '@volt/command-list': PLUGIN_BOUNDARY,
+  '@volt/delete-furniture': PLUGIN_BOUNDARY,
+  '@volt/friend-categories': PLUGIN_BOUNDARY,
+  '@volt/plugin-api': { canUseBrowser: true, allowedDependencies: ['@volt/interface', '@volt/world'] },
+  '@volt/plugin-builder': { canUseBrowser: false, allowedDependencies: ['@volt/plugin-api'] },
+  '@volt/plugin-host': {
+    canUseBrowser: true,
+    allowedDependencies: ['@volt/interface', '@volt/plugin-api', '@volt/world'],
+  },
   '@volt/protocol': { canUseBrowser: false, allowedDependencies: [] },
   '@volt/protocol-generator': { canUseBrowser: false, allowedDependencies: [] },
   '@volt/scene': { canUseBrowser: false, allowedDependencies: ['@volt/world'] },

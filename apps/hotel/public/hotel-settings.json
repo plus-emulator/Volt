@@ -1,1 +1,7 @@
-{ "socketUrl": "/socket", "assetUrl": "/assets", "furnitureIconUrl": "/assets/icons", "imageUrl": "/assets/images" }
+{
+  "socketUrl": "/socket",
+  "assetUrl": "/assets",
+  "furnitureIconUrl": "/assets/icons",
+  "imageUrl": "/assets/images",
+  "pluginUrls": []
+}

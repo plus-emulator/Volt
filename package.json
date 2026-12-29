@@ -13,17 +13,20 @@
     "build": "pnpm --filter @volt/hotel build",
     "pack:assets": "node tools/asset-packer/source/pack-assets.ts",
     "convert:assets": "node tools/asset-packer/source/convert-assets.ts",
+    "build:plugins": "node tools/plugin-builder/source/build-plugins.ts",
+    "generate:messages": "node tools/plugin-builder/source/generate-messages.ts",
     "generate:protocol": "node tools/protocol-generator/source/generate-protocol.ts",
     "format": "biome format --write .",
     "check:format": "biome format .",
     "check:types": "pnpm --recursive exec tsc",
     "check:lint": "oxlint",
-    "check:styles": "stylelint \"{apps,packages}/*/source/**/*.css\"",
+    "check:styles": "stylelint \"{apps,packages,plugins}/*/source/**/*.css\"",
     "check:unused": "node --env-file=tools/knip.env node_modules/knip/bin/knip.js",
     "check:protocol": "pnpm generate:protocol --check",
+    "check:messages": "pnpm generate:messages --check",
     "check:repository": "node tools/code-rules/source/check-repository.ts",
     "check:download-size": "node tools/code-rules/source/check-download-size.ts",
-    "check": "pnpm check:format && pnpm check:types && pnpm check:lint && pnpm check:styles && pnpm check:unused && pnpm check:protocol && pnpm check:repository && pnpm build && pnpm check:download-size"
+    "check": "pnpm check:format && pnpm check:types && pnpm check:lint && pnpm check:styles && pnpm check:unused && pnpm check:protocol && pnpm check:messages && pnpm check:repository && pnpm build && pnpm build:plugins && pnpm check:download-size"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",

@@ -1,0 +1,15 @@
+{
+  "name": "@volt/friend-categories",
+  "version": "0.0.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "dependencies": {
+    "@solidjs/web": "2.0.6",
+    "@volt/plugin-api": "workspace:*",
+    "solid-js": "2.0.6"
+  },
+  "devDependencies": {
+    "vite": "8.4.6"
+  }
+}

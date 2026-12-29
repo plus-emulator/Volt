@@ -1,4 +1,4 @@
-import type { FurnitureDescriber, HotelControls } from '@volt/interface';
+import type { ChatField, Contributions, FurnitureDescriber, HotelControls } from '@volt/interface';
 import type { HotelSession, HotelWorld } from '@volt/session';
 import { createBadgeControls } from './badge-controls.ts';
 import { createCatalogueControls } from './catalogue-controls.ts';
@@ -15,6 +15,8 @@ interface ControlSources {
   readonly session: HotelSession;
   readonly settings: HotelSettings;
   readonly artSources: ArtSources;
+  readonly chatField: ChatField;
+  readonly contributions: Contributions;
   readonly stage: RoomStage;
   readonly connection: HotelControls['connection'];
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
@@ -33,9 +35,11 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     avatar: session.avatar,
     badges: createBadgeControls({ badges: world.badges, session, assetUrl, imageUrl }),
     building: stage.building,
+    chatField: sources.chatField,
     companions,
     connection,
     contents: stage.contents,
+    contributions: sources.contributions,
     figure: createFigureControls({ ...world, session, artSources }),
     friends: session.friends,
     moderation: session.moderation,

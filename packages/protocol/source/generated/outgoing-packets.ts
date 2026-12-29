@@ -518,3 +518,14 @@ export const encodeRequestBreeds = (packet: { readonly productCode: string }): U
 
 export const encodeCheckPetName = (packet: { readonly name: string }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(1213).writeString(packet.name).finish();
+
+export const encodeSendPluginMessage = (packet: {
+  readonly name: string;
+  readonly questionNumber: number;
+  readonly content: string;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(4090)
+    .writeString(packet.name)
+    .writeInteger(packet.questionNumber)
+    .writeLongString(packet.content)
+    .finish();

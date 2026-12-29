@@ -1,0 +1,99 @@
+import type {
+  ButtonTargets,
+  ChatField,
+  Contribution,
+  FurnitureDescriber,
+  PartPlaces,
+  PlacedPart,
+  TargetButton,
+} from '@volt/interface';
+import type { Inventory, PlayerDetails, Purse, RoomVisit } from '@volt/world';
+import type { Accessor, Component } from 'solid-js';
+import type { Guard } from './guards.ts';
+import type { PluginMessenger } from './messages.ts';
+
+export interface PluginButton<Target> extends Omit<TargetButton<Target>, 'onPress'> {
+  readonly onPress: (target: Target) => void | Promise<void>;
+}
+
+export interface PluginPanel extends Contribution {
+  readonly title: string;
+  readonly component: Component;
+}
+
+export interface PanelHandle {
+  readonly isOpen: Accessor<boolean>;
+  readonly open: () => void;
+  readonly close: () => void;
+}
+
+export interface PluginToolbarButton extends Contribution {
+  readonly title: string;
+  readonly count?: Accessor<number>;
+  readonly onPress: () => void;
+}
+
+export interface PluginQuestion {
+  readonly title: string;
+  readonly text: string;
+  readonly acceptTitle?: string;
+  readonly declineTitle?: string;
+}
+
+export interface PluginTextQuestion extends PluginQuestion {
+  readonly longestText: number;
+  readonly startText?: string;
+}
+
+export interface PluginNumberQuestion extends PluginQuestion {
+  readonly highest: number;
+}
+
+export interface PluginNotices {
+  readonly show: (text: string, imageUrl?: string) => void;
+  readonly alert: (question: Pick<PluginQuestion, 'title' | 'text'>) => Promise<void>;
+  readonly confirm: (question: PluginQuestion) => Promise<boolean>;
+  readonly askNumber: (question: PluginNumberQuestion) => Promise<number | undefined>;
+  readonly askText: (question: PluginTextQuestion) => Promise<string | undefined>;
+}
+
+export interface PluginStorage {
+  readonly read: <Value>(key: string, isValue: Guard<Value>) => Value | undefined;
+  readonly write: (key: string, value: unknown) => boolean;
+  readonly forget: (key: string) => void;
+}
+
+export interface HotelState {
+  readonly player: Accessor<PlayerDetails | undefined>;
+  readonly permissions: Accessor<ReadonlySet<string>>;
+  readonly visit: Accessor<RoomVisit>;
+  readonly credits: Accessor<Purse['credits']>;
+  readonly points: Accessor<Purse['points']>;
+  readonly ownedFurniture: Accessor<Inventory['furniture']>;
+}
+
+export interface PluginApi {
+  readonly id: string;
+  readonly version: string;
+  readonly chatField: Pick<ChatField, 'focus' | 'handleKeys' | 'isFocused' | 'showSuggestions' | 'text' | 'write'>;
+  readonly hotel: HotelState;
+  readonly messages: PluginMessenger;
+  readonly notices: PluginNotices;
+  readonly storage: PluginStorage;
+  readonly text: (key: string, values?: Readonly<Record<string, string | number>>) => string;
+  readonly loadFurnitureDescriber: () => Promise<FurnitureDescriber>;
+  readonly locateFile: (path: string) => string;
+  readonly addButton: <Name extends keyof ButtonTargets>(
+    place: Name,
+    button: PluginButton<ButtonTargets[Name]>,
+  ) => () => void;
+  readonly addChatCommand: (command: string, onUse: (words: readonly string[]) => void) => () => void;
+  readonly addPanel: (panel: PluginPanel) => PanelHandle;
+  readonly addPart: <Name extends keyof PartPlaces>(place: Name, part: PlacedPart<PartPlaces[Name]>) => () => void;
+  readonly addToolbarButton: (button: PluginToolbarButton) => () => void;
+  readonly wait: (milliseconds: number, onEnd: () => void) => () => void;
+}
+
+export interface Plugin {
+  readonly activate: (hotel: PluginApi) => void | Promise<void>;
+}

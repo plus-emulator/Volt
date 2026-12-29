@@ -11,7 +11,6 @@ interface SocialButtonsProps {
   readonly people: PeopleControls;
   readonly target: Avatar;
   readonly canTrade: boolean;
-  readonly onWhisper: (playerName: string) => void;
 }
 
 const IgnoreButton = (props: Pick<SocialButtonsProps, 'people' | 'target'>) => {
@@ -31,7 +30,7 @@ export const SocialButtons = (props: SocialButtonsProps) => {
   });
   return (
     <>
-      <PushButton onPress={() => props.onWhisper(props.target.name)}>Whisper</PushButton>
+      <PushButton onPress={() => props.people.chatField.write(`:whisper ${props.target.name} `)}>Whisper</PushButton>
       <Show when={props.canTrade}>
         <PushButton onPress={() => props.people.trade.commands.start(props.target.roomIndex)}>Trade</PushButton>
       </Show>

@@ -2,7 +2,8 @@
   "$schema": "./node_modules/knip/schema.json",
   "workspaces": {
     ".": { "entry": [] },
-    "apps/hotel": { "entry": ["source/main.tsx"] },
+    "apps/hotel": { "entry": ["source/main.tsx", "source/shared-modules/*.ts"] },
+    "plugins/*": { "entry": ["source/plugin.tsx", "source/generated/messages.ts"] },
     "tools/code-rules": { "entry": ["source/check-*.ts"] }
   }
 }

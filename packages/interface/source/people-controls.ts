@@ -1,6 +1,8 @@
 import type { Player, Room } from '@volt/world';
 import type { AvatarControls } from './avatar-controls.ts';
 import type { BadgeControls } from './badge-controls.ts';
+import type { ChatField } from './chat-field.ts';
+import type { Contributions } from './contributions.ts';
 import type { FriendsControls } from './friends-controls.ts';
 import type { ModerationControls } from './moderation-controls.ts';
 import type { ProfileControls } from './profile-controls.ts';
@@ -11,6 +13,8 @@ export interface PeopleControls {
   readonly player: Player;
   readonly avatar: AvatarControls;
   readonly badges: BadgeControls;
+  readonly chatField: ChatField;
+  readonly contributions: Contributions;
   readonly friends: FriendsControls;
   readonly moderation: ModerationControls;
   readonly profile: ProfileControls;

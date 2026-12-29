@@ -6,12 +6,14 @@ import type { BuildingControls } from '../building-controls.ts';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import type { FigureControls } from '../figure-controls.ts';
 import type { CompanionControls } from '../companion-controls.ts';
+import type { Contributions } from '../contributions.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
 import type { ProfileControls } from '../profile-controls.ts';
 import type { RoomView } from '../room-view.ts';
 import { Toolbar } from '../toolbar/toolbar.tsx';
+import { ContributedButtons } from './contributed-buttons.tsx';
 import { OpenFigure } from './open-figure.tsx';
 import { PanelButtons, type PanelName } from './panel-buttons.tsx';
 import { RoomButtons } from './room-buttons.tsx';
@@ -28,6 +30,7 @@ interface HotelPanelsProps {
   readonly building: BuildingControls;
   readonly figure: FigureControls;
   readonly companions: CompanionControls;
+  readonly contributions: Contributions;
   readonly friends: FriendsControls;
   readonly navigation: NavigatorControls;
   readonly ownership: OwnershipControls;
@@ -54,6 +57,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
     <>
       <Toolbar>
         <PanelButtons friends={props.friends} openPanels={openPanels()} onToggle={toggle} />
+        <ContributedButtons buttons={props.contributions.toolbarButtons} />
         <RoomButtons {...props} isRoomOpen={isOpen('room')} onToggleRoom={() => toggle('room')} />
       </Toolbar>
       <Loading>
@@ -76,6 +80,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
         <Show when={isOpen('friends')}>
           <FriendsPanel
             controls={props.friends}
+            contributions={props.contributions}
             onOpenProfile={props.profile.open}
             loadPortrait={props.view.loadPortrait}
             onClose={() => toggle('friends')}

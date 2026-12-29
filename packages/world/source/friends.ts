@@ -8,7 +8,13 @@ export interface Friend {
   readonly figure: string;
   readonly motto: string;
   readonly isOnline: boolean;
+  readonly categoryId: number;
   readonly relationship: Relationship;
+}
+
+export interface FriendCategory {
+  readonly id: number;
+  readonly name: string;
 }
 
 export interface FriendRequest {
@@ -44,6 +50,7 @@ export type FriendsChange =
 
 export class Friends {
   #friendsById: ReadonlyMap<number, Friend> = new Map();
+  #categories: readonly FriendCategory[] = [];
   #requests: readonly FriendRequest[] = [];
   #foundPlayers: readonly FoundPlayer[] = [];
   #askedNames: ReadonlySet<string> = new Set();
@@ -52,6 +59,10 @@ export class Friends {
 
   get friendsById(): ReadonlyMap<number, Friend> {
     return this.#friendsById;
+  }
+
+  get categories(): readonly FriendCategory[] {
+    return this.#categories;
   }
 
   get requests(): readonly FriendRequest[] {
@@ -77,6 +88,11 @@ export class Friends {
 
   limit(limit: number): void {
     this.#limit = limit;
+  }
+
+  listCategories(categories: readonly FriendCategory[]): void {
+    this.#categories = categories;
+    this.#announce({ kind: 'friends' });
   }
 
   describe(friends: readonly Friend[]): void {

@@ -29,6 +29,8 @@ Run `pnpm check` before you hand over a change. It must pass without exceptions:
 - `assets` loads, decodes and caches files.
 - `interface` reads snapshots and sends commands. It never sees packets or sprites.
 - `plugin-api` is the public contract for plugins and themes.
+- `plugin-host` loads, runs and stops plugins.
+- Each folder in `plugins` holds one plugin, which may import only `plugin-api`. `pnpm generate:messages` writes its message code.
 
 ## Performance
 

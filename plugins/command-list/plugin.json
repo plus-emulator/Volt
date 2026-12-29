@@ -1,0 +1,10 @@
+{
+  "id": "commandlist",
+  "version": "2.0.0",
+  "api": "2.0",
+  "texts": {
+    "title": "Commands",
+    "count": "%count% commands",
+    "count.one": "1 command"
+  }
+}

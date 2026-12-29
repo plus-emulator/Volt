@@ -1,0 +1,57 @@
+{
+  "$comment": "Written by the build from the [Message] records. Do not edit.",
+  "format": 1,
+  "plugin": "deleteitem",
+  "messages": 1,
+  "toClient": [
+    {
+      "name": "deleteitem.access",
+      "type": "AccessMessage"
+    }
+  ],
+  "fromClient": [],
+  "requests": [
+    {
+      "name": "deleteitem.delete",
+      "type": "DeleteRequest",
+      "answer": "DeleteAnswer"
+    }
+  ],
+  "types": {
+    "AccessMessage": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "allowed",
+          "type": "bool"
+        }
+      ]
+    },
+    "DeleteAnswer": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "ok",
+          "type": "bool"
+        },
+        {
+          "name": "error",
+          "type": "string"
+        },
+        {
+          "name": "deleted",
+          "type": "int"
+        }
+      ]
+    },
+    "DeleteRequest": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "furni",
+          "type": "FurniId[]"
+        }
+      ]
+    }
+  }
+}

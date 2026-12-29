@@ -41,10 +41,12 @@ export {
   Conversations,
   type MessageRefusal,
 } from './conversations.ts';
+export { type PluginMessage, PluginMessages } from './plugin-messages.ts';
 export { FloorPlan, type Tile } from './floor-plan.ts';
 export {
   type FoundPlayer,
   type Friend,
+  type FriendCategory,
   type FriendRefusal,
   type FriendRequest,
   Friends,

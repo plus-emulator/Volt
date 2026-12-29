@@ -1,0 +1,26 @@
+{
+  "id": "friendcategories",
+  "version": "2.0.0",
+  "api": "2.0",
+  "texts": {
+    "category": "Category",
+    "title": "Friend categories",
+    "choice": "Put %name% in",
+    "none": "No category",
+    "count": "%count% of %most% categories",
+    "add": "New category",
+    "rename": "Rename",
+    "remove": "Delete",
+    "name": "Name of the category",
+    "remove.confirm": "Delete the category %name%? Its friends go back to no category.",
+    "typing": "%name% is typing…",
+    "error.name_empty": "Type a name first.",
+    "error.name_too_long": "The name is too long.",
+    "error.name_taken": "You already have a category with this name.",
+    "error.too_many": "You cannot have more categories.",
+    "error.too_many_friends": "You cannot put more friends in categories.",
+    "error.not_found": "This category is gone.",
+    "error.not_friend": "This player is not your friend.",
+    "error.other": "That did not work. Try again."
+  }
+}

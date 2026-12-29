@@ -1,0 +1,17 @@
+{
+  "id": "deleteitem",
+  "version": "2.0.0",
+  "api": "2.0",
+  "texts": {
+    "delete": "Delete",
+    "title": "Delete furniture",
+    "cancel": "Cancel",
+    "amount": "You have %owned% × %name%. How many do you want to delete, from 1 to %highest%?",
+    "confirm": "Delete %count% × %name%? Deleted furniture is gone for good.",
+    "done": "%count% × %name% deleted.",
+    "error.not_allowed": "You may not delete furniture in this hotel.",
+    "error.refused": "Nothing was deleted. The furniture left your inventory, a chest still holds something, or you are trading.",
+    "error.invalid": "Nothing was deleted. Choose an amount and try again.",
+    "error.no_answer": "The hotel did not answer. Look in your inventory to see what is left."
+  }
+}

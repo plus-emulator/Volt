@@ -2,7 +2,7 @@ import { createMemo, Show } from 'solid-js';
 import type { FurnitureDescriber } from '../building-controls.ts';
 import { IconCell } from '../icon-cell/icon-cell.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
-import type { FurnitureStack } from './stack-furniture.ts';
+import type { FurnitureStack } from '../stack-furniture.ts';
 import styles from './stack-grid.module.css';
 
 const CELL_SIZE = 48;

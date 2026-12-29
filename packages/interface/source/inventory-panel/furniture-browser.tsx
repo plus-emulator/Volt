@@ -6,7 +6,7 @@ import { TextField } from '../text-field/text-field.tsx';
 import styles from './furniture-browser.module.css';
 import { searchStacks } from './search-stacks.ts';
 import { StackDetails } from './stack-details.tsx';
-import { type FurnitureStack, stackFurniture } from './stack-furniture.ts';
+import { type FurnitureStack, stackFurniture } from '../stack-furniture.ts';
 import { StackGrid } from './stack-grid.tsx';
 
 interface FurnitureBrowserProps {

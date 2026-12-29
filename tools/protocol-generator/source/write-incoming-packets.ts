@@ -8,6 +8,7 @@ const SCALAR_TYPES: Readonly<Record<string, string>> = {
   decimal: 'number',
   float: 'number',
   integer: 'number',
+  longString: 'string',
   short: 'number',
   string: 'string',
 };

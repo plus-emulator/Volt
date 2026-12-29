@@ -14,6 +14,8 @@
     "@solidjs/web": "2.0.6",
     "@volt/assets": "workspace:*",
     "@volt/interface": "workspace:*",
+    "@volt/plugin-api": "workspace:*",
+    "@volt/plugin-host": "workspace:*",
     "@volt/scene": "workspace:*",
     "@volt/session": "workspace:*",
     "@volt/webgl": "workspace:*",

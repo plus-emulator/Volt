@@ -1,0 +1,10 @@
+@layer components {
+  .line {
+    font-size: 0.8125rem;
+    font-style: italic;
+
+    &:empty {
+      display: none;
+    }
+  }
+}

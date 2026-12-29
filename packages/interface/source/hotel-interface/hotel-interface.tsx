@@ -14,6 +14,7 @@ import type { OwnershipControls } from '../ownership-controls.ts';
 import { PurseCard } from '../purse-card/purse-card.tsx';
 import type { RoomControls } from '../room-controls.ts';
 import { RoomInterface } from '../room-interface/room-interface.tsx';
+import { OpenContributions } from './open-contributions.tsx';
 import { OpenProfile } from './open-profile.tsx';
 import { ShownAnnouncements } from './shown-announcements.tsx';
 
@@ -53,7 +54,11 @@ const HotelStage = (props: HotelStageProps) => (
       <LoadingScreen message="You rang the doorbell. Waiting for someone to open the door…" />
     </Match>
     <Match when={props.visit.phase === 'outside'}>
-      <HotelView visit={props.visit} onEnterRoom={props.navigation.enterRoom} />
+      <HotelView
+        visit={props.visit}
+        parts={props.contributions.parts.hotelView}
+        onEnterRoom={props.navigation.enterRoom}
+      />
     </Match>
   </Switch>
 );
@@ -63,10 +68,15 @@ const SignedInInterface = (props: HotelControls) => {
   const visit = followSource(props.room, (room): RoomVisit => room.visit);
   return (
     <>
-      <PurseCard purse={props.shop.purse} locateImage={props.shop.locateImage} />
+      <PurseCard
+        purse={props.shop.purse}
+        parts={props.contributions.parts.purse}
+        locateImage={props.shop.locateImage}
+      />
       <HotelStage {...props} canBuild={canBuild()} visit={visit()} />
       <HotelPanels {...props} canBuild={canBuild()} visit={visit()} />
       <OpenProfile {...props} />
+      <OpenContributions contributions={props.contributions} />
       <ShownAnnouncements announcements={props.announcements} badges={props.badges} />
     </>
   );

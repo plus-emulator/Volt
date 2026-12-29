@@ -2,7 +2,7 @@ import type { TradeSide } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
 import type { BuildingControls } from '../building-controls.ts';
 import { FurnitureBrowser } from '../inventory-panel/furniture-browser.tsx';
-import type { FurnitureStack } from '../inventory-panel/stack-furniture.ts';
+import type { FurnitureStack } from '../stack-furniture.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 
 const MOST_IN_TRADE = 500;

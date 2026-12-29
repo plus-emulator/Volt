@@ -1188,5 +1188,15 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
     ],
 
     [1133, (reader) => ({ kind: 'petNameChecked', reason: reader.readInteger(), detail: reader.readString() })],
+
+    [
+      4090,
+      (reader) => ({
+        kind: 'pluginMessageReceived',
+        name: reader.readString(),
+        questionNumber: reader.readInteger(),
+        content: reader.readLongString(),
+      }),
+    ],
   ],
 );

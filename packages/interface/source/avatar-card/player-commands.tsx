@@ -9,7 +9,6 @@ import { SocialButtons } from './social-buttons.tsx';
 interface PlayerCommandsProps {
   readonly people: PeopleControls;
   readonly target: Avatar;
-  readonly onWhisper: (playerName: string) => void;
 }
 
 export const PlayerCommands = (props: PlayerCommandsProps) => {
@@ -24,12 +23,7 @@ export const PlayerCommands = (props: PlayerCommandsProps) => {
       when={isModerating()}
       fallback={
         <>
-          <SocialButtons
-            people={props.people}
-            target={props.target}
-            canTrade={permissions().canTrade}
-            onWhisper={props.onWhisper}
-          />
+          <SocialButtons people={props.people} target={props.target} canTrade={permissions().canTrade} />
           <Show when={canModerate()}>
             <PushButton onPress={() => setModerating(true)}>Moderate</PushButton>
           </Show>

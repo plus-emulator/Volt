@@ -1,6 +1,7 @@
 packages:
   - apps/*
   - packages/*
+  - plugins/*
   - tools/*
 engineStrict: true
 minimumReleaseAge: 4320

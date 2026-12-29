@@ -17,6 +17,9 @@ interface AnnouncementNoticeProps {
 export const AnnouncementNotice = (props: AnnouncementNoticeProps) => {
   const describe = async (content: NoticeContent): Promise<Notice> => {
     if (content.kind === 'respected') return { message: `You were respected! That makes ${content.respectCount}.` };
+    if (content.kind === 'notice') {
+      return { message: content.text, ...(content.imageUrl && { imageUrl: content.imageUrl }) };
+    }
     if (content.kind === 'message') {
       return { message: describeMessage(content, await props.controls.loadMessageTexts()).text };
     }

@@ -1,0 +1,24 @@
+@layer components {
+  .menu {
+    box-sizing: border-box;
+    max-block-size: min(16rem, 100dvb - 8rem);
+    margin-block: 0 0.5rem;
+    padding: 0.25rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: var(--radius-field);
+    background: var(--color-panel);
+    color: var(--color-text-on-field);
+    scrollbar-width: thin;
+  }
+
+  .count {
+    position: absolute;
+    inline-size: 0.0625rem;
+    block-size: 0.0625rem;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

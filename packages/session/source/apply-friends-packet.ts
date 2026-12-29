@@ -42,12 +42,13 @@ const MESSAGE_REFUSALS: ReadonlyMap<number, MessageRefusal['reason']> = new Map(
 
 const MILLISECONDS_PER_SECOND = 1000;
 
-const readFriend = ({ figure, id, isOnline, motto, name, relationship }: FriendEntry): Friend => ({
+const readFriend = ({ category, figure, id, isOnline, motto, name, relationship }: FriendEntry): Friend => ({
   id,
   name,
   figure,
   motto,
   isOnline,
+  categoryId: category,
   relationship: RELATIONSHIPS[relationship] ?? 'none',
 });
 
@@ -63,9 +64,13 @@ const readLine = ({ content, id, secondsAgo, senderId }: MessageEntry, friendId:
 });
 
 const FRIENDS_PACKET_APPLIERS: PacketAppliers<FriendsWorld> = {
-  friendLimits: ({ friends }, { limit }) => friends.limit(limit),
+  friendLimits: ({ friends }, { categories, limit }) => {
+    friends.limit(limit);
+    friends.listCategories(categories);
+  },
   friendsListed: ({ friends }, packet) => friends.describe(packet.friends.map(readFriend)),
-  friendsChanged: ({ conversations, friends }, { changes }) => {
+  friendsChanged: ({ conversations, friends }, { categories, changes }) => {
+    friends.listCategories(categories);
     for (const change of changes) {
       if (change.kind === 'described') friends.describe([readFriend(change.friend)]);
       else {

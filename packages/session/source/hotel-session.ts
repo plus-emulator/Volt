@@ -13,11 +13,12 @@ import {
   encodeRequestPurse,
   encodeRequestRoomDetails,
   encodeSearchRooms,
+  encodeSendPluginMessage,
   type IncomingPacket,
   PacketStream,
   PROTOCOL_BUILD,
 } from '@volt/protocol';
-import type { RoomSearch } from '@volt/world';
+import type { PluginMessage, RoomSearch } from '@volt/world';
 import { applyPacket } from './apply-packet.ts';
 import { AvatarCommands } from './avatar-commands.ts';
 import { BadgeCommands } from './badge-commands.ts';
@@ -111,6 +112,10 @@ export class HotelSession {
     this.#socket.send(encodeRequestInventory());
   }
 
+  sendPluginMessage(message: PluginMessage): void {
+    this.#socket.send(encodeSendPluginMessage(message));
+  }
+
   disconnect(): void {
     this.#socket.close();
   }
@@ -153,6 +158,7 @@ export class HotelSession {
   #apply(packet: IncomingPacket): void {
     if (packet.kind === 'doorOpened') this.#enterOpenedRoom(packet);
     if (packet.kind === 'roomEntered' || packet.kind === 'roomChanged') this.#requestRoomDetails(packet.roomId);
+    if (packet.kind === 'pluginMessageReceived') this.#options.world.pluginMessages.receive(packet);
     if (packet.kind === 'petGainedExperience') this.companions.refreshCondition(packet.petId);
     applyPacket(this.#options.world, packet);
   }
