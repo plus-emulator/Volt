@@ -22,6 +22,7 @@ export const MeMenu = (props: MeMenuProps) => {
       <button
         id={openerId}
         class={styles['opener']}
+        style={{ 'anchor-name': `--${menuId}` }}
         type="button"
         title="Me"
         aria-label="Me"
@@ -35,7 +36,7 @@ export const MeMenu = (props: MeMenuProps) => {
           {props.count}
         </span>
       </button>
-      <div id={menuId} class={styles['menu']} popover="auto">
+      <div id={menuId} class={styles['menu']} style={{ 'position-anchor': `--${menuId}` }} popover="auto">
         {props.children(menuId)}
       </div>
     </>

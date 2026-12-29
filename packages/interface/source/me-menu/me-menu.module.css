@@ -58,5 +58,14 @@
       align-items: start;
       gap: 0.5rem;
     }
+
+    @supports (position-area: block-start) {
+      inset: auto;
+      margin: 0 0 0.25rem;
+      position-area: block-start;
+      position-try-fallbacks:
+        block-start span-inline-end,
+        block-start span-inline-start;
+    }
   }
 }
