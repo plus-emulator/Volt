@@ -8,3 +8,5 @@ export const readClockFrame = (now: number): number => Math.floor(now / FRAME_MI
 export const findFrameStart = (clockFrame: number): number => clockFrame * FRAME_MILLISECONDS;
 
 export const alignToPose = (clockFrame: number): number => clockFrame - (clockFrame % CLOCK_FRAMES_PER_POSE);
+
+export const countPoses = (now: number): number => Math.floor(readClockFrame(now) / CLOCK_FRAMES_PER_POSE);
