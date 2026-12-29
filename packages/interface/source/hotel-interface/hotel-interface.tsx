@@ -56,15 +56,27 @@ export interface HotelControls extends RoomControls {
   readonly wiredMenu: WiredMenuControls;
 }
 
-const CONNECTION_MESSAGES: Readonly<Record<ConnectionStatus, string>> = {
-  connecting: 'Loading the hotel…',
-  signedIn: '',
-  refused: 'Your login has expired. Open the hotel from the website again.',
-  silent: 'The hotel stopped answering. Check your internet connection, then open the hotel from the website again.',
-  ended:
-    'The hotel signed you out here, perhaps because you signed in somewhere else. To play here, open the hotel from the website again.',
-  unreachable:
-    'The hotel cannot be reached. It may be restarting. Open the hotel from the website again in a few minutes.',
+interface ConnectionMessage {
+  readonly title: string;
+  readonly explanation?: string;
+}
+
+const CONNECTION_MESSAGES: Readonly<Record<ConnectionStatus, ConnectionMessage>> = {
+  connecting: { title: 'Loading the hotel…' },
+  signedIn: { title: '' },
+  refused: { title: 'Your login has expired', explanation: 'Open the hotel from the website again.' },
+  silent: {
+    title: 'The hotel stopped answering',
+    explanation: 'Check your internet connection, then open the hotel from the website again.',
+  },
+  ended: {
+    title: 'You were signed out',
+    explanation: 'Perhaps you signed in somewhere else. To play here, open the hotel from the website again.',
+  },
+  unreachable: {
+    title: 'The hotel cannot be reached',
+    explanation: 'It may be restarting. Open the hotel from the website again in a few minutes.',
+  },
 };
 
 interface HotelStageProps extends HotelControls {
@@ -78,10 +90,10 @@ const HotelStage = (props: HotelStageProps) => (
       <RoomInterface {...props} canBuild={props.canBuild} />
     </Match>
     <Match when={props.visit.phase === 'entering'}>
-      <LoadingScreen message="Entering the room…" />
+      <LoadingScreen title="Loading room…" />
     </Match>
     <Match when={props.visit.phase === 'waitingAtDoor'}>
-      <LoadingScreen message="You rang the doorbell. Waiting for someone to open the door…" />
+      <LoadingScreen title="You rang the doorbell" explanation="Waiting for someone to open the door…" />
     </Match>
     <Match when={props.visit.phase === 'outside'}>
       <LoadedPanel>
@@ -136,7 +148,7 @@ const SignedInInterface = (props: HotelControls) => {
 const HotelInterface = (props: HotelControls) => (
   <Show
     when={props.connection() === 'signedIn'}
-    fallback={<LoadingScreen message={CONNECTION_MESSAGES[props.connection()]} />}
+    fallback={<LoadingScreen {...CONNECTION_MESSAGES[props.connection()]} logoutUrl={props.logoutUrl} />}
   >
     <SignedInInterface {...props} />
   </Show>
@@ -148,7 +160,13 @@ export const showHotelInterface = (container: Element, controls: HotelControls):
       <Errored
         fallback={(error) => {
           reportError(error());
-          return <LoadingScreen message="Something went wrong. Open the hotel from the website again." />;
+          return (
+            <LoadingScreen
+              title="Something went wrong"
+              explanation="Open the hotel from the website again."
+              logoutUrl={controls.logoutUrl}
+            />
+          );
         }}
       >
         <HotelInterface {...controls} />
@@ -159,5 +177,5 @@ export const showHotelInterface = (container: Element, controls: HotelControls):
 };
 
 export const showHotelMessage = (container: Element, message: string): void => {
-  render(() => <LoadingScreen message={message} />, container);
+  render(() => <LoadingScreen title="Loading failed" explanation={message} />, container);
 };

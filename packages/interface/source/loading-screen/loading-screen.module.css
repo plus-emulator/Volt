@@ -1,11 +1,65 @@
 @layer components {
   .screen {
+    --bar-edge: var(--color-text-on-backdrop);
+    --bar-light: #bacad3;
+    --bar-dark: #8ca1ad;
+
     position: absolute;
     inset: 0;
     display: grid;
-    place-items: center;
+    align-content: center;
+    justify-items: center;
+    gap: 0.625rem;
     padding: 1rem;
     text-align: center;
     background: var(--color-hotel-backdrop);
+    color: var(--color-text-on-backdrop);
+  }
+
+  .title {
+    margin: 0;
+    font-size: 1.75rem;
+    line-height: 2rem;
+  }
+
+  .bar {
+    box-sizing: border-box;
+    inline-size: min(25.0625rem, 100%);
+    block-size: 1.625rem;
+    padding: 0.25rem;
+    border: 0.0625rem solid var(--bar-edge);
+    background: linear-gradient(var(--color-shadow), var(--color-shadow)) content-box;
+
+    &::before {
+      display: block;
+      block-size: 100%;
+      background: linear-gradient(var(--bar-light) 50%, var(--bar-dark) 50%);
+      content: "";
+      animation: fill 3s steps(4, jump-end) infinite;
+    }
+  }
+
+  .explanation {
+    max-inline-size: 47.5rem;
+    margin: 0;
+    color: var(--color-chosen);
+    font-size: 1rem;
+    line-height: 1.1875rem;
+  }
+
+  .back {
+    margin-block-start: 1rem;
+    color: var(--color-chosen);
+    font-size: 1rem;
+  }
+
+  @keyframes fill {
+    from {
+      inline-size: 0;
+    }
+
+    to {
+      inline-size: 100%;
+    }
   }
 }
