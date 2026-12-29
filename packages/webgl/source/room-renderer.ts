@@ -26,6 +26,7 @@ export class RoomRenderer {
   readonly #isSeeThrough: boolean;
   readonly #drawList = new DrawList();
   #graphics: GraphicsState;
+  #isAtlasOverflowing = false;
   #drawnPicture: Picture | undefined;
   #drawnShift: RoomShift | undefined;
 
@@ -43,6 +44,7 @@ export class RoomRenderer {
 
   restoreGraphics(): void {
     this.#graphics = this.#createGraphics();
+    this.#isAtlasOverflowing = false;
     this.#drawnPicture = undefined;
     this.#drawList.forget();
   }
@@ -112,16 +114,18 @@ export class RoomRenderer {
     const { atlas, drawListTexture } = this.#graphics;
     this.#drawList.fill(picture, atlas);
     for (const growth of ATLAS_GROWTHS) {
-      if (!atlas.isFull) break;
+      if (!atlas.isFull || this.#isAtlasOverflowing) break;
       this.#restartAtlas(atlas.pageCount * growth);
       this.#drawList.fill(picture, atlas);
     }
+    this.#isAtlasOverflowing = atlas.isFull;
     atlas.uploadWaitingFrames();
     drawListTexture.upload(this.#drawList);
   }
 
   #restartAtlas(pageCount: number): void {
     this.#graphics.atlas.restart(pageCount);
+    this.#isAtlasOverflowing = false;
     this.#drawList.forget();
   }
 
