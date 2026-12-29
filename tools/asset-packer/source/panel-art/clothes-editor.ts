@@ -1,4 +1,4 @@
-import { GARMENT_TABS } from './sheet-names.ts';
+import { GARMENT_TABS } from '../sheet-names.ts';
 import type { PanelArt } from './panel-art.ts';
 
 export const CLOTHES_EDITOR_ART: PanelArt = {
