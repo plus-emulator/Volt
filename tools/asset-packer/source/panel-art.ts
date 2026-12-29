@@ -1,3 +1,4 @@
+import { EARNING_SHEETS, GARMENT_TABS } from './sheet-names.ts';
 import type { SkinIcon, SkinTint } from './skin-parts.ts';
 
 export interface PanelArt {
@@ -13,41 +14,9 @@ const WHOLE_PICTURE = Number.POSITIVE_INFINITY;
 const ACCEPT_GREEN: SkinTint = { color: [0x00, 0xbb, 0x00], rows: WHOLE_PICTURE };
 const REFUSE_RED: SkinTint = { color: [0xff, 0x00, 0x00], rows: WHOLE_PICTURE };
 const TROPHY_METALS = ['gold', 'silver', 'bronze'];
-const GARMENT_TABS = {
-  hr: 'head_hair',
-  ha: 'head_hats',
-  he: 'head_accessories',
-  ea: 'head_eyewear',
-  fa: 'head_face_accessories',
-  ch: 'top_shirt',
-  cp: 'top_prints',
-  cc: 'top_jacket',
-  ca: 'top_accessories',
-  lg: 'bottom_trousers',
-  sh: 'bottom_shoes',
-  wa: 'bottom_accessories',
-  pt: 'icon_misc_pets',
-  mc: 'icon_misc_misc',
-};
 const PET_GAUGES = ['happiness', 'experience', 'energy', 'wellbeing'];
 const SKILL_LEVELS = [0, 1, 2, 3, 4];
 const WINDOW_BUNDLE = 'habbo-window-manager-com.hab';
-const EARNING_SHEETS: Readonly<Record<string, string>> = {
-  tutorial: 'tutorial',
-  dailyGift: 'dailygift',
-  achievements: 'achievements',
-  marketplace: 'marketplace',
-  club: 'hcpayday',
-  levels: 'levelprogression',
-  roomBundles: 'roombundle',
-  bonusBag: 'bonusbag',
-  donations: 'donations',
-  surpriseBoxes: 'surprise',
-  snowstorm: 'snowstorm',
-  games: 'games',
-  wiredChests: 'chests',
-  agencies: 'rpgs',
-};
 
 export const PANEL_ART: readonly PanelArt[] = [
   {

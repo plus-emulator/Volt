@@ -1,0 +1,33 @@
+export const GARMENT_TABS = {
+  hr: 'head_hair',
+  ha: 'head_hats',
+  he: 'head_accessories',
+  ea: 'head_eyewear',
+  fa: 'head_face_accessories',
+  ch: 'top_shirt',
+  cp: 'top_prints',
+  cc: 'top_jacket',
+  ca: 'top_accessories',
+  lg: 'bottom_trousers',
+  sh: 'bottom_shoes',
+  wa: 'bottom_accessories',
+  pt: 'icon_misc_pets',
+  mc: 'icon_misc_misc',
+};
+
+export const EARNING_SHEETS: Readonly<Record<string, string>> = {
+  tutorial: 'tutorial',
+  dailyGift: 'dailygift',
+  achievements: 'achievements',
+  marketplace: 'marketplace',
+  club: 'hcpayday',
+  levels: 'levelprogression',
+  roomBundles: 'roombundle',
+  bonusBag: 'bonusbag',
+  donations: 'donations',
+  surpriseBoxes: 'surprise',
+  snowstorm: 'snowstorm',
+  games: 'games',
+  wiredChests: 'chests',
+  agencies: 'rpgs',
+};
