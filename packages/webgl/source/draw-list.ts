@@ -4,7 +4,6 @@ import type {
   Frame,
   HighlightColor,
   Lamp,
-  LightColor,
   LampLight,
   LightShape,
   SceneLayer,
@@ -16,11 +15,13 @@ import { projectPosition } from '@volt/scene';
 import { describePlane, describeShape, UNLIT } from './describe-shape.ts';
 import type { FrameAtlas } from './frame-atlas.ts';
 import { HALO_PIXELS, LIGHT_KINDS } from './light-kinds.ts';
+import { mixTint, OPAQUE, packTint } from './pack-tint.ts';
 import type { PageArea } from './shelf-packer.ts';
 
 export const ENTRY_TEXELS = 6;
 export const ENTRIES_PER_ROW = 128;
 const WORDS_PER_ENTRY = ENTRY_TEXELS * 4;
+export const WORDS_PER_ROW = ENTRIES_PER_ROW * WORDS_PER_ENTRY;
 const SHORTS_PER_ENTRY = WORDS_PER_ENTRY * 2;
 const ENTRY_BYTES = WORDS_PER_ENTRY * 4;
 const ATLAS_SHORT = 20;
@@ -29,7 +30,6 @@ const FLAGS_SHORT = 5;
 const TINT_WORD = 13;
 const SHAPE_FLOAT = 14;
 const INITIAL_CAPACITY = 2 * ENTRIES_PER_ROW;
-const OPAQUE = 0xff;
 const GLOW_FLAG = 1;
 const OWN_LIGHT_SHIFT = 8;
 const HIGHLIGHT_FLAGS: Readonly<Record<HighlightColor, number>> = { green: 2, blue: 4, purple: 6 };
@@ -62,20 +62,15 @@ export interface EntryRun {
   count: number;
 }
 
+export interface RowRun {
+  readonly start: number;
+  end: number;
+}
+
 const chooseBlendGroup = (blend: Blend): BlendGroup => (blend === 'normal' || blend === 'add' ? 'over' : blend);
 
 const numberBlockers = (lampLight: LampLight | undefined): ReadonlyMap<LightShape | undefined, number> =>
   new Map(lampLight?.blockers.map((shape, position) => [shape, position + 1]));
-
-const mixTint = (color: LightColor): number =>
-  color.reduce((tint, channel) => (tint << 8) | Math.round(channel * OPAQUE), 0);
-
-const packTint = (tint: number, alpha: number): number => {
-  const red = (tint >> 16) & 0xff;
-  const green = tint & 0xff00;
-  const blue = (tint & 0xff) << 16;
-  return (red | green | blue | (Math.round(alpha * OPAQUE) << 24)) >>> 0;
-};
 
 export class DrawList {
   #storage = new ArrayBuffer(INITIAL_CAPACITY * ENTRY_BYTES);
@@ -84,12 +79,17 @@ export class DrawList {
   #words = new Uint32Array(this.#storage);
   #count = 0;
   #runs: EntryRun[] = [];
+  #changedRows: RowRun[] = [];
   #written: (WrittenEntries | undefined)[] = [];
   #blendGroups: BlendGroup[] = [];
   #blockerNumbers: ReadonlyMap<LightShape | undefined, number> = new Map();
 
   get runs(): readonly EntryRun[] {
     return this.#runs;
+  }
+
+  get changedRows(): readonly RowRun[] {
+    return this.#changedRows;
   }
 
   get rowCount(): number {
@@ -107,6 +107,7 @@ export class DrawList {
   fill({ lampLight, layers }: Picture, atlas: FrameAtlas): void {
     this.#count = 0;
     this.#runs = [];
+    this.#changedRows = [];
     this.#blockerNumbers = numberBlockers(lampLight);
     for (const { sprites, surfaces, windowViews } of layers) {
       this.#addSurfaces(surfaces, 'over', atlas);
@@ -222,7 +223,14 @@ export class DrawList {
     this.#words[this.#count * WORDS_PER_ENTRY + TINT_WORD] = tint;
     this.#written[this.#count] = undefined;
     this.#blendGroups[this.#count] = blendGroup;
+    this.#markRow(Math.floor(this.#count / ENTRIES_PER_ROW));
     this.#countEntry(blendGroup);
+  }
+
+  #markRow(row: number): void {
+    const run = this.#changedRows.at(-1);
+    if (run && row <= run.end) run.end = row + 1;
+    else this.#changedRows.push({ start: row, end: row + 1 });
   }
 
   #countEntry(blendGroup: BlendGroup): void {

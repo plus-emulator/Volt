@@ -1,4 +1,4 @@
-import { type DrawList, ENTRIES_PER_ROW, ENTRY_TEXELS } from './draw-list.ts';
+import { type DrawList, ENTRIES_PER_ROW, ENTRY_TEXELS, WORDS_PER_ROW } from './draw-list.ts';
 
 export const DRAW_LIST_UNIT = 1;
 const WIDTH = ENTRIES_PER_ROW * ENTRY_TEXELS;
@@ -12,12 +12,15 @@ export class DrawListTexture {
     this.#gl = gl;
   }
 
-  upload({ rowCount, words }: DrawList): void {
+  upload({ changedRows, rowCount, words }: DrawList): void {
     const gl = this.#gl;
-    const rows = Math.max(rowCount, 1);
+    const hasOutgrown = rowCount > this.#rowCapacity;
     gl.activeTexture(gl.TEXTURE0 + DRAW_LIST_UNIT);
-    if (rows > this.#rowCapacity) this.#allocate(Math.max(rows, this.#rowCapacity * 2));
-    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, WIDTH, rows, gl.RGBA_INTEGER, gl.UNSIGNED_INT, words);
+    if (hasOutgrown) this.#allocate(Math.max(rowCount, this.#rowCapacity * 2));
+    for (const { end, start } of hasOutgrown ? [{ start: 0, end: rowCount }] : changedRows) {
+      const rows = words.subarray(start * WORDS_PER_ROW, end * WORDS_PER_ROW);
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, start, WIDTH, end - start, gl.RGBA_INTEGER, gl.UNSIGNED_INT, rows);
+    }
     gl.activeTexture(gl.TEXTURE0);
   }
 
