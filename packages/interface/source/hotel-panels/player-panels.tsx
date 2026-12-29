@@ -73,7 +73,11 @@ export const PlayerPanels = (props: PlayerPanelsProps) => (
       <PastChatPanel controls={props.safety} player={props.player} onClose={() => props.onToggle('past-chat')} />
     </OpenPanel>
     <OpenPanel opening={props.openPanels.get('dragon-adoption')}>
-      <DragonAdoptionPanel controls={props.shop} onClose={() => props.onToggle('dragon-adoption')} />
+      <DragonAdoptionPanel
+        controls={props.shop.dragonAdoption}
+        openPreview={props.shop.openPreview}
+        onClose={() => props.onToggle('dragon-adoption')}
+      />
     </OpenPanel>
     <OpenSnowstorm
       controls={props.snowstorm}

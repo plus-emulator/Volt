@@ -1,17 +1,19 @@
 import { type AdoptionStatus, DRAGON_COLORS, type DragonColor } from '@volt/world';
 import { createMemo, createSignal, onSettled, Show } from 'solid-js';
-import type { CatalogueControls } from '../catalogue-controls.ts';
 import { ConfirmedButton } from '../confirmed-button/confirmed-button.tsx';
+import type { DragonAdoptionControls } from '../dragon-adoption-controls.ts';
 import { followSource } from '../follow-source.ts';
 import { Panel } from '../panel/panel.tsx';
 import { PanelBody } from '../panel-body/panel-body.tsx';
+import type { ProductPreviewOpener } from '../product-preview.ts';
 import { ProductStage } from '../product-stage/product-stage.tsx';
 import { RadioField } from '../radio-field/radio-field.tsx';
 import type { SelectOption } from '../select-field/select-field.tsx';
 import styles from './dragon-adoption-panel.module.css';
 
 interface DragonAdoptionPanelProps {
-  readonly controls: Pick<CatalogueControls, 'dragonAdoption' | 'openPreview'>;
+  readonly controls: DragonAdoptionControls;
+  readonly openPreview: ProductPreviewOpener;
   readonly onClose: () => void;
 }
 
@@ -31,7 +33,7 @@ const STATUS_TEXTS: Readonly<Record<AdoptionStatus, string>> = {
 };
 
 export const DragonAdoptionPanel = (props: DragonAdoptionPanelProps) => {
-  const { adoption, commands } = props.controls.dragonAdoption;
+  const { adoption, commands } = props.controls;
   const [color, setColor] = createSignal<DragonColor>('blue');
   const status = followSource(adoption, (source) => source.status);
   const canAdopt = () => status() === 'open' || status() === 'failed';
@@ -46,7 +48,7 @@ export const DragonAdoptionPanel = (props: DragonAdoptionPanelProps) => {
       <PanelBody>
         <Show when={status() !== 'adopted'}>
           <div class={styles['stage']}>
-            <ProductStage product={dragon()} groupLook={undefined} openPreview={props.controls.openPreview} />
+            <ProductStage product={dragon()} groupLook={undefined} openPreview={props.openPreview} />
           </div>
         </Show>
         <p>{STATUS_TEXTS[status()]}</p>

@@ -99,7 +99,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
         onOpenSettings={(section) => open('settings', section)}
       >
         <OpenQuest controls={props.progress} links={props.shop.links} />
-        <TargetedOfferBar controls={props.shop} />
+        <TargetedOfferBar controls={props.shop.targeted} locateImage={props.shop.locateImage} />
       </PurseCard>
       <HotelToolbar {...props} openPanels={openPanels()} onToggle={toggle} onFindFriends={panels.findFriends} />
       <OpenPanel opening={findOpening('navigator')}>
