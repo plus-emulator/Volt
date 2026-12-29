@@ -5,7 +5,6 @@ interface ToolbarButtonProps {
   readonly icon: SolidElement;
   readonly title: string;
   readonly isPressed?: boolean;
-  readonly isDisabled?: boolean;
   readonly children?: SolidElement;
   readonly onPress: () => void;
 }
@@ -22,7 +21,6 @@ export const ToolbarButton = (props: ToolbarButtonProps) => {
       aria-label={props.title}
       aria-labelledby={`${buttonId} ${countId}`}
       aria-pressed={props.isPressed ? 'true' : undefined}
-      disabled={props.isDisabled}
       onClick={() => props.onPress()}
     >
       {props.icon}

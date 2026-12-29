@@ -32,11 +32,6 @@
       box-shadow: inset 0 -0.125rem 0 var(--color-focus);
     }
 
-    &:disabled {
-      opacity: 0.4;
-      pointer-events: none;
-    }
-
     &:focus-visible {
       outline: 0.125rem solid var(--color-focus);
       outline-offset: -0.125rem;
