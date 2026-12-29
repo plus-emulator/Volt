@@ -1,0 +1,47 @@
+# Set up a hotel
+
+The client is a folder of static files. It needs a PlusEMU emulator and the hotel's art in the client's own format.
+
+## 1. Build the client
+
+`pnpm build` writes the client to `apps/hotel/dist`. Serve that folder with compression. `pnpm build:plugins <folder>` builds the plugins.
+
+Edit `hotel-settings.json` in the served folder:
+
+| Setting            | What it is                                                             |
+| ------------------ | ---------------------------------------------------------------------- |
+| `socketUrl`        | The emulator's WebSocket                                               |
+| `assetUrl`         | The asset folder described below                                       |
+| `furnitureIconUrl` | Furniture icons, `<class name>_icon.png`                               |
+| `imageUrl`         | Hotel images, with `album1584`, `catalogue`, `newroom` and `reception` |
+| `soundUrl`         | Hotel sounds                                                           |
+| `sampleUrl`        | Songs and furniture sounds                                             |
+| `pluginUrls`       | Addresses of plugins to load                                           |
+| `recycler`         | The recycler's `slotCount` and `ducketPrice`, as set in the emulator   |
+
+## 2. Convert the art
+
+Put the `.hab` or `.nitro` bundles in the asset folder, in `figure`, `furniture`, `effect` and `pet`. Then run `pnpm convert:assets <asset folder>`. It writes a `.volt` file beside each bundle and skips bundles that did not change. The client loads only `.volt` files, so the server does not need the sources.
+
+## 3. Pack the rest
+
+These commands fill the folder `packed` in the asset folder. Run them again when their source changes.
+
+| Command                                                        | Source                                                                        |
+| -------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `pnpm pack:assets <gamedata folder> <packed>`                  | `FurnitureData.json`, `FigureData.json`, `ExternalTexts.json` and five others |
+| `pnpm pack:room-art <renderer art folder> <packed>`            | `packages/assets/src/assets` of Volt-Renderer                                 |
+| `pnpm pack:skin <window manager bundle> <packed>`              | `habbo-window-manager-com.hab` of the official client                         |
+| `pnpm pack:bubbles <chat bundle> <packed>/bubbles`             | `habbo-free-flow-chat-com.hab` of the official client                         |
+| `pnpm pack:photo-effects <ui settings> <hotel texts> <packed>` | The camera effects in Volt's `ui-config`                                      |
+| `pnpm pack:habbicons <habbicon folder> <hotel texts> <packed>` | The habbicon art                                                              |
+
+## 4. Fill the hotel view
+
+The hotel view shows four pictures from the folder `reception` in `imageUrl`: `sky.png` fills the width and is repeated sideways, `left.png` and `right.png` stand in the bottom corners, and `logo.png` hangs from the top. The player's avatar stands 118 pixels from the left and 34 pixels from the bottom of `left.png`. Without the pictures the client draws a plain night sky.
+
+The news comes from the table `server_landing`, with pictures in `imageUrl`.
+
+## 5. Let players in
+
+Send a player to `/?sso=<ticket>`, with the ticket the website gives to PlusEMU. Add `&room=<id>` to start in a room.

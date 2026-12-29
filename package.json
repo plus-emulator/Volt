@@ -15,6 +15,7 @@
     "convert:assets": "node tools/asset-packer/source/convert-assets.ts",
     "pack:bubbles": "node tools/asset-packer/source/pack-bubbles.ts",
     "pack:skin": "node tools/asset-packer/source/pack-skin.ts",
+    "pack:room-art": "node tools/asset-packer/source/pack-room-art.ts",
     "pack:photo-effects": "node tools/asset-packer/source/pack-photo-effects.ts",
     "pack:habbicons": "node tools/asset-packer/source/pack-habbicons.ts",
     "build:plugins": "node tools/plugin-builder/source/build-plugins.ts",

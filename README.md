@@ -11,9 +11,7 @@ pnpm install
 pnpm dev
 ```
 
-The hotel's addresses, and the recycler's price and size, which no packet carries, are in `apps/hotel/public/hotel-settings.json`. `pnpm convert:assets <folder>` turns art into the client's own format, `pnpm pack:bubbles <chat bundle> <folder>` packs the chat bubbles, `pnpm pack:skin <window manager bundle> <folder>` packs the Habbo look of the interface, `pnpm pack:photo-effects <ui settings> <hotel texts> <folder>` packs the effects of the camera, `pnpm pack:habbicons <habbicon folder> <hotel texts> <folder>` packs the habbicons, and `pnpm build:plugins <folder>` builds the plugins.
-
-The hotel view shows four pictures from the folder `reception` in `imageUrl`: `sky.png` fills the width and is repeated sideways, `left.png` and `right.png` stand in the bottom corners, and `logo.png` hangs from the top. The player's avatar stands 118 pixels from the left and 34 pixels from the bottom of `left.png`. Replace a picture to change the reception. Without the pictures the client draws a plain night sky. The news on the hotel view comes from the table `server_landing`, with pictures in `imageUrl`.
+[Set up a hotel](docs/hotel-setup.md) explains the settings, how to convert and pack the art, and how players sign in.
 
 `pnpm check` runs every rule and a production build. `pnpm format` fixes the layout of the code.
 
