@@ -6,6 +6,7 @@ import { CLUB_PAGE_LINK } from '../club-controls.ts';
 import type { ContributionList } from '../contribution-list.ts';
 import type { PlacedPart } from '../contributions.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
+import { SeasonalBalances } from '../seasonal-balances/seasonal-balances.tsx';
 import { ClubButton } from './club-button.tsx';
 import { EarningsButton } from './earnings-button.tsx';
 import { PurseBalances } from './purse-balances.tsx';
@@ -40,6 +41,13 @@ export const PurseCard = (props: PurseCardProps) => {
           <button class={styles['help']} type="button" onClick={() => props.onTogglePanel('safety')}>
             Help
           </button>
+          <Show when={props.logoutUrl}>
+            {(logoutUrl) => (
+              <a class={styles['logout']} href={logoutUrl()} target="_top" title="Log out">
+                <ArtIcon name="logout" title="Log out" />
+              </a>
+            )}
+          </Show>
           <button
             class={styles['settings']}
             type="button"
@@ -48,15 +56,9 @@ export const PurseCard = (props: PurseCardProps) => {
           >
             <ArtIcon name="settings" title="Settings" />
           </button>
-          <Show when={props.logoutUrl}>
-            {(logoutUrl) => (
-              <a class={styles['logout']} href={logoutUrl()} target="_top">
-                Log out
-              </a>
-            )}
-          </Show>
         </div>
       </div>
+      <SeasonalBalances purse={props.controls.purse} locateImage={props.controls.locateImage} />
       {props.children}
       <PlacedParts parts={props.parts} place={NO_PLACE} />
     </div>

@@ -2,13 +2,13 @@
   .balances {
     display: grid;
     align-content: start;
-    gap: 0.125rem;
+    gap: 0;
     margin: 0;
     padding: 0;
     list-style: none;
 
     @media (width < 60rem) or (height < 30rem) {
-      grid-template-rows: repeat(2, 1.25rem);
+      grid-template-rows: repeat(2, 1.1875rem);
       grid-auto-flow: column;
       gap: 0 0.5rem;
     }
@@ -16,6 +16,7 @@
 
   .balance {
     display: flex;
+    block-size: 1.1875rem;
     align-items: center;
     justify-content: end;
     gap: 0.25rem;
@@ -31,6 +32,11 @@
     &[data-currency="diamonds"] {
       order: -1;
       color: #38caeb;
+    }
+
+    & > img {
+      content: var(--icon);
+      image-rendering: pixelated;
     }
   }
 }
