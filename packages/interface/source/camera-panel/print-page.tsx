@@ -12,13 +12,11 @@ interface PrintPageProps {
 
 export const PrintPage = (props: PrintPageProps) => (
   <div class={styles['page']}>
-    <div class={styles['columns']}>
-      <img class={styles['print']} src={props.print.path} alt="Your finished print" />
-      <div class={styles['tools']}>
-        <PrintOffers print={props.print} controls={props.controls} />
-        <p>The hotel may remove a photo that breaks its rules. You do not get your money back.</p>
-      </div>
-    </div>
+    <img class={styles['print']} src={props.print.path} alt="Your finished print" />
+    <PrintOffers print={props.print} controls={props.controls} />
+    <p class={styles['disclaimer']}>
+      The hotel may remove a photo that breaks its rules. You do not get your money back.
+    </p>
     <ButtonRow>
       <PushButton onPress={props.controls.camera.putPrintAway}>Back</PushButton>
     </ButtonRow>

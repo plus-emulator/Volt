@@ -6,6 +6,7 @@ import { type Confirmation, createConfirmation } from '../create-confirmation.ts
 import { describeDuration } from '../describe-duration.ts';
 import { describeShortage } from '../describe-shortage.ts';
 import { followSource } from '../follow-source.ts';
+import styles from './camera-panel.module.css';
 
 interface PrintOffersProps {
   readonly print: CameraPhoto;
@@ -42,26 +43,28 @@ export const PrintOffers = (props: PrintOffersProps) => {
     <Show when={prices()} fallback={<p>Loading the prices…</p>}>
       {(shown) => (
         <>
-          <PurchaseFooter
-            title="Buy as a poster"
-            purchase={poster}
-            notice={poster.notice()}
-            price={shown().poster}
-            canStart
-            locateImage={locateImage}
-            onStart={() => start(poster, shown().poster)}
-            onConfirm={() => poster.send(() => commands.buyPoster(props.print.id))}
-          />
-          <PurchaseFooter
-            title="Publish"
-            purchase={publishing}
-            notice={publishing.notice()}
-            price={shown().publishing}
-            canStart={!isPublished()}
-            locateImage={locateImage}
-            onStart={() => start(publishing, shown().publishing)}
-            onConfirm={() => publishing.send(() => commands.publish(props.print.id))}
-          />
+          <div class={styles['offers']}>
+            <PurchaseFooter
+              title="Buy as a poster"
+              purchase={poster}
+              notice={poster.notice()}
+              price={shown().poster}
+              canStart
+              locateImage={locateImage}
+              onStart={() => start(poster, shown().poster)}
+              onConfirm={() => poster.send(() => commands.buyPoster(props.print.id))}
+            />
+            <PurchaseFooter
+              title="Publish"
+              purchase={publishing}
+              notice={publishing.notice()}
+              price={shown().publishing}
+              canStart={!isPublished()}
+              locateImage={locateImage}
+              onStart={() => start(publishing, shown().publishing)}
+              onConfirm={() => publishing.send(() => commands.publish(props.print.id))}
+            />
+          </div>
         </>
       )}
     </Show>

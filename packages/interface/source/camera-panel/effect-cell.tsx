@@ -1,4 +1,5 @@
 import { createMemo, Loading, Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { PhotoEffect } from '../camera-controls.ts';
 import { IconCell } from '../icon-cell/icon-cell.tsx';
 import type { PhotoLayer } from './develop-photo.ts';
@@ -18,7 +19,7 @@ interface EffectCellProps extends Omit<EffectSampleProps, 'onReady'> {
   readonly onSelect: (layer: PhotoLayer) => void;
 }
 
-const SAMPLE_SIZE = 48;
+const SAMPLE_SIZE = 56;
 const OVERLAY_FOLDER = 'Habbo-Stories';
 
 const EffectSample = (props: EffectSampleProps) => {
@@ -52,7 +53,7 @@ export const EffectCell = (props: EffectCellProps) => {
         if (layer) props.onSelect(layer);
       }}
     >
-      <Show when={!isLocked()} fallback={`Level ${props.effect.neededLevel}`}>
+      <Show when={!isLocked()} fallback={<ArtIcon name="effect-locked" title={`Level ${props.effect.neededLevel}`} />}>
         <Loading>
           <EffectSample
             effect={props.effect}

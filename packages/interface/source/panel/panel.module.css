@@ -32,11 +32,12 @@
     }
 
     &[data-see-through] {
-      --color-title-bar: var(--color-panel-header);
+      --color-title-bar: transparent;
 
-      padding-inline: 0;
-      border-image: none;
+      padding: 0;
+      border: 0;
       background: none;
+      box-shadow: none;
 
       @media (height < 45rem) {
         inset-block-start: env(safe-area-inset-top);
@@ -84,6 +85,12 @@
     cursor: move;
     touch-action: none;
     user-select: none;
+  }
+
+  .panel[data-see-through] > .header {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
   }
 
   .title {

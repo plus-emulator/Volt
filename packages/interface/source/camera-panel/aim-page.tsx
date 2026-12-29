@@ -1,10 +1,8 @@
 import { type CameraPhoto, isRoomOwner, MOST_SHOTS, PHOTO_SIZE, type Room, ROOM_PICTURE_SIZE } from '@volt/world';
 import { createSignal, onSettled, Show } from 'solid-js';
-import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { CameraControls } from '../camera-controls.ts';
 import { followSource } from '../follow-source.ts';
-import type { SelectOption } from '../select-field/select-field.tsx';
-import { TabBar } from '../tab-bar/tab-bar.tsx';
+import { CameraBody, type Purpose } from './camera-body.tsx';
 import styles from './camera-panel.module.css';
 import { followCameraNotice } from './follow-camera-notice.ts';
 import { SavedRoomPicture } from './saved-room-picture.tsx';
@@ -15,13 +13,6 @@ interface AimPageProps {
   readonly room: Room;
   readonly onChooseShot: (shot: CameraPhoto) => void;
 }
-
-type Purpose = 'photo' | 'roomPicture';
-
-const PURPOSES: readonly SelectOption<Purpose>[] = [
-  { value: 'photo', title: 'Photo' },
-  { value: 'roomPicture', title: 'Picture of this room' },
-];
 
 export const AimPage = (props: AimPageProps) => {
   const { camera, viewfinder } = props.controls;
@@ -50,24 +41,25 @@ export const AimPage = (props: AimPageProps) => {
     if (frame) viewfinder.open(frame);
   });
   return (
-    <div class={styles['aim']}>
-      <Show when={isOwner()}>
-        <TabBar tabs={PURPOSES} chosen={purpose()} onChoose={setPurpose} />
-      </Show>
-      <div
-        ref={(element) => {
+    <div class={styles['aim']} style={{ '--pixel-size': viewfinder.pixelSize() }}>
+      <CameraBody
+        purpose={purpose()}
+        isOwner={isOwner()}
+        task={task()}
+        canCapture={canCapture()}
+        frameSize={frameSize()}
+        onFrame={(element) => {
           frame = element;
         }}
-        class={[styles['frame'], isPhoto() && styles['photo']]}
-        style={{ 'inline-size': frameSize(), 'block-size': frameSize() }}
+        onCapture={capture}
+        onChoosePurpose={setPurpose}
       />
-      <output>{describeState()}</output>
-      <button class={styles['shutter']} type="button" title={task()} disabled={!canCapture()} onClick={capture}>
-        <ArtIcon name="shutter" title={task()} />
-      </button>
-      <Show when={isPhoto()} fallback={<SavedRoomPicture camera={camera} roomId={props.room.visit.roomId} />}>
-        <ShotRoll shots={shots()} onChoose={props.onChooseShot} />
-      </Show>
+      <div class={styles['strip']}>
+        <Show when={isPhoto()} fallback={<SavedRoomPicture camera={camera} roomId={props.room.visit.roomId} />}>
+          <ShotRoll shots={shots()} onChoose={props.onChooseShot} />
+        </Show>
+        <output>{describeState()}</output>
+      </div>
     </div>
   );
 };
