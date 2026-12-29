@@ -4,6 +4,7 @@ import styles from './panel.module.css';
 interface PanelProps {
   readonly title: string;
   readonly children: SolidElement;
+  readonly isSeeThrough?: boolean;
   readonly onClose: () => void;
 }
 
@@ -29,6 +30,7 @@ export const Panel = (props: PanelProps) => {
     <section
       class={styles['panel']}
       aria-label={props.title}
+      data-see-through={props.isSeeThrough ? '' : undefined}
       style={{ translate: `${offset().x}px ${offset().y}px`, 'z-index': layer() }}
       onPointerDown={raise}
       onFocusIn={raise}

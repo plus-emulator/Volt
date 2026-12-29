@@ -10,6 +10,7 @@ import type { RoomControls } from '../room-controls.ts';
 import { RoomNotices } from '../room-notices/room-notices.tsx';
 import { OpenHighScores } from './open-high-scores.tsx';
 import { OpenTrade } from './open-trade.tsx';
+import { OpenVideoScreen } from './open-video-screen.tsx';
 import { OpenWired } from './open-wired.tsx';
 import { ShownContent } from './shown-content.tsx';
 import { SelectionCards } from './selection-cards.tsx';
@@ -32,6 +33,7 @@ export const RoomInterface = (props: RoomInterfaceProps) => (
     <ChatBar avatar={props.avatar} contributions={props.contributions} field={props.chatField}>
       <OpenBubblePicker controls={props.preferences} />
     </ChatBar>
+    <OpenVideoScreen controls={props.contents} room={props.room} view={props.view} />
     <SelectionCards {...props} />
     <OpenTrade {...props} />
     <ShownContent controls={props} canBuild={props.canBuild} />

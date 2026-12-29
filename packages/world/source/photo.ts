@@ -5,7 +5,7 @@ export interface Photo {
   readonly takenAt: Date | undefined;
 }
 
-const CAMERA_PATH = /^\/camera\/[\da-f-]{32,36}\.png$/i;
+const CAMERA_PATH = /^\/camera\/([\da-f-]{32,36})\.png$/i;
 const MILLISECONDS_PER_SECOND = 1000;
 
 const parseDetails = (furnitureState: string): ReadonlyMap<string, unknown> => {
@@ -28,10 +28,14 @@ export const readPhoto = (furnitureState: string): Photo | undefined => {
   const seconds = Number(details.get('t')) || 0;
   return {
     path,
-    takenBy: readText('n'),
+    takenBy: readText('n') || readText('o'),
     takenById: Number(details.get('oi')) || 0,
     takenAt: seconds > 0 ? new Date(seconds * MILLISECONDS_PER_SECOND) : undefined,
   };
 };
+
+export const findPrintId = (path: string): string | undefined => CAMERA_PATH.exec(path)?.[1];
+
+export const findRoomPicturePath = (roomId: number): string => `/camera/thumbnail/${roomId}.png`;
 
 export const findThumbnailPath = ({ path }: Photo): string => path.replace(/\.png$/i, '_small.png');

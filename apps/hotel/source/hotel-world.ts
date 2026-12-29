@@ -3,6 +3,7 @@ import {
   Announcements,
   Badges,
   BlockList,
+  Camera,
   Catalogue,
   ChatHistory,
   Closet,
@@ -32,6 +33,7 @@ import {
   RoomEvents,
   TargetedOffers,
   Trade,
+  VideoScreen,
   Warehouse,
   Wired,
 } from '@volt/world';
@@ -43,6 +45,7 @@ export const createHotelWorld = (): HotelWorld => {
     announcements: new Announcements(),
     badges: new Badges(),
     blockList: new BlockList(),
+    camera: new Camera(room),
     catalogue: new Catalogue(),
     chatHistory: new ChatHistory(room),
     club: new Club(),
@@ -72,6 +75,7 @@ export const createHotelWorld = (): HotelWorld => {
     roomEvents: new RoomEvents(),
     targetedOffers: new TargetedOffers(),
     trade: new Trade(player),
+    videoScreen: new VideoScreen(room),
     warehouse: new Warehouse(),
     wired: new Wired(room),
   };

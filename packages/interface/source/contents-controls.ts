@@ -6,6 +6,7 @@ import type {
   MoodLightPreset,
   NoteContent,
   OwnedFurniture,
+  VideoScreen,
   WorkbenchContent,
 } from '@volt/world';
 import type { FigureControls } from './figure-controls.ts';
@@ -35,6 +36,7 @@ export interface ContentsControls {
   readonly consumeFurniture: (furnitureId: number) => void;
   readonly answerFriendLock: (lock: FriendLockContent, isConfirmed: boolean) => void;
   readonly releaseMysteryBox: () => void;
+  readonly videoScreen: VideoScreen;
   readonly chooseVideo: (furnitureId: number, videoId: string) => void;
   readonly skipVideo: (furnitureId: number) => void;
   readonly switchFurniture: (furnitureId: number) => void;

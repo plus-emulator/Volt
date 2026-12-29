@@ -9,6 +9,7 @@ import { PushButton } from '../push-button/push-button.tsx';
 
 export type PanelName =
   | 'navigator'
+  | 'camera'
   | 'catalogue'
   | 'inventory'
   | 'figure'

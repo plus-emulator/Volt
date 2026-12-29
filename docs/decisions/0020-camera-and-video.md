@@ -1,0 +1,16 @@
+# The hotel draws the photos and the client only aims
+
+Accepted on 29 December 2026.
+
+PlusEMU accepts no pictures from a client. It accepts a viewpoint, asks its CameraRenderer service to draw the room, and answers with the address of a PNG. The client therefore sends numbers and never reads its own canvas.
+
+- The viewfinder is a hole in the panel. The room behind it is the real one, so an open camera copies nothing and draws nothing.
+- The viewpoint counts from the corner of the first tile. Volt counts from the middle of the room, but both name the same pixels. The hotel accepts views of 320 to 2048 pixels, so a larger or smaller canvas moves the view and keeps the frame.
+- Effects show in the browser before the hotel applies them. The player pays only for the finished print from the hotel, which is what the poster shows.
+- The hotel does not answer a photo request in some cases, so the client stops waiting after 30 seconds.
+- The hotel refuses a poster with an ordinary alert. The camera treats any alert as a refusal while it waits for a poster.
+- `pnpm pack:photo-effects` reads the effects from the same settings file as CameraRenderer. Both must agree, because the hotel refuses a name it does not know.
+
+A video plays in a card over its video screen. Nothing loads from YouTube before the hotel starts a video, and the player comes from the address without cookies.
+
+PlusEMU starts a video only for the player who asked and always sends 0 as the start. Players in one room therefore do not see the same moment. The client uses the start and end when a hotel sends them.

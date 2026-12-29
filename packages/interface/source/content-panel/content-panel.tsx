@@ -11,7 +11,6 @@ import type { RoomControls } from '../room-controls.ts';
 import { TrophyPanel } from '../trophy-panel/trophy-panel.tsx';
 
 const LivePanels = lazy(() => import('../live-panels/live-panels.tsx'), { export: 'LivePanels' });
-const VideoPanel = lazy(() => import('../video-panel/video-panel.tsx'), { export: 'VideoPanel' });
 const WorkbenchPanel = lazy(() => import('../workbench-panel/workbench-panel.tsx'), { export: 'WorkbenchPanel' });
 
 interface ContentPanelProps {
@@ -54,7 +53,6 @@ export const ContentPanel = (props: ContentPanelProps) => {
       <Match when={find('mysteryBox')}>
         <MysteryBoxPanel controls={contents} />
       </Match>
-      <Match when={find('video')}>{(video) => <VideoPanel video={video()} controls={contents} />}</Match>
       <Match when={find('workbench')}>
         {(workbench) => <WorkbenchPanel workbench={workbench()} controls={props.controls} />}
       </Match>

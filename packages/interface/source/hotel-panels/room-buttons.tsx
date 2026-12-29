@@ -20,6 +20,11 @@ export const RoomButtons = (props: RoomButtonsProps) => {
       <PushButton isPressed={props.openPanels.has('room')} onPress={() => props.onToggle('room')}>
         This room
       </PushButton>
+      <Show when={props.visit.phase === 'inside'}>
+        <PushButton isPressed={props.openPanels.has('camera')} onPress={() => props.onToggle('camera')}>
+          Camera
+        </PushButton>
+      </Show>
       <Show when={hasWarehouse()}>
         <PushButton isPressed={props.openPanels.has('warehouse')} onPress={() => props.onToggle('warehouse')}>
           Warehouse

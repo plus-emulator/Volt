@@ -47,6 +47,7 @@ export const createContentsControls = (sources: ContentsSources): ContentsContro
     consumeFurniture: user.consume,
     answerFriendLock: contents.answerFriendLock,
     releaseMysteryBox: contents.releaseMysteryBox,
+    videoScreen: contents.videoScreen,
     chooseVideo: contents.chooseVideo,
     skipVideo: contents.skipVideo,
     switchFurniture: (furnitureId) => furniture.use({ kind: 'floor', id: furnitureId }),

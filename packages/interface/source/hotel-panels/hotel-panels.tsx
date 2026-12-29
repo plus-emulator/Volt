@@ -3,6 +3,7 @@ import { type Accessor, lazy, Loading, Show } from 'solid-js';
 import type { AvatarControls } from '../avatar-controls.ts';
 import type { BadgeControls } from '../badge-controls.ts';
 import type { BuildingControls } from '../building-controls.ts';
+import type { CameraControls } from '../camera-controls.ts';
 import type { CatalogueControls, WarehouseCatalogueControls } from '../catalogue-controls.ts';
 import type { FigureControls } from '../figure-controls.ts';
 import type { CompanionControls } from '../companion-controls.ts';
@@ -39,6 +40,7 @@ interface HotelPanelsProps {
   readonly avatar: AvatarControls;
   readonly badges: BadgeControls;
   readonly building: BuildingControls;
+  readonly camera: CameraControls;
   readonly figure: FigureControls;
   readonly companions: CompanionControls;
   readonly contributions: Contributions;

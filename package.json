@@ -14,6 +14,7 @@
     "pack:assets": "node tools/asset-packer/source/pack-assets.ts",
     "convert:assets": "node tools/asset-packer/source/convert-assets.ts",
     "pack:bubbles": "node tools/asset-packer/source/pack-bubbles.ts",
+    "pack:photo-effects": "node tools/asset-packer/source/pack-photo-effects.ts",
     "build:plugins": "node tools/plugin-builder/source/build-plugins.ts",
     "generate:messages": "node tools/plugin-builder/source/generate-messages.ts",
     "generate:protocol": "node tools/protocol-generator/source/generate-protocol.ts",

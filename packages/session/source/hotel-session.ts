@@ -21,6 +21,7 @@ import type { PluginMessage } from '@volt/world';
 import { applyPacket } from './apply-packet.ts';
 import { AvatarCommands } from './avatar-commands.ts';
 import { BadgeCommands } from './badge-commands.ts';
+import { CameraCommands } from './camera-commands.ts';
 import { ContentsCommands } from './contents-commands.ts';
 import { FigureCommands } from './figure-commands.ts';
 import { CompanionCommands } from './companion-commands.ts';
@@ -62,6 +63,7 @@ interface SessionOptions {
 export class HotelSession {
   readonly avatar: AvatarCommands;
   readonly badges: BadgeCommands;
+  readonly camera: CameraCommands;
   readonly contents: ContentsCommands;
   readonly figure: FigureCommands;
   readonly companions: CompanionCommands;
@@ -95,7 +97,8 @@ export class HotelSession {
     const send: PacketSender = (packet) => this.#socket.send(packet);
     this.avatar = new AvatarCommands(options.world.player, send);
     this.badges = new BadgeCommands(send);
-    this.contents = new ContentsCommands(options.world.contents, send);
+    this.camera = new CameraCommands(options.world.camera, send);
+    this.contents = new ContentsCommands(options.world, send);
     this.figure = new FigureCommands(send);
     this.companions = new CompanionCommands(options.world, send);
     this.friends = new FriendCommands(options.world, send);

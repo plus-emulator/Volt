@@ -7,6 +7,7 @@ import styles from './purchase-footer.module.css';
 
 interface PurchaseFooterProps {
   readonly purchase: Pick<Confirmation, 'stage' | 'cancel'>;
+  readonly title?: string;
   readonly notice: string;
   readonly price: Price;
   readonly canStart: boolean;
@@ -25,7 +26,7 @@ export const PurchaseFooter = (props: PurchaseFooterProps) => (
         <PriceTag price={props.price} locateImage={props.locateImage} />
       </strong>
       <ConfirmationButtons
-        title="Buy"
+        title={props.title ?? 'Buy'}
         confirmation={props.purchase}
         canStart={props.canStart}
         onStart={props.onStart}

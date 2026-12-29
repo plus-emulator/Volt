@@ -16,6 +16,7 @@ export interface RoomListing {
 export interface RoomSection {
   readonly code: string;
   readonly title: string;
+  readonly hasPictures: boolean;
   readonly rooms: readonly RoomListing[];
 }
 

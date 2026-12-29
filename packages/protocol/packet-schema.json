@@ -1902,6 +1902,49 @@
         "chosenVideoId": "string"
       }
     },
+    "roomFlagsChanged": {
+      "header": 3800,
+      "fields": {
+        "isPassingBlocked": "boolean",
+        "isChooserBlocked": "boolean",
+        "canMoveFreely": "boolean",
+        "isFurnitureHidden": "boolean",
+        "isReserved": "boolean",
+        "isCameraBlocked": "boolean"
+      }
+    },
+    "cameraPriced": {
+      "header": 671,
+      "fields": {
+        "posterCredits": "integer",
+        "posterPoints": "integer",
+        "publishingPoints": "integer"
+      }
+    },
+    "cameraReplied": {
+      "header": 1577,
+      "fields": {
+        "details": "string"
+      }
+    },
+    "posterBought": {
+      "header": 2864,
+      "fields": {}
+    },
+    "publishingAnswered": {
+      "header": 947,
+      "fields": {
+        "isPublished": "boolean",
+        "secondsToWait": "integer"
+      }
+    },
+    "roomPictureAnswered": {
+      "header": 1199,
+      "fields": {
+        "isSaved": "boolean",
+        "isLimitReached": "boolean"
+      }
+    },
     "recipientUnknown": {
       "header": 1851,
       "fields": {}
@@ -3654,6 +3697,36 @@
       "fields": {
         "furnitureId": "integer",
         "direction": "integer"
+      }
+    },
+    "openCamera": {
+      "header": 2314,
+      "fields": {
+        "viewpoint": "string"
+      }
+    },
+    "requestPhoto": {
+      "header": 2419,
+      "fields": {
+        "details": "string"
+      }
+    },
+    "saveRoomPicture": {
+      "header": 763,
+      "fields": {
+        "details": "string"
+      }
+    },
+    "buyPoster": {
+      "header": 1303,
+      "fields": {
+        "printId": "string"
+      }
+    },
+    "publishPrint": {
+      "header": 745,
+      "fields": {
+        "printId": "string"
       }
     },
     "unpackGarment": {

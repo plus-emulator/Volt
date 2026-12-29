@@ -10,6 +10,10 @@
     background: var(--color-panel);
     color: var(--color-text-on-field);
     overflow: hidden;
+
+    &[data-see-through] {
+      background: none;
+    }
   }
 
   .header {

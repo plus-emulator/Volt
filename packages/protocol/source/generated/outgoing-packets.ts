@@ -878,6 +878,21 @@ export const encodeSkipVideo = (packet: {
 }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(2930).writeInteger(packet.furnitureId).writeInteger(packet.direction).finish();
 
+export const encodeOpenCamera = (packet: { readonly viewpoint: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2314).writeString(packet.viewpoint).finish();
+
+export const encodeRequestPhoto = (packet: { readonly details: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2419).writeString(packet.details).finish();
+
+export const encodeSaveRoomPicture = (packet: { readonly details: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(763).writeString(packet.details).finish();
+
+export const encodeBuyPoster = (packet: { readonly printId: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1303).writeString(packet.printId).finish();
+
+export const encodePublishPrint = (packet: { readonly printId: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(745).writeString(packet.printId).finish();
+
 export const encodeUnpackGarment = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(1870).writeInteger(packet.furnitureId).finish();
 

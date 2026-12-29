@@ -222,3 +222,13 @@ Use these words in names. Do not use the words in the last column for the same t
 | prize level     | The prizes that share one chance                   | tier               |
 | room event      | A paid notice that something happens in a room     | room ad, promotion |
 | targeted offer  | An offer the hotel shows without being asked       | special, deal      |
+| camera          | The panel in which a player takes photos           | photo tool         |
+| shot            | A photo the hotel just took, not finished yet      | draft, capture     |
+| print           | A shot the hotel finished with its effects         | render             |
+| poster          | A print a player bought to hang on a wall          | picture            |
+| viewpoint       | The part of a room that a photo shows              | viewport, crop     |
+| viewfinder      | The hole in the camera through which to aim        | preview            |
+| photo effect    | A colour change, texture or frame for a photo      | filter             |
+| photo layer     | A photo effect with its strength on one photo      | selection          |
+| room picture    | The small picture of a room in the navigator       | thumbnail          |
+| video screen    | Furniture that plays a video from YouTube          | television, TV     |

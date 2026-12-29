@@ -1837,6 +1837,51 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
       }),
     ],
 
+    [
+      3800,
+      (reader) => ({
+        kind: 'roomFlagsChanged',
+        isPassingBlocked: reader.readBoolean(),
+        isChooserBlocked: reader.readBoolean(),
+        canMoveFreely: reader.readBoolean(),
+        isFurnitureHidden: reader.readBoolean(),
+        isReserved: reader.readBoolean(),
+        isCameraBlocked: reader.readBoolean(),
+      }),
+    ],
+
+    [
+      671,
+      (reader) => ({
+        kind: 'cameraPriced',
+        posterCredits: reader.readInteger(),
+        posterPoints: reader.readInteger(),
+        publishingPoints: reader.readInteger(),
+      }),
+    ],
+
+    [1577, (reader) => ({ kind: 'cameraReplied', details: reader.readString() })],
+
+    [2864, () => ({ kind: 'posterBought' })],
+
+    [
+      947,
+      (reader) => ({
+        kind: 'publishingAnswered',
+        isPublished: reader.readBoolean(),
+        secondsToWait: reader.readInteger(),
+      }),
+    ],
+
+    [
+      1199,
+      (reader) => ({
+        kind: 'roomPictureAnswered',
+        isSaved: reader.readBoolean(),
+        isLimitReached: reader.readBoolean(),
+      }),
+    ],
+
     [1851, () => ({ kind: 'recipientUnknown' })],
 
     [

@@ -3,6 +3,8 @@ import type { Navigator, RoomListing } from '@volt/world';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 import { ACCESS_BY_NUMBER } from './room-policy-numbers.ts';
 
+const PICTURE_VIEW = 1;
+
 const readRoomListing = (entry: ListingEntry): RoomListing => {
   const { access, capacity, description, id, name, ownerName, playerCount } = entry;
   return { id, name, ownerName, description, access: ACCESS_BY_NUMBER[access] ?? 'open', playerCount, capacity };
@@ -13,7 +15,12 @@ const NAVIGATOR_PACKET_APPLIERS: PacketAppliers<Navigator> = {
     navigator.receive({
       category,
       query,
-      sections: sections.map(({ code, rooms, title }) => ({ code, title, rooms: rooms.map(readRoomListing) })),
+      sections: sections.map(({ code, rooms, title, viewMode }) => ({
+        code,
+        title,
+        hasPictures: viewMode === PICTURE_VIEW,
+        rooms: rooms.map(readRoomListing),
+      })),
     }),
   roomModelsListed: (navigator, { models }) => navigator.listModels(models),
   roomCategoriesListed: (navigator, { categories }) =>

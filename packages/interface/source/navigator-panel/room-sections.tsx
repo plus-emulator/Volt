@@ -31,7 +31,11 @@ export const RoomSections = (props: RoomSectionsProps) => {
             <For each={section.rooms}>
               {(listing) => (
                 <li>
-                  <RoomRow listing={listing} onEnter={() => props.onEnterRoom(listing.id)} />
+                  <RoomRow
+                    listing={listing}
+                    hasPicture={section.hasPictures}
+                    onEnter={() => props.onEnterRoom(listing.id)}
+                  />
                 </li>
               )}
             </For>

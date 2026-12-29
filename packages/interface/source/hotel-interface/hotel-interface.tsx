@@ -2,6 +2,7 @@ import type { RoomVisit } from '@volt/world';
 import { render } from '@solidjs/web';
 import { type Accessor, Match, Show, Switch } from 'solid-js';
 import type { AnnouncementControls } from '../announcement-controls.ts';
+import type { CameraControls } from '../camera-controls.ts';
 import type { CatalogueControls, WarehouseCatalogueControls } from '../catalogue-controls.ts';
 import { followSource } from '../follow-source.ts';
 import type { FigureControls } from '../figure-controls.ts';
@@ -30,6 +31,7 @@ export type ConnectionStatus = 'connecting' | 'signedIn' | 'refused' | 'closed';
 
 export interface HotelControls extends RoomControls {
   readonly announcements: AnnouncementControls;
+  readonly camera: CameraControls;
   readonly connection: Accessor<ConnectionStatus>;
   readonly market: MarketplaceControls;
   readonly navigation: NavigatorControls;

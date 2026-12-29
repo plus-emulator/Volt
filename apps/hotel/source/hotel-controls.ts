@@ -1,6 +1,7 @@
 import type { ChatField, Contributions, FigureControls, FurnitureDescriber, HotelControls } from '@volt/interface';
 import type { HotelSession, HotelWorld } from '@volt/session';
 import { createBadgeControls } from './badge-controls.ts';
+import { createCameraControls } from './camera-controls.ts';
 import { createCompanionControls } from './companion-controls.ts';
 import { createGroupControls } from './group-controls.ts';
 import type { HotelSettings } from './hotel-settings.ts';
@@ -50,6 +51,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     avatar: session.avatar,
     badges,
     building: stage.building,
+    camera: createCameraControls(sources, shopControls.shop),
     chatField: sources.chatField,
     companions,
     connection,

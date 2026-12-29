@@ -1,6 +1,7 @@
 import type { IncomingPacket } from '@volt/protocol';
 import { applyAnnouncementsPacket } from './apply-announcements-packet.ts';
 import { applyBadgesPacket } from './apply-badges-packet.ts';
+import { applyCameraPacket } from './apply-camera-packet.ts';
 import { applyCataloguePacket } from './apply-catalogue-packet.ts';
 import { applyClubPacket } from './apply-club-packet.ts';
 import { applyClosetPacket } from './apply-closet-packet.ts';
@@ -26,6 +27,7 @@ import { applySafetyPacket } from './apply-safety-packet.ts';
 import { applyStaffPacket } from './apply-staff-packet.ts';
 import { applyTargetedOffersPacket } from './apply-targeted-offers-packet.ts';
 import { applyTradePacket } from './apply-trade-packet.ts';
+import { applyVideoPacket } from './apply-video-packet.ts';
 import { applyWarehousePacket } from './apply-warehouse-packet.ts';
 import { applyWiredPacket } from './apply-wired-packet.ts';
 import { giveSoundCue } from './give-sound-cue.ts';
@@ -41,6 +43,7 @@ export const applyPacket = (world: HotelWorld, packet: IncomingPacket): void => 
   applyClubPacket(world.club, packet.kind, packet);
   applyClosetPacket(world.closet, packet.kind, packet);
   applyPursePacket(world.purse, packet.kind, packet);
+  applyCameraPacket(world.camera, packet.kind, packet);
   applyCataloguePacket(world, packet.kind, packet);
   applyContentsPacket(world.contents, packet.kind, packet);
   applyCompanionsPacket(world.companions, packet.kind, packet);
@@ -56,6 +59,7 @@ export const applyPacket = (world: HotelWorld, packet: IncomingPacket): void => 
   applyAnnouncementsPacket(world, packet.kind, packet);
   applyProfilePacket(world.profile, packet.kind, packet);
   applyProgressPacket(world, packet.kind, packet);
+  applyVideoPacket(world.videoScreen, packet.kind, packet);
   applyWarehousePacket(world.warehouse, packet.kind, packet);
   applyWiredPacket(world.wired, packet.kind, packet);
   applyMusicPacket(world.music, packet.kind, packet);

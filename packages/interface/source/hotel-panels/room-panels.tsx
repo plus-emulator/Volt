@@ -2,6 +2,7 @@ import type { Player, Room, RoomVisit } from '@volt/world';
 import { lazy, Loading, Show } from 'solid-js';
 import type { AvatarControls } from '../avatar-controls.ts';
 import type { BuildingControls } from '../building-controls.ts';
+import type { CameraControls } from '../camera-controls.ts';
 import type { WarehouseCatalogueControls } from '../catalogue-controls.ts';
 import type { FloorPreviewOpener } from '../floor-preview.ts';
 import type { GroupControls } from '../group-controls.ts';
@@ -12,11 +13,13 @@ import type { PanelName } from './panel-buttons.tsx';
 
 const CataloguePanel = lazy(() => import('../catalogue-panel/catalogue-panel.tsx'), { export: 'CataloguePanel' });
 const ActionPanel = lazy(() => import('../action-panel/action-panel.tsx'), { export: 'ActionPanel' });
+const CameraPanel = lazy(() => import('../camera-panel/camera-panel.tsx'), { export: 'CameraPanel' });
 const FloorEditor = lazy(() => import('../floor-editor/floor-editor.tsx'), { export: 'FloorEditor' });
 const RoomPanel = lazy(() => import('../room-panel/room-panel.tsx'), { export: 'RoomPanel' });
 
 interface RoomPanelsProps {
   readonly avatar: AvatarControls;
+  readonly camera: CameraControls;
   readonly groups: GroupControls;
   readonly navigation: NavigatorControls;
   readonly openFloorPreview: FloorPreviewOpener;
@@ -51,6 +54,11 @@ export const RoomPanels = (props: RoomPanelsProps) => (
     <Loading>
       <Show when={props.openPanels.has('actions')}>
         <ActionPanel avatar={props.avatar} onClose={() => props.onToggle('actions')} />
+      </Show>
+    </Loading>
+    <Loading>
+      <Show when={props.openPanels.has('camera')}>
+        <CameraPanel controls={props.camera} room={props.room} onClose={() => props.onToggle('camera')} />
       </Show>
     </Loading>
     <Loading>

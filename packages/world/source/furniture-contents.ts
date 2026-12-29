@@ -1,3 +1,4 @@
+import { hasLostFurniture } from './furniture-loss.ts';
 import type { FurnitureReference } from './furniture.ts';
 import type { MoodLightPreset } from './mood-light.ts';
 import type { Room } from './room.ts';
@@ -61,13 +62,6 @@ interface MysteryBoxContent {
   readonly furnitureId: number;
 }
 
-export interface VideoContent {
-  readonly kind: 'video';
-  readonly furnitureId: number;
-  readonly videoId: string;
-  readonly videos: readonly { readonly id: string; readonly title: string; readonly text: string }[];
-}
-
 export type LiveTopic =
   | 'areaHider'
   | 'backdrop'
@@ -98,7 +92,6 @@ export type FurnitureContent =
   | OpenedGiftContent
   | FriendLockContent
   | MysteryBoxContent
-  | VideoContent
   | WorkbenchContent
   | LiveContent;
 
@@ -109,11 +102,7 @@ export class FurnitureContents {
 
   constructor(room: Room) {
     room.subscribe((change) => {
-      const isRemoved =
-        change.kind === 'furniture' &&
-        change.furniture.id === this.#shown?.furnitureId &&
-        !room.findFurniture(change.furniture);
-      if (change.kind === 'cleared' || isRemoved) this.close();
+      if (hasLostFurniture(room, change, this.#shown?.furnitureId)) this.close();
     });
   }
 

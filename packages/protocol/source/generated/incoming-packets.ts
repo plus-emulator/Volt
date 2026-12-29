@@ -1830,6 +1830,44 @@ export interface VideosListedPacket {
   readonly chosenVideoId: string;
 }
 
+export interface RoomFlagsChangedPacket {
+  readonly kind: 'roomFlagsChanged';
+  readonly isPassingBlocked: boolean;
+  readonly isChooserBlocked: boolean;
+  readonly canMoveFreely: boolean;
+  readonly isFurnitureHidden: boolean;
+  readonly isReserved: boolean;
+  readonly isCameraBlocked: boolean;
+}
+
+export interface CameraPricedPacket {
+  readonly kind: 'cameraPriced';
+  readonly posterCredits: number;
+  readonly posterPoints: number;
+  readonly publishingPoints: number;
+}
+
+export interface CameraRepliedPacket {
+  readonly kind: 'cameraReplied';
+  readonly details: string;
+}
+
+export interface PosterBoughtPacket {
+  readonly kind: 'posterBought';
+}
+
+export interface PublishingAnsweredPacket {
+  readonly kind: 'publishingAnswered';
+  readonly isPublished: boolean;
+  readonly secondsToWait: number;
+}
+
+export interface RoomPictureAnsweredPacket {
+  readonly kind: 'roomPictureAnswered';
+  readonly isSaved: boolean;
+  readonly isLimitReached: boolean;
+}
+
 export interface RecipientUnknownPacket {
   readonly kind: 'recipientUnknown';
 }
@@ -2611,6 +2649,12 @@ export type IncomingPacket =
   | MysteryPrizeWonPacket
   | VideoStartedPacket
   | VideosListedPacket
+  | RoomFlagsChangedPacket
+  | CameraPricedPacket
+  | CameraRepliedPacket
+  | PosterBoughtPacket
+  | PublishingAnsweredPacket
+  | RoomPictureAnsweredPacket
   | RecipientUnknownPacket
   | GiftUnaffordablePacket
   | FloorFurnitureStatesChangedPacket

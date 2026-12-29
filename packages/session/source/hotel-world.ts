@@ -1,5 +1,6 @@
 import type {
   Badges,
+  Camera,
   Catalogue,
   ChatHistory,
   Closet,
@@ -22,6 +23,7 @@ import type {
   RoomEvents,
   TargetedOffers,
   Trade,
+  VideoScreen,
   Warehouse,
   Wired,
 } from '@volt/world';
@@ -40,6 +42,7 @@ export interface HotelWorld
     SafetyWorld,
     SoundCuesWorld {
   readonly badges: Badges;
+  readonly camera: Camera;
   readonly catalogue: Catalogue;
   readonly chatHistory: ChatHistory;
   readonly club: Club;
@@ -62,6 +65,7 @@ export interface HotelWorld
   readonly roomEvents: RoomEvents;
   readonly targetedOffers: TargetedOffers;
   readonly trade: Trade;
+  readonly videoScreen: VideoScreen;
   readonly warehouse: Warehouse;
   readonly wired: Wired;
 }

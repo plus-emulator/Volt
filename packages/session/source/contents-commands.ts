@@ -14,8 +14,9 @@ import {
   encodeUnpackGarment,
   encodeWriteNote,
 } from '@volt/protocol';
-import type { FriendLockContent, FurnitureContents, MoodLightPreset, NoteContent } from '@volt/world';
+import type { FriendLockContent, FurnitureContents, MoodLightPreset, NoteContent, VideoScreen } from '@volt/world';
 import { SURFACES_COVERAGE } from './apply-contents-packet.ts';
+import type { HotelWorld } from './hotel-world.ts';
 import type { PacketSender } from './packet-sender.ts';
 
 const EVERYTHING_COVERAGE = 1;
@@ -27,10 +28,12 @@ const writeColor = (color: number): string => `#${color.toString(16).padStart(CO
 
 export class ContentsCommands {
   readonly contents: FurnitureContents;
+  readonly videoScreen: VideoScreen;
   readonly #send: PacketSender;
 
-  constructor(contents: FurnitureContents, send: PacketSender) {
+  constructor({ contents, videoScreen }: Pick<HotelWorld, 'contents' | 'videoScreen'>, send: PacketSender) {
     this.contents = contents;
+    this.videoScreen = videoScreen;
     this.#send = send;
   }
 
@@ -91,7 +94,7 @@ export class ContentsCommands {
   };
 
   openVideos(furnitureId: number): void {
-    this.contents.show({ kind: 'video', furnitureId, videoId: '', videos: [] });
+    this.videoScreen.open(furnitureId);
     this.#send(encodeRequestVideos({ furnitureId }));
   }
 

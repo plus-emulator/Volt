@@ -66,14 +66,6 @@ const CONTENTS_PACKET_APPLIERS: PacketAppliers<FurnitureContents> = {
       product: { kind: readProductKind(productKind), typeId },
       isInRoom: false,
     }),
-  videoStarted: (contents, { furnitureId, videoId }) => {
-    const { shown } = contents;
-    if (shown?.kind === 'video' && shown.furnitureId === furnitureId) contents.show({ ...shown, videoId });
-  },
-  videosListed: (contents, { furnitureId, videos }) => {
-    const { shown } = contents;
-    if (shown?.kind === 'video' && shown.furnitureId === furnitureId) contents.show({ ...shown, videos });
-  },
 };
 
 export const applyContentsPacket = <Kind extends keyof PacketByKind>(

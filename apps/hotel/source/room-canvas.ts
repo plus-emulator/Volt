@@ -1,8 +1,9 @@
 import type { RoomView } from '@volt/interface';
 import { type Point, projectPosition, RoomScene } from '@volt/scene';
 import { type Camera, RoomRenderer } from '@volt/webgl';
-import { findPlayerAvatar, type Position, type Room } from '@volt/world';
+import { findPlayerAvatar, type Position, type Room, type Viewpoint } from '@volt/world';
 import { DrawSchedule } from './draw-schedule.ts';
+import { locateViewpoint } from './locate-viewpoint.ts';
 import type { RoomArt } from './room-art.ts';
 
 const HEAD_HEIGHT = 92;
@@ -38,6 +39,21 @@ export class RoomCanvas {
   get pan(): Point {
     return this.#pan;
   }
+
+  readonly pixelSize = (): number => this.#cssPixelsPerPixel;
+
+  readonly locateViewpoint = (frame: Element): Viewpoint => {
+    const { left, top } = this.element.getBoundingClientRect();
+    const corner = frame.getBoundingClientRect();
+    return locateViewpoint({
+      canvas: this.element,
+      camera: this.#placeCamera(),
+      frame: {
+        x: Math.round((corner.left - left) / this.#cssPixelsPerPixel),
+        y: Math.round((corner.top - top) / this.#cssPixelsPerPixel),
+      },
+    });
+  };
 
   attachTo(container: Element): void {
     container.prepend(this.element);

@@ -39,6 +39,8 @@ export {
 } from './avatar-permissions.ts';
 export { BlockList } from './block-list.ts';
 export { ChatHistory, type PastSpeech } from './chat-history.ts';
+export { Camera, MOST_SHOTS, PHOTO_SIZE, ROOM_PICTURE_SIZE } from './camera.ts';
+export type { CameraPhoto, PhotoReply, PhotoRequest, PrintOrder, Viewpoint } from './camera.ts';
 export { Club, type ClubGift, type ClubOffer, type Membership, type Payday } from './club.ts';
 export { Closet, type SavedFigure } from './closet.ts';
 export { canPlaceCompanion, type CompanionPermissions, findCompanionPermissions } from './companion-permissions.ts';
@@ -101,7 +103,6 @@ export {
   type NoteContent,
   type OpenedGiftContent,
   type TrophyContent,
-  type VideoContent,
 } from './furniture-contents.ts';
 export type {
   FoundingOptions,
@@ -153,7 +154,7 @@ export {
   type RoomSection,
 } from './navigator.ts';
 export { type NamedPlayer, Ownership, type SettingsRefusal } from './ownership.ts';
-export { findThumbnailPath, type Photo, readPhoto } from './photo.ts';
+export { findPrintId, findRoomPicturePath, findThumbnailPath, type Photo, readPhoto } from './photo.ts';
 export { Player, type PlayerDetails } from './player.ts';
 export { OpenGroup } from './open-group.ts';
 export {
@@ -220,6 +221,7 @@ export {
 } from './staff-desk.ts';
 export { StackingMap } from './stacking-map.ts';
 export { type Craftable, EMPTY_WORKBENCH, type Ingredient, type WorkbenchContent } from './workbench.ts';
+export { type RunningVideo, type Video, VideoScreen } from './video-screen.ts';
 export { canWalkUnder } from './walk-height.ts';
 export { type TargetedOffer, TargetedOffers } from './targeted-offers.ts';
 export { Trade, type TradeEnding, type TradeSide } from './trade.ts';

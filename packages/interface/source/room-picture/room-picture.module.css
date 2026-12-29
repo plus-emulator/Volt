@@ -1,0 +1,7 @@
+@layer components {
+  .picture {
+    inline-size: 3.4375rem;
+    block-size: 3.4375rem;
+    border-radius: 0.25rem;
+  }
+}

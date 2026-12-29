@@ -24,6 +24,7 @@ import { type ArtSources, RoomArt } from './room-art.ts';
 import { RoomPicker } from './room-picker.ts';
 import { RoomPointer } from './room-pointer.ts';
 import { RoomSelection } from './room-selection.ts';
+import type { RoomCanvas } from './room-canvas.ts';
 import { createRoomView } from './room-view.ts';
 
 interface StageSources {
@@ -53,6 +54,8 @@ export interface RoomStage {
   readonly heldFurniture: RoomBuilder['heldFurniture'];
   readonly carryFromWarehouse: RoomBuilder['carryFromWarehouse'];
   readonly carryCompanion: (companion: OwnedCompanion) => void;
+  readonly pixelSize: RoomCanvas['pixelSize'];
+  readonly locateViewpoint: RoomCanvas['locateViewpoint'];
   readonly attachTo: (container: Element) => void;
 }
 
@@ -106,6 +109,8 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
     heldFurniture: builder.heldFurniture,
     carryFromWarehouse: (furniture) => builder.carryFromWarehouse(furniture),
     carryCompanion: (companion) => builder.carryCompanion(companion),
+    pixelSize: roomCanvas.pixelSize,
+    locateViewpoint: roomCanvas.locateViewpoint,
     attachTo: (container) => {
       pointer.attach();
       roomCanvas.attachTo(container);
