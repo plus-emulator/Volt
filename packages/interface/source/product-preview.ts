@@ -8,4 +8,4 @@ export interface ProductPreview {
   readonly close: () => void;
 }
 
-export type ProductPreviewOpener = (container: Element) => ProductPreview;
+export type ProductPreviewOpener = (container: Element) => Promise<ProductPreview>;

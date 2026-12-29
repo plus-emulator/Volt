@@ -11,12 +11,12 @@ interface ProductStageProps {
 }
 
 export const ProductStage = (props: ProductStageProps) => {
-  let preview: ProductPreview | undefined;
+  let preview: Promise<ProductPreview> | undefined;
   createEffect(
     () => ({ product: props.product, groupLook: props.groupLook }),
-    ({ groupLook, product }) => preview?.show(product, groupLook),
+    ({ groupLook, product }) => void preview?.then(({ show }) => show(product, groupLook)),
   );
-  onCleanup(() => preview?.close());
+  onCleanup(() => void preview?.then(({ close }) => close()));
   return (
     <div class={styles['frame']}>
       <div
@@ -27,7 +27,7 @@ export const ProductStage = (props: ProductStageProps) => {
       />
       <Show when={props.product.kind !== 'wall'}>
         <div class={styles['turn']}>
-          <PushButton label="Rotate" onPress={() => preview?.turn()}>
+          <PushButton label="Rotate" onPress={() => void preview?.then(({ turn }) => turn())}>
             ↻
           </PushButton>
         </div>

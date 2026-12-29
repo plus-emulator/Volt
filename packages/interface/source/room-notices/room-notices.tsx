@@ -1,9 +1,8 @@
-import type { PlacementRefusal, Room, Trade, TradeEnding } from '@volt/world';
+import type { ChestNews, PlacementRefusal, Room, Trade, TradeEnding } from '@volt/world';
 import { createEffect, createSignal, onCleanup } from 'solid-js';
 import { FadingNotice, type Notice } from '../fading-notice/fading-notice.tsx';
 import { followSource } from '../follow-source.ts';
 import type { WiredChestControls } from '../wired-chest-controls.ts';
-import { describeChestNews } from './describe-chest-news.ts';
 import styles from './room-notices.module.css';
 
 interface RoomNoticesProps {
@@ -44,6 +43,10 @@ export const RoomNotices = (props: RoomNoticesProps) => {
     }),
   );
   const { chests, trading } = props.wiredChests;
+  const showChestNews = async (news: Exclude<ChestNews, { readonly kind: 'rewarded' }>): Promise<void> => {
+    const { describeChestNews } = await import('./describe-chest-news.ts');
+    setNotice({ message: describeChestNews(news) });
+  };
   const chestNews = followSource(chests, ({ content }) => content.news);
   createEffect(chestNews, (news) => {
     if (news?.kind === 'rewarded') {
@@ -53,7 +56,7 @@ export const RoomNotices = (props: RoomNoticesProps) => {
       }
       return;
     }
-    if (news) setNotice({ message: describeChestNews(news) });
+    if (news) void showChestNews(news);
   });
   return (
     <div class={styles['area']}>

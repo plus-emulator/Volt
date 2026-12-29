@@ -6,6 +6,7 @@ import type {
   GroupControls,
   OfferDescriber,
   PetNames,
+  ProductPreview,
   MarketplaceControls,
   RecyclerControls,
   RoomView,
@@ -13,8 +14,6 @@ import type {
 import type { HotelSession } from '@volt/session';
 import type { Catalogue, Club, Player, Purse, RoomEvents, TargetedOffers } from '@volt/world';
 import { createPaletteLoader } from './contents-controls.ts';
-import { loadOfferDescriber } from './offer-describer.ts';
-import { openProductPreview } from './product-preview.ts';
 import type { ArtSources } from './room-art.ts';
 
 interface CatalogueSources {
@@ -40,8 +39,30 @@ interface CatalogueSources {
 
 const PLAIN_FIGURE = 'hd-180-1.ch-210-66.lg-270-82.sh-290-91';
 
+const openLazyPreview = async (
+  container: Element,
+  { artSources, player }: Pick<CatalogueSources, 'artSources' | 'player'>,
+): Promise<ProductPreview> => {
+  const { openProductPreview } = await import('./product-preview.ts');
+  return openProductPreview(container, { artSources, findFigure: () => player.details?.figure ?? PLAIN_FIGURE });
+};
+
+const loadDescriberOfOffers = async ({
+  artSources,
+  loadDescriber,
+  locateImage,
+}: CatalogueSources): Promise<OfferDescriber> => {
+  const { loadOfferDescriber } = await import('./offer-describer.ts');
+  return loadOfferDescriber({
+    packedUrl: `${artSources.assetUrl}/packed`,
+    names: artSources.names,
+    loadDescriber,
+    locateImage,
+  });
+};
+
 export const createCatalogueControls = (sources: CatalogueSources): CatalogueControls => {
-  const { artSources, catalogue, loadDescriber, locateImage, player, purse, session } = sources;
+  const { artSources, catalogue, locateImage, purse, session } = sources;
   let describer: Promise<OfferDescriber> | undefined;
   return {
     title: 'Shop',
@@ -68,16 +89,10 @@ export const createCatalogueControls = (sources: CatalogueSources): CatalogueCon
     loadFigureImage: sources.view.loadFigureImage,
     redeemVoucher: (code) => session.shop.catalogue.redeemVoucher(code),
     loadOfferDescriber: () => {
-      describer ??= loadOfferDescriber({
-        packedUrl: `${artSources.assetUrl}/packed`,
-        names: artSources.names,
-        loadDescriber,
-        locateImage,
-      });
+      describer ??= loadDescriberOfOffers(sources);
       return describer;
     },
     loadOfferTitles: sources.loadOfferTitles,
-    openPreview: (container) =>
-      openProductPreview(container, { artSources, findFigure: () => player.details?.figure ?? PLAIN_FIGURE }),
+    openPreview: (container) => openLazyPreview(container, sources),
   };
 };

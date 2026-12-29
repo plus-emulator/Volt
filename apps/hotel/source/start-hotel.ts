@@ -1,5 +1,11 @@
 import type { BundleLoader } from '@volt/assets';
-import { ChatField, type ConnectionStatus, createContributions, showHotelInterface } from '@volt/interface';
+import {
+  ChatField,
+  type ConnectionStatus,
+  createContributions,
+  type FurnitureDescriber,
+  showHotelInterface,
+} from '@volt/interface';
 import { HotelSession } from '@volt/session';
 import { createSignal } from 'solid-js';
 import { addPanelArt } from './add-panel-art.ts';
@@ -7,9 +13,9 @@ import { addStylesheet } from './add-stylesheet.ts';
 import type { Connection } from './connection.ts';
 import { createArtSources } from './create-art-sources.ts';
 import { createFigureControls } from './figure-controls.ts';
-import { loadFurnitureDescriber } from './furniture-describer.ts';
-import { loadFurnitureNames } from './furniture-names.ts';
+import { type FurnitureNames, loadFurnitureNames } from './furniture-names.ts';
 import { createHotelControls } from './hotel-controls.ts';
+import type { HotelSettings } from './hotel-settings.ts';
 import { createHotelWorld } from './hotel-world.ts';
 import { openPlugins } from './open-plugins.ts';
 import { openSounds } from './open-sounds.ts';
@@ -20,16 +26,23 @@ interface HotelSources {
   readonly loader: BundleLoader;
 }
 
+const createDescriberLoader =
+  ({ assetUrl, furnitureIconUrl }: HotelSettings, names: Promise<FurnitureNames>) =>
+  async (): Promise<FurnitureDescriber> => {
+    const { loadFurnitureDescriber } = await import('./furniture-describer.ts');
+    const titlesUrl = `${assetUrl}/packed/furniture-titles.txt`;
+    return loadFurnitureDescriber({ names, titlesUrl, iconUrl: furnitureIconUrl });
+  };
+
 export const startHotel = async (container: Element, { connection, loader }: HotelSources): Promise<void> => {
   const { settings, socket } = await connection;
-  const { assetUrl, furnitureIconUrl } = settings;
+  const { assetUrl } = settings;
   addStylesheet(`${assetUrl}/packed/skin.css`);
   const address = new URLSearchParams(location.search);
   const world = createHotelWorld();
   addPanelArt(world, `${assetUrl}/packed`);
   const names = loadFurnitureNames(`${assetUrl}/packed/furniture-names.txt`);
-  const loadDescriber = () =>
-    loadFurnitureDescriber({ names, titlesUrl: `${assetUrl}/packed/furniture-titles.txt`, iconUrl: furnitureIconUrl });
+  const loadDescriber = createDescriberLoader(settings, names);
   const [status, setStatus] = createSignal<ConnectionStatus>('connecting');
   const session = new HotelSession({
     socket,

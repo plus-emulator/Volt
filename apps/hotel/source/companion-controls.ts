@@ -1,7 +1,6 @@
 import type { CompanionControls, PetNames } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
 import type { Companions } from '@volt/world';
-import { loadPetNames } from './pet-names.ts';
 import type { RoomStage } from './room-stage.ts';
 
 interface CompanionSources {
@@ -12,6 +11,11 @@ interface CompanionSources {
 }
 
 const FOOD_SHOP_LINK = 'catalog/open/pet_accessories';
+
+const loadNames = async (assetUrl: string): Promise<PetNames> => {
+  const { loadPetNames } = await import('./pet-names.ts');
+  return loadPetNames(`${assetUrl}/packed/pet-titles.txt`);
+};
 
 export const createCompanionControls = ({
   assetUrl,
@@ -26,7 +30,7 @@ export const createCompanionControls = ({
     ...stage.companionMover,
     openFoodShop: () => stage.followLink(FOOD_SHOP_LINK),
     loadPetNames: () => {
-      petNames ??= loadPetNames(`${assetUrl}/packed/pet-titles.txt`);
+      petNames ??= loadNames(assetUrl);
       return petNames;
     },
   };

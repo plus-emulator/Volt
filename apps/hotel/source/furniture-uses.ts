@@ -1,0 +1,119 @@
+import type { FurnitureArt, FurniturePurpose, TouchedFurniture } from '@volt/scene';
+import { type LiveTopic, readBillboard, readEngraving } from '@volt/world';
+import type { UserOptions } from './furniture-user.ts';
+import { SCORE_STEPS } from './score-steps.ts';
+
+type Use = (furniture: TouchedFurniture, art: FurnitureArt) => void;
+
+const RESTING_DICE_STATES = new Set(['', '0', '100']);
+const TROPHY_LINE_SEPARATOR = '\t';
+const WALK_HEIGHT_CLASS = 'tile_walkmagic';
+const HORSE_CLASS = 'horse_';
+const RESET_SCORE = 3;
+const START_CLOCK = 1;
+const RESET_CLOCK = 2;
+
+export class FurnitureUses {
+  readonly #options: UserOptions;
+  readonly #uses: Readonly<Record<FurniturePurpose, Use>>;
+
+  constructor(options: UserOptions) {
+    this.#options = options;
+    const { contents, furniture } = options.session;
+    this.#uses = {
+      areaHider: this.#show('areaHider'),
+      backdrop: this.#show('backdrop'),
+      badgeDisplay: this.#show('badgeDisplay'),
+      billboard: ({ id }) => this.#openWebsite(id),
+      counterClock: (clock) => furniture.use(clock, clock.layerTag === 'reset' ? RESET_CLOCK : START_CLOCK),
+      credits: ({ id }, { credits }) => options.contents.show({ kind: 'credits', furnitureId: id, credits }),
+      dice: (dice) => this.#playDice(dice),
+      figureGate: this.#show('figureGate'),
+      forum: ({ id }) => this.#openForum(id),
+      friendLock: (lock) => this.#useFriendLock(lock),
+      gate: ({ id }) => furniture.enterGate(id),
+      gift: ({ id }) => this.#lookAtGift(id),
+      link: ({ id }, { link }) => options.followLink(this.#readProperty(id, 'internalLink') || link),
+      mannequin: this.#show('mannequin'),
+      moodLight: () => contents.openMoodLight(),
+      musicPlayer: this.#show('musicPlayer'),
+      note: ({ id }) => contents.openNote(id),
+      oneTimeUse: this.#show('oneTimeUse'),
+      petTreatment: (treatment, { name }) =>
+        this.#show(name.startsWith(HORSE_CLASS) ? 'horseTreatment' : 'plantTreatment')(treatment),
+      photo: this.#show('photo'),
+      recolorable: this.#show('recolorable'),
+      recyclerBox: this.#show('recyclerBox'),
+      scoreboard: (scoreboard) => {
+        if (!(scoreboard.layerTag in SCORE_STEPS)) furniture.use(scoreboard, RESET_SCORE);
+      },
+      seed: this.#show('seed'),
+      stackHeight: (tile, { name }) =>
+        this.#show(name.startsWith(WALK_HEIGHT_CLASS) ? 'walkHeight' : 'stackHeight')(tile),
+      trophy: ({ id }) => this.#readTrophy(id),
+      video: ({ id }) => contents.openVideos(id),
+      wheel: ({ id }) => furniture.spinWheel(id),
+      workbench: ({ id }) => contents.workbench.open(id),
+    };
+  }
+
+  use(furniture: TouchedFurniture, art: FurnitureArt, purpose: FurniturePurpose): void {
+    this.#uses[purpose](furniture, art);
+  }
+
+  #show(topic: LiveTopic): (furniture: TouchedFurniture) => void {
+    return ({ id }) => this.#options.contents.show({ kind: 'live', topic, furnitureId: id });
+  }
+
+  #openWebsite(id: number): void {
+    const billboard = this.#options.room.floorFurniture.get(id);
+    const url = billboard ? readBillboard(billboard).linkUrl : '';
+    if (/^https?:/.test(url)) window.open(url, '_blank', 'noopener');
+  }
+
+  #openForum(id: number): void {
+    const { room, session } = this.#options;
+    const groupId = room.floorFurniture.get(id)?.groupLook?.id;
+    if (groupId) session.community.forums.open(groupId);
+  }
+
+  #useFriendLock(lock: TouchedFurniture): void {
+    const { room, session } = this.#options;
+    const furniture = room.floorFurniture.get(lock.id);
+    if (furniture && readEngraving(furniture)) this.#show('engraving')(lock);
+    else session.furniture.use(lock);
+  }
+
+  #readTrophy(id: number): void {
+    const { contents, room } = this.#options;
+    const trophy = room.floorFurniture.get(id);
+    if (!trophy) return;
+    const [winnerName = '', date = '', ...lines] = trophy.state.split(TROPHY_LINE_SEPARATOR);
+    const text = lines.join(TROPHY_LINE_SEPARATOR);
+    contents.show({ kind: 'trophy', furnitureId: id, typeId: trophy.typeId, winnerName, date, text });
+  }
+
+  #lookAtGift(id: number): void {
+    const { contents, player, room } = this.#options;
+    contents.show({
+      kind: 'gift',
+      furnitureId: id,
+      message: this.#readProperty(id, 'MESSAGE'),
+      senderName: this.#readProperty(id, 'PURCHASER_NAME'),
+      senderFigure: this.#readProperty(id, 'PURCHASER_FIGURE'),
+      isFromStaff: this.#readProperty(id, 'TRUSTED_SENDER') === 'true',
+      canOpen: room.floorFurniture.get(id)?.ownerId === player.details?.id,
+    });
+  }
+
+  #playDice({ id, layerTag }: TouchedFurniture): void {
+    const { room, session } = this.#options;
+    const isResting = RESTING_DICE_STATES.has(room.floorFurniture.get(id)?.state ?? '');
+    if (layerTag === 'deactivate' && !isResting) session.furniture.clearDice(id);
+    else session.furniture.throwDice(id);
+  }
+
+  #readProperty(id: number, name: string): string {
+    return this.#options.room.floorFurniture.get(id)?.properties.get(name) ?? '';
+  }
+}

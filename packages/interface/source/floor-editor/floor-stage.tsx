@@ -9,12 +9,12 @@ interface FloorStageProps {
 }
 
 export const FloorStage = (props: FloorStageProps) => {
-  let preview: FloorPreview | undefined;
+  let preview: Promise<FloorPreview> | undefined;
   createEffect(
     () => props.draft,
-    (draft) => preview?.show(draft),
+    (draft) => void preview?.then(({ show }) => show(draft)),
   );
-  onCleanup(() => preview?.close());
+  onCleanup(() => void preview?.then(({ close }) => close()));
   return (
     <section class={styles['stage']} aria-label="Preview of the room">
       <div

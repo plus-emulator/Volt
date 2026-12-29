@@ -5,4 +5,4 @@ export interface FloorPreview {
   readonly close: () => void;
 }
 
-export type FloorPreviewOpener = (container: Element) => FloorPreview;
+export type FloorPreviewOpener = (container: Element) => Promise<FloorPreview>;

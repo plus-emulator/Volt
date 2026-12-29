@@ -16,7 +16,6 @@ import { createPreferenceControls } from './preference-controls.ts';
 import { createProgressControls } from './progress-controls.ts';
 import type { ArtSources } from './room-art.ts';
 import type { RoomStage } from './room-stage.ts';
-import { openFloorPreview } from './floor-preview.ts';
 import { createShopControls } from './shop-controls.ts';
 import { createSnowstormControls } from './snowstorm-controls.ts';
 import { createWiredToolControls } from './wired-tool-controls.ts';
@@ -67,6 +66,13 @@ const createChatControls = (sources: ControlSources): Pick<HotelControls, 'chatF
   readChatCommand: createCommandReader(sources),
 });
 
+const createFloorPreviewOpener =
+  ({ artSources, world }: ControlSources): HotelControls['openFloorPreview'] =>
+  async (container) => {
+    const { openFloorPreview } = await import('./floor-preview.ts');
+    return openFloorPreview(container, { artSources, room: world.room });
+  };
+
 export const createHotelControls = (sources: ControlSources): HotelControls => {
   const { artSources, connection, figure, session, settings, stage, world } = sources;
   const { assetUrl, imageUrl } = settings;
@@ -97,7 +103,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     navigation: createNavigatorControls({ ...world, session, imageUrl, openPanel: stage.openPanel }),
     newThings: { newThings: world.newThings, markSeen: session.belongings.newThings.markSeen },
     news: createHotelNewsControls(sources, shopControls.shop.locateImage),
-    openFloorPreview: (container) => openFloorPreview(container, { artSources, room: world.room }),
+    openFloorPreview: createFloorPreviewOpener(sources),
     ownership: session.ownership,
     panelRequest: stage.panelRequest,
     picking: stage.picking,

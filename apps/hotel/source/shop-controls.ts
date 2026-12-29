@@ -1,7 +1,6 @@
 import type { BadgeControls, CompanionControls, GroupControls, HotelControls } from '@volt/interface';
 import { createCatalogueControls } from './catalogue-controls.ts';
 import type { ControlSources } from './hotel-controls.ts';
-import { loadOfferTitles } from './offer-titles.ts';
 import { createWarehouseControls } from './warehouse-controls.ts';
 
 interface ShopSurroundings {
@@ -15,8 +14,10 @@ export const createShopControls = (
   { badges, groups, loadPetNames }: ShopSurroundings,
 ): Pick<HotelControls, 'market' | 'shop' | 'warehouse'> => {
   const { names } = artSources;
-  const createTitleLoader = (idsFile: string) => () =>
-    loadOfferTitles({ names, loadDescriber, idsUrl: `${settings.assetUrl}/packed/${idsFile}` });
+  const createTitleLoader = (idsFile: string) => async () => {
+    const { loadOfferTitles } = await import('./offer-titles.ts');
+    return loadOfferTitles({ names, loadDescriber, idsUrl: `${settings.assetUrl}/packed/${idsFile}` });
+  };
   const locateImage = (path: string): string => `${settings.imageUrl}/${path.replace(/^\//, '')}`;
   const { marketplace, purse } = world;
   const market = { marketplace, commands: session.shop.market, purse, loadDescriber, locateImage };
