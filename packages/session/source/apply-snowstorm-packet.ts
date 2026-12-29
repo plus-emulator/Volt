@@ -29,7 +29,7 @@ const SNOWSTORM_PACKET_APPLIERS: PacketAppliers<Snowstorm> = {
   arenaQueued: (snowstorm, { position }) => snowstorm.changeLobby({ queuePosition: position }),
   lobbyCountdownStarted: (snowstorm, { seconds }, now) =>
     snowstorm.changeLobby({ startsAt: findEnd(seconds, now), queuePosition: undefined }),
-  lobbyCountdownStopped: (snowstorm) => snowstorm.changeLobby({ startsAt: undefined }),
+  lobbyCountdownStopped: (snowstorm) => snowstorm.changeLobby({ startsAt: undefined, queuePosition: undefined }),
   arenaEntered: (snowstorm, packet) => snowstorm.enterArena(readArenaPlan(packet), packet.players),
   arenaLoadingCounted: (snowstorm, { readyPlayerIds }) =>
     snowstorm.changeArena({ readyPlayerIds: new Set(readyPlayerIds) }),
