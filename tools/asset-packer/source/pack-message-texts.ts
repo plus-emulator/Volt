@@ -15,6 +15,9 @@ export const packEffectTitles = (texts: JsonObject): string =>
     .filter((line) => !line.endsWith('_name'))
     .join('\n');
 
+export const packPosterTitles = (texts: JsonObject): string =>
+  packTexts(texts, /^poster_\d+_name$/).replaceAll(/^poster_(\d+)_name/gm, '$1');
+
 export const packCarriedItemTitles = (texts: JsonObject): string => packTexts(texts, /^handitem\d+$/);
 
 export const packQuizTexts = (texts: JsonObject): string =>

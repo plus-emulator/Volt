@@ -24,7 +24,7 @@ const PRODUCT_IMAGES: Readonly<Partial<Record<CatalogueProduct['kind'], (product
 
 const findFurniture = (product: CatalogueProduct | undefined): Parameters<FurnitureDescriber>[0] | undefined => {
   if (product?.kind !== 'floor' && product?.kind !== 'wall') return undefined;
-  return { kind: product.kind, typeId: product.typeId };
+  return { kind: product.kind, typeId: product.typeId, state: product.variant };
 };
 
 const createIconLocator = (

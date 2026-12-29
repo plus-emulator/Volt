@@ -5,6 +5,7 @@ import {
   packCarriedItemTitles,
   packEffectTitles,
   packMessageTexts,
+  packPosterTitles,
   packQuizTexts,
   packReportTopics,
 } from './pack-message-texts.ts';
@@ -75,6 +76,7 @@ await Promise.all([
   writeFile(join(outputFolder, 'effect-names.txt'), packEffectNames(effectCatalogue)),
   writeFile(join(outputFolder, 'effect-titles.txt'), packEffectTitles(hotelTexts)),
   writeFile(join(outputFolder, 'carried-item-titles.txt'), packCarriedItemTitles(hotelTexts)),
+  writeFile(join(outputFolder, 'poster-titles.txt'), packPosterTitles(hotelTexts)),
   writeFile(join(outputFolder, 'pet-names.txt'), packPetNames(petCatalogue)),
   writeFile(join(outputFolder, 'figure-rules.txt'), packFigureRules(figureCatalogue)),
   writeFile(join(outputFolder, 'pet-titles.txt'), packPetTitles(hotelTexts)),

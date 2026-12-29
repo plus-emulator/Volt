@@ -18,7 +18,7 @@ export interface FurnitureNames {
 
 export const UNKNOWN_FURNITURE: FurnitureName = { className: '', artName: '', colorNumber: 0, posture: undefined };
 
-const POSTER_CLASS = 'poster';
+export const POSTER_CLASS = 'poster';
 const LOOK_OF_UNNUMBERED_POSTER = '1';
 
 const isRestingPosture = (value: string | undefined): value is Posture =>

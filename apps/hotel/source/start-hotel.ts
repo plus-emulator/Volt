@@ -20,7 +20,8 @@ const createDescriberLoader = ({ assetUrl, furnitureIconUrl }: HotelSettings, na
   keepLoaded(async () => {
     const { loadFurnitureDescriber } = await import('./furniture-describer.ts');
     const titlesUrl = `${assetUrl}/packed/furniture-titles.txt`;
-    return loadFurnitureDescriber({ names, titlesUrl, iconUrl: furnitureIconUrl });
+    const posterTitlesUrl = `${assetUrl}/packed/poster-titles.txt`;
+    return loadFurnitureDescriber({ names, titlesUrl, posterTitlesUrl, iconUrl: furnitureIconUrl });
   });
 
 const announceMissingArt = ({ announcements }: Pick<HotelWorld, 'announcements'>): void =>
