@@ -4,10 +4,9 @@ import type { BuildingControls } from '../building-controls.ts';
 import { followSource } from '../follow-source.ts';
 import type { ProductPreviewOpener } from '../product-preview.ts';
 import { putNewFirst } from '../put-new-first.ts';
-import { TextField } from '../text-field/text-field.tsx';
+import { SearchRow } from '../search-row/search-row.tsx';
 import { OwnedBrowser } from './owned-browser.tsx';
 import { OwnedGrid } from './owned-grid.tsx';
-import styles from './furniture-browser.module.css';
 import { searchStacks } from './search-stacks.ts';
 import { FurnitureDetails } from './furniture-details.tsx';
 import { type FurnitureStack, stackFurniture } from '../stack-furniture.ts';
@@ -19,6 +18,7 @@ interface FurnitureBrowserProps {
   readonly filter?: SolidElement;
   readonly newIds?: ReadonlySet<NewThingId>;
   readonly openPreview?: ProductPreviewOpener;
+  readonly onOpenShop?: () => void;
   readonly children: (stack: () => FurnitureStack) => SolidElement;
   readonly onChoose: (stack: FurnitureStack) => void;
 }
@@ -40,8 +40,6 @@ export const FurnitureBrowser = (props: FurnitureBrowserProps) => {
     if (!inventory.furniture) requestInventory();
   });
 
-  const findNotice = () => (furniture() ? 'No furniture found.' : 'Loading your furniture…');
-
   return (
     <OwnedBrowser
       details={
@@ -54,11 +52,15 @@ export const FurnitureBrowser = (props: FurnitureBrowserProps) => {
         </Show>
       }
     >
-      <div class={styles['search']}>
-        <TextField type="search" label="Search furniture" onInput={setSearchText} />
+      <SearchRow label="Search furniture" onSearch={setSearchText}>
         {props.filter}
-      </div>
-      <OwnedGrid isEmpty={foundStacks().length === 0} notice={findNotice()}>
+      </SearchRow>
+      <OwnedGrid
+        things="furniture"
+        ownedCount={furniture()?.size}
+        isEmpty={foundStacks().length === 0}
+        onOpenShop={props.onOpenShop}
+      >
         <StackGrid
           stacks={foundStacks()}
           selectedKey={selectedStack()?.key}

@@ -29,6 +29,7 @@ interface OpenInventoryProps {
   readonly room: Room;
   readonly shop: Pick<CatalogueControls, 'openPreview'>;
   readonly view: RoomView;
+  readonly onOpenShop: () => void;
   readonly onClose: () => void;
 }
 

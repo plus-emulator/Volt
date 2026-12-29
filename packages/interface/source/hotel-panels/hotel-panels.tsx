@@ -110,6 +110,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
         {...props}
         isOpen={isOpen('inventory')}
         wantedSection={panels.findSection('inventory')}
+        onOpenShop={() => open('catalogue')}
         onClose={() => toggle('inventory')}
       />
       <OpenFigure controls={props.figure} isOpen={isOpen('figure')} onClose={() => toggle('figure')} />

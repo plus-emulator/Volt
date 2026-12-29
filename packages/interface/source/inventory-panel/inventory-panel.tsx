@@ -31,6 +31,7 @@ interface InventoryPanelProps {
   readonly canBuild: boolean;
   readonly wantedSection: string | undefined;
   readonly openPreview: ProductPreviewOpener;
+  readonly onOpenShop: () => void;
   readonly onSell: (stack: FurnitureStack) => void;
   readonly onClose: () => void;
 }
@@ -66,6 +67,7 @@ export const InventoryPanel = (props: InventoryPanelProps) => {
                 canBuild={props.canBuild}
                 newThings={props.newThings}
                 openPreview={props.openPreview}
+                onOpenShop={props.onOpenShop}
                 onSell={props.onSell}
                 buttons={props.contributions.buttons.ownedFurniture}
               />

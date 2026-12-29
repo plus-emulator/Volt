@@ -17,6 +17,7 @@ interface FurnitureSectionProps {
   readonly canBuild: boolean;
   readonly newThings: NewThingsControls;
   readonly openPreview: ProductPreviewOpener;
+  readonly onOpenShop: () => void;
   readonly onSell: (stack: FurnitureStack) => void;
   readonly buttons: ContributionList<TargetButton<FurnitureStack>>;
 }
@@ -43,6 +44,7 @@ export const FurnitureSection = (props: FurnitureSectionProps) => {
         building={props.building}
         newIds={newIds()}
         openPreview={props.openPreview}
+        onOpenShop={props.onOpenShop}
         onChoose={place}
       >
         {(stack) => (

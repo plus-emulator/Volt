@@ -1,14 +1,16 @@
 import type { OwnedCompanion } from '@volt/world';
-import { createMemo, type Element as SolidElement } from 'solid-js';
+import { createMemo } from 'solid-js';
 import type { CompanionControls } from '../companion-controls.ts';
 import type { ProductPreviewOpener } from '../product-preview.ts';
+import { PushButton } from '../push-button/push-button.tsx';
 import { StackDetails } from './stack-details.tsx';
 
 interface CompanionDetailsProps {
   readonly companion: OwnedCompanion;
   readonly controls: CompanionControls;
   readonly openPreview: ProductPreviewOpener;
-  readonly children: SolidElement;
+  readonly canPlace: boolean;
+  readonly onPlace: () => void;
 }
 
 export const CompanionDetails = (props: CompanionDetailsProps) => {
@@ -22,7 +24,9 @@ export const CompanionDetails = (props: CompanionDetailsProps) => {
       product={{ kind: props.companion.kind, typeId: 0, variant: props.companion.figure }}
       openPreview={props.openPreview}
     >
-      {props.children}
+      <PushButton isMainAction isDisabled={!props.canPlace} onPress={props.onPlace}>
+        Place in room
+      </PushButton>
     </StackDetails>
   );
 };

@@ -3,10 +3,11 @@ import { createMemo, createSignal, Loading, onSettled, Show } from 'solid-js';
 import type { BadgeControls } from '../badge-controls.ts';
 import { followSource } from '../follow-source.ts';
 import type { NewThingsControls } from '../new-things-controls.ts';
-import { TextField } from '../text-field/text-field.tsx';
 import styles from './badge-browser.module.css';
 import { BadgeGrid } from './badge-grid.tsx';
 import { BadgeCommands } from './badge-commands.tsx';
+import { BadgeSearch } from './badge-search.tsx';
+import { type BadgeQuery, findBadges } from './find-badges.ts';
 import { WornBadges } from './worn-badges.tsx';
 
 interface BadgeBrowserProps {
@@ -17,15 +18,15 @@ interface BadgeBrowserProps {
 
 export const BadgeBrowser = (props: BadgeBrowserProps) => {
   const { badges, loadDescriber, locateBadge, requestOwned } = props.controls;
-  const [searchText, setSearchText] = createSignal('');
+  const [query, setQuery] = createSignal<BadgeQuery>({ text: '', filter: 'everything' });
   const [chosenCode, setChosenCode] = createSignal<string | undefined>();
   const owned = followSource(badges, (source) => source.owned);
   const slots = followSource(badges, (source) => source.findWorn(props.accountId));
   const describer = createMemo(() => loadDescriber());
   const isWorn = ({ code }: Badge): boolean => slots().some((badge) => badge?.code === code);
-  const isFound = ({ code }: Badge): boolean =>
-    `${describer()(code).title} ${code}`.toLowerCase().includes(searchText().trim().toLowerCase());
-  const shownBadges = createMemo(() => (owned() ?? []).filter((badge) => !isWorn(badge) && isFound(badge)));
+  const shownBadges = createMemo(() =>
+    findBadges(owned() ?? [], query(), describer()).filter((badge) => !isWorn(badge)),
+  );
   const chosenBadge = createMemo(() => owned()?.find(({ code }) => code === chosenCode()));
 
   onSettled(() => {
@@ -39,7 +40,7 @@ export const BadgeBrowser = (props: BadgeBrowserProps) => {
           <strong>You wear</strong>
           <WornBadges slots={slots()} chosenCode={chosenCode()} locateBadge={locateBadge} onChoose={setChosenCode} />
         </div>
-        <TextField type="search" label="Search badges" onInput={setSearchText} />
+        <BadgeSearch query={query()} onChange={setQuery} />
         <div class={styles['badges']}>
           <Loading>
             <BadgeGrid
@@ -48,7 +49,7 @@ export const BadgeBrowser = (props: BadgeBrowserProps) => {
               newThings={props.newThings}
               describe={describer()}
               locateBadge={locateBadge}
-              notice={owned() ? 'No other badges.' : 'Loading your badges…'}
+              notice={owned() ? 'No badges found.' : 'Loading your badges…'}
               onChoose={setChosenCode}
             />
           </Loading>

@@ -1,3 +1,4 @@
+import type { OwnedFurniture } from '@volt/world';
 import type { Element as SolidElement } from 'solid-js';
 import type { FurnitureDescriber } from '../building-controls.ts';
 import { describePlantRarity } from '../describe-plant-rarity.ts';
@@ -15,10 +16,16 @@ interface FurnitureDetailsProps {
 const describeSeed = (seedRarity: number | undefined): string =>
   seedRarity === undefined ? '' : `Rarity: ${describePlantRarity(seedRarity)}`;
 
+const describeUses = ({ canRecycle, canTrade }: OwnedFurniture): string =>
+  `${canTrade ? 'Can' : 'Cannot'} be traded. ${canRecycle ? 'Can' : 'Cannot'} be recycled.`;
+
+const describeFurniture = (furniture: OwnedFurniture): string =>
+  [describeSeed(furniture.seedRarity), describeUses(furniture)].filter(Boolean).join('. ');
+
 export const FurnitureDetails = (props: FurnitureDetailsProps) => (
   <StackDetails
     title={props.describe(props.stack.top).title}
-    text={describeSeed(props.stack.top.seedRarity)}
+    text={describeFurniture(props.stack.top)}
     product={{ ...props.stack.top, variant: props.stack.top.state }}
     groupLook={props.stack.top.groupLook}
     openPreview={props.openPreview}
