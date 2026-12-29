@@ -1,4 +1,4 @@
-import { createSignal, type Element as SolidElement, onCleanup, Repeat, Show } from 'solid-js';
+import { createMemo, createSignal, type Element as SolidElement, onCleanup, Repeat, Show } from 'solid-js';
 import styles from './virtual-grid.module.css';
 
 interface VirtualGridProps<Entry> {
@@ -11,13 +11,14 @@ interface VirtualGridProps<Entry> {
 export const VirtualGrid = <Entry extends object>(props: VirtualGridProps<Entry>) => {
   const [size, setSize] = createSignal({ width: 0, height: 0 });
   const [scrollTop, setScrollTop] = createSignal(0);
+  const entries = createMemo(() => props.entries);
   const columnCount = () => (props.cellWidth ? Math.max(1, Math.floor(size().width / props.cellWidth)) : 1);
-  const rowCount = () => Math.ceil(props.entries.length / columnCount());
+  const rowCount = () => Math.ceil(entries().length / columnCount());
   const shownRowCount = () => Math.ceil(size().height / props.cellHeight) + 2;
   const firstRow = () =>
     Math.max(0, Math.min(Math.floor(scrollTop() / props.cellHeight) - 1, rowCount() - shownRowCount()));
   const firstEntry = () => firstRow() * columnCount();
-  const shownEntryCount = () => Math.min(props.entries.length - firstEntry(), shownRowCount() * columnCount());
+  const shownEntryCount = () => Math.min(entries().length - firstEntry(), shownRowCount() * columnCount());
   const observer = new ResizeObserver(([measured]) => {
     if (measured) setSize({ width: measured.contentRect.width, height: measured.contentRect.height });
   });
@@ -39,7 +40,7 @@ export const VirtualGrid = <Entry extends object>(props: VirtualGridProps<Entry>
         }}
       >
         <Repeat count={shownEntryCount()} from={firstEntry()}>
-          {(position) => <Show when={props.entries[position]}>{(entry) => props.children(entry)}</Show>}
+          {(position) => <Show when={entries()[position]}>{(entry) => props.children(entry)}</Show>}
         </Repeat>
       </div>
     </div>
