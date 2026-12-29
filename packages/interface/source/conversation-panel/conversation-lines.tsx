@@ -32,6 +32,9 @@ export const ConversationLines = (props: ConversationLinesProps) => {
         if (scrollHeight - clientHeight + scrollTop < START_DISTANCE) requestPastMessages(props.friend.id);
       }}
     >
+      <p class={styles['advice']}>
+        Never share your password or personal details. The hotel may read conversations to keep players safe.
+      </p>
       <ol class={styles['lines']}>
         <For each={lines()} fallback={<li>No messages yet.</li>}>
           {(line, position) => (
