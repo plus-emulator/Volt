@@ -10,10 +10,11 @@ interface ForumRowProps {
   readonly groups: GroupControls;
 }
 
-const describeForum = ({ lastAuthorName, lastMessageAt, messageCount, threadCount }: ListedForum): string =>
-  messageCount === 0
-    ? 'No messages yet'
-    : `Threads: ${threadCount}. Last message by ${lastAuthorName}, ${describeMoment(lastMessageAt)}`;
+const describeForum = ({ lastAuthorName, lastMessageAt, messageCount, threadCount }: ListedForum): string => {
+  if (messageCount === 0 || threadCount === 0) return 'No messages yet';
+  const author = lastAuthorName && ` by ${lastAuthorName}`;
+  return `Threads: ${threadCount}. Last message${author}, ${describeMoment(lastMessageAt)}`;
+};
 
 export const ForumRow = (props: ForumRowProps) => (
   <li class={styles['item']}>
