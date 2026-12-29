@@ -1,0 +1,473 @@
+{
+  "$comment": "Written by the build from the [Message] records. Do not edit.",
+  "format": 1,
+  "plugin": "habboretros",
+  "messages": 1,
+  "toClient": [
+    {
+      "name": "habboretros.open",
+      "type": "OpenMessage"
+    },
+    {
+      "name": "habboretros.state",
+      "type": "StateMessage"
+    },
+    {
+      "name": "habboretros.verified",
+      "type": "VerifyAnswer"
+    }
+  ],
+  "fromClient": [
+    {
+      "name": "habboretros.snooze",
+      "type": "SnoozeMessage"
+    },
+    {
+      "name": "habboretros.verify",
+      "type": "VerifyMessage"
+    }
+  ],
+  "requests": [
+    {
+      "name": "habboretros.link",
+      "type": "LinkRequest",
+      "answer": "LinkAnswer"
+    },
+    {
+      "name": "habboretros.save",
+      "type": "SaveRequest",
+      "answer": "SetupAnswer"
+    },
+    {
+      "name": "habboretros.setup",
+      "type": "SetupRequest",
+      "answer": "SetupAnswer"
+    },
+    {
+      "name": "habboretros.test",
+      "type": "TestRequest",
+      "answer": "TestAnswer"
+    }
+  ],
+  "types": {
+    "LinkAnswer": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "ok",
+          "type": "bool"
+        },
+        {
+          "name": "error",
+          "type": "string"
+        },
+        {
+          "name": "url",
+          "type": "string"
+        }
+      ]
+    },
+    "LinkRequest": {
+      "kind": "record",
+      "fields": []
+    },
+    "MilestoneView": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "day",
+          "type": "int"
+        },
+        {
+          "name": "rewards",
+          "type": "RewardLine[]"
+        }
+      ]
+    },
+    "OpenIn": {
+      "kind": "enum",
+      "members": ["Window", "Tab"]
+    },
+    "OpenMessage": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "view",
+          "type": "WindowView"
+        }
+      ]
+    },
+    "PopupMode": {
+      "kind": "enum",
+      "members": ["EveryLogin", "Daily", "Never"]
+    },
+    "RewardKind": {
+      "kind": "enum",
+      "members": ["Currency", "Furni", "Badge", "Effect"]
+    },
+    "RewardLine": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "day",
+          "type": "int"
+        },
+        {
+          "name": "repeat",
+          "type": "bool"
+        },
+        {
+          "name": "kind",
+          "type": "RewardKind"
+        },
+        {
+          "name": "currency",
+          "type": "int"
+        },
+        {
+          "name": "amount",
+          "type": "int"
+        },
+        {
+          "name": "furniId",
+          "type": "int"
+        },
+        {
+          "name": "furniName",
+          "type": "string"
+        },
+        {
+          "name": "furniClientId",
+          "type": "int"
+        },
+        {
+          "name": "wallFurni",
+          "type": "bool"
+        },
+        {
+          "name": "badge",
+          "type": "string"
+        },
+        {
+          "name": "effectId",
+          "type": "int"
+        },
+        {
+          "name": "effectSeconds",
+          "type": "int"
+        }
+      ]
+    },
+    "SaveRequest": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "slug",
+          "type": "string"
+        },
+        {
+          "name": "apiKey",
+          "type": "string"
+        },
+        {
+          "name": "secret",
+          "type": "string"
+        },
+        {
+          "name": "popup",
+          "type": "PopupMode"
+        },
+        {
+          "name": "popupDelaySeconds",
+          "type": "int"
+        },
+        {
+          "name": "openIn",
+          "type": "OpenIn"
+        },
+        {
+          "name": "toolbar",
+          "type": "bool"
+        },
+        {
+          "name": "graceHours",
+          "type": "int"
+        },
+        {
+          "name": "bubbleAlert",
+          "type": "bool"
+        },
+        {
+          "name": "rewards",
+          "type": "RewardLine[]"
+        }
+      ]
+    },
+    "ServerInfo": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "slug",
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "rank",
+          "type": "int"
+        },
+        {
+          "name": "votesToday",
+          "type": "int"
+        },
+        {
+          "name": "votesThisMonth",
+          "type": "int"
+        }
+      ]
+    },
+    "SetupAnswer": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "ok",
+          "type": "bool"
+        },
+        {
+          "name": "error",
+          "type": "string"
+        },
+        {
+          "name": "setup",
+          "type": "SetupView?"
+        }
+      ]
+    },
+    "SetupRequest": {
+      "kind": "record",
+      "fields": []
+    },
+    "SetupView": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "slug",
+          "type": "string"
+        },
+        {
+          "name": "apiKey",
+          "type": "string"
+        },
+        {
+          "name": "secret",
+          "type": "string"
+        },
+        {
+          "name": "popup",
+          "type": "PopupMode"
+        },
+        {
+          "name": "popupDelaySeconds",
+          "type": "int"
+        },
+        {
+          "name": "openIn",
+          "type": "OpenIn"
+        },
+        {
+          "name": "toolbar",
+          "type": "bool"
+        },
+        {
+          "name": "graceHours",
+          "type": "int"
+        },
+        {
+          "name": "bubbleAlert",
+          "type": "bool"
+        },
+        {
+          "name": "rewards",
+          "type": "RewardLine[]"
+        }
+      ]
+    },
+    "SnoozeMessage": {
+      "kind": "record",
+      "fields": []
+    },
+    "StateMessage": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "configured",
+          "type": "bool"
+        },
+        {
+          "name": "canVote",
+          "type": "bool"
+        },
+        {
+          "name": "nextVoteAt",
+          "type": "DateTime"
+        },
+        {
+          "name": "streak",
+          "type": "int"
+        },
+        {
+          "name": "bestStreak",
+          "type": "int"
+        },
+        {
+          "name": "nextDay",
+          "type": "int"
+        },
+        {
+          "name": "today",
+          "type": "RewardLine[]"
+        },
+        {
+          "name": "milestones",
+          "type": "MilestoneView[]"
+        },
+        {
+          "name": "popup",
+          "type": "bool"
+        },
+        {
+          "name": "popupDelaySeconds",
+          "type": "int"
+        },
+        {
+          "name": "openIn",
+          "type": "OpenIn"
+        },
+        {
+          "name": "toolbar",
+          "type": "bool"
+        },
+        {
+          "name": "hotelName",
+          "type": "string"
+        },
+        {
+          "name": "collect",
+          "type": "bool"
+        },
+        {
+          "name": "session",
+          "type": "string"
+        }
+      ]
+    },
+    "TestAnswer": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "ok",
+          "type": "bool"
+        },
+        {
+          "name": "error",
+          "type": "string"
+        },
+        {
+          "name": "message",
+          "type": "string"
+        },
+        {
+          "name": "server",
+          "type": "ServerInfo?"
+        }
+      ]
+    },
+    "TestRequest": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "apiKey",
+          "type": "string"
+        },
+        {
+          "name": "slug",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    "VerifyAnswer": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "token",
+          "type": "string"
+        },
+        {
+          "name": "outcome",
+          "type": "VoteOutcome"
+        },
+        {
+          "name": "rewards",
+          "type": "RewardLine[]"
+        },
+        {
+          "name": "bonus",
+          "type": "RewardLine[]"
+        },
+        {
+          "name": "streak",
+          "type": "int"
+        },
+        {
+          "name": "nextVoteAt",
+          "type": "DateTime"
+        },
+        {
+          "name": "test",
+          "type": "bool",
+          "optional": true
+        }
+      ]
+    },
+    "VerifyMessage": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "token",
+          "type": "string"
+        }
+      ]
+    },
+    "VoteOutcome": {
+      "kind": "enum",
+      "members": [
+        "Granted",
+        "Pending",
+        "Rejected",
+        "AlreadyUsed",
+        "SharedConnection",
+        "SetupNeedsCheck",
+        "StaffCheck",
+        "AlreadyRewarded",
+        "Expired",
+        "Invalid",
+        "WrongServer",
+        "NotConfigured",
+        "Unreachable",
+        "RateLimited",
+        "SlowDown"
+      ]
+    },
+    "WindowView": {
+      "kind": "enum",
+      "members": ["Vote", "Setup"]
+    }
+  }
+}

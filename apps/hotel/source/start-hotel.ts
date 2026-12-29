@@ -46,13 +46,5 @@ export const startHotel = async (container: Element): Promise<void> => {
   });
   showHotelInterface(container, controls);
   stage.attachTo(container);
-  await openPlugins({
-    warehouse: controls.warehouse.warehouse,
-    world,
-    session,
-    chatField,
-    contributions,
-    settings,
-    stage,
-  });
+  await openPlugins({ world, session, chatField, contributions, settings, stage, controls, names });
 };

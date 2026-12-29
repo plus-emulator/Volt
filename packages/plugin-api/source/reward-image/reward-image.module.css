@@ -1,0 +1,18 @@
+@layer components {
+  .image {
+    image-rendering: pixelated;
+  }
+
+  .currency {
+    zoom: 3;
+  }
+
+  .floor,
+  .wall {
+    zoom: 2;
+  }
+
+  .small {
+    zoom: 1;
+  }
+}

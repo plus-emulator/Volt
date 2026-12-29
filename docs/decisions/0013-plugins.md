@@ -35,9 +35,13 @@ This protects the hotel against mistakes. It does not protect against a hostile 
 
 The build now writes to `client`. It wrote to `assets` before, which is also where hotels serve the art.
 
-## One lint exception
+## Lint exceptions
 
 The command list is a `listbox` with `option` elements, because a native list cannot show descriptions or keep the focus in the chat bar. `prefer-tag-over-role` is off for its components.
+
+HabboRetros receives votes from another tab over a `BroadcastChannel`, whose `postMessage` takes no target origin. `require-post-message-target-origin` is off for the file that does this.
+
+Generated messages keep the names of the server part, so the naming rules and the line limit are off for them.
 
 ## The build bar picks from the client's warehouse
 

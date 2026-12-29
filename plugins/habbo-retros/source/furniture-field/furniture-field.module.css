@@ -1,0 +1,24 @@
+@layer components {
+  .furniture {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    inline-size: 100%;
+    min-block-size: 2.5rem;
+    border: 0;
+    background: var(--color-field);
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--color-field-hovered);
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+      outline-offset: -0.125rem;
+    }
+  }
+}

@@ -1,0 +1,21 @@
+@layer components {
+  .page {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .frame {
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: min(26rem, 100dvb - 19.5rem);
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: var(--radius-field);
+    background: var(--color-bubble-shine);
+  }
+
+  .commands {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+  }
+}

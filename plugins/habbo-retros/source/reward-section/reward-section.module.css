@@ -1,0 +1,16 @@
+@layer components {
+  .section {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .reward {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .title {
+    flex: 1;
+  }
+}

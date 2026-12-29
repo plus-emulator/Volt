@@ -1,0 +1,9 @@
+@layer components {
+  .pages {
+    display: flex;
+    grid-column: 2;
+    gap: 0.5rem;
+    justify-content: end;
+    margin-block-start: 0.5rem;
+  }
+}

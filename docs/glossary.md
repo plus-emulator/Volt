@@ -114,3 +114,9 @@ Use these words in names. Do not use the words in the last column for the same t
 | badge kit       | All parts and colours to make group badges from    | editor data        |
 | base            | The first piece of a group badge                   | background         |
 | symbol          | A small piece on top of the base                   | icon               |
+| season          | A period in which players climb the battle pass    | event, month       |
+| tier            | One step of a season, reached with XP              | level, rank        |
+| reward          | What the hotel gives for a tier or a vote          | prize, gift        |
+| vote            | A choice for the hotel on a list site, once a day  | like               |
+| streak          | The days in a row on which a player voted          | series, combo      |
+| bonus           | Extra rewards on set days of a streak              | milestone          |

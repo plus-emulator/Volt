@@ -11,7 +11,12 @@ export interface HotelMessage {
 
 export type Announcement =
   | HotelMessage
-  | { readonly kind: 'notice'; readonly text: string; readonly imageUrl: string | undefined }
+  | {
+      readonly kind: 'notice';
+      readonly text: string;
+      readonly imageUrl: string | undefined;
+      readonly onPress: (() => void) | undefined;
+    }
   | { readonly kind: 'closing'; readonly minutes: number }
   | { readonly kind: 'respected'; readonly respectCount: number }
   | { readonly kind: 'achieved'; readonly badgeCode: string }

@@ -1,0 +1,9 @@
+@layer components {
+  .form {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: var(--radius-field);
+  }
+}

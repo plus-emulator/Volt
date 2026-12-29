@@ -2,8 +2,8 @@ import {
   type ChatField,
   type Contributions,
   followSource,
-  type FurnitureDescriber,
   type FurniturePainterLoader,
+  type FurnitureSearch,
   type RoomLighting,
   type RoomPicking,
   type WarehouseControls,
@@ -20,6 +20,7 @@ import {
 } from '@volt/world';
 import { createSignal } from 'solid-js';
 import { createPluginSetting } from './create-plugin-setting.ts';
+import { loadRewardDescriber, type RewardSources } from './load-reward-describer.ts';
 import type { PluginLink } from './plugin-link.ts';
 import { createPluginMessenger } from './plugin-mailbox.ts';
 import { createPluginNotices } from './plugin-notices.ts';
@@ -27,15 +28,15 @@ import type { PluginRun } from './plugin-run.ts';
 import { createPluginStorage } from './plugin-storage.ts';
 import { protectPart } from './protected-part.tsx';
 
-export interface HostSources {
+export interface HostSources extends RewardSources {
   readonly announcements: Announcements;
   readonly chatField: ChatField;
   readonly contributions: Contributions;
   readonly inventory: Inventory;
-  readonly loadFurnitureDescriber: () => Promise<FurnitureDescriber>;
   readonly loadFurniturePainter: FurniturePainterLoader;
   readonly lighting: RoomLighting;
   readonly picking: RoomPicking;
+  readonly loadFurnitureSearch: () => Promise<FurnitureSearch>;
   readonly player: Player;
   readonly purse: Purse;
   readonly room: Room;
@@ -172,6 +173,8 @@ export const createPluginApi = (run: PluginRun, sources: HostSources, files: Plu
     loadFurnitureDescriber: sources.loadFurnitureDescriber,
     loadFurniturePainter: sources.loadFurniturePainter,
     handleKeys: (handler) => run.keep(handleKeys(run.protectChoice(handler))),
+    loadFurnitureSearch: sources.loadFurnitureSearch,
+    loadRewardDescriber: () => loadRewardDescriber(sources),
     locateFile: (path) => `${files.folderUrl}/${path}`,
     wait: (milliseconds, onEnd) => {
       const stop = run.keep(() => clearTimeout(timer));

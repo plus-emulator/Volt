@@ -1,0 +1,13 @@
+@layer components {
+  .pass {
+    display: grid;
+    gap: 0.75rem;
+    inline-size: min(56rem, 100dvi - 3.125rem);
+  }
+
+  .empty {
+    margin: 0;
+    padding: 1.5rem;
+    text-align: center;
+  }
+}

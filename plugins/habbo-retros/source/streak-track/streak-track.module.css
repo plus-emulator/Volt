@@ -1,0 +1,67 @@
+@layer components {
+  .streak {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.25rem;
+    padding: 0.75rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: var(--radius-field);
+    background: var(--color-field);
+  }
+
+  .hint,
+  .days {
+    grid-column: 1 / -1;
+  }
+
+  .best {
+    font-size: 0.8125rem;
+  }
+
+  .days {
+    display: flex;
+    justify-content: space-between;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    font-size: 0.75rem;
+    list-style: none;
+  }
+
+  .day {
+    display: grid;
+    flex: 1;
+    gap: 0.25rem;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .mark {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: 2rem;
+    block-size: 2rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: 50%;
+    background: var(--color-bubble-shine);
+    font-weight: bold;
+
+    & > img {
+      max-inline-size: 80%;
+      max-block-size: 80%;
+    }
+  }
+
+  .done .mark {
+    background: var(--color-accepted);
+    color: var(--color-text-on-backdrop);
+  }
+
+  .next {
+    font-weight: bold;
+
+    & .mark {
+      background: var(--color-focus);
+    }
+  }
+}

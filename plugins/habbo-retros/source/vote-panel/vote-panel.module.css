@@ -1,0 +1,5 @@
+@layer components {
+  .vote {
+    inline-size: min(26rem, 100dvi - 3.125rem);
+  }
+}

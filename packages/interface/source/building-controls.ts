@@ -10,6 +10,12 @@ export type FurnitureDescriber = (
   furniture: Pick<OwnedFurniture, 'kind' | 'typeId'> & { readonly state?: string },
 ) => FurnitureDescription;
 
+export interface FoundFurniture extends FurnitureDescription, Pick<OwnedFurniture, 'kind' | 'typeId'> {
+  readonly className: string;
+}
+
+export type FurnitureSearch = (words: string) => readonly FoundFurniture[];
+
 export interface SelectedFurniture extends FurnitureReference {
   readonly typeId: number;
   readonly groupId: number | undefined;

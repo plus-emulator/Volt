@@ -1,7 +1,8 @@
-import type { ChatField, Contributions, WarehouseControls } from '@volt/interface';
+import type { ChatField, Contributions, HotelControls } from '@volt/interface';
 import type { HotelSession, HotelWorld } from '@volt/session';
-import type { RoomStage } from './room-stage.ts';
+import type { FurnitureNames } from './furniture-names.ts';
 import type { HotelSettings } from './hotel-settings.ts';
+import type { RoomStage } from './room-stage.ts';
 
 interface PluginSources {
   readonly world: HotelWorld;
@@ -9,26 +10,35 @@ interface PluginSources {
   readonly chatField: ChatField;
   readonly contributions: Contributions;
   readonly stage: RoomStage;
-  readonly warehouse: WarehouseControls;
+  readonly controls: HotelControls;
+  readonly names: Promise<FurnitureNames>;
   readonly settings: HotelSettings;
 }
 
 export const openPlugins = async (sources: PluginSources): Promise<void> => {
-  const { chatField, contributions, session, settings, stage, warehouse, world } = sources;
+  const { chatField, contributions, controls, names, session, settings, stage, world } = sources;
   const { pluginUrls } = settings;
   if (pluginUrls.length === 0) return;
+  const { loadDescriber } = controls.building;
   const { startPlugins } = await import('@volt/plugin-host');
+  const loadFurnitureSearch = async () => {
+    const { createFurnitureSearch } = await import('./furniture-search.ts');
+    return createFurnitureSearch(await names, await loadDescriber());
+  };
   startPlugins({
     ...world,
     chatField,
     contributions,
-    loadFurnitureDescriber: stage.building.loadDescriber,
     loadFurniturePainter: stage.loadFurniturePainter,
+    badgeControls: controls.badges,
+    loadFurnitureDescriber: loadDescriber,
+    loadFurnitureSearch,
+    locateImage: controls.shop.locateImage,
     folderUrls: pluginUrls,
     lighting: stage.lighting,
     picking: stage.picking,
     messages: world.pluginMessages,
-    warehouse,
+    warehouse: controls.warehouse.warehouse,
     send: (message) => session.sendPluginMessage(message),
     onProblem: (folderUrl, error) => reportError(new Error(`Problem in the plugin ${folderUrl}`, { cause: error })),
   });

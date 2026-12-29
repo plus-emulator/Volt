@@ -9,6 +9,27 @@
     background: var(--color-panel);
     color: var(--color-text-on-field);
     animation: expire 0.5s ease-in 4s forwards;
+
+    &:hover {
+      animation-play-state: paused;
+    }
+  }
+
+  .link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    text-decoration: underline;
+    cursor: pointer;
+    pointer-events: auto;
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+      outline-offset: 0.125rem;
+    }
   }
 
   @keyframes expire {

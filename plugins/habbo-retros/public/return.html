@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>HabboRetros</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font: 1rem ubuntu, system-ui, sans-serif;
+        text-align: center;
+      }
+
+      body {
+        display: grid;
+        place-content: center;
+        min-block-size: 100dvb;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>One moment…</h1>
+    <p></p>
+    <a href="/" hidden>Open the hotel</a>
+    <script type="module">
+      const TEST_DELAY_MILLISECONDS = 500;
+      const ANSWER_MILLISECONDS = 2000;
+      const CLOSE_MILLISECONDS = 1200;
+
+      const token = new URLSearchParams(location.search).get('vote_token') ?? '';
+      const isInHotel = window.parent !== window;
+      let isReceived = false;
+
+      const show = (title, text) => {
+        document.querySelector('h1').textContent = title;
+        document.querySelector('p').textContent = text;
+      };
+
+      const readAnswer = ({ data }) => {
+        if (isReceived || data?.type !== 'habboretros.received') return;
+        isReceived = true;
+        show('Vote received', isInHotel ? '' : 'You can close this tab. Your reward is waiting in the hotel.');
+        if (!isInHotel) setTimeout(() => window.close(), CLOSE_MILLISECONDS);
+      };
+
+      const sendToTab = (attempt) => {
+        const channel = new BroadcastChannel(`habboretros.vote.${attempt}`);
+        channel.addEventListener('message', readAnswer);
+        channel.postMessage({ type: 'habboretros.vote', token });
+      };
+
+      const showHotelLink = () => {
+        if (isReceived) return;
+        show('Thanks for voting', 'Open the hotel to collect your reward.');
+        document.querySelector('a').hidden = false;
+      };
+
+      history.replaceState(null, '', location.pathname);
+      if (token === '') {
+        showHotelLink();
+      } else if (isInHotel) {
+        window.parent.postMessage({ type: 'habboretros.vote', token }, location.origin);
+      } else {
+        sendToTab(sessionStorage.getItem('habboretros.attempt'));
+        setTimeout(() => {
+          if (!isReceived) sendToTab('test');
+        }, TEST_DELAY_MILLISECONDS);
+      }
+      setTimeout(showHotelLink, ANSWER_MILLISECONDS);
+    </script>
+  </body>
+</html>

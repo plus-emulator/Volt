@@ -1,4 +1,4 @@
-import type { Announcements, Conversations, HotelMessage, Player } from '@volt/world';
+import type { Announcement, Announcements, Conversations, HotelMessage, Player } from '@volt/world';
 import { PLACEMENT_TOPIC } from './apply-room-packet.ts';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 
@@ -7,6 +7,8 @@ export interface AnnouncementsWorld {
   readonly conversations: Conversations;
   readonly player: Player;
 }
+
+const PLUGIN_TOPIC = 'plugin';
 
 const writeMessage = (message: Partial<HotelMessage>): HotelMessage => ({
   kind: 'message',
@@ -18,6 +20,19 @@ const writeMessage = (message: Partial<HotelMessage>): HotelMessage => ({
   ...message,
 });
 
+const readNotice = (topic: string, texts: ReadonlyMap<string, string>): Announcement => {
+  const text = texts.get('message') ?? '';
+  return topic === PLUGIN_TOPIC
+    ? { kind: 'notice', text, imageUrl: texts.get('image'), onPress: undefined }
+    : writeMessage({
+        topic,
+        text,
+        title: texts.get('title') ?? '',
+        linkUrl: texts.get('linkUrl') ?? '',
+        linkTitle: texts.get('linkTitle') ?? '',
+      });
+};
+
 const ANNOUNCEMENTS_PACKET_APPLIERS: PacketAppliers<AnnouncementsWorld> = {
   alertShown: ({ announcements, conversations }, { text }) => {
     if (!conversations.refuseWaiting({ reason: 'rejected', detail: text })) announcements.add(writeMessage({ text }));
@@ -28,16 +43,7 @@ const ANNOUNCEMENTS_PACKET_APPLIERS: PacketAppliers<AnnouncementsWorld> = {
   moderatorSpoke: ({ announcements }, { linkUrl, text }) => announcements.add(writeMessage({ text, linkUrl })),
   noticeShown: ({ announcements }, { details, topic }) => {
     if (topic === PLACEMENT_TOPIC) return;
-    const texts = new Map(details.map(({ name, text }) => [name, text]));
-    announcements.add(
-      writeMessage({
-        topic,
-        title: texts.get('title') ?? '',
-        text: texts.get('message') ?? '',
-        linkUrl: texts.get('linkUrl') ?? '',
-        linkTitle: texts.get('linkTitle') ?? '',
-      }),
-    );
+    announcements.add(readNotice(topic, new Map(details.map(({ name, text }) => [name, text]))));
   },
   hotelCloses: ({ announcements }, { minutes }) => announcements.add({ kind: 'closing', minutes }),
   maintenanceAnnounced: ({ announcements }, { minutes }) => announcements.add({ kind: 'closing', minutes }),

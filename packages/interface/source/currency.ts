@@ -1,4 +1,5 @@
 const POINTS_NAMES: Readonly<Record<number, string>> = {
+  [-1]: 'credits',
   0: 'duckets',
   5: 'diamonds',
   101: 'stars',

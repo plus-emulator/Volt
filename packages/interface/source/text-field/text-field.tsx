@@ -9,6 +9,7 @@ interface TextFieldProps {
   readonly isDisabled?: boolean;
   readonly onInput: (text: string) => void;
   readonly onEnter?: () => void;
+  readonly onLeave?: () => void;
 }
 
 export const TextField = (props: TextFieldProps) => (
@@ -23,6 +24,7 @@ export const TextField = (props: TextFieldProps) => (
     maxlength={props.longestText}
     disabled={props.isDisabled}
     onInput={(event) => props.onInput(event.currentTarget.value)}
+    onBlur={() => props.onLeave?.()}
     onKeyDown={({ isComposing, key }) => {
       if (key === 'Enter' && !isComposing) props.onEnter?.();
     }}

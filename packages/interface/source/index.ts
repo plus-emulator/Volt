@@ -1,6 +1,5 @@
 export type { AnnouncementControls } from './announcement-controls.ts';
 export type { BadgeControls, BadgeDescriber } from './badge-controls.ts';
-export type { BuildingControls, FurnitureDescriber, SelectedFurniture } from './building-controls.ts';
 export type {
   CatalogueControls,
   OfferDescriber,
@@ -9,11 +8,19 @@ export type {
   WarehouseCatalogueControls,
   WarehouseControls,
 } from './catalogue-controls.ts';
+export type {
+  BuildingControls,
+  FoundFurniture,
+  FurnitureDescriber,
+  FurnitureSearch,
+  SelectedFurniture,
+} from './building-controls.ts';
 export type { CompanionControls, PetNames } from './companion-controls.ts';
 export { type ConnectionStatus, type HotelControls, showHotelInterface } from './hotel-interface/hotel-interface.tsx';
 export type { ContentsControls } from './contents-controls.ts';
 export type { FigureControls, TurnedFigure } from './figure-controls.ts';
 export { ChatField, type SuggestionList } from './chat-field.ts';
+export { findPointsName, locatePointsImage } from './currency.ts';
 export { type Contribution, ContributionList } from './contribution-list.ts';
 export {
   type ButtonTargets,

@@ -4,6 +4,7 @@ import type {
   Contribution,
   FurnitureDescriber,
   FurniturePainterLoader,
+  FurnitureSearch,
   PartPlaces,
   PlacedPart,
   RoomLighting,
@@ -15,6 +16,7 @@ import type { FloorFurniture, Inventory, PlayerDetails, Purse, RoomVisit } from 
 import type { Accessor, Component } from 'solid-js';
 import type { Guard } from './guards.ts';
 import type { PluginMessenger } from './messages.ts';
+import type { RewardDescriber } from './reward.ts';
 
 export interface PluginButton<Target> extends Omit<TargetButton<Target>, 'onPress'> {
   readonly onPress: (target: Target) => void | Promise<void>;
@@ -60,7 +62,7 @@ export interface PluginNumberQuestion extends PluginQuestion {
 }
 
 export interface PluginNotices {
-  readonly show: (text: string, imageUrl?: string) => void;
+  readonly show: (text: string, imageUrl?: string, onPress?: () => void) => void;
   readonly alert: (question: Pick<PluginQuestion, 'title' | 'text'>) => Promise<void>;
   readonly confirm: (question: PluginQuestion) => Promise<boolean>;
   readonly askNumber: (question: PluginNumberQuestion) => Promise<number | undefined>;
@@ -100,6 +102,8 @@ export interface PluginApi {
   readonly handleKeys: (handler: (event: KeyboardEvent) => boolean) => () => void;
   readonly loadFurnitureDescriber: () => Promise<FurnitureDescriber>;
   readonly loadFurniturePainter: FurniturePainterLoader;
+  readonly loadFurnitureSearch: () => Promise<FurnitureSearch>;
+  readonly loadRewardDescriber: () => Promise<RewardDescriber>;
   readonly locateFile: (path: string) => string;
   readonly addButton: <Name extends keyof ButtonTargets>(
     place: Name,

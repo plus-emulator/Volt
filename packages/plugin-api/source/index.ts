@@ -2,6 +2,7 @@ export {
   CheckField,
   FigureImage,
   IconCell,
+  LabelledField,
   PaintedImage,
   PushButton,
   SelectField,
@@ -11,10 +12,13 @@ export type {
   ButtonTargets,
   FurniturePainter,
   LampSettings,
+  FoundFurniture,
+  FurnitureSearch,
   PartPlaces,
   PlacedPart,
   TargetButton,
 } from '@volt/interface';
+export { followTimeLeft } from './follow-time-left.ts';
 export {
   type Guard,
   isDictionaryOf,
@@ -30,3 +34,5 @@ export {
 export type { Friend, WarehouseFurniture } from '@volt/world';
 export type { ClientMessage, PluginMessenger, ServerMessage, ServerQuestion } from './messages.ts';
 export type * from './plugin.ts';
+export { CREDITS_TYPE, type Reward, type RewardDescriber, type RewardDescription } from './reward.ts';
+export { RewardImage } from './reward-image/reward-image.tsx';

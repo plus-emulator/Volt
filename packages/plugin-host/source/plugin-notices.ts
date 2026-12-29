@@ -27,7 +27,8 @@ export const createPluginNotices = (run: PluginRun, { announcements, questions }
   };
 
   return {
-    show: (text, imageUrl) => announcements.add({ kind: 'notice', text, imageUrl }),
+    show: (text, imageUrl, onPress) =>
+      announcements.add({ kind: 'notice', text, imageUrl, onPress: onPress && run.protect(onPress) }),
     alert: async ({ text, title }) => {
       await ask({ title, text, acceptTitle: 'Close', declineTitle: undefined, field: undefined });
     },

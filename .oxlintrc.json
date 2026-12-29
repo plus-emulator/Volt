@@ -47,7 +47,11 @@
     },
     {
       "files": ["plugins/*/source/generated/**"],
-      "rules": { "code-rules/boolean-name-prefix": "off" }
+      "rules": { "code-rules/boolean-name-prefix": "off", "code-rules/no-vague-names": "off", "max-lines": "off" }
+    },
+    {
+      "files": ["plugins/habbo-retros/source/vote-token.ts"],
+      "rules": { "unicorn/require-post-message-target-origin": "off" }
     },
     {
       "files": ["plugins/command-list/source/command-*/*.tsx"],

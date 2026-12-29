@@ -1,0 +1,25 @@
+@layer components {
+  .column {
+    position: relative;
+    display: grid;
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+  }
+
+  .level {
+    grid-row: 2;
+    place-self: center;
+    min-inline-size: 1rem;
+    padding: 0.125rem 0.25rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: 1rem;
+    background: var(--color-field);
+    font-weight: bold;
+    text-align: center;
+  }
+
+  .reached {
+    background: var(--color-accepted);
+    color: var(--color-text-on-backdrop);
+  }
+}
