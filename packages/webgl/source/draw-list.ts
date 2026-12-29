@@ -17,15 +17,17 @@ import type { FrameAtlas } from './frame-atlas.ts';
 import { HALO_PIXELS, LIGHT_KINDS } from './light-kinds.ts';
 import type { PageArea } from './shelf-packer.ts';
 
-export const INSTANCE_BYTES = 88;
-const FLOATS_PER_INSTANCE = INSTANCE_BYTES / 4;
-const SHORTS_PER_INSTANCE = INSTANCE_BYTES / 2;
+export const ENTRY_TEXELS = 6;
+export const ENTRIES_PER_ROW = 128;
+const WORDS_PER_ENTRY = ENTRY_TEXELS * 4;
+const SHORTS_PER_ENTRY = WORDS_PER_ENTRY * 2;
+const ENTRY_BYTES = WORDS_PER_ENTRY * 4;
 const ATLAS_SHORT = 20;
 const ATLAS_SHORTS = 6;
 const FLAGS_SHORT = 5;
-const TINT_FLOAT = 13;
+const TINT_WORD = 13;
 const SHAPE_FLOAT = 14;
-const INITIAL_CAPACITY = 256;
+const INITIAL_CAPACITY = 2 * ENTRIES_PER_ROW;
 const OPAQUE = 0xff;
 const GLOW_FLAG = 1;
 const OWN_LIGHT_SHIFT = 8;
@@ -48,7 +50,7 @@ interface ImageOptions {
   readonly shape: readonly number[];
 }
 
-export interface InstanceRun {
+export interface EntryRun {
   readonly blendGroup: BlendGroup;
   readonly start: number;
   count: number;
@@ -80,24 +82,28 @@ const packTint = (tint: number, alpha: number): number => {
   return (red | green | blue | (Math.round(alpha * OPAQUE) << 24)) >>> 0;
 };
 
-export class InstanceBuffer {
-  #storage = new ArrayBuffer(INITIAL_CAPACITY * INSTANCE_BYTES);
+export class DrawList {
+  #storage = new ArrayBuffer(INITIAL_CAPACITY * ENTRY_BYTES);
   #floats = new Float32Array(this.#storage);
   #shorts = new Uint16Array(this.#storage);
-  #tints = new Uint32Array(this.#storage);
+  #words = new Uint32Array(this.#storage);
   #count = 0;
-  #runs: InstanceRun[] = [];
+  #runs: EntryRun[] = [];
   #writtenSprites: (Sprite | undefined)[] = [];
-  #instanceCounts: number[] = [];
+  #entryCounts: number[] = [];
   #blendGroups: BlendGroup[] = [];
   #isLampLit = false;
 
-  get runs(): readonly InstanceRun[] {
+  get runs(): readonly EntryRun[] {
     return this.#runs;
   }
 
-  get bytes(): Uint8Array {
-    return new Uint8Array(this.#storage, 0, this.#count * INSTANCE_BYTES);
+  get rowCount(): number {
+    return Math.ceil(this.#count / ENTRIES_PER_ROW);
+  }
+
+  get words(): Uint32Array {
+    return this.#words;
   }
 
   forget(): void {
@@ -130,49 +136,46 @@ export class InstanceBuffer {
   }
 
   #addSurface(surface: Surface, blendGroup: BlendGroup, atlas: FrameAtlas): void {
-    this.#reserveInstance();
+    this.#reserveEntry();
     const { across, down, frame, origin, plane, textureHeight, textureWidth, textureX, textureY, tint } = surface;
     this.#floats.set(
       [origin.x, origin.y, across.x, across.y, down.x, down.y, textureX, textureY, textureWidth, textureHeight],
-      this.#count * FLOATS_PER_INSTANCE,
+      this.#count * WORDS_PER_ENTRY,
     );
     const area = frame ? atlas.locate(frame) : undefined;
     if (frame && area) this.#setAtlasArea(frame, area, 0);
     else this.#shorts.fill(0, this.#atlasShort, this.#atlasShort + ATLAS_SHORTS);
     this.#setShape(blendGroup === 'over' ? describePlane(plane) : UNLIT);
-    this.#finishInstance(packTint(tint, 1), blendGroup);
+    this.#finishEntry(packTint(tint, 1), blendGroup);
   }
 
   #addHalo({ bulb, color, level }: Lamp): void {
-    this.#reserveInstance();
+    this.#reserveEntry();
     const { x, y } = projectPosition(bulb);
     const size = HALO_PIXELS * 2;
-    this.#floats.set(
-      [x - HALO_PIXELS, y - HALO_PIXELS, size, 0, 0, size, 0, 0, 0, 0],
-      this.#count * FLOATS_PER_INSTANCE,
-    );
+    this.#floats.set([x - HALO_PIXELS, y - HALO_PIXELS, size, 0, 0, size, 0, 0, 0, 0], this.#count * WORDS_PER_ENTRY);
     this.#shorts.fill(0, this.#atlasShort, this.#atlasShort + ATLAS_SHORTS);
     this.#shorts[this.#atlasShort + FLAGS_SHORT] = GLOW_FLAG;
     this.#setShape([bulb.x, bulb.y, bulb.z, LIGHT_KINDS.halo, 0, 0, 0, 0]);
-    this.#finishInstance(packTint(mixTint(color), level), 'over');
+    this.#finishEntry(packTint(mixTint(color), level), 'over');
   }
 
   #addSprite(sprite: Sprite, lampLight: LampLight | undefined, atlas: FrameAtlas): void {
     const start = this.#count;
     if (this.#writtenSprites[start] === sprite) {
-      this.#keepInstances(this.#instanceCounts[start] ?? 0);
+      this.#keepEntries(this.#entryCounts[start] ?? 0);
       return;
     }
     const shape = lampLight ? describeShape(lampLight, sprite.images) : UNLIT;
     for (const image of sprite.images) this.#addImage(sprite, image, { atlas, shape });
     if (this.#count === start) return;
     this.#writtenSprites[start] = sprite;
-    this.#instanceCounts[start] = this.#count - start;
+    this.#entryCounts[start] = this.#count - start;
   }
 
-  #keepInstances(count: number): void {
+  #keepEntries(count: number): void {
     const end = this.#count + count;
-    while (this.#count < end) this.#countInstance(this.#blendGroups[this.#count] ?? 'over');
+    while (this.#count < end) this.#countEntry(this.#blendGroups[this.#count] ?? 'over');
   }
 
   #addImage(sprite: Sprite, image: SpriteImage, { atlas, shape }: ImageOptions): void {
@@ -180,9 +183,9 @@ export class InstanceBuffer {
     const { alpha, blend, frame, isFlipped, offsetX, offsetY, tint } = image;
     const area = atlas.locate(frame);
     if (!area) return;
-    this.#reserveInstance();
+    this.#reserveEntry();
     const floats = this.#floats;
-    const start = this.#count * FLOATS_PER_INSTANCE;
+    const start = this.#count * WORDS_PER_ENTRY;
     floats[start] = x + offsetX + (isFlipped ? frame.width : 0);
     floats[start + 1] = y + offsetY;
     floats[start + 2] = isFlipped ? -frame.width : frame.width;
@@ -194,11 +197,11 @@ export class InstanceBuffer {
     const flags = (blend === 'add' ? GLOW_FLAG : 0) + (highlight ? HIGHLIGHT_FLAGS[highlight] : 0);
     this.#setAtlasArea(frame, area, flags | (Math.round(ownLight * OPAQUE) << OWN_LIGHT_SHIFT));
     this.#setShape(shape);
-    this.#finishInstance(packTint(tint, alpha * opacity), chooseBlendGroup(blend));
+    this.#finishEntry(packTint(tint, alpha * opacity), chooseBlendGroup(blend));
   }
 
   get #atlasShort(): number {
-    return this.#count * SHORTS_PER_INSTANCE + ATLAS_SHORT;
+    return this.#count * SHORTS_PER_ENTRY + ATLAS_SHORT;
   }
 
   #setAtlasArea({ height, width }: Frame, { page, x, y }: PageArea, flags: number): void {
@@ -213,28 +216,28 @@ export class InstanceBuffer {
   }
 
   #setShape(shape: readonly number[]): void {
-    this.#floats.set(shape, this.#count * FLOATS_PER_INSTANCE + SHAPE_FLOAT);
+    this.#floats.set(shape, this.#count * WORDS_PER_ENTRY + SHAPE_FLOAT);
   }
 
-  #finishInstance(tint: number, blendGroup: BlendGroup): void {
-    this.#tints[this.#count * FLOATS_PER_INSTANCE + TINT_FLOAT] = tint;
+  #finishEntry(tint: number, blendGroup: BlendGroup): void {
+    this.#words[this.#count * WORDS_PER_ENTRY + TINT_WORD] = tint;
     this.#writtenSprites[this.#count] = undefined;
     this.#blendGroups[this.#count] = blendGroup;
-    this.#countInstance(blendGroup);
+    this.#countEntry(blendGroup);
   }
 
-  #countInstance(blendGroup: BlendGroup): void {
+  #countEntry(blendGroup: BlendGroup): void {
     const run = this.#runs.at(-1);
     if (run?.blendGroup === blendGroup) run.count += 1;
     else this.#runs.push({ blendGroup, start: this.#count, count: 1 });
     this.#count += 1;
   }
 
-  #reserveInstance(): void {
-    if ((this.#count + 1) * INSTANCE_BYTES <= this.#storage.byteLength) return;
+  #reserveEntry(): void {
+    if ((this.#count + 1) * ENTRY_BYTES <= this.#storage.byteLength) return;
     this.#storage = this.#storage.transfer(this.#storage.byteLength * 2);
     this.#floats = new Float32Array(this.#storage);
     this.#shorts = new Uint16Array(this.#storage);
-    this.#tints = new Uint32Array(this.#storage);
+    this.#words = new Uint32Array(this.#storage);
   }
 }

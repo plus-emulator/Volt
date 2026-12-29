@@ -1,18 +1,19 @@
 import darknessSource from './darkness.glsl?raw';
+import { type BlendGroup, DrawList, type Picture } from './draw-list.ts';
+import { DrawListTexture } from './draw-list-texture.ts';
 import { FrameAtlas } from './frame-atlas.ts';
 import fullViewSource from './full-view.glsl?raw';
-import { type BlendGroup, InstanceBuffer, type Picture } from './instance-buffer.ts';
 import { RoomPrograms } from './room-programs.ts';
 import { ShrunkenPicture } from './shrunken-picture.ts';
-import { type Camera, describeInstances, splitColor } from './sprite-program.ts';
+import { type Camera, splitColor } from './sprite-program.ts';
 
-const ATTRIBUTE_COUNT = 9;
-const QUAD_VERTICES = 4;
+const VERTICES_PER_ENTRY = 6;
 const ATLAS_GROWTHS = [1, 2, 2, 2, 2];
 
 interface GraphicsState {
   readonly programs: RoomPrograms;
   readonly atlas: FrameAtlas;
+  readonly drawListTexture: DrawListTexture;
   darkPrograms: RoomPrograms | undefined;
   readonly shrunkenPicture: ShrunkenPicture;
 }
@@ -23,7 +24,7 @@ const isSameCamera = (camera: Camera, drawn: Camera | undefined): boolean =>
 export class RoomRenderer {
   readonly #gl: WebGL2RenderingContext;
   readonly #isSeeThrough: boolean;
-  readonly #instances = new InstanceBuffer();
+  readonly #drawList = new DrawList();
   #graphics: GraphicsState;
   #drawnPicture: Picture | undefined;
   #drawnCamera: Camera | undefined;
@@ -43,7 +44,7 @@ export class RoomRenderer {
   restoreGraphics(): void {
     this.#graphics = this.#createGraphics();
     this.#drawnPicture = undefined;
-    this.#instances.forget();
+    this.#drawList.forget();
   }
 
   release(): void {
@@ -65,7 +66,7 @@ export class RoomRenderer {
   draw(picture: Picture, camera: Camera): void {
     if (isSameCamera(camera, this.#drawnCamera) && this.#isDrawn(picture)) return;
     const { backdrop, darkArea, lampLight, layers, light } = picture;
-    if (layers !== this.#drawnPicture?.layers) this.#uploadInstances(picture);
+    if (layers !== this.#drawnPicture?.layers) this.#uploadDrawList(picture);
     this.#drawnCamera = camera;
     this.#drawnPicture = { backdrop, darkArea, lampLight, layers, light };
     const gl = this.#gl;
@@ -73,7 +74,7 @@ export class RoomRenderer {
     this.#chooseBackdrop(backdrop, 1 - (darkArea?.depth ?? 0));
     gl.clear(gl.COLOR_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
     this.#chooseProgram(picture, camera);
-    this.#drawInstances();
+    this.#drawSprites();
     shrunkenPicture?.finish();
   }
 
@@ -86,13 +87,12 @@ export class RoomRenderer {
     return shrunkenPicture;
   }
 
-  #drawInstances(): void {
+  #drawSprites(): void {
     const gl = this.#gl;
-    for (const { blendGroup, count, start } of this.#instances.runs) {
+    for (const { blendGroup, count, start } of this.#drawList.runs) {
       this.#chooseBlending(blendGroup);
       this.#chooseStencil(blendGroup);
-      describeInstances(gl, start);
-      gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, QUAD_VERTICES, count);
+      gl.drawArrays(gl.TRIANGLES, start * VERTICES_PER_ENTRY, count * VERTICES_PER_ENTRY);
     }
   }
 
@@ -108,20 +108,20 @@ export class RoomRenderer {
     programs.use(camera, { darkArea, light }, lampLight);
   }
 
-  #uploadInstances(picture: Picture): void {
-    const { atlas } = this.#graphics;
-    this.#instances.fill(picture, atlas);
+  #uploadDrawList(picture: Picture): void {
+    const { atlas, drawListTexture } = this.#graphics;
+    this.#drawList.fill(picture, atlas);
     for (const growth of ATLAS_GROWTHS) {
       if (!atlas.isFull) break;
       this.#restartAtlas(atlas.pageCount * growth);
-      this.#instances.fill(picture, atlas);
+      this.#drawList.fill(picture, atlas);
     }
-    this.#gl.bufferData(this.#gl.ARRAY_BUFFER, this.#instances.bytes, this.#gl.DYNAMIC_DRAW);
+    drawListTexture.upload(this.#drawList);
   }
 
   #restartAtlas(pageCount: number): void {
     this.#graphics.atlas.restart(pageCount);
-    this.#instances.forget();
+    this.#drawList.forget();
   }
 
   #chooseBackdrop(color: number, brightness: number): void {
@@ -151,14 +151,10 @@ export class RoomRenderer {
     const graphics = {
       programs: new RoomPrograms(gl, fullViewSource),
       atlas: new FrameAtlas(gl),
+      drawListTexture: new DrawListTexture(gl),
       darkPrograms: undefined,
       shrunkenPicture: new ShrunkenPicture(gl),
     };
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    for (let attribute = 0; attribute < ATTRIBUTE_COUNT; attribute += 1) {
-      gl.enableVertexAttribArray(attribute);
-      gl.vertexAttribDivisor(attribute, 1);
-    }
     gl.enable(gl.BLEND);
     gl.enable(gl.STENCIL_TEST);
     return graphics;

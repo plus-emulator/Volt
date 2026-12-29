@@ -10,7 +10,7 @@ While a lamp shines, the room draws with a second program that works out the lig
 
 Each sprite tells the program the shape of the thing it shows: a floor, a wall, a box, a body or a lamp. The shapes are measured only while a lamp shines, and again only after the sprite changed.
 
-The shape adds 32 bytes to every sprite in the instance buffer, also when no lamp shines. A second buffer for the shapes would save about 5 KB per upload in a full room and would need its own bookkeeping.
+The shape adds 32 bytes to every sprite in the draw list, also when no lamp shines. A second buffer for the shapes would save about 5 KB per upload in a full room and would need its own bookkeeping.
 
 ## Limits
 

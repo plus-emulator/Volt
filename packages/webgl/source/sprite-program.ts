@@ -1,11 +1,12 @@
 import { type DarkArea, MOST_BLOCKERS, MOST_LAMPS } from '@volt/scene';
-import { INSTANCE_BYTES } from './instance-buffer.ts';
+import { ENTRIES_PER_ROW, ENTRY_TEXELS } from './draw-list.ts';
+import { DRAW_LIST_UNIT } from './draw-list-texture.ts';
 import { HALO_PIXELS, LIGHT_KINDS } from './light-kinds.ts';
 import fragmentSource from './sprite.frag?raw';
 import vertexSource from './sprite.vert?raw';
 
 const HEADER = '#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp sampler2DArray;\n';
-const WHOLE_NUMBERS = Object.entries({ ...LIGHT_KINDS, MOST_LAMPS, MOST_BLOCKERS })
+const WHOLE_NUMBERS = Object.entries({ ...LIGHT_KINDS, MOST_LAMPS, MOST_BLOCKERS, ENTRY_TEXELS, ENTRIES_PER_ROW })
   .map(([name, value]) => `#define ${name.toUpperCase()} ${value}\n`)
   .join('');
 const DEFINITIONS = `${HEADER}${WHOLE_NUMBERS}#define HALO_PIXELS float(${HALO_PIXELS})\n`;
@@ -42,6 +43,8 @@ export class SpriteProgram {
     if (!gl.getProgramParameter(this.#program, gl.LINK_STATUS) && !gl.isContextLost()) {
       throw new Error(gl.getProgramInfoLog(this.#program) ?? 'The sprite program does not link');
     }
+    gl.useProgram(this.#program);
+    gl.uniform1i(this.locateUniform('drawList'), DRAW_LIST_UNIT);
     this.#viewportSize = this.locateUniform('viewportSize');
     this.#cameraOffset = this.locateUniform('cameraOffset');
     this.#roomLight = this.locateUniform('roomLight');
@@ -70,19 +73,6 @@ export class SpriteProgram {
     this.#gl.uniform4f(this.#darkPlace, left, bottom, radius.x * zoom, radius.y * zoom);
   }
 }
-
-export const describeInstances = (gl: WebGL2RenderingContext, firstInstance: number): void => {
-  const start = firstInstance * INSTANCE_BYTES;
-  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, INSTANCE_BYTES, start);
-  gl.vertexAttribPointer(1, 2, gl.FLOAT, false, INSTANCE_BYTES, start + 8);
-  gl.vertexAttribPointer(2, 2, gl.FLOAT, false, INSTANCE_BYTES, start + 16);
-  gl.vertexAttribPointer(3, 4, gl.FLOAT, false, INSTANCE_BYTES, start + 24);
-  gl.vertexAttribIPointer(4, 4, gl.UNSIGNED_SHORT, INSTANCE_BYTES, start + 40);
-  gl.vertexAttribIPointer(5, 2, gl.UNSIGNED_SHORT, INSTANCE_BYTES, start + 48);
-  gl.vertexAttribPointer(6, 4, gl.UNSIGNED_BYTE, true, INSTANCE_BYTES, start + 52);
-  gl.vertexAttribPointer(7, 4, gl.FLOAT, false, INSTANCE_BYTES, start + 56);
-  gl.vertexAttribPointer(8, 4, gl.FLOAT, false, INSTANCE_BYTES, start + 72);
-};
 
 export interface Camera {
   readonly x: number;
