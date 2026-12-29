@@ -24,13 +24,13 @@ Browsers without a usable graphics card draw in software, and that renderer trea
 
 The owner ran the benchmark once before and once after these changes, on a GTX 1080 with a 200 Hz display. The window was probably narrower in the first run, so small differences are noise.
 
-| Trial               | Script per drawn frame before | After   |
-| ------------------- | ----------------------------- | ------- |
-| Small room at rest  | 0.71 ms                       | 0.51 ms |
-| Full room at rest   | 2.19 ms                       | 0.75 ms |
-| Full room dragged   | 0.42 ms                       | 0.16 ms |
-| Crowd               | 0.99 ms                       | 0.78 ms |
-| Changing rooms      | 1.40 ms                       | 1.18 ms |
+| Trial              | Script per drawn frame before | After   |
+| ------------------ | ----------------------------- | ------- |
+| Small room at rest | 0.71 ms                       | 0.51 ms |
+| Full room at rest  | 2.19 ms                       | 0.75 ms |
+| Full room dragged  | 0.42 ms                       | 0.16 ms |
+| Crowd              | 0.99 ms                       | 0.78 ms |
+| Changing rooms     | 1.40 ms                       | 1.18 ms |
 
 One frame in 789 was dropped while changing rooms, and none in the other trials. Draw calls stayed at 4 and textures at 8 to 16 MB. The frame time was the display's limit of 5 ms in both runs, so it does not show how much time the graphics card has left.
 
@@ -38,15 +38,21 @@ JavaScript memory after changing rooms read 44.6 MB, and 35.6 MB before. We meas
 
 He also ran it once on an iPhone with an Apple graphics card, Safari 27.4, a 60 Hz display and a pixel ratio of 3.
 
-| Trial              | Script per drawn frame | 95% frame time | Dropped frames |
-| ------------------ | ---------------------- | -------------- | -------------- |
+| Trial              | Script per drawn frame | 95% frame time  | Dropped frames |
+| ------------------ | ---------------------- | --------------- | -------------- |
 | Small room at rest | 0.77 ms                | 16.8 to 16.9 ms | 0 of about 480 |
 | Full room at rest  | 1.66 ms                | 16.8 to 16.9 ms | 0 of about 480 |
 | Full room dragged  | 0.74 ms                | 16.8 to 16.9 ms | 0 of about 480 |
 | Crowd              | 1.71 ms                | 16.8 to 16.9 ms | 0 of about 480 |
-| Changing rooms     | 1.32 ms                | 24.6 ms        | 12 of 270      |
+| Changing rooms     | 1.32 ms                | 24.6 ms         | 12 of 270      |
 
 The first four are at the display's limit. Draw calls were 4 and textures 8 to 16 MB, as on the PC. Rooms opened in 58 ms, the slowest in 67 ms.
+
+## The atlas plans before it uploads
+
+Each room change had one long frame, in which most of the art of the new room arrives. The atlas ran full at one page, started again, ran full again and then grew, and it read and uploaded the pixels every time. Now it only assigns places while the draw list is filled. It creates the texture and uploads the pixels when everything has a place.
+
+We changed rooms as the benchmark does, in 11 alternating rounds. The script of the longest frame fell from 41 to 24 ms in Chromium with the processor slowed four times, and from 15 to 11 ms in Playwright's WebKit. Rooms did not open later. What remains is mostly turning colour indexes into pixels, and other ways to write that loop were not faster. The time on the graphics card of a phone was not measured.
 
 ## Left out
 

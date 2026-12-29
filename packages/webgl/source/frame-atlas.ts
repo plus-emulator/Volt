@@ -21,12 +21,12 @@ export class FrameAtlas {
   #pageCount = 1;
   #packer = new ShelfPacker(PAGE_SIZE, this.#pageCount);
   #areas = new Map<Frame, PageArea>();
-  #texture: WebGLTexture;
+  #waitingAreas = new Map<Frame, PageArea>();
+  #texture: WebGLTexture | null = null;
   #isFull = false;
 
   constructor(gl: WebGL2RenderingContext) {
     this.#gl = gl;
-    this.#texture = this.#createTexture();
   }
 
   get byteLength(): number {
@@ -50,8 +50,15 @@ export class FrameAtlas {
     this.#pageCount = Math.min(MAXIMUM_PAGES, pageCount);
     this.#packer = new ShelfPacker(PAGE_SIZE, this.#pageCount);
     this.#areas = new Map();
+    this.#waitingAreas = new Map();
     this.#gl.deleteTexture(this.#texture);
-    this.#texture = this.#createTexture();
+    this.#texture = null;
+  }
+
+  uploadWaitingFrames(): void {
+    this.#texture ??= this.#createTexture();
+    for (const [frame, area] of this.#waitingAreas) this.#upload(frame, area);
+    this.#waitingAreas = new Map();
   }
 
   #add(frame: Frame): PageArea | undefined {
@@ -62,7 +69,7 @@ export class FrameAtlas {
       return undefined;
     }
     this.#areas.set(frame, area);
-    this.#upload(frame, area);
+    this.#waitingAreas.set(frame, area);
     return area;
   }
 

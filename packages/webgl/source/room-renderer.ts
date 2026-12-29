@@ -116,6 +116,7 @@ export class RoomRenderer {
       this.#restartAtlas(atlas.pageCount * growth);
       this.#drawList.fill(picture, atlas);
     }
+    atlas.uploadWaitingFrames();
     drawListTexture.upload(this.#drawList);
   }
 
