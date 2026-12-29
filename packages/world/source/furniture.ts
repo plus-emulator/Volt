@@ -1,5 +1,6 @@
 import type { GroupLook } from './group.ts';
 import type { HighScores } from './high-scores.ts';
+import type { HolderReference } from './holder.ts';
 import type { Movement } from './movement.ts';
 
 export interface FurnitureReference {
@@ -12,7 +13,7 @@ export const readPick = (pick: number): FurnitureReference => ({
   kind: pick < 0 ? 'wall' : 'floor',
 });
 
-export const writePick = ({ id, kind }: FurnitureReference): number => (kind === 'wall' ? -id : id);
+export const writePick = ({ id, kind }: HolderReference): number => (kind === 'wall' ? -id : id);
 
 interface LimitedEdition {
   readonly serialNumber: number;

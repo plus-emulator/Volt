@@ -1,6 +1,11 @@
 import type { PictureOption, PictureValue as SentValue, VariablePicture as SentPicture } from '@volt/protocol';
-import type { HolderReference, PictureValue, VariablePicture, VariablePictures } from '@volt/world';
-import { readFurnitureHolder } from './apply-clicks-packet.ts';
+import {
+  type HolderReference,
+  type PictureValue,
+  readPick,
+  type VariablePicture,
+  type VariablePictures,
+} from '@volt/world';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 
 const MOMENTS: readonly VariablePicture['moment'][] = ['always', 'whenChanged', 'whenPointedAt'];
@@ -15,7 +20,7 @@ const readPicture = ({ moment, options, ...picture }: SentPicture): VariablePict
 });
 
 const readHolder = ({ holderId, isForAvatar }: SentValue): HolderReference =>
-  isForAvatar ? { kind: 'avatar', id: holderId } : readFurnitureHolder(holderId);
+  isForAvatar ? { kind: 'avatar', id: holderId } : readPick(holderId);
 
 const readValue =
   (isFirstList: boolean) =>
