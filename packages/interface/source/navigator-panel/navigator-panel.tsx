@@ -4,7 +4,7 @@ import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
 import { Panel } from '../panel/panel.tsx';
 import { RemoteSettings } from '../room-panel/remote-settings.tsx';
-import { RoomBrowser } from './room-browser.tsx';
+import { RoomSearch } from './room-search.tsx';
 import { RoomCreator } from './room-creator.tsx';
 
 interface NavigatorPanelProps {
@@ -23,7 +23,7 @@ export const NavigatorPanel = (props: NavigatorPanelProps) => {
   onCleanup(stopEditing);
   return (
     <Panel title={title()} onClose={props.onClose}>
-      <Switch fallback={<RoomBrowser controls={props.controls} onCreate={navigator.startCreating} />}>
+      <Switch fallback={<RoomSearch controls={props.controls} onCreate={navigator.startCreating} />}>
         <Match when={isCreating()}>
           <RoomCreator controls={props.controls} onCancel={navigator.stopCreating} />
         </Match>

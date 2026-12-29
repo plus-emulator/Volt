@@ -17,12 +17,12 @@ const CATEGORIES = [
   { value: 'myworld_view', title: 'My world' },
 ];
 
-interface RoomBrowserProps {
+interface RoomSearchProps {
   readonly controls: NavigatorControls;
   readonly onCreate: () => void;
 }
 
-export const RoomBrowser = (props: RoomBrowserProps) => {
+export const RoomSearch = (props: RoomSearchProps) => {
   const { navigator, searchRooms } = props.controls;
   const search = followSource(navigator, (source) => source.search);
   const foundRooms = followSource(navigator, (source) => source.foundRooms);
