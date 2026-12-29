@@ -16,7 +16,7 @@ export const readMannequin = ({ properties }: Pick<FloorFurniture, 'properties'>
   clothes: properties.get('FIGURE') ?? '',
 });
 
-export const findClothes = (figure: string): string => figure.split('.').filter(isClothing).join('.');
+const findClothes = (figure: string): string => figure.split('.').filter(isClothing).join('.');
 
 export const wearClothes = (figure: string, clothes: string): string => {
   const body = figure.split('.').filter((garment) => !isClothing(garment));

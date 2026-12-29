@@ -1,13 +1,21 @@
 import type { RoomView } from '@volt/interface';
 import type { Point, RoomScene } from '@volt/scene';
-import type { Avatar, Room } from '@volt/world';
-import { findHeadHeight } from './find-head-height.ts';
+import { type Avatar, findPetSpecies, type Room } from '@volt/world';
+
+const HEAD_HEIGHT = 92;
+const HORSE_HEAD_HEIGHT = 84;
+const PET_HEAD_HEIGHT = 56;
 
 interface FollowerSurroundings {
   readonly room: Room;
   readonly scene: RoomScene;
   readonly locateOnScreen: (point: Point) => Point;
 }
+
+const findHeadHeight = (avatar: Avatar): number => {
+  if (avatar.kind !== 'pet') return HEAD_HEIGHT;
+  return findPetSpecies(avatar) === 'horse' ? HORSE_HEAD_HEIGHT : PET_HEAD_HEIGHT;
+};
 
 export class ScreenFollowers {
   readonly #surroundings: FollowerSurroundings;

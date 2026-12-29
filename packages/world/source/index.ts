@@ -28,7 +28,6 @@ export { type Calendar, type DoorStatus, listDoors } from './calendar.ts';
 export {
   type Breed,
   Catalogue,
-  type CatalogueChange,
   type CatalogueNode,
   type CatalogueOffer,
   type CataloguePage,
@@ -53,11 +52,9 @@ export {
   Companions,
   type OwnedCompanion,
   type PetCondition,
-  type PetTricks,
   type PlantCondition,
 } from './companions.ts';
 export {
-  type Conversation,
   type ConversationLine,
   Conversations,
   type MessageRefusal,
@@ -66,7 +63,7 @@ export type { DailyTask } from './daily-task.ts';
 export { type Earning, EARNING_SOURCES, type EarningSource } from './earnings.ts';
 export type { NestRefusal, PetNews, PlantTreatment } from './pet-news.ts';
 export { type PluginMessage, PluginMessages } from './plugin-messages.ts';
-export { type Easing, type Fade, isFading, readFade } from './fade.ts';
+export { type Easing, isFading, readFade } from './fade.ts';
 export {
   changeTiles,
   changeWallHeight,
@@ -77,7 +74,7 @@ export {
   writeHeightmap,
   writeTileKey,
 } from './floor-plan-draft.ts';
-export { type EntryTile, FloorPlan, type Tile } from './floor-plan.ts';
+export { FloorPlan, type Tile } from './floor-plan.ts';
 export {
   type FoundPlayer,
   type Friend,
@@ -91,7 +88,7 @@ export {
 } from './friends.ts';
 export * from './gift-order.ts';
 export { Effects, type OwnedEffect } from './effects.ts';
-export { type Engraving, readEngraving } from './friend-lock.ts';
+export { readEngraving } from './friend-lock.ts';
 export {
   type FloorFurniture,
   type FurnitureReference,
@@ -123,14 +120,14 @@ export { OpenForum, type OpenThread } from './open-forum.ts';
 export * from './habbicons.ts';
 export { type GateGender, readGateFigure } from './gate-figures.ts';
 export { type AreaHider, type HiddenArea, readAreaHider } from './hidden-area.ts';
-export { type HighScores, SCORE_PERIODS, SCORE_RULES, type ScorePeriod, type ScoreRule } from './high-scores.ts';
+export { type HighScores, SCORE_PERIODS, SCORE_RULES } from './high-scores.ts';
 export { type HolderReference, nameHolder } from './holder.ts';
 export { type BonusRare, HotelNews, type HotelPromotion } from './hotel-news.ts';
 export { DISC_CATEGORY, findStackKey, Inventory, type OwnedFurniture } from './inventory.ts';
-export { findClothes, type Mannequin, readMannequin, wearClothes } from './mannequin.ts';
+export { type Mannequin, readMannequin, wearClothes } from './mannequin.ts';
 export { Music, type MusicTrack, type Playback, type Playlist, type Song, type SongPreview } from './music.ts';
 export * from './marketplace.ts';
-export { type MoodLight, type MoodLightPreset, readMoodLight } from './mood-light.ts';
+export { type MoodLightPreset, readMoodLight } from './mood-light.ts';
 export { isMoving, locate, type Movement, type Position, STEP_MILLISECONDS } from './movement.ts';
 export { type NewThingId, type NewThingKind, NewThings } from './new-things.ts';
 export * from './navigator.ts';
@@ -188,7 +185,6 @@ export { RoomTrail } from './room-trail.ts';
 export { Room } from './room.ts';
 export * from './room-events.ts';
 export type {
-  AvatarAct,
   PlacementRefusal,
   RoomAppearance,
   RoomChange,
