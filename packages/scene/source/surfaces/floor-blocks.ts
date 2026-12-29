@@ -38,15 +38,12 @@ const scaleToTiles = ({ length, width, x, y, z }: FloorBlock): FloorBlock => ({
 
 export const findFloorBlocks = (floorPlan: FloorPlan): readonly FloorBlock[] => {
   const steps = buildFloorSteps(floorPlan);
-  const bands: (readonly FloorBlock[])[] = [];
+  const bands: { readonly blocks: readonly FloorBlock[]; length: number }[] = [];
   for (let row = 0; row < steps.length; row += 1) {
-    const rowBlocks = findRowBlocks(steps, row);
+    const blocks = findRowBlocks(steps, row);
     const band = bands.at(-1);
-    if (band && isSameRow(band, rowBlocks)) {
-      bands[bands.length - 1] = band.map((block) => ({ ...block, length: block.length + 1 }));
-    } else {
-      bands.push(rowBlocks);
-    }
+    if (band && isSameRow(band.blocks, blocks)) band.length += 1;
+    else bands.push({ blocks, length: 1 });
   }
-  return bands.flat().map(scaleToTiles);
+  return bands.flatMap(({ blocks, length }) => blocks.map((block) => scaleToTiles({ ...block, length })));
 };

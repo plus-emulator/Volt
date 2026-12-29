@@ -18,8 +18,9 @@ export class DepthOrder {
 
   #hasNewDepths(sprites: readonly Sprite[]): boolean {
     let hasChanged = sprites.length !== this.#places.length;
-    for (const [place, sprite] of sprites.entries()) {
-      if (sprite === this.#sprites[place] || sprite.depth === this.#depths[place]) continue;
+    for (let place = 0; place < sprites.length; place += 1) {
+      const sprite = sprites[place];
+      if (!sprite || sprite === this.#sprites[place] || sprite.depth === this.#depths[place]) continue;
       this.#depths[place] = sprite.depth;
       hasChanged = true;
     }

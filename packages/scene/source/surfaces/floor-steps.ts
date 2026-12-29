@@ -31,12 +31,16 @@ const measureRise = (corners: readonly boolean[], across: number, down: number):
   return blend(blend(topLeft, topRight, across), blend(bottomLeft, bottomRight, across), down);
 };
 
+const FLAT_RISES: readonly number[] = Array.from({ length: STEPS_PER_TILE ** 2 }, () => 0);
+
 const measureRises = (corners: readonly boolean[]): readonly number[] =>
-  Array.from({ length: STEPS_PER_TILE ** 2 }, (_rise, step) =>
-    corners.includes(true)
-      ? measureRise(corners, step % STEPS_PER_TILE, Math.floor(step / STEPS_PER_TILE)) / STEPS_PER_TILE
-      : 0,
-  );
+  corners.includes(true)
+    ? Array.from(
+        { length: STEPS_PER_TILE ** 2 },
+        (_rise, step) =>
+          measureRise(corners, step % STEPS_PER_TILE, Math.floor(step / STEPS_PER_TILE)) / STEPS_PER_TILE,
+      )
+    : FLAT_RISES;
 
 export const buildFloorSteps = (floorPlan: FloorPlan): FloorSteps => {
   const width = floorPlan.width * STEPS_PER_TILE;
