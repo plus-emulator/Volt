@@ -93,7 +93,7 @@ Create `/var/www/hotel/next/hotel-settings.json`:
 | `logoutUrl`        | Optional: the page that logs a player out. Without it there is no Log out button                                                                                                                                |
 | `habboPagesUrl`    | Optional: the folder of Habbo pages, as in `habbopages.url` of Volt's `ui-config.json`. A link `habbopages/<path>` opens `<habboPagesUrl><path>` as plain text with links. Without it such links show a message |
 
-All settings but `logoutUrl` and `habboPagesUrl` are required. An address may be relative to the page. Some plugins also need their server part in the emulator; without it they do not start.
+All settings but `logoutUrl` and `habboPagesUrl` are required, and `logoutUrl` must be an `http` or `https` address or a path. An address may be relative to the page. Some plugins also need their server part in the emulator; without it they do not start.
 
 ## 5. Serve the files
 
