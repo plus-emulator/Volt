@@ -4,6 +4,7 @@ import type { CameraControls, PhotoEffect } from '../camera-controls.ts';
 import { followSource } from '../follow-source.ts';
 import type { SelectOption } from '../select-field/select-field.tsx';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
+import { Well } from '../well/well.tsx';
 import styles from './camera-panel.module.css';
 import type { PhotoLayer } from './develop-photo.ts';
 import { EffectCell } from './effect-cell.tsx';
@@ -35,23 +36,25 @@ export const EffectBrowser = (props: EffectBrowserProps) => {
   return (
     <>
       <TabBar tabs={KINDS} chosen={kind()} onChoose={setKind} />
-      <div class={styles['effects']}>
-        <For
-          each={effects().filter((effect) => effect.kind === kind())}
-          fallback={<p>This hotel has none of these.</p>}
-        >
-          {(effect) => (
-            <EffectCell
-              effect={effect}
-              photo={props.photo}
-              cameraLevel={cameraLevel()}
-              locateImage={props.controls.locateImage}
-              isSelected={isUsed(effect.name)}
-              onSelect={props.onSelect}
-            />
-          )}
-        </For>
-      </div>
+      <Well>
+        <div class={styles['effects']}>
+          <For
+            each={effects().filter((effect) => effect.kind === kind())}
+            fallback={<p>This hotel has none of these.</p>}
+          >
+            {(effect) => (
+              <EffectCell
+                effect={effect}
+                photo={props.photo}
+                cameraLevel={cameraLevel()}
+                locateImage={props.controls.locateImage}
+                isSelected={isUsed(effect.name)}
+                onSelect={props.onSelect}
+              />
+            )}
+          </For>
+        </div>
+      </Well>
     </>
   );
 };

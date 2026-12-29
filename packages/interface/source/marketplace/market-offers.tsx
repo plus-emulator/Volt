@@ -5,6 +5,7 @@ import { FurnitureRow } from '../furniture-row/furniture-row.tsx';
 import { PriceTag } from '../price-tag/price-tag.tsx';
 import { SelectableRow } from '../selectable-row/selectable-row.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
+import { Well } from '../well/well.tsx';
 import styles from './marketplace.module.css';
 import { priceInCredits } from './price-in-credits.ts';
 
@@ -47,16 +48,18 @@ const OfferRow = (props: OfferRowProps) => {
 
 export const MarketOffers = (props: MarketOffersProps) => (
   <div class={styles['offers']}>
-    <VirtualGrid entries={props.offers} cellHeight={ROW_HEIGHT}>
-      {(offer) => (
-        <OfferRow
-          offer={offer()}
-          describe={props.describe}
-          selectedId={props.selectedId}
-          locateImage={props.locateImage}
-          onSelect={props.onSelect}
-        />
-      )}
-    </VirtualGrid>
+    <Well>
+      <VirtualGrid entries={props.offers} cellHeight={ROW_HEIGHT}>
+        {(offer) => (
+          <OfferRow
+            offer={offer()}
+            describe={props.describe}
+            selectedId={props.selectedId}
+            locateImage={props.locateImage}
+            onSelect={props.onSelect}
+          />
+        )}
+      </VirtualGrid>
+    </Well>
   </div>
 );

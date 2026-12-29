@@ -1,8 +1,8 @@
 import { type CameraPhoto, isRoomOwner, MOST_SHOTS, PHOTO_SIZE, type Room, ROOM_PICTURE_SIZE } from '@volt/world';
 import { createSignal, onSettled, Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { CameraControls } from '../camera-controls.ts';
 import { followSource } from '../follow-source.ts';
-import { PushButton } from '../push-button/push-button.tsx';
 import type { SelectOption } from '../select-field/select-field.tsx';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
 import styles from './camera-panel.module.css';
@@ -33,6 +33,7 @@ export const AimPage = (props: AimPageProps) => {
   const shots = followSource(camera, (source) => source.shots);
   const notice = followCameraNotice(camera);
   const isPhoto = () => purpose() === 'photo' || !isOwner();
+  const task = () => (isPhoto() ? 'Take photo' : 'Save picture');
   const isFull = () => isPhoto() && shots().length >= MOST_SHOTS;
   const describeState = (): string => {
     if (isPhoto() && isBlocked()) return 'Nobody can take photos in this room.';
@@ -57,13 +58,13 @@ export const AimPage = (props: AimPageProps) => {
         ref={(element) => {
           frame = element;
         }}
-        class={styles['frame']}
+        class={[styles['frame'], isPhoto() && styles['photo']]}
         style={{ 'inline-size': frameSize(), 'block-size': frameSize() }}
       />
       <output>{describeState()}</output>
-      <PushButton isDisabled={!canCapture()} onPress={capture}>
-        {isPhoto() ? 'Take photo' : 'Save picture'}
-      </PushButton>
+      <button class={styles['shutter']} type="button" title={task()} disabled={!canCapture()} onClick={capture}>
+        <ArtIcon name="shutter" title={task()} />
+      </button>
       <Show when={isPhoto()} fallback={<SavedRoomPicture camera={camera} roomId={props.room.visit.roomId} />}>
         <ShotRoll shots={shots()} onChoose={props.onChooseShot} />
       </Show>

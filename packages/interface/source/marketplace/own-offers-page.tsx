@@ -8,6 +8,7 @@ import type { MarketplaceControls } from '../marketplace-controls.ts';
 import { PriceTag } from '../price-tag/price-tag.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
+import { Well } from '../well/well.tsx';
 import styles from './marketplace.module.css';
 import { priceInCredits } from './price-in-credits.ts';
 
@@ -67,7 +68,7 @@ export const OwnOffersPage = (props: OwnOffersPageProps) => {
             You earned <PriceTag price={priceInCredits(proceeds())} locateImage={locateImage} />
           </Show>
         </span>
-        <PushButton isDisabled={proceeds() === 0} onPress={commands.collectProceeds}>
+        <PushButton isMainAction isDisabled={proceeds() === 0} onPress={commands.collectProceeds}>
           Collect
         </PushButton>
       </div>
@@ -77,9 +78,11 @@ export const OwnOffersPage = (props: OwnOffersPageProps) => {
         fallback={<p class={styles['notice']}>{offers() ? 'You sell furniture from your inventory.' : 'Loading…'}</p>}
       >
         <div class={styles['offers']}>
-          <VirtualGrid entries={offers() ?? []} cellHeight={ROW_HEIGHT}>
-            {(offer) => <OwnOfferRow offer={offer()} describe={describer()} controls={props.controls} />}
-          </VirtualGrid>
+          <Well>
+            <VirtualGrid entries={offers() ?? []} cellHeight={ROW_HEIGHT}>
+              {(offer) => <OwnOfferRow offer={offer()} describe={describer()} controls={props.controls} />}
+            </VirtualGrid>
+          </Well>
         </div>
       </Show>
     </div>

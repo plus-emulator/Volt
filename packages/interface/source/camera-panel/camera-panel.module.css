@@ -1,5 +1,7 @@
 @layer components {
   .aim {
+    --color-camera: #28292b;
+
     display: grid;
     justify-items: center;
     gap: 0.5rem;
@@ -8,6 +10,7 @@
     overflow: hidden;
 
     & output {
+      color: var(--color-text-on-backdrop);
       max-inline-size: 20rem;
     }
   }
@@ -16,7 +19,41 @@
     position: relative;
     z-index: -1;
     outline: 0.125rem solid var(--color-field-border);
-    box-shadow: 0 0 0 100vmax var(--color-panel);
+    box-shadow: 0 0 0 100vmax var(--color-camera);
+  }
+
+  .photo::after {
+    position: absolute;
+    inset: 0;
+    background: var(--icon-viewfinder) center / 100% no-repeat;
+    content: "";
+  }
+
+  .shutter {
+    display: grid;
+    place-items: center;
+    inline-size: 5.875rem;
+    block-size: 5.875rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--icon-shutter, var(--color-alert));
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+
+    &:active {
+      --icon-shutter: var(--icon-shutter-pressed);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+    }
   }
 
   .roll {
@@ -74,9 +111,11 @@
 
   .effects {
     display: grid;
+    align-content: start;
+    block-size: 100%;
     grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr));
     grid-auto-rows: 3.5rem;
-    max-block-size: 14.5rem;
+    max-block-size: 12rem;
     overflow-y: auto;
     font-size: 0.75rem;
   }

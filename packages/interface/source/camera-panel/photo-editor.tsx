@@ -45,7 +45,7 @@ export const PhotoEditor = (props: PhotoEditorProps) => {
         <PushButton isDisabled={isBusy()} onPress={discard}>
           Delete photo
         </PushButton>
-        <PushButton isDisabled={isBusy()} onPress={finish}>
+        <PushButton isMainAction isDisabled={isBusy()} onPress={finish}>
           Finish photo
         </PushButton>
       </ButtonRow>

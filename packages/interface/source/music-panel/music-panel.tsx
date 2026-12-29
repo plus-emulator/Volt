@@ -6,6 +6,7 @@ import type { LivePanelProps } from '../live-panels/live-panel-props.ts';
 import { Panel } from '../panel/panel.tsx';
 import { PanelBody } from '../panel-body/panel-body.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
+import styles from './music-panel.module.css';
 import { OwnDiscs } from './own-discs.tsx';
 import { PlayerDiscs } from './player-discs.tsx';
 
@@ -27,10 +28,12 @@ export const MusicPanel = (props: LivePanelProps) => {
   return (
     <Panel title="Music player" onClose={props.onClose}>
       <PanelBody>
-        <p aria-live="polite">{describePlayback()}</p>
-        <Show when={props.canBuild && playback()}>
-          <PushButton onPress={() => stop(props.furnitureId)}>Stop the music</PushButton>
-        </Show>
+        <div class={styles['playback']}>
+          <p aria-live="polite">{describePlayback()}</p>
+          <Show when={props.canBuild && playback()}>
+            <PushButton onPress={() => stop(props.furnitureId)}>Stop the music</PushButton>
+          </Show>
+        </div>
         <PlayerDiscs
           furnitureId={props.furnitureId}
           controls={props.controls.music}

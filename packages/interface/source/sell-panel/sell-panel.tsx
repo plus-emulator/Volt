@@ -5,10 +5,11 @@ import { ConfirmationButtons } from '../confirmation-buttons/confirmation-button
 import { followSource } from '../follow-source.ts';
 import { MarketHistory } from '../marketplace/market-history.tsx';
 import type { MarketplaceControls } from '../marketplace-controls.ts';
-import { NumberField } from '../number-field/number-field.tsx';
+import { NumberInput } from '../number-field/number-input.tsx';
 import { Panel } from '../panel/panel.tsx';
 import { PanelBody } from '../panel-body/panel-body.tsx';
 import type { FurnitureStack } from '../stack-furniture.ts';
+import { Well } from '../well/well.tsx';
 import { createSale, type Sale } from './create-sale.ts';
 import styles from './sell-panel.module.css';
 
@@ -22,12 +23,8 @@ interface SaleFormProps extends SellPanelProps {
   readonly rules: MarketplaceRules;
 }
 
-interface SaleTermsProps extends Pick<Sale, 'amount' | 'confirmation' | 'price' | 'proceeds'> {
-  readonly offerHours: number;
-}
-
-const SaleTerms = (props: SaleTermsProps) => (
-  <p>
+const SaleTerms = (props: Pick<Sale, 'amount' | 'confirmation' | 'price' | 'proceeds'>) => (
+  <p class={styles['terms']}>
     <Show
       when={props.confirmation.stage() === 'choosing'}
       fallback={
@@ -36,8 +33,7 @@ const SaleTerms = (props: SaleTermsProps) => (
         </>
       }
     >
-      A buyer pays {props.price()} credits and you get <b>{props.proceeds()} credits</b> for each. Unsold furniture
-      waits for you after {props.offerHours} hours.
+      A buyer pays {props.price()} credits and you get <b>{props.proceeds()} credits</b> for each.
     </Show>
   </p>
 );
@@ -46,27 +42,36 @@ const SaleForm = (props: SaleFormProps) => {
   const sale = createSale(props);
   const { amount, confirmation, mostAmount, price } = sale;
   const describer = createMemo(() => props.controls.loadDescriber());
+  const description = () => describer()(props.stack.top);
   return (
     <>
-      <strong>{describer()(props.stack.top).title}</strong>
-      <MarketHistory furniture={props.stack.top} controls={props.controls} />
+      <div class={styles['furniture']}>
+        <span class={styles['picture']}>
+          <img src={description().iconUrl} alt="" />
+        </span>
+        <h3 class={styles['title']}>{description().title}</h3>
+      </div>
+      <p>Unsold furniture waits for you after {props.rules.offerHours} hours.</p>
       <fieldset class={styles['fields']} disabled={confirmation.stage() !== 'choosing'}>
-        <NumberField
-          title="Price of each"
-          value={price()}
-          least={props.rules.lowestPrice}
-          most={props.rules.highestPrice}
-          onChange={sale.setPrice}
-        />
-        <NumberField
-          title={`How many of ${mostAmount}`}
-          value={amount()}
-          least={1}
-          most={mostAmount}
-          onChange={sale.setAmount}
-        />
+        <div class={styles['field']}>
+          <span>Price of each</span>
+          <NumberInput
+            label="Price of each"
+            value={price()}
+            least={props.rules.lowestPrice}
+            most={props.rules.highestPrice}
+            onChange={sale.setPrice}
+          />
+        </div>
+        <div class={styles['field']}>
+          <span>How many of {mostAmount}</span>
+          <NumberInput label="How many" value={amount()} least={1} most={mostAmount} onChange={sale.setAmount} />
+        </div>
       </fieldset>
-      <SaleTerms {...sale} offerHours={props.rules.offerHours} />
+      <MarketHistory furniture={props.stack.top} controls={props.controls} />
+      <Well>
+        <SaleTerms {...sale} />
+      </Well>
       <output>{sale.notice()}</output>
       <ButtonRow>
         <ConfirmationButtons

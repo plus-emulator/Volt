@@ -48,6 +48,15 @@ export const PANEL_ART: readonly PanelArt[] = [
     ],
   },
   {
+    fileName: 'camera.css',
+    bundle: 'habbo-window-manager-com.hab',
+    icons: [
+      { name: 'viewfinder', sheet: 'camera_viewfinder' },
+      { name: 'shutter', sheet: 'camera_camera_btn' },
+      { name: 'shutter-pressed', sheet: 'camera_camera_btn_down' },
+    ],
+  },
+  {
     fileName: 'furniture.css',
     bundle: 'habbo-room-ui-com.hab',
     icons: [

@@ -1,4 +1,5 @@
 import type { CameraControls, HotelControls, PhotoEffect } from '@volt/interface';
+import { addStylesheet } from './add-stylesheet.ts';
 import type { ControlSources } from './hotel-controls.ts';
 import { loadPhotoEffects } from './photo-effects.ts';
 
@@ -7,6 +8,7 @@ export const createCameraControls = (
   { locateImage }: Pick<HotelControls['shop'], 'locateImage'>,
 ): CameraControls => {
   const { camera: commands } = session;
+  let isArtAdded = false;
   let effects: Promise<readonly PhotoEffect[]> | undefined;
   return {
     camera: world.camera,
@@ -14,7 +16,11 @@ export const createCameraControls = (
     purse: world.purse,
     viewfinder: {
       pixelSize: stage.pixelSize,
-      open: (frame) => commands.open(stage.locateViewpoint(frame)),
+      open: (frame) => {
+        if (!isArtAdded) addStylesheet(`${settings.assetUrl}/packed/camera.css`);
+        isArtAdded = true;
+        commands.open(stage.locateViewpoint(frame));
+      },
       takeShot: (frame) => commands.takeShot(stage.locateViewpoint(frame)),
       saveRoomPicture: (frame) => commands.saveRoomPicture(stage.locateViewpoint(frame)),
     },
