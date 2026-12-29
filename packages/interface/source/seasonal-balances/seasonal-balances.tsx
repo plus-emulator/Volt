@@ -21,13 +21,13 @@ export const SeasonalBalances = (props: SeasonalBalancesProps) => {
   return (
     <Show when={balances().length > 0}>
       <ul class={styles['balances']} aria-label="Your seasonal points">
-        <For each={balances()}>
-          {({ amount, image, name }) => (
-            <li class={styles['balance']} data-currency={name} title={name}>
-              <span class={styles['name']}>{name}</span>
-              {amount}
+        <For each={balances()} keyed={({ name }) => name}>
+          {(balance) => (
+            <li class={styles['balance']} data-currency={balance().name} title={balance().name}>
+              <span class={styles['name']}>{balance().name}</span>
+              {balance().amount}
               <span class={styles['icon']}>
-                <img src={props.locateImage(image)} alt="" />
+                <img src={props.locateImage(balance().image)} alt="" />
               </span>
             </li>
           )}

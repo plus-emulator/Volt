@@ -22,11 +22,15 @@ export const PurseBalances = (props: PurseBalancesProps) => {
   const balances = followSource(props.purse, listBalances);
   return (
     <ul class={styles['balances']} aria-label="Your purse">
-      <For each={balances()}>
-        {({ amount, image, name }) => (
-          <li class={styles['balance']} data-currency={name} title={name}>
-            {amount}
-            <img src={props.locateImage(image)} alt={name} style={{ '--icon': `var(--icon-${name})` }} />
+      <For each={balances()} keyed={({ name }) => name}>
+        {(balance) => (
+          <li class={styles['balance']} data-currency={balance().name} title={balance().name}>
+            {balance().amount}
+            <img
+              src={props.locateImage(balance().image)}
+              alt={balance().name}
+              style={{ '--icon': `var(--icon-${balance().name})` }}
+            />
           </li>
         )}
       </For>
