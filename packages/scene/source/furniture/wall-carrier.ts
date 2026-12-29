@@ -1,4 +1,4 @@
-import type { OwnedFurniture, Room, WallFurniture } from '@volt/world';
+import { type OwnedFurniture, PLAIN_FURNITURE, type Room, type WallFurniture } from '@volt/world';
 import type { Point } from '../projection.ts';
 import { findWallSpot } from './find-wall-spot.ts';
 import type { FurnitureSize } from './furniture-art.ts';
@@ -38,7 +38,7 @@ export class WallCarrier {
     if (!this.#cargo || !this.#size) return;
     const { id, state, typeId } = this.#cargo;
     const spot = point && findWallSpot(point, this.#room, this.#size);
-    this.#fittedFurniture = spot && { id, typeId, state, spot };
+    this.#fittedFurniture = spot && { id, typeId, state, spot, ownerId: PLAIN_FURNITURE.ownerId };
     const shownFurniture = this.#fittedFurniture ?? this.#room.wallFurniture.get(id);
     this.#display.showPreview({ id, furniture: shownFurniture && hangFurniture(shownFurniture, this.#room) });
   }

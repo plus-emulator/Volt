@@ -1,0 +1,30 @@
+@layer components {
+  .header {
+    display: flex;
+    flex: none;
+    align-items: start;
+    gap: 0.875rem;
+    padding: 0.625rem 0.75rem;
+    border: 0.125rem solid #486f81;
+    background: #235061;
+    color: #c3d8df;
+  }
+
+  .badge {
+    zoom: 2;
+    image-rendering: pixelated;
+  }
+
+  .words {
+    display: grid;
+    flex: 1;
+    gap: 0.25rem;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .name {
+    color: #fff;
+    font-size: 1.25rem;
+  }
+}

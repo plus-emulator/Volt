@@ -12,14 +12,14 @@ export const OwnReport = (props: OwnReportProps) => {
   const waitingText = followSource(props.controls.reports, (reports) => reports.waitingText);
   return (
     <>
-      <Show when={waitingText()} fallback={<p class={styles['text']}>You have no report that waits for an answer.</p>}>
+      <Show when={waitingText()} fallback={<p class={styles['text']}>Nothing to show</p>}>
         {(text) => (
           <>
             <p class={styles['text']}>
-              <b>This report waits for the hotel staff:</b> {text()}
+              <b>Waiting for review:</b> {text()}
             </p>
             <div>
-              <PushButton onPress={props.controls.commands.withdrawReport}>Withdraw this report</PushButton>
+              <PushButton onPress={props.controls.commands.withdrawReport}>Delete this call for help</PushButton>
             </div>
           </>
         )}

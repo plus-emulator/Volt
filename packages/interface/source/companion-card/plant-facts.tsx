@@ -1,6 +1,7 @@
 import type { PlantCondition } from '@volt/world';
 import { describeDuration } from '../describe-duration.ts';
 import { describePlantRarity } from '../describe-plant-rarity.ts';
+import { Gauge } from './gauge.tsx';
 import styles from './pet-facts.module.css';
 
 const SECONDS_PER_MINUTE = 60;
@@ -15,18 +16,15 @@ const describeThirst = ({ secondsToLive }: PlantCondition): string =>
   secondsToLive > 0 ? describeDuration(secondsToLive / SECONDS_PER_MINUTE) : 'None';
 
 export const PlantFacts = (props: { readonly plant: PlantCondition }) => (
-  <>
-    <p class={styles['fact']}>Rarity: {describePlantRarity(props.plant.rarity)}</p>
-    <p class={styles['fact']}>{describeGrowth(props.plant)}</p>
-    <div class={styles['meters']}>
-      <span>Water</span>
-      <meter
-        class={styles['meter']}
-        max={props.plant.longestSecondsToLive}
-        value={props.plant.secondsToLive}
-        aria-label="Water"
-      />
-      <span>{describeThirst(props.plant)}</span>
-    </div>
-  </>
+  <div class={styles['facts']}>
+    <Gauge
+      title="Remaining Wellbeing"
+      amount={props.plant.secondsToLive}
+      highest={props.plant.longestSecondsToLive}
+      text={describeThirst(props.plant)}
+      look="wellbeing"
+    />
+    <span>{describeGrowth(props.plant)}</span>
+    <span>Rarity level: {describePlantRarity(props.plant.rarity)}</span>
+  </div>
 );

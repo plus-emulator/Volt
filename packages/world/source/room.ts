@@ -1,6 +1,7 @@
 import type { Avatar, AvatarPlacement } from './avatar.ts';
 import { type EntryTile, FloorPlan } from './floor-plan.ts';
 import type { FloorFurniture, FurnitureReference, WallFurniture } from './furniture.ts';
+import { FurnitureOwners } from './furniture-owners.ts';
 import { concealAreas, type HiddenArea } from './hidden-area.ts';
 import {
   type AvatarAct,
@@ -33,6 +34,7 @@ export class Room {
   readonly #wallFurniture = new Map<number, WallFurniture>();
   readonly #avatars = new Map<number, Avatar>();
   readonly #listeners = new Set<RoomListener>();
+  readonly furnitureOwners = new FurnitureOwners();
 
   get visit(): RoomVisit {
     return this.#visit;

@@ -1,43 +1,59 @@
 import { createMemo, Loading, Show } from 'solid-js';
-import type { BuildingControls, SelectedFurniture } from '../building-controls.ts';
-import type { ContributionList } from '../contribution-list.ts';
-import type { TargetButton } from '../contributions.ts';
+import type { SelectedFurniture } from '../building-controls.ts';
+import { GroupBadgeButton } from '../group-badge-button/group-badge-button.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
+import type { RoomControls } from '../room-controls.ts';
 import { SelectionCard } from '../selection-card/selection-card.tsx';
 import { TargetButtons } from '../target-buttons/target-buttons.tsx';
+import styles from './furniture-card.module.css';
+import { FurniturePicture } from './furniture-picture.tsx';
 
 interface FurnitureCardProps {
   readonly furniture: SelectedFurniture;
-  readonly building: BuildingControls;
+  readonly controls: RoomControls;
   readonly canBuild: boolean;
-  readonly buttons: ContributionList<TargetButton<SelectedFurniture>>;
-  readonly onOpenGroup: (groupId: number) => void;
-  readonly onClose: () => void;
 }
 
 export const FurnitureCard = (props: FurnitureCardProps) => {
-  const describer = createMemo(() => props.building.loadDescriber());
+  const { building, contributions, groups, profile, selection } = props.controls;
+  const describer = createMemo(() => building.loadDescriber());
   return (
     <SelectionCard
       label="Selected furniture"
-      summary={
-        <strong>
-          <Loading fallback="…">{describer()(props.furniture).title}</Loading>
-        </strong>
+      title={<Loading fallback="…">{describer()(props.furniture).title}</Loading>}
+      commands={
+        <>
+          <Show when={props.canBuild}>
+            <PushButton onPress={() => building.carryFromRoom(props.furniture)}>Move</PushButton>
+            <Show when={props.furniture.kind === 'floor'}>
+              <PushButton onPress={() => building.turn(props.furniture)}>Rotate</PushButton>
+            </Show>
+            <PushButton onPress={() => building.pickUp(props.furniture)}>Pick up</PushButton>
+          </Show>
+          <PushButton onPress={() => building.use(props.furniture)}>Use</PushButton>
+          <TargetButtons buttons={contributions.buttons.furniture} target={props.furniture} />
+        </>
       }
-      onClose={props.onClose}
+      onClose={selection.deselect}
     >
-      <Show when={props.canBuild}>
-        <PushButton onPress={() => props.building.carryFromRoom(props.furniture)}>Move</PushButton>
-        <Show when={props.furniture.kind === 'floor'}>
-          <PushButton onPress={() => props.building.turn(props.furniture)}>Rotate</PushButton>
-        </Show>
-        <PushButton onPress={() => props.building.pickUp(props.furniture)}>Pick up</PushButton>
+      <div class={styles['picture']}>
+        <Loading>
+          <FurniturePicture furniture={props.furniture} loadFurniturePainter={building.loadFurniturePainter} />
+        </Loading>
+      </div>
+      <Show when={props.furniture.ownerName}>
+        {(ownerName) => (
+          <button class={styles['owner']} type="button" onClick={() => profile.open(props.furniture.ownerId)}>
+            Owner: {ownerName()}
+          </button>
+        )}
       </Show>
-      <PushButton onPress={() => props.building.use(props.furniture)}>Use</PushButton>
-      <TargetButtons buttons={props.buttons} target={props.furniture} />
       <Show when={props.furniture.groupId}>
-        {(groupId) => <PushButton onPress={() => props.onOpenGroup(groupId())}>Group</PushButton>}
+        {(groupId) => (
+          <GroupBadgeButton groupId={groupId()} title="Click here to open Group Info" controls={groups}>
+            Group Info
+          </GroupBadgeButton>
+        )}
       </Show>
     </SelectionCard>
   );

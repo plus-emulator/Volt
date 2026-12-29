@@ -1,0 +1,10 @@
+@layer components {
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+    padding-block-start: 0.5rem;
+    border-block-start: 0.0625rem solid #cdd1ca;
+  }
+}

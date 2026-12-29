@@ -1,23 +1,19 @@
-import type { FoundingOptions, NewGroup, Player, Purse } from '@volt/world';
+import type { NewGroup } from '@volt/world';
 import { createSignal, Loading } from 'solid-js';
-import { followSource } from '../follow-source.ts';
-import type { GroupControls } from '../group-controls.ts';
+import { GroupFormHeading } from '../group-form/group-form-heading.tsx';
 import { GroupForm } from '../group-form/group-form.tsx';
 import { Panel } from '../panel/panel.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
+import { FoundingCommands } from './founding-commands.tsx';
+import type { FoundingPanelProps } from './founding-panel-props.ts';
 import styles from './founding-panel.module.css';
+import { findStep } from './founding-steps.ts';
 import { GroupRoomField } from './group-room-field.tsx';
-
-interface FoundingPanelProps {
-  readonly options: FoundingOptions;
-  readonly controls: GroupControls;
-  readonly player: Player;
-  readonly purse: Purse;
-}
+import { StepList } from './step-list.tsx';
 
 const FIRST_COLOR_ID = 1;
 
 export const FoundingPanel = (props: FoundingPanelProps) => {
+  const [stepIndex, setStepIndex] = createSignal(0);
   const [draft, setDraft] = createSignal<NewGroup>({
     name: '',
     description: '',
@@ -26,35 +22,35 @@ export const FoundingPanel = (props: FoundingPanelProps) => {
     firstColorId: FIRST_COLOR_ID,
     secondColorId: FIRST_COLOR_ID,
   });
-  const isClubMember = followSource(props.player, (player) => player.isClubMember);
-  const credits = followSource(props.purse, (purse) => purse.credits);
+  const step = () => findStep(stepIndex());
   const change = (part: Partial<NewGroup>): void => {
     setDraft((previous) => ({ ...previous, ...part }));
   };
-  const findProblem = (): string => {
-    if (!isClubMember()) return 'You need the club to found a group.';
-    if (credits() < props.options.price) return 'You do not have enough credits.';
-    if (draft().name.trim() === '') return 'Give the group a name.';
-    return draft().roomId > 0 ? '' : 'Choose a group room.';
-  };
+  const roomField = () => (
+    <GroupRoomField rooms={props.options.rooms} chosenId={draft().roomId} onChoose={(roomId) => change({ roomId })} />
+  );
   return (
-    <Panel title="Found a group" onClose={props.controls.groups.stopFounding}>
+    <Panel title="Create Your Group" onClose={props.controls.groups.stopFounding}>
       <div class={styles['founding']}>
+        <GroupFormHeading title={step().title} text={step().text}>
+          <StepList chosenIndex={stepIndex()} />
+        </GroupFormHeading>
         <Loading>
-          <GroupForm draft={draft()} controls={props.controls} onChange={change}>
-            <GroupRoomField
-              rooms={props.options.rooms}
-              chosenId={draft().roomId}
-              onChoose={(roomId) => change({ roomId })}
-            />
+          <GroupForm
+            draft={draft()}
+            page={step().page}
+            controls={props.controls}
+            roomField={roomField()}
+            onChange={change}
+          >
+            <strong class={styles['name']}>{draft().name}</strong>
+            <p class={styles['hint']}>
+              Your Group is now set up and ready to go. When you have purchased your Group, you can start inviting users
+              and giving rights to members.
+            </p>
           </GroupForm>
         </Loading>
-        <div class={styles['purchase']}>
-          <span>{findProblem()}</span>
-          <PushButton isDisabled={findProblem() !== ''} onPress={() => props.controls.commands.found(draft())}>
-            Found for {props.options.price} credits
-          </PushButton>
-        </div>
+        <FoundingCommands draft={draft()} stepIndex={stepIndex()} onChangeStep={setStepIndex} {...props} />
       </div>
     </Panel>
   );

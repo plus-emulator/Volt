@@ -13,6 +13,7 @@ import type { ProfileControls } from '../profile-controls.ts';
 import type { ProgressControls } from '../progress-controls.ts';
 import { ProgressCount } from '../progress-count/progress-count.tsx';
 import { RoomTools } from '../room-tools/room-tools.tsx';
+import type { RoomSelection } from '../room-selection.ts';
 import type { RoomView } from '../room-view.ts';
 import type { StaffControls } from '../staff-controls.ts';
 import { Toolbar } from '../toolbar/toolbar.tsx';
@@ -33,6 +34,7 @@ interface HotelToolbarProps extends PanelToggles {
   readonly profile: ProfileControls;
   readonly progress: ProgressControls;
   readonly room: Room;
+  readonly selection: RoomSelection;
   readonly shop: CatalogueControls;
   readonly staff: StaffControls;
   readonly view: RoomView;

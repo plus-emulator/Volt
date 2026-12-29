@@ -45,6 +45,7 @@ export interface WallSpot {
 export interface WallFurniture {
   readonly id: number;
   readonly typeId: number;
+  readonly ownerId: number;
   readonly spot: WallSpot;
   readonly state: string;
 }

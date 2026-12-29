@@ -59,9 +59,10 @@ const readFloorFurniture = ({
   ownerId,
 });
 
-const readWallFurniture = ({ id, typeId, wallPosition, state }: WallEntry): WallFurniture => ({
+const readWallFurniture = ({ id, ownerId, typeId, wallPosition, state }: WallEntry): WallFurniture => ({
   id,
   typeId,
+  ownerId,
   spot: readWallSpot(wallPosition),
   state,
 });
@@ -75,10 +76,14 @@ const recolorFurniture = (room: Room, { blue, furnitureIds, green, red }: Recolo
 };
 
 const FURNITURE_PACKET_APPLIERS: PacketAppliers<Room> = {
-  floorFurnitureListed: (room, { furniture }) => {
+  floorFurnitureListed: (room, { furniture, owners }) => {
+    room.furnitureOwners.remember(owners);
     for (const entry of furniture) room.placeFloorFurniture(readFloorFurniture(entry));
   },
-  floorFurnitureAdded: (room, { furniture }) => room.placeFloorFurniture(readFloorFurniture(furniture)),
+  floorFurnitureAdded: (room, { furniture, ownerName }) => {
+    room.furnitureOwners.remember([{ ownerId: furniture.ownerId, ownerName }]);
+    room.placeFloorFurniture(readFloorFurniture(furniture));
+  },
   floorFurnitureUpdated: (room, { furniture }) => room.placeFloorFurniture(readFloorFurniture(furniture)),
   floorFurnitureStateChanged: (room, { furnitureId, state }) =>
     room.changeFloorFurniture(furnitureId, readState(state)),
@@ -100,10 +105,14 @@ const FURNITURE_PACKET_APPLIERS: PacketAppliers<Room> = {
     for (const recoloring of recolorings) recolorFurniture(room, recoloring);
   },
   objectsRolled: applyRoll,
-  wallFurnitureListed: (room, { furniture }) => {
+  wallFurnitureListed: (room, { furniture, owners }) => {
+    room.furnitureOwners.remember(owners);
     for (const entry of furniture) room.placeWallFurniture(readWallFurniture(entry));
   },
-  wallFurnitureAdded: (room, { furniture }) => room.placeWallFurniture(readWallFurniture(furniture)),
+  wallFurnitureAdded: (room, { furniture, ownerName }) => {
+    room.furnitureOwners.remember([{ ownerId: furniture.ownerId, ownerName }]);
+    room.placeWallFurniture(readWallFurniture(furniture));
+  },
   wallFurnitureUpdated: (room, { furniture }) => room.placeWallFurniture(readWallFurniture(furniture)),
   wallFurnitureRemoved: (room, { furnitureId }) => room.removeWallFurniture(furnitureId),
 };

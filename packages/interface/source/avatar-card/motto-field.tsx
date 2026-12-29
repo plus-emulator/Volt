@@ -13,7 +13,7 @@ export const MottoField = (props: MottoFieldProps) => {
   return (
     <TextField
       type="text"
-      label="Your motto"
+      label="Update your motto…"
       text={draft()}
       longestText={LONGEST_MOTTO}
       onInput={setDraft}

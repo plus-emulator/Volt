@@ -175,6 +175,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | angler          | A player with a line in the water                  | fisher             |
 | fish bucket     | The fish that a player caught and can sell         | inventory          |
 | avatar part     | A part that stays above the head of a player       | overlay, tooltip   |
+| avatar menu     | The commands at the head of a selected avatar      | context menu       |
 | song            | A piece of music that a player in a room plays     | track, trax        |
 | disc            | Furniture that holds one song                      | song disk, CD      |
 | music player    | Furniture that plays discs, such as a jukebox      | sound machine      |

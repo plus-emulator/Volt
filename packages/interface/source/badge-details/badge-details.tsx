@@ -15,9 +15,10 @@ export const BadgeDetails = (props: BadgeDetailsProps) => {
     <span class={styles['details']}>
       <strong>{description().title}</strong>
       <span>{description().text}</span>
-      <span class={styles['rarity']} data-rarity={props.badge.rarity}>
-        {props.badge.rarity}, owned by {props.badge.ownerCount}
-      </span>
+      <b class={styles['rarity']} data-rarity={props.badge.rarity}>
+        {props.badge.rarity} badge
+      </b>
+      <span class={styles['owners']}>Owned by {props.badge.ownerCount}</span>
     </span>
   );
 };

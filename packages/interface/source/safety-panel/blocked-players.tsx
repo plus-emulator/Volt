@@ -13,7 +13,7 @@ interface BlockedPlayerProps extends BlockedPlayersProps {
   readonly accountId: number;
 }
 
-const ROW_HEIGHT = 48;
+const ROW_HEIGHT = 46;
 
 const BlockedPlayer = (props: BlockedPlayerProps) => {
   const names = followSource(props.controls.blockList, ({ namesById }) => namesById);

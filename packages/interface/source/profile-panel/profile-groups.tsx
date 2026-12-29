@@ -10,16 +10,20 @@ interface ProfileGroupsProps {
 }
 
 export const ProfileGroups = (props: ProfileGroupsProps) => (
-  <Show when={props.groups.length > 0}>
-    <h3 class={styles['heading']}>Groups</h3>
-    <ul class={styles['groups']}>
-      <For each={props.groups}>
-        {(group) => (
-          <li>
-            <GroupLink group={group} note={group.isFavourite ? 'Favourite group' : ''} controls={props.controls} />
-          </li>
-        )}
-      </For>
-    </ul>
-  </Show>
+  <section class={styles['groups']}>
+    <span>
+      <b>Groups:</b> {props.groups.length}
+    </span>
+    <Show when={props.groups.length > 0} fallback={<span>No group memberships</span>}>
+      <ul class={styles['groupList']}>
+        <For each={props.groups}>
+          {(group) => (
+            <li>
+              <GroupLink group={group} note={group.isFavourite ? 'Favourite group' : ''} controls={props.controls} />
+            </li>
+          )}
+        </For>
+      </ul>
+    </Show>
+  </section>
 );

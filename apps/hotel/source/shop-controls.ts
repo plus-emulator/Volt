@@ -37,7 +37,7 @@ export const createShopControls = (
     loadDescriber,
     loadOfferTitles: createTitleLoader('shop-offer-ids.txt'),
     loadPetNames,
-    loadFurniturePainter: stage.loadFurniturePainter,
+    loadFurniturePainter: stage.building.loadFurniturePainter,
     view: stage.view,
   });
   const { questions } = contributions;

@@ -18,11 +18,12 @@ export const GroupRoomField = (props: GroupRoomFieldProps) => {
         fallback={<p class={styles['hint']}>You need a room of your own that has no group yet.</p>}
       >
         <SelectField
-          title="Group room, which you cannot change later"
+          title="Choose a homeroom for Your Group"
           options={props.rooms.map(({ id, name }) => ({ value: id, title: name }))}
           value={props.chosenId}
           onChange={props.onChoose}
         />
+        <p class={styles['hint']}>Choose your Group's homeroom carefully: it cannot be changed later.</p>
       </Show>
       <Show when={chosenRoom()?.hasRightsHolders}>
         <p class={styles['hint']}>Players with rights in this room lose them.</p>

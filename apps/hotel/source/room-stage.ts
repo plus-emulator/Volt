@@ -48,7 +48,6 @@ export interface RoomStage {
   readonly building: BuildingControls;
   readonly contents: ContentsControls;
   readonly lighting: RoomLighting;
-  readonly loadFurniturePainter: FurniturePainterLoader;
   readonly picking: RoomPicking;
   readonly selection: SelectionControls;
   readonly view: RoomView;
@@ -69,7 +68,7 @@ const createPainterLoader =
   };
 
 export const createRoomStage = (sources: StageSources): RoomStage => {
-  const { artSources, inventory, loadDescriber, room, session } = sources;
+  const { artSources, inventory, room, session } = sources;
   const [panelRequest, setPanelRequest] = createSignal<PanelRequest>();
   const art = new RoomArt(artSources);
   const { roomCanvas, view } = createRoomView(room, art);
@@ -93,14 +92,13 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
     select: (owner) => selection.select(owner),
   });
   return {
-    building: createBuildingControls({ inventory, session, builder, user, loadDescriber }),
+    building: createBuildingControls({ ...sources, builder, user, loadFurniturePainter: createPainterLoader(art) }),
     followLink,
     openPanel,
     panelRequest,
     furnitureSounds: scene.furnitureSounds,
     contents: createContentsControls({ ...sources, scene, user, openPanel }),
     lighting: scene,
-    loadFurniturePainter: createPainterLoader(art),
     picking: picker,
     selection,
     view,

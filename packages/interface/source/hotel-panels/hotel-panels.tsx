@@ -1,6 +1,5 @@
 import type { Player, Room, RoomVisit } from '@volt/world';
 import { type Accessor, lazy, Loading, Show } from 'solid-js';
-import type { AvatarControls } from '../avatar-controls.ts';
 import type { BadgeControls } from '../badge-controls.ts';
 import type { BuildingControls } from '../building-controls.ts';
 import type { CameraControls } from '../camera-controls.ts';
@@ -20,6 +19,7 @@ import type { ProfileControls } from '../profile-controls.ts';
 import type { ProgressControls } from '../progress-controls.ts';
 import type { SafetyControls } from '../safety-controls.ts';
 import type { StaffControls } from '../staff-controls.ts';
+import type { RoomSelection } from '../room-selection.ts';
 import type { RoomView } from '../room-view.ts';
 import { PurseCard } from '../purse-card/purse-card.tsx';
 import { HotelToolbar } from './hotel-toolbar.tsx';
@@ -37,7 +37,6 @@ import { RoomPanels } from './room-panels.tsx';
 const NavigatorPanel = lazy(() => import('../navigator-panel/navigator-panel.tsx'), { export: 'NavigatorPanel' });
 
 interface HotelPanelsProps {
-  readonly avatar: AvatarControls;
   readonly badges: BadgeControls;
   readonly building: BuildingControls;
   readonly camera: CameraControls;
@@ -59,6 +58,7 @@ interface HotelPanelsProps {
   readonly room: Room;
   readonly safety: SafetyControls;
   readonly staff: StaffControls;
+  readonly selection: RoomSelection;
   readonly shop: CatalogueControls;
   readonly canBuild: boolean;
   readonly view: RoomView;

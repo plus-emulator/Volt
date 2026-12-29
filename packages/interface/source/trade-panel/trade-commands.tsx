@@ -20,19 +20,28 @@ const ConfirmButton = (props: ConfirmButtonProps) => {
   const countdown = setInterval(() => setSecondsLeft((seconds) => Math.max(0, seconds - 1)), 1000);
   onCleanup(() => clearInterval(countdown));
   return (
-    <PushButton isDisabled={props.hasConfirmed || secondsLeft() > 0} onPress={props.onConfirm}>
-      {secondsLeft() > 0 ? `Confirm in ${secondsLeft()}` : 'Confirm trade'}
+    <PushButton isMainAction isDisabled={props.hasConfirmed || secondsLeft() > 0} onPress={props.onConfirm}>
+      {secondsLeft() > 0 ? `Please wait... ${secondsLeft()}` : 'Confirm'}
     </PushButton>
   );
 };
 
 export const TradeCommands = (props: TradeCommandsProps) => (
-  <Switch fallback={<PushButton onPress={() => props.commands.accept()}>Accept</PushButton>}>
-    <Match when={props.isAwaitingConfirmation}>
-      <ConfirmButton hasConfirmed={props.hasAccepted} onConfirm={() => props.commands.confirm()} />
-    </Match>
-    <Match when={props.hasAccepted}>
-      <PushButton onPress={() => props.commands.reconsider()}>Change offer</PushButton>
-    </Match>
-  </Switch>
+  <>
+    <Switch
+      fallback={
+        <PushButton isMainAction onPress={() => props.commands.accept()}>
+          Accept trade
+        </PushButton>
+      }
+    >
+      <Match when={props.isAwaitingConfirmation}>
+        <ConfirmButton hasConfirmed={props.hasAccepted} onConfirm={() => props.commands.confirm()} />
+      </Match>
+      <Match when={props.hasAccepted}>
+        <PushButton onPress={() => props.commands.reconsider()}>Modify trade</PushButton>
+      </Match>
+    </Switch>
+    <PushButton onPress={() => props.commands.cancel()}>Cancel</PushButton>
+  </>
 );

@@ -1,37 +1,33 @@
 @layer components {
   .group {
+    inline-size: 26.75rem;
+    max-inline-size: 100%;
+  }
+
+  .page {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
     box-sizing: border-box;
-    inline-size: 25rem;
-    max-inline-size: 100%;
-    block-size: 34rem;
-    max-block-size: calc(100dvb - 11rem);
+    block-size: 32rem;
+    max-block-size: calc(100dvb - 10rem);
     padding: 0.5rem;
   }
 
-  .page {
-    flex: 1;
-    display: grid;
-    align-content: start;
-    gap: 0.5rem;
-    min-block-size: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
-
-  .summary {
+  .heading {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-  }
+    justify-content: space-between;
+    gap: 0.5rem;
 
-  .words {
-    display: grid;
-    gap: 0.125rem;
-    min-inline-size: 0;
-    overflow-wrap: anywhere;
+    & > button {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    & > strong {
+      flex: none;
+    }
   }
 
   .text {
@@ -89,7 +85,7 @@
     display: flex;
     flex: 1 1 9rem;
     min-inline-size: 0;
-    min-block-size: 2.75rem;
+    min-block-size: max(2.1875rem, var(--size-control));
     padding: 0;
     border: 0;
     background: none;
@@ -113,6 +109,5 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
-    min-block-size: 2.75rem;
   }
 }

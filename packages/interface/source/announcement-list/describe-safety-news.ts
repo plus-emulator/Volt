@@ -3,7 +3,7 @@ import type { ReportNews, ReportVerdict } from '@volt/world';
 const REPORT_NEWS_MESSAGES: Readonly<Record<ReportNews, string>> = {
   sent: 'Your report is on its way to the hotel staff.',
   tooSoon: 'You sent a report a moment ago. Wait a minute before you send another.',
-  alreadyWaiting: 'Not sent: your last report still waits. Withdraw it under Safety to send another.',
+  alreadyWaiting: 'Not sent: your last call for help still waits. Delete it under Help to send another.',
   withdrawn: 'You withdrew your report.',
 };
 

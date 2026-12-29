@@ -34,7 +34,9 @@ export const QuestionCard = (props: QuestionCardProps) => {
           <Show when={declineTitle}>
             <PushButton onPress={close}>{declineTitle}</PushButton>
           </Show>
-          <PushButton onPress={() => onAnswer(answer())}>{acceptTitle}</PushButton>
+          <PushButton isMainAction onPress={() => onAnswer(answer())}>
+            {acceptTitle}
+          </PushButton>
         </>
       )}
     </DialogCard>

@@ -1,12 +1,11 @@
 import type { RoomView } from '@volt/interface';
 import { type Point, projectPosition, RoomScene } from '@volt/scene';
 import { type Camera, RoomRenderer } from '@volt/webgl';
-import { findPlayerAvatar, type Position, type Room, type Viewpoint } from '@volt/world';
+import type { Avatar, Position, Room, Viewpoint } from '@volt/world';
 import { DrawSchedule } from './draw-schedule.ts';
+import { findHeadHeight } from './find-head-height.ts';
 import { locateViewpoint } from './locate-viewpoint.ts';
 import type { RoomArt } from './room-art.ts';
-
-const HEAD_HEIGHT = 92;
 
 export class RoomCanvas {
   readonly element = document.createElement('canvas');
@@ -89,10 +88,10 @@ export class RoomCanvas {
     return { x: x * this.#cssPixelsPerPixel, y: y * this.#cssPixelsPerPixel };
   }
 
-  readonly followAvatar: RoomView['followAvatar'] = (playerId, onMove) => {
+  readonly followAvatar: RoomView['followAvatar'] = (avatar, onMove) => {
     let shownHead: Point | undefined;
     const follow = (): void => {
-      const head = this.#locateHead(playerId);
+      const head = this.#locateHead(avatar);
       if (head?.x !== shownHead?.x || head?.y !== shownHead?.y) onMove(head);
       shownHead = head;
     };
@@ -101,14 +100,14 @@ export class RoomCanvas {
     return () => this.#followers.delete(follow);
   };
 
-  #locateHead(playerId: number): Point | undefined {
-    const avatar = findPlayerAvatar(this.#room.avatars, playerId);
+  #locateHead({ accountId, kind }: Pick<Avatar, 'accountId' | 'kind'>): Point | undefined {
+    const avatar = this.#room.avatars.values().find((other) => other.kind === kind && other.accountId === accountId);
     const point = avatar && this.scene.findAvatarPoint(avatar.roomIndex);
     if (!point) return undefined;
     const camera = this.#placeCamera();
     return {
       x: (point.x + camera.x) * this.#cssPixelsPerPixel,
-      y: (point.y + camera.y - HEAD_HEIGHT) * this.#cssPixelsPerPixel,
+      y: (point.y + camera.y - findHeadHeight(avatar)) * this.#cssPixelsPerPixel,
     };
   }
 

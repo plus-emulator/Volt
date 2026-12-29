@@ -1,5 +1,5 @@
 import { For } from 'solid-js';
-import styles from './badge-editor.module.css';
+import styles from './position-grid.module.css';
 
 interface PositionGridProps {
   readonly position: number;

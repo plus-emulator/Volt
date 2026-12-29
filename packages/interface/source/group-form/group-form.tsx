@@ -1,40 +1,34 @@
 import type { GroupDraft } from '@volt/world';
-import { createMemo, createSignal, type Element as SolidElement, Match, Switch } from 'solid-js';
+import { createMemo, type Element as SolidElement, Match, Switch } from 'solid-js';
 import type { GroupControls } from '../group-controls.ts';
-import { TabBar } from '../tab-bar/tab-bar.tsx';
 import { BadgeEditor } from './badge-editor.tsx';
-import { GroupBanner } from './group-banner.tsx';
 import { GroupColorFields } from './group-color-fields.tsx';
-import { GroupIdentityFields } from './group-identity-fields.tsx';
+import type { GroupFormPage } from './group-form-page.ts';
 import styles from './group-form.module.css';
+import { GroupIdentityFields } from './group-identity-fields.tsx';
+import { GroupLookPreview } from './group-look-preview.tsx';
 
 interface GroupFormProps {
   readonly draft: GroupDraft;
-  readonly controls: GroupControls;
+  readonly page: GroupFormPage;
+  readonly controls: Pick<GroupControls, 'loadBadgeImage' | 'loadBadgeKit'>;
+  readonly roomField?: SolidElement;
   readonly children: SolidElement;
   readonly onChange: (change: Partial<GroupDraft>) => void;
 }
 
-const PAGES = [
-  { value: 'details', title: 'Details' },
-  { value: 'badge', title: 'Badge' },
-  { value: 'colors', title: 'Colours' },
-] as const;
-
 export const GroupForm = (props: GroupFormProps) => {
   const badgeKit = createMemo(() => props.controls.loadBadgeKit());
-  const [page, setPage] = createSignal<(typeof PAGES)[number]['value']>('details');
   return (
     <div class={styles['form']}>
-      <GroupBanner badgeKit={badgeKit()} draft={props.draft} loadBadgeImage={props.controls.loadBadgeImage} />
-      <TabBar tabs={PAGES} chosen={page()} onChoose={setPage} />
+      <GroupLookPreview badgeKit={badgeKit()} draft={props.draft} loadBadgeImage={props.controls.loadBadgeImage} />
       <div class={styles['fields']}>
-        <Switch>
-          <Match when={page() === 'details'}>
+        <Switch fallback={props.children}>
+          <Match when={props.page === 'identity'}>
             <GroupIdentityFields draft={props.draft} onChange={props.onChange} />
-            {props.children}
+            {props.roomField}
           </Match>
-          <Match when={page() === 'badge'}>
+          <Match when={props.page === 'badge'}>
             <BadgeEditor
               badgeKit={badgeKit()}
               pieces={props.draft.badgePieces}
@@ -42,7 +36,7 @@ export const GroupForm = (props: GroupFormProps) => {
               onChange={(badgePieces) => props.onChange({ badgePieces })}
             />
           </Match>
-          <Match when={page() === 'colors'}>
+          <Match when={props.page === 'colors'}>
             <GroupColorFields badgeKit={badgeKit()} draft={props.draft} onChange={props.onChange} />
           </Match>
         </Switch>

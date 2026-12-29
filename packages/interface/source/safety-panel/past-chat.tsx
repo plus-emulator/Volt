@@ -13,7 +13,7 @@ interface PastChatProps {
   readonly player: Player;
 }
 
-const ROW_HEIGHT = 60;
+const ROW_HEIGHT = 48;
 
 export const PastChat = (props: PastChatProps) => {
   const [query, setQuery] = createSignal('');

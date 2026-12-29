@@ -1,67 +1,56 @@
-import type { GroupAccess, GroupRole } from '@volt/world';
 import { Show } from 'solid-js';
-import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
-import { describeDate } from '../describe-time.ts';
+import { countMembers } from '../count-members.ts';
 import { PushButton } from '../push-button/push-button.tsx';
+import { GroupCard } from './group-card.tsx';
+import { GroupFooter } from './group-footer.tsx';
+import { GroupHeader } from './group-header.tsx';
+import type { GroupPanelPage } from './group-panel-page.ts';
 import type { GroupPanelProps } from './group-panel-props.ts';
-import styles from './group-panel.module.css';
-import { MembershipButtons } from './membership-buttons.tsx';
+import styles from './group-summary.module.css';
+import { JoinButton } from './join-button.tsx';
 
-const ACCESS_TEXTS: Readonly<Record<GroupAccess, string>> = {
-  open: 'Everyone can join.',
-  request: 'New members need permission.',
-  closed: 'New members need an invitation.',
-};
+interface GroupSummaryProps extends GroupPanelProps {
+  readonly onOpenPage: (page: GroupPanelPage) => void;
+}
 
-const ROLE_TEXTS: Readonly<Record<GroupRole, string>> = {
-  none: 'You are not a member.',
-  requested: 'You asked to join.',
-  invited: 'You are invited.',
-  member: 'You are a member.',
-  administrator: 'You are an administrator.',
-  owner: 'You own this group.',
-};
+const describeMembers = ({ memberCount, requestCount }: GroupPanelProps['details']): string =>
+  requestCount > 0 ? `${countMembers(memberCount)}, ${requestCount} pending` : countMembers(memberCount);
 
-export const GroupSummary = (props: GroupPanelProps) => {
+export const GroupSummary = (props: GroupSummaryProps) => {
   const openForum = (): void => {
     props.controls.forums.commands.open(props.details.id);
     props.controls.openGroup.close();
   };
   return (
-    <div class={styles['page']}>
-      <div class={styles['summary']}>
-        <GroupBadgeImage code={props.details.badge} loadBadgeImage={props.controls.loadBadgeImage} />
-        <div class={styles['words']}>
-          <strong>{props.details.name}</strong>
-          <span>
-            {props.details.memberCount} of {props.details.capacity} members
-          </span>
+    <div class={styles['summary']}>
+      <GroupHeader details={props.details} loadBadgeImage={props.controls.loadBadgeImage}>
+        <Show when={props.details.role === 'owner'}>
+          <PushButton onPress={() => props.onOpenPage('settings')}>Manage</PushButton>
+        </Show>
+      </GroupHeader>
+      <div class={styles['body']}>
+        <Show when={props.details.description}>
+          {(description) => <p class={styles['description']}>{description()}</p>}
+        </Show>
+        <div class={styles['actions']}>
+          <Show when={props.details.roomId > 0}>
+            <PushButton isMainAction onPress={() => props.onEnterRoom(props.details.roomId)}>
+              Go to homeroom
+            </PushButton>
+          </Show>
+          <Show when={props.details.canInvite}>
+            <PushButton onPress={() => props.onOpenPage('invitation')}>Invite friends</PushButton>
+          </Show>
+          <JoinButton details={props.details} onJoin={props.controls.commands.join} />
         </div>
+        <div class={styles['actions']}>
+          <GroupCard title="Members" note={describeMembers(props.details)} onOpen={() => props.onOpenPage('members')} />
+          <Show when={props.details.hasForum}>
+            <GroupCard title="Forum" note="Discussions" onOpen={openForum} />
+          </Show>
+        </div>
+        <GroupFooter {...props} />
       </div>
-      <p class={styles['text']}>{props.details.description}</p>
-      <p class={styles['text']}>
-        <Show when={props.details.foundedOn} fallback={<>Founded by {props.details.ownerName}.</>}>
-          {(date) => (
-            <>
-              Founded by {props.details.ownerName} on {describeDate(date())}.
-            </>
-          )}
-        </Show>{' '}
-        {ACCESS_TEXTS[props.details.access]}{' '}
-        {props.details.canMembersDecorate ? 'Members can decorate the group room.' : ''}
-      </p>
-      <div class={styles['buttons']}>
-        <Show when={props.details.roomId > 0}>
-          <PushButton onPress={() => props.onEnterRoom(props.details.roomId)}>
-            Go to {props.details.roomName}
-          </PushButton>
-        </Show>
-        <Show when={props.details.hasForum}>
-          <PushButton onPress={openForum}>Open the forum</PushButton>
-        </Show>
-      </div>
-      <p class={styles['text']}>{ROLE_TEXTS[props.details.role]}</p>
-      <MembershipButtons {...props} />
     </div>
   );
 };

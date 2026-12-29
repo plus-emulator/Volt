@@ -27,16 +27,16 @@ export const HorseCommands = (props: HorseCommandsProps) => {
             </PushButton>
           }
         >
-          <PushButton onPress={() => care.dismount(horseId())}>Get off</PushButton>
+          <PushButton onPress={() => care.dismount(horseId())}>Dismount</PushButton>
         </Show>
       </Show>
       <Show when={props.isOwn}>
         <PushButton onPress={() => care.toggleRidingPolicy(horseId())}>
-          {props.condition.canEveryoneRide ? 'Only I may ride' : 'Let everyone ride'}
+          {props.condition.canEveryoneRide ? 'Allow only owner to ride' : 'Allow anyone to ride'}
         </PushButton>
         <Show when={props.condition.hasSaddle}>
           <PushButton isDisabled={props.horse.isRidden} onPress={() => care.takeOffSaddle(horseId())}>
-            Take off saddle
+            Remove Saddle
           </PushButton>
         </Show>
       </Show>

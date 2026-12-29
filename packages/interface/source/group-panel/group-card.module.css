@@ -1,0 +1,38 @@
+@layer components {
+  .card {
+    position: relative;
+    display: grid;
+    align-content: center;
+    gap: 0.125rem;
+    min-block-size: 3rem;
+    padding: 0.25rem 1.75rem 0.25rem 0.75rem;
+    border: 0;
+    border-radius: 0.375rem;
+    background: #f6f6f0;
+    color: #303b3f;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+
+    &::after {
+      position: absolute;
+      inset-block-start: calc(50% - 0.75rem);
+      inset-inline-end: 0.75rem;
+      color: #647b7e;
+      font-size: 1.125rem;
+      content: "›";
+    }
+
+    &:hover {
+      background: var(--color-field-hovered);
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+    }
+  }
+
+  .note {
+    color: var(--color-placeholder);
+  }
+}

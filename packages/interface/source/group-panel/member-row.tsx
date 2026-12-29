@@ -12,10 +12,11 @@ interface MemberRowProps extends GroupPanelProps {
 }
 
 const describeMember = ({ memberSince, role }: GroupMember): string => {
-  if (role === 'requested') return 'Asks to join';
+  if (role === 'requested') return 'Membership requested';
   if (role === 'invited') return `Invited on ${memberSince}`;
-  const title = { owner: 'Owner', administrator: 'Administrator', member: 'Member', none: '' }[role];
-  return memberSince === '' ? title : `${title} since ${memberSince}`;
+  const title = { owner: 'Group owner', administrator: 'Administrator', member: 'Member', none: '' }[role];
+  if (role === 'member') return `Joined ${memberSince}`;
+  return memberSince === '' ? title : `${title}, joined ${memberSince}`;
 };
 
 export const MemberRow = (props: MemberRowProps) => {

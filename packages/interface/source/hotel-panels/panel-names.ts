@@ -10,7 +10,6 @@ export type PanelName =
   | 'habbicons'
   | 'progress'
   | 'earnings'
-  | 'actions'
   | 'safety'
   | 'room'
   | 'settings'

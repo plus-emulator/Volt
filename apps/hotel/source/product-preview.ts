@@ -41,6 +41,7 @@ const placeOnFloor = ({ typeId, variant }: StagedProduct, groupLook: GroupLook |
 const hangOnWall = (typeId: number, state: string): WallFurniture => ({
   id: SHOWN_ID,
   typeId,
+  ownerId: PLAIN_FURNITURE.ownerId,
   state,
   spot: { side: 'right', x: 1, y: -1, stepsAcross: 16, stepsDown: 64 },
 });

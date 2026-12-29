@@ -31,7 +31,7 @@ export const openPlugins = async (sources: PluginSources): Promise<void> => {
     contributions,
     loadFurnitureType: async (className) =>
       (await names).floor.entries().find(([, name]) => name.className === className)?.[0],
-    loadFurniturePainter: stage.loadFurniturePainter,
+    loadFurniturePainter: stage.building.loadFurniturePainter,
     badgeControls: controls.badges,
     loadFurnitureDescriber: loadDescriber,
     loadFurnitureSearch,

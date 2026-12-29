@@ -13,7 +13,7 @@ const LONGEST_DESCRIPTION = 255;
 
 export const GroupIdentityFields = (props: GroupIdentityFieldsProps) => (
   <>
-    <LabelledField title="Name">
+    <LabelledField title="Name of Your Group:">
       <TextField
         type="text"
         label="Name of the group"
@@ -22,7 +22,7 @@ export const GroupIdentityFields = (props: GroupIdentityFieldsProps) => (
         onInput={(name) => props.onChange({ name })}
       />
     </LabelledField>
-    <LabelledField title="Description">
+    <LabelledField title="Give Your Group a Description">
       <LongTextField
         label="Description of the group"
         text={props.draft.description}

@@ -1,53 +1,63 @@
 import type { Avatar } from '@volt/world';
-import { Show } from 'solid-js';
-import type { PetCare } from '../companion-controls.ts';
+import { Loading, Show } from 'solid-js';
+import { BadgeRow } from '../badge-row/badge-row.tsx';
+import { FigureImage } from '../figure-image/figure-image.tsx';
+import { GroupBadgeButton } from '../group-badge-button/group-badge-button.tsx';
 import type { PeopleControls } from '../people-controls.ts';
-import { PushButton } from '../push-button/push-button.tsx';
-import type { RoomView } from '../room-view.ts';
 import { RelationshipList } from '../relationship-list/relationship-list.tsx';
+import type { RoomView } from '../room-view.ts';
 import { SelectionCard } from '../selection-card/selection-card.tsx';
-import { TargetButtons } from '../target-buttons/target-buttons.tsx';
-import { AvatarSummary } from './avatar-summary.tsx';
-import { DismountButton } from './dismount-button.tsx';
-import { PlayerCommands } from './player-commands.tsx';
+import styles from './avatar-card.module.css';
+import { MottoField } from './motto-field.tsx';
 
 interface AvatarCardProps {
   readonly target: Avatar;
+  readonly isOwnAvatar: boolean;
   readonly people: PeopleControls;
-  readonly care: PetCare;
-  readonly view: RoomView;
+  readonly loadFigureImage: RoomView['loadFigureImage'];
   readonly onClose: () => void;
 }
 
 export const AvatarCard = (props: AvatarCardProps) => {
-  const isOwnAvatar = () => props.target.accountId === props.people.player.details?.id;
+  const { avatar, badges, groups, profile } = props.people;
+  const openProfile = (): void => profile.open(props.target.accountId);
   return (
     <SelectionCard
       label="Selected avatar"
-      summary={
-        <>
-          <AvatarSummary
-            avatar={props.target}
-            badges={props.people.badges}
-            groups={props.people.groups}
-            isOwnAvatar={isOwnAvatar()}
-            loadFigureImage={props.view.loadFigureImage}
-            onChangeMotto={props.people.avatar.changeMotto}
-          />
-          <RelationshipList
-            accountId={props.target.accountId}
-            controls={props.people.profile}
-            loadPortrait={props.view.loadPortrait}
-          />
-        </>
+      title={
+        <button class={styles['name']} type="button" title="Click to view profile" onClick={openProfile}>
+          {props.target.name}
+        </button>
       }
       onClose={props.onClose}
     >
-      <PushButton onPress={() => props.people.profile.open(props.target.accountId)}>Profile</PushButton>
-      <Show when={!isOwnAvatar()} fallback={<DismountButton people={props.people} care={props.care} />}>
-        <PlayerCommands people={props.people} target={props.target} />
-      </Show>
-      <TargetButtons buttons={props.people.contributions.buttons.avatar} target={props.target} />
+      <div class={styles['looks']}>
+        <button class={styles['portrait']} type="button" aria-label="Open profile" onClick={openProfile}>
+          <Loading>
+            <FigureImage avatar={props.target} loadFigureImage={props.loadFigureImage} />
+          </Loading>
+        </button>
+        <div class={styles['badges']}>
+          <BadgeRow accountId={props.target.accountId} controls={badges}>
+            <Show when={props.target.groupName}>
+              {(name) => (
+                <span class={styles['group']}>
+                  <GroupBadgeButton groupId={props.target.groupId} title={name()} controls={groups} />
+                </span>
+              )}
+            </Show>
+          </BadgeRow>
+        </div>
+      </div>
+      <div>
+        <Show when={props.isOwnAvatar} fallback={<p class={styles['motto']}>{props.target.motto}</p>}>
+          <MottoField motto={props.target.motto} onChange={avatar.changeMotto} />
+        </Show>
+      </div>
+      <p class={styles['score']}>
+        Achievement score: <span>{props.target.achievementScore}</span>
+      </p>
+      <RelationshipList accountId={props.target.accountId} controls={profile} />
     </SelectionCard>
   );
 };

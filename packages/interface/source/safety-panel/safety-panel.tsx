@@ -18,16 +18,17 @@ interface SafetyPanelProps {
 type Tab = 'chat' | 'report' | 'blocked';
 
 const TABS: readonly SelectOption<Tab>[] = [
-  { value: 'chat', title: 'Past chat' },
-  { value: 'report', title: 'Your report' },
+  { value: 'chat', title: 'Chat history' },
+  { value: 'report', title: 'My reports' },
   { value: 'blocked', title: 'Blocked players' },
 ];
 
 export const SafetyPanel = (props: SafetyPanelProps) => {
   const [tab, setTab] = createSignal<Tab>('chat');
   return (
-    <Panel title="Safety" onClose={props.onClose}>
+    <Panel title="Help" onClose={props.onClose}>
       <div class={styles['safety']}>
+        <strong class={styles['title']}>How can we help you?</strong>
         <TabBar tabs={TABS} chosen={tab()} onChoose={setTab} />
         <div class={styles['page']}>
           <Switch>

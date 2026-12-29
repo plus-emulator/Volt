@@ -1,18 +1,34 @@
 @layer components {
-  .fact {
-    margin: 0;
-    font-size: 0.8125rem;
-  }
-
-  .meters {
+  .facts {
     display: grid;
-    grid-template-columns: auto minmax(4rem, 1fr) auto;
-    align-items: center;
-    gap: 0.125rem 0.5rem;
-    font-size: 0.8125rem;
+    gap: 0.25rem;
+    text-align: center;
   }
 
-  .meter {
-    inline-size: 100%;
+  .level {
+    font-size: var(--font-size-body);
+  }
+
+  .gauge {
+    --gauge-color: #3f8a3c;
+
+    display: grid;
+    gap: 0.0625rem;
+
+    &[data-look="happiness"] {
+      --gauge-color: #3a87a8;
+    }
+
+    &[data-look="experience"] {
+      --gauge-color: #6c56b5;
+    }
+  }
+
+  .bar {
+    block-size: 1rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: 0.5rem;
+    background: linear-gradient(to right, var(--gauge-color) calc(var(--share) * 100%), #555 calc(var(--share) * 100%));
+    line-height: 1rem;
   }
 }

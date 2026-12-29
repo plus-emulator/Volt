@@ -1,7 +1,7 @@
 import type { GroupAccess, GroupManagement } from '@volt/world';
-import { Show } from 'solid-js';
+import { For, Show } from 'solid-js';
 import { CheckField } from '../check-field/check-field.tsx';
-import { SelectField, type SelectOption } from '../select-field/select-field.tsx';
+import styles from './group-rules.module.css';
 
 type Rules = Pick<GroupManagement, 'access' | 'canMembersDecorate' | 'canAdministratorsInvite'>;
 
@@ -10,31 +10,45 @@ interface GroupRulesProps {
   readonly onChange: (change: Partial<Rules>) => void;
 }
 
-const ACCESS_OPTIONS: readonly SelectOption<GroupAccess>[] = [
-  { value: 'open', title: 'Everyone' },
-  { value: 'request', title: 'Players with permission' },
-  { value: 'closed', title: 'Only invited players' },
+const ACCESS_CHOICES: readonly { readonly value: GroupAccess; readonly title: string; readonly help: string }[] = [
+  { value: 'open', title: 'Regular', help: 'Anyone can join.' },
+  { value: 'request', title: 'Exclusive', help: 'Group Admins can approve membership requests.' },
+  { value: 'closed', title: 'Private', help: 'Only invited players can join.' },
 ];
 
 export const GroupRules = (props: GroupRulesProps) => (
   <>
-    <SelectField
-      title="Who can join"
-      options={ACCESS_OPTIONS}
-      value={props.rules.access}
-      onChange={(access) => props.onChange({ access })}
-    />
-    <CheckField
-      title="Members can decorate the group room"
-      isChecked={props.rules.canMembersDecorate}
-      onChange={(canMembersDecorate) => props.onChange({ canMembersDecorate })}
-    />
-    <Show when={props.rules.access === 'closed'}>
+    <h3 class={styles['heading']}>Group Type</h3>
+    <fieldset class={styles['choices']} aria-label="Group Type">
+      <For each={ACCESS_CHOICES}>
+        {({ help, title, value }) => (
+          <label class={styles['choice']}>
+            <input
+              type="radio"
+              name="group-access"
+              checked={props.rules.access === value}
+              onChange={() => props.onChange({ access: value })}
+            />
+            <b>{title}</b>
+            <span class={styles['help']}>{help}</span>
+          </label>
+        )}
+      </For>
+      <Show when={props.rules.access === 'closed'}>
+        <CheckField
+          title="Admins can invite players"
+          isChecked={props.rules.canAdministratorsInvite}
+          onChange={(canAdministratorsInvite) => props.onChange({ canAdministratorsInvite })}
+        />
+      </Show>
+    </fieldset>
+    <h3 class={styles['heading']}>Group rights</h3>
+    <div class={styles['choices']}>
       <CheckField
-        title="Administrators can invite players"
-        isChecked={props.rules.canAdministratorsInvite}
-        onChange={(canAdministratorsInvite) => props.onChange({ canAdministratorsInvite })}
+        title="All group members can decorate the homeroom"
+        isChecked={props.rules.canMembersDecorate}
+        onChange={(canMembersDecorate) => props.onChange({ canMembersDecorate })}
       />
-    </Show>
+    </div>
   </>
 );

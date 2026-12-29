@@ -10,8 +10,10 @@ export interface ScreenPoint {
   readonly y: number;
 }
 
+export type FollowedAvatar = Pick<Avatar, 'accountId' | 'kind'>;
+
 export interface RoomView {
-  readonly followAvatar: (playerId: number, onMove: (head: ScreenPoint | undefined) => void) => () => void;
+  readonly followAvatar: (avatar: FollowedAvatar, onMove: (head: ScreenPoint | undefined) => void) => () => void;
   readonly cameraShift: () => ScreenPoint;
   readonly locatePosition: (position: Position) => ScreenPoint;
   readonly locateSpeaker: (roomIndex: number) => number;

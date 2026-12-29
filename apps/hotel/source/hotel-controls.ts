@@ -38,9 +38,10 @@ const createSafetyControls = ({ session, settings, world }: ControlSources): Hot
   loadTopicTexts: () => loadMessageTexts(`${settings.assetUrl}/packed/report-topics.txt`),
 });
 
-const createProfileControls = ({ session, world }: ControlSources): HotelControls['profile'] => ({
+const createProfileControls = ({ session, stage, world }: ControlSources): HotelControls['profile'] => ({
   profile: world.profile,
   open: session.profile.open,
+  changeLooks: () => stage.openPanel('figure'),
   requestRelationships: session.profile.requestRelationships,
 });
 

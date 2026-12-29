@@ -1,0 +1,16 @@
+@layer components {
+  .band {
+    display: grid;
+    gap: 0.125rem;
+    margin: -0.75rem -0.75rem 0;
+    padding: 0.625rem 1.875rem;
+    border-block-end: 0.0625rem solid #000;
+    background: #5b6d79;
+    color: var(--color-text-on-backdrop);
+    overflow-wrap: anywhere;
+  }
+
+  .name {
+    font-size: 1.25rem;
+  }
+}

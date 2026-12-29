@@ -1,0 +1,32 @@
+@layer components {
+  .positions {
+    --cell-size: 0.875rem;
+
+    display: grid;
+    grid-template-columns: repeat(3, var(--cell-size));
+    grid-auto-rows: var(--cell-size);
+    gap: 0.125rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    @media (pointer: coarse) or (width < 30rem) {
+      --cell-size: 1.75rem;
+    }
+  }
+
+  .position {
+    padding: 0;
+    border: 0.0625rem solid #8a8b80;
+    background: var(--color-field);
+    cursor: pointer;
+
+    &[aria-pressed="true"] {
+      background: var(--color-panel-header);
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+    }
+  }
+}

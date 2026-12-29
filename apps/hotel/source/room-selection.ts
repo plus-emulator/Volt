@@ -1,6 +1,6 @@
 import type { RoomSelection as SelectionControls, SelectedFurniture } from '@volt/interface';
 import type { SpriteOwner } from '@volt/scene';
-import type { Avatar, FurnitureReference, Room } from '@volt/world';
+import { type Avatar, findPlayerAvatar, type FurnitureReference, type Room } from '@volt/world';
 import { type Accessor, createSignal, type Setter } from 'solid-js';
 
 export class RoomSelection implements SelectionControls {
@@ -29,11 +29,17 @@ export class RoomSelection implements SelectionControls {
 
   readonly deselect = (): void => this.select(undefined);
 
+  readonly selectPlayer = (playerId: number): void => {
+    const avatar = findPlayerAvatar(this.#room.avatars, playerId);
+    this.select(avatar && { kind: 'avatar', roomIndex: avatar.roomIndex });
+  };
+
   #describeFurniture({ id, kind }: FurnitureReference): SelectedFurniture | undefined {
     const furniture = this.#room.findFurniture({ id, kind });
     if (!furniture) return undefined;
     const groupId = 'groupLook' in furniture ? furniture.groupLook?.id : undefined;
-    return { id, kind, typeId: furniture.typeId, groupId };
+    const { ownerId, state, typeId } = furniture;
+    return { id, kind, typeId, state, groupId, ownerId, ownerName: this.#room.furnitureOwners.findName(ownerId) };
   }
 
   #dropRemovedFurniture(): void {

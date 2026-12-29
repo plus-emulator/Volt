@@ -15,7 +15,7 @@ const PUBLIC_FILTERS: readonly SelectOption<MemberFilter>[] = [
 ];
 const ADMINISTRATOR_FILTERS: readonly SelectOption<MemberFilter>[] = [
   ...PUBLIC_FILTERS,
-  { value: 'requested', title: 'Requests to join' },
+  { value: 'requested', title: 'Membership requests' },
   { value: 'invited', title: 'Invited players' },
 ];
 
@@ -43,7 +43,7 @@ export const MemberBrowser = (props: GroupPanelProps) => {
           value={filter()}
           onChange={setFilter}
         />
-        <TextField type="search" label="Name of a member" onInput={setQuery} />
+        <TextField type="search" label="Search members" onInput={setQuery} />
       </div>
       <Show when={shownPage()} fallback={<p class={styles['text']}>Loading members…</p>}>
         {(page) => (

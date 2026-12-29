@@ -1,4 +1,4 @@
-import type { BuildingControls, FurnitureDescriber } from '@volt/interface';
+import type { BuildingControls, FurnitureDescriber, FurniturePainterLoader } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
 import type { Inventory } from '@volt/world';
 import type { FurnitureUser } from './furniture-user.ts';
@@ -10,10 +10,11 @@ interface ControlSources {
   readonly user: FurnitureUser;
   readonly builder: RoomBuilder;
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
+  readonly loadFurniturePainter: FurniturePainterLoader;
 }
 
 export const createBuildingControls = (sources: ControlSources): BuildingControls => {
-  const { builder, inventory, loadDescriber, session, user } = sources;
+  const { builder, inventory, loadDescriber, loadFurniturePainter, session, user } = sources;
   let describer: Promise<FurnitureDescriber> | undefined;
   return {
     inventory,
@@ -22,6 +23,7 @@ export const createBuildingControls = (sources: ControlSources): BuildingControl
       describer ??= loadDescriber();
       return describer;
     },
+    loadFurniturePainter,
     requestInventory: () => session.requestInventory(),
     carryFromInventory: (furniture) => builder.carryFromInventory(furniture),
     carryFromRoom: (furniture) => builder.carryFromRoom(furniture),

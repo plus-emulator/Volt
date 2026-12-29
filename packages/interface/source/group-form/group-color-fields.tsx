@@ -10,18 +10,22 @@ interface GroupColorFieldsProps {
 }
 
 export const GroupColorFields = (props: GroupColorFieldsProps) => (
-  <>
-    <h3 class={styles['heading']}>First colour</h3>
-    <ColorChoice
-      options={listColorOptions(props.badgeKit.firstColors)}
-      chosenCode={findHexCode(props.badgeKit.firstColors, props.draft.firstColorId)}
-      onChoose={(hexCode) => props.onChange({ firstColorId: findColorId(props.badgeKit.firstColors, hexCode) })}
-    />
-    <h3 class={styles['heading']}>Second colour</h3>
-    <ColorChoice
-      options={listColorOptions(props.badgeKit.secondColors)}
-      chosenCode={findHexCode(props.badgeKit.secondColors, props.draft.secondColorId)}
-      onChoose={(hexCode) => props.onChange({ secondColorId: findColorId(props.badgeKit.secondColors, hexCode) })}
-    />
-  </>
+  <div class={styles['colors']}>
+    <section>
+      <h3 class={styles['heading']}>Primary Color</h3>
+      <ColorChoice
+        options={listColorOptions(props.badgeKit.firstColors)}
+        chosenCode={findHexCode(props.badgeKit.firstColors, props.draft.firstColorId)}
+        onChoose={(hexCode) => props.onChange({ firstColorId: findColorId(props.badgeKit.firstColors, hexCode) })}
+      />
+    </section>
+    <section>
+      <h3 class={styles['heading']}>Secondary Color</h3>
+      <ColorChoice
+        options={listColorOptions(props.badgeKit.secondColors)}
+        chosenCode={findHexCode(props.badgeKit.secondColors, props.draft.secondColorId)}
+        onChoose={(hexCode) => props.onChange({ secondColorId: findColorId(props.badgeKit.secondColors, hexCode) })}
+      />
+    </section>
+  </div>
 );

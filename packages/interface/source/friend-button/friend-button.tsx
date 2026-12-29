@@ -6,6 +6,7 @@ import { PushButton } from '../push-button/push-button.tsx';
 interface FriendButtonProps {
   readonly accountId: number;
   readonly playerName: string;
+  readonly title?: string;
   readonly isAlreadyAsked?: boolean;
   readonly controls: FriendsControls;
 }
@@ -17,7 +18,7 @@ export const FriendButton = (props: FriendButtonProps) => {
   return (
     <Show when={!isFriend()}>
       <PushButton isDisabled={isAsked()} onPress={() => props.controls.requestFriendship(props.playerName)}>
-        {isAsked() ? 'Request sent' : 'Add friend'}
+        {isAsked() ? 'Friend request sent' : (props.title ?? 'Add as a friend')}
       </PushButton>
     </Show>
   );

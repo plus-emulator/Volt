@@ -1,0 +1,26 @@
+@layer components {
+  .role {
+    flex: 1 1 12rem;
+    color: var(--color-placeholder);
+  }
+
+  .favourite,
+  .departure {
+    min-block-size: var(--size-control);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #2f6a80;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+    }
+  }
+
+  .departure {
+    color: #8d4343;
+  }
+}

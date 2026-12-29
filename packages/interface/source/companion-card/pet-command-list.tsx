@@ -1,33 +1,33 @@
-import { type Avatar, findPetSpecies, type PetCondition } from '@volt/world';
+import { type Avatar, findPetSpecies } from '@volt/world';
 import { Show } from 'solid-js';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { RoomControls } from '../room-controls.ts';
+import type { CompanionTask } from './companion-task.ts';
+import { followCondition } from './follow-condition.ts';
 import { HorseCommands } from './horse-commands.tsx';
 import { PlantCommands } from './plant-commands.tsx';
 import { ScratchButton } from './scratch-button.tsx';
 
-export type PetTask = 'training' | 'treatment' | 'breeding';
-
 interface PetCommandListProps {
   readonly pet: Avatar;
-  readonly condition: PetCondition | undefined;
   readonly controls: RoomControls;
   readonly isOwn: boolean;
-  readonly onStart: (task: PetTask) => void;
+  readonly onStart: (task: CompanionTask) => void;
 }
 
 export const PetCommandList = (props: PetCommandListProps) => {
   const { companions, player } = props.controls;
   const { care, scratch } = companions.commands;
+  const condition = followCondition(companions.companions, () => props.pet.accountId);
   const species = () => findPetSpecies(props.pet);
   return (
     <>
-      <Show when={species() === 'horse' && props.condition}>
-        {(condition) => (
-          <HorseCommands horse={props.pet} condition={condition()} controls={props.controls} isOwn={props.isOwn} />
+      <Show when={species() === 'horse' && condition()}>
+        {(shown) => (
+          <HorseCommands horse={props.pet} condition={shown()} controls={props.controls} isOwn={props.isOwn} />
         )}
       </Show>
-      <Show when={props.condition?.plant}>
+      <Show when={condition()?.plant}>
         {(plant) => (
           <PlantCommands
             petId={props.pet.accountId}

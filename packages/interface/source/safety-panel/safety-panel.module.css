@@ -15,6 +15,12 @@
     padding: 0.5rem;
   }
 
+  .title {
+    flex: none;
+    padding: 0.25rem 0.5rem 0;
+    font-size: 1.25rem;
+  }
+
   .text {
     margin: 0;
     overflow-wrap: anywhere;

@@ -1,41 +1,33 @@
+import type { Avatar } from '@volt/world';
 import { lazy, Loading, Show } from 'solid-js';
-import { FurnitureCard } from '../furniture-card/furniture-card.tsx';
 import type { RoomControls } from '../room-controls.ts';
 
+const FurnitureCard = lazy(() => import('../furniture-card/furniture-card.tsx'), { export: 'FurnitureCard' });
 const CompanionCard = lazy(() => import('../companion-card/companion-card.tsx'), { export: 'CompanionCard' });
-const AvatarCard = lazy(() => import('../avatar-card/avatar-card.tsx'), { export: 'AvatarCard' });
+const SelectedPlayer = lazy(() => import('./selected-player.tsx'), { export: 'SelectedPlayer' });
 
 interface SelectionCardsProps extends RoomControls {
   readonly canBuild: boolean;
 }
 
+const identify = (avatar: Avatar | undefined): string | undefined => avatar && `${avatar.kind} ${avatar.accountId}`;
+
 export const SelectionCards = (props: SelectionCardsProps) => (
   <>
-    <Show when={!props.building.isCarrying() && props.selection.furniture()}>
-      {(furniture) => (
-        <FurnitureCard
-          furniture={furniture()}
-          building={props.building}
-          canBuild={props.canBuild}
-          buttons={props.contributions.buttons.furniture}
-          onOpenGroup={props.groups.commands.open}
-          onClose={props.selection.deselect}
-        />
-      )}
-    </Show>
     <Loading>
-      <Show when={props.selection.avatar()}>
-        {(target) => (
-          <Show when={target().kind === 'player'} fallback={<CompanionCard target={target()} controls={props} />}>
-            <AvatarCard
-              target={target()}
-              people={props}
-              care={props.companions.commands.care}
-              view={props.view}
-              onClose={props.selection.deselect}
-            />
-          </Show>
-        )}
+      <Show when={!props.building.isCarrying() && props.selection.furniture()}>
+        {(furniture) => <FurnitureCard furniture={furniture()} controls={props} canBuild={props.canBuild} />}
+      </Show>
+    </Loading>
+    <Loading>
+      <Show when={identify(props.selection.avatar())} keyed>
+        <Show when={props.selection.avatar()}>
+          {(target) => (
+            <Show when={target().kind === 'player'} fallback={<CompanionCard target={target()} controls={props} />}>
+              <SelectedPlayer target={target()} controls={props} />
+            </Show>
+          )}
+        </Show>
       </Show>
     </Loading>
   </>

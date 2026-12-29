@@ -1,5 +1,6 @@
 import type { FurnitureReference, Inventory, OwnedFurniture } from '@volt/world';
 import type { Accessor } from 'solid-js';
+import type { FurniturePainterLoader } from './furniture-painter.ts';
 
 interface FurnitureDescription {
   readonly title: string;
@@ -18,6 +19,9 @@ export type FurnitureSearch = (words: string) => readonly FoundFurniture[];
 
 export interface SelectedFurniture extends FurnitureReference {
   readonly typeId: number;
+  readonly state: string;
+  readonly ownerId: number;
+  readonly ownerName: string;
   readonly groupId: number | undefined;
 }
 
@@ -26,6 +30,7 @@ export interface BuildingControls {
   readonly isCarrying: Accessor<boolean>;
   readonly requestInventory: () => void;
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
+  readonly loadFurniturePainter: FurniturePainterLoader;
   readonly carryFromInventory: (furniture: OwnedFurniture) => void;
   readonly carryFromRoom: (furniture: FurnitureReference) => void;
   readonly turn: (furniture: FurnitureReference) => void;

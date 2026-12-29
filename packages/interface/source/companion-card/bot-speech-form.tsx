@@ -1,18 +1,20 @@
 import type { BotSpeech } from '@volt/world';
 import { createSignal } from 'solid-js';
+import { CheckField } from '../check-field/check-field.tsx';
+import { LabelledField } from '../labelled-field/labelled-field.tsx';
+import { NumberField } from '../number-field/number-field.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
-import styles from './bot-speech-form.module.css';
-import { ChoiceBox } from './choice-box.tsx';
+import { LongTextField } from '../text-field/long-text-field.tsx';
 
 const FEWEST_SECONDS = 7;
+const MOST_SECONDS = 86_400;
+const LONGEST_SPEECH = 10_000;
 
 interface BotSpeechFormProps {
   readonly speech: BotSpeech;
   readonly onSave: (speech: BotSpeech) => void;
   readonly onClose: () => void;
 }
-
-const readSeconds = (text: string): number => Math.max(FEWEST_SECONDS, Math.trunc(Number(text)));
 
 export const BotSpeechForm = (props: BotSpeechFormProps) => {
   const [draft, setDraft] = createSignal<BotSpeech>(() => props.speech);
@@ -25,32 +27,27 @@ export const BotSpeechForm = (props: BotSpeechFormProps) => {
   };
   return (
     <>
-      <div class={styles['form']}>
-        <textarea
-          class={styles['lines']}
-          rows="4"
-          aria-label="Lines the bot says"
-          placeholder="One line per sentence"
-          value={draft().lines.join('\n')}
-          onInput={({ currentTarget }) => change({ lines: currentTarget.value.split('\n') })}
+      <LabelledField title="Chat text, one line per sentence">
+        <LongTextField
+          label="Chat text"
+          text={draft().lines.join('\n')}
+          longestText={LONGEST_SPEECH}
+          onInput={(text) => change({ lines: text.split('\n') })}
         />
-        <ChoiceBox isChosen={draft().isAutomatic} onChange={(isAutomatic) => change({ isAutomatic })}>
-          Speak without being asked
-        </ChoiceBox>
-        <ChoiceBox isChosen={draft().isMixed} onChange={(isMixed) => change({ isMixed })}>
-          Mix the lines
-        </ChoiceBox>
-        <label class={styles['pause']}>
-          <input
-            class={styles['seconds']}
-            type="number"
-            min={FEWEST_SECONDS}
-            value={draft().secondsBetweenLines}
-            onChange={({ currentTarget }) => change({ secondsBetweenLines: readSeconds(currentTarget.value) })}
-          />
-          seconds between lines
-        </label>
-      </div>
+      </LabelledField>
+      <CheckField
+        title="Automatic chat"
+        isChecked={draft().isAutomatic}
+        onChange={(isAutomatic) => change({ isAutomatic })}
+      />
+      <CheckField title="Mix sentences" isChecked={draft().isMixed} onChange={(isMixed) => change({ isMixed })} />
+      <NumberField
+        title="Chat delay (seconds)"
+        value={draft().secondsBetweenLines}
+        least={FEWEST_SECONDS}
+        most={MOST_SECONDS}
+        onChange={(secondsBetweenLines) => change({ secondsBetweenLines })}
+      />
       <PushButton onPress={save}>Save</PushButton>
       <PushButton onPress={props.onClose}>Back</PushButton>
     </>

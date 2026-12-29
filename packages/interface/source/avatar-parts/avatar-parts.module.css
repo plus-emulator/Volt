@@ -1,9 +1,0 @@
-@layer components {
-  .frame {
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline-start: 0;
-    inline-size: max-content;
-    pointer-events: none;
-  }
-}

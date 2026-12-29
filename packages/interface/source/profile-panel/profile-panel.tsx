@@ -1,19 +1,14 @@
 import type { PlayerProfile } from '@volt/world';
-import { Loading, Show } from 'solid-js';
 import { BadgeRow } from '../badge-row/badge-row.tsx';
-import { BlockButton } from '../block-button/block-button.tsx';
-import { ButtonRow } from '../button-row/button-row.tsx';
-import { FigureImage } from '../figure-image/figure-image.tsx';
 import { followSource } from '../follow-source.ts';
-import { FriendButton } from '../friend-button/friend-button.tsx';
 import { Panel } from '../panel/panel.tsx';
 import type { PeopleControls } from '../people-controls.ts';
-import { PushButton } from '../push-button/push-button.tsx';
-import { RelationshipList } from '../relationship-list/relationship-list.tsx';
 import type { RoomView } from '../room-view.ts';
-import { ProfileFacts } from './profile-facts.tsx';
 import { ProfileGroups } from './profile-groups.tsx';
+import { ProfileIdentity } from './profile-identity.tsx';
+import { ProfileNumbers } from './profile-numbers.tsx';
 import styles from './profile-panel.module.css';
+import { ProfileRelationships } from './profile-relationships.tsx';
 
 interface ProfilePanelProps {
   readonly shown: PlayerProfile;
@@ -23,41 +18,34 @@ interface ProfilePanelProps {
 }
 
 export const ProfilePanel = (props: ProfilePanelProps) => {
-  const ownId = followSource(props.people.player, ({ details }) => details?.id);
+  const isOwnProfile = followSource(props.people.player, ({ details }) => details?.id === props.shown.accountId);
   return (
-    <Panel title={props.shown.name} onClose={() => props.people.profile.profile.close()}>
+    <Panel title="User Profile" onClose={() => props.people.profile.profile.close()}>
       <div class={styles['profile']}>
-        <div class={styles['summary']}>
-          <Loading>
-            <FigureImage
-              avatar={{ figure: props.shown.figure, kind: 'player' }}
+        <div class={styles['person']}>
+          <section class={styles['self']}>
+            <ProfileIdentity
+              shown={props.shown}
+              isOwnProfile={isOwnProfile()}
+              people={props.people}
               loadFigureImage={props.view.loadFigureImage}
             />
-          </Loading>
-          <ProfileFacts shown={props.shown} />
+            <div class={styles['badges']}>
+              <BadgeRow accountId={props.shown.accountId} controls={props.people.badges} />
+            </div>
+          </section>
+          <section class={styles['others']}>
+            <span>
+              <b>Friends:</b> {props.shown.friendCount}
+            </span>
+            <ProfileRelationships
+              accountId={props.shown.accountId}
+              controls={props.people.profile}
+              loadPortrait={props.view.loadPortrait}
+            />
+          </section>
         </div>
-        <BadgeRow accountId={props.shown.accountId} controls={props.people.badges} />
-        <ButtonRow>
-          <PushButton onPress={() => props.onBrowseRooms(props.shown.name)}>Rooms</PushButton>
-          <Show when={props.shown.accountId !== ownId()}>
-            <FriendButton
-              accountId={props.shown.accountId}
-              playerName={props.shown.name}
-              isAlreadyAsked={props.shown.hasAskedFriendship}
-              controls={props.people.friends}
-            />
-            <BlockButton
-              accountId={props.shown.accountId}
-              controls={props.people.safety}
-              friends={props.people.friends.friends}
-            />
-          </Show>
-        </ButtonRow>
-        <RelationshipList
-          accountId={props.shown.accountId}
-          controls={props.people.profile}
-          loadPortrait={props.view.loadPortrait}
-        />
+        <ProfileNumbers shown={props.shown} onBrowseRooms={() => props.onBrowseRooms(props.shown.name)} />
         <ProfileGroups groups={props.shown.groups} controls={props.people.groups} />
       </div>
     </Panel>

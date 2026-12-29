@@ -4,6 +4,7 @@ import type { BuildingControls } from '../building-controls.ts';
 import { followSource } from '../follow-source.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { TradeControls } from '../trade-controls.ts';
+import { adviseTrader } from './advise-trader.ts';
 import { OfferBrowser } from './offer-browser.tsx';
 import { TradeCommands } from './trade-commands.tsx';
 import { TradeOffer } from './trade-offer.tsx';
@@ -21,25 +22,30 @@ export const TradePanel = (props: TradePanelProps) => {
   const describer = createMemo(() => props.building.loadDescriber());
   const isAwaitingConfirmation = followSource(props.controls.trade, (trade) => trade.isAwaitingConfirmation);
   const partnerName = createMemo(() => findPlayerAvatar(props.room.avatars, props.partnerSide.accountId)?.name ?? '');
+  const advice = () =>
+    adviseTrader({
+      ownSide: props.ownSide,
+      partnerSide: props.partnerSide,
+      isAwaitingConfirmation: isAwaitingConfirmation(),
+    });
   return (
-    <Panel title={`Trade with ${partnerName()}`} onClose={() => props.controls.commands.cancel()}>
+    <Panel title={`Trading with ${partnerName()}`} onClose={() => props.controls.commands.cancel()}>
       <Loading>
         <div class={styles['trade']}>
+          <Show when={!isAwaitingConfirmation()}>
+            <OfferBrowser building={props.building} ownSide={props.ownSide} onOffer={props.controls.commands.offer} />
+          </Show>
           <div class={styles['offers']}>
             <TradeOffer
-              title="You give"
+              traderName="You"
+              verb="are offering"
               side={props.ownSide}
               describe={describer()}
               onWithdraw={isAwaitingConfirmation() ? undefined : props.controls.commands.withdraw}
             />
-            <TradeOffer title={`${partnerName()} gives`} side={props.partnerSide} describe={describer()} />
+            <TradeOffer traderName={partnerName()} verb="is offering" side={props.partnerSide} describe={describer()} />
           </div>
-          <Show
-            when={!isAwaitingConfirmation()}
-            fallback={<p class={styles['advice']}>Check both offers. Nothing changes hands until you both confirm.</p>}
-          >
-            <OfferBrowser building={props.building} ownSide={props.ownSide} onOffer={props.controls.commands.offer} />
-          </Show>
+          <output class={styles['advice']}>{advice()}</output>
           <div class={styles['commands']}>
             <TradeCommands
               commands={props.controls.commands}

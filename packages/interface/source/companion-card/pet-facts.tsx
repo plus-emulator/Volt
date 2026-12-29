@@ -1,6 +1,7 @@
 import { createEffect, For, Show } from 'solid-js';
 import type { CompanionControls } from '../companion-controls.ts';
 import { followCondition } from './follow-condition.ts';
+import { Gauge } from './gauge.tsx';
 import styles from './pet-facts.module.css';
 import { PlantFacts } from './plant-facts.tsx';
 
@@ -10,9 +11,9 @@ interface PetFactsProps {
 }
 
 const METERS = [
+  { title: 'Happiness', amount: 'happiness', highest: 'fullHappiness' },
   { title: 'Experience', amount: 'experience', highest: 'experienceGoal' },
   { title: 'Energy', amount: 'energy', highest: 'fullEnergy' },
-  { title: 'Happiness', amount: 'happiness', highest: 'fullHappiness' },
 ] as const;
 
 const countDays = (days: number): string => (days === 1 ? '1 day' : `${days} days`);
@@ -27,25 +28,18 @@ export const PetFacts = (props: PetFactsProps) => {
         <Show
           when={pet().plant}
           fallback={
-            <>
-              <p class={styles['fact']}>
-                Level {pet().level} of {pet().highestLevel}, {countDays(pet().ageInDays)} old
-              </p>
-              <div class={styles['meters']}>
-                <For each={METERS}>
-                  {({ amount, highest, title }) => (
-                    <>
-                      <span>{title}</span>
-                      <meter class={styles['meter']} max={pet()[highest]} value={pet()[amount]} aria-label={title} />
-                      <span>
-                        {pet()[amount]}/{pet()[highest]}
-                      </span>
-                    </>
-                  )}
-                </For>
-              </div>
-              <p class={styles['fact']}>Scratches: {pet().scratches}</p>
-            </>
+            <div class={styles['facts']}>
+              <b class={styles['level']}>
+                Level: {pet().level} / {pet().highestLevel}
+              </b>
+              <For each={METERS}>
+                {({ amount, highest, title }) => (
+                  <Gauge title={title} amount={pet()[amount]} highest={pet()[highest]} look={amount} />
+                )}
+              </For>
+              <span>Been scratched: {pet().scratches}</span>
+              <span>Age: {countDays(pet().ageInDays)}</span>
+            </div>
           }
         >
           {(plant) => <PlantFacts plant={plant()} />}
