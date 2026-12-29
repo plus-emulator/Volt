@@ -95,6 +95,10 @@ const COMMANDS: ReadonlyMap<string, ChatCommand> = new Map([
   [':inspect', openWiredMenu('inspection')],
   [':inspection', openWiredMenu('inspection')],
   [
+    ':playtest',
+    { run: ({ session, world }) => session.preferences.switchPlayTest(!world.preferences.wired.isWiredPlayTest) },
+  ],
+  [
     ':settings',
     {
       run: ({ stage, world }) => {
