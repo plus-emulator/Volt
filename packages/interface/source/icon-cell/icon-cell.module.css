@@ -22,6 +22,18 @@
       background: var(--color-field-hovered);
     }
 
+    &[data-new]::after {
+      content: "";
+      position: absolute;
+      inset-block-end: 0.125rem;
+      inset-inline-end: 0.125rem;
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border: 0.0625rem solid var(--color-field-hovered);
+      border-radius: 50%;
+      background: var(--color-accepted);
+    }
+
     &:focus-visible {
       outline: 0.125rem solid var(--color-focus);
       outline-offset: -0.125rem;

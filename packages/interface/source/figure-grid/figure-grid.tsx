@@ -1,4 +1,4 @@
-import type { Avatar } from '@volt/world';
+import type { Avatar, NewThingId } from '@volt/world';
 import { FigureImage } from '../figure-image/figure-image.tsx';
 import { IconCell } from '../icon-cell/icon-cell.tsx';
 import type { RoomView } from '../room-view.ts';
@@ -13,6 +13,7 @@ interface NamedFigure extends Pick<Avatar, 'figure' | 'kind' | 'name'> {
 
 interface FigureGridProps {
   readonly figures: readonly NamedFigure[];
+  readonly newIds?: ReadonlySet<NewThingId>;
   readonly selectedId: number | undefined;
   readonly loadFigureImage: RoomView['loadFigureImage'];
   readonly onSelect: (id: number) => void;
@@ -25,6 +26,7 @@ export const FigureGrid = (props: FigureGridProps) => (
       <IconCell
         title={entry().name}
         label={entry().name}
+        isNew={props.newIds?.has(entry().id)}
         isSelected={entry().id === props.selectedId}
         onSelect={() => props.onSelect(entry().id)}
         onChoose={() => props.onChoose?.(entry().id)}

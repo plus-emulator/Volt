@@ -1,4 +1,4 @@
-import { type HabbiconSet, listHabbicons } from '@volt/world';
+import { type Habbicon, type HabbiconSet, type NewThingId, isOwnedHabbicon, listHabbicons } from '@volt/world';
 import { createSignal, For, Show } from 'solid-js';
 import type { HabbiconControls } from '../habbicon-controls.ts';
 import { ProgressBar } from '../progress-bar/progress-bar.tsx';
@@ -13,6 +13,7 @@ interface HabbiconSetPageProps {
   readonly set: HabbiconSet;
   readonly title: string;
   readonly titles: ReadonlyMap<string, string>;
+  readonly newIds: ReadonlySet<NewThingId>;
   readonly controls: HabbiconControls;
 }
 
@@ -37,6 +38,7 @@ export const HabbiconSetPage = (props: HabbiconSetPageProps) => {
               <HabbiconCell
                 habbicon={habbicon()}
                 title={findTitle(habbicon().id)}
+                isNew={props.newIds.has(habbicon().id)}
                 isSelected={selectedId() === habbicon().id}
                 loadImage={props.controls.loadImage}
                 onSelect={() => setSelectedId(habbicon().id)}

@@ -12,6 +12,7 @@ export const createHabbiconControls = (
     habbicons: world.habbicons,
     catalogue: world.catalogue,
     purse: world.purse,
+    newThings: { newThings: world.newThings, markSeen: session.newThings.markSeen },
     commands: session.habbicons,
     loadImage: async (habbiconId) => {
       const art = await artSources.habbicons.load(habbiconId);

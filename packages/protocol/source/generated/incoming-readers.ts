@@ -105,6 +105,7 @@ import type {
   HabbiconSet,
   OwnHabbicon,
   BredSeed,
+  NewThingsCategory,
   IncomingPacket,
 } from './incoming-packets.ts';
 
@@ -762,6 +763,11 @@ const readBredSeed = (reader: PacketReader): BredSeed => ({
   ownerName: reader.readString(),
   rarity: reader.readInteger(),
   hasMutation: reader.readBoolean(),
+});
+
+const readNewThingsCategory = (reader: PacketReader): NewThingsCategory => ({
+  category: reader.readInteger(),
+  ids: reader.readList((entry) => entry.readInteger()),
 });
 
 type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
@@ -2748,5 +2754,7 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
     [1127, (reader) => ({ kind: 'petsBred', seed: readBredSeed(reader), secondSeed: readBredSeed(reader) })],
 
     [473, (reader) => ({ kind: 'nestRefused', reason: reader.readInteger() })],
+
+    [2288, (reader) => ({ kind: 'newThingsArrived', categories: reader.readList(readNewThingsCategory) })],
   ],
 );

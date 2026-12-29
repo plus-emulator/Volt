@@ -1,4 +1,4 @@
-import { canUseWarehouse, type Player, type Room, type RoomVisit } from '@volt/world';
+import { canUseWarehouse, type NewThingKind, type Player, type Room, type RoomVisit } from '@volt/world';
 import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { CatalogueControls } from '../catalogue-controls.ts';
@@ -9,6 +9,8 @@ import { FriendRequestCount } from '../friend-request-count/friend-request-count
 import type { FriendsControls } from '../friends-controls.ts';
 import type { GroupControls } from '../group-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
+import { NewThingsCount } from '../new-things-count/new-things-count.tsx';
+import type { NewThingsControls } from '../new-things-controls.ts';
 import type { ProfileControls } from '../profile-controls.ts';
 import type { ProgressControls } from '../progress-controls.ts';
 import { ProgressCount } from '../progress-count/progress-count.tsx';
@@ -30,6 +32,7 @@ interface HotelToolbarProps extends PanelToggles {
   readonly friends: FriendsControls;
   readonly groups: GroupControls;
   readonly navigation: NavigatorControls;
+  readonly newThings: NewThingsControls;
   readonly player: Player;
   readonly profile: ProfileControls;
   readonly progress: ProgressControls;
@@ -41,6 +44,8 @@ interface HotelToolbarProps extends PanelToggles {
   readonly visit: RoomVisit;
   readonly onFindFriends: () => void;
 }
+
+const INVENTORY_KINDS: readonly NewThingKind[] = ['furniture', 'pet', 'bot', 'badge'];
 
 export const HotelToolbar = (props: HotelToolbarProps) => {
   const hasWarehouse = followSource(props.room, canUseWarehouse);
@@ -66,7 +71,9 @@ export const HotelToolbar = (props: HotelToolbarProps) => {
         <Show when={isInRoom() && hasWarehouse()}>
           <PanelButton name="warehouse" title="Warehouse" toggles={props} />
         </Show>
-        <PanelButton name="inventory" title="Inventory" toggles={props} />
+        <PanelButton name="inventory" title="Inventory" toggles={props}>
+          <NewThingsCount newThings={props.newThings.newThings} kinds={INVENTORY_KINDS} />
+        </PanelButton>
         <OwnMenu {...props} isInRoom={isInRoom()} />
         <Show when={isInRoom()}>
           <PanelButton name="camera" title="Camera" toggles={props} />

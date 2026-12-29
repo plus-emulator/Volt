@@ -8,6 +8,8 @@ import type { Contributions } from '../contributions.ts';
 import styles from './inventory-panel.module.css';
 import type { ProductPreviewOpener } from '../product-preview.ts';
 import { Panel } from '../panel/panel.tsx';
+import type { NewThingsControls } from '../new-things-controls.ts';
+import { NewThingsCount } from '../new-things-count/new-things-count.tsx';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
 import type { RoomView } from '../room-view.ts';
 import type { FurnitureStack } from '../stack-furniture.ts';
@@ -20,6 +22,7 @@ interface InventoryPanelProps {
   readonly building: BuildingControls;
   readonly companions: CompanionControls;
   readonly contributions: Contributions;
+  readonly newThings: NewThingsControls;
   readonly room: Room;
   readonly loadFigureImage: RoomView['loadFigureImage'];
   readonly canBuild: boolean;
@@ -30,9 +33,9 @@ interface InventoryPanelProps {
 
 const SECTIONS = [
   { value: 'furniture', title: 'Furniture' },
-  { value: 'pets', title: 'Pets' },
-  { value: 'bots', title: 'Bots' },
-  { value: 'badges', title: 'Badges' },
+  { value: 'pet', title: 'Pets' },
+  { value: 'bot', title: 'Bots' },
+  { value: 'badge', title: 'Badges' },
 ] as const;
 
 const [section, setSection] = createSignal<(typeof SECTIONS)[number]['value']>('furniture');
@@ -40,26 +43,33 @@ const [section, setSection] = createSignal<(typeof SECTIONS)[number]['value']>('
 export const InventoryPanel = (props: InventoryPanelProps) => (
   <Panel title="Inventory" onClose={props.onClose}>
     <div class={styles['inventory']}>
-      <TabBar tabs={SECTIONS} chosen={section()} onChoose={setSection} />
+      <TabBar tabs={SECTIONS} chosen={section()} onChoose={setSection}>
+        {(tab) => <NewThingsCount newThings={props.newThings.newThings} kinds={[tab]} />}
+      </TabBar>
       <Loading>
         <Switch>
           <Match when={section() === 'furniture'}>
             <FurnitureSection
               building={props.building}
               canBuild={props.canBuild}
+              newThings={props.newThings}
               openPreview={props.openPreview}
               onSell={props.onSell}
               buttons={props.contributions.buttons.ownedFurniture}
             />
           </Match>
-          <Match when={section() === 'pets'}>
+          <Match when={section() === 'pet'}>
             <CompanionBrowser kind="pet" {...props} />
           </Match>
-          <Match when={section() === 'bots'}>
+          <Match when={section() === 'bot'}>
             <CompanionBrowser kind="bot" {...props} />
           </Match>
-          <Match when={section() === 'badges'}>
-            <BadgeBrowser accountId={props.player.details?.id ?? 0} controls={props.badges} />
+          <Match when={section() === 'badge'}>
+            <BadgeBrowser
+              accountId={props.player.details?.id ?? 0}
+              controls={props.badges}
+              newThings={props.newThings}
+            />
           </Match>
         </Switch>
       </Loading>

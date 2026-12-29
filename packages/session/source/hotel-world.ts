@@ -13,6 +13,7 @@ import type {
   Music,
   Marketplace,
   Navigator,
+  NewThings,
   Ownership,
   Player,
   PluginMessages,
@@ -59,6 +60,7 @@ export interface HotelWorld
   readonly music: Music;
   readonly marketplace: Marketplace;
   readonly navigator: Navigator;
+  readonly newThings: NewThings;
   readonly ownership: Ownership;
   readonly player: Player;
   readonly pluginMessages: PluginMessages;

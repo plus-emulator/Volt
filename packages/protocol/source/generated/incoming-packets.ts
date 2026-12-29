@@ -684,6 +684,11 @@ export interface BredSeed {
   readonly hasMutation: boolean;
 }
 
+export interface NewThingsCategory {
+  readonly category: number;
+  readonly ids: readonly number[];
+}
+
 export interface LoginAcceptedPacket {
   readonly kind: 'loginAccepted';
   readonly accountId: number;
@@ -2711,6 +2716,11 @@ export interface NestRefusedPacket {
   readonly reason: number;
 }
 
+export interface NewThingsArrivedPacket {
+  readonly kind: 'newThingsArrived';
+  readonly categories: readonly NewThingsCategory[];
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -2991,4 +3001,5 @@ export type IncomingPacket =
   | PlantChangedPacket
   | PetTreatedPacket
   | PetsBredPacket
-  | NestRefusedPacket;
+  | NestRefusedPacket
+  | NewThingsArrivedPacket;

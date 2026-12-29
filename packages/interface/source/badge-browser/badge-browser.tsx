@@ -2,6 +2,7 @@ import type { Badge } from '@volt/world';
 import { createMemo, createSignal, Loading, onSettled, Show } from 'solid-js';
 import type { BadgeControls } from '../badge-controls.ts';
 import { followSource } from '../follow-source.ts';
+import type { NewThingsControls } from '../new-things-controls.ts';
 import { TextField } from '../text-field/text-field.tsx';
 import styles from './badge-browser.module.css';
 import { BadgeGrid } from './badge-grid.tsx';
@@ -11,6 +12,7 @@ import { WornBadges } from './worn-badges.tsx';
 interface BadgeBrowserProps {
   readonly accountId: number;
   readonly controls: BadgeControls;
+  readonly newThings: NewThingsControls;
 }
 
 export const BadgeBrowser = (props: BadgeBrowserProps) => {
@@ -43,6 +45,7 @@ export const BadgeBrowser = (props: BadgeBrowserProps) => {
             <BadgeGrid
               badges={shownBadges()}
               chosenCode={chosenCode()}
+              newThings={props.newThings}
               describe={describer()}
               locateBadge={locateBadge}
               notice={owned() ? 'No other badges.' : 'Loading your badges…'}

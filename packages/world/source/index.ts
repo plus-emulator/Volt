@@ -146,6 +146,7 @@ export { Music, type MusicTrack, type Playback, type Playlist, type Song } from 
 export * from './marketplace.ts';
 export { type MoodLight, type MoodLightPreset, readMoodLight } from './mood-light.ts';
 export { isMoving, locate, type Movement, type Position, STEP_MILLISECONDS } from './movement.ts';
+export { type NewThingId, type NewThingKind, NewThings } from './new-things.ts';
 export {
   Navigator,
   type RoomCategory,

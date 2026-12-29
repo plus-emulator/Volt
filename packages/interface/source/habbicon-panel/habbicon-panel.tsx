@@ -1,8 +1,9 @@
-import type { HabbiconSet } from '@volt/world';
+import { type HabbiconSet, listHabbicons } from '@volt/world';
 import { createMemo, createSignal, For, onSettled, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { HabbiconControls } from '../habbicon-controls.ts';
 import { Panel } from '../panel/panel.tsx';
+import { viewNewThings } from '../view-new-things.ts';
 import { Well } from '../well/well.tsx';
 import styles from './habbicon-panel.module.css';
 import { HabbiconSetPage } from './habbicon-set-page.tsx';
@@ -16,9 +17,11 @@ interface HabbiconPanelProps {
 export const HabbiconPanel = (props: HabbiconPanelProps) => {
   const { commands, habbicons, loadTitles } = props.controls;
   const [chosenSetId, setChosenSetId] = createSignal<number>();
+  const newIds = viewNewThings(props.controls.newThings, 'habbicon');
   const sets = followSource(habbicons, (source) => source.sets ?? []);
   const titles = createMemo(loadTitles);
-  const shownSet = () => sets().find(({ id }) => id === chosenSetId()) ?? sets()[0];
+  const hasNewHabbicon = (set: HabbiconSet): boolean => listHabbicons(set).some(({ id }) => newIds().has(id));
+  const shownSet = () => sets().find(({ id }) => id === chosenSetId()) ?? sets().find(hasNewHabbicon) ?? sets()[0];
   const findTitle = ({ code }: HabbiconSet): string =>
     titles().get(code) ?? code.charAt(0).toUpperCase() + code.slice(1);
   onSettled(commands.request);
@@ -44,7 +47,13 @@ export const HabbiconPanel = (props: HabbiconPanelProps) => {
                 </div>
               </Well>
               <Show when={set().id} keyed>
-                <HabbiconSetPage set={set()} title={findTitle(set())} titles={titles()} controls={props.controls} />
+                <HabbiconSetPage
+                  set={set()}
+                  title={findTitle(set())}
+                  newIds={newIds()}
+                  titles={titles()}
+                  controls={props.controls}
+                />
               </Show>
             </>
           )}

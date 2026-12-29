@@ -13,6 +13,7 @@ import type { GroupControls } from '../group-controls.ts';
 import type { HabbiconControls } from '../habbicon-controls.ts';
 import type { MarketplaceControls } from '../marketplace-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
+import type { NewThingsControls } from '../new-things-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
 import type { PreferenceControls } from '../preference-controls.ts';
 import type { ProfileControls } from '../profile-controls.ts';
@@ -48,6 +49,7 @@ interface HotelPanelsProps {
   readonly habbicons: HabbiconControls;
   readonly market: MarketplaceControls;
   readonly navigation: NavigatorControls;
+  readonly newThings: NewThingsControls;
   readonly openFloorPreview: FloorPreviewOpener;
   readonly ownership: OwnershipControls;
   readonly panelRequest: Accessor<PanelRequest | undefined>;

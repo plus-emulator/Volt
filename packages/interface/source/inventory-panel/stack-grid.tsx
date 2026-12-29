@@ -11,6 +11,7 @@ interface StackGridProps {
   readonly stacks: readonly FurnitureStack[];
   readonly selectedKey: string | undefined;
   readonly describe: FurnitureDescriber;
+  readonly hasNewFurniture?: ((stack: FurnitureStack) => boolean) | undefined;
   readonly onSelect: (stack: FurnitureStack) => void;
   readonly onChoose?: ((stack: FurnitureStack) => void) | undefined;
 }
@@ -26,6 +27,7 @@ const StackCell = (props: StackCellProps) => {
       title={description().title}
       label={`${description().title}, ${props.stack.furniture.length}`}
       iconUrl={description().iconUrl}
+      isNew={props.hasNewFurniture?.(props.stack)}
       isSelected={props.stack.key === props.selectedKey}
       onSelect={() => props.onSelect(props.stack)}
       onChoose={() => props.onChoose?.(props.stack)}
@@ -45,6 +47,7 @@ export const StackGrid = (props: StackGridProps) => (
           stack={stack()}
           selectedKey={props.selectedKey}
           describe={props.describe}
+          hasNewFurniture={props.hasNewFurniture}
           onSelect={props.onSelect}
           onChoose={props.onChoose}
         />

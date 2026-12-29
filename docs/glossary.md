@@ -51,6 +51,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | promotion       | News with a picture that can open a page           | advert, article    |
 | purse           | The credits and points a player owns               | wallet             |
 | points          | Any currency besides credits, chosen by type       | activity points    |
+| new thing       | Something a player got and has not looked at yet   | unseen item        |
 | voucher         | A code that gives a player something               | coupon             |
 | friend          | A player who agreed to be on the player's list     | buddy, contact     |
 | friend bar      | The online friends as tabs in the toolbar          | contact bar        |

@@ -2,9 +2,11 @@ import { createSignal, Loading, Show } from 'solid-js';
 import type { BuildingControls } from '../building-controls.ts';
 import type { ContributionList } from '../contribution-list.ts';
 import type { TargetButton } from '../contributions.ts';
+import type { NewThingsControls } from '../new-things-controls.ts';
 import type { ProductPreviewOpener } from '../product-preview.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TargetButtons } from '../target-buttons/target-buttons.tsx';
+import { viewNewThings } from '../view-new-things.ts';
 import { SelectField } from '../select-field/select-field.tsx';
 import { FURNITURE_FILTER_OPTIONS, FURNITURE_FILTERS } from './furniture-filters.ts';
 import { FurnitureBrowser } from './furniture-browser.tsx';
@@ -13,6 +15,7 @@ import type { FurnitureStack } from '../stack-furniture.ts';
 interface FurnitureSectionProps {
   readonly building: BuildingControls;
   readonly canBuild: boolean;
+  readonly newThings: NewThingsControls;
   readonly openPreview: ProductPreviewOpener;
   readonly onSell: (stack: FurnitureStack) => void;
   readonly buttons: ContributionList<TargetButton<FurnitureStack>>;
@@ -23,6 +26,7 @@ export const FurnitureSection = (props: FurnitureSectionProps) => {
     if (props.canBuild) props.building.carryFromInventory(top);
   };
   const [filterName, setFilterName] = createSignal<keyof typeof FURNITURE_FILTERS>('everything');
+  const newIds = viewNewThings(props.newThings, 'furniture');
   return (
     <Loading>
       <FurnitureBrowser
@@ -37,6 +41,7 @@ export const FurnitureSection = (props: FurnitureSectionProps) => {
           />
         }
         building={props.building}
+        newIds={newIds()}
         openPreview={props.openPreview}
         onChoose={place}
       >

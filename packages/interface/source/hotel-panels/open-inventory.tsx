@@ -6,6 +6,7 @@ import type { CatalogueControls } from '../catalogue-controls.ts';
 import type { CompanionControls } from '../companion-controls.ts';
 import type { Contributions } from '../contributions.ts';
 import type { MarketplaceControls } from '../marketplace-controls.ts';
+import type { NewThingsControls } from '../new-things-controls.ts';
 import type { RoomView } from '../room-view.ts';
 import type { FurnitureStack } from '../stack-furniture.ts';
 
@@ -20,6 +21,7 @@ interface OpenInventoryProps {
   readonly contributions: Contributions;
   readonly isOpen: boolean;
   readonly market: MarketplaceControls;
+  readonly newThings: NewThingsControls;
   readonly player: Player;
   readonly room: Room;
   readonly shop: Pick<CatalogueControls, 'openPreview'>;

@@ -34,6 +34,7 @@ import type { HotelWorld } from './hotel-world.ts';
 import { ModerationCommands } from './moderation-commands.ts';
 import { MusicCommands } from './music-commands.ts';
 import { NavigatorCommands } from './navigator-commands.ts';
+import { NewThingsCommands } from './new-things-commands.ts';
 import { OwnershipCommands } from './ownership-commands.ts';
 import type { PacketSender } from './packet-sender.ts';
 import { PreferenceCommands } from './preference-commands.ts';
@@ -75,6 +76,7 @@ export class HotelSession {
   readonly moderation: ModerationCommands;
   readonly music: MusicCommands;
   readonly navigator: NavigatorCommands;
+  readonly newThings: NewThingsCommands;
   readonly ownership: OwnershipCommands;
   readonly preferences: PreferenceCommands;
   readonly profile: ProfileCommands;
@@ -109,6 +111,7 @@ export class HotelSession {
     this.moderation = new ModerationCommands(options.world.room, send);
     this.music = new MusicCommands(options.world.music, send);
     this.navigator = new NavigatorCommands(send);
+    this.newThings = new NewThingsCommands(options.world.newThings, send);
     this.ownership = new OwnershipCommands(options.world, send);
     this.preferences = new PreferenceCommands(options.world.preferences, send);
     this.profile = new ProfileCommands(send);

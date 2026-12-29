@@ -580,6 +580,10 @@
       "ownerName": "string",
       "rarity": "integer",
       "hasMutation": "boolean"
+    },
+    "NewThingsCategory": {
+      "category": "integer",
+      "ids": "integer[]"
     }
   },
   "incoming": {
@@ -2874,6 +2878,12 @@
       "fields": {
         "reason": "integer"
       }
+    },
+    "newThingsArrived": {
+      "header": 2288,
+      "fields": {
+        "categories": "NewThingsCategory[]"
+      }
     }
   },
   "outgoing": {
@@ -4771,6 +4781,12 @@
         "state": "integer",
         "petId": "integer",
         "partnerId": "integer"
+      }
+    },
+    "markSeen": {
+      "header": 3310,
+      "fields": {
+        "category": "integer"
       }
     }
   }

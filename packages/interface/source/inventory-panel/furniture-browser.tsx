@@ -1,8 +1,9 @@
-import type { OwnedFurniture } from '@volt/world';
+import type { NewThingId, OwnedFurniture } from '@volt/world';
 import { createMemo, createSignal, type Element as SolidElement, onSettled, Show } from 'solid-js';
 import type { BuildingControls } from '../building-controls.ts';
 import { followSource } from '../follow-source.ts';
 import type { ProductPreviewOpener } from '../product-preview.ts';
+import { putNewFirst } from '../put-new-first.ts';
 import { TextField } from '../text-field/text-field.tsx';
 import { OwnedBrowser } from './owned-browser.tsx';
 import { OwnedGrid } from './owned-grid.tsx';
@@ -16,6 +17,7 @@ interface FurnitureBrowserProps {
   readonly building: BuildingControls;
   readonly canShow?: (furniture: OwnedFurniture) => boolean;
   readonly filter?: SolidElement;
+  readonly newIds?: ReadonlySet<NewThingId>;
   readonly openPreview?: ProductPreviewOpener;
   readonly children: (stack: () => FurnitureStack) => SolidElement;
   readonly onChoose: (stack: FurnitureStack) => void;
@@ -28,7 +30,9 @@ export const FurnitureBrowser = (props: FurnitureBrowserProps) => {
   const [searchText, setSearchText] = createSignal('');
   const describer = createMemo(() => loadDescriber());
   const shownFurniture = () => [...(furniture()?.values() ?? [])].filter((owned) => props.canShow?.(owned) ?? true);
-  const stacks = createMemo(() => stackFurniture(shownFurniture()));
+  const hasNewFurniture = ({ furniture: stacked }: FurnitureStack): boolean =>
+    stacked.some(({ id }) => props.newIds?.has(id));
+  const stacks = createMemo(() => putNewFirst(stackFurniture(shownFurniture()), hasNewFurniture));
   const foundStacks = createMemo(() => searchStacks(stacks(), searchText(), describer()));
   const selectedStack = createMemo(() => foundStacks().find(({ key }) => key === selectedKey()) ?? foundStacks()[0]);
 
@@ -59,6 +63,7 @@ export const FurnitureBrowser = (props: FurnitureBrowserProps) => {
           stacks={foundStacks()}
           selectedKey={selectedStack()?.key}
           describe={describer()}
+          hasNewFurniture={hasNewFurniture}
           onSelect={({ key }) => setSelectedKey(key)}
           onChoose={props.onChoose}
         />

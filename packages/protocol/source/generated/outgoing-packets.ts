@@ -1635,3 +1635,6 @@ export const encodeBreedPlants = (packet: {
   readonly partnerId: number;
 }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(3656).writeInteger(packet.state).writeInteger(packet.petId).writeInteger(packet.partnerId).finish();
+
+export const encodeMarkSeen = (packet: { readonly category: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3310).writeInteger(packet.category).finish();

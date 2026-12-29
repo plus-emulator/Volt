@@ -17,6 +17,7 @@ import { applyInventoryPacket } from './apply-inventory-packet.ts';
 import { applyMusicPacket } from './apply-music-packet.ts';
 import { applyMarketplacePacket } from './apply-marketplace-packet.ts';
 import { applyNavigatorPacket } from './apply-navigator-packet.ts';
+import { applyNewThingsPacket } from './apply-new-things-packet.ts';
 import { applyOwnershipPacket } from './apply-ownership-packet.ts';
 import { applyPetsPacket } from './apply-pets-packet.ts';
 import { applyPlayerPacket } from './apply-player-packet.ts';
@@ -39,6 +40,7 @@ import type { HotelWorld } from './hotel-world.ts';
 
 export const applyPacket = (world: HotelWorld, packet: IncomingPacket): void => {
   giveSoundCue(world, packet.kind, packet);
+  applyNewThingsPacket(world, packet.kind, packet);
   applyRoomPacket(world.room, packet.kind, packet);
   applyFurniturePacket(world.room, packet.kind, packet);
   applyNavigatorPacket(world.navigator, packet.kind, packet);
