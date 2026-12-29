@@ -21,6 +21,7 @@ export interface SelectedFurniture
   extends FurnitureReference,
     Pick<FloorFurniture, 'damage' | 'limitedEdition' | 'usableBy'> {
   readonly typeId: number;
+  readonly rotation: number | undefined;
   readonly state: string;
   readonly ownerId: number;
   readonly ownerName: string;

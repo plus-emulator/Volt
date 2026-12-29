@@ -40,6 +40,10 @@
     --color-level-bar-shade: #4a5420;
     --color-bubble: #3b3f48;
     --color-own-message: #1f4a5c;
+    --color-buy: #30333a;
+    --color-buy-edge: #0b0c0e;
+    --color-buy-hovered: #3b3f48;
+    --color-buy-text: #e9e9e6;
     --color-focus: #ffd94a;
     --color-alert-text: #ff8a80;
     --art-window: initial;

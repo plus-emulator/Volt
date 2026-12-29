@@ -83,7 +83,8 @@ export class RoomSelection implements SelectionControls {
     if (!furniture) return undefined;
     const { ownerId, state, typeId, usableBy } = furniture;
     const ownerName = this.#room.furnitureOwners.findName(ownerId);
-    return { id, kind, typeId, state, ownerId, ownerName, usableBy, ...describeExtras(furniture) };
+    const rotation = 'rotation' in furniture ? furniture.rotation : undefined;
+    return { id, kind, typeId, rotation, state, ownerId, ownerName, usableBy, ...describeExtras(furniture) };
   }
 
   #followFurniture(): void {

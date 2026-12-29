@@ -8,13 +8,14 @@ interface FurniturePictureProps {
 }
 
 const FRONT_ROTATION = 2;
+const QUARTER_TURN = 2;
+const ROTATION_COUNT = 8;
 
 export const FurniturePicture = (props: FurniturePictureProps) => {
   const image = createMemo(async () => {
-    const { kind, state, typeId } = props.furniture;
+    const { kind, rotation = FRONT_ROTATION, state, typeId } = props.furniture;
     const painter = await props.loadFurniturePainter({ kind, state, typeId });
-    const rotation = painter?.rotations.find((shown) => shown === FRONT_ROTATION) ?? painter?.rotations[0] ?? 0;
-    return painter?.paint(rotation, state);
+    return painter?.paint((rotation + QUARTER_TURN) % ROTATION_COUNT, state);
   });
   return <PaintedImage image={image()} />;
 };

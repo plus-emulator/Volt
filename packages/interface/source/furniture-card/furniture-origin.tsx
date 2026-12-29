@@ -25,7 +25,7 @@ export const FurnitureOrigin = (props: FurnitureOriginProps) => {
       <Match when={props.furniture.ownerName}>
         {(ownerName) => (
           <button class={styles['owner']} type="button" onClick={() => props.onOpenProfile(props.furniture.ownerId)}>
-            <ArtIcon name="small-profile" title="Owner:" />
+            <ArtIcon name="card-profile" title="Owner:" />
             {ownerName()}
           </button>
         )}

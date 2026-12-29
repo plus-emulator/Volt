@@ -42,6 +42,12 @@ const FRIEND_BAR_BUNDLE = 'habbo-friend-bar-com.hab';
 const ARROW_SHEET = 'habbo_icons_png';
 const ARROW_GRAY: SkinTint = { color: [0x5f, 0x5f, 0x5f], rows: EVERY_ROW };
 
+const LIMITED_DIGITS: readonly SkinIcon[] = [1, 6, 9, 14, 19, 24, 29, 34, 39, 44].map((left, digit) => ({
+  name: `limited-digit-${digit}`,
+  sheet: 'unique_item_label_number_glyphs',
+  region: [left, 0, digit === 1 ? 2 : 4, 5],
+}));
+
 const BUTTON_STATES = [
   { suffix: '', x: 32 },
   { suffix: '-hovered', x: 44 },
@@ -169,6 +175,9 @@ export const SKIN_ICONS: readonly SkinIcon[] = [
   { name: 'card-close', sheet: PLAIN_SHEET, region: [377, 116, 15, 15] },
   { name: 'pen', sheet: 'common_small_pen' },
   { name: 'buy-one', sheet: 'infostand_furni_shop' },
+  { name: 'card-profile', sheet: ARROW_SHEET, region: [149, 0, 13, 11] },
+  { name: 'limited-plate', sheet: 'unique_item_large_tile_upright' },
+  ...LIMITED_DIGITS,
   { name: 'sticky-note', sheet: 'habbicons_sticky_note' },
   { name: 'sticky-note-clip', sheet: 'habbicons_clip' },
   { name: 'sticky-note-fold', sheet: 'habbicons_sticky_note2' },

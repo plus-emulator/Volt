@@ -9,13 +9,6 @@ interface FurnitureFactsProps {
 
 export const FurnitureFacts = (props: FurnitureFactsProps) => (
   <>
-    <Show when={props.furniture.limitedEdition}>
-      {(edition) => (
-        <p class={styles['fact']}>
-          Limited edition: {edition().serialNumber} of {edition().seriesSize}
-        </p>
-      )}
-    </Show>
     <Show when={props.furniture.damage}>
       {(damage) => (
         <p class={styles['fact']}>

@@ -18,7 +18,7 @@ export const FurniturePurchase = (props: FurniturePurchaseProps) => {
           <div class={styles['purchase']}>
             <PushButton onPress={() => props.building.openShopOffer(id())}>
               <ArtIcon name="buy-one" title="" />
-              Buy one
+              Buy
             </PushButton>
           </div>
         )}

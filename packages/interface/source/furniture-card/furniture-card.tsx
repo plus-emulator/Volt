@@ -13,6 +13,7 @@ import { FurnitureFacts } from './furniture-facts.tsx';
 import { FurnitureOrigin } from './furniture-origin.tsx';
 import { FurniturePicture } from './furniture-picture.tsx';
 import { FurniturePurchase } from './furniture-purchase.tsx';
+import { LimitedPlate } from './limited-plate.tsx';
 import { PlayingSong } from './playing-song.tsx';
 
 interface FurnitureCardProps {
@@ -40,6 +41,9 @@ export const FurnitureCard = (props: FurnitureCardProps) => {
         <Loading>
           <FurniturePicture furniture={props.furniture} loadFurniturePainter={building.loadFurniturePainter} />
         </Loading>
+        <Show when={props.furniture.limitedEdition}>
+          {(edition) => <LimitedPlate serialNumber={edition().serialNumber} seriesSize={edition().seriesSize} />}
+        </Show>
       </div>
       <FurnitureOrigin furniture={props.furniture} building={building} onOpenProfile={profile.open} />
       <FurnitureFacts furniture={props.furniture} />
