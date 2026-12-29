@@ -11,10 +11,14 @@ export const OpenTargetedOffer = (props: { readonly controls: CatalogueControls 
   const offer = followSource(props.controls.targeted.targetedOffers, (source) => source.offer);
   const openOffer = () => (offer()?.isMinimized ? undefined : offer());
   return (
-    <LoadedPanel>
-      <Show when={openOffer()?.id} keyed>
-        <Show when={openOffer()}>{(shown) => <TargetedOfferPanel offer={shown()} controls={props.controls} />}</Show>
+    <Show when={openOffer()?.id} keyed>
+      <Show when={openOffer()}>
+        {(shown) => (
+          <LoadedPanel>
+            <TargetedOfferPanel offer={shown()} controls={props.controls} />
+          </LoadedPanel>
+        )}
       </Show>
-    </LoadedPanel>
+    </Show>
   );
 };

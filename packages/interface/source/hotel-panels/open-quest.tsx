@@ -17,10 +17,10 @@ export const OpenQuest = (props: OpenQuestProps) => {
     ({ activeQuest, finishedQuest }) => (activeQuest ?? finishedQuest) !== undefined,
   );
   return (
-    <LoadedPanel>
-      <Show when={hasQuest()}>
+    <Show when={hasQuest()}>
+      <LoadedPanel>
         <QuestCard controls={props.controls} links={props.links} />
-      </Show>
-    </LoadedPanel>
+      </LoadedPanel>
+    </Show>
   );
 };

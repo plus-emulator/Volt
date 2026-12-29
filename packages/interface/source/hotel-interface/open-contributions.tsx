@@ -17,16 +17,18 @@ export const OpenContributions = (props: OpenContributionsProps) => {
   const firstQuestion = followSource(props.contributions.questions, ({ entries }) => entries[0]);
   return (
     <>
-      <LoadedPanel>
-        <Show when={panels().length > 0}>
+      <Show when={panels().length > 0}>
+        <LoadedPanel>
           <ContributedPanels panels={panels()} />
-        </Show>
-      </LoadedPanel>
-      <LoadedPanel>
-        <Show when={firstQuestion()} keyed>
-          {(question) => <QuestionCard question={question} />}
-        </Show>
-      </LoadedPanel>
+        </LoadedPanel>
+      </Show>
+      <Show when={firstQuestion()} keyed>
+        {(question) => (
+          <LoadedPanel>
+            <QuestionCard question={question} />
+          </LoadedPanel>
+        )}
+      </Show>
     </>
   );
 };

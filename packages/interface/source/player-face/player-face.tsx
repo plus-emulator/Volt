@@ -11,7 +11,7 @@ export const PlayerFace = (props: PlayerFaceProps) => {
   const figure = createMemo(() => props.figure);
   const portrait = createMemo(() => props.loadPortrait({ kind: 'player', figure: figure() }));
   return (
-    <Loading>
+    <Loading on={figure()}>
       <PaintedImage image={portrait()?.face} />
     </Loading>
   );

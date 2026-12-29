@@ -11,7 +11,7 @@ interface SpeakerFaceProps {
 export const SpeakerFace = (props: SpeakerFaceProps) => {
   const portrait = createMemo(() => props.loadPortrait(props.speaker));
   return (
-    <Loading>
+    <Loading on={props.speaker.figure}>
       <Show when={portrait()}>
         {(shown) => (
           <span class={styles['backdrop']} data-face style={{ '--shirt-color': shown().shirtColor }}>

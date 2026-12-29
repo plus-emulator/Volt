@@ -20,8 +20,8 @@ interface ShownAnnouncementsProps {
 export const ShownAnnouncements = (props: ShownAnnouncementsProps) => {
   const shown = followSource(props.announcements.announcements, (announcements) => announcements.shown);
   return (
-    <LoadedPanel>
-      <Show when={shown().length > 0}>
+    <Show when={shown().length > 0}>
+      <LoadedPanel>
         <AnnouncementList
           shown={shown()}
           controls={props.announcements}
@@ -29,7 +29,7 @@ export const ShownAnnouncements = (props: ShownAnnouncementsProps) => {
           progress={props.progress}
           loadPortrait={props.loadPortrait}
         />
-      </Show>
-    </LoadedPanel>
+      </LoadedPanel>
+    </Show>
   );
 };
