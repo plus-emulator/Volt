@@ -22,7 +22,7 @@ Controls are 24 pixels high for a mouse, as in the official client, and 44 pixel
 
 ## Panels bring their own art
 
-`pnpm pack:panel-art <folder with bundles> <output folder>` writes `wired.css`, `forums.css`, `floor-editor.css`, `camera.css`, `furniture.css`, `signs.css` and `progress.css`. Each holds art that only one kind of panel shows, such as the trophy plaques and the sticky note in the dialogs of furniture. The client adds such a stylesheet when the first panel of its kind opens, so the first room does not load it.
+`pnpm pack:panel-art <folder with bundles> <output folder>` writes one stylesheet for each kind of panel, such as `wired.css` and `forums.css`. Each holds art that only one kind of panel shows, such as the trophy plaques and the sticky note in the dialogs of furniture. The client adds such a stylesheet when the first panel of its kind opens, so the first room does not load it.
 
 ## Cards use the pixel font of the official client
 
