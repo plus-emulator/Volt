@@ -1,4 +1,4 @@
-import { lazy, Show } from 'solid-js';
+import { lazy } from 'solid-js';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
@@ -26,22 +26,24 @@ export const OpenWiredRoom = (props: OpenWiredRoomProps) => {
   const link = followSource(props.wiredRoom.state.links, ({ open }) => open);
   const menu = followSource(props.wiredRoom.state.clicks, (clicks) => clicks.menu);
   return (
-    <LoadedPanel>
-      <Show when={hasCinematic()}>
+    <>
+      <LoadedPanel when={hasCinematic()}>
         <CinematicStage {...props} />
-      </Show>
-      <Show when={hasPictures()}>
+      </LoadedPanel>
+      <LoadedPanel when={hasPictures()}>
         <VariablePictures {...props} />
-      </Show>
-      <Show when={hasRankings()}>
+      </LoadedPanel>
+      <LoadedPanel when={hasRankings()}>
         <RankingBoards {...props} />
-      </Show>
-      <Show when={hasLabels()}>
+      </LoadedPanel>
+      <LoadedPanel when={hasLabels()}>
         <FurnitureLabels {...props} />
-      </Show>
-      <Show when={menu()}>{(shown) => <HolderMenu menu={shown()} controls={props.wiredRoom} view={props.view} />}</Show>
+      </LoadedPanel>
+      <LoadedPanel when={menu()}>
+        {(shown) => <HolderMenu menu={shown()} controls={props.wiredRoom} view={props.view} />}
+      </LoadedPanel>
       <OpenScreens {...props} />
-      <Show when={link()}>
+      <LoadedPanel when={link()}>
         {(open) => (
           <LinkPanel
             link={open()}
@@ -50,7 +52,7 @@ export const OpenWiredRoom = (props: OpenWiredRoomProps) => {
             onVisit={props.navigation.enterRoom}
           />
         )}
-      </Show>
-    </LoadedPanel>
+      </LoadedPanel>
+    </>
   );
 };

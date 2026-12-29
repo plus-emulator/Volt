@@ -8,14 +8,12 @@ const ChestPanel = lazy(() => import('../chest-panel/chest-panel.tsx'), { export
 export const OpenChest = (props: { readonly controls: WiredChestControls }) => {
   const chest = followSource(props.controls.chests, ({ content }) => content.chest);
   return (
-    <LoadedPanel>
-      <Show when={chest()}>
-        {(opened) => (
-          <Show when={opened().furnitureId} keyed>
-            <ChestPanel controls={props.controls} chest={opened()} />
-          </Show>
-        )}
-      </Show>
-    </LoadedPanel>
+    <Show when={chest()}>
+      {(opened) => (
+        <LoadedPanel when={opened().furnitureId} isKeyed>
+          <ChestPanel controls={props.controls} chest={opened()} />
+        </LoadedPanel>
+      )}
+    </Show>
   );
 };

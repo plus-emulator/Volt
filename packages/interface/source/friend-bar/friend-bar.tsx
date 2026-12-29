@@ -1,5 +1,5 @@
 import type { RoomVisit } from '@volt/world';
-import { createEffect, createSignal, type Element as SolidElement, lazy, onCleanup, Show } from 'solid-js';
+import { createEffect, createSignal, type Element as SolidElement, lazy, onCleanup } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { BarDivider } from '../bar-divider/bar-divider.tsx';
 import { FoldArrow } from '../fold-arrow/fold-arrow.tsx';
@@ -58,18 +58,16 @@ export const FriendBar = (props: FriendBarProps) => {
         onPress={props.onFindFriends}
       />
       <ConversationsButton controls={props.controls} />
-      <Show when={hasArrived() && tabCapacity() > 0 && !isFolded()}>
-        <LoadedPanel>
-          <FriendTabs
-            capacity={tabCapacity()}
-            controls={props.controls}
-            progress={props.progress}
-            loadPortrait={props.loadPortrait}
-            onFindFriends={props.onFindFriends}
-            onOpenProfile={props.onOpenProfile}
-          />
-        </LoadedPanel>
-      </Show>
+      <LoadedPanel when={hasArrived() && tabCapacity() > 0 && !isFolded()}>
+        <FriendTabs
+          capacity={tabCapacity()}
+          controls={props.controls}
+          progress={props.progress}
+          loadPortrait={props.loadPortrait}
+          onFindFriends={props.onFindFriends}
+          onOpenProfile={props.onOpenProfile}
+        />
+      </LoadedPanel>
       <FoldArrow
         side="end"
         label={isFolded() ? 'Show online friends' : 'Hide online friends'}

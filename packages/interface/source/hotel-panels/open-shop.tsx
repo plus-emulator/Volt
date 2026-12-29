@@ -1,4 +1,4 @@
-import { lazy, Show } from 'solid-js';
+import { lazy } from 'solid-js';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { followSource } from '../follow-source.ts';
@@ -21,10 +21,8 @@ export const OpenShop = (props: OpenShopProps) => {
       <OpenedPanel opening={props.opening}>
         <CataloguePanel controls={props.controls} onClose={props.onClose} />
       </OpenedPanel>
-      <LoadedPanel>
-        <Show when={giftOrder()} keyed>
-          {(order) => <GiftOrderPanel order={order} controls={props.controls} />}
-        </Show>
+      <LoadedPanel when={giftOrder()} isKeyed>
+        {(order) => <GiftOrderPanel order={order()} controls={props.controls} />}
       </LoadedPanel>
     </>
   );

@@ -11,23 +11,23 @@ export const OpenWiredTrade = (props: { readonly controls: WiredChestControls })
   const trade = followSource(chests, ({ content }) => content.trade);
   const reward = followSource(chests, ({ content }) => content.shownReward);
   return (
-    <LoadedPanel>
+    <>
       <Show when={trade()}>
         {(running) => (
-          <Show when={running().terms} keyed>
+          <LoadedPanel when={running().terms} isKeyed>
             <WiredTradePanel controls={props.controls} trade={running()} />
-          </Show>
+          </LoadedPanel>
         )}
       </Show>
-      <Show when={reward()} keyed>
+      <LoadedPanel when={reward()} isKeyed>
         {(shown) => (
           <RewardCard
-            reward={shown}
+            reward={shown()}
             loadDescriber={building.loadDescriber}
             onClose={() => trading.showReward(undefined)}
           />
         )}
-      </Show>
-    </LoadedPanel>
+      </LoadedPanel>
+    </>
   );
 };

@@ -1,4 +1,4 @@
-import { lazy, Show } from 'solid-js';
+import { lazy } from 'solid-js';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { followSource } from '../follow-source.ts';
 import type { HotelControls } from './hotel-interface.tsx';
@@ -12,18 +12,16 @@ export const OpenProfile = (props: HotelControls) => {
   };
   const shown = followSource(props.profile.profile, (profile) => profile.shown);
   return (
-    <LoadedPanel>
-      <Show when={shown()}>
-        {(profile) => (
-          <ProfilePanel
-            shown={profile()}
-            people={props}
-            view={props.view}
-            onBrowseRooms={browseRooms}
-            onEnterRoom={props.navigation.enterRoom}
-          />
-        )}
-      </Show>
+    <LoadedPanel when={shown()}>
+      {(profile) => (
+        <ProfilePanel
+          shown={profile()}
+          people={props}
+          view={props.view}
+          onBrowseRooms={browseRooms}
+          onEnterRoom={props.navigation.enterRoom}
+        />
+      )}
     </LoadedPanel>
   );
 };

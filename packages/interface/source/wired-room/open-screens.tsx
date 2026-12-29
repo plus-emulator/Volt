@@ -1,5 +1,6 @@
-import { lazy, Show } from 'solid-js';
+import { lazy } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { PreferenceControls } from '../preference-controls.ts';
 import type { WiredRoomControls } from '../wired-room-controls.ts';
 
@@ -21,13 +22,13 @@ export const OpenScreens = (props: OpenScreensProps) => {
   const setup = followSource(props.wiredRoom.state.screens, (screens) => screens.setup);
   return (
     <>
-      <Show when={hasScreens()}>
+      <LoadedPanel when={hasScreens()}>
         <WiredScreens state={props.wiredRoom.state.screens} controls={props.wiredRoom.screens} />
-      </Show>
-      <Show when={isWarning() && needsWarning()}>
+      </LoadedPanel>
+      <LoadedPanel when={isWarning() && needsWarning()}>
         <ScreenWarning onUnderstand={props.wiredRoom.state.screens.understandWarning} />
-      </Show>
-      <Show when={setup()}>
+      </LoadedPanel>
+      <LoadedPanel when={setup()}>
         {(opened) => (
           <ScreenSetupPanel
             setup={opened()}
@@ -35,7 +36,7 @@ export const OpenScreens = (props: OpenScreensProps) => {
             onClose={props.wiredRoom.state.screens.closeSetup}
           />
         )}
-      </Show>
+      </LoadedPanel>
     </>
   );
 };

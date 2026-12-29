@@ -88,24 +88,24 @@ interface HotelStageProps extends HotelControls {
 }
 
 const HotelStage = (props: HotelStageProps) => (
-  <Switch>
-    <Match when={props.visit.phase === 'inside'}>
-      <RoomInterface {...props} canBuild={props.canBuild} />
-    </Match>
-    <Match when={props.visit.phase === 'entering'}>
-      <LoadingScreen title="Loading room…" />
-    </Match>
-    <Match when={props.visit.phase === 'waitingAtDoor' || props.visit.phase === 'outside'}>
-      <LoadedPanel>
-        <HotelView
-          news={props.news}
-          player={props.player}
-          parts={props.contributions.parts.hotelView}
-          loadFigureImage={props.view.loadFigureImage}
-        />
-      </LoadedPanel>
-    </Match>
-  </Switch>
+  <>
+    <Switch>
+      <Match when={props.visit.phase === 'inside'}>
+        <RoomInterface {...props} canBuild={props.canBuild} />
+      </Match>
+      <Match when={props.visit.phase === 'entering'}>
+        <LoadingScreen title="Loading room…" />
+      </Match>
+    </Switch>
+    <LoadedPanel when={props.visit.phase === 'waitingAtDoor' || props.visit.phase === 'outside'}>
+      <HotelView
+        news={props.news}
+        player={props.player}
+        parts={props.contributions.parts.hotelView}
+        loadFigureImage={props.view.loadFigureImage}
+      />
+    </LoadedPanel>
+  </>
 );
 
 const SignedInInterface = (props: HotelControls) => {
@@ -114,26 +114,20 @@ const SignedInInterface = (props: HotelControls) => {
   const isPlaying = followSource(props.snowstorm.snowstorm, (snowstorm) => snowstorm.isPlaying);
   return (
     <>
-      <Show
-        when={isPlaying()}
-        fallback={
-          <>
-            <HotelStage {...props} canBuild={canBuild()} visit={visit()} />
-            <HotelPanels {...props} canBuild={canBuild()} visit={visit()} />
-            <OpenEntryPanel navigation={props.navigation} visit={visit()} />
-            <OpenProfile {...props} />
-            <OpenContributions contributions={props.contributions} />
-            <OpenGroups {...props} />
-            <OpenForums {...props} />
-            <OpenReport {...props} />
-            <OpenStaffDesk {...props} />
-          </>
-        }
-      >
-        <LoadedPanel>
-          <ArenaScreen controls={props.snowstorm} />
-        </LoadedPanel>
+      <Show when={!isPlaying()}>
+        <HotelStage {...props} canBuild={canBuild()} visit={visit()} />
+        <HotelPanels {...props} canBuild={canBuild()} visit={visit()} />
+        <OpenEntryPanel navigation={props.navigation} visit={visit()} />
+        <OpenProfile {...props} />
+        <OpenContributions contributions={props.contributions} />
+        <OpenGroups {...props} />
+        <OpenForums {...props} />
+        <OpenReport {...props} />
+        <OpenStaffDesk {...props} />
       </Show>
+      <LoadedPanel when={isPlaying()}>
+        <ArenaScreen controls={props.snowstorm} />
+      </LoadedPanel>
       <ShownAnnouncements
         announcements={props.announcements}
         badges={props.badges}

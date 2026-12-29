@@ -1,5 +1,5 @@
 import type { Player, Room } from '@volt/world';
-import { createSignal, lazy, Show } from 'solid-js';
+import { createSignal, lazy } from 'solid-js';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { BadgeControls } from '../badge-controls.ts';
 import type { BuildingControls } from '../building-controls.ts';
@@ -50,10 +50,8 @@ export const OpenInventory = (props: OpenInventoryProps) => {
           onClose={props.onClose}
         />
       </OpenedPanel>
-      <LoadedPanel>
-        <Show when={soldStack()} keyed>
-          {(stack) => <SellPanel stack={stack} controls={props.market} onClose={() => setSoldStack(undefined)} />}
-        </Show>
+      <LoadedPanel when={soldStack()} isKeyed>
+        {(stack) => <SellPanel stack={stack()} controls={props.market} onClose={() => setSoldStack(undefined)} />}
       </LoadedPanel>
     </>
   );

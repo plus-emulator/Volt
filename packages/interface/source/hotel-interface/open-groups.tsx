@@ -1,4 +1,4 @@
-import { lazy, Show } from 'solid-js';
+import { lazy } from 'solid-js';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { followSource } from '../follow-source.ts';
 import type { HotelControls } from './hotel-interface.tsx';
@@ -15,27 +15,23 @@ export const OpenGroups = (props: HotelControls) => {
   };
   return (
     <>
-      <LoadedPanel>
-        <Show when={details()}>
-          {(shown) => (
-            <GroupPanel
-              details={shown()}
-              controls={props.groups}
-              player={props.player}
-              friends={props.friends.friends}
-              loadPortrait={props.view.loadPortrait}
-              onEnterRoom={props.navigation.enterRoom}
-              onOpenProfile={openProfile}
-            />
-          )}
-        </Show>
+      <LoadedPanel when={details()}>
+        {(shown) => (
+          <GroupPanel
+            details={shown()}
+            controls={props.groups}
+            player={props.player}
+            friends={props.friends.friends}
+            loadPortrait={props.view.loadPortrait}
+            onEnterRoom={props.navigation.enterRoom}
+            onOpenProfile={openProfile}
+          />
+        )}
       </LoadedPanel>
-      <LoadedPanel>
-        <Show when={foundingOptions()}>
-          {(options) => (
-            <FoundingPanel options={options()} controls={props.groups} player={props.player} purse={props.shop.purse} />
-          )}
-        </Show>
+      <LoadedPanel when={foundingOptions()}>
+        {(options) => (
+          <FoundingPanel options={options()} controls={props.groups} player={props.player} purse={props.shop.purse} />
+        )}
       </LoadedPanel>
     </>
   );

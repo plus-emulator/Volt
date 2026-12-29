@@ -1,4 +1,4 @@
-import { lazy, Show } from 'solid-js';
+import { lazy } from 'solid-js';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { followSource } from '../follow-source.ts';
 import type { PeopleControls } from '../people-controls.ts';
@@ -13,16 +13,14 @@ interface OpenForumsProps extends PeopleControls {
 export const OpenForums = (props: OpenForumsProps) => {
   const isOpen = followSource(props.groups.forums.forums, (forums) => forums.isOpen);
   return (
-    <LoadedPanel>
-      <Show when={isOpen()}>
-        <ForumsPanel
-          groups={props.groups}
-          player={props.player}
-          loadFigureImage={props.view.loadFigureImage}
-          onOpenProfile={props.profile.open}
-          onReport={props.safety.reports.start}
-        />
-      </Show>
+    <LoadedPanel when={isOpen()}>
+      <ForumsPanel
+        groups={props.groups}
+        player={props.player}
+        loadFigureImage={props.view.loadFigureImage}
+        onOpenProfile={props.profile.open}
+        onReport={props.safety.reports.start}
+      />
     </LoadedPanel>
   );
 };

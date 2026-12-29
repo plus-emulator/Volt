@@ -14,35 +14,31 @@ const identify = (avatar: Avatar | undefined): string | undefined => avatar && `
 const identifyFurniture = (furniture: FurnitureReference | undefined): string | undefined =>
   furniture && `${furniture.kind} ${furniture.id}`;
 
+const findPlayer = (avatar: Avatar | undefined): Avatar | undefined => (avatar?.kind === 'player' ? avatar : undefined);
+
+const findCompanion = (avatar: Avatar | undefined): Avatar | undefined =>
+  avatar?.kind === 'player' ? undefined : avatar;
+
 export const SelectionCards = (props: RoomControls) => (
   <>
-    <LoadedPanel>
-      <Show when={!props.building.isCarrying() && identifyFurniture(props.selection.furniture())} keyed>
-        <Show when={props.selection.furniture()}>
-          {(furniture) => <FurnitureCard furniture={furniture()} controls={props} />}
-        </Show>
-      </Show>
+    <Show when={!props.building.isCarrying() && identifyFurniture(props.selection.furniture())} keyed>
+      <LoadedPanel when={props.selection.furniture()}>
+        {(furniture) => <FurnitureCard furniture={furniture()} controls={props} />}
+      </LoadedPanel>
+    </Show>
+    <Show when={!props.building.isCarrying() && identify(props.selection.avatar())} keyed>
+      <LoadedPanel when={findPlayer(props.selection.avatar())}>
+        {(target) => <SelectedPlayer target={target()} controls={props} />}
+      </LoadedPanel>
+      <LoadedPanel when={findCompanion(props.selection.avatar())}>
+        {(target) => <CompanionCard target={target()} controls={props} />}
+      </LoadedPanel>
+    </Show>
+    <LoadedPanel when={props.building.carrying()}>
+      {(carrying) => <CarryingCard carrying={carrying()} building={props.building} />}
     </LoadedPanel>
-    <LoadedPanel>
-      <Show when={!props.building.isCarrying() && identify(props.selection.avatar())} keyed>
-        <Show when={props.selection.avatar()}>
-          {(target) => (
-            <Show when={target().kind === 'player'} fallback={<CompanionCard target={target()} controls={props} />}>
-              <SelectedPlayer target={target()} controls={props} />
-            </Show>
-          )}
-        </Show>
-      </Show>
-    </LoadedPanel>
-    <LoadedPanel>
-      <Show when={props.building.carrying()}>
-        {(carrying) => <CarryingCard carrying={carrying()} building={props.building} />}
-      </Show>
-    </LoadedPanel>
-    <LoadedPanel>
-      <Show when={props.building.isRearranging() && !props.selection.avatar()}>
-        <RearrangingMenu {...props} />
-      </Show>
+    <LoadedPanel when={props.building.isRearranging() && !props.selection.avatar()}>
+      <RearrangingMenu {...props} />
     </LoadedPanel>
   </>
 );

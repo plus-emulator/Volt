@@ -1,5 +1,5 @@
 import type { Friend, Player } from '@volt/world';
-import { lazy, Show } from 'solid-js';
+import { lazy } from 'solid-js';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { Contributions } from '../contributions.ts';
 import { followSource } from '../follow-source.ts';
@@ -46,22 +46,20 @@ export const OpenFriends = (props: OpenFriendsProps) => {
         />
       </OpenedPanel>
       <div class={styles['beside']}>
-        <LoadedPanel>
-          <Show when={openFriend()}>
-            {(friend) => (
-              <ConversationPanel
-                friend={friend()}
-                friendsById={friendsById()}
-                controls={props.friends}
-                contributions={props.contributions}
-                habbicons={props.habbicons}
-                player={props.player}
-                loadPortrait={props.view.loadPortrait}
-                onOpenProfile={props.profile.open}
-                onReport={report}
-              />
-            )}
-          </Show>
+        <LoadedPanel when={openFriend()}>
+          {(friend) => (
+            <ConversationPanel
+              friend={friend()}
+              friendsById={friendsById()}
+              controls={props.friends}
+              contributions={props.contributions}
+              habbicons={props.habbicons}
+              player={props.player}
+              loadPortrait={props.view.loadPortrait}
+              onOpenProfile={props.profile.open}
+              onReport={report}
+            />
+          )}
         </LoadedPanel>
       </div>
     </>

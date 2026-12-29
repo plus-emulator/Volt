@@ -1,4 +1,4 @@
-import { lazy, Show } from 'solid-js';
+import { lazy } from 'solid-js';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { followSource } from '../follow-source.ts';
 import { PanelCall } from '../panel/panel-call.ts';
@@ -17,10 +17,8 @@ export const OpenSnowstorm = (props: OpenSnowstormProps) => {
   const hasLobby = followSource(props.controls.snowstorm, ({ lobby }) => lobby !== undefined);
   return (
     <PanelCall value={() => props.opening}>
-      <LoadedPanel>
-        <Show when={props.opening !== undefined || hasLobby()}>
-          <SnowstormPanel controls={props.controls} onClose={props.onClose} />
-        </Show>
+      <LoadedPanel when={props.opening !== undefined || hasLobby()}>
+        <SnowstormPanel controls={props.controls} onClose={props.onClose} />
       </LoadedPanel>
     </PanelCall>
   );
