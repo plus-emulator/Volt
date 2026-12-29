@@ -154,7 +154,7 @@ To put the page on a hotel's website, serve `tools/benchmark/dist` from the same
 - The first run downloads the art, so its rooms open later than in the next run.
 - The panels of the client are not part of the page.
 
-## 7. Tell browsers what the page may load
+## 9. Tell browsers what the page may load
 
 A Content-Security-Policy limits the damage of a fault in the client or in a plugin, and keeps the pictures of strangers out. Send this header with `index.html` only, on one line:
 

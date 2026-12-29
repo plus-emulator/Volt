@@ -19,6 +19,7 @@ export interface FurnitureNames {
 export const UNKNOWN_FURNITURE: FurnitureName = { className: '', artName: '', colorNumber: 0, posture: undefined };
 
 const POSTER_CLASS = 'poster';
+const LOOK_OF_UNNUMBERED_POSTER = '1';
 
 const isRestingPosture = (value: string | undefined): value is Posture =>
   value === 'sit' || value === 'stand' || value === 'lay';
@@ -101,5 +102,8 @@ export const createFurnitureFinder = (names: FurnitureNames): FurnitureFinder =>
   return (className) => furnitureByClass.get(className);
 };
 
+const namePosterIcon = (state: string): string =>
+  `${POSTER_CLASS}${state.replaceAll(/\W/g, '') || LOOK_OF_UNNUMBERED_POSTER}`;
+
 export const nameFurnitureIcon = (className: string, state = ''): string =>
-  `${className === POSTER_CLASS ? `${POSTER_CLASS}${state.replaceAll(/\W/g, '')}` : className.replace('*', '_')}_icon.png`;
+  `${className === POSTER_CLASS ? namePosterIcon(state) : className.replace('*', '_')}_icon.png`;
