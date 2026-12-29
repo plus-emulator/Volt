@@ -196,6 +196,7 @@ export { findRiddenPet, isRiding } from './riding.ts';
 export * from './poll.ts';
 export { type QuickPoll, RoomPolls, type VoteCounts } from './room-polls.ts';
 export { RoomReputation } from './room-reputation.ts';
+export { RoomTrail } from './room-trail.ts';
 export { Room } from './room.ts';
 export * from './room-events.ts';
 export type {

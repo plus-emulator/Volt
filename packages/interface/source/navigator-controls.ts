@@ -1,4 +1,4 @@
-import type { Navigator, NewRoom, Player, RoomSearch } from '@volt/world';
+import type { Navigator, NewRoom, Player, RoomSearch, RoomTrail } from '@volt/world';
 import type { Accessor } from 'solid-js';
 
 interface NavigatorChoices {
@@ -13,6 +13,7 @@ export interface NavigatorControls {
   readonly choices: NavigatorChoices;
   readonly navigator: Navigator;
   readonly player: Player;
+  readonly trail: RoomTrail;
   readonly search: Accessor<RoomSearch>;
   readonly changeSearch: (search: RoomSearch) => void;
   readonly browseRoomsOf: (ownerName: string) => void;

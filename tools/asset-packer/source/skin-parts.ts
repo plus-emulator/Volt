@@ -110,6 +110,8 @@ export const SKIN_ICONS: readonly SkinIcon[] = [
   { name: 'room', sheet: 'roomtools_gear' },
   { name: 'zoom-in', sheet: 'roomtools_zoom_in' },
   { name: 'zoom-out', sheet: 'roomtools_zoom_out' },
+  { name: 'previous-room', sheet: 'roomtools_history_back_icon' },
+  { name: 'next-room', sheet: 'roomtools_history_forward_icon' },
   { name: 'wired', sheet: 'bottom_bar_wired_menu' },
   { name: 'settings', sheet: 'pursearea_settings_icon' },
   { name: 'club', sheet: 'pursearea_hc_icon' },

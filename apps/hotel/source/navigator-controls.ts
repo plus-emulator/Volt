@@ -1,6 +1,6 @@
 import type { NavigatorControls, PanelName } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
-import type { Navigator, Player, RoomSearch } from '@volt/world';
+import { type Navigator, type Player, type Room, type RoomSearch, RoomTrail } from '@volt/world';
 import { createSignal } from 'solid-js';
 
 const EVERY_ROOM: RoomSearch = { category: 'hotel_view', query: '' };
@@ -8,6 +8,7 @@ const EVERY_ROOM: RoomSearch = { category: 'hotel_view', query: '' };
 interface NavigatorSources {
   readonly navigator: Navigator;
   readonly player: Player;
+  readonly room: Room;
   readonly session: HotelSession;
   readonly imageUrl: string;
   readonly openPanel: (name: PanelName) => void;
@@ -18,12 +19,14 @@ export const createNavigatorControls = ({
   navigator,
   openPanel,
   player,
+  room,
   session,
 }: NavigatorSources): NavigatorControls => {
   const [search, changeSearch] = createSignal(EVERY_ROOM);
   return {
     navigator,
     player,
+    trail: new RoomTrail(room),
     search,
     changeSearch: (wanted) => void changeSearch(wanted),
     browseRoomsOf: (ownerName) => {

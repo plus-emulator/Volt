@@ -26,6 +26,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | filtered word   | A word the chat of a room replaces                 | banned word        |
 | club            | The paid membership with extra choices             | HC, VIP            |
 | visit           | How far the player is into entering a room         | session            |
+| room trail      | The rooms visited one after another since login    | history            |
 | zoom level      | How large a room is drawn, 0 to 5, usually 1       | scale              |
 | tile            | One square of the room floor                       | square, cell       |
 | panel           | A window of the interface                          | view, dialog       |
