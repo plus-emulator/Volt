@@ -1296,6 +1296,27 @@
         "questionNumber": "integer",
         "content": "longString"
       }
+    },
+    "warehouseLimitChanged": {
+      "header": 3896,
+      "fields": {
+        "secondsLeft": "integer",
+        "limit": "integer",
+        "highestLimit": "integer",
+        "secondsLeftWithGrace": "integer"
+      }
+    },
+    "warehousePlacedCounted": {
+      "header": 3665,
+      "fields": {
+        "placedCount": "integer"
+      }
+    },
+    "warehousePlacementQuestioned": {
+      "header": 423,
+      "fields": {
+        "placement": "WarehousePlacement"
+      }
     }
   },
   "outgoing": {
@@ -2001,6 +2022,28 @@
         "name": "string",
         "questionNumber": "integer",
         "content": "longString"
+      }
+    },
+    "placeWarehouseFurniture": {
+      "header": 1442,
+      "fields": {
+        "pageId": "integer",
+        "offerId": "integer",
+        "variant": "string",
+        "x": "integer",
+        "y": "integer",
+        "rotation": "integer",
+        "canHideRoom": "boolean"
+      }
+    },
+    "hangWarehouseFurniture": {
+      "header": 1911,
+      "fields": {
+        "pageId": "integer",
+        "offerId": "integer",
+        "variant": "string",
+        "wallPosition": "string",
+        "canHideRoom": "boolean"
       }
     }
   }

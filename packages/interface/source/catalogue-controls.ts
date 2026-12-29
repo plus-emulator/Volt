@@ -1,4 +1,4 @@
-import type { Catalogue, CatalogueOffer, CatalogueProduct, Purse } from '@volt/world';
+import type { Catalogue, CatalogueOffer, CatalogueProduct, Purse, Warehouse } from '@volt/world';
 import type { PetNames } from './companion-controls.ts';
 import type { RoomView } from './room-view.ts';
 
@@ -23,7 +23,14 @@ interface Purchase {
   readonly quantity: number;
 }
 
+export interface WarehouseControls {
+  readonly warehouse: Warehouse;
+  readonly place: (offer: CatalogueOffer) => void;
+}
+
 export interface CatalogueControls {
+  readonly title: string;
+  readonly warehouse?: WarehouseControls;
   readonly catalogue: Catalogue;
   readonly purse: Purse;
   readonly requestCatalogue: () => void;

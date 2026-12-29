@@ -24,6 +24,7 @@ export const createCatalogueControls = (sources: CatalogueSources): CatalogueCon
   const locateImage = (path: string): string => `${imageUrl}/${path.replace(/^\//, '')}`;
   let describer: Promise<OfferDescriber> | undefined;
   return {
+    title: 'Shop',
     catalogue,
     purse,
     locateImage,

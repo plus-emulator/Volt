@@ -6,10 +6,8 @@ import {
   encodeRedeemVoucher,
   encodeRequestCatalogue,
 } from '@volt/protocol';
+import { NO_CHOSEN_OFFER, SHOP_MODE } from './catalogue-modes.ts';
 import type { PacketSender } from './packet-sender.ts';
-
-const CATALOGUE_MODE = 'NORMAL';
-const NO_CHOSEN_OFFER = -1;
 
 export interface Purchase {
   readonly pageId: number;
@@ -26,11 +24,11 @@ export class CatalogueCommands {
   }
 
   request(): void {
-    this.#send(encodeRequestCatalogue({ mode: CATALOGUE_MODE }));
+    this.#send(encodeRequestCatalogue({ mode: SHOP_MODE }));
   }
 
   openPage(pageId: number): void {
-    this.#send(encodeOpenCataloguePage({ pageId, offerId: NO_CHOSEN_OFFER, mode: CATALOGUE_MODE }));
+    this.#send(encodeOpenCataloguePage({ pageId, offerId: NO_CHOSEN_OFFER, mode: SHOP_MODE }));
   }
 
   buy({ offerId, pageId, quantity, request }: Purchase): void {

@@ -11,6 +11,7 @@ import type { OwnedFurniture } from '../owned-furniture.ts';
 import type { RoomListing } from '../room-listing.ts';
 import type { StackingChanges } from '../stacking-changes.ts';
 import type { TradeSide } from '../trade-side.ts';
+import type { WarehousePlacement } from '../warehouse-placement.ts';
 
 export interface FurnitureOwner {
   readonly ownerId: number;
@@ -1214,6 +1215,24 @@ export interface PluginMessageReceivedPacket {
   readonly content: string;
 }
 
+export interface WarehouseLimitChangedPacket {
+  readonly kind: 'warehouseLimitChanged';
+  readonly secondsLeft: number;
+  readonly limit: number;
+  readonly highestLimit: number;
+  readonly secondsLeftWithGrace: number;
+}
+
+export interface WarehousePlacedCountedPacket {
+  readonly kind: 'warehousePlacedCounted';
+  readonly placedCount: number;
+}
+
+export interface WarehousePlacementQuestionedPacket {
+  readonly kind: 'warehousePlacementQuestioned';
+  readonly placement: WarehousePlacement;
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -1346,4 +1365,7 @@ export type IncomingPacket =
   | BotSettingDescribedPacket
   | BreedsListedPacket
   | PetNameCheckedPacket
-  | PluginMessageReceivedPacket;
+  | PluginMessageReceivedPacket
+  | WarehouseLimitChangedPacket
+  | WarehousePlacedCountedPacket
+  | WarehousePlacementQuestionedPacket;

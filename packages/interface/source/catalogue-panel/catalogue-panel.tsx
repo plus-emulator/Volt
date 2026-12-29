@@ -23,7 +23,7 @@ interface OpenedPageProps {
   readonly onCollapse: (path: CataloguePath) => void;
 }
 
-const ShopNotice = () => <p class={styles['notice']}>Loading the shop…</p>;
+const ShopNotice = () => <p class={styles['notice']}>Loading…</p>;
 
 const OpenedPage = (props: OpenedPageProps) => {
   const { locateImage } = props.controls;
@@ -60,7 +60,7 @@ const OpenedPage = (props: OpenedPageProps) => {
 export const CataloguePanel = (props: CataloguePanelProps) => {
   const { collapse, follow, open, page, path, tabs } = followCatalogue(props.controls);
   return (
-    <Panel title="Shop" onClose={props.onClose}>
+    <Panel title={props.controls.title} onClose={props.onClose}>
       <div class={styles['catalogue']}>
         <nav class={styles['tabs']} aria-label="Departments">
           <For each={tabs()}>

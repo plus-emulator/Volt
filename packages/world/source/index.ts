@@ -99,3 +99,4 @@ export type { NewRoom, RoomBasics, RoomSettings, RoomSettingsDraft } from './roo
 export { StackingMap } from './stacking-map.ts';
 export { Trade, type TradeEnding, type TradeSide } from './trade.ts';
 export { listAreaTiles, spanTiles, type TileArea } from './tile-area.ts';
+export { Warehouse, type WarehousePlacement } from './warehouse.ts';

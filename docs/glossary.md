@@ -99,3 +99,4 @@ Use these words in names. Do not use the words in the last column for the same t
 | reach           | How many tiles away the light of a lamp ends       | radius, range      |
 | blocker         | Furniture or an avatar that casts a shadow         | occluder, caster   |
 | setting         | A choice a player makes for their own client       | option, preference |
+| warehouse       | The furniture Builders Club lets a player place    | BC catalogue       |

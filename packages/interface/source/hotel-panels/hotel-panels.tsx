@@ -42,6 +42,7 @@ interface HotelPanelsProps {
   readonly canBuild: boolean;
   readonly view: RoomView;
   readonly visit: RoomVisit;
+  readonly warehouse: CatalogueControls;
 }
 
 const NAVIGATOR_ONLY: ReadonlySet<PanelName> = new Set(['navigator']);
@@ -60,7 +61,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
         <PanelButtons friends={props.friends} openPanels={openPanels()} onToggle={toggle} />
         <ContributedButtons buttons={props.contributions.toolbarButtons} />
         <SettingsButton settings={props.contributions.settings} openPanels={openPanels()} onToggle={toggle} />
-        <RoomButtons {...props} isRoomOpen={isOpen('room')} onToggleRoom={() => toggle('room')} />
+        <RoomButtons {...props} openPanels={openPanels()} onToggle={toggle} />
       </Toolbar>
       <Loading>
         <Show when={isOpen('navigator')}>

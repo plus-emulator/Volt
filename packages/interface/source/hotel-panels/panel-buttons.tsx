@@ -4,7 +4,7 @@ import type { FriendsControls } from '../friends-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 
 export type PanelName =
-  'navigator' | 'catalogue' | 'inventory' | 'figure' | 'friends' | 'actions' | 'room' | 'settings';
+  'navigator' | 'catalogue' | 'inventory' | 'figure' | 'friends' | 'actions' | 'room' | 'settings' | 'warehouse';
 
 interface PanelButtonsProps {
   readonly friends: FriendsControls;

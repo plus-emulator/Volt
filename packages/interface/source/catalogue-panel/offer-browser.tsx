@@ -4,17 +4,10 @@ import type { CatalogueControls } from '../catalogue-controls.ts';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import styles from './offer-browser.module.css';
 import { OfferCell } from './offer-cell.tsx';
+import { OfferFooter } from './offer-footer.tsx';
 import { OfferPreview } from './offer-preview.tsx';
-import { PurchaseBar } from './purchase-bar.tsx';
 import { readPlainText } from './read-plain-text.ts';
 
-const UNSOLD_LAYOUTS = new Set([
-  'badge_display',
-  'guild_forum',
-  'guild_custom_furni',
-  'recolorable_furniture',
-  'roomads',
-]);
 const CELL_WIDTH = 56;
 const CELL_HEIGHT = 76;
 
@@ -51,18 +44,13 @@ export const OfferBrowser = (props: OfferBrowserProps) => {
               description={describer()(entry())}
               isSelected={entry() === offer()}
               locateImage={props.controls.locateImage}
+              hasPrice={!props.controls.warehouse}
               onSelect={() => setOffer(entry())}
             />
           )}
         </VirtualGrid>
       </div>
-      <Show when={offer()} keyed>
-        {(chosenOffer) => (
-          <Show when={!UNSOLD_LAYOUTS.has(props.page.layout)} fallback={<p>This client cannot buy this yet.</p>}>
-            <PurchaseBar page={props.page} offer={chosenOffer} controls={props.controls} />
-          </Show>
-        )}
-      </Show>
+      <OfferFooter page={props.page} offer={offer()} controls={props.controls} />
     </div>
   );
 };

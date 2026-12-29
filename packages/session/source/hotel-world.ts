@@ -13,6 +13,7 @@ import type {
   Purse,
   Room,
   Trade,
+  Warehouse,
 } from '@volt/world';
 import type { AnnouncementsWorld } from './apply-announcements-packet.ts';
 import type { FriendsWorld } from './apply-friends-packet.ts';
@@ -32,4 +33,5 @@ export interface HotelWorld extends AnnouncementsWorld, FriendsWorld {
   readonly purse: Purse;
   readonly room: Room;
   readonly trade: Trade;
+  readonly warehouse: Warehouse;
 }

@@ -34,6 +34,7 @@ import { NavigatorCommands } from './navigator-commands.ts';
 import { OwnershipCommands } from './ownership-commands.ts';
 import { ProfileCommands } from './profile-commands.ts';
 import { TradeCommands } from './trade-commands.ts';
+import { WarehouseCommands } from './warehouse-commands.ts';
 
 const CLIENT_TYPE = 'HTML5';
 const BROWSER_PLATFORM = 2;
@@ -62,6 +63,7 @@ export class HotelSession {
   readonly ownership: OwnershipCommands;
   readonly profile: ProfileCommands;
   readonly trade: TradeCommands;
+  readonly warehouse: WarehouseCommands;
   readonly #options: SessionOptions;
   readonly #socket: WebSocket;
   readonly #packets = new PacketStream();
@@ -83,6 +85,7 @@ export class HotelSession {
     this.ownership = new OwnershipCommands(options.world, (packet) => this.#socket.send(packet));
     this.profile = new ProfileCommands((packet) => this.#socket.send(packet));
     this.trade = new TradeCommands((packet) => this.#socket.send(packet));
+    this.warehouse = new WarehouseCommands(options.world.warehouse, (packet) => this.#socket.send(packet));
     this.#socket.binaryType = 'arraybuffer';
     this.#socket.addEventListener('open', () => this.#signIn());
     this.#socket.addEventListener('message', ({ data: chunk }: MessageEvent<ArrayBuffer>) => this.#receive(chunk));
@@ -178,6 +181,7 @@ export class HotelSession {
 
   #refreshCatalogue(): void {
     if (this.#options.world.catalogue.nodes) this.catalogue.request();
+    if (this.#options.world.warehouse.stock.nodes) this.warehouse.request();
   }
 
   #changeStatus(status: SessionStatus): void {

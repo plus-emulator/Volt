@@ -529,3 +529,37 @@ export const encodeSendPluginMessage = (packet: {
     .writeInteger(packet.questionNumber)
     .writeLongString(packet.content)
     .finish();
+
+export const encodePlaceWarehouseFurniture = (packet: {
+  readonly pageId: number;
+  readonly offerId: number;
+  readonly variant: string;
+  readonly x: number;
+  readonly y: number;
+  readonly rotation: number;
+  readonly canHideRoom: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1442)
+    .writeInteger(packet.pageId)
+    .writeInteger(packet.offerId)
+    .writeString(packet.variant)
+    .writeInteger(packet.x)
+    .writeInteger(packet.y)
+    .writeInteger(packet.rotation)
+    .writeBoolean(packet.canHideRoom)
+    .finish();
+
+export const encodeHangWarehouseFurniture = (packet: {
+  readonly pageId: number;
+  readonly offerId: number;
+  readonly variant: string;
+  readonly wallPosition: string;
+  readonly canHideRoom: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1911)
+    .writeInteger(packet.pageId)
+    .writeInteger(packet.offerId)
+    .writeString(packet.variant)
+    .writeString(packet.wallPosition)
+    .writeBoolean(packet.canHideRoom)
+    .finish();

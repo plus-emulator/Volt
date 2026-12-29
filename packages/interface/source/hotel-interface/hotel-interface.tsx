@@ -28,6 +28,7 @@ export interface HotelControls extends RoomControls {
   readonly shop: CatalogueControls;
   readonly figure: FigureControls;
   readonly friends: FriendsControls;
+  readonly warehouse: CatalogueControls;
 }
 
 const CONNECTION_MESSAGES: Readonly<Record<ConnectionStatus, string>> = {

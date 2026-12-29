@@ -27,6 +27,7 @@ const HANDWRITTEN_STRUCTURES: Readonly<Record<string, string>> = {
   RoomListing: '../room-listing.ts',
   StackingChanges: '../stacking-changes.ts',
   TradeSide: '../trade-side.ts',
+  WarehousePlacement: '../warehouse-placement.ts',
 };
 
 export const capitalize = (name: string): string => name.charAt(0).toUpperCase() + name.slice(1);

@@ -17,6 +17,7 @@ import {
   Purse,
   Room,
   Trade,
+  Warehouse,
 } from '@volt/world';
 
 export const createHotelWorld = (): HotelWorld => {
@@ -40,5 +41,6 @@ export const createHotelWorld = (): HotelWorld => {
     purse: new Purse(),
     room,
     trade: new Trade(player),
+    warehouse: new Warehouse(),
   };
 };

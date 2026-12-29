@@ -2,12 +2,14 @@ import type { RoomScene } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
 import {
   findStackKey,
+  type FloorFurniture,
   type FurnitureReference,
   type Inventory,
   type OwnedCompanion,
   type OwnedFurniture,
   PLAIN_FURNITURE,
   type Room,
+  type WallFurniture,
 } from '@volt/world';
 import { type Accessor, createSignal, type Setter } from 'solid-js';
 import { poseAvatar } from './pose-avatar.ts';
@@ -21,12 +23,29 @@ interface BuilderOptions {
 
 const DECORATION_CATEGORIES = new Set([2, 3, 4]);
 
+export interface WarehouseFurniture extends Pick<FurnitureReference, 'kind'> {
+  readonly offerId: number;
+  readonly typeId: number;
+  readonly variant: string;
+}
+
+const WAREHOUSE_PREVIEW_ID = -1;
+
+const createCargo = (furniture: Pick<FloorFurniture, 'id' | 'typeId'> & Partial<FloorFurniture>): FloorFurniture => ({
+  ...PLAIN_FURNITURE,
+  state: '',
+  rotation: 0,
+  position: { x: 0, y: 0, z: 0 },
+  ...furniture,
+});
+
 export class RoomBuilder {
   readonly isCarrying: Accessor<boolean>;
   readonly #setIsCarrying: Setter<boolean>;
   readonly #options: BuilderOptions;
   #placedFurniture: OwnedFurniture | undefined;
   #placedCompanion: OwnedCompanion | undefined;
+  #warehouseFurniture: WarehouseFurniture | undefined;
 
   constructor(options: BuilderOptions) {
     this.#options = options;
@@ -54,6 +73,16 @@ export class RoomBuilder {
     if (wallFurniture) void scene.wallCarrier.carry(wallFurniture);
   }
 
+  carryFromWarehouse(furniture: WarehouseFurniture): void {
+    const { floorCarrier, wallCarrier } = this.#options.scene;
+    const { kind, typeId, variant } = furniture;
+    this.stopCarrying();
+    this.#warehouseFurniture = furniture;
+    this.#setIsCarrying(true);
+    if (kind === 'wall') void wallCarrier.carry({ id: WAREHOUSE_PREVIEW_ID, typeId, state: variant });
+    else void floorCarrier.carry(createCargo({ id: WAREHOUSE_PREVIEW_ID, typeId }));
+  }
+
   carryCompanion(companion: OwnedCompanion): void {
     this.stopCarrying();
     this.#placedCompanion = companion;
@@ -74,16 +103,30 @@ export class RoomBuilder {
   }
 
   #dropFurniture(): void {
-    const { scene, session } = this.#options;
-    const floorFurniture = scene.floorCarrier.fittedFurniture;
-    const wallFurniture = scene.wallCarrier.fittedFurniture;
-    if (this.#placedFurniture) {
-      if (floorFurniture) session.furniture.placeOnFloor(floorFurniture);
-      if (wallFurniture) session.furniture.hang(wallFurniture);
-    } else if (floorFurniture || wallFurniture) {
+    const { scene } = this.#options;
+    const { fittedFurniture: floorFurniture } = scene.floorCarrier;
+    const { fittedFurniture: wallFurniture } = scene.wallCarrier;
+    if (floorFurniture) this.#dropOnFloor(floorFurniture);
+    if (wallFurniture) this.#dropOnWall(wallFurniture);
+  }
+
+  #dropOnFloor(furniture: FloorFurniture): void {
+    const { session } = this.#options;
+    if (this.#warehouseFurniture) session.warehouse.placeOnFloor(this.#warehouseFurniture, furniture);
+    else if (this.#placedFurniture) session.furniture.placeOnFloor(furniture);
+    else {
       this.stopCarrying();
-      if (floorFurniture) session.furniture.moveOnFloor(floorFurniture);
-      if (wallFurniture) session.furniture.moveOnWall(wallFurniture);
+      session.furniture.moveOnFloor(furniture);
+    }
+  }
+
+  #dropOnWall(furniture: WallFurniture): void {
+    const { session } = this.#options;
+    if (this.#warehouseFurniture) session.warehouse.hang(this.#warehouseFurniture, furniture);
+    else if (this.#placedFurniture) session.furniture.hang(furniture);
+    else {
+      this.stopCarrying();
+      session.furniture.moveOnWall(furniture);
     }
   }
 
@@ -105,6 +148,7 @@ export class RoomBuilder {
   stopCarrying(): void {
     this.#placedFurniture = undefined;
     this.#placedCompanion = undefined;
+    this.#warehouseFurniture = undefined;
     this.#options.scene.floorCarrier.release();
     this.#options.scene.wallCarrier.release();
     this.#options.scene.companionCarrier.release();
@@ -138,14 +182,6 @@ export class RoomBuilder {
       return;
     }
     const { id, state, typeId, wrapping } = owned;
-    void floorCarrier.carry({
-      ...PLAIN_FURNITURE,
-      id,
-      typeId,
-      state,
-      wrapping,
-      rotation,
-      position: { x: 0, y: 0, z: 0 },
-    });
+    void floorCarrier.carry(createCargo({ id, typeId, state, wrapping, rotation }));
   }
 }

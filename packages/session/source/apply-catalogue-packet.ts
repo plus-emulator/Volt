@@ -1,6 +1,19 @@
 import type { CatalogueOffer as OfferEntry, CatalogueProduct as ProductEntry } from '@volt/protocol';
-import type { Catalogue, CatalogueOffer, CatalogueProduct, PetNameRefusal, PurchaseRefusal } from '@volt/world';
+import type {
+  Catalogue,
+  CatalogueOffer,
+  CatalogueProduct,
+  PetNameRefusal,
+  PurchaseRefusal,
+  Warehouse,
+} from '@volt/world';
+import { WAREHOUSE_MODE } from './catalogue-modes.ts';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+
+interface CatalogueWorld {
+  readonly catalogue: Catalogue;
+  readonly warehouse: Warehouse;
+}
 
 const PRODUCT_KINDS: ReadonlyMap<string, CatalogueProduct['kind']> = new Map([
   ['s', 'floor'],
@@ -46,27 +59,37 @@ const readOffer = (entry: OfferEntry): CatalogueOffer => ({
   imagePath: entry.imagePath,
 });
 
-const CATALOGUE_PACKET_APPLIERS: PacketAppliers<Catalogue> = {
-  catalogueListed: (catalogue, { root }) => catalogue.receiveNodes(root.children),
-  cataloguePageOpened: (catalogue, { images, layout, offers, pageId, promotions, texts }) =>
-    catalogue.openPage({ id: pageId, layout, images, texts, promotions, offers: offers.map(readOffer) }),
-  breedsListed: (catalogue, { breeds, productCode }) =>
+const chooseCatalogue = ({ catalogue, warehouse }: CatalogueWorld, mode: string): Catalogue =>
+  mode === WAREHOUSE_MODE ? warehouse.stock : catalogue;
+
+const CATALOGUE_PACKET_APPLIERS: PacketAppliers<CatalogueWorld> = {
+  catalogueListed: (world, { mode, root }) => chooseCatalogue(world, mode).receiveNodes(root.children),
+  cataloguePageOpened: (world, { images, layout, mode, offers, pageId, promotions, texts }) =>
+    chooseCatalogue(world, mode).openPage({
+      id: pageId,
+      layout,
+      images,
+      texts,
+      promotions,
+      offers: offers.map(readOffer),
+    }),
+  breedsListed: ({ catalogue }, { breeds, productCode }) =>
     catalogue.listBreeds(
       productCode,
       breeds.filter(({ isSellable }) => isSellable),
     ),
-  petNameChecked: (catalogue, { detail, reason }) => {
+  petNameChecked: ({ catalogue }, { detail, reason }) => {
     const refusal = PET_NAME_REFUSALS[reason];
     catalogue.answerPetName(refusal && { reason: refusal, detail });
   },
-  purchaseCompleted: (catalogue) => catalogue.completePurchase(),
-  purchaseRefused: (catalogue, { reason }) => catalogue.refusePurchase(REFUSALS_BY_NUMBER[reason] ?? 'rejected'),
-  voucherAccepted: (catalogue) => catalogue.answerVoucher(true),
-  voucherRefused: (catalogue) => catalogue.answerVoucher(false),
+  purchaseCompleted: ({ catalogue }) => catalogue.completePurchase(),
+  purchaseRefused: ({ catalogue }, { reason }) => catalogue.refusePurchase(REFUSALS_BY_NUMBER[reason] ?? 'rejected'),
+  voucherAccepted: ({ catalogue }) => catalogue.answerVoucher(true),
+  voucherRefused: ({ catalogue }) => catalogue.answerVoucher(false),
 };
 
 export const applyCataloguePacket = <Kind extends keyof PacketByKind>(
-  catalogue: Catalogue,
+  world: CatalogueWorld,
   kind: Kind,
   packet: PacketByKind[Kind],
-): void => CATALOGUE_PACKET_APPLIERS[kind]?.(catalogue, packet, performance.now());
+): void => CATALOGUE_PACKET_APPLIERS[kind]?.(world, packet, performance.now());

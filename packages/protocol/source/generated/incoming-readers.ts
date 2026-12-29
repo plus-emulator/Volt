@@ -11,6 +11,7 @@ import { readOwnedFurniture } from '../owned-furniture.ts';
 import { readRoomListing } from '../room-listing.ts';
 import { readStackingChanges } from '../stacking-changes.ts';
 import { readTradeSide } from '../trade-side.ts';
+import { readWarehousePlacement } from '../warehouse-placement.ts';
 import type { PacketReader } from '../packet-reader.ts';
 import type {
   FurnitureOwner,
@@ -1198,5 +1199,20 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
         content: reader.readLongString(),
       }),
     ],
+
+    [
+      3896,
+      (reader) => ({
+        kind: 'warehouseLimitChanged',
+        secondsLeft: reader.readInteger(),
+        limit: reader.readInteger(),
+        highestLimit: reader.readInteger(),
+        secondsLeftWithGrace: reader.readInteger(),
+      }),
+    ],
+
+    [3665, (reader) => ({ kind: 'warehousePlacedCounted', placedCount: reader.readInteger() })],
+
+    [423, (reader) => ({ kind: 'warehousePlacementQuestioned', placement: readWarehousePlacement(reader) })],
   ],
 );
