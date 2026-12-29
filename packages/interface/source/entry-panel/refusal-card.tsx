@@ -19,9 +19,12 @@ const REFUSAL_TEXTS: Readonly<Record<RoomRefusal, RefusalTexts>> = {
     title: 'You are banned from this room.',
     text: 'Sorry, but the owner of this room has banned you. You cannot enter this room.',
   },
-  blocked: { title: NO_ENTRY_TITLE, text: 'The owner of this room has blocked you.' },
+  blocked: {
+    title: 'Blocked by owner.',
+    text: 'Sorry, but the owner of this room has blocked you. You cannot enter this room.',
+  },
   denied: { title: NO_ENTRY_TITLE, text: 'No answer.' },
-  kicked: { title: 'Error!', text: 'You were kicked out of the room.' },
+  kicked: { title: 'Notice!', text: 'You were kicked out of the room.' },
   wrongPassword: { title: NO_ENTRY_TITLE, text: 'Wrong password.' },
 };
 
