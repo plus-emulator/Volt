@@ -27,12 +27,6 @@
     display: grid;
     justify-items: center;
     gap: 0.125rem;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
 
     &:focus-visible {
       outline-offset: 0.125rem;

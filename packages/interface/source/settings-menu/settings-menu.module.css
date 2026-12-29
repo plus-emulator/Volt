@@ -26,14 +26,9 @@
     box-sizing: border-box;
     block-size: 1.0625rem;
     padding: 0 0 0 0.1875rem;
-    border: 0;
     border-radius: 0.1875rem;
-    background: none;
-    color: inherit;
-    font: inherit;
     font-weight: normal;
     text-align: start;
-    cursor: pointer;
 
     @media (pointer: coarse) {
       block-size: var(--size-control);

@@ -2,14 +2,10 @@
   .button {
     inline-size: 3.125rem;
     block-size: 3.125rem;
-    padding: 0;
-    border: 0;
     border-radius: 0.1875rem;
     background: var(--color-yes);
     color: var(--color-text-on-backdrop);
-    font: inherit;
     font-weight: bold;
-    cursor: pointer;
 
     & > * {
       position: relative;

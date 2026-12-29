@@ -5,12 +5,6 @@
     box-sizing: border-box;
     inline-size: 2.8125rem;
     block-size: 100%;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
 
     & > :first-child {
       position: absolute;

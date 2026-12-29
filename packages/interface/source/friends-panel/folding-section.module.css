@@ -8,13 +8,10 @@
     inline-size: 100%;
     block-size: 1.125rem;
     padding: 0 0.3125rem 0.0625rem;
-    border: 0;
     border-block-end: 0.0625rem solid var(--color-field-border);
     background: linear-gradient(#8adaff 50%, #59bfff 50%);
     color: var(--color-text-on-bright);
-    font: inherit;
     text-align: start;
-    cursor: pointer;
 
     @media (pointer: coarse) {
       block-size: var(--size-control);

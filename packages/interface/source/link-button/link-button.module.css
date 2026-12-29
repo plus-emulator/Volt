@@ -2,13 +2,7 @@
   .link {
     justify-self: center;
     min-block-size: var(--size-control);
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
     text-decoration: underline;
-    cursor: pointer;
 
     &[data-alarming] {
       color: var(--color-alert-text);

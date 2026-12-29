@@ -31,13 +31,7 @@
     inset-inline-end: 0;
     inline-size: max(1.25rem, var(--size-control));
     block-size: max(1.25rem, var(--size-control));
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
     font-weight: bold;
-    cursor: pointer;
 
     &::before {
       content: "–";

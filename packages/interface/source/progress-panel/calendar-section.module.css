@@ -23,12 +23,11 @@
     inline-size: 100%;
     block-size: 8.75rem;
     padding: 0 0 0.5rem;
-    border: 0;
     border-radius: 0.25rem;
     background: linear-gradient(#fc852d, #fd6f42 50%, #d8372f);
     color: #fff;
-    font: inherit;
     text-shadow: 0 0.0625rem 0 #0e0f1f;
+    cursor: default;
 
     &::before {
       inline-size: 5.9375rem;

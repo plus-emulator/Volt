@@ -23,13 +23,8 @@
     place-items: center;
     inline-size: 3.125rem;
     block-size: max(1.9375rem, var(--size-control));
-    padding: 0;
-    border: 0;
-    background: none;
     color: var(--color-panel-header);
-    font: inherit;
     font-size: 1.5rem;
-    cursor: pointer;
 
     &:hover {
       filter: brightness(1.15);

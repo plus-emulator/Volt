@@ -36,8 +36,6 @@
     padding: 0.0625rem;
     border: 0.0625rem solid transparent;
     border-radius: 0.25rem;
-    background: none;
-    cursor: pointer;
 
     &:hover {
       background: var(--color-field-hovered);
@@ -138,9 +136,6 @@
     border: 0.0625rem solid var(--color-well-edge);
     border-radius: 0.25rem;
     background: var(--color-field);
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
 
     &:hover {
       background: var(--color-field-hovered);

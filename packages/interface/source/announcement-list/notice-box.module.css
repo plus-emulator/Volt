@@ -10,7 +10,6 @@
     inline-size: 11.875rem;
     min-block-size: 4.125rem;
     padding: 0.5rem;
-    border: 0;
     border-radius: 0.3125rem;
     background: #3d3d3d;
     color: #fff;
@@ -18,7 +17,6 @@
     font-weight: bold;
     text-align: start;
     overflow-wrap: anywhere;
-    cursor: pointer;
     pointer-events: auto;
     transition: opacity var(--fade) linear;
     animation: expire var(--fade) linear calc(var(--fade) + 15s) forwards;

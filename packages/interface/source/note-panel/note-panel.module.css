@@ -41,10 +41,6 @@
 
   .bin {
     display: grid;
-    padding: 0;
-    border: 0;
-    background: none;
-    cursor: pointer;
 
     &:focus-visible {
       outline: 0.0625rem solid var(--color-panel-header);

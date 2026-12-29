@@ -17,16 +17,13 @@
     inline-size: 3.25rem;
     block-size: 2rem;
     margin-inline-end: 0.0625rem;
-    padding: 0;
     border: 0.0625rem solid var(--color-field-border);
     border-block-end: 0;
     border-radius: 0.375rem 0.375rem 0 0;
     background: color-mix(in srgb, var(--color-well) 55%, var(--color-well-edge));
     color: var(--color-text-on-field);
-    font: inherit;
     font-size: 0.6875rem;
     image-rendering: pixelated;
-    cursor: pointer;
 
     &:hover {
       background: color-mix(in srgb, var(--color-well) 75%, var(--color-well-edge));
@@ -65,14 +62,9 @@
     place-items: center;
     inline-size: 2.9375rem;
     block-size: max(2.1875rem, var(--size-control));
-    padding: 0;
-    border: 0;
-    background: none;
     color: var(--color-text-on-field);
-    font: inherit;
     font-size: 0.6875rem;
     image-rendering: pixelated;
-    cursor: pointer;
 
     &:hover {
       filter: brightness(1.1);

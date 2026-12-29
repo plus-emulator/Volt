@@ -44,13 +44,7 @@
   .open,
   .forget {
     min-block-size: 1.0625rem;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
     text-align: start;
-    cursor: pointer;
 
     @media (pointer: coarse) {
       min-block-size: var(--size-control);

@@ -9,13 +9,7 @@
     grid-template-columns: 1.375rem 1fr;
     align-items: center;
     min-block-size: 1.25rem;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
     text-align: start;
-    cursor: pointer;
 
     @media (pointer: coarse) {
       min-block-size: var(--size-control);

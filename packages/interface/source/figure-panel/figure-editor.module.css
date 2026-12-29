@@ -41,16 +41,13 @@
     place-items: center;
     inline-size: 3.4375rem;
     block-size: max(1.875rem, var(--size-control));
-    padding: 0;
     border: 0.0625rem solid var(--color-field-border);
     border-image: var(--art-button);
     border-radius: var(--radius-field);
     background: var(--color-field);
     color: var(--color-text-on-field);
-    font: inherit;
     font-size: 0.6875rem;
     image-rendering: pixelated;
-    cursor: pointer;
 
     &:hover {
       border-image: var(--art-button-hovered);

@@ -6,14 +6,8 @@
     gap: 0.1875rem;
     min-inline-size: 0;
     align-self: stretch;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
     text-align: start;
     white-space: nowrap;
-    cursor: pointer;
 
     &::after {
       flex: none;

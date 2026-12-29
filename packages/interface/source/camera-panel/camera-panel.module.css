@@ -48,13 +48,8 @@
     place-items: center;
     inline-size: calc(94px * var(--pixel-size));
     block-size: calc(94px * var(--pixel-size));
-    padding: 0;
-    border: 0;
     border-radius: 50%;
     background: var(--icon-shutter, var(--color-alert));
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
 
     & > * {
       inline-size: 100%;

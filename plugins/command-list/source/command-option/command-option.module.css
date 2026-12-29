@@ -3,13 +3,8 @@
     display: block;
     inline-size: 100%;
     padding: 0.375rem 0.5rem;
-    border: 0;
     border-radius: calc(var(--radius-field) - 0.25rem);
-    background: none;
-    color: inherit;
-    font: inherit;
     text-align: start;
-    cursor: pointer;
 
     &[aria-selected="true"] {
       background: var(--color-focus);

@@ -12,13 +12,7 @@
     align-items: center;
     min-inline-size: 0;
     min-block-size: 1.25rem;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
     text-align: start;
-    cursor: pointer;
 
     @media (pointer: coarse) {
       min-block-size: var(--size-control);
@@ -64,12 +58,6 @@
     display: grid;
     place-items: center start;
     inline-size: 1.5rem;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
 
     @media (pointer: coarse) {
       place-items: center;

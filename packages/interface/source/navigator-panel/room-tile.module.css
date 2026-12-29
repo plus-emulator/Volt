@@ -14,14 +14,8 @@
     display: block;
     inline-size: 100%;
     block-size: 100%;
-    padding: 0;
-    border: 0;
     border-radius: inherit;
-    background: none;
-    color: inherit;
-    font: inherit;
     text-align: start;
-    cursor: pointer;
 
     &:focus-visible {
       outline-offset: -0.125rem;
@@ -84,12 +78,6 @@
     place-items: center;
     inline-size: 1.5rem;
     block-size: 1.875rem;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
 
     @media (pointer: coarse) {
       inset-block-end: 0;

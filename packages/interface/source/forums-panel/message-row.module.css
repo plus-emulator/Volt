@@ -40,10 +40,6 @@
       display: grid;
       place-items: center;
       min-inline-size: max(var(--size-control), 1.5rem);
-      padding: 0;
-      border: 0;
-      color: inherit;
-      cursor: pointer;
 
       &:hover {
         filter: brightness(1.1);
@@ -79,14 +75,10 @@
     align-content: start;
     justify-items: start;
     padding: 0.25rem 0 0 0.25rem;
-    border: 0;
     background: var(--color-forum-author);
-    color: inherit;
-    font: inherit;
     font-size: 0.6875rem;
     text-align: start;
     overflow: hidden;
-    cursor: pointer;
 
     &:focus-visible {
       outline-offset: -0.125rem;

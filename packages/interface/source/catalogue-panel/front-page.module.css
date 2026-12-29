@@ -13,13 +13,9 @@
 
   .promotion {
     position: relative;
-    padding: 0;
-    border: 0;
     border-radius: 0.25rem;
     background: var(--color-panel-header);
-    font: inherit;
     overflow: hidden;
-    cursor: pointer;
     grid-column: 2;
 
     &:first-child {

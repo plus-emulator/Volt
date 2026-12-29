@@ -86,13 +86,8 @@
     position: absolute;
     display: grid;
     place-items: center;
-    padding: 0;
-    border: 0;
-    background: none;
     color: var(--color-text-on-field);
-    font: inherit;
     font-weight: bold;
-    cursor: pointer;
 
     &:disabled {
       opacity: 0.4;

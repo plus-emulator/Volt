@@ -10,9 +10,7 @@
     border-radius: 0.1875rem;
     background: linear-gradient(var(--color-field) 47%, var(--color-well-rim) 47%);
     color: var(--color-text-on-field);
-    font: inherit;
     font-size: 0.875rem;
-    cursor: pointer;
 
     &:hover {
       background: linear-gradient(var(--color-field-hovered) 47%, var(--color-field) 47%);

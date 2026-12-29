@@ -39,10 +39,7 @@
     display: block;
     inline-size: 3.5625rem;
     block-size: 3.625rem;
-    padding: 0;
-    border: 0;
     background: var(--icon-make-snowball) no-repeat;
-    cursor: pointer;
     touch-action: none;
 
     &:active {

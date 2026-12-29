@@ -8,10 +8,8 @@
     border-radius: var(--radius-field);
     background: var(--color-bar);
     color: var(--color-text-on-backdrop);
-    font: inherit;
     font-weight: bold;
     text-align: end;
-    cursor: pointer;
   }
 
   .gold {

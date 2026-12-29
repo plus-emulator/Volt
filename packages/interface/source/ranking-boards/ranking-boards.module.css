@@ -41,13 +41,7 @@
     gap: 0.5rem;
     inline-size: 100%;
     min-block-size: var(--size-control);
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
     text-align: start;
-    cursor: pointer;
 
     &::after {
       content: "▸";
@@ -109,14 +103,8 @@
     gap: 0.25rem;
     inline-size: 100%;
     block-size: var(--row-height);
-    padding: 0;
     overflow: hidden;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
     font-weight: bold;
-    cursor: pointer;
   }
 
   .face {

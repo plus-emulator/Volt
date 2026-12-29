@@ -30,11 +30,7 @@
     display: grid;
     place-items: center end;
     padding: 0 0.1875rem 0.3125rem 0;
-    border: 0;
-    background: none;
     color: var(--color-heading);
-    font: inherit;
-    cursor: pointer;
 
     &:focus-visible {
       outline-offset: -0.125rem;

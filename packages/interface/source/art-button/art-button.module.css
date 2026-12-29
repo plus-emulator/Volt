@@ -6,12 +6,6 @@
     box-sizing: border-box;
     min-inline-size: 1.5rem;
     min-block-size: 1.5rem;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
 
     @media (pointer: coarse) {
       min-inline-size: var(--size-control);

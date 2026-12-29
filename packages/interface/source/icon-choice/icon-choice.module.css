@@ -6,12 +6,6 @@
     justify-items: center;
     flex: none;
     min-inline-size: 3.75rem;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
 
     & > :first-child {
       max-block-size: 100%;

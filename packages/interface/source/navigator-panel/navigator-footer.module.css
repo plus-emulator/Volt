@@ -17,11 +17,9 @@
     border-radius: var(--radius-button);
     background: var(--footer-art) var(--footer-color) no-repeat;
     color: var(--color-text-on-backdrop);
-    font: inherit;
     font-weight: bold;
     text-shadow: 0.0625rem 0.0625rem 0 var(--color-shadow);
     image-rendering: pixelated;
-    cursor: pointer;
 
     &:focus-visible {
       outline-offset: 0.0625rem;

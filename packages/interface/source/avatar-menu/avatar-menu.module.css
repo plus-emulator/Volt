@@ -67,8 +67,6 @@
     overflow: hidden;
 
     &:is(button) {
-      cursor: pointer;
-
       @media (pointer: coarse) {
         min-block-size: var(--size-control);
       }
@@ -208,11 +206,6 @@
     place-items: center;
     inline-size: 100%;
     block-size: max(1.25rem, var(--size-control) - 1rem);
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    cursor: pointer;
 
     &::before {
       border: solid transparent;

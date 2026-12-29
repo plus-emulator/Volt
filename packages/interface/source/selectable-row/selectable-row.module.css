@@ -1,13 +1,7 @@
 @layer components {
   .row {
     inline-size: 100%;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
     text-align: start;
-    cursor: pointer;
 
     &:hover {
       background: var(--color-field-hovered);

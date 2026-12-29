@@ -66,15 +66,12 @@
     align-items: center;
     gap: 0.625rem;
     min-block-size: 1.4375rem;
+    padding-block-end: 0.0625rem;
     padding-inline: 0;
     border: 0 solid var(--color-selection-rule);
     border-block-start-width: 0.0625rem;
-    background: none;
-    color: inherit;
-    font: inherit;
     text-align: start;
     overflow-wrap: anywhere;
-    cursor: pointer;
 
     @media (pointer: coarse) {
       min-block-size: var(--size-control);

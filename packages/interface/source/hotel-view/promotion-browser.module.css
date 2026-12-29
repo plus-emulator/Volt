@@ -20,11 +20,7 @@
     place-items: center;
     inline-size: var(--size-control);
     block-size: var(--size-control);
-    padding: 0;
-    border: 0;
     border-radius: 50%;
-    background: none;
-    cursor: pointer;
 
     &::before {
       inline-size: 0.5rem;

@@ -6,12 +6,7 @@
     flex: none;
     inline-size: 0.9375rem;
     block-size: 2.875rem;
-    padding: 0;
-    border: 0;
-    background: none;
     color: var(--color-text-on-backdrop);
-    font: inherit;
-    cursor: pointer;
     image-rendering: pixelated;
 
     &::before {

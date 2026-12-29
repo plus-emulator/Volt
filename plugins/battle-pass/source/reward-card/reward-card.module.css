@@ -3,13 +3,9 @@
     display: flex;
     flex-direction: column;
     margin: 0 0.1875rem;
-    padding: 0;
     border: 0.125rem solid var(--color-field-border);
     border-radius: var(--radius-field);
-    color: inherit;
-    font: inherit;
     overflow: hidden;
-    cursor: pointer;
 
     &:disabled {
       cursor: default;

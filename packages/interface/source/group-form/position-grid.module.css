@@ -16,10 +16,8 @@
   }
 
   .position {
-    padding: 0;
     border: 0.0625rem solid var(--color-well-edge);
     background: var(--color-field);
-    cursor: pointer;
 
     &[aria-pressed="true"] {
       background: var(--color-panel-header);

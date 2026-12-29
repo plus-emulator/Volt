@@ -76,12 +76,6 @@
     flex: 1 1 6rem;
     min-inline-size: 0;
     min-block-size: max(2.1875rem, var(--size-control));
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
   }
 
   .friends {

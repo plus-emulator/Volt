@@ -4,12 +4,7 @@
     flex: none;
     inline-size: 2.8125rem;
     block-size: 2.8125rem;
-    padding: 0;
-    border: 0;
     background: var(--icon-portrait-backdrop) center no-repeat;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
 
     &::after {
       position: absolute;

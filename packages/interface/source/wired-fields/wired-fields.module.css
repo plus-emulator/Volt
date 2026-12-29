@@ -41,10 +41,8 @@
   }
 
   .tile {
-    padding: 0;
     border: 0.0625rem solid var(--color-panel);
     background: var(--color-field);
-    cursor: pointer;
 
     &[data-is-middle] {
       border-color: var(--color-alert);

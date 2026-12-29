@@ -23,14 +23,12 @@
   .color {
     position: relative;
     margin: 0 0.0625rem 0.125rem;
-    padding: 0;
     border: 0.0625rem solid var(--color-well-edge);
     border-radius: 0.125rem;
     background:
       var(--icon-swatch-frame, none) center / 100% 100% no-repeat,
       var(--color);
     image-rendering: pixelated;
-    cursor: pointer;
 
     &:hover {
       background-image: var(--icon-swatch-frame-hovered, none);

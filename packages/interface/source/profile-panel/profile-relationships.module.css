@@ -25,10 +25,7 @@
     border: 0.0625rem solid var(--color-placeholder);
     border-radius: 0.25rem;
     background: var(--color-field-hovered);
-    color: inherit;
-    font: inherit;
     text-decoration: underline;
-    cursor: pointer;
   }
 
   .face {

@@ -20,7 +20,6 @@
     border-radius: var(--radius-field);
     background: #1f7cb4;
     color: #fff;
-    font: inherit;
     overflow: hidden;
 
     &:focus-visible {
@@ -30,8 +29,6 @@
 
   .prompt:is(button),
   .bite {
-    cursor: pointer;
-
     &:hover {
       filter: brightness(1.1);
     }

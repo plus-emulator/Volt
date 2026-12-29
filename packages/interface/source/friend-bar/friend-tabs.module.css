@@ -11,14 +11,10 @@
     inline-size: max(1.8125rem, var(--size-control));
     block-size: max(1.9375rem, var(--size-control));
     margin-block-start: 0.125rem;
-    padding: 0;
-    border: 0;
     background:
       var(--icon-browse-backdrop, linear-gradient(var(--color-bar-edge) 0 0)) center / 1.8125rem 1.9375rem no-repeat;
     color: var(--color-text-on-backdrop);
-    font: inherit;
     font-size: 1.25rem;
-    cursor: pointer;
     image-rendering: pixelated;
 
     &::before {

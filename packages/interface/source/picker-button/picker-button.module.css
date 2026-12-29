@@ -1,10 +1,8 @@
 @layer components {
   .opener {
     flex: none;
-    font: inherit;
     font-weight: bold;
     image-rendering: pixelated;
-    cursor: pointer;
 
     &:focus-visible {
       outline-offset: 0.0625rem;
@@ -55,10 +53,6 @@
     justify-items: start;
     min-inline-size: 2.5625rem;
     min-block-size: 2.375rem;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
 
     &::after {
       position: absolute;

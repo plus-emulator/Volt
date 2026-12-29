@@ -43,12 +43,9 @@
   .tag {
     min-block-size: 1.1875rem;
     padding-inline: 0.3125rem 0.25rem;
-    border: 0;
     background: var(--color-tag);
     color: var(--color-text-on-backdrop);
-    font: inherit;
     font-size: var(--font-size-small);
-    cursor: pointer;
 
     @media (pointer: coarse) {
       min-block-size: var(--size-control);

@@ -5,13 +5,8 @@
     box-sizing: border-box;
     inline-size: max(2.1875rem, var(--size-control));
     block-size: max(2.1875rem, var(--size-control));
-    padding: 0;
     border: 0.0625rem solid transparent;
     border-radius: var(--radius-field);
-    background: none;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
 
     &:hover {
       background: var(--color-field);

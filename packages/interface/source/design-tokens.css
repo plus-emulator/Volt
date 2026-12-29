@@ -179,6 +179,15 @@
     outline: 0.125rem solid var(--color-focus);
   }
 
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
   @media not (pointer: coarse) {
     ::-webkit-scrollbar {
       inline-size: 1.0625rem;

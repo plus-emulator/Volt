@@ -5,13 +5,8 @@
     place-items: center;
     inline-size: 3.125rem;
     block-size: 3.125rem;
-    padding: 0;
-    border: 0;
     border-radius: 50%;
-    background: none;
     color: var(--color-text-on-field);
-    font: inherit;
-    cursor: pointer;
 
     &:hover {
       background: var(--icon-garment-hilite, color-mix(in srgb, var(--color-well) 50%, transparent)) center no-repeat;

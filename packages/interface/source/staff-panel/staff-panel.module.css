@@ -61,12 +61,8 @@
     inline-size: 100%;
     margin: 0 0 0.0625rem;
     padding: 0.125rem 0.5rem;
-    border: 0;
     background: var(--color-field-hovered);
-    color: inherit;
-    font: inherit;
     text-align: start;
-    cursor: pointer;
 
     & > * {
       overflow: hidden;

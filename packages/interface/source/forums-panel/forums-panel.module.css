@@ -62,12 +62,6 @@
     align-self: end;
     gap: 0.25rem;
     min-block-size: var(--size-control);
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
 
     &:hover {
       text-decoration: underline;
