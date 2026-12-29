@@ -54,6 +54,7 @@
 
   .invitation {
     background: #d1efde;
+    color: var(--color-text-on-bright);
   }
 
   .waiting {

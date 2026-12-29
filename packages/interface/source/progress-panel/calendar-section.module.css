@@ -26,6 +26,7 @@
 
     &[data-status="ready"] {
       background: var(--color-focus);
+      color: var(--color-text-on-bright);
       cursor: pointer;
     }
 

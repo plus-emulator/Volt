@@ -11,6 +11,7 @@
 
   .sections {
     display: flex;
+    gap: 0.5rem;
     justify-content: space-between;
     padding: 0.375rem 0.5rem;
     background: var(--color-bar-edge);

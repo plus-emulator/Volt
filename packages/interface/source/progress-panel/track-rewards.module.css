@@ -25,5 +25,6 @@
 
   .premium {
     background: #f1dfae;
+    color: var(--color-text-on-bright);
   }
 }
