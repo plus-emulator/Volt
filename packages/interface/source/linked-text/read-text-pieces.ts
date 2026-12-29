@@ -1,4 +1,5 @@
 const LINE_BREAK = /\r\n?|<br\s*\/?>|<\/li>/gi;
+const DOUBLED_BRACKET = /<(?=<\/?[a-z])/gi;
 
 export interface TextPiece {
   readonly text: string;
@@ -6,7 +7,10 @@ export interface TextPiece {
 }
 
 export const readTextPieces = (markup: string): readonly TextPiece[] => {
-  const page = new DOMParser().parseFromString(markup.trim().replaceAll(LINE_BREAK, '\n'), 'text/html');
+  const page = new DOMParser().parseFromString(
+    markup.trim().replaceAll(DOUBLED_BRACKET, '').replaceAll(LINE_BREAK, '\n'),
+    'text/html',
+  );
   const walker = page.createTreeWalker(page.body, NodeFilter.SHOW_TEXT);
   const pieces: TextPiece[] = [];
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
