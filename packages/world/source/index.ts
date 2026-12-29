@@ -103,30 +103,7 @@ export {
 export { findFurniturePermissions, type FurniturePermissions } from './furniture-permissions.ts';
 export { findFurnitureSource } from './furniture-source.ts';
 export * from './furniture-contents.ts';
-export type {
-  FoundingOptions,
-  GroupAccess,
-  GroupDetails,
-  GroupDraft,
-  GroupInvitationPolicy,
-  GroupListName,
-  GroupLook,
-  GroupManagement,
-  GroupMember,
-  GroupNews,
-  GroupPage,
-  GroupRole,
-  GroupOrder,
-  GroupSearch,
-  ListedGroup,
-  MemberFilter,
-  MemberPage,
-  MemberRemoval,
-  MemberSearch,
-  NewGroup,
-  RoomGroup,
-} from './group.ts';
-export { GROUP_ORDERS } from './group.ts';
+export * from './group.ts';
 export {
   type BadgeKit,
   type BadgePart,
