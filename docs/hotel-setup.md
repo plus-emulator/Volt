@@ -45,6 +45,16 @@ The hotel view shows four pictures from the folder `reception` in `imageUrl`: `s
 
 The news comes from the table `server_landing`, with pictures in `imageUrl`.
 
-## 5. Let players in
+## 5. Let browsers keep the files
+
+A player who returns downloads less than 6 KB when the server sends these `Cache-Control` headers:
+
+| Files                                  | Header                                | Why                                   |
+| -------------------------------------- | ------------------------------------- | ------------------------------------- |
+| `client`                               | `public, max-age=31536000, immutable` | A changed file gets another name      |
+| The asset folder                       | `public, max-age=86400`               | New art appears within a day          |
+| `index.html` and `hotel-settings.json` | `no-cache`, with an `ETag`            | They name the files of the last build |
+
+## 6. Let players in
 
 Send a player to `/?sso=<ticket>`, with the ticket the website gives to PlusEMU. Add `&room=<id>` to start in a room.
