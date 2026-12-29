@@ -10,6 +10,7 @@
     max-block-size: calc(100dvb - 9rem);
     padding: 6.5rem 0.75rem 0.5rem;
     background: var(--icon-snowstorm-sky) top center no-repeat var(--color-snow);
+    color: var(--color-text-on-bright);
     overflow: auto;
 
     & p,
