@@ -3,6 +3,7 @@ import {
   type Avatar,
   findRiddenPet,
   FloorPlan,
+  PLAIN_AVATAR,
   type PlacementRefusal,
   type Room,
   type RoomRefusal,
@@ -27,10 +28,8 @@ const PET_REFUSALS: Readonly<Record<number, PlacementRefusal>> = { 1: 'petsForbi
 const ZOOMED_WALL_STEPS = 16;
 const STANDARD_WALL_STEPS = 32;
 
-const readPetState = (details: AvatarEntry['details']): Pick<Avatar, 'canBreed' | 'isRidden' | 'petPosture'> =>
-  details.kind === 'pet'
-    ? { petPosture: details.posture, isRidden: details.isRidden, canBreed: details.canBreed }
-    : { petPosture: '', isRidden: false, canBreed: false };
+const readPetState = (details: AvatarEntry['details']): Partial<Avatar> =>
+  details.kind === 'pet' ? { petPosture: details.posture, isRidden: details.isRidden, canBreed: details.canBreed } : {};
 
 const readBadgeRank = (badgesRank: number): number | undefined => (badgesRank > 0 ? badgesRank : undefined);
 
@@ -46,6 +45,7 @@ const readAvatar = ({
   y,
   z,
 }: AvatarEntry): Avatar => ({
+  ...PLAIN_AVATAR,
   kind: details.kind,
   roomIndex,
   accountId,
@@ -58,21 +58,9 @@ const readAvatar = ({
   groupName: 'groupName' in details ? details.groupName : '',
   achievementScore: 'achievementScore' in details ? details.achievementScore : 0,
   badgeRank: 'badgesRank' in details ? readBadgeRank(details.badgesRank) : undefined,
-  rightsLevel: 0,
   isRoomGroupMember: 'roomGroupRole' in details && details.roomGroupRole > 0,
-  danceNumber: 0,
-  effectNumber: 0,
-  effectDelay: 0,
-  carriedItemId: 0,
-  isAsleep: false,
-  isTyping: false,
-  isJumping: false,
-  arenaPose: undefined,
   position: { x, y, z },
-  step: undefined,
-  posture: 'stand',
   ...readPetState(details),
-  postureHeight: 0,
   headRotation: rotation,
   bodyRotation: rotation,
 });

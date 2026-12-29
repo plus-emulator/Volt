@@ -43,6 +43,35 @@ export interface Avatar extends AvatarPlacement {
   readonly arenaPose: ArenaPose | undefined;
 }
 
+type AvatarIdentity = 'accountId' | 'figure' | 'kind' | 'name' | 'roomIndex';
+type AvatarStance = 'bodyRotation' | 'headRotation' | 'position';
+
+export const PLAIN_AVATAR: Omit<Avatar, AvatarIdentity | AvatarStance> = {
+  owner: undefined,
+  gender: '',
+  motto: '',
+  groupId: 0,
+  groupName: '',
+  achievementScore: 0,
+  badgeRank: undefined,
+  danceNumber: 0,
+  effectNumber: 0,
+  effectDelay: 0,
+  carriedItemId: 0,
+  isAsleep: false,
+  isTyping: false,
+  isJumping: false,
+  isRidden: false,
+  canBreed: false,
+  arenaPose: undefined,
+  step: undefined,
+  posture: 'stand',
+  postureHeight: 0,
+  petPosture: '',
+  rightsLevel: 0,
+  isRoomGroupMember: false,
+};
+
 export interface Expression {
   readonly name: 'wave' | 'kiss' | 'laugh' | 'respect' | 'sixSeven' | 'sign';
   readonly signNumber: number | undefined;

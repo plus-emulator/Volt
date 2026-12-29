@@ -6,6 +6,7 @@ export {
   type AvatarPlacement,
   type Expression,
   findPlayerAvatar,
+  PLAIN_AVATAR,
   type Posture,
 } from './avatar.ts';
 export { type Backdrop, type BackdropTone, mixTone, readBackdrop } from './backdrop.ts';
