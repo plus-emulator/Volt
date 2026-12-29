@@ -2,6 +2,7 @@ import { type JsonObject, readObject, readText } from '../json-object.ts';
 
 const ID_RADIX = 36;
 const WHITE = 0xffffff;
+const SHARED_BUNDLE = /^hh_human_(?!body)/;
 const HELD_ITEM_BUNDLE = 'hh_human_item';
 const PLAIN_HELD_ITEM = '1';
 export const BODY_BUNDLE = 'hh_human_body';
@@ -22,12 +23,15 @@ export interface FigurePart {
   readonly alpha: number;
 }
 
+const locateGarment = (bundleName: string, id: string): string =>
+  SHARED_BUNDLE.test(bundleName) ? `${bundleName}/${id}` : bundleName;
+
 const holdItem = (type: 'ri' | 'li', id: string): FigurePart => ({
   type,
   id,
   tint: WHITE,
   alpha: 1,
-  bundleName: HELD_ITEM_BUNDLE,
+  bundleName: locateGarment(HELD_ITEM_BUNDLE, id),
 });
 
 const BARE_BODY_PARTS: readonly FigurePart[] = ['bd', 'hd', 'lh', 'rh'].map((type) => ({
@@ -76,12 +80,13 @@ export class Wardrobe {
 
   #readPart(part: string, tints: readonly number[]): FigurePart {
     const [type = '', id = '', colorLayer = '0', bundleNumber = ''] = part.split('.');
+    const bundleName = readText(this.#bundleNames[Number.parseInt(bundleNumber, ID_RADIX)], '') || BODY_BUNDLE;
     return {
       type,
       id,
       tint: type === 'ey' ? WHITE : (tints[Number(colorLayer) - 1] ?? WHITE),
       alpha: 1,
-      bundleName: readText(this.#bundleNames[Number.parseInt(bundleNumber, ID_RADIX)], '') || BODY_BUNDLE,
+      bundleName: locateGarment(bundleName, id),
     };
   }
 }

@@ -2,6 +2,9 @@ import { glob, stat } from 'node:fs/promises';
 import { availableParallelism } from 'node:os';
 import { join } from 'node:path';
 import { convertBundle } from './convert-bundle.ts';
+import { convertSharedBundle } from './convert-shared-bundle.ts';
+
+const SHARED_BUNDLE = /(\/|^)hh_human_(?!body)\w+$/;
 
 const [folder] = process.argv.slice(2);
 if (!folder) throw new Error('Usage: convert-assets <folder>');
@@ -18,10 +21,12 @@ let failedCount = 0;
 const convertRemaining = async (): Promise<void> => {
   for await (const relativePath of sourcePaths) {
     const sourcePath = join(folder, relativePath);
-    const targetPath = sourcePath.replace(/\.\w+$/, '.volt');
+    const plainPath = sourcePath.replace(/\.\w+$/, '');
+    const isShared = SHARED_BUNDLE.test(plainPath);
+    const targetPath = isShared ? plainPath : `${plainPath}.volt`;
     if ((await readChangeTime(targetPath)) >= (await readChangeTime(sourcePath))) continue;
     try {
-      await convertBundle(sourcePath, targetPath);
+      await (isShared ? convertSharedBundle : convertBundle)(sourcePath, targetPath);
       convertedCount += 1;
     } catch (error) {
       failedCount += 1;

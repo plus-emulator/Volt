@@ -80,6 +80,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | alert           | An announcement that stays until it is closed      | dialog, popup      |
 | notice          | A short text that fades by itself                  | toast, bubble      |
 | bundle          | One file with the art and description of a thing   | package, library   |
+| shared bundle   | A bundle `hh_human_*` with many garments           | collection         |
 | purpose         | What using a piece of furniture does               | logic, type        |
 | content         | What a piece of furniture shows when used          | widget, data       |
 | note            | A small paper on a wall that holds a text          | sticky, post-it    |

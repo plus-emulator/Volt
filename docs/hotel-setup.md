@@ -22,7 +22,7 @@ Edit `hotel-settings.json` in the served folder:
 
 ## 2. Convert the art
 
-Put the `.hab` or `.nitro` bundles in the asset folder, in `figure`, `furniture`, `effect` and `pet`. Then run `pnpm convert:assets <asset folder>`. It writes a `.volt` file beside each bundle and skips bundles that did not change. The client loads only `.volt` files, so the server does not need the sources.
+Put the `.hab` or `.nitro` bundles in the asset folder, in `figure`, `furniture`, `effect` and `pet`. Then run `pnpm convert:assets <asset folder>`. It writes a `.volt` file beside each bundle and skips bundles that did not change. The bundles `hh_human_*` hold many garments each, so they become a folder with one file per garment; only `hh_human_body` stays whole. The client loads only `.volt` files, so the server does not need the sources.
 
 ## 3. Pack the rest
 
