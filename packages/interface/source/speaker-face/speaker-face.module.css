@@ -15,7 +15,7 @@
     overflow: hidden;
   }
 
-  .face {
+  .backdrop > * {
     flex: none;
     zoom: 0.5;
   }

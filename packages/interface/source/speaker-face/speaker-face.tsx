@@ -1,5 +1,5 @@
 import { createMemo, Show } from 'solid-js';
-import { paintCanvas } from '../paint-canvas.ts';
+import { PaintedImage } from '../painted-image/painted-image.tsx';
 import type { RoomView } from '../room-view.ts';
 import styles from './speaker-face.module.css';
 
@@ -14,7 +14,7 @@ export const SpeakerFace = (props: SpeakerFaceProps) => {
     <Show when={portrait()}>
       {(shown) => (
         <span class={styles['backdrop']} data-face style={{ '--shirt-color': shown().shirtColor }}>
-          <canvas ref={(canvas) => paintCanvas(canvas, shown().face)} class={styles['face']} />
+          <PaintedImage image={shown().face} />
         </span>
       )}
     </Show>
