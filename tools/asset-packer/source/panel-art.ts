@@ -1,4 +1,4 @@
-import type { SkinIcon } from './skin-parts.ts';
+import type { SkinIcon, SkinTint } from './skin-parts.ts';
 
 export interface PanelArt {
   readonly fileName: string;
@@ -9,6 +9,9 @@ export interface PanelArt {
 const WIRED_CATEGORIES = ['trigger', 'action', 'condition', 'selector', 'addon', 'variable'];
 const WIRED_MOVES = ['0', '1', '2', '3', '4', '5', '6', '7', 'diag', 'vrt', 'rnd'];
 const WIRED_TURNS = ['cw', 'ccw'];
+const WHOLE_PICTURE = Number.POSITIVE_INFINITY;
+const ACCEPT_GREEN: SkinTint = { color: [0x00, 0xbb, 0x00], rows: WHOLE_PICTURE };
+const REFUSE_RED: SkinTint = { color: [0xff, 0x00, 0x00], rows: WHOLE_PICTURE };
 const TROPHY_METALS = ['gold', 'silver', 'bronze'];
 const GARMENT_TABS = {
   hr: 'head_hair',
@@ -218,6 +221,14 @@ export const PANEL_ART: readonly PanelArt[] = [
       { name: 'rarity-plate', bundle: WINDOW_BUNDLE, sheet: 'rarity_item_rarity_preview_bg' },
       { name: 'clock-cell', bundle: WINDOW_BUNDLE, sheet: 'illumina_light_clock_background_png' },
       { name: 'bot-circuit', bundle: WINDOW_BUNDLE, sheet: 'infostand_bot_info_bg' },
+    ],
+  },
+  {
+    fileName: 'doorbell.css',
+    bundle: 'habbo-window-manager-com.hab',
+    icons: [
+      { name: 'visitor-accept', sheet: 'habbo_icons_png', region: [65, 0, 16, 13], tint: ACCEPT_GREEN },
+      { name: 'visitor-refuse', sheet: 'habbo_icons_png', region: [82, 0, 13, 13], tint: REFUSE_RED },
     ],
   },
   {

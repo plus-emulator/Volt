@@ -1,6 +1,6 @@
 import { For } from 'solid-js';
+import { ArtButton } from '../art-button/art-button.tsx';
 import { Panel } from '../panel/panel.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
 import styles from './doorbell-panel.module.css';
 
 interface DoorbellPanelProps {
@@ -20,17 +20,21 @@ export const DoorbellPanel = (props: DoorbellPanelProps) => {
           <For each={props.visitors}>
             {(playerName) => (
               <li class={styles['visitor']}>
-                <span class={styles['name']}>{playerName}</span>
-                <PushButton
-                  isMainAction
+                <span class={styles['name']} title={playerName}>
+                  {playerName}
+                </span>
+                <ArtButton
+                  icon="visitor-accept"
+                  title="✓"
                   label={`Let ${playerName} in`}
                   onPress={() => props.onAnswer(playerName, true)}
-                >
-                  Let in
-                </PushButton>
-                <PushButton label={`Refuse ${playerName}`} onPress={() => props.onAnswer(playerName, false)}>
-                  Refuse
-                </PushButton>
+                />
+                <ArtButton
+                  icon="visitor-refuse"
+                  title="✗"
+                  label={`Refuse ${playerName}`}
+                  onPress={() => props.onAnswer(playerName, false)}
+                />
               </li>
             )}
           </For>

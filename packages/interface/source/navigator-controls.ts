@@ -27,6 +27,8 @@ export interface NavigatorControls {
   readonly enterRandomRoom: () => void;
   readonly answerDoorbell: (playerName: string, isWelcome: boolean) => void;
   readonly leaveRoom: () => void;
+  readonly leaveDoor: () => void;
+  readonly forgetRefusal: () => void;
   readonly prepareRoom: () => void;
   readonly createRoom: (room: NewRoom) => void;
   readonly changeFavourite: (roomId: number, isFavourite: boolean) => void;

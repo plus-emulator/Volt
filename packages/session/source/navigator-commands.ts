@@ -12,23 +12,41 @@ import {
   encodeRequestNavigatorChoices,
   encodeRequestOwnRoomLimit,
   encodeRequestRoomCategories,
+  encodeRequestRoomDetails,
   encodeSaveSearch,
   encodeSearchRooms,
   encodeUnfoldSection,
+  type IncomingPacket,
 } from '@volt/protocol';
-import { type Navigator, type NewRoom, type RoomSearch, splitRoomQuery } from '@volt/world';
+import { type Navigator, type NewRoom, type Room, type RoomSearch, splitRoomQuery } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
 import { TRADE_POLICIES } from './room-policy-numbers.ts';
 import { LIST_VIEW, PICTURE_VIEW } from './section-views.ts';
 
+interface NavigatorWorld {
+  readonly navigator: Navigator;
+  readonly room: Room;
+}
+
 export class NavigatorCommands {
   readonly #navigator: Navigator;
+  readonly #room: Room;
   readonly #send: PacketSender;
 
-  constructor(navigator: Navigator, send: PacketSender) {
+  constructor({ navigator, room }: NavigatorWorld, send: PacketSender) {
     this.#navigator = navigator;
+    this.#room = room;
     this.#send = send;
   }
+
+  readonly follow = (packet: IncomingPacket): void => {
+    if (packet.kind === 'roomEntered' || packet.kind === 'roomChanged') this.requestRoomDetails(packet.roomId);
+    if (packet.kind === 'doorbellRung' || packet.kind === 'hotelError') this.#nameClosedRoom();
+  };
+
+  readonly requestRoomDetails = (roomId: number): void => {
+    this.#send(encodeRequestRoomDetails({ roomId, entering: 1, forwarding: 0 }));
+  };
 
   readonly searchRooms = ({ category, query }: RoomSearch): void => {
     this.#send(encodeSearchRooms({ category, query: splitRoomQuery(query).text.trim() && query }));
@@ -77,4 +95,10 @@ export class NavigatorCommands {
   readonly chooseHomeRoom = (roomId: number): void => {
     this.#send(encodeChooseHomeRoom({ roomId }));
   };
+
+  #nameClosedRoom(): void {
+    const { details, phase, roomId } = this.#room.visit;
+    if (phase === 'inside' || details || roomId === 0) return;
+    this.#send(encodeRequestRoomDetails({ roomId, entering: 0, forwarding: 0 }));
+  }
 }

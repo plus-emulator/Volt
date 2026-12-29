@@ -56,6 +56,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | gesture         | A short mood on a face, such as a smile            | emotion            |
 | roller          | Furniture that carries what stands on it           | conveyor           |
 | visitor         | A player who waits at the door of a room           | guest              |
+| locked room     | A room whose door asks for the bell or a password  | closed room        |
 | catalogue       | The pages of offers a hotel sells, shown as Shop   | store, catalog     |
 | offer           | One thing a player can buy, with its price         | deal, item         |
 | product         | What an offer delivers                             | article            |

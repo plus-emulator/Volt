@@ -1,6 +1,14 @@
 import type { Contributions, GroupControls, LinkControls, NavigatorControls, PanelName } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
-import { EVERY_ROOM, type Navigator, type Player, type Reports, type Room, RoomTrail } from '@volt/world';
+import {
+  EVERY_ROOM,
+  type Navigator,
+  type Player,
+  type Reports,
+  type Room,
+  type RoomListing,
+  RoomTrail,
+} from '@volt/world';
 import type { HotelSettings } from './hotel-settings.ts';
 
 interface NavigatorSources {
@@ -15,6 +23,9 @@ interface NavigatorSources {
   readonly settings: HotelSettings;
   readonly openPanel: (name: PanelName) => void;
 }
+
+const isLockedFor = ({ access, ownerId }: RoomListing, { details }: Player): boolean =>
+  (access === 'doorbell' || access === 'password') && ownerId !== details?.id;
 
 export const createNavigatorControls = ({
   contributions,
@@ -46,10 +57,17 @@ export const createNavigatorControls = ({
   reportRoom: (roomId) => reports.start({ kind: 'room', roomId }),
   choices: session.navigator,
   searchRooms: session.navigator.searchRooms,
-  enterRoom: (roomId, password) => session.enterRoom(roomId, password),
+  enterRoom: (roomId, password) => {
+    const listing = password === undefined ? navigator.findListing(roomId) : undefined;
+    const lockedRoom = listing && isLockedFor(listing, player) ? listing : undefined;
+    navigator.stopAtDoor(lockedRoom);
+    if (!lockedRoom) session.enterRoom(roomId, password);
+  },
   enterRandomRoom: session.navigator.enterRandomRoom,
   answerDoorbell: session.moderation.answerDoorbell,
   leaveRoom: () => session.leaveRoom(),
+  leaveDoor: () => navigator.stopAtDoor(undefined),
+  forgetRefusal: room.forgetRefusal,
   prepareRoom: session.navigator.prepareRoom,
   createRoom: session.navigator.createRoom,
   changeFavourite: session.navigator.changeFavourite,

@@ -9,7 +9,6 @@ import {
   encodeRequestInventory,
   encodeRequestPlayer,
   encodeRequestPurse,
-  encodeRequestRoomDetails,
   encodeSendPluginMessage,
   type GroupFoundedPacket,
   type IncomingPacket,
@@ -106,7 +105,7 @@ export class HotelSession {
     this.furnitureSettings = new FurnitureSettingsCommands(send);
     this.moderation = new ModerationCommands(options.world.room, send);
     this.music = new MusicCommands(options.world.music, send);
-    this.navigator = new NavigatorCommands(options.world.navigator, send);
+    this.navigator = new NavigatorCommands(options.world, send);
     this.ownership = new OwnershipCommands(options.world, send);
     this.polls = new PollCommands(send);
     this.preferences = new PreferenceCommands(options.world.preferences, send);
@@ -129,7 +128,7 @@ export class HotelSession {
   }
 
   enterRoom(roomId: number, password = ''): void {
-    this.#options.world.room.startEntry(roomId);
+    this.#options.world.room.startEntry(roomId, password !== '');
     this.#socket.send(encodeEnterRoom({ roomId, password }));
   }
 
@@ -197,11 +196,11 @@ export class HotelSession {
 
   #apply(packet: IncomingPacket): void {
     if (packet.kind === 'doorOpened') this.#enterOpenedRoom(packet);
-    if (packet.kind === 'roomEntered' || packet.kind === 'roomChanged') this.#requestRoomDetails(packet.roomId);
     if (packet.kind === 'pluginMessageReceived') this.#options.world.pluginMessages.receive(packet);
     if (packet.kind === 'homeRoomChosen') this.#arrive(packet.homeRoomId);
     if (packet.kind === 'groupFounded') this.#showFoundedGroup(packet);
     applyPacket(this.#options.world, packet);
+    this.navigator.follow(packet);
     this.community.follow(packet);
     this.companions.follow(packet);
     this.music.follow(packet);
@@ -223,12 +222,8 @@ export class HotelSession {
   }
 
   #showFoundedGroup({ groupId, roomId }: GroupFoundedPacket): void {
-    this.#requestRoomDetails(roomId);
+    this.navigator.requestRoomDetails(roomId);
     this.community.groups.open(groupId);
-  }
-
-  #requestRoomDetails(roomId: number): void {
-    this.#socket.send(encodeRequestRoomDetails({ roomId, entering: 1, forwarding: 0 }));
   }
 
   #refreshInventory(): void {

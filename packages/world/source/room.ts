@@ -19,7 +19,13 @@ import { StackingMap } from './stacking-map.ts';
 import { Subscribable } from './subscribable.ts';
 
 export class Room extends Subscribable<[RoomChange]> {
-  #visit: RoomVisit = { phase: 'outside', roomId: 0, details: undefined, refusal: undefined };
+  #visit: RoomVisit = {
+    phase: 'outside',
+    roomId: 0,
+    details: undefined,
+    refusal: undefined,
+    hasTriedPassword: false,
+  };
   #floorPlan = new FloorPlan('');
   readonly #hiddenAreas = new Map<number, HiddenArea>();
   #stackingMap = new StackingMap(0, []);
@@ -109,8 +115,9 @@ export class Room extends Subscribable<[RoomChange]> {
     this.announce({ kind: 'cleared' });
   }
 
-  startEntry(roomId: number): void {
-    this.#changeVisit({ phase: 'entering', roomId, details: undefined, refusal: undefined });
+  startEntry(roomId: number, hasTriedPassword = false): void {
+    const details = roomId === this.#visit.roomId ? this.#visit.details : undefined;
+    this.#changeVisit({ phase: 'entering', roomId, details, refusal: undefined, hasTriedPassword });
   }
 
   waitAtDoor(): void {
@@ -120,6 +127,8 @@ export class Room extends Subscribable<[RoomChange]> {
   refuseEntry(refusal: RoomRefusal): void {
     this.#changeVisit({ ...this.#visit, phase: 'outside', refusal });
   }
+
+  readonly forgetRefusal = (): void => this.#changeVisit({ ...this.#visit, refusal: undefined });
 
   finishEntry(): void {
     this.#changeVisit({ ...this.#visit, phase: 'inside' });

@@ -69,6 +69,7 @@ export class Navigator extends Subscribable {
   #search = EVERY_ROOM;
   #isCreating = false;
   #editedRoom: RoomListing | undefined;
+  #lockedRoom: RoomListing | undefined;
   #widerSearch = EVERY_ROOM;
   #foundRooms: FoundRooms | undefined;
   #models: readonly RoomModel[] = [];
@@ -89,6 +90,10 @@ export class Navigator extends Subscribable {
 
   get editedRoom(): RoomListing | undefined {
     return this.#editedRoom;
+  }
+
+  get lockedRoom(): RoomListing | undefined {
+    return this.#lockedRoom;
   }
 
   get foundRooms(): FoundRooms | undefined {
@@ -138,6 +143,15 @@ export class Navigator extends Subscribable {
     this.#editedRoom = room;
     this.announce();
   };
+
+  stopAtDoor(room: RoomListing | undefined): void {
+    this.#lockedRoom = room;
+    this.announce();
+  }
+
+  findListing(roomId: number): RoomListing | undefined {
+    return this.#foundRooms?.sections.flatMap(({ rooms }) => rooms).find(({ id }) => id === roomId);
+  }
 
   readonly expandSection = (category: string): void => {
     this.#widerSearch = this.#search;

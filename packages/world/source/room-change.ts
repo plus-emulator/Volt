@@ -84,4 +84,5 @@ export interface RoomVisit {
   readonly roomId: number;
   readonly details: RoomDetails | undefined;
   readonly refusal: RoomRefusal | undefined;
+  readonly hasTriedPassword: boolean;
 }

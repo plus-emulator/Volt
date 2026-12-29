@@ -23,6 +23,7 @@ import { RoomInterface } from '../room-interface/room-interface.tsx';
 import type { WiredMenuControls } from '../wired-menu-controls.ts';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { OpenContributions } from './open-contributions.tsx';
+import { OpenEntryPanel } from './open-entry-panel.tsx';
 import { OpenForums } from './open-forums.tsx';
 import { OpenGroups } from './open-groups.tsx';
 import { OpenReport } from './open-report.tsx';
@@ -92,18 +93,13 @@ const HotelStage = (props: HotelStageProps) => (
     <Match when={props.visit.phase === 'entering'}>
       <LoadingScreen title="Loading room…" />
     </Match>
-    <Match when={props.visit.phase === 'waitingAtDoor'}>
-      <LoadingScreen title="You rang the doorbell" explanation="Waiting for someone to open the door…" />
-    </Match>
-    <Match when={props.visit.phase === 'outside'}>
+    <Match when={props.visit.phase === 'waitingAtDoor' || props.visit.phase === 'outside'}>
       <LoadedPanel>
         <HotelView
-          visit={props.visit}
           news={props.news}
           player={props.player}
           parts={props.contributions.parts.hotelView}
           loadFigureImage={props.view.loadFigureImage}
-          onEnterRoom={props.navigation.enterRoom}
         />
       </LoadedPanel>
     </Match>
@@ -122,6 +118,7 @@ const SignedInInterface = (props: HotelControls) => {
           <>
             <HotelStage {...props} canBuild={canBuild()} visit={visit()} />
             <HotelPanels {...props} canBuild={canBuild()} visit={visit()} />
+            <OpenEntryPanel navigation={props.navigation} visit={visit()} />
             <OpenProfile {...props} />
             <OpenContributions contributions={props.contributions} />
             <OpenGroups {...props} />
