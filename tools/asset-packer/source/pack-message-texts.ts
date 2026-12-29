@@ -9,4 +9,10 @@ const packTexts = (texts: JsonObject, keyPattern: RegExp): string =>
 export const packMessageTexts = (texts: JsonObject): string =>
   packTexts(texts, /^(?:notification|room\.error|mysterybox\.error)\./);
 
+export const packEffectTitles = (texts: JsonObject): string =>
+  packTexts(texts, /^fx_\d+$/)
+    .split('\n')
+    .filter((line) => !line.endsWith('_name'))
+    .join('\n');
+
 export const packReportTopics = (texts: JsonObject): string => packTexts(texts, /^help\.cfh\.(?:reason|topic)\./);

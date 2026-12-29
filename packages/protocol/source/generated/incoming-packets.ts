@@ -689,6 +689,15 @@ export interface NewThingsCategory {
   readonly ids: readonly number[];
 }
 
+export interface OwnedEffect {
+  readonly effectId: number;
+  readonly typeId: number;
+  readonly duration: number;
+  readonly quantity: number;
+  readonly secondsLeft: number;
+  readonly isPermanent: boolean;
+}
+
 export interface LoginAcceptedPacket {
   readonly kind: 'loginAccepted';
   readonly accountId: number;
@@ -2721,6 +2730,31 @@ export interface NewThingsArrivedPacket {
   readonly categories: readonly NewThingsCategory[];
 }
 
+export interface EffectsListedPacket {
+  readonly kind: 'effectsListed';
+  readonly effects: readonly OwnedEffect[];
+}
+
+export interface EffectAddedPacket {
+  readonly kind: 'effectAdded';
+  readonly effectId: number;
+  readonly typeId: number;
+  readonly duration: number;
+  readonly isPermanent: boolean;
+}
+
+export interface EffectStartedPacket {
+  readonly kind: 'effectStarted';
+  readonly effectId: number;
+  readonly duration: number;
+  readonly isPermanent: boolean;
+}
+
+export interface EffectExpiredPacket {
+  readonly kind: 'effectExpired';
+  readonly effectId: number;
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -3002,4 +3036,8 @@ export type IncomingPacket =
   | PetTreatedPacket
   | PetsBredPacket
   | NestRefusedPacket
-  | NewThingsArrivedPacket;
+  | NewThingsArrivedPacket
+  | EffectsListedPacket
+  | EffectAddedPacket
+  | EffectStartedPacket
+  | EffectExpiredPacket;

@@ -8,6 +8,7 @@ import type { FigureControls } from '../figure-controls.ts';
 import type { CompanionControls } from '../companion-controls.ts';
 import type { Contributions } from '../contributions.ts';
 import type { FriendsControls } from '../friends-controls.ts';
+import type { EffectControls } from '../effect-controls.ts';
 import type { FloorPreviewOpener } from '../floor-preview.ts';
 import type { GroupControls } from '../group-controls.ts';
 import type { HabbiconControls } from '../habbicon-controls.ts';
@@ -45,6 +46,7 @@ interface HotelPanelsProps {
   readonly companions: CompanionControls;
   readonly contributions: Contributions;
   readonly friends: FriendsControls;
+  readonly effects: EffectControls;
   readonly groups: GroupControls;
   readonly habbicons: HabbiconControls;
   readonly market: MarketplaceControls;

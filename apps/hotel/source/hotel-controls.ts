@@ -3,6 +3,7 @@ import type { HotelSession, HotelWorld } from '@volt/session';
 import { createBadgeControls } from './badge-controls.ts';
 import { createCameraControls } from './camera-controls.ts';
 import { createCompanionControls } from './companion-controls.ts';
+import { createEffectControls } from './effect-controls.ts';
 import { createGroupControls } from './group-controls.ts';
 import { createHabbiconControls } from './habbicon-controls.ts';
 import { createHotelNewsControls } from './hotel-news-controls.ts';
@@ -66,6 +67,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     connection,
     contents: stage.contents,
     contributions: sources.contributions,
+    effects: createEffectControls(sources),
     figure,
     friends: session.friends,
     groups,

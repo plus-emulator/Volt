@@ -106,6 +106,7 @@ import type {
   OwnHabbicon,
   BredSeed,
   NewThingsCategory,
+  OwnedEffect,
   IncomingPacket,
 } from './incoming-packets.ts';
 
@@ -768,6 +769,15 @@ const readBredSeed = (reader: PacketReader): BredSeed => ({
 const readNewThingsCategory = (reader: PacketReader): NewThingsCategory => ({
   category: reader.readInteger(),
   ids: reader.readList((entry) => entry.readInteger()),
+});
+
+const readOwnedEffect = (reader: PacketReader): OwnedEffect => ({
+  effectId: reader.readInteger(),
+  typeId: reader.readInteger(),
+  duration: reader.readInteger(),
+  quantity: reader.readInteger(),
+  secondsLeft: reader.readInteger(),
+  isPermanent: reader.readBoolean(),
 });
 
 type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
@@ -2756,5 +2766,30 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
     [473, (reader) => ({ kind: 'nestRefused', reason: reader.readInteger() })],
 
     [2288, (reader) => ({ kind: 'newThingsArrived', categories: reader.readList(readNewThingsCategory) })],
+
+    [522, (reader) => ({ kind: 'effectsListed', effects: reader.readList(readOwnedEffect) })],
+
+    [
+      3210,
+      (reader) => ({
+        kind: 'effectAdded',
+        effectId: reader.readInteger(),
+        typeId: reader.readInteger(),
+        duration: reader.readInteger(),
+        isPermanent: reader.readBoolean(),
+      }),
+    ],
+
+    [
+      2835,
+      (reader) => ({
+        kind: 'effectStarted',
+        effectId: reader.readInteger(),
+        duration: reader.readInteger(),
+        isPermanent: reader.readBoolean(),
+      }),
+    ],
+
+    [2145, (reader) => ({ kind: 'effectExpired', effectId: reader.readInteger() })],
   ],
 );

@@ -1,0 +1,35 @@
+@layer components {
+  .chooser {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+
+  .notice {
+    margin: 0;
+    padding: 0.5rem;
+  }
+
+  .effects {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(3rem, 1fr));
+    grid-auto-rows: 3rem;
+    align-content: start;
+    block-size: 14rem;
+    overflow-y: auto;
+  }
+
+  .count {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0.125rem;
+    font-weight: bold;
+  }
+
+  .chosen {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}

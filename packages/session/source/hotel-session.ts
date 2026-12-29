@@ -26,6 +26,7 @@ import { CommunityCommands } from './community-commands.ts';
 import { ContentsCommands } from './contents-commands.ts';
 import { FigureCommands } from './figure-commands.ts';
 import { CompanionCommands } from './companion-commands.ts';
+import { EffectCommands } from './effect-commands.ts';
 import { FriendCommands } from './friend-commands.ts';
 import { FurnitureCommands } from './furniture-commands.ts';
 import { FurnitureSettingsCommands } from './furniture-settings-commands.ts';
@@ -69,6 +70,7 @@ export class HotelSession {
   readonly contents: ContentsCommands;
   readonly figure: FigureCommands;
   readonly companions: CompanionCommands;
+  readonly effects: EffectCommands;
   readonly friends: FriendCommands;
   readonly furniture: FurnitureCommands;
   readonly habbicons: HabbiconCommands;
@@ -104,6 +106,7 @@ export class HotelSession {
     this.community = new CommunityCommands(options.world, send);
     this.figure = new FigureCommands(send);
     this.companions = new CompanionCommands(options.world, send);
+    this.effects = new EffectCommands(send);
     this.friends = new FriendCommands(options.world, send);
     this.furniture = new FurnitureCommands(options.world.room, send);
     this.habbicons = new HabbiconCommands(send);

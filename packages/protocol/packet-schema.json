@@ -584,6 +584,14 @@
     "NewThingsCategory": {
       "category": "integer",
       "ids": "integer[]"
+    },
+    "OwnedEffect": {
+      "effectId": "integer",
+      "typeId": "integer",
+      "duration": "integer",
+      "quantity": "integer",
+      "secondsLeft": "integer",
+      "isPermanent": "boolean"
     }
   },
   "incoming": {
@@ -2884,6 +2892,35 @@
       "fields": {
         "categories": "NewThingsCategory[]"
       }
+    },
+    "effectsListed": {
+      "header": 522,
+      "fields": {
+        "effects": "OwnedEffect[]"
+      }
+    },
+    "effectAdded": {
+      "header": 3210,
+      "fields": {
+        "effectId": "integer",
+        "typeId": "integer",
+        "duration": "integer",
+        "isPermanent": "boolean"
+      }
+    },
+    "effectStarted": {
+      "header": 2835,
+      "fields": {
+        "effectId": "integer",
+        "duration": "integer",
+        "isPermanent": "boolean"
+      }
+    },
+    "effectExpired": {
+      "header": 2145,
+      "fields": {
+        "effectId": "integer"
+      }
     }
   },
   "outgoing": {
@@ -4787,6 +4824,18 @@
       "header": 3310,
       "fields": {
         "category": "integer"
+      }
+    },
+    "startEffect": {
+      "header": 1042,
+      "fields": {
+        "effectId": "integer"
+      }
+    },
+    "wearEffect": {
+      "header": 3833,
+      "fields": {
+        "effectId": "integer"
       }
     }
   }

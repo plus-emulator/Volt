@@ -1638,3 +1638,9 @@ export const encodeBreedPlants = (packet: {
 
 export const encodeMarkSeen = (packet: { readonly category: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(3310).writeInteger(packet.category).finish();
+
+export const encodeStartEffect = (packet: { readonly effectId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1042).writeInteger(packet.effectId).finish();
+
+export const encodeWearEffect = (packet: { readonly effectId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3833).writeInteger(packet.effectId).finish();

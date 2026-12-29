@@ -79,6 +79,7 @@ export {
   RELATIONSHIPS,
 } from './friends.ts';
 export * from './gift-order.ts';
+export { Effects, type OwnedEffect } from './effects.ts';
 export { type Engraving, readEngraving } from './friend-lock.ts';
 export {
   type FloorFurniture,

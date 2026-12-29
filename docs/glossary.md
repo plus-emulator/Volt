@@ -256,4 +256,5 @@ Use these words in names. Do not use the words in the last column for the same t
 | potion          | A treatment for a plant                            | supplement         |
 | partner         | The second plant when two plants breed             | mate               |
 | nest            | Furniture in which two pets breed                  | breeding box       |
+| effect          | A look around an avatar that lasts for some time   | enable, FX         |
 | effect stage    | One effect in a short row, such as a splash        | phase              |
