@@ -1,0 +1,28 @@
+import type { Avatar } from '@volt/world';
+import { createSignal, type Element as SolidElement } from 'solid-js';
+import { FollowingFrame } from '../following-frame/following-frame.tsx';
+import { placeAroundAvatar } from '../following-frame/place-frame.ts';
+import { holdFocus } from '../panel/hold-focus.ts';
+import type { RoomView } from '../room-view.ts';
+import styles from './bot-bubble.module.css';
+
+interface BotBubbleProps {
+  readonly bot: Avatar;
+  readonly title: string;
+  readonly followAvatar: RoomView['followAvatar'];
+  readonly children: SolidElement;
+  readonly onClose: () => void;
+}
+
+export const BotBubble = (props: BotBubbleProps) => {
+  const [bubble, setBubble] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
+  holdFocus(bubble, () => props.onClose());
+  return (
+    <FollowingFrame follow={(onMove) => props.followAvatar(props.bot, onMove)} place={placeAroundAvatar} isClearOfCards>
+      <section ref={setBubble} class={styles['bubble']} tabindex={-1} aria-label={props.title}>
+        <h2 class={styles['title']}>{props.title}</h2>
+        <div class={styles['items']}>{props.children}</div>
+      </section>
+    </FollowingFrame>
+  );
+};

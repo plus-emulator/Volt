@@ -1,0 +1,55 @@
+@layer components {
+  .breeding {
+    display: grid;
+    gap: 0.625rem;
+    box-sizing: border-box;
+    inline-size: 17.125rem;
+    padding: 0.6875rem 0.625rem 0.625rem;
+    border-block-start: 0.0625rem solid var(--color-field-border);
+
+    & p {
+      margin: 0;
+    }
+  }
+
+  .info {
+    font-style: italic;
+  }
+
+  .plants {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.625rem;
+  }
+
+  .plant {
+    display: grid;
+    justify-items: center;
+    gap: 0.0625rem;
+    margin: 0;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .preview {
+    display: grid;
+    place-items: center;
+    inline-size: 7.625rem;
+    block-size: 8.125rem;
+    border-radius: var(--radius-field);
+    background: var(--color-field-hovered);
+    overflow: hidden;
+  }
+
+  .buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.625rem;
+    padding-block-start: 0.6875rem;
+    border-block-start: 0.0625rem solid var(--color-field-border);
+
+    & > button {
+      min-block-size: max(1.875rem, var(--size-control));
+    }
+  }
+}

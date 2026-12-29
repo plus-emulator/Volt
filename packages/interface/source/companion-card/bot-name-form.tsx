@@ -1,6 +1,8 @@
 import { createDraft } from '../create-draft.ts';
+import { LabelledField } from '../labelled-field/labelled-field.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
+import styles from './bot-bubble.module.css';
 
 const LONGEST_NAME = 15;
 
@@ -17,17 +19,23 @@ export const BotNameForm = (props: BotNameFormProps) => {
     props.onClose();
   };
   return (
-    <>
-      <TextField
-        type="text"
-        label="Name of the bot"
-        text={draft()}
-        longestText={LONGEST_NAME}
-        onInput={setDraft}
-        onEnter={save}
-      />
-      <PushButton onPress={save}>Save</PushButton>
-      <PushButton onPress={props.onClose}>Back</PushButton>
-    </>
+    <div class={styles['name']}>
+      <LabelledField title="Give a name:">
+        <TextField
+          type="text"
+          label="Name of the bot"
+          text={draft()}
+          longestText={LONGEST_NAME}
+          onInput={setDraft}
+          onEnter={save}
+        />
+      </LabelledField>
+      <div class={styles['buttons']}>
+        <PushButton onPress={props.onClose}>Cancel</PushButton>
+        <PushButton isMainAction isDisabled={draft().trim() === ''} onPress={save}>
+          Save
+        </PushButton>
+      </div>
+    </div>
   );
 };

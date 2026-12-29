@@ -32,8 +32,6 @@ export const applyPetsPacket = createApplier<PetsWorld>({
     const isOwn = room.avatars.get(roomIndex)?.owner?.id === player.details?.id;
     if (isOwn) announcements.add({ kind: 'pet', news: { kind: 'scratched', petName: name } });
   },
-  petsBred: ({ announcements }, { seed }) =>
-    announcements.add({ kind: 'pet', news: { kind: 'bred', rarity: seed.rarity } }),
   nestRefused: ({ announcements }, { reason }) => {
     const refusal = NEST_REFUSALS[reason];
     if (refusal) announcements.add({ kind: 'pet', news: { kind: 'nestRefused', refusal } });

@@ -1,0 +1,46 @@
+@layer components {
+  .result {
+    display: grid;
+    gap: 0.625rem;
+    box-sizing: border-box;
+    inline-size: 17.1875rem;
+    padding: 0.6875rem 0.625rem 0.625rem;
+    border-block-start: 0.0625rem solid var(--color-field-border);
+
+    & p {
+      margin: 0;
+    }
+
+    & > button {
+      justify-self: center;
+      inline-size: 7.625rem;
+    }
+  }
+
+  .info {
+    font-style: italic;
+  }
+
+  .seeds {
+    display: flex;
+    justify-content: center;
+    gap: 0.625rem;
+  }
+
+  .seed {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 0.25rem;
+    inline-size: 7.625rem;
+    margin: 0;
+    text-align: center;
+    overflow-wrap: anywhere;
+
+    & > img {
+      min-block-size: 3rem;
+      object-fit: none;
+      image-rendering: pixelated;
+    }
+  }
+}

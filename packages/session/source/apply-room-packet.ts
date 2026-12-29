@@ -31,7 +31,14 @@ const ZOOMED_WALL_STEPS = 16;
 const STANDARD_WALL_STEPS = 32;
 
 const readPetState = (details: AvatarEntry['details']): Partial<Avatar> =>
-  details.kind === 'pet' ? { petPosture: details.posture, isRidden: details.isRidden, canBreed: details.canBreed } : {};
+  details.kind === 'pet'
+    ? {
+        petPosture: details.posture,
+        isRidden: details.isRidden,
+        canBreed: details.canBreed,
+        plantRarity: details.rarity,
+      }
+    : {};
 
 const readBadgeRank = (badgesRank: number): number | undefined => (badgesRank > 0 ? badgesRank : undefined);
 

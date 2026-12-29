@@ -6,12 +6,11 @@ import type { RoomControls } from '../room-controls.ts';
 import { SelectionCard } from '../selection-card/selection-card.tsx';
 import { TargetButtons } from '../target-buttons/target-buttons.tsx';
 import { BotFacts } from './bot-facts.tsx';
-import { BotTask } from './bot-task.tsx';
 import { CompanionButtons } from './companion-buttons.tsx';
 import { CompanionMenu } from './companion-menu.tsx';
 import type { CompanionTask } from './companion-task.ts';
+import { CompanionTasks } from './companion-tasks.tsx';
 import { PetFacts } from './pet-facts.tsx';
-import { PetTask } from './pet-task.tsx';
 
 interface CompanionCardProps {
   readonly target: Avatar;
@@ -65,14 +64,9 @@ export const CompanionCard = (props: CompanionCardProps) => {
         <CompanionFacts target={props.target} controls={props.controls} />
         <PlacedParts parts={contributions.parts.avatarCard} place={{ avatar: props.target }} />
         <TargetButtons buttons={contributions.buttons.companion} target={props.target} />
-        <Show
-          when={isPet()}
-          fallback={<BotTask bot={props.target} task={task()} controls={companions} onClose={closeTask} />}
-        >
-          <PetTask pet={props.target} task={task()} controls={props.controls} onClose={closeTask} />
-        </Show>
       </SelectionCard>
-      <Show when={isPet() || permissions().canChange}>
+      <CompanionTasks target={props.target} task={task()} controls={props.controls} onClose={closeTask} />
+      <Show when={(isPet() || permissions().canChange) && (isPet() || !task())}>
         <CompanionMenu
           target={props.target}
           kind={kind()}

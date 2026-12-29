@@ -1,5 +1,4 @@
 import type { NestRefusal, PetNews, PlantTreatment } from '@volt/world';
-import { describePlantRarity } from '../describe-plant-rarity.ts';
 
 const PLANT_CHANGES: Readonly<Record<PlantTreatment, string>> = {
   revived: 'is alive again',
@@ -21,8 +20,6 @@ const PET_NEWS_DESCRIBERS: PetNewsDescribers = {
   treated: ({ petName, playerName, treatment }) => `${petName} ${PLANT_CHANGES[treatment]}, thanks to ${playerName}.`,
   leveledUp: ({ level, petName }) => `Your pet ${petName} is now level ${level}.`,
   scratched: ({ petName }) => `${petName} was scratched!`,
-  bred: ({ rarity }) =>
-    `Your plants made a seed! Its rarity is: ${describePlantRarity(rarity)}. It is in your inventory.`,
   nestRefused: ({ refusal }) => NEST_REFUSALS[refusal],
 };
 

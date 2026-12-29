@@ -48,6 +48,7 @@ export { Closet, type SavedFigure } from './closet.ts';
 export { canPlaceCompanion, type CompanionPermissions, findCompanionPermissions } from './companion-permissions.ts';
 export {
   type BotSpeech,
+  type BredSeed,
   type CompanionReference,
   Companions,
   type OwnedCompanion,

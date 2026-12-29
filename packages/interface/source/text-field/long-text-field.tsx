@@ -4,6 +4,7 @@ interface LongTextFieldProps {
   readonly label: string;
   readonly text: string;
   readonly longestText: number;
+  readonly hint?: string;
   readonly onInput: (text: string) => void;
 }
 
@@ -11,6 +12,7 @@ export const LongTextField = (props: LongTextFieldProps) => (
   <textarea
     class={[styles['field'], styles['long']]}
     aria-label={props.label}
+    placeholder={props.hint}
     rows="3"
     value={props.text}
     maxlength={props.longestText}

@@ -1,8 +1,7 @@
 import type { Avatar } from '@volt/world';
 import { Match, Show, Switch } from 'solid-js';
-import { PushButton } from '../push-button/push-button.tsx';
+import { Panel } from '../panel/panel.tsx';
 import type { RoomControls } from '../room-controls.ts';
-import styles from './companion-card.module.css';
 import type { CompanionTask } from './companion-task.ts';
 import { followCondition } from './follow-condition.ts';
 import { PetTraining } from './pet-training.tsx';
@@ -16,30 +15,38 @@ interface PetTaskProps {
   readonly onClose: () => void;
 }
 
+const TASK_TITLES: Partial<Record<CompanionTask, string>> = {
+  training: 'Pet Commands',
+  treatment: 'Use on your pet',
+  breeding: 'Breeding plants',
+};
+
 export const PetTask = (props: PetTaskProps) => {
-  const { avatar, companions } = props.controls;
+  const { avatar, companions, view } = props.controls;
   const condition = followCondition(companions.companions, () => props.pet.accountId);
   const openTask = () => (props.task === 'breeding' && !condition()?.plant?.canBreed ? undefined : props.task);
   return (
     <Show when={openTask()}>
-      <div class={styles['task']}>
-        <Switch>
-          <Match when={openTask() === 'training'}>
-            <PetTraining
-              petId={props.pet.accountId}
-              controls={companions}
-              onAsk={(trick) => avatar.speak(`${props.pet.name} ${trick}`, 'talk')}
-            />
-          </Match>
-          <Match when={openTask() === 'treatment' && condition()}>
-            {(shown) => <PetTreatments pet={props.pet} condition={shown()} controls={props.controls} />}
-          </Match>
-          <Match when={openTask() === 'breeding'}>
-            <PlantBreeding plant={props.pet} controls={props.controls} />
-          </Match>
-        </Switch>
-        <PushButton onPress={props.onClose}>Back</PushButton>
-      </div>
+      {(task) => (
+        <Panel title={TASK_TITLES[task()] ?? props.pet.name} onClose={props.onClose}>
+          <Switch>
+            <Match when={task() === 'training'}>
+              <PetTraining
+                pet={props.pet}
+                controls={companions}
+                loadFigureImage={view.loadFigureImage}
+                onAsk={(trick) => avatar.speak(`${props.pet.name} ${trick}`, 'talk')}
+              />
+            </Match>
+            <Match when={task() === 'treatment' && condition()}>
+              {(shown) => <PetTreatments pet={props.pet} condition={shown()} controls={props.controls} />}
+            </Match>
+            <Match when={task() === 'breeding'}>
+              <PlantBreeding plant={props.pet} controls={props.controls} onClose={props.onClose} />
+            </Match>
+          </Switch>
+        </Panel>
+      )}
     </Show>
   );
 };

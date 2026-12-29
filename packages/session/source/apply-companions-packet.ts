@@ -1,5 +1,5 @@
-import type { OwnedBot, OwnedPet } from '@volt/protocol';
-import type { Companions, OwnedCompanion } from '@volt/world';
+import type { BredSeed as BredSeedPacket, OwnedBot, OwnedPet } from '@volt/protocol';
+import type { BredSeed, Companions, OwnedCompanion } from '@volt/world';
 import { BOT_SETTINGS } from './bot-settings.ts';
 import { readBotSpeech } from './bot-speech.ts';
 import { createApplier } from './packet-appliers.ts';
@@ -18,6 +18,17 @@ const readPet = (pet: OwnedPet): OwnedCompanion => ({
   level: pet.level,
 });
 
+const MISSING_SEED = -1;
+
+const readSeed = ({ furnitureId, hasMutation, ownerId, ownerName, rarity, typeId }: BredSeedPacket): BredSeed => ({
+  furnitureId,
+  typeId,
+  ownerId,
+  ownerName,
+  rarity,
+  hasMutation,
+});
+
 const readBot = (bot: OwnedBot): OwnedCompanion => ({ ...bot, kind: 'bot', level: 0 });
 
 export const applyCompanionsPacket = createApplier<Companions>({
@@ -32,6 +43,10 @@ export const applyCompanionsPacket = createApplier<Companions>({
       tricks: tricks.filter((trick) => trick !== BREEDING_TRICK),
       learnedTricks: new Set(learnedTricks),
     }),
+  petsBred: (companions, { secondSeed, seed }) =>
+    companions.showBredSeeds(
+      [seed, secondSeed].filter(({ furnitureId }) => furnitureId !== MISSING_SEED).map(readSeed),
+    ),
   botSettingDescribed: (companions, { botId, setting, value }) => {
     if (setting === BOT_SETTINGS.speech) companions.describeSpeech(readBotSpeech(botId, value));
   },
