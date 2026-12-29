@@ -23,6 +23,11 @@ export const ClosingForm = (props: ClosingFormProps) => {
   return (
     <div class={styles['form']}>
       <CheckField
+        title="Kick everybody out"
+        isChecked={closing().isKicking}
+        onChange={(isKicking) => change({ isKicking })}
+      />
+      <CheckField
         title="Put a doorbell on the door"
         isChecked={closing().isLocking}
         onChange={(isLocking) => change({ isLocking })}
@@ -31,11 +36,6 @@ export const ClosingForm = (props: ClosingFormProps) => {
         title="Replace the name and description"
         isChecked={closing().isRenaming}
         onChange={(isRenaming) => change({ isRenaming })}
-      />
-      <CheckField
-        title="Kick everybody out"
-        isChecked={closing().isKicking}
-        onChange={(isKicking) => change({ isKicking })}
       />
       <p class={styles['text']}>This also removes the tags of the room.</p>
       <ButtonRow>

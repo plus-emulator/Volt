@@ -45,11 +45,11 @@ export const RoomPage = (props: RoomPageProps) => {
         </Show>
         <PushButton onPress={() => commands.openRoomChat(props.id)}>Chat</PushButton>
       </div>
-      <Show when={canAddress()}>
-        <RoomTextForm readyTexts={desk.roomTexts} onSend={commands.addressRoom} />
-      </Show>
       <Show when={props.record}>
         <ClosingForm onClose={(closing) => commands.closeRoom(props.id, closing)} />
+      </Show>
+      <Show when={canAddress()}>
+        <RoomTextForm readyTexts={desk.roomTexts} onSend={commands.addressRoom} />
       </Show>
     </div>
   );
