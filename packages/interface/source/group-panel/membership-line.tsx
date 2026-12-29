@@ -11,12 +11,12 @@ interface MembershipLineProps {
 }
 
 const ROLE_TEXTS: Readonly<Record<GroupRole, string>> = {
-  none: 'You are not a member of this group',
+  none: 'You are not a member of this Group',
   requested: 'Membership requested',
-  invited: 'You are invited to this group',
-  member: 'You are a member of this group',
-  administrator: 'You are an administrator of this group',
-  owner: 'You are the owner of this group',
+  invited: 'You are invited to this Group',
+  member: 'You are a member of this Group',
+  administrator: 'You are an administrator of this Group',
+  owner: 'You are the owner of this Group',
 };
 
 const MEMBER_ROLES: ReadonlySet<GroupRole> = new Set(['member', 'administrator', 'owner']);

@@ -24,7 +24,7 @@ const SOURCE_TITLES: Readonly<Record<EarningSource, string>> = {
   bonusBag: 'Bonus bag',
   donations: 'Donations',
   surpriseBoxes: 'Surprise boxes',
-  snowstorm: 'Snowstorm',
+  snowstorm: 'SnowStorm',
   games: 'Games',
   wiredChests: 'Wired chests',
   agencies: 'Agencies',

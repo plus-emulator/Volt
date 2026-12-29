@@ -43,7 +43,7 @@ export const MemberRow = (props: MemberRowProps) => {
       <Show when={removal()}>
         {(asked) => (
           <RemovalCard
-            question={`Remove ${props.member.name} from the group?`}
+            question={`Remove ${props.member.name} from the Group?`}
             confirmTitle="Remove"
             removal={asked()}
             onClose={props.controls.openGroup.forgetRemoval}

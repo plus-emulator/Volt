@@ -44,7 +44,7 @@ export const PetCommandList = (props: PetCommandListProps) => {
         <ScratchButton petId={props.pet.accountId} player={player} onScratch={scratch} />
       </Show>
       <Show when={isCarrying()}>
-        <PushButton onPress={() => care.giveCarriedItem(props.pet.accountId)}>Give item</PushButton>
+        <PushButton onPress={() => care.giveCarriedItem(props.pet.accountId)}>Give hand item</PushButton>
       </Show>
       <Show when={species() !== 'plant'}>
         <PushButton onPress={companions.openFoodShop}>Buy food</PushButton>
