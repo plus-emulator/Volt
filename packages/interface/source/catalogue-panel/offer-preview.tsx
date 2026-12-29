@@ -15,7 +15,7 @@ interface ProductStageProps {
   readonly controls: CatalogueControls;
 }
 
-const STAGED_KINDS: ReadonlySet<CatalogueProduct['kind']> = new Set(['floor', 'wall', 'bot', 'effect']);
+const STAGED_KINDS: ReadonlySet<CatalogueProduct['kind']> = new Set(['floor', 'wall', 'bot', 'pet', 'effect']);
 
 const ProductStage = (props: ProductStageProps) => {
   let preview: ProductPreview | undefined;

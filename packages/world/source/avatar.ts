@@ -15,6 +15,7 @@ export interface Avatar extends AvatarPlacement {
   readonly kind: 'player' | 'pet' | 'bot';
   readonly roomIndex: number;
   readonly accountId: number;
+  readonly owner: { readonly id: number; readonly name: string } | undefined;
   readonly name: string;
   readonly figure: string;
   readonly gender: string;

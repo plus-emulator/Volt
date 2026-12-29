@@ -80,3 +80,9 @@ Use these words in names. Do not use the words in the last column for the same t
 | gift            | Furniture wrapped in a box with a message        | present          |
 | wrapping        | The box and ribbon of a gift                     | extra, skin      |
 | gate            | Furniture that lets avatars through one way      | door             |
+| companion       | A pet or bot that a player owns                  | entity           |
+| breed           | One kind of a pet type, with its own palette     | race             |
+| trick           | Something a pet does when its owner asks         | pet command      |
+| condition       | The level, energy and other facts of a pet       | pet info, stats  |
+| scratch         | A pat a player gives a pet a few times a day     | pet respect      |
+| speech          | The lines a bot says and how often it says them  | bot chat         |

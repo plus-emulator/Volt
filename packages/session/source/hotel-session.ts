@@ -17,42 +17,17 @@ import {
   PacketStream,
   PROTOCOL_BUILD,
 } from '@volt/protocol';
-import type {
-  Badges,
-  Catalogue,
-  Closet,
-  FurnitureContents,
-  Inventory,
-  Navigator,
-  Ownership,
-  Player,
-  Profile,
-  Purse,
-  Room,
-  RoomSearch,
-  Trade,
-} from '@volt/world';
-import { type AnnouncementsWorld, applyAnnouncementsPacket } from './apply-announcements-packet.ts';
-import { applyBadgesPacket } from './apply-badges-packet.ts';
-import { applyCataloguePacket } from './apply-catalogue-packet.ts';
-import { applyContentsPacket } from './apply-contents-packet.ts';
-import { applyClosetPacket } from './apply-closet-packet.ts';
-import { applyFriendsPacket, type FriendsWorld } from './apply-friends-packet.ts';
-import { applyInventoryPacket } from './apply-inventory-packet.ts';
-import { applyNavigatorPacket } from './apply-navigator-packet.ts';
-import { applyOwnershipPacket } from './apply-ownership-packet.ts';
-import { applyPlayerPacket } from './apply-player-packet.ts';
-import { applyProfilePacket } from './apply-profile-packet.ts';
-import { applyPursePacket } from './apply-purse-packet.ts';
-import { applyRoomPacket } from './apply-room-packet.ts';
-import { applyTradePacket } from './apply-trade-packet.ts';
+import type { RoomSearch } from '@volt/world';
+import { applyPacket } from './apply-packet.ts';
 import { AvatarCommands } from './avatar-commands.ts';
 import { BadgeCommands } from './badge-commands.ts';
 import { CatalogueCommands } from './catalogue-commands.ts';
 import { ContentsCommands } from './contents-commands.ts';
 import { FigureCommands } from './figure-commands.ts';
+import { CompanionCommands } from './companion-commands.ts';
 import { FriendCommands } from './friend-commands.ts';
 import { FurnitureCommands } from './furniture-commands.ts';
+import type { HotelWorld } from './hotel-world.ts';
 import { ModerationCommands } from './moderation-commands.ts';
 import { NavigatorCommands } from './navigator-commands.ts';
 import { OwnershipCommands } from './ownership-commands.ts';
@@ -64,21 +39,6 @@ const BROWSER_PLATFORM = 2;
 const BROWSER_DEVICE = 1;
 
 export type SessionStatus = 'connecting' | 'signedIn' | 'refused' | 'closed';
-
-export interface HotelWorld extends AnnouncementsWorld, FriendsWorld {
-  readonly room: Room;
-  readonly inventory: Inventory;
-  readonly navigator: Navigator;
-  readonly ownership: Ownership;
-  readonly player: Player;
-  readonly closet: Closet;
-  readonly purse: Purse;
-  readonly catalogue: Catalogue;
-  readonly contents: FurnitureContents;
-  readonly trade: Trade;
-  readonly badges: Badges;
-  readonly profile: Profile;
-}
 
 interface SessionOptions {
   readonly socketUrl: string;
@@ -93,6 +53,7 @@ export class HotelSession {
   readonly catalogue: CatalogueCommands;
   readonly contents: ContentsCommands;
   readonly figure: FigureCommands;
+  readonly companions: CompanionCommands;
   readonly friends: FriendCommands;
   readonly furniture: FurnitureCommands;
   readonly moderation: ModerationCommands;
@@ -113,6 +74,7 @@ export class HotelSession {
     this.catalogue = new CatalogueCommands((packet) => this.#socket.send(packet));
     this.contents = new ContentsCommands(options.world.contents, (packet) => this.#socket.send(packet));
     this.figure = new FigureCommands((packet) => this.#socket.send(packet));
+    this.companions = new CompanionCommands(options.world, (packet) => this.#socket.send(packet));
     this.friends = new FriendCommands(options.world, (packet) => this.#socket.send(packet));
     this.furniture = new FurnitureCommands(options.world.room, (packet) => this.#socket.send(packet));
     this.moderation = new ModerationCommands(options.world.room, (packet) => this.#socket.send(packet));
@@ -191,20 +153,8 @@ export class HotelSession {
   #apply(packet: IncomingPacket): void {
     if (packet.kind === 'doorOpened') this.#enterOpenedRoom(packet);
     if (packet.kind === 'roomEntered' || packet.kind === 'roomChanged') this.#requestRoomDetails(packet.roomId);
-    applyRoomPacket(this.#options.world.room, packet.kind, packet);
-    applyNavigatorPacket(this.#options.world.navigator, packet.kind, packet);
-    applyOwnershipPacket(this.#options.world.ownership, packet.kind, packet);
-    applyPlayerPacket(this.#options.world.player, packet.kind, packet);
-    applyClosetPacket(this.#options.world.closet, packet.kind, packet);
-    applyPursePacket(this.#options.world.purse, packet.kind, packet);
-    applyCataloguePacket(this.#options.world.catalogue, packet.kind, packet);
-    applyContentsPacket(this.#options.world.contents, packet.kind, packet);
-    applyFriendsPacket(this.#options.world, packet.kind, packet);
-    applyInventoryPacket(this.#options.world.inventory, packet.kind, packet);
-    applyTradePacket(this.#options.world.trade, packet.kind, packet);
-    applyBadgesPacket(this.#options.world.badges, packet.kind, packet);
-    applyAnnouncementsPacket(this.#options.world, packet.kind, packet);
-    applyProfilePacket(this.#options.world.profile, packet.kind, packet);
+    if (packet.kind === 'petGainedExperience') this.companions.refreshCondition(packet.petId);
+    applyPacket(this.#options.world, packet);
   }
 
   #enterOpenedRoom({ playerName, roomId }: DoorOpenedPacket): void {

@@ -1,4 +1,11 @@
-import { encodeBuyOffer, encodeOpenCataloguePage, encodeRedeemVoucher, encodeRequestCatalogue } from '@volt/protocol';
+import {
+  encodeBuyOffer,
+  encodeCheckPetName,
+  encodeOpenCataloguePage,
+  encodeRequestBreeds,
+  encodeRedeemVoucher,
+  encodeRequestCatalogue,
+} from '@volt/protocol';
 import type { PacketSender } from './packet-sender.ts';
 
 const CATALOGUE_MODE = 'NORMAL';
@@ -28,6 +35,14 @@ export class CatalogueCommands {
 
   buy({ offerId, pageId, quantity, request }: Purchase): void {
     this.#send(encodeBuyOffer({ pageId, offerId, request, quantity }));
+  }
+
+  requestBreeds(productCode: string): void {
+    this.#send(encodeRequestBreeds({ productCode }));
+  }
+
+  checkPetName(name: string): void {
+    this.#send(encodeCheckPetName({ name }));
   }
 
   redeemVoucher(code: string): void {

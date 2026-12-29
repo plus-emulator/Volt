@@ -11,6 +11,7 @@ export {
   wearBadge,
 } from './badges.ts';
 export {
+  type Breed,
   Catalogue,
   type CatalogueChange,
   type CatalogueNode,
@@ -19,11 +20,21 @@ export {
   type CatalogueProduct,
   type CataloguePromotion,
   MOST_PER_PURCHASE,
+  type PetNameRefusal,
   priceOffer,
   type PurchaseRefusal,
 } from './catalogue.ts';
 export { type AvatarPermissions, findAvatarPermissions } from './avatar-permissions.ts';
 export { Closet, type SavedFigure } from './closet.ts';
+export { canPlaceCompanion, type CompanionPermissions, findCompanionPermissions } from './companion-permissions.ts';
+export {
+  type BotSpeech,
+  type CompanionReference,
+  Companions,
+  type OwnedCompanion,
+  type PetCondition,
+  type PetTricks,
+} from './companions.ts';
 export {
   type Conversation,
   type ConversationLine,

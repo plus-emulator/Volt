@@ -1,14 +1,14 @@
 import type { BuildingControls, FurnitureDescriber } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
 import type { Inventory } from '@volt/world';
-import type { FurnitureBuilder } from './furniture-builder.ts';
 import type { FurnitureUser } from './furniture-user.ts';
+import type { RoomBuilder } from './room-builder.ts';
 
 interface ControlSources {
   readonly inventory: Inventory;
   readonly session: HotelSession;
-  readonly builder: FurnitureBuilder;
   readonly user: FurnitureUser;
+  readonly builder: RoomBuilder;
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
 }
 

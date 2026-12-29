@@ -2,6 +2,7 @@ import type { FurnitureDescriber, HotelControls } from '@volt/interface';
 import type { HotelSession, HotelWorld } from '@volt/session';
 import { createBadgeControls } from './badge-controls.ts';
 import { createCatalogueControls } from './catalogue-controls.ts';
+import { createCompanionControls } from './companion-controls.ts';
 import { createFigureControls } from './figure-controls.ts';
 import type { HotelSettings } from './hotel-settings.ts';
 import { loadMessageTexts } from './message-texts.ts';
@@ -22,6 +23,8 @@ interface ControlSources {
 export const createHotelControls = (sources: ControlSources): HotelControls => {
   const { artSources, connection, loadDescriber, session, settings, stage, world } = sources;
   const { assetUrl, imageUrl } = settings;
+  const companions = createCompanionControls({ ...world, session, assetUrl, carry: stage.carryCompanion });
+  const { loadPetNames } = companions;
   return {
     announcements: {
       announcements: world.announcements,
@@ -30,6 +33,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     avatar: session.avatar,
     badges: createBadgeControls({ badges: world.badges, session, assetUrl, imageUrl }),
     building: stage.building,
+    companions,
     connection,
     contents: stage.contents,
     figure: createFigureControls({ ...world, session, artSources }),
@@ -41,7 +45,15 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     profile: { profile: world.profile, open: session.profile.open },
     room: world.room,
     selection: stage.selection,
-    shop: createCatalogueControls({ ...world, session, artSources, imageUrl, loadDescriber }),
+    shop: createCatalogueControls({
+      ...world,
+      session,
+      artSources,
+      imageUrl,
+      loadDescriber,
+      loadPetNames,
+      view: stage.view,
+    }),
     trade: { trade: world.trade, commands: session.trade },
     view: stage.view,
   };

@@ -40,7 +40,7 @@ export type RoomChange =
 
 export type RoomRefusal = 'full' | 'banned' | 'blocked' | 'denied' | 'wrongPassword';
 
-export type PlacementRefusal = 'blocked' | 'forbidden' | 'limited';
+export type PlacementRefusal = 'blocked' | 'forbidden' | 'limited' | 'petsForbidden' | 'petsLimited';
 
 export interface RoomVisit {
   readonly phase: 'outside' | 'entering' | 'waitingAtDoor' | 'inside';

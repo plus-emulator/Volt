@@ -5,6 +5,7 @@ import type { BadgeControls } from '../badge-controls.ts';
 import type { BuildingControls } from '../building-controls.ts';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import type { FigureControls } from '../figure-controls.ts';
+import type { CompanionControls } from '../companion-controls.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
@@ -26,6 +27,7 @@ interface HotelPanelsProps {
   readonly badges: BadgeControls;
   readonly building: BuildingControls;
   readonly figure: FigureControls;
+  readonly companions: CompanionControls;
   readonly friends: FriendsControls;
   readonly navigation: NavigatorControls;
   readonly ownership: OwnershipControls;
@@ -66,7 +68,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
       </Loading>
       <Loading>
         <Show when={isOpen('inventory') && !props.building.isCarrying()}>
-          <InventoryPanel {...props} onClose={() => toggle('inventory')} />
+          <InventoryPanel {...props} loadFigureImage={props.view.loadFigureImage} onClose={() => toggle('inventory')} />
         </Show>
       </Loading>
       <OpenFigure controls={props.figure} isOpen={isOpen('figure')} onClose={() => toggle('figure')} />

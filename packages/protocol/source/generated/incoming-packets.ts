@@ -242,6 +242,40 @@ export interface SavedFigure {
   readonly gender: string;
 }
 
+export interface PetPart {
+  readonly layerNumber: number;
+  readonly partNumber: number;
+  readonly paletteNumber: number;
+}
+
+export interface OwnedPet {
+  readonly id: number;
+  readonly name: string;
+  readonly typeId: number;
+  readonly paletteNumber: number;
+  readonly color: string;
+  readonly breedNumber: number;
+  readonly parts: readonly PetPart[];
+  readonly level: number;
+  readonly rarity: number;
+}
+
+export interface OwnedBot {
+  readonly id: number;
+  readonly name: string;
+  readonly motto: string;
+  readonly gender: string;
+  readonly figure: string;
+}
+
+export interface Breed {
+  readonly typeId: number;
+  readonly breedNumber: number;
+  readonly paletteNumber: number;
+  readonly isSellable: boolean;
+  readonly isRare: boolean;
+}
+
 export interface LoginAcceptedPacket {
   readonly kind: 'loginAccepted';
   readonly accountId: number;
@@ -734,7 +768,7 @@ export interface PlayerDescribedPacket {
   readonly isReserved: boolean;
   readonly respectsReceived: number;
   readonly respectsLeft: number;
-  readonly petRespectsLeft: number;
+  readonly scratchesLeft: number;
 }
 
 export interface RoomDescribedPacket {
@@ -1081,6 +1115,98 @@ export interface SavedFiguresListedPacket {
   readonly savedFigures: readonly SavedFigure[];
 }
 
+export interface PetsListedPacket {
+  readonly kind: 'petsListed';
+  readonly pageCount: number;
+  readonly pageNumber: number;
+  readonly pets: readonly OwnedPet[];
+}
+
+export interface PetAddedPacket {
+  readonly kind: 'petAdded';
+  readonly pet: OwnedPet;
+  readonly isNew: boolean;
+}
+
+export interface PetRemovedPacket {
+  readonly kind: 'petRemoved';
+  readonly petId: number;
+}
+
+export interface BotsListedPacket {
+  readonly kind: 'botsListed';
+  readonly bots: readonly OwnedBot[];
+}
+
+export interface PetPlacementRefusedPacket {
+  readonly kind: 'petPlacementRefused';
+  readonly reason: number;
+}
+
+export interface PetDescribedPacket {
+  readonly kind: 'petDescribed';
+  readonly id: number;
+  readonly name: string;
+  readonly level: number;
+  readonly highestLevel: number;
+  readonly experience: number;
+  readonly experienceGoal: number;
+  readonly energy: number;
+  readonly fullEnergy: number;
+  readonly happiness: number;
+  readonly fullHappiness: number;
+  readonly scratches: number;
+  readonly ownerId: number;
+  readonly ageInDays: number;
+  readonly ownerName: string;
+  readonly breedNumber: number;
+  readonly hasSaddle: boolean;
+  readonly isRidden: boolean;
+  readonly skillLevels: readonly number[];
+  readonly ridingPolicy: number;
+  readonly canBreed: boolean;
+  readonly canHarvest: boolean;
+  readonly canRevive: boolean;
+  readonly rarity: number;
+  readonly fullWellbeing: number;
+  readonly wellbeing: number;
+  readonly growth: number;
+  readonly hasBreedingPermission: boolean;
+}
+
+export interface PetGainedExperiencePacket {
+  readonly kind: 'petGainedExperience';
+  readonly petId: number;
+  readonly roomIndex: number;
+  readonly amount: number;
+}
+
+export interface PetTricksListedPacket {
+  readonly kind: 'petTricksListed';
+  readonly petId: number;
+  readonly tricks: readonly number[];
+  readonly learnedTricks: readonly number[];
+}
+
+export interface BotSettingDescribedPacket {
+  readonly kind: 'botSettingDescribed';
+  readonly botId: number;
+  readonly setting: number;
+  readonly value: string;
+}
+
+export interface BreedsListedPacket {
+  readonly kind: 'breedsListed';
+  readonly productCode: string;
+  readonly breeds: readonly Breed[];
+}
+
+export interface PetNameCheckedPacket {
+  readonly kind: 'petNameChecked';
+  readonly reason: number;
+  readonly detail: string;
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -1201,4 +1327,15 @@ export type IncomingPacket =
   | GiftOpenedPacket
   | PlayerChangedFigurePacket
   | SoldGarmentsListedPacket
-  | SavedFiguresListedPacket;
+  | SavedFiguresListedPacket
+  | PetsListedPacket
+  | PetAddedPacket
+  | PetRemovedPacket
+  | BotsListedPacket
+  | PetPlacementRefusedPacket
+  | PetDescribedPacket
+  | PetGainedExperiencePacket
+  | PetTricksListedPacket
+  | BotSettingDescribedPacket
+  | BreedsListedPacket
+  | PetNameCheckedPacket;

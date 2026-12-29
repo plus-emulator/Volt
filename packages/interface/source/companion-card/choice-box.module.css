@@ -1,0 +1,8 @@
+@layer components {
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 1.75rem;
+  }
+}

@@ -1,4 +1,5 @@
 import type { Portrait, TurnedFigure } from '@volt/interface';
+import type { Avatar } from '@volt/world';
 import type { AssetBundle, BundleLoader } from '@volt/assets';
 import {
   type AvatarEffect,
@@ -19,6 +20,7 @@ import {
   readFurnitureArt,
   readLandscapes,
   readPetArt,
+  readPetFigure,
   readSpriteAssets,
   readSurfacePatterns,
   type SurfacePatterns,
@@ -32,6 +34,7 @@ import { RecentArt } from './recent-art.ts';
 
 const POSTER_NAME = 'poster';
 const FACE_PREFIX = 'hd-';
+const PET_BACKDROP = 'transparent';
 const EMPTY_BUNDLE: AssetBundle = {
   description: undefined,
   palette: new Uint32Array(),
@@ -44,6 +47,8 @@ export interface ArtSources {
   readonly names: Promise<FurnitureNames>;
   readonly wardrobe: Promise<Wardrobe>;
 }
+
+type Likeness = Pick<Avatar, 'figure' | 'kind'>;
 
 export const loadWardrobe = async (url: string): Promise<Wardrobe> => new Wardrobe(await (await fetch(url)).json());
 
@@ -113,13 +118,20 @@ export class RoomArt {
   readonly loadFigureArt = (equippedFigure: EquippedFigure): Promise<FigureArt> =>
     this.#figureArt.find(Object.values(equippedFigure).join(), () => this.#composeFigure(equippedFigure));
 
-  readonly loadPortrait = async (figure: string): Promise<Portrait | undefined> => {
+  readonly loadPortrait = async ({ figure, kind }: Likeness): Promise<Portrait | undefined> => {
+    if (kind === 'pet') {
+      const head = (await this.#loadPetOf(figure))?.portray(figure);
+      return head && { face: paintImage(head), shirtColor: PET_BACKDROP };
+    }
     const portrait = (await this.#loadPlainFigure(figure)).portray();
     return portrait && paintPortrait(portrait);
   };
 
-  readonly loadFigureImage = async (figure: string): Promise<ImageData | undefined> => {
-    const image = (await this.#loadPlainFigure(figure)).drawFullFigure();
+  readonly loadFigureImage = async ({ figure, kind }: Likeness): Promise<ImageData | undefined> => {
+    const image =
+      kind === 'pet'
+        ? (await this.#loadPetOf(figure))?.drawFullFigure(figure)
+        : (await this.#loadPlainFigure(figure)).drawFullFigure();
     return image && paintImage(image);
   };
 
@@ -146,6 +158,10 @@ export class RoomArt {
     if (!art) return undefined;
     return { art, colorNumber: art.purpose === 'note' ? findNoteColorNumber(art, state) : colorNumber, posture };
   };
+
+  #loadPetOf(figure: string): Promise<PetArt | undefined> {
+    return this.loadPetArt(readPetFigure(figure).typeId);
+  }
 
   #loadPlainFigure(figure: string): Promise<FigureArt> {
     return this.loadFigureArt({ figure, carriedItemId: 0, signNumber: undefined });

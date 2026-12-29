@@ -87,7 +87,6 @@ const FRIENDS_PACKET_APPLIERS: PacketAppliers<FriendsWorld> = {
     }),
   privateMessageRefused: ({ conversations }, { detail, friendId, reason }) =>
     conversations.refuse(friendId, { reason: MESSAGE_REFUSALS.get(reason) ?? 'rejected', detail }),
-  alertShown: ({ conversations }, { text }) => conversations.refuseWaiting({ reason: 'rejected', detail: text }),
   pastMessagesListed: ({ conversations }, { friendId, messages }) =>
     conversations.receiveHistory(
       friendId,

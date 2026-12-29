@@ -6,7 +6,7 @@ export interface ColorOption {
   readonly hexCode: string;
 }
 
-interface ColorChoiceProps {
+export interface ColorChoiceProps {
   readonly options: readonly ColorOption[];
   readonly chosenCode: string;
   readonly onChoose: (hexCode: string) => void;

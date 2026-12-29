@@ -16,28 +16,28 @@ export interface AvatarPermissions {
 
 type RoomRules = Pick<Room, 'policies' | 'rightsLevel'>;
 
-const isOwner = ({ rightsLevel }: Pick<Room, 'rightsLevel'>): boolean => rightsLevel >= ROOM_OWNER;
+export const isRoomOwner = ({ rightsLevel }: Pick<Room, 'rightsLevel'>): boolean => rightsLevel >= ROOM_OWNER;
 
 const hasPower = ({ policies, rightsLevel }: RoomRules, policy: 'owner' | 'rightsHolders'): boolean => {
-  if (isOwner({ rightsLevel })) return true;
+  if (isRoomOwner({ rightsLevel })) return true;
   const hasRights = rightsLevel === RIGHTS_HOLDER || rightsLevel >= GROUP_ADMINISTRATOR;
   return hasRights && (policies.hasGroup || policy === 'rightsHolders');
 };
 
 const canTrade = (room: RoomRules): boolean =>
-  room.policies.trade === 'everyone' || (room.policies.trade === 'owner' && isOwner(room));
+  room.policies.trade === 'everyone' || (room.policies.trade === 'owner' && isRoomOwner(room));
 
 const canKick = (room: RoomRules): boolean =>
   hasPower(room, 'rightsHolders') || (room.policies.kick === 'everyone' && !room.policies.hasGroup);
 
 export const findAvatarPermissions = (room: RoomRules, target: Avatar): AvatarPermissions => {
-  const isProtected = isOwner(target);
+  const isProtected = isRoomOwner(target);
   return {
     canTrade: canTrade(room),
     canKick: !isProtected && canKick(room),
     canMute: !isProtected && hasPower(room, room.policies.mute),
     canBan: !isProtected && hasPower(room, room.policies.ban),
-    canGiveRights: !isProtected && isOwner(room) && target.rightsLevel !== RIGHTS_HOLDER,
-    canRemoveRights: isOwner(room) && target.rightsLevel === RIGHTS_HOLDER,
+    canGiveRights: !isProtected && isRoomOwner(room) && target.rightsLevel !== RIGHTS_HOLDER,
+    canRemoveRights: isRoomOwner(room) && target.rightsLevel === RIGHTS_HOLDER,
   };
 };

@@ -1,4 +1,4 @@
-import type { CatalogueControls, FurnitureDescriber, OfferDescriber } from '@volt/interface';
+import type { CatalogueControls, FurnitureDescriber, OfferDescriber, PetNames, RoomView } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
 import type { Catalogue, Player, Purse } from '@volt/world';
 import { loadOfferDescriber } from './offer-describer.ts';
@@ -13,6 +13,8 @@ interface CatalogueSources {
   readonly artSources: ArtSources;
   readonly imageUrl: string;
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
+  readonly loadPetNames: () => Promise<PetNames>;
+  readonly view: RoomView;
 }
 
 const PLAIN_FIGURE = 'hd-180-1.ch-210-66.lg-270-82.sh-290-91';
@@ -28,6 +30,10 @@ export const createCatalogueControls = (sources: CatalogueSources): CatalogueCon
     requestCatalogue: () => session.catalogue.request(),
     openPage: (pageId) => session.catalogue.openPage(pageId),
     buy: (purchase) => session.catalogue.buy(purchase),
+    requestBreeds: (productCode) => session.catalogue.requestBreeds(productCode),
+    checkPetName: (name) => session.catalogue.checkPetName(name),
+    loadPetNames: sources.loadPetNames,
+    loadFigureImage: sources.view.loadFigureImage,
     redeemVoucher: (code) => session.catalogue.redeemVoucher(code),
     loadOfferDescriber: () => {
       describer ??= loadOfferDescriber({

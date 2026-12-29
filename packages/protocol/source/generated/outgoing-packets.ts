@@ -467,3 +467,54 @@ export const encodeSaveFigure = (packet: {
   readonly gender: string;
 }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(845).writeInteger(packet.slot).writeString(packet.figure).writeString(packet.gender).finish();
+
+export const encodeRequestPets = (): Uint8Array<ArrayBuffer> => new PacketWriter(3145).finish();
+
+export const encodeRequestBots = (): Uint8Array<ArrayBuffer> => new PacketWriter(1160).finish();
+
+export const encodePlacePet = (packet: {
+  readonly petId: number;
+  readonly x: number;
+  readonly y: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1054).writeInteger(packet.petId).writeInteger(packet.x).writeInteger(packet.y).finish();
+
+export const encodePickUpPet = (packet: { readonly petId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1687).writeInteger(packet.petId).finish();
+
+export const encodeRequestPetCondition = (packet: { readonly petId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3312).writeInteger(packet.petId).finish();
+
+export const encodeRequestPetTricks = (packet: { readonly petId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3099).writeInteger(packet.petId).finish();
+
+export const encodeScratchPet = (packet: { readonly petId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2081).writeInteger(packet.petId).finish();
+
+export const encodePlaceBot = (packet: {
+  readonly botId: number;
+  readonly x: number;
+  readonly y: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3625).writeInteger(packet.botId).writeInteger(packet.x).writeInteger(packet.y).finish();
+
+export const encodePickUpBot = (packet: { readonly botId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(486).writeInteger(packet.botId).finish();
+
+export const encodeRequestBotSetting = (packet: {
+  readonly botId: number;
+  readonly setting: number;
+}): Uint8Array<ArrayBuffer> => new PacketWriter(1871).writeInteger(packet.botId).writeInteger(packet.setting).finish();
+
+export const encodeChangeBotSetting = (packet: {
+  readonly botId: number;
+  readonly setting: number;
+  readonly value: string;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1465).writeInteger(packet.botId).writeInteger(packet.setting).writeString(packet.value).finish();
+
+export const encodeRequestBreeds = (packet: { readonly productCode: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1113).writeString(packet.productCode).finish();
+
+export const encodeCheckPetName = (packet: { readonly name: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1213).writeString(packet.name).finish();

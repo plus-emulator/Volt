@@ -9,6 +9,7 @@ import {
   Room,
   type WallFurniture,
 } from '@volt/world';
+import { poseAvatar } from './pose-avatar.ts';
 import { type ArtSources, RoomArt } from './room-art.ts';
 import { RoomCanvas } from './room-canvas.ts';
 
@@ -43,31 +44,6 @@ const hangOnWall = (typeId: number, state: string): WallFurniture => ({
   spot: { side: 'right', x: 1, y: -1, stepsAcross: 16, stepsDown: 64 },
 });
 
-const poseAvatar = (figure: string, effectNumber: number): Avatar => ({
-  kind: 'player',
-  roomIndex: SHOWN_ID,
-  accountId: 0,
-  name: '',
-  figure,
-  gender: 'M',
-  motto: '',
-  groupName: '',
-  achievementScore: 0,
-  danceNumber: 0,
-  effectNumber,
-  carriedItemId: 0,
-  isAsleep: false,
-  isTyping: false,
-  position: CENTER,
-  step: undefined,
-  posture: 'stand',
-  postureHeight: 0,
-  petPosture: '',
-  headRotation: FRONT_ROTATION,
-  bodyRotation: FRONT_ROTATION,
-  rightsLevel: 0,
-});
-
 interface PreviewOptions {
   readonly artSources: ArtSources;
   readonly findFigure: () => string;
@@ -89,6 +65,8 @@ export const openProductPreview = (container: Element, { artSources, findFigure 
     const window = names.wall.entries().find(([, { className }]) => className === WINDOW_CLASS);
     if (window) room.placeWallFurniture(hangOnWall(window[0], ''));
   };
+  const showAvatar = (kind: Avatar['kind'], figure: string, effectNumber = 0): void =>
+    room.addAvatar({ ...poseAvatar({ kind, figure }), roomIndex: SHOWN_ID, effectNumber, position: CENTER });
   const show = (product: CatalogueProduct): void => {
     shownProduct = product;
     room.clear();
@@ -96,8 +74,8 @@ export const openProductPreview = (container: Element, { artSources, findFigure 
     room.decorate(NEUTRAL_APPEARANCE);
     roomCanvas.panFrom({ x: 0, y: 0 }, product.kind === 'wall' ? CAMERA_SHIFTS.wall : CAMERA_SHIFTS.floor);
     if (product.kind === 'floor') room.placeFloorFurniture(placeOnFloor(product));
-    else if (product.kind === 'effect') room.addAvatar(poseAvatar(findFigure(), product.typeId));
-    else if (product.kind === 'bot') room.addAvatar(poseAvatar(product.variant, 0));
+    else if (product.kind === 'effect') showAvatar('player', findFigure(), product.typeId);
+    else if (product.kind === 'bot' || product.kind === 'pet') showAvatar(product.kind, product.variant);
     else void showWallProduct(product);
   };
   const turn = (): void => {

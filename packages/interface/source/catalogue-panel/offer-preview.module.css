@@ -2,8 +2,8 @@
   .preview {
     position: relative;
     display: grid;
-    flex: 0 0 13rem;
-    min-block-size: 0;
+    flex: 0 1 13rem;
+    min-block-size: 6rem;
     border-radius: 0.25rem;
     background: var(--color-hotel-backdrop);
     color: var(--color-text-on-backdrop);

@@ -5,6 +5,8 @@ import { FriendButton } from '../friend-button/friend-button.tsx';
 import type { PeopleControls } from '../people-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 
+const SCRATCHING_HAND = 999_999_999;
+
 interface SocialButtonsProps {
   readonly people: PeopleControls;
   readonly target: Avatar;
@@ -25,7 +27,7 @@ export const SocialButtons = (props: SocialButtonsProps) => {
   const respectsLeft = followSource(props.people.player, ({ details }) => details?.respectsLeft ?? 0);
   const isCarrying = followSource(props.people.room, ({ avatars }) => {
     const { carriedItemId = 0 } = findPlayerAvatar(avatars, props.people.player.details?.id ?? 0) ?? {};
-    return carriedItemId > 0;
+    return carriedItemId > 0 && carriedItemId !== SCRATCHING_HAND;
   });
   return (
     <>

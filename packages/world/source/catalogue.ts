@@ -45,9 +45,22 @@ export interface CataloguePage {
 
 export type PurchaseRefusal = 'unavailable' | 'rejected' | 'credits' | 'points' | 'owned' | 'undelivered';
 
+export interface Breed {
+  readonly typeId: number;
+  readonly breedNumber: number;
+  readonly paletteNumber: number;
+}
+
+export interface PetNameRefusal {
+  readonly reason: 'tooLong' | 'tooShort' | 'forbiddenCharacters' | 'forbiddenWords';
+  readonly detail: string;
+}
+
 export type CatalogueChange =
   | { readonly kind: 'listed' }
   | { readonly kind: 'pageOpened' }
+  | { readonly kind: 'breedsListed' }
+  | { readonly kind: 'petNameChecked'; readonly refusal: PetNameRefusal | undefined }
   | { readonly kind: 'purchaseCompleted' }
   | { readonly kind: 'purchaseRefused'; readonly reason: PurchaseRefusal }
   | { readonly kind: 'voucherAnswered'; readonly isAccepted: boolean };
@@ -64,6 +77,7 @@ export const priceOffer = ({ credits, points, pointsType }: Price, quantity: num
 export class Catalogue {
   #nodes: readonly CatalogueNode[] | undefined;
   #page: CataloguePage | undefined;
+  readonly #breedsByProduct = new Map<string, readonly Breed[]>();
   readonly #listeners = new Set<(change: CatalogueChange) => void>();
 
   get nodes(): readonly CatalogueNode[] | undefined {
@@ -72,6 +86,10 @@ export class Catalogue {
 
   get page(): CataloguePage | undefined {
     return this.#page;
+  }
+
+  findBreeds(productCode: string): readonly Breed[] | undefined {
+    return this.#breedsByProduct.get(productCode);
   }
 
   subscribe(listener: (change: CatalogueChange) => void): () => void {
@@ -87,6 +105,15 @@ export class Catalogue {
   openPage(page: CataloguePage): void {
     this.#page = page;
     this.#announce({ kind: 'pageOpened' });
+  }
+
+  listBreeds(productCode: string, breeds: readonly Breed[]): void {
+    this.#breedsByProduct.set(productCode, breeds);
+    this.#announce({ kind: 'breedsListed' });
+  }
+
+  answerPetName(refusal: PetNameRefusal | undefined): void {
+    this.#announce({ kind: 'petNameChecked', refusal });
   }
 
   completePurchase(): void {

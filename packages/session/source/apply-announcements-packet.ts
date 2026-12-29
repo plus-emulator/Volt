@@ -1,9 +1,10 @@
-import type { Announcements, HotelMessage, Player } from '@volt/world';
+import type { Announcements, Conversations, HotelMessage, Player } from '@volt/world';
 import { PLACEMENT_TOPIC } from './apply-room-packet.ts';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 
 export interface AnnouncementsWorld {
   readonly announcements: Announcements;
+  readonly conversations: Conversations;
   readonly player: Player;
 }
 
@@ -18,7 +19,9 @@ const writeMessage = (message: Partial<HotelMessage>): HotelMessage => ({
 });
 
 const ANNOUNCEMENTS_PACKET_APPLIERS: PacketAppliers<AnnouncementsWorld> = {
-  alertShown: ({ announcements }, { text }) => announcements.add(writeMessage({ text })),
+  alertShown: ({ announcements, conversations }, { text }) => {
+    if (!conversations.refuseWaiting({ reason: 'rejected', detail: text })) announcements.add(writeMessage({ text }));
+  },
   messagesOfTheDayShown: ({ announcements }, { texts }) => {
     for (const text of texts) announcements.add(writeMessage({ text }));
   },

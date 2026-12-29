@@ -1,4 +1,6 @@
 import type { Catalogue, CatalogueOffer, CatalogueProduct, Purse } from '@volt/world';
+import type { PetNames } from './companion-controls.ts';
+import type { RoomView } from './room-view.ts';
 
 export interface OfferDescription {
   readonly title: string;
@@ -27,6 +29,10 @@ export interface CatalogueControls {
   readonly requestCatalogue: () => void;
   readonly openPage: (pageId: number) => void;
   readonly buy: (purchase: Purchase) => void;
+  readonly requestBreeds: (productCode: string) => void;
+  readonly checkPetName: (name: string) => void;
+  readonly loadPetNames: () => Promise<PetNames>;
+  readonly loadFigureImage: RoomView['loadFigureImage'];
   readonly redeemVoucher: (code: string) => void;
   readonly loadOfferDescriber: () => Promise<OfferDescriber>;
   readonly openPreview: (container: Element) => ProductPreview;

@@ -17,11 +17,9 @@ interface AvatarSummaryProps {
 
 export const AvatarSummary = (props: AvatarSummaryProps) => (
   <div class={styles['summary']}>
-    <Show when={props.avatar.kind !== 'pet'}>
-      <Loading>
-        <FigureImage avatar={props.avatar} loadFigureImage={props.loadFigureImage} />
-      </Loading>
-    </Show>
+    <Loading>
+      <FigureImage avatar={props.avatar} loadFigureImage={props.loadFigureImage} />
+    </Loading>
     <div class={styles['details']}>
       <strong class={styles['name']}>{props.avatar.name}</strong>
       <Show when={props.isOwnAvatar} fallback={<p class={styles['motto']}>{props.avatar.motto}</p>}>
@@ -30,10 +28,8 @@ export const AvatarSummary = (props: AvatarSummaryProps) => (
       <Show when={props.avatar.groupName}>
         <p class={styles['fact']}>Group: {props.avatar.groupName}</p>
       </Show>
-      <Show when={props.avatar.kind === 'player'}>
-        <p class={styles['fact']}>Achievement score: {props.avatar.achievementScore}</p>
-        <BadgeRow accountId={props.avatar.accountId} controls={props.badges} />
-      </Show>
+      <p class={styles['fact']}>Achievement score: {props.avatar.achievementScore}</p>
+      <BadgeRow accountId={props.avatar.accountId} controls={props.badges} />
     </div>
   </div>
 );

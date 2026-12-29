@@ -1,6 +1,6 @@
 import type { Point, SpriteOwner, TouchedFurniture } from '@volt/scene';
 import type { FurnitureReference, Room, Tile } from '@volt/world';
-import type { FurnitureBuilder } from './furniture-builder.ts';
+import type { RoomBuilder } from './room-builder.ts';
 import type { RoomCanvas } from './room-canvas.ts';
 
 const CLICK_TOLERANCE = 4;
@@ -9,7 +9,7 @@ const MILLISECONDS_BETWEEN_TURNS = 150;
 interface PointerOptions {
   readonly room: Room;
   readonly roomCanvas: RoomCanvas;
-  readonly builder: FurnitureBuilder;
+  readonly builder: RoomBuilder;
   readonly walkTo: (tile: Tile) => void;
   readonly useFurniture: (furniture: TouchedFurniture) => void;
   readonly select: (owner: SpriteOwner | undefined) => void;

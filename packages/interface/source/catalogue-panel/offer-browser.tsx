@@ -9,7 +9,6 @@ import { PurchaseBar } from './purchase-bar.tsx';
 import { readPlainText } from './read-plain-text.ts';
 
 const UNSOLD_LAYOUTS = new Set([
-  'pets',
   'badge_display',
   'guild_forum',
   'guild_custom_furni',

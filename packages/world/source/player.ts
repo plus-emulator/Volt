@@ -5,12 +5,14 @@ export interface PlayerDetails {
   readonly gender: string;
   readonly motto: string;
   readonly respectsLeft: number;
+  readonly scratchesLeft: number;
 }
 
 export class Player {
   #details: PlayerDetails | undefined;
   #isClubMember = false;
   #ignoredIds: ReadonlySet<number> = new Set();
+  #permissions: ReadonlySet<string> = new Set();
   readonly #listeners = new Set<() => void>();
 
   get details(): PlayerDetails | undefined {
@@ -23,6 +25,10 @@ export class Player {
 
   get ignoredIds(): ReadonlySet<number> {
     return this.#ignoredIds;
+  }
+
+  get permissions(): ReadonlySet<string> {
+    return this.#permissions;
   }
 
   subscribe(listener: () => void): () => void {
@@ -46,6 +52,15 @@ export class Player {
 
   spendRespect(): void {
     if (this.#details) this.describe({ ...this.#details, respectsLeft: this.#details.respectsLeft - 1 });
+  }
+
+  spendScratch(): void {
+    if (this.#details) this.describe({ ...this.#details, scratchesLeft: this.#details.scratchesLeft - 1 });
+  }
+
+  permit(permissions: Iterable<string>): void {
+    this.#permissions = new Set(permissions);
+    this.#announce();
   }
 
   replaceIgnored(ignoredIds: Iterable<number>): void {

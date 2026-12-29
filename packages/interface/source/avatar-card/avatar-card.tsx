@@ -16,8 +16,7 @@ interface AvatarCardProps {
 }
 
 export const AvatarCard = (props: AvatarCardProps) => {
-  const isPlayer = () => props.target.kind === 'player';
-  const isOwnAvatar = () => isPlayer() && props.target.accountId === props.people.player.details?.id;
+  const isOwnAvatar = () => props.target.accountId === props.people.player.details?.id;
   return (
     <SelectionCard
       label="Selected avatar"
@@ -32,10 +31,8 @@ export const AvatarCard = (props: AvatarCardProps) => {
       }
       onClose={props.onClose}
     >
-      <Show when={isPlayer()}>
-        <PushButton onPress={() => props.people.profile.open(props.target.accountId)}>Profile</PushButton>
-      </Show>
-      <Show when={isPlayer() && !isOwnAvatar()}>
+      <PushButton onPress={() => props.people.profile.open(props.target.accountId)}>Profile</PushButton>
+      <Show when={!isOwnAvatar()}>
         <PlayerCommands people={props.people} target={props.target} onWhisper={props.onWhisper} />
       </Show>
     </SelectionCard>

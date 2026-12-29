@@ -1,5 +1,5 @@
 import type { CatalogueOffer as OfferEntry, CatalogueProduct as ProductEntry } from '@volt/protocol';
-import type { Catalogue, CatalogueOffer, CatalogueProduct, PurchaseRefusal } from '@volt/world';
+import type { Catalogue, CatalogueOffer, CatalogueProduct, PetNameRefusal, PurchaseRefusal } from '@volt/world';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 
 const PRODUCT_KINDS: ReadonlyMap<string, CatalogueProduct['kind']> = new Map([
@@ -20,6 +20,13 @@ const REFUSALS_BY_NUMBER: readonly PurchaseRefusal[] = [
   'owned',
   'undelivered',
 ];
+
+const PET_NAME_REFUSALS: Readonly<Record<number, PetNameRefusal['reason']>> = {
+  1: 'tooLong',
+  2: 'tooShort',
+  3: 'forbiddenCharacters',
+  4: 'forbiddenWords',
+};
 
 const readProducts = (entries: readonly ProductEntry[]): readonly CatalogueProduct[] =>
   entries.flatMap((entry) => {
@@ -43,6 +50,15 @@ const CATALOGUE_PACKET_APPLIERS: PacketAppliers<Catalogue> = {
   catalogueListed: (catalogue, { root }) => catalogue.receiveNodes(root.children),
   cataloguePageOpened: (catalogue, { images, layout, offers, pageId, promotions, texts }) =>
     catalogue.openPage({ id: pageId, layout, images, texts, promotions, offers: offers.map(readOffer) }),
+  breedsListed: (catalogue, { breeds, productCode }) =>
+    catalogue.listBreeds(
+      productCode,
+      breeds.filter(({ isSellable }) => isSellable),
+    ),
+  petNameChecked: (catalogue, { detail, reason }) => {
+    const refusal = PET_NAME_REFUSALS[reason];
+    catalogue.answerPetName(refusal && { reason: refusal, detail });
+  },
   purchaseCompleted: (catalogue) => catalogue.completePurchase(),
   purchaseRefused: (catalogue, { reason }) => catalogue.refusePurchase(REFUSALS_BY_NUMBER[reason] ?? 'rejected'),
   voucherAccepted: (catalogue) => catalogue.answerVoucher(true),

@@ -2,6 +2,7 @@ import { lazy, Loading, Show } from 'solid-js';
 import { FurnitureCard } from '../furniture-card/furniture-card.tsx';
 import type { RoomControls } from '../room-controls.ts';
 
+const CompanionCard = lazy(() => import('../companion-card/companion-card.tsx'), { export: 'CompanionCard' });
 const AvatarCard = lazy(() => import('../avatar-card/avatar-card.tsx'), { export: 'AvatarCard' });
 
 interface SelectionCardsProps extends RoomControls {
@@ -24,13 +25,15 @@ export const SelectionCards = (props: SelectionCardsProps) => (
     <Loading>
       <Show when={props.selection.avatar()}>
         {(target) => (
-          <AvatarCard
-            target={target()}
-            people={props}
-            loadFigureImage={props.view.loadFigureImage}
-            onWhisper={props.onWhisper}
-            onClose={props.selection.deselect}
-          />
+          <Show when={target().kind === 'player'} fallback={<CompanionCard target={target()} controls={props} />}>
+            <AvatarCard
+              target={target()}
+              people={props}
+              loadFigureImage={props.view.loadFigureImage}
+              onWhisper={props.onWhisper}
+              onClose={props.selection.deselect}
+            />
+          </Show>
         )}
       </Show>
     </Loading>

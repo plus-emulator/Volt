@@ -1,0 +1,35 @@
+import type { IncomingPacket } from '@volt/protocol';
+import { applyAnnouncementsPacket } from './apply-announcements-packet.ts';
+import { applyBadgesPacket } from './apply-badges-packet.ts';
+import { applyCataloguePacket } from './apply-catalogue-packet.ts';
+import { applyClosetPacket } from './apply-closet-packet.ts';
+import { applyCompanionsPacket } from './apply-companions-packet.ts';
+import { applyContentsPacket } from './apply-contents-packet.ts';
+import { applyFriendsPacket } from './apply-friends-packet.ts';
+import { applyInventoryPacket } from './apply-inventory-packet.ts';
+import { applyNavigatorPacket } from './apply-navigator-packet.ts';
+import { applyOwnershipPacket } from './apply-ownership-packet.ts';
+import { applyPlayerPacket } from './apply-player-packet.ts';
+import { applyProfilePacket } from './apply-profile-packet.ts';
+import { applyPursePacket } from './apply-purse-packet.ts';
+import { applyRoomPacket } from './apply-room-packet.ts';
+import { applyTradePacket } from './apply-trade-packet.ts';
+import type { HotelWorld } from './hotel-world.ts';
+
+export const applyPacket = (world: HotelWorld, packet: IncomingPacket): void => {
+  applyRoomPacket(world.room, packet.kind, packet);
+  applyNavigatorPacket(world.navigator, packet.kind, packet);
+  applyOwnershipPacket(world.ownership, packet.kind, packet);
+  applyPlayerPacket(world.player, packet.kind, packet);
+  applyClosetPacket(world.closet, packet.kind, packet);
+  applyPursePacket(world.purse, packet.kind, packet);
+  applyCataloguePacket(world.catalogue, packet.kind, packet);
+  applyContentsPacket(world.contents, packet.kind, packet);
+  applyCompanionsPacket(world.companions, packet.kind, packet);
+  applyFriendsPacket(world, packet.kind, packet);
+  applyInventoryPacket(world.inventory, packet.kind, packet);
+  applyTradePacket(world.trade, packet.kind, packet);
+  applyBadgesPacket(world.badges, packet.kind, packet);
+  applyAnnouncementsPacket(world, packet.kind, packet);
+  applyProfilePacket(world.profile, packet.kind, packet);
+};

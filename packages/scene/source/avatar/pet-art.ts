@@ -10,17 +10,20 @@ import {
 import { readNumber, readObject, readObjects, readText } from '../json-object.ts';
 import type { Frame, SpriteImage } from '../sprite.ts';
 import type { ArtBundle, SpriteAsset } from '../sprite-asset.ts';
-import { chooseCustomPart, type PetFigure } from './pet-figure.ts';
+import { mergeImages } from './merge-images.ts';
+import { chooseCustomPart, type PetFigure, readPetFigure } from './pet-figure.ts';
 import { type ColorPalette, readColorPalettes, recolorPalette } from './recolor-palette.ts';
 
 const HEAD_TAGS = new Set(['head', 'hair']);
 const SADDLE_TAG = 'saddle';
+const STILL_POSTURE = 'std';
 const DEAD_POSTURE = 'ded';
+const PORTRAIT_ROTATION = 2;
 const SHADOW = { tint: 0xffffff, alpha: 48 / 255, blend: 'normal' } as const;
 
 export interface PetPose {
   readonly figure: PetFigure;
-  readonly pet: Avatar;
+  readonly pet: Pick<Avatar, 'bodyRotation' | 'headRotation' | 'petPosture'>;
   readonly gesture: string | undefined;
   readonly postureFrame: number;
   readonly gestureFrame: number;
@@ -38,6 +41,7 @@ interface PetArtOptions {
 interface PosedLayer {
   readonly image: SpriteImage;
   readonly depth: number;
+  readonly isHead: boolean;
 }
 
 const readAnimationNumbers = (entries: unknown): AnimationNumbers =>
@@ -45,6 +49,9 @@ const readAnimationNumbers = (entries: unknown): AnimationNumbers =>
 
 const hasFrames = (animation: LayerAnimation | undefined): animation is LayerAnimation =>
   animation !== undefined && animation.frames.length > 0;
+
+const mergeLayers = (layers: readonly PosedLayer[]): SpriteImage | undefined =>
+  layers.length > 0 ? mergeImages(layers.map(({ image }) => image)) : undefined;
 
 export class PetArt {
   readonly #options: PetArtOptions;
@@ -61,7 +68,39 @@ export class PetArt {
     return asset && { ...asset, ...SHADOW };
   }
 
+  portray(figure: string): SpriteImage | undefined {
+    const layers = this.#poseStill(figure);
+    const headLayers = layers.filter(({ isHead }) => isHead);
+    return mergeLayers(headLayers.length > 0 ? headLayers : layers);
+  }
+
+  drawFullFigure(figure: string): SpriteImage | undefined {
+    return mergeLayers(this.#poseStill(figure));
+  }
+
   pose(pose: PetPose): readonly SpriteImage[] {
+    return this.#poseLayers(pose).map(({ image }) => image);
+  }
+  countFramesToChange(pose: PetPose): number {
+    const { animations } = this.#options.art;
+    const { gestureFrame, postureFrame } = pose;
+    return Math.min(
+      findNextChange(animations.get(this.#findPosture(pose)), postureFrame) - postureFrame,
+      findNextChange(animations.get(this.#findGesture(pose)), gestureFrame) - gestureFrame,
+    );
+  }
+
+  #poseStill(figure: string): readonly PosedLayer[] {
+    return this.#poseLayers({
+      figure: readPetFigure(figure),
+      pet: { bodyRotation: PORTRAIT_ROTATION, headRotation: PORTRAIT_ROTATION, petPosture: STILL_POSTURE },
+      gesture: undefined,
+      postureFrame: 0,
+      gestureFrame: 0,
+    });
+  }
+
+  #poseLayers(pose: PetPose): readonly PosedLayer[] {
     const { art } = this.#options;
     const layers = art.directions.get(chooseDirection(art, pose.pet.bodyRotation)) ?? [];
     return layers
@@ -70,17 +109,7 @@ export class PetArt {
         return isHidden ? undefined : this.#poseLayer(pose, layerIndex, HEAD_TAGS.has(tag));
       })
       .filter((layer) => layer !== undefined)
-      .toSorted((first, second) => first.depth - second.depth)
-      .map(({ image }) => image);
-  }
-
-  countFramesToChange(pose: PetPose): number {
-    const { animations } = this.#options.art;
-    const { gestureFrame, postureFrame } = pose;
-    return Math.min(
-      findNextChange(animations.get(this.#findPosture(pose)), postureFrame) - postureFrame,
-      findNextChange(animations.get(this.#findGesture(pose)), gestureFrame) - gestureFrame,
-    );
+      .toSorted((first, second) => first.depth - second.depth);
   }
 
   #poseLayer(pose: PetPose, layerIndex: number, isHead: boolean): PosedLayer | undefined {
@@ -96,6 +125,7 @@ export class PetArt {
     if (!asset) return undefined;
     return {
       depth: layer.z + layerIndex,
+      isHead,
       image: {
         ...asset,
         frame: this.#recolorFrame(name, asset, paletteNumber),

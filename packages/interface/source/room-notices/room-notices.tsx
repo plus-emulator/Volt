@@ -12,6 +12,8 @@ const PLACEMENT_MESSAGES: Readonly<Record<PlacementRefusal, string>> = {
   blocked: 'You cannot place that here.',
   forbidden: 'You need rights in this room to place furniture.',
   limited: 'This room already has the most it can hold of that furniture.',
+  petsForbidden: 'The owner of this room does not allow pets.',
+  petsLimited: 'This room already has the most pets it can hold.',
 };
 
 const TRADE_MESSAGES: Readonly<Record<TradeEnding, string>> = {

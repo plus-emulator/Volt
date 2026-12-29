@@ -4,11 +4,13 @@ import {
   findStackKey,
   type FurnitureReference,
   type Inventory,
+  type OwnedCompanion,
   type OwnedFurniture,
   PLAIN_FURNITURE,
   type Room,
 } from '@volt/world';
 import { type Accessor, createSignal, type Setter } from 'solid-js';
+import { poseAvatar } from './pose-avatar.ts';
 
 interface BuilderOptions {
   readonly room: Room;
@@ -19,11 +21,12 @@ interface BuilderOptions {
 
 const DECORATION_CATEGORIES = new Set([2, 3, 4]);
 
-export class FurnitureBuilder {
+export class RoomBuilder {
   readonly isCarrying: Accessor<boolean>;
   readonly #setIsCarrying: Setter<boolean>;
   readonly #options: BuilderOptions;
   #placedFurniture: OwnedFurniture | undefined;
+  #placedCompanion: OwnedCompanion | undefined;
 
   constructor(options: BuilderOptions) {
     this.#options = options;
@@ -51,7 +54,26 @@ export class FurnitureBuilder {
     if (wallFurniture) void scene.wallCarrier.carry(wallFurniture);
   }
 
+  carryCompanion(companion: OwnedCompanion): void {
+    this.stopCarrying();
+    this.#placedCompanion = companion;
+    this.#setIsCarrying(true);
+    this.#options.scene.companionCarrier.carry(poseAvatar(companion));
+  }
+
   drop(): void {
+    if (this.#placedCompanion) this.#dropCompanion(this.#placedCompanion);
+    else this.#dropFurniture();
+  }
+
+  #dropCompanion(companion: OwnedCompanion): void {
+    const { pointedTile } = this.#options.scene.companionCarrier;
+    if (!pointedTile) return;
+    this.stopCarrying();
+    this.#options.session.companions.place(companion, pointedTile);
+  }
+
+  #dropFurniture(): void {
     const { scene, session } = this.#options;
     const floorFurniture = scene.floorCarrier.fittedFurniture;
     const wallFurniture = scene.wallCarrier.fittedFurniture;
@@ -82,8 +104,10 @@ export class FurnitureBuilder {
 
   stopCarrying(): void {
     this.#placedFurniture = undefined;
+    this.#placedCompanion = undefined;
     this.#options.scene.floorCarrier.release();
     this.#options.scene.wallCarrier.release();
+    this.#options.scene.companionCarrier.release();
     this.#setIsCarrying(false);
   }
 

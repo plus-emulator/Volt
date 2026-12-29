@@ -29,6 +29,7 @@ const PLACEMENT_REFUSALS: Readonly<Record<string, PlacementRefusal>> = {
   '${room.error.cant_set_not_owner}': 'forbidden',
   '${room.error.type_limit}': 'limited',
 };
+const PET_REFUSALS: Readonly<Record<number, PlacementRefusal>> = { 1: 'petsForbidden', 2: 'petsLimited', 4: 'blocked' };
 const ZOOMED_WALL_STEPS = 16;
 const STANDARD_WALL_STEPS = 32;
 
@@ -76,6 +77,7 @@ const readAvatar = ({
   kind: details.kind,
   roomIndex,
   accountId,
+  owner: 'ownerId' in details ? { id: details.ownerId, name: details.ownerName } : undefined,
   name,
   figure,
   gender: 'gender' in details ? details.gender : '',
@@ -96,6 +98,12 @@ const readAvatar = ({
   headRotation: rotation,
   bodyRotation: rotation,
 });
+
+const keepActivity = (avatar: Avatar, known: Avatar | undefined): Avatar => {
+  if (known?.accountId !== avatar.accountId) return avatar;
+  const { carriedItemId, danceNumber, effectNumber, rightsLevel } = known;
+  return { ...avatar, carriedItemId, danceNumber, effectNumber, rightsLevel };
+};
 
 const ROOM_PACKET_APPLIERS: PacketAppliers<Room> = {
   roomReady: (room, { roomId }) => {
@@ -120,6 +128,7 @@ const ROOM_PACKET_APPLIERS: PacketAppliers<Room> = {
     const reason = topic === PLACEMENT_TOPIC && PLACEMENT_REFUSALS[details[0]?.text ?? ''];
     if (reason) room.refusePlacement(reason);
   },
+  petPlacementRefused: (room, { reason }) => room.refusePlacement(PET_REFUSALS[reason] ?? 'blocked'),
   roomEntered: (room) => room.finishEntry(),
   roomDescribed: (room, description) => {
     if (description.room.id === room.visit.roomId) room.applyPolicies(readRoomPolicies(description));
@@ -153,7 +162,7 @@ const ROOM_PACKET_APPLIERS: PacketAppliers<Room> = {
   wallFurnitureUpdated: (room, { furniture }) => room.placeWallFurniture(readWallFurniture(furniture)),
   wallFurnitureRemoved: (room, { furnitureId }) => room.removeWallFurniture(furnitureId),
   avatarsAdded: (room, { avatars }) => {
-    for (const avatar of avatars) room.addAvatar(readAvatar(avatar));
+    for (const entry of avatars) room.addAvatar(keepActivity(readAvatar(entry), room.avatars.get(entry.roomIndex)));
   },
   avatarStatusesChanged: (room, { statuses }, now) => {
     for (const status of statuses) {

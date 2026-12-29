@@ -6,12 +6,12 @@ import type {
   RoomView,
 } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
-import type { FurnitureContents, Inventory, Player, Room } from '@volt/world';
+import type { FurnitureContents, Inventory, OwnedCompanion, Player, Room } from '@volt/world';
 import { createSignal } from 'solid-js';
 import { createBuildingControls } from './building-controls.ts';
 import { createContentsControls } from './contents-controls.ts';
-import { FurnitureBuilder } from './furniture-builder.ts';
 import { FurnitureUser } from './furniture-user.ts';
+import { RoomBuilder } from './room-builder.ts';
 import { type ArtSources, RoomArt } from './room-art.ts';
 import { RoomCanvas } from './room-canvas.ts';
 import { RoomPointer } from './room-pointer.ts';
@@ -32,6 +32,7 @@ export interface RoomStage {
   readonly contents: ContentsControls;
   readonly selection: SelectionControls;
   readonly view: RoomView;
+  readonly carryCompanion: (companion: OwnedCompanion) => void;
   readonly attachTo: (container: Element) => void;
 }
 
@@ -40,7 +41,7 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
   const [cameraShift, setCameraShift] = createSignal(0);
   const art = new RoomArt(artSources);
   const roomCanvas = new RoomCanvas(room, art, setCameraShift);
-  const builder = new FurnitureBuilder({ room, inventory, session, scene: roomCanvas.scene });
+  const builder = new RoomBuilder({ room, inventory, session, scene: roomCanvas.scene });
   const user = new FurnitureUser({ ...sources, scene: roomCanvas.scene });
   const selection = new RoomSelection(room);
   const pointer = new RoomPointer({
@@ -58,9 +59,10 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
     view: {
       cameraShift,
       locateSpeaker: (roomIndex) => roomCanvas.locateSpeaker(roomIndex),
-      loadPortrait: async ({ figure, kind }) => (kind === 'pet' ? undefined : art.loadPortrait(figure)),
-      loadFigureImage: async ({ figure, kind }) => (kind === 'pet' ? undefined : art.loadFigureImage(figure)),
+      loadPortrait: art.loadPortrait,
+      loadFigureImage: art.loadFigureImage,
     },
+    carryCompanion: (companion) => builder.carryCompanion(companion),
     attachTo: (container) => {
       pointer.attach();
       roomCanvas.attachTo(container);

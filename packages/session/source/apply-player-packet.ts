@@ -5,7 +5,10 @@ const IGNORED = 1;
 
 const PLAYER_PACKET_APPLIERS: PacketAppliers<Player> = {
   playerDescribed: (player, details) => player.describe(details),
-  permissionsListed: (player, { clubLevel }) => player.changeClubLevel(clubLevel),
+  permissionsListed: (player, { clubLevel, permissions }) => {
+    player.changeClubLevel(clubLevel);
+    player.permit(permissions.map(({ key }) => key));
+  },
   playerChangedFigure: (player, { figure, gender }) => player.changeFigure(figure, gender),
   ignoredListed: (player, { accountIds }) => player.replaceIgnored(accountIds),
   ignoredChanged: (player, { accountId, outcome }) => {

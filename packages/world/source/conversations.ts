@@ -118,9 +118,11 @@ export class Conversations {
     });
   }
 
-  refuseWaiting(refusal: MessageRefusal): void {
+  refuseWaiting(refusal: MessageRefusal): boolean {
     const [friendId] = this.#conversationsById.entries().find(([, { lines }]) => lines.some(isWaitingLine)) ?? [];
-    if (friendId !== undefined) this.refuse(friendId, refusal);
+    if (friendId === undefined) return false;
+    this.refuse(friendId, refusal);
+    return true;
   }
 
   #append(friendId: number, line: ConversationLine): void {

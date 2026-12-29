@@ -8,6 +8,7 @@ import type {
   Tile,
 } from '@volt/world';
 import { type AvatarArtSource, AvatarCast } from './avatar/avatar-cast.ts';
+import { CompanionCarrier } from './avatar/companion-carrier.ts';
 import { turnFurniture } from './furniture/fit-furniture.ts';
 import { FloorCarrier } from './furniture/floor-carrier.ts';
 import type { FurnitureArt } from './furniture/furniture-art.ts';
@@ -46,6 +47,7 @@ const sortByDepth = (sprites: readonly Sprite[]): readonly Sprite[] =>
 export class RoomScene {
   readonly floorCarrier: FloorCarrier;
   readonly wallCarrier: WallCarrier;
+  readonly companionCarrier: CompanionCarrier;
   readonly #room: Room;
   readonly #artSource: ArtSource;
   readonly #onChange: () => void;
@@ -83,6 +85,7 @@ export class RoomScene {
     this.wallCarrier = new WallCarrier(room, this.#wallFurniture);
     this.#scenery = new WindowScenery(room, artSource.loadLandscapes, () => this.#refresh());
     this.#avatars = new AvatarCast(room, artSource, onChange);
+    this.companionCarrier = new CompanionCarrier({ room, cast: this.#avatars, onChange: () => this.#refresh() });
     room.subscribe((change) => this.#follow(change));
     void this.#loadPatterns();
   }
@@ -135,10 +138,14 @@ export class RoomScene {
   }
 
   pointAt(point: Point | undefined): void {
-    const isCarrying = this.floorCarrier.carriedId !== undefined || this.wallCarrier.carriedId !== undefined;
+    const { companionCarrier, floorCarrier, wallCarrier } = this;
+    const hasCargo = floorCarrier.carriedId !== undefined || wallCarrier.carriedId !== undefined;
+    const isCarrying = hasCargo || companionCarrier.isCarrying;
+    const tile = point && findTile(point, this.#room.stackingMap);
     this.#moveCursor(point && !isCarrying ? this.findWalkTile(point) : undefined);
-    this.floorCarrier.pointAt(point && findTile(point, this.#room.stackingMap));
-    this.wallCarrier.pointAt(point);
+    floorCarrier.pointAt(tile);
+    companionCarrier.pointAt(tile);
+    wallCarrier.pointAt(point);
   }
 
   update(now: number): void {
@@ -198,7 +205,7 @@ export class RoomScene {
   #arrangeLayers({ doorway, interior }: RoomSurfaces): readonly SceneLayer[] {
     const doorwaySprites: Sprite[] = [];
     const interiorSprites = [...this.#floorFurniture.sprites, ...this.#wallFurniture.sprites, ...this.#placeCursor()];
-    for (const { position, sprites } of this.#avatars.actors) {
+    for (const { position, sprites } of this.#avatars.members) {
       (this.#isInDoorway(position) ? doorwaySprites : interiorSprites).push(...sprites);
     }
     return [

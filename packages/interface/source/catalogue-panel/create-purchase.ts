@@ -15,7 +15,7 @@ interface PurchaseDetails {
   readonly request: string;
 }
 
-interface OngoingPurchase {
+export interface OngoingPurchase {
   readonly stage: Accessor<PurchaseStage>;
   readonly notice: Accessor<string>;
   readonly start: (quantity: number) => void;

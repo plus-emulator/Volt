@@ -41,6 +41,10 @@ import type {
   NamedPlayer,
   Permission,
   SavedFigure,
+  PetPart,
+  OwnedPet,
+  OwnedBot,
+  Breed,
   IncomingPacket,
 } from './incoming-packets.ts';
 
@@ -272,6 +276,40 @@ const readSavedFigure = (reader: PacketReader): SavedFigure => ({
   slot: reader.readInteger(),
   figure: reader.readString(),
   gender: reader.readString(),
+});
+
+const readPetPart = (reader: PacketReader): PetPart => ({
+  layerNumber: reader.readInteger(),
+  partNumber: reader.readInteger(),
+  paletteNumber: reader.readInteger(),
+});
+
+const readOwnedPet = (reader: PacketReader): OwnedPet => ({
+  id: reader.readInteger(),
+  name: reader.readString(),
+  typeId: reader.readInteger(),
+  paletteNumber: reader.readInteger(),
+  color: reader.readString(),
+  breedNumber: reader.readInteger(),
+  parts: reader.readList(readPetPart),
+  level: reader.readInteger(),
+  rarity: reader.readInteger(),
+});
+
+const readOwnedBot = (reader: PacketReader): OwnedBot => ({
+  id: reader.readInteger(),
+  name: reader.readString(),
+  motto: reader.readString(),
+  gender: reader.readString(),
+  figure: reader.readString(),
+});
+
+const readBreed = (reader: PacketReader): Breed => ({
+  typeId: reader.readInteger(),
+  breedNumber: reader.readInteger(),
+  paletteNumber: reader.readInteger(),
+  isSellable: reader.readBoolean(),
+  isRare: reader.readBoolean(),
 });
 
 type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
@@ -746,7 +784,7 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
         isReserved: reader.readBoolean(),
         respectsReceived: reader.readInteger(),
         respectsLeft: reader.readInteger(),
-        petRespectsLeft: reader.readInteger(),
+        scratchesLeft: reader.readInteger(),
       }),
     ],
 
@@ -1061,5 +1099,94 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
         savedFigures: reader.readList(readSavedFigure),
       }),
     ],
+
+    [
+      3863,
+      (reader) => ({
+        kind: 'petsListed',
+        pageCount: reader.readInteger(),
+        pageNumber: reader.readInteger(),
+        pets: reader.readList(readOwnedPet),
+      }),
+    ],
+
+    [1874, (reader) => ({ kind: 'petAdded', pet: readOwnedPet(reader), isNew: reader.readBoolean() })],
+
+    [700, (reader) => ({ kind: 'petRemoved', petId: reader.readInteger() })],
+
+    [3725, (reader) => ({ kind: 'botsListed', bots: reader.readList(readOwnedBot) })],
+
+    [3787, (reader) => ({ kind: 'petPlacementRefused', reason: reader.readInteger() })],
+
+    [
+      386,
+      (reader) => ({
+        kind: 'petDescribed',
+        id: reader.readInteger(),
+        name: reader.readString(),
+        level: reader.readInteger(),
+        highestLevel: reader.readInteger(),
+        experience: reader.readInteger(),
+        experienceGoal: reader.readInteger(),
+        energy: reader.readInteger(),
+        fullEnergy: reader.readInteger(),
+        happiness: reader.readInteger(),
+        fullHappiness: reader.readInteger(),
+        scratches: reader.readInteger(),
+        ownerId: reader.readInteger(),
+        ageInDays: reader.readInteger(),
+        ownerName: reader.readString(),
+        breedNumber: reader.readInteger(),
+        hasSaddle: reader.readBoolean(),
+        isRidden: reader.readBoolean(),
+        skillLevels: reader.readList((entry) => entry.readInteger()),
+        ridingPolicy: reader.readInteger(),
+        canBreed: reader.readBoolean(),
+        canHarvest: reader.readBoolean(),
+        canRevive: reader.readBoolean(),
+        rarity: reader.readInteger(),
+        fullWellbeing: reader.readInteger(),
+        wellbeing: reader.readInteger(),
+        growth: reader.readInteger(),
+        hasBreedingPermission: reader.readBoolean(),
+      }),
+    ],
+
+    [
+      2932,
+      (reader) => ({
+        kind: 'petGainedExperience',
+        petId: reader.readInteger(),
+        roomIndex: reader.readInteger(),
+        amount: reader.readInteger(),
+      }),
+    ],
+
+    [
+      903,
+      (reader) => ({
+        kind: 'petTricksListed',
+        petId: reader.readInteger(),
+        tricks: reader.readList((entry) => entry.readInteger()),
+        learnedTricks: reader.readList((entry) => entry.readInteger()),
+      }),
+    ],
+
+    [
+      3667,
+      (reader) => ({
+        kind: 'botSettingDescribed',
+        botId: reader.readInteger(),
+        setting: reader.readInteger(),
+        value: reader.readString(),
+      }),
+    ],
+
+    [
+      2154,
+      (reader) => ({ kind: 'breedsListed', productCode: reader.readString(), breeds: reader.readList(readBreed) }),
+    ],
+
+    [1133, (reader) => ({ kind: 'petNameChecked', reason: reader.readInteger(), detail: reader.readString() })],
   ],
 );

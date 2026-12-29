@@ -1,0 +1,26 @@
+@layer components {
+  .order {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-inline-size: 0;
+    min-block-size: 0;
+    overflow-y: auto;
+  }
+
+  .breeds {
+    flex: 1;
+    min-block-size: 6.5rem;
+    border-radius: 0.25rem;
+    background: var(--color-bubble);
+  }
+
+  .colors {
+    flex: none;
+    max-block-size: 4rem;
+    padding: 0.1875rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}

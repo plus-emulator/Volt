@@ -202,6 +202,36 @@
       "slot": "integer",
       "figure": "string",
       "gender": "string"
+    },
+    "PetPart": {
+      "layerNumber": "integer",
+      "partNumber": "integer",
+      "paletteNumber": "integer"
+    },
+    "OwnedPet": {
+      "id": "integer",
+      "name": "string",
+      "typeId": "integer",
+      "paletteNumber": "integer",
+      "color": "string",
+      "breedNumber": "integer",
+      "parts": "PetPart[]",
+      "level": "integer",
+      "rarity": "integer"
+    },
+    "OwnedBot": {
+      "id": "integer",
+      "name": "string",
+      "motto": "string",
+      "gender": "string",
+      "figure": "string"
+    },
+    "Breed": {
+      "typeId": "integer",
+      "breedNumber": "integer",
+      "paletteNumber": "integer",
+      "isSellable": "boolean",
+      "isRare": "boolean"
     }
   },
   "incoming": {
@@ -765,7 +795,7 @@
         "isReserved": "boolean",
         "respectsReceived": "integer",
         "respectsLeft": "integer",
-        "petRespectsLeft": "integer"
+        "scratchesLeft": "integer"
       }
     },
     "roomDescribed": {
@@ -1154,6 +1184,109 @@
       "fields": {
         "reserved": "integer",
         "savedFigures": "SavedFigure[]"
+      }
+    },
+    "petsListed": {
+      "header": 3863,
+      "fields": {
+        "pageCount": "integer",
+        "pageNumber": "integer",
+        "pets": "OwnedPet[]"
+      }
+    },
+    "petAdded": {
+      "header": 1874,
+      "fields": {
+        "pet": "OwnedPet",
+        "isNew": "boolean"
+      }
+    },
+    "petRemoved": {
+      "header": 700,
+      "fields": {
+        "petId": "integer"
+      }
+    },
+    "botsListed": {
+      "header": 3725,
+      "fields": {
+        "bots": "OwnedBot[]"
+      }
+    },
+    "petPlacementRefused": {
+      "header": 3787,
+      "fields": {
+        "reason": "integer"
+      }
+    },
+    "petDescribed": {
+      "header": 386,
+      "fields": {
+        "id": "integer",
+        "name": "string",
+        "level": "integer",
+        "highestLevel": "integer",
+        "experience": "integer",
+        "experienceGoal": "integer",
+        "energy": "integer",
+        "fullEnergy": "integer",
+        "happiness": "integer",
+        "fullHappiness": "integer",
+        "scratches": "integer",
+        "ownerId": "integer",
+        "ageInDays": "integer",
+        "ownerName": "string",
+        "breedNumber": "integer",
+        "hasSaddle": "boolean",
+        "isRidden": "boolean",
+        "skillLevels": "integer[]",
+        "ridingPolicy": "integer",
+        "canBreed": "boolean",
+        "canHarvest": "boolean",
+        "canRevive": "boolean",
+        "rarity": "integer",
+        "fullWellbeing": "integer",
+        "wellbeing": "integer",
+        "growth": "integer",
+        "hasBreedingPermission": "boolean"
+      }
+    },
+    "petGainedExperience": {
+      "header": 2932,
+      "fields": {
+        "petId": "integer",
+        "roomIndex": "integer",
+        "amount": "integer"
+      }
+    },
+    "petTricksListed": {
+      "header": 903,
+      "fields": {
+        "petId": "integer",
+        "tricks": "integer[]",
+        "learnedTricks": "integer[]"
+      }
+    },
+    "botSettingDescribed": {
+      "header": 3667,
+      "fields": {
+        "botId": "integer",
+        "setting": "integer",
+        "value": "string"
+      }
+    },
+    "breedsListed": {
+      "header": 2154,
+      "fields": {
+        "productCode": "string",
+        "breeds": "Breed[]"
+      }
+    },
+    "petNameChecked": {
+      "header": 1133,
+      "fields": {
+        "reason": "integer",
+        "detail": "string"
       }
     }
   },
@@ -1771,6 +1904,87 @@
         "slot": "integer",
         "figure": "string",
         "gender": "string"
+      }
+    },
+    "requestPets": {
+      "header": 3145,
+      "fields": {}
+    },
+    "requestBots": {
+      "header": 1160,
+      "fields": {}
+    },
+    "placePet": {
+      "header": 1054,
+      "fields": {
+        "petId": "integer",
+        "x": "integer",
+        "y": "integer"
+      }
+    },
+    "pickUpPet": {
+      "header": 1687,
+      "fields": {
+        "petId": "integer"
+      }
+    },
+    "requestPetCondition": {
+      "header": 3312,
+      "fields": {
+        "petId": "integer"
+      }
+    },
+    "requestPetTricks": {
+      "header": 3099,
+      "fields": {
+        "petId": "integer"
+      }
+    },
+    "scratchPet": {
+      "header": 2081,
+      "fields": {
+        "petId": "integer"
+      }
+    },
+    "placeBot": {
+      "header": 3625,
+      "fields": {
+        "botId": "integer",
+        "x": "integer",
+        "y": "integer"
+      }
+    },
+    "pickUpBot": {
+      "header": 486,
+      "fields": {
+        "botId": "integer"
+      }
+    },
+    "requestBotSetting": {
+      "header": 1871,
+      "fields": {
+        "botId": "integer",
+        "setting": "integer"
+      }
+    },
+    "changeBotSetting": {
+      "header": 1465,
+      "fields": {
+        "botId": "integer",
+        "setting": "integer",
+        "value": "string"
+      }
+    },
+    "requestBreeds": {
+      "header": 1113,
+      "fields": {
+        "productCode": "string"
+      }
+    },
+    "checkPetName": {
+      "header": 1213,
+      "fields": {
+        "name": "string"
       }
     }
   }

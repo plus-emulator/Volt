@@ -20,7 +20,7 @@ export const createFigureControls = ({ artSources, closet, player, session }: Fi
     return {
       loadGarmentImage: art.loadGarmentImage,
       loadTurnedFigure: art.loadTurnedFigure,
-      loadFigureImage: ({ figure }) => art.loadFigureImage(figure),
+      loadFigureImage: art.loadFigureImage,
       releaseOldArt: () => art.leaveRoom(),
     };
   },

@@ -1,4 +1,5 @@
 import type { Avatar, Expression, Position, Room, RoomChange, Speech } from '@volt/world';
+import type { Sprite } from '../sprite.ts';
 import { AvatarActor } from './avatar-actor.ts';
 import type { AvatarEffect } from './avatar-effect.ts';
 import type { AvatarMarks } from './avatar-marks.ts';
@@ -17,6 +18,21 @@ export interface AvatarArtSource {
   readonly loadFigureArt: (equippedFigure: EquippedFigure) => Promise<FigureArt | undefined>;
 }
 
+interface CastMember {
+  readonly position: Position;
+  readonly sprites: readonly Sprite[];
+}
+
+const PREVIEW_OPACITY = 0.5;
+
+const fade = ({ position, sprites }: CastMember): CastMember => ({
+  position,
+  sprites: sprites.map((sprite) => ({
+    ...sprite,
+    images: sprite.images.map((image) => ({ ...image, alpha: image.alpha * PREVIEW_OPACITY })),
+  })),
+});
+
 const isSameFigure = (first: EquippedFigure, second: EquippedFigure): boolean =>
   first.figure === second.figure &&
   first.carriedItemId === second.carriedItemId &&
@@ -28,6 +44,7 @@ export class AvatarCast {
   readonly #onChange: () => void;
   readonly #actors = new Map<number, AvatarActor | PetActor>();
   #marks: AvatarMarks = new Map();
+  #preview: Avatar | undefined;
 
   constructor(room: Room, artSource: AvatarArtSource, onChange: () => void) {
     this.#room = room;
@@ -36,8 +53,8 @@ export class AvatarCast {
     void this.#loadMarks();
   }
 
-  get actors(): IteratorObject<AvatarActor | PetActor> {
-    return this.#actors.values();
+  get members(): IteratorObject<CastMember> {
+    return this.#actors.values().map((actor) => (actor.avatar === this.#preview ? fade(actor) : actor));
   }
 
   get nextChangeAt(): number {
@@ -48,6 +65,12 @@ export class AvatarCast {
 
   locate(roomIndex: number): Position | undefined {
     return this.#actors.get(roomIndex)?.position;
+  }
+
+  showPreview(preview: Avatar | undefined): void {
+    const { roomIndex } = preview ?? this.#preview ?? {};
+    this.#preview = preview;
+    if (roomIndex !== undefined) this.#followAvatar(roomIndex);
   }
 
   follow(change: RoomChange): void {
@@ -69,7 +92,7 @@ export class AvatarCast {
   }
 
   #followAvatar(roomIndex: number): void {
-    const avatar = this.#room.avatars.get(roomIndex);
+    const avatar = this.#preview?.roomIndex === roomIndex ? this.#preview : this.#room.avatars.get(roomIndex);
     if (!avatar) {
       this.#actors.delete(roomIndex);
       return;
