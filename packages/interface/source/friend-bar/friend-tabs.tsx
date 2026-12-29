@@ -27,6 +27,9 @@ export const FriendTabs = (props: FriendTabsProps) => {
   const [wantedPosition, setWantedPosition] = createSignal(0);
   const lastPosition = () => Math.max(0, onlineFriends().length + 1 - props.capacity);
   const position = () => Math.min(wantedPosition(), lastPosition());
+  const shownFriends = () => onlineFriends().slice(position(), position() + props.capacity);
+  const finderSlots = () =>
+    position() === lastPosition() ? Array.from({ length: Math.max(1, props.capacity - shownFriends().length) }) : [];
   const turn = (tabCount: number): void => {
     setWantedPosition(Math.max(0, Math.min(position() + tabCount, lastPosition())));
   };
@@ -34,11 +37,14 @@ export const FriendTabs = (props: FriendTabsProps) => {
   return (
     <div class={styles['tabs']}>
       <Show when={lastPosition() > 0}>
-        <TurnArrow label="Previous friends" isDisabled={position() === 0} onPress={() => turn(-props.capacity)}>
-          ‹
-        </TurnArrow>
+        <TurnArrow
+          side="previous"
+          label="Previous friends"
+          isDisabled={position() === 0}
+          onPress={() => turn(-props.capacity)}
+        />
       </Show>
-      <For each={onlineFriends().slice(position(), position() + props.capacity)} keyed={({ id }) => id}>
+      <For each={shownFriends()} keyed={({ id }) => id}>
         {(friend) => (
           <FriendTab
             {...props}
@@ -48,13 +54,16 @@ export const FriendTabs = (props: FriendTabsProps) => {
           />
         )}
       </For>
-      <Show when={position() === lastPosition()}>
-        <FindFriendsTab onPress={props.onFindFriends} />
-      </Show>
+      <For each={finderSlots()} keyed={false}>
+        {() => <FindFriendsTab onPress={props.onFindFriends} />}
+      </For>
       <Show when={lastPosition() > 0}>
-        <TurnArrow label="Next friends" isDisabled={position() === lastPosition()} onPress={() => turn(props.capacity)}>
-          ›
-        </TurnArrow>
+        <TurnArrow
+          side="next"
+          label="Next friends"
+          isDisabled={position() === lastPosition()}
+          onPress={() => turn(props.capacity)}
+        />
       </Show>
     </div>
   );

@@ -5,9 +5,10 @@
     inset-inline: 0;
     display: flex;
     gap: 0.5rem;
+    align-items: start;
     box-sizing: content-box;
     block-size: var(--size-bar);
-    padding-inline: calc(var(--edge-start) + 0.75rem) calc(var(--edge-end) + 0.75rem);
+    padding-inline: var(--edge-start) var(--edge-end);
     padding-block-end: env(safe-area-inset-bottom);
     border-block-start: 0.125rem solid var(--color-bar-edge);
     background: var(--color-bar);
@@ -20,6 +21,14 @@
     }
 
     @media (height < 16rem) {
+      display: none;
+    }
+  }
+
+  .buttons {
+    display: contents;
+
+    &[hidden] {
       display: none;
     }
   }

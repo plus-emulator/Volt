@@ -3,6 +3,7 @@
     flex: 1;
     display: flex;
     gap: 0.5rem;
+    align-items: start;
     justify-content: end;
     min-inline-size: 6.125rem;
     contain: inline-size;

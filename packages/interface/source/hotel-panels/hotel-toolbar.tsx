@@ -61,7 +61,21 @@ export const HotelToolbar = (props: HotelToolbarProps) => {
       <Show when={isInRoom()}>
         <RoomPanelButtons {...props} />
       </Show>
-      <Toolbar>
+      <Toolbar
+        end={
+          <FriendBar
+            {...props}
+            controls={props.friends}
+            phase={props.visit.phase}
+            loadPortrait={props.view.loadPortrait}
+            onOpenProfile={props.profile.open}
+          >
+            <PanelButton name="friends" title="Friends" toggles={props}>
+              <FriendRequestCount controls={props.friends} />
+            </PanelButton>
+          </FriendBar>
+        }
+      >
         <Show when={props.visit.phase !== 'outside'}>
           <ToolbarButton
             icon={<ArtIcon name="hotel-view" title="Leave the room" />}
@@ -88,17 +102,6 @@ export const HotelToolbar = (props: HotelToolbarProps) => {
         <TargetedOfferButton controls={props.shop.targeted} />
         <ContributedButtons button={ToolbarButton} buttons={props.contributions.toolbarButtons} />
         <StaffButton player={props.player} staff={props.staff} />
-        <FriendBar
-          {...props}
-          controls={props.friends}
-          phase={props.visit.phase}
-          loadPortrait={props.view.loadPortrait}
-          onOpenProfile={props.profile.open}
-        >
-          <PanelButton name="friends" title="Friends" toggles={props}>
-            <FriendRequestCount controls={props.friends} />
-          </PanelButton>
-        </FriendBar>
       </Toolbar>
     </>
   );
