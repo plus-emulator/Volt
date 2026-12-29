@@ -7,7 +7,7 @@ import {
   JOIN_REFUSALS,
   MEMBER_REFUSALS,
 } from './group-refusals.ts';
-import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { createApplier } from './packet-appliers.ts';
 import { readBadgeKit, readGroupDetails, readGroupManagement, readGroupPage, readMemberPage } from './read-group.ts';
 
 export interface GroupsWorld {
@@ -22,7 +22,7 @@ const SUCCEEDED = 0;
 const announce = ({ announcements }: GroupsWorld, news: GroupNews | undefined, name = ''): void =>
   announcements.add({ kind: 'group', news: news ?? 'unavailable', name });
 
-const GROUPS_PACKET_APPLIERS: PacketAppliers<GroupsWorld> = {
+export const applyGroupsPacket = createApplier<GroupsWorld>({
   groupDescribed: ({ groups, openGroup }, packet) => {
     groups.addBadges([[packet.id, packet.badge]]);
     const details = readGroupDetails(packet);
@@ -60,10 +60,4 @@ const GROUPS_PACKET_APPLIERS: PacketAppliers<GroupsWorld> = {
     announce(world, result === SUCCEEDED ? 'invitationSent' : INVITATION_REFUSALS[result]),
   groupInvitationPolicyShown: ({ groups }, { policy }) =>
     groups.chooseInvitationPolicy(GROUP_INVITATION_POLICIES[policy] ?? 'friends'),
-};
-
-export const applyGroupsPacket = <Kind extends keyof PacketByKind>(
-  world: GroupsWorld,
-  kind: Kind,
-  packet: PacketByKind[Kind],
-): void => GROUPS_PACKET_APPLIERS[kind]?.(world, packet, performance.now());
+});

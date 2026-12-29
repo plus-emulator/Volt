@@ -1,10 +1,10 @@
 import type { NameVerdict, Player } from '@volt/world';
-import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { createApplier } from './packet-appliers.ts';
 
 const IGNORED = 1;
 const NAME_VERDICTS: Readonly<Record<number, NameVerdict>> = { 0: 'free', 2: 'short', 3: 'long', 5: 'taken' };
 
-const PLAYER_PACKET_APPLIERS: PacketAppliers<Player> = {
+export const applyPlayerPacket = createApplier<Player>({
   playerDescribed: (player, details) => player.describe(details),
   permissionsListed: (player, { clubLevel, permissions }) => {
     player.changeClubLevel(clubLevel);
@@ -19,10 +19,4 @@ const PLAYER_PACKET_APPLIERS: PacketAppliers<Player> = {
     if (outcome === IGNORED) player.ignore(accountId);
     else player.stopIgnoring(accountId);
   },
-};
-
-export const applyPlayerPacket = <Kind extends keyof PacketByKind>(
-  player: Player,
-  kind: Kind,
-  packet: PacketByKind[Kind],
-): void => PLAYER_PACKET_APPLIERS[kind]?.(player, packet, performance.now());
+});

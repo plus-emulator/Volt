@@ -1,6 +1,6 @@
 import type { Snowstorm } from '@volt/world';
 import { addSeconds } from './add-seconds.ts';
-import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { createApplier } from './packet-appliers.ts';
 import { readMatchRanking, readWeeklyRanking } from './read-match-ranking.ts';
 import {
   readArenaPlan,
@@ -13,7 +13,7 @@ import {
 
 const AVAILABLE = 0;
 
-const SNOWSTORM_PACKET_APPLIERS: PacketAppliers<Snowstorm> = {
+export const applySnowstormPacket = createApplier<Snowstorm>({
   snowstormDescribed: (snowstorm, { blockedSeconds, matchesLeft, status }, now) =>
     snowstorm.learn({ isAvailable: status === AVAILABLE, blockedUntil: addSeconds(now, blockedSeconds), matchesLeft }),
   matchesCounted: (snowstorm, { matchesLeft }) => snowstorm.learn({ matchesLeft, refusal: undefined }),
@@ -51,10 +51,4 @@ const SNOWSTORM_PACKET_APPLIERS: PacketAppliers<Snowstorm> = {
   weeklyScoresListed: (snowstorm, scores) => snowstorm.learn({ ranking: readWeeklyRanking('everyone', scores) }),
   weeklyFriendScoresListed: (snowstorm, scores) => snowstorm.learn({ ranking: readWeeklyRanking('friends', scores) }),
   weeklyGroupScoresListed: (snowstorm, scores) => snowstorm.learn({ ranking: readWeeklyRanking('groups', scores) }),
-};
-
-export const applySnowstormPacket = <Kind extends keyof PacketByKind>(
-  snowstorm: Snowstorm,
-  kind: Kind,
-  packet: PacketByKind[Kind],
-): void => SNOWSTORM_PACKET_APPLIERS[kind]?.(snowstorm, packet, performance.now());
+});

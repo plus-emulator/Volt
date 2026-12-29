@@ -1,6 +1,6 @@
 import type { RoomSettingsDescribedPacket } from '@volt/protocol';
 import type { Ownership, RoomSettings, SettingsRefusal } from '@volt/world';
-import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { createApplier } from './packet-appliers.ts';
 import {
   ACCESS_BY_NUMBER,
   FLOOD_FILTERS,
@@ -32,7 +32,7 @@ const readRoomSettings = (packet: RoomSettingsDescribedPacket): RoomSettings => 
   hasHiddenWalls: packet.wallHiding === 1,
 });
 
-const OWNERSHIP_PACKET_APPLIERS: PacketAppliers<Ownership> = {
+export const applyOwnershipPacket = createApplier<Ownership>({
   roomSettingsDescribed: (ownership, packet) => ownership.describe(readRoomSettings(packet)),
   roomSettingsSaved: (ownership) => ownership.confirmSave(),
   roomSettingsRefused: (ownership, { detail }) => ownership.refuseSave(REFUSALS_BY_DETAIL[detail] ?? 'rejected'),
@@ -43,10 +43,4 @@ const OWNERSHIP_PACKET_APPLIERS: PacketAppliers<Ownership> = {
   banLifted: (ownership, { accountId }) => ownership.liftBan(accountId),
   occupiedTilesListed: (ownership, { tiles }) => ownership.listOccupiedTiles(tiles),
   filteredWordsListed: (ownership, { words }) => ownership.listFilteredWords(words),
-};
-
-export const applyOwnershipPacket = <Kind extends keyof PacketByKind>(
-  ownership: Ownership,
-  kind: Kind,
-  packet: PacketByKind[Kind],
-): void => OWNERSHIP_PACKET_APPLIERS[kind]?.(ownership, packet, performance.now());
+});

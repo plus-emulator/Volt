@@ -13,7 +13,7 @@ import {
   RELATIONSHIPS,
 } from '@volt/world';
 import { addSeconds } from './add-seconds.ts';
-import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { createApplier } from './packet-appliers.ts';
 
 export interface FriendsWorld {
   readonly announcements: Announcements;
@@ -84,7 +84,7 @@ const describeFriend = (world: FriendsWorld, entry: FriendEntry): void => {
   world.friends.describe([friend]);
 };
 
-const FRIENDS_PACKET_APPLIERS: PacketAppliers<FriendsWorld> = {
+export const applyFriendsPacket = createApplier<FriendsWorld>({
   friendLimits: ({ friends }, { categories, limit }) => {
     friends.limit(limit);
     friends.listCategories(categories);
@@ -142,10 +142,4 @@ const FRIENDS_PACKET_APPLIERS: PacketAppliers<FriendsWorld> = {
       sentAt: Date.now(),
       refusal: undefined,
     }),
-};
-
-export const applyFriendsPacket = <Kind extends keyof PacketByKind>(
-  world: FriendsWorld,
-  kind: Kind,
-  packet: PacketByKind[Kind],
-): void => FRIENDS_PACKET_APPLIERS[kind]?.(world, packet, performance.now());
+});

@@ -1,6 +1,6 @@
 import { Inventory, type TransactionKind, type WiredChests } from '@volt/world';
 import { addSeconds } from './add-seconds.ts';
-import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { createApplier } from './packet-appliers.ts';
 import { openTradeSide, readTradeSide } from './read-trade-side.ts';
 import { readTradedFurniture } from './read-traded-furniture.ts';
 
@@ -16,7 +16,7 @@ const ONE_CHEST = 0;
 const findStored = ({ content: { chest } }: WiredChests, furnitureId: number): Inventory | undefined =>
   chest?.kind === 'furniture' && chest.furnitureId === furnitureId ? chest.stored : undefined;
 
-const WIRED_CHESTS_PACKET_APPLIERS: PacketAppliers<WiredChests> = {
+export const applyWiredChestsPacket = createApplier<WiredChests>({
   chestCreditsCounted: (chests, { credits, furnitureId, isUpdate }) => {
     if (isUpdate && chests.content.chest?.furnitureId !== furnitureId) return;
     chests.show({ chest: { kind: 'credits', furnitureId, credits } });
@@ -76,10 +76,4 @@ const WIRED_CHESTS_PACKET_APPLIERS: PacketAppliers<WiredChests> = {
     chests.show(
       isSaved ? { news: { kind: 'contractSaved' }, contract: undefined } : { news: { kind: 'contractRefused' } },
     ),
-};
-
-export const applyWiredChestsPacket = <Kind extends keyof PacketByKind>(
-  chests: WiredChests,
-  kind: Kind,
-  packet: PacketByKind[Kind],
-): void => WIRED_CHESTS_PACKET_APPLIERS[kind]?.(chests, packet, performance.now());
+});

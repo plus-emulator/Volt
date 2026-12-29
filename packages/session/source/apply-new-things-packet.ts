@@ -1,6 +1,6 @@
 import type { Badges, NewThingKind, NewThings } from '@volt/world';
 import { NEW_THING_CATEGORIES } from './new-thing-categories.ts';
-import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { createApplier } from './packet-appliers.ts';
 
 interface NewThingsWorld {
   readonly badges: Badges;
@@ -12,7 +12,7 @@ const KINDS: readonly NewThingKind[] = ['furniture', 'pet', 'bot', 'badge', 'hab
 const findKind = (category: number): NewThingKind | undefined =>
   KINDS.find((kind) => NEW_THING_CATEGORIES[kind].includes(category));
 
-const NEW_THINGS_PACKET_APPLIERS: PacketAppliers<NewThingsWorld> = {
+export const applyNewThingsPacket = createApplier<NewThingsWorld>({
   newThingsArrived: ({ newThings }, { categories }) => {
     for (const { category, ids } of categories) {
       const kind = findKind(category);
@@ -31,10 +31,4 @@ const NEW_THINGS_PACKET_APPLIERS: PacketAppliers<NewThingsWorld> = {
   inventoryRemoved: ({ newThings }, { furnitureId }) => newThings.remove('furniture', [furnitureId]),
   inventoryBatchRemoved: ({ newThings }, { furnitureIds }) => newThings.remove('furniture', furnitureIds),
   petRemoved: ({ newThings }, { petId }) => newThings.remove('pet', [petId]),
-};
-
-export const applyNewThingsPacket = <Kind extends keyof PacketByKind>(
-  world: NewThingsWorld,
-  kind: Kind,
-  packet: PacketByKind[Kind],
-): void => NEW_THINGS_PACKET_APPLIERS[kind]?.(world, packet, performance.now());
+});

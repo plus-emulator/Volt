@@ -6,7 +6,7 @@ import {
   type Progress,
   type ProgressNews,
 } from '@volt/world';
-import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { createApplier, type PacketByKind } from './packet-appliers.ts';
 import { readRankingScope } from './ranking-scope.ts';
 import {
   readDailyTask,
@@ -35,7 +35,7 @@ const countTrackRewards = ({ progress }: ProgressWorld, trackId: string): number
   return track ? countReadyRewards(track) : 0;
 };
 
-const PROGRESS_PACKET_APPLIERS: PacketAppliers<ProgressWorld> = {
+export const applyProgressPacket = createApplier<ProgressWorld>({
   achievementsListed: ({ progress }, { achievements }) => progress.listAchievements(achievements),
   achievementChanged: ({ progress }, { achievement }) => progress.changeAchievement(achievement),
   achievementScoreChanged: ({ progress }, { score }) => progress.changeAchievementScore(score),
@@ -93,10 +93,4 @@ const PROGRESS_PACKET_APPLIERS: PacketAppliers<ProgressWorld> = {
   earningsClaimed: (world, { isPaid }) => {
     if (!isPaid) announce(world, 'claimRefused');
   },
-};
-
-export const applyProgressPacket = <Kind extends keyof PacketByKind>(
-  world: ProgressWorld,
-  kind: Kind,
-  packet: PacketByKind[Kind],
-): void => PROGRESS_PACKET_APPLIERS[kind]?.(world, packet, performance.now());
+});

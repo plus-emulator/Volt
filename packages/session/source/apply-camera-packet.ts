@@ -1,10 +1,10 @@
 import type { Camera } from '@volt/world';
-import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { createApplier } from './packet-appliers.ts';
 import { readPhotoReply } from './read-photo-reply.ts';
 
 const DUCKETS = 0;
 
-const CAMERA_PACKET_APPLIERS: PacketAppliers<Camera> = {
+export const applyCameraPacket = createApplier<Camera>({
   cameraPriced: (camera, { posterCredits, posterPoints, publishingPoints }) =>
     camera.describePrices({
       poster: { credits: posterCredits, points: posterPoints, pointsType: DUCKETS },
@@ -20,10 +20,4 @@ const CAMERA_PACKET_APPLIERS: PacketAppliers<Camera> = {
   alertShown: (camera) => camera.announce({ kind: 'posterRefused' }),
   publishingAnswered: (camera, { isPublished, secondsToWait }) =>
     camera.announce(isPublished ? { kind: 'published' } : { kind: 'publishingRefused', secondsToWait }),
-};
-
-export const applyCameraPacket = <Kind extends keyof PacketByKind>(
-  camera: Camera,
-  kind: Kind,
-  packet: PacketByKind[Kind],
-): void => CAMERA_PACKET_APPLIERS[kind]?.(camera, packet, performance.now());
+});

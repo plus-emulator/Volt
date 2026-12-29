@@ -1,5 +1,5 @@
 import type { Announcements, BlockList, Quizzes, Reports, ReportVerdict } from '@volt/world';
-import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { createApplier } from './packet-appliers.ts';
 
 export interface SafetyWorld {
   readonly announcements: Announcements;
@@ -14,7 +14,7 @@ const VERDICTS_BY_NUMBER: ReadonlyMap<number, ReportVerdict> = new Map([
   [2, 'abusive'],
 ]);
 
-const SAFETY_PACKET_APPLIERS: PacketAppliers<SafetyWorld> = {
+export const applySafetyPacket = createApplier<SafetyWorld>({
   reportTopicsListed: ({ reports }, { groups }) => reports.listTopics(groups),
   ownReportsListed: ({ announcements, reports }, packet) => {
     const [waiting] = packet.reports;
@@ -34,10 +34,4 @@ const SAFETY_PACKET_APPLIERS: PacketAppliers<SafetyWorld> = {
     if (outcome === BLOCKED) blockList.block(accountId);
     else blockList.unblock(accountId);
   },
-};
-
-export const applySafetyPacket = <Kind extends keyof PacketByKind>(
-  world: SafetyWorld,
-  kind: Kind,
-  packet: PacketByKind[Kind],
-): void => SAFETY_PACKET_APPLIERS[kind]?.(world, packet, performance.now());
+});

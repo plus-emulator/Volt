@@ -8,7 +8,7 @@ import type {
   WiredRewardResult,
 } from '@volt/world';
 import { PLACEMENT_TOPIC } from './apply-room-packet.ts';
-import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { createApplier } from './packet-appliers.ts';
 
 export interface AnnouncementsWorld {
   readonly announcements: Announcements;
@@ -49,7 +49,7 @@ const readNotice = (topic: string, texts: ReadonlyMap<string, string>): Announce
       });
 };
 
-const ANNOUNCEMENTS_PACKET_APPLIERS: PacketAppliers<AnnouncementsWorld> = {
+export const applyAnnouncementsPacket = createApplier<AnnouncementsWorld>({
   alertShown: ({ announcements, conversations }, { text }) => {
     if (!conversations.refuseWaiting({ reason: 'rejected', detail: text })) announcements.add(writeMessage({ text }));
   },
@@ -76,10 +76,4 @@ const ANNOUNCEMENTS_PACKET_APPLIERS: PacketAppliers<AnnouncementsWorld> = {
   wiredRewardGiven: ({ announcements }, { result }) =>
     announcements.add({ kind: 'wiredReward', result: REWARD_RESULTS.get(result) ?? 'unavailable' }),
   achievementReached: ({ announcements }, { badgeCode }) => announcements.add({ kind: 'achieved', badgeCode }),
-};
-
-export const applyAnnouncementsPacket = <Kind extends keyof PacketByKind>(
-  world: AnnouncementsWorld,
-  kind: Kind,
-  packet: PacketByKind[Kind],
-): void => ANNOUNCEMENTS_PACKET_APPLIERS[kind]?.(world, packet, performance.now());
+});

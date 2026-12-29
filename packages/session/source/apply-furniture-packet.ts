@@ -16,7 +16,7 @@ import {
 } from '@volt/world';
 import { applyRoll } from './apply-roll.ts';
 import { applyWiredMove } from './apply-wired-move.ts';
-import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { createApplier } from './packet-appliers.ts';
 import { readGroupLook } from './read-group-look.ts';
 import { readSeedRarity } from './read-seed-rarity.ts';
 import { readWallSpot } from './wall-spot.ts';
@@ -87,7 +87,7 @@ const recolorFurniture = (room: Room, { blue, furnitureIds, green, red }: Recolo
   }
 };
 
-const FURNITURE_PACKET_APPLIERS: PacketAppliers<Room> = {
+export const applyFurniturePacket = createApplier<Room>({
   floorFurnitureListed: (room, { furniture, owners }) => {
     room.furnitureOwners.remember(owners);
     for (const entry of furniture) room.placeFloorFurniture(readFloorFurniture(entry));
@@ -127,10 +127,4 @@ const FURNITURE_PACKET_APPLIERS: PacketAppliers<Room> = {
   },
   wallFurnitureUpdated: (room, { furniture }) => room.placeWallFurniture(readWallFurniture(furniture)),
   wallFurnitureRemoved: (room, { furnitureId }) => room.removeWallFurniture(furnitureId),
-};
-
-export const applyFurniturePacket = <Kind extends keyof PacketByKind>(
-  room: Room,
-  kind: Kind,
-  packet: PacketByKind[Kind],
-): void => FURNITURE_PACKET_APPLIERS[kind]?.(room, packet, performance.now());
+});

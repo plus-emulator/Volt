@@ -1,5 +1,5 @@
 import type { WiredMenu, WiredMenuRefusal } from '@volt/world';
-import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { createApplier } from './packet-appliers.ts';
 
 const REFUSALS: ReadonlyMap<number, WiredMenuRefusal> = new Map([
   [2, 'noHolders'],
@@ -8,7 +8,7 @@ const REFUSALS: ReadonlyMap<number, WiredMenuRefusal> = new Map([
   [7, 'ownerOnly'],
 ]);
 
-const WIRED_MENU_PACKET_APPLIERS: PacketAppliers<WiredMenu> = {
+export const applyWiredMenuPacket = createApplier<WiredMenu>({
   wiredLoadMeasured: (menu, packet) =>
     menu.show({
       load: {
@@ -54,10 +54,4 @@ const WIRED_MENU_PACKET_APPLIERS: PacketAppliers<WiredMenu> = {
     }),
   wiredObjectInspected: (menu, { inspected }) => menu.show({ inspected }),
   wiredMenuRefused: (menu, { reason }) => menu.show({ refusal: REFUSALS.get(reason) ?? 'failed' }),
-};
-
-export const applyWiredMenuPacket = <Kind extends keyof PacketByKind>(
-  menu: WiredMenu,
-  kind: Kind,
-  packet: PacketByKind[Kind],
-): void => WIRED_MENU_PACKET_APPLIERS[kind]?.(menu, packet, performance.now());
+});

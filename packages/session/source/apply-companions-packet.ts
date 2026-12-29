@@ -2,7 +2,7 @@ import type { OwnedBot, OwnedPet } from '@volt/protocol';
 import type { Companions, OwnedCompanion } from '@volt/world';
 import { BOT_SETTINGS } from './bot-settings.ts';
 import { readBotSpeech } from './bot-speech.ts';
-import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { createApplier } from './packet-appliers.ts';
 import { readPetCondition } from './read-pet-condition.ts';
 import { writePetFigure } from './write-pet-figure.ts';
 
@@ -20,7 +20,7 @@ const readPet = (pet: OwnedPet): OwnedCompanion => ({
 
 const readBot = (bot: OwnedBot): OwnedCompanion => ({ ...bot, kind: 'bot', level: 0 });
 
-const COMPANIONS_PACKET_APPLIERS: PacketAppliers<Companions> = {
+export const applyCompanionsPacket = createApplier<Companions>({
   petsListed: (companions, { pets }) => companions.list('pet', pets.map(readPet)),
   petAdded: (companions, { pet }) => companions.add(readPet(pet)),
   petRemoved: (companions, { petId }) => companions.remove({ kind: 'pet', id: petId }),
@@ -35,10 +35,4 @@ const COMPANIONS_PACKET_APPLIERS: PacketAppliers<Companions> = {
   botSettingDescribed: (companions, { botId, setting, value }) => {
     if (setting === BOT_SETTINGS.speech) companions.describeSpeech(readBotSpeech(botId, value));
   },
-};
-
-export const applyCompanionsPacket = <Kind extends keyof PacketByKind>(
-  companions: Companions,
-  kind: Kind,
-  packet: PacketByKind[Kind],
-): void => COMPANIONS_PACKET_APPLIERS[kind]?.(companions, packet, performance.now());
+});

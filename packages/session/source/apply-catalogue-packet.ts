@@ -1,6 +1,6 @@
 import type { Catalogue, PurchaseRefusal, Warehouse } from '@volt/world';
 import { WAREHOUSE_MODE } from './catalogue-modes.ts';
-import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { createApplier } from './packet-appliers.ts';
 import { readCatalogueOffer } from './read-catalogue-offer.ts';
 import { readPetNameRefusal } from './read-pet-name-refusal.ts';
 
@@ -22,7 +22,7 @@ const REFUSALS_BY_NUMBER: Readonly<Record<number, PurchaseRefusal>> = {
 const chooseCatalogue = ({ catalogue, warehouse }: CatalogueWorld, mode: string): Catalogue =>
   mode === WAREHOUSE_MODE ? warehouse.stock : catalogue;
 
-const CATALOGUE_PACKET_APPLIERS: PacketAppliers<CatalogueWorld> = {
+export const applyCataloguePacket = createApplier<CatalogueWorld>({
   catalogueListed: (world, { mode, root }) => chooseCatalogue(world, mode).receiveNodes(root.children),
   cataloguePageOpened: (world, { chosenOfferId, images, layout, mode, offers, pageId, promotions, texts }) =>
     chooseCatalogue(world, mode).openPage({
@@ -48,10 +48,4 @@ const CATALOGUE_PACKET_APPLIERS: PacketAppliers<CatalogueWorld> = {
   wrappingsListed: ({ catalogue }, options) => catalogue.listWrappings(options),
   voucherAccepted: ({ catalogue }) => catalogue.answerVoucher(true),
   voucherRefused: ({ catalogue }) => catalogue.answerVoucher(false),
-};
-
-export const applyCataloguePacket = <Kind extends keyof PacketByKind>(
-  world: CatalogueWorld,
-  kind: Kind,
-  packet: PacketByKind[Kind],
-): void => CATALOGUE_PACKET_APPLIERS[kind]?.(world, packet, performance.now());
+});

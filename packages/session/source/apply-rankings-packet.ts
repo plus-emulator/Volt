@@ -1,6 +1,6 @@
 import type { Ranking as SentRanking } from '@volt/protocol';
 import type { Ranking, RankingFact, Rankings } from '@volt/world';
-import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { createApplier } from './packet-appliers.ts';
 
 const FACTS: readonly RankingFact[] = ['name', 'value', 'changedAt', 'createdAt', 'level', 'valueText'];
 const PAGE_SIZES = [10, 15, 20];
@@ -23,13 +23,7 @@ const readRanking = (sent: SentRanking): Ranking => {
   };
 };
 
-const RANKING_PACKET_APPLIERS: PacketAppliers<Rankings> = {
+export const applyRankingsPacket = createApplier<Rankings>({
   rankingsListed: (rankings, packet) => rankings.list(packet.rankings.map(readRanking)),
   rankingRowsListed: (rankings, packet) => rankings.takePart(packet),
-};
-
-export const applyRankingsPacket = <Kind extends keyof PacketByKind>(
-  rankings: Rankings,
-  kind: Kind,
-  packet: PacketByKind[Kind],
-): void => RANKING_PACKET_APPLIERS[kind]?.(rankings, packet, performance.now());
+});

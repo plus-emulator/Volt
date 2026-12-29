@@ -6,7 +6,7 @@ import {
   type VariablePicture,
   type VariablePictures,
 } from '@volt/world';
-import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { createApplier } from './packet-appliers.ts';
 
 const MOMENTS: readonly VariablePicture['moment'][] = ['always', 'whenChanged', 'whenPointedAt'];
 
@@ -34,16 +34,10 @@ const readValue =
     options: readOptions(value.options),
   });
 
-const PICTURE_PACKET_APPLIERS: PacketAppliers<VariablePictures> = {
+export const applyPicturesPacket = createApplier<VariablePictures>({
   variablePicturesListed: (pictures, packet) => pictures.list(packet.pictures.map(readPicture)),
   variablePicturesRemoved: (pictures, { ids }) => pictures.remove(ids),
   pictureValuesChanged: (pictures, { isFirstList, values }, now) =>
     pictures.changeValues(values.map(readValue(isFirstList)), now),
   pictureValuesRemoved: (pictures, { names }) => pictures.removeValues(names),
-};
-
-export const applyPicturesPacket = <Kind extends keyof PacketByKind>(
-  pictures: VariablePictures,
-  kind: Kind,
-  packet: PacketByKind[Kind],
-): void => PICTURE_PACKET_APPLIERS[kind]?.(pictures, packet, performance.now());
+});

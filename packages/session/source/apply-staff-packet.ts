@@ -1,6 +1,6 @@
 import type { ChatRecord, StaffReport as StaffReportEntry } from '@volt/protocol';
 import type { ChatRecordLine, NamedPlayer, StaffDesk, StaffReport } from '@volt/world';
-import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { createApplier } from './packet-appliers.ts';
 
 const CLOSED_REPORT = 3;
 const NO_TRADE_LOCK = '0';
@@ -21,7 +21,7 @@ const readReport = (report: StaffReportEntry): StaffReport => ({
 const readChat = (chats: readonly ChatRecord[]): readonly ChatRecordLine[] =>
   chats.flatMap(({ lines, roomId, roomName }) => lines.map((line) => ({ ...line, roomId, roomName })));
 
-const STAFF_PACKET_APPLIERS: PacketAppliers<StaffDesk> = {
+export const applyStaffPacket = createApplier<StaffDesk>({
   staffDeskOpened: (desk, { playerTexts, reports, roomTexts }) => {
     desk.listTexts(playerTexts, roomTexts);
     desk.listReports(reports.map(readReport));
@@ -44,10 +44,4 @@ const STAFF_PACKET_APPLIERS: PacketAppliers<StaffDesk> = {
   roomChatListed: (desk, { chat }) => desk.complete({ kind: 'roomChat', id: chat.roomId, lines: readChat([chat]) }),
   reportChatListed: (desk, { chat, reportId }) =>
     desk.complete({ kind: 'reportChat', id: reportId, lines: readChat([chat]) }),
-};
-
-export const applyStaffPacket = <Kind extends keyof PacketByKind>(
-  desk: StaffDesk,
-  kind: Kind,
-  packet: PacketByKind[Kind],
-): void => STAFF_PACKET_APPLIERS[kind]?.(desk, packet, performance.now());
+});

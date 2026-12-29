@@ -1,6 +1,6 @@
 import type { Forums, OpenForum } from '@volt/world';
 import { FORUM_PAGE_SIZE } from './forum-numbers.ts';
-import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { createApplier } from './packet-appliers.ts';
 import { readForum, readForumMessage, readForumPage, readForumThread } from './read-forum.ts';
 
 export interface ForumsWorld {
@@ -8,7 +8,7 @@ export interface ForumsWorld {
   readonly openForum: OpenForum;
 }
 
-const FORUMS_PACKET_APPLIERS: PacketAppliers<ForumsWorld> = {
+export const applyForumsPacket = createApplier<ForumsWorld>({
   forumsListed: ({ forums }, packet) => forums.showPage(readForumPage(packet)),
   unreadForumsCounted: ({ forums }, { unreadCount }) => forums.countUnread(unreadCount),
   forumOpened: ({ openForum }, packet) => openForum.describe(readForum(packet)),
@@ -30,10 +30,4 @@ const FORUMS_PACKET_APPLIERS: PacketAppliers<ForumsWorld> = {
   },
   forumMessageChanged: ({ openForum }, { message, threadId }) =>
     openForum.addMessages(threadId, [readForumMessage(message)]),
-};
-
-export const applyForumsPacket = <Kind extends keyof PacketByKind>(
-  world: ForumsWorld,
-  kind: Kind,
-  packet: PacketByKind[Kind],
-): void => FORUMS_PACKET_APPLIERS[kind]?.(world, packet, performance.now());
+});

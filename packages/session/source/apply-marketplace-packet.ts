@@ -1,13 +1,13 @@
 import type { Marketplace, MarketPurchaseRefusal, OwnMarketOffer, SellingRefusal } from '@volt/world';
 import { readMarketKind } from './market-numbers.ts';
-import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { createApplier } from './packet-appliers.ts';
 
 const PURCHASE_REFUSALS: Readonly<Record<number, MarketPurchaseRefusal>> = { 2: 'gone', 3: 'replaced', 4: 'credits' };
 const SELLING_REFUSALS: Readonly<Record<number, SellingRefusal>> = { 6: 'locked' };
 const OFFER_STATUSES: Readonly<Record<number, OwnMarketOffer['status']>> = { 1: 'open', 2: 'sold', 3: 'expired' };
 const ACCEPTED = 1;
 
-const MARKETPLACE_PACKET_APPLIERS: PacketAppliers<Marketplace> = {
+export const applyMarketplacePacket = createApplier<Marketplace>({
   marketplaceDescribed: (marketplace, rules) => marketplace.describe(rules),
   marketOffersFound: (marketplace, { offerCount, offers }) => marketplace.findOffers(offers, offerCount),
   ownMarketOffersListed: (marketplace, { offers, proceeds }) =>
@@ -27,10 +27,4 @@ const MARKETPLACE_PACKET_APPLIERS: PacketAppliers<Marketplace> = {
   },
   marketOfferAnswered: (marketplace, { answer }) => marketplace.answerPlacement(answer === ACCEPTED),
   marketOfferCancelled: (marketplace, { isCancelled }) => marketplace.answerCancellation(isCancelled),
-};
-
-export const applyMarketplacePacket = <Kind extends keyof PacketByKind>(
-  marketplace: Marketplace,
-  kind: Kind,
-  packet: PacketByKind[Kind],
-): void => MARKETPLACE_PACKET_APPLIERS[kind]?.(marketplace, packet, performance.now());
+});

@@ -8,7 +8,7 @@ import type {
   WiredVariableOpenedPacket,
 } from '@volt/protocol';
 import { NO_VARIABLE, type Wired, type WiredBox, type WiredCategory, type WiredSuggestions } from '@volt/world';
-import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { createApplier } from './packet-appliers.ts';
 
 type OpenedPacket =
   | WiredActionOpenedPacket
@@ -71,7 +71,7 @@ const readBox = (packet: OpenedPacket, category: WiredCategory): WiredBox => {
   };
 };
 
-const WIRED_PACKET_APPLIERS: PacketAppliers<Wired> = {
+export const applyWiredPacket = createApplier<Wired>({
   wiredTriggerOpened: (wired, packet) => wired.open(readBox(packet, 'trigger')),
   wiredActionOpened: (wired, packet) => {
     const box = readBox(packet, 'action');
@@ -95,10 +95,4 @@ const WIRED_PACKET_APPLIERS: PacketAppliers<Wired> = {
   wiredKeyCreated: (wired, { isReadKey, key }) => wired.answer({ kind: 'keyCreated', isReadKey, key }),
   wiredPermissions: (wired, permissions) => wired.allow(permissions),
   wiredVariablesChanged: (wired, packet) => wired.changeVariables(packet),
-};
-
-export const applyWiredPacket = <Kind extends keyof PacketByKind>(
-  wired: Wired,
-  kind: Kind,
-  packet: PacketByKind[Kind],
-): void => WIRED_PACKET_APPLIERS[kind]?.(wired, packet, performance.now());
+});

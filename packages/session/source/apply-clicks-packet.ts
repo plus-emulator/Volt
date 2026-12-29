@@ -1,10 +1,10 @@
 import { type ClickRules, type Clicks, readPick } from '@volt/world';
-import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { createApplier } from './packet-appliers.ts';
 
 const AVATAR_RULES: readonly ClickRules['avatars'][] = ['usual', 'walkBehind', 'passThrough'];
 const FURNITURE_RULES: readonly ClickRules['furniture'][] = ['usual', 'passThrough'];
 
-const CLICK_PACKET_APPLIERS: PacketAppliers<Clicks> = {
+export const applyClicksPacket = createApplier<Clicks>({
   wiredEnvironmentChanged: (clicks, { isAnsweringClicks }) => clicks.expectAnswers(isAnsweringClicks),
   clickRulesChanged: (clicks, { avatarClicks, furnitureClicks }) =>
     clicks.changeRules({
@@ -14,10 +14,4 @@ const CLICK_PACKET_APPLIERS: PacketAppliers<Clicks> = {
   avatarClickAnswered: (clicks, { entries, ...answer }) => clicks.answerAvatar(answer, entries),
   furnitureClickAnswered: (clicks, { entries, furnitureId }) =>
     clicks.openMenu({ holder: readPick(furnitureId), entries }),
-};
-
-export const applyClicksPacket = <Kind extends keyof PacketByKind>(
-  clicks: Clicks,
-  kind: Kind,
-  packet: PacketByKind[Kind],
-): void => CLICK_PACKET_APPLIERS[kind]?.(clicks, packet, performance.now());
+});

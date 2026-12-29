@@ -1,5 +1,5 @@
 import type { Conversations, Player, Purse, Room, SoundCues } from '@volt/world';
-import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { createApplier } from './packet-appliers.ts';
 
 export interface SoundCuesWorld {
   readonly conversations: Conversations;
@@ -19,7 +19,7 @@ const giveMessageSound = (world: SoundCuesWorld, friendId: number): void => {
   if (friendId !== world.conversations.openFriendId) giveHotelSound(world, 'messenger_message_received');
 };
 
-const SOUND_CUE_GIVERS: PacketAppliers<SoundCuesWorld> = {
+export const giveSoundCue = createApplier<SoundCuesWorld>({
   creditsCounted: (world, { credits }) => {
     if (credits !== world.purse.credits) giveHotelSound(world, 'credits');
   },
@@ -43,10 +43,4 @@ const SOUND_CUE_GIVERS: PacketAppliers<SoundCuesWorld> = {
       soundCues.give({ kind: 'sample', channel: 'wired', sampleId, speed: NORMAL_SPEED });
     }
   },
-};
-
-export const giveSoundCue = <Kind extends keyof PacketByKind>(
-  world: SoundCuesWorld,
-  kind: Kind,
-  packet: PacketByKind[Kind],
-): void => SOUND_CUE_GIVERS[kind]?.(world, packet, performance.now());
+});

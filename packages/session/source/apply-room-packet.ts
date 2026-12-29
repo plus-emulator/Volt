@@ -9,7 +9,7 @@ import {
   type RoomRefusal,
   StackingMap,
 } from '@volt/world';
-import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { createApplier } from './packet-appliers.ts';
 import { findExpressionName } from './expression-numbers.ts';
 import { readAvatarStatus, readPetGesture, readSignNumber } from './read-avatar-status.ts';
 import { readRoomPolicies } from './read-room-policies.ts';
@@ -76,7 +76,7 @@ const keepActivity = (avatar: Avatar, known: Avatar | undefined): Avatar => {
   return { ...avatar, carriedItemId, danceNumber, effectNumber, rightsLevel };
 };
 
-const ROOM_PACKET_APPLIERS: PacketAppliers<Room> = {
+export const applyRoomPacket = createApplier<Room>({
   roomReady: (room, { roomId }) => {
     room.clear();
     room.startEntry(roomId);
@@ -164,10 +164,4 @@ const ROOM_PACKET_APPLIERS: PacketAppliers<Room> = {
   avatarSpoke: (room, packet) => room.speak(packet.roomIndex, readSpeech(packet, 'talk')),
   avatarShouted: (room, packet) => room.speak(packet.roomIndex, readSpeech(packet, 'shout')),
   avatarWhispered: (room, packet) => room.speak(packet.roomIndex, readSpeech(packet, 'whisper')),
-};
-
-export const applyRoomPacket = <Kind extends keyof PacketByKind>(
-  room: Room,
-  kind: Kind,
-  packet: PacketByKind[Kind],
-): void => ROOM_PACKET_APPLIERS[kind]?.(room, packet, performance.now());
+});

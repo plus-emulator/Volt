@@ -1,10 +1,10 @@
 import type { Effects } from '@volt/world';
 import { addSeconds } from './add-seconds.ts';
-import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { createApplier } from './packet-appliers.ts';
 
 const NOT_STARTED = -1;
 
-const EFFECTS_PACKET_APPLIERS: PacketAppliers<Effects> = {
+export const applyEffectsPacket = createApplier<Effects>({
   effectsListed: (effects, packet) =>
     effects.list(
       packet.effects.map(({ duration, effectId, isPermanent, quantity, secondsLeft }) => ({
@@ -19,10 +19,4 @@ const EFFECTS_PACKET_APPLIERS: PacketAppliers<Effects> = {
     effects.add({ id: effectId, isPermanent, seconds: duration }),
   effectStarted: (effects, { duration, effectId }) => effects.start(effectId, addSeconds(Date.now(), duration)),
   effectExpired: (effects, { effectId }) => effects.expire(effectId),
-};
-
-export const applyEffectsPacket = <Kind extends keyof PacketByKind>(
-  effects: Effects,
-  kind: Kind,
-  packet: PacketByKind[Kind],
-): void => EFFECTS_PACKET_APPLIERS[kind]?.(effects, packet, performance.now());
+});

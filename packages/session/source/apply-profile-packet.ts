@@ -1,5 +1,5 @@
 import { BADGE_RARITIES, type Profile, RELATIONSHIPS } from '@volt/world';
-import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { createApplier } from './packet-appliers.ts';
 
 const ONLINE = 1;
 
@@ -11,7 +11,7 @@ const readDate = (text: string): Date | undefined => {
   return new Date(Number(year), month - 1, day);
 };
 
-const PROFILE_PACKET_APPLIERS: PacketAppliers<Profile> = {
+export const applyProfilePacket = createApplier<Profile>({
   profileOpened: (profile, { badgeRank, presence, rarityCounts, registeredOn, ...details }) =>
     profile.open({
       ...details,
@@ -31,10 +31,4 @@ const PROFILE_PACKET_APPLIERS: PacketAppliers<Profile> = {
         relationship: RELATIONSHIPS[summary.relationship] ?? 'none',
       })),
     ),
-};
-
-export const applyProfilePacket = <Kind extends keyof PacketByKind>(
-  profile: Profile,
-  kind: Kind,
-  packet: PacketByKind[Kind],
-): void => PROFILE_PACKET_APPLIERS[kind]?.(profile, packet, performance.now());
+});

@@ -1,5 +1,5 @@
 import type { Announcements, NestRefusal, PlantTreatment, Player, Room } from '@volt/world';
-import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { createApplier } from './packet-appliers.ts';
 import { writePetFigure } from './write-pet-figure.ts';
 
 interface PetsWorld {
@@ -14,7 +14,7 @@ const NEST_REFUSALS: Readonly<Record<number, NestRefusal>> = { 0: 'missing', 1: 
 const findName = (room: Room, kind: 'player' | 'pet', accountId: number): string | undefined =>
   room.avatars.values().find((avatar) => avatar.kind === kind && avatar.accountId === accountId)?.name;
 
-const PETS_PACKET_APPLIERS: PacketAppliers<PetsWorld> = {
+export const applyPetsPacket = createApplier<PetsWorld>({
   horseChanged: ({ room }, { isRidden, roomIndex, ...horse }) =>
     room.changeAvatar(roomIndex, { figure: writePetFigure(horse), isRidden }),
   plantChanged: ({ room }, { canBreed, roomIndex }) => room.changeAvatar(roomIndex, { canBreed }),
@@ -37,10 +37,4 @@ const PETS_PACKET_APPLIERS: PacketAppliers<PetsWorld> = {
     const refusal = NEST_REFUSALS[reason];
     if (refusal) announcements.add({ kind: 'pet', news: { kind: 'nestRefused', refusal } });
   },
-};
-
-export const applyPetsPacket = <Kind extends keyof PacketByKind>(
-  world: PetsWorld,
-  kind: Kind,
-  packet: PacketByKind[Kind],
-): void => PETS_PACKET_APPLIERS[kind]?.(world, packet, performance.now());
+});

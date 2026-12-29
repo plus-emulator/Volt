@@ -1,6 +1,6 @@
 import type { FadedHolder, HighlightedHolder } from '@volt/protocol';
 import type { Disguises, Easing, FadeOrder, HighlightOrder, HighlightStyle, HolderReference } from '@volt/world';
-import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { createApplier, type PacketByKind } from './packet-appliers.ts';
 
 type HolderKind = Extract<HolderReference['kind'], 'floor' | 'avatar'>;
 
@@ -39,7 +39,7 @@ const disguiseAll =
     }
   };
 
-const DISGUISE_PACKET_APPLIERS: PacketAppliers<Disguises> = {
+export const applyDisguisesPacket = createApplier<Disguises>({
   furnitureFaded: (disguises, packet, now) =>
     disguises.fade(listHolders('floor', packet.ids), readFadeOrder(packet), now),
   avatarsFaded: (disguises, packet, now) =>
@@ -50,10 +50,4 @@ const DISGUISE_PACKET_APPLIERS: PacketAppliers<Disguises> = {
     disguises.highlight(listHolders('avatar', packet.ids), readHighlightOrder(packet), now),
   furnitureDisguisesListed: disguiseAll('floor'),
   avatarDisguisesListed: disguiseAll('avatar'),
-};
-
-export const applyDisguisesPacket = <Kind extends keyof PacketByKind>(
-  disguises: Disguises,
-  kind: Kind,
-  packet: PacketByKind[Kind],
-): void => DISGUISE_PACKET_APPLIERS[kind]?.(disguises, packet, performance.now());
+});

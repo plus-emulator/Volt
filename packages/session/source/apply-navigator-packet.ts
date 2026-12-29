@@ -1,6 +1,6 @@
 import type { RoomListing as ListingEntry } from '@volt/protocol';
 import type { Navigator, RoomListing, SectionExtent } from '@volt/world';
-import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { createApplier } from './packet-appliers.ts';
 import { ACCESS_BY_NUMBER, TRADE_POLICIES } from './room-policy-numbers.ts';
 
 export const PICTURE_VIEW = 1;
@@ -23,7 +23,7 @@ const readRoomListing = ({
   event: promotion && { ...promotion, text: promotion.description },
 });
 
-const NAVIGATOR_PACKET_APPLIERS: PacketAppliers<Navigator> = {
+export const applyNavigatorPacket = createApplier<Navigator>({
   roomsFound: (navigator, { category, query, sections }) =>
     navigator.receive({
       category,
@@ -45,10 +45,4 @@ const NAVIGATOR_PACKET_APPLIERS: PacketAppliers<Navigator> = {
   savedSearchesListed: (navigator, { searches }) => navigator.listSavedSearches(searches),
   foldedSectionsListed: (navigator, { codes }) => navigator.listFoldedSections(codes),
   homeRoomChosen: (navigator, { homeRoomId }) => navigator.chooseHomeRoom(homeRoomId),
-};
-
-export const applyNavigatorPacket = <Kind extends keyof PacketByKind>(
-  navigator: Navigator,
-  kind: Kind,
-  packet: PacketByKind[Kind],
-): void => NAVIGATOR_PACKET_APPLIERS[kind]?.(navigator, packet, performance.now());
+});

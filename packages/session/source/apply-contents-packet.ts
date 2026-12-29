@@ -1,5 +1,5 @@
 import type { FurnitureContents, FurnitureReference, MoodLightPreset, WorkbenchContent } from '@volt/world';
-import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { createApplier } from './packet-appliers.ts';
 import { readPetNameRefusal } from './read-pet-name-refusal.ts';
 
 export const SURFACES_COVERAGE = 2;
@@ -18,7 +18,7 @@ const updateWorkbench = (contents: FurnitureContents, change: Partial<WorkbenchC
   if (shown?.kind === 'workbench') contents.show({ ...shown, ...change });
 };
 
-const CONTENTS_PACKET_APPLIERS: PacketAppliers<FurnitureContents> = {
+export const applyContentsPacket = createApplier<FurnitureContents>({
   noteOpened: (contents, { content, furnitureId }) => {
     const [, color = DEFAULT_NOTE_COLOR, text = ''] = NOTE.exec(content) ?? [];
     contents.show({ kind: 'note', furnitureId: Number(furnitureId), color, text });
@@ -73,10 +73,4 @@ const CONTENTS_PACKET_APPLIERS: PacketAppliers<FurnitureContents> = {
       product: { kind: readProductKind(productKind), typeId },
       isInRoom: false,
     }),
-};
-
-export const applyContentsPacket = <Kind extends keyof PacketByKind>(
-  contents: FurnitureContents,
-  kind: Kind,
-  packet: PacketByKind[Kind],
-): void => CONTENTS_PACKET_APPLIERS[kind]?.(contents, packet, performance.now());
+});
