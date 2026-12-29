@@ -10,6 +10,13 @@
     z-index: var(--layer-notices);
     pointer-events: none;
 
+    @media (width >= 60rem) and (height >= 30rem) {
+      @supports (inset-block-start: anchor(end)) {
+        position-anchor: --purse-column;
+        inset-block-start: calc(anchor(end) + 0.5rem);
+      }
+    }
+
     @media (width < 60rem) or (height < 30rem) {
       inset-block-start: calc(var(--edge-top) + 0.5rem);
     }

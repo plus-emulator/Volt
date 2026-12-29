@@ -4,6 +4,7 @@
 
     position: absolute;
     inset-block-start: env(safe-area-inset-top);
+    anchor-name: --purse-column;
     inset-inline-end: calc(var(--edge-end) + 0.25rem);
     display: grid;
     gap: 0.25rem;
