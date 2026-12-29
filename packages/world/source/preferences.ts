@@ -7,9 +7,14 @@ export interface Volumes {
 
 export type SoundChannel = keyof Volumes;
 
+export const ONLINE_NOTICES = ['everyone', 'relationships', 'nobody'] as const;
+
+export type OnlineNotice = (typeof ONLINE_NOTICES)[number];
+
 export class Preferences {
   #volumes: Volumes = { hotel: 100, furniture: 100, music: 100, wired: 100 };
   #isIgnoringInvitations = false;
+  #onlineNotice: OnlineNotice = 'everyone';
   readonly #listeners = new Set<() => void>();
 
   get volumes(): Volumes {
@@ -18,6 +23,10 @@ export class Preferences {
 
   get isIgnoringInvitations(): boolean {
     return this.#isIgnoringInvitations;
+  }
+
+  get onlineNotice(): OnlineNotice {
+    return this.#onlineNotice;
   }
 
   subscribe(listener: () => void): () => void {
@@ -32,6 +41,11 @@ export class Preferences {
 
   ignoreInvitations(isIgnoring: boolean): void {
     this.#isIgnoringInvitations = isIgnoring;
+    this.#announce();
+  }
+
+  chooseOnlineNotice(onlineNotice: OnlineNotice): void {
+    this.#onlineNotice = onlineNotice;
     this.#announce();
   }
 

@@ -16,7 +16,6 @@ export const startHotel = async (container: Element): Promise<void> => {
   const settings = await loadHotelSettings();
   const { assetUrl, furnitureIconUrl, imageUrl, socketUrl } = settings;
   const address = new URLSearchParams(location.search);
-  const firstRoomId = Number(address.get('room'));
   const world = createHotelWorld();
   const names = loadFurnitureNames(`${assetUrl}/packed/furniture-names.txt`);
   const loadDescriber = () =>
@@ -25,9 +24,9 @@ export const startHotel = async (container: Element): Promise<void> => {
   const session = new HotelSession({
     socketUrl,
     ticket: address.get('sso') ?? '',
+    firstRoomId: Number(address.get('room')),
     world,
     onStatusChange: (status) => {
-      if (status === 'signedIn' && firstRoomId > 0) session.enterRoom(firstRoomId);
       setConnection(status);
     },
   });

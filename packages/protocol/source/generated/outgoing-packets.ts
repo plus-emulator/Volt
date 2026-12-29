@@ -1091,3 +1091,6 @@ export const encodeRequestPlaylist = (): Uint8Array<ArrayBuffer> => new PacketWr
 export const encodeRequestDiscs = (): Uint8Array<ArrayBuffer> => new PacketWriter(3267).finish();
 
 export const encodeRequestCurrentSong = (): Uint8Array<ArrayBuffer> => new PacketWriter(2384).finish();
+
+export const encodeChooseOnlineNotice = (packet: { readonly choice: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3054).writeInteger(packet.choice).finish();

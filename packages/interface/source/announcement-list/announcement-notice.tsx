@@ -25,6 +25,7 @@ export const AnnouncementNotice = (props: AnnouncementNoticeProps) => {
     if (content.kind === 'message') {
       return { message: describeMessage(content, await props.controls.loadMessageTexts()).text };
     }
+    if (content.kind === 'friendOnline') return { message: `${content.name} is online.` };
     if (content.kind === 'group') return { message: describeGroupNews(content.news, content.name) };
     const { title } = (await props.badges.loadDescriber())(content.badgeCode);
     return { message: `You earned ${title}!`, imageUrl: props.badges.locateBadge(content.badgeCode) };

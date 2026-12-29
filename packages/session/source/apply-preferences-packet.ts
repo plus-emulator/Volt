@@ -1,11 +1,9 @@
-import type { Preferences } from '@volt/world';
+import { ONLINE_NOTICES, type Preferences } from '@volt/world';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 
 const PREFERENCES_PACKET_APPLIERS: PacketAppliers<Preferences> = {
-  preferencesListed: (
-    preferences,
-    { furnitureVolume, hotelVolume, isIgnoringInvitations, musicVolume, wiredVolume },
-  ) => {
+  preferencesListed: (preferences, packet) => {
+    const { furnitureVolume, hotelVolume, isIgnoringInvitations, musicVolume, onlineNotice, wiredVolume } = packet;
     preferences.changeVolumes({
       hotel: hotelVolume,
       furniture: furnitureVolume,
@@ -13,6 +11,7 @@ const PREFERENCES_PACKET_APPLIERS: PacketAppliers<Preferences> = {
       wired: wiredVolume < 0 ? furnitureVolume : wiredVolume,
     });
     preferences.ignoreInvitations(isIgnoringInvitations);
+    preferences.chooseOnlineNotice(ONLINE_NOTICES[onlineNotice] ?? 'everyone');
   },
 };
 

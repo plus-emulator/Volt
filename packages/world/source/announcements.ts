@@ -19,6 +19,7 @@ export type Announcement =
     }
   | { readonly kind: 'closing'; readonly minutes: number }
   | { readonly kind: 'respected'; readonly respectCount: number }
+  | { readonly kind: 'friendOnline'; readonly name: string }
   | { readonly kind: 'achieved'; readonly badgeCode: string }
   | { readonly kind: 'group'; readonly news: GroupNews; readonly name: string };
 

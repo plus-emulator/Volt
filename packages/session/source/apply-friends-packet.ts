@@ -1,5 +1,6 @@
 import type { Friend as FriendEntry, MessageContent } from '@volt/protocol';
 import {
+  type Announcements,
   type ConversationLine,
   type Conversations,
   type Friend,
@@ -7,11 +8,14 @@ import {
   type Friends,
   type MessageRefusal,
   type Player,
+  type Preferences,
   RELATIONSHIPS,
 } from '@volt/world';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 
 export interface FriendsWorld {
+  readonly announcements: Announcements;
+  readonly preferences: Preferences;
   readonly friends: Friends;
   readonly conversations: Conversations;
   readonly player: Player;
@@ -63,16 +67,31 @@ const readLine = ({ content, id, secondsAgo, senderId }: MessageEntry, friendId:
   refusal: undefined,
 });
 
+const announceArrival = ({ announcements, friends, preferences }: FriendsWorld, friend: Friend): void => {
+  const isArriving = friend.isOnline && friends.friendsById.get(friend.id)?.isOnline === false;
+  const isWanted =
+    preferences.onlineNotice === 'everyone' ||
+    (preferences.onlineNotice === 'relationships' && friend.relationship !== 'none');
+  if (isArriving && isWanted) announcements.add({ kind: 'friendOnline', name: friend.name });
+};
+
+const describeFriend = (world: FriendsWorld, entry: FriendEntry): void => {
+  const friend = readFriend(entry);
+  announceArrival(world, friend);
+  world.friends.describe([friend]);
+};
+
 const FRIENDS_PACKET_APPLIERS: PacketAppliers<FriendsWorld> = {
   friendLimits: ({ friends }, { categories, limit }) => {
     friends.limit(limit);
     friends.listCategories(categories);
   },
   friendsListed: ({ friends }, packet) => friends.describe(packet.friends.map(readFriend)),
-  friendsChanged: ({ conversations, friends }, { categories, changes }) => {
+  friendsChanged: (world, { categories, changes }) => {
+    const { conversations, friends } = world;
     friends.listCategories(categories);
     for (const change of changes) {
-      if (change.kind === 'described') friends.describe([readFriend(change.friend)]);
+      if (change.kind === 'described') describeFriend(world, change.friend);
       else {
         friends.remove(change.friendId);
         conversations.forget(change.friendId);

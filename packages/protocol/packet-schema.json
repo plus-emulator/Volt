@@ -3166,6 +3166,12 @@
     "requestCurrentSong": {
       "header": 2384,
       "fields": {}
+    },
+    "chooseOnlineNotice": {
+      "header": 3054,
+      "fields": {
+        "choice": "integer"
+      }
     }
   }
 }

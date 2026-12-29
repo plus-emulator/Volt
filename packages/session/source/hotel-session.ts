@@ -53,6 +53,7 @@ export type SessionStatus = 'connecting' | 'signedIn' | 'refused' | 'closed';
 interface SessionOptions {
   readonly socketUrl: string;
   readonly ticket: string;
+  readonly firstRoomId: number;
   readonly world: HotelWorld;
   readonly onStatusChange: (status: SessionStatus) => void;
 }
@@ -83,6 +84,7 @@ export class HotelSession {
   readonly #socket: WebSocket;
   readonly #packets = new PacketStream();
   #status: SessionStatus = 'connecting';
+  #isArriving = true;
 
   constructor(options: SessionOptions) {
     this.#options = options;
@@ -164,6 +166,7 @@ export class HotelSession {
     this.#socket.send(encodeRequestIgnored());
     this.friends.requestEverything();
     this.preferences.request();
+    if (this.#options.firstRoomId > 0) this.enterRoom(this.#options.firstRoomId);
     this.#changeStatus('signedIn');
   }
 
@@ -186,11 +189,18 @@ export class HotelSession {
     if (packet.kind === 'roomEntered' || packet.kind === 'roomChanged') this.#requestRoomDetails(packet.roomId);
     if (packet.kind === 'pluginMessageReceived') this.#options.world.pluginMessages.receive(packet);
     if (packet.kind === 'petGainedExperience') this.companions.refreshCondition(packet.petId);
+    if (packet.kind === 'homeRoomChosen') this.#arriveAtHome(packet.homeRoomId);
     if (packet.kind === 'groupFounded') this.#showFoundedGroup(packet);
     applyPacket(this.#options.world, packet);
     this.groups.follow(packet.kind);
     this.members.follow(packet.kind);
     this.music.follow(packet.kind);
+  }
+
+  #arriveAtHome(homeRoomId: number): void {
+    const canGoHome = this.#isArriving && this.#options.firstRoomId === 0 && homeRoomId > 0;
+    this.#isArriving = false;
+    if (canGoHome) this.enterRoom(homeRoomId);
   }
 
   #enterOpenedRoom({ playerName, roomId }: DoorOpenedPacket): void {

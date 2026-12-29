@@ -136,7 +136,7 @@ export { type NamedPlayer, Ownership, type SettingsRefusal } from './ownership.t
 export { findThumbnailPath, type Photo, readPhoto } from './photo.ts';
 export { Player, type PlayerDetails } from './player.ts';
 export { OpenGroup } from './open-group.ts';
-export { Preferences, type SoundChannel, type Volumes } from './preferences.ts';
+export { ONLINE_NOTICES, type OnlineNotice, Preferences, type SoundChannel, type Volumes } from './preferences.ts';
 export { type PlayerProfile, Profile, type RelationshipSummary } from './profile.ts';
 export { type Price, Purse } from './purse.ts';
 export { readChosenColor, RECOLOR_SCOPES, type RecolorScope, splitColor } from './recolorable.ts';
