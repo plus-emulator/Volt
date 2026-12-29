@@ -5,7 +5,7 @@ import { FrameAtlas } from './frame-atlas.ts';
 import fullViewSource from './full-view.glsl?raw';
 import { RoomPrograms } from './room-programs.ts';
 import { ShrunkenPicture } from './shrunken-picture.ts';
-import { type Camera, splitColor } from './sprite-program.ts';
+import { type RoomShift, splitColor } from './sprite-program.ts';
 
 const VERTICES_PER_ENTRY = 6;
 const ATLAS_GROWTHS = [1, 2, 2, 2, 2];
@@ -18,8 +18,8 @@ interface GraphicsState {
   readonly shrunkenPicture: ShrunkenPicture;
 }
 
-const isSameCamera = (camera: Camera, drawn: Camera | undefined): boolean =>
-  camera.x === drawn?.x && camera.y === drawn.y && camera.zoom === drawn.zoom;
+const isSameShift = (shift: RoomShift, drawn: RoomShift | undefined): boolean =>
+  shift.x === drawn?.x && shift.y === drawn.y && shift.zoom === drawn.zoom;
 
 export class RoomRenderer {
   readonly #gl: WebGL2RenderingContext;
@@ -27,7 +27,7 @@ export class RoomRenderer {
   readonly #drawList = new DrawList();
   #graphics: GraphicsState;
   #drawnPicture: Picture | undefined;
-  #drawnCamera: Camera | undefined;
+  #drawnShift: RoomShift | undefined;
 
   constructor(canvas: HTMLCanvasElement, isSeeThrough = false) {
     const gl = canvas.getContext('webgl2', { alpha: isSeeThrough, antialias: false, depth: false, stencil: true });
@@ -60,20 +60,20 @@ export class RoomRenderer {
     const { canvas } = this.#gl;
     canvas.width = width;
     canvas.height = height;
-    this.#drawnCamera = undefined;
+    this.#drawnShift = undefined;
   }
 
-  draw(picture: Picture, camera: Camera): void {
-    if (isSameCamera(camera, this.#drawnCamera) && this.#isDrawn(picture)) return;
+  draw(picture: Picture, shift: RoomShift): void {
+    if (isSameShift(shift, this.#drawnShift) && this.#isDrawn(picture)) return;
     const { backdrop, darkArea, lampLight, layers, light } = picture;
     if (layers !== this.#drawnPicture?.layers) this.#uploadDrawList(picture);
-    this.#drawnCamera = camera;
+    this.#drawnShift = shift;
     this.#drawnPicture = { backdrop, darkArea, lampLight, layers, light };
     const gl = this.#gl;
-    const shrunkenPicture = this.#startPicture(camera.zoom);
+    const shrunkenPicture = this.#startPicture(shift.zoom);
     this.#chooseBackdrop(backdrop, 1 - (darkArea?.depth ?? 0));
     gl.clear(gl.COLOR_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
-    this.#chooseProgram(picture, camera);
+    this.#chooseProgram(picture, shift);
     this.#drawSprites();
     shrunkenPicture?.finish();
   }
@@ -101,11 +101,11 @@ export class RoomRenderer {
     return layers === drawn?.layers && light === drawn.light && backdrop === drawn.backdrop;
   }
 
-  #chooseProgram({ darkArea, lampLight, light }: Picture, camera: Camera): void {
+  #chooseProgram({ darkArea, lampLight, light }: Picture, shift: RoomShift): void {
     const graphics = this.#graphics;
     if (darkArea) graphics.darkPrograms ??= new RoomPrograms(this.#gl, darknessSource);
     const programs = (darkArea && graphics.darkPrograms) ?? graphics.programs;
-    programs.use(camera, { darkArea, light }, lampLight);
+    programs.use(shift, { darkArea, light }, lampLight);
   }
 
   #uploadDrawList(picture: Picture): void {

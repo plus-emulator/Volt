@@ -16,11 +16,11 @@ interface RoomViewParts {
 }
 
 export const createRoomView = (room: Room, art: RoomArt): RoomViewParts => {
-  const [cameraShift, setCameraShift] = createSignal<Point>({ x: 0, y: 0 }, { equals: isSamePoint });
+  const [roomShift, setRoomShift] = createSignal<Point>({ x: 0, y: 0 }, { equals: isSamePoint });
   const [pixelSize, setPixelSize] = createSignal(1);
   const roomCanvas = new RoomCanvas(room, art, {
-    onCameraMove: (shift) => {
-      setCameraShift(shift);
+    onShift: (shift) => {
+      setRoomShift(shift);
       setPixelSize(roomCanvas.pixelSize());
     },
   });
@@ -31,7 +31,7 @@ export const createRoomView = (room: Room, art: RoomArt): RoomViewParts => {
     zoom,
     view: {
       zoom,
-      cameraShift,
+      roomShift,
       followAvatar: roomCanvas.followers.followAvatar,
       followHolder: roomCanvas.followers.followHolder,
       locatePosition: (position) => {

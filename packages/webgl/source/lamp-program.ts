@@ -1,6 +1,6 @@
 import { type LampLight, MOST_BLOCKERS, MOST_LAMPS } from '@volt/scene';
 import lampLightSource from './lamp-light.glsl?raw';
-import { type Camera, type Lighting, SpriteProgram, splitColor } from './sprite-program.ts';
+import { type RoomShift, type Lighting, SpriteProgram, splitColor } from './sprite-program.ts';
 
 const TILES_PER_HEIGHT = 0.8165;
 const LAMP_STRENGTH = 3;
@@ -33,8 +33,8 @@ export class LampProgram {
     this.#uniforms = locateUniforms(this.#program);
   }
 
-  use(camera: Camera, lighting: Lighting, lampLight: LampLight): void {
-    this.#program.use(camera, lighting);
+  use(shift: RoomShift, lighting: Lighting, lampLight: LampLight): void {
+    this.#program.use(shift, lighting);
     this.#dimRoom(lighting.light, lampLight);
     this.#placeLamps(lampLight);
     this.#placeBlockers(lampLight);

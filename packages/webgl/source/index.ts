@@ -1,2 +1,2 @@
 export { RoomRenderer } from './room-renderer.ts';
-export type { Camera } from './sprite-program.ts';
+export type { RoomShift } from './sprite-program.ts';

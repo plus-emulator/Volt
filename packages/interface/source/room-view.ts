@@ -22,7 +22,7 @@ export interface RoomView {
   readonly zoom: RoomZoom;
   readonly followAvatar: (avatar: FollowedAvatar, onMove: (head: ScreenPoint | undefined) => void) => () => void;
   readonly followHolder: (holder: HolderReference, onMove: (top: ScreenPoint | undefined) => void) => () => void;
-  readonly cameraShift: () => ScreenPoint;
+  readonly roomShift: () => ScreenPoint;
   readonly locatePosition: (position: Position) => ScreenPoint;
   readonly locateSpeaker: (roomIndex: number) => number;
   readonly loadPortrait: (speaker: Pick<Avatar, 'figure' | 'kind'>) => Promise<Portrait | undefined>;

@@ -8,7 +8,7 @@ import {
 } from '@volt/snowstorm';
 import { type ArenaPlan, FloorPlan, PLAIN_FURNITURE, type Position, Room } from '@volt/world';
 import type { ArenaTypes } from './arena-art.ts';
-import { BACKDROP_CLASS } from './arena-backdrop.ts';
+import { SCENERY_CLASS } from './arena-scenery.ts';
 import { SUBTURN_MILLISECONDS } from './arena-playback.ts';
 import { isSamePortrait, portrayContestant } from './contestant-avatar.ts';
 import { isContestant } from './find-contestant.ts';
@@ -65,7 +65,7 @@ export class ArenaRoom {
     this.room.hideArea(WHOLE_FLOOR, { x: 0, y: 0, width, length, isInverted: false });
     this.room.buildFloor(new FloorPlan(heightmap), EMPTY_WALL);
     for (const { altitude, className, id, rotation, x, y } of furniture) {
-      if (className === BACKDROP_CLASS) continue;
+      if (className === SCENERY_CLASS) continue;
       this.room.placeFloorFurniture({
         ...PLAIN_FURNITURE,
         id,

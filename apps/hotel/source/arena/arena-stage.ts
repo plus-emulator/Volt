@@ -2,7 +2,7 @@ import type { ArenaPlan, OpenArena } from '@volt/world';
 import { type ArtSources, RoomArt } from '../room-art.ts';
 import { RoomCanvas } from '../room-canvas.ts';
 import { ArenaTypes, createArenaArtSources } from './arena-art.ts';
-import { type ArenaBackdrop, createArenaBackdrop } from './arena-backdrop.ts';
+import { type ArenaScenery, createArenaScenery } from './arena-scenery.ts';
 import { ArenaRoom } from './arena-room.ts';
 import { ARENA_ZOOM } from './arena-zoom.ts';
 import { keepContestantInView } from './follow-contestant.ts';
@@ -20,7 +20,7 @@ export class ArenaStage {
   readonly roomCanvas: RoomCanvas;
   readonly #arena: OpenArena;
   readonly #art: RoomArt;
-  readonly #backdrop: ArenaBackdrop | undefined;
+  readonly #scenery: ArenaScenery | undefined;
   readonly #types: ArenaTypes;
 
   constructor({ arena, artSources, imageUrl, ownPlayerId }: StageOptions) {
@@ -28,12 +28,12 @@ export class ArenaStage {
     this.#arena = arena;
     this.#types = new ArenaTypes(plan);
     this.#art = new RoomArt(createArenaArtSources(artSources, this.#types));
-    this.#backdrop = createArenaBackdrop(plan.furniture, imageUrl);
+    this.#scenery = createArenaScenery(plan.furniture, imageUrl);
     this.arenaRoom = new ArenaRoom({ ownPlayerId, types: this.#types });
     this.roomCanvas = new RoomCanvas(this.arenaRoom.room, this.#art, {
       isSeeThrough: true,
       zoom: ARENA_ZOOM,
-      ...(this.#backdrop && { onCameraMove: this.#backdrop.follow }),
+      ...(this.#scenery && { onShift: this.#scenery.follow }),
     });
     this.arenaRoom.furnish(plan);
     keepContestantInView(this.roomCanvas, ownPlayerId);
@@ -45,16 +45,16 @@ export class ArenaStage {
 
   attachTo(container: Element): void {
     this.roomCanvas.attachTo(container);
-    if (this.#backdrop) container.prepend(this.#backdrop.element);
+    if (this.#scenery) container.prepend(this.#scenery.element);
   }
 
   load(): Promise<unknown> {
     const { players } = this.#arena;
-    return loadArenaArt(this.#art, { types: this.#types, players, backdrop: this.#backdrop?.element });
+    return loadArenaArt(this.#art, { types: this.#types, players, scenery: this.#scenery?.element });
   }
 
   close(): void {
     this.roomCanvas.close();
-    this.#backdrop?.element.remove();
+    this.#scenery?.element.remove();
   }
 }

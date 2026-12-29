@@ -32,8 +32,8 @@ export const VideoCard = (props: VideoCardProps) => {
     const spot = position();
     if (!spot) return {};
     const point = props.view.locatePosition(spot);
-    const camera = props.view.cameraShift();
-    return { '--screen-x': `${camera.x + point.x}px`, '--screen-y': `${camera.y + point.y}px` };
+    const shift = props.view.roomShift();
+    return { '--screen-x': `${shift.x + point.x}px`, '--screen-y': `${shift.y + point.y}px` };
   };
   const player = () => {
     const video = running();

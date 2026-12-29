@@ -1,5 +1,5 @@
 uniform vec2 viewportSize;
-uniform vec2 cameraOffset;
+uniform vec2 roomShift;
 uniform highp usampler2D drawList;
 
 out vec2 texturePoint;
@@ -39,7 +39,7 @@ void main() {
   int cornerNumber = CORNERS[gl_VertexID % 6];
   vec2 corner = vec2(cornerNumber & 1, cornerNumber >> 1);
   vec2 point = origin + across * corner.x + down * corner.y;
-  gl_Position = vec4((point + cameraOffset) / viewportSize * vec2(2, -2) + vec2(-1, 1), 0, 1);
+  gl_Position = vec4((point + roomShift) / viewportSize * vec2(2, -2) + vec2(-1, 1), 0, 1);
   texturePoint = textureArea.xy + textureArea.zw * corner;
   frameArea = uvec4(splitShorts(textureAndAtlas.z), splitShorts(textureAndAtlas.w));
   framePageAndFlags = splitShorts(flagsTintAndPlace.x);

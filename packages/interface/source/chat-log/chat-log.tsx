@@ -19,7 +19,7 @@ export const ChatLog = (props: ChatLogProps) => {
   const display = followSource(props.preferences, (source) => source.chatDisplay);
   const flow = new BubbleFlow({
     findVisibleSpan: () => {
-      const start = -props.view.cameraShift().x;
+      const start = -props.view.roomShift().x;
       return { start, end: start + (log()?.clientWidth ?? 0) };
     },
     findHighestRise: () => log()?.clientHeight ?? 0,
@@ -41,7 +41,7 @@ export const ChatLog = (props: ChatLogProps) => {
       class={[styles['log'], props.isHidden && styles['hidden']]}
       role="log"
       aria-label="Chat"
-      style={{ ...describeChatDisplay(display()), translate: `${props.view.cameraShift().x}px` }}
+      style={{ ...describeChatDisplay(display()), translate: `${props.view.roomShift().x}px` }}
     >
       <For each={flow.speeches()}>
         {(speech) => (

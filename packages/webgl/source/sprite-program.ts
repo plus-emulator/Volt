@@ -29,7 +29,7 @@ export class SpriteProgram {
   readonly #gl: WebGL2RenderingContext;
   readonly #program: WebGLProgram;
   readonly #viewportSize: WebGLUniformLocation | null;
-  readonly #cameraOffset: WebGLUniformLocation | null;
+  readonly #roomShift: WebGLUniformLocation | null;
   readonly #roomLight: WebGLUniformLocation | null;
   readonly #darkPlace: WebGLUniformLocation | null;
   readonly #darkness: WebGLUniformLocation | null;
@@ -46,7 +46,7 @@ export class SpriteProgram {
     gl.useProgram(this.#program);
     gl.uniform1i(this.locateUniform('drawList'), DRAW_LIST_UNIT);
     this.#viewportSize = this.locateUniform('viewportSize');
-    this.#cameraOffset = this.locateUniform('cameraOffset');
+    this.#roomShift = this.locateUniform('roomShift');
     this.#roomLight = this.locateUniform('roomLight');
     this.#darkPlace = this.locateUniform('darkPlace');
     this.#darkness = this.locateUniform('darkness');
@@ -56,17 +56,17 @@ export class SpriteProgram {
     return this.#gl.getUniformLocation(this.#program, name);
   }
 
-  use(camera: Camera, { darkArea, light }: Lighting): void {
+  use(shift: RoomShift, { darkArea, light }: Lighting): void {
     const { height, width } = this.#gl.canvas;
-    const { x, y, zoom } = camera;
+    const { x, y, zoom } = shift;
     this.#gl.useProgram(this.#program);
     this.#gl.uniform2f(this.#viewportSize, width / zoom, height / zoom);
-    this.#gl.uniform2f(this.#cameraOffset, x, y);
+    this.#gl.uniform2f(this.#roomShift, x, y);
     this.#gl.uniform3f(this.#roomLight, ...splitColor(light));
-    if (darkArea) this.#placeDarkness(camera, darkArea);
+    if (darkArea) this.#placeDarkness(shift, darkArea);
   }
 
-  #placeDarkness({ x, y, zoom }: Camera, { center, depth, edge, radius }: DarkArea): void {
+  #placeDarkness({ x, y, zoom }: RoomShift, { center, depth, edge, radius }: DarkArea): void {
     const { height } = this.#gl.canvas;
     const [left, bottom] = [(center.x + x) * zoom, height - (center.y + y) * zoom];
     this.#gl.uniform2f(this.#darkness, depth, edge);
@@ -74,7 +74,7 @@ export class SpriteProgram {
   }
 }
 
-export interface Camera {
+export interface RoomShift {
   readonly x: number;
   readonly y: number;
   readonly zoom: number;

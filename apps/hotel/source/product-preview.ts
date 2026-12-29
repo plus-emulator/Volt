@@ -21,7 +21,7 @@ const FRONT_ROTATION = 2;
 const ROTATION_COUNT = 8;
 const NEUTRAL_APPEARANCE = { floor: '110', wallpaper: '99999', landscape: '1.1' };
 const WINDOW_CLASS = 'window_double_default';
-const CAMERA_SHIFTS = { floor: { x: 0, y: 48 }, wall: { x: -48, y: 80 } };
+const PREVIEW_SHIFTS = { floor: { x: 0, y: 48 }, wall: { x: -48, y: 80 } };
 const DECORATIONS: Readonly<Record<string, 'floor' | 'wallpaper' | 'landscape'>> = {
   floor: 'floor',
   wallpaper: 'wallpaper',
@@ -75,7 +75,7 @@ export const openProductPreview = (container: Element, { artSources, findFigure 
     room.clear();
     room.buildFloor(FLOOR_PLAN, WALL_STEPS_PER_TILE);
     room.decorate(NEUTRAL_APPEARANCE);
-    roomCanvas.panFrom({ x: 0, y: 0 }, product.kind === 'wall' ? CAMERA_SHIFTS.wall : CAMERA_SHIFTS.floor);
+    roomCanvas.panFrom({ x: 0, y: 0 }, product.kind === 'wall' ? PREVIEW_SHIFTS.wall : PREVIEW_SHIFTS.floor);
     if (product.kind === 'floor') room.placeFloorFurniture(placeOnFloor(product, groupLook));
     else if (product.kind === 'effect') showAvatar('player', findFigure(), product.typeId);
     else if (product.kind === 'bot' || product.kind === 'pet') showAvatar(product.kind, product.variant);

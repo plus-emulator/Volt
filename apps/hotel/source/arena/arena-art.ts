@@ -2,7 +2,7 @@ import { enlargeSmallArt } from '@volt/scene';
 import type { ArenaPlan } from '@volt/world';
 import type { FurnitureName, FurnitureNames } from '../furniture-names.ts';
 import type { ArtSources } from '../room-art.ts';
-import { BACKDROP_CLASS } from './arena-backdrop.ts';
+import { SCENERY_CLASS } from './arena-scenery.ts';
 
 const SNOWBALL_CLASS = 'snst_snowball';
 
@@ -18,7 +18,7 @@ export class ArenaTypes {
 
   constructor({ furniture }: ArenaPlan) {
     this.#classNames = [...new Set([SNOWBALL_CLASS, ...furniture.map(({ className }) => className)])].filter(
-      (className) => className !== BACKDROP_CLASS,
+      (className) => className !== SCENERY_CLASS,
     );
   }
 

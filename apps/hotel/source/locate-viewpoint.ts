@@ -3,21 +3,21 @@ import { PHOTO_SIZE, type Viewpoint } from '@volt/world';
 
 export interface ViewpointSources {
   readonly canvas: { readonly width: number; readonly height: number };
-  readonly camera: Point;
+  readonly roomShift: Point;
   readonly frame: Point;
 }
 
 const LARGEST_VIEW = 2048;
 
-const fitAxis = (canvasSize: number, camera: number, frame: number) => {
+const fitAxis = (canvasSize: number, shift: number, frame: number) => {
   const size = Math.min(Math.max(canvasSize, PHOTO_SIZE), LARGEST_VIEW);
   const start = Math.min(Math.max(frame, 0), size - PHOTO_SIZE);
-  return { size, start, offset: camera + start - frame - Math.trunc(size / 2) };
+  return { size, start, offset: shift + start - frame - Math.trunc(size / 2) };
 };
 
-export const locateViewpoint = ({ camera, canvas, frame }: ViewpointSources): Viewpoint => {
-  const across = fitAxis(canvas.width, camera.x, frame.x);
-  const down = fitAxis(canvas.height, camera.y, frame.y);
+export const locateViewpoint = ({ roomShift, canvas, frame }: ViewpointSources): Viewpoint => {
+  const across = fitAxis(canvas.width, roomShift.x, frame.x);
+  const down = fitAxis(canvas.height, roomShift.y, frame.y);
   return {
     width: across.size,
     height: down.size,

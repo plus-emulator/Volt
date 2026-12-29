@@ -1,7 +1,7 @@
 import type { LampLight } from '@volt/scene';
 import { LampProgram } from './lamp-program.ts';
 import roomLightSource from './room-light.glsl?raw';
-import { type Camera, type Lighting, SpriteProgram } from './sprite-program.ts';
+import { type RoomShift, type Lighting, SpriteProgram } from './sprite-program.ts';
 
 export class RoomPrograms {
   readonly #gl: WebGL2RenderingContext;
@@ -15,12 +15,12 @@ export class RoomPrograms {
     this.#spriteProgram = new SpriteProgram(gl, roomLightSource + darknessSource);
   }
 
-  use(camera: Camera, lighting: Lighting, lampLight: LampLight | undefined): void {
+  use(shift: RoomShift, lighting: Lighting, lampLight: LampLight | undefined): void {
     if (!lampLight) {
-      this.#spriteProgram.use(camera, lighting);
+      this.#spriteProgram.use(shift, lighting);
       return;
     }
     this.#lampProgram ??= new LampProgram(this.#gl, this.#darknessSource);
-    this.#lampProgram.use(camera, lighting, lampLight);
+    this.#lampProgram.use(shift, lighting, lampLight);
   }
 }

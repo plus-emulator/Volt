@@ -9,9 +9,9 @@ export const TILE_HALF_WIDTH = 32;
 export const TILE_HALF_HEIGHT = 16;
 export const HEIGHT_UNIT = 32;
 
-const CAMERA_TILT = Math.PI / 360;
+const VIEW_TILT = Math.PI / 360;
 export const DEPTH_PER_TILE = Math.SQRT1_2;
-const DEPTH_PER_HEIGHT = 0.2 + Math.sin(CAMERA_TILT) * Math.sqrt(2 / 3);
+const DEPTH_PER_HEIGHT = 0.2 + Math.sin(VIEW_TILT) * Math.sqrt(2 / 3);
 
 export const projectVector = (x: number, y: number, z: number): Point => ({
   x: (x - y) * TILE_HALF_WIDTH,

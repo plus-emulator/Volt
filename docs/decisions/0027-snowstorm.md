@@ -16,7 +16,7 @@ More than seventeen thousand recorded turns in the three arenas gave no differen
 
 The arena is a second `Room` with its own canvas, drawn by the `scene` and `webgl` that every room uses. Contestants are avatars with an `arenaPose`, and snowballs are furniture with three states. A second renderer would repeat sorting, shadows, effects and pointer hits.
 
-The canvas is see-through. The backdrop is one image behind it, so the graphics card never copies its 8 million pixels into a texture.
+The canvas is see-through. The arena scenery is one image behind it, so the graphics card never copies its 8 million pixels into a texture.
 
 The arena is drawn at half size, with four pixels of art for each pixel of the page. The canvas itself never has more pixels than the screen. When the screen shows fewer pixels than the art has, `ShrunkenPicture` draws the arena at full size out of sight and copies it to the canvas with smoothing. A graphics card used to do the same smoothing while it scaled a canvas four times as large.
 

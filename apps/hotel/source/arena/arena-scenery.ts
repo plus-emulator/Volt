@@ -3,23 +3,23 @@ import { projectPosition } from '@volt/scene';
 import type { ArenaFurniture } from '@volt/world';
 import { ARENA_ZOOM } from './arena-zoom.ts';
 
-export const BACKDROP_CLASS = 'ads_background';
+export const SCENERY_CLASS = 'ads_background';
 const IMAGE_FOLDER = '/c_images/';
 const HALF_SIZE_MARK = 'noscale';
 
-export interface ArenaBackdrop {
+export interface ArenaScenery {
   readonly element: HTMLImageElement;
-  readonly follow: (cameraShift: Point) => void;
+  readonly follow: (roomShift: Point) => void;
 }
 
 const locateImage = (path: string, imageUrl: string): string =>
   path.startsWith(IMAGE_FOLDER) ? `${imageUrl}/${path.slice(IMAGE_FOLDER.length)}` : path;
 
-export const createArenaBackdrop = (
+export const createArenaScenery = (
   furniture: readonly ArenaFurniture[],
   imageUrl: string,
-): ArenaBackdrop | undefined => {
-  const anchor = furniture.find(({ className }) => className === BACKDROP_CLASS);
+): ArenaScenery | undefined => {
+  const anchor = furniture.find(({ className }) => className === SCENERY_CLASS);
   const path = anchor?.properties.get('imageUrl');
   if (!anchor || !path) return undefined;
   const element = new Image();

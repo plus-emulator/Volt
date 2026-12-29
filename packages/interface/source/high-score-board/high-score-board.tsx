@@ -29,7 +29,7 @@ export const HighScoreBoard = (props: HighScoreBoardProps) => {
   return (
     <div
       class={styles['place']}
-      style={{ translate: pinAbove(props.view.cameraShift(), props.view.locatePosition(props.position)) }}
+      style={{ translate: pinAbove(props.view.roomShift(), props.view.locatePosition(props.position)) }}
     >
       <section class={styles['board']} aria-label="High scores">
         <h2 class={styles['title']}>

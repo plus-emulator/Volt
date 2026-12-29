@@ -30,8 +30,8 @@ const PlacedRanking = (props: PlacedRankingProps) => {
     setIsOpen(!isOpen());
   };
   const place = (): string => {
-    const { cameraShift, locatePosition } = props.controls.view;
-    return pinAbove(cameraShift(), locatePosition(props.ranking.position));
+    const { roomShift, locatePosition } = props.controls.view;
+    return pinAbove(roomShift(), locatePosition(props.ranking.position));
   };
   const followed = createMemo(() => props.ranking, { equals: hasSameRows });
   createEffect(followed, (ranking) => rankings.follow(ranking, listRankingParts(ranking)));

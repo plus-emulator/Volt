@@ -1,5 +1,5 @@
 import { type Point, projectPosition, RoomScene } from '@volt/scene';
-import { type Camera, RoomRenderer } from '@volt/webgl';
+import { RoomRenderer, type RoomShift } from '@volt/webgl';
 import { findPlayerAvatar, type Room, type Viewpoint } from '@volt/world';
 import { DrawSchedule } from './draw-schedule.ts';
 import type { Director, Framing } from './framing.ts';
@@ -15,7 +15,7 @@ const findExcess = (place: number, size: number): number =>
   place - Math.min(Math.max(place, size * EDGE_SHARE), size * (1 - EDGE_SHARE));
 
 interface CanvasOptions {
-  readonly onCameraMove?: (cameraShift: Point) => void;
+  readonly onShift?: (roomShift: Point) => void;
   readonly zoom?: number;
   readonly isSeeThrough?: boolean;
 }
@@ -26,7 +26,7 @@ export class RoomCanvas {
   readonly followers: ScreenFollowers;
   readonly #room: Room;
   readonly #renderer: RoomRenderer;
-  readonly #onCameraMove: CanvasOptions['onCameraMove'];
+  readonly #onShift: CanvasOptions['onShift'];
   readonly #fixedPixelSize: number | undefined;
   readonly #fitter = new ResizeObserver(() => this.#fit());
   readonly #schedule = new DrawSchedule((now) => this.#draw(now));
@@ -38,10 +38,10 @@ export class RoomCanvas {
   #director: Director | undefined;
   #framing = PLAIN_FRAMING;
 
-  constructor(room: Room, art: RoomArt, { isSeeThrough = false, onCameraMove, zoom }: CanvasOptions = {}) {
+  constructor(room: Room, art: RoomArt, { isSeeThrough = false, onShift, zoom }: CanvasOptions = {}) {
     this.element.className = 'roomCanvas';
     this.#room = room;
-    this.#onCameraMove = onCameraMove;
+    this.#onShift = onShift;
     this.#fixedPixelSize = zoom;
     this.scene = new RoomScene(room, art, this.#schedule.request);
     this.followers = new ScreenFollowers({
@@ -72,7 +72,7 @@ export class RoomCanvas {
     const { zoom } = this.#framing;
     return locateViewpoint({
       canvas: { width: Math.floor(this.element.width / zoom), height: Math.floor(this.element.height / zoom) },
-      camera: this.#placeCamera(),
+      roomShift: this.#findShift(),
       frame: {
         x: Math.round((corner.left - left) / this.pixelSize()),
         y: Math.round((corner.top - top) / this.pixelSize()),
@@ -127,7 +127,7 @@ export class RoomCanvas {
   }
 
   locatePointer({ offsetX, offsetY }: MouseEvent): Point {
-    const { x, y } = this.#placeCamera();
+    const { x, y } = this.#findShift();
     return { x: offsetX / this.pixelSize() - x, y: offsetY / this.pixelSize() - y };
   }
 
@@ -145,7 +145,7 @@ export class RoomCanvas {
     const hasMoved = point?.x !== this.#keptPoint?.x || point?.y !== this.#keptPoint?.y;
     this.#keptPoint = point;
     if (!point || !hasMoved) return;
-    const { x, y, zoom } = this.#placeCamera();
+    const { x, y, zoom } = this.#findShift();
     this.#pan = {
       x: this.#pan.x - findExcess(point.x + x, this.element.width / zoom),
       y: this.#pan.y - findExcess(point.y + y, this.element.height / zoom),
@@ -153,8 +153,8 @@ export class RoomCanvas {
   }
 
   #locateOnScreen(point: Point): Point {
-    const camera = this.#placeCamera();
-    return { x: (point.x + camera.x) * this.pixelSize(), y: (point.y + camera.y) * this.pixelSize() };
+    const shift = this.#findShift();
+    return { x: (point.x + shift.x) * this.pixelSize(), y: (point.y + shift.y) * this.pixelSize() };
   }
 
   #leaveRoom(art: RoomArt): void {
@@ -186,9 +186,9 @@ export class RoomCanvas {
     this.scene.update(now);
     this.#followKeptPlayer();
     if (this.#director) this.#letDirect(this.#director, now);
-    const camera = this.#placeCamera();
-    this.#renderer.draw(this.scene, camera);
-    this.#onCameraMove?.({ x: camera.x * this.pixelSize(), y: camera.y * this.pixelSize() });
+    const shift = this.#findShift();
+    this.#renderer.draw(this.scene, shift);
+    this.#onShift?.({ x: shift.x * this.pixelSize(), y: shift.y * this.pixelSize() });
     this.followers.update();
     return Math.min(this.scene.nextChangeAt, this.#director?.findNextChange(now) ?? Number.POSITIVE_INFINITY);
   }
@@ -205,7 +205,7 @@ export class RoomCanvas {
     return projectPosition({ x: width / 2, y: length / 2, z: 0 });
   }
 
-  #placeCamera(): Camera {
+  #findShift(): RoomShift {
     const center = this.#findCenter();
     const { sway, zoom } = this.#framing;
     return {

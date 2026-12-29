@@ -8,5 +8,5 @@ const pinAcross = (x: number): string =>
 const pinDown = (y: number): string =>
   `calc(max(var(--edge-top) + ${GAP}, ${y}px - 100%) + min(0px, ${y}px - var(--edge-top)))`;
 
-export const pinAbove = (camera: ScreenPoint, spot: ScreenPoint): string =>
-  `${pinAcross(camera.x + spot.x)} ${pinDown(camera.y + spot.y)}`;
+export const pinAbove = (roomShift: ScreenPoint, spot: ScreenPoint): string =>
+  `${pinAcross(roomShift.x + spot.x)} ${pinDown(roomShift.y + spot.y)}`;

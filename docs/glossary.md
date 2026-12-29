@@ -32,6 +32,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | visit           | How far the player is into entering a room         | session            |
 | room trail      | The rooms visited one after another since login    | history            |
 | zoom level      | How large a room is drawn, 0 to 5, usually 1       | scale              |
+| room shift      | The distance from the canvas corner to the room    | camera, offset     |
 | tile            | One square of the room floor                       | square, cell       |
 | panel           | A window of the interface                          | view, dialog       |
 | snapshot        | A read-only copy of room state for the interface   | state, model       |
@@ -306,6 +307,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | match offer     | A number of matches a player can buy               | tokens             |
 | lobby           | Where players wait until a match starts            | waiting room       |
 | arena           | The place in which a match is played               | level, field       |
+| arena scenery   | The picture behind an arena                        | backdrop           |
 | contestant      | A player in a match, as a figure in the arena      | avatar, actor      |
 | turn            | A step of 150 ms that the hotel confirms           | tick, round        |
 | subturn         | A third of a turn, the shortest step in a match    | frame, tick        |

@@ -24,7 +24,7 @@ interface ViewOptions {
   readonly now: number;
 }
 
-interface Backdrop {
+interface ViewedWall {
   readonly face: Surface;
   readonly side: WallSide;
   readonly distance: number;
@@ -46,7 +46,7 @@ const placeOnWall = (corner: Point, side: WallSide, { frame, isFlipped, offsetX,
   };
 };
 
-const alignToFloor = ({ distance, face, side }: Backdrop, assets: SidedAsset | undefined): readonly Surface[] => {
+const alignToFloor = ({ distance, face, side }: ViewedWall, assets: SidedAsset | undefined): readonly Surface[] => {
   const asset = assets?.[side];
   if (!asset) return [];
   const { frame, isFlipped } = asset;
@@ -67,7 +67,7 @@ const alignToFloor = ({ distance, face, side }: Backdrop, assets: SidedAsset | u
 };
 
 const floatClouds = (
-  { distance, face, landscapeWidth, side }: Backdrop,
+  { distance, face, landscapeWidth, side }: ViewedWall,
   { clouds }: Landscape,
   now: number,
 ): readonly Surface[] =>
@@ -99,12 +99,12 @@ export const buildWindowViews = (
   for (const run of runs) {
     const face = buildFace(run, top, PLAIN_PATTERN);
     if (hasWindow(run, windows)) {
-      const backdrop = { face, side: run.side, distance, landscapeWidth };
+      const viewedWall = { face, side: run.side, distance, landscapeWidth };
       views.push(
         { ...face, tint: landscape.tint },
-        ...alignToFloor(backdrop, landscape.sky),
-        ...floatClouds(backdrop, landscape, now),
-        ...alignToFloor(backdrop, landscape.skyline),
+        ...alignToFloor(viewedWall, landscape.sky),
+        ...floatClouds(viewedWall, landscape, now),
+        ...alignToFloor(viewedWall, landscape.skyline),
       );
     }
     distance += face.textureWidth;
