@@ -1,11 +1,5 @@
 import type { BundleLoader } from '@volt/assets';
-import {
-  ChatField,
-  type ConnectionStatus,
-  createContributions,
-  type FurnitureDescriber,
-  showHotelInterface,
-} from '@volt/interface';
+import { ChatField, type ConnectionStatus, createContributions, showHotelInterface } from '@volt/interface';
 import { HotelSession } from '@volt/session';
 import { createSignal } from 'solid-js';
 import { addPanelArt } from './add-panel-art.ts';
@@ -17,6 +11,7 @@ import { type FurnitureNames, loadFurnitureNames } from './furniture-names.ts';
 import { createHotelControls } from './hotel-controls.ts';
 import type { HotelSettings } from './hotel-settings.ts';
 import { createHotelWorld } from './hotel-world.ts';
+import { keepLoaded } from './keep-loaded.ts';
 import { openPlugins } from './open-plugins.ts';
 import { openSounds } from './open-sounds.ts';
 import { createRoomStage } from './room-stage.ts';
@@ -25,13 +20,12 @@ interface HotelSources extends Connection {
   readonly loader: BundleLoader;
 }
 
-const createDescriberLoader =
-  ({ assetUrl, furnitureIconUrl }: HotelSettings, names: Promise<FurnitureNames>) =>
-  async (): Promise<FurnitureDescriber> => {
+const createDescriberLoader = ({ assetUrl, furnitureIconUrl }: HotelSettings, names: Promise<FurnitureNames>) =>
+  keepLoaded(async (onFailure) => {
     const { loadFurnitureDescriber } = await import('./furniture-describer.ts');
     const titlesUrl = `${assetUrl}/packed/furniture-titles.txt`;
-    return loadFurnitureDescriber({ names, titlesUrl, iconUrl: furnitureIconUrl });
-  };
+    return loadFurnitureDescriber({ names, titlesUrl, iconUrl: furnitureIconUrl, onFailure });
+  });
 
 const takeTicket = (address: URL): string => {
   const ticket = address.searchParams.get('sso') ?? '';

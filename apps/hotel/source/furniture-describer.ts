@@ -6,11 +6,12 @@ interface DescriberSource {
   readonly names: Promise<FurnitureNames>;
   readonly titlesUrl: string;
   readonly iconUrl: string;
+  readonly onFailure: () => void;
 }
 
 export const loadFurnitureDescriber = async (source: DescriberSource): Promise<FurnitureDescriber> => {
   const names = await source.names;
-  const titles = await loadFurnitureTexts(source.titlesUrl, names);
+  const titles = await loadFurnitureTexts(source.titlesUrl, names, source.onFailure);
   return ({ kind, state, typeId }) => {
     const className = names[kind].get(typeId)?.className ?? '';
     return {

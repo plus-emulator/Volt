@@ -29,12 +29,7 @@ const createPainterLoader =
   };
 
 export const createBuildingControls = (sources: ControlSources): BuildingControls => {
-  const { artSources, builder, inventory, followLink, session, user } = sources;
-  let describer: Promise<FurnitureDescriber> | undefined;
-  const loadDescriber = (): Promise<FurnitureDescriber> => {
-    describer ??= sources.loadDescriber();
-    return describer;
-  };
+  const { artSources, builder, inventory, followLink, loadDescriber, session, user } = sources;
   const loadShopOffers = keepLoaded(async (forget) => {
     const { loadFurnitureTexts } = await import('./furniture-texts.ts');
     return loadFurnitureTexts(`${artSources.assetUrl}/packed/shop-offer-ids.txt`, await artSources.names, forget);
