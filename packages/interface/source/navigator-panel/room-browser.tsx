@@ -38,24 +38,26 @@ export const RoomBrowser = (props: RoomBrowserProps) => {
         chosen={search().category}
         onChoose={(category) => changeSearch({ ...search(), category })}
       />
-      <TextField
-        type="search"
-        label="Search rooms"
-        text={search().query}
-        onInput={(query) => changeSearch({ ...search(), query })}
-      />
-      <div class={styles['results']}>
-        <Show when={findShownRooms()} fallback={<p>Loading rooms…</p>}>
-          {(shownRooms) => <RoomSections sections={shownRooms().sections} onEnterRoom={enterRoom} />}
-        </Show>
-      </div>
-      <div class={styles['buttons']}>
-        <button class={styles['create']} type="button" onClick={() => props.onCreate()}>
-          Create a room
-        </button>
-        <Show when={homeRoomId() > 0}>
-          <PushButton onPress={() => enterRoom(homeRoomId())}>Go home</PushButton>
-        </Show>
+      <div class={styles['search']}>
+        <TextField
+          type="search"
+          label="Search rooms"
+          text={search().query}
+          onInput={(query) => changeSearch({ ...search(), query })}
+        />
+        <div class={styles['results']}>
+          <Show when={findShownRooms()} fallback={<p>Loading rooms…</p>}>
+            {(shownRooms) => <RoomSections sections={shownRooms().sections} onEnterRoom={enterRoom} />}
+          </Show>
+        </div>
+        <div class={styles['buttons']}>
+          <button class={styles['create']} type="button" onClick={() => props.onCreate()}>
+            Create a room
+          </button>
+          <Show when={homeRoomId() > 0}>
+            <PushButton onPress={() => enterRoom(homeRoomId())}>Go home</PushButton>
+          </Show>
+        </div>
       </div>
     </div>
   );

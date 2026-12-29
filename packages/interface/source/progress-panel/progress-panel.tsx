@@ -3,8 +3,8 @@ import { type Component, createSignal, For, Loading } from 'solid-js';
 import { countReady, type ReadyCounts } from '@volt/world';
 import { CountBadge } from '../count-badge/count-badge.tsx';
 import { followSource } from '../follow-source.ts';
+import { IconChoice } from '../icon-choice/icon-choice.tsx';
 import { Panel } from '../panel/panel.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
 import { AchievementSection } from './achievement-section.tsx';
 import { CalendarSection } from './calendar-section.tsx';
 import { DailyTaskSection } from './daily-task-section.tsx';
@@ -21,20 +21,21 @@ interface ProgressPanelProps extends SectionProps {
 
 interface Section {
   readonly title: string;
+  readonly icon: string;
   readonly component: Component<SectionProps>;
   readonly readyName?: keyof ReadyCounts;
 }
 
-const ACHIEVEMENTS: Section = { title: 'Achievements', component: AchievementSection };
-const CALENDAR: Section = { title: 'Calendar', component: CalendarSection, readyName: 'calendar' };
+const ACHIEVEMENTS: Section = { title: 'Achievements', icon: 'achievements', component: AchievementSection };
+const CALENDAR: Section = { title: 'Calendar', icon: 'calendar', component: CalendarSection, readyName: 'calendar' };
 const SECTIONS: readonly Section[] = [
   ACHIEVEMENTS,
-  { title: 'Quests', component: QuestSection },
-  { title: 'Daily tasks', component: DailyTaskSection, readyName: 'dailyTasks' },
-  { title: 'Reward tracks', component: TrackSection, readyName: 'rewardTracks' },
-  { title: 'Talents', component: TalentSection },
+  { title: 'Quests', icon: 'quests', component: QuestSection },
+  { title: 'Daily tasks', icon: 'daily-tasks', component: DailyTaskSection, readyName: 'dailyTasks' },
+  { title: 'Reward tracks', icon: 'reward-tracks', component: TrackSection, readyName: 'rewardTracks' },
+  { title: 'Talents', icon: 'talents', component: TalentSection },
   CALENDAR,
-  { title: 'Badge ranking', component: RankingSection },
+  { title: 'Badge ranking', icon: 'badge-ranking', component: RankingSection },
 ];
 
 export const ProgressPanel = (props: ProgressPanelProps) => {
@@ -48,10 +49,14 @@ export const ProgressPanel = (props: ProgressPanelProps) => {
         <nav class={styles['sections']} aria-label="Sections">
           <For each={sections()}>
             {(section) => (
-              <PushButton isPressed={section === openSection()} onPress={() => setOpenSection(section)}>
-                {section.title}
+              <IconChoice
+                icon={section.icon}
+                title={section.title}
+                isChosen={section === openSection()}
+                onPress={() => setOpenSection(section)}
+              >
                 <CountBadge count={section.readyName ? readyCounts()[section.readyName] : 0} label="ready to claim" />
-              </PushButton>
+              </IconChoice>
             )}
           </For>
         </nav>

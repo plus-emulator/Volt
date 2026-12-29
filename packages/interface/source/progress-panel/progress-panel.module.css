@@ -1,30 +1,22 @@
 @layer components {
   .progress {
     display: grid;
-    grid-template-columns: 10.5rem minmax(0, 1fr);
-    gap: 0.5rem;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
     box-sizing: border-box;
-    inline-size: 46rem;
+    inline-size: 36rem;
     max-inline-size: 100%;
     block-size: 34rem;
     max-block-size: calc(100dvb - 11rem);
-    padding: 0.5rem;
-
-    @media (width < 48rem) {
-      grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
-    }
   }
 
   .sections {
     display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
+    justify-content: space-between;
+    padding: 0.375rem 0.5rem;
+    background: var(--color-bar-edge);
+    color: var(--color-text-on-backdrop);
     overflow: auto;
     scrollbar-width: none;
-
-    @media (width < 48rem) {
-      flex-direction: row;
-    }
   }
 
   .section {
@@ -32,6 +24,7 @@
     flex-direction: column;
     gap: 0.5rem;
     min-block-size: 0;
+    padding: 0.5rem;
 
     & p {
       margin: 0;

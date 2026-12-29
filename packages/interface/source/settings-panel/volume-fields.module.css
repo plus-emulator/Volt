@@ -1,0 +1,13 @@
+@layer components {
+  .field {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr) 2.5rem;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: var(--size-control);
+  }
+
+  .volume {
+    text-align: end;
+  }
+}

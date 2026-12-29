@@ -29,17 +29,19 @@ export const SafetyPanel = (props: SafetyPanelProps) => {
     <Panel title="Safety" onClose={props.onClose}>
       <div class={styles['safety']}>
         <TabBar tabs={TABS} chosen={tab()} onChoose={setTab} />
-        <Switch>
-          <Match when={tab() === 'chat'}>
-            <PastChat controls={props.controls} player={props.player} />
-          </Match>
-          <Match when={tab() === 'report'}>
-            <OwnReport controls={props.controls} />
-          </Match>
-          <Match when={tab() === 'blocked'}>
-            <BlockedPlayers controls={props.controls} />
-          </Match>
-        </Switch>
+        <div class={styles['page']}>
+          <Switch>
+            <Match when={tab() === 'chat'}>
+              <PastChat controls={props.controls} player={props.player} />
+            </Match>
+            <Match when={tab() === 'report'}>
+              <OwnReport controls={props.controls} />
+            </Match>
+            <Match when={tab() === 'blocked'}>
+              <BlockedPlayers controls={props.controls} />
+            </Match>
+          </Switch>
+        </div>
       </div>
     </Panel>
   );
