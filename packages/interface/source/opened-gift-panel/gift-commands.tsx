@@ -18,26 +18,34 @@ export const GiftCommands = (props: OpenedGiftPanelProps) => {
     if (!props.building.inventory.furniture) props.building.requestInventory();
   });
   return (
-    <div class={styles['commands']}>
-      <Show when={props.gift.isInRoom}>
-        <PushButton onPress={store}>Put in inventory</PushButton>
-      </Show>
-      <Show when={owned()}>
-        {(furniture) => (
-          <PushButton
-            onPress={() => {
-              props.building.carryFromInventory(furniture());
-              props.onClose();
-            }}
-          >
-            Place in room
-          </PushButton>
+    <>
+      <div class={styles['commands']}>
+        <Show when={props.gift.isInRoom}>
+          <PushButton onPress={store}>Put in inventory</PushButton>
+        </Show>
+        <Show when={owned()}>
+          {(furniture) => (
+            <PushButton
+              onPress={() => {
+                props.building.carryFromInventory(furniture());
+                props.onClose();
+              }}
+            >
+              Place in room
+            </PushButton>
+          )}
+        </Show>
+        <PushButton onPress={props.onClose}>{props.gift.isInRoom ? 'Leave it here' : 'Close'}</PushButton>
+      </div>
+      <Show when={props.gift.senderName}>
+        {(senderName) => (
+          <div class={styles['giving']}>
+            <PushButton isMainAction onPress={() => giveBack(senderName())}>
+              Give one back to {senderName()}
+            </PushButton>
+          </div>
         )}
       </Show>
-      <Show when={props.gift.senderName}>
-        {(senderName) => <PushButton onPress={() => giveBack(senderName())}>Give one back</PushButton>}
-      </Show>
-      <PushButton onPress={props.onClose}>{props.gift.isInRoom ? 'Leave it here' : 'Close'}</PushButton>
-    </div>
+    </>
   );
 };

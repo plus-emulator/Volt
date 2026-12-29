@@ -23,10 +23,12 @@ export const OpenedGiftPanel = (props: OpenedGiftPanelProps) => {
             <span class={styles['star']}>
               <img src={description().iconUrl} alt="" />
             </span>
-            <strong>{description().title}</strong>
+            <p class={styles['place']}>
+              You open the gift and find <strong>{description().title}</strong>.{' '}
+              {props.gift.isInRoom ? 'It stands in the room.' : 'It is in your inventory.'}
+            </p>
           </div>
         </Loading>
-        <p class={styles['place']}>{props.gift.isInRoom ? 'It stands in the room.' : 'It is in your inventory.'}</p>
         <GiftCommands {...props} />
       </div>
     </Panel>
