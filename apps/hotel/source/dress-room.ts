@@ -1,8 +1,17 @@
-import type { WiredRoom } from '@volt/world';
+import type { Player, Room, WiredRoom } from '@volt/world';
+import { openRareMarksWhenNeeded } from './open-rare-marks.ts';
+import type { RoomArt } from './room-art.ts';
 import type { RoomCanvas } from './room-canvas.ts';
 
 interface Source {
   readonly subscribe: (listener: () => void) => () => void;
+}
+
+interface DressSources {
+  readonly art: RoomArt;
+  readonly player: Player;
+  readonly room: Room;
+  readonly wiredRoom: WiredRoom;
 }
 
 const onFirstChange = (source: Source, open: () => Promise<void>): void => {
@@ -12,7 +21,9 @@ const onFirstChange = (source: Source, open: () => Promise<void>): void => {
   });
 };
 
-export const dressRoom = (roomCanvas: RoomCanvas, { cinematic, disguises }: WiredRoom): void => {
+export const dressRoom = (roomCanvas: RoomCanvas, { art, player, room, wiredRoom }: DressSources): void => {
+  const { cinematic, disguises } = wiredRoom;
+  openRareMarksWhenNeeded({ scene: roomCanvas.scene, room, player, loadRareMarks: art.loadRareMarks });
   onFirstChange(disguises, async () => {
     const { disguiseHolders } = await import('./wired-view.ts');
     disguiseHolders(roomCanvas, disguises);

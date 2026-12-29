@@ -10,8 +10,10 @@ interface Seat {
   readonly posture: Posture;
 }
 
-export const findSeatTile = (furniture: FloorFurniture, { posture, size }: Seat, point: Point): Tile | undefined => {
-  const seatHeight = furniture.position.z + size.height - (posture === 'sit' ? SEAT_DEPTH : 0);
-  const tile = unprojectPoint(point, seatHeight);
-  return isOnFurniture(tile, furniture, size) ? tile : undefined;
+export const measureSeatHeight = ({ position }: FloorFurniture, { posture, size }: Seat): number =>
+  position.z + size.height - (posture === 'sit' ? SEAT_DEPTH : 0);
+
+export const findSeatTile = (furniture: FloorFurniture, seat: Seat, point: Point): Tile | undefined => {
+  const tile = unprojectPoint(point, measureSeatHeight(furniture, seat));
+  return isOnFurniture(tile, furniture, seat.size) ? tile : undefined;
 };

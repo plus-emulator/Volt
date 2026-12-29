@@ -88,7 +88,7 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
   const art = new RoomArt(artSources);
   const { roomCanvas, ...viewing } = createRoomView(room, art);
   const { scene } = roomCanvas;
-  dressRoom(roomCanvas, wiredRoom);
+  dressRoom(roomCanvas, { art, player, room, wiredRoom });
   roomCanvas.keepInView(() =>
     preferences.isCameraStill || wiredRoom.cinematic.aim ? NO_PLAYER : (player.details?.id ?? NO_PLAYER),
   );

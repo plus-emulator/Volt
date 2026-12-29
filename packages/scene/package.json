@@ -6,6 +6,7 @@
   "type": "module",
   "exports": {
     ".": "./source/index.ts",
+    "./marks": "./source/marks/index.ts",
     "./wired": "./source/wired/index.ts"
   },
   "dependencies": {

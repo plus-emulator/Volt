@@ -1,10 +1,12 @@
 import type { Avatar } from '@volt/world';
+import type { Point } from '../projection.ts';
 import type { SpriteImage } from '../sprite.ts';
 import { type ArtBundle, readSpriteAssets, type SpriteAsset } from '../sprite-asset.ts';
+import { shiftMark, STANDARD_LAYING_DROP } from './place-avatar.ts';
 
 const TYPING_PLACE = { offsetX: 14, offsetY: -83 };
 const HEAD_SIDE_HEIGHT = -70;
-const LAYING_DROP = 45;
+const NAP_LAYING_DROP = 45;
 const RIGHT_FACING = new Set([3, 4, 5, 6]);
 const SIDE_ON = new Set([2, 6]);
 const NAP_FRAME_MILLISECONDS = 2000;
@@ -27,29 +29,33 @@ export const findNapChange = (now: number): number =>
 
 const placeMark = (
   asset: SpriteAsset | undefined,
+  shift: Point,
   placement: Pick<SpriteImage, 'offsetX' | 'offsetY'> & Partial<SpriteImage>,
-): readonly SpriteImage[] => (asset ? [{ ...asset, tint: 0xffffff, alpha: 1, blend: 'normal', ...placement }] : []);
-
-export const placeTypingMark = (marks: AvatarMarks): readonly SpriteImage[] =>
-  placeMark(marks.get('typing'), TYPING_PLACE);
-
-export const placeNapMark = (
-  marks: AvatarMarks,
-  { bodyRotation, posture }: Avatar,
-  now: number,
 ): readonly SpriteImage[] => {
+  if (!asset) return [];
+  const offsetX = placement.offsetX + shift.x;
+  const offsetY = placement.offsetY + shift.y;
+  return [{ ...asset, tint: 0xffffff, alpha: 1, blend: 'normal', ...placement, offsetX, offsetY }];
+};
+
+export const placeTypingMark = (marks: AvatarMarks, avatar: Avatar): readonly SpriteImage[] =>
+  placeMark(marks.get('typing'), shiftMark(avatar, STANDARD_LAYING_DROP), TYPING_PLACE);
+
+export const placeNapMark = (marks: AvatarMarks, avatar: Avatar, now: number): readonly SpriteImage[] => {
+  const { bodyRotation } = avatar;
   const side = RIGHT_FACING.has(bodyRotation) ? 'right' : 'left';
   const frame = (Math.floor(now / NAP_FRAME_MILLISECONDS) % 2) + 1;
-  return placeMark(marks.get(`nap_${side}_${frame}`), {
+  return placeMark(marks.get(`nap_${side}_${frame}`), shiftMark(avatar, NAP_LAYING_DROP), {
     offsetX: placeBesideHead(bodyRotation),
-    offsetY: HEAD_SIDE_HEIGHT + (posture === 'lay' ? LAYING_DROP : 0),
+    offsetY: HEAD_SIDE_HEIGHT,
   });
 };
 
-export const placeHeart = (marks: AvatarMarks, direction: number, elapsed: number): readonly SpriteImage[] => {
+export const placeHeart = (marks: AvatarMarks, avatar: Avatar, elapsed: number): readonly SpriteImage[] => {
+  const { bodyRotation: direction } = avatar;
   const shown = limitShare((elapsed - HEART_DELAY) / HEART_FADE_MILLISECONDS) ** HEART_EASING;
   const risen = limitShare((elapsed - HEART_DELAY - HEART_FADE_MILLISECONDS) / HEART_RISE_MILLISECONDS) ** HEART_EASING;
-  return placeMark(marks.get('heart'), {
+  return placeMark(marks.get('heart'), shiftMark(avatar, STANDARD_LAYING_DROP), {
     offsetX: SIDE_ON.has(direction) ? -3 : placeBesideHead(direction),
     offsetY: Math.round(HEAD_SIDE_HEIGHT - risen * HEART_RISE),
     alpha: shown * (1 - risen),

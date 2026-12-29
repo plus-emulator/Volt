@@ -5,7 +5,7 @@ import type { Point } from '../projection.ts';
 import type { Sprite } from '../sprite.ts';
 import { findNextFloat } from './chest-contents.ts';
 import { composeFurniture, type PositionedFurniture } from './compose-furniture.ts';
-import { findSeatTile } from './find-seat-tile.ts';
+import { findSeatTile, measureSeatHeight } from './find-seat-tile.ts';
 import { findPlayingAnimation, listCurrentAnimations, planAnimations } from './animation-queue.ts';
 import type { FurnitureArt } from './furniture-art.ts';
 import type { LayerPicture } from './layer-picture.ts';
@@ -126,6 +126,13 @@ export class FurnitureDisplay {
     if (!placed?.look.posture) return undefined;
     const { art, posture } = placed.look;
     return findSeatTile(placed.furniture, { size: art.size, posture }, point);
+  }
+
+  findSeatHeight(id: number): number | undefined {
+    const placed = this.#placedFurniture.get(id);
+    if (!placed?.look.posture) return undefined;
+    const { art, posture } = placed.look;
+    return measureSeatHeight(placed.furniture, { size: art.size, posture });
   }
 
   update(now: number): boolean {

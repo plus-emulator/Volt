@@ -55,6 +55,8 @@ export interface Speech {
 export type AvatarAct =
   | { readonly kind: 'expression'; readonly roomIndex: number; readonly expression: Expression }
   | { readonly kind: 'gesture'; readonly roomIndex: number; readonly gesture: string }
+  | { readonly kind: 'number'; readonly roomIndex: number; readonly number: number }
+  | { readonly kind: 'experience'; readonly roomIndex: number; readonly amount: number }
   | { readonly kind: 'habbicon'; readonly roomIndex: number; readonly habbiconId: number };
 
 export type RoomChange =

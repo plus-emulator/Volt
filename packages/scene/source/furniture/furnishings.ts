@@ -1,4 +1,5 @@
 import { type Backdrop, type FurnitureReference, readBackdrop, type Room } from '@volt/world';
+import type { SpriteOwner } from '../sprite.ts';
 import type { FurnitureArt } from './furniture-art.ts';
 import { FurnitureDisplay, type FurnitureLookLoader, type PictureLoader } from './furniture-display.ts';
 import { FurnitureSounds } from './furniture-sounds.ts';
@@ -54,6 +55,10 @@ export class Furnishings {
 
   findArt({ id, kind }: FurnitureReference): FurnitureArt | undefined {
     return this[kind].findArt(id);
+  }
+
+  findSeatHeight(owner: SpriteOwner | undefined): number | undefined {
+    return owner?.kind === 'floor' ? this.floor.findSeatHeight(owner.id) : undefined;
   }
 
   follow({ id, kind }: FurnitureReference): void {

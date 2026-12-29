@@ -11,7 +11,7 @@ import type { Dance } from './dance.ts';
 import { EffectPlayer, type PlayedEffect } from './effect-player.ts';
 import type { FigureArt } from './figure-art.ts';
 import type { HabbiconArt } from './habbicon-art.ts';
-import { findGroundShift, placeAvatar, placeShadow } from './place-avatar.ts';
+import { findDrawnRotation, findGroundShift, placeAvatar, placeShadow } from './place-avatar.ts';
 import { placeEffect } from './place-effect.ts';
 import { type PosedFrame, STILL_FRAME } from './posed-frame.ts';
 import { poseSixSeven } from './six-seven.ts';
@@ -165,7 +165,7 @@ export class AvatarActor {
   }
 
   #turn(rotation: number): number {
-    return (rotation + (this.#effect?.turn ?? 0)) % DIRECTION_COUNT;
+    return (findDrawnRotation(rotation, this.#avatar) + (this.#effect?.turn ?? 0)) % DIRECTION_COUNT;
   }
 
   #pose(frameNumber: number, now: number, effectFrame: PosedFrame): BodyPose {
@@ -193,13 +193,13 @@ export class AvatarActor {
   }
 
   #placeMarks(marks: AvatarMarks, now: number): readonly SpriteImage[] {
-    const { bodyRotation, isAsleep, isTyping } = this.#avatar;
+    const { isAsleep, isTyping } = this.#avatar;
     const { expression } = this.#mood;
     return [
-      ...(isTyping ? placeTypingMark(marks) : []),
+      ...(isTyping ? placeTypingMark(marks, this.#avatar) : []),
       ...(isAsleep ? placeNapMark(marks, this.#avatar, now) : []),
       ...this.#habbicon.place(this.#avatar, now),
-      ...(expression?.name === 'kiss' ? placeHeart(marks, bodyRotation, now - expression.startedAt) : []),
+      ...(expression?.name === 'kiss' ? placeHeart(marks, this.#avatar, now - expression.startedAt) : []),
     ];
   }
 

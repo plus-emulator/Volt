@@ -2,13 +2,13 @@ import type { Avatar } from '@volt/world';
 import type { SpriteImage } from '../sprite.ts';
 import type { SpriteAsset } from '../sprite-asset.ts';
 import type { HabbiconArt } from './habbicon-art.ts';
+import { shiftMark, STANDARD_LAYING_DROP } from './place-avatar.ts';
 
 const SHOWN_MILLISECONDS = 3000;
 const APPEAR_MILLISECONDS = 180;
 const VANISH_MILLISECONDS = 350;
 const RISE = 12;
 const BOTTOM = -91;
-const LAYING_DROP = 45;
 const FACING_RIGHT = new Set([0, 1, 2]);
 
 interface ShownHabbicon {
@@ -46,17 +46,19 @@ export class AvatarHabbicon {
     this.#waiting = undefined;
   }
 
-  place({ bodyRotation, posture }: Avatar, now: number): readonly SpriteImage[] {
+  place(avatar: Avatar, now: number): readonly SpriteImage[] {
     if (!this.#shown) return [];
     const { art, startedAt } = this.#shown;
     const elapsed = now - startedAt;
     const appeared = Math.min(1, elapsed / APPEAR_MILLISECONDS);
     const { asset } = findStep(art, elapsed);
+    const shift = shiftMark(avatar, STANDARD_LAYING_DROP);
     return [
       {
         ...asset,
-        offsetY: asset.offsetY + BOTTOM + Math.round((1 - appeared) * RISE) + (posture === 'lay' ? LAYING_DROP : 0),
-        isFlipped: art.isFacingLeft && FACING_RIGHT.has(bodyRotation),
+        offsetX: asset.offsetX + shift.x,
+        offsetY: asset.offsetY + BOTTOM + Math.round((1 - appeared) * RISE) + shift.y,
+        isFlipped: art.isFacingLeft && FACING_RIGHT.has(avatar.bodyRotation),
         tint: 0xffffff,
         alpha: Math.min(appeared, (SHOWN_MILLISECONDS - elapsed) / VANISH_MILLISECONDS),
         blend: 'normal',

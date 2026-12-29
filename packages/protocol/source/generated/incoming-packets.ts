@@ -1406,6 +1406,12 @@ export interface AvatarGotEffectPacket {
   readonly delay: number;
 }
 
+export interface AvatarNumberShownPacket {
+  readonly kind: 'avatarNumberShown';
+  readonly roomIndex: number;
+  readonly number: number;
+}
+
 export interface AvatarFellAsleepPacket {
   readonly kind: 'avatarFellAsleep';
   readonly roomIndex: number;
@@ -3915,6 +3921,7 @@ export type IncomingPacket =
   | AvatarExpressedPacket
   | AvatarDancedPacket
   | AvatarGotEffectPacket
+  | AvatarNumberShownPacket
   | AvatarFellAsleepPacket
   | AvatarCarriedItemPacket
   | AvatarTypedPacket

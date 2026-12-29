@@ -25,6 +25,7 @@ export const applyPetsPacket = createApplier<PetsWorld>({
     if (!treatment || petName === undefined || playerName === undefined) return;
     announcements.add({ kind: 'pet', news: { kind: 'treated', treatment, petName, playerName } });
   },
+  petGainedExperience: ({ room }, { amount, roomIndex }) => room.perform({ kind: 'experience', roomIndex, amount }),
   petLeveledUp: ({ announcements }, { level, name }) =>
     announcements.add({ kind: 'pet', news: { kind: 'leveledUp', petName: name, level } }),
   petScratched: ({ announcements, player, room }, { name, roomIndex }) => {

@@ -150,6 +150,7 @@ export const applyRoomPacket = createApplier<Room>({
     if (name) room.perform({ kind: 'expression', roomIndex, expression: { name, signNumber: undefined } });
   },
   avatarUsedHabbicon: (room, { habbiconId, roomIndex }) => room.perform({ kind: 'habbicon', roomIndex, habbiconId }),
+  avatarNumberShown: (room, { number, roomIndex }) => room.perform({ kind: 'number', roomIndex, number }),
   avatarDanced: (room, { dance, roomIndex }) => room.changeAvatar(roomIndex, { danceNumber: dance }),
   avatarGotEffect: (room, { delay, effect, roomIndex }) =>
     room.changeAvatar(roomIndex, { effectNumber: effect, effectDelay: delay }),

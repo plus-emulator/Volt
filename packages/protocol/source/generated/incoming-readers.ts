@@ -1514,6 +1514,8 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
       }),
     ],
 
+    [922, (reader) => ({ kind: 'avatarNumberShown', roomIndex: reader.readInteger(), number: reader.readInteger() })],
+
     [3060, (reader) => ({ kind: 'avatarFellAsleep', roomIndex: reader.readInteger(), isAsleep: reader.readBoolean() })],
 
     [78, (reader) => ({ kind: 'avatarCarriedItem', roomIndex: reader.readInteger(), itemId: reader.readInteger() })],

@@ -14,6 +14,7 @@ import type { EquippedFigure } from './wardrobe.ts';
 
 export interface AvatarArtSource {
   readonly loadAvatarMarks: () => Promise<AvatarMarks>;
+  readonly loadRareMarks: () => Promise<AvatarMarks>;
   readonly loadEffect: (effectNumber: number) => Promise<AvatarEffect | undefined>;
   readonly loadDance: (danceNumber: number) => Promise<Dance>;
   readonly loadHabbicon: (habbiconId: number) => Promise<HabbiconArt | undefined>;

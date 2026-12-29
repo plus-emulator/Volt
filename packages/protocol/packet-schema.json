@@ -1314,6 +1314,13 @@
         "delay": "integer"
       }
     },
+    "avatarNumberShown": {
+      "header": 922,
+      "fields": {
+        "roomIndex": "integer",
+        "number": "integer"
+      }
+    },
     "avatarFellAsleep": {
       "header": 3060,
       "fields": {

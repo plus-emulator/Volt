@@ -45,6 +45,8 @@ Use these words in names. Do not use the words in the last column for the same t
 | sign            | A numbered card an avatar holds up                 | placard            |
 | dance           | A looping movement chosen by number                | animation          |
 | mark            | A small image beside an avatar's head              | addition, icon     |
+| rare mark       | A mark few rooms show, as on an ignored player     | extra mark         |
+| seat ring       | The ring on the part of a high seat pointed at     | cursor             |
 | carried item    | What an avatar holds in its right hand             | hand item          |
 | garment         | One part of a figure that a player chooses         | clothing, set      |
 | garment type    | The place of a garment on a figure, such as `hr`   | category, slot     |

@@ -142,6 +142,9 @@ export class RoomArt {
   readonly loadAvatarMarks = async (): Promise<AvatarMarks> =>
     readAvatarMarks(await this.#loadBundle('packed', 'marks'));
 
+  readonly loadRareMarks = async (): Promise<AvatarMarks> =>
+    readAvatarMarks(await this.#loadBundle('packed', 'rare-marks'));
+
   readonly loadDance = (danceNumber: number): Promise<Dance> =>
     this.#dances.find(String(danceNumber), async () =>
       readDance((await this.#loadBundle('effect', `Dance${danceNumber}`)).description),

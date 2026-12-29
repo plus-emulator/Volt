@@ -39,7 +39,7 @@ export class RoomScene {
   readonly floorCarrier: FloorCarrier;
   readonly wallCarrier: WallCarrier;
   readonly companionCarrier: CompanionCarrier;
-  readonly tileMarks = new TileMarks(() => this.#refresh());
+  readonly tileMarks: TileMarks;
   readonly highlights = new Highlights(() => this.#refresh());
   readonly #room: Room;
   readonly #artSource: ArtSource;
@@ -62,6 +62,7 @@ export class RoomScene {
     this.#light = new RoomLight(room, () => this.#furnishings.backdrop);
     this.#artSource = artSource;
     this.#onChange = onChange;
+    this.tileMarks = new TileMarks(artSource.loadRareMarks, () => this.#refresh());
     this.#furnishings = new Furnishings({
       room,
       artSource,
@@ -179,7 +180,8 @@ export class RoomScene {
     const tile = point && findTile(point, this.#room.stackingMap);
     const freePoint = this.#isCarrying ? undefined : point;
     this.#pointedOwner = freePoint && this.findOwnerAt(freePoint);
-    this.tileMarks.pointAt(freePoint && findWalkTile(freePoint, this.#pointedOwner));
+    const seatHeight = this.#furnishings.findSeatHeight(this.#pointedOwner);
+    this.tileMarks.pointAt(freePoint && findWalkTile(freePoint, this.#pointedOwner), seatHeight);
     this.floorCarrier.pointAt(tile);
     this.companionCarrier.pointAt(tile);
     this.wallCarrier.pointAt(point);

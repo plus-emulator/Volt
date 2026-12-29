@@ -21,6 +21,17 @@ const MARK_IMAGES = {
   heart: 'blowkiss',
 };
 
+const RARE_MARK_IMAGES = {
+  experience: 'pet_experience_bubble',
+  ignored: 'user_muted',
+  number_1: 'number_1',
+  number_2: 'number_2',
+  number_3: 'number_3',
+  number_4: 'number_4',
+  number_5: 'number_5',
+};
+const SEAT_RING_ORIGIN = { x: 10, y: 9 };
+
 const listImages = async (folder: string): Promise<readonly string[]> =>
   (await readdir(join(artFolder, folder, 'images')))
     .filter((file) => file.endsWith('.png'))
@@ -100,6 +111,16 @@ await Promise.all([
         `avatar_additions/images/avatar_addition_user_${image}.png`,
       ]),
     ),
+  ),
+  packBundle(
+    'rare-marks',
+    { assets: { ...placeAtOrigin(Object.keys(RARE_MARK_IMAGES)), seat_ring: SEAT_RING_ORIGIN } },
+    new Map([
+      ...Object.entries(RARE_MARK_IMAGES).map(
+        ([name, image]) => [`rare-marks_${name}`, `avatar_additions/images/avatar_addition_${image}.png`] as const,
+      ),
+      ['rare-marks_seat_ring', 'tile_cursor/images/tile_cursor_64_b_0_0.png'],
+    ]),
   ),
   packBundle(
     'group-badge',
