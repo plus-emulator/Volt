@@ -35,8 +35,10 @@ export class Dressers {
     placedFurniture: IteratorObject<PlacedFurniture>,
   ): readonly Sprite[] {
     const dressed: Sprite[] = [];
+    const hasDressers = this.#dressers.length > 0;
     for (const { furniture, sprites } of placedFurniture) {
-      dressed.push(...this.#dress({ kind, id: furniture.id }, sprites));
+      const shownSprites = hasDressers ? this.#dress({ kind, id: furniture.id }, sprites) : sprites;
+      for (const sprite of shownSprites) dressed.push(sprite);
     }
     return dressed;
   }

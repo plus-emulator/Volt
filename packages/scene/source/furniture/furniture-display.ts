@@ -62,6 +62,7 @@ export class FurnitureDisplay {
   readonly #options: DisplayOptions;
   readonly #placedFurniture = new Map<number, PlacedFurniture>();
   #preview: FurniturePreview | undefined;
+  #nextChangeAt = Number.POSITIVE_INFINITY;
 
   constructor(options: DisplayOptions) {
     this.#options = options;
@@ -72,9 +73,7 @@ export class FurnitureDisplay {
   }
 
   get nextChangeAt(): number {
-    return this.#placedFurniture
-      .values()
-      .reduce((earliest, { nextChangeAt }) => Math.min(earliest, nextChangeAt), Number.POSITIVE_INFINITY);
+    return this.#nextChangeAt;
   }
 
   loadLook(model: FurnitureModel): Promise<FurnitureLook | undefined> {
@@ -130,13 +129,15 @@ export class FurnitureDisplay {
   }
 
   update(now: number): boolean {
-    let hasChanged = false;
-    for (const [id, placed] of this.#placedFurniture) {
-      if (placed.nextChangeAt > now) continue;
-      this.#placedFurniture.set(id, this.#compose(placed, now));
-      hasChanged = true;
+    if (this.#nextChangeAt > now) return false;
+    let nextChangeAt = Number.POSITIVE_INFINITY;
+    for (const placed of this.#placedFurniture.values()) {
+      const shown = placed.nextChangeAt > now ? placed : this.#compose(placed, now);
+      if (shown !== placed) this.#placedFurniture.set(placed.furniture.id, shown);
+      nextChangeAt = Math.min(nextChangeAt, shown.nextChangeAt);
     }
-    return hasChanged;
+    this.#nextChangeAt = nextChangeAt;
+    return true;
   }
 
   #findFurniture(id: number): PositionedFurniture | undefined {
@@ -156,6 +157,7 @@ export class FurnitureDisplay {
       sprites: [],
       nextChangeAt: 0,
     });
+    this.#nextChangeAt = 0;
     this.#options.onChange();
     this.#compareState(previous?.furniture.state, furniture, look.art);
   }
@@ -171,12 +173,13 @@ export class FurnitureDisplay {
     const picture = await loading;
     const placed = this.#placedFurniture.get(furniture.id);
     if (placed?.furniture !== furniture) return;
-    this.#placedFurniture.set(furniture.id, { ...placed, picture, nextChangeAt: 0 });
+    this.#placedFurniture.set(furniture.id, { ...placed, picture, sprites: [], nextChangeAt: 0 });
+    this.#nextChangeAt = 0;
     this.#options.onChange();
   }
 
   #compose(placed: PlacedFurniture, now: number): PlacedFurniture {
-    const { animations, animationStart, furniture, look, picture } = placed;
+    const { animations, animationStart, furniture, look, picture, sprites } = placed;
     const clockFrame = readClockFrame(now);
     const startFrame = animationStart ?? alignToPose(clockFrame);
     const elapsedFrames = clockFrame - startFrame;
@@ -188,15 +191,18 @@ export class FurnitureDisplay {
     return {
       ...placed,
       animationStart: startFrame,
-      sprites: composeFurniture({
-        kind: this.#options.kind,
-        furniture: shownFurniture,
-        ...look,
-        picture,
-        animation: playing.animation,
-        elapsedFrames: playing.elapsedFrames,
-        opacity,
-      }),
+      sprites: composeFurniture(
+        {
+          kind: this.#options.kind,
+          furniture: shownFurniture,
+          ...look,
+          picture,
+          animation: playing.animation,
+          elapsedFrames: playing.elapsedFrames,
+          opacity,
+        },
+        furniture.step ? [] : sprites,
+      ),
       nextChangeAt: isMoving(furniture, now) ? now : findFrameStart(startFrame + nextFrame),
     };
   }

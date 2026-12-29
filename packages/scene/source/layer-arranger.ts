@@ -19,23 +19,21 @@ const isInDoorway = ({ appearance, entryTile }: Room, { x, y }: Position): boole
   !appearance.hasHiddenWalls && entryTile?.y === Math.round(y) && x < entryTile.x + DOORSTEP;
 
 export class LayerArranger {
-  readonly #behind = new DepthOrder();
-  readonly #inDoorway = new DepthOrder();
-  readonly #inside = new DepthOrder();
+  readonly #order = new DepthOrder();
 
   arrange(
     room: Room,
     { avatars, furnishings, surfaces: { doorway, interior }, windowViews }: SceneParts,
   ): readonly SceneLayer[] {
-    const behind: Sprite[] = [];
     const inDoorway: Sprite[] = [];
-    const inside: Sprite[] = [];
-    for (const sprite of furnishings) (sprite.depth > BEHIND_ROOM_DEPTH ? behind : inside).push(sprite);
-    for (const { position, sprites } of avatars) (isInDoorway(room, position) ? inDoorway : inside).push(...sprites);
+    const inRoom = [...furnishings];
+    for (const { position, sprites } of avatars) (isInDoorway(room, position) ? inDoorway : inRoom).push(...sprites);
+    const arranged = this.#order.arrange(inRoom);
+    const behindCount = arranged.findIndex(({ depth }) => depth <= BEHIND_ROOM_DEPTH);
     return [
-      { surfaces: [], windowViews: undefined, sprites: this.#behind.arrange(behind) },
-      { surfaces: doorway, windowViews: undefined, sprites: this.#inDoorway.arrange(inDoorway) },
-      { surfaces: interior, windowViews, sprites: this.#inside.arrange(inside) },
+      { surfaces: [], windowViews: undefined, sprites: behindCount < 0 ? arranged : arranged.slice(0, behindCount) },
+      { surfaces: doorway, windowViews: undefined, sprites: new DepthOrder().arrange(inDoorway) },
+      { surfaces: interior, windowViews, sprites: behindCount < 0 ? [] : arranged.slice(behindCount) },
     ];
   }
 }

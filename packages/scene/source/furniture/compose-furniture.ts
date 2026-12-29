@@ -113,11 +113,21 @@ const findOwner = ({ art, furniture, kind }: FurniturePose, layer: Layer): Sprit
     ? undefined
     : { kind, id: furniture.id, layerTag: layer.tag };
 
-const composeLayer = (pose: FurniturePose, posedLayer: PosedLayer): Sprite => {
+const isSameImage = (shown: SpriteImage | undefined, image: LayerImage): boolean =>
+  shown?.frame === image.frame &&
+  shown.isFlipped === image.isFlipped &&
+  shown.offsetX === image.offsetX &&
+  shown.offsetY === image.offsetY;
+
+const isShowing = (sprite: Sprite, images: readonly LayerImage[]): boolean =>
+  sprite.images.length === images.length && images.every((image, place) => isSameImage(sprite.images[place], image));
+
+const composeLayer = (pose: FurniturePose, posedLayer: PosedLayer, shownSprite: Sprite | undefined): Sprite => {
   const { furniture, opacity } = pose;
   const { layer, layerIndex } = posedLayer;
   const isEmblemHidden = layer.tag === WIRED_EMBLEM_LAYER && hasNoWired(furniture);
   const images = isEmblemHidden ? [] : findLayerImages(pose, posedLayer);
+  if (shownSprite && isShowing(shownSprite, images)) return shownSprite;
   const layerDepth = findBillboardDepth(pose, layer) - (layer.z + layerIndex) / DEPTH_UNITS_PER_TILE;
   const tint = findTint(pose, posedLayer);
   const layerOpacity = layer.tag === BILLBOARD_LAYER ? readBillboard(furniture).opacity : layer.alpha / OPAQUE;
@@ -129,11 +139,14 @@ const composeLayer = (pose: FurniturePose, posedLayer: PosedLayer): Sprite => {
   };
 };
 
-export const composeFurniture = (pose: FurniturePose): readonly Sprite[] => {
+export const composeFurniture = (pose: FurniturePose, shownSprites: readonly Sprite[] = []): readonly Sprite[] => {
   const direction = chooseDirection(pose.art, pose.furniture.rotation);
-  const shadow = composeShadow(pose);
   const layers = pose.art.directions.get(direction) ?? [];
-  const sprites = layers.map((layer, layerIndex) => composeLayer(pose, { layer, layerIndex, direction }));
   const contents = composeChestContents(pose, layers.length);
+  const reusable = contents.length > 0 ? [] : shownSprites;
+  const shadow = reusable.length > layers.length ? reusable[0] : composeShadow(pose);
+  const sprites = layers.map((layer, layerIndex) =>
+    composeLayer(pose, { layer, layerIndex, direction }, reusable.at(layerIndex - layers.length)),
+  );
   return shadow ? [shadow, ...sprites, ...contents] : [...sprites, ...contents];
 };

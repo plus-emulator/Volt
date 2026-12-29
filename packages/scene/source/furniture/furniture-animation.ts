@@ -39,8 +39,22 @@ const readSequence = ({ frames, loopCount }: JsonObject): readonly DirectedFrame
   return Array.from({ length: Math.max(1, readNumber(loopCount, 1)) }, () => sequence).flat();
 };
 
+const isSameFrame = (first: DirectedFrame, second: DirectedFrame): boolean =>
+  first.frameNumber === second.frameNumber &&
+  first.x === second.x &&
+  first.y === second.y &&
+  first.shifts.size + second.shifts.size === 0;
+
+const shareRepeatedFrames = (frames: readonly DirectedFrame[]): readonly DirectedFrame[] => {
+  let [shownFrame] = frames;
+  return frames.map((frame) => {
+    if (!shownFrame || !isSameFrame(shownFrame, frame)) shownFrame = frame;
+    return shownFrame;
+  });
+};
+
 const readLayerAnimation = ({ frameRepeat, frameSequences, loopCount }: JsonObject): LayerAnimation => ({
-  frames: readObjects(frameSequences).flatMap(readSequence),
+  frames: shareRepeatedFrames(readObjects(frameSequences).flatMap(readSequence)),
   loopCount: Math.max(0, readNumber(loopCount, 1)),
   frameRepeat: Math.max(1, readNumber(frameRepeat, 1)),
 });
@@ -86,22 +100,17 @@ export const findAnimationFrame = (
   const position = Math.floor(elapsedFrames / frameRepeat);
   const isFinished = loopCount > 0 && position >= frames.length * loopCount;
   const frame = frames[isFinished ? frames.length - 1 : position % frames.length];
-  return frame ? { ...frame, ...frame.shifts.get(direction) } : FIRST_FRAME;
+  if (!frame) return FIRST_FRAME;
+  const shift = frame.shifts.get(direction);
+  return shift ? { ...frame, ...shift } : frame;
 };
-
-const isSameFrame = (first: DirectedFrame | undefined, second: DirectedFrame | undefined): boolean =>
-  first?.frameNumber === second?.frameNumber &&
-  first?.x === second?.x &&
-  first?.y === second?.y &&
-  first?.shifts.size === 0 &&
-  second?.shifts.size === 0;
 
 const findNextLayerChange = ({ frameRepeat, frames, loopCount }: LayerAnimation, elapsedFrames: number): number => {
   const position = Math.floor(elapsedFrames / frameRepeat);
   const end = loopCount > 0 ? frames.length * loopCount : Number.POSITIVE_INFINITY;
   const shownFrame = frames[position % frames.length];
   let next = position + 1;
-  while (next < position + frames.length && isSameFrame(frames[next % frames.length], shownFrame)) next += 1;
+  while (next < position + frames.length && frames[next % frames.length] === shownFrame) next += 1;
   return frames.length < 2 || next >= end ? Number.POSITIVE_INFINITY : next * frameRepeat;
 };
 
