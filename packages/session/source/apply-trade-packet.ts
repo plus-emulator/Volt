@@ -21,6 +21,7 @@ const readSide = ({ accountId, credits, furniture }: TradeSideEntry): TradeSide 
     typeId,
     category,
     state: state.value,
+    wrapping: 0,
     canStack,
     canTrade: true,
   })),

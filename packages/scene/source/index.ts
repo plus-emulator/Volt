@@ -4,11 +4,16 @@ export { type Dance, readDance } from './avatar/dance.ts';
 export { FigureArt, type FigureAssets, type FigurePortrait } from './avatar/figure-art.ts';
 export { type PetArt, readPetArt } from './avatar/pet-art.ts';
 export { BODY_BUNDLE, type EquippedFigure, Wardrobe } from './avatar/wardrobe.ts';
-export { type FurnitureArt, readFurnitureArt } from './furniture/furniture-art.ts';
+export {
+  findNoteColorNumber,
+  type FurnitureArt,
+  type FurniturePurpose,
+  readFurnitureArt,
+} from './furniture/furniture-art.ts';
 export type { FurnitureLookLoader } from './furniture/furniture-display.ts';
 export { type Point, projectPosition, unprojectPoint } from './projection.ts';
 export { RoomScene } from './room-scene.ts';
-export type { Blend, Frame, PixelSheet, Sprite, SpriteImage, SpriteOwner } from './sprite.ts';
+export type { Blend, Frame, PixelSheet, Sprite, SpriteImage, SpriteOwner, TouchedFurniture } from './sprite.ts';
 export { type ArtBundle, readSpriteAssets, type SpriteAsset } from './sprite-asset.ts';
 export { type Landscape, readLandscapes } from './surfaces/landscape.ts';
 export type { SceneLayer, Surface } from './surfaces/surface.ts';

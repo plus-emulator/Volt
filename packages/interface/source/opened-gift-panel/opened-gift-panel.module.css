@@ -1,0 +1,27 @@
+@layer components {
+  .gift {
+    display: grid;
+    gap: 0.75rem;
+    box-sizing: border-box;
+    inline-size: 20rem;
+    max-inline-size: 100%;
+    padding: 0.75rem;
+  }
+
+  .product {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .place {
+    margin: 0;
+  }
+
+  .commands {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: end;
+    gap: 0.5rem;
+  }
+}

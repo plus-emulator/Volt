@@ -15,6 +15,7 @@ export class SpriteProgram {
   readonly #program: WebGLProgram;
   readonly #viewportSize: WebGLUniformLocation | null;
   readonly #cameraOffset: WebGLUniformLocation | null;
+  readonly #roomLight: WebGLUniformLocation | null;
 
   constructor(gl: WebGL2RenderingContext) {
     this.#gl = gl;
@@ -28,12 +29,22 @@ export class SpriteProgram {
     gl.useProgram(this.#program);
     this.#viewportSize = gl.getUniformLocation(this.#program, 'viewportSize');
     this.#cameraOffset = gl.getUniformLocation(this.#program, 'cameraOffset');
+    this.#roomLight = gl.getUniformLocation(this.#program, 'roomLight');
   }
 
   setCamera({ x, y }: Camera): void {
     const { height, width } = this.#gl.canvas;
     this.#gl.uniform2f(this.#viewportSize, width, height);
     this.#gl.uniform2f(this.#cameraOffset, x, y);
+  }
+
+  setLight(color: number): void {
+    this.#gl.uniform3f(
+      this.#roomLight,
+      ((color >> 16) & 0xff) / 0xff,
+      ((color >> 8) & 0xff) / 0xff,
+      (color & 0xff) / 0xff,
+    );
   }
 
   describeInstances(firstInstance: number): void {

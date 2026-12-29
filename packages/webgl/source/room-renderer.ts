@@ -7,6 +7,11 @@ const ATTRIBUTE_COUNT = 7;
 const QUAD_VERTICES = 4;
 const ATLAS_GROWTHS = [1, 2, 2, 2, 2];
 
+interface Picture {
+  readonly layers: readonly SceneLayer[];
+  readonly light: number;
+}
+
 interface GraphicsState {
   readonly program: SpriteProgram;
   readonly atlas: FrameAtlas;
@@ -18,6 +23,7 @@ export class RoomRenderer {
   #graphics: GraphicsState;
   #uploadedLayers: readonly SceneLayer[] | undefined;
   #drawnCamera: Camera | undefined;
+  #drawnLight: number | undefined;
 
   constructor(canvas: HTMLCanvasElement) {
     const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: true });
@@ -51,15 +57,18 @@ export class RoomRenderer {
     this.#drawnCamera = undefined;
   }
 
-  draw(layers: readonly SceneLayer[], camera: Camera): void {
+  draw({ layers, light }: Picture, camera: Camera): void {
     const hasNewLayers = layers !== this.#uploadedLayers;
-    if (!hasNewLayers && camera.x === this.#drawnCamera?.x && camera.y === this.#drawnCamera.y) return;
+    const hasSameCamera = camera.x === this.#drawnCamera?.x && camera.y === this.#drawnCamera.y;
+    if (!hasNewLayers && hasSameCamera && light === this.#drawnLight) return;
     if (hasNewLayers) this.#uploadInstances(layers);
     this.#drawnCamera = camera;
+    this.#drawnLight = light;
     const gl = this.#gl;
     gl.viewport(0, 0, gl.canvas.width, gl.canvas.height);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
     this.#graphics.program.setCamera(camera);
+    this.#graphics.program.setLight(light);
     for (const { blendGroup, count, start } of this.#instances.runs) {
       this.#chooseBlending(blendGroup);
       this.#chooseStencil(blendGroup);

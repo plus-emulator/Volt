@@ -7,6 +7,7 @@ import {
   type Dance,
   FigureArt,
   type FigureAssets,
+  findNoteColorNumber,
   type FurnitureArt,
   type FurnitureLookLoader,
   type Landscape,
@@ -130,7 +131,8 @@ export class RoomArt {
     const art = await this.#furnitureArt.find(artName, async () =>
       readFurnitureArt(artName, await this.#loadBundle('furniture', artName)),
     );
-    return art && { art, colorNumber, posture };
+    if (!art) return undefined;
+    return { art, colorNumber: art.purpose === 'note' ? findNoteColorNumber(art, state) : colorNumber, posture };
   };
 
   #loadPlainFigure(figure: string): Promise<FigureArt> {

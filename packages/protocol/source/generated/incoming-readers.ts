@@ -5,6 +5,7 @@ import { readFriend } from '../friend.ts';
 import { readFriendChange } from '../friend-change.ts';
 import { readFurnitureState } from '../furniture-state.ts';
 import { readMessageContent } from '../message-content.ts';
+import { readMoodLightSettings } from '../mood-light-settings.ts';
 import { readOptionalRider } from '../roller-rider.ts';
 import { readOwnedFurniture } from '../owned-furniture.ts';
 import { readRoomListing } from '../room-listing.ts';
@@ -995,6 +996,42 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
         roleName: reader.readString(),
         roleBadge: reader.readString(),
         permissions: reader.readList(readPermission),
+      }),
+    ],
+
+    [
+      1945,
+      (reader) => ({
+        kind: 'gateMoved',
+        furnitureId: reader.readInteger(),
+        isOpen: reader.readInteger(),
+        roomIndex: reader.readInteger(),
+      }),
+    ],
+
+    [2545, (reader) => ({ kind: 'noteOpened', furnitureId: reader.readString(), content: reader.readString() })],
+
+    [
+      1949,
+      (reader) => ({
+        kind: 'moodLightOpened',
+        settings: readMoodLightSettings(reader),
+        isOn: reader.readBoolean(),
+        furnitureId: reader.readInteger(),
+      }),
+    ],
+
+    [
+      106,
+      (reader) => ({
+        kind: 'giftOpened',
+        productKind: reader.readString(),
+        typeId: reader.readInteger(),
+        productName: reader.readString(),
+        furnitureId: reader.readInteger(),
+        placedKind: reader.readString(),
+        isInRoom: reader.readBoolean(),
+        state: reader.readString(),
       }),
     ],
   ],

@@ -4,6 +4,7 @@ import {
   type CatalogueProduct,
   type FloorFurniture,
   FloorPlan,
+  PLAIN_FURNITURE,
   type Position,
   Room,
   type WallFurniture,
@@ -27,13 +28,12 @@ const DECORATIONS: Readonly<Record<string, 'floor' | 'wallpaper' | 'landscape'>>
 };
 
 const placeOnFloor = ({ typeId, variant }: CatalogueProduct): FloorFurniture => ({
+  ...PLAIN_FURNITURE,
   id: SHOWN_ID,
   typeId,
   state: variant,
   rotation: FRONT_ROTATION,
   position: CENTER,
-  step: undefined,
-  rolledAt: undefined,
 });
 
 const hangOnWall = (typeId: number, state: string): WallFurniture => ({

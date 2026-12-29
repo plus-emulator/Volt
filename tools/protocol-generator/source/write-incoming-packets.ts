@@ -20,6 +20,7 @@ const HANDWRITTEN_STRUCTURES: Readonly<Record<string, string>> = {
   FriendChange: '../friend-change.ts',
   FurnitureState: '../furniture-state.ts',
   MessageContent: '../message-content.ts',
+  MoodLightSettings: '../mood-light-settings.ts',
   OptionalRider: '../roller-rider.ts',
   OwnedFurniture: '../owned-furniture.ts',
   RoomListing: '../room-listing.ts',

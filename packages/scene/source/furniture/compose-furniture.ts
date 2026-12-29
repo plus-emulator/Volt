@@ -8,6 +8,8 @@ const DEPTH_UNITS_PER_TILE = 1000;
 const OPAQUE = 255;
 const SHADOW_ALPHA = 48 / OPAQUE;
 const WHITE = 0xffffff;
+const RIBBON_LAYER = 2;
+const RIBBONS_PER_BOX = 1000;
 
 export type PositionedFurniture = FloorFurniture;
 
@@ -33,10 +35,16 @@ const composeShadow = ({ art, furniture, opacity }: FurniturePose): Sprite | und
   };
 };
 
+const wrapLayer = (wrapping: number, layerIndex: number, animatedFrame: number): number => {
+  if (animatedFrame !== 0 || layerIndex > RIBBON_LAYER) return animatedFrame;
+  return layerIndex === RIBBON_LAYER ? wrapping % RIBBONS_PER_BOX : Math.floor(wrapping / RIBBONS_PER_BOX);
+};
+
 const composeLayer = (pose: FurniturePose, layer: Layer, layerIndex: number): Sprite | undefined => {
   const { animation, art, colorNumber, elapsedFrames, furniture, kind, opacity } = pose;
   const direction = chooseDirection(art, furniture.rotation);
-  const { frameNumber, x, y } = findAnimationFrame(animation?.get(layerIndex), elapsedFrames, direction);
+  const { frameNumber: animatedFrame, x, y } = findAnimationFrame(animation?.get(layerIndex), elapsedFrames, direction);
+  const frameNumber = art.isWrapping ? wrapLayer(furniture.wrapping, layerIndex, animatedFrame) : animatedFrame;
   const asset = art.assets.get(`${art.name}_64_${LAYER_LETTERS[layerIndex]}_${direction}_${frameNumber}`);
   if (!asset) return undefined;
   const layerDepth = -(layer.z + layerIndex) / DEPTH_UNITS_PER_TILE;
@@ -53,7 +61,7 @@ const composeLayer = (pose: FurniturePose, layer: Layer, layerIndex: number): Sp
         blend: layer.blend,
       },
     ],
-    owner: layer.isClickThrough ? undefined : { kind, id: furniture.id },
+    owner: layer.isClickThrough ? undefined : { kind, id: furniture.id, layerTag: layer.tag },
   };
 };
 

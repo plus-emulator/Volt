@@ -1,0 +1,31 @@
+@layer components {
+  .gift {
+    display: grid;
+    gap: 0.75rem;
+    box-sizing: border-box;
+    inline-size: 21rem;
+    max-inline-size: 100%;
+    padding: 0.75rem;
+  }
+
+  .card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-block-size: 6rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.25rem;
+    background: var(--color-bubble-shine);
+  }
+
+  .message {
+    margin: 0;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+
+  .advice {
+    margin: 0;
+    font-size: 0.8125rem;
+  }
+}

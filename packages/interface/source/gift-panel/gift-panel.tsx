@@ -1,0 +1,42 @@
+import type { GiftContent } from '@volt/world';
+import { Loading, Show } from 'solid-js';
+import type { ContentsControls } from '../contents-controls.ts';
+import { FigureImage } from '../figure-image/figure-image.tsx';
+import { Panel } from '../panel/panel.tsx';
+import { PushButton } from '../push-button/push-button.tsx';
+import type { RoomView } from '../room-view.ts';
+import styles from './gift-panel.module.css';
+
+interface GiftPanelProps {
+  readonly gift: GiftContent;
+  readonly controls: ContentsControls;
+  readonly loadFigureImage: RoomView['loadFigureImage'];
+}
+
+export const GiftPanel = (props: GiftPanelProps) => (
+  <Panel
+    title={props.gift.senderName ? `A gift from ${props.gift.senderName}` : 'A gift'}
+    onClose={props.controls.contents.close}
+  >
+    <div class={styles['gift']}>
+      <div class={styles['card']}>
+        <Show when={props.gift.senderFigure}>
+          {(figure) => (
+            <Loading>
+              <FigureImage avatar={{ figure: figure(), kind: 'player' }} loadFigureImage={props.loadFigureImage} />
+            </Loading>
+          )}
+        </Show>
+        <p class={styles['message']}>{props.gift.message}</p>
+      </div>
+      <p class={styles['advice']}>
+        {props.gift.isFromStaff
+          ? 'This gift comes from the hotel staff.'
+          : 'Never visit a website that a gift message links to. It may steal your account.'}
+      </p>
+      <Show when={props.gift.canOpen}>
+        <PushButton onPress={() => props.controls.openGift(props.gift.furnitureId)}>Open the gift</PushButton>
+      </Show>
+    </div>
+  </Panel>
+);

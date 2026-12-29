@@ -17,7 +17,7 @@ const isRestingPosture = (value: string | undefined): value is Posture =>
 
 const parseName = (entry: string): FurnitureName => {
   const [className = '', posture] = entry.split('|');
-  const [artName = '', colorNumber = '0'] = className.split('*');
+  const [artName = '', colorNumber = '0'] = className.replaceAll('.', '_').split('*');
   return {
     className,
     artName,

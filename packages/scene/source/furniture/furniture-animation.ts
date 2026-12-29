@@ -1,4 +1,4 @@
-import type { FloorFurniture } from '@volt/world';
+import { type FloorFurniture, readMoodLight } from '@volt/world';
 import { type JsonObject, mapNumberedEntries, readNumber, readObject, readObjects } from '../json-object.ts';
 
 interface Shift {
@@ -48,8 +48,13 @@ const readLayerAnimation = ({ frameRepeat, frameSequences, loopCount }: JsonObje
 export const readAnimations = (animations: unknown): ReadonlyMap<number, Animation> =>
   mapNumberedEntries(animations, ({ layers }) => mapNumberedEntries(readObject(layers), readLayerAnimation));
 
+const readStateNumber = (state: string): number => {
+  const moodLight = readMoodLight(state);
+  return moodLight ? Number(moodLight.isOn) : Number.parseInt(state, 10) || 0;
+};
+
 export const chooseAnimationNumber = ({ rolledAt, state }: FloorFurniture, elapsedFrames: number): number =>
-  rolledAt !== undefined && elapsedFrames < ROLLING_FRAMES ? ROLLING_ANIMATION : Number.parseInt(state, 10) || 0;
+  rolledAt !== undefined && elapsedFrames < ROLLING_FRAMES ? ROLLING_ANIMATION : readStateNumber(state);
 
 export const findAnimationFrame = (
   layer: LayerAnimation | undefined,

@@ -1094,6 +1094,41 @@
         "roleBadge": "string",
         "permissions": "Permission[]"
       }
+    },
+    "gateMoved": {
+      "header": 1945,
+      "fields": {
+        "furnitureId": "integer",
+        "isOpen": "integer",
+        "roomIndex": "integer"
+      }
+    },
+    "noteOpened": {
+      "header": 2545,
+      "fields": {
+        "furnitureId": "string",
+        "content": "string"
+      }
+    },
+    "moodLightOpened": {
+      "header": 1949,
+      "fields": {
+        "settings": "MoodLightSettings",
+        "isOn": "boolean",
+        "furnitureId": "integer"
+      }
+    },
+    "giftOpened": {
+      "header": 106,
+      "fields": {
+        "productKind": "string",
+        "typeId": "integer",
+        "productName": "string",
+        "furnitureId": "integer",
+        "placedKind": "string",
+        "isInRoom": "boolean",
+        "state": "string"
+      }
     }
   },
   "outgoing": {
@@ -1624,6 +1659,73 @@
         "roomId": "integer",
         "isFiltered": "boolean",
         "word": "string"
+      }
+    },
+    "openNote": {
+      "header": 2553,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "writeNote": {
+      "header": 3837,
+      "fields": {
+        "furnitureId": "integer",
+        "color": "string",
+        "text": "string"
+      }
+    },
+    "removeNote": {
+      "header": 2288,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "openMoodLight": {
+      "header": 1003,
+      "fields": {}
+    },
+    "changeMoodLight": {
+      "header": 936,
+      "fields": {
+        "presetNumber": "integer",
+        "coverage": "integer",
+        "color": "string",
+        "intensity": "integer"
+      }
+    },
+    "switchMoodLight": {
+      "header": 1583,
+      "fields": {}
+    },
+    "redeemCredits": {
+      "header": 2422,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "openGift": {
+      "header": 3953,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "throwDice": {
+      "header": 3038,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "clearDice": {
+      "header": 3587,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "enterGate": {
+      "header": 1708,
+      "fields": {
+        "furnitureId": "integer"
       }
     }
   }

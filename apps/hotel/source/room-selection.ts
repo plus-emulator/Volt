@@ -29,9 +29,9 @@ export class RoomSelection implements SelectionControls {
 
   readonly deselect = (): void => this.select(undefined);
 
-  #describeFurniture(reference: FurnitureReference): SelectedFurniture | undefined {
-    const furniture = this.#room.findFurniture(reference);
-    return furniture && { ...reference, typeId: furniture.typeId };
+  #describeFurniture({ id, kind }: FurnitureReference): SelectedFurniture | undefined {
+    const furniture = this.#room.findFurniture({ id, kind });
+    return furniture && { id, kind, typeId: furniture.typeId };
   }
 
   #dropRemovedFurniture(): void {

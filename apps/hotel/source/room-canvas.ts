@@ -84,7 +84,7 @@ export class RoomCanvas {
   #draw(now: number): number {
     this.scene.update(now);
     const camera = this.#placeCamera();
-    this.#renderer.draw(this.scene.layers, camera);
+    this.#renderer.draw(this.scene, camera);
     this.#onCameraMove(camera.x * this.#cssPixelsPerPixel);
     return this.scene.nextChangeAt;
   }

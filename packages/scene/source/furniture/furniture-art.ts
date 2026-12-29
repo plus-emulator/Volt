@@ -25,8 +25,13 @@ export interface FurnitureSize {
   readonly height: number;
 }
 
+export type FurniturePurpose = 'note' | 'trophy' | 'moodLight' | 'credits' | 'gift' | 'dice' | 'gate';
+
 export interface FurnitureArt {
   readonly name: string;
+  readonly purpose: FurniturePurpose | undefined;
+  readonly credits: number;
+  readonly isWrapping: boolean;
   readonly angle: number;
   readonly size: FurnitureSize;
   readonly rotations: readonly number[];
@@ -36,6 +41,18 @@ export interface FurnitureArt {
   readonly animations: ReadonlyMap<number, Animation>;
   readonly assets: ReadonlyMap<string, SpriteAsset>;
 }
+
+const PURPOSES_BY_LOGIC: Readonly<Record<string, FurniturePurpose>> = {
+  furniture_stickie: 'note',
+  furniture_trophy: 'trophy',
+  furniture_roomdimmer: 'moodLight',
+  furniture_credit: 'credits',
+  furniture_present: 'gift',
+  furniture_dice: 'dice',
+  furniture_one_way_door: 'gate',
+};
+const WRAPPING_VISUALIZATION = 'furniture_gift_wrapped';
+const DEFAULT_NOTE_COLOR_NUMBER = 4;
 
 const BLENDS_BY_INK: Readonly<Record<string, Blend>> = {
   ADD: 'add',
@@ -83,7 +100,7 @@ export const findRoomVisualization = (description: unknown): JsonObject | undefi
   readObjects(readObject(description)['visualizations']).find(({ size }) => size === ROOM_SPRITE_SIZE);
 
 export const readFurnitureArt = (name: string, bundle: ArtBundle): FurnitureArt | undefined => {
-  const { logic, name: ownName } = readObject(bundle.description);
+  const { logic, logicType, name: ownName, visualizationType } = readObject(bundle.description);
   const visualization = findRoomVisualization(bundle.description);
   if (!visualization) return undefined;
   const { angle, animations, colors, directions, layerCount, layers } = visualization;
@@ -91,6 +108,9 @@ export const readFurnitureArt = (name: string, bundle: ArtBundle): FurnitureArt 
   const commonLayers = readLayers(layers, plainLayers);
   return {
     name: readText(ownName, name),
+    purpose: PURPOSES_BY_LOGIC[readText(logicType, '')],
+    credits: Number(readObject(logic)['credits']) || 0,
+    isWrapping: readText(visualizationType, '').startsWith(WRAPPING_VISUALIZATION),
     angle: readNumber(angle, FULL_TURN),
     size: readSize(logic),
     rotations: readRotations(logic),
@@ -100,6 +120,12 @@ export const readFurnitureArt = (name: string, bundle: ArtBundle): FurnitureArt 
     animations: readAnimations(animations),
     assets: readSpriteAssets(bundle),
   };
+};
+
+export const findNoteColorNumber = ({ colors }: FurnitureArt, noteColor: string): number => {
+  const tint = Number.parseInt(noteColor, 16);
+  const match = colors.entries().find(([, tints]) => tints.get(0) === tint);
+  return match?.[0] ?? DEFAULT_NOTE_COLOR_NUMBER;
 };
 
 export const chooseDirection = ({ angle, directions }: FurnitureArt, rotation: number): number => {

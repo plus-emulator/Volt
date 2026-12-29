@@ -7,6 +7,7 @@ import {
   type Avatar,
   type FloorFurniture,
   FloorPlan,
+  PLAIN_FURNITURE,
   type PlacementRefusal,
   type Room,
   type RoomRefusal,
@@ -31,14 +32,26 @@ const PLACEMENT_REFUSALS: Readonly<Record<string, PlacementRefusal>> = {
 const ZOOMED_WALL_STEPS = 16;
 const STANDARD_WALL_STEPS = 32;
 
-const readFloorFurniture = ({ id, typeId, x, y, z, rotation, state }: FurnitureEntry): FloorFurniture => ({
+const readFloorFurniture = ({
+  extra,
+  id,
+  ownerId,
+  rotation,
+  state,
+  typeId,
+  x,
+  y,
+  z,
+}: FurnitureEntry): FloorFurniture => ({
+  ...PLAIN_FURNITURE,
   id,
   typeId,
   position: { x, y, z },
   rotation,
   state: state.value,
-  step: undefined,
-  rolledAt: undefined,
+  properties: state.properties,
+  wrapping: extra,
+  ownerId,
 });
 
 const readWallFurniture = ({ id, typeId, wallPosition, state }: WallEntry): WallFurniture => ({
@@ -129,7 +142,8 @@ const ROOM_PACKET_APPLIERS: PacketAppliers<Room> = {
   floorFurnitureAdded: (room, { furniture }) => room.placeFloorFurniture(readFloorFurniture(furniture)),
   floorFurnitureUpdated: (room, { furniture }) => room.placeFloorFurniture(readFloorFurniture(furniture)),
   floorFurnitureStateChanged: (room, { furnitureId, state }) =>
-    room.changeFloorFurniture(furnitureId, { state: state.value }),
+    room.changeFloorFurniture(furnitureId, { state: state.value, properties: state.properties }),
+  gateMoved: (room, { furnitureId, isOpen }) => room.changeFloorFurniture(furnitureId, { state: String(isOpen) }),
   floorFurnitureRemoved: (room, { furnitureId }) => room.removeFloorFurniture(furnitureId),
   objectsRolled: applyRoll,
   wallFurnitureListed: (room, { furniture }) => {

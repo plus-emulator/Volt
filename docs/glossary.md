@@ -66,3 +66,11 @@ Use these words in names. Do not use the words in the last column for the same t
 | alert           | An announcement that stays until it is closed    | dialog, popup    |
 | notice          | A short text that fades by itself                | toast, bubble    |
 | bundle          | One file with the art and description of a thing | package, library |
+| purpose         | What using a piece of furniture does             | logic, type      |
+| content         | What a piece of furniture shows when used        | widget, data     |
+| note            | A small paper on a wall that holds a text        | sticky, post-it  |
+| mood light      | Wall furniture that colours the room             | dimmer           |
+| preset          | One of the three stored colours of a mood light  | slot             |
+| gift            | Furniture wrapped in a box with a message        | present          |
+| wrapping        | The box and ribbon of a gift                     | extra, skin      |
+| gate            | Furniture that lets avatars through one way      | door             |

@@ -4,6 +4,7 @@ precision highp int;
 precision highp sampler2DArray;
 
 uniform sampler2DArray atlas;
+uniform vec3 roomLight;
 
 in vec2 texturePoint;
 flat in uvec4 frameArea;
@@ -21,5 +22,5 @@ void main() {
   }
   vec4 shaded = texel * frameTint;
   if (shaded.a == 0.0) discard;
-  color = vec4(shaded.rgb * shaded.a, framePageAndGlow.y == 1u ? 0.0 : shaded.a);
+  color = vec4(shaded.rgb * roomLight * shaded.a, framePageAndGlow.y == 1u ? 0.0 : shaded.a);
 }

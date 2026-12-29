@@ -4,6 +4,7 @@ export interface OwnedFurniture extends FurnitureReference {
   readonly typeId: number;
   readonly category: number;
   readonly state: string;
+  readonly wrapping: number;
   readonly canStack: boolean;
   readonly canTrade: boolean;
 }

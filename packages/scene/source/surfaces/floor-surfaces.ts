@@ -4,8 +4,8 @@ import { projectVector } from '../projection.ts';
 import { PIXELS_PER_TILE, type Surface, shade, TILE_RADIUS } from './surface.ts';
 import type { Pattern } from './surface-patterns.ts';
 
-const LEFT_EDGE_BRIGHTNESS = 0xdd;
-const RIGHT_EDGE_BRIGHTNESS = 0xbb;
+const LEFT_EDGE_BRIGHTNESS = 0xdddddd;
+const RIGHT_EDGE_BRIGHTNESS = 0xbbbbbb;
 
 const buildTop = ({ length, width, x, y, z }: FloorBlock, { frame, tint }: Pattern): Surface => ({
   origin: projectVector(x - TILE_RADIUS, y - TILE_RADIUS, z),

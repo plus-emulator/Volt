@@ -1,0 +1,46 @@
+import type { FurnitureDescriber, HotelControls } from '@volt/interface';
+import type { HotelSession, HotelWorld } from '@volt/session';
+import { createBadgeControls } from './badge-controls.ts';
+import { createCatalogueControls } from './catalogue-controls.ts';
+import type { HotelSettings } from './hotel-settings.ts';
+import { loadMessageTexts } from './message-texts.ts';
+import { createNavigatorControls } from './navigator-controls.ts';
+import type { ArtSources } from './room-art.ts';
+import type { RoomStage } from './room-stage.ts';
+
+interface ControlSources {
+  readonly world: HotelWorld;
+  readonly session: HotelSession;
+  readonly settings: HotelSettings;
+  readonly artSources: ArtSources;
+  readonly stage: RoomStage;
+  readonly connection: HotelControls['connection'];
+  readonly loadDescriber: () => Promise<FurnitureDescriber>;
+}
+
+export const createHotelControls = (sources: ControlSources): HotelControls => {
+  const { artSources, connection, loadDescriber, session, settings, stage, world } = sources;
+  const { assetUrl, imageUrl } = settings;
+  return {
+    announcements: {
+      announcements: world.announcements,
+      loadMessageTexts: () => loadMessageTexts(`${assetUrl}/packed/message-texts.txt`),
+    },
+    avatar: session.avatar,
+    badges: createBadgeControls({ badges: world.badges, session, assetUrl, imageUrl }),
+    building: stage.building,
+    connection,
+    contents: stage.contents,
+    friends: session.friends,
+    moderation: session.moderation,
+    navigation: createNavigatorControls({ ...world, session, imageUrl }),
+    ownership: session.ownership,
+    player: world.player,
+    profile: { profile: world.profile, open: session.profile.open },
+    room: world.room,
+    selection: stage.selection,
+    shop: createCatalogueControls({ ...world, session, artSources, imageUrl, loadDescriber }),
+    trade: { trade: world.trade, commands: session.trade },
+    view: stage.view,
+  };
+};

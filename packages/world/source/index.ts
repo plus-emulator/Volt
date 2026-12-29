@@ -39,8 +39,25 @@ export {
   type Relationship,
   RELATIONSHIPS,
 } from './friends.ts';
-export type { FloorFurniture, FurnitureReference, WallFurniture, WallSpot } from './furniture.ts';
+export {
+  type FloorFurniture,
+  type FurnitureReference,
+  PLAIN_FURNITURE,
+  type WallFurniture,
+  type WallSpot,
+} from './furniture.ts';
+export {
+  type CreditsContent,
+  type FurnitureContent,
+  FurnitureContents,
+  type GiftContent,
+  type MoodLightContent,
+  type NoteContent,
+  type OpenedGiftContent,
+  type TrophyContent,
+} from './furniture-contents.ts';
 export { findStackKey, Inventory, type OwnedFurniture } from './inventory.ts';
+export { type MoodLight, type MoodLightPreset, readMoodLight } from './mood-light.ts';
 export { isMoving, locate, type Movement, type Position } from './movement.ts';
 export {
   Navigator,

@@ -1,7 +1,16 @@
-import type { FloorFurniture, FurnitureReference, Position, Room, RoomChange, Tile } from '@volt/world';
+import type {
+  FloorFurniture,
+  FurnitureReference,
+  MoodLightPreset,
+  Position,
+  Room,
+  RoomChange,
+  Tile,
+} from '@volt/world';
 import { type AvatarArtSource, AvatarCast } from './avatar/avatar-cast.ts';
 import { turnFurniture } from './furniture/fit-furniture.ts';
 import { FloorCarrier } from './furniture/floor-carrier.ts';
+import type { FurnitureArt } from './furniture/furniture-art.ts';
 import { FurnitureDisplay, type FurnitureLookLoader } from './furniture/furniture-display.ts';
 import { hangFurniture } from './furniture/hang-furniture.ts';
 import { WallCarrier } from './furniture/wall-carrier.ts';
@@ -11,6 +20,7 @@ import { type Point, projectPosition } from './projection.ts';
 import type { Sprite, SpriteOwner } from './sprite.ts';
 import { buildSurfaces, type RoomSurfaces } from './surfaces/build-surfaces.ts';
 import type { Landscape } from './surfaces/landscape.ts';
+import { RoomLight } from './surfaces/room-light.ts';
 import type { SceneLayer } from './surfaces/surface.ts';
 import type { SurfacePatterns } from './surfaces/surface-patterns.ts';
 import { placeTileCursor } from './surfaces/tile-cursor.ts';
@@ -42,6 +52,7 @@ export class RoomScene {
   readonly #floorFurniture: FurnitureDisplay;
   readonly #wallFurniture: FurnitureDisplay;
   readonly #avatars: AvatarCast;
+  readonly #light: RoomLight;
   #patterns = EMPTY_PATTERNS;
   readonly #scenery: WindowScenery;
   #surfaces: RoomSurfaces | undefined;
@@ -51,6 +62,7 @@ export class RoomScene {
 
   constructor(room: Room, artSource: ArtSource, onChange: () => void) {
     this.#room = room;
+    this.#light = new RoomLight(room);
     this.#artSource = artSource;
     this.#onChange = onChange;
     const displayOptions = { loadLook: artSource.loadFurnitureLook, onChange: () => this.#refresh() };
@@ -79,12 +91,17 @@ export class RoomScene {
     return this.#layers;
   }
 
+  get light(): number {
+    return this.#light.color;
+  }
+
   get nextChangeAt(): number {
     return Math.min(
       this.#floorFurniture.nextChangeAt,
       this.#wallFurniture.nextChangeAt,
       this.#scenery.nextChangeAt,
       this.#avatars.nextChangeAt,
+      this.#light.nextChangeAt,
     );
   }
 
@@ -95,6 +112,15 @@ export class RoomScene {
   findAvatarPoint(roomIndex: number): Point | undefined {
     const position = this.#avatars.locate(roomIndex);
     return position && projectPosition(position);
+  }
+
+  findFurnitureArt({ id, kind }: FurnitureReference): FurnitureArt | undefined {
+    return (kind === 'floor' ? this.#floorFurniture : this.#wallFurniture).findArt(id);
+  }
+
+  previewLight(preset: MoodLightPreset | undefined): void {
+    this.#light.show(preset);
+    this.#refresh();
   }
 
   findTurnedFurniture(furniture: FloorFurniture): FloorFurniture | undefined {
@@ -116,14 +142,18 @@ export class RoomScene {
   }
 
   update(now: number): void {
-    const hasFloorChange = this.#floorFurniture.update(now);
-    const hasWallChange = this.#wallFurniture.update(now);
-    const hasAvatarChange = this.#avatars.update(now);
-    const hasSceneryChange = this.#scenery.nextChangeAt <= now;
-    if (!this.#isStale && !hasSceneryChange && !hasFloorChange && !hasWallChange && !hasAvatarChange) return;
+    const changes = [
+      this.#floorFurniture.update(now),
+      this.#wallFurniture.update(now),
+      this.#avatars.update(now),
+      this.#light.update(now),
+      this.#scenery.nextChangeAt <= now,
+      this.#isStale,
+    ];
+    if (!changes.includes(true)) return;
     this.#surfaces ??= buildSurfaces(this.#room, this.#patterns);
     this.#scenery.update(this.#wallFurniture.placedFurniture, this.#patterns.masks, now);
-    this.#layers = this.#arrangeLayers(this.#surfaces);
+    this.#layers = this.#arrangeLayers(this.#light.illuminate(this.#surfaces));
     this.#isStale = false;
   }
 
@@ -136,6 +166,7 @@ export class RoomScene {
     if (change.kind === 'surfaces') this.#rehangWallFurniture();
     if (change.kind === 'furniture') this.#followFurniture(change.furniture);
     this.#avatars.follow(change);
+    this.#light.follow(change);
     this.#refresh();
   }
 

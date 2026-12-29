@@ -1,6 +1,13 @@
 import type { RoomScene } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
-import { findStackKey, type FurnitureReference, type Inventory, type OwnedFurniture, type Room } from '@volt/world';
+import {
+  findStackKey,
+  type FurnitureReference,
+  type Inventory,
+  type OwnedFurniture,
+  PLAIN_FURNITURE,
+  type Room,
+} from '@volt/world';
 import { type Accessor, createSignal, type Setter } from 'solid-js';
 
 interface BuilderOptions {
@@ -106,15 +113,15 @@ export class FurnitureBuilder {
       void wallCarrier.carry(owned);
       return;
     }
-    const { id, state, typeId } = owned;
+    const { id, state, typeId, wrapping } = owned;
     void floorCarrier.carry({
+      ...PLAIN_FURNITURE,
       id,
       typeId,
       state,
+      wrapping,
       rotation,
       position: { x: 0, y: 0, z: 0 },
-      step: undefined,
-      rolledAt: undefined,
     });
   }
 }

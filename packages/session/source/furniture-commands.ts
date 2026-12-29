@@ -1,9 +1,12 @@
 import {
   encodeApplyDecoration,
+  encodeClearDice,
+  encodeEnterGate,
   encodeMoveFurniture,
   encodeMoveWallFurniture,
   encodePickUpFurniture,
   encodePlaceFurniture,
+  encodeThrowDice,
   encodeUseFurniture,
   encodeUseWallFurniture,
 } from '@volt/protocol';
@@ -25,6 +28,18 @@ export class FurnitureCommands {
   use({ id, kind }: FurnitureReference): void {
     const use = { furnitureId: id, parameter: 0 };
     this.#send(kind === 'floor' ? encodeUseFurniture(use) : encodeUseWallFurniture(use));
+  }
+
+  throwDice(furnitureId: number): void {
+    this.#send(encodeThrowDice({ furnitureId }));
+  }
+
+  clearDice(furnitureId: number): void {
+    this.#send(encodeClearDice({ furnitureId }));
+  }
+
+  enterGate(furnitureId: number): void {
+    this.#send(encodeEnterGate({ furnitureId }));
   }
 
   placeOnFloor({ id, position, rotation }: FloorFurniture): void {

@@ -1,0 +1,20 @@
+@layer components {
+  .light {
+    display: grid;
+    gap: 0.75rem;
+    box-sizing: border-box;
+    inline-size: 20rem;
+    max-inline-size: 100%;
+    padding: 0.75rem;
+  }
+
+  .presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  .hint {
+    margin: 0;
+  }
+}

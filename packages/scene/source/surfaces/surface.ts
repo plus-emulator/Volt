@@ -29,8 +29,9 @@ export interface SceneLayer {
   readonly sprites: readonly Sprite[];
 }
 
-export const shade = (tint: number, brightness: number): number => {
-  const shadeChannel = (shift: number): number => Math.round((((tint >> shift) & 0xff) * brightness) / 0xff) << shift;
+export const shade = (tint: number, light: number): number => {
+  const shadeChannel = (shift: number): number =>
+    Math.round((((tint >> shift) & 0xff) * ((light >> shift) & 0xff)) / 0xff) << shift;
   return shadeChannel(16) | shadeChannel(8) | shadeChannel(0);
 };
 

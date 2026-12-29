@@ -6,6 +6,7 @@ import type { NavigatorControls } from '../navigator-controls.ts';
 import type { RoomControls } from '../room-controls.ts';
 import { RoomNotices } from '../room-notices/room-notices.tsx';
 import { OpenTrade } from './open-trade.tsx';
+import { ShownContent } from './shown-content.tsx';
 import { SelectionCards } from './selection-cards.tsx';
 
 interface RoomInterfaceProps extends RoomControls {
@@ -23,6 +24,7 @@ export const RoomInterface = (props: RoomInterfaceProps) => {
       <ChatBar avatar={props.avatar} draft={chatDraft()} />
       <SelectionCards {...props} onWhisper={(playerName) => setChatDraft({ text: `:whisper ${playerName} ` })} />
       <OpenTrade {...props} />
+      <ShownContent {...props} />
     </>
   );
 };

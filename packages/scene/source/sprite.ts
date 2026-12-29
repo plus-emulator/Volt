@@ -16,7 +16,11 @@ export interface Frame {
 
 export type Blend = 'normal' | 'add' | 'subtract' | 'darken';
 
-export type SpriteOwner = FurnitureReference | { readonly kind: 'avatar'; readonly roomIndex: number };
+export interface TouchedFurniture extends FurnitureReference {
+  readonly layerTag: string;
+}
+
+export type SpriteOwner = TouchedFurniture | { readonly kind: 'avatar'; readonly roomIndex: number };
 
 export interface SpriteImage {
   readonly frame: Frame;

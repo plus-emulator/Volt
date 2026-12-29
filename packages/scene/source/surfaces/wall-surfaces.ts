@@ -5,9 +5,9 @@ import { type Pattern, PLAIN_PATTERN } from './surface-patterns.ts';
 import { findWallRuns, findWallTop, type WallRun } from './wall-runs.ts';
 
 const DOOR_HEIGHT = 85 / HEIGHT_UNIT;
-const WEST_BRIGHTNESS = 0xcc;
-const NORTH_BRIGHTNESS = 0xff;
-const TOP_BRIGHTNESS = 0x99;
+const WEST_BRIGHTNESS = 0xcccccc;
+const NORTH_BRIGHTNESS = 0xffffff;
+const TOP_BRIGHTNESS = 0x999999;
 
 export interface Entrance extends Tile {
   readonly height: number;

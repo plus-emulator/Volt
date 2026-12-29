@@ -5,6 +5,7 @@ import type { Friend } from '../friend.ts';
 import type { FriendChange } from '../friend-change.ts';
 import type { FurnitureState } from '../furniture-state.ts';
 import type { MessageContent } from '../message-content.ts';
+import type { MoodLightSettings } from '../mood-light-settings.ts';
 import type { OptionalRider } from '../roller-rider.ts';
 import type { OwnedFurniture } from '../owned-furniture.ts';
 import type { RoomListing } from '../room-listing.ts';
@@ -1025,6 +1026,37 @@ export interface PermissionsListedPacket {
   readonly permissions: readonly Permission[];
 }
 
+export interface GateMovedPacket {
+  readonly kind: 'gateMoved';
+  readonly furnitureId: number;
+  readonly isOpen: number;
+  readonly roomIndex: number;
+}
+
+export interface NoteOpenedPacket {
+  readonly kind: 'noteOpened';
+  readonly furnitureId: string;
+  readonly content: string;
+}
+
+export interface MoodLightOpenedPacket {
+  readonly kind: 'moodLightOpened';
+  readonly settings: MoodLightSettings;
+  readonly isOn: boolean;
+  readonly furnitureId: number;
+}
+
+export interface GiftOpenedPacket {
+  readonly kind: 'giftOpened';
+  readonly productKind: string;
+  readonly typeId: number;
+  readonly productName: string;
+  readonly furnitureId: number;
+  readonly placedKind: string;
+  readonly isInRoom: boolean;
+  readonly state: string;
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -1138,4 +1170,8 @@ export type IncomingPacket =
   | BannedPlayersListedPacket
   | BanLiftedPacket
   | FilteredWordsListedPacket
-  | PermissionsListedPacket;
+  | PermissionsListedPacket
+  | GateMovedPacket
+  | NoteOpenedPacket
+  | MoodLightOpenedPacket
+  | GiftOpenedPacket;

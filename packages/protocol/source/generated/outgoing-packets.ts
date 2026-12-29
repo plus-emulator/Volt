@@ -408,3 +408,48 @@ export const encodeChangeFilteredWord = (packet: {
   readonly word: string;
 }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(3575).writeInteger(packet.roomId).writeBoolean(packet.isFiltered).writeString(packet.word).finish();
+
+export const encodeOpenNote = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2553).writeInteger(packet.furnitureId).finish();
+
+export const encodeWriteNote = (packet: {
+  readonly furnitureId: number;
+  readonly color: string;
+  readonly text: string;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3837).writeInteger(packet.furnitureId).writeString(packet.color).writeString(packet.text).finish();
+
+export const encodeRemoveNote = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2288).writeInteger(packet.furnitureId).finish();
+
+export const encodeOpenMoodLight = (): Uint8Array<ArrayBuffer> => new PacketWriter(1003).finish();
+
+export const encodeChangeMoodLight = (packet: {
+  readonly presetNumber: number;
+  readonly coverage: number;
+  readonly color: string;
+  readonly intensity: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(936)
+    .writeInteger(packet.presetNumber)
+    .writeInteger(packet.coverage)
+    .writeString(packet.color)
+    .writeInteger(packet.intensity)
+    .finish();
+
+export const encodeSwitchMoodLight = (): Uint8Array<ArrayBuffer> => new PacketWriter(1583).finish();
+
+export const encodeRedeemCredits = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2422).writeInteger(packet.furnitureId).finish();
+
+export const encodeOpenGift = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3953).writeInteger(packet.furnitureId).finish();
+
+export const encodeThrowDice = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3038).writeInteger(packet.furnitureId).finish();
+
+export const encodeClearDice = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3587).writeInteger(packet.furnitureId).finish();
+
+export const encodeEnterGate = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1708).writeInteger(packet.furnitureId).finish();
