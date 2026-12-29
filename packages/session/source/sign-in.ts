@@ -1,4 +1,4 @@
-import { encodeClientHello, encodeLogin, PROTOCOL_BUILD } from '@volt/protocol';
+import { encodeClientHello, encodeLogin, PROTOCOL_BUILD } from '@volt/protocol/sign-in-packets.ts';
 import type { PacketSender } from './packet-sender.ts';
 
 const CLIENT_TYPE = 'HTML5';

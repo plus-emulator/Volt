@@ -27,13 +27,6 @@ const createDescriberLoader = ({ assetUrl, furnitureIconUrl }: HotelSettings, na
     return loadFurnitureDescriber({ names, titlesUrl, iconUrl: furnitureIconUrl, onFailure });
   });
 
-const takeTicket = (address: URL): string => {
-  const ticket = address.searchParams.get('sso') ?? '';
-  address.searchParams.delete('sso');
-  history.replaceState(null, '', address);
-  return ticket;
-};
-
 const announceMissingArt = ({ announcements }: Pick<HotelWorld, 'announcements'>): void =>
   announcements.add({
     kind: 'message',
@@ -44,10 +37,12 @@ const announceMissingArt = ({ announcements }: Pick<HotelWorld, 'announcements'>
     linkTitle: '',
   });
 
-export const startHotel = async (container: Element, { loader, settings, socket }: HotelSources): Promise<void> => {
+export const startHotel = async (
+  container: Element,
+  { earlySocket, loader, settings }: HotelSources,
+): Promise<void> => {
   const { assetUrl } = settings;
   addStylesheet(`${assetUrl}/packed/skin.css`);
-  const address = new URL(location.href);
   const world = createHotelWorld();
   void loader.failure.then(() => announceMissingArt(world));
   addPanelArt(world, `${assetUrl}/packed`);
@@ -55,9 +50,8 @@ export const startHotel = async (container: Element, { loader, settings, socket 
   const loadDescriber = createDescriberLoader(settings, names);
   const [status, setStatus] = createSignal<ConnectionStatus>('connecting');
   const session = new HotelSession({
-    socket,
-    ticket: takeTicket(address),
-    firstRoomId: Number(address.searchParams.get('room')),
+    earlySocket,
+    firstRoomId: Number(new URLSearchParams(location.search).get('room')),
     world,
     onStatusChange: (newStatus) => {
       setStatus(newStatus);

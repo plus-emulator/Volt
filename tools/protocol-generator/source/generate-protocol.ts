@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { readPacketSchema } from './packet-schema.ts';
 import { writeIncomingReaders, writeIncomingTypes } from './write-incoming-packets.ts';
-import { writeOutgoingPackets } from './write-outgoing-packets.ts';
+import { writeOutgoingPackets, writeSignInPackets } from './write-outgoing-packets.ts';
 
 const PROTOCOL_DIRECTORY = 'packages/protocol';
 const isCheckOnly = process.argv.includes('--check');
@@ -12,6 +12,7 @@ const generatedFiles = {
   'incoming-packets.ts': writeIncomingTypes(schema),
   'incoming-readers.ts': writeIncomingReaders(schema),
   'outgoing-packets.ts': writeOutgoingPackets(schema),
+  'sign-in-packets.ts': writeSignInPackets(schema),
 };
 
 for (const [fileName, content] of Object.entries(generatedFiles)) {

@@ -32,6 +32,7 @@ import type { HotelWorld } from './hotel-world.ts';
 import { ModerationCommands } from './moderation-commands.ts';
 import { MusicCommands } from './music-commands.ts';
 import { NavigatorCommands } from './navigator-commands.ts';
+import type { EarlySocket } from './open-socket.ts';
 import { OwnershipCommands } from './ownership-commands.ts';
 import type { PacketSender } from './packet-sender.ts';
 import { PollCommands } from './poll-commands.ts';
@@ -41,7 +42,6 @@ import { ProgressCommands } from './progress-commands.ts';
 import { RoomReputationCommands } from './room-reputation-commands.ts';
 import { SafetyCommands } from './safety-commands.ts';
 import { ShopCommands } from './shop-commands.ts';
-import { signIn } from './sign-in.ts';
 import { SnowstormCommands } from './snowstorm-commands.ts';
 import { StaffCommands } from './staff-commands.ts';
 import { TradeCommands } from './trade-commands.ts';
@@ -52,8 +52,7 @@ const LONGEST_ARRIVAL_MILLISECONDS = 30_000;
 export type SessionStatus = 'connecting' | 'signedIn' | 'refused' | 'closed';
 
 interface SessionOptions {
-  readonly socket: WebSocket;
-  readonly ticket: string;
+  readonly earlySocket: EarlySocket;
   readonly firstRoomId: number;
   readonly world: HotelWorld;
   readonly onStatusChange: (status: SessionStatus) => void;
@@ -93,7 +92,7 @@ export class HotelSession {
 
   constructor(options: SessionOptions) {
     this.#options = options;
-    this.#socket = options.socket;
+    this.#socket = options.earlySocket.socket;
     const send: PacketSender = (packet) => this.#socket.send(packet);
     this.avatar = new AvatarCommands(options.world.player, send);
     this.belongings = new BelongingsCommands(options.world, send);
@@ -120,8 +119,7 @@ export class HotelSession {
     this.staff = new StaffCommands(options.world.staffDesk, send);
     this.trade = new TradeCommands(send);
     this.wired = new WiredCommands(options.world, send);
-    followSocket(this.#socket, {
-      onOpen: () => signIn(options.ticket, send),
+    followSocket(options.earlySocket, {
       onMessage: (chunk) => this.#receive(chunk),
       onClose: () => this.#changeStatus('closed'),
     });

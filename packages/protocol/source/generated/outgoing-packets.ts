@@ -4,27 +4,6 @@ import { type WiredContract, writeWiredContract } from '../wired-contract.ts';
 
 import { type WiredScreen, writeWiredScreen } from '../wired-screen.ts';
 
-export const PROTOCOL_BUILD = 'WIN63-202612261737-810952826';
-
-export const encodeClientHello = (packet: {
-  readonly build: string;
-  readonly clientType: string;
-  readonly platform: number;
-  readonly deviceCategory: number;
-}): Uint8Array<ArrayBuffer> =>
-  new PacketWriter(4000)
-    .writeString(packet.build)
-    .writeString(packet.clientType)
-    .writeInteger(packet.platform)
-    .writeInteger(packet.deviceCategory)
-    .finish();
-
-export const encodeLogin = (packet: {
-  readonly ticket: string;
-  readonly elapsedMilliseconds: number;
-}): Uint8Array<ArrayBuffer> =>
-  new PacketWriter(1438).writeString(packet.ticket).writeInteger(packet.elapsedMilliseconds).finish();
-
 export const encodePong = (): Uint8Array<ArrayBuffer> => new PacketWriter(1726).finish();
 
 export const encodeRequestEcho = (packet: { readonly number: number }): Uint8Array<ArrayBuffer> =>

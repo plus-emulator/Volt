@@ -21,6 +21,8 @@ const HANDWRITTEN_WRITERS: Readonly<Record<string, string>> = {
   WiredScreen: '../wired-screen.ts',
 };
 
+const SIGN_IN_PACKETS: ReadonlySet<string> = new Set(['clientHello', 'login']);
+
 const writeFieldType = (type: string): string => {
   const outgoingType = OUTGOING_TYPES[type];
   if (!outgoingType) throw new Error(`Outgoing packets cannot hold a field of type ${type}`);
@@ -45,10 +47,21 @@ const writeOutgoingPacket = (name: string, { fields, header }: Packet): string =
   return `export const encode${capitalize(name)} = (${parameters}): Uint8Array<ArrayBuffer> => new PacketWriter(${header})${writes}.finish();`;
 };
 
-export const writeOutgoingPackets = ({ build, outgoing }: PacketSchema): string =>
+const writePackets = ({ outgoing }: PacketSchema, isForSignIn: boolean): readonly string[] =>
+  Object.entries(outgoing)
+    .filter(([name]) => SIGN_IN_PACKETS.has(name) === isForSignIn)
+    .map(([name, packet]) => writeOutgoingPacket(name, packet));
+
+export const writeSignInPackets = (schema: PacketSchema): string =>
+  [
+    "import { PacketWriter } from '../packet-writer.ts';",
+    `export const PROTOCOL_BUILD = '${schema.build}';`,
+    ...writePackets(schema, true),
+  ].join('\n\n');
+
+export const writeOutgoingPackets = (schema: PacketSchema): string =>
   [
     "import { PacketWriter, type SpokenText } from '../packet-writer.ts';",
     ...writeImports(),
-    `export const PROTOCOL_BUILD = '${build}';`,
-    ...Object.entries(outgoing).map(([name, packet]) => writeOutgoingPacket(name, packet)),
+    ...writePackets(schema, false),
   ].join('\n\n');
