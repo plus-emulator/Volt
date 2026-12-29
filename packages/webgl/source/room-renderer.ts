@@ -47,7 +47,7 @@ export class RoomRenderer {
     this.#graphics = this.#createGraphics();
     this.#isAtlasOverflowing = false;
     this.#filledLayers = undefined;
-    this.#drawnPicture = undefined;
+    this.forgetPicture();
     this.#drawList.forget();
   }
 
@@ -59,6 +59,10 @@ export class RoomRenderer {
     const { usedPageCount } = this.#graphics.atlas;
     this.#restartAtlas(2 ** Math.ceil(Math.log2(Math.max(1, usedPageCount))));
     this.#filledLayers = undefined;
+    this.forgetPicture();
+  }
+
+  forgetPicture(): void {
     this.#drawnPicture = undefined;
   }
 

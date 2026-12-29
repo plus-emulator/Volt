@@ -83,6 +83,7 @@ export class RoomCanvas {
   };
 
   readonly takePicture = (): Promise<Blob | null> => {
+    this.#renderer.forgetPicture();
     this.#draw(performance.now(), Number.POSITIVE_INFINITY);
     return new Promise((resolve) => this.element.toBlob(resolve));
   };
