@@ -23,3 +23,15 @@ A row that scrolls sideways fades at the edge that hides something. The fade fol
 ## The keyboard shrinks the page
 
 The page asks the browser with `interactive-widget=resizes-content` to lay itself out above the on-screen keyboard. On a phone held sideways too little is left, so the purse and the toolbar hide below 256 pixels.
+
+## Held sideways, tabs stand beside the page
+
+A phone held sideways leaves a panel about 250 pixels. Below 480 pixels of height, `Panel` puts a tab bar that begins its content to the left of the page and gives the panel the width of the screen. A panel needs no code for this. The friend list puts its three headings to the left in the same way.
+
+## Rankings start folded
+
+A ranking is as wide as a phone, so two of them cannot stand side by side. On a small screen each starts as its title above its furniture. The player opens one, and the last one opened lies on top.
+
+## A bubble starts inside the screen
+
+A new chat bubble moves sideways until it fits, and its pointer keeps aiming at the speaker. After that it moves with the room, as in Volt.

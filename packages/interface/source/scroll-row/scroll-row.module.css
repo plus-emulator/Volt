@@ -13,6 +13,8 @@
 @layer components {
   .row {
     display: flex;
+    flex-direction: var(--row-direction, row);
+    max-block-size: 100%;
     gap: var(--row-gap, 0);
     justify-content: var(--row-spread, normal);
     overflow-x: auto;

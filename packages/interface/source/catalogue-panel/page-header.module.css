@@ -46,4 +46,19 @@
     overflow-y: auto;
     scrollbar-width: none;
   }
+
+  @media (height < 45rem) and (pointer: coarse) {
+    .header {
+      grid-template: minmax(0, 1fr) / 3rem auto minmax(0, 1fr);
+      gap: 0.5rem;
+      align-items: center;
+      block-size: 2.75rem;
+      padding-block: 0.1875rem;
+    }
+
+    .text {
+      grid-column: 3;
+      max-block-size: 100%;
+    }
+  }
 }

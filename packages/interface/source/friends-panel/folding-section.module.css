@@ -45,5 +45,12 @@
     min-block-size: 9rem;
     border-block-end: 0.0625rem solid var(--color-field-border);
     background: var(--color-field-hovered);
+
+    @media (height < 30rem) and (width >= 40rem) {
+      grid-area: 1 / 2 / -1;
+      block-size: auto;
+      min-block-size: 0;
+      border: 0;
+    }
   }
 }

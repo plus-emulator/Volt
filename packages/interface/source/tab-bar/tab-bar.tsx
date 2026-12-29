@@ -11,7 +11,7 @@ interface TabBarProps<Tab> {
 }
 
 export const TabBar = <Tab,>(props: TabBarProps<Tab>) => (
-  <div class={styles['tabs']}>
+  <div class={styles['tabs']} data-tabs>
     <ScrollRow>
       <For each={props.tabs}>
         {({ title, value }) => (

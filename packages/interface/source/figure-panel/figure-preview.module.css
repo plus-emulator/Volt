@@ -2,6 +2,7 @@
   .preview {
     --ground: 4rem;
     --center: 50%;
+    --zoom: 2px;
 
     position: relative;
     border-radius: 0.25rem;
@@ -16,9 +17,9 @@
 
   .figure {
     position: absolute;
-    inset-block-start: calc(100% - var(--ground) + var(--y) * 2px);
-    inset-inline-start: calc(var(--center) + var(--x) * 2px);
-    inline-size: calc(var(--width) * 2px);
+    inset-block-start: calc(100% - var(--ground) + var(--y) * var(--zoom));
+    inset-inline-start: calc(var(--center) + var(--x) * var(--zoom));
+    inline-size: calc(var(--width) * var(--zoom));
     image-rendering: pixelated;
   }
 
@@ -32,6 +33,13 @@
     .preview {
       --ground: 1.5rem;
       --center: 38%;
+    }
+  }
+
+  @media (height < 30rem) and (width >= 40rem) {
+    .preview {
+      --ground: 1rem;
+      --zoom: 1px;
     }
   }
 }

@@ -30,6 +30,7 @@
   @media (width < 40rem) {
     .preview {
       flex-basis: 9rem;
+      min-block-size: 5.5rem;
     }
   }
 }

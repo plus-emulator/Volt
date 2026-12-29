@@ -23,7 +23,14 @@
     .page {
       flex-direction: column;
       block-size: 100dvb;
-      min-block-size: 26rem;
+      min-block-size: 23rem;
+    }
+  }
+
+  @media (height < 30rem) and (width >= 40rem) {
+    .page {
+      flex: 1;
+      min-block-size: 0;
     }
   }
 }

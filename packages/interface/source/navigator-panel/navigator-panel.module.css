@@ -67,4 +67,23 @@
     overflow-y: auto;
     scrollbar-gutter: stable;
   }
+
+  @media (height < 30rem) and (width >= 40rem) {
+    .search {
+      display: grid;
+      flex: 1;
+      grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto;
+      min-block-size: 0;
+    }
+
+    .results {
+      grid-area: 2 / 1 / auto / -1;
+      block-size: auto;
+      min-block-size: 0;
+    }
+
+    .create {
+      block-size: var(--size-control);
+    }
+  }
 }

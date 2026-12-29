@@ -46,6 +46,27 @@
     overflow-y: auto;
   }
 
+  @media (height < 30rem) and (width >= 40rem) {
+    .panel > :has(> [data-tabs]:first-child, > nav:first-child > [data-tabs]) {
+      --row-direction: column;
+      --tabs-line: none;
+
+      position: relative;
+      box-sizing: border-box;
+      inline-size: 50rem;
+      block-size: 100dvb;
+      padding-inline-start: 7.75rem;
+
+      & > :first-child {
+        position: absolute;
+        inset-block: 0.375rem 0;
+        inset-inline-start: 0;
+        box-sizing: border-box;
+        inline-size: 7.75rem;
+      }
+    }
+  }
+
   .header {
     flex: none;
     display: grid;

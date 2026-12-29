@@ -66,4 +66,14 @@
   .notice {
     font-weight: bold;
   }
+
+  @media (height < 30rem) and (width >= 40rem) {
+    .front {
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr) 14rem;
+    }
+
+    .voucher {
+      align-self: start;
+    }
+  }
 }

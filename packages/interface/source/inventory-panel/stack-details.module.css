@@ -47,4 +47,10 @@
       display: grid;
     }
   }
+
+  @media (height < 30rem) and (width >= 40rem) {
+    .stage {
+      block-size: 5rem;
+    }
+  }
 }

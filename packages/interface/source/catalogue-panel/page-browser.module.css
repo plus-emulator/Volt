@@ -15,7 +15,7 @@
   @media (width < 40rem) {
     .browser {
       flex: 0 1 9rem;
-      min-block-size: 7rem;
+      min-block-size: 6.25rem;
     }
   }
 }

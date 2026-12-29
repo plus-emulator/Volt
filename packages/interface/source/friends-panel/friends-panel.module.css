@@ -8,5 +8,12 @@
     @media (pointer: coarse) {
       inline-size: 21rem;
     }
+
+    @media (height < 30rem) and (width >= 40rem) {
+      display: grid;
+      grid-template: auto auto auto 1fr / 11rem minmax(0, 1fr);
+      inline-size: 40rem;
+      block-size: 100dvb;
+    }
   }
 }

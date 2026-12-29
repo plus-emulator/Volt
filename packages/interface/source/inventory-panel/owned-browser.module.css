@@ -27,4 +27,19 @@
       grid-template-columns: minmax(0, 1fr) 10.75rem;
     }
   }
+
+  @media (height < 30rem) and (width >= 40rem) {
+    .browser {
+      grid-template-rows: minmax(0, 1fr);
+      box-sizing: border-box;
+      block-size: 100%;
+    }
+
+    .owned {
+      display: flex;
+      flex-direction: column;
+      align-content: normal;
+      min-block-size: 0;
+    }
+  }
 }
