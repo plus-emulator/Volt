@@ -1,3 +1,4 @@
+import type { Contributions } from '@volt/interface';
 import type { FurnitureArt, FurniturePurpose, RoomScene, TouchedFurniture } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
 import type { FurnitureContents, FurnitureReference, Player, Room } from '@volt/world';
@@ -10,6 +11,7 @@ export interface UserOptions {
   readonly contents: FurnitureContents;
   readonly session: HotelSession;
   readonly scene: RoomScene;
+  readonly contributions: Contributions;
   readonly followLink: (link: string) => void;
 }
 

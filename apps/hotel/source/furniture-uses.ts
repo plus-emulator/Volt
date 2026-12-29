@@ -68,7 +68,19 @@ export class FurnitureUses {
   #openWebsite(id: number): void {
     const billboard = this.#options.room.floorFurniture.get(id);
     const url = billboard ? readBillboard(billboard).linkUrl : '';
-    if (/^https?:/.test(url)) window.open(url, '_blank', 'noopener');
+    if (!/^https?:/.test(url) || !URL.canParse(url)) return;
+    const close = this.#options.contributions.questions.add({
+      id: `billboard-${id}`,
+      title: 'Open a website?',
+      text: `This billboard opens a website at ${new URL(url).host}.`,
+      acceptTitle: 'Open',
+      declineTitle: 'Cancel',
+      field: undefined,
+      onAnswer: (answer) => {
+        close();
+        if (answer !== undefined) window.open(url, '_blank', 'noopener');
+      },
+    });
   }
 
   #openForum(id: number): void {
