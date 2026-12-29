@@ -2,6 +2,7 @@ const FRAME_LEAD_MILLISECONDS = 8;
 
 export class DrawSchedule {
   readonly #draw: (now: number) => number;
+  #isStopped = false;
   #requestedFrame: number | undefined;
   #timer: ReturnType<typeof setTimeout> | undefined;
 
@@ -11,11 +12,12 @@ export class DrawSchedule {
 
   readonly request = (): void => {
     clearTimeout(this.#timer);
-    if (this.#requestedFrame !== undefined) return;
+    if (this.#isStopped || this.#requestedFrame !== undefined) return;
     this.#requestedFrame = requestAnimationFrame(() => this.#run());
   };
 
   stop(): void {
+    this.#isStopped = true;
     clearTimeout(this.#timer);
     if (this.#requestedFrame !== undefined) cancelAnimationFrame(this.#requestedFrame);
   }
