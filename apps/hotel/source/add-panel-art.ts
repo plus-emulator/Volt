@@ -28,6 +28,12 @@ export const addPanelArt = (world: HotelWorld, packedUrl: string): void => {
   addArtWhenShown(world.ownership, ({ occupiedTiles }) => occupiedTiles !== undefined, `${packedUrl}/floor-editor.css`);
   addArtWhenShown(world.contents, ({ shown }) => shown !== undefined, `${packedUrl}/furniture.css`);
   addArtWhenShown(world.hotelNews, ({ bonusRare }) => bonusRare !== undefined, `${packedUrl}/hotel-view.css`);
+  addArtWhenShown(world.inventory, ({ furniture }) => furniture !== undefined, `${packedUrl}/inventory.css`);
+  addArtWhenShown(
+    world.companions,
+    (companions) => companions.findOwned('pet') !== undefined || companions.findOwned('bot') !== undefined,
+    `${packedUrl}/inventory.css`,
+  );
   addArtWhenShown(world.progress, ({ achievements }) => achievements !== undefined, `${packedUrl}/progress.css`);
   addArtWhenShown(world.staffDesk, ({ page }) => page !== undefined, `${packedUrl}/staff.css`);
   addArtWhenShown(world.profile, ({ shown }) => shown !== undefined, `${packedUrl}/people.css`);
