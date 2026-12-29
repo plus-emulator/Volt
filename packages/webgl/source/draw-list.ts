@@ -11,9 +11,9 @@ import type {
   Sprite,
   SpriteImage,
   Surface,
-  SurfacePlane,
 } from '@volt/scene';
 import { projectPosition } from '@volt/scene';
+import { describePlane, describeShape, UNLIT } from './describe-shape.ts';
 import type { FrameAtlas } from './frame-atlas.ts';
 import { HALO_PIXELS, LIGHT_KINDS } from './light-kinds.ts';
 import type { PageArea } from './shelf-packer.ts';
@@ -34,8 +34,6 @@ const GLOW_FLAG = 1;
 const OWN_LIGHT_SHIFT = 8;
 const HIGHLIGHT_FLAGS: Readonly<Record<HighlightColor, number>> = { green: 2, blue: 4, purple: 6 };
 
-const UNLIT: readonly number[] = [0, 0, 0, LIGHT_KINDS.unlit, 0, 0, 0, 0];
-
 export interface Picture {
   readonly backdrop: number;
   readonly darkArea: DarkArea | undefined;
@@ -51,8 +49,8 @@ interface ImageOptions {
   readonly shape: readonly number[];
 }
 
-interface WrittenSprite {
-  readonly sprite: Sprite;
+interface WrittenEntries {
+  readonly source: Sprite | readonly Surface[];
   readonly shape: LightShape | undefined;
   readonly blockerNumber: number | undefined;
   readonly entryCount: number;
@@ -65,19 +63,6 @@ export interface EntryRun {
 }
 
 const chooseBlendGroup = (blend: Blend): BlendGroup => (blend === 'normal' || blend === 'add' ? 'over' : blend);
-
-const describePlane = (plane: SurfacePlane | undefined): readonly number[] => {
-  if (!plane) return UNLIT;
-  const { facing, offset } = plane;
-  const [x, y, z] = [Number(facing === 'east'), Number(facing === 'south'), Number(facing === 'up')];
-  return [x * offset, y * offset, z * offset, LIGHT_KINDS.flat, x, y, z, 0];
-};
-
-const describeShape = (shape: LightShape | undefined, blockerNumber = 0): readonly number[] => {
-  if (!shape) return UNLIT;
-  const { kind, place, size } = shape;
-  return [place.x, place.y, place.z, LIGHT_KINDS[kind], size.x, size.y, size.z, blockerNumber];
-};
 
 const numberBlockers = (lampLight: LampLight | undefined): ReadonlyMap<LightShape | undefined, number> =>
   new Map(lampLight?.blockers.map((shape, position) => [shape, position + 1]));
@@ -99,7 +84,7 @@ export class DrawList {
   #words = new Uint32Array(this.#storage);
   #count = 0;
   #runs: EntryRun[] = [];
-  #writtenSprites: (WrittenSprite | undefined)[] = [];
+  #written: (WrittenEntries | undefined)[] = [];
   #blendGroups: BlendGroup[] = [];
   #blockerNumbers: ReadonlyMap<LightShape | undefined, number> = new Map();
 
@@ -116,7 +101,7 @@ export class DrawList {
   }
 
   forget(): void {
-    this.#writtenSprites = [];
+    this.#written = [];
   }
 
   fill({ lampLight, layers }: Picture, atlas: FrameAtlas): void {
@@ -132,11 +117,20 @@ export class DrawList {
       for (const sprite of sprites) this.#addSprite(sprite, lampLight?.shapes.get(sprite.images), atlas);
     }
     for (const lamp of lampLight?.lamps ?? []) this.#addHalo(lamp);
-    this.#writtenSprites.length = this.#count;
+    this.#written.length = this.#count;
   }
 
   #addSurfaces(surfaces: readonly Surface[], blendGroup: BlendGroup, atlas: FrameAtlas): void {
+    const start = this.#count;
+    const written = this.#written[start];
+    if (written?.source === surfaces) {
+      this.#keepEntries(written.entryCount);
+      return;
+    }
     for (const surface of surfaces) this.#addSurface(surface, blendGroup, atlas);
+    const entryCount = surfaces.length;
+    if (entryCount === 0) return;
+    this.#written[start] = { source: surfaces, shape: undefined, blockerNumber: undefined, entryCount };
   }
 
   #addSurface(surface: Surface, blendGroup: BlendGroup, atlas: FrameAtlas): void {
@@ -166,16 +160,16 @@ export class DrawList {
 
   #addSprite(sprite: Sprite, shape: LightShape | undefined, atlas: FrameAtlas): void {
     const start = this.#count;
-    const written = this.#writtenSprites[start];
+    const written = this.#written[start];
     const blockerNumber = this.#blockerNumbers.get(shape);
-    if (written?.sprite === sprite && written.shape === shape && written.blockerNumber === blockerNumber) {
+    if (written?.source === sprite && written.shape === shape && written.blockerNumber === blockerNumber) {
       this.#keepEntries(written.entryCount);
       return;
     }
     const options = { atlas, shape: describeShape(shape, blockerNumber) };
     for (const image of sprite.images) this.#addImage(sprite, image, options);
     const entryCount = this.#count - start;
-    if (entryCount > 0) this.#writtenSprites[start] = { sprite, shape, blockerNumber, entryCount };
+    if (entryCount > 0) this.#written[start] = { source: sprite, shape, blockerNumber, entryCount };
   }
 
   #keepEntries(count: number): void {
@@ -226,7 +220,7 @@ export class DrawList {
 
   #finishEntry(tint: number, blendGroup: BlendGroup): void {
     this.#words[this.#count * WORDS_PER_ENTRY + TINT_WORD] = tint;
-    this.#writtenSprites[this.#count] = undefined;
+    this.#written[this.#count] = undefined;
     this.#blendGroups[this.#count] = blendGroup;
     this.#countEntry(blendGroup);
   }
