@@ -1,5 +1,6 @@
 import type { Reward, RewardStatus } from '@volt/world';
-import { createMemo, createSignal, For, Match, Show, Switch } from 'solid-js';
+import { createMemo, For, Match, Show, Switch } from 'solid-js';
+import { createConfirmation } from '../create-confirmation.ts';
 import type { RewardDescriber } from '../load-reward-describer.ts';
 import type { ProgressControls } from '../progress-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -17,11 +18,7 @@ const countReward = (reward: Reward): number => ('amount' in reward ? reward.amo
 
 export const RewardOffer = (props: RewardOfferProps) => {
   const describe = createMemo((): Promise<RewardDescriber> => props.controls.loadRewardDescriber());
-  const [hasClaimed, setHasClaimed] = createSignal(false);
-  const claim = (): void => {
-    setHasClaimed(true);
-    props.onClaim?.();
-  };
+  const claim = createConfirmation('');
   const titles = () => props.rewards.map((reward) => describe()(reward).title).join(', ');
   return (
     <span class={styles['offer']} data-status={props.status}>
@@ -37,7 +34,11 @@ export const RewardOffer = (props: RewardOfferProps) => {
       </span>
       <Switch>
         <Match when={props.status === 'ready'}>
-          <PushButton label={`Claim ${titles()}`} isDisabled={hasClaimed()} onPress={claim}>
+          <PushButton
+            label={`Claim ${titles()}`}
+            isDisabled={claim.stage() === 'waiting'}
+            onPress={() => claim.send(() => props.onClaim?.())}
+          >
             Claim
           </PushButton>
         </Match>
