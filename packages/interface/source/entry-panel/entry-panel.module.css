@@ -6,7 +6,7 @@
     --entry-text-height: 4.125rem;
     --entry-gap: 0.4375rem;
     --entry-commands-height: 2.25rem;
-    --entry-commands: 0.1875rem 2.625rem 1fr 0.3125rem;
+    --entry-commands: 0.1875rem minmax(2.625rem, max-content) 1fr 0.3125rem;
     --panel-start: calc(50% - var(--entry-width) / 2);
     --panel-top: calc(50% - 5.6875rem);
 
