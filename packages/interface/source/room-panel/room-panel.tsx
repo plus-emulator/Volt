@@ -1,4 +1,4 @@
-import type { Room } from '@volt/world';
+import type { Player, Room } from '@volt/world';
 import { Match, Show, Switch } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { GroupControls } from '../group-controls.ts';
@@ -6,16 +6,23 @@ import { GroupLink } from '../group-link/group-link.tsx';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
 import { Panel } from '../panel/panel.tsx';
+import type { RoomEventControls } from '../room-event-controls.ts';
+import type { RoomReputationControls } from '../room-reputation-controls.ts';
 import { FilteredWords } from './filtered-words.tsx';
 import { OwnerTabs } from './owner-tabs.tsx';
 import { FavouriteButtons } from './favourite-buttons.tsx';
+import { RoomRating } from './room-rating.tsx';
 import { RoomSafetyButtons } from './room-safety-buttons.tsx';
+import { RunningEvent } from './running-event.tsx';
 import styles from './room-panel.module.css';
 
 interface RoomPanelProps {
+  readonly events: RoomEventControls;
   readonly groups: GroupControls;
   readonly navigation: NavigatorControls;
   readonly ownership: OwnershipControls;
+  readonly player: Player;
+  readonly reputation: RoomReputationControls;
   readonly room: Room;
   readonly onReport: () => void;
   readonly onEditFloor: () => void;
@@ -35,6 +42,8 @@ export const RoomPanel = (props: RoomPanelProps) => {
           {(shown) => <GroupLink group={shown()} note="The group of this room" controls={props.groups} />}
         </Show>
         <FavouriteButtons navigation={props.navigation} roomId={props.room.visit.roomId} />
+        <RoomRating controls={props.reputation} player={props.player} />
+        <RunningEvent controls={props.events} room={props.room} />
         <RoomSafetyButtons
           controls={props.ownership}
           room={props.room}

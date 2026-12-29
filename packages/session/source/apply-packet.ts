@@ -29,6 +29,8 @@ import { applyPursePacket } from './apply-purse-packet.ts';
 import { applyRecyclerPacket } from './apply-recycler-packet.ts';
 import { applyRoomEventsPacket } from './apply-room-events-packet.ts';
 import { applyRoomPacket } from './apply-room-packet.ts';
+import { applyRoomPollsPacket } from './apply-room-polls-packet.ts';
+import { applyRoomReputationPacket } from './apply-room-reputation-packet.ts';
 import { applySafetyPacket } from './apply-safety-packet.ts';
 import { applyStaffPacket } from './apply-staff-packet.ts';
 import { applyTargetedOffersPacket } from './apply-targeted-offers-packet.ts';
@@ -65,6 +67,8 @@ export const applyPacket = (world: HotelWorld, packet: IncomingPacket): void => 
   applyMarketplacePacket(world.marketplace, packet.kind, packet);
   applyRecyclerPacket(world.recycler, packet.kind, packet);
   applyRoomEventsPacket(world.roomEvents, packet.kind, packet);
+  applyRoomPollsPacket(world.roomPolls, packet.kind, packet);
+  applyRoomReputationPacket(world.roomReputation, packet.kind, packet);
   applyTargetedOffersPacket(world.targetedOffers, packet.kind, packet);
   applyTradePacket(world.trade, packet.kind, packet);
   applyBadgesPacket(world.badges, packet.kind, packet);

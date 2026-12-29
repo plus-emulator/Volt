@@ -10,6 +10,7 @@ import type { RoomControls } from '../room-controls.ts';
 import { RoomNotices } from '../room-notices/room-notices.tsx';
 import { OpenDoorbell } from './open-doorbell.tsx';
 import { OpenHighScores } from './open-high-scores.tsx';
+import { OpenPolls } from './open-polls.tsx';
 import { OpenTrade } from './open-trade.tsx';
 import { OpenVideoScreen } from './open-video-screen.tsx';
 import { OpenWired } from './open-wired.tsx';
@@ -35,6 +36,7 @@ export const RoomInterface = (props: RoomInterfaceProps) => (
       <OpenHabbiconPicker controls={props.habbicons} onChoose={props.habbicons.commands.use} />
       <OpenBubblePicker controls={props.preferences} />
     </ChatBar>
+    <OpenPolls {...props} />
     <OpenVideoScreen controls={props.contents} room={props.room} view={props.view} />
     <SelectionCards {...props} />
     <OpenTrade {...props} />

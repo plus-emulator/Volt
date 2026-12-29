@@ -698,6 +698,32 @@ export interface OwnedEffect {
   readonly isPermanent: boolean;
 }
 
+export interface PollChoice {
+  readonly value: string;
+  readonly title: string;
+  readonly category: number;
+}
+
+export interface PollQuestion {
+  readonly id: number;
+  readonly order: number;
+  readonly type: number;
+  readonly text: string;
+  readonly category: number;
+  readonly answerType: number;
+  readonly choices: readonly PollChoice[];
+}
+
+export interface PollQuestionGroup {
+  readonly question: PollQuestion;
+  readonly followUps: readonly PollQuestion[];
+}
+
+export interface VoteCount {
+  readonly answer: string;
+  readonly count: number;
+}
+
 export interface LoginAcceptedPacket {
   readonly kind: 'loginAccepted';
   readonly accountId: number;
@@ -2755,6 +2781,68 @@ export interface EffectExpiredPacket {
   readonly effectId: number;
 }
 
+export interface RoomRatedPacket {
+  readonly kind: 'roomRated';
+  readonly rating: number;
+  readonly canRate: boolean;
+}
+
+export interface RoomEventDescribedPacket {
+  readonly kind: 'roomEventDescribed';
+  readonly eventId: number;
+  readonly ownerId: number;
+  readonly ownerName: string;
+  readonly roomId: number;
+  readonly type: number;
+  readonly name: string;
+  readonly text: string;
+  readonly minutesOld: number;
+  readonly minutesLeft: number;
+  readonly categoryId: number;
+}
+
+export interface PollOfferedPacket {
+  readonly kind: 'pollOffered';
+  readonly pollId: number;
+  readonly type: string;
+  readonly title: string;
+  readonly summary: string;
+}
+
+export interface PollDescribedPacket {
+  readonly kind: 'pollDescribed';
+  readonly pollId: number;
+  readonly title: string;
+  readonly farewell: string;
+  readonly questions: readonly PollQuestionGroup[];
+  readonly isScored: boolean;
+}
+
+export interface QuickPollStartedPacket {
+  readonly kind: 'quickPollStarted';
+  readonly type: string;
+  readonly pollId: number;
+  readonly questionId: number;
+  readonly milliseconds: number;
+  readonly repeatedId: number;
+  readonly order: number;
+  readonly answerType: number;
+  readonly text: string;
+}
+
+export interface QuickPollAnsweredPacket {
+  readonly kind: 'quickPollAnswered';
+  readonly accountId: number;
+  readonly answer: string;
+  readonly counts: readonly VoteCount[];
+}
+
+export interface QuickPollFinishedPacket {
+  readonly kind: 'quickPollFinished';
+  readonly questionId: number;
+  readonly counts: readonly VoteCount[];
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -3040,4 +3128,11 @@ export type IncomingPacket =
   | EffectsListedPacket
   | EffectAddedPacket
   | EffectStartedPacket
-  | EffectExpiredPacket;
+  | EffectExpiredPacket
+  | RoomRatedPacket
+  | RoomEventDescribedPacket
+  | PollOfferedPacket
+  | PollDescribedPacket
+  | QuickPollStartedPacket
+  | QuickPollAnsweredPacket
+  | QuickPollFinishedPacket;

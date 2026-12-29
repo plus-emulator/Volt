@@ -46,6 +46,11 @@ const createProfileControls = ({ session, stage, world }: ControlSources): Hotel
   requestRelationships: session.profile.requestRelationships,
 });
 
+const createOpinionControls = ({ session, world }: ControlSources): Pick<HotelControls, 'polls' | 'reputation'> => ({
+  polls: { roomPolls: world.roomPolls, commands: session.polls },
+  reputation: { reputation: world.roomReputation, commands: session.reputation },
+});
+
 export const createHotelControls = (sources: ControlSources): HotelControls => {
   const { artSources, connection, figure, session, settings, stage, world } = sources;
   const { assetUrl, imageUrl } = settings;
@@ -75,7 +80,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     moderation: session.moderation,
     music: session.music,
     navigation: createNavigatorControls({ ...world, session, imageUrl, openPanel: stage.openPanel }),
-    newThings: { newThings: world.newThings, markSeen: session.newThings.markSeen },
+    newThings: { newThings: world.newThings, markSeen: session.belongings.newThings.markSeen },
     news: createHotelNewsControls(sources, shopControls.shop.locateImage),
     openFloorPreview: (container) => openFloorPreview(container, { artSources, room: world.room }),
     ownership: session.ownership,
@@ -84,6 +89,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     player: world.player,
     preferences: createPreferenceControls(session, settings),
     profile: createProfileControls(sources),
+    ...createOpinionControls(sources),
     room: world.room,
     safety: createSafetyControls(sources),
     selection: stage.selection,

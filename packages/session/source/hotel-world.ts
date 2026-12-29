@@ -25,6 +25,8 @@ import type {
   Recycler,
   Room,
   RoomEvents,
+  RoomPolls,
+  RoomReputation,
   TargetedOffers,
   Trade,
   VideoScreen,
@@ -73,6 +75,8 @@ export interface HotelWorld
   readonly recycler: Recycler;
   readonly room: Room;
   readonly roomEvents: RoomEvents;
+  readonly roomPolls: RoomPolls;
+  readonly roomReputation: RoomReputation;
   readonly targetedOffers: TargetedOffers;
   readonly trade: Trade;
   readonly videoScreen: VideoScreen;

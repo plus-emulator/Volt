@@ -1644,3 +1644,33 @@ export const encodeStartEffect = (packet: { readonly effectId: number }): Uint8A
 
 export const encodeWearEffect = (packet: { readonly effectId: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(3833).writeInteger(packet.effectId).finish();
+
+export const encodeRateRoom = (packet: { readonly rating: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(815).writeInteger(packet.rating).finish();
+
+export const encodeToggleStaffPick = (packet: { readonly roomId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(561).writeInteger(packet.roomId).finish();
+
+export const encodeEditRoomEvent = (packet: {
+  readonly roomId: number;
+  readonly name: string;
+  readonly text: string;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1542).writeInteger(packet.roomId).writeString(packet.name).writeString(packet.text).finish();
+
+export const encodeStartPoll = (packet: { readonly pollId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1853).writeInteger(packet.pollId).finish();
+
+export const encodeDeclinePoll = (packet: { readonly pollId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(651).writeInteger(packet.pollId).finish();
+
+export const encodeAnswerPoll = (packet: {
+  readonly pollId: number;
+  readonly questionId: number;
+  readonly answers: readonly string[];
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3554)
+    .writeInteger(packet.pollId)
+    .writeInteger(packet.questionId)
+    .writeStringList(packet.answers)
+    .finish();

@@ -1,4 +1,4 @@
-import { type CatalogueOffer, type CataloguePage, type NewRoomEvent, SHORTEST_EVENT_NAME } from '@volt/world';
+import { type CatalogueOffer, type CataloguePage, canNameEvent, type NewRoomEvent } from '@volt/world';
 import { type Accessor, createSignal } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { createPurchaseConfirmation } from '../catalogue-panel/create-purchase.ts';
@@ -41,7 +41,7 @@ export const createRoomEvent = ({ controls, offer, page }: RoomEventPageProps): 
     change: (changes) => setDraft((current) => ({ ...current, ...changes })),
     canStart: () => {
       const { categoryId, name, roomId } = draft();
-      return roomId > 0 && categoryId > 0 && name.trim().length >= SHORTEST_EVENT_NAME;
+      return roomId > 0 && categoryId > 0 && canNameEvent(name);
     },
     ask: () => confirmation.ask(describeShortage(purse, offer)),
     buy: () =>

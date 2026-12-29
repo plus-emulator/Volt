@@ -22,6 +22,10 @@
       content: var(--icon-checked);
     }
 
+    &[type="radio"] {
+      content: normal;
+    }
+
     &:focus-visible {
       outline: 0.125rem solid var(--color-focus);
     }

@@ -199,6 +199,9 @@ export {
 } from './reports.ts';
 export { type PrizeLevel, Recycler, type RecyclerPrize, type RecyclerStatus } from './recycler.ts';
 export { findRiddenPet, isRiding } from './riding.ts';
+export * from './poll.ts';
+export { type QuickPoll, RoomPolls, type VoteCounts } from './room-polls.ts';
+export { RoomReputation } from './room-reputation.ts';
 export { Room } from './room.ts';
 export * from './room-events.ts';
 export type {

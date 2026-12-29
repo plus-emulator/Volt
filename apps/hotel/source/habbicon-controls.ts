@@ -12,8 +12,8 @@ export const createHabbiconControls = (
     habbicons: world.habbicons,
     catalogue: world.catalogue,
     purse: world.purse,
-    newThings: { newThings: world.newThings, markSeen: session.newThings.markSeen },
-    commands: session.habbicons,
+    newThings: { newThings: world.newThings, markSeen: session.belongings.newThings.markSeen },
+    commands: session.belongings.habbicons,
     loadImage: async (habbiconId) => {
       const art = await artSources.habbicons.load(habbiconId);
       return art && paintImage(art.still);

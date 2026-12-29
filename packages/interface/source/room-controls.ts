@@ -6,7 +6,9 @@ import type { HabbiconControls } from './habbicon-controls.ts';
 import type { MusicControls } from './music-controls.ts';
 import type { NewThingsControls } from './new-things-controls.ts';
 import type { PeopleControls } from './people-controls.ts';
+import type { PollControls } from './poll-controls.ts';
 import type { RoomPicking } from './room-picking.ts';
+import type { RoomReputationControls } from './room-reputation-controls.ts';
 import type { RoomSelection } from './room-selection.ts';
 import type { RoomView } from './room-view.ts';
 import type { WiredControls } from './wired-controls.ts';
@@ -20,6 +22,8 @@ export interface RoomControls extends PeopleControls {
   readonly music: MusicControls;
   readonly newThings: NewThingsControls;
   readonly picking: RoomPicking;
+  readonly polls: PollControls;
+  readonly reputation: RoomReputationControls;
   readonly selection: RoomSelection;
   readonly view: RoomView;
   readonly wired: WiredControls;

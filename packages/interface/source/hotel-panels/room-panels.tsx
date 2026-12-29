@@ -2,11 +2,12 @@ import type { Player, Room, RoomVisit } from '@volt/world';
 import { lazy, Loading, Show } from 'solid-js';
 import type { BuildingControls } from '../building-controls.ts';
 import type { CameraControls } from '../camera-controls.ts';
-import type { WarehouseCatalogueControls } from '../catalogue-controls.ts';
+import type { CatalogueControls, WarehouseCatalogueControls } from '../catalogue-controls.ts';
 import type { FloorPreviewOpener } from '../floor-preview.ts';
 import type { GroupControls } from '../group-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
+import type { RoomReputationControls } from '../room-reputation-controls.ts';
 import type { SafetyControls } from '../safety-controls.ts';
 import type { PanelName } from './panel-names.ts';
 
@@ -22,9 +23,11 @@ interface RoomPanelsProps {
   readonly openFloorPreview: FloorPreviewOpener;
   readonly ownership: OwnershipControls;
   readonly player: Player;
+  readonly reputation: RoomReputationControls;
   readonly room: Room;
   readonly safety: SafetyControls;
   readonly building: BuildingControls;
+  readonly shop: CatalogueControls;
   readonly warehouse: WarehouseCatalogueControls;
   readonly visit: RoomVisit;
   readonly openPanels: ReadonlySet<PanelName>;
@@ -56,10 +59,8 @@ export const RoomPanels = (props: RoomPanelsProps) => (
     <Loading>
       <Show when={props.openPanels.has('room')}>
         <RoomPanel
-          groups={props.groups}
-          navigation={props.navigation}
-          ownership={props.ownership}
-          room={props.room}
+          {...props}
+          events={props.shop.events}
           onReport={() => props.safety.reports.start({ kind: 'room', roomId: props.visit.roomId })}
           onEditFloor={() => props.onToggle('floor')}
           onClose={() => props.onToggle('room')}

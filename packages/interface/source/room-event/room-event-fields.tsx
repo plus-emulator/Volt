@@ -1,15 +1,7 @@
-import {
-  LONGEST_EVENT_NAME,
-  LONGEST_EVENT_TEXT,
-  type PromotableRoom,
-  type RoomCategory,
-  SHORTEST_EVENT_NAME,
-} from '@volt/world';
-import { LabelledField } from '../labelled-field/labelled-field.tsx';
+import type { PromotableRoom, RoomCategory } from '@volt/world';
 import { SelectField } from '../select-field/select-field.tsx';
-import { LongTextField } from '../text-field/long-text-field.tsx';
-import { TextField } from '../text-field/text-field.tsx';
 import type { RoomEventForm } from './create-room-event.ts';
+import { EventTextFields } from './event-text-fields.tsx';
 import styles from './room-event-page.module.css';
 
 interface RoomEventFieldsProps {
@@ -36,22 +28,6 @@ export const RoomEventFields = (props: RoomEventFieldsProps) => (
       value={props.draft.categoryId}
       onChange={(categoryId) => props.onChange({ categoryId })}
     />
-    <LabelledField title="Name of the event">
-      <TextField
-        type="text"
-        label={`At least ${SHORTEST_EVENT_NAME} letters`}
-        longestText={LONGEST_EVENT_NAME}
-        text={props.draft.name}
-        onInput={(name) => props.onChange({ name })}
-      />
-    </LabelledField>
-    <LabelledField title="What happens at the event?">
-      <LongTextField
-        label="What happens at the event?"
-        longestText={LONGEST_EVENT_TEXT}
-        text={props.draft.text}
-        onInput={(text) => props.onChange({ text })}
-      />
-    </LabelledField>
+    <EventTextFields texts={props.draft} onChange={props.onChange} />
   </fieldset>
 );

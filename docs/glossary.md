@@ -234,6 +234,11 @@ Use these words in names. Do not use the words in the last column for the same t
 | prize           | What a recycler box can hold                       | reward             |
 | prize level     | The prizes that share one chance                   | tier               |
 | room event      | A paid notice that something happens in a room     | room ad, promotion |
+| rating          | How many thumbs up a room got                      | score              |
+| staff pick      | A room that the staff shows in the navigator       | featured room      |
+| poll            | Questions a room asks its visitors one by one      | survey, quiz       |
+| quick poll      | One yes or no question with a time limit           | word quiz          |
+| farewell        | The text after the last question of a poll         | end message        |
 | targeted offer  | An offer the hotel shows without being asked       | special, deal      |
 | camera          | The panel in which a player takes photos           | photo tool         |
 | shot            | A photo the hotel just took, not finished yet      | draft, capture     |

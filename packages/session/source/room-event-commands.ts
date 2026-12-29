@@ -1,5 +1,10 @@
-import { encodeBuyRoomEvent, encodeRequestEventCategories, encodeRequestPromotableRooms } from '@volt/protocol';
-import type { NewRoomEvent } from '@volt/world';
+import {
+  encodeBuyRoomEvent,
+  encodeEditRoomEvent,
+  encodeRequestEventCategories,
+  encodeRequestPromotableRooms,
+} from '@volt/protocol';
+import type { EventTexts, NewRoomEvent } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
 
 export class RoomEventCommands {
@@ -14,4 +19,7 @@ export class RoomEventCommands {
   readonly requestCategories = (): void => this.#send(encodeRequestEventCategories());
 
   readonly buy = (event: NewRoomEvent): void => this.#send(encodeBuyRoomEvent({ ...event, isExtending: false }));
+
+  readonly edit = (roomId: number, { name, text }: EventTexts): void =>
+    this.#send(encodeEditRoomEvent({ roomId, name: name.trim(), text }));
 }

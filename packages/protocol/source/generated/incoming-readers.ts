@@ -107,6 +107,10 @@ import type {
   BredSeed,
   NewThingsCategory,
   OwnedEffect,
+  PollChoice,
+  PollQuestion,
+  PollQuestionGroup,
+  VoteCount,
   IncomingPacket,
 } from './incoming-packets.ts';
 
@@ -778,6 +782,32 @@ const readOwnedEffect = (reader: PacketReader): OwnedEffect => ({
   quantity: reader.readInteger(),
   secondsLeft: reader.readInteger(),
   isPermanent: reader.readBoolean(),
+});
+
+const readPollChoice = (reader: PacketReader): PollChoice => ({
+  value: reader.readString(),
+  title: reader.readString(),
+  category: reader.readInteger(),
+});
+
+const readPollQuestion = (reader: PacketReader): PollQuestion => ({
+  id: reader.readInteger(),
+  order: reader.readInteger(),
+  type: reader.readInteger(),
+  text: reader.readString(),
+  category: reader.readInteger(),
+  answerType: reader.readInteger(),
+  choices: reader.readList(readPollChoice),
+});
+
+const readPollQuestionGroup = (reader: PacketReader): PollQuestionGroup => ({
+  question: readPollQuestion(reader),
+  followUps: reader.readList(readPollQuestion),
+});
+
+const readVoteCount = (reader: PacketReader): VoteCount => ({
+  answer: reader.readString(),
+  count: reader.readInteger(),
 });
 
 type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
@@ -2791,5 +2821,81 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
     ],
 
     [2145, (reader) => ({ kind: 'effectExpired', effectId: reader.readInteger() })],
+
+    [2794, (reader) => ({ kind: 'roomRated', rating: reader.readInteger(), canRate: reader.readBoolean() })],
+
+    [
+      1530,
+      (reader) => ({
+        kind: 'roomEventDescribed',
+        eventId: reader.readInteger(),
+        ownerId: reader.readInteger(),
+        ownerName: reader.readString(),
+        roomId: reader.readInteger(),
+        type: reader.readInteger(),
+        name: reader.readString(),
+        text: reader.readString(),
+        minutesOld: reader.readInteger(),
+        minutesLeft: reader.readInteger(),
+        categoryId: reader.readInteger(),
+      }),
+    ],
+
+    [
+      44,
+      (reader) => ({
+        kind: 'pollOffered',
+        pollId: reader.readInteger(),
+        type: reader.readString(),
+        title: reader.readString(),
+        summary: reader.readString(),
+      }),
+    ],
+
+    [
+      881,
+      (reader) => ({
+        kind: 'pollDescribed',
+        pollId: reader.readInteger(),
+        title: reader.readString(),
+        farewell: reader.readString(),
+        questions: reader.readList(readPollQuestionGroup),
+        isScored: reader.readBoolean(),
+      }),
+    ],
+
+    [
+      3261,
+      (reader) => ({
+        kind: 'quickPollStarted',
+        type: reader.readString(),
+        pollId: reader.readInteger(),
+        questionId: reader.readInteger(),
+        milliseconds: reader.readInteger(),
+        repeatedId: reader.readInteger(),
+        order: reader.readInteger(),
+        answerType: reader.readInteger(),
+        text: reader.readString(),
+      }),
+    ],
+
+    [
+      2210,
+      (reader) => ({
+        kind: 'quickPollAnswered',
+        accountId: reader.readInteger(),
+        answer: reader.readString(),
+        counts: reader.readList(readVoteCount),
+      }),
+    ],
+
+    [
+      2895,
+      (reader) => ({
+        kind: 'quickPollFinished',
+        questionId: reader.readInteger(),
+        counts: reader.readList(readVoteCount),
+      }),
+    ],
   ],
 );

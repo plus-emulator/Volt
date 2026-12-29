@@ -592,6 +592,28 @@
       "quantity": "integer",
       "secondsLeft": "integer",
       "isPermanent": "boolean"
+    },
+    "PollChoice": {
+      "value": "string",
+      "title": "string",
+      "category": "integer"
+    },
+    "PollQuestion": {
+      "id": "integer",
+      "order": "integer",
+      "type": "integer",
+      "text": "string",
+      "category": "integer",
+      "answerType": "integer",
+      "choices": "PollChoice[]"
+    },
+    "PollQuestionGroup": {
+      "question": "PollQuestion",
+      "followUps": "PollQuestion[]"
+    },
+    "VoteCount": {
+      "answer": "string",
+      "count": "integer"
     }
   },
   "incoming": {
@@ -2921,6 +2943,75 @@
       "fields": {
         "effectId": "integer"
       }
+    },
+    "roomRated": {
+      "header": 2794,
+      "fields": {
+        "rating": "integer",
+        "canRate": "boolean"
+      }
+    },
+    "roomEventDescribed": {
+      "header": 1530,
+      "fields": {
+        "eventId": "integer",
+        "ownerId": "integer",
+        "ownerName": "string",
+        "roomId": "integer",
+        "type": "integer",
+        "name": "string",
+        "text": "string",
+        "minutesOld": "integer",
+        "minutesLeft": "integer",
+        "categoryId": "integer"
+      }
+    },
+    "pollOffered": {
+      "header": 44,
+      "fields": {
+        "pollId": "integer",
+        "type": "string",
+        "title": "string",
+        "summary": "string"
+      }
+    },
+    "pollDescribed": {
+      "header": 881,
+      "fields": {
+        "pollId": "integer",
+        "title": "string",
+        "farewell": "string",
+        "questions": "PollQuestionGroup[]",
+        "isScored": "boolean"
+      }
+    },
+    "quickPollStarted": {
+      "header": 3261,
+      "fields": {
+        "type": "string",
+        "pollId": "integer",
+        "questionId": "integer",
+        "milliseconds": "integer",
+        "repeatedId": "integer",
+        "order": "integer",
+        "answerType": "integer",
+        "text": "string"
+      }
+    },
+    "quickPollAnswered": {
+      "header": 2210,
+      "fields": {
+        "accountId": "integer",
+        "answer": "string",
+        "counts": "VoteCount[]"
+      }
+    },
+    "quickPollFinished": {
+      "header": 2895,
+      "fields": {
+        "questionId": "integer",
+        "counts": "VoteCount[]"
+      }
     }
   },
   "outgoing": {
@@ -4836,6 +4927,46 @@
       "header": 3833,
       "fields": {
         "effectId": "integer"
+      }
+    },
+    "rateRoom": {
+      "header": 815,
+      "fields": {
+        "rating": "integer"
+      }
+    },
+    "toggleStaffPick": {
+      "header": 561,
+      "fields": {
+        "roomId": "integer"
+      }
+    },
+    "editRoomEvent": {
+      "header": 1542,
+      "fields": {
+        "roomId": "integer",
+        "name": "string",
+        "text": "string"
+      }
+    },
+    "startPoll": {
+      "header": 1853,
+      "fields": {
+        "pollId": "integer"
+      }
+    },
+    "declinePoll": {
+      "header": 651,
+      "fields": {
+        "pollId": "integer"
+      }
+    },
+    "answerPoll": {
+      "header": 3554,
+      "fields": {
+        "pollId": "integer",
+        "questionId": "integer",
+        "answers": "string[]"
       }
     }
   }
