@@ -73,6 +73,9 @@ const dressPlainly = (figure: string): EquippedFigure => ({ figure, carriedItemI
 export const loadWardrobe = async (url: string): Promise<Wardrobe> =>
   new Wardrobe(JSON.parse((await loadText(url)) || '{}'));
 
+const MOST_FIGURES = 150;
+const MOST_FIGURE_BUNDLES = 400;
+
 export class RoomArt {
   readonly loadHabbicon: HabbiconLoader['load'];
   readonly loadPicture: PictureLoader;
@@ -82,8 +85,8 @@ export class RoomArt {
   readonly #loader: ArtLoader;
   readonly #names: Promise<FurnitureNames>;
   readonly #wardrobe: Promise<Wardrobe>;
-  readonly #figureAssets = new RecentArt<Promise<FigureAssets>>();
-  readonly #figureArt = new RecentArt<Promise<FigureArt | undefined>>();
+  readonly #figureAssets = new RecentArt<Promise<FigureAssets>>(MOST_FIGURE_BUNDLES);
+  readonly #figureArt = new RecentArt<Promise<FigureArt | undefined>>(MOST_FIGURES);
   readonly #furnitureArt = new RecentArt<Promise<FurnitureArt | undefined>>();
   readonly #petArt = new RecentArt<Promise<PetArt | undefined>>();
   readonly #effects = new RecentArt<Promise<AvatarEffect | undefined>>();

@@ -121,6 +121,8 @@ const describePose = ({ body, bodyDirection, effect, headDirection, posture }: F
     ),
   ].join();
 
+const MOST_POSES = 256;
+
 export type FigureAssets = ReadonlyMap<string, SpriteAsset>;
 
 export class FigureArt {
@@ -143,6 +145,7 @@ export class FigureArt {
     const knownFigure = this.#posedFigures.get(description);
     if (knownFigure) return knownFigure;
     const figure = this.#compose(pose);
+    if (this.#posedFigures.size >= MOST_POSES) this.#posedFigures.clear();
     this.#posedFigures.set(description, figure);
     return figure;
   }
