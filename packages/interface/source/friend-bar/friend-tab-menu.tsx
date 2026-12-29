@@ -22,7 +22,13 @@ export const FriendTabMenu = (props: FriendTabMenuProps) => {
     if (newState === 'closed') props.controls.friends.forgetNews(props.friend.id);
   };
   return (
-    <div id={props.menuId} class={styles['menu']} popover="auto" onToggle={changeOpen}>
+    <div
+      id={props.menuId}
+      class={styles['menu']}
+      style={{ 'position-anchor': `--${props.menuId}` }}
+      popover="auto"
+      onToggle={changeOpen}
+    >
       <Show when={isOpen() && props.news}>
         {(news) => (
           <Loading>

@@ -10,14 +10,15 @@ Two features set the limit. The client uses the methods of `Iterator`, which cam
 
 These features came to the last of the three browsers after December 2024. The versions are from MDN's compatibility data 8.1.14.
 
-| Feature                                                  | Chrome | Firefox | Safari | In an older browser                       |
-| -------------------------------------------------------- | ------ | ------- | ------ | ----------------------------------------- |
-| `Iterator` methods                                       | 122    | 131     | 18.4   | The sentence                              |
-| `position-area`, `position-try-fallbacks`, `anchor-size` | 129    | 147     | 26     | Menus stand at a fixed place              |
-| `accent-color`                                           | 93     | 92      | 26.2   | Controls keep the browser's colour        |
-| `overflow-anchor`                                        | 56     | 66      | 27     | Safari does not adjust the scroll itself  |
-| `user-select` without a prefix                           | 54     | 69      | 27.3   | The build adds the prefix                 |
-| `overscroll-behavior` on a list that cannot scroll       | 144    | 150     | none   | The page behind has nothing to scroll     |
+| Feature                                                  | Chrome | Firefox | Safari | In an older browser                      |
+| -------------------------------------------------------- | ------ | ------- | ------ | ---------------------------------------- |
+| `Iterator` methods                                       | 122    | 131     | 18.4   | The sentence                             |
+| `position-area`, `position-try-fallbacks`, `anchor-size` | 129    | 147     | 26     | Menus stand at a fixed place             |
+| A popover that is anchored to its button without a name  | 133    | 147     | 26     | We name every anchor                     |
+| `accent-color`                                           | 93     | 92      | 26.2   | Controls keep the browser's colour       |
+| `overflow-anchor`                                        | 56     | 66      | 27     | Safari does not adjust the scroll itself |
+| `user-select` without a prefix                           | 54     | 69      | 27.3   | The build adds the prefix                |
+| `overscroll-behavior` on a list that cannot scroll       | 144    | 150     | none   | The page behind has nothing to scroll    |
 
 ## What Safari's engine needs
 

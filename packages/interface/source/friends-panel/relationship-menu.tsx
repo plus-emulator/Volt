@@ -27,12 +27,13 @@ export const RelationshipMenu = (props: RelationshipMenuProps) => {
         title="Relationship"
         aria-label={`Relationship with ${props.friend.name}`}
         popovertarget={menuId}
+        style={{ 'anchor-name': `--${menuId}` }}
       >
         <Show when={props.friend.relationship !== 'none'}>
           <ArtIcon name={props.friend.relationship} title={RELATIONSHIP_SIGNS[props.friend.relationship]} />
         </Show>
       </button>
-      <div id={menuId} class={styles['menu']} popover="auto">
+      <div id={menuId} class={styles['menu']} style={{ 'position-anchor': `--${menuId}` }} popover="auto">
         <For each={RELATIONSHIPS}>
           {(relationship) => (
             <ArtButton

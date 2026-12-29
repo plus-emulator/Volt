@@ -14,7 +14,13 @@ export const FriendTab = (props: FriendTabProps) => {
   const menuId = createUniqueId();
   return (
     <>
-      <button class={styles['tab']} type="button" title={props.friend.name} popovertarget={menuId}>
+      <button
+        class={styles['tab']}
+        style={{ 'anchor-name': `--${menuId}` }}
+        type="button"
+        title={props.friend.name}
+        popovertarget={menuId}
+      >
         <span class={styles['face']}>
           <PlayerFace figure={props.friend.figure} loadPortrait={props.loadPortrait} />
         </span>

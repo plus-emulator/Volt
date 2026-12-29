@@ -21,6 +21,7 @@ export const PickerButton = (props: PickerButtonProps) => {
         title={props.label}
         aria-label={props.label}
         popovertarget={pickerId}
+        style={{ 'anchor-name': `--${pickerId}` }}
       >
         <ArtIcon name={props.icon} title={props.title} />
       </button>
@@ -28,6 +29,7 @@ export const PickerButton = (props: PickerButtonProps) => {
         ref={setPicker}
         id={pickerId}
         class={styles['picker']}
+        style={{ 'position-anchor': `--${pickerId}` }}
         popover="auto"
         aria-label={props.label}
         onToggle={(event) => setOpen(event.newState === 'open')}
