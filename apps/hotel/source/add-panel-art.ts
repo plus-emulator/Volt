@@ -1,4 +1,5 @@
 import type { HotelWorld } from '@volt/session';
+import type { Announcement } from '@volt/world';
 import { addStylesheet } from './add-stylesheet.ts';
 
 interface PanelSource {
@@ -17,7 +18,11 @@ const addArtWhenShown = <Source extends PanelSource>(
   });
 };
 
+const isAlert = ({ kind }: Announcement): boolean =>
+  kind === 'message' || kind === 'closing' || kind === 'reportAnswered';
+
 export const addPanelArt = (world: HotelWorld, packedUrl: string): void => {
+  addArtWhenShown(world.announcements, ({ shown }) => shown.some(isAlert), `${packedUrl}/alert.css`);
   addArtWhenShown(world.wired, ({ opened }) => opened !== undefined, `${packedUrl}/wired.css`);
   addArtWhenShown(world.forums, ({ isOpen }) => isOpen, `${packedUrl}/forums.css`);
   addArtWhenShown(world.ownership, ({ occupiedTiles }) => occupiedTiles !== undefined, `${packedUrl}/floor-editor.css`);

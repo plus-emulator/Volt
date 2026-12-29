@@ -39,7 +39,12 @@ const AlertLink = (props: AlertLinkProps) => {
 };
 
 export const AlertCard = (props: AlertCardProps) => (
-  <DialogCard title={props.description.title} text={props.description.text} onClose={props.onClose}>
+  <DialogCard
+    title={props.description.title}
+    text={props.description.text}
+    picture="alert-frank"
+    onClose={props.onClose}
+  >
     {(close) => (
       <>
         <Show when={props.description.link}>

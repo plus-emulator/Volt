@@ -1,9 +1,11 @@
-import { createSignal, type Element as SolidElement, onSettled } from 'solid-js';
+import { createSignal, type Element as SolidElement, onSettled, Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import styles from './dialog-card.module.css';
 
 interface DialogCardProps {
   readonly title: string;
   readonly text: string;
+  readonly picture?: string;
   readonly field?: (close: () => void) => SolidElement;
   readonly children: (close: () => void) => SolidElement;
   readonly isLocked?: boolean;
@@ -25,6 +27,7 @@ export const DialogCard = (props: DialogCardProps) => {
       onClose={() => props.onClose()}
     >
       <h2 class={styles['title']}>{props.title}</h2>
+      <Show when={props.picture}>{(name) => <ArtIcon name={name()} title="" />}</Show>
       <p class={styles['text']}>{props.text}</p>
       {props.field?.(close)}
       <div class={styles['commands']}>{props.children(close)}</div>

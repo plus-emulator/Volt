@@ -156,6 +156,11 @@ export const PANEL_ART: readonly PanelArt[] = [
     ],
   },
   {
+    fileName: 'alert.css',
+    bundle: 'habbo-window-manager-com.hab',
+    icons: [{ name: 'alert-frank', sheet: 'illumina_alert_illustrations_frank_neutral_png' }],
+  },
+  {
     fileName: 'staff.css',
     bundle: 'habbo-window-manager-com.hab',
     icons: [
