@@ -20,5 +20,7 @@ export const describeReportNews = (news: ReportNews): string => REPORT_NEWS_MESS
 
 export const describeVerdict = (verdict: ReportVerdict): string => VERDICT_MESSAGES[verdict];
 
-export const describeMute = (seconds: number): string =>
-  `The hotel staff muted you. You can talk again in ${Math.ceil(seconds / SECONDS_PER_MINUTE)} minutes.`;
+export const describeMute = (seconds: number): string => {
+  const minutes = Math.ceil(seconds / SECONDS_PER_MINUTE);
+  return `The hotel staff muted you. You can talk again in ${minutes} ${minutes === 1 ? 'minute' : 'minutes'}.`;
+};
