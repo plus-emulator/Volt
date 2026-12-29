@@ -1,21 +1,33 @@
 @layer components {
   .bar {
-    display: flex;
-    flex-direction: column;
-    gap: 0.375rem;
-    box-sizing: border-box;
+    position: relative;
+    inset-inline-start: 50%;
+    display: grid;
+    justify-items: start;
+    gap: 0.1875rem;
+    inline-size: max-content;
+    max-inline-size: calc(100vw - 0.5rem);
     margin-block-end: 0.5rem;
-    padding: 0.375rem;
-    border: 0.0625rem solid var(--color-field-border);
-    border-radius: var(--radius-field);
-    background: var(--color-panel);
-    color: var(--color-text-on-field);
-    translate: clamp(50% - 50vw, var(--drag-x), 50vw - 50%) clamp(100% - 100vh + 7rem, var(--drag-y), 6rem);
+    color: var(--color-text-on-backdrop);
+    translate: calc(-50% + clamp(50% - 50vw, var(--drag-x), 50vw - 50%)) clamp(100% - 100vh + 7rem, var(--drag-y), 6rem);
   }
 
-  .fields {
+  .card {
     display: flex;
-    align-items: end;
-    gap: 0.375rem;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    padding: 0.25rem;
+    border: 0.125rem solid var(--color-bar-edge);
+    border-radius: var(--radius-field);
+    background: var(--color-bar);
+  }
+
+  .options {
+    flex-direction: column;
+    align-items: stretch;
+    inline-size: 24rem;
   }
 }

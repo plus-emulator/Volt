@@ -18,6 +18,7 @@ export const ProfileFields = (props: ProfileFieldsProps) => {
       <div class={styles['choice']}>
         <SelectField
           title={text('profile')}
+          isTitleHidden
           options={bar().profiles.map(({ id, name }) => ({ value: id, title: name }))}
           value={bar().active}
           onChange={select}

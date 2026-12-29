@@ -13,6 +13,10 @@
     position: absolute;
     inset-block-end: 100%;
     inset-inline: 0;
+
+    @media (width < 40rem) {
+      inset-block-end: calc(100% + 3rem);
+    }
   }
 
   .field {

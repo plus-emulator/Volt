@@ -18,14 +18,16 @@ export const HeightField = (props: HeightFieldProps) => {
   return (
     <div class={styles['height']}>
       <CheckField title={props.title} isChecked={choice().isOn} onChange={(isOn) => change({ ...choice(), isOn })} />
-      <TextField
-        type="number"
-        label={props.title}
-        step={STEP}
-        text={String(choice().height)}
-        isDisabled={!choice().isOn}
-        onInput={readHeight}
-      />
+      <div class={styles['number']}>
+        <TextField
+          type="number"
+          label={props.title}
+          step={STEP}
+          text={String(choice().height)}
+          isDisabled={!choice().isOn}
+          onInput={readHeight}
+        />
+      </div>
     </div>
   );
 };

@@ -14,9 +14,11 @@ export const plugin: Plugin = {
       title: hotel.text('title'),
       component: () => <BuildPanel hotel={hotel} tool={tool} isPicking={isPicking()} onPickingChange={setIsPicking} />,
     });
+    hotel.links.handle('open', panel.open);
     const isInRoom = (): boolean => state.visit().phase !== 'outside';
     hotel.addToolbarButton({
       id: 'build',
+      place: 'roomTools',
       title: hotel.text('title'),
       iconUrl: hotel.locateFile('icon.png'),
       isVisible: isInRoom,

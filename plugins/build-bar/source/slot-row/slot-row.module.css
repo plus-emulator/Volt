@@ -1,18 +1,29 @@
 @layer components {
   .row {
-    display: grid;
-    grid-template-columns: repeat(9, minmax(0, 1fr));
+    --slot-size: clamp(1.75rem, (100vw - 4.5rem) / 9 - 0.1875rem, 2.375rem);
+
+    display: flex;
+    gap: 0.1875rem;
   }
 
   .slot {
     display: grid;
-    aspect-ratio: 1;
+    box-sizing: border-box;
+    inline-size: var(--slot-size);
+    block-size: var(--slot-size);
+    border: 0.0625rem solid var(--color-bar-edge);
+    border-radius: 0.25rem;
+    background: var(--color-shade);
+
+    &:has([aria-pressed="true"]) {
+      color: var(--color-text-on-field);
+    }
   }
 
   .number {
     position: absolute;
-    inset-block-end: 0;
-    inset-inline-end: 0.125rem;
-    font-size: 0.75rem;
+    inset-block-start: 0;
+    inset-inline-start: 0.125rem;
+    font-size: 0.625rem;
   }
 }

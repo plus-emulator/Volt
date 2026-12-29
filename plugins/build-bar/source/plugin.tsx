@@ -39,6 +39,7 @@ export const plugin: Plugin = {
 
     hotel.addToolbarButton({
       id: 'bar',
+      place: 'roomTools',
       title: hotel.text('title'),
       iconUrl: hotel.locateFile('icon.png'),
       isVisible: canUseWarehouse,

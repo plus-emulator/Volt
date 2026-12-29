@@ -21,6 +21,23 @@ interface BuildBarProps {
   readonly holder: SlotHolder;
 }
 
+const SlotFields = (props: BuildBarProps & { readonly onOpenOptions: (slot: number) => void }) => (
+  <>
+    <SlotRow
+      hotel={props.hotel}
+      slots={props.profile.slots}
+      holder={props.holder}
+      onOpenOptions={props.onOpenOptions}
+    />
+    <HeightField height={props.height} title={props.hotel.text('height')} />
+    <Show when={props.holder.heldSlot()}>
+      {(held) => (
+        <PushButton onPress={() => props.onOpenOptions(held().slot)}>{props.hotel.text('options')}</PushButton>
+      )}
+    </Show>
+  </>
+);
+
 export const BuildBar = (props: BuildBarProps) => {
   const { storage, text } = props.hotel;
   const barOffset = createBarOffset(storage);
@@ -34,34 +51,34 @@ export const BuildBar = (props: BuildBarProps) => {
       aria-label={text('title')}
       style={{ '--drag-x': `${barOffset.offset().x}px`, '--drag-y': `${barOffset.offset().y}px` }}
     >
-      <Show when={slotRow.isOn() && shownSlot()}>
-        {(slot) => (
-          <SlotOptions
-            hotel={props.hotel}
-            slot={slot()}
-            onChange={props.profiles.fillSlot}
-            onReplace={() => props.holder.fill(slot().slot)}
-            onRemove={() => props.profiles.clearSlot(slot().slot)}
-            onClose={() => setOptionsSlot(undefined)}
-          />
-        )}
-      </Show>
-      <div class={styles['fields']}>
-        <BarGrip offset={barOffset} title={text('move')} />
-        <ProfileFields hotel={props.hotel} profiles={props.profiles} />
-        <PushButton label={text(slotRow.isOn() ? 'minimise' : 'expand')} onPress={slotRow.toggle}>
-          {slotRow.isOn() ? '▾' : '▴'}
-        </PushButton>
-      </div>
       <Show when={slotRow.isOn()}>
-        <SlotRow hotel={props.hotel} slots={props.profile.slots} holder={props.holder} onOpenOptions={setOptionsSlot} />
-        <div class={styles['fields']}>
-          <HeightField height={props.height} title={text('height')} />
-          <Show when={props.holder.heldSlot()}>
-            {(held) => <PushButton onPress={() => setOptionsSlot(held().slot)}>{text('options')}</PushButton>}
-          </Show>
+        <Show when={shownSlot()}>
+          {(slot) => (
+            <div class={[styles['card'], styles['options']]}>
+              <SlotOptions
+                hotel={props.hotel}
+                slot={slot()}
+                onChange={props.profiles.fillSlot}
+                onReplace={() => props.holder.fill(slot().slot)}
+                onRemove={() => props.profiles.clearSlot(slot().slot)}
+                onClose={() => setOptionsSlot(undefined)}
+              />
+            </div>
+          )}
+        </Show>
+        <div class={styles['card']}>
+          <ProfileFields hotel={props.hotel} profiles={props.profiles} />
         </div>
       </Show>
+      <div class={styles['card']}>
+        <BarGrip offset={barOffset} title={text('move')} />
+        <PushButton label={text(slotRow.isOn() ? 'minimise' : 'expand')} onPress={slotRow.toggle}>
+          {slotRow.isOn() ? '–' : '+'}
+        </PushButton>
+        <Show when={slotRow.isOn()}>
+          <SlotFields {...props} onOpenOptions={setOptionsSlot} />
+        </Show>
+      </div>
     </section>
   );
 };

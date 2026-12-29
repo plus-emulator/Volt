@@ -1,8 +1,12 @@
 @layer components {
   .height {
-    display: grid;
-    flex: 1;
-    grid-template-columns: 1fr 5rem;
+    display: flex;
     align-items: center;
+    gap: 0.25rem;
+  }
+
+  .number {
+    inline-size: 3.5rem;
+    color: var(--color-text-on-field);
   }
 }

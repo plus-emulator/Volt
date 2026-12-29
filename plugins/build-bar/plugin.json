@@ -14,7 +14,7 @@
     "delete.ask": "Delete the profile %name%? The furniture in your room stays.",
     "empty": "Slot %number%: add furniture",
     "slot": "Slot %number%: %name%",
-    "height": "Set height",
+    "height": "Height",
     "minimise": "Hide slots",
     "expand": "Show slots",
     "options": "Options",
