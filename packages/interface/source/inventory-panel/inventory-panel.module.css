@@ -5,6 +5,15 @@
     min-block-size: 18.875rem;
     padding-block-start: 0.125rem;
 
+    & [data-tabs] button {
+      position: relative;
+
+      & > span {
+        position: absolute;
+        inset: 0.0625rem 0 auto auto;
+      }
+    }
+
     @media (height < 30rem) and (width >= 40rem) {
       display: flex;
       flex-direction: column;
