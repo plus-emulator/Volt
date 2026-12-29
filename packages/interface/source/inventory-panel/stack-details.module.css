@@ -1,14 +1,20 @@
 @layer components {
   .details {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
     gap: 0.5rem;
     min-block-size: 2.75rem;
+
+    @container (width < 28rem) {
+      &:has(> .stage) {
+        grid-template-columns: auto minmax(0, 1fr);
+      }
+    }
   }
 
   .stage {
     display: grid;
-    flex: none;
     inline-size: 6rem;
     block-size: 6rem;
     border-radius: 0.25rem;
@@ -18,29 +24,34 @@
 
   .description {
     display: grid;
-    flex: 1;
-    min-inline-size: 0;
+    align-content: center;
     overflow-wrap: anywhere;
   }
 
   .buttons {
     display: flex;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
     gap: 0.375rem;
+
+    & > * {
+      flex: 1 1 0;
+    }
+
+    & > span {
+      flex-basis: 100%;
+    }
   }
 
   @container (width >= 28rem) {
     .details {
-      flex-direction: column;
+      align-content: start;
       align-items: stretch;
     }
 
     .stage {
       inline-size: auto;
       block-size: 9rem;
-    }
-
-    .description {
-      flex: none;
     }
 
     .buttons {

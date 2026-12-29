@@ -36,4 +36,21 @@
       grid-column: 1 / -1;
     }
   }
+
+  @media (height < 30rem) and (width >= 40rem) {
+    .frame,
+    .browser {
+      box-sizing: border-box;
+      block-size: 100%;
+    }
+
+    .browser {
+      grid-template-rows: auto minmax(0, 1fr) auto;
+    }
+
+    .badges {
+      block-size: auto;
+      min-block-size: 0;
+    }
+  }
 }
