@@ -8,7 +8,7 @@ const FINGER_REACH = 64;
 interface PointerOptions {
   readonly control: ContestantControl;
   readonly stage: ArenaStage;
-  readonly readChosenLob: () => LobStyle | undefined;
+  readonly takeChosenLob: () => LobStyle | undefined;
   readonly onPoint: (pointed: PointedContestant | undefined) => void;
 }
 
@@ -17,7 +17,7 @@ const readLob = ({ altKey, shiftKey }: PointerEvent): LobStyle | undefined => {
   return shiftKey ? 'quick' : undefined;
 };
 
-export const followArenaPointer = ({ control, onPoint, readChosenLob, stage }: PointerOptions): void => {
+export const followArenaPointer = ({ control, onPoint, takeChosenLob, stage }: PointerOptions): void => {
   const { arenaRoom, roomCanvas } = stage;
   const { element } = roomCanvas;
 
@@ -38,13 +38,18 @@ export const followArenaPointer = ({ control, onPoint, readChosenLob, stage }: P
       move: ({ clientX, clientY }) =>
         roomCanvas.panFrom(startPan, { x: clientX - start.clientX, y: clientY - start.clientY }),
       finish: (event, isClick) => {
-        if (isClick) control.click(aimWith(event), readLob(event) ?? readChosenLob());
+        if (!isClick) return;
+        const aim = aimWith(event);
+        control.click(aim, readLob(event) ?? takeChosenLob());
+        pointAt(aim);
       },
     });
   });
   element.addEventListener('pointermove', (event) => {
     if (event.buttons === 0) pointAt(aimWith(event));
   });
-  element.addEventListener('pointerleave', () => pointAt(undefined));
+  element.addEventListener('pointerleave', ({ pointerType }) => {
+    if (pointerType === 'mouse') pointAt(undefined);
+  });
   element.addEventListener('contextmenu', (event) => event.preventDefault());
 };

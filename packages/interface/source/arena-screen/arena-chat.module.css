@@ -44,6 +44,12 @@
       border-color: #c93c2e;
       background: #ffe9e7;
     }
+
+    @media (width < 48rem) {
+      &:nth-last-child(n + 4) {
+        display: none;
+      }
+    }
   }
 
   .face {

@@ -57,7 +57,12 @@ export const openArena = async (container: Element, sources: ArenaSources): Prom
   const { control, status, stop } = followMatch(sources, stage, ownPlayerId);
   const [pointed, setPointed] = createSignal<PointedContestant>();
   const [chosenLob, chooseLob] = createSignal<LobStyle>();
-  followArenaPointer({ control, stage, readChosenLob: chosenLob, onPoint: setPointed });
+  const takeChosenLob = (): LobStyle | undefined => {
+    const lob = chosenLob();
+    chooseLob(undefined);
+    return lob;
+  };
+  followArenaPointer({ control, stage, takeChosenLob, onPoint: setPointed });
   stage.attachTo(container);
   await stage.load();
   sources.commands.reportLoaded();
