@@ -55,17 +55,25 @@ export class Inventory extends Subscribable {
   }
 
   add(addedFurniture: readonly OwnedFurniture[]): void {
-    if (this.#furniture) this.#replace([...this.#furniture.values(), ...addedFurniture]);
+    if (!this.#furniture) return;
+    const furniture = new Map(this.#furniture);
+    for (const owned of addedFurniture) furniture.set(owned.id, owned);
+    this.#keep(furniture);
   }
 
   remove(removedIds: readonly number[]): void {
     if (!this.#furniture) return;
-    const removed = new Set(removedIds);
-    this.#replace([...this.#furniture.values()].filter(({ id }) => !removed.has(id)));
+    const furniture = new Map(this.#furniture);
+    for (const id of removedIds) furniture.delete(id);
+    this.#keep(furniture);
   }
 
   #replace(furniture: readonly OwnedFurniture[]): void {
-    this.#furniture = new Map(furniture.map((owned) => [owned.id, owned]));
+    this.#keep(new Map(furniture.map((owned) => [owned.id, owned])));
+  }
+
+  #keep(furniture: ReadonlyMap<number, OwnedFurniture>): void {
+    this.#furniture = furniture;
     this.announce();
   }
 }
