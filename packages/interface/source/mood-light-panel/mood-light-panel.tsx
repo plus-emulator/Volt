@@ -26,6 +26,10 @@ export const MoodLightPanel = (props: MoodLightPanelProps) => {
   const { changeMoodLight, contents, previewMoodLight, switchMoodLight } = props.controls;
   createEffect(() => (isOn() ? draft() : undefined), previewMoodLight);
   onCleanup(() => previewMoodLight(undefined));
+  const applyDraft = (): void => {
+    const preset = draft();
+    if (preset) changeMoodLight(preset);
+  };
   return (
     <Panel title="Mood light" onClose={contents.close}>
       <div class={styles['light']}>
@@ -34,20 +38,21 @@ export const MoodLightPanel = (props: MoodLightPanelProps) => {
           fallback={
             <p class={styles['darkness']}>
               <ArtIcon name="light-switched-off" title="" />
-              The light is off.
+              The mood light is off. Switch it on to choose the light of your room.
             </p>
           }
         >
-          {(preset) => <PresetEditor presets={props.moodLight.presets} preset={preset()} onChange={setDraft} />}
+          {(preset) => (
+            <>
+              <PresetEditor presets={props.moodLight.presets} preset={preset()} onChange={setDraft} />
+              <p class={styles['hint']}>Only you see this light until you apply it to the room.</p>
+            </>
+          )}
         </Show>
         <div class={styles['buttons']}>
-          <Show when={isOn() && draft()}>
-            {(preset) => (
-              <PushButton isMainAction onPress={() => changeMoodLight(preset())}>
-                Apply to the room
-              </PushButton>
-            )}
-          </Show>
+          <PushButton isMainAction isDisabled={!isOn()} onPress={applyDraft}>
+            Apply to the room
+          </PushButton>
           <PushButton onPress={switchMoodLight}>{isOn() ? 'Switch off' : 'Switch on'}</PushButton>
         </div>
       </div>
