@@ -18,7 +18,23 @@ Some animation frames have no art for a layer. The layer then still has a sprite
 
 The draw list goes to the graphics card as a texture with six texels per entry. The vertex shader reads the entry of each vertex, so sprites with the same blending are one plain draw without instances and without vertex buffers.
 
-Browsers without a usable graphics card draw in software, and that renderer treats each instance as a separate draw. In software the texture made a frame four to five times faster in crowded rooms, with the same pixels. Four vertices per sprite in a buffer were equally fast, but needed four times the bytes for every change. There is one path for all players, and it was not measured on a real graphics card.
+Browsers without a usable graphics card draw in software, and that renderer treats each instance as a separate draw. In software the texture made a frame four to five times faster in crowded rooms, with the same pixels. Four vertices per sprite in a buffer were equally fast, but needed four times the bytes for every change. There is one path for all players.
+
+## On a real graphics card
+
+The owner ran the benchmark once before and once after these changes, on a GTX 1080 with a 200 Hz display. The window was probably narrower in the first run, so small differences are noise.
+
+| Trial               | Script per drawn frame before | After   |
+| ------------------- | ----------------------------- | ------- |
+| Small room at rest  | 0.71 ms                       | 0.51 ms |
+| Full room at rest   | 2.19 ms                       | 0.75 ms |
+| Full room dragged   | 0.42 ms                       | 0.16 ms |
+| Crowd               | 0.99 ms                       | 0.78 ms |
+| Changing rooms      | 1.40 ms                       | 1.18 ms |
+
+One frame in 789 was dropped while changing rooms, and none in the other trials. Draw calls stayed at 4 and textures at 8 to 16 MB. The frame time was the display's limit of 5 ms in both runs, so it does not show how much time the graphics card has left.
+
+JavaScript memory after changing rooms read 44.6 MB, and 35.6 MB before. We measured the same rooms again in a test browser with a forced collection. Both renderers then kept 3 to 5 MB, after 12 room changes as after 180, so the difference is garbage that was not collected yet.
 
 ## Left out
 
