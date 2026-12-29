@@ -11,6 +11,7 @@ export const readTextPieces = (markup: string): readonly TextPiece[] => {
     markup.trim().replaceAll(DOUBLED_BRACKET, '').replaceAll(LINE_BREAK, '\n'),
     'text/html',
   );
+  for (const element of page.querySelectorAll('script, style')) element.remove();
   const walker = page.createTreeWalker(page.body, NodeFilter.SHOW_TEXT);
   const pieces: TextPiece[] = [];
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
