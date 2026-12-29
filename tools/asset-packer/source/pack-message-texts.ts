@@ -15,4 +15,6 @@ export const packEffectTitles = (texts: JsonObject): string =>
     .filter((line) => !line.endsWith('_name'))
     .join('\n');
 
+export const packCarriedItemTitles = (texts: JsonObject): string => packTexts(texts, /^handitem\d+$/);
+
 export const packReportTopics = (texts: JsonObject): string => packTexts(texts, /^help\.cfh\.(?:reason|topic)\./);

@@ -39,6 +39,10 @@ const NOTICE_DESCRIBERS: NoticeDescribers = {
   }),
   muted: ({ seconds }) => ({ message: describeMute(seconds) }),
   report: ({ news }) => ({ message: describeReportNews(news) }),
+  itemReceived: async ({ giverName, itemId }, { controls }) => {
+    const titles = await controls.loadCarriedItemTitles();
+    return { message: `${giverName} gave you: ${titles.get(`handitem${itemId}`) ?? 'something'}` };
+  },
   friendOnline: ({ name }) => ({ message: `${name} is online.` }),
   friendRefused: ({ reason }) => ({ message: describeFriendRefusal(reason) }),
   pet: ({ news }) => ({ message: describePetNews(news) }),

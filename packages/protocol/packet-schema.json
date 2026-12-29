@@ -3012,6 +3012,13 @@
         "questionId": "integer",
         "counts": "VoteCount[]"
       }
+    },
+    "carriedItemReceived": {
+      "header": 3823,
+      "fields": {
+        "giverIndex": "integer",
+        "itemId": "integer"
+      }
     }
   },
   "outgoing": {

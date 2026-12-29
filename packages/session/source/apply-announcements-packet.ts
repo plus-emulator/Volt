@@ -1,4 +1,4 @@
-import type { Announcement, Announcements, Conversations, HotelMessage, Player } from '@volt/world';
+import type { Announcement, Announcements, Conversations, HotelMessage, Player, Room } from '@volt/world';
 import { PLACEMENT_TOPIC } from './apply-room-packet.ts';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 
@@ -6,6 +6,7 @@ export interface AnnouncementsWorld {
   readonly announcements: Announcements;
   readonly conversations: Conversations;
   readonly player: Player;
+  readonly room: Room;
 }
 
 const PLUGIN_TOPIC = 'plugin';
@@ -49,6 +50,11 @@ const ANNOUNCEMENTS_PACKET_APPLIERS: PacketAppliers<AnnouncementsWorld> = {
   maintenanceAnnounced: ({ announcements }, { minutes }) => announcements.add({ kind: 'closing', minutes }),
   playerRespected: ({ announcements, player }, { accountId, respectCount }) => {
     if (accountId === player.details?.id) announcements.add({ kind: 'respected', respectCount });
+  },
+  carriedItemReceived: ({ announcements, player, room }, { giverIndex, itemId }) => {
+    const giver = room.avatars.get(giverIndex);
+    if (!giver || player.ignoredIds.has(giver.accountId)) return;
+    announcements.add({ kind: 'itemReceived', giverName: giver.name, itemId });
   },
   achievementReached: ({ announcements }, { badgeCode }) => announcements.add({ kind: 'achieved', badgeCode }),
 };

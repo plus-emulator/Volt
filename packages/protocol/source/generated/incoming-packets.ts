@@ -2843,6 +2843,12 @@ export interface QuickPollFinishedPacket {
   readonly counts: readonly VoteCount[];
 }
 
+export interface CarriedItemReceivedPacket {
+  readonly kind: 'carriedItemReceived';
+  readonly giverIndex: number;
+  readonly itemId: number;
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -3135,4 +3141,5 @@ export type IncomingPacket =
   | PollDescribedPacket
   | QuickPollStartedPacket
   | QuickPollAnsweredPacket
-  | QuickPollFinishedPacket;
+  | QuickPollFinishedPacket
+  | CarriedItemReceivedPacket;

@@ -2897,5 +2897,10 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
         counts: reader.readList(readVoteCount),
       }),
     ],
+
+    [
+      3823,
+      (reader) => ({ kind: 'carriedItemReceived', giverIndex: reader.readInteger(), itemId: reader.readInteger() }),
+    ],
   ],
 );

@@ -31,6 +31,12 @@ export interface ControlSources {
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
 }
 
+const createAnnouncementControls = ({ settings, world }: ControlSources): HotelControls['announcements'] => ({
+  announcements: world.announcements,
+  loadMessageTexts: () => loadMessageTexts(`${settings.assetUrl}/packed/message-texts.txt`),
+  loadCarriedItemTitles: () => loadMessageTexts(`${settings.assetUrl}/packed/carried-item-titles.txt`),
+});
+
 const createSafetyControls = ({ session, settings, world }: ControlSources): HotelControls['safety'] => ({
   reports: world.reports,
   blockList: world.blockList,
@@ -59,10 +65,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
   const badges = createBadgeControls({ badges: world.badges, session, ...artSources });
   const shopControls = createShopControls(sources, { badges, groups, loadPetNames: companions.loadPetNames });
   return {
-    announcements: {
-      announcements: world.announcements,
-      loadMessageTexts: () => loadMessageTexts(`${assetUrl}/packed/message-texts.txt`),
-    },
+    announcements: createAnnouncementControls(sources),
     avatar: session.avatar,
     badges,
     building: stage.building,
