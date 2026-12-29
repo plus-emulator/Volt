@@ -10,6 +10,7 @@ export {
   chooseDirection,
   findNoteColorNumber,
   type FurnitureArt,
+  isBillboard,
   readFurnitureArt,
 } from './furniture/furniture-art.ts';
 export { type BadgePartAssets, composeGroupBadge } from './group-badge/compose-group-badge.ts';

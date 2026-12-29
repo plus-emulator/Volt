@@ -52,6 +52,7 @@ export interface FurnitureArt {
 
 const GROUP_VISUALIZATION = 'furniture_guild_customized';
 export const GROUP_BADGE_TAG = 'BADGE';
+export const BILLBOARD_LAYER = 'branded_image';
 const DEFAULT_NOTE_COLOR_NUMBER = 4;
 const GARMENT_BOX_LOGIC = 'furniture_purchasable_clothing';
 
@@ -152,3 +153,6 @@ export const chooseDirection = ({ angle, directions }: FurnitureArt, rotation: n
   }
   return nearestDirection;
 };
+
+export const isBillboard = ({ directions }: FurnitureArt): boolean =>
+  directions.values().some((layers) => layers.some(({ tag }) => tag === BILLBOARD_LAYER));

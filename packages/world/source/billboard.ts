@@ -2,6 +2,7 @@ import type { FloorFurniture } from './furniture.ts';
 
 export interface Billboard {
   readonly imageUrl: string;
+  readonly linkUrl: string;
   readonly offsetX: number;
   readonly offsetY: number;
   readonly offsetZ: number;
@@ -24,6 +25,7 @@ export const readBillboard = ({ properties }: Pick<FloorFurniture, 'properties'>
   const state = properties.get('state') ?? '';
   return {
     imageUrl: properties.get('imageUrl') ?? '',
+    linkUrl: properties.get('clickUrl') ?? '',
     offsetX: measure('offsetX'),
     offsetY: measure('offsetY'),
     offsetZ: measure('offsetZ'),

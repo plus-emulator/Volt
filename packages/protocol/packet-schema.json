@@ -5033,6 +5033,13 @@
         "lightness": "integer"
       }
     },
+    "changeBillboard": {
+      "header": 836,
+      "fields": {
+        "furnitureId": "integer",
+        "properties": "string[]"
+      }
+    },
     "changeHiddenArea": {
       "header": 1868,
       "fields": {

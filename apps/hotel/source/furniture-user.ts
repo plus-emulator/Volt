@@ -5,6 +5,7 @@ import {
   type FurnitureReference,
   type LiveTopic,
   type Player,
+  readBillboard,
   readEngraving,
   type Room,
 } from '@volt/world';
@@ -48,6 +49,7 @@ export class FurnitureUser {
       areaHider: this.#showToBuilders('areaHider'),
       backdrop: this.#showToBuilders('backdrop'),
       badgeDisplay: this.#show('badgeDisplay'),
+      billboard: ({ id }) => this.#openWebsite(id),
       counterClock: (clock) => furniture.use(clock, clock.layerTag === 'reset' ? RESET_CLOCK : START_CLOCK),
       credits: ({ id }, { credits }) => this.#offerCredits(id, credits),
       dice: (dice) => this.#playDice(dice),
@@ -126,6 +128,12 @@ export class FurnitureUser {
     return (furniture) => {
       if (this.#isOwn(furniture.id)) this.#show(topic)(furniture);
     };
+  }
+
+  #openWebsite(id: number): void {
+    const billboard = this.#options.room.floorFurniture.get(id);
+    const url = billboard ? readBillboard(billboard).linkUrl : '';
+    if (/^https?:/.test(url)) window.open(url, '_blank', 'noopener');
   }
 
   #openForum(id: number): void {

@@ -1,5 +1,6 @@
 import {
   encodeChangeBackdrop,
+  encodeChangeBillboard,
   encodeChangeGateFigure,
   encodeChangeHiddenArea,
   encodeChangeStackHeight,
@@ -9,7 +10,14 @@ import {
   encodeNudgeStackHeight,
   encodeRecolorFurniture,
 } from '@volt/protocol';
-import { type AreaHider, type BackdropTone, RECOLOR_SCOPES, type RecolorScope, splitColor } from '@volt/world';
+import {
+  type AreaHider,
+  type BackdropTone,
+  type Billboard,
+  RECOLOR_SCOPES,
+  type RecolorScope,
+  splitColor,
+} from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
 
 const HEIGHT_STEPS_PER_TILE = 100;
@@ -32,6 +40,19 @@ interface Recoloring {
 }
 
 const measureHeight = (height: number): number => Math.round(height * HEIGHT_STEPS_PER_TILE);
+
+const PERCENT = 100;
+
+const writeBillboard = (billboard: Billboard): readonly string[] =>
+  Object.entries({
+    imageUrl: billboard.imageUrl,
+    clickUrl: billboard.linkUrl,
+    offsetX: billboard.offsetX,
+    offsetY: billboard.offsetY,
+    offsetZ: billboard.offsetZ,
+    scale: Math.round(billboard.scale * PERCENT),
+    alpha: Math.round(billboard.opacity * PERCENT),
+  }).flatMap(([name, value]) => [name, String(value)]);
 
 export class FurnitureSettingsCommands {
   readonly #send: PacketSender;
@@ -70,6 +91,10 @@ export class FurnitureSettingsCommands {
 
   readonly changeBackdrop = (furnitureId: number, tone: BackdropTone): void => {
     this.#send(encodeChangeBackdrop({ furnitureId, ...tone }));
+  };
+
+  readonly changeBillboard = (furnitureId: number, billboard: Billboard): void => {
+    this.#send(encodeChangeBillboard({ furnitureId, properties: writeBillboard(billboard) }));
   };
 
   readonly changeAreaHider = (furnitureId: number, { area, hasWallFurniture, isInvisible }: AreaHider): void => {

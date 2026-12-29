@@ -1,9 +1,10 @@
-import { canManageRoom, isRightsHolder } from './avatar-permissions.ts';
+import { canManageRoom, isRightsHolder, isRoomOwner } from './avatar-permissions.ts';
 import type { FloorFurniture } from './furniture.ts';
 import type { Player } from './player.ts';
 import type { Room } from './room.ts';
 
 const ACT_AS_ANY_OWNER = 'room.owner.any';
+const CHANGE_BILLBOARDS = 'room.item_save_branding_items';
 
 export interface FurniturePermissions {
   readonly canMove: boolean;
@@ -11,6 +12,7 @@ export interface FurniturePermissions {
   readonly canCollect: boolean;
   readonly canSendBack: boolean;
   readonly canSeeId: boolean;
+  readonly canChangeBillboard: boolean;
 }
 
 const canUse = (room: Room, { damage, usableBy }: Pick<FloorFurniture, 'damage' | 'usableBy'>): boolean =>
@@ -29,5 +31,6 @@ export const findFurniturePermissions = (
     canCollect,
     canSendBack: !canCollect && canManageRoom(room),
     canSeeId: isStaff,
+    canChangeBillboard: isRoomOwner(room) && player.permissions.has(CHANGE_BILLBOARDS),
   };
 };

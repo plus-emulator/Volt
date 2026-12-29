@@ -2,6 +2,7 @@ export type FurniturePurpose =
   | 'areaHider'
   | 'backdrop'
   | 'badgeDisplay'
+  | 'billboard'
   | 'counterClock'
   | 'credits'
   | 'dice'
@@ -32,6 +33,7 @@ export const PURPOSES_BY_LOGIC: Readonly<Record<string, FurniturePurpose>> = {
   furniture_area_hide: 'areaHider',
   furniture_background_color: 'backdrop',
   furniture_badge_display: 'badgeDisplay',
+  furniture_bb: 'billboard',
   furniture_clothing_change: 'figureGate',
   furniture_counter_clock: 'counterClock',
   furniture_crafting_gizmo: 'workbench',

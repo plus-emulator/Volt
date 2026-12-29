@@ -824,6 +824,12 @@ export const encodeChangeBackdrop = (packet: {
     .writeInteger(packet.lightness)
     .finish();
 
+export const encodeChangeBillboard = (packet: {
+  readonly furnitureId: number;
+  readonly properties: readonly string[];
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(836).writeInteger(packet.furnitureId).writeStringList(packet.properties).finish();
+
 export const encodeChangeHiddenArea = (packet: {
   readonly furnitureId: number;
   readonly x: number;

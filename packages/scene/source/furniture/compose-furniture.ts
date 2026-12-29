@@ -4,7 +4,14 @@ import type { Sprite, SpriteImage, SpriteOwner } from '../sprite.ts';
 import { composeChestContents } from './chest-contents.ts';
 import { findDigit, isDigit } from './digits.ts';
 import { type Animation, type AnimationFrame, findAnimationFrame } from './furniture-animation.ts';
-import { chooseDirection, type FurnitureArt, GROUP_BADGE_TAG, LAYER_LETTERS, type Layer } from './furniture-art.ts';
+import {
+  BILLBOARD_LAYER,
+  chooseDirection,
+  type FurnitureArt,
+  GROUP_BADGE_TAG,
+  LAYER_LETTERS,
+  type Layer,
+} from './furniture-art.ts';
 import { findGroupTint } from './group-tint.ts';
 import {
   BACKGROUND_VISUALIZATION,
@@ -23,7 +30,6 @@ const WHITE = 0xffffff;
 const RIBBON_LAYER = 2;
 const RIBBONS_PER_BOX = 1000;
 const WRAPPING_VISUALIZATION = 'furniture_gift_wrapped';
-const BILLBOARD_LAYER = 'branded_image';
 const RECOLORABLE_LAYER = 'recolorable';
 const WIRED_EMBLEM_LAYER = 'wired_emblem';
 

@@ -5,6 +5,7 @@ import { followSource } from '../follow-source.ts';
 import { GroupBadgeButton } from '../group-badge-button/group-badge-button.tsx';
 import type { RoomControls } from '../room-controls.ts';
 import { SelectionCard } from '../selection-card/selection-card.tsx';
+import { BillboardForm } from './billboard-form.tsx';
 import styles from './furniture-card.module.css';
 import { FurnitureCommands } from './furniture-commands.tsx';
 import { FurnitureFacts } from './furniture-facts.tsx';
@@ -45,6 +46,12 @@ export const FurnitureCard = (props: FurnitureCardProps) => {
       <FurnitureFacts furniture={props.furniture} permissions={permissions()} />
       <Show when={building.isMusicPlayer(props.furniture)}>
         <PlayingSong music={music.music} />
+      </Show>
+      <Show when={permissions().canChangeBillboard && building.isBillboard(props.furniture)}>
+        <BillboardForm
+          billboard={props.furniture.billboard}
+          onSave={(billboard) => building.saveBillboard(props.furniture.id, billboard)}
+        />
       </Show>
       <Show when={props.furniture.groupId}>
         {(groupId) => (

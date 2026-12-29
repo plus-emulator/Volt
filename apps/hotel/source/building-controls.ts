@@ -1,5 +1,5 @@
 import type { BuildingControls, FurnitureDescriber, FurniturePainterLoader, PanelName } from '@volt/interface';
-import type { RoomScene } from '@volt/scene';
+import { isBillboard, type RoomScene } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
 import type { Inventory } from '@volt/world';
 import type { FurnitureTexts } from './furniture-texts.ts';
@@ -57,6 +57,11 @@ export const createBuildingControls = (sources: ControlSources): BuildingControl
     use: ({ id, kind }) => user.use({ id, kind, layerTag: '' }),
     hasPurposeForPlayer: (furniture) => user.hasPurposeForPlayer(furniture),
     isMusicPlayer: (furniture) => sources.scene.findFurnitureArt(furniture)?.purpose === 'musicPlayer',
+    isBillboard: (furniture) => {
+      const art = sources.scene.findFurnitureArt(furniture);
+      return art !== undefined && isBillboard(art);
+    },
+    saveBillboard: (furnitureId, billboard) => session.furnitureSettings.changeBillboard(furnitureId, billboard),
     loadShopOffer: async ({ kind, typeId }) => {
       shopOffers ??= loadShopOffers();
       const offers = await shopOffers;
