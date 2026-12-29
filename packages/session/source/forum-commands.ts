@@ -130,9 +130,14 @@ export class ForumCommands {
   };
 
   follow(packet: IncomingPacket): void {
+    if (packet.kind === 'forumReplySent' || packet.kind === 'forumThreadStarted') this.#recount(packet.groupId);
     if (packet.kind === 'forumMessagesListed') this.#see(packet.groupId, packet.messages.at(-1)?.id ?? 0);
     if (packet.kind === 'forumReplySent') this.#see(packet.groupId, packet.message.id);
     if (packet.kind === 'forumThreadStarted') this.#see(packet.groupId, packet.thread.lastMessageId);
+  }
+
+  #recount(groupId: number): void {
+    if (groupId === this.#openForum.groupId) this.#send(encodeRequestForum({ groupId }));
   }
 
   #see(groupId: number, messageId: number): void {
