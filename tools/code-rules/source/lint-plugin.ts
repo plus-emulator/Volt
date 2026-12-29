@@ -2,6 +2,7 @@ import { definePlugin } from '@oxlint/plugins';
 import { booleanNamePrefix } from './boolean-name-prefix.ts';
 import { lazyPanelBoundary } from './lazy-panel-boundary.ts';
 import { noDestructuredProps } from './no-destructured-props.ts';
+import { noHtmlInjection } from './no-html-injection.ts';
 import { noVagueNames } from './no-vague-names.ts';
 
 export default definePlugin({
@@ -10,6 +11,7 @@ export default definePlugin({
     'boolean-name-prefix': booleanNamePrefix,
     'lazy-panel-boundary': lazyPanelBoundary,
     'no-destructured-props': noDestructuredProps,
+    'no-html-injection': noHtmlInjection,
     'no-vague-names': noVagueNames,
   },
 });
