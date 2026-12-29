@@ -4,7 +4,7 @@ The client is a folder of static files. It needs a PlusEMU emulator and the hote
 
 ## 1. Build the client
 
-`pnpm build` writes the client to `apps/hotel/dist`. Serve that folder with compression. `pnpm build:plugins <folder>` builds the plugins.
+`pnpm build` writes the client to `apps/hotel/dist`. Serve that folder with compression and, like the asset folder, over HTTP/2: over HTTP/1.1 slow art keeps panels from opening. `pnpm build:plugins <folder>` builds the plugins.
 
 Edit `hotel-settings.json` in the served folder:
 

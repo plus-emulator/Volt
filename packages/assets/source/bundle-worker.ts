@@ -1,8 +1,10 @@
 import type { AssetBundle } from './asset-bundle.ts';
 import { decodeBundle } from './decode-bundle.ts';
 
+const LONGEST_WAIT_MILLISECONDS = 60_000;
+
 const loadBundle = async (url: string): Promise<AssetBundle | undefined> => {
-  const response = await fetch(url);
+  const response = await fetch(url, { signal: AbortSignal.timeout(LONGEST_WAIT_MILLISECONDS) });
   return response.ok ? decodeBundle(await response.arrayBuffer()) : undefined;
 };
 
