@@ -19,6 +19,7 @@ export class FloorPlan {
   readonly #heightmap: string;
   readonly #fixedWallHeight: number;
   readonly #heights: Int8Array;
+  #levels: readonly number[] | undefined;
 
   constructor(heightmap: string, fixedWallHeight = NO_FIXED_WALL_HEIGHT) {
     this.#fixedWallHeight = fixedWallHeight;
@@ -35,7 +36,7 @@ export class FloorPlan {
   }
 
   get highestTile(): number {
-    return Math.max(0, ...this.#heights);
+    return this.levels[0] ?? 0;
   }
 
   get wallBase(): number {
@@ -44,7 +45,8 @@ export class FloorPlan {
   }
 
   get levels(): readonly number[] {
-    return Array.from({ length: this.highestTile + 1 }, (_level, depth) => this.highestTile - depth);
+    this.#levels ??= this.#findLevels();
+    return this.#levels;
   }
 
   heightAt({ x, y }: Tile): number | undefined {
@@ -66,6 +68,11 @@ export class FloorPlan {
       }),
     );
     return reducedPlan;
+  }
+
+  #findLevels(): readonly number[] {
+    const highestTile = this.#heights.reduce((highest, height) => Math.max(highest, height), 0);
+    return Array.from({ length: highestTile + 1 }, (_level, depth) => highestTile - depth);
   }
 
   #readRow(y: number, row: string): void {

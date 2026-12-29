@@ -7,6 +7,7 @@ const STEPS_PER_HEIGHT = 256;
 export class StackingMap {
   readonly #width: number;
   readonly #stackingCodes: Int16Array;
+  #levels: readonly number[] | undefined;
 
   constructor(width: number, stackingCodes: Iterable<number>) {
     this.#width = width;
@@ -14,6 +15,11 @@ export class StackingMap {
   }
 
   get levels(): readonly number[] {
+    this.#levels ??= this.#findLevels();
+    return this.#levels;
+  }
+
+  #findLevels(): readonly number[] {
     const heights = Array.from(
       this.#stackingCodes.filter((code) => code >= 0),
       (code) => code & HEIGHT_MASK,
@@ -32,7 +38,9 @@ export class StackingMap {
   }
 
   change({ x, y }: Tile, stackingCode: number): void {
-    if (this.#hasTile(x, y)) this.#stackingCodes[y * this.#width + x] = stackingCode;
+    if (!this.#hasTile(x, y)) return;
+    this.#stackingCodes[y * this.#width + x] = stackingCode;
+    this.#levels = undefined;
   }
 
   #readCode(x: number, y: number): number {
