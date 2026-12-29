@@ -37,6 +37,11 @@ export const createBuildingControls = (sources: ControlSources): BuildingControl
   return {
     inventory,
     isCarrying: builder.isCarrying,
+    carrying: builder.carrying,
+    placeCarried: () => builder.drop(),
+    turnCarried: () => builder.turnCarried(1),
+    pickUpCarried: () => builder.pickUpCarried(),
+    stopCarrying: () => builder.stopCarrying(),
     isRearranging: builder.isRearranging,
     rearrange: (isWanted) => builder.rearrange(isWanted),
     loadDescriber,

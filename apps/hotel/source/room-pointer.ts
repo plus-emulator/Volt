@@ -5,6 +5,7 @@ import type { BuildingShortcut, RoomBuilder } from './room-builder.ts';
 import type { RoomCanvas } from './room-canvas.ts';
 import type { RoomClicks } from './room-clicks.ts';
 import type { RoomPicker } from './room-picker.ts';
+import { followPinch } from './room-pinch.ts';
 import { followWheel } from './room-wheel.ts';
 import type { RoomZoom } from './room-zoom.ts';
 
@@ -46,6 +47,7 @@ export class RoomPointer {
     });
     element.addEventListener('dblclick', (event) => this.#use(event));
     followWheel(element, { zoom, turnCarried: (step) => builder.turnCarried(step) });
+    followPinch(element, zoom);
     element.addEventListener('contextmenu', (event) => event.preventDefault());
     document.addEventListener(
       'keydown',

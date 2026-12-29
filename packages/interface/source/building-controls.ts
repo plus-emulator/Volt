@@ -29,9 +29,19 @@ export interface SelectedFurniture
   readonly seedRarity: number | undefined;
 }
 
+export interface Carrying {
+  readonly kind: 'floor' | 'wall' | 'companion';
+  readonly isPlaced: boolean;
+}
+
 export interface BuildingControls {
   readonly inventory: Inventory;
   readonly isCarrying: Accessor<boolean>;
+  readonly carrying: Accessor<Carrying | undefined>;
+  readonly placeCarried: () => void;
+  readonly turnCarried: () => void;
+  readonly pickUpCarried: () => void;
+  readonly stopCarrying: () => void;
   readonly isRearranging: Accessor<boolean>;
   readonly rearrange: (isWanted: boolean) => void;
   readonly requestInventory: () => void;

@@ -22,8 +22,16 @@
       pointer-events: auto;
     }
 
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+    }
+
     @media (width < 48rem) {
       inset-block-end: calc(var(--edge-bottom) + 4rem);
+    }
+
+    @media (width < 40rem) {
+      inset-block-end: calc(var(--edge-bottom) + 4.5rem + max(2.25rem, var(--size-control)));
     }
   }
 

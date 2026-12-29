@@ -11,6 +11,7 @@ export type {
 } from './catalogue-controls.ts';
 export type {
   BuildingControls,
+  Carrying,
   FoundFurniture,
   FurnitureDescriber,
   FurnitureSearch,

@@ -1,3 +1,4 @@
+import type { Carrying } from '@volt/interface';
 import type { RoomScene } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
 import {
@@ -44,20 +45,21 @@ const createCargo = (furniture: Pick<FloorFurniture, 'id' | 'typeId'> & Partial<
 });
 
 export class RoomBuilder {
-  readonly isCarrying: Accessor<boolean>;
+  readonly carrying: Accessor<Carrying | undefined>;
   readonly isRearranging: Accessor<boolean>;
   readonly heldFurniture: Accessor<WarehouseFurniture | undefined>;
-  readonly #setIsCarrying: Setter<boolean>;
+  readonly #setCarrying: Setter<Carrying | undefined>;
   readonly #setIsRearranging: Setter<boolean>;
   readonly #setHeldFurniture: Setter<WarehouseFurniture | undefined>;
   readonly #options: BuilderOptions;
   #placedFurniture: OwnedFurniture | undefined;
+  #movedFurniture: FurnitureReference | undefined;
   #placeCompanion: ((tile: Tile) => void) | undefined;
   #warehouseFurniture: WarehouseFurniture | undefined;
 
   constructor(options: BuilderOptions) {
     this.#options = options;
-    [this.isCarrying, this.#setIsCarrying] = createSignal(false);
+    [this.carrying, this.#setCarrying] = createSignal<Carrying>();
     [this.isRearranging, this.#setIsRearranging] = createSignal(false);
     [this.heldFurniture, this.#setHeldFurniture] = createSignal<WarehouseFurniture>();
     options.inventory.subscribe(() => this.#continueStack());
@@ -66,6 +68,8 @@ export class RoomBuilder {
       if (change.kind === 'furniture') this.#followCarried(change.furniture);
     });
   }
+
+  readonly isCarrying = (): boolean => this.carrying() !== undefined;
 
   rearrange(isWanted: boolean): void {
     this.stopCarrying();
@@ -83,7 +87,8 @@ export class RoomBuilder {
     const wallFurniture = kind === 'wall' ? room.wallFurniture.get(id) : undefined;
     if (!floorFurniture && !wallFurniture) return;
     this.stopCarrying();
-    this.#setIsCarrying(true);
+    this.#movedFurniture = { id, kind };
+    this.#setCarrying({ kind, isPlaced: true });
     if (floorFurniture) void scene.floorCarrier.carry(floorFurniture);
     if (wallFurniture) void scene.wallCarrier.carry(wallFurniture);
   }
@@ -94,7 +99,7 @@ export class RoomBuilder {
     this.stopCarrying();
     this.#warehouseFurniture = furniture;
     this.#setHeldFurniture(() => furniture);
-    this.#setIsCarrying(true);
+    this.#setCarrying({ kind, isPlaced: false });
     if (kind === 'wall') void wallCarrier.carry({ id: WAREHOUSE_PREVIEW_ID, typeId, state: variant });
     else void floorCarrier.carry(createCargo({ id: WAREHOUSE_PREVIEW_ID, typeId, rotation, state }), height);
     return () => {
@@ -136,7 +141,7 @@ export class RoomBuilder {
   #carryAvatar(avatar: Avatar, place: (tile: Tile) => void): void {
     this.stopCarrying();
     this.#placeCompanion = place;
-    this.#setIsCarrying(true);
+    this.#setCarrying({ kind: 'companion', isPlaced: false });
     this.#options.scene.companionCarrier.carry(avatar);
   }
 
@@ -195,15 +200,22 @@ export class RoomBuilder {
     this.#options.session.furniture.pickUp(furniture);
   }
 
+  pickUpCarried(): void {
+    const furniture = this.#movedFurniture;
+    this.stopCarrying();
+    if (furniture) this.pickUp(furniture);
+  }
+
   stopCarrying(): void {
     this.#placedFurniture = undefined;
+    this.#movedFurniture = undefined;
     this.#placeCompanion = undefined;
     this.#warehouseFurniture = undefined;
     this.#setHeldFurniture(undefined);
     this.#options.scene.floorCarrier.release();
     this.#options.scene.wallCarrier.release();
     this.#options.scene.companionCarrier.release();
-    this.#setIsCarrying(false);
+    this.#setCarrying(undefined);
   }
 
   #continueStack(): void {
@@ -227,7 +239,7 @@ export class RoomBuilder {
     const { floorCarrier, wallCarrier } = this.#options.scene;
     this.stopCarrying();
     this.#placedFurniture = owned;
-    this.#setIsCarrying(true);
+    this.#setCarrying({ kind: owned.kind, isPlaced: false });
     if (owned.kind === 'wall') {
       void wallCarrier.carry(owned);
       return;

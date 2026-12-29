@@ -23,7 +23,12 @@ export const followGesture = (element: HTMLElement, start: PointerEvent, gesture
       },
       { signal },
     );
+  const cancel = (): void => {
+    press.abort();
+    gesture.cancel?.();
+  };
   element.setPointerCapture(start.pointerId);
+  element.addEventListener('pointerdown', cancel, { signal });
   listen('pointermove', (event) => {
     measure(event);
     gesture.move(event, isClick);
@@ -33,8 +38,5 @@ export const followGesture = (element: HTMLElement, start: PointerEvent, gesture
     measure(event);
     gesture.finish(event, isClick);
   });
-  listen('pointercancel', () => {
-    press.abort();
-    gesture.cancel?.();
-  });
+  listen('pointercancel', cancel);
 };
