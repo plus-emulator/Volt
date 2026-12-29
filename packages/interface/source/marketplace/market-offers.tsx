@@ -9,7 +9,7 @@ import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { Well } from '../well/well.tsx';
 import styles from './marketplace.module.css';
 
-const ROW_HEIGHT = 48;
+const ROW_HEIGHT = 59;
 
 interface OfferListing {
   readonly describe: FurnitureDescriber;

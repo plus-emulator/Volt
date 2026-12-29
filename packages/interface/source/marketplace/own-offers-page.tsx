@@ -12,7 +12,7 @@ import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { Well } from '../well/well.tsx';
 import styles from './marketplace.module.css';
 
-const ROW_HEIGHT = 52;
+const ROW_HEIGHT = 59;
 
 interface OwnOffersPageProps {
   readonly controls: MarketplaceControls;

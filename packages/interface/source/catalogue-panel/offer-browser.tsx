@@ -12,8 +12,8 @@ import { OfferFooter } from './offer-footer.tsx';
 import { OfferPreview } from './offer-preview.tsx';
 
 const SONG_LAYOUT = 'soundmachine';
-const CELL_WIDTH = 56;
-const CELL_HEIGHT = 76;
+const CELL_WIDTH = 55;
+const CELL_HEIGHT = 64;
 
 interface OfferBrowserProps {
   readonly page: CataloguePage;
