@@ -1,5 +1,6 @@
 import type { FurnitureContents, FurnitureReference, MoodLightPreset, WorkbenchContent } from '@volt/world';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { readPetNameRefusal } from './read-pet-name-refusal.ts';
 
 export const SURFACES_COVERAGE = 2;
 const NOTE = /^(?:([\da-f]{6})(?: |$))?(.*)$/is;
@@ -54,6 +55,12 @@ const CONTENTS_PACKET_APPLIERS: PacketAppliers<FurnitureContents> = {
   recipesCounted: (contents, mixture) => updateWorkbench(contents, { mixture }),
   craftingFinished: (contents, { isSuccessful, product }) =>
     updateWorkbench(contents, { outcome: { madeClassName: isSuccessful ? product.className : undefined } }),
+  petPackageOpened: (contents, { furnitureId }) =>
+    contents.show({ kind: 'petPackage', furnitureId, refusal: undefined }),
+  petPackageAnswered: (contents, { furnitureId, ...answer }) => {
+    const refusal = readPetNameRefusal(answer);
+    if (refusal) contents.show({ kind: 'petPackage', furnitureId, refusal });
+  },
   mysteryBoxWaits: (contents) => contents.show({ kind: 'mysteryBox', furnitureId: UNKNOWN_FURNITURE }),
   mysteryBoxReleased: (contents) => {
     if (contents.shown?.kind === 'mysteryBox') contents.close();

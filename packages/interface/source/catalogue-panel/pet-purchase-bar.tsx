@@ -1,6 +1,7 @@
 import type { CatalogueOffer, CataloguePage, PetNameRefusal } from '@volt/world';
 import { createSignal, onCleanup } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
+import { describePetNameRefusal } from '../describe-pet-name-refusal.ts';
 import { TextField } from '../text-field/text-field.tsx';
 import { createPurchase } from './create-purchase.ts';
 import { PurchaseFooter } from './purchase-footer.tsx';
@@ -11,13 +12,6 @@ interface PetPurchaseBarProps {
   readonly controls: CatalogueControls;
   readonly appearance: string;
 }
-
-const NAME_REFUSALS: Readonly<Record<PetNameRefusal['reason'], (detail: string) => string>> = {
-  tooLong: (longest) => `This name is too long. Use at most ${longest} letters.`,
-  tooShort: (shortest) => `This name is too short. Use at least ${shortest} letters.`,
-  forbiddenCharacters: () => 'Use only letters and digits in the name.',
-  forbiddenWords: () => 'The hotel does not allow this name.',
-};
 
 export const PetPurchaseBar = (props: PetPurchaseBarProps) => {
   const { catalogue, checkPetName, locateImage } = props.controls;
@@ -30,7 +24,7 @@ export const PetPurchaseBar = (props: PetPurchaseBarProps) => {
   };
   const notice = () => {
     const refused = refusal();
-    return refused ? NAME_REFUSALS[refused.reason](refused.detail) : purchase.notice();
+    return refused ? describePetNameRefusal(refused) : purchase.notice();
   };
   onCleanup(
     catalogue.subscribe((change) => {

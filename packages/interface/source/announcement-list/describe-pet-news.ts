@@ -13,8 +13,20 @@ const NEST_REFUSALS: Readonly<Record<NestRefusal, string>> = {
   unreachable: 'Your pet cannot reach the nest.',
 };
 
-export const describePetNews = (news: PetNews): string => {
-  if (news.kind === 'nestRefused') return NEST_REFUSALS[news.refusal];
-  if (news.kind === 'treated') return `${news.petName} ${PLANT_CHANGES[news.treatment]}, thanks to ${news.playerName}.`;
-  return `Your plants made a seed! Its rarity is: ${describePlantRarity(news.rarity)}. It is in your inventory.`;
+type PetNewsDescribers = {
+  readonly [Kind in PetNews['kind']]: (news: Extract<PetNews, { readonly kind: Kind }>) => string;
 };
+
+const PET_NEWS_DESCRIBERS: PetNewsDescribers = {
+  treated: ({ petName, playerName, treatment }) => `${petName} ${PLANT_CHANGES[treatment]}, thanks to ${playerName}.`,
+  leveledUp: ({ level, petName }) => `Your pet ${petName} is now level ${level}.`,
+  scratched: ({ petName }) => `${petName} was scratched!`,
+  bred: ({ rarity }) =>
+    `Your plants made a seed! Its rarity is: ${describePlantRarity(rarity)}. It is in your inventory.`,
+  nestRefused: ({ refusal }) => NEST_REFUSALS[refusal],
+};
+
+export const describePetNews = <Kind extends PetNews['kind']>(
+  kind: Kind,
+  news: Extract<PetNews, { readonly kind: Kind }>,
+): string => PET_NEWS_DESCRIBERS[kind](news);

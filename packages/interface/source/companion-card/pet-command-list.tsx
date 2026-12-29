@@ -1,5 +1,6 @@
 import { type Avatar, findPetSpecies } from '@volt/world';
 import { Show } from 'solid-js';
+import { followCarriedItem } from '../follow-carried-item.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { RoomControls } from '../room-controls.ts';
 import type { CompanionTask } from './companion-task.ts';
@@ -19,6 +20,7 @@ export const PetCommandList = (props: PetCommandListProps) => {
   const { companions, player } = props.controls;
   const { care, scratch } = companions.commands;
   const condition = followCondition(companions.companions, () => props.pet.accountId);
+  const isCarrying = followCarriedItem(props.controls);
   const species = () => findPetSpecies(props.pet);
   return (
     <>
@@ -40,6 +42,9 @@ export const PetCommandList = (props: PetCommandListProps) => {
       </Show>
       <Show when={species() !== 'plant'}>
         <ScratchButton petId={props.pet.accountId} player={player} onScratch={scratch} />
+      </Show>
+      <Show when={isCarrying()}>
+        <PushButton onPress={() => care.giveCarriedItem(props.pet.accountId)}>Give item</PushButton>
       </Show>
       <Show when={props.isOwn && species() !== 'other'}>
         <PushButton onPress={() => props.onStart('treatment')}>

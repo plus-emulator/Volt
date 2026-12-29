@@ -259,6 +259,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | coat            | The colour of the body of a horse                  | body dye           |
 | plant           | A pet that grows from a seed and stays in place    | monsterplant       |
 | seed            | Furniture that becomes a plant                     | egg                |
+| pet package     | Furniture with a pet inside that wants a name      | gnome box          |
 | plant rarity    | How special a plant or seed is, from 0 to 11       | level              |
 | potion          | A treatment for a plant                            | supplement         |
 | partner         | The second plant when two plants breed             | mate               |

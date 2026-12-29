@@ -88,19 +88,7 @@ export {
   type WallFurniture,
   type WallSpot,
 } from './furniture.ts';
-export {
-  type CreditsContent,
-  type FriendLockContent,
-  type FurnitureContent,
-  FurnitureContents,
-  type GiftContent,
-  type LiveContent,
-  type LiveTopic,
-  type MoodLightContent,
-  type NoteContent,
-  type OpenedGiftContent,
-  type TrophyContent,
-} from './furniture-contents.ts';
+export * from './furniture-contents.ts';
 export type {
   FoundingOptions,
   GroupAccess,

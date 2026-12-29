@@ -7,6 +7,7 @@ import { MoodLightPanel } from '../mood-light-panel/mood-light-panel.tsx';
 import { MysteryBoxPanel } from '../mystery-box-panel/mystery-box-panel.tsx';
 import { NotePanel } from '../note-panel/note-panel.tsx';
 import { OpenedGiftPanel } from '../opened-gift-panel/opened-gift-panel.tsx';
+import { PetPackagePanel } from '../pet-package-panel/pet-package-panel.tsx';
 import type { RoomControls } from '../room-controls.ts';
 import { TrophyPanel } from '../trophy-panel/trophy-panel.tsx';
 
@@ -52,6 +53,9 @@ export const ContentPanel = (props: ContentPanelProps) => {
       <Match when={find('friendLock')}>{(lock) => <FriendLockPanel lock={lock()} controls={contents} />}</Match>
       <Match when={find('mysteryBox')}>
         <MysteryBoxPanel controls={contents} />
+      </Match>
+      <Match when={find('petPackage')}>
+        {(petPackage) => <PetPackagePanel petPackage={petPackage()} controls={contents} />}
       </Match>
       <Match when={find('workbench')}>
         {(workbench) => <WorkbenchPanel workbench={workbench()} controls={props.controls} />}

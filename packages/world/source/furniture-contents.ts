@@ -1,4 +1,5 @@
 import { hasLostFurniture } from './furniture-loss.ts';
+import type { PetNameRefusal } from './catalogue.ts';
 import type { FurnitureReference } from './furniture.ts';
 import type { MoodLightPreset } from './mood-light.ts';
 import type { Room } from './room.ts';
@@ -62,6 +63,12 @@ interface MysteryBoxContent {
   readonly furnitureId: number;
 }
 
+export interface PetPackageContent {
+  readonly kind: 'petPackage';
+  readonly furnitureId: number;
+  readonly refusal: PetNameRefusal | undefined;
+}
+
 export type LiveTopic =
   | 'areaHider'
   | 'backdrop'
@@ -95,6 +102,7 @@ export type FurnitureContent =
   | OpenedGiftContent
   | FriendLockContent
   | MysteryBoxContent
+  | PetPackageContent
   | WorkbenchContent
   | LiveContent;
 

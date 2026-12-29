@@ -45,7 +45,7 @@ const NOTICE_DESCRIBERS: NoticeDescribers = {
   },
   friendOnline: ({ name }) => ({ message: `${name} is online.` }),
   friendRefused: ({ reason }) => ({ message: describeFriendRefusal(reason) }),
-  pet: ({ news }) => ({ message: describePetNews(news) }),
+  pet: ({ news }) => ({ message: describePetNews(news.kind, news) }),
   group: ({ name, news }) => ({ message: describeGroupNews(news, name) }),
   progress: (content, { progress }) => describeProgressNews(content, progress),
   achieved: async ({ badgeCode }, { badges }) => {

@@ -23,6 +23,7 @@ const CONDITION_CHANGES: ReadonlySet<IncomingPacket['kind']> = new Set([
   'petGainedExperience',
   'petTreated',
   'plantChanged',
+  'plantLeveledUp',
 ]);
 
 interface CompanionOwner {

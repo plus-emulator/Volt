@@ -3055,6 +3055,45 @@
         "outcome": "integer",
         "name": "string"
       }
+    },
+    "petLeveledUp": {
+      "header": 3925,
+      "fields": {
+        "petId": "integer",
+        "name": "string",
+        "level": "integer"
+      }
+    },
+    "plantLeveledUp": {
+      "header": 521,
+      "fields": {
+        "roomIndex": "integer",
+        "petId": "integer",
+        "level": "integer"
+      }
+    },
+    "petScratched": {
+      "header": 497,
+      "fields": {
+        "roomIndex": "integer",
+        "repeatedIndex": "integer",
+        "petId": "integer",
+        "name": "string"
+      }
+    },
+    "petPackageOpened": {
+      "header": 1122,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "petPackageAnswered": {
+      "header": 2228,
+      "fields": {
+        "furnitureId": "integer",
+        "reason": "integer",
+        "detail": "string"
+      }
     }
   },
   "outgoing": {
@@ -5064,6 +5103,19 @@
       "header": 1951,
       "fields": {
         "isStill": "boolean"
+      }
+    },
+    "unpackPet": {
+      "header": 1920,
+      "fields": {
+        "furnitureId": "integer",
+        "name": "string"
+      }
+    },
+    "givePetCarriedItem": {
+      "header": 1216,
+      "fields": {
+        "petId": "integer"
       }
     }
   }

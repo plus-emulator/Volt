@@ -1704,3 +1704,12 @@ export const encodeChangeName = (packet: { readonly name: string }): Uint8Array<
 
 export const encodeKeepCameraStill = (packet: { readonly isStill: boolean }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(1951).writeBoolean(packet.isStill).finish();
+
+export const encodeUnpackPet = (packet: {
+  readonly furnitureId: number;
+  readonly name: string;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1920).writeInteger(packet.furnitureId).writeString(packet.name).finish();
+
+export const encodeGivePetCarriedItem = (packet: { readonly petId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1216).writeInteger(packet.petId).finish();

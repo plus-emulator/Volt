@@ -1,7 +1,8 @@
-import type { Catalogue, PetNameRefusal, PurchaseRefusal, Warehouse } from '@volt/world';
+import type { Catalogue, PurchaseRefusal, Warehouse } from '@volt/world';
 import { WAREHOUSE_MODE } from './catalogue-modes.ts';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 import { readCatalogueOffer } from './read-catalogue-offer.ts';
+import { readPetNameRefusal } from './read-pet-name-refusal.ts';
 
 interface CatalogueWorld {
   readonly catalogue: Catalogue;
@@ -16,13 +17,6 @@ const REFUSALS_BY_NUMBER: Readonly<Record<number, PurchaseRefusal>> = {
   4: 'owned',
   5: 'undelivered',
   13: 'blocked',
-};
-
-const PET_NAME_REFUSALS: Readonly<Record<number, PetNameRefusal['reason']>> = {
-  1: 'tooLong',
-  2: 'tooShort',
-  3: 'forbiddenCharacters',
-  4: 'forbiddenWords',
 };
 
 const chooseCatalogue = ({ catalogue, warehouse }: CatalogueWorld, mode: string): Catalogue =>
@@ -45,10 +39,7 @@ const CATALOGUE_PACKET_APPLIERS: PacketAppliers<CatalogueWorld> = {
       productCode,
       breeds.filter(({ isSellable }) => isSellable),
     ),
-  petNameChecked: ({ catalogue }, { detail, reason }) => {
-    const refusal = PET_NAME_REFUSALS[reason];
-    catalogue.answerPetName(refusal && { reason: refusal, detail });
-  },
+  petNameChecked: ({ catalogue }, answer) => catalogue.answerPetName(readPetNameRefusal(answer)),
   purchaseCompleted: ({ catalogue }) => catalogue.completePurchase(),
   purchaseRefused: ({ catalogue }, { reason }) => catalogue.refusePurchase(REFUSALS_BY_NUMBER[reason] ?? 'rejected'),
   recipientUnknown: ({ catalogue }) => catalogue.refusePurchase('recipient'),

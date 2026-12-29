@@ -12,6 +12,7 @@ import {
   encodeSkipVideo,
   encodeSwitchMoodLight,
   encodeUnpackGarment,
+  encodeUnpackPet,
   encodeWriteNote,
 } from '@volt/protocol';
 import type { FriendLockContent, FurnitureContents, MoodLightPreset, NoteContent, VideoScreen } from '@volt/world';
@@ -81,6 +82,10 @@ export class ContentsCommands {
 
   readonly unpackGarment = (furnitureId: number): void => {
     this.#send(encodeUnpackGarment({ furnitureId }));
+  };
+
+  readonly unpackPet = (furnitureId: number, name: string): void => {
+    this.#send(encodeUnpackPet({ furnitureId, name }));
   };
 
   readonly answerFriendLock = (lock: FriendLockContent, isConfirmed: boolean): void => {

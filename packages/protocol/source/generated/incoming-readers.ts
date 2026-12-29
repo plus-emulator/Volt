@@ -2929,5 +2929,48 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
     ],
 
     [1747, (reader) => ({ kind: 'nameChanged', outcome: reader.readInteger(), name: reader.readString() })],
+
+    [
+      3925,
+      (reader) => ({
+        kind: 'petLeveledUp',
+        petId: reader.readInteger(),
+        name: reader.readString(),
+        level: reader.readInteger(),
+      }),
+    ],
+
+    [
+      521,
+      (reader) => ({
+        kind: 'plantLeveledUp',
+        roomIndex: reader.readInteger(),
+        petId: reader.readInteger(),
+        level: reader.readInteger(),
+      }),
+    ],
+
+    [
+      497,
+      (reader) => ({
+        kind: 'petScratched',
+        roomIndex: reader.readInteger(),
+        repeatedIndex: reader.readInteger(),
+        petId: reader.readInteger(),
+        name: reader.readString(),
+      }),
+    ],
+
+    [1122, (reader) => ({ kind: 'petPackageOpened', furnitureId: reader.readInteger() })],
+
+    [
+      2228,
+      (reader) => ({
+        kind: 'petPackageAnswered',
+        furnitureId: reader.readInteger(),
+        reason: reader.readInteger(),
+        detail: reader.readString(),
+      }),
+    ],
   ],
 );

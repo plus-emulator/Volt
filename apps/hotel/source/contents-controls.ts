@@ -45,6 +45,7 @@ export const createContentsControls = (sources: ContentsSources): ContentsContro
       openPanel('catalogue');
     },
     consumeFurniture: user.consume,
+    unpackPet: contents.unpackPet,
     answerFriendLock: contents.answerFriendLock,
     releaseMysteryBox: contents.releaseMysteryBox,
     videoScreen: contents.videoScreen,

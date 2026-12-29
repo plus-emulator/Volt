@@ -2882,6 +2882,40 @@ export interface NameChangedPacket {
   readonly name: string;
 }
 
+export interface PetLeveledUpPacket {
+  readonly kind: 'petLeveledUp';
+  readonly petId: number;
+  readonly name: string;
+  readonly level: number;
+}
+
+export interface PlantLeveledUpPacket {
+  readonly kind: 'plantLeveledUp';
+  readonly roomIndex: number;
+  readonly petId: number;
+  readonly level: number;
+}
+
+export interface PetScratchedPacket {
+  readonly kind: 'petScratched';
+  readonly roomIndex: number;
+  readonly repeatedIndex: number;
+  readonly petId: number;
+  readonly name: string;
+}
+
+export interface PetPackageOpenedPacket {
+  readonly kind: 'petPackageOpened';
+  readonly furnitureId: number;
+}
+
+export interface PetPackageAnsweredPacket {
+  readonly kind: 'petPackageAnswered';
+  readonly furnitureId: number;
+  readonly reason: number;
+  readonly detail: string;
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -3179,4 +3213,9 @@ export type IncomingPacket =
   | SavedSearchesListedPacket
   | FoldedSectionsListedPacket
   | NameCheckedPacket
-  | NameChangedPacket;
+  | NameChangedPacket
+  | PetLeveledUpPacket
+  | PlantLeveledUpPacket
+  | PetScratchedPacket
+  | PetPackageOpenedPacket
+  | PetPackageAnsweredPacket;

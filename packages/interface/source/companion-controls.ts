@@ -13,6 +13,7 @@ export interface PetCare {
   readonly toggleRidingPolicy: (petId: number) => void;
   readonly takeOffSaddle: (petId: number) => void;
   readonly treat: (petId: number, furnitureId: number) => void;
+  readonly giveCarriedItem: (petId: number) => void;
   readonly water: (petId: number) => void;
   readonly toggleBreedingPermission: (petId: number) => void;
   readonly breed: (petId: number, partnerId: number) => void;

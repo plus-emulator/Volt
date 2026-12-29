@@ -1,9 +1,10 @@
-import type { Announcements, NestRefusal, PlantTreatment, Room } from '@volt/world';
+import type { Announcements, NestRefusal, PlantTreatment, Player, Room } from '@volt/world';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 import { writePetFigure } from './write-pet-figure.ts';
 
 interface PetsWorld {
   readonly announcements: Announcements;
+  readonly player: Player;
   readonly room: Room;
 }
 
@@ -23,6 +24,12 @@ const PETS_PACKET_APPLIERS: PacketAppliers<PetsWorld> = {
     const playerName = findName(room, 'player', packet.accountId);
     if (!treatment || petName === undefined || playerName === undefined) return;
     announcements.add({ kind: 'pet', news: { kind: 'treated', treatment, petName, playerName } });
+  },
+  petLeveledUp: ({ announcements }, { level, name }) =>
+    announcements.add({ kind: 'pet', news: { kind: 'leveledUp', petName: name, level } }),
+  petScratched: ({ announcements, player, room }, { name, roomIndex }) => {
+    const isOwn = room.avatars.get(roomIndex)?.owner?.id === player.details?.id;
+    if (isOwn) announcements.add({ kind: 'pet', news: { kind: 'scratched', petName: name } });
   },
   petsBred: ({ announcements }, { seed }) =>
     announcements.add({ kind: 'pet', news: { kind: 'bred', rarity: seed.rarity } }),

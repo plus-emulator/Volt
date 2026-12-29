@@ -1,5 +1,6 @@
 import {
   encodeBreedPlants,
+  encodeGivePetCarriedItem,
   encodeRequestPetCondition,
   encodeRidePet,
   encodeScratchPet,
@@ -37,6 +38,10 @@ export class PetCareCommands {
 
   readonly treat = (petId: number, furnitureId: number): void => {
     this.#send(encodeTreatPet({ furnitureId, petId }));
+  };
+
+  readonly giveCarriedItem = (petId: number): void => {
+    this.#send(encodeGivePetCarriedItem({ petId }));
   };
 
   readonly water = (petId: number): void => {
