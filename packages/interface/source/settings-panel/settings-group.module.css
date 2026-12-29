@@ -11,9 +11,7 @@
   }
 
   .title {
-    float: inline-start;
-    margin-block-end: 0.125rem;
-    padding: 0;
+    display: contents;
     color: var(--color-heading);
     font-size: 0.875rem;
     font-weight: bold;

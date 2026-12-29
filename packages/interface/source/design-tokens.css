@@ -81,6 +81,11 @@
     accent-color: var(--color-panel-header);
   }
 
+  ::placeholder {
+    color: var(--color-placeholder);
+    opacity: 1;
+  }
+
   @media not (pointer: coarse) {
     ::-webkit-scrollbar {
       inline-size: 1.0625rem;

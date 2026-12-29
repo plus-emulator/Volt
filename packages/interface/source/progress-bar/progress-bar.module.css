@@ -7,9 +7,25 @@
 
   .bar {
     flex: 1;
+    appearance: none;
     min-inline-size: 3rem;
-    block-size: 0.625rem;
-    accent-color: var(--color-accepted);
+    block-size: 0.375rem;
+    border: 0;
+    border-radius: 0.1875rem;
+    background: var(--color-well);
+    overflow: hidden;
+
+    &::-webkit-progress-bar {
+      background: none;
+    }
+
+    &::-webkit-progress-value {
+      background: var(--color-accepted);
+    }
+
+    &::-moz-progress-bar {
+      background: var(--color-accepted);
+    }
   }
 
   .numbers {

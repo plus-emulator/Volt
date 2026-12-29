@@ -37,10 +37,6 @@
     font: inherit;
     font-size: max(1rem, var(--font-size-body));
 
-    &::placeholder {
-      color: var(--color-placeholder);
-    }
-
     &:focus-visible {
       outline: 0.125rem solid var(--color-focus);
       outline-offset: 0.0625rem;
