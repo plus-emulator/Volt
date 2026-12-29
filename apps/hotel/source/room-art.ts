@@ -76,6 +76,7 @@ export const loadWardrobe = async (url: string): Promise<Wardrobe> =>
 export class RoomArt {
   readonly loadHabbicon: HabbiconLoader['load'];
   readonly loadPicture: PictureLoader;
+  readonly forgetPicture: FurniturePictures['forget'];
   readonly #pictures: FurniturePictures;
   readonly #assetUrl: string;
   readonly #loader: ArtLoader;
@@ -102,6 +103,7 @@ export class RoomArt {
       loadFigure: (figure) => this.#loadPlainFigure(figure),
     });
     this.loadPicture = this.#pictures.load;
+    this.forgetPicture = this.#pictures.forget;
     this.loadHabbicon = habbicons.load;
     this.#assetUrl = assetUrl;
     this.#loader = loader;

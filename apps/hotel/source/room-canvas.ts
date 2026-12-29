@@ -51,8 +51,9 @@ export class RoomCanvas {
       locateOnScreen: (point) => this.#locateOnScreen(point),
     });
     this.#renderer = new RoomRenderer(this.element, isSeeThrough);
-    room.subscribe(({ kind }) => {
-      if (kind === 'cleared') this.#leaveRoom(art);
+    room.subscribe((change) => {
+      if (change.kind === 'cleared') this.#leaveRoom(art);
+      if (change.kind === 'furniture' && !room.findFurniture(change.furniture)) art.forgetPicture(change.furniture.id);
     });
     this.element.addEventListener('webglcontextlost', (event) => event.preventDefault());
     this.element.addEventListener('webglcontextrestored', () => {

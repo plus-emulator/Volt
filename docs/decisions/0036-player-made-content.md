@@ -25,3 +25,5 @@ The graphics atlas holds 16 million pixels. When the pictures of a room need mor
 The size of a file is known before it is decoded, so a huge file costs only its download.
 
 Billboard pictures live for one room and not for two like other art. Otherwise the pictures of the room before would need a part of the same pixels.
+
+A billboard that leaves the room gives its pixels back, so a picture refused before fits once the next billboard asks again. A refused picture is not kept, because a kept refusal would leave its billboard blank until the player changes rooms.

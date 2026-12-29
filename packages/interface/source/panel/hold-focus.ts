@@ -27,8 +27,8 @@ const refocusAfterRemoval = (panel: HTMLElement): (() => void) => {
     if (target instanceof Element) focused = target;
   };
   const observer = new MutationObserver(() => {
-    if (focused?.isConnected === false && document.activeElement === document.body)
-      panel.focus({ preventScroll: true });
+    const isFocusLost = focused?.isConnected === false && document.activeElement === document.body;
+    if (isFocusLost) panel.focus({ preventScroll: true });
   });
   panel.addEventListener('focusin', rememberFocus);
   observer.observe(panel, { childList: true, subtree: true });

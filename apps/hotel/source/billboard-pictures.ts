@@ -26,13 +26,30 @@ export class BillboardPictures {
 
   find(furniture: FloorFurniture): LoadingPicture | undefined {
     const billboard = readBillboard(furniture);
-    if (billboard.imageUrl === '') return undefined;
+    if (billboard.imageUrl === '') {
+      this.forget(furniture.id);
+      return undefined;
+    }
     const { imageUrl, isMirrored, isUpsideDown, scale } = billboard;
     const name = [imageUrl, isMirrored, isUpsideDown, scale].join();
     this.#namesByFurniture.set(furniture.id, name);
-    const picture = this.#pictures.get(name) ?? this.#load(name, billboard).catch(() => undefined);
+    return this.#pictures.get(name) ?? this.#remember(name, billboard);
+  }
+
+  forget(furnitureId: number): void {
+    this.#namesByFurniture.delete(furnitureId);
+  }
+
+  #remember(name: string, billboard: Billboard): LoadingPicture {
+    const picture = this.#load(name, billboard).catch(() => undefined);
     this.#pictures.set(name, picture);
+    void this.#forgetRefusal(name, picture);
     return picture;
+  }
+
+  async #forgetRefusal(name: string, picture: LoadingPicture): Promise<void> {
+    const isRefused = (await picture) === undefined;
+    if (isRefused && this.#pictures.get(name) === picture) this.#pictures.delete(name);
   }
 
   async #load(name: string, { imageUrl, isMirrored, isUpsideDown, scale }: Billboard): LoadingPicture {

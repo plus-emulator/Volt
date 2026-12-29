@@ -131,6 +131,8 @@ export class FurniturePictures {
     return request && this.#pictures.find(request.name, () => request.load().catch(() => undefined));
   };
 
+  readonly forget = (furnitureId: number): void => this.#billboards.forget(furnitureId);
+
   leaveRoom(): void {
     this.#pictures.leaveRoom();
     this.#billboards = new BillboardPictures();
