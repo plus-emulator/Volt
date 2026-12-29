@@ -38,6 +38,7 @@ export interface WiredPreferences {
   readonly wiredStyle: string;
 }
 
+const ROOM_TOOLS_FLAG = 2;
 const SILENT_SCREENS_FLAG = 4;
 
 export class Preferences extends Subscribable {
@@ -91,6 +92,10 @@ export class Preferences extends Subscribable {
     return this.#interfaceFlags;
   }
 
+  get hasRoomTools(): boolean {
+    return (this.#interfaceFlags & ROOM_TOOLS_FLAG) !== 0;
+  }
+
   get isWarningAboutScreens(): boolean {
     return (this.#interfaceFlags & SILENT_SCREENS_FLAG) === 0;
   }
@@ -140,12 +145,20 @@ export class Preferences extends Subscribable {
   }
 
   warnAboutScreens(isWarning: boolean): void {
-    const otherFlags = this.#interfaceFlags & ~SILENT_SCREENS_FLAG;
-    this.changeInterfaceFlags(isWarning ? otherFlags : otherFlags | SILENT_SCREENS_FLAG);
+    this.#raiseFlag(SILENT_SCREENS_FLAG, !isWarning);
+  }
+
+  showRoomTools(isShown: boolean): void {
+    this.#raiseFlag(ROOM_TOOLS_FLAG, isShown);
   }
 
   changeWired(wired: WiredPreferences): void {
     this.#wired = wired;
     this.announce();
+  }
+
+  #raiseFlag(flag: number, isRaised: boolean): void {
+    const otherFlags = this.#interfaceFlags & ~flag;
+    this.changeInterfaceFlags(isRaised ? otherFlags | flag : otherFlags);
   }
 }

@@ -11,9 +11,11 @@ import type { GroupControls } from '../group-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { NewThingsCount } from '../new-things-count/new-things-count.tsx';
 import type { NewThingsControls } from '../new-things-controls.ts';
+import type { PreferenceControls } from '../preference-controls.ts';
 import type { ProfileControls } from '../profile-controls.ts';
 import type { ProgressControls } from '../progress-controls.ts';
 import { ProgressCount } from '../progress-count/progress-count.tsx';
+import type { RoomReputationControls } from '../room-reputation-controls.ts';
 import type { RoomSelection } from '../room-selection.ts';
 import type { RoomView } from '../room-view.ts';
 import type { StaffControls } from '../staff-controls.ts';
@@ -35,8 +37,10 @@ interface HotelToolbarProps extends PanelToggles {
   readonly navigation: NavigatorControls;
   readonly newThings: NewThingsControls;
   readonly player: Player;
+  readonly preferences: PreferenceControls;
   readonly profile: ProfileControls;
   readonly progress: ProgressControls;
+  readonly reputation: RoomReputationControls;
   readonly room: Room;
   readonly selection: RoomSelection;
   readonly shop: CatalogueControls;
@@ -82,7 +86,7 @@ export const HotelToolbar = (props: HotelToolbarProps) => {
           <PanelButton name="camera" title="Camera" toggles={props} />
         </Show>
         <TargetedOfferButton controls={props.shop.targeted} />
-        <ContributedButtons buttons={props.contributions.toolbarButtons} />
+        <ContributedButtons button={ToolbarButton} buttons={props.contributions.toolbarButtons} />
         <StaffButton player={props.player} staff={props.staff} />
         <FriendBar
           {...props}

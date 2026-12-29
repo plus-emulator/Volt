@@ -1,22 +1,30 @@
-import type { Element as SolidElement } from 'solid-js';
+import { type Element as SolidElement, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import { ToolbarButton } from '../toolbar-button/toolbar-button.tsx';
+import { followSource } from '../follow-source.ts';
+import type { PreferenceControls } from '../preference-controls.ts';
 import styles from './room-tools.module.css';
 
 interface RoomToolsProps {
-  readonly isRoomOpen: boolean;
-  readonly onToggleRoom: () => void;
+  readonly controls: PreferenceControls;
   readonly children: SolidElement;
 }
 
-export const RoomTools = (props: RoomToolsProps) => (
-  <div class={styles['tools']}>
-    <ToolbarButton
-      icon={<ArtIcon name="room" title="This room" />}
-      title="This room"
-      isPressed={props.isRoomOpen}
-      onPress={props.onToggleRoom}
-    />
-    {props.children}
-  </div>
-);
+export const RoomTools = (props: RoomToolsProps) => {
+  const isOpen = followSource(props.controls.preferences, ({ hasRoomTools }) => hasRoomTools);
+  return (
+    <section class={styles['tools']} aria-label="Room tools">
+      <button
+        class={styles['handle']}
+        type="button"
+        title={isOpen() ? 'Hide the room tools' : 'Show the room tools'}
+        aria-expanded={isOpen() ? 'true' : 'false'}
+        onClick={() => props.controls.showRoomTools(!isOpen())}
+      >
+        <ArtIcon name="tools-arrow" title="‹" />
+      </button>
+      <Show when={isOpen()}>
+        <div class={styles['list']}>{props.children}</div>
+      </Show>
+    </section>
+  );
+};

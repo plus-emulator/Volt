@@ -82,13 +82,22 @@ export class PreferenceCommands {
 
   readonly warnAboutScreens = (isWarning: boolean): void => {
     this.preferences.warnAboutScreens(isWarning);
-    this.#send(encodeChangeInterfaceFlags({ flags: this.preferences.interfaceFlags }));
+    this.#saveInterfaceFlags();
+  };
+
+  readonly showRoomTools = (isShown: boolean): void => {
+    this.preferences.showRoomTools(isShown);
+    this.#saveInterfaceFlags();
   };
 
   readonly ignoreInvitations = (isIgnoring: boolean): void => {
     this.preferences.ignoreInvitations(isIgnoring);
     this.#send(encodeIgnoreInvitations({ isIgnoring }));
   };
+
+  #saveInterfaceFlags(): void {
+    this.#send(encodeChangeInterfaceFlags({ flags: this.preferences.interfaceFlags }));
+  }
 
   #changeWired(change: Partial<WiredPreferences>): void {
     this.preferences.changeWired({ ...this.preferences.wired, ...change });

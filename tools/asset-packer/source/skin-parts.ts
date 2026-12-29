@@ -29,6 +29,8 @@ const MENU_GREY: SkinTint = { color: [0x96, 0x92, 0x8d], rows: EVERY_ROW };
 const NIGHT_BROWN: SkinTint = { color: [0x3b, 0x39, 0x33], rows: EVERY_ROW };
 const MAIN_ACTION_GREEN: SkinTint = { color: [0x00, 0xaa, 0x00], rows: EVERY_ROW };
 
+const TRAIL_GREEN: SkinTint = { color: [0x44, 0xa8, 0x8d], rows: EVERY_ROW };
+
 const ARROW_SHEET = 'habbo_icons_png';
 const ARROW_GRAY: SkinTint = { color: [0x5f, 0x5f, 0x5f], rows: EVERY_ROW };
 
@@ -110,6 +112,13 @@ export const SKIN_ICONS: readonly SkinIcon[] = [
   { name: 'room', sheet: 'roomtools_gear' },
   { name: 'zoom-in', sheet: 'roomtools_zoom_in' },
   { name: 'zoom-out', sheet: 'roomtools_zoom_out' },
+  { name: 'tools-arrow', sheet: 'roomtools_minimizebutton' },
+  { name: 'past-chat', sheet: 'roomtools_chat_history' },
+  { name: 'praise', sheet: 'roomtools_like' },
+  { name: 'room-link', sheet: 'navigation_icon_weblink' },
+  { name: 'visited-rooms', sheet: 'roomtools_history_open_icon' },
+  { name: 'trail-end', sheet: 'roomtools_history_forward_bg', tint: TRAIL_GREEN },
+  { name: 'trail-middle', sheet: 'roomtools_history_open_bg', tint: TRAIL_GREEN },
   { name: 'previous-room', sheet: 'roomtools_history_back_icon' },
   { name: 'next-room', sheet: 'roomtools_history_forward_icon' },
   { name: 'wired', sheet: 'bottom_bar_wired_menu' },
