@@ -1,4 +1,4 @@
-import type { Calendar, EarningSource, Progress, Purse, RankingScope } from '@volt/world';
+import type { Calendar, EarningSource, Player, Progress, Purse, RankingScope } from '@volt/world';
 import type { BadgeControls } from './badge-controls.ts';
 import type { ContentsControls } from './contents-controls.ts';
 import type { RewardDescriber } from './load-reward-describer.ts';
@@ -22,12 +22,14 @@ interface ProgressCommands {
   readonly buyPremium: (trackId: string) => void;
   readonly requestTalentTracks: () => void;
   readonly openCalendarDoor: (calendar: Calendar, day: number) => void;
+  readonly openCalendarDoorAsStaff: (calendar: Calendar, day: number) => void;
   readonly requestBadgeRanking: (scope: RankingScope) => void;
   readonly requestEarnings: () => void;
   readonly claimEarnings: (source?: EarningSource) => void;
 }
 
 export interface ProgressControls {
+  readonly player: Player;
   readonly progress: Progress;
   readonly purse: Purse;
   readonly badges: BadgeControls;

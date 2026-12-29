@@ -1302,6 +1302,12 @@ export const encodeOpenCalendarDoor = (packet: {
 }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(2705).writeString(packet.calendarName).writeInteger(packet.day).finish();
 
+export const encodeOpenCalendarDoorAsStaff = (packet: {
+  readonly calendarName: string;
+  readonly day: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3943).writeString(packet.calendarName).writeInteger(packet.day).finish();
+
 export const encodeRequestBadgeRanking = (packet: {
   readonly scope: number;
   readonly rarity: number;

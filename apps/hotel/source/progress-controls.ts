@@ -15,6 +15,7 @@ export const createProgressControls = (
   const packedUrl = `${settings.assetUrl}/packed`;
   const { locateImage } = shop;
   return {
+    player: world.player,
     progress: world.progress,
     purse: world.purse,
     badges,

@@ -5,6 +5,7 @@ import {
   encodeClaimEarnings,
   encodeClaimTrackReward,
   encodeOpenCalendarDoor,
+  encodeOpenCalendarDoorAsStaff,
   encodeRequestAchievements,
   encodeRequestBadgeRanking,
   encodeRequestEarnings,
@@ -69,11 +70,11 @@ export class ProgressCommands {
     for (const name of TALENT_TRACK_NAMES) this.#send(encodeRequestTalentTrack({ name }));
   };
 
-  readonly openCalendarDoor = ({ name }: Calendar, day: number): void => {
-    if (this.#progress.isOpeningDoor) return;
-    this.#progress.awaitDoor(day);
-    this.#send(encodeOpenCalendarDoor({ calendarName: name, day }));
-  };
+  readonly openCalendarDoor = (calendar: Calendar, day: number): void =>
+    this.#openDoor(encodeOpenCalendarDoor, calendar, day);
+
+  readonly openCalendarDoorAsStaff = (calendar: Calendar, day: number): void =>
+    this.#openDoor(encodeOpenCalendarDoorAsStaff, calendar, day);
 
   readonly requestBadgeRanking = (scope: RankingScope): void => {
     this.#send(encodeRequestBadgeRanking({ ...writeRankingScope(scope), page: 0, pageSize: MOST_RANKED_PLAYERS }));
@@ -89,5 +90,11 @@ export class ProgressCommands {
 
   follow(kind: IncomingPacket['kind']): void {
     if (EARNINGS_CHANGES.has(kind)) this.requestEarnings();
+  }
+
+  #openDoor(encode: typeof encodeOpenCalendarDoor, { name }: Calendar, day: number): void {
+    if (this.#progress.isOpeningDoor) return;
+    this.#progress.awaitDoor(day);
+    this.#send(encode({ calendarName: name, day }));
   }
 }

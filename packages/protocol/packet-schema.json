@@ -5614,6 +5614,13 @@
         "day": "integer"
       }
     },
+    "openCalendarDoorAsStaff": {
+      "header": 3943,
+      "fields": {
+        "calendarName": "string",
+        "day": "integer"
+      }
+    },
     "requestBadgeRanking": {
       "header": 2563,
       "fields": {
