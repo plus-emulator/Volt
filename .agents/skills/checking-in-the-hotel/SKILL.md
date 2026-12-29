@@ -18,7 +18,7 @@ The client has no tests. A change is proven when you saw it work in a running ho
 Run the scripts in `scripts/`; each prints its usage without arguments.
 
 1. Seed first. The emulator caches a room once it is loaded and a player once signed in, so insert rooms, furniture and balances before you enter. Change only rows of your own players and rooms.
-2. `SESSION=<name> scripts/open-room.sh <shot.png> <room id> <player id>` signs the player in with a fresh ticket, enters the room, prints console errors and takes a 2× screenshot. Set `VIEWPORT='390 844'` for a phone. One player can be signed in once at a time.
+2. `SESSION=<name> scripts/open-room.sh <shot.png> <room id> <player id>` signs the player in with a fresh ticket, enters the room, prints console errors and takes a 2× screenshot. Set `VIEWPORT='390 844' TOUCH=1` for a phone: `TOUCH=1` starts the browser with a coarse pointer, which the 44 px rules need. A small viewport or `agent-browser set device` alone leaves the mouse rules on. One player can be signed in once at a time.
 3. With `AGENT_BROWSER_SESSION=<name>` exported: `scripts/press.sh "<button label>"`, `scripts/click.sh <x> <y>` and `scripts/double-click.sh <x> <y>` on the room, `scripts/say.sh "<chat line>"`, then `agent-browser screenshot <absolute path>` and `agent-browser errors`.
 4. `KEEP=1 scripts/open-volt.sh <shot.png> <room id> <player id>` opens the same room in Volt. It needs about 22 seconds.
 5. Look at every screenshot you take. A screenshot you did not look at is not a check.
