@@ -26,7 +26,9 @@ import type { StoredFurniture } from '../stored-furniture.ts';
 import type { TradeSide } from '../trade-side.ts';
 import type { WarehousePlacement } from '../warehouse-placement.ts';
 import type { WiredContext } from '../wired-context.ts';
+import type { WiredContract } from '../wired-contract.ts';
 import type { WiredMove } from '../wired-move.ts';
+import type { WiredTradeTerms } from '../wired-trade-terms.ts';
 import type { WiredVariable } from '../wired-variable.ts';
 
 export interface FurnitureOwner {
@@ -3097,6 +3099,53 @@ export interface TransactionCompletedPacket {
   readonly transaction: CompletedTransaction;
 }
 
+export interface WiredTradeStartedPacket {
+  readonly kind: 'wiredTradeStarted';
+  readonly terms: WiredTradeTerms;
+  readonly hasOpenTerms: boolean;
+  readonly isReplacement: boolean;
+  readonly secondsLeft: number;
+}
+
+export interface WiredTradeChangedPacket {
+  readonly kind: 'wiredTradeChanged';
+  readonly given: TradeSide;
+  readonly received: TradeSide;
+  readonly canAccept: boolean;
+  readonly times: number;
+}
+
+export interface WiredTradeCancelledPacket {
+  readonly kind: 'wiredTradeCancelled';
+  readonly reason: number;
+}
+
+export interface WiredTradeCompletedPacket {
+  readonly kind: 'wiredTradeCompleted';
+}
+
+export interface WiredOfferRefusedPacket {
+  readonly kind: 'wiredOfferRefused';
+  readonly reason: number;
+}
+
+export interface ContractOfferedPacket {
+  readonly kind: 'contractOffered';
+  readonly furnitureId: number;
+}
+
+export interface ContractShownPacket {
+  readonly kind: 'contractShown';
+  readonly contract: WiredContract;
+}
+
+export interface ContractAnsweredPacket {
+  readonly kind: 'contractAnswered';
+  readonly furnitureId: number;
+  readonly isSaved: boolean;
+  readonly problem: string;
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -3418,4 +3467,12 @@ export type IncomingPacket =
   | ChestFurnitureListedPacket
   | ChestFurnitureChangedPacket
   | TransactionFailedPacket
-  | TransactionCompletedPacket;
+  | TransactionCompletedPacket
+  | WiredTradeStartedPacket
+  | WiredTradeChangedPacket
+  | WiredTradeCancelledPacket
+  | WiredTradeCompletedPacket
+  | WiredOfferRefusedPacket
+  | ContractOfferedPacket
+  | ContractShownPacket
+  | ContractAnsweredPacket;

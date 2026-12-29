@@ -44,7 +44,9 @@ const HANDWRITTEN_STRUCTURES: Readonly<Record<string, string>> = {
   TradeSide: '../trade-side.ts',
   WarehousePlacement: '../warehouse-placement.ts',
   WiredContext: '../wired-context.ts',
+  WiredContract: '../wired-contract.ts',
   WiredMove: '../wired-move.ts',
+  WiredTradeTerms: '../wired-trade-terms.ts',
   WiredVariable: '../wired-variable.ts',
 };
 

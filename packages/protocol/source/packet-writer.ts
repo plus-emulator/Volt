@@ -29,6 +29,12 @@ export class PacketWriter {
     return this;
   }
 
+  writeShort(value: number): this {
+    const start = this.#reserve(2);
+    this.#view.setInt16(start, value);
+    return this;
+  }
+
   writeInteger(value: number): this {
     const start = this.#reserve(4);
     this.#view.setInt32(start, value);
@@ -77,6 +83,11 @@ export class PacketWriter {
   writeHashedIds(hashes: ReadonlyMap<string, number>): this {
     this.writeInteger(hashes.size);
     for (const [id, hash] of hashes) this.writeString(id).writeInteger(hash);
+    return this;
+  }
+
+  writeWith<Content>(write: (writer: this, content: Content) => void, content: Content): this {
+    write(this, content);
     return this;
   }
 

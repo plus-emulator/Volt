@@ -3285,6 +3285,60 @@
       "fields": {
         "transaction": "CompletedTransaction"
       }
+    },
+    "wiredTradeStarted": {
+      "header": 1511,
+      "fields": {
+        "terms": "WiredTradeTerms",
+        "hasOpenTerms": "boolean",
+        "isReplacement": "boolean",
+        "secondsLeft": "integer"
+      }
+    },
+    "wiredTradeChanged": {
+      "header": 1319,
+      "fields": {
+        "given": "TradeSide",
+        "received": "TradeSide",
+        "canAccept": "boolean",
+        "times": "integer"
+      }
+    },
+    "wiredTradeCancelled": {
+      "header": 1915,
+      "fields": {
+        "reason": "integer"
+      }
+    },
+    "wiredTradeCompleted": {
+      "header": 2315,
+      "fields": {}
+    },
+    "wiredOfferRefused": {
+      "header": 2013,
+      "fields": {
+        "reason": "integer"
+      }
+    },
+    "contractOffered": {
+      "header": 1228,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "contractShown": {
+      "header": 1732,
+      "fields": {
+        "contract": "WiredContract"
+      }
+    },
+    "contractAnswered": {
+      "header": 2478,
+      "fields": {
+        "furnitureId": "integer",
+        "isSaved": "boolean",
+        "problem": "string"
+      }
     }
   },
   "outgoing": {
@@ -5518,6 +5572,35 @@
       "fields": {
         "isLocked": "boolean",
         "isForEveryone": "boolean"
+      }
+    },
+    "changeWiredOffer": {
+      "header": 2581,
+      "fields": {
+        "isWithdrawal": "boolean",
+        "furnitureIds": "integer[]"
+      }
+    },
+    "acceptWiredTrade": {
+      "header": 2421,
+      "fields": {
+        "isFinal": "boolean"
+      }
+    },
+    "cancelWiredTrade": {
+      "header": 2726,
+      "fields": {}
+    },
+    "openContract": {
+      "header": 1355,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "saveContract": {
+      "header": 933,
+      "fields": {
+        "contract": "WiredContract"
       }
     }
   }

@@ -19,12 +19,8 @@ export const openPlugins = async (sources: PluginSources): Promise<void> => {
   const { chatField, contributions, controls, names, session, settings, stage, world } = sources;
   const { pluginUrls } = settings;
   if (pluginUrls.length === 0) return;
-  const { loadDescriber } = controls.building;
+  const { loadDescriber, loadSearch } = controls.building;
   const { startPlugins } = await import('@volt/plugin-host');
-  const loadFurnitureSearch = async () => {
-    const { createFurnitureSearch } = await import('./furniture-search.ts');
-    return createFurnitureSearch(await names, await loadDescriber());
-  };
   startPlugins({
     ...world,
     chatField,
@@ -34,7 +30,7 @@ export const openPlugins = async (sources: PluginSources): Promise<void> => {
     loadFurniturePainter: stage.building.loadFurniturePainter,
     badgeControls: controls.badges,
     loadFurnitureDescriber: loadDescriber,
-    loadFurnitureSearch,
+    loadFurnitureSearch: loadSearch,
     locateImage: controls.shop.locateImage,
     folderUrls: pluginUrls,
     turnAvatar: session.avatar.turnTo,

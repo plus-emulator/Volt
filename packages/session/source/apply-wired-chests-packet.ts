@@ -1,8 +1,15 @@
 import { Inventory, type TransactionKind, type WiredChests } from '@volt/world';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
+import { openTradeSide, readTradeSide } from './read-trade-side.ts';
 import { readTradedFurniture } from './read-traded-furniture.ts';
 
-const TRANSACTIONS: readonly TransactionKind[] = ['deposit', 'withdrawal', 'reward', 'payment', 'trade'];
+const TRANSACTIONS: Readonly<Record<number, TransactionKind>> = {
+  0: 'deposit',
+  1: 'withdrawal',
+  3: 'payment',
+  4: 'trade',
+};
+const NOBODY = 0;
 
 const findStored = ({ content: { chest } }: WiredChests, furnitureId: number): Inventory | undefined =>
   chest?.kind === 'furniture' && chest.furnitureId === furnitureId ? chest.stored : undefined;
@@ -26,12 +33,42 @@ const WIRED_CHESTS_PACKET_APPLIERS: PacketAppliers<WiredChests> = {
     stored?.add(added.map(readTradedFurniture));
   },
   chestSettingsSaved: (chests) => chests.show({ news: { kind: 'settingsSaved' } }),
-  chestUpgraded: (chests, { result }) => chests.show({ news: { kind: 'upgraded', result } }),
-  transactionFailed: (chests, { reason }) => chests.show({ news: { kind: 'transactionFailed', reason } }),
-  transactionCompleted: (chests, { transaction: { type } }) => {
+  chestUpgraded: (chests, { result }) => chests.show({ news: { kind: 'upgraded', code: result } }),
+  transactionFailed: (chests, { reason }) => chests.show({ news: { kind: 'transactionFailed', code: reason } }),
+  transactionCompleted: (chests, { transaction: { reward, type } }) => {
     const transaction = TRANSACTIONS[type];
     if (transaction) chests.show({ news: { kind: 'transactionCompleted', transaction } });
+    if (reward) {
+      chests.show({ news: { kind: 'rewarded', reward }, ...(reward.isShownAtOnce ? { shownReward: reward } : {}) });
+    }
   },
+  wiredTradeStarted: (chests, { secondsLeft, terms }, now) =>
+    chests.show({
+      trade: {
+        terms,
+        endsAt: secondsLeft > 0 ? now + secondsLeft * 1000 : undefined,
+        given: openTradeSide(NOBODY),
+        received: openTradeSide(NOBODY),
+        canAccept: false,
+        times: 0,
+      },
+    }),
+  wiredTradeChanged: (chests, { canAccept, given, received, times }) => {
+    const { trade } = chests.content;
+    if (!trade) return;
+    chests.show({
+      trade: { ...trade, given: readTradeSide(given), received: readTradeSide(received), canAccept, times },
+    });
+  },
+  wiredTradeCompleted: (chests) => chests.show({ trade: undefined }),
+  wiredTradeCancelled: (chests, { reason }) =>
+    chests.show({ trade: undefined, news: { kind: 'transactionFailed', code: reason } }),
+  wiredOfferRefused: (chests, { reason }) => chests.show({ news: { kind: 'offerRefused', code: reason } }),
+  contractShown: (chests, { contract }) => chests.show({ contract }),
+  contractAnswered: (chests, { isSaved }) =>
+    chests.show(
+      isSaved ? { news: { kind: 'contractSaved' }, contract: undefined } : { news: { kind: 'contractRefused' } },
+    ),
 };
 
 export const applyWiredChestsPacket = <Kind extends keyof PacketByKind>(

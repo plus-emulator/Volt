@@ -6,8 +6,10 @@ import type {
   Player,
   Purse,
   Room,
+  TransactionReward,
   Wired,
   WiredChests,
+  WiredContract,
 } from '@volt/world';
 import type { BuildingControls } from './building-controls.ts';
 import type { FurnitureFinder } from './contents-controls.ts';
@@ -25,13 +27,26 @@ interface WiredChestCommands {
   readonly lockAll: (isLocked: boolean, isForEveryone: boolean) => void;
 }
 
+interface WiredTradeCommands {
+  readonly offer: (furnitureIds: readonly number[]) => void;
+  readonly withdraw: (furnitureId: number) => void;
+  readonly accept: () => void;
+  readonly confirm: () => void;
+  readonly cancel: () => void;
+  readonly saveContract: (contract: WiredContract) => void;
+  readonly closeContract: () => void;
+  readonly showReward: (reward: TransactionReward | undefined) => void;
+}
+
 export interface WiredChestControls {
   readonly chests: WiredChests;
   readonly commands: WiredChestCommands;
+  readonly trading: WiredTradeCommands;
   readonly wired: Wired;
   readonly room: Room;
   readonly player: Player;
   readonly purse: Purse;
   readonly building: BuildingControls;
   readonly loadFurnitureFinder: () => Promise<FurnitureFinder>;
+  readonly loadCreditTypeIds: () => Promise<ReadonlySet<number>>;
 }

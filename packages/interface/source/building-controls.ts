@@ -31,6 +31,7 @@ export interface BuildingControls {
   readonly requestInventory: () => void;
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
   readonly loadFurniturePainter: FurniturePainterLoader;
+  readonly loadSearch: () => Promise<FurnitureSearch>;
   readonly carryFromInventory: (furniture: OwnedFurniture) => void;
   readonly carryFromRoom: (furniture: FurnitureReference) => void;
   readonly turn: (furniture: FurnitureReference) => void;

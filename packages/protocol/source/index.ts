@@ -21,3 +21,5 @@ export type { TradeSide } from './trade-side.ts';
 export type { WiredContext } from './wired-context.ts';
 export type { AvatarGlide, FurnitureGlide, WiredMove } from './wired-move.ts';
 export type { WiredVariable } from './wired-variable.ts';
+export type { WiredContract } from './wired-contract.ts';
+export type { WiredTradeTerms } from './wired-trade-terms.ts';

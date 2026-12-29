@@ -176,10 +176,15 @@ Use these words in names. Do not use the words in the last column for the same t
 | roll back       | Putting a room back as it was at its last reload   | undo, reset        |
 | play test       | A player tries a room as if they were a visitor    | preview            |
 | chest           | Furniture that stores credits or other furniture   | storage            |
-| transaction     | One exchange between a player and chests           | payment, transfer  |
+| transaction     | One exchange between a player and chests           | transfer           |
 | deposit         | Putting furniture or credits in a chest            | insert             |
 | withdrawal      | Taking furniture or credits out of a chest         | extraction         |
 | donation        | A deposit by a player who may not withdraw         | gift               |
+| Wired contract  | Furniture that sets what a Wired trade exchanges   | agreement          |
+| Wired trade     | A player giving furniture to chests, for a reward  | barter             |
+| terms           | What a Wired trade takes and gives                 | requirements       |
+| exchange part   | One kind of furniture, or credits, and how many    | node, element      |
+| payment         | One set of parts a player may give to a chest      | price, rule        |
 | lid             | The part of a chest that shows it open or closed   | state              |
 | refusal         | The reason the hotel does not accept a request     | error              |
 | cast            | Throwing a fishing line into deep water            | throw              |

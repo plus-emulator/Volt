@@ -9,12 +9,14 @@ import type { PreferenceControls } from '../preference-controls.ts';
 import type { RoomControls } from '../room-controls.ts';
 import { RoomNotices } from '../room-notices/room-notices.tsx';
 import { OpenChest } from './open-chest.tsx';
+import { OpenContract } from './open-contract.tsx';
 import { OpenDoorbell } from './open-doorbell.tsx';
 import { OpenHighScores } from './open-high-scores.tsx';
 import { OpenPolls } from './open-polls.tsx';
 import { OpenTrade } from './open-trade.tsx';
 import { OpenVideoScreen } from './open-video-screen.tsx';
 import { OpenWired } from './open-wired.tsx';
+import { OpenWiredTrade } from './open-wired-trade.tsx';
 import { ShownContent } from './shown-content.tsx';
 import { SelectionCards } from './selection-cards.tsx';
 
@@ -32,7 +34,7 @@ export const RoomInterface = (props: RoomInterfaceProps) => (
     <ChatLog room={props.room} preferences={props.preferences.preferences} view={props.view} />
     <AvatarParts parts={props.contributions.avatarParts} followAvatar={props.view.followAvatar} />
     <OpenDoorbell room={props.room} onAnswer={props.navigation.answerDoorbell} />
-    <RoomNotices room={props.room} trade={props.trade.trade} chests={props.wiredChests.chests} />
+    <RoomNotices room={props.room} trade={props.trade.trade} wiredChests={props.wiredChests} />
     <ChatBar avatar={props.avatar} contributions={props.contributions} field={props.chatField}>
       <OpenHabbiconPicker controls={props.habbicons} onChoose={props.habbicons.commands.use} />
       <OpenBubblePicker controls={props.preferences} />
@@ -44,6 +46,8 @@ export const RoomInterface = (props: RoomInterfaceProps) => (
     <ShownContent controls={props} canBuild={props.canBuild} />
     <OpenWired controls={props.wired} picking={props.picking} />
     <OpenChest controls={props.wiredChests} />
+    <OpenWiredTrade controls={props.wiredChests} />
+    <OpenContract controls={props.wiredChests} />
     <OpenHighScores room={props.room} view={props.view} />
   </>
 );

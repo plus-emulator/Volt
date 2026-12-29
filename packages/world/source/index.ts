@@ -226,4 +226,5 @@ export * from './wired.ts';
 export * from './chest-rights.ts';
 export * from './chest-settings.ts';
 export * from './wired-chests.ts';
+export * from './wired-exchange.ts';
 export * from './wired-menu.ts';

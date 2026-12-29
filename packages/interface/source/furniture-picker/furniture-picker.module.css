@@ -1,0 +1,20 @@
+@layer components {
+  .picker {
+    display: grid;
+    gap: 0.375rem;
+  }
+
+  .found {
+    display: grid;
+    align-content: start;
+    grid-auto-rows: minmax(3rem, auto);
+    block-size: 9.5rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .picked {
+    margin: 0;
+    font-weight: bold;
+  }
+}

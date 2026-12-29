@@ -26,7 +26,9 @@ import { readStoredFurniture } from '../stored-furniture.ts';
 import { readTradeSide } from '../trade-side.ts';
 import { readWarehousePlacement } from '../warehouse-placement.ts';
 import { readWiredContext } from '../wired-context.ts';
+import { readWiredContract } from '../wired-contract.ts';
 import { readWiredMove } from '../wired-move.ts';
+import { readWiredTradeTerms } from '../wired-trade-terms.ts';
 import { readWiredVariable } from '../wired-variable.ts';
 import type { PacketReader } from '../packet-reader.ts';
 import type {
@@ -3172,5 +3174,47 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
     [3099, (reader) => ({ kind: 'transactionFailed', reason: reader.readInteger() })],
 
     [3008, (reader) => ({ kind: 'transactionCompleted', transaction: readCompletedTransaction(reader) })],
+
+    [
+      1511,
+      (reader) => ({
+        kind: 'wiredTradeStarted',
+        terms: readWiredTradeTerms(reader),
+        hasOpenTerms: reader.readBoolean(),
+        isReplacement: reader.readBoolean(),
+        secondsLeft: reader.readInteger(),
+      }),
+    ],
+
+    [
+      1319,
+      (reader) => ({
+        kind: 'wiredTradeChanged',
+        given: readTradeSide(reader),
+        received: readTradeSide(reader),
+        canAccept: reader.readBoolean(),
+        times: reader.readInteger(),
+      }),
+    ],
+
+    [1915, (reader) => ({ kind: 'wiredTradeCancelled', reason: reader.readInteger() })],
+
+    [2315, () => ({ kind: 'wiredTradeCompleted' })],
+
+    [2013, (reader) => ({ kind: 'wiredOfferRefused', reason: reader.readInteger() })],
+
+    [1228, (reader) => ({ kind: 'contractOffered', furnitureId: reader.readInteger() })],
+
+    [1732, (reader) => ({ kind: 'contractShown', contract: readWiredContract(reader) })],
+
+    [
+      2478,
+      (reader) => ({
+        kind: 'contractAnswered',
+        furnitureId: reader.readInteger(),
+        isSaved: reader.readBoolean(),
+        problem: reader.readString(),
+      }),
+    ],
   ],
 );

@@ -1,7 +1,6 @@
-import type { TradeSide as TradeSideEntry } from '@volt/protocol';
-import type { Trade, TradeEnding, TradeSide } from '@volt/world';
+import type { Trade, TradeEnding } from '@volt/world';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
-import { readTradedFurniture } from './read-traded-furniture.ts';
+import { openTradeSide, readTradeSide } from './read-trade-side.ts';
 
 const ENDINGS_BY_REASON: Readonly<Record<number, TradeEnding>> = {
   1: 'forbiddenInHotel',
@@ -11,18 +10,10 @@ const ENDINGS_BY_REASON: Readonly<Record<number, TradeEnding>> = {
   8: 'partnerTrading',
 };
 
-const openSide = (accountId: number): TradeSide => ({ accountId, furniture: [], credits: 0, hasAccepted: false });
-
-const readSide = ({ accountId, credits, furniture }: TradeSideEntry): TradeSide => ({
-  ...openSide(accountId),
-  credits,
-  furniture: furniture.map(readTradedFurniture),
-});
-
 const TRADE_PACKET_APPLIERS: PacketAppliers<Trade> = {
   tradeStarted: (trade, { firstAccountId, secondAccountId }) =>
-    trade.changeSides([openSide(firstAccountId), openSide(secondAccountId)]),
-  tradeChanged: (trade, { first, second }) => trade.changeSides([readSide(first), readSide(second)]),
+    trade.changeSides([openTradeSide(firstAccountId), openTradeSide(secondAccountId)]),
+  tradeChanged: (trade, { first, second }) => trade.changeSides([readTradeSide(first), readTradeSide(second)]),
   tradeAccepted: (trade, { acceptance, accountId }) => trade.markAcceptance(accountId, acceptance === 1),
   tradeAwaitsConfirmation: (trade) => trade.awaitConfirmation(),
   tradeCompleted: (trade) => trade.finish('completed'),

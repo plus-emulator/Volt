@@ -1,4 +1,5 @@
-import { type ExchangePart, readExchangePart } from './exchange-part.ts';
+import type { ExchangePart } from './exchange-part.ts';
+import { readExchangeRule } from './exchange-terms.ts';
 import type { PacketReader } from './packet-reader.ts';
 
 export interface CompletedTransaction {
@@ -15,7 +16,7 @@ interface TransactionReward {
 const REWARD = 2;
 
 const readReward = (reader: PacketReader): TransactionReward => ({
-  parts: reader.readList(readExchangePart),
+  parts: readExchangeRule(reader),
   text: reader.readString(),
   isShownAtOnce: reader.readBoolean(),
 });

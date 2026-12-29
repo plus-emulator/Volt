@@ -1,5 +1,7 @@
 import { PacketWriter, type SpokenText } from '../packet-writer.ts';
 
+import { type WiredContract, writeWiredContract } from '../wired-contract.ts';
+
 export const PROTOCOL_BUILD = 'WIN63-202612261737-810952826';
 
 export const encodeClientHello = (packet: {
@@ -1940,3 +1942,20 @@ export const encodeLockChests = (packet: {
   readonly isForEveryone: boolean;
 }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(3008).writeBoolean(packet.isLocked).writeBoolean(packet.isForEveryone).finish();
+
+export const encodeChangeWiredOffer = (packet: {
+  readonly isWithdrawal: boolean;
+  readonly furnitureIds: readonly number[];
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2581).writeBoolean(packet.isWithdrawal).writeIntegerList(packet.furnitureIds).finish();
+
+export const encodeAcceptWiredTrade = (packet: { readonly isFinal: boolean }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2421).writeBoolean(packet.isFinal).finish();
+
+export const encodeCancelWiredTrade = (): Uint8Array<ArrayBuffer> => new PacketWriter(2726).finish();
+
+export const encodeOpenContract = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1355).writeInteger(packet.furnitureId).finish();
+
+export const encodeSaveContract = (packet: { readonly contract: WiredContract }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(933).writeWith(writeWiredContract, packet.contract).finish();

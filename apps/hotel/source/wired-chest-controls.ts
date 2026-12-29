@@ -1,10 +1,22 @@
 import type { WiredChestControls } from '@volt/interface';
 import type { ControlSources } from './hotel-controls.ts';
 
-export const createWiredChestControls = ({ session, stage, world }: ControlSources): WiredChestControls => ({
+const CREDIT_FURNITURE_PREFIX = 'CF_';
+
+export const createWiredChestControls = ({
+  artSources,
+  session,
+  stage,
+  world,
+}: ControlSources): WiredChestControls => ({
   ...world,
   chests: world.wiredChests,
   commands: session.wiredTools.chests,
+  trading: session.wiredTools.trade,
   building: stage.building,
   loadFurnitureFinder: stage.contents.loadFurnitureFinder,
+  loadCreditTypeIds: async () => {
+    const { floor } = await artSources.names;
+    return new Set(floor.keys().filter((typeId) => floor.get(typeId)?.className.startsWith(CREDIT_FURNITURE_PREFIX)));
+  },
 });

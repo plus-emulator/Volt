@@ -3,7 +3,6 @@ import type { ChestNews, TransactionKind } from '@volt/world';
 const COMPLETED_MESSAGES: Readonly<Record<TransactionKind, string>> = {
   deposit: 'You put it in the chest.',
   withdrawal: 'You took it out of the chest.',
-  reward: 'You got a reward.',
   payment: 'You paid.',
   trade: 'The trade is complete.',
 };
@@ -14,8 +13,8 @@ const FAILURE_MESSAGES: ReadonlyMap<number, string> = new Map([
   [3, 'The trade was cancelled.'],
   [4, 'You are already trading. Finish that trade first.'],
   [5, 'The Wired of this trade is not set up well.'],
-  [6, 'The chest does not hold enough for this.'],
-  [7, 'What the chest promised is gone.'],
+  [6, 'The chest does not hold enough.'],
+  [7, 'The chest does not hold enough for the reward.'],
   [8, 'You are not allowed to trade.'],
   [9, 'The owner of the chest is not allowed to trade.'],
   [10, 'There was nothing to trade.'],
@@ -39,11 +38,25 @@ const UPGRADE_MESSAGES: ReadonlyMap<number, string> = new Map([
   [10, 'A starter chest cannot be upgraded.'],
 ]);
 
-export const describeChestNews = (news: ChestNews): string => {
+const OFFER_REFUSALS: ReadonlyMap<number, string> = new Map([
+  [0, 'You cannot give this furniture here.'],
+  [1, 'You can give 500 pieces of furniture at most.'],
+]);
+
+const CODED_MESSAGES = {
+  transactionFailed: FAILURE_MESSAGES,
+  upgraded: UPGRADE_MESSAGES,
+  offerRefused: OFFER_REFUSALS,
+};
+
+const PLAIN_MESSAGES = {
+  settingsSaved: 'The chest is saved.',
+  contractSaved: 'The contract is saved.',
+  contractRefused: 'Not saved. A contract can only hold furniture that may be traded.',
+};
+
+export const describeChestNews = (news: Exclude<ChestNews, { readonly kind: 'rewarded' }>): string => {
+  if ('code' in news) return CODED_MESSAGES[news.kind].get(news.code) ?? 'The hotel refused this.';
   if (news.kind === 'transactionCompleted') return COMPLETED_MESSAGES[news.transaction];
-  if (news.kind === 'transactionFailed') {
-    return FAILURE_MESSAGES.get(news.reason) ?? 'The hotel could not finish the trade.';
-  }
-  if (news.kind === 'upgraded') return UPGRADE_MESSAGES.get(news.result) ?? 'The hotel could not upgrade the chest.';
-  return 'The chest is saved.';
+  return PLAIN_MESSAGES[news.kind];
 };

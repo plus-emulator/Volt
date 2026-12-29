@@ -1,4 +1,4 @@
-import type { TradeSide } from '@volt/world';
+import type { OwnedFurniture, TradeSide } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
 import type { BuildingControls } from '../building-controls.ts';
 import { FurnitureBrowser } from '../inventory-panel/furniture-browser.tsx';
@@ -10,6 +10,7 @@ const MOST_IN_TRADE = 500;
 interface OfferBrowserProps {
   readonly building: BuildingControls;
   readonly ownSide: TradeSide;
+  readonly canOffer: ((furniture: OwnedFurniture) => boolean) | undefined;
   readonly onOffer: (furnitureIds: readonly number[]) => void;
 }
 
@@ -20,7 +21,7 @@ export const OfferBrowser = (props: OfferBrowserProps) => {
   return (
     <FurnitureBrowser
       building={props.building}
-      canShow={({ canTrade, id }) => canTrade && !offeredIds().has(id)}
+      canShow={(owned) => owned.canTrade && !offeredIds().has(owned.id) && (props.canOffer?.(owned) ?? true)}
       onChoose={(stack) => offerFrom(stack, 1)}
     >
       {(stack) => (

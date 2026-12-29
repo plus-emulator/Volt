@@ -1,14 +1,15 @@
-import type { PlacementRefusal, Room, Trade, TradeEnding, WiredChests } from '@volt/world';
+import type { PlacementRefusal, Room, Trade, TradeEnding } from '@volt/world';
 import { createEffect, createSignal, onCleanup } from 'solid-js';
 import { FadingNotice, type Notice } from '../fading-notice/fading-notice.tsx';
 import { followSource } from '../follow-source.ts';
+import type { WiredChestControls } from '../wired-chest-controls.ts';
 import { describeChestNews } from './describe-chest-news.ts';
 import styles from './room-notices.module.css';
 
 interface RoomNoticesProps {
   readonly room: Room;
   readonly trade: Trade;
-  readonly chests: WiredChests;
+  readonly wiredChests: WiredChestControls;
 }
 
 const PLACEMENT_MESSAGES: Readonly<Record<PlacementRefusal, string>> = {
@@ -42,10 +43,17 @@ export const RoomNotices = (props: RoomNoticesProps) => {
       if (ending) setNotice({ message: TRADE_MESSAGES[ending] });
     }),
   );
-  const chestNews = followSource(props.chests, ({ content }) => content.news);
+  const { chests, trading } = props.wiredChests;
+  const chestNews = followSource(chests, ({ content }) => content.news);
   createEffect(chestNews, (news) => {
-    const message = news && describeChestNews(news);
-    if (message) setNotice({ message });
+    if (news?.kind === 'rewarded') {
+      const { reward } = news;
+      if (!reward.isShownAtOnce) {
+        setNotice({ message: 'You got a reward. Press here to see it.', onPress: () => trading.showReward(reward) });
+      }
+      return;
+    }
+    if (news) setNotice({ message: describeChestNews(news) });
   });
   return (
     <div class={styles['area']}>
