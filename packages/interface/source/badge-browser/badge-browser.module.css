@@ -1,55 +1,52 @@
 @layer components {
-  .browser {
-    display: grid;
-    grid-template: auto auto auto / minmax(0, 1fr);
-    gap: 0.375rem 0.5rem;
-    padding: 0.5rem;
-  }
-
   .frame {
-    container-type: inline-size;
-    min-inline-size: 18.75rem;
+    --owned-width: 20.3125rem;
+
+    min-block-size: 0;
   }
 
   .badges {
     display: grid;
-    block-size: 14.375rem;
+    block-size: 11.25rem;
   }
 
   .worn {
     display: grid;
-    gap: 0.375rem;
-    text-align: center;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .chosen {
+    grid-column: 1 / -1;
+    box-sizing: border-box;
+    min-block-size: 4.875rem;
+    padding: 0.1875rem 0.25rem 0.1875rem 0.5625rem;
+    border-radius: 0.1875rem;
+    background: var(--color-field-hovered);
   }
 
   @container (width >= 28rem) {
-    .browser {
-      grid-template: auto 14.375rem auto / minmax(0, 1fr) 10.75rem;
+    .badges {
+      block-size: 9.75rem;
     }
 
     .worn {
-      grid-area: 1 / 2 / 3 / 3;
-      align-self: center;
-    }
-
-    .details {
-      grid-column: 1 / -1;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      gap: 0.375rem;
+      padding-block-start: 0.5rem;
+      text-align: center;
     }
   }
 
   @media (height < 30rem) and (width >= 40rem) {
-    .frame,
-    .browser {
-      box-sizing: border-box;
+    .frame {
       block-size: 100%;
     }
 
-    .browser {
-      grid-template-rows: auto minmax(0, 1fr) auto;
-    }
-
     .badges {
-      block-size: auto;
+      block-size: 100%;
       min-block-size: 0;
     }
   }

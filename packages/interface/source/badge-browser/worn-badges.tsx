@@ -14,13 +14,14 @@ export const WornBadges = (props: WornBadgesProps) => (
   <ul class={styles['slots']} aria-label="Badges you wear">
     <For each={props.slots}>
       {(badge) => (
-        <li class={[styles['slot'], !badge && styles['empty']]}>
+        <li class={styles['slot']}>
           <Show when={badge}>
             {(worn) => (
               <IconCell
                 title=""
                 label={`Worn badge ${worn().code}`}
                 iconUrl={props.locateBadge(worn().code)}
+                isFramed
                 isSelected={worn().code === props.chosenCode}
                 onSelect={() => props.onChoose(worn().code)}
               />

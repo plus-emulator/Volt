@@ -17,6 +17,7 @@ export const BadgeCommands = (props: BadgeCommandsProps) => {
   const move = (step: number): void => props.controls.wear(moveBadge(props.slots, slot(), slot() + step));
   return (
     <footer class={styles['footer']}>
+      <img class={styles['picture']} src={props.controls.locateBadge(props.badge.code)} alt="" decoding="async" />
       <BadgeDetails badge={props.badge} controls={props.controls} />
       <div class={styles['commands']}>
         <Show

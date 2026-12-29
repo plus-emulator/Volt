@@ -1,0 +1,32 @@
+import type { Badge } from '@volt/world';
+import { createMemo, createSignal, onSettled } from 'solid-js';
+import type { BadgeControls } from '../badge-controls.ts';
+import { followSource } from '../follow-source.ts';
+import { type BadgeQuery, findBadges } from './find-badges.ts';
+
+interface BadgeSources {
+  readonly accountId: number;
+  readonly controls: BadgeControls;
+}
+
+export const createBadgeChoice = (props: BadgeSources) => {
+  const { badges, loadDescriber, requestOwned } = props.controls;
+  const [query, setQuery] = createSignal<BadgeQuery>({ text: '', kind: 'all', rarity: 'all' });
+  const owned = followSource(badges, (source) => source.owned);
+  const slots = followSource(badges, (source) => source.findWorn(props.accountId));
+  const describer = createMemo(() => loadDescriber());
+  const isWorn = ({ code }: Badge): boolean => slots().some((badge) => badge?.code === code);
+  const shownBadges = createMemo(() =>
+    findBadges(owned() ?? [], query(), describer()).filter((badge) => !isWorn(badge)),
+  );
+  const [chosenCode, setChosenCode] = createSignal<string | undefined>(
+    (current?: string) => current ?? shownBadges()[0]?.code,
+  );
+  const chosenBadge = createMemo(() => owned()?.find(({ code }) => code === chosenCode()));
+
+  onSettled(() => {
+    if (!badges.owned) requestOwned();
+  });
+
+  return { chosenBadge, chosenCode, describer, owned, query, setChosenCode, setQuery, shownBadges, slots };
+};

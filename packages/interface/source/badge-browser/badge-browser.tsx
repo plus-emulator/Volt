@@ -1,13 +1,12 @@
-import type { Badge } from '@volt/world';
-import { createMemo, createSignal, Loading, onSettled, Show } from 'solid-js';
+import { Loading, Show } from 'solid-js';
 import type { BadgeControls } from '../badge-controls.ts';
-import { followSource } from '../follow-source.ts';
+import { OwnedBrowser } from '../inventory-panel/owned-browser.tsx';
 import type { NewThingsControls } from '../new-things-controls.ts';
 import styles from './badge-browser.module.css';
-import { BadgeGrid } from './badge-grid.tsx';
 import { BadgeCommands } from './badge-commands.tsx';
+import { BadgeGrid } from './badge-grid.tsx';
 import { BadgeSearch } from './badge-search.tsx';
-import { type BadgeQuery, findBadges } from './find-badges.ts';
+import { createBadgeChoice } from './create-badge-choice.ts';
 import { WornBadges } from './worn-badges.tsx';
 
 interface BadgeBrowserProps {
@@ -17,30 +16,34 @@ interface BadgeBrowserProps {
 }
 
 export const BadgeBrowser = (props: BadgeBrowserProps) => {
-  const { badges, loadDescriber, locateBadge, requestOwned } = props.controls;
-  const [query, setQuery] = createSignal<BadgeQuery>({ text: '', filter: 'everything' });
-  const [chosenCode, setChosenCode] = createSignal<string | undefined>();
-  const owned = followSource(badges, (source) => source.owned);
-  const slots = followSource(badges, (source) => source.findWorn(props.accountId));
-  const describer = createMemo(() => loadDescriber());
-  const isWorn = ({ code }: Badge): boolean => slots().some((badge) => badge?.code === code);
-  const shownBadges = createMemo(() =>
-    findBadges(owned() ?? [], query(), describer()).filter((badge) => !isWorn(badge)),
-  );
-  const chosenBadge = createMemo(() => owned()?.find(({ code }) => code === chosenCode()));
-
-  onSettled(() => {
-    if (!badges.owned) requestOwned();
-  });
+  const { chosenBadge, chosenCode, describer, owned, query, setChosenCode, setQuery, shownBadges, slots } =
+    createBadgeChoice(props);
 
   return (
     <div class={styles['frame']}>
-      <div class={styles['browser']}>
-        <div class={styles['worn']}>
-          <strong>You wear</strong>
-          <WornBadges slots={slots()} chosenCode={chosenCode()} locateBadge={locateBadge} onChoose={setChosenCode} />
-        </div>
-        <BadgeSearch query={query()} onChange={setQuery} />
+      <OwnedBrowser
+        search={<BadgeSearch query={query()} onChange={setQuery} />}
+        details={
+          <>
+            <div class={styles['worn']}>
+              <strong>Wearing</strong>
+              <WornBadges
+                slots={slots()}
+                chosenCode={chosenCode()}
+                locateBadge={props.controls.locateBadge}
+                onChoose={setChosenCode}
+              />
+            </div>
+            <div class={styles['chosen']}>
+              <Loading>
+                <Show when={chosenBadge()}>
+                  {(badge) => <BadgeCommands badge={badge()} slots={slots()} controls={props.controls} />}
+                </Show>
+              </Loading>
+            </div>
+          </>
+        }
+      >
         <div class={styles['badges']}>
           <Loading>
             <BadgeGrid
@@ -48,20 +51,13 @@ export const BadgeBrowser = (props: BadgeBrowserProps) => {
               chosenCode={chosenCode()}
               newThings={props.newThings}
               describe={describer()}
-              locateBadge={locateBadge}
+              locateBadge={props.controls.locateBadge}
               notice={owned() ? 'No badges found.' : 'Loading your badges…'}
               onChoose={setChosenCode}
             />
           </Loading>
         </div>
-        <div class={styles['details']}>
-          <Loading>
-            <Show when={chosenBadge()}>
-              {(badge) => <BadgeCommands badge={badge()} slots={slots()} controls={props.controls} />}
-            </Show>
-          </Loading>
-        </div>
-      </div>
+      </OwnedBrowser>
     </div>
   );
 };

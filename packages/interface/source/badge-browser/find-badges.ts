@@ -1,30 +1,22 @@
 import type { Badge, BadgeRarity } from '@volt/world';
 import type { BadgeDescriber } from '../badge-controls.ts';
 
-export type BadgeFilter = 'everything' | 'achievements' | 'others' | BadgeRarity;
-
 export interface BadgeQuery {
   readonly text: string;
-  readonly filter: BadgeFilter;
+  readonly kind: 'all' | 'normal' | 'achievement';
+  readonly rarity: 'all' | BadgeRarity;
 }
 
 const ACHIEVEMENT_PREFIX = 'ACH_';
 
-const isKept = ({ code, rarity }: Badge, filter: BadgeFilter): boolean => {
-  if (filter === 'everything') return true;
-  if (filter === 'achievements') return code.startsWith(ACHIEVEMENT_PREFIX);
-  if (filter === 'others') return !code.startsWith(ACHIEVEMENT_PREFIX);
-  return rarity === filter;
+const isKept = ({ code, rarity }: Badge, query: BadgeQuery): boolean => {
+  const kind = code.startsWith(ACHIEVEMENT_PREFIX) ? 'achievement' : 'normal';
+  return (query.kind === 'all' || query.kind === kind) && (query.rarity === 'all' || query.rarity === rarity);
 };
 
-export const findBadges = (
-  badges: readonly Badge[],
-  { filter, text }: BadgeQuery,
-  describe: BadgeDescriber,
-): readonly Badge[] => {
-  const wantedText = text.trim().toLowerCase();
+export const findBadges = (badges: readonly Badge[], query: BadgeQuery, describe: BadgeDescriber): readonly Badge[] => {
+  const wantedText = query.text.trim().toLowerCase();
   return badges.filter(
-    (badge) =>
-      isKept(badge, filter) && `${describe(badge.code).title} ${badge.code}`.toLowerCase().includes(wantedText),
+    (badge) => isKept(badge, query) && `${describe(badge.code).title} ${badge.code}`.toLowerCase().includes(wantedText),
   );
 };
