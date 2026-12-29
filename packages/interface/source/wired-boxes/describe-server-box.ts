@@ -48,6 +48,19 @@ const CATEGORIES: Readonly<Record<ServerForm['kind'], WiredCategory>> = {
   trigger: 'trigger',
 };
 
+const SLOT_COUNT = 64;
+
+const isSlot = (value: unknown): value is number =>
+  Number.isInteger(value) && isNumber(value) && value >= 0 && value < SLOT_COUNT;
+
+const readForms = (forms: string): unknown => {
+  try {
+    return JSON.parse(forms);
+  } catch {
+    return undefined;
+  }
+};
+
 const isServerForm = isRecordOf<ServerForm>({
   kind: isOneOf('effect', 'condition', 'trigger'),
   code: isNumber,
@@ -56,7 +69,7 @@ const isServerForm = isRecordOf<ServerForm>({
     isRecordOf<ServerField>({
       type: isOneOf('check', 'choice', 'delay', 'furni', 'furniSource', 'number', 'team', 'text', 'userSource'),
       label: isText,
-      slot: isMissingOr(isNumber),
+      slot: isMissingOr(isSlot),
       min: isMissingOr(isNumber),
       max: isMissingOr(isNumber),
       default: isMissingOr(isNumber),
@@ -80,7 +93,7 @@ const FIELD_MAKERS: Readonly<Partial<Record<FieldType, (field: Required<ServerFi
 
 const findForm = (forms: string, { category, code }: WiredBox): ServerForm | undefined => {
   if (forms === '') return undefined;
-  const list: unknown = JSON.parse(forms);
+  const list = readForms(forms);
   return isFormList(list)
     ? list.editors.filter(isServerForm).find((form) => form.code === code && CATEGORIES[form.kind] === category)
     : undefined;
