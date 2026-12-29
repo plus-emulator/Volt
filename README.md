@@ -20,7 +20,7 @@ pnpm dev
 - `apps/hotel` starts the client.
 - `packages/interface` holds the Solid panels, one folder per feature.
 - `packages/scene` and `packages/webgl` decide what a room shows and draw it.
-- `plugins` holds the official plugins, and `packages/plugin-api` is what a plugin may use.
+- `plugins` holds the official plugins, and `packages/plugin-api` is what a plugin may use. [Write a plugin](docs/plugins.md) shows how to make one.
 - `tools/code-rules` holds the rules that ordinary linters do not have.
 - `docs/decisions` explains choices that code cannot.
 
