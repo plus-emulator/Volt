@@ -1,15 +1,12 @@
 @layer components {
   .viewport {
     block-size: 100%;
+    overflow-anchor: none;
     overflow-y: auto;
     scrollbar-gutter: stable;
   }
 
   .row {
     display: flow-root;
-  }
-
-  .space {
-    overflow-anchor: none;
   }
 }

@@ -4,6 +4,7 @@ import type { VirtualListProps } from './virtual-list.tsx';
 interface ListLayout {
   readonly keyOf: (position: number) => unknown;
   readonly findTop: (position: number) => number;
+  readonly rowTops: Accessor<readonly number[]>;
   readonly findFirstRow: (top: number) => number;
   readonly viewportHeight: Accessor<number>;
   readonly viewport: Accessor<HTMLElement | undefined>;
@@ -29,6 +30,14 @@ export const followPlace = (
     return position ?? anchor.position;
   };
   const end = (): void => viewport()?.scrollTo(0, findTop(count()));
+  const keepAnchor = (tops: readonly number[], formerTops: readonly number[]): void => {
+    if (keyOf(anchor.position) !== anchor.key) {
+      viewport()?.scrollTo(0, findTop(findAnchor()) + anchor.offset);
+      return;
+    }
+    const shift = (tops[anchor.position] ?? 0) - (formerTops[anchor.position] ?? 0);
+    if (shift !== 0) viewport()?.scrollBy(0, shift);
+  };
 
   onSettled(() => {
     if (props.firstPosition < count() - 1) {
@@ -40,16 +49,15 @@ export const followPlace = (
     end();
   });
   createEffect(
-    () => ({ lastKey: keyOf(count() - 1), height: findTop(count()) }),
-    ({ lastKey }, before) => {
+    () => ({ lastKey: keyOf(count() - 1), tops: layout.rowTops() }),
+    ({ lastKey, tops }, before) => {
       const isOwnReply = before !== undefined && lastKey !== before.lastKey && props.isLastRowOwn;
       if (isOwnReply) anchor = { ...anchor, isAtEnd: true };
       if (anchor.isAtEnd) {
         end();
         return;
       }
-      if (keyOf(anchor.position) === anchor.key) return;
-      viewport()?.scrollTo(0, findTop(findAnchor()) + anchor.offset);
+      keepAnchor(tops, before?.tops ?? tops);
     },
   );
   return rememberAnchor;

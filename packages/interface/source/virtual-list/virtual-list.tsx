@@ -50,6 +50,7 @@ export const VirtualList = (props: VirtualListProps) => {
   const rememberAnchor = followPlace(props, {
     keyOf,
     findTop,
+    rowTops,
     findFirstRow,
     viewportHeight,
     viewport,
