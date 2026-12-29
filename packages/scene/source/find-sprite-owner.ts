@@ -10,7 +10,7 @@ export const isOpaque = ({ sheet, x: left, y: top }: Frame, x: number, y: number
   return (sheet.palette[colorIndex] ?? 0) >>> ALPHA_SHIFT >= HALF_OPAQUE;
 };
 
-const hasOpaquePixel = ({ x, y }: Point, image: SpriteImage): boolean => {
+const hasOpaquePixel = (x: number, y: number, image: SpriteImage): boolean => {
   const { frame, isFlipped, offsetX, offsetY } = image;
   const column = Math.floor(x - offsetX);
   const row = Math.floor(y - offsetY);
@@ -18,11 +18,18 @@ const hasOpaquePixel = ({ x, y }: Point, image: SpriteImage): boolean => {
   return isOpaque(frame, isFlipped ? frame.width - 1 - column : column, row);
 };
 
-const findOwner = (sprites: readonly Sprite[], point: Point): SpriteOwner | undefined =>
-  sprites.findLast(({ images, owner, x, y }) => {
-    const spritePoint = { x: point.x - x, y: point.y - y };
-    return owner !== undefined && images.some((image) => hasOpaquePixel(spritePoint, image));
-  })?.owner;
+const isHit = ({ images, x, y }: Sprite, point: Point): boolean => {
+  for (const image of images) if (hasOpaquePixel(point.x - x, point.y - y, image)) return true;
+  return false;
+};
+
+const findOwner = (sprites: readonly Sprite[], point: Point): SpriteOwner | undefined => {
+  for (let index = sprites.length - 1; index >= 0; index -= 1) {
+    const sprite = sprites[index];
+    if (sprite?.owner && isHit(sprite, point)) return sprite.owner;
+  }
+  return undefined;
+};
 
 const isCovered = (point: Point, { across, down, origin }: Surface): boolean => {
   const area = across.x * down.y - across.y * down.x;
@@ -34,7 +41,8 @@ const isCovered = (point: Point, { across, down, origin }: Surface): boolean => 
 };
 
 export const findSpriteOwner = (layers: readonly SceneLayer[], point: Point): SpriteOwner | undefined => {
-  for (const { sprites, surfaces } of layers.toReversed()) {
+  for (let index = layers.length - 1; index >= 0; index -= 1) {
+    const { sprites, surfaces } = layers[index] ?? { sprites: [], surfaces: [] };
     const owner = findOwner(sprites, point);
     if (owner || surfaces.some((surface) => isCovered(point, surface))) return owner;
   }
