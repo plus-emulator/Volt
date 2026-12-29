@@ -11,7 +11,7 @@
     cursor: pointer;
 
     &[data-alarming] {
-      color: var(--color-alert);
+      color: var(--color-alert-text);
       font-weight: bold;
     }
 

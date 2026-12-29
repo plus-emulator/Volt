@@ -80,6 +80,6 @@
 
   .refusal {
     display: block;
-    color: var(--color-alert);
+    color: var(--color-alert-text);
   }
 }
