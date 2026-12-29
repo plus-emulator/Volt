@@ -3,7 +3,7 @@ import { createMemo, createSignal, Show } from 'solid-js';
 import { followUnreadCounts } from '../follow-unread-counts.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
-import { arrangeFriends, findCategoryIds, OFFLINE_CATEGORY } from './arrange-friends.ts';
+import { arrangeFriends, findFriends, OFFLINE_CATEGORY, sortFriends } from './arrange-friends.ts';
 import { FriendListEntry } from './friend-list-entry.tsx';
 import { FriendListFooter } from './friend-list-footer.tsx';
 import styles from './friend-list.module.css';
@@ -31,14 +31,15 @@ export const FriendList = (props: FriendListProps) => {
   const [foldedIds, setFoldedIds] = createSignal(listFirstFoldedIds(friends));
   const [chosenIds, setChosenIds] = createSignal<ReadonlySet<number>>(new Set());
   const countUnread = followUnreadCounts(conversations);
+  const sortedFriends = createMemo(() => sortFriends(props.friendsById));
+  const foundFriends = createMemo(() => findFriends(sortedFriends(), searchText()));
   const entries = createMemo(() =>
-    arrangeFriends(props.friendsById, {
+    arrangeFriends(foundFriends(), {
       categories: props.categories,
       foldedIds: foldedIds(),
       searchText: searchText(),
     }),
   );
-  const findShownIds = (categoryId: number) => findCategoryIds(props.friendsById, searchText(), categoryId);
   const chosenFriends = () => [...chosenIds()].flatMap((friendId) => props.friendsById.get(friendId) ?? []);
 
   return (
@@ -54,8 +55,7 @@ export const FriendList = (props: FriendListProps) => {
                 {...props}
                 entry={entry()}
                 chosenIds={chosenIds()}
-                hasCategoryChosen={(categoryId) => chosenIds().isSupersetOf(findShownIds(categoryId))}
-                onChooseCategory={(categoryId) => setChosenIds((ids) => toggleAll(ids, findShownIds(categoryId)))}
+                onChooseCategory={(friendIds) => setChosenIds((ids) => toggleAll(ids, friendIds))}
                 countUnread={countUnread}
                 onChoose={(friendId) => setChosenIds((ids) => toggle(ids, friendId))}
                 onFold={(categoryId) => setFoldedIds((ids) => toggle(ids, categoryId))}

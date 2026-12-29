@@ -5,6 +5,7 @@ export interface FriendHeading {
   readonly categoryId: number;
   readonly name: string;
   readonly friendCount: number;
+  readonly friendIds: ReadonlySet<number>;
   readonly isFolded: boolean;
 }
 
@@ -20,33 +21,26 @@ export const OFFLINE_CATEGORY: FriendCategory = { id: -1, name: 'Offline Friends
 
 const UNSORTED: FriendCategory = { id: 0, name: 'Friends' };
 
-const findFriends = (friendsById: ReadonlyMap<number, Friend>, searchText: string): readonly Friend[] => {
+export const sortFriends = (friendsById: ReadonlyMap<number, Friend>): readonly Friend[] =>
+  [...friendsById.values()].toSorted(compareNames);
+
+export const findFriends = (sortedFriends: readonly Friend[], searchText: string): readonly Friend[] => {
   const wantedText = searchText.trim().toLowerCase();
-  return [...friendsById.values()].filter(({ name }) => name.toLowerCase().includes(wantedText));
+  return sortedFriends.filter(({ name }) => name.toLowerCase().includes(wantedText));
 };
 
 const readCategoryId = ({ categoryId, isOnline }: Friend): number => (isOnline ? categoryId : OFFLINE_CATEGORY.id);
 
-export const findCategoryIds = (
-  friendsById: ReadonlyMap<number, Friend>,
-  searchText: string,
-  categoryId: number,
-): ReadonlySet<number> =>
-  new Set(
-    findFriends(friendsById, searchText)
-      .filter((friend) => readCategoryId(friend) === categoryId)
-      .map(({ id }) => id),
-  );
-
 export const arrangeFriends = (
-  friendsById: ReadonlyMap<number, Friend>,
+  foundFriends: readonly Friend[],
   { categories, foldedIds, searchText }: FriendArrangement,
 ): readonly FriendEntry[] => {
-  const friendsByCategory = Map.groupBy(findFriends(friendsById, searchText).toSorted(compareNames), readCategoryId);
+  const friendsByCategory = Map.groupBy(foundFriends, readCategoryId);
   return [UNSORTED, ...categories, OFFLINE_CATEGORY].flatMap(({ id, name }): readonly FriendEntry[] => {
     const friends = friendsByCategory.get(id) ?? [];
     const isFolded = searchText.trim() === '' && foldedIds.has(id);
-    const heading = { categoryId: id, name, friendCount: friends.length, isFolded };
+    const friendIds = new Set(friends.map((friend) => friend.id));
+    const heading = { categoryId: id, name, friendCount: friends.length, friendIds, isFolded };
     return isFolded ? [heading] : [heading, ...friends];
   });
 };

@@ -9,8 +9,7 @@ interface FriendListEntryProps {
   readonly controls: FriendsControls;
   readonly entry: FriendEntry;
   readonly chosenIds: ReadonlySet<number>;
-  readonly hasCategoryChosen: (categoryId: number) => boolean;
-  readonly onChooseCategory: (categoryId: number) => void;
+  readonly onChooseCategory: (friendIds: ReadonlySet<number>) => void;
   readonly countUnread: (friendId: number) => number;
   readonly onChoose: (friendId: number) => void;
   readonly onFold: (categoryId: number) => void;
@@ -27,9 +26,9 @@ export const FriendListEntry = (props: FriendListEntryProps) => (
       {(heading) => (
         <FriendGroupHeading
           heading={heading()}
-          hasEveryoneChosen={props.hasCategoryChosen(heading().categoryId)}
+          hasEveryoneChosen={props.chosenIds.isSupersetOf(heading().friendIds)}
           onFold={() => props.onFold(heading().categoryId)}
-          onChooseEveryone={() => props.onChooseCategory(heading().categoryId)}
+          onChooseEveryone={() => props.onChooseCategory(heading().friendIds)}
         />
       )}
     </Show>
