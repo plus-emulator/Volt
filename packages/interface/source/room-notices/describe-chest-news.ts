@@ -43,10 +43,17 @@ const OFFER_REFUSALS: ReadonlyMap<number, string> = new Map([
   [1, 'You can give 500 pieces of furniture at most.'],
 ]);
 
+const SANDBOX_MESSAGES: ReadonlyMap<number, string> = new Map([
+  [0, 'The furniture is in your inventory.'],
+  [1, 'You may not give yourself furniture.'],
+  [2, 'The hotel cannot give you this furniture.'],
+]);
+
 const CODED_MESSAGES = {
   transactionFailed: FAILURE_MESSAGES,
   upgraded: UPGRADE_MESSAGES,
   offerRefused: OFFER_REFUSALS,
+  sandboxAnswered: SANDBOX_MESSAGES,
 };
 
 const PLAIN_MESSAGES = {

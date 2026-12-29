@@ -1959,3 +1959,35 @@ export const encodeOpenContract = (packet: { readonly furnitureId: number }): Ui
 
 export const encodeSaveContract = (packet: { readonly contract: WiredContract }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(933).writeWith(writeWiredContract, packet.contract).finish();
+
+export const encodeRequestRoomTransactions = (packet: {
+  readonly pageSize: number;
+  readonly pageNumber: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3716).writeInteger(packet.pageSize).writeInteger(packet.pageNumber).finish();
+
+export const encodeRequestChestTransactions = (packet: {
+  readonly furnitureId: number;
+  readonly pageSize: number;
+  readonly pageNumber: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2236)
+    .writeInteger(packet.furnitureId)
+    .writeInteger(packet.pageSize)
+    .writeInteger(packet.pageNumber)
+    .finish();
+
+export const encodeRequestSandboxFurniture = (packet: {
+  readonly isWall: boolean;
+  readonly typeId: number;
+  readonly posterId: string;
+  readonly amount: number;
+  readonly reason: string;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1377)
+    .writeBoolean(packet.isWall)
+    .writeInteger(packet.typeId)
+    .writeString(packet.posterId)
+    .writeInteger(packet.amount)
+    .writeString(packet.reason)
+    .finish();

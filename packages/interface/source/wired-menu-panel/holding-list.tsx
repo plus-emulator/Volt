@@ -2,7 +2,7 @@ import { createEffect, createSignal, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { PageTurner } from '../page-turner/page-turner.tsx';
 import { SelectField, type SelectOption } from '../select-field/select-field.tsx';
-import { countPages } from './count-pages.ts';
+import { countPages } from '../count-pages.ts';
 import { describeRefusal } from './describe-refusal.ts';
 import { HoldingRows } from './holding-rows.tsx';
 import type { VariablePageProps } from './variable-page-props.ts';

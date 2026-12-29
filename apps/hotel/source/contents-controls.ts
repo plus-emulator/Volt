@@ -28,11 +28,11 @@ export const createPaletteLoader =
 export const createContentsControls = (sources: ContentsSources): ContentsControls => {
   const { catalogue, figure, openPanel, room, scene, session, user } = sources;
   const { names } = sources.artSources;
-  const { contents, furniture, furnitureSettings, workbench } = session;
+  const { contents, furniture, furnitureSettings } = session;
   return {
     contents: contents.contents,
     settings: furnitureSettings,
-    workbench,
+    workbench: contents.workbench,
     writeNote: contents.writeNote,
     removeNote: contents.removeNote,
     switchMoodLight: contents.switchMoodLight,

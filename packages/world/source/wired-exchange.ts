@@ -53,6 +53,25 @@ export interface TransactionReward {
   readonly isShownAtOnce: boolean;
 }
 
+export interface WiredTransaction {
+  readonly id: number;
+  readonly origin: number;
+  readonly playerName: string;
+  readonly happenedAt: number;
+  readonly takenFurniture: number;
+  readonly storedFurniture: number;
+  readonly takenCredits: number;
+  readonly storedCredits: number;
+}
+
+export interface TransactionPage {
+  readonly chestId: number | undefined;
+  readonly total: number;
+  readonly pageNumber: number;
+  readonly pageSize: number;
+  readonly transactions: readonly WiredTransaction[];
+}
+
 export const MOST_PAYMENTS = 3;
 export const MOST_PARTS = 5;
 export const MOST_FURNITURE_IN_PART = 500;

@@ -779,6 +779,22 @@ export interface PlayerHolding {
   readonly changedAtText: string;
 }
 
+export interface Transaction {
+  readonly id: number;
+  readonly roomId: number;
+  readonly origin: number;
+  readonly note: string;
+  readonly accountId: number;
+  readonly playerName: string;
+  readonly happenedAt: number;
+  readonly time: string;
+  readonly chestCount: number;
+  readonly takenFurniture: number;
+  readonly storedFurniture: number;
+  readonly takenCredits: number;
+  readonly storedCredits: number;
+}
+
 export interface LoginAcceptedPacket {
   readonly kind: 'loginAccepted';
   readonly accountId: number;
@@ -3146,6 +3162,21 @@ export interface ContractAnsweredPacket {
   readonly problem: string;
 }
 
+export interface TransactionsListedPacket {
+  readonly kind: 'transactionsListed';
+  readonly scope: number;
+  readonly scopeId: number;
+  readonly total: number;
+  readonly pageNumber: number;
+  readonly pageSize: number;
+  readonly transactions: readonly Transaction[];
+}
+
+export interface SandboxFurnitureAnsweredPacket {
+  readonly kind: 'sandboxFurnitureAnswered';
+  readonly result: number;
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -3475,4 +3506,6 @@ export type IncomingPacket =
   | WiredOfferRefusedPacket
   | ContractOfferedPacket
   | ContractShownPacket
-  | ContractAnsweredPacket;
+  | ContractAnsweredPacket
+  | TransactionsListedPacket
+  | SandboxFurnitureAnsweredPacket;

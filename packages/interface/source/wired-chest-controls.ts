@@ -25,6 +25,8 @@ interface WiredChestCommands {
   readonly changeNotices: (furnitureId: number, notices: ChestNotices) => void;
   readonly upgrade: (furnitureId: number, steps: number) => void;
   readonly lockAll: (isLocked: boolean, isForEveryone: boolean) => void;
+  readonly requestTransactions: (chestId: number | undefined, pageNumber: number) => void;
+  readonly requestSandboxFurniture: (type: FurnitureType, amount: number) => void;
 }
 
 interface WiredTradeCommands {

@@ -123,6 +123,7 @@ import type {
   HolderValue,
   Holding,
   PlayerHolding,
+  Transaction,
   IncomingPacket,
 } from './incoming-packets.ts';
 
@@ -869,6 +870,22 @@ const readPlayerHolding = (reader: PacketReader): PlayerHolding => ({
   createdAtText: reader.readString(),
   changedAt: reader.readLong(),
   changedAtText: reader.readString(),
+});
+
+const readTransaction = (reader: PacketReader): Transaction => ({
+  id: reader.readLong(),
+  roomId: reader.readInteger(),
+  origin: reader.readInteger(),
+  note: reader.readString(),
+  accountId: reader.readInteger(),
+  playerName: reader.readString(),
+  happenedAt: reader.readLong(),
+  time: reader.readString(),
+  chestCount: reader.readInteger(),
+  takenFurniture: reader.readInteger(),
+  storedFurniture: reader.readInteger(),
+  takenCredits: reader.readInteger(),
+  storedCredits: reader.readInteger(),
 });
 
 type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
@@ -3216,5 +3233,20 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
         problem: reader.readString(),
       }),
     ],
+
+    [
+      1873,
+      (reader) => ({
+        kind: 'transactionsListed',
+        scope: reader.readInteger(),
+        scopeId: reader.readLong(),
+        total: reader.readInteger(),
+        pageNumber: reader.readInteger(),
+        pageSize: reader.readInteger(),
+        transactions: reader.readList(readTransaction),
+      }),
+    ],
+
+    [198, (reader) => ({ kind: 'sandboxFurnitureAnswered', result: reader.readInteger() })],
   ],
 );

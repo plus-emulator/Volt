@@ -2,7 +2,7 @@ import { hasLostFurniture } from './furniture-loss.ts';
 import type { Inventory } from './inventory.ts';
 import type { Room } from './room.ts';
 import { RoomContent } from './room-content.ts';
-import type { TransactionReward, WiredContract, WiredTrade } from './wired-exchange.ts';
+import type { TransactionPage, TransactionReward, WiredContract, WiredTrade } from './wired-exchange.ts';
 
 export type OpenChest =
   | { readonly kind: 'credits'; readonly furnitureId: number; readonly credits: number }
@@ -12,7 +12,7 @@ export type TransactionKind = 'deposit' | 'withdrawal' | 'payment' | 'trade';
 
 export type ChestNews =
   | { readonly kind: 'settingsSaved' | 'contractSaved' | 'contractRefused' }
-  | { readonly kind: 'upgraded' | 'transactionFailed' | 'offerRefused'; readonly code: number }
+  | { readonly kind: 'upgraded' | 'transactionFailed' | 'offerRefused' | 'sandboxAnswered'; readonly code: number }
   | { readonly kind: 'transactionCompleted'; readonly transaction: TransactionKind }
   | { readonly kind: 'rewarded'; readonly reward: TransactionReward };
 
@@ -21,6 +21,7 @@ interface WiredChestsContent {
   readonly trade: WiredTrade | undefined;
   readonly contract: WiredContract | undefined;
   readonly shownReward: TransactionReward | undefined;
+  readonly transactions: TransactionPage;
   readonly news: ChestNews;
 }
 

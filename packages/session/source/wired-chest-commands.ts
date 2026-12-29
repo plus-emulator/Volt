@@ -6,6 +6,9 @@ import {
   encodeEmptyChest,
   encodeLockChests,
   encodeOpenChest,
+  encodeRequestChestTransactions,
+  encodeRequestRoomTransactions,
+  encodeRequestSandboxFurniture,
   encodeStartDeposit,
   encodeUpgradeChest,
   encodeWithdrawChestCredits,
@@ -14,6 +17,8 @@ import {
 } from '@volt/protocol';
 import type { ChestDisplay, ChestNotices, ChestSafety, FurnitureType, WiredChests } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
+
+const TRANSACTIONS_PAGE_SIZE = 50;
 
 export class WiredChestCommands {
   readonly chests: WiredChests;
@@ -59,4 +64,16 @@ export class WiredChestCommands {
 
   readonly lockAll = (isLocked: boolean, isForEveryone: boolean): void =>
     this.#send(encodeLockChests({ isLocked, isForEveryone }));
+
+  readonly requestTransactions = (chestId: number | undefined, pageNumber: number): void => {
+    const page = { pageSize: TRANSACTIONS_PAGE_SIZE, pageNumber };
+    this.#send(
+      chestId === undefined
+        ? encodeRequestRoomTransactions(page)
+        : encodeRequestChestTransactions({ ...page, furnitureId: chestId }),
+    );
+  };
+
+  readonly requestSandboxFurniture = ({ kind, ...type }: FurnitureType, amount: number): void =>
+    this.#send(encodeRequestSandboxFurniture({ ...type, isWall: kind === 'wall', amount, reason: '' }));
 }

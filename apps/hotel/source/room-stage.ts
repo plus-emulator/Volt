@@ -103,13 +103,7 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
     select: (owner) => selection.select(owner),
   });
   return {
-    building: createBuildingControls({
-      ...sources,
-      builder,
-      user,
-      names: artSources.names,
-      loadFurniturePainter: createPainterLoader(art),
-    }),
+    building: createBuildingControls({ ...sources, builder, user, loadFurniturePainter: createPainterLoader(art) }),
     followLink,
     openPanel,
     panelRequest,

@@ -55,11 +55,18 @@ const createSafetyWorld = (): Pick<HotelWorld, 'blockList' | 'quizzes' | 'report
   reports: new Reports(),
 });
 
+const createWiredWorld = (room: Room): Pick<HotelWorld, 'wired' | 'wiredChests' | 'wiredMenu'> => ({
+  wired: new Wired(room),
+  wiredChests: new WiredChests(room),
+  wiredMenu: new WiredMenu(room),
+});
+
 export const createHotelWorld = (): HotelWorld => {
   const player = new Player();
   const room = new Room();
   return {
     ...createSafetyWorld(),
+    ...createWiredWorld(room),
     announcements: new Announcements(),
     badges: new Badges(),
     camera: new Camera(room),
@@ -101,8 +108,5 @@ export const createHotelWorld = (): HotelWorld => {
     trade: new Trade(player),
     videoScreen: new VideoScreen(room),
     warehouse: new Warehouse(),
-    wired: new Wired(room),
-    wiredChests: new WiredChests(room),
-    wiredMenu: new WiredMenu(room),
   };
 };

@@ -17,8 +17,6 @@ import {
 } from './room-change.ts';
 import { StackingMap } from './stacking-map.ts';
 
-const OWNER_RIGHTS = 4;
-
 type RoomListener = (change: RoomChange) => void;
 
 export class Room {
@@ -64,10 +62,6 @@ export class Room {
 
   get canBuild(): boolean {
     return this.#rightsLevel > 0;
-  }
-
-  get isOwner(): boolean {
-    return this.#rightsLevel >= OWNER_RIGHTS;
   }
 
   get policies(): RoomPolicies {

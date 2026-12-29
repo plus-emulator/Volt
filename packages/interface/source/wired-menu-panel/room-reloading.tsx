@@ -1,3 +1,4 @@
+import { isRoomOwner } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
 import { ButtonRow } from '../button-row/button-row.tsx';
 import { followSource } from '../follow-source.ts';
@@ -19,7 +20,7 @@ const QUESTIONS: Readonly<Record<Reloading, string>> = {
 export const RoomReloading = (props: RoomReloadingProps) => {
   const { commands, room, wired } = props.controls;
   const canChange = followSource(wired, (source) => source.canChange);
-  const isOwner = followSource(room, (source) => source.isOwner);
+  const isOwner = followSource(room, isRoomOwner);
   const [asked, setAsked] = createSignal<Reloading>();
   const confirm = (reloading: Reloading): void => {
     setAsked(undefined);

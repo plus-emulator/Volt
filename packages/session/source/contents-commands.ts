@@ -19,6 +19,7 @@ import type { FriendLockContent, FurnitureContents, MoodLightPreset, NoteContent
 import { SURFACES_COVERAGE } from './apply-contents-packet.ts';
 import type { HotelWorld } from './hotel-world.ts';
 import type { PacketSender } from './packet-sender.ts';
+import { WorkbenchCommands } from './workbench-commands.ts';
 
 const EVERYTHING_COVERAGE = 1;
 const COLOR_DIGITS = 6;
@@ -30,11 +31,13 @@ const writeColor = (color: number): string => `#${color.toString(16).padStart(CO
 export class ContentsCommands {
   readonly contents: FurnitureContents;
   readonly videoScreen: VideoScreen;
+  readonly workbench: WorkbenchCommands;
   readonly #send: PacketSender;
 
   constructor({ contents, videoScreen }: Pick<HotelWorld, 'contents' | 'videoScreen'>, send: PacketSender) {
     this.contents = contents;
     this.videoScreen = videoScreen;
+    this.workbench = new WorkbenchCommands(contents, send);
     this.#send = send;
   }
 

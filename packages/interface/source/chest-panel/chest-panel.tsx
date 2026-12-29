@@ -1,9 +1,10 @@
-import { findChestRights, type OpenChest, readChestSettings } from '@volt/world';
+import { findChestRights, isRoomOwner, type OpenChest, readChestSettings } from '@volt/world';
 import { createMemo, createSignal, Match, Show, Switch } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { SelectOption } from '../select-field/select-field.tsx';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
+import { TransactionLog } from '../transaction-log/transaction-log.tsx';
 import type { WiredChestControls } from '../wired-chest-controls.ts';
 import { ChestCapacity } from './chest-capacity.tsx';
 import { ChestContents } from './chest-contents.tsx';
@@ -16,10 +17,11 @@ interface ChestPanelProps {
   readonly chest: OpenChest;
 }
 
-type Page = 'contents' | 'settings' | 'capacity' | 'notices';
+type Page = 'contents' | 'log' | 'settings' | 'capacity' | 'notices';
 
+const CONTENTS_PAGE: SelectOption<Page> = { value: 'contents', title: 'Contents' };
+const LOG_PAGE: SelectOption<Page> = { value: 'log', title: 'Log' };
 const OWNER_PAGES: readonly SelectOption<Page>[] = [
-  { value: 'contents', title: 'Contents' },
   { value: 'settings', title: 'Settings' },
   { value: 'capacity', title: 'Capacity' },
   { value: 'notices', title: 'Notices' },
@@ -36,25 +38,34 @@ export const ChestPanel = (props: ChestPanelProps) => {
   const { commands, player, room, wired } = props.controls;
   const [page, setPage] = createSignal<Page>('contents');
   const furniture = followSource(room, ({ floorFurniture }) => floorFurniture.get(props.chest.furnitureId));
-  const isRoomOwner = followSource(room, (source) => source.isOwner);
+  const ownsRoom = followSource(room, isRoomOwner);
   const canChangeWired = followSource(wired, (source) => source.canChange);
   const settings = createMemo(() => readChestSettings(furniture()?.properties ?? NO_PROPERTIES));
   const rights = createMemo(() =>
     findChestRights(settings(), {
       isChestOwner: furniture()?.ownerId === player.details?.id,
-      isRoomOwner: isRoomOwner(),
+      isRoomOwner: ownsRoom(),
       canChangeWired: canChangeWired(),
     }),
   );
+  const canReadWired = followSource(wired, (source) => source.canRead);
+  const pages = () => [
+    CONTENTS_PAGE,
+    ...(rights().canManage ? OWNER_PAGES : []),
+    ...(canReadWired() ? [LOG_PAGE] : []),
+  ];
   return (
     <Panel title={settings().name || CHEST_TITLES[props.chest.kind]} onClose={commands.close}>
       <div class={styles['chest']}>
-        <Show when={rights().canManage}>
-          <TabBar tabs={OWNER_PAGES} chosen={page()} onChoose={setPage} />
+        <Show when={pages().length > 1}>
+          <TabBar tabs={pages()} chosen={page()} onChoose={setPage} />
         </Show>
         <Switch>
           <Match when={page() === 'contents'}>
             <ChestContents {...props} settings={settings()} rights={rights()} />
+          </Match>
+          <Match when={page() === 'log'}>
+            <TransactionLog controls={props.controls} chestId={props.chest.furnitureId} />
           </Match>
           <Match when={page() === 'settings'}>
             <ChestSettingsForm {...props} settings={settings()} rights={rights()} />

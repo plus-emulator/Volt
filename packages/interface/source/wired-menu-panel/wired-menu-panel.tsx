@@ -18,6 +18,7 @@ const MonitorPage = lazy(() => import('./monitor-page.tsx'), { export: 'MonitorP
 const RoomLogPage = lazy(() => import('./room-log-page.tsx'), { export: 'RoomLogPage' });
 const VariablesPage = lazy(() => import('./variables-page.tsx'), { export: 'VariablesPage' });
 const InspectionPage = lazy(() => import('./inspection-page.tsx'), { export: 'InspectionPage' });
+const ChestsPage = lazy(() => import('./chests-page.tsx'), { export: 'ChestsPage' });
 const RoomSettingsPage = lazy(() => import('./room-settings-page.tsx'), { export: 'RoomSettingsPage' });
 
 const PAGES: readonly SelectOption<Component<WiredPageProps>>[] = [
@@ -25,6 +26,7 @@ const PAGES: readonly SelectOption<Component<WiredPageProps>>[] = [
   { title: 'Log', value: RoomLogPage },
   { title: 'Variables', value: VariablesPage },
   { title: 'Inspect', value: InspectionPage },
+  { title: 'Chests', value: ChestsPage },
   { title: 'Settings', value: RoomSettingsPage },
 ];
 

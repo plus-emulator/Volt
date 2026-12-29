@@ -18,9 +18,10 @@ const LID_MODES: readonly SelectOption<number>[] = [
 ];
 
 export const ChestSettingsForm = (props: ChestPageProps) => {
-  const [draft, setDraft] = createSignal<ChestDisplay>(() => props.settings);
+  const [changes, setChanges] = createSignal<Partial<ChestDisplay>>({});
+  const draft = (): ChestDisplay => ({ ...props.settings, ...changes() });
   const change = (wanted: Partial<ChestDisplay>): void => {
-    setDraft((previous) => ({ ...previous, ...wanted }));
+    setChanges((previous) => ({ ...previous, ...wanted }));
   };
   const save = (isWired: boolean): void =>
     props.controls.commands.changeSettings(props.chest.furnitureId, { ...draft(), isWired });

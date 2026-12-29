@@ -10,6 +10,7 @@ const TRANSACTIONS: Readonly<Record<number, TransactionKind>> = {
   4: 'trade',
 };
 const NOBODY = 0;
+const ONE_CHEST = 0;
 
 const findStored = ({ content: { chest } }: WiredChests, furnitureId: number): Inventory | undefined =>
   chest?.kind === 'furniture' && chest.furnitureId === furnitureId ? chest.stored : undefined;
@@ -64,6 +65,11 @@ const WIRED_CHESTS_PACKET_APPLIERS: PacketAppliers<WiredChests> = {
   wiredTradeCancelled: (chests, { reason }) =>
     chests.show({ trade: undefined, news: { kind: 'transactionFailed', code: reason } }),
   wiredOfferRefused: (chests, { reason }) => chests.show({ news: { kind: 'offerRefused', code: reason } }),
+  transactionsListed: (chests, { pageNumber, pageSize, scope, scopeId, total, transactions }) =>
+    chests.show({
+      transactions: { chestId: scope === ONE_CHEST ? scopeId : undefined, total, pageNumber, pageSize, transactions },
+    }),
+  sandboxFurnitureAnswered: (chests, { result }) => chests.show({ news: { kind: 'sandboxAnswered', code: result } }),
   contractShown: (chests, { contract }) => chests.show({ contract }),
   contractAnswered: (chests, { isSaved }) =>
     chests.show(

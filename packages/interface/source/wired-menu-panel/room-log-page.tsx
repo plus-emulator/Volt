@@ -2,7 +2,7 @@ import { createEffect, createSignal, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { PageTurner } from '../page-turner/page-turner.tsx';
 import type { RoomLogSearch } from '../wired-menu-controls.ts';
-import { countPages } from './count-pages.ts';
+import { countPages } from '../count-pages.ts';
 import { RoomLogFilters } from './room-log-filters.tsx';
 import { RoomLogLines } from './room-log-lines.tsx';
 import styles from './wired-menu-panel.module.css';

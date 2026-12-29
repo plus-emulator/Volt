@@ -1,4 +1,4 @@
-import type { WiredVariable } from '@volt/world';
+import { isRoomOwner, type WiredVariable } from '@volt/world';
 import { Show } from 'solid-js';
 import { FactList } from '../fact-list/fact-list.tsx';
 import { followSource } from '../follow-source.ts';
@@ -38,7 +38,7 @@ const listValueNames = ({ valueNames }: WiredVariable): Readonly<Record<string, 
   Object.fromEntries(valueNames);
 
 export const VariableFacts = (props: VariablePageProps) => {
-  const isOwner = followSource(props.controls.room, (room) => room.isOwner);
+  const isOwner = followSource(props.controls.room, isRoomOwner);
   return (
     <div class={styles['scroll']}>
       <FactList facts={listFacts(props.variable)} />

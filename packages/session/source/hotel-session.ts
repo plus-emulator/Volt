@@ -44,7 +44,6 @@ import { SafetyCommands } from './safety-commands.ts';
 import { ShopCommands } from './shop-commands.ts';
 import { StaffCommands } from './staff-commands.ts';
 import { TradeCommands } from './trade-commands.ts';
-import { WorkbenchCommands } from './workbench-commands.ts';
 import { WiredCommands } from './wired-commands.ts';
 import { WiredToolCommands } from './wired-tool-commands.ts';
 
@@ -86,7 +85,6 @@ export class HotelSession {
   readonly shop: ShopCommands;
   readonly staff: StaffCommands;
   readonly trade: TradeCommands;
-  readonly workbench: WorkbenchCommands;
   readonly wired: WiredCommands;
   readonly wiredTools: WiredToolCommands;
   readonly #options: SessionOptions;
@@ -122,7 +120,6 @@ export class HotelSession {
     this.shop = new ShopCommands(options.world, send);
     this.staff = new StaffCommands(options.world.staffDesk, send);
     this.trade = new TradeCommands(send);
-    this.workbench = new WorkbenchCommands(options.world.contents, send);
     this.wired = new WiredCommands(options.world.wired, send);
     this.wiredTools = new WiredToolCommands(options.world, send);
     this.#socket.binaryType = 'arraybuffer';

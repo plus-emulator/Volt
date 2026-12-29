@@ -2,6 +2,7 @@ import type { Room, ValueChange, Wired, WiredMenu, WiredRoomSettings, WiredSubje
 import type { BuildingControls } from './building-controls.ts';
 import type { PreferenceControls } from './preference-controls.ts';
 import type { RoomPicking } from './room-picking.ts';
+import type { WiredChestControls } from './wired-chest-controls.ts';
 
 export interface RoomLogSearch {
   readonly pageNumber: number;
@@ -45,6 +46,7 @@ export interface WiredMenuControls {
   readonly commands: WiredMenuCommands;
   readonly picking: RoomPicking;
   readonly preferences: PreferenceControls;
+  readonly chests: WiredChestControls;
   readonly refreshVariables: () => void;
   readonly loadDescriber: BuildingControls['loadDescriber'];
 }

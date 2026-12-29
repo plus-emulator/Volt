@@ -28,7 +28,7 @@ export class FurnitureUser {
 
   constructor(options: UserOptions) {
     this.#options = options;
-    const { contents, furniture, workbench } = options.session;
+    const { contents, furniture } = options.session;
     this.#uses = {
       areaHider: this.#showToBuilders('areaHider'),
       backdrop: this.#showToBuilders('backdrop'),
@@ -60,7 +60,7 @@ export class FurnitureUser {
       trophy: ({ id }) => this.#readTrophy(id),
       video: ({ id }) => contents.openVideos(id),
       wheel: ({ id }) => furniture.spinWheel(id),
-      workbench: ({ id }) => workbench.open(id),
+      workbench: ({ id }) => contents.workbench.open(id),
     };
   }
 

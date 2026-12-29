@@ -185,6 +185,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | terms           | What a Wired trade takes and gives                 | requirements       |
 | exchange part   | One kind of furniture, or credits, and how many    | node, element      |
 | payment         | One set of parts a player may give to a chest      | price, rule        |
+| sandbox         | A room where staff try Wired with free furniture   | test room          |
 | lid             | The part of a chest that shows it open or closed   | state              |
 | refusal         | The reason the hotel does not accept a request     | error              |
 | cast            | Throwing a fishing line into deep water            | throw              |

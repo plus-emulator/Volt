@@ -657,6 +657,21 @@
       "createdAtText": "string",
       "changedAt": "long",
       "changedAtText": "string"
+    },
+    "Transaction": {
+      "id": "long",
+      "roomId": "integer",
+      "origin": "integer",
+      "note": "string",
+      "accountId": "integer",
+      "playerName": "string",
+      "happenedAt": "long",
+      "time": "string",
+      "chestCount": "integer",
+      "takenFurniture": "integer",
+      "storedFurniture": "integer",
+      "takenCredits": "integer",
+      "storedCredits": "integer"
     }
   },
   "incoming": {
@@ -3339,6 +3354,23 @@
         "isSaved": "boolean",
         "problem": "string"
       }
+    },
+    "transactionsListed": {
+      "header": 1873,
+      "fields": {
+        "scope": "integer",
+        "scopeId": "long",
+        "total": "integer",
+        "pageNumber": "integer",
+        "pageSize": "integer",
+        "transactions": "Transaction[]"
+      }
+    },
+    "sandboxFurnitureAnswered": {
+      "header": 198,
+      "fields": {
+        "result": "integer"
+      }
     }
   },
   "outgoing": {
@@ -5601,6 +5633,31 @@
       "header": 933,
       "fields": {
         "contract": "WiredContract"
+      }
+    },
+    "requestRoomTransactions": {
+      "header": 3716,
+      "fields": {
+        "pageSize": "integer",
+        "pageNumber": "integer"
+      }
+    },
+    "requestChestTransactions": {
+      "header": 2236,
+      "fields": {
+        "furnitureId": "integer",
+        "pageSize": "integer",
+        "pageNumber": "integer"
+      }
+    },
+    "requestSandboxFurniture": {
+      "header": 1377,
+      "fields": {
+        "isWall": "boolean",
+        "typeId": "integer",
+        "posterId": "string",
+        "amount": "integer",
+        "reason": "string"
       }
     }
   }
