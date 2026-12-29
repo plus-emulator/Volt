@@ -1,7 +1,7 @@
 @layer components {
   .grid {
     display: grid;
-    block-size: var(--browser-height, 18rem);
+    block-size: var(--browser-height, 14.375rem);
     min-block-size: 0;
   }
 

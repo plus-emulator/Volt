@@ -9,7 +9,7 @@ import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { Well } from '../well/well.tsx';
 import styles from './badge-grid.module.css';
 
-const CELL_SIZE = 48;
+const CELL_SIZE = matchMedia('(pointer: coarse)').matches ? 48 : 42;
 
 interface BadgeGridProps {
   readonly badges: readonly Badge[];

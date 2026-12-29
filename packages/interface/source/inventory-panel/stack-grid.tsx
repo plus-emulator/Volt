@@ -5,7 +5,7 @@ import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import type { FurnitureStack } from '../stack-furniture.ts';
 import styles from './stack-grid.module.css';
 
-const CELL_SIZE = 48;
+const CELL_SIZE = matchMedia('(pointer: coarse)').matches ? 48 : 42;
 
 interface StackGridProps {
   readonly stacks: readonly FurnitureStack[];

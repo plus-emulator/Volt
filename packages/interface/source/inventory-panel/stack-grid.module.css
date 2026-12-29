@@ -5,10 +5,13 @@
 
   .size {
     position: absolute;
-    inset-block-start: 0;
+    inset-block-start: 0.125rem;
     inset-inline-end: 0.125rem;
-    font-size: 0.75rem;
-    font-weight: bold;
-    text-shadow: 0 0 0.125rem var(--color-bubble);
+    padding: 0 0.1875rem;
+    border-radius: 0.125rem;
+    background: #2f6982;
+    color: var(--color-text-on-backdrop);
+    font-size: 0.625rem;
+    line-height: 0.875rem;
   }
 }

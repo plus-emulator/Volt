@@ -13,7 +13,7 @@
 
   .badges {
     display: grid;
-    block-size: 14rem;
+    block-size: 14.375rem;
   }
 
   .worn {
@@ -24,7 +24,7 @@
 
   @container (width >= 28rem) {
     .browser {
-      grid-template: auto 14rem auto / minmax(0, 1fr) 10.75rem;
+      grid-template: auto 14.375rem auto / minmax(0, 1fr) 10.75rem;
     }
 
     .worn {
