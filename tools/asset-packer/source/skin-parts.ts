@@ -136,6 +136,8 @@ export const SKIN_ICONS: readonly SkinIcon[] = [
   { name: 'profile', sheet: 'me_menu_me_profile' },
   { name: 'figure', sheet: 'me_menu_me_clothing' },
   { name: 'groups', sheet: 'me_menu_me_groups' },
+  { name: 'own-rooms', sheet: 'me_menu_me_rooms' },
+  { name: 'forums', sheet: 'me_menu_me_forums' },
   { name: 'actions', sheet: 'reward_track_tasks_dance' },
   { name: 'staff', sheet: 'me_menu_me_guide' },
   { name: 'room', sheet: 'roomtools_gear' },

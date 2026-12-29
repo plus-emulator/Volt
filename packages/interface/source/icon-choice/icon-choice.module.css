@@ -3,8 +3,7 @@
     position: relative;
     display: grid;
     grid-template-rows: 2rem auto;
-    gap: 0.125rem;
-    place-items: center;
+    justify-items: center;
     flex: none;
     min-inline-size: 3.75rem;
     padding: 0;

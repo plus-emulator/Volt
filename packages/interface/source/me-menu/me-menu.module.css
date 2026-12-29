@@ -25,12 +25,13 @@
   }
 
   .portrait {
+    --floor: 5rem;
+    --middle: 1.4375rem;
+    --zoom: 0.0625rem;
+
     position: absolute;
     inset: 0;
-    display: grid;
-    place-items: center;
     clip-path: circle(1.25rem);
-    image-rendering: pixelated;
   }
 
   .count {
@@ -43,9 +44,14 @@
   .menu {
     inset: auto auto calc(var(--edge-bottom) + 0.5rem) calc(var(--edge-start) + 0.75rem);
     box-sizing: border-box;
-    max-inline-size: calc(100% - 1.5rem);
+    max-inline-size: 100%;
     min-block-size: 3.3125rem;
-    padding: 0.3125rem 0.4375rem 0 0.9375rem;
+    padding: 0.25rem 0.875rem 0;
+
+    @media (pointer: coarse) {
+      padding-block-end: 0.25rem;
+    }
+
     border: 0.0625rem solid var(--color-field-border);
     border-image: var(--art-card);
     border-radius: var(--radius-window);
@@ -53,15 +59,21 @@
     color: var(--color-text-on-backdrop);
     image-rendering: pixelated;
 
+    @media not (pointer: coarse) {
+      font-size: var(--font-size-label);
+      line-height: 0.875rem;
+    }
+
     &:popover-open {
       display: flex;
+      flex-wrap: wrap;
       align-items: start;
       gap: 0.5rem;
     }
 
     @supports (position-area: block-start) {
       inset: auto;
-      margin: 0 0 0.25rem;
+      margin: 0 0 0.3125rem 0.0625rem;
       position-area: block-start;
       position-try-fallbacks:
         block-start span-inline-end,

@@ -64,6 +64,7 @@ export interface FoundRooms extends RoomSearch {
 }
 
 export const EVERY_ROOM: RoomSearch = { category: 'hotel_view', query: '' };
+export const OWN_ROOMS: RoomSearch = { category: 'myworld_view', query: '' };
 
 export class Navigator extends Subscribable {
   #search = EVERY_ROOM;

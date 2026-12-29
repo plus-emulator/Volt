@@ -1,6 +1,7 @@
 @layer components {
   .preview {
     --floor: 11.4375rem;
+    --middle: 50%;
     --zoom: 2px;
 
     position: relative;
@@ -12,14 +13,6 @@
       transparent
     );
     overflow: hidden;
-  }
-
-  .figure {
-    position: absolute;
-    inset-block-start: calc(var(--floor) + var(--y) * var(--zoom));
-    inset-inline-start: calc(50% + var(--x) * var(--zoom));
-    inline-size: calc(var(--width) * var(--zoom));
-    image-rendering: pixelated;
   }
 
   .turn {

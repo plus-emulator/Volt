@@ -1,0 +1,9 @@
+@layer components {
+  .figure {
+    position: absolute;
+    inset-block-start: calc(var(--floor) + var(--y) * var(--zoom));
+    inset-inline-start: calc(var(--middle) + var(--x) * var(--zoom));
+    inline-size: calc(var(--width) * var(--zoom));
+    image-rendering: pixelated;
+  }
+}

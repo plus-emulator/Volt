@@ -1,15 +1,9 @@
 import type { Closet, Player, SavedFigure } from '@volt/world';
 import type { Painters } from './painters.ts';
 
-export interface TurnedFigure {
-  readonly picture: ImageData;
-  readonly x: number;
-  readonly y: number;
-}
-
 export interface FigurePainter {
   readonly loadGarmentImage: (garment: string) => Promise<ImageData | undefined>;
-  readonly loadTurnedFigure: (figure: string, direction: number) => Promise<TurnedFigure | undefined>;
+  readonly loadTurnedFigure: Painters['loadTurnedFigure'];
   readonly loadFigureImage: Painters['loadFigureImage'];
   readonly releaseOldArt: () => void;
 }

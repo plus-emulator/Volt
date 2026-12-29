@@ -58,6 +58,7 @@ const createHotelFileControls = ({
   painters: {
     loadPortrait: art.loadPortrait,
     loadFigureImage: art.loadFigureImage,
+    loadTurnedFigure: art.loadTurnedFigure,
     loadBadgeImage: async (code) => paintImage(await artSources.badgeComposer.compose(code)),
     loadHabbiconImage: async (habbiconId) => {
       const habbicon = await artSources.habbicons.load(habbiconId);

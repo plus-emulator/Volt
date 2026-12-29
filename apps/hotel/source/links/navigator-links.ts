@@ -1,4 +1,4 @@
-import { EVERY_ROOM, type RoomSearch } from '@volt/world';
+import { EVERY_ROOM, OWN_ROOMS, type RoomSearch } from '@volt/world';
 import type { LinkReader, LinkReaders, LinkSources } from './link-target.ts';
 
 const ROOM_ID = /^\d+$/;
@@ -24,7 +24,7 @@ export const createNavigatorLinks = ({ navigator, openPanel, session }: LinkSour
       ),
     tag: (path) => search({ ...EVERY_ROOM, query: `tag:${path.join('/')}` }),
     tab: ([tab = '']) => search({ category: TABS.has(tab) ? tab : 'myworld_view', query: '' }),
-    me: () => search({ category: 'myworld_view', query: '' }),
+    me: () => search(OWN_ROOMS),
     create: () => () => {
       navigator.startCreating();
       openPanel('navigator');

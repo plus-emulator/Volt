@@ -29,7 +29,7 @@ export {
 export type { ContentsControls, FurnitureFinder } from './contents-controls.ts';
 export type { PanelName, PanelRequest } from './hotel-panels/panel-names.ts';
 export type { EffectControls } from './effect-controls.ts';
-export type { FigureControls, TurnedFigure } from './figure-controls.ts';
+export type { FigureControls } from './figure-controls.ts';
 export { ChatField, type SuggestionList } from './chat-field.ts';
 export { CLUB_PAGE_LINK } from './club-controls.ts';
 export { findPointsName, locatePointsImage } from './currency.ts';
@@ -70,7 +70,7 @@ export type { RecyclerControls, RecyclerSettings } from './recycler-controls.ts'
 export type { AreaGesture, HighlightColor, RoomPicking } from './room-picking.ts';
 export type { LampSettings, RoomLighting } from './room-lighting.ts';
 export type { RoomSelection } from './room-selection.ts';
-export type { Painters, Portrait } from './painters.ts';
+export type { Painters, Portrait, TurnedFigure } from './painters.ts';
 export type { RoomView, RoomZoom, ScreenPoint } from './room-view.ts';
 export type { SafetyControls } from './safety-controls.ts';
 export type * from './snowstorm-controls.ts';

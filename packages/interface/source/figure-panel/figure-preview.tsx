@@ -1,7 +1,7 @@
-import { createMemo, createSignal, Loading, Show } from 'solid-js';
+import { createSignal, Loading } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { FigurePainter } from '../figure-controls.ts';
-import { paintCanvas } from '../paint-canvas.ts';
+import { TurnedFigureImage } from '../turned-figure-image/turned-figure-image.tsx';
 import styles from './figure-preview.module.css';
 
 const FIRST_DIRECTION = 4;
@@ -11,21 +11,6 @@ interface FigurePreviewProps {
   readonly figure: string;
   readonly loadTurnedFigure: FigurePainter['loadTurnedFigure'];
 }
-
-const TurnedFigureImage = (props: FigurePreviewProps & { readonly direction: number }) => {
-  const turnedFigure = createMemo(() => props.loadTurnedFigure(props.figure, props.direction));
-  return (
-    <Show when={turnedFigure()} keyed>
-      {({ picture, x, y }) => (
-        <canvas
-          ref={(canvas) => paintCanvas(canvas, picture)}
-          class={styles['figure']}
-          style={{ '--x': x, '--y': y, '--width': picture.width }}
-        />
-      )}
-    </Show>
-  );
-};
 
 export const FigurePreview = (props: FigurePreviewProps) => {
   const [direction, setDirection] = createSignal(FIRST_DIRECTION);

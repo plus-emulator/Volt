@@ -3,10 +3,12 @@ import type { HotelSession } from '@volt/session';
 import {
   EVERY_ROOM,
   type Navigator,
+  OWN_ROOMS,
   type Player,
   type Reports,
   type Room,
   type RoomListing,
+  type RoomSearch,
   RoomTrail,
 } from '@volt/world';
 import type { HotelSettings } from './hotel-settings.ts';
@@ -27,6 +29,20 @@ interface NavigatorSources {
 const isLockedFor = ({ access, ownerId }: RoomListing, { details }: Player): boolean =>
   (access === 'doorbell' || access === 'password') && ownerId !== details?.id;
 
+const createBrowsing = (
+  navigator: Navigator,
+  openPanel: NavigatorSources['openPanel'],
+): Pick<NavigatorControls, 'browseOwnRooms' | 'browseRooms'> => {
+  const browse = (search: RoomSearch): void => {
+    navigator.changeSearch(search);
+    openPanel('navigator');
+  };
+  return {
+    browseRooms: (query) => browse({ ...EVERY_ROOM, query }),
+    browseOwnRooms: () => browse(OWN_ROOMS),
+  };
+};
+
 export const createNavigatorControls = ({
   contributions,
   groups,
@@ -44,10 +60,7 @@ export const createNavigatorControls = ({
   player,
   trail: new RoomTrail(room),
   groups,
-  browseRooms: (query) => {
-    navigator.changeSearch({ ...EVERY_ROOM, query });
-    openPanel('navigator');
-  },
+  ...createBrowsing(navigator, openPanel),
   openProfile: session.profile.open,
   openEventShop: () => links.follow('catalog/open/room_ad'),
   openSettings: (listing) => {
