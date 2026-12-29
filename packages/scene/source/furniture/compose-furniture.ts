@@ -1,10 +1,4 @@
-import {
-  type FloorFurniture,
-  type FurnitureReference,
-  hasNoWired,
-  readBillboard,
-  readChosenColor,
-} from '@volt/world';
+import { type FloorFurniture, type FurnitureReference, hasNoWired, readBillboard, readChosenColor } from '@volt/world';
 import { DEPTH_PER_TILE, measureDepth, projectPosition } from '../projection.ts';
 import type { Sprite, SpriteImage, SpriteOwner } from '../sprite.ts';
 import { composeChestContents } from './chest-contents.ts';
