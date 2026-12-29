@@ -45,14 +45,21 @@ export class FrameAtlas {
     return this.#pageCount;
   }
 
+  get usedPageCount(): number {
+    return this.#packer.usedPageCount;
+  }
+
   restart(pageCount: number): void {
+    const nextPageCount = Math.min(MAXIMUM_PAGES, pageCount);
+    if (nextPageCount !== this.#pageCount) {
+      this.#gl.deleteTexture(this.#texture);
+      this.#texture = null;
+    }
     this.#isFull = false;
-    this.#pageCount = Math.min(MAXIMUM_PAGES, pageCount);
+    this.#pageCount = nextPageCount;
     this.#packer = new ShelfPacker(PAGE_SIZE, this.#pageCount);
     this.#areas = new Map();
     this.#waitingAreas = new Map();
-    this.#gl.deleteTexture(this.#texture);
-    this.#texture = null;
   }
 
   get hasWaitingFrames(): boolean {

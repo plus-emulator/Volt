@@ -56,7 +56,8 @@ export class RoomRenderer {
   }
 
   forgetFrames(): void {
-    this.#restartAtlas(1);
+    const { usedPageCount } = this.#graphics.atlas;
+    this.#restartAtlas(2 ** Math.ceil(Math.log2(Math.max(1, usedPageCount))));
     this.#filledLayers = undefined;
     this.#drawnPicture = undefined;
   }
