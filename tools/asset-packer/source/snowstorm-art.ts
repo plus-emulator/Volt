@@ -24,6 +24,13 @@ export const SNOWSTORM_ICONS: Readonly<Record<string, string>> = {
   'leave-match-pressed': 'ui_exit_down',
   'own-score': 'ui_me_bg',
   scoreboard: 'ui_timer_and_points',
+  'snowstorm-logo': 'snowstorm_logo',
+  'team-score-blue': 'blue_glove',
+  'team-score-red': 'red_glove',
+  'result-blue': 'blue_infobox',
+  'result-red': 'red_infobox',
+  'result-score-blue': 'blue_ball',
+  'result-score-red': 'red_ball',
   ...Object.fromEntries(Array.from({ length: 6 }, (_icon, count) => [`energy-${count}`, `ui_me_health_${count}`])),
 };
 

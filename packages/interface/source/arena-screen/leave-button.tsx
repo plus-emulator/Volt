@@ -15,9 +15,9 @@ export const LeaveButton = (props: { readonly onLeave: () => void }) => {
       />
       <Show when={isAsking()}>
         <ConfirmationCard
-          question="Leave the game?"
+          question="Leave game?"
           consequence="You get no score for this game, and you may have to wait a few minutes before the next one."
-          confirmTitle="Leave the game"
+          confirmTitle="Leave game"
           onConfirm={props.onLeave}
           onClose={() => setIsAsking(false)}
         />

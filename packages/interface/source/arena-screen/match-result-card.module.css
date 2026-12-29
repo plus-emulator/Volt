@@ -5,50 +5,187 @@
     display: grid;
     place-items: center;
     padding: 0.5rem;
-    background: rgb(16 60 90 / 45%);
+    overflow: auto;
   }
 
-  .card {
+  .ending {
+    --stroke: var(--color-blue-team);
+
     display: grid;
-    gap: 0.75rem;
+    grid-template:
+      "top top top" 7.1875rem
+      "blue title red" auto
+      "blue awards red" auto
+      "blue commands red" 1fr / 18.0625rem minmax(0, 1fr) 18.0625rem;
+    inline-size: 55.125rem;
+    block-size: 31.875rem;
+    color: var(--color-text-on-bright);
+
+    @media (width < 56rem) {
+      grid-template:
+        "top" auto
+        "title" auto
+        "blue" auto
+        "red" auto
+        "awards" auto
+        "commands" auto / minmax(0, 1fr);
+      gap: 0.5rem;
+      inline-size: min(100%, 24rem);
+      block-size: auto;
+      max-block-size: 100%;
+    }
+  }
+
+  .title,
+  .teamScore,
+  .awardTitle,
+  .awardName,
+  .matchesCount {
+    color: #fff;
+    font-weight: bold;
+    text-shadow:
+      0.0625rem 0 var(--stroke),
+      -0.0625rem 0 var(--stroke),
+      0 0.0625rem var(--stroke),
+      0 -0.0625rem var(--stroke);
+  }
+
+  .top {
+    display: grid;
+    grid-area: top;
+    grid-template-columns: 5rem minmax(0, 19.25rem) 5rem;
+    align-items: start;
+    justify-content: center;
+    gap: 0.25rem;
+  }
+
+  .logo {
+    grid-area: 1 / 2;
+    block-size: 5.1875rem;
+    background: var(--icon-snowstorm-logo) center top / contain no-repeat;
+  }
+
+  .teamScore {
+    grid-row: 1;
     box-sizing: border-box;
-    inline-size: min(36rem, 100%);
-    max-block-size: 100%;
-    padding: 0.75rem;
-    border: 0.125rem solid #fff;
-    border-radius: 0.75rem;
-    background: var(--color-snow);
-    overflow-y: auto;
+    inline-size: 5rem;
+    block-size: 6.3125rem;
+    margin-block-start: 0.625rem;
+    padding: 2.5625rem 1.125rem 0 0.8125rem;
+    background: var(--icon-team-score-blue) no-repeat;
+    font-size: 1.5rem;
+    line-height: 1.875rem;
+    text-align: center;
+
+    &[data-team="1"] {
+      grid-column: 1;
+    }
+
+    &[data-team="2"] {
+      --stroke: #fd6859;
+
+      grid-column: 3;
+      padding-inline: 1.25rem 0.6875rem;
+      background-image: var(--icon-team-score-red);
+    }
   }
 
   .title {
-    margin: 0;
-    color: var(--color-blue-team);
-    font-size: 1.5rem;
+    grid-area: title;
+    margin: 0.1875rem 0 0;
+    font-size: 1.75rem;
+    line-height: 2.1875rem;
     text-align: center;
   }
 
-  .teams {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-    gap: 0.75rem;
-  }
-
-  .awards,
-  .commands {
+  .awards {
     display: flex;
+    grid-area: awards;
     justify-content: center;
-    gap: 1.5rem;
+    gap: 1.25rem;
+    margin-block-start: 1.6875rem;
+
+    @media (width < 56rem) {
+      margin-block-start: 0;
+    }
   }
 
   .award {
     display: grid;
+    grid-template-rows: 1.5rem 4.375rem auto;
     justify-items: center;
-    gap: 0.25rem;
+    gap: 0.125rem 0;
+    inline-size: 8.125rem;
+    margin: 0;
+  }
+
+  .awardTitle {
+    font-size: 1.0625rem;
+    line-height: 1.4375rem;
+    white-space: nowrap;
+  }
+
+  .awardFace {
+    --face-width: 4.375rem;
+
+    position: relative;
+    inline-size: 4.375rem;
+    block-size: 4.375rem;
+    background: var(--icon-place-blue) center no-repeat;
+
+    &[data-team="2"] {
+      background-image: var(--icon-place-red);
+    }
+
+    & [data-face] {
+      align-items: center;
+      background: none;
+    }
+
+    & canvas {
+      zoom: 1;
+    }
+  }
+
+  .awardName {
+    max-inline-size: 100%;
+    font-size: 0.875rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .commands {
-    gap: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    grid-area: commands;
+    align-items: center;
+    margin-block-start: 1.5rem;
+
+    @media (width < 56rem) {
+      margin-block-start: 0;
+    }
+  }
+
+  .matchesLeft {
+    min-block-size: 3.8125rem;
+    margin: 0 0 1.4375rem;
+
+    @media (width < 56rem) {
+      min-block-size: 0;
+      margin: 0;
+    }
+  }
+
+  .matchesCount {
+    font-size: 1.25rem;
+  }
+
+  .main {
+    --size-control: 3.125rem;
+
+    display: grid;
+    inline-size: 11.25rem;
+    font-size: 1rem;
   }
 }
