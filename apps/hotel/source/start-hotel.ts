@@ -11,6 +11,7 @@ import { createHotelControls } from './hotel-controls.ts';
 import type { HotelSettings } from './hotel-settings.ts';
 import { createHotelWorld } from './hotel-world.ts';
 import { keepLoaded } from './keep-loaded.ts';
+import { createLoadingExtras } from './loading-extras.ts';
 import { openPlugins } from './open-plugins.ts';
 import { openSounds } from './open-sounds.ts';
 import { RoomArt } from './room-art.ts';
@@ -23,6 +24,8 @@ const createDescriberLoader = ({ assetUrl, furnitureIconUrl }: HotelSettings, na
     const posterTitlesUrl = `${assetUrl}/packed/poster-titles.txt`;
     return loadFurnitureDescriber({ names, titlesUrl, posterTitlesUrl, iconUrl: furnitureIconUrl });
   });
+
+const LONG_WAIT_MILLISECONDS = 1000;
 
 const announceMissingArt = ({ announcements }: Pick<HotelWorld, 'announcements'>): void =>
   announcements.add({
@@ -42,6 +45,7 @@ export const startHotel = async (container: Element, { earlySocket, loader, sett
   announceModeration(world);
   const names = loadFurnitureNames(`${assetUrl}/packed/furniture-names.txt`);
   const loadDescriber = createDescriberLoader(settings, names);
+  const loadingExtras = createLoadingExtras(`${assetUrl}/packed`);
   const [status, setStatus] = createSignal<ConnectionStatus>('connecting');
   const session = new HotelSession({
     earlySocket,
@@ -49,8 +53,14 @@ export const startHotel = async (container: Element, { earlySocket, loader, sett
     world,
     onStatusChange: (newStatus) => {
       setStatus(newStatus);
+      if (newStatus !== 'signedIn') loadingExtras.loadPhoto();
     },
   });
+  setTimeout(() => {
+    if (status() !== 'connecting') return;
+    loadingExtras.loadPhoto();
+    void loadingExtras.loadWaitingLines();
+  }, LONG_WAIT_MILLISECONDS);
   const artSources = createArtSources({ settings, groups: world.groups, loader, names, session });
   const figure = createFigureControls({ ...world, session, artSources });
   const contributions = createContributions();
@@ -66,6 +76,7 @@ export const startHotel = async (container: Element, { earlySocket, loader, sett
     figure,
     stage,
     connection: status,
+    waitingLines: loadingExtras.waitingLines,
     loadDescriber,
     chatField,
     contributions,

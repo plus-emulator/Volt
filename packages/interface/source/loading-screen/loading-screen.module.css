@@ -7,6 +7,7 @@
     position: absolute;
     inset: 0;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-content: center;
     justify-items: center;
     gap: 0.625rem;
@@ -14,9 +15,42 @@
     text-align: center;
     background: var(--color-hotel-backdrop);
     color: var(--color-text-on-backdrop);
+    overflow: hidden auto;
+
+    &:has(.photo) {
+      gap: 0.5rem;
+      padding-block: 0;
+    }
+
+    &:has(.photo):not(:has(.explanation)) {
+      align-content: start;
+      padding-block-start: max(1rem, 50dvh - 15.625rem);
+    }
+
+    @media (height < 40rem) {
+      &:has(.photo):not(:has(.explanation)) {
+        align-content: center;
+        padding-block-start: 0;
+      }
+    }
+  }
+
+  .photo {
+    inline-size: min(31.25rem, 100%);
+    aspect-ratio: 500 / 434;
+    margin-block-end: 2.75rem;
+    background:
+      var(--icon-loading-tape) 0 0 / 100% no-repeat,
+      var(--icon-loading-photo) 53.33% 44.74% / 64% no-repeat,
+      var(--icon-loading-frame) 0 0 / 100% no-repeat;
+
+    @media (height < 40rem) {
+      display: none;
+    }
   }
 
   .title {
+    min-block-size: 2rem;
     margin: 0;
     font-size: 1.75rem;
     line-height: 2rem;
@@ -37,20 +71,26 @@
       content: "";
       animation: fill 3s steps(4, jump-end) infinite;
     }
+
+    &:has(~ .explanation)::before {
+      inline-size: 0;
+      animation: none;
+    }
   }
 
   .explanation {
     max-inline-size: 47.5rem;
-    margin: 0;
-    color: var(--color-chosen);
+    margin: 1.5625rem 0 0;
+    color: var(--color-link);
     font-size: 1rem;
     line-height: 1.1875rem;
   }
 
   .back {
-    margin-block-start: 1rem;
-    color: var(--color-chosen);
+    margin-block-start: 0.75rem;
+    color: var(--color-link);
     font-size: 1rem;
+    line-height: var(--size-control);
   }
 
   @keyframes fill {

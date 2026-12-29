@@ -54,6 +54,7 @@ export interface HotelControls extends RoomControls {
   readonly announcements: AnnouncementControls;
   readonly camera: CameraControls;
   readonly connection: Accessor<ConnectionStatus>;
+  readonly waitingLines: Accessor<readonly string[]>;
   readonly habboPages: HabboPageControls;
   readonly loadPanelArt: (name: string) => void;
   readonly logoutUrl: string | undefined;
@@ -75,13 +76,13 @@ export interface HotelControls extends RoomControls {
 }
 
 interface ConnectionMessage {
-  readonly title: string;
+  readonly title?: string;
   readonly explanation?: string;
 }
 
 const CONNECTION_MESSAGES: Readonly<Record<ConnectionStatus, ConnectionMessage>> = {
-  connecting: { title: 'Loading the hotel…' },
-  signedIn: { title: '' },
+  connecting: {},
+  signedIn: {},
   refused: { title: 'Your login has expired', explanation: 'Open the hotel from the website again.' },
   silent: {
     title: 'The hotel stopped answering',
@@ -157,7 +158,14 @@ const SignedInInterface = (props: HotelControls) => {
 const HotelInterface = (props: HotelControls) => (
   <Show
     when={props.connection() === 'signedIn'}
-    fallback={<LoadingScreen {...CONNECTION_MESSAGES[props.connection()]} logoutUrl={props.logoutUrl} />}
+    fallback={
+      <LoadingScreen
+        {...CONNECTION_MESSAGES[props.connection()]}
+        hasPhoto
+        waitingLines={props.waitingLines()}
+        logoutUrl={props.logoutUrl}
+      />
+    }
   >
     <SignedInInterface {...props} />
   </Show>

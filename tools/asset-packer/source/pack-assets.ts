@@ -8,6 +8,7 @@ import {
   packPosterTitles,
   packQuizTexts,
   packReportTopics,
+  packWaitingLines,
 } from './pack-message-texts.ts';
 import { packFigureRules } from './pack-figure-rules.ts';
 import { packFurnitureNames } from './pack-furniture-names.ts';
@@ -74,6 +75,7 @@ await Promise.all([
   writeFile(join(outputFolder, 'progress-texts.txt'), packProgressTexts(hotelTexts)),
   writeFile(join(outputFolder, 'quest-texts.txt'), packQuestTexts(hotelTexts)),
   writeFile(join(outputFolder, 'quiz-texts.txt'), packQuizTexts(hotelTexts)),
+  writeFile(join(outputFolder, 'waiting-lines.txt'), packWaitingLines(hotelTexts)),
   writeFile(join(outputFolder, 'report-topics.txt'), packReportTopics(hotelTexts)),
   writeFile(join(outputFolder, 'effect-names.txt'), packEffectNames(effectCatalogue)),
   writeFile(join(outputFolder, 'effect-titles.txt'), packEffectTitles(hotelTexts)),

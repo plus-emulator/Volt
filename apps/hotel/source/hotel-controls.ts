@@ -34,6 +34,7 @@ export interface ControlSources {
   readonly figure: FigureControls;
   readonly stage: RoomStage;
   readonly connection: HotelControls['connection'];
+  readonly waitingLines: HotelControls['waitingLines'];
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
 }
 
@@ -108,7 +109,12 @@ const createChatControls = (sources: ControlSources): Pick<HotelControls, 'chatF
 const createConnectionControls = ({
   connection,
   settings,
-}: ControlSources): Pick<HotelControls, 'connection' | 'logoutUrl'> => ({ connection, logoutUrl: settings.logoutUrl });
+  waitingLines,
+}: ControlSources): Pick<HotelControls, 'connection' | 'logoutUrl' | 'waitingLines'> => ({
+  connection,
+  logoutUrl: settings.logoutUrl,
+  waitingLines,
+});
 
 const createFloorPreviewOpener =
   ({ artSources, world }: ControlSources): HotelControls['openFloorPreview'] =>
