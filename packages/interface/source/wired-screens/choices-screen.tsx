@@ -15,11 +15,13 @@ export const ChoicesScreen = (props: ChoicesScreenProps) => {
   return (
     <section class={styles['choices']} aria-label={title()}>
       <strong>{title()}</strong>
-      <For each={props.choices}>
-        {({ name, text }, position) => (
-          <PushButton onPress={() => props.onAnswer(name || String(position() + 1))}>{text}</PushButton>
-        )}
-      </For>
+      <div class={styles['options']}>
+        <For each={props.choices}>
+          {({ name, text }, position) => (
+            <PushButton onPress={() => props.onAnswer(name || String(position() + 1))}>{text}</PushButton>
+          )}
+        </For>
+      </div>
     </section>
   );
 };
