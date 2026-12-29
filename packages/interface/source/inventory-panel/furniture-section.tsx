@@ -1,3 +1,4 @@
+import type { OwnedFurniture } from '@volt/world';
 import { createSignal, Loading, Show } from 'solid-js';
 import type { BuildingControls } from '../building-controls.ts';
 import type { ContributionList } from '../contribution-list.ts';
@@ -11,6 +12,9 @@ import { SelectField } from '../select-field/select-field.tsx';
 import { FURNITURE_FILTER_OPTIONS, FURNITURE_FILTERS } from './furniture-filters.ts';
 import { FurnitureBrowser } from './furniture-browser.tsx';
 import type { FurnitureStack } from '../stack-furniture.ts';
+
+const describeUses = ({ canRecycle, canTrade }: OwnedFurniture): string =>
+  `${canTrade ? 'Can' : 'Cannot'} be traded. ${canRecycle ? 'Can' : 'Cannot'} be recycled.`;
 
 interface FurnitureSectionProps {
   readonly building: BuildingControls;
@@ -49,6 +53,7 @@ export const FurnitureSection = (props: FurnitureSectionProps) => {
       >
         {(stack) => (
           <>
+            <span>{describeUses(stack().top)}</span>
             <PushButton isMainAction isDisabled={!props.canBuild} onPress={() => place(stack())}>
               Place in room
             </PushButton>
