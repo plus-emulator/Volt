@@ -6,6 +6,7 @@ interface DialogCardProps {
   readonly text: string;
   readonly field?: (close: () => void) => SolidElement;
   readonly children: (close: () => void) => SolidElement;
+  readonly isLocked?: boolean;
   readonly onClose: () => void;
 }
 
@@ -14,7 +15,15 @@ export const DialogCard = (props: DialogCardProps) => {
   const close = (): void => card()?.close();
   onSettled(() => card()?.showModal());
   return (
-    <dialog ref={setCard} class={styles['card']} aria-label={props.title} onClose={() => props.onClose()}>
+    <dialog
+      ref={setCard}
+      class={styles['card']}
+      aria-label={props.title}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && props.isLocked) event.preventDefault();
+      }}
+      onClose={() => props.onClose()}
+    >
       <h2 class={styles['title']}>{props.title}</h2>
       <p class={styles['text']}>{props.text}</p>
       {props.field?.(close)}

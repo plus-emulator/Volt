@@ -40,20 +40,18 @@ export interface ScreenSetup {
 }
 
 const NO_PROBLEM = 0;
-const WARNING_PAUSE_MILLISECONDS = 60_000;
 
 export class WiredScreens extends Subscribable {
   #shown: readonly WiredScreen[] = [];
   #setup: ScreenSetup | undefined;
   #needsWarning = false;
   #isWarningUnderstood = false;
-  #nextWarningAt = 0;
 
   constructor(room: Room) {
     super();
     room.subscribe(({ kind }) => {
       if (kind !== 'cleared') return;
-      if (this.#needsWarning) this.#postponeWarning();
+      if (this.#needsWarning) this.#withdrawWarning();
       if (this.#shown.length === 0 && !this.#setup) return;
       this.#shown = [];
       this.closeSetup();
@@ -112,12 +110,11 @@ export class WiredScreens extends Subscribable {
   readonly closeSetup = (): void => this.#changeSetup(undefined);
 
   #requestWarning(): void {
-    if (!this.#isWarningUnderstood && Date.now() >= this.#nextWarningAt) this.#needsWarning = true;
+    if (!this.#isWarningUnderstood) this.#needsWarning = true;
   }
 
-  #postponeWarning(): void {
+  #withdrawWarning(): void {
     this.#needsWarning = false;
-    this.#nextWarningAt = Date.now() + WARNING_PAUSE_MILLISECONDS;
     this.announce();
   }
 

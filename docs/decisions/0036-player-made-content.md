@@ -8,6 +8,10 @@ Players write the texts of Wired screens and Wired trades, and staff choose the 
 
 Every Wired screen has the title "Player-made window", and the player's own title stands inside. A title such as "Hotel security" would otherwise look like the hotel. The text of a payment is quoted as the words of a player, because only the reward list is what the emulator really gives.
 
+## The room safety warning stays until it is understood
+
+The warning comes back whenever player-made windows are shown again, also in the next room or after the owner reloads the room. Volt pauses it for a minute after the room is left, and an owner could use that pause to show windows without it. Escape cannot close it while its button counts down, because closing it counts as "I understand".
+
 ## A keyboard screen leaves some keys alone
 
 It takes no key while a question is open, and leaves Enter and Space to a button that has the visible focus. Otherwise a player without a mouse could not close it.
