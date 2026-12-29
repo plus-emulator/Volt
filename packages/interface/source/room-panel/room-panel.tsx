@@ -1,10 +1,7 @@
-import type { Player, Room } from '@volt/world';
-import { Match, Show, Switch } from 'solid-js';
-import { FavouriteButtons } from '../favourite-buttons/favourite-buttons.tsx';
+import { isRightsHolder, isRoomOwner, type Player, type Room } from '@volt/world';
+import { createSignal, Match, onSettled, Switch } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
-import type { GroupControls } from '../group-controls.ts';
-import { GroupLink } from '../group-link/group-link.tsx';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
 import { Panel } from '../panel/panel.tsx';
@@ -12,60 +9,64 @@ import type { RoomEventControls } from '../room-event-controls.ts';
 import type { RoomReputationControls } from '../room-reputation-controls.ts';
 import { FilteredWords } from './filtered-words.tsx';
 import { OwnerTabs } from './owner-tabs.tsx';
-import { RoomRating } from './room-rating.tsx';
-import { RoomSafetyButtons } from './room-safety-buttons.tsx';
-import { RunningEvent } from './running-event.tsx';
+import { RoomSummary } from './room-summary.tsx';
 import styles from './room-panel.module.css';
 
-interface RoomPanelProps {
+export interface RoomPanelProps {
+  readonly wantedPage: string | undefined;
   readonly events: RoomEventControls;
   readonly friends: FriendsControls;
-  readonly groups: GroupControls;
   readonly navigation: NavigatorControls;
   readonly ownership: OwnershipControls;
   readonly player: Player;
   readonly reputation: RoomReputationControls;
   readonly room: Room;
+  readonly onOpenCamera: () => void;
   readonly onReport: () => void;
   readonly onEditFloor: () => void;
   readonly onClose: () => void;
 }
 
-const RIGHTS_HOLDER = 1;
-const ROOM_OWNER = 4;
+export type RoomPage = 'summary' | 'settings' | 'words';
+
+const TITLES: Readonly<Record<RoomPage, string>> = {
+  summary: 'Room info',
+  settings: 'Room settings',
+  words: 'Room Filter',
+};
 
 export const RoomPanel = (props: RoomPanelProps) => {
   const rightsLevel = followSource(props.room, (room) => room.rightsLevel);
-  const group = followSource(props.room, (room) => room.policies.group);
+  const [wantedPage, setWantedPage] = createSignal<RoomPage>(() =>
+    props.wantedPage === 'settings' ? 'settings' : 'summary',
+  );
+  const page = (): RoomPage => {
+    const room = { rightsLevel: rightsLevel() };
+    const canOpen = wantedPage() === 'settings' ? isRoomOwner(room) : isRightsHolder(room);
+    return canOpen ? wantedPage() : 'summary';
+  };
+  onSettled(() => props.navigation.describeRoom(props.room.visit.roomId));
   return (
-    <Panel title="This room" onClose={props.onClose}>
-      <div class={styles['room']}>
-        <Show when={group()}>
-          {(shown) => <GroupLink group={shown()} note="The group of this room" controls={props.groups} />}
-        </Show>
-        <FavouriteButtons navigation={props.navigation} roomId={props.room.visit.roomId} />
-        <RoomRating controls={props.reputation} player={props.player} />
-        <RunningEvent controls={props.events} room={props.room} />
-        <RoomSafetyButtons
-          controls={props.ownership}
-          room={props.room}
-          onReport={props.onReport}
-          onEditFloor={props.onEditFloor}
-        />
-        <Switch>
-          <Match when={rightsLevel() === ROOM_OWNER}>
-            <OwnerTabs
-              navigation={props.navigation}
-              controls={props.ownership}
-              friends={props.friends.friends}
-              room={props.room}
-            />
+    <div class={styles['place']} data-page={page()}>
+      <Panel title={TITLES[page()]} onClose={props.onClose}>
+        <Switch fallback={<RoomSummary {...props} rightsLevel={rightsLevel()} onChoosePage={setWantedPage} />}>
+          <Match when={page() === 'settings'}>
+            <div class={styles['room']}>
+              <OwnerTabs
+                navigation={props.navigation}
+                controls={props.ownership}
+                friends={props.friends.friends}
+                room={props.room}
+              />
+            </div>
           </Match>
-          <Match when={rightsLevel() === RIGHTS_HOLDER}>
-            <FilteredWords controls={props.ownership} />
+          <Match when={page() === 'words'}>
+            <div class={styles['room']}>
+              <FilteredWords controls={props.ownership} />
+            </div>
           </Match>
         </Switch>
-      </div>
-    </Panel>
+      </Panel>
+    </div>
   );
 };

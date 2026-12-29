@@ -1,7 +1,7 @@
 @layer components {
   .row {
     display: flex;
-    border-radius: 0.125rem;
+    border-radius: var(--radius-row);
     background: var(--color-row);
   }
 
@@ -54,6 +54,10 @@
   .group {
     grid-row: 1;
     grid-column: 5;
+
+    & > * {
+      inline-size: 1rem;
+    }
   }
 
   .about {

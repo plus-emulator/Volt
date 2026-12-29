@@ -19,6 +19,7 @@ export interface NavigatorControls {
   readonly groups: GroupControls;
   readonly browseRooms: (query: string) => void;
   readonly browseOwnRooms: () => void;
+  readonly describeRoom: (roomId: number) => void;
   readonly openProfile: (accountId: number) => void;
   readonly openEventShop: () => void;
   readonly openHelp: (() => void) | undefined;

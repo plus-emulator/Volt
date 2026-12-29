@@ -1,0 +1,46 @@
+@layer components {
+  .owners {
+    display: grid;
+    grid-template-columns: 10.625rem 1fr;
+    align-items: start;
+    min-block-size: 1.875rem;
+    padding-inline-start: 0.3125rem;
+  }
+
+  .owner {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, max-content);
+    align-items: center;
+    min-block-size: 1.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: bold;
+    text-align: start;
+    cursor: pointer;
+
+    & > :first-child:not(:last-child) {
+      inline-size: 0.9375rem;
+      block-size: 0.8125rem;
+    }
+
+    @media (pointer: coarse) {
+      min-block-size: var(--size-control);
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+      outline-offset: -0.125rem;
+    }
+  }
+
+  .name {
+    grid-column: 2;
+    overflow: hidden;
+    text-decoration: underline;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

@@ -22,6 +22,7 @@ export { NOTICES_ART } from './notices.ts';
 export { PEOPLE_ART } from './people.ts';
 export { POLLS_ART } from './polls.ts';
 export { PROGRESS_ART } from './progress.ts';
+export { ROOM_SUMMARY_ART } from './room-summary.ts';
 export { SIGNS_ART } from './signs.ts';
 export { STAFF_ART } from './staff.ts';
 export { WIRED_ART } from './wired.ts';

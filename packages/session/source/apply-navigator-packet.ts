@@ -35,6 +35,7 @@ export const applyNavigatorPacket = createApplier<Navigator>({
         rooms: rooms.map(readRoomListing),
       })),
     }),
+  roomDescribed: (navigator, { room }) => navigator.describeRoom(readRoomListing(room)),
   roomModelsListed: (navigator, { models }) => navigator.listModels(models),
   roomCategoriesListed: (navigator, { categories }) =>
     navigator.listCategories(categories.filter(({ canChoose }) => canChoose)),

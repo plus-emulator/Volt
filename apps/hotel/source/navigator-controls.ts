@@ -23,7 +23,7 @@ interface NavigatorSources {
   readonly groups: GroupControls;
   readonly links: LinkControls;
   readonly settings: HotelSettings;
-  readonly openPanel: (name: PanelName) => void;
+  readonly openPanel: (name: PanelName, section?: string) => void;
 }
 
 const isLockedFor = ({ access, ownerId }: RoomListing, { details }: Player): boolean =>
@@ -61,11 +61,12 @@ export const createNavigatorControls = ({
   trail: new RoomTrail(room),
   groups,
   ...createBrowsing(navigator, openPanel),
+  describeRoom: session.navigator.describeRoom,
   openProfile: session.profile.open,
   openEventShop: () => links.follow('catalog/open/room_ad'),
   openHelp: habboPagesUrl ? () => links.follow('habbopages/navigator') : undefined,
   openSettings: (listing) => {
-    if (room.visit.phase === 'inside' && room.visit.roomId === listing.id) openPanel('room');
+    if (room.visit.phase === 'inside' && room.visit.roomId === listing.id) openPanel('room', 'settings');
     else navigator.edit(listing);
   },
   reportRoom: (roomId) => reports.start({ kind: 'room', roomId }),

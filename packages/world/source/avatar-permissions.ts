@@ -20,12 +20,14 @@ export const isRoomOwner = ({ rightsLevel }: Pick<Room, 'rightsLevel'>): boolean
 
 export const isRightsHolder = ({ rightsLevel }: Pick<Room, 'rightsLevel'>): boolean => rightsLevel >= RIGHTS_HOLDER;
 
+export const hasGivenRights = ({ rightsLevel }: Pick<Room, 'rightsLevel'>): boolean => rightsLevel === RIGHTS_HOLDER;
+
 export const canManageRoom = ({ rightsLevel }: Pick<Room, 'rightsLevel'>): boolean =>
   rightsLevel >= GROUP_ADMINISTRATOR;
 
 const hasPower = ({ policies, rightsLevel }: RoomRules, policy: 'owner' | 'rightsHolders'): boolean => {
   if (isRoomOwner({ rightsLevel })) return true;
-  const hasRights = rightsLevel === RIGHTS_HOLDER || rightsLevel >= GROUP_ADMINISTRATOR;
+  const hasRights = hasGivenRights({ rightsLevel }) || rightsLevel >= GROUP_ADMINISTRATOR;
   return hasRights && (policies.group !== undefined || policy === 'rightsHolders');
 };
 

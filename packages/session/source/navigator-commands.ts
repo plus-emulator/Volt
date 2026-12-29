@@ -48,6 +48,11 @@ export class NavigatorCommands {
     this.#send(encodeRequestRoomDetails({ roomId, entering: 1, forwarding: 0 }));
   };
 
+  readonly describeRoom = (roomId: number): void => {
+    this.#navigator.askAbout(roomId);
+    this.#send(encodeRequestRoomDetails({ roomId, entering: 0, forwarding: 0 }));
+  };
+
   readonly searchRooms = ({ category, query }: RoomSearch): void => {
     this.#send(encodeSearchRooms({ category, query: splitRoomQuery(query).text.trim() && query }));
   };

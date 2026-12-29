@@ -1,0 +1,40 @@
+@layer components {
+  .commands {
+    display: grid;
+    align-content: start;
+  }
+
+  .command {
+    display: grid;
+    grid-template-columns: 1.375rem 1fr;
+    align-items: center;
+    min-block-size: 1.25rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+
+    @media (pointer: coarse) {
+      min-block-size: var(--size-control);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+      outline-offset: -0.125rem;
+    }
+  }
+
+  .icon {
+    display: grid;
+    justify-content: center;
+    padding-block-start: 0.125rem;
+  }
+}

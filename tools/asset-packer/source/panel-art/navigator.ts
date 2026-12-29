@@ -19,6 +19,8 @@ export const NAVIGATOR_ART: PanelArt = {
     { name: 'panel-help', sheet: WINDOW_SHEET, region: [140, 39, 19, 20] },
     { name: 'panel-help-hovered', sheet: WINDOW_SHEET, region: [200, 39, 19, 20] },
     { name: 'panel-help-pressed', sheet: WINDOW_SHEET, region: [170, 39, 19, 20] },
+    { name: 'room-settings', sheet: 'newnavigator_room_settings_icon' },
+    { name: 'room-event', sheet: 'newnavigator_event_icon' },
     { name: 'search-again', sheet: 'newnavigator_refresh_search_icon' },
   ],
 };

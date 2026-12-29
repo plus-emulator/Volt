@@ -20,11 +20,11 @@ interface OwnerTabsProps {
 type Tab = SettingsPage | 'rights' | 'words';
 
 const TABS: readonly SelectOption<Tab>[] = [
-  { value: 'general', title: 'General' },
+  { value: 'general', title: 'Basic' },
   { value: 'access', title: 'Access' },
   { value: 'rights', title: 'Rights' },
-  { value: 'club', title: 'Club' },
-  { value: 'rules', title: 'Rules' },
+  { value: 'club', title: 'HC' },
+  { value: 'rules', title: 'ModTool' },
   { value: 'words', title: 'Words' },
 ];
 

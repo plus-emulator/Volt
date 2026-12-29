@@ -16,10 +16,10 @@ interface RemoteSettingsProps {
 }
 
 const TABS: readonly SelectOption<SettingsPage>[] = [
-  { value: 'general', title: 'General' },
+  { value: 'general', title: 'Basic' },
   { value: 'access', title: 'Access' },
-  { value: 'club', title: 'Club' },
-  { value: 'rules', title: 'Rules' },
+  { value: 'club', title: 'HC' },
+  { value: 'rules', title: 'ModTool' },
 ];
 
 export const RemoteSettings = (props: RemoteSettingsProps) => {
