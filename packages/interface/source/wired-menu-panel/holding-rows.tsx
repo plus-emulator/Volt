@@ -1,5 +1,6 @@
 import type { Holding, WiredVariable } from '@volt/world';
 import { describeMoment } from '../describe-moment.ts';
+import { NotedLine } from '../noted-line/noted-line.tsx';
 import { SelectableRow } from '../selectable-row/selectable-row.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { describeValue } from './describe-value.ts';
@@ -21,13 +22,12 @@ export const HoldingRows = (props: HoldingRowsProps) => (
         isSelected={false}
         onSelect={() => props.onOpen(holding().accountId)}
       >
-        <span class={styles['line']}>
-          <span class={styles['row']}>
+        <NotedLine note={`Changed ${describeMoment(holding().changedAt)}`}>
+          <span class={styles['holding']}>
             <span>{holding().name}</span>
             <b>{describeValue(props.variable, holding().value)}</b>
           </span>
-          <small>Changed {describeMoment(holding().changedAt)}</small>
-        </span>
+        </NotedLine>
       </SelectableRow>
     )}
   </VirtualGrid>

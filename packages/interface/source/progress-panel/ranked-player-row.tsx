@@ -1,7 +1,7 @@
 import type { RankedPlayer } from '@volt/world';
 import { PlayerSummary } from '../friends-panel/player-summary.tsx';
+import { RankedButton } from '../ranked-button/ranked-button.tsx';
 import type { RoomView } from '../room-view.ts';
-import styles from './ranked-player-row.module.css';
 
 interface RankedPlayerRowProps {
   readonly player: RankedPlayer;
@@ -11,8 +11,7 @@ interface RankedPlayerRowProps {
 }
 
 export const RankedPlayerRow = (props: RankedPlayerRowProps) => (
-  <button class={styles['row']} type="button" onClick={() => props.onOpenProfile(props.player.accountId)}>
-    <b class={styles['rank']}>{props.player.rank}</b>
+  <RankedButton rank={props.player.rank} onPress={() => props.onOpenProfile(props.player.accountId)}>
     <PlayerSummary
       name={props.player.name}
       figure={props.player.figure}
@@ -20,5 +19,5 @@ export const RankedPlayerRow = (props: RankedPlayerRowProps) => (
       isOnline
       loadPortrait={props.loadPortrait}
     />
-  </button>
+  </RankedButton>
 );

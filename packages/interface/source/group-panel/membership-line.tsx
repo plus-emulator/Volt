@@ -1,5 +1,6 @@
 import type { GroupDetails, GroupRole } from '@volt/world';
 import { Show } from 'solid-js';
+import { LinkButton } from '../link-button/link-button.tsx';
 import styles from './membership-line.module.css';
 
 interface MembershipLineProps {
@@ -26,20 +27,12 @@ export const MembershipLine = (props: MembershipLineProps) => {
     <>
       <span class={styles['role']}>{ROLE_TEXTS[props.details.role]}</span>
       <Show when={MEMBER_ROLES.has(props.details.role)}>
-        <button
-          class={styles['favourite']}
-          type="button"
-          onClick={() => props.onChangeFavourite(!props.details.isFavourite)}
-        >
+        <LinkButton onPress={() => props.onChangeFavourite(!props.details.isFavourite)}>
           {props.details.isFavourite ? 'Remove favourite' : 'Make favourite'}
-        </button>
-        <button
-          class={styles['departure']}
-          type="button"
-          onClick={() => (isOwner() ? props.onDelete() : props.onLeave())}
-        >
+        </LinkButton>
+        <LinkButton isAlarming onPress={() => (isOwner() ? props.onDelete() : props.onLeave())}>
           {isOwner() ? 'Delete Group' : 'Leave Group'}
-        </button>
+        </LinkButton>
       </Show>
     </>
   );

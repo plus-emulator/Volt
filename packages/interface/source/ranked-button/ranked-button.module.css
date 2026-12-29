@@ -16,6 +16,10 @@
       background: var(--color-field-hovered);
     }
 
+    &[aria-current] {
+      background: var(--color-chosen);
+    }
+
     &:focus-visible {
       outline: 0.125rem solid var(--color-focus);
       outline-offset: -0.125rem;

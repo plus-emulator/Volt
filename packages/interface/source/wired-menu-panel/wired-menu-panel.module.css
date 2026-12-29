@@ -148,23 +148,6 @@
     grid-column: 1 / -1;
   }
 
-  .line {
-    display: grid;
-    align-content: center;
-    box-sizing: border-box;
-    block-size: calc(100% - 0.125rem);
-    margin: 0;
-    padding-inline: 0.5rem;
-    background: var(--color-field);
-    color: var(--color-text-on-field);
-
-    & > * {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-  }
-
   .row {
     display: flex;
     justify-content: space-between;
@@ -176,9 +159,16 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+  }
 
-    .line & {
-      padding: 0;
+  .holding {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+
+    & > :first-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
   }
 

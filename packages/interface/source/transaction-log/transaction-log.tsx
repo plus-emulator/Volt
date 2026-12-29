@@ -1,6 +1,7 @@
 import { createEffect, createSignal, Show } from 'solid-js';
 import { countPages } from '../count-pages.ts';
 import { followSource } from '../follow-source.ts';
+import { NotedLine } from '../noted-line/noted-line.tsx';
 import { PageTurner } from '../page-turner/page-turner.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import type { WiredChestControls } from '../wired-chest-controls.ts';
@@ -33,10 +34,9 @@ export const TransactionLog = (props: TransactionLogProps) => {
             <Show when={shown().transactions.length > 0} fallback={<p class={styles['text']}>No transactions yet.</p>}>
               <VirtualGrid entries={shown().transactions} cellHeight={ROW_HEIGHT}>
                 {(transaction) => (
-                  <p class={styles['transaction']} title={describeExchange(transaction())}>
-                    <span>{describeExchange(transaction())}</span>
-                    <small>{describeOrigin(transaction())}</small>
-                  </p>
+                  <NotedLine title={describeExchange(transaction())} note={describeOrigin(transaction())}>
+                    {describeExchange(transaction())}
+                  </NotedLine>
                 )}
               </VirtualGrid>
             </Show>

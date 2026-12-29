@@ -1,6 +1,7 @@
 import type { MatchRankingScope, RankedContestant } from '@volt/world';
 import { Show } from 'solid-js';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
+import { RankedButton } from '../ranked-button/ranked-button.tsx';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { SpeakerFace } from '../speaker-face/speaker-face.tsx';
 import styles from './ranked-row.module.css';
@@ -20,8 +21,7 @@ export const RankedRow = (props: RankedRowProps) => {
     else profile.open(props.entry.id);
   };
   return (
-    <button class={styles['row']} type="button" aria-current={isOwn() ? 'true' : undefined} onClick={open}>
-      <b class={styles['rank']}>{props.entry.rank}</b>
+    <RankedButton rank={props.entry.rank} isOwn={isOwn()} onPress={open}>
       <span class={styles['picture']}>
         <Show
           when={isGroup()}
@@ -34,6 +34,6 @@ export const RankedRow = (props: RankedRowProps) => {
       </span>
       <span class={styles['name']}>{props.entry.name}</span>
       <b>{props.entry.score.toLocaleString()}</b>
-    </button>
+    </RankedButton>
   );
 };

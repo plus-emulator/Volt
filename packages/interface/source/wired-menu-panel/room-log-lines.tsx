@@ -1,23 +1,24 @@
 import type { RoomLogLine } from '@volt/world';
 import { Show } from 'solid-js';
 import { describeMoment } from '../describe-moment.ts';
+import { NotedLine } from '../noted-line/noted-line.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { LOG_LEVELS } from './room-log-kinds.ts';
 import styles from './wired-menu-panel.module.css';
 
 const ROW_HEIGHT = 44;
 
+const describeOrigin = ({ level, writtenAt }: RoomLogLine): string =>
+  `${describeMoment(writtenAt)} · ${LOG_LEVELS[level] ?? level}`;
+
 export const RoomLogLines = (props: { readonly lines: readonly RoomLogLine[] }) => (
   <div class={styles['list']}>
     <Show when={props.lines.length > 0} fallback={<p class={styles['text']}>No lines found.</p>}>
       <VirtualGrid entries={props.lines} cellHeight={ROW_HEIGHT}>
         {(line) => (
-          <p class={styles['line']} title={line().text}>
-            <span>{line().text}</span>
-            <small>
-              {describeMoment(line().writtenAt)} · {LOG_LEVELS[line().level] ?? line().level}
-            </small>
-          </p>
+          <NotedLine title={line().text} note={describeOrigin(line())}>
+            {line().text}
+          </NotedLine>
         )}
       </VirtualGrid>
     </Show>
