@@ -3,6 +3,7 @@ import { createMemo, createSignal, onCleanup } from 'solid-js';
 import { CheckField } from '../check-field/check-field.tsx';
 import { ColorChoice, type ColorOption } from '../color-choice/color-choice.tsx';
 import type { WiredRoomControls } from '../wired-room-controls.ts';
+import { writeColorCode } from '../write-color.ts';
 import styles from './furniture-labels.module.css';
 
 interface LabelEditorProps {
@@ -46,7 +47,7 @@ export const LabelEditor = (props: LabelEditorProps) => {
       />
       <ColorChoice
         options={LABEL_COLORS}
-        chosenCode={props.label.color.toString(16).padStart(6, '0')}
+        chosenCode={writeColorCode(props.label.color)}
         onChoose={(hexCode) => change({ color: Number.parseInt(hexCode, 16) })}
       />
       <CheckField

@@ -3,6 +3,7 @@ import { CheckField } from '../check-field/check-field.tsx';
 import { ColorChoice, type ColorOption } from '../color-choice/color-choice.tsx';
 import { SliderField } from '../slider-field/slider-field.tsx';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
+import { writeColorCode } from '../write-color.ts';
 
 interface PresetEditorProps {
   readonly presets: readonly MoodLightPreset[];
@@ -12,7 +13,6 @@ interface PresetEditorProps {
 
 const DIMMEST = 76;
 const BRIGHTEST = 255;
-const COLOR_DIGITS = 6;
 const LIGHT_COLORS: readonly ColorOption[] = [
   { name: 'Cyan', hexCode: '74f5f5' },
   { name: 'Blue', hexCode: '0053f7' },
@@ -37,7 +37,7 @@ export const PresetEditor = (props: PresetEditorProps) => {
       />
       <ColorChoice
         options={LIGHT_COLORS}
-        chosenCode={props.preset.color.toString(16).padStart(COLOR_DIGITS, '0')}
+        chosenCode={writeColorCode(props.preset.color)}
         onChoose={(hexCode) => props.onChange({ ...props.preset, color: Number.parseInt(hexCode, 16) })}
       />
       <SliderField

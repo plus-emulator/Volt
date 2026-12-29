@@ -4,7 +4,7 @@ import type { CatalogueControls } from '../catalogue-controls.ts';
 import { createPurchaseConfirmation, SUCCESS_MESSAGE } from '../catalogue-panel/create-purchase.ts';
 import { PurchaseFooter } from '../catalogue-panel/purchase-footer.tsx';
 import { QuantityField } from '../catalogue-panel/quantity-field.tsx';
-import { readPlainText } from '../catalogue-panel/read-plain-text.ts';
+import { readPlainText } from '../read-plain-text.ts';
 import { describeShortage } from '../describe-shortage.ts';
 import { Panel } from '../panel/panel.tsx';
 import { PanelBody } from '../panel-body/panel-body.tsx';

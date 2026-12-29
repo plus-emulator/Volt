@@ -1,3 +1,4 @@
+import { LARGEST_INTEGER } from '../integer-limits.ts';
 import { FURNITURE_HOLDER, PLAYER_HOLDER, ROOM_HOLDER } from '@volt/world';
 import { bits, check, choice, group, linkedChoice, listOptions, number, when } from '../wired-fields/plain-fields.tsx';
 import { longNumber } from '../wired-fields/special-fields.tsx';
@@ -16,7 +17,6 @@ import {
   SIZE,
   STYLE,
 } from './picture-styles.ts';
-import { LARGEST_INTEGER } from './shared-choices.ts';
 import { describe, type WiredDescription, type WiredDescriptions } from './wired-description.ts';
 
 const WITH_VALUE = 4;

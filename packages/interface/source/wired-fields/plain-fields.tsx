@@ -5,6 +5,7 @@ import { NumberField } from '../number-field/number-field.tsx';
 import type { SelectOption } from '../select-field/select-field.tsx';
 import { SliderField } from '../slider-field/slider-field.tsx';
 import type { WiredField, WiredForm } from '../wired-panel/wired-form.ts';
+import { writeColorCode } from '../write-color.ts';
 import { ChoiceField } from './choice-field.tsx';
 import styles from './wired-fields.module.css';
 
@@ -18,7 +19,6 @@ interface NumberRange {
   readonly scale?: number;
 }
 
-const COLOR_DIGITS = 6;
 const MOST_SLIDER_STEPS = 120;
 
 export const listOptions = (titles: readonly string[], first = 0): Options<number> =>
@@ -100,7 +100,7 @@ export const color =
   (props) => (
     <ColorChoice
       options={options}
-      chosenCode={props.form.readNumber(at).toString(16).padStart(COLOR_DIGITS, '0')}
+      chosenCode={writeColorCode(props.form.readNumber(at))}
       onChoose={(hexCode) => props.form.writeNumber(at, Number.parseInt(hexCode, 16))}
     />
   );

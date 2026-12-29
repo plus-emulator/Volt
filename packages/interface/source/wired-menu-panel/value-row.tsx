@@ -1,5 +1,6 @@
 import type { WiredVariable } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
+import { LARGEST_INTEGER, SMALLEST_INTEGER } from '../integer-limits.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { VariableWrite } from '../wired-menu-controls.ts';
 import { describeValue } from './describe-value.ts';
@@ -12,14 +13,11 @@ interface ValueRowProps {
   readonly onChange: (write: VariableWrite) => void;
 }
 
-const HIGHEST_VALUE = 2_147_483_647;
-const LOWEST_VALUE = -2_147_483_648;
-
 export const ValueRow = (props: ValueRowProps) => {
   const [isEditing, setIsEditing] = createSignal(false);
   const save = (field: HTMLInputElement): void => {
     setIsEditing(false);
-    const value = Math.min(HIGHEST_VALUE, Math.max(LOWEST_VALUE, Math.round(field.valueAsNumber)));
+    const value = Math.min(LARGEST_INTEGER, Math.max(SMALLEST_INTEGER, Math.round(field.valueAsNumber)));
     if (!Number.isNaN(value) && value !== props.value) {
       props.onChange({ variableId: props.variable.id, value, change: 'set' });
     }

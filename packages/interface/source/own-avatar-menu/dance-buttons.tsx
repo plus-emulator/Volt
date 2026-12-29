@@ -1,5 +1,6 @@
 import type { Player } from '@volt/world';
 import { For } from 'solid-js';
+import { CLUB_DANCES, PLAIN_DANCE } from '../avatar-moves.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { ClubMoveButton } from './club-move-button.tsx';
 
@@ -9,20 +10,16 @@ interface DanceButtonsProps {
   readonly onDance: (danceNumber: number) => void;
 }
 
-const PLAIN_DANCE = 1;
-const CLUB_DANCES = [
-  { danceNumber: 2, title: 'Pogo Mogo' },
-  { danceNumber: 3, title: 'Duck Funk' },
-  { danceNumber: 4, title: 'The Rollie' },
-];
-
 export const DanceButtons = (props: DanceButtonsProps) => (
   <>
     <PushButton isDisabled={props.danceNumber === 0} onPress={() => props.onDance(0)}>
       Stop Dancing
     </PushButton>
-    <PushButton isPressed={props.danceNumber === PLAIN_DANCE} onPress={() => props.onDance(PLAIN_DANCE)}>
-      Dance
+    <PushButton
+      isPressed={props.danceNumber === PLAIN_DANCE.danceNumber}
+      onPress={() => props.onDance(PLAIN_DANCE.danceNumber)}
+    >
+      {PLAIN_DANCE.title}
     </PushButton>
     <For each={CLUB_DANCES}>
       {({ danceNumber, title }) => (

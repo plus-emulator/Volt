@@ -1,0 +1,2 @@
+export const LARGEST_INTEGER = 2_147_483_647;
+export const SMALLEST_INTEGER = -2_147_483_648;

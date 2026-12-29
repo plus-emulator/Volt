@@ -1,12 +1,10 @@
 import type { HotelMessage } from '@volt/world';
+import { readPlainText } from '../read-plain-text.ts';
 import type { AlertDescription } from './alert-card.tsx';
 
 type MessageTexts = ReadonlyMap<string, string>;
 
 const NOTICE_TOPICS = /^(?:wired\.error|content_moderation\.message_blocked|forums\.)/;
-
-const readPlainText = (text: string): string =>
-  text.replaceAll(/<br\s*\/?>|\\r|\r\n?/g, '\n').replaceAll(/<\/?[a-z][^>]*>/gi, '');
 
 const fillPlaceholders = (text: string, texts: MessageTexts): string =>
   text.replaceAll(/\$\{([^}]+)\}/g, (placeholder, key: string) => texts.get(key) ?? placeholder);

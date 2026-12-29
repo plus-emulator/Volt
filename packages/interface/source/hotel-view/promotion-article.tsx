@@ -1,6 +1,6 @@
 import type { HotelPromotion } from '@volt/world';
 import { Show } from 'solid-js';
-import { readPlainText } from '../catalogue-panel/read-plain-text.ts';
+import { readPlainText } from '../read-plain-text.ts';
 import type { HotelNewsControls } from '../hotel-news-controls.ts';
 import { isWebAddress } from '../is-web-address.ts';
 import { LinkedText } from '../linked-text/linked-text.tsx';

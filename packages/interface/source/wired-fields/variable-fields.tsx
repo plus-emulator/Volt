@@ -1,6 +1,7 @@
 import { NO_VARIABLE, type WiredVariable } from '@volt/world';
 import { Show } from 'solid-js';
 import { CheckField } from '../check-field/check-field.tsx';
+import { LARGEST_INTEGER } from '../integer-limits.ts';
 import { NumberField } from '../number-field/number-field.tsx';
 import { SelectField } from '../select-field/select-field.tsx';
 import type { WiredField, WiredForm } from '../wired-panel/wired-form.ts';
@@ -25,7 +26,6 @@ interface AmountField extends VariableField {
   readonly most?: number;
 }
 
-const LARGEST_INTEGER = 2_147_483_647;
 const USER_VARIABLE = 0;
 
 const largestNumber = ({ highAt }: AmountField): number =>

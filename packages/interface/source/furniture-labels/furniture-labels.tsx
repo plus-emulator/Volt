@@ -4,7 +4,7 @@ import { followSource } from '../follow-source.ts';
 import { FollowingFrame } from '../following-frame/following-frame.tsx';
 import { placeInView, placeOnHead } from '../following-frame/place-frame.ts';
 import type { RoomControls } from '../room-controls.ts';
-import { writeHexColor } from '../write-hex-color.ts';
+import { writeHexColor } from '../write-color.ts';
 import styles from './furniture-labels.module.css';
 import { LabelEditor } from './label-editor.tsx';
 

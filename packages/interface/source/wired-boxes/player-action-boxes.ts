@@ -1,3 +1,4 @@
+import { LARGEST_INTEGER } from '../integer-limits.ts';
 import { check, choice, listOptions, note, number, when } from '../wired-fields/plain-fields.tsx';
 import { MOST_ROWS, rows, rowText } from '../wired-fields/row-fields.tsx';
 import { furniture, players } from '../wired-fields/source-fields.tsx';
@@ -5,7 +6,7 @@ import { ownFigureButton } from '../wired-fields/special-fields.tsx';
 import { longText, placeholders, text } from '../wired-fields/text-fields.tsx';
 import { amount, variable } from '../wired-fields/variable-fields.tsx';
 import { effectFields, groupNumber } from './player-fields.ts';
-import { BUBBLE_WIDTHS, CARRIED_ITEMS, DIRECTIONS, LARGEST_INTEGER, LONGEST_NAME, TEAMS } from './shared-choices.ts';
+import { BUBBLE_WIDTHS, CARRIED_ITEMS, DIRECTIONS, LONGEST_NAME, TEAMS } from './shared-choices.ts';
 import { describe, type WiredDescriptions } from './wired-description.ts';
 
 const LONGEST_MESSAGE = 400;

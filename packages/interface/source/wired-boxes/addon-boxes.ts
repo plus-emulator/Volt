@@ -1,4 +1,5 @@
 import { FURNITURE_HOLDER, PLAYER_HOLDER } from '@volt/world';
+import { LARGEST_INTEGER } from '../integer-limits.ts';
 import {
   bits,
   check,
@@ -222,7 +223,7 @@ export const ADDON_BOXES: WiredDescriptions = {
       { value: 1, title: 'Another room', follow: (numbers) => numbers },
     ]),
     when(0, [0], [longText('Text', { longest: 1000, part: 1 })]),
-    when(0, [1], [number(2, 'Number of the room', { least: 0, most: 2_147_483_647 })]),
+    when(0, [1], [number(2, 'Number of the room', { least: 0, most: LARGEST_INTEGER })]),
   ),
   2001: describe('Achievements for this room', longText('Achievements, one on each line', { longest: 2000 })),
   2002: describe(

@@ -7,7 +7,7 @@ import { Panel } from '../panel/panel.tsx';
 import { PanelBody } from '../panel-body/panel-body.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { SliderField } from '../slider-field/slider-field.tsx';
-import { writeHexColor } from '../write-hex-color.ts';
+import { writeHexColor } from '../write-color.ts';
 import styles from './backdrop-panel.module.css';
 
 const HIGHEST_TONE = 255;

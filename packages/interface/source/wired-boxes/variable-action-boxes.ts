@@ -1,9 +1,9 @@
+import { LARGEST_INTEGER } from '../integer-limits.ts';
 import { check, choice, listOptions, number, type Options, when } from '../wired-fields/plain-fields.tsx';
 import { furniture, players } from '../wired-fields/source-fields.tsx';
 import { longText } from '../wired-fields/text-fields.tsx';
 import { amount, variable } from '../wired-fields/variable-fields.tsx';
 import { OPERATIONS, OPERATIONS_WITH_AMOUNT } from './operations.ts';
-import { LARGEST_INTEGER } from './shared-choices.ts';
 import { describe, type WiredDescriptions } from './wired-description.ts';
 
 const CURRENCIES: Options<number> = [
