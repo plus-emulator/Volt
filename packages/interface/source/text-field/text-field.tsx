@@ -1,3 +1,4 @@
+import { isComposing } from '../is-composing.ts';
 import styles from './text-field.module.css';
 
 interface TextFieldProps {
@@ -26,7 +27,7 @@ export const TextField = (props: TextFieldProps) => (
     onInput={(event) => props.onInput(event.currentTarget.value)}
     onBlur={() => props.onLeave?.()}
     onKeyDown={(event) => {
-      if (event.key !== 'Enter' || event.isComposing || !props.onEnter) return;
+      if (event.key !== 'Enter' || isComposing(event) || !props.onEnter) return;
       event.preventDefault();
       props.onEnter();
     }}

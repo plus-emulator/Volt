@@ -1,6 +1,7 @@
 import type { AvatarControls } from '../avatar-controls.ts';
 import type { ChatField } from '../chat-field.ts';
 import type { Contributions } from '../contributions.ts';
+import { isComposing } from '../is-composing.ts';
 import type { RoomSelection } from '../room-selection.ts';
 import { readChatLine, WHISPER_COMMAND } from './read-chat-line.ts';
 
@@ -40,7 +41,7 @@ const hasAdjustedWhisper = (key: string, { field, selection }: ChatControls): bo
 };
 
 export const takeChatKey = (event: KeyboardEvent, controls: ChatControls): void => {
-  if (event.isComposing) return;
+  if (isComposing(event)) return;
   if (controls.field.offerKey(event) || hasAdjustedWhisper(event.key, controls)) event.preventDefault();
   else if (event.key === 'Enter') void sendLine(controls, event.shiftKey);
 };
