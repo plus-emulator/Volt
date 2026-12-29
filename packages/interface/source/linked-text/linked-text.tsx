@@ -11,8 +11,9 @@ interface LinkedTextProps {
 
 export const LinkedText = (props: LinkedTextProps) => {
   const canFollow = createMemo(() => props.links.loadReach());
+  const markup = createMemo(() => props.markup);
   return (
-    <For each={readTextPieces(props.markup)}>
+    <For each={readTextPieces(markup())}>
       {({ link = '', text }) => (
         <Switch fallback={text}>
           <Match when={isWebAddress(link)}>
