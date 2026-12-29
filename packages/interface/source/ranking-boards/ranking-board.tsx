@@ -43,8 +43,8 @@ export const RankingBoard = (props: RankingBoardProps) => {
           <thead>
             <tr>
               <th class={styles['rank']}>#</th>
-              <For each={props.ranking.columns}>
-                {({ title, width }) => <th style={{ 'inline-size': COLUMN_WIDTHS[width] }}>{title}</th>}
+              <For each={props.ranking.columns} keyed={false}>
+                {(column) => <th style={{ 'inline-size': COLUMN_WIDTHS[column().width] }}>{column().title}</th>}
               </For>
             </tr>
           </thead>

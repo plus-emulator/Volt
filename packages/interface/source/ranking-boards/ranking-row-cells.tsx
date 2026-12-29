@@ -15,10 +15,10 @@ interface RankingRowCellsProps {
 export const RankingRowCells = (props: RankingRowCellsProps) => (
   <tr>
     <td class={styles['rank']}>{props.row.rank}</td>
-    <For each={props.columns}>
-      {({ fact }) => (
-        <td title={writeRankingFact(props.row, fact)}>
-          <Show when={fact === 'name'} fallback={writeRankingFact(props.row, fact)}>
+    <For each={props.columns} keyed={false}>
+      {(column) => (
+        <td title={writeRankingFact(props.row, column().fact)}>
+          <Show when={column().fact === 'name'} fallback={writeRankingFact(props.row, column().fact)}>
             <button
               class={styles['player']}
               type="button"

@@ -18,19 +18,19 @@ export const RadioField = <Value extends string | number>(props: RadioFieldProps
         data-in-row={props.isInRow ? '' : undefined}
         data-has-icons={props.options.some(({ icon }) => icon) ? '' : undefined}
       >
-        <For each={props.options}>
-          {({ icon, title, value }) => (
-            <label class={checkStyles['field']} title={icon && title}>
+        <For each={props.options} keyed={({ value }) => value}>
+          {(option) => (
+            <label class={checkStyles['field']} title={option().icon && option().title}>
               <input
                 class={checkStyles['box']}
                 type="radio"
                 name={name}
-                aria-label={title}
-                checked={props.value === value}
-                onChange={() => props.onChange(value)}
+                aria-label={option().title}
+                checked={props.value === option().value}
+                onChange={() => props.onChange(option().value)}
               />
-              <Show when={icon} fallback={title}>
-                {(shownIcon) => <ArtIcon name={shownIcon()} title={title} />}
+              <Show when={option().icon} fallback={option().title}>
+                {(shownIcon) => <ArtIcon name={shownIcon()} title={option().title} />}
               </Show>
             </label>
           )}
