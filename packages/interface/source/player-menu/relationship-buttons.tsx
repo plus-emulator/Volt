@@ -20,7 +20,7 @@ export const RelationshipButtons = (props: RelationshipButtonsProps) => {
   );
   return (
     <>
-      <MenuGroup look="icons">
+      <MenuGroup>
         <For each={CHOOSABLE_RELATIONSHIPS}>
           {(relationship) => (
             <PushButton

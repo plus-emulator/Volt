@@ -11,7 +11,7 @@ export const RearrangingMenu = (props: Pick<RoomControls, 'building' | 'player' 
   return (
     <Show when={ownAvatar()}>
       {(avatar) => (
-        <AvatarMenu avatar={avatar()} followAvatar={view.followAvatar}>
+        <AvatarMenu isOwn avatar={avatar()} followAvatar={view.followAvatar}>
           <RearrangeButton building={props.building} selection={props.selection} />
         </AvatarMenu>
       )}

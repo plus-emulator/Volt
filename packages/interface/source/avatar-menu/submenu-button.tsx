@@ -9,17 +9,13 @@ interface SubmenuButtonProps {
 export const SubmenuButton = (props: SubmenuButtonProps) => (
   <PushButton onPress={props.onPress}>
     {props.title}
-    <span class={styles['next']} aria-hidden="true">
-      ›
-    </span>
+    <span class={styles['next']} />
   </PushButton>
 );
 
 export const BackButton = (props: Pick<SubmenuButtonProps, 'onPress'>) => (
   <PushButton onPress={props.onPress}>
-    <span class={styles['back']} aria-hidden="true">
-      ‹
-    </span>
+    <span class={styles['back']} />
     Back
   </PushButton>
 );

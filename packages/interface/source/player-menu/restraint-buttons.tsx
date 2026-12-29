@@ -1,5 +1,4 @@
 import type { Avatar } from '@volt/world';
-import { MenuGroup } from '../avatar-menu/menu-group.tsx';
 import { BlockButton } from '../block-button/block-button.tsx';
 import { followSource } from '../follow-source.ts';
 import type { PeopleControls } from '../people-controls.ts';
@@ -20,10 +19,10 @@ export const RestraintButtons = (props: RestraintButtonsProps) => {
     safety.reports.start({ kind: 'player', accountId, name, roomId: room.visit.roomId, speechId: undefined });
   };
   return (
-    <MenuGroup look="restraints">
+    <>
       <PushButton onPress={toggleIgnoring}>{isIgnored() ? 'Listen' : 'Ignore'}</PushButton>
       <BlockButton accountId={props.target.accountId} controls={safety} friends={friends.friends} />
       <PushButton onPress={report}>Report</PushButton>
-    </MenuGroup>
+    </>
   );
 };

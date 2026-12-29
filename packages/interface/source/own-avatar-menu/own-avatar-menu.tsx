@@ -30,6 +30,7 @@ export const OwnAvatarMenu = (props: OwnAvatarMenuProps) => {
   const canBuild = followSource(props.people.room, (room) => room.canBuild);
   return (
     <AvatarMenu
+      isOwn
       avatar={props.target}
       followAvatar={props.followAvatar}
       onOpenProfile={() => profile.open(props.target.accountId)}
@@ -56,7 +57,7 @@ export const OwnAvatarMenu = (props: OwnAvatarMenuProps) => {
           <DanceButtons player={player} danceNumber={props.target.danceNumber} onDance={avatar.dance} />
         </Match>
         <Match when={submenu() === 'signs'}>
-          <SignButtons onShow={(signNumber) => avatar.express({ name: 'sign', signNumber })} />
+          <SignButtons people={props.people} />
         </Match>
       </Switch>
       <Show when={submenu()}>

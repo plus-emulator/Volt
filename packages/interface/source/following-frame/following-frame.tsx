@@ -21,6 +21,9 @@ export const FollowingFrame = (props: FollowingFrameProps) => {
       element.hidden = !point;
       if (!point) return;
       const { x, y } = props.place(point, element);
+      const pointerShift = point.x - x;
+      element.style.setProperty('--pointer-shift', `${pointerShift}px`);
+      element.toggleAttribute('data-beside', Math.abs(pointerShift) > element.offsetWidth / 2);
       element.style.translate = `calc(${x}px - 50%) calc(${y}px - 100%)`;
     };
     const fitter = new ResizeObserver(() => move(shownPoint));

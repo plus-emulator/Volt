@@ -1,10 +1,10 @@
 import { type Avatar, findAvatarPermissions } from '@volt/world';
 import { createSignal, Match, Switch } from 'solid-js';
 import { AvatarMenu } from '../avatar-menu/avatar-menu.tsx';
-import { MenuGroup } from '../avatar-menu/menu-group.tsx';
 import { BackButton } from '../avatar-menu/submenu-button.tsx';
 import { followSource } from '../follow-source.ts';
 import type { PeopleControls } from '../people-controls.ts';
+import { RelationshipMark } from '../relationship-icon/relationship-mark.tsx';
 import type { RoomView } from '../room-view.ts';
 import { ModerationButtons } from './moderation-buttons.tsx';
 import type { PlayerSubmenu } from './player-submenu.ts';
@@ -24,6 +24,7 @@ export const PlayerMenu = (props: PlayerMenuProps) => {
     <AvatarMenu
       avatar={props.target}
       followAvatar={props.followAvatar}
+      mark={<RelationshipMark friends={props.people.friends.friends} accountId={props.target.accountId} />}
       onOpenProfile={() => props.people.profile.open(props.target.accountId)}
     >
       <Switch>
@@ -40,15 +41,13 @@ export const PlayerMenu = (props: PlayerMenuProps) => {
           <BackButton onPress={() => setSubmenu(undefined)} />
         </Match>
         <Match when={submenu()}>
-          <MenuGroup look="restraints">
-            <ModerationButtons
-              submenu={submenu()}
-              people={props.people}
-              accountId={props.target.accountId}
-              permissions={permissions()}
-              onOpenSubmenu={setSubmenu}
-            />
-          </MenuGroup>
+          <ModerationButtons
+            submenu={submenu()}
+            people={props.people}
+            accountId={props.target.accountId}
+            permissions={permissions()}
+            onOpenSubmenu={setSubmenu}
+          />
           <BackButton onPress={() => setSubmenu((shown) => (shown === 'moderation' ? undefined : 'moderation'))} />
         </Match>
       </Switch>

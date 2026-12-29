@@ -10,8 +10,12 @@ interface AvatarMenuProps {
   readonly avatar: Avatar;
   readonly followAvatar: RoomView['followAvatar'];
   readonly children: SolidElement;
+  readonly isOwn?: boolean;
+  readonly mark?: SolidElement;
   readonly onOpenProfile?: () => void;
 }
+
+const [isFolded, setFolded] = createSignal(false);
 
 export const AvatarMenu = (props: AvatarMenuProps) => {
   const [menu, setMenu] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
@@ -27,13 +31,29 @@ export const AvatarMenu = (props: AvatarMenuProps) => {
     });
   return (
     <FollowingFrame follow={follow} place={placeAroundAvatar}>
-      <nav ref={setMenu} class={styles['menu']} tabindex={-1} aria-label={`Commands for ${props.avatar.name}`}>
-        <Show when={props.onOpenProfile} fallback={<strong class={styles['name']}>{props.avatar.name}</strong>}>
-          <button class={styles['name']} type="button" title="Open profile" onClick={() => props.onOpenProfile?.()}>
-            {props.avatar.name}
-          </button>
+      <nav
+        ref={setMenu}
+        class={styles['menu']}
+        data-own={props.isOwn ? '' : undefined}
+        tabindex={-1}
+        aria-label={`Commands for ${props.avatar.name}`}
+      >
+        <Show when={!isFolded()}>
+          {props.mark && <span class={styles['mark']}>{props.mark}</span>}
+          <Show when={props.onOpenProfile} fallback={<strong class={styles['name']}>{props.avatar.name}</strong>}>
+            <button class={styles['name']} type="button" title="Open profile" onClick={() => props.onOpenProfile?.()}>
+              {props.avatar.name}
+            </button>
+          </Show>
+          <div class={styles['commands']}>{props.children}</div>
         </Show>
-        <div class={styles['commands']}>{props.children}</div>
+        <button
+          class={styles['fold']}
+          type="button"
+          aria-label={isFolded() ? 'Unfold the menu' : 'Fold the menu'}
+          aria-expanded={isFolded() ? 'false' : 'true'}
+          onClick={() => setFolded(!isFolded())}
+        />
       </nav>
     </FollowingFrame>
   );

@@ -1,5 +1,6 @@
 import type { ChatField, Contributions, FigureControls, FurnitureDescriber, HotelControls } from '@volt/interface';
 import type { HotelSession, HotelWorld } from '@volt/session';
+import { addStylesheet } from './add-stylesheet.ts';
 import { createArrowWalking } from './arrow-walking.ts';
 import { createBadgeControls } from './badge-controls.ts';
 import { createCameraControls } from './camera-controls.ts';
@@ -69,6 +70,14 @@ const createOpinionControls = ({ session, world }: ControlSources): Pick<HotelCo
   reputation: { reputation: world.roomReputation, commands: session.reputation },
 });
 
+const createAvatarControls = ({
+  session,
+  settings,
+}: ControlSources): Pick<HotelControls, 'avatar' | 'loadSignArt'> => ({
+  avatar: session.avatar,
+  loadSignArt: () => addStylesheet(`${settings.assetUrl}/packed/signs.css`),
+});
+
 const createChatControls = (sources: ControlSources): Pick<HotelControls, 'chatField' | 'readChatCommand'> => ({
   chatField: sources.chatField,
   readChatCommand: createCommandReader(sources),
@@ -97,7 +106,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
   const profile = createProfileControls(sources);
   return {
     announcements: createAnnouncementControls(sources),
-    avatar: session.avatar,
+    ...createAvatarControls(sources),
     badges,
     building: stage.building,
     camera: createCameraControls(sources, shopControls.shop),
