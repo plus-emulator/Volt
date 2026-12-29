@@ -3,10 +3,10 @@ import { Show } from 'solid-js';
 import { PushButton } from '../push-button/push-button.tsx';
 import { LongTextField } from '../text-field/long-text-field.tsx';
 import { TextField } from '../text-field/text-field.tsx';
-import { createPosting } from './create-posting.ts';
+import { createWriting } from './create-writing.ts';
 import styles from './forums-panel.module.css';
 
-interface PostFormProps {
+interface MessageFormProps {
   readonly forums: Forums;
   readonly title?: string;
   readonly text: string;
@@ -16,17 +16,17 @@ interface PostFormProps {
   readonly onCancel?: () => void;
 }
 
-const SHORTEST_POST = 10;
+const SHORTEST_MESSAGE = 10;
 const LONGEST_TITLE = 120;
 const LONGEST_TEXT = 4000;
 
-export const PostForm = (props: PostFormProps) => {
-  const posting = createPosting(props.forums, () => props.onTextChange(''));
+export const MessageForm = (props: MessageFormProps) => {
+  const writing = createWriting(props.forums, () => props.onTextChange(''));
   const findProblem = (): string => {
-    if (props.title !== undefined && props.title.trim().length < SHORTEST_POST) {
-      return `Write a title of at least ${SHORTEST_POST} characters.`;
+    if (props.title !== undefined && props.title.trim().length < SHORTEST_MESSAGE) {
+      return `Write a title of at least ${SHORTEST_MESSAGE} characters.`;
     }
-    return props.text.trim().length < SHORTEST_POST ? `Write at least ${SHORTEST_POST} characters.` : '';
+    return props.text.trim().length < SHORTEST_MESSAGE ? `Write at least ${SHORTEST_MESSAGE} characters.` : '';
   };
   return (
     <div class={[styles['form'], !props.onTitleChange && styles['reply']]}>
@@ -43,12 +43,12 @@ export const PostForm = (props: PostFormProps) => {
       </Show>
       <LongTextField label="Your message" text={props.text} longestText={LONGEST_TEXT} onInput={props.onTextChange} />
       <div class={styles['send']}>
-        <output>{posting.notice() || findProblem()}</output>
+        <output>{writing.notice() || findProblem()}</output>
         <Show when={props.onCancel}>{(onCancel) => <PushButton onPress={() => onCancel()()}>Cancel</PushButton>}</Show>
         <PushButton
           isMainAction
-          isDisabled={findProblem() !== '' || posting.stage() === 'waiting'}
-          onPress={() => posting.post(props.onSend)}
+          isDisabled={findProblem() !== '' || writing.stage() === 'waiting'}
+          onPress={() => writing.send(props.onSend)}
         >
           Post
         </PushButton>

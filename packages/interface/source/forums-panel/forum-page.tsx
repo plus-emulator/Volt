@@ -3,7 +3,7 @@ import { describeAudience } from './describe-audience.ts';
 import { ForumButtons } from './forum-buttons.tsx';
 import { ForumHeading } from './forum-heading.tsx';
 import type { ForumPageProps } from './forums-panel-props.ts';
-import { PostForm } from './post-form.tsx';
+import { MessageForm } from './message-form.tsx';
 import { RulesForm } from './rules-form.tsx';
 import { SettingsButton } from './settings-button.tsx';
 import { ThreadList } from './thread-list.tsx';
@@ -36,7 +36,7 @@ export const ForumPage = (props: ForumPageProps) => {
           <ForumButtons {...props} onStartThread={change('writing')} />
         </Match>
         <Match when={task() === 'writing'}>
-          <PostForm
+          <MessageForm
             forums={forums}
             title={title()}
             text={text()}

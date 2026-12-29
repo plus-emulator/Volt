@@ -8,7 +8,7 @@ import type { ThreadPageProps } from './forums-panel-props.ts';
 import styles from './forums-panel.module.css';
 import { MessageRow } from './message-row.tsx';
 import { MissingMessage } from './missing-message.tsx';
-import { PostForm } from './post-form.tsx';
+import { MessageForm } from './message-form.tsx';
 import { writeQuote } from './write-quote.ts';
 import { ThreadButtons } from './thread-buttons.tsx';
 
@@ -49,7 +49,7 @@ export const ThreadPage = (props: ThreadPageProps) => {
       </div>
       <ThreadButtons {...props} />
       <Show when={canReply()} fallback={<p>Only {describeAudience(repliers())} can reply here.</p>}>
-        <PostForm
+        <MessageForm
           forums={forums}
           text={draft()}
           onTextChange={setDraft}
