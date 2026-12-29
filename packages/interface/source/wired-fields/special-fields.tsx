@@ -5,12 +5,14 @@ import { LabelledField } from '../labelled-field/labelled-field.tsx';
 import { NumberField } from '../number-field/number-field.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import textStyles from '../text-field/text-field.module.css';
-import type { WiredField } from '../wired-panel/wired-form.ts';
+import type { WiredField, WiredForm } from '../wired-panel/wired-form.ts';
 import styles from './wired-fields.module.css';
 
 const MILLISECONDS = 1000;
 const MINUTE_TEXT_LENGTH = 16;
 const NAME_SEPARATOR = '\t';
+const READ_KEY = 0;
+const WRITE_KEY = 1;
 
 export const longNumber =
   (highAt: number, lowAt: number, title: string): WiredField =>
@@ -80,12 +82,28 @@ export const ownFigureButton: WiredField = (props) => (
   <PushButton onPress={() => props.form.writePart(1, props.form.controls.readOwnFigure())}>Copy my clothes</PushButton>
 );
 
+const storeKey = (form: WiredForm, part: number, key: string): void => {
+  const keys = [READ_KEY, WRITE_KEY].map((position) => (position === part ? key : form.readPart(position)));
+  const numbers = keys[WRITE_KEY] === '' ? [0] : form.settings().numbers;
+  form.change({ text: keys.join(NAME_SEPARATOR), numbers });
+};
+
+export const manyDeletions: WiredField = (props) => (
+  <Show when={props.form.readPart(WRITE_KEY) !== ''}>
+    <CheckField
+      title="Allow deleting many variables at once"
+      isChecked={props.form.readNumber(0) === 1}
+      onChange={(isChecked) => props.form.writeNumber(0, isChecked ? 1 : 0)}
+    />
+  </Show>
+);
+
 export const webKey = (title: string, isReadKey: boolean): WiredField => {
-  const part = isReadKey ? 0 : 1;
+  const part = isReadKey ? READ_KEY : WRITE_KEY;
   return (props) => {
     const reply = followSource(props.form.controls.wired, (wired) => wired.reply);
     createEffect(reply, (received) => {
-      if (received?.kind === 'keyCreated' && received.isReadKey === isReadKey) props.form.writePart(part, received.key);
+      if (received?.kind === 'keyCreated' && received.isReadKey === isReadKey) storeKey(props.form, part, received.key);
     });
     return (
       <LabelledField title={title}>
@@ -94,7 +112,7 @@ export const webKey = (title: string, isReadKey: boolean): WiredField => {
           Make a new key
         </PushButton>
         <Show when={props.form.readPart(part) !== ''}>
-          <PushButton onPress={() => props.form.writePart(part, '')}>Remove this key</PushButton>
+          <PushButton onPress={() => storeKey(props.form, part, '')}>Remove this key</PushButton>
         </Show>
       </LabelledField>
     );

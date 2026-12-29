@@ -8,6 +8,7 @@ import { amount, variable } from '../wired-fields/variable-fields.tsx';
 import { effectFields } from './player-fields.ts';
 import {
   ALL_COMPARISONS,
+  AVATAR_KINDS,
   CARRIED_ITEMS,
   clockTime,
   COMPARISONS,
@@ -62,11 +63,7 @@ const listFields = {
   effect: [number(0, 'Effect', { least: 0, most: 10_000 }), players()],
   item: [choice(0, 'Item', CARRIED_ITEMS), players()],
   avatar: [
-    bits(0, 'Kind', [
-      { value: 0, title: 'Player' },
-      { value: 1, title: 'Pet' },
-      { value: 2, title: 'Bot' },
-    ]),
+    choice(0, 'Kind', AVATAR_KINDS),
     text('Name, empty for anyone', { longest: LONGEST_NAME }),
     players(0, 'Which avatars'),
     players(1, 'Compare with'),

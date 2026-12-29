@@ -1,13 +1,13 @@
 import { FURNITURE_HOLDER, PLAYER_HOLDER } from '@volt/world';
 import { area } from '../wired-fields/area-field.tsx';
 import { avatarAction } from '../wired-fields/avatar-action-field.tsx';
-import { bits, check, choice, listOptions, number } from '../wired-fields/plain-fields.tsx';
+import { check, choice, listOptions, number } from '../wired-fields/plain-fields.tsx';
 import { furniture, holder } from '../wired-fields/source-fields.tsx';
 import { names, text } from '../wired-fields/text-fields.tsx';
 import { nearbyTiles } from '../wired-fields/tile-field.tsx';
 import { variable } from '../wired-fields/variable-fields.tsx';
 import { matchVariable } from './selector-fields.ts';
-import { ALL_COMPARISONS, CARRIED_ITEMS, TEAMS } from './shared-choices.ts';
+import { ALL_COMPARISONS, AVATAR_KINDS, CARRIED_ITEMS, TEAMS } from './shared-choices.ts';
 import { describe, type WiredDescriptions } from './wired-description.ts';
 
 const neighbourhood = [
@@ -20,7 +20,7 @@ const neighbourhood = [
 export const SELECTOR_BOXES: WiredDescriptions = {
   0: describe('Furniture of a kind', furniture(0, 'Like which furniture'), check(0, 'Its state must be the same too')),
   1: { ...describe('Furniture you choose'), hasPicks: () => true },
-  2: describe('Avatars of a kind', bits(0, 'Kind', listOptions(['Players', 'Pets', 'Bots']))),
+  2: describe('Avatars of a kind', choice(0, 'Kind', AVATAR_KINDS)),
   3: describe('Avatars in a team', choice(0, 'Team', [{ value: 0, title: 'Any team' }, ...TEAMS])),
   4: describe(
     'Furniture on furniture',

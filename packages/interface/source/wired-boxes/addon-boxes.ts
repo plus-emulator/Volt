@@ -12,7 +12,7 @@ import {
   when,
 } from '../wired-fields/plain-fields.tsx';
 import { furniture, players, STACK_HOLDER } from '../wired-fields/source-fields.tsx';
-import { shareButton, webKey } from '../wired-fields/special-fields.tsx';
+import { manyDeletions, shareButton, webKey } from '../wired-fields/special-fields.tsx';
 import { longText, text } from '../wired-fields/text-fields.tsx';
 import { amount, variable } from '../wired-fields/variable-fields.tsx';
 import { CONTEXT_MENU_ITEM } from './context-menu-box.ts';
@@ -229,7 +229,7 @@ export const ADDON_BOXES: WiredDescriptions = {
     'Variables on the web',
     webKey('Key to read', true),
     webKey('Key to write', false),
-    check(0, 'Allow deleting many variables at once'),
+    manyDeletions,
     note('Anyone with a key can use the variables of this room. Save to keep new keys.'),
   ),
   2003: {

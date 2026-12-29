@@ -12,7 +12,6 @@ const LONGEST_KEYWORD = 100;
 const LONGEST_PLACEHOLDER = 40;
 const PICKED_BOXES = 1;
 
-const playerName = text('Name of the player, empty for anyone', { longest: LONGEST_NAME });
 const botName = text('Name of the bot', { longest: LONGEST_NAME });
 const chests = 'Which contracts';
 
@@ -29,7 +28,7 @@ export const TRIGGER_BOXES: WiredDescriptions = {
   3: describe('At a set time', number(0, 'Seconds after the timers start', { least: 1, most: 1200, scale: 0.5 })),
   4: describe('Furniture changes its state', furniture()),
   6: describe('Again and again', number(0, 'Seconds between runs', { least: 1, most: 120, scale: 0.5 })),
-  7: describe('Someone enters the room', playerName),
+  7: describe('Someone enters the room', text('Name of the player, empty for anyone', { longest: LONGEST_NAME })),
   8: describe('A game starts'),
   9: describe('A game ends'),
   10: describe(
@@ -70,7 +69,7 @@ export const TRIGGER_BOXES: WiredDescriptions = {
     ),
     hasPicks: (numbers) => numbers[5] === PICKED_BOXES,
   },
-  23: describe('Someone leaves the room', playerName),
+  23: describe('Someone leaves the room'),
   24: describe(
     'Someone clicks an avatar',
     check(0, 'Do not open the card of the avatar'),

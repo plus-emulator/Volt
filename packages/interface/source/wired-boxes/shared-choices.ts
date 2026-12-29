@@ -4,6 +4,12 @@ import type { WiredField } from '../wired-panel/wired-form.ts';
 export const LONGEST_NAME = 32;
 export const LARGEST_INTEGER = 2_147_483_647;
 
+export const AVATAR_KINDS: Options<number> = [
+  { value: 1, title: 'Player' },
+  { value: 2, title: 'Pet' },
+  { value: 4, title: 'Bot' },
+];
+
 export const TEAMS = listOptions(['Red', 'Green', 'Blue', 'Yellow'], 1);
 
 export const DIRECTIONS = [
