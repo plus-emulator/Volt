@@ -9,6 +9,7 @@ interface LinkTargets {
 
 const ROOM_LINK = /^(?:navigator\/goto\/)?(\d+)$/;
 const PANELS_BY_SECTION: Readonly<Record<string, PanelName>> = {
+  achievements: 'progress',
   'avatar-editor': 'figure',
   avatareditor: 'figure',
   catalog: 'catalogue',
@@ -16,6 +17,10 @@ const PANELS_BY_SECTION: Readonly<Record<string, PanelName>> = {
   'friends-messenger': 'friends',
   inventory: 'inventory',
   navigator: 'navigator',
+  questengine: 'progress',
+  quests: 'progress',
+  reward_track: 'progress',
+  talent: 'progress',
 };
 
 export const createLinkFollower =

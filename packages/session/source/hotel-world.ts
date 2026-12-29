@@ -19,9 +19,10 @@ import type {
 import type { AnnouncementsWorld } from './apply-announcements-packet.ts';
 import type { FriendsWorld } from './apply-friends-packet.ts';
 import type { GroupsWorld } from './apply-groups-packet.ts';
+import type { ProgressWorld } from './apply-progress-packet.ts';
 import type { SoundCuesWorld } from './give-sound-cue.ts';
 
-export interface HotelWorld extends AnnouncementsWorld, FriendsWorld, GroupsWorld, SoundCuesWorld {
+export interface HotelWorld extends AnnouncementsWorld, FriendsWorld, GroupsWorld, ProgressWorld, SoundCuesWorld {
   readonly badges: Badges;
   readonly catalogue: Catalogue;
   readonly closet: Closet;

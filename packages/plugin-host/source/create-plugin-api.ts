@@ -4,6 +4,8 @@ import {
   followSource,
   type FurniturePainterLoader,
   type FurnitureSearch,
+  loadRewardDescriber,
+  type RewardSources,
   type RoomLighting,
   type RoomPicking,
   type WarehouseControls,
@@ -21,7 +23,6 @@ import {
 import { createSignal } from 'solid-js';
 import { createPluginSetting } from './create-plugin-setting.ts';
 import { describeCurrency } from './describe-currency.ts';
-import { loadRewardDescriber, type RewardSources } from './load-reward-describer.ts';
 import type { PluginLink } from './plugin-link.ts';
 import { createPluginMessenger } from './plugin-mailbox.ts';
 import { createPluginNotices } from './plugin-notices.ts';

@@ -1,7 +1,9 @@
+export { type Achievement, countReachedLevels } from './achievement.ts';
 export { type Announcement, Announcements, type HotelMessage } from './announcements.ts';
 export { type Avatar, type AvatarPlacement, type Expression, findPlayerAvatar, type Posture } from './avatar.ts';
 export { type Backdrop, type BackdropTone, mixTone, readBackdrop } from './backdrop.ts';
 export { readBadgeDisplay } from './badge-display.ts';
+export type { RankedPlayer, RankingScope } from './badge-ranking.ts';
 export { type Billboard, readBillboard } from './billboard.ts';
 export {
   type Badge,
@@ -13,6 +15,7 @@ export {
   removeBadge,
   wearBadge,
 } from './badges.ts';
+export { type Calendar, type DoorStatus, listDoors } from './calendar.ts';
 export {
   type Breed,
   Catalogue,
@@ -50,6 +53,8 @@ export {
   Conversations,
   type MessageRefusal,
 } from './conversations.ts';
+export type { DailyTask } from './daily-task.ts';
+export { type Earning, EARNING_SOURCES, type EarningSource } from './earnings.ts';
 export { type PluginMessage, PluginMessages } from './plugin-messages.ts';
 export { FloorPlan, type Tile } from './floor-plan.ts';
 export {
@@ -138,8 +143,22 @@ export { Player, type PlayerDetails } from './player.ts';
 export { OpenGroup } from './open-group.ts';
 export { ONLINE_NOTICES, type OnlineNotice, Preferences, type SoundChannel, type Volumes } from './preferences.ts';
 export { type PlayerProfile, Profile, type RelationshipSummary } from './profile.ts';
+export { Progress, type ProgressNews } from './progress.ts';
 export { type Price, Purse } from './purse.ts';
+export type { Quest, QuestCategory } from './quest.ts';
+export { countReady, type ReadyCounts } from './ready-counts.ts';
 export { readChosenColor, RECOLOR_SCOPES, type RecolorScope, splitColor } from './recolorable.ts';
+export { CREDITS_TYPE, type Reward, type RewardStatus } from './reward.ts';
+export {
+  advanceTask,
+  claimReward,
+  countReadyRewards,
+  findRewardStatus,
+  type PremiumOffer,
+  type RewardTrack,
+  type TrackReward,
+  type TrackTask,
+} from './reward-track.ts';
 export { Room } from './room.ts';
 export type {
   PlacementRefusal,
@@ -156,6 +175,7 @@ export { StackingMap } from './stacking-map.ts';
 export { type Craftable, EMPTY_WORKBENCH, type Ingredient, type WorkbenchContent } from './workbench.ts';
 export { canWalkUnder } from './walk-height.ts';
 export { Trade, type TradeEnding, type TradeSide } from './trade.ts';
+export type { TalentLevel, TalentStatus, TalentTask } from './talent-track.ts';
 export { listAreaTiles, spanTiles, type TileArea } from './tile-area.ts';
 export { Warehouse, type WarehouseFurniture, type WarehousePlacement } from './warehouse.ts';
 export {

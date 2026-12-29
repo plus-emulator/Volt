@@ -5,6 +5,7 @@ export {
   LabelledField,
   PaintedImage,
   PushButton,
+  RewardImage,
   SelectField,
   TextField,
   VirtualGrid,
@@ -18,6 +19,8 @@ export type {
   FurnitureSearch,
   PartPlaces,
   PlacedPart,
+  RewardDescriber,
+  RewardDescription,
   TargetButton,
 } from '@volt/interface';
 export { followTimeLeft } from './follow-time-left.ts';
@@ -33,8 +36,6 @@ export {
   isText,
   isTrueOrFalse,
 } from './guards.ts';
-export type { Friend, WarehouseFurniture } from '@volt/world';
+export { CREDITS_TYPE, type Friend, type Reward, type WarehouseFurniture } from '@volt/world';
 export type { ClientMessage, PluginMessenger, ServerMessage, ServerQuestion } from './messages.ts';
 export type * from './plugin.ts';
-export { CREDITS_TYPE, type Reward, type RewardDescriber, type RewardDescription } from './reward.ts';
-export { RewardImage } from './reward-image/reward-image.tsx';

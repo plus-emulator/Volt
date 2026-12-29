@@ -13,9 +13,11 @@ import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
 import type { PreferenceControls } from '../preference-controls.ts';
 import type { ProfileControls } from '../profile-controls.ts';
+import type { ProgressControls } from '../progress-controls.ts';
 import type { RoomView } from '../room-view.ts';
 import { HotelToolbar } from './hotel-toolbar.tsx';
 import { OpenFigure } from './open-figure.tsx';
+import { OpenProgress } from './open-progress.tsx';
 import { OpenSettings } from './open-settings.tsx';
 import { createOpenPanels } from './create-open-panels.ts';
 import type { PanelName, PanelRequest } from './panel-buttons.tsx';
@@ -42,6 +44,7 @@ interface HotelPanelsProps {
   readonly player: Player;
   readonly preferences: PreferenceControls;
   readonly profile: ProfileControls;
+  readonly progress: ProgressControls;
   readonly room: Room;
   readonly shop: CatalogueControls;
   readonly canBuild: boolean;
@@ -94,6 +97,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
           <GroupsPanel controls={props.groups} onClose={() => toggle('groups')} />
         </Show>
       </Loading>
+      <OpenProgress {...props} isOpen={isOpen('progress')} onClose={() => toggle('progress')} />
       <RoomPanels {...props} openPanels={openPanels()} onToggle={toggle} />
     </>
   );

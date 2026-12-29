@@ -8,6 +8,7 @@ import { packFurnitureDescriptions, packFurnitureTitles } from './pack-furniture
 import { packPetTitles } from './pack-pet-titles.ts';
 import { packProductTitles } from './pack-product-titles.ts';
 import { packEffectNames, packPetNames } from './pack-art-names.ts';
+import { packProgressTexts, packQuestTexts } from './pack-progress-texts.ts';
 import { packWardrobe } from './pack-wardrobe.ts';
 import { loadJson } from './read-json.ts';
 
@@ -54,6 +55,8 @@ await Promise.all([
   writeFile(join(outputFolder, 'product-titles.txt'), packProductTitles(productCatalogue, furnitureCatalogue)),
   writeFile(join(outputFolder, 'badge-texts.txt'), packBadgeTexts(hotelTexts)),
   writeFile(join(outputFolder, 'message-texts.txt'), packMessageTexts(hotelTexts)),
+  writeFile(join(outputFolder, 'progress-texts.txt'), packProgressTexts(hotelTexts)),
+  writeFile(join(outputFolder, 'quest-texts.txt'), packQuestTexts(hotelTexts)),
   writeFile(join(outputFolder, 'effect-names.txt'), packEffectNames(effectCatalogue)),
   writeFile(join(outputFolder, 'pet-names.txt'), packPetNames(petCatalogue)),
   writeFile(join(outputFolder, 'figure-rules.txt'), packFigureRules(figureCatalogue)),

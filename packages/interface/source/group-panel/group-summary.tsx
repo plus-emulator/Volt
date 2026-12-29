@@ -1,7 +1,7 @@
 import type { GroupAccess, GroupRole } from '@volt/world';
 import { Show } from 'solid-js';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
-import { describeDate } from '../profile-panel/describe-time.ts';
+import { describeDate } from '../describe-time.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { GroupPanelProps } from './group-panel-props.ts';
 import styles from './group-panel.module.css';

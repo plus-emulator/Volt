@@ -1,0 +1,20 @@
+@layer components {
+  .progress {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .bar {
+    flex: 1;
+    min-inline-size: 3rem;
+    block-size: 0.625rem;
+    accent-color: var(--color-accepted);
+  }
+
+  .numbers {
+    font-size: 0.75rem;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+}

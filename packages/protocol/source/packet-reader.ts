@@ -34,6 +34,10 @@ export class PacketReader {
     return this.#view.getFloat32(this.#advance(4));
   }
 
+  readDouble(): number {
+    return this.#view.getFloat64(this.#advance(8));
+  }
+
   readString(): string {
     return this.#readText(this.#view.getUint16(this.#advance(2)));
   }

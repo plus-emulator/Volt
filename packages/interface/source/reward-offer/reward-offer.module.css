@@ -1,0 +1,33 @@
+@layer components {
+  .offer {
+    display: grid;
+    gap: 0.25rem;
+    justify-items: center;
+    font-size: 0.8125rem;
+  }
+
+  .rewards {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+  }
+
+  .offer[data-status="claimed"] .rewards {
+    opacity: 0.5;
+  }
+
+  .reward {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.125rem;
+    font-weight: bold;
+  }
+
+  .claimed {
+    color: var(--color-accepted);
+    font-weight: bold;
+    white-space: nowrap;
+  }
+}

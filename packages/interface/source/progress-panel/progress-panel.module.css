@@ -1,0 +1,63 @@
+@layer components {
+  .progress {
+    display: grid;
+    grid-template-columns: 10.5rem minmax(0, 1fr);
+    gap: 0.5rem;
+    box-sizing: border-box;
+    inline-size: 46rem;
+    max-inline-size: 100%;
+    block-size: 34rem;
+    max-block-size: calc(100dvb - 11rem);
+    padding: 0.5rem;
+
+    @media (width < 48rem) {
+      grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+    }
+  }
+
+  .sections {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    overflow: auto;
+    scrollbar-width: none;
+
+    @media (width < 48rem) {
+      flex-direction: row;
+    }
+  }
+
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-block-size: 0;
+
+    & p {
+      margin: 0;
+    }
+  }
+
+  .rows {
+    flex: 1;
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+
+  .list {
+    flex: 1;
+    min-block-size: 0;
+  }
+
+  .heading {
+    margin: 0.5rem 0 0.25rem;
+    font-size: var(--font-size-body);
+  }
+
+  .hint {
+    color: var(--color-placeholder);
+    font-size: 0.8125rem;
+  }
+}

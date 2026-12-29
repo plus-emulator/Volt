@@ -1,0 +1,39 @@
+import type { Calendar, EarningSource, Progress, Purse, RankingScope } from '@volt/world';
+import type { BadgeControls } from './badge-controls.ts';
+import type { ContentsControls } from './contents-controls.ts';
+import type { RewardDescriber } from './load-reward-describer.ts';
+
+export interface ProgressText {
+  readonly title: string;
+  readonly text: string;
+  readonly hint: string;
+}
+
+export type ProgressDescriber = (key: string) => ProgressText;
+
+interface ProgressCommands {
+  readonly requestAchievements: () => void;
+  readonly requestQuests: () => void;
+  readonly startQuest: (questId: number) => void;
+  readonly cancelQuest: (questId: number) => void;
+  readonly claimDailyTask: (taskId: number) => void;
+  readonly claimTrackReward: (trackId: string, rewardId: string) => void;
+  readonly buyPremium: (trackId: string) => void;
+  readonly requestTalentTracks: () => void;
+  readonly openCalendarDoor: (calendar: Calendar, day: number) => void;
+  readonly requestBadgeRanking: (scope: RankingScope) => void;
+  readonly requestEarnings: () => void;
+  readonly claimEarnings: (source?: EarningSource) => void;
+}
+
+export interface ProgressControls {
+  readonly progress: Progress;
+  readonly purse: Purse;
+  readonly badges: BadgeControls;
+  readonly commands: ProgressCommands;
+  readonly loadDescriber: () => Promise<ProgressDescriber>;
+  readonly loadQuestDescriber: () => Promise<ProgressDescriber>;
+  readonly loadRewardDescriber: () => Promise<RewardDescriber>;
+  readonly loadFurnitureFinder: ContentsControls['loadFurnitureFinder'];
+  readonly locateImage: (path: string) => string;
+}

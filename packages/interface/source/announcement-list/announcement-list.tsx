@@ -2,16 +2,18 @@ import type { Announcement } from '@volt/world';
 import { For, Show } from 'solid-js';
 import type { AnnouncementControls } from '../announcement-controls.ts';
 import type { BadgeControls } from '../badge-controls.ts';
-
+import type { ProgressControls } from '../progress-controls.ts';
 import styles from './announcement-list.module.css';
-import { AnnouncementNotice, type NoticeContent } from './announcement-notice.tsx';
+import { AnnouncementNotice } from './announcement-notice.tsx';
 import { isFadingMessage } from './describe-message.ts';
+import type { NoticeContent } from './describe-notice.ts';
 import { type AlertContent, OpenAlert } from './open-alert.tsx';
 
 interface AnnouncementListProps {
   readonly shown: readonly Announcement[];
   readonly controls: AnnouncementControls;
   readonly badges: BadgeControls;
+  readonly progress: ProgressControls;
 }
 
 const isNotice = (announcement: Announcement): announcement is NoticeContent =>
@@ -31,6 +33,7 @@ export const AnnouncementList = (props: AnnouncementListProps) => {
               notice={notice}
               controls={props.controls}
               badges={props.badges}
+              progress={props.progress}
               onFade={() => dismiss(notice)}
             />
           )}

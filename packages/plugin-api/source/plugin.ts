@@ -8,6 +8,7 @@ import type {
   FurnitureSearch,
   PartPlaces,
   PlacedPart,
+  RewardDescriber,
   RoomLighting,
   RoomPicking,
   TargetButton,
@@ -17,7 +18,6 @@ import type { FloorFurniture, Inventory, PlayerDetails, Purse, RoomVisit, Tile }
 import type { Accessor, Component } from 'solid-js';
 import type { Guard } from './guards.ts';
 import type { PluginMessenger } from './messages.ts';
-import type { RewardDescriber } from './reward.ts';
 
 export interface PluginButton<Target> extends Omit<TargetButton<Target>, 'onPress'> {
   readonly onPress: (target: Target) => void | Promise<void>;

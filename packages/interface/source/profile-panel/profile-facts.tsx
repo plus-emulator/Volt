@@ -1,6 +1,6 @@
 import type { PlayerProfile } from '@volt/world';
 import { For, Show } from 'solid-js';
-import { describeDate, describeElapsed } from './describe-time.ts';
+import { describeDate, describeElapsed } from '../describe-time.ts';
 import styles from './profile-facts.module.css';
 
 interface ProfileFactsProps {

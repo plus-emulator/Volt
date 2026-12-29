@@ -1,0 +1,160 @@
+import type { Achievement } from './achievement.ts';
+import type { BadgeRanking } from './badge-ranking.ts';
+import type { Calendar } from './calendar.ts';
+import type { DailyTask } from './daily-task.ts';
+import type { Earning } from './earnings.ts';
+import type { Quest, QuestCategory } from './quest.ts';
+import type { RewardTrack } from './reward-track.ts';
+import type { TalentLevel } from './talent-track.ts';
+
+export type ProgressNews =
+  | 'questFinished'
+  | 'questEnded'
+  | 'taskFinished'
+  | 'bonusTaskAdded'
+  | 'trackRewardReady'
+  | 'talentLevelReached'
+  | 'doorOpened'
+  | 'doorRefused'
+  | 'claimRefused'
+  | 'premiumRefused';
+
+export class Progress {
+  #achievements: ReadonlyMap<number, Achievement> | undefined;
+  #questCategories: readonly QuestCategory[] | undefined;
+  #dailyTasks: ReadonlyMap<number, DailyTask> = new Map();
+  #rewardTracks: ReadonlyMap<string, RewardTrack> = new Map();
+  #talentTracks: ReadonlyMap<string, readonly TalentLevel[]> = new Map();
+  #calendar: Calendar | undefined;
+  #openingDay: number | undefined;
+  #badgeRanking: BadgeRanking | undefined;
+  #earnings: readonly Earning[] | undefined;
+  readonly #listeners = new Set<() => void>();
+
+  get achievements(): ReadonlyMap<number, Achievement> | undefined {
+    return this.#achievements;
+  }
+
+  get questCategories(): readonly QuestCategory[] | undefined {
+    return this.#questCategories;
+  }
+
+  get dailyTasks(): ReadonlyMap<number, DailyTask> {
+    return this.#dailyTasks;
+  }
+
+  get rewardTracks(): ReadonlyMap<string, RewardTrack> {
+    return this.#rewardTracks;
+  }
+
+  get talentTracks(): ReadonlyMap<string, readonly TalentLevel[]> {
+    return this.#talentTracks;
+  }
+
+  get calendar(): Calendar | undefined {
+    return this.#calendar;
+  }
+
+  get isOpeningDoor(): boolean {
+    return this.#openingDay !== undefined;
+  }
+
+  get badgeRanking(): BadgeRanking | undefined {
+    return this.#badgeRanking;
+  }
+
+  get earnings(): readonly Earning[] | undefined {
+    return this.#earnings;
+  }
+
+  subscribe(listener: () => void): () => void {
+    this.#listeners.add(listener);
+    return () => this.#listeners.delete(listener);
+  }
+
+  listAchievements(achievements: readonly Achievement[]): void {
+    this.#achievements = new Map(achievements.map((achievement) => [achievement.id, achievement]));
+    this.#announce();
+  }
+
+  changeAchievement(achievement: Achievement): void {
+    if (!this.#achievements) return;
+    this.#achievements = new Map(this.#achievements).set(achievement.id, achievement);
+    this.#announce();
+  }
+
+  listQuests(questCategories: readonly QuestCategory[]): void {
+    this.#questCategories = questCategories;
+    this.#announce();
+  }
+
+  changeQuest(quest: Quest): void {
+    this.#questCategories = this.#questCategories?.map((category) =>
+      category.name === quest.category ? { ...category, quest } : category,
+    );
+    this.#announce();
+  }
+
+  listDailyTasks(tasks: readonly DailyTask[]): void {
+    this.#dailyTasks = new Map(tasks.map((task) => [task.id, task]));
+    this.#announce();
+  }
+
+  addDailyTasks(tasks: readonly DailyTask[]): void {
+    this.listDailyTasks([...this.#dailyTasks.values(), ...tasks]);
+  }
+
+  changeDailyTask(id: number, change: Pick<DailyTask, 'progress' | 'rewardStatus'>): void {
+    const task = this.#dailyTasks.get(id);
+    if (!task) return;
+    this.#dailyTasks = new Map(this.#dailyTasks).set(id, { ...task, ...change });
+    this.#announce();
+  }
+
+  listRewardTracks(tracks: readonly RewardTrack[]): void {
+    this.#rewardTracks = new Map(tracks.map((track) => [track.id, track]));
+    this.#announce();
+  }
+
+  changeRewardTrack(id: string, change: (track: RewardTrack) => Partial<RewardTrack>): void {
+    const track = this.#rewardTracks.get(id);
+    if (!track) return;
+    this.#rewardTracks = new Map(this.#rewardTracks).set(id, { ...track, ...change(track) });
+    this.#announce();
+  }
+
+  listTalentLevels(trackName: string, levels: readonly TalentLevel[]): void {
+    this.#talentTracks = new Map(this.#talentTracks).set(trackName, levels);
+    this.#announce();
+  }
+
+  showCalendar(calendar: Calendar): void {
+    this.#calendar = calendar;
+    this.#announce();
+  }
+
+  awaitDoor(day: number): void {
+    this.#openingDay = day;
+  }
+
+  finishDoor(isOpened: boolean): void {
+    const day = this.#openingDay;
+    this.#openingDay = undefined;
+    if (!isOpened || !this.#calendar || day === undefined) return;
+    this.showCalendar({ ...this.#calendar, openedDays: new Set(this.#calendar.openedDays).add(day) });
+  }
+
+  showBadgeRanking(badgeRanking: BadgeRanking): void {
+    this.#badgeRanking = badgeRanking;
+    this.#announce();
+  }
+
+  listEarnings(earnings: readonly Earning[]): void {
+    this.#earnings = earnings;
+    this.#announce();
+  }
+
+  #announce(): void {
+    for (const listener of this.#listeners) listener();
+  }
+}

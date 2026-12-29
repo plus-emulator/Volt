@@ -15,6 +15,7 @@ import { applyOwnershipPacket } from './apply-ownership-packet.ts';
 import { applyPlayerPacket } from './apply-player-packet.ts';
 import { applyPreferencesPacket } from './apply-preferences-packet.ts';
 import { applyProfilePacket } from './apply-profile-packet.ts';
+import { applyProgressPacket } from './apply-progress-packet.ts';
 import { applyPursePacket } from './apply-purse-packet.ts';
 import { applyRoomPacket } from './apply-room-packet.ts';
 import { applyTradePacket } from './apply-trade-packet.ts';
@@ -42,6 +43,7 @@ export const applyPacket = (world: HotelWorld, packet: IncomingPacket): void => 
   applyBadgesPacket(world.badges, packet.kind, packet);
   applyAnnouncementsPacket(world, packet.kind, packet);
   applyProfilePacket(world.profile, packet.kind, packet);
+  applyProgressPacket(world, packet.kind, packet);
   applyWarehousePacket(world.warehouse, packet.kind, packet);
   applyWiredPacket(world.wired, packet.kind, packet);
   applyMusicPacket(world.music, packet.kind, packet);

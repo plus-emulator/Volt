@@ -319,6 +319,74 @@
     "MusicTrack": {
       "discId": "integer",
       "songId": "integer"
+    },
+    "Achievement": {
+      "id": "integer",
+      "level": "integer",
+      "badgeCode": "string",
+      "levelStart": "integer",
+      "goal": "integer",
+      "rewardAmount": "integer",
+      "rewardPointsType": "integer",
+      "progress": "integer",
+      "isFinished": "boolean",
+      "category": "string",
+      "subcategory": "string",
+      "levelCount": "integer",
+      "displayMethod": "integer",
+      "state": "short"
+    },
+    "SentReward": {
+      "productType": "short",
+      "code": "string",
+      "detail": "string",
+      "amount": "integer"
+    },
+    "DailyTask": {
+      "idHigh": "integer",
+      "id": "integer",
+      "code": "string",
+      "questType": "string",
+      "isBonus": "boolean",
+      "imageVersion": "string",
+      "catalogueName": "string",
+      "goal": "integer",
+      "progress": "integer",
+      "status": "byte",
+      "secondsLeft": "integer",
+      "rewards": "SentReward[]"
+    },
+    "TalentTask": {
+      "achievementId": "integer",
+      "level": "integer",
+      "badgeCode": "string",
+      "status": "integer",
+      "progress": "integer",
+      "goal": "integer"
+    },
+    "TalentReward": {
+      "productCode": "string",
+      "clubDays": "integer"
+    },
+    "TalentLevel": {
+      "level": "integer",
+      "status": "integer",
+      "tasks": "TalentTask[]",
+      "perks": "string[]",
+      "rewards": "TalentReward[]"
+    },
+    "RankedPlayer": {
+      "accountId": "integer",
+      "name": "string",
+      "figure": "string",
+      "rank": "integer",
+      "score": "integer"
+    },
+    "Earning": {
+      "category": "byte",
+      "currency": "byte",
+      "amount": "integer",
+      "productCode": "string"
     }
   },
   "incoming": {
@@ -1910,6 +1978,169 @@
         "roomId": "integer",
         "sampleId": "integer"
       }
+    },
+    "achievementsListed": {
+      "header": 437,
+      "fields": {
+        "achievements": "Achievement[]",
+        "openCategory": "string"
+      }
+    },
+    "achievementChanged": {
+      "header": 3537,
+      "fields": {
+        "achievement": "Achievement"
+      }
+    },
+    "questsListed": {
+      "header": 1571,
+      "fields": {
+        "quests": "Quest[]",
+        "canOpen": "boolean"
+      }
+    },
+    "questStarted": {
+      "header": 3916,
+      "fields": {
+        "quest": "Quest"
+      }
+    },
+    "questCancelled": {
+      "header": 1896,
+      "fields": {
+        "isExpired": "boolean",
+        "quest": "Quest"
+      }
+    },
+    "questCompleted": {
+      "header": 4,
+      "fields": {
+        "quest": "Quest",
+        "canShowDialog": "boolean"
+      }
+    },
+    "dailyTasksListed": {
+      "header": 2395,
+      "fields": {
+        "tasks": "DailyTask[]"
+      }
+    },
+    "dailyTasksAdded": {
+      "header": 2694,
+      "fields": {
+        "tasks": "DailyTask[]"
+      }
+    },
+    "dailyTaskChanged": {
+      "header": 201,
+      "fields": {
+        "idHigh": "integer",
+        "id": "integer",
+        "progress": "integer",
+        "status": "byte",
+        "secondsLeft": "integer"
+      }
+    },
+    "rewardTracksListed": {
+      "header": 110,
+      "fields": {
+        "isDisabled": "boolean",
+        "tracks": "RewardTrack[]",
+        "hasChanged": "boolean"
+      }
+    },
+    "trackTaskAdvanced": {
+      "header": 2480,
+      "fields": {
+        "trackId": "string",
+        "taskId": "string",
+        "progress": "integer",
+        "trackPoints": "integer"
+      }
+    },
+    "trackRewardClaimed": {
+      "header": 1816,
+      "fields": {
+        "trackId": "string",
+        "rewardId": "string",
+        "result": "integer"
+      }
+    },
+    "premiumBought": {
+      "header": 3675,
+      "fields": {
+        "trackId": "string",
+        "result": "integer",
+        "trackPoints": "integer"
+      }
+    },
+    "talentTrackListed": {
+      "header": 3917,
+      "fields": {
+        "name": "string",
+        "levels": "TalentLevel[]"
+      }
+    },
+    "talentLevelReached": {
+      "header": 847,
+      "fields": {
+        "name": "string",
+        "level": "integer",
+        "perks": "string[]",
+        "rewards": "TalentReward[]"
+      }
+    },
+    "calendarShown": {
+      "header": 1091,
+      "fields": {
+        "name": "string",
+        "image": "string",
+        "today": "integer",
+        "dayCount": "integer",
+        "openedDays": "integer[]",
+        "missedDays": "integer[]"
+      }
+    },
+    "calendarDoorOpened": {
+      "header": 1309,
+      "fields": {
+        "isOpened": "boolean",
+        "productCode": "string",
+        "image": "string",
+        "className": "string"
+      }
+    },
+    "badgeRankingListed": {
+      "header": 3153,
+      "fields": {
+        "scope": "integer",
+        "rarity": "integer",
+        "page": "integer",
+        "pageSize": "integer",
+        "playerCount": "integer",
+        "players": "RankedPlayer[]",
+        "hasOwnRank": "boolean",
+        "ownRank": "RankedPlayer"
+      }
+    },
+    "earningsListed": {
+      "header": 2,
+      "fields": {
+        "earnings": "Earning[]"
+      }
+    },
+    "earningsClaimed": {
+      "header": 197,
+      "fields": {
+        "category": "byte",
+        "isPaid": "boolean"
+      }
+    },
+    "earningsAdded": {
+      "header": 505,
+      "fields": {
+        "category": "byte"
+      }
     }
   },
   "outgoing": {
@@ -3171,6 +3402,77 @@
       "header": 3054,
       "fields": {
         "choice": "integer"
+      }
+    },
+    "requestAchievements": {
+      "header": 1429,
+      "fields": {}
+    },
+    "requestQuests": {
+      "header": 625,
+      "fields": {}
+    },
+    "startQuest": {
+      "header": 314,
+      "fields": {
+        "questId": "integer"
+      }
+    },
+    "cancelQuest": {
+      "header": 454,
+      "fields": {
+        "questId": "integer"
+      }
+    },
+    "claimDailyTask": {
+      "header": 4101,
+      "fields": {
+        "taskId": "integer"
+      }
+    },
+    "claimTrackReward": {
+      "header": 1310,
+      "fields": {
+        "trackId": "string",
+        "rewardId": "string"
+      }
+    },
+    "buyPremium": {
+      "header": 1785,
+      "fields": {
+        "trackId": "string"
+      }
+    },
+    "requestTalentTrack": {
+      "header": 1055,
+      "fields": {
+        "name": "string"
+      }
+    },
+    "openCalendarDoor": {
+      "header": 2705,
+      "fields": {
+        "calendarName": "string",
+        "day": "integer"
+      }
+    },
+    "requestBadgeRanking": {
+      "header": 2563,
+      "fields": {
+        "scope": "integer",
+        "rarity": "integer",
+        "page": "integer",
+        "pageSize": "integer"
+      }
+    },
+    "requestEarnings": {
+      "header": 3599,
+      "fields": {}
+    },
+    "claimEarnings": {
+      "header": 1671,
+      "fields": {
+        "category": "byte"
       }
     }
   }

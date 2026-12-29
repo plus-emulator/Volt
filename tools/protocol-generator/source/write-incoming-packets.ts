@@ -29,6 +29,8 @@ const HANDWRITTEN_STRUCTURES: Readonly<Record<string, string>> = {
   MoodLightSettings: '../mood-light-settings.ts',
   OptionalRider: '../roller-rider.ts',
   OwnedFurniture: '../owned-furniture.ts',
+  Quest: '../quest.ts',
+  RewardTrack: '../reward-track.ts',
   RoomListing: '../room-listing.ts',
   StackingChanges: '../stacking-changes.ts',
   TradeSide: '../trade-side.ts',

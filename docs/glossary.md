@@ -180,3 +180,15 @@ Use these words in names. Do not use the words in the last column for the same t
 | sound channel   | The sounds that share one volume                   | category           |
 | volume          | How loud a sound channel is, from 0 to 100         | gain, level        |
 | preference      | A choice that the hotel keeps for a player         | user setting       |
+| achievement     | A badge with levels that a player earns by playing | medal              |
+| quest           | A task that a player starts and may cancel         | mission            |
+| daily task      | A task the hotel gives a player for one day        | daily quest        |
+| reward track    | Rewards that a player unlocks with track points    | path               |
+| track points    | The score of a player on one reward track          | XP                 |
+| premium         | The paid half of a reward track                    | VIP, club          |
+| talent track    | Levels of achievements that unlock perks           | path               |
+| perk            | Something a talent level allows, such as trading   | permission         |
+| calendar        | A campaign with a door to open on each day         | advent             |
+| calendar door   | One day of a calendar, with a reward behind it     | window             |
+| badge ranking   | The players with the most badges                   | leaderboard        |
+| earnings        | Currency that waits until the player claims it     | vault, income      |

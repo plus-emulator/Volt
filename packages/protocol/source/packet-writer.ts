@@ -18,6 +18,12 @@ export class PacketWriter {
     return this;
   }
 
+  writeByte(value: number): this {
+    const start = this.#reserve(1);
+    this.#view.setUint8(start, value);
+    return this;
+  }
+
   writeInteger(value: number): this {
     const start = this.#reserve(4);
     this.#view.setInt32(start, value);

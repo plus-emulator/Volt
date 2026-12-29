@@ -4,6 +4,7 @@ export { IconCell } from './icon-cell/icon-cell.tsx';
 export { PaintedImage } from './painted-image/painted-image.tsx';
 export { LabelledField } from './labelled-field/labelled-field.tsx';
 export { PushButton } from './push-button/push-button.tsx';
+export { RewardImage } from './reward-image/reward-image.tsx';
 export { SelectField } from './select-field/select-field.tsx';
 export { TextField } from './text-field/text-field.tsx';
 export { VirtualGrid } from './virtual-grid/virtual-grid.tsx';

@@ -13,6 +13,8 @@ import { readMessageContent } from '../message-content.ts';
 import { readMoodLightSettings } from '../mood-light-settings.ts';
 import { readOptionalRider } from '../roller-rider.ts';
 import { readOwnedFurniture } from '../owned-furniture.ts';
+import { readQuest } from '../quest.ts';
+import { readRewardTrack } from '../reward-track.ts';
 import { readRoomListing } from '../room-listing.ts';
 import { readStackingChanges } from '../stacking-changes.ts';
 import { readTradeSide } from '../trade-side.ts';
@@ -69,6 +71,14 @@ import type {
   WiredBox,
   Song,
   MusicTrack,
+  Achievement,
+  SentReward,
+  DailyTask,
+  TalentTask,
+  TalentReward,
+  TalentLevel,
+  RankedPlayer,
+  Earning,
   IncomingPacket,
 } from './incoming-packets.ts';
 
@@ -437,6 +447,82 @@ const readSong = (reader: PacketReader): Song => ({
 const readMusicTrack = (reader: PacketReader): MusicTrack => ({
   discId: reader.readInteger(),
   songId: reader.readInteger(),
+});
+
+const readAchievement = (reader: PacketReader): Achievement => ({
+  id: reader.readInteger(),
+  level: reader.readInteger(),
+  badgeCode: reader.readString(),
+  levelStart: reader.readInteger(),
+  goal: reader.readInteger(),
+  rewardAmount: reader.readInteger(),
+  rewardPointsType: reader.readInteger(),
+  progress: reader.readInteger(),
+  isFinished: reader.readBoolean(),
+  category: reader.readString(),
+  subcategory: reader.readString(),
+  levelCount: reader.readInteger(),
+  displayMethod: reader.readInteger(),
+  state: reader.readShort(),
+});
+
+const readSentReward = (reader: PacketReader): SentReward => ({
+  productType: reader.readShort(),
+  code: reader.readString(),
+  detail: reader.readString(),
+  amount: reader.readInteger(),
+});
+
+const readDailyTask = (reader: PacketReader): DailyTask => ({
+  idHigh: reader.readInteger(),
+  id: reader.readInteger(),
+  code: reader.readString(),
+  questType: reader.readString(),
+  isBonus: reader.readBoolean(),
+  imageVersion: reader.readString(),
+  catalogueName: reader.readString(),
+  goal: reader.readInteger(),
+  progress: reader.readInteger(),
+  status: reader.readByte(),
+  secondsLeft: reader.readInteger(),
+  rewards: reader.readList(readSentReward),
+});
+
+const readTalentTask = (reader: PacketReader): TalentTask => ({
+  achievementId: reader.readInteger(),
+  level: reader.readInteger(),
+  badgeCode: reader.readString(),
+  status: reader.readInteger(),
+  progress: reader.readInteger(),
+  goal: reader.readInteger(),
+});
+
+const readTalentReward = (reader: PacketReader): TalentReward => ({
+  productCode: reader.readString(),
+  clubDays: reader.readInteger(),
+});
+
+const readTalentLevel = (reader: PacketReader): TalentLevel => ({
+  level: reader.readInteger(),
+  status: reader.readInteger(),
+  tasks: reader.readList(readTalentTask),
+  perks: reader.readList((entry) => entry.readString()),
+  rewards: reader.readList(readTalentReward),
+});
+
+const readRankedPlayer = (reader: PacketReader): RankedPlayer => ({
+  accountId: reader.readInteger(),
+  name: reader.readString(),
+  figure: reader.readString(),
+  rank: reader.readInteger(),
+  score: reader.readInteger(),
+});
+
+const readEarning = (reader: PacketReader): Earning => ({
+  category: reader.readByte(),
+  currency: reader.readByte(),
+  amount: reader.readInteger(),
+  productCode: reader.readString(),
 });
 
 type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
@@ -1789,5 +1875,142 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
     ],
 
     [3003, (reader) => ({ kind: 'wiredSamplePlayed', roomId: reader.readInteger(), sampleId: reader.readInteger() })],
+
+    [
+      437,
+      (reader) => ({
+        kind: 'achievementsListed',
+        achievements: reader.readList(readAchievement),
+        openCategory: reader.readString(),
+      }),
+    ],
+
+    [3537, (reader) => ({ kind: 'achievementChanged', achievement: readAchievement(reader) })],
+
+    [1571, (reader) => ({ kind: 'questsListed', quests: reader.readList(readQuest), canOpen: reader.readBoolean() })],
+
+    [3916, (reader) => ({ kind: 'questStarted', quest: readQuest(reader) })],
+
+    [1896, (reader) => ({ kind: 'questCancelled', isExpired: reader.readBoolean(), quest: readQuest(reader) })],
+
+    [4, (reader) => ({ kind: 'questCompleted', quest: readQuest(reader), canShowDialog: reader.readBoolean() })],
+
+    [2395, (reader) => ({ kind: 'dailyTasksListed', tasks: reader.readList(readDailyTask) })],
+
+    [2694, (reader) => ({ kind: 'dailyTasksAdded', tasks: reader.readList(readDailyTask) })],
+
+    [
+      201,
+      (reader) => ({
+        kind: 'dailyTaskChanged',
+        idHigh: reader.readInteger(),
+        id: reader.readInteger(),
+        progress: reader.readInteger(),
+        status: reader.readByte(),
+        secondsLeft: reader.readInteger(),
+      }),
+    ],
+
+    [
+      110,
+      (reader) => ({
+        kind: 'rewardTracksListed',
+        isDisabled: reader.readBoolean(),
+        tracks: reader.readList(readRewardTrack),
+        hasChanged: reader.readBoolean(),
+      }),
+    ],
+
+    [
+      2480,
+      (reader) => ({
+        kind: 'trackTaskAdvanced',
+        trackId: reader.readString(),
+        taskId: reader.readString(),
+        progress: reader.readInteger(),
+        trackPoints: reader.readInteger(),
+      }),
+    ],
+
+    [
+      1816,
+      (reader) => ({
+        kind: 'trackRewardClaimed',
+        trackId: reader.readString(),
+        rewardId: reader.readString(),
+        result: reader.readInteger(),
+      }),
+    ],
+
+    [
+      3675,
+      (reader) => ({
+        kind: 'premiumBought',
+        trackId: reader.readString(),
+        result: reader.readInteger(),
+        trackPoints: reader.readInteger(),
+      }),
+    ],
+
+    [
+      3917,
+      (reader) => ({ kind: 'talentTrackListed', name: reader.readString(), levels: reader.readList(readTalentLevel) }),
+    ],
+
+    [
+      847,
+      (reader) => ({
+        kind: 'talentLevelReached',
+        name: reader.readString(),
+        level: reader.readInteger(),
+        perks: reader.readList((entry) => entry.readString()),
+        rewards: reader.readList(readTalentReward),
+      }),
+    ],
+
+    [
+      1091,
+      (reader) => ({
+        kind: 'calendarShown',
+        name: reader.readString(),
+        image: reader.readString(),
+        today: reader.readInteger(),
+        dayCount: reader.readInteger(),
+        openedDays: reader.readList((entry) => entry.readInteger()),
+        missedDays: reader.readList((entry) => entry.readInteger()),
+      }),
+    ],
+
+    [
+      1309,
+      (reader) => ({
+        kind: 'calendarDoorOpened',
+        isOpened: reader.readBoolean(),
+        productCode: reader.readString(),
+        image: reader.readString(),
+        className: reader.readString(),
+      }),
+    ],
+
+    [
+      3153,
+      (reader) => ({
+        kind: 'badgeRankingListed',
+        scope: reader.readInteger(),
+        rarity: reader.readInteger(),
+        page: reader.readInteger(),
+        pageSize: reader.readInteger(),
+        playerCount: reader.readInteger(),
+        players: reader.readList(readRankedPlayer),
+        hasOwnRank: reader.readBoolean(),
+        ownRank: readRankedPlayer(reader),
+      }),
+    ],
+
+    [2, (reader) => ({ kind: 'earningsListed', earnings: reader.readList(readEarning) })],
+
+    [197, (reader) => ({ kind: 'earningsClaimed', category: reader.readByte(), isPaid: reader.readBoolean() })],
+
+    [505, (reader) => ({ kind: 'earningsAdded', category: reader.readByte() })],
   ],
 );

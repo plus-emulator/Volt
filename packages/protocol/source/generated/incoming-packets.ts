@@ -13,6 +13,8 @@ import type { MessageContent } from '../message-content.ts';
 import type { MoodLightSettings } from '../mood-light-settings.ts';
 import type { OptionalRider } from '../roller-rider.ts';
 import type { OwnedFurniture } from '../owned-furniture.ts';
+import type { Quest } from '../quest.ts';
+import type { RewardTrack } from '../reward-track.ts';
 import type { RoomListing } from '../room-listing.ts';
 import type { StackingChanges } from '../stacking-changes.ts';
 import type { TradeSide } from '../trade-side.ts';
@@ -385,6 +387,82 @@ export interface Song {
 export interface MusicTrack {
   readonly discId: number;
   readonly songId: number;
+}
+
+export interface Achievement {
+  readonly id: number;
+  readonly level: number;
+  readonly badgeCode: string;
+  readonly levelStart: number;
+  readonly goal: number;
+  readonly rewardAmount: number;
+  readonly rewardPointsType: number;
+  readonly progress: number;
+  readonly isFinished: boolean;
+  readonly category: string;
+  readonly subcategory: string;
+  readonly levelCount: number;
+  readonly displayMethod: number;
+  readonly state: number;
+}
+
+export interface SentReward {
+  readonly productType: number;
+  readonly code: string;
+  readonly detail: string;
+  readonly amount: number;
+}
+
+export interface DailyTask {
+  readonly idHigh: number;
+  readonly id: number;
+  readonly code: string;
+  readonly questType: string;
+  readonly isBonus: boolean;
+  readonly imageVersion: string;
+  readonly catalogueName: string;
+  readonly goal: number;
+  readonly progress: number;
+  readonly status: number;
+  readonly secondsLeft: number;
+  readonly rewards: readonly SentReward[];
+}
+
+export interface TalentTask {
+  readonly achievementId: number;
+  readonly level: number;
+  readonly badgeCode: string;
+  readonly status: number;
+  readonly progress: number;
+  readonly goal: number;
+}
+
+export interface TalentReward {
+  readonly productCode: string;
+  readonly clubDays: number;
+}
+
+export interface TalentLevel {
+  readonly level: number;
+  readonly status: number;
+  readonly tasks: readonly TalentTask[];
+  readonly perks: readonly string[];
+  readonly rewards: readonly TalentReward[];
+}
+
+export interface RankedPlayer {
+  readonly accountId: number;
+  readonly name: string;
+  readonly figure: string;
+  readonly rank: number;
+  readonly score: number;
+}
+
+export interface Earning {
+  readonly category: number;
+  readonly currency: number;
+  readonly amount: number;
+  readonly productCode: string;
 }
 
 export interface LoginAcceptedPacket {
@@ -1792,6 +1870,148 @@ export interface WiredSamplePlayedPacket {
   readonly sampleId: number;
 }
 
+export interface AchievementsListedPacket {
+  readonly kind: 'achievementsListed';
+  readonly achievements: readonly Achievement[];
+  readonly openCategory: string;
+}
+
+export interface AchievementChangedPacket {
+  readonly kind: 'achievementChanged';
+  readonly achievement: Achievement;
+}
+
+export interface QuestsListedPacket {
+  readonly kind: 'questsListed';
+  readonly quests: readonly Quest[];
+  readonly canOpen: boolean;
+}
+
+export interface QuestStartedPacket {
+  readonly kind: 'questStarted';
+  readonly quest: Quest;
+}
+
+export interface QuestCancelledPacket {
+  readonly kind: 'questCancelled';
+  readonly isExpired: boolean;
+  readonly quest: Quest;
+}
+
+export interface QuestCompletedPacket {
+  readonly kind: 'questCompleted';
+  readonly quest: Quest;
+  readonly canShowDialog: boolean;
+}
+
+export interface DailyTasksListedPacket {
+  readonly kind: 'dailyTasksListed';
+  readonly tasks: readonly DailyTask[];
+}
+
+export interface DailyTasksAddedPacket {
+  readonly kind: 'dailyTasksAdded';
+  readonly tasks: readonly DailyTask[];
+}
+
+export interface DailyTaskChangedPacket {
+  readonly kind: 'dailyTaskChanged';
+  readonly idHigh: number;
+  readonly id: number;
+  readonly progress: number;
+  readonly status: number;
+  readonly secondsLeft: number;
+}
+
+export interface RewardTracksListedPacket {
+  readonly kind: 'rewardTracksListed';
+  readonly isDisabled: boolean;
+  readonly tracks: readonly RewardTrack[];
+  readonly hasChanged: boolean;
+}
+
+export interface TrackTaskAdvancedPacket {
+  readonly kind: 'trackTaskAdvanced';
+  readonly trackId: string;
+  readonly taskId: string;
+  readonly progress: number;
+  readonly trackPoints: number;
+}
+
+export interface TrackRewardClaimedPacket {
+  readonly kind: 'trackRewardClaimed';
+  readonly trackId: string;
+  readonly rewardId: string;
+  readonly result: number;
+}
+
+export interface PremiumBoughtPacket {
+  readonly kind: 'premiumBought';
+  readonly trackId: string;
+  readonly result: number;
+  readonly trackPoints: number;
+}
+
+export interface TalentTrackListedPacket {
+  readonly kind: 'talentTrackListed';
+  readonly name: string;
+  readonly levels: readonly TalentLevel[];
+}
+
+export interface TalentLevelReachedPacket {
+  readonly kind: 'talentLevelReached';
+  readonly name: string;
+  readonly level: number;
+  readonly perks: readonly string[];
+  readonly rewards: readonly TalentReward[];
+}
+
+export interface CalendarShownPacket {
+  readonly kind: 'calendarShown';
+  readonly name: string;
+  readonly image: string;
+  readonly today: number;
+  readonly dayCount: number;
+  readonly openedDays: readonly number[];
+  readonly missedDays: readonly number[];
+}
+
+export interface CalendarDoorOpenedPacket {
+  readonly kind: 'calendarDoorOpened';
+  readonly isOpened: boolean;
+  readonly productCode: string;
+  readonly image: string;
+  readonly className: string;
+}
+
+export interface BadgeRankingListedPacket {
+  readonly kind: 'badgeRankingListed';
+  readonly scope: number;
+  readonly rarity: number;
+  readonly page: number;
+  readonly pageSize: number;
+  readonly playerCount: number;
+  readonly players: readonly RankedPlayer[];
+  readonly hasOwnRank: boolean;
+  readonly ownRank: RankedPlayer;
+}
+
+export interface EarningsListedPacket {
+  readonly kind: 'earningsListed';
+  readonly earnings: readonly Earning[];
+}
+
+export interface EarningsClaimedPacket {
+  readonly kind: 'earningsClaimed';
+  readonly category: number;
+  readonly isPaid: boolean;
+}
+
+export interface EarningsAddedPacket {
+  readonly kind: 'earningsAdded';
+  readonly category: number;
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -1988,4 +2208,25 @@ export type IncomingPacket =
   | PlaylistListedPacket
   | DiscsListedPacket
   | SongStartedPacket
-  | WiredSamplePlayedPacket;
+  | WiredSamplePlayedPacket
+  | AchievementsListedPacket
+  | AchievementChangedPacket
+  | QuestsListedPacket
+  | QuestStartedPacket
+  | QuestCancelledPacket
+  | QuestCompletedPacket
+  | DailyTasksListedPacket
+  | DailyTasksAddedPacket
+  | DailyTaskChangedPacket
+  | RewardTracksListedPacket
+  | TrackTaskAdvancedPacket
+  | TrackRewardClaimedPacket
+  | PremiumBoughtPacket
+  | TalentTrackListedPacket
+  | TalentLevelReachedPacket
+  | CalendarShownPacket
+  | CalendarDoorOpenedPacket
+  | BadgeRankingListedPacket
+  | EarningsListedPacket
+  | EarningsClaimedPacket
+  | EarningsAddedPacket;

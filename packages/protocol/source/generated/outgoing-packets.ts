@@ -1094,3 +1094,51 @@ export const encodeRequestCurrentSong = (): Uint8Array<ArrayBuffer> => new Packe
 
 export const encodeChooseOnlineNotice = (packet: { readonly choice: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(3054).writeInteger(packet.choice).finish();
+
+export const encodeRequestAchievements = (): Uint8Array<ArrayBuffer> => new PacketWriter(1429).finish();
+
+export const encodeRequestQuests = (): Uint8Array<ArrayBuffer> => new PacketWriter(625).finish();
+
+export const encodeStartQuest = (packet: { readonly questId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(314).writeInteger(packet.questId).finish();
+
+export const encodeCancelQuest = (packet: { readonly questId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(454).writeInteger(packet.questId).finish();
+
+export const encodeClaimDailyTask = (packet: { readonly taskId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(4101).writeInteger(packet.taskId).finish();
+
+export const encodeClaimTrackReward = (packet: {
+  readonly trackId: string;
+  readonly rewardId: string;
+}): Uint8Array<ArrayBuffer> => new PacketWriter(1310).writeString(packet.trackId).writeString(packet.rewardId).finish();
+
+export const encodeBuyPremium = (packet: { readonly trackId: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1785).writeString(packet.trackId).finish();
+
+export const encodeRequestTalentTrack = (packet: { readonly name: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1055).writeString(packet.name).finish();
+
+export const encodeOpenCalendarDoor = (packet: {
+  readonly calendarName: string;
+  readonly day: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2705).writeString(packet.calendarName).writeInteger(packet.day).finish();
+
+export const encodeRequestBadgeRanking = (packet: {
+  readonly scope: number;
+  readonly rarity: number;
+  readonly page: number;
+  readonly pageSize: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2563)
+    .writeInteger(packet.scope)
+    .writeInteger(packet.rarity)
+    .writeInteger(packet.page)
+    .writeInteger(packet.pageSize)
+    .finish();
+
+export const encodeRequestEarnings = (): Uint8Array<ArrayBuffer> => new PacketWriter(3599).finish();
+
+export const encodeClaimEarnings = (packet: { readonly category: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1671).writeByte(packet.category).finish();

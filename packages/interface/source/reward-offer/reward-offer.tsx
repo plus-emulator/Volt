@@ -1,0 +1,50 @@
+import type { Reward, RewardStatus } from '@volt/world';
+import { createMemo, createSignal, For, Match, Show, Switch } from 'solid-js';
+import type { RewardDescriber } from '../load-reward-describer.ts';
+import type { ProgressControls } from '../progress-controls.ts';
+import { PushButton } from '../push-button/push-button.tsx';
+import { RewardImage } from '../reward-image/reward-image.tsx';
+import styles from './reward-offer.module.css';
+
+interface RewardOfferProps {
+  readonly rewards: readonly Reward[];
+  readonly status: RewardStatus;
+  readonly controls: Pick<ProgressControls, 'loadRewardDescriber'>;
+  readonly onClaim?: () => void;
+}
+
+const countReward = (reward: Reward): number => ('amount' in reward ? reward.amount : 1);
+
+export const RewardOffer = (props: RewardOfferProps) => {
+  const describe = createMemo((): Promise<RewardDescriber> => props.controls.loadRewardDescriber());
+  const [hasClaimed, setHasClaimed] = createSignal(false);
+  const claim = (): void => {
+    setHasClaimed(true);
+    props.onClaim?.();
+  };
+  const titles = () => props.rewards.map((reward) => describe()(reward).title).join(', ');
+  return (
+    <span class={styles['offer']} data-status={props.status}>
+      <span class={styles['rewards']}>
+        <For each={props.rewards}>
+          {(reward) => (
+            <span class={styles['reward']}>
+              <Show when={countReward(reward) > 1}>{countReward(reward).toLocaleString()}</Show>
+              <RewardImage reward={reward} describe={describe()} isSmall />
+            </span>
+          )}
+        </For>
+      </span>
+      <Switch>
+        <Match when={props.status === 'ready'}>
+          <PushButton label={`Claim ${titles()}`} isDisabled={hasClaimed()} onPress={claim}>
+            Claim
+          </PushButton>
+        </Match>
+        <Match when={props.status === 'claimed'}>
+          <span class={styles['claimed']}>✓ Claimed</span>
+        </Match>
+      </Switch>
+    </span>
+  );
+};

@@ -39,6 +39,7 @@ import { NavigatorCommands } from './navigator-commands.ts';
 import { OwnershipCommands } from './ownership-commands.ts';
 import { PreferenceCommands } from './preference-commands.ts';
 import { ProfileCommands } from './profile-commands.ts';
+import { ProgressCommands } from './progress-commands.ts';
 import { TradeCommands } from './trade-commands.ts';
 import { WarehouseCommands } from './warehouse-commands.ts';
 import { WorkbenchCommands } from './workbench-commands.ts';
@@ -76,6 +77,7 @@ export class HotelSession {
   readonly ownership: OwnershipCommands;
   readonly preferences: PreferenceCommands;
   readonly profile: ProfileCommands;
+  readonly progress: ProgressCommands;
   readonly trade: TradeCommands;
   readonly warehouse: WarehouseCommands;
   readonly workbench: WorkbenchCommands;
@@ -106,6 +108,7 @@ export class HotelSession {
     this.ownership = new OwnershipCommands(options.world, (packet) => this.#socket.send(packet));
     this.preferences = new PreferenceCommands(options.world.preferences, (packet) => this.#socket.send(packet));
     this.profile = new ProfileCommands((packet) => this.#socket.send(packet));
+    this.progress = new ProgressCommands(options.world.progress, (packet) => this.#socket.send(packet));
     this.trade = new TradeCommands((packet) => this.#socket.send(packet));
     this.warehouse = new WarehouseCommands(options.world.warehouse, (packet) => this.#socket.send(packet));
     this.workbench = new WorkbenchCommands(options.world.contents, (packet) => this.#socket.send(packet));
@@ -167,6 +170,7 @@ export class HotelSession {
     this.friends.requestEverything();
     this.preferences.request();
     if (this.#options.firstRoomId > 0) this.enterRoom(this.#options.firstRoomId);
+    this.progress.requestEarnings();
     this.#changeStatus('signedIn');
   }
 
@@ -195,6 +199,7 @@ export class HotelSession {
     this.groups.follow(packet.kind);
     this.members.follow(packet.kind);
     this.music.follow(packet.kind);
+    this.progress.follow(packet.kind);
   }
 
   #arriveAtHome(homeRoomId: number): void {

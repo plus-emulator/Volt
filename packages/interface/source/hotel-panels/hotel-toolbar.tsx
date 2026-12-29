@@ -3,6 +3,7 @@ import type { Contributions } from '../contributions.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { GroupControls } from '../group-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
+import type { ProgressControls } from '../progress-controls.ts';
 import { Toolbar } from '../toolbar/toolbar.tsx';
 import { ContributedButtons } from './contributed-buttons.tsx';
 import { PanelButtons, type PanelName } from './panel-buttons.tsx';
@@ -12,6 +13,7 @@ interface HotelToolbarProps {
   readonly contributions: Contributions;
   readonly friends: FriendsControls;
   readonly groups: GroupControls;
+  readonly progress: ProgressControls;
   readonly navigation: NavigatorControls;
   readonly room: Room;
   readonly visit: RoomVisit;
