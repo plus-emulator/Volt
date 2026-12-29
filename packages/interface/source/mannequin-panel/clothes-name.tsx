@@ -1,6 +1,7 @@
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { createDraft } from '../create-draft.ts';
-import { PushButton } from '../push-button/push-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
+import styles from './mannequin-panel.module.css';
 
 interface ClothesNameProps {
   readonly name: string;
@@ -15,7 +16,7 @@ export const ClothesName = (props: ClothesNameProps) => {
     if (draft() !== props.name) props.onRename(draft());
   };
   return (
-    <>
+    <div class={styles['naming']}>
       <TextField
         type="text"
         label="Name of these clothes"
@@ -23,10 +24,9 @@ export const ClothesName = (props: ClothesNameProps) => {
         longestText={LONGEST_NAME}
         onInput={setDraft}
         onEnter={rename}
+        onLeave={rename}
       />
-      <PushButton isDisabled={draft() === props.name} onPress={rename}>
-        Rename
-      </PushButton>
-    </>
+      <ArtIcon name="name-pen" title="" />
+    </div>
   );
 };

@@ -97,6 +97,7 @@ export const PANEL_ART: readonly PanelArt[] = [
       { name: 'note-paper-close', sheet: 'stickie_close' },
       { name: 'note-paper-bin', sheet: 'stickie_remove' },
       { name: 'mannequin-backdrop', sheet: 'mannequin_preview_bg_png' },
+      { name: 'name-pen', sheet: 'small_pen' },
       { name: 'light-switched-off', sheet: 'dimmer_info' },
       { name: 'gift-card', sheet: 'giftcard_blank' },
       { name: 'gift-star', sheet: 'gift_icon_background' },
