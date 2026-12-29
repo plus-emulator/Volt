@@ -1,6 +1,5 @@
-import { createEffect, For, Show } from 'solid-js';
+import { For, onCleanup, Show } from 'solid-js';
 import { CheckField } from '../check-field/check-field.tsx';
-import { followSource } from '../follow-source.ts';
 import { LabelledField } from '../labelled-field/labelled-field.tsx';
 import { NumberField } from '../number-field/number-field.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -101,10 +100,12 @@ export const manyDeletions: WiredField = (props) => (
 export const webKey = (title: string, isReadKey: boolean): WiredField => {
   const part = isReadKey ? READ_KEY : WRITE_KEY;
   return (props) => {
-    const reply = followSource(props.form.controls.wired, (wired) => wired.reply);
-    createEffect(reply, (received) => {
-      if (received?.kind === 'keyCreated' && received.isReadKey === isReadKey) storeKey(props.form, part, received.key);
-    });
+    const { wired } = props.form.controls;
+    const receiveKey = (): void => {
+      const { reply } = wired;
+      if (reply?.kind === 'keyCreated' && reply.isReadKey === isReadKey) storeKey(props.form, part, reply.key);
+    };
+    onCleanup(wired.subscribe(receiveKey));
     return (
       <LabelledField title={title}>
         <input class={textStyles['field']} readonly value={props.form.readPart(part)} />
