@@ -1,0 +1,72 @@
+# The first room pays only for itself
+
+Accepted on 29 December 2026.
+
+`pnpm check:download-size` counts the scripts and stylesheets of the client that a browser loads for the first room, compressed with Brotli, and how many files they are. It fails above the budget in `apps/hotel/download-budget.json`.
+
+## What counts
+
+The check follows the static imports from `index.html`, and adds their stylesheets and the art worker. A lazy chunk counts only when `firstRoomModules` names it. The list holds nothing but `index.html` today, because the first room needs no lazy chunk.
+
+The build cannot know which lazy chunks a room asks for. Only a browser shows that, so the list needs a measurement after a change to the start of the client.
+
+Fonts and the hotel's own files, such as `skin.css`, do not count. The check fails on any other type of file that has no budget.
+
+## The numbers
+
+The first room is room 1 with a player who has no friends, no quest and no plugin. Chrome loaded 140.5 KB in 7 scripts and 7.3 KB in 3 stylesheets with an empty cache. The check gave the same numbers. The byte budgets are about 5 percent higher.
+
+Each request budget has room for one more file. The bundler decides where shared code goes, so a change to a panel can split one small file off the first room. That must not stop unrelated work. A second new file is a choice, and the check stops it.
+
+Before, the check allowed 300 KB and 40 KB, and did not see the lazy scripts and stylesheets that loaded after the start. The first room then took 156.9 KB in 17 scripts and 10.2 KB in 9 stylesheets.
+
+## How to measure again
+
+Build the client and serve it with Brotli. Open a plain room with an empty cache, wait five seconds and run this in the console:
+
+```js
+performance
+  .getEntriesByType('resource')
+  .filter(({ name }) => /\/client\/.*\.(js|css)$/.test(name))
+  .map(({ encodedBodySize, name }) => [name, encodedBodySize]);
+```
+
+Every file in that list must be in the check's count. When a lazy chunk is missing there, load it later or name it in `firstRoomModules`.
+
+## Rooms that load more
+
+The check describes a plain first room. These states load lazy chunks on top of it, measured in Chrome:
+
+| State                                                                               | Scripts        | Stylesheets    |
+| ----------------------------------------------------------------------------------- | -------------- | -------------- |
+| An alert at sign-in, such as the sign-in message that a hotel can switch on         | 7 more, 2.8 KB | 3 more, 2.0 KB |
+| A notice on arrival whose text the client writes, such as an achievement or respect | 3 more, 2.4 KB | none           |
+| A player who holds a mystery key                                                    | 1 more, 1.0 KB | 1 more, 0.7 KB |
+
+These costs stay. Most players see none of these states in their first room, and the plain room would have to pay for the code otherwise. `firstRoomModules` does not name these chunks, because it lists what every first room needs. A hotel that shows a sign-in message pays for the alert window at every sign-in.
+
+A staff player loads the same as a plain player.
+
+## Panel packets load with the first panel
+
+182 of the 404 packets matter only to an open panel. `panelPackets` in the packet schema lists them. Their readers and appliers are one lazy script, which saves 11 KB in the first room.
+
+The contents, room settings, profile, shop, inventory, trade, SnowStorm and staff commands start that download together with their request. For the other panels, such as groups, forums, progress, pets and Wired, the first answer starts it. That costs one round trip to the hotel, once per session. Some of their commands also run at sign-in, so they must not start the download.
+
+While the script loads, the room goes on. Movement, chat and furniture are applied at once. Only these wait, in the order in which they arrived:
+
+- Panel packets.
+- The few hotel packets that change what a panel packet listed. `CHANGES_TO_PANELS` in `packet-intake.ts` names them. If `inventoryOutdated` overtook the `inventoryListed` before it, the inventory would stay out of date.
+
+A room packet can still overtake a panel packet about the same thing. A player opens a note, and before the script is there somebody removes the note or the player leaves the room. In the old order the window would open and close again. So the client remembers which furniture and which room went away during the wait. It drops a waiting packet about the contents of furniture or about Wired when its furniture or its room went away after it arrived.
+
+When the download fails, the waiting panel packets are lost. The player is asked once to open the window again, and the error is reported once. The next panel packet tries the download again. A new request from a panel may report a new failure.
+
+A packet that arrives at sign-in or when a player enters a plain room does not belong in the list. The parts of group badges do not either, because group furniture needs them.
+
+`staffDeskOpened` and `staffReportChanged` are hotel packets for the same reason. The hotel sends the first one to staff at sign-in, and the toolbar counts the reports that nobody handles. If it waited for the first panel, staff would not see that somebody needs help. As panel packets they cost each staff player 14.3 KB in the first room. As hotel packets they cost every player 0.4 KB.
+
+## Rejected
+
+- One chunk for everything that the entries share: 3 scripts and 1 stylesheet fewer, but 3.8 KB more in the first room.
+- `inlineChunks`, which copies small chunks into their users: 17.6 KB more in the first room and 13 percent more in the whole client. It wraps every module to keep the order.
