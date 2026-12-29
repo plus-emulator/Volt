@@ -1,0 +1,12 @@
+@layer components {
+  .field {
+    display: grid;
+    align-content: start;
+    gap: 0.125rem;
+    min-inline-size: 0;
+  }
+
+  .title {
+    font-weight: bold;
+  }
+}

@@ -207,6 +207,34 @@ export interface ProfileGroup {
   readonly hasForum: boolean;
 }
 
+export interface RoomModel {
+  readonly name: string;
+  readonly tileCount: number;
+  readonly width: number;
+  readonly length: number;
+  readonly requiredClubLevel: number;
+}
+
+export interface RoomCategory {
+  readonly id: number;
+  readonly name: string;
+  readonly canChoose: boolean;
+  readonly isAutomatic: boolean;
+  readonly automaticKey: string;
+  readonly globalKey: string;
+  readonly isStaffOnly: boolean;
+}
+
+export interface NamedPlayer {
+  readonly id: number;
+  readonly name: string;
+}
+
+export interface Permission {
+  readonly key: string;
+  readonly level: number;
+}
+
 export interface LoginAcceptedPacket {
   readonly kind: 'loginAccepted';
   readonly accountId: number;
@@ -864,6 +892,139 @@ export interface AchievementReachedPacket {
   readonly rarity: number;
 }
 
+export interface RoomModelsListedPacket {
+  readonly kind: 'roomModelsListed';
+  readonly models: readonly RoomModel[];
+}
+
+export interface RoomCategoriesListedPacket {
+  readonly kind: 'roomCategoriesListed';
+  readonly categories: readonly RoomCategory[];
+}
+
+export interface OwnRoomLimitDescribedPacket {
+  readonly kind: 'ownRoomLimitDescribed';
+  readonly refusal: number;
+  readonly most: number;
+}
+
+export interface RoomCreatedPacket {
+  readonly kind: 'roomCreated';
+  readonly roomId: number;
+  readonly name: string;
+}
+
+export interface FavouritesListedPacket {
+  readonly kind: 'favouritesListed';
+  readonly most: number;
+  readonly roomIds: readonly number[];
+}
+
+export interface FavouriteChangedPacket {
+  readonly kind: 'favouriteChanged';
+  readonly roomId: number;
+  readonly isFavourite: boolean;
+}
+
+export interface HomeRoomChosenPacket {
+  readonly kind: 'homeRoomChosen';
+  readonly homeRoomId: number;
+  readonly roomIdToEnter: number;
+}
+
+export interface RoomChangedPacket {
+  readonly kind: 'roomChanged';
+  readonly roomId: number;
+}
+
+export interface RoomSettingsDescribedPacket {
+  readonly kind: 'roomSettingsDescribed';
+  readonly roomId: number;
+  readonly name: string;
+  readonly description: string;
+  readonly access: number;
+  readonly category: number;
+  readonly capacity: number;
+  readonly suggestedCapacity: number;
+  readonly tags: readonly string[];
+  readonly tradePolicy: number;
+  readonly petEntry: number;
+  readonly petEating: number;
+  readonly walkingThrough: number;
+  readonly wallHiding: number;
+  readonly wallThickness: number;
+  readonly floorThickness: number;
+  readonly floodFilter: number;
+  readonly isDoorTileExit: boolean;
+  readonly canFallAsleep: boolean;
+  readonly secondsToSleep: number;
+  readonly hasIdleKick: boolean;
+  readonly secondsToIdleKick: number;
+  readonly hasSilentPets: boolean;
+  readonly mutePolicy: number;
+  readonly kickPolicy: number;
+  readonly banPolicy: number;
+  readonly isLocked: boolean;
+}
+
+export interface RoomSettingsSavedPacket {
+  readonly kind: 'roomSettingsSaved';
+  readonly roomId: number;
+}
+
+export interface RoomSettingsRefusedPacket {
+  readonly kind: 'roomSettingsRefused';
+  readonly roomId: number;
+  readonly reason: number;
+  readonly detail: string;
+}
+
+export interface RightsHoldersListedPacket {
+  readonly kind: 'rightsHoldersListed';
+  readonly roomId: number;
+  readonly players: readonly NamedPlayer[];
+}
+
+export interface RightsGivenPacket {
+  readonly kind: 'rightsGiven';
+  readonly roomId: number;
+  readonly player: NamedPlayer;
+}
+
+export interface RightsRemovedPacket {
+  readonly kind: 'rightsRemoved';
+  readonly roomId: number;
+  readonly accountId: number;
+}
+
+export interface BannedPlayersListedPacket {
+  readonly kind: 'bannedPlayersListed';
+  readonly roomId: number;
+  readonly players: readonly NamedPlayer[];
+}
+
+export interface BanLiftedPacket {
+  readonly kind: 'banLifted';
+  readonly roomId: number;
+  readonly accountId: number;
+}
+
+export interface FilteredWordsListedPacket {
+  readonly kind: 'filteredWordsListed';
+  readonly words: readonly string[];
+}
+
+export interface PermissionsListedPacket {
+  readonly kind: 'permissionsListed';
+  readonly clubLevel: number;
+  readonly securityLevel: number;
+  readonly isAmbassador: boolean;
+  readonly roleId: number;
+  readonly roleName: string;
+  readonly roleBadge: string;
+  readonly permissions: readonly Permission[];
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -959,4 +1120,22 @@ export type IncomingPacket =
   | HotelClosesPacket
   | MaintenanceAnnouncedPacket
   | PlayerRespectedPacket
-  | AchievementReachedPacket;
+  | AchievementReachedPacket
+  | RoomModelsListedPacket
+  | RoomCategoriesListedPacket
+  | OwnRoomLimitDescribedPacket
+  | RoomCreatedPacket
+  | FavouritesListedPacket
+  | FavouriteChangedPacket
+  | HomeRoomChosenPacket
+  | RoomChangedPacket
+  | RoomSettingsDescribedPacket
+  | RoomSettingsSavedPacket
+  | RoomSettingsRefusedPacket
+  | RightsHoldersListedPacket
+  | RightsGivenPacket
+  | RightsRemovedPacket
+  | BannedPlayersListedPacket
+  | BanLiftedPacket
+  | FilteredWordsListedPacket
+  | PermissionsListedPacket;

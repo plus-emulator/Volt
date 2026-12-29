@@ -35,6 +35,10 @@ import type {
   BadgeRarityCount,
   RelationshipSummary,
   ProfileGroup,
+  RoomModel,
+  RoomCategory,
+  NamedPlayer,
+  Permission,
   IncomingPacket,
 } from './incoming-packets.ts';
 
@@ -232,6 +236,34 @@ const readProfileGroup = (reader: PacketReader): ProfileGroup => ({
   isFavourite: reader.readBoolean(),
   ownerId: reader.readInteger(),
   hasForum: reader.readBoolean(),
+});
+
+const readRoomModel = (reader: PacketReader): RoomModel => ({
+  name: reader.readString(),
+  tileCount: reader.readInteger(),
+  width: reader.readInteger(),
+  length: reader.readInteger(),
+  requiredClubLevel: reader.readInteger(),
+});
+
+const readRoomCategory = (reader: PacketReader): RoomCategory => ({
+  id: reader.readInteger(),
+  name: reader.readString(),
+  canChoose: reader.readBoolean(),
+  isAutomatic: reader.readBoolean(),
+  automaticKey: reader.readString(),
+  globalKey: reader.readString(),
+  isStaffOnly: reader.readBoolean(),
+});
+
+const readNamedPlayer = (reader: PacketReader): NamedPlayer => ({
+  id: reader.readInteger(),
+  name: reader.readString(),
+});
+
+const readPermission = (reader: PacketReader): Permission => ({
+  key: reader.readString(),
+  level: reader.readInteger(),
 });
 
 type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
@@ -852,6 +884,117 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
         canShowDialog: reader.readBoolean(),
         ownerCount: reader.readInteger(),
         rarity: reader.readInteger(),
+      }),
+    ],
+
+    [9341, (reader) => ({ kind: 'roomModelsListed', models: reader.readList(readRoomModel) })],
+
+    [2875, (reader) => ({ kind: 'roomCategoriesListed', categories: reader.readList(readRoomCategory) })],
+
+    [1953, (reader) => ({ kind: 'ownRoomLimitDescribed', refusal: reader.readInteger(), most: reader.readInteger() })],
+
+    [455, (reader) => ({ kind: 'roomCreated', roomId: reader.readInteger(), name: reader.readString() })],
+
+    [
+      465,
+      (reader) => ({
+        kind: 'favouritesListed',
+        most: reader.readInteger(),
+        roomIds: reader.readList((entry) => entry.readInteger()),
+      }),
+    ],
+
+    [2302, (reader) => ({ kind: 'favouriteChanged', roomId: reader.readInteger(), isFavourite: reader.readBoolean() })],
+
+    [
+      2371,
+      (reader) => ({ kind: 'homeRoomChosen', homeRoomId: reader.readInteger(), roomIdToEnter: reader.readInteger() }),
+    ],
+
+    [247, (reader) => ({ kind: 'roomChanged', roomId: reader.readInteger() })],
+
+    [
+      139,
+      (reader) => ({
+        kind: 'roomSettingsDescribed',
+        roomId: reader.readInteger(),
+        name: reader.readString(),
+        description: reader.readString(),
+        access: reader.readInteger(),
+        category: reader.readInteger(),
+        capacity: reader.readInteger(),
+        suggestedCapacity: reader.readInteger(),
+        tags: reader.readList((entry) => entry.readString()),
+        tradePolicy: reader.readInteger(),
+        petEntry: reader.readInteger(),
+        petEating: reader.readInteger(),
+        walkingThrough: reader.readInteger(),
+        wallHiding: reader.readInteger(),
+        wallThickness: reader.readInteger(),
+        floorThickness: reader.readInteger(),
+        floodFilter: reader.readInteger(),
+        isDoorTileExit: reader.readBoolean(),
+        canFallAsleep: reader.readBoolean(),
+        secondsToSleep: reader.readInteger(),
+        hasIdleKick: reader.readBoolean(),
+        secondsToIdleKick: reader.readInteger(),
+        hasSilentPets: reader.readBoolean(),
+        mutePolicy: reader.readInteger(),
+        kickPolicy: reader.readInteger(),
+        banPolicy: reader.readInteger(),
+        isLocked: reader.readBoolean(),
+      }),
+    ],
+
+    [2699, (reader) => ({ kind: 'roomSettingsSaved', roomId: reader.readInteger() })],
+
+    [
+      2153,
+      (reader) => ({
+        kind: 'roomSettingsRefused',
+        roomId: reader.readInteger(),
+        reason: reader.readInteger(),
+        detail: reader.readString(),
+      }),
+    ],
+
+    [
+      3979,
+      (reader) => ({
+        kind: 'rightsHoldersListed',
+        roomId: reader.readInteger(),
+        players: reader.readList(readNamedPlayer),
+      }),
+    ],
+
+    [748, (reader) => ({ kind: 'rightsGiven', roomId: reader.readInteger(), player: readNamedPlayer(reader) })],
+
+    [462, (reader) => ({ kind: 'rightsRemoved', roomId: reader.readInteger(), accountId: reader.readInteger() })],
+
+    [
+      2282,
+      (reader) => ({
+        kind: 'bannedPlayersListed',
+        roomId: reader.readInteger(),
+        players: reader.readList(readNamedPlayer),
+      }),
+    ],
+
+    [1462, (reader) => ({ kind: 'banLifted', roomId: reader.readInteger(), accountId: reader.readInteger() })],
+
+    [2667, (reader) => ({ kind: 'filteredWordsListed', words: reader.readList((entry) => entry.readString()) })],
+
+    [
+      2102,
+      (reader) => ({
+        kind: 'permissionsListed',
+        clubLevel: reader.readInteger(),
+        securityLevel: reader.readInteger(),
+        isAmbassador: reader.readBoolean(),
+        roleId: reader.readInteger(),
+        roleName: reader.readString(),
+        roleBadge: reader.readString(),
+        permissions: reader.readList(readPermission),
       }),
     ],
   ],

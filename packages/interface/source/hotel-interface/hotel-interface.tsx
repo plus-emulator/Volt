@@ -9,6 +9,7 @@ import { HotelPanels } from '../hotel-panels/hotel-panels.tsx';
 import { HotelView } from '../hotel-view/hotel-view.tsx';
 import { LoadingScreen } from '../loading-screen/loading-screen.tsx';
 import type { NavigatorControls } from '../navigator-controls.ts';
+import type { OwnershipControls } from '../ownership-controls.ts';
 import { PurseCard } from '../purse-card/purse-card.tsx';
 import type { RoomControls } from '../room-controls.ts';
 import { RoomInterface } from '../room-interface/room-interface.tsx';
@@ -21,6 +22,7 @@ export interface HotelControls extends RoomControls {
   readonly announcements: AnnouncementControls;
   readonly connection: Accessor<ConnectionStatus>;
   readonly navigation: NavigatorControls;
+  readonly ownership: OwnershipControls;
   readonly shop: CatalogueControls;
   readonly friends: FriendsControls;
 }

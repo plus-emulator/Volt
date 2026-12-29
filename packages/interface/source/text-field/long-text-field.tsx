@@ -1,0 +1,19 @@
+import styles from './text-field.module.css';
+
+interface LongTextFieldProps {
+  readonly label: string;
+  readonly text: string;
+  readonly longestText: number;
+  readonly onInput: (text: string) => void;
+}
+
+export const LongTextField = (props: LongTextFieldProps) => (
+  <textarea
+    class={[styles['field'], styles['long']]}
+    aria-label={props.label}
+    rows="3"
+    value={props.text}
+    maxlength={props.longestText}
+    onInput={(event) => props.onInput(event.currentTarget.value)}
+  />
+);

@@ -1,0 +1,18 @@
+@layer components {
+  .select {
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: 2.5rem;
+    padding-inline: 0.5rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: var(--radius-field);
+    background: var(--color-bubble);
+    color: inherit;
+    font: inherit;
+    font-size: max(1rem, var(--font-size-body));
+
+    &:disabled {
+      opacity: 0.5;
+    }
+  }
+}

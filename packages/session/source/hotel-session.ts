@@ -16,13 +16,13 @@ import {
   type IncomingPacket,
   PacketStream,
   PROTOCOL_BUILD,
-  type RoomEnteredPacket,
 } from '@volt/protocol';
 import type {
   Badges,
   Catalogue,
   Inventory,
   Navigator,
+  Ownership,
   Player,
   Profile,
   Purse,
@@ -36,6 +36,7 @@ import { applyCataloguePacket } from './apply-catalogue-packet.ts';
 import { applyFriendsPacket, type FriendsWorld } from './apply-friends-packet.ts';
 import { applyInventoryPacket } from './apply-inventory-packet.ts';
 import { applyNavigatorPacket } from './apply-navigator-packet.ts';
+import { applyOwnershipPacket } from './apply-ownership-packet.ts';
 import { applyPlayerPacket } from './apply-player-packet.ts';
 import { applyProfilePacket } from './apply-profile-packet.ts';
 import { applyPursePacket } from './apply-purse-packet.ts';
@@ -47,6 +48,8 @@ import { CatalogueCommands } from './catalogue-commands.ts';
 import { FriendCommands } from './friend-commands.ts';
 import { FurnitureCommands } from './furniture-commands.ts';
 import { ModerationCommands } from './moderation-commands.ts';
+import { NavigatorCommands } from './navigator-commands.ts';
+import { OwnershipCommands } from './ownership-commands.ts';
 import { ProfileCommands } from './profile-commands.ts';
 import { TradeCommands } from './trade-commands.ts';
 
@@ -60,6 +63,7 @@ export interface HotelWorld extends AnnouncementsWorld, FriendsWorld {
   readonly room: Room;
   readonly inventory: Inventory;
   readonly navigator: Navigator;
+  readonly ownership: Ownership;
   readonly player: Player;
   readonly purse: Purse;
   readonly catalogue: Catalogue;
@@ -82,6 +86,8 @@ export class HotelSession {
   readonly friends: FriendCommands;
   readonly furniture: FurnitureCommands;
   readonly moderation: ModerationCommands;
+  readonly navigator: NavigatorCommands;
+  readonly ownership: OwnershipCommands;
   readonly profile: ProfileCommands;
   readonly trade: TradeCommands;
   readonly #options: SessionOptions;
@@ -98,6 +104,8 @@ export class HotelSession {
     this.friends = new FriendCommands(options.world, (packet) => this.#socket.send(packet));
     this.furniture = new FurnitureCommands(options.world.room, (packet) => this.#socket.send(packet));
     this.moderation = new ModerationCommands(options.world.room, (packet) => this.#socket.send(packet));
+    this.navigator = new NavigatorCommands((packet) => this.#socket.send(packet));
+    this.ownership = new OwnershipCommands(options.world, (packet) => this.#socket.send(packet));
     this.profile = new ProfileCommands((packet) => this.#socket.send(packet));
     this.trade = new TradeCommands((packet) => this.#socket.send(packet));
     this.#socket.binaryType = 'arraybuffer';
@@ -164,15 +172,16 @@ export class HotelSession {
     else if (packet.kind === 'loginRefused') this.#changeStatus('refused');
     else if (packet.kind === 'inventoryOutdated') this.#refreshInventory();
     else if (packet.kind === 'catalogueChanged') this.#refreshCatalogue();
-    else if (packet.kind === 'roomForwarded') this.enterRoom(packet.roomId);
+    else if (packet.kind === 'roomForwarded' || packet.kind === 'roomCreated') this.enterRoom(packet.roomId);
     else this.#apply(packet);
   }
 
   #apply(packet: IncomingPacket): void {
     if (packet.kind === 'doorOpened') this.#enterOpenedRoom(packet);
-    if (packet.kind === 'roomEntered') this.#requestRoomDetails(packet);
+    if (packet.kind === 'roomEntered' || packet.kind === 'roomChanged') this.#requestRoomDetails(packet.roomId);
     applyRoomPacket(this.#options.world.room, packet.kind, packet);
     applyNavigatorPacket(this.#options.world.navigator, packet.kind, packet);
+    applyOwnershipPacket(this.#options.world.ownership, packet.kind, packet);
     applyPlayerPacket(this.#options.world.player, packet.kind, packet);
     applyPursePacket(this.#options.world.purse, packet.kind, packet);
     applyCataloguePacket(this.#options.world.catalogue, packet.kind, packet);
@@ -189,7 +198,7 @@ export class HotelSession {
     if (playerName === '' && isStillWaiting) this.#socket.send(encodeEnterOpenedRoom({ roomId }));
   }
 
-  #requestRoomDetails({ roomId }: RoomEnteredPacket): void {
+  #requestRoomDetails(roomId: number): void {
     this.#socket.send(encodeRequestRoomDetails({ roomId, entering: 1, forwarding: 0 }));
   }
 

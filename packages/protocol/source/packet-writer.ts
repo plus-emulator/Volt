@@ -43,6 +43,12 @@ export class PacketWriter {
     return this;
   }
 
+  writeStringList(texts: readonly string[]): this {
+    this.writeInteger(texts.length);
+    for (const text of texts) this.writeString(text);
+    return this;
+  }
+
   finish(): Uint8Array<ArrayBuffer> {
     this.#view.setInt32(0, this.#length - FRAME_SIZE_BYTES);
     return this.#bytes.subarray(0, this.#length);

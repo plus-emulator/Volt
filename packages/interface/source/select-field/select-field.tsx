@@ -1,0 +1,42 @@
+import { For, Show } from 'solid-js';
+import { LabelledField } from '../labelled-field/labelled-field.tsx';
+import styles from './select-field.module.css';
+
+export interface SelectOption<Value> {
+  readonly value: Value;
+  readonly title: string;
+}
+
+interface SelectFieldProps<Value> {
+  readonly title: string;
+  readonly options: readonly SelectOption<Value>[];
+  readonly value: Value;
+  readonly isDisabled?: boolean;
+  readonly onChange: (value: Value) => void;
+}
+
+export const SelectField = <Value extends string | number>(props: SelectFieldProps<Value>) => {
+  const choose = (position: number): void => {
+    const option = props.options[position];
+    if (option) props.onChange(option.value);
+  };
+  const hasUnlistedValue = () => !props.options.some(({ value }) => value === props.value);
+  return (
+    <LabelledField title={props.title}>
+      <select
+        class={styles['select']}
+        disabled={props.isDisabled}
+        onChange={(event) => choose(event.currentTarget.selectedIndex - (hasUnlistedValue() ? 1 : 0))}
+      >
+        <Show when={hasUnlistedValue()}>
+          <option selected disabled>
+            Choose one
+          </option>
+        </Show>
+        <For each={props.options} keyed={({ value }) => value}>
+          {(option) => <option selected={option().value === props.value}>{option().title}</option>}
+        </For>
+      </select>
+    </LabelledField>
+  );
+};

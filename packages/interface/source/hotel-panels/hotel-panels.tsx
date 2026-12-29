@@ -1,4 +1,4 @@
-import type { Player, RoomVisit } from '@volt/world';
+import type { Player, Room, RoomVisit } from '@volt/world';
 import { createSignal, lazy, Loading, Show } from 'solid-js';
 import type { AvatarControls } from '../avatar-controls.ts';
 import type { BadgeControls } from '../badge-controls.ts';
@@ -6,13 +6,14 @@ import type { BuildingControls } from '../building-controls.ts';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
+import type { OwnershipControls } from '../ownership-controls.ts';
 import type { ProfileControls } from '../profile-controls.ts';
-import { PushButton } from '../push-button/push-button.tsx';
 import type { RoomView } from '../room-view.ts';
 import { Toolbar } from '../toolbar/toolbar.tsx';
 import { PanelButtons, type PanelName } from './panel-buttons.tsx';
+import { RoomButtons } from './room-buttons.tsx';
+import { RoomPanels } from './room-panels.tsx';
 
-const ActionPanel = lazy(() => import('../action-panel/action-panel.tsx'), { export: 'ActionPanel' });
 const CataloguePanel = lazy(() => import('../catalogue-panel/catalogue-panel.tsx'), { export: 'CataloguePanel' });
 const FriendsPanel = lazy(() => import('../friends-panel/friends-panel.tsx'), { export: 'FriendsPanel' });
 const InventoryPanel = lazy(() => import('../inventory-panel/inventory-panel.tsx'), { export: 'InventoryPanel' });
@@ -24,8 +25,10 @@ interface HotelPanelsProps {
   readonly building: BuildingControls;
   readonly friends: FriendsControls;
   readonly navigation: NavigatorControls;
+  readonly ownership: OwnershipControls;
   readonly player: Player;
   readonly profile: ProfileControls;
+  readonly room: Room;
   readonly shop: CatalogueControls;
   readonly canBuild: boolean;
   readonly view: RoomView;
@@ -46,9 +49,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
     <>
       <Toolbar>
         <PanelButtons friends={props.friends} openPanels={openPanels()} onToggle={toggle} />
-        <Show when={props.visit.phase !== 'outside'}>
-          <PushButton onPress={props.navigation.leaveRoom}>Leave</PushButton>
-        </Show>
+        <RoomButtons {...props} isRoomOpen={isOpen('room')} onToggleRoom={() => toggle('room')} />
       </Toolbar>
       <Loading>
         <Show when={isOpen('navigator')}>
@@ -75,11 +76,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
           />
         </Show>
       </Loading>
-      <Loading>
-        <Show when={isOpen('actions') && props.visit.phase === 'inside'}>
-          <ActionPanel avatar={props.avatar} onClose={() => toggle('actions')} />
-        </Show>
-      </Loading>
+      <RoomPanels {...props} openPanels={openPanels()} onToggle={toggle} />
     </>
   );
 };

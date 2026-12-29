@@ -42,7 +42,15 @@ export {
 export type { FloorFurniture, FurnitureReference, WallFurniture, WallSpot } from './furniture.ts';
 export { findStackKey, Inventory, type OwnedFurniture } from './inventory.ts';
 export { isMoving, locate, type Movement, type Position } from './movement.ts';
-export { Navigator, type RoomListing, type RoomSearch, type RoomSection } from './navigator.ts';
+export {
+  Navigator,
+  type RoomCategory,
+  type RoomListing,
+  type RoomModel,
+  type RoomSearch,
+  type RoomSection,
+} from './navigator.ts';
+export { type NamedPlayer, Ownership, type SettingsRefusal } from './ownership.ts';
 export { Player, type PlayerDetails } from './player.ts';
 export { type PlayerProfile, Profile, type RelationshipSummary } from './profile.ts';
 export { type Price, Purse } from './purse.ts';
@@ -56,5 +64,6 @@ export type {
   RoomVisit,
   Speech,
 } from './room-change.ts';
+export type { NewRoom, RoomBasics, RoomSettings, RoomSettingsDraft } from './room-settings.ts';
 export { StackingMap } from './stacking-map.ts';
 export { Trade, type TradeEnding, type TradeSide } from './trade.ts';

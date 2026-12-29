@@ -6,4 +6,4 @@ Accepted on 28 December 2026.
 
 The states of furniture and the details of avatars change shape with a number inside the packet. Their readers are written by hand, because support for such shapes would make the generator larger than the two readers it replaces.
 
-The file length rule skips generated files, because nobody edits them.
+The file length and function length rules skip generated files, because nobody edits them.

@@ -173,6 +173,30 @@
       "isFavourite": "boolean",
       "ownerId": "integer",
       "hasForum": "boolean"
+    },
+    "RoomModel": {
+      "name": "string",
+      "tileCount": "integer",
+      "width": "integer",
+      "length": "integer",
+      "requiredClubLevel": "integer"
+    },
+    "RoomCategory": {
+      "id": "integer",
+      "name": "string",
+      "canChoose": "boolean",
+      "isAutomatic": "boolean",
+      "automaticKey": "string",
+      "globalKey": "string",
+      "isStaffOnly": "boolean"
+    },
+    "NamedPlayer": {
+      "id": "integer",
+      "name": "string"
+    },
+    "Permission": {
+      "key": "string",
+      "level": "integer"
     }
   },
   "incoming": {
@@ -919,6 +943,157 @@
         "ownerCount": "integer",
         "rarity": "integer"
       }
+    },
+    "roomModelsListed": {
+      "header": 9341,
+      "fields": {
+        "models": "RoomModel[]"
+      }
+    },
+    "roomCategoriesListed": {
+      "header": 2875,
+      "fields": {
+        "categories": "RoomCategory[]"
+      }
+    },
+    "ownRoomLimitDescribed": {
+      "header": 1953,
+      "fields": {
+        "refusal": "integer",
+        "most": "integer"
+      }
+    },
+    "roomCreated": {
+      "header": 455,
+      "fields": {
+        "roomId": "integer",
+        "name": "string"
+      }
+    },
+    "favouritesListed": {
+      "header": 465,
+      "fields": {
+        "most": "integer",
+        "roomIds": "integer[]"
+      }
+    },
+    "favouriteChanged": {
+      "header": 2302,
+      "fields": {
+        "roomId": "integer",
+        "isFavourite": "boolean"
+      }
+    },
+    "homeRoomChosen": {
+      "header": 2371,
+      "fields": {
+        "homeRoomId": "integer",
+        "roomIdToEnter": "integer"
+      }
+    },
+    "roomChanged": {
+      "header": 247,
+      "fields": {
+        "roomId": "integer"
+      }
+    },
+    "roomSettingsDescribed": {
+      "header": 139,
+      "fields": {
+        "roomId": "integer",
+        "name": "string",
+        "description": "string",
+        "access": "integer",
+        "category": "integer",
+        "capacity": "integer",
+        "suggestedCapacity": "integer",
+        "tags": "string[]",
+        "tradePolicy": "integer",
+        "petEntry": "integer",
+        "petEating": "integer",
+        "walkingThrough": "integer",
+        "wallHiding": "integer",
+        "wallThickness": "integer",
+        "floorThickness": "integer",
+        "floodFilter": "integer",
+        "isDoorTileExit": "boolean",
+        "canFallAsleep": "boolean",
+        "secondsToSleep": "integer",
+        "hasIdleKick": "boolean",
+        "secondsToIdleKick": "integer",
+        "hasSilentPets": "boolean",
+        "mutePolicy": "integer",
+        "kickPolicy": "integer",
+        "banPolicy": "integer",
+        "isLocked": "boolean"
+      }
+    },
+    "roomSettingsSaved": {
+      "header": 2699,
+      "fields": {
+        "roomId": "integer"
+      }
+    },
+    "roomSettingsRefused": {
+      "header": 2153,
+      "fields": {
+        "roomId": "integer",
+        "reason": "integer",
+        "detail": "string"
+      }
+    },
+    "rightsHoldersListed": {
+      "header": 3979,
+      "fields": {
+        "roomId": "integer",
+        "players": "NamedPlayer[]"
+      }
+    },
+    "rightsGiven": {
+      "header": 748,
+      "fields": {
+        "roomId": "integer",
+        "player": "NamedPlayer"
+      }
+    },
+    "rightsRemoved": {
+      "header": 462,
+      "fields": {
+        "roomId": "integer",
+        "accountId": "integer"
+      }
+    },
+    "bannedPlayersListed": {
+      "header": 2282,
+      "fields": {
+        "roomId": "integer",
+        "players": "NamedPlayer[]"
+      }
+    },
+    "banLifted": {
+      "header": 1462,
+      "fields": {
+        "roomId": "integer",
+        "accountId": "integer"
+      }
+    },
+    "filteredWordsListed": {
+      "header": 2667,
+      "fields": {
+        "words": "string[]"
+      }
+    },
+    "permissionsListed": {
+      "header": 2102,
+      "fields": {
+        "clubLevel": "integer",
+        "securityLevel": "integer",
+        "isAmbassador": "boolean",
+        "roleId": "integer",
+        "roleName": "string",
+        "roleBadge": "string",
+        "permissions": "Permission[]"
+      }
     }
   },
   "outgoing": {
@@ -1339,6 +1514,116 @@
       "header": 1066,
       "fields": {
         "codes": "NumberedStrings"
+      }
+    },
+    "requestRoomCategories": {
+      "header": 3674,
+      "fields": {}
+    },
+    "requestOwnRoomLimit": {
+      "header": 1821,
+      "fields": {}
+    },
+    "createRoom": {
+      "header": 239,
+      "fields": {
+        "name": "string",
+        "description": "string",
+        "modelName": "string",
+        "category": "integer",
+        "capacity": "integer",
+        "tradePolicy": "integer"
+      }
+    },
+    "addFavourite": {
+      "header": 1247,
+      "fields": {
+        "roomId": "integer"
+      }
+    },
+    "removeFavourite": {
+      "header": 3350,
+      "fields": {
+        "roomId": "integer"
+      }
+    },
+    "chooseHomeRoom": {
+      "header": 2920,
+      "fields": {
+        "roomId": "integer"
+      }
+    },
+    "requestRoomSettings": {
+      "header": 1722,
+      "fields": {
+        "roomId": "integer"
+      }
+    },
+    "saveRoomSettings": {
+      "header": 1647,
+      "fields": {
+        "roomId": "integer",
+        "name": "string",
+        "description": "string",
+        "access": "integer",
+        "password": "string",
+        "capacity": "integer",
+        "category": "integer",
+        "tags": "string[]",
+        "tradePolicy": "integer",
+        "canPetsEnter": "boolean",
+        "canPetsEat": "boolean",
+        "canWalkThrough": "boolean",
+        "hasHiddenWalls": "boolean",
+        "wallThickness": "integer",
+        "floorThickness": "integer",
+        "mutePolicy": "integer",
+        "kickPolicy": "integer",
+        "banPolicy": "integer",
+        "floodFilter": "integer",
+        "isDoorTileExit": "boolean",
+        "canFallAsleep": "boolean",
+        "secondsToSleep": "integer",
+        "hasIdleKick": "boolean",
+        "secondsToIdleKick": "integer",
+        "hasSilentPets": "boolean"
+      }
+    },
+    "deleteRoom": {
+      "header": 2134,
+      "fields": {
+        "roomId": "integer"
+      }
+    },
+    "requestRightsHolders": {
+      "header": 2682,
+      "fields": {}
+    },
+    "removeAllRights": {
+      "header": 2028,
+      "fields": {}
+    },
+    "requestBannedPlayers": {
+      "header": 2946,
+      "fields": {}
+    },
+    "liftBan": {
+      "header": 3682,
+      "fields": {
+        "accountId": "integer",
+        "roomId": "integer"
+      }
+    },
+    "requestFilteredWords": {
+      "header": 2693,
+      "fields": {}
+    },
+    "changeFilteredWord": {
+      "header": 3575,
+      "fields": {
+        "roomId": "integer",
+        "isFiltered": "boolean",
+        "word": "string"
       }
     }
   }

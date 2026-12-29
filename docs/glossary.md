@@ -12,6 +12,14 @@ Use these words in names. Do not use the words in the last column for the same t
 | furniture       | An object placed in a room                       | furni, item      |
 | navigator       | The searchable list of rooms                     | browser          |
 | hotel view      | What a player sees outside every room            | lobby, desktop   |
+| model           | A floor plan that a new room can start from      | layout, template |
+| capacity        | The most visitors a room lets in                 | limit, max users |
+| access          | How the door lets visitors in                    | door mode, lock  |
+| favourite       | A room a player keeps in a list of their own     | bookmark, star   |
+| home room       | The one room a player returns to with one press  | start room       |
+| ownership       | What a room's owner sees and changes about it    | administration   |
+| filtered word   | A word the chat of a room replaces               | banned word      |
+| club            | The paid membership with extra choices           | HC, VIP          |
 | visit           | How far the player is into entering a room       | session          |
 | tile            | One square of the room floor                     | square, cell     |
 | panel           | A window of the interface                        | view, dialog     |

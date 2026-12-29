@@ -1,10 +1,11 @@
 import styles from './text-field.module.css';
 
 interface TextFieldProps {
-  readonly type: 'search' | 'password' | 'text';
+  readonly type: 'search' | 'password' | 'text' | 'number';
   readonly label: string;
   readonly text?: string;
   readonly longestText?: number;
+  readonly isDisabled?: boolean;
   readonly onInput: (text: string) => void;
   readonly onEnter?: () => void;
 }
@@ -18,6 +19,7 @@ export const TextField = (props: TextFieldProps) => (
     autocomplete="off"
     value={props.text ?? ''}
     maxlength={props.longestText}
+    disabled={props.isDisabled}
     onInput={(event) => props.onInput(event.currentTarget.value)}
     onKeyDown={({ isComposing, key }) => {
       if (key === 'Enter' && !isComposing) props.onEnter?.();

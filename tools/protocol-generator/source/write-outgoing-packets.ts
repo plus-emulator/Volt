@@ -7,6 +7,7 @@ const OUTGOING_TYPES: Readonly<Record<string, string>> = {
   'integer[]': 'readonly number[]',
   NumberedStrings: 'readonly string[]',
   string: 'string',
+  'string[]': 'readonly string[]',
 };
 
 const writeFieldType = (type: string): string => {

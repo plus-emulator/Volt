@@ -9,11 +9,16 @@ export interface PlayerDetails {
 
 export class Player {
   #details: PlayerDetails | undefined;
+  #isClubMember = false;
   #ignoredIds: ReadonlySet<number> = new Set();
   readonly #listeners = new Set<() => void>();
 
   get details(): PlayerDetails | undefined {
     return this.#details;
+  }
+
+  get isClubMember(): boolean {
+    return this.#isClubMember;
   }
 
   get ignoredIds(): ReadonlySet<number> {
@@ -27,6 +32,11 @@ export class Player {
 
   describe(details: PlayerDetails): void {
     this.#details = details;
+    this.#announce();
+  }
+
+  changeClubLevel(clubLevel: number): void {
+    this.#isClubMember = clubLevel > 0;
     this.#announce();
   }
 

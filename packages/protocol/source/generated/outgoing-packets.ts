@@ -296,3 +296,115 @@ export const encodeRequestBadges = (): Uint8Array<ArrayBuffer> => new PacketWrit
 
 export const encodeWearBadges = (packet: { readonly codes: readonly string[] }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(1066).writeNumberedStrings(packet.codes).finish();
+
+export const encodeRequestRoomCategories = (): Uint8Array<ArrayBuffer> => new PacketWriter(3674).finish();
+
+export const encodeRequestOwnRoomLimit = (): Uint8Array<ArrayBuffer> => new PacketWriter(1821).finish();
+
+export const encodeCreateRoom = (packet: {
+  readonly name: string;
+  readonly description: string;
+  readonly modelName: string;
+  readonly category: number;
+  readonly capacity: number;
+  readonly tradePolicy: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(239)
+    .writeString(packet.name)
+    .writeString(packet.description)
+    .writeString(packet.modelName)
+    .writeInteger(packet.category)
+    .writeInteger(packet.capacity)
+    .writeInteger(packet.tradePolicy)
+    .finish();
+
+export const encodeAddFavourite = (packet: { readonly roomId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1247).writeInteger(packet.roomId).finish();
+
+export const encodeRemoveFavourite = (packet: { readonly roomId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3350).writeInteger(packet.roomId).finish();
+
+export const encodeChooseHomeRoom = (packet: { readonly roomId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2920).writeInteger(packet.roomId).finish();
+
+export const encodeRequestRoomSettings = (packet: { readonly roomId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1722).writeInteger(packet.roomId).finish();
+
+export const encodeSaveRoomSettings = (packet: {
+  readonly roomId: number;
+  readonly name: string;
+  readonly description: string;
+  readonly access: number;
+  readonly password: string;
+  readonly capacity: number;
+  readonly category: number;
+  readonly tags: readonly string[];
+  readonly tradePolicy: number;
+  readonly canPetsEnter: boolean;
+  readonly canPetsEat: boolean;
+  readonly canWalkThrough: boolean;
+  readonly hasHiddenWalls: boolean;
+  readonly wallThickness: number;
+  readonly floorThickness: number;
+  readonly mutePolicy: number;
+  readonly kickPolicy: number;
+  readonly banPolicy: number;
+  readonly floodFilter: number;
+  readonly isDoorTileExit: boolean;
+  readonly canFallAsleep: boolean;
+  readonly secondsToSleep: number;
+  readonly hasIdleKick: boolean;
+  readonly secondsToIdleKick: number;
+  readonly hasSilentPets: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1647)
+    .writeInteger(packet.roomId)
+    .writeString(packet.name)
+    .writeString(packet.description)
+    .writeInteger(packet.access)
+    .writeString(packet.password)
+    .writeInteger(packet.capacity)
+    .writeInteger(packet.category)
+    .writeStringList(packet.tags)
+    .writeInteger(packet.tradePolicy)
+    .writeBoolean(packet.canPetsEnter)
+    .writeBoolean(packet.canPetsEat)
+    .writeBoolean(packet.canWalkThrough)
+    .writeBoolean(packet.hasHiddenWalls)
+    .writeInteger(packet.wallThickness)
+    .writeInteger(packet.floorThickness)
+    .writeInteger(packet.mutePolicy)
+    .writeInteger(packet.kickPolicy)
+    .writeInteger(packet.banPolicy)
+    .writeInteger(packet.floodFilter)
+    .writeBoolean(packet.isDoorTileExit)
+    .writeBoolean(packet.canFallAsleep)
+    .writeInteger(packet.secondsToSleep)
+    .writeBoolean(packet.hasIdleKick)
+    .writeInteger(packet.secondsToIdleKick)
+    .writeBoolean(packet.hasSilentPets)
+    .finish();
+
+export const encodeDeleteRoom = (packet: { readonly roomId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2134).writeInteger(packet.roomId).finish();
+
+export const encodeRequestRightsHolders = (): Uint8Array<ArrayBuffer> => new PacketWriter(2682).finish();
+
+export const encodeRemoveAllRights = (): Uint8Array<ArrayBuffer> => new PacketWriter(2028).finish();
+
+export const encodeRequestBannedPlayers = (): Uint8Array<ArrayBuffer> => new PacketWriter(2946).finish();
+
+export const encodeLiftBan = (packet: {
+  readonly accountId: number;
+  readonly roomId: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3682).writeInteger(packet.accountId).writeInteger(packet.roomId).finish();
+
+export const encodeRequestFilteredWords = (): Uint8Array<ArrayBuffer> => new PacketWriter(2693).finish();
+
+export const encodeChangeFilteredWord = (packet: {
+  readonly roomId: number;
+  readonly isFiltered: boolean;
+  readonly word: string;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3575).writeInteger(packet.roomId).writeBoolean(packet.isFiltered).writeString(packet.word).finish();

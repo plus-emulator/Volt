@@ -1,0 +1,107 @@
+import {
+  encodeChangeFilteredWord,
+  encodeDeleteRoom,
+  encodeLiftBan,
+  encodeRemoveAllRights,
+  encodeRemoveRights,
+  encodeRequestBannedPlayers,
+  encodeRequestFilteredWords,
+  encodeRequestRightsHolders,
+  encodeRequestRoomCategories,
+  encodeRequestRoomSettings,
+  encodeSaveRoomSettings,
+} from '@volt/protocol';
+import type { Navigator, Ownership, Room, RoomSettingsDraft } from '@volt/world';
+import type { PacketSender } from './packet-sender.ts';
+import {
+  ACCESS_BY_NUMBER,
+  FLOOD_FILTERS,
+  KICK_POLICIES,
+  POWER_POLICIES,
+  TRADE_POLICIES,
+} from './room-policy-numbers.ts';
+
+const MOST_TAGS = 2;
+
+interface OwnershipSurroundings {
+  readonly navigator: Navigator;
+  readonly ownership: Ownership;
+  readonly room: Room;
+}
+
+export class OwnershipCommands {
+  readonly ownership: Ownership;
+  readonly #navigator: Navigator;
+  readonly #room: Room;
+  readonly #send: PacketSender;
+
+  constructor({ navigator, ownership, room }: OwnershipSurroundings, send: PacketSender) {
+    this.ownership = ownership;
+    this.#navigator = navigator;
+    this.#room = room;
+    this.#send = send;
+  }
+
+  readonly openSettings = (): void => {
+    this.ownership.clear();
+    this.#send(encodeRequestRoomCategories());
+    this.requestSettings();
+  };
+
+  readonly requestSettings = (): void => {
+    this.#send(encodeRequestRoomSettings({ roomId: this.#room.visit.roomId }));
+  };
+
+  readonly saveSettings = (draft: RoomSettingsDraft): void => {
+    this.#send(
+      encodeSaveRoomSettings({
+        ...draft,
+        tags: draft.tags.filter((tag) => tag.trim() !== '').slice(0, MOST_TAGS),
+        access: ACCESS_BY_NUMBER.indexOf(draft.access),
+        password: draft.access === 'password' ? draft.password : '',
+        tradePolicy: TRADE_POLICIES.indexOf(draft.tradePolicy),
+        mutePolicy: POWER_POLICIES.indexOf(draft.mutePolicy),
+        kickPolicy: KICK_POLICIES.lastIndexOf(draft.kickPolicy),
+        banPolicy: POWER_POLICIES.indexOf(draft.banPolicy),
+        floodFilter: FLOOD_FILTERS.indexOf(draft.floodFilter),
+      }),
+    );
+  };
+
+  readonly deleteRoom = (): void => {
+    const { roomId } = this.#room.visit;
+    this.#send(encodeDeleteRoom({ roomId }));
+    if (this.#navigator.homeRoomId === roomId) this.#navigator.chooseHomeRoom(0);
+  };
+
+  readonly requestRightsHolders = (): void => {
+    this.#send(encodeRequestRightsHolders());
+  };
+
+  readonly removeRights = (accountId: number): void => {
+    this.#send(encodeRemoveRights({ accountIds: [accountId] }));
+  };
+
+  readonly removeAllRights = (): void => {
+    this.#send(encodeRemoveAllRights());
+    this.requestRightsHolders();
+  };
+
+  readonly requestBannedPlayers = (): void => {
+    this.ownership.listBannedPlayers([]);
+    this.#send(encodeRequestBannedPlayers());
+  };
+
+  readonly liftBan = (accountId: number): void => {
+    this.#send(encodeLiftBan({ accountId, roomId: this.#room.visit.roomId }));
+  };
+
+  readonly requestFilteredWords = (): void => {
+    this.#send(encodeRequestFilteredWords());
+  };
+
+  readonly changeFilteredWord = (word: string, isFiltered: boolean): void => {
+    this.#send(encodeChangeFilteredWord({ roomId: this.#room.visit.roomId, isFiltered, word }));
+    this.requestFilteredWords();
+  };
+}
