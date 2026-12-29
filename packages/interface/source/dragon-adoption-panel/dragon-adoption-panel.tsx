@@ -44,9 +44,11 @@ export const DragonAdoptionPanel = (props: DragonAdoptionPanelProps) => {
   return (
     <Panel title="Adopt a cursed dragon" onClose={props.onClose}>
       <PanelBody>
-        <div class={styles['stage']}>
-          <ProductStage product={dragon()} groupLook={undefined} openPreview={props.controls.openPreview} />
-        </div>
+        <Show when={status() !== 'adopted'}>
+          <div class={styles['stage']}>
+            <ProductStage product={dragon()} groupLook={undefined} openPreview={props.controls.openPreview} />
+          </div>
+        </Show>
         <p>{STATUS_TEXTS[status()]}</p>
         <Show when={canAdopt()}>
           <RadioField isInRow title="Colour" options={COLOR_OPTIONS} value={color()} onChange={setColor} />
