@@ -113,12 +113,11 @@ const findOwner = ({ art, furniture, kind }: FurniturePose, layer: Layer): Sprit
     ? undefined
     : { kind, id: furniture.id, layerTag: layer.tag };
 
-const composeLayer = (pose: FurniturePose, posedLayer: PosedLayer): Sprite | undefined => {
+const composeLayer = (pose: FurniturePose, posedLayer: PosedLayer): Sprite => {
   const { furniture, opacity } = pose;
   const { layer, layerIndex } = posedLayer;
-  if (layer.tag === WIRED_EMBLEM_LAYER && hasNoWired(furniture)) return undefined;
-  const images = findLayerImages(pose, posedLayer);
-  if (images.length === 0) return undefined;
+  const isEmblemHidden = layer.tag === WIRED_EMBLEM_LAYER && hasNoWired(furniture);
+  const images = isEmblemHidden ? [] : findLayerImages(pose, posedLayer);
   const layerDepth = findBillboardDepth(pose, layer) - (layer.z + layerIndex) / DEPTH_UNITS_PER_TILE;
   const tint = findTint(pose, posedLayer);
   const layerOpacity = layer.tag === BILLBOARD_LAYER ? readBillboard(furniture).opacity : layer.alpha / OPAQUE;
@@ -132,10 +131,9 @@ const composeLayer = (pose: FurniturePose, posedLayer: PosedLayer): Sprite | und
 
 export const composeFurniture = (pose: FurniturePose): readonly Sprite[] => {
   const direction = chooseDirection(pose.art, pose.furniture.rotation);
+  const shadow = composeShadow(pose);
   const layers = pose.art.directions.get(direction) ?? [];
-  return [
-    composeShadow(pose),
-    ...layers.map((layer, layerIndex) => composeLayer(pose, { layer, layerIndex, direction })),
-    ...composeChestContents(pose, layers.length),
-  ].filter((sprite) => sprite !== undefined);
+  const sprites = layers.map((layer, layerIndex) => composeLayer(pose, { layer, layerIndex, direction }));
+  const contents = composeChestContents(pose, layers.length);
+  return shadow ? [shadow, ...sprites, ...contents] : [...sprites, ...contents];
 };

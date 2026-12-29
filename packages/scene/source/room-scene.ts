@@ -1,5 +1,4 @@
 import type { FloorFurniture, FurnitureReference, MoodLightPreset, Room, RoomChange, Tile } from '@volt/world';
-import { arrangeLayers } from './arrange-layers.ts';
 import { type AvatarArtSource, AvatarCast } from './avatar/avatar-cast.ts';
 import { CompanionCarrier } from './avatar/companion-carrier.ts';
 import type { DarkArea } from './dark-area.ts';
@@ -14,6 +13,7 @@ import { findSpriteOwner } from './find-sprite-owner.ts';
 import { findTile } from './find-tile.ts';
 import type { LampLight, LampSettings } from './lamps/lamp-light.ts';
 import { RoomLamps } from './lamps/room-lamps.ts';
+import { LayerArranger } from './layer-arranger.ts';
 import { type Point, projectPosition } from './projection.ts';
 import type { SpriteOwner } from './sprite.ts';
 import { buildSurfaces, type RoomSurfaces } from './surfaces/build-surfaces.ts';
@@ -49,6 +49,7 @@ export class RoomScene {
   readonly #light: RoomLight;
   readonly #lamps = new RoomLamps();
   readonly #dressers = new Dressers();
+  readonly #arranger = new LayerArranger();
   #patterns = EMPTY_PATTERNS;
   readonly #scenery: WindowScenery;
   #surfaces: RoomSurfaces | undefined;
@@ -211,7 +212,7 @@ export class RoomScene {
       ...this.#dressers.dressFurniture('floor', floor.placedFurniture),
       ...this.#dressers.dressFurniture('wall', wall.placedFurniture),
     ];
-    this.#layers = arrangeLayers(this.#room, {
+    this.#layers = this.#arranger.arrange(this.#room, {
       surfaces: this.#light.illuminate(this.#surfaces),
       windowViews: this.#scenery.windowViews,
       furnishings: [

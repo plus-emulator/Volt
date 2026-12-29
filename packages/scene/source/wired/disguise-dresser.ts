@@ -61,7 +61,7 @@ export class DisguiseDresser implements Dresser {
   #shine({ color, style, ...highlight }: Highlight, sprites: readonly Sprite[]): readonly Sprite[] {
     const alpha = readStrength(highlight, this.#now);
     const [farthest, ...nearer] = sprites
-      .filter(({ owner }) => owner !== undefined)
+      .filter(({ images, owner }) => owner !== undefined && images.length > 0)
       .toSorted((first, second) => second.depth - first.depth);
     if (alpha === 0 || !farthest) return sprites;
     const nearest = nearer.at(-1) ?? farthest;

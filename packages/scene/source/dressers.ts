@@ -33,9 +33,12 @@ export class Dressers {
   dressFurniture(
     kind: FurnitureReference['kind'],
     placedFurniture: IteratorObject<PlacedFurniture>,
-  ): IteratorObject<Sprite> {
-    if (this.#dressers.length === 0) return placedFurniture.flatMap(({ sprites }) => sprites);
-    return placedFurniture.flatMap(({ furniture, sprites }) => this.#dress({ kind, id: furniture.id }, sprites));
+  ): readonly Sprite[] {
+    const dressed: Sprite[] = [];
+    for (const { furniture, sprites } of placedFurniture) {
+      dressed.push(...this.#dress({ kind, id: furniture.id }, sprites));
+    }
+    return dressed;
   }
 
   dressAvatars(members: IteratorObject<CastMember>): IteratorObject<CastMember> {
