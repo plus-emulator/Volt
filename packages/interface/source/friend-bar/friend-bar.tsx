@@ -46,8 +46,8 @@ export const FriendBar = (props: FriendBarProps) => {
     <div ref={(bar) => observer.observe(bar)} class={styles['bar']}>
       {props.children}
       <ConversationsButton controls={props.controls} />
-      <LoadedPanel>
-        <Show when={hasArrived() && tabCapacity() > 0}>
+      <Show when={hasArrived() && tabCapacity() > 0}>
+        <LoadedPanel>
           <FriendTabs
             capacity={tabCapacity()}
             controls={props.controls}
@@ -56,8 +56,8 @@ export const FriendBar = (props: FriendBarProps) => {
             onFindFriends={props.onFindFriends}
             onOpenProfile={props.onOpenProfile}
           />
-        </Show>
-      </LoadedPanel>
+        </LoadedPanel>
+      </Show>
     </div>
   );
 };
