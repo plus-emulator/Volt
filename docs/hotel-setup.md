@@ -90,8 +90,9 @@ Create `/var/www/hotel/next/hotel-settings.json`:
 | `pluginUrls`       | Folders of plugins to load. `dist/plugins` holds the official ones, each with a `plugin.json` |
 | `themes`           | Themes a player may choose, each with a `title` and a `stylesheetUrl`                         |
 | `recycler`         | The recycler's `slotCount` and `ducketPrice`, as set in the emulator                          |
+| `logoutUrl`        | Optional: the page that logs a player out. Without it there is no Log out button              |
 
-All settings are required. An address may be relative to the page. Some plugins also need their server part in the emulator; without it they do not start.
+All settings but `logoutUrl` are required. An address may be relative to the page. Some plugins also need their server part in the emulator; without it they do not start.
 
 ## 5. Serve the files
 

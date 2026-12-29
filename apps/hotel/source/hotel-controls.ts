@@ -74,6 +74,11 @@ const createChatControls = (sources: ControlSources): Pick<HotelControls, 'chatF
   readChatCommand: createCommandReader(sources),
 });
 
+const createConnectionControls = ({
+  connection,
+  settings,
+}: ControlSources): Pick<HotelControls, 'connection' | 'logoutUrl'> => ({ connection, logoutUrl: settings.logoutUrl });
+
 const createFloorPreviewOpener =
   ({ artSources, world }: ControlSources): HotelControls['openFloorPreview'] =>
   async (container) => {
@@ -82,7 +87,7 @@ const createFloorPreviewOpener =
   };
 
 export const createHotelControls = (sources: ControlSources): HotelControls => {
-  const { artSources, connection, figure, session, settings, stage, world } = sources;
+  const { artSources, figure, session, settings, stage, world } = sources;
   const { assetUrl } = settings;
   const companions = createCompanionControls({ ...world, session, assetUrl, stage });
   const groups = createGroupControls({ ...world, session, badgeComposer: artSources.badgeComposer });
@@ -98,7 +103,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     camera: createCameraControls(sources, shopControls.shop),
     ...createChatControls(sources),
     companions,
-    connection,
+    ...createConnectionControls(sources),
     contents: stage.contents,
     contributions: sources.contributions,
     effects: createEffectControls(sources),

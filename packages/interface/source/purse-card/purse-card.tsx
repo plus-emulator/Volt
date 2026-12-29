@@ -1,5 +1,5 @@
 import type { Progress } from '@volt/world';
-import type { Element as SolidElement } from 'solid-js';
+import { type Element as SolidElement, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { CLUB_PAGE_LINK } from '../club-controls.ts';
@@ -13,6 +13,7 @@ import styles from './purse-card.module.css';
 
 interface PurseCardProps {
   readonly controls: Pick<CatalogueControls, 'catalogue' | 'club' | 'purse' | 'locateImage'>;
+  readonly logoutUrl: string | undefined;
   readonly parts: ContributionList<PlacedPart<object>>;
   readonly progress: Progress;
   readonly children: SolidElement;
@@ -47,6 +48,13 @@ export const PurseCard = (props: PurseCardProps) => {
           >
             <ArtIcon name="settings" title="Settings" />
           </button>
+          <Show when={props.logoutUrl}>
+            {(logoutUrl) => (
+              <a class={styles['logout']} href={logoutUrl()} target="_top">
+                Log out
+              </a>
+            )}
+          </Show>
         </div>
       </div>
       {props.children}

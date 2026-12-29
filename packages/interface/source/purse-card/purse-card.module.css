@@ -100,7 +100,8 @@
   }
 
   .help,
-  .settings {
+  .settings,
+  .logout {
     display: grid;
     place-items: center;
     min-inline-size: 3rem;
@@ -124,5 +125,12 @@
 
   .settings {
     background: #6b6480;
+  }
+
+  .logout {
+    padding-inline: 0.375rem;
+    background: #a3322b;
+    text-decoration: none;
+    white-space: nowrap;
   }
 }

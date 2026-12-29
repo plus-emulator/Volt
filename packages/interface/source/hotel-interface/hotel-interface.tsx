@@ -39,6 +39,7 @@ export interface HotelControls extends RoomControls {
   readonly announcements: AnnouncementControls;
   readonly camera: CameraControls;
   readonly connection: Accessor<ConnectionStatus>;
+  readonly logoutUrl: string | undefined;
   readonly market: MarketplaceControls;
   readonly navigation: NavigatorControls;
   readonly news: HotelNewsControls;

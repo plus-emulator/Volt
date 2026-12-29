@@ -10,6 +10,7 @@ export interface HotelSettings {
   readonly pluginUrls: readonly string[];
   readonly themes: readonly Theme[];
   readonly recycler: RecyclerSettings;
+  readonly logoutUrl?: string;
 }
 
 const LONGEST_WAIT_MILLISECONDS = 30_000;
@@ -31,13 +32,17 @@ const isTheme = (value: unknown): value is Theme =>
   'stylesheetUrl' in value &&
   typeof value.stylesheetUrl === 'string';
 
+const hasTexts = (settings: ReadonlyMap<string, unknown>): boolean =>
+  SETTING_NAMES.every((name) => typeof settings.get(name) === 'string') &&
+  ['string', 'undefined'].includes(typeof settings.get('logoutUrl'));
+
 const isHotelSettings = (value: unknown): value is HotelSettings => {
   if (typeof value !== 'object' || value === null) return false;
   const settings = new Map<string, unknown>(Object.entries(value));
   const pluginUrls = settings.get('pluginUrls');
   const themes = settings.get('themes');
   return (
-    SETTING_NAMES.every((name) => typeof settings.get(name) === 'string') &&
+    hasTexts(settings) &&
     isRecyclerSettings(settings.get('recycler')) &&
     Array.isArray(pluginUrls) &&
     pluginUrls.every((url) => typeof url === 'string') &&

@@ -55,6 +55,7 @@ interface HotelPanelsProps {
   readonly effects: EffectControls;
   readonly groups: GroupControls;
   readonly habbicons: HabbiconControls;
+  readonly logoutUrl: string | undefined;
   readonly market: MarketplaceControls;
   readonly navigation: NavigatorControls;
   readonly newThings: NewThingsControls;
@@ -88,6 +89,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
     <>
       <PurseCard
         controls={props.shop}
+        logoutUrl={props.logoutUrl}
         parts={props.contributions.parts.purse}
         progress={props.progress.progress}
         onOpenPanel={open}
