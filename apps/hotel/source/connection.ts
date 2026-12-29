@@ -3,6 +3,7 @@ import { type EarlySocket, openSocket } from '@volt/session/open-socket.ts';
 import { type HotelSettings, loadHotelSettings } from './hotel-settings.ts';
 
 export interface Connection {
+  readonly loader: BundleLoader;
   readonly settings: HotelSettings;
   readonly earlySocket: EarlySocket;
 }
@@ -16,11 +17,11 @@ const takeTicket = (): string => {
 };
 
 const connect = async (): Promise<Connection> => {
-  if (!document.querySelector('.hotel')) throw new Error('This browser cannot open the hotel');
+  const loader = new BundleLoader();
   const ticket = takeTicket();
   const settings = await loadHotelSettings();
-  return { settings, earlySocket: openSocket(settings.socketUrl, ticket) };
+  return { loader, settings, earlySocket: openSocket(settings.socketUrl, ticket) };
 };
 
-export const loader = new BundleLoader();
-export const connection = connect();
+const isRefused = document.querySelector('.refusal') !== null;
+export const connection = isRefused ? undefined : connect();

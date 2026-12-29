@@ -1,4 +1,3 @@
-import type { BundleLoader } from '@volt/assets';
 import { ChatField, type ConnectionStatus, createContributions, showHotelInterface } from '@volt/interface';
 import { HotelSession, type HotelWorld } from '@volt/session';
 import { createSignal } from 'solid-js';
@@ -15,10 +14,6 @@ import { keepLoaded } from './keep-loaded.ts';
 import { openPlugins } from './open-plugins.ts';
 import { openSounds } from './open-sounds.ts';
 import { createRoomStage } from './room-stage.ts';
-
-interface HotelSources extends Connection {
-  readonly loader: BundleLoader;
-}
 
 const createDescriberLoader = ({ assetUrl, furnitureIconUrl }: HotelSettings, names: Promise<FurnitureNames>) =>
   keepLoaded(async (onFailure) => {
@@ -37,10 +32,7 @@ const announceMissingArt = ({ announcements }: Pick<HotelWorld, 'announcements'>
     linkTitle: '',
   });
 
-export const startHotel = async (
-  container: Element,
-  { earlySocket, loader, settings }: HotelSources,
-): Promise<void> => {
+export const startHotel = async (container: Element, { earlySocket, loader, settings }: Connection): Promise<void> => {
   const { assetUrl } = settings;
   addStylesheet(`${assetUrl}/packed/skin.css`);
   const world = createHotelWorld();
