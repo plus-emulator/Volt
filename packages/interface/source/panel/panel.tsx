@@ -1,4 +1,4 @@
-import { createEffect, createSignal, type Element as SolidElement, untrack, useContext } from 'solid-js';
+import { createEffect, createMemo, createSignal, type Element as SolidElement, untrack, useContext } from 'solid-js';
 import { holdFocus } from './hold-focus.ts';
 import { PanelCall } from './panel-call.ts';
 import { createShift } from './create-shift.ts';
@@ -25,16 +25,17 @@ const claimHighestLayer = (): number => {
 export const Panel = (props: PanelProps) => {
   const shift = createShift();
   const [panel, setPanel] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
-  const [layer, setLayer] = createSignal(claimHighestLayer());
-  const raise = (): void => {
-    setLayer(claimHighestLayer());
-  };
-  const call = useContext(PanelCall);
+  const call = createMemo(useContext(PanelCall));
   const openingCall = untrack(call);
-  createEffect(call, (wanted, previous) => {
-    if (wanted === undefined || wanted === previous || wanted === openingCall) return;
-    raise();
-    untrack(panel)?.focus({ preventScroll: true });
+  const isCalledAgain = (wanted: unknown): boolean => wanted !== undefined && wanted !== openingCall;
+  const [layer, setLayer] = createSignal<number>((shown) =>
+    isCalledAgain(call()) || shown === undefined ? claimHighestLayer() : shown,
+  );
+  const raise = (): void => {
+    if (layer() !== highestLayer) setLayer(claimHighestLayer());
+  };
+  createEffect(call, (wanted) => {
+    if (isCalledAgain(wanted)) untrack(panel)?.focus({ preventScroll: true });
   });
 
   holdFocus(panel, () => props.onClose());
