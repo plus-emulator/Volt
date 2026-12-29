@@ -1,8 +1,9 @@
-import type { Conversations, Purse, Room, SoundCues } from '@volt/world';
+import type { Conversations, Player, Purse, Room, SoundCues } from '@volt/world';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 
 export interface SoundCuesWorld {
   readonly conversations: Conversations;
+  readonly player: Player;
   readonly purse: Purse;
   readonly room: Room;
   readonly soundCues: SoundCues;
@@ -30,6 +31,9 @@ const SOUND_CUE_GIVERS: PacketAppliers<SoundCuesWorld> = {
     else if (world.conversations.find(friendId).lines.length <= 1) giveHotelSound(world, 'messenger_new_thread');
   },
   invitationReceived: (world, { friendId }) => giveMessageSound(world, friendId),
+  playerRespected: (world, { accountId }) => {
+    if (accountId === world.player.details?.id) giveHotelSound(world, 'sound_respect_received');
+  },
   noticeShown: (world, { details }) => {
     const soundName = details.find(({ name }) => name === 'sound')?.text;
     if (soundName) giveHotelSound(world, soundName);

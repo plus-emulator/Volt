@@ -1,10 +1,12 @@
 import {
+  encodeAnswerQuiz,
   encodeBlockPlayer,
   encodeOpenProfile,
   encodeReportForumMessage,
   encodeReportForumThread,
   encodeRequestBlocked,
   encodeSendReport,
+  encodeStartQuiz,
   encodeUnblockPlayer,
   encodeWarnAsAmbassador,
   encodeWithdrawReport,
@@ -88,6 +90,11 @@ export class SafetyCommands {
     this.#blockList.awaitName(accountId);
     this.#send(encodeOpenProfile({ accountId, canOpen: false }));
   };
+
+  readonly startQuiz = (code: string): void => this.#send(encodeStartQuiz({ code }));
+
+  readonly answerQuiz = (code: string, answers: readonly number[]): void =>
+    this.#send(encodeAnswerQuiz({ code, answers }));
 
   readonly warnAsAmbassador = (accountId: number): void => {
     this.#send(encodeWarnAsAmbassador({ accountId }));

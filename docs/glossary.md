@@ -241,6 +241,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | poll            | Questions a room asks its visitors one by one      | survey, quiz       |
 | quick poll      | One yes or no question with a time limit           | word quiz          |
 | farewell        | The text after the last question of a poll         | end message        |
+| quiz            | Questions about safety that earn a badge           | test, exam         |
 | targeted offer  | An offer the hotel shows without being asked       | special, deal      |
 | camera          | The panel in which a player takes photos           | photo tool         |
 | shot            | A photo the hotel just took, not finished yet      | draft, capture     |

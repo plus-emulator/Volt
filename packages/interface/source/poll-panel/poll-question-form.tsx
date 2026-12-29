@@ -5,8 +5,12 @@ import { CheckField } from '../check-field/check-field.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { LongTextField } from '../text-field/long-text-field.tsx';
 
+export interface AskedQuestion extends Pick<PollQuestion, 'kind' | 'text'> {
+  readonly choices: readonly Pick<PollChoice, 'title' | 'value'>[];
+}
+
 interface PollQuestionFormProps {
-  readonly question: PollQuestion;
+  readonly question: AskedQuestion;
   readonly onAnswer: (answers: readonly string[]) => void;
 }
 
@@ -14,7 +18,7 @@ const LONGEST_ANSWER = 500;
 
 export const PollQuestionForm = (props: PollQuestionFormProps) => {
   const [answers, setAnswers] = createSignal<readonly string[]>([]);
-  const choose = ({ value }: PollChoice, isChosen: boolean): void => {
+  const choose = (value: string, isChosen: boolean): void => {
     setAnswers((known) => {
       const others = props.question.kind === 'single' ? [] : known.filter((chosen) => chosen !== value);
       return isChosen ? [...others, value] : others;
@@ -43,7 +47,7 @@ export const PollQuestionForm = (props: PollQuestionFormProps) => {
             title={choice.title}
             isOnlyChoice={props.question.kind === 'single'}
             isChecked={answers().includes(choice.value)}
-            onChange={(isChosen) => choose(choice, isChosen)}
+            onChange={(isChosen) => choose(choice.value, isChosen)}
           />
         )}
       </For>

@@ -31,6 +31,7 @@ import {
   Profile,
   Progress,
   Purse,
+  Quizzes,
   Reports,
   Room,
   SoundCues,
@@ -46,13 +47,19 @@ import {
   Wired,
 } from '@volt/world';
 
+const createSafetyWorld = (): Pick<HotelWorld, 'blockList' | 'quizzes' | 'reports'> => ({
+  blockList: new BlockList(),
+  quizzes: new Quizzes(),
+  reports: new Reports(),
+});
+
 export const createHotelWorld = (): HotelWorld => {
   const player = new Player();
   const room = new Room();
   return {
+    ...createSafetyWorld(),
     announcements: new Announcements(),
     badges: new Badges(),
-    blockList: new BlockList(),
     camera: new Camera(room),
     catalogue: new Catalogue(),
     chatHistory: new ChatHistory(room),
@@ -81,7 +88,6 @@ export const createHotelWorld = (): HotelWorld => {
     profile: new Profile(),
     progress: new Progress(),
     purse: new Purse(),
-    reports: new Reports(),
     room,
     soundCues: new SoundCues(),
     staffDesk: new StaffDesk(),

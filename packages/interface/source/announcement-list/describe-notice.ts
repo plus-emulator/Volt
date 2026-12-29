@@ -43,6 +43,7 @@ const NOTICE_DESCRIBERS: NoticeDescribers = {
     const titles = await controls.loadCarriedItemTitles();
     return { message: `${giverName} gave you: ${titles.get(`handitem${itemId}`) ?? 'something'}` };
   },
+  renamed: ({ name }) => ({ message: `Your name is now ${name}.` }),
   friendOnline: ({ name }) => ({ message: `${name} is online.` }),
   friendRefused: ({ reason }) => ({ message: describeFriendRefusal(reason) }),
   pet: ({ news }) => ({ message: describePetNews(news.kind, news) }),

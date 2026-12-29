@@ -3094,6 +3094,20 @@
         "reason": "integer",
         "detail": "string"
       }
+    },
+    "quizStarted": {
+      "header": 2381,
+      "fields": {
+        "code": "string",
+        "questionIds": "integer[]"
+      }
+    },
+    "quizGraded": {
+      "header": 3468,
+      "fields": {
+        "code": "string",
+        "wrongIds": "integer[]"
+      }
     }
   },
   "outgoing": {
@@ -5116,6 +5130,19 @@
       "header": 1216,
       "fields": {
         "petId": "integer"
+      }
+    },
+    "startQuiz": {
+      "header": 3338,
+      "fields": {
+        "code": "string"
+      }
+    },
+    "answerQuiz": {
+      "header": 999,
+      "fields": {
+        "code": "string",
+        "answers": "integer[]"
       }
     }
   }

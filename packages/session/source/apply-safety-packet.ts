@@ -1,9 +1,10 @@
-import type { Announcements, BlockList, Reports, ReportVerdict } from '@volt/world';
+import type { Announcements, BlockList, Quizzes, Reports, ReportVerdict } from '@volt/world';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 
 export interface SafetyWorld {
   readonly announcements: Announcements;
   readonly blockList: BlockList;
+  readonly quizzes: Quizzes;
   readonly reports: Reports;
 }
 
@@ -25,6 +26,8 @@ const SAFETY_PACKET_APPLIERS: PacketAppliers<SafetyWorld> = {
     reports.finish();
     announcements.add({ kind: 'reportAnswered', verdict: VERDICTS_BY_NUMBER.get(verdict) ?? 'resolved' });
   },
+  quizStarted: ({ quizzes }, quiz) => quizzes.start(quiz),
+  quizGraded: ({ quizzes }, { wrongIds }) => quizzes.grade(wrongIds),
   playerMuted: ({ announcements }, { seconds }) => announcements.add({ kind: 'muted', seconds }),
   blockedListed: ({ blockList }, { accountIds }) => blockList.replace(accountIds),
   blockedChanged: ({ blockList }, { accountId, outcome }) => {

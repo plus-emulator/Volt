@@ -13,6 +13,7 @@
     block-size: 28rem;
     max-block-size: calc(100dvb - 17rem);
     padding: 0.5rem;
+    overflow-y: auto;
   }
 
   .title {

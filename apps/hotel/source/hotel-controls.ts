@@ -41,7 +41,9 @@ const createSafetyControls = ({ session, settings, world }: ControlSources): Hot
   reports: world.reports,
   blockList: world.blockList,
   chatHistory: world.chatHistory,
+  quizzes: world.quizzes,
   commands: session.safety,
+  loadQuizTexts: () => loadMessageTexts(`${settings.assetUrl}/packed/quiz-texts.txt`),
   loadTopicTexts: () => loadMessageTexts(`${settings.assetUrl}/packed/report-topics.txt`),
 });
 

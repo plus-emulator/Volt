@@ -178,6 +178,7 @@ export {
   type ReportTopicGroup,
   type ReportVerdict,
 } from './reports.ts';
+export * from './quizzes.ts';
 export { type PrizeLevel, Recycler, type RecyclerPrize, type RecyclerStatus } from './recycler.ts';
 export { findRiddenPet, isRiding } from './riding.ts';
 export * from './poll.ts';

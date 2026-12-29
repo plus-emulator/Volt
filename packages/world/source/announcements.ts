@@ -24,6 +24,7 @@ export type Announcement =
   | { readonly kind: 'closing'; readonly minutes: number }
   | { readonly kind: 'respected'; readonly respectCount: number }
   | { readonly kind: 'itemReceived'; readonly giverName: string; readonly itemId: number }
+  | { readonly kind: 'renamed'; readonly name: string }
   | { readonly kind: 'friendOnline'; readonly name: string }
   | { readonly kind: 'friendRefused'; readonly reason: FriendRefusal }
   | { readonly kind: 'muted'; readonly seconds: number }

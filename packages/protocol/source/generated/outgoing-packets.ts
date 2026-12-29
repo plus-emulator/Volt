@@ -1713,3 +1713,11 @@ export const encodeUnpackPet = (packet: {
 
 export const encodeGivePetCarriedItem = (packet: { readonly petId: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(1216).writeInteger(packet.petId).finish();
+
+export const encodeStartQuiz = (packet: { readonly code: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3338).writeString(packet.code).finish();
+
+export const encodeAnswerQuiz = (packet: {
+  readonly code: string;
+  readonly answers: readonly number[];
+}): Uint8Array<ArrayBuffer> => new PacketWriter(999).writeString(packet.code).writeIntegerList(packet.answers).finish();

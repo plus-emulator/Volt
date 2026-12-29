@@ -1,7 +1,13 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { packBadgeTexts } from './pack-badge-texts.ts';
-import { packCarriedItemTitles, packEffectTitles, packMessageTexts, packReportTopics } from './pack-message-texts.ts';
+import {
+  packCarriedItemTitles,
+  packEffectTitles,
+  packMessageTexts,
+  packQuizTexts,
+  packReportTopics,
+} from './pack-message-texts.ts';
 import { packFigureRules } from './pack-figure-rules.ts';
 import { packFurnitureNames } from './pack-furniture-names.ts';
 import { packFurnitureDescriptions, packFurnitureTitles } from './pack-furniture-titles.ts';
@@ -60,6 +66,7 @@ await Promise.all([
   writeFile(join(outputFolder, 'message-texts.txt'), packMessageTexts(hotelTexts)),
   writeFile(join(outputFolder, 'progress-texts.txt'), packProgressTexts(hotelTexts)),
   writeFile(join(outputFolder, 'quest-texts.txt'), packQuestTexts(hotelTexts)),
+  writeFile(join(outputFolder, 'quiz-texts.txt'), packQuizTexts(hotelTexts)),
   writeFile(join(outputFolder, 'report-topics.txt'), packReportTopics(hotelTexts)),
   writeFile(join(outputFolder, 'effect-names.txt'), packEffectNames(effectCatalogue)),
   writeFile(join(outputFolder, 'effect-titles.txt'), packEffectTitles(hotelTexts)),

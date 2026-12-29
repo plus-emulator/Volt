@@ -56,8 +56,7 @@ const ANNOUNCEMENTS_PACKET_APPLIERS: PacketAppliers<AnnouncementsWorld> = {
     if (!giver || player.ignoredIds.has(giver.accountId)) return;
     announcements.add({ kind: 'itemReceived', giverName: giver.name, itemId });
   },
-  nameChanged: ({ announcements }, { name }) =>
-    announcements.add({ kind: 'notice', text: `Your name is now ${name}.`, imageUrl: undefined, onPress: undefined }),
+  nameChanged: ({ announcements }, { name }) => announcements.add({ kind: 'renamed', name }),
   achievementReached: ({ announcements }, { badgeCode }) => announcements.add({ kind: 'achieved', badgeCode }),
 };
 

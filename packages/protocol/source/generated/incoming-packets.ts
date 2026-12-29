@@ -2916,6 +2916,18 @@ export interface PetPackageAnsweredPacket {
   readonly detail: string;
 }
 
+export interface QuizStartedPacket {
+  readonly kind: 'quizStarted';
+  readonly code: string;
+  readonly questionIds: readonly number[];
+}
+
+export interface QuizGradedPacket {
+  readonly kind: 'quizGraded';
+  readonly code: string;
+  readonly wrongIds: readonly number[];
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -3218,4 +3230,6 @@ export type IncomingPacket =
   | PlantLeveledUpPacket
   | PetScratchedPacket
   | PetPackageOpenedPacket
-  | PetPackageAnsweredPacket;
+  | PetPackageAnsweredPacket
+  | QuizStartedPacket
+  | QuizGradedPacket;

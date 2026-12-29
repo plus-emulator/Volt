@@ -1,6 +1,7 @@
 import type { Player } from '@volt/world';
 import { createSignal, Match, Switch } from 'solid-js';
 import { Panel } from '../panel/panel.tsx';
+import { QuizPage } from '../quiz-page/quiz-page.tsx';
 import type { SafetyControls } from '../safety-controls.ts';
 import type { SelectOption } from '../select-field/select-field.tsx';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
@@ -15,12 +16,13 @@ interface SafetyPanelProps {
   readonly onClose: () => void;
 }
 
-type Tab = 'chat' | 'report' | 'blocked';
+type Tab = 'chat' | 'report' | 'blocked' | 'quiz';
 
 const TABS: readonly SelectOption<Tab>[] = [
   { value: 'chat', title: 'Chat history' },
   { value: 'report', title: 'My reports' },
   { value: 'blocked', title: 'Blocked players' },
+  { value: 'quiz', title: 'Quiz' },
 ];
 
 export const SafetyPanel = (props: SafetyPanelProps) => {
@@ -40,6 +42,9 @@ export const SafetyPanel = (props: SafetyPanelProps) => {
             </Match>
             <Match when={tab() === 'blocked'}>
               <BlockedPlayers controls={props.controls} />
+            </Match>
+            <Match when={tab() === 'quiz'}>
+              <QuizPage controls={props.controls} />
             </Match>
           </Switch>
         </div>

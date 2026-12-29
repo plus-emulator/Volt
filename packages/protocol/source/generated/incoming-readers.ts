@@ -2972,5 +2972,23 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
         detail: reader.readString(),
       }),
     ],
+
+    [
+      2381,
+      (reader) => ({
+        kind: 'quizStarted',
+        code: reader.readString(),
+        questionIds: reader.readList((entry) => entry.readInteger()),
+      }),
+    ],
+
+    [
+      3468,
+      (reader) => ({
+        kind: 'quizGraded',
+        code: reader.readString(),
+        wrongIds: reader.readList((entry) => entry.readInteger()),
+      }),
+    ],
   ],
 );
