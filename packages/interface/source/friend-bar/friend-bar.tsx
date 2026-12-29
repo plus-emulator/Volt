@@ -1,5 +1,5 @@
 import type { RoomVisit } from '@volt/world';
-import { createEffect, createSignal, type Element as SolidElement, lazy, onCleanup } from 'solid-js';
+import { createEffect, createSignal, type Element as SolidElement, onCleanup } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { BarDivider } from '../bar-divider/bar-divider.tsx';
 import { FoldArrow } from '../fold-arrow/fold-arrow.tsx';
@@ -9,8 +9,7 @@ import type { ProgressControls } from '../progress-controls.ts';
 import { ToolbarButton } from '../toolbar-button/toolbar-button.tsx';
 import { ConversationsButton } from './conversations-button.tsx';
 import styles from './friend-bar.module.css';
-
-const FriendTabs = lazy(() => import('./friend-tabs.tsx'), { export: 'FriendTabs' });
+import { FriendTabs } from './friend-tabs.tsx';
 
 interface FriendBarProps {
   readonly controls: FriendsControls;

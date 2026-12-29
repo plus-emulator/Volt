@@ -4,12 +4,8 @@ import type { AlertDescription } from './alert-card.tsx';
 
 type MessageTexts = ReadonlyMap<string, string>;
 
-const NOTICE_TOPICS = /^(?:wired\.error|content_moderation\.message_blocked|forums\.)/;
-
 const fillPlaceholders = (text: string, texts: MessageTexts): string =>
   text.replaceAll(/\$\{([^}]+)\}/g, (placeholder, key: string) => texts.get(key) ?? placeholder);
-
-export const isFadingMessage = ({ topic }: HotelMessage): boolean => NOTICE_TOPICS.test(topic);
 
 export const describeMessage = (message: HotelMessage, texts: MessageTexts): AlertDescription => {
   const topic = `notification.${message.topic}`;

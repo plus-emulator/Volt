@@ -1,13 +1,9 @@
-import { lazy } from 'solid-js';
+import { AnnouncementList } from '../announcement-list/announcement-list.tsx';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { AnnouncementControls } from '../announcement-controls.ts';
 import type { BadgeControls } from '../badge-controls.ts';
 import { followSource } from '../follow-source.ts';
 import type { ProgressControls } from '../progress-controls.ts';
-
-const AnnouncementList = lazy(() => import('../announcement-list/announcement-list.tsx'), {
-  export: 'AnnouncementList',
-});
 
 interface OpenAnnouncementsProps {
   readonly announcements: AnnouncementControls;

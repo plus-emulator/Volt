@@ -1,13 +1,15 @@
 import type { Announcement } from '@volt/world';
-import { For, Show } from 'solid-js';
+import { For, lazy } from 'solid-js';
 import type { AnnouncementControls } from '../announcement-controls.ts';
 import type { BadgeControls } from '../badge-controls.ts';
+import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { ProgressControls } from '../progress-controls.ts';
 import styles from './announcement-list.module.css';
-import { AnnouncementNotice } from './announcement-notice.tsx';
-import { isFadingMessage } from './describe-message.ts';
-import type { NoticeContent } from './describe-notice.ts';
-import { type AlertContent, OpenAlert } from './open-alert.tsx';
+import { AnnouncementNotice, type ShownNotice } from './announcement-notice.tsx';
+import { isFadingMessage } from './is-fading-message.ts';
+import type { AlertContent } from './open-alert.tsx';
+
+const OpenAlert = lazy(() => import('./open-alert.tsx'), { export: 'OpenAlert' });
 
 interface AnnouncementListProps {
   readonly shown: readonly Announcement[];
@@ -18,7 +20,7 @@ interface AnnouncementListProps {
 
 const ALERT_KINDS: ReadonlySet<Announcement['kind']> = new Set(['closing', 'reportAnswered']);
 
-const isNotice = (announcement: Announcement): announcement is NoticeContent =>
+const isNotice = (announcement: Announcement): announcement is ShownNotice =>
   announcement.kind === 'message' ? isFadingMessage(announcement) : !ALERT_KINDS.has(announcement.kind);
 
 const isAlert = (announcement: Announcement): announcement is AlertContent => !isNotice(announcement);
@@ -41,9 +43,9 @@ export const AnnouncementList = (props: AnnouncementListProps) => {
           )}
         </For>
       </div>
-      <Show when={firstAlert()} keyed>
-        {(alert) => <OpenAlert alert={alert} controls={props.controls} onClose={() => dismiss(alert)} />}
-      </Show>
+      <LoadedPanel when={firstAlert()} isKeyed>
+        {(alert) => <OpenAlert alert={alert()} controls={props.controls} onClose={() => dismiss(alert())} />}
+      </LoadedPanel>
     </>
   );
 };

@@ -6,7 +6,7 @@ The toolbar ends with the online friends, each with a face and a small menu, as 
 
 ## Faces come after the room
 
-A face needs the clothes of a friend, and those are files that the room does not need. The faces and their code load one second after the player is in a room or in the hotel view. The Friends button and the open chats are there from the start.
+A face needs the clothes of a friend, and those are files that the room does not need. The faces load one second after the player is in a room or in the hotel view. Their code is part of the first script, because every first room shows the tabs and a file of its own cost six requests for 3 KB. The Friends button and the open chats are there from the start.
 
 ## Only the friends that fit exist
 

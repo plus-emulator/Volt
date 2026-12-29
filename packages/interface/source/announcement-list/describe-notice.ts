@@ -13,7 +13,7 @@ import type { NoticeDescription } from './notice-box.tsx';
 
 const CLUB_GIFTS_LINK = 'catalog/open/club_gifts';
 
-export type NoticeContent = Exclude<Announcement, { readonly kind: 'closing' | 'reportAnswered' }>;
+export type NoticeContent = Exclude<Announcement, { readonly kind: 'closing' | 'notice' | 'reportAnswered' }>;
 
 export interface NoticeSources {
   readonly controls: AnnouncementControls;
@@ -32,11 +32,6 @@ type NoticeDescribers = {
 
 const NOTICE_DESCRIBERS: NoticeDescribers = {
   respected: ({ respectCount }) => ({ message: `You were respected! That makes ${respectCount}.` }),
-  notice: ({ imageUrl, onPress, text }) => ({
-    message: text,
-    ...(imageUrl && { imageUrl }),
-    ...(onPress && { onPress }),
-  }),
   message: async (content, { controls }) => ({
     message: describeMessage(content, await controls.loadMessageTexts()).text,
   }),
