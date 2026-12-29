@@ -1,33 +1,4 @@
 @layer components {
-  .club {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 0.5rem;
-    min-inline-size: 0;
-    overflow-y: auto;
-  }
-
-  .offers {
-    margin: 0;
-    padding: 0;
-    border-radius: 0.25rem;
-    background: var(--color-field);
-    list-style: none;
-  }
-
-  .offer {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-block-size: 2.75rem;
-    padding-inline: 0.5rem;
-  }
-
-  .price {
-    margin-inline-start: auto;
-  }
-
   .vip {
     display: grid;
     flex: 1;
@@ -101,13 +72,12 @@
     background: var(--color-offer-card-edge);
     color: var(--color-text-on-backdrop);
     font-size: 0.875rem;
+  }
 
-    &::before {
-      inline-size: 2.0625rem;
-      block-size: 1.0625rem;
-      background: var(--icon-club-mark) center no-repeat;
-      content: "";
-    }
+  .mark {
+    inline-size: 2.0625rem;
+    block-size: 1.0625rem;
+    background: var(--icon-club-mark) center no-repeat;
   }
 
   .amount {
@@ -129,6 +99,69 @@
     grid-column: 1 / -1;
 
     &:empty {
+      display: none;
+    }
+  }
+
+  .builders {
+    display: grid;
+    position: relative;
+    flex: 1;
+    grid-template-rows: auto 1fr auto;
+    gap: 0.75rem;
+    min-inline-size: 0;
+    padding: 1.75rem 0 0.75rem 0.9375rem;
+    overflow: hidden auto;
+
+    & .cards {
+      grid-area: auto;
+      align-content: start;
+      gap: 0.75rem;
+      max-inline-size: 16.8125rem;
+      margin: 0;
+    }
+
+    & .card {
+      min-block-size: 4.8125rem;
+    }
+
+    & .buy > button {
+      inline-size: 8.875rem;
+      min-block-size: max(2.1875rem, var(--size-control));
+      filter: hue-rotate(80deg);
+    }
+  }
+
+  .description {
+    z-index: 1;
+    max-inline-size: 17.25rem;
+    line-height: 1.25;
+  }
+
+  .locked {
+    z-index: 1;
+    color: var(--color-alert-text);
+  }
+
+  .crane,
+  .crate {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .crane {
+    inset-block-start: 1.3125rem;
+    inset-inline-end: 0;
+  }
+
+  .crate {
+    inset-block-start: 19.75rem;
+    inset-inline-end: 0.25rem;
+  }
+
+  @media (width < 40rem) {
+    .crane,
+    .crate {
       display: none;
     }
   }

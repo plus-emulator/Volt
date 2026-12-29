@@ -13,7 +13,16 @@ import type {
   RoomView,
 } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
-import type { Catalogue, Club, DragonAdoption, Player, Purse, RoomEvents, TargetedOffers } from '@volt/world';
+import type {
+  Catalogue,
+  Club,
+  DragonAdoption,
+  Player,
+  Purse,
+  RoomEvents,
+  TargetedOffers,
+  Warehouse,
+} from '@volt/world';
 import { createPaletteLoader } from './contents-controls.ts';
 import { keepLoaded } from './keep-loaded.ts';
 import type { ArtSources } from './room-art.ts';
@@ -22,6 +31,7 @@ interface CatalogueSources {
   readonly badges: BadgeControls;
   readonly catalogue: Catalogue;
   readonly club: Club;
+  readonly warehouse: Warehouse;
   readonly dragonAdoption: DragonAdoption;
   readonly groups: GroupControls;
   readonly links: LinkControls;
@@ -70,7 +80,7 @@ export const createCatalogueControls = (sources: CatalogueSources): CatalogueCon
   return {
     title: 'Shop',
     catalogue,
-    club: { club: sources.club, commands: session.shop.club },
+    club: { club: sources.club, warehouse: sources.warehouse, commands: session.shop.club },
     dragonAdoption: { adoption: sources.dragonAdoption, commands: session.shop.dragonAdoption },
     groups: sources.groups,
     links: sources.links,

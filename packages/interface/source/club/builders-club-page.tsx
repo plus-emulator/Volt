@@ -1,10 +1,10 @@
 import type { CataloguePage } from '@volt/world';
-import { createSignal, For, Show } from 'solid-js';
+import { For, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
-import { PurchaseBar } from '../catalogue-panel/purchase-bar.tsx';
-import { PriceTag } from '../price-tag/price-tag.tsx';
-import { SelectableRow } from '../selectable-row/selectable-row.tsx';
+import { followSource } from '../follow-source.ts';
+import { LinkedText } from '../linked-text/linked-text.tsx';
 import styles from './club-page.module.css';
+import { ClubOfferCard } from './club-offers.tsx';
 
 interface BuildersClubPageProps {
   readonly page: CataloguePage;
@@ -14,47 +14,46 @@ interface BuildersClubPageProps {
 const DURATION = /(\d+)_(days|months)$/;
 const FURNITURE_COUNT = /(\d+)furnis$/;
 const SUCCESS_NOTICE = 'Bought. You can build with it at once.';
+const BUILDERS_ICON = 'catalogue/icon_193.png';
 
 const nameOffer = (productCode: string): string => {
   const [, length, unit] = DURATION.exec(productCode) ?? [];
   if (length) return `${length} ${unit} of Builders Club`;
   const [, furnitureCount] = FURNITURE_COUNT.exec(productCode) ?? [];
-  return furnitureCount ? `Place ${furnitureCount} more pieces of furniture` : productCode;
+  return furnitureCount ? `${furnitureCount} more pieces` : productCode;
 };
 
 export const BuildersClubPage = (props: BuildersClubPageProps) => {
-  const [selectedId, setSelectedId] = createSignal<number>();
-  const selectedOffer = () => props.page.offers.find(({ id }) => id === selectedId());
+  const isMember = followSource(props.controls.club.warehouse, (source) => source.isMember);
+  const isLocked = () => props.page.layout === 'builders_club_addons' && !isMember();
   return (
-    <div class={styles['club']}>
-      <Show when={props.page.layout === 'builders_club_addons'}>
-        <span>You can buy these while you are in Builders Club.</span>
-      </Show>
-      <ul class={styles['offers']}>
+    <div class={styles['builders']}>
+      <div class={styles['description']}>
+        <LinkedText markup={props.page.texts[0] ?? ''} links={props.controls.links} />
+      </div>
+      <ul class={styles['cards']}>
         <For each={props.page.offers}>
           {(offer) => (
             <li>
-              <SelectableRow
-                label={nameOffer(offer.productCode)}
-                isSelected={offer.id === selectedId()}
-                onSelect={() => setSelectedId(offer.id)}
+              <ClubOfferCard
+                page={props.page}
+                offer={offer}
+                title={nameOffer(offer.productCode)}
+                successNotice={SUCCESS_NOTICE}
+                controls={props.controls}
+                isDisabled={isLocked()}
               >
-                <span class={styles['offer']}>
-                  <strong>{nameOffer(offer.productCode)}</strong>
-                  <strong class={styles['price']}>
-                    <PriceTag price={offer} locateImage={props.controls.locateImage} />
-                  </strong>
-                </span>
-              </SelectableRow>
+                <img src={props.controls.locateImage(BUILDERS_ICON)} alt="" />
+              </ClubOfferCard>
             </li>
           )}
         </For>
       </ul>
-      <Show when={selectedOffer()} keyed>
-        {(offer) => (
-          <PurchaseBar page={props.page} offer={offer} controls={props.controls} successNotice={SUCCESS_NOTICE} />
-        )}
+      <Show when={isLocked()}>
+        <strong class={styles['locked']}>Only available for Builders Club members!</strong>
       </Show>
+      <img class={styles['crane']} src={props.controls.locateImage('catalogue/bc_top.png')} alt="" />
+      <img class={styles['crate']} src={props.controls.locateImage('catalogue/bc_bottom.png')} alt="" />
     </div>
   );
 };

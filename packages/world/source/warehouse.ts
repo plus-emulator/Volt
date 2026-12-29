@@ -23,11 +23,16 @@ export interface WarehousePlacement {
 export class Warehouse extends Subscribable {
   readonly stock = new Catalogue();
   #limit = 0;
+  #isMember = false;
   #placedCount = 0;
   #hidingPlacement: WarehousePlacement | undefined;
 
   get limit(): number {
     return this.#limit;
+  }
+
+  get isMember(): boolean {
+    return this.#isMember;
   }
 
   get placedCount(): number {
@@ -38,8 +43,9 @@ export class Warehouse extends Subscribable {
     return this.#hidingPlacement;
   }
 
-  changeLimit(limit: number): void {
+  changeLimit(limit: number, secondsLeft: number): void {
     this.#limit = limit;
+    this.#isMember = secondsLeft > 0;
     this.announce();
   }
 

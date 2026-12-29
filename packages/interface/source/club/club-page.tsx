@@ -1,4 +1,4 @@
-import type { CataloguePage, Membership } from '@volt/world';
+import type { CataloguePage, ClubOffer, Membership } from '@volt/world';
 import { For, onCleanup, onSettled, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { describeDuration } from '../describe-duration.ts';
@@ -14,6 +14,12 @@ interface ClubPageProps {
 }
 
 const CLUB_CENTER_LINK = 'habboUI/open/hccenter';
+const SUCCESS_NOTICE = 'Welcome to the club.';
+
+const describeLength = ({ extraDays, months }: ClubOffer): string =>
+  [months > 0 && `${months} ${months === 1 ? 'month' : 'months'}`, extraDays > 0 && `${extraDays} days`]
+    .filter(Boolean)
+    .join(' and ');
 
 const describeMembership = (membership: Membership | undefined): string => {
   if (!membership || membership.minutesLeft <= 0) return 'Get exclusive clothes and hair styles and so much more!';
@@ -48,7 +54,15 @@ export const ClubPage = (props: ClubPageProps) => {
         <For each={offers()} keyed={({ id }) => id}>
           {(offer) => (
             <li>
-              <ClubOfferCard page={props.page} offer={offer()} controls={props.controls} />
+              <ClubOfferCard
+                page={props.page}
+                offer={offer()}
+                title={describeLength(offer())}
+                successNotice={SUCCESS_NOTICE}
+                controls={props.controls}
+              >
+                <span class={styles['mark']} />
+              </ClubOfferCard>
             </li>
           )}
         </For>
