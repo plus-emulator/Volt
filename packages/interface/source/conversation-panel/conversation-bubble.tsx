@@ -22,7 +22,7 @@ const REFUSAL_MESSAGES: Readonly<Record<MessageRefusal['reason'], string>> = {
 };
 
 export const ConversationBubble = (props: ConversationBubbleProps) => (
-  <li class={[styles['line'], !props.line.isOwn && styles['friend'], props.isContinued && styles['continued']]}>
+  <div class={[styles['line'], !props.line.isOwn && styles['friend'], props.isContinued && styles['continued']]}>
     <span class={styles['face']}>
       <Show when={!props.isContinued}>
         <PlayerFace figure={props.speaker.figure} />
@@ -56,5 +56,5 @@ export const ConversationBubble = (props: ConversationBubbleProps) => (
         )}
       </Show>
     </div>
-  </li>
+  </div>
 );

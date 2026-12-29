@@ -1,8 +1,9 @@
 import type { Friend, Player } from '@volt/world';
-import { createMemo, For } from 'solid-js';
+import { createMemo, onSettled, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
+import { VirtualList } from '../virtual-list/virtual-list.tsx';
 import { ConversationBubble } from './conversation-bubble.tsx';
 import styles from './conversation-lines.module.css';
 
@@ -12,7 +13,23 @@ interface ConversationLinesProps {
   readonly player: Player;
 }
 
-const START_DISTANCE = 100;
+const LIKELY_LINE_HEIGHT = 40;
+
+const Advice = (props: { readonly isEmpty: boolean; readonly onShown: () => void }) => {
+  onSettled(() => props.onShown());
+  return (
+    <>
+      <p class={styles['advice']}>
+        <ArtIcon name="conversation-caution" title="" />
+        Sharing your password or personal details online is dangerous. We may monitor these conversations for your
+        safety.
+      </p>
+      <Show when={props.isEmpty}>
+        <p>No messages yet.</p>
+      </Show>
+    </>
+  );
+};
 
 export const ConversationLines = (props: ConversationLinesProps) => {
   const { conversations, requestPastMessages } = props.controls;
@@ -23,28 +40,30 @@ export const ConversationLines = (props: ConversationLinesProps) => {
     friend: { name: props.friend.name, figure: props.friend.figure },
   }));
   return (
-    <div
-      class={styles['viewport']}
-      onScroll={({ currentTarget: { clientHeight, scrollHeight, scrollTop } }) => {
-        if (scrollHeight - clientHeight + scrollTop < START_DISTANCE) requestPastMessages(props.friend.id);
-      }}
-    >
-      <p class={styles['advice']}>
-        <ArtIcon name="conversation-caution" title="" />
-        Sharing your password or personal details online is dangerous. We may monitor these conversations for your
-        safety.
-      </p>
-      <ol class={styles['lines']}>
-        <For each={lines()} fallback={<li>No messages yet.</li>}>
-          {(line, position) => (
-            <ConversationBubble
-              line={line}
-              speaker={line.isOwn ? speakers().own : speakers().friend}
-              isContinued={lines()[position() - 1]?.isOwn === line.isOwn}
-            />
-          )}
-        </For>
-      </ol>
+    <div class={styles['viewport']}>
+      <VirtualList
+        count={lines().length + 1}
+        firstPosition={lines().length}
+        likelyRowHeight={LIKELY_LINE_HEIGHT}
+        isLastRowOwn={lines().at(-1)?.isOwn === true}
+        keyOf={(position) => (position === 0 ? Advice : lines()[position - 1])}
+      >
+        {(position) => (
+          <Show
+            when={lines()[position - 1]}
+            keyed
+            fallback={<Advice isEmpty={lines().length === 0} onShown={() => requestPastMessages(props.friend.id)} />}
+          >
+            {(line) => (
+              <ConversationBubble
+                line={line}
+                speaker={line.isOwn ? speakers().own : speakers().friend}
+                isContinued={lines()[position - 2]?.isOwn === line.isOwn}
+              />
+            )}
+          </Show>
+        )}
+      </VirtualList>
     </div>
   );
 };

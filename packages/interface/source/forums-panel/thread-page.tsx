@@ -33,6 +33,7 @@ export const ThreadPage = (props: ThreadPageProps) => {
             count={thread().messageCount}
             firstPosition={Math.min(props.open.firstUnreadPosition, thread().messageCount - 1)}
             likelyRowHeight={LIKELY_MESSAGE_HEIGHT}
+            isLastRowOwn={props.open.messages.get(thread().messageCount - 1)?.authorId === props.player.details?.id}
           >
             {(position) => (
               <Show

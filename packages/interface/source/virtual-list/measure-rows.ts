@@ -1,24 +1,39 @@
 import { type Accessor, createSignal, onCleanup } from 'solid-js';
 
 interface RowMeasurements {
-  readonly rowHeights: Accessor<ReadonlyMap<number, number>>;
+  readonly rowHeights: Accessor<ReadonlyMap<unknown, number>>;
   readonly viewportHeight: Accessor<number>;
   readonly followViewport: (viewport: Element) => void;
-  readonly followRow: (row: Element, position: number) => () => void;
+  readonly followRow: (row: Element, rowKey: unknown) => () => void;
 }
 
-export const measureRows = (): RowMeasurements => {
+interface ListedRows {
+  readonly count: () => number;
+  readonly keyOf: (position: number) => unknown;
+}
+
+const keepListed = (
+  heights: ReadonlyMap<unknown, number>,
+  { count, keyOf }: ListedRows,
+): ReadonlyMap<unknown, number> => {
+  if (heights.size <= 2 * count()) return heights;
+  const listedKeys = new Set(Array.from({ length: count() }, (_key, position) => keyOf(position)));
+  return new Map([...heights].filter(([key]) => listedKeys.has(key)));
+};
+
+export const measureRows = (rows: ListedRows): RowMeasurements => {
   const [viewportHeight, setViewportHeight] = createSignal(0);
-  const [rowHeights, setRowHeights] = createSignal<ReadonlyMap<number, number>>(new Map());
-  const positionsByRow = new Map<Element, number>();
+  const [rowHeights, setRowHeights] = createSignal<ReadonlyMap<unknown, number>>(new Map());
+  const keysByRow = new Map<Element, unknown>();
 
   const observer = new ResizeObserver((entries) => {
     const measuredRows = entries.flatMap(({ contentRect, target }) => {
-      const position = positionsByRow.get(target);
-      if (position === undefined) setViewportHeight(contentRect.height);
-      return position === undefined || contentRect.height === 0 ? [] : [[position, contentRect.height] as const];
+      if (!keysByRow.has(target)) setViewportHeight(contentRect.height);
+      return !keysByRow.has(target) || contentRect.height === 0
+        ? []
+        : [[keysByRow.get(target), contentRect.height] as const];
     });
-    if (measuredRows.length > 0) setRowHeights((heights) => new Map([...heights, ...measuredRows]));
+    if (measuredRows.length > 0) setRowHeights((heights) => keepListed(new Map([...heights, ...measuredRows]), rows));
   });
   onCleanup(() => observer.disconnect());
 
@@ -26,12 +41,12 @@ export const measureRows = (): RowMeasurements => {
     rowHeights,
     viewportHeight,
     followViewport: (viewport) => observer.observe(viewport),
-    followRow: (row, position) => {
-      positionsByRow.set(row, position);
+    followRow: (row, rowKey) => {
+      keysByRow.set(row, rowKey);
       observer.observe(row);
       return () => {
         observer.unobserve(row);
-        positionsByRow.delete(row);
+        keysByRow.delete(row);
       };
     },
   };
