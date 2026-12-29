@@ -70,7 +70,7 @@ export class CompanionCommands {
 
   follow(packet: IncomingPacket): void {
     const hasChanged = CONDITION_CHANGES.has(packet.kind) && 'petId' in packet;
-    if (hasChanged && packet.petId === this.#companions.petCondition?.id) this.requestCondition(packet.petId);
+    if (hasChanged && packet.petId === this.#companions.watchedPetId) this.requestCondition(packet.petId);
   }
 
   readonly requestTricks = (petId: number): void => {

@@ -12,4 +12,6 @@ export const createApplier =
     appliers[kind]?.(target, packet, performance.now());
 
 export const createPanelApplier = <Target>(appliers: Pick<PacketAppliers<Target>, PanelPacket['kind']>) =>
-  createApplier<Target>(appliers);
+  Object.assign(createApplier<Target>(appliers), {
+    canApply: (kind: IncomingPacket['kind']): boolean => Object.hasOwn(appliers, kind),
+  });

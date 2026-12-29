@@ -74,6 +74,10 @@ export class Companions extends Subscribable {
   #botSpeech: BotSpeech | undefined;
   #bredSeeds: readonly BredSeed[] = [];
 
+  get watchedPetId(): number {
+    return this.#watchedPetId;
+  }
+
   get petCondition(): PetCondition | undefined {
     return this.#petCondition;
   }

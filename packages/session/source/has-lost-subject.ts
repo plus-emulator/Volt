@@ -1,0 +1,24 @@
+import type { IncomingPacket } from '@volt/protocol';
+import { applyContentsPacket } from './apply-contents-packet.ts';
+import { applyWiredChestsPacket } from './apply-wired-chests-packet.ts';
+import { applyWiredMenuPacket } from './apply-wired-menu-packet.ts';
+import { applyWiredPacket } from './apply-wired-packet.ts';
+
+export type RoomLoss = { readonly kind: 'room' } | { readonly kind: 'furniture'; readonly id: number };
+
+const ROOM_APPLIERS = [applyContentsPacket, applyWiredPacket, applyWiredChestsPacket, applyWiredMenuPacket];
+const ROOM_OFFERS: ReadonlySet<IncomingPacket['kind']> = new Set(['chestOffered', 'contractOffered']);
+
+const isAboutRoom = ({ kind }: IncomingPacket): boolean =>
+  ROOM_OFFERS.has(kind) || ROOM_APPLIERS.some(({ canApply }) => canApply(kind));
+
+const findFurnitureId = (packet: IncomingPacket): number | undefined => {
+  if ('box' in packet) return packet.box.furnitureId;
+  if ('contract' in packet) return packet.contract.furnitureId;
+  return 'furnitureId' in packet ? Number(packet.furnitureId) : undefined;
+};
+
+export const hasLostSubject = (packet: IncomingPacket, losses: readonly RoomLoss[]): boolean => {
+  const furnitureId = findFurnitureId(packet);
+  return isAboutRoom(packet) && losses.some((loss) => loss.kind === 'room' || loss.id === furnitureId);
+};

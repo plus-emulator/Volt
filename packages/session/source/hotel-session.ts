@@ -98,7 +98,7 @@ export class HotelSession {
     const send: PacketSender = (packet) => this.#socket.send(packet);
     const sendFromPanel: PacketSender = (packet) => {
       send(packet);
-      void this.#intake.loadPanelPackets();
+      this.#intake.expectPanelPackets();
     };
     this.avatar = new AvatarCommands(options.world.player, send);
     this.belongings = new BelongingsCommands(options.world, send);
@@ -146,7 +146,7 @@ export class HotelSession {
 
   requestInventory(): void {
     this.#socket.send(encodeRequestInventory());
-    void this.#intake.loadPanelPackets();
+    this.#intake.expectPanelPackets();
   }
 
   sendPluginMessage(message: PluginMessage): void {
