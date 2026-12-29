@@ -1,0 +1,47 @@
+import type { SavedFigure } from '@volt/world';
+import { createSignal, onCleanup, Show } from 'solid-js';
+import { PushButton } from '../push-button/push-button.tsx';
+import styles from './wear-button.module.css';
+
+const PAUSE_MILLISECONDS = 2250;
+
+interface WearButtonProps {
+  readonly worn: SavedFigure;
+  readonly chosen: SavedFigure;
+  readonly onWear: (figure: SavedFigure) => void;
+}
+
+const isSameFigure = (first: SavedFigure, second: SavedFigure): boolean =>
+  first.figure === second.figure && first.gender === second.gender;
+
+export const WearButton = (props: WearButtonProps) => {
+  const [isPausing, setIsPausing] = createSignal(false);
+  const [isRefused, setIsRefused] = createSignal(false);
+  const isWorn = (): boolean => isSameFigure(props.worn, props.chosen);
+  let pause: ReturnType<typeof setTimeout> | undefined;
+  onCleanup(() => clearTimeout(pause));
+
+  const wear = (): void => {
+    const sentFigure = props.chosen;
+    props.onWear(sentFigure);
+    setIsRefused(false);
+    setIsPausing(true);
+    pause = setTimeout(() => {
+      setIsPausing(false);
+      setIsRefused(!isSameFigure(props.worn, sentFigure));
+    }, PAUSE_MILLISECONDS);
+  };
+
+  return (
+    <div class={styles['wear']}>
+      <PushButton isDisabled={isPausing() || isWorn()} onPress={wear}>
+        {isPausing() && isWorn() ? 'Saved' : 'Save'}
+      </PushButton>
+      <Show when={isRefused()}>
+        <p class={styles['refusal']} role="alert">
+          The hotel did not accept this figure.
+        </p>
+      </Show>
+    </div>
+  );
+};

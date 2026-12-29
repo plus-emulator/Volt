@@ -23,6 +23,7 @@ export {
   type PurchaseRefusal,
 } from './catalogue.ts';
 export { type AvatarPermissions, findAvatarPermissions } from './avatar-permissions.ts';
+export { Closet, type SavedFigure } from './closet.ts';
 export {
   type Conversation,
   type ConversationLine,

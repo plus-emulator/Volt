@@ -20,6 +20,7 @@ import {
 import type {
   Badges,
   Catalogue,
+  Closet,
   FurnitureContents,
   Inventory,
   Navigator,
@@ -35,6 +36,7 @@ import { type AnnouncementsWorld, applyAnnouncementsPacket } from './apply-annou
 import { applyBadgesPacket } from './apply-badges-packet.ts';
 import { applyCataloguePacket } from './apply-catalogue-packet.ts';
 import { applyContentsPacket } from './apply-contents-packet.ts';
+import { applyClosetPacket } from './apply-closet-packet.ts';
 import { applyFriendsPacket, type FriendsWorld } from './apply-friends-packet.ts';
 import { applyInventoryPacket } from './apply-inventory-packet.ts';
 import { applyNavigatorPacket } from './apply-navigator-packet.ts';
@@ -48,6 +50,7 @@ import { AvatarCommands } from './avatar-commands.ts';
 import { BadgeCommands } from './badge-commands.ts';
 import { CatalogueCommands } from './catalogue-commands.ts';
 import { ContentsCommands } from './contents-commands.ts';
+import { FigureCommands } from './figure-commands.ts';
 import { FriendCommands } from './friend-commands.ts';
 import { FurnitureCommands } from './furniture-commands.ts';
 import { ModerationCommands } from './moderation-commands.ts';
@@ -68,6 +71,7 @@ export interface HotelWorld extends AnnouncementsWorld, FriendsWorld {
   readonly navigator: Navigator;
   readonly ownership: Ownership;
   readonly player: Player;
+  readonly closet: Closet;
   readonly purse: Purse;
   readonly catalogue: Catalogue;
   readonly contents: FurnitureContents;
@@ -88,6 +92,7 @@ export class HotelSession {
   readonly badges: BadgeCommands;
   readonly catalogue: CatalogueCommands;
   readonly contents: ContentsCommands;
+  readonly figure: FigureCommands;
   readonly friends: FriendCommands;
   readonly furniture: FurnitureCommands;
   readonly moderation: ModerationCommands;
@@ -107,6 +112,7 @@ export class HotelSession {
     this.badges = new BadgeCommands((packet) => this.#socket.send(packet));
     this.catalogue = new CatalogueCommands((packet) => this.#socket.send(packet));
     this.contents = new ContentsCommands(options.world.contents, (packet) => this.#socket.send(packet));
+    this.figure = new FigureCommands((packet) => this.#socket.send(packet));
     this.friends = new FriendCommands(options.world, (packet) => this.#socket.send(packet));
     this.furniture = new FurnitureCommands(options.world.room, (packet) => this.#socket.send(packet));
     this.moderation = new ModerationCommands(options.world.room, (packet) => this.#socket.send(packet));
@@ -189,6 +195,7 @@ export class HotelSession {
     applyNavigatorPacket(this.#options.world.navigator, packet.kind, packet);
     applyOwnershipPacket(this.#options.world.ownership, packet.kind, packet);
     applyPlayerPacket(this.#options.world.player, packet.kind, packet);
+    applyClosetPacket(this.#options.world.closet, packet.kind, packet);
     applyPursePacket(this.#options.world.purse, packet.kind, packet);
     applyCataloguePacket(this.#options.world.catalogue, packet.kind, packet);
     applyContentsPacket(this.#options.world.contents, packet.kind, packet);

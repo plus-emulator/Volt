@@ -1,0 +1,8 @@
+@layer components {
+  .palettes {
+    display: flex;
+    flex: none;
+    gap: 0.5rem;
+    block-size: 7rem;
+  }
+}

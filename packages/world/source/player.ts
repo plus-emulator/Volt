@@ -40,6 +40,10 @@ export class Player {
     this.#announce();
   }
 
+  changeFigure(figure: string, gender: string): void {
+    if (this.#details) this.describe({ ...this.#details, figure, gender });
+  }
+
   spendRespect(): void {
     if (this.#details) this.describe({ ...this.#details, respectsLeft: this.#details.respectsLeft - 1 });
   }

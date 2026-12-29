@@ -453,3 +453,17 @@ export const encodeClearDice = (packet: { readonly furnitureId: number }): Uint8
 
 export const encodeEnterGate = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(1708).writeInteger(packet.furnitureId).finish();
+
+export const encodeChangeFigure = (packet: {
+  readonly gender: string;
+  readonly figure: string;
+}): Uint8Array<ArrayBuffer> => new PacketWriter(3748).writeString(packet.gender).writeString(packet.figure).finish();
+
+export const encodeRequestSavedFigures = (): Uint8Array<ArrayBuffer> => new PacketWriter(3197).finish();
+
+export const encodeSaveFigure = (packet: {
+  readonly slot: number;
+  readonly figure: string;
+  readonly gender: string;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(845).writeInteger(packet.slot).writeString(packet.figure).writeString(packet.gender).finish();

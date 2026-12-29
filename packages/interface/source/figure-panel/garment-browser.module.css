@@ -1,0 +1,18 @@
+@layer components {
+  .garments {
+    position: relative;
+    flex: 1;
+    min-block-size: 0;
+    border-radius: 0.25rem;
+    background: var(--color-bubble);
+  }
+
+  .notice {
+    position: absolute;
+    inset-block-end: 0.5rem;
+    inset-inline: 0.5rem;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+}

@@ -1,0 +1,24 @@
+@layer components {
+  .figure {
+    display: flex;
+    gap: 0.5rem;
+    box-sizing: border-box;
+    inline-size: 40rem;
+    max-inline-size: 100%;
+    block-size: 30rem;
+    max-block-size: calc(100dvb - 11.5rem);
+    padding: 0.5rem;
+  }
+
+  .notice {
+    margin: auto;
+  }
+
+  @media (width < 40rem) {
+    .figure {
+      flex-direction: column;
+      block-size: calc(100dvb - 10.75rem);
+      max-block-size: none;
+    }
+  }
+}

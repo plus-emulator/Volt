@@ -49,7 +49,8 @@ const faceToward = (direction: number): FigurePose => ({
 });
 
 const PORTRAIT_POSE = faceToward(2);
-const FULL_FIGURE_POSE = faceToward(4);
+const FULL_FIGURE_DIRECTION = 4;
+const GARMENT_DIRECTIONS = [2, 6, 0, 4, 3, 1];
 
 interface PosedPart extends RegionPose {
   readonly part: FigurePart;
@@ -149,9 +150,17 @@ export class FigureArt {
     return images.length > 0 ? { head: mergeImages(images), shirtTint: shirt?.tint ?? WHITE } : undefined;
   }
 
-  drawFullFigure(): SpriteImage | undefined {
-    const { images } = this.pose(FULL_FIGURE_POSE);
+  drawFullFigure(direction = FULL_FIGURE_DIRECTION): SpriteImage | undefined {
+    const { images } = this.pose(faceToward(direction));
     return images.length > 0 ? mergeImages(images) : undefined;
+  }
+
+  drawGarment(): SpriteImage | undefined {
+    for (const direction of GARMENT_DIRECTIONS) {
+      const image = this.drawFullFigure(direction);
+      if (image) return image;
+    }
+    return undefined;
   }
 
   #compose(pose: FigurePose): PosedFigure {

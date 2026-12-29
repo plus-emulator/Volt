@@ -1,0 +1,38 @@
+@layer components {
+  .palette {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(auto-fill, 1.75rem);
+    grid-auto-rows: 1.75rem;
+    place-content: start center;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+
+  .color {
+    margin: 0.125rem;
+    padding: 0;
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: 0.25rem;
+    background: var(--color);
+    cursor: pointer;
+
+    &[data-club] {
+      background: linear-gradient(135deg, var(--color-focus) 0.4375rem, var(--color) 0.4375rem);
+    }
+
+    &[data-locked] {
+      opacity: 0.35;
+    }
+
+    &[aria-pressed="true"],
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-panel-header);
+    }
+  }
+}

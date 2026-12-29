@@ -236,6 +236,12 @@ export interface Permission {
   readonly level: number;
 }
 
+export interface SavedFigure {
+  readonly slot: number;
+  readonly figure: string;
+  readonly gender: string;
+}
+
 export interface LoginAcceptedPacket {
   readonly kind: 'loginAccepted';
   readonly accountId: number;
@@ -1057,6 +1063,24 @@ export interface GiftOpenedPacket {
   readonly state: string;
 }
 
+export interface PlayerChangedFigurePacket {
+  readonly kind: 'playerChangedFigure';
+  readonly figure: string;
+  readonly gender: string;
+}
+
+export interface SoldGarmentsListedPacket {
+  readonly kind: 'soldGarmentsListed';
+  readonly garmentIds: readonly number[];
+  readonly furnitureNames: readonly string[];
+}
+
+export interface SavedFiguresListedPacket {
+  readonly kind: 'savedFiguresListed';
+  readonly reserved: number;
+  readonly savedFigures: readonly SavedFigure[];
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -1174,4 +1198,7 @@ export type IncomingPacket =
   | GateMovedPacket
   | NoteOpenedPacket
   | MoodLightOpenedPacket
-  | GiftOpenedPacket;
+  | GiftOpenedPacket
+  | PlayerChangedFigurePacket
+  | SoldGarmentsListedPacket
+  | SavedFiguresListedPacket;

@@ -1,0 +1,29 @@
+@layer components {
+  .fitting {
+    display: grid;
+    flex: 0 0 10rem;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 0.5rem;
+  }
+
+  .commands {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.375rem;
+
+    & > :last-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (width < 40rem) {
+    .fitting {
+      flex-basis: auto;
+      grid-template: 12.5rem / 8rem minmax(0, 1fr);
+    }
+
+    .commands {
+      align-content: center;
+    }
+  }
+}

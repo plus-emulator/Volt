@@ -4,6 +4,7 @@ import { type Accessor, Match, Show, Switch } from 'solid-js';
 import type { AnnouncementControls } from '../announcement-controls.ts';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { followSource } from '../follow-source.ts';
+import type { FigureControls } from '../figure-controls.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import { HotelPanels } from '../hotel-panels/hotel-panels.tsx';
 import { HotelView } from '../hotel-view/hotel-view.tsx';
@@ -24,6 +25,7 @@ export interface HotelControls extends RoomControls {
   readonly navigation: NavigatorControls;
   readonly ownership: OwnershipControls;
   readonly shop: CatalogueControls;
+  readonly figure: FigureControls;
   readonly friends: FriendsControls;
 }
 

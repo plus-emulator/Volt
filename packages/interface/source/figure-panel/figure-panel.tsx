@@ -1,0 +1,20 @@
+import { Loading } from 'solid-js';
+import type { FigureControls } from '../figure-controls.ts';
+import { Panel } from '../panel/panel.tsx';
+import { FigureEditor } from './figure-editor.tsx';
+import styles from './figure-panel.module.css';
+
+interface FigurePanelProps {
+  readonly controls: FigureControls;
+  readonly onClose: () => void;
+}
+
+export const FigurePanel = (props: FigurePanelProps) => (
+  <Panel title="Your clothes" onClose={props.onClose}>
+    <div class={styles['figure']}>
+      <Loading fallback={<p class={styles['notice']}>Loading your clothes…</p>}>
+        <FigureEditor controls={props.controls} />
+      </Loading>
+    </div>
+  </Panel>
+);

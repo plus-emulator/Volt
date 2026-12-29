@@ -1,4 +1,4 @@
-import type { Portrait } from '@volt/interface';
+import type { Portrait, TurnedFigure } from '@volt/interface';
 import type { AssetBundle, BundleLoader } from '@volt/assets';
 import {
   type AvatarEffect,
@@ -31,6 +31,7 @@ import { paintPortrait } from './paint-portrait.ts';
 import { RecentArt } from './recent-art.ts';
 
 const POSTER_NAME = 'poster';
+const FACE_PREFIX = 'hd-';
 const EMPTY_BUNDLE: AssetBundle = {
   description: undefined,
   palette: new Uint32Array(),
@@ -119,6 +120,17 @@ export class RoomArt {
 
   readonly loadFigureImage = async (figure: string): Promise<ImageData | undefined> => {
     const image = (await this.#loadPlainFigure(figure)).drawFullFigure();
+    return image && paintImage(image);
+  };
+
+  readonly loadTurnedFigure = async (figure: string, direction: number): Promise<TurnedFigure | undefined> => {
+    const image = (await this.#loadPlainFigure(figure)).drawFullFigure(direction);
+    return image && { picture: paintImage(image), x: image.offsetX, y: image.offsetY };
+  };
+
+  readonly loadGarmentImage = async (garment: string): Promise<ImageData | undefined> => {
+    const art = await this.#loadPlainFigure(garment);
+    const image = garment.startsWith(FACE_PREFIX) ? art.portray()?.head : art.drawGarment();
     return image && paintImage(image);
   };
 

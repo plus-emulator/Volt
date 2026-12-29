@@ -1,10 +1,10 @@
-import type { Element as SolidElement } from 'solid-js';
+import { type Element as SolidElement, Show } from 'solid-js';
 import styles from './icon-cell.module.css';
 
 interface IconCellProps {
   readonly title: string;
   readonly label: string;
-  readonly iconUrl: string;
+  readonly iconUrl?: string;
   readonly isSelected: boolean;
   readonly children?: SolidElement;
   readonly onSelect: () => void;
@@ -21,7 +21,9 @@ export const IconCell = (props: IconCellProps) => (
     onClick={() => props.onSelect()}
     onDblClick={() => props.onChoose?.()}
   >
-    <img class={styles['icon']} src={props.iconUrl} alt="" decoding="async" />
+    <Show when={props.iconUrl}>
+      {(iconUrl) => <img class={styles['icon']} src={iconUrl()} alt="" decoding="async" />}
+    </Show>
     {props.children}
   </button>
 );

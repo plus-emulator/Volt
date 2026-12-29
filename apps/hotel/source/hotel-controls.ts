@@ -2,6 +2,7 @@ import type { FurnitureDescriber, HotelControls } from '@volt/interface';
 import type { HotelSession, HotelWorld } from '@volt/session';
 import { createBadgeControls } from './badge-controls.ts';
 import { createCatalogueControls } from './catalogue-controls.ts';
+import { createFigureControls } from './figure-controls.ts';
 import type { HotelSettings } from './hotel-settings.ts';
 import { loadMessageTexts } from './message-texts.ts';
 import { createNavigatorControls } from './navigator-controls.ts';
@@ -31,6 +32,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     building: stage.building,
     connection,
     contents: stage.contents,
+    figure: createFigureControls({ ...world, session, artSources }),
     friends: session.friends,
     moderation: session.moderation,
     navigation: createNavigatorControls({ ...world, session, imageUrl }),

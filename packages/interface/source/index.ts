@@ -4,6 +4,7 @@ export type { BuildingControls, FurnitureDescriber, SelectedFurniture } from './
 export type { CatalogueControls, OfferDescriber, OfferDescription, ProductPreview } from './catalogue-controls.ts';
 export { type ConnectionStatus, type HotelControls, showHotelInterface } from './hotel-interface/hotel-interface.tsx';
 export type { ContentsControls } from './contents-controls.ts';
+export type { FigureControls, TurnedFigure } from './figure-controls.ts';
 export type { FriendsControls } from './friends-controls.ts';
 export type { NavigatorControls } from './navigator-controls.ts';
 export type { ProfileControls } from './profile-controls.ts';

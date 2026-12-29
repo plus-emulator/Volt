@@ -1,0 +1,33 @@
+@layer components {
+  .frame {
+    display: grid;
+    place-items: center;
+    inline-size: 3.125rem;
+    block-size: 3.125rem;
+
+    &[data-locked] {
+      opacity: 0.35;
+    }
+  }
+
+  .image {
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    min-block-size: 0;
+  }
+
+  .none {
+    font-size: 0.75rem;
+  }
+
+  .mark {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    padding-inline: 0.1875rem;
+    border-start-start-radius: 0.25rem;
+    background: var(--color-focus);
+    font-size: 0.625rem;
+    font-weight: bold;
+  }
+}

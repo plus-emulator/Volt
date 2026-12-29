@@ -1,0 +1,12 @@
+@layer components {
+  .wear {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .refusal {
+    margin: 0;
+    color: var(--color-alert);
+    font-size: 0.75rem;
+  }
+}

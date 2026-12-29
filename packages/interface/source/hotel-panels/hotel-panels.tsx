@@ -4,12 +4,14 @@ import type { AvatarControls } from '../avatar-controls.ts';
 import type { BadgeControls } from '../badge-controls.ts';
 import type { BuildingControls } from '../building-controls.ts';
 import type { CatalogueControls } from '../catalogue-controls.ts';
+import type { FigureControls } from '../figure-controls.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
 import type { ProfileControls } from '../profile-controls.ts';
 import type { RoomView } from '../room-view.ts';
 import { Toolbar } from '../toolbar/toolbar.tsx';
+import { OpenFigure } from './open-figure.tsx';
 import { PanelButtons, type PanelName } from './panel-buttons.tsx';
 import { RoomButtons } from './room-buttons.tsx';
 import { RoomPanels } from './room-panels.tsx';
@@ -23,6 +25,7 @@ interface HotelPanelsProps {
   readonly avatar: AvatarControls;
   readonly badges: BadgeControls;
   readonly building: BuildingControls;
+  readonly figure: FigureControls;
   readonly friends: FriendsControls;
   readonly navigation: NavigatorControls;
   readonly ownership: OwnershipControls;
@@ -66,6 +69,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
           <InventoryPanel {...props} onClose={() => toggle('inventory')} />
         </Show>
       </Loading>
+      <OpenFigure controls={props.figure} isOpen={isOpen('figure')} onClose={() => toggle('figure')} />
       <Loading>
         <Show when={isOpen('friends')}>
           <FriendsPanel

@@ -197,6 +197,11 @@
     "Permission": {
       "key": "string",
       "level": "integer"
+    },
+    "SavedFigure": {
+      "slot": "integer",
+      "figure": "string",
+      "gender": "string"
     }
   },
   "incoming": {
@@ -1129,6 +1134,27 @@
         "isInRoom": "boolean",
         "state": "string"
       }
+    },
+    "playerChangedFigure": {
+      "header": 2789,
+      "fields": {
+        "figure": "string",
+        "gender": "string"
+      }
+    },
+    "soldGarmentsListed": {
+      "header": 92,
+      "fields": {
+        "garmentIds": "integer[]",
+        "furnitureNames": "string[]"
+      }
+    },
+    "savedFiguresListed": {
+      "header": 105,
+      "fields": {
+        "reserved": "integer",
+        "savedFigures": "SavedFigure[]"
+      }
     }
   },
   "outgoing": {
@@ -1726,6 +1752,25 @@
       "header": 1708,
       "fields": {
         "furnitureId": "integer"
+      }
+    },
+    "changeFigure": {
+      "header": 3748,
+      "fields": {
+        "gender": "string",
+        "figure": "string"
+      }
+    },
+    "requestSavedFigures": {
+      "header": 3197,
+      "fields": {}
+    },
+    "saveFigure": {
+      "header": 845,
+      "fields": {
+        "slot": "integer",
+        "figure": "string",
+        "gender": "string"
       }
     }
   }

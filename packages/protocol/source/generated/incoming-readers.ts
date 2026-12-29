@@ -40,6 +40,7 @@ import type {
   RoomCategory,
   NamedPlayer,
   Permission,
+  SavedFigure,
   IncomingPacket,
 } from './incoming-packets.ts';
 
@@ -265,6 +266,12 @@ const readNamedPlayer = (reader: PacketReader): NamedPlayer => ({
 const readPermission = (reader: PacketReader): Permission => ({
   key: reader.readString(),
   level: reader.readInteger(),
+});
+
+const readSavedFigure = (reader: PacketReader): SavedFigure => ({
+  slot: reader.readInteger(),
+  figure: reader.readString(),
+  gender: reader.readString(),
 });
 
 type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
@@ -1032,6 +1039,26 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
         placedKind: reader.readString(),
         isInRoom: reader.readBoolean(),
         state: reader.readString(),
+      }),
+    ],
+
+    [2789, (reader) => ({ kind: 'playerChangedFigure', figure: reader.readString(), gender: reader.readString() })],
+
+    [
+      92,
+      (reader) => ({
+        kind: 'soldGarmentsListed',
+        garmentIds: reader.readList((entry) => entry.readInteger()),
+        furnitureNames: reader.readList((entry) => entry.readString()),
+      }),
+    ],
+
+    [
+      105,
+      (reader) => ({
+        kind: 'savedFiguresListed',
+        reserved: reader.readInteger(),
+        savedFigures: reader.readList(readSavedFigure),
       }),
     ],
   ],

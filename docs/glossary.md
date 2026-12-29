@@ -32,6 +32,12 @@ Use these words in names. Do not use the words in the last column for the same t
 | dance           | A looping movement chosen by number              | animation        |
 | mark            | A small image beside an avatar's head            | addition, icon   |
 | carried item    | What an avatar holds in its right hand           | hand item        |
+| garment         | One part of a figure that a player chooses       | clothing, set    |
+| garment type    | The place of a garment on a figure, such as `hr` | category, slot   |
+| sold garment    | A garment that only its buyers can wear          | sellable         |
+| figure rules    | Which garments and colours exist, and for whom   | figure data      |
+| closet          | The sold garments and saved figures of a player  | wardrobe         |
+| saved figure    | A figure a player keeps to wear another day      | outfit, look     |
 | equipped figure | A figure with its carried item and sign          | look, outfit     |
 | gesture         | A short mood on a face, such as a smile          | emotion          |
 | roller          | Furniture that carries what stands on it         | conveyor         |
