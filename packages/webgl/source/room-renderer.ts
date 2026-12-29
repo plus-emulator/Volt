@@ -26,6 +26,7 @@ export class RoomRenderer {
   readonly #isSeeThrough: boolean;
   readonly #drawList = new DrawList();
   #graphics: GraphicsState;
+  #filledLayers: Picture['layers'] | undefined;
   #isAtlasOverflowing = false;
   #drawnPicture: Picture | undefined;
   #drawnShift: RoomShift | undefined;
@@ -45,6 +46,7 @@ export class RoomRenderer {
   restoreGraphics(): void {
     this.#graphics = this.#createGraphics();
     this.#isAtlasOverflowing = false;
+    this.#filledLayers = undefined;
     this.#drawnPicture = undefined;
     this.#drawList.forget();
   }
@@ -55,6 +57,7 @@ export class RoomRenderer {
 
   forgetFrames(): void {
     this.#restartAtlas(1);
+    this.#filledLayers = undefined;
     this.#drawnPicture = undefined;
   }
 
@@ -65,10 +68,13 @@ export class RoomRenderer {
     this.#drawnShift = undefined;
   }
 
-  draw(picture: Picture, shift: RoomShift): void {
-    if (isSameShift(shift, this.#drawnShift) && this.#isDrawn(picture)) return;
+  draw(picture: Picture, shift: RoomShift, uploadDeadline: number): boolean {
+    if (isSameShift(shift, this.#drawnShift) && this.#isDrawn(picture)) return true;
     const { backdrop, darkArea, lampLight, layers, light } = picture;
-    if (layers !== this.#drawnPicture?.layers) this.#uploadDrawList(picture);
+    if (layers !== this.#filledLayers) this.#uploadDrawList(picture);
+    const { atlas } = this.#graphics;
+    atlas.uploadWaitingFrames(uploadDeadline);
+    if (atlas.hasWaitingFrames) return false;
     this.#drawnShift = shift;
     this.#drawnPicture = { backdrop, darkArea, lampLight, layers, light };
     const gl = this.#gl;
@@ -78,6 +84,7 @@ export class RoomRenderer {
     this.#chooseProgram(picture, shift);
     this.#drawSprites();
     shrunkenPicture?.finish();
+    return true;
   }
 
   #startPicture(zoom: number): ShrunkenPicture | undefined {
@@ -119,8 +126,8 @@ export class RoomRenderer {
       this.#drawList.fill(picture, atlas);
     }
     this.#isAtlasOverflowing = atlas.isFull;
-    atlas.uploadWaitingFrames();
     drawListTexture.upload(this.#drawList);
+    this.#filledLayers = picture.layers;
   }
 
   #restartAtlas(pageCount: number): void {

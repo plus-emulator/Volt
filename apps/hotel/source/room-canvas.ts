@@ -8,6 +8,7 @@ import type { RoomArt } from './room-art.ts';
 import { ScreenFollowers } from './screen-followers.ts';
 
 const EDGE_SHARE = 0.25;
+const FRAME_WORK_MILLISECONDS = 8;
 const NO_PLAYER = 0;
 const PLAIN_FRAMING: Pick<Framing, 'zoom' | 'sway'> = { zoom: 1, sway: { x: 0, y: 0 } };
 
@@ -81,7 +82,7 @@ export class RoomCanvas {
   };
 
   readonly takePicture = (): Promise<Blob | null> => {
-    this.#draw(performance.now());
+    this.#draw(performance.now(), Number.POSITIVE_INFINITY);
     return new Promise((resolve) => this.element.toBlob(resolve));
   };
 
@@ -182,14 +183,15 @@ export class RoomCanvas {
     this.#schedule.request();
   }
 
-  #draw(now: number): number {
+  #draw(now: number, uploadDeadline = now + FRAME_WORK_MILLISECONDS): number {
     this.scene.update(now);
     this.#followKeptPlayer();
     if (this.#director) this.#letDirect(this.#director, now);
     const shift = this.#findShift();
-    this.#renderer.draw(this.scene, shift);
+    const isDrawn = this.#renderer.draw(this.scene, shift, uploadDeadline);
     this.#onShift?.({ x: shift.x * this.pixelSize(), y: shift.y * this.pixelSize() });
     this.followers.update();
+    if (!isDrawn) return now;
     return Math.min(this.scene.nextChangeAt, this.#director?.findNextChange(now) ?? Number.POSITIVE_INFINITY);
   }
 

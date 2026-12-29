@@ -55,10 +55,17 @@ export class FrameAtlas {
     this.#texture = null;
   }
 
-  uploadWaitingFrames(): void {
+  get hasWaitingFrames(): boolean {
+    return this.#waitingAreas.size > 0;
+  }
+
+  uploadWaitingFrames(deadline: number): void {
     this.#texture ??= this.#createTexture();
-    for (const [frame, area] of this.#waitingAreas) this.#upload(frame, area);
-    this.#waitingAreas = new Map();
+    for (const [frame, area] of this.#waitingAreas) {
+      this.#upload(frame, area);
+      this.#waitingAreas.delete(frame);
+      if (performance.now() > deadline) return;
+    }
   }
 
   #add(frame: Frame): PageArea | undefined {
