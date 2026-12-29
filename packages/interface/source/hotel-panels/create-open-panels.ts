@@ -1,5 +1,5 @@
 import type { RoomVisit } from '@volt/world';
-import { type Accessor, createEffect, createSignal } from 'solid-js';
+import { type Accessor, createEffect, createMemo, createSignal } from 'solid-js';
 import type { FriendsSection } from '../friends-panel/friends-section.ts';
 import type { PanelName, PanelRequest } from './panel-names.ts';
 
@@ -21,8 +21,9 @@ export interface OpenPanels {
 const NAVIGATOR_ONLY: ReadonlySet<PanelName> = new Set(['navigator']);
 
 export const createOpenPanels = (props: PanelSources): OpenPanels => {
+  const phase = createMemo(() => props.visit.phase);
   const [openPanels, setOpenPanels] = createSignal<ReadonlySet<PanelName>>((panels) =>
-    props.visit.phase === 'outside' ? new Set(panels) : new Set(panels).difference(NAVIGATOR_ONLY),
+    phase() === 'outside' ? new Set(panels) : new Set(panels).difference(NAVIGATOR_ONLY),
   );
   const [friendsSection, setFriendsSection] = createSignal<FriendsSection | undefined>('friends');
   const open = (name: PanelName): void => {
