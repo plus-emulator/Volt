@@ -55,6 +55,14 @@ export class FriendCommands {
     this.#send(encodeRequestFriendRequests());
   };
 
+  readonly openList = (): void => {
+    this.friends.open();
+  };
+
+  readonly closeList = (): void => {
+    this.friends.close();
+  };
+
   readonly searchPlayers = (query: string): void => {
     this.#send(encodeSearchPlayers({ query }));
   };

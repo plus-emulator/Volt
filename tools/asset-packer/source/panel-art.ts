@@ -230,4 +230,13 @@ export const PANEL_ART: readonly PanelArt[] = [
       })),
     ],
   },
+  {
+    fileName: 'friends.css',
+    bundle: 'habbo-friend-list-com.hab',
+    icons: [
+      { name: 'friend-invite', sheet: 'room_invite_png' },
+      { name: 'friend-homepage', sheet: 'open_homepage_png' },
+      { name: 'friend-remove', sheet: 'remove_friend_png' },
+    ],
+  },
 ];

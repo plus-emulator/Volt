@@ -2,11 +2,21 @@
   .heading {
     display: flex;
     align-items: center;
+    gap: 0.5rem;
+    min-inline-size: 0;
+    padding-inline-end: 0.375rem;
+    background: var(--color-field);
+  }
+
+  .fold {
+    display: flex;
+    align-items: center;
     gap: 0.375rem;
     min-inline-size: 0;
+    align-self: stretch;
     padding: 0 0.375rem;
     border: 0;
-    background: var(--color-field);
+    background: none;
     color: inherit;
     font: inherit;
     font-weight: bold;

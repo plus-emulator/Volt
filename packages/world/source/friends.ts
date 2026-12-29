@@ -58,6 +58,11 @@ export class Friends extends Subscribable {
   #newsByFriend: ReadonlyMap<number, readonly FriendNews[]> = new Map();
   #askedNames: ReadonlySet<string> = new Set();
   #limit = Number.POSITIVE_INFINITY;
+  #isOpen = false;
+
+  get isOpen(): boolean {
+    return this.#isOpen;
+  }
 
   get friendsById(): ReadonlyMap<number, Friend> {
     return this.#friendsById;
@@ -85,6 +90,16 @@ export class Friends extends Subscribable {
 
   get isFull(): boolean {
     return this.#friendsById.size >= this.#limit;
+  }
+
+  open(): void {
+    this.#isOpen = true;
+    this.announce();
+  }
+
+  close(): void {
+    this.#isOpen = false;
+    this.announce();
   }
 
   limit(limit: number): void {

@@ -4,7 +4,7 @@ import { followUnreadCounts } from '../follow-unread-counts.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { RoomView } from '../room-view.ts';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
-import { arrangeFriends, findFriends, OFFLINE_CATEGORY } from './arrange-friends.ts';
+import { arrangeFriends, findCategoryIds, OFFLINE_CATEGORY } from './arrange-friends.ts';
 import { FriendListEntry } from './friend-list-entry.tsx';
 import { FriendListFooter } from './friend-list-footer.tsx';
 import styles from './friend-list.module.css';
@@ -24,6 +24,9 @@ const listFirstFoldedIds = ({ friendsById }: FriendsControls['friends']): Readon
 
 const toggle = (ids: ReadonlySet<number>, id: number): ReadonlySet<number> => ids.symmetricDifference(new Set([id]));
 
+const toggleAll = (ids: ReadonlySet<number>, shownIds: ReadonlySet<number>): ReadonlySet<number> =>
+  ids.isSupersetOf(shownIds) ? ids.difference(shownIds) : ids.union(shownIds);
+
 export const FriendList = (props: FriendListProps) => {
   const { conversations, friends } = props.controls;
   const [searchText, setSearchText] = createSignal('');
@@ -37,8 +40,7 @@ export const FriendList = (props: FriendListProps) => {
       searchText: searchText(),
     }),
   );
-  const findShownIds = () => findFriends(props.friendsById, searchText()).map(({ id }) => id);
-  const hasEveryoneChosen = () => chosenIds().size > 0 && chosenIds().isSupersetOf(new Set(findShownIds()));
+  const findShownIds = (categoryId: number) => findCategoryIds(props.friendsById, searchText(), categoryId);
   const chosenFriends = () => [...chosenIds()].flatMap((friendId) => props.friendsById.get(friendId) ?? []);
 
   return (
@@ -54,6 +56,8 @@ export const FriendList = (props: FriendListProps) => {
                 {...props}
                 entry={entry()}
                 chosenIds={chosenIds()}
+                hasCategoryChosen={(categoryId) => chosenIds().isSupersetOf(findShownIds(categoryId))}
+                onChooseCategory={(categoryId) => setChosenIds((ids) => toggleAll(ids, findShownIds(categoryId)))}
                 countUnread={countUnread}
                 onChoose={(friendId) => setChosenIds((ids) => toggle(ids, friendId))}
                 onFold={(categoryId) => setFoldedIds((ids) => toggle(ids, categoryId))}
@@ -65,9 +69,8 @@ export const FriendList = (props: FriendListProps) => {
       <FriendListFooter
         controls={props.controls}
         chosenFriends={chosenFriends()}
-        hasEveryoneChosen={hasEveryoneChosen()}
-        onChooseEveryone={() => setChosenIds(new Set(hasEveryoneChosen() ? [] : findShownIds()))}
         onSearch={setSearchText}
+        onOpenProfile={props.onOpenProfile}
       />
     </>
   );

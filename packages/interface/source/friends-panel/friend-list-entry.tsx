@@ -10,6 +10,8 @@ interface FriendListEntryProps {
   readonly controls: FriendsControls;
   readonly entry: FriendEntry;
   readonly chosenIds: ReadonlySet<number>;
+  readonly hasCategoryChosen: (categoryId: number) => boolean;
+  readonly onChooseCategory: (categoryId: number) => void;
   readonly countUnread: (friendId: number) => number;
   readonly loadPortrait: RoomView['loadPortrait'];
   readonly onChoose: (friendId: number) => void;
@@ -24,7 +26,14 @@ const readFriend = (entry: FriendEntry): Friend | undefined => ('friendCount' in
 export const FriendListEntry = (props: FriendListEntryProps) => (
   <>
     <Show when={readHeading(props.entry)}>
-      {(heading) => <FriendGroupHeading heading={heading()} onFold={() => props.onFold(heading().categoryId)} />}
+      {(heading) => (
+        <FriendGroupHeading
+          heading={heading()}
+          hasEveryoneChosen={props.hasCategoryChosen(heading().categoryId)}
+          onFold={() => props.onFold(heading().categoryId)}
+          onChooseEveryone={() => props.onChooseCategory(heading().categoryId)}
+        />
+      )}
     </Show>
     <Show when={readFriend(props.entry)}>
       {(friend) => (
