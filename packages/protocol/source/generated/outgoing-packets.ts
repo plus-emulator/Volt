@@ -1837,6 +1837,8 @@ export const encodeAnswerPoll = (packet: {
     .writeStringList(packet.answers)
     .finish();
 
+export const encodeEnterRandomRoom = (): Uint8Array<ArrayBuffer> => new PacketWriter(3579).finish();
+
 export const encodeRequestNavigatorChoices = (): Uint8Array<ArrayBuffer> => new PacketWriter(103).finish();
 
 export const encodeSaveSearch = (packet: {

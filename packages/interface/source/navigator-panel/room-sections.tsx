@@ -2,9 +2,9 @@ import type { RoomSection } from '@volt/world';
 import { For } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
-import { PushButton } from '../push-button/push-button.tsx';
 import { RoomRow } from './room-row.tsx';
 import styles from './room-sections.module.css';
+import { SectionButtons } from './section-buttons.tsx';
 
 interface RoomSectionsProps {
   readonly sections: readonly RoomSection[];
@@ -22,7 +22,7 @@ const TITLES_BY_CODE: Readonly<Record<string, string>> = {
 };
 
 export const RoomSections = (props: RoomSectionsProps) => {
-  const { choices, enterRoom, navigator } = props.controls;
+  const { choices, navigator } = props.controls;
   const foldedSections = followSource(navigator, (source) => source.foldedSections);
   const isFolded = ({ code }: RoomSection): boolean => foldedSections().has(code);
   const findFilledSections = () => props.sections.filter(({ rooms }) => rooms.length > 0);
@@ -37,16 +37,12 @@ export const RoomSections = (props: RoomSectionsProps) => {
           }}
         >
           <summary class={styles['title']}>{section.title || TITLES_BY_CODE[section.code] || 'Rooms'}</summary>
-          <div class={styles['view']}>
-            <PushButton onPress={() => choices.showPictures(section.code, !section.hasPictures)}>
-              {section.hasPictures ? 'Show list' : 'Show pictures'}
-            </PushButton>
-          </div>
+          <SectionButtons section={section} controls={props.controls} />
           <ul class={styles['rooms']}>
             <For each={section.rooms}>
               {(listing) => (
                 <li>
-                  <RoomRow listing={listing} hasPicture={section.hasPictures} onEnter={() => enterRoom(listing.id)} />
+                  <RoomRow listing={listing} hasPicture={section.hasPictures} controls={props.controls} />
                 </li>
               )}
             </For>

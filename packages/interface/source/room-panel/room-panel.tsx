@@ -1,5 +1,6 @@
 import type { Player, Room } from '@volt/world';
 import { Match, Show, Switch } from 'solid-js';
+import { FavouriteButtons } from '../favourite-buttons/favourite-buttons.tsx';
 import { followSource } from '../follow-source.ts';
 import type { GroupControls } from '../group-controls.ts';
 import { GroupLink } from '../group-link/group-link.tsx';
@@ -10,7 +11,6 @@ import type { RoomEventControls } from '../room-event-controls.ts';
 import type { RoomReputationControls } from '../room-reputation-controls.ts';
 import { FilteredWords } from './filtered-words.tsx';
 import { OwnerTabs } from './owner-tabs.tsx';
-import { FavouriteButtons } from './favourite-buttons.tsx';
 import { RoomRating } from './room-rating.tsx';
 import { RoomSafetyButtons } from './room-safety-buttons.tsx';
 import { RoomShortcuts } from './room-shortcuts.tsx';

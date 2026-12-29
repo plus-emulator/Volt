@@ -15,16 +15,25 @@
   }
 
   .query {
+    display: grid;
+    grid-template-columns: 7rem 1fr auto;
+    gap: 0.375rem;
+  }
+
+  .footer {
     display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
     gap: 0.375rem;
   }
 
   .buttons {
     display: flex;
     flex-wrap: wrap;
-    align-items: end;
-    justify-content: space-between;
+    justify-content: end;
     gap: 0.375rem;
+    max-inline-size: 12rem;
   }
 
   .create {

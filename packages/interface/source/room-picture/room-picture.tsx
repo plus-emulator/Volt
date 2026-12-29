@@ -4,12 +4,13 @@ import styles from './room-picture.module.css';
 
 interface RoomPictureProps {
   readonly roomId: number;
+  readonly url?: string | undefined;
   readonly savedAt?: number;
 }
 
 export const RoomPicture = (props: RoomPictureProps) => {
   const [missingPath, setMissingPath] = createSignal('');
-  const path = () => `${findRoomPicturePath(props.roomId)}${props.savedAt ? `?${props.savedAt}` : ''}`;
+  const path = () => props.url ?? `${findRoomPicturePath(props.roomId)}${props.savedAt ? `?${props.savedAt}` : ''}`;
   return (
     <Show when={path() !== missingPath()}>
       <img class={styles['picture']} src={path()} alt="" loading="lazy" onError={() => setMissingPath(path())} />

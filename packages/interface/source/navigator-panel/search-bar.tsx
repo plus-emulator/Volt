@@ -1,6 +1,8 @@
+import { joinRoomQuery, type RoomFilter, splitRoomQuery } from '@volt/world';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
+import { SelectField, type SelectOption } from '../select-field/select-field.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import styles from './navigator-panel.module.css';
 
@@ -8,20 +10,34 @@ interface SearchBarProps {
   readonly controls: NavigatorControls;
 }
 
+const FILTERS: readonly SelectOption<RoomFilter>[] = [
+  { value: '', title: 'Anything' },
+  { value: 'roomname', title: 'Room name' },
+  { value: 'owner', title: 'Owner' },
+  { value: 'tag', title: 'Tag' },
+  { value: 'group', title: 'Group' },
+];
+
 export const SearchBar = (props: SearchBarProps) => {
-  const { changeSearch, choices, navigator, search } = props.controls;
+  const { choices, navigator } = props.controls;
+  const search = followSource(navigator, (source) => source.search);
   const savedSearches = followSource(navigator, (source) => source.savedSearches);
+  const wanted = () => splitRoomQuery(search().query);
+  const changeQuery = (change: Partial<ReturnType<typeof wanted>>): void =>
+    navigator.changeSearch({ ...search(), query: joinRoomQuery({ ...wanted(), ...change }) });
   const isSaved = () =>
     savedSearches().some(({ category, query }) => category === search().category && query === search().query);
   return (
     <div class={styles['query']}>
-      <TextField
-        type="search"
-        label="Search rooms"
-        text={search().query}
-        onInput={(query) => changeSearch({ ...search(), query })}
+      <SelectField
+        isTitleHidden
+        title="Search in"
+        options={FILTERS}
+        value={wanted().filter}
+        onChange={(filter) => changeQuery({ filter })}
       />
-      <PushButton isDisabled={search().query === '' || isSaved()} onPress={() => choices.saveSearch(search())}>
+      <TextField type="search" label="Search rooms" text={wanted().text} onInput={(text) => changeQuery({ text })} />
+      <PushButton isDisabled={wanted().text === '' || isSaved()} onPress={() => choices.saveSearch(search())}>
         Save
       </PushButton>
     </div>

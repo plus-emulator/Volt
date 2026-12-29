@@ -13,6 +13,8 @@ Use these words in names. Do not use the words in the last column for the same t
 | chooser         | A list of all avatars or furniture in the room     | picker             |
 | navigator       | The searchable list of rooms                       | browser            |
 | section         | Rooms under one title in the navigator             | result block       |
+| room card       | What the navigator tells about one room            | popup, bubble      |
+| extent          | How much of a section the hotel lists              | action             |
 | saved search    | A room search a player keeps                       | quick link         |
 | hotel view      | What a player sees outside every room              | lobby, desktop     |
 | reception       | The picture behind the hotel view                  | landing, backdrop  |

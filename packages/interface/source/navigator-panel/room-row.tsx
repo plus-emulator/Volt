@@ -1,13 +1,16 @@
 import type { RoomListing } from '@volt/world';
-import { Show } from 'solid-js';
+import { createSignal, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
+import type { NavigatorControls } from '../navigator-controls.ts';
+import { PushButton } from '../push-button/push-button.tsx';
+import { RoomCard } from '../room-card/room-card.tsx';
 import { RoomPicture } from '../room-picture/room-picture.tsx';
 import styles from './room-row.module.css';
 
 interface RoomRowProps {
   readonly listing: RoomListing;
   readonly hasPicture: boolean;
-  readonly onEnter: () => void;
+  readonly controls: NavigatorControls;
 }
 
 const ACCESS_LABELS: Readonly<Record<RoomListing['access'], string>> = {
@@ -26,22 +29,51 @@ const describeCrowd = ({ capacity, playerCount }: RoomListing): string => {
   return share >= BUSY_SHARE ? 'busy' : 'quiet';
 };
 
-export const RoomRow = (props: RoomRowProps) => (
-  <button class={styles['row']} type="button" title={props.listing.description} onClick={() => props.onEnter()}>
-    <span
-      class={styles['players']}
-      data-crowd={describeCrowd(props.listing)}
-      title={`${props.listing.playerCount} of ${props.listing.capacity} visitors`}
-    >
-      {props.listing.playerCount}
-    </span>
-    <Show when={props.hasPicture}>
-      <RoomPicture roomId={props.listing.id} />
-    </Show>
-    <span class={styles['name']}>{props.listing.name}</span>
-    <span class={styles['owner']}>{props.listing.ownerName}</span>
-    <Show when={ACCESS_LABELS[props.listing.access]}>
-      {(label) => <ArtIcon name={props.listing.access} title={label()} />}
-    </Show>
-  </button>
-);
+export const RoomRow = (props: RoomRowProps) => {
+  const { enterRoom, locatePicture } = props.controls;
+  const [isCardOpen, setIsCardOpen] = createSignal(false);
+  return (
+    <>
+      <div class={styles['row']}>
+        <button
+          class={styles['entry']}
+          type="button"
+          title={props.listing.description}
+          onClick={() => enterRoom(props.listing.id)}
+        >
+          <span
+            class={styles['players']}
+            data-crowd={describeCrowd(props.listing)}
+            title={`${props.listing.playerCount} of ${props.listing.capacity} visitors`}
+          >
+            {props.listing.playerCount}
+          </span>
+          <Show when={props.hasPicture}>
+            <RoomPicture
+              roomId={props.listing.id}
+              url={props.listing.picturePath && locatePicture(props.listing.picturePath)}
+            />
+          </Show>
+          <span class={styles['name']}>{props.listing.event?.name || props.listing.name}</span>
+          <span class={styles['owner']}>{props.listing.ownerName}</span>
+          <Show when={props.listing.group}>
+            {(group) => <ArtIcon name="group-room" title={`Room of ${group().name}`} />}
+          </Show>
+          <Show when={ACCESS_LABELS[props.listing.access]}>
+            {(label) => <ArtIcon name={props.listing.access} title={label()} />}
+          </Show>
+        </button>
+        <PushButton
+          label={`About ${props.listing.name}`}
+          isPressed={isCardOpen()}
+          onPress={() => setIsCardOpen((isOpen) => !isOpen)}
+        >
+          <ArtIcon name="room-card" title="i" />
+        </PushButton>
+      </div>
+      <Show when={isCardOpen()}>
+        <RoomCard listing={props.listing} controls={props.controls} />
+      </Show>
+    </>
+  );
+};

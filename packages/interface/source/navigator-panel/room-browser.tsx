@@ -1,8 +1,8 @@
 import { createEffect, onSettled, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
-import { PushButton } from '../push-button/push-button.tsx';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
+import { NavigatorFooter } from './navigator-footer.tsx';
 import styles from './navigator-panel.module.css';
 import { RoomSections } from './room-sections.tsx';
 import { SavedSearches } from './saved-searches.tsx';
@@ -22,9 +22,9 @@ interface RoomBrowserProps {
 }
 
 export const RoomBrowser = (props: RoomBrowserProps) => {
-  const { changeSearch, enterRoom, navigator, search, searchRooms } = props.controls;
+  const { navigator, searchRooms } = props.controls;
+  const search = followSource(navigator, (source) => source.search);
   const foundRooms = followSource(navigator, (source) => source.foundRooms);
-  const homeRoomId = followSource(navigator, (source) => source.homeRoomId);
   const findShownRooms = () => (foundRooms()?.category === search().category ? foundRooms() : undefined);
 
   createEffect(search, (wanted) => {
@@ -39,7 +39,7 @@ export const RoomBrowser = (props: RoomBrowserProps) => {
       <TabBar
         tabs={CATEGORIES}
         chosen={search().category}
-        onChoose={(category) => changeSearch({ ...search(), category })}
+        onChoose={(category) => navigator.changeSearch({ category, query: '' })}
       />
       <div class={styles['search']}>
         <SearchBar controls={props.controls} />
@@ -52,14 +52,7 @@ export const RoomBrowser = (props: RoomBrowserProps) => {
             {(shownRooms) => <RoomSections sections={shownRooms().sections} controls={props.controls} />}
           </Show>
         </div>
-        <div class={styles['buttons']}>
-          <button class={styles['create']} type="button" onClick={() => props.onCreate()}>
-            Create a room
-          </button>
-          <Show when={homeRoomId() > 0}>
-            <PushButton onPress={() => enterRoom(homeRoomId())}>Go home</PushButton>
-          </Show>
-        </div>
+        <NavigatorFooter {...props} />
       </div>
     </div>
   );

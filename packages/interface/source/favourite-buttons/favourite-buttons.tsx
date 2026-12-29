@@ -2,7 +2,7 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
-import styles from './room-panel.module.css';
+import styles from './favourite-buttons.module.css';
 
 interface FavouriteButtonsProps {
   readonly navigation: NavigatorControls;
@@ -19,7 +19,7 @@ export const FavouriteButtons = (props: FavouriteButtonsProps) => {
   const isHome = () => homeRoomId() === props.roomId;
   const isFull = () => !isFavourite() && favouriteIds().size >= MOST_FAVOURITES;
   return (
-    <div class={styles['commands']}>
+    <div class={styles['buttons']}>
       <PushButton
         isPressed={isFavourite()}
         isDisabled={isFull()}

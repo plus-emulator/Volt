@@ -100,7 +100,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     habbicons: createHabbiconControls(sources, shopControls.shop.locateImage),
     moderation: session.moderation,
     music: session.music,
-    navigation: createNavigatorControls({ ...world, session, imageUrl, openPanel: stage.openPanel }),
+    navigation: createNavigatorControls({ ...world, ...stage, groups, session, imageUrl }),
     newThings: { newThings: world.newThings, markSeen: session.belongings.newThings.markSeen },
     news: createHotelNewsControls(sources, shopControls.shop.locateImage),
     openFloorPreview: createFloorPreviewOpener(sources),

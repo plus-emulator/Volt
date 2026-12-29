@@ -32,6 +32,8 @@
   }
 
   .view {
+    display: flex;
+    gap: 0.25rem;
     position: absolute;
     inset-block-start: calc((max(1.75rem, var(--size-control)) - var(--size-control)) / 2);
     inset-inline-end: 0.125rem;

@@ -3,6 +3,7 @@ import {
   encodeChangeSectionView,
   encodeChooseHomeRoom,
   encodeCreateRoom,
+  encodeEnterRandomRoom,
   encodeFoldSection,
   encodeForgetSearch,
   encodeRemoveFavourite,
@@ -15,7 +16,7 @@ import {
   encodeSearchRooms,
   encodeUnfoldSection,
 } from '@volt/protocol';
-import type { Navigator, NewRoom, RoomSearch } from '@volt/world';
+import { type Navigator, type NewRoom, type RoomSearch, splitRoomQuery } from '@volt/world';
 import { PICTURE_VIEW } from './apply-navigator-packet.ts';
 import type { PacketSender } from './packet-sender.ts';
 import { TRADE_POLICIES } from './room-policy-numbers.ts';
@@ -32,8 +33,10 @@ export class NavigatorCommands {
   }
 
   readonly searchRooms = ({ category, query }: RoomSearch): void => {
-    this.#send(encodeSearchRooms({ category, query }));
+    this.#send(encodeSearchRooms({ category, query: splitRoomQuery(query).text.trim() && query }));
   };
+
+  readonly enterRandomRoom = (): void => this.#send(encodeEnterRandomRoom());
 
   readonly requestChoices = (): void => this.#send(encodeRequestNavigatorChoices());
 

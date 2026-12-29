@@ -10,7 +10,7 @@ interface SavedSearchesProps {
 }
 
 export const SavedSearches = (props: SavedSearchesProps) => {
-  const { changeSearch, choices, navigator } = props.controls;
+  const { choices, navigator } = props.controls;
   const searches = followSource(navigator, (source) => source.savedSearches);
   return (
     <Show when={searches().length > 0}>
@@ -20,7 +20,7 @@ export const SavedSearches = (props: SavedSearchesProps) => {
           <For each={searches()}>
             {({ category, id, query }) => (
               <li class={styles['search']}>
-                <PushButton onPress={() => changeSearch({ category, query })}>
+                <PushButton onPress={() => navigator.changeSearch({ category, query })}>
                   {[query, props.nameCategory(category) ?? category].filter(Boolean).join(' in ')}
                 </PushButton>
                 <PushButton label={`Forget the search ${query}`} onPress={() => choices.forgetSearch(id)}>
