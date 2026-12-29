@@ -140,3 +140,18 @@ Use these words in names. Do not use the words in the last column for the same t
 | ingredient      | Furniture that crafting uses up                    | component          |
 | mixture         | Ingredients a player combines to find a recipe     | secret recipe      |
 | recipient       | The player a bought gift goes to                   | receiver, target   |
+| Wired           | Furniture that a player programs                   | logic, script      |
+| box             | One piece of Wired furniture                       | block, node        |
+| trigger         | A box that starts a stack when something happens   | event              |
+| Wired action    | A box that does something when its stack runs      | effect             |
+| Wired condition | A box that must be true before a stack acts        | check              |
+| selector        | A box that chooses furniture or avatars            | filter             |
+| add-on          | A box that changes how its stack runs              | extra              |
+| stack           | The boxes on one tile, which run together          | pile, program      |
+| variable        | A named fact that Wired keeps                      | attribute          |
+| holder          | What a variable belongs to, such as an avatar      | target             |
+| source          | Where a box finds its furniture or avatars         | input              |
+| pick            | Furniture chosen for a box by clicking it          | selection          |
+| placeholder     | A name in a text that Wired replaces               | token              |
+| signal          | What one stack sends to start another              | event              |
+| refusal         | The reason the hotel does not accept a request     | error              |

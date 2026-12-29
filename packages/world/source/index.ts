@@ -122,7 +122,7 @@ export { type HighScores, SCORE_PERIODS, SCORE_RULES, type ScorePeriod, type Sco
 export { findStackKey, Inventory, type OwnedFurniture } from './inventory.ts';
 export { findClothes, type Mannequin, readMannequin, wearClothes } from './mannequin.ts';
 export { type MoodLight, type MoodLightPreset, readMoodLight } from './mood-light.ts';
-export { isMoving, locate, type Movement, type Position } from './movement.ts';
+export { isMoving, locate, type Movement, type Position, STEP_MILLISECONDS } from './movement.ts';
 export {
   Navigator,
   type RoomCategory,
@@ -155,3 +155,14 @@ export { canWalkUnder } from './walk-height.ts';
 export { Trade, type TradeEnding, type TradeSide } from './trade.ts';
 export { listAreaTiles, spanTiles, type TileArea } from './tile-area.ts';
 export { Warehouse, type WarehouseFurniture, type WarehousePlacement } from './warehouse.ts';
+export {
+  NO_VARIABLE,
+  type PickList,
+  Wired,
+  type WiredBox,
+  type WiredCategory,
+  type WiredReply,
+  type WiredSettings,
+  type WiredSuggestions,
+  type WiredVariable,
+} from './wired.ts';

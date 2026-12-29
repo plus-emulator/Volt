@@ -903,3 +903,153 @@ export const encodeGiveOffer = (packet: {
     .writeInteger(packet.ribbonNumber)
     .writeBoolean(packet.isSenderShown)
     .finish();
+
+export const encodeSaveWiredTrigger = (packet: {
+  readonly furnitureId: number;
+  readonly numbers: readonly number[];
+  readonly text: string;
+  readonly picks: readonly number[];
+  readonly furnitureSources: readonly number[];
+  readonly playerSources: readonly number[];
+  readonly variableIds: readonly string[];
+  readonly secondPicks: readonly number[];
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3700)
+    .writeInteger(packet.furnitureId)
+    .writeIntegerList(packet.numbers)
+    .writeString(packet.text)
+    .writeIntegerList(packet.picks)
+    .writeIntegerList(packet.furnitureSources)
+    .writeIntegerList(packet.playerSources)
+    .writeStringList(packet.variableIds)
+    .writeIntegerList(packet.secondPicks)
+    .finish();
+
+export const encodeSaveWiredAction = (packet: {
+  readonly furnitureId: number;
+  readonly numbers: readonly number[];
+  readonly text: string;
+  readonly picks: readonly number[];
+  readonly delay: number;
+  readonly furnitureSources: readonly number[];
+  readonly playerSources: readonly number[];
+  readonly variableIds: readonly string[];
+  readonly secondPicks: readonly number[];
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3)
+    .writeInteger(packet.furnitureId)
+    .writeIntegerList(packet.numbers)
+    .writeString(packet.text)
+    .writeIntegerList(packet.picks)
+    .writeInteger(packet.delay)
+    .writeIntegerList(packet.furnitureSources)
+    .writeIntegerList(packet.playerSources)
+    .writeStringList(packet.variableIds)
+    .writeIntegerList(packet.secondPicks)
+    .finish();
+
+export const encodeSaveWiredCondition = (packet: {
+  readonly furnitureId: number;
+  readonly numbers: readonly number[];
+  readonly text: string;
+  readonly picks: readonly number[];
+  readonly quantifier: number;
+  readonly furnitureSources: readonly number[];
+  readonly playerSources: readonly number[];
+  readonly variableIds: readonly string[];
+  readonly secondPicks: readonly number[];
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2507)
+    .writeInteger(packet.furnitureId)
+    .writeIntegerList(packet.numbers)
+    .writeString(packet.text)
+    .writeIntegerList(packet.picks)
+    .writeInteger(packet.quantifier)
+    .writeIntegerList(packet.furnitureSources)
+    .writeIntegerList(packet.playerSources)
+    .writeStringList(packet.variableIds)
+    .writeIntegerList(packet.secondPicks)
+    .finish();
+
+export const encodeSaveWiredSelector = (packet: {
+  readonly furnitureId: number;
+  readonly numbers: readonly number[];
+  readonly text: string;
+  readonly picks: readonly number[];
+  readonly isFilter: boolean;
+  readonly isInverted: boolean;
+  readonly furnitureSources: readonly number[];
+  readonly playerSources: readonly number[];
+  readonly variableIds: readonly string[];
+  readonly secondPicks: readonly number[];
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1403)
+    .writeInteger(packet.furnitureId)
+    .writeIntegerList(packet.numbers)
+    .writeString(packet.text)
+    .writeIntegerList(packet.picks)
+    .writeBoolean(packet.isFilter)
+    .writeBoolean(packet.isInverted)
+    .writeIntegerList(packet.furnitureSources)
+    .writeIntegerList(packet.playerSources)
+    .writeStringList(packet.variableIds)
+    .writeIntegerList(packet.secondPicks)
+    .finish();
+
+export const encodeSaveWiredAddon = (packet: {
+  readonly furnitureId: number;
+  readonly numbers: readonly number[];
+  readonly text: string;
+  readonly picks: readonly number[];
+  readonly furnitureSources: readonly number[];
+  readonly playerSources: readonly number[];
+  readonly variableIds: readonly string[];
+  readonly secondPicks: readonly number[];
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(327)
+    .writeInteger(packet.furnitureId)
+    .writeIntegerList(packet.numbers)
+    .writeString(packet.text)
+    .writeIntegerList(packet.picks)
+    .writeIntegerList(packet.furnitureSources)
+    .writeIntegerList(packet.playerSources)
+    .writeStringList(packet.variableIds)
+    .writeIntegerList(packet.secondPicks)
+    .finish();
+
+export const encodeSaveWiredVariable = (packet: {
+  readonly furnitureId: number;
+  readonly numbers: readonly number[];
+  readonly text: string;
+  readonly picks: readonly number[];
+  readonly furnitureSources: readonly number[];
+  readonly playerSources: readonly number[];
+  readonly variableIds: readonly string[];
+  readonly secondPicks: readonly number[];
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1502)
+    .writeInteger(packet.furnitureId)
+    .writeIntegerList(packet.numbers)
+    .writeString(packet.text)
+    .writeIntegerList(packet.picks)
+    .writeIntegerList(packet.furnitureSources)
+    .writeIntegerList(packet.playerSources)
+    .writeStringList(packet.variableIds)
+    .writeIntegerList(packet.secondPicks)
+    .finish();
+
+export const encodeRequestWiredVariables = (packet: {
+  readonly knownVariables: ReadonlyMap<string, number>;
+}): Uint8Array<ArrayBuffer> => new PacketWriter(2633).writeHashedIds(packet.knownVariables).finish();
+
+export const encodeApplyWiredSnapshot = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(76).writeInteger(packet.furnitureId).finish();
+
+export const encodeShareWiredAddons = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(209).writeInteger(packet.furnitureId).finish();
+
+export const encodeCreateWiredKey = (packet: {
+  readonly furnitureId: number;
+  readonly isReadKey: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2179).writeInteger(packet.furnitureId).writeBoolean(packet.isReadKey).finish();

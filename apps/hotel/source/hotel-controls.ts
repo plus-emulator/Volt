@@ -9,6 +9,7 @@ import { createNavigatorControls } from './navigator-controls.ts';
 import type { ArtSources } from './room-art.ts';
 import type { RoomStage } from './room-stage.ts';
 import { createShopControls } from './shop-controls.ts';
+import { createWiredControls } from './wired-controls.ts';
 
 export interface ControlSources {
   readonly world: HotelWorld;
@@ -57,5 +58,6 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     ...createShopControls(sources, { badges, groups, loadPetNames: companions.loadPetNames }),
     trade: { trade: world.trade, commands: session.trade },
     view: stage.view,
+    wired: createWiredControls(session.wired, world.player),
   };
 };

@@ -6,6 +6,7 @@ import { applyClosetPacket } from './apply-closet-packet.ts';
 import { applyCompanionsPacket } from './apply-companions-packet.ts';
 import { applyContentsPacket } from './apply-contents-packet.ts';
 import { applyFriendsPacket } from './apply-friends-packet.ts';
+import { applyFurniturePacket } from './apply-furniture-packet.ts';
 import { applyGroupsPacket } from './apply-groups-packet.ts';
 import { applyInventoryPacket } from './apply-inventory-packet.ts';
 import { applyNavigatorPacket } from './apply-navigator-packet.ts';
@@ -16,10 +17,12 @@ import { applyPursePacket } from './apply-purse-packet.ts';
 import { applyRoomPacket } from './apply-room-packet.ts';
 import { applyTradePacket } from './apply-trade-packet.ts';
 import { applyWarehousePacket } from './apply-warehouse-packet.ts';
+import { applyWiredPacket } from './apply-wired-packet.ts';
 import type { HotelWorld } from './hotel-world.ts';
 
 export const applyPacket = (world: HotelWorld, packet: IncomingPacket): void => {
   applyRoomPacket(world.room, packet.kind, packet);
+  applyFurniturePacket(world.room, packet.kind, packet);
   applyNavigatorPacket(world.navigator, packet.kind, packet);
   applyOwnershipPacket(world.ownership, packet.kind, packet);
   applyPlayerPacket(world.player, packet.kind, packet);
@@ -36,4 +39,5 @@ export const applyPacket = (world: HotelWorld, packet: IncomingPacket): void => 
   applyAnnouncementsPacket(world, packet.kind, packet);
   applyProfilePacket(world.profile, packet.kind, packet);
   applyWarehousePacket(world.warehouse, packet.kind, packet);
+  applyWiredPacket(world.wired, packet.kind, packet);
 };

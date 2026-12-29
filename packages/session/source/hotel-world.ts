@@ -14,6 +14,7 @@ import type {
   Room,
   Trade,
   Warehouse,
+  Wired,
 } from '@volt/world';
 import type { AnnouncementsWorld } from './apply-announcements-packet.ts';
 import type { FriendsWorld } from './apply-friends-packet.ts';
@@ -35,4 +36,5 @@ export interface HotelWorld extends AnnouncementsWorld, FriendsWorld, GroupsWorl
   readonly room: Room;
   readonly trade: Trade;
   readonly warehouse: Warehouse;
+  readonly wired: Wired;
 }

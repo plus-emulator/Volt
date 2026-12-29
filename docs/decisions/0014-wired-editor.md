@@ -1,0 +1,17 @@
+# Wired boxes are described as data
+
+Accepted on 29 December 2026.
+
+PlusEMU knows 235 kinds of Wired box, and all of them send the same record: numbers, one text, variables, chosen furniture and sources. Volt writes a view per box, about 460 files. We write one form and a description per box.
+
+A description is a title and a list of fields. A field knows its position in the record and draws itself, so a new box needs a few lines and no component. The delay, the quantifier of a condition and the two options of a selector belong to the category, so no description repeats them. The one action that cannot wait says so. The grid of nearby tiles is the only field with a drawing of its own.
+
+Descriptions load with the editor. The first room does not wait for them.
+
+The hotel sends the allowed sources, the usual settings and the most furniture a box can hold. The form uses those and does not repeat them. Ranges and choices are not sent, so the descriptions hold them. The hotel checks every save again, and the form shows its refusal.
+
+A list of chosen furniture appears only while a visible source asks for it. PlusEMU drops a save with more than the allowed furniture without an answer, so the form never exceeds the limit.
+
+A box without a description shows a short explanation, because an emulator can be newer than the client.
+
+PlusEMU reports what Wired moves and switches in two batched packets, 2401 and 63. A move brings its own duration, so a step now holds one. Curves, jumps and overshooting are read and drawn as straight moves.

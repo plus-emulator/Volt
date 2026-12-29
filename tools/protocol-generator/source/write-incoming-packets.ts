@@ -24,6 +24,7 @@ const HANDWRITTEN_STRUCTURES: Readonly<Record<string, string>> = {
   GroupInvitationChange: '../group-invitation.ts',
   GroupList: '../group-list.ts',
   GroupMember: '../group-member.ts',
+  HashedVariable: '../wired-variable.ts',
   MessageContent: '../message-content.ts',
   MoodLightSettings: '../mood-light-settings.ts',
   OptionalRider: '../roller-rider.ts',
@@ -32,6 +33,8 @@ const HANDWRITTEN_STRUCTURES: Readonly<Record<string, string>> = {
   StackingChanges: '../stacking-changes.ts',
   TradeSide: '../trade-side.ts',
   WarehousePlacement: '../warehouse-placement.ts',
+  WiredContext: '../wired-context.ts',
+  WiredMove: '../wired-move.ts',
 };
 
 export const capitalize = (name: string): string => name.charAt(0).toUpperCase() + name.slice(1);

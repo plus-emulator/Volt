@@ -275,6 +275,38 @@
       "red": "short",
       "green": "short",
       "blue": "short"
+    },
+    "FurnitureStateChange": {
+      "furnitureId": "integer",
+      "state": "FurnitureState"
+    },
+    "WiredRefusalDetail": {
+      "name": "string",
+      "value": "string"
+    },
+    "WiredSources": {
+      "values": "integer[]"
+    },
+    "WiredRules": {
+      "isSupported": "boolean",
+      "furnitureSources": "WiredSources[]",
+      "playerSources": "WiredSources[]",
+      "usualFurnitureSources": "integer[]",
+      "usualPlayerSources": "integer[]",
+      "canPickWalls": "boolean"
+    },
+    "WiredBox": {
+      "mostPicks": "integer",
+      "picks": "integer[]",
+      "secondPicks": "integer[]",
+      "typeId": "integer",
+      "furnitureId": "integer",
+      "text": "string",
+      "numbers": "integer[]",
+      "variableIds": "string[]",
+      "furnitureSources": "integer[]",
+      "playerSources": "integer[]",
+      "code": "integer"
     }
   },
   "incoming": {
@@ -1696,6 +1728,113 @@
         "isMissingCredits": "boolean",
         "isMissingPoints": "boolean"
       }
+    },
+    "floorFurnitureStatesChanged": {
+      "header": 63,
+      "fields": {
+        "changes": "FurnitureStateChange[]"
+      }
+    },
+    "wiredTriggerOpened": {
+      "header": 321,
+      "fields": {
+        "box": "WiredBox",
+        "rules": "WiredRules",
+        "contexts": "WiredContext[]",
+        "usualNumbers": "integer[]"
+      }
+    },
+    "wiredActionOpened": {
+      "header": 2444,
+      "fields": {
+        "box": "WiredBox",
+        "delay": "integer",
+        "rules": "WiredRules",
+        "contexts": "WiredContext[]",
+        "usualNumbers": "integer[]"
+      }
+    },
+    "wiredConditionOpened": {
+      "header": 1584,
+      "fields": {
+        "box": "WiredBox",
+        "quantifier": "integer",
+        "rules": "WiredRules",
+        "quantified": "byte",
+        "isNegative": "boolean",
+        "contexts": "WiredContext[]",
+        "usualNumbers": "integer[]"
+      }
+    },
+    "wiredSelectorOpened": {
+      "header": 59,
+      "fields": {
+        "box": "WiredBox",
+        "isFilter": "boolean",
+        "isInverted": "boolean",
+        "rules": "WiredRules",
+        "contexts": "WiredContext[]",
+        "usualNumbers": "integer[]"
+      }
+    },
+    "wiredAddonOpened": {
+      "header": 1300,
+      "fields": {
+        "box": "WiredBox",
+        "rules": "WiredRules",
+        "contexts": "WiredContext[]",
+        "usualNumbers": "integer[]"
+      }
+    },
+    "wiredVariableOpened": {
+      "header": 268,
+      "fields": {
+        "box": "WiredBox",
+        "rules": "WiredRules",
+        "contexts": "WiredContext[]",
+        "usualNumbers": "integer[]"
+      }
+    },
+    "wiredSaved": {
+      "header": 3200,
+      "fields": {}
+    },
+    "wiredRefused": {
+      "header": 615,
+      "fields": {
+        "reason": "string",
+        "details": "WiredRefusalDetail[]"
+      }
+    },
+    "wiredPermissions": {
+      "header": 629,
+      "fields": {
+        "canChange": "boolean",
+        "canOpen": "boolean"
+      }
+    },
+    "wiredVariablesChanged": {
+      "header": 1020,
+      "fields": {
+        "hash": "integer",
+        "isLast": "boolean",
+        "removedIds": "string[]",
+        "changed": "HashedVariable[]"
+      }
+    },
+    "wiredKeyCreated": {
+      "header": 799,
+      "fields": {
+        "furnitureId": "integer",
+        "isReadKey": "boolean",
+        "key": "string"
+      }
+    },
+    "wiredMoved": {
+      "header": 2401,
+      "fields": {
+        "moves": "WiredMove[]"
+      }
     }
   },
   "outgoing": {
@@ -2787,6 +2926,113 @@
         "boxNumber": "integer",
         "ribbonNumber": "integer",
         "isSenderShown": "boolean"
+      }
+    },
+    "saveWiredTrigger": {
+      "header": 3700,
+      "fields": {
+        "furnitureId": "integer",
+        "numbers": "integer[]",
+        "text": "string",
+        "picks": "integer[]",
+        "furnitureSources": "integer[]",
+        "playerSources": "integer[]",
+        "variableIds": "string[]",
+        "secondPicks": "integer[]"
+      }
+    },
+    "saveWiredAction": {
+      "header": 3,
+      "fields": {
+        "furnitureId": "integer",
+        "numbers": "integer[]",
+        "text": "string",
+        "picks": "integer[]",
+        "delay": "integer",
+        "furnitureSources": "integer[]",
+        "playerSources": "integer[]",
+        "variableIds": "string[]",
+        "secondPicks": "integer[]"
+      }
+    },
+    "saveWiredCondition": {
+      "header": 2507,
+      "fields": {
+        "furnitureId": "integer",
+        "numbers": "integer[]",
+        "text": "string",
+        "picks": "integer[]",
+        "quantifier": "integer",
+        "furnitureSources": "integer[]",
+        "playerSources": "integer[]",
+        "variableIds": "string[]",
+        "secondPicks": "integer[]"
+      }
+    },
+    "saveWiredSelector": {
+      "header": 1403,
+      "fields": {
+        "furnitureId": "integer",
+        "numbers": "integer[]",
+        "text": "string",
+        "picks": "integer[]",
+        "isFilter": "boolean",
+        "isInverted": "boolean",
+        "furnitureSources": "integer[]",
+        "playerSources": "integer[]",
+        "variableIds": "string[]",
+        "secondPicks": "integer[]"
+      }
+    },
+    "saveWiredAddon": {
+      "header": 327,
+      "fields": {
+        "furnitureId": "integer",
+        "numbers": "integer[]",
+        "text": "string",
+        "picks": "integer[]",
+        "furnitureSources": "integer[]",
+        "playerSources": "integer[]",
+        "variableIds": "string[]",
+        "secondPicks": "integer[]"
+      }
+    },
+    "saveWiredVariable": {
+      "header": 1502,
+      "fields": {
+        "furnitureId": "integer",
+        "numbers": "integer[]",
+        "text": "string",
+        "picks": "integer[]",
+        "furnitureSources": "integer[]",
+        "playerSources": "integer[]",
+        "variableIds": "string[]",
+        "secondPicks": "integer[]"
+      }
+    },
+    "requestWiredVariables": {
+      "header": 2633,
+      "fields": {
+        "knownVariables": "HashedIds"
+      }
+    },
+    "applyWiredSnapshot": {
+      "header": 76,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "shareWiredAddons": {
+      "header": 209,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "createWiredKey": {
+      "header": 2179,
+      "fields": {
+        "furnitureId": "integer",
+        "isReadKey": "boolean"
       }
     }
   }

@@ -1,4 +1,4 @@
-const STEP_MILLISECONDS = 500;
+export const STEP_MILLISECONDS = 500;
 
 export interface Position {
   readonly x: number;
@@ -9,6 +9,7 @@ export interface Position {
 interface Step {
   readonly origin: Position;
   readonly startedAt: number;
+  readonly milliseconds: number;
 }
 
 export interface Movement {
@@ -19,11 +20,11 @@ export interface Movement {
 const interpolate = (start: number, end: number, progress: number): number => start + (end - start) * progress;
 
 export const isMoving = ({ step }: Movement, now: number): boolean =>
-  step !== undefined && now < step.startedAt + STEP_MILLISECONDS;
+  step !== undefined && now < step.startedAt + step.milliseconds;
 
 export const locate = ({ position, step }: Movement, now: number): Position => {
   if (!step) return position;
-  const progress = Math.min(1, Math.max(0, (now - step.startedAt) / STEP_MILLISECONDS));
+  const progress = Math.min(1, Math.max(0, (now - step.startedAt) / step.milliseconds));
   return {
     x: interpolate(step.origin.x, position.x, progress),
     y: interpolate(step.origin.y, position.y, progress),

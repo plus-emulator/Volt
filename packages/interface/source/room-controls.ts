@@ -5,6 +5,7 @@ import type { PeopleControls } from './people-controls.ts';
 import type { RoomPicking } from './room-picking.ts';
 import type { RoomSelection } from './room-selection.ts';
 import type { RoomView } from './room-view.ts';
+import type { WiredControls } from './wired-controls.ts';
 
 export interface RoomControls extends PeopleControls {
   readonly building: BuildingControls;
@@ -13,4 +14,5 @@ export interface RoomControls extends PeopleControls {
   readonly picking: RoomPicking;
   readonly selection: RoomSelection;
   readonly view: RoomView;
+  readonly wired: WiredControls;
 }

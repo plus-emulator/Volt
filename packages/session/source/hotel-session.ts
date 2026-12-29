@@ -40,6 +40,7 @@ import { ProfileCommands } from './profile-commands.ts';
 import { TradeCommands } from './trade-commands.ts';
 import { WarehouseCommands } from './warehouse-commands.ts';
 import { WorkbenchCommands } from './workbench-commands.ts';
+import { WiredCommands } from './wired-commands.ts';
 
 const CLIENT_TYPE = 'HTML5';
 const BROWSER_PLATFORM = 2;
@@ -73,6 +74,7 @@ export class HotelSession {
   readonly trade: TradeCommands;
   readonly warehouse: WarehouseCommands;
   readonly workbench: WorkbenchCommands;
+  readonly wired: WiredCommands;
   readonly #options: SessionOptions;
   readonly #socket: WebSocket;
   readonly #packets = new PacketStream();
@@ -99,6 +101,7 @@ export class HotelSession {
     this.trade = new TradeCommands((packet) => this.#socket.send(packet));
     this.warehouse = new WarehouseCommands(options.world.warehouse, (packet) => this.#socket.send(packet));
     this.workbench = new WorkbenchCommands(options.world.contents, (packet) => this.#socket.send(packet));
+    this.wired = new WiredCommands(options.world.wired, (packet) => this.#socket.send(packet));
     this.#socket.binaryType = 'arraybuffer';
     this.#socket.addEventListener('open', () => this.#signIn());
     this.#socket.addEventListener('message', ({ data: chunk }: MessageEvent<ArrayBuffer>) => this.#receive(chunk));

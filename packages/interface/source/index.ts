@@ -42,3 +42,4 @@ export type { AreaGesture, HighlightColor, RoomPicking } from './room-picking.ts
 export type { LampSettings, RoomLighting } from './room-lighting.ts';
 export type { RoomSelection } from './room-selection.ts';
 export type { Portrait, RoomView } from './room-view.ts';
+export type { WiredControls } from './wired-controls.ts';

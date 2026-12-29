@@ -3,6 +3,7 @@ import { capitalize } from './write-incoming-packets.ts';
 
 const OUTGOING_TYPES: Readonly<Record<string, string>> = {
   boolean: 'boolean',
+  HashedIds: 'ReadonlyMap<string, number>',
   integer: 'number',
   'integer[]': 'readonly number[]',
   longString: 'string',

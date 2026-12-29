@@ -57,6 +57,12 @@ export class PacketWriter {
     return this;
   }
 
+  writeHashedIds(hashes: ReadonlyMap<string, number>): this {
+    this.writeInteger(hashes.size);
+    for (const [id, hash] of hashes) this.writeString(id).writeInteger(hash);
+    return this;
+  }
+
   finish(): Uint8Array<ArrayBuffer> {
     this.#view.setInt32(0, this.#length - FRAME_SIZE_BYTES);
     return this.#bytes.subarray(0, this.#length);

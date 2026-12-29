@@ -20,6 +20,7 @@ import {
   Room,
   Trade,
   Warehouse,
+  Wired,
 } from '@volt/world';
 
 export const createHotelWorld = (): HotelWorld => {
@@ -46,5 +47,6 @@ export const createHotelWorld = (): HotelWorld => {
     room,
     trade: new Trade(player),
     warehouse: new Warehouse(),
+    wired: new Wired(room),
   };
 };

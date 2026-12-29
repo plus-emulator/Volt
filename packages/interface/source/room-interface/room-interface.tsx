@@ -7,6 +7,7 @@ import type { RoomControls } from '../room-controls.ts';
 import { RoomNotices } from '../room-notices/room-notices.tsx';
 import { OpenHighScores } from './open-high-scores.tsx';
 import { OpenTrade } from './open-trade.tsx';
+import { OpenWired } from './open-wired.tsx';
 import { ShownContent } from './shown-content.tsx';
 import { SelectionCards } from './selection-cards.tsx';
 
@@ -26,6 +27,7 @@ export const RoomInterface = (props: RoomInterfaceProps) => (
     <SelectionCards {...props} />
     <OpenTrade {...props} />
     <ShownContent controls={props} canBuild={props.canBuild} />
+    <OpenWired controls={props.wired} picking={props.picking} />
     <OpenHighScores room={props.room} view={props.view} />
     <PlacedParts parts={props.contributions.parts.room} place={NO_PLACE} />
   </>

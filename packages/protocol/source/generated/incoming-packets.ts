@@ -8,6 +8,7 @@ import type { GroupInvitationAnswer } from '../group-invitation.ts';
 import type { GroupInvitationChange } from '../group-invitation.ts';
 import type { GroupList } from '../group-list.ts';
 import type { GroupMember } from '../group-member.ts';
+import type { HashedVariable } from '../wired-variable.ts';
 import type { MessageContent } from '../message-content.ts';
 import type { MoodLightSettings } from '../mood-light-settings.ts';
 import type { OptionalRider } from '../roller-rider.ts';
@@ -16,6 +17,8 @@ import type { RoomListing } from '../room-listing.ts';
 import type { StackingChanges } from '../stacking-changes.ts';
 import type { TradeSide } from '../trade-side.ts';
 import type { WarehousePlacement } from '../warehouse-placement.ts';
+import type { WiredContext } from '../wired-context.ts';
+import type { WiredMove } from '../wired-move.ts';
 
 export interface FurnitureOwner {
   readonly ownerId: number;
@@ -331,6 +334,43 @@ export interface Recoloring {
   readonly red: number;
   readonly green: number;
   readonly blue: number;
+}
+
+export interface FurnitureStateChange {
+  readonly furnitureId: number;
+  readonly state: FurnitureState;
+}
+
+export interface WiredRefusalDetail {
+  readonly name: string;
+  readonly value: string;
+}
+
+export interface WiredSources {
+  readonly values: readonly number[];
+}
+
+export interface WiredRules {
+  readonly isSupported: boolean;
+  readonly furnitureSources: readonly WiredSources[];
+  readonly playerSources: readonly WiredSources[];
+  readonly usualFurnitureSources: readonly number[];
+  readonly usualPlayerSources: readonly number[];
+  readonly canPickWalls: boolean;
+}
+
+export interface WiredBox {
+  readonly mostPicks: number;
+  readonly picks: readonly number[];
+  readonly secondPicks: readonly number[];
+  readonly typeId: number;
+  readonly furnitureId: number;
+  readonly text: string;
+  readonly numbers: readonly number[];
+  readonly variableIds: readonly string[];
+  readonly furnitureSources: readonly number[];
+  readonly playerSources: readonly number[];
+  readonly code: number;
 }
 
 export interface LoginAcceptedPacket {
@@ -1586,6 +1626,101 @@ export interface GiftUnaffordablePacket {
   readonly isMissingPoints: boolean;
 }
 
+export interface FloorFurnitureStatesChangedPacket {
+  readonly kind: 'floorFurnitureStatesChanged';
+  readonly changes: readonly FurnitureStateChange[];
+}
+
+export interface WiredTriggerOpenedPacket {
+  readonly kind: 'wiredTriggerOpened';
+  readonly box: WiredBox;
+  readonly rules: WiredRules;
+  readonly contexts: readonly WiredContext[];
+  readonly usualNumbers: readonly number[];
+}
+
+export interface WiredActionOpenedPacket {
+  readonly kind: 'wiredActionOpened';
+  readonly box: WiredBox;
+  readonly delay: number;
+  readonly rules: WiredRules;
+  readonly contexts: readonly WiredContext[];
+  readonly usualNumbers: readonly number[];
+}
+
+export interface WiredConditionOpenedPacket {
+  readonly kind: 'wiredConditionOpened';
+  readonly box: WiredBox;
+  readonly quantifier: number;
+  readonly rules: WiredRules;
+  readonly quantified: number;
+  readonly isNegative: boolean;
+  readonly contexts: readonly WiredContext[];
+  readonly usualNumbers: readonly number[];
+}
+
+export interface WiredSelectorOpenedPacket {
+  readonly kind: 'wiredSelectorOpened';
+  readonly box: WiredBox;
+  readonly isFilter: boolean;
+  readonly isInverted: boolean;
+  readonly rules: WiredRules;
+  readonly contexts: readonly WiredContext[];
+  readonly usualNumbers: readonly number[];
+}
+
+export interface WiredAddonOpenedPacket {
+  readonly kind: 'wiredAddonOpened';
+  readonly box: WiredBox;
+  readonly rules: WiredRules;
+  readonly contexts: readonly WiredContext[];
+  readonly usualNumbers: readonly number[];
+}
+
+export interface WiredVariableOpenedPacket {
+  readonly kind: 'wiredVariableOpened';
+  readonly box: WiredBox;
+  readonly rules: WiredRules;
+  readonly contexts: readonly WiredContext[];
+  readonly usualNumbers: readonly number[];
+}
+
+export interface WiredSavedPacket {
+  readonly kind: 'wiredSaved';
+}
+
+export interface WiredRefusedPacket {
+  readonly kind: 'wiredRefused';
+  readonly reason: string;
+  readonly details: readonly WiredRefusalDetail[];
+}
+
+export interface WiredPermissionsPacket {
+  readonly kind: 'wiredPermissions';
+  readonly canChange: boolean;
+  readonly canOpen: boolean;
+}
+
+export interface WiredVariablesChangedPacket {
+  readonly kind: 'wiredVariablesChanged';
+  readonly hash: number;
+  readonly isLast: boolean;
+  readonly removedIds: readonly string[];
+  readonly changed: readonly HashedVariable[];
+}
+
+export interface WiredKeyCreatedPacket {
+  readonly kind: 'wiredKeyCreated';
+  readonly furnitureId: number;
+  readonly isReadKey: boolean;
+  readonly key: string;
+}
+
+export interface WiredMovedPacket {
+  readonly kind: 'wiredMoved';
+  readonly moves: readonly WiredMove[];
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -1763,4 +1898,17 @@ export type IncomingPacket =
   | VideoStartedPacket
   | VideosListedPacket
   | RecipientUnknownPacket
-  | GiftUnaffordablePacket;
+  | GiftUnaffordablePacket
+  | FloorFurnitureStatesChangedPacket
+  | WiredTriggerOpenedPacket
+  | WiredActionOpenedPacket
+  | WiredConditionOpenedPacket
+  | WiredSelectorOpenedPacket
+  | WiredAddonOpenedPacket
+  | WiredVariableOpenedPacket
+  | WiredSavedPacket
+  | WiredRefusedPacket
+  | WiredPermissionsPacket
+  | WiredVariablesChangedPacket
+  | WiredKeyCreatedPacket
+  | WiredMovedPacket;

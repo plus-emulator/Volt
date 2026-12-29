@@ -12,3 +12,6 @@ export type { OwnedFurniture } from './owned-furniture.ts';
 export type { RoomListing } from './room-listing.ts';
 export { PacketStream } from './packet-stream.ts';
 export type { TradeSide } from './trade-side.ts';
+export type { WiredContext } from './wired-context.ts';
+export type { AvatarGlide, FurnitureGlide, WiredMove } from './wired-move.ts';
+export type { WiredVariable } from './wired-variable.ts';

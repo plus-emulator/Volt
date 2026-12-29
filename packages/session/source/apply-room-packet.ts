@@ -1,31 +1,9 @@
-import type {
-  Avatar as AvatarEntry,
-  FloorFurniture as FurnitureEntry,
-  FurnitureState,
-  Recoloring,
-  WallFurniture as WallEntry,
-} from '@volt/protocol';
-import {
-  type Avatar,
-  type FloorFurniture,
-  FloorPlan,
-  type HighScores,
-  PLAIN_FURNITURE,
-  type PlacementRefusal,
-  type Room,
-  type RoomRefusal,
-  SCORE_PERIODS,
-  SCORE_RULES,
-  StackingMap,
-  type WallFurniture,
-} from '@volt/world';
+import type { Avatar as AvatarEntry } from '@volt/protocol';
+import { type Avatar, FloorPlan, type PlacementRefusal, type Room, type RoomRefusal, StackingMap } from '@volt/world';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
 import { EXPRESSION_NAMES } from './expression-names.ts';
 import { readAvatarStatus, readPetGesture, readSignNumber } from './read-avatar-status.ts';
-import { applyRoll } from './apply-roll.ts';
-import { readGroupLook } from './read-group-look.ts';
 import { readRoomPolicies } from './read-room-policies.ts';
-import { readWallSpot } from './wall-spot.ts';
 
 const WRONG_PASSWORD_ERROR = -100_002;
 const REFUSALS_BY_REASON: Readonly<Record<number, RoomRefusal>> = { 1: 'full', 4: 'banned', 5: 'blocked' };
@@ -38,53 +16,6 @@ const PLACEMENT_REFUSALS: Readonly<Record<string, PlacementRefusal>> = {
 const PET_REFUSALS: Readonly<Record<number, PlacementRefusal>> = { 1: 'petsForbidden', 2: 'petsLimited', 4: 'blocked' };
 const ZOOMED_WALL_STEPS = 16;
 const STANDARD_WALL_STEPS = 32;
-
-const readHighScores = ({
-  periodNumber,
-  ruleNumber,
-  scores,
-}: NonNullable<FurnitureState['highScores']>): HighScores => ({
-  rule: SCORE_RULES[ruleNumber] ?? 'classic',
-  period: SCORE_PERIODS[periodNumber] ?? 'allTime',
-  scores,
-});
-
-const readState = (state: FurnitureState) => ({
-  state: state.value,
-  properties: state.properties,
-  texts: state.texts,
-  numbers: state.numbers,
-  highScores: state.highScores && readHighScores(state.highScores),
-  groupLook: readGroupLook(state),
-});
-
-const readFloorFurniture = ({
-  extra,
-  id,
-  ownerId,
-  rotation,
-  state,
-  typeId,
-  x,
-  y,
-  z,
-}: FurnitureEntry): FloorFurniture => ({
-  ...PLAIN_FURNITURE,
-  id,
-  typeId,
-  position: { x, y, z },
-  rotation,
-  ...readState(state),
-  wrapping: extra,
-  ownerId,
-});
-
-const readWallFurniture = ({ id, typeId, wallPosition, state }: WallEntry): WallFurniture => ({
-  id,
-  typeId,
-  spot: readWallSpot(wallPosition),
-  state,
-});
 
 const readAvatar = ({
   accountId,
@@ -131,14 +62,6 @@ const keepActivity = (avatar: Avatar, known: Avatar | undefined): Avatar => {
   return { ...avatar, carriedItemId, danceNumber, effectNumber, rightsLevel };
 };
 
-const recolorFurniture = (room: Room, { blue, furnitureIds, green, red }: Recoloring): void => {
-  for (const id of furnitureIds) {
-    const properties = new Map(room.floorFurniture.get(id)?.properties);
-    properties.set('r', String(red)).set('g', String(green)).set('b', String(blue));
-    room.changeFloorFurniture(id, { properties });
-  }
-};
-
 const ROOM_PACKET_APPLIERS: PacketAppliers<Room> = {
   roomReady: (room, { roomId }) => {
     room.clear();
@@ -182,31 +105,6 @@ const ROOM_PACKET_APPLIERS: PacketAppliers<Room> = {
   roomAppearance: (room, { part, value }) => room.decorate({ [part]: value }),
   wallSettings: (room, { floorThickness, isHidden, wallThickness }) =>
     room.decorate({ hasHiddenWalls: isHidden, wallThickness, floorThickness }),
-  floorFurnitureListed: (room, { furniture }) => {
-    for (const entry of furniture) room.placeFloorFurniture(readFloorFurniture(entry));
-  },
-  floorFurnitureAdded: (room, { furniture }) => room.placeFloorFurniture(readFloorFurniture(furniture)),
-  floorFurnitureUpdated: (room, { furniture }) => room.placeFloorFurniture(readFloorFurniture(furniture)),
-  floorFurnitureStateChanged: (room, { furnitureId, state }) =>
-    room.changeFloorFurniture(furnitureId, readState(state)),
-  gateMoved: (room, { furnitureId, isOpen }) => room.changeFloorFurniture(furnitureId, { state: String(isOpen) }),
-  floorFurnitureRemoved: (room, { furnitureId }) => room.removeFloorFurniture(furnitureId),
-  floorFurnitureConcealed: (room, { furnitureIds }) => {
-    for (const id of furnitureIds) room.removeFloorFurniture(id);
-  },
-  wallFurnitureConcealed: (room, { furnitureIds }) => {
-    for (const id of furnitureIds) room.removeWallFurniture(id);
-  },
-  furnitureRecolored: (room, { recolorings }) => {
-    for (const recoloring of recolorings) recolorFurniture(room, recoloring);
-  },
-  objectsRolled: applyRoll,
-  wallFurnitureListed: (room, { furniture }) => {
-    for (const entry of furniture) room.placeWallFurniture(readWallFurniture(entry));
-  },
-  wallFurnitureAdded: (room, { furniture }) => room.placeWallFurniture(readWallFurniture(furniture)),
-  wallFurnitureUpdated: (room, { furniture }) => room.placeWallFurniture(readWallFurniture(furniture)),
-  wallFurnitureRemoved: (room, { furnitureId }) => room.removeWallFurniture(furnitureId),
   avatarsAdded: (room, { avatars }) => {
     for (const entry of avatars) room.addAvatar(keepActivity(readAvatar(entry), room.avatars.get(entry.roomIndex)));
   },

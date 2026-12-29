@@ -1,5 +1,5 @@
 import type { AvatarStatus } from '@volt/protocol';
-import type { AvatarPlacement, Movement, Position, Posture } from '@volt/world';
+import { type AvatarPlacement, type Movement, type Position, type Posture, STEP_MILLISECONDS } from '@volt/world';
 
 const POSTURELESS_ACTIONS = new Set(['flatctrl', 'gst', 'sign', 'trd', 'wf']);
 
@@ -37,7 +37,8 @@ export const readSignNumber = ({ status }: AvatarStatus): number | undefined => 
 
 const readMovement = ({ x, y, z }: AvatarStatus, destination: string | undefined, now: number): Movement => ({
   position: destination === undefined ? { x, y, z } : parsePosition(destination),
-  step: destination === undefined ? undefined : { origin: { x, y, z }, startedAt: now },
+  step:
+    destination === undefined ? undefined : { origin: { x, y, z }, startedAt: now, milliseconds: STEP_MILLISECONDS },
 });
 
 const continueStep = (previous: Movement | undefined, movement: Movement): Movement => {

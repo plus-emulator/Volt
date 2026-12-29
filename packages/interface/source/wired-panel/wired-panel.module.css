@@ -1,0 +1,56 @@
+@layer components {
+  .box {
+    display: grid;
+    gap: 0.75rem;
+    box-sizing: border-box;
+    inline-size: 22rem;
+    max-inline-size: 100%;
+    padding: 0.75rem;
+  }
+
+  .fields {
+    display: grid;
+    gap: 0.625rem;
+    min-inline-size: 0;
+    max-block-size: min(32rem, 100dvh - 21rem);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden auto;
+  }
+
+  .picks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding-inline-start: 0.5rem;
+    border-inline-start: 0.375rem solid var(--color-accepted);
+
+    &[data-list="secondPicks"] {
+      border-color: var(--color-panel-header);
+    }
+  }
+
+  .count {
+    flex: 1 0 100%;
+    font-weight: bold;
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .hint {
+    margin: 0;
+  }
+
+  .refusal {
+    margin: 0;
+    color: var(--color-alert);
+    font-weight: bold;
+    white-space: pre-line;
+  }
+}

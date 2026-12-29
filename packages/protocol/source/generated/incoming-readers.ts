@@ -8,6 +8,7 @@ import { readGroupInvitationAnswer } from '../group-invitation.ts';
 import { readGroupInvitationChange } from '../group-invitation.ts';
 import { readGroupList } from '../group-list.ts';
 import { readGroupMember } from '../group-member.ts';
+import { readHashedVariable } from '../wired-variable.ts';
 import { readMessageContent } from '../message-content.ts';
 import { readMoodLightSettings } from '../mood-light-settings.ts';
 import { readOptionalRider } from '../roller-rider.ts';
@@ -16,6 +17,8 @@ import { readRoomListing } from '../room-listing.ts';
 import { readStackingChanges } from '../stacking-changes.ts';
 import { readTradeSide } from '../trade-side.ts';
 import { readWarehousePlacement } from '../warehouse-placement.ts';
+import { readWiredContext } from '../wired-context.ts';
+import { readWiredMove } from '../wired-move.ts';
 import type { PacketReader } from '../packet-reader.ts';
 import type {
   FurnitureOwner,
@@ -59,6 +62,11 @@ import type {
   Ingredient,
   Video,
   Recoloring,
+  FurnitureStateChange,
+  WiredRefusalDetail,
+  WiredSources,
+  WiredRules,
+  WiredBox,
   IncomingPacket,
 } from './incoming-packets.ts';
 
@@ -376,6 +384,43 @@ const readRecoloring = (reader: PacketReader): Recoloring => ({
   red: reader.readShort(),
   green: reader.readShort(),
   blue: reader.readShort(),
+});
+
+const readFurnitureStateChange = (reader: PacketReader): FurnitureStateChange => ({
+  furnitureId: reader.readInteger(),
+  state: readFurnitureState(reader),
+});
+
+const readWiredRefusalDetail = (reader: PacketReader): WiredRefusalDetail => ({
+  name: reader.readString(),
+  value: reader.readString(),
+});
+
+const readWiredSources = (reader: PacketReader): WiredSources => ({
+  values: reader.readList((entry) => entry.readInteger()),
+});
+
+const readWiredRules = (reader: PacketReader): WiredRules => ({
+  isSupported: reader.readBoolean(),
+  furnitureSources: reader.readList(readWiredSources),
+  playerSources: reader.readList(readWiredSources),
+  usualFurnitureSources: reader.readList((entry) => entry.readInteger()),
+  usualPlayerSources: reader.readList((entry) => entry.readInteger()),
+  canPickWalls: reader.readBoolean(),
+});
+
+const readWiredBox = (reader: PacketReader): WiredBox => ({
+  mostPicks: reader.readInteger(),
+  picks: reader.readList((entry) => entry.readInteger()),
+  secondPicks: reader.readList((entry) => entry.readInteger()),
+  typeId: reader.readInteger(),
+  furnitureId: reader.readInteger(),
+  text: reader.readString(),
+  numbers: reader.readList((entry) => entry.readInteger()),
+  variableIds: reader.readList((entry) => entry.readString()),
+  furnitureSources: reader.readList((entry) => entry.readInteger()),
+  playerSources: reader.readList((entry) => entry.readInteger()),
+  code: reader.readInteger(),
 });
 
 type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
@@ -1566,5 +1611,115 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
         isMissingPoints: reader.readBoolean(),
       }),
     ],
+
+    [63, (reader) => ({ kind: 'floorFurnitureStatesChanged', changes: reader.readList(readFurnitureStateChange) })],
+
+    [
+      321,
+      (reader) => ({
+        kind: 'wiredTriggerOpened',
+        box: readWiredBox(reader),
+        rules: readWiredRules(reader),
+        contexts: reader.readList(readWiredContext),
+        usualNumbers: reader.readList((entry) => entry.readInteger()),
+      }),
+    ],
+
+    [
+      2444,
+      (reader) => ({
+        kind: 'wiredActionOpened',
+        box: readWiredBox(reader),
+        delay: reader.readInteger(),
+        rules: readWiredRules(reader),
+        contexts: reader.readList(readWiredContext),
+        usualNumbers: reader.readList((entry) => entry.readInteger()),
+      }),
+    ],
+
+    [
+      1584,
+      (reader) => ({
+        kind: 'wiredConditionOpened',
+        box: readWiredBox(reader),
+        quantifier: reader.readInteger(),
+        rules: readWiredRules(reader),
+        quantified: reader.readByte(),
+        isNegative: reader.readBoolean(),
+        contexts: reader.readList(readWiredContext),
+        usualNumbers: reader.readList((entry) => entry.readInteger()),
+      }),
+    ],
+
+    [
+      59,
+      (reader) => ({
+        kind: 'wiredSelectorOpened',
+        box: readWiredBox(reader),
+        isFilter: reader.readBoolean(),
+        isInverted: reader.readBoolean(),
+        rules: readWiredRules(reader),
+        contexts: reader.readList(readWiredContext),
+        usualNumbers: reader.readList((entry) => entry.readInteger()),
+      }),
+    ],
+
+    [
+      1300,
+      (reader) => ({
+        kind: 'wiredAddonOpened',
+        box: readWiredBox(reader),
+        rules: readWiredRules(reader),
+        contexts: reader.readList(readWiredContext),
+        usualNumbers: reader.readList((entry) => entry.readInteger()),
+      }),
+    ],
+
+    [
+      268,
+      (reader) => ({
+        kind: 'wiredVariableOpened',
+        box: readWiredBox(reader),
+        rules: readWiredRules(reader),
+        contexts: reader.readList(readWiredContext),
+        usualNumbers: reader.readList((entry) => entry.readInteger()),
+      }),
+    ],
+
+    [3200, () => ({ kind: 'wiredSaved' })],
+
+    [
+      615,
+      (reader) => ({
+        kind: 'wiredRefused',
+        reason: reader.readString(),
+        details: reader.readList(readWiredRefusalDetail),
+      }),
+    ],
+
+    [629, (reader) => ({ kind: 'wiredPermissions', canChange: reader.readBoolean(), canOpen: reader.readBoolean() })],
+
+    [
+      1020,
+      (reader) => ({
+        kind: 'wiredVariablesChanged',
+        hash: reader.readInteger(),
+        isLast: reader.readBoolean(),
+        removedIds: reader.readList((entry) => entry.readString()),
+        changed: reader.readList(readHashedVariable),
+      }),
+    ],
+
+    [
+      799,
+      (reader) => ({
+        kind: 'wiredKeyCreated',
+        furnitureId: reader.readInteger(),
+        isReadKey: reader.readBoolean(),
+        key: reader.readString(),
+      }),
+    ],
+
+    [2401, (reader) => ({ kind: 'wiredMoved', moves: reader.readList(readWiredMove) })],
   ],
 );
