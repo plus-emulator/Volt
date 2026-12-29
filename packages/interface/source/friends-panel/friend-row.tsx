@@ -37,14 +37,14 @@ export const FriendRow = (props: FriendRowProps) => (
     />
     <Show when={props.friend.isOnline}>
       <ArtButton
-        icon="small-follow"
+        icon="friend-follow-friend"
         title="Follow"
         label={`Follow ${props.friend.name}`}
         onPress={() => props.controls.follow(props.friend.id)}
       />
     </Show>
     <ArtButton
-      icon="small-message"
+      icon="friend-start-chat"
       title="Chat"
       label={`Send ${props.friend.name} a message`}
       onPress={() => props.controls.openConversation(props.friend.id)}

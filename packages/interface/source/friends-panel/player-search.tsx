@@ -1,8 +1,10 @@
 import type { Friend } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSearch } from '../follow-search.ts';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
+import { PushButton } from '../push-button/push-button.tsx';
 import type { RoomView } from '../room-view.ts';
 import { TextField } from '../text-field/text-field.tsx';
 import { FoundPlayers } from './found-players.tsx';
@@ -41,7 +43,13 @@ export const PlayerSearch = (props: PlayerSearchProps) => {
         </Show>
       </div>
       <footer class={footerStyles['footer']}>
-        <TextField type="search" label="Name of a player" text={query()} onInput={setQuery} />
+        <div class={footerStyles['search']}>
+          <TextField type="search" label="Name of a player" text={query()} onInput={setQuery} />
+          <PushButton isDisabled={name() === ''} onPress={() => props.controls.searchPlayers(name())}>
+            <ArtIcon name="friend-search" title="" />
+            Search
+          </PushButton>
+        </div>
       </footer>
     </>
   );

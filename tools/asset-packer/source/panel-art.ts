@@ -14,6 +14,7 @@ const WHOLE_PICTURE = Number.POSITIVE_INFINITY;
 const ACCEPT_GREEN: SkinTint = { color: [0x00, 0xbb, 0x00], rows: WHOLE_PICTURE };
 const REFUSE_RED: SkinTint = { color: [0xff, 0x00, 0x00], rows: WHOLE_PICTURE };
 const TROPHY_METALS = ['gold', 'silver', 'bronze'];
+const FRIEND_SHEETS = 'room_invite open_homepage remove_friend follow_friend start_chat ask_for_friend search';
 const PET_GAUGES = ['happiness', 'experience', 'energy', 'wellbeing'];
 const SKILL_LEVELS = [0, 1, 2, 3, 4];
 const WINDOW_BUNDLE = 'habbo-window-manager-com.hab';
@@ -233,10 +234,9 @@ export const PANEL_ART: readonly PanelArt[] = [
   {
     fileName: 'friends.css',
     bundle: 'habbo-friend-list-com.hab',
-    icons: [
-      { name: 'friend-invite', sheet: 'room_invite_png' },
-      { name: 'friend-homepage', sheet: 'open_homepage_png' },
-      { name: 'friend-remove', sheet: 'remove_friend_png' },
-    ],
+    icons: FRIEND_SHEETS.split(' ').map((sheet) => ({
+      name: `friend-${sheet.replaceAll('_', '-')}`,
+      sheet: `${sheet}_png`,
+    })),
   },
 ];

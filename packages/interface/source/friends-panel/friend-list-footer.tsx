@@ -35,14 +35,14 @@ export const FriendListFooter = (props: FriendListFooterProps) => {
               isDisabled={invitedFriends().length === 0}
               onPress={() => setTask('inviting')}
             >
-              <ArtIcon name="friend-invite" title="Invite" />
+              <ArtIcon name="friend-room-invite" title="Invite" />
             </PushButton>
             <PushButton
               label="Open profile"
               isDisabled={onlyFriend() === undefined}
               onPress={() => props.onOpenProfile(onlyFriend()?.id ?? 0)}
             >
-              <ArtIcon name="friend-homepage" title="Profile" />
+              <ArtIcon name="friend-open-homepage" title="Profile" />
             </PushButton>
             <TextField type="search" label="Search friends" text={searchText()} onInput={search} />
             <PushButton
@@ -50,7 +50,7 @@ export const FriendListFooter = (props: FriendListFooterProps) => {
               isDisabled={props.chosenFriends.length === 0}
               onPress={() => setTask('removing')}
             >
-              <ArtIcon name="friend-remove" title="Remove" />
+              <ArtIcon name="friend-remove-friend" title="Remove" />
             </PushButton>
           </div>
         }
