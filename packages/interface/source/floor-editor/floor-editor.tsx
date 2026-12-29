@@ -64,14 +64,14 @@ export const FloorEditor = (props: FloorEditorProps) => {
           <div class={styles['column']}>
             <BrushBar brush={brush()} onChange={(part) => setBrush((previous) => ({ ...previous, ...part }))} />
             <FloorMapField draft={draft()} occupiedKeys={occupiedKeys()} hintId={hintId} onPaint={paint} />
-            <p id={hintId} class={styles['hint']}>
-              Press a tile or drag over an area. With a keyboard, move with the arrow keys, hold Shift to mark an area
-              and press Space. A dark bar marks furniture: those tiles keep their height.
-            </p>
           </div>
           <div class={styles['column']}>
             <PlanFields draft={draft()} isClubMember={isClubMember()} onChange={change} />
             <FloorStage draft={draft()} openFloorPreview={props.openFloorPreview} />
+            <p id={hintId} class={styles['hint']}>
+              Press a tile or drag over an area. With a keyboard, move with the arrow keys, hold Shift to mark an area
+              and press Space. A dark bar marks furniture: those tiles keep their height.
+            </p>
           </div>
         </div>
         <div class={styles['footer']}>
