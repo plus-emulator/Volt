@@ -26,7 +26,7 @@ export const ChatLog = (props: ChatLogProps) => {
     readDisplay: () => props.preferences.chatDisplay,
   });
   const stopFollowing = props.room.subscribe((change) => {
-    if (change.kind !== 'speech') return;
+    if (change.kind !== 'speech' || document.hidden) return;
     const { speech } = change;
     flow.add(speech, props.view.locateSpeaker(speech.speaker.roomIndex));
   });
