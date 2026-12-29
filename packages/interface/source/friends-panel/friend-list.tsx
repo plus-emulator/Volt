@@ -8,7 +8,7 @@ import { FriendListEntry } from './friend-list-entry.tsx';
 import { FriendListFooter } from './friend-list-footer.tsx';
 import styles from './friend-list.module.css';
 
-const ROW_HEIGHT = matchMedia('(pointer: coarse)').matches ? 44 : 24;
+const ROW_HEIGHT = matchMedia('(pointer: coarse)').matches ? 44 : 20;
 
 interface FriendListProps {
   readonly controls: FriendsControls;
@@ -50,10 +50,11 @@ export const FriendList = (props: FriendListProps) => {
           fallback={<p class={styles['note']}>No friends yet. Look for players under Search.</p>}
         >
           <VirtualGrid entries={entries()} cellHeight={ROW_HEIGHT}>
-            {(entry) => (
+            {(entry, position) => (
               <FriendListEntry
                 {...props}
                 entry={entry()}
+                isStriped={position % 2 === 0}
                 chosenIds={chosenIds()}
                 onChooseCategory={(friendIds) => setChosenIds((ids) => toggleAll(ids, friendIds))}
                 countUnread={countUnread}
@@ -67,6 +68,7 @@ export const FriendList = (props: FriendListProps) => {
       <FriendListFooter
         controls={props.controls}
         chosenFriends={chosenFriends()}
+        searchText={searchText()}
         onSearch={setSearchText}
         onOpenProfile={props.onOpenProfile}
       />

@@ -20,6 +20,15 @@
     --color-well-rim: #f4f4f0;
     --color-chosen: #63c5e9;
     --color-chosen-edge: #82d1ed;
+    --color-row: var(--color-field-hovered);
+    --color-row-striped: #eee;
+    --color-row-chosen: #b8e2fc;
+    --color-row-tools: #d9d9d9;
+    --color-found-row: #b6b6b6;
+    --color-found-row-striped: #9f9f9f;
+    --color-found-row-tools: #808080;
+    --color-tool: #fff;
+    --color-tool-edge: #000;
     --color-command: #2a2825;
     --color-command-hovered: #48a4cd;
     --color-command-pressed: #2e6883;

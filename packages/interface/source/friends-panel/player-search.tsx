@@ -1,4 +1,4 @@
-import type { Friend } from '@volt/world';
+import type { Friend, Player } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSearch } from '../follow-search.ts';
@@ -15,6 +15,7 @@ const LONGEST_NAME = 125;
 
 interface PlayerSearchProps {
   readonly controls: FriendsControls;
+  readonly player: Player;
   readonly friendsById: ReadonlyMap<number, Friend>;
   readonly onOpenProfile: (accountId: number) => void;
 }
@@ -24,8 +25,12 @@ export const PlayerSearch = (props: PlayerSearchProps) => {
   const [query, setQuery] = createSignal('');
   const name = createMemo(() => query().trim());
   const foundPlayers = followSource(friends, (source) => source.foundPlayers);
-  const playersByFriendship = () =>
-    Object.groupBy(foundPlayers(), ({ id }) => (props.friendsById.has(id) ? 'friends' : 'others'));
+  const ownId = followSource(props.player, ({ details }) => details?.id ?? 0);
+  const playersByFriendship = createMemo(() =>
+    Object.groupBy(foundPlayers(), ({ id }) => (props.friendsById.has(id) ? 'friends' : 'others')),
+  );
+  const foundFriends = () => playersByFriendship().friends ?? [];
+  const foundOthers = () => playersByFriendship().others ?? [];
 
   followSearch(
     () => ({ query: name() }),
@@ -38,24 +43,26 @@ export const PlayerSearch = (props: PlayerSearchProps) => {
     <>
       <div class={styles['rows']}>
         <Show when={name() !== ''} fallback={<MeetingOffer onAccept={props.controls.meetPlayers} />}>
-          <FoundPlayers {...props} title="Friends" players={playersByFriendship().friends ?? []} />
-          <FoundPlayers {...props} title="Other players" players={playersByFriendship().others ?? []} />
+          <FoundPlayers
+            {...props}
+            heading={foundFriends().length > 0 ? `Friends (${foundFriends().length}) :` : 'No friends found'}
+            players={foundFriends()}
+            ownId={ownId()}
+          />
+          <FoundPlayers
+            {...props}
+            heading={foundOthers().length > 0 ? `Other Habbos (${foundOthers().length}) :` : 'No users found'}
+            players={foundOthers()}
+            ownId={ownId()}
+          />
         </Show>
       </div>
-      <footer class={footerStyles['footer']}>
-        <div class={footerStyles['search']}>
-          <TextField
-            type="search"
-            label="Name of a player"
-            longestText={LONGEST_NAME}
-            text={query()}
-            onInput={setQuery}
-          />
-          <PushButton isDisabled={name() === ''} onPress={() => props.controls.searchPlayers(name())}>
-            <ArtIcon name="friend-search" title="" />
-            Search
-          </PushButton>
-        </div>
+      <footer class={[footerStyles['footer'], footerStyles['search']]}>
+        <TextField type="search" label="search" longestText={LONGEST_NAME} text={query()} onInput={setQuery} />
+        <PushButton isDisabled={name() === ''} onPress={() => props.controls.searchPlayers(name())}>
+          <ArtIcon name="friend-search" title="" />
+          search
+        </PushButton>
       </footer>
     </>
   );

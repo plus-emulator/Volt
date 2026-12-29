@@ -1,65 +1,63 @@
 import type { Friend } from '@volt/world';
 import { createSignal, Match, Switch } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
+import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import type { FriendsControls } from '../friends-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
-import { TextField } from '../text-field/text-field.tsx';
+import { FriendFilter } from './friend-filter.tsx';
 import styles from './friend-list-footer.module.css';
-import { InvitationForm } from './invitation-form.tsx';
-import { RemovalForm } from './removal-form.tsx';
+import { InvitationCard } from './invitation-card.tsx';
 
 interface FriendListFooterProps {
   readonly controls: Pick<FriendsControls, 'invite' | 'remove'>;
   readonly chosenFriends: readonly Friend[];
+  readonly searchText: string;
   readonly onSearch: (text: string) => void;
   readonly onOpenProfile: (accountId: number) => void;
 }
 
+const MOST_NAMES = 5;
+
+const describeFriends = (friends: readonly Friend[]): string =>
+  friends.length > MOST_NAMES ? `${friends.length} friends` : friends.map(({ name }) => name).join(', ');
+
 export const FriendListFooter = (props: FriendListFooterProps) => {
   const [task, setTask] = createSignal<'inviting' | 'removing'>();
-  const [searchText, setSearchText] = createSignal('');
   const invitedFriends = () => props.chosenFriends.filter(({ isOnline }) => isOnline);
   const onlyFriend = () => (props.chosenFriends.length === 1 ? props.chosenFriends[0] : undefined);
   const stop = (): void => setTask(undefined);
-  const search = (text: string): void => {
-    setSearchText(text);
-    props.onSearch(text);
-  };
   return (
     <footer class={styles['footer']}>
-      <Switch
-        fallback={
-          <div class={styles['tools']}>
-            <PushButton
-              label="Invite friends"
-              isDisabled={invitedFriends().length === 0}
-              onPress={() => setTask('inviting')}
-            >
-              <ArtIcon name="friend-room-invite" title="Invite" />
-            </PushButton>
-            <PushButton
-              label="Open profile"
-              isDisabled={onlyFriend() === undefined}
-              onPress={() => props.onOpenProfile(onlyFriend()?.id ?? 0)}
-            >
-              <ArtIcon name="friend-open-homepage" title="Profile" />
-            </PushButton>
-            <TextField type="search" label="Search friends" text={searchText()} onInput={search} />
-            <PushButton
-              label="Remove friends"
-              isDisabled={props.chosenFriends.length === 0}
-              onPress={() => setTask('removing')}
-            >
-              <ArtIcon name="friend-remove-friend" title="Remove" />
-            </PushButton>
-          </div>
-        }
+      <PushButton label="Invite friends" isDisabled={invitedFriends().length === 0} onPress={() => setTask('inviting')}>
+        <ArtIcon name="friend-room-invite" title="Invite" />
+      </PushButton>
+      <PushButton
+        label="Home page"
+        isDisabled={onlyFriend() === undefined}
+        onPress={() => props.onOpenProfile(onlyFriend()?.id ?? 0)}
       >
+        <ArtIcon name="friend-open-homepage" title="Home" />
+      </PushButton>
+      <FriendFilter text={props.searchText} onSearch={props.onSearch} />
+      <PushButton
+        label="Remove friend"
+        isDisabled={props.chosenFriends.length === 0}
+        onPress={() => setTask('removing')}
+      >
+        <ArtIcon name="friend-remove-friend" title="Remove" />
+      </PushButton>
+      <Switch>
         <Match when={task() === 'inviting'}>
-          <InvitationForm friends={invitedFriends()} onInvite={props.controls.invite} onStop={stop} />
+          <InvitationCard friends={invitedFriends()} onInvite={props.controls.invite} onClose={stop} />
         </Match>
         <Match when={task() === 'removing'}>
-          <RemovalForm friends={props.chosenFriends} onRemove={props.controls.remove} onStop={stop} />
+          <ConfirmationCard
+            question="Confirm remove"
+            consequence={`Remove friends: ${describeFriends(props.chosenFriends)}?`}
+            confirmTitle="OK"
+            onConfirm={() => props.controls.remove(props.chosenFriends.map(({ id }) => id))}
+            onClose={stop}
+          />
         </Match>
       </Switch>
     </footer>

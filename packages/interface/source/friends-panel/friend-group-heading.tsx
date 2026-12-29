@@ -2,16 +2,18 @@ import { Show } from 'solid-js';
 import { LinkButton } from '../link-button/link-button.tsx';
 import type { FriendHeading } from './arrange-friends.ts';
 import styles from './friend-group-heading.module.css';
+import rowStyles from './player-row.module.css';
 
 interface FriendGroupHeadingProps {
   readonly heading: FriendHeading;
+  readonly isStriped: boolean;
   readonly hasEveryoneChosen: boolean;
   readonly onFold: () => void;
   readonly onChooseEveryone: () => void;
 }
 
 export const FriendGroupHeading = (props: FriendGroupHeadingProps) => (
-  <div class={styles['heading']}>
+  <div class={rowStyles['heading']} data-striped={props.isStriped ? '' : undefined}>
     <button
       class={styles['fold']}
       type="button"

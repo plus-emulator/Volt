@@ -1,52 +1,45 @@
 import type { FriendRequest } from '@volt/world';
-import { For } from 'solid-js';
+import { createMemo, For } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
+import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
+import { FriendRequestRow } from './friend-request-row.tsx';
 import footerStyles from './friend-list-footer.module.css';
-import { PlayerSummary } from './player-summary.tsx';
 import styles from './player-row.module.css';
 
 interface FriendRequestsProps {
   readonly controls: FriendsControls;
   readonly requests: readonly FriendRequest[];
+  readonly onOpenProfile: (accountId: number) => void;
 }
 
 export const FriendRequests = (props: FriendRequestsProps) => {
+  const friendsById = followSource(props.controls.friends, (friends) => friends.friendsById);
+  const isAccepted = ({ playerId }: FriendRequest): boolean => friendsById().has(playerId);
+  const shownRequests = createMemo<readonly FriendRequest[]>((shown = []) => {
+    const kept = shown.filter((request) => props.requests.includes(request) || isAccepted(request));
+    return [...new Set([...kept, ...props.requests])];
+  });
   const acceptAll = (): void => {
     for (const { playerId } of props.requests) props.controls.acceptRequest(playerId);
   };
   return (
     <>
       <ul class={styles['rows']}>
-        <For each={props.requests} fallback={<li class={styles['row']}>No friend requests</li>}>
-          {(request) => (
-            <li class={styles['row']}>
-              <PlayerSummary name={request.name} figure={request.figure} isOnline />
-              <PushButton
-                label={`Accept ${request.name}`}
-                onPress={() => props.controls.acceptRequest(request.playerId)}
-              >
-                ✓
-              </PushButton>
-              <PushButton
-                label={`Decline ${request.name}`}
-                onPress={() => props.controls.declineRequest(request.playerId)}
-              >
-                ✕
-              </PushButton>
-            </li>
-          )}
+        <For each={shownRequests()} fallback={<li class={styles['row']}>No friend requests</li>}>
+          {(request) => <FriendRequestRow {...props} request={request} isAccepted={isAccepted(request)} />}
         </For>
       </ul>
-      <footer class={footerStyles['footer']}>
-        <div class={footerStyles['buttons']}>
-          <PushButton isDisabled={props.requests.length === 0} onPress={acceptAll}>
-            Accept all
-          </PushButton>
-          <PushButton isDisabled={props.requests.length === 0} onPress={props.controls.declineAllRequests}>
-            Decline all
-          </PushButton>
-        </div>
+      <footer class={[footerStyles['footer'], footerStyles['answers']]}>
+        <PushButton isDisabled={props.requests.length === 0} onPress={acceptAll}>
+          <ArtIcon name="friend-accept" title="" />
+          Accept all
+        </PushButton>
+        <PushButton isDisabled={props.requests.length === 0} onPress={props.controls.declineAllRequests}>
+          <ArtIcon name="friend-decline" title="" />
+          Decline all
+        </PushButton>
       </footer>
     </>
   );

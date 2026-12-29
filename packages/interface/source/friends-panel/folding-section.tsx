@@ -5,6 +5,7 @@ import type { FriendsSection } from './friends-section.ts';
 interface FoldingSectionProps {
   readonly name: FriendsSection;
   readonly title: string;
+  readonly tip: string;
   readonly openSection: FriendsSection | undefined;
   readonly children: SolidElement;
   readonly onOpen: (section: FriendsSection | undefined) => void;
@@ -17,6 +18,7 @@ export const FoldingSection = (props: FoldingSectionProps) => {
       <button
         class={[styles['header'], styles[props.name]]}
         type="button"
+        title={props.tip}
         aria-expanded={isOpen() ? 'true' : 'false'}
         onClick={() => props.onOpen(isOpen() ? undefined : props.name)}
       >

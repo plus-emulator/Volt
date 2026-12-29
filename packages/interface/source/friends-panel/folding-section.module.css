@@ -4,9 +4,10 @@
     display: flex;
     align-items: center;
     gap: 0.375rem;
+    box-sizing: border-box;
     inline-size: 100%;
-    block-size: max(1.5rem, var(--size-control));
-    padding: 0 0.5rem;
+    block-size: 1.125rem;
+    padding: 0 0.3125rem 0.0625rem;
     border: 0;
     border-block-end: 0.0625rem solid var(--color-field-border);
     background: linear-gradient(#8adaff 50%, #59bfff 50%);
@@ -15,12 +16,23 @@
     text-align: start;
     cursor: pointer;
 
+    @media (pointer: coarse) {
+      block-size: var(--size-control);
+      padding-inline: 0.5rem;
+    }
+
     &::after {
-      content: "▸";
+      inline-size: 0.3125rem;
+      block-size: 0.5625rem;
+      background: currentcolor;
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+      content: "";
     }
 
     &[aria-expanded="true"]::after {
-      content: "▾";
+      inline-size: 0.5625rem;
+      block-size: 0.3125rem;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
     }
 
     &:focus-visible {
@@ -31,6 +43,7 @@
 
   .requests {
     background: linear-gradient(#ff9302 50%, #ea8000 50%);
+    color: var(--color-text-on-backdrop);
   }
 
   .search {
@@ -41,10 +54,16 @@
   .body {
     display: flex;
     flex-direction: column;
-    block-size: 20rem;
+    box-sizing: border-box;
+    block-size: 14.625rem;
     min-block-size: 9rem;
+    padding: 0.3125rem;
     border-block-end: 0.0625rem solid var(--color-field-border);
-    background: var(--color-field-hovered);
+    background: var(--color-row);
+
+    @media (pointer: coarse) {
+      block-size: 20rem;
+    }
 
     @media (height < 30rem) and (width >= 40rem) {
       grid-area: 1 / 2 / -1;
@@ -52,5 +71,11 @@
       min-block-size: 0;
       border: 0;
     }
+  }
+
+  .search + .body {
+    --color-row: var(--color-found-row);
+    --color-row-striped: var(--color-found-row-striped);
+    --color-row-tools: var(--color-found-row-tools);
   }
 }

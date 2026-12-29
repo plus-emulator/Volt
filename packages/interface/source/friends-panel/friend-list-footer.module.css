@@ -1,50 +1,114 @@
 @layer components {
   .footer {
-    flex: none;
-    display: grid;
-    gap: 0.375rem;
-    padding: 0.375rem;
-    border-block-start: 0.0625rem solid var(--color-field-border);
-    background: var(--color-bubble);
-    overflow-wrap: anywhere;
-  }
+    --tool-shade: color-mix(in srgb, var(--color-tool) 80%, var(--color-tool-edge));
 
-  .tools {
+    flex: none;
     display: flex;
     align-items: center;
     gap: 0.25rem;
-    padding: 0.125rem 0.25rem;
+    margin-block-start: 0.3125rem;
+    padding: 0.25rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: 0.375rem;
+    background: var(--color-row-tools);
 
     & > button {
+      --art-button: none;
+      --art-button-hovered: none;
+      --art-button-pressed: none;
+
       flex: none;
-      display: grid;
-      place-items: center;
-      padding-inline: 0.3125rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 1.4375rem;
+      min-block-size: 1.3125rem;
+      padding: 0;
+      border-color: var(--color-tool-edge);
+      border-radius: 0.1875rem;
+      background: var(--color-tool);
+      box-shadow: inset -0.0625rem -0.0625rem 0 var(--tool-shade);
+      color: var(--color-text-on-bright);
+
+      @media (pointer: coarse) {
+        min-inline-size: var(--size-control);
+        min-block-size: var(--size-control);
+      }
+
+      &::after {
+        display: none;
+      }
+
+      &:hover {
+        box-shadow:
+          inset 0 0 0 0.0625rem var(--color-tool-edge),
+          inset -0.125rem -0.125rem 0 var(--tool-shade);
+      }
+
+      &:active {
+        background: color-mix(in srgb, var(--color-tool) 60%, var(--color-tool-edge));
+        box-shadow: inset 0.0625rem 0.0625rem 0 color-mix(in srgb, var(--color-tool) 33%, var(--color-tool-edge));
+        font-weight: normal;
+      }
+
+      &:disabled {
+        border-color: color-mix(in srgb, var(--color-tool-edge), var(--color-row-tools));
+        background: color-mix(in srgb, var(--color-tool), var(--color-row-tools));
+        box-shadow: inset -0.0625rem -0.0625rem 0 color-mix(in srgb, var(--tool-shade), var(--color-row-tools));
+        opacity: 1;
+      }
+
+      &:first-child:not(:last-child) {
+        min-inline-size: max(2rem, var(--size-control));
+      }
+
+      &:nth-child(2):not(:last-child) {
+        min-inline-size: max(1.6875rem, var(--size-control));
+        margin-inline-end: auto;
+      }
     }
 
-    & > input {
+    & > form {
       flex: 1;
-      margin-inline: 0.25rem;
+      display: flex;
+      min-inline-size: 0;
+    }
+
+    & input {
+      min-block-size: 1.25rem;
+      padding: 0 0.125rem;
+      border-radius: 0;
+      border-image-source: none;
+
+      @media (pointer: coarse) {
+        min-block-size: var(--size-control);
+      }
+    }
+  }
+
+  .answers {
+    flex-direction: column;
+    align-items: stretch;
+
+    & > button:is(:first-child, :last-child) {
+      justify-content: start;
+      gap: 0.375rem;
+      margin-inline-end: 0;
+      padding-inline-start: 0.5rem;
     }
   }
 
   .search {
-    display: flex;
-    align-items: center;
-    gap: 0.3125rem;
-    padding: 0.125rem 0.25rem;
-
-    & > button {
-      flex: none;
-      display: flex;
-      align-items: center;
-      gap: 0.3125rem;
+    & > button:last-child {
+      gap: 0.25rem;
+      min-inline-size: 4.375rem;
     }
   }
 
-  .buttons {
-    display: flex;
+  .offer {
+    display: grid;
     gap: 0.375rem;
-    justify-content: end;
+    padding: 0.375rem;
+    overflow-wrap: anywhere;
   }
 }

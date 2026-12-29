@@ -5,7 +5,7 @@ interface VirtualGridProps<Entry> {
   readonly entries: readonly Entry[];
   readonly cellWidth?: number;
   readonly cellHeight: number;
-  readonly children: (entry: () => Entry) => SolidElement;
+  readonly children: (entry: () => Entry, position: number) => SolidElement;
 }
 
 export const VirtualGrid = <Entry extends object>(props: VirtualGridProps<Entry>) => {
@@ -40,7 +40,7 @@ export const VirtualGrid = <Entry extends object>(props: VirtualGridProps<Entry>
         }}
       >
         <Repeat count={shownEntryCount()} from={firstEntry()}>
-          {(position) => <Show when={entries()[position]}>{(entry) => props.children(entry)}</Show>}
+          {(position) => <Show when={entries()[position]}>{(entry) => props.children(entry, position)}</Show>}
         </Repeat>
       </div>
     </div>

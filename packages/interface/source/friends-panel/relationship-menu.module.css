@@ -5,9 +5,8 @@
     align-items: center;
     justify-content: end;
     gap: 0.125rem;
-    min-inline-size: max(1.875rem, var(--size-control));
-    min-block-size: var(--size-control);
-    padding: 0;
+    min-inline-size: 1.8125rem;
+    padding: 0 0.1875rem 0 0;
     border: 0;
     background: none;
     color: inherit;
@@ -15,7 +14,12 @@
     cursor: pointer;
 
     &::after {
-      content: "▾";
+      flex: none;
+      inline-size: 0.5625rem;
+      block-size: 0.3125rem;
+      background: currentcolor;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      content: "";
     }
 
     &:focus-visible {
@@ -25,12 +29,30 @@
   }
 
   .menu {
-    inset: min(var(--button-bottom), 100% - 4 * var(--size-control) - 0.5rem) auto auto var(--button-left);
+    inset: min(var(--button-top), 100% - 4 * var(--size-control) - 0.5rem) auto auto var(--button-left);
     margin: 0;
-    padding: 0.125rem;
+    padding: 0.1875rem 0.125rem;
     border: 0.0625rem solid var(--color-field-border);
     border-radius: var(--radius-field);
     background: var(--color-field-hovered);
     color: var(--color-text-on-field);
+
+    & > button {
+      min-inline-size: 1.5625rem;
+      min-block-size: 0.9375rem;
+
+      @media (pointer: coarse) {
+        min-inline-size: var(--size-control);
+        min-block-size: var(--size-control);
+      }
+
+      &:nth-child(odd) {
+        background: var(--color-row-striped);
+      }
+
+      &:hover {
+        background: var(--color-row-chosen);
+      }
+    }
   }
 }

@@ -19,7 +19,7 @@ const CHOICE_LABELS: Readonly<Record<Relationship, string>> = {
 
 export const RelationshipMenu = (props: RelationshipMenuProps) => {
   const menuId = createUniqueId();
-  const [corner, setCorner] = createSignal({ left: 0, bottom: 0 });
+  const [corner, setCorner] = createSignal({ left: 0, top: 0 });
   return (
     <>
       <button
@@ -37,14 +37,14 @@ export const RelationshipMenu = (props: RelationshipMenuProps) => {
       <div
         id={menuId}
         class={styles['menu']}
-        style={{ '--button-left': `${corner().left}px`, '--button-bottom': `${corner().bottom}px` }}
+        style={{ '--button-left': `${corner().left}px`, '--button-top': `${corner().top}px` }}
         popover="auto"
       >
         <For each={RELATIONSHIPS}>
           {(relationship) => (
             <ArtButton
               icon={relationship}
-              title={RELATIONSHIP_SIGNS[relationship] || '–'}
+              title={RELATIONSHIP_SIGNS[relationship]}
               label={CHOICE_LABELS[relationship]}
               closedMenuId={menuId}
               onPress={() => props.onChoose(relationship)}

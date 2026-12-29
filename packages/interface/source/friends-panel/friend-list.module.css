@@ -2,7 +2,11 @@
   .list {
     flex: 1;
     min-block-size: 0;
-    background: var(--color-field-hovered);
+    background: var(--color-row);
+
+    & > div {
+      scrollbar-gutter: auto;
+    }
   }
 
   .note {

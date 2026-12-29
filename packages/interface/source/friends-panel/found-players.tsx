@@ -3,12 +3,13 @@ import { For, Show } from 'solid-js';
 import { ArtButton } from '../art-button/art-button.tsx';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
-import { PlayerSummary } from './player-summary.tsx';
 import styles from './player-row.module.css';
+import { ProfileButton } from './profile-button.tsx';
 
 interface FoundPlayersProps {
-  readonly title: string;
+  readonly heading: string;
   readonly players: readonly FoundPlayer[];
+  readonly ownId: number;
   readonly controls: FriendsControls;
   readonly onOpenProfile: (accountId: number) => void;
 }
@@ -16,19 +17,21 @@ interface FoundPlayersProps {
 export const FoundPlayers = (props: FoundPlayersProps) => {
   const friendsById = followSource(props.controls.friends, (friends) => friends.friendsById);
   const askedNames = followSource(props.controls.friends, (friends) => friends.askedNames);
+  const canAsk = ({ id, name }: FoundPlayer): boolean =>
+    id !== props.ownId && !friendsById().has(id) && !askedNames().has(name);
   return (
-    <section>
-      <h3 class={styles['heading']}>
-        {props.title} ({props.players.length})
-      </h3>
+    <>
+      <h3 class={styles['heading']}>{props.heading}</h3>
       <For each={props.players}>
         {(player) => (
           <div class={styles['row']} title={player.motto}>
-            <PlayerSummary name={player.name} figure={player.figure} isOnline={player.isOnline} />
-            <Show when={!friendsById().has(player.id) && !askedNames().has(player.name)}>
+            <span class={styles['face']} />
+            <ProfileButton accountId={player.id} playerName={player.name} onOpenProfile={props.onOpenProfile} />
+            <span class={styles['name']}>{player.name}</span>
+            <Show when={canAsk(player)}>
               <ArtButton
                 icon="friend-ask-for-friend"
-                title="Add"
+                title="+"
                 label={`Send ${player.name} a friend request`}
                 onPress={() => props.controls.requestFriendship(player.name)}
               />
@@ -36,20 +39,14 @@ export const FoundPlayers = (props: FoundPlayersProps) => {
             <Show when={friendsById().has(player.id)}>
               <ArtButton
                 icon="friend-start-chat"
-                title="Chat"
+                title="✉"
                 label={`Send ${player.name} a message`}
                 onPress={() => props.controls.openConversation(player.id)}
               />
             </Show>
-            <ArtButton
-              icon="small-profile"
-              title="Profile"
-              label={`Profile of ${player.name}`}
-              onPress={() => props.onOpenProfile(player.id)}
-            />
           </div>
         )}
       </For>
-    </section>
+    </>
   );
 };

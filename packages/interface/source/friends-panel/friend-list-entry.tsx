@@ -8,6 +8,7 @@ import { FriendRow } from './friend-row.tsx';
 interface FriendListEntryProps {
   readonly controls: FriendsControls;
   readonly entry: FriendEntry;
+  readonly isStriped: boolean;
   readonly chosenIds: ReadonlySet<number>;
   readonly onChooseCategory: (friendIds: ReadonlySet<number>) => void;
   readonly countUnread: (friendId: number) => number;
@@ -26,6 +27,7 @@ export const FriendListEntry = (props: FriendListEntryProps) => (
       {(heading) => (
         <FriendGroupHeading
           heading={heading()}
+          isStriped={props.isStriped}
           hasEveryoneChosen={props.chosenIds.isSupersetOf(heading().friendIds)}
           onFold={() => props.onFold(heading().categoryId)}
           onChooseEveryone={() => props.onChooseCategory(heading().friendIds)}

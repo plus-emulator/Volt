@@ -38,6 +38,7 @@ export const OpenFriends = (props: OpenFriendsProps) => {
       <OpenPanel opening={props.panels.openPanels().get('friends')}>
         <FriendsPanel
           controls={props.friends}
+          player={props.player}
           openSection={props.panels.friendsSection()}
           onOpenSection={props.panels.openFriendsSection}
           onOpenProfile={props.profile.open}

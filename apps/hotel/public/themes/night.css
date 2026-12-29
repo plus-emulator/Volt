@@ -15,6 +15,8 @@
     --color-well-rim: #2b2e34;
     --color-chosen: #2a7fa3;
     --color-chosen-edge: #3a97bf;
+    --color-tool: #8d939d;
+    --color-tool-edge: #0b0c0e;
     --color-command: #24262b;
     --color-command-hovered: #2a7fa3;
     --color-command-pressed: #1c4a61;
@@ -22,6 +24,12 @@
     --color-text-on-command-off: #5a6066;
     --color-link-hovered: #7fc8ea;
     --color-selection-hint: #a5abb5;
+    --color-row-striped: #30333a;
+    --color-row-chosen: #1f4a5c;
+    --color-row-tools: #30333a;
+    --color-found-row: #2b2e34;
+    --color-found-row-striped: #24262b;
+    --color-found-row-tools: #1b1d21;
     --color-bubble: #3b3f48;
     --color-own-message: #1f4a5c;
     --color-focus: #ffd94a;
