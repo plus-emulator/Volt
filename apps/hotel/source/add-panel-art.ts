@@ -34,6 +34,7 @@ export const addPanelArt = (world: HotelWorld, packedUrl: string): void => {
     (companions) => companions.findOwned('pet') !== undefined || companions.findOwned('bot') !== undefined,
     `${packedUrl}/inventory.css`,
   );
+  addArtWhenShown(world.contents, ({ shown }) => shown?.kind === 'gift', `${packedUrl}/furniture-warnings.css`);
   addArtWhenShown(world.progress, ({ achievements }) => achievements !== undefined, `${packedUrl}/progress.css`);
   addArtWhenShown(world.staffDesk, ({ page }) => page !== undefined, `${packedUrl}/staff.css`);
   addArtWhenShown(world.profile, ({ shown }) => shown !== undefined, `${packedUrl}/people.css`);

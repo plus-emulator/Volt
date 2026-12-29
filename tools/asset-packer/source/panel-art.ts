@@ -176,6 +176,11 @@ export const PANEL_ART: readonly PanelArt[] = [
     icons: [{ name: 'inventory-empty', sheet: 'inventory_inventory_empty' }],
   },
   {
+    fileName: 'furniture-warnings.css',
+    bundle: 'habbo-window-manager-com.hab',
+    icons: [{ name: 'gift-warning', sheet: 'dialog_icons_warning' }],
+  },
+  {
     fileName: 'progress.css',
     bundle: 'habbo-window-manager-com.hab',
     icons: [

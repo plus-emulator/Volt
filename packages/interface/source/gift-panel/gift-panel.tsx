@@ -1,5 +1,6 @@
 import type { GiftContent } from '@volt/world';
 import { Loading, Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { ContentsControls } from '../contents-controls.ts';
 import { FigureImage } from '../figure-image/figure-image.tsx';
 import { Panel } from '../panel/panel.tsx';
@@ -19,6 +20,14 @@ export const GiftPanel = (props: GiftPanelProps) => (
     onClose={props.controls.contents.close}
   >
     <div class={styles['gift']}>
+      <p class={styles['advice']} data-from-staff={props.gift.isFromStaff ? '' : undefined}>
+        <Show when={!props.gift.isFromStaff}>
+          <ArtIcon name="gift-warning" title="" />
+        </Show>
+        {props.gift.isFromStaff
+          ? 'This gift comes from the hotel staff.'
+          : 'Never visit a website that a gift message links to. It may steal your account.'}
+      </p>
       <div class={styles['card']}>
         <Show when={props.gift.senderFigure}>
           {(figure) => (
@@ -28,13 +37,8 @@ export const GiftPanel = (props: GiftPanelProps) => (
           )}
         </Show>
         <p class={styles['message']}>{props.gift.message}</p>
-        <b class={styles['sender']}>{props.gift.senderName}</b>
+        <Show when={props.gift.senderName}>{(name) => <i class={styles['sender']}>- {name()}</i>}</Show>
       </div>
-      <p class={styles['advice']}>
-        {props.gift.isFromStaff
-          ? 'This gift comes from the hotel staff.'
-          : 'Never visit a website that a gift message links to. It may steal your account.'}
-      </p>
       <Show when={props.gift.canOpen}>
         <PushButton isMainAction onPress={() => props.controls.openGift(props.gift.furnitureId, props.gift.senderName)}>
           Open the gift
