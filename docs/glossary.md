@@ -264,6 +264,8 @@ Use these words in names. Do not use the words in the last column for the same t
 | sanction        | A measure staff take against a player              | punishment         |
 | caution         | A sanction that only warns                         | alert              |
 | trade lock      | A sanction that forbids trading for some time      | trade ban          |
+| account ban     | A sanction that keeps a player out of the hotel    | block, kick        |
+| maintenance     | A time the whole hotel is closed for its staff     | downtime, outage   |
 | closing         | What staff do to a room that breaks the rules      | room action        |
 | ambassador      | A player who may warn others for the hotel         | helper, guide      |
 | entry tile      | The tile behind the door, where visitors appear    | door position      |

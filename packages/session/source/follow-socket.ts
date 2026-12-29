@@ -3,7 +3,7 @@ import type { EarlySocket } from './open-socket.ts';
 import { probeHotel } from './probe-hotel.ts';
 import { watchSilence } from './watch-silence.ts';
 
-type SocketEnding = 'silent' | 'ended' | 'unreachable';
+import type { SocketEnding } from './session-ending.ts';
 
 interface SocketListeners {
   readonly onMessage: (chunk: ArrayBuffer) => void;

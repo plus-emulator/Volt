@@ -35,7 +35,18 @@ import { ShownAnnouncements } from './shown-announcements.tsx';
 const ArenaScreen = lazy(() => import('../arena-screen/arena-screen.tsx'), { export: 'ArenaScreen' });
 const HotelView = lazy(() => import('../hotel-view/hotel-view.tsx'), { export: 'HotelView' });
 
-export type ConnectionStatus = 'connecting' | 'signedIn' | 'refused' | 'silent' | 'ended' | 'unreachable';
+export type ConnectionStatus =
+  | 'connecting'
+  | 'signedIn'
+  | 'refused'
+  | 'silent'
+  | 'ended'
+  | 'unreachable'
+  | 'banned'
+  | 'elsewhere'
+  | 'idle'
+  | 'closed'
+  | 'maintenance';
 
 export interface HotelControls extends RoomControls {
   readonly announcements: AnnouncementControls;
@@ -79,6 +90,17 @@ const CONNECTION_MESSAGES: Readonly<Record<ConnectionStatus, ConnectionMessage>>
   unreachable: {
     title: 'The hotel cannot be reached',
     explanation: 'It may be restarting. Open the hotel from the website again in a few minutes.',
+  },
+  banned: { title: 'You were banned', explanation: 'You cannot play in the hotel until the ban ends.' },
+  elsewhere: {
+    title: 'You signed in somewhere else',
+    explanation: 'The hotel is open in another window. To play here, open the hotel from the website again.',
+  },
+  idle: { title: 'You were away too long', explanation: 'To play again, open the hotel from the website.' },
+  closed: { title: 'The hotel is closed', explanation: 'Open the hotel from the website again when it opens.' },
+  maintenance: {
+    title: 'Maintenance break',
+    explanation: 'The hotel is closed for maintenance. Open the hotel from the website again in a few minutes.',
   },
 };
 

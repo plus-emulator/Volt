@@ -40,6 +40,7 @@ import { ProfileCommands } from './profile-commands.ts';
 import { ProgressCommands } from './progress-commands.ts';
 import { RoomReputationCommands } from './room-reputation-commands.ts';
 import { SafetyCommands } from './safety-commands.ts';
+import { SessionEnding, type SessionStatus } from './session-ending.ts';
 import { ShopCommands } from './shop-commands.ts';
 import { SnowstormCommands } from './snowstorm-commands.ts';
 import { StaffCommands } from './staff-commands.ts';
@@ -47,8 +48,6 @@ import { TradeCommands } from './trade-commands.ts';
 import { WiredCommands } from './wired-commands.ts';
 
 const LONGEST_ARRIVAL_MILLISECONDS = 30_000;
-
-export type SessionStatus = 'connecting' | 'signedIn' | 'refused' | 'silent' | 'ended' | 'unreachable';
 
 interface SessionOptions {
   readonly earlySocket: EarlySocket;
@@ -86,12 +85,13 @@ export class HotelSession {
   readonly #options: SessionOptions;
   readonly #socket: WebSocket;
   readonly #packets = new PacketStream();
-  #status: SessionStatus = 'connecting';
+  readonly #ending: SessionEnding;
   #isArriving = true;
 
   constructor(options: SessionOptions) {
     this.#options = options;
     this.#socket = options.earlySocket.socket;
+    this.#ending = new SessionEnding(options.onStatusChange);
     const send: PacketSender = (packet) => this.#socket.send(packet);
     this.avatar = new AvatarCommands(options.world.player, send);
     this.belongings = new BelongingsCommands(options.world, send);
@@ -120,7 +120,7 @@ export class HotelSession {
     this.wired = new WiredCommands(options.world, send);
     followSocket(options.earlySocket, {
       onMessage: (chunk) => this.#receive(chunk),
-      onEnd: (ending) => this.#changeStatus(ending === 'ended' && this.#isArriving ? 'refused' : ending),
+      onEnd: (ending) => this.#ending.endSocket(ending, this.#isArriving),
     });
     setTimeout(() => {
       if (this.#isArriving) this.disconnect();
@@ -187,7 +187,7 @@ export class HotelSession {
   #handle(packet: IncomingPacket): void {
     if (packet.kind === 'ping') this.#socket.send(encodePong());
     else if (packet.kind === 'loginAccepted') this.#welcome();
-    else if (packet.kind === 'loginRefused') this.#changeStatus('refused');
+    else if (packet.kind === 'loginRefused') this.#ending.endWithReason(packet.reason, this.#isArriving);
     else if (packet.kind === 'inventoryOutdated') this.#refreshInventory();
     else if (packet.kind === 'catalogueChanged') this.#refreshCatalogue();
     else if (packet.kind === 'roomForwarded' || packet.kind === 'roomCreated') this.enterRoom(packet.roomId);
@@ -195,6 +195,7 @@ export class HotelSession {
   }
 
   #apply(packet: IncomingPacket): void {
+    if (packet.kind === 'maintenanceAnnounced') this.#ending.announceMaintenance(packet.isUnderMaintenance);
     if (packet.kind === 'doorOpened') this.#enterOpenedRoom(packet);
     if (packet.kind === 'pluginMessageReceived') this.#options.world.pluginMessages.receive(packet);
     if (packet.kind === 'homeRoomChosen') this.#arrive(packet.homeRoomId);
@@ -213,7 +214,7 @@ export class HotelSession {
     if (!this.#isArriving) return;
     this.#isArriving = false;
     if (this.#options.firstRoomId === 0 && homeRoomId > 0) this.enterRoom(homeRoomId);
-    this.#changeStatus('signedIn');
+    this.#ending.change('signedIn');
   }
 
   #enterOpenedRoom({ playerName, roomId }: DoorOpenedPacket): void {
@@ -233,11 +234,5 @@ export class HotelSession {
   #refreshCatalogue(): void {
     if (this.#options.world.catalogue.nodes) this.shop.catalogue.request();
     if (this.#options.world.warehouse.stock.nodes) this.shop.warehouse.request();
-  }
-
-  #changeStatus(status: SessionStatus): void {
-    if (this.#status === 'refused') return;
-    this.#status = status;
-    this.#options.onStatusChange(status);
   }
 }
