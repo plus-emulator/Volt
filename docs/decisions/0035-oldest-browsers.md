@@ -25,3 +25,9 @@ These features came to the last of the three browsers after December 2024. The v
 - An audio context may start only shortly after a click. We create it in the click and hand it to the sound package, which may arrive later.
 - Safari ends a composition before it reports the Enter that ended it, so `isComposing` is false. Only the key code 229 tells that Enter apart, although `keyCode` is deprecated.
 - A stream from a blob costs more than inflating the art. We give the bytes to the inflater directly.
+
+## A fault of WebKit on Linux that we leave alone
+
+On 5 of 90 fresh pages, WebKit on Linux showed a furniture preview without art and put that art into the room. Our calls are right on those pages. WebKit paints an image of the page while the graphics context of a room is current, which changes the active texture unit behind the back of ANGLE, the library that runs WebGL there. ANGLE then sends the uploads of the preview to the atlas of the room.
+
+It needs Skia and OpenGL. Safari uses neither, so we expect no fault there, but nobody has checked it on a device. Binding the texture again before each upload does not prevent it, because ANGLE skips a binding that it believes is in place.
