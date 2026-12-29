@@ -9,7 +9,6 @@ import { followSource } from '../follow-source.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
-import type { RoomView } from '../room-view.ts';
 import styles from './club-center.module.css';
 import { PaydayNote } from './payday-note.tsx';
 
@@ -25,7 +24,6 @@ const BENEFITS = [
 interface ClubCenterProps {
   readonly controls: Pick<CatalogueControls, 'club' | 'links' | 'locateImage'>;
   readonly player: Player;
-  readonly loadFigureImage: RoomView['loadFigureImage'];
   readonly onClose: () => void;
 }
 
@@ -42,7 +40,6 @@ const describeStatus = (membership: Membership | undefined): readonly [string, s
 interface ClubCoverProps {
   readonly isMember: boolean;
   readonly figure: string;
-  readonly loadFigureImage: RoomView['loadFigureImage'];
   readonly onBuy: () => void;
 }
 
@@ -57,7 +54,7 @@ const ClubCover = (props: ClubCoverProps) => (
       </PushButton>
     </span>
     <span class={styles['figure']}>
-      <FigureImage avatar={{ kind: 'player', figure: props.figure }} loadFigureImage={props.loadFigureImage} />
+      <FigureImage avatar={{ kind: 'player', figure: props.figure }} />
     </span>
   </header>
 );
@@ -94,7 +91,6 @@ export const ClubCenter = (props: ClubCenterProps) => {
         <ClubCover
           isMember={isMember()}
           figure={figure()}
-          loadFigureImage={props.loadFigureImage}
           onBuy={() => props.controls.links.follow(`catalog/open/${CLUB_PAGE_LINK}`)}
         />
         <section class={styles['status']}>

@@ -21,11 +21,7 @@ interface OwnMenuProps extends PanelToggles {
 export const OwnMenu = (props: OwnMenuProps) => {
   const ownId = () => props.player.details?.id ?? 0;
   return (
-    <MeMenu
-      player={props.player}
-      count={<GroupsCount controls={props.groups} />}
-      loadPortrait={props.view.loadPortrait}
-    >
+    <MeMenu player={props.player} count={<GroupsCount controls={props.groups} />}>
       {(menuId) => (
         <>
           <IconChoice menuId={menuId} icon="profile" title="Profile" onPress={() => props.profile.open(ownId())} />

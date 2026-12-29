@@ -12,7 +12,6 @@ import type { MusicControls } from './music-controls.ts';
 import type { ProductPreviewOpener } from './product-preview.ts';
 import type { RecyclerControls } from './recycler-controls.ts';
 import type { RoomEventControls } from './room-event-controls.ts';
-import type { RoomView } from './room-view.ts';
 import type { TargetedOfferControls } from './targeted-offer-controls.ts';
 
 export interface OfferDescription {
@@ -71,7 +70,6 @@ export interface CatalogueControls {
   readonly requestBreeds: (productCode: string) => void;
   readonly checkPetName: (name: string) => void;
   readonly loadPetNames: () => Promise<PetNames>;
-  readonly loadFigureImage: RoomView['loadFigureImage'];
   readonly redeemVoucher: (code: string) => void;
   readonly loadOfferDescriber: () => Promise<OfferDescriber>;
   readonly loadOfferTitles: () => Promise<readonly OfferTitle[]>;

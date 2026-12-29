@@ -2,7 +2,6 @@ import type { Friend, FriendCategory } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
 import { followUnreadCounts } from '../follow-unread-counts.ts';
 import type { FriendsControls } from '../friends-controls.ts';
-import type { RoomView } from '../room-view.ts';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { arrangeFriends, findCategoryIds, OFFLINE_CATEGORY } from './arrange-friends.ts';
 import { FriendListEntry } from './friend-list-entry.tsx';
@@ -15,7 +14,6 @@ interface FriendListProps {
   readonly controls: FriendsControls;
   readonly categories: readonly FriendCategory[];
   readonly friendsById: ReadonlyMap<number, Friend>;
-  readonly loadPortrait: RoomView['loadPortrait'];
   readonly onOpenProfile: (accountId: number) => void;
 }
 

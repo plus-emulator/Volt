@@ -1,6 +1,7 @@
 import type { Avatar, HolderReference } from '@volt/world';
-import { createMemo, Loading, Show } from 'solid-js';
+import { createMemo, Loading, Show, useContext } from 'solid-js';
 import { PaintedImage } from '../painted-image/painted-image.tsx';
+import { PainterProvider } from '../painters.ts';
 import type { RoomControls } from '../room-controls.ts';
 import styles from './speech-card.module.css';
 
@@ -9,8 +10,9 @@ interface SpeakerSignProps {
   readonly controls: RoomControls;
 }
 
-const AvatarSign = (props: { readonly avatar: Avatar; readonly view: RoomControls['view'] }) => {
-  const portrait = createMemo(() => props.view.loadPortrait(props.avatar));
+const AvatarSign = (props: { readonly avatar: Avatar }) => {
+  const { loadPortrait } = useContext(PainterProvider);
+  const portrait = createMemo(() => loadPortrait(props.avatar));
   return (
     <>
       <span class={styles['face']}>
@@ -50,7 +52,7 @@ export const SpeakerSign = (props: SpeakerSignProps) => {
   return (
     <Loading>
       <Show when={avatar()} fallback={<FurnitureSign {...props} />}>
-        {(shown) => <AvatarSign avatar={shown()} view={props.controls.view} />}
+        {(shown) => <AvatarSign avatar={shown()} />}
       </Show>
     </Loading>
   );

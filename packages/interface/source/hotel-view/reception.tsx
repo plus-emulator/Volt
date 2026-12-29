@@ -3,12 +3,10 @@ import { Loading } from 'solid-js';
 import { FigureImage } from '../figure-image/figure-image.tsx';
 import { followSource } from '../follow-source.ts';
 import type { HotelNewsControls } from '../hotel-news-controls.ts';
-import type { RoomView } from '../room-view.ts';
 import styles from './reception.module.css';
 
 interface ReceptionProps {
   readonly player: Player;
-  readonly loadFigureImage: RoomView['loadFigureImage'];
   readonly locateImage: HotelNewsControls['locateImage'];
 }
 
@@ -22,7 +20,7 @@ export const Reception = (props: ReceptionProps) => {
       <img class={styles['logo']} src={locate('logo')} alt="" />
       <div class={styles['avatar']}>
         <Loading>
-          <FigureImage avatar={{ kind: 'player', figure: figure() }} loadFigureImage={props.loadFigureImage} />
+          <FigureImage avatar={{ kind: 'player', figure: figure() }} />
         </Loading>
       </div>
     </div>

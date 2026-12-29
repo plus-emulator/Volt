@@ -13,7 +13,7 @@ interface RankedRowProps {
 }
 
 export const RankedRow = (props: RankedRowProps) => {
-  const { groups, loadPortrait, player, profile } = props.controls;
+  const { groups, player, profile } = props.controls;
   const isGroup = () => props.scope === 'groups';
   const isOwn = () => !isGroup() && props.entry.id === player.details?.id;
   const open = (): void => {
@@ -23,13 +23,8 @@ export const RankedRow = (props: RankedRowProps) => {
   return (
     <RankedButton rank={props.entry.rank} isOwn={isOwn()} onPress={open}>
       <span class={styles['picture']}>
-        <Show
-          when={isGroup()}
-          fallback={
-            <SpeakerFace speaker={{ figure: props.entry.figure, kind: 'player' }} loadPortrait={loadPortrait} />
-          }
-        >
-          <GroupBadgeImage code={props.entry.figure} loadBadgeImage={groups.loadBadgeImage} />
+        <Show when={isGroup()} fallback={<SpeakerFace speaker={{ figure: props.entry.figure, kind: 'player' }} />}>
+          <GroupBadgeImage code={props.entry.figure} />
         </Show>
       </span>
       <span class={styles['name']}>{props.entry.name}</span>

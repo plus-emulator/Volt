@@ -6,7 +6,6 @@ import { GroupBadgeButton } from '../group-badge-button/group-badge-button.tsx';
 import type { PeopleControls } from '../people-controls.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import { RelationshipList } from '../relationship-list/relationship-list.tsx';
-import type { RoomView } from '../room-view.ts';
 import { SelectionCard } from '../selection-card/selection-card.tsx';
 import styles from './avatar-card.module.css';
 import { AvatarFacts } from './avatar-facts.tsx';
@@ -17,7 +16,6 @@ interface AvatarCardProps {
   readonly target: Avatar;
   readonly isOwnAvatar: boolean;
   readonly people: PeopleControls;
-  readonly loadFigureImage: RoomView['loadFigureImage'];
   readonly onClose: () => void;
 }
 
@@ -38,7 +36,7 @@ export const AvatarCard = (props: AvatarCardProps) => {
       <div class={styles['looks']}>
         <button class={styles['portrait']} type="button" aria-label="Open profile" onClick={openProfile}>
           <Loading>
-            <FigureImage avatar={props.target} loadFigureImage={props.loadFigureImage} />
+            <FigureImage avatar={props.target} />
           </Loading>
         </button>
         <div class={styles['badges']}>

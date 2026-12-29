@@ -36,12 +36,7 @@ export const ProfilePanel = (props: ProfilePanelProps) => {
         </Show>
         <div class={styles['person']}>
           <section class={styles['self']}>
-            <ProfileIdentity
-              shown={props.shown}
-              isOwnProfile={isOwnProfile()}
-              people={props.people}
-              loadFigureImage={props.view.loadFigureImage}
-            />
+            <ProfileIdentity shown={props.shown} isOwnProfile={isOwnProfile()} people={props.people} />
             <div class={styles['badges']}>
               <BadgeRow accountId={props.shown.accountId} controls={props.people.badges} />
             </div>
@@ -52,7 +47,6 @@ export const ProfilePanel = (props: ProfilePanelProps) => {
               friendCount={props.shown.friendCount}
               isOwnProfile={isOwnProfile()}
               controls={props.people.profile}
-              loadPortrait={props.view.loadPortrait}
               onMeetPlayers={props.people.friends.meetPlayers}
             />
           </section>

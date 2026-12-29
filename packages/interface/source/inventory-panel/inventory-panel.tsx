@@ -15,7 +15,6 @@ import type { MusicControls } from '../music-controls.ts';
 import type { NewThingsControls } from '../new-things-controls.ts';
 import { NewThingsCount } from '../new-things-count/new-things-count.tsx';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
-import type { RoomView } from '../room-view.ts';
 import type { FurnitureStack } from '../stack-furniture.ts';
 import { CompanionBrowser } from './companion-browser.tsx';
 import { FurnitureSection } from './furniture-section.tsx';
@@ -30,7 +29,6 @@ interface InventoryPanelProps {
   readonly music: MusicControls;
   readonly newThings: NewThingsControls;
   readonly room: Room;
-  readonly loadFigureImage: RoomView['loadFigureImage'];
   readonly canBuild: boolean;
   readonly wantedSection: string | undefined;
   readonly openPreview: ProductPreviewOpener;

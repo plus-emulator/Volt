@@ -1,14 +1,12 @@
 import type { Snowstorm } from '@volt/world';
 import { createSignal, For } from 'solid-js';
 import { followSource } from '../follow-source.ts';
-import type { RoomView } from '../room-view.ts';
 import { SpeakerFace } from '../speaker-face/speaker-face.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import styles from './arena-chat.module.css';
 
 interface ArenaChatProps {
   readonly snowstorm: Snowstorm;
-  readonly loadPortrait: RoomView['loadPortrait'];
   readonly onSay: (text: string) => void;
 }
 
@@ -29,10 +27,7 @@ export const ArenaChat = (props: ArenaChatProps) => {
           {(speech) => (
             <li class={styles['speech']} data-team={speech.speaker.team}>
               <span class={styles['face']}>
-                <SpeakerFace
-                  speaker={{ figure: speech.speaker.figure, kind: 'player' }}
-                  loadPortrait={props.loadPortrait}
-                />
+                <SpeakerFace speaker={{ figure: speech.speaker.figure, kind: 'player' }} />
               </span>
               <span>
                 <b>{speech.speaker.name}:</b> {speech.text}

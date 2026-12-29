@@ -18,7 +18,7 @@ interface ProfileGroupDetailsProps {
 export const ProfileGroupDetails = (props: ProfileGroupDetailsProps) => (
   <article class={styles['group']}>
     <span class={styles['logo']}>
-      <GroupBadgeImage code={props.details.badge} loadBadgeImage={props.controls.loadBadgeImage} />
+      <GroupBadgeImage code={props.details.badge} />
     </span>
     <div class={styles['heading']}>
       <b>{props.details.name}</b>

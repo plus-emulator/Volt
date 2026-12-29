@@ -2,7 +2,6 @@ import type { Avatar, PetCondition } from '@volt/world';
 import { createEffect, Loading, Show } from 'solid-js';
 import type { CompanionControls } from '../companion-controls.ts';
 import { FigureImage } from '../figure-image/figure-image.tsx';
-import type { RoomView } from '../room-view.ts';
 import { followCondition } from './follow-condition.ts';
 import { PetGauges } from './pet-gauges.tsx';
 import { PetStanding } from './pet-standing.tsx';
@@ -13,7 +12,6 @@ interface PetFactsProps {
   readonly pet: Avatar;
   readonly breed: string;
   readonly controls: CompanionControls;
-  readonly loadFigureImage: RoomView['loadFigureImage'];
 }
 
 const countDays = (days: number): string => (days === 1 ? '1 day' : `${days} days`);
@@ -36,7 +34,7 @@ export const PetFacts = (props: PetFactsProps) => {
       <div class={styles['looks']}>
         <span class={styles['picture']}>
           <Loading>
-            <FigureImage avatar={props.pet} loadFigureImage={props.loadFigureImage} />
+            <FigureImage avatar={props.pet} />
           </Loading>
         </span>
         <Show when={condition()}>{(shown) => <PetStanding pet={props.pet} condition={shown()} />}</Show>

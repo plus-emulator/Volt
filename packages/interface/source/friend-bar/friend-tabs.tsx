@@ -3,7 +3,6 @@ import { followSource } from '../follow-source.ts';
 import { followUnreadCounts } from '../follow-unread-counts.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { ProgressControls } from '../progress-controls.ts';
-import type { RoomView } from '../room-view.ts';
 import { FindFriendsTab } from './find-friends-tab.tsx';
 import { FriendTab } from './friend-tab.tsx';
 import styles from './friend-tabs.module.css';
@@ -14,7 +13,6 @@ interface FriendTabsProps {
   readonly capacity: number;
   readonly controls: FriendsControls;
   readonly progress: ProgressControls;
-  readonly loadPortrait: RoomView['loadPortrait'];
   readonly onFindFriends: () => void;
   readonly onOpenProfile: (accountId: number) => void;
 }

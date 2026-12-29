@@ -38,7 +38,7 @@ export const RankingBoard = (props: RankingBoardProps) => {
             onChange={props.onChoose}
           />
         </Show>
-        <RankingTable ranking={props.ranking} loadPortrait={props.loadPortrait} onOpenProfile={props.onOpenProfile} />
+        <RankingTable ranking={props.ranking} onOpenProfile={props.onOpenProfile} />
         <PageTurner pageNumber={props.ranking.pageNumber} pageCount={props.ranking.pageCount} onTurn={props.onTurn} />
       </Show>
     </section>

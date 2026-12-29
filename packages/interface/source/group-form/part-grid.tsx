@@ -1,7 +1,6 @@
 import { type BadgeKit, type BadgePart, type BadgePiece, writePieceCode } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
-import type { GroupControls } from '../group-controls.ts';
 import { IconCell } from '../icon-cell/icon-cell.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import styles from './badge-editor.module.css';
@@ -11,7 +10,6 @@ interface PartGridProps {
   readonly badgeKit: BadgeKit;
   readonly piece: BadgePiece;
   readonly isBase: boolean;
-  readonly loadBadgeImage: GroupControls['loadBadgeImage'];
   readonly onChoose: (partId: number) => void;
 }
 
@@ -36,7 +34,7 @@ export const PartGrid = (props: PartGridProps) => {
               when={writePieceCode(props.badgeKit, { ...props.piece, partId: part().id }, props.isBase)}
               fallback="None"
             >
-              {(code) => <GroupBadgeImage code={code()} loadBadgeImage={props.loadBadgeImage} />}
+              {(code) => <GroupBadgeImage code={code()} />}
             </Show>
           </IconCell>
         )}

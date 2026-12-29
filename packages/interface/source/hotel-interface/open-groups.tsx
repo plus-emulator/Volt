@@ -22,7 +22,6 @@ export const OpenGroups = (props: HotelControls) => {
             controls={props.groups}
             player={props.player}
             friends={props.friends.friends}
-            loadPortrait={props.view.loadPortrait}
             onEnterRoom={props.navigation.enterRoom}
             onOpenProfile={openProfile}
           />

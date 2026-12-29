@@ -24,7 +24,7 @@ export const GroupSummary = (props: GroupSummaryProps) => {
   };
   return (
     <div class={styles['summary']}>
-      <GroupHeader details={props.details} loadBadgeImage={props.controls.loadBadgeImage}>
+      <GroupHeader details={props.details}>
         <Show when={props.details.role === 'owner'}>
           <ArtButton
             icon="group-settings"

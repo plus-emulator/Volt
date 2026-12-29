@@ -19,19 +19,14 @@ interface CompanionCardProps {
 }
 
 const CompanionFacts = (props: CompanionCardProps) => {
-  const { badges, companions, view } = props.controls;
+  const { badges, companions } = props.controls;
   const petNames = createMemo(() => companions.loadPetNames());
   return (
     <Show
       when={props.target.kind === 'pet'}
-      fallback={<BotFacts bot={props.target} loadFigureImage={view.loadFigureImage} locateBadge={badges.locateBadge} />}
+      fallback={<BotFacts bot={props.target} locateBadge={badges.locateBadge} />}
     >
-      <PetFacts
-        pet={props.target}
-        breed={petNames().nameFigure(props.target.figure)}
-        controls={companions}
-        loadFigureImage={view.loadFigureImage}
-      />
+      <PetFacts pet={props.target} breed={petNames().nameFigure(props.target.figure)} controls={companions} />
     </Show>
   );
 };

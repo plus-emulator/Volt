@@ -1,14 +1,12 @@
 import type { RankingColumn, RankingRow } from '@volt/world';
 import { For, Show } from 'solid-js';
 import { PlayerFace } from '../player-face/player-face.tsx';
-import type { RoomView } from '../room-view.ts';
 import styles from './ranking-boards.module.css';
 import { writeRankingFact } from './write-ranking-fact.ts';
 
 interface RankingRowCellsProps {
   readonly row: RankingRow;
   readonly columns: readonly RankingColumn[];
-  readonly loadPortrait: RoomView['loadPortrait'];
   readonly onOpenProfile: (accountId: number) => void;
 }
 
@@ -21,7 +19,7 @@ const RankedPlayer = (props: Omit<RankingRowCellsProps, 'columns'>) => (
       onClick={() => props.onOpenProfile(props.row.accountId)}
     >
       <span class={styles['face']}>
-        <PlayerFace figure={props.row.figure} loadPortrait={props.loadPortrait} />
+        <PlayerFace figure={props.row.figure} />
       </span>
       <span class={styles['name']}>{props.row.name}</span>
     </button>

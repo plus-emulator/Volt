@@ -17,9 +17,7 @@ export const GroupLink = (props: GroupLinkProps) => (
     aria-label={`Group ${props.group.name}`}
     onClick={() => props.controls.commands.open(props.group.id)}
   >
-    <Show when={props.group.badge}>
-      {(badge) => <GroupBadgeImage code={badge()} loadBadgeImage={props.controls.loadBadgeImage} />}
-    </Show>
+    <Show when={props.group.badge}>{(badge) => <GroupBadgeImage code={badge()} />}</Show>
     <span class={styles['words']}>
       <b class={styles['name']}>{props.group.name}</b>
       <Show when={props.note}>

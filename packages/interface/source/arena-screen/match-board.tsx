@@ -23,7 +23,7 @@ export const MatchBoard = (props: MatchBoardProps) => {
         {(own) => (
           <>
             <SnowballRack count={own().snowballCount} isMaking={own().isMaking} onHold={props.arena.holdSnowball} />
-            <OwnScore own={own()} player={props.controls.player} loadPortrait={props.controls.loadPortrait} />
+            <OwnScore own={own()} player={props.controls.player} />
           </>
         )}
       </Show>

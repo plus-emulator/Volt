@@ -11,7 +11,7 @@ import { GroupLookPreview } from './group-look-preview.tsx';
 interface GroupFormProps {
   readonly draft: GroupDraft;
   readonly page: GroupFormPage;
-  readonly controls: Pick<GroupControls, 'loadBadgeImage' | 'loadBadgeKit'>;
+  readonly controls: Pick<GroupControls, 'loadBadgeKit'>;
   readonly roomField?: SolidElement;
   readonly children: SolidElement;
   readonly onChange: (change: Partial<GroupDraft>) => void;
@@ -21,7 +21,7 @@ export const GroupForm = (props: GroupFormProps) => {
   const badgeKit = createMemo(() => props.controls.loadBadgeKit());
   return (
     <div class={styles['form']}>
-      <GroupLookPreview badgeKit={badgeKit()} draft={props.draft} loadBadgeImage={props.controls.loadBadgeImage} />
+      <GroupLookPreview badgeKit={badgeKit()} draft={props.draft} />
       <div class={styles['fields']}>
         <Switch fallback={props.children}>
           <Match when={props.page === 'identity'}>
@@ -32,7 +32,6 @@ export const GroupForm = (props: GroupFormProps) => {
             <BadgeEditor
               badgeKit={badgeKit()}
               pieces={props.draft.badgePieces}
-              loadBadgeImage={props.controls.loadBadgeImage}
               onChange={(badgePieces) => props.onChange({ badgePieces })}
             />
           </Match>

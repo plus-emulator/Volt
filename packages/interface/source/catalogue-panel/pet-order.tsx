@@ -29,7 +29,7 @@ const PetColors = (props: ColorChoiceProps) => (
 );
 
 const BreedOrder = (props: BreedOrderProps) => {
-  const { loadFigureImage, loadPetNames } = props.controls;
+  const { loadPetNames } = props.controls;
   const petNames = createMemo(() => loadPetNames());
   const [breed, setBreed] = createSignal(() => props.firstBreed);
   const colors = createMemo(() => listPetColors(breed().typeId));
@@ -59,12 +59,7 @@ const BreedOrder = (props: BreedOrderProps) => {
         controls={props.controls}
       />
       <div class={styles['breeds']}>
-        <FigureGrid
-          figures={figures()}
-          selectedId={breed().paletteNumber}
-          loadFigureImage={loadFigureImage}
-          onSelect={chooseBreed}
-        />
+        <FigureGrid figures={figures()} selectedId={breed().paletteNumber} onSelect={chooseBreed} />
       </div>
       <PetColors options={colors()} chosenCode={color()} onChoose={setColor} />
       <PetPurchaseBar

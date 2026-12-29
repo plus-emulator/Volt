@@ -1,14 +1,17 @@
+import { useContext } from 'solid-js';
 import { LoadedImage } from '../painted-image/painted-image.tsx';
-import type { RoomView } from '../room-view.ts';
+import { PainterProvider } from '../painters.ts';
 
 interface PlayerFaceProps {
   readonly figure: string;
-  readonly loadPortrait: RoomView['loadPortrait'];
 }
 
-export const PlayerFace = (props: PlayerFaceProps) => (
-  <LoadedImage
-    source={props.figure}
-    load={async (figure) => (await props.loadPortrait({ kind: 'player', figure }))?.face}
-  />
-);
+export const PlayerFace = (props: PlayerFaceProps) => {
+  const { loadPortrait } = useContext(PainterProvider);
+  return (
+    <LoadedImage
+      source={props.figure}
+      load={async (figure) => (await loadPortrait({ kind: 'player', figure }))?.face}
+    />
+  );
+};

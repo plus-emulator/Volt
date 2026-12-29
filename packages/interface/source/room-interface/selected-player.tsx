@@ -19,7 +19,6 @@ export const SelectedPlayer = (props: SelectedPlayerProps) => {
         target={props.target}
         isOwnAvatar={isOwnAvatar()}
         people={props.controls}
-        loadFigureImage={view.loadFigureImage}
         onClose={selection.deselect}
       />
       <Show

@@ -39,7 +39,6 @@ export const OpenFriends = (props: OpenFriendsProps) => {
         <FriendsPanel
           controls={props.friends}
           openSection={props.panels.friendsSection()}
-          loadPortrait={props.view.loadPortrait}
           onOpenSection={props.panels.openFriendsSection}
           onOpenProfile={props.profile.open}
           onClose={() => props.panels.toggle('friends')}
@@ -55,7 +54,6 @@ export const OpenFriends = (props: OpenFriendsProps) => {
               contributions={props.contributions}
               habbicons={props.habbicons}
               player={props.player}
-              loadPortrait={props.view.loadPortrait}
               onOpenProfile={props.profile.open}
               onReport={report}
             />

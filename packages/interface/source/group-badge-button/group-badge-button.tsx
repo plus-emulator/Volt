@@ -12,7 +12,7 @@ interface GroupBadgeButtonProps {
 }
 
 export const GroupBadgeButton = (props: GroupBadgeButtonProps) => {
-  const { commands, groups, loadBadgeImage } = props.controls;
+  const { commands, groups } = props.controls;
   const badges = followSource(groups, ({ badgesByGroupId }) => badgesByGroupId);
   createEffect(
     () => props.groupId,
@@ -28,9 +28,7 @@ export const GroupBadgeButton = (props: GroupBadgeButtonProps) => {
       aria-label={props.title}
       onClick={() => commands.open(props.groupId)}
     >
-      <Show when={badges().get(props.groupId)}>
-        {(code) => <GroupBadgeImage code={code()} loadBadgeImage={loadBadgeImage} />}
-      </Show>
+      <Show when={badges().get(props.groupId)}>{(code) => <GroupBadgeImage code={code()} />}</Show>
       {props.children}
     </button>
   );

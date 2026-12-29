@@ -1,6 +1,5 @@
 import { type Habbicon, isOwnedHabbicon } from '@volt/world';
 import { Show } from 'solid-js';
-import type { HabbiconControls } from '../habbicon-controls.ts';
 import { HabbiconImage } from '../habbicon-image/habbicon-image.tsx';
 import { IconCell } from '../icon-cell/icon-cell.tsx';
 import styles from './habbicon-panel.module.css';
@@ -10,7 +9,6 @@ interface HabbiconCellProps {
   readonly title: string;
   readonly isNew: boolean;
   readonly isSelected: boolean;
-  readonly loadImage: HabbiconControls['loadImage'];
   readonly onSelect: () => void;
 }
 
@@ -25,7 +23,7 @@ export const HabbiconCell = (props: HabbiconCellProps) => (
     onSelect={props.onSelect}
   >
     <span class={!isOwnedHabbicon(props.habbicon) && styles['missing']}>
-      <HabbiconImage habbiconId={props.habbicon.id} loadImage={props.loadImage} />
+      <HabbiconImage habbiconId={props.habbicon.id} />
     </span>
     <Show when={SIGNS[props.habbicon.state]}>{(sign) => <span class={styles['sign']}>{sign()}</span>}</Show>
   </IconCell>

@@ -40,7 +40,6 @@ export const HabbiconSetPage = (props: HabbiconSetPageProps) => {
                 title={findTitle(habbicon().id)}
                 isNew={props.newIds.has(habbicon().id)}
                 isSelected={selectedId() === habbicon().id}
-                loadImage={props.controls.loadImage}
                 onSelect={() => setSelectedId(habbicon().id)}
               />
             )}

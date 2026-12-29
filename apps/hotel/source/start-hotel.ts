@@ -13,6 +13,7 @@ import { createHotelWorld } from './hotel-world.ts';
 import { keepLoaded } from './keep-loaded.ts';
 import { openPlugins } from './open-plugins.ts';
 import { openSounds } from './open-sounds.ts';
+import { RoomArt } from './room-art.ts';
 import { createRoomStage } from './room-stage.ts';
 
 const createDescriberLoader = ({ assetUrl, furnitureIconUrl }: HotelSettings, names: Promise<FurnitureNames>) =>
@@ -53,12 +54,14 @@ export const startHotel = async (container: Element, { earlySocket, loader, sett
   const artSources = createArtSources({ settings, groups: world.groups, loader, names, session });
   const figure = createFigureControls({ ...world, session, artSources });
   const contributions = createContributions();
-  const stage = createRoomStage({ ...world, contributions, session, artSources, figure, loadDescriber });
+  const art = new RoomArt(artSources);
+  const stage = createRoomStage({ ...world, art, contributions, session, artSources, figure, loadDescriber });
   const chatField = new ChatField();
   const controls = createHotelControls({
     world,
     session,
     settings,
+    art,
     artSources,
     figure,
     stage,

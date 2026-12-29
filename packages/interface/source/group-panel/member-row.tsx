@@ -36,7 +36,6 @@ export const MemberRow = (props: MemberRowProps) => {
           figure={props.member.figure}
           note={describeMember(props.member)}
           isOnline={true}
-          loadPortrait={props.loadPortrait}
         />
       </button>
       <Show when={ROLE_ICONS[props.member.role]}>{(icon) => <ArtIcon name={icon().name} title={icon().title} />}</Show>

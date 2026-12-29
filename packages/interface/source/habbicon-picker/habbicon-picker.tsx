@@ -24,7 +24,7 @@ const describeNothing = (habbicons: Habbicons): string => {
 };
 
 export const HabbiconPicker = (props: HabbiconPickerProps) => {
-  const { commands, habbicons, loadImage, loadTitles, openCollection } = props.controls;
+  const { commands, habbicons, loadTitles, openCollection } = props.controls;
   const emptyText = followSource(habbicons, describeNothing);
   const own = followSource(habbicons, listOwnHabbicons);
   const titles = createMemo(loadTitles);
@@ -61,7 +61,7 @@ export const HabbiconPicker = (props: HabbiconPickerProps) => {
                 isSelected={false}
                 onSelect={() => choose(habbicon().id)}
               >
-                <HabbiconImage habbiconId={habbicon().id} loadImage={loadImage} />
+                <HabbiconImage habbiconId={habbicon().id} />
               </IconCell>
             )}
           </VirtualGrid>

@@ -6,13 +6,11 @@ import { FigureImage } from '../figure-image/figure-image.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
-import type { RoomView } from '../room-view.ts';
 import styles from './gift-panel.module.css';
 
 interface GiftPanelProps {
   readonly gift: GiftContent;
   readonly controls: ContentsControls;
-  readonly loadFigureImage: RoomView['loadFigureImage'];
 }
 
 export const GiftPanel = (props: GiftPanelProps) => {
@@ -35,7 +33,7 @@ export const GiftPanel = (props: GiftPanelProps) => {
           <Show when={props.gift.senderFigure}>
             {(figure) => (
               <Loading>
-                <FigureImage avatar={{ figure: figure(), kind: 'player' }} loadFigureImage={props.loadFigureImage} />
+                <FigureImage avatar={{ figure: figure(), kind: 'player' }} />
               </Loading>
             )}
           </Show>

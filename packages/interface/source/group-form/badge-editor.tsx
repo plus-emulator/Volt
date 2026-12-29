@@ -1,6 +1,5 @@
 import type { BadgeKit, BadgePiece } from '@volt/world';
 import { createMemo, createSignal, For, Show } from 'solid-js';
-import type { GroupControls } from '../group-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import styles from './badge-editor.module.css';
 import { BadgePieceRow } from './badge-piece-row.tsx';
@@ -10,7 +9,6 @@ import { PartGrid } from './part-grid.tsx';
 interface BadgeEditorProps {
   readonly badgeKit: BadgeKit;
   readonly pieces: readonly BadgePiece[];
-  readonly loadBadgeImage: GroupControls['loadBadgeImage'];
   readonly onChange: (pieces: readonly BadgePiece[]) => void;
 }
 
@@ -39,7 +37,6 @@ export const BadgeEditor = (props: BadgeEditorProps) => {
                 badgeKit={props.badgeKit}
                 piece={findPiece(index())}
                 isBase={index() === BASE_INDEX}
-                loadBadgeImage={props.loadBadgeImage}
                 onPickPart={() => setPickedPiece({ index: index() })}
                 onChange={(part) => change(index(), part)}
               />
@@ -58,7 +55,6 @@ export const BadgeEditor = (props: BadgeEditorProps) => {
             badgeKit={props.badgeKit}
             piece={findPiece(picked().index)}
             isBase={picked().index === BASE_INDEX}
-            loadBadgeImage={props.loadBadgeImage}
             onChoose={(partId) => pickPart(picked().index, partId)}
           />
         </>

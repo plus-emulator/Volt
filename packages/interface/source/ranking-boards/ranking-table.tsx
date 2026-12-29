@@ -1,12 +1,10 @@
 import { listRankingRows, type ShownRanking } from '@volt/world';
 import { For } from 'solid-js';
-import type { RoomView } from '../room-view.ts';
 import styles from './ranking-boards.module.css';
 import { RankingRowCells } from './ranking-row-cells.tsx';
 
 export interface RankingTableProps {
   readonly ranking: ShownRanking;
-  readonly loadPortrait: RoomView['loadPortrait'];
   readonly onOpenProfile: (accountId: number) => void;
 }
 
@@ -30,14 +28,7 @@ export const RankingTable = (props: RankingTableProps) => (
       </thead>
       <tbody>
         <For each={listRankingRows(props.ranking)}>
-          {(row) => (
-            <RankingRowCells
-              row={row}
-              columns={props.ranking.columns}
-              loadPortrait={props.loadPortrait}
-              onOpenProfile={props.onOpenProfile}
-            />
-          )}
+          {(row) => <RankingRowCells row={row} columns={props.ranking.columns} onOpenProfile={props.onOpenProfile} />}
         </For>
       </tbody>
     </table>

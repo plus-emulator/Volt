@@ -3,7 +3,6 @@ import { createSignal, For, Show } from 'solid-js';
 import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import type { ProfileControls } from '../profile-controls.ts';
 import { followRelationships } from '../relationship-list/follow-relationships.ts';
-import type { RoomView } from '../room-view.ts';
 import { ProfileRelationshipRow } from './profile-relationship-row.tsx';
 import styles from './profile-relationships.module.css';
 
@@ -12,7 +11,6 @@ interface ProfileRelationshipsProps {
   readonly friendCount: number;
   readonly isOwnProfile: boolean;
   readonly controls: ProfileControls;
-  readonly loadPortrait: RoomView['loadPortrait'];
   readonly onMeetPlayers: () => void;
 }
 
@@ -38,7 +36,6 @@ export const ProfileRelationships = (props: ProfileRelationshipsProps) => {
               relationship={relationship}
               summary={summaries().find((entry) => entry.relationship === relationship)}
               canAddFriends={props.isOwnProfile}
-              loadPortrait={props.loadPortrait}
               onOpenProfile={props.controls.open}
               onAddFriends={() => setIsAskingToLeave(true)}
             />

@@ -17,7 +17,6 @@ export const OpenForums = (props: OpenForumsProps) => {
       <ForumsPanel
         groups={props.groups}
         player={props.player}
-        loadFigureImage={props.view.loadFigureImage}
         onOpenProfile={props.profile.open}
         onReport={props.safety.reports.start}
       />

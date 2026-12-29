@@ -31,7 +31,7 @@ const hasKind = <Kind extends FurnitureContent['kind']>(
 
 export const ContentPanel = (props: ContentPanelProps) => {
   loadPanelArt('furniture');
-  const { building, contents, room, view } = props.controls;
+  const { building, contents, room } = props.controls;
   const { close } = contents.contents;
   const find = <Kind extends FurnitureContent['kind']>(kind: Kind): ContentOfKind<Kind> | undefined =>
     hasKind(props.content, kind) ? props.content : undefined;
@@ -48,9 +48,7 @@ export const ContentPanel = (props: ContentPanelProps) => {
           {(moodLight) => <MoodLightPanel moodLight={moodLight()} room={room} controls={contents} />}
         </Match>
         <Match when={find('credits')}>{(offer) => <CreditsPanel offer={offer()} controls={contents} />}</Match>
-        <Match when={find('gift')}>
-          {(gift) => <GiftPanel gift={gift()} controls={contents} loadFigureImage={view.loadFigureImage} />}
-        </Match>
+        <Match when={find('gift')}>{(gift) => <GiftPanel gift={gift()} controls={contents} />}</Match>
         <Match when={find('openedGift')}>
           {(gift) => (
             <OpenedGiftPanel gift={gift()} building={building} onGiveBack={contents.giveBack} onClose={close} />

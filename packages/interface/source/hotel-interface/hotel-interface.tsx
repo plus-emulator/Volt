@@ -32,6 +32,7 @@ import { OpenStaffDesk } from './open-staff-desk.tsx';
 import { OpenProfile } from './open-profile.tsx';
 import { OpenAnnouncements } from './open-announcements.tsx';
 import { PanelArtLoader } from '../panel-art.ts';
+import { type Painters, PainterProvider } from '../painters.ts';
 
 const ArenaScreen = lazy(() => import('../arena-screen/arena-screen.tsx'), { export: 'ArenaScreen' });
 const HotelView = lazy(() => import('../hotel-view/hotel-view.tsx'), { export: 'HotelView' });
@@ -61,6 +62,7 @@ export interface HotelControls extends RoomControls {
   readonly news: HotelNewsControls;
   readonly openFloorPreview: FloorPreviewOpener;
   readonly ownership: OwnershipControls;
+  readonly painters: Painters;
   readonly panelRequest: Accessor<PanelRequest | undefined>;
   readonly preferences: PreferenceControls;
   readonly progress: ProgressControls;
@@ -122,12 +124,7 @@ const HotelStage = (props: HotelStageProps) => (
       </Match>
     </Switch>
     <LoadedPanel when={props.visit.phase === 'waitingAtDoor' || props.visit.phase === 'outside'}>
-      <HotelView
-        news={props.news}
-        player={props.player}
-        parts={props.contributions.parts.hotelView}
-        loadFigureImage={props.view.loadFigureImage}
-      />
+      <HotelView news={props.news} player={props.player} parts={props.contributions.parts.hotelView} />
     </LoadedPanel>
   </>
 );
@@ -152,12 +149,7 @@ const SignedInInterface = (props: HotelControls) => {
       <LoadedPanel when={isPlaying()}>
         <ArenaScreen controls={props.snowstorm} />
       </LoadedPanel>
-      <OpenAnnouncements
-        announcements={props.announcements}
-        badges={props.badges}
-        progress={props.progress}
-        loadPortrait={props.view.loadPortrait}
-      />
+      <OpenAnnouncements announcements={props.announcements} badges={props.badges} progress={props.progress} />
     </>
   );
 };
@@ -187,7 +179,9 @@ export const showHotelInterface = (container: Element, controls: HotelControls):
         }}
       >
         <PanelArtLoader value={controls.loadPanelArt}>
-          <HotelInterface {...controls} />
+          <PainterProvider value={controls.painters}>
+            <HotelInterface {...controls} />
+          </PainterProvider>
         </PanelArtLoader>
       </Errored>
     ),

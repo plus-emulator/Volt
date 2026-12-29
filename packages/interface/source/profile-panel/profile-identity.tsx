@@ -6,20 +6,18 @@ import { FigureImage } from '../figure-image/figure-image.tsx';
 import { FriendButton } from '../friend-button/friend-button.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
 import type { PeopleControls } from '../people-controls.ts';
-import type { RoomView } from '../room-view.ts';
 import styles from './profile-panel.module.css';
 
 interface ProfileIdentityProps {
   readonly shown: PlayerProfile;
   readonly isOwnProfile: boolean;
   readonly people: Pick<PeopleControls, 'friends' | 'profile' | 'safety'>;
-  readonly loadFigureImage: RoomView['loadFigureImage'];
 }
 
 export const ProfileIdentity = (props: ProfileIdentityProps) => (
   <div class={styles['identity']}>
     <Loading>
-      <FigureImage avatar={{ figure: props.shown.figure, kind: 'player' }} loadFigureImage={props.loadFigureImage} />
+      <FigureImage avatar={{ figure: props.shown.figure, kind: 'player' }} />
     </Loading>
     <div class={styles['facts']}>
       <strong>{props.shown.name}</strong>

@@ -1,18 +1,21 @@
 import type { Avatar } from '@volt/world';
-import { createMemo } from 'solid-js';
+import { createMemo, useContext } from 'solid-js';
 import { PaintedImage } from '../painted-image/painted-image.tsx';
-import type { RoomView } from '../room-view.ts';
+import { type Painters, PainterProvider } from '../painters.ts';
 import styles from './figure-image.module.css';
 
 interface FigureImageProps {
   readonly avatar: Pick<Avatar, 'figure' | 'kind'>;
-  readonly loadFigureImage: RoomView['loadFigureImage'];
+  readonly loadFigureImage?: Painters['loadFigureImage'];
 }
 
 export const FigureImage = (props: FigureImageProps) => {
+  const painters = useContext(PainterProvider);
   const figure = createMemo(() => props.avatar.figure);
   const kind = createMemo(() => props.avatar.kind);
-  const image = createMemo(() => props.loadFigureImage({ figure: figure(), kind: kind() }));
+  const image = createMemo(() =>
+    (props.loadFigureImage ?? painters.loadFigureImage)({ figure: figure(), kind: kind() }),
+  );
   return (
     <span class={styles['frame']}>
       <PaintedImage image={image()} />

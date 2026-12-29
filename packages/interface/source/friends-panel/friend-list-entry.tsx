@@ -1,7 +1,6 @@
 import type { Friend } from '@volt/world';
 import { Show } from 'solid-js';
 import type { FriendsControls } from '../friends-controls.ts';
-import type { RoomView } from '../room-view.ts';
 import type { FriendEntry, FriendHeading } from './arrange-friends.ts';
 import { FriendGroupHeading } from './friend-group-heading.tsx';
 import { FriendRow } from './friend-row.tsx';
@@ -13,7 +12,6 @@ interface FriendListEntryProps {
   readonly hasCategoryChosen: (categoryId: number) => boolean;
   readonly onChooseCategory: (categoryId: number) => void;
   readonly countUnread: (friendId: number) => number;
-  readonly loadPortrait: RoomView['loadPortrait'];
   readonly onChoose: (friendId: number) => void;
   readonly onFold: (categoryId: number) => void;
   readonly onOpenProfile: (accountId: number) => void;

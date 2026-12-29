@@ -44,7 +44,6 @@ export const RankingSection = (props: SectionProps) => {
                       player={player()}
                       scope={listed().scope}
                       counted={counted()}
-                      loadPortrait={props.loadPortrait}
                       onOpenProfile={props.onOpenProfile}
                     />
                   )}

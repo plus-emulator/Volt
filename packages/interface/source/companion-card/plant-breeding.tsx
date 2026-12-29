@@ -14,7 +14,7 @@ interface PlantBreedingProps {
 }
 
 export const PlantBreeding = (props: PlantBreedingProps) => {
-  const { companions, room, view } = props.controls;
+  const { companions, room } = props.controls;
   const isPartner = (avatar: Avatar): boolean =>
     avatar.canBreed &&
     avatar.roomIndex !== props.plant.roomIndex &&
@@ -42,8 +42,8 @@ export const PlantBreeding = (props: PlantBreedingProps) => {
       <Show when={partner()} fallback={<p>You need a second plant that is fully grown, alive and has not bred yet.</p>}>
         {(shown) => (
           <div class={styles['plants']}>
-            <BreedingPlant plant={props.plant} loadFigureImage={view.loadFigureImage} />
-            <BreedingPlant plant={shown()} loadFigureImage={view.loadFigureImage} />
+            <BreedingPlant plant={props.plant} />
+            <BreedingPlant plant={shown()} />
           </div>
         )}
       </Show>

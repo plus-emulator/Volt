@@ -1,7 +1,6 @@
 import type { Player } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
-import type { RoomView } from '../room-view.ts';
 import type { OwnContestant } from '../snowstorm-controls.ts';
 import { SpeakerFace } from '../speaker-face/speaker-face.tsx';
 import styles from './own-score.module.css';
@@ -9,7 +8,6 @@ import styles from './own-score.module.css';
 interface OwnScoreProps {
   readonly own: OwnContestant;
   readonly player: Player;
-  readonly loadPortrait: RoomView['loadPortrait'];
 }
 
 type Standing = Pick<OwnContestant, 'hitPoints' | 'score'> & { readonly turn: 'gained' | 'hurt' | 'even' };
@@ -34,9 +32,7 @@ export const OwnScore = (props: OwnScoreProps) => {
   return (
     <div class={styles['card']}>
       <span class={styles['face']}>
-        <Show when={figure()}>
-          {(shown) => <SpeakerFace speaker={{ figure: shown(), kind: 'player' }} loadPortrait={props.loadPortrait} />}
-        </Show>
+        <Show when={figure()}>{(shown) => <SpeakerFace speaker={{ figure: shown(), kind: 'player' }} />}</Show>
       </span>
       <span class={styles['energy']} style={{ '--energy': `var(--icon-energy-${standing().hitPoints})` }}>
         {`Energy ${standing().hitPoints} of ${MOST_HIT_POINTS}`}

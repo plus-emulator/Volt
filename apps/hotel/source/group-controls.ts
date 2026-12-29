@@ -2,7 +2,6 @@ import type { GroupControls } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
 import type { Forums, Groups, OpenForum, OpenGroup } from '@volt/world';
 import type { GroupBadgeComposer } from './group-badge-composer.ts';
-import { paintImage } from './paint-image.ts';
 
 interface GroupSources {
   readonly forums: Forums;
@@ -27,5 +26,4 @@ export const createGroupControls = ({
   members: session.community.members,
   forums: { forums, openForum, commands: session.community.forums },
   loadBadgeKit: badgeComposer.loadBadgeKit,
-  loadBadgeImage: async (code) => paintImage(await badgeComposer.compose(code)),
 });

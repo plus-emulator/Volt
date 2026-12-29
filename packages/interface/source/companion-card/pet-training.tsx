@@ -4,13 +4,11 @@ import type { CompanionControls } from '../companion-controls.ts';
 import { FigureImage } from '../figure-image/figure-image.tsx';
 import { followSource } from '../follow-source.ts';
 import { PushButton } from '../push-button/push-button.tsx';
-import type { RoomView } from '../room-view.ts';
 import styles from './pet-training.module.css';
 
 interface PetTrainingProps {
   readonly pet: Avatar;
   readonly controls: CompanionControls;
-  readonly loadFigureImage: RoomView['loadFigureImage'];
   readonly onAsk: (trick: string) => void;
 }
 
@@ -25,7 +23,7 @@ export const PetTraining = (props: PetTrainingProps) => {
       <div class={styles['pet']}>
         <span class={styles['picture']}>
           <Loading>
-            <FigureImage avatar={props.pet} loadFigureImage={props.loadFigureImage} />
+            <FigureImage avatar={props.pet} />
           </Loading>
         </span>
         <strong>{props.pet.name}</strong>

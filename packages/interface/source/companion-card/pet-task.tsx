@@ -22,7 +22,7 @@ const TASK_TITLES: Partial<Record<CompanionTask, string>> = {
 };
 
 export const PetTask = (props: PetTaskProps) => {
-  const { avatar, companions, view } = props.controls;
+  const { avatar, companions } = props.controls;
   const condition = followCondition(companions.companions, () => props.pet.accountId);
   const openTask = () => (props.task === 'breeding' && !condition()?.plant?.canBreed ? undefined : props.task);
   return (
@@ -34,7 +34,6 @@ export const PetTask = (props: PetTaskProps) => {
               <PetTraining
                 pet={props.pet}
                 controls={companions}
-                loadFigureImage={view.loadFigureImage}
                 onAsk={(trick) => avatar.speak(`${props.pet.name} ${trick}`, 'talk')}
               />
             </Match>

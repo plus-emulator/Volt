@@ -23,11 +23,7 @@ export const MessageRow = (props: MessageRowProps) => {
         <MessageCommands {...props} />
       </header>
       <div class={styles['body']}>
-        <MessageAuthor
-          message={props.message}
-          loadFigureImage={props.loadFigureImage}
-          onOpenProfile={props.onOpenProfile}
-        />
+        <MessageAuthor message={props.message} onOpenProfile={props.onOpenProfile} />
         <div class={styles['text']}>
           <Show when={!isVisible()}>
             <p class={styles['line']}>{describeModeration(props.message)}</p>

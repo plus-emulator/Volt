@@ -4,7 +4,6 @@ import { CountBadge } from '../count-badge/count-badge.tsx';
 import { followUnreadCounts } from '../follow-unread-counts.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import { PlayerFace } from '../player-face/player-face.tsx';
-import type { RoomView } from '../room-view.ts';
 import { ScrollRow } from '../scroll-row/scroll-row.tsx';
 import styles from './conversation-faces.module.css';
 
@@ -13,7 +12,6 @@ interface ConversationFacesProps {
   readonly friend: Friend;
   readonly friendIds: readonly number[];
   readonly friendsById: ReadonlyMap<number, Friend>;
-  readonly loadPortrait: RoomView['loadPortrait'];
 }
 
 export const ConversationFaces = (props: ConversationFacesProps) => {
@@ -32,7 +30,7 @@ export const ConversationFaces = (props: ConversationFacesProps) => {
             onClick={() => props.controls.openConversation(friend().id)}
           >
             <span class={[styles['face'], !friend().isOnline && styles['offline']]}>
-              <PlayerFace figure={friend().figure} loadPortrait={props.loadPortrait} />
+              <PlayerFace figure={friend().figure} />
             </span>
             <CountBadge count={countUnread(friend().id)} label="unread messages" />
           </button>

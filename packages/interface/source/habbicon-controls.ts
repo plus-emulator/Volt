@@ -16,7 +16,6 @@ export interface HabbiconControls {
   readonly purse: Purse;
   readonly newThings: NewThingsControls;
   readonly commands: HabbiconCommands;
-  readonly loadImage: (habbiconId: number) => Promise<ImageData | undefined>;
   readonly loadTitles: () => Promise<ReadonlyMap<string, string>>;
   readonly locateImage: (path: string) => string;
   readonly openCollection: () => void;

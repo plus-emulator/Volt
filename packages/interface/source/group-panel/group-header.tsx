@@ -2,12 +2,10 @@ import type { GroupAccess, GroupDetails } from '@volt/world';
 import { type Element as SolidElement, Show } from 'solid-js';
 import { describeDate } from '../describe-time.ts';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
-import type { GroupControls } from '../group-controls.ts';
 import styles from './group-header.module.css';
 
 interface GroupHeaderProps {
   readonly details: GroupDetails;
-  readonly loadBadgeImage: GroupControls['loadBadgeImage'];
   readonly children: SolidElement;
 }
 
@@ -20,7 +18,7 @@ const ACCESS_TEXTS: Readonly<Record<GroupAccess, string>> = {
 export const GroupHeader = (props: GroupHeaderProps) => (
   <header class={styles['header']}>
     <span class={styles['badge']}>
-      <GroupBadgeImage code={props.details.badge} loadBadgeImage={props.loadBadgeImage} />
+      <GroupBadgeImage code={props.details.badge} />
     </span>
     <div class={styles['words']}>
       <strong class={styles['name']}>{props.details.name}</strong>

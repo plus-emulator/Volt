@@ -10,7 +10,7 @@ interface ForumHeadingProps extends ForumPageProps {
 export const ForumHeading = (props: ForumHeadingProps) => (
   <header class={styles['heading']}>
     <span class={styles['badge']}>
-      <GroupBadgeImage code={props.forum.badge} loadBadgeImage={props.groups.loadBadgeImage} />
+      <GroupBadgeImage code={props.forum.badge} />
     </span>
     <div class={styles['name']}>
       <h3>{props.forum.name}</h3>

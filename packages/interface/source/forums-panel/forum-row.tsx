@@ -19,7 +19,7 @@ const describeForum = ({ lastAuthorName, lastMessageAt, messageCount, threadCoun
 export const ForumRow = (props: ForumRowProps) => (
   <li class={styles['item']}>
     <button class={styles['row']} type="button" onClick={() => props.groups.forums.commands.open(props.forum.groupId)}>
-      <GroupBadgeImage code={props.forum.badge} loadBadgeImage={props.groups.loadBadgeImage} />
+      <GroupBadgeImage code={props.forum.badge} />
       <span class={styles['words']}>
         <b class={styles['title']}>{props.forum.name}</b>
         <span class={styles['note']}>{describeForum(props.forum)}</span>

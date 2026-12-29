@@ -41,7 +41,6 @@ const PlacedRanking = (props: PlacedRankingProps) => {
         ranking={props.ranking}
         isOpen={isOpen()}
         onFold={fold}
-        loadPortrait={props.controls.view.loadPortrait}
         onChoose={(variableId) => snapshot.rankings.chooseVariable(props.ranking.id, variableId)}
         onTurn={(pageNumber) => snapshot.rankings.turnPage(props.ranking.id, pageNumber)}
         onOpenProfile={props.controls.profile.open}

@@ -43,7 +43,6 @@ export const OpenInventory = (props: OpenInventoryProps) => {
         <InventoryPanel
           {...props}
           wantedSection={props.opening?.section}
-          loadFigureImage={props.view.loadFigureImage}
           music={props.shop.music}
           openPreview={props.shop.openPreview}
           onSell={setSoldStack}

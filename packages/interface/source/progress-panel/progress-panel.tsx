@@ -71,11 +71,7 @@ export const ProgressPanel = (props: ProgressPanelProps) => {
         </nav>
         <section class={styles['section']} aria-label={openSection().title}>
           <Loading fallback={<p>Loading…</p>}>
-            <OpenSection
-              controls={props.controls}
-              loadPortrait={props.loadPortrait}
-              onOpenProfile={props.onOpenProfile}
-            />
+            <OpenSection controls={props.controls} onOpenProfile={props.onOpenProfile} />
           </Loading>
         </section>
       </div>

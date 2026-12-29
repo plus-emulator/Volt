@@ -61,12 +61,7 @@ export const PlayerPanels = (props: PlayerPanelsProps) => (
     </OpenPanel>
     <OpenProgress {...props} opening={props.openPanels.get('progress')} onClose={() => props.onToggle('progress')} />
     <OpenPanel opening={props.openPanels.get('club')}>
-      <ClubCenter
-        controls={props.shop}
-        player={props.player}
-        loadFigureImage={props.view.loadFigureImage}
-        onClose={() => props.onToggle('club')}
-      />
+      <ClubCenter controls={props.shop} player={props.player} onClose={() => props.onToggle('club')} />
     </OpenPanel>
     <OpenPanel opening={props.openPanels.get('earnings')}>
       <EarningsPanel controls={props.progress} onClose={() => props.onToggle('earnings')} />

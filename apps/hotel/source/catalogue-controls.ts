@@ -92,7 +92,6 @@ export const createCatalogueControls = (sources: CatalogueSources): CatalogueCon
     requestBreeds: (productCode) => session.shop.catalogue.requestBreeds(productCode),
     checkPetName: (name) => session.shop.catalogue.checkPetName(name),
     loadPetNames: sources.loadPetNames,
-    loadFigureImage: sources.view.loadFigureImage,
     redeemVoucher: (code) => session.shop.catalogue.redeemVoucher(code),
     loadOfferDescriber: keepLoaded(() => loadDescriberOfOffers(sources)),
     loadOfferTitles: sources.loadOfferTitles,

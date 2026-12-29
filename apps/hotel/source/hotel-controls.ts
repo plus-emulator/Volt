@@ -14,9 +14,10 @@ import type { HotelSettings } from './hotel-settings.ts';
 import { loadHabboPage } from './load-habbo-page.ts';
 import { loadMessageTexts } from './message-texts.ts';
 import { createNavigatorControls } from './navigator-controls.ts';
+import { paintImage } from './paint-image.ts';
 import { createPreferenceControls } from './preference-controls.ts';
 import { createProgressControls } from './progress-controls.ts';
-import type { ArtSources } from './room-art.ts';
+import type { ArtSources, RoomArt } from './room-art.ts';
 import type { RoomStage } from './room-stage.ts';
 import { createShopControls } from './shop-controls.ts';
 import { createSnowstormControls } from './snowstorm-controls.ts';
@@ -26,6 +27,7 @@ export interface ControlSources {
   readonly world: HotelWorld;
   readonly session: HotelSession;
   readonly settings: HotelSettings;
+  readonly art: RoomArt;
   readonly artSources: ArtSources;
   readonly chatField: ChatField;
   readonly contributions: Contributions;
@@ -36,10 +38,12 @@ export interface ControlSources {
 }
 
 const createHotelFileControls = ({
+  art,
+  artSources,
   settings,
   stage,
   world,
-}: ControlSources): Pick<HotelControls, 'announcements' | 'habboPages' | 'loadPanelArt'> => ({
+}: ControlSources): Pick<HotelControls, 'announcements' | 'habboPages' | 'loadPanelArt' | 'painters'> => ({
   announcements: {
     announcements: world.announcements,
     links: stage.links,
@@ -51,6 +55,15 @@ const createHotelFileControls = ({
     loadPage: async (path) => (settings.habboPagesUrl ? loadHabboPage(settings.habboPagesUrl, path) : undefined),
   },
   loadPanelArt: (name) => addStylesheet(`${settings.assetUrl}/packed/${name}.css`),
+  painters: {
+    loadPortrait: art.loadPortrait,
+    loadFigureImage: art.loadFigureImage,
+    loadBadgeImage: async (code) => paintImage(await artSources.badgeComposer.compose(code)),
+    loadHabbiconImage: async (habbiconId) => {
+      const habbicon = await artSources.habbicons.load(habbiconId);
+      return habbicon && paintImage(habbicon.still);
+    },
+  },
 });
 
 const createSafetyControls = ({

@@ -6,7 +6,6 @@ import { FoldArrow } from '../fold-arrow/fold-arrow.tsx';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { ProgressControls } from '../progress-controls.ts';
-import type { RoomView } from '../room-view.ts';
 import { ToolbarButton } from '../toolbar-button/toolbar-button.tsx';
 import { ConversationsButton } from './conversations-button.tsx';
 import styles from './friend-bar.module.css';
@@ -18,7 +17,6 @@ interface FriendBarProps {
   readonly children: SolidElement;
   readonly phase: RoomVisit['phase'];
   readonly progress: ProgressControls;
-  readonly loadPortrait: RoomView['loadPortrait'];
   readonly onFindFriends: () => void;
   readonly onOpenProfile: (accountId: number) => void;
 }
@@ -63,7 +61,6 @@ export const FriendBar = (props: FriendBarProps) => {
           capacity={tabCapacity()}
           controls={props.controls}
           progress={props.progress}
-          loadPortrait={props.loadPortrait}
           onFindFriends={props.onFindFriends}
           onOpenProfile={props.onOpenProfile}
         />

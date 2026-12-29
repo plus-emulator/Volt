@@ -22,7 +22,6 @@ export const ToolbarFriends = (props: ToolbarFriendsProps) => (
     controls={props.friends}
     phase={props.visit.phase}
     progress={props.progress}
-    loadPortrait={props.view.loadPortrait}
     onFindFriends={props.onFindFriends}
     onOpenProfile={props.profile.open}
   >

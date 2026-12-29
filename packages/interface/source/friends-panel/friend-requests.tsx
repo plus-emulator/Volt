@@ -2,7 +2,6 @@ import type { FriendRequest } from '@volt/world';
 import { For } from 'solid-js';
 import type { FriendsControls } from '../friends-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
-import type { RoomView } from '../room-view.ts';
 import footerStyles from './friend-list-footer.module.css';
 import { PlayerSummary } from './player-summary.tsx';
 import styles from './player-row.module.css';
@@ -10,7 +9,6 @@ import styles from './player-row.module.css';
 interface FriendRequestsProps {
   readonly controls: FriendsControls;
   readonly requests: readonly FriendRequest[];
-  readonly loadPortrait: RoomView['loadPortrait'];
 }
 
 export const FriendRequests = (props: FriendRequestsProps) => {
@@ -23,7 +21,7 @@ export const FriendRequests = (props: FriendRequestsProps) => {
         <For each={props.requests} fallback={<li class={styles['row']}>No friend requests</li>}>
           {(request) => (
             <li class={styles['row']}>
-              <PlayerSummary name={request.name} figure={request.figure} isOnline loadPortrait={props.loadPortrait} />
+              <PlayerSummary name={request.name} figure={request.figure} isOnline />
               <PushButton
                 label={`Accept ${request.name}`}
                 onPress={() => props.controls.acceptRequest(request.playerId)}

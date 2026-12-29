@@ -8,7 +8,6 @@ import type { HabbiconControls } from '../habbicon-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
-import type { RoomView } from '../room-view.ts';
 import { TargetButtons } from '../target-buttons/target-buttons.tsx';
 import { ConversationFaces } from './conversation-faces.tsx';
 import { ConversationLines } from './conversation-lines.tsx';
@@ -22,7 +21,6 @@ interface ConversationPanelProps {
   readonly friend: Friend;
   readonly friendsById: ReadonlyMap<number, Friend>;
   readonly player: Player;
-  readonly loadPortrait: RoomView['loadPortrait'];
   readonly onOpenProfile: (accountId: number) => void;
   readonly onReport: (friend: Friend) => void;
 }

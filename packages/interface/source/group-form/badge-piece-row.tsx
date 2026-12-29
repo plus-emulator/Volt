@@ -2,7 +2,6 @@ import { type BadgeKit, type BadgePiece, writePieceCode } from '@volt/world';
 import { Show } from 'solid-js';
 import { ColorChoice } from '../color-choice/color-choice.tsx';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
-import type { GroupControls } from '../group-controls.ts';
 import { IconCell } from '../icon-cell/icon-cell.tsx';
 import styles from './badge-piece-row.module.css';
 import { findColorId, findHexCode, listColorOptions } from './group-colors.ts';
@@ -13,7 +12,6 @@ interface BadgePieceRowProps {
   readonly badgeKit: BadgeKit;
   readonly piece: BadgePiece;
   readonly isBase: boolean;
-  readonly loadBadgeImage: GroupControls['loadBadgeImage'];
   readonly onPickPart: () => void;
   readonly onChange: (change: Partial<BadgePiece>) => void;
 }
@@ -26,7 +24,7 @@ export const BadgePieceRow = (props: BadgePieceRowProps) => (
           when={writePieceCode(props.badgeKit, props.piece, props.isBase)}
           fallback={<span class={styles['empty']}>+</span>}
         >
-          {(code) => <GroupBadgeImage code={code()} loadBadgeImage={props.loadBadgeImage} />}
+          {(code) => <GroupBadgeImage code={code()} />}
         </Show>
       </IconCell>
     </span>

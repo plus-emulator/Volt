@@ -31,7 +31,7 @@ export const ProfileGroupBadges = (props: ProfileGroupBadgesProps) => {
               aria-pressed={group.id === props.shownId ? 'true' : 'false'}
               onClick={() => props.onShow(group.id)}
             >
-              <GroupBadgeImage code={group.badge} loadBadgeImage={props.controls.loadBadgeImage} />
+              <GroupBadgeImage code={group.badge} />
             </button>
             <Show when={props.canChooseFavourite}>
               <ArtButton

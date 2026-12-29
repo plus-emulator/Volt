@@ -23,7 +23,6 @@ export const FriendInviter = (props: GroupPanelProps) => {
                 figure={friend().figure}
                 note={friend().isOnline ? friend().motto : 'Offline'}
                 isOnline={friend().isOnline}
-                loadPortrait={props.loadPortrait}
               />
               <PushButton
                 label={`Invite ${friend().name}`}

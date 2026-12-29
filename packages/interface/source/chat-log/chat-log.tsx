@@ -49,7 +49,6 @@ export const ChatLog = (props: ChatLogProps) => {
             speech={speech}
             box={flow.findBox(speech)}
             hasPointer={flow.isLatestOfSpeaker(speech)}
-            loadPortrait={props.view.loadPortrait}
             onMeasure={(size) => flow.resize(speech, size)}
           />
         )}

@@ -39,8 +39,6 @@ export const createRoomView = (room: Room, art: RoomArt): RoomViewParts => {
         return { x: x * pixelSize(), y: y * pixelSize() };
       },
       locateSpeaker: (roomIndex) => roomCanvas.locateSpeaker(roomIndex),
-      loadPortrait: art.loadPortrait,
-      loadFigureImage: art.loadFigureImage,
     },
   };
 };

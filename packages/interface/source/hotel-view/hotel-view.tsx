@@ -5,7 +5,6 @@ import type { PlacedPart } from '../contributions.ts';
 import { followSource } from '../follow-source.ts';
 import type { HotelNewsControls } from '../hotel-news-controls.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
-import type { RoomView } from '../room-view.ts';
 import { BonusRareCard } from './bonus-rare-card.tsx';
 import styles from './hotel-view.module.css';
 import { PromotionBrowser } from './promotion-browser.tsx';
@@ -15,7 +14,6 @@ interface HotelViewProps {
   readonly news: HotelNewsControls;
   readonly player: Player;
   readonly parts: ContributionList<PlacedPart<object>>;
-  readonly loadFigureImage: RoomView['loadFigureImage'];
 }
 
 const NO_PLACE = {};
@@ -26,7 +24,7 @@ export const HotelView = (props: HotelViewProps) => {
   onSettled(() => props.news.request());
   return (
     <main class={styles['view']}>
-      <Reception player={props.player} loadFigureImage={props.loadFigureImage} locateImage={props.news.locateImage} />
+      <Reception player={props.player} locateImage={props.news.locateImage} />
       <div class={styles['content']}>
         <PlacedParts parts={props.parts} place={NO_PLACE} />
         <Loading>

@@ -39,13 +39,8 @@ export const LobbyPage = (props: LobbyPageProps) => {
               <For each={listPlaces(team)} keyed={false}>
                 {(player) => (
                   <li>
-                    <Show
-                      when={player()}
-                      fallback={<TeamPlace team={undefined} loadPortrait={props.controls.loadPortrait} />}
-                    >
-                      {(member) => (
-                        <TeamPlace team={team} member={member()} loadPortrait={props.controls.loadPortrait} />
-                      )}
+                    <Show when={player()} fallback={<TeamPlace team={undefined} />}>
+                      {(member) => <TeamPlace team={team} member={member()} />}
                     </Show>
                   </li>
                 )}

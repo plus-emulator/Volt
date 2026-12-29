@@ -39,7 +39,6 @@ export const HabbiconPanel = (props: HabbiconPanelProps) => {
                         set={listed()}
                         title={findTitle(listed())}
                         isSelected={listed().id === set().id}
-                        loadImage={props.controls.loadImage}
                         onSelect={() => setChosenSetId(listed().id)}
                       />
                     )}

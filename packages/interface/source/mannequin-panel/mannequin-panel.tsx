@@ -28,7 +28,6 @@ export const MannequinPanel = (props: LivePanelProps) => {
           <Loading>
             <FigureImage
               avatar={{ kind: 'player', figure: wearClothes(wearer()?.figure ?? '', mannequin().clothes) }}
-              loadFigureImage={props.controls.view.loadFigureImage}
             />
           </Loading>
         </span>

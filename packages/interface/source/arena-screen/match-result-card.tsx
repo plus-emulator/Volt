@@ -34,19 +34,14 @@ export const MatchResultCard = (props: MatchResultCardProps) => (
         <span class={styles['logo']} />
       </div>
       <h2 class={styles['title']}>{TITLES[props.result.winningTeam ?? 0]}</h2>
-      <For each={TEAMS}>
-        {(team) => <TeamResult team={team} result={props.result} loadPortrait={props.controls.loadPortrait} />}
-      </For>
+      <For each={TEAMS}>{(team) => <TeamResult team={team} result={props.result} />}</For>
       <div class={styles['awards']}>
         <For each={listAwards(props.result)}>
           {({ title, winner }) => (
             <figure class={styles['award']}>
               <figcaption class={styles['awardTitle']}>{title}</figcaption>
               <span class={styles['awardFace']} data-team={winner.team}>
-                <SpeakerFace
-                  speaker={{ figure: winner.figure, kind: 'player' }}
-                  loadPortrait={props.controls.loadPortrait}
-                />
+                <SpeakerFace speaker={{ figure: winner.figure, kind: 'player' }} />
               </span>
               <b class={styles['awardName']}>{winner.name}</b>
             </figure>

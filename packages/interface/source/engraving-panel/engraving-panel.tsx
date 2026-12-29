@@ -17,10 +17,7 @@ export const EngravingPanel = (props: LivePanelProps) => {
               <For each={engraving().friends}>
                 {({ figure }) => (
                   <Loading>
-                    <FigureImage
-                      avatar={{ kind: 'player', figure }}
-                      loadFigureImage={props.controls.view.loadFigureImage}
-                    />
+                    <FigureImage avatar={{ kind: 'player', figure }} />
                   </Loading>
                 )}
               </For>

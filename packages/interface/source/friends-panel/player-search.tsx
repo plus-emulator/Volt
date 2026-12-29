@@ -5,7 +5,6 @@ import { followSearch } from '../follow-search.ts';
 import { followSource } from '../follow-source.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
-import type { RoomView } from '../room-view.ts';
 import { TextField } from '../text-field/text-field.tsx';
 import { FoundPlayers } from './found-players.tsx';
 import footerStyles from './friend-list-footer.module.css';
@@ -17,7 +16,6 @@ const LONGEST_NAME = 125;
 interface PlayerSearchProps {
   readonly controls: FriendsControls;
   readonly friendsById: ReadonlyMap<number, Friend>;
-  readonly loadPortrait: RoomView['loadPortrait'];
   readonly onOpenProfile: (accountId: number) => void;
 }
 

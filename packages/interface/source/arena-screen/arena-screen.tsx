@@ -34,15 +34,13 @@ export const ArenaScreen = (props: ArenaScreenProps) => {
   return (
     <section class={styles['screen']} aria-label="SnowStorm">
       <div ref={setStage} class={styles['stage']} />
-      <Show when={opened()?.isLoading && opened()}>
-        {(loading) => <ArenaLoading arena={loading()} loadPortrait={props.controls.loadPortrait} />}
-      </Show>
+      <Show when={opened()?.isLoading && opened()}>{(loading) => <ArenaLoading arena={loading()} />}</Show>
       <Show when={opened()}>
         <LeaveButton onLeave={commands.leave} />
       </Show>
       <Show when={playedArena()}>{(played) => <MatchBoard arena={played()} controls={props.controls} />}</Show>
       <Show when={opened()?.isLoading === false}>
-        <ArenaChat snowstorm={snowstorm} loadPortrait={props.controls.loadPortrait} onSay={commands.say} />
+        <ArenaChat snowstorm={snowstorm} onSay={commands.say} />
       </Show>
       <Show when={result()}>{(shown) => <MatchResultCard result={shown()} controls={props.controls} />}</Show>
     </section>

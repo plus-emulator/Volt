@@ -19,7 +19,6 @@ export const OpenProgress = (props: OpenProgressProps) => (
   <OpenPanel opening={props.opening}>
     <ProgressPanel
       controls={props.progress}
-      loadPortrait={props.view.loadPortrait}
       wantedSection={props.opening?.section}
       onOpenProfile={props.profile.open}
       onClose={props.onClose}

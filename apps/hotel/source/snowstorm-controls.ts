@@ -8,14 +8,13 @@ interface NeededControls {
 }
 
 export const createSnowstormControls = (sources: ControlSources, controls: NeededControls): SnowstormControls => {
-  const { artSources, session, settings, stage, world } = sources;
+  const { artSources, session, settings, world } = sources;
   const { buyMatches, contestant, join, leave, request, requestRanking, requestRematch } = session.snowstorm;
   return {
     ...controls,
     snowstorm: world.snowstorm,
     player: world.player,
     commands: { buyMatches, join, leave, request, requestRanking, requestRematch, say: contestant.say },
-    loadPortrait: stage.view.loadPortrait,
     openArena: async (container) => {
       const { openArena } = await import('./arena/open-arena.ts');
       return openArena(container, { ...world, artSources, commands: contestant, imageUrl: settings.imageUrl });

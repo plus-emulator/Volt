@@ -35,7 +35,7 @@ import { dressRoom } from './dress-room.ts';
 import { FurnitureUser } from './furniture-user.ts';
 import { createLinks } from './links/create-links.ts';
 import { RoomBuilder } from './room-builder.ts';
-import { type ArtSources, RoomArt } from './room-art.ts';
+import type { ArtSources, RoomArt } from './room-art.ts';
 import { RoomPicker } from './room-picker.ts';
 import { RoomPointer } from './room-pointer.ts';
 import { RoomSelection } from './room-selection.ts';
@@ -60,6 +60,7 @@ interface StageSources {
   readonly reports: Reports;
   readonly session: HotelSession;
   readonly staffDesk: StaffDesk;
+  readonly art: RoomArt;
   readonly artSources: ArtSources;
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
   readonly wired: Wired;
@@ -87,9 +88,8 @@ export interface RoomStage {
 }
 
 export const createRoomStage = (sources: StageSources): RoomStage => {
-  const { artSources, inventory, player, preferences, room, session, wiredRoom } = sources;
+  const { art, inventory, player, preferences, room, session, wiredRoom } = sources;
   const [panelRequest, setPanelRequest] = createSignal<PanelRequest>();
-  const art = new RoomArt(artSources);
   const { roomCanvas, ...viewing } = createRoomView(room, art);
   const { scene } = roomCanvas;
   dressRoom(roomCanvas, { art, player, room, wiredRoom });
@@ -117,7 +117,7 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
   });
   return {
     ...viewing,
-    building: createBuildingControls({ ...sources, art, builder, followLink: links.follow, openPanel, scene, user }),
+    building: createBuildingControls({ ...sources, builder, followLink: links.follow, openPanel, scene, user }),
     links,
     openPanel,
     panelRequest,

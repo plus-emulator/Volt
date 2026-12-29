@@ -1,15 +1,15 @@
-import { createMemo, Loading, Show } from 'solid-js';
+import { createMemo, Loading, Show, useContext } from 'solid-js';
 import { PaintedImage } from '../painted-image/painted-image.tsx';
-import type { RoomView } from '../room-view.ts';
+import { type Painters, PainterProvider } from '../painters.ts';
 import styles from './speaker-face.module.css';
 
 interface SpeakerFaceProps {
-  readonly speaker: Parameters<RoomView['loadPortrait']>[0];
-  readonly loadPortrait: RoomView['loadPortrait'];
+  readonly speaker: Parameters<Painters['loadPortrait']>[0];
 }
 
 export const SpeakerFace = (props: SpeakerFaceProps) => {
-  const portrait = createMemo(() => props.loadPortrait(props.speaker));
+  const { loadPortrait } = useContext(PainterProvider);
+  const portrait = createMemo(() => loadPortrait(props.speaker));
   return (
     <Loading on={props.speaker.figure}>
       <Show when={portrait()}>

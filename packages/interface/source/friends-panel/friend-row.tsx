@@ -3,7 +3,6 @@ import { Show } from 'solid-js';
 import { ArtButton } from '../art-button/art-button.tsx';
 import { CountBadge } from '../count-badge/count-badge.tsx';
 import type { FriendsControls } from '../friends-controls.ts';
-import type { RoomView } from '../room-view.ts';
 import { PlayerSummary } from './player-summary.tsx';
 import styles from './player-row.module.css';
 import { RelationshipMenu } from './relationship-menu.tsx';
@@ -13,7 +12,6 @@ interface FriendRowProps {
   readonly friend: Friend;
   readonly unreadCount: number;
   readonly isChosen: boolean;
-  readonly loadPortrait: RoomView['loadPortrait'];
   readonly onChoose: () => void;
   readonly onOpenProfile: (accountId: number) => void;
 }
@@ -28,12 +26,7 @@ export const FriendRow = (props: FriendRowProps) => (
       onClick={() => props.onChoose()}
       onDblClick={() => props.controls.openConversation(props.friend.id)}
     >
-      <PlayerSummary
-        name={props.friend.name}
-        figure={props.friend.figure}
-        isOnline={props.friend.isOnline}
-        loadPortrait={props.loadPortrait}
-      />
+      <PlayerSummary name={props.friend.name} figure={props.friend.figure} isOnline={props.friend.isOnline} />
       <CountBadge count={props.unreadCount} label="unread messages" />
     </button>
     <RelationshipMenu

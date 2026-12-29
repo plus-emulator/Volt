@@ -5,7 +5,6 @@ import { FigureGrid } from '../figure-grid/figure-grid.tsx';
 import { followSource } from '../follow-source.ts';
 import type { NewThingsControls } from '../new-things-controls.ts';
 import type { ProductPreviewOpener } from '../product-preview.ts';
-import type { RoomView } from '../room-view.ts';
 import { CompanionSearch } from './companion-search.tsx';
 import { createCompanionChoice } from './create-companion-choice.ts';
 import { OwnedBrowser } from './owned-browser.tsx';
@@ -17,7 +16,6 @@ interface CompanionBrowserProps {
   readonly companions: CompanionControls;
   readonly newThings: NewThingsControls;
   readonly room: Room;
-  readonly loadFigureImage: RoomView['loadFigureImage'];
   readonly openPreview: ProductPreviewOpener;
   readonly onOpenShop: () => void;
 }
@@ -63,7 +61,6 @@ export const CompanionBrowser = (props: CompanionBrowserProps) => {
           figures={shown()}
           newIds={newIds()}
           selectedId={selected()?.id}
-          loadFigureImage={props.loadFigureImage}
           onSelect={select}
           onChoose={(id) => place(shown().find((companion) => companion.id === id))}
         />

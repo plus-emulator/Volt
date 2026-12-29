@@ -4,7 +4,7 @@ import { FigureImage } from '../figure-image/figure-image.tsx';
 import type { ForumsPanelProps } from './forums-panel-props.ts';
 import styles from './message-row.module.css';
 
-interface MessageAuthorProps extends Pick<ForumsPanelProps, 'loadFigureImage' | 'onOpenProfile'> {
+interface MessageAuthorProps extends Pick<ForumsPanelProps, 'onOpenProfile'> {
   readonly message: ForumMessage;
 }
 
@@ -14,10 +14,7 @@ export const MessageAuthor = (props: MessageAuthorProps) => (
     <span>Messages: {props.message.authorMessageCount}</span>
     <span class={styles['figure']}>
       <Loading>
-        <FigureImage
-          avatar={{ figure: props.message.authorFigure, kind: 'player' }}
-          loadFigureImage={props.loadFigureImage}
-        />
+        <FigureImage avatar={{ figure: props.message.authorFigure, kind: 'player' }} />
       </Loading>
     </span>
   </button>
