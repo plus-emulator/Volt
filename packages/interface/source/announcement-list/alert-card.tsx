@@ -1,4 +1,4 @@
-import { Match, Show, Switch } from 'solid-js';
+import { createMemo, Match, Show, Switch } from 'solid-js';
 import { DialogCard } from '../dialog-card/dialog-card.tsx';
 import { isWebAddress } from '../is-web-address.ts';
 import type { LinkControls } from '../link-controls.ts';
@@ -24,16 +24,19 @@ interface AlertLinkProps {
   readonly onFollow: () => void;
 }
 
-const AlertLink = (props: AlertLinkProps) => (
-  <Switch>
-    <Match when={isWebAddress(props.url)}>
-      <WebLink address={props.url}>{props.title}</WebLink>
-    </Match>
-    <Match when={props.links.canFollow(props.url)}>
-      <PushButton onPress={props.onFollow}>{props.title}</PushButton>
-    </Match>
-  </Switch>
-);
+const AlertLink = (props: AlertLinkProps) => {
+  const canFollow = createMemo(() => props.links.loadReach());
+  return (
+    <Switch>
+      <Match when={isWebAddress(props.url)}>
+        <WebLink address={props.url}>{props.title}</WebLink>
+      </Match>
+      <Match when={canFollow()(props.url)}>
+        <PushButton onPress={props.onFollow}>{props.title}</PushButton>
+      </Match>
+    </Switch>
+  );
+};
 
 export const AlertCard = (props: AlertCardProps) => (
   <DialogCard title={props.description.title} text={props.description.text} onClose={props.onClose}>

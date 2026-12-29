@@ -125,6 +125,7 @@ export class Navigator {
 
   readonly changeSearch = (search: RoomSearch): void => {
     this.#search = search;
+    this.#isCreating = false;
     this.#announce();
   };
 

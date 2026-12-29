@@ -2,6 +2,7 @@ import type { CatalogueNode, CataloguePage } from '@volt/world';
 import { Show } from 'solid-js';
 import type { LinkControls } from '../link-controls.ts';
 import { LinkedText } from '../linked-text/linked-text.tsx';
+import { findHeaderText } from './page-content.tsx';
 import styles from './page-header.module.css';
 
 interface PageHeaderProps {
@@ -25,7 +26,7 @@ export const PageHeader = (props: PageHeaderProps) => (
       )}
     </Show>
     <p class={styles['text']}>
-      <LinkedText markup={props.page.texts[0] ?? ''} links={props.links} />
+      <LinkedText markup={findHeaderText(props.page)} links={props.links} />
     </p>
   </header>
 );

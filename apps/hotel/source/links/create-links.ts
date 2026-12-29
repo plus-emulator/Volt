@@ -1,19 +1,9 @@
 import type { LinkControls } from '@volt/interface';
-import { createGroupLinks } from './group-links.ts';
 import type { LinkSources } from './link-target.ts';
-import { createNavigatorLinks } from './navigator-links.ts';
-import { createPanelLinks } from './panel-links.ts';
 
-const EVENT_PREFIX = /^event:/;
-const ROOM_ID = /^\d+$/;
+const loadFinder = () => import('./find-link-target.ts');
 
 export const createLinks = (sources: LinkSources): LinkControls => {
-  const readers = { ...createGroupLinks(sources), ...createNavigatorLinks(sources), ...createPanelLinks(sources) };
-  const findTarget = (link: string): (() => void) | undefined => {
-    const [section = '', ...path] = link.replace(EVENT_PREFIX, '').split('/');
-    if (ROOM_ID.test(section)) return () => sources.session.enterRoom(Number(section));
-    return Object.entries(readers).find(([name]) => name === section)?.[1](path);
-  };
   const refuse = (link: string): void =>
     sources.announcements.add({
       kind: 'message',
@@ -23,12 +13,18 @@ export const createLinks = (sources: LinkSources): LinkControls => {
       linkUrl: '',
       linkTitle: '',
     });
+  const follow = async (link: string): Promise<void> => {
+    const { findLinkTarget } = await loadFinder();
+    const open = findLinkTarget(link, sources) ?? (() => refuse(link));
+    open();
+  };
   return {
-    canFollow: (link) => findTarget(link) !== undefined,
+    loadReach: async () => {
+      const { findLinkTarget } = await loadFinder();
+      return (link) => findLinkTarget(link, sources) !== undefined;
+    },
     follow: (link) => {
-      if (link === '') return;
-      const open = findTarget(link) ?? (() => refuse(link));
-      open();
+      if (link !== '') void follow(link);
     },
   };
 };

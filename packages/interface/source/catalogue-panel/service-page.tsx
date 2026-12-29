@@ -12,7 +12,7 @@ const RecyclerPrizesPage = lazy(() => import('../recycler/recycler-prizes-page.t
 });
 const RoomEventPage = lazy(() => import('../room-event/room-event-page.tsx'), { export: 'RoomEventPage' });
 
-const SERVICE_LAYOUTS = new Set([
+export const SERVICE_LAYOUTS: ReadonlySet<string> = new Set([
   'club_buy',
   'club_gifts',
   'vip_buy',
@@ -27,8 +27,6 @@ interface ServicePageProps {
   readonly page: CataloguePage;
   readonly controls: CatalogueControls;
 }
-
-export const hasServicePage = ({ layout }: CataloguePage): boolean => SERVICE_LAYOUTS.has(layout);
 
 export const ServicePage = (props: ServicePageProps) => (
   <Switch>

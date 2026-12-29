@@ -1,4 +1,4 @@
-const LINE_BREAK = /\r\n?|<br\s*\/?>/gi;
+const LINE_BREAK = /\r\n?|<br\s*\/?>|<\/li>/gi;
 
 export interface TextPiece {
   readonly text: string;

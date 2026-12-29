@@ -8,7 +8,7 @@ import { GROUP_OFFER_LAYOUTS, GroupOfferBrowser } from './group-offer-browser.ts
 import { OfferBrowser } from './offer-browser.tsx';
 import styles from './page-content.module.css';
 import { PetOrder } from './pet-order.tsx';
-import { hasServicePage, ServicePage } from './service-page.tsx';
+import { SERVICE_LAYOUTS, ServicePage } from './service-page.tsx';
 
 interface PageContentProps {
   readonly page: CataloguePage;
@@ -20,6 +20,20 @@ const GROUP_FOUNDING_LAYOUT = 'guild_frontpage';
 const PET_LAYOUT = 'pets';
 const FRONT_PAGE_LAYOUTS = new Set(['frontpage', 'frontpage4', 'frontpage_featured']);
 
+const isLoneArticle = ({ layout, offers, texts }: CataloguePage): boolean =>
+  offers.length === 0 &&
+  !FRONT_PAGE_LAYOUTS.has(layout) &&
+  !SERVICE_LAYOUTS.has(layout) &&
+  !texts.slice(1).some(Boolean);
+
+export const findHeaderText = (page: CataloguePage): string => (isLoneArticle(page) ? '' : (page.texts[0] ?? ''));
+
+const findArticleText = (page: CataloguePage): string =>
+  page.texts
+    .slice(isLoneArticle(page) ? 0 : 1)
+    .filter(Boolean)
+    .join('\n\n');
+
 export const PageContent = (props: PageContentProps) => {
   const petOffer = () => (props.page.layout === PET_LAYOUT ? props.page.offers[0] : undefined);
   return (
@@ -27,7 +41,7 @@ export const PageContent = (props: PageContentProps) => {
       <Match when={FRONT_PAGE_LAYOUTS.has(props.page.layout)}>
         <FrontPage page={props.page} controls={props.controls} onOpenLink={props.onOpenLink} />
       </Match>
-      <Match when={hasServicePage(props.page)}>
+      <Match when={SERVICE_LAYOUTS.has(props.page.layout)}>
         <ServicePage page={props.page} controls={props.controls} />
       </Match>
       <Match when={petOffer()} keyed>
@@ -45,7 +59,7 @@ export const PageContent = (props: PageContentProps) => {
             {(image) => <img src={props.controls.locateImage(`catalogue/${image()}.gif`)} alt="" />}
           </Show>
           <p class={styles['text']}>
-            <LinkedText markup={props.page.texts.slice(1).filter(Boolean).join('\n\n')} links={props.controls.links} />
+            <LinkedText markup={findArticleText(props.page)} links={props.controls.links} />
           </p>
           <Show when={props.page.layout === GROUP_FOUNDING_LAYOUT}>
             <PushButton onPress={props.controls.groups.commands.prepareFounding}>Found a group</PushButton>

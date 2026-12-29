@@ -12,9 +12,10 @@
     display: grid;
     flex: 0 1 13rem;
     min-block-size: 6rem;
-    place-content: center;
+    place-content: safe center;
     justify-items: center;
-    overflow: hidden;
+    overflow-y: auto;
+    white-space: pre-line;
   }
 
   .offers {

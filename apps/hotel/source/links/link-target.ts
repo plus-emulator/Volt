@@ -12,7 +12,7 @@ export interface LinkSources {
   readonly openPanel: (name: PanelName, section?: string) => void;
 }
 
-type LinkTarget = () => void;
+export type LinkTarget = () => void;
 
 export type LinkReader = (path: readonly string[]) => LinkTarget | undefined;
 
