@@ -15,6 +15,7 @@ export interface SkinPart {
 
 export interface SkinIcon {
   readonly name: string;
+  readonly bundle?: string;
   readonly sheet: string;
   readonly region?: Region;
   readonly tint?: SkinTint;
@@ -29,6 +30,14 @@ const NIGHT_BROWN: SkinTint = { color: [0x3b, 0x39, 0x33], rows: EVERY_ROW };
 const MAIN_ACTION_GREEN: SkinTint = { color: [0x00, 0xaa, 0x00], rows: EVERY_ROW };
 
 const TRAIL_GREEN: SkinTint = { color: [0x44, 0xa8, 0x8d], rows: EVERY_ROW };
+const BAR_BROWN: SkinTint = { color: [0x3b, 0x39, 0x33], rows: EVERY_ROW };
+const COUNT_RED: SkinTint = { color: [0xee, 0x29, 0x24], rows: EVERY_ROW };
+const FRIEND_GREEN: SkinTint = { color: [0x9c, 0xba, 0x56], rows: EVERY_ROW };
+const FINDER_BLUE: SkinTint = { color: [0x74, 0xdb, 0xfa], rows: EVERY_ROW };
+const QUEST_GREEN: SkinTint = { color: [0x43, 0xf2, 0x93], rows: EVERY_ROW };
+const OFFER_BROWN: SkinTint = { color: [0xee, 0x82, 0x26], rows: EVERY_ROW };
+const FEATURE_SHEET = 'skin_ubuntu_bg_9';
+const FRIEND_BAR_BUNDLE = 'habbo-friend-bar-com.hab';
 
 const ARROW_SHEET = 'habbo_icons_png';
 const ARROW_GRAY: SkinTint = { color: [0x5f, 0x5f, 0x5f], rows: EVERY_ROW };
@@ -61,6 +70,12 @@ export const SKIN_PARTS: readonly SkinPart[] = [
   ...listButtonParts('button', 75),
   ...listButtonParts('main-button', 75, MAIN_ACTION_GREEN),
   ...listButtonParts('night-button', 175),
+  { name: 'count', sheet: UBUNTU_SHEET, region: [10, 190, 25, 22], slices: [6, 6, 7, 6], tint: COUNT_RED },
+  { name: 'friend-tab', sheet: UBUNTU_SHEET, region: [80, 10, 20, 20], slices: [8], tint: FRIEND_GREEN },
+  { name: 'finder-tab', sheet: UBUNTU_SHEET, region: [80, 10, 20, 20], slices: [8], tint: FINDER_BLUE },
+  { name: 'bar-edge', sheet: PLAIN_SHEET, region: [0, 229, 18, 18], slices: [6], tint: BAR_BROWN },
+  { name: 'quest-bar', sheet: FEATURE_SHEET, region: [0, 0, 13, 14], slices: [7, 6, 6, 6], tint: QUEST_GREEN },
+  { name: 'offer-bar', sheet: FEATURE_SHEET, region: [0, 0, 13, 14], slices: [7, 6, 6, 6], tint: OFFER_BROWN },
 ];
 
 export const SKIN_ICONS: readonly SkinIcon[] = [
@@ -93,6 +108,15 @@ export const SKIN_ICONS: readonly SkinIcon[] = [
   { name: 'friends', sheet: 'friend_bar_all_friends' },
   { name: 'find-friends', sheet: 'friend_bar_search_habbos' },
   { name: 'conversations', sheet: 'friend_bar_friendlist_messenger' },
+  { name: 'bar-divider', sheet: 'bottom_bar_divider_1px' },
+  { name: 'browse-backdrop', sheet: 'friend_bar_friends_browse_bg', tint: BAR_BROWN },
+  { name: 'new-friend', bundle: FRIEND_BAR_BUNDLE, sheet: 'find_friends_icon_png' },
+  { name: 'online-ring', sheet: 'notification_friendonline_circle' },
+  { name: 'online-start', sheet: 'notification_friendonline_left' },
+  { name: 'online-middle', sheet: 'notification_friendonline_middle' },
+  { name: 'online-end', sheet: 'notification_friendonline_right' },
+  { name: 'online-arrow', sheet: 'notification_friendonline_slide' },
+  { name: 'quest-gift', sheet: 'reward_track_reward_gift' },
   { name: 'message', sheet: 'friend_bar_friendlist_chat' },
   { name: 'follow', sheet: 'friend_bar_friendlist_go_room' },
   { name: 'friend-profile', sheet: 'friend_bar_friendlist_eye' },

@@ -1,5 +1,6 @@
 import { writeFile } from 'node:fs/promises';
-import { openImages } from './open-images.ts';
+import { dirname, join } from 'node:path';
+import { type Images, openImages } from './open-images.ts';
 import { type Picture, readPng } from './read-png.ts';
 import type { Region, SkinIcon, SkinPart, SkinTint } from './skin-parts.ts';
 import { stripPng } from './strip-png.ts';
@@ -46,12 +47,22 @@ const cutImage = (sheet: Buffer, region: Region | undefined, tint: SkinTint | un
 
 export const cutArt = async (bundlePath: string, { icons, parts }: ArtList): Promise<readonly string[]> => {
   const findSheet = await openImages(bundlePath);
+  const otherBundles = new Set(icons.flatMap(({ bundle }) => (bundle ? [bundle] : [])));
+  const findOtherSheets = new Map(
+    await Promise.all(
+      [...otherBundles].map(
+        async (bundle): Promise<[string, Images]> => [bundle, await openImages(join(dirname(bundlePath), bundle))],
+      ),
+    ),
+  );
   const describePart = ({ name, region, sheet, slices, tint }: SkinPart): string => {
     const widths = slices.map((slice) => `${slice}px`).join(' ');
     return `--art-${name}:${cutImage(findSheet(sheet), region, tint)} ${slices.join(' ')} fill/${widths}`;
   };
-  const describeIcon = ({ name, region, sheet, tint }: SkinIcon): string =>
-    `--icon-${name}:${cutImage(findSheet(sheet), region, tint)}`;
+  const describeIcon = ({ bundle, name, region, sheet, tint }: SkinIcon): string => {
+    const findIconSheet = (bundle && findOtherSheets.get(bundle)) || findSheet;
+    return `--icon-${name}:${cutImage(findIconSheet(sheet), region, tint)}`;
+  };
   return [...parts.map(describePart), ...icons.map(describeIcon)];
 };
 
