@@ -1,6 +1,7 @@
 import type { PrizeLevel, RecyclerPrize } from '@volt/world';
 import { createMemo, onSettled, Show } from 'solid-js';
 import type { FurnitureDescriber } from '../building-controls.ts';
+import { BubbleSample } from '../chat-bubble/bubble-sample.tsx';
 import { followSource } from '../follow-source.ts';
 import { FurnitureRow } from '../furniture-row/furniture-row.tsx';
 import type { RecyclerControls } from '../recycler-controls.ts';
@@ -14,7 +15,7 @@ interface RecyclerPrizesPageProps {
 }
 
 const describePrize = ({ kind, typeId }: RecyclerPrize, describe: FurnitureDescriber) =>
-  kind === 'chatStyle' ? { title: `Chat bubble ${typeId}`, iconUrl: '' } : describe({ kind, typeId });
+  kind === 'chatStyle' ? { title: 'Chat bubble', iconUrl: '' } : describe({ kind, typeId });
 
 const listPrizes = (levels: readonly PrizeLevel[]) =>
   levels.flatMap(({ odds, prizes }) =>
@@ -33,7 +34,13 @@ export const RecyclerPrizesPage = (props: RecyclerPrizesPageProps) => {
         fallback={<p class={styles['notice']}>{prizes() ? 'The recycler has no prizes now.' : 'Loading…'}</p>}
       >
         <VirtualGrid entries={prizes() ?? []} cellHeight={ROW_HEIGHT}>
-          {(entry) => <FurnitureRow {...describePrize(entry().prize, describer())} note={entry().note} />}
+          {(entry) => (
+            <FurnitureRow {...describePrize(entry().prize, describer())} note={entry().note}>
+              <Show when={entry().prize.kind === 'chatStyle'}>
+                <BubbleSample bubbleStyle={entry().prize.typeId} />
+              </Show>
+            </FurnitureRow>
+          )}
         </VirtualGrid>
       </Show>
     </div>
