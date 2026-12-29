@@ -13,9 +13,9 @@ interface BrushBarProps {
 
 const BRUSHES: readonly { readonly kind: BrushKind; readonly title: string }[] = [
   { kind: 'draw', title: 'Draw' },
+  { kind: 'erase', title: 'Erase' },
   { kind: 'raise', title: 'Raise' },
   { kind: 'lower', title: 'Lower' },
-  { kind: 'erase', title: 'Erase' },
   { kind: 'door', title: 'Door' },
 ];
 
