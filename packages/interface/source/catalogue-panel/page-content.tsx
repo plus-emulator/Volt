@@ -3,6 +3,7 @@ import { Match, Show, Switch } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { LinkedText } from '../linked-text/linked-text.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
+import { ROOM_BUNDLE_LAYOUT, RoomBundlePage } from './room-bundle-page.tsx';
 import { FrontPage } from './front-page.tsx';
 import { NOTES_LAYOUTS, NotesPage } from './notes-page.tsx';
 import { GROUP_OFFER_LAYOUTS, GroupOfferBrowser } from './group-offer-browser.tsx';
@@ -38,6 +39,7 @@ const findArticleText = (page: CataloguePage): string =>
 
 export const PageContent = (props: PageContentProps) => {
   const petOffer = () => (props.page.layout === PET_LAYOUT ? props.page.offers[0] : undefined);
+  const roomBundleOffer = () => (props.page.layout === ROOM_BUNDLE_LAYOUT ? props.page.offers[0] : undefined);
   return (
     <Switch>
       <Match when={FRONT_PAGE_LAYOUTS.has(props.page.layout)}>
@@ -48,6 +50,9 @@ export const PageContent = (props: PageContentProps) => {
       </Match>
       <Match when={petOffer()} keyed>
         {(offer) => <PetOrder page={props.page} offer={offer} controls={props.controls} />}
+      </Match>
+      <Match when={roomBundleOffer()} keyed>
+        {(offer) => <RoomBundlePage page={props.page} offer={offer} controls={props.controls} />}
       </Match>
       <Match when={GROUP_OFFER_LAYOUTS.has(props.page.layout)}>
         <GroupOfferBrowser page={props.page} controls={props.controls} />
