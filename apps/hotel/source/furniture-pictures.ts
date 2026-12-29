@@ -42,6 +42,11 @@ const loadPlainPicture = async (url: string): Promise<LayerPicture | undefined> 
   return cutPicture(image, (context) => context.drawImage(image, 0, 0));
 };
 
+const loadTiles = async (url: string): Promise<LayerPicture['tiles']> => {
+  const picture = await loadPlainPicture(url).catch(() => undefined);
+  return picture?.tiles ?? [];
+};
+
 const findPhoto: PictureFinder = ({ rotation, state }, art) => {
   const photo = readPhoto(state);
   const area = findPictureArea(art, rotation);
@@ -115,13 +120,12 @@ export class FurniturePictures {
       furniture_furnichest: (furniture) => {
         const types = listFloatingFurniture(furniture);
         if (types.length === 0) return undefined;
-        const loadIcon = async (type: FurnitureType): Promise<LayerPicture['tiles']> => {
-          const icon = await loadPlainPicture(await locateIcon(type)).catch(() => undefined);
-          return icon?.tiles ?? [];
-        };
         return {
           name: types.map(({ kind, typeId }) => `${kind}${typeId}`).join(),
-          load: async () => ({ width: 0, height: 0, tiles: (await Promise.all(types.map(loadIcon))).flat() }),
+          load: async () => {
+            const icons = await Promise.all(types.map(async (type) => loadTiles(await locateIcon(type))));
+            return { width: 0, height: 0, tiles: icons.flat() };
+          },
         };
       },
       furniture_external_image: findPhoto,
