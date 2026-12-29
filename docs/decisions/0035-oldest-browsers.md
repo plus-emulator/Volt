@@ -25,6 +25,7 @@ These features came to the last of the three browsers after December 2024. The v
 - An audio context may start only shortly after a click. We create it in the click and hand it to the sound package, which may arrive later.
 - Safari ends a composition before it reports the Enter that ended it, so `isComposing` is false. Only the key code 229 tells that Enter apart, although `keyCode` is deprecated.
 - A stream from a blob costs more than inflating the art. We give the bytes to the inflater directly.
+- WebKit presses the focused button with the Enter that sent a chat line. When the line opens a question that is already loaded, its first button takes that Enter and closes it at once. The chat field cancels every Enter it uses.
 
 ## A fault of WebKit on Linux that we leave alone
 

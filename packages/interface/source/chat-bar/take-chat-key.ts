@@ -43,5 +43,8 @@ const hasAdjustedWhisper = (key: string, { field, selection }: ChatControls): bo
 export const takeChatKey = (event: KeyboardEvent, controls: ChatControls): void => {
   if (isComposing(event)) return;
   if (controls.field.offerKey(event) || hasAdjustedWhisper(event.key, controls)) event.preventDefault();
-  else if (event.key === 'Enter') void sendLine(controls, event.shiftKey);
+  else if (event.key === 'Enter') {
+    event.preventDefault();
+    void sendLine(controls, event.shiftKey);
+  }
 };
