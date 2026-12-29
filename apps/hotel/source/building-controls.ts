@@ -30,9 +30,9 @@ const createPainterLoader =
 
 export const createBuildingControls = (sources: ControlSources): BuildingControls => {
   const { artSources, builder, inventory, followLink, loadDescriber, session, user } = sources;
-  const loadShopOffers = keepLoaded(async (forget) => {
+  const loadShopOffers = keepLoaded(async () => {
     const { loadFurnitureTexts } = await import('./furniture-texts.ts');
-    return loadFurnitureTexts(`${artSources.assetUrl}/packed/shop-offer-ids.txt`, await artSources.names, forget);
+    return loadFurnitureTexts(`${artSources.assetUrl}/packed/shop-offer-ids.txt`, await artSources.names);
   });
   return {
     inventory,

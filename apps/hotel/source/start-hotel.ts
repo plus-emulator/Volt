@@ -17,10 +17,10 @@ import { openSounds } from './open-sounds.ts';
 import { createRoomStage } from './room-stage.ts';
 
 const createDescriberLoader = ({ assetUrl, furnitureIconUrl }: HotelSettings, names: Promise<FurnitureNames>) =>
-  keepLoaded(async (onFailure) => {
+  keepLoaded(async () => {
     const { loadFurnitureDescriber } = await import('./furniture-describer.ts');
     const titlesUrl = `${assetUrl}/packed/furniture-titles.txt`;
-    return loadFurnitureDescriber({ names, titlesUrl, iconUrl: furnitureIconUrl, onFailure });
+    return loadFurnitureDescriber({ names, titlesUrl, iconUrl: furnitureIconUrl });
   });
 
 const announceMissingArt = ({ announcements }: Pick<HotelWorld, 'announcements'>): void =>

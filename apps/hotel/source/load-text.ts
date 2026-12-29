@@ -5,12 +5,16 @@ const readText = async (url: string): Promise<string> => {
   return response.text();
 };
 
-export const loadText = async (url: string, onFailure?: () => void): Promise<string> => {
+let failureCount = 0;
+
+export const countTextFailures = (): number => failureCount;
+
+export const loadText = async (url: string): Promise<string> => {
   try {
     return await readText(url);
   } catch (error) {
     reportError(error);
-    onFailure?.();
+    failureCount += 1;
     return '';
   }
 };

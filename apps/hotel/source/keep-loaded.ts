@@ -1,4 +1,4 @@
-import { loadText } from './load-text.ts';
+import { countTextFailures, loadText } from './load-text.ts';
 
 export const keepLoaded = <Content>(load: (forget: () => void) => Promise<Content>): (() => Promise<Content>) => {
   let content: Promise<Content> | undefined;
@@ -6,8 +6,11 @@ export const keepLoaded = <Content>(load: (forget: () => void) => Promise<Conten
     content = undefined;
   };
   const loadAgain = async (): Promise<Content> => {
+    const earlierFailures = countTextFailures();
     try {
-      return await load(forget);
+      const loaded = await load(forget);
+      if (countTextFailures() > earlierFailures) forget();
+      return loaded;
     } catch (error) {
       forget();
       throw error;
@@ -22,4 +25,4 @@ export const keepLoaded = <Content>(load: (forget: () => void) => Promise<Conten
 export const keepText = <Content>(
   url: string,
   read: (text: string) => Content | Promise<Content>,
-): (() => Promise<Content>) => keepLoaded(async (forget) => read(await loadText(url, forget)));
+): (() => Promise<Content>) => keepLoaded(async () => read(await loadText(url)));

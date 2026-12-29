@@ -13,11 +13,7 @@ const pairTexts = (typeIds: Iterable<number>, section: string): ReadonlyMap<numb
   return new Map([...typeIds].map((typeId, position) => [typeId, texts[position] ?? '']));
 };
 
-export const loadFurnitureTexts = async (
-  url: string,
-  names: FurnitureNames,
-  onFailure?: () => void,
-): Promise<FurnitureTexts> => {
-  const [floorSection = '', wallSection = ''] = (await loadText(url, onFailure)).split(SECTION_SEPARATOR);
+export const loadFurnitureTexts = async (url: string, names: FurnitureNames): Promise<FurnitureTexts> => {
+  const [floorSection = '', wallSection = ''] = (await loadText(url)).split(SECTION_SEPARATOR);
   return { floor: pairTexts(names.floor.keys(), floorSection), wall: pairTexts(names.wall.keys(), wallSection) };
 };

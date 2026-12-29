@@ -51,17 +51,17 @@ const openLazyPreview = async (
   return openProductPreview(container, { artSources, findFigure: () => player.details?.figure ?? PLAIN_FIGURE });
 };
 
-const loadDescriberOfOffers = async (
-  { artSources, loadDescriber, locateImage }: CatalogueSources,
-  onFailure: () => void,
-): Promise<OfferDescriber> => {
+const loadDescriberOfOffers = async ({
+  artSources,
+  loadDescriber,
+  locateImage,
+}: CatalogueSources): Promise<OfferDescriber> => {
   const { loadOfferDescriber } = await import('./offer-describer.ts');
   return loadOfferDescriber({
     packedUrl: `${artSources.assetUrl}/packed`,
     names: artSources.names,
     loadDescriber,
     locateImage,
-    onFailure,
   });
 };
 
@@ -94,7 +94,7 @@ export const createCatalogueControls = (sources: CatalogueSources): CatalogueCon
     loadPetNames: sources.loadPetNames,
     loadFigureImage: sources.view.loadFigureImage,
     redeemVoucher: (code) => session.shop.catalogue.redeemVoucher(code),
-    loadOfferDescriber: keepLoaded((forget) => loadDescriberOfOffers(sources, forget)),
+    loadOfferDescriber: keepLoaded(() => loadDescriberOfOffers(sources)),
     loadOfferTitles: sources.loadOfferTitles,
     openPreview: (container) => openLazyPreview(container, sources),
   };

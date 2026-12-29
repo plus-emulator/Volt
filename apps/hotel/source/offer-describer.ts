@@ -10,7 +10,6 @@ interface OfferSources {
   readonly names: Promise<FurnitureNames>;
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
   readonly locateImage: (path: string) => string;
-  readonly onFailure: () => void;
 }
 
 const PATTERN_IMAGES: Readonly<Record<string, (variant: string) => string>> = {
@@ -47,14 +46,12 @@ const createIconLocator = (
 };
 
 export const loadOfferDescriber = async (sources: OfferSources): Promise<OfferDescriber> => {
-  const { locateImage, onFailure, packedUrl } = sources;
+  const { locateImage, packedUrl } = sources;
   const [names, describeFurniture, productTitles, texts] = await Promise.all([
     sources.names,
     sources.loadDescriber(),
-    loadText(`${packedUrl}/product-titles.txt`, onFailure),
-    sources.names.then((loadedNames) =>
-      loadFurnitureTexts(`${packedUrl}/furniture-descriptions.txt`, loadedNames, onFailure),
-    ),
+    loadText(`${packedUrl}/product-titles.txt`),
+    sources.names.then((loadedNames) => loadFurnitureTexts(`${packedUrl}/furniture-descriptions.txt`, loadedNames)),
   ]);
   const titles = readMessageTexts(productTitles, '|');
   const locateIcon = createIconLocator(names, describeFurniture, locateImage);
