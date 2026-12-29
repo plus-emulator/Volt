@@ -47,6 +47,7 @@ export const createVoteFlow = (hotel: PluginApi, panel: PanelHandle): VoteFlow =
     const tab = window.open('about:blank');
     setView(tab ? { kind: 'tab' } : { kind: 'problem', code: 'popup_blocked' });
     if (!tab) return;
+    tab.opener = null;
     const page = readLink(await hotel.messages.ask(askLink()));
     if (page.kind !== 'page') {
       tab.close();
