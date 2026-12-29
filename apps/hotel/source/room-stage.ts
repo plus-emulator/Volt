@@ -101,7 +101,7 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
   const selection = new RoomSelection(room);
   const picker = new RoomPicker(room, scene);
   const pointer = new RoomPointer({
-    room,
+    ...sources,
     clicks: new RoomClicks({ ...sources, scene, selection, user }),
     picker,
     roomCanvas,

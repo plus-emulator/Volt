@@ -1,4 +1,4 @@
-import type { Avatar } from '@volt/world';
+import type { Avatar, FurnitureReference } from '@volt/world';
 import { lazy, Show } from 'solid-js';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { RoomControls } from '../room-controls.ts';
@@ -11,11 +11,16 @@ const RearrangingMenu = lazy(() => import('../own-avatar-menu/rearranging-menu.t
 
 const identify = (avatar: Avatar | undefined): string | undefined => avatar && `${avatar.kind} ${avatar.accountId}`;
 
+const identifyFurniture = (furniture: FurnitureReference | undefined): string | undefined =>
+  furniture && `${furniture.kind} ${furniture.id}`;
+
 export const SelectionCards = (props: RoomControls) => (
   <>
     <LoadedPanel>
-      <Show when={!props.building.isCarrying() && props.selection.furniture()}>
-        {(furniture) => <FurnitureCard furniture={furniture()} controls={props} />}
+      <Show when={!props.building.isCarrying() && identifyFurniture(props.selection.furniture())} keyed>
+        <Show when={props.selection.furniture()}>
+          {(furniture) => <FurnitureCard furniture={furniture()} controls={props} />}
+        </Show>
       </Show>
     </LoadedPanel>
     <LoadedPanel>

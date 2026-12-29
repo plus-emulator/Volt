@@ -1,5 +1,6 @@
 import type { SpriteOwner, TouchedFurniture } from '@volt/scene';
-import type { Room, Tile } from '@volt/world';
+import type { Player, Room, Tile } from '@volt/world';
+import { followCarriedKeys } from './carried-keys.ts';
 import { followGesture, type Gesture } from './pointer-gesture.ts';
 import type { BuildingShortcut, RoomBuilder } from './room-builder.ts';
 import type { RoomCanvas } from './room-canvas.ts';
@@ -10,6 +11,7 @@ import { followWheel } from './room-wheel.ts';
 import type { RoomZoom } from './room-zoom.ts';
 
 interface PointerOptions {
+  readonly player: Player;
   readonly room: Room;
   readonly roomCanvas: RoomCanvas;
   readonly builder: RoomBuilder;
@@ -35,7 +37,7 @@ export class RoomPointer {
   }
 
   attach(): void {
-    const { builder, roomCanvas, zoom } = this.#options;
+    const { builder, player, room, roomCanvas, zoom } = this.#options;
     const { element, scene } = roomCanvas;
     element.addEventListener('pointerdown', (event) => this.#press(event));
     element.addEventListener('pointermove', (event) => {
@@ -48,16 +50,8 @@ export class RoomPointer {
     element.addEventListener('dblclick', (event) => this.#use(event));
     followWheel(element, { zoom, turnCarried: (step) => builder.turnCarried(step) });
     followPinch(element, zoom);
+    followCarriedKeys({ builder, player, room, scene });
     element.addEventListener('contextmenu', (event) => event.preventDefault());
-    document.addEventListener(
-      'keydown',
-      (event) => {
-        if (event.key !== 'Escape' || !builder.isCarrying()) return;
-        event.preventDefault();
-        builder.stopCarrying();
-      },
-      { capture: true },
-    );
   }
 
   #press(start: PointerEvent): void {

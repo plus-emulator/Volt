@@ -1,8 +1,9 @@
 import type { Avatar } from '@volt/world';
-import { type Element as SolidElement, Show } from 'solid-js';
+import { createSignal, type Element as SolidElement, Show } from 'solid-js';
 import { FollowingFrame } from '../following-frame/following-frame.tsx';
 import { placeAroundAvatar } from '../following-frame/place-frame.ts';
-import type { RoomView } from '../room-view.ts';
+import { isTyping } from '../is-typing.ts';
+import type { RoomView, ScreenPoint } from '../room-view.ts';
 import styles from './avatar-menu.module.css';
 
 interface AvatarMenuProps {
@@ -12,15 +13,28 @@ interface AvatarMenuProps {
   readonly onOpenProfile?: () => void;
 }
 
-export const AvatarMenu = (props: AvatarMenuProps) => (
-  <FollowingFrame follow={(onMove) => props.followAvatar(props.avatar, onMove)} place={placeAroundAvatar}>
-    <nav class={styles['menu']} aria-label={`Commands for ${props.avatar.name}`}>
-      <Show when={props.onOpenProfile} fallback={<strong class={styles['name']}>{props.avatar.name}</strong>}>
-        <button class={styles['name']} type="button" title="Open profile" onClick={() => props.onOpenProfile?.()}>
-          {props.avatar.name}
-        </button>
-      </Show>
-      <div class={styles['commands']}>{props.children}</div>
-    </nav>
-  </FollowingFrame>
-);
+export const AvatarMenu = (props: AvatarMenuProps) => {
+  const [menu, setMenu] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
+  let hasAppeared = false;
+  const appear = (): void => {
+    hasAppeared = true;
+    if (!isTyping()) menu()?.focus({ preventScroll: true });
+  };
+  const follow = (onMove: (point: ScreenPoint | undefined) => void): (() => void) =>
+    props.followAvatar(props.avatar, (point) => {
+      onMove(point);
+      if (point && !hasAppeared) appear();
+    });
+  return (
+    <FollowingFrame follow={follow} place={placeAroundAvatar}>
+      <nav ref={setMenu} class={styles['menu']} tabindex={-1} aria-label={`Commands for ${props.avatar.name}`}>
+        <Show when={props.onOpenProfile} fallback={<strong class={styles['name']}>{props.avatar.name}</strong>}>
+          <button class={styles['name']} type="button" title="Open profile" onClick={() => props.onOpenProfile?.()}>
+            {props.avatar.name}
+          </button>
+        </Show>
+        <div class={styles['commands']}>{props.children}</div>
+      </nav>
+    </FollowingFrame>
+  );
+};

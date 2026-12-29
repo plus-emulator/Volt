@@ -18,6 +18,10 @@
     image-rendering: pixelated;
     pointer-events: auto;
 
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+    }
+
     @media (pointer: coarse) {
       inline-size: 10rem;
     }

@@ -25,6 +25,6 @@ export const CarryingCard = (props: CarryingCardProps) => (
     }
     onClose={props.building.stopCarrying}
   >
-    {props.carrying.kind === 'wall' ? 'Point to a wall.' : 'Point to a tile.'}
+    {props.carrying.kind === 'wall' ? 'Point to a wall.' : 'Point to a tile, or use the arrow keys.'}
   </SelectionCard>
 );
