@@ -24,6 +24,9 @@ export const DialogCard = (props: DialogCardProps) => {
       onKeyDown={(event) => {
         if (event.key === 'Escape' && props.isLocked) event.preventDefault();
       }}
+      onCancel={(event) => {
+        if (props.isLocked) event.preventDefault();
+      }}
       onClose={() => props.onClose()}
     >
       <h2 class={styles['title']}>{props.title}</h2>
