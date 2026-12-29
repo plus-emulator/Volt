@@ -1,0 +1,26 @@
+@layer components {
+  .contents {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(3rem, 1fr));
+    grid-auto-rows: 3rem;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0.5rem 0.5rem 3rem;
+    overflow-y: auto;
+    list-style: none;
+  }
+
+  .product {
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+
+  .quantity {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: 0.125rem;
+    font-weight: bold;
+  }
+}

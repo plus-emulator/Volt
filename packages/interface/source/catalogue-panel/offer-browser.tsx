@@ -7,6 +7,7 @@ import { Well } from '../well/well.tsx';
 import type { GroupChoice } from './choose-group.ts';
 import styles from './offer-browser.module.css';
 import { OfferCell } from './offer-cell.tsx';
+import { OfferContents } from './offer-contents.tsx';
 import { OfferFooter } from './offer-footer.tsx';
 import { OfferPreview } from './offer-preview.tsx';
 
@@ -42,6 +43,7 @@ export const OfferBrowser = (props: OfferBrowserProps) => {
           <OfferPreview
             offer={shownOffer()}
             description={describer()(shownOffer())}
+            contents={shownOffer().products.length > 1 && <OfferContents offer={shownOffer()} describe={describer()} />}
             controls={props.controls}
             groupLook={props.groupChoice?.group()}
           />

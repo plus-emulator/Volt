@@ -1,5 +1,5 @@
 import type { CatalogueOffer, CatalogueProduct, GroupLook } from '@volt/world';
-import { createMemo, For, Show } from 'solid-js';
+import { createMemo, type Element as SolidElement, For, Show } from 'solid-js';
 import type { CatalogueControls, OfferDescription } from '../catalogue-controls.ts';
 import { ProductStage } from '../product-stage/product-stage.tsx';
 import styles from './offer-preview.module.css';
@@ -8,6 +8,7 @@ interface OfferPreviewProps {
   readonly offer: CatalogueOffer;
   readonly groupLook?: GroupLook | undefined;
   readonly description: OfferDescription;
+  readonly contents?: SolidElement;
   readonly controls: CatalogueControls;
 }
 
@@ -20,7 +21,10 @@ export const OfferPreview = (props: OfferPreviewProps) => {
   });
   return (
     <section class={styles['preview']} aria-label={props.description.title}>
-      <Show when={stagedProduct()} fallback={<img class={styles['picture']} src={props.description.iconUrl} alt="" />}>
+      <Show
+        when={stagedProduct()}
+        fallback={props.contents || <img class={styles['picture']} src={props.description.iconUrl} alt="" />}
+      >
         {(product) => (
           <ProductStage product={product()} groupLook={props.groupLook} openPreview={props.controls.openPreview} />
         )}

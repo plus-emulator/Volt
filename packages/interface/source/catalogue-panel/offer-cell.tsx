@@ -1,5 +1,6 @@
 import type { CatalogueOffer } from '@volt/world';
 import { Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { OfferDescription } from '../catalogue-controls.ts';
 import { IconCell } from '../icon-cell/icon-cell.tsx';
 import { PriceTag } from '../price-tag/price-tag.tsx';
@@ -22,6 +23,11 @@ export const OfferCell = (props: OfferCellProps) => (
     isSelected={props.isSelected}
     onSelect={props.onSelect}
   >
+    <Show when={props.offer.clubLevel > 0}>
+      <span class={styles['club']}>
+        <ArtIcon name="club" title="Club" />
+      </span>
+    </Show>
     <Show when={props.hasPrice}>
       <span class={styles['price']}>
         <PriceTag price={props.offer} locateImage={props.locateImage} />

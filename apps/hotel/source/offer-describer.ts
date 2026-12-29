@@ -66,8 +66,9 @@ export const loadOfferDescriber = async (sources: OfferSources): Promise<OfferDe
   return ({ imagePath, productCode, products }) => {
     const [product] = products;
     const furniture = findFurniture(product);
+    const productTitle = furniture ? describeFurniture(furniture).title : productCode;
     return {
-      title: titles.get(productCode) ?? (furniture ? describeFurniture(furniture).title : productCode),
+      title: titles.get(productCode) ?? (products.length > 1 ? 'Bundle' : productTitle),
       text: (furniture && texts[furniture.kind].get(furniture.typeId)) ?? '',
       iconUrl: imagePath || !product ? locateImage(imagePath) : locateIcon(product),
     };
