@@ -33,6 +33,8 @@ interface DressSource {
   readonly subscribe: (listener: () => void) => () => void;
 }
 
+type WalkTileFinder = (point: Point, owner: SpriteOwner | undefined) => Tile | undefined;
+
 export class RoomScene {
   readonly floorCarrier: FloorCarrier;
   readonly wallCarrier: WallCarrier;
@@ -158,22 +160,22 @@ export class RoomScene {
     return art && turnFurniture(furniture, art);
   }
 
-  findWalkTile(point: Point, owner: SpriteOwner | undefined): Tile | undefined {
+  readonly findWalkTile: WalkTileFinder = (point, owner) => {
     if (owner?.kind === 'floor') return this.#furnishings.floor.findSeatTile(owner.id, point);
     return owner ? undefined : findTile(point, this.#room.floorPlan);
-  }
+  };
 
   get pointedOwner(): SpriteOwner | undefined {
     return this.#pointedOwner;
   }
 
-  pointAt(point: Point | undefined): void {
+  pointAt(point: Point | undefined, findWalkTile = this.findWalkTile): void {
     const { companionCarrier, floorCarrier, wallCarrier } = this;
     const hasCargo = floorCarrier.carriedId !== undefined || wallCarrier.carriedId !== undefined;
     const isCarrying = hasCargo || companionCarrier.isCarrying;
     const tile = point && findTile(point, this.#room.stackingMap);
     this.#pointedOwner = point && !isCarrying ? this.findOwnerAt(point) : undefined;
-    this.tileMarks.pointAt(point && !isCarrying ? this.findWalkTile(point, this.#pointedOwner) : undefined);
+    this.tileMarks.pointAt(point && !isCarrying ? findWalkTile(point, this.#pointedOwner) : undefined);
     floorCarrier.pointAt(tile);
     companionCarrier.pointAt(tile);
     wallCarrier.pointAt(point);

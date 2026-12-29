@@ -97,8 +97,8 @@ export class RoomPointer {
   }
 
   #hover(event: PointerEvent): void {
-    const { pointAt, roomCanvas } = this.#options;
-    roomCanvas.scene.pointAt(roomCanvas.locatePointer(event));
+    const { clicks, pointAt, roomCanvas } = this.#options;
+    roomCanvas.scene.pointAt(roomCanvas.locatePointer(event), clicks.findWalkTile);
     pointAt(roomCanvas.scene.pointedOwner);
   }
 
@@ -107,7 +107,7 @@ export class RoomPointer {
     const owner = this.#findOwner(event);
     if (owner && this.#hasTakenClick(owner, event)) return;
     clicks.click(owner);
-    const tile = clicks.findWalkTile(owner, roomCanvas.locatePointer(event));
+    const tile = clicks.findWalkTile(roomCanvas.locatePointer(event), owner);
     if (tile) walkTo(tile);
   }
 

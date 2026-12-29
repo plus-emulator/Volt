@@ -27,7 +27,11 @@ export class RoomClicks {
 
   constructor(sources: ClickSources) {
     this.#sources = sources;
-    sources.wiredRoom.clicks.subscribe(() => this.#readAnswer());
+    const { cinematic, clicks } = sources.wiredRoom;
+    clicks.subscribe(() => this.#readAnswer());
+    cinematic.subscribe(() => {
+      if (cinematic.rules?.canWalk === false) sources.scene.tileMarks.pointAt(undefined);
+    });
   }
 
   readonly isPassedThrough = (owner: SpriteOwner): boolean => {
@@ -41,7 +45,7 @@ export class RoomClicks {
     return !this.#sources.wiredRoom.cinematic.rules;
   }
 
-  readonly findWalkTile = (owner: SpriteOwner | undefined, point: Point): Tile | undefined => {
+  readonly findWalkTile = (point: Point, owner: SpriteOwner | undefined): Tile | undefined => {
     const { room, scene, wiredRoom } = this.#sources;
     if (wiredRoom.cinematic.rules?.canWalk === false) return undefined;
     if (owner?.kind !== 'avatar') return scene.findWalkTile(point, this.#findReached(owner));
