@@ -24,7 +24,6 @@ import {
   readPetFigure,
   readSpriteAssets,
   readSurfacePatterns,
-  type SpriteImage,
   type SurfacePatterns,
   Wardrobe,
 } from '@volt/scene';
@@ -76,8 +75,6 @@ export class RoomArt {
   readonly #loader: ArtLoader;
   readonly #names: Promise<FurnitureNames>;
   readonly #wardrobe: Promise<Wardrobe>;
-  readonly #badgeComposer: GroupBadgeComposer;
-  readonly #groupBadges = new RecentArt<Promise<SpriteImage>>();
   readonly #figureAssets = new RecentArt<Promise<FigureAssets>>();
   readonly #figureArt = new RecentArt<Promise<FigureArt>>();
   readonly #furnitureArt = new RecentArt<Promise<FurnitureArt | undefined>>();
@@ -92,6 +89,7 @@ export class RoomArt {
   constructor(sources: ArtSources) {
     const { assetUrl, badgeComposer, furnitureIconUrl, habbicons, loader, locateBadge, names, wardrobe } = sources;
     this.#pictures = new FurniturePictures({
+      composeGroupBadge: badgeComposer.compose,
       locateBadge,
       locateIcon: async ({ kind, typeId }) =>
         `${furnitureIconUrl}/${nameFurnitureIcon((await names)[kind].get(typeId)?.className ?? '')}`,
@@ -100,7 +98,6 @@ export class RoomArt {
     this.loadPicture = this.#pictures.load;
     this.loadHabbicon = habbicons.load;
     this.#assetUrl = assetUrl;
-    this.#badgeComposer = badgeComposer;
     this.#loader = loader;
     this.#names = names;
     this.#wardrobe = wardrobe;
@@ -108,7 +105,6 @@ export class RoomArt {
 
   leaveRoom(): void {
     for (const art of [
-      this.#groupBadges,
       this.#figureAssets,
       this.#figureArt,
       this.#furnitureArt,
@@ -186,7 +182,7 @@ export class RoomArt {
     return image && paintImage(image);
   };
 
-  readonly loadFurnitureLook: FurnitureLookLoader = async (kind, { groupLook, state, typeId }) => {
+  readonly loadFurnitureLook: FurnitureLookLoader = async (kind, { state, typeId }) => {
     const names = await this.#names;
     const name = names[kind].get(typeId);
     if (!name) return undefined;
@@ -199,14 +195,9 @@ export class RoomArt {
     return {
       art,
       colorNumber: art.purpose === 'note' ? findNoteColorNumber(art, state) : colorNumber,
-      groupBadge: art.hasGroupBadge && groupLook ? await this.#loadGroupBadge(groupLook.badge) : undefined,
       posture,
     };
   };
-
-  #loadGroupBadge(code: string): Promise<SpriteImage> {
-    return this.#groupBadges.find(code, () => this.#badgeComposer.compose(code));
-  }
 
   #loadPetOf(figure: string): Promise<PetArt | undefined> {
     return this.loadPetArt(readPetFigure(figure).typeId);

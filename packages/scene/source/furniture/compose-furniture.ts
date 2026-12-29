@@ -41,7 +41,6 @@ export interface FurniturePose {
   readonly art: FurnitureArt;
   readonly picture: LayerPicture | undefined;
   readonly colorNumber: number;
-  readonly groupBadge: SpriteImage | undefined;
   readonly animation: Animation | undefined;
   readonly elapsedFrames: number;
   readonly opacity: number;
@@ -85,19 +84,19 @@ const animateLayer = (
 };
 
 const findLayerImages = (pose: FurniturePose, posedLayer: PosedLayer): readonly LayerImage[] => {
-  const { art, furniture, groupBadge, picture } = pose;
+  const { art, furniture, picture } = pose;
   const { direction, layer, layerIndex } = posedLayer;
   const { frameNumber, x, y } = animateLayer(pose, posedLayer);
   const asset = art.assets.get(`${art.name}_64_${LAYER_LETTERS[layerIndex]}_${direction}_${frameNumber}`);
   if (picture && isPictureLayer(layer)) return placePicture({ art, furniture, picture, layer, asset });
-  const image = art.hasGroupBadge && layer.tag === GROUP_BADGE_TAG ? groupBadge : asset;
-  if (!image) return [];
+  const isPlaceholder = art.hasGroupBadge && layer.tag === GROUP_BADGE_TAG;
+  if (!asset || isPlaceholder) return [];
   const shift = moveBoard(art, furniture);
   return [
     {
-      ...image,
-      offsetX: image.offsetX + layer.x + x + shift.x,
-      offsetY: image.offsetY + layer.y + y + shift.y,
+      ...asset,
+      offsetX: asset.offsetX + layer.x + x + shift.x,
+      offsetY: asset.offsetY + layer.y + y + shift.y,
     },
   ];
 };

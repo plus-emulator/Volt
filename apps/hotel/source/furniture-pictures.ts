@@ -6,6 +6,7 @@ import {
   type FurnitureArt,
   type LayerPicture,
   type PictureLoader,
+  type SpriteImage,
 } from '@volt/scene';
 import {
   findThumbnailPath,
@@ -21,6 +22,7 @@ import { cutPicture, loadImage } from './cut-picture.ts';
 import { RecentArt } from './recent-art.ts';
 
 interface PictureSources {
+  readonly composeGroupBadge: (code: string) => Promise<SpriteImage>;
   readonly locateBadge: (code: string) => string;
   readonly locateIcon: (type: FurnitureType) => Promise<string>;
   readonly loadFigure: (figure: string) => Promise<FigureArt>;
@@ -42,6 +44,12 @@ const loadPlainPicture = async (url: string): Promise<LayerPicture | undefined> 
   const image = await loadImage(url);
   return cutPicture(image, (context) => context.drawImage(image, 0, 0));
 };
+
+const readTile = ({ frame, offsetX, offsetY }: SpriteImage): LayerPicture => ({
+  width: frame.width,
+  height: frame.height,
+  tiles: [{ frame, x: offsetX, y: offsetY }],
+});
 
 const loadTiles = async (url: string): Promise<LayerPicture['tiles']> => {
   const picture = await loadPlainPicture(url).catch(() => undefined);
@@ -78,8 +86,12 @@ export class FurniturePictures {
   #billboards = new BillboardPictures();
   readonly #finders: Readonly<Record<string, PictureFinder>>;
 
-  constructor({ loadFigure, locateBadge, locateIcon }: PictureSources) {
+  constructor({ composeGroupBadge, loadFigure, locateBadge, locateIcon }: PictureSources) {
     this.#finders = {
+      furniture_guild_customized: ({ groupLook }, art) => {
+        if (!art.hasGroupBadge || !groupLook) return undefined;
+        return { name: groupLook.badge, load: async () => readTile(await composeGroupBadge(groupLook.badge)) };
+      },
       furniture_badge_display: (furniture) => {
         const { badgeCode } = readBadgeDisplay(furniture);
         if (badgeCode === '') return undefined;
@@ -94,9 +106,7 @@ export class FurniturePictures {
           name: [clothes, direction].join(),
           load: async () => {
             const image = (await loadFigure(`${clothes}.${BARE_BODY}`)).drawFullFigure(direction);
-            if (!image) return undefined;
-            const { frame, offsetX, offsetY } = image;
-            return { width: frame.width, height: frame.height, tiles: [{ frame, x: offsetX, y: offsetY }] };
+            return image && readTile(image);
           },
         };
       },
