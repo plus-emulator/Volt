@@ -55,6 +55,9 @@ interface DisplayOptions {
 const PREVIEW_OPACITY = 0.5;
 const HALF_VISIBLE = 0.5;
 
+const isSameModel = (first: FurnitureModel, second: FurnitureModel): boolean =>
+  first.typeId === second.typeId && first.state === second.state;
+
 export class FurnitureDisplay {
   readonly #options: DisplayOptions;
   readonly #placedFurniture = new Map<number, PlacedFurniture>();
@@ -89,7 +92,7 @@ export class FurnitureDisplay {
     }
     const look = await this.loadLook(requested);
     const furniture = this.#findFurniture(id);
-    if (!look || furniture?.typeId !== requested.typeId) return;
+    if (!look || !furniture || !isSameModel(furniture, requested)) return;
     this.#place(furniture, look);
     await this.#hangPicture(furniture, look.art);
   }
