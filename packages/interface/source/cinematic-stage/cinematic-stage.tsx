@@ -21,9 +21,7 @@ export const CinematicStage = (props: RoomControls) => {
         </Show>
       </div>
       <div class={[styles['bar'], styles['bottom']]} />
-      <For each={speechCards()} keyed={({ speechId }) => speechId}>
-        {(card) => <SpeechCard card={card()} controls={props} />}
-      </For>
+      <For each={speechCards()}>{(card) => <SpeechCard card={card} controls={props} />}</For>
     </div>
   );
 };
