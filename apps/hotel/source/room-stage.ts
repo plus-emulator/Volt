@@ -13,21 +13,7 @@ import type {
   RoomView,
 } from '@volt/interface';
 import type { RoomScene } from '@volt/scene';
-import type { HotelSession } from '@volt/session';
-import type {
-  Announcements,
-  Catalogue,
-  FurnitureContents,
-  Inventory,
-  Navigator,
-  Player,
-  Preferences,
-  Reports,
-  Room,
-  StaffDesk,
-  Wired,
-  WiredRoom,
-} from '@volt/world';
+import type { HotelSession, HotelWorld } from '@volt/session';
 import { type Accessor, createSignal } from 'solid-js';
 import { createBuildingControls } from './building-controls.ts';
 import { createContentsControls } from './contents-controls.ts';
@@ -46,25 +32,13 @@ import type { RoomZoom } from './room-zoom.ts';
 
 const NO_PLAYER = 0;
 
-interface StageSources {
-  readonly announcements: Announcements;
-  readonly catalogue: Catalogue;
+interface StageSources extends HotelWorld {
   readonly contributions: Contributions;
   readonly figure: FigureControls;
-  readonly room: Room;
-  readonly player: Player;
-  readonly preferences: Preferences;
-  readonly contents: FurnitureContents;
-  readonly inventory: Inventory;
-  readonly navigator: Navigator;
-  readonly reports: Reports;
   readonly session: HotelSession;
-  readonly staffDesk: StaffDesk;
   readonly art: RoomArt;
   readonly artSources: ArtSources;
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
-  readonly wired: Wired;
-  readonly wiredRoom: WiredRoom;
 }
 
 export interface RoomStage {
