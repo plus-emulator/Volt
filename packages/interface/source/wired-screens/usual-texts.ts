@@ -6,6 +6,8 @@ interface UsualTexts {
   readonly otherButton: string;
 }
 
+export const SCREEN_TITLE = 'Player-made window';
+
 export const USUAL_TEXTS: Readonly<Record<WiredScreen['content']['kind'], UsualTexts>> = {
   notification: { title: 'Notification', mainButton: 'OK', otherButton: '' },
   warning: { title: 'Warning', mainButton: 'Continue', otherButton: 'Cancel' },

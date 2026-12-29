@@ -3,7 +3,7 @@ import { Panel } from '../panel/panel.tsx';
 import { PanelBody } from '../panel-body/panel-body.tsx';
 import { holdKeys } from './hold-keys.ts';
 import { ScreenKeys } from './screen-keys.tsx';
-import { USUAL_TEXTS } from './usual-texts.ts';
+import { SCREEN_TITLE, USUAL_TEXTS } from './usual-texts.ts';
 
 interface KeyboardScreenProps {
   readonly title: string;
@@ -18,8 +18,9 @@ export const KeyboardScreen = (props: KeyboardScreenProps) => {
     (input) => props.onAnswer(input),
   );
   return (
-    <Panel title={props.title || USUAL_TEXTS.keyboard.title} onClose={props.onClose}>
+    <Panel title={SCREEN_TITLE} onClose={props.onClose}>
       <PanelBody>
+        <strong>{props.title || USUAL_TEXTS.keyboard.title}</strong>
         <ScreenKeys keys={props.keyboard.keys} pressedKeys={heldKeys()} onPress={press} />
       </PanelBody>
     </Panel>
