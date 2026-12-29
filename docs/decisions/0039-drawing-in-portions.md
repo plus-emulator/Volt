@@ -18,7 +18,7 @@ We changed rooms as the benchmark does, in 11 alternating rounds, in Chromium wi
 
 ## A full atlas stays full
 
-When the art of a room does not fit into 16 pages, the atlas starts again once at 16 pages to drop frames that are no longer shown. If the art still does not fit, frames without a place are left out, and the atlas does not start again until the room changes or the room needs fewer frames. Before, every redraw created and uploaded all 16 pages again.
+When the art of a room does not fit into 16 pages, the atlas starts again once at 16 pages to drop frames that are no longer shown. If the art still does not fit, frames without a place are left out, and the atlas does not start again until the room changes, even when the room needs fewer frames by then. Before, every redraw created and uploaded all 16 pages again.
 
 ## The atlas keeps its texture between rooms
 
