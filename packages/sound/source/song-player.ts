@@ -1,6 +1,6 @@
 import type { Playback, Song, SongPreview } from '@volt/world';
 import { BEAT_SECONDS, type Clip, readArrangement } from './read-arrangement.ts';
-import { FRAMES_PER_SECOND, type SoundMixer } from './sound-mixer.ts';
+import type { SoundMixer } from './sound-mixer.ts';
 
 type Samples = ReadonlyMap<number, AudioBuffer>;
 
@@ -16,16 +16,16 @@ interface SongEntry {
   readonly fader: GainNode | undefined;
 }
 
-const FRAMES_PER_BEAT = BEAT_SECONDS * FRAMES_PER_SECOND;
 const MILLISECONDS_PER_SECOND = 1000;
 const LEAD_SECONDS = 0.05;
 const FADE_IN_SECONDS = 0.5;
 const FADE_OUT_SECONDS = 2;
 
 const fitToBeats = (sample: AudioBuffer): AudioBuffer => {
-  const beats = Math.max(1, Math.round(sample.length / FRAMES_PER_BEAT));
-  const { numberOfChannels, sampleRate } = sample;
-  const fitted = new AudioBuffer({ length: beats * FRAMES_PER_BEAT, numberOfChannels, sampleRate });
+  const { length, numberOfChannels, sampleRate } = sample;
+  const framesPerBeat = BEAT_SECONDS * sampleRate;
+  const beats = Math.max(1, Math.round(length / framesPerBeat));
+  const fitted = new AudioBuffer({ length: beats * framesPerBeat, numberOfChannels, sampleRate });
   for (let channel = 0; channel < numberOfChannels; channel += 1) {
     fitted.copyToChannel(sample.getChannelData(channel), channel);
   }

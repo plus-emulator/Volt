@@ -14,13 +14,16 @@ interface SoundSources {
 }
 
 const GESTURES = ['pointerup', 'keydown'] as const;
+const FRAMES_PER_SECOND = 44_100;
 
-const waitForGesture = (): Promise<void> =>
+const startAudioInGesture = (): Promise<AudioContext> =>
   new Promise((resolve) => {
     const waiting = new AbortController();
     const finish = (): void => {
       waiting.abort();
-      resolve();
+      const context = new AudioContext({ sampleRate: FRAMES_PER_SECOND });
+      void context.resume();
+      resolve(context);
     };
     for (const gesture of GESTURES) addEventListener(gesture, finish, { capture: true, signal: waiting.signal });
   });
@@ -28,9 +31,9 @@ const waitForGesture = (): Promise<void> =>
 export const openSounds = async (sources: SoundSources): Promise<void> => {
   const { announcements, furnitureSounds, music, preferences, room, settings, soundCues } = sources;
   furnitureSounds.subscribe((sound) => soundCues.give({ kind: 'sample', channel: 'furniture', ...sound }));
-  await waitForGesture();
+  const context = await startAudioInGesture();
   const { SoundPlayer } = await import('@volt/sound');
-  const player = new SoundPlayer(settings);
+  const player = new SoundPlayer(context, settings);
   const changeVolumes = (): void => player.changeVolumes(preferences.volumes);
   changeVolumes();
   preferences.subscribe(changeVolumes);

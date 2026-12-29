@@ -13,15 +13,18 @@ const ECHO_MILLISECONDS = 30;
 
 export class SoundPlayer {
   readonly #addresses: SoundAddresses;
-  readonly #mixer = new SoundMixer();
-  readonly #library = new SoundLibrary(this.#mixer.decode);
-  readonly #songPlayer = new SongPlayer(this.#mixer, (sampleId) => this.#loadSample(sampleId));
+  readonly #mixer: SoundMixer;
+  readonly #library: SoundLibrary;
+  readonly #songPlayer: SongPlayer;
   readonly #samples = new Set<AudioBufferSourceNode>();
   readonly #lastPlayedAt = new Map<number, number>();
   #visitNumber = 0;
 
-  constructor(addresses: SoundAddresses) {
+  constructor(context: AudioContext, addresses: SoundAddresses) {
     this.#addresses = addresses;
+    this.#mixer = new SoundMixer(context);
+    this.#library = new SoundLibrary(this.#mixer.decode);
+    this.#songPlayer = new SongPlayer(this.#mixer, (sampleId) => this.#loadSample(sampleId));
   }
 
   changeVolumes(volumes: Volumes): void {

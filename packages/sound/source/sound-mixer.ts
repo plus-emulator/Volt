@@ -1,6 +1,5 @@
 import type { SoundChannel, Volumes } from '@volt/world';
 
-export const FRAMES_PER_SECOND = 44_100;
 const LOUDEST_VOLUME = 100;
 
 interface SoundStart {
@@ -11,14 +10,19 @@ interface SoundStart {
 }
 
 export class SoundMixer {
-  readonly #context = new AudioContext({ sampleRate: FRAMES_PER_SECOND });
-  readonly #channels: Readonly<Record<SoundChannel, GainNode>> = {
-    hotel: this.#addChannel(),
-    furniture: this.#addChannel(),
-    music: this.#addChannel(),
-    wired: this.#addChannel(),
-  };
+  readonly #context: AudioContext;
+  readonly #channels: Readonly<Record<SoundChannel, GainNode>>;
   readonly #playing = new Set<AudioBufferSourceNode>();
+
+  constructor(context: AudioContext) {
+    this.#context = context;
+    this.#channels = {
+      hotel: this.#addChannel(),
+      furniture: this.#addChannel(),
+      music: this.#addChannel(),
+      wired: this.#addChannel(),
+    };
+  }
 
   get now(): number {
     return this.#context.currentTime;
