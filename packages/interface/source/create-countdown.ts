@@ -1,4 +1,4 @@
-import { type Accessor, createEffect, createSignal } from 'solid-js';
+import { type Accessor, createEffect, createSignal, untrack } from 'solid-js';
 
 const MILLISECONDS_PER_SECOND = 1000;
 
@@ -6,7 +6,7 @@ const countSeconds = (endsAt: number | undefined): number =>
   Math.max(0, Math.ceil(((endsAt ?? 0) - performance.now()) / MILLISECONDS_PER_SECOND));
 
 export const createCountdown = (readEnd: Accessor<number | undefined>): Accessor<number> => {
-  const [secondsLeft, setSecondsLeft] = createSignal(0);
+  const [secondsLeft, setSecondsLeft] = createSignal(countSeconds(untrack(readEnd)));
   createEffect(readEnd, (endsAt) => {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const tick = (): void => {

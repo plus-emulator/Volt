@@ -11,11 +11,16 @@ interface QuestionCardProps {
 export const QuestionCard = (props: QuestionCardProps) => {
   const { acceptTitle, declineTitle, field, onAnswer, text, title } = props.question;
   const [answer, setAnswer] = createSignal(field?.text ?? '');
+  let acceptedAnswer: string | undefined;
+  const accept = (close: () => void): void => {
+    acceptedAnswer = answer();
+    close();
+  };
   return (
     <DialogCard
       title={title}
       text={text}
-      field={
+      field={(close) =>
         field && (
           <TextField
             type={field.type}
@@ -23,18 +28,18 @@ export const QuestionCard = (props: QuestionCardProps) => {
             text={answer()}
             longestText={field.longestText}
             onInput={setAnswer}
-            onEnter={() => onAnswer(answer())}
+            onEnter={() => accept(close)}
           />
         )
       }
-      onClose={() => onAnswer(undefined)}
+      onClose={() => onAnswer(acceptedAnswer)}
     >
       {(close) => (
         <>
           <Show when={declineTitle}>
             <PushButton onPress={close}>{declineTitle}</PushButton>
           </Show>
-          <PushButton isMainAction onPress={() => onAnswer(answer())}>
+          <PushButton isMainAction onPress={() => accept(close)}>
             {acceptTitle}
           </PushButton>
         </>

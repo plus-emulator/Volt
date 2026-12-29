@@ -18,14 +18,14 @@ export const RewardCard = (props: RewardCardProps) => {
     <DialogCard
       title="Your reward"
       text={props.reward.text || 'Congratulations! This is for you.'}
-      field={
+      field={() => (
         <>
           <ExchangeParts parts={props.reward.parts} describe={describer()} />
           <Show when={hasCredits()}>
             <span>You can collect the credits in your earnings.</span>
           </Show>
         </>
-      }
+      )}
       onClose={props.onClose}
     >
       {(close) => <PushButton onPress={close}>Great!</PushButton>}
