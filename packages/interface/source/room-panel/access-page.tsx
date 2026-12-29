@@ -2,7 +2,8 @@ import type { RoomSettings } from '@volt/world';
 import { Show } from 'solid-js';
 import { CheckField } from '../check-field/check-field.tsx';
 import { LabelledField } from '../labelled-field/labelled-field.tsx';
-import { SelectField, type SelectOption } from '../select-field/select-field.tsx';
+import { RadioField } from '../radio-field/radio-field.tsx';
+import type { SelectOption } from '../select-field/select-field.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import styles from './room-panel.module.css';
 import type { SettingsPageProps } from './settings-page-props.ts';
@@ -17,8 +18,8 @@ const ACCESS_OPTIONS: readonly SelectOption<RoomSettings['access']>[] = [
 
 export const AccessPage = (props: SettingsPageProps) => (
   <>
-    <SelectField
-      title="Door"
+    <RadioField
+      title="Who can enter"
       options={ACCESS_OPTIONS}
       value={props.draft.access}
       onChange={(access) => props.onChange({ access })}
@@ -35,6 +36,7 @@ export const AccessPage = (props: SettingsPageProps) => (
       </LabelledField>
       <p class={styles['hint']}>The hotel never shows the old password, so type it again when you save.</p>
     </Show>
+    <strong>Pets</strong>
     <CheckField
       title="Visitors can bring pets"
       isChecked={props.draft.canPetsEnter}
@@ -49,11 +51,6 @@ export const AccessPage = (props: SettingsPageProps) => (
       title="Pets stay silent"
       isChecked={props.draft.hasSilentPets}
       onChange={(hasSilentPets) => props.onChange({ hasSilentPets })}
-    />
-    <CheckField
-      title="Avatars can walk through each other"
-      isChecked={props.draft.canWalkThrough}
-      onChange={(canWalkThrough) => props.onChange({ canWalkThrough })}
     />
   </>
 );

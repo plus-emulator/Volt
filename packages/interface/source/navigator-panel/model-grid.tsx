@@ -1,6 +1,7 @@
 import type { RoomModel } from '@volt/world';
 import { For } from 'solid-js';
 import { IconCell } from '../icon-cell/icon-cell.tsx';
+import { Well } from '../well/well.tsx';
 import styles from './model-grid.module.css';
 
 interface ModelGridProps {
@@ -12,19 +13,23 @@ interface ModelGridProps {
 
 export const ModelGrid = (props: ModelGridProps) => (
   <fieldset class={styles['models']}>
-    <legend class={styles['title']}>Floor plan</legend>
-    <For each={props.models}>
-      {({ name, tileCount }) => (
-        <IconCell
-          title={`${tileCount} tiles`}
-          label={`Floor plan with ${tileCount} tiles`}
-          iconUrl={props.locateImage(name)}
-          isSelected={name === props.selectedName}
-          onSelect={() => props.onSelect(name)}
-        >
-          {tileCount} tiles
-        </IconCell>
-      )}
-    </For>
+    <legend class={styles['title']}>Choose a floor plan</legend>
+    <Well>
+      <div class={styles['grid']}>
+        <For each={props.models}>
+          {({ name, tileCount }) => (
+            <IconCell
+              title={`${tileCount} tiles`}
+              label={`Floor plan with ${tileCount} tiles`}
+              iconUrl={props.locateImage(name)}
+              isSelected={name === props.selectedName}
+              onSelect={() => props.onSelect(name)}
+            >
+              {tileCount} tiles
+            </IconCell>
+          )}
+        </For>
+      </div>
+    </Well>
   </fieldset>
 );

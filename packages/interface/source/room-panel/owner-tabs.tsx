@@ -3,8 +3,8 @@ import { createSignal, Match, onSettled, Show, Switch } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
+import type { SelectOption } from '../select-field/select-field.tsx';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
-import { BannedPlayers } from './banned-players.tsx';
 import { FilteredWords } from './filtered-words.tsx';
 import { RightsHolders } from './rights-holders.tsx';
 import styles from './room-panel.module.css';
@@ -16,15 +16,14 @@ interface OwnerTabsProps {
   readonly room: Room;
 }
 
-type Tab = SettingsPage | 'rights' | 'bans' | 'words';
+type Tab = SettingsPage | 'rights' | 'words';
 
-const TABS: readonly { readonly value: Tab; readonly title: string }[] = [
+const TABS: readonly SelectOption<Tab>[] = [
   { value: 'general', title: 'General' },
   { value: 'access', title: 'Access' },
-  { value: 'rules', title: 'Rules' },
-  { value: 'club', title: 'Club' },
   { value: 'rights', title: 'Rights' },
-  { value: 'bans', title: 'Bans' },
+  { value: 'club', title: 'Club' },
+  { value: 'rules', title: 'Rules' },
   { value: 'words', title: 'Words' },
 ];
 
@@ -33,7 +32,7 @@ export const OwnerTabs = (props: OwnerTabsProps) => {
   const settings = followSource(props.controls.ownership, (ownership) => ownership.settings);
   const findPage = (): SettingsPage | undefined => {
     const name = tab();
-    return name === 'rights' || name === 'bans' || name === 'words' ? undefined : name;
+    return name === 'rights' || name === 'words' ? undefined : name;
   };
 
   onSettled(props.controls.openSettings);
@@ -47,9 +46,6 @@ export const OwnerTabs = (props: OwnerTabsProps) => {
       <Switch>
         <Match when={tab() === 'rights'}>
           <RightsHolders controls={props.controls} />
-        </Match>
-        <Match when={tab() === 'bans'}>
-          <BannedPlayers controls={props.controls} />
         </Match>
         <Match when={tab() === 'words'}>
           <FilteredWords controls={props.controls} />

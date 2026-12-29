@@ -10,6 +10,7 @@ export const ClubPage = (props: ClubPageProps) => (
     <Show when={!props.isClubMember}>
       <p class={styles['hint']}>Only club members can change these settings.</p>
     </Show>
+    <strong>Walls and floor</strong>
     <CheckField
       title="Hide the walls"
       isChecked={props.draft.hasHiddenWalls}
@@ -17,6 +18,7 @@ export const ClubPage = (props: ClubPageProps) => (
       onChange={(hasHiddenWalls) => props.onChange({ hasHiddenWalls })}
     />
     <ThicknessFields {...props} />
+    <strong>How avatars behave</strong>
     <CheckField
       title="Avatars leave when they step on the door tile"
       isChecked={props.draft.isDoorTileExit}

@@ -1,6 +1,7 @@
 import type { Room } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
+import { LinkButton } from '../link-button/link-button.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import styles from './room-panel.module.css';
 
@@ -18,9 +19,9 @@ export const RoomDeletion = (props: RoomDeletionProps) => {
       <Show
         when={isAsking()}
         fallback={
-          <PushButton isDisabled={hasGroup()} onPress={() => setIsAsking(true)}>
+          <LinkButton isAlarming isDisabled={hasGroup()} onPress={() => setIsAsking(true)}>
             {hasGroup() ? 'A group lives here, so you cannot delete this room' : 'Delete this room'}
-          </PushButton>
+          </LinkButton>
         }
       >
         <span class={styles['question']}>

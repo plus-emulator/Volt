@@ -1,5 +1,4 @@
 import { CheckField } from '../check-field/check-field.tsx';
-import { LabelledField } from '../labelled-field/labelled-field.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import styles from './room-panel.module.css';
 
@@ -13,9 +12,9 @@ interface IdleFieldProps {
 }
 
 export const IdleField = (props: IdleFieldProps) => (
-  <div class={styles['pair']}>
+  <div>
     <CheckField title={props.title} isChecked={props.isOn} isDisabled={props.isDisabled} onChange={props.onSwitch} />
-    <LabelledField title="After seconds">
+    <div class={styles['idle']}>
       <TextField
         type="number"
         label={`${props.title} after seconds`}
@@ -23,6 +22,7 @@ export const IdleField = (props: IdleFieldProps) => (
         isDisabled={props.isDisabled || !props.isOn}
         onInput={(text) => props.onChange(Math.trunc(Number(text)))}
       />
-    </LabelledField>
+      seconds
+    </div>
   </div>
 );

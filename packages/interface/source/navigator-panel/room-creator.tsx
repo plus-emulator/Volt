@@ -2,9 +2,9 @@ import type { NewRoom } from '@volt/world';
 import { createSignal, onSettled } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
-import { PushButton } from '../push-button/push-button.tsx';
 import { RoomBasicsFields } from '../room-basics/room-basics-fields.tsx';
 import { createCreation } from './create-creation.ts';
+import { CreatorFooter } from './creator-footer.tsx';
 import { ModelGrid } from './model-grid.tsx';
 import styles from './room-creator.module.css';
 
@@ -34,13 +34,12 @@ export const RoomCreator = (props: RoomCreatorProps) => {
   const change = (part: Partial<NewRoom>): void => {
     setDraft((previous) => ({ ...previous, ...part }));
   };
-  const canCreate = () => creation.canStart() && room().name.trim().length >= SHORTEST_NAME;
 
   onSettled(prepareRoom);
 
   return (
     <div class={styles['creator']}>
-      <div class={styles['fields']}>
+      <div class={styles['form']}>
         <RoomBasicsFields
           basics={room()}
           navigator={navigator}
@@ -49,20 +48,19 @@ export const RoomCreator = (props: RoomCreatorProps) => {
           longestDescription={LONGEST_DESCRIPTION}
           onChange={change}
         />
-        <ModelGrid
-          models={models()}
-          selectedName={room().modelName}
-          locateImage={locateModelImage}
-          onSelect={(modelName) => change({ modelName })}
+        <CreatorFooter
+          creation={creation}
+          canCreate={room().name.trim().length >= SHORTEST_NAME}
+          onCreate={() => creation.start({ ...room(), name: room().name.trim() })}
+          onCancel={props.onCancel}
         />
       </div>
-      <output class={styles['notice']}>{creation.notice()}</output>
-      <div class={styles['buttons']}>
-        <PushButton onPress={props.onCancel}>Back</PushButton>
-        <PushButton isDisabled={!canCreate()} onPress={() => creation.start({ ...room(), name: room().name.trim() })}>
-          Create
-        </PushButton>
-      </div>
+      <ModelGrid
+        models={models()}
+        selectedName={room().modelName}
+        locateImage={locateModelImage}
+        onSelect={(modelName) => change({ modelName })}
+      />
     </div>
   );
 };

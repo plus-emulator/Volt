@@ -1,6 +1,7 @@
 import { Show } from 'solid-js';
 import { PushButton } from '../push-button/push-button.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
+import { Well } from '../well/well.tsx';
 import styles from './removable-list.module.css';
 
 interface RemovableListProps<Entry> {
@@ -10,11 +11,11 @@ interface RemovableListProps<Entry> {
   readonly onRemove: (entry: Entry) => void;
 }
 
-const ROW_HEIGHT = 48;
+const ROW_HEIGHT = matchMedia('(pointer: coarse)').matches ? 48 : 28;
 
 export const RemovableList = <Entry extends { readonly name: string }>(props: RemovableListProps<Entry>) => (
-  <div class={styles['list']}>
-    <Show when={props.entries.length > 0} fallback={props.emptyText}>
+  <Well>
+    <Show when={props.entries.length > 0} fallback={<p class={styles['empty']}>{props.emptyText}</p>}>
       <VirtualGrid entries={props.entries} cellHeight={ROW_HEIGHT}>
         {(entry) => (
           <div class={styles['row']}>
@@ -26,5 +27,5 @@ export const RemovableList = <Entry extends { readonly name: string }>(props: Re
         )}
       </VirtualGrid>
     </Show>
-  </div>
+  </Well>
 );

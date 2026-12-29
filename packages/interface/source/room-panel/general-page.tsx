@@ -1,5 +1,6 @@
 import type { Room, RoomSettingsDraft } from '@volt/world';
 import { For } from 'solid-js';
+import { CheckField } from '../check-field/check-field.tsx';
 import { LabelledField } from '../labelled-field/labelled-field.tsx';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
@@ -52,6 +53,11 @@ export const GeneralPage = (props: GeneralPageProps) => {
           )}
         </For>
       </div>
+      <CheckField
+        title="Avatars can walk through each other"
+        isChecked={props.draft.canWalkThrough}
+        onChange={(canWalkThrough) => props.onChange({ canWalkThrough })}
+      />
       <RoomDeletion room={props.room} roomName={props.draft.name} onDelete={props.controls.deleteRoom} />
     </>
   );

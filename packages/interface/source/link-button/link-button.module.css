@@ -1,0 +1,28 @@
+@layer components {
+  .link {
+    justify-self: center;
+    min-block-size: var(--size-control);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+
+    &[data-alarming] {
+      color: var(--color-alert);
+      font-weight: bold;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      text-decoration: none;
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+    }
+  }
+}

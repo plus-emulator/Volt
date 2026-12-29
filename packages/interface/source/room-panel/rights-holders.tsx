@@ -21,12 +21,14 @@ export const RightsHolders = (props: RightsHoldersProps) => {
 
   return (
     <>
-      <RemovableList
-        entries={players()}
-        emptyText="Nobody has rights here. Choose an avatar in the room to give rights."
-        buttonTitle="Remove"
-        onRemove={({ id }) => props.controls.removeRights(id)}
-      />
+      <div class={styles['list']}>
+        <RemovableList
+          entries={players()}
+          emptyText="Nobody has rights here. Choose an avatar in the room to give rights."
+          buttonTitle="Remove"
+          onRemove={({ id }) => props.controls.removeRights(id)}
+        />
+      </div>
       <Show when={players().length > 0}>
         <div class={styles['buttons']}>
           <Show

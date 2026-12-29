@@ -31,6 +31,9 @@ export const RoomPanel = (props: RoomPanelProps) => {
   return (
     <Panel title="This room" onClose={props.onClose}>
       <div class={styles['room']}>
+        <Show when={group()}>
+          {(shown) => <GroupLink group={shown()} note="The group of this room" controls={props.groups} />}
+        </Show>
         <FavouriteButtons navigation={props.navigation} roomId={props.room.visit.roomId} />
         <RoomSafetyButtons
           controls={props.ownership}
@@ -38,9 +41,6 @@ export const RoomPanel = (props: RoomPanelProps) => {
           onReport={props.onReport}
           onEditFloor={props.onEditFloor}
         />
-        <Show when={group()}>
-          {(shown) => <GroupLink group={shown()} note="The group of this room" controls={props.groups} />}
-        </Show>
         <Switch>
           <Match when={rightsLevel() === ROOM_OWNER}>
             <OwnerTabs navigation={props.navigation} controls={props.ownership} room={props.room} />

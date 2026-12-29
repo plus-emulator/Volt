@@ -40,7 +40,7 @@ export const SettingsForm = (props: SettingsFormProps) => {
             <AccessPage draft={draft()} onChange={change} />
           </Match>
           <Match when={props.page === 'rules'}>
-            <RulesPage draft={draft()} onChange={change} />
+            <RulesPage controls={props.controls} draft={draft()} onChange={change} />
           </Match>
           <Match when={props.page === 'club'}>
             <ClubPage draft={draft()} isClubMember={isClubMember()} onChange={change} />

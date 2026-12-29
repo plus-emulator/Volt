@@ -1,5 +1,6 @@
 import { isRoomOwner, type Room } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -30,8 +31,15 @@ export const RoomSafetyButtons = (props: RoomSafetyButtonsProps) => {
   const hasGivenRights = followSource(props.room, ({ rightsLevel }) => rightsLevel === RIGHTS_HOLDER);
   const isMuted = followSource(props.room, ({ policies }) => policies.isMuted);
   return (
-    <div class={styles['buttons']}>
-      <Show when={isOwner()} fallback={<PushButton onPress={props.onReport}>Report this room</PushButton>}>
+    <div class={styles['commands']}>
+      <Show
+        when={isOwner()}
+        fallback={
+          <PushButton onPress={props.onReport}>
+            <ArtIcon name="report" title="" /> Report this room
+          </PushButton>
+        }
+      >
         <PushButton isPressed={isMuted()} onPress={props.controls.switchMute}>
           {isMuted() ? 'Let visitors talk' : 'Mute this room'}
         </PushButton>

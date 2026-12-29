@@ -47,12 +47,14 @@ export const FilteredWords = (props: FilteredWordsProps) => {
           Add
         </PushButton>
       </div>
-      <RemovableList
-        entries={words()}
-        emptyText="No words yet."
-        buttonTitle="Remove"
-        onRemove={({ name }) => props.controls.changeFilteredWord(name, false)}
-      />
+      <div class={styles['list']}>
+        <RemovableList
+          entries={words()}
+          emptyText="No words yet."
+          buttonTitle="Remove"
+          onRemove={({ name }) => props.controls.changeFilteredWord(name, false)}
+        />
+      </div>
     </>
   );
 };

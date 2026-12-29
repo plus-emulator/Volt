@@ -36,13 +36,15 @@ export const RoomEventFields = (props: RoomEventFieldsProps) => (
       value={props.draft.categoryId}
       onChange={(categoryId) => props.onChange({ categoryId })}
     />
-    <TextField
-      type="text"
-      label={`Name of the event, at least ${SHORTEST_EVENT_NAME} letters`}
-      longestText={LONGEST_EVENT_NAME}
-      text={props.draft.name}
-      onInput={(name) => props.onChange({ name })}
-    />
+    <LabelledField title="Name of the event">
+      <TextField
+        type="text"
+        label={`At least ${SHORTEST_EVENT_NAME} letters`}
+        longestText={LONGEST_EVENT_NAME}
+        text={props.draft.name}
+        onInput={(name) => props.onChange({ name })}
+      />
+    </LabelledField>
     <LabelledField title="What happens at the event?">
       <LongTextField
         label="What happens at the event?"

@@ -5,9 +5,10 @@ import styles from './select-field.module.css';
 export interface SelectOption<Value> {
   readonly value: Value;
   readonly title: string;
+  readonly icon?: string;
 }
 
-interface SelectFieldProps<Value> {
+export interface SelectFieldProps<Value> {
   readonly title: string;
   readonly isTitleHidden?: boolean;
   readonly options: readonly SelectOption<Value>[];

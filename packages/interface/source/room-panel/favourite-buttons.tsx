@@ -1,3 +1,4 @@
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -18,12 +19,13 @@ export const FavouriteButtons = (props: FavouriteButtonsProps) => {
   const isHome = () => homeRoomId() === props.roomId;
   const isFull = () => !isFavourite() && favouriteIds().size >= MOST_FAVOURITES;
   return (
-    <div class={styles['buttons']}>
+    <div class={styles['commands']}>
       <PushButton
         isPressed={isFavourite()}
         isDisabled={isFull()}
         onPress={() => props.navigation.changeFavourite(props.roomId, !isFavourite())}
       >
+        <ArtIcon name={isFavourite() ? 'favourite-chosen' : 'favourite'} title="" />{' '}
         {isFull() ? `You have ${MOST_FAVOURITES} favourites already` : 'Favourite'}
       </PushButton>
       <PushButton
@@ -31,6 +33,7 @@ export const FavouriteButtons = (props: FavouriteButtonsProps) => {
         isDisabled={isHome()}
         onPress={() => props.navigation.chooseHomeRoom(props.roomId)}
       >
+        <ArtIcon name={isHome() ? 'home-chosen' : 'home'} title="" />{' '}
         {isHome() ? 'Your home room' : 'Make this your home'}
       </PushButton>
     </div>

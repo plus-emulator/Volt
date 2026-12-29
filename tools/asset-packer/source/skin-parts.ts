@@ -17,6 +17,7 @@ export interface SkinIcon {
   readonly name: string;
   readonly sheet: string;
   readonly region?: Region;
+  readonly tint?: SkinTint;
 }
 
 const UBUNTU_SHEET = 'habbo_skin_ubuntu_png';
@@ -27,6 +28,9 @@ const WINDOW_BLUE: SkinTint = { color: [0x41, 0x8d, 0xb0], rows: TITLE_BAR_ROWS 
 const MENU_GREY: SkinTint = { color: [0x96, 0x92, 0x8d], rows: EVERY_ROW };
 const NIGHT_BROWN: SkinTint = { color: [0x3b, 0x39, 0x33], rows: EVERY_ROW };
 const MAIN_ACTION_GREEN: SkinTint = { color: [0x00, 0xaa, 0x00], rows: EVERY_ROW };
+
+const ARROW_SHEET = 'habbo_icons_png';
+const ARROW_GRAY: SkinTint = { color: [0x5f, 0x5f, 0x5f], rows: EVERY_ROW };
 
 const BUTTON_STATES = [
   { suffix: '', x: 32 },
@@ -65,6 +69,14 @@ export const SKIN_ICONS: readonly SkinIcon[] = [
   { name: 'close-pressed', sheet: UBUNTU_SHEET, region: [170, 10, 19, 20] },
   { name: 'unchecked', sheet: PLAIN_SHEET, region: [410, 0, 15, 15] },
   { name: 'checked', sheet: PLAIN_SHEET, region: [410, 16, 15, 15] },
+  { name: 'unchosen', sheet: PLAIN_SHEET, region: [428, 0, 16, 16] },
+  { name: 'chosen', sheet: PLAIN_SHEET, region: [428, 16, 16, 16] },
+  { name: 'arrow-left', sheet: ARROW_SHEET, region: [20, 0, 10, 9], tint: ARROW_GRAY },
+  { name: 'arrow-right', sheet: ARROW_SHEET, region: [31, 0, 10, 9], tint: ARROW_GRAY },
+  { name: 'arrow-up', sheet: ARROW_SHEET, region: [10, 0, 9, 10], tint: ARROW_GRAY },
+  { name: 'arrow-down', sheet: ARROW_SHEET, region: [0, 0, 9, 10], tint: ARROW_GRAY },
+  { name: 'slider-track', sheet: 'wired_styles_volter_slider_bg', tint: ARROW_GRAY },
+  { name: 'slider-thumb', sheet: 'toolbar_memenu_settings_slider_button' },
   { name: 'scroll-up', sheet: UBUNTU_SHEET, region: [160, 70, 17, 16] },
   { name: 'scroll-down', sheet: UBUNTU_SHEET, region: [160, 140, 17, 16] },
   { name: 'scroll-track', sheet: UBUNTU_SHEET, region: [160, 130, 17, 2] },
@@ -104,6 +116,11 @@ export const SKIN_ICONS: readonly SkinIcon[] = [
   { name: 'doorbell', sheet: 'newnavigator_doormode_doorbell_small' },
   { name: 'password', sheet: 'newnavigator_doormode_password_small' },
   { name: 'hidden', sheet: 'newnavigator_doormode_invisible_small' },
+  { name: 'home', sheet: 'newnavigator_icon_home_no' },
+  { name: 'home-chosen', sheet: 'newnavigator_icon_home_yes' },
+  { name: 'favourite', sheet: 'newnavigator_icon_fav_no' },
+  { name: 'favourite-chosen', sheet: 'newnavigator_icon_fav_yes' },
+  { name: 'report', sheet: 'newnavigator_report_room' },
   { name: 'create-room', sheet: 'newnavigator_create_room' },
   { name: 'relationship-heart', sheet: 'relationship_status_heart' },
   { name: 'relationship-smile', sheet: 'relationship_status_smile' },

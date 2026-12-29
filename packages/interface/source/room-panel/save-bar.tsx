@@ -37,7 +37,7 @@ export const SaveBar = (props: SaveBarProps) => {
   return (
     <div class={styles['save']}>
       {findProblem() || <FadingNotice notice={notice()} onFade={() => setNotice(undefined)} />}
-      <PushButton isDisabled={findProblem() !== ''} onPress={() => saveSettings(props.draft)}>
+      <PushButton isMainAction isDisabled={findProblem() !== ''} onPress={() => saveSettings(props.draft)}>
         Save
       </PushButton>
     </div>
