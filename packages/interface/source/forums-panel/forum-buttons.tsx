@@ -1,37 +1,30 @@
-import type { Forum } from '@volt/world';
 import { Show } from 'solid-js';
-import type { ForumControls } from '../forum-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
+import { describeAudience } from './describe-audience.ts';
+import type { ForumPageProps } from './forums-panel-props.ts';
 import styles from './forums-panel.module.css';
 
-export type ForumTask = 'reading' | 'writing' | 'settings';
-
-interface ForumButtonsProps {
-  readonly forum: Forum;
-  readonly commands: ForumControls['commands'];
-  readonly task: ForumTask;
-  readonly onChangeTask: (task: ForumTask) => void;
+interface ForumButtonsProps extends ForumPageProps {
+  readonly onStartThread: () => void;
 }
 
 export const ForumButtons = (props: ForumButtonsProps) => {
-  const toggle = (task: ForumTask): void => props.onChangeTask(props.task === task ? 'reading' : task);
+  const { commands } = props.groups.forums;
   return (
     <div class={styles['buttons']}>
-      <PushButton onPress={props.commands.browse}>All forums</PushButton>
+      <PushButton onPress={commands.browse}>All forums</PushButton>
+      <Show when={props.forum.unreadCount > 0}>
+        <PushButton onPress={() => commands.markRead([props.forum])}>Mark all as read</PushButton>
+      </Show>
       <PushButton
+        isMainAction
         isDisabled={!props.forum.canRead || !props.forum.canStart}
-        isPressed={props.task === 'writing'}
-        onPress={() => toggle('writing')}
+        onPress={() => props.onStartThread()}
       >
         New thread
       </PushButton>
-      <Show when={props.forum.canChangeRules}>
-        <PushButton isPressed={props.task === 'settings'} onPress={() => toggle('settings')}>
-          Settings
-        </PushButton>
-      </Show>
-      <Show when={props.forum.unreadCount > 0 && props.task === 'reading'}>
-        <PushButton onPress={() => props.commands.markRead([props.forum])}>Mark all as read</PushButton>
+      <Show when={props.forum.canRead && !props.forum.canStart}>
+        <p>Only {describeAudience(props.forum.rules.starters)} can start a thread.</p>
       </Show>
     </div>
   );

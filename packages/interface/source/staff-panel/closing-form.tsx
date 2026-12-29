@@ -39,7 +39,7 @@ export const ClosingForm = (props: ClosingFormProps) => {
       />
       <p class={styles['text']}>This also removes the tags of the room.</p>
       <ButtonRow>
-        <PushButton isDisabled={!Object.values(closing()).includes(true)} onPress={close}>
+        <PushButton isMainAction isDisabled={!Object.values(closing()).includes(true)} onPress={close}>
           Close this room
         </PushButton>
       </ButtonRow>

@@ -4,11 +4,10 @@
     align-items: center;
     gap: 0.5rem;
     inline-size: 100%;
-    min-block-size: 2.75rem;
-    padding: 0.25rem 0.5rem;
+    min-block-size: 2.625rem;
+    padding: 0.125rem 0.5rem 0.125rem 0.25rem;
     border: 0;
-    border-radius: 0.25rem;
-    background: var(--color-field);
+    background: none;
     color: inherit;
     font: inherit;
     text-align: start;
@@ -22,14 +21,25 @@
       outline: 0.125rem solid var(--color-focus);
       outline-offset: -0.125rem;
     }
+  }
 
-    &:hover:enabled {
-      background: var(--color-field-hovered);
+  .item {
+    background: var(--color-field-hovered);
+
+    &:nth-child(even) {
+      background: var(--color-forum-row);
     }
   }
 
   .hidden {
     opacity: 0.6;
+  }
+
+  .marks {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 1.25rem;
   }
 
   .words {
@@ -45,8 +55,24 @@
     white-space: nowrap;
   }
 
+  .row:hover:enabled .title {
+    text-decoration: underline;
+  }
+
   .note {
     color: var(--color-placeholder);
-    font-size: 0.75rem;
+    font-size: 0.6875rem;
+  }
+
+  .count {
+    display: grid;
+    flex: none;
+    justify-items: end;
+    font-size: 0.6875rem;
+  }
+
+  .new {
+    color: var(--color-alert);
+    font-weight: bold;
   }
 }

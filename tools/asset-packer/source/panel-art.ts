@@ -25,6 +25,29 @@ export const PANEL_ART: readonly PanelArt[] = [
     ],
   },
   {
+    fileName: 'forums.css',
+    bundle: 'habbo-window-manager-com.hab',
+    icons: [
+      { name: 'thread-locked', sheet: 'forum_forum_locked' },
+      { name: 'thread-pinned', sheet: 'forum_forum_pinned' },
+      { name: 'message-hide', sheet: 'forum_forum_hide' },
+      { name: 'message-restore', sheet: 'forum_forum_unhide' },
+      { name: 'message-report', sheet: 'forum_forum_report' },
+      { name: 'message-quote', sheet: 'forum_reply' },
+    ],
+  },
+  {
+    fileName: 'floor-editor.css',
+    bundle: 'habbo-window-manager-com.hab',
+    icons: [
+      { name: 'brush-draw', sheet: 'floor_plan_editor_add_tile' },
+      { name: 'brush-erase', sheet: 'floor_plan_editor_remove_tile' },
+      { name: 'brush-raise', sheet: 'floor_plan_editor_raise_tile' },
+      { name: 'brush-lower', sheet: 'floor_plan_editor_sink_tile' },
+      { name: 'brush-door', sheet: 'floor_plan_editor_enter_tile' },
+    ],
+  },
+  {
     fileName: 'furniture.css',
     bundle: 'habbo-room-ui-com.hab',
     icons: [

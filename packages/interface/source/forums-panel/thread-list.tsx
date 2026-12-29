@@ -2,6 +2,7 @@ import { For, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { PageTurner } from '../page-turner/page-turner.tsx';
 import type { ForumPageProps } from './forums-panel-props.ts';
+import { Well } from '../well/well.tsx';
 import styles from './forums-panel.module.css';
 import { ThreadRow } from './thread-row.tsx';
 
@@ -14,17 +15,21 @@ export const ThreadList = (props: ForumPageProps) => {
     <Show when={threadPage()} fallback={<p>Loading threads…</p>}>
       {(page) => (
         <>
-          <ul class={styles['rows']}>
-            <For each={page().threads} fallback={<li>Nobody started a thread yet.</li>}>
-              {(thread) => (
-                <ThreadRow
-                  thread={thread}
-                  canOpen={thread.visibility === 'visible' || props.forum.canModerate}
-                  onOpen={() => openForum.enterThread(thread)}
-                />
-              )}
-            </For>
-          </ul>
+          <div class={styles['list']}>
+            <Well>
+              <ul class={styles['rows']}>
+                <For each={page().threads} fallback={<li class={styles['empty']}>Nobody started a thread yet.</li>}>
+                  {(thread) => (
+                    <ThreadRow
+                      thread={thread}
+                      canOpen={thread.visibility === 'visible' || props.forum.canModerate}
+                      onOpen={() => openForum.enterThread(thread)}
+                    />
+                  )}
+                </For>
+              </ul>
+            </Well>
+          </div>
           <PageTurner
             pageNumber={page().pageNumber}
             pageCount={Math.ceil(props.forum.threadCount / THREADS_PER_PAGE)}

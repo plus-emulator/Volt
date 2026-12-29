@@ -6,6 +6,7 @@ import { PageTurner } from '../page-turner/page-turner.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { SelectOption } from '../select-field/select-field.tsx';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
+import { Well } from '../well/well.tsx';
 import { ForumRow } from './forum-row.tsx';
 import styles from './forums-panel.module.css';
 
@@ -39,11 +40,15 @@ export const ForumBrowser = (props: ForumBrowserProps) => {
       <Show when={shownPage()} fallback={<p>Loading forums…</p>}>
         {(shown) => (
           <>
-            <ul class={styles['rows']}>
-              <For each={shown().forums} fallback={<li>{EMPTY_TEXTS[list()]}</li>}>
-                {(forum) => <ForumRow forum={forum} groups={props.groups} />}
-              </For>
-            </ul>
+            <div class={styles['list']}>
+              <Well>
+                <ul class={styles['rows']}>
+                  <For each={shown().forums} fallback={<li class={styles['empty']}>{EMPTY_TEXTS[list()]}</li>}>
+                    {(forum) => <ForumRow forum={forum} groups={props.groups} />}
+                  </For>
+                </ul>
+              </Well>
+            </div>
             <PageTurner
               pageNumber={shown().pageNumber}
               pageCount={shown().pageCount}

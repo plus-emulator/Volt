@@ -18,7 +18,7 @@ export class Ownership {
   #rightsHolders: readonly NamedPlayer[] = [];
   #bannedPlayers: readonly NamedPlayer[] = [];
   #filteredWords: readonly string[] = [];
-  #occupiedTiles: readonly Tile[] = [];
+  #occupiedTiles: readonly Tile[] | undefined;
   readonly #listeners = new Set<(change: OwnershipChange) => void>();
 
   get settings(): RoomSettings | undefined {
@@ -37,7 +37,7 @@ export class Ownership {
     return this.#filteredWords;
   }
 
-  get occupiedTiles(): readonly Tile[] {
+  get occupiedTiles(): readonly Tile[] | undefined {
     return this.#occupiedTiles;
   }
 
@@ -51,6 +51,7 @@ export class Ownership {
     this.#rightsHolders = [];
     this.#bannedPlayers = [];
     this.#filteredWords = [];
+    this.#occupiedTiles = undefined;
     this.#announce({ kind: 'described' });
   }
 

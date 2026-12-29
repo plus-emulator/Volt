@@ -8,7 +8,6 @@ import {
   writeTileKey,
 } from '@volt/world';
 import { createMemo, createSignal, onSettled } from 'solid-js';
-import { ButtonRow } from '../button-row/button-row.tsx';
 import type { FloorPreviewOpener } from '../floor-preview.ts';
 import { followSource } from '../follow-source.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
@@ -43,7 +42,7 @@ export const FloorEditor = (props: FloorEditorProps) => {
   const [brush, setBrush] = createSignal<FloorBrush>({ kind: 'draw', height: 0 });
   const isClubMember = followSource(props.player, (player) => player.isClubMember);
   const occupiedTiles = followSource(props.controls.ownership, (ownership) => ownership.occupiedTiles);
-  const occupiedKeys = createMemo(() => findOccupiedKeys(occupiedTiles()));
+  const occupiedKeys = createMemo(() => findOccupiedKeys(occupiedTiles() ?? []));
   const hasDoorOnFloor = () => draft().plan.heightAt(draft().entryTile) !== undefined;
   const change = (part: Partial<FloorPlanDraft>): void => {
     setDraft((previous) => ({ ...previous, ...part }));
@@ -62,27 +61,25 @@ export const FloorEditor = (props: FloorEditorProps) => {
       <div class={styles['editor']}>
         <div class={styles['fields']}>
           <div class={styles['column']}>
+            <BrushBar brush={brush()} onChange={(part) => setBrush((previous) => ({ ...previous, ...part }))} />
             <FloorMapField draft={draft()} occupiedKeys={occupiedKeys()} onPaint={paint} />
             <p class={styles['hint']}>
               Press a tile or drag over an area. A dark bar marks furniture: those tiles keep their height.
             </p>
           </div>
           <div class={styles['column']}>
-            <BrushBar brush={brush()} onChange={(part) => setBrush((previous) => ({ ...previous, ...part }))} />
-            <FloorStage draft={draft()} openFloorPreview={props.openFloorPreview} />
             <PlanFields draft={draft()} isClubMember={isClubMember()} onChange={change} />
+            <FloorStage draft={draft()} openFloorPreview={props.openFloorPreview} />
           </div>
         </div>
         <div class={styles['footer']}>
+          <PushButton onPress={() => setDraft(readDraft(props.room))}>Start over</PushButton>
           <p class={styles['hint']}>
             {hasDoorOnFloor() ? 'Saving sends everybody out and back in.' : 'Put the door on a tile of the floor.'}
           </p>
-          <ButtonRow>
-            <PushButton onPress={() => setDraft(readDraft(props.room))}>Start over</PushButton>
-            <PushButton isDisabled={!hasDoorOnFloor()} onPress={() => props.controls.saveFloorPlan(draft())}>
-              Save
-            </PushButton>
-          </ButtonRow>
+          <PushButton isMainAction isDisabled={!hasDoorOnFloor()} onPress={() => props.controls.saveFloorPlan(draft())}>
+            Save
+          </PushButton>
         </div>
       </div>
     </Panel>

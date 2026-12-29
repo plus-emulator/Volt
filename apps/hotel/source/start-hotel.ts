@@ -21,6 +21,12 @@ export const startHotel = async (container: Element): Promise<void> => {
   const address = new URLSearchParams(location.search);
   const world = createHotelWorld();
   addPanelArt(world.wired, ({ opened }) => opened !== undefined, `${assetUrl}/packed/wired.css`);
+  addPanelArt(world.forums, ({ isOpen }) => isOpen, `${assetUrl}/packed/forums.css`);
+  addPanelArt(
+    world.ownership,
+    ({ occupiedTiles }) => occupiedTiles !== undefined,
+    `${assetUrl}/packed/floor-editor.css`,
+  );
   addPanelArt(world.contents, ({ shown }) => shown !== undefined, `${assetUrl}/packed/furniture.css`);
   const names = loadFurnitureNames(`${assetUrl}/packed/furniture-names.txt`);
   const loadDescriber = () =>

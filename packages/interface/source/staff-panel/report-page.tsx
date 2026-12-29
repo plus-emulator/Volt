@@ -2,6 +2,7 @@ import type { ReportVerdict, StaffReport } from '@volt/world';
 import { For, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { PushButton } from '../push-button/push-button.tsx';
+import { Well } from '../well/well.tsx';
 import type { StaffPageProps } from './staff-page-props.ts';
 import styles from './staff-panel.module.css';
 
@@ -47,7 +48,9 @@ const ReportDetails = (props: ReportDetailsProps) => {
   const { inspectPlayer, inspectRoom, openReportChat } = props.controls.staff.commands;
   return (
     <div class={styles['page']}>
-      <p class={styles['text']}>{props.report.text}</p>
+      <Well>
+        <p class={styles['report']}>{props.report.text}</p>
+      </Well>
       <div class={styles['buttons']}>
         <PushButton onPress={() => inspectPlayer(props.report.sender.id)}>
           Sender: {props.report.sender.name}

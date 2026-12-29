@@ -1,4 +1,5 @@
 import { For } from 'solid-js';
+import { Well } from '../well/well.tsx';
 import styles from './staff-panel.module.css';
 
 interface FactListProps {
@@ -6,14 +7,16 @@ interface FactListProps {
 }
 
 export const FactList = (props: FactListProps) => (
-  <dl class={styles['facts']}>
-    <For each={Object.entries(props.facts)}>
-      {([name, value]) => (
-        <>
-          <dt>{name}</dt>
-          <dd class={styles['fact']}>{value}</dd>
-        </>
-      )}
-    </For>
-  </dl>
+  <Well>
+    <dl class={styles['facts']}>
+      <For each={Object.entries(props.facts)}>
+        {([name, value]) => (
+          <div class={styles['fact']}>
+            <dt>{name}</dt>
+            <dd>{value}</dd>
+          </div>
+        )}
+      </For>
+    </dl>
+  </Well>
 );

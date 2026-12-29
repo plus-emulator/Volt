@@ -1,9 +1,9 @@
 import type { ListedForum } from '@volt/world';
-import { CountBadge } from '../count-badge/count-badge.tsx';
 import { describeMoment } from '../describe-moment.ts';
 import type { GroupControls } from '../group-controls.ts';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
 import styles from './forum-row.module.css';
+import { MessageCount } from './message-count.tsx';
 
 interface ForumRowProps {
   readonly forum: ListedForum;
@@ -16,14 +16,14 @@ const describeForum = ({ lastAuthorName, lastMessageAt, messageCount, threadCoun
     : `Threads: ${threadCount}. Last message by ${lastAuthorName}, ${describeMoment(lastMessageAt)}`;
 
 export const ForumRow = (props: ForumRowProps) => (
-  <li>
+  <li class={styles['item']}>
     <button class={styles['row']} type="button" onClick={() => props.groups.forums.commands.open(props.forum.groupId)}>
       <GroupBadgeImage code={props.forum.badge} loadBadgeImage={props.groups.loadBadgeImage} />
       <span class={styles['words']}>
         <b class={styles['title']}>{props.forum.name}</b>
         <span class={styles['note']}>{describeForum(props.forum)}</span>
       </span>
-      <CountBadge count={props.forum.unreadCount} label="new messages" />
+      <MessageCount messageCount={props.forum.messageCount} unreadCount={props.forum.unreadCount} />
     </button>
   </li>
 );

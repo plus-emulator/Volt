@@ -13,7 +13,7 @@ export const ForumsPanel = (props: ForumsPanelProps) => {
   const forum = followSource(openForum, (source) => source.forum);
   const openThread = followSource(openForum, (source) => source.openThread);
   return (
-    <Panel title={forum()?.name ?? 'Forums'} onClose={commands.close}>
+    <Panel title="Forums" onClose={commands.close}>
       <div class={styles['forums']}>
         <Show when={groupId() !== undefined} fallback={<ForumBrowser groups={props.groups} />}>
           <Show when={forum()} fallback={<p>Loading the forum…</p>}>

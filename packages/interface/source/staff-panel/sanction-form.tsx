@@ -96,7 +96,7 @@ export const SanctionForm = (props: SanctionFormProps) => {
       <FadingNotice notice={notice()} onFade={() => setNotice(undefined)} />
       <ButtonRow>
         <span>{findProblem()}</span>
-        <PushButton isDisabled={findProblem() !== ''} onPress={punish}>
+        <PushButton isMainAction isDisabled={findProblem() !== ''} onPress={punish}>
           Do it
         </PushButton>
       </ButtonRow>
