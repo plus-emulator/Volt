@@ -1,8 +1,10 @@
-import type { GroupControls, LinkControls, NavigatorControls, PanelName } from '@volt/interface';
+import type { Contributions, GroupControls, LinkControls, NavigatorControls, PanelName } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
 import { EVERY_ROOM, type Navigator, type Player, type Reports, type Room, RoomTrail } from '@volt/world';
+import type { HotelSettings } from './hotel-settings.ts';
 
 interface NavigatorSources {
+  readonly contributions: Contributions;
   readonly navigator: Navigator;
   readonly player: Player;
   readonly room: Room;
@@ -10,13 +12,13 @@ interface NavigatorSources {
   readonly reports: Reports;
   readonly groups: GroupControls;
   readonly links: LinkControls;
-  readonly imageUrl: string;
+  readonly settings: HotelSettings;
   readonly openPanel: (name: PanelName) => void;
 }
 
 export const createNavigatorControls = ({
+  contributions,
   groups,
-  imageUrl,
   links,
   navigator,
   openPanel,
@@ -24,7 +26,9 @@ export const createNavigatorControls = ({
   reports,
   room,
   session,
+  settings: { imageUrl },
 }: NavigatorSources): NavigatorControls => ({
+  buttons: contributions.buttons.roomListing,
   navigator,
   player,
   trail: new RoomTrail(room),

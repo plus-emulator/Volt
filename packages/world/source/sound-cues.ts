@@ -1,5 +1,8 @@
+import type { SoundOwner } from './sound-owner.ts';
+
 export type SoundCue =
-  | { readonly kind: 'hotelSound'; readonly name: string }
+  | { readonly kind: 'hotelSound'; readonly name: string; readonly owner?: SoundOwner }
+  | { readonly kind: 'file'; readonly url: string; readonly owner: SoundOwner }
   | {
       readonly kind: 'sample';
       readonly channel: 'furniture' | 'wired';

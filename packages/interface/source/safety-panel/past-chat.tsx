@@ -4,6 +4,7 @@ import { describeMoment } from '../describe-moment.ts';
 import { followSource } from '../follow-source.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { SafetyControls } from '../safety-controls.ts';
+import { TargetButtons } from '../target-buttons/target-buttons.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import styles from './safety-panel.module.css';
@@ -44,6 +45,7 @@ export const PastChat = (props: PastChatProps) => {
                 <span class={[styles['words'], styles[speech().volume]]}>
                   <b>{speech().speaker.name}:</b> {speech().text}
                 </span>
+                <TargetButtons buttons={props.controls.buttons} target={speech()} />
                 <Show when={canReport(speech())}>
                   <PushButton label={`Report ${speech().speaker.name}`} onPress={() => report(speech())}>
                     Report

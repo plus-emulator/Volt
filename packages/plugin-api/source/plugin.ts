@@ -1,5 +1,6 @@
 import type {
   AvatarPart,
+  BadgeControls,
   ButtonTargets,
   ChatField,
   Contribution,
@@ -11,12 +12,24 @@ import type {
   RewardDescriber,
   RoomLighting,
   RoomPicking,
+  RoomSelection,
   TargetButton,
   WarehouseControls,
 } from '@volt/interface';
-import type { FloorFurniture, Inventory, PlayerDetails, Purse, RoomVisit, Tile } from '@volt/world';
+import type {
+  Avatar,
+  Badge,
+  FloorFurniture,
+  Guard,
+  Inventory,
+  PlayerDetails,
+  Purse,
+  RoomVisit,
+  Speech,
+  Tile,
+  WallFurniture,
+} from '@volt/world';
 import type { Accessor, Component } from 'solid-js';
-import type { Guard } from './guards.ts';
 import type { PluginMessenger } from './messages.ts';
 
 export interface PluginButton<Target> extends Omit<TargetButton<Target>, 'onPress'> {
@@ -35,6 +48,7 @@ export interface PanelHandle {
 }
 
 export interface PluginToolbarButton extends Contribution {
+  readonly place?: 'toolbar' | 'roomTools';
   readonly title: string;
   readonly iconUrl: string;
   readonly count?: Accessor<number>;
@@ -76,7 +90,29 @@ export interface Currency {
   readonly imageUrl: string;
 }
 
+export interface PluginLinks {
+  readonly open: (link: string) => void;
+  readonly handle: (path: string, onOpen: (link: string) => void) => () => void;
+}
+
+export interface PluginSounds {
+  readonly play: (name: string) => void;
+  readonly playFile: (path: string) => void;
+}
+
+export interface RoomThings {
+  readonly avatar: Avatar;
+  readonly floorFurniture: FloorFurniture;
+  readonly wallFurniture: WallFurniture;
+}
+
+export interface RoomWatcher<Thing> {
+  readonly onChange: (thing: Thing) => void;
+  readonly onRemove?: (id: number) => void;
+}
+
 export interface PluginStorage {
+  readonly listKeys: () => readonly string[];
   readonly read: <Value>(key: string, isValue: Guard<Value>) => Value | undefined;
   readonly write: (key: string, value: unknown) => boolean;
   readonly forget: (key: string) => void;
@@ -84,13 +120,18 @@ export interface PluginStorage {
 
 export interface HotelState {
   readonly player: Accessor<PlayerDetails | undefined>;
+  readonly isClubMember: Accessor<boolean>;
   readonly permissions: Accessor<ReadonlySet<string>>;
   readonly visit: Accessor<RoomVisit>;
+  readonly rightsLevel: Accessor<number>;
   readonly canBuild: Accessor<boolean>;
   readonly canUseWarehouse: Accessor<boolean>;
   readonly credits: Accessor<Purse['credits']>;
   readonly points: Accessor<Purse['points']>;
   readonly ownedFurniture: Accessor<Inventory['furniture']>;
+  readonly ownedBadges: Accessor<readonly Badge[] | undefined>;
+  readonly selectedAvatar: RoomSelection['avatar'];
+  readonly selectedFurniture: RoomSelection['furniture'];
 }
 
 export type PluginWarehouse = Pick<WarehouseControls, 'choose' | 'heldFurniture' | 'hold'>;
@@ -98,15 +139,22 @@ export type PluginWarehouse = Pick<WarehouseControls, 'choose' | 'heldFurniture'
 export interface PluginApi {
   readonly id: string;
   readonly version: string;
-  readonly chatField: Pick<ChatField, 'focus' | 'handleKeys' | 'isFocused' | 'showSuggestions' | 'text' | 'write'>;
+  readonly chatField: Pick<
+    ChatField,
+    'changeMessages' | 'focus' | 'handleKeys' | 'isFocused' | 'showSuggestions' | 'text' | 'write'
+  >;
   readonly state: HotelState;
   readonly lighting: RoomLighting;
   readonly picking: Omit<RoomPicking, 'pickAvatar' | 'showArea'>;
+  readonly links: PluginLinks;
   readonly messages: PluginMessenger;
   readonly notices: PluginNotices;
+  readonly sounds: PluginSounds;
   readonly storage: PluginStorage;
   readonly text: (key: string, values?: Readonly<Record<string, string | number>>) => string;
   readonly handleKeys: (handler: (event: KeyboardEvent) => boolean) => () => void;
+  readonly loadBadgeDescriber: BadgeControls['loadDescriber'];
+  readonly locateBadge: BadgeControls['locateBadge'];
   readonly loadFurnitureDescriber: () => Promise<FurnitureDescriber>;
   readonly loadFurniturePainter: FurniturePainterLoader;
   readonly loadFurnitureSearch: () => Promise<FurnitureSearch>;
@@ -125,9 +173,11 @@ export interface PluginApi {
   readonly addSetting: (setting: PluginSetting) => Accessor<boolean>;
   readonly addToolbarButton: (button: PluginToolbarButton) => () => void;
   readonly turnAvatar: (tile: Tile) => void;
-  readonly watchFurniture: (onPlace: (furniture: FloorFurniture) => void) => () => void;
+  readonly watchRoom: <Kind extends keyof RoomThings>(kind: Kind, watcher: RoomWatcher<RoomThings[Kind]>) => () => void;
+  readonly watchSpeech: (onSpeak: (speech: Speech) => void) => () => void;
   readonly warehouse: PluginWarehouse;
   readonly wait: (milliseconds: number, onEnd: () => void) => () => void;
+  readonly repeat: (milliseconds: number, onTurn: () => void) => () => void;
 }
 
 export interface Plugin {

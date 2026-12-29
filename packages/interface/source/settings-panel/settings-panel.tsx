@@ -1,11 +1,11 @@
 import type { OnlineNotice } from '@volt/world';
 import { For, Show } from 'solid-js';
 import { CheckField } from '../check-field/check-field.tsx';
-import type { ContributionList } from '../contribution-list.ts';
-import type { SwitchSetting } from '../contributions.ts';
+import type { Contributions } from '../contributions.ts';
 import { followSource } from '../follow-source.ts';
 import { Panel } from '../panel/panel.tsx';
 import { PanelBody } from '../panel-body/panel-body.tsx';
+import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import type { PreferenceControls } from '../preference-controls.ts';
 import { SelectField, type SelectOption } from '../select-field/select-field.tsx';
 import { SettingsGroup } from './settings-group.tsx';
@@ -16,10 +16,11 @@ import { VolumeFields } from './volume-fields.tsx';
 
 interface SettingsPanelProps {
   readonly controls: PreferenceControls;
-  readonly settings: ContributionList<SwitchSetting>;
+  readonly contributions: Contributions;
   readonly onClose: () => void;
 }
 
+const NO_PLACE = {};
 const ONLINE_NOTICE_OPTIONS: readonly SelectOption<OnlineNotice>[] = [
   { value: 'everyone', title: 'All friends' },
   { value: 'relationships', title: 'Friends with a relationship' },
@@ -31,7 +32,7 @@ export const SettingsPanel = (props: SettingsPanelProps) => {
   const isIgnoringInvitations = followSource(preferences, (source) => source.isIgnoringInvitations);
   const isCameraStill = followSource(preferences, (source) => source.isCameraStill);
   const onlineNotice = followSource(preferences, (source) => source.onlineNotice);
-  const settings = followSource(props.settings, ({ entries }) => entries);
+  const settings = followSource(props.contributions.settings, ({ entries }) => entries);
   return (
     <Panel title="Settings" onClose={props.onClose}>
       <PanelBody>
@@ -71,6 +72,7 @@ export const SettingsPanel = (props: SettingsPanelProps) => {
             </For>
           </SettingsGroup>
         </Show>
+        <PlacedParts parts={props.contributions.parts.settings} place={NO_PLACE} />
       </PanelBody>
     </Panel>
   );

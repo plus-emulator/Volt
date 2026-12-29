@@ -48,9 +48,9 @@ export class RoomTrail {
     this.#announce();
   }
 
-  #remember({ roomId, roomName }: RoomVisit): void {
-    if (roomName === '') return;
-    this.#visitedRooms = [{ id: roomId, name: roomName }, ...this.#visitedRooms.filter(({ id }) => id !== roomId)];
+  #remember({ details, roomId }: RoomVisit): void {
+    if (!details) return;
+    this.#visitedRooms = [{ id: roomId, name: details.name }, ...this.#visitedRooms.filter(({ id }) => id !== roomId)];
     this.#announce();
   }
 

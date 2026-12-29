@@ -33,8 +33,12 @@ export class SoundPlayer {
       await this.#playSample(cue);
       return;
     }
-    const sound = await this.#library.load(`${this.#addresses.soundUrl}/${encodeURIComponent(cue.name)}.mp3`);
-    if (sound) this.#mixer.start(sound, { channel: 'hotel' });
+    const sound = await this.#library.load(cue.kind === 'file' ? cue.url : this.#locateHotelSound(cue.name));
+    const { owner } = cue;
+    if (!sound || owner?.isSilenced) return;
+    const source = this.#mixer.start(sound, { channel: 'hotel' });
+    const release = owner?.hold(() => source.stop());
+    if (release) source.addEventListener('ended', release);
   }
 
   prepareSong(song: Song): void {
@@ -66,6 +70,10 @@ export class SoundPlayer {
     source.playbackRate.value = speed;
     this.#samples.add(source);
     source.addEventListener('ended', () => this.#samples.delete(source));
+  }
+
+  #locateHotelSound(name: string): string {
+    return `${this.#addresses.soundUrl}/${encodeURIComponent(name)}.mp3`;
   }
 
   #loadSample(sampleId: number): Promise<AudioBuffer | undefined> {

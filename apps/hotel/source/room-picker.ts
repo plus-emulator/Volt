@@ -1,6 +1,6 @@
 import type { AreaGesture, RoomPicking } from '@volt/interface';
 import { findTile, type Point, type RoomScene } from '@volt/scene';
-import { type FurnitureReference, type Room, spanTiles, type TileArea } from '@volt/world';
+import { type FurnitureReference, type Room, spanTiles, type Tile, type TileArea } from '@volt/world';
 
 type Pick<Target> = (target: Target) => void;
 
@@ -35,9 +35,11 @@ export class RoomPicker implements RoomPicking {
   readonly #room: Room;
   readonly #furniturePickers = new Pickers<Pick<FurnitureReference>>();
   readonly #avatarPickers = new Pickers<Pick<number>>();
+  readonly #tilePickers = new Pickers<Pick<Tile>>();
   readonly #areaPickers = new Pickers<AreaPicker>();
   readonly pickFurniture = this.#furniturePickers.add;
   readonly pickAvatar = this.#avatarPickers.add;
+  readonly pickTile = this.#tilePickers.add;
 
   constructor(room: Room, scene: RoomScene) {
     this.#room = room;
@@ -56,6 +58,12 @@ export class RoomPicker implements RoomPicking {
   hasPickedAvatar(roomIndex: number): boolean {
     const pick = this.#avatarPickers.newest;
     pick?.(roomIndex);
+    return pick !== undefined;
+  }
+
+  hasPickedTile(tile: Tile): boolean {
+    const pick = this.#tilePickers.newest;
+    pick?.(tile);
     return pick !== undefined;
   }
 

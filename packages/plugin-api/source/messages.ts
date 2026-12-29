@@ -1,4 +1,4 @@
-import type { Guard } from './guards.ts';
+import type { Guard } from '@volt/world';
 
 export interface ServerMessage<Content> {
   readonly name: string;

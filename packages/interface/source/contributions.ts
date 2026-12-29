@@ -1,22 +1,28 @@
-import type { Avatar, Friend } from '@volt/world';
+import type { Avatar, Friend, PastSpeech, RoomListing } from '@volt/world';
 import type { Accessor, Component } from 'solid-js';
 import type { SelectedFurniture } from './building-controls.ts';
 import { type Contribution, ContributionList } from './contribution-list.ts';
 import type { FurnitureStack } from './stack-furniture.ts';
 
 export interface PartPlaces {
+  readonly avatarCard: { readonly avatar: Avatar };
   readonly chatBar: object;
   readonly conversation: { readonly friend: Friend; readonly text: string };
+  readonly furnitureCard: { readonly furniture: SelectedFurniture };
   readonly hotelView: object;
   readonly purse: object;
   readonly room: object;
+  readonly settings: object;
 }
 
 export interface ButtonTargets {
   readonly avatar: Avatar;
+  readonly companion: Avatar;
   readonly friend: Friend;
   readonly furniture: SelectedFurniture;
   readonly ownedFurniture: FurnitureStack;
+  readonly pastSpeech: PastSpeech;
+  readonly roomListing: RoomListing;
 }
 
 export interface PlacedPart<Place extends object> extends Contribution {
@@ -49,10 +55,14 @@ export interface ContributedPanel extends Contribution {
   readonly onClose: () => void;
 }
 
-export interface SwitchSetting extends Contribution {
+interface SwitchSetting extends Contribution {
   readonly title: string;
   readonly isOn: Accessor<boolean>;
   readonly onChange: (isOn: boolean) => void;
+}
+
+interface HotelLink extends Contribution {
+  readonly onOpen: (link: string) => void;
 }
 
 interface ChatCommand extends Contribution {
@@ -77,9 +87,11 @@ export interface Question extends Contribution {
 export interface Contributions {
   readonly avatarParts: ContributionList<AvatarPart>;
   readonly chatCommands: ContributionList<ChatCommand>;
+  readonly links: ContributionList<HotelLink>;
   readonly panels: ContributionList<ContributedPanel>;
   readonly questions: ContributionList<Question>;
   readonly settings: ContributionList<SwitchSetting>;
+  readonly roomTools: ContributionList<ToolbarButton>;
   readonly toolbarButtons: ContributionList<ToolbarButton>;
   readonly parts: { readonly [Name in keyof PartPlaces]: ContributionList<PlacedPart<PartPlaces[Name]>> };
   readonly buttons: { readonly [Name in keyof ButtonTargets]: ContributionList<TargetButton<ButtonTargets[Name]>> };
@@ -88,21 +100,29 @@ export interface Contributions {
 export const createContributions = (): Contributions => ({
   avatarParts: new ContributionList(),
   chatCommands: new ContributionList(),
+  links: new ContributionList(),
   panels: new ContributionList(),
   questions: new ContributionList(),
   settings: new ContributionList(),
+  roomTools: new ContributionList(),
   toolbarButtons: new ContributionList(),
   parts: {
+    avatarCard: new ContributionList(),
     chatBar: new ContributionList(),
     conversation: new ContributionList(),
+    furnitureCard: new ContributionList(),
     hotelView: new ContributionList(),
     purse: new ContributionList(),
     room: new ContributionList(),
+    settings: new ContributionList(),
   },
   buttons: {
     avatar: new ContributionList(),
+    companion: new ContributionList(),
     friend: new ContributionList(),
     furniture: new ContributionList(),
     ownedFurniture: new ContributionList(),
+    pastSpeech: new ContributionList(),
+    roomListing: new ContributionList(),
   },
 });

@@ -2,6 +2,7 @@ import type { RoomListing, RoomSection } from '@volt/world';
 import { For } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
+import { TargetButtons } from '../target-buttons/target-buttons.tsx';
 import { RoomRow } from './room-row.tsx';
 import styles from './room-sections.module.css';
 import { SectionButtons } from './section-buttons.tsx';
@@ -50,6 +51,7 @@ export const RoomSections = (props: RoomSectionsProps) => {
                     hasPicture={section.hasPictures}
                     controls={props.controls}
                   />
+                  <TargetButtons buttons={props.controls.buttons} target={listing} />
                 </li>
               )}
             </For>

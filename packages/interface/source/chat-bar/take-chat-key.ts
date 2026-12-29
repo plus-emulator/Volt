@@ -17,9 +17,9 @@ const WHISPER_TARGET = /^:whisper \S+ /;
 
 const sendLine = async (controls: ChatControls, isShouted: boolean): Promise<void> => {
   const { avatar, contributions, field, readCommand } = controls;
-  const typedText = field.text();
-  const line = typedText.trim();
-  field.changeText(WHISPER_TARGET.exec(typedText)?.[0] ?? '');
+  const [whisperTarget = ''] = WHISPER_TARGET.exec(field.text()) ?? [];
+  const line = field.takeMessage();
+  field.changeText(whisperTarget);
   const [name = '', ...words] = line.split(/\s+/);
   const command = contributions.chatCommands.entries.find(({ id }) => `:${id}` === name);
   if (command) {

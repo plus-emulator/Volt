@@ -1,4 +1,5 @@
 import type { Navigator, NewRoom, Player, RoomSearch, RoomTrail } from '@volt/world';
+import type { Contributions } from './contributions.ts';
 import type { GroupControls } from './group-controls.ts';
 
 interface NavigatorChoices {
@@ -10,6 +11,7 @@ interface NavigatorChoices {
 }
 
 export interface NavigatorControls {
+  readonly buttons: Contributions['buttons']['roomListing'];
   readonly choices: NavigatorChoices;
   readonly navigator: Navigator;
   readonly player: Player;

@@ -114,12 +114,12 @@ export class RoomPointer {
   }
 
   #touch(event: PointerEvent): void {
-    const { clicks, roomCanvas, walkTo } = this.#options;
+    const { clicks, picker, roomCanvas, walkTo } = this.#options;
     const owner = this.#findOwner(event);
     if (owner && this.#hasTakenClick(owner, event)) return;
     clicks.click(owner);
     const tile = clicks.findWalkTile(roomCanvas.locatePointer(event), owner);
-    if (tile) walkTo(tile);
+    if (tile && !picker.hasPickedTile(tile)) walkTo(tile);
   }
 
   #hasTakenClick(owner: SpriteOwner, event: PointerEvent): boolean {

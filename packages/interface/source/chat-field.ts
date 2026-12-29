@@ -6,6 +6,7 @@ export interface SuggestionList {
 }
 
 type KeyHandler = (event: KeyboardEvent) => boolean;
+type MessageChanger = (text: string) => string;
 
 export class ChatField {
   readonly text: Accessor<string>;
@@ -15,6 +16,7 @@ export class ChatField {
   readonly changeFocus: Setter<boolean>;
   readonly showSuggestions: Setter<SuggestionList | undefined>;
   readonly #keyHandlers = new Set<KeyHandler>();
+  readonly #messageChangers = new Set<MessageChanger>();
   #element: HTMLInputElement | undefined;
 
   constructor() {
@@ -43,6 +45,17 @@ export class ChatField {
   handleKeys(handler: KeyHandler): () => void {
     this.#keyHandlers.add(handler);
     return () => this.#keyHandlers.delete(handler);
+  }
+
+  changeMessages(changer: MessageChanger): () => void {
+    this.#messageChangers.add(changer);
+    return () => this.#messageChangers.delete(changer);
+  }
+
+  takeMessage(): string {
+    const typedText = this.text().trim();
+    this.changeText('');
+    return this.#messageChangers.values().reduce((text, change) => change(text), typedText);
   }
 
   offerKey(event: KeyboardEvent): boolean {

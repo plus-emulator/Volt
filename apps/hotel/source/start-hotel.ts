@@ -55,9 +55,9 @@ export const startHotel = async (container: Element, { connection, loader }: Hot
   });
   const artSources = createArtSources({ settings, groups: world.groups, loader, names, session });
   const figure = createFigureControls({ ...world, session, artSources });
-  const stage = createRoomStage({ ...world, session, artSources, figure, loadDescriber });
-  const chatField = new ChatField();
   const contributions = createContributions();
+  const stage = createRoomStage({ ...world, contributions, session, artSources, figure, loadDescriber });
+  const chatField = new ChatField();
   const controls = createHotelControls({
     world,
     session,

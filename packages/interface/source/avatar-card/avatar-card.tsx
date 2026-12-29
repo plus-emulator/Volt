@@ -4,6 +4,7 @@ import { BadgeRow } from '../badge-row/badge-row.tsx';
 import { FigureImage } from '../figure-image/figure-image.tsx';
 import { GroupBadgeButton } from '../group-badge-button/group-badge-button.tsx';
 import type { PeopleControls } from '../people-controls.ts';
+import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import { RelationshipList } from '../relationship-list/relationship-list.tsx';
 import type { RoomView } from '../room-view.ts';
 import { SelectionCard } from '../selection-card/selection-card.tsx';
@@ -21,7 +22,7 @@ interface AvatarCardProps {
 }
 
 export const AvatarCard = (props: AvatarCardProps) => {
-  const { avatar, badges, groups, profile } = props.people;
+  const { avatar, badges, contributions, groups, profile } = props.people;
   const openProfile = (): void => profile.open(props.target.accountId);
   return (
     <SelectionCard
@@ -61,6 +62,7 @@ export const AvatarCard = (props: AvatarCardProps) => {
       </Show>
       <AvatarFacts avatar={props.target} announcements={props.people.announcements} />
       <RelationshipList accountId={props.target.accountId} controls={profile} />
+      <PlacedParts parts={contributions.parts.avatarCard} place={{ avatar: props.target }} />
     </SelectionCard>
   );
 };

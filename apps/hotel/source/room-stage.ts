@@ -1,6 +1,7 @@
 import type {
   BuildingControls,
   ContentsControls,
+  Contributions,
   FigureControls,
   FurnitureDescriber,
   LinkControls,
@@ -46,6 +47,7 @@ const NO_PLAYER = 0;
 interface StageSources {
   readonly announcements: Announcements;
   readonly catalogue: Catalogue;
+  readonly contributions: Contributions;
   readonly figure: FigureControls;
   readonly room: Room;
   readonly player: Player;

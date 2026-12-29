@@ -1,4 +1,5 @@
 import type { BlockList, ChatHistory, Quizzes, QuizCode, Report, Reports } from '@volt/world';
+import type { Contributions } from './contributions.ts';
 
 interface SafetyCommands {
   readonly sendReport: (report: Report) => void;
@@ -12,6 +13,7 @@ interface SafetyCommands {
 }
 
 export interface SafetyControls {
+  readonly buttons: Contributions['buttons']['pastSpeech'];
   readonly reports: Reports;
   readonly blockList: BlockList;
   readonly chatHistory: ChatHistory;

@@ -2,8 +2,10 @@ import { type Avatar, findCompanionPermissions } from '@volt/world';
 import { createMemo, createSignal, Loading, Show } from 'solid-js';
 import { FigureImage } from '../figure-image/figure-image.tsx';
 import { followSource } from '../follow-source.ts';
+import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import type { RoomControls } from '../room-controls.ts';
 import { SelectionCard } from '../selection-card/selection-card.tsx';
+import { TargetButtons } from '../target-buttons/target-buttons.tsx';
 import { BotTask } from './bot-task.tsx';
 import styles from './companion-card.module.css';
 import { CompanionMenu } from './companion-menu.tsx';
@@ -17,7 +19,7 @@ interface CompanionCardProps {
 }
 
 export const CompanionCard = (props: CompanionCardProps) => {
-  const { companions, player, room, selection, view } = props.controls;
+  const { companions, contributions, player, room, selection, view } = props.controls;
   const [task, setTask] = createSignal<CompanionTask | undefined>();
   const closeTask = (): void => {
     setTask(undefined);
@@ -42,6 +44,8 @@ export const CompanionCard = (props: CompanionCardProps) => {
           <PetFacts petId={props.target.accountId} controls={companions} />
         </Show>
         <p class={styles['owner']}>Owner: {props.target.owner?.name}</p>
+        <PlacedParts parts={contributions.parts.avatarCard} place={{ avatar: props.target }} />
+        <TargetButtons buttons={contributions.buttons.companion} target={props.target} />
         <Show
           when={isPet()}
           fallback={<BotTask bot={props.target} task={task()} controls={companions} onClose={closeTask} />}

@@ -3,6 +3,7 @@ import { createMemo, Loading, Show } from 'solid-js';
 import type { SelectedFurniture } from '../building-controls.ts';
 import { followSource } from '../follow-source.ts';
 import { GroupBadgeButton } from '../group-badge-button/group-badge-button.tsx';
+import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import type { RoomControls } from '../room-controls.ts';
 import { SelectionCard } from '../selection-card/selection-card.tsx';
 import { BillboardForm } from './billboard-form.tsx';
@@ -19,7 +20,7 @@ interface FurnitureCardProps {
 }
 
 export const FurnitureCard = (props: FurnitureCardProps) => {
-  const { building, groups, music, player, profile, room, selection } = props.controls;
+  const { building, contributions, groups, music, player, profile, room, selection } = props.controls;
   const describer = createMemo(() => building.loadDescriber());
   const rightsLevel = followSource(room, (followedRoom) => followedRoom.rightsLevel);
   const permissions = createMemo(() => {
@@ -60,6 +61,7 @@ export const FurnitureCard = (props: FurnitureCardProps) => {
           </GroupBadgeButton>
         )}
       </Show>
+      <PlacedParts parts={contributions.parts.furnitureCard} place={{ furniture: props.furniture }} />
     </SelectionCard>
   );
 };

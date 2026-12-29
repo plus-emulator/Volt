@@ -4,9 +4,12 @@ export {
   IconCell,
   LabelledField,
   PaintedImage,
+  ProgressBar,
   PushButton,
   RewardImage,
   SelectField,
+  SliderField,
+  TabBar,
   TextField,
   VirtualGrid,
 } from '@volt/interface/parts';
@@ -25,6 +28,8 @@ export type {
 } from '@volt/interface';
 export { followTimeLeft } from './follow-time-left.ts';
 export {
+  CREDITS_TYPE,
+  type Friend,
   type Guard,
   isDictionaryOf,
   isListOf,
@@ -35,7 +40,8 @@ export {
   isRecordOf,
   isText,
   isTrueOrFalse,
-} from './guards.ts';
-export { CREDITS_TYPE, type Friend, type Reward, type WarehouseFurniture } from '@volt/world';
+  type Reward,
+  type WarehouseFurniture,
+} from '@volt/world';
 export type { ClientMessage, PluginMessenger, ServerMessage, ServerQuestion } from './messages.ts';
 export type * from './plugin.ts';

@@ -117,7 +117,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
       <OpenFriends {...props} panels={panels} />
       <OpenSettings
         controls={props.preferences}
-        settings={props.contributions.settings}
+        contributions={props.contributions}
         isOpen={isOpen('settings')}
         onClose={() => toggle('settings')}
       />

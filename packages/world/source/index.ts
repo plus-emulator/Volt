@@ -137,6 +137,7 @@ export {
   writePieceCode,
 } from './group-badge.ts';
 export { Groups, type OwnGroup } from './groups.ts';
+export * from './guards.ts';
 export * from './forum.ts';
 export { Forums } from './forums.ts';
 export { OpenForum, type OpenThread } from './open-forum.ts';
@@ -222,6 +223,7 @@ export type { ArenaEvent, ArenaFurniture, ArenaPlan, ArenaRecord, TurnReport } f
 export type * from './snowstorm-match.ts';
 export * from './snowstorm-ranking.ts';
 export { type SoundCue, SoundCues } from './sound-cues.ts';
+export { SoundOwner } from './sound-owner.ts';
 export {
   type ChatRecordLine,
   type PastVisit,

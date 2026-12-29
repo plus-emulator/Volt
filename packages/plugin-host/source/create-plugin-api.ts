@@ -8,17 +8,19 @@ import {
   type RewardSources,
   type RoomLighting,
   type RoomPicking,
+  type RoomSelection,
   type WarehouseControls,
 } from '@volt/interface';
-import type { HotelState, PluginApi, PluginWarehouse } from '@volt/plugin-api';
+import type { HotelState, PluginApi, PluginLinks, PluginWarehouse } from '@volt/plugin-api';
 import {
   type Announcements,
+  type Badges,
   canManageRoom,
-  type FloorFurniture,
   type Inventory,
   type Player,
   type Purse,
   type Room,
+  type SoundCues,
 } from '@volt/world';
 import { createSignal } from 'solid-js';
 import { createPluginSetting } from './create-plugin-setting.ts';
@@ -27,7 +29,10 @@ import type { PluginLink } from './plugin-link.ts';
 import { createPluginMessenger } from './plugin-mailbox.ts';
 import { createPluginNotices } from './plugin-notices.ts';
 import type { PluginRun } from './plugin-run.ts';
+import { createPluginSounds } from './plugin-sounds.ts';
 import { createPluginStorage } from './plugin-storage.ts';
+import { createPluginTimers } from './plugin-timers.ts';
+import { createPluginWatchers } from './plugin-watchers.ts';
 import { protectPart } from './protected-part.tsx';
 
 export interface HostSources extends RewardSources {
@@ -37,6 +42,7 @@ export interface HostSources extends RewardSources {
   readonly inventory: Inventory;
   readonly loadFurniturePainter: FurniturePainterLoader;
   readonly loadFurnitureType: PluginApi['loadFurnitureType'];
+  readonly followLink: PluginApi['links']['open'];
   readonly turnAvatar: PluginApi['turnAvatar'];
   readonly lighting: RoomLighting;
   readonly picking: RoomPicking;
@@ -44,6 +50,9 @@ export interface HostSources extends RewardSources {
   readonly player: Player;
   readonly purse: Purse;
   readonly room: Room;
+  readonly selection: RoomSelection;
+  readonly soundCues: SoundCues;
+  readonly badges: Badges;
   readonly warehouse: WarehouseControls;
 }
 
@@ -54,22 +63,56 @@ export interface PluginFiles {
 }
 
 const NO_COUNT = (): number => 0;
+const BUTTON_LISTS = { toolbar: 'toolbarButtons', roomTools: 'roomTools' } as const;
 const isAlways = (): boolean => true;
 
-const followHotel = ({ inventory, player, purse, room }: HostSources): HotelState => ({
+const followHotel = ({ badges, inventory, player, purse, room, selection }: HostSources): HotelState => ({
   player: followSource(player, ({ details }) => details),
+  isClubMember: followSource(player, ({ isClubMember }) => isClubMember),
   permissions: followSource(player, ({ permissions }) => permissions),
   visit: followSource(room, ({ visit }) => visit),
+  rightsLevel: followSource(room, ({ rightsLevel }) => rightsLevel),
   canBuild: followSource(room, ({ canBuild }) => canBuild),
   canUseWarehouse: followSource(room, canManageRoom),
   credits: followSource(purse, ({ credits }) => credits),
   points: followSource(purse, ({ points }) => points),
   ownedFurniture: followSource(inventory, ({ furniture }) => furniture),
+  ownedBadges: followSource(badges, ({ owned }) => owned),
+  selectedAvatar: selection.avatar,
+  selectedFurniture: selection.furniture,
+});
+
+const createDescribers = (sources: HostSources) =>
+  ({
+    loadBadgeDescriber: sources.badgeControls.loadDescriber,
+    locateBadge: sources.badgeControls.locateBadge,
+    loadFurnitureDescriber: sources.loadFurnitureDescriber,
+    loadFurniturePainter: sources.loadFurniturePainter,
+    loadFurnitureSearch: sources.loadFurnitureSearch,
+    loadFurnitureType: sources.loadFurnitureType,
+    loadRewardDescriber: () => loadRewardDescriber(sources),
+    describeCurrency: (pointsType) => describeCurrency(sources.locateImage, pointsType),
+  }) satisfies Partial<PluginApi>;
+
+const createPluginChatField = (run: PluginRun, chatField: ChatField): PluginApi['chatField'] => ({
+  text: chatField.text,
+  isFocused: chatField.isFocused,
+  showSuggestions: chatField.showSuggestions,
+  focus: () => chatField.focus(),
+  write: (text) => chatField.write(text),
+  handleKeys: (handler) => run.keep(chatField.handleKeys(run.protectChoice(handler))),
+  changeMessages: (changer) => run.keep(chatField.changeMessages(run.protectChange(changer))),
+});
+
+const createPluginLinks = (run: PluginRun, { contributions, followLink }: HostSources): PluginLinks => ({
+  open: followLink,
+  handle: (path, onOpen) => run.keep(contributions.links.add({ id: `${run.id}/${path}`, onOpen: run.protect(onOpen) })),
 });
 
 const createPluginPicking = (run: PluginRun, picking: RoomPicking): PluginApi['picking'] => ({
   highlight: (furniture, color) => run.keep(picking.highlight(furniture, color)),
   pickFurniture: (onPick) => run.keep(picking.pickFurniture(run.protect(onPick))),
+  pickTile: (onPick) => run.keep(picking.pickTile(run.protect(onPick))),
   pickArea: (onPick, gesture) => run.keep(picking.pickArea(run.protect(onPick), gesture)),
 });
 
@@ -82,15 +125,6 @@ const createPluginWarehouse = (run: PluginRun, warehouse: WarehouseControls): Pl
   hold: (furniture) => run.keep(warehouse.hold(furniture)),
   choose: (onChoose) => run.keep(warehouse.choose(run.protect(onChoose))),
 });
-
-const watchFurniture = (room: Room, onPlace: (furniture: FloorFurniture) => void): (() => void) => {
-  for (const furniture of room.floorFurniture.values()) onPlace(furniture);
-  return room.subscribe((change) => {
-    if (change.kind !== 'furniture' || change.furniture.kind !== 'floor') return;
-    const furniture = room.floorFurniture.get(change.furniture.id);
-    if (furniture) onPlace(furniture);
-  });
-};
 
 const handleKeys = (handler: (event: KeyboardEvent) => boolean): (() => void) => {
   const listening = new AbortController();
@@ -138,9 +172,9 @@ const createContributionMethods = (run: PluginRun, contributions: Contributions)
     addPart: (place, { component, id, ...part }) =>
       run.keep(contributions.parts[place].add({ ...part, id: nameEntry(id), component: protectPart(run, component) })),
     addSetting: (setting) => createPluginSetting(run, contributions.settings, setting),
-    addToolbarButton: ({ count = NO_COUNT, id, isVisible = isAlways, onPress, ...button }) =>
+    addToolbarButton: ({ count = NO_COUNT, id, isVisible = isAlways, onPress, place = 'toolbar', ...button }) =>
       run.keep(
-        contributions.toolbarButtons.add({
+        contributions[BUTTON_LISTS[place]].add({
           ...button,
           count,
           isVisible,
@@ -153,22 +187,18 @@ const createContributionMethods = (run: PluginRun, contributions: Contributions)
 
 export const createPluginApi = (run: PluginRun, sources: HostSources, files: PluginFiles): PluginApi => {
   const { announcements, chatField, contributions } = sources;
+  const locateFile = (path: string): string => `${files.folderUrl}/${path}`;
   return {
     id: run.id,
     version: run.version,
-    chatField: {
-      text: chatField.text,
-      isFocused: chatField.isFocused,
-      showSuggestions: chatField.showSuggestions,
-      focus: () => chatField.focus(),
-      write: (text) => chatField.write(text),
-      handleKeys: (handler) => run.keep(chatField.handleKeys(run.protectChoice(handler))),
-    },
+    chatField: createPluginChatField(run, chatField),
     state: followHotel(sources),
     lighting: createPluginLighting(run, sources.lighting),
     picking: createPluginPicking(run, sources.picking),
+    links: createPluginLinks(run, sources),
     messages: createPluginMessenger(run, files.link),
     notices: createPluginNotices(run, { announcements, questions: contributions.questions }),
+    sounds: createPluginSounds(run, sources.soundCues, locateFile),
     storage: createPluginStorage(run.id),
     warehouse: createPluginWarehouse(run, sources.warehouse),
     text: (key, values = {}) =>
@@ -176,24 +206,12 @@ export const createPluginApi = (run: PluginRun, sources: HostSources, files: Plu
         (text, [name, value]) => text.replaceAll(`%${name}%`, String(value)),
         files.texts[key] ?? key,
       ),
-    loadFurnitureDescriber: sources.loadFurnitureDescriber,
-    loadFurniturePainter: sources.loadFurniturePainter,
     handleKeys: (handler) => run.keep(handleKeys(run.protectChoice(handler))),
-    loadFurnitureSearch: sources.loadFurnitureSearch,
-    loadFurnitureType: sources.loadFurnitureType,
-    loadRewardDescriber: () => loadRewardDescriber(sources),
-    describeCurrency: (pointsType) => describeCurrency(sources.locateImage, pointsType),
     turnAvatar: sources.turnAvatar,
-    locateFile: (path) => `${files.folderUrl}/${path}`,
-    wait: (milliseconds, onEnd) => {
-      const stop = run.keep(() => clearTimeout(timer));
-      const timer = setTimeout(() => {
-        stop();
-        run.protect(onEnd)();
-      }, milliseconds);
-      return stop;
-    },
-    watchFurniture: (onPlace) => run.keep(watchFurniture(sources.room, run.protect(onPlace))),
+    locateFile,
+    ...createDescribers(sources),
+    ...createPluginTimers(run),
+    ...createPluginWatchers(run, sources.room),
     ...createContributionMethods(run, contributions),
   };
 };

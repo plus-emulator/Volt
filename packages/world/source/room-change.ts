@@ -73,9 +73,14 @@ export type RoomRefusal = 'full' | 'banned' | 'blocked' | 'denied' | 'wrongPassw
 
 export type PlacementRefusal = 'blocked' | 'forbidden' | 'limited' | 'petsForbidden' | 'petsLimited';
 
+interface RoomDetails {
+  readonly name: string;
+  readonly ownerName: string;
+}
+
 export interface RoomVisit {
   readonly phase: 'outside' | 'entering' | 'waitingAtDoor' | 'inside';
   readonly roomId: number;
-  readonly roomName: string;
+  readonly details: RoomDetails | undefined;
   readonly refusal: RoomRefusal | undefined;
 }

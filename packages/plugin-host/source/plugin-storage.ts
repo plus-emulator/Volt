@@ -1,8 +1,13 @@
 import type { PluginStorage } from '@volt/plugin-api';
 
 export const createPluginStorage = (pluginId: string): PluginStorage => {
-  const nameEntry = (key: string): string => `plugin.${pluginId}.${key}`;
+  const prefix = `plugin.${pluginId}.`;
+  const nameEntry = (key: string): string => `${prefix}${key}`;
   return {
+    listKeys: () =>
+      Object.keys(localStorage)
+        .filter((name) => name.startsWith(prefix))
+        .map((name) => name.slice(prefix.length)),
     read: (key, isValue) => {
       const text = localStorage.getItem(nameEntry(key));
       const value: unknown = text === null ? undefined : JSON.parse(text);

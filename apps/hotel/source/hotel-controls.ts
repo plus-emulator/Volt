@@ -40,7 +40,13 @@ const createAnnouncementControls = ({ settings, stage, world }: ControlSources):
   loadCarriedItemTitles: () => loadMessageTexts(`${settings.assetUrl}/packed/carried-item-titles.txt`),
 });
 
-const createSafetyControls = ({ session, settings, world }: ControlSources): HotelControls['safety'] => ({
+const createSafetyControls = ({
+  contributions,
+  session,
+  settings,
+  world,
+}: ControlSources): HotelControls['safety'] => ({
+  buttons: contributions.buttons.pastSpeech,
   reports: world.reports,
   blockList: world.blockList,
   chatHistory: world.chatHistory,
@@ -77,7 +83,7 @@ const createFloorPreviewOpener =
 
 export const createHotelControls = (sources: ControlSources): HotelControls => {
   const { artSources, connection, figure, session, settings, stage, world } = sources;
-  const { assetUrl, imageUrl } = settings;
+  const { assetUrl } = settings;
   const companions = createCompanionControls({ ...world, session, assetUrl, stage });
   const groups = createGroupControls({ ...world, session, badgeComposer: artSources.badgeComposer });
   const badges = createBadgeControls({ badges: world.badges, session, ...artSources });
@@ -102,7 +108,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     habbicons: createHabbiconControls(sources, shopControls.shop.locateImage),
     moderation: session.moderation,
     music: session.music,
-    navigation: createNavigatorControls({ ...world, ...stage, groups, session, imageUrl }),
+    navigation: createNavigatorControls({ ...sources, ...world, ...stage, groups }),
     newThings: { newThings: world.newThings, markSeen: session.belongings.newThings.markSeen },
     news: createHotelNewsControls(sources, shopControls.shop.locateImage),
     openFloorPreview: createFloorPreviewOpener(sources),

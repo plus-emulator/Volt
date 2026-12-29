@@ -115,7 +115,7 @@ const ROOM_PACKET_APPLIERS: PacketAppliers<Room> = {
   roomEntered: (room) => room.finishEntry(),
   roomDescribed: (room, description) => {
     if (description.room.id !== room.visit.roomId) return;
-    room.nameVisit(description.room.name);
+    room.describe({ name: description.room.name, ownerName: description.room.ownerName });
     const policies = readRoomPolicies(description);
     room.applyPolicies({ ...policies, isMuted: policies.isMuted || room.policies.isMuted });
   },

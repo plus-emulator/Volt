@@ -14,7 +14,7 @@ const readSettings = ({ brightness, lamps, reach, reversedLamps, roomDim }: Lamp
   dimming: roomDim / FULL_PERCENTAGE,
 });
 
-export const findLamps = ({ messages, state, wait, watchFurniture }: PluginApi): Accessor<LampSettings | undefined> => {
+export const findLamps = ({ messages, state, wait, watchRoom }: PluginApi): Accessor<LampSettings | undefined> => {
   const [settings, setSettings] = createSignal<LampSettings>();
   const knownTypes = new Set<number>();
   let stopWaiting: (() => void) | undefined;
@@ -39,10 +39,12 @@ export const findLamps = ({ messages, state, wait, watchFurniture }: PluginApi):
       setSettings(undefined);
     },
   );
-  watchFurniture(({ typeId }) => {
-    if (knownTypes.has(typeId)) return;
-    knownTypes.add(typeId);
-    askSoon(GATHERING_MILLISECONDS);
+  watchRoom('floorFurniture', {
+    onChange: ({ typeId }) => {
+      if (knownTypes.has(typeId)) return;
+      knownTypes.add(typeId);
+      askSoon(GATHERING_MILLISECONDS);
+    },
   });
   return settings;
 };

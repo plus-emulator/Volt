@@ -52,6 +52,17 @@ export class PluginRun {
     };
   }
 
+  protectChange<Value>(handler: Handler<[Value], Value>): Handler<[Value], Value> {
+    return (value) => {
+      try {
+        return handler(value);
+      } catch (error) {
+        this.fail('handler', error);
+        return value;
+      }
+    };
+  }
+
   fail(kind: string, error: unknown): void {
     this.#errorCount += 1;
     this.#options.onError(kind, error);
