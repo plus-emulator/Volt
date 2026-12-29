@@ -3,6 +3,7 @@
     position: absolute;
     inset-block-end: calc(var(--edge-bottom) + 5.125rem);
     inset-inline: 1rem;
+    z-index: var(--layer-notices);
     display: flex;
     justify-content: center;
     pointer-events: none;
