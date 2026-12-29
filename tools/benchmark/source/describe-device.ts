@@ -11,6 +11,11 @@ export const readGraphicsCard = (canvas: HTMLCanvasElement): string => {
   return typeof name === 'string' ? name : 'not told by this browser';
 };
 
+const readBuild = (): string => {
+  const commit: unknown = import.meta.env['VITE_BUILD_COMMIT'];
+  return typeof commit === 'string' ? commit : 'not told';
+};
+
 interface DeviceOptions {
   readonly graphicsCard: string;
   readonly displayInterval: number;
@@ -22,6 +27,7 @@ export const describeDevice = ({
   graphicsCard,
   targets,
 }: DeviceOptions): Readonly<Record<string, string>> => ({
+  Build: readBuild(),
   'Measured as': targets.device,
   'Graphics card': graphicsCard,
   'Display rate': `${Math.round(1000 / displayInterval)} Hz`,

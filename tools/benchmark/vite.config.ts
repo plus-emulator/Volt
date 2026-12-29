@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import solid from '@solidjs/vite-plugin';
 import { defineConfig, type ProxyOptions } from 'vite';
 
@@ -15,6 +16,16 @@ const headers = {
   'cross-origin-embedder-policy': 'require-corp',
   'x-amp-review-widget': 'off',
 };
+
+const readCommit = (): string => {
+  try {
+    return execFileSync('git', ['describe', '--always', '--dirty'], { encoding: 'utf8' }).trim();
+  } catch {
+    return 'not in Git';
+  }
+};
+
+process.env['VITE_BUILD_COMMIT'] = readCommit();
 
 export default defineConfig({
   base: './',

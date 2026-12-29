@@ -37,6 +37,7 @@ export class BenchmarkStage {
       wardrobe: this.#wardrobe,
     });
     this.canvas = new RoomCanvas(this.room, art);
+    this.probe.watchScene(this.canvas.scene);
     this.canvas.attachTo(container);
   }
 

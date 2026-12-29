@@ -1,3 +1,4 @@
+import type { FrameWork } from './draw-probe.ts';
 import { countDroppedFrames, findPercentile } from './frame-statistics.ts';
 import { canReachTarget, CLOCK_TOLERANCE, MEGABYTE, type Targets } from './targets.ts';
 import type { TrialResult } from './trials.ts';
@@ -25,6 +26,13 @@ const UNKNOWN = 'not told';
 const writeMilliseconds = (milliseconds: number): string => `${milliseconds.toFixed(1)} ms`;
 const writeMegabytes = (bytes: number): string => `${(bytes / MEGABYTE).toFixed(1)} MB`;
 
+const describeFrameWork = (work: FrameWork | undefined): string => {
+  if (!work) return 'none';
+  const { drawingMilliseconds, frameMilliseconds, madeTextureCount, sceneMilliseconds, scriptMilliseconds } = work;
+  const textures = madeTextureCount > 0 ? `, ${madeTextureCount} textures made` : '';
+  return `${writeMilliseconds(frameMilliseconds)}: script ${writeMilliseconds(scriptMilliseconds)}, of it scene ${sceneMilliseconds.toFixed(1)} and drawing ${drawingMilliseconds.toFixed(1)}; ${Math.round(work.uploadedPixels / 1000)}k pixels uploaded${textures}`;
+};
+
 const describeOpening = (openingTimes: readonly number[]): string => {
   if (openingTimes.length === 0) return 'already open';
   const median = Math.round(findPercentile(openingTimes, 50));
@@ -37,7 +45,8 @@ export const describeTrial = (
   targets: Targets,
   displayInterval: number,
 ): TrialReport => {
-  const { drawnFrameCount, frameTimes, heapBytes, mostDrawCalls, mostTextureBytes, scriptMilliseconds } = result;
+  const { drawnFrameCount, frameTimes, heapBytes, longestFrame, mostDrawCalls, mostTextureBytes, scriptMilliseconds } =
+    result;
   const slowFrame = findPercentile(frameTimes, 95);
   return {
     name,
@@ -55,6 +64,7 @@ export const describeTrial = (
         label: 'Dropped frames',
         value: `${countDroppedFrames(frameTimes, displayInterval)} of ${frameTimes.length + countDroppedFrames(frameTimes, displayInterval)}`,
       },
+      { label: 'Longest frame', value: describeFrameWork(longestFrame) },
       { label: 'Frames drawn', value: String(drawnFrameCount) },
       {
         label: 'Script per drawn frame',
