@@ -97,8 +97,9 @@ export class Friends extends Subscribable {
   }
 
   describe(friends: readonly Friend[]): void {
-    const described = friends.map((friend) => [friend.id, friend] as const);
-    this.#friendsById = new Map([...this.#friendsById, ...described]);
+    const friendsById = new Map(this.#friendsById);
+    for (const friend of friends) friendsById.set(friend.id, friend);
+    this.#friendsById = friendsById;
     this.announce();
     for (const { id } of friends) this.forgetRequest(id);
   }

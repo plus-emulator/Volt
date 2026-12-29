@@ -1,4 +1,5 @@
 import type { BadgeRarity } from './badges.ts';
+import { forgetOldest } from './forget-oldest.ts';
 import type { Relationship } from './friends.ts';
 import type { RoomGroup } from './group.ts';
 import { Subscribable } from './subscribable.ts';
@@ -39,6 +40,7 @@ export interface RelationshipSummary {
   readonly friendFigure: string;
 }
 
+const MOST_RELATIONSHIP_LISTS = 50;
 const NO_RELATIONSHIPS: readonly RelationshipSummary[] = [];
 
 export class Profile extends Subscribable {
@@ -60,7 +62,9 @@ export class Profile extends Subscribable {
   }
 
   listRelationships(accountId: number, relationships: readonly RelationshipSummary[]): void {
+    this.#relationshipsByAccount.delete(accountId);
     this.#relationshipsByAccount.set(accountId, relationships);
+    forgetOldest(this.#relationshipsByAccount, MOST_RELATIONSHIP_LISTS);
     this.announce();
   }
 

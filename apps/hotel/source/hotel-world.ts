@@ -85,7 +85,7 @@ export const createHotelWorld = (): HotelWorld => {
     ...createShopWorld(),
     ...createWiredWorld(room),
     announcements: new Announcements(),
-    badges: new Badges(),
+    badges: new Badges(player),
     camera: new Camera(room),
     chatHistory: new ChatHistory(room),
     club: new Club(),

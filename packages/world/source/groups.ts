@@ -1,6 +1,9 @@
 import type { FoundingOptions, GroupDetails, GroupInvitationPolicy, GroupLook, GroupPage, RoomGroup } from './group.ts';
+import { forgetOldest } from './forget-oldest.ts';
 import type { BadgeKit } from './group-badge.ts';
 import { Subscribable } from './subscribable.ts';
+
+const MOST_GROUP_BADGES = 500;
 
 export interface OwnGroup extends RoomGroup, GroupLook {
   readonly hasForum: boolean;
@@ -85,7 +88,13 @@ export class Groups extends Subscribable {
   }
 
   addBadges(badges: Iterable<readonly [groupId: number, badge: string]>): void {
-    this.#badgesByGroupId = new Map([...this.#badgesByGroupId, ...badges]);
+    const badgesByGroupId = new Map(this.#badgesByGroupId);
+    for (const [groupId, badge] of badges) {
+      badgesByGroupId.delete(groupId);
+      badgesByGroupId.set(groupId, badge);
+    }
+    forgetOldest(badgesByGroupId, MOST_GROUP_BADGES);
+    this.#badgesByGroupId = badgesByGroupId;
     this.announce();
   }
 

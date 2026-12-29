@@ -1,3 +1,5 @@
+import { forgetOldest } from './forget-oldest.ts';
+import type { Player } from './player.ts';
 import { Subscribable } from './subscribable.ts';
 
 export const BADGE_RARITIES = ['common', 'uncommon', 'rare', 'epic', 'mythical', 'legendary', 'unique'] as const;
@@ -13,6 +15,7 @@ export interface Badge {
 export type BadgeSlots = readonly (Badge | undefined)[];
 
 const SLOT_COUNT = 5;
+const MOST_WEARERS = 200;
 const EMPTY_SLOTS: BadgeSlots = Array.from({ length: SLOT_COUNT }, () => undefined);
 
 export const moveBadge = (slots: BadgeSlots, from: number, to: number): BadgeSlots =>
@@ -38,6 +41,12 @@ export class Badges extends Subscribable {
   #owned: readonly Badge[] | undefined;
   #requirements: ReadonlyMap<string, number> = new Map();
   readonly #slotsByAccount = new Map<number, BadgeSlots>();
+  readonly #player: Player;
+
+  constructor(player: Player) {
+    super();
+    this.#player = player;
+  }
 
   get owned(): readonly Badge[] | undefined {
     return this.#owned;
@@ -62,6 +71,7 @@ export class Badges extends Subscribable {
 
   replaceWorn(accountId: number, badges: ReadonlyMap<number, Badge>): void {
     const shown = this.findWorn(accountId);
+    this.#slotsByAccount.delete(accountId);
     this.#slotsByAccount.set(
       accountId,
       shown.map((badge, position) => {
@@ -69,6 +79,16 @@ export class Badges extends Subscribable {
         return isSameBadge(badge, worn) ? badge : worn;
       }),
     );
+    this.#keepOwnSlotsNewest();
+    forgetOldest(this.#slotsByAccount, MOST_WEARERS);
     this.announce();
+  }
+
+  #keepOwnSlotsNewest(): void {
+    const ownId = this.#player.details?.id ?? 0;
+    const ownSlots = this.#slotsByAccount.get(ownId);
+    if (!ownSlots) return;
+    this.#slotsByAccount.delete(ownId);
+    this.#slotsByAccount.set(ownId, ownSlots);
   }
 }
