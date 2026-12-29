@@ -3,6 +3,7 @@ import { FrameAtlas } from './frame-atlas.ts';
 import fullViewSource from './full-view.glsl?raw';
 import { type BlendGroup, InstanceBuffer, type Picture } from './instance-buffer.ts';
 import { RoomPrograms } from './room-programs.ts';
+import { ShrunkenPicture } from './shrunken-picture.ts';
 import { type Camera, describeInstances, splitColor } from './sprite-program.ts';
 
 const ATTRIBUTE_COUNT = 9;
@@ -13,6 +14,7 @@ interface GraphicsState {
   readonly programs: RoomPrograms;
   readonly atlas: FrameAtlas;
   darkPrograms: RoomPrograms | undefined;
+  readonly shrunkenPicture: ShrunkenPicture;
 }
 
 const isSameCamera = (camera: Camera, drawn: Camera | undefined): boolean =>
@@ -66,10 +68,25 @@ export class RoomRenderer {
     this.#drawnCamera = camera;
     this.#drawnPicture = { backdrop, darkArea, lampLight, layers, light };
     const gl = this.#gl;
-    gl.viewport(0, 0, gl.canvas.width, gl.canvas.height);
+    const shrunkenPicture = this.#startPicture(camera.zoom);
     this.#chooseBackdrop(backdrop, 1 - (darkArea?.depth ?? 0));
     gl.clear(gl.COLOR_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
     this.#chooseProgram(picture, camera);
+    this.#drawInstances();
+    shrunkenPicture?.finish();
+  }
+
+  #startPicture(zoom: number): ShrunkenPicture | undefined {
+    const gl = this.#gl;
+    gl.viewport(0, 0, gl.canvas.width, gl.canvas.height);
+    if (!this.#isSeeThrough || zoom >= 1) return undefined;
+    const { shrunkenPicture } = this.#graphics;
+    shrunkenPicture.start(zoom);
+    return shrunkenPicture;
+  }
+
+  #drawInstances(): void {
+    const gl = this.#gl;
     for (const { blendGroup, count, start } of this.#instances.runs) {
       this.#chooseBlending(blendGroup);
       this.#chooseStencil(blendGroup);
@@ -129,6 +146,7 @@ export class RoomRenderer {
       programs: new RoomPrograms(gl, fullViewSource),
       atlas: new FrameAtlas(gl),
       darkPrograms: undefined,
+      shrunkenPicture: new ShrunkenPicture(gl),
     };
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     for (let attribute = 0; attribute < ATTRIBUTE_COUNT; attribute += 1) {

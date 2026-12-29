@@ -173,7 +173,10 @@ export class RoomCanvas {
 
   #fit(): void {
     const { clientHeight = 0, clientWidth = 0 } = this.element.parentElement ?? {};
-    this.#cssPixelsPerPixel = this.#zoom ?? Math.max(1, Math.round(devicePixelRatio)) / devicePixelRatio;
+    this.#cssPixelsPerPixel = this.#zoom
+      ? Math.max(this.#zoom, 1 / devicePixelRatio)
+      : Math.max(1, Math.round(devicePixelRatio)) / devicePixelRatio;
+    if (this.#zoom) this.#framing = { ...PLAIN_FRAMING, zoom: this.#zoom / this.#cssPixelsPerPixel };
     this.#renderer.resize(
       Math.ceil(clientWidth / this.#cssPixelsPerPixel),
       Math.ceil(clientHeight / this.#cssPixelsPerPixel),

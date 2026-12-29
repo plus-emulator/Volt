@@ -16,9 +16,13 @@ More than seventeen thousand recorded turns in the three arenas gave no differen
 
 The arena is a second `Room` with its own canvas, drawn by the `scene` and `webgl` that every room uses. Contestants are avatars with an `arenaPose`, and snowballs are furniture with three states. A second renderer would repeat sorting, shadows, effects and pointer hits.
 
-The canvas shows the arena at half size and is see-through. The backdrop is one image behind it, so the graphics card never copies its 8 million pixels into a texture.
+The canvas is see-through. The backdrop is one image behind it, so the graphics card never copies its 8 million pixels into a texture.
 
-Half size costs four canvas pixels for each pixel of the page. Without a graphics card, a match reached 24 frames per second where an ordinary room reached 58, with 0.5 ms of script per frame in both. A match on a graphics card has not been measured.
+The arena is drawn at half size, with four pixels of art for each pixel of the page. The canvas itself never has more pixels than the screen. When the screen shows fewer pixels than the art has, `ShrunkenPicture` draws the arena at full size out of sight and copies it to the canvas with smoothing. A graphics card used to do the same smoothing while it scaled a canvas four times as large.
+
+On a screen with one pixel for each page pixel and without a graphics card, a full match rose from 18 to 44 frames per second. The browser had read the large canvas back for every frame. The two builds took turns for 12 rounds on a busy machine, and the old build measured twice gave 18 and 20. A screen with two pixels for each page pixel gains nothing, and a match on a graphics card has not been measured.
+
+What remains is mostly the number of sprites, about 350, because a software renderer handles every sprite as a separate draw.
 
 Some arena furniture exists only in the small size of old rooms. `enlargeSmallArt` doubles it, and half size then shows every pixel once.
 
