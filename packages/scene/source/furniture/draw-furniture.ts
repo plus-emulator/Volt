@@ -1,6 +1,7 @@
 import { type FloorFurniture, PLAIN_FURNITURE } from '@volt/world';
 import { mergeImages } from '../avatar/merge-images.ts';
 import type { SpriteImage } from '../sprite.ts';
+import { findPlayingAnimation } from './animation-queue.ts';
 import { composeFurniture } from './compose-furniture.ts';
 import { readStateNumber } from './furniture-animation.ts';
 import type { FurnitureArt } from './furniture-art.ts';
@@ -23,7 +24,7 @@ export const drawFurniture = (
     kind: 'floor',
     picture: undefined,
     furniture: { ...PLAIN_FURNITURE, id: 0, typeId: 0, rotation, state, wrapping, position: { x: 0, y: 0, z: 0 } },
-    animation: look.art.animations.get(readStateNumber(state)),
+    animation: findPlayingAnimation(look.art, [readStateNumber(state)], FRAMES_UNTIL_SETTLED).animation,
     elapsedFrames: FRAMES_UNTIL_SETTLED,
     opacity: 1,
   })
