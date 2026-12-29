@@ -37,8 +37,8 @@ const Workbench = (props: WorkbenchPanelProps) => {
         <MaterialGrid title="Recipes" materials={workshop.recipes()} onSelect={workshop.openRecipe} />
         <MaterialGrid title="Your ingredients" materials={workshop.stock()} onSelect={workshop.addIngredient} />
       </div>
-      <div class={styles['column']}>
-        <p class={styles['status']}>{describeStatus()}</p>
+      <div class={styles['mixer']}>
+        <p>{describeStatus()}</p>
         <Switch>
           <Match when={recipeCode()}>
             {(code) => (

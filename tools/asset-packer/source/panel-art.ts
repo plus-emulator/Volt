@@ -182,6 +182,11 @@ export const PANEL_ART: readonly PanelArt[] = [
     icons: [{ name: 'gift-warning', sheet: 'dialog_icons_warning' }],
   },
   {
+    fileName: 'crafting.css',
+    bundle: 'habbo-window-manager-com.hab',
+    icons: [{ name: 'craft-backdrop', sheet: 'craft_craft_bg' }],
+  },
+  {
     fileName: 'progress.css',
     bundle: 'habbo-window-manager-com.hab',
     icons: [
