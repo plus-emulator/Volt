@@ -33,10 +33,17 @@ const createDescriberLoader =
     return loadFurnitureDescriber({ names, titlesUrl, iconUrl: furnitureIconUrl });
   };
 
+const takeTicket = (address: URL): string => {
+  const ticket = address.searchParams.get('sso') ?? '';
+  address.searchParams.delete('sso');
+  history.replaceState(null, '', address);
+  return ticket;
+};
+
 export const startHotel = async (container: Element, { loader, settings, socket }: HotelSources): Promise<void> => {
   const { assetUrl } = settings;
   addStylesheet(`${assetUrl}/packed/skin.css`);
-  const address = new URLSearchParams(location.search);
+  const address = new URL(location.href);
   const world = createHotelWorld();
   addPanelArt(world, `${assetUrl}/packed`);
   const names = loadFurnitureNames(`${assetUrl}/packed/furniture-names.txt`);
@@ -44,8 +51,8 @@ export const startHotel = async (container: Element, { loader, settings, socket 
   const [status, setStatus] = createSignal<ConnectionStatus>('connecting');
   const session = new HotelSession({
     socket,
-    ticket: address.get('sso') ?? '',
-    firstRoomId: Number(address.get('room')),
+    ticket: takeTicket(address),
+    firstRoomId: Number(address.searchParams.get('room')),
     world,
     onStatusChange: (newStatus) => {
       setStatus(newStatus);
