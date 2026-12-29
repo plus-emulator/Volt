@@ -10,7 +10,7 @@ const findText = (texts: JsonObject, field: 'desc' | 'name', code: string): stri
 export const packBadgeTexts = (texts: JsonObject): string => {
   const codes = Object.keys(texts).flatMap((key) => /^badge_name_(.+)$|^(.+)_badge_name$/.exec(key)?.slice(1) ?? []);
   return [...new Set(codes)]
-    .filter((code) => code !== undefined)
+    .filter(Boolean)
     .toSorted()
     .map((code) => `${code}\t${findText(texts, 'name', code)}\t${findText(texts, 'desc', code)}`)
     .join('\n');

@@ -64,7 +64,7 @@ export const portrayContestant = (contestant: Contestant, look: ContestantLook, 
     effectNumber: chooseEffect(contestant, look),
     arenaPose: {
       activity,
-      startedAt: isSameActivity ? (known.arenaPose?.startedAt ?? 0) : look.startedAt,
+      startedAt: isSameActivity ? known.arenaPose.startedAt : look.startedAt,
       isShielded: condition === 'shielded',
     },
   };
