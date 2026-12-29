@@ -13,10 +13,10 @@ import {
   type FurnitureType,
   listFloatingFurniture,
   readBadgeDisplay,
-  readBillboard,
   readMannequin,
   readPhoto,
 } from '@volt/world';
+import { BillboardPictures } from './billboard-pictures.ts';
 import { cutPicture, loadImage } from './cut-picture.ts';
 import { RecentArt } from './recent-art.ts';
 
@@ -36,6 +36,7 @@ type PictureFinder = (furniture: FloorFurniture, art: FurnitureArt) => PictureRe
 const PHOTO_BORDER = 20;
 const WALL_SLOPE = 0.5;
 const LEFT_WALL_DIRECTION = 2;
+const BILLBOARDS: ReadonlySet<string> = new Set(['furniture_bb', 'furniture_bg']);
 
 const loadPlainPicture = async (url: string): Promise<LayerPicture | undefined> => {
   const image = await loadImage(url);
@@ -72,27 +73,9 @@ const findPhoto: PictureFinder = ({ rotation, state }, art) => {
   };
 };
 
-const findBillboard: PictureFinder = (furniture) => {
-  const { imageUrl, isMirrored, isUpsideDown, scale } = readBillboard(furniture);
-  if (imageUrl === '') return undefined;
-  const url = imageUrl.replace(/^http:/, 'https:');
-  return {
-    name: [url, isMirrored, isUpsideDown, scale].join(),
-    load: async () => {
-      const image = await loadImage(url);
-      const width = Math.round(image.width * scale);
-      const height = Math.round(image.height * scale);
-      return cutPicture({ width, height }, (context) => {
-        context.translate(isMirrored ? width : 0, isUpsideDown ? height : 0);
-        context.scale(isMirrored ? -scale : scale, isUpsideDown ? -scale : scale);
-        context.drawImage(image, 0, 0);
-      });
-    },
-  };
-};
-
 export class FurniturePictures {
   readonly #pictures = new RecentArt<Promise<LayerPicture | undefined>>();
+  #billboards = new BillboardPictures();
   readonly #finders: Readonly<Record<string, PictureFinder>>;
 
   constructor({ loadFigure, locateBadge, locateIcon }: PictureSources) {
@@ -129,17 +112,17 @@ export class FurniturePictures {
         };
       },
       furniture_external_image: findPhoto,
-      furniture_bb: findBillboard,
-      furniture_bg: findBillboard,
     };
   }
 
   readonly load: PictureLoader = (art, furniture) => {
+    if (BILLBOARDS.has(art.visualization)) return this.#billboards.find(furniture);
     const request = this.#finders[art.visualization]?.(furniture, art);
     return request && this.#pictures.find(request.name, () => request.load().catch(() => undefined));
   };
 
   leaveRoom(): void {
     this.#pictures.leaveRoom();
+    this.#billboards = new BillboardPictures();
   }
 }
