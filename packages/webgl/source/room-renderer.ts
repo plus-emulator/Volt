@@ -43,6 +43,7 @@ export class RoomRenderer {
   restoreGraphics(): void {
     this.#graphics = this.#createGraphics();
     this.#drawnPicture = undefined;
+    this.#instances.forget();
   }
 
   release(): void {
@@ -50,7 +51,7 @@ export class RoomRenderer {
   }
 
   forgetFrames(): void {
-    this.#graphics.atlas.restart(1);
+    this.#restartAtlas(1);
     this.#drawnPicture = undefined;
   }
 
@@ -112,10 +113,15 @@ export class RoomRenderer {
     this.#instances.fill(picture, atlas);
     for (const growth of ATLAS_GROWTHS) {
       if (!atlas.isFull) break;
-      atlas.restart(atlas.pageCount * growth);
+      this.#restartAtlas(atlas.pageCount * growth);
       this.#instances.fill(picture, atlas);
     }
     this.#gl.bufferData(this.#gl.ARRAY_BUFFER, this.#instances.bytes, this.#gl.DYNAMIC_DRAW);
+  }
+
+  #restartAtlas(pageCount: number): void {
+    this.#graphics.atlas.restart(pageCount);
+    this.#instances.forget();
   }
 
   #chooseBackdrop(color: number, brightness: number): void {

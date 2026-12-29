@@ -87,6 +87,9 @@ export class InstanceBuffer {
   #tints = new Uint32Array(this.#storage);
   #count = 0;
   #runs: InstanceRun[] = [];
+  #writtenSprites: (Sprite | undefined)[] = [];
+  #writtenImages: SpriteImage[] = [];
+  #isLampLit = false;
 
   get runs(): readonly InstanceRun[] {
     return this.#runs;
@@ -96,7 +99,14 @@ export class InstanceBuffer {
     return new Uint8Array(this.#storage, 0, this.#count * INSTANCE_BYTES);
   }
 
+  forget(): void {
+    this.#writtenSprites = [];
+    this.#writtenImages = [];
+  }
+
   fill({ lampLight, layers }: Picture, atlas: FrameAtlas): void {
+    if (lampLight || this.#isLampLit) this.forget();
+    this.#isLampLit = lampLight !== undefined;
     this.#count = 0;
     this.#runs = [];
     for (const { sprites, surfaces, windowViews } of layers) {
@@ -144,7 +154,11 @@ export class InstanceBuffer {
 
   #addSprite(sprite: Sprite, lampLight: LampLight | undefined, atlas: FrameAtlas): void {
     const shape = lampLight ? describeShape(lampLight, sprite.images) : UNLIT;
-    for (const image of sprite.images) this.#addImage(sprite, image, { atlas, shape });
+    for (const image of sprite.images) {
+      const isWritten = this.#writtenSprites[this.#count] === sprite && this.#writtenImages[this.#count] === image;
+      if (isWritten) this.#countInstance(chooseBlendGroup(image.blend));
+      else this.#addImage(sprite, image, { atlas, shape });
+    }
   }
 
   #addImage(sprite: Sprite, image: SpriteImage, { atlas, shape }: ImageOptions): void {
@@ -166,7 +180,8 @@ export class InstanceBuffer {
     const flags = (blend === 'add' ? GLOW_FLAG : 0) + (highlight ? HIGHLIGHT_FLAGS[highlight] : 0);
     this.#setAtlasArea(frame, area, flags | (Math.round(ownLight * OPAQUE) << OWN_LIGHT_SHIFT));
     this.#setShape(shape);
-    this.#finishInstance(packTint(tint, alpha * opacity), chooseBlendGroup(blend));
+    this.#writtenImages[this.#count] = image;
+    this.#finishInstance(packTint(tint, alpha * opacity), chooseBlendGroup(blend), sprite);
   }
 
   get #atlasShort(): number {
@@ -188,8 +203,13 @@ export class InstanceBuffer {
     this.#floats.set(shape, this.#count * FLOATS_PER_INSTANCE + SHAPE_FLOAT);
   }
 
-  #finishInstance(tint: number, blendGroup: BlendGroup): void {
+  #finishInstance(tint: number, blendGroup: BlendGroup, sprite?: Sprite): void {
     this.#tints[this.#count * FLOATS_PER_INSTANCE + TINT_FLOAT] = tint;
+    this.#writtenSprites[this.#count] = sprite;
+    this.#countInstance(blendGroup);
+  }
+
+  #countInstance(blendGroup: BlendGroup): void {
     const run = this.#runs.at(-1);
     if (run?.blendGroup === blendGroup) run.count += 1;
     else this.#runs.push({ blendGroup, start: this.#count, count: 1 });
