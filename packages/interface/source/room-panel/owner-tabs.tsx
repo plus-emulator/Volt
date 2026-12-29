@@ -1,9 +1,9 @@
 import type { Room } from '@volt/world';
-import { createSignal, For, Match, onSettled, Show, Switch } from 'solid-js';
+import { createSignal, Match, onSettled, Show, Switch } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
-import { PushButton } from '../push-button/push-button.tsx';
+import { TabBar } from '../tab-bar/tab-bar.tsx';
 import { BannedPlayers } from './banned-players.tsx';
 import { FilteredWords } from './filtered-words.tsx';
 import { RightsHolders } from './rights-holders.tsx';
@@ -18,14 +18,14 @@ interface OwnerTabsProps {
 
 type Tab = SettingsPage | 'rights' | 'bans' | 'words';
 
-const TABS: readonly { readonly name: Tab; readonly title: string }[] = [
-  { name: 'general', title: 'General' },
-  { name: 'access', title: 'Access' },
-  { name: 'rules', title: 'Rules' },
-  { name: 'club', title: 'Club' },
-  { name: 'rights', title: 'Rights' },
-  { name: 'bans', title: 'Bans' },
-  { name: 'words', title: 'Words' },
+const TABS: readonly { readonly value: Tab; readonly title: string }[] = [
+  { value: 'general', title: 'General' },
+  { value: 'access', title: 'Access' },
+  { value: 'rules', title: 'Rules' },
+  { value: 'club', title: 'Club' },
+  { value: 'rights', title: 'Rights' },
+  { value: 'bans', title: 'Bans' },
+  { value: 'words', title: 'Words' },
 ];
 
 export const OwnerTabs = (props: OwnerTabsProps) => {
@@ -40,15 +40,7 @@ export const OwnerTabs = (props: OwnerTabsProps) => {
 
   return (
     <div class={styles['owner']}>
-      <div class={styles['tabs']}>
-        <For each={TABS}>
-          {({ name, title }) => (
-            <PushButton isPressed={tab() === name} onPress={() => setTab(name)}>
-              {title}
-            </PushButton>
-          )}
-        </For>
-      </div>
+      <TabBar tabs={TABS} chosen={tab()} onChoose={setTab} />
       <Show when={settings()} fallback={<p class={styles['hint']}>Loading the settings…</p>}>
         {(shown) => <SettingsForm {...props} page={findPage()} settings={shown()} />}
       </Show>

@@ -2,8 +2,39 @@
   .tabs {
     flex: none;
     display: flex;
-    gap: 0.375rem;
+    padding-inline: 0.5rem;
+    box-shadow: inset 0 -0.0625rem 0 var(--color-field-border);
     overflow-x: auto;
     scrollbar-width: none;
+  }
+
+  .tab {
+    flex: none;
+    block-size: 2rem;
+    padding-inline: 0.75rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-image: var(--art-tab);
+    border-radius: var(--radius-field) var(--radius-field) 0 0;
+    background: var(--color-bubble);
+    color: inherit;
+    font: inherit;
+    white-space: nowrap;
+    image-rendering: pixelated;
+    cursor: pointer;
+
+    &:hover {
+      border-image: var(--art-tab-hovered);
+    }
+
+    &[aria-pressed="true"] {
+      border-image: var(--art-tab-chosen);
+      border-block-end-color: var(--color-panel);
+      background: var(--color-panel);
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+      outline-offset: -0.25rem;
+    }
   }
 }

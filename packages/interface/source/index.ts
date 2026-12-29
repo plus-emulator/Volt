@@ -20,7 +20,7 @@ export type {
 export type { CompanionControls, PetNames } from './companion-controls.ts';
 export { type ConnectionStatus, type HotelControls, showHotelInterface } from './hotel-interface/hotel-interface.tsx';
 export type { ContentsControls, FurnitureFinder } from './contents-controls.ts';
-export type { PanelName, PanelRequest } from './hotel-panels/panel-buttons.tsx';
+export type { PanelName, PanelRequest } from './hotel-panels/panel-names.ts';
 export type { FigureControls, TurnedFigure } from './figure-controls.ts';
 export { ChatField, type SuggestionList } from './chat-field.ts';
 export { findPointsName, locatePointsImage } from './currency.ts';

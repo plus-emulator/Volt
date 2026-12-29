@@ -1,6 +1,5 @@
 import type { CatalogueNode } from '@volt/world';
-import { For } from 'solid-js';
-import { PushButton } from '../push-button/push-button.tsx';
+import { TabBar } from '../tab-bar/tab-bar.tsx';
 import { type CataloguePath, findFirstPage } from './catalogue-path.ts';
 import styles from './department-tabs.module.css';
 
@@ -10,14 +9,11 @@ interface DepartmentTabsProps {
   readonly onOpen: (path: CataloguePath) => void;
 }
 
-export const DepartmentTabs = (props: DepartmentTabsProps) => (
-  <nav class={styles['tabs']} aria-label="Departments">
-    <For each={props.tabs}>
-      {(tab) => (
-        <PushButton isPressed={props.openTab === tab} onPress={() => props.onOpen(findFirstPage(tab))}>
-          {tab.title}
-        </PushButton>
-      )}
-    </For>
-  </nav>
-);
+export const DepartmentTabs = (props: DepartmentTabsProps) => {
+  const options = () => props.tabs.map((tab) => ({ value: tab, title: tab.title }));
+  return (
+    <nav class={styles['departments']} aria-label="Departments">
+      <TabBar tabs={options()} chosen={props.openTab} onChoose={(tab) => props.onOpen(findFirstPage(tab))} />
+    </nav>
+  );
+};

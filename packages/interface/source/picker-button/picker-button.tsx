@@ -1,7 +1,9 @@
 import { createSignal, createUniqueId, type Element as SolidElement, Loading, Show } from 'solid-js';
+import { ArtIcon } from '../art-icon/art-icon.tsx';
 import styles from './picker-button.module.css';
 
 interface PickerButtonProps {
+  readonly icon: string;
   readonly title: string;
   readonly label: string;
   readonly children: (close: () => void) => SolidElement;
@@ -13,8 +15,14 @@ export const PickerButton = (props: PickerButtonProps) => {
   const [isOpen, setOpen] = createSignal(false);
   return (
     <>
-      <button class={styles['opener']} type="button" popovertarget={pickerId}>
-        {props.title}
+      <button
+        class={styles['opener']}
+        type="button"
+        title={props.label}
+        aria-label={props.label}
+        popovertarget={pickerId}
+      >
+        <ArtIcon name={props.icon} title={props.title} />
       </button>
       <dialog
         ref={setPicker}

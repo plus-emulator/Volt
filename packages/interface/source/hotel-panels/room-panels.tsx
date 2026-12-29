@@ -9,7 +9,7 @@ import type { GroupControls } from '../group-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
 import type { SafetyControls } from '../safety-controls.ts';
-import type { PanelName } from './panel-buttons.tsx';
+import type { PanelName } from './panel-names.ts';
 
 const CataloguePanel = lazy(() => import('../catalogue-panel/catalogue-panel.tsx'), { export: 'CataloguePanel' });
 const ActionPanel = lazy(() => import('../action-panel/action-panel.tsx'), { export: 'ActionPanel' });

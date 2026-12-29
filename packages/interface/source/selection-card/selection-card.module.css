@@ -1,15 +1,24 @@
 @layer components {
   .card {
+    --art-button: var(--art-night-button);
+    --art-button-hovered: var(--art-night-button-hovered);
+    --art-button-pressed: var(--art-night-button-pressed);
+    --color-field: var(--color-bar-edge);
+    --color-field-hovered: var(--color-placeholder);
+    --color-text-on-field: var(--color-text-on-backdrop);
+
     position: absolute;
-    inset-block-end: calc(env(safe-area-inset-bottom) + 8rem);
+    inset-block-end: calc(env(safe-area-inset-bottom) + var(--size-bar) + 4rem);
     inset-inline-end: 1rem;
     box-sizing: border-box;
     max-inline-size: min(23rem, 100% - 2rem);
     padding: 0.75rem;
     border: 0.0625rem solid var(--color-field-border);
-    border-radius: var(--radius-field);
-    background: var(--color-panel);
+    border-image: var(--art-card);
+    border-radius: var(--radius-window);
+    background: var(--color-card) padding-box;
     color: var(--color-text-on-field);
+    image-rendering: pixelated;
   }
 
   .summary {

@@ -1,21 +1,15 @@
 import type { PreferenceControls } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
+import { addStylesheet } from './add-stylesheet.ts';
 
 interface PreferenceSources {
   readonly session: HotelSession;
   readonly bubbleUrl: string;
 }
 
-const showBubbleArt = (bubbleUrl: string): void => {
-  const sheet = document.createElement('link');
-  sheet.rel = 'stylesheet';
-  sheet.href = `${bubbleUrl}/bubbles.css`;
-  document.head.append(sheet);
-};
-
 export const createPreferenceControls = ({ bubbleUrl, session }: PreferenceSources): PreferenceControls => {
   const { preferences } = session;
-  showBubbleArt(bubbleUrl);
+  addStylesheet(`${bubbleUrl}/bubbles.css`);
   return {
     preferences: preferences.preferences,
     saveVolumes: preferences.saveVolumes,

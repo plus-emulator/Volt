@@ -1,0 +1,18 @@
+@layer components {
+  .tools {
+    position: absolute;
+    inset-block-end: calc(env(safe-area-inset-bottom) + var(--size-bar) + 1rem);
+    inset-inline-start: 0;
+    display: flex;
+    block-size: 2.25rem;
+    border: 0.125rem solid var(--color-bar-edge);
+    border-inline-start: 0;
+    border-start-end-radius: var(--radius-field);
+    border-end-end-radius: var(--radius-field);
+    background: var(--color-bar);
+
+    @media (width < 40rem) {
+      inset-block-end: calc(env(safe-area-inset-bottom) + var(--size-bar) + 3.75rem);
+    }
+  }
+}

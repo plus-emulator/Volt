@@ -1,17 +1,16 @@
 import type { Player, Room } from '@volt/world';
-import { createSignal, For, Loading, Match, Switch } from 'solid-js';
+import { createSignal, Loading, Match, Switch } from 'solid-js';
 import { BadgeBrowser } from '../badge-browser/badge-browser.tsx';
 import type { BadgeControls } from '../badge-controls.ts';
 import type { BuildingControls } from '../building-controls.ts';
 import type { CompanionControls } from '../companion-controls.ts';
 import type { Contributions } from '../contributions.ts';
 import { Panel } from '../panel/panel.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
+import { TabBar } from '../tab-bar/tab-bar.tsx';
 import type { RoomView } from '../room-view.ts';
 import type { FurnitureStack } from '../stack-furniture.ts';
 import { CompanionBrowser } from './companion-browser.tsx';
 import { FurnitureSection } from './furniture-section.tsx';
-import styles from './inventory-panel.module.css';
 
 interface InventoryPanelProps {
   readonly player: Player;
@@ -27,25 +26,17 @@ interface InventoryPanelProps {
 }
 
 const SECTIONS = [
-  { name: 'furniture', title: 'Furniture' },
-  { name: 'pets', title: 'Pets' },
-  { name: 'bots', title: 'Bots' },
-  { name: 'badges', title: 'Badges' },
+  { value: 'furniture', title: 'Furniture' },
+  { value: 'pets', title: 'Pets' },
+  { value: 'bots', title: 'Bots' },
+  { value: 'badges', title: 'Badges' },
 ] as const;
 
-const [section, setSection] = createSignal<(typeof SECTIONS)[number]['name']>('furniture');
+const [section, setSection] = createSignal<(typeof SECTIONS)[number]['value']>('furniture');
 
 export const InventoryPanel = (props: InventoryPanelProps) => (
   <Panel title="Inventory" onClose={props.onClose}>
-    <div class={styles['sections']}>
-      <For each={SECTIONS}>
-        {({ name, title }) => (
-          <PushButton isPressed={section() === name} onPress={() => setSection(name)}>
-            {title}
-          </PushButton>
-        )}
-      </For>
-    </div>
+    <TabBar tabs={SECTIONS} chosen={section()} onChoose={setSection} />
     <Loading>
       <Switch>
         <Match when={section() === 'furniture'}>

@@ -1,27 +1,48 @@
 @layer components {
   .button {
-    min-block-size: 2.75rem;
-    padding-inline: 0.875rem;
+    min-block-size: var(--size-control);
+    padding-inline: 0.625rem;
     border: 0.0625rem solid var(--color-field-border);
+    border-image: var(--art-button);
     border-radius: var(--radius-field);
     background: var(--color-field);
     color: var(--color-text-on-field);
     font: inherit;
-    font-weight: bold;
     white-space: nowrap;
+    image-rendering: pixelated;
     cursor: pointer;
 
     &:hover {
+      border-image: var(--art-button-hovered);
       background: var(--color-field-hovered);
     }
 
+    &:active,
     &[aria-pressed="true"] {
+      border-image: var(--art-button-pressed);
       background: var(--color-focus);
+      font-weight: bold;
     }
 
     &:disabled {
+      border-image: var(--art-button);
       opacity: 0.5;
       cursor: default;
+    }
+
+    &[data-main-action] {
+      border-image: var(--art-main-button);
+      background: var(--color-accepted);
+      color: var(--color-text-on-backdrop);
+      font-weight: bold;
+
+      &:hover {
+        border-image: var(--art-main-button-hovered);
+      }
+
+      &:active {
+        border-image: var(--art-main-button-pressed);
+      }
     }
 
     &:focus-visible {

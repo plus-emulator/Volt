@@ -9,7 +9,7 @@ import type { FigureControls } from '../figure-controls.ts';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { FloorPreviewOpener } from '../floor-preview.ts';
 import { HotelPanels } from '../hotel-panels/hotel-panels.tsx';
-import type { PanelRequest } from '../hotel-panels/panel-buttons.tsx';
+import type { PanelRequest } from '../hotel-panels/panel-names.ts';
 import { HotelView } from '../hotel-view/hotel-view.tsx';
 import { LoadingScreen } from '../loading-screen/loading-screen.tsx';
 import type { MarketplaceControls } from '../marketplace-controls.ts';
@@ -17,7 +17,6 @@ import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
 import type { PreferenceControls } from '../preference-controls.ts';
 import type { ProgressControls } from '../progress-controls.ts';
-import { PurseCard } from '../purse-card/purse-card.tsx';
 import type { RoomControls } from '../room-controls.ts';
 import { RoomInterface } from '../room-interface/room-interface.tsx';
 import { OpenContributions } from './open-contributions.tsx';
@@ -85,11 +84,6 @@ const SignedInInterface = (props: HotelControls) => {
   const visit = followSource(props.room, (room): RoomVisit => room.visit);
   return (
     <>
-      <PurseCard
-        purse={props.shop.purse}
-        parts={props.contributions.parts.purse}
-        locateImage={props.shop.locateImage}
-      />
       <HotelStage {...props} canBuild={canBuild()} visit={visit()} />
       <HotelPanels {...props} canBuild={canBuild()} visit={visit()} />
       <OpenProfile {...props} />

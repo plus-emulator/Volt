@@ -1,0 +1,88 @@
+export type Region = readonly [x: number, y: number, width: number, height: number];
+
+export interface SkinTint {
+  readonly color: readonly [red: number, green: number, blue: number];
+  readonly rows: number;
+}
+
+export interface SkinPart {
+  readonly name: string;
+  readonly sheet: string;
+  readonly region: Region;
+  readonly slices: readonly number[];
+  readonly tint?: SkinTint;
+}
+
+export interface SkinIcon {
+  readonly name: string;
+  readonly sheet: string;
+  readonly region?: Region;
+}
+
+const UBUNTU_SHEET = 'habbo_skin_ubuntu_png';
+const PLAIN_SHEET = 'habbo_blue_skin_png';
+const EVERY_ROW = Number.POSITIVE_INFINITY;
+const TITLE_BAR_ROWS = 33;
+const WINDOW_BLUE: SkinTint = { color: [0x41, 0x8d, 0xb0], rows: TITLE_BAR_ROWS };
+const NIGHT_BROWN: SkinTint = { color: [0x3b, 0x39, 0x33], rows: EVERY_ROW };
+const MAIN_ACTION_GREEN: SkinTint = { color: [0x00, 0xaa, 0x00], rows: EVERY_ROW };
+
+const BUTTON_STATES = [
+  { suffix: '', x: 32 },
+  { suffix: '-hovered', x: 44 },
+  { suffix: '-pressed', x: 57 },
+] as const;
+
+const listButtonParts = (name: string, y: number, tint?: SkinTint): readonly SkinPart[] =>
+  BUTTON_STATES.map(({ suffix, x }) => ({
+    name: `${name}${suffix}`,
+    sheet: PLAIN_SHEET,
+    region: [x, y, suffix === '-hovered' ? 12 : 11, 22],
+    slices: [5],
+    ...(tint && { tint }),
+  }));
+
+export const SKIN_PARTS: readonly SkinPart[] = [
+  { name: 'window', sheet: UBUNTU_SHEET, region: [10, 10, 26, 55], slices: [33, 10, 10], tint: WINDOW_BLUE },
+  { name: 'card', sheet: UBUNTU_SHEET, region: [80, 10, 20, 20], slices: [8], tint: NIGHT_BROWN },
+  { name: 'field', sheet: PLAIN_SHEET, region: [0, 29, 18, 18], slices: [6] },
+  { name: 'select', sheet: PLAIN_SHEET, region: [164, 0, 24, 22], slices: [3, 20, 3, 3] },
+  { name: 'tab', sheet: UBUNTU_SHEET, region: [70, 100, 20, 32], slices: [0, 9] },
+  { name: 'tab-hovered', sheet: UBUNTU_SHEET, region: [40, 100, 22, 32], slices: [0, 9] },
+  { name: 'tab-chosen', sheet: UBUNTU_SHEET, region: [10, 100, 22, 32], slices: [0, 9] },
+  { name: 'thumb', sheet: UBUNTU_SHEET, region: [160, 90, 17, 34], slices: [5] },
+  { name: 'thumb-pressed', sheet: UBUNTU_SHEET, region: [180, 90, 17, 34], slices: [5] },
+  ...listButtonParts('button', 75),
+  ...listButtonParts('main-button', 75, MAIN_ACTION_GREEN),
+  ...listButtonParts('night-button', 175),
+];
+
+export const SKIN_ICONS: readonly SkinIcon[] = [
+  { name: 'close', sheet: UBUNTU_SHEET, region: [140, 10, 19, 20] },
+  { name: 'close-hovered', sheet: UBUNTU_SHEET, region: [200, 10, 19, 20] },
+  { name: 'close-pressed', sheet: UBUNTU_SHEET, region: [170, 10, 19, 20] },
+  { name: 'unchecked', sheet: PLAIN_SHEET, region: [410, 0, 15, 15] },
+  { name: 'checked', sheet: PLAIN_SHEET, region: [410, 16, 15, 15] },
+  { name: 'scroll-up', sheet: UBUNTU_SHEET, region: [160, 70, 17, 16] },
+  { name: 'scroll-down', sheet: UBUNTU_SHEET, region: [160, 140, 17, 16] },
+  { name: 'scroll-track', sheet: UBUNTU_SHEET, region: [160, 130, 17, 2] },
+  { name: 'hotel-view', sheet: 'bottom_bar_logo' },
+  { name: 'navigator', sheet: 'bottom_bar_navigator' },
+  { name: 'progress', sheet: 'bottom_bar_progression' },
+  { name: 'catalogue', sheet: 'bottom_bar_shop' },
+  { name: 'warehouse', sheet: 'bottom_bar_buildersclub' },
+  { name: 'inventory', sheet: 'bottom_bar_inventory' },
+  { name: 'camera', sheet: 'bottom_bar_camera' },
+  { name: 'portrait-backdrop', sheet: 'bottom_bar_memenu_bg' },
+  { name: 'portrait-ring', sheet: 'bottom_bar_memenu_circle' },
+  { name: 'friends', sheet: 'friend_bar_all_friends' },
+  { name: 'profile', sheet: 'me_menu_me_profile' },
+  { name: 'figure', sheet: 'me_menu_me_clothing' },
+  { name: 'groups', sheet: 'me_menu_me_groups' },
+  { name: 'actions', sheet: 'reward_track_tasks_dance' },
+  { name: 'staff', sheet: 'me_menu_me_guide' },
+  { name: 'room', sheet: 'roomtools_gear' },
+  { name: 'settings', sheet: 'pursearea_settings_icon' },
+  { name: 'habbicon-picker', sheet: 'icon_habbicon_fav' },
+  { name: 'bubble-picker', sheet: 'common_chat_styles' },
+];

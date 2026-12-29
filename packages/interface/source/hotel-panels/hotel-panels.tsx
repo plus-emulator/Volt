@@ -21,6 +21,7 @@ import type { ProgressControls } from '../progress-controls.ts';
 import type { SafetyControls } from '../safety-controls.ts';
 import type { StaffControls } from '../staff-controls.ts';
 import type { RoomView } from '../room-view.ts';
+import { PurseCard } from '../purse-card/purse-card.tsx';
 import { HotelToolbar } from './hotel-toolbar.tsx';
 import { OpenFigure } from './open-figure.tsx';
 import { OpenFriends } from './open-friends.tsx';
@@ -30,7 +31,7 @@ import { OpenSettings } from './open-settings.tsx';
 import { OpenShop } from './open-shop.tsx';
 import { OpenTargetedOffer } from './open-targeted-offer.tsx';
 import { createOpenPanels } from './create-open-panels.ts';
-import type { PanelName, PanelRequest } from './panel-buttons.tsx';
+import type { PanelName, PanelRequest } from './panel-names.ts';
 import { RoomPanels } from './room-panels.tsx';
 
 const GroupsPanel = lazy(() => import('../groups-panel/groups-panel.tsx'), { export: 'GroupsPanel' });
@@ -73,6 +74,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
   const isOpen = (name: PanelName): boolean => openPanels().has(name);
   return (
     <>
+      <PurseCard controls={props.shop} parts={props.contributions.parts.purse} onTogglePanel={toggle} />
       <HotelToolbar {...props} openPanels={openPanels()} onToggle={toggle} />
       <Loading>
         <Show when={isOpen('navigator')}>

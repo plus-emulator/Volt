@@ -1,7 +1,7 @@
 import type { GroupDraft } from '@volt/world';
-import { createMemo, createSignal, type Element as SolidElement, For, Match, Switch } from 'solid-js';
+import { createMemo, createSignal, type Element as SolidElement, Match, Switch } from 'solid-js';
 import type { GroupControls } from '../group-controls.ts';
-import { PushButton } from '../push-button/push-button.tsx';
+import { TabBar } from '../tab-bar/tab-bar.tsx';
 import { BadgeEditor } from './badge-editor.tsx';
 import { GroupBanner } from './group-banner.tsx';
 import { GroupColorFields } from './group-color-fields.tsx';
@@ -16,26 +16,18 @@ interface GroupFormProps {
 }
 
 const PAGES = [
-  { name: 'details', title: 'Details' },
-  { name: 'badge', title: 'Badge' },
-  { name: 'colors', title: 'Colours' },
+  { value: 'details', title: 'Details' },
+  { value: 'badge', title: 'Badge' },
+  { value: 'colors', title: 'Colours' },
 ] as const;
 
 export const GroupForm = (props: GroupFormProps) => {
   const badgeKit = createMemo(() => props.controls.loadBadgeKit());
-  const [page, setPage] = createSignal<(typeof PAGES)[number]['name']>('details');
+  const [page, setPage] = createSignal<(typeof PAGES)[number]['value']>('details');
   return (
     <div class={styles['form']}>
       <GroupBanner badgeKit={badgeKit()} draft={props.draft} loadBadgeImage={props.controls.loadBadgeImage} />
-      <div class={styles['tabs']}>
-        <For each={PAGES}>
-          {({ name, title }) => (
-            <PushButton isPressed={page() === name} onPress={() => setPage(name)}>
-              {title}
-            </PushButton>
-          )}
-        </For>
-      </div>
+      <TabBar tabs={PAGES} chosen={page()} onChoose={setPage} />
       <div class={styles['fields']}>
         <Switch>
           <Match when={page() === 'details'}>

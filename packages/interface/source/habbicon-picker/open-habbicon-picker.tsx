@@ -10,7 +10,7 @@ interface OpenHabbiconPickerProps {
 }
 
 export const OpenHabbiconPicker = (props: OpenHabbiconPickerProps) => (
-  <PickerButton title="Habbicon" label="Choose a habbicon">
+  <PickerButton icon="habbicon-picker" title="Habbicon" label="Choose a habbicon">
     {(close) => <HabbiconPicker controls={props.controls} onChoose={props.onChoose} onClose={close} />}
   </PickerButton>
 );

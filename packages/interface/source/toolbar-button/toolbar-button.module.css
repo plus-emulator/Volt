@@ -1,0 +1,46 @@
+@layer components {
+  .button {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-inline-size: 2.8125rem;
+    block-size: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+
+    & > :first-child {
+      filter: drop-shadow(0.0625rem 0.0625rem 0 var(--color-shadow));
+    }
+
+    &:hover > :first-child {
+      translate: -0.0625rem -0.0625rem;
+      filter: drop-shadow(0.125rem 0.125rem 0 var(--color-shadow));
+    }
+
+    &:active > :first-child {
+      translate: 0.0625rem 0;
+      filter: brightness(0.8);
+    }
+
+    &[aria-pressed="true"] {
+      box-shadow: inset 0 -0.125rem 0 var(--color-focus);
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-focus);
+      outline-offset: -0.125rem;
+    }
+
+    & > :nth-child(2) {
+      position: absolute;
+      inset-block-start: 0.125rem;
+      inset-inline-end: 0;
+    }
+  }
+}

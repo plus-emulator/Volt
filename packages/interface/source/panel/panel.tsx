@@ -48,7 +48,7 @@ export const Panel = (props: PanelProps) => {
           onPointerDown={(event) => event.stopPropagation()}
           onClick={() => props.onClose()}
         >
-          ×
+          <span class={styles['cross']}>×</span>
         </button>
       </header>
       {props.children}

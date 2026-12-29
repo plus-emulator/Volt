@@ -6,11 +6,15 @@
     box-sizing: border-box;
     inline-size: min(26rem, 100% - 2rem);
     max-block-size: calc(100dvb - 2rem);
-    padding: 1rem;
+    padding: 0 1rem 1rem;
     border: 0.0625rem solid var(--color-field-border);
-    border-radius: var(--radius-field);
-    background: var(--color-panel);
+    border-image: var(--art-window);
+    border-radius: var(--radius-window);
+    background: var(--color-panel) padding-box;
+    box-shadow: 0.1875rem 0.1875rem 0 var(--color-shadow);
     color: var(--color-text-on-field);
+    image-rendering: pixelated;
+    overflow: hidden;
 
     &::backdrop {
       background: var(--color-shade);
@@ -18,8 +22,14 @@
   }
 
   .title {
-    margin: 0;
-    font-size: 1rem;
+    flex: none;
+    margin: 0 -1rem;
+    padding-inline: 1rem;
+    background: var(--color-title-bar);
+    color: var(--color-text-on-backdrop);
+    font-size: var(--font-size-body);
+    line-height: 2rem;
+    text-align: center;
   }
 
   .text {

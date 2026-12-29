@@ -2,14 +2,20 @@
   .select {
     box-sizing: border-box;
     inline-size: 100%;
-    min-block-size: 2.5rem;
-    padding-inline: 0.5rem;
+    min-block-size: var(--size-control);
+    padding-inline: 0.5rem 1.5rem;
     border: 0.0625rem solid var(--color-field-border);
+    border-image: var(--art-select);
     border-radius: var(--radius-field);
-    background: var(--color-bubble);
+    background: var(--color-field-hovered);
     color: inherit;
     font: inherit;
-    font-size: max(1rem, var(--font-size-body));
+    image-rendering: pixelated;
+    appearance: none;
+
+    @media (pointer: coarse) {
+      font-size: 1rem;
+    }
 
     &:disabled {
       opacity: 0.5;

@@ -1,17 +1,18 @@
-import { createEffect, For, Show } from 'solid-js';
+import { createEffect, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
+import { TabBar } from '../tab-bar/tab-bar.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import styles from './navigator-panel.module.css';
 import { RoomSections } from './room-sections.tsx';
 
 const TYPING_PAUSE_MILLISECONDS = 250;
 const CATEGORIES = [
-  { code: 'official_view', title: 'Public' },
-  { code: 'hotel_view', title: 'All rooms' },
-  { code: 'roomads_view', title: 'Events' },
-  { code: 'myworld_view', title: 'My world' },
+  { value: 'official_view', title: 'Public' },
+  { value: 'hotel_view', title: 'All rooms' },
+  { value: 'roomads_view', title: 'Events' },
+  { value: 'myworld_view', title: 'My world' },
 ];
 
 interface RoomBrowserProps {
@@ -32,18 +33,11 @@ export const RoomBrowser = (props: RoomBrowserProps) => {
 
   return (
     <div class={styles['navigator']}>
-      <div class={styles['buttons']}>
-        <For each={CATEGORIES}>
-          {({ code, title }) => (
-            <PushButton
-              isPressed={search().category === code}
-              onPress={() => changeSearch({ ...search(), category: code })}
-            >
-              {title}
-            </PushButton>
-          )}
-        </For>
-      </div>
+      <TabBar
+        tabs={CATEGORIES}
+        chosen={search().category}
+        onChoose={(category) => changeSearch({ ...search(), category })}
+      />
       <TextField
         type="search"
         label="Search rooms"

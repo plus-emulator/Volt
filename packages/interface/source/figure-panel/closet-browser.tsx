@@ -1,6 +1,7 @@
 import { createMemo, createSignal, For, Show } from 'solid-js';
 import type { FigureControls, FigurePainter } from '../figure-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
+import { TabBar } from '../tab-bar/tab-bar.tsx';
 import type { ChosenFigure } from './chosen-figure.ts';
 import styles from './closet-browser.module.css';
 import { GARMENT_GROUPS } from './garment-groups.ts';
@@ -28,6 +29,8 @@ export const ClosetBrowser = (props: ClosetBrowserProps) => {
       types: types.filter(({ type }) => props.tailor.listGarments(type, props.chosen.gender).length > 0),
     })).filter(({ types }) => types.length > 0),
   );
+  const groupTabs = () =>
+    [...groups().map(({ title }) => title), SAVED_TITLE].map((title) => ({ value: title, title }));
   const types = createMemo(() => groups().find(({ title }) => title === groupTitle())?.types ?? []);
   const shownType = createMemo(() => (types().find(({ type }) => type === chosenType()) ?? types()[0])?.type);
   const open = (title: string): void => {
@@ -36,17 +39,9 @@ export const ClosetBrowser = (props: ClosetBrowserProps) => {
   };
   return (
     <div class={styles['closet']}>
-      <nav class={styles['tabs']} aria-label="Groups">
-        <For each={[...groups().map(({ title }) => title), SAVED_TITLE]}>
-          {(title) => (
-            <PushButton isPressed={groupTitle() === title} onPress={() => open(title)}>
-              {title}
-            </PushButton>
-          )}
-        </For>
-      </nav>
+      <TabBar tabs={groupTabs()} chosen={groupTitle()} onChoose={open} />
       <Show when={types().length > 1}>
-        <nav class={styles['tabs']} aria-label="Kinds">
+        <nav class={styles['kinds']} aria-label="Kinds">
           <For each={types()}>
             {({ title, type }) => (
               <PushButton isPressed={shownType() === type} onPress={() => setChosenType(type)}>

@@ -4,6 +4,7 @@
     border: 0.0625rem solid var(--color-field-border);
     border-radius: var(--radius-field);
     background: var(--color-field);
+    image-rendering: pixelated;
     color: var(--color-text-on-field);
     font: inherit;
     font-weight: bold;
@@ -20,7 +21,7 @@
   }
 
   .picker {
-    inset-block: auto calc(env(safe-area-inset-bottom) + 7rem);
+    inset-block: auto calc(env(safe-area-inset-bottom) + var(--size-bar) + 3.5rem);
     box-sizing: border-box;
     inline-size: min(25rem, 100% - 2rem);
     padding: 0;

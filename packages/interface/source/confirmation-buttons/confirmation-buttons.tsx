@@ -20,13 +20,13 @@ export const ConfirmationButtons = (props: ConfirmationButtonsProps) => {
           <PushButton isDisabled={isWaiting()} onPress={props.confirmation.cancel}>
             Cancel
           </PushButton>
-          <PushButton isDisabled={isWaiting()} onPress={props.onConfirm}>
+          <PushButton isMainAction isDisabled={isWaiting()} onPress={props.onConfirm}>
             Confirm
           </PushButton>
         </>
       }
     >
-      <PushButton isDisabled={props.canStart === false} onPress={props.onStart}>
+      <PushButton isMainAction isDisabled={props.canStart === false} onPress={props.onStart}>
         {props.title}
       </PushButton>
     </Show>

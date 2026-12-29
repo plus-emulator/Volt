@@ -1,6 +1,6 @@
 import type { RoomVisit } from '@volt/world';
 import { type Accessor, createEffect, createSignal } from 'solid-js';
-import type { PanelName, PanelRequest } from './panel-buttons.tsx';
+import type { PanelName, PanelRequest } from './panel-names.ts';
 
 interface PanelSources {
   readonly panelRequest: Accessor<PanelRequest | undefined>;

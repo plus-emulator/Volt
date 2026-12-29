@@ -16,6 +16,7 @@
 
   .search {
     display: grid;
+    align-items: center;
     flex: 0 0 11rem;
   }
 

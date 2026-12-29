@@ -11,7 +11,7 @@ pnpm install
 pnpm dev
 ```
 
-The hotel's addresses, and the recycler's price and size, which no packet carries, are in `apps/hotel/public/hotel-settings.json`. `pnpm convert:assets <folder>` turns art into the client's own format, `pnpm pack:bubbles <chat bundle> <folder>` packs the chat bubbles, `pnpm pack:photo-effects <ui settings> <hotel texts> <folder>` packs the effects of the camera, `pnpm pack:habbicons <habbicon folder> <hotel texts> <folder>` packs the habbicons, and `pnpm build:plugins <folder>` builds the plugins.
+The hotel's addresses, and the recycler's price and size, which no packet carries, are in `apps/hotel/public/hotel-settings.json`. `pnpm convert:assets <folder>` turns art into the client's own format, `pnpm pack:bubbles <chat bundle> <folder>` packs the chat bubbles, `pnpm pack:skin <window manager bundle> <folder>` packs the Habbo look of the interface, `pnpm pack:photo-effects <ui settings> <hotel texts> <folder>` packs the effects of the camera, `pnpm pack:habbicons <habbicon folder> <hotel texts> <folder>` packs the habbicons, and `pnpm build:plugins <folder>` builds the plugins.
 
 `pnpm check` runs every rule and a production build. `pnpm format` fixes the layout of the code.
 

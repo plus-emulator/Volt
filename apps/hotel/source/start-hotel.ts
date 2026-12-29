@@ -1,6 +1,7 @@
 import { ChatField, type ConnectionStatus, createContributions, showHotelInterface } from '@volt/interface';
 import { HotelSession } from '@volt/session';
 import { createSignal } from 'solid-js';
+import { addStylesheet } from './add-stylesheet.ts';
 import { createArtSources } from './create-art-sources.ts';
 import { createFigureControls } from './figure-controls.ts';
 import { loadFurnitureDescriber } from './furniture-describer.ts';
@@ -15,6 +16,7 @@ import { createRoomStage } from './room-stage.ts';
 export const startHotel = async (container: Element): Promise<void> => {
   const settings = await loadHotelSettings();
   const { assetUrl, furnitureIconUrl, imageUrl, socketUrl } = settings;
+  addStylesheet(`${assetUrl}/packed/skin.css`);
   const address = new URLSearchParams(location.search);
   const world = createHotelWorld();
   const names = loadFurnitureNames(`${assetUrl}/packed/furniture-names.txt`);
