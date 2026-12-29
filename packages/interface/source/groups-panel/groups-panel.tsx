@@ -1,13 +1,13 @@
-import type { GroupListName } from '@volt/world';
+import type { GroupListName, GroupOrder, GroupSearch } from '@volt/world';
 import { createSignal, onCleanup, Show } from 'solid-js';
 import { followSearch } from '../follow-search.ts';
 import { followSource } from '../follow-source.ts';
 import type { GroupControls } from '../group-controls.ts';
 import { Panel } from '../panel/panel.tsx';
-import { TextField } from '../text-field/text-field.tsx';
 import { GROUP_LISTS } from './group-lists.ts';
 import { GroupNavigation } from './group-navigation.tsx';
 import { GroupResults } from './group-results.tsx';
+import { GroupSearchBar } from './group-search-bar.tsx';
 import styles from './groups-panel.module.css';
 
 interface GroupsPanelProps {
@@ -18,11 +18,19 @@ interface GroupsPanelProps {
 export const GroupsPanel = (props: GroupsPanelProps) => {
   const { commands, groups } = props.controls;
   const [list, setList] = createSignal<GroupListName>(groups.invitationCount > 0 ? 'invitations' : 'joined');
+  const [order, setOrder] = createSignal<GroupOrder>('name');
   const [query, setQuery] = createSignal('');
   const page = followSource(groups, (source) => source.page);
   const shownPage = () => (page()?.list === list() ? page() : undefined);
 
-  followSearch(() => ({ list: list(), query: query(), pageNumber: 0 }), commands.search);
+  const describeSearch = (pageNumber: number): GroupSearch => ({
+    list: list(),
+    query: query(),
+    order: GROUP_LISTS[list()].hasOrder ? order() : 'name',
+    pageNumber,
+  });
+
+  followSearch(() => describeSearch(0), commands.search);
   onCleanup(groups.closePage);
 
   return (
@@ -34,9 +42,20 @@ export const GroupsPanel = (props: GroupsPanelProps) => {
         </header>
         <GroupNavigation chosen={list()} controls={props.controls} onChoose={setList} />
         <div class={styles['results']}>
-          <TextField type="search" label="Search groups" onInput={setQuery} />
+          <GroupSearchBar
+            hasOrder={GROUP_LISTS[list()].hasOrder}
+            order={order()}
+            onOrder={setOrder}
+            onSearch={setQuery}
+          />
           <Show when={shownPage()} fallback={<p>Loading groups…</p>}>
-            {(shown) => <GroupResults page={shown()} controls={props.controls} />}
+            {(shown) => (
+              <GroupResults
+                page={shown()}
+                controls={props.controls}
+                onTurn={(pageNumber) => commands.search(describeSearch(pageNumber))}
+              />
+            )}
           </Show>
         </div>
       </div>

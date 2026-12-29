@@ -116,6 +116,7 @@ export type {
   GroupNews,
   GroupPage,
   GroupRole,
+  GroupOrder,
   GroupSearch,
   ListedGroup,
   MemberFilter,
@@ -125,6 +126,7 @@ export type {
   NewGroup,
   RoomGroup,
 } from './group.ts';
+export { GROUP_ORDERS } from './group.ts';
 export {
   type BadgeKit,
   type BadgePart,

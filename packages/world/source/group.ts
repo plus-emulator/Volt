@@ -95,9 +95,21 @@ export interface MemberRemoval {
 
 export type GroupListName = 'joined' | 'owned' | 'administered' | 'invitations' | 'popular' | 'newest';
 
+export const GROUP_ORDERS = [
+  'name',
+  'nameReversed',
+  'joinedFirst',
+  'joinedLast',
+  'mostMembers',
+  'fewestMembers',
+] as const;
+
+export type GroupOrder = (typeof GROUP_ORDERS)[number];
+
 export interface GroupSearch {
   readonly list: GroupListName;
   readonly query: string;
+  readonly order: GroupOrder;
   readonly pageNumber: number;
 }
 
@@ -108,7 +120,7 @@ export interface ListedGroup extends RoomGroup {
   readonly inviterName: string;
 }
 
-export interface GroupPage extends GroupSearch {
+export interface GroupPage extends Omit<GroupSearch, 'order'> {
   readonly groups: readonly ListedGroup[];
   readonly pageCount: number;
 }

@@ -17,13 +17,20 @@ import {
   encodeRequestOwnGroups,
   type IncomingPacket,
 } from '@volt/protocol';
-import type { BadgePiece, GroupManagement, Groups, GroupSearch, NewGroup, OpenGroup } from '@volt/world';
+import {
+  type BadgePiece,
+  GROUP_ORDERS,
+  type GroupManagement,
+  type Groups,
+  type GroupSearch,
+  type NewGroup,
+  type OpenGroup,
+} from '@volt/world';
 import { ADMINISTRATORS_DECORATE, GROUP_ACCESS_BY_NUMBER, GROUP_LISTS, MEMBERS_DECORATE } from './group-numbers.ts';
 import type { PacketSender } from './packet-sender.ts';
 
 const PAGE_SIZE = 20;
 const UNUSED_REQUEST_ID = 0;
-const DEFAULT_ORDER = 0;
 const NO_PART = 0;
 
 const GROUP_CHANGES: ReadonlySet<IncomingPacket['kind']> = new Set([
@@ -52,6 +59,7 @@ export class GroupCommands {
   readonly #groups: Groups;
   readonly #openGroup: OpenGroup;
   readonly #send: PacketSender;
+  #lastSearch: GroupSearch | undefined;
 
   constructor({ groups, openGroup }: { readonly groups: Groups; readonly openGroup: OpenGroup }, send: PacketSender) {
     this.#groups = groups;
@@ -63,7 +71,9 @@ export class GroupCommands {
     this.#send(encodeRequestGroup({ groupId, isOpening: true }));
   };
 
-  readonly search = ({ list, pageNumber, query }: GroupSearch): void => {
+  readonly search = (search: GroupSearch): void => {
+    const { list, order, pageNumber, query } = search;
+    this.#lastSearch = search;
     this.#send(
       encodeRequestGroups({
         requestId: UNUSED_REQUEST_ID,
@@ -71,7 +81,7 @@ export class GroupCommands {
         pageNumber,
         pageSize: PAGE_SIZE,
         query,
-        order: DEFAULT_ORDER,
+        order: GROUP_ORDERS.indexOf(order),
       }),
     );
   };
@@ -132,7 +142,7 @@ export class GroupCommands {
 
   follow(kind: IncomingPacket['kind']): void {
     if (GROUP_CHANGES.has(kind)) this.#refreshGroup();
-    if (LIST_CHANGES.has(kind) && this.#groups.page) this.search(this.#groups.page);
+    if (LIST_CHANGES.has(kind) && this.#groups.page && this.#lastSearch) this.search(this.#lastSearch);
   }
 
   #refreshGroup(): void {

@@ -10,6 +10,7 @@ import { InvitationPolicyField } from './invitation-policy-field.tsx';
 interface GroupResultsProps {
   readonly page: GroupPage;
   readonly controls: GroupControls;
+  readonly onTurn: (pageNumber: number) => void;
 }
 
 export const GroupResults = (props: GroupResultsProps) => (
@@ -19,11 +20,7 @@ export const GroupResults = (props: GroupResultsProps) => (
         {(group) => <GroupRow group={group} controls={props.controls} />}
       </For>
     </ul>
-    <PageTurner
-      pageNumber={props.page.pageNumber}
-      pageCount={props.page.pageCount}
-      onTurn={(pageNumber) => props.controls.commands.search({ ...props.page, pageNumber })}
-    />
+    <PageTurner pageNumber={props.page.pageNumber} pageCount={props.page.pageCount} onTurn={props.onTurn} />
     <Show when={props.page.list === 'invitations'}>
       <Show when={props.page.groups.length > 0}>
         <div class={styles['buttons']}>
