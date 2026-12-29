@@ -34,6 +34,14 @@ interface DressSource {
 }
 
 const SURFACE_CHANGES = new Set<RoomChange['kind']>(['surfaces', 'floorPlan', 'cleared']);
+const UNSEEN_CHANGES = new Set<RoomChange['kind']>([
+  'visit',
+  'rights',
+  'policies',
+  'visitors',
+  'doorbell',
+  'placementRefused',
+]);
 
 type WalkTileFinder = (point: Point, owner: SpriteOwner | undefined) => Tile | undefined;
 
@@ -196,18 +204,9 @@ export class RoomScene {
       this.#dressers.nextChangeAt <= now,
     ];
     if (!changes.includes(true)) return;
-    const { floor, wall } = this.#furnishings;
     this.#surfaces ??= buildSurfaces(this.#room, this.#patterns);
-    this.#scenery.update(wall.placedFurniture, this.#patterns.masks, now);
-    this.lamps.update(
-      {
-        hasNewFurniture,
-        floorFurniture: floor.placedFurniture,
-        wallFurniture: wall.placedFurniture,
-        avatars: this.#avatars.members,
-      },
-      now,
-    );
+    this.#scenery.update(this.#furnishings.wall.placedFurniture, this.#patterns.masks, now);
+    this.lamps.update({ hasNewFurniture, furnishings: this.#furnishings, avatars: this.#avatars.members }, now);
     if (this.#dressers.prepare(now) || hasNewFurniture) {
       this.#furnitureSprites = this.highlights.apply(this.#dressers.dressFurniture(this.#furnishings));
     }
@@ -227,7 +226,7 @@ export class RoomScene {
     this.#furnishings.follow(change);
     this.#avatars.follow(change);
     this.#light.follow(change);
-    this.#refresh();
+    if (!UNSEEN_CHANGES.has(change.kind)) this.#refresh();
   }
 
   async #loadPatterns(): Promise<void> {

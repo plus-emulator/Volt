@@ -1,5 +1,5 @@
 import { locate, type Position } from '@volt/world';
-import type { PlacedFurniture } from '../furniture/furniture-display.ts';
+import type { Furnishings } from '../furniture/furnishings.ts';
 import { HEIGHT_UNIT, TILE_HALF_HEIGHT } from '../projection.ts';
 import type { Sprite, SpriteImage } from '../sprite.ts';
 import {
@@ -15,8 +15,7 @@ import { shapeBody, shapeFloorFurniture, shapeWallFurniture } from './light-shap
 
 interface RoomContents {
   readonly hasNewFurniture: boolean;
-  readonly floorFurniture: Iterable<PlacedFurniture>;
-  readonly wallFurniture: Iterable<PlacedFurniture>;
+  readonly furnishings: Furnishings;
   readonly avatars: Iterable<{ readonly position: Position; readonly sprites: readonly Sprite[] }>;
 }
 
@@ -72,7 +71,7 @@ export class RoomLamps {
     return () => this.#follow(undefined);
   };
 
-  update({ avatars, hasNewFurniture, ...furniture }: RoomContents, now: number): void {
+  update({ avatars, furnishings, hasNewFurniture }: RoomContents, now: number): void {
     if (!this.#settings) {
       this.#light = undefined;
       this.#switches.clear();
@@ -81,10 +80,9 @@ export class RoomLamps {
     const elapsed = now - this.#updatedAt;
     this.#updatedAt = now;
     if (hasNewFurniture || this.#switches.isFading) {
-      const floorFurniture = [...furniture.floorFurniture];
-      this.#switches.fade(floorFurniture, this.#settings, elapsed);
+      this.#switches.fade([...furnishings.floor.placedFurniture], this.#settings, elapsed);
       this.#furnitureLight = this.#switches.hasLight
-        ? this.#lightFurniture({ ...furniture, floorFurniture }, this.#settings, now)
+        ? this.#lightFurniture(furnishings, this.#settings, now)
         : undefined;
     }
     this.#light = this.#furnitureLight && this.#cast(this.#furnitureLight, avatars, this.#settings);
@@ -112,14 +110,10 @@ export class RoomLamps {
     };
   }
 
-  #lightFurniture(
-    { floorFurniture, wallFurniture }: Pick<RoomContents, 'floorFurniture' | 'wallFurniture'>,
-    { reach }: LampSettings,
-    now: number,
-  ): FurnitureLight {
+  #lightFurniture({ floor, wall }: Furnishings, { reach }: LampSettings, now: number): FurnitureLight {
     const lamps: Lamp[] = [];
     const shapes: LightShape[] = [];
-    for (const { furniture, look, sprites } of floorFurniture) {
+    for (const { furniture, look, sprites } of floor.placedFurniture) {
       const position = locate(furniture, now);
       const shape = this.#remember(sprites, () =>
         shapeFloorFurniture({ ...furniture, position }, look.art.size, sprites),
@@ -132,7 +126,7 @@ export class RoomLamps {
         this.#shine(sprites, isLit ? { ...shape, kind: 'lamp', size: { x: lampSwitch.level, y: 0, z: 0 } } : shape);
       }
     }
-    for (const { furniture, sprites } of wallFurniture) {
+    for (const { furniture, sprites } of wall.placedFurniture) {
       this.#remember(sprites, () => shapeWallFurniture(furniture));
     }
     return { lamps, blockers: findBlockers(lamps, shapes, reach) };
