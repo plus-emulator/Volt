@@ -67,6 +67,8 @@ import type {
   WiredSources,
   WiredRules,
   WiredBox,
+  Song,
+  MusicTrack,
   IncomingPacket,
 } from './incoming-packets.ts';
 
@@ -421,6 +423,20 @@ const readWiredBox = (reader: PacketReader): WiredBox => ({
   furnitureSources: reader.readList((entry) => entry.readInteger()),
   playerSources: reader.readList((entry) => entry.readInteger()),
   code: reader.readInteger(),
+});
+
+const readSong = (reader: PacketReader): Song => ({
+  id: reader.readInteger(),
+  code: reader.readString(),
+  title: reader.readString(),
+  arrangement: reader.readString(),
+  milliseconds: reader.readInteger(),
+  creator: reader.readString(),
+});
+
+const readMusicTrack = (reader: PacketReader): MusicTrack => ({
+  discId: reader.readInteger(),
+  songId: reader.readInteger(),
 });
 
 type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
@@ -1721,5 +1737,57 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
     ],
 
     [2401, (reader) => ({ kind: 'wiredMoved', moves: reader.readList(readWiredMove) })],
+
+    [
+      981,
+      (reader) => ({
+        kind: 'preferencesListed',
+        hotelVolume: reader.readInteger(),
+        furnitureVolume: reader.readInteger(),
+        musicVolume: reader.readInteger(),
+        hasOldChat: reader.readBoolean(),
+        isIgnoringInvitations: reader.readBoolean(),
+        isCameraStill: reader.readBoolean(),
+        interfaceFlags: reader.readInteger(),
+        reservedNumber: reader.readInteger(),
+        hasWiredMenu: reader.readBoolean(),
+        hasWiredInspector: reader.readBoolean(),
+        isWiredPlayTest: reader.readBoolean(),
+        reservedWiredNumber: reader.readInteger(),
+        isWiredWhisperDisabled: reader.readBoolean(),
+        hasEveryWiredNotice: reader.readBoolean(),
+        wiredStyle: reader.readString(),
+        chatSize: reader.readInteger(),
+        chatMode: reader.readInteger(),
+        bubbleWidth: reader.readInteger(),
+        scrollSpeed: reader.readInteger(),
+        onlineNotice: reader.readInteger(),
+        keyboardLayout: reader.readInteger(),
+        wiredVolume: reader.readInteger(),
+      }),
+    ],
+
+    [2044, (reader) => ({ kind: 'songsDescribed', songs: reader.readList(readSong) })],
+
+    [
+      477,
+      (reader) => ({ kind: 'playlistListed', capacity: reader.readInteger(), tracks: reader.readList(readMusicTrack) }),
+    ],
+
+    [1308, (reader) => ({ kind: 'discsListed', tracks: reader.readList(readMusicTrack) })],
+
+    [
+      2770,
+      (reader) => ({
+        kind: 'songStarted',
+        songId: reader.readInteger(),
+        position: reader.readInteger(),
+        nextSongId: reader.readInteger(),
+        nextPosition: reader.readInteger(),
+        elapsedMilliseconds: reader.readInteger(),
+      }),
+    ],
+
+    [3003, (reader) => ({ kind: 'wiredSamplePlayed', roomId: reader.readInteger(), sampleId: reader.readInteger() })],
   ],
 );

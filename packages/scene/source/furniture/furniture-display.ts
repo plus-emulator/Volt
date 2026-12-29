@@ -50,6 +50,7 @@ interface DisplayOptions {
   readonly loadLook: FurnitureLookLoader;
   readonly loadPicture: PictureLoader;
   readonly onChange: () => void;
+  readonly onStateChange: (furniture: PositionedFurniture, art: FurnitureArt) => void;
 }
 
 const PREVIEW_OPACITY = 0.5;
@@ -144,6 +145,12 @@ export class FurnitureDisplay {
       nextChangeAt: 0,
     });
     this.#options.onChange();
+    this.#compareState(previous?.furniture.state, furniture, look.art);
+  }
+
+  #compareState(previousState: string | undefined, furniture: PositionedFurniture, art: FurnitureArt): void {
+    const isChanged = previousState !== undefined && previousState !== furniture.state;
+    if (isChanged) this.#options.onStateChange(furniture, art);
   }
 
   async #hangPicture(furniture: PositionedFurniture, art: FurnitureArt): Promise<void> {

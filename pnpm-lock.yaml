@@ -233,6 +233,9 @@ importers:
       '@volt/session':
         specifier: workspace:*
         version: link:../../packages/session
+      '@volt/sound':
+        specifier: workspace:*
+        version: link:../../packages/sound
       '@volt/webgl':
         specifier: workspace:*
         version: link:../../packages/webgl
@@ -322,6 +325,12 @@ importers:
       '@volt/protocol':
         specifier: workspace:*
         version: link:../protocol
+      '@volt/world':
+        specifier: workspace:*
+        version: link:../world
+
+  packages/sound:
+    dependencies:
       '@volt/world':
         specifier: workspace:*
         version: link:../world

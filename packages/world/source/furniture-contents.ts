@@ -75,6 +75,7 @@ export type LiveTopic =
   | 'engraving'
   | 'figureGate'
   | 'mannequin'
+  | 'musicPlayer'
   | 'oneTimeUse'
   | 'photo'
   | 'recolorable'

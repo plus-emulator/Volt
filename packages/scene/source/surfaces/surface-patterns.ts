@@ -19,6 +19,13 @@ export interface SurfacePatterns {
   readonly tileCursor: SpriteAsset | undefined;
 }
 
+export const EMPTY_PATTERNS: SurfacePatterns = {
+  floors: new Map(),
+  walls: new Map(),
+  masks: new Map(),
+  tileCursor: undefined,
+};
+
 export const PLAIN_PATTERN: Pattern = { frame: undefined, tint: WHITE };
 
 export const readSurfacePatterns = (bundle: ArtBundle): SurfacePatterns => {

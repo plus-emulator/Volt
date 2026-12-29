@@ -26,8 +26,14 @@ export interface FurnitureSize {
   readonly height: number;
 }
 
+interface FurnitureSound {
+  readonly sampleId: number;
+  readonly hasRisingPitch: boolean;
+}
+
 export interface FurnitureArt {
   readonly name: string;
+  readonly sound: FurnitureSound | undefined;
   readonly purpose: FurniturePurpose | undefined;
   readonly isGarmentBox: boolean;
   readonly credits: number;
@@ -86,6 +92,11 @@ const readSize = (logic: unknown): FurnitureSize => {
   return { width: readNumber(x, 1), length: readNumber(y, 1), height: readNumber(z, 0) };
 };
 
+const readSound = (logic: unknown): FurnitureSound | undefined => {
+  const { id, noPitch } = readObject(readObject(logic)['soundSample']);
+  return typeof id === 'number' ? { sampleId: id, hasRisingPitch: noPitch !== true } : undefined;
+};
+
 const readRotations = (logic: unknown): readonly number[] => {
   const { directions } = readObject(readObject(logic)['model']);
   return Array.isArray(directions) ? directions.map((angle) => readNumber(angle, 0) / ROTATION_ANGLE) : [];
@@ -103,6 +114,7 @@ export const readFurnitureArt = (name: string, bundle: ArtBundle): FurnitureArt 
   const commonLayers = readLayers(layers, plainLayers);
   return {
     name: readText(ownName, name),
+    sound: readSound(logic),
     purpose: PURPOSES_BY_LOGIC[readText(logicType, '')],
     isGarmentBox: logicType === GARMENT_BOX_LOGIC,
     credits: Number(readObject(logic)['credits']) || 0,

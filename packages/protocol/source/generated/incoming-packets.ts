@@ -373,6 +373,20 @@ export interface WiredBox {
   readonly code: number;
 }
 
+export interface Song {
+  readonly id: number;
+  readonly code: string;
+  readonly title: string;
+  readonly arrangement: string;
+  readonly milliseconds: number;
+  readonly creator: string;
+}
+
+export interface MusicTrack {
+  readonly discId: number;
+  readonly songId: number;
+}
+
 export interface LoginAcceptedPacket {
   readonly kind: 'loginAccepted';
   readonly accountId: number;
@@ -1721,6 +1735,63 @@ export interface WiredMovedPacket {
   readonly moves: readonly WiredMove[];
 }
 
+export interface PreferencesListedPacket {
+  readonly kind: 'preferencesListed';
+  readonly hotelVolume: number;
+  readonly furnitureVolume: number;
+  readonly musicVolume: number;
+  readonly hasOldChat: boolean;
+  readonly isIgnoringInvitations: boolean;
+  readonly isCameraStill: boolean;
+  readonly interfaceFlags: number;
+  readonly reservedNumber: number;
+  readonly hasWiredMenu: boolean;
+  readonly hasWiredInspector: boolean;
+  readonly isWiredPlayTest: boolean;
+  readonly reservedWiredNumber: number;
+  readonly isWiredWhisperDisabled: boolean;
+  readonly hasEveryWiredNotice: boolean;
+  readonly wiredStyle: string;
+  readonly chatSize: number;
+  readonly chatMode: number;
+  readonly bubbleWidth: number;
+  readonly scrollSpeed: number;
+  readonly onlineNotice: number;
+  readonly keyboardLayout: number;
+  readonly wiredVolume: number;
+}
+
+export interface SongsDescribedPacket {
+  readonly kind: 'songsDescribed';
+  readonly songs: readonly Song[];
+}
+
+export interface PlaylistListedPacket {
+  readonly kind: 'playlistListed';
+  readonly capacity: number;
+  readonly tracks: readonly MusicTrack[];
+}
+
+export interface DiscsListedPacket {
+  readonly kind: 'discsListed';
+  readonly tracks: readonly MusicTrack[];
+}
+
+export interface SongStartedPacket {
+  readonly kind: 'songStarted';
+  readonly songId: number;
+  readonly position: number;
+  readonly nextSongId: number;
+  readonly nextPosition: number;
+  readonly elapsedMilliseconds: number;
+}
+
+export interface WiredSamplePlayedPacket {
+  readonly kind: 'wiredSamplePlayed';
+  readonly roomId: number;
+  readonly sampleId: number;
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -1911,4 +1982,10 @@ export type IncomingPacket =
   | WiredPermissionsPacket
   | WiredVariablesChangedPacket
   | WiredKeyCreatedPacket
-  | WiredMovedPacket;
+  | WiredMovedPacket
+  | PreferencesListedPacket
+  | SongsDescribedPacket
+  | PlaylistListedPacket
+  | DiscsListedPacket
+  | SongStartedPacket
+  | WiredSamplePlayedPacket;

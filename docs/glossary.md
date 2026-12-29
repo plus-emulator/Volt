@@ -166,3 +166,17 @@ Use these words in names. Do not use the words in the last column for the same t
 | angler          | A player with a line in the water                  | fisher             |
 | fish bucket     | The fish that a player caught and can sell         | inventory          |
 | avatar part     | A part that stays above the head of a player       | overlay, tooltip   |
+| song            | A piece of music that a player in a room plays     | track, trax        |
+| disc            | Furniture that holds one song                      | song disk, CD      |
+| music player    | Furniture that plays discs, such as a jukebox      | sound machine      |
+| playlist        | The discs in a music player, in order              | queue              |
+| track           | One place in a playlist or a row of clips          | lane               |
+| arrangement     | The text that says which clips make a song         | song data          |
+| clip            | A sample that a song plays for a number of beats   | item               |
+| sample          | A short recording that songs and furniture play    | loop, audio        |
+| beat            | The step of 2 seconds in which songs count         | bar, unit          |
+| hotel sound     | A sound of the client, such as a new message       | system sound       |
+| sound cue       | The moment at which a sound should play            | sound event        |
+| sound channel   | The sounds that share one volume                   | category           |
+| volume          | How loud a sound channel is, from 0 to 100         | gain, level        |
+| preference      | A choice that the hotel keeps for a player         | user setting       |

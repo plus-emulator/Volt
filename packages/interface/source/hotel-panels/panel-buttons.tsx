@@ -36,6 +36,7 @@ const PANEL_BUTTONS: readonly { readonly name: PanelName; readonly title: string
   { name: 'friends', title: 'Friends' },
   { name: 'groups', title: 'Groups' },
   { name: 'actions', title: 'Actions' },
+  { name: 'settings', title: 'Settings' },
 ];
 
 export const PanelButtons = (props: PanelButtonsProps) => (

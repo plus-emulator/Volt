@@ -9,6 +9,7 @@ import { createHotelControls } from './hotel-controls.ts';
 import { loadHotelSettings } from './hotel-settings.ts';
 import { createHotelWorld } from './hotel-world.ts';
 import { openPlugins } from './open-plugins.ts';
+import { openSounds } from './open-sounds.ts';
 import { createRoomStage } from './room-stage.ts';
 
 export const startHotel = async (container: Element): Promise<void> => {
@@ -49,5 +50,6 @@ export const startHotel = async (container: Element): Promise<void> => {
   });
   showHotelInterface(container, controls);
   stage.attachTo(container);
+  void openSounds({ ...world, settings, furnitureSounds: stage.furnitureSounds });
   await openPlugins({ world, session, chatField, contributions, settings, stage, controls, names });
 };

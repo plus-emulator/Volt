@@ -11,6 +11,7 @@ import type {
   RoomSelection as SelectionControls,
   RoomView,
 } from '@volt/interface';
+import type { RoomScene } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
 import type { Announcements, Catalogue, FurnitureContents, Inventory, OwnedCompanion, Player, Room } from '@volt/world';
 import { type Accessor, createSignal } from 'solid-js';
@@ -39,6 +40,7 @@ interface StageSources {
 }
 
 export interface RoomStage {
+  readonly furnitureSounds: RoomScene['furnitureSounds'];
   readonly panelRequest: Accessor<PanelRequest | undefined>;
   readonly building: BuildingControls;
   readonly contents: ContentsControls;
@@ -92,6 +94,7 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
   return {
     building: createBuildingControls({ inventory, session, builder, user, loadDescriber }),
     panelRequest,
+    furnitureSounds: scene.furnitureSounds,
     contents: createContentsControls({ ...sources, scene, user, openPanel }),
     lighting: scene,
     loadFurniturePainter: createPainterLoader(art),

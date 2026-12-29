@@ -5,7 +5,6 @@ import type { GroupControls } from '../group-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { Toolbar } from '../toolbar/toolbar.tsx';
 import { ContributedButtons } from './contributed-buttons.tsx';
-import { SettingsButton } from './open-settings.tsx';
 import { PanelButtons, type PanelName } from './panel-buttons.tsx';
 import { RoomButtons } from './room-buttons.tsx';
 
@@ -24,7 +23,6 @@ export const HotelToolbar = (props: HotelToolbarProps) => (
   <Toolbar>
     <PanelButtons {...props} />
     <ContributedButtons buttons={props.contributions.toolbarButtons} />
-    <SettingsButton settings={props.contributions.settings} openPanels={props.openPanels} onToggle={props.onToggle} />
     <RoomButtons {...props} />
   </Toolbar>
 );

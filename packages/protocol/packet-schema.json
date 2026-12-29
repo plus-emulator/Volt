@@ -307,6 +307,18 @@
       "furnitureSources": "integer[]",
       "playerSources": "integer[]",
       "code": "integer"
+    },
+    "Song": {
+      "id": "integer",
+      "code": "string",
+      "title": "string",
+      "arrangement": "string",
+      "milliseconds": "integer",
+      "creator": "string"
+    },
+    "MusicTrack": {
+      "discId": "integer",
+      "songId": "integer"
     }
   },
   "incoming": {
@@ -1835,6 +1847,69 @@
       "fields": {
         "moves": "WiredMove[]"
       }
+    },
+    "preferencesListed": {
+      "header": 981,
+      "fields": {
+        "hotelVolume": "integer",
+        "furnitureVolume": "integer",
+        "musicVolume": "integer",
+        "hasOldChat": "boolean",
+        "isIgnoringInvitations": "boolean",
+        "isCameraStill": "boolean",
+        "interfaceFlags": "integer",
+        "reservedNumber": "integer",
+        "hasWiredMenu": "boolean",
+        "hasWiredInspector": "boolean",
+        "isWiredPlayTest": "boolean",
+        "reservedWiredNumber": "integer",
+        "isWiredWhisperDisabled": "boolean",
+        "hasEveryWiredNotice": "boolean",
+        "wiredStyle": "string",
+        "chatSize": "integer",
+        "chatMode": "integer",
+        "bubbleWidth": "integer",
+        "scrollSpeed": "integer",
+        "onlineNotice": "integer",
+        "keyboardLayout": "integer",
+        "wiredVolume": "integer"
+      }
+    },
+    "songsDescribed": {
+      "header": 2044,
+      "fields": {
+        "songs": "Song[]"
+      }
+    },
+    "playlistListed": {
+      "header": 477,
+      "fields": {
+        "capacity": "integer",
+        "tracks": "MusicTrack[]"
+      }
+    },
+    "discsListed": {
+      "header": 1308,
+      "fields": {
+        "tracks": "MusicTrack[]"
+      }
+    },
+    "songStarted": {
+      "header": 2770,
+      "fields": {
+        "songId": "integer",
+        "position": "integer",
+        "nextSongId": "integer",
+        "nextPosition": "integer",
+        "elapsedMilliseconds": "integer"
+      }
+    },
+    "wiredSamplePlayed": {
+      "header": 3003,
+      "fields": {
+        "roomId": "integer",
+        "sampleId": "integer"
+      }
     }
   },
   "outgoing": {
@@ -3041,6 +3116,56 @@
         "furnitureId": "integer",
         "isReadKey": "boolean"
       }
+    },
+    "requestPreferences": {
+      "header": 328,
+      "fields": {}
+    },
+    "changeVolumes": {
+      "header": 1124,
+      "fields": {
+        "hotel": "integer",
+        "furniture": "integer",
+        "music": "integer",
+        "wired": "integer"
+      }
+    },
+    "ignoreInvitations": {
+      "header": 3116,
+      "fields": {
+        "isIgnoring": "boolean"
+      }
+    },
+    "requestSongs": {
+      "header": 495,
+      "fields": {
+        "songIds": "integer[]"
+      }
+    },
+    "addDisc": {
+      "header": 451,
+      "fields": {
+        "discId": "integer",
+        "position": "integer"
+      }
+    },
+    "removeDisc": {
+      "header": 1688,
+      "fields": {
+        "position": "integer"
+      }
+    },
+    "requestPlaylist": {
+      "header": 3948,
+      "fields": {}
+    },
+    "requestDiscs": {
+      "header": 3267,
+      "fields": {}
+    },
+    "requestCurrentSong": {
+      "header": 2384,
+      "fields": {}
     }
   }
 }

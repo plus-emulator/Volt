@@ -18,6 +18,7 @@
     "@volt/plugin-host": "workspace:*",
     "@volt/scene": "workspace:*",
     "@volt/session": "workspace:*",
+    "@volt/sound": "workspace:*",
     "@volt/webgl": "workspace:*",
     "@volt/world": "workspace:*",
     "solid-js": "2.0.6"

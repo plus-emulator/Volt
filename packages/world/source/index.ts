@@ -121,6 +121,7 @@ export { type AreaHider, type HiddenArea, readAreaHider } from './hidden-area.ts
 export { type HighScores, SCORE_PERIODS, SCORE_RULES, type ScorePeriod, type ScoreRule } from './high-scores.ts';
 export { findStackKey, Inventory, type OwnedFurniture } from './inventory.ts';
 export { findClothes, type Mannequin, readMannequin, wearClothes } from './mannequin.ts';
+export { Music, type MusicTrack, type Playback, type Playlist, type Song } from './music.ts';
 export { type MoodLight, type MoodLightPreset, readMoodLight } from './mood-light.ts';
 export { isMoving, locate, type Movement, type Position, STEP_MILLISECONDS } from './movement.ts';
 export {
@@ -135,6 +136,7 @@ export { type NamedPlayer, Ownership, type SettingsRefusal } from './ownership.t
 export { findThumbnailPath, type Photo, readPhoto } from './photo.ts';
 export { Player, type PlayerDetails } from './player.ts';
 export { OpenGroup } from './open-group.ts';
+export { Preferences, type SoundChannel, type Volumes } from './preferences.ts';
 export { type PlayerProfile, Profile, type RelationshipSummary } from './profile.ts';
 export { type Price, Purse } from './purse.ts';
 export { readChosenColor, RECOLOR_SCOPES, type RecolorScope, splitColor } from './recolorable.ts';
@@ -149,6 +151,7 @@ export type {
   Speech,
 } from './room-change.ts';
 export type { NewRoom, RoomBasics, RoomSettings, RoomSettingsDraft } from './room-settings.ts';
+export { type SoundCue, SoundCues } from './sound-cues.ts';
 export { StackingMap } from './stacking-map.ts';
 export { type Craftable, EMPTY_WORKBENCH, type Ingredient, type WorkbenchContent } from './workbench.ts';
 export { canWalkUnder } from './walk-height.ts';

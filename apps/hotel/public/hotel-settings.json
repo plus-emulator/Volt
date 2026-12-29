@@ -3,5 +3,7 @@
   "assetUrl": "/assets",
   "furnitureIconUrl": "/assets/icons",
   "imageUrl": "/assets/images",
+  "soundUrl": "/assets/sounds",
+  "sampleUrl": "/assets/samples",
   "pluginUrls": []
 }

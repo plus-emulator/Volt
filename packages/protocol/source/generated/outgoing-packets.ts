@@ -1056,3 +1056,38 @@ export const encodeCreateWiredKey = (packet: {
   readonly isReadKey: boolean;
 }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(2179).writeInteger(packet.furnitureId).writeBoolean(packet.isReadKey).finish();
+
+export const encodeRequestPreferences = (): Uint8Array<ArrayBuffer> => new PacketWriter(328).finish();
+
+export const encodeChangeVolumes = (packet: {
+  readonly hotel: number;
+  readonly furniture: number;
+  readonly music: number;
+  readonly wired: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1124)
+    .writeInteger(packet.hotel)
+    .writeInteger(packet.furniture)
+    .writeInteger(packet.music)
+    .writeInteger(packet.wired)
+    .finish();
+
+export const encodeIgnoreInvitations = (packet: { readonly isIgnoring: boolean }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3116).writeBoolean(packet.isIgnoring).finish();
+
+export const encodeRequestSongs = (packet: { readonly songIds: readonly number[] }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(495).writeIntegerList(packet.songIds).finish();
+
+export const encodeAddDisc = (packet: {
+  readonly discId: number;
+  readonly position: number;
+}): Uint8Array<ArrayBuffer> => new PacketWriter(451).writeInteger(packet.discId).writeInteger(packet.position).finish();
+
+export const encodeRemoveDisc = (packet: { readonly position: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1688).writeInteger(packet.position).finish();
+
+export const encodeRequestPlaylist = (): Uint8Array<ArrayBuffer> => new PacketWriter(3948).finish();
+
+export const encodeRequestDiscs = (): Uint8Array<ArrayBuffer> => new PacketWriter(3267).finish();
+
+export const encodeRequestCurrentSong = (): Uint8Array<ArrayBuffer> => new PacketWriter(2384).finish();

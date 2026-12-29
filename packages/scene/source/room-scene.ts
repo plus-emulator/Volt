@@ -15,6 +15,7 @@ import { turnFurniture } from './furniture/fit-furniture.ts';
 import { FloorCarrier } from './furniture/floor-carrier.ts';
 import type { FurnitureArt } from './furniture/furniture-art.ts';
 import { FurnitureDisplay, type FurnitureLookLoader, type PictureLoader } from './furniture/furniture-display.ts';
+import { FurnitureSounds } from './furniture/furniture-sounds.ts';
 import { hangFurniture } from './furniture/hang-furniture.ts';
 import { Highlights } from './furniture/highlights.ts';
 import { WallCarrier } from './furniture/wall-carrier.ts';
@@ -28,7 +29,7 @@ import { buildSurfaces, type RoomSurfaces } from './surfaces/build-surfaces.ts';
 import type { Landscape } from './surfaces/landscape.ts';
 import { RoomLight } from './surfaces/room-light.ts';
 import type { SceneLayer } from './surfaces/surface.ts';
-import type { SurfacePatterns } from './surfaces/surface-patterns.ts';
+import { EMPTY_PATTERNS, type SurfacePatterns } from './surfaces/surface-patterns.ts';
 import { TileMarks } from './surfaces/tile-marks.ts';
 import { WindowScenery } from './surfaces/window-scenery.ts';
 
@@ -39,18 +40,12 @@ interface ArtSource extends AvatarArtSource {
   readonly loadSurfacePatterns: () => Promise<SurfacePatterns>;
 }
 
-const EMPTY_PATTERNS: SurfacePatterns = {
-  floors: new Map(),
-  walls: new Map(),
-  masks: new Map(),
-  tileCursor: undefined,
-};
-
 export class RoomScene {
   readonly floorCarrier: FloorCarrier;
   readonly wallCarrier: WallCarrier;
   readonly companionCarrier: CompanionCarrier;
   readonly tileMarks = new TileMarks(() => this.#refresh());
+  readonly furnitureSounds = new FurnitureSounds();
   readonly highlights = new Highlights(() => this.#refresh());
   readonly #room: Room;
   readonly #artSource: ArtSource;
@@ -72,7 +67,12 @@ export class RoomScene {
     this.#artSource = artSource;
     this.#onChange = onChange;
     const { loadFurnitureLook: loadLook, loadPicture } = artSource;
-    const displayOptions = { loadLook, loadPicture, onChange: () => this.#refresh() };
+    const displayOptions = {
+      loadLook,
+      loadPicture,
+      onChange: () => this.#refresh(),
+      onStateChange: this.furnitureSounds.follow,
+    };
     this.#floorFurniture = new FurnitureDisplay({
       ...displayOptions,
       onChange: () => {

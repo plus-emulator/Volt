@@ -42,6 +42,7 @@ export class FurnitureUser {
       link: ({ id }, { link }) => options.followLink(this.#readProperty(id, 'internalLink') || link),
       mannequin: this.#show('mannequin'),
       moodLight: () => contents.openMoodLight(),
+      musicPlayer: this.#show('musicPlayer'),
       note: ({ id }) => contents.openNote(id),
       oneTimeUse: (box) => {
         if (this.#isOwn(box.id)) this.#show('oneTimeUse')(box);

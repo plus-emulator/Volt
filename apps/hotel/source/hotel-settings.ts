@@ -3,10 +3,12 @@ export interface HotelSettings {
   readonly assetUrl: string;
   readonly furnitureIconUrl: string;
   readonly imageUrl: string;
+  readonly soundUrl: string;
+  readonly sampleUrl: string;
   readonly pluginUrls: readonly string[];
 }
 
-const SETTING_NAMES = ['socketUrl', 'assetUrl', 'furnitureIconUrl', 'imageUrl'];
+const SETTING_NAMES = ['socketUrl', 'assetUrl', 'furnitureIconUrl', 'imageUrl', 'soundUrl', 'sampleUrl'];
 
 const isHotelSettings = (value: unknown): value is HotelSettings => {
   if (typeof value !== 'object' || value === null) return false;

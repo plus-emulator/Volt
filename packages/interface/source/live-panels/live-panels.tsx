@@ -7,6 +7,7 @@ import { BadgeDisplayPanel } from '../badge-display-panel/badge-display-panel.ts
 import { EngravingPanel } from '../engraving-panel/engraving-panel.tsx';
 import { FigureGatePanel } from '../figure-gate-panel/figure-gate-panel.tsx';
 import { MannequinPanel } from '../mannequin-panel/mannequin-panel.tsx';
+import { MusicPanel } from '../music-panel/music-panel.tsx';
 import { OneTimeUsePanel } from '../one-time-use-panel/one-time-use-panel.tsx';
 import { PhotoPanel } from '../photo-panel/photo-panel.tsx';
 import { RecolorPanel } from '../recolor-panel/recolor-panel.tsx';
@@ -22,6 +23,7 @@ const PANELS: Readonly<Record<LiveTopic, Component<LivePanelProps>>> = {
   engraving: EngravingPanel,
   figureGate: FigureGatePanel,
   mannequin: MannequinPanel,
+  musicPlayer: MusicPanel,
   oneTimeUse: OneTimeUsePanel,
   photo: PhotoPanel,
   recolorable: RecolorPanel,

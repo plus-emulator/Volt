@@ -1,0 +1,74 @@
+import type { Song, SoundCue, Volumes } from '@volt/world';
+import { SongPlayer } from './song-player.ts';
+import { SoundLibrary } from './sound-library.ts';
+import { SoundMixer } from './sound-mixer.ts';
+
+interface SoundAddresses {
+  readonly soundUrl: string;
+  readonly sampleUrl: string;
+}
+
+const MOST_SAMPLES_AT_ONCE = 6;
+const ECHO_MILLISECONDS = 30;
+
+export class SoundPlayer {
+  readonly #addresses: SoundAddresses;
+  readonly #mixer = new SoundMixer();
+  readonly #library = new SoundLibrary(this.#mixer.decode);
+  readonly #songPlayer = new SongPlayer(this.#mixer, (sampleId) => this.#loadSample(sampleId));
+  readonly #samples = new Set<AudioBufferSourceNode>();
+  readonly #lastPlayedAt = new Map<number, number>();
+  #visitNumber = 0;
+
+  constructor(addresses: SoundAddresses) {
+    this.#addresses = addresses;
+  }
+
+  changeVolumes(volumes: Volumes): void {
+    this.#mixer.changeVolumes(volumes);
+  }
+
+  async play(cue: SoundCue): Promise<void> {
+    if (cue.kind === 'sample') {
+      await this.#playSample(cue);
+      return;
+    }
+    const sound = await this.#library.load(`${this.#addresses.soundUrl}/${encodeURIComponent(cue.name)}.mp3`);
+    if (sound) this.#mixer.start(sound, { channel: 'hotel' });
+  }
+
+  prepareSong(song: Song): void {
+    this.#songPlayer.prepare(song);
+  }
+
+  async playSong(song: Song, startedAt: number): Promise<void> {
+    await this.#songPlayer.play(song, startedAt);
+  }
+
+  stopSong(): void {
+    this.#songPlayer.stop();
+  }
+
+  leaveRoom(): void {
+    this.#visitNumber += 1;
+    this.#songPlayer.clear();
+    for (const source of this.#samples) source.stop();
+  }
+
+  async #playSample({ channel, sampleId, speed }: Extract<SoundCue, { readonly kind: 'sample' }>): Promise<void> {
+    const now = performance.now();
+    if (now - (this.#lastPlayedAt.get(sampleId) ?? 0) <= ECHO_MILLISECONDS) return;
+    this.#lastPlayedAt.set(sampleId, now);
+    const visitNumber = this.#visitNumber;
+    const sample = await this.#loadSample(sampleId);
+    if (!sample || visitNumber !== this.#visitNumber || this.#samples.size >= MOST_SAMPLES_AT_ONCE) return;
+    const source = this.#mixer.start(sample, { channel });
+    source.playbackRate.value = speed;
+    this.#samples.add(source);
+    source.addEventListener('ended', () => this.#samples.delete(source));
+  }
+
+  #loadSample(sampleId: number): Promise<AudioBuffer | undefined> {
+    return this.#library.load(`${this.#addresses.sampleUrl}/sound_machine_sample_${sampleId}.mp3`);
+  }
+}

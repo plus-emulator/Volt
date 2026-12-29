@@ -5,13 +5,13 @@ import type {
   Companions,
   FurnitureContents,
   Inventory,
+  Music,
   Navigator,
   Ownership,
   Player,
   PluginMessages,
+  Preferences,
   Profile,
-  Purse,
-  Room,
   Trade,
   Warehouse,
   Wired,
@@ -19,21 +19,22 @@ import type {
 import type { AnnouncementsWorld } from './apply-announcements-packet.ts';
 import type { FriendsWorld } from './apply-friends-packet.ts';
 import type { GroupsWorld } from './apply-groups-packet.ts';
+import type { SoundCuesWorld } from './give-sound-cue.ts';
 
-export interface HotelWorld extends AnnouncementsWorld, FriendsWorld, GroupsWorld {
+export interface HotelWorld extends AnnouncementsWorld, FriendsWorld, GroupsWorld, SoundCuesWorld {
   readonly badges: Badges;
   readonly catalogue: Catalogue;
   readonly closet: Closet;
   readonly companions: Companions;
   readonly contents: FurnitureContents;
   readonly inventory: Inventory;
+  readonly music: Music;
   readonly navigator: Navigator;
   readonly ownership: Ownership;
   readonly player: Player;
   readonly pluginMessages: PluginMessages;
+  readonly preferences: Preferences;
   readonly profile: Profile;
-  readonly purse: Purse;
-  readonly room: Room;
   readonly trade: Trade;
   readonly warehouse: Warehouse;
   readonly wired: Wired;

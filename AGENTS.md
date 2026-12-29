@@ -27,6 +27,7 @@ Run `pnpm check` before you hand over a change. It must pass without exceptions:
 - `scene` turns room state into sorted sprites and finds what the pointer hits.
 - `webgl` draws the sorted sprites.
 - `assets` loads, decodes and caches files.
+- `sound` plays songs, samples and hotel sounds.
 - `interface` reads snapshots and sends commands. It never sees packets or sprites.
 - `plugin-api` is the public contract for plugins and themes.
 - `plugin-host` loads, runs and stops plugins.

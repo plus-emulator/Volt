@@ -34,8 +34,10 @@ import { FurnitureSettingsCommands } from './furniture-settings-commands.ts';
 import type { HotelWorld } from './hotel-world.ts';
 import { MemberCommands } from './member-commands.ts';
 import { ModerationCommands } from './moderation-commands.ts';
+import { MusicCommands } from './music-commands.ts';
 import { NavigatorCommands } from './navigator-commands.ts';
 import { OwnershipCommands } from './ownership-commands.ts';
+import { PreferenceCommands } from './preference-commands.ts';
 import { ProfileCommands } from './profile-commands.ts';
 import { TradeCommands } from './trade-commands.ts';
 import { WarehouseCommands } from './warehouse-commands.ts';
@@ -68,8 +70,10 @@ export class HotelSession {
   readonly members: MemberCommands;
   readonly furnitureSettings: FurnitureSettingsCommands;
   readonly moderation: ModerationCommands;
+  readonly music: MusicCommands;
   readonly navigator: NavigatorCommands;
   readonly ownership: OwnershipCommands;
+  readonly preferences: PreferenceCommands;
   readonly profile: ProfileCommands;
   readonly trade: TradeCommands;
   readonly warehouse: WarehouseCommands;
@@ -95,8 +99,10 @@ export class HotelSession {
     this.members = new MemberCommands(options.world.openGroup, (packet) => this.#socket.send(packet));
     this.furnitureSettings = new FurnitureSettingsCommands((packet) => this.#socket.send(packet));
     this.moderation = new ModerationCommands(options.world.room, (packet) => this.#socket.send(packet));
+    this.music = new MusicCommands(options.world.music, (packet) => this.#socket.send(packet));
     this.navigator = new NavigatorCommands((packet) => this.#socket.send(packet));
     this.ownership = new OwnershipCommands(options.world, (packet) => this.#socket.send(packet));
+    this.preferences = new PreferenceCommands(options.world.preferences, (packet) => this.#socket.send(packet));
     this.profile = new ProfileCommands((packet) => this.#socket.send(packet));
     this.trade = new TradeCommands((packet) => this.#socket.send(packet));
     this.warehouse = new WarehouseCommands(options.world.warehouse, (packet) => this.#socket.send(packet));
@@ -157,6 +163,7 @@ export class HotelSession {
     this.#socket.send(encodeRequestPurse());
     this.#socket.send(encodeRequestIgnored());
     this.friends.requestEverything();
+    this.preferences.request();
     this.#changeStatus('signedIn');
   }
 
@@ -183,6 +190,7 @@ export class HotelSession {
     applyPacket(this.#options.world, packet);
     this.groups.follow(packet.kind);
     this.members.follow(packet.kind);
+    this.music.follow(packet.kind);
   }
 
   #enterOpenedRoom({ playerName, roomId }: DoorOpenedPacket): void {

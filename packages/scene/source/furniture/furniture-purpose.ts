@@ -12,6 +12,7 @@ export type FurniturePurpose =
   | 'link'
   | 'mannequin'
   | 'moodLight'
+  | 'musicPlayer'
   | 'note'
   | 'oneTimeUse'
   | 'photo'
@@ -44,6 +45,7 @@ export const PURPOSES_BY_LOGIC: Readonly<Record<string, FurniturePurpose>> = {
   furniture_hockey_score: 'scoreboard',
   furniture_hween_lovelock: 'friendLock',
   furniture_internal_link: 'link',
+  furniture_jukebox: 'musicPlayer',
   furniture_lovelock: 'friendLock',
   furniture_mannequin: 'mannequin',
   furniture_one_way_door: 'gate',
@@ -51,6 +53,7 @@ export const PURPOSES_BY_LOGIC: Readonly<Record<string, FurniturePurpose>> = {
   furniture_purchasable_clothing: 'oneTimeUse',
   furniture_recolorable: 'recolorable',
   furniture_roomdimmer: 'moodLight',
+  furniture_sound_machine: 'musicPlayer',
   furniture_stickie: 'note',
   furniture_trophy: 'trophy',
   furniture_youtube: 'video',

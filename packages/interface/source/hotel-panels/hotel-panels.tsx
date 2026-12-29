@@ -11,6 +11,7 @@ import type { FriendsControls } from '../friends-controls.ts';
 import type { GroupControls } from '../group-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
+import type { PreferenceControls } from '../preference-controls.ts';
 import type { ProfileControls } from '../profile-controls.ts';
 import type { RoomView } from '../room-view.ts';
 import { HotelToolbar } from './hotel-toolbar.tsx';
@@ -39,6 +40,7 @@ interface HotelPanelsProps {
   readonly ownership: OwnershipControls;
   readonly panelRequest: Accessor<PanelRequest | undefined>;
   readonly player: Player;
+  readonly preferences: PreferenceControls;
   readonly profile: ProfileControls;
   readonly room: Room;
   readonly shop: CatalogueControls;
@@ -81,7 +83,12 @@ export const HotelPanels = (props: HotelPanelsProps) => {
           />
         </Show>
       </Loading>
-      <OpenSettings settings={props.contributions.settings} openPanels={openPanels()} onToggle={toggle} />
+      <OpenSettings
+        controls={props.preferences}
+        settings={props.contributions.settings}
+        isOpen={isOpen('settings')}
+        onClose={() => toggle('settings')}
+      />
       <Loading>
         <Show when={isOpen('groups')}>
           <GroupsPanel controls={props.groups} onClose={() => toggle('groups')} />
