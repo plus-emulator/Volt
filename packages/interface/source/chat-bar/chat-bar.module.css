@@ -11,11 +11,16 @@
 
   .parts {
     position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    max-block-size: calc(100dvb - var(--edge-top) - var(--edge-bottom) - 4rem);
     inset-block-end: 100%;
     inset-inline: 0;
 
     @media (width < 40rem) {
       inset-block-end: calc(100% + 3rem);
+      max-block-size: calc(100dvb - var(--edge-top) - var(--edge-bottom) - 7rem);
     }
   }
 

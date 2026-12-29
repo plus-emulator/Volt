@@ -1,5 +1,6 @@
 @layer components {
   .vote {
-    inline-size: min(26rem, 100dvi - 3.125rem);
+    inline-size: 26rem;
+    max-inline-size: 100%;
   }
 }

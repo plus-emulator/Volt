@@ -1,5 +1,7 @@
 @layer components {
   .content {
+    display: flex;
+    flex-direction: column;
     box-sizing: border-box;
     min-inline-size: min(20rem, 100dvi - 2rem);
     padding: 0.5rem;

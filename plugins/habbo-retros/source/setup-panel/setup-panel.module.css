@@ -2,7 +2,8 @@
   .setup {
     display: grid;
     gap: 0.75rem;
-    inline-size: min(28rem, 100dvi - 3.125rem);
+    inline-size: 28rem;
+    max-inline-size: 100%;
   }
 
   .commands {

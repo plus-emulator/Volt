@@ -1,7 +1,7 @@
 @layer components {
   .menu {
     box-sizing: border-box;
-    max-block-size: min(16rem, 100dvb - 8rem);
+    max-block-size: 16rem;
     margin-block: 0 0.5rem;
     padding: 0.25rem;
     overflow-y: auto;

@@ -7,7 +7,7 @@
   .frame {
     box-sizing: border-box;
     inline-size: 100%;
-    block-size: min(26rem, 100dvb - 19.5rem);
+    block-size: 26rem;
     border: 0.0625rem solid var(--color-field-border);
     border-radius: var(--radius-field);
     background: var(--color-bubble-shine);
