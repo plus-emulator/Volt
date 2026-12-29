@@ -26,6 +26,9 @@ const EFFECTS: ReadonlyMap<number, ScreenEffectName> = new Map([
   [9, 'blur'],
 ]);
 const CLEARING_EFFECT = 8;
+const STAYING_EFFECTS: ReadonlySet<number> = new Set([1, 2, 6, 9]);
+const SHORTEST_EFFECT_MILLISECONDS = 1000;
+const LONGEST_EFFECT_MILLISECONDS = 60_000;
 const DARKNESS_EDGES = [0.88, 0.25, 0];
 const LIT_HOLDERS: readonly DarknessOrder['litHolders'][] = ['none', 'none', 'target', 'near'];
 const FAST_DARKNESS_MILLISECONDS = 200;
@@ -33,6 +36,19 @@ const SLOW_DARKNESS_MILLISECONDS = 1000;
 const NO_HOLDER = -1;
 const HUNDREDTHS = 100;
 const THOUSANDTHS = 1000;
+const SMALLEST_ZOOM = 50;
+const LARGEST_ZOOM = 1600;
+const STRONGEST_SHAKE = 20;
+
+const clamp = (value: number, smallest: number, largest: number): number =>
+  Math.min(Math.max(value, smallest), largest);
+
+const readZoom = (hundredths: number): number => clamp(hundredths, SMALLEST_ZOOM, LARGEST_ZOOM) / HUNDREDTHS;
+
+const readEffectMilliseconds = (type: number, milliseconds: number): number =>
+  milliseconds === 0 && STAYING_EFFECTS.has(type)
+    ? 0
+    : clamp(milliseconds, SHORTEST_EFFECT_MILLISECONDS, LONGEST_EFFECT_MILLISECONDS);
 
 const readHolder = (category = 0, id = 0): HolderReference => ({ kind: HOLDER_KINDS.get(category) ?? 'floor', id });
 
@@ -54,12 +70,13 @@ const start: OrderApplier = (cinematic, numbers, { now }) => {
     canClickFurniture: canClickFurniture === 1,
     hasRoomChat: hasRoomChat === 1,
   });
-  cinematic.zoomTo(zoom / HUNDREDTHS, zoomMilliseconds, now);
+  cinematic.zoomTo(readZoom(zoom), zoomMilliseconds, now);
 };
 
-const showEffect: OrderApplier = (cinematic, [type = 0, milliseconds = 0, percentage = 0, hasShake], { now }) => {
+const showEffect: OrderApplier = (cinematic, [type = 0, givenMilliseconds = 0, percentage = 0, hasShake], { now }) => {
   const name = EFFECTS.get(type);
-  const strength = percentage / HUNDREDTHS;
+  const milliseconds = readEffectMilliseconds(type, givenMilliseconds);
+  const strength = clamp(percentage, 0, HUNDREDTHS) / HUNDREDTHS;
   if (type === CLEARING_EFFECT) cinematic.clearEffects(now, milliseconds);
   if (name) cinematic.showEffect({ name, milliseconds, strength, hasShake: hasShake === 1 }, now);
 };
@@ -103,13 +120,16 @@ const showSpeechCard: OrderApplier = (cinematic, numbers, { text }) => {
 
 const ORDER_APPLIERS: ReadonlyMap<number, OrderApplier> = new Map<number, OrderApplier>([
   [70, stop],
-  [71, (cinematic, [milliseconds = 0, strength = 0], { now }) => cinematic.shakeFor(milliseconds, strength, now)],
+  [
+    71,
+    (cinematic, [milliseconds = 0, strength = 0], { now }) =>
+      cinematic.shakeFor(milliseconds, clamp(strength, 0, STRONGEST_SHAKE), now),
+  ],
   [72, move],
   [73, (cinematic, [category, id]) => cinematic.aimAt({ kind: 'follow', holder: readHolder(category, id) })],
   [
     74,
-    (cinematic, [milliseconds = 0, zoom = HUNDREDTHS], { now }) =>
-      cinematic.zoomTo(zoom / HUNDREDTHS, milliseconds, now),
+    (cinematic, [milliseconds = 0, zoom = HUNDREDTHS], { now }) => cinematic.zoomTo(readZoom(zoom), milliseconds, now),
   ],
   [75, showEffect],
   [76, start],
