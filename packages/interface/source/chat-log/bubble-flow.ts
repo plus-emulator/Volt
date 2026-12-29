@@ -62,12 +62,15 @@ export class BubbleFlow {
   }
 
   resize(speech: Speech, size: BubbleSize): void {
+    const shownSpeeches = new Set(this.speeches());
+    if (!shownSpeeches.has(speech)) return;
     this.#setBoxBySpeech((boxBySpeech) => {
       const speakerCenter = this.#speakerCenters.get(speech) ?? 0;
       const center = keepInside(speakerCenter, size.width, this.#options.findVisibleSpan());
       const rise = boxBySpeech.get(speech)?.rise ?? 0;
+      const shownBoxes = new Map([...boxBySpeech].filter(([shown]) => shownSpeeches.has(shown)));
       return restack(
-        new Map(boxBySpeech).set(speech, { ...size, center, pointerShift: speakerCenter - center, rise }),
+        shownBoxes.set(speech, { ...size, center, pointerShift: speakerCenter - center, rise }),
         this.#options.readDisplay().isLineByLine,
       );
     });
