@@ -73,7 +73,7 @@ export interface RoomStage {
   readonly carryCompanion: (companion: OwnedCompanion) => void;
   readonly pixelSize: Accessor<number>;
   readonly zoom: RoomZoom;
-  readonly locateViewpoint: RoomCanvas['locateViewpoint'];
+  readonly canvas: Pick<RoomCanvas, 'element' | 'locateViewpoint' | 'takePicture'>;
   readonly attachTo: (container: Element) => void;
 }
 
@@ -128,7 +128,7 @@ export const createRoomStage = (sources: StageSources): RoomStage => {
     heldFurniture: builder.heldFurniture,
     carryFromWarehouse: (furniture) => builder.carryFromWarehouse(furniture),
     carryCompanion: (companion) => builder.carryCompanion(companion),
-    locateViewpoint: roomCanvas.locateViewpoint,
+    canvas: roomCanvas,
     attachTo: (container) => {
       pointer.attach();
       roomCanvas.attachTo(container);

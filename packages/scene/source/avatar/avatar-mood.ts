@@ -16,6 +16,7 @@ const EXPRESSION_MILLISECONDS: Readonly<Record<Expression['name'], number>> = {
   kiss: 1400,
   laugh: 2000,
   respect: 2000,
+  sixSeven: 990,
   sign: 5000,
 };
 
@@ -53,6 +54,11 @@ export class AvatarMood {
     return this.#expression !== undefined || now < this.#speakingUntil;
   }
 
+  get #expressionAction(): ActionName | undefined {
+    const name = this.#expression?.name;
+    return name === 'sixSeven' ? undefined : name;
+  }
+
   get expression(): TimedExpression | undefined {
     return this.#expression;
   }
@@ -62,7 +68,7 @@ export class AvatarMood {
     const hasClosedEyes = isAsleep || this.#measureBlink(roomIndex, now) < BLINK_MILLISECONDS;
     const actions = [
       posture,
-      this.#expression?.name,
+      this.#expressionAction,
       this.#chooseItemAction(now),
       hasOpenMouth ? 'speak' : undefined,
       now < this.#gestureUntil ? this.#gesture : undefined,

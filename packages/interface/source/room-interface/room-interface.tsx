@@ -47,7 +47,12 @@ export const RoomInterface = (props: RoomInterfaceProps) => {
       <OpenDoorbell room={props.room} onAnswer={props.navigation.answerDoorbell} />
       <RoomNotices room={props.room} trade={props.trade.trade} wiredChests={props.wiredChests} />
       <Show when={cinematicRules()?.canChat !== false}>
-        <ChatBar avatar={props.avatar} contributions={props.contributions} field={props.chatField}>
+        <ChatBar
+          avatar={props.avatar}
+          contributions={props.contributions}
+          field={props.chatField}
+          readCommand={props.readChatCommand}
+        >
           <OpenHabbiconPicker controls={props.habbicons} onChoose={props.habbicons.commands.use} />
           <OpenBubblePicker controls={props.preferences} />
         </ChatBar>

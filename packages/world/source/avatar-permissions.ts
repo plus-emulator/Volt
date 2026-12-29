@@ -27,6 +27,9 @@ const hasPower = ({ policies, rightsLevel }: RoomRules, policy: 'owner' | 'right
 export const canInviteToRoomGroup = ({ policies, rightsLevel }: RoomRules, { isRoomGroupMember }: Avatar): boolean =>
   policies.group !== undefined && !isRoomGroupMember && rightsLevel >= GROUP_ADMINISTRATOR;
 
+export const canUseChooser = ({ policies, rightsLevel }: RoomRules): boolean =>
+  !policies.isChooserBlocked || rightsLevel >= RIGHTS_HOLDER;
+
 export const canUseWarehouse = ({ rightsLevel }: Pick<Room, 'rightsLevel'>): boolean =>
   rightsLevel >= GROUP_ADMINISTRATOR;
 

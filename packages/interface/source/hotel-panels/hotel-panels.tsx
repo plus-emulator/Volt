@@ -19,6 +19,7 @@ import type { OwnershipControls } from '../ownership-controls.ts';
 import type { PreferenceControls } from '../preference-controls.ts';
 import type { ProfileControls } from '../profile-controls.ts';
 import type { ProgressControls } from '../progress-controls.ts';
+import type { RoomPicking } from '../room-picking.ts';
 import type { RoomReputationControls } from '../room-reputation-controls.ts';
 import type { SafetyControls } from '../safety-controls.ts';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
@@ -58,6 +59,7 @@ interface HotelPanelsProps {
   readonly openFloorPreview: FloorPreviewOpener;
   readonly ownership: OwnershipControls;
   readonly panelRequest: Accessor<PanelRequest | undefined>;
+  readonly picking: RoomPicking;
   readonly player: Player;
   readonly preferences: PreferenceControls;
   readonly profile: ProfileControls;

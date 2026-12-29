@@ -1,0 +1,37 @@
+@layer components {
+  .chooser {
+    display: grid;
+    gap: 0.375rem;
+    box-sizing: border-box;
+    inline-size: 22rem;
+    max-inline-size: 100%;
+    padding: 0.5rem;
+  }
+
+  .rows {
+    block-size: 18rem;
+    max-block-size: 45dvb;
+  }
+
+  .row {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .name {
+    flex: 1;
+    overflow: hidden;
+    text-align: start;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .group {
+    flex: none;
+    max-inline-size: 40%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

@@ -158,8 +158,8 @@ export class Room {
     this.#announce({ kind: 'rights' });
   }
 
-  applyPolicies(policies: RoomPolicies): void {
-    this.#policies = policies;
+  applyPolicies(policies: Partial<RoomPolicies>): void {
+    this.#policies = { ...this.#policies, ...policies };
     this.#announce({ kind: 'rights' });
   }
 

@@ -1,4 +1,5 @@
 export type PanelName =
+  | 'avatars'
   | 'navigator'
   | 'camera'
   | 'catalogue'
@@ -6,6 +7,7 @@ export type PanelName =
   | 'figure'
   | 'floor'
   | 'friends'
+  | 'furniture'
   | 'groups'
   | 'habbicons'
   | 'progress'

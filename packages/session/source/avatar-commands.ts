@@ -18,7 +18,7 @@ import {
   encodeWhisper,
 } from '@volt/protocol';
 import type { Expression, Player, Speech, Tile } from '@volt/world';
-import { EXPRESSION_NAMES } from './expression-names.ts';
+import { FALL_ASLEEP, findExpressionNumber, JUMP } from './expression-numbers.ts';
 import type { PacketSender } from './packet-sender.ts';
 
 const NO_TRACKING_ID = -1;
@@ -52,8 +52,16 @@ export class AvatarCommands {
   };
 
   readonly express = ({ name, signNumber }: Expression): void => {
-    if (signNumber === undefined) this.#send(encodeExpress({ expression: EXPRESSION_NAMES.indexOf(name) }));
+    if (signNumber === undefined) this.#send(encodeExpress({ expression: findExpressionNumber(name) }));
     else this.#send(encodeShowSign({ signNumber }));
+  };
+
+  readonly fallAsleep = (): void => {
+    this.#send(encodeExpress({ expression: FALL_ASLEEP }));
+  };
+
+  readonly jump = (): void => {
+    this.#send(encodeExpress({ expression: JUMP }));
   };
 
   readonly dance = (danceNumber: number): void => {

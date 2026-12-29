@@ -42,9 +42,12 @@ export class RoomSelection implements SelectionControls {
 
   readonly deselect = (): void => this.select(undefined);
 
+  readonly selectHolder = ({ id, kind }: HolderReference): void =>
+    this.select(kind === 'avatar' ? { kind, roomIndex: id } : { kind, id, layerTag: '' });
+
   readonly selectPlayer = (playerId: number): void => {
     const avatar = findPlayerAvatar(this.#room.avatars, playerId);
-    this.select(avatar && { kind: 'avatar', roomIndex: avatar.roomIndex });
+    if (avatar) this.selectHolder({ kind: 'avatar', id: avatar.roomIndex });
   };
 
   #describeFurniture({ id, kind }: FurnitureReference): SelectedFurniture | undefined {

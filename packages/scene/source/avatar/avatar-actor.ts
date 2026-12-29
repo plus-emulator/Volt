@@ -14,6 +14,7 @@ import type { HabbiconArt } from './habbicon-art.ts';
 import { findGroundShift, placeAvatar, placeShadow } from './place-avatar.ts';
 import { placeEffect } from './place-effect.ts';
 import { type PosedFrame, STILL_FRAME } from './posed-frame.ts';
+import { poseSixSeven } from './six-seven.ts';
 import type { EquippedFigure } from './wardrobe.ts';
 
 const DIRECTION_COUNT = 8;
@@ -146,7 +147,9 @@ export class AvatarActor {
   }
 
   #findDanceFrame(frameNumber: number): BodyPose | undefined {
-    return this.#isUpright && !this.#effect?.hasBodyPose && !this.#mood.expression
+    const { expression } = this.#mood;
+    if (expression?.name === 'sixSeven') return poseSixSeven(frameNumber);
+    return this.#isUpright && !this.#effect?.hasBodyPose && !expression
       ? this.#dance[frameNumber % this.#dance.length]
       : undefined;
   }

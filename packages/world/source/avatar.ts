@@ -43,7 +43,7 @@ export interface Avatar extends AvatarPlacement {
 }
 
 export interface Expression {
-  readonly name: 'wave' | 'kiss' | 'laugh' | 'respect' | 'sign';
+  readonly name: 'wave' | 'kiss' | 'laugh' | 'respect' | 'sixSeven' | 'sign';
   readonly signNumber: number | undefined;
 }
 

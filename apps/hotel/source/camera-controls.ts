@@ -21,10 +21,10 @@ export const createCameraControls = (
         if (!isArtAdded) addStylesheet(`${settings.assetUrl}/packed/camera.css`);
         isArtAdded = true;
         stage.zoom.show(PLAIN_ZOOM_LEVEL);
-        commands.open(stage.locateViewpoint(frame));
+        commands.open(stage.canvas.locateViewpoint(frame));
       },
-      takeShot: (frame) => commands.takeShot(stage.locateViewpoint(frame)),
-      saveRoomPicture: (frame) => commands.saveRoomPicture(stage.locateViewpoint(frame)),
+      takeShot: (frame) => commands.takeShot(stage.canvas.locateViewpoint(frame)),
+      saveRoomPicture: (frame) => commands.saveRoomPicture(stage.canvas.locateViewpoint(frame)),
     },
     commands,
     requestAchievements: session.progress.requestAchievements,

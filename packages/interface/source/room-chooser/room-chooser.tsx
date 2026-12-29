@@ -1,0 +1,72 @@
+import { type HolderReference, nameHolder } from '@volt/world';
+import { createMemo, createSignal, Show } from 'solid-js';
+import { Panel } from '../panel/panel.tsx';
+import { SelectField } from '../select-field/select-field.tsx';
+import { SelectableRow } from '../selectable-row/selectable-row.tsx';
+import { TextField } from '../text-field/text-field.tsx';
+import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
+import styles from './room-chooser.module.css';
+
+export interface ChoosableHolder {
+  readonly holder: HolderReference;
+  readonly name: string;
+  readonly group: string;
+}
+
+interface RoomChooserProps {
+  readonly title: string;
+  readonly groupTitle: string;
+  readonly holders: readonly ChoosableHolder[];
+  readonly onChoose: (holder: HolderReference) => void;
+  readonly onClose: () => void;
+}
+
+const ROW_HEIGHT = 28;
+const EVERY_GROUP = '';
+
+export const RoomChooser = (props: RoomChooserProps) => {
+  const [words, setWords] = createSignal('');
+  const [group, setGroup] = createSignal(EVERY_GROUP);
+  const [chosenName, setChosenName] = createSignal('');
+  const groups = createMemo(() => [
+    { value: EVERY_GROUP, title: 'All' },
+    ...[...new Set(props.holders.map((entry) => entry.group))].toSorted().map((name) => ({ value: name, title: name })),
+  ]);
+  const found = createMemo(() => {
+    const wanted = words().trim().toLowerCase();
+    return props.holders
+      .filter((entry) => entry.name.toLowerCase().includes(wanted) && [EVERY_GROUP, entry.group].includes(group()))
+      .toSorted((first, second) => first.name.localeCompare(second.name) || first.holder.id - second.holder.id);
+  });
+  const choose = (holder: HolderReference): void => {
+    setChosenName(nameHolder(holder));
+    props.onChoose(holder);
+  };
+  return (
+    <Panel title={props.title} onClose={props.onClose}>
+      <div class={styles['chooser']}>
+        <TextField type="search" label="Search" text={words()} onInput={setWords} />
+        <SelectField title={props.groupTitle} options={groups()} value={group()} onChange={setGroup} />
+        <div class={styles['rows']}>
+          <Show when={found().length > 0} fallback="Nothing found.">
+            <VirtualGrid entries={found()} cellHeight={ROW_HEIGHT}>
+              {(entry) => (
+                <SelectableRow
+                  label={`${entry().name}, ${entry().group}`}
+                  isSelected={nameHolder(entry().holder) === chosenName()}
+                  onSelect={() => choose(entry().holder)}
+                >
+                  <span class={styles['row']}>
+                    <span class={styles['name']}>{entry().name}</span>
+                    <span class={styles['group']}>{entry().group}</span>
+                  </span>
+                </SelectableRow>
+              )}
+            </VirtualGrid>
+          </Show>
+        </div>
+        <output>{found().length} found</output>
+      </div>
+    </Panel>
+  );
+};

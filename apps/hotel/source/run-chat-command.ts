@@ -1,0 +1,122 @@
+import { canUseChooser, type Expression, isRoomOwner } from '@volt/world';
+import { askToCollect } from './ask-to-collect.ts';
+import type { ControlSources } from './hotel-controls.ts';
+import { shakeRoom, swingRoom } from './play-room-prank.ts';
+import { saveScreenshot } from './save-screenshot.ts';
+
+interface ChatCommand {
+  readonly run: (sources: ControlSources, word: string) => void;
+  readonly canRun?: (sources: ControlSources) => boolean;
+  readonly isAlsoSaid?: boolean;
+}
+
+const HIGHEST_SIGN = 17;
+
+const express =
+  (name: Expression['name'], signNumber?: number): ChatCommand['run'] =>
+  ({ session }) =>
+    session.avatar.express({ name, signNumber });
+
+const isClubMember = ({ world }: ControlSources): boolean => world.player.isClubMember;
+
+const readNumber = (word: string): number | undefined => (/^\d+$/.test(word) ? Number(word) : undefined);
+
+const LAUGH: ChatCommand = { run: express('laugh'), canRun: isClubMember, isAlsoSaid: true };
+const WAVE: ChatCommand = { run: express('wave') };
+const FLOOR_EDITOR: ChatCommand = {
+  run: ({ stage, world }) => {
+    if (isRoomOwner(world.room)) stage.openPanel('floor');
+  },
+};
+const WIRED_MENU: ChatCommand = {
+  run: ({ stage, world }) => {
+    if (world.wired.canRead) stage.openPanel('wired');
+  },
+};
+
+const COMMANDS: ReadonlyMap<string, ChatCommand> = new Map([
+  [':d', LAUGH],
+  [';d', LAUGH],
+  ['o/', WAVE],
+  ['_o/', WAVE],
+  ['_b', { run: express('respect') }],
+  [':kiss', { run: express('kiss'), canRun: isClubMember }],
+  [':67', { run: express('sixSeven'), canRun: isClubMember }],
+  [':jump', { run: ({ session }) => session.avatar.jump(), canRun: isClubMember }],
+  [':idle', { run: ({ session }) => session.avatar.fallAsleep() }],
+  [
+    ':sign',
+    {
+      run: (sources, word) => {
+        const signNumber = readNumber(word);
+        if (signNumber !== undefined && signNumber <= HIGHEST_SIGN) express('sign', signNumber)(sources, word);
+      },
+    },
+  ],
+  [
+    ':habbicon',
+    {
+      run: ({ session }, word) => {
+        const habbiconId = readNumber(word);
+        if (habbiconId) session.belongings.habbicons.use(habbiconId);
+      },
+    },
+  ],
+  [
+    ':zoom',
+    {
+      run: ({ stage }, word) => {
+        const level = readNumber(word);
+        if (level !== undefined) stage.zoom.show(level);
+      },
+    },
+  ],
+  [':shake', { run: ({ stage }) => shakeRoom(stage.canvas.element) }],
+  [':rotate', { run: ({ stage }) => swingRoom(stage.canvas.element) }],
+  [
+    ':screenshot',
+    { run: ({ stage, world }) => void saveScreenshot(stage.canvas, `room-${world.room.visit.roomId}.png`) },
+  ],
+  [':furni', { run: ({ stage }) => stage.openPanel('furniture') }],
+  [
+    ':chooser',
+    {
+      run: ({ stage, world }) => {
+        if (canUseChooser(world.room)) stage.openPanel('avatars');
+      },
+    },
+  ],
+  [':floor', FLOOR_EDITOR],
+  [':bcfloor', FLOOR_EDITOR],
+  [':wired', WIRED_MENU],
+  [':wf', WIRED_MENU],
+  [':var', WIRED_MENU],
+  [':variables', WIRED_MENU],
+  [':inspect', WIRED_MENU],
+  [':inspection', WIRED_MENU],
+  [
+    ':settings',
+    {
+      run: ({ stage, world }) => {
+        if (isRoomOwner(world.room)) stage.openPanel('room');
+      },
+    },
+  ],
+  [':pickall', { run: (sources) => askToCollect(sources, ':pickall') }],
+  [':pickallbc', { run: (sources) => askToCollect(sources, ':pickallbc') }],
+  [':ejectall', { run: (sources) => askToCollect(sources, ':ejectall') }],
+]);
+
+const nameSelectedAvatar = (line: string, { stage }: ControlSources): string => {
+  const selectedName = stage.selection.avatar()?.name;
+  return selectedName ? line.replace(/^(:\S+) x(?= |$)/, (_match, command) => `${command} ${selectedName}`) : line;
+};
+
+export const runChatCommand = (typedLine: string, sources: ControlSources): string => {
+  const line = nameSelectedAvatar(typedLine, sources);
+  const [name = '', word = ''] = line.split(/\s+/);
+  const command = COMMANDS.get(name.toLowerCase());
+  if (!command || command.canRun?.(sources) === false) return line;
+  command.run(sources, word);
+  return command.isAlsoSaid ? line : '';
+};

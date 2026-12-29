@@ -9,7 +9,7 @@ import {
   StackingMap,
 } from '@volt/world';
 import type { PacketAppliers, PacketByKind } from './packet-appliers.ts';
-import { EXPRESSION_NAMES } from './expression-names.ts';
+import { findExpressionName } from './expression-numbers.ts';
 import { readAvatarStatus, readPetGesture, readSignNumber } from './read-avatar-status.ts';
 import { readRoomPolicies } from './read-room-policies.ts';
 import { readSpeech } from './read-speech.ts';
@@ -115,7 +115,8 @@ const ROOM_PACKET_APPLIERS: PacketAppliers<Room> = {
     const policies = readRoomPolicies(description);
     room.applyPolicies({ ...policies, isMuted: policies.isMuted || room.policies.isMuted });
   },
-  roomMuted: (room, { isMuted }) => room.applyPolicies({ ...room.policies, isMuted }),
+  roomMuted: (room, { isMuted }) => room.applyPolicies({ isMuted }),
+  roomFlagsChanged: (room, { isChooserBlocked }) => room.applyPolicies({ isChooserBlocked }),
   roomEntryTile: (room, entryTile) => room.markEntryTile(entryTile),
   floorPlan: (room, { heightmap, hiddenAreas, isZoomedIn, wallHeight }) => {
     room.buildFloor(new FloorPlan(heightmap, wallHeight), isZoomedIn ? ZOOMED_WALL_STEPS : STANDARD_WALL_STEPS);
@@ -151,7 +152,7 @@ const ROOM_PACKET_APPLIERS: PacketAppliers<Room> = {
   },
   avatarExpressed: (room, { expression, roomIndex }) => {
     room.changeAvatar(roomIndex, { isJumping: expression === JUMP_EXPRESSION });
-    const name = EXPRESSION_NAMES[expression];
+    const name = findExpressionName(expression);
     if (name) room.perform({ kind: 'expression', roomIndex, expression: { name, signNumber: undefined } });
   },
   avatarUsedHabbicon: (room, { habbiconId, roomIndex }) => room.perform({ kind: 'habbicon', roomIndex, habbiconId }),

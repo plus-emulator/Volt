@@ -76,6 +76,11 @@ export class RoomCanvas {
     });
   };
 
+  readonly takePicture = (): Promise<Blob | null> => {
+    this.#draw(performance.now());
+    return new Promise((resolve) => this.element.toBlob(resolve));
+  };
+
   keepInView(findPlayer: () => number): void {
     this.#findKeptPlayer = findPlayer;
   }

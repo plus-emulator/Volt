@@ -2,6 +2,7 @@ import type { ChatField, Contributions, FigureControls, FurnitureDescriber, Hote
 import type { HotelSession, HotelWorld } from '@volt/session';
 import { createBadgeControls } from './badge-controls.ts';
 import { createCameraControls } from './camera-controls.ts';
+import { createCommandReader } from './chat-commands.ts';
 import { createCompanionControls } from './companion-controls.ts';
 import { createEffectControls } from './effect-controls.ts';
 import { createGroupControls } from './group-controls.ts';
@@ -60,6 +61,11 @@ const createOpinionControls = ({ session, world }: ControlSources): Pick<HotelCo
   reputation: { reputation: world.roomReputation, commands: session.reputation },
 });
 
+const createChatControls = (sources: ControlSources): Pick<HotelControls, 'chatField' | 'readChatCommand'> => ({
+  chatField: sources.chatField,
+  readChatCommand: createCommandReader(sources),
+});
+
 export const createHotelControls = (sources: ControlSources): HotelControls => {
   const { artSources, connection, figure, session, settings, stage, world } = sources;
   const { assetUrl, imageUrl } = settings;
@@ -75,7 +81,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     badges,
     building: stage.building,
     camera: createCameraControls(sources, shopControls.shop),
-    chatField: sources.chatField,
+    ...createChatControls(sources),
     companions,
     connection,
     contents: stage.contents,

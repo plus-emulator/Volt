@@ -10,6 +10,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | player          | The person who is signed in                        | user, habbo        |
 | figure          | The clothes and body parts of an avatar            | look, outfit       |
 | furniture       | An object placed in a room                         | furni, item        |
+| chooser         | A list of all avatars or furniture in the room     | picker             |
 | navigator       | The searchable list of rooms                       | browser            |
 | section         | Rooms under one title in the navigator             | result block       |
 | saved search    | A room search a player keeps                       | quick link         |
@@ -32,6 +33,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | panel           | A window of the interface                          | view, dialog       |
 | snapshot        | A read-only copy of room state for the interface   | state, model       |
 | command         | A request from the interface to the session        | action, message    |
+| chat command    | A line in the chat that acts instead of being said | slash command      |
 | packet          | One message on the wire between client and hotel   | event, composer    |
 | sprite          | Images drawn together at one depth                 | quad, layer        |
 | draw list       | Everything one frame draws, in drawing order       | batch, instances   |

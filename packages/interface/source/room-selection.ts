@@ -6,6 +6,7 @@ export interface RoomSelection {
   readonly furniture: Accessor<SelectedFurniture | undefined>;
   readonly avatar: Accessor<Avatar | undefined>;
   readonly selectPlayer: (playerId: number) => void;
+  readonly selectHolder: (holder: HolderReference) => void;
   readonly pointed: Accessor<HolderReference | undefined>;
   readonly deselect: () => void;
 }

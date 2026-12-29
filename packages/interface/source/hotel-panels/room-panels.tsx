@@ -1,6 +1,5 @@
-import type { Player, Room, RoomVisit } from '@volt/world';
+import type { Player, RoomVisit } from '@volt/world';
 import { lazy, Loading, Show } from 'solid-js';
-import type { BuildingControls } from '../building-controls.ts';
 import type { CameraControls } from '../camera-controls.ts';
 import type { CatalogueControls, WarehouseCatalogueControls } from '../catalogue-controls.ts';
 import type { FloorPreviewOpener } from '../floor-preview.ts';
@@ -10,7 +9,7 @@ import type { OwnershipControls } from '../ownership-controls.ts';
 import type { RoomReputationControls } from '../room-reputation-controls.ts';
 import type { SafetyControls } from '../safety-controls.ts';
 import type { WiredMenuControls } from '../wired-menu-controls.ts';
-import type { PanelName } from './panel-names.ts';
+import { type ChooserSources, OpenChoosers } from './open-choosers.tsx';
 
 const CataloguePanel = lazy(() => import('../catalogue-panel/catalogue-panel.tsx'), { export: 'CataloguePanel' });
 const CameraPanel = lazy(() => import('../camera-panel/camera-panel.tsx'), { export: 'CameraPanel' });
@@ -18,7 +17,7 @@ const FloorEditor = lazy(() => import('../floor-editor/floor-editor.tsx'), { exp
 const RoomPanel = lazy(() => import('../room-panel/room-panel.tsx'), { export: 'RoomPanel' });
 const WiredMenuPanel = lazy(() => import('../wired-menu-panel/wired-menu-panel.tsx'), { export: 'WiredMenuPanel' });
 
-interface RoomPanelsProps {
+interface RoomPanelsProps extends ChooserSources {
   readonly camera: CameraControls;
   readonly groups: GroupControls;
   readonly navigation: NavigatorControls;
@@ -26,15 +25,11 @@ interface RoomPanelsProps {
   readonly ownership: OwnershipControls;
   readonly player: Player;
   readonly reputation: RoomReputationControls;
-  readonly room: Room;
   readonly safety: SafetyControls;
-  readonly building: BuildingControls;
   readonly shop: CatalogueControls;
   readonly warehouse: WarehouseCatalogueControls;
   readonly wiredMenu: WiredMenuControls;
   readonly visit: RoomVisit;
-  readonly openPanels: ReadonlySet<PanelName>;
-  readonly onToggle: (name: PanelName) => void;
 }
 
 const OpenWarehouse = (props: Pick<RoomPanelsProps, 'building' | 'openPanels' | 'onToggle' | 'warehouse'>) => {
@@ -87,5 +82,6 @@ export const RoomPanels = (props: RoomPanelsProps) => (
       </Show>
     </Loading>
     <OpenWarehouse {...props} />
+    <OpenChoosers {...props} />
   </Show>
 );
