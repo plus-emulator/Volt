@@ -1,7 +1,6 @@
 import type { HolderReference, Room } from '@volt/world';
-import { createMemo, onCleanup } from 'solid-js';
+import { createMemo, createSignal, onCleanup } from 'solid-js';
 import type { BuildingControls, FurnitureDescriber } from '../building-controls.ts';
-import { followSource } from '../follow-source.ts';
 import type { RoomPicking } from '../room-picking.ts';
 import type { RoomSelection } from '../room-selection.ts';
 import { type ChoosableHolder, RoomChooser } from './room-chooser.tsx';
@@ -30,7 +29,12 @@ const listFurniture = (
 
 export const FurnitureChooser = (props: FurnitureChooserProps) => {
   const describer = createMemo(() => props.building.loadDescriber());
-  const room = followSource(props.room, (source) => ({ source }));
+  const [room, setRoom] = createSignal({ source: props.room }, { ownedWrite: true });
+  onCleanup(
+    props.room.subscribe(({ kind }) => {
+      if (kind === 'furniture' || kind === 'cleared') setRoom({ source: props.room });
+    }),
+  );
   const holders = createMemo(() => listFurniture(room().source, describer()));
   let removeHighlight: (() => void) | undefined;
   onCleanup(() => removeHighlight?.());

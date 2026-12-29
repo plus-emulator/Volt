@@ -24,19 +24,32 @@ interface RoomChooserProps {
 const ROW_HEIGHT = 28;
 const EVERY_GROUP = '';
 
+const isSameEntry = (first: ChoosableHolder, second: ChoosableHolder | undefined): boolean =>
+  first.holder.kind === second?.holder.kind &&
+  first.holder.id === second.holder.id &&
+  first.name === second.name &&
+  first.group === second.group;
+
+const isSameList = (first: readonly ChoosableHolder[], second: readonly ChoosableHolder[]): boolean =>
+  first.length === second.length && first.every((entry, position) => isSameEntry(entry, second[position]));
+
 export const RoomChooser = (props: RoomChooserProps) => {
   const [words, setWords] = createSignal('');
   const [group, setGroup] = createSignal(EVERY_GROUP);
   const [chosenName, setChosenName] = createSignal('');
+  const holders = createMemo(() => props.holders, { equals: isSameList });
+  const sorted = createMemo(() =>
+    holders().toSorted((first, second) => first.name.localeCompare(second.name) || first.holder.id - second.holder.id),
+  );
   const groups = createMemo(() => [
     { value: EVERY_GROUP, title: 'All' },
-    ...[...new Set(props.holders.map((entry) => entry.group))].toSorted().map((name) => ({ value: name, title: name })),
+    ...[...new Set(holders().map((entry) => entry.group))].toSorted().map((name) => ({ value: name, title: name })),
   ]);
   const found = createMemo(() => {
     const wanted = words().trim().toLowerCase();
-    return props.holders
-      .filter((entry) => entry.name.toLowerCase().includes(wanted) && [EVERY_GROUP, entry.group].includes(group()))
-      .toSorted((first, second) => first.name.localeCompare(second.name) || first.holder.id - second.holder.id);
+    return sorted().filter(
+      (entry) => entry.name.toLowerCase().includes(wanted) && [EVERY_GROUP, entry.group].includes(group()),
+    );
   });
   const choose = (holder: HolderReference): void => {
     setChosenName(nameHolder(holder));
