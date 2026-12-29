@@ -134,7 +134,7 @@ With another web server, let browsers keep `next/client` for a year, because a c
 
 Send a player to `/next/?sso=<ticket>`, with the ticket the website gives to PlusEMU. Add `&room=<id>` to start in a room. To make this the hotel's client, let the website's play page open `/next/` instead of `/client/`.
 
-If something is missing, open the browser's developer tools. The network list shows each file that answers 404, and the console says why a plugin did not start.
+Plain grey shapes in a room stand for furniture and avatars without art. If something is missing, open the browser's developer tools. The network list shows each file that answers 404, and the console says why a plugin did not start.
 
 ## 7. Fill the hotel view
 
